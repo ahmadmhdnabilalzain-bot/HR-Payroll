@@ -95,6 +95,8 @@ export interface ReturnRow {
   result: ReturnResult;
   snapshot_hash: string;
   document_ids: string[];
+  trn: string;
+  legal_name: string;
   filed_on: string | null;
   fta_reference: string | null;
   marked_by: string | null;

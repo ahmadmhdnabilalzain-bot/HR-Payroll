@@ -1,6 +1,7 @@
 import { Vat201Export, VAT_EXPORT_NOTE } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import { ALL_NONE, returnsWorld } from "./helpers/returns-world";
+import { vatProfile } from "./helpers/seed-vat";
 import { call, login, PASSWORD } from "./helpers/test-app";
 import { purchase } from "./helpers/vat-docs";
 
@@ -85,6 +86,19 @@ describe("VAT export and checklist", () => {
         `/v1/vat/returns/${again.body.id}/documents`);
       expect(reg.body.rows).toHaveLength(again.body.documentCount);
       expect(reg.body.rows).toHaveLength(3);
+    });
+
+  it("a filed return exports the TRN and name it was filed with (M2)",
+    async () => {
+      const w = await returnsWorld("exm2");
+      const c = await w.completeQ3();
+      await w.markFiled(c.body.id);
+      const p = await w.owner("PUT", "/v1/tax-profile", { ...vatProfile({
+        legalName: "Renamed Trading LLC" }), expectedVersion: 1 });
+      expect(p.status, p.text).toBe(200);
+      const r = await w.hr("GET", `/v1/vat/returns/${c.body.id}/export`);
+      expect(r.body).toMatchObject({ legalName: "Sample Trading LLC",
+        trn: "100000000000003" });
     });
 
   it("export_needs_mfa", async () => {

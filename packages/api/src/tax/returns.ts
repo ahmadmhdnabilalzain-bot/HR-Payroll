@@ -50,25 +50,26 @@ async function checkComputable(tx: Db, companyId: string,
 }
 
 async function store(ctx: Ctx, row: ReturnRow | null, period: VatPeriod,
-  dueDate: string, inputs: VatReturnInputs, e: Evaluated)
-  : Promise<string> {
+  dueDate: string, inputs: VatReturnInputs, e: Evaluated,
+  who: VatProfile): Promise<string> {
   const c = ctx.tenant!.companyId;
   const at = ctx.deps.now().toISOString();
   const json = [JSON.stringify(inputs), JSON.stringify(e.result),
-    JSON.stringify(e.docIds), e.hash];
+    JSON.stringify(e.docIds), e.hash, who.trn, who.legalName];
   if (row !== null) {
     await ctx.tx.query(`UPDATE vat_returns SET version = version + 1,
       due_date = $3, inputs = $4, result = $5, document_ids = $6,
-      snapshot_hash = $7, updated_at = $8, period_end = $9
-      WHERE company_id = $1 AND id = $2`,
+      snapshot_hash = $7, trn = $8, legal_name = $9, updated_at = $10,
+      period_end = $11 WHERE company_id = $1 AND id = $2`,
     [c, row.id, dueDate, ...json, at, period.end]);
     return row.id;
   }
   const id = ctx.deps.newId();
   await ctx.tx.query(`INSERT INTO vat_returns (id, company_id,
       period_start, period_end, due_date, status, version, inputs, result,
-      document_ids, snapshot_hash, created_at, updated_at)
-    VALUES ($1, $2, $3, $4, $5, 'draft', 1, $6, $7, $8, $9, $10, $10)`,
+      document_ids, snapshot_hash, trn, legal_name, created_at, updated_at)
+    VALUES ($1, $2, $3, $4, $5, 'draft', 1, $6, $7, $8, $9, $10, $11,
+      $12, $12)`,
   [id, c, period.start, period.end, dueDate, ...json, at]);
   return id;
 }
@@ -80,7 +81,7 @@ async function recompute(ctx: Ctx, profile: VatProfile,
   const c = ctx.tenant!.companyId;
   const due = vatReturnDue(period.end, profile.holidays).value.dueDate;
   const e = await evaluate(ctx.tx, c, period, inputs);
-  const id = await store(ctx, row, period, due, inputs, e);
+  const id = await store(ctx, row, period, due, inputs, e, profile);
   const saved = await loadReturnRow(ctx.tx, c, id);
   await vatAudit(ctx.tx, auditOf(ctx, "vat.return.computed", "vat-return",
     id, { periodStart: period.start, version: saved.version,

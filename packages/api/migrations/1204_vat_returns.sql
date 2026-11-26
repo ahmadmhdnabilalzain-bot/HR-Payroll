@@ -14,6 +14,9 @@ CREATE TABLE vat_returns (
   result jsonb NOT NULL,
   document_ids jsonb NOT NULL,
   snapshot_hash text NOT NULL CHECK (snapshot_hash ~ '^[0-9a-f]{64}$'),
+  -- The TRN and legal name the return was computed (and filed) under.
+  trn text NOT NULL,
+  legal_name text NOT NULL,
   filed_on date,
   fta_reference text,
   marked_by uuid,

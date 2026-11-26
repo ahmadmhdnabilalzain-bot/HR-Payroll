@@ -6,7 +6,6 @@ import {
 import { CsvReply, type ReqCtx } from "../http/context";
 import { auditOf, vatAudit } from "./audit";
 import { uploadChecklist } from "./checklist";
-import { getTaxProfile } from "./profile";
 import type { Db } from "../db/db";
 import { ApiError } from "../http/errors";
 import type { DocRow } from "./ledger-read";
@@ -57,15 +56,14 @@ async function returnDocs(tx: Db, companyId: string, row: ReturnRow) {
 /** The return's boxes as JSON or CSV (MFA; the row is loaded first). */
 export async function exportReturn(ctx: ExportCtx)
   : Promise<Vat201Export | CsvReply> {
-  const c = ctx.tenant!.companyId;
-  const ret = toVatReturn(await freshReturn(ctx));
-  const profile = await getTaxProfile(ctx.tx, c);
+  const row = await freshReturn(ctx);
+  const ret = toVatReturn(row);
   const format = await audited(ctx, ret.id, "return");
   if (format === "csv") {
     return new CsvReply(vat201Csv(ret), `vat201-${ret.periodStart}.csv`);
   }
-  return vat201Json(ret, { trn: profile.trn ?? "", legalName:
-    profile.legalName });
+  // As computed and filed, not the profile as it is now (review M2).
+  return vat201Json(ret, { trn: row.trn, legalName: row.legal_name });
 }
 
 /** The supporting document register of the return's period. */
