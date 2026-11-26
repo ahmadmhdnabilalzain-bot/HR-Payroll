@@ -111,13 +111,17 @@ async function refreshReported(tx: Db, companyId: string,
   return n;
 }
 
-async function messages(ctx: Ctx, me: ParticipantRef) {
+/** null: the provider's list could not be read (re-review N3). */
+async function messages(ctx: Ctx, me: ParticipantRef):
+  Promise<unknown[] | null> {
   const c = ctx.tenant!.companyId;
   const [cur] = await ctx.tx.query<{ cursor: string | null }>(
     "SELECT cursor FROM einvoice_cursor WHERE company_id = $1", [c]);
   const got = await ctx.deps.einvoiceProvider.fetchInbound(me,
     cur?.cursor ?? null, INBOUND_PER_SYNC);
-  const list = Array.isArray(got?.messages) ? got.messages : [];
+  if (got === null || typeof got !== "object" ||
+    !Array.isArray(got.messages)) return null;
+  const list: unknown[] = got.messages;
   // More than asked for: take the first ones and keep the old cursor,
   // so nothing is skipped (review M5).
   const capped = list.length > INBOUND_PER_SYNC;
@@ -149,9 +153,15 @@ export async function syncInbound(ctx: Ctx): Promise<SyncResult> {
       { missing: ["einvoicingTin"] });
   }
   const out: SyncResult = { received: 0, duplicates: 0, unreadable: 0,
-    foreign: 0, statusUpdates: 0 };
-  for (const m of await messages(ctx, me)) {
-    const o = await storeOne(ctx, m, [me.id, tinFromTrn(profile.trn)]);
+    foreign: 0, statusUpdates: 0, problems: [] };
+  const list = await messages(ctx, me);
+  // A provider failure: nothing stored, cursor kept, nothing audited.
+  if (list === null) {
+    return { ...out, problems: ["PROVIDER_RESPONSE_INVALID"] };
+  }
+  for (const m of list) {
+    const o = await storeOne(ctx, m as InboundMessage,
+      [me.id, tinFromTrn(profile.trn)]);
     if (o === "duplicate") out.duplicates += 1;
     else out[o] += 1;
   }

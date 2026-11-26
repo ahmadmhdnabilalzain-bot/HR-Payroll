@@ -63,7 +63,7 @@ export const EINV_EXAMPLES: Readonly<Record<string, unknown>> = {
   MatchSuggestions: { einvoiceId: einvoice.id,
     suggestions: [suggestion] },
   SyncResult: { received: 1, duplicates: 0, unreadable: 0, foreign: 0,
-    statusUpdates: 0 },
+    statusUpdates: 0, problems: [] },
   EinvoicingReadiness: readiness,
   Exposure: readiness.exposure.ftaReporting,
 };

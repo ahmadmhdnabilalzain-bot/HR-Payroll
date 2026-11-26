@@ -15,7 +15,7 @@ describe("inbound e-invoices", () => {
     const r = await w.sync();
     expect(r.status, r.text).toBe(200);
     expect(r.body).toEqual({ received: 1, duplicates: 0, unreadable: 0,
-      foreign: 0, statusUpdates: 0 });
+      foreign: 0, statusUpdates: 0, problems: [] });
     const list = await w.hr("GET", "/v1/einvoices?direction=inbound");
     expect(list.body.items).toHaveLength(1);
     expect(list.body.items[0]).toMatchObject({ status: "received",
@@ -162,6 +162,29 @@ describe("inbound e-invoices", () => {
       expect(cp.body.error.detail.problems).toContain(
         "LINE_TREATMENT_MISMATCH");
     });
+
+  for (const bad of [null, "x", { a: 1 }]) {
+    it(`messages ${JSON.stringify(bad)} stores nothing, cursor kept (N3)`,
+      async () => {
+        const w = await einvWorld(`ei-n3-${String(bad).length}`);
+        for (let i = 0; i < 3; i++) {
+          w.fake.deliver(ME, msg(`m-${i}`, canonical(OWN_TRN,
+            { number: `N-${i}` })));
+        }
+        w.fake.messagesOverride = bad;
+        const r = await w.sync();
+        expect(r.status, r.text).toBe(200);
+        expect(r.body).toMatchObject({ received: 0,
+          problems: ["PROVIDER_RESPONSE_INVALID"] });
+        const [row] = await w.ctx.deps.db.query(
+          "SELECT cursor FROM einvoice_cursor WHERE company_id = $1",
+          [w.s.companyId]);
+        expect(row).toBeUndefined();
+        w.fake.messagesOverride = undefined;
+        expect((await w.sync()).body).toMatchObject({ received: 3,
+          problems: [] });
+      });
+  }
 
   it("inbound_html_is_data", async () => {
     const w = await einvWorld("ei5");

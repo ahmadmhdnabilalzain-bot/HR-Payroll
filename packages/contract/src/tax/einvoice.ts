@@ -141,11 +141,20 @@ export const SendHeaders = z.object({
     "took is not issued twice."),
 });
 
+/**
+ * Why a sync did less than asked. PROVIDER_RESPONSE_INVALID: the
+ * provider's list could not be read, so nothing was stored and the
+ * cursor was kept (re-review N3).
+ */
+export const SyncProblem = z.enum(["PROVIDER_RESPONSE_INVALID"]);
+export type SyncProblem = z.infer<typeof SyncProblem>;
+
 export const SyncResult = z.object({
   received: z.number().int().min(0),
   duplicates: z.number().int().min(0),
   unreadable: z.number().int().min(0),
   foreign: z.number().int().min(0),
   statusUpdates: z.number().int().min(0),
+  problems: z.array(SyncProblem),
 });
 export type SyncResult = z.infer<typeof SyncResult>;
