@@ -1,4 +1,6 @@
-import type { EInvoice, VatDocumentInput } from "@payroll/contract";
+import { text, type EInvoice, type VatDocumentInput } from
+  "@payroll/contract";
+import { z } from "zod";
 import { fils, participantIdFor } from "@payroll/engine";
 import { toMoney } from "../db/money";
 import { Reply, type ReqCtx } from "../http/context";
@@ -63,41 +65,61 @@ async function precheck(ctx: Ctx, profile: VatProfile, r: EinvRow) {
   return { sender, receiver: participantIdFor(r.buyer.trn), p };
 }
 
-/** A provider that throws (other than our own 409) is unavailable. */
+type Outcome = SendResult | { kind: "invalid" };
+
+/** The provider's answer, parsed strictly before anything is written. */
+const ProviderResult = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("accepted"), messageId: text(1, 200),
+    taxDataReported: z.boolean().nullable() }),
+  z.object({ kind: z.literal("rejected"), errors: z.array(z.object({
+    code: text(1, 100), message: text(0, 300) })).max(50) }),
+  z.object({ kind: z.literal("unavailable") }),
+]);
+
+/**
+ * A provider that throws (other than our own 409) is unavailable; an
+ * answer outside the schema is invalid and stored as a code only.
+ */
 async function call(provider: EInvoiceProvider, e: OutboundEnvelope)
-  : Promise<SendResult> {
+  : Promise<Outcome> {
+  let raw: unknown;
   try {
-    return await provider.send(e);
+    raw = await provider.send(e);
   } catch (err) {
     if (err instanceof ApiError) throw err;
     return { kind: "unavailable" };
   }
+  const r = ProviderResult.safeParse(raw);
+  return r.success ? r.data : { kind: "invalid" };
 }
 
-/** Provider text kept as data: no control or bidi characters. */
-const clip = (s: unknown) => String(s).replace(
-  /[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, "")
-  .slice(0, 300);
+function errorsOf(out: Outcome) {
+  if (out.kind === "rejected") return out.errors;
+  if (out.kind === "unavailable") return [{ code: "PROVIDER_UNAVAILABLE",
+    message: "The provider did not answer; send again later" }];
+  if (out.kind === "invalid") return [{ code: "PROVIDER_RESPONSE_INVALID",
+    message: "The provider's answer could not be read; nothing was " +
+      "recorded from it" }];
+  return [];
+}
+
 
 async function record(ctx: Ctx, r: EinvRow, revision: number,
-  out: SendResult, p: Prepared): Promise<void> {
+  out: Outcome, p: Prepared): Promise<void> {
   const c = ctx.tenant!.companyId;
   let docId: string | null = null;
   if (out.kind === "accepted") {
     docId = ctx.deps.newId();
     if (!await insertRow(ctx, docId, p, "einvoice-sent", r.id)) docId = null;
   }
-  const errors = out.kind === "rejected" ? out.errors.slice(0, 50).map(
-    (x) => ({ code: clip(x.code), message: clip(x.message) }))
-    : out.kind === "unavailable" ? [{ code: "PROVIDER_UNAVAILABLE",
-      message: "The provider did not answer; send again later" }] : [];
+  const errors = errorsOf(out);
   const status = { accepted: "accepted", rejected: "rejected",
-    unavailable: "failed" }[out.kind];
+    unavailable: "failed", invalid: "failed" }[out.kind];
   await ctx.tx.query(`UPDATE einvoices SET status = $3, revision = $4,
       provider_message_id = $5, tax_data_reported = $6,
       provider_errors = $7, vat_document_id = $8, updated_at = $9
     WHERE company_id = $1 AND id = $2`, [c, r.id, status, revision,
-    out.kind === "accepted" ? clip(out.messageId) : null,
+    out.kind === "accepted" ? out.messageId : null,
     out.kind === "accepted" ? out.taxDataReported : null,
     JSON.stringify(errors), docId, ctx.deps.now().toISOString()]);
   if (docId !== null) {

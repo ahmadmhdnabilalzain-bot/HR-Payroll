@@ -83,6 +83,34 @@ describe("outbound e-invoices (fake provider)", () => {
       [`${c.body.id}:1`, `${c.body.id}:1`]);
   });
 
+  for (const [name, res] of [
+    ["accepted with a bad flag", { kind: "accepted", messageId: "p-1",
+      taxDataReported: { x: 1 } }],
+    ["accepted with a string flag", { kind: "accepted", messageId: "p-1",
+      taxDataReported: "maybe" }],
+    ["rejected with a lone surrogate", { kind: "rejected",
+      errors: [{ code: "E1", message: "bad \ud800 field" }] }],
+    ["an unknown kind", { kind: "queued" }],
+  ] as const) {
+    it(`a malformed provider result (${name}) is a failure (I1)`,
+      async () => {
+        const w = await einvWorld(`eo-i1-${name.length}`);
+        const c = await w.create();
+        w.fake.script = [res as never];
+        const r = await w.send(c.body.id, "k-1");
+        expect(r.status, r.text).toBe(200);
+        expect(r.body).toMatchObject({ status: "failed",
+          vatDocumentId: null, providerMessageId: null,
+          providerErrors: [{ code: "PROVIDER_RESPONSE_INVALID" }] });
+        // A retry keeps the revision key, so a provider that did take
+        // the invoice cannot be asked to issue it twice.
+        const again = await w.send(c.body.id, "k-2");
+        expect(again.body.status).toBe("failed");
+        expect(w.fake.sent.map((e) => e.idempotencyKey)).toEqual(
+          [`${c.body.id}:1`, `${c.body.id}:1`]);
+      });
+  }
+
   it("send_prechecks_before_provider", async () => {
     const w = await einvWorld("eo5");
     await w.hr("POST", "/v1/vat/documents", sale(w.v.categories.stdSales));
