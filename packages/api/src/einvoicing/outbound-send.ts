@@ -112,7 +112,12 @@ async function record(ctx: Ctx, r: EinvRow, revision: number,
     docId = ctx.deps.newId();
     if (!await insertRow(ctx, docId, p, "einvoice-sent", r.id)) docId = null;
   }
-  const errors = errorsOf(out);
+  // Accepted but no sale document (a number taken despite the dry run
+  // under the lock): never silent (review M4).
+  const errors = out.kind === "accepted" && docId === null
+    ? [{ code: "LEDGER_DOCUMENT_NOT_CREATED", message: "Accepted by the " +
+      "provider, but the sale document could not be added; add it by " +
+      "hand" }] : errorsOf(out);
   const status = { accepted: "accepted", rejected: "rejected",
     unavailable: "failed", invalid: "failed" }[out.kind];
   await ctx.tx.query(`UPDATE einvoices SET status = $3, revision = $4,
