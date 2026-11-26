@@ -20,7 +20,11 @@ export type DomainEvent =
   | { type: "inbound.received"; itemId: string }
   | { type: "webhook.paused"; endpointId: string }
   | { type: "sso.linked"; userId: string; provider: "google" | "microsoft" }
-  | { type: "employee.created" | "employee.updated"; employeeId: string };
+  | { type: "employee.created" | "employee.updated"; employeeId: string }
+  // Plan 17: the caller names the users (audience, mention, reminder).
+  | { type: "users.notify"; kind: "intranet-news" | "chat-mention" |
+    "assistant-reminder"; userIds: string[]; vars: Record<string, string>;
+    link: { routeId: string; id: string | null } | null };
 
 /**
  * Notifies every recipient, in the caller's transaction (an outbox).

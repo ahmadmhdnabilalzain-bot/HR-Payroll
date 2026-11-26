@@ -34,4 +34,8 @@ export const assistErrors = {
     "comparison.",
   IMPORT_MAPPING_INCOMPLETE: "Choose the columns for employee number, gross " +
     "and net first.",
+  PAGE_SLUG_TAKEN: "Another page already uses this web address. Choose " +
+    "another.",
+  INTRANET_LINK_INVALID: "Links must start with https://.",
+  POST_NOT_DRAFT: "This post is no longer a draft.",
 };

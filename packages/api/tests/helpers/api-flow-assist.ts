@@ -52,9 +52,42 @@ async function parallelFlow(hit: Hitter, f: AssistFlowCtx) {
   await hit("downloadParallelRun", f.owner, f.c, { id });
 }
 
+const ALL = { allStaff: true, departmentIds: [], employeeIds: [],
+  roles: [] };
+
+async function intranetFlow(hit: Hitter, f: AssistFlowCtx) {
+  const n = await hit("createNews", f.owner, f.c, {}, { title: "Hello",
+    body: "Welcome", audience: ALL, pinned: false });
+  const id = n.body.id as string;
+  await hit("updateNews", f.owner, f.c, { id }, { pinned: true });
+  await hit("publishNews", f.owner, f.c, { id });
+  await hit("listNews", f.emp, f.c);
+  await hit("getNews", f.emp, f.c, { id });
+  await hit("withdrawNews", f.owner, f.c, { id });
+  await hit("createPage", f.owner, f.c, {}, { slug: "leave-policy",
+    title: "Leave policy", body: "Annual leave carries over up to five " +
+      "days.", audience: ALL, isPolicy: true, status: "published" });
+  await hit("updatePage", f.owner, f.c, { slug: "leave-policy" },
+    { title: "Leave policy 2026" });
+  await hit("listPages", f.emp, f.c);
+  await hit("getPage", f.emp, f.c, { slug: "leave-policy" });
+  await hit("listPageVersions", f.owner, f.c, { slug: "leave-policy" });
+  await hit("listDirectory", f.emp, f.c, {}, undefined, { query: "?q=e" });
+  await hit("getMyDirectoryPrefs", f.emp, f.c);
+  await hit("putMyDirectoryPrefs", f.emp, f.c, {}, { showEmail: true,
+    showPhone: false, workPhone: null, showBirthday: true,
+    birthday: { month: 3, day: 9 } });
+  await hit("listCelebrations", f.emp, f.c, {}, undefined,
+    { query: "?from=2026-03-01&to=2026-03-31" });
+  const s = await hit("getIntranetSettings", f.owner, f.c);
+  await hit("putIntranetSettings", f.owner, f.c, {}, {
+    showAnniversaries: true, showBirthdays: true, version: s.body.version });
+}
+
 /** One happy-path call per Plan 17 route (each task appends). */
 export async function assistFlow(hit: Hitter, f: AssistFlowCtx)
   : Promise<void> {
   await importFlow(hit, f);
   await parallelFlow(hit, f);
+  await intranetFlow(hit, f);
 }

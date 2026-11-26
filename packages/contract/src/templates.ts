@@ -109,6 +109,29 @@ export const TEMPLATES: Record<NotificationKind, Template> = {
       body: "رمز التحقق هو {code}. ينتهي خلال 10 دقائق. لا تشاركه مع " +
         "أحد." },
     arReviewed: false, whatsappTemplate: "verify_code_v1" },
+  "intranet-news": {
+    vars: { title: TEXT },
+    en: { subject: "Company news: {title}",
+      body: "New company news: {title}. Open the app to read it." },
+    ar: { subject: "أخبار الشركة: {title}",
+      body: "خبر جديد من الشركة: {title}. افتح التطبيق لقراءته." },
+    arReviewed: false, whatsappTemplate: null },
+  "chat-mention": {
+    vars: { author: TEXT, channel: TEXT },
+    en: { subject: "{author} mentioned you",
+      body: "{author} mentioned you in {channel}. Open the app to " +
+        "read it." },
+    ar: { subject: "أشار إليك {author}",
+      body: "أشار إليك {author} في {channel}. افتح التطبيق لقراءة " +
+        "الرسالة." },
+    arReviewed: false, whatsappTemplate: null },
+  "assistant-reminder": {
+    vars: { requester: TEXT, message: TEXT },
+    en: { subject: "Reminder from {requester}",
+      body: "{requester} sent you a reminder: {message}" },
+    ar: { subject: "تذكير من {requester}",
+      body: "أرسل إليك {requester} تذكيرًا: {message}" },
+    arReviewed: false, whatsappTemplate: null },
 };
 
 const CopySchema = z.object({ subject: z.string(), body: z.string() });

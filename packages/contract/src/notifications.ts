@@ -4,7 +4,9 @@ import { Id, Lang, listOf, Timestamp } from "./primitives";
 export const NotificationKind = z.enum(["approval-pending",
   "approval-closed", "leave-requested", "leave-decided",
   "payslip-available", "inbound-received", "webhook-paused",
-  "security-sso-linked", "channel-verify-code"]);
+  "security-sso-linked", "channel-verify-code",
+  // Plan 17: intranet news, chat mentions, assistant reminders.
+  "intranet-news", "chat-mention", "assistant-reminder"]);
 export type NotificationKind = z.infer<typeof NotificationKind>;
 
 export const Channel = z.enum(["in-app", "email", "whatsapp"]);

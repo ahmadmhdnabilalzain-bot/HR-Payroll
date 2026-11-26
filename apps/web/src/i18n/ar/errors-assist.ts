@@ -35,4 +35,7 @@ export const assistErrors: Record<keyof typeof en, string> = {
   IMPORT_KIND_MISMATCH: "اختر استيرادًا لنتائج الرواتب لإجراء المقارنة.",
   IMPORT_MAPPING_INCOMPLETE: "اختر أعمدة رقم الموظف والإجمالي والصافي " +
     "أولًا.",
+  PAGE_SLUG_TAKEN: "تستخدم صفحة أخرى هذا العنوان. اختر عنوانًا آخر.",
+  INTRANET_LINK_INVALID: "يجب أن تبدأ الروابط بـ https://‎.",
+  POST_NOT_DRAFT: "لم يعد هذا المنشور مسودة.",
 };

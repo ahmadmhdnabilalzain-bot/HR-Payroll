@@ -85,6 +85,17 @@ current in each task's commit, so the adaptations survive an early end.
   `-`). The parallel-run module's only import under `src/assist/` is
   the audit wrapper (`assistAudit`), which the Global Constraints
   require; the structure scan allows exactly that one.
+- Intranet (Task 5): a `getNews GET /v1/intranet/news/{id}` route is
+  added (the plan's test reads one post; the plan listed none). Plan 13
+  gains three notification kinds (`intranet-news`, `chat-mention`,
+  `assistant-reminder`, no WhatsApp template) and one domain event
+  `users.notify` whose caller names the users; Plan 13's stored
+  preferences are now merged with the defaults so a new kind does not
+  reset a user's saved choices (before, a stored row missing a kind
+  failed to parse and fell back to all defaults). The conformance
+  flow's Plan 17 part runs before Plan 8's exit flow (which revokes the
+  employee's access). News and page bodies are stored as plain text;
+  the web app escapes them.
 - Commit trailers use `Co-Authored-By: Claude Opus 5.5` (the model that
   ran the build, as the session's attribution rule says); the brief
   named Sonnet 5.5.
@@ -96,7 +107,8 @@ current in each task's commit, so the adaptations survive an early end.
 | 1 Import upload, parsing, mapping | 30288b8 | done |
 | 2 Row validation, findings, dry run | f6e1768 | done |
 | 3 Commit, rollback, report | 8d01107 | done; needs security review |
-| 4 Parallel-run comparison | (this commit) | done; needs money review |
+| 4 Parallel-run comparison | d2eeb74 | done; needs money review |
+| 5 Intranet | (this commit) | done |
 
 ## Open concerns
 

@@ -129,6 +129,8 @@ export async function recipientsFor(tx: Db, c: string, e: DomainEvent)
     case "sso.linked": return to(await members(tx, c, [e.userId]),
       { kind: "security-sso-linked", link: null,
         vars: { provider: `provider.${e.provider}` } });
+    case "users.notify": return to(await members(tx, c, e.userIds),
+      { kind: e.kind, vars: e.vars, link: e.link });
     default: return [];
   }
 }

@@ -12,7 +12,10 @@ export async function getPrefs(tx: Db, companyId: string, userId: string)
     `SELECT body FROM notification_prefs
      WHERE company_id = $1 AND user_id = $2`, [companyId, userId]);
   if (r === undefined) return PREF_DEFAULTS;
-  const p = NotificationPrefs.safeParse(r.body);
+  // Kinds added after the row was stored take their defaults (Plan 17).
+  const stored = (r.body ?? {}) as Partial<Prefs>;
+  const p = NotificationPrefs.safeParse({ ...stored,
+    kinds: { ...PREF_DEFAULTS.kinds, ...stored.kinds } });
   return p.success ? p.data : PREF_DEFAULTS;
 }
 

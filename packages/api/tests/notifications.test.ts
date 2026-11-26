@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from "vitest";
+import { NotificationKind } from "@payroll/contract";
 import { emitEvent } from "../src/channels/events";
 import { withTenant } from "../src/db/tenant";
 import {
@@ -91,7 +92,7 @@ describe("notifications", () => {
 
   it("templates are listed for owner and hr", async () => {
     const r = await get(ctx, s.hr, s, "/v1/notification-templates");
-    expect(r.body.items.length).toBe(9);
+    expect(r.body.items.length).toBe(NotificationKind.options.length);
     expect(r.body.items.every((t: { arReviewed: boolean }) =>
       !t.arReviewed)).toBe(true);
     expect((await get(ctx, s.manager, s, "/v1/notification-templates"))

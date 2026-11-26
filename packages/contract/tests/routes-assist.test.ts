@@ -14,6 +14,11 @@ const ASSIST_ROUTE_IDS = [
   "rollbackImport", "discardImport", "getImportReport",
   "createParallelRun", "listParallelRuns", "getParallelRun",
   "downloadParallelRun",
+  "listNews", "getNews", "createNews", "updateNews", "publishNews",
+  "withdrawNews", "listPages", "getPage", "createPage", "updatePage",
+  "listPageVersions", "listDirectory", "getMyDirectoryPrefs",
+  "putMyDirectoryPrefs", "listCelebrations", "getIntranetSettings",
+  "putIntranetSettings",
 ];
 
 describe("ASSIST_ROUTES", () => {

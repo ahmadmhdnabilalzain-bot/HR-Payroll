@@ -2,6 +2,7 @@ import type { z } from "zod";
 import * as findings from "./import-findings";
 import * as imports from "./imports";
 import * as parallel from "./parallel-run";
+import * as intranet from "./intranet";
 
 /** Plan 17's named schemas (OpenAPI components and EXAMPLES keys). */
 const NAMES: [Record<string, unknown>, string[]][] = [
@@ -13,6 +14,11 @@ const NAMES: [Record<string, unknown>, string[]][] = [
   [parallel, ["RuleRef", "CompareLine", "EmployeeComparison",
     "ParallelRunCreate", "ParallelMeasured", "ParallelRunSummary",
     "ParallelRun", "ParallelRunList", "ParallelRunCsv"]],
+  [intranet, ["NewsCreate", "NewsUpdate", "NewsPost", "NewsPostList",
+    "PageCreate", "PageUpdate", "IntranetPage", "IntranetPageList",
+    "PageVersionSummary", "PageVersionList", "DirectoryPrefs",
+    "DirectoryEntry", "DirectoryList", "Celebration", "CelebrationList",
+    "IntranetSettings", "IntranetSettingsUpdate"]],
 ];
 
 export const ASSIST_SCHEMAS: Readonly<Record<string, z.ZodType>> =

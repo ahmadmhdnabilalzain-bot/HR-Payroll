@@ -37,6 +37,7 @@ import {
   ASSIST_ID_KIND,
   ASSIST_KINDS,
   ASSIST_QUERY,
+  ASSIST_SELF,
   ASSIST_SKIP,
   assistFixtures,
   assistPath,
@@ -130,7 +131,8 @@ function visible(role: Role, t: Target | null, kind: Kind): boolean {
 
 function expected(r: RouteDef, role: Role, t: Target | null): number {
   if (!r.roles.includes(role)) return 403;
-  if (SELF_ROUTES.has(r.id) && (role === "owner" || role === "hr")) {
+  if ((SELF_ROUTES.has(r.id) || ASSIST_SELF.has(r.id)) &&
+    (role === "owner" || role === "hr")) {
     return 422;
   }
   const kind = ID_KIND[r.id] ?? null;
@@ -201,8 +203,8 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
   const path = (r: RouteDef, id: string | null) =>
     ID_KIND[r.id] === "employeeQuery"
       ? `${r.path}?from=2026-03-01&to=2026-03-01&employeeId=${id}`
-      : (id === null ? r.path : assistPath(r.path.replace("{id}", id)
-        .replace("{index}", "0"))) +
+      : assistPath(id === null ? r.path : r.path.replace("{id}", id)
+        .replace("{index}", "0")) +
         (r.id === "expensePayouts" ? `?payRunId=${runId}`
           : QUERY[r.id] ?? "");
 

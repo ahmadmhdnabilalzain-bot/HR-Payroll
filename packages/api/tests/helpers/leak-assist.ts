@@ -13,13 +13,44 @@ export const ASSIST_ID_KIND: Record<string, string | null> = {
   listParallelRuns: null,
   getParallelRun: "parallelRun",
   downloadParallelRun: "parallelRun",
+  listNews: null,
+  getNews: "newsPost",
+  listPages: null,
+  getPage: null,
+  listPageVersions: null,
+  listDirectory: null,
+  getMyDirectoryPrefs: null,
+  listCelebrations: null,
+  getIntranetSettings: null,
 };
+
+/** Plan 17 routes about the caller's own employee (owner, hr: 422). */
+export const ASSIST_SELF = new Set(["getMyDirectoryPrefs"]);
+
+const ALL = { allStaff: true, departmentIds: [], employeeIds: [],
+  roles: [] };
+
+/** A published all-staff post and page (every role may read them). */
+async function intranetFixtures(ctx: { app: App }, s: Seeded) {
+  const n = await call(ctx.app, s.hr.token, s.companyId, "POST",
+    "/v1/intranet/news", { title: "Leak news", body: "Hello",
+      audience: ALL, pinned: false });
+  await call(ctx.app, s.hr.token, s.companyId, "POST",
+    `/v1/intranet/news/${n.body.id}/publish`);
+  const p = await call(ctx.app, s.hr.token, s.companyId, "POST",
+    "/v1/intranet/pages", { slug: "leak-policy", title: "Policy",
+      body: "Text", audience: ALL, isPolicy: true, status: "published" });
+  if (p.status !== 201) throw new Error(`page ${p.status} ${p.text}`);
+  return { newsPost: n.body.id as string };
+}
 
 /** Plan 17 GET routes the automatic loops skip (event streams). */
 export const ASSIST_SKIP = new Set<string>([]);
 
 /** Plan 17 query strings. */
-export const ASSIST_QUERY: Record<string, string> = {};
+export const ASSIST_QUERY: Record<string, string> = {
+  listCelebrations: "?from=2026-03-01&to=2026-03-31",
+};
 
 export type AssistIds = Record<string, string>;
 
@@ -44,17 +75,21 @@ export async function assistFixtures(ctx: { app: App }, s: Seeded)
     "/v1/parallel-runs", { importId: pr.body.id,
       period: { year: 2026, month: 3 }, normalHoursPerDay: 8 });
   if (run.status !== 201) throw new Error(`run ${run.status} ${run.text}`);
-  return { importBatch: r.body.id, parallelRun: run.body.id };
+  return { importBatch: r.body.id, parallelRun: run.body.id,
+    ...await intranetFixtures(ctx, s) };
 }
 
-export const ASSIST_KINDS = ["importBatch", "parallelRun"];
+export const ASSIST_KINDS = ["importBatch", "parallelRun", "newsPost"];
+
+/** Fixtures every role may open. */
+const OPEN_KINDS = ["newsPost"];
 
 /** Who may open each Plan 17 fixture (others get 404). */
-export function assistVisible(role: Role, _kind: string): boolean {
-  return role === "owner" || role === "hr";
+export function assistVisible(role: Role, kind: string): boolean {
+  return OPEN_KINDS.includes(kind) || role === "owner" || role === "hr";
 }
 
 /** Extra path parameters some Plan 17 routes take. */
 export function assistPath(path: string): string {
-  return path;
+  return path.replace("{slug}", "leak-policy");
 }
