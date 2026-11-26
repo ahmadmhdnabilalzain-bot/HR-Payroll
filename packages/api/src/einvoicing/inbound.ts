@@ -8,7 +8,7 @@ import { ApiError } from "../http/errors";
 import { auditOf, vatAudit } from "../tax/audit";
 import { requireVatProfile } from "../tax/profile";
 import { dubaiDate } from "../time/dubai";
-import { parseInbound } from "./check";
+import { parseInbound, receivedLineProblems } from "./check";
 import { loadEinvRow } from "./einvoice-read";
 import { suggestionsOf } from "./matching";
 import { ownParticipant } from "./outbound-send";
@@ -80,7 +80,8 @@ async function storeOne(ctx: Ctx, m: InboundMessage,
   const rows = await ctx.tx.query(INSERT, [ctx.deps.newId(),
     ctx.tenant!.companyId, ...values, id,
     parsed.ok ? "unmatched" : null,
-    parsed.ok ? null : JSON.stringify(parsed.codes), ctx.user!.id,
+    JSON.stringify(parsed.ok ? receivedLineProblems(parsed.doc)
+      : parsed.codes), ctx.user!.id,
     ctx.deps.now().toISOString()]);
   if (rows.length === 0) return "duplicate";
   if (!parsed.ok) return "unreadable";

@@ -133,6 +133,36 @@ describe("inbound e-invoices", () => {
       expect(row?.cursor).toBe("205");
     });
 
+  it("received lines are checked and shown; never a stuck sync (M6)",
+    async () => {
+      const w = await einvWorld("ei-m6");
+      const line = { description: "x", quantity: "1", unitPrice: "100.00",
+        net: "100.00", treatment: "zero-rated", vat: "0.00" };
+      w.fake.deliver(ME, msg("m-mixed", canonical(OWN_TRN, { lines: [
+        { ...line, treatment: "standard", vat: "5.00" },
+        { ...line, net: "99.00" }],
+      totals: { net: "199.00", vat: "5.00", gross: "204.00" } })));
+      w.fake.deliver(ME, msg("m-old", canonical(OWN_TRN, { number: "OLD",
+        issueDate: "2010-01-01", transactionDate: "2010-01-01" })));
+      const r = await w.sync();
+      expect(r.body).toMatchObject({ received: 2, unreadable: 0 });
+      const items = (await w.hr("GET", "/v1/einvoices?direction=inbound"))
+        .body.items;
+      const mixed = items.find((x: { number: string }) =>
+        x.number === "SUP-1");
+      expect(mixed.lineProblems).toEqual(["LINE_NET_MISMATCH:1",
+        "LINE_TREATMENT_MISMATCH:1"]);
+      const old = items.find((x: { number: string }) => x.number === "OLD");
+      expect(old.lineProblems).toEqual(["LINE_CHECK_NOT_POSSIBLE"]);
+      const cp = await w.hr("POST",
+        `/v1/einvoices/${mixed.id}/create-purchase`,
+        { categoryId: w.v.categories.stdPurchases,
+          confirmNotDuplicate: true });
+      expect(cp.status).toBe(422);
+      expect(cp.body.error.detail.problems).toContain(
+        "LINE_TREATMENT_MISMATCH");
+    });
+
   it("inbound_html_is_data", async () => {
     const w = await einvWorld("ei5");
     w.fake.deliver(ME, msg("m-h", canonical(OWN_TRN, { supplier: {

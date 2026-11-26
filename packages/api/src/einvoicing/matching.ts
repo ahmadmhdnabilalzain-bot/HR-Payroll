@@ -9,6 +9,7 @@ import { toMoney } from "../db/money";
 import type { ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
 import { auditOf, vatAudit } from "../tax/audit";
+import { loadTaxCategory } from "../tax/categories";
 import { insertVatDocument } from "../tax/ledger";
 import { loadDocRow, type DocRow } from "../tax/ledger-read";
 import { requireVatProfile } from "../tax/profile";
@@ -142,6 +143,17 @@ async function refuseLikelyDuplicate(ctx: Ctx, r: EinvRow): Promise<void> {
     { vatDocumentIds: s.map((x) => x.vatDocumentId) });
 }
 
+/** Every received line has the chosen category's treatment (M6). */
+async function checkTreatment(ctx: ReqCtx<{ categoryId: string }, unknown,
+  { id: string }>, r: EinvRow): Promise<void> {
+  const cat = await loadTaxCategory(ctx.tx, ctx.tenant!.companyId,
+    ctx.body.categoryId);
+  if (r.lines.some((l) => l.treatment !== cat.treatment)) {
+    throw new ApiError("VAT_DOCUMENT_INVALID", undefined,
+      { problems: ["LINE_TREATMENT_MISMATCH"] });
+  }
+}
+
 /** A purchase made from the invoice by a person; claimed VAT undecided. */
 export async function createPurchase(ctx: ReqCtx<{ categoryId: string;
   taxDate?: string; confirmNotDuplicate?: true }, unknown,
@@ -150,6 +162,7 @@ export async function createPurchase(ctx: ReqCtx<{ categoryId: string;
   if (TAKEN.includes(r.match_status ?? "")) {
     throw new ApiError("ALREADY_MATCHED");
   }
+  await checkTreatment(ctx, r);
   const confirmed = ctx.body.confirmNotDuplicate === true;
   if (!confirmed) await refuseLikelyDuplicate(ctx, r);
   const doc = await insertVatDocument(ctx, purchaseOf(r,

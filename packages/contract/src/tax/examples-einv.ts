@@ -47,7 +47,7 @@ const einvoice = {
   precedingInvoiceNumber: null, creditReason: null, status: "draft",
   revision: 1, issueBy: null, providerMessageId: null,
   taxDataReported: null, providerErrors: [], vatDocumentId: null,
-  matchStatus: null, fieldNote: EINVOICE_FIELD_NOTE,
+  matchStatus: null, lineProblems: [], fieldNote: EINVOICE_FIELD_NOTE,
   providerNote: EINVOICE_PROVIDER_NOTE,
 };
 

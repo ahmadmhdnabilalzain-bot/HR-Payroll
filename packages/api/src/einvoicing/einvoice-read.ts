@@ -36,6 +36,7 @@ export interface EinvRow {
   provider_errors: EInvoice["providerErrors"];
   vat_document_id: string | null;
   match_status: EInvoice["matchStatus"];
+  raw_errors: string[] | null;
 }
 
 const m = (v: bigint) => toMoney(fils(BigInt(v)));
@@ -52,7 +53,9 @@ export function toEInvoice(r: EinvRow): EInvoice {
     providerMessageId: r.provider_message_id,
     taxDataReported: r.tax_data_reported,
     providerErrors: r.provider_errors, vatDocumentId: r.vat_document_id,
-    matchStatus: r.match_status, fieldNote: EINVOICE_FIELD_NOTE,
+    matchStatus: r.match_status,
+    lineProblems: r.status === "received" ? r.raw_errors ?? [] : [],
+    fieldNote: EINVOICE_FIELD_NOTE,
     providerNote: EINVOICE_PROVIDER_NOTE };
 }
 

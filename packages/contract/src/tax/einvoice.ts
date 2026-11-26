@@ -118,6 +118,8 @@ export const EInvoice = z.object({
   providerErrors: z.array(ProviderError),
   vatDocumentId: Id.nullable(),
   matchStatus: MatchStatus.nullable(),
+  /** Received invoices: line checks (codes), shown, never applied. */
+  lineProblems: z.array(z.string()),
   fieldNote: z.literal(EINVOICE_FIELD_NOTE),
   providerNote: z.literal(EINVOICE_PROVIDER_NOTE),
 });

@@ -29,6 +29,21 @@ function lineProblems(l: EInvoiceLine, i: number, treatment: VatTreatment,
   return out;
 }
 
+/**
+ * Line checks of a received invoice against its first line's
+ * treatment (review M6); a date no VAT pack covers is noted, never
+ * thrown, so one invoice cannot stop a sync.
+ */
+export function receivedLineProblems(d: EInvoiceCanonical): string[] {
+  try {
+    const treatment = d.lines[0]!.treatment;
+    return d.lines.flatMap((l, i) => lineProblems(l, i, treatment,
+      d.transactionDate));
+  } catch {
+    return ["LINE_CHECK_NOT_POSSIBLE"];
+  }
+}
+
 /** Net, VAT and gross summed over the lines (never entered). */
 export function totalsOf(lines: readonly EInvoiceLine[]) {
   const net = lines.reduce((n, l) => n + parseAed(l.net), 0n);
