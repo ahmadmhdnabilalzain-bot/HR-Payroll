@@ -55,4 +55,10 @@ export const talentErrors: Record<keyof typeof en, string> = {
   KUDOS_SELF: "لا يمكنك إرسال شكر لنفسك.",
   KUDOS_RECIPIENT_INVALID: "يمكن إرسال الشكر للزملاء الحاليين فقط.",
   KUDOS_VALUE_UNKNOWN: "اختر إحدى قيم شركتك.",
+  SURVEY_NOT_DRAFT: "فُتح هذا الاستبيان ولم يعد بالإمكان تعديله.",
+  SURVEY_NOT_OPEN: "هذا الاستبيان غير مفتوح للإجابة.",
+  SURVEY_NOT_CLOSED: "تظهر النتائج فقط بعد إغلاق الاستبيان.",
+  ALREADY_RESPONDED: "أجبت عن هذا الاستبيان بالفعل.",
+  SURVEY_EMPTY_AUDIENCE: "لا يوجد زميل حالي له حساب ضمن جمهور هذا " +
+    "الاستبيان.",
 };

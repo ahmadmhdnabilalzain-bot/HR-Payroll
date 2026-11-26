@@ -6,6 +6,7 @@ import { TALENT_OKR_ROUTES } from "./routes-talent-okr";
 import { TALENT_POLICY_ROUTES } from "./routes-talent-policy";
 import { TALENT_ORG_ROUTES } from "./routes-talent-org";
 import { TALENT_SETTINGS_ROUTES } from "./routes-talent-settings";
+import { TALENT_SURVEY_ROUTES } from "./routes-talent-surveys";
 import { TALENT_TRAINING_ROUTES } from "./routes-talent-training";
 
 /** Plan 10's routes (performance, learning, talent), in task order. */
@@ -18,4 +19,5 @@ export const TALENT_ROUTES: readonly RouteDef[] = [
   ...TALENT_BONUS_ROUTES,
   ...TALENT_TRAINING_ROUTES,
   ...TALENT_POLICY_ROUTES,
+  ...TALENT_SURVEY_ROUTES,
 ];

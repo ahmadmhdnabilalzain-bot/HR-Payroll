@@ -8,6 +8,7 @@ import * as okr from "./okr";
 import * as org from "./org";
 import * as policy from "./policy-ack";
 import * as skills from "./skills";
+import * as surveys from "./surveys";
 import * as settings from "./talent-settings";
 import * as training from "./training";
 
@@ -56,4 +57,7 @@ export const TALENT_SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...named(policy, ["LibraryVersionHistoryItem", "LibraryVersionHistory",
     "PolicyAckDocument", "PolicyAckOverview", "AckDueItem", "AckDueList"]),
   ...named(kudos, ["KudosCreate", "Kudos", "KudosFeed", "KudosHide"]),
+  ...named(surveys, ["SurveyQuestion", "SurveyCreate", "SurveyUpdate",
+    "Survey", "SurveyList", "SurveyResponseCreate", "SurveyReceipt",
+    "EnpsSummary", "QuestionResult", "GroupResult", "SurveyResults"]),
 };

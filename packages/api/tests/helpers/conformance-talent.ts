@@ -240,6 +240,24 @@ async function policyFlow(f: TalentFlowCtx) {
   await hit("hideKudos", owner, c, { id: k.body.id }, { reason: "Test" });
 }
 
+/** Task 9: a survey from draft to results. */
+async function surveyFlow(f: TalentFlowCtx) {
+  const { hit, owner, emp, c } = f;
+  const v = await hit("createSurvey", owner, c, {}, { title: "Pulse",
+    questions: [{ id: "q1", text: "Recommend us?", kind: "enps" }],
+    audience: { allStaff: true, departmentIds: [], employeeIds: [],
+      roles: [] } });
+  const id = v.body.id as string;
+  await hit("updateSurvey", owner, c, { id }, { title: "March pulse" });
+  await hit("openSurvey", owner, c, { id });
+  await hit("listSurveys", emp, c);
+  await hit("getSurvey", emp, c, { id });
+  await hit("respondSurvey", emp, c, { id },
+    { answers: [{ questionId: "q1", value: 9 }] });
+  await hit("closeSurvey", owner, c, { id });
+  await hit("getSurveyResults", owner, c, { id });
+}
+
 /** One happy-path call per Plan 10 route, in a working order. */
 export async function talentFlow(fin: TalentFlowIn): Promise<void> {
   const me = await staff(fin, 1);
@@ -250,4 +268,5 @@ export async function talentFlow(fin: TalentFlowIn): Promise<void> {
   await appraisalFlow(f, scaleId);
   await trainingFlow(f);
   await policyFlow(f);
+  await surveyFlow(f);
 }

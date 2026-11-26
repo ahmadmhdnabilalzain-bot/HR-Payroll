@@ -36,6 +36,22 @@ export interface TalentSeeded {
   kudosId: string;
   /** A policy for all staff that asks for acknowledgement. */
   libraryId: string;
+  /** A closed all-staff survey with one response (the employee's). */
+  surveyId: string;
+}
+
+/** A pulse survey, answered by the employee user, then closed. */
+async function seedSurvey(ctx: Ctx, s: Seeded) {
+  const hit = talentHit(ctx, s);
+  const v = await must(hit(s.hr, "POST", "/v1/surveys", { title: "Pulse",
+    questions: [{ id: "q1", text: "Recommend us?", kind: "enps" }],
+    audience: { allStaff: true, departmentIds: [], employeeIds: [],
+      roles: [] } }), 201);
+  await must(hit(s.hr, "POST", `/v1/surveys/${v.id}/open`), 200);
+  await must(hit(s.employee, "POST", `/v1/surveys/${v.id}/responses`,
+    { answers: [{ questionId: "q1", value: 7 }] }), 201);
+  await must(hit(s.hr, "POST", `/v1/surveys/${v.id}/close`), 200);
+  return v.id as string;
 }
 
 /** A policy document and one kudos. */
@@ -217,5 +233,6 @@ export async function seedTalent(ctx: Ctx, s: Seeded)
     objectiveId: obj.id, kpiId: kpi.id, cycleId: cyc.cycleId, appraisalId,
     peers, closedCycleId: cyc.cycleId,
     proposalId: await seedBonus(ctx, s, cyc.cycleId),
-    ...await seedTraining(ctx, s), ...await seedPolicyKudos(ctx, s) };
+    ...await seedTraining(ctx, s), ...await seedPolicyKudos(ctx, s),
+    surveyId: await seedSurvey(ctx, s) };
 }

@@ -109,7 +109,7 @@ describe("wfh settings and notice", () => {
       "library_documents.title", "library_documents.title_ar",
       // Plan 10: succession plan, objective and KPI titles.
       "succession_plans.title", "objectives.title", "kpis.title",
-      "courses.title", "courses.title_ar"]);
+      "courses.title", "courses.title_ar", "surveys.title"]);
     const cols = await ctx.deps.db.query<{ table_name: string;
       column_name: string }>(`SELECT table_name, column_name
       FROM information_schema.columns

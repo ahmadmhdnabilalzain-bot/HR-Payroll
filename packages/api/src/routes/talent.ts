@@ -7,6 +7,7 @@ import { registerTalentOkrRoutes } from "./talent-okr";
 import { registerTalentOrgRoutes } from "./talent-org";
 import { registerTalentPolicyRoutes } from "./talent-policy";
 import { registerTalentSettingsRoutes } from "./talent-settings";
+import { registerTalentSurveyRoutes } from "./talent-surveys";
 import { registerTalentTrainingRoutes } from "./talent-training";
 
 /** Plan 10's routes (the contract's TALENT_ROUTES). */
@@ -19,4 +20,5 @@ export function registerTalentRoutes(app: App, deps: AppDeps): void {
   registerTalentBonusRoutes(app, deps);
   registerTalentTrainingRoutes(app, deps);
   registerTalentPolicyRoutes(app, deps);
+  registerTalentSurveyRoutes(app, deps);
 }

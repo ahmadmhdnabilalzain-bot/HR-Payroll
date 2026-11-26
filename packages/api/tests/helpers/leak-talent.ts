@@ -39,6 +39,9 @@ export const TALENT_ID_KIND: Record<string, string | null> = {
   getPolicyAckOverview: null,
   listMyAcknowledgementsDue: null,
   listKudos: null,
+  listSurveys: null,
+  getSurvey: "survey",
+  getSurveyResults: "survey",
 };
 
 /** Query strings Plan 10's GET routes need. */
@@ -54,6 +57,7 @@ const FIXTURE: Record<string, keyof TalentSeeded> = {
   cycle: "cycleId",
   appraisal: "appraisalId",
   library: "libraryId",
+  survey: "surveyId",
 };
 
 export const TALENT_KINDS = Object.keys(FIXTURE);
@@ -71,7 +75,8 @@ export function talentVisible(role: Role, kind: string): boolean {
   // user, the manager's direct report).
   // The seeded appraisal is report's, managed by the manager user.
   // The seeded policy is for all staff.
-  return ["objective", "kpi", "cycle", "appraisal", "library"]
+  // The seeded survey invited every member with a login.
+  return ["objective", "kpi", "cycle", "appraisal", "library", "survey"]
     .includes(kind);
 }
 

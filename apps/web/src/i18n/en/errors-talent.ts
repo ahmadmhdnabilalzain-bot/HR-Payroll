@@ -59,4 +59,11 @@ export const talentErrors = {
   KUDOS_SELF: "You cannot send kudos to yourself.",
   KUDOS_RECIPIENT_INVALID: "Kudos can go only to current colleagues.",
   KUDOS_VALUE_UNKNOWN: "Choose one of your company's values.",
+  SURVEY_NOT_DRAFT: "This survey has been opened and can no longer be " +
+    "edited.",
+  SURVEY_NOT_OPEN: "This survey is not open for answers.",
+  SURVEY_NOT_CLOSED: "Results appear only after the survey closes.",
+  ALREADY_RESPONDED: "You have already answered this survey.",
+  SURVEY_EMPTY_AUDIENCE: "No current colleague with a login is in this " +
+    "survey's audience.",
 };

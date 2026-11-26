@@ -100,6 +100,23 @@ source-cited, with an open API and Arabic from the start.
   Build report: `docs/superpowers/plans/plan-6-build-report.md`.
   Tasks 2, 3 and 6 (approvals, untrusted files, money) await their
   security review.
+- **Plan 10 API (performance, learning, talent) is built** on worktree
+  branch `api-plan-10` (not pushed; build report
+  `docs/superpowers/plans/plan-10-build-report.md`). 75 routes in
+  `TALENT_ROUTES` (joined through `ROUTE_GROUPS`), migrations 1001 to
+  1009 (the runner now orders three- and four-digit names
+  numerically). The 14 features: KPI and OKR tracking linked to Plan 8
+  goals; appraisal cycles with self, manager and optional 360 peer
+  reviews; company rating scales; the calibration view; bonus
+  proposals from the company's own plan into pay inputs (proposal
+  only); a training catalogue and assignments; certifications with
+  expiry alerts; mandatory-training status by job title, department
+  or person (company rules, not law); policy version history and
+  acknowledgement tracking on the Plan 7 library; pulse surveys and
+  eNPS with anonymity thresholds and results by team; a kudos feed;
+  a skills matrix; succession readiness; an org chart. The per-task
+  reviews of Task 6 (money) and Task 9 (privacy) and the whole-branch
+  review have not been run.
 - Branch: `claude/quirky-wozniak-b7xkvr`. No pull request.
 
 ## Run it
@@ -211,6 +228,8 @@ engine refuses to run without an explicit value.
 | Plan 8 schemas | `src/tasks.ts`, `hiring.ts`, `offers.ts`, `onboarding.ts`, `exits.ts`, `goals.ts`, `errors-hr.ts`, `registry-hr.ts`, `examples-hr.ts` |
 | Routes (75; Plan 6's 25 in `routes-expenses.ts`) | `src/route-def.ts`, `src/routes*.ts` |
 | Plan 6 schemas | `src/approvals.ts`, `receipts.ts`, `expense-policy.ts`, `expenses.ts`, `expense-reports.ts`, `registry-expenses.ts`, `examples-expenses.ts` |
+| Plan 10 schemas (talent) | `src/talent-settings.ts`, `org.ts`, `skills.ts`, `okr.ts`, `appraisals.ts`, `calibration.ts`, `bonus.ts`, `training.ts`, `certifications.ts`, `policy-ack.ts`, `kudos.ts`, `surveys.ts`, `errors-talent.ts`, `registry-talent.ts`, `examples-talent*.ts` |
+| Routes (Plan 10's 75 in `routes-talent*.ts`; `ROUTE_GROUPS` in `routes.ts`) | `src/routes-talent.ts` |
 | Registry, examples, OpenAPI | `src/registry.ts`, `src/examples*.ts`, `src/openapi.ts`, `src/write-openapi.ts` |
 
 ## API layout (`packages/api`)
@@ -245,6 +264,7 @@ engine refuses to run without an explicit value.
 | Letter templates, merge, letters | `src/letters/`, `migrations/073`, `074` |
 | PDF rendering (Chrome port) | `src/pdf/` (`pnpm letters:sample` writes `out/letters/`) |
 | Emiratisation report | `src/emiratisation/`, `migrations/075` |
+| Plan 10 talent (settings, scales, org chart, skills, succession, OKRs, appraisals, calibration, bonus proposals, training, certifications, policy acknowledgements, kudos, surveys) | `src/talent/`, `src/routes/talent*.ts`, `src/audit/allowlist-talent.ts`, `migrations/1001` to `1009` |
 
 ## Known limits and open questions
 
@@ -283,6 +303,22 @@ engine refuses to run without an explicit value.
   limit on shift days) will change timesheet overtime numbers; the
   API consumes whatever the engine returns. `apps/web` typecheck was
   already red against the merged Plan 3 contract and is not fixed here.
+
+- Plan 10 limits: no web screens; no scheduler or notifications
+  (overdue, due-soon and expiry are computed on read on the Dubai
+  date). Survey anonymity holds inside the product only: a database
+  operator could try to link responses by storage order
+  (`ANONYMITY_NOTE`). Bonus is a proposal only: HR pastes the
+  generated entry into a pay run and marks it included; no pay code
+  reads proposals; the SIF bucket `otherAllowances` is unsourced.
+  Training completions can be self-reported until HR verifies.
+  Thresholds, validity periods, due windows, scales and bonus
+  percentages are product defaults or company rules, never law. No
+  Arabic native review of the new strings (marked NEEDS NATIVE
+  REVIEW). Ruled out (Ruling 31): any AI, pay from evidence, forced
+  ranking, course hosting and SCORM, training bonds, sector licence
+  packs, policy Q and A, survey free text, push and email reminders,
+  PDPL retention for reviews and surveys.
 
 - Plan 3 limits: nothing on `NOT_COMPUTED_PAY` is computed (proration
   for partial months, overtime premiums, unpaid leave deductions,
@@ -403,7 +439,7 @@ needs checking against official sources before anything is built on it.
 | 7 | Documents, letters, Emiratisation | engine merged; API built on branch `api-plan-7` (report `plan-7-build-report.md`), not merged |
 | 8 | Hiring, tasks, exit flow | engine part merged; API build running |
 | 9 | Time, attendance, leave policies, WFH | engine part merged (review running); API build running |
-| 10 | Performance, learning, surveys | planned; waits for 7 and 8 |
+| 10 | Performance, learning, surveys | API built on branch `api-plan-10` (report `plan-10-build-report.md`); reviews of Tasks 6 and 9 and the whole branch pending |
 | 11 | Owner view, pre-pay gate, evidence | deadline and preview engine merged; API waits for 5, 6, 7 |
 | 12 | VAT, corporate tax, e-invoicing | engine merged, reviewed, fixed; API waits for Plan 6 |
 | 13 | Channels and integrations | planned; waits for Plan 6 |

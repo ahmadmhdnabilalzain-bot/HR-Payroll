@@ -41,11 +41,25 @@ const TALENT_ROUTE_IDS = [
   // Task 8: policy acknowledgement tracking and kudos
   "listLibraryVersions", "getPolicyAckOverview",
   "listMyAcknowledgementsDue", "listKudos", "postKudos", "hideKudos",
+  // Task 9: pulse surveys and eNPS
+  "listSurveys", "createSurvey", "getSurvey", "updateSurvey", "openSurvey",
+  "closeSurvey", "respondSurvey", "getSurveyResults",
 ];
 
 describe("TALENT_ROUTES", () => {
   it("ids are exactly the planned list, in order", () => {
     expect(TALENT_ROUTES.map((r) => r.id)).toEqual(TALENT_ROUTE_IDS);
+  });
+  it("has 75 routes (5 + 10 + 9 + 10 + 4 + 9 + 14 + 6 + 8)", () => {
+    expect(TALENT_ROUTES.length).toBe(75);
+    expect(TALENT_ROUTE_IDS.length).toBe(75);
+  });
+  it("survey results and calibration are owner and hr only", () => {
+    for (const id of ["getSurveyResults", "getCalibration",
+      "getPolicyAckOverview", "listSuccessionPlans"]) {
+      expect(TALENT_ROUTES.find((r) => r.id === id)?.roles, id)
+        .toEqual(["owner", "hr"]);
+    }
   });
   it("every talent route is a tenant route and none deletes", () => {
     for (const r of TALENT_ROUTES) {

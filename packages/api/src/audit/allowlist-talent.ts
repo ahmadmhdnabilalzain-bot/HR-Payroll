@@ -31,4 +31,7 @@ export const TALENT_AUDIT_CHECKS: Record<string, Check> = {
   // Kudos: how many recipients and whether a company value was tagged.
   recipientCount: (v) => Number.isSafeInteger(v),
   withValue: (v) => typeof v === "boolean",
+  // Surveys: counts only (no response is ever audited).
+  invitedCount: (v) => Number.isSafeInteger(v),
+  responseCount: (v) => Number.isSafeInteger(v),
 };

@@ -52,6 +52,7 @@ export * from "./training";
 export * from "./certifications";
 export * from "./policy-ack";
 export * from "./kudos";
+export * from "./surveys";
 export * from "./routes";
 export { ALL_ROLES, DECIDERS, OWNER, PAYROLL } from "./route-def";
 export * from "./registry";

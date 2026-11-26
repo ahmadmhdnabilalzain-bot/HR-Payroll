@@ -8,7 +8,7 @@ import {
   SEED_PLAN,
   talentHit,
 } from "./seed-talent";
-import { makeApp } from "./test-app";
+import { call, makeApp } from "./test-app";
 import type { DbPair } from "./test-db";
 
 /** Plan 10 races that pglite cannot show (one transaction at a time). */
@@ -36,4 +36,24 @@ export function pgTalentConcurrencyCases(open: () => Promise<DbPair>)
         "SELECT 1 FROM bonus_proposals WHERE cycle_id = $1", [c.cycleId]);
       expect(rows.length).toBe(c.appraisals.size);
     });
+
+  it("one survey answered twice at once: one response", async () => {
+    const pair = await open();
+    const ctx = await makeApp({ db: pair.db });
+    const s = await seedCompany(ctx, "surveyrace");
+    const hit = talentHit(ctx, s);
+    const v = await must(hit(s.hr, "POST", "/v1/surveys", { title: "P",
+      questions: [{ id: "q1", text: "Ok?", kind: "yes-no" }],
+      audience: { allStaff: true, departmentIds: [], employeeIds: [],
+        roles: [] } }), 201);
+    await must(hit(s.hr, "POST", `/v1/surveys/${v.id}/open`), 200);
+    const body = { answers: [{ questionId: "q1", value: 1 }] };
+    const rs = await Promise.all([1, 2].map(() => call(ctx.app,
+      s.employee.token, s.companyId, "POST",
+      `/v1/surveys/${v.id}/responses`, body)));
+    expect(rs.map((r) => r.status).sort()).toEqual([201, 409]);
+    const rows = await pair.admin.query(
+      "SELECT 1 FROM survey_responses WHERE survey_id = $1", [v.id]);
+    expect(rows.length).toBe(1);
+  });
 }
