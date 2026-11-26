@@ -16,8 +16,14 @@ import { registerAuditRoutes } from "./routes/audit";
 import { registerUserRoutes } from "./routes/users";
 import { registerTimeRoutes } from "./routes/time-index";
 import { registerHrRoutes } from "./routes/hr";
-import { registerExpenseApp, type ExpenseAppOpts } from "./expense-app";
 import { registerTaxApp } from "./tax/register";
+import {
+  DEFAULT_SUBJECTS,
+  registerExpenseApp,
+  type ExpenseAppOpts,
+} from "./expense-app";
+import { handlerMap } from "./approvals/subjects";
+import { registerChannelApp } from "./channel-app";
 import { registerDocumentApp } from "./document-app";
 
 function internalLine(err: unknown): Record<string, unknown> {
@@ -53,6 +59,8 @@ export function createApp(deps: AppDeps, opts: ExpenseAppOpts = {}): App {
     const r = toErrorResponse(err, c.get("requestId"));
     if (r.status >= 500) deps.log({ requestId: c.get("requestId"),
       ...internalLine(err) });
+    const wait = (err as { retryAfterSeconds?: unknown }).retryAfterSeconds;
+    if (typeof wait === "number") c.header("Retry-After", String(wait));
     return c.json(r.body, r.status as 500);
   });
   app.notFound((c) => {
@@ -74,5 +82,7 @@ export function createApp(deps: AppDeps, opts: ExpenseAppOpts = {}): App {
   registerExpenseApp(app, deps, opts);
   registerTaxApp(app, deps);
   registerDocumentApp(app, deps);
+  registerChannelApp(app, deps,
+    handlerMap(opts.subjects ?? DEFAULT_SUBJECTS));
   return app;
 }

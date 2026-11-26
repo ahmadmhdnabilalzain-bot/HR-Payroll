@@ -27,6 +27,7 @@ import { createTestDb } from "./test-db";
 import { FakeEInvoiceProvider } from
   "../../src/einvoicing/fake-provider";
 import type { EInvoiceProvider } from "../../src/einvoicing/provider";
+import { fakeChannels, type FakeChannels } from "./fake-channels";
 
 export const TEST_KEK = new Uint8Array(32).fill(7);
 export const PASSWORD = "correct horse battery staple";
@@ -50,6 +51,8 @@ export interface AppOpts {
   subjects?: SubjectHandler[];
   /** Receipt reader (default: the null reader). */
   reader?: ReceiptReader;
+  /** Channel fakes (default: every provider configured). */
+  channels?: FakeChannels;
   /** Letter renderer (default: the readable text renderer). */
   pdf?: PdfRenderer;
   /** Blob store (default: a fresh memory store). */
@@ -71,6 +74,7 @@ export async function makeApp(opts: AppOpts = {}) {
   let n = 0x1000;
   const logs: Record<string, unknown>[] = [];
   const rand = (k: number) => new Uint8Array(randomBytes(k));
+  const fakes = opts.channels ?? fakeChannels();
   const deps: AppDeps = {
     db: opts.db ?? await createTestDb(),
     now: () => clock.now,
@@ -85,11 +89,12 @@ export async function makeApp(opts: AppOpts = {}) {
     blobs: opts.blobs ?? memoryBlobStore(),
     receiptReader: opts.reader ?? nullReceiptReader,
     einvoiceProvider: opts.provider ?? new FakeEInvoiceProvider(),
+    channels: fakes.ports,
     pdf: opts.pdf ?? textPdfRenderer(),
   };
   const app = createApp(deps, opts.subjects === undefined ? {}
     : { subjects: opts.subjects });
-  return { app, deps, clock, logs };
+  return { app, deps, clock, logs, fakes };
 }
 
 export interface Res {

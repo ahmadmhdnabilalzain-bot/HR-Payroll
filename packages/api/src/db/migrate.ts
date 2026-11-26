@@ -6,27 +6,28 @@ import type { Db } from "./db";
 export const MIGRATIONS_DIR = join(import.meta.dirname, "..", "..",
   "migrations");
 
-/** Three or four digits (Plan 12 uses 1201 to 1208), then a name. */
-const NAME = /^\d{3,4}_[a-z0-9_]+\.sql$/;
+/** Three or four digits (plans 10 to 13 use four), then a name. */
+const NAME = /^(\d{3,4})_[a-z0-9_]+\.sql$/;
 
-/** Numeric order of the leading number: 604 runs before 1201. */
-export function byNumber(a: string, b: string): number {
-  const n = (f: string) => Number.parseInt(f, 10);
-  return n(a) - n(b) || (a < b ? -1 : a > b ? 1 : 0);
-}
+const number = (f: string) => parseInt(f, 10);
+
+/** Numeric order (601 before 1301), then by name. */
+const byNumber = (a: string, b: string) =>
+  number(a) - number(b) || (a < b ? -1 : a > b ? 1 : 0);
 
 function migrationFiles(dir: string): string[] {
-  const sql = readdirSync(dir).filter((f) => f.endsWith(".sql"))
-    .sort(byNumber);
-  const numbers = sql.map((f) => Number.parseInt(f, 10));
-  for (const [i, f] of sql.entries()) {
-    if (!NAME.test(f) || numbers.indexOf(numbers[i]!) !== i) {
+  const sql = readdirSync(dir).filter((f) => f.endsWith(".sql"));
+  const seen = new Set<number>();
+  for (const f of sql) {
+    // One file per number: two would run in an order nobody chose.
+    if (!NAME.test(f) || seen.has(number(f))) {
       throw new CodedError("MIGRATION_NAME",
-        "migration files are NNN_name.sql or NNNN_name.sql, one per number",
+        "migration files are named NNN_name.sql, one per number",
         { file: f });
     }
+    seen.add(number(f));
   }
-  return sql;
+  return sql.sort(byNumber);
 }
 
 async function applied(db: Db): Promise<Set<string>> {

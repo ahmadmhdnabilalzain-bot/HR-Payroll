@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildOpenApi,
+  CHANNEL_ROUTES,
   ROUTE_GROUPS,
   ROUTES,
   SignedMoney,
@@ -54,10 +55,14 @@ describe("VAT_ROUTES", () => {
       expect(r.method as string, r.id).not.toBe("DELETE");
     }
   });
-  it("join ROUTES as the last group", () => {
+  it("join ROUTES as one group, just before the channels", () => {
     expect(ROUTES).toEqual(ROUTE_GROUPS.flat());
-    expect(ROUTE_GROUPS.at(-1)).toBe(VAT_ROUTES);
-    expect(ROUTES.slice(-VAT_ROUTES.length)).toEqual([...VAT_ROUTES]);
+    const i = ROUTE_GROUPS.indexOf(VAT_ROUTES);
+    expect(i).toBeGreaterThan(0);
+    expect(ROUTE_GROUPS[i + 1]).toBe(CHANNEL_ROUTES);
+    expect(ROUTE_GROUPS.at(-1)).toBe(CHANNEL_ROUTES);
+    const at = ROUTES.indexOf(VAT_ROUTES[0]!);
+    expect(ROUTES.slice(at, at + VAT_ROUTES.length)).toEqual([...VAT_ROUTES]);
     const keys = ROUTES.map((r) => `${r.method} ${r.path}`);
     expect(new Set(keys).size).toBe(keys.length);
   });

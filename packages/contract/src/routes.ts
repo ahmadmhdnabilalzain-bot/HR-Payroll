@@ -1,15 +1,17 @@
 import type { RouteDef } from "./route-def";
 import { ACCOUNT_ROUTES } from "./routes-account";
+import { CHANNEL_ROUTES } from "./routes-channels";
 import { DOCUMENT_ROUTES } from "./routes-documents";
-import { HR_ROUTES } from "./routes-hr";
 import { EXPENSE_ROUTES } from "./routes-expenses";
+import { HR_ROUTES } from "./routes-hr";
 import { PAY_ROUTES } from "./routes-pay";
 import { PEOPLE_ROUTES } from "./routes-people";
 import { LEAVE_ATTENDANCE_ROUTES, TIME_ROUTES } from "./routes-time";
 import { VAT_ROUTES } from "./routes-vat";
 
 export type { Auth, Method, RouteDef } from "./route-def";
-export { DOCUMENT_ROUTES };
+export { CHANNEL_ROUTES } from "./routes-channels";
+export { DOCUMENT_ROUTES, HR_ROUTES, VAT_ROUTES };
 export { LEAVE_ATTENDANCE_ROUTES, TIME_ROUTES } from "./routes-time";
 
 /** Plan 3's and Plan 6's routes. */
@@ -21,11 +23,9 @@ export const CORE_ROUTES: readonly RouteDef[] = [
   ...EXPENSE_ROUTES,
 ];
 
-export { HR_ROUTES, VAT_ROUTES };
-
 /**
- * The route lists in order; each plan appends its own group, so a
- * merge touches one line here.
+ * Route groups, one per plan area, in registration order. A plan adds
+ * its group here; `ROUTES` is their concatenation.
  */
 export const ROUTE_GROUPS: readonly (readonly RouteDef[])[] = [
   CORE_ROUTES,
@@ -33,6 +33,7 @@ export const ROUTE_GROUPS: readonly (readonly RouteDef[])[] = [
   DOCUMENT_ROUTES,
   TIME_ROUTES,
   VAT_ROUTES,
+  CHANNEL_ROUTES,
 ];
 
 /** Every HTTP route of the API. The server registers exactly these. */

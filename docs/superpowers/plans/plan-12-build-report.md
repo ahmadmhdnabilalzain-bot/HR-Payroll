@@ -23,13 +23,14 @@ after Task 11 (`508b135`: Plan 6 with its review fixes, Plan 8).
 | fix | `fix(api): Plan 12 self-review fixes` | done |
 | merge | third merge of `claude/quirky-wozniak-b7xkvr` (Plans 7, 9) | done |
 | review | money review fixes C1, I1 to I6, M1 to M12 (one commit each) | done |
+| merge | fourth merge of `claude/quirky-wozniak-b7xkvr` (Plan 13, Plan 7 and 9 fixes) | done |
 
 All 40 VAT routes are served; `VAT_ROUTES.length` is 40 and the id list
 equals `VAT_ROUTE_IDS`.
 
 ## Tests
 
-- api (after the review fixes): 135 files, 1040 tests, all green (run with `--maxWorkers=2`; with more
+- api (after the fourth merge): 180 files, 1239 tests, all green (one file killed for memory, re-run alone: 14 of 14) (run with `--maxWorkers=2`; with more
   workers the machine kills forks for memory, and each killed file was
   re-run alone and passed). Real PostgreSQL runs (global setup starts a
   throwaway server): `pg-plan12.integration.test.ts` races import x3,
@@ -75,6 +76,19 @@ equals `VAT_ROUTE_IDS`.
   every plan's audit block and checks Plan 12 codes keep their
   statuses. Migrations now apply 001 to 013, 070 to 075, 601 to 605,
   801 to 807, 901 to 908, 1201 to 1208 in numeric order.
+- Fourth merge (`338ce48`: Plan 13 channels, migrations 1301 to 1315,
+  the Plan 7 and 9 review fixes with migration 076): both sides kept in
+  `app.ts`, `deps.ts` (`systemDeps(db, kek, blobs, { channels, pdf })`
+  plus `einvoiceProvider: nullProvider`), `test-app.ts`, the audit
+  allowlist, error, example, registry and index blocks, seed rows and
+  the leak suite. `ROUTE_GROUPS` is CORE, HR, DOCUMENT, TIME, VAT,
+  CHANNEL (channels last); the VAT routes test now checks VAT is one
+  group just before the channels. The migration runner is main's plus
+  the one-file-per-number check (my test kept). `main.ts` keeps
+  migrate, sweep-files, jobs and purge-wfh. Web texts from main plus
+  the Plan 12 codes, no duplicate keys. The audit collision test now
+  covers the channel block too. Migrations run 001-013, 070-076,
+  601-605, 801-807, 901-908, 1201-1208, 1301-1315.
 - Forced-RLS-as-owner check: Plan 12 migrations create tables,
   indexes, policies, grants and one trigger only; none reads or
   updates rows, and there are no background jobs, so the Plan 9 905

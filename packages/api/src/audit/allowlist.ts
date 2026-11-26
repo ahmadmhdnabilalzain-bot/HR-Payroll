@@ -1,5 +1,6 @@
 import { CodedError } from "../coded-error";
 import { TAX_AUDIT_CHECKS } from "../tax/audit-keys";
+import { CHANNEL_AUDIT_CHECKS } from "./allowlist-channels";
 import { DOCUMENT_AUDIT_CHECKS } from "./allowlist-documents";
 import { ISO_DATE, TIME_CHECKS } from "./allowlist-time";
 import { HR_CHECKS } from "./hr-allowlist";
@@ -68,6 +69,7 @@ const CHECKS: Record<string, Check> = {
   ...HR_CHECKS,
   ...EXPENSE_AUDIT_CHECKS,
   ...TAX_AUDIT_CHECKS,
+  ...CHANNEL_AUDIT_CHECKS,
   ...DOCUMENT_AUDIT_CHECKS,
 };
 
