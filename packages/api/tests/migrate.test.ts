@@ -13,7 +13,30 @@ function copyOfMigrations(): string {
   return dir;
 }
 
+const byNumber = (a: string, b: string) =>
+  parseInt(a, 10) - parseInt(b, 10);
+
 describe("migrate", () => {
+  it("migrate_numeric_order: 3- and 4-digit names in number order",
+    async () => {
+      const dir = copyOfMigrations();
+      writeFileSync(join(dir, "1399_late.sql"),
+        "CREATE TABLE late_one (id int);");
+      writeFileSync(join(dir, "13010_x.sql"), "SELECT 1;");
+      const db = await openPglite();
+      await expect(migrate(db, dir)).rejects.toMatchObject(
+        { code: "MIGRATION_NAME" });
+      const ok = copyOfMigrations();
+      writeFileSync(join(ok, "1399_late.sql"),
+        "CREATE TABLE late_one (id int);");
+      const applied = await migrate(db, ok);
+      expect(applied.at(-1)).toBe("1399_late.sql");
+      expect(applied.indexOf("601_approvals.sql"))
+        .toBeLessThan(applied.indexOf("1399_late.sql"));
+      expect(applied).toEqual([...applied].sort(byNumber));
+      await db.close();
+    });
+
   it("applies each file once, in order", async () => {
     const db = await openPglite();
     const first = await migrate(db, MIGRATIONS_DIR);

@@ -59,6 +59,8 @@ them apart is deliberate.
 
 | Date | Call | Reason |
 |---|---|---|
+| 2026-11-26 | Supersedes the runner note in Plan 6 ruling 26: the migration runner accepts three- or four-digit numbers and sorts them numerically (001 to 013, 070 to 075, 601 to 605, 801 to 807, 901 to 908, 1301 to 1309). After main merged into Plan 13: a role step needs the role at decision time on WhatsApp too (`verdictFor`), a named chain approver must be a human member (never an API key's service user), and revoked memberships (Plan 8) get no notices, cannot act through WhatsApp and lose their calendar feeds. | Plan 13 merge; recorded in `plan-13-build-report.md`. |
+| 2026-11-26 | Plan 13 rulings 1 to 36 adopted as written in `docs/superpowers/plans/2026-11-26-plan-13-channels.md`, with the changes in `plan-13-build-report.md` (stricter email-in sender check, no WhatsApp reply after a withdrawal, SSO invites never link an existing account, job-scan RLS policies for the cross-company functions, holidays and deadlines empty until Plans 9 and 11 merge). | Recorded by reference, as for Plan 3. |
 | 2026-11-25 | Lawyer, bank and pilots become an optional verification track, not gates. | Follows the owner's decision above. |
 | 2026-11-25 | Every statutory value in code carries a source URL and a status (`sourced` or `unsourced`); unsourced values have no default. | With no lawyer, checkable sources replace sign-off. |
 | 2026-11-25 | Real customer payroll and any "verified compliant" claim wait until the rules are sourced. The owner decides when. | Wrong pay harms real employees. |
@@ -542,3 +544,54 @@ The owner can overrule any of these. Full list with reasons:
   user to approve their leave; cipher text from before migrations 010
   and 012 is unreadable (no real data existed).
 
+
+## 13. Design direction and skills (2026-11-26)
+
+- Owner: of concepts A, B, C, **C (Northline Pipeline) is the winner**,
+  but "way too far still" from what they want. Round 2 started: three
+  agents push C in different directions (Cinematic, Kinetic Control
+  Room, Fluid Luxe), each browser-checked with screenshots. The owner
+  still picks; web screens wait for that choice.
+- Owner asked whether installed skills are actually used. Standing
+  rule (Claude's call): load the relevant skill before design, merge,
+  review and verification work; name required skills in every agent
+  brief; handover lists which skills each piece of work used.
+- Third-party skills installed from the owner's list (pinned, skill
+  files only, no hooks or MCP): see `docs/third-party-skills.md`.
+  Headroom (prompt proxy) and 21st magic-mcp (needs an account and
+  key) were not installed; owner decision.
+- WPS Resolution 340/2026 primary text is still unread (law-firm
+  summaries only; the legislation portal blocks automated browsers and
+  the MOHRE pages did not load). Day-16 condition sources disagree;
+  nothing is encoded as official. Counsel item.
+
+## 14. Render hosting rules (2026-11-26)
+
+- Owner standing rule: **never touch the owner's other project on
+  Render.** The workspace "My Workspace" (`tea-dbt39oek1f9s73ann1g0`)
+  already holds an unrelated ERP project: web service `manar-erp`
+  (`srv-dbt3bcoae00c739i42gg`), crons `manar-erp-jobs`
+  (`crn-dc2lkpek1f9s738cub4g`) and `manar-erp-einvoicing`
+  (`crn-dc24gqk9v7es73c8hfkg`), repo `ahmadmhdnabilalzain-bot/ERP`.
+  Never update, redeploy, suspend, resume, delete, adopt, rename, query
+  or change environment variables of anything not named `hr-payroll-*`.
+  Blueprints must use `existingResources: create_new` and never `adopt`.
+- Every agent brief that could reach Render must repeat this rule. Read-only
+  listing is the only allowed action on resources not owned by this app.
+- Demo first (owner): a seeded demo database behind the real API, shown
+  to clients; the real production hosting comes later on another plan.
+  Nothing is created on Render until the owner has seen the plan and
+  the cost.
+- 2026-11-26: Owner asked (twice) for a separate Render project. Created
+  Blueprint `hr-payroll` (`exs-dc3urcui0phs738l6ol0`) from `render.yaml`
+  on this branch, project `hr-payroll`, environment `demo`, with one
+  free static placeholder `hr-payroll-demo-site-223y`
+  (`srv-dc3urhajnfac73avp20g`). `autoSync` is OFF on purpose: pushes to
+  `render.yaml` must never create resources by themselves.
+  Every later addition (API, private Postgres, disks, paid plans) needs
+  `plan_blueprint`, the plan and monthly cost shown to the owner, and
+  their yes before `approve_blueprint`. Verified: Render Postgres has no
+  superuser; static sites are free to deploy. Existing `manar-erp`
+  resources were checked before and after and are unchanged.
+- Advisor (owner set it to Fable 5.2 on 2026-11-26): consult it before
+  decisions; it had lapsed for a long stretch and was resumed.

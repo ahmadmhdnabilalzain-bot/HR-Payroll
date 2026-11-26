@@ -1,21 +1,28 @@
 import type { Deadline } from "@payroll/contract";
 
 /**
- * Pure iCalendar writer (RFC 5545): CRLF line ends, lines folded at 75
- * octets, `\`, `;`, `,` and newlines escaped in text values.
+ * iCalendar text (RFC 5545). Plan 13 created the two helpers for its
+ * calendar feeds; Plan 11 adds the deadline calendar on top: CRLF
+ * line ends, lines folded at 75 octets, `\`, `;`, `,` and newlines
+ * escaped in text values.
  */
-export function escapeText(s: string): string {
+
+/** Escapes backslash, semicolon, comma and newlines in a TEXT value. */
+export function escapeIcsText(s: string): string {
   return s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,")
-    .replace(/\r?\n/g, "\\n");
+    .replace(/\r\n|\r|\n/g, "\\n");
 }
 
-/** Folds at 75 octets without splitting a UTF-8 character. */
-export function fold(line: string): string[] {
+/**
+ * Folds a content line at 75 octets (UTF-8): continuation lines start
+ * with one space. Multi-byte characters are never split.
+ */
+export function foldIcsLine(line: string): string {
   const out: string[] = [];
   let cur = "";
   let size = 0;
   for (const ch of line) {
-    const n = Buffer.byteLength(ch);
+    const n = Buffer.byteLength(ch, "utf8");
     const limit = out.length === 0 ? 75 : 74;
     if (size + n > limit) {
       out.push(cur);
@@ -26,7 +33,7 @@ export function fold(line: string): string[] {
     size += n;
   }
   out.push(cur);
-  return out.map((l, i) => (i === 0 ? l : ` ${l}`));
+  return out.join("\r\n ");
 }
 
 const basicUtc = (d: Date) =>
@@ -46,9 +53,8 @@ function summaryOf(d: Deadline): string {
 
 function descriptionOf(d: Deadline): string {
   const rules = d.rule.rules.map((r) => `${r.key}: ${r.status}`).join("; ");
-  const notes = [`Rule status: ${rules || "none"}`, d.rule.label,
-    ...d.productDefaults];
-  return notes.join("\n");
+  return [`Rule status: ${rules || "none"}`, d.rule.label,
+    ...d.productDefaults].join("\n");
 }
 
 function event(d: Deadline, stamp: Date): string[] {
@@ -57,15 +63,16 @@ function event(d: Deadline, stamp: Date): string[] {
     `UID:${d.id}@payroll`,
     `DTSTAMP:${basicUtc(stamp)}`,
     `DTSTART;VALUE=DATE:${d.dueDate.replace(/-/g, "")}`,
-    `SUMMARY:${escapeText(summaryOf(d))}`,
-    `DESCRIPTION:${escapeText(descriptionOf(d))}`,
+    `SUMMARY:${escapeIcsText(summaryOf(d))}`,
+    `DESCRIPTION:${escapeIcsText(descriptionOf(d))}`,
     "END:VEVENT",
   ];
 }
 
+/** Plan 11: the deadline calendar as one VCALENDAR. */
 export function toIcs(deadlines: Deadline[], stamp: Date): string {
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0",
     "PRODID:-//payroll//deadlines//EN", "CALSCALE:GREGORIAN",
     ...deadlines.flatMap((d) => event(d, stamp)), "END:VCALENDAR"];
-  return lines.flatMap(fold).map((l) => `${l}\r\n`).join("");
+  return lines.map((l) => `${foldIcsLine(l)}\r\n`).join("");
 }

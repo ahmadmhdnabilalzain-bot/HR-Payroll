@@ -11,7 +11,10 @@ import {
 import type { Db } from "../db/db";
 import { UUID, withTenant, type TenantCtx } from "../db/tenant";
 import type { AppDeps, HandlerDeps } from "../deps";
-import { contentDisposition } from "../files/names";
+import { authenticateApiKey, type KeyAuth } from "../apikeys/auth";
+import { checkSsoEnforced } from "../sso/settings";
+import { contentDisposition, nameForType } from "../files/names";
+import type { LetterPage } from "../pdf/renderer";
 import { routeBodyLimit } from "./body-limit";
 import { ApiError, asError } from "./errors";
 import { validate, type Validated } from "./validate";
@@ -54,6 +57,10 @@ export interface ReqCtx<B = any, Q = any, P = any, H = any> {
   query: Q;
   body: B;
   headers: H;
+  /** The request text, for `rawBody` routes (signed webhooks). */
+  rawBody?: string | undefined;
+  /** Any request header by lower-case name (signature, Basic auth). */
+  rawHeader?: (name: string) => string | undefined;
   /**
    * Registers an undo for a side effect outside the transaction (a
    * blob written); it runs only if the request fails (rollback).
@@ -64,6 +71,12 @@ export interface ReqCtx<B = any, Q = any, P = any, H = any> {
 /** Overrides the route's declared success status (e.g. a 200 replay). */
 export class Reply {
   constructor(readonly status: 200 | 201, readonly body: unknown) {}
+}
+
+/** A text body with its own headers (the ICS feed). */
+export class TextReply {
+  constructor(readonly text: string,
+    readonly headers: Record<string, string>) {}
 }
 
 /** A `text/plain` attachment (the SIF download). */
@@ -84,6 +97,18 @@ export class BinaryReply {
 /** A CSV report (csv-optional routes with `format=csv`). */
 export class CsvReply {
   constructor(readonly text: string, readonly fileName: string) {}
+}
+
+/**
+ * Render a letter outside the database transaction: the handler's
+ * transaction commits, `deps.pdf` renders `page` with no connection
+ * held, then `afterRender` runs in a second transaction (membership and role
+ * checked again) with the bytes.
+ */
+export class RenderThen {
+  constructor(readonly page: LetterPage,
+    readonly afterRender: (ctx: ReqCtx, bytes: Uint8Array) =>
+      Promise<unknown>) {}
 }
 
 /**
@@ -109,6 +134,10 @@ const NO_ENTER: Enter = () => {
 function respond(c: Context<Env>, def: RouteDef, out: unknown) {
   if (out instanceof Refuse) throw out.error;
   if (out instanceof BinaryReply) return binary(c, out);
+  if (out instanceof TextReply) {
+    for (const [k, v] of Object.entries(out.headers)) c.header(k, v);
+    return c.body(out.text, 200);
+  }
   if (out instanceof CsvReply) return csv(c, out);
   if (out instanceof FileReply) {
     downloadHeaders(c);
@@ -141,7 +170,8 @@ function csv(c: Context<Env>, out: CsvReply) {
 function binary(c: Context<Env>, out: BinaryReply) {
   downloadHeaders(c);
   c.header("Content-Type", out.contentType);
-  c.header("Content-Disposition", contentDisposition(out.fileName));
+  c.header("Content-Disposition", contentDisposition(
+    nameForType(out.fileName, out.contentType)));
   c.header("Cache-Control", "no-store");
   return c.body(out.bytes as Uint8Array<ArrayBuffer>, 200);
 }
@@ -183,16 +213,22 @@ function base(c: Context<Env>, deps: AppDeps, v: Validated) {
   const { db: _db, ...handlerDeps } = deps;
   const onFailure = (undo: Cleanup) => c.get("cleanups").push(undo);
   return { deps: handlerDeps, requestId: c.get("requestId"), onFailure,
-    ...v };
+    ...v, rawHeader: (name: string) => c.req.header(name) };
 }
 
 async function run(c: Context<Env>, def: RouteDef, deps: AppDeps,
   handler: Handler): Promise<unknown> {
+  const authz = c.req.header("authorization") ?? "";
+  if (authz.startsWith("Bearer hrk_")) {
+    return runWithKey(c, def, deps, handler, authz.slice(7));
+  }
   if (def.auth === "public") {
+    // Read once: Hono caches it, so the JSON parse below reuses it.
+    const rawBody = def.rawBody ? await c.req.text() : undefined;
     const v = await validate(c, def);
     const enter: Enter = (t, fn) => withTenant(deps.db, t, fn);
     return handler({ ...base(c, deps, v), user: null, session: null,
-      tenant: null, tx: NO_TX, enter });
+      tenant: null, tx: NO_TX, enter, rawBody });
   }
   const auth = await authenticate(deps, c.req.header("authorization"));
   c.set("userId", auth.user.id);
@@ -207,15 +243,61 @@ async function run(c: Context<Env>, def: RouteDef, deps: AppDeps,
 async function inTenant(c: Context<Env>, def: RouteDef, deps: AppDeps,
   auth: Authed, handler: Handler): Promise<unknown> {
   const companyId = resolveCompanyHeader(c.req.header("x-company-id"));
-  return withTenant(deps.db, { companyId, userId: auth.user.id },
-    async (tx) => {
+  // Read the whole body before a connection is taken: a slow or
+  // stalled upload must not hold a transaction (Hono caches it for
+  // validate()).
+  if (def.body !== undefined) await c.req.arrayBuffer().catch(() => null);
+  let v: Validated | null = null;
+  const step = (fn: (ctx: ReqCtx) => Promise<unknown>) =>
+    withTenant(deps.db, { companyId, userId: auth.user.id }, async (tx) => {
       const tenant = await resolveTenant(tx, auth, companyId);
       c.set("companyId", tenant.companyId);
       checkRole(def, tenant);
       checkMfa(def, auth);
-      const v = await validate(c, def);
-      return handler({ ...base(c, deps, v), ...auth, tenant, tx,
+      await checkSsoEnforced(tx, companyId, tenant.role, auth.session);
+      v ??= await validate(c, def);
+      return fn({ ...base(c, deps, v), ...auth, tenant, tx,
         enter: NO_ENTER });
+    });
+  const out = await step(handler);
+  if (!(out instanceof RenderThen)) return out;
+  const bytes = await deps.pdf.render(out.page);
+  return step((ctx) => out.afterRender(ctx, bytes));
+}
+
+function rateHeaders(c: Context<Env>, k: KeyAuth, now: Date): void {
+  const reset = Math.max(0, Math.ceil((k.rate.resetAt.getTime() -
+    now.getTime()) / 1000));
+  c.header("RateLimit-Limit", String(k.rate.limit));
+  c.header("RateLimit-Remaining", String(k.rate.remaining));
+  c.header("RateLimit-Reset", String(reset));
+  if (!k.rate.allowed) {
+    c.header("Retry-After", String(reset));
+    throw new ApiError("RATE_LIMITED");
+  }
+}
+
+/**
+ * API key callers (Task 9): default-deny route check, key, scope and
+ * rate first (committed on their own), then the handler as the key's
+ * service user with role hr. No SSO enforcement, never MFA.
+ */
+async function runWithKey(c: Context<Env>, def: RouteDef, deps: AppDeps,
+  handler: Handler, bearer: string): Promise<unknown> {
+  const { db: _db, ...hd } = deps;
+  const k = await authenticateApiKey((t, fn) => withTenant(deps.db, t, fn),
+    hd, def, bearer, c.req.header("x-company-id"));
+  rateHeaders(c, k, deps.now());
+  c.set("userId", k.user.id);
+  c.set("companyId", k.companyId);
+  return withTenant(deps.db, { companyId: k.companyId, userId: k.user.id },
+    async (tx) => {
+      const tenant: Tenant = { companyId: k.companyId, role: "hr",
+        employeeId: null, apiScopes: k.scopes };
+      checkRole(def, tenant);
+      const v = await validate(c, def);
+      return handler({ ...base(c, deps, v), user: k.user,
+        session: k.session, tenant, tx, enter: NO_ENTER });
     });
 }
 

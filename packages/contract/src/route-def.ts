@@ -21,9 +21,10 @@ export interface RouteDef {
   /**
    * text/plain: a text attachment. text/csv-optional: JSON, or CSV
    * when the query has `format=csv`. binary: raw bytes with the stored
-   * content type, always as an attachment. text/csv, text/calendar,
-   * application/pdf and application/zip: an attachment of that type
-   * (Plan 11 exports; the handler returns the file).
+   * content type, always as an attachment. text/calendar: an ICS feed
+   * (Plan 13) or download (Plan 11). text/csv, application/pdf and
+   * application/zip: an attachment of that type (Plan 11 exports; the
+   * handler returns the file).
    */
   contentType?: "text/plain" | "text/csv-optional" | "binary" |
     "text/csv" | "text/calendar" | "application/pdf" | "application/zip";
@@ -31,6 +32,11 @@ export interface RouteDef {
   storedTypes?: readonly string[];
   /** Request body limit in bytes when above the default 1 MiB. */
   bodyLimit?: number;
+  /**
+   * The handler gets the request text as `ctx.rawBody` (signed
+   * webhooks); a `body` schema, if any, applies to its JSON.
+   */
+  rawBody?: boolean;
 }
 
 type Spec = Omit<RouteDef, "auth" | "roles" | "mfa" | "status"> & {

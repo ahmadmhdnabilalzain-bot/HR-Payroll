@@ -6,6 +6,7 @@ import type { Db } from "./db";
 export const MIGRATIONS_DIR = join(import.meta.dirname, "..", "..",
   "migrations");
 
+/** Three or four digits (plans 10 to 13 use four), then a name. */
 const NAME = /^(\d{3,4})_[a-z0-9_]+\.sql$/;
 
 const numberOf = (f: string) => Number(NAME.exec(f)![1]);

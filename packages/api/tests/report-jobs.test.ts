@@ -20,6 +20,10 @@ async function scheduled(ctx: Ctx, s: Seeded) {
   return r.body as { id: string; nextRunOn: string };
 }
 
+const enterOf = (ctx: Ctx) => <T>(t: { companyId: string | null;
+  userId: string | null }, fn: (tx: any) => Promise<T>) =>
+  withTenant(ctx.deps.db, t, fn);
+
 const exportsOf = (ctx: Ctx, c: string) => withTenant(ctx.deps.db,
   { companyId: c, userId: null }, (tx) => tx.query<{ company_id: string;
     schedule_id: string; file_id: string | null }>(
@@ -31,12 +35,12 @@ describe("scheduled report exports", () => {
     const s = await seedCompany(ctx, "job1");
     const sch = await scheduled(ctx, s);
     expect(sch.nextRunOn).toBe("2026-04-05");
-    expect((await runDueExports(ctx.deps.db, ctx.deps)).ran).toBe(0);
+    expect((await runDueExports(enterOf(ctx), ctx.deps)).ran).toBe(0);
     ctx.clock.now = DUE;
-    expect((await runDueExports(ctx.deps.db, ctx.deps)).ran).toBe(1);
-    await runDueExports(ctx.deps.db, ctx.deps);
-    await Promise.all([runDueExports(ctx.deps.db, ctx.deps),
-      runDueExports(ctx.deps.db, ctx.deps)]);
+    expect((await runDueExports(enterOf(ctx), ctx.deps)).ran).toBe(1);
+    await runDueExports(enterOf(ctx), ctx.deps);
+    await Promise.all([runDueExports(enterOf(ctx), ctx.deps),
+      runDueExports(enterOf(ctx), ctx.deps)]);
     const rows = await exportsOf(ctx, s.companyId);
     expect(rows.length).toBe(1);
     expect(rows[0]!.file_id).not.toBeNull();
@@ -54,7 +58,7 @@ describe("scheduled report exports", () => {
       `/v1/users/${s.hr.userId}`, { role: "employee" });
     expect(r.status, r.text).toBe(200);
     ctx.clock.now = DUE;
-    const out = await runDueExports(ctx.deps.db, ctx.deps);
+    const out = await runDueExports(enterOf(ctx), ctx.deps);
     expect(out).toEqual({ ran: 0, paused: 1, skipped: 0 });
     expect(await exportsOf(ctx, s.companyId)).toEqual([]);
     const [row] = await withTenant(ctx.deps.db, { companyId: s.companyId,
@@ -72,7 +76,7 @@ describe("scheduled report exports", () => {
     await scheduled(ctx, a);
     await scheduled(ctx, b);
     ctx.clock.now = DUE;
-    expect((await runDueExports(ctx.deps.db, ctx.deps)).ran).toBe(2);
+    expect((await runDueExports(enterOf(ctx), ctx.deps)).ran).toBe(2);
     const ea = await exportsOf(ctx, a.companyId);
     expect(ea.length).toBe(1);
     expect(ea.every((x) => x.company_id === a.companyId)).toBe(true);
