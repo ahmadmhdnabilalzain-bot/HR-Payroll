@@ -34,7 +34,8 @@ export async function prepare(tx: Db, companyId: string,
   const d = { ...input, taxDate: input.taxDate ?? input.issueDate };
   await assertPeriodOpen(tx, companyId, d.taxDate);
   if (d.correctsPeriodStart !== undefined) {
-    await assertCorrectsFiled(tx, companyId, d.correctsPeriodStart);
+    await assertCorrectsFiled(tx, companyId, d.correctsPeriodStart,
+      d.taxDate);
   }
   const category = await loadTaxCategory(tx, companyId, d.categoryId);
   const { problems, findings } = checkVatDocument(d, category,

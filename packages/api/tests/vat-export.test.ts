@@ -1,0 +1,131 @@
+import { Vat201Export, VAT_EXPORT_NOTE } from "@payroll/contract";
+import { describe, expect, it } from "vitest";
+import { ALL_NONE, returnsWorld } from "./helpers/returns-world";
+import { call, login, PASSWORD } from "./helpers/test-app";
+import { purchase } from "./helpers/vat-docs";
+
+const lines = (text: string) => text.replace(/^﻿/, "")
+  .split("\r\n");
+const quoted = (s: string) => `"${s.replace(/"/g, "\"\"")}"`;
+
+describe("VAT export and checklist", () => {
+  it("export_json_shape", async () => {
+    const w = await returnsWorld("exj");
+    const c = await w.completeQ3();
+    const r = await w.hr("GET", `/v1/vat/returns/${c.body.id}/export`);
+    expect(r.status, r.text).toBe(200);
+    const parsed = Vat201Export.parse(r.body);
+    expect(parsed).toMatchObject({ schema: "payroll.vat201.v1",
+      trn: "100000000000003", legalName: "Sample Trading LLC",
+      box14: "45.00", completeness: "complete", note: VAT_EXPORT_NOTE });
+    const j = await w.hr("GET",
+      `/v1/vat/returns/${c.body.id}/export?format=json`);
+    expect(j.body).toEqual(r.body);
+  });
+
+  it("export_csv_header", async () => {
+    const w = await returnsWorld("exc");
+    const c = await w.completeQ3();
+    const r = await w.hr("GET",
+      `/v1/vat/returns/${c.body.id}/export?format=csv`);
+    expect(r.status, r.text).toBe(200);
+    expect(r.headers.get("content-type")).toContain("text/csv");
+    expect(r.headers.get("content-disposition")).toContain("attachment");
+    const l = lines(r.text);
+    expect(l[0]).toBe(quoted(VAT_EXPORT_NOTE));
+    expect(l[2]).toBe("box,emirate,label,amount,vat,adjustment");
+    expect(l).toContain("14,,Payable tax,,45.00,");
+  });
+
+  it("export_keeps_negative_box14 (Review Focus 4)", async () => {
+    const w = await returnsWorld("exn");
+    await w.hr("POST", "/v1/vat/documents",
+      purchase(w.v.categories.stdPurchases, { documentNumber: "P-big",
+        net: "2000.00", vat: "100.00", claimedVat: "100.00" }));
+    const c = await w.compute();
+    await w.putInputs(c.body.id, { ...ALL_NONE, refundRequested: true });
+    const j = await w.hr("GET", `/v1/vat/returns/${c.body.id}/export`);
+    expect(j.body.box14).toBe("-55.00");
+    const r = await w.hr("GET",
+      `/v1/vat/returns/${c.body.id}/export?format=csv`);
+    expect(lines(r.text)).toContain("14,,Payable tax,,-55.00,");
+    expect(r.text).not.toContain("'-55.00");
+  });
+
+  it("register_neutralises_formulas", async () => {
+    const w = await returnsWorld("exf");
+    await w.hr("POST", "/v1/vat/documents",
+      purchase(w.v.categories.stdPurchases, { documentNumber: "P-f",
+        counterpartyName: "=HYPERLINK(1)", claimedVat: "5.00" }));
+    const c = await w.compute();
+    const r = await w.hr("GET",
+      `/v1/vat/returns/${c.body.id}/documents?format=csv`);
+    expect(r.status, r.text).toBe(200);
+    expect(r.text).toContain("'=HYPERLINK(1)");
+    const j = await w.hr("GET", `/v1/vat/returns/${c.body.id}/documents`);
+    expect(j.body.rows).toHaveLength(3);
+    expect(j.body.rows.find((x: { documentNumber: string }) =>
+      x.documentNumber === "S-1").box).toBe("1");
+  });
+
+  it("export_needs_mfa", async () => {
+    const w = await returnsWorld("exm");
+    const c = await w.completeQ3();
+    const plain = await login(w.ctx.app, w.s.hr.email, PASSWORD);
+    for (const p of ["export", "documents"]) {
+      const r = await call(w.ctx.app, plain.body.token, w.s.companyId,
+        "GET", `/v1/vat/returns/${c.body.id}/${p}`);
+      expect(r.body.error.code, p).toBe("MFA_REQUIRED");
+    }
+  });
+
+  it("checklist_items", async () => {
+    const w = await returnsWorld("chk");
+    const c = await w.completeQ3();
+    const r = await w.hr("GET", `/v1/vat/returns/${c.body.id}/checklist`);
+    expect(r.status, r.text).toBe(200);
+    expect(r.body.items.map((i: { id: string }) => i.id)).toEqual([
+      "check-layout", "box1-emirates", "fta-boxes", "input-tax-decided",
+      "decision17-review", "pay-by-due", "record-reference"]);
+    const by = (id: string) => r.body.items.find((i: { id: string }) =>
+      i.id === id);
+    expect(by("pay-by-due").text).toContain("2026-10-28");
+    expect(by("check-layout").done).toBeNull();
+    expect(by("input-tax-decided").done).toBe(true);
+    expect(by("record-reference").done).toBe(false);
+    expect(r.body.note).toBe(VAT_EXPORT_NOTE);
+  });
+
+  it("checklist_refund_and_corrections_items", async () => {
+    const w = await returnsWorld("chk2");
+    await w.hr("POST", "/v1/vat/documents",
+      purchase(w.v.categories.stdPurchases, { documentNumber: "P-big",
+        net: "2000.00", vat: "100.00", claimedVat: "100.00" }));
+    const c = await w.compute();
+    await w.putInputs(c.body.id, { ...ALL_NONE, refundRequested: true });
+    const r = await w.hr("GET", `/v1/vat/returns/${c.body.id}/checklist`);
+    expect(r.body.items.map((i: { id: string }) => i.id))
+      .toContain("refund-choice");
+  });
+
+  it("no_submission_words", async () => {
+    const w = await returnsWorld("words");
+    const c = await w.completeQ3();
+    const id = c.body.id;
+    for (const p of [`${id}/export`, `${id}/export?format=csv`,
+      `${id}/documents`, `${id}/checklist`, id]) {
+      const r = await w.hr("GET", `/v1/vat/returns/${p}`);
+      expect(r.text.toLowerCase()).not.toMatch(/submitted|compliant/);
+    }
+  });
+
+  it("export_audited_with_format_only", async () => {
+    const w = await returnsWorld("exa");
+    const c = await w.completeQ3();
+    await w.hr("GET", `/v1/vat/returns/${c.body.id}/export?format=csv`);
+    const r = await w.owner("GET", "/v1/audit-events?limit=20");
+    const ev = r.body.items.find((e: { action: string }) =>
+      e.action === "vat.return.exported");
+    expect(ev.data).toEqual({ format: "csv", kind: "return" });
+  });
+});

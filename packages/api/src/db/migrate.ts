@@ -18,10 +18,12 @@ export function byNumber(a: string, b: string): number {
 function migrationFiles(dir: string): string[] {
   const sql = readdirSync(dir).filter((f) => f.endsWith(".sql"))
     .sort(byNumber);
-  for (const f of sql) {
-    if (!NAME.test(f)) {
+  const numbers = sql.map((f) => Number.parseInt(f, 10));
+  for (const [i, f] of sql.entries()) {
+    if (!NAME.test(f) || numbers.indexOf(numbers[i]!) !== i) {
       throw new CodedError("MIGRATION_NAME",
-        "migration files are named NNN_name.sql or NNNN_name.sql", { file: f });
+        "migration files are NNN_name.sql or NNNN_name.sql, one per number",
+        { file: f });
     }
   }
   return sql;

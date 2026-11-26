@@ -24,6 +24,18 @@ import {
   EmployeeExpenseCatalogue,
 } from "./tax/employee-expense";
 import { TaxParameters } from "./tax/parameters";
+import {
+  DocumentRegister,
+  ExportQuery,
+  MarkFiled,
+  UploadChecklist,
+  Vat201Export,
+  VatPeriodList,
+  VatPeriodQuery,
+  VatReturn,
+  VatReturnCompute,
+  VatReturnInputs,
+} from "./tax/returns";
 import { TaxProfile, TaxProfileUpdate } from "./tax/profile";
 
 const one = { params: IdParams };
@@ -85,6 +97,35 @@ const DEC17: readonly RouteDef[] = [
     response: EmployeeExpenseAssessmentView }),
 ];
 
+const csv = "text/csv-optional" as const;
+
+/** Task 9: periods, returns, exports and the upload checklist. */
+const RETURNS: readonly RouteDef[] = [
+  ten(PAYROLL, { id: "listVatPeriods", method: "GET",
+    path: "/v1/vat/periods", query: VatPeriodQuery,
+    response: VatPeriodList }),
+  ten(PAYROLL, { id: "computeVatReturn", method: "POST",
+    path: "/v1/vat/returns", body: VatReturnCompute,
+    response: VatReturn }),
+  ten(PAYROLL, { id: "getVatReturn", method: "GET",
+    path: "/v1/vat/returns/{id}", ...one, response: VatReturn }),
+  ten(PAYROLL, { id: "putVatReturnInputs", method: "PUT",
+    path: "/v1/vat/returns/{id}/inputs", ...one, body: VatReturnInputs,
+    response: VatReturn }),
+  ten(PAYROLL, { id: "getVatReturnChecklist", method: "GET",
+    path: "/v1/vat/returns/{id}/checklist", ...one,
+    response: UploadChecklist }),
+  ten(OWNER, { id: "markVatReturnFiled", method: "POST",
+    path: "/v1/vat/returns/{id}/mark-filed", ...one, body: MarkFiled,
+    response: VatReturn, mfa: true }),
+  ten(PAYROLL, { id: "exportVatReturn", method: "GET",
+    path: "/v1/vat/returns/{id}/export", ...one, query: ExportQuery,
+    response: Vat201Export, mfa: true, contentType: csv }),
+  ten(PAYROLL, { id: "exportVatReturnDocuments", method: "GET",
+    path: "/v1/vat/returns/{id}/documents", ...one, query: ExportQuery,
+    response: DocumentRegister, mfa: true, contentType: csv }),
+];
+
 /**
  * Plan 12: VAT, corporate tax and e-invoicing. Owner and hr only; no
  * DELETE route (removal is a status).
@@ -93,4 +134,5 @@ export const VAT_ROUTES: readonly RouteDef[] = [
   ...SETUP,
   ...LEDGER,
   ...DEC17,
+  ...RETURNS,
 ];

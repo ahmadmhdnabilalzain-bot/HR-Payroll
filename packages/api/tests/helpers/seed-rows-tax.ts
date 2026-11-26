@@ -33,4 +33,11 @@ export async function seedTaxRows(admin: Db, c: string, user: string)
        attestations, expense_date, outcome, result, assessed_by,
        assessed_at) VALUES ($1, $2, 'parking', '{}', '2026-02-01',
        'not-assessed', '{}', $3, $4)`, [c, rowId(c, "d2"), user, AT]);
+  await admin.query(
+    `INSERT INTO vat_returns (id, company_id, period_start, period_end,
+       due_date, status, version, inputs, result, document_ids,
+       snapshot_hash, created_at, updated_at)
+     VALUES ($1, $2, '2025-10-01', '2025-12-31', '2026-01-28', 'draft', 1,
+       '{}', '{}', '[]', $3, $4, $4)`,
+    [rowId(c, "d3"), c, "0".repeat(64), AT]);
 }

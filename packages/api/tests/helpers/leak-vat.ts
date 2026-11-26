@@ -8,16 +8,21 @@ import type { Clock } from "./test-app";
  * route (all are owner and hr only, so manager and employee get 403
  * before any lookup) and the query strings they need.
  */
-export type VatKind = "vatDocument" | "vatPurchase";
+export type VatKind = "vatDocument" | "vatPurchase" | "vatReturn";
 
 export const VAT_ID_KIND: Record<string, VatKind | null> = {
   getVatParameters: null, getTaxProfile: null, listTaxCategories: null,
   listVatDocuments: null, getVatDocument: "vatDocument",
   listEmployeeExpenseCases: null,
   getEmployeeExpenseAssessment: "vatPurchase",
+  listVatPeriods: null, getVatReturn: "vatReturn",
+  getVatReturnChecklist: "vatReturn", exportVatReturn: "vatReturn",
+  exportVatReturnDocuments: "vatReturn",
 };
 
-export const VAT_QUERY: Record<string, string> = {};
+export const VAT_QUERY: Record<string, string> = {
+  listVatPeriods: "?from=2025-01-01&to=2025-12-31",
+};
 
 async function must(p: Promise<{ status: number; text: string;
   body: any }>) {
@@ -43,5 +48,7 @@ export async function seedLeakVat(ctx: { app: App; clock: Clock },
     emirate: null, net: "100.00", vat: "5.00", claimedVat: null }));
   await must(hr("PUT", `/v1/vat/documents/${buy.id}/employee-expense`,
     { case: "transport", attestations: {} }));
-  return { vatDocument: doc.id, vatPurchase: buy.id };
+  const ret = await must(hr("POST", "/v1/vat/returns",
+    { periodStart: "2025-10-01" }));
+  return { vatDocument: doc.id, vatPurchase: buy.id, vatReturn: ret.id };
 }

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   ROUTE_GROUPS,
   ROUTES,
+  SignedMoney,
   TaxCategoryCreate,
   TaxProfileBody,
   VAT_ROUTES,
@@ -15,6 +16,9 @@ export const VAT_ROUTE_IDS = [
   "updateVatDocument", "voidVatDocument", "importExpenseVat", "checkTrn",
   "listEmployeeExpenseCases", "getEmployeeExpenseAssessment",
   "putEmployeeExpenseAssessment",
+  "listVatPeriods", "computeVatReturn", "getVatReturn",
+  "putVatReturnInputs", "getVatReturnChecklist", "markVatReturnFiled",
+  "exportVatReturn", "exportVatReturnDocuments",
 ];
 
 const profile = {
@@ -49,6 +53,27 @@ describe("VAT_ROUTES", () => {
     const r = VAT_ROUTES.find((x) => x.id === "putTaxProfile")!;
     expect(r.mfa).toBe(true);
     expect(r.roles).toEqual(["owner"]);
+  });
+});
+
+describe("Task 9 routes", () => {
+  const by = (id: string) => VAT_ROUTES.find((x) => x.id === id)!;
+  it("marking filed is owner only with MFA", () => {
+    expect(by("markVatReturnFiled")).toMatchObject({ mfa: true,
+      roles: ["owner"] });
+  });
+  it("exports need MFA and answer JSON or CSV", () => {
+    for (const id of ["exportVatReturn", "exportVatReturnDocuments"]) {
+      expect(by(id)).toMatchObject({ mfa: true,
+        contentType: "text/csv-optional", roles: ["owner", "hr"] });
+    }
+  });
+  it("SignedMoney is signed and never -0.00", () => {
+    expect(SignedMoney.safeParse("-12.00").success).toBe(true);
+    expect(SignedMoney.safeParse("0.00").success).toBe(true);
+    for (const bad of ["-0.00", "12", "--1.00"]) {
+      expect(SignedMoney.safeParse(bad).success, bad).toBe(false);
+    }
   });
 });
 

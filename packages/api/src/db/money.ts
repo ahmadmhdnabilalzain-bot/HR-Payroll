@@ -16,3 +16,10 @@ export function toMoney(f: Fils): string {
   const frac = (f % 100n).toString().padStart(2, "0");
   return `${f / 100n}.${frac}`;
 }
+
+/** Signed fils to "-12.00" (zero is "0.00"); the wire cap applies. */
+export function toSignedMoney(f: Fils): string {
+  const abs = f < 0n ? -f : f;
+  const text = toMoney(abs as Fils);
+  return f < 0n ? `-${text}` : text;
+}

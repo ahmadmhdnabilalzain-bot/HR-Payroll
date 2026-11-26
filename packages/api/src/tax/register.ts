@@ -3,6 +3,7 @@ import type { App } from "../http/context";
 import { registerVatEmployeeExpenseRoutes } from
   "../routes/vat-employee-expense";
 import { registerVatLedgerRoutes } from "../routes/vat-ledger";
+import { registerVatReturnRoutes } from "../routes/vat-returns";
 import { registerVatSetupRoutes } from "../routes/vat-setup";
 
 /** Plan 12 routes (VAT_ROUTES), one call from `createApp`. */
@@ -10,4 +11,5 @@ export function registerTaxApp(app: App, deps: AppDeps): void {
   registerVatSetupRoutes(app, deps);
   registerVatLedgerRoutes(app, deps);
   registerVatEmployeeExpenseRoutes(app, deps);
+  registerVatReturnRoutes(app, deps);
 }

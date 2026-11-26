@@ -61,6 +61,11 @@ export class FileReply {
   constructor(readonly text: string, readonly fileName: string) {}
 }
 
+/** A CSV attachment (`text/csv-optional` routes with `format=csv`). */
+export class CsvReply {
+  constructor(readonly csv: string, readonly fileName: string) {}
+}
+
 /**
  * Raw bytes (a receipt download): always an attachment under a
  * generated name, never sniffed by the browser, never cached.
@@ -93,6 +98,12 @@ const NO_ENTER: Enter = () => {
 function respond(c: Context<Env>, def: RouteDef, out: unknown) {
   if (out instanceof Refuse) throw out.error;
   if (out instanceof BinaryReply) return binary(c, out);
+  if (out instanceof CsvReply) {
+    c.header("Content-Type", "text/csv; charset=utf-8");
+    c.header("Content-Disposition",
+      `attachment; filename="${out.fileName}"`);
+    return c.body(out.csv, 200);
+  }
   if (out instanceof FileReply) {
     c.header("Content-Disposition",
       `attachment; filename="${out.fileName}"`);

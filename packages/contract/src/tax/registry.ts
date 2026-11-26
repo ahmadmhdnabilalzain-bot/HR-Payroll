@@ -4,6 +4,7 @@ import * as d17 from "./employee-expense";
 import * as ledger from "./ledger";
 import * as parameters from "./parameters";
 import * as profile from "./profile";
+import * as returns from "./returns";
 
 /** Plan 12's named schemas (OpenAPI components and EXAMPLES keys). */
 const NAMES: [Record<string, unknown>, string[]][] = [
@@ -17,6 +18,10 @@ const NAMES: [Record<string, unknown>, string[]][] = [
     "TrnCheck"]],
   [d17, ["ConditionView", "CaseView", "EmployeeExpenseCatalogue",
     "EmployeeExpenseAssessmentPut", "EmployeeExpenseAssessmentView"]],
+  [returns, ["FtaBoxPut", "VatReturnInputs", "BoxView", "VatPeriodView",
+    "VatPeriodList", "VatReturn", "VatReturnCompute", "MarkFiled",
+    "Vat201Export", "RegisterRow", "DocumentRegister", "ChecklistItem",
+    "UploadChecklist"]],
 ];
 
 export const TAX_SCHEMAS: Readonly<Record<string, z.ZodType>> =

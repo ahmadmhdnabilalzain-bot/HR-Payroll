@@ -2,6 +2,8 @@ import {
   DEC17_NOTE,
   TAX_NOT_ADVICE,
   TRN_FORMAT_NOTE,
+  VAT201_LAYOUT_NOTE,
+  VAT_EXPORT_NOTE,
 } from "./statements";
 
 const X = (n: string) => `00000000-0000-4000-8000-0000000012${n}`;
@@ -62,8 +64,70 @@ const caseView = { case: "transport", conditions: [condition],
   needsDocumentedPolicy: false,
   sourceNote: "FTA Decision 17 of 2026, Article 2, case 1" };
 
+const EMIRATES = ["AZ", "DU", "SH", "AJ", "UQ", "RK", "FU"];
+
+/** Only the seven Box 1 rows and Box 4 (no FTA label of Box 13). */
+const boxes = [
+  ...EMIRATES.map((e) => ({ box: "1", emirate: e,
+    guideLabel: "Standard rated supplies",
+    amount: e === "DU" ? "1000.00" : "0.00",
+    vat: e === "DU" ? "50.00" : "0.00", adjustment: null })),
+  { box: "4", emirate: null, guideLabel: "Zero-rated supplies",
+    amount: "0.00", vat: null, adjustment: null },
+];
+
+const none = { kind: "none" };
+const inputs = { box2: none, box6: none, box7: none, adjustments: {},
+  refundRequested: false };
+const totals = { box12: "50.00", box13: "5.00", box14: "45.00",
+  box15: null };
+const HASH = "0".repeat(64);
+
+const vatReturn = {
+  id: I.vatReturn, periodStart: "2026-07-01", periodEnd: "2026-09-30",
+  dueDate: "2026-10-28", status: "draft", completeness: "complete",
+  version: 1, inputs, boxes, ...totals, problems: [], warnings: [],
+  decision17Mismatches: [], documentCount: 2, snapshotHash: HASH,
+  notComputed: [], filed: null, layoutNote: VAT201_LAYOUT_NOTE,
+  note: TAX_NOT_ADVICE,
+};
+
+const period = { start: "2026-07-01", end: "2026-09-30",
+  dueDate: "2026-10-28", rolled: false, returnId: I.vatReturn,
+  status: "draft", dueRule: { status: "secondary",
+    sourceNote: "FTA VAT Returns User Guide V4.0, August 2021" } };
+
+const checklistItem = { id: "check-layout", text: "Compare the boxes " +
+  "with the VAT 201 form on EmaraTax", done: null };
+
+const registerRow = { documentId: I.document, direction: "sale",
+  kind: "tax-invoice", documentNumber: "INV-1001", taxDate: "2026-08-10",
+  counterpartyName: "Buyer Trading LLC",
+  counterpartyTrn: "100000000000011", treatment: "standard",
+  emirate: "DU", net: "1000.00", vat: "50.00", claimedVat: null,
+  box: "1" };
+
+const RETURN_EXAMPLES = {
+  BoxView: boxes[0],
+  VatReturn: vatReturn,
+  VatPeriodView: period,
+  VatPeriodList: { items: [period] },
+  Vat201Export: { schema: "payroll.vat201.v1", trn: "100000000000003",
+    legalName: "Sample Trading LLC", periodStart: "2026-07-01",
+    periodEnd: "2026-09-30", dueDate: "2026-10-28", boxes, ...totals,
+    documentCount: 2, snapshotHash: HASH, completeness: "complete",
+    layout: VAT201_LAYOUT_NOTE, note: VAT_EXPORT_NOTE },
+  RegisterRow: registerRow,
+  DocumentRegister: { periodStart: "2026-07-01", rows: [registerRow],
+    note: VAT_EXPORT_NOTE },
+  ChecklistItem: checklistItem,
+  UploadChecklist: { returnId: I.vatReturn, items: [checklistItem],
+    note: VAT_EXPORT_NOTE },
+};
+
 /** One valid example per Plan 12 response schema. */
 export const TAX_EXAMPLES: Readonly<Record<string, unknown>> = {
+  ...RETURN_EXAMPLES,
   ConditionView: condition,
   CaseView: caseView,
   EmployeeExpenseCatalogue: { cases: [caseView], note: DEC17_NOTE },

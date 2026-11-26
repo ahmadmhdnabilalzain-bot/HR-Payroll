@@ -31,6 +31,26 @@ export async function vatFlow(hit: Hitter, owner: string, c: string)
   await hit("listTaxCategories", owner, c);
   await ledger(hit, owner, c, cat.body.id);
   await decision17(hit, owner, c);
+  await returns(hit, owner, c);
+}
+
+/** Q4 2025 (the flow clock is March 2026): compute, file, export. */
+async function returns(hit: Hitter, owner: string, c: string)
+  : Promise<void> {
+  await hit("listVatPeriods", owner, c, {}, undefined,
+    { query: "?from=2025-01-01&to=2025-12-31" });
+  const r = await hit("computeVatReturn", owner, c, {},
+    { periodStart: "2025-10-01" });
+  const id = { id: r.body.id };
+  const none = { kind: "none" };
+  await hit("putVatReturnInputs", owner, c, id, { box2: none, box6: none,
+    box7: none, adjustments: {}, refundRequested: false });
+  await hit("getVatReturn", owner, c, id);
+  await hit("getVatReturnChecklist", owner, c, id);
+  await hit("exportVatReturn", owner, c, id);
+  await hit("exportVatReturnDocuments", owner, c, id);
+  await hit("markVatReturnFiled", owner, c, id, { filedOn: "2026-01-20",
+    ftaReference: "FTA-REF-1", checklistConfirmed: true });
 }
 
 async function ledger(hit: Hitter, owner: string, c: string,

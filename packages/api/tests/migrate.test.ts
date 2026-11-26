@@ -38,6 +38,26 @@ describe("migrate", () => {
     await db.close();
   });
 
+  it("orders by number and refuses bad or repeated numbers", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "mig-"));
+    for (const f of ["001_a.sql", "070_b.sql", "801_c.sql", "1101_d.sql"]) {
+      writeFileSync(join(dir, f), "SELECT 1;");
+    }
+    const db = await openPglite();
+    expect(await migrate(db, dir)).toEqual(["001_a.sql", "070_b.sql",
+      "801_c.sql", "1101_d.sql"]);
+    await db.close();
+    for (const bad of [["12_x.sql"], ["11011_x.sql"],
+      ["070_b.sql", "070_c.sql"]]) {
+      const d = mkdtempSync(join(tmpdir(), "mig-"));
+      for (const f of bad) writeFileSync(join(d, f), "SELECT 1;");
+      const db2 = await openPglite();
+      await expect(migrate(db2, d), bad.join()).rejects.toMatchObject(
+        { code: "MIGRATION_NAME" });
+      await db2.close();
+    }
+  });
+
   it("rolls back a failing file and records nothing", async () => {
     const dir = copyOfMigrations();
     writeFileSync(join(dir, "900_broken.sql"),
