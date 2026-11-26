@@ -51,4 +51,5 @@ export * from "./owner/replay";
 export * from "./owner/deadlines";
 export * from "./owner/compliance";
 export * from "./owner/verification";
+export * from "./owner/corrections";
 export { OWNER_ERROR_STATUS } from "./errors-owner";

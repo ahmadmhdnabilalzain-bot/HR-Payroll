@@ -51,7 +51,7 @@ async function previousRun(tx: Db, deps: HandlerDeps, c: string,
   const prev = previousPeriod(p);
   const [r] = await tx.query<RunRow>(`SELECT * FROM pay_runs
     WHERE company_id = $1 AND year = $2 AND month = $3
-      AND status = 'approved'`,
+      AND status = 'approved' AND kind = 'regular'`,
   [c, prev.year, prev.month]);
   if (r === undefined) return null;
   const snap = await openSnapshot(tx, deps, c, r.id, r.snapshot_enc);

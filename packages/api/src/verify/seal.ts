@@ -83,7 +83,8 @@ export async function liveTokens(tx: Db, c: string, ids: string[])
 export async function issueSeals(tx: Db, deps: HandlerDeps, c: string,
   runId: string, actorUserId: string): Promise<number> {
   const rows = await tx.query<{ id: string }>(`SELECT id FROM payslips
-    WHERE company_id = $1 AND pay_run_id = $2 ORDER BY id`, [c, runId]);
+    WHERE company_id = $1 AND pay_run_id = $2 AND superseded_by IS NULL
+    ORDER BY id`, [c, runId]);
   let count = 0;
   for (const r of rows) {
     if (await liveToken(tx, c, r.id) !== null) continue;

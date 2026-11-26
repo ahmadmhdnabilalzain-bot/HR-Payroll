@@ -17,4 +17,9 @@ export const ownerErrors: Record<keyof typeof en, string> = {
   KEY_NOT_FOUND: "مفتاح التحقق هذا غير موجود.",
   KEY_ALREADY_REVOKED: "تم إلغاء مفتاح التحقق هذا من قبل.",
   PAYSLIP_NOT_APPROVED: "يتوفر ملف PDF بعد اعتماد مسير الرواتب.",
+  RUN_IS_CORRECTION: "هذا مسير تصحيح. يُعتمد من صندوق الموافقات.",
+  CORRECTION_OPEN: "يوجد لمسير الرواتب هذا تصحيح ينتظر الموافقة.",
+  CORRECTION_NO_CHANGE: "لن يتغير شيء لبعض الموظفين. احذفهم أو غيّر " +
+    "مبالغهم.",
+  CHAIN_LOCKED: "سلسلة الموافقة هذه ثابتة ولا يمكن تغييرها.",
 };

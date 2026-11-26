@@ -39,7 +39,8 @@ export async function lastApproved(tx: Db, deps: HandlerDeps,
   companyId: string): Promise<RunSnapshot | null> {
   const [r] = await tx.query<{ id: string; snapshot_enc: string }>(
     `SELECT id, snapshot_enc FROM pay_runs WHERE company_id = $1
-     AND status = 'approved' ORDER BY approved_at DESC, id LIMIT 1`,
+     AND status = 'approved' AND kind = 'regular'
+     ORDER BY approved_at DESC, id LIMIT 1`,
     [companyId]);
   if (r === undefined) return null;
   return openSnapshot(tx, deps, companyId, r.id, r.snapshot_enc);

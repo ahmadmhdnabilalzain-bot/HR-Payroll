@@ -35,4 +35,10 @@ export async function seedOwnerRows(admin: Db, c: string, emp: string,
     `INSERT INTO payslip_seals (company_id, payslip_id, kid, issued_at,
        body_hash, token, status) VALUES ($1, $2, $3, $4, $5, 'x',
        'current')`, [c, rowId(c, "b2"), kid, AT, H]);
+  await admin.query(
+    `INSERT INTO pay_run_corrections (id, company_id, original_run_id,
+       correction_run_id, category, reason_enc, employee_ids,
+       base_payslip_ids, status, created_by, created_at)
+     VALUES ($1, $2, $3, $3, 'other', 'x', '{}', '{}', 'cancelled', $4,
+       $5)`, [rowId(c, "12"), c, run, emp, AT]);
 }

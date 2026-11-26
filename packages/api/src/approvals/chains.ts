@@ -16,15 +16,23 @@ interface ChainRow {
   over_limit_approver: "owner" | "hr";
 }
 
+/**
+ * Plan 11: a correction is decided by an owner, always (Ruling 18);
+ * its chain is fixed.
+ */
+export const LOCKED_TYPES: readonly SubjectType[] = ["pay-run-correction"];
+
 /** With no stored chain: the line manager approves everything. */
 function defaultChain(type: SubjectType): ApprovalChain {
+  const approver: ApprovalTier["approver"] = type === "pay-run-correction"
+    ? { kind: "role", role: "owner" } : { kind: "line-manager" };
   return { subjectType: type, version: 0,
-    tiers: [{ approver: { kind: "line-manager" }, minTotal: "0.00" }],
-    overLimitApprover: "owner" };
+    tiers: [{ approver, minTotal: "0.00" }], overLimitApprover: "owner" };
 }
 
 export async function getChain(tx: Db, companyId: string,
   type: SubjectType): Promise<ApprovalChain> {
+  if (LOCKED_TYPES.includes(type)) return defaultChain(type);
   const [r] = await tx.query<ChainRow>(
     `SELECT version, tiers, over_limit_approver FROM approval_chains
      WHERE company_id = $1 AND subject_type = $2`, [companyId, type]);
@@ -36,8 +44,9 @@ export async function getChain(tx: Db, companyId: string,
 export async function listChains(tx: Db, companyId: string)
   : Promise<ApprovalChain[]> {
   const out: ApprovalChain[] = [];
-  for (const t of SubjectType.options) out.push(await getChain(tx, companyId,
-    t));
+  // A locked chain (Plan 11 corrections) is fixed, so it is not listed.
+  for (const t of SubjectType.options.filter((x) =>
+    !LOCKED_TYPES.includes(x))) out.push(await getChain(tx, companyId, t));
   return out;
 }
 
@@ -82,6 +91,7 @@ const UPDATE = `UPDATE approval_chains SET version = version + 1,
 export async function putChain(ctx: ReqCtx, type: SubjectType,
   body: ApprovalChainUpdate): Promise<ApprovalChain> {
   const c = ctx.tenant!.companyId;
+  if (LOCKED_TYPES.includes(type)) throw new ApiError("CHAIN_LOCKED");
   const paths = await chainProblems(ctx.tx, c, body.tiers);
   if (paths.length > 0) {
     throw new ApiError("CHAIN_INVALID", undefined, { paths });

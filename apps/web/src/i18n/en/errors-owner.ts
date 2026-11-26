@@ -15,4 +15,11 @@ export const ownerErrors = {
   KEY_ALREADY_REVOKED: "That verification key is already revoked.",
   PAYSLIP_NOT_APPROVED: "A PDF is available once the pay run is " +
     "approved.",
+  RUN_IS_CORRECTION: "This is a correction run. It is approved through " +
+    "the approvals inbox.",
+  CORRECTION_OPEN: "This pay run already has a correction waiting for " +
+    "approval.",
+  CORRECTION_NO_CHANGE: "Nothing would change for some employees. " +
+    "Remove them or change their amounts.",
+  CHAIN_LOCKED: "This approval chain is fixed and cannot be changed.",
 };

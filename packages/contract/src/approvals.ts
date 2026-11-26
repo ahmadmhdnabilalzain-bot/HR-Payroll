@@ -5,7 +5,8 @@ import { Id, listOf, Money, text, Timestamp } from "./primitives";
  * The shared approval spine: chains of amount tiers per subject type,
  * resolved to steps at submit. Expense claims are the first subject.
  */
-export const SubjectType = z.enum(["expense-claim"]);
+export const SubjectType = z.enum(["expense-claim",
+  "pay-run-correction"]);
 export type SubjectType = z.infer<typeof SubjectType>;
 
 export const ApproverSpec = z.discriminatedUnion("kind", [

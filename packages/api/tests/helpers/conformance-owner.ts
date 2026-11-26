@@ -43,6 +43,24 @@ export async function verifyFlow(hit: Hitter, owner: string, emp: string,
   await hit("revokeVerificationKey", owner, c, { kid: old });
 }
 
+/** Task 7, after the run is approved: one correction, then cancel. */
+export async function correctionFlow(hit: Hitter, owner: string,
+  c: string, runId: string, employeeId: string): Promise<void> {
+  const body = { category: "data-entry", reason: "Conformance correction",
+    entries: [{ employeeId, componentOverrides: [
+      { code: "basic", amount: "4100.00" },
+      { code: "housing", amount: "1500.00" }] }] };
+  const r = await hit("createCorrection", owner, c, { id: runId }, body,
+    { headers: { "idempotency-key": "conf-correction" } });
+  const id = r.body.id as string;
+  await hit("listCorrections", owner, c, {}, undefined,
+    { query: `?payRunId=${runId}` });
+  await hit("getCorrection", owner, c, { id });
+  await hit("downloadCorrectionDelta", owner, c, { id });
+  await hit("cancelCorrection", owner, c, { id });
+  await hit("cancelCorrection", owner, c, { id });
+}
+
 /** Task 5, after the run is approved: calendar, filings and score. */
 export async function deadlineFlow(hit: Hitter, owner: string, c: string)
   : Promise<void> {

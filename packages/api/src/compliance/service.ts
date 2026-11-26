@@ -24,6 +24,7 @@ async function lastRun(tx: Db, c: string): Promise<LastRun | null> {
       (SELECT s.error_count FROM sif_files s WHERE s.company_id =
         r.company_id AND s.pay_run_id = r.id) AS sif_errors
     FROM pay_runs r WHERE r.company_id = $1 AND r.status = 'approved'
+      AND r.kind = 'regular'
     ORDER BY r.year DESC, r.month DESC LIMIT 1`, [c]);
   return r ?? null;
 }

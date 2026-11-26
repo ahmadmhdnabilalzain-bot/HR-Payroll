@@ -98,6 +98,9 @@ export const PayRun = z.object({
    * details or labour id changed, since the last approved run (field
    * names only). Absent from older servers.
    */
+  /** Plan 11: a regular run or a correction of an approved run. */
+  kind: z.enum(["regular", "correction"]).optional(),
+  correctsRunId: Id.nullable().optional(),
   changedSinceLastRun: z.array(z.object({
     employeeId: Id,
     fields: z.array(z.enum(["new", "salary", "bank", "labourPersonId"])),
@@ -181,5 +184,13 @@ export const Payslip = z.object({
    * Absent from older servers.
    */
   verificationUrl: z.string().nullable().optional(),
+  /**
+   * Plan 11 corrections: `superseded` once an approved correction
+   * replaced it (`supersededBy` names the new payslip); a correction
+   * payslip names the one it replaced in `correctionOf`.
+   */
+  status: z.enum(["current", "superseded"]).optional(),
+  supersededBy: Id.nullable().optional(),
+  correctionOf: Id.nullable().optional(),
 });
 export type Payslip = z.infer<typeof Payslip>;

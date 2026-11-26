@@ -53,6 +53,8 @@ interface SlipRow {
   employee_id: string;
   body_enc: string;
   status: string;
+  superseded_by: string | null;
+  correction_of: string | null;
 }
 
 async function readRows(tx: Db, deps: HandlerDeps, companyId: string,
@@ -63,13 +65,19 @@ async function readRows(tx: Db, deps: HandlerDeps, companyId: string,
     const p = JSON.parse(sealer.open("body_enc", r.id, r.body_enc)!) as
       Payslip;
     const t = r.status === "approved" ? tokens.get(r.id) : undefined;
-    // Plan 11: the verification link of an approved, sealed payslip.
+    // Plan 11: the verification link of an approved, sealed payslip,
+    // and whether a correction replaced it.
     return { ...p, verificationUrl: t === undefined ? null
-      : `${deps.verifyBaseUrl}#${t}` };
+      : `${deps.verifyBaseUrl}#${t}`,
+    status: r.superseded_by === null ? "current" : "superseded",
+    supersededBy: r.superseded_by, correctionOf: r.correction_of };
   });
 }
 
-const SELECT = `SELECT p.id, p.employee_id, p.body_enc, r.status
+const SELECT = `SELECT p.id, p.employee_id, p.body_enc, r.status,
+    p.superseded_by, (SELECT o.id FROM payslips o
+      WHERE o.company_id = p.company_id AND o.superseded_by = p.id
+      LIMIT 1) AS correction_of
   FROM payslips p JOIN pay_runs r ON r.company_id = p.company_id
     AND r.id = p.pay_run_id`;
 

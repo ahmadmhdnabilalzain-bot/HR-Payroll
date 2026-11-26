@@ -95,9 +95,14 @@ describe("verifiable payslips", () => {
       body.net = "99999.99";
       return sealer.seal("body_enc", p.id, JSON.stringify(body));
     });
-    // As the database superuser: the API has no update grant on it.
+    // As the database superuser, past the write-once trigger (the API
+    // has no update grant on the body at all).
+    await ctx.deps.db.exec("ALTER TABLE payslips DISABLE TRIGGER " +
+      "payslips_supersede_once");
     await ctx.deps.db.query("UPDATE payslips SET body_enc = $2 " +
       "WHERE id = $1", [p.id, cipher]);
+    await ctx.deps.db.exec("ALTER TABLE payslips ENABLE TRIGGER " +
+      "payslips_supersede_once");
     const r = await verify(tokenOf(p.verificationUrl));
     expect(r.body).toEqual({ status: "not-genuine" });
   });

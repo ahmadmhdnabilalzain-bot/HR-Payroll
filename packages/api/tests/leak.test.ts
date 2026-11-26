@@ -27,7 +27,12 @@ import {
   hrVisible,
 } from "./helpers/leak-hr";
 import { seedHr, type HrSeeded } from "./helpers/seed-hr";
-import { OWNER_ID_KIND, OWNER_QUERY } from "./helpers/leak-owner";
+import {
+  OWNER_ID_KIND,
+  OWNER_KINDS,
+  OWNER_QUERY,
+  ownerFixtures,
+} from "./helpers/leak-owner";
 import { ackAll, setWps } from "./helpers/seed-owner";
 
 /**
@@ -128,6 +133,7 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
   let exp: Awaited<ReturnType<typeof seedExpenses>>;
   let sheets = {} as Record<Target, string>;
   let leaveTypeId = "";
+  let owned: Record<string, string> = {};
   beforeAll(async () => {
     ctx = await makeApp();
     s = await seedCompany(ctx, "leak");
@@ -153,6 +159,7 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
       "/v1/leave-types", { name: "Type A", paid: true, annualDays: 30 }))
       .body.id;
     hr = await seedHr(ctx, s);
+    owned = await ownerFixtures(ctx, s, runId);
   });
   /** Every `{id}` to try for a route, with the record it belongs to. */
   const idsFor = (kind: Kind): [Target | null, string | null][] =>
@@ -165,6 +172,7 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
     : kind === "receipt" ? TARGETS.map((t) => [t, exp.receipts[t]])
     : kind === "timesheet" ? TARGETS.map((t) => [t, sheets[t]])
     : kind === "leaveType" ? [[null, leaveTypeId]]
+    : kind !== null && OWNER_KINDS.includes(kind) ? [[null, owned[kind]!]]
     : kind !== null ? [[null, hrIdFor(kind, hr)]] : [[null, null]];
   /** `employeeQuery` routes take the id as `?employeeId=`. */
   const path = (r: RouteDef, id: string | null) =>
@@ -242,7 +250,8 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
     const b = await signup(ctx.app, "other");
     const mfa = await enableMfa(ctx.app, ctx.clock, b);
     const kinds: Kind[] = ["employee", "payslip", "payRun", "sifFile",
-      "claim", "receipt", "timesheet", "leaveType", ...HR_KINDS];
+      "claim", "receipt", "timesheet", "leaveType", ...HR_KINDS,
+      ...OWNER_KINDS];
     const allIds = kinds.flatMap((k) => idsFor(k).map(([, id]) => id!));
     for (const r of getRoutes.filter((x) => x.path.includes("{id}"))) {
       for (const id of allIds) {

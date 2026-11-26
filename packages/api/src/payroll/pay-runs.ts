@@ -51,6 +51,9 @@ export interface RunRow {
   claim_count: number;
   pending_claim_count: number;
   changes: Change[];
+  /** Plan 11: corrections are runs of their own kind. */
+  kind: "regular" | "correction";
+  corrects_run_id: string | null;
 }
 
 /**
@@ -70,7 +73,8 @@ export const toPayRun = (r: RunRow): PayRun => ({
   sifFileId: r.sif_file_id, changedSinceLastRun: r.changes,
   reimbursementTotal: toMoney(fils(BigInt(r.reimbursement_total))),
   claimCount: r.claim_count, pendingClaimCount: r.pending_claim_count,
-  reimbursementNote: r.claim_count > 0 ? REIMBURSEMENT_WPS_NOTE : null });
+  reimbursementNote: r.claim_count > 0 ? REIMBURSEMENT_WPS_NOTE : null,
+  kind: r.kind, correctsRunId: r.corrects_run_id });
 
 export async function loadRun(tx: Db, companyId: string, id: string,
   lock = false): Promise<RunRow> {
@@ -98,7 +102,7 @@ function replay(r: RunRow, requestHash: string): Reply {
 async function liveRunExists(tx: Db, companyId: string, b: PayRunCreate) {
   const r = await tx.query(
     `SELECT 1 FROM pay_runs WHERE company_id = $1 AND year = $2
-     AND month = $3 AND status <> 'void'`,
+     AND month = $3 AND status <> 'void' AND kind = 'regular'`,
     [companyId, b.period.year, b.period.month]);
   return r.length > 0;
 }
@@ -196,6 +200,8 @@ export async function approvePayRun(ctx: ReqCtx<unknown, unknown,
   const { tx, deps } = ctx;
   const c = ctx.tenant!.companyId;
   const r = await loadRun(tx, c, ctx.params.id, true);
+  // Plan 11: a correction is approved through the approval spine only.
+  if (r.kind === "correction") throw new ApiError("RUN_IS_CORRECTION");
   if (r.status !== "draft") throw new ApiError("RUN_NOT_DRAFT");
   if (r.created_by === ctx.user!.id) throw new ApiError("SOD_VIOLATION");
   // Plan 11: the pre-pay gate first (its findings name what changed);
@@ -225,6 +231,7 @@ export async function voidPayRun(ctx: ReqCtx<unknown, unknown,
   { id: string }>): Promise<PayRun> {
   const c = ctx.tenant!.companyId;
   const r = await loadRun(ctx.tx, c, ctx.params.id, true);
+  if (r.kind === "correction") throw new ApiError("RUN_IS_CORRECTION");
   if (r.status !== "draft") throw new ApiError("RUN_NOT_DRAFT");
   const at = ctx.deps.now().toISOString();
   await ctx.tx.query("UPDATE pay_runs SET status = 'void', voided_at = $3 " +

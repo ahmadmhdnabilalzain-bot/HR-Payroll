@@ -13,7 +13,7 @@ const oneOf = (values: readonly string[]): Check => (v) =>
   typeof v === "string" && values.includes(v);
 
 export const EXPENSE_AUDIT_CHECKS: Record<string, Check> = {
-  subjectType: oneOf(["expense-claim"]),
+  subjectType: oneOf(["expense-claim", "pay-run-correction"]),
   stepCount: isInt,
   stepOrder: isInt,
   tierCount: isInt,

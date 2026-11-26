@@ -10,6 +10,8 @@ const OWNER_ROUTE_IDS: string[] = [
   "getComplianceScore",
   "verifyPayslip", "downloadPayslipPdf", "listVerificationKeys",
   "rotateVerificationKey", "revokeVerificationKey",
+  "createCorrection", "listCorrections", "getCorrection",
+  "cancelCorrection", "downloadCorrectionDelta",
 ];
 
 /** Public owner routes (Task 6 adds verifyPayslip). */

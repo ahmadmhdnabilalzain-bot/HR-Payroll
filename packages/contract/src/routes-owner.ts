@@ -17,6 +17,13 @@ import {
 } from "./owner/deadlines";
 import { ReplayRequest, ReplayResult } from "./owner/replay";
 import {
+  PayCorrection,
+  PayCorrectionCreate,
+  PayCorrectionQuery,
+  PayCorrectionSummaryList,
+} from "./owner/corrections";
+import { PayRunCreateHeaders } from "./payroll";
+import {
   KidParams,
   VerificationKey,
   VerificationKeyList,
@@ -91,6 +98,25 @@ const VERIFY: readonly RouteDef[] = [
     response: VerificationKey, mfa: true }),
 ];
 
+/** Task 7: the correction record for amended pay runs. */
+const CORRECTIONS: readonly RouteDef[] = [
+  ten(PAYROLL, { id: "createCorrection", method: "POST",
+    path: "/v1/pay-runs/{id}/corrections", ...one,
+    headers: PayRunCreateHeaders, body: PayCorrectionCreate,
+    response: PayCorrection, status: 201 }),
+  ten(PAYROLL, { id: "listCorrections", method: "GET",
+    path: "/v1/pay-run-corrections", query: PayCorrectionQuery,
+    response: PayCorrectionSummaryList }),
+  ten(PAYROLL, { id: "getCorrection", method: "GET",
+    path: "/v1/pay-run-corrections/{id}", ...one, response: PayCorrection }),
+  ten(PAYROLL, { id: "cancelCorrection", method: "POST",
+    path: "/v1/pay-run-corrections/{id}/cancel", ...one,
+    response: PayCorrection }),
+  ten(PAYROLL, { id: "downloadCorrectionDelta", method: "GET",
+    path: "/v1/pay-run-corrections/{id}/delta", ...one,
+    response: FileContent, contentType: "text/csv", mfa: true }),
+];
+
 /**
  * Plan 11 (owner view, pre-pay gate, reports and evidence). Joined
  * last to ROUTES; each task appends its routes here.
@@ -100,4 +126,5 @@ export const OWNER_ROUTES: readonly RouteDef[] = [
   ...REPLAY,
   ...DEADLINES,
   ...VERIFY,
+  ...CORRECTIONS,
 ];

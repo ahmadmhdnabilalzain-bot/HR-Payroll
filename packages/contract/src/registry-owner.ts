@@ -4,6 +4,7 @@ import * as replay from "./owner/replay";
 import * as compliance from "./owner/compliance";
 import * as deadlines from "./owner/deadlines";
 import * as verification from "./owner/verification";
+import * as corrections from "./owner/corrections";
 
 /** Plan 11's named schemas (OpenAPI components and EXAMPLES keys). */
 const NAMES: [Record<string, unknown>, string[]][] = [
@@ -15,6 +16,8 @@ const NAMES: [Record<string, unknown>, string[]][] = [
   [compliance, ["Exposure", "ComplianceCheck", "ComplianceScore"]],
   [verification, ["VerifyRequest", "VerifyResult", "VerificationKey",
     "VerificationKeyList"]],
+  [corrections, ["PayCorrectionCreate", "PayCorrectionRow", "PayCorrection",
+    "PayCorrectionSummary", "PayCorrectionSummaryList"]],
 ];
 
 export const OWNER_SCHEMAS: Readonly<Record<string, z.ZodType>> =

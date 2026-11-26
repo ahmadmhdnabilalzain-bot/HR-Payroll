@@ -5,7 +5,8 @@ import type { ReqCtx } from "../http/context";
 
 /** What the spine needs to know about one subject (a claim, ...). */
 export interface SubjectFacts {
-  claimantEmployeeId: string;
+  /** Null for a subject with no claimant (a pay run correction). */
+  claimantEmployeeId: string | null;
   claimantUserId: string | null;
   /** Every user linked to the claimant employee (all are excluded). */
   claimantUserIds: string[];
@@ -25,6 +26,10 @@ export interface SubjectHandler {
   facts(tx: Db, companyId: string, subjectId: string): Promise<SubjectFacts>;
   canView(ctx: ReqCtx, subjectId: string): Promise<boolean>;
   onClosed(ctx: ReqCtx, subjectId: string, outcome: Outcome): Promise<void>;
+  /** Plan 11: deciding needs an MFA session. */
+  mfaToDecide?: boolean;
+  /** Plan 11: the chain cannot be changed (CHAIN_LOCKED). */
+  chainLocked?: boolean;
 }
 
 export type SubjectHandlers = ReadonlyMap<SubjectType, SubjectHandler>;

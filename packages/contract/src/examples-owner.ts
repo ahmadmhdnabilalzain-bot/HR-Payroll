@@ -3,6 +3,7 @@ import { GATE_STATEMENT } from "./owner/gate";
 import { REPLAY_STATEMENT } from "./owner/replay";
 import { COMPLIANCE_STATEMENT } from "./owner/compliance";
 import { VERIFY_STATEMENT } from "./owner/verification";
+import { RECOVERY_NOTE } from "./owner/corrections";
 
 /** Plan 11 example ids. */
 const X = (n: string) => `00000000-0000-4000-8000-0000000011${n}`;
@@ -60,6 +61,31 @@ const DEADLINE_EXAMPLES = {
       notAssessedCount: 1 }, statement: COMPLIANCE_STATEMENT },
 };
 
+const correctionRow = { employeeId: IDS.employee,
+  employeeName: "Example Person",
+  before: { gross: "9277.77", net: "9277.77" },
+  after: { gross: "9477.77", net: "9477.77" },
+  delta: { gross: "200.00", net: "200.00" },
+  lines: [{ code: "basic", before: "7777.77", after: "7977.77",
+    delta: "200.00" }], settlementDelta: null };
+const correctionSummary = { id: X("02"), originalRunId: IDS.payRun,
+  correctionRunId: X("03"), period: { year: 2026, month: 3 },
+  category: "data-entry", status: "pending", approval: null,
+  totals: { grossDelta: "200.00", netDelta: "200.00",
+    overpaymentCount: 0 }, recoveryNote: RECOVERY_NOTE,
+  createdBy: IDS.user, createdAt: AT, closedAt: null };
+const CORRECTION_EXAMPLES = {
+  PayCorrectionCreate: { category: "data-entry",
+    reason: "Basic salary was entered wrong",
+    entries: [{ employeeId: IDS.employee, componentOverrides: [
+      { code: "basic", amount: "7977.77" }] }] },
+  PayCorrectionRow: correctionRow,
+  PayCorrection: { ...correctionSummary,
+    reason: "Basic salary was entered wrong", rows: [correctionRow] },
+  PayCorrectionSummary: correctionSummary,
+  PayCorrectionSummaryList: { items: [correctionSummary] },
+};
+
 const REPLAY_EXAMPLES = {
   ReplayChange: change,
   ReplayRequest: { change },
@@ -104,4 +130,5 @@ export const OWNER_EXAMPLES: Readonly<Record<string, unknown>> = {
     statement: VERIFY_STATEMENT },
   VerificationKey: key,
   VerificationKeyList: { items: [key] },
+  ...CORRECTION_EXAMPLES,
 };

@@ -101,6 +101,8 @@ export async function generateSifFile(ctx: ReqCtx<unknown, unknown,
   const c = ctx.tenant!.companyId;
   const run = await loadRun(ctx.tx, c, ctx.params.id, true);
   if (run.status !== "approved") throw new ApiError("RUN_NOT_APPROVED");
+  // Plan 11: no second SIF for a month; corrections give a delta CSV.
+  if (run.kind === "correction") throw new ApiError("RUN_IS_CORRECTION");
   const prior = await byRun(ctx.tx, c, run.id);
   if (prior !== null) return new Reply(200, await toSifFile(ctx.tx, ctx,
     prior));

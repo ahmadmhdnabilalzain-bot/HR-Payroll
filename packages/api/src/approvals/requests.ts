@@ -25,7 +25,7 @@ export interface RequestRow {
   current_step: number | null;
   submitted_by: string;
   claimant_user_id: string | null;
-  claimant_employee_id: string;
+  claimant_employee_id: string | null;
   created_at: string;
   /** `excluded` as a JSON list (drivers differ on uuid[] parsing). */
   excluded_list: string[];
