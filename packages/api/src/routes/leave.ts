@@ -55,7 +55,7 @@ async function createType(ctx: ReqCtx<LeaveTypeCreate>) {
 }
 
 async function updateType(ctx: IdCtx<LeaveTypeUpdate>) {
-  const r = await loadLeaveType(ctx.tx, co(ctx), ctx.params.id);
+  const r = await loadLeaveType(ctx.tx, co(ctx), ctx.params.id, true);
   const b = ctx.body;
   const next = { ...r, name: b.name ?? r.name,
     name_ar: b.nameAr === undefined ? r.name_ar : b.nameAr,

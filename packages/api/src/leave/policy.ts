@@ -76,7 +76,7 @@ export async function assertPaidChange(tx: Db, companyId: string,
 export async function putPolicy(tx: Db, companyId: string,
   leaveTypeId: string, b: LeavePolicyPut, at: string)
   : Promise<LeavePolicy> {
-  const type = await loadLeaveType(tx, companyId, leaveTypeId);
+  const type = await loadLeaveType(tx, companyId, leaveTypeId, true);
   assertKindMatchesPaid(b.payrollKind, type.paid);
   if (b.carryOverMaxDays !== null && type.annual_days === null) {
     throw new ApiError("LEAVE_POLICY_INVALID", "carry-over needs a type " +

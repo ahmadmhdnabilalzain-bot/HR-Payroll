@@ -167,6 +167,49 @@ export function pgTimeConcurrencyCases(
     expect(ms).toBeLessThan(5000);
   });
 
+  // Re-review M-8: both writes check paid against payroll kind; with
+  // both past their checks, they would store a mismatch. The type row
+  // lock serialises them, so the second re-checks and refuses.
+  it("paid flag and policy kind cannot be changed apart at once",
+    async () => {
+      const { db, admin } = await open();
+      const ctx = await makeApp({ db });
+      const a = await signup(ctx.app, "paidrace");
+      const go = (m: string, p: string, b?: unknown) => call(ctx.app,
+        a.token, a.companyId, m, p, b);
+      const t = await go("POST", "/v1/leave-types", { name: "Type R",
+        paid: true, annualDays: null });
+      let release!: () => void;
+      const gate = new Promise<void>((r) => { release = r; });
+      let held!: () => void;
+      const holding = new Promise<void>((r) => { held = r; });
+      const blocker = admin.transaction(async (tx) => {
+        await tx.query("SELECT 1 FROM leave_types WHERE id = $1 FOR UPDATE",
+          [t.body.id]);
+        held();
+        await gate;
+      });
+      await holding;
+      const flip = go("PATCH", `/v1/leave-types/${t.body.id}`,
+        { paid: false });
+      const pol = go("PUT", `/v1/leave-types/${t.body.id}/policy`, {
+        payrollKind: "other-paid", accrual: "upfront",
+        joiningYearProRata: false, dayCount: "calendar", halfDays: false,
+        carryOverMaxDays: null, carryOverExpiresMonths: null,
+        minNoticeDays: 0, maxConsecutiveDays: null, allowNegative: false });
+      await new Promise((r) => setTimeout(r, 300));
+      release();
+      await blocker;
+      const rs = await Promise.all([flip, pol]);
+      expect(statuses(rs)).toEqual([200, 422]);
+      const [row] = await admin.query<{ paid: boolean; kind: string |
+        null }>(`SELECT t.paid, p.payroll_kind AS kind FROM leave_types t
+        LEFT JOIN leave_policies p ON p.leave_type_id = t.id
+        WHERE t.id = $1`, [t.body.id]);
+      expect(row!.kind === null || (row!.kind === "unpaid") === !row!.paid)
+        .toBe(true);
+    });
+
   it("two carry-over runs at once store one set of rows", async () => {
     const { db, admin } = await open();
     const ctx = await makeApp({ db });

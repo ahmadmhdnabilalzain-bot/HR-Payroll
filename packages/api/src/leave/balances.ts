@@ -16,11 +16,16 @@ export const toLeaveType = (r: TypeRow): LeaveType => ({ id: r.id,
   name: r.name, nameAr: r.name_ar, paid: r.paid,
   annualDays: r.annual_days });
 
-export async function loadLeaveType(tx: Db, companyId: string, id: string)
-  : Promise<TypeRow> {
+/**
+ * `lock` takes the type row FOR UPDATE: the paid flag and the policy's
+ * payroll kind are checked and written under this one lock (M-8).
+ */
+export async function loadLeaveType(tx: Db, companyId: string, id: string,
+  lock = false): Promise<TypeRow> {
   const [r] = await tx.query<TypeRow>(
     `SELECT id, name, name_ar, paid, annual_days FROM leave_types
-     WHERE company_id = $1 AND id = $2`, [companyId, id]);
+     WHERE company_id = $1 AND id = $2 ${lock ? "FOR UPDATE" : ""}`,
+    [companyId, id]);
   if (r === undefined) throw new ApiError("NOT_FOUND");
   return r;
 }
