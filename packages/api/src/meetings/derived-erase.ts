@@ -4,8 +4,9 @@ import type { Access } from "./access";
 
 /**
  * A withdrawal of `transcribe` erases the transcripts made from
- * recordings that include the person (Task 9's purge does it); the
- * job's own consent check stops one not yet run.
+ * recordings that include the person, and of `summarise` the notes
+ * made from them (Task 9's purge does it); the jobs' own consent
+ * checks stop work not yet run.
  */
 export async function eraseDerived(ctx: ReqCtx, a: Access,
   withdrawn: ConsentPurpose[]): Promise<void> {
@@ -20,5 +21,16 @@ export async function eraseDerived(ctx: ReqCtx, a: Access,
          AND r.company_id = t.company_id AND r.id = t.recording_id
          AND $3::uuid = ANY (r.participant_user_ids)
          AND t.status <> 'purged'`, args);
+  }
+  if (withdrawn.includes("transcribe") || withdrawn.includes("summarise")) {
+    await ctx.tx.query(
+      `UPDATE meeting_summaries s SET status = 'erasing',
+         erase_requested_at = coalesce(s.erase_requested_at, $4)
+       FROM meeting_transcripts t, meeting_recordings r
+       WHERE s.company_id = $1 AND s.meeting_id = $2
+         AND t.company_id = s.company_id AND t.id = s.transcript_id
+         AND r.company_id = t.company_id AND r.id = t.recording_id
+         AND $3::uuid = ANY (r.participant_user_ids)
+         AND s.status <> 'purged'`, args);
   }
 }

@@ -4,6 +4,7 @@ import type { HandlerDeps } from "../deps";
 import type { Enter } from "../http/context";
 import { collectRecordings } from "../meetings/collect";
 import { runTranscriptions } from "../meetings/transcribe";
+import { runExtractions } from "../meetings/summarise";
 
 /** One background job: run once per `main.ts jobs` call. */
 export interface Job {
@@ -25,6 +26,8 @@ export const JOBS: readonly Job[] = [
     ({ ...await collectRecordings(enter, deps) }) },
   { name: "meeting-transcripts", run: async (enter, deps) =>
     ({ ...await runTranscriptions(enter, deps) }) },
+  { name: "meeting-summaries", run: async (enter, deps) =>
+    ({ ...await runExtractions(enter, deps) }) },
 ];
 
 /** Expired SSO states and old rate counters (review M9). */

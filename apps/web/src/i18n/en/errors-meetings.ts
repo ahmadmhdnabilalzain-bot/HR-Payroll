@@ -36,4 +36,9 @@ export const meetingErrors = {
   TRANSCRIPT_NOT_READY: "The transcript is not ready yet.",
   SPEAKER_NOT_PARTICIPANT: "Only people in the recording can be named " +
     "as speakers.",
+  SUMMARY_CONSENT_MISSING: "Not everyone in the recording has agreed to " +
+    "meeting notes.",
+  SUMMARY_EXISTS: "This transcript already has notes.",
+  SUMMARY_NOT_READY: "The transcript must be ready before notes can be " +
+    "made.",
 };

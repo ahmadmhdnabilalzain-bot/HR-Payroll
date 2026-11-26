@@ -24,6 +24,12 @@ import {
   type Transcript,
   type TranscriptSegment,
 } from "./meeting-transcript";
+import {
+  SUMMARY_NOTE,
+  type ActionItem,
+  type Evidence,
+  type MeetingSummary,
+} from "./meeting-summary";
 
 const ID = "00000000-0000-4000-8000-000000000e01";
 const HOST = "00000000-0000-4000-8000-000000000e02";
@@ -65,6 +71,20 @@ const transcript: Transcript = { id: "00000000-0000-4000-8000-000000000e05",
   meetingId: ID, recordingId: recording.id, status: "done",
   provider: "whisper-self-hosted", segments: [segment],
   accuracyNote: TRANSCRIPT_NOTE, completedAt: AT };
+
+const evidence: Evidence = { quote: "send the plan on Thursday",
+  segmentFrom: 0, segmentTo: 0, startMs: 1000, endMs: 4000,
+  segmentText: segment.text, speakerLabels: ["Speaker ?"] };
+const item: ActionItem = { id: "00000000-0000-4000-8000-000000000e06",
+  status: "proposed", text: "Send the plan", evidence,
+  suggestedAssignee: null, suggestedDue: "Thursday", assigneeUserId: null,
+  dueDate: null, taskId: null, decidedBy: null, decidedAt: null,
+  edited: false };
+const summary: MeetingSummary = {
+  id: "00000000-0000-4000-8000-000000000e07", meetingId: ID,
+  status: "done", points: [{ id: "00000000-0000-4000-8000-000000000e08",
+    text: "The plan goes out on Thursday", evidence }], items: [item],
+  rejectedCount: 0, flags: [], note: SUMMARY_NOTE, model: "example-model" };
 
 const providers: MeetingProviders = { media: "not-configured",
   recording: "not-configured", transcription: "not-configured",
@@ -110,6 +130,10 @@ export const MEETING_EXAMPLES: Readonly<Record<string, unknown>> = {
   TranscriptSegment: segment,
   Transcript: transcript,
   SpeakerMapUpdate: { map: [{ label: "Speaker ?", userId: HOST }] },
+  Evidence: evidence,
+  SummaryPoint: summary.points[0],
+  ActionItem: item,
+  MeetingSummary: summary,
   RoomState: roomState,
   LockRequest: { locked: true },
 };

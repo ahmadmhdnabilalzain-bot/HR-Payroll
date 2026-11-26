@@ -34,4 +34,8 @@ export const meetingErrors: Record<keyof typeof en, string> = {
   TRANSCRIPT_NOT_READY: "النص المكتوب غير جاهز بعد.",
   SPEAKER_NOT_PARTICIPANT: "يمكن تسمية المتحدثين من بين من في التسجيل " +
     "فقط.",
+  SUMMARY_CONSENT_MISSING: "لم يوافق جميع من في التسجيل على ملاحظات " +
+    "الاجتماع.",
+  SUMMARY_EXISTS: "توجد ملاحظات لهذا النص المكتوب بالفعل.",
+  SUMMARY_NOT_READY: "يجب أن يكون النص المكتوب جاهزًا قبل إعداد الملاحظات.",
 };

@@ -17,6 +17,7 @@ const MEETING_ROUTE_IDS = [
   "getMyConsent", "putMyConsent", "startRecording", "stopRecording",
   "listRecordings", "downloadRecording",
   "requestTranscript", "getTranscript", "putSpeakerMap",
+  "requestSummary", "getSummary",
 ];
 
 /** Public meeting routes (signed by the provider). */

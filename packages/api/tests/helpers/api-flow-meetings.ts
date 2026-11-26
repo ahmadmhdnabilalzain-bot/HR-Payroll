@@ -4,6 +4,8 @@ import { collectRecordings } from "../../src/meetings/collect";
 import { jobs } from "./meeting-world";
 import { runTranscriptions } from "../../src/meetings/transcribe";
 import { SEGMENTS } from "./meeting-ai";
+import { runExtractions } from "../../src/meetings/summarise";
+import { THREE_ITEMS } from "./meeting-ai-summary";
 import type { makeApp } from "./test-app";
 
 type Ctx = Awaited<ReturnType<typeof makeApp>>;
@@ -46,6 +48,10 @@ async function transcriptFlow(ctx: Ctx, hit: Hitter, u: MeetingFlowUsers,
   await hit("getTranscript", u.emp, c, { id: rec.id });
   await hit("putSpeakerMap", u.owner, c, { id: rec.id }, { map: [
     { label: "Speaker ?", userId: u.empUserId }] });
+  ctx.meet.language.script(THREE_ITEMS);
+  await hit("requestSummary", u.owner, c, { id: rec.id });
+  await runExtractions(j.enter, j.jobDeps);
+  await hit("getSummary", u.emp, c, { id: rec.id });
 }
 
 const CONSENT = (record: boolean) => ({ noticeVersion: "meetings-consent-v1",

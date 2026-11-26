@@ -42,4 +42,14 @@ export async function seedMeetingRows(admin: Db, c: string, user: string)
        recording_id, status, provider, created_by, created_at)
      VALUES ($1, $2, $3, $4, 'failed', 'seed', $5, $6)`,
     [rowId(c, "45"), c, m, rowId(c, "44"), user, AT]);
+  await admin.query(
+    `INSERT INTO meeting_summaries (id, company_id, meeting_id,
+       transcript_id, status, provider, created_by, created_at)
+     VALUES ($1, $2, $3, $4, 'failed', 'seed', $5, $6)`,
+    [rowId(c, "46"), c, m, rowId(c, "45"), user, AT]);
+  await admin.query(
+    `INSERT INTO meeting_action_items (id, company_id, meeting_id,
+       summary_id, status, segment_from, segment_to, start_ms, end_ms,
+       created_at) VALUES ($1, $2, $3, $4, 'rejected', 0, 0, 0, 0, $5)`,
+    [rowId(c, "47"), c, m, rowId(c, "46"), AT]);
 }

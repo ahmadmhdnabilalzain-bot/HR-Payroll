@@ -6,6 +6,7 @@ import * as room from "./meeting-room";
 import * as consent from "./meeting-consent";
 import * as recording from "./meeting-recording";
 import * as transcript from "./meeting-transcript";
+import * as summary from "./meeting-summary";
 
 /** Plan 14's named schemas (OpenAPI components and EXAMPLES keys). */
 const NAMES: [Record<string, unknown>, string[]][] = [
@@ -19,6 +20,7 @@ const NAMES: [Record<string, unknown>, string[]][] = [
   [consent, ["ConsentNotice", "MyConsent", "ConsentUpdate"]],
   [recording, ["Recording", "RecordingList", "RecordingAudio"]],
   [transcript, ["TranscriptSegment", "Transcript", "SpeakerMapUpdate"]],
+  [summary, ["Evidence", "SummaryPoint", "ActionItem", "MeetingSummary"]],
 ];
 
 export const MEETING_SCHEMAS: Readonly<Record<string, z.ZodType>> =

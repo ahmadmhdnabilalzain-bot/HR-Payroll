@@ -18,6 +18,7 @@ export const MEETING_ID_KIND: Record<string, string | null> = {
   downloadRecording: "meetingNoRecording",
   // The leak meeting has no transcript: 404 for everyone.
   getTranscript: "meetingNoRecording",
+  getSummary: "meetingNoRecording",
 };
 
 /** `{recordingId}` for routes that take one (an unknown id is 404). */

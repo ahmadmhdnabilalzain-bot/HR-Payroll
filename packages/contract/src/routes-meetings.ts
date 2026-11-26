@@ -26,6 +26,7 @@ import {
   RecordingParams,
 } from "./meeting-recording";
 import { SpeakerMapUpdate, Transcript } from "./meeting-transcript";
+import { MeetingSummary } from "./meeting-summary";
 import {
   ALL_ROLES,
   OWNER,
@@ -138,6 +139,15 @@ const TRANSCRIPT: readonly RouteDef[] = [
     body: SpeakerMapUpdate, response: Transcript }),
 ];
 
+/** Task 7: quote-anchored notes, started by the organiser. */
+const SUMMARY: readonly RouteDef[] = [
+  ten(ALL_ROLES, { id: "requestSummary", method: "POST",
+    path: "/v1/meetings/{id}/summary", ...one, response: MeetingSummary,
+    status: 201 }),
+  ten(ALL_ROLES, { id: "getSummary", method: "GET",
+    path: "/v1/meetings/{id}/summary", ...one, response: MeetingSummary }),
+];
+
 /**
  * Plan 14: in-app meetings. No route is callable with an API key (none
  * is in API_KEY_SCOPES) and none is DELETE.
@@ -148,4 +158,5 @@ export const MEETING_ROUTES: readonly RouteDef[] = [
   ...ROOM,
   ...RECORDING,
   ...TRANSCRIPT,
+  ...SUMMARY,
 ];
