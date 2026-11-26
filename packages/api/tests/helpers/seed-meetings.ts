@@ -15,6 +15,8 @@ export interface MeetingOpts {
   /** Extra invitees beside the employee (user ids). */
   also?: string[];
   lobby?: boolean;
+  /** Co-hosts among the invitees. */
+  cohosts?: string[];
 }
 
 async function must(p: Promise<{ status: number; text: string; body: any }>,
@@ -49,6 +51,7 @@ export async function seedMeeting(ctx: Ctx, s: Seeded,
     participantUserIds: [s.employee.userId, ...(o.also ?? [])],
     recordingMode: o.recordingMode ?? "off" };
   if (o.lobby !== undefined) body.lobby = o.lobby;
+  if (o.cohosts !== undefined) body.cohostUserIds = o.cohosts;
   const m = await must(call(ctx.app, s.manager.token, s.companyId, "POST",
     "/v1/meetings", body), 201);
   return { meetingId: m.id, startsAt };

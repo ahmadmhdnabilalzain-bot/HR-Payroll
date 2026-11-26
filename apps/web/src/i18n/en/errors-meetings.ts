@@ -13,4 +13,13 @@ export const meetingErrors = {
   PARTICIPANT_NOT_MEMBER: "Only members of this company can be invited.",
   MEETING_NOT_EDITABLE: "This meeting can no longer be changed.",
   MEETING_IN_PAST: "Choose a start time that is not in the past.",
+  MEETING_NOT_OPEN: "This meeting is not open yet. You can join 15 " +
+    "minutes before it starts.",
+  MEETING_CLOSED: "This meeting has ended.",
+  MEETING_LOCKED: "The host has locked this meeting.",
+  PARTICIPANT_REMOVED: "You were removed from this meeting.",
+  PARTICIPANT_NOT_WAITING: "This person is not waiting in the lobby.",
+  CANNOT_ACT_ON_HOST: "You cannot do this to the host.",
+  MEDIA_PROVIDER_FAILED: "The meeting service did not respond. Try " +
+    "again.",
 };

@@ -11,16 +11,24 @@ import {
   MeetingUpdate,
 } from "./meetings";
 import { IcsText } from "./calendar";
-import { IdParams } from "./primitives";
+import {
+  JoinResult,
+  LockRequest,
+  ParticipantParams,
+  RoomState,
+} from "./meeting-room";
+import { IdParams, NoContent } from "./primitives";
 import {
   ALL_ROLES,
   OWNER,
   PAYROLL,
+  pub,
   ten,
   type RouteDef,
 } from "./route-def";
 
 const one = { params: IdParams };
+const who = { params: ParticipantParams };
 
 /** Task 1: company settings and the compliance page. */
 const SETTINGS: readonly RouteDef[] = [
@@ -55,6 +63,36 @@ const SCHEDULE: readonly RouteDef[] = [
     contentType: "text/calendar" }),
 ];
 
+const room = (id: string, path: string, extra: object = {}) =>
+  ten(ALL_ROLES, { id, method: "POST", path: `/v1/meetings/{id}${path}`,
+    ...one, response: RoomState, ...extra });
+const control = (id: string, verb: string) =>
+  ten(ALL_ROLES, { id, method: "POST",
+    path: `/v1/meetings/{id}/participants/{userId}/${verb}`, ...who,
+    response: RoomState });
+
+/**
+ * Task 3: join tokens, the lobby, host controls and the media server's
+ * signed webhook. Host-only checks are made per meeting, not by role.
+ */
+const ROOM: readonly RouteDef[] = [
+  ten(ALL_ROLES, { id: "joinMeeting", method: "POST",
+    path: "/v1/meetings/{id}/join", ...one, response: JoinResult }),
+  ten(ALL_ROLES, { id: "getMeetingRoom", method: "GET",
+    path: "/v1/meetings/{id}/room", ...one, response: RoomState }),
+  control("admitParticipant", "admit"),
+  control("denyParticipant", "deny"),
+  control("removeParticipant", "remove"),
+  control("muteParticipant", "mute"),
+  room("muteAll", "/mute-all"),
+  room("lockMeeting", "/lock", { body: LockRequest }),
+  room("endMeeting", "/end"),
+  room("leaveMeeting", "/leave"),
+  pub({ id: "mediaWebhook", method: "POST",
+    path: "/v1/media-webhooks/meetings", response: NoContent,
+    rawBody: true, status: 204 }),
+];
+
 /**
  * Plan 14: in-app meetings. No route is callable with an API key (none
  * is in API_KEY_SCOPES) and none is DELETE.
@@ -62,4 +100,5 @@ const SCHEDULE: readonly RouteDef[] = [
 export const MEETING_ROUTES: readonly RouteDef[] = [
   ...SETTINGS,
   ...SCHEDULE,
+  ...ROOM,
 ];

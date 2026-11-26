@@ -84,7 +84,8 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
     empId: emp, company: c });
   await timeFlow({ hit, owner, emp: e.body.token, c, empId: emp });
   await meetingFlow(ctx, hit, { owner, emp: e.body.token,
-    empUserId: e.body.user.id, company: c });
+    empUserId: e.body.user.id, owner2, owner2UserId: o2.body.user.id,
+    company: c });
   await hrFlow(hit, { owner, ownerId: su.body.user.id, owner2,
     emp: e.body.token, empUserId: e.body.user.id, employeeId: emp, c });
   await hit("listAuditEvents", owner, c, {}, undefined,

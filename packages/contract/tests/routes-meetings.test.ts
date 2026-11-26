@@ -11,6 +11,9 @@ const MEETING_ROUTE_IDS = [
   "getMeetingSettings", "putMeetingSettings", "getMeetingCompliance",
   "listMeetings", "createMeeting", "getMeeting", "updateMeeting",
   "cancelMeeting", "getMeetingInvite",
+  "joinMeeting", "getMeetingRoom", "admitParticipant", "denyParticipant",
+  "removeParticipant", "muteParticipant", "muteAll", "lockMeeting",
+  "endMeeting", "leaveMeeting", "mediaWebhook",
 ];
 
 /** Public meeting routes (signed by the provider). */

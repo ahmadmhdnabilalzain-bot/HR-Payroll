@@ -57,6 +57,7 @@ export * from "./goals";
 export * from "./meeting-settings";
 export * from "./meeting-processors";
 export * from "./meetings";
+export * from "./meeting-room";
 export * from "./errors-meetings";
 export * from "./routes";
 export { ALL_ROLES, DECIDERS, OWNER, PAYROLL } from "./route-def";

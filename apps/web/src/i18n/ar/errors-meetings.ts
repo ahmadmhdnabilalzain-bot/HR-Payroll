@@ -13,4 +13,12 @@ export const meetingErrors: Record<keyof typeof en, string> = {
   PARTICIPANT_NOT_MEMBER: "يمكن دعوة أعضاء هذه الشركة فقط.",
   MEETING_NOT_EDITABLE: "لم يعد من الممكن تغيير هذا الاجتماع.",
   MEETING_IN_PAST: "اختر وقت بدء ليس في الماضي.",
+  MEETING_NOT_OPEN: "لم يُفتح هذا الاجتماع بعد. يمكنك الانضمام قبل بدئه " +
+    "بخمس عشرة دقيقة.",
+  MEETING_CLOSED: "انتهى هذا الاجتماع.",
+  MEETING_LOCKED: "قام المضيف بقفل هذا الاجتماع.",
+  PARTICIPANT_REMOVED: "تمت إزالتك من هذا الاجتماع.",
+  PARTICIPANT_NOT_WAITING: "هذا الشخص ليس في غرفة الانتظار.",
+  CANNOT_ACT_ON_HOST: "لا يمكنك القيام بهذا تجاه المضيف.",
+  MEDIA_PROVIDER_FAILED: "لم تستجب خدمة الاجتماعات. حاول مرة أخرى.",
 };

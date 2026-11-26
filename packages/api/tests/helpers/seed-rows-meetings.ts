@@ -23,4 +23,8 @@ export async function seedMeetingRows(admin: Db, c: string, user: string)
   await admin.query(
     `INSERT INTO meeting_participants (company_id, meeting_id, user_id,
        role, status) VALUES ($1, $2, $3, 'host', 'admitted')`, [c, m, user]);
+  await admin.query(
+    `INSERT INTO meeting_joins (id, company_id, meeting_id, user_id, role,
+       issued_at, expires_at) VALUES ($1, $2, $3, $4, 'host', $5, $5)`,
+    [rowId(c, "42"), c, m, user, AT]);
 }

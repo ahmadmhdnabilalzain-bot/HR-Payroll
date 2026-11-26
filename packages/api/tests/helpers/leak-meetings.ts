@@ -10,6 +10,7 @@ export const MEETING_ID_KIND: Record<string, string | null> = {
   listMeetings: null,
   getMeeting: "meeting",
   getMeetingInvite: "meeting",
+  getMeetingRoom: "meeting",
 };
 
 /** The seeded meeting's organiser and participant only. */

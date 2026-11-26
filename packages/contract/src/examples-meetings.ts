@@ -12,6 +12,7 @@ import {
   type MeetingSettings,
 } from "./meeting-settings";
 import type { Meeting, MeetingListItem } from "./meetings";
+import type { RoomState } from "./meeting-room";
 
 const ID = "00000000-0000-4000-8000-000000000e01";
 const HOST = "00000000-0000-4000-8000-000000000e02";
@@ -29,6 +30,12 @@ const meeting: Meeting = { id: ID, title: "Weekly planning",
       status: "invited" }] };
 const { participants: _p, ...row } = meeting;
 const listItem: MeetingListItem = { ...row, participantCount: 2 };
+
+const roomState: RoomState = { meetingId: ID, status: "live",
+  locked: false, recording: { active: false, startedAt: null },
+  banner: null, me: { role: "host", status: "admitted" },
+  participants: meeting.participants,
+  lobby: [{ userId: GUEST, displayName: "Omar", since: AT }] };
 
 const providers: MeetingProviders = { media: "not-configured",
   recording: "not-configured", transcription: "not-configured",
@@ -60,4 +67,10 @@ export const MEETING_EXAMPLES: Readonly<Record<string, unknown>> = {
   Meeting: meeting,
   MeetingListItem: listItem,
   MeetingList: { items: [listItem] },
+  JoinResult: { state: "admitted", serverUrl: "wss://media.example.test",
+    token: "eyJ.example.token", expiresAt: "2026-03-02T06:10:00.000Z",
+    role: "host" },
+  RecordingBanner: { en: "Recording.", ar: "تسجيل.", arReviewed: false },
+  RoomState: roomState,
+  LockRequest: { locked: true },
 };

@@ -1,4 +1,5 @@
 import type { Hitter } from "./api-flow";
+import { roomName } from "../../src/meetings/room-name";
 import type { makeApp } from "./test-app";
 
 type Ctx = Awaited<ReturnType<typeof makeApp>>;
@@ -9,6 +10,9 @@ export interface MeetingFlowUsers {
   /** An employee user (participant) and its user id. */
   emp: string;
   empUserId: string;
+  /** A second owner (MFA), used as a second invitee. */
+  owner2: string;
+  owner2UserId: string;
   company: string;
 }
 
@@ -23,6 +27,38 @@ export async function meetingFlow(_ctx: Ctx, hit: Hitter,
     expectedVersion: s.body.version });
   await hit("getMeetingCompliance", u.owner, c);
   await schedule(hit, u);
+  await roomFlow(_ctx, hit, u);
+}
+
+async function roomFlow(ctx: Ctx, hit: Hitter, u: MeetingFlowUsers) {
+  const c = u.company;
+  const startsAt = new Date(ctx.clock.now.getTime() + 5 * 60_000)
+    .toISOString();
+  const m = await hit("createMeeting", u.owner, c, {}, { title: "Room",
+    startsAt, durationMinutes: 30,
+    participantUserIds: [u.empUserId, u.owner2UserId] });
+  const id = m.body.id as string;
+  const p = (userId: string) => ({ id, userId });
+  await hit("joinMeeting", u.owner, c, { id });
+  await hit("joinMeeting", u.emp, c, { id });
+  await hit("joinMeeting", u.owner2, c, { id });
+  await hit("getMeetingRoom", u.owner, c, { id });
+  await hit("admitParticipant", u.owner, c, p(u.empUserId));
+  await hit("denyParticipant", u.owner, c, p(u.owner2UserId));
+  await hit("muteParticipant", u.owner, c, p(u.empUserId));
+  await hit("muteAll", u.owner, c, { id });
+  await hit("lockMeeting", u.owner, c, { id }, { locked: true });
+  await hit("leaveMeeting", u.owner2, c, { id });
+  await hit("removeParticipant", u.owner, c, p(u.empUserId));
+  const e = { kind: "room-finished", eventId: "flow-1",
+    room: roomName(c, id), at: startsAt };
+  const signed = ctx.meet.media.event(e as never);
+  await hit("mediaWebhook", null, null, {}, e,
+    { headers: { authorization: signed.authorization } });
+  const n = await hit("createMeeting", u.owner, c, {}, { title: "End",
+    startsAt, durationMinutes: 30, participantUserIds: [u.empUserId] });
+  await hit("joinMeeting", u.owner, c, { id: n.body.id });
+  await hit("endMeeting", u.owner, c, { id: n.body.id });
 }
 
 const START = "2026-06-01T06:00:00.000Z";
