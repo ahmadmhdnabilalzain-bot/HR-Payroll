@@ -33,6 +33,11 @@ export async function vatFlow(hit: Hitter, owner: string, c: string)
   await decision17(hit, owner, c);
   await returns(hit, owner, c);
   await corporateTax(hit, owner, c);
+  await hit("getEinvoicingReadiness", owner, c);
+  await hit("putEinvoicingReadiness", owner, c, {}, { providerName: "ASP",
+    appointedOn: "2026-02-01", contractReference: null,
+    testExchangeOn: null, liveOn: null, steps: { "provider-appointed":
+      true }, expectedVersion: 0 });
 }
 
 async function corporateTax(hit: Hitter, owner: string, c: string)

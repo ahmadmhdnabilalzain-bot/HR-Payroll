@@ -1,0 +1,77 @@
+import type {
+  EinvoicingReadiness,
+  ReadinessBody,
+  ReadinessPut,
+} from "@payroll/contract";
+import type { MonthCount } from "@payroll/engine";
+import { canonicalJson } from "../audit/canonical";
+import type { Db } from "../db/db";
+import type { ReqCtx } from "../http/context";
+import { ApiError } from "../http/errors";
+import { auditOf, vatAudit } from "../tax/audit";
+import { getTaxProfile } from "../tax/profile";
+import { dubaiDate } from "../time/dubai";
+import { buildReadiness } from "./readiness-view";
+
+const EMPTY: ReadinessBody = { providerName: null, appointedOn: null,
+  contractReference: null, testExchangeOn: null, liveOn: null,
+  steps: {} };
+
+type Ctx = ReqCtx<unknown, unknown, unknown, unknown>;
+
+/**
+ * Overdue product invoices per month, passed to the missing-documents
+ * exposure. Task 12 reads them from the e-invoices table.
+ */
+async function overdue(_tx: Db, _companyId: string, _asOf: string)
+  : Promise<MonthCount[]> {
+  return [];
+}
+
+async function stored(tx: Db, companyId: string, lock = false) {
+  const [r] = await tx.query<{ version: number; body: ReadinessBody }>(
+    `SELECT version, body FROM einvoicing_readiness WHERE company_id = $1
+     ${lock ? "FOR UPDATE" : ""}`, [companyId]);
+  return r ?? { version: 0, body: EMPTY };
+}
+
+export async function getReadiness(ctx: Ctx): Promise<EinvoicingReadiness> {
+  const c = ctx.tenant!.companyId;
+  const r = await stored(ctx.tx, c);
+  const asOf = dubaiDate(ctx.deps.now());
+  const profile = await getTaxProfile(ctx.tx, c);
+  return { version: r.version, ...buildReadiness(profile, r.body, asOf,
+    await overdue(ctx.tx, c, asOf)) };
+}
+
+function changedKeys(before: ReadinessBody, after: ReadinessBody) {
+  return (Object.keys(after) as (keyof ReadinessBody)[]).filter((k) =>
+    canonicalJson(before[k]) !== canonicalJson(after[k])).sort();
+}
+
+/** Owner only; optimistic version; audit names the fields only. */
+export async function putReadiness(ctx: ReqCtx<ReadinessPut>)
+  : Promise<EinvoicingReadiness> {
+  const c = ctx.tenant!.companyId;
+  const { expectedVersion, ...body } = ctx.body;
+  const before = await stored(ctx.tx, c, true);
+  if (before.version !== expectedVersion) {
+    throw new ApiError("READINESS_VERSION_CONFLICT");
+  }
+  const at = ctx.deps.now().toISOString();
+  const json = JSON.stringify(body);
+  const rows = expectedVersion === 0
+    ? await ctx.tx.query(`INSERT INTO einvoicing_readiness (company_id,
+        version, body, updated_by, updated_at) VALUES ($1, 1, $2, $3, $4)
+        ON CONFLICT (company_id) DO NOTHING RETURNING version`,
+    [c, json, ctx.user!.id, at])
+    : await ctx.tx.query(`UPDATE einvoicing_readiness SET
+        version = version + 1, body = $3, updated_by = $4, updated_at = $5
+        WHERE company_id = $1 AND version = $2 RETURNING version`,
+    [c, expectedVersion, json, ctx.user!.id, at]);
+  if (rows.length !== 1) throw new ApiError("READINESS_VERSION_CONFLICT");
+  await vatAudit(ctx.tx, auditOf(ctx, "einvoice.readiness.updated",
+    "einvoicing-readiness", null, { changed: changedKeys(before.body,
+      body) }));
+  return getReadiness(ctx);
+}

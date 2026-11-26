@@ -8,4 +8,6 @@ export * from "./ledger";
 export * from "./employee-expense";
 export * from "./returns";
 export * from "./corporate-tax";
+export * from "./einvoicing-readiness";
+export * from "../owner/deadlines";
 export { TAX_IDS } from "./examples";

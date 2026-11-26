@@ -21,6 +21,7 @@ export const VAT_ROUTE_IDS = [
   "exportVatReturn", "exportVatReturnDocuments",
   "listCtWorksheets", "createCtWorksheet", "getCtWorksheet",
   "updateCtWorksheet", "finaliseCtWorksheet",
+  "getEinvoicingReadiness", "putEinvoicingReadiness",
 ];
 
 const profile = {

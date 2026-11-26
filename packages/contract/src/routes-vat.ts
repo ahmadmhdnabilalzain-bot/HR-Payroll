@@ -29,6 +29,10 @@ import {
   CtWorksheetList,
   CtWorksheetUpdate,
 } from "./tax/corporate-tax";
+import {
+  EinvoicingReadiness,
+  ReadinessPut,
+} from "./tax/einvoicing-readiness";
 import { TaxParameters } from "./tax/parameters";
 import {
   DocumentRegister,
@@ -150,6 +154,15 @@ const CT: readonly RouteDef[] = [
     response: CtWorksheet, mfa: true }),
 ];
 
+/** Task 11: the e-invoicing readiness tracker. */
+const READINESS: readonly RouteDef[] = [
+  ten(PAYROLL, { id: "getEinvoicingReadiness", method: "GET",
+    path: "/v1/einvoicing/readiness", response: EinvoicingReadiness }),
+  ten(OWNER, { id: "putEinvoicingReadiness", method: "PUT",
+    path: "/v1/einvoicing/readiness", body: ReadinessPut,
+    response: EinvoicingReadiness }),
+];
+
 /**
  * Plan 12: VAT, corporate tax and e-invoicing. Owner and hr only; no
  * DELETE route (removal is a status).
@@ -160,4 +173,5 @@ export const VAT_ROUTES: readonly RouteDef[] = [
   ...DEC17,
   ...RETURNS,
   ...CT,
+  ...READINESS,
 ];

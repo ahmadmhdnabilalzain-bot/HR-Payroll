@@ -2,6 +2,8 @@ import type { z } from "zod";
 import * as categories from "./categories";
 import * as ct from "./corporate-tax";
 import * as d17 from "./employee-expense";
+import * as readiness from "./einvoicing-readiness";
+import * as owner from "../owner/deadlines";
 import * as ledger from "./ledger";
 import * as parameters from "./parameters";
 import * as profile from "./profile";
@@ -26,6 +28,8 @@ const NAMES: [Record<string, unknown>, string[]][] = [
   [ct, ["CtAdjustment", "CtWorksheetInputs", "CtWorksheetCreate",
     "CtRule", "CtResult", "CtWorksheet", "CtWorksheetList",
     "CtWorksheetUpdate"]],
+  [owner, ["Exposure"]],
+  [readiness, ["ReadinessBody", "ReadinessPut", "EinvoicingReadiness"]],
 ];
 
 export const TAX_SCHEMAS: Readonly<Record<string, z.ZodType>> =

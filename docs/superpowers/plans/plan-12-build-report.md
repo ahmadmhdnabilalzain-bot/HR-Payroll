@@ -15,6 +15,7 @@ Base: `deffc89` (api-plan-6) merged with
 | 8 | `feat(api): Decision 17 assessments` | done |
 | 9 | `feat(api): VAT returns, export, checklist` | done |
 | 10 | `feat(api): corporate tax worksheet` | done |
+| 11 | `feat(api): e-invoicing readiness tracker` | done |
 
 ## Merge resolution
 

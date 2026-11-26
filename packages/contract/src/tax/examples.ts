@@ -1,4 +1,5 @@
 import { CT_EXAMPLES } from "./examples-ct";
+import { EINV_EXAMPLES } from "./examples-einv";
 import {
   DEC17_NOTE,
   TAX_NOT_ADVICE,
@@ -130,6 +131,7 @@ const RETURN_EXAMPLES = {
 export const TAX_EXAMPLES: Readonly<Record<string, unknown>> = {
   ...RETURN_EXAMPLES,
   ...CT_EXAMPLES,
+  ...EINV_EXAMPLES,
   ConditionView: condition,
   CaseView: caseView,
   EmployeeExpenseCatalogue: { cases: [caseView], note: DEC17_NOTE },

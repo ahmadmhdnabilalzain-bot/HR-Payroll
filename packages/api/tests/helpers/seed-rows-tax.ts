@@ -45,4 +45,8 @@ export async function seedTaxRows(admin: Db, c: string, user: string)
        status, version, created_by, created_at, updated_at)
      VALUES ($1, $2, '2026-01-01', '2026-12-31', 'draft', 0, $3, $4, $4)`,
     [rowId(c, "d4"), c, user, AT]);
+  await admin.query(
+    `INSERT INTO einvoicing_readiness (company_id, version, body,
+       updated_by, updated_at) VALUES ($1, 1, '{}', $2, $3)`,
+    [c, user, AT]);
 }

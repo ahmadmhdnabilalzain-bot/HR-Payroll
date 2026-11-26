@@ -20,6 +20,7 @@ export const VAT_ID_KIND: Record<string, VatKind | null> = {
   getVatReturnChecklist: "vatReturn", exportVatReturn: "vatReturn",
   exportVatReturnDocuments: "vatReturn",
   listCtWorksheets: null, getCtWorksheet: "ctWorksheet",
+  getEinvoicingReadiness: null,
 };
 
 export const VAT_QUERY: Record<string, string> = {
