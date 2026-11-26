@@ -102,6 +102,9 @@ importers:
       '@payroll/contract':
         specifier: workspace:*
         version: link:../contract
+      '@payroll/demo-data':
+        specifier: workspace:*
+        version: link:../demo-data
       '@payroll/engine':
         specifier: workspace:*
         version: link:../engine

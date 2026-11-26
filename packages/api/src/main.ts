@@ -7,7 +7,10 @@
  * data past each company's retention (no scheduler);
  * `tsx src/main.ts sweep-files` deletes uploads nobody claimed within
  * 24 hours (needs JOBS_LIST_DATABASE_URL, a role that lists every
- * company past RLS, e.g. payroll_backup). The runtime
+ * company past RLS, e.g. payroll_backup);
+ * `tsx src/main.ts demo-seed` / `demo-reset` (DEMO_MODE=1 only) load
+ * or restore the demo company (docs/ops/demo-environment.md). With
+ * DEMO_MODE=1 every channel is an in-memory fake. The runtime
  * role must be granted payroll_app by the operator:
  *   GRANT payroll_app TO <runtime role> WITH INHERIT FALSE, SET TRUE;
  */
@@ -27,6 +30,20 @@ import type { Db } from "./db/db";
 import { purgeAllCompanies } from "./db/wfh-purge-all";
 import { sweepUnclaimedFiles } from "./db/files-sweep";
 import { fsBlobStore } from "./storage/fs-blob";
+import type { ChannelPorts } from "./channels/ports";
+import { demoResetCommand, demoSeedCommand } from "./demo/commands";
+import { assertDemoEnv, demoModeOf } from "./demo/mode";
+import { demoChannelPorts } from "./demo/ports";
+
+const DEMO = demoModeOf(process.env);
+
+/** Demo mode never builds a real adapter (no socket can open). */
+function channelsFor(cfg: Config): ChannelPorts {
+  return DEMO ? demoChannelPorts().ports : buildChannelPorts(cfg);
+}
+
+const log = (line: Record<string, unknown>) =>
+  process.stdout.write(`${JSON.stringify(line)}\n`);
 
 async function runMigrations(cfg: Config): Promise<void> {
   const owner = await openPg(cfg.migrateUrl, { max: 1 });
@@ -45,7 +62,7 @@ async function runJobs(cfg: Config): Promise<void> {
   try {
     await assertRuntimeRole(db);
     const { db: _db, ...deps } = systemDeps(db, cfg.masterKey,
-      fsBlobStore(cfg.receiptsDir), { channels: buildChannelPorts(cfg) });
+      fsBlobStore(cfg.receiptsDir), { channels: channelsFor(cfg) });
     const enter: Enter = (t, fn) => withTenant(db, t, fn);
     for (const job of JOBS) {
       const result = await job.run(enter, deps);
@@ -90,19 +107,24 @@ async function sweepFiles(cfg: Config): Promise<void> {
 
 async function main(argv: string[]): Promise<void> {
   const cfg = loadConfig(process.env);
+  if (DEMO) assertDemoEnv(process.env);
   await runMigrations(cfg);
   if (argv[2] === "migrate") return;
+  if (argv[2] === "demo-seed") {
+    return demoSeedCommand(cfg, process.env, log);
+  }
+  if (argv[2] === "demo-reset") {
+    return demoResetCommand(cfg, process.env, log);
+  }
   if (argv[2] === "sweep-files") return sweepFiles(cfg);
   if (argv[2] === "jobs") return runJobs(cfg);
   const db = await openPg(cfg.databaseUrl, { runtime: true });
   await assertRuntimeRole(db);
   if (argv[2] === "purge-wfh") return purgeWfh(cfg, db);
   const blobs = fsBlobStore(cfg.receiptsDir);
-  const log = (line: Record<string, unknown>) =>
-    process.stdout.write(`${JSON.stringify(line)}\n`);
   const pdf = letterRenderer(cfg, log);
-  const app = createApp(systemDeps(db, cfg.masterKey, blobs,
-    { channels: buildChannelPorts(cfg), pdf }));
+  const app = createApp({ ...systemDeps(db, cfg.masterKey, blobs,
+    { channels: channelsFor(cfg), pdf }), demoMode: DEMO });
   const server = serve({ fetch: app.fetch, port: cfg.port });
   const stop = () => {
     server.close();
@@ -111,7 +133,7 @@ async function main(argv: string[]): Promise<void> {
   process.once("SIGTERM", stop);
   process.once("SIGINT", stop);
   process.stdout.write(`${JSON.stringify({ event: "listening",
-    port: cfg.port })}\n`);
+    port: cfg.port, demo: DEMO })}\n`);
 }
 
 main(process.argv).catch((err: unknown) => {

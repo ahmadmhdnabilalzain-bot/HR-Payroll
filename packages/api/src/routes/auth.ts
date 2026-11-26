@@ -116,7 +116,8 @@ async function confirmMfa(ctx: ReqCtx<MfaConfirmRequest>) {
 }
 
 export function registerAuthRoutes(app: App, deps: AppDeps): void {
-  register(app, deps, "health", async () => ({ status: "ok" }));
+  register(app, deps, "health", async () => deps.demoMode === true
+    ? { status: "ok", demo: true } : { status: "ok" });
   register(app, deps, "signup", signup);
   register(app, deps, "login", (ctx: ReqCtx<LoginRequest>) =>
     login(ctx.enter, ctx.deps, ctx.body));

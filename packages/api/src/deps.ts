@@ -37,6 +37,8 @@ export interface AppDeps {
   channels: ChannelPorts;
   /** Letter PDFs (headless Chrome, or unavailable). */
   pdf: PdfRenderer;
+  /** DEMO_MODE=1: demo guard on, health says demo. Default off. */
+  demoMode?: boolean;
 }
 
 /** What handlers get: everything but the raw database. */

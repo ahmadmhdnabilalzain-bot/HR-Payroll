@@ -44,7 +44,9 @@ export function listOf<T extends z.ZodType>(item: T) {
 }
 
 export const IdParams = z.object({ id: Id });
-export const Health = z.object({ status: z.literal("ok") });
+/** `demo: true` only on a DEMO_MODE=1 server (fake data). */
+export const Health = z.object({ status: z.literal("ok"),
+  demo: z.literal(true).optional() });
 /** Body of a 204 response (there is none). */
 export const NoContent = z.null();
 

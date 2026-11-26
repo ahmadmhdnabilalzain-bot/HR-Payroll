@@ -24,6 +24,7 @@ import {
 import { handlerMap } from "./approvals/subjects";
 import { registerChannelApp } from "./channel-app";
 import { registerDocumentApp } from "./document-app";
+import { demoGuard } from "./demo/guard";
 
 function internalLine(err: unknown): Record<string, unknown> {
   const e = err as { name?: unknown; code?: unknown };
@@ -54,6 +55,7 @@ export function createApp(deps: AppDeps, opts: ExpenseAppOpts = {}): App {
   const app = new Hono<Env>();
   app.use("*", requestMiddleware(deps));
   app.use("*", defaultBodyLimit());
+  if (deps.demoMode === true) app.use("*", demoGuard(deps));
   app.onError((err, c) => {
     const r = toErrorResponse(err, c.get("requestId"));
     if (r.status >= 500) deps.log({ requestId: c.get("requestId"),
