@@ -738,3 +738,4 @@ first (a fast-forward: main already held this branch).
   with the id is still trusted). Tests: the reflected local part
   before `dmarc=fail`, inside a comment, quoted, with a quoted `;`, the
   Postmark sample shape, and a `receiver=` inside a comment.
+- R10: with email-in configured and `INBOUND_EMAIL_AUTHSERV_ID` unset, the config loader refuses to start when `NODE_ENV=production` and `check-env.mjs` reports it (the image sets `NODE_ENV=production`); elsewhere `main.ts` logs a `config.warning`. Tests in `main.test.ts` and `check-env.test.mjs`.

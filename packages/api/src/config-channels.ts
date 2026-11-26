@@ -74,6 +74,14 @@ export function loadChannelConfig(env: Env): ChannelConfig {
   const g = group(env, "GOOGLE_SSO");
   const m = group(env, "ENTRA_SSO");
   checkSecrets(env);
+  // Re-review R10: without the provider's authserv-id no sender result
+  // is trusted (every message is flagged, real fails are never
+  // rejected). Refused in production; main.ts warns elsewhere.
+  if (i !== null && (env.INBOUND_EMAIL_AUTHSERV_ID ?? "") === "" &&
+    env.NODE_ENV === "production") {
+    throw new Error("INBOUND_EMAIL_AUTHSERV_ID is required when email-in " +
+      "is configured (NODE_ENV=production)");
+  }
   return {
     email: e && { token: e[0]!, from: e[1]! },
     whatsapp: w && { phoneNumberId: w[0]!, accessToken: w[1]!,

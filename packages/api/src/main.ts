@@ -88,8 +88,19 @@ async function sweepFiles(cfg: Config): Promise<void> {
   }
 }
 
+/** Settings that work but weaken a check (not refused outside prod). */
+function warnings(cfg: Config): void {
+  if (cfg.channels.inbound !== null &&
+    cfg.channels.inbound.authservId === null) {
+    process.stdout.write(`${JSON.stringify({ event: "config.warning",
+      warning: "INBOUND_EMAIL_AUTHSERV_ID unset: every inbound sender is " +
+        "flagged unverified and no fail is rejected" })}\n`);
+  }
+}
+
 async function main(argv: string[]): Promise<void> {
   const cfg = loadConfig(process.env);
+  warnings(cfg);
   await runMigrations(cfg);
   if (argv[2] === "migrate") return;
   if (argv[2] === "sweep-files") return sweepFiles(cfg);

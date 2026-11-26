@@ -69,6 +69,18 @@ test("RECEIPTS_DIR is required and absolute for api, migrate, serve", () => {
   }
 });
 
+test("email-in in production needs the authserv id", () => {
+  const env = { ...goodApi(), NODE_ENV: "production",
+    INBOUND_EMAIL_DOMAIN: "in.example.com" };
+  assert.ok(checkEnv(env, "api").some((p) =>
+    /INBOUND_EMAIL_AUTHSERV_ID is required/.test(p)));
+  env.INBOUND_EMAIL_AUTHSERV_ID = "inbound.postmarkapp.com";
+  assert.deepEqual(checkEnv(env, "api"), []);
+  delete env.NODE_ENV;
+  delete env.INBOUND_EMAIL_AUTHSERV_ID;
+  assert.deepEqual(checkEnv(env, "api"), []);
+});
+
 test("provider secrets we set ourselves have a minimum length", () => {
   const env = goodApi();
   env.WHATSAPP_APP_SECRET = "short";

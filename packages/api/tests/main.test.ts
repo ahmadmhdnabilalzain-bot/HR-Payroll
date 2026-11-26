@@ -71,6 +71,18 @@ describe("loadConfig", () => {
       INBOUND_EMAIL_BASIC_AUTH: "hook-only-no-password-here-x" }))
       .toThrow(/user:password/);
   });
+  it("R10: email-in without the authserv id is refused in production",
+    () => {
+      const inbound = { INBOUND_EMAIL_DOMAIN: "in.x",
+        INBOUND_EMAIL_BASIC_AUTH: `hook:${"p".repeat(24)}` };
+      expect(loadConfig({ ...BASE_ENV, ...inbound }).channels.inbound
+        ?.authservId).toBeNull();
+      expect(() => loadConfig({ ...BASE_ENV, ...inbound,
+        NODE_ENV: "production" })).toThrow(/INBOUND_EMAIL_AUTHSERV_ID/);
+      expect(loadConfig({ ...BASE_ENV, ...inbound, NODE_ENV: "production",
+        INBOUND_EMAIL_AUTHSERV_ID: "inbound.postmarkapp.com" }).channels
+        .inbound?.authservId).toBe("inbound.postmarkapp.com");
+    });
   it("public base URLs must be https", () => {
     expect(() => loadConfig({ ...BASE_ENV,
       PUBLIC_API_BASE_URL: "http://x" }))

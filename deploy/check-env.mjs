@@ -139,6 +139,16 @@ function checkPort(env, name, problems) {
 /** Our own provider secrets, when set (Plan 13, review M9). */
 const OWN_SECRETS = ["WHATSAPP_APP_SECRET", "WHATSAPP_VERIFY_TOKEN",
   "INBOUND_EMAIL_BASIC_AUTH"];
+/** Re-review R10: email-in in production needs the authserv id. */
+function checkInbound(env, problems) {
+  const on = (env.INBOUND_EMAIL_DOMAIN ?? "") !== "";
+  if (on && env.NODE_ENV === "production" &&
+    (env.INBOUND_EMAIL_AUTHSERV_ID ?? "") === "") {
+    problems.push("INBOUND_EMAIL_AUTHSERV_ID is required when email-in is " +
+      "configured in production");
+  }
+}
+
 function checkProviderSecrets(env, problems) {
   for (const name of OWN_SECRETS) {
     const v = env[name];
@@ -190,6 +200,7 @@ function checkApi(env, problems) {
   checkPort(env, "PORT", problems);
   checkReceiptsDir(env, problems);
   checkProviderSecrets(env, problems);
+  checkInbound(env, problems);
 }
 
 function checkServe(env, problems) {
@@ -202,6 +213,7 @@ function checkServe(env, problems) {
   checkPort(env, "PORT", problems);
   checkReceiptsDir(env, problems);
   checkProviderSecrets(env, problems);
+  checkInbound(env, problems);
 }
 
 /** Pure: returns the list of problems (empty when all is well). */
