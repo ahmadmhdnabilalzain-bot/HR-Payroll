@@ -266,6 +266,17 @@ describe("VAT periods and returns", () => {
     expect(codeOf(r)).toBe("PERIOD_FILED");
   });
 
+  it("a document whose claim is no longer approved is warned (M8)",
+    async () => {
+      const w = await returnsWorld("m8");
+      await w.ctx.deps.db.query(`UPDATE vat_documents SET findings =
+        '[{"code":"SOURCE_NO_LONGER_APPROVED","severity":"warning",
+          "message":"x"}]' WHERE id = $1`, [w.purchaseId]);
+      const r = await w.compute();
+      expect(r.body.warnings).toContainEqual({
+        code: "SOURCE_NO_LONGER_APPROVED", box: "9", periodStart: null });
+    });
+
   it("filed_row_immutable", async () => {
     const w = await returnsWorld("imm");
     const c = await w.completeQ3();

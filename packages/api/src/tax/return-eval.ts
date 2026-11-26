@@ -51,8 +51,11 @@ const absDiff = (x: bigint, y: bigint) => (x > y ? x - y : y - x);
 
 /** Product warnings beside the engine's (never a decision). */
 function apiWarnings(docs: readonly DocRow[]): ReturnResult["warnings"] {
-  return doubleCount(docs) ? [{ code: "POSSIBLE_DOUBLE_COUNT", box: "9",
-    periodStart: null }] : [];
+  const w = (code: string) => ({ code, box: "9", periodStart: null });
+  const gone = docs.some((d) => d.findings.some((f) =>
+    f.code === "SOURCE_NO_LONGER_APPROVED"));
+  return [...(doubleCount(docs) ? [w("POSSIBLE_DOUBLE_COUNT")] : []),
+    ...(gone ? [w("SOURCE_NO_LONGER_APPROVED")] : [])];
 }
 
 /** Active documents with a tax date in the period, in a stable order. */
