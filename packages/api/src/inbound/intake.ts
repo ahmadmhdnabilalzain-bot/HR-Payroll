@@ -35,6 +35,9 @@ async function intakeTx(tx: Db, deps: HandlerDeps, companyId: string,
   e: InboundEmail, onFailure: OnFailure): Promise<void> {
   const now = deps.now();
   const c = { tx, deps, companyId };
+  // Re-review R5: a disabled mailbox stores nothing at all (no item,
+  // no seen row, no counter); the provider still gets 200.
+  if (!(await inboundBody(tx, companyId)).body.enabled) return;
   // Dubai midnight: the window is shifted by +04:00.
   const day = new Date(now.getTime() + 4 * 3600_000);
   if (await rateExceeded(tx, companyId, "inbound", "all", DAILY_LIMIT,
@@ -48,9 +51,6 @@ async function intakeTx(tx: Db, deps: HandlerDeps, companyId: string,
     return;
   }
   if (!(await markSeen(tx, companyId, "email", e.messageId, now))) return;
-  if (!(await inboundBody(tx, companyId)).body.enabled) {
-    return rejectItem(c, e, "DISABLED");
-  }
   await consumeRate(tx, companyId, "inbound", "all", DAILY_LIMIT, 86400,
     day);
   const verdict = senderAuthDecision(e.auth, domainOf(e.from));

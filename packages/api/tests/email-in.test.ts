@@ -121,10 +121,14 @@ describe("email-in intake", () => {
     await call(w.ctx.app, w.s.owner.token, w.s.companyId, "PUT",
       "/v1/inbound/settings", { enabled: false, allowlist: [],
         acknowledgedProcessing: true, expectedVersion: cur.body.version });
-    await postInbound(w.ctx, postmarkPayload({ from: SARA, hash: w.hash,
-      id: "d1" }));
-    expect((await w.items())[0]).toMatchObject({ status: "rejected",
-      rejectReason: "DISABLED" });
+    // Re-review R5: a disabled mailbox stores nothing, however many.
+    for (let i = 0; i < 5; i++) {
+      expect((await postInbound(w.ctx, postmarkPayload({ from: SARA,
+        hash: w.hash, id: `d1-${i}` }))).status).toBe(200);
+    }
+    expect(await w.items()).toEqual([]);
+    expect(await rowsOf(w.ctx, w.s.companyId,
+      "SELECT 1 FROM inbound_seen")).toEqual([]);
     await rowsOf(w.ctx, w.s.companyId, `INSERT INTO rate_counters
       (company_id, scope, key, window_start, count)
       SELECT $1, 'inbound', 'all', floor((extract(epoch FROM $2::timestamptz)
