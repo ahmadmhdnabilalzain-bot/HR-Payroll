@@ -15,6 +15,10 @@ export const KNOWN_EINVOICE_FIELDS = [
 
 const Text = (min: number, max: number) => text(min, max);
 
+/** Exchanged invoice dates: 2000 to 2100, a product bound. */
+const EinvDate = IsoDate.refine((d) => d >= "2000-01-01" &&
+  d <= "2100-12-31", "a date from 2000 to 2100");
+
 export const EInvoiceAddress = z.object({
   line1: Text(1, 200),
   city: Text(1, 80),
@@ -51,8 +55,8 @@ const creditFields = {
 export const EInvoiceDraft = z.object({
   type: EInvoiceType,
   number: Text(1, 60),
-  issueDate: IsoDate,
-  transactionDate: IsoDate,
+  issueDate: EinvDate,
+  transactionDate: EinvDate,
   buyer: EInvoiceParty,
   /** The profile holds no address; the seller's is given here. */
   supplierAddress: EInvoiceAddress,
@@ -74,8 +78,8 @@ export const EInvoiceTotals = z.object({ net: Money, vat: Money,
 export const EInvoiceCanonical = z.object({
   type: EInvoiceType,
   number: Text(1, 60),
-  issueDate: IsoDate,
-  transactionDate: IsoDate,
+  issueDate: EinvDate,
+  transactionDate: EinvDate,
   currency: z.literal("AED"),
   supplier: EInvoiceParty,
   buyer: EInvoiceParty,
@@ -98,8 +102,8 @@ export const EInvoice = z.object({
   direction: z.enum(["outbound", "inbound"]),
   type: EInvoiceType,
   number: z.string(),
-  issueDate: IsoDate,
-  transactionDate: IsoDate,
+  issueDate: EinvDate,
+  transactionDate: EinvDate,
   supplier: EInvoiceParty,
   buyer: EInvoiceParty,
   lines: z.array(EInvoiceLine),

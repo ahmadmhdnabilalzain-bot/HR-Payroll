@@ -109,6 +109,39 @@ describe.skipIf(!ADMIN_URL)("Plan 12 on real PostgreSQL", () => {
     expect(rows).toHaveLength(1);
   });
 
+  for (const [name, bad] of [
+    ["year 0", canonical("100000000000003", { issueDate: "0000-01-01" })],
+    ["lone surrogate", canonical("100000000000003", { supplier: {
+      name: "S \ud800 LLC", trn: "100000000000029",
+      tradeLicenceNumber: null, address: { line1: "1", city: "Dubai",
+        emirate: "DU", country: "AE" } } })],
+  ] as const) {
+    it(`a bad message (${name}) then a good one: cursor moves (C1)`,
+      async () => {
+        const { db, admin } = await freshPgPair();
+        const ctx = await makeApp({ db, start: NOV });
+        const s = await seedCompany(ctx, `pgbad${name.length}`);
+        await seedVat(ctx, s);
+        const fake = ctx.deps.einvoiceProvider as FakeEInvoiceProvider;
+        const me = { scheme: "0235", id: "1000000000" };
+        fake.deliver(me, { messageId: "m-bad", receivedAt: NOV,
+          payload: bad });
+        fake.deliver(me, { messageId: "m-ok", receivedAt: NOV,
+          payload: canonical("100000000000003", { number: "OK-1" }) });
+        const hr = asUser(ctx, s, s.hr);
+        const r1 = await hr("POST", "/v1/einvoices/sync");
+        expect(r1.status, r1.text).toBe(200);
+        expect(r1.body).toMatchObject({ received: 1, unreadable: 1 });
+        const r2 = await hr("POST", "/v1/einvoices/sync");
+        expect(r2.body).toMatchObject({ received: 0, unreadable: 0 });
+        const rows = await admin.query<{ status: string }>(
+          "SELECT status FROM einvoices WHERE company_id = $1 ORDER BY " +
+          "status", [s.companyId]);
+        expect(rows.map((r) => r.status)).toEqual(["received",
+          "unreadable"]);
+      });
+  }
+
   it("one sale number posted twice at once: 201 and 409", async () => {
     const { db } = await freshPgPair();
     const ctx = await makeApp({ db, start: NOV });

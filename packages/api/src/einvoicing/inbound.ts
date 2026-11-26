@@ -1,5 +1,6 @@
 import type { EInvoiceCanonical, SyncResult } from "@payroll/contract";
 import { SAFE_TEXT } from "@payroll/contract";
+import { sha256Hex } from "../audit/canonical";
 import { parseAed, tinFromTrn } from "@payroll/engine";
 import type { Db } from "../db/db";
 import type { ReqCtx } from "../http/context";
@@ -64,12 +65,14 @@ type Outcome = "received" | "duplicate" | "unreadable" | "foreign";
 /** One message; nothing in it may throw, or the cursor would stick. */
 async function storeOne(ctx: Ctx, m: InboundMessage,
   ownTins: readonly string[]): Promise<Outcome> {
-  const id = typeof m.messageId === "string" ? m.messageId : "";
-  // An id the database cannot store (NUL, controls) has no row.
-  if (id.length < 1 || id.length > 200 || !SAFE_TEXT.test(id)) {
-    return "unreadable";
-  }
-  const parsed = parseInbound(m.payload, INBOUND_MAX_BYTES, ownTins);
+  const raw = typeof m.messageId === "string" ? m.messageId : "";
+  const idOk = raw.length >= 1 && raw.length <= 200 && SAFE_TEXT.test(raw);
+  // An id the database cannot store is kept as a fingerprint, with an
+  // error code only, so the message is recorded and deduplicated.
+  const id = idOk ? raw : `invalid-id:${sha256Hex(String(m.messageId))}`;
+  const parsed = idOk
+    ? parseInbound(m.payload, INBOUND_MAX_BYTES, ownTins)
+    : { ok: false as const, codes: ["MESSAGE_ID_INVALID"] };
   if (parsed.ok === "foreign") return "foreign";
   const values = parsed.ok ? receivedValues(parsed.doc)
     : unreadableValues(dubaiDate(ctx.deps.now()));

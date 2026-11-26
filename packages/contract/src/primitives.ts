@@ -2,8 +2,12 @@ import { z } from "zod";
 
 /** RFC 9562 uuid (version and variant bits checked). */
 export const Id = z.uuid();
-/** A real calendar date, `YYYY-MM-DD`. */
-export const IsoDate = z.iso.date();
+/**
+ * A real calendar date, `YYYY-MM-DD`, year 1 or later (PostgreSQL has
+ * no year 0, so "0000-01-01" would fail the write).
+ */
+export const IsoDate = z.iso.date().refine((d) => d >= "0001-01-01",
+  "year 1 or later");
 /** ISO 8601 UTC timestamp ending in `Z`. */
 export const Timestamp = z.iso.datetime();
 /** AED on the wire: two decimals, never negative, never a float. */
@@ -35,10 +39,12 @@ export const Name = z.string().trim().min(1).max(200);
 /**
  * No C0 or C1 control characters (NUL included) and no bidi embedding,
  * override or isolate characters: free text that is stored, shown or
- * exported (file names, notes, descriptions, reader suggestions).
+ * exported (file names, notes, descriptions, reader suggestions), and
+ * no lone UTF-16 surrogate (jsonb and text columns refuse one).
  */
-export const SAFE_TEXT = new RegExp("^[^\\u0000-\\u001f\\u007f-\\u009f" +
-  "\\u202a-\\u202e\\u2066-\\u2069]*$");
+export const SAFE_TEXT = new RegExp("^(?:[^\\u0000-\\u001f\\u007f-\\u009f" +
+  "\\u202a-\\u202e\\u2066-\\u2069\\ud800-\\udfff]|" +
+  "[\\ud800-\\udbff][\\udc00-\\udfff])*$");
 
 /** Trimmed free text of `min` to `max` characters, SAFE_TEXT only. */
 export function text(min: number, max: number) {
