@@ -1,6 +1,7 @@
 import { CHANNEL_EXAMPLES } from "./examples-channels";
 import { DOCUMENT_EXAMPLES } from "./examples-documents";
 import { HR_EXAMPLES } from "./examples-hr";
+import { MEETING_EXAMPLES } from "./examples-meetings";
 import { EXPENSE_EXAMPLES } from "./examples-expenses";
 import { PAY_EXAMPLES } from "./examples-pay";
 import { PEOPLE_EXAMPLES } from "./examples-people";
@@ -21,4 +22,5 @@ export const EXAMPLES: Readonly<Record<string, unknown>> = {
   ...EXPENSE_EXAMPLES,
   ...CHANNEL_EXAMPLES,
   ...DOCUMENT_EXAMPLES,
+  ...MEETING_EXAMPLES,
 };

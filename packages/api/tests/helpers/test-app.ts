@@ -25,6 +25,7 @@ import { textPdfRenderer } from "./text-pdf";
 import { memoryBlobStore, type BlobStore } from "../../src/storage/blob";
 import { createTestDb } from "./test-db";
 import { fakeChannels, type FakeChannels } from "./fake-channels";
+import { fakeMeetings, type FakeMeetings } from "./fake-meetings";
 
 export const TEST_KEK = new Uint8Array(32).fill(7);
 export const PASSWORD = "correct horse battery staple";
@@ -54,6 +55,8 @@ export interface AppOpts {
   pdf?: PdfRenderer;
   /** Blob store (default: a fresh memory store). */
   blobs?: BlobStore;
+  /** Meeting fakes (default: every provider on, launch gate open). */
+  meetings?: FakeMeetings;
 }
 
 /** Plan 6's name for the same options. */
@@ -70,6 +73,7 @@ export async function makeApp(opts: AppOpts = {}) {
   const logs: Record<string, unknown>[] = [];
   const rand = (k: number) => new Uint8Array(randomBytes(k));
   const fakes = opts.channels ?? fakeChannels();
+  const meet = opts.meetings ?? fakeMeetings();
   const deps: AppDeps = {
     db: opts.db ?? await createTestDb(),
     now: () => clock.now,
@@ -85,10 +89,11 @@ export async function makeApp(opts: AppOpts = {}) {
     receiptReader: opts.reader ?? nullReceiptReader,
     channels: fakes.ports,
     pdf: opts.pdf ?? textPdfRenderer(),
+    meetings: meet.ports,
   };
   const app = createApp(deps, opts.subjects === undefined ? {}
     : { subjects: opts.subjects });
-  return { app, deps, clock, logs, fakes };
+  return { app, deps, clock, logs, fakes, meet };
 }
 
 export interface Res {

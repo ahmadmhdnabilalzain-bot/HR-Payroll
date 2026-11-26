@@ -14,6 +14,8 @@
 import { serve } from "@hono/node-server";
 import { createApp } from "./app";
 import { buildChannelPorts } from "./channels/wire";
+import { nodeHttpClient } from "./channels/http-node";
+import { buildMeetingPorts } from "./meetings/adapters/wire";
 import { loadConfig, type Config } from "./config";
 import { MIGRATIONS_DIR, migrate } from "./db/migrate";
 import { openPg } from "./db/pg";
@@ -27,6 +29,12 @@ import type { Db } from "./db/db";
 import { purgeAllCompanies } from "./db/wfh-purge-all";
 import { sweepUnclaimedFiles } from "./db/files-sweep";
 import { fsBlobStore } from "./storage/fs-blob";
+
+/** Plan 14 ports from the config (the real clock and HTTP client). */
+function meetingPorts(cfg: Config) {
+  return buildMeetingPorts(cfg.meetings, { http: nodeHttpClient(),
+    now: () => new Date() });
+}
 
 async function runMigrations(cfg: Config): Promise<void> {
   const owner = await openPg(cfg.migrateUrl, { max: 1 });
@@ -45,7 +53,8 @@ async function runJobs(cfg: Config): Promise<void> {
   try {
     await assertRuntimeRole(db);
     const { db: _db, ...deps } = systemDeps(db, cfg.masterKey,
-      fsBlobStore(cfg.receiptsDir), { channels: buildChannelPorts(cfg) });
+      fsBlobStore(cfg.receiptsDir), { channels: buildChannelPorts(cfg),
+        meetings: meetingPorts(cfg) });
     const enter: Enter = (t, fn) => withTenant(db, t, fn);
     for (const job of JOBS) {
       const result = await job.run(enter, deps);
@@ -102,7 +111,7 @@ async function main(argv: string[]): Promise<void> {
     process.stdout.write(`${JSON.stringify(line)}\n`);
   const pdf = letterRenderer(cfg, log);
   const app = createApp(systemDeps(db, cfg.masterKey, blobs,
-    { channels: buildChannelPorts(cfg), pdf }));
+    { channels: buildChannelPorts(cfg), pdf, meetings: meetingPorts(cfg) }));
   const server = serve({ fetch: app.fetch, port: cfg.port });
   const stop = () => {
     server.close();

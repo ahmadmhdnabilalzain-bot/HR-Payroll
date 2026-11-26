@@ -2,6 +2,7 @@ import { z } from "zod";
 import { CHANNEL_ERROR_STATUS } from "./errors-channels";
 import { TIME_ERROR_STATUS } from "./errors-time";
 import { HR_ERROR_STATUS } from "./errors-hr";
+import { MEETING_ERROR_STATUS } from "./errors-meetings";
 
 /**
  * Plan 6 (approvals, receipts, expenses). Claim problem codes
@@ -123,6 +124,7 @@ export const ERROR_STATUS = {
   ...EXPENSE_ERROR_STATUS,
   ...CHANNEL_ERROR_STATUS,
   ...DOCUMENT_ERROR_STATUS,
+  ...MEETING_ERROR_STATUS,
 } as const;
 
 export type ErrorCode = keyof typeof ERROR_STATUS;

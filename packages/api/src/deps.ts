@@ -12,6 +12,9 @@ import {
 import { nullReceiptReader, type ReceiptReader } from "./receipts/reader";
 import { unavailableRenderer, type PdfRenderer } from "./pdf/renderer";
 import type { BlobStore } from "./storage/blob";
+import { notConfiguredMeetingPorts } from
+  "./meetings/adapters/not-configured";
+import type { MeetingPorts } from "./meetings/ports";
 
 /** One structured log line. Never a request or response body. */
 export type Logger = (line: Record<string, unknown>) => void;
@@ -37,6 +40,8 @@ export interface AppDeps {
   channels: ChannelPorts;
   /** Letter PDFs (headless Chrome, or unavailable). */
   pdf: PdfRenderer;
+  /** Plan 14: media, transcription, language model, launch gate. */
+  meetings: MeetingPorts;
 }
 
 /** What handlers get: everything but the raw database. */
@@ -49,6 +54,7 @@ export const PRODUCTION_PASSWORD_COST = { N: 65536 };
 export interface SystemExtras {
   channels?: ChannelPorts;
   pdf?: PdfRenderer;
+  meetings?: MeetingPorts;
 }
 
 /** The real clock, ids, randomness and stdout JSON log. */
@@ -71,5 +77,6 @@ export function systemDeps(db: Db, kek: Uint8Array, blobs: BlobStore,
     channels: extra.channels ?? notConfiguredPorts({
       publicApiBaseUrl: null, publicAppBaseUrl: null }),
     pdf: extra.pdf ?? unavailableRenderer(),
+    meetings: extra.meetings ?? notConfiguredMeetingPorts(),
   };
 }

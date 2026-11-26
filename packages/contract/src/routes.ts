@@ -4,13 +4,14 @@ import { CHANNEL_ROUTES } from "./routes-channels";
 import { DOCUMENT_ROUTES } from "./routes-documents";
 import { EXPENSE_ROUTES } from "./routes-expenses";
 import { HR_ROUTES } from "./routes-hr";
+import { MEETING_ROUTES } from "./routes-meetings";
 import { PAY_ROUTES } from "./routes-pay";
 import { PEOPLE_ROUTES } from "./routes-people";
 import { LEAVE_ATTENDANCE_ROUTES, TIME_ROUTES } from "./routes-time";
 
 export type { Auth, Method, RouteDef } from "./route-def";
 export { CHANNEL_ROUTES } from "./routes-channels";
-export { DOCUMENT_ROUTES, HR_ROUTES };
+export { DOCUMENT_ROUTES, HR_ROUTES, MEETING_ROUTES };
 export { LEAVE_ATTENDANCE_ROUTES, TIME_ROUTES } from "./routes-time";
 
 /** Plan 3's and Plan 6's routes. */
@@ -32,6 +33,7 @@ export const ROUTE_GROUPS: readonly (readonly RouteDef[])[] = [
   DOCUMENT_ROUTES,
   TIME_ROUTES,
   CHANNEL_ROUTES,
+  MEETING_ROUTES,
 ];
 
 /** Every HTTP route of the API. The server registers exactly these. */

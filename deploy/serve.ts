@@ -11,6 +11,10 @@ import { serve } from
   "../packages/api/node_modules/@hono/node-server/dist/index.mjs";
 import { createApp } from "../packages/api/src/app";
 import { buildChannelPorts } from "../packages/api/src/channels/wire";
+import { nodeHttpClient } from
+  "../packages/api/src/channels/http-node";
+import { buildMeetingPorts } from
+  "../packages/api/src/meetings/adapters/wire";
 import { loadConfig } from "../packages/api/src/config";
 import { openPg } from "../packages/api/src/db/pg";
 import { assertRuntimeRole } from "../packages/api/src/db/role-check";
@@ -26,7 +30,9 @@ async function main(): Promise<void> {
     process.stdout.write(`${JSON.stringify(line)}\n`);
   const app = createApp(systemDeps(db, cfg.masterKey,
     fsBlobStore(cfg.receiptsDir), { channels: buildChannelPorts(cfg),
-      pdf: letterRenderer(cfg, log) }));
+      pdf: letterRenderer(cfg, log),
+      meetings: buildMeetingPorts(cfg.meetings, { http: nodeHttpClient(),
+        now: () => new Date() }) }));
   serve({ fetch: app.fetch, port: cfg.port });
   process.stdout.write(`${JSON.stringify({ event: "listening",
     port: cfg.port, migrations: "skipped (serve-only)" })}\n`);

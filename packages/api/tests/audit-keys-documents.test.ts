@@ -4,6 +4,8 @@ import { DOCUMENT_AUDIT_CHECKS } from "../src/audit/allowlist-documents";
 import { EXPENSE_AUDIT_CHECKS } from "../src/audit/allowlist-expenses";
 import { TIME_CHECKS } from "../src/audit/allowlist-time";
 import { HR_CHECKS } from "../src/audit/hr-allowlist";
+import { MEETING_AUDIT_CHECKS } from "../src/audit/allowlist-meetings";
+import { AUDIT_KEYS } from "../src/audit/allowlist";
 
 /**
  * The allowlists are spread into one table, so a Plan 7 key that
@@ -24,5 +26,20 @@ describe("Plan 7 audit keys", () => {
         ...Object.keys(DOCUMENT_AUDIT_CHECKS)]);
       expect(Object.keys(CHANNEL_AUDIT_CHECKS)
         .filter((k) => others.has(k))).toEqual([]);
+    });
+  it("Plan 14 shares no key with any other list or the core keys",
+    () => {
+      const plans = [EXPENSE_AUDIT_CHECKS, HR_CHECKS, TIME_CHECKS,
+        DOCUMENT_AUDIT_CHECKS, CHANNEL_AUDIT_CHECKS];
+      const others = new Set(plans.flatMap((p) => Object.keys(p)));
+      const mine = Object.keys(MEETING_AUDIT_CHECKS);
+      expect(mine.filter((k) => others.has(k))).toEqual([]);
+      // No spread replaced a key: the lists' sizes add up exactly.
+      const planKeys = [...plans, MEETING_AUDIT_CHECKS]
+        .flatMap((p) => Object.keys(p));
+      expect(new Set(planKeys).size).toBe(planKeys.length);
+      const core = AUDIT_KEYS.filter((k) => !planKeys.includes(k));
+      expect(mine.filter((k) => core.includes(k))).toEqual([]);
+      expect(AUDIT_KEYS.length).toBe(core.length + planKeys.length);
     });
 });

@@ -3,6 +3,7 @@ import {
   loadChannelConfig,
   type ChannelConfig,
 } from "./config-channels";
+import { loadMeetingConfig, type MeetingConfig } from "./config-meetings";
 
 export interface Config {
   /** Runtime login role: no superuser, no BYPASSRLS, owns no table. */
@@ -26,6 +27,8 @@ export interface Config {
    * (payroll_backup), for jobs that visit every tenant.
    */
   jobsListUrl: string | null;
+  /** Plan 14: the launch gate and meeting provider groups. */
+  meetings: MeetingConfig;
 }
 
 const KEY_MESSAGE = "PAYROLL_MASTER_KEY must be 32 bytes base64";
@@ -62,5 +65,6 @@ export function loadConfig(env: Record<string, string | undefined>)
     chromeNoSandbox: env.CHROME_NO_SANDBOX === "1",
     jobsListUrl: env.JOBS_LIST_DATABASE_URL === undefined ||
       env.JOBS_LIST_DATABASE_URL === "" ? null
-      : env.JOBS_LIST_DATABASE_URL };
+      : env.JOBS_LIST_DATABASE_URL,
+    meetings: loadMeetingConfig(env) };
 }

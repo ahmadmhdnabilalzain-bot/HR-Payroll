@@ -34,3 +34,6 @@ export const PUBLIC_CHANNEL_IDS: readonly string[] = [
   "getCalendarFeed", "ssoStart", "ssoCallback", "getOpenApi",
   "getDeveloperGuide",
 ];
+
+/** Plan 14's public route ids (Task 3 appends the media webhook). */
+export const PUBLIC_MEETING_IDS: readonly string[] = [];

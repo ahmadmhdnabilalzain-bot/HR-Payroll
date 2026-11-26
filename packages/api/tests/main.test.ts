@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { buildChannelPorts } from "../src/channels/wire";
 import { loadConfig } from "../src/config";
 import { letterRenderer } from "../src/pdf/setup";
+import { buildMeetingPorts } from "../src/meetings/adapters/wire";
+import type { HttpClient } from "../src/channels/ports";
 
 const KEY = Buffer.alloc(32, 7).toString("base64");
 const BASE_ENV = { DATABASE_URL: "postgres://runtime@h/db",
@@ -107,5 +109,40 @@ describe("loadConfig", () => {
     expect(logs.length).toBe(1);
     await off.close();
     await on.close();
+  });
+});
+
+describe("meeting wiring (Plan 14)", () => {
+  const http: HttpClient = { send: async () => ({ status: 200,
+    headers: {}, body: "" }) };
+  const wire = (env: Record<string, string>) => buildMeetingPorts(
+    loadConfig({ ...BASE_ENV, ...env }).meetings,
+    { http, now: () => new Date(0) });
+  const LIVEKIT = { LIVEKIT_URL: "https://media.example.test",
+    LIVEKIT_API_KEY: "key", LIVEKIT_API_SECRET: "s".repeat(32),
+    LIVEKIT_EGRESS_DIR: "/var/lib/egress" };
+
+  it("no meeting variables: gate closed, every provider off", () => {
+    const p = wire({});
+    expect(p.launch).toEqual({ open: false, reference: null });
+    expect(p.media.configured).toBe(false);
+    expect(p.media.recordingSupported).toBe(false);
+    expect(p.transcriber.configured).toBe(false);
+    expect(p.language.configured).toBe(false);
+  });
+  it("the clearance reference alone opens the gate", () => {
+    const p = wire({ MEETINGS_TDRA_CLEARANCE_REF: "ref-1" });
+    expect(p.launch).toEqual({ open: true, reference: "ref-1" });
+    expect(p.media.configured).toBe(false);
+  });
+  it("a partial LiveKit group names the missing variables", () => {
+    expect(() => wire({ LIVEKIT_URL: "https://media.example.test" }))
+      .toThrow(/LIVEKIT settings are incomplete: .*LIVEKIT_API_SECRET/);
+  });
+  it("a full group with an open checklist stops start-up", () => {
+    expect(() => wire(LIVEKIT))
+      .toThrow("livekit-self-hosted processor checklist is not done");
+    expect(() => wire({ WHISPER_URL: "https://asr.example.test" }))
+      .toThrow("whisper-self-hosted processor checklist is not done");
   });
 });

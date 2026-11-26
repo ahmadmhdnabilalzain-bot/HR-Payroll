@@ -13,6 +13,7 @@ import * as lists from "./lists";
 import * as payroll from "./payroll";
 import { Health, NoContent } from "./primitives";
 import { HR_SCHEMAS } from "./registry-hr";
+import { MEETING_SCHEMAS } from "./registry-meetings";
 import * as sif from "./sif";
 import * as trace from "./trace";
 import * as user from "./user";
@@ -48,6 +49,7 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...EXPENSE_SCHEMAS,
   ...CHANNEL_SCHEMAS,
   ...DOCUMENT_SCHEMAS,
+  ...MEETING_SCHEMAS,
 };
 
 function pick(

@@ -1,0 +1,38 @@
+import {
+  MEDIA_HOSTING_NOTE,
+  MEETING_PROCESSORS,
+  MEETINGS_LAUNCH_CHECKLIST,
+} from "./meeting-processors";
+import {
+  MEETING_DEFAULTS,
+  MEETING_SETTINGS_NOTE,
+  MEETINGS_BLOCKED_NOTE,
+  type MeetingCompliance,
+  type MeetingProviders,
+  type MeetingSettings,
+} from "./meeting-settings";
+
+const providers: MeetingProviders = { media: "not-configured",
+  recording: "not-configured", transcription: "not-configured",
+  language: "not-configured" };
+const launch = { open: false, note: MEETINGS_BLOCKED_NOTE };
+
+const settings: MeetingSettings = { ...MEETING_DEFAULTS, version: 0,
+  launch, providers, note: MEETING_SETTINGS_NOTE };
+
+const compliance: MeetingCompliance = { launch,
+  processors: [...MEETING_PROCESSORS],
+  configured: { media: null, transcription: null, language: null },
+  checklist: [...MEETINGS_LAUNCH_CHECKLIST],
+  hostingNote: MEDIA_HOSTING_NOTE };
+
+/** One valid example per Plan 14 schema, keyed by schema name. */
+export const MEETING_EXAMPLES: Readonly<Record<string, unknown>> = {
+  MeetingSettingsBody: MEETING_DEFAULTS,
+  MeetingSettings: settings,
+  MeetingSettingsUpdate: { ...MEETING_DEFAULTS, expectedVersion: 0 },
+  MeetingCompliance: compliance,
+  LaunchState: launch,
+  MeetingProviders: providers,
+  ProcessorEntry: MEETING_PROCESSORS[0],
+};

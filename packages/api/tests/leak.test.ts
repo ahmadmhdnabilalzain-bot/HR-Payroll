@@ -33,6 +33,7 @@ import {
   hrVisible,
 } from "./helpers/leak-hr";
 import { seedHr, type HrSeeded } from "./helpers/seed-hr";
+import { MEETING_ID_KIND } from "./helpers/leak-meetings";
 
 /**
  * Review Focus 1. Each employee carries distinct values per field
@@ -85,6 +86,7 @@ const ID_KIND: Record<string, Kind> = {
   listCalendarFeeds: null, getSsoSettings: null,
   listWebhookEndpoints: null, listWebhookDeliveries: null,
   listApiKeys: null,
+  ...MEETING_ID_KIND,
 };
 
 /** Query strings a route needs. */

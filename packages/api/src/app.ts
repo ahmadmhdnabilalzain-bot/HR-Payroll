@@ -24,6 +24,7 @@ import {
 import { handlerMap } from "./approvals/subjects";
 import { registerChannelApp } from "./channel-app";
 import { registerDocumentApp } from "./document-app";
+import { registerMeetingApp } from "./meeting-app";
 
 function internalLine(err: unknown): Record<string, unknown> {
   const e = err as { name?: unknown; code?: unknown };
@@ -82,5 +83,6 @@ export function createApp(deps: AppDeps, opts: ExpenseAppOpts = {}): App {
   registerDocumentApp(app, deps);
   registerChannelApp(app, deps,
     handlerMap(opts.subjects ?? DEFAULT_SUBJECTS));
+  registerMeetingApp(app, deps);
   return app;
 }
