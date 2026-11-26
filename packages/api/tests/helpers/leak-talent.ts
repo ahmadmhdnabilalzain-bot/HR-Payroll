@@ -1,4 +1,5 @@
 import {
+  BONUS_SENTINEL,
   CALIB_SENTINEL,
   READINESS_SENTINEL,
   type TalentSeeded,
@@ -25,10 +26,15 @@ export const TALENT_ID_KIND: Record<string, string | null> = {
   getAppraisal: "appraisal",
   listMyPeerReviews: null,
   getCalibration: "cycle",
+  getBonusPlan: "cycle",
+  listBonusProposals: null,
+  listBonusPayInputs: null,
 };
 
 /** Query strings Plan 10's GET routes need. */
-export const TALENT_QUERY: Record<string, string> = {};
+export const TALENT_QUERY: Record<string, string> = {
+  listBonusPayInputs: "?year=2026&month=4",
+};
 
 /** Talent kind to the `TalentSeeded` field holding its fixture id. */
 const FIXTURE: Record<string, keyof TalentSeeded> = {
@@ -58,12 +64,13 @@ export function talentVisible(role: Role, kind: string): boolean {
 
 /** Values only owner and hr may receive. */
 export function talentSentinels(_t: TalentSeeded): string[] {
-  return [READINESS_SENTINEL, CALIB_SENTINEL];
+  return [READINESS_SENTINEL, CALIB_SENTINEL, BONUS_SENTINEL, "666601"];
 }
 
 /** GET paths whose owner body must carry the given sentinel. */
 export function talentOwnerPaths(t: TalentSeeded): [string, string][] {
   return [[`/v1/succession-plans/${t.successionId}`, READINESS_SENTINEL],
     ["/v1/succession-plans", READINESS_SENTINEL],
-    [`/v1/appraisal-cycles/${t.cycleId}/calibration`, CALIB_SENTINEL]];
+    [`/v1/appraisal-cycles/${t.cycleId}/calibration`, CALIB_SENTINEL],
+    ["/v1/bonus-proposals", BONUS_SENTINEL]];
 }

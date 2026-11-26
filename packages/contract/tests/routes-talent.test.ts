@@ -27,6 +27,10 @@ const TALENT_ROUTE_IDS = [
   // Task 5: calibration and close
   "startCalibration", "getCalibration", "setFinalRating",
   "closeAppraisalCycle",
+  // Task 6: bonus proposals
+  "getBonusPlan", "putBonusPlan", "generateBonusProposals",
+  "listBonusProposals", "updateBonusProposal", "approveBonusProposal",
+  "rejectBonusProposal", "listBonusPayInputs", "markBonusIncluded",
 ];
 
 describe("TALENT_ROUTES", () => {
@@ -49,6 +53,20 @@ describe("TALENT_ROUTES", () => {
   it("ROUTES is ROUTE_GROUPS flattened, talent last", () => {
     expect(ROUTES).toEqual(ROUTE_GROUPS.flat());
     expect(ROUTE_GROUPS.at(-1)).toBe(TALENT_ROUTES);
+  });
+});
+
+describe("talent route guards", () => {
+  it("only bonus approval needs MFA, and it is owner-only", () => {
+    const mfa = TALENT_ROUTES.filter((r) => r.mfa);
+    expect(mfa.map((r) => r.id)).toEqual(["approveBonusProposal"]);
+    expect(mfa[0]!.roles).toEqual(["owner"]);
+  });
+  it("every bonus route is owner and hr only", () => {
+    for (const r of TALENT_ROUTES.filter((x) => /bonus/i.test(x.id))) {
+      for (const role of r.roles) expect(["owner", "hr"], r.id)
+        .toContain(role);
+    }
   });
 });
 

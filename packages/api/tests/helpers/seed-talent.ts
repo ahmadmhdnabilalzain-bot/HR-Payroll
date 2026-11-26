@@ -26,6 +26,33 @@ export interface TalentSeeded {
   peers: Peer[];
   /** The seeded cycle, closed: report's final 4 (CALIB_SENTINEL). */
   closedCycleId: string;
+  /** report's bonus proposal, edited to BONUS_SENTINEL (owner, hr). */
+  proposalId: string;
+}
+
+/** The edited bonus amount: owner and hr only. */
+export const BONUS_SENTINEL = "6666.01";
+
+/** The seed's bonus plan: ratings 1..5, April 2026, HALF_UP. */
+export const SEED_PLAN = {
+  bpsByRating: [{ rating: 1, bps: 0 }, { rating: 2, bps: 0 },
+    { rating: 3, bps: 5000 }, { rating: 4, bps: 10000 },
+    { rating: 5, bps: 15000 }],
+  rounding: "HALF_UP", payPeriod: { year: 2026, month: 4 },
+  label: "2026 H1 bonus" };
+
+/** Plan, generate, and edit report's proposal to the sentinel. */
+async function seedBonus(ctx: Ctx, s: Seeded, cycleId: string) {
+  const hit = talentHit(ctx, s);
+  await must(hit(s.owner, "PUT", `/v1/appraisal-cycles/${cycleId}/bonus-plan`,
+    SEED_PLAN), 200);
+  const g = await must(hit(s.hr, "POST",
+    `/v1/appraisal-cycles/${cycleId}/bonus-proposals`), 200);
+  const mine = g.created.find((p: { employee: { employeeId: string } }) =>
+    p.employee.employeeId === s.emp.report);
+  await must(hit(s.hr, "PATCH", `/v1/bonus-proposals/${mine.id}`,
+    { amount: BONUS_SENTINEL, reason: "Rounded by HR" }), 200);
+  return mine.id as string;
 }
 
 /** A calibration reason: owner and hr only. */
@@ -152,5 +179,6 @@ export async function seedTalent(ctx: Ctx, s: Seeded)
   await closeSeeded(ctx, s, cyc.cycleId, cyc.appraisals);
   return { scaleId: scale.id, skillId: skill.id, successionId: plan.id,
     objectiveId: obj.id, kpiId: kpi.id, cycleId: cyc.cycleId, appraisalId,
-    peers, closedCycleId: cyc.cycleId };
+    peers, closedCycleId: cyc.cycleId,
+    proposalId: await seedBonus(ctx, s, cyc.cycleId) };
 }

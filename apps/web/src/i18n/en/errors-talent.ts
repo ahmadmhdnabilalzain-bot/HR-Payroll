@@ -39,4 +39,17 @@ export const talentErrors = {
   CYCLE_NOT_CALIBRATING: "This cycle is not in calibration.",
   FINAL_RATINGS_MISSING: "Set a final rating for every person before " +
     "closing the cycle.",
+  BONUS_PLAN_INVALID: "The bonus plan must list every rating of the " +
+    "cycle's scale exactly once.",
+  BONUS_PLAN_LOCKED: "Proposals were already made from this plan, so it " +
+    "can no longer change.",
+  BONUS_PLAN_MISSING: "Set the bonus plan for this cycle first.",
+  CYCLE_NOT_CLOSED: "Close the appraisal cycle first.",
+  PROPOSAL_NOT_PROPOSED: "This proposal was already decided.",
+  PROPOSAL_NOT_APPROVED: "Only an approved proposal can be marked as " +
+    "included.",
+  BONUS_RUN_MISMATCH: "The pay run is for a different month than the " +
+    "bonus.",
+  BONUS_NOT_IN_RUN: "The pay run has no matching bonus line for this " +
+    "person. Add the one-off to the run first.",
 };

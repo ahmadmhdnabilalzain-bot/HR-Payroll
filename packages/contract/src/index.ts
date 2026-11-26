@@ -47,6 +47,7 @@ export * from "./skills";
 export * from "./okr";
 export * from "./appraisals";
 export * from "./calibration";
+export * from "./bonus";
 export * from "./routes";
 export { ALL_ROLES, DECIDERS, OWNER, PAYROLL } from "./route-def";
 export * from "./registry";

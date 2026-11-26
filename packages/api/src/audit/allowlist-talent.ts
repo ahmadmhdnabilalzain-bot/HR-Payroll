@@ -23,4 +23,8 @@ export const TALENT_AUDIT_CHECKS: Record<string, Check> = {
   goalCheckIn: (v) => typeof v === "boolean",
   participantCount: (v) => Number.isSafeInteger(v),
   copied: (v) => Number.isSafeInteger(v),
+  // Bonus generation counts (`payRunId` is Plan 6's key).
+  created: (v) => Number.isSafeInteger(v),
+  existing: (v) => Number.isSafeInteger(v),
+  skipped: (v) => Number.isSafeInteger(v),
 };

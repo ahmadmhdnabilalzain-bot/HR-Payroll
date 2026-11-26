@@ -21,6 +21,9 @@ async function staff(f: TalentFlowIn, n: number) {
   const e = await hit("createEmployee", owner, c, {}, { number: `T-${n}`,
     fullName: `Talent ${n}`, jobTitle: "Clerk", nationality: "IN",
     workerClass: "expat-full-time", joiningDate: "2020-01-01" });
+  await hit("putEmployeeSalary", owner, c, { id: e.body.id }, {
+    components: [{ code: "basic", label: "Basic salary", labelAr: null,
+      amount: `${n}000.00`, sifBucket: "fixed" }] });
   const inv = await hit("inviteUser", owner, c, {}, {
     email: `talent${n}@example.com`, role: "employee",
     employeeId: e.body.id });
@@ -135,6 +138,62 @@ async function calibrationFlow(f: TalentFlowCtx, id: string, a: string) {
       { rating: 1, reason: "Agreed" });
   }
   await hit("closeAppraisalCycle", owner, c, { id });
+  await bonusFlow(f, id);
+}
+
+const JUNE = { year: 2026, month: 6 };
+
+/** Gives every active employee the salary, bank and id a run needs. */
+async function payable(f: TalentFlowCtx) {
+  const { hit, owner, c } = f;
+  const l = await hit("listEmployees", owner, c);
+  let n = 50;
+  for (const e of l.body.items as { id: string; status: string;
+    salary: unknown; bank: unknown; labourPersonId: unknown }[]) {
+    if (e.status !== "active") continue;
+    n++;
+    if (e.salary === null) {
+      await hit("putEmployeeSalary", owner, c, { id: e.id }, {
+        components: [{ code: "basic", label: "Basic salary", labelAr: null,
+          amount: "3000.00", sifBucket: "fixed" }] });
+    }
+    if (e.bank === null) {
+      await hit("putEmployeeBank", owner, c, { id: e.id }, {
+        routingCode: "803320101", iban: `AE07033123456789012${n}00` });
+    }
+    if (e.labourPersonId === null) {
+      await hit("updateEmployee", owner, c, { id: e.id },
+        { labourPersonId: `000000000000${n}` });
+    }
+  }
+}
+
+/** Task 6: plan, generate, edit, approve, reject, paste, include. */
+async function bonusFlow(f: TalentFlowCtx, id: string) {
+  const { hit, owner, owner2, c } = f;
+  await hit("putBonusPlan", owner, c, { id }, { bpsByRating: [
+    { rating: 1, bps: 1000 }, { rating: 2, bps: 2000 },
+    { rating: 3, bps: 3000 }], rounding: "HALF_UP", payPeriod: JUNE,
+  label: "H1 bonus" });
+  await hit("getBonusPlan", owner, c, { id });
+  const g = await hit("generateBonusProposals", owner, c, { id });
+  const [a, b] = g.body.created as { id: string }[];
+  await hit("updateBonusProposal", owner, c, { id: a!.id },
+    { amount: "100.00", reason: "Rounded" });
+  await hit("approveBonusProposal", owner2, c, { id: a!.id });
+  await hit("rejectBonusProposal", owner, c, { id: b!.id },
+    { reason: "Not eligible" });
+  await hit("listBonusProposals", owner, c);
+  const inputs = await hit("listBonusPayInputs", owner, c, {}, undefined,
+    { query: "?year=2026&month=6" });
+  const entry = inputs.body.items[0].entry;
+  await payable(f);
+  const run = await hit("createPayRun", owner, c, {}, { period: JUNE,
+    entries: [entry] }, { headers: { "idempotency-key": "bonus-june" } });
+  const ap = await hit("approvePayRun", owner2, c, { id: run.body.id });
+  const m = await hit("markBonusIncluded", owner, c, { id: a!.id },
+    { payRunId: run.body.id });
+  if (m.status !== 200) throw new Error(`${run.text} ${ap.text} ${m.text}`);
 }
 
 /** One happy-path call per Plan 10 route, in a working order. */

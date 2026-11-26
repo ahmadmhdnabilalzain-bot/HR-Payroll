@@ -80,6 +80,21 @@ async function seedAppraisals(admin: Db, c: string, user: string,
        'draft', 'x')`, [rowId(c, "18"), c, a, user]);
 }
 
+async function seedBonus(admin: Db, c: string, user: string,
+  emp: string) {
+  const cyc = rowId(c, "16");
+  await admin.query(
+    `INSERT INTO bonus_plans (company_id, cycle_id, body, updated_by,
+       updated_at) VALUES ($1, $2, '{}', $3, $4)`, [c, cyc, user, AT]);
+  await admin.query(
+    `INSERT INTO bonus_proposals (id, company_id, cycle_id, appraisal_id,
+       employee_id, rating, body_enc, kind, status, pay_code, pay_year,
+       pay_month, proposed_by, created_at) VALUES ($1, $2, $3, $4, $5, 1,
+       'x', 'plan', 'proposed', $6, 2026, 4, $7, $8)`,
+    [rowId(c, "19"), c, cyc, rowId(c, "17"), emp,
+      `bonus-${c.slice(-12)}`, user, AT]);
+}
+
 /** One row per Plan 10 tenant table (tenancy suite). */
 export async function seedTalentRows(admin: Db, c: string, user: string,
   emp: string): Promise<void> {
@@ -87,4 +102,5 @@ export async function seedTalentRows(admin: Db, c: string, user: string,
   await seedSkills(admin, c, user, emp);
   await seedOkrs(admin, c, user, emp);
   await seedAppraisals(admin, c, user, emp);
+  await seedBonus(admin, c, user, emp);
 }
