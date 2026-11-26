@@ -86,9 +86,34 @@ async function checkMapping(tx: Db, companyId: string,
   }
 }
 
+interface Filed { period_start: string; period_end: string }
+
+const dayAfter = (d: string) =>
+  new Date(Date.parse(`${d}T00:00:00Z`) + 86_400_000).toISOString()
+    .slice(0, 10);
+
+/**
+ * Every day from the earliest filed return up to the new first period
+ * lies in a filed return (re-review N9): a calendar that starts later
+ * would put the months between on no return.
+ */
+function leavesGap(filed: readonly Filed[], first: string): boolean {
+  const sorted = [...filed].sort((a, b) =>
+    a.period_start.localeCompare(b.period_start));
+  let covered = sorted[0]?.period_start;
+  if (covered === undefined || first <= covered) return false;
+  for (const f of sorted) {
+    if (f.period_start > covered) break;
+    const next = dayAfter(f.period_end);
+    if (next > covered) covered = next;
+  }
+  return first > covered;
+}
+
 /**
  * A new calendar may not cut a filed return (review I6): every new
- * period touching a filed return lies inside it.
+ * period touching a filed return lies inside it; nor leave a gap after
+ * one (N9).
  */
 async function checkCalendar(tx: Db, companyId: string,
   before: TaxProfile, body: TaxProfileBody): Promise<void> {
@@ -98,7 +123,7 @@ async function checkCalendar(tx: Db, companyId: string,
   if (first === before.firstPeriodStart && months === before.periodMonths) {
     return;
   }
-  const filed = await tx.query<{ period_start: string; period_end: string }>(
+  const filed = await tx.query<Filed>(
     `SELECT period_start, period_end FROM vat_returns WHERE company_id = $1
      AND status = 'marked-filed'`, [companyId]);
   for (const f of filed) {
@@ -107,6 +132,7 @@ async function checkCalendar(tx: Db, companyId: string,
         x.start < f.period_start || x.end > f.period_end);
     if (cut) throw new ApiError("CALENDAR_OVERLAPS_FILED");
   }
+  if (leavesGap(filed, first)) throw new ApiError("CALENDAR_LEAVES_GAP");
 }
 
 function changedKeys(before: TaxProfileBody, after: TaxProfileBody) {

@@ -246,6 +246,21 @@ describe("VAT periods and returns", () => {
       ["marked-filed", c.body.id], ["open", null]]);
   });
 
+  it("a calendar that leaves unfiled months off any return is refused (N9)",
+    async () => {
+      const w = await returnsWorld("n9");
+      const c = await w.completeQ3();
+      await w.markFiled(c.body.id);
+      const gap = await w.owner("PUT", "/v1/tax-profile", { ...vatProfile({
+        firstPeriodStart: "2027-01-01" }), expectedVersion: 1 });
+      expect(gap.status, gap.text).toBe(409);
+      expect(codeOf(gap)).toBe("CALENDAR_LEAVES_GAP");
+      const next = await w.owner("PUT", "/v1/tax-profile", {
+        ...vatProfile({ firstPeriodStart: "2026-10-01", periodMonths: 1 }),
+        expectedVersion: 1 });
+      expect(next.status, next.text).toBe(200);
+    });
+
   it("a calendar that splits a filed return is refused (I6)", async () => {
     const w = await returnsWorld("i6c");
     const c = await w.completeQ3();

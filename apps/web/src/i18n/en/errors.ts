@@ -246,5 +246,7 @@ export const errors = {
     "A purchase may already hold this invoice; confirm it is not a duplicate.",
   CALENDAR_OVERLAPS_FILED:
     "This calendar would split a period already marked filed.",
+  CALENDAR_LEAVES_GAP:
+    "This calendar would leave months after a filed period on no return.",
   CT_PERIOD_OVERLAP: "This period overlaps another worksheet.",
 } satisfies EnNamespace;
