@@ -18,11 +18,12 @@ describe("migrate", () => {
     const db = await openPglite();
     const first = await migrate(db, MIGRATIONS_DIR);
     expect(first[0]).toBe("001_tenancy.sql");
-    expect(first).toEqual([...first].sort());
+    const num = (f: string) => Number(f.split("_")[0]);
+    expect(first.map(num)).toEqual(first.map(num).sort((a, b) => a - b));
     expect(await migrate(db, MIGRATIONS_DIR)).toEqual([]);
     const rows = await db.query<{ name: string; applied_at: string }>(
-      "SELECT name, applied_at FROM schema_migrations ORDER BY name");
-    expect(rows.map((r) => r.name)).toEqual(first);
+      "SELECT name, applied_at FROM schema_migrations");
+    expect(rows.map((r) => r.name).sort()).toEqual([...first].sort());
     expect(rows[0]?.applied_at).toMatch(/Z$/);
     await db.close();
   });
@@ -48,5 +49,32 @@ describe("migrate", () => {
       "SELECT name FROM schema_migrations");
     expect(names.map((r) => r.name)).not.toContain("900_broken.sql");
     await db.close();
+  });
+
+  const only = (names: string[]) => {
+    const dir = mkdtempSync(join(tmpdir(), "mig-n-"));
+    for (const n of names) {
+      writeFileSync(join(dir, n), `CREATE TABLE t_${n.split("_")[0]} ();`);
+    }
+    return dir;
+  };
+
+  it("applies 3 and 4 digit names in numeric order", async () => {
+    const dir = only(["1101_d.sql", "070_b.sql", "001_a.sql",
+      "801_c.sql"]);
+    const db = await openPglite();
+    expect(await migrate(db, dir)).toEqual(["001_a.sql", "070_b.sql",
+      "801_c.sql", "1101_d.sql"]);
+    await db.close();
+  });
+
+  it("refuses 2 or 5 digit names and a repeated number", async () => {
+    for (const names of [["12_x.sql"], ["11011_x.sql"],
+      ["070_b.sql", "070_c.sql"]]) {
+      const db = await openPglite();
+      await expect(migrate(db, only(names)), names.join())
+        .rejects.toMatchObject({ code: "MIGRATION_NAME" });
+      await db.close();
+    }
   });
 });

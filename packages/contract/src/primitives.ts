@@ -8,6 +8,9 @@ export const IsoDate = z.iso.date();
 export const Timestamp = z.iso.datetime();
 /** AED on the wire: two decimals, never negative, never a float. */
 export const Money = z.string().regex(/^\d{1,9}\.\d{2}$/);
+/** A signed difference ("-12.00"); never "-0.00". Differences only. */
+export const SignedMoney = z.string().regex(/^-?\d{1,9}\.\d{2}$/)
+  .refine((s) => s !== "-0.00", { message: "-0.00 is written 0.00" });
 /** The largest amount `Money` carries, in fils (999,999,999.99 AED). */
 export const MONEY_MAX_FILS = 99_999_999_999n;
 /** Labour person id (WPS), 14 digits zero-padded. */
@@ -49,4 +52,5 @@ export const Health = z.object({ status: z.literal("ok") });
 export const NoContent = z.null();
 
 export type Money = z.infer<typeof Money>;
+export type SignedMoney = z.infer<typeof SignedMoney>;
 export type Period = z.infer<typeof Period>;

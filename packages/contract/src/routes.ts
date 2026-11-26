@@ -3,6 +3,7 @@ import { ACCOUNT_ROUTES } from "./routes-account";
 import { DOCUMENT_ROUTES } from "./routes-documents";
 import { HR_ROUTES } from "./routes-hr";
 import { EXPENSE_ROUTES } from "./routes-expenses";
+import { OWNER_ROUTES } from "./routes-owner";
 import { PAY_ROUTES } from "./routes-pay";
 import { PEOPLE_ROUTES } from "./routes-people";
 import { LEAVE_ATTENDANCE_ROUTES, TIME_ROUTES } from "./routes-time";
@@ -20,11 +21,11 @@ export const CORE_ROUTES: readonly RouteDef[] = [
   ...EXPENSE_ROUTES,
 ];
 
-export { HR_ROUTES };
+export { HR_ROUTES, OWNER_ROUTES };
 
 /** Every HTTP route of the API. The server registers exactly these. */
 export const ROUTES: readonly RouteDef[] = [...CORE_ROUTES, ...HR_ROUTES,
-  ...DOCUMENT_ROUTES, ...TIME_ROUTES];
+  ...DOCUMENT_ROUTES, ...TIME_ROUTES, ...OWNER_ROUTES];
 
 export function routeById(id: string): RouteDef {
   const r = ROUTES.find((x) => x.id === id);

@@ -3,6 +3,7 @@ import { DOCUMENT_AUDIT_CHECKS } from "./allowlist-documents";
 import { ISO_DATE, TIME_CHECKS } from "./allowlist-time";
 import { HR_CHECKS } from "./hr-allowlist";
 import { EXPENSE_AUDIT_CHECKS } from "./allowlist-expenses";
+import { OWNER_AUDIT_CHECKS } from "./allowlist-owner";
 
 /**
  * Audit `data` is an allowlist: each key has a shape check, and any
@@ -36,7 +37,7 @@ const period: Check = (v) => {
     isInt(p.year) && isInt(p.month);
 };
 
-const CHECKS: Record<string, Check> = {
+const BASE_CHECKS: Record<string, Check> = {
   changed: (v) => Array.isArray(v) && v.every(matches(FIELD)),
   role: matches(WORD),
   // A role word (role changes) or a date (roster ranges).
@@ -68,6 +69,12 @@ const CHECKS: Record<string, Check> = {
   ...EXPENSE_AUDIT_CHECKS,
   ...DOCUMENT_AUDIT_CHECKS,
 };
+
+/** Every key before Plan 11's (the owner list must not repeat one). */
+export const BASE_AUDIT_KEYS: readonly string[] = Object.keys(BASE_CHECKS);
+
+const CHECKS: Record<string, Check> = { ...BASE_CHECKS,
+  ...OWNER_AUDIT_CHECKS };
 
 export const AUDIT_KEYS = Object.keys(CHECKS);
 

@@ -6,14 +6,29 @@ import type { Db } from "./db";
 export const MIGRATIONS_DIR = join(import.meta.dirname, "..", "..",
   "migrations");
 
-const NAME = /^\d{3}_[a-z0-9_]+\.sql$/;
+const NAME = /^(\d{3,4})_[a-z0-9_]+\.sql$/;
 
+const numberOf = (f: string) => Number(NAME.exec(f)![1]);
+
+function badName(file: string, message: string): CodedError {
+  return new CodedError("MIGRATION_NAME", message, { file });
+}
+
+/**
+ * `NNN_name.sql` or `NNNN_name.sql`, applied in numeric order of the
+ * prefix (`1101_` after `801_`); two files with one number are refused.
+ */
 function migrationFiles(dir: string): string[] {
-  const sql = readdirSync(dir).filter((f) => f.endsWith(".sql")).sort();
+  const sql = readdirSync(dir).filter((f) => f.endsWith(".sql"));
   for (const f of sql) {
     if (!NAME.test(f)) {
-      throw new CodedError("MIGRATION_NAME",
-        "migration files are named NNN_name.sql", { file: f });
+      throw badName(f, "migration files are named NNN_name.sql");
+    }
+  }
+  sql.sort((a, b) => numberOf(a) - numberOf(b) || a.localeCompare(b));
+  for (let i = 1; i < sql.length; i++) {
+    if (numberOf(sql[i]!) === numberOf(sql[i - 1]!)) {
+      throw badName(sql[i]!, "two migration files share a number");
     }
   }
   return sql;
@@ -28,7 +43,7 @@ async function applied(db: Db): Promise<Set<string>> {
   return new Set(rows.map((r) => r.name));
 }
 
-/** Applies new `NNN_*.sql` files in order, each in its own transaction. */
+/** Applies new migration files in numeric order, one transaction each. */
 export async function migrate(db: Db, dir: string): Promise<string[]> {
   const files = migrationFiles(dir);
   const done = await applied(db);

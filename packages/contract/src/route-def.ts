@@ -21,9 +21,14 @@ export interface RouteDef {
   /**
    * text/plain: a text attachment. text/csv-optional: JSON, or CSV
    * when the query has `format=csv`. binary: raw bytes with the stored
-   * content type, always as an attachment.
+   * content type, always as an attachment. text/csv, text/calendar,
+   * application/pdf and application/zip: an attachment of that type
+   * (Plan 11 exports; the handler returns the file).
    */
-  contentType?: "text/plain" | "text/csv-optional" | "binary";
+  contentType?: "text/plain" | "text/csv-optional" | "binary" |
+    "text/csv" | "text/calendar" | "application/pdf" | "application/zip";
+  /** Plan 11: the types a `binary` route may send (default: receipts). */
+  storedTypes?: readonly string[];
   /** Request body limit in bytes when above the default 1 MiB. */
   bodyLimit?: number;
 }

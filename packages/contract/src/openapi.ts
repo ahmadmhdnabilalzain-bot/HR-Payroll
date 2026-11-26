@@ -57,12 +57,18 @@ function errorStatuses(r: RouteDef): string[] {
 
 const BINARY = { type: "string", format: "binary" };
 const RECEIPT_TYPES = ["image/jpeg", "image/png", "application/pdf"];
+/** Plan 11 file downloads: the body is the file itself. */
+const FILE_TYPES: readonly string[] = ["text/csv", "text/calendar",
+  "application/pdf", "application/zip"];
 
 /** The success body's media types and schemas. */
 function successContent(r: RouteDef): Json {
   if (r.contentType === "binary") {
-    return Object.fromEntries(RECEIPT_TYPES.map((t) =>
+    return Object.fromEntries((r.storedTypes ?? RECEIPT_TYPES).map((t) =>
       [t, { schema: BINARY }]));
+  }
+  if (r.contentType !== undefined && FILE_TYPES.includes(r.contentType)) {
+    return { [r.contentType]: { schema: BINARY } };
   }
   const json = { schema: schemaOrRef(r.response, "output") };
   if (r.contentType === "text/csv-optional") {

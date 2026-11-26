@@ -19,6 +19,15 @@ describe("toCsv", () => {
     expect(out.endsWith("\r\n")).toBe(true);
     expect(toCsv("Plain", ["h"], []).split("\r\n")[0]).toBe(`${BOM}"Plain"`);
   });
+  it("csv_quotes_and_crlf (Plan 11: null is an empty cell)", () => {
+    expect(toCsv(null, ["a", "b"], [["x,y", 'q"'], [null, "z"]]))
+      .toBe(`${BOM}a,b\r\n"x,y","q"""\r\n,z\r\n`);
+  });
+  it("csv_guards_formula_cells (Plan 11 Review Focus 2)", () => {
+    expect(toCsv(null, ["h"], [["=HYPERLINK(1)"], ["+1"], ["@x"], ["-x"],
+      ["-12.00"], ["-0.5"]])).toBe(`${BOM}h\r\n'=HYPERLINK(1)\r\n'+1\r\n` +
+      "'@x\r\n'-x\r\n-12.00\r\n'-0.5\r\n");
+  });
   it("csv_arabic", () => {
     const out = toCsv(null, ["name"], [["مطعم"]]);
     expect(out).toBe(`${BOM}name\r\nمطعم\r\n`);

@@ -16,3 +16,11 @@ export function toMoney(f: Fils): string {
   const frac = (f % 100n).toString().padStart(2, "0");
   return `${f / 100n}.${frac}`;
 }
+
+/**
+ * A signed difference to the wire ("-12.00"); zero is "0.00", never
+ * "-0.00". Only differences use it; every other amount is `toMoney`.
+ */
+export function toSignedMoney(f: Fils): string {
+  return f < 0n ? `-${toMoney((-f) as Fils)}` : toMoney(f);
+}
