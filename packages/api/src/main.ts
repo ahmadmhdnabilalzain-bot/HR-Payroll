@@ -60,10 +60,11 @@ async function runJobs(cfg: Config): Promise<void> {
 async function purgeWfh(cfg: Config, db: Db): Promise<void> {
   const owner = await openPg(cfg.migrateUrl, { max: 1 });
   try {
-    const companies = await purgeAllCompanies(owner, db,
-      { now: () => new Date() });
+    // A listing failure (e.g. the 2 s lock timeout) throws: main exits 1.
+    const r = await purgeAllCompanies(owner, db, { now: () => new Date() });
     process.stdout.write(`${JSON.stringify({ event: "wfh-purged",
-      companies })}\n`);
+      companies: r.companies, failed: r.failed })}\n`);
+    if (r.failed.length > 0) process.exitCode = 1;
   } finally {
     await owner.close();
     await db.close();

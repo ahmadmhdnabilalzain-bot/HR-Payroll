@@ -86,10 +86,29 @@ describe("wfh retention and erasure", () => {
     expect(await count("wfh_activity_minutes")).toBe(20);
     ctx.clock.now = new Date(first.getTime() + 31 * 86_400_000);
     const n = await purgeAllCompanies(ctx.deps.db, ctx.deps.db, ctx.deps);
-    expect(n).toBe(2);
+    expect(n).toEqual({ companies: 2, failed: [] });
     const left = await ctx.deps.db.query<{ company_id: string }>(
       "SELECT company_id FROM wfh_activity_minutes");
     expect(left.length).toBe(10);
     for (const r of left) expect(r.company_id).toBe(other.companyId);
+  });
+
+  it("one company's failure does not stop the others", async () => {
+    const other = await seedCompany(ctx, "wret3");
+    await seedTime(ctx, other);
+    await seedWfh(ctx, other);
+    const later = new Date(first.getTime() + 31 * 86_400_000);
+    let calls = 0;
+    // The first company's purge throws; the second still runs.
+    const deps = { now: () => {
+      if (calls++ === 0) throw new Error("boom");
+      return later;
+    } };
+    const r = await purgeAllCompanies(ctx.deps.db, ctx.deps.db, deps);
+    expect(r.companies).toBe(2);
+    expect(r.failed).toHaveLength(1);
+    const left = await ctx.deps.db.query<{ company_id: string }>(
+      "SELECT DISTINCT company_id FROM wfh_activity_minutes");
+    expect(left.map((x) => x.company_id)).toEqual(r.failed);
   });
 });

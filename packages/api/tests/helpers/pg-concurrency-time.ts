@@ -133,7 +133,8 @@ export function pgTimeConcurrencyCases(
       }
       const n = await purgeAllCompanies(owner, db,
         { now: () => new Date("2026-06-01T00:00:00Z") });
-      expect(n).toBeGreaterThanOrEqual(2);
+      expect(n.companies).toBeGreaterThanOrEqual(2);
+      expect(n.failed).toEqual([]);
       const left = await admin.query("SELECT 1 FROM wfh_activity_minutes");
       expect(left).toEqual([]);
       const forced = await admin.query<{ f: boolean }>(`SELECT
@@ -142,6 +143,29 @@ export function pgTimeConcurrencyCases(
           WHERE nspname = current_schema())`);
       expect(forced[0]?.f).toBe(true);
     });
+
+  it("purge-wfh never queues behind a reader of companies", async () => {
+    const { db, admin, owner } = await open();
+    await seedTwoCompanies(admin);
+    let release!: () => void;
+    const gate = new Promise<void>((r) => { release = r; });
+    let held!: () => void;
+    const holding = new Promise<void>((r) => { held = r; });
+    const reader = admin.transaction(async (tx) => {
+      await tx.query("SELECT 1 FROM companies");
+      held();
+      await gate;
+    });
+    await holding;
+    const t0 = Date.now();
+    const err = await purgeAllCompanies(owner, db, { now: () => new Date() })
+      .then(() => null, (e: Error) => e);
+    const ms = Date.now() - t0;
+    release();
+    await reader;
+    expect(err?.message).toMatch(/lock timeout/);
+    expect(ms).toBeLessThan(5000);
+  });
 
   it("two carry-over runs at once store one set of rows", async () => {
     const { db, admin } = await open();
