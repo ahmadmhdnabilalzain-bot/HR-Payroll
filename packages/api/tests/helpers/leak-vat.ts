@@ -1,12 +1,38 @@
+import type { App } from "../../src/http/context";
+import type { Seeded } from "./seed";
+import { asUser, seedVat } from "./seed-vat";
+import type { Clock } from "./test-app";
+
 /**
  * Plan 12 rows of the leak suite: `{id}` kinds of every VAT GET
  * route (all are owner and hr only, so manager and employee get 403
  * before any lookup) and the query strings they need.
  */
-export type VatKind = never;
+export type VatKind = "vatDocument";
 
 export const VAT_ID_KIND: Record<string, VatKind | null> = {
   getVatParameters: null, getTaxProfile: null, listTaxCategories: null,
+  listVatDocuments: null, getVatDocument: "vatDocument",
 };
 
 export const VAT_QUERY: Record<string, string> = {};
+
+async function must(p: Promise<{ status: number; text: string;
+  body: any }>) {
+  const r = await p;
+  if (r.status >= 300) throw new Error(`${r.status} ${r.text}`);
+  return r.body;
+}
+
+/** One row of each VAT kind in the leak company; their ids. */
+export async function seedLeakVat(ctx: { app: App; clock: Clock },
+  s: Seeded): Promise<Record<VatKind, string>> {
+  const v = await seedVat(ctx, s, { firstPeriodStart: "2025-01-01" });
+  const hr = asUser(ctx, s, s.hr);
+  const doc = await must(hr("POST", "/v1/vat/documents", {
+    direction: "sale", kind: "tax-invoice", documentNumber: "L-1",
+    issueDate: "2026-01-10", counterpartyName: "Buyer LLC",
+    counterpartyTrn: null, categoryId: v.categories.stdSales,
+    emirate: "DU", net: "100.00", vat: "5.00", claimedVat: null }));
+  return { vatDocument: doc.id };
+}

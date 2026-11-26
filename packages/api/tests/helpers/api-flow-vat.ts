@@ -29,4 +29,26 @@ export async function vatFlow(hit: Hitter, owner: string, c: string)
   await hit("updateTaxCategory", owner, c, { id: cat.body.id },
     { nameAr: null });
   await hit("listTaxCategories", owner, c);
+  await ledger(hit, owner, c, cat.body.id);
+}
+
+async function ledger(hit: Hitter, owner: string, c: string,
+  cat: string): Promise<void> {
+  const doc = (n: string) => hit("createVatDocument", owner, c, {}, {
+    direction: "sale", kind: "tax-invoice", documentNumber: n,
+    issueDate: "2025-11-10", counterpartyName: "Buyer LLC",
+    counterpartyTrn: "100000000000011", categoryId: cat, emirate: "DU",
+    net: "1000.00", vat: "50.00", claimedVat: null });
+  const a = await doc("F-1");
+  const b = await doc("F-2");
+  await hit("listVatDocuments", owner, c, {}, undefined,
+    { query: "?direction=sale" });
+  await hit("getVatDocument", owner, c, { id: a.body.id });
+  await hit("updateVatDocument", owner, c, { id: a.body.id },
+    { description: "checked" });
+  await hit("voidVatDocument", owner, c, { id: b.body.id },
+    { note: "entered twice" });
+  await hit("importExpenseVat", owner, c, {}, { from: "2025-10-01",
+    to: "2025-12-31" });
+  await hit("checkTrn", owner, c, {}, { trn: "100000000000003" });
 }

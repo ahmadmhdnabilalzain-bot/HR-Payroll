@@ -1,0 +1,108 @@
+import {
+  documentIssues,
+  type VatDocument,
+  type VatDocumentInput,
+  type VatDocumentUpdate,
+} from "@payroll/contract";
+import { parseAed } from "@payroll/engine";
+import type { Db } from "../db/db";
+import type { ReqCtx } from "../http/context";
+import { ApiError } from "../http/errors";
+import { auditOf, vatAudit } from "./audit";
+import { editable, inputOf, prepare, type Prepared } from "./ledger";
+import { loadVatDocument } from "./ledger-read";
+import { assertPeriodOpen } from "./periods-lock";
+
+const AMOUNT_KEYS = ["net", "vat", "direction", "kind", "categoryId"];
+
+function merged(base: VatDocumentInput, patch: VatDocumentUpdate)
+  : VatDocumentInput {
+  const out = { ...base, ...patch } as VatDocumentInput;
+  const issues = documentIssues(out);
+  if (issues.length > 0) {
+    throw new ApiError("VALIDATION_FAILED", undefined,
+      { fields: issues.map((i) => `body.${i.path}`) });
+  }
+  return out;
+}
+
+/** Another active document holds the same number (pre-checked under
+ * the profile lock, so the UPDATE never hits a unique index). */
+async function numberTaken(tx: Db, companyId: string, id: string,
+  d: VatDocumentInput): Promise<boolean> {
+  const rows = d.direction === "sale"
+    ? await tx.query(`SELECT 1 FROM vat_documents WHERE company_id = $1
+        AND id <> $2 AND status = 'active' AND direction = 'sale'
+        AND document_number = $3`, [companyId, id, d.documentNumber])
+    : await tx.query(`SELECT 1 FROM vat_documents WHERE company_id = $1
+        AND id <> $2 AND status = 'active' AND direction = 'purchase'
+        AND document_number = $3 AND lower(counterparty_name) = lower($4)
+        AND coalesce(counterparty_trn, '') = coalesce($5, '')`,
+    [companyId, id, d.documentNumber, d.counterpartyName,
+      d.counterpartyTrn]);
+  return rows.length > 0;
+}
+
+const UPDATE = `UPDATE vat_documents SET direction = $3, kind = $4,
+    document_number = $5, issue_date = $6, tax_date = $7,
+    counterparty_name = $8, counterparty_trn = $9, category_id = $10,
+    treatment = $11, emirate = $12, net = $13, vat = $14,
+    claimed_vat = $15, original_document_number = $16,
+    credit_reason = $17, corrects_period_start = $18,
+    original_currency = $19, exchange_rate = $20, description = $21,
+    findings = $22, updated_at = $23
+  WHERE company_id = $1 AND id = $2`;
+
+function updateArgs(p: Prepared): unknown[] {
+  const d = p.d;
+  const a = (m: string | null) => m === null ? null
+    : parseAed(m).toString();
+  return [d.direction, d.kind, d.documentNumber, d.issueDate, d.taxDate,
+    d.counterpartyName, d.counterpartyTrn, d.categoryId, p.treatment,
+    d.emirate, a(d.net), a(d.vat), a(d.claimedVat),
+    d.originalDocumentNumber ?? null, d.creditReason ?? null,
+    d.correctsPeriodStart ?? null, d.originalCurrency ?? null,
+    d.exchangeRate ?? null, d.description ?? null,
+    JSON.stringify(p.findings)];
+}
+
+/**
+ * The merged document is checked as on create; both the old and the
+ * new tax date must be in open periods. A document linked to an
+ * e-invoice keeps its amounts.
+ */
+export async function updateVatDocument(ctx: ReqCtx<VatDocumentUpdate,
+  unknown, { id: string }>): Promise<VatDocument> {
+  const c = ctx.tenant!.companyId;
+  const patch = ctx.body;
+  const touches = Object.keys(patch).some((k) => AMOUNT_KEYS.includes(k));
+  const { profile, row } = await editable(ctx, ctx.params.id, touches);
+  await assertPeriodOpen(ctx.tx, c, row.tax_date);
+  const next = merged(inputOf(row), patch);
+  if (patch.issueDate !== undefined && patch.taxDate === undefined &&
+    row.tax_date === row.issue_date) next.taxDate = patch.issueDate;
+  const p = await prepare(ctx.tx, c, profile, next);
+  if (await numberTaken(ctx.tx, c, row.id, p.d)) {
+    throw new ApiError("VAT_DOCUMENT_DUPLICATE");
+  }
+  await ctx.tx.query(UPDATE, [c, row.id, ...updateArgs(p),
+    ctx.deps.now().toISOString()]);
+  await vatAudit(ctx.tx, auditOf(ctx, "vat.document.updated",
+    "vat-document", row.id, { changed: Object.keys(patch).sort() }));
+  return loadVatDocument(ctx.tx, c, row.id);
+}
+
+/** Removal is a status with a note; never in a filed period. */
+export async function voidVatDocument(ctx: ReqCtx<{ note: string },
+  unknown, { id: string }>): Promise<VatDocument> {
+  const c = ctx.tenant!.companyId;
+  const { row } = await editable(ctx, ctx.params.id, true);
+  await assertPeriodOpen(ctx.tx, c, row.tax_date);
+  await ctx.tx.query(
+    `UPDATE vat_documents SET status = 'voided', void_note = $3,
+       updated_at = $4 WHERE company_id = $1 AND id = $2`,
+    [c, row.id, ctx.body.note, ctx.deps.now().toISOString()]);
+  await vatAudit(ctx.tx, auditOf(ctx, "vat.document.voided",
+    "vat-document", row.id, {}));
+  return loadVatDocument(ctx.tx, c, row.id);
+}

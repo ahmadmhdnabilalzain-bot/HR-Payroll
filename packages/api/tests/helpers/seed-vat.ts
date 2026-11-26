@@ -1,4 +1,5 @@
 import type { App } from "../../src/http/context";
+import { approvedClaim, meal, setupExpenses } from "./expense-fixtures";
 import type { Seeded, SeedUser } from "./seed";
 import { call, type Clock } from "./test-app";
 
@@ -43,6 +44,35 @@ export function asUser(ctx: Ctx, s: Seeded, u: SeedUser) {
   return (method: string, path: string, body?: unknown,
     headers?: Record<string, string>) =>
     call(ctx.app, u.token, s.companyId, method, path, body, headers);
+}
+
+export interface VatClaimSeed extends VatSeed {
+  claimId: string;
+  itemId: string;
+  meals: string;
+}
+
+/**
+ * `seedVat` plus one approved expense claim item (meals, 2026-10-15,
+ * 105.00 with VAT 5.00, supplier TRN 100000000000011) whose expense
+ * category is mapped to `std-purchases`.
+ */
+export async function seedVatWithClaim(ctx: Ctx, s: Seeded)
+  : Promise<VatClaimSeed> {
+  const cats = await setupExpenses(ctx, s);
+  const claimId = await approvedClaim(ctx, s.employee, s.manager, s,
+    [meal(cats, "105.00", { date: "2026-10-15", vatAmount: "5.00",
+      supplierTrn: "100000000000011", supplierName: "Cafe" })]);
+  const claim = await must(asUser(ctx, s, s.hr)("GET",
+    `/v1/expense-claims/${claimId}`), 200);
+  const v = await seedVat(ctx, s, { expenseCategoryMap: [] });
+  const map = [{ expenseCategoryId: cats.meals,
+    taxCategoryId: v.categories.stdPurchases }];
+  const p = await must(asUser(ctx, s, s.owner)("PUT", "/v1/tax-profile",
+    { ...vatProfile({ expenseCategoryMap: map }),
+      expectedVersion: v.profileVersion }), 200);
+  return { ...v, profileVersion: p.version, claimId,
+    itemId: claim.items[0].id, meals: cats.meals };
 }
 
 /** Profile (owner, MFA) and one tax category per treatment (hr). */

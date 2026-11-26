@@ -6,6 +6,18 @@ import {
   TaxCategoryList,
   TaxCategoryUpdate,
 } from "./tax/categories";
+import {
+  ExpenseImportRequest,
+  ExpenseImportResult,
+  TrnCheck,
+  TrnCheckRequest,
+  VatDocument,
+  VatDocumentInput,
+  VatDocumentList,
+  VatDocumentQuery,
+  VatDocumentUpdate,
+  VatDocumentVoid,
+} from "./tax/ledger";
 import { TaxParameters } from "./tax/parameters";
 import { TaxProfile, TaxProfileUpdate } from "./tax/profile";
 
@@ -30,10 +42,35 @@ const SETUP: readonly RouteDef[] = [
     response: TaxCategory }),
 ];
 
+/** Task 7: the VAT ledger, expense import and TRN checks. */
+const LEDGER: readonly RouteDef[] = [
+  ten(PAYROLL, { id: "listVatDocuments", method: "GET",
+    path: "/v1/vat/documents", query: VatDocumentQuery,
+    response: VatDocumentList }),
+  ten(PAYROLL, { id: "createVatDocument", method: "POST",
+    path: "/v1/vat/documents", body: VatDocumentInput,
+    response: VatDocument, status: 201 }),
+  ten(PAYROLL, { id: "getVatDocument", method: "GET",
+    path: "/v1/vat/documents/{id}", ...one, response: VatDocument }),
+  ten(PAYROLL, { id: "updateVatDocument", method: "PATCH",
+    path: "/v1/vat/documents/{id}", ...one, body: VatDocumentUpdate,
+    response: VatDocument }),
+  ten(PAYROLL, { id: "voidVatDocument", method: "POST",
+    path: "/v1/vat/documents/{id}/void", ...one, body: VatDocumentVoid,
+    response: VatDocument }),
+  ten(PAYROLL, { id: "importExpenseVat", method: "POST",
+    path: "/v1/vat/documents/import-expenses",
+    body: ExpenseImportRequest, response: ExpenseImportResult }),
+  ten(PAYROLL, { id: "checkTrn", method: "POST",
+    path: "/v1/vat/trn-check", body: TrnCheckRequest,
+    response: TrnCheck }),
+];
+
 /**
  * Plan 12: VAT, corporate tax and e-invoicing. Owner and hr only; no
  * DELETE route (removal is a status).
  */
 export const VAT_ROUTES: readonly RouteDef[] = [
   ...SETUP,
+  ...LEDGER,
 ];

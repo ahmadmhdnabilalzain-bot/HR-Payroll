@@ -19,4 +19,13 @@ export async function seedTaxRows(admin: Db, c: string, user: string)
        direction, status, created_by, created_at)
      VALUES ($1, $2, 'std-sales', 'Sales', 'standard', 'sale', 'active',
        $3, $4)`, [rowId(c, "d1"), c, user, AT]);
+  await admin.query(
+    `INSERT INTO vat_documents (id, company_id, direction, kind,
+       document_number, issue_date, tax_date, counterparty_name,
+       category_id, treatment, emirate, net, vat, source, status,
+       findings, created_by, created_at, updated_at)
+     VALUES ($1, $2, 'sale', 'tax-invoice', 'S-1', '2026-02-01',
+       '2026-02-01', 'Buyer', $3, 'standard', 'DU', 0, 0, 'manual',
+       'active', '[]', $4, $5, $5)`,
+    [rowId(c, "d2"), c, rowId(c, "d1"), user, AT]);
 }

@@ -2,7 +2,12 @@ import { ROUTES, type RouteDef } from "@payroll/contract";
 import { beforeAll, describe, expect, it } from "vitest";
 import { enableMfa, call, makeApp, signup } from "./helpers/test-app";
 import { PLAN6_PENDING } from "./helpers/plan6-pending";
-import { VAT_ID_KIND } from "./helpers/leak-vat";
+import {
+  seedLeakVat,
+  VAT_ID_KIND,
+  VAT_QUERY,
+  type VatKind,
+} from "./helpers/leak-vat";
 import {
   addOwner,
   march,
@@ -38,7 +43,8 @@ function forbidden(role: Role): string[] {
   });
 }
 
-type Kind = "employee" | "payslip" | "payRun" | "sifFile" | null;
+type Kind = "employee" | "payslip" | "payRun" | "sifFile" | VatKind |
+  null;
 /** `{id}` kinds per route; a GET tenant route missing here fails. */
 const ID_KIND: Record<string, Kind> = {
   getCompany: null, listUsers: null, listEmployees: null,
@@ -81,6 +87,7 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
   let runId: string;
   let sifId: string;
   const slips = {} as Record<Target, string>;
+  let vatIds: Record<VatKind, string>;
   beforeAll(async () => {
     ctx = await makeApp();
     s = await seedCompany(ctx, "leak");
@@ -98,16 +105,18 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
       { wps: { employerId: "0000000123456", bankRoutingCode: "802420101" } });
     sifId = (await call(ctx.app, s.hr.token, s.companyId, "POST",
       `/v1/pay-runs/${runId}/sif`)).body.id;
+    vatIds = await seedLeakVat(ctx, s);
   });
   /** Every `{id}` to try for a route, with the record it belongs to. */
   const idsFor = (kind: Kind): [Target | null, string | null][] =>
     kind === "employee" ? TARGETS.map((t) => [t, s.emp[t]])
     : kind === "payslip" ? TARGETS.map((t) => [t, slips[t]])
     : kind === "payRun" ? [[null, runId]]
-    : kind === "sifFile" ? [[null, sifId]] : [[null, null]];
+    : kind === "sifFile" ? [[null, sifId]]
+    : kind !== null ? [[null, vatIds[kind]]] : [[null, null]];
   const path = (r: RouteDef, id: string | null) =>
     (id === null ? r.path : r.path.replace("{id}", id)) +
-    (QUERY[r.id] ?? "");
+    (QUERY[r.id] ?? VAT_QUERY[r.id] ?? "");
 
   it("every GET tenant route has a fixture", () => {
     for (const r of getRoutes) expect(r.id in ID_KIND, r.id).toBe(true);
@@ -156,7 +165,8 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
   it("company B's owner gets 404 for every A id", async () => {
     const b = await signup(ctx.app, "other");
     const mfa = await enableMfa(ctx.app, ctx.clock, b);
-    const kinds: Kind[] = ["employee", "payslip", "payRun", "sifFile"];
+    const kinds: Kind[] = ["employee", "payslip", "payRun", "sifFile",
+      ...(Object.keys(vatIds) as VatKind[])];
     const allIds = kinds.flatMap((k) => idsFor(k).map(([, id]) => id!));
     for (const r of getRoutes.filter((x) => x.path.includes("{id}"))) {
       for (const id of allIds) {

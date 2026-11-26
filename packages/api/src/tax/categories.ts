@@ -20,7 +20,9 @@ interface CategoryRow {
 }
 
 /** `inUse` once any VAT document names the category (Task 7). */
-const SELECT = "SELECT c.*, false AS in_use FROM tax_categories c";
+const SELECT = `SELECT c.*, EXISTS (SELECT 1 FROM vat_documents d
+    WHERE d.company_id = c.company_id AND d.category_id = c.id) AS in_use
+  FROM tax_categories c`;
 
 const toCategory = (r: CategoryRow): TaxCategory => ({ id: r.id,
   code: r.code, name: r.name, nameAr: r.name_ar, treatment: r.treatment,

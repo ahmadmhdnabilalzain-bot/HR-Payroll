@@ -36,8 +36,31 @@ const param = {
   sourceNote: "Engine convention", sourceUrl: null,
 };
 
+const document = {
+  id: I.document, direction: "sale", kind: "tax-invoice",
+  documentNumber: "INV-1001", issueDate: "2026-08-10",
+  taxDate: "2026-08-10", counterpartyName: "Buyer Trading LLC",
+  counterpartyTrn: "100000000000011", categoryId: I.category,
+  emirate: "DU", net: "1000.00", vat: "50.00", claimedVat: null,
+  originalDocumentNumber: null, creditReason: null,
+  correctsPeriodStart: null, originalCurrency: null, exchangeRate: null,
+  description: null, treatment: "standard", source: "manual",
+  sourceRef: null, status: "active", findings: [],
+  counterpartyTin: "1000000000", createdAt: "2026-08-10T08:00:00Z",
+  voidNote: null,
+};
+
 /** One valid example per Plan 12 response schema. */
 export const TAX_EXAMPLES: Readonly<Record<string, unknown>> = {
+  VatDocument: document,
+  VatDocumentList: { items: [document] },
+  DocumentFinding: { code: "VAT_WITHOUT_TRN", severity: "warning",
+    message: "VAT is entered but the counterparty has no TRN" },
+  ExpenseImportResult: { created: 1, existing: 0, skipped: [],
+    flagged: 0 },
+  TrnCheck: { valid: true, problems: [], tin: "1000000000",
+    participantId: { scheme: "scheme", id: "1000000000" },
+    note: TRN_FORMAT_NOTE },
   TaxCategory: category,
   TaxCategoryList: { items: [category] },
   TaxProfile: profile,

@@ -11,6 +11,8 @@ import {
 export const VAT_ROUTE_IDS = [
   "getVatParameters", "getTaxProfile", "putTaxProfile",
   "listTaxCategories", "createTaxCategory", "updateTaxCategory",
+  "listVatDocuments", "createVatDocument", "getVatDocument",
+  "updateVatDocument", "voidVatDocument", "importExpenseVat", "checkTrn",
 ];
 
 const profile = {
