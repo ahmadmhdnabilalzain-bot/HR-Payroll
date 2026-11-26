@@ -41,6 +41,9 @@ async function audited(ctx: ExportCtx, id: string,
 async function freshReturn(ctx: ExportCtx): Promise<ReturnRow> {
   const c = ctx.tenant!.companyId;
   const row = await loadReturnRow(ctx.tx, c, ctx.params.id);
+  // A filed return exports as filed: its period is closed to writes,
+  // and a claim withdrawn later does not change what was filed.
+  if (row.status === "marked-filed") return row;
   const now = await evaluate(ctx.tx, c, { start: row.period_start,
     end: row.period_end }, row.inputs);
   if (now.hash !== row.snapshot_hash) throw new ApiError("RETURN_STALE");

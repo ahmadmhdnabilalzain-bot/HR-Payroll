@@ -115,6 +115,50 @@ describe("expense VAT import", () => {
       f.code === "SOURCE_NO_LONGER_APPROVED")).toHaveLength(1);
   });
 
+  it("a claim withdrawn after the compute makes the draft stale (N7)",
+    async () => {
+      const ctx = await makeApp({ start: "2027-02-10T08:00:00.000Z" });
+      const s = await seedCompany(ctx, "imp-n7");
+      const v = await seedVatWithClaim(ctx, s);
+      const hr = asUser(ctx, s, s.hr);
+      const owner = asUser(ctx, s, s.owner);
+      await hr("POST", "/v1/vat/documents/import-expenses", RANGE);
+      // Claimed VAT 5.00 (fils), so the return is complete.
+      await ctx.deps.db.query(`UPDATE vat_documents SET claimed_vat = 500
+        WHERE company_id = $1 AND source = 'expense-claim'`, [s.companyId]);
+      const none = { kind: "none" };
+      const inputs = { box2: none, box6: none, box7: none,
+        adjustments: {}, refundRequested: false };
+      const compute = async () => {
+        const c = await hr("POST", "/v1/vat/returns",
+          { periodStart: "2026-10-01" });
+        expect(c.status, c.text).toBe(200);
+        return hr("PUT", `/v1/vat/returns/${c.body.id}/inputs`, inputs);
+      };
+      const first = await compute();
+      expect(first.status, first.text).toBe(200);
+      expect(first.body.warnings.map((x: { code: string }) =>
+        x.code)).not.toContain("SOURCE_NO_LONGER_APPROVED");
+      // As the review did: the claim is withdrawn outside this plan.
+      await ctx.deps.db.query(
+        "UPDATE expense_claims SET status = 'cancelled' WHERE id = $1",
+        [v.claimId]);
+      const file = () => owner("POST",
+        `/v1/vat/returns/${first.body.id}/mark-filed`,
+        { filedOn: "2027-01-20", ftaReference: "FTA-N7",
+          checklistConfirmed: true });
+      const stale = await file();
+      expect(stale.status, stale.text).toBe(409);
+      expect(stale.body.error.code).toBe("RETURN_STALE");
+      const again = await compute();
+      expect(again.body.warnings).toContainEqual({
+        code: "SOURCE_NO_LONGER_APPROVED", box: "9", periodStart: null });
+      const filed = await file();
+      expect(filed.status, filed.text).toBe(200);
+      expect(filed.body.warnings.map((x: { code: string }) =>
+        x.code)).toContain("SOURCE_NO_LONGER_APPROVED");
+    });
+
   it("import_audit_counts_only", async () => {
     const w = await world("imp8");
     await w.imp();

@@ -49,11 +49,34 @@ function doubleCount(docs: readonly DocRow[]): boolean {
 
 const absDiff = (x: bigint, y: bigint) => (x > y ? x - y : y - x);
 
+const LIVE_CLAIM = ["approved", "reimbursed"];
+
+/**
+ * The state of the expense claim behind each imported document, read
+ * now (never written): withdrawing one changes the hash, so a draft
+ * computed before it is stale at mark-filed (re-review N7).
+ */
+async function claimStates(tx: Db, companyId: string,
+  docs: readonly DocRow[]): Promise<Record<string, string>> {
+  const ids = docs.filter((d) => d.source === "expense-claim")
+    .map((d) => d.id);
+  if (ids.length === 0) return {};
+  const rows = await tx.query<{ id: string; status: string | null }>(
+    `SELECT d.id, c.status FROM vat_documents d
+     LEFT JOIN expense_claims c ON c.company_id = d.company_id
+       AND c.id::text = split_part(d.source_ref, ':', 1)
+     WHERE d.company_id = $1 AND d.id = ANY($2::uuid[]) ORDER BY d.id`,
+    [companyId, ids]);
+  return Object.fromEntries(rows.map((r) => [r.id, r.status ?? "gone"]));
+}
+
 /** Product warnings beside the engine's (never a decision). */
-function apiWarnings(docs: readonly DocRow[]): ReturnResult["warnings"] {
+function apiWarnings(docs: readonly DocRow[],
+  claims: Record<string, string>): ReturnResult["warnings"] {
   const w = (code: string) => ({ code, box: "9", periodStart: null });
   const gone = docs.some((d) => d.findings.some((f) =>
-    f.code === "SOURCE_NO_LONGER_APPROVED"));
+    f.code === "SOURCE_NO_LONGER_APPROVED")) ||
+    Object.values(claims).some((s) => !LIVE_CLAIM.includes(s));
   return [...(doubleCount(docs) ? [w("POSSIBLE_DOUBLE_COUNT")] : []),
     ...(gone ? [w("SOURCE_NO_LONGER_APPROVED")] : [])];
 }
@@ -77,14 +100,16 @@ export async function evaluate(tx: Db, companyId: string,
   const v = computeVat201(toVat201Input(docs, inputs, period)).value;
   const ids = docs.map((d) => d.id);
   const mismatches = await mismatchedDocuments(tx, companyId, ids);
+  const claims = await claimStates(tx, companyId, docs);
   const result: ReturnResult = { ...toReturnView(v),
     completeness: v.status, problems: v.problems,
-    warnings: [...v.warnings, ...apiWarnings(docs)],
+    warnings: [...v.warnings, ...apiWarnings(docs, claims)],
     notComputed: v.notComputed,
     decision17Mismatches: mismatches, documentCount: docs.length };
-  // Decision 17 outcomes feed the checklist, so they are hashed too.
+  // Decision 17 outcomes feed the checklist, and claim states the
+  // warnings, so both are hashed too.
   return { result, docIds: ids, docs, hash: sha256Hex(canonicalJson({
-    ...hashView(docs, inputs), mismatches })) };
+    ...hashView(docs, inputs), mismatches, claims })) };
 }
 
 export interface ReturnRow {
