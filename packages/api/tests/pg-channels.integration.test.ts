@@ -232,4 +232,25 @@ describe.skipIf(!ADMIN_URL)("Plan 13 jobs on real PostgreSQL", () => {
       expect(checked).toBeLessThanOrEqual(5);
       expect(rs.every((r) => r.status === 401)).toBe(true);
     });
+
+  it("R7: two companies verifying one domain at once: 200 and 409",
+    async () => {
+      const { db } = await freshPgPair(4);
+      const ctx = await makeApp({ db, start: EXPENSE_START });
+      const cos = [await seedCompany(ctx, "pgr7a"),
+        await seedCompany(ctx, "pgr7b")];
+      for (const s of cos) {
+        const add = await call(ctx.app, s.owner.token, s.companyId, "POST",
+          "/v1/sso-settings/domains", { domain: "race.test" });
+        const d = add.body.domains[0];
+        const had = ctx.fakes.txt.get(d.txtName) ?? [];
+        ctx.fakes.txt.set(d.txtName, [...had, d.txtValue]);
+      }
+      const rs = await Promise.all(cos.map((s) => call(ctx.app,
+        s.owner.token, s.companyId, "POST",
+        "/v1/sso-settings/domains/verify", { domain: "race.test" })));
+      expect(rs.map((r) => r.status).sort()).toEqual([200, 409]);
+      expect(rs.find((r) => r.status === 409)!.body.error.code)
+        .toBe("SSO_DOMAIN_CLAIMED");
+    });
 });

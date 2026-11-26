@@ -80,9 +80,17 @@ export async function verifyDomain(ctx: ReqCtx<SsoDomainRequest>)
     throw new ApiError("SSO_DOMAIN_NOT_VERIFIED");
   }
   const at = ctx.deps.now().toISOString();
-  await ctx.tx.query(
-    `UPDATE sso_domains SET status = 'verified', verified_at = $3
-     WHERE company_id = $1 AND domain = $2`, [c, d, at]);
+  try {
+    await ctx.tx.query(
+      `UPDATE sso_domains SET status = 'verified', verified_at = $3
+       WHERE company_id = $1 AND domain = $2`, [c, d, at]);
+  } catch (e) {
+    // Re-review R7: another company won the race (the one-owner index).
+    if ((e as { code?: string }).code === "23505") {
+      throw new ApiError("SSO_DOMAIN_CLAIMED");
+    }
+    throw e;
+  }
   await channelAudit(ctx.tx, { companyId: c, at, actorUserId: ctx.user!.id,
     action: "sso.domain-verified", entityType: "company", entityId: c,
     data: {} });
