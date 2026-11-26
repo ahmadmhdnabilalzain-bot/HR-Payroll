@@ -16,6 +16,8 @@ export const FINDING_TEXT: Record<DocumentFinding["code"], string> = {
   SOURCE_NO_LONGER_APPROVED: "The expense claim behind this document is " +
     "no longer approved",
   SIMPLIFIED_INVOICE: "Check the simplified invoice conditions",
+  BEFORE_FIRST_PERIOD: "Dated before your first VAT period, so no " +
+    "return in the product holds it",
 };
 
 export const finding = (code: DocumentFinding["code"])
@@ -34,8 +36,11 @@ function categoryProblems(d: Checked, c: TaxCategory): string[] {
   ];
 }
 
-function otherFindings(d: Checked, ownTrn: string): DocumentFinding[] {
+function otherFindings(d: Checked, ownTrn: string,
+  firstPeriodStart: string | null): DocumentFinding[] {
   const codes: DocumentFinding["code"][] = [
+    ...(firstPeriodStart !== null && d.taxDate < firstPeriodStart
+      ? ["BEFORE_FIRST_PERIOD" as const] : []),
     ...(parseAed(d.vat) > 0n && d.counterpartyTrn === null
       ? ["VAT_WITHOUT_TRN" as const] : []),
     ...(d.counterpartyTrn === ownTrn
@@ -53,7 +58,8 @@ function otherFindings(d: Checked, ownTrn: string): DocumentFinding[] {
  * the document (422), findings are saved with it as warnings.
  */
 export function checkVatDocument(d: Checked, category: TaxCategory,
-  ownTrn: string): { problems: string[]; findings: DocumentFinding[] } {
+  ownTrn: string, firstPeriodStart: string | null = null)
+  : { problems: string[]; findings: DocumentFinding[] } {
   const problems = categoryProblems(d, category);
   const findings: DocumentFinding[] = [];
   const vat = checkDocumentVat({ treatment: category.treatment,
@@ -62,5 +68,6 @@ export function checkVatDocument(d: Checked, category: TaxCategory,
     if (f.severity === "error") problems.push(f.code);
     else findings.push(finding("VAT_NOT_AT_STANDARD_RATE"));
   }
-  return { problems, findings: [...findings, ...otherFindings(d, ownTrn)] };
+  return { problems, findings: [...findings,
+    ...otherFindings(d, ownTrn, firstPeriodStart)] };
 }

@@ -39,7 +39,7 @@ export async function prepare(tx: Db, companyId: string,
   }
   const category = await loadTaxCategory(tx, companyId, d.categoryId);
   const { problems, findings } = checkVatDocument(d, category,
-    profile.trn);
+    profile.trn, profile.firstPeriodStart);
   if (problems.length > 0) {
     throw new ApiError("VAT_DOCUMENT_INVALID", undefined, { problems });
   }

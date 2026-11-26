@@ -67,6 +67,14 @@ describe("VAT ledger", () => {
       .toEqual(["COUNTERPARTY_TRN_IS_OWN"]);
   });
 
+  it("a document before the first VAT period is warned (M12)", async () => {
+    const r = await post(sale(v.categories.stdSales, {
+      documentNumber: "S-old", issueDate: "2025-12-20" }));
+    expect(r.status, r.text).toBe(201);
+    expect(r.body.findings.map((f: { code: string }) => f.code))
+      .toContain("BEFORE_FIRST_PERIOD");
+  });
+
   it("zero_rated_with_vat_refused", async () => {
     const r = await post(sale(v.categories.zeroSales, {
       documentNumber: "Z-1" }));

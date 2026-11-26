@@ -87,7 +87,8 @@ export type VatDocumentUpdate = z.infer<typeof VatDocumentUpdate>;
 
 export const DocumentFindingCode = z.enum(["VAT_NOT_AT_STANDARD_RATE",
   "VAT_WITHOUT_TRN", "COUNTERPARTY_TRN_IS_OWN", "FOREIGN_CURRENCY",
-  "SOURCE_NO_LONGER_APPROVED", "SIMPLIFIED_INVOICE"]);
+  "SOURCE_NO_LONGER_APPROVED", "SIMPLIFIED_INVOICE",
+  "BEFORE_FIRST_PERIOD"]);
 
 export const DocumentFinding = z.object({
   code: DocumentFindingCode,
