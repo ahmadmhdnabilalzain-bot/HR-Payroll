@@ -22,7 +22,32 @@ export const ASSIST_ID_KIND: Record<string, string | null> = {
   getMyDirectoryPrefs: null,
   listCelebrations: null,
   getIntranetSettings: null,
+  listChannels: null,
+  getChannel: "chatChannel",
+  listMessages: "chatChannel",
+  listModeration: null,
+  downloadChatFile: "chatMessage",
+  chatSync: null,
+  getChatSettings: null,
 };
+
+let chatFileId = "";
+
+/** A public channel with one message carrying an uploaded file. */
+async function chatFixtures(ctx: { app: App }, s: Seeded) {
+  const ch = await call(ctx.app, s.hr.token, s.companyId, "POST",
+    "/v1/chat/channels", { kind: "public", name: "leak-general" });
+  const f = await call(ctx.app, s.hr.token, s.companyId, "POST",
+    "/v1/files", { name: "a.pdf", contentBase64: Buffer.from(
+      "%PDF-1.4\n%%EOF\n").toString("base64") });
+  chatFileId = f.body.id;
+  const m = await call(ctx.app, s.hr.token, s.companyId, "POST",
+    `/v1/chat/channels/${ch.body.id}/messages`, { body: "Hello",
+      clientId: "leak", files: [{ kind: "upload", fileId: f.body.id }] });
+  if (m.status !== 201) throw new Error(`chat ${m.status} ${m.text}`);
+  return { chatChannel: ch.body.id as string,
+    chatMessage: m.body.id as string };
+}
 
 /** Plan 17 routes about the caller's own employee (owner, hr: 422). */
 export const ASSIST_SELF = new Set(["getMyDirectoryPrefs"]);
@@ -45,11 +70,12 @@ async function intranetFixtures(ctx: { app: App }, s: Seeded) {
 }
 
 /** Plan 17 GET routes the automatic loops skip (event streams). */
-export const ASSIST_SKIP = new Set<string>([]);
+export const ASSIST_SKIP = new Set<string>(["chatStream"]);
 
 /** Plan 17 query strings. */
 export const ASSIST_QUERY: Record<string, string> = {
   listCelebrations: "?from=2026-03-01&to=2026-03-31",
+  chatSync: "?cursor=0",
 };
 
 export type AssistIds = Record<string, string>;
@@ -76,13 +102,14 @@ export async function assistFixtures(ctx: { app: App }, s: Seeded)
       period: { year: 2026, month: 3 }, normalHoursPerDay: 8 });
   if (run.status !== 201) throw new Error(`run ${run.status} ${run.text}`);
   return { importBatch: r.body.id, parallelRun: run.body.id,
-    ...await intranetFixtures(ctx, s) };
+    ...await intranetFixtures(ctx, s), ...await chatFixtures(ctx, s) };
 }
 
-export const ASSIST_KINDS = ["importBatch", "parallelRun", "newsPost"];
+export const ASSIST_KINDS = ["importBatch", "parallelRun", "newsPost",
+  "chatChannel", "chatMessage"];
 
 /** Fixtures every role may open. */
-const OPEN_KINDS = ["newsPost"];
+const OPEN_KINDS = ["newsPost", "chatChannel", "chatMessage"];
 
 /** Who may open each Plan 17 fixture (others get 404). */
 export function assistVisible(role: Role, kind: string): boolean {
@@ -91,5 +118,6 @@ export function assistVisible(role: Role, kind: string): boolean {
 
 /** Extra path parameters some Plan 17 routes take. */
 export function assistPath(path: string): string {
-  return path.replace("{slug}", "leak-policy");
+  return path.replace("{slug}", "leak-policy")
+    .replace("{fileId}", chatFileId);
 }

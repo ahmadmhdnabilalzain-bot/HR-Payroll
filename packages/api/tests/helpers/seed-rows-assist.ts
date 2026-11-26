@@ -27,6 +27,37 @@ export async function seedAssistRows(admin: Db, c: string, emp: string,
      VALUES ($1, $2, $3, 2026, 3, '{}', 'x', $4, $5)`,
     [rowId(c, "52"), c, rowId(c, "51"), user, AT]);
   await seedIntranetRows(admin, c, emp, user);
+  await seedChatRows(admin, c, user);
+}
+
+async function seedChatRows(admin: Db, c: string, user: string) {
+  const ch = rowId(c, "55");
+  const msg = rowId(c, "56");
+  await admin.query(
+    `INSERT INTO chat_channels (id, company_id, kind, name, created_by,
+       created_at) VALUES ($1, $2, 'public', 'seed', $3, $4)`,
+    [ch, c, user, AT]);
+  await admin.query(
+    `INSERT INTO chat_members (company_id, channel_id, user_id, joined_at)
+     VALUES ($1, $2, $3, $4)`, [c, ch, user, AT]);
+  await admin.query(
+    `INSERT INTO chat_messages (id, company_id, channel_id, seq,
+       author_user_id, client_id, state, created_at)
+     VALUES ($1, $2, $3, 1, $4, 'seed', 'deleted', $5)`,
+    [msg, c, ch, user, AT]);
+  await admin.query(
+    `INSERT INTO chat_events (company_id, seq, channel_id, type, at)
+     VALUES ($1, 1, $2, 'message', $3)`, [c, ch, AT]);
+  await admin.query(
+    "INSERT INTO chat_heads (company_id, seq) VALUES ($1, 1)", [c]);
+  await admin.query(
+    `INSERT INTO chat_reports (id, company_id, message_id, channel_id,
+       reported_by, reason, status, created_at)
+     VALUES ($1, $2, $3, $4, $5, 'r', 'dismissed', $6)`,
+    [rowId(c, "57"), c, msg, ch, user, AT]);
+  await admin.query(
+    `INSERT INTO chat_settings (company_id, version, body)
+     VALUES ($1, 1, '{}')`, [c]);
 }
 
 async function seedIntranetRows(admin: Db, c: string, emp: string,

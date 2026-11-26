@@ -1,8 +1,9 @@
 import type { Hitter } from "./api-flow";
 
 export interface AssistFlowCtx {
-  /** Owner with an MFA session; a second owner (MFA). */
+  /** Owner with an MFA session and user id; a second owner (MFA). */
   owner: string;
+  ownerUserId: string;
   owner2: string;
   /** The employee user's token, user id and employee id. */
   emp: string;
@@ -84,10 +85,55 @@ async function intranetFlow(hit: Hitter, f: AssistFlowCtx) {
     showAnniversaries: true, showBirthdays: true, version: s.body.version });
 }
 
+async function chatModeration(hit: Hitter, f: AssistFlowCtx, ch: string,
+  msgId: string) {
+  const rep = await hit("reportMessage", f.emp, f.c, { id: msgId },
+    { reason: "Check this" });
+  await hit("listModeration", f.owner, f.c);
+  await hit("dismissReport", f.owner, f.c, { id: rep.body.id });
+  await hit("hideMessage", f.owner, f.c, { id: msgId },
+    { reason: "Breaks rules" });
+  await hit("chatSync", f.emp, f.c, {}, undefined, { query: "?cursor=0" });
+  await hit("chatStream", f.emp, f.c);
+  await hit("leaveChannel", f.emp, f.c, { id: ch });
+}
+
+async function chatFlow(hit: Hitter, f: AssistFlowCtx) {
+  const st = await hit("getChatSettings", f.owner, f.c);
+  await hit("putChatSettings", f.owner, f.c, {}, { enabled: true,
+    allowDms: true, retentionDays: null, version: st.body.version });
+  const c = await hit("createChannel", f.owner, f.c, {}, { kind: "public",
+    name: "general" });
+  const ch = c.body.id as string;
+  await hit("listChannels", f.emp, f.c);
+  await hit("getChannel", f.emp, f.c, { id: ch });
+  await hit("updateChannel", f.owner, f.c, { id: ch }, { topic: "News" });
+  await hit("joinChannel", f.emp, f.c, { id: ch });
+  await hit("addChannelMembers", f.owner, f.c, { id: ch },
+    { userIds: [f.empUserId] });
+  await hit("removeChannelMember", f.owner, f.c,
+    { id: ch, userId: f.empUserId });
+  await hit("openDm", f.emp, f.c, {}, { userId: f.ownerUserId });
+  const fl = await hit("fileUpload", f.owner, f.c, {}, { name: "a.pdf",
+    contentBase64: b64("%PDF-1.4\n%%EOF\n") });
+  const m = await hit("postMessage", f.owner, f.c, { id: ch }, {
+    body: "Hello", clientId: "conf-1",
+    files: [{ kind: "upload", fileId: fl.body.id }] });
+  await hit("listMessages", f.emp, f.c, { id: ch });
+  await hit("downloadChatFile", f.emp, f.c,
+    { id: m.body.id, fileId: fl.body.id });
+  const e = await hit("postMessage", f.emp, f.c, { id: ch },
+    { body: "Mine", clientId: "conf-2" });
+  await hit("editMessage", f.emp, f.c, { id: e.body.id }, { body: "Mine!" });
+  await hit("deleteMessage", f.emp, f.c, { id: e.body.id });
+  await chatModeration(hit, f, ch, m.body.id);
+}
+
 /** One happy-path call per Plan 17 route (each task appends). */
 export async function assistFlow(hit: Hitter, f: AssistFlowCtx)
   : Promise<void> {
   await importFlow(hit, f);
   await parallelFlow(hit, f);
   await intranetFlow(hit, f);
+  await chatFlow(hit, f);
 }

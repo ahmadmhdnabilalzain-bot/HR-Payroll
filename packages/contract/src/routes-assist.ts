@@ -13,6 +13,7 @@ import {
 } from "./import-findings";
 import { IdParams } from "./primitives";
 import { INTRANET_ROUTES } from "./routes-intranet";
+import { CHAT_ROUTES } from "./routes-chat";
 import { OWNER, PAYROLL, ten, type RouteDef } from "./route-def";
 import {
   ParallelRun,
@@ -77,4 +78,5 @@ export const ASSIST_ROUTES: readonly RouteDef[] = [
   ...IMPORT_ROUTES,
   ...PARALLEL_ROUTES,
   ...INTRANET_ROUTES,
+  ...CHAT_ROUTES,
 ];

@@ -19,6 +19,12 @@ const ASSIST_ROUTE_IDS = [
   "listPageVersions", "listDirectory", "getMyDirectoryPrefs",
   "putMyDirectoryPrefs", "listCelebrations", "getIntranetSettings",
   "putIntranetSettings",
+  "listChannels", "createChannel", "getChannel", "updateChannel",
+  "joinChannel", "leaveChannel", "addChannelMembers",
+  "removeChannelMember", "openDm", "listMessages", "postMessage",
+  "editMessage", "deleteMessage", "reportMessage", "hideMessage",
+  "listModeration", "dismissReport", "downloadChatFile", "chatSync",
+  "chatStream", "getChatSettings", "putChatSettings",
 ];
 
 describe("ASSIST_ROUTES", () => {

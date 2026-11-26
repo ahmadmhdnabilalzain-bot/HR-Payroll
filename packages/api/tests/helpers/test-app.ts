@@ -25,6 +25,7 @@ import { textPdfRenderer } from "./text-pdf";
 import { memoryBlobStore, type BlobStore } from "../../src/storage/blob";
 import { createTestDb } from "./test-db";
 import { fakeChannels, type FakeChannels } from "./fake-channels";
+import { memoryHub, type RealtimeHub } from "../../src/chat/hub";
 
 export const TEST_KEK = new Uint8Array(32).fill(7);
 export const PASSWORD = "correct horse battery staple";
@@ -54,6 +55,9 @@ export interface AppOpts {
   pdf?: PdfRenderer;
   /** Blob store (default: a fresh memory store). */
   blobs?: BlobStore;
+  /** Chat hub (default: in memory) and stream timing (10 ms, 50 ms). */
+  realtime?: RealtimeHub;
+  streamLimits?: { heartbeatMs: number; maxMs: number };
 }
 
 /** Plan 6's name for the same options. */
@@ -85,6 +89,8 @@ export async function makeApp(opts: AppOpts = {}) {
     receiptReader: opts.reader ?? nullReceiptReader,
     channels: fakes.ports,
     pdf: opts.pdf ?? textPdfRenderer(),
+    realtime: opts.realtime ?? memoryHub(),
+    streamLimits: opts.streamLimits ?? { heartbeatMs: 10, maxMs: 50 },
   };
   const app = createApp(deps, opts.subjects === undefined ? {}
     : { subjects: opts.subjects });

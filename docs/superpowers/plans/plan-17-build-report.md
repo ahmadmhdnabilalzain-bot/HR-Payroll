@@ -96,6 +96,15 @@ current in each task's commit, so the adaptations survive an early end.
   flow's Plan 17 part runs before Plan 8's exit flow (which revokes the
   employee's access). News and page bodies are stored as plain text;
   the web app escapes them.
+- Chat (Task 6): leaving a channel marks `chat_members.left_at` (no
+  DELETE grant). `ReqCtx.afterCommit` is new (shared `http/context.ts`):
+  the hub announces a cursor only after the transaction commits; Plan
+  13's `actorCtx` runs it at once. Event streams use a new
+  `StreamReply` sent after commit with no connection held; timers are
+  Node's own (limits come from `deps.streamLimits`). The rate limit
+  answers through `Refuse` so the counted post commits. The retention
+  job lists companies through `chat_retention_companies()` (owner-run,
+  job-scan SELECT policy on `chat_settings`, as Plan 13's jobs).
 - Commit trailers use `Co-Authored-By: Claude Opus 5.5` (the model that
   ran the build, as the session's attribution rule says); the brief
   named Sonnet 5.5.
@@ -108,7 +117,9 @@ current in each task's commit, so the adaptations survive an early end.
 | 2 Row validation, findings, dry run | f6e1768 | done |
 | 3 Commit, rollback, report | 8d01107 | done; needs security review |
 | 4 Parallel-run comparison | d2eeb74 | done; needs money review |
-| 5 Intranet | (this commit) | done |
+| 5 Intranet | 755c830 | done |
+| 6 Team chat | (this commit) | done; Review Focus 5 for the branch review |
+| 7 to 11 (assistant, proposals, policy Q&A, eval, handover) | - | not started |
 
 ## Open concerns
 
@@ -116,3 +127,36 @@ current in each task's commit, so the adaptations survive an early end.
   created, stays blocked for A (B's restore writes a new version).
 - Full API suite after Task 3: 171 files, 1114 tests passed (real
   PostgreSQL included).
+
+## Stopped early (coordinator's priority change, 2026-11-26)
+
+Done: Tasks 1 to 6 (features I1, I2, P1, N1, C1), one commit each.
+Tests at the stop: contract 165 passed; Task 6 plus conformance, leak,
+tenancy and RLS catalogue 153 passed; the full API suite last ran after
+Task 3 (171 files, 1114 tests passed). The full suite was not rerun
+after Tasks 4 to 6 (machine freed for the demo); run it first on resume.
+
+Not done: Tasks 7 to 11 (assistant switch and privacy, governed core
+and Claude adapter, proposals, policy Q&A, eval harness and e2e,
+HANDOVER and LEDGER updates, the 36 rulings into LEDGER section 3);
+the merge of `claude/quirky-wozniak-b7xkvr`; no push.
+
+How to resume:
+1. `pnpm install`, then the full API suite once in the background
+   (`pnpm exec vitest run --maxWorkers=1 --testTimeout=60000` in
+   `packages/api`) and fix anything Tasks 4 to 6 broke.
+2. Task 7 next (migration `1706_assistant_settings.sql`). Plan 17's
+   wiring points: `routes-assist.ts` (append a route list),
+   `errors-assist.ts`, `registry-assist.ts`, `examples-assist.ts`,
+   `assist-app.ts`, `audit/allowlist-assist.ts` (keys already reserved:
+   `turnId`, `toolCount`, `tainted`, `proposalId`, `proposalKind`,
+   `targetId`, `injectionCodes`), test helpers `api-flow-assist.ts`,
+   `leak-assist.ts`, `seed-rows-assist.ts`, web
+   `i18n/{en,ar}/errors-assist.ts`. The `assistant-reminder`
+   notification kind and the `users.notify` event already exist.
+3. Then merge `claude/quirky-wozniak-b7xkvr`, rerun everything and
+   finish this report.
+
+Needs independent review: Task 3 (data loss: commit, rollback, the
+SECURITY DEFINER `import_undo_created`), Task 4 (money explanations),
+Task 6 (private chat closed to admins, cursor-only stream).

@@ -1,4 +1,5 @@
 import { INTRANET_EXAMPLES } from "./examples-intranet";
+import { CHAT_EXAMPLES } from "./examples-chat";
 import type { ImportFinding } from "./import-findings";
 import { IMPORT_FIELDS, type ImportBatch } from "./imports";
 import {
@@ -45,6 +46,7 @@ const summary: ParallelRunSummary = { id: ID, importId: ID,
 /** One valid example per Plan 17 schema, keyed by schema name. */
 export const ASSIST_EXAMPLES: Readonly<Record<string, unknown>> = {
   ...INTRANET_EXAMPLES,
+  ...CHAT_EXAMPLES,
   ImportField: IMPORT_FIELDS.employees[0],
   ImportUpload: { kind: "employees", fileName: "staff.csv",
     contentBase64: "RW1wIE5vCg==" },

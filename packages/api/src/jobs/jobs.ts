@@ -1,6 +1,7 @@
 import { dispatchDue } from "../channels/dispatch";
 import { deliverDueWebhooks } from "../webhooks/deliver";
 import type { HandlerDeps } from "../deps";
+import { chatRetentionJob } from "../chat/retention";
 import type { Enter } from "../http/context";
 
 /** One background job: run once per `main.ts jobs` call. */
@@ -19,6 +20,7 @@ export const JOBS: readonly Job[] = [
   { name: "webhook-delivery", run: async (enter, deps) =>
     ({ ...await deliverDueWebhooks(enter, deps) }) },
   { name: "channel-purge", run: purgeChannelState },
+  { name: "chat-retention", run: chatRetentionJob },
 ];
 
 /** Expired SSO states and old rate counters (review M9). */

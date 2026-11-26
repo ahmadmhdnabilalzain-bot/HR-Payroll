@@ -1,5 +1,6 @@
 import { routeById, type RouteDef } from "@payroll/contract";
 import type { Context, Hono } from "hono";
+import { stream } from "hono/streaming";
 import {
   authenticate,
   checkMfa,
@@ -26,6 +27,7 @@ export interface Env {
     companyId: string | null;
     userId: string | null;
     cleanups: Cleanup[];
+    afterCommit: (() => void)[];
   };
 }
 
@@ -66,6 +68,11 @@ export interface ReqCtx<B = any, Q = any, P = any, H = any> {
    * blob written); it runs only if the request fails (rollback).
    */
   onFailure: (undo: Cleanup) => void;
+  /**
+   * Runs `fn` once the request's transaction has committed (Plan 17:
+   * the chat hub announces a cursor only when the event is readable).
+   */
+  afterCommit: (fn: () => void) => void;
 }
 
 /** Overrides the route's declared success status (e.g. a 200 replay). */
@@ -92,6 +99,17 @@ export class FileReply {
 export class BinaryReply {
   constructor(readonly bytes: Uint8Array, readonly contentType: string,
     readonly fileName: string) {}
+}
+
+/**
+ * An event stream (Plan 17 chat): sent after the request's transaction
+ * has committed, with no database connection held. `run` writes frames
+ * until it returns; `closed()` turns true when the client goes away.
+ */
+export class StreamReply {
+  constructor(readonly run: (write: (frame: string) => Promise<void>,
+    closed: () => boolean, onClose: (fn: () => void) => void)
+    => Promise<void>) {}
 }
 
 /** A CSV report (csv-optional routes with `format=csv`). */
@@ -139,6 +157,7 @@ function respond(c: Context<Env>, def: RouteDef, out: unknown) {
     return c.body(out.text, 200);
   }
   if (out instanceof CsvReply) return csv(c, out);
+  if (out instanceof StreamReply) return eventStream(c, out);
   if (out instanceof FileReply) {
     downloadHeaders(c);
     c.header("Content-Disposition",
@@ -157,6 +176,14 @@ function downloadHeaders(c: Context<Env>) {
   c.header("X-Content-Type-Options", "nosniff");
   c.header("Content-Security-Policy", "sandbox; default-src 'none'");
   c.header("Cross-Origin-Resource-Policy", "same-origin");
+}
+
+function eventStream(c: Context<Env>, out: StreamReply) {
+  c.header("Content-Type", "text/event-stream; charset=utf-8");
+  c.header("Cache-Control", "no-store");
+  c.header("X-Content-Type-Options", "nosniff");
+  return stream(c, (s) => out.run((t) => s.write(t).then(() => {}),
+    () => s.aborted || s.closed, (fn) => s.onAbort(fn)));
 }
 
 function csv(c: Context<Env>, out: CsvReply) {
@@ -189,8 +216,11 @@ export function register(app: App, deps: AppDeps, routeId: string,
   app.on(def.method, path, async (c) => {
     c.set("routeId", def.id);
     c.set("cleanups", []);
+    c.set("afterCommit", []);
     try {
-      return respond(c, def, await run(c, def, deps, handler));
+      const out = await run(c, def, deps, handler);
+      for (const fn of c.get("afterCommit")) fn();
+      return respond(c, def, out);
     } catch (e) {
       await runCleanups(c, deps);
       throw asError(e);
@@ -212,7 +242,9 @@ async function runCleanups(c: Context<Env>, deps: AppDeps) {
 function base(c: Context<Env>, deps: AppDeps, v: Validated) {
   const { db: _db, ...handlerDeps } = deps;
   const onFailure = (undo: Cleanup) => c.get("cleanups").push(undo);
+  const afterCommit = (fn: () => void) => c.get("afterCommit").push(fn);
   return { deps: handlerDeps, requestId: c.get("requestId"), onFailure,
+    afterCommit,
     ...v, rawHeader: (name: string) => c.req.header(name) };
 }
 

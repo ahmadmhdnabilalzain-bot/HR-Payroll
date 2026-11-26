@@ -24,7 +24,7 @@ export interface RouteDef {
    * content type, always as an attachment. text/calendar: an ICS feed.
    */
   contentType?: "text/plain" | "text/csv-optional" | "binary" |
-    "text/calendar";
+    "text/calendar" | "text/event-stream";
   /** Request body limit in bytes when above the default 1 MiB. */
   bodyLimit?: number;
   /**

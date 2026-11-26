@@ -38,4 +38,12 @@ export const assistErrors = {
     "another.",
   INTRANET_LINK_INVALID: "Links must start with https://.",
   POST_NOT_DRAFT: "This post is no longer a draft.",
+  CHAT_DISABLED: "Chat is switched off for this company.",
+  DMS_DISABLED: "Direct messages are switched off for this company.",
+  CHANNEL_NAME_TAKEN: "Another channel already has this name.",
+  CHANNEL_ARCHIVED: "This channel is archived. Messages cannot be added.",
+  NOT_CHANNEL_MEMBER: "Join this channel first.",
+  CHAT_FILE_AUDIENCE: "Some people in this chat cannot see that document, " +
+    "so it cannot be shared here.",
+  MESSAGE_NOT_EDITABLE: "This message can no longer be changed.",
 };

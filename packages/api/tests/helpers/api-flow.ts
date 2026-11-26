@@ -84,7 +84,8 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
     empId: emp, company: c });
   await timeFlow({ hit, owner, emp: e.body.token, c, empId: emp });
   // Before Plan 8's exit flow, which revokes the employee's access.
-  await assistFlow(hit, { owner, owner2, emp: e.body.token,
+  await assistFlow(hit, { owner, ownerUserId: su.body.user.id, owner2,
+    emp: e.body.token,
     empUserId: e.body.user.id, employeeId: emp, c });
   await hrFlow(hit, { owner, ownerId: su.body.user.id, owner2,
     emp: e.body.token, empUserId: e.body.user.id, employeeId: emp, c });

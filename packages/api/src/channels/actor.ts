@@ -35,7 +35,8 @@ export async function actorCtx<B = unknown>(tx: Db, deps: HandlerDeps,
     session: { tokenHash: "", userId, mfa: false, via,
       expiresAt: deps.now().toISOString() },
     tenant: { companyId, role: m.role, employeeId: m.employee_id },
-    tx, enter: NO_ENTER, onFailure: NO_UNDO, params: {}, query: {},
+    tx, enter: NO_ENTER, onFailure: NO_UNDO, afterCommit: (fn) => fn(),
+    params: {}, query: {},
     headers: {},
     body: body as B };
 }

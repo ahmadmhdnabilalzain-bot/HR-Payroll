@@ -38,4 +38,12 @@ export const assistErrors: Record<keyof typeof en, string> = {
   PAGE_SLUG_TAKEN: "تستخدم صفحة أخرى هذا العنوان. اختر عنوانًا آخر.",
   INTRANET_LINK_INVALID: "يجب أن تبدأ الروابط بـ https://‎.",
   POST_NOT_DRAFT: "لم يعد هذا المنشور مسودة.",
+  CHAT_DISABLED: "الدردشة متوقفة لهذه الشركة.",
+  DMS_DISABLED: "الرسائل المباشرة متوقفة لهذه الشركة.",
+  CHANNEL_NAME_TAKEN: "توجد قناة أخرى بهذا الاسم.",
+  CHANNEL_ARCHIVED: "هذه القناة مؤرشفة ولا يمكن إضافة رسائل إليها.",
+  NOT_CHANNEL_MEMBER: "انضم إلى هذه القناة أولًا.",
+  CHAT_FILE_AUDIENCE: "بعض المشاركين في هذه الدردشة لا يمكنهم رؤية هذا " +
+    "المستند، فلا يمكن مشاركته هنا.",
+  MESSAGE_NOT_EDITABLE: "لم يعد من الممكن تغيير هذه الرسالة.",
 };

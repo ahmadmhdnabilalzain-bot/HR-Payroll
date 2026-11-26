@@ -12,6 +12,7 @@ import {
 import { nullReceiptReader, type ReceiptReader } from "./receipts/reader";
 import { unavailableRenderer, type PdfRenderer } from "./pdf/renderer";
 import type { BlobStore } from "./storage/blob";
+import { memoryHub, STREAM_LIMITS, type RealtimeHub } from "./chat/hub";
 
 /** One structured log line. Never a request or response body. */
 export type Logger = (line: Record<string, unknown>) => void;
@@ -37,6 +38,9 @@ export interface AppDeps {
   channels: ChannelPorts;
   /** Letter PDFs (headless Chrome, or unavailable). */
   pdf: PdfRenderer;
+  /** Plan 17 chat: cursor fan-out and stream timing. */
+  realtime: RealtimeHub;
+  streamLimits: { heartbeatMs: number; maxMs: number };
 }
 
 /** What handlers get: everything but the raw database. */
@@ -71,5 +75,7 @@ export function systemDeps(db: Db, kek: Uint8Array, blobs: BlobStore,
     channels: extra.channels ?? notConfiguredPorts({
       publicApiBaseUrl: null, publicAppBaseUrl: null }),
     pdf: extra.pdf ?? unavailableRenderer(),
+    realtime: memoryHub(),
+    streamLimits: STREAM_LIMITS,
   };
 }

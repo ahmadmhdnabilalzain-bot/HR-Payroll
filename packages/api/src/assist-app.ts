@@ -3,6 +3,7 @@ import type { App } from "./http/context";
 import { registerImportRoutes } from "./routes/assist-imports";
 import { registerParallelRoutes } from "./routes/assist-parallel";
 import { registerIntranetRoutes } from "./routes/assist-intranet";
+import { registerChatRoutes } from "./routes/assist-chat";
 
 /**
  * Plan 17 routes: import and parallel run, intranet, chat and the
@@ -12,4 +13,5 @@ export function registerAssistApp(app: App, deps: AppDeps): void {
   registerImportRoutes(app, deps);
   registerParallelRoutes(app, deps);
   registerIntranetRoutes(app, deps);
+  registerChatRoutes(app, deps);
 }
