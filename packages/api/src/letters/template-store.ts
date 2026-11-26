@@ -7,7 +7,7 @@ import {
 import type { Db } from "../db/db";
 import type { ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
-import { needsNativeReview } from "./arabic";
+import { needsNativeReview, withoutBidi } from "./arabic";
 import { validateTemplateBody } from "./merge";
 import { STARTERS_EN } from "./starters";
 import { STARTERS_AR } from "./starters-ar";
@@ -54,7 +54,8 @@ interface NewVersion {
  * template) always starts needing a native review.
  */
 export async function insertTemplateVersion(tx: Db, id: string,
-  v: NewVersion): Promise<void> {
+  given: NewVersion): Promise<void> {
+  const v = { ...given, body: withoutBidi(given.body) };
   const { fields, usesSalary } = validateTemplateBody(v.body);
   await tx.query(
     `INSERT INTO letter_template_versions (id, company_id, template_id,

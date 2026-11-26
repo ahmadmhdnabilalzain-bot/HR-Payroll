@@ -29,6 +29,8 @@ import {
 import { rateLimit, type Limit } from "../http/rate-limit";
 import { ApiError } from "../http/errors";
 import { dubaiDate } from "../time/dubai";
+import { hasRtl } from "./arabic";
+import { segmentsText } from "./merge";
 import { prepareLetter, type PreparedLetter } from "./prepare";
 
 interface LetterRow {
@@ -55,6 +57,22 @@ async function audit(ctx: ReqCtx, action: string, id: string | null,
   await appendAudit(ctx.tx, { companyId: ctx.tenant!.companyId,
     at: ctx.deps.now().toISOString(), actorUserId: ctx.user!.id, action,
     entityType: "letter", entityId: id, data });
+}
+
+/**
+ * The native-review gate reads the letter as it will print: a version
+ * marked for review, an Arabic template, or any Arabic letter anywhere
+ * in the rendered text (typed inputs and data included) needs a
+ * version whose native review is recorded.
+ */
+function needsReview(p: PreparedLetter): boolean {
+  if (p.version.review_status === "reviewed") return false;
+  if (p.version.review_status === "needs-native-review") return true;
+  if (p.template.lang === "ar") return true;
+  const pg = p.page;
+  return hasRtl([pg.heading, ...pg.issuerLines,
+    ...[pg.dateLine, pg.refLine, pg.title, ...pg.paragraphs]
+      .map(segmentsText)]);
 }
 
 /** Per minute; product defaults, not statutory. */
@@ -93,11 +111,7 @@ export async function issueLetter(ctx: ReqCtx<LetterRequest>)
   : Promise<RenderThen> {
   limitRenders(ctx);
   const p = await prepareLetter(ctx, ctx.body, null);
-  // The gate follows the text: any version holding Arabic is marked.
-  if (p.version.review_status === "needs-native-review" ||
-    (p.template.lang === "ar" && p.version.review_status !== "reviewed")) {
-    throw new ApiError("ARABIC_NOT_REVIEWED");
-  }
+  if (needsReview(p)) throw new ApiError("ARABIC_NOT_REVIEWED");
   return new RenderThen(p.page, (ctx2, bytes) => recordLetter(ctx2, p,
     bytes));
 }

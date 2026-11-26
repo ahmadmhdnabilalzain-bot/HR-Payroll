@@ -5,11 +5,12 @@ import {
 } from "@payroll/contract";
 import { fils, parseAed, type Fils } from "@payroll/engine";
 import { ApiError } from "../http/errors";
+import { BIDI_CONTROLS } from "./arabic";
 import type { EmployeeRow } from "../people/employees";
 
 type Lang = "en" | "ar";
 
-const BIDI_CONTROLS = /[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
+
 
 const group = (digits: string) =>
   digits.replace(/\B(?=(\d{3})+$)/g, ",");

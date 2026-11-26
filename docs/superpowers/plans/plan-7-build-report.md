@@ -451,6 +451,42 @@ scan), and the per-route `requestTimeout` (the body is now read before
 any connection is taken, which removes the pool risk the review
 measured).
 
+## Re-review fixes (`.superpowers/sdd/plan79/rereview.md`)
+
+Stopped early on the coordinator's priority change (machine freed for
+the owner demo). State:
+
+- **C-1 done, `64f79a0`.** A checked-out pg client has an "error"
+  listener while it is out (transactions and pool queries alike; a
+  failed client is destroyed, not reused), the pool has an idle-client
+  error handler (logged as `db.idle-client-error` by `main.ts` and
+  `deploy/serve.ts`), and user and API-key routes read the body before
+  taking a connection, as tenant routes do. Every pool in the code goes
+  through `openPg`, so jobs, the sweeper and `verify-audit-chain` get
+  both protections. Regression test `c1-idle.integration.test.ts`
+  (real PostgreSQL, 400 ms idle limit): without the listener vitest
+  reports the unhandled error (the crash); without the body change the
+  stalled `mfa/enrol` call answers 500; with the fix both pass and the
+  next request is 200. Targeted suites and typecheck green.
+- **I-3 done, next commit (compiling; only its own test file was run,
+  3 of 3).** `RTL_LETTER` uses the `u` flag and covers U+0590 to U+08FF,
+  U+FB1D to U+FDFF, U+FE70 to U+FEFF, Arabic Extended-C and the Arabic
+  Mathematical Alphabetic Symbols. Issue reads the rendered letter: a
+  version marked for review, an Arabic template, or any Arabic letter
+  anywhere in the printed text (typed inputs and data included) needs
+  a recorded native review, so Arabic typed into an English letter is
+  refused (422 `ARABIC_NOT_REVIEWED`). Bidi controls (U+061C added)
+  are stripped from template text at save and from merge values. The
+  wider letter suites were not rerun after this change.
+- **Not done:** M-2 (an "awaiting verification" alert when nothing in
+  a slot is verified, and not trusting that expiry), M-3 (byte cap on
+  the daily quota; quota lock outside the statement budget), M-4
+  (sweeper per-company isolation and orphan-blob reclaim), M-9
+  (RenderThen on API-key routes; idempotency key for letter issue),
+  M-11 (U+061C and C1 controls in file names; letter text already
+  drops U+061C), M-12 (`review_status` never back to NULL). The full
+  API suite was not rerun after C-1 or I-3, as asked.
+
 ## Decisions
 
 1. **Commit trailers.** (The first merge commit `f28df25` has no
