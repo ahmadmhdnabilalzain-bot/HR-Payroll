@@ -11,7 +11,8 @@ import {
 import { ADMIN_URL, closeAll, freshPgPair } from "./helpers/pg-env";
 import { seedCompany } from "./helpers/seed";
 import { COMPANY_A, seedTwoCompanies } from "./helpers/test-db";
-import { call, makeApp } from "./helpers/test-app";
+import { call, enableMfa, makeApp, signup } from "./helpers/test-app";
+import type { FakeOidc } from "./helpers/fake-oidc";
 
 /**
  * Plan 13's cross-company jobs run SECURITY DEFINER functions as the
@@ -186,5 +187,49 @@ describe.skipIf(!ADMIN_URL)("Plan 13 jobs on real PostgreSQL", () => {
           expect(view.steps[0]!.decidedBy).toBe(s.manager.userId);
         }
       }
+    });
+
+  it("R4: 30 parallel wrong-TOTP SSO callbacks stay within the cap",
+    async () => {
+      const { db } = await freshPgPair(20);
+      const ctx = await makeApp({ db });
+      const oidc = ctx.deps.channels.oidc as FakeOidc;
+      const a = await signup(ctx.app, "pgr4");
+      const m = await enableMfa(ctx.app, ctx.clock, a);
+      const now = Math.floor(ctx.clock.now.getTime() / 1000);
+      let n = 0;
+      const mk = (nonce: string) => {
+        const code = `r4-${n++}`;
+        oidc.codes.set(code, oidc.issuer.idToken({ sub: "g-r4",
+          email: a.email, email_verified: true,
+          iss: "https://accounts.google.com", aud: "client-google", nonce,
+          exp: now + 600, iat: now }));
+        return code;
+      };
+      const ls = await call(ctx.app, m.token, null, "POST",
+        "/v1/me/sso-identities/google/link");
+      const s0 = oidc.starts.at(-1)!;
+      expect((await call(ctx.app, m.token, null, "POST",
+        "/v1/auth/sso/google/callback", { code: mk(s0.nonce),
+          state: s0.state, binding: ls.body.binding })).status).toBe(200);
+      const flows: Record<string, string>[] = [];
+      for (let i = 0; i < 30; i++) {
+        const r = await ctx.app.request("/v1/auth/sso/google/start", {
+          method: "POST", headers: { "content-type": "application/json",
+            "x-forwarded-for": `10.0.0.${i}` },
+          body: JSON.stringify({ intent: "login" }) });
+        const body = await r.json() as { binding: string };
+        const st = oidc.starts.at(-1)!;
+        flows.push({ code: mk(st.nonce), state: st.state,
+          binding: body.binding });
+      }
+      const wrong = m.code() === "000000" ? "111111" : "000000";
+      const rs = await Promise.all(flows.map((f) => call(ctx.app, null,
+        null, "POST", "/v1/auth/sso/google/callback", { ...f,
+          totp: wrong })));
+      const checked = rs.filter((r) =>
+        r.body?.error?.code === "INVALID_CREDENTIALS").length;
+      expect(checked).toBeLessThanOrEqual(5);
+      expect(rs.every((r) => r.status === 401)).toBe(true);
     });
 });

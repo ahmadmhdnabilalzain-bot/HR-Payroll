@@ -3,8 +3,12 @@ import type {
   SsoCallbackRequest,
   SsoStartRequest,
 } from "@payroll/contract";
-import { userById } from "../auth/accounts";
-import { consumeTotp, recordFailure, signedIn } from "../auth/login";
+import {
+  consumeTotp,
+  lockUser,
+  recordFailure,
+  signedIn,
+} from "../auth/login";
 import { findSession } from "../auth/session";
 import type { SsoProvider } from "../channels/ports";
 import type { ReqCtx } from "../http/context";
@@ -93,7 +97,9 @@ async function bearerUser(ctx: ReqCtx): Promise<string | null> {
 async function session(ctx: ReqCtx<SsoCallbackRequest>, userId: string,
   p: SsoProvider, org: string | null): Promise<LoginResponse> {
   const out = await ctx.enter({ companyId: null, userId }, async (tx) => {
-    const u = (await userById(tx, userId))!;
+    // Re-review R4: the row lock serialises parallel callbacks, so the
+    // lockout cap holds as on the password path.
+    const u = (await lockUser(tx, { id: userId }))!;
     // A locked or service account gets the same answer as no link.
     const locked = u.locked_until !== null &&
       Date.parse(u.locked_until) > ctx.deps.now().getTime();
