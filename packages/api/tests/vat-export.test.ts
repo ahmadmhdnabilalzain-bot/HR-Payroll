@@ -123,6 +123,8 @@ describe("VAT export and checklist", () => {
     const by = (id: string) => r.body.items.find((i: { id: string }) =>
       i.id === id);
     expect(by("pay-by-due").text).toContain("2026-10-28");
+    // The due rule is shown with its source status, not as fact (M11).
+    expect(by("pay-by-due").text).toContain("secondary");
     expect(by("check-layout").done).toBeNull();
     expect(by("input-tax-decided").done).toBe(true);
     expect(by("record-reference").done).toBe(false);

@@ -6,6 +6,7 @@ import {
 import { CsvReply, type ReqCtx } from "../http/context";
 import { auditOf, vatAudit } from "./audit";
 import { uploadChecklist } from "./checklist";
+import { dueRule } from "./periods";
 import type { Db } from "../db/db";
 import { ApiError } from "../http/errors";
 import type { DocRow } from "./ledger-read";
@@ -85,6 +86,7 @@ export async function returnChecklist(ctx: ReqCtx<unknown, unknown,
   { id: string }>) {
   const ret = toVatReturn(await loadReturnRow(ctx.tx,
     ctx.tenant!.companyId, ctx.params.id));
-  return { returnId: ret.id, items: uploadChecklist(ret),
+  return { returnId: ret.id,
+    items: uploadChecklist(ret, dueRule(ret.periodEnd).status),
     note: VAT_EXPORT_NOTE };
 }

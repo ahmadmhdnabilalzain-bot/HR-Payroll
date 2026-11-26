@@ -111,10 +111,25 @@ function checkPeriod(start: string, end: string): void {
   }
 }
 
+/**
+ * One worksheet per stretch of time (review M11). The company row is
+ * locked first, so two creates never both pass the check.
+ */
+async function refuseOverlap(ctx: Ctx, start: string, end: string) {
+  const c = ctx.tenant!.companyId;
+  await ctx.tx.query("SELECT 1 FROM companies WHERE id = $1 FOR UPDATE",
+    [c]);
+  const [o] = await ctx.tx.query(`SELECT 1 FROM ct_worksheets
+    WHERE company_id = $1 AND period_start <= $3 AND period_end >= $2
+    AND period_start <> $2`, [c, start, end]);
+  if (o !== undefined) throw new ApiError("CT_PERIOD_OVERLAP");
+}
+
 export async function createCt(ctx: ReqCtx<{ periodStart: string;
   periodEnd: string }>): Promise<CtWorksheet> {
   const { periodStart, periodEnd } = ctx.body;
   checkPeriod(periodStart, periodEnd);
+  await refuseOverlap(ctx, periodStart, periodEnd);
   const id = ctx.deps.newId();
   const at = ctx.deps.now().toISOString();
   const done = await ctx.tx.query(`INSERT INTO ct_worksheets (id,

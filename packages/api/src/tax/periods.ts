@@ -13,7 +13,7 @@ type PeriodView = z.infer<typeof VatPeriodView>;
 
 const DUE_KEY = "returnDueDaysAfterPeriodEnd";
 
-function dueRule(onDate: string) {
+export function dueRule(onDate: string) {
   const p = packParamsView(VAT_PACKS, onDate).find((x) => x.key === DUE_KEY);
   return { status: p?.status ?? "unsourced", sourceNote: p?.sourceNote ??
     null };

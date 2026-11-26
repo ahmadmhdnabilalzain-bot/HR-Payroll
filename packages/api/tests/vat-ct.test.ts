@@ -134,6 +134,14 @@ describe("corporate tax worksheet", () => {
       await expect(upd).rejects.toThrow(/final/);
     });
 
+  it("worksheet periods may not overlap (M11)", async () => {
+    const r = await create("2032-06-01", "2033-05-31");
+    expect(r.status, r.text).toBe(201);
+    const o = await create("2033-01-01", "2033-12-31");
+    expect(o.status).toBe(409);
+    expect(o.body.error.code).toBe("CT_PERIOD_OVERLAP");
+  });
+
   it("ct_audit_no_profit", async () => {
     const r = await asUser(ctx, s, s.owner)("GET",
       "/v1/audit-events?limit=100");

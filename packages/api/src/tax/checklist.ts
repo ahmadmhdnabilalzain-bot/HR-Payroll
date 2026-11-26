@@ -7,7 +7,8 @@ const item = (id: string, text: string, done: boolean | null)
  * Pure: the manual-upload checklist. `done` is null where the product
  * cannot tell; nothing here is sent anywhere.
  */
-export function uploadChecklist(ret: VatReturn): VatChecklistItem[] {
+export function uploadChecklist(ret: VatReturn, dueRuleStatus: string)
+  : VatChecklistItem[] {
   const codes = ret.problems.map((p) => p.code);
   const disclosure = ret.warnings.filter((w) =>
     w.code === "VOLUNTARY_DISCLOSURE_MAY_BE_NEEDED");
@@ -28,7 +29,8 @@ export function uploadChecklist(ret: VatReturn): VatChecklistItem[] {
     null)]),
     ...(negative ? [item("refund-choice", "Choose whether to ask for a " +
       "refund of the excess", null)] : []),
-    item("pay-by-due", `Pay any tax due by ${ret.dueDate}`, null),
+    item("pay-by-due", `Pay any tax due by ${ret.dueDate} (due date rule ` +
+      `source: ${dueRuleStatus}; check the date on EmaraTax)`, null),
     item("record-reference", "Record the reference EmaraTax gives you " +
       "when you file", ret.filed !== null),
   ];

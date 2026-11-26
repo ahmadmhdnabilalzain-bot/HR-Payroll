@@ -195,4 +195,5 @@ export const errors: ArOf<typeof en> = {
   POSSIBLE_DUPLICATE_PURCHASE:
     "قد يكون هذا المستند مسجلاً كمشترى؛ أكّد أنه ليس مكرراً.",
   CALENDAR_OVERLAPS_FILED: "سيقسم هذا التقويم فترة مسجلة كمقدّمة.",
+  CT_PERIOD_OVERLAP: "تتداخل هذه الفترة مع ورقة عمل أخرى.",
 };
