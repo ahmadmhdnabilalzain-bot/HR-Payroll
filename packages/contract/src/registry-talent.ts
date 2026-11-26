@@ -3,8 +3,10 @@ import * as appraisals from "./appraisals";
 import * as bonus from "./bonus";
 import * as calibration from "./calibration";
 import * as certs from "./certifications";
+import * as kudos from "./kudos";
 import * as okr from "./okr";
 import * as org from "./org";
+import * as policy from "./policy-ack";
 import * as skills from "./skills";
 import * as settings from "./talent-settings";
 import * as training from "./training";
@@ -51,4 +53,7 @@ export const TALENT_SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...named(certs, ["CertificationCreate", "CertificationUpdate",
     "Certification", "CertificationList", "CertificationAlert",
     "CertificationAlertList", "ComplianceRow", "TrainingCompliance"]),
+  ...named(policy, ["LibraryVersionHistoryItem", "LibraryVersionHistory",
+    "PolicyAckDocument", "PolicyAckOverview", "AckDueItem", "AckDueList"]),
+  ...named(kudos, ["KudosCreate", "Kudos", "KudosFeed", "KudosHide"]),
 };

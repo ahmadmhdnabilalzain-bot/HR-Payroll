@@ -38,6 +38,9 @@ const TALENT_ROUTE_IDS = [
   "updateTrainingAssignment", "listCertifications", "createCertification",
   "updateCertification", "listCertificationAlerts",
   "getTrainingCompliance",
+  // Task 8: policy acknowledgement tracking and kudos
+  "listLibraryVersions", "getPolicyAckOverview",
+  "listMyAcknowledgementsDue", "listKudos", "postKudos", "hideKudos",
 ];
 
 describe("TALENT_ROUTES", () => {

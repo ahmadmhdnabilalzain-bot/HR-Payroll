@@ -119,6 +119,18 @@ async function seedTraining(admin: Db, c: string, user: string,
     [rowId(c, "1d"), c, emp, user, AT]);
 }
 
+async function seedKudos(admin: Db, c: string, user: string,
+  emp: string) {
+  const k = rowId(c, "1e");
+  await admin.query(
+    `INSERT INTO kudos (id, company_id, author_user_id, message, status,
+       created_at) VALUES ($1, $2, $3, 'Seed', 'visible', $4)`,
+    [k, c, user, AT]);
+  await admin.query(
+    `INSERT INTO kudos_recipients (company_id, kudos_id, employee_id)
+     VALUES ($1, $2, $3)`, [c, k, emp]);
+}
+
 /** One row per Plan 10 tenant table (tenancy suite). */
 export async function seedTalentRows(admin: Db, c: string, user: string,
   emp: string): Promise<void> {
@@ -128,4 +140,5 @@ export async function seedTalentRows(admin: Db, c: string, user: string,
   await seedAppraisals(admin, c, user, emp);
   await seedBonus(admin, c, user, emp);
   await seedTraining(admin, c, user, emp);
+  await seedKudos(admin, c, user, emp);
 }

@@ -5,6 +5,7 @@ import { registerTalentBonusRoutes } from "./talent-bonus";
 import { registerTalentCalibrationRoutes } from "./talent-calibration";
 import { registerTalentOkrRoutes } from "./talent-okr";
 import { registerTalentOrgRoutes } from "./talent-org";
+import { registerTalentPolicyRoutes } from "./talent-policy";
 import { registerTalentSettingsRoutes } from "./talent-settings";
 import { registerTalentTrainingRoutes } from "./talent-training";
 
@@ -17,4 +18,5 @@ export function registerTalentRoutes(app: App, deps: AppDeps): void {
   registerTalentCalibrationRoutes(app, deps);
   registerTalentBonusRoutes(app, deps);
   registerTalentTrainingRoutes(app, deps);
+  registerTalentPolicyRoutes(app, deps);
 }

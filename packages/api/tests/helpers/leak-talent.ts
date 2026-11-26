@@ -35,6 +35,10 @@ export const TALENT_ID_KIND: Record<string, string | null> = {
   listCertifications: null,
   listCertificationAlerts: null,
   getTrainingCompliance: null,
+  listLibraryVersions: "library",
+  getPolicyAckOverview: null,
+  listMyAcknowledgementsDue: null,
+  listKudos: null,
 };
 
 /** Query strings Plan 10's GET routes need. */
@@ -49,6 +53,7 @@ const FIXTURE: Record<string, keyof TalentSeeded> = {
   kpi: "kpiId",
   cycle: "cycleId",
   appraisal: "appraisalId",
+  library: "libraryId",
 };
 
 export const TALENT_KINDS = Object.keys(FIXTURE);
@@ -65,7 +70,9 @@ export function talentVisible(role: Role, kind: string): boolean {
   // The company objective is public; the KPI is report's (the employee
   // user, the manager's direct report).
   // The seeded appraisal is report's, managed by the manager user.
-  return ["objective", "kpi", "cycle", "appraisal"].includes(kind);
+  // The seeded policy is for all staff.
+  return ["objective", "kpi", "cycle", "appraisal", "library"]
+    .includes(kind);
 }
 
 /** Values only owner and hr may receive. */

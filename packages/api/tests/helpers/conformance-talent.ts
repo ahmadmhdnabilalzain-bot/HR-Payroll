@@ -225,6 +225,21 @@ async function trainingFlow(f: TalentFlowCtx) {
   await hit("getTrainingCompliance", owner, c);
 }
 
+/** Task 8: version history, overview, due list and kudos. */
+async function policyFlow(f: TalentFlowCtx) {
+  const { hit, owner, emp, c, employeeId } = f;
+  const docs = await hit("libraryList", owner, c);
+  const id = docs.body.items[0].id as string;
+  await hit("listLibraryVersions", owner, c, { id });
+  await hit("getPolicyAckOverview", owner, c);
+  await hit("listMyAcknowledgementsDue", emp, c);
+  const k = await hit("postKudos", owner, c, {}, {
+    recipientEmployeeIds: [employeeId], message: "Thank you",
+    value: "Ownership" });
+  await hit("listKudos", emp, c);
+  await hit("hideKudos", owner, c, { id: k.body.id }, { reason: "Test" });
+}
+
 /** One happy-path call per Plan 10 route, in a working order. */
 export async function talentFlow(fin: TalentFlowIn): Promise<void> {
   const me = await staff(fin, 1);
@@ -234,4 +249,5 @@ export async function talentFlow(fin: TalentFlowIn): Promise<void> {
   await okrFlow(f);
   await appraisalFlow(f, scaleId);
   await trainingFlow(f);
+  await policyFlow(f);
 }

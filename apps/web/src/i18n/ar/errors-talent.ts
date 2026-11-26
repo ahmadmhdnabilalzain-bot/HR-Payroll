@@ -52,4 +52,7 @@ export const talentErrors: Record<keyof typeof en, string> = {
   ASSIGNMENT_TRANSITION: "لا يمكن نقل هذا التدريب إلى تلك الحالة من " +
     "حالته الحالية.",
   COMPLETION_IN_FUTURE: "لا يمكن أن يكون تاريخ الإكمال في المستقبل.",
+  KUDOS_SELF: "لا يمكنك إرسال شكر لنفسك.",
+  KUDOS_RECIPIENT_INVALID: "يمكن إرسال الشكر للزملاء الحاليين فقط.",
+  KUDOS_VALUE_UNKNOWN: "اختر إحدى قيم شركتك.",
 };

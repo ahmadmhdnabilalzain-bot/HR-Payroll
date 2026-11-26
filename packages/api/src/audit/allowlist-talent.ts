@@ -28,4 +28,7 @@ export const TALENT_AUDIT_CHECKS: Record<string, Check> = {
   existing: (v) => Number.isSafeInteger(v),
   skipped: (v) => Number.isSafeInteger(v),
   courseId: uuid,
+  // Kudos: how many recipients and whether a company value was tagged.
+  recipientCount: (v) => Number.isSafeInteger(v),
+  withValue: (v) => typeof v === "boolean",
 };

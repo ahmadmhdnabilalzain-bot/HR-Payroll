@@ -2,7 +2,7 @@ import { TALENT_DEFAULTS } from "@payroll/contract";
 import type { App } from "../../src/http/context";
 import type { Seeded, SeedUser } from "./seed";
 import { addMember } from "./seed-hr";
-import { call, type Clock } from "./test-app";
+import { call, fakePdf, upload, type Clock } from "./test-app";
 
 type Ctx = { app: App; clock: Clock };
 
@@ -32,6 +32,25 @@ export interface TalentSeeded {
   courseId: string;
   /** All staff, due within 30 days (a company rule). */
   requirementId: string;
+  /** Kudos from the manager to the employee user. */
+  kudosId: string;
+  /** A policy for all staff that asks for acknowledgement. */
+  libraryId: string;
+}
+
+/** A policy document and one kudos. */
+async function seedPolicyKudos(ctx: Ctx, s: Seeded) {
+  const hit = talentHit(ctx, s);
+  const f = await upload(ctx.app, s.hr.token, s.companyId, "policy.pdf",
+    fakePdf("policy"));
+  const d = await must(hit(s.hr, "POST", "/v1/library", { title: "Leave",
+    category: "policy", fileId: f.id, requiresAck: true, audience: {
+      allStaff: true, departmentIds: [], employeeIds: [], roles: [] } }),
+  201);
+  const k = await must(hit(s.manager, "POST", "/v1/kudos", {
+    recipientEmployeeIds: [s.emp.report], message: "Great close",
+    value: "Ownership" }), 201);
+  return { kudosId: k.id as string, libraryId: d.id as string };
 }
 
 /** Course and requirement for every member (company rule). */
@@ -198,5 +217,5 @@ export async function seedTalent(ctx: Ctx, s: Seeded)
     objectiveId: obj.id, kpiId: kpi.id, cycleId: cyc.cycleId, appraisalId,
     peers, closedCycleId: cyc.cycleId,
     proposalId: await seedBonus(ctx, s, cyc.cycleId),
-    ...await seedTraining(ctx, s) };
+    ...await seedTraining(ctx, s), ...await seedPolicyKudos(ctx, s) };
 }

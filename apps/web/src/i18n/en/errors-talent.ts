@@ -56,4 +56,7 @@ export const talentErrors = {
   ASSIGNMENT_TRANSITION: "This training cannot move to that status from " +
     "where it is now.",
   COMPLETION_IN_FUTURE: "The completion date cannot be in the future.",
+  KUDOS_SELF: "You cannot send kudos to yourself.",
+  KUDOS_RECIPIENT_INVALID: "Kudos can go only to current colleagues.",
+  KUDOS_VALUE_UNKNOWN: "Choose one of your company's values.",
 };
