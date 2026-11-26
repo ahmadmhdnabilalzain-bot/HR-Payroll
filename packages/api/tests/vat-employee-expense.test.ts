@@ -124,7 +124,7 @@ describe("Decision 17 assessments", () => {
       e.action === "vat.assessment.updated");
     expect(ev.length).toBeGreaterThan(0);
     expect(Object.keys(ev[0].data).sort()).toEqual(
-      ["documentId", "outcome"]);
+      ["outcome", "vatDocumentId"]);
     const text = JSON.stringify(ev);
     expect(text).not.toContain("no-cash-alternative");
     expect(text).not.toContain("HR-POL");

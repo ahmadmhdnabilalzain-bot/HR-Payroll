@@ -5,6 +5,7 @@ import * as company from "./company";
 import * as department from "./department";
 import * as employee from "./employee";
 import { ApiErrorBody } from "./errors";
+import { DOCUMENT_SCHEMAS } from "./registry-documents";
 import { EXPENSE_SCHEMAS } from "./registry-expenses";
 import * as leave from "./leave";
 import * as lists from "./lists";
@@ -15,6 +16,7 @@ import * as sif from "./sif";
 import * as trace from "./trace";
 import * as user from "./user";
 import { TAX_SCHEMAS } from "./tax/registry";
+import { TIME_SCHEMAS } from "./registry-time";
 
 /** Named schemas: OpenAPI components and the keys of `EXAMPLES`. */
 export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
@@ -41,9 +43,11 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...pick(sif, ["Finding", "SifFile", "SifText"]),
   ...pick(audit, ["AuditEvent", "AuditVerifyResult", "AuditEventPage"]),
   ...pick(lists, Object.keys(lists)),
+  ...TIME_SCHEMAS,
   ...HR_SCHEMAS,
   ...EXPENSE_SCHEMAS,
   ...TAX_SCHEMAS,
+  ...DOCUMENT_SCHEMAS,
 };
 
 function pick(

@@ -96,7 +96,7 @@ export async function match(ctx: ReqCtx<{ vatDocumentId: string },
   if (other !== undefined) throw new ApiError("MATCH_TAKEN");
   const out = await setMatch(ctx, r.id, "matched", d.id);
   await vatAudit(ctx.tx, auditOf(ctx, "einvoice.matched", "einvoice",
-    r.id, { documentId: d.id }));
+    r.id, { vatDocumentId: d.id }));
   return out;
 }
 
@@ -141,6 +141,6 @@ export async function createPurchase(ctx: ReqCtx<{ categoryId: string;
     ctx.body.categoryId, ctx.body.taxDate), "einvoice-received", r.id);
   const out = await setMatch(ctx, r.id, "created", doc.id);
   await vatAudit(ctx.tx, auditOf(ctx, "einvoice.purchase-created",
-    "einvoice", r.id, { documentId: doc.id }));
+    "einvoice", r.id, { vatDocumentId: doc.id }));
   return out;
 }

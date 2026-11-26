@@ -123,7 +123,7 @@ export async function putAssessment(ctx: ReqCtx<
     result.outcome, JSON.stringify(result), ctx.user!.id,
     ctx.deps.now().toISOString()]);
   await vatAudit(ctx.tx, auditOf(ctx, "vat.assessment.updated",
-    "vat-document", doc.id, { documentId: doc.id,
+    "vat-document", doc.id, { vatDocumentId: doc.id,
       outcome: result.outcome }));
   return view((await loadRow(ctx.tx, c, doc.id))!, doc);
 }

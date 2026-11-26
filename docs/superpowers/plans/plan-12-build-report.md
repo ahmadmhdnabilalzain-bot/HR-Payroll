@@ -21,13 +21,14 @@ after Task 11 (`508b135`: Plan 6 with its review fixes, Plan 8).
 | 12 | `feat(api): e-invoice model and provider port` | done |
 | 13 | `feat(api): e-invoice matching, handover` | done |
 | fix | `fix(api): Plan 12 self-review fixes` | done |
+| merge | third merge of `claude/quirky-wozniak-b7xkvr` (Plans 7, 9) | done |
 
 All 40 VAT routes are served; `VAT_ROUTES.length` is 40 and the id list
 equals `VAT_ROUTE_IDS`.
 
 ## Tests
 
-- api: 87 files, 722 tests, all green (run with `--maxWorkers=2`; with more
+- api (after the third merge): 135 files, 1018 tests, all green (run with `--maxWorkers=2`; with more
   workers the machine kills forks for memory, and each killed file was
   re-run alone and passed). Real PostgreSQL runs (global setup starts a
   throwaway server): `pg-plan12.integration.test.ts` races import x3,
@@ -58,6 +59,26 @@ equals `VAT_ROUTE_IDS`.
   checks Plan 12 keys never override another plan's. Plan 8's
   `routes-hr.test.ts` and `routes.test.ts` filter out `VAT_ROUTES`
   before their counts. Web: origin plus Plan 12 error texts only.
+
+- Third merge (`70c763f`: Plan 7 documents, Plan 9 time): both sides
+  kept in `app.ts`, `deps.ts` (`pdf` beside `einvoiceProvider`),
+  `test-app.ts`, audit allowlist, error, example and registry blocks,
+  seed rows and the leak suite (timesheet, leave type and VAT kinds;
+  Plan 9's employee query paths). `ROUTE_GROUPS` is now
+  `[CORE_ROUTES, HR_ROUTES, DOCUMENT_ROUTES, TIME_ROUTES, VAT_ROUTES]`
+  and `ROUTES = ROUTE_GROUPS.flat()`; Plans 7, 8 and 9 route tests keep
+  their counts over the routes without `VAT_ROUTES`. `deploy/serve.ts`
+  and the web catalogue were taken from origin, plus the Plan 12 error
+  texts. Plan 7's audit key `documentId` collided with mine (same uuid
+  check): mine is now `vatDocumentId`, and the collision test covers
+  every plan's audit block and checks Plan 12 codes keep their
+  statuses. Migrations now apply 001 to 013, 070 to 075, 601 to 605,
+  801 to 807, 901 to 908, 1201 to 1208 in numeric order.
+- Forced-RLS-as-owner check: Plan 12 migrations create tables,
+  indexes, policies, grants and one trigger only; none reads or
+  updates rows, and there are no background jobs, so the Plan 9 905
+  issue does not apply. The 1208 unique index is built over every
+  row whatever the RLS policies.
 
 ## Adaptations to the plan
 

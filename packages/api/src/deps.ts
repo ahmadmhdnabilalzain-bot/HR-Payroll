@@ -10,6 +10,7 @@ import {
   type DocumentPort,
 } from "./ports/documents";
 import { nullReceiptReader, type ReceiptReader } from "./receipts/reader";
+import { unavailableRenderer, type PdfRenderer } from "./pdf/renderer";
 import type { BlobStore } from "./storage/blob";
 
 /** One structured log line. Never a request or response body. */
@@ -34,6 +35,8 @@ export interface AppDeps {
   receiptReader: ReceiptReader;
   /** Accredited e-invoicing provider port (Plan 12); null by default. */
   einvoiceProvider: EInvoiceProvider;
+  /** Letter PDFs (headless Chrome, or unavailable). */
+  pdf: PdfRenderer;
 }
 
 /** What handlers get: everything but the raw database. */
@@ -43,8 +46,8 @@ export type HandlerDeps = Omit<AppDeps, "db">;
 export const PRODUCTION_PASSWORD_COST = { N: 65536 };
 
 /** The real clock, ids, randomness and stdout JSON log. */
-export function systemDeps(db: Db, kek: Uint8Array, blobs: BlobStore)
-  : AppDeps {
+export function systemDeps(db: Db, kek: Uint8Array, blobs: BlobStore,
+  pdf: PdfRenderer = unavailableRenderer()): AppDeps {
   const randomBytes = (n: number) => new Uint8Array(nodeRandomBytes(n));
   return {
     db,
@@ -60,5 +63,6 @@ export function systemDeps(db: Db, kek: Uint8Array, blobs: BlobStore)
     blobs,
     receiptReader: nullReceiptReader,
     einvoiceProvider: nullProvider,
+    pdf,
   };
 }

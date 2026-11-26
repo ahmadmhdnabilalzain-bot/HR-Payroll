@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { CORE_ROUTES, ROUTES as ALL, VAT_ROUTES } from "../src/index";
+import {
+  CORE_ROUTES,
+  DOCUMENT_ROUTES,
+  FILE_BODY_LIMIT,
+  ROUTES as ALL,
+  VAT_ROUTES,
+} from "../src/index";
 
-/** Plans 3, 6 and 8; Plan 12 routes are checked in routes-vat.test.ts. */
+/** Plan 12 routes are checked in routes-vat.test.ts. */
 const ROUTES = ALL.filter((r) => !VAT_ROUTES.includes(r));
 
 function paramNames(path: string): string[] {
@@ -80,7 +86,7 @@ describe("ROUTES", () => {
     expect(text.map((r) => r.id)).toEqual(["downloadSifFile"]);
   });
   it("binary routes are GETs; the upload has a 7.5 MB body limit", () => {
-    const binary = ROUTES.filter((r) => r.contentType === "binary");
+    const binary = CORE_ROUTES.filter((r) => r.contentType === "binary");
     expect(binary.map((r) => r.id)).toEqual(["downloadReceipt"]);
     for (const r of binary) expect(r.method, r.id).toBe("GET");
     const up = ROUTES.find((r) => r.id === "uploadReceipt");
@@ -103,5 +109,34 @@ describe("ROUTES", () => {
       .map((r) => r.id).sort();
     expect(csv).toEqual(["expensePayouts", "expenseSummary",
       "expenseVatRegister"]);
+  });
+});
+
+describe("DOCUMENT_ROUTES (Plan 7)", () => {
+  it("has 35 routes, each in ROUTES exactly once", () => {
+    expect(DOCUMENT_ROUTES.length).toBe(35);
+    for (const d of DOCUMENT_ROUTES) {
+      expect(ROUTES.filter((r) => r.id === d.id).length, d.id).toBe(1);
+    }
+  });
+  it("binary routes are the three downloads, all GET", () => {
+    const binary = DOCUMENT_ROUTES.filter((r) =>
+      r.contentType === "binary");
+    expect(binary.map((r) => r.id).sort()).toEqual([
+      "employeeDocumentDownload", "letterDownload", "libraryDownload"]);
+    for (const r of binary) expect(r.method, r.id).toBe("GET");
+  });
+  it("the upload has the file body limit; every route is a tenant route",
+    () => {
+      const up = DOCUMENT_ROUTES.find((r) => r.id === "fileUpload");
+      expect(up?.bodyLimit).toBe(FILE_BODY_LIMIT);
+      expect(up?.status).toBe(201);
+      for (const r of DOCUMENT_ROUTES) expect(r.auth, r.id).toBe("tenant");
+    });
+  it("owner-only routes are settings and the native review", () => {
+    const owner = DOCUMENT_ROUTES.filter((r) => r.roles.length === 1)
+      .map((r) => r.id).sort();
+    expect(owner).toEqual(["documentSettingsPut",
+      "emiratisationSettingsPut", "letterTemplateNativeReview"]);
   });
 });

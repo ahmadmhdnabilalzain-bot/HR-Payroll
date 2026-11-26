@@ -14,9 +14,11 @@ import { registerPayRunRoutes } from "./routes/pay-runs";
 import { registerSifRoutes } from "./routes/sif";
 import { registerAuditRoutes } from "./routes/audit";
 import { registerUserRoutes } from "./routes/users";
+import { registerTimeRoutes } from "./routes/time-index";
 import { registerHrRoutes } from "./routes/hr";
 import { registerExpenseApp, type ExpenseAppOpts } from "./expense-app";
 import { registerTaxApp } from "./tax/register";
+import { registerDocumentApp } from "./document-app";
 
 function internalLine(err: unknown): Record<string, unknown> {
   const e = err as { name?: unknown; code?: unknown };
@@ -67,8 +69,10 @@ export function createApp(deps: AppDeps, opts: ExpenseAppOpts = {}): App {
   registerPayRunRoutes(app, deps);
   registerSifRoutes(app, deps);
   registerAuditRoutes(app, deps);
+  registerTimeRoutes(app, deps);
   registerHrRoutes(app, deps);
   registerExpenseApp(app, deps, opts);
   registerTaxApp(app, deps);
+  registerDocumentApp(app, deps);
   return app;
 }

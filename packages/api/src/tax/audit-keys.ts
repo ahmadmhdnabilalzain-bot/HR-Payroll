@@ -14,7 +14,7 @@ const oneOf = (values: readonly string[]): Check => (v) =>
 
 export const TAX_AUDIT_CHECKS: Record<string, Check> = {
   periodStart: (v) => typeof v === "string" && DATE_RE.test(v),
-  documentId: (v) => typeof v === "string" && UUID_RE.test(v),
+  vatDocumentId: (v) => typeof v === "string" && UUID_RE.test(v),
   outcome: oneOf(["conditions-met", "condition-not-met", "not-assessed"]),
   created: isInt,
   existing: isInt,
