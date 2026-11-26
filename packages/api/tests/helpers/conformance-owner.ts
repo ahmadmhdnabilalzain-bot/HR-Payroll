@@ -86,6 +86,25 @@ export async function reportFlow(hit: Hitter, owner: string, c: string)
   await hit("listReportSchedules", owner, c);
 }
 
+/** Task 9: evidence, readiness and one inspection pack. */
+export async function evidenceFlow(hit: Hitter, owner: string, c: string,
+  fileId: string): Promise<void> {
+  const e = await hit("addEvidence", owner, c, {}, { fileId,
+    category: "trade-licence", label: "Trade licence" });
+  await hit("listEvidence", owner, c, {}, undefined,
+    { query: "?category=trade-licence" });
+  await hit("downloadEvidence", owner, c, { id: e.body.id });
+  await hit("getAuditReadiness", owner, c);
+  await hit("confirmReadinessItem", owner, c,
+    { itemId: "trade-licence-on-file" }, { evidenceIds: [e.body.id] });
+  await hit("confirmReadinessItem", owner, c,
+    { itemId: "wps-employer-set" }, { evidenceIds: [e.body.id] });
+  const p = await hit("generateInspectionPack", owner, c, {},
+    { from: "2026-03-01", to: "2026-03-31", parts: ["audit", "payslips"] });
+  await hit("listInspectionPacks", owner, c);
+  await hit("downloadInspectionPack", owner, c, { id: p.body.id });
+}
+
 /** Task 5, after the run is approved: calendar, filings and score. */
 export async function deadlineFlow(hit: Hitter, owner: string, c: string)
   : Promise<void> {

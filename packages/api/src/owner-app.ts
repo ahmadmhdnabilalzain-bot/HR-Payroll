@@ -2,6 +2,7 @@ import type { AppDeps } from "./deps";
 import type { App } from "./http/context";
 import { registerGateRoutes } from "./routes/gate";
 import { registerDeadlineRoutes } from "./routes/deadlines";
+import { registerEvidenceRoutes } from "./routes/evidence";
 import { registerReplayRoutes } from "./routes/replay";
 import { registerReportRoutes } from "./routes/reports";
 import { registerVerifyRoutes } from "./routes/verify";
@@ -13,4 +14,5 @@ export function registerOwnerApp(app: App, deps: AppDeps): void {
   registerDeadlineRoutes(app, deps);
   registerVerifyRoutes(app, deps);
   registerReportRoutes(app, deps);
+  registerEvidenceRoutes(app, deps);
 }

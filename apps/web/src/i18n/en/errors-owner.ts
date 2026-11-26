@@ -29,4 +29,13 @@ export const ownerErrors = {
   REPORT_TOO_LARGE: "The report has too many rows. Narrow the filters.",
   REPORT_TOO_LARGE_FOR_PDF: "The report is too long for a PDF. Export " +
     "it as CSV.",
+  EVIDENCE_ALREADY_SUPERSEDED: "That item was already replaced by a " +
+    "newer one.",
+  ITEM_NOT_MANUAL: "This item is checked automatically and cannot be " +
+    "confirmed by hand.",
+  EVIDENCE_CATEGORY_MISMATCH: "A replacement must be of the same kind " +
+    "as the item it replaces.",
+  PACK_RANGE_TOO_LONG: "An inspection pack can cover at most 366 days.",
+  PACK_TOO_LARGE: "The pack would be too large. Choose a shorter range " +
+    "or fewer parts.",
 };

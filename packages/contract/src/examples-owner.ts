@@ -5,6 +5,7 @@ import { COMPLIANCE_STATEMENT } from "./owner/compliance";
 import { VERIFY_STATEMENT } from "./owner/verification";
 import { RECOVERY_NOTE } from "./owner/corrections";
 import { EXPORT_DELIVERY_NOTE, LIABILITY_NOTE } from "./owner/reports";
+import { READINESS_STATEMENT } from "./owner/evidence";
 
 /** Plan 11 example ids. */
 const X = (n: string) => `00000000-0000-4000-8000-0000000011${n}`;
@@ -125,6 +126,36 @@ const REPORT_EXAMPLES = {
   ReportExportRequest: { format: "pdf" },
 };
 
+const file = { id: X("07"), name: "licence.pdf", mime: "application/pdf",
+  size: 1000, sha256: FP, uploadedAt: AT };
+const item = { id: X("08"), category: "trade-licence",
+  label: "Trade licence 2026", period: null, employeeId: null, file,
+  supersededBy: null, addedBy: IDS.user, addedAt: AT };
+const ready = { id: "trade-licence-on-file", label: "Trade licence",
+  kind: "manual", status: "done", detail: null, evidenceIds: [X("08")],
+  confirmedBy: IDS.user, confirmedAt: AT };
+const pack = { id: X("09"), from: "2026-01-01", to: "2026-03-31",
+  parts: ["payslips", "audit"], employeeCount: 1,
+  fileName: "inspection-pack-2026-01-01-2026-03-31.zip", size: 2048,
+  sha256: FP, kid: "0123456789abcdef", createdBy: IDS.user, createdAt: AT,
+  evidenceId: X("10") };
+const EVIDENCE_EXAMPLES = {
+  EvidenceFile: file,
+  EvidenceItem: item,
+  EvidenceList: { items: [item] },
+  EvidenceAdd: { fileId: X("07"), category: "trade-licence",
+    label: "Trade licence 2026" },
+  ReadinessItem: ready,
+  ReadinessChecklist: { asOf: "2026-11-26", items: [ready],
+    summary: { done: 1, open: 0, notApplicable: 0 },
+    statement: READINESS_STATEMENT },
+  ReadinessConfirm: { evidenceIds: [X("08")] },
+  PackRequest: { from: "2026-01-01", to: "2026-03-31",
+    parts: ["payslips", "audit"] },
+  InspectionPack: pack,
+  InspectionPackList: { items: [pack] },
+};
+
 const REPLAY_EXAMPLES = {
   ReplayChange: change,
   ReplayRequest: { change },
@@ -171,4 +202,5 @@ export const OWNER_EXAMPLES: Readonly<Record<string, unknown>> = {
   VerificationKeyList: { items: [key] },
   ...CORRECTION_EXAMPLES,
   ...REPORT_EXAMPLES,
+  ...EVIDENCE_EXAMPLES,
 };

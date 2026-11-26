@@ -1,6 +1,6 @@
 import type { App } from "../../src/http/context";
 import type { Seeded } from "./seed";
-import { call } from "./test-app";
+import { call, fakePdf, upload } from "./test-app";
 
 /**
  * Plan 11's GET routes in the leak test: `{id}` kinds (existing kinds
@@ -25,10 +25,15 @@ export const OWNER_ID_KIND: Record<string, string | null> = {
   listReportExports: null,
   downloadReportExport: "export",
   listReportSchedules: null,
+  listEvidence: null,
+  downloadEvidence: "evidence",
+  getAuditReadiness: null,
+  listInspectionPacks: null,
+  downloadInspectionPack: "pack",
 };
 
 /** Kinds whose ids come from `ownerFixtures` (owner and hr only). */
-export const OWNER_KINDS = ["correction", "export"];
+export const OWNER_KINDS = ["correction", "export", "evidence", "pack"];
 
 /**
  * Plan 11 records for the leak test's company, after its run is
@@ -53,7 +58,16 @@ export async function ownerFixtures(ctx: { app: App }, s: Seeded,
   const e = await as(`/v1/report-definitions/${d.body.id}/exports`,
     { format: "csv" });
   if (e.status !== 201) throw new Error(`export ${e.status} ${e.text}`);
-  return { correction: r.body.id, export: e.body.id };
+  const f = await upload(ctx.app, s.hr.token, s.companyId, "lic.pdf",
+    fakePdf("leak-licence"));
+  const ev = await as("/v1/evidence", { fileId: f.id,
+    category: "trade-licence", label: "Licence" });
+  const p = await call(ctx.app, s.owner.token, s.companyId, "POST",
+    "/v1/inspection-packs", { from: "2026-03-01", to: "2026-03-31",
+      parts: ["audit"] });
+  if (p.status !== 201) throw new Error(`pack ${p.status} ${p.text}`);
+  return { correction: r.body.id, export: e.body.id, evidence: ev.body.id,
+    pack: p.body.id };
 }
 
 export const OWNER_QUERY: Record<string, string> = {

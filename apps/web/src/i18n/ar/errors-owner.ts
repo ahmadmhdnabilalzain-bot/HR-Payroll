@@ -29,4 +29,10 @@ export const ownerErrors: Record<keyof typeof en, string> = {
     "التصفية.",
   REPORT_TOO_LARGE_FOR_PDF: "التقرير طويل جداً لملف PDF. صدّره بصيغة " +
     "CSV.",
+  EVIDENCE_ALREADY_SUPERSEDED: "تم استبدال هذا البند ببند أحدث من قبل.",
+  ITEM_NOT_MANUAL: "يُفحص هذا البند تلقائياً ولا يمكن تأكيده يدوياً.",
+  EVIDENCE_CATEGORY_MISMATCH: "يجب أن يكون البديل من نوع البند الذي " +
+    "يحل محله.",
+  PACK_RANGE_TOO_LONG: "يمكن أن تغطي حزمة التفتيش 366 يوماً كحد أقصى.",
+  PACK_TOO_LARGE: "ستكون الحزمة كبيرة جداً. اختر فترة أقصر أو أجزاء أقل.",
 };

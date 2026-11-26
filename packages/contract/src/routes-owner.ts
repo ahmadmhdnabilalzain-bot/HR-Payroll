@@ -40,6 +40,18 @@ import {
   ReportSpec,
 } from "./owner/reports";
 import {
+  EvidenceAdd,
+  EvidenceItem,
+  EvidenceList,
+  EvidenceQuery,
+  InspectionPack,
+  InspectionPackList,
+  PackRequest,
+  ReadinessChecklist,
+  ReadinessConfirm,
+  ReadinessItemParams,
+} from "./owner/evidence";
+import {
   KidParams,
   VerificationKey,
   VerificationKeyList,
@@ -167,6 +179,31 @@ const REPORTS: readonly RouteDef[] = [
     response: ReportSchedule, mfa: true }),
 ];
 
+/** Task 9: evidence locker, readiness checklist, inspection pack. */
+const EVIDENCE: readonly RouteDef[] = [
+  ten(PAYROLL, { id: "listEvidence", method: "GET", path: "/v1/evidence",
+    query: EvidenceQuery, response: EvidenceList }),
+  ten(PAYROLL, { id: "addEvidence", method: "POST", path: "/v1/evidence",
+    body: EvidenceAdd, response: EvidenceItem, status: 201 }),
+  ten(PAYROLL, { id: "downloadEvidence", method: "GET",
+    path: "/v1/evidence/{id}/download", ...one, response: FileContent,
+    contentType: "binary", mfa: true, storedTypes: ["application/pdf",
+      "image/png", "image/jpeg", "application/zip"] }),
+  ten(PAYROLL, { id: "getAuditReadiness", method: "GET",
+    path: "/v1/audit-readiness", response: ReadinessChecklist }),
+  ten(PAYROLL, { id: "confirmReadinessItem", method: "PUT",
+    path: "/v1/audit-readiness/items/{itemId}", params: ReadinessItemParams,
+    body: ReadinessConfirm, response: ReadinessChecklist }),
+  ten(PAYROLL, { id: "generateInspectionPack", method: "POST",
+    path: "/v1/inspection-packs", body: PackRequest,
+    response: InspectionPack, status: 201, mfa: true }),
+  ten(PAYROLL, { id: "listInspectionPacks", method: "GET",
+    path: "/v1/inspection-packs", response: InspectionPackList }),
+  ten(PAYROLL, { id: "downloadInspectionPack", method: "GET",
+    path: "/v1/inspection-packs/{id}/download", ...one,
+    response: FileContent, contentType: "application/zip", mfa: true }),
+];
+
 /**
  * Plan 11 (owner view, pre-pay gate, reports and evidence). Joined
  * last to ROUTES; each task appends its routes here.
@@ -178,4 +215,5 @@ export const OWNER_ROUTES: readonly RouteDef[] = [
   ...VERIFY,
   ...CORRECTIONS,
   ...REPORTS,
+  ...EVIDENCE,
 ];

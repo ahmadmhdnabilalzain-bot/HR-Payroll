@@ -7,6 +7,7 @@ import { hrFlow } from "./conformance-hr";
 import {
   correctionFlow,
   deadlineFlow,
+  evidenceFlow,
   reportFlow,
   gateFlow,
   verifyFlow,
@@ -89,6 +90,10 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
   await verifyFlow(hit, owner, e.body.token, c);
   await correctionFlow(hit, owner, c, runId, emp);
   await reportFlow(hit, owner, c);
+  const up = await call(ctx.app, owner, c, "POST", "/v1/files",
+    { name: "licence.pdf", contentBase64: Buffer.from(
+      "%PDF-1.4\n% licence\n%%EOF\n").toString("base64") });
+  await evidenceFlow(hit, owner, c, up.body.id);
   await timeFlow({ hit, owner, emp: e.body.token, c, empId: emp });
   await hrFlow(hit, { owner, ownerId: su.body.user.id, owner2,
     emp: e.body.token, empUserId: e.body.user.id, employeeId: emp, c });

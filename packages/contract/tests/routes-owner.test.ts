@@ -16,6 +16,9 @@ const OWNER_ROUTE_IDS: string[] = [
   "createReportDefinition", "updateReportDefinition", "exportReport",
   "listReportExports", "downloadReportExport", "listReportSchedules",
   "createReportSchedule", "updateReportSchedule",
+  "listEvidence", "addEvidence", "downloadEvidence", "getAuditReadiness",
+  "confirmReadinessItem", "generateInspectionPack", "listInspectionPacks",
+  "downloadInspectionPack",
 ];
 
 /** Public owner routes (Task 6 adds verifyPayslip). */

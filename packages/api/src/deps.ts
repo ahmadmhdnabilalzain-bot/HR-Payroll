@@ -35,6 +35,8 @@ export interface AppDeps {
   pdf: PdfRenderer;
   /** Plan 11: the public payslip check page; QR codes link here. */
   verifyBaseUrl: string;
+  /** Plan 11: inspection pack size cap (tests lower it). */
+  packMaxBytes?: number;
 }
 
 /** What handlers get: everything but the raw database. */

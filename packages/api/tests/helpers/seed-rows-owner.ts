@@ -56,4 +56,20 @@ export async function seedOwnerRows(admin: Db, c: string, emp: string,
        format, row_count, created_by, created_at)
      VALUES ($1, $2, $3, '2026-03-01', 'csv', 0, $4, $5)`,
     [rowId(c, "15"), c, def, emp, AT]);
+  const file = rowId(c, "d1");
+  const ev = rowId(c, "16");
+  await admin.query(
+    `INSERT INTO evidence_items (id, company_id, category, label, file_id,
+       added_by, added_at) VALUES ($1, $2, 'other', 'e', $3, $4, $5)`,
+    [ev, c, file, emp, AT]);
+  await admin.query(
+    `INSERT INTO readiness_confirmations (company_id, item_id,
+       evidence_ids, confirmed_by, confirmed_at)
+     VALUES ($1, 'trade-licence-on-file', '{}', $2, $3)`, [c, emp, AT]);
+  await admin.query(
+    `INSERT INTO inspection_packs (id, company_id, from_date, to_date,
+       parts, employee_count, file_id, size, sha256, kid, evidence_id,
+       created_by, created_at) VALUES ($1, $2, '2026-01-01', '2026-01-31',
+       '{audit}', 0, $3, 1, $4, 'x', $5, $6, $7)`,
+    [rowId(c, "17"), c, file, H, ev, emp, AT]);
 }
