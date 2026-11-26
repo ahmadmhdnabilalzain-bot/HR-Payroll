@@ -74,9 +74,9 @@ describe("TALENT_ROUTES", () => {
     const keys = ROUTES.map((r) => `${r.method} ${r.path}`);
     expect(new Set(keys).size).toBe(keys.length);
   });
-  it("ROUTES is ROUTE_GROUPS flattened, talent last", () => {
+  it("ROUTES is ROUTE_GROUPS flattened, talent one of them", () => {
     expect(ROUTES).toEqual(ROUTE_GROUPS.flat());
-    expect(ROUTE_GROUPS.at(-1)).toBe(TALENT_ROUTES);
+    expect(ROUTE_GROUPS).toContain(TALENT_ROUTES);
   });
 });
 

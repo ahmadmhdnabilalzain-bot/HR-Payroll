@@ -1,6 +1,6 @@
 /** Plan 10 error codes with their HTTP status (merged into ERROR_STATUS). */
 export const TALENT_ERROR_STATUS = {
-  SETTINGS_VERSION_CONFLICT: 409,
+  // SETTINGS_VERSION_CONFLICT (409) is shared with Plan 13.
   SKILL_NAME_TAKEN: 409,
   SKILL_RETIRED: 409,
   SKILL_SCALE_NOT_SET: 422,

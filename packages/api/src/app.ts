@@ -16,7 +16,13 @@ import { registerAuditRoutes } from "./routes/audit";
 import { registerUserRoutes } from "./routes/users";
 import { registerTimeRoutes } from "./routes/time-index";
 import { registerHrRoutes } from "./routes/hr";
-import { registerExpenseApp, type ExpenseAppOpts } from "./expense-app";
+import {
+  DEFAULT_SUBJECTS,
+  registerExpenseApp,
+  type ExpenseAppOpts,
+} from "./expense-app";
+import { handlerMap } from "./approvals/subjects";
+import { registerChannelApp } from "./channel-app";
 import { registerDocumentApp } from "./document-app";
 import { registerTalentRoutes } from "./routes/talent";
 
@@ -53,6 +59,8 @@ export function createApp(deps: AppDeps, opts: ExpenseAppOpts = {}): App {
     const r = toErrorResponse(err, c.get("requestId"));
     if (r.status >= 500) deps.log({ requestId: c.get("requestId"),
       ...internalLine(err) });
+    const wait = (err as { retryAfterSeconds?: unknown }).retryAfterSeconds;
+    if (typeof wait === "number") c.header("Retry-After", String(wait));
     return c.json(r.body, r.status as 500);
   });
   app.notFound((c) => {
@@ -73,6 +81,8 @@ export function createApp(deps: AppDeps, opts: ExpenseAppOpts = {}): App {
   registerHrRoutes(app, deps);
   registerExpenseApp(app, deps, opts);
   registerDocumentApp(app, deps);
+  registerChannelApp(app, deps,
+    handlerMap(opts.subjects ?? DEFAULT_SUBJECTS));
   registerTalentRoutes(app, deps);
   return app;
 }
