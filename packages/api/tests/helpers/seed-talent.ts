@@ -1,6 +1,7 @@
 import { TALENT_DEFAULTS } from "@payroll/contract";
 import type { App } from "../../src/http/context";
 import type { Seeded, SeedUser } from "./seed";
+import { addMember } from "./seed-hr";
 import { call, type Clock } from "./test-app";
 
 type Ctx = { app: App; clock: Clock };
@@ -17,6 +18,63 @@ export interface TalentSeeded {
   objectiveId: string;
   /** An employee-level KPI owned by report (baseline 0, target 200). */
   kpiId: string;
+  /** An open cycle (peers on, maxPeers 3, q1 rating, q2 text). */
+  cycleId: string;
+  /** report's appraisal in it (manager: the seeded manager). */
+  appraisalId: string;
+  /** Three peers with logins, nominated on that appraisal. */
+  peers: Peer[];
+}
+
+export interface Peer extends SeedUser {
+  employeeId: string;
+}
+
+/** Peers: active employees with an employee login each. */
+export async function addPeers(ctx: Ctx, s: Seeded, n: number,
+  tag: string): Promise<Peer[]> {
+  const out: Peer[] = [];
+  for (let i = 1; i <= n; i++) {
+    const e = await must(call(ctx.app, s.owner.token, s.companyId, "POST",
+      "/v1/employees", { number: `P-${tag}-${i}`,
+        fullName: `Peer ${tag} ${i}`, jobTitle: "Clerk", nationality: "IN",
+        workerClass: "expat-full-time", joiningDate: "2020-01-01" }), 201);
+    const u = await addMember(ctx, s,
+      `peer.${tag}.${i}.${s.companyId.slice(-4)}@example.com`, "employee",
+      e.id);
+    out.push({ ...u, employeeId: e.id });
+  }
+  return out;
+}
+
+export const QUESTIONS = [
+  { id: "q1", text: "Quality of work", kind: "rating",
+    appliesTo: ["self", "manager", "peer"] },
+  { id: "q2", text: "Main achievement", kind: "text",
+    appliesTo: ["self", "manager"] },
+];
+
+/** A draft cycle body for 2026 H1 on the given scale. */
+export function cycleBody(scaleId: string,
+  extra: Record<string, unknown> = {}) {
+  return { name: "2026 H1", periodStart: "2026-01-01",
+    periodEnd: "2026-06-30", ratingScaleId: scaleId, selfReview: true,
+    peerReview: { enabled: true, maxPeers: 3 }, questions: QUESTIONS,
+    participants: { allActive: true }, ...extra };
+}
+
+/** Creates and opens a cycle; returns its id and appraisal ids. */
+export async function openCycle(ctx: Ctx, s: Seeded, scaleId: string,
+  extra: Record<string, unknown> = {}) {
+  const hit = talentHit(ctx, s);
+  const c = await must(hit(s.hr, "POST", "/v1/appraisal-cycles",
+    cycleBody(scaleId, extra)), 201);
+  await must(hit(s.hr, "POST", `/v1/appraisal-cycles/${c.id}/open`), 200);
+  const l = await must(hit(s.hr, "GET",
+    `/v1/appraisals?cycleId=${c.id}`), 200);
+  const by = new Map<string, string>(l.items.map((a: { id: string;
+    employee: { employeeId: string } }) => [a.employee.employeeId, a.id]));
+  return { cycleId: c.id as string, appraisals: by };
 }
 
 export async function must(p: Promise<{ status: number; text: string;
@@ -66,6 +124,12 @@ export async function seedTalent(ctx: Ctx, s: Seeded)
     title: "Invoices sent", unit: "count", direction: "increase",
     baseline: "0", target: "200", period: { year: 2026, quarter: 1 } }),
   201);
+  const peers = await addPeers(ctx, s, 3, "seed");
+  const cyc = await openCycle(ctx, s, scale.id);
+  const appraisalId = cyc.appraisals.get(s.emp.report)!;
+  await must(hit(s.manager, "PUT", `/v1/appraisals/${appraisalId}/peers`,
+    { peerEmployeeIds: peers.map((p) => p.employeeId) }), 200);
   return { scaleId: scale.id, skillId: skill.id, successionId: plan.id,
-    objectiveId: obj.id, kpiId: kpi.id };
+    objectiveId: obj.id, kpiId: kpi.id, cycleId: cyc.cycleId, appraisalId,
+    peers };
 }

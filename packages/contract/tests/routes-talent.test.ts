@@ -20,6 +20,10 @@ const TALENT_ROUTE_IDS = [
   // Task 3: objectives and KPIs
   "listObjectives", "createObjective", "getObjective", "updateObjective",
   "listKpis", "createKpi", "getKpi", "updateKpi", "addKpiReading",
+  // Task 4: appraisal cycles and reviews
+  "listAppraisalCycles", "createAppraisalCycle", "getAppraisalCycle",
+  "updateAppraisalCycle", "openAppraisalCycle", "listAppraisals",
+  "getAppraisal", "nominatePeers", "saveReview", "listMyPeerReviews",
 ];
 
 describe("TALENT_ROUTES", () => {

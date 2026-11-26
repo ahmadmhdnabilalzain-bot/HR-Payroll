@@ -22,7 +22,9 @@ interface ScaleRow {
 /** A scale is in use while settings or an appraisal cycle name it. */
 const SELECT = `SELECT s.id, s.name, s.levels, s.status, s.created_at,
   (EXISTS (SELECT 1 FROM talent_settings t WHERE t.company_id =
-     s.company_id AND t.body->>'skillScaleId' = s.id::text)) AS in_use
+     s.company_id AND t.body->>'skillScaleId' = s.id::text)
+   OR EXISTS (SELECT 1 FROM appraisal_cycles c WHERE c.company_id =
+     s.company_id AND c.rating_scale_id = s.id)) AS in_use
   FROM rating_scales s WHERE s.company_id = $1`;
 
 const toScale = (r: ScaleRow): RatingScale => ({ id: r.id, name: r.name,

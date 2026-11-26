@@ -19,4 +19,21 @@ export const talentErrors = {
   OWNER_REQUIRED: "Choose the employee who owns this item.",
   PARENT_INVALID: "The parent objective must exist and share the same " +
     "period.",
+  CYCLE_NOT_DRAFT: "This cycle has been opened and can no longer be " +
+    "edited.",
+  CYCLE_NOT_OPEN: "This cycle is not open for reviews.",
+  NO_PARTICIPANTS: "No active employee matches this cycle's " +
+    "participants.",
+  REVIEW_KIND_DISABLED: "This kind of review is turned off for this " +
+    "cycle.",
+  REVIEW_SUBMITTED: "This review was already submitted and cannot be " +
+    "changed.",
+  REVIEW_INCOMPLETE: "Answer every rating question before you submit.",
+  ANSWER_INVALID: "An answer does not match the cycle's questions.",
+  PEER_INVALID: "Peers must be active colleagues with a login, not the " +
+    "person reviewed or their manager.",
+  PEER_COUNT: "Too many peers for this cycle.",
+  PEER_ALREADY_SUBMITTED: "This peer has already submitted a review and " +
+    "cannot be removed.",
+  SCALE_RETIRED: "The rating scale is retired. Choose an active scale.",
 };

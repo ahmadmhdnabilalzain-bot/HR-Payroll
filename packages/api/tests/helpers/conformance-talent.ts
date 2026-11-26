@@ -87,11 +87,43 @@ async function okrFlow(f: TalentFlowCtx): Promise<void> {
   await hit("listObjectives", emp, c);
 }
 
+/** Task 4: a cycle, a self review and a peer review. */
+async function appraisalFlow(f: TalentFlowCtx, scaleId: string) {
+  const { hit, owner, emp, c } = f;
+  const peer = await staff(f, 2);
+  const cy = await hit("createAppraisalCycle", owner, c, {}, {
+    name: "H1", periodStart: "2026-01-01", periodEnd: "2026-06-30",
+    ratingScaleId: scaleId, selfReview: true,
+    peerReview: { enabled: true, maxPeers: 2 },
+    questions: [{ id: "q1", text: "Quality", kind: "rating",
+      appliesTo: ["self", "manager", "peer"] }],
+    participants: { allActive: true } });
+  const id = cy.body.id as string;
+  await hit("updateAppraisalCycle", owner, c, { id }, { name: "2026 H1" });
+  await hit("listAppraisalCycles", emp, c);
+  await hit("getAppraisalCycle", emp, c, { id });
+  await hit("openAppraisalCycle", owner, c, { id });
+  const l = await hit("listAppraisals", emp, c, {}, undefined,
+    { query: `?cycleId=${id}` });
+  const a = l.body.items[0].id as string;
+  await hit("nominatePeers", owner, c, { id: a },
+    { peerEmployeeIds: [peer.id] });
+  const answers = [{ questionId: "q1", rating: 2 }];
+  await hit("saveReview", emp, c, { id: a, kind: "self" },
+    { submit: true, answers });
+  await hit("saveReview", peer.token, c, { id: a, kind: "peer" },
+    { submit: true, answers });
+  await hit("listMyPeerReviews", peer.token, c);
+  await hit("getAppraisal", emp, c, { id: a });
+  return { cycleId: id, appraisalId: a };
+}
+
 /** One happy-path call per Plan 10 route, in a working order. */
 export async function talentFlow(fin: TalentFlowIn): Promise<void> {
   const me = await staff(fin, 1);
   const f: TalentFlowCtx = { ...fin, emp: me.token, employeeId: me.id };
-  await settingsFlow(f);
+  const scaleId = await settingsFlow(f);
   await orgFlow(f);
   await okrFlow(f);
+  await appraisalFlow(f, scaleId);
 }

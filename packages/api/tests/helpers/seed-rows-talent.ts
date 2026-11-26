@@ -56,10 +56,35 @@ async function seedOkrs(admin: Db, c: string, user: string, emp: string) {
     [rowId(c, "15"), c, kpi, user, AT]);
 }
 
+async function seedAppraisals(admin: Db, c: string, user: string,
+  emp: string) {
+  const cyc = rowId(c, "16");
+  const a = rowId(c, "17");
+  await admin.query(
+    `INSERT INTO appraisal_cycles (id, company_id, name, period_start,
+       period_end, status, rating_scale_id, self_review, peer_review,
+       questions, participants, due_dates, created_by, created_at)
+     VALUES ($1, $2, 'Seed', '2026-01-01', '2026-06-30', 'draft', $3,
+       true, '{"enabled":false,"maxPeers":1}', '[]', '{"allActive":true}',
+       '{}', $4, $5)`, [cyc, c, rowId(c, "10"), user, AT]);
+  await admin.query(
+    `INSERT INTO appraisals (id, company_id, cycle_id, employee_id)
+     VALUES ($1, $2, $3, $4)`, [a, c, cyc, emp]);
+  await admin.query(
+    `INSERT INTO appraisal_peers (company_id, appraisal_id,
+       peer_employee_id, status) VALUES ($1, $2, $3, 'removed')`,
+    [c, a, emp]);
+  await admin.query(
+    `INSERT INTO appraisal_reviews (id, company_id, appraisal_id, kind,
+       author_user_id, status, answers_enc) VALUES ($1, $2, $3, 'self', $4,
+       'draft', 'x')`, [rowId(c, "18"), c, a, user]);
+}
+
 /** One row per Plan 10 tenant table (tenancy suite). */
 export async function seedTalentRows(admin: Db, c: string, user: string,
   emp: string): Promise<void> {
   await seedSettings(admin, c, user);
   await seedSkills(admin, c, user, emp);
   await seedOkrs(admin, c, user, emp);
+  await seedAppraisals(admin, c, user, emp);
 }

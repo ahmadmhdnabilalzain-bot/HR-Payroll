@@ -21,4 +21,5 @@ export const TALENT_AUDIT_CHECKS: Record<string, Check> = {
   // The reading's date (not its value) and whether a goal was checked in.
   asOf: (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v),
   goalCheckIn: (v) => typeof v === "boolean",
+  participantCount: (v) => Number.isSafeInteger(v),
 };
