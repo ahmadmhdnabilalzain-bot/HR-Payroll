@@ -11,6 +11,10 @@ export const TALENT_ID_KIND: Record<string, string | null> = {
   getSkillsMatrix: null,
   listSuccessionPlans: null,
   getSuccessionPlan: "succession",
+  listObjectives: null,
+  getObjective: "objective",
+  listKpis: null,
+  getKpi: "kpi",
 };
 
 /** Query strings Plan 10's GET routes need. */
@@ -19,6 +23,8 @@ export const TALENT_QUERY: Record<string, string> = {};
 /** Talent kind to the `TalentSeeded` field holding its fixture id. */
 const FIXTURE: Record<string, keyof TalentSeeded> = {
   succession: "successionId",
+  objective: "objectiveId",
+  kpi: "kpiId",
 };
 
 export const TALENT_KINDS = Object.keys(FIXTURE);
@@ -30,8 +36,11 @@ export function talentIdFor(kind: string, t: TalentSeeded): string {
 }
 
 /** Who may open each talent fixture (others get 404). */
-export function talentVisible(role: Role, _kind: string): boolean {
-  return role === "owner" || role === "hr";
+export function talentVisible(role: Role, kind: string): boolean {
+  if (role === "owner" || role === "hr") return true;
+  // The company objective is public; the KPI is report's (the employee
+  // user, the manager's direct report).
+  return kind === "objective" || kind === "kpi";
 }
 
 /** Values only owner and hr may receive. */

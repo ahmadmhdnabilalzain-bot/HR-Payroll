@@ -13,6 +13,10 @@ export interface TalentSeeded {
   skillId: string;
   /** A succession plan with report as a candidate (owner and hr). */
   successionId: string;
+  /** A company objective for 2026 Q1 (visible to everyone). */
+  objectiveId: string;
+  /** An employee-level KPI owned by report (baseline 0, target 200). */
+  kpiId: string;
 }
 
 export async function must(p: Promise<{ status: number; text: string;
@@ -55,5 +59,13 @@ export async function seedTalent(ctx: Ctx, s: Seeded)
     title: "Seed lead", requiredSkills: [{ skillId: skill.id, level: 4 }],
     candidates: [{ employeeId: s.emp.report, readiness: "ready-later",
       note: READINESS_SENTINEL }] }), 201);
-  return { scaleId: scale.id, skillId: skill.id, successionId: plan.id };
+  const obj = await must(hit(s.hr, "POST", "/v1/objectives", {
+    title: "Grow revenue", level: "company",
+    period: { year: 2026, quarter: 1 } }), 201);
+  const kpi = await must(hit(s.employee, "POST", "/v1/kpis", {
+    title: "Invoices sent", unit: "count", direction: "increase",
+    baseline: "0", target: "200", period: { year: 2026, quarter: 1 } }),
+  201);
+  return { scaleId: scale.id, skillId: skill.id, successionId: plan.id,
+    objectiveId: obj.id, kpiId: kpi.id };
 }

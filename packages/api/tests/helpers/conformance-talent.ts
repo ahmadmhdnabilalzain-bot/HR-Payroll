@@ -67,10 +67,31 @@ async function orgFlow(f: TalentFlowCtx): Promise<string> {
   return k.body.id as string;
 }
 
+/** Task 3: objectives and KPIs. */
+async function okrFlow(f: TalentFlowCtx): Promise<void> {
+  const { hit, owner, emp, c } = f;
+  const period = { year: 2026, quarter: 1 };
+  const o = await hit("createObjective", owner, c, {}, {
+    title: "Grow", level: "company", period });
+  await hit("updateObjective", owner, c, { id: o.body.id },
+    { description: "More" });
+  const k = await hit("createKpi", emp, c, {}, { title: "Calls",
+    unit: "count", direction: "increase", baseline: "0", target: "10",
+    objectiveId: o.body.id, period });
+  await hit("updateKpi", emp, c, { id: k.body.id }, { target: "20" });
+  await hit("addKpiReading", emp, c, { id: k.body.id }, { value: "5",
+    asOf: "2026-02-01" });
+  await hit("getKpi", emp, c, { id: k.body.id });
+  await hit("listKpis", emp, c);
+  await hit("getObjective", emp, c, { id: o.body.id });
+  await hit("listObjectives", emp, c);
+}
+
 /** One happy-path call per Plan 10 route, in a working order. */
 export async function talentFlow(fin: TalentFlowIn): Promise<void> {
   const me = await staff(fin, 1);
   const f: TalentFlowCtx = { ...fin, emp: me.token, employeeId: me.id };
   await settingsFlow(f);
   await orgFlow(f);
+  await okrFlow(f);
 }

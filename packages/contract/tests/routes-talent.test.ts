@@ -17,6 +17,9 @@ const TALENT_ROUTE_IDS = [
   "getOrgChart", "listSkills", "createSkill", "updateSkill",
   "putEmployeeSkill", "getSkillsMatrix", "listSuccessionPlans",
   "createSuccessionPlan", "getSuccessionPlan", "updateSuccessionPlan",
+  // Task 3: objectives and KPIs
+  "listObjectives", "createObjective", "getObjective", "updateObjective",
+  "listKpis", "createKpi", "getKpi", "updateKpi", "addKpiReading",
 ];
 
 describe("TALENT_ROUTES", () => {

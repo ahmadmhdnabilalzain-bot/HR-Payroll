@@ -7,6 +7,9 @@ export const TALENT_IDS = {
   scale: "00000000-0000-4000-8000-000000000a01",
   skill: "00000000-0000-4000-8000-000000000a02",
   succession: "00000000-0000-4000-8000-000000000a03",
+  objective: "00000000-0000-4000-8000-000000000a04",
+  kpi: "00000000-0000-4000-8000-000000000a05",
+  reading: "00000000-0000-4000-8000-000000000a06",
 } as const;
 
 const AT = "2026-03-01T08:00:00Z";
@@ -44,6 +47,23 @@ const orgChart = { asOf: "2026-03-01", roots: [IDS.employee],
     departmentName: "Ops", managerId: null, directReportCount: 0,
     depth: 0 }], brokenLinks: [] };
 
+const kpiSummary = { id: TALENT_IDS.kpi, title: "Invoices sent",
+  unit: "count", direction: "increase", baseline: "0", target: "200",
+  current: "50", progress: 25, owner: person,
+  objectiveId: TALENT_IDS.objective, goalId: null,
+  period: { year: 2026, quarter: 1 }, status: "active",
+  lastReadingOn: "2026-03-01" };
+
+const kpi = { ...kpiSummary, readings: [{ id: TALENT_IDS.reading,
+  value: "50", asOf: "2026-03-01", note: null, authorUserId: IDS.user,
+  at: AT }], createdBy: IDS.user, createdAt: AT };
+
+const objective = { id: TALENT_IDS.objective, title: "Grow revenue",
+  description: null, level: "company", departmentId: null,
+  employeeId: null, owner: null, period: { year: 2026, quarter: 1 },
+  parentId: null, status: "active", progress: 25,
+  keyResults: [kpiSummary], createdBy: IDS.user, createdAt: AT };
+
 /** One valid example per Plan 10 response schema. */
 export const TALENT_EXAMPLES: Readonly<Record<string, unknown>> = {
   TalentSettings: { ...TALENT_DEFAULTS, version: 0,
@@ -61,4 +81,8 @@ export const TALENT_EXAMPLES: Readonly<Record<string, unknown>> = {
       skillId: TALENT_IDS.skill, selfLevel: 3, confirmedLevel: null }] }] },
   SuccessionPlan: succession,
   SuccessionPlanList: { items: [succession] },
+  Objective: objective,
+  ObjectiveList: { items: [objective] },
+  Kpi: kpi,
+  KpiList: { items: [kpiSummary] },
 };

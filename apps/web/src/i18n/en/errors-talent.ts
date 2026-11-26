@@ -9,4 +9,14 @@ export const talentErrors = {
   RATING_NOT_IN_SCALE: "Choose a value from the rating scale.",
   CANDIDATE_INVALID: "Each candidate must be an active employee, listed " +
     "once, and not the current holder.",
+  PERIOD_MISMATCH: "A key result must have the same period as its " +
+    "objective.",
+  GOAL_OWNER_MISMATCH: "The goal must belong to the KPI's owner.",
+  READING_IN_FUTURE: "A reading cannot be dated in the future.",
+  KPI_NO_PROGRESS: "This KPI has no progress yet, so no goal check-in " +
+    "can be made.",
+  KPI_CLOSED: "This KPI is closed. Reopen it to add readings.",
+  OWNER_REQUIRED: "Choose the employee who owns this item.",
+  PARENT_INVALID: "The parent objective must exist and share the same " +
+    "period.",
 };

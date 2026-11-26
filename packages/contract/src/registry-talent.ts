@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import * as okr from "./okr";
 import * as org from "./org";
 import * as skills from "./skills";
 import * as settings from "./talent-settings";
@@ -23,4 +24,7 @@ export const TALENT_SCHEMAS: Readonly<Record<string, z.ZodType>> = {
     "EmployeeSkillPut", "EmployeeSkill", "SkillsMatrix", "SkillGap",
     "SuccessionPlanCreate", "SuccessionPlanUpdate", "SuccessionPlan",
     "SuccessionPlanList"]),
+  ...named(okr, ["OkrPeriod", "ObjectiveCreate", "ObjectiveUpdate",
+    "KpiCreate", "KpiUpdate", "KpiReadingCreate", "KpiReading",
+    "KpiSummary", "Kpi", "KpiList", "Objective", "ObjectiveList"]),
 };
