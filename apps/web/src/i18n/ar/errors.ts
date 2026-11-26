@@ -192,4 +192,6 @@ export const errors: ArOf<typeof en> = {
   MATCH_TAKEN: "تمت مطابقة هذا الشراء مع فاتورة أخرى بالفعل.",
   ALREADY_MATCHED: "تمت مطابقة هذه الفاتورة بالفعل.",
   NOT_MATCHED: "هذه الفاتورة غير مطابقة.",
+  POSSIBLE_DUPLICATE_PURCHASE:
+    "قد يكون هذا المستند مسجلاً كمشترى؛ أكّد أنه ليس مكرراً.",
 };

@@ -27,4 +27,6 @@ export const MatchRequest = z.object({ vatDocumentId: Id });
 export const CreatePurchaseRequest = z.object({
   categoryId: Id,
   taxDate: IsoDate.optional(),
+  /** Needed when a purchase may already hold this invoice (audited). */
+  confirmNotDuplicate: z.literal(true).optional(),
 });

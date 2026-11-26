@@ -130,17 +130,33 @@ function purchaseOf(r: EinvRow, categoryId: string, taxDate?: string)
   return d;
 }
 
+/**
+ * Input VAT must not count twice (review I2): a purchase that may
+ * already be this invoice (an exact or likely suggestion, such as an
+ * imported expense from the same supplier) needs an explicit confirm.
+ */
+async function refuseLikelyDuplicate(ctx: Ctx, r: EinvRow): Promise<void> {
+  const s = await suggestionsOf(ctx.tx, ctx.tenant!.companyId, r);
+  if (s.length === 0) return;
+  throw new ApiError("POSSIBLE_DUPLICATE_PURCHASE", undefined,
+    { vatDocumentIds: s.map((x) => x.vatDocumentId) });
+}
+
 /** A purchase made from the invoice by a person; claimed VAT undecided. */
 export async function createPurchase(ctx: ReqCtx<{ categoryId: string;
-  taxDate?: string }, unknown, { id: string }>): Promise<EInvoice> {
+  taxDate?: string; confirmNotDuplicate?: true }, unknown,
+  { id: string }>): Promise<EInvoice> {
   const r = await locked(ctx);
   if (TAKEN.includes(r.match_status ?? "")) {
     throw new ApiError("ALREADY_MATCHED");
   }
+  const confirmed = ctx.body.confirmNotDuplicate === true;
+  if (!confirmed) await refuseLikelyDuplicate(ctx, r);
   const doc = await insertVatDocument(ctx, purchaseOf(r,
     ctx.body.categoryId, ctx.body.taxDate), "einvoice-received", r.id);
   const out = await setMatch(ctx, r.id, "created", doc.id);
   await vatAudit(ctx.tx, auditOf(ctx, "einvoice.purchase-created",
-    "einvoice", r.id, { vatDocumentId: doc.id }));
+    "einvoice", r.id, { vatDocumentId: doc.id,
+      ...(confirmed ? { duplicateConfirmed: true } : {}) }));
   return out;
 }

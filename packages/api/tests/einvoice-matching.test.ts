@@ -1,8 +1,17 @@
 import { routeById } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
-import { canonical, einvWorld, type EinvWorld } from "./helpers/einv";
+import {
+  ADDRESS,
+  canonical,
+  einvWorld,
+  type EinvWorld,
+} from "./helpers/einv";
 import { ALL_NONE } from "./helpers/returns-world";
-import { asUser } from "./helpers/seed-vat";
+import type { FakeEInvoiceProvider } from
+  "../src/einvoicing/fake-provider";
+import { seedCompany } from "./helpers/seed";
+import { asUser, seedVatWithClaim } from "./helpers/seed-vat";
+import { makeApp } from "./helpers/test-app";
 import { purchase } from "./helpers/vat-docs";
 
 const ME = { scheme: "0235", id: "1000000000" };
@@ -72,13 +81,24 @@ describe("received e-invoice matching", () => {
   });
 
   it("create_purchase_from_invoice", async () => {
-    const { w } = await world("em4", { number: "SUP-9" });
+    const { w, purchaseId } = await world("em4", { number: "SUP-9" });
     const inv = (await w.hr("GET", "/v1/einvoices?direction=inbound")).body
       .items[0].id;
-    const r = await act(w, inv, "create-purchase",
-      { categoryId: w.v.categories.stdPurchases });
+    const cat = { categoryId: w.v.categories.stdPurchases };
+    const refused = await act(w, inv, "create-purchase", cat);
+    expect(refused.status).toBe(409);
+    expect(refused.body.error).toMatchObject({
+      code: "POSSIBLE_DUPLICATE_PURCHASE",
+      detail: { vatDocumentIds: [purchaseId] } });
+    const r = await act(w, inv, "create-purchase", { ...cat,
+      confirmNotDuplicate: true });
     expect(r.status, r.text).toBe(200);
     expect(r.body.matchStatus).toBe("created");
+    const a = await asUser(w.ctx, w.s, w.s.owner)("GET",
+      "/v1/audit-events?limit=10");
+    expect(a.body.items.find((e: { action: string }) =>
+      e.action === "einvoice.purchase-created").data)
+      .toMatchObject({ duplicateConfirmed: true });
     const d = await w.hr("GET", `/v1/vat/documents/${r.body.vatDocumentId}`);
     expect(d.body).toMatchObject({ direction: "purchase", claimedVat: null,
       source: "einvoice-received", sourceRef: inv, documentNumber: "SUP-9",
@@ -106,12 +126,38 @@ describe("received e-invoice matching", () => {
     const items = (await w.hr("GET", "/v1/einvoices?direction=inbound"))
       .body.items;
     expect(items).toHaveLength(2);
-    const cat = { categoryId: w.v.categories.stdPurchases };
+    const cat = { categoryId: w.v.categories.stdPurchases,
+      confirmNotDuplicate: true };
     expect((await act(w, items[0].id, "create-purchase", cat)).status)
       .toBe(200);
     const dup = await act(w, items[1].id, "create-purchase", cat);
     expect(dup.body.error.code).toBe("VAT_DOCUMENT_DUPLICATE");
   });
+
+  it("expense import and the supplier's e-invoice: refused (I2)",
+    async () => {
+      const ctx = await makeApp({ start: "2026-11-26T08:00:00.000Z" });
+      const s = await seedCompany(ctx, "emi2");
+      const v = await seedVatWithClaim(ctx, s);
+      const w = { hr: asUser(ctx, s, s.hr),
+        fake: ctx.deps.einvoiceProvider as FakeEInvoiceProvider,
+        sync: () => asUser(ctx, s, s.hr)("POST", "/v1/einvoices/sync") };
+      await w.hr("POST", "/v1/vat/documents/import-expenses",
+        { from: "2026-10-01", to: "2026-10-31" });
+      w.fake.deliver(ME, { messageId: "m-cafe", receivedAt: "x",
+        payload: canonical(OWN, { number: "CAFE-77",
+          issueDate: "2026-10-15", transactionDate: "2026-10-15",
+          supplier: { name: "Cafe", trn: "100000000000011",
+            tradeLicenceNumber: null, address: ADDRESS } }) });
+      await w.sync();
+      const inv = (await w.hr("GET", "/v1/einvoices?direction=inbound"))
+        .body.items[0].id;
+      const r = await w.hr("POST", `/v1/einvoices/${inv}/create-purchase`,
+        { categoryId: v.categories.stdPurchases });
+      expect(r.body.error.code).toBe("POSSIBLE_DUPLICATE_PURCHASE");
+      const docs = await w.hr("GET", "/v1/vat/documents?direction=purchase");
+      expect(docs.body.items).toHaveLength(1);
+    });
 
   it("create_purchase_in_filed_period_409", async () => {
     const { w } = await world("em6", { number: "SUP-Q3",

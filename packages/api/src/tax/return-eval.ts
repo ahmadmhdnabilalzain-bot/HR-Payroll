@@ -8,6 +8,10 @@ import { computeVat201, type VatPeriod } from "@payroll/engine";
 import { canonicalJson, sha256Hex } from "../audit/canonical";
 import type { Db } from "../db/db";
 import { ApiError } from "../http/errors";
+import {
+  MATCH_DATE_WINDOW_DAYS,
+  MATCH_GROSS_TOLERANCE_FILS,
+} from "../einvoicing/match";
 import { mismatchedDocuments } from "./employee-expense";
 import type { DocRow } from "./ledger-read";
 import { hashView, toReturnView, toVat201Input } from "./to-engine";
@@ -27,6 +31,28 @@ export interface Evaluated {
   docIds: string[];
   hash: string;
   docs: DocRow[];
+}
+
+const DAY_MS = 86_400_000;
+
+/** Two active purchases of one supplier TRN that may be one invoice. */
+function doubleCount(docs: readonly DocRow[]): boolean {
+  const buys = docs.filter((d) => d.direction === "purchase" &&
+    d.counterparty_trn !== null);
+  return buys.some((a, i) => buys.slice(i + 1).some((b) =>
+    a.counterparty_trn === b.counterparty_trn &&
+    Math.abs(Date.parse(a.tax_date) - Date.parse(b.tax_date)) / DAY_MS <=
+      MATCH_DATE_WINDOW_DAYS &&
+    absDiff(BigInt(a.net) + BigInt(a.vat), BigInt(b.net) + BigInt(b.vat))
+      <= MATCH_GROSS_TOLERANCE_FILS));
+}
+
+const absDiff = (x: bigint, y: bigint) => (x > y ? x - y : y - x);
+
+/** Product warnings beside the engine's (never a decision). */
+function apiWarnings(docs: readonly DocRow[]): ReturnResult["warnings"] {
+  return doubleCount(docs) ? [{ code: "POSSIBLE_DOUBLE_COUNT", box: "9",
+    periodStart: null }] : [];
 }
 
 /** Active documents with a tax date in the period, in a stable order. */
@@ -50,7 +76,8 @@ export async function evaluate(tx: Db, companyId: string,
   const mismatches = await mismatchedDocuments(tx, companyId, ids);
   const result: ReturnResult = { ...toReturnView(v),
     completeness: v.status, problems: v.problems,
-    warnings: v.warnings, notComputed: v.notComputed,
+    warnings: [...v.warnings, ...apiWarnings(docs)],
+    notComputed: v.notComputed,
     decision17Mismatches: mismatches, documentCount: docs.length };
   // Decision 17 outcomes feed the checklist, so they are hashed too.
   return { result, docIds: ids, docs, hash: sha256Hex(canonicalJson({

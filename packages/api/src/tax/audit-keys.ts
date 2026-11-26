@@ -26,6 +26,7 @@ export const TAX_AUDIT_CHECKS: Record<string, Check> = {
   duplicates: isInt,
   unreadable: isInt,
   format: oneOf(["json", "csv"]),
+  duplicateConfirmed: (v) => v === true,
   /** Which export (named apart from Plan 8's `kind`). */
   exportOf: oneOf(["return", "documents"]),
 };

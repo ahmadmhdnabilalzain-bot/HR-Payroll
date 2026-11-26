@@ -210,6 +210,17 @@ describe("VAT periods and returns", () => {
       .toBe("PERIOD_OVERLAPS_FILED");
   });
 
+  it("possible double counting is a warning (I2)", async () => {
+    const w = await returnsWorld("dbl");
+    await w.hr("POST", "/v1/vat/documents", purchase(
+      w.v.categories.stdPurchases, { documentNumber: "EXP-x-0",
+        counterpartyName: "Same supplier", issueDate: "2026-08-13",
+        claimedVat: "5.00" }));
+    const r = await w.compute();
+    expect(r.body.warnings).toContainEqual({ code: "POSSIBLE_DOUBLE_COUNT",
+      box: "9", periodStart: null });
+  });
+
   it("filed_row_immutable", async () => {
     const w = await returnsWorld("imm");
     const c = await w.completeQ3();

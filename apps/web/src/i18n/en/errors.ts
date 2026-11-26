@@ -202,4 +202,6 @@ export const errors = {
   MATCH_TAKEN: "This purchase is already matched to another invoice.",
   ALREADY_MATCHED: "This invoice is already matched.",
   NOT_MATCHED: "This invoice is not matched.",
+  POSSIBLE_DUPLICATE_PURCHASE:
+    "A purchase may already hold this invoice; confirm it is not a duplicate.",
 } satisfies EnNamespace;
