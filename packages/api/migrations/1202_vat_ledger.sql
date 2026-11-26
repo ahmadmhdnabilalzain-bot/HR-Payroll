@@ -52,10 +52,17 @@ CREATE UNIQUE INDEX vat_documents_source
 CREATE UNIQUE INDEX vat_documents_sale_number
   ON vat_documents (company_id, document_number)
   WHERE direction = 'sale' AND status = 'active';
-CREATE UNIQUE INDEX vat_documents_purchase_number
-  ON vat_documents (company_id, lower(counterparty_name),
-    coalesce(counterparty_trn, ''), document_number)
-  WHERE direction = 'purchase' AND status = 'active';
+-- A purchase is one supplier invoice: its TRN and number when the
+-- supplier has a TRN (the name may be spelt differently), else the
+-- lower-cased name and number.
+CREATE UNIQUE INDEX vat_documents_purchase_trn_number
+  ON vat_documents (company_id, counterparty_trn, document_number)
+  WHERE direction = 'purchase' AND status = 'active'
+    AND counterparty_trn IS NOT NULL;
+CREATE UNIQUE INDEX vat_documents_purchase_name_number
+  ON vat_documents (company_id, lower(counterparty_name), document_number)
+  WHERE direction = 'purchase' AND status = 'active'
+    AND counterparty_trn IS NULL;
 CREATE INDEX vat_documents_tax_date ON vat_documents (company_id, tax_date);
 
 ALTER TABLE vat_documents ENABLE ROW LEVEL SECURITY;

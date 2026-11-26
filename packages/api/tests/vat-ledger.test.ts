@@ -125,6 +125,26 @@ describe("VAT ledger", () => {
     expect(other.status, other.text).toBe(201);
   });
 
+  it("one TRN and number is one purchase, whatever the name (I3)",
+    async () => {
+      const r = await post(purchase(v.categories.stdPurchases, {
+        counterpartyName: "Supplier L.L.C." }));
+      expect(r.body.error.code).toBe("VAT_DOCUMENT_DUPLICATE");
+      const named = await post(purchase(v.categories.stdPurchases, {
+        documentNumber: "P-N", counterpartyTrn: null,
+        counterpartyName: "No TRN Shop" }));
+      expect(named.status, named.text).toBe(201);
+      const again = await post(purchase(v.categories.stdPurchases, {
+        documentNumber: "P-N", counterpartyTrn: null,
+        counterpartyName: "no trn shop" }));
+      expect(again.body.error.code).toBe("VAT_DOCUMENT_DUPLICATE");
+      const p = await post(purchase(v.categories.stdPurchases, {
+        documentNumber: "P-T" }));
+      const edit = await hr()("PATCH", `/v1/vat/documents/${p.body.id}`,
+        { documentNumber: "P-1", counterpartyName: "Renamed LLC" });
+      expect(edit.body.error.code).toBe("VAT_DOCUMENT_DUPLICATE");
+    });
+
   it("update_rechecks_and_refuses_duplicates", async () => {
     const r = await post(sale(v.categories.stdSales, {
       documentNumber: "S-7" }));

@@ -36,8 +36,10 @@ export async function numberTaken(tx: Db, companyId: string, id: string,
         AND document_number = $3`, [companyId, id, d.documentNumber])
     : await tx.query(`SELECT 1 FROM vat_documents WHERE company_id = $1
         AND id <> $2 AND status = 'active' AND direction = 'purchase'
-        AND document_number = $3 AND lower(counterparty_name) = lower($4)
-        AND coalesce(counterparty_trn, '') = coalesce($5, '')`,
+        AND document_number = $3 AND (CASE WHEN $5::text IS NULL
+          THEN counterparty_trn IS NULL
+            AND lower(counterparty_name) = lower($4)
+          ELSE counterparty_trn = $5 END)`,
     [companyId, id, d.documentNumber, d.counterpartyName,
       d.counterpartyTrn]);
   return rows.length > 0;
