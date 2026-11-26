@@ -268,6 +268,25 @@ describe("inbound e-invoices", () => {
     expect(g.body.taxDataReported).toBe(true);
   });
 
+  for (const bad of ["maybe", {}, { taxDataReported: "yes" }, null]) {
+    it(`status ${JSON.stringify(bad)} keeps the state, with a finding (N6)`,
+      async () => {
+        const w = await einvWorld(`ei-n6-${JSON.stringify(bad).length}`);
+        const c = await w.create();
+        await w.send(c.body.id, "a");
+        w.fake.statusOverride = bad;
+        const r = await w.sync();
+        expect(r.body).toMatchObject({ statusUpdates: 0,
+          problems: ["PROVIDER_STATUS_INVALID"] });
+        const g = await w.hr("GET", `/v1/einvoices/${c.body.id}`);
+        expect(g.body.taxDataReported).toBeNull();
+        w.fake.statusOverride = undefined;
+        w.fake.reported = true;
+        expect((await w.sync()).body).toMatchObject({ statusUpdates: 1,
+          problems: [] });
+      });
+  }
+
   it("overdue_feeds_exposure", async () => {
     const w = await einvWorld("ei7", { start: "2027-08-01T08:00:00.000Z" });
     const c = await w.create({ transactionDate: "2027-07-01",

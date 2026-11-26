@@ -147,9 +147,11 @@ export const SendHeaders = z.object({
  * cursor was kept (re-review N3). SYNC_STALLED: the cursor could not
  * move (more than asked for, a cursor that could not be stored, or a
  * full page of repeats), so later messages may wait (re-review N5).
+ * PROVIDER_STATUS_INVALID: a status answer could not be read, so that
+ * invoice's reporting state was left as it was (re-review N6).
  */
 export const SyncProblem = z.enum(["PROVIDER_RESPONSE_INVALID",
-  "SYNC_STALLED"]);
+  "SYNC_STALLED", "PROVIDER_STATUS_INVALID"]);
 export type SyncProblem = z.infer<typeof SyncProblem>;
 
 export const SyncResult = z.object({

@@ -24,6 +24,8 @@ export class FakeEInvoiceProvider implements EInvoiceProvider {
   cursorOverride: unknown = undefined;
   /** Test hook: the next `messages` value returned, whatever the inbox. */
   messagesOverride: unknown = undefined;
+  /** Test hook: the next status() answer, whatever `reported` says. */
+  statusOverride: unknown = undefined;
   private readonly byKey = new Map<string, SendResult>();
   private n = 0;
 
@@ -51,6 +53,9 @@ export class FakeEInvoiceProvider implements EInvoiceProvider {
   }
 
   async status(_sender: ParticipantRef, _messageId: string) {
+    if (this.statusOverride !== undefined) {
+      return this.statusOverride as { taxDataReported: boolean | null };
+    }
     return { taxDataReported: this.reported };
   }
 

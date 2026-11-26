@@ -1,5 +1,6 @@
 import type { EInvoiceCanonical, SyncResult } from "@payroll/contract";
 import { SAFE_TEXT } from "@payroll/contract";
+import { z } from "zod";
 import { canonicalJson, sha256Hex } from "../audit/canonical";
 import { parseAed, tinFromTrn } from "@payroll/engine";
 import type { Db } from "../db/db";
@@ -111,26 +112,38 @@ async function storeOne(ctx: Ctx, element: unknown,
   return "received";
 }
 
+/** Strict: anything else leaves the stored state alone (N6). */
+const StatusAnswer = z.object({ taxDataReported: z.boolean().nullable() })
+  .strict();
+
+interface Refresh { updated: number; invalid: boolean }
+
 async function refreshReported(tx: Db, companyId: string,
-  provider: EInvoiceProvider, me: ParticipantRef): Promise<number> {
+  provider: EInvoiceProvider, me: ParticipantRef): Promise<Refresh> {
   const rows = await tx.query<{ id: string; provider_message_id: string }>(
     `SELECT id, provider_message_id FROM einvoices WHERE company_id = $1
      AND direction = 'outbound' AND status = 'accepted'
      AND tax_data_reported IS NULL ORDER BY id`, [companyId]);
-  let n = 0;
+  const out: Refresh = { updated: 0, invalid: false };
   for (const r of rows) {
+    let answer: unknown;
     try {
-      const s = await provider.status(me, r.provider_message_id);
-      if (s.taxDataReported === null) continue;
-      await tx.query(`UPDATE einvoices SET tax_data_reported = $3
-        WHERE company_id = $1 AND id = $2`,
-      [companyId, r.id, s.taxDataReported === true]);
-      n += 1;
+      answer = await provider.status(me, r.provider_message_id);
     } catch {
       continue;
     }
+    const s = StatusAnswer.safeParse(answer);
+    if (!s.success) {
+      out.invalid = true;
+      continue;
+    }
+    if (s.data.taxDataReported === null) continue;
+    await tx.query(`UPDATE einvoices SET tax_data_reported = $3
+      WHERE company_id = $1 AND id = $2`,
+    [companyId, r.id, s.data.taxDataReported]);
+    out.updated += 1;
   }
-  return n;
+  return out;
 }
 
 interface Page { list: unknown[]; stalled: boolean; moved: boolean }
@@ -220,8 +233,10 @@ export async function syncInbound(ctx: Ctx): Promise<SyncResult> {
   if (page.stalled || await repeatedPage(ctx, out, page)) {
     out.problems.push("SYNC_STALLED");
   }
-  out.statusUpdates = await refreshReported(ctx.tx, c,
+  const refresh = await refreshReported(ctx.tx, c,
     ctx.deps.einvoiceProvider, me);
+  out.statusUpdates = refresh.updated;
+  if (refresh.invalid) out.problems.push("PROVIDER_STATUS_INVALID");
   await vatAudit(ctx.tx, auditOf(ctx, "einvoice.received", "einvoice",
     null, { received: out.received, duplicates: out.duplicates,
       unreadable: out.unreadable,
