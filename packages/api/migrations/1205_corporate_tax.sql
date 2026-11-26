@@ -1,6 +1,7 @@
 -- Plan 12: corporate tax worksheets. The company's accounting figures
--- are sealed with the company key (inputs_enc, Ruling 14); results are
--- worked out on read and never stored.
+-- are sealed with the company key (inputs_enc, Ruling 14). A draft's
+-- result is worked out on read; finalising stores it (result_json),
+-- and a final row never changes again (trigger).
 
 CREATE TABLE ct_worksheets (
   id uuid PRIMARY KEY,
@@ -10,14 +11,31 @@ CREATE TABLE ct_worksheets (
   status text NOT NULL CHECK (status IN ('draft', 'final')),
   version integer NOT NULL CHECK (version >= 0),
   inputs_enc text,
+  result_json jsonb,
   created_by uuid NOT NULL,
   created_at timestamptz NOT NULL,
   updated_at timestamptz NOT NULL,
   UNIQUE (company_id, period_start),
   UNIQUE (company_id, id),
   CHECK (period_start <= period_end),
-  CHECK (status <> 'final' OR inputs_enc IS NOT NULL)
+  CHECK (status <> 'final' OR (inputs_enc IS NOT NULL AND
+    result_json IS NOT NULL))
 );
+
+CREATE FUNCTION ct_worksheets_final() RETURNS trigger
+  LANGUAGE plpgsql SET search_path = pg_catalog
+  AS $$
+BEGIN
+  IF OLD.status = 'final' THEN
+    RAISE EXCEPTION 'corporate tax worksheet % is final', OLD.id;
+  END IF;
+  RETURN NEW;
+END
+$$;
+
+CREATE TRIGGER ct_worksheets_final
+  BEFORE UPDATE ON ct_worksheets
+  FOR EACH ROW EXECUTE FUNCTION ct_worksheets_final();
 
 ALTER TABLE ct_worksheets ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ct_worksheets FORCE ROW LEVEL SECURITY;

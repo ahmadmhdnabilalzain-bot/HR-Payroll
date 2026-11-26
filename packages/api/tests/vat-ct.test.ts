@@ -1,6 +1,7 @@
 import { CT_NOTE, routeById, TAX_NOT_ADVICE } from "@payroll/contract";
 import { beforeAll, describe, expect, it } from "vitest";
 import { seedCompany, type Seeded } from "./helpers/seed";
+import { withTenant } from "../src/db/tenant";
 import { asUser } from "./helpers/seed-vat";
 import { makeApp } from "./helpers/test-app";
 
@@ -115,6 +116,23 @@ describe("corporate tax worksheet", () => {
     const list = await hr()("GET", BASE);
     expect(list.body.items.length).toBeGreaterThan(4);
   });
+
+  it("a final worksheet keeps its stored result; its row is fixed (I5)",
+    async () => {
+      const c = await create("2031-01-01", "2031-12-31");
+      await put(c.body.id, inputs(), 0);
+      const f = await asUser(ctx, s, s.owner)("POST",
+        `${BASE}/${c.body.id}/finalise`);
+      const [row] = await ctx.deps.db.query<{ result_json: unknown }>(
+        "SELECT result_json FROM ct_worksheets WHERE id = $1", [c.body.id]);
+      expect(row?.result_json).toEqual(f.body.result);
+      const g = await hr()("GET", `${BASE}/${c.body.id}`);
+      expect(g.body.result).toEqual(f.body.result);
+      const upd = withTenant(ctx.deps.db, { companyId: s.companyId,
+        userId: null }, (tx) => tx.query(
+        "UPDATE ct_worksheets SET version = 9 WHERE id = $1", [c.body.id]));
+      await expect(upd).rejects.toThrow(/final/);
+    });
 
   it("ct_audit_no_profit", async () => {
     const r = await asUser(ctx, s, s.owner)("GET",

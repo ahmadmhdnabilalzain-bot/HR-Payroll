@@ -32,6 +32,7 @@ interface CtRow {
   status: CtWorksheet["status"];
   version: number;
   inputs_enc: string | null;
+  result_json: CtWorksheet["result"];
 }
 
 const ZERO: CtWorksheetInputs = { accountingProfit: "0.00",
@@ -74,7 +75,8 @@ async function view(ctx: Ctx, r: CtRow): Promise<CtWorksheet> {
       r.inputs_enc);
   return { id: r.id, periodStart: r.period_start, periodEnd: r.period_end,
     status: r.status, version: r.version, inputs,
-    result: inputs === null ? null : resultOf(r, inputs), note: CT_NOTE,
+    result: r.status === "final" ? r.result_json
+      : inputs === null ? null : resultOf(r, inputs), note: CT_NOTE,
     disclaimer: TAX_NOT_ADVICE };
 }
 
@@ -162,9 +164,14 @@ export async function finaliseCt(ctx: ReqCtx<unknown, unknown,
   const r = await loadRow(ctx, ctx.params.id, true);
   if (r.status === "final") throw new ApiError("CT_FINAL");
   if (r.inputs_enc === null) throw new ApiError("CT_NO_INPUTS");
+  const inputs = await openJson<CtWorksheetInputs>(ctx, TABLE, COLUMN,
+    r.id, r.inputs_enc);
+  // The finalised figures are stored: a later pack or engine change
+  // never alters a worksheet the owner finalised (review I5).
   await ctx.tx.query(`UPDATE ct_worksheets SET status = 'final',
-      updated_at = $3 WHERE company_id = $1 AND id = $2`,
-  [ctx.tenant!.companyId, r.id, ctx.deps.now().toISOString()]);
+      result_json = $4, updated_at = $3 WHERE company_id = $1 AND id = $2`,
+  [ctx.tenant!.companyId, r.id, ctx.deps.now().toISOString(),
+    JSON.stringify(resultOf(r, inputs))]);
   await vatAudit(ctx.tx, auditOf(ctx, "ct.worksheet.finalised",
     "ct-worksheet", r.id, {}));
   return getCt(ctx);
