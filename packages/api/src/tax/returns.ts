@@ -111,9 +111,20 @@ async function draftOf(ctx: Ctx, id: string) {
     end: locked.period_end } };
 }
 
+/**
+ * The stored period must still be a period of the profile's calendar
+ * (review I6): else the draft is stale and is computed again.
+ */
+function assertCalendar(profile: VatProfile, row: ReturnRow): void {
+  if (periodOf(profile, row.period_start).end !== row.period_end) {
+    throw new ApiError("RETURN_STALE");
+  }
+}
+
 export async function putInputs(ctx: ReqCtx<VatReturnInputs, unknown,
   { id: string }>): Promise<VatReturn> {
   const { profile, row, period } = await draftOf(ctx, ctx.params.id);
+  assertCalendar(profile, row);
   return recompute(ctx, profile, period, row, ctx.body);
 }
 
@@ -132,8 +143,9 @@ function checkFiledOn(filedOn: string, row: ReturnRow, today: string) {
 export async function markFiled(ctx: ReqCtx<{ filedOn: string;
   ftaReference: string }, unknown, { id: string }>): Promise<VatReturn> {
   const c = ctx.tenant!.companyId;
-  const { row, period } = await draftOf(ctx, ctx.params.id);
+  const { profile, row, period } = await draftOf(ctx, ctx.params.id);
   await assertNoFiledOverlap(ctx.tx, c, period);
+  assertCalendar(profile, row);
   checkFiledOn(ctx.body.filedOn, row, dubaiDate(ctx.deps.now()));
   const now = await evaluate(ctx.tx, c, period, row.inputs);
   if (now.hash !== row.snapshot_hash) throw new ApiError("RETURN_STALE");

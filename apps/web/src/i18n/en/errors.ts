@@ -204,4 +204,6 @@ export const errors = {
   NOT_MATCHED: "This invoice is not matched.",
   POSSIBLE_DUPLICATE_PURCHASE:
     "A purchase may already hold this invoice; confirm it is not a duplicate.",
+  CALENDAR_OVERLAPS_FILED:
+    "This calendar would split a period already marked filed.",
 } satisfies EnNamespace;

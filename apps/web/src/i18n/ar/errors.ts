@@ -194,4 +194,5 @@ export const errors: ArOf<typeof en> = {
   NOT_MATCHED: "هذه الفاتورة غير مطابقة.",
   POSSIBLE_DUPLICATE_PURCHASE:
     "قد يكون هذا المستند مسجلاً كمشترى؛ أكّد أنه ليس مكرراً.",
+  CALENDAR_OVERLAPS_FILED: "سيقسم هذا التقويم فترة مسجلة كمقدّمة.",
 };

@@ -221,6 +221,41 @@ describe("VAT periods and returns", () => {
       box: "9", periodStart: null });
   });
 
+  it("a draft from an old calendar cannot be filed or changed (I6)",
+    async () => {
+      const w = await returnsWorld("i6a");
+      const c = await w.completeQ3();
+      const p = await w.owner("PUT", "/v1/tax-profile", { ...vatProfile({
+        periodMonths: 1 }), expectedVersion: 1 });
+      expect(p.status, p.text).toBe(200);
+      expect(codeOf(await w.markFiled(c.body.id))).toBe("RETURN_STALE");
+      expect(codeOf(await w.putInputs(c.body.id))).toBe("RETURN_STALE");
+    });
+
+  it("months covered by a filed quarter list as filed (I6)", async () => {
+    const w = await returnsWorld("i6b");
+    const c = await w.completeQ3();
+    await w.markFiled(c.body.id);
+    await w.owner("PUT", "/v1/tax-profile", { ...vatProfile({
+      periodMonths: 1 }), expectedVersion: 1 });
+    const r = await w.hr("GET", "/v1/vat/periods?from=2026-07-01" +
+      "&to=2026-10-31");
+    expect(r.body.items.map((x: { status: string; returnId: string }) =>
+      [x.status, x.returnId])).toEqual([
+      ["marked-filed", c.body.id], ["marked-filed", c.body.id],
+      ["marked-filed", c.body.id], ["open", null]]);
+  });
+
+  it("a calendar that splits a filed return is refused (I6)", async () => {
+    const w = await returnsWorld("i6c");
+    const c = await w.completeQ3();
+    await w.markFiled(c.body.id);
+    const r = await w.owner("PUT", "/v1/tax-profile", { ...vatProfile({
+      firstPeriodStart: "2026-02-01" }), expectedVersion: 1 });
+    expect(r.status).toBe(409);
+    expect(codeOf(r)).toBe("CALENDAR_OVERLAPS_FILED");
+  });
+
   it("filed_row_immutable", async () => {
     const w = await returnsWorld("imm");
     const c = await w.completeQ3();

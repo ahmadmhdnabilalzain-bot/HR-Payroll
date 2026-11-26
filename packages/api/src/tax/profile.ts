@@ -5,7 +5,7 @@ import {
   type TaxProfileBody,
   type TaxProfileUpdate,
 } from "@payroll/contract";
-import { tinFromTrn } from "@payroll/engine";
+import { tinFromTrn, vatPeriods } from "@payroll/engine";
 import { canonicalJson } from "../audit/canonical";
 import type { Db } from "../db/db";
 import type { ReqCtx } from "../http/context";
@@ -86,6 +86,29 @@ async function checkMapping(tx: Db, companyId: string,
   }
 }
 
+/**
+ * A new calendar may not cut a filed return (review I6): every new
+ * period touching a filed return lies inside it.
+ */
+async function checkCalendar(tx: Db, companyId: string,
+  before: TaxProfile, body: TaxProfileBody): Promise<void> {
+  const first = body.firstPeriodStart;
+  const months = body.periodMonths;
+  if (first === null || months === null) return;
+  if (first === before.firstPeriodStart && months === before.periodMonths) {
+    return;
+  }
+  const filed = await tx.query<{ period_start: string; period_end: string }>(
+    `SELECT period_start, period_end FROM vat_returns WHERE company_id = $1
+     AND status = 'marked-filed'`, [companyId]);
+  for (const f of filed) {
+    const cut = (first > f.period_start && first <= f.period_end) ||
+      vatPeriods(first, months, f.period_start, f.period_end).some((x) =>
+        x.start < f.period_start || x.end > f.period_end);
+    if (cut) throw new ApiError("CALENDAR_OVERLAPS_FILED");
+  }
+}
+
 function changedKeys(before: TaxProfileBody, after: TaxProfileBody) {
   return (Object.keys(after) as (keyof TaxProfileBody)[]).filter((k) =>
     canonicalJson(before[k] ?? null) !== canonicalJson(after[k] ?? null))
@@ -117,6 +140,7 @@ export async function putTaxProfile(ctx: ReqCtx<TaxProfileUpdate>)
     throw new ApiError("TAX_PROFILE_VERSION_CONFLICT");
   }
   await checkMapping(ctx.tx, c, body.expenseCategoryMap);
+  await checkCalendar(ctx.tx, c, before, body);
   const ok = await write(ctx.tx, c, expectedVersion, body, ctx.user!.id,
     ctx.deps.now().toISOString());
   if (!ok) throw new ApiError("TAX_PROFILE_VERSION_CONFLICT");
