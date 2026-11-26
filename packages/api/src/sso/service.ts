@@ -12,6 +12,7 @@ import { ApiError } from "../http/errors";
 import { inviteAccept, linkIdentity, loginUser } from "./accounts";
 import { IdTokenError, ISSUER_OK, verifyIdToken } from "./id-token";
 import { identityFromClaims, orgOf, type Identity } from "./identity";
+import { limitLinkStart, limitLoginStart } from "./start-limit";
 import { consumeState, createState } from "./states";
 
 type P = { provider: SsoProvider };
@@ -29,6 +30,11 @@ async function startFor(ctx: ReqCtx, p: SsoProvider,
   intent: "login" | "invite" | "link",
   extra: { userId?: string; inviteToken?: string }, run: ReqCtx["enter"]) {
   const uri = redirectUri(ctx, p);
+  const now = ctx.deps.now();
+  // Re-review R2: counted in its own transaction (it commits on 429).
+  await run(NO_TENANT, (tx) => intent === "link"
+    ? limitLinkStart(tx, extra.userId!, now)
+    : limitLoginStart(tx, ctx.clientAddress ?? null, now));
   const s = await run(NO_TENANT, (tx) => createState(tx, ctx.deps, p,
     intent, extra));
   return { authorizeUrl: ctx.deps.channels.oidc.authorizeUrl(p, {

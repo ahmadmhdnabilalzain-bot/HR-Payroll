@@ -21,6 +21,8 @@ export interface Config {
   chromePath: string | null;
   /** CHROME_NO_SANDBOX=1: Chrome's sandbox off (needed as root). */
   chromeNoSandbox: boolean;
+  /** Proxies appending to X-Forwarded-For (TRUSTED_PROXY_COUNT, 0). */
+  trustedProxyCount: number;
   /**
    * JOBS_LIST_DATABASE_URL: a role that reads every company past RLS
    * (payroll_backup), for jobs that visit every tenant.
@@ -35,6 +37,14 @@ function masterKey(text: string | undefined): Uint8Array {
   const key = ok ? Buffer.from(text, "base64") : Buffer.alloc(0);
   if (key.length !== 32) throw new Error(KEY_MESSAGE);
   return new Uint8Array(key);
+}
+
+function proxyCount(v: string | undefined): number {
+  const n = Number(v ?? "0");
+  if (!Number.isInteger(n) || n < 0 || n > 5) {
+    throw new Error("TRUSTED_PROXY_COUNT must be a whole number from 0 to 5");
+  }
+  return n;
 }
 
 /** Pure: the environment is passed in (only main.ts reads it). */
@@ -62,5 +72,6 @@ export function loadConfig(env: Record<string, string | undefined>)
     chromeNoSandbox: env.CHROME_NO_SANDBOX === "1",
     jobsListUrl: env.JOBS_LIST_DATABASE_URL === undefined ||
       env.JOBS_LIST_DATABASE_URL === "" ? null
-      : env.JOBS_LIST_DATABASE_URL };
+      : env.JOBS_LIST_DATABASE_URL,
+    trustedProxyCount: proxyCount(env.TRUSTED_PROXY_COUNT) };
 }

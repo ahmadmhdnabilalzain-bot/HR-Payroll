@@ -61,6 +61,8 @@ export interface ReqCtx<B = any, Q = any, P = any, H = any> {
   rawBody?: string | undefined;
   /** Any request header by lower-case name (signature, Basic auth). */
   rawHeader?: (name: string) => string | undefined;
+  /** The caller's address (trusted X-Forwarded-For or socket), or null. */
+  clientAddress?: string | null;
   /**
    * Registers an undo for a side effect outside the transaction (a
    * blob written); it runs only if the request fails (rollback).
@@ -209,11 +211,31 @@ async function runCleanups(c: Context<Env>, deps: AppDeps) {
   }
 }
 
+/**
+ * With N trusted proxies, the address the outermost one saw is the Nth
+ * entry from the right of X-Forwarded-For; with none, the socket's.
+ */
+export function clientAddressOf(xff: string | undefined,
+  socket: string | null, trusted: number): string | null {
+  if (trusted <= 0) return socket;
+  const hops = (xff ?? "").split(",").map((x) => x.trim())
+    .filter((x) => x !== "");
+  return hops[hops.length - trusted] ?? null;
+}
+
+function socketAddress(c: Context<Env>): string | null {
+  const env = c.env as { incoming?: { socket?: { remoteAddress?: string } } }
+    | undefined;
+  return env?.incoming?.socket?.remoteAddress ?? null;
+}
+
 function base(c: Context<Env>, deps: AppDeps, v: Validated) {
   const { db: _db, ...handlerDeps } = deps;
   const onFailure = (undo: Cleanup) => c.get("cleanups").push(undo);
   return { deps: handlerDeps, requestId: c.get("requestId"), onFailure,
-    ...v, rawHeader: (name: string) => c.req.header(name) };
+    ...v, rawHeader: (name: string) => c.req.header(name),
+    clientAddress: clientAddressOf(c.req.header("x-forwarded-for"),
+      socketAddress(c), deps.trustedProxyCount) };
 }
 
 async function run(c: Context<Env>, def: RouteDef, deps: AppDeps,

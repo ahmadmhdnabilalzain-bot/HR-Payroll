@@ -292,26 +292,42 @@ describe("SSO with OpenID Connect", () => {
       expect(u!.locked_until).not.toBeNull();
     });
 
-  it("M9: SSO starts are limited; expired states are purged",
-    async () => {
-      const ctx = await makeApp();
-      const exp = new Date(ctx.clock.now.getTime() + 600_000).toISOString();
-      await db(ctx, `INSERT INTO sso_states (state_hash, provider, intent,
-        nonce, code_verifier_enc, expires_at) SELECT 'h' || g, 'google',
-        'login', 'n', 'v', $1 FROM generate_series(1, 300) g`, [exp]);
-      const r = await call(ctx.app, null, null, "POST",
-        "/v1/auth/sso/google/start", { intent: "login" });
-      expect(r.status).toBe(429);
-      ctx.clock.advance(2 * 86400_000);
-      const { JOBS } = await import("../src/jobs/jobs");
-      const purge = JOBS.find((j) => j.name === "channel-purge")!;
-      const { db: _d, ...deps } = ctx.deps;
-      const out = await purge.run((t, fn) => withTenant(ctx.deps.db, t, fn),
-        deps);
-      expect(out.states).toBe(300);
-      expect((await call(ctx.app, null, null, "POST",
-        "/v1/auth/sso/google/start", { intent: "login" })).status).toBe(200);
-    });
+  it("R2: SSO starts are limited per address and per user", async () => {
+    const ctx = await makeApp();
+    const a = await signup(ctx.app, "ssor2");
+    const m = await enableMfa(ctx.app, ctx.clock, a);
+    const start = (ip: string) => ctx.app.request(
+      "/v1/auth/sso/google/start", { method: "POST", headers: {
+        "content-type": "application/json", "x-forwarded-for": ip },
+      body: JSON.stringify({ intent: "login" }) });
+    const codes: number[] = [];
+    for (let i = 0; i < 300; i++) codes.push((await start("1.1.1.1")).status);
+    expect(codes.filter((c) => c === 200).length).toBe(20);
+    expect(codes.at(-1)).toBe(429);
+    // Another address and a signed-in link start are not blocked.
+    expect((await start("9.9.9.9")).status).toBe(200);
+    expect((await call(ctx.app, m.token, null, "POST",
+      "/v1/me/sso-identities/google/link")).status).toBe(200);
+    // A spoofed extra hop does not change the address the proxy saw.
+    expect((await start("6.6.6.6, 1.1.1.1")).status).toBe(429);
+    ctx.clock.advance(61_000);
+    expect((await start("1.1.1.1")).status).toBe(200);
+  });
+
+  it("M9: expired states are purged", async () => {
+    const ctx = await makeApp();
+    const exp = new Date(ctx.clock.now.getTime() + 600_000).toISOString();
+    await db(ctx, `INSERT INTO sso_states (state_hash, provider, intent,
+      nonce, code_verifier_enc, expires_at) SELECT 'h' || g, 'google',
+      'login', 'n', 'v', $1 FROM generate_series(1, 300) g`, [exp]);
+    ctx.clock.advance(2 * 86400_000);
+    const { JOBS } = await import("../src/jobs/jobs");
+    const purge = JOBS.find((j) => j.name === "channel-purge")!;
+    const { db: _d, ...deps } = ctx.deps;
+    const out = await purge.run((t, fn) => withTenant(ctx.deps.db, t, fn),
+      deps);
+    expect(out.states).toBe(300);
+  });
 
   it("M2: the callback needs the start's browser binding", async () => {
     const ctx = await makeApp();

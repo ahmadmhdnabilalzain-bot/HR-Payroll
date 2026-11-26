@@ -26,7 +26,8 @@ async function main(): Promise<void> {
     process.stdout.write(`${JSON.stringify(line)}\n`);
   const app = createApp(systemDeps(db, cfg.masterKey,
     fsBlobStore(cfg.receiptsDir), { channels: buildChannelPorts(cfg),
-      pdf: letterRenderer(cfg, log) }));
+      pdf: letterRenderer(cfg, log),
+      trustedProxyCount: cfg.trustedProxyCount }));
   serve({ fetch: app.fetch, port: cfg.port });
   process.stdout.write(`${JSON.stringify({ event: "listening",
     port: cfg.port, migrations: "skipped (serve-only)" })}\n`);

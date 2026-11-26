@@ -739,3 +739,16 @@ first (a fast-forward: main already held this branch).
   before `dmarc=fail`, inside a comment, quoted, with a quoted `;`, the
   Postmark sample shape, and a `receiver=` inside a comment.
 - R10: with email-in configured and `INBOUND_EMAIL_AUTHSERV_ID` unset, the config loader refuses to start when `NODE_ENV=production` and `check-env.mjs` reports it (the image sets `NODE_ENV=production`); elsewhere `main.ts` logs a `config.warning`. Tests in `main.test.ts` and `check-env.test.mjs`.
+- R2 (one global SSO start limit locked every tenant out): the
+  global count in `createState` is gone. `sso/start-limit.ts` counts
+  per minute in a new global table `sso_start_counters` (migration
+  `1316`; added to `GLOBAL_TABLES` and the RLS catalog test):
+  anonymous login and invite starts per client address (20; the bucket
+  holds a SHA-256 of the address), signed-in link starts per user (20),
+  and a service-wide ceiling of 6000 for anonymous starts only, which
+  never blocks a link start. The client address is the entry
+  `TRUSTED_PROXY_COUNT` places from the right of X-Forwarded-For (new
+  config, 0 to 5, default 0: the socket address). Test: 300 starts
+  from one address get 20 through; another address and a link start
+  still pass; a spoofed extra left-hand hop changes nothing; the
+  window resets after a minute.

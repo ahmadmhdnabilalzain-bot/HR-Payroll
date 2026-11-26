@@ -85,6 +85,8 @@ export async function makeApp(opts: AppOpts = {}) {
     receiptReader: opts.reader ?? nullReceiptReader,
     channels: fakes.ports,
     pdf: opts.pdf ?? textPdfRenderer(),
+    // Tests send X-Forwarded-For as if one proxy were in front.
+    trustedProxyCount: 1,
   };
   const app = createApp(deps, opts.subjects === undefined ? {}
     : { subjects: opts.subjects });

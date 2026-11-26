@@ -37,6 +37,11 @@ export interface AppDeps {
   channels: ChannelPorts;
   /** Letter PDFs (headless Chrome, or unavailable). */
   pdf: PdfRenderer;
+  /**
+   * Proxies in front of the API that append to X-Forwarded-For (0: use
+   * the socket address). Re-review R2.
+   */
+  trustedProxyCount: number;
 }
 
 /** What handlers get: everything but the raw database. */
@@ -49,6 +54,7 @@ export const PRODUCTION_PASSWORD_COST = { N: 65536 };
 export interface SystemExtras {
   channels?: ChannelPorts;
   pdf?: PdfRenderer;
+  trustedProxyCount?: number;
 }
 
 /** The real clock, ids, randomness and stdout JSON log. */
@@ -71,5 +77,6 @@ export function systemDeps(db: Db, kek: Uint8Array, blobs: BlobStore,
     channels: extra.channels ?? notConfiguredPorts({
       publicApiBaseUrl: null, publicAppBaseUrl: null }),
     pdf: extra.pdf ?? unavailableRenderer(),
+    trustedProxyCount: extra.trustedProxyCount ?? 0,
   };
 }
