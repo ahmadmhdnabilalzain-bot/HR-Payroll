@@ -196,6 +196,21 @@ describe("outbound e-invoices (fake provider)", () => {
       .error.code).toBe("VAT_DOCUMENT_LINKED");
   });
 
+  it("a sent invoice's document keeps every tax field (M3)", async () => {
+    const w = await einvWorld("eo-m3");
+    const c = await w.create();
+    const r = await w.send(c.body.id, "a");
+    const path = `/v1/vat/documents/${r.body.vatDocumentId}`;
+    for (const patch of [{ emirate: "AZ" }, { taxDate: "2026-11-21" },
+      { counterpartyTrn: null }, { documentNumber: "X-1" }]) {
+      const p = await w.hr("PATCH", path, patch);
+      expect(p.body.error?.code, JSON.stringify(patch))
+        .toBe("VAT_DOCUMENT_LINKED");
+    }
+    const ok = await w.hr("PATCH", path, { description: "noted" });
+    expect(ok.status, ok.text).toBe(200);
+  });
+
   it("issue_by_set and notes_present", async () => {
     const w = await einvWorld("eo10");
     const c = await w.create();

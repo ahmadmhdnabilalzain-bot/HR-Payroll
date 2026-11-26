@@ -13,7 +13,12 @@ import { editable, inputOf, prepare, type Prepared } from "./ledger";
 import { linkOf, loadVatDocument } from "./ledger-read";
 import { assertPeriodOpen } from "./periods-lock";
 
-const AMOUNT_KEYS = ["net", "vat", "direction", "kind", "categoryId"];
+/**
+ * The only fields a document linked to an e-invoice may change: the
+ * company's own claimed VAT and a note (review M3). Every tax field
+ * stays as the e-invoice the FTA holds.
+ */
+const FREE_WHEN_LINKED = ["claimedVat", "description"];
 
 function merged(base: VatDocumentInput, patch: VatDocumentUpdate)
   : VatDocumentInput {
@@ -77,7 +82,8 @@ export async function updateVatDocument(ctx: ReqCtx<VatDocumentUpdate,
   unknown, { id: string }>): Promise<VatDocument> {
   const c = ctx.tenant!.companyId;
   const patch = ctx.body;
-  const touches = Object.keys(patch).some((k) => AMOUNT_KEYS.includes(k));
+  const touches = Object.keys(patch).some((k) =>
+    !FREE_WHEN_LINKED.includes(k));
   const { profile, row } = await editable(ctx, ctx.params.id, touches);
   await assertPeriodOpen(ctx.tx, c, row.tax_date);
   const next = merged(inputOf(row), patch);
