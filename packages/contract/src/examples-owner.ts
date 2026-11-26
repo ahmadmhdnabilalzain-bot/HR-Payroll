@@ -4,6 +4,7 @@ import { REPLAY_STATEMENT } from "./owner/replay";
 import { COMPLIANCE_STATEMENT } from "./owner/compliance";
 import { VERIFY_STATEMENT } from "./owner/verification";
 import { RECOVERY_NOTE } from "./owner/corrections";
+import { EXPORT_DELIVERY_NOTE, LIABILITY_NOTE } from "./owner/reports";
 
 /** Plan 11 example ids. */
 const X = (n: string) => `00000000-0000-4000-8000-0000000011${n}`;
@@ -86,6 +87,44 @@ const CORRECTION_EXAMPLES = {
   PayCorrectionSummaryList: { items: [correctionSummary] },
 };
 
+const spec = { dataset: "payroll-register", columns: ["employeeNumber",
+  "gross"], filters: { periodMode: "last-closed-month" } };
+const info = { id: "gratuity-liability", label: "Gratuity liability",
+  columns: [{ id: "gratuity", label: "Gratuity", kind: "money" }],
+  notes: [LIABILITY_NOTE] };
+const definition = { id: X("04"), name: "Monthly register", spec,
+  status: "active", createdBy: IDS.user, createdAt: AT, updatedAt: AT };
+const cadence = { kind: "monthly", day: 5 };
+const schedule = { id: X("05"), definitionId: X("04"), cadence,
+  format: "csv", active: true, nextRunOn: "2026-12-05",
+  pausedReason: null, createdBy: IDS.user, createdAt: AT };
+const exp = { id: X("06"), definitionId: X("04"), scheduleId: null,
+  format: "csv", fileName: "report-2026-11-26-00000000.csv", rowCount: 1,
+  createdBy: IDS.user, createdAt: AT };
+const REPORT_EXAMPLES = {
+  DatasetInfo: info,
+  DatasetInfoList: { items: [info] },
+  ReportFilters: spec.filters,
+  ReportSpec: spec,
+  ReportResult: { dataset: "payroll-register",
+    columns: [{ id: "employeeNumber", label: "Employee number" },
+      { id: "gross", label: "Gross" }], rows: [["E-1", "9277.77"]],
+    notes: [], resolved: { fromPeriod: { year: 2026, month: 10 },
+      toPeriod: { year: 2026, month: 10 }, asOf: "2026-11-26" },
+    generatedAt: AT },
+  ReportDefinition: definition,
+  ReportDefinitionList: { items: [definition] },
+  ReportDefinitionCreate: { name: "Monthly register", spec },
+  ReportDefinitionUpdate: { status: "archived" },
+  ReportSchedule: schedule,
+  ReportScheduleList: { items: [schedule] },
+  ReportScheduleCreate: { definitionId: X("04"), cadence, format: "csv" },
+  ReportScheduleUpdate: { active: false },
+  ReportExport: exp,
+  ReportExportList: { items: [exp], deliveryNote: EXPORT_DELIVERY_NOTE },
+  ReportExportRequest: { format: "pdf" },
+};
+
 const REPLAY_EXAMPLES = {
   ReplayChange: change,
   ReplayRequest: { change },
@@ -131,4 +170,5 @@ export const OWNER_EXAMPLES: Readonly<Record<string, unknown>> = {
   VerificationKey: key,
   VerificationKeyList: { items: [key] },
   ...CORRECTION_EXAMPLES,
+  ...REPORT_EXAMPLES,
 };

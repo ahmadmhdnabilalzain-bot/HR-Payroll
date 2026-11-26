@@ -24,6 +24,22 @@ import {
 } from "./owner/corrections";
 import { PayRunCreateHeaders } from "./payroll";
 import {
+  DatasetInfoList,
+  ReportDefinition,
+  ReportDefinitionCreate,
+  ReportDefinitionList,
+  ReportDefinitionUpdate,
+  ReportExport,
+  ReportExportList,
+  ReportExportRequest,
+  ReportResult,
+  ReportSchedule,
+  ReportScheduleCreate,
+  ReportScheduleList,
+  ReportScheduleUpdate,
+  ReportSpec,
+} from "./owner/reports";
+import {
   KidParams,
   VerificationKey,
   VerificationKeyList,
@@ -117,6 +133,40 @@ const CORRECTIONS: readonly RouteDef[] = [
     response: FileContent, contentType: "text/csv", mfa: true }),
 ];
 
+/** Task 8: payroll reports, the builder and scheduled exports. */
+const REPORTS: readonly RouteDef[] = [
+  ten(PAYROLL, { id: "listReportDatasets", method: "GET",
+    path: "/v1/report-datasets", response: DatasetInfoList }),
+  ten(PAYROLL, { id: "runReport", method: "POST", path: "/v1/reports/run",
+    body: ReportSpec, response: ReportResult }),
+  ten(PAYROLL, { id: "listReportDefinitions", method: "GET",
+    path: "/v1/report-definitions", response: ReportDefinitionList }),
+  ten(PAYROLL, { id: "createReportDefinition", method: "POST",
+    path: "/v1/report-definitions", body: ReportDefinitionCreate,
+    response: ReportDefinition, status: 201 }),
+  ten(PAYROLL, { id: "updateReportDefinition", method: "PATCH",
+    path: "/v1/report-definitions/{id}", ...one,
+    body: ReportDefinitionUpdate, response: ReportDefinition }),
+  ten(PAYROLL, { id: "exportReport", method: "POST",
+    path: "/v1/report-definitions/{id}/exports", ...one,
+    body: ReportExportRequest, response: ReportExport, status: 201,
+    mfa: true }),
+  ten(PAYROLL, { id: "listReportExports", method: "GET",
+    path: "/v1/report-exports", response: ReportExportList }),
+  ten(PAYROLL, { id: "downloadReportExport", method: "GET",
+    path: "/v1/report-exports/{id}/download", ...one,
+    response: FileContent, contentType: "binary",
+    storedTypes: ["text/csv", "application/pdf"], mfa: true }),
+  ten(PAYROLL, { id: "listReportSchedules", method: "GET",
+    path: "/v1/report-schedules", response: ReportScheduleList }),
+  ten(PAYROLL, { id: "createReportSchedule", method: "POST",
+    path: "/v1/report-schedules", body: ReportScheduleCreate,
+    response: ReportSchedule, status: 201, mfa: true }),
+  ten(PAYROLL, { id: "updateReportSchedule", method: "PATCH",
+    path: "/v1/report-schedules/{id}", ...one, body: ReportScheduleUpdate,
+    response: ReportSchedule, mfa: true }),
+];
+
 /**
  * Plan 11 (owner view, pre-pay gate, reports and evidence). Joined
  * last to ROUTES; each task appends its routes here.
@@ -127,4 +177,5 @@ export const OWNER_ROUTES: readonly RouteDef[] = [
   ...DEADLINES,
   ...VERIFY,
   ...CORRECTIONS,
+  ...REPORTS,
 ];

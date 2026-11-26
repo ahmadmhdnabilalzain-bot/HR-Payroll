@@ -22,4 +22,11 @@ export const ownerErrors: Record<keyof typeof en, string> = {
   CORRECTION_NO_CHANGE: "لن يتغير شيء لبعض الموظفين. احذفهم أو غيّر " +
     "مبالغهم.",
   CHAIN_LOCKED: "سلسلة الموافقة هذه ثابتة ولا يمكن تغييرها.",
+  DEFINITION_ARCHIVED: "هذا التقرير مؤرشف. استعده أولاً.",
+  REPORT_COLUMN_UNKNOWN: "يطلب التقرير عموداً غير موجود.",
+  REPORT_RANGE_TOO_LONG: "يمكن أن يغطي التقرير 24 شهراً كحد أقصى.",
+  REPORT_TOO_LARGE: "يحتوي التقرير على صفوف كثيرة جداً. ضيّق عوامل " +
+    "التصفية.",
+  REPORT_TOO_LARGE_FOR_PDF: "التقرير طويل جداً لملف PDF. صدّره بصيغة " +
+    "CSV.",
 };

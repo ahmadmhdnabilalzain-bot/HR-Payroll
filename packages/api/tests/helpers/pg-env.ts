@@ -32,7 +32,11 @@ async function ensureRoles(admin: Db): Promise<void> {
     THEN CREATE ROLE ${OWNER} LOGIN CREATEROLE NOSUPERUSER; END IF;
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${RUNTIME}')
     THEN CREATE ROLE ${RUNTIME} LOGIN NOSUPERUSER NOBYPASSRLS; END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'payroll_jobs')
+    THEN CREATE ROLE payroll_jobs NOLOGIN BYPASSRLS; END IF;
   END $$`);
+  // Plan 11: the owner hands the due-schedule function to payroll_jobs.
+  await admin.exec(`GRANT payroll_jobs TO ${OWNER}`);
   await admin.exec(`GRANT CREATE ON DATABASE ${await dbName(admin)}
     TO ${OWNER}`);
 }

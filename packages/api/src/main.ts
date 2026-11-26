@@ -3,7 +3,9 @@
  * role in MIGRATE_DATABASE_URL) and serves (as the runtime role in
  * DATABASE_URL); `tsx src/main.ts migrate` only migrates;
  * `tsx src/main.ts purge-wfh` migrates, then deletes work-from-home
- * data past each company's retention (no scheduler). The runtime
+ * data past each company's retention (no scheduler); `tsx src/main.ts
+ * jobs` migrates, runs the due scheduled report exports once and exits
+ * (Plan 11; an external scheduler runs it, none is set up). The runtime
  * role must be granted payroll_app by the operator:
  *   GRANT payroll_app TO <runtime role> WITH INHERIT FALSE, SET TRUE;
  */
@@ -17,6 +19,7 @@ import { systemDeps } from "./deps";
 import { letterRenderer } from "./pdf/setup";
 import type { Db } from "./db/db";
 import { purgeAllCompanies } from "./db/wfh-purge-all";
+import { runDueExports } from "./db/report-jobs";
 import { fsBlobStore } from "./storage/fs-blob";
 
 async function runMigrations(cfg: Config): Promise<void> {
@@ -54,8 +57,13 @@ async function main(argv: string[]): Promise<void> {
   const log = (line: Record<string, unknown>) =>
     process.stdout.write(`${JSON.stringify(line)}\n`);
   const pdf = letterRenderer(cfg, log);
-  const app = createApp(systemDeps(db, cfg.masterKey, blobs, pdf,
-    cfg.verifyBaseUrl));
+  const deps = systemDeps(db, cfg.masterKey, blobs, pdf,
+    cfg.verifyBaseUrl);
+  if (argv[2] === "jobs") {
+    log({ event: "jobs-done", ...(await runDueExports(db, deps)) });
+    return db.close();
+  }
+  const app = createApp(deps);
   const server = serve({ fetch: app.fetch, port: cfg.port });
   const stop = () => {
     server.close();

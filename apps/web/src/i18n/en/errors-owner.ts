@@ -22,4 +22,11 @@ export const ownerErrors = {
   CORRECTION_NO_CHANGE: "Nothing would change for some employees. " +
     "Remove them or change their amounts.",
   CHAIN_LOCKED: "This approval chain is fixed and cannot be changed.",
+  DEFINITION_ARCHIVED: "This report is archived. Restore it first.",
+  REPORT_COLUMN_UNKNOWN: "The report asks for a column that does not " +
+    "exist.",
+  REPORT_RANGE_TOO_LONG: "A report can cover at most 24 months.",
+  REPORT_TOO_LARGE: "The report has too many rows. Narrow the filters.",
+  REPORT_TOO_LARGE_FOR_PDF: "The report is too long for a PDF. Export " +
+    "it as CSV.",
 };

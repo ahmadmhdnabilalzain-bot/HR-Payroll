@@ -20,10 +20,15 @@ export const OWNER_ID_KIND: Record<string, string | null> = {
   listCorrections: null,
   getCorrection: "correction",
   downloadCorrectionDelta: "correction",
+  listReportDatasets: null,
+  listReportDefinitions: null,
+  listReportExports: null,
+  downloadReportExport: "export",
+  listReportSchedules: null,
 };
 
 /** Kinds whose ids come from `ownerFixtures` (owner and hr only). */
-export const OWNER_KINDS = ["correction"];
+export const OWNER_KINDS = ["correction", "export"];
 
 /**
  * Plan 11 records for the leak test's company, after its run is
@@ -39,7 +44,16 @@ export async function ownerFixtures(ctx: { app: App }, s: Seeded,
           { code: "housing", amount: "1500.00" }] }] },
     { "idempotency-key": "leak-correction" });
   if (r.status !== 201) throw new Error(`correction ${r.status} ${r.text}`);
-  return { correction: r.body.id };
+  const as = (path: string, body: unknown) => call(ctx.app, s.hr.token,
+    s.companyId, "POST", path, body);
+  const d = await as("/v1/report-definitions", { name: "Register",
+    spec: { dataset: "payroll-register", columns: ["employeeName", "gross"],
+      filters: { periodMode: "fixed", fromPeriod: { year: 2026, month: 3 },
+        toPeriod: { year: 2026, month: 3 } } } });
+  const e = await as(`/v1/report-definitions/${d.body.id}/exports`,
+    { format: "csv" });
+  if (e.status !== 201) throw new Error(`export ${e.status} ${e.text}`);
+  return { correction: r.body.id, export: e.body.id };
 }
 
 export const OWNER_QUERY: Record<string, string> = {

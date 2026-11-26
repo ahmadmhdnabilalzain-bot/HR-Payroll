@@ -41,4 +41,19 @@ export async function seedOwnerRows(admin: Db, c: string, emp: string,
        base_payslip_ids, status, created_by, created_at)
      VALUES ($1, $2, $3, $3, 'other', 'x', '{}', '{}', 'cancelled', $4,
        $5)`, [rowId(c, "12"), c, run, emp, AT]);
+  const def = rowId(c, "13");
+  await admin.query(
+    `INSERT INTO report_definitions (id, company_id, name, spec, status,
+       created_by, created_at, updated_at) VALUES ($1, $2, 'r', '{}',
+       'active', $3, $4, $4)`, [def, c, emp, AT]);
+  await admin.query(
+    `INSERT INTO report_schedules (id, company_id, definition_id, cadence,
+       format, active, next_run_on, created_by, created_at)
+     VALUES ($1, $2, $3, '{}', 'csv', false, '2026-04-01', $4, $5)`,
+    [rowId(c, "14"), c, def, emp, AT]);
+  await admin.query(
+    `INSERT INTO report_exports (id, company_id, definition_id, run_on,
+       format, row_count, created_by, created_at)
+     VALUES ($1, $2, $3, '2026-03-01', 'csv', 0, $4, $5)`,
+    [rowId(c, "15"), c, def, emp, AT]);
 }

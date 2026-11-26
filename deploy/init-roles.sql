@@ -41,6 +41,12 @@ WHERE NOT EXISTS (
 SELECT format('CREATE ROLE payroll_app NOLOGIN')
 WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'payroll_app')
 \gexec
+-- Plan 11: owns the one function that lists due report schedules
+-- across companies (ids only); its only table grant is SELECT on
+-- report_schedules. BYPASSRLS needs a superuser to create.
+SELECT format('CREATE ROLE payroll_jobs NOLOGIN BYPASSRLS')
+WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'payroll_jobs')
+\gexec
 
 -- Attributes are re-stated on every run, so a drifted role is fixed.
 ALTER ROLE payroll_owner LOGIN NOSUPERUSER NOCREATEROLE NOCREATEDB
@@ -57,6 +63,8 @@ ALTER ROLE payroll_app NOLOGIN NOSUPERUSER NOCREATEROLE NOCREATEDB
 -- that SET ROLE (the API does it per transaction in withTenant).
 GRANT payroll_app TO payroll_runtime WITH INHERIT FALSE, SET TRUE;
 GRANT pg_read_all_data TO payroll_backup;
+-- The owner may hand the due-schedule function to payroll_jobs.
+GRANT payroll_jobs TO payroll_owner;
 
 -- The owner owns the database and its public schema. Nobody else may
 -- connect, create objects or use the schema unless granted.

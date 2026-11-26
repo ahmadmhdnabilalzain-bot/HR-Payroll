@@ -7,6 +7,7 @@ import { hrFlow } from "./conformance-hr";
 import {
   correctionFlow,
   deadlineFlow,
+  reportFlow,
   gateFlow,
   verifyFlow,
 } from "./conformance-owner";
@@ -87,6 +88,7 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
   await deadlineFlow(hit, owner, c);
   await verifyFlow(hit, owner, e.body.token, c);
   await correctionFlow(hit, owner, c, runId, emp);
+  await reportFlow(hit, owner, c);
   await timeFlow({ hit, owner, emp: e.body.token, c, empId: emp });
   await hrFlow(hit, { owner, ownerId: su.body.user.id, owner2,
     emp: e.body.token, empUserId: e.body.user.id, employeeId: emp, c });

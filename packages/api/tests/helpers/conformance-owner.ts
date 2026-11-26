@@ -61,6 +61,31 @@ export async function correctionFlow(hit: Hitter, owner: string,
   await hit("cancelCorrection", owner, c, { id });
 }
 
+/** Task 8: datasets, a run, a definition, exports and a schedule. */
+export async function reportFlow(hit: Hitter, owner: string, c: string)
+  : Promise<void> {
+  const spec = { dataset: "payroll-register", columns: ["employeeNumber",
+    "gross"], filters: { periodMode: "fixed", fromPeriod: { year: 2026,
+    month: 3 }, toPeriod: { year: 2026, month: 3 } } };
+  await hit("listReportDatasets", owner, c);
+  await hit("runReport", owner, c, {}, spec);
+  await hit("runReport", owner, c, {}, { ...spec, columns: ["nope"] });
+  const d = await hit("createReportDefinition", owner, c, {},
+    { name: "Register", spec });
+  const id = d.body.id as string;
+  await hit("updateReportDefinition", owner, c, { id }, { name: "Reg" });
+  await hit("listReportDefinitions", owner, c);
+  const e = await hit("exportReport", owner, c, { id }, { format: "csv" });
+  await hit("listReportExports", owner, c);
+  await hit("downloadReportExport", owner, c, { id: e.body.id });
+  const s = await hit("createReportSchedule", owner, c, {},
+    { definitionId: id, cadence: { kind: "weekly", weekday: 1 },
+      format: "pdf" });
+  await hit("updateReportSchedule", owner, c, { id: s.body.id },
+    { active: false });
+  await hit("listReportSchedules", owner, c);
+}
+
 /** Task 5, after the run is approved: calendar, filings and score. */
 export async function deadlineFlow(hit: Hitter, owner: string, c: string)
   : Promise<void> {
