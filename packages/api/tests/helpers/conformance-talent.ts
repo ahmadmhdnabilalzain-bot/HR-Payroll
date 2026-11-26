@@ -115,7 +115,26 @@ async function appraisalFlow(f: TalentFlowCtx, scaleId: string) {
     { submit: true, answers });
   await hit("listMyPeerReviews", peer.token, c);
   await hit("getAppraisal", emp, c, { id: a });
+  await calibrationFlow(f, id, a);
   return { cycleId: id, appraisalId: a };
+}
+
+/** Task 5: calibrate with copy, set the final, close. */
+async function calibrationFlow(f: TalentFlowCtx, id: string, a: string) {
+  const { hit, owner, c } = f;
+  await hit("startCalibration", owner, c, { id },
+    { copyManagerRatings: true });
+  await hit("getCalibration", owner, c, { id });
+  await hit("setFinalRating", owner, c, { id: a },
+    { rating: 2, reason: "Agreed in calibration" });
+  const all = await hit("listAppraisals", owner, c, {}, undefined,
+    { query: `?cycleId=${id}` });
+  for (const x of all.body.items as { id: string }[]) {
+    if (x.id === a) continue;
+    await hit("setFinalRating", owner, c, { id: x.id },
+      { rating: 1, reason: "Agreed" });
+  }
+  await hit("closeAppraisalCycle", owner, c, { id });
 }
 
 /** One happy-path call per Plan 10 route, in a working order. */

@@ -24,6 +24,26 @@ export interface TalentSeeded {
   appraisalId: string;
   /** Three peers with logins, nominated on that appraisal. */
   peers: Peer[];
+  /** The seeded cycle, closed: report's final 4 (CALIB_SENTINEL). */
+  closedCycleId: string;
+}
+
+/** A calibration reason: owner and hr only. */
+export const CALIB_SENTINEL = "CALIB-SENTINEL";
+
+/** Calibrates (no copy), sets finals (report 4, others 3), closes. */
+export async function closeSeeded(ctx: Ctx, s: Seeded, cycleId: string,
+  appraisals: Map<string, string>) {
+  const hit = talentHit(ctx, s);
+  await must(hit(s.hr, "POST", `/v1/appraisal-cycles/${cycleId}/calibrate`,
+    { copyManagerRatings: false }), 200);
+  for (const [emp, id] of appraisals) {
+    const own = emp === s.emp.report;
+    await must(hit(s.hr, "PUT", `/v1/appraisals/${id}/final-rating`, {
+      rating: own ? 4 : 3, reason: own ? CALIB_SENTINEL : "Agreed" }), 200);
+  }
+  await must(hit(s.owner, "POST", `/v1/appraisal-cycles/${cycleId}/close`),
+    200);
 }
 
 export interface Peer extends SeedUser {
@@ -129,7 +149,8 @@ export async function seedTalent(ctx: Ctx, s: Seeded)
   const appraisalId = cyc.appraisals.get(s.emp.report)!;
   await must(hit(s.manager, "PUT", `/v1/appraisals/${appraisalId}/peers`,
     { peerEmployeeIds: peers.map((p) => p.employeeId) }), 200);
+  await closeSeeded(ctx, s, cyc.cycleId, cyc.appraisals);
   return { scaleId: scale.id, skillId: skill.id, successionId: plan.id,
     objectiveId: obj.id, kpiId: kpi.id, cycleId: cyc.cycleId, appraisalId,
-    peers };
+    peers, closedCycleId: cyc.cycleId };
 }

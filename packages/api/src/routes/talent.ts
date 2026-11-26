@@ -1,6 +1,7 @@
 import type { AppDeps } from "../deps";
 import type { App } from "../http/context";
 import { registerTalentAppraisalRoutes } from "./talent-appraisals";
+import { registerTalentCalibrationRoutes } from "./talent-calibration";
 import { registerTalentOkrRoutes } from "./talent-okr";
 import { registerTalentOrgRoutes } from "./talent-org";
 import { registerTalentSettingsRoutes } from "./talent-settings";
@@ -11,4 +12,5 @@ export function registerTalentRoutes(app: App, deps: AppDeps): void {
   registerTalentOrgRoutes(app, deps);
   registerTalentOkrRoutes(app, deps);
   registerTalentAppraisalRoutes(app, deps);
+  registerTalentCalibrationRoutes(app, deps);
 }

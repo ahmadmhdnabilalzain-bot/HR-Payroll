@@ -1,5 +1,6 @@
 import type { RouteDef } from "./route-def";
 import { TALENT_APPRAISAL_ROUTES } from "./routes-talent-appraisals";
+import { TALENT_CALIBRATION_ROUTES } from "./routes-talent-calibration";
 import { TALENT_OKR_ROUTES } from "./routes-talent-okr";
 import { TALENT_ORG_ROUTES } from "./routes-talent-org";
 import { TALENT_SETTINGS_ROUTES } from "./routes-talent-settings";
@@ -10,4 +11,5 @@ export const TALENT_ROUTES: readonly RouteDef[] = [
   ...TALENT_ORG_ROUTES,
   ...TALENT_OKR_ROUTES,
   ...TALENT_APPRAISAL_ROUTES,
+  ...TALENT_CALIBRATION_ROUTES,
 ];

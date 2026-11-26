@@ -24,6 +24,9 @@ const TALENT_ROUTE_IDS = [
   "listAppraisalCycles", "createAppraisalCycle", "getAppraisalCycle",
   "updateAppraisalCycle", "openAppraisalCycle", "listAppraisals",
   "getAppraisal", "nominatePeers", "saveReview", "listMyPeerReviews",
+  // Task 5: calibration and close
+  "startCalibration", "getCalibration", "setFinalRating",
+  "closeAppraisalCycle",
 ];
 
 describe("TALENT_ROUTES", () => {

@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import * as appraisals from "./appraisals";
+import * as calibration from "./calibration";
 import * as okr from "./okr";
 import * as org from "./org";
 import * as skills from "./skills";
@@ -33,4 +34,6 @@ export const TALENT_SCHEMAS: Readonly<Record<string, z.ZodType>> = {
     "ReviewAnswer", "ReviewView", "PeerSummary", "AppraisalSummary",
     "AppraisalSummaryList", "Appraisal", "ReviewSave", "PeerNomination",
     "PeerTask", "PeerTaskList"]),
+  ...named(calibration, ["CalibrateRequest", "FinalRatingSet",
+    "CalibrationRow", "Calibration"]),
 };

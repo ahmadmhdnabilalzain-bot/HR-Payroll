@@ -36,4 +36,7 @@ export const talentErrors = {
   PEER_ALREADY_SUBMITTED: "This peer has already submitted a review and " +
     "cannot be removed.",
   SCALE_RETIRED: "The rating scale is retired. Choose an active scale.",
+  CYCLE_NOT_CALIBRATING: "This cycle is not in calibration.",
+  FINAL_RATINGS_MISSING: "Set a final rating for every person before " +
+    "closing the cycle.",
 };

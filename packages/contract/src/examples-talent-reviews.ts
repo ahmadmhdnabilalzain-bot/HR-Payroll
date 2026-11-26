@@ -1,3 +1,4 @@
+import { CALIBRATION_NOTE } from "./calibration";
 import { IDS } from "./examples-people";
 
 /** Example ids for Plan 10's appraisal records. All invented. */
@@ -46,4 +47,14 @@ export const REVIEW_EXAMPLES: Readonly<Record<string, unknown>> = {
   PeerTaskList: { items: [{ appraisalId: REVIEW_IDS.appraisal,
     cycleId: REVIEW_IDS.cycle, cycleName: "2026 review", employee: person,
     status: "none", dueDate: null }] },
+  Calibration: { cycleId: REVIEW_IDS.cycle, status: "calibration",
+    scale: levels, rows: [{ appraisalId: REVIEW_IDS.appraisal,
+      employee: person, departmentId: null, departmentName: null,
+      manager: null, selfRating: 2, managerRating: 2, peerMean: null,
+      finalRating: 2, finalReason: "Manager rating" }],
+    distribution: [{ value: 1, label: "Low", manager: 0, final: 0 },
+      { value: 2, label: "High", manager: 1, final: 1 }],
+    byDepartment: [{ departmentId: null, name: "No department",
+      final: [{ value: 1, count: 0 }, { value: 2, count: 1 }] }],
+    missingManagerReviews: [], note: CALIBRATION_NOTE },
 };

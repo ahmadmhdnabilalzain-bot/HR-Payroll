@@ -33,4 +33,7 @@ export const talentErrors: Record<keyof typeof en, string> = {
   PEER_ALREADY_SUBMITTED: "أرسل هذا الزميل تقييمه بالفعل ولا يمكن " +
     "إزالته.",
   SCALE_RETIRED: "مقياس التقييم متوقف. اختر مقياسًا نشطًا.",
+  CYCLE_NOT_CALIBRATING: "هذه الدورة ليست في مرحلة المعايرة.",
+  FINAL_RATINGS_MISSING: "حدّد تقييمًا نهائيًا لكل شخص قبل إغلاق " +
+    "الدورة.",
 };
