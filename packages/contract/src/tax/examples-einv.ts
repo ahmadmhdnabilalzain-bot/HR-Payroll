@@ -51,9 +51,17 @@ const einvoice = {
   providerNote: EINVOICE_PROVIDER_NOTE,
 };
 
+const suggestion = { vatDocumentId: "00000000-0000-4000-8000-000000001202",
+  documentNumber: "SUP-1", counterpartyName: "Supplier LLC",
+  net: "100.00", vat: "5.00", taxDate: "2026-11-10", rank: "exact",
+  differences: [] };
+
 export const EINV_EXAMPLES: Readonly<Record<string, unknown>> = {
   EInvoice: einvoice,
   EInvoiceList: { items: [einvoice] },
+  MatchSuggestion: suggestion,
+  MatchSuggestions: { einvoiceId: einvoice.id,
+    suggestions: [suggestion] },
   SyncResult: { received: 1, duplicates: 0, unreadable: 0, foreign: 0,
     statusUpdates: 0 },
   EinvoicingReadiness: readiness,

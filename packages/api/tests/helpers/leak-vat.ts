@@ -1,6 +1,8 @@
 import type { App } from "../../src/http/context";
 import type { Seeded } from "./seed";
-import { draft } from "./einv";
+import type { FakeEInvoiceProvider } from
+  "../../src/einvoicing/fake-provider";
+import { canonical, draft } from "./einv";
 import { asUser, seedVat } from "./seed-vat";
 import type { Clock } from "./test-app";
 
@@ -10,7 +12,7 @@ import type { Clock } from "./test-app";
  * before any lookup) and the query strings they need.
  */
 export type VatKind = "vatDocument" | "vatPurchase" | "vatReturn" |
-  "ctWorksheet" | "einvoice";
+  "ctWorksheet" | "einvoice" | "einvoiceIn";
 
 export const VAT_ID_KIND: Record<string, VatKind | null> = {
   getVatParameters: null, getTaxProfile: null, listTaxCategories: null,
@@ -22,7 +24,7 @@ export const VAT_ID_KIND: Record<string, VatKind | null> = {
   exportVatReturnDocuments: "vatReturn",
   listCtWorksheets: null, getCtWorksheet: "ctWorksheet",
   getEinvoicingReadiness: null, listEinvoices: null,
-  getEinvoice: "einvoice",
+  getEinvoice: "einvoice", getEinvoiceMatchSuggestions: "einvoiceIn",
 };
 
 export const VAT_QUERY: Record<string, string> = {
@@ -37,7 +39,8 @@ async function must(p: Promise<{ status: number; text: string;
 }
 
 /** One row of each VAT kind in the leak company; their ids. */
-export async function seedLeakVat(ctx: { app: App; clock: Clock },
+export async function seedLeakVat(ctx: { app: App; clock: Clock;
+  deps: { einvoiceProvider: unknown } },
   s: Seeded): Promise<Record<VatKind, string>> {
   const v = await seedVat(ctx, s, { firstPeriodStart: "2025-01-01" });
   const hr = asUser(ctx, s, s.hr);
@@ -60,6 +63,11 @@ export async function seedLeakVat(ctx: { app: App; clock: Clock },
   const inv = await must(hr("POST", "/v1/einvoices", draft(
     v.categories.stdSales, { transactionDate: "2026-02-10",
       issueDate: "2026-02-10" })));
+  const fake = ctx.deps.einvoiceProvider as FakeEInvoiceProvider;
+  fake.deliver({ scheme: "0235", id: "1000000000" }, { messageId: "leak-1",
+    receivedAt: "x", payload: canonical("100000000000003") });
+  await must(hr("POST", "/v1/einvoices/sync"));
+  const inbound = await must(hr("GET", "/v1/einvoices?direction=inbound"));
   return { vatDocument: doc.id, vatPurchase: buy.id, vatReturn: ret.id,
-    ctWorksheet: ct.id, einvoice: inv.id };
+    ctWorksheet: ct.id, einvoice: inv.id, einvoiceIn: inbound.items[0].id };
 }

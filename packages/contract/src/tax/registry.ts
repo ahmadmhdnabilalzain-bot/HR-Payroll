@@ -4,6 +4,7 @@ import * as ct from "./corporate-tax";
 import * as d17 from "./employee-expense";
 import * as readiness from "./einvoicing-readiness";
 import * as einvoice from "./einvoice";
+import * as match from "./einvoice-match";
 import * as owner from "../owner/deadlines";
 import * as ledger from "./ledger";
 import * as parameters from "./parameters";
@@ -34,6 +35,8 @@ const NAMES: [Record<string, unknown>, string[]][] = [
   [einvoice, ["EInvoiceAddress", "EInvoiceParty", "EInvoiceLine",
     "EInvoiceDraft", "EInvoiceTotals", "EInvoiceCanonical", "EInvoice",
     "EInvoiceList", "SyncResult"]],
+  [match, ["MatchSuggestion", "MatchSuggestions", "MatchRequest",
+    "CreatePurchaseRequest"]],
 ];
 
 export const TAX_SCHEMAS: Readonly<Record<string, z.ZodType>> =

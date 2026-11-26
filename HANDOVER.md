@@ -26,6 +26,13 @@ source-cited, with an open API and Arabic from the start.
   information file (SIF) from a batch and checks any SIF file, with a
   plain-English report. Format only: it pays nobody and claims no
   compliance.
+- **Plan 12 API (VAT, corporate tax, e-invoicing) is built** on branch
+  `api-plan-12`, test-first, one commit per task
+  (`docs/superpowers/plans/plan-12-build-report.md`). It adds 40 routes
+  (`VAT_ROUTES`, the last group of `ROUTE_GROUPS`), migrations 1201 to
+  1208, `src/tax/` and `src/einvoicing/`. Not tax advice and no filing:
+  returns are exported and marked filed by hand; e-invoices go through
+  a provider port with only a null and a fake provider.
 - **Plan 5 (monthly payroll) is built** on a worktree branch, test-first,
   one commit per task (`docs/superpowers/plans/plan-5-build-report.md`).
   `calculatePayslip` computes one month's payslip in the pure engine:
@@ -222,8 +229,20 @@ engine refuses to run without an explicit value.
 | Receipt storage port (memory, local disk) | `src/storage/` |
 | Receipts (sniffing, base64, OCR port, service) | `src/receipts/`, `src/routes/receipts.ts` |
 | Expenses (pure policy, checks and reimbursement; claims, submit, reports) | `src/expenses/`, `src/routes/expense-*.ts`, `src/http/csv.ts` |
+| Plan 12: VAT profile, ledger, Decision 17, returns, corporate tax | `src/tax/`, `src/routes/vat-*.ts`, `migrations/1201` to `1206` |
+| Plan 12: e-invoicing (readiness, provider port, fake, matching) | `src/einvoicing/`, `migrations/1207`, `1208` |
 
 ## Known limits and open questions
+
+- Plan 12 limits: the VAT 201 layout is from the FTA guide of August
+  2021 and may be outdated; no FTA upload format was found (JSON and
+  CSV exports plus a manual checklist only); VAT late fines and the
+  small business relief end date are unsourced (shown as `null` or
+  not assessed); the e-invoicing Data Dictionary and mandatory fields
+  were not read (only IBT-030 and BTAE-15 are named); no real provider
+  adapter exists; MD 66 and MD 197 of 2026 were seen only as unsigned
+  copies; Decision 17 was read from an unofficial translation. The
+  product decides no input tax: claimed VAT is the company's figure.
 
 - Plan 6 limits: reimbursements are paid with the run but are **not in
   the WPS salary file** (whether they must be is not sourced; HR pays
@@ -357,7 +376,7 @@ needs checking against official sources before anything is built on it.
 | 9 | Time, attendance, leave policies, WFH | engine part merged (review running); API build running |
 | 10 | Performance, learning, surveys | planned; waits for 7 and 8 |
 | 11 | Owner view, pre-pay gate, evidence | deadline and preview engine merged; API waits for 5, 6, 7 |
-| 12 | VAT, corporate tax, e-invoicing | engine merged, reviewed, fixed; API waits for Plan 6 |
+| 12 | VAT, corporate tax, e-invoicing | engine merged; API built on `api-plan-12` (review owed) |
 | 13 | Channels and integrations | planned; waits for Plan 6 |
 | 14 | Meetings | planned; blocked until a telecom position is confirmed |
 | 15 | Social and website insights | planned; waits for 8, 11, 13 |

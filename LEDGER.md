@@ -509,3 +509,31 @@ The owner can overrule any of these. Full list with reasons:
   user to approve their leave; cipher text from before migrations 010
   and 012 is unreadable (no real data existed).
 
+## 13. Rulings made during the Plan 12 build (Claude's calls)
+
+The owner can overrule any of these. The 31 plan rulings are in
+`docs/superpowers/plans/2026-11-26-plan-12-vat-einvoicing.md`
+(section Rulings, each with its cost); the build's own calls and
+adaptations are in `docs/superpowers/plans/plan-12-build-report.md`.
+In short:
+
+- Statutory values only in the four engine packs with statuses; the
+  product decides no input tax; Decision 17 results are shown, never
+  applied; boxes 2, 6 and 7 are entered from EmaraTax. Cost: more
+  company input per period.
+- Every VAT write locks the company's tax profile row first, so a
+  document write, an import, a send and marking a return filed never
+  interleave. Cost: VAT writes of one company run one at a time.
+- A return can be marked filed only when the documents still hash as
+  computed; a filed return's row is immutable (trigger) and its period
+  is locked; corrections go in open periods. Cost: one recompute
+  before filing.
+- E-invoices: one provider call per idempotency key; a resend after
+  `rejected` is a new revision, after `failed` it reuses the revision
+  key so the provider dedupes a call that landed. Received content is
+  untrusted, size-capped, stored as data; unreadable messages keep
+  codes only. Cost: a slow provider holds one transaction open.
+- Before a pack is in force (for example e-invoicing before
+  2026-07-01) the views answer "not assessed" instead of failing.
+  Cost: none in figures.
+

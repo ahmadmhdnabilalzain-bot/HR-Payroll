@@ -24,6 +24,8 @@ export const VAT_ROUTE_IDS = [
   "getEinvoicingReadiness", "putEinvoicingReadiness",
   "listEinvoices", "createOutboundEinvoice", "getEinvoice", "sendEinvoice",
   "syncEinvoices",
+  "getEinvoiceMatchSuggestions", "matchEinvoice", "unmatchEinvoice",
+  "createPurchaseFromEinvoice",
 ];
 
 const profile = {
@@ -36,6 +38,10 @@ const profile = {
 };
 
 describe("VAT_ROUTES", () => {
+  it("final: 40 routes, the id list in order", () => {
+    expect(VAT_ROUTES.length).toBe(40);
+    expect(VAT_ROUTE_IDS).toHaveLength(40);
+  });
   it("lists exactly the Plan 12 ids in order", () => {
     expect(VAT_ROUTES.map((r) => r.id)).toEqual(VAT_ROUTE_IDS);
   });

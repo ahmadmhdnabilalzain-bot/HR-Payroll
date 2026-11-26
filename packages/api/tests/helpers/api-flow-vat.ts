@@ -1,4 +1,7 @@
-import { draft } from "./einv";
+import type { FakeEInvoiceProvider } from
+  "../../src/einvoicing/fake-provider";
+import type { EInvoiceProvider } from "../../src/einvoicing/provider";
+import { canonical, draft } from "./einv";
 import type { Res } from "./test-app";
 
 type Hitter = (id: string, token: string | null, company: string | null,
@@ -18,8 +21,8 @@ export const FLOW_PROFILE = {
 };
 
 /** One happy-path call to every Plan 12 route (owner with MFA). */
-export async function vatFlow(hit: Hitter, owner: string, c: string)
-  : Promise<void> {
+export async function vatFlow(hit: Hitter, owner: string, c: string,
+  provider: EInvoiceProvider): Promise<void> {
   await hit("getVatParameters", owner, c);
   await hit("getTaxProfile", owner, c);
   await hit("putTaxProfile", owner, c, {}, { ...FLOW_PROFILE,
@@ -40,6 +43,7 @@ export async function vatFlow(hit: Hitter, owner: string, c: string)
     testExchangeOn: null, liveOn: null, steps: { "provider-appointed":
       true }, expectedVersion: 0 });
   await einvoices(hit, owner, c);
+  await matching(hit, owner, c, provider as FakeEInvoiceProvider);
 }
 
 /** The flow's app has the fake provider (test-app default). */
@@ -136,4 +140,25 @@ async function decision17(hit: Hitter, owner: string, c: string)
     { case: "transport", attestations: { "free-to-employee": true } });
   await hit("getEmployeeExpenseAssessment", owner, c, path);
   return doc.body.id;
+}
+
+/** A received invoice: suggestions, match, unmatch, then a purchase. */
+async function matching(hit: Hitter, owner: string, c: string,
+  fake: FakeEInvoiceProvider): Promise<void> {
+  fake.deliver({ scheme: "0235", id: "1000000000" }, { messageId: "in-1",
+    receivedAt: "2026-02-20T08:00:00.000Z",
+    payload: canonical("100000000000003", { issueDate: "2026-02-10",
+      transactionDate: "2026-02-10" }) });
+  await hit("syncEinvoices", owner, c);
+  const list = await hit("listEinvoices", owner, c, {}, undefined,
+    { query: "?direction=inbound" });
+  const id = { id: list.body.items[0].id };
+  await hit("getEinvoiceMatchSuggestions", owner, c, id);
+  const docs = await hit("listVatDocuments", owner, c, {}, undefined,
+    { query: "?direction=purchase" });
+  await hit("matchEinvoice", owner, c, id,
+    { vatDocumentId: docs.body.items[0].id });
+  await hit("unmatchEinvoice", owner, c, id);
+  await hit("createPurchaseFromEinvoice", owner, c, id,
+    { categoryId: docs.body.items[0].categoryId });
 }

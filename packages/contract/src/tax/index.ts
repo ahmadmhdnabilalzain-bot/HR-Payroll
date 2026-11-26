@@ -10,5 +10,6 @@ export * from "./returns";
 export * from "./corporate-tax";
 export * from "./einvoicing-readiness";
 export * from "./einvoice";
+export * from "./einvoice-match";
 export * from "../owner/deadlines";
 export { TAX_IDS } from "./examples";

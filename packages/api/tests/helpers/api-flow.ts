@@ -78,7 +78,7 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
   await expenseReports(hit, owner, c, runId);
   await hrFlow(hit, { owner, ownerId: su.body.user.id, owner2,
     emp: e.body.token, empUserId: e.body.user.id, employeeId: emp, c });
-  await vatFlow(hit, owner, c);
+  await vatFlow(hit, owner, c, ctx.deps.einvoiceProvider);
   await hit("listAuditEvents", owner, c, {}, undefined,
     { query: "?limit=10" });
   await hit("verifyAuditChain", owner, c);

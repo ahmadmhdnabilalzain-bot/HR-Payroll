@@ -171,4 +171,8 @@ export const errors = {
   EINVOICE_BUYER_NO_PARTICIPANT: "The buyer needs a TRN before sending.",
   TAX_GROUP_TIN_NOT_USABLE:
     "Enter your own e-invoicing TIN as a tax group member.",
+  EINVOICE_NOT_INBOUND: "Only received invoices can be matched.",
+  MATCH_TAKEN: "This purchase is already matched to another invoice.",
+  ALREADY_MATCHED: "This invoice is already matched.",
+  NOT_MATCHED: "This invoice is not matched.",
 } satisfies EnNamespace;

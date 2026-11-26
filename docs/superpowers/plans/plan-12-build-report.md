@@ -3,7 +3,8 @@
 Branch `api-plan-12` (not pushed), worktree
 `/home/user/HR-Payroll/.claude/worktrees/agent-a24dcc33a3ea41a53`.
 Base: `deffc89` (api-plan-6) merged with
-`claude/quirky-wozniak-b7xkvr` (`a574b38`).
+`claude/quirky-wozniak-b7xkvr` (`a574b38`), then that branch again
+after Task 11 (`508b135`: Plan 6 with its review fixes, Plan 8).
 
 ## Progress
 
@@ -18,28 +19,134 @@ Base: `deffc89` (api-plan-6) merged with
 | 11 | `feat(api): e-invoicing readiness tracker` | done |
 | merge | second merge of `claude/quirky-wozniak-b7xkvr` (Plans 6, 8) | done |
 | 12 | `feat(api): e-invoice model and provider port` | done |
+| 13 | `feat(api): e-invoice matching, handover` | done |
+
+All 40 VAT routes are served; `VAT_ROUTES.length` is 40 and the id list
+equals `VAT_ROUTE_IDS`.
+
+## Tests
+
+- api: 87 files, 718 tests, all green (run with `--maxWorkers=2`; with more
+  workers the machine kills forks for memory, and each killed file was
+  re-run alone and passed). Real PostgreSQL runs (global setup starts a
+  throwaway server): `pg-plan12.integration.test.ts` races import x3,
+  mark-filed against a new document, one send key x3, two syncs, one
+  sale number x2.
+- contract 126, engine 584 (the banned-wording scan now finds and
+  scans the VAT route, contract and api files: no skips), web 103.
+- Red runs seen: contract per task (missing examples); api per task
+  (modules missing or routes 404). Task 6's contract tests were
+  written with the schemas, not before them. Task 8's api test was
+  written first; its red run was shown afterwards by removing the
+  route registration.
 
 ## Merge resolution
 
-- Conflicts in pay runs (Plan 6 reimbursements against the review
-  fixes: keyed snapshot hash, change list, row share-lock, wire caps,
-  unreadable employee data), `employees.ts` (`Column` union),
-  conformance (flow moved to `helpers/api-flow.ts`), contract
-  `PayRun` and the MFA route list, and four web files. Both sides
-  kept everywhere.
-- Additions needed to make both sides work together:
-  - `compute.ts`: the wire cap check also covers a payslip `net`
-    (salary net plus reimbursements), reported only when `gross` is
-    within the cap.
-  - `pg.integration.test.ts`: the whole-API check skips the
-    `PLAN6_PENDING` ids, as conformance already did.
-  - `reimbursed-once.test.ts`: the leaver entry now gives
-    `serviceUnpaidLeaveDays: 0` (required by the review fixes).
-  - `reimburse.test.ts`: the employee builder carries `bank` and
-    `labourPersonId` (now required snapshot fields).
-  - `deploy/serve.ts`: passes the receipt blob store to
-    `systemDeps` (the review-fix branch predates Plan 6's third
-    argument), so `pnpm ops:typecheck` is green again.
-  - Web: the incoming `ErrorDetail` and `decodeProblems` were taken;
-    the mocks keep Plan 6's pay-run fields and the incoming input
-    hash.
+- First merge: pay runs (Plan 6 reimbursements against the review
+  fixes), `employees.ts`, conformance, contract `PayRun`, MFA list, web
+  files; both sides kept. Additions: payslip `net` in the wire cap
+  check; `serviceUnpaidLeaveDays: 0` in a Plan 6 leaver test; `bank`
+  and `labourPersonId` in the reimburse test builder; `deploy/serve.ts`
+  passes the blob store (ops typecheck green again).
+- Second merge: origin taken for payroll, web, csv, context and the
+  Plan 8 tests; Plan 12 hooks re-applied (route group, audit keys,
+  error block, conformance flow, leak kinds). `ROUTE_GROUPS` is
+  `[CORE_ROUTES, HR_ROUTES, VAT_ROUTES]`. Plan 8's `ChecklistItem`
+  clashed with mine: mine is now `VatChecklistItem`. Plan 8's audit
+  key `kind` clashed with mine: mine is `exportOf`, and a test now
+  checks Plan 12 keys never override another plan's. Plan 8's
+  `routes-hr.test.ts` and `routes.test.ts` filter out `VAT_ROUTES`
+  before their counts. Web: origin plus Plan 12 error texts only.
+
+## Adaptations to the plan
+
+1. List responses are `{ items }` (`TaxCategoryList`,
+   `VatDocumentList`, `VatPeriodList`, `CtWorksheetList`,
+   `EInvoiceList`), as every list in the contract.
+2. `ROUTE_GROUPS` did not exist; created (now with Plan 8's group).
+3. Migration runner takes 3 or 4 digits, sorts numerically, refuses a
+   repeated number (Plan 11's cases added to `migrate.test.ts`).
+4. `seedVat` and helpers live in new files (`seed-vat.ts`,
+   `returns-world.ts`, `einv.ts`, `leak-vat.ts`, `api-flow-vat.ts`,
+   `seed-rows-tax.ts`) with one-line hooks, not inside `seed.ts`.
+5. Audit: Plan 12 keys are an allowlist block (`src/tax/audit-keys.ts`)
+   spread into the shared allowlist; `vatAudit` refuses the sensitive
+   keys at any depth first. Expense import audits `skipped` as a count.
+6. `putTaxProfile` with an unknown or non-purchase mapped category
+   gives `TAX_CATEGORY_NOT_FOUND` with its fixed status 404 (the plan
+   said 422).
+7. Import skip reasons gained `document-number-taken` and
+   `document-invalid`; document numbers use the whole claim id
+   (`EXP-<claimId>-<idx>`), so two claims never collide; only the
+   current claim revision's items are read; claim rows are only read.
+8. A correction must point at a filed period that starts before its
+   own tax date (`CORRECTS_LATER_PERIOD` beside `CORRECTS_OPEN_PERIOD`).
+9. Extra error codes: `PERIOD_OVERLAPS_FILED` (a calendar change would
+   overlap a filed return), `RETURN_AMOUNT_TOO_LARGE` (a box beyond
+   the wire cap gives 422, not 500).
+10. `markFiled` also refuses a `filedOn` on or before the period end or
+    in the future (400).
+11. `toVat201Input` reads stored rows (exact fils), not `VatDocument`.
+    The snapshot hash covers every field the computation reads
+    (amounts, claimed VAT, treatment, emirate, kind, tax date,
+    correction period, status, update time).
+12. The VAT CSV writes each note as a quoted one-cell line (RFC 4180),
+    so line 1 is the quoted `VAT_EXPORT_NOTE`. `toCsv` is Plan 6's
+    writer with Plan 11's additions (null cells, no guard on a signed
+    amount) and a `toCsvLines` for two notes.
+13. Decision 17: Article 1's "contract or documented policy" is a
+    policy condition, so attesting it `true` needs a policy reference
+    in every case (the plan's transport test passes one). Engine
+    `INVALID_INPUT` and `INVALID_COUNT` are 422 `ENGINE_REFUSED`.
+14. `sealJson`/`openJson` created at Plan 10's path
+    (`src/talent/seal.ts`); `Exposure` at Plan 11's path
+    (`contract/src/owner/deadlines.ts`); both with those plans'
+    signatures.
+15. Readiness: before the e-invoicing pack starts (the test clock of
+    conformance and leak is March 2026) band is `unknown` and every
+    exposure is not assessed; a planned future `appointedOn` is not an
+    appointment yet; a zero amount exposure is `none`.
+16. E-invoices: the profile has no address, so the draft carries
+    `supplierAddress`; `issueBy` is `null` before the pack starts; a
+    resend after `failed` reuses the revision key (only `rejected`
+    bumps it), so a timed-out call that landed is deduplicated;
+    `einvoice_sends` is keyed by `(company_id, idempotency_key)`; the
+    same key on another invoice is `IDEMPOTENCY_KEY_REUSED`; a
+    provider that throws is `unavailable`; the replayed body is equal
+    as a value (jsonb may reorder keys).
+17. Received invoices: totals are checked (`TOTALS_MISMATCH`), a cyclic
+    or non-JSON payload is `INBOUND_NOT_JSON`; unreadable rows keep
+    placeholders and codes (zod issue code and schema path) only; a
+    buyer TRN that is missing or not ours is `foreign`; nothing in one
+    message can stop the cursor.
+18. Matching: a document that is not an active purchase gives 422
+    `VAT_DOCUMENT_INVALID` (`NOT_AN_ACTIVE_PURCHASE`); exact needs the
+    TRN equal when both sides have one; a received credit note without
+    its preceding number cannot become a purchase.
+
+## Decisions
+
+- Every VAT write locks the company's `tax_profiles` row first (the
+  one serialization point): ledger writes, import, compute, inputs,
+  mark-filed, send, sync, match and create-purchase.
+- No SQL error is caught inside a transaction: `ON CONFLICT DO
+  NOTHING RETURNING` and pre-checks under the lock.
+- For every `{id}` GET the row is loaded before the profile is
+  required, so another company gets 404.
+- Contract enums copied from the engine are pinned by
+  `tax-enums.test.ts`.
+- The fake provider is the default in `makeApp`; production uses the
+  null provider.
+
+## Concerns
+
+- Per-task fresh reviews (money and filing: Tasks 7, 9, 12; whole
+  branch) are owed; none could be dispatched here.
+- A slow provider holds the company's VAT lock and one transaction
+  open for the call (Ruling 25 cost).
+- Commit trailers say `Claude Sonnet 5.5` as the task instruction
+  gives them; a session reminder suggested `Claude Opus 5.5`. No
+  project rule was found; the task text was followed.
+- Files from other plans touched for honest merges: Plan 8's
+  `routes-hr.test.ts`, `leak.test.ts`, `api-flow.ts`, `test-app.ts`
+  (one-line hooks or VAT filters).

@@ -41,6 +41,11 @@ import {
   SendHeaders,
   SyncResult,
 } from "./tax/einvoice";
+import {
+  CreatePurchaseRequest,
+  MatchRequest,
+  MatchSuggestions,
+} from "./tax/einvoice-match";
 import { TaxParameters } from "./tax/parameters";
 import {
   DocumentRegister,
@@ -187,6 +192,21 @@ const EINVOICES: readonly RouteDef[] = [
     path: "/v1/einvoices/sync", response: SyncResult }),
 ];
 
+/** Task 13: matching received e-invoices to purchases. */
+const MATCHING: readonly RouteDef[] = [
+  ten(PAYROLL, { id: "getEinvoiceMatchSuggestions", method: "GET",
+    path: "/v1/einvoices/{id}/match-suggestions", ...one,
+    response: MatchSuggestions }),
+  ten(PAYROLL, { id: "matchEinvoice", method: "POST",
+    path: "/v1/einvoices/{id}/match", ...one, body: MatchRequest,
+    response: EInvoice }),
+  ten(PAYROLL, { id: "unmatchEinvoice", method: "POST",
+    path: "/v1/einvoices/{id}/unmatch", ...one, response: EInvoice }),
+  ten(PAYROLL, { id: "createPurchaseFromEinvoice", method: "POST",
+    path: "/v1/einvoices/{id}/create-purchase", ...one,
+    body: CreatePurchaseRequest, response: EInvoice }),
+];
+
 /**
  * Plan 12: VAT, corporate tax and e-invoicing. Owner and hr only; no
  * DELETE route (removal is a status).
@@ -199,4 +219,5 @@ export const VAT_ROUTES: readonly RouteDef[] = [
   ...CT,
   ...READINESS,
   ...EINVOICES,
+  ...MATCHING,
 ];

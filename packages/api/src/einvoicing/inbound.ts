@@ -7,6 +7,8 @@ import { auditOf, vatAudit } from "../tax/audit";
 import { requireVatProfile } from "../tax/profile";
 import { dubaiDate } from "../time/dubai";
 import { parseInbound } from "./check";
+import { loadEinvRow } from "./einvoice-read";
+import { suggestionsOf } from "./matching";
 import { ownParticipant } from "./outbound-send";
 import {
   INBOUND_MAX_BYTES,
@@ -46,6 +48,16 @@ function unreadableValues(today: string): unknown[] {
     "0", null, null, "unreadable"];
 }
 
+/** An exact suggestion marks the invoice `suggested`; never applied. */
+async function markSuggested(ctx: Ctx, id: string): Promise<void> {
+  const c = ctx.tenant!.companyId;
+  const r = await loadEinvRow(ctx.tx, c, id);
+  const s = await suggestionsOf(ctx.tx, c, r);
+  if (!s.some((x) => x.rank === "exact")) return;
+  await ctx.tx.query(`UPDATE einvoices SET match_status = 'suggested'
+    WHERE company_id = $1 AND id = $2`, [c, id]);
+}
+
 type Outcome = "received" | "duplicate" | "unreadable" | "foreign";
 
 /** One message; nothing in it may throw, or the cursor would stick. */
@@ -63,7 +75,9 @@ async function storeOne(ctx: Ctx, m: InboundMessage, ownTin: string)
     parsed.ok ? null : JSON.stringify(parsed.codes), ctx.user!.id,
     ctx.deps.now().toISOString()]);
   if (rows.length === 0) return "duplicate";
-  return parsed.ok ? "received" : "unreadable";
+  if (!parsed.ok) return "unreadable";
+  await markSuggested(ctx, (rows[0] as { id: string }).id);
+  return "received";
 }
 
 async function refreshReported(tx: Db, companyId: string,

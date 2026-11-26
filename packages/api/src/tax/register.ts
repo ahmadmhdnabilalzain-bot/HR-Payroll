@@ -3,6 +3,7 @@ import type { App } from "../http/context";
 import { registerVatEmployeeExpenseRoutes } from
   "../routes/vat-employee-expense";
 import { registerVatCtRoutes } from "../routes/vat-ct";
+import { registerVatMatchRoutes } from "../routes/vat-einvoice-match";
 import { registerVatEinvoiceRoutes } from "../routes/vat-einvoices";
 import { registerVatReadinessRoutes } from
   "../routes/vat-einvoicing-readiness";
@@ -19,4 +20,5 @@ export function registerTaxApp(app: App, deps: AppDeps): void {
   registerVatCtRoutes(app, deps);
   registerVatReadinessRoutes(app, deps);
   registerVatEinvoiceRoutes(app, deps);
+  registerVatMatchRoutes(app, deps);
 }
