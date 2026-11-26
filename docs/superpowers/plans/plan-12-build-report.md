@@ -22,13 +22,14 @@ after Task 11 (`508b135`: Plan 6 with its review fixes, Plan 8).
 | 13 | `feat(api): e-invoice matching, handover` | done |
 | fix | `fix(api): Plan 12 self-review fixes` | done |
 | merge | third merge of `claude/quirky-wozniak-b7xkvr` (Plans 7, 9) | done |
+| review | money review fixes C1, I1 to I6, M1 to M12 (one commit each) | done |
 
 All 40 VAT routes are served; `VAT_ROUTES.length` is 40 and the id list
 equals `VAT_ROUTE_IDS`.
 
 ## Tests
 
-- api (after the third merge): 135 files, 1018 tests, all green (run with `--maxWorkers=2`; with more
+- api (after the review fixes): 135 files, 1040 tests, all green (run with `--maxWorkers=2`; with more
   workers the machine kills forks for memory, and each killed file was
   re-run alone and passed). Real PostgreSQL runs (global setup starts a
   throwaway server): `pg-plan12.integration.test.ts` races import x3,
@@ -140,7 +141,8 @@ equals `VAT_ROUTE_IDS`.
     or non-JSON payload is `INBOUND_NOT_JSON`; unreadable rows keep
     placeholders and codes (zod issue code and schema path) only; a
     buyer TRN that is missing or not ours is `foreign`; nothing in one
-    message can stop the cursor.
+    message can stop the cursor (the money review disproved this for
+    year-0 dates and lone surrogates; fixed in C1).
 18. Matching: a document that is not an active purchase gives 422
     `VAT_DOCUMENT_INVALID` (`NOT_AN_ACTIVE_PURCHASE`); exact needs the
     TRN equal when both sides have one; a received credit note without
@@ -173,6 +175,37 @@ equals `VAT_ROUTE_IDS`.
 - `buildReadiness` split under 30 lines; `listCt` reads in a loop;
   `LEDGER.md` carries the plan's 31 rulings with their costs; HANDOVER
   names the commands.
+
+## Money review fixes (review of `1a16615`)
+
+One commit per item, each test seen red first except where noted.
+
+| Item | Commit | Fix |
+|---|---|---|
+| C1 | `a454ed2` | `IsoDate` refuses year 0; `SAFE_TEXT`/`text()` refuse a lone surrogate (contract-wide); e-invoice dates 2000 to 2100; a bad message id is stored as a fingerprint with an error code. Real-PG test: a bad message then a good one, cursor moves. |
+| I1 | `e027d73` | provider results parsed strictly (zod) before anything is written; a malformed answer is `failed` with `PROVIDER_RESPONSE_INVALID` only; a retry reuses the revision key, so an invoice the provider took is never issued twice. |
+| I2 | `7f590c5` | `createPurchase` gives 409 `POSSIBLE_DUPLICATE_PURCHASE` (with the document ids) while an exact or likely suggestion exists, such as an imported expense; `confirmNotDuplicate: true` overrides and is audited (`duplicateConfirmed`); the return warns `POSSIBLE_DOUBLE_COUNT`. |
+| I3 | `08af742` | purchase key: TRN + number when a TRN is present, else name + number (index in `1202` and the update pre-check). |
+| I4 | `116d41e` | both exports re-hash and refuse a stale draft (409 `RETURN_STALE`); the register is built from the return's stored `document_ids`. |
+| I5 | `44eefb2` | finalising a CT worksheet stores its result (`result_json`); a final row is fixed by a trigger; final rows serve the stored result. |
+| I6 | `69314e3` | inputs and mark-filed check the stored period against the calendar (`RETURN_STALE`); a filed return covering a period marks it filed in the list; a calendar change that would cut a filed return is 409 `CALENDAR_OVERLAPS_FILED`. |
+| M1 | `a015969` | assessments take the profile lock and the period lock. |
+| M2 | `e848367` | a return keeps the TRN and legal name it was computed (and filed) under; exports print those. |
+| M3 | `98c101d` | a document linked to an e-invoice may change only `claimedVat` and `description`. |
+| M4 | `4b556b7` | an accepted send whose sale document could not be added carries `LEDGER_DOCUMENT_NOT_CREATED` (no test: unreachable under the lock after the dry run). |
+| M5 | `0e4222a` | the port takes a `limit` (200 per sync); a cursor that is not safe text of 1 to 500 characters is not stored; a provider that sends more than asked keeps the old cursor (nothing skipped). |
+| M6 | `ca6209f` | received lines are checked (`lineProblems` on `EInvoice`, codes only; a date no pack covers is `LINE_CHECK_NOT_POSSIBLE`, never a throw); create-purchase refuses lines whose treatment differs from the category. |
+| M7 | `ef35044` | `accepted_at` stored; an invoice accepted after its issue-by date counts as late. Drafts never sent keep counting (no draft cancel: Ruling 25). |
+| M8 | `87c1b73` | the return warns `SOURCE_NO_LONGER_APPROVED` for documents of withdrawn claims. |
+| M9 | `e73c655` | the `Idempotency-Key` header of a send says a failed send is retried with a new key (OpenAPI description). |
+| M10 | `bac29bd` | the engine's VAT 201 `notComputed` names apportionment, bad debt relief, designated zones, the profit margin and capital assets schemes. |
+| M11 | `10e0783` | overlapping CT periods are 409 `CT_PERIOD_OVERLAP` (company row locked); the checklist shows the due rule's source status. |
+| M12 | `a38f5d3` | a document dated before the first VAT period gets `BEFORE_FIRST_PERIOD` (its red run failed for a setup reason, not the missing check). |
+
+Notes: migrations `1202`, `1204`, `1205` and `1207` were edited in
+place (the branch is not merged anywhere; 1209 stays free). New error
+codes: `POSSIBLE_DUPLICATE_PURCHASE`, `CALENDAR_OVERLAPS_FILED`,
+`CT_PERIOD_OVERLAP`, each with web texts.
 
 ## Decisions
 
