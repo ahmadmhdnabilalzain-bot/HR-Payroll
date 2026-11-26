@@ -1,4 +1,9 @@
 /** Plan 10 error codes with their HTTP status (merged into ERROR_STATUS). */
 export const TALENT_ERROR_STATUS = {
   SETTINGS_VERSION_CONFLICT: 409,
+  SKILL_NAME_TAKEN: 409,
+  SKILL_RETIRED: 409,
+  SKILL_SCALE_NOT_SET: 422,
+  RATING_NOT_IN_SCALE: 422,
+  CANDIDATE_INVALID: 422,
 } as const;

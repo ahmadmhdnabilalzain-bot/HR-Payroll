@@ -47,9 +47,30 @@ async function settingsFlow(f: TalentFlowCtx): Promise<string> {
   return s.body.id as string;
 }
 
+/** Task 2: org chart, skills, succession. Returns the skill id. */
+async function orgFlow(f: TalentFlowCtx): Promise<string> {
+  const { hit, owner, emp, c, employeeId } = f;
+  await hit("getOrgChart", emp, c);
+  const k = await hit("createSkill", owner, c, {}, { name: "Excel" });
+  await hit("updateSkill", owner, c, { id: k.body.id }, { category: "IT" });
+  await hit("listSkills", emp, c);
+  await hit("putEmployeeSkill", emp, c, { id: employeeId,
+    skillId: k.body.id }, { selfLevel: 2 });
+  await hit("getSkillsMatrix", emp, c);
+  const p = await hit("createSuccessionPlan", owner, c, {}, {
+    title: "Lead", requiredSkills: [{ skillId: k.body.id, level: 3 }],
+    candidates: [{ employeeId, readiness: "ready-later" }] });
+  await hit("updateSuccessionPlan", owner, c, { id: p.body.id },
+    { title: "Team lead" });
+  await hit("getSuccessionPlan", owner, c, { id: p.body.id });
+  await hit("listSuccessionPlans", owner, c);
+  return k.body.id as string;
+}
+
 /** One happy-path call per Plan 10 route, in a working order. */
 export async function talentFlow(fin: TalentFlowIn): Promise<void> {
   const me = await staff(fin, 1);
   const f: TalentFlowCtx = { ...fin, emp: me.token, employeeId: me.id };
   await settingsFlow(f);
+  await orgFlow(f);
 }

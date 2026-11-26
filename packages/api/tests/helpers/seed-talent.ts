@@ -1,3 +1,4 @@
+import { TALENT_DEFAULTS } from "@payroll/contract";
 import type { App } from "../../src/http/context";
 import type { Seeded, SeedUser } from "./seed";
 import { call, type Clock } from "./test-app";
@@ -8,6 +9,10 @@ type Ctx = { app: App; clock: Clock };
 export interface TalentSeeded {
   /** A five-level scale (1 to 5), the company's skill scale. */
   scaleId: string;
+  /** Skill "Excel". */
+  skillId: string;
+  /** A succession plan with report as a candidate (owner and hr). */
+  successionId: string;
 }
 
 export async function must(p: Promise<{ status: number; text: string;
@@ -31,11 +36,24 @@ export function talentHit(ctx: Ctx, s: Seeded) {
     call(ctx.app, u.token, s.companyId, method, path, body);
 }
 
+/** A succession note: owner and hr only. */
+export const READINESS_SENTINEL = "READINESS-SENTINEL";
+
 /** Plan 10 fixtures on top of `seedCompany`. */
 export async function seedTalent(ctx: Ctx, s: Seeded)
   : Promise<TalentSeeded> {
   const hit = talentHit(ctx, s);
   const scale = await must(hit(s.hr, "POST", "/v1/rating-scales",
     { name: "Five levels", levels: FIVE_LEVELS }), 201);
-  return { scaleId: scale.id };
+  const skill = await must(hit(s.hr, "POST", "/v1/skills",
+    { name: "Excel" }), 201);
+  const cur = await must(hit(s.owner, "GET", "/v1/talent-settings"), 200);
+  await must(hit(s.owner, "PUT", "/v1/talent-settings", {
+    ...TALENT_DEFAULTS, version: cur.version, skillScaleId: scale.id,
+    companyValues: ["Ownership", "Care"] }), 200);
+  const plan = await must(hit(s.hr, "POST", "/v1/succession-plans", {
+    title: "Seed lead", requiredSkills: [{ skillId: skill.id, level: 4 }],
+    candidates: [{ employeeId: s.emp.report, readiness: "ready-later",
+      note: READINESS_SENTINEL }] }), 201);
+  return { scaleId: scale.id, skillId: skill.id, successionId: plan.id };
 }

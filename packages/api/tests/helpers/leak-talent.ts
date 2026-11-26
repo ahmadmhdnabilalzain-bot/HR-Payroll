@@ -1,4 +1,4 @@
-import type { TalentSeeded } from "./seed-talent";
+import { READINESS_SENTINEL, type TalentSeeded } from "./seed-talent";
 
 type Role = "owner" | "hr" | "manager" | "employee";
 
@@ -6,13 +6,20 @@ type Role = "owner" | "hr" | "manager" | "employee";
 export const TALENT_ID_KIND: Record<string, string | null> = {
   getTalentSettings: null,
   listRatingScales: null,
+  getOrgChart: null,
+  listSkills: null,
+  getSkillsMatrix: null,
+  listSuccessionPlans: null,
+  getSuccessionPlan: "succession",
 };
 
 /** Query strings Plan 10's GET routes need. */
 export const TALENT_QUERY: Record<string, string> = {};
 
 /** Talent kind to the `TalentSeeded` field holding its fixture id. */
-const FIXTURE: Record<string, keyof TalentSeeded> = {};
+const FIXTURE: Record<string, keyof TalentSeeded> = {
+  succession: "successionId",
+};
 
 export const TALENT_KINDS = Object.keys(FIXTURE);
 
@@ -29,10 +36,11 @@ export function talentVisible(role: Role, _kind: string): boolean {
 
 /** Values only owner and hr may receive. */
 export function talentSentinels(_t: TalentSeeded): string[] {
-  return [];
+  return [READINESS_SENTINEL];
 }
 
 /** GET paths whose owner body must carry the given sentinel. */
-export function talentOwnerPaths(_t: TalentSeeded): [string, string][] {
-  return [];
+export function talentOwnerPaths(t: TalentSeeded): [string, string][] {
+  return [[`/v1/succession-plans/${t.successionId}`, READINESS_SENTINEL],
+    ["/v1/succession-plans", READINESS_SENTINEL]];
 }

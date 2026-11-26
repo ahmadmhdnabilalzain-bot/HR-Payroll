@@ -1,4 +1,6 @@
 import type { z } from "zod";
+import * as org from "./org";
+import * as skills from "./skills";
 import * as settings from "./talent-settings";
 
 function named(mod: Record<string, unknown>, names: readonly string[]) {
@@ -16,4 +18,9 @@ export const TALENT_SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...named(settings, ["ScaleLevel", "RatingScaleCreate",
     "RatingScaleUpdate", "RatingScale", "RatingScaleList",
     "TalentSettingsBody", "TalentSettings", "TalentSettingsUpdate"]),
+  ...named(org, ["PersonRef", "OrgNode", "BrokenLink", "OrgChart"]),
+  ...named(skills, ["Skill", "SkillList", "SkillCreate", "SkillUpdate",
+    "EmployeeSkillPut", "EmployeeSkill", "SkillsMatrix", "SkillGap",
+    "SuccessionPlanCreate", "SuccessionPlanUpdate", "SuccessionPlan",
+    "SuccessionPlanList"]),
 };

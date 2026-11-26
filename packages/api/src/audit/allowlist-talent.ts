@@ -6,4 +6,16 @@
  */
 type Check = (v: unknown) => boolean;
 
-export const TALENT_AUDIT_CHECKS: Record<string, Check> = {};
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const uuid: Check = (v) => typeof v === "string" && UUID_RE.test(v);
+const oneOf = (values: readonly string[]): Check => (v) =>
+  typeof v === "string" && values.includes(v);
+const listOf = (c: Check): Check => (v) => Array.isArray(v) &&
+  v.length <= 20 && v.every(c);
+
+export const TALENT_AUDIT_CHECKS: Record<string, Check> = {
+  skillId: uuid,
+  // Which level fields an employee skill write set (names, no values).
+  fields: listOf(oneOf(["self", "confirmed", "note"])),
+};

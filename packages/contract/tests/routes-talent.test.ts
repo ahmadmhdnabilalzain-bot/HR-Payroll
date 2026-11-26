@@ -13,6 +13,10 @@ const TALENT_ROUTE_IDS = [
   // Task 1: settings and rating scales
   "getTalentSettings", "putTalentSettings", "listRatingScales",
   "createRatingScale", "updateRatingScale",
+  // Task 2: org chart, skills, succession
+  "getOrgChart", "listSkills", "createSkill", "updateSkill",
+  "putEmployeeSkill", "getSkillsMatrix", "listSuccessionPlans",
+  "createSuccessionPlan", "getSuccessionPlan", "updateSuccessionPlan",
 ];
 
 describe("TALENT_ROUTES", () => {

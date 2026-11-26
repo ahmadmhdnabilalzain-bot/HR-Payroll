@@ -6,6 +6,7 @@ import type {
 import type { Db } from "../db/db";
 import type { HandlerDeps } from "../deps";
 import { ApiError } from "../http/errors";
+import { assertNoManagerCycle } from "../talent/manager-cycle";
 import { sealerFor, type Sealer } from "./employees";
 
 /** A write: create fields, where null clears an optional field. */
@@ -59,18 +60,7 @@ async function checkManager(tx: Db, companyId: string, managerId: string,
       { fields: ["body.managerId"] });
   }
   if (selfId === null) return;
-  if (managerId === selfId) throw new ApiError("MANAGER_CYCLE");
-  // Walk up from the new manager; meeting the employee is a cycle.
-  const chain = await tx.query<{ id: string }>(
-    `WITH RECURSIVE up(id, manager_id, depth) AS (
-       SELECT id, manager_id, 0 FROM employees
-       WHERE company_id = $1 AND id = $2
-       UNION ALL
-       SELECT e.id, e.manager_id, up.depth + 1 FROM employees e
-       JOIN up ON e.id = up.manager_id AND e.company_id = $1
-       WHERE up.depth < 1000)
-     SELECT id FROM up WHERE id = $3`, [companyId, managerId, selfId]);
-  if (chain.length > 0) throw new ApiError("MANAGER_CYCLE");
+  await assertNoManagerCycle(tx, companyId, selfId, managerId);
 }
 
 function valueFor(s: Sealer, id: string, k: keyof EmployeeCreate,
