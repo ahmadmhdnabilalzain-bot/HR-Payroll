@@ -103,6 +103,7 @@ export async function evidenceFlow(hit: Hitter, owner: string, c: string,
     { from: "2026-03-01", to: "2026-03-31", parts: ["audit", "payslips"] });
   await hit("listInspectionPacks", owner, c);
   await hit("downloadInspectionPack", owner, c, { id: p.body.id });
+  await hit("getOwnerBrief", owner, c);
 }
 
 /** Task 5, after the run is approved: calendar, filings and score. */

@@ -30,6 +30,7 @@ export const OWNER_ID_KIND: Record<string, string | null> = {
   getAuditReadiness: null,
   listInspectionPacks: null,
   downloadInspectionPack: "pack",
+  getOwnerBrief: null,
 };
 
 /** Kinds whose ids come from `ownerFixtures` (owner and hr only). */

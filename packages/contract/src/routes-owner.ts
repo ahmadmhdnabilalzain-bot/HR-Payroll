@@ -51,6 +51,7 @@ import {
   ReadinessConfirm,
   ReadinessItemParams,
 } from "./owner/evidence";
+import { OwnerBrief } from "./owner/brief";
 import {
   KidParams,
   VerificationKey,
@@ -204,6 +205,12 @@ const EVIDENCE: readonly RouteDef[] = [
     response: FileContent, contentType: "application/zip", mfa: true }),
 ];
 
+/** Task 10: the owner brief. */
+const BRIEF: readonly RouteDef[] = [
+  ten(PAYROLL, { id: "getOwnerBrief", method: "GET",
+    path: "/v1/owner/brief", response: OwnerBrief }),
+];
+
 /**
  * Plan 11 (owner view, pre-pay gate, reports and evidence). Joined
  * last to ROUTES; each task appends its routes here.
@@ -216,4 +223,5 @@ export const OWNER_ROUTES: readonly RouteDef[] = [
   ...CORRECTIONS,
   ...REPORTS,
   ...EVIDENCE,
+  ...BRIEF,
 ];

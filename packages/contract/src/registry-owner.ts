@@ -7,6 +7,7 @@ import * as verification from "./owner/verification";
 import * as corrections from "./owner/corrections";
 import * as reports from "./owner/reports";
 import * as evidence from "./owner/evidence";
+import * as brief from "./owner/brief";
 
 /** Plan 11's named schemas (OpenAPI components and EXAMPLES keys). */
 const NAMES: [Record<string, unknown>, string[]][] = [
@@ -28,6 +29,7 @@ const NAMES: [Record<string, unknown>, string[]][] = [
   [evidence, ["EvidenceFile", "EvidenceItem", "EvidenceList", "EvidenceAdd",
     "ReadinessItem", "ReadinessChecklist", "ReadinessConfirm",
     "PackRequest", "InspectionPack", "InspectionPackList"]],
+  [brief, ["BriefItem", "OwnerBrief"]],
 ];
 
 export const OWNER_SCHEMAS: Readonly<Record<string, z.ZodType>> =

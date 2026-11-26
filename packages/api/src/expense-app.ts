@@ -4,6 +4,8 @@ import { claimReceiptViewer } from "./expenses/receipt-access";
 import { expenseClaimSubject } from "./expenses/subject";
 import { payRunCorrectionSubject } from "./corrections/subject";
 import { registerCorrectionRoutes } from "./routes/corrections";
+import { ownerBrief } from "./brief/service";
+import { register } from "./http/context";
 import type { App } from "./http/context";
 import { registerApprovalRoutes } from "./routes/approvals";
 import { registerExpenseClaimRoutes } from "./routes/expense-claims";
@@ -34,4 +36,6 @@ export function registerExpenseApp(app: App, deps: AppDeps,
   registerExpenseReportRoutes(app, deps);
   // Plan 11 corrections use the same handlers (the approval spine).
   registerCorrectionRoutes(app, deps, handlers);
+  // Plan 11's owner brief counts the caller's approval inbox.
+  register(app, deps, "getOwnerBrief", (ctx) => ownerBrief(ctx, handlers));
 }

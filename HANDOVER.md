@@ -100,6 +100,19 @@ source-cited, with an open API and Arabic from the start.
   Build report: `docs/superpowers/plans/plan-6-build-report.md`.
   Tasks 2, 3 and 6 (approvals, untrusted files, money) await their
   security review.
+- **Plan 11 API (owner view, pre-pay gate, evidence) is built** on
+  worktree branch `api-plan-11` (not pushed). The eleven features: F1
+  pre-pay gate (enforced at approval), F2 what-if and rule-change
+  replay (HYPOTHETICAL), F3 rule-dated deadline calendar with ICS, F4
+  owner brief, F5 compliance score (fines only from sourced rules), F6
+  report builder and scheduled exports, F7 payroll reports (register,
+  cost by department, variance, gratuity liability estimate), F8
+  inspection pack (one signed ZIP), F9 verifiable payslips (PDF with a
+  verification QR; not an electronic signature), F10 audit-readiness
+  checklist and evidence locker, F11 correction record for amended pay
+  runs. 40 routes in `OWNER_ROUTES`, migrations 1101 to 1108. Build
+  report: `docs/superpowers/plans/plan-11-build-report.md`. Tasks 2,
+  6, 7 and 9 await their money and security reviews.
 - Branch: `claude/quirky-wozniak-b7xkvr`. No pull request.
 
 ## Run it
@@ -127,7 +140,14 @@ pnpm sif:check -- <file.SIF> --today 2026-11-26
 pnpm --filter @payroll/contract openapi    # writes dist/openapi.json
 pnpm api:migrate                           # migrations only
 pnpm api:dev                               # migrate, then serve
+pnpm api:jobs                              # due scheduled exports, once
 ```
+
+Plan 11: `PAYSLIP_VERIFY_URL` (required, https) is the page payslip QR
+codes link to. `pnpm api:jobs` runs the due scheduled report exports
+once and exits; no scheduler is set up (run it from cron). The database
+needs the NOLOGIN BYPASSRLS role `payroll_jobs`, granted to the
+migration role (`deploy/init-roles.sql` creates it).
 
 `api:dev` reads `DATABASE_URL` (the runtime role: no superuser, no
 BYPASSRLS, owns no table, granted `payroll_app WITH INHERIT FALSE, SET
@@ -245,8 +265,31 @@ engine refuses to run without an explicit value.
 | Letter templates, merge, letters | `src/letters/`, `migrations/073`, `074` |
 | PDF rendering (Chrome port) | `src/pdf/` (`pnpm letters:sample` writes `out/letters/`) |
 | Emiratisation report | `src/emiratisation/`, `migrations/075` |
+| Plan 11 wiring, routes, audit keys | `src/owner-app.ts`, `src/routes/{gate,replay,deadlines,verify,reports,evidence,corrections}.ts`, `src/audit/owner-audit.ts`, `allowlist-owner.ts` |
+| Plan 11 exports (ZIP, ICS, table PDF) | `src/export/`, `src/files/generated.ts`, `src/http/csv.ts` |
+| Plan 11 pre-pay gate | `src/gate/` (`checks.ts`, `variance.ts` pure), `migrations/1101` |
+| Plan 11 replay | `src/replay/` (`to-engine.ts`, `compute.ts` pure) |
+| Plan 11 deadlines and filings | `src/deadlines/` (`status.ts` pure), `migrations/1102` |
+| Plan 11 compliance score | `src/compliance/` (`exposure.ts`, `score.ts` pure) |
+| Plan 11 verifiable payslips | `src/verify/` (`token.ts` pure), `migrations/1103` |
+| Plan 11 corrections | `src/corrections/` (`diff.ts` pure), `migrations/1104` |
+| Plan 11 reports and scheduled exports | `src/reports/` (`datasets.ts`, `next-run.ts` pure), `src/db/report-jobs.ts`, `migrations/1105` |
+| Plan 11 evidence, readiness, inspection pack | `src/evidence/` (`readiness.ts`, `pack-files.ts` pure), `migrations/1106` to `1108` |
+| Plan 11 owner brief | `src/brief/` (`brief.ts` pure) |
 
 ## Known limits and open questions
+
+- Plan 11 limits: the payslip signing keys and every other sealed value
+  hang on the master key from the environment (no KMS); the public
+  `verifyPayslip` route has no rate limit; there is no offline check of
+  a verification code; no scheduler and no email delivery (exports
+  appear in the exports list); WPS fines and the 2026 Emiratisation
+  fine are not assessed (unsourced), so most exposure reads "not
+  assessed"; replay skips UAE and GCC nationals and employees with
+  unpaid days (no GPSSA inputs or absence dates in the snapshot); PDFs
+  are English only; a correction gives a delta CSV, never a second SIF;
+  no record retention is stated or enforced (evidence is never
+  deleted).
 
 - Plan 6 limits: reimbursements are paid with the run but are **not in
   the WPS salary file** (whether they must be is not sourced; HR pays
@@ -404,7 +447,7 @@ needs checking against official sources before anything is built on it.
 | 8 | Hiring, tasks, exit flow | engine part merged; API build running |
 | 9 | Time, attendance, leave policies, WFH | engine part merged (review running); API build running |
 | 10 | Performance, learning, surveys | planned; waits for 7 and 8 |
-| 11 | Owner view, pre-pay gate, evidence | deadline and preview engine merged; API waits for 5, 6, 7 |
+| 11 | Owner view, pre-pay gate, evidence | engine merged; API built on branch `api-plan-11` (report `plan-11-build-report.md`), not merged |
 | 12 | VAT, corporate tax, e-invoicing | engine merged, reviewed, fixed; API waits for Plan 6 |
 | 13 | Channels and integrations | planned; waits for Plan 6 |
 | 14 | Meetings | planned; blocked until a telecom position is confirmed |

@@ -6,6 +6,7 @@ import { VERIFY_STATEMENT } from "./owner/verification";
 import { RECOVERY_NOTE } from "./owner/corrections";
 import { EXPORT_DELIVERY_NOTE, LIABILITY_NOTE } from "./owner/reports";
 import { READINESS_STATEMENT } from "./owner/evidence";
+import { BRIEF_STATEMENT } from "./owner/brief";
 
 /** Plan 11 example ids. */
 const X = (n: string) => `00000000-0000-4000-8000-0000000011${n}`;
@@ -156,6 +157,10 @@ const EVIDENCE_EXAMPLES = {
   InspectionPackList: { items: [pack] },
 };
 
+const briefItem = { kind: "approvals-waiting", severity: "this-week",
+  title: "Approvals waiting for you", count: 1,
+  link: { routeId: "approvalInbox", params: {} } };
+
 const REPLAY_EXAMPLES = {
   ReplayChange: change,
   ReplayRequest: { change },
@@ -203,4 +208,15 @@ export const OWNER_EXAMPLES: Readonly<Record<string, unknown>> = {
   ...CORRECTION_EXAMPLES,
   ...REPORT_EXAMPLES,
   ...EVIDENCE_EXAMPLES,
+  BriefItem: briefItem,
+  OwnerBrief: { asOf: "2026-11-26", role: "owner", decisions: [briefItem],
+    deadlines: [deadline], compliance: { score: { passed: 1, failed: 0,
+      notAssessed: 0, notApplicable: 0, percent: 100 },
+    exposure: { computedTotal: null, computedCount: 0,
+      notAssessedCount: 1 } },
+    payroll: { period: { year: 2026, month: 10 }, gross: "9277.77",
+      previousGross: "9077.77", delta: "200.00", headcount: 1, joiners: 0,
+      leavers: 0 }, gratuityLiability: { asOf: "2026-11-26",
+      total: null, computedCount: 0, notComputedCount: 1 },
+    statement: BRIEF_STATEMENT },
 };

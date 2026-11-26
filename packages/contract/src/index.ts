@@ -54,4 +54,5 @@ export * from "./owner/verification";
 export * from "./owner/corrections";
 export * from "./owner/reports";
 export * from "./owner/evidence";
+export * from "./owner/brief";
 export { OWNER_ERROR_STATUS } from "./errors-owner";
