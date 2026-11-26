@@ -41,7 +41,10 @@ async function roles(schema: string) {
 async function migrateBefore900(owner: Db) {
   const pre = mkdtempSync(join(tmpdir(), "upgmig-"));
   for (const f of readdirSync(MIGRATIONS_DIR)) {
-    if (f < "900") cpSync(join(MIGRATIONS_DIR, f), join(pre, f));
+    // By number: "1301_" sorts before "901_" as text (review M-6).
+    if (Number(f.split("_")[0]) < 900) {
+      cpSync(join(MIGRATIONS_DIR, f), join(pre, f));
+    }
   }
   await migrate(owner, pre);
   rmSync(pre, { recursive: true, force: true });
