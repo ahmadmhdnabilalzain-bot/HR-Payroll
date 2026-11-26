@@ -256,6 +256,16 @@ describe("VAT periods and returns", () => {
     expect(codeOf(r)).toBe("CALENDAR_OVERLAPS_FILED");
   });
 
+  it("an assessment in a filed period is refused (M1)", async () => {
+    const w = await returnsWorld("m1");
+    const c = await w.completeQ3();
+    await w.markFiled(c.body.id);
+    const r = await w.hr("PUT",
+      `/v1/vat/documents/${w.purchaseId}/employee-expense`,
+      { case: "transport", attestations: {} });
+    expect(codeOf(r)).toBe("PERIOD_FILED");
+  });
+
   it("filed_row_immutable", async () => {
     const w = await returnsWorld("imm");
     const c = await w.completeQ3();

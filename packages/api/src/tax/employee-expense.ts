@@ -17,6 +17,8 @@ import type { ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
 import { auditOf, vatAudit } from "./audit";
 import { loadDocRow, type DocRow } from "./ledger-read";
+import { assertPeriodOpen } from "./periods-lock";
+import { requireVatProfile } from "./profile";
 
 /** The six cases with their conditions and source notes. */
 export function catalogue() {
@@ -107,7 +109,11 @@ export async function putAssessment(ctx: ReqCtx<
   : Promise<EmployeeExpenseAssessmentView> {
   const c = ctx.tenant!.companyId;
   const b = ctx.body;
-  const doc = await loadDocRow(ctx.tx, c, ctx.params.id, true);
+  const found = await loadDocRow(ctx.tx, c, ctx.params.id);
+  // Like every VAT write: the profile lock, then the period lock.
+  await requireVatProfile(ctx.tx, c, true);
+  const doc = await loadDocRow(ctx.tx, c, found.id, true);
+  await assertPeriodOpen(ctx.tx, c, doc.tax_date);
   if (doc.direction !== "purchase" || doc.status !== "active") {
     throw new ApiError("ASSESSMENT_NOT_PURCHASE");
   }
