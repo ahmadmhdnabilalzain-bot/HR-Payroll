@@ -18,7 +18,7 @@ import {
 } from "../einvoicing/match";
 import { mismatchedDocuments } from "./employee-expense";
 import type { DocRow } from "./ledger-read";
-import type { VatProfile } from "./profile";
+import { requireVatProfile, type VatProfile } from "./profile";
 import { hashView, toReturnView, toVat201Input } from "./to-engine";
 
 export const DEFAULT_INPUTS: VatReturnInputs = {
@@ -77,7 +77,7 @@ const LIVE_CLAIM = ["approved", "reimbursed"];
  * computed before it is stale at mark-filed (re-review N7).
  */
 async function claimStates(tx: Db, companyId: string,
-  docs: readonly DocRow[]): Promise<Record<string, string>> {
+  docs: readonly DocRow[]): Promise<Record<string, boolean>> {
   const ids = docs.filter((d) => d.source === "expense-claim")
     .map((d) => d.id);
   if (ids.length === 0) return {};
@@ -87,16 +87,19 @@ async function claimStates(tx: Db, companyId: string,
        AND c.id::text = split_part(d.source_ref, ':', 1)
      WHERE d.company_id = $1 AND d.id = ANY($2::uuid[]) ORDER BY d.id`,
     [companyId, ids]);
-  return Object.fromEntries(rows.map((r) => [r.id, r.status ?? "gone"]));
+  // Live or not only: a reimbursement after an approval changes
+  // nothing the return reads.
+  return Object.fromEntries(rows.map((r) =>
+    [r.id, r.status !== null && LIVE_CLAIM.includes(r.status)]));
 }
 
 /** Product warnings beside the engine's (never a decision). */
 function apiWarnings(docs: readonly DocRow[],
-  claims: Record<string, string>): ReturnResult["warnings"] {
+  claims: Record<string, boolean>): ReturnResult["warnings"] {
   const w = (code: string) => ({ code, box: "9", periodStart: null });
   const gone = docs.some((d) => d.findings.some((f) =>
     f.code === "SOURCE_NO_LONGER_APPROVED")) ||
-    Object.values(claims).some((s) => !LIVE_CLAIM.includes(s));
+    Object.values(claims).some((live) => !live);
   return [...(doubleCount(docs) ? [w("POSSIBLE_DOUBLE_COUNT")] : []),
     ...(gone ? [w("SOURCE_NO_LONGER_APPROVED")] : [])];
 }
@@ -170,11 +173,13 @@ function inCalendar(profile: VatProfile, r: ReturnRow): boolean {
 
 /**
  * A draft is stale when its period left the calendar or its documents
- * no longer hash as computed (re-review N8); a filed return never is.
+ * no longer hash as computed (re-review N8); a filed return never is,
+ * and is read without the profile (its calendar may be incomplete).
  */
 export async function isStale(tx: Db, companyId: string,
-  profile: VatProfile, r: ReturnRow): Promise<boolean> {
+  r: ReturnRow): Promise<boolean> {
   if (r.status === "marked-filed") return false;
+  const profile = await requireVatProfile(tx, companyId);
   if (!inCalendar(profile, r)) return true;
   const now = await evaluate(tx, companyId, { start: r.period_start,
     end: r.period_end }, r.inputs);

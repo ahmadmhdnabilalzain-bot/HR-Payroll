@@ -7,7 +7,6 @@ import { CsvReply, type ReqCtx } from "../http/context";
 import { auditOf, vatAudit } from "./audit";
 import { uploadChecklist } from "./checklist";
 import { dueRule } from "./periods";
-import { requireVatProfile } from "./profile";
 import type { Db } from "../db/db";
 import { ApiError } from "../http/errors";
 import type { DocRow } from "./ledger-read";
@@ -45,8 +44,7 @@ async function audited(ctx: ExportCtx, id: string,
 async function freshReturn(ctx: ExportCtx): Promise<ReturnRow> {
   const c = ctx.tenant!.companyId;
   const row = await loadReturnRow(ctx.tx, c, ctx.params.id);
-  const profile = await requireVatProfile(ctx.tx, c);
-  if (await isStale(ctx.tx, c, profile, row)) {
+  if (await isStale(ctx.tx, c, row)) {
     throw new ApiError("RETURN_STALE");
   }
   return row;
@@ -91,8 +89,7 @@ export async function returnChecklist(ctx: ReqCtx<unknown, unknown,
   { id: string }>) {
   const c = ctx.tenant!.companyId;
   const row = await loadReturnRow(ctx.tx, c, ctx.params.id);
-  const profile = await requireVatProfile(ctx.tx, c);
-  const ret = toVatReturn(row, await isStale(ctx.tx, c, profile, row));
+  const ret = toVatReturn(row, await isStale(ctx.tx, c, row));
   return { returnId: ret.id,
     items: uploadChecklist(ret, dueRule(ret.periodEnd).status),
     note: VAT_EXPORT_NOTE };

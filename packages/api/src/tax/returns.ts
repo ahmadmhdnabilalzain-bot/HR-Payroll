@@ -168,6 +168,5 @@ export async function getReturn(ctx: ReqCtx<unknown, unknown,
   { id: string }>): Promise<VatReturn> {
   const c = ctx.tenant!.companyId;
   const row = await loadReturnRow(ctx.tx, c, ctx.params.id);
-  const profile = await requireVatProfile(ctx.tx, c);
-  return toVatReturn(row, await isStale(ctx.tx, c, profile, row));
+  return toVatReturn(row, await isStale(ctx.tx, c, row));
 }

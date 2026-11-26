@@ -126,6 +126,23 @@ describe("VAT export and checklist", () => {
       expect(g.body.stale).toBe(true);
     });
 
+  it("a filed return reads and exports with an incomplete calendar (N8)",
+    async () => {
+      const w = await returnsWorld("ex-n8c");
+      const c = await w.completeQ3();
+      expect((await w.markFiled(c.body.id)).status).toBe(200);
+      const p = await w.owner("PUT", "/v1/tax-profile", { ...vatProfile({
+        periodMonths: null }), expectedVersion: 1 });
+      expect(p.status, p.text).toBe(200);
+      const g = await w.hr("GET", `/v1/vat/returns/${c.body.id}`);
+      expect(g.status, g.text).toBe(200);
+      expect(g.body.stale).toBe(false);
+      for (const x of ["export", "documents", "checklist"]) {
+        const r = await w.hr("GET", `/v1/vat/returns/${c.body.id}/${x}`);
+        expect(r.status, `${x} ${r.text}`).toBe(200);
+      }
+    });
+
   it("a filed return exports the TRN and name it was filed with (M2)",
     async () => {
       const w = await returnsWorld("exm2");

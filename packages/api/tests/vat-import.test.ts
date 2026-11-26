@@ -159,6 +159,10 @@ describe("expense VAT import", () => {
         x.code)).toContain("SOURCE_NO_LONGER_APPROVED");
     });
 
+  // Not finished (stopped for the demo): a reimbursed claim needs a
+  // pay run under Plan 8's CHECK and trigger; see the build report.
+  it.todo("a claim reimbursed after the compute does not stale it (N7)");
+
   it("import_audit_counts_only", async () => {
     const w = await world("imp8");
     await w.imp();
