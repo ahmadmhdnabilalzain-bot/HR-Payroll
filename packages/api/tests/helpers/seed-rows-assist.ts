@@ -21,4 +21,9 @@ export async function seedAssistRows(admin: Db, c: string, _emp: string,
     `INSERT INTO import_rows (company_id, batch_id, row, entity_type,
        action) VALUES ($1, $2, 2, 'employee', 'skip')`,
     [c, rowId(c, "51")]);
+  await admin.query(
+    `INSERT INTO parallel_runs (id, company_id, import_id, year, month,
+       measured, result_enc, created_by, created_at)
+     VALUES ($1, $2, $3, 2026, 3, '{}', 'x', $4, $5)`,
+    [rowId(c, "52"), c, rowId(c, "51"), user, AT]);
 }

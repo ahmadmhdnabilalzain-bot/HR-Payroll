@@ -30,4 +30,8 @@ export const assistErrors = {
   IMPORT_NOT_COMMITTED: "Only a completed import can be rolled back.",
   IMPORT_ROLLBACK_BLOCKED: "This import cannot be rolled back. The report " +
     "lists what blocks it.",
+  IMPORT_KIND_MISMATCH: "Choose an import of payroll results for the " +
+    "comparison.",
+  IMPORT_MAPPING_INCOMPLETE: "Choose the columns for employee number, gross " +
+    "and net first.",
 };

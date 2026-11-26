@@ -12,6 +12,8 @@ const ASSIST_ROUTE_IDS = [
   "createImport", "listImports", "getImport", "putImportMapping",
   "validateImport", "downloadImportFindings", "commitImport",
   "rollbackImport", "discardImport", "getImportReport",
+  "createParallelRun", "listParallelRuns", "getParallelRun",
+  "downloadParallelRun",
 ];
 
 describe("ASSIST_ROUTES", () => {

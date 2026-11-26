@@ -32,4 +32,7 @@ export const assistErrors: Record<keyof typeof en, string> = {
   IMPORT_NOT_COMMITTED: "لا يمكن التراجع إلا عن استيراد مكتمل.",
   IMPORT_ROLLBACK_BLOCKED: "لا يمكن التراجع عن هذا الاستيراد. يوضح " +
     "التقرير ما يمنع ذلك.",
+  IMPORT_KIND_MISMATCH: "اختر استيرادًا لنتائج الرواتب لإجراء المقارنة.",
+  IMPORT_MAPPING_INCOMPLETE: "اختر أعمدة رقم الموظف والإجمالي والصافي " +
+    "أولًا.",
 };

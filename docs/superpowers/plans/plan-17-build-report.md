@@ -74,6 +74,17 @@ current in each task's commit, so the adaptations survive an early end.
   before, so it can show such a link as a blocker. A pay run created
   at the commit instant (same millisecond) does not block.
   `addLeaveAdjustment` is exported from `routes/leave.ts` (same logic).
+- Parallel run (Task 4): `diff` is theirs minus ours; `net`'s
+  "follows from lines" sum is the earning differences minus the total
+  deductions difference; a duplicate employee number in the file is
+  `ROW_INVALID`; `mapComponentsToPay` lives in `src/replay/pay-input.ts`
+  (Plan 11 is not merged): `basic` is the basic, other `fixed` codes and
+  allowance buckets are allowances (`fixed` non-basic counts as
+  "other"), overtime and leave-encashment buckets are skipped. The CSV
+  formula guard prefixes negative differences with `'` (they start with
+  `-`). The parallel-run module's only import under `src/assist/` is
+  the audit wrapper (`assistAudit`), which the Global Constraints
+  require; the structure scan allows exactly that one.
 - Commit trailers use `Co-Authored-By: Claude Opus 5.5` (the model that
   ran the build, as the session's attribution rule says); the brief
   named Sonnet 5.5.
@@ -84,7 +95,8 @@ current in each task's commit, so the adaptations survive an early end.
 |---|---|---|
 | 1 Import upload, parsing, mapping | 30288b8 | done |
 | 2 Row validation, findings, dry run | f6e1768 | done |
-| 3 Commit, rollback, report | (this commit) | done; needs security review |
+| 3 Commit, rollback, report | 8d01107 | done; needs security review |
+| 4 Parallel-run comparison | (this commit) | done; needs money review |
 
 ## Open concerns
 

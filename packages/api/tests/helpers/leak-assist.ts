@@ -10,6 +10,9 @@ export const ASSIST_ID_KIND: Record<string, string | null> = {
   getImport: "importBatch",
   downloadImportFindings: "importBatch",
   getImportReport: "importBatch",
+  listParallelRuns: null,
+  getParallelRun: "parallelRun",
+  downloadParallelRun: "parallelRun",
 };
 
 /** Plan 17 GET routes the automatic loops skip (event streams). */
@@ -31,10 +34,20 @@ export async function assistFixtures(ctx: { app: App }, s: Seeded)
   const m = await call(ctx.app, s.hr.token, s.companyId, "PUT",
     `/v1/imports/${r.body.id}/mapping`, { mapping: r.body.suggested });
   if (m.status !== 200) throw new Error(`map ${m.status} ${m.text}`);
-  return { importBatch: r.body.id };
+  const pr = await call(ctx.app, s.hr.token, s.companyId, "POST",
+    "/v1/imports", { kind: "payroll-results", fileName: "p.csv",
+      contentBase64: Buffer.from("Emp No,Gross,Net\nE-1,1.00,1.00\n")
+        .toString("base64") });
+  await call(ctx.app, s.hr.token, s.companyId, "PUT",
+    `/v1/imports/${pr.body.id}/mapping`, { mapping: pr.body.suggested });
+  const run = await call(ctx.app, s.hr.token, s.companyId, "POST",
+    "/v1/parallel-runs", { importId: pr.body.id,
+      period: { year: 2026, month: 3 }, normalHoursPerDay: 8 });
+  if (run.status !== 201) throw new Error(`run ${run.status} ${run.text}`);
+  return { importBatch: r.body.id, parallelRun: run.body.id };
 }
 
-export const ASSIST_KINDS = ["importBatch"];
+export const ASSIST_KINDS = ["importBatch", "parallelRun"];
 
 /** Who may open each Plan 17 fixture (others get 404). */
 export function assistVisible(role: Role, _kind: string): boolean {

@@ -13,6 +13,12 @@ import {
 } from "./import-findings";
 import { IdParams } from "./primitives";
 import { OWNER, PAYROLL, ten, type RouteDef } from "./route-def";
+import {
+  ParallelRun,
+  ParallelRunCreate,
+  ParallelRunCsv,
+  ParallelRunList,
+} from "./parallel-run";
 
 /** The import upload body: a 5 MiB file as base64 JSON (Ruling 3). */
 export const IMPORT_BODY_LIMIT = 7340032;
@@ -52,6 +58,21 @@ const IMPORT_ROUTES: readonly RouteDef[] = [
  * Plan 17's routes: import and parallel run, intranet, chat and the
  * assistant (each task appends its own).
  */
+const PARALLEL_ROUTES: readonly RouteDef[] = [
+  ten(PAYROLL, { id: "createParallelRun", method: "POST",
+    path: "/v1/parallel-runs", body: ParallelRunCreate,
+    response: ParallelRun, status: 201 }),
+  ten(PAYROLL, { id: "listParallelRuns", method: "GET",
+    path: "/v1/parallel-runs", response: ParallelRunList }),
+  ten(PAYROLL, { id: "getParallelRun", method: "GET",
+    path: "/v1/parallel-runs/{id}", params: IdParams,
+    response: ParallelRun }),
+  ten(PAYROLL, { id: "downloadParallelRun", method: "GET",
+    path: "/v1/parallel-runs/{id}/report", params: IdParams,
+    response: ParallelRunCsv, contentType: "text/plain" }),
+];
+
 export const ASSIST_ROUTES: readonly RouteDef[] = [
   ...IMPORT_ROUTES,
+  ...PARALLEL_ROUTES,
 ];

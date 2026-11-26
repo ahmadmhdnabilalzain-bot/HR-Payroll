@@ -1,6 +1,7 @@
 import type { z } from "zod";
 import * as findings from "./import-findings";
 import * as imports from "./imports";
+import * as parallel from "./parallel-run";
 
 /** Plan 17's named schemas (OpenAPI components and EXAMPLES keys). */
 const NAMES: [Record<string, unknown>, string[]][] = [
@@ -9,6 +10,9 @@ const NAMES: [Record<string, unknown>, string[]][] = [
   [findings, ["ImportFinding", "ImportPlanRow", "ImportDryRun",
     "ImportFindingsCsv", "CommitRequest", "RollbackRequest",
     "RollbackBlocker", "ImportReportRow", "ImportReport"]],
+  [parallel, ["RuleRef", "CompareLine", "EmployeeComparison",
+    "ParallelRunCreate", "ParallelMeasured", "ParallelRunSummary",
+    "ParallelRun", "ParallelRunList", "ParallelRunCsv"]],
 ];
 
 export const ASSIST_SCHEMAS: Readonly<Record<string, z.ZodType>> =
