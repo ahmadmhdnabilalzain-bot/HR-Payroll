@@ -28,6 +28,7 @@ CREATE TABLE einvoices (
   issue_by date,
   provider_message_id text,
   tax_data_reported boolean,
+  accepted_at timestamptz,
   provider_errors jsonb NOT NULL,
   vat_document_id uuid,
   match_status text CHECK (match_status IN ('unmatched', 'suggested',

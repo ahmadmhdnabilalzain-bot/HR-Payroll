@@ -122,7 +122,8 @@ async function record(ctx: Ctx, r: EinvRow, revision: number,
     unavailable: "failed", invalid: "failed" }[out.kind];
   await ctx.tx.query(`UPDATE einvoices SET status = $3, revision = $4,
       provider_message_id = $5, tax_data_reported = $6,
-      provider_errors = $7, vat_document_id = $8, updated_at = $9
+      provider_errors = $7, vat_document_id = $8, updated_at = $9,
+      accepted_at = CASE WHEN $3 = 'accepted' THEN $9::timestamptz END
     WHERE company_id = $1 AND id = $2`, [c, r.id, status, revision,
     out.kind === "accepted" ? out.messageId : null,
     out.kind === "accepted" ? out.taxDataReported : null,

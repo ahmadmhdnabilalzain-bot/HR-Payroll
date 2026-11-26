@@ -85,13 +85,20 @@ describe("e-invoice checks (pure)", () => {
 
   it("overdue_counts_by_issue_month", () => {
     const rows = [
-      { type: "invoice", issueBy: "2027-07-20", status: "draft" },
-      { type: "credit-note", issueBy: "2027-07-21", status: "failed" },
-      { type: "invoice", issueBy: "2027-07-22", status: "accepted" },
-      { type: "invoice", issueBy: "2027-08-02", status: "draft" },
-      { type: "invoice", issueBy: null, status: "draft" },
+      { type: "invoice", issueBy: "2027-07-20", status: "draft",
+        acceptedOn: null },
+      { type: "credit-note", issueBy: "2027-07-21", status: "failed",
+        acceptedOn: null },
+      { type: "invoice", issueBy: "2027-07-22", status: "accepted",
+        acceptedOn: "2027-07-22" },
+      // Accepted after its issue-by date: issued late (review M7).
+      { type: "invoice", issueBy: "2027-07-23", status: "accepted",
+        acceptedOn: "2027-07-25" },
+      { type: "invoice", issueBy: "2027-08-02", status: "draft",
+        acceptedOn: null },
+      { type: "invoice", issueBy: null, status: "draft", acceptedOn: null },
     ] as const;
     expect(overdueCounts([...rows], "2027-08-01")).toEqual([
-      { month: "2027-07", invoices: 1, creditNotes: 1 }]);
+      { month: "2027-07", invoices: 2, creditNotes: 1 }]);
   });
 });

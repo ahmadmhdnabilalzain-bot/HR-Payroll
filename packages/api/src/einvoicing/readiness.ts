@@ -23,11 +23,14 @@ type Ctx = ReqCtx<unknown, unknown, unknown, unknown>;
 /** Overdue product invoices per month (missing-documents exposure). */
 async function overdue(tx: Db, companyId: string, asOf: string)
   : Promise<MonthCount[]> {
-  const rows = await tx.query<OverdueRow & { issue_by: string | null }>(
-    `SELECT type, issue_by, status FROM einvoices WHERE company_id = $1
-     AND direction = 'outbound'`, [companyId]);
+  const rows = await tx.query<OverdueRow & { issue_by: string | null;
+    accepted_at: string | null }>(
+    `SELECT type, issue_by, status, accepted_at FROM einvoices
+     WHERE company_id = $1 AND direction = 'outbound'`, [companyId]);
   return overdueCounts(rows.map((r) => ({ type: r.type,
-    issueBy: r.issue_by, status: r.status })), asOf);
+    issueBy: r.issue_by, status: r.status, acceptedOn:
+      r.accepted_at === null ? null : dubaiDate(new Date(r.accepted_at)) })),
+  asOf);
 }
 
 async function stored(tx: Db, companyId: string, lock = false) {
