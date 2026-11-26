@@ -95,6 +95,30 @@ async function seedBonus(admin: Db, c: string, user: string,
       `bonus-${c.slice(-12)}`, user, AT]);
 }
 
+async function seedTraining(admin: Db, c: string, user: string,
+  emp: string) {
+  const course = rowId(c, "1a");
+  await admin.query(
+    `INSERT INTO courses (id, company_id, title, delivery_mode, status,
+       created_by, created_at) VALUES ($1, $2, 'Seed', 'online', 'active',
+       $3, $4)`, [course, c, user, AT]);
+  await admin.query(
+    `INSERT INTO training_requirements (id, company_id, course_id,
+       audience, due_within_days, status, created_on, created_by)
+     VALUES ($1, $2, $3, '{}', 30, 'active', '2026-03-01', $4)`,
+    [rowId(c, "1b"), c, course, user]);
+  await admin.query(
+    `INSERT INTO training_assignments (id, company_id, course_id,
+       employee_id, status, assigned_by, assigned_at)
+     VALUES ($1, $2, $3, $4, 'assigned', $5, $6)`,
+    [rowId(c, "1c"), c, course, emp, user, AT]);
+  await admin.query(
+    `INSERT INTO certifications (id, company_id, employee_id, name,
+       issued_on, expiry_derived, status, created_by, created_at)
+     VALUES ($1, $2, $3, 'Seed', '2026-01-01', false, 'active', $4, $5)`,
+    [rowId(c, "1d"), c, emp, user, AT]);
+}
+
 /** One row per Plan 10 tenant table (tenancy suite). */
 export async function seedTalentRows(admin: Db, c: string, user: string,
   emp: string): Promise<void> {
@@ -103,4 +127,5 @@ export async function seedTalentRows(admin: Db, c: string, user: string,
   await seedOkrs(admin, c, user, emp);
   await seedAppraisals(admin, c, user, emp);
   await seedBonus(admin, c, user, emp);
+  await seedTraining(admin, c, user, emp);
 }

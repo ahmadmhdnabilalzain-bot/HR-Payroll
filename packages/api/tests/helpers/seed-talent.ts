@@ -28,6 +28,23 @@ export interface TalentSeeded {
   closedCycleId: string;
   /** report's bonus proposal, edited to BONUS_SENTINEL (owner, hr). */
   proposalId: string;
+  /** Course "Fire safety" (validity 12 months). */
+  courseId: string;
+  /** All staff, due within 30 days (a company rule). */
+  requirementId: string;
+}
+
+/** Course and requirement for every member (company rule). */
+export async function seedTraining(ctx: Ctx, s: Seeded) {
+  const hit = talentHit(ctx, s);
+  const course = await must(hit(s.hr, "POST", "/v1/courses", {
+    title: "Fire safety", deliveryMode: "in-person",
+    certificateValidityMonths: 12 }), 201);
+  const req = await must(hit(s.hr, "POST", "/v1/training-requirements", {
+    courseId: course.id, dueWithinDays: 30, renewEveryMonths: 12,
+    audience: { allStaff: true, departmentIds: [], jobTitles: [],
+      employeeIds: [] } }), 201);
+  return { courseId: course.id as string, requirementId: req.id as string };
 }
 
 /** The edited bonus amount: owner and hr only. */
@@ -180,5 +197,6 @@ export async function seedTalent(ctx: Ctx, s: Seeded)
   return { scaleId: scale.id, skillId: skill.id, successionId: plan.id,
     objectiveId: obj.id, kpiId: kpi.id, cycleId: cyc.cycleId, appraisalId,
     peers, closedCycleId: cyc.cycleId,
-    proposalId: await seedBonus(ctx, s, cyc.cycleId) };
+    proposalId: await seedBonus(ctx, s, cyc.cycleId),
+    ...await seedTraining(ctx, s) };
 }

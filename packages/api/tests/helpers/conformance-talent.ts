@@ -196,6 +196,35 @@ async function bonusFlow(f: TalentFlowCtx, id: string) {
   if (m.status !== 200) throw new Error(`${run.text} ${ap.text} ${m.text}`);
 }
 
+/** Task 7: courses, rules, assignments, certificates. */
+async function trainingFlow(f: TalentFlowCtx) {
+  const { hit, owner, emp, c, employeeId } = f;
+  const k = await hit("createCourse", owner, c, {}, { title: "Fire",
+    deliveryMode: "in-person", certificateValidityMonths: 12 });
+  await hit("updateCourse", owner, c, { id: k.body.id },
+    { title: "Fire safety" });
+  await hit("listCourses", emp, c);
+  const r = await hit("createTrainingRequirement", owner, c, {}, {
+    courseId: k.body.id, dueWithinDays: 30, audience: { allStaff: true,
+      departmentIds: [], jobTitles: [], employeeIds: [] } });
+  await hit("updateTrainingRequirement", owner, c, { id: r.body.id },
+    { renewEveryMonths: 12 });
+  await hit("listTrainingRequirements", owner, c);
+  const a = await hit("createTrainingAssignments", owner, c, {}, {
+    courseId: k.body.id, employeeIds: [employeeId] });
+  await hit("updateTrainingAssignment", emp, c,
+    { id: a.body.created[0].id }, { status: "completed",
+      completedOn: "2026-02-01" });
+  await hit("listTrainingAssignments", emp, c);
+  const cert = await hit("createCertification", emp, c, {}, {
+    name: "Fire safety", courseId: k.body.id, issuedOn: "2025-03-15" });
+  await hit("updateCertification", owner, c, { id: cert.body.id },
+    { verify: true });
+  await hit("listCertifications", emp, c);
+  await hit("listCertificationAlerts", emp, c);
+  await hit("getTrainingCompliance", owner, c);
+}
+
 /** One happy-path call per Plan 10 route, in a working order. */
 export async function talentFlow(fin: TalentFlowIn): Promise<void> {
   const me = await staff(fin, 1);
@@ -204,4 +233,5 @@ export async function talentFlow(fin: TalentFlowIn): Promise<void> {
   await orgFlow(f);
   await okrFlow(f);
   await appraisalFlow(f, scaleId);
+  await trainingFlow(f);
 }

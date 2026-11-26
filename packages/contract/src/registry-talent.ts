@@ -2,10 +2,12 @@ import type { z } from "zod";
 import * as appraisals from "./appraisals";
 import * as bonus from "./bonus";
 import * as calibration from "./calibration";
+import * as certs from "./certifications";
 import * as okr from "./okr";
 import * as org from "./org";
 import * as skills from "./skills";
 import * as settings from "./talent-settings";
+import * as training from "./training";
 
 function named(mod: Record<string, unknown>, names: readonly string[]) {
   const out: Record<string, z.ZodType> = {};
@@ -40,4 +42,13 @@ export const TALENT_SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...named(bonus, ["BonusPlanPut", "BonusPlan", "BonusProposal",
     "BonusProposalList", "BonusGenerateResult", "BonusEdit", "BonusReject",
     "BonusIncluded", "BonusPayInput", "BonusPayInputList"]),
+  ...named(training, ["CourseCreate", "CourseUpdate", "Course",
+    "CourseList", "TrainingAudience", "TrainingRequirementCreate",
+    "TrainingRequirementUpdate", "TrainingRequirement",
+    "TrainingRequirementList", "TrainingAssignment",
+    "TrainingAssignmentList", "TrainingAssignmentsCreate",
+    "TrainingAssignmentsResult", "TrainingAssignmentUpdate"]),
+  ...named(certs, ["CertificationCreate", "CertificationUpdate",
+    "Certification", "CertificationList", "CertificationAlert",
+    "CertificationAlertList", "ComplianceRow", "TrainingCompliance"]),
 };

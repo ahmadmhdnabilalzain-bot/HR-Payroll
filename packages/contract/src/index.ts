@@ -48,6 +48,8 @@ export * from "./okr";
 export * from "./appraisals";
 export * from "./calibration";
 export * from "./bonus";
+export * from "./training";
+export * from "./certifications";
 export * from "./routes";
 export { ALL_ROLES, DECIDERS, OWNER, PAYROLL } from "./route-def";
 export * from "./registry";

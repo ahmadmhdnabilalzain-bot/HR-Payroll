@@ -31,6 +31,13 @@ const TALENT_ROUTE_IDS = [
   "getBonusPlan", "putBonusPlan", "generateBonusProposals",
   "listBonusProposals", "updateBonusProposal", "approveBonusProposal",
   "rejectBonusProposal", "listBonusPayInputs", "markBonusIncluded",
+  // Task 7: training, certifications, compliance
+  "listCourses", "createCourse", "updateCourse", "listTrainingRequirements",
+  "createTrainingRequirement", "updateTrainingRequirement",
+  "listTrainingAssignments", "createTrainingAssignments",
+  "updateTrainingAssignment", "listCertifications", "createCertification",
+  "updateCertification", "listCertificationAlerts",
+  "getTrainingCompliance",
 ];
 
 describe("TALENT_ROUTES", () => {

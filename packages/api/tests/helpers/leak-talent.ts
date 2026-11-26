@@ -29,6 +29,12 @@ export const TALENT_ID_KIND: Record<string, string | null> = {
   getBonusPlan: "cycle",
   listBonusProposals: null,
   listBonusPayInputs: null,
+  listCourses: null,
+  listTrainingRequirements: null,
+  listTrainingAssignments: null,
+  listCertifications: null,
+  listCertificationAlerts: null,
+  getTrainingCompliance: null,
 };
 
 /** Query strings Plan 10's GET routes need. */

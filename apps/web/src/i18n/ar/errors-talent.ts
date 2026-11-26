@@ -48,4 +48,8 @@ export const talentErrors: Record<keyof typeof en, string> = {
   BONUS_RUN_MISMATCH: "مسير الرواتب لشهر مختلف عن شهر المكافأة.",
   BONUS_NOT_IN_RUN: "لا يحتوي مسير الرواتب على بند مكافأة مطابق لهذا " +
     "الشخص. أضف البند لمرة واحدة إلى المسير أولًا.",
+  COURSE_RETIRED: "هذه الدورة التدريبية متوقفة. اختر دورة نشطة.",
+  ASSIGNMENT_TRANSITION: "لا يمكن نقل هذا التدريب إلى تلك الحالة من " +
+    "حالته الحالية.",
+  COMPLETION_IN_FUTURE: "لا يمكن أن يكون تاريخ الإكمال في المستقبل.",
 };

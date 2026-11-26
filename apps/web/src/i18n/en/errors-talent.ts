@@ -52,4 +52,8 @@ export const talentErrors = {
     "bonus.",
   BONUS_NOT_IN_RUN: "The pay run has no matching bonus line for this " +
     "person. Add the one-off to the run first.",
+  COURSE_RETIRED: "This course is retired. Choose an active course.",
+  ASSIGNMENT_TRANSITION: "This training cannot move to that status from " +
+    "where it is now.",
+  COMPLETION_IN_FUTURE: "The completion date cannot be in the future.",
 };

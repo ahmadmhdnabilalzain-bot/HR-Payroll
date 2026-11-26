@@ -7,6 +7,7 @@ import { TIME_EXAMPLES } from "./examples-time";
 import { TALENT_EXAMPLES } from "./examples-talent";
 import { REVIEW_EXAMPLES } from "./examples-talent-reviews";
 import { BONUS_EXAMPLES } from "./examples-talent-bonus";
+import { TRAINING_EXAMPLES } from "./examples-talent-training";
 
 export {
   IBAN_SENTINEL,
@@ -25,4 +26,5 @@ export const EXAMPLES: Readonly<Record<string, unknown>> = {
   ...TALENT_EXAMPLES,
   ...REVIEW_EXAMPLES,
   ...BONUS_EXAMPLES,
+  ...TRAINING_EXAMPLES,
 };

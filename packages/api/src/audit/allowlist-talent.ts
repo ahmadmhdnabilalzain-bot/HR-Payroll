@@ -27,4 +27,5 @@ export const TALENT_AUDIT_CHECKS: Record<string, Check> = {
   created: (v) => Number.isSafeInteger(v),
   existing: (v) => Number.isSafeInteger(v),
   skipped: (v) => Number.isSafeInteger(v),
+  courseId: uuid,
 };
