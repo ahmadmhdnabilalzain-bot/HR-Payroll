@@ -18,4 +18,5 @@ export const assistErrors = {
   IMPORT_MAPPING_INVALID: "The column choices are not valid. Check that " +
     "each column is used once.",
   IMPORT_NOT_EDITABLE: "This import can no longer be changed.",
+  IMPORT_NOT_MAPPED: "Choose the columns before checking the file.",
 };

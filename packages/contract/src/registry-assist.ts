@@ -1,10 +1,13 @@
 import type { z } from "zod";
+import * as findings from "./import-findings";
 import * as imports from "./imports";
 
 /** Plan 17's named schemas (OpenAPI components and EXAMPLES keys). */
 const NAMES: [Record<string, unknown>, string[]][] = [
   [imports, ["ImportField", "ImportUpload", "MappingUpdate",
     "ImportCounts", "ImportBatch", "ImportBatchList"]],
+  [findings, ["ImportFinding", "ImportPlanRow", "ImportDryRun",
+    "ImportFindingsCsv"]],
 ];
 
 export const ASSIST_SCHEMAS: Readonly<Record<string, z.ZodType>> =

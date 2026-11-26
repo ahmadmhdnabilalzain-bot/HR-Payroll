@@ -46,6 +46,19 @@ current in each task's commit, so the adaptations survive an early end.
   `h`) read as `YYYY-MM-DD HH:MM`.
 - `rowNumber` in the grid is the CSV record number (a quoted cell with
   a line break counts as one record).
+- Import validation (Task 2): finding `column` is the 1-based column
+  number; `DAY_FIRST_ASSUMED` is not raised when day and month are
+  equal (unambiguous); a leave balance whose stored value has a half
+  day gives `INVALID_INT` (adjustments are whole days); the bank-pair
+  rule (Task 3's `REQUIRED_MISSING`) is in Task 2's rules already;
+  `payroll-results` files are read and checked but every row is a
+  `skip` (never applied). The employee "version" is `md5(row text)` of
+  the employees row (there is no `updated_at`), so any write changes it.
+- Findings CSV: echoed values are always quoted (`"=1+1" is not ...`),
+  so a message never starts with `=`; the formula guard is tested on
+  cells and on a constructed message, and the dry-run test checks no
+  CSV field starts as a formula. The plan's attendance table is
+  `attendance` in this repository (not `attendance_records`).
 - Commit trailers use `Co-Authored-By: Claude Opus 5.5` (the model that
   ran the build, as the session's attribution rule says); the brief
   named Sonnet 5.5.
@@ -54,7 +67,8 @@ current in each task's commit, so the adaptations survive an early end.
 
 | Task | Commit | State |
 |---|---|---|
-| 1 Import upload, parsing, mapping | (this commit) | done |
+| 1 Import upload, parsing, mapping | 30288b8 | done |
+| 2 Row validation, findings, dry run | (this commit) | done |
 
 ## Open concerns
 

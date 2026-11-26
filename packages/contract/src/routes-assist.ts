@@ -4,6 +4,7 @@ import {
   ImportUpload,
   MappingUpdate,
 } from "./imports";
+import { ImportDryRun, ImportFindingsCsv } from "./import-findings";
 import { IdParams } from "./primitives";
 import { PAYROLL, ten, type RouteDef } from "./route-def";
 
@@ -21,6 +22,12 @@ const IMPORT_ROUTES: readonly RouteDef[] = [
   ten(PAYROLL, { id: "putImportMapping", method: "PUT",
     path: "/v1/imports/{id}/mapping", params: IdParams,
     body: MappingUpdate, response: ImportBatch }),
+  ten(PAYROLL, { id: "validateImport", method: "POST",
+    path: "/v1/imports/{id}/validate", params: IdParams,
+    response: ImportDryRun }),
+  ten(PAYROLL, { id: "downloadImportFindings", method: "GET",
+    path: "/v1/imports/{id}/findings", params: IdParams,
+    response: ImportFindingsCsv, contentType: "text/plain" }),
 ];
 
 /**

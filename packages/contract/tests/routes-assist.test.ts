@@ -10,6 +10,7 @@ import {
 /** Every Plan 17 route id, in task order (each task appends). */
 const ASSIST_ROUTE_IDS = [
   "createImport", "listImports", "getImport", "putImportMapping",
+  "validateImport", "downloadImportFindings",
 ];
 
 describe("ASSIST_ROUTES", () => {

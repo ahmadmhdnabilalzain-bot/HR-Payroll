@@ -24,6 +24,8 @@ async function importFlow(hit: Hitter, f: AssistFlowCtx) {
   await hit("getImport", f.owner, f.c, { id });
   await hit("putImportMapping", f.owner, f.c, { id },
     { mapping: u.body.suggested });
+  await hit("validateImport", f.owner, f.c, { id });
+  await hit("downloadImportFindings", f.owner, f.c, { id });
   return id;
 }
 

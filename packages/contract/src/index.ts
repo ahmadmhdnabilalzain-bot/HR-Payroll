@@ -55,6 +55,7 @@ export * from "./onboarding";
 export * from "./exits";
 export * from "./goals";
 export * from "./imports";
+export * from "./import-findings";
 export * from "./routes";
 export { ALL_ROLES, DECIDERS, OWNER, PAYROLL } from "./route-def";
 export * from "./registry";

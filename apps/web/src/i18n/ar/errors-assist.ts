@@ -21,4 +21,5 @@ export const assistErrors: Record<keyof typeof en, string> = {
   IMPORT_MAPPING_INVALID: "اختيارات الأعمدة غير صالحة. تأكد من استخدام " +
     "كل عمود مرة واحدة.",
   IMPORT_NOT_EDITABLE: "لم يعد من الممكن تغيير هذا الاستيراد.",
+  IMPORT_NOT_MAPPED: "اختر الأعمدة قبل فحص الملف.",
 };

@@ -8,6 +8,7 @@ type Role = "owner" | "hr" | "manager" | "employee";
 export const ASSIST_ID_KIND: Record<string, string | null> = {
   listImports: null,
   getImport: "importBatch",
+  downloadImportFindings: "importBatch",
 };
 
 /** Plan 17 GET routes the automatic loops skip (event streams). */
@@ -26,6 +27,9 @@ export async function assistFixtures(ctx: { app: App }, s: Seeded)
     "/v1/imports", { kind: "employees", fileName: "x.csv",
       contentBase64: Buffer.from(csv).toString("base64") });
   if (r.status !== 201) throw new Error(`import ${r.status} ${r.text}`);
+  const m = await call(ctx.app, s.hr.token, s.companyId, "PUT",
+    `/v1/imports/${r.body.id}/mapping`, { mapping: r.body.suggested });
+  if (m.status !== 200) throw new Error(`map ${m.status} ${m.text}`);
   return { importBatch: r.body.id };
 }
 
