@@ -6,6 +6,7 @@ import type {
   InboundEmailAdapter,
 } from "../channels/ports";
 import { ApiError } from "../http/errors";
+import { parseAuthResults, parseReceivedSpf } from "./auth-results";
 
 // The research READ that Postmark's inbound payload has From, Subject,
 // TextBody, HtmlBody, base64 attachments, headers with SPF, DKIM and
@@ -38,53 +39,63 @@ const verdict = (v: string | undefined): AuthVerdictT => {
 
 type Auth = InboundEmail["auth"];
 
-function domainAfter(text: string, key: RegExp): string | null {
-  const m = key.exec(text);
-  if (m === null) return null;
-  const v = m[1]!.toLowerCase();
-  return v.includes("@") ? v.slice(v.lastIndexOf("@") + 1) : v;
-}
-
 const UNVERIFIED: Auth = { spf: "none", dkim: "none", dmarc: "none",
   spfDomain: null, dkimDomain: null };
 
 const topmost = (headers: { Name: string; Value: string }[], name: string) =>
   headers.find((h) => h.Name.toLowerCase() === name)?.Value;
 
-/** The authserv-id: the text before the first `;` (RFC 8601 2.2). */
-const servId = (v: string) =>
-  v.split(";")[0]!.trim().split(/\s+/)[0]!.toLowerCase();
+/** The domain of an address value (`a@b.test` or `b.test`), or null. */
+function domainOfValue(v: string | undefined): string | null {
+  if (v === undefined || v === "") return null;
+  const d = v.slice(v.lastIndexOf("@") + 1).toLowerCase();
+  return d === "" ? null : d;
+}
+
+/** Results of the provider's own Authentication-Results (RFC 8601). */
+function fromAuthResults(value: string): Auth {
+  const { results } = parseAuthResults(value);
+  const first = (m: string) => results.find((r) => r.method === m);
+  const spf = first("spf");
+  // Several DKIM signatures are common: a passing one counts.
+  const dkim = results.find((r) => r.method === "dkim" &&
+    r.result === "pass") ?? first("dkim");
+  return { spf: verdict(spf?.result), dkim: verdict(dkim?.result),
+    dmarc: verdict(first("dmarc")?.result),
+    spfDomain: domainOfValue(spf?.props["smtp.mailfrom"]),
+    dkimDomain: domainOfValue(dkim?.props["header.d"] ??
+      dkim?.props["header.i"]) };
+}
 
 /**
- * Only results the provider itself added count (security review I1):
- * the topmost Authentication-Results, and only when its authserv-id is
- * the configured one; else the topmost Received-SPF, only when it
- * names that server as `receiver=`. Anything else, or no configured
- * id, is unverified ("none" everywhere: flagged for review, never a
- * pass). Senders can write these headers themselves; the provider
- * adds its own above them (UNVERIFIED for Postmark: the header order
- * and whether it strips inbound headers that claim its id).
+ * Only results the provider itself added count (review I1, R1): the
+ * topmost Authentication-Results, only when its authserv-id is the
+ * configured one, parsed per RFC 8601 (comments dropped, each verdict
+ * read from its own clause's `method=result`, properties from that
+ * clause only). Else, with no Authentication-Results, the topmost
+ * Received-SPF when its `receiver=` is that id or an address at it.
+ * Postmark's documented samples carry Received-SPF with `receiver=`
+ * set to the inbound address at `inbound.postmarkapp.com` and no
+ * Authentication-Results (VERIFIED from Postmark's docs, 2026-11-26);
+ * the header order and whether Postmark strips inbound copies of its
+ * headers are UNVERIFIED. Anything else, or no configured id, is
+ * unverified: "none" everywhere, flagged for review, never a pass.
  */
 export function readAuthHeaders(headers: { Name: string; Value: string }[],
   authservId: string | null): Auth {
   if (authservId === null) return UNVERIFIED;
   const id = authservId.toLowerCase();
   const ar = topmost(headers, "authentication-results");
-  if (ar !== undefined && servId(ar) === id) {
-    const find = (kind: string) =>
-      new RegExp(`\\b${kind}=([a-z]+)`, "i").exec(ar)?.[1];
-    return { spf: verdict(find("spf")), dkim: verdict(find("dkim")),
-      dmarc: verdict(find("dmarc")),
-      spfDomain: domainAfter(ar, /smtp\.mailfrom=([^\s;]+)/i),
-      dkimDomain: domainAfter(ar, /header\.d=([^\s;]+)/i) };
+  if (ar !== undefined) {
+    return parseAuthResults(ar).servId === id ? fromAuthResults(ar)
+      : UNVERIFIED;
   }
   const rspf = topmost(headers, "received-spf");
-  const receiver = rspf === undefined ? null
-    : /\breceiver=([^\s;]+)/i.exec(rspf)?.[1]?.toLowerCase() ?? null;
-  if (ar === undefined && rspf !== undefined && receiver === id) {
-    return { ...UNVERIFIED, spf: verdict(rspf.trim().split(/\s/)[0]) };
-  }
-  return UNVERIFIED;
+  if (rspf === undefined) return UNVERIFIED;
+  const r = parseReceivedSpf(rspf);
+  const mine = r.receiver !== null &&
+    (r.receiver === id || r.receiver.endsWith(`@${id}`));
+  return mine ? { ...UNVERIFIED, spf: verdict(r.result) } : UNVERIFIED;
 }
 
 function sameText(a: string, b: string): boolean {

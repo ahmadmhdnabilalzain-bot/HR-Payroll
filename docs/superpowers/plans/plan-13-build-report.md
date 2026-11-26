@@ -710,3 +710,31 @@ Checks after the security fixes (one package at a time):
 above), fixed and that file re-run green (6); contract 14/159, engine
 53/584, wps 11/173, time-client 2/13, web 17/103; typecheck,
 ops:typecheck, lines, lines:ops, lines:test (9), ops:test (12) green.
+
+## Re-review fixes
+
+Re-review: `.superpowers/sdd/plan13/rereview.md` (2 Important, 8
+Minor, 2 hardening); its reproductions are kept in
+`.superpowers/sdd/plan13/rr/`. `claude/quirky-wozniak-b7xkvr` merged in
+first (a fast-forward: main already held this branch).
+
+- R1 (a sender value copied into the provider's header forged
+  `dmarc=pass`): `inbound/auth-results.ts` parses RFC 8601 and RFC
+  7208 structurally: comments dropped (nested, escaped), quoted
+  strings kept whole, clauses split on `;` outside quotes, each verdict
+  read only from its clause's leading `method=result`, `smtp.mailfrom`
+  and `header.d` only from that clause's properties; among several
+  DKIM results a pass counts. Received-SPF gives `spf` only when its
+  key-value `receiver=` is the configured id or an address at it.
+  Checked against Postmark's documentation (inbound webhook page and
+  their inbound-parsing sample): VERIFIED that the samples carry
+  `Received-SPF` with `receiver=<inbound address>@inbound.postmarkapp.com`
+  and SpamAssassin `X-Spam-Tests`, and no `Authentication-Results`, so
+  the id to configure for Postmark is `inbound.postmarkapp.com` and
+  real Postmark mail reaches at most "flag" (SPF only), with SPF fails
+  rejected. UNVERIFIED: the header order, whether Postmark ever adds
+  `Authentication-Results`, and whether it strips inbound copies of
+  its own headers (if it does not, a sender-written topmost header
+  with the id is still trusted). Tests: the reflected local part
+  before `dmarc=fail`, inside a comment, quoted, with a quoted `;`, the
+  Postmark sample shape, and a `receiver=` inside a comment.
