@@ -70,8 +70,10 @@ function size(payload: unknown): number | null {
   }
 }
 
-function foreign(doc: EInvoiceCanonical, ownTin: string): boolean {
-  return doc.buyer.trn === null || tinFromTrn(doc.buyer.trn) !== ownTin;
+function foreign(doc: EInvoiceCanonical, ownTins: readonly string[])
+  : boolean {
+  return doc.buyer.trn === null ||
+    !ownTins.includes(tinFromTrn(doc.buyer.trn));
 }
 
 /**
@@ -80,7 +82,8 @@ function foreign(doc: EInvoiceCanonical, ownTin: string): boolean {
  * codes and schema paths, never the sender's text. Never throws.
  */
 export function parseInbound(payload: unknown, maxBytes: number,
-  ownTin: string): Parsed {
+  ownTin: string | readonly string[]): Parsed {
+  const tins = typeof ownTin === "string" ? [ownTin] : ownTin;
   const n = size(payload);
   if (n === null) return { ok: false, codes: ["INBOUND_NOT_JSON"] };
   if (n > maxBytes) return { ok: false, codes: ["INBOUND_TOO_LARGE"] };
@@ -89,7 +92,7 @@ export function parseInbound(payload: unknown, maxBytes: number,
     return { ok: false, codes: r.error.issues.slice(0, 20).map((i) =>
       `${i.code}:${i.path.map(String).join(".")}`) };
   }
-  if (foreign(r.data, ownTin)) return { ok: "foreign" };
+  if (foreign(r.data, tins)) return { ok: "foreign" };
   const t = totalsOf(r.data.lines);
   const given = r.data.totals;
   if (t.net !== parseAed(given.net) || t.vat !== parseAed(given.vat) ||

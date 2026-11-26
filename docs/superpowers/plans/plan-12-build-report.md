@@ -20,13 +20,14 @@ after Task 11 (`508b135`: Plan 6 with its review fixes, Plan 8).
 | merge | second merge of `claude/quirky-wozniak-b7xkvr` (Plans 6, 8) | done |
 | 12 | `feat(api): e-invoice model and provider port` | done |
 | 13 | `feat(api): e-invoice matching, handover` | done |
+| fix | `fix(api): Plan 12 self-review fixes` | done |
 
 All 40 VAT routes are served; `VAT_ROUTES.length` is 40 and the id list
 equals `VAT_ROUTE_IDS`.
 
 ## Tests
 
-- api: 87 files, 718 tests, all green (run with `--maxWorkers=2`; with more
+- api: 87 files, 722 tests, all green (run with `--maxWorkers=2`; with more
   workers the machine kills forks for memory, and each killed file was
   re-run alone and passed). Real PostgreSQL runs (global setup starts a
   throwaway server): `pg-plan12.integration.test.ts` races import x3,
@@ -123,6 +124,34 @@ equals `VAT_ROUTE_IDS`.
     `VAT_DOCUMENT_INVALID` (`NOT_AN_ACTIVE_PURCHASE`); exact needs the
     TRN equal when both sides have one; a received credit note without
     its preceding number cannot become a purchase.
+
+19. Responses that are not top-level VAT, corporate tax or e-invoicing
+    views (`VatDocument`, lists, `EInvoice`, `Vat201Export`,
+    `TrnCheck`, matching) carry their own notes (`fieldNote`,
+    `providerNote`, `note: VAT_EXPORT_NOTE`, `trnNote`) or none, but
+    not `TAX_NOT_ADVICE`; it is on the profile, parameters, returns,
+    corporate tax (`disclaimer`) and readiness. Adding it everywhere
+    is a later additive change.
+
+## Self-review fixes (last commit)
+
+- Received text with NUL, control or bidi characters made PostgreSQL
+  refuse the row and rolled back the cursor (seen red): every Plan 12
+  free-text schema now uses `text()` / `SAFE_TEXT`; a bad message id
+  is unreadable; provider error strings are stripped.
+- A tax-group member's inbound invoices were all `foreign` (seen red):
+  the own TINs are the member TIN and the TIN of the group TRN.
+- A draft recomputed after a calendar change kept its old period end,
+  and two overlapping drafts could both be marked filed (seen red):
+  the recompute sets `period_end`, and marking filed checks overlaps.
+- A purchase created from a received invoice could not be voided
+  (seen red): voiding it now frees the invoice (`unmatched`); sent and
+  matched documents stay frozen.
+- Decision 17 outcomes are in the snapshot hash, so an assessment
+  after a compute makes marking filed `RETURN_STALE` (seen red).
+- `buildReadiness` split under 30 lines; `listCt` reads in a loop;
+  `LEDGER.md` carries the plan's 31 rulings with their costs; HANDOVER
+  names the commands.
 
 ## Decisions
 

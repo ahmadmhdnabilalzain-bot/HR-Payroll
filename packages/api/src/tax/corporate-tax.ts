@@ -90,7 +90,9 @@ export async function listCt(ctx: Ctx) {
   const rows = await ctx.tx.query<CtRow>(
     `SELECT * FROM ct_worksheets WHERE company_id = $1
      ORDER BY period_start`, [ctx.tenant!.companyId]);
-  return { items: await Promise.all(rows.map((r) => view(ctx, r))) };
+  const items: CtWorksheet[] = [];
+  for (const r of rows) items.push(await view(ctx, r));
+  return { items };
 }
 
 export async function getCt(ctx: ReqCtx<unknown, unknown, { id: string }>) {

@@ -47,13 +47,14 @@ export async function evaluate(tx: Db, companyId: string,
   const docs = await periodDocs(tx, companyId, period);
   const v = computeVat201(toVat201Input(docs, inputs, period)).value;
   const ids = docs.map((d) => d.id);
+  const mismatches = await mismatchedDocuments(tx, companyId, ids);
   const result: ReturnResult = { ...toReturnView(v),
     completeness: v.status, problems: v.problems,
     warnings: v.warnings, notComputed: v.notComputed,
-    decision17Mismatches: await mismatchedDocuments(tx, companyId, ids),
-    documentCount: docs.length };
-  return { result, docIds: ids, docs,
-    hash: sha256Hex(canonicalJson(hashView(docs, inputs))) };
+    decision17Mismatches: mismatches, documentCount: docs.length };
+  // Decision 17 outcomes feed the checklist, so they are hashed too.
+  return { result, docIds: ids, docs, hash: sha256Hex(canonicalJson({
+    ...hashView(docs, inputs), mismatches })) };
 }
 
 export interface ReturnRow {

@@ -111,6 +111,21 @@ export async function listVatDocuments(ctx: ReqCtx<unknown, DocQuery>)
   return { items: rows.map(toVatDocument) };
 }
 
+/**
+ * How an e-invoice holds the document: sent (outbound), matched, or a
+ * purchase created from a received invoice (which may be voided).
+ */
+export async function linkOf(tx: Db, companyId: string,
+  documentId: string): Promise<"outbound" | "matched" | "created" | null> {
+  const [r] = await tx.query<{ direction: string; match_status: string }>(
+    `SELECT direction, match_status FROM einvoices WHERE company_id = $1
+     AND vat_document_id = $2 ORDER BY direction DESC LIMIT 1`,
+  [companyId, documentId]);
+  if (r === undefined) return null;
+  if (r.direction === "outbound") return "outbound";
+  return r.match_status === "created" ? "created" : "matched";
+}
+
 /** True when an e-invoice is linked (amounts frozen, no void). */
 export async function isLinkedToEinvoice(tx: Db, companyId: string,
   documentId: string): Promise<boolean> {

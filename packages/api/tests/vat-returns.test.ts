@@ -120,6 +120,11 @@ describe("VAT periods and returns", () => {
     await w.hr("PATCH", `/v1/vat/documents/${w.purchaseId}`,
       { claimedVat: "4.00" });
     expect(codeOf(await w.markFiled(again.body.id))).toBe("RETURN_STALE");
+    const third = await w.completeQ3();
+    await w.hr("PUT", `/v1/vat/documents/${w.purchaseId}/employee-expense`,
+      { case: "transport", attestations: { "no-cash-alternative": false },
+        expenseDate: "2026-10-01" });
+    expect(codeOf(await w.markFiled(third.body.id))).toBe("RETURN_STALE");
   });
 
   it("incomplete_cannot_be_filed", async () => {
@@ -177,6 +182,31 @@ describe("VAT periods and returns", () => {
       periodMonths: 1 }), expectedVersion: 1 });
     expect(p.status, p.text).toBe(200);
     expect(codeOf(await w.compute("2026-08-01")))
+      .toBe("PERIOD_OVERLAPS_FILED");
+  });
+
+  it("a recompute after a calendar change takes the new period end",
+    async () => {
+      const w = await returnsWorld("recal");
+      const q = await w.compute();
+      expect(q.body.periodEnd).toBe("2026-09-30");
+      await w.owner("PUT", "/v1/tax-profile", { ...vatProfile({
+        periodMonths: 1 }), expectedVersion: 1 });
+      const m = await w.compute(Q3);
+      expect(m.body).toMatchObject({ id: q.body.id,
+        periodEnd: "2026-07-31", documentCount: 0 });
+    });
+
+  it("two overlapping drafts cannot both be marked filed", async () => {
+    const w = await returnsWorld("ovl2", { periodMonths: 1 });
+    const aug = await w.compute("2026-08-01");
+    const a = await w.putInputs(aug.body.id);
+    expect(a.body.completeness, a.text).toBe("complete");
+    await w.owner("PUT", "/v1/tax-profile", { ...vatProfile({
+      periodMonths: 3 }), expectedVersion: 1 });
+    const q3 = await w.completeQ3();
+    expect((await w.markFiled(q3.body.id)).status).toBe(200);
+    expect(codeOf(await w.markFiled(aug.body.id)))
       .toBe("PERIOD_OVERLAPS_FILED");
   });
 

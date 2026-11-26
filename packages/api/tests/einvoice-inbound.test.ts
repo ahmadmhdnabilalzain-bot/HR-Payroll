@@ -86,6 +86,30 @@ describe("inbound e-invoices", () => {
       duplicates: 0 });
   });
 
+  it("a NUL or control character is unreadable, not a stuck cursor",
+    async () => {
+      const w = await einvWorld("ei4c");
+      w.fake.deliver(ME, msg("m-nul", canonical(OWN_TRN, {
+        number: "SUP\u0000-1" })));
+      w.fake.deliver(ME, msg("m-bidi\u0000", canonical(OWN_TRN)));
+      w.fake.deliver(ME, msg("m-ok", canonical(OWN_TRN, {
+        number: "SUP-2" })));
+      const r = await w.sync();
+      expect(r.status, r.text).toBe(200);
+      expect(r.body).toMatchObject({ received: 1, unreadable: 2 });
+      expect((await w.sync()).body).toMatchObject({ received: 0,
+        unreadable: 0, duplicates: 0 });
+    });
+
+  it("tax_group_member_receives_on_its_own_tin", async () => {
+    const w = await einvWorld("ei4d", { profile: { taxGroupMember: true,
+      einvoicingTin: "1000000001" } });
+    w.fake.deliver({ scheme: "0235", id: "1000000001" },
+      msg("m-g", canonical(OWN_TRN)));
+    const r = await w.sync();
+    expect(r.body).toMatchObject({ received: 1, foreign: 0 });
+  });
+
   it("inbound_html_is_data", async () => {
     const w = await einvWorld("ei5");
     w.fake.deliver(ME, msg("m-h", canonical(OWN_TRN, { supplier: {

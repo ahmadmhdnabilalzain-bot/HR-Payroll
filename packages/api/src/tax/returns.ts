@@ -27,15 +27,21 @@ export function periodOf(p: VatProfile, start: string): VatPeriod {
   return found;
 }
 
-async function checkComputable(tx: Db, companyId: string,
-  period: VatPeriod, today: string): Promise<ReturnRow | null> {
-  if (period.end >= today) throw new ApiError("PERIOD_IN_FUTURE");
+/** No other filed return may cover any day of the period. */
+async function assertNoFiledOverlap(tx: Db, companyId: string,
+  period: VatPeriod): Promise<void> {
   const [overlap] = await tx.query(
     `SELECT 1 FROM vat_returns WHERE company_id = $1
      AND status = 'marked-filed' AND period_start <> $2
      AND period_start <= $3 AND period_end >= $2`,
     [companyId, period.start, period.end]);
   if (overlap !== undefined) throw new ApiError("PERIOD_OVERLAPS_FILED");
+}
+
+async function checkComputable(tx: Db, companyId: string,
+  period: VatPeriod, today: string): Promise<ReturnRow | null> {
+  if (period.end >= today) throw new ApiError("PERIOD_IN_FUTURE");
+  await assertNoFiledOverlap(tx, companyId, period);
   const [row] = await tx.query<ReturnRow>(
     `SELECT * FROM vat_returns WHERE company_id = $1
      AND period_start = $2 FOR UPDATE`, [companyId, period.start]);
@@ -53,8 +59,9 @@ async function store(ctx: Ctx, row: ReturnRow | null, period: VatPeriod,
   if (row !== null) {
     await ctx.tx.query(`UPDATE vat_returns SET version = version + 1,
       due_date = $3, inputs = $4, result = $5, document_ids = $6,
-      snapshot_hash = $7, updated_at = $8
-      WHERE company_id = $1 AND id = $2`, [c, row.id, dueDate, ...json, at]);
+      snapshot_hash = $7, updated_at = $8, period_end = $9
+      WHERE company_id = $1 AND id = $2`,
+    [c, row.id, dueDate, ...json, at, period.end]);
     return row.id;
   }
   const id = ctx.deps.newId();
@@ -126,6 +133,7 @@ export async function markFiled(ctx: ReqCtx<{ filedOn: string;
   ftaReference: string }, unknown, { id: string }>): Promise<VatReturn> {
   const c = ctx.tenant!.companyId;
   const { row, period } = await draftOf(ctx, ctx.params.id);
+  await assertNoFiledOverlap(ctx.tx, c, period);
   checkFiledOn(ctx.body.filedOn, row, dubaiDate(ctx.deps.now()));
   const now = await evaluate(ctx.tx, c, period, row.inputs);
   if (now.hash !== row.snapshot_hash) throw new ApiError("RETURN_STALE");

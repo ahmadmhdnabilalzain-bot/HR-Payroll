@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { Id, IsoDate, listOf, Money } from "../primitives";
+import { Id, IsoDate, listOf, Money, text } from "../primitives";
 import { Trn } from "../receipts";
 import { VatTreatment } from "./categories";
 import { Emirate } from "./profile";
@@ -13,8 +13,7 @@ export const KNOWN_EINVOICE_FIELDS = [
     source: "FTA e-invoicing FAQ" },
 ] as const;
 
-const Text = (min: number, max: number) =>
-  z.string().trim().min(min).max(max);
+const Text = (min: number, max: number) => text(min, max);
 
 export const EInvoiceAddress = z.object({
   line1: Text(1, 200),

@@ -511,11 +511,179 @@ The owner can overrule any of these. Full list with reasons:
 
 ## 13. Rulings made during the Plan 12 build (Claude's calls)
 
-The owner can overrule any of these. The 31 plan rulings are in
-`docs/superpowers/plans/2026-11-26-plan-12-vat-einvoicing.md`
-(section Rulings, each with its cost); the build's own calls and
-adaptations are in `docs/superpowers/plans/plan-12-build-report.md`.
-In short:
+The owner can overrule any of these. The plan's 31 rulings follow,
+each with what it costs if wrong; then the build's own calls (full list
+with adaptations in `docs/superpowers/plans/plan-12-build-report.md`).
+
+### Plan rulings
+
+1. **Statutory values only in four engine packs, statuses by the
+   research mapping** (READ `official`; extract, snippet, unsigned
+   copy or the 2021 guide `secondary`; NOT FOUND `unsourced`). Cost if
+   a status is too generous: one table row; the trace already names
+   the source, so no figure changes.
+2. **The 5% rate is `secondary`, and `ae-vat` starts 2018-01-01 as a
+   convention.** The rate is read only from a worked example in the
+   2021 FTA guide and a 2018 snippet; the VAT Decree-Law was not read,
+   and neither research note gives the date VAT began. Cost: none in
+   figures; the label is weaker than it may deserve, and a document
+   dated before 2018 is refused (`NO_PACK_FOR_DATE`).
+3. **Zero-rated, exempt, out-of-scope and reverse-charge are
+   company-tagged categories, not rates.** The product never decides
+   which supply is zero-rated; it refuses VAT on non-standard
+   treatments and puts each treatment in the guide's box. No rate
+   other than the standard rate exists. Cost: a company that tags a
+   category wrongly gets a wrong box; the document register shows the
+   box per document for review.
+4. **VAT 201 layout from the August 2021 guide, labelled on every
+   return and export.** Box 1 is split by our own seven emirate codes
+   (the guide's sub-box labels were not confirmed). The "Additional
+   Reporting Requirements" section is not computed. Box labels are
+   the research note's short names of the guide's boxes (Box 13
+   names "recoverable tax"), marked with their label source; the
+   product's own text never calls an amount recoverable. Cost if EmaraTax
+   changed the form: a new layout table and mapping in
+   `vat201-layout.ts` and `vat201.ts`; stored returns keep their
+   snapshot.
+5. **Boxes 2, 6 and 7 are entered from EmaraTax, never computed**, and
+   a return with any of them `not-entered` is `incomplete` with null
+   totals. Cost: one more step for the company each period.
+6. **The product decides no input tax.** `claimedVat` is the
+   company's figure; `null` makes the return incomplete. Decision 17
+   results are shown next to the document and as checklist items,
+   never applied. Cost: the company enters `claimedVat` for each
+   purchase (Plan 4 can offer "claim full VAT" as a bulk action).
+7. **Decision 17 is a pure rule-pack of six cases with company
+   attestations.** Read from the unofficial English translation;
+   Article 1's "contract or documented policy" applies to every case,
+   and only phone and internet and parking need a documented policy
+   in Article 2 itself; a `true` attestation of a policy condition
+   needs a policy reference. Expenses dated before 1 October 2026 are
+   `not-assessed`. Cost: if the Arabic text differs, condition texts
+   and ids change in one file.
+8. **Plan 6's expense contract stays as it is** (`vatRecoverability:
+   "not-assessed"`, `VAT_STATEMENT` text) because contract changes are
+   additive (Plan 3 Ruling 23). Plan 6's statement that Decision 17 is
+   known "only from secondary summaries" is now out of date. Cost: one
+   stale sentence on expense screens until a later plan replaces the
+   constant with a pointer to the Plan 12 assessment.
+9. **TRN format `^\d{15}$` is an assumption** (Plan 6 Ruling 5), with
+   no check digit; TIN = the first 10 digits and the participant id
+   `{ scheme: "0235", id: TIN }` are `secondary` (MoF guidelines
+   glossary, partial). The separator between scheme and id is not
+   guessed. Cost: a TRN of another shape is refused; one regex.
+10. **Tax date = the date the company enters, defaulting to the issue
+    date.** Tax point rules were not read. Cost: a document in the
+    wrong period if the company leaves the default where the tax
+    point differs; the register shows the tax date per document.
+11. **Due date = period end + 28 days, rolled past Saturday, Sunday
+    and company-entered holidays** (all from the 2021 guide, except
+    the weekend days, which are a `convention` that the FTA banner's
+    30 November 2026 date supports). Cost if wrong: a due date one or
+    more days off; one param or one holiday entry.
+12. **Periods come from the company's own first period start (day 1)
+    and length (1 or 3 months)**, not from the FTA stagger table.
+    Cost: a company with an odd first period types its start date.
+13. **Filed returns lock their period; corrections go in an open
+    period with `correctsPeriodStart`, and a correction effect above
+    the guide's AED 10,000 for one past period raises "voluntary
+    disclosure may be needed"** (a warning, never a filing). Cost: a
+    company that files a voluntary disclosure records it outside the
+    product.
+14. **VAT document amounts are stored in clear** (bigint fils) so
+    periods sum in SQL, as Plan 6 Ruling 15; audit rows never hold
+    them. Corporate tax inputs are sealed with the company key. Cost:
+    a database reader sees VAT document amounts (not salary data).
+15. **"Filing-ready" means a JSON and CSV export of the box values
+    and a supporting document register, plus a manual-upload
+    checklist.** No FTA upload or API format was found; nothing is
+    sent to the FTA. A return is `marked-filed` by the owner with
+    MFA and the FTA reference. Cost: the company types the figures
+    into EmaraTax; if an upload format is found, an exporter is added
+    beside the JSON one.
+16. **VAT late filing and late payment fines are `unsourced`** (the
+    2021 figures may have changed under Cabinet Decision 129 of 2025).
+    No VAT fine exposure is shown. Cost: the owner view shows no VAT
+    fine figure until the decision is read.
+17. **Corporate tax pack `ae-ct` starts 2026-01-01 on the period end
+    date** (the earliest period the read evidence covers); earlier
+    periods are refused. Cost: worksheets for 2023 to 2025 periods
+    need a back-dated pack.
+18. **Small business relief: the AED 3 million test is `secondary`
+    and the last eligible period is `unsourced`**, so an elected
+    relief is `not-assessed` unless the company enters the end date as
+    an override, which the worksheet marks as overridden. Cost: one
+    more input for companies that rely on the relief.
+19. **The corporate tax worksheet computes from company-entered
+    accounting profit and adjustments only**; losses, free zone
+    rates, groups and penalties are listed as not computed. Cost: a
+    company with those items uses its adviser's figures.
+20. **E-invoicing deadlines: 30 October 2026 for the large band is
+    `official`** because the FTA news of 25 October 2026 (read) states
+    it, although the MoF copy of MD 66 of 2026 is unsigned and the
+    tax.gov.ae MD 244 PDF still shows 31 July 2026. The 14 Business
+    Day window is `secondary` (unsigned MD 197 copy). Government
+    entities are out of scope. Cost: if MD 66 is not signed as seen,
+    one date param.
+21. **The revenue band comes from the company's entered revenue for
+    its last accounting period** (MD 244's definition), never from
+    the VAT ledger. Cost: a stale entry gives the wrong band; the
+    readiness view shows the basis.
+22. **E-invoicing fine exposure is computed from the three Cabinet
+    Decision 106 rows read (search extract), labelled an estimate;**
+    the FTA reporting exposure is `not-assessed`; missing-invoice
+    counts cover only invoices made in this product. Cost: the
+    figure can be wrong if the decision's entry into force or other
+    rows change it; the note says so.
+23. **Integration with an accredited service provider through a port,
+    never becoming one** (MD 168 of 2026 needs Peppol certification,
+    ISO 27001 and 22301, AED 12.5 million insurance and two years of
+    operation). Only a null provider and a fake provider ship. Cost:
+    no live exchange until a provider is chosen and an adapter is
+    written against its API (about one task).
+24. **The provider receives our canonical JSON, not PINT AE XML.** The
+    Data Dictionary was not read, so mapping and field validation are
+    the provider's job; the field set is labelled unverified, with
+    only IBT-030 and BTAE-15 named. Cost: an adapter does the mapping;
+    fields the dictionary needs and we lack are added to the model.
+25. **No edit and no cancel after sending; corrections are credit
+    notes** (FTA FAQ: no cancellation concept). A rejected invoice can
+    be fixed and resent as a new revision. One invoice has one
+    treatment (its category's), so it maps to one ledger document and
+    one VAT 201 box. The provider call runs inside the request
+    transaction, every refusal is checked before it, and no outcome
+    after it throws. Cost: a mixed-rate sale needs two invoices; a
+    slow provider holds one database transaction open for the call.
+26. **A UAE buyer must have a TRN before sending** (a participant id
+    needs a TIN, and in-scope persons without registration must get
+    one, FAQ). Cost: an invoice to a buyer still registering waits.
+27. **Sync is pull-based (`POST /v1/einvoices/sync`)**, with no
+    scheduler and no webhook. Cost: received invoices appear only when
+    someone syncs, until a job runner exists (Plan 11 Ruling 15
+    pattern).
+28. **Received invoices are never applied automatically**: matched or
+    turned into a purchase by a person; an exact match is only
+    marked `suggested`. Match tolerances (100 fils, 7 days) are
+    product defaults, not law. Cost: one click per invoice.
+29. **Owner and hr hold every tax route; no accountant role yet.**
+    Cost: an outside accountant needs an hr seat until the bureau
+    console (UQ23) adds a role.
+30. **`VAT_ROUTES` joins through `ROUTE_GROUPS` as the last group;
+    migrations 1201 to 1208** (1209 free). Shared items from Plans 6,
+    10 and 11 (`SignedMoney`, `toCsv`, `Exposure`, `sealJson`, the
+    numeric migration runner, `text/csv-optional`) are created by the
+    first plan to need them with the owning plan's exact signature.
+    Cost: one merge of `routes.ts` and `primitives.ts` per plan.
+31. **Review and execution:** per-task review after Tasks 1, 2, 4, 5
+    (law and money) and 12 (untrusted input), one whole-branch review
+    at the end (speed ruling). Execution is subagent-driven, chosen
+    without asking (owner: no technical questions), because Tasks 6
+    to 13 depend on each other's interfaces and the law tasks need
+    fresh reviewers. Tasks 1 to 5 can run in a separate worktree
+    beside other plans. Cost: a slipped bug in Tasks 3, 6 to 11 or 13
+    is caught at the final review.
+
+### Build calls
 
 - Statutory values only in the four engine packs with statuses; the
   product decides no input tax; Decision 17 results are shown, never
@@ -536,4 +704,3 @@ In short:
 - Before a pack is in force (for example e-invoicing before
   2026-07-01) the views answer "not assessed" instead of failing.
   Cost: none in figures.
-

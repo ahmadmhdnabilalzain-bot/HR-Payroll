@@ -33,6 +33,10 @@ source-cited, with an open API and Arabic from the start.
   1208, `src/tax/` and `src/einvoicing/`. Not tax advice and no filing:
   returns are exported and marked filed by hand; e-invoices go through
   a provider port with only a null and a fake provider.
+  Commands: `pnpm --filter @payroll/api test vat` (ledger, returns,
+  export, corporate tax), `... test einvoic` (readiness, e-invoices,
+  matching), `... test pg-plan12` (real PostgreSQL races),
+  `pnpm --filter @payroll/engine test no-tax-figures` (wording scan).
 - **Plan 5 (monthly payroll) is built** on a worktree branch, test-first,
   one commit per task (`docs/superpowers/plans/plan-5-build-report.md`).
   `calculatePayslip` computes one month's payslip in the pure engine:

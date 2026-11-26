@@ -90,34 +90,40 @@ function dates(p: TaxProfile, asOf: string, warnings: Warning[]): Dates {
  * Pure: band and deadlines from the entered revenue (Ruling 21), fine
  * exposure as estimates (Ruling 22); FTA reporting is never assessed.
  */
+function exposures(d: Dates, body: ReadinessBody, asOf: string,
+  counts: MonthCount[], warnings: Warning[]): View["exposure"] {
+  const fta = notAssessed("reporting timeline not found");
+  if (!inForce(asOf)) {
+    const off = notAssessed("e-invoicing rules not in force on this date");
+    return { appointment: off, missingDocuments: off, ftaReporting: fta };
+  }
+  return { appointment: appointment(d, body, asOf, warnings),
+    missingDocuments: missing(d, asOf, counts, warnings),
+    ftaReporting: fta };
+}
+
+const daysTo = (asOf: string, date: string | null) =>
+  date === null ? null : daysBetween(asOf, date);
+
 export function buildReadiness(p: TaxProfile, body: ReadinessBody,
   asOf: string, counts: MonthCount[] = []): View {
   const warnings: Warning[] = [];
   const d = dates(p, asOf, warnings);
   const participantId = participant(p, warnings);
-  const beforeRules = !inForce(asOf);
-  const rulesOff = notAssessed("e-invoicing rules not in force on " +
-    "this date");
+  const exposure = exposures(d, body, asOf, counts, warnings);
   return { band: d.band, bandBasis: { revenue:
     p.lastAccountingPeriodRevenue, periodEnd: p.lastAccountingPeriodEnd },
   appointBy: d.appointBy, goLive: d.goLive,
-  daysToAppointBy: d.appointBy === null ? null
-    : daysBetween(asOf, d.appointBy),
-  daysToGoLive: d.goLive === null ? null : daysBetween(asOf, d.goLive),
+  daysToAppointBy: daysTo(asOf, d.appointBy),
+  daysToGoLive: daysTo(asOf, d.goLive),
   provider: body.providerName === null ? null : { name: body.providerName,
     appointedOn: body.appointedOn,
     contractReference: body.contractReference },
-  participantId,
+  participantId, exposure, warnings,
   steps: ReadinessStepId.options.map((id) => ({ id,
     done: body.steps[id] === true })),
-  exposure: {
-    appointment: beforeRules ? rulesOff
-      : appointment(d, body, asOf, warnings),
-    missingDocuments: beforeRules ? rulesOff
-      : missing(d, asOf, counts, warnings),
-    ftaReporting: notAssessed("reporting timeline not found") },
-  warnings, deadlineRules: beforeRules ? []
-    : packParamsView(EINVOICING_PACKS, asOf),
+  deadlineRules: inForce(asOf) ? packParamsView(EINVOICING_PACKS, asOf)
+    : [],
   exposureNote: FINE_EXPOSURE_NOTE, providerNote: EINVOICE_PROVIDER_NOTE,
   note: TAX_NOT_ADVICE };
 }

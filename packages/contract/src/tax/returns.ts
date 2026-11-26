@@ -1,5 +1,12 @@
 import { z } from "zod";
-import { Id, IsoDate, listOf, Money, SignedMoney } from "../primitives";
+import {
+  Id,
+  IsoDate,
+  listOf,
+  Money,
+  SignedMoney,
+  text,
+} from "../primitives";
 import { Trn } from "../receipts";
 import { VatTreatment } from "./categories";
 import { VatDocumentKind } from "./ledger";
@@ -99,7 +106,7 @@ export type VatReturn = z.infer<typeof VatReturn>;
 export const VatReturnCompute = z.object({ periodStart: IsoDate });
 export const MarkFiled = z.object({
   filedOn: IsoDate,
-  ftaReference: z.string().trim().min(1).max(60),
+  ftaReference: text(1, 60),
   checklistConfirmed: z.literal(true),
 });
 export const ExportQuery = z.object({

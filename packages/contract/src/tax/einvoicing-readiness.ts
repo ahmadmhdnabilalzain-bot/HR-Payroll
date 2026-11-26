@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { Exposure } from "../owner/deadlines";
-import { IsoDate, Money } from "../primitives";
+import { IsoDate, Money, text } from "../primitives";
 import { ParamView } from "./parameters";
 import {
   EINVOICE_PROVIDER_NOTE,
@@ -13,7 +13,7 @@ export const ReadinessStepId = z.enum(["revenue-band-confirmed",
   "test-exchange-done", "staff-briefed", "live"]);
 export type ReadinessStepId = z.infer<typeof ReadinessStepId>;
 
-const Text = z.string().trim().min(1).max(120);
+const Text = text(1, 120);
 
 const bodyFields = {
   providerName: Text.nullable(),

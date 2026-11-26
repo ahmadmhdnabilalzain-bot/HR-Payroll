@@ -88,6 +88,14 @@ describe("received e-invoice matching", () => {
     expect(again.body.error.code).toBe("ALREADY_MATCHED");
     expect((await act(w, inv, "unmatch")).body.error.code)
       .toBe("NOT_MATCHED");
+    const path = `/v1/vat/documents/${r.body.vatDocumentId}`;
+    expect((await w.hr("PATCH", path, { net: "1.00", vat: "0.05" })).body
+      .error.code).toBe("VAT_DOCUMENT_LINKED");
+    const v = await w.hr("POST", `${path}/void`, { note: "wrong supplier" });
+    expect(v.status, v.text).toBe(200);
+    const g = await w.hr("GET", `/v1/einvoices/${inv}`);
+    expect(g.body).toMatchObject({ matchStatus: "unmatched",
+      vatDocumentId: null });
   });
 
   it("same_invoice_under_two_message_ids_is_one_purchase", async () => {

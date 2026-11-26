@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { Id, IsoDate, Money } from "../primitives";
+import { Id, IsoDate, Money, text } from "../primitives";
 import { Trn } from "../receipts";
 import { TAX_NOT_ADVICE, TRN_FORMAT_NOTE } from "./statements";
 
@@ -11,7 +11,7 @@ export type PeriodMonths = z.infer<typeof PeriodMonths>;
 export const Emirate = z.enum(["AZ", "DU", "SH", "AJ", "UQ", "RK", "FU"]);
 export type Emirate = z.infer<typeof Emirate>;
 
-const Text = (max: number) => z.string().trim().min(1).max(max);
+const Text = (max: number) => text(1, max);
 
 export const ExpenseCategoryMapping = z.object({
   expenseCategoryId: Id,

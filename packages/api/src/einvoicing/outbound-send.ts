@@ -74,7 +74,10 @@ async function call(provider: EInvoiceProvider, e: OutboundEnvelope)
   }
 }
 
-const clip = (s: unknown) => String(s).slice(0, 300);
+/** Provider text kept as data: no control or bidi characters. */
+const clip = (s: unknown) => String(s).replace(
+  /[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, "")
+  .slice(0, 300);
 
 async function record(ctx: Ctx, r: EinvRow, revision: number,
   out: SendResult, p: Prepared): Promise<void> {

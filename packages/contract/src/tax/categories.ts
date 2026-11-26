@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { Id, listOf } from "../primitives";
+import { Id, listOf, text } from "../primitives";
 
 /** Company-tagged VAT categories (Ruling 3); only one rate exists. */
 export const VatTreatment = z.enum(["standard", "zero-rated", "exempt",
@@ -9,7 +9,7 @@ export type VatTreatment = z.infer<typeof VatTreatment>;
 export const CategoryDirection = z.enum(["sale", "purchase", "both"]);
 export type CategoryDirection = z.infer<typeof CategoryDirection>;
 
-const Text = (max: number) => z.string().trim().min(1).max(max);
+const Text = (max: number) => text(1, max);
 
 export const TaxCategoryCreate = z.object({
   code: z.string().regex(/^[a-z][a-z0-9-]{0,31}$/),

@@ -1,5 +1,6 @@
 import type { EInvoiceCanonical, SyncResult } from "@payroll/contract";
-import { parseAed } from "@payroll/engine";
+import { SAFE_TEXT } from "@payroll/contract";
+import { parseAed, tinFromTrn } from "@payroll/engine";
 import type { Db } from "../db/db";
 import type { ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
@@ -61,11 +62,14 @@ async function markSuggested(ctx: Ctx, id: string): Promise<void> {
 type Outcome = "received" | "duplicate" | "unreadable" | "foreign";
 
 /** One message; nothing in it may throw, or the cursor would stick. */
-async function storeOne(ctx: Ctx, m: InboundMessage, ownTin: string)
-  : Promise<Outcome> {
+async function storeOne(ctx: Ctx, m: InboundMessage,
+  ownTins: readonly string[]): Promise<Outcome> {
   const id = typeof m.messageId === "string" ? m.messageId : "";
-  if (id.length < 1 || id.length > 200) return "unreadable";
-  const parsed = parseInbound(m.payload, INBOUND_MAX_BYTES, ownTin);
+  // An id the database cannot store (NUL, controls) has no row.
+  if (id.length < 1 || id.length > 200 || !SAFE_TEXT.test(id)) {
+    return "unreadable";
+  }
+  const parsed = parseInbound(m.payload, INBOUND_MAX_BYTES, ownTins);
   if (parsed.ok === "foreign") return "foreign";
   const values = parsed.ok ? receivedValues(parsed.doc)
     : unreadableValues(dubaiDate(ctx.deps.now()));
@@ -133,7 +137,7 @@ export async function syncInbound(ctx: Ctx): Promise<SyncResult> {
   const out: SyncResult = { received: 0, duplicates: 0, unreadable: 0,
     foreign: 0, statusUpdates: 0 };
   for (const m of await messages(ctx, me)) {
-    const o = await storeOne(ctx, m, me.id);
+    const o = await storeOne(ctx, m, [me.id, tinFromTrn(profile.trn)]);
     if (o === "duplicate") out.duplicates += 1;
     else out[o] += 1;
   }

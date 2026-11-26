@@ -1,10 +1,17 @@
 import { z } from "zod";
-import { Id, IsoDate, listOf, Money, SignedMoney } from "../primitives";
+import {
+  Id,
+  IsoDate,
+  listOf,
+  Money,
+  SignedMoney,
+  text,
+} from "../primitives";
 import { RuleStatusSchema } from "./parameters";
 import { CT_NOTE, TAX_NOT_ADVICE } from "./statements";
 
 export const CtAdjustment = z.object({
-  label: z.string().trim().min(1).max(120),
+  label: text(1, 120),
   amount: Money,
   effect: z.enum(["add", "deduct"]),
 });

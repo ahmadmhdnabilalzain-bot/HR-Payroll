@@ -1,5 +1,12 @@
 import { z } from "zod";
-import { Id, IsoDate, listOf, Money, Timestamp } from "../primitives";
+import {
+  Id,
+  IsoDate,
+  listOf,
+  Money,
+  text,
+  Timestamp,
+} from "../primitives";
 import { Trn } from "../receipts";
 import { VatTreatment } from "./categories";
 import { Emirate } from "./profile";
@@ -13,8 +20,7 @@ export const VatDocumentSource = z.enum(["manual", "expense-claim",
   "einvoice-sent", "einvoice-received"]);
 export type VatDocumentSource = z.infer<typeof VatDocumentSource>;
 
-const Text = (min: number, max: number) =>
-  z.string().trim().min(min).max(max);
+const Text = (min: number, max: number) => text(min, max);
 
 const fields = {
   direction: z.enum(["sale", "purchase"]),
@@ -36,7 +42,7 @@ const fields = {
   correctsPeriodStart: IsoDate.optional(),
   originalCurrency: z.string().regex(/^[A-Z]{3}$/).optional(),
   exchangeRate: z.string().regex(/^\d{1,6}(\.\d{1,6})?$/).optional(),
-  description: z.string().trim().max(300).optional(),
+  description: text(0, 300).optional(),
 };
 
 const cents = (m: string) => BigInt(m.replace(".", ""));

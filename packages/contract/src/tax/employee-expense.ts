@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { Id, IsoDate, Money, Timestamp } from "../primitives";
+import { Id, IsoDate, Money, text, Timestamp } from "../primitives";
 import { DEC17_NOTE } from "./statements";
 
 /** Decision 17 cases (copies of the engine's values). */
@@ -37,7 +37,7 @@ export const EmployeeExpenseAssessmentPut = z.object({
   case: EmployeeExpenseCase,
   attestations: z.record(z.string().max(60), z.boolean().nullable()),
   stayDays: z.number().int().min(1).max(3650).optional(),
-  policyReference: z.string().trim().min(1).max(200).optional(),
+  policyReference: text(1, 200).optional(),
   /** Defaults to the document's tax date. */
   expenseDate: IsoDate.optional(),
 });

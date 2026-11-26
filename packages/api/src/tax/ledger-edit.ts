@@ -10,7 +10,7 @@ import type { ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
 import { auditOf, vatAudit } from "./audit";
 import { editable, inputOf, prepare, type Prepared } from "./ledger";
-import { loadVatDocument } from "./ledger-read";
+import { linkOf, loadVatDocument } from "./ledger-read";
 import { assertPeriodOpen } from "./periods-lock";
 
 const AMOUNT_KEYS = ["net", "vat", "direction", "kind", "categoryId"];
@@ -92,12 +92,26 @@ export async function updateVatDocument(ctx: ReqCtx<VatDocumentUpdate,
   return loadVatDocument(ctx.tx, c, row.id);
 }
 
-/** Removal is a status with a note; never in a filed period. */
+/**
+ * Removal is a status with a note; never in a filed period. A sent or
+ * matched e-invoice keeps its document; a purchase created from a
+ * received invoice may be voided, which frees that invoice.
+ */
 export async function voidVatDocument(ctx: ReqCtx<{ note: string },
   unknown, { id: string }>): Promise<VatDocument> {
   const c = ctx.tenant!.companyId;
-  const { row } = await editable(ctx, ctx.params.id, true);
+  const { row } = await editable(ctx, ctx.params.id, false);
+  const link = await linkOf(ctx.tx, c, row.id);
+  if (link === "outbound" || link === "matched") {
+    throw new ApiError("VAT_DOCUMENT_LINKED");
+  }
   await assertPeriodOpen(ctx.tx, c, row.tax_date);
+  if (link === "created") {
+    await ctx.tx.query(`UPDATE einvoices SET match_status = 'unmatched',
+        vat_document_id = NULL, updated_at = $3
+      WHERE company_id = $1 AND vat_document_id = $2
+      AND direction = 'inbound'`, [c, row.id, ctx.deps.now().toISOString()]);
+  }
   await ctx.tx.query(
     `UPDATE vat_documents SET status = 'voided', void_note = $3,
        updated_at = $4 WHERE company_id = $1 AND id = $2`,
