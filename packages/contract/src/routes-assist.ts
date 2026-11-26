@@ -4,9 +4,15 @@ import {
   ImportUpload,
   MappingUpdate,
 } from "./imports";
-import { ImportDryRun, ImportFindingsCsv } from "./import-findings";
+import {
+  CommitRequest,
+  ImportDryRun,
+  ImportFindingsCsv,
+  ImportReport,
+  RollbackRequest,
+} from "./import-findings";
 import { IdParams } from "./primitives";
-import { PAYROLL, ten, type RouteDef } from "./route-def";
+import { OWNER, PAYROLL, ten, type RouteDef } from "./route-def";
 
 /** The import upload body: a 5 MiB file as base64 JSON (Ruling 3). */
 export const IMPORT_BODY_LIMIT = 7340032;
@@ -28,6 +34,18 @@ const IMPORT_ROUTES: readonly RouteDef[] = [
   ten(PAYROLL, { id: "downloadImportFindings", method: "GET",
     path: "/v1/imports/{id}/findings", params: IdParams,
     response: ImportFindingsCsv, contentType: "text/plain" }),
+  ten(PAYROLL, { id: "commitImport", method: "POST",
+    path: "/v1/imports/{id}/commit", params: IdParams, body: CommitRequest,
+    response: ImportBatch }),
+  ten(OWNER, { id: "rollbackImport", method: "POST",
+    path: "/v1/imports/{id}/rollback", params: IdParams,
+    body: RollbackRequest, response: ImportBatch, mfa: true }),
+  ten(PAYROLL, { id: "discardImport", method: "POST",
+    path: "/v1/imports/{id}/discard", params: IdParams,
+    response: ImportBatch }),
+  ten(PAYROLL, { id: "getImportReport", method: "GET",
+    path: "/v1/imports/{id}/report", params: IdParams,
+    response: ImportReport }),
 ];
 
 /**

@@ -7,7 +7,8 @@ const NAMES: [Record<string, unknown>, string[]][] = [
   [imports, ["ImportField", "ImportUpload", "MappingUpdate",
     "ImportCounts", "ImportBatch", "ImportBatchList"]],
   [findings, ["ImportFinding", "ImportPlanRow", "ImportDryRun",
-    "ImportFindingsCsv"]],
+    "ImportFindingsCsv", "CommitRequest", "RollbackRequest",
+    "RollbackBlocker", "ImportReportRow", "ImportReport"]],
 ];
 
 export const ASSIST_SCHEMAS: Readonly<Record<string, z.ZodType>> =

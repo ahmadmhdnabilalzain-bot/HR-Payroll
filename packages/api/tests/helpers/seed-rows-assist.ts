@@ -17,4 +17,8 @@ export async function seedAssistRows(admin: Db, c: string, _emp: string,
        sha256, blob_key, row_count, columns, suggested, status, created_by,
        created_at) VALUES ($1, $2, 'employees', 'csv', 'x.csv', 'h', 'k', 1,
        '[]', '{}', 'uploaded', $3, $4)`, [rowId(c, "51"), c, user, AT]);
+  await admin.query(
+    `INSERT INTO import_rows (company_id, batch_id, row, entity_type,
+       action) VALUES ($1, $2, 2, 'employee', 'skip')`,
+    [c, rowId(c, "51")]);
 }

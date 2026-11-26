@@ -22,4 +22,14 @@ export const assistErrors: Record<keyof typeof en, string> = {
     "كل عمود مرة واحدة.",
   IMPORT_NOT_EDITABLE: "لم يعد من الممكن تغيير هذا الاستيراد.",
   IMPORT_NOT_MAPPED: "اختر الأعمدة قبل فحص الملف.",
+  IMPORT_NOT_VALIDATED: "افحص الملف وصحّح كل الأخطاء قبل استيراده.",
+  IMPORT_PLAN_CHANGED: "تغيّرت بياناتك منذ فحص الملف. افحصه مرة أخرى قبل " +
+    "الاستيراد.",
+  IMPORT_KIND_NOT_COMMITTABLE: "نتائج الرواتب تُقارن فقط في التشغيل الموازي " +
+    "ولا تُستورد أبدًا.",
+  IMPORT_APPLY_FAILED: "تعذّر حفظ أحد الصفوف، فلم يُستورد شيء. صحّح الصف " +
+    "وحاول مرة أخرى.",
+  IMPORT_NOT_COMMITTED: "لا يمكن التراجع إلا عن استيراد مكتمل.",
+  IMPORT_ROLLBACK_BLOCKED: "لا يمكن التراجع عن هذا الاستيراد. يوضح " +
+    "التقرير ما يمنع ذلك.",
 };

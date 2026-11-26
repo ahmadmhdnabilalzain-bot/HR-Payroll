@@ -141,8 +141,9 @@ async function balances(ctx: IdCtx<unknown, { year?: number }>) {
   return { items };
 }
 
-async function adjust(ctx: ReqCtx<LeaveAdjustmentCreate>) {
-  const b = ctx.body;
+/** POST /v1/leave-adjustments as a service (Plan 17 imports). */
+export async function addLeaveAdjustment(ctx: ReqCtx,
+  b: LeaveAdjustmentCreate) {
   if (b.employeeId === ctx.tenant!.employeeId) {
     throw new ApiError("SOD_VIOLATION");
   }
@@ -178,5 +179,7 @@ export function registerLeaveRoutes(app: App, deps: AppDeps): void {
   register(app, deps, "approveLeaveRequest", decider("approved"));
   register(app, deps, "rejectLeaveRequest", decider("rejected"));
   register(app, deps, "getLeaveBalances", balances);
-  register(app, deps, "createLeaveAdjustment", adjust);
+  register(app, deps, "createLeaveAdjustment",
+    (ctx: ReqCtx<LeaveAdjustmentCreate>) => addLeaveAdjustment(ctx,
+      ctx.body));
 }

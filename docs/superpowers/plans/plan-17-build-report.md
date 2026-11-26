@@ -59,6 +59,21 @@ current in each task's commit, so the adaptations survive an early end.
   cells and on a constructed message, and the dry-run test checks no
   CSV field starts as a formula. The plan's attendance table is
   `attendance` in this repository (not `attendance_records`).
+- Import commit (Task 3): salary imports, and employee imports that map
+  bank fields, need an MFA session (403 `MFA_REQUIRED`), as Plan 3's
+  salary and bank routes do; salary and bank rows on the caller's own
+  employee are refused for non-owners (`SOD_VIOLATION`, as Plan 3).
+  Rolling back to "no salary" or "no bank details" (the state before
+  the import) clears the sealed column with a version bump and the
+  Plan 3 audit action (no Plan 3 service clears them). An
+  `import_rows` row is written for skipped rows too, so the report
+  lists every row. `IMPORT_APPLY_FAILED.detail.row` is the file row
+  (header is row 1). The rollback checks "in use" references after
+  its compensating writes (one transaction), so a manager link the
+  batch itself set does not block it; the report endpoint checks
+  before, so it can show such a link as a blocker. A pay run created
+  at the commit instant (same millisecond) does not block.
+  `addLeaveAdjustment` is exported from `routes/leave.ts` (same logic).
 - Commit trailers use `Co-Authored-By: Claude Opus 5.5` (the model that
   ran the build, as the session's attribution rule says); the brief
   named Sonnet 5.5.
@@ -68,8 +83,12 @@ current in each task's commit, so the adaptations survive an early end.
 | Task | Commit | State |
 |---|---|---|
 | 1 Import upload, parsing, mapping | 30288b8 | done |
-| 2 Row validation, findings, dry run | (this commit) | done |
+| 2 Row validation, findings, dry run | f6e1768 | done |
+| 3 Commit, rollback, report | (this commit) | done; needs security review |
 
 ## Open concerns
 
-(filled in as tasks land)
+- Rolling back batch B then batch A, when B changed an employee A
+  created, stays blocked for A (B's restore writes a new version).
+- Full API suite after Task 3: 171 files, 1114 tests passed (real
+  PostgreSQL included).

@@ -9,6 +9,7 @@ export const ASSIST_ID_KIND: Record<string, string | null> = {
   listImports: null,
   getImport: "importBatch",
   downloadImportFindings: "importBatch",
+  getImportReport: "importBatch",
 };
 
 /** Plan 17 GET routes the automatic loops skip (event streams). */

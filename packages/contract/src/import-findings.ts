@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ImportCounts } from "./imports";
+import { ImportBatch, ImportCounts } from "./imports";
 import { Id } from "./primitives";
 
 /** Plan 17 Task 2: row findings and the dry run. */
@@ -47,3 +47,42 @@ export type ImportDryRun = z.infer<typeof ImportDryRun>;
 
 /** A text attachment (the findings CSV). */
 export const ImportFindingsCsv = z.string();
+
+/** Plan 17 Task 3: commit, rollback by batch and the import report. */
+export const CommitRequest = z.object({
+  planHash: z.string().regex(/^[0-9a-f]{64}$/),
+});
+export type CommitRequest = z.infer<typeof CommitRequest>;
+
+export const RollbackRequest = z.object({
+  reason: z.string().trim().min(3).max(500),
+});
+export type RollbackRequest = z.infer<typeof RollbackRequest>;
+
+export const RollbackBlocker = z.object({
+  code: z.enum(["PAY_RUN_AFTER_IMPORT", "EMPLOYEE_IN_USE",
+    "CHANGED_SINCE_IMPORT"]),
+  entityId: Id.nullable(),
+  tables: z.array(z.string()),
+});
+export type RollbackBlocker = z.infer<typeof RollbackBlocker>;
+
+export const ImportEntityType = z.enum(["employee", "salary", "bank",
+  "leave-adjustment", "attendance"]);
+export type ImportEntityType = z.infer<typeof ImportEntityType>;
+
+export const ImportReportRow = z.object({
+  row: z.int().min(1),
+  action: z.enum(["create", "update", "skip"]),
+  entityType: ImportEntityType,
+  entityId: Id.nullable(),
+});
+export type ImportReportRow = z.infer<typeof ImportReportRow>;
+
+export const ImportReport = z.object({
+  batch: ImportBatch,
+  rows: z.array(ImportReportRow),
+  rollback: z.object({ possible: z.boolean(),
+    blockers: z.array(RollbackBlocker) }),
+});
+export type ImportReport = z.infer<typeof ImportReport>;

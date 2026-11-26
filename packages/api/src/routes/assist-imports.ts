@@ -7,6 +7,8 @@ import {
   putMapping,
 } from "../import/batches";
 import { downloadFindings, validateImport } from "../import/dry-run";
+import { commitImport, discardImport } from "../import/apply";
+import { importReport, rollbackImport } from "../import/rollback";
 
 /** Plan 17 import routes (Tasks 1 to 3). */
 export function registerImportRoutes(app: App, deps: AppDeps): void {
@@ -16,4 +18,8 @@ export function registerImportRoutes(app: App, deps: AppDeps): void {
   register(app, deps, "putImportMapping", putMapping);
   register(app, deps, "validateImport", validateImport);
   register(app, deps, "downloadImportFindings", downloadFindings);
+  register(app, deps, "commitImport", commitImport);
+  register(app, deps, "rollbackImport", rollbackImport);
+  register(app, deps, "discardImport", discardImport);
+  register(app, deps, "getImportReport", importReport);
 }

@@ -42,3 +42,33 @@ export async function mapped(ctx: Ctx, token: string, companyId: string,
   if (m.status !== 200) throw new Error(`map ${m.status} ${m.text}`);
   return m.body;
 }
+
+/** Uploads, maps, validates (clean) and returns id and plan hash. */
+export async function validated(ctx: Ctx, token: string, companyId: string,
+  kind: string, csv: string, extra: Record<string, number> = {})
+  : Promise<{ id: string; planHash: string }> {
+  const b = await mapped(ctx, token, companyId, kind, csv, extra);
+  const v = await imp(ctx, token, companyId, "POST", `/${b.id}/validate`);
+  if (v.body.status !== "validated") {
+    throw new Error(`validate ${v.status} ${v.text}`);
+  }
+  return { id: b.id, planHash: v.body.planHash };
+}
+
+/** Validates and commits; throws unless the commit answers 200. */
+export async function committed(ctx: Ctx, token: string,
+  companyId: string, kind: string, csv: string): Promise<string> {
+  const v = await validated(ctx, token, companyId, kind, csv);
+  const r = await imp(ctx, token, companyId, "POST", `/${v.id}/commit`,
+    { planHash: v.planHash });
+  if (r.status !== 200) throw new Error(`commit ${r.status} ${r.text}`);
+  return v.id;
+}
+
+/** A query in the company's tenant (test reads past the API). */
+export async function sql<T = Record<string, any>>(ctx: Ctx,
+  companyId: string, text: string, params: unknown[] = []): Promise<T[]> {
+  const { withTenant } = await import("../../src/db/tenant");
+  return withTenant(ctx.deps.db, { companyId, userId: null },
+    (tx) => tx.query<T>(text, params));
+}

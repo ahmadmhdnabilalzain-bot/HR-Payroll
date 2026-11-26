@@ -24,8 +24,16 @@ async function importFlow(hit: Hitter, f: AssistFlowCtx) {
   await hit("getImport", f.owner, f.c, { id });
   await hit("putImportMapping", f.owner, f.c, { id },
     { mapping: u.body.suggested });
-  await hit("validateImport", f.owner, f.c, { id });
+  const v = await hit("validateImport", f.owner, f.c, { id });
   await hit("downloadImportFindings", f.owner, f.c, { id });
+  await hit("commitImport", f.owner, f.c, { id },
+    { planHash: v.body.planHash });
+  await hit("getImportReport", f.owner, f.c, { id });
+  await hit("rollbackImport", f.owner, f.c, { id },
+    { reason: "Conformance" });
+  const spare = await hit("createImport", f.owner, f.c, {},
+    { kind: "employees", fileName: "spare.csv", contentBase64: b64(csv) });
+  await hit("discardImport", f.owner, f.c, { id: spare.body.id });
   return id;
 }
 

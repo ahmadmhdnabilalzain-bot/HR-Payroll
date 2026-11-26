@@ -19,4 +19,15 @@ export const assistErrors = {
     "each column is used once.",
   IMPORT_NOT_EDITABLE: "This import can no longer be changed.",
   IMPORT_NOT_MAPPED: "Choose the columns before checking the file.",
+  IMPORT_NOT_VALIDATED: "Check the file and fix every error before importing " +
+    "it.",
+  IMPORT_PLAN_CHANGED: "Your data changed since the file was checked. Check " +
+    "it again before importing.",
+  IMPORT_KIND_NOT_COMMITTABLE: "Payroll results are only compared in a " +
+    "parallel run. They are never imported.",
+  IMPORT_APPLY_FAILED: "One row could not be saved, so nothing was imported. " +
+    "Fix the row and try again.",
+  IMPORT_NOT_COMMITTED: "Only a completed import can be rolled back.",
+  IMPORT_ROLLBACK_BLOCKED: "This import cannot be rolled back. The report " +
+    "lists what blocks it.",
 };
