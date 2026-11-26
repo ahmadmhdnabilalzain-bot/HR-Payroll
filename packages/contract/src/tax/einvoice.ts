@@ -134,7 +134,11 @@ export const EInvoiceQuery = z.object({
 });
 
 export const SendHeaders = z.object({
-  "idempotency-key": z.string().min(1).max(100),
+  "idempotency-key": z.string().min(1).max(100).describe(
+    "The same key replays the stored result, also after a failed send. " +
+    "To try a failed send again, use a new Idempotency-Key: the " +
+    "provider then gets the same revision key, so an invoice it already " +
+    "took is not issued twice."),
 });
 
 export const SyncResult = z.object({

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildOpenApi,
   ROUTE_GROUPS,
   ROUTES,
   SignedMoney,
@@ -85,6 +86,16 @@ describe("Task 9 routes", () => {
     for (const bad of ["-0.00", "12", "--1.00"]) {
       expect(SignedMoney.safeParse(bad).success, bad).toBe(false);
     }
+  });
+});
+
+describe("send retries are documented (M9)", () => {
+  it("the Idempotency-Key parameter says to retry with a new key", () => {
+    const op = (buildOpenApi().paths["/v1/einvoices/{id}/send"] as
+      Record<string, { parameters: { name: string; schema: { description?:
+        string } }[] }>).post!;
+    const key = op.parameters.find((p) => p.name === "idempotency-key");
+    expect(key?.schema.description).toMatch(/new Idempotency-Key/);
   });
 });
 
