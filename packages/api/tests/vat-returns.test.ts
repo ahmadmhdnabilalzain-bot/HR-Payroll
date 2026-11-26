@@ -221,6 +221,27 @@ describe("VAT periods and returns", () => {
       box: "9", periodStart: null });
   });
 
+  it("double counting without a TRN: name, number, amount (N10)",
+    async () => {
+      const w = await returnsWorld("dbl-n10");
+      const post = (over: Record<string, unknown>) => w.hr("POST",
+        "/v1/vat/documents", purchase(w.v.categories.stdPurchases, {
+          net: "200.00", vat: "10.00", ...over }));
+      const a = await post({ counterpartyTrn: null,
+        counterpartyName: "Corner Shop", documentNumber: "INV-9" });
+      expect(a.status, a.text).toBe(201);
+      const warned = async () => (await w.compute()).body.warnings.some(
+        (x: { code: string }) => x.code === "POSSIBLE_DOUBLE_COUNT");
+      const other = await post({ counterpartyTrn: null,
+        counterpartyName: "Corner  shop.", documentNumber: "INV-10" });
+      expect(other.status, other.text).toBe(201);
+      expect(await warned()).toBe(false);
+      const b = await post({ counterpartyName: "Corner  shop.",
+        documentNumber: "inv 9" });
+      expect(b.status, b.text).toBe(201);
+      expect(await warned()).toBe(true);
+    });
+
   it("a draft from an old calendar cannot be filed or changed (I6)",
     async () => {
       const w = await returnsWorld("i6a");

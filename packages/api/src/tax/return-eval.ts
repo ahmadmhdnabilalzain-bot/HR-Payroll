@@ -40,19 +40,34 @@ export interface Evaluated {
 
 const DAY_MS = 86_400_000;
 
-/** Two active purchases of one supplier TRN that may be one invoice. */
+const absDiff = (x: bigint, y: bigint) => (x > y ? x - y : y - x);
+
+/** Letters and digits only, one case: "Corner  shop." = "CORNER SHOP". */
+const squash = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,
+  "");
+
+/**
+ * Same supplier: one TRN when both have one; else, when either has
+ * none, the same squashed name and document number (re-review N10).
+ */
+function sameInvoice(a: DocRow, b: DocRow): boolean {
+  if (a.counterparty_trn !== null && b.counterparty_trn !== null) {
+    return a.counterparty_trn === b.counterparty_trn;
+  }
+  return squash(a.counterparty_name) === squash(b.counterparty_name) &&
+    squash(a.document_number) === squash(b.document_number);
+}
+
+/** Two active purchases that may be one invoice. */
 function doubleCount(docs: readonly DocRow[]): boolean {
-  const buys = docs.filter((d) => d.direction === "purchase" &&
-    d.counterparty_trn !== null);
+  const buys = docs.filter((d) => d.direction === "purchase");
   return buys.some((a, i) => buys.slice(i + 1).some((b) =>
-    a.counterparty_trn === b.counterparty_trn &&
+    sameInvoice(a, b) &&
     Math.abs(Date.parse(a.tax_date) - Date.parse(b.tax_date)) / DAY_MS <=
       MATCH_DATE_WINDOW_DAYS &&
     absDiff(BigInt(a.net) + BigInt(a.vat), BigInt(b.net) + BigInt(b.vat))
       <= MATCH_GROSS_TOLERANCE_FILS));
 }
-
-const absDiff = (x: bigint, y: bigint) => (x > y ? x - y : y - x);
 
 const LIVE_CLAIM = ["approved", "reimbursed"];
 
