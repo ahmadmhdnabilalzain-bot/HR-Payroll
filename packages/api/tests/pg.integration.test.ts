@@ -6,9 +6,9 @@ import { ADMIN_URL, closeAll, freshPgPair } from "./helpers/pg-env";
 import { tenancyCases } from "./helpers/tenancy-cases";
 import { COMPANY_A, seedTwoCompanies } from "./helpers/test-db";
 import { pgConcurrencyCases } from "./helpers/pg-concurrency";
+import { pgHrConcurrencyCases } from "./helpers/pg-concurrency-hr";
 import { recorder, runFlow, type Hit } from "./helpers/api-flow";
 import { makeApp } from "./helpers/test-app";
-import { PLAN6_PENDING } from "./helpers/plan6-pending";
 
 describe.skipIf(!ADMIN_URL)("real PostgreSQL, non-superuser runtime", () => {
   afterAll(closeAll);
@@ -51,7 +51,7 @@ describe.skipIf(!ADMIN_URL)("real PostgreSQL, non-superuser runtime", () => {
       const ctx = await makeApp({ db });
       const hits: Hit[] = [];
       await runFlow(ctx, recorder(ctx, hits));
-      for (const r of ROUTES.filter((x) => !PLAN6_PENDING.has(x.id))) {
+      for (const r of ROUTES) {
         const ok = hits.find((h) => h.id === r.id && h.res.status < 300);
         expect(ok, `${r.id}: ${hits.filter((h) => h.id === r.id)
           .map((h) => h.res.text).join(" | ")}`).toBeDefined();
@@ -74,5 +74,6 @@ describe.skipIf(!ADMIN_URL)("real PostgreSQL, non-superuser runtime", () => {
 
   describe("concurrency", () => {
     pgConcurrencyCases(() => freshPgPair(10));
+    pgHrConcurrencyCases(() => freshPgPair(10));
   });
 });

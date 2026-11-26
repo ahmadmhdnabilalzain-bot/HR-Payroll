@@ -147,16 +147,16 @@ export const DocumentRegister = z.object({
 });
 export type DocumentRegister = z.infer<typeof DocumentRegister>;
 
-export const ChecklistItem = z.object({
+export const VatChecklistItem = z.object({
   id: z.string(),
   text: z.string(),
   /** null where the product cannot tell. */
   done: z.boolean().nullable(),
 });
-export type ChecklistItem = z.infer<typeof ChecklistItem>;
+export type VatChecklistItem = z.infer<typeof VatChecklistItem>;
 
 export const UploadChecklist = z.object({
   returnId: Id,
-  items: z.array(ChecklistItem),
+  items: z.array(VatChecklistItem),
   note: z.literal(VAT_EXPORT_NOTE),
 });

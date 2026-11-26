@@ -71,6 +71,9 @@ async function returns(hit: Hitter, owner: string, c: string)
   await hit("getVatReturnChecklist", owner, c, id);
   await hit("exportVatReturn", owner, c, id);
   await hit("exportVatReturnDocuments", owner, c, id);
+  const csv = { query: "?format=csv" };
+  await hit("exportVatReturn", owner, c, id, undefined, csv);
+  await hit("exportVatReturnDocuments", owner, c, id, undefined, csv);
   await hit("markVatReturnFiled", owner, c, id, { filedOn: "2026-01-20",
     ftaReference: "FTA-REF-1", checklistConfirmed: true });
 }

@@ -1,13 +1,13 @@
-import type { ChecklistItem, VatReturn } from "@payroll/contract";
+import type { VatChecklistItem, VatReturn } from "@payroll/contract";
 
 const item = (id: string, text: string, done: boolean | null)
-  : ChecklistItem => ({ id, text, done });
+  : VatChecklistItem => ({ id, text, done });
 
 /**
  * Pure: the manual-upload checklist. `done` is null where the product
  * cannot tell; nothing here is sent anywhere.
  */
-export function uploadChecklist(ret: VatReturn): ChecklistItem[] {
+export function uploadChecklist(ret: VatReturn): VatChecklistItem[] {
   const codes = ret.problems.map((p) => p.code);
   const disclosure = ret.warnings.filter((w) =>
     w.code === "VOLUNTARY_DISCLOSURE_MAY_BE_NEEDED");

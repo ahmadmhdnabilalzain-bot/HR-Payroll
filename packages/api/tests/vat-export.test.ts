@@ -126,6 +126,6 @@ describe("VAT export and checklist", () => {
     const r = await w.owner("GET", "/v1/audit-events?limit=20");
     const ev = r.body.items.find((e: { action: string }) =>
       e.action === "vat.return.exported");
-    expect(ev.data).toEqual({ format: "csv", kind: "return" });
+    expect(ev.data).toEqual({ format: "csv", exportOf: "return" });
   });
 });

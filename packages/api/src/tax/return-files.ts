@@ -22,7 +22,7 @@ async function audited(ctx: ExportCtx, id: string,
   kind: "return" | "documents"): Promise<"json" | "csv"> {
   const format = ctx.query.format ?? "json";
   await vatAudit(ctx.tx, auditOf(ctx, "vat.return.exported", "vat-return",
-    id, { format, kind }));
+    id, { format, exportOf: kind }));
   return format;
 }
 

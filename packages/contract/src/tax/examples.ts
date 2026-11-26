@@ -122,7 +122,7 @@ const RETURN_EXAMPLES = {
   RegisterRow: registerRow,
   DocumentRegister: { periodStart: "2026-07-01", rows: [registerRow],
     note: VAT_EXPORT_NOTE },
-  ChecklistItem: checklistItem,
+  VatChecklistItem: checklistItem,
   UploadChecklist: { returnId: I.vatReturn, items: [checklistItem],
     note: VAT_EXPORT_NOTE },
 };

@@ -74,4 +74,94 @@ export const errors = {
   EMPLOYEE_DATA_UNREADABLE: "Some saved employee data could not be " +
     "read. Ask support to check it.",
   RUN_EMPTY: "This pay run has no employees. Add people first.",
+  // Plan 6: approvals, receipts and expense claims.
+  RECEIPT_BASE64_INVALID: "The receipt file could not be read. Try " +
+    "uploading it again.",
+  NOT_AN_APPROVER: "You are not an approver for this step.",
+  APPROVER_NEEDED_LATER: "You are needed for a later step, so someone " +
+    "else must approve this one.",
+  APPROVAL_NOT_PENDING: "This approval is already closed.",
+  APPROVAL_STEP_CHANGED: "This approval moved on meanwhile. Refresh and " +
+    "check it again.",
+  CHAIN_VERSION_CONFLICT: "Someone else changed the approval chain. " +
+    "Refresh and try again.",
+  CATEGORY_CODE_TAKEN: "An expense category already uses this code.",
+  POLICY_VERSION_CONFLICT: "Someone else changed the expense policy. " +
+    "Refresh and try again.",
+  CLAIM_NOT_EDITABLE: "This claim can no longer be changed.",
+  CLAIM_NOT_CANCELLABLE: "This claim can no longer be cancelled.",
+  RECEIPT_TOO_LARGE: "The receipt is larger than 5 MB.",
+  RECEIPT_TYPE_NOT_ALLOWED: "Receipts must be JPEG, PNG or PDF files.",
+  NO_ELIGIBLE_APPROVER: "Nobody else can approve this. Add another " +
+    "owner, HR user or approver first.",
+  CHAIN_INVALID: "The approval chain is not valid. Check the tiers and " +
+    "approvers.",
+  RECEIPT_TYPE_MISMATCH: "The file type does not match its contents.",
+  POLICY_INVALID: "The expense policy is not valid. Check the marked " +
+    "rows.",
+  CANCEL_NOTE_REQUIRED: "Add a note to cancel an approved claim.",
+  CLAIM_PROBLEMS: "The claim has problems. Fix the marked items.",
+  RECEIPT_QUOTA_EXCEEDED: "Too many receipts uploaded today. Try again " +
+    "tomorrow or ask HR to raise the limit.",
+  EXCLUDED_CLAIM_INVALID: "Only approved claims waiting for payment can " +
+    "be left out of a run.",
+  // Plan 8 (hiring, onboarding, tasks, exits, goals).
+  TASK_TRANSITION: "This task cannot move to that status.",
+  REQUISITION_NOT_OPEN: "This requisition is not open.",
+  CANDIDATE_EXISTS: "A candidate with this email already exists.",
+  APPLICATION_EXISTS: "This candidate already applied here.",
+  APPLICATION_CLOSED: "This application is closed.",
+  SCORECARD_EXISTS: "You already sent a scorecard for this.",
+  APPLICATION_NOT_AT_OFFER: "Move the application to the offer stage.",
+  OFFER_EXISTS: "This application already has a live offer.",
+  OFFER_NOT_APPROVED: "The offer is not approved yet.",
+  OFFER_EXPIRED: "The offer expired before this response date.",
+  OFFER_NOT_WITHDRAWABLE: "This offer can no longer be withdrawn.",
+  OFFER_NOT_ACCEPTED: "Only an accepted offer can become a hire.",
+  EXIT_EXISTS: "This person already has an open exit.",
+  EXIT_NOT_APPROVED: "Approve the exit first.",
+  EXIT_NOT_OPEN: "This exit is no longer open.",
+  EXIT_ACCESS_REVOKED: "Access was revoked; the exit stays.",
+  SETTLEMENT_REQUIRED: "Compute the final settlement first.",
+  EXIT_BEFORE_LAST_DAY: "Close the exit from the last working day.",
+  CLEARANCE_OPEN: "Some clearance tasks are still open.",
+  ACCESS_NOT_REVOKED: "Revoke the person's access first.",
+  GOAL_CLOSED: "This goal is closed.",
+  SETTLEMENT_STALE: "The salary changed; compute the settlement again.",
+  ASSIGNEE_NOT_MEMBER: "The assignee is not a member here.",
+  INTERVIEW_TIMES: "The interview must end after it starts.",
+  INTERVIEWER_ROLE: "Interviewers must be owners, HR or managers.",
+  EMPLOYMENT_TERMS_REQUIRED: "Set the employment terms first.",
+  SALARY_REQUIRED: "Set a basic salary first.",
+  TAX_PROFILE_VERSION_CONFLICT:
+    "Someone changed the tax profile; reload and try again.",
+  TAX_CATEGORY_CODE_TAKEN: "This tax category code is already used.",
+  TAX_CATEGORY_NOT_FOUND: "Tax category not found.",
+  TAX_PROFILE_INCOMPLETE: "Complete the tax profile first.",
+  VAT_DOCUMENT_DUPLICATE: "A document with this number already exists.",
+  VAT_DOCUMENT_INVALID:
+    "Check the document: some figures do not fit its category.",
+  VAT_DOCUMENT_VOIDED: "This document is voided and cannot change.",
+  VAT_DOCUMENT_LINKED:
+    "This document comes from an e-invoice and cannot change.",
+  PERIOD_FILED:
+    "This VAT period is marked filed; add a correction in an open period.",
+  ASSESSMENT_NOT_PURCHASE: "Only active purchase documents can be assessed.",
+  POLICY_REFERENCE_REQUIRED:
+    "Enter the policy reference for the policy conditions.",
+  UNKNOWN_CONDITION: "A condition does not belong to this case.",
+  PERIOD_NOT_FOUND: "This is not a VAT period of your calendar.",
+  PERIOD_IN_FUTURE: "This VAT period has not ended yet.",
+  RETURN_FILED: "This return is marked filed and cannot change.",
+  RETURN_INCOMPLETE: "The return is incomplete; fix the listed problems first.",
+  RETURN_STALE: "Documents changed since the last computation; compute again.",
+  PERIOD_OVERLAPS_FILED: "This period overlaps a return already marked filed.",
+  RETURN_AMOUNT_TOO_LARGE: "A box total is too large to show.",
+  CT_PERIOD_INVALID: "This corporate tax period cannot be worked out.",
+  CT_PERIOD_TAKEN: "A worksheet for this period already exists.",
+  CT_VERSION_CONFLICT: "Someone changed this worksheet; reload and try again.",
+  CT_FINAL: "This worksheet is final and cannot change.",
+  CT_NO_INPUTS: "Enter the accounting figures first.",
+  READINESS_VERSION_CONFLICT:
+    "Someone changed the readiness tracker; reload and try again.",
 } satisfies EnNamespace;

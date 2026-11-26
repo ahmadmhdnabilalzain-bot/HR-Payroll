@@ -23,7 +23,7 @@ const NAMES: [Record<string, unknown>, string[]][] = [
     "EmployeeExpenseAssessmentPut", "EmployeeExpenseAssessmentView"]],
   [returns, ["FtaBoxPut", "VatReturnInputs", "BoxView", "VatPeriodView",
     "VatPeriodList", "VatReturn", "VatReturnCompute", "MarkFiled",
-    "Vat201Export", "RegisterRow", "DocumentRegister", "ChecklistItem",
+    "Vat201Export", "RegisterRow", "DocumentRegister", "VatChecklistItem",
     "UploadChecklist"]],
   [ct, ["CtAdjustment", "CtWorksheetInputs", "CtWorksheetCreate",
     "CtRule", "CtResult", "CtWorksheet", "CtWorksheetList",
