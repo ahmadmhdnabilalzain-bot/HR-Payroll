@@ -99,11 +99,13 @@ export async function verifyOptIn(ctx: ReqCtx<WhatsAppVerify>)
   await ctx.tx.query("UPDATE channel_verify_codes SET used_at = $3 " +
     "WHERE company_id = $1 AND opt_in_id = $2", [c, p.id,
     now.toISOString()]);
+  // Re-review R3: action rows first, the audit head last, the same
+  // order as a WhatsApp tap (else the two deadlock).
+  await replaceOthers(ctx, p.id);
   await channelAudit(ctx.tx, { companyId: c, at: now.toISOString(),
     actorUserId: ctx.user!.id, action: "whatsapp.opted-in",
     entityType: "channel-opt-in", entityId: p.id,
     data: { consentVersion: WHATSAPP_CONSENT_VERSION } });
-  await replaceOthers(ctx, p.id);
   return myChannels(ctx);
 }
 

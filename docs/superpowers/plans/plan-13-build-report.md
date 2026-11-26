@@ -752,3 +752,4 @@ first (a fast-forward: main already held this branch).
   from one address get 20 through; another address and a link start
   still pass; a spoofed extra left-hand hop changes nothing; the
   window resets after a minute.
+- R3 (verify deadlocked with a tap by the old holder): `verifyOptIn` now replaces other holders (action rows) before writing its audit row (audit head), the same lock order as a tap. Real-PostgreSQL test: six rounds of a parallel verify and tap, both orders; it failed with 500 (deadlock) on the old order and passes now (run three times).

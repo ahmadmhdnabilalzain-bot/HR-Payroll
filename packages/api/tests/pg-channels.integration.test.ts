@@ -1,6 +1,7 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { withTenant } from "../src/db/tenant";
 import { dispatch, enableWhatsApp, optIn } from "./helpers/channel-jobs";
+import { approvalOf, M_PHONE, postHook, waUser } from "./helpers/wa-world";
 import {
   EXPENSE_START,
   meal,
@@ -140,4 +141,50 @@ describe.skipIf(!ADMIN_URL)("Plan 13 jobs on real PostgreSQL", () => {
       "SELECT count(*)::int AS n FROM rate_counters");
     expect(after[0]!.n).toBe(0);
   });
+
+  it("R3: a verify racing the old holder's tap never deadlocks",
+    async () => {
+      const { db, admin } = await freshPgPair(6);
+      const ctx = await makeApp({ db, start: EXPENSE_START });
+      for (let round = 0; round < 6; round++) {
+        const s = await seedCompany(ctx, `pgrace${round}`);
+        const cats = await setupExpenses(ctx, s);
+        await enableWhatsApp(ctx, s, { whatsappApprovals: true });
+        await waUser(ctx, s, s.manager, M_PHONE);
+        const c = await submitted(ctx, s.employee, s, [meal(cats, "41.00")]);
+        await dispatch(ctx);
+        const btn = (ctx.fakes.outbox.whatsapp.filter((m) =>
+          m.toE164 === M_PHONE && "buttonPayloads" in m &&
+          m.buttonPayloads.length > 0).at(-1) as
+          { buttonPayloads: string[] }).buttonPayloads[0]!;
+        const st = await call(ctx.app, s.hr.token, s.companyId, "POST",
+          "/v1/me/channels/whatsapp/opt-in", { phone: M_PHONE,
+            consentVersion: 1, agreed: true });
+        expect(st.status, st.text).toBe(200);
+        await dispatch(ctx);
+        const code = (ctx.fakes.outbox.whatsapp.filter((m) =>
+          m.toE164 === M_PHONE && "templateName" in m &&
+          m.templateName === "verify_code_v1").at(-1) as
+          { bodyParams: string[] }).bodyParams[0]!;
+        const tap = () => postHook(ctx, [{ id: `tap-${round}`,
+          from: M_PHONE, payload: btn }]);
+        const ver = () => call(ctx.app, s.hr.token, s.companyId, "POST",
+          "/v1/me/channels/whatsapp/verify", { code });
+        const [t, v] = round % 2 === 1 ? await Promise.all([tap(), ver()])
+          : (await Promise.all([ver(), tap()])).reverse() as [
+            { status: number }, { status: number; text: string }];
+        expect(t.status).toBe(200);
+        expect(v.status, (v as { text?: string }).text).toBe(200);
+        // Either order is fine; the opt-in and the decision agree.
+        const view = await approvalOf(ctx, s, c.approval.id);
+        const [m] = await admin.query<{ status: string }>(
+          `SELECT status FROM channel_opt_ins WHERE company_id = $1
+             AND user_id = $2 ORDER BY created_at LIMIT 1`,
+          [s.companyId, s.manager.userId]);
+        expect(m!.status).toBe("withdrawn");
+        if (view.status === "approved") {
+          expect(view.steps[0]!.decidedBy).toBe(s.manager.userId);
+        }
+      }
+    });
 });
