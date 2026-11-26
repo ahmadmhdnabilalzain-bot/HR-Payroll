@@ -37,6 +37,16 @@ describe("network modules", () => {
       expect(f.rel).toBe("channels/http-node.ts");
     }
   });
+  it("under meetings/ only the two adapters read files", () => {
+    const FS = /from\s+["']node:fs(\/promises)?["']/;
+    const meet = files.filter((x) => x.rel.startsWith("meetings/"));
+    expect(meet.length).toBeGreaterThan(5);
+    for (const f of meet.filter((x) => FS.test(x.text))) {
+      expect(["meetings/adapters/livekit.ts",
+        "meetings/adapters/whisper-http.ts"]).toContain(f.rel);
+    }
+    for (const f of meet) expect(HTTP.test(f.text), f.rel).toBe(false);
+  });
   it("only channels/dns.ts imports node:dns", () => {
     for (const f of files.filter((x) => DNS.test(x.text))) {
       expect(f.rel).toBe("channels/dns.ts");

@@ -6,6 +6,7 @@ import {
 import type { HttpClient } from "../../channels/ports";
 import type { MeetingConfig } from "../../config-meetings";
 import type { MeetingPorts } from "../ports";
+import { livekitMedia } from "./livekit";
 import { notConfiguredMeetingPorts } from "./not-configured";
 
 /**
@@ -20,16 +21,18 @@ export function requireReady(id: string,
   }
 }
 
-/** Builds from not-configured, swapping in what is set and ready. */
 export interface WireDeps {
   http: HttpClient;
   now: () => Date;
+  /** The processor register (tests pass a ready copy). */
   register?: readonly ProcessorEntry[];
 }
 
 /**
- * The production meeting ports (main.ts and deploy/serve.ts only).
- * The launch gate opens only when the clearance reference is set.
+ * The production meeting ports (main.ts and deploy/serve.ts only):
+ * not configured, then each adapter whose group is set and whose
+ * processor is ready. The launch gate opens only when the clearance
+ * reference is set.
  */
 export function buildMeetingPorts(cfg: MeetingConfig, d: WireDeps)
   : MeetingPorts {
@@ -39,6 +42,7 @@ export function buildMeetingPorts(cfg: MeetingConfig, d: WireDeps)
   }
   if (cfg.livekit !== null) {
     requireReady("livekit-self-hosted", d.register);
+    p.media = livekitMedia(cfg.livekit, d.http, d.now);
   }
   if (cfg.whisper !== null) {
     requireReady("whisper-self-hosted", d.register);
