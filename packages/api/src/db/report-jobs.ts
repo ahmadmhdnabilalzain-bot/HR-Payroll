@@ -16,7 +16,7 @@ async function pause(tx: Db, deps: HandlerDeps, s: ScheduleRow, c: string,
   await ownerAudit(tx, { companyId: c, at: deps.now().toISOString(),
     actorUserId: null, action: "report.schedule-paused",
     entityType: "report-schedule", entityId: s.id,
-    data: { scheduleId: s.id, pausedReason: reason } });
+    data: { scheduleId: s.id, scheduleCause: reason } });
   return "paused";
 }
 

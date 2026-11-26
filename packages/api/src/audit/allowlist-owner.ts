@@ -39,6 +39,7 @@ export const OWNER_AUDIT_CHECKS: Readonly<Record<string, Check>> = {
   parts: (v) => Array.isArray(v) && v.length <= 10 && v.every(word),
   format: oneOf(["csv", "pdf"]),
   kid: (v) => typeof v === "string" && /^[0-9a-f]{16}$/.test(v),
-  pausedReason: word,
+  /** Why a report schedule paused (Plan 13 owns `pausedReason`). */
+  scheduleCause: word,
   itemId: word,
 };
