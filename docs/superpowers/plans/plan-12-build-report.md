@@ -24,6 +24,7 @@ after Task 11 (`508b135`: Plan 6 with its review fixes, Plan 8).
 | merge | third merge of `claude/quirky-wozniak-b7xkvr` (Plans 7, 9) | done |
 | review | money review fixes C1, I1 to I6, M1 to M12 (one commit each) | done |
 | merge | fourth merge of `claude/quirky-wozniak-b7xkvr` (Plan 13, Plan 7 and 9 fixes) | done |
+| re-review | re-review fixes N1 to N12 (one commit each, plus one N7/N8 follow-up) | done, stopped before the full rerun (see "Stopped for the demo") |
 
 All 40 VAT routes are served; `VAT_ROUTES.length` is 40 and the id list
 equals `VAT_ROUTE_IDS`.
@@ -36,7 +37,7 @@ equals `VAT_ROUTE_IDS`.
   throwaway server): `pg-plan12.integration.test.ts` races import x3,
   mark-filed against a new document, one send key x3, two syncs, one
   sale number x2.
-- contract 126, engine 584 (the banned-wording scan now finds and
+- contract 176, engine 584 (the banned-wording scan now finds and
   scans the VAT route, contract and api files: no skips), web 103.
 - Red runs seen: contract per task (missing examples); api per task
   (modules missing or routes 404). Task 6's contract tests were
@@ -221,6 +222,56 @@ place (the branch is not merged anywhere; 1209 stays free). New error
 codes: `POSSIBLE_DUPLICATE_PURCHASE`, `CALENDAR_OVERLAPS_FILED`,
 `CT_PERIOD_OVERLAP`, each with web texts.
 
+## Re-review fixes (review of `63b7210`)
+
+One commit per item, TDD: each test was seen red first (N4 red was a
+500; N7 red filed the withdrawn claim with 200).
+
+| Item | Commit | Fix |
+|---|---|---|
+| N1 | `3cb2f17` | a final CT worksheet stores its result sealed like the inputs (`result_enc`, `1205`); the trigger stays; the sealed test checks the row after finalising. |
+| N2 | `8266c77` | a malformed `accepted` answer is recorded as accepted (sale document created) with `PROVIDER_RESPONSE_MALFORMED`, never `failed`; retries with new keys give `EINVOICE_NOT_DRAFT`, one provider call. |
+| N3 | `cc2dfd8` | `messages` not an array: nothing stored, cursor not moved, nothing audited; `SyncResult.problems` gets `PROVIDER_RESPONSE_INVALID`. |
+| N4, N11 | `5548c88` | a null or non-object element is stored as unreadable, never a 500; an id that cannot be stored is `invalid-id:` + sha256 of the canonical raw element (no more `[object Object]` or `undefined` collisions). |
+| N5 | `d163b1a` | more than asked for, a cursor that cannot be stored, or a full page of repeats with the cursor unmoved: `SYNC_STALLED` in the sync result and the audit (`syncProblems`), and `einvoice_cursor.stalled_at` (`1207`) makes readiness show `INBOUND_SYNC_STALLED` until a sync moves on. |
+| N6 | `ea6ad5c` | `status()` answers must be exactly `{ taxDataReported: boolean or null }`; anything else keeps the stored state and adds `PROVIDER_STATUS_INVALID`. |
+| N7 | `97b08a0` | the return hash includes each imported document's claim state (read, never written); a claim no longer approved or reimbursed warns `SOURCE_NO_LONGER_APPROVED` without a re-import; mark-filed of a draft computed before the withdrawal is 409 `RETURN_STALE`, and once computed again it files with the warning (the plan keeps it a warning). A filed return exports as filed. |
+| N8 | `f116285` | `VatReturn.stale` on GET and the checklist (first item `up-to-date`); exports of a draft whose period left the calendar are 409 `RETURN_STALE`. A filed return is never stale. |
+| N9 | `0e3aeb5` | a calendar whose first period starts after a gap following the filed returns (Jul-Sep filed, first period 2027-01-01) is 409 `CALENDAR_LEAVES_GAP` (new code, web texts in English and Arabic). |
+| N10 | `2f9bdc9` | the double-count warning also pairs purchases where either has no TRN, by name and document number (letters and digits only, one case) and amount within the date window. |
+| N7, N8 follow-up | `5e587aa` | the hash keeps only whether a claim is live (approved or reimbursed), so a reimbursement does not stale a draft; a filed return's GET, exports and checklist no longer load the profile, so an incomplete calendar after filing does not break them (test, seen red with 422). |
+| N12 | (this note) | no runner change. Migrations `1202`, `1204`, `1205` and `1207` were edited in place before any push of this branch (`1205` again for N1, `1207` again for N5). Once pushed, migrations are frozen: any later change is a new migration from `1209`. |
+
+## Stopped for the demo (re-review round)
+
+The coordinator asked to stop at a clean commit; the branch compiles
+(`pnpm typecheck` and the line checks pass as of `2f9bdc9`; the files
+changed since then typecheck).
+
+- Done: N1, N2, N3, N4, N5, N6, N7, N8, N9, N10, N11 (id collisions),
+  N12 (note above), and the N7/N8 follow-up `5e587aa`.
+- Not done:
+  - The full api suite after the re-review fixes. Last full run: 180
+    files, 1239 tests, after the fourth merge. Since then only the
+    touched files ran: `einvoice-inbound` 26/26 (with
+    `tax-audit-keys`), `einvoicing-readiness` and `readiness-view`
+    green, `vat-returns` 24/24, `vat-export` 14/14, `vat-import` 9/9
+    plus 1 todo, `einvoice-outbound` green at N2. contract 176/176,
+    engine 584/584, web 103/103, ops tests 12/12, line tests 9/9.
+  - The todo test "a claim reimbursed after the compute does not stale
+    it (N7)" in `vat-import.test.ts`: a direct UPDATE to `reimbursed`
+    is refused by Plan 8's trigger and a CHECK. It needs a pay run
+    from Plan 8's helpers.
+  - An N11 check that two message ids differing only by a lone
+    surrogate get different fingerprints. `canonicalJson` uses
+    `JSON.stringify`, which escapes lone surrogates, so they should
+    differ; this was not run.
+- To resume: write the reimbursement test with a real pay run and
+  remove the `it.todo`; add the surrogate case to the N4/N11 test in
+  `einvoice-inbound.test.ts`; then run `pnpm check`, with the api run
+  as `npx vitest run --maxWorkers=2` in `packages/api` and each
+  SIGKILLed file run again alone. Then put the numbers in "Tests".
+
 ## Decisions
 
 - Every VAT write locks the company's `tax_profiles` row first (the
@@ -236,6 +287,21 @@ codes: `POSSIBLE_DUPLICATE_PURCHASE`, `CALENDAR_OVERLAPS_FILED`,
   null provider.
 
 ## Concerns
+
+- N10 follows the ruling (name + number + amount). The reviewer's own
+  repro still gets no return warning: an imported expense keeps the
+  number `EXP-<claim>-<n>`, so it never pairs with the supplier's
+  invoice number. That pair is caught only at create-purchase (409
+  `POSSIBLE_DUPLICATE_PURCHASE`), and `confirmNotDuplicate` overrides
+  it.
+- N11 part not addressed (no ruling): a valid invoice whose message id
+  is longer than 200 characters is still stored as unreadable without
+  its payload.
+- N5 marks a full page of repeats as stalled only when the cursor did
+  not move; a provider that moves the cursor but resends is not
+  flagged.
+- The N7 test withdraws the claim with a direct SQL update, as the
+  review did, not through the expense API.
 
 - Per-task fresh reviews (money and filing: Tasks 7, 9, 12; whole
   branch) are owed; none could be dispatched here.
