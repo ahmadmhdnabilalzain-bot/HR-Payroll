@@ -537,3 +537,59 @@ The owner can overrule any of these. Full list with reasons:
   summaries only; the legislation portal blocks automated browsers and
   the MOHRE pages did not load). Day-16 condition sources disagree;
   nothing is encoded as official. Counsel item.
+
+## 14. Render hosting rules (2026-11-26)
+
+- Owner standing rule: **never touch the owner's other project on
+  Render.** The workspace "My Workspace" (`tea-dbt39oek1f9s73ann1g0`)
+  already holds an unrelated ERP project: web service `manar-erp`
+  (`srv-dbt3bcoae00c739i42gg`), crons `manar-erp-jobs`
+  (`crn-dc2lkpek1f9s738cub4g`) and `manar-erp-einvoicing`
+  (`crn-dc24gqk9v7es73c8hfkg`), repo `ahmadmhdnabilalzain-bot/ERP`.
+  Never update, redeploy, suspend, resume, delete, adopt, rename, query
+  or change environment variables of anything not named `hr-payroll-*`.
+  Blueprints must use `existingResources: create_new` and never `adopt`.
+- Every agent brief that could reach Render must repeat this rule. Read-only
+  listing is the only allowed action on resources not owned by this app.
+- Demo first (owner): a seeded demo database behind the real API, shown
+  to clients; the real production hosting comes later on another plan.
+  Nothing is created on Render until the owner has seen the plan and
+  the cost.
+- 2026-11-26: Owner asked (twice) for a separate Render project. Created
+  Blueprint `hr-payroll` (`exs-dc3urcui0phs738l6ol0`) from `render.yaml`
+  on this branch, project `hr-payroll`, environment `demo`, with one
+  free static placeholder `hr-payroll-demo-site-223y`
+  (`srv-dc3urhajnfac73avp20g`). `autoSync` is OFF on purpose: pushes to
+  `render.yaml` must never create resources by themselves.
+  Every later addition (API, private Postgres, disks, paid plans) needs
+  `plan_blueprint`, the plan and monthly cost shown to the owner, and
+  their yes before `approve_blueprint`. Verified: Render Postgres has no
+  superuser; static sites are free to deploy. Existing `manar-erp`
+  resources were checked before and after and are unchanged.
+- Advisor (owner set it to Fable 5.2 on 2026-11-26): consult it before
+  decisions; it had lapsed for a long stretch and was resumed.
+
+## 15. First client and demo scope (2026-11-26)
+
+- Owner: the demo company is a fictional **bank**, "because that will be
+  my first client to meet". The client's name is deliberately not
+  recorded here or anywhere in the repo, searches or hosting; the
+  fictional demo bank must not resemble it.
+- Advisor-driven rules for a bank audience: no regulatory, certification
+  or "compliant" claims; Emiratisation shown as headcount by nationality
+  only (the bank regime is unverified; the pack rests on secondary
+  research); pension only where the GPSSA pack covers the case, the rest
+  listed as not computed; a bank's regulator requirements for outsourcing
+  and data location are UNVERIFIED (treat like PDPL: primary sources and
+  counsel); the Frankfurt hosting region is fine only for fictional demo
+  data.
+- Gates: no hosted demo until the idle-timeout crash fix (C-1, Plan 7
+  R6 follow-up) is on main and re-tested; Plans 15 and 16 wait until the
+  meeting date is known (screens are the critical path).
+- Owner questions open: meeting date; the bank's size and whether it is
+  mainland or DIFC/ADGM; who attends (IT security, compliance?); which HR
+  and payroll system it uses today.
+- Owner: the first client currently uses **Keka** and is "extremely
+  frustrated" with it. The demo is built to win that comparison: a Keka
+  deep dive (real screens plus mined public review pain points, mapped
+  to demo scenes) is running; the demo storyline follows the pain list.
