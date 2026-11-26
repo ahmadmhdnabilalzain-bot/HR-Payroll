@@ -1,7 +1,34 @@
-import type { RouteDef } from "./route-def";
+import {
+  ContractSalary,
+  ContractSalaryCreate,
+  ContractSalaryList,
+  GateAcknowledge,
+  GateReport,
+} from "./owner/gate";
+import { IdParams } from "./primitives";
+import { PAYROLL, ten, type RouteDef } from "./route-def";
+
+const one = { params: IdParams };
+
+/** Task 2: the pre-pay gate and contract salary figures. */
+const GATE: readonly RouteDef[] = [
+  ten(PAYROLL, { id: "getPayRunGate", method: "GET",
+    path: "/v1/pay-runs/{id}/gate", ...one, response: GateReport }),
+  ten(PAYROLL, { id: "acknowledgeGateFinding", method: "POST",
+    path: "/v1/pay-runs/{id}/gate/acknowledgements", ...one,
+    body: GateAcknowledge, response: GateReport }),
+  ten(PAYROLL, { id: "listContractSalaries", method: "GET",
+    path: "/v1/employees/{id}/contract-salaries", ...one,
+    response: ContractSalaryList }),
+  ten(PAYROLL, { id: "createContractSalary", method: "POST",
+    path: "/v1/employees/{id}/contract-salaries", ...one,
+    body: ContractSalaryCreate, response: ContractSalary, status: 201 }),
+];
 
 /**
  * Plan 11 (owner view, pre-pay gate, reports and evidence). Joined
  * last to ROUTES; each task appends its routes here.
  */
-export const OWNER_ROUTES: readonly RouteDef[] = [];
+export const OWNER_ROUTES: readonly RouteDef[] = [
+  ...GATE,
+];

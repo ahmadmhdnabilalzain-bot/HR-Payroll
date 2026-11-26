@@ -1,0 +1,15 @@
+import type { z } from "zod";
+import * as gate from "./owner/gate";
+
+/** Plan 11's named schemas (OpenAPI components and EXAMPLES keys). */
+const NAMES: [Record<string, unknown>, string[]][] = [
+  [gate, ["GateFinding", "GateReport", "GateAcknowledge",
+    "ContractSalary", "ContractSalaryCreate", "ContractSalaryList"]],
+];
+
+export const OWNER_SCHEMAS: Readonly<Record<string, z.ZodType>> =
+  Object.fromEntries(NAMES.flatMap(([mod, names]) => names.map((n) => {
+    const s = mod[n];
+    if (s === undefined) throw new Error(`no schema ${n}`);
+    return [n, s as z.ZodType];
+  })));

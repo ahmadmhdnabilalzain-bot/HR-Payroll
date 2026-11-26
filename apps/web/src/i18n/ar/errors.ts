@@ -2,6 +2,7 @@
 // native speaker.
 import type { errors as en } from "../en/errors";
 import type { ArOf } from "../types";
+import { ownerErrors } from "./errors-owner";
 import { timeErrors } from "./errors-time";
 
 export const errors: ArOf<typeof en> = {
@@ -101,6 +102,7 @@ export const errors: ArOf<typeof en> = {
   EXCLUDED_CLAIM_INVALID: "لا يمكن استبعاد إلا المطالبات المعتمدة التي " +
     "تنتظر الدفع من المسير.",
   ...timeErrors,
+  ...ownerErrors,
   // Plan 8 (hiring, onboarding, tasks, exits, goals).
   TASK_TRANSITION: "لا يمكن نقل هذه المهمة إلى تلك الحالة.",
   REQUISITION_NOT_OPEN: "طلب التوظيف هذا غير مفتوح.",

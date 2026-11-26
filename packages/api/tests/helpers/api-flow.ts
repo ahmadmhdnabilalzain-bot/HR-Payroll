@@ -4,6 +4,7 @@ import { base32Decode, totpCode } from "../../src/auth/totp";
 import { documentFlow } from "./api-flow-documents";
 import { expenseReports, expensesFlow } from "./conformance-expenses";
 import { hrFlow } from "./conformance-hr";
+import { gateFlow } from "./conformance-owner";
 import { salaryOf } from "./seed";
 import { call, makeApp, PASSWORD, type Res } from "./test-app";
 
@@ -76,7 +77,7 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
   await attendance(hit, owner, e.body.token, c);
   await documentFlow(hit, { owner, emp: e.body.token, c, id: emp });
   await expensesFlow(hit, owner, e.body.token, c);
-  const runId = await payroll(hit, owner, owner2, e.body.token, c);
+  const runId = await payroll(hit, owner, owner2, e.body.token, c, emp);
   await expenseReports(hit, owner, c, runId);
   await timeFlow({ hit, owner, emp: e.body.token, c, empId: emp });
   await hrFlow(hit, { owner, ownerId: su.body.user.id, owner2,
@@ -142,7 +143,7 @@ async function attendance(hit: Hitter, owner: string, emp: string,
 }
 
 async function payroll(hit: Hitter, owner: string, owner2: string,
-  emp: string, c: string) {
+  emp: string, c: string, empId: string) {
   const post = (key: string, month: number) => hit("createPayRun", owner, c,
     {}, { period: { year: 2026, month }, entries: [] },
     { headers: { "idempotency-key": key } });
@@ -153,6 +154,7 @@ async function payroll(hit: Hitter, owner: string, owner2: string,
   await hit("listPayRuns", owner, c);
   await hit("getPayRun", owner, c, { id });
   await hit("listPayRunPayslips", owner, c, { id });
+  await gateFlow(hit, owner, c, id, empId);
   await hit("approvePayRun", owner2, c, { id });
   const mine = await hit("listMyPayslips", emp, c);
   await hit("getPayslip", emp, c, { id: mine.body.items[0].id });

@@ -12,6 +12,7 @@ import {
   type Seeded,
   type SeedUser,
 } from "./seed";
+import { ackAll, setWps } from "./seed-owner";
 import { call, makeApp } from "./test-app";
 
 export type Ctx = Awaited<ReturnType<typeof makeApp>>;
@@ -31,7 +32,15 @@ export async function world(name: string, db?: Ctx["deps"]["db"])
   const cats = await setupExpenses(ctx, s);
   await call(ctx.app, s.owner.token, s.companyId, "PUT",
     `/v1/employees/${s.emp.report}/salary`, salaryOf("4000.00"));
+  await setWps(ctx, s);
   return { ctx, s, o2, cats };
+}
+
+/** Plan 11: review the run's gate items as `u`, then approve as `u`. */
+export async function approveAs(w: World, u: SeedUser, runId: string) {
+  await ackAll(w.ctx.app, u.token, w.s.companyId, runId);
+  return call(w.ctx.app, u.token, w.s.companyId, "POST",
+    `/v1/pay-runs/${runId}/approve`);
 }
 
 export const as = (w: World, u: SeedUser, method: string, path: string,

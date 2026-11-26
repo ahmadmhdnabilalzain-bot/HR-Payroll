@@ -17,6 +17,7 @@ import {
   pendingClaimCount,
   releaseClaims,
 } from "../expenses/run-claims";
+import { assertGateClear } from "../gate/ack";
 import { sealerFor } from "../people/employees";
 import { diffSnapshots, lastApproved, type Change } from "./changes";
 import { computePayRun, type RunSnapshot } from "./compute";
@@ -196,6 +197,9 @@ export async function approvePayRun(ctx: ReqCtx<unknown, unknown,
   const r = await loadRun(tx, c, ctx.params.id, true);
   if (r.status !== "draft") throw new ApiError("RUN_NOT_DRAFT");
   if (r.created_by === ctx.user!.id) throw new ApiError("SOD_VIOLATION");
+  // Plan 11: the pre-pay gate first (its findings name what changed);
+  // the input hash check below stays as the backstop.
+  await assertGateClear(tx, deps, c, r.id);
   const stored = await openSnapshot(tx, deps, c, r.id, r.snapshot_enc);
   const now = await buildSnapshot(tx, deps, c,
     { period: stored.period, entries: stored.entries }, { runId: r.id });

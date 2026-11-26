@@ -10,7 +10,7 @@ import {
   setLimits,
   submitted,
 } from "./helpers/expense-fixtures";
-import { as, claimOf, MARCH, world } from "./helpers/reimb-world";
+import { approveAs, as, claimOf, MARCH, world } from "./helpers/reimb-world";
 import { postRun } from "./helpers/seed";
 
 /** Money review M-9: tests that kill the surviving boundary mutants. */
@@ -66,8 +66,7 @@ describe("reimbursed claims count", () => {
       const w = await world("mut");
       const paid = await claimOf(w, "400.00");
       const run = await postRun(w.ctx, w.s.hr, w.s, "mut-1", MARCH);
-      const ok = await as(w, w.o2, "POST",
-        `/v1/pay-runs/${run.body.id}/approve`);
+      const ok = await approveAs(w, w.o2, run.body.id);
       expect(ok.status, ok.text).toBe(200);
       const sum = await as(w, w.s.hr, "GET", "/v1/expense-reports/summary" +
         "?from=2026-03-01&to=2026-03-31&groupBy=status");

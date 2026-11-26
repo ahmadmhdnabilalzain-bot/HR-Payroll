@@ -13,6 +13,7 @@ import {
   type Seeded,
   type SeedUser,
 } from "./helpers/seed";
+import { ackAll, setWps } from "./helpers/seed-owner";
 import { call, login, makeApp, PASSWORD } from "./helpers/test-app";
 
 describe("pay runs and payslips", () => {
@@ -28,7 +29,10 @@ describe("pay runs and payslips", () => {
     ctx = await makeApp();
     s = await seedCompany(ctx, "pay");
     owner2 = await addOwner(ctx, s);
+    // Plan 11: the pre-pay gate needs WPS settings and reviewed items.
+    await setWps(ctx, s);
   });
+  const ack = (id: string) => ackAll(ctx.app, s.hr.token, s.companyId, id);
 
   it("hr creates; hr cannot approve; MFA and no double approval",
     async () => {
@@ -45,6 +49,7 @@ describe("pay runs and payslips", () => {
       expect(noMfa.body.error.code).toBe("MFA_REQUIRED");
       const mine = await as(s.employee, "GET", "/v1/me/payslips");
       expect(mine.body.items).toEqual([]);
+      await ack(runId);
       const ok = await as(s.owner, "POST", `/v1/pay-runs/${runId}/approve`);
       expect(ok.status, ok.text).toBe(200);
       expect(ok.body.status).toBe("approved");
@@ -60,6 +65,7 @@ describe("pay runs and payslips", () => {
       { period: { year: 2026, month: 4 }, entries: [] });
     const sod = await as(s.owner, "POST", `/v1/pay-runs/${r.body.id}/approve`);
     expect(sod.body.error.code).toBe("SOD_VIOLATION");
+    await ack(r.body.id);
     const ok = await as(owner2, "POST", `/v1/pay-runs/${r.body.id}/approve`);
     expect(ok.status, ok.text).toBe(200);
   });
@@ -138,6 +144,8 @@ describe("pay runs and payslips", () => {
       { period: { year: 2026, month: 5 }, entries: [] });
     await as(s.hr, "PUT", `/v1/employees/${s.emp.report}/salary`,
       salaryOf("2300.00"));
+    // The gate names the change; once reviewed, the hash check refuses.
+    await ack(r.body.id);
     const a = await as(s.owner, "POST", `/v1/pay-runs/${r.body.id}/approve`);
     expect(a.status).toBe(409);
     expect(a.body.error.code).toBe("RUN_INPUTS_CHANGED");

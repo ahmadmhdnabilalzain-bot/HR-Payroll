@@ -2,6 +2,7 @@ import { expect, it } from "vitest";
 import { appendAudit } from "../../src/audit/audit";
 import { verifyChain } from "../../src/audit/audit";
 import { withTenant } from "../../src/db/tenant";
+import { ackAll, WPS } from "./seed-owner";
 import {
   call,
   enableMfa,
@@ -135,6 +136,9 @@ export function pgConcurrencyCases(open: () => Promise<DbPair>): void {
         password: PASSWORD, displayName: "Owner Two" });
     const tb = (await enableMfa(ctx.app, ctx.clock, { token: b.body.token,
       email: "o2@example.com" })).token;
+    // Plan 11: the pre-pay gate needs WPS settings to approve.
+    await call(ctx.app, ta, a.companyId, "PATCH", "/v1/company",
+      { wps: WPS });
     const ids: string[] = [];
     for (let i = 1; i <= 6; i++) {
       const e = await call(ctx.app, ta, a.companyId, "POST",
@@ -151,6 +155,7 @@ export function pgConcurrencyCases(open: () => Promise<DbPair>): void {
       const run = await call(ctx.app, ta, a.companyId, "POST",
         "/v1/pay-runs", { period: { year: 2026, month: m }, entries: [] },
         { "idempotency-key": `m${m}` });
+      await ackAll(ctx.app, tb, a.companyId, run.body.id);
       const [ap] = await Promise.all([
         call(ctx.app, tb, a.companyId, "POST",
           `/v1/pay-runs/${run.body.id}/approve`),
@@ -158,7 +163,9 @@ export function pgConcurrencyCases(open: () => Promise<DbPair>): void {
           `/v1/employees/${ids[m - 1]}/salary`,
           salaryBody(`${4000 + m}.00`))]);
       if (ap!.status === 409) {
-        expect(ap!.body.error.code).toBe("RUN_INPUTS_CHANGED");
+        // The gate (salary changed after the run) or the hash backstop.
+        expect(["RUN_INPUTS_CHANGED", "GATE_NOT_CLEAR"])
+          .toContain(ap!.body.error.code);
         continue;
       }
       expect(ap!.status).toBe(200);

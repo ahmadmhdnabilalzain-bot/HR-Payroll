@@ -46,3 +46,5 @@ export { ALL_ROLES, DECIDERS, OWNER, PAYROLL } from "./route-def";
 export * from "./registry";
 export * from "./openapi";
 export * from "./examples";
+export * from "./owner/gate";
+export { OWNER_ERROR_STATUS } from "./errors-owner";

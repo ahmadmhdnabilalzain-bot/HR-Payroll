@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import { OWNER_ROUTES, ROUTES, SignedMoney } from "../src/index";
 
 /** Plan 11's route ids, in order; each task appends its own. */
-const OWNER_ROUTE_IDS: string[] = [];
+const OWNER_ROUTE_IDS: string[] = [
+  "getPayRunGate", "acknowledgeGateFinding", "listContractSalaries",
+  "createContractSalary",
+];
 
 /** Public owner routes (Task 6 adds verifyPayslip). */
 const PUBLIC_OWNER: string[] = [];

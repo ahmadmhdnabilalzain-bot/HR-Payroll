@@ -33,7 +33,7 @@ export const OWNER_AUDIT_CHECKS: Readonly<Record<string, Check>> = {
   rulePack: oneOf(["ae-payroll", "ae-gratuity"]),
   /** A rule-pack param name such as `overtimeUpliftBps`. */
   paramKey: (v) => typeof v === "string" &&
-    /^[a-z][A-Za-z]{0,63}$/.test(v),
+    /^[a-z][A-Za-z0-9]{0,63}$/.test(v),
   replayedCount: int,
   category: word,
   parts: (v) => Array.isArray(v) && v.length <= 10 && v.every(word),

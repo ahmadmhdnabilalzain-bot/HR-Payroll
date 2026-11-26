@@ -1,0 +1,24 @@
+import type { Db } from "../../src/db/db";
+
+const AT = "2026-03-01T08:00:00.000Z";
+const H = "0".repeat(64);
+
+/** A uuid made from a 2-hex-digit slot ("1x" for Plan 11). */
+const rowId = (c: string, slot: string) => `${slot}${c.slice(2)}`;
+
+/**
+ * One row in every Plan 11 tenant table for company `c` (admin handle,
+ * past RLS). `emp` is a seeded employee, `run` the seeded pay run.
+ */
+export async function seedOwnerRows(admin: Db, c: string, emp: string,
+  run: string): Promise<void> {
+  await admin.query(
+    `INSERT INTO contract_salaries (id, company_id, employee_id, basic_enc,
+       total_enc, effective_from, source, created_by, created_at)
+     VALUES ($1, $2, $3, 'x', 'x', '2026-01-01', 'other', $3, $4)`,
+    [rowId(c, "11"), c, emp, AT]);
+  await admin.query(
+    `INSERT INTO gate_acknowledgements (company_id, run_id, fingerprint,
+       acknowledged_by, acknowledged_at, note_enc)
+     VALUES ($1, $2, $3, $4, $5, 'x')`, [c, run, H, emp, AT]);
+}

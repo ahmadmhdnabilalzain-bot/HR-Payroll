@@ -27,6 +27,8 @@ import {
   hrVisible,
 } from "./helpers/leak-hr";
 import { seedHr, type HrSeeded } from "./helpers/seed-hr";
+import { OWNER_ID_KIND, OWNER_QUERY } from "./helpers/leak-owner";
+import { ackAll, setWps } from "./helpers/seed-owner";
 
 /**
  * Review Focus 1. Each employee carries distinct values per field
@@ -71,6 +73,7 @@ const ID_KIND: Record<string, Kind> = {
   expenseUnpaid: null, expensePayouts: null,
   ...TIME_ID_KIND,
   ...HR_ID_KIND,
+  ...OWNER_ID_KIND,
 };
 
 /** Query strings a route needs. */
@@ -80,6 +83,7 @@ const QUERY: Record<string, string> = {
   expenseSummary: "?from=2026-01-01&to=2026-12-31&groupBy=employee",
   expenseVatRegister: "?from=2026-01-01&to=2026-12-31",
   ...TIME_QUERY,
+  ...OWNER_QUERY,
 };
 
 /** Whose expense claims (and their receipts) a role may open. */
@@ -130,7 +134,9 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
     const owner2 = await addOwner(ctx, s);
     // Approved before the run, so payslips carry the reimbursements.
     exp = await seedExpenses(ctx, s);
+    await setWps(ctx, s);
     runId = (await postRun(ctx, s.hr, s, "leak-1", march)).body.id;
+    await ackAll(ctx.app, owner2.token, s.companyId, runId);
     await call(ctx.app, owner2.token, s.companyId, "POST",
       `/v1/pay-runs/${runId}/approve`);
     const all = await call(ctx.app, s.hr.token, s.companyId, "GET",
@@ -139,8 +145,6 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
       slips[t] = all.body.items.find((p: { employeeId: string }) =>
         p.employeeId === s.emp[t]).id;
     }
-    await call(ctx.app, s.owner.token, s.companyId, "PATCH", "/v1/company",
-      { wps: { employerId: "0000000123456", bankRoutingCode: "802420101" } });
     sifId = (await call(ctx.app, s.hr.token, s.companyId, "POST",
       `/v1/pay-runs/${runId}/sif`)).body.id;
     sheets = await sheetFixtures(ctx, s);

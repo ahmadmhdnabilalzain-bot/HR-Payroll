@@ -1,7 +1,7 @@
 import { REIMBURSEMENT_WPS_NOTE } from "@payroll/contract";
 import { beforeAll, describe, expect, it } from "vitest";
 import { claimAction } from "./helpers/expense-fixtures";
-import {
+import { approveAs,
   APRIL,
   as,
   claim,
@@ -51,7 +51,7 @@ describe("reimbursement into payroll", () => {
   });
 
   it("approve_marks_reimbursed; the SIF has salary only", async () => {
-    const a = await as(w, w.o2, "POST", `/v1/pay-runs/${runId}/approve`);
+    const a = await approveAs(w, w.o2, runId);
     expect(a.status, a.text).toBe(200);
     expect((await claim(w, claimId)).body.status).toBe("reimbursed");
     const log = await as(w, w.s.owner, "GET", "/v1/audit-events?limit=50");

@@ -13,6 +13,7 @@ import {
   type Seeded,
   type SeedUser,
 } from "./helpers/seed";
+import { ackAll } from "./helpers/seed-owner";
 import { call, login, makeApp, PASSWORD } from "./helpers/test-app";
 
 const WPS = { employerId: "0000000123456", bankRoutingCode: "802420101" };
@@ -48,7 +49,14 @@ describe("SIF files", () => {
   });
 
   it("missing WPS settings give 422", async () => {
-    await as(owner2, "POST", `/v1/pay-runs/${runId}/approve`);
+    // Plan 11: the gate needs the settings to approve; they are
+    // removed again after approval to reach the SIF's own check.
+    await as(s.owner, "PATCH", "/v1/company", { wps: WPS });
+    await ackAll(ctx.app, owner2.token, s.companyId, runId);
+    const ok = await as(owner2, "POST", `/v1/pay-runs/${runId}/approve`);
+    expect(ok.status, ok.text).toBe(200);
+    await ctx.deps.db.query("UPDATE companies SET wps_employer_id = NULL " +
+      "WHERE id = $1", [s.companyId]);
     const r = await sif();
     expect(r.status).toBe(422);
     expect(r.body.error.code).toBe("COMPANY_WPS_SETTINGS_MISSING");

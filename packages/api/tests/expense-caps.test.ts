@@ -6,7 +6,7 @@ import {
   drive,
   meal,
 } from "./helpers/expense-fixtures";
-import { as, MARCH, world } from "./helpers/reimb-world";
+import { approveAs, as, MARCH, world } from "./helpers/reimb-world";
 import { postRun } from "./helpers/seed";
 
 /** Money review M-1 and M-8: amounts the wire cannot carry are
@@ -62,8 +62,7 @@ describe("wire cap and counts", () => {
       const run = await postRun(w.ctx, w.s.hr, w.s, "cnt-1", MARCH);
       await w.ctx.deps.db.query("UPDATE pay_runs SET claim_count = 2 " +
         "WHERE id = $1", [run.body.id]);
-      const a = await as(w, w.o2, "POST",
-        `/v1/pay-runs/${run.body.id}/approve`);
+      const a = await approveAs(w, w.o2, run.body.id);
       expect(a.status).toBe(409);
       expect(a.body.error.code).toBe("RUN_INPUTS_CHANGED");
     });

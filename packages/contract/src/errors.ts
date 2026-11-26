@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { TIME_ERROR_STATUS } from "./errors-time";
 import { HR_ERROR_STATUS } from "./errors-hr";
+import { OWNER_ERROR_STATUS } from "./errors-owner";
 
 /**
  * Plan 6 (approvals, receipts, expenses). Claim problem codes
@@ -115,6 +116,7 @@ export const ERROR_STATUS = {
   ...TIME_ERROR_STATUS,
   INTERNAL: 500,
   ...HR_ERROR_STATUS,
+  ...OWNER_ERROR_STATUS,
   ...EXPENSE_ERROR_STATUS,
   ...DOCUMENT_ERROR_STATUS,
 } as const;

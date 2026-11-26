@@ -12,7 +12,7 @@ import {
   meal,
   submitted,
 } from "./helpers/expense-fixtures";
-import {
+import { approveAs,
   as,
   claimFor,
   claimOf,
@@ -172,8 +172,7 @@ describe("unpaid report after the leaver's final run", () => {
       { year: 2026, month: 2 }, entries: [{ employeeId: out,
         unusedLeaveDays: 0, serviceUnpaidLeaveDays: 0 }] });
     expect(feb.status, feb.text).toBe(201);
-    const ok = await as(w, w.o2, "POST",
-      `/v1/pay-runs/${feb.body.id}/approve`);
+    const ok = await approveAs(w, w.o2, feb.body.id);
     expect(ok.status, ok.text).toBe(200);
     const late = await claimFor(w, out, "21.00", "2026-02-10");
     const stillPaid = await claimOf(w, "22.00");

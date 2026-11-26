@@ -18,6 +18,7 @@ import { registerTimeRoutes } from "./routes/time-index";
 import { registerHrRoutes } from "./routes/hr";
 import { registerExpenseApp, type ExpenseAppOpts } from "./expense-app";
 import { registerDocumentApp } from "./document-app";
+import { registerOwnerApp } from "./owner-app";
 
 function internalLine(err: unknown): Record<string, unknown> {
   const e = err as { name?: unknown; code?: unknown };
@@ -72,5 +73,6 @@ export function createApp(deps: AppDeps, opts: ExpenseAppOpts = {}): App {
   registerHrRoutes(app, deps);
   registerExpenseApp(app, deps, opts);
   registerDocumentApp(app, deps);
+  registerOwnerApp(app, deps);
   return app;
 }
