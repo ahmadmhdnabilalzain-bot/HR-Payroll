@@ -1,5 +1,6 @@
 import type { App } from "../../src/http/context";
 import type { Seeded } from "./seed";
+import { draft } from "./einv";
 import { asUser, seedVat } from "./seed-vat";
 import type { Clock } from "./test-app";
 
@@ -9,7 +10,7 @@ import type { Clock } from "./test-app";
  * before any lookup) and the query strings they need.
  */
 export type VatKind = "vatDocument" | "vatPurchase" | "vatReturn" |
-  "ctWorksheet";
+  "ctWorksheet" | "einvoice";
 
 export const VAT_ID_KIND: Record<string, VatKind | null> = {
   getVatParameters: null, getTaxProfile: null, listTaxCategories: null,
@@ -20,7 +21,8 @@ export const VAT_ID_KIND: Record<string, VatKind | null> = {
   getVatReturnChecklist: "vatReturn", exportVatReturn: "vatReturn",
   exportVatReturnDocuments: "vatReturn",
   listCtWorksheets: null, getCtWorksheet: "ctWorksheet",
-  getEinvoicingReadiness: null,
+  getEinvoicingReadiness: null, listEinvoices: null,
+  getEinvoice: "einvoice",
 };
 
 export const VAT_QUERY: Record<string, string> = {
@@ -55,6 +57,9 @@ export async function seedLeakVat(ctx: { app: App; clock: Clock },
     { periodStart: "2025-10-01" }));
   const ct = await must(hr("POST", "/v1/corporate-tax/worksheets",
     { periodStart: "2026-01-01", periodEnd: "2026-12-31" }));
+  const inv = await must(hr("POST", "/v1/einvoices", draft(
+    v.categories.stdSales, { transactionDate: "2026-02-10",
+      issueDate: "2026-02-10" })));
   return { vatDocument: doc.id, vatPurchase: buy.id, vatReturn: ret.id,
-    ctWorksheet: ct.id };
+    ctWorksheet: ct.id, einvoice: inv.id };
 }

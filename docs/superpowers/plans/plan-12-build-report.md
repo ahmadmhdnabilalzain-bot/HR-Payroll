@@ -16,6 +16,8 @@ Base: `deffc89` (api-plan-6) merged with
 | 9 | `feat(api): VAT returns, export, checklist` | done |
 | 10 | `feat(api): corporate tax worksheet` | done |
 | 11 | `feat(api): e-invoicing readiness tracker` | done |
+| merge | second merge of `claude/quirky-wozniak-b7xkvr` (Plans 6, 8) | done |
+| 12 | `feat(api): e-invoice model and provider port` | done |
 
 ## Merge resolution
 

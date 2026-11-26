@@ -11,6 +11,7 @@ import { ApiError } from "../http/errors";
 import { auditOf, vatAudit } from "../tax/audit";
 import { getTaxProfile } from "../tax/profile";
 import { dubaiDate } from "../time/dubai";
+import { overdueCounts, type OverdueRow } from "./overdue";
 import { buildReadiness } from "./readiness-view";
 
 const EMPTY: ReadinessBody = { providerName: null, appointedOn: null,
@@ -19,13 +20,14 @@ const EMPTY: ReadinessBody = { providerName: null, appointedOn: null,
 
 type Ctx = ReqCtx<unknown, unknown, unknown, unknown>;
 
-/**
- * Overdue product invoices per month, passed to the missing-documents
- * exposure. Task 12 reads them from the e-invoices table.
- */
-async function overdue(_tx: Db, _companyId: string, _asOf: string)
+/** Overdue product invoices per month (missing-documents exposure). */
+async function overdue(tx: Db, companyId: string, asOf: string)
   : Promise<MonthCount[]> {
-  return [];
+  const rows = await tx.query<OverdueRow & { issue_by: string | null }>(
+    `SELECT type, issue_by, status FROM einvoices WHERE company_id = $1
+     AND direction = 'outbound'`, [companyId]);
+  return overdueCounts(rows.map((r) => ({ type: r.type,
+    issueBy: r.issue_by, status: r.status })), asOf);
 }
 
 async function stored(tx: Db, companyId: string, lock = false) {

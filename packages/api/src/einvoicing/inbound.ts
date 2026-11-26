@@ -1,0 +1,132 @@
+import type { EInvoiceCanonical, SyncResult } from "@payroll/contract";
+import { parseAed } from "@payroll/engine";
+import type { Db } from "../db/db";
+import type { ReqCtx } from "../http/context";
+import { ApiError } from "../http/errors";
+import { auditOf, vatAudit } from "../tax/audit";
+import { requireVatProfile } from "../tax/profile";
+import { dubaiDate } from "../time/dubai";
+import { parseInbound } from "./check";
+import { ownParticipant } from "./outbound-send";
+import {
+  INBOUND_MAX_BYTES,
+  type EInvoiceProvider,
+  type InboundMessage,
+  type ParticipantRef,
+} from "./provider";
+
+type Ctx = ReqCtx<unknown, unknown, unknown, unknown>;
+
+const PLACEHOLDER = { name: "(unreadable)", trn: null,
+  tradeLicenceNumber: null, address: { line1: "(unreadable)",
+    city: "(unreadable)", emirate: null, country: "AE" } };
+
+const INSERT = `INSERT INTO einvoices (id, company_id, direction, type,
+    number, issue_date, transaction_date, supplier, buyer, lines, net, vat,
+    gross, preceding_number, credit_reason, status, revision,
+    provider_message_id, provider_errors, match_status, raw_errors,
+    created_by, created_at, updated_at)
+  VALUES ($1, $2, 'inbound', $3, $4, $5, $6, $7, $8, $9, $10, $11, $12,
+    $13, $14, $15, 1, $16, '[]', $17, $18, $19, $20, $20)
+  ON CONFLICT (company_id, provider_message_id) WHERE direction = 'inbound'
+  DO NOTHING RETURNING id`;
+
+function receivedValues(d: EInvoiceCanonical): unknown[] {
+  return [d.type, d.number, d.issueDate, d.transactionDate,
+    JSON.stringify(d.supplier), JSON.stringify(d.buyer),
+    JSON.stringify(d.lines), String(parseAed(d.totals.net)),
+    String(parseAed(d.totals.vat)), String(parseAed(d.totals.gross)),
+    d.precedingInvoiceNumber, d.creditReason, "received"];
+}
+
+/** No payload is kept for an unreadable message: codes only. */
+function unreadableValues(today: string): unknown[] {
+  const p = JSON.stringify(PLACEHOLDER);
+  return ["invoice", "(unreadable)", today, today, p, p, "[]", "0", "0",
+    "0", null, null, "unreadable"];
+}
+
+type Outcome = "received" | "duplicate" | "unreadable" | "foreign";
+
+/** One message; nothing in it may throw, or the cursor would stick. */
+async function storeOne(ctx: Ctx, m: InboundMessage, ownTin: string)
+  : Promise<Outcome> {
+  const id = typeof m.messageId === "string" ? m.messageId : "";
+  if (id.length < 1 || id.length > 200) return "unreadable";
+  const parsed = parseInbound(m.payload, INBOUND_MAX_BYTES, ownTin);
+  if (parsed.ok === "foreign") return "foreign";
+  const values = parsed.ok ? receivedValues(parsed.doc)
+    : unreadableValues(dubaiDate(ctx.deps.now()));
+  const rows = await ctx.tx.query(INSERT, [ctx.deps.newId(),
+    ctx.tenant!.companyId, ...values, id,
+    parsed.ok ? "unmatched" : null,
+    parsed.ok ? null : JSON.stringify(parsed.codes), ctx.user!.id,
+    ctx.deps.now().toISOString()]);
+  if (rows.length === 0) return "duplicate";
+  return parsed.ok ? "received" : "unreadable";
+}
+
+async function refreshReported(tx: Db, companyId: string,
+  provider: EInvoiceProvider, me: ParticipantRef): Promise<number> {
+  const rows = await tx.query<{ id: string; provider_message_id: string }>(
+    `SELECT id, provider_message_id FROM einvoices WHERE company_id = $1
+     AND direction = 'outbound' AND status = 'accepted'
+     AND tax_data_reported IS NULL ORDER BY id`, [companyId]);
+  let n = 0;
+  for (const r of rows) {
+    try {
+      const s = await provider.status(me, r.provider_message_id);
+      if (s.taxDataReported === null) continue;
+      await tx.query(`UPDATE einvoices SET tax_data_reported = $3
+        WHERE company_id = $1 AND id = $2`,
+      [companyId, r.id, s.taxDataReported === true]);
+      n += 1;
+    } catch {
+      continue;
+    }
+  }
+  return n;
+}
+
+async function messages(ctx: Ctx, me: ParticipantRef) {
+  const c = ctx.tenant!.companyId;
+  const [cur] = await ctx.tx.query<{ cursor: string | null }>(
+    "SELECT cursor FROM einvoice_cursor WHERE company_id = $1", [c]);
+  const got = await ctx.deps.einvoiceProvider.fetchInbound(me,
+    cur?.cursor ?? null);
+  await ctx.tx.query(`INSERT INTO einvoice_cursor (company_id, cursor,
+      updated_at) VALUES ($1, $2, $3) ON CONFLICT (company_id)
+    DO UPDATE SET cursor = $2, updated_at = $3`,
+  [c, got.cursor, ctx.deps.now().toISOString()]);
+  return got.messages;
+}
+
+/**
+ * Pull-based (Ruling 27): this company's messages from the stored
+ * cursor; one row per provider message id; then refresh the FTA
+ * reporting flag of accepted outbound invoices.
+ */
+export async function syncInbound(ctx: Ctx): Promise<SyncResult> {
+  const c = ctx.tenant!.companyId;
+  const profile = await requireVatProfile(ctx.tx, c, true);
+  let me: ParticipantRef;
+  try {
+    me = ownParticipant(profile);
+  } catch {
+    throw new ApiError("TAX_PROFILE_INCOMPLETE", undefined,
+      { missing: ["einvoicingTin"] });
+  }
+  const out: SyncResult = { received: 0, duplicates: 0, unreadable: 0,
+    foreign: 0, statusUpdates: 0 };
+  for (const m of await messages(ctx, me)) {
+    const o = await storeOne(ctx, m, me.id);
+    if (o === "duplicate") out.duplicates += 1;
+    else out[o] += 1;
+  }
+  out.statusUpdates = await refreshReported(ctx.tx, c,
+    ctx.deps.einvoiceProvider, me);
+  await vatAudit(ctx.tx, auditOf(ctx, "einvoice.received", "einvoice",
+    null, { received: out.received, duplicates: out.duplicates,
+      unreadable: out.unreadable }));
+  return out;
+}

@@ -111,11 +111,11 @@ export async function listVatDocuments(ctx: ReqCtx<unknown, DocQuery>)
   return { items: rows.map(toVatDocument) };
 }
 
-/**
- * True when an e-invoice is linked to the document (amounts frozen,
- * no void). Task 12 adds the einvoices lookup.
- */
-export async function isLinkedToEinvoice(_tx: Db, _companyId: string,
-  _documentId: string): Promise<boolean> {
-  return false;
+/** True when an e-invoice is linked (amounts frozen, no void). */
+export async function isLinkedToEinvoice(tx: Db, companyId: string,
+  documentId: string): Promise<boolean> {
+  const rows = await tx.query(`SELECT 1 FROM einvoices
+    WHERE company_id = $1 AND vat_document_id = $2`,
+  [companyId, documentId]);
+  return rows.length > 0;
 }

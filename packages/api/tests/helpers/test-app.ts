@@ -22,6 +22,9 @@ import type { ReceiptReader } from "../../src/receipts/reader";
 import { nullReceiptReader } from "../../src/receipts/reader";
 import { memoryBlobStore, type BlobStore } from "../../src/storage/blob";
 import { createTestDb } from "./test-db";
+import { FakeEInvoiceProvider } from
+  "../../src/einvoicing/fake-provider";
+import type { EInvoiceProvider } from "../../src/einvoicing/provider";
 
 export const TEST_KEK = new Uint8Array(32).fill(7);
 export const PASSWORD = "correct horse battery staple";
@@ -47,6 +50,8 @@ export interface AppOpts {
   reader?: ReceiptReader;
   /** Blob store (default: a fresh memory store). */
   blobs?: BlobStore;
+  /** E-invoicing provider (default: a fresh FakeEInvoiceProvider). */
+  provider?: EInvoiceProvider;
 }
 
 /** Plan 6's name for the same options. */
@@ -75,6 +80,7 @@ export async function makeApp(opts: AppOpts = {}) {
     access: opts.access ?? notConfiguredAccess,
     blobs: opts.blobs ?? memoryBlobStore(),
     receiptReader: opts.reader ?? nullReceiptReader,
+    einvoiceProvider: opts.provider ?? new FakeEInvoiceProvider(),
   };
   const app = createApp(deps, opts.subjects === undefined ? {}
     : { subjects: opts.subjects });

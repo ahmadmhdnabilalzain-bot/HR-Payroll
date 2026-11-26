@@ -1,4 +1,7 @@
 import { afterAll, describe, expect, it } from "vitest";
+import type { FakeEInvoiceProvider } from
+  "../src/einvoicing/fake-provider";
+import { canonical, draft } from "./helpers/einv";
 import { ADMIN_URL, closeAll, freshPgPair } from "./helpers/pg-env";
 import { seedCompany } from "./helpers/seed";
 import { asUser, seedVat, seedVatWithClaim } from "./helpers/seed-vat";
@@ -68,6 +71,43 @@ describe.skipIf(!ADMIN_URL)("Plan 12 on real PostgreSQL", () => {
         expect(f.body.error.code).toBe("RETURN_STALE");
       }
     });
+
+  it("one send key twice at once makes one provider call", async () => {
+    const { db } = await freshPgPair();
+    const ctx = await makeApp({ db, start: NOV });
+    const s = await seedCompany(ctx, "pgsend");
+    const v = await seedVat(ctx, s);
+    const fake = ctx.deps.einvoiceProvider as FakeEInvoiceProvider;
+    const hr = asUser(ctx, s, s.hr);
+    const c = await hr("POST", "/v1/einvoices", draft(v.categories.stdSales));
+    const rs = await Promise.all([1, 2, 3].map(() => hr("POST",
+      `/v1/einvoices/${c.body.id}/send`, undefined,
+      { "idempotency-key": "same" })));
+    expect(statuses(rs), rs.map((r) => r.text).join()).toEqual(
+      [200, 200, 200]);
+    expect(fake.sent).toHaveLength(1);
+    // jsonb may reorder keys: the bodies are equal as values.
+    expect(rs[1]!.body).toEqual(rs[0]!.body);
+    expect(rs[2]!.body).toEqual(rs[0]!.body);
+  });
+
+  it("two syncs at once store a delivered invoice once", async () => {
+    const { db, admin } = await freshPgPair();
+    const ctx = await makeApp({ db, start: NOV });
+    const s = await seedCompany(ctx, "pgsync");
+    await seedVat(ctx, s);
+    const fake = ctx.deps.einvoiceProvider as FakeEInvoiceProvider;
+    fake.deliverTwice({ scheme: "0235", id: "1000000000" }, {
+      messageId: "m-1", receivedAt: NOV,
+      payload: canonical("100000000000003") });
+    const hr = asUser(ctx, s, s.hr);
+    const rs = await Promise.all([1, 2].map(() =>
+      hr("POST", "/v1/einvoices/sync")));
+    expect(statuses(rs), rs.map((r) => r.text).join()).toEqual([200, 200]);
+    const rows = await admin.query("SELECT 1 FROM einvoices WHERE " +
+      "company_id = $1 AND direction = 'inbound'", [s.companyId]);
+    expect(rows).toHaveLength(1);
+  });
 
   it("one sale number posted twice at once: 201 and 409", async () => {
     const { db } = await freshPgPair();

@@ -28,7 +28,7 @@ function merged(base: VatDocumentInput, patch: VatDocumentUpdate)
 
 /** Another active document holds the same number (pre-checked under
  * the profile lock, so the UPDATE never hits a unique index). */
-async function numberTaken(tx: Db, companyId: string, id: string,
+export async function numberTaken(tx: Db, companyId: string, id: string,
   d: VatDocumentInput): Promise<boolean> {
   const rows = d.direction === "sale"
     ? await tx.query(`SELECT 1 FROM vat_documents WHERE company_id = $1

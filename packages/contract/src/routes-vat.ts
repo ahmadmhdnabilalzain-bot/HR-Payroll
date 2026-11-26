@@ -33,6 +33,14 @@ import {
   EinvoicingReadiness,
   ReadinessPut,
 } from "./tax/einvoicing-readiness";
+import {
+  EInvoice,
+  EInvoiceDraft,
+  EInvoiceList,
+  EInvoiceQuery,
+  SendHeaders,
+  SyncResult,
+} from "./tax/einvoice";
 import { TaxParameters } from "./tax/parameters";
 import {
   DocumentRegister,
@@ -163,6 +171,22 @@ const READINESS: readonly RouteDef[] = [
     response: EinvoicingReadiness }),
 ];
 
+/** Task 12: e-invoices through the accredited provider port. */
+const EINVOICES: readonly RouteDef[] = [
+  ten(PAYROLL, { id: "listEinvoices", method: "GET",
+    path: "/v1/einvoices", query: EInvoiceQuery, response: EInvoiceList }),
+  ten(PAYROLL, { id: "createOutboundEinvoice", method: "POST",
+    path: "/v1/einvoices", body: EInvoiceDraft, response: EInvoice,
+    status: 201 }),
+  ten(PAYROLL, { id: "getEinvoice", method: "GET",
+    path: "/v1/einvoices/{id}", ...one, response: EInvoice }),
+  ten(PAYROLL, { id: "sendEinvoice", method: "POST",
+    path: "/v1/einvoices/{id}/send", ...one, headers: SendHeaders,
+    response: EInvoice }),
+  ten(PAYROLL, { id: "syncEinvoices", method: "POST",
+    path: "/v1/einvoices/sync", response: SyncResult }),
+];
+
 /**
  * Plan 12: VAT, corporate tax and e-invoicing. Owner and hr only; no
  * DELETE route (removal is a status).
@@ -174,4 +198,5 @@ export const VAT_ROUTES: readonly RouteDef[] = [
   ...RETURNS,
   ...CT,
   ...READINESS,
+  ...EINVOICES,
 ];

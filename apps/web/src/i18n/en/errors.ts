@@ -164,4 +164,11 @@ export const errors = {
   CT_NO_INPUTS: "Enter the accounting figures first.",
   READINESS_VERSION_CONFLICT:
     "Someone changed the readiness tracker; reload and try again.",
+  PROVIDER_NOT_CONFIGURED: "No e-invoicing service provider is connected.",
+  EINVOICE_INVALID: "Check the invoice: some lines do not add up.",
+  EINVOICE_NOT_DRAFT: "This invoice was already sent.",
+  EINVOICE_NUMBER_TAKEN: "An invoice with this number already exists.",
+  EINVOICE_BUYER_NO_PARTICIPANT: "The buyer needs a TRN before sending.",
+  TAX_GROUP_TIN_NOT_USABLE:
+    "Enter your own e-invoicing TIN as a tax group member.",
 } satisfies EnNamespace;

@@ -1,3 +1,4 @@
+import { draft } from "./einv";
 import type { Res } from "./test-app";
 
 type Hitter = (id: string, token: string | null, company: string | null,
@@ -38,6 +39,25 @@ export async function vatFlow(hit: Hitter, owner: string, c: string)
     appointedOn: "2026-02-01", contractReference: null,
     testExchangeOn: null, liveOn: null, steps: { "provider-appointed":
       true }, expectedVersion: 0 });
+  await einvoices(hit, owner, c);
+}
+
+/** The flow's app has the fake provider (test-app default). */
+async function einvoices(hit: Hitter, owner: string, c: string)
+  : Promise<void> {
+  const cats = await hit("listTaxCategories", owner, c);
+  const sale = cats.body.items.find((x: { code: string }) =>
+    x.code === "std-sales");
+  const inv = await hit("createOutboundEinvoice", owner, c, {},
+    draft(sale.id, { transactionDate: "2026-02-10",
+      issueDate: "2026-02-10" }));
+  const id = { id: inv.body.id };
+  await hit("sendEinvoice", owner, c, id, undefined,
+    { headers: { "idempotency-key": "send-1" } });
+  await hit("getEinvoice", owner, c, id);
+  await hit("listEinvoices", owner, c, {}, undefined,
+    { query: "?direction=outbound" });
+  await hit("syncEinvoices", owner, c);
 }
 
 async function corporateTax(hit: Hitter, owner: string, c: string)

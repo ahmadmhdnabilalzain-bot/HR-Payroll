@@ -49,4 +49,24 @@ export async function seedTaxRows(admin: Db, c: string, user: string)
     `INSERT INTO einvoicing_readiness (company_id, version, body,
        updated_by, updated_at) VALUES ($1, 1, '{}', $2, $3)`,
     [c, user, AT]);
+  await seedEinvoiceRows(admin, c, user);
+}
+
+async function seedEinvoiceRows(admin: Db, c: string, user: string)
+  : Promise<void> {
+  await admin.query(
+    `INSERT INTO einvoices (id, company_id, direction, type, number,
+       issue_date, transaction_date, supplier, buyer, lines, net, vat,
+       gross, category_id, status, revision, provider_errors, created_by,
+       created_at, updated_at)
+     VALUES ($1, $2, 'outbound', 'invoice', 'E-1', '2026-02-01',
+       '2026-02-01', '{}', '{}', '[]', 0, 0, 0, $3, 'draft', 1, '[]', $4,
+       $5, $5)`, [rowId(c, "d5"), c, rowId(c, "d1"), user, AT]);
+  await admin.query(
+    `INSERT INTO einvoice_sends (company_id, idempotency_key, einvoice_id,
+       request_key, result, created_at) VALUES ($1, 'k', $2, 'r', '{}', $3)`,
+    [c, rowId(c, "d5"), AT]);
+  await admin.query(
+    `INSERT INTO einvoice_cursor (company_id, cursor, updated_at)
+     VALUES ($1, null, $2)`, [c, AT]);
 }

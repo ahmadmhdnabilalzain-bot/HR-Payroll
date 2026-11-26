@@ -156,4 +156,12 @@ export const errors: ArOf<typeof en> = {
   CT_NO_INPUTS: "أدخل الأرقام المحاسبية أولاً.",
   READINESS_VERSION_CONFLICT:
     "غيّر شخص آخر متتبع الجاهزية؛ أعد التحميل وحاول مرة أخرى.",
+  PROVIDER_NOT_CONFIGURED: "لا يوجد مزوّد خدمة فوترة إلكترونية متصل.",
+  EINVOICE_INVALID: "راجع الفاتورة: بعض البنود غير متطابقة.",
+  EINVOICE_NOT_DRAFT: "تم إرسال هذه الفاتورة بالفعل.",
+  EINVOICE_NUMBER_TAKEN: "توجد فاتورة بهذا الرقم بالفعل.",
+  EINVOICE_BUYER_NO_PARTICIPANT:
+    "يحتاج المشتري إلى رقم تسجيل ضريبي قبل الإرسال.",
+  TAX_GROUP_TIN_NOT_USABLE:
+    "أدخل رقم تعريفك للفوترة الإلكترونية بصفتك عضواً في مجموعة ضريبية.",
 };

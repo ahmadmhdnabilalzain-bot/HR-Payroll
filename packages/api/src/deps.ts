@@ -1,6 +1,8 @@
 import { randomBytes as nodeRandomBytes, randomUUID } from "node:crypto";
 import { keyringFromKey, type Keyring } from "./crypto/keyring";
 import type { Db } from "./db/db";
+import { nullProvider, type EInvoiceProvider } from
+  "./einvoicing/provider";
 import { notConfiguredAccess, type AccessPort } from "./ports/access";
 import { notConnectedCalendar, type CalendarPort } from "./ports/calendar";
 import {
@@ -30,6 +32,8 @@ export interface AppDeps {
   blobs: BlobStore;
   /** OCR port (suggestions only). */
   receiptReader: ReceiptReader;
+  /** Accredited e-invoicing provider port (Plan 12); null by default. */
+  einvoiceProvider: EInvoiceProvider;
 }
 
 /** What handlers get: everything but the raw database. */
@@ -55,5 +59,6 @@ export function systemDeps(db: Db, kek: Uint8Array, blobs: BlobStore)
     access: notConfiguredAccess,
     blobs,
     receiptReader: nullReceiptReader,
+    einvoiceProvider: nullProvider,
   };
 }
