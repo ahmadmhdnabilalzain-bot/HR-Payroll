@@ -757,3 +757,35 @@ first (a fast-forward: main already held this branch).
 - R5 (a disabled mailbox bypassed the daily cap): the enabled check now comes first, and a disabled mailbox writes nothing at all (no item, no `inbound_seen`, no counter; the hook still answers 200). The `DISABLED` reject reason stays in the contract for old rows. Tested.
 - R6 (ruling: enforcement is about app sessions): turning `enforceSso` on withdraws every non-owner WhatsApp opt-in in the company (`withdrawn_via = 'sso-enforced'`, audited) and voids their waiting actions; owners keep theirs. They opt in again from an SSO session (the opt-in routes are tenant routes). `docs/ops/runbook.md` (Known gaps) now says offboarding means revoking the membership (identity-provider deprovisioning alone does not, no SCIM), and that calendar feeds are the documented exception. Tested (`sso-enforce-whatsapp.test.ts`).
 - R7 (a verify race gave 500): the one-owner index violation (`23505`) on verify maps to 409 `SSO_DOMAIN_CLAIMED`. Real-PostgreSQL test: two companies verify one domain at once and get 200 and 409 (three runs).
+- R8 (DNS lookup inside the row lock, no deadline): `verifyDomain`
+  reads the row without a lock, looks up the TXT record with its own
+  3 s deadline (`channels/deadline.ts` `withDeadline`; failure or
+  timeout gives no records, so it fails closed), then locks the row
+  and checks status, token and the claim again before writing. The
+  request's transaction (tenant routes run inside one) stays open for
+  at most the deadline; moving the lookup fully outside it would need
+  the route split in two. Test: a resolver that never answers gives
+  422 within the deadline.
+
+### Status at the stop (owner demo; work paused on request)
+
+Done, one commit each, tests run per file: R1, R10, R2, R3, R4, R5, R6,
+R7, R8. Not done: R9 (release route and periodic re-verification of
+domains), H1 (`SET search_path = <schema>, pg_temp` on every SECURITY
+DEFINER function, and whether `REVOKE TEMP ... FROM PUBLIC` is safe),
+H2 (`purge_channel_state` to use `now()` and also purge
+`sso_start_counters`; `replace_whatsapp_phone` to derive or check the
+hash against the caller's own verified opt-in). The full api suite was
+not re-run after these fixes (only the touched files and the
+real-PostgreSQL file); typecheck and lines are green.
+
+To resume: R9 needs a new owner+MFA route (contract `routes-channels`,
+`CHANNEL_ROUTE_IDS`, conformance `api-flow-channels.ts`, examples,
+web EN/AR texts for any new code) plus a `jobs.ts` job that re-checks
+verified domains with `withDeadline` and demotes a lapsed one with an
+audit event; payroll_app has no DELETE on `sso_domains`, so "release"
+should set a released state or move the row through a SECURITY
+DEFINER function. H1 and H2 go in a new migration (next free number
+1317; do not edit 1310-1316) that re-creates the functions with
+`CREATE OR REPLACE`. Then run the full api suite in the background,
+then contract, engine, web, typecheck and the line checks.

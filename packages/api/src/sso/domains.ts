@@ -2,6 +2,7 @@ import type { SsoDomainRequest, SsoSettingsBody } from "@payroll/contract";
 import { channelAudit } from "../channels/audit";
 import type { Db } from "../db/db";
 import type { ReqCtx } from "../http/context";
+import { withDeadline } from "../channels/deadline";
 import { ApiError } from "../http/errors";
 
 /**
@@ -64,21 +65,40 @@ export async function addDomain(ctx: ReqCtx<SsoDomainRequest>)
       ctx.deps.now().toISOString()]);
 }
 
-/** POST /v1/sso-settings/domains/verify: checks the TXT record. */
+/** The TXT lookup's own deadline (re-review R8; product default). */
+export const DNS_DEADLINE_MS = 3000;
+
+const domainRow = (tx: Db, c: string, d: string, lock: boolean) =>
+  tx.query<DomainRow>(
+    `SELECT domain, token, status, verified_at FROM sso_domains
+     WHERE company_id = $1 AND domain = $2 ${lock ? "FOR UPDATE" : ""}`,
+    [c, d]);
+
+/**
+ * POST /v1/sso-settings/domains/verify: checks the TXT record. The
+ * lookup runs before the row lock, with its own deadline (a slow DNS
+ * server never holds the lock); the row is then locked and checked
+ * again before the write. The request's own transaction stays open
+ * during the lookup (tenant routes run inside one), at most the
+ * deadline.
+ */
 export async function verifyDomain(ctx: ReqCtx<SsoDomainRequest>)
   : Promise<void> {
   const c = ctx.tenant!.companyId;
   const d = ctx.body.domain;
-  const [r] = await ctx.tx.query<DomainRow>(
-    `SELECT domain, token, status, verified_at FROM sso_domains
-     WHERE company_id = $1 AND domain = $2 FOR UPDATE`, [c, d]);
+  const [seen] = await domainRow(ctx.tx, c, d, false);
+  if (seen === undefined) throw new ApiError("NOT_FOUND");
+  if (seen.status === "verified") return;
+  if (await taken(ctx.tx, d, c)) throw new ApiError("SSO_DOMAIN_CLAIMED");
+  const txt = await withDeadline(
+    ctx.deps.channels.resolveTxt(txtName(d)), DNS_DEADLINE_MS, []);
+  const [r] = await domainRow(ctx.tx, c, d, true);
   if (r === undefined) throw new ApiError("NOT_FOUND");
   if (r.status === "verified") return;
-  if (await taken(ctx.tx, d, c)) throw new ApiError("SSO_DOMAIN_CLAIMED");
-  const txt = await ctx.deps.channels.resolveTxt(txtName(d));
-  if (!txt.includes(txtValue(r.token))) {
+  if (r.token !== seen.token || !txt.includes(txtValue(r.token))) {
     throw new ApiError("SSO_DOMAIN_NOT_VERIFIED");
   }
+  if (await taken(ctx.tx, d, c)) throw new ApiError("SSO_DOMAIN_CLAIMED");
   const at = ctx.deps.now().toISOString();
   try {
     await ctx.tx.query(

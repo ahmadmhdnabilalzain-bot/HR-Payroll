@@ -344,6 +344,20 @@ describe("SSO with OpenID Connect", () => {
       .toBe(200);
   });
 
+  it("R8: a DNS lookup that never answers ends at its own deadline",
+    async () => {
+      const ctx = await makeApp();
+      const s = await seedCompany(ctx, "ssor8");
+      await call(ctx.app, s.owner.token, s.companyId, "POST",
+        "/v1/sso-settings/domains", { domain: "slow.test" });
+      ctx.deps.channels.resolveTxt = () => new Promise(() => undefined);
+      const t0 = performance.now();
+      const r = await call(ctx.app, s.owner.token, s.companyId, "POST",
+        "/v1/sso-settings/domains/verify", { domain: "slow.test" });
+      expect(r.body.error.code).toBe("SSO_DOMAIN_NOT_VERIFIED");
+      expect(performance.now() - t0).toBeLessThan(6000);
+    });
+
   it("sso_not_configured and settings need owner MFA", async () => {
     const ctx = await makeApp({ channels: fakeChannels({ oidc: false }) });
     const r = await call(ctx.app, null, null, "POST",
