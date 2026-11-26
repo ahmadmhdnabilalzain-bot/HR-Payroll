@@ -1,6 +1,6 @@
 import type { EInvoiceCanonical, SyncResult } from "@payroll/contract";
 import { SAFE_TEXT } from "@payroll/contract";
-import { sha256Hex } from "../audit/canonical";
+import { canonicalJson, sha256Hex } from "../audit/canonical";
 import { parseAed, tinFromTrn } from "@payroll/engine";
 import type { Db } from "../db/db";
 import type { ReqCtx } from "../http/context";
@@ -63,16 +63,38 @@ async function markSuggested(ctx: Ctx, id: string): Promise<void> {
 
 type Outcome = "received" | "duplicate" | "unreadable" | "foreign";
 
-/** One message; nothing in it may throw, or the cursor would stick. */
-async function storeOne(ctx: Ctx, m: InboundMessage,
+/**
+ * An id the database cannot store becomes a fingerprint of the whole
+ * element, so two different bad elements never share one (re-review
+ * N11). An element that cannot be encoded (only possible in-process)
+ * falls back to a fixed fingerprint.
+ */
+function fingerprint(element: unknown): string {
+  let text: string;
+  try {
+    text = canonicalJson(element === undefined ? null : element);
+  } catch {
+    text = "(not encodable)";
+  }
+  return `invalid-id:${sha256Hex(text)}`;
+}
+
+function messageIdOf(element: unknown): string | null {
+  if (element === null || typeof element !== "object") return null;
+  const raw = (element as { messageId?: unknown }).messageId;
+  return typeof raw === "string" && raw.length >= 1 && raw.length <= 200 &&
+    SAFE_TEXT.test(raw) ? raw : null;
+}
+
+/** One element; nothing in it may throw, or the cursor would stick. */
+async function storeOne(ctx: Ctx, element: unknown,
   ownTins: readonly string[]): Promise<Outcome> {
-  const raw = typeof m.messageId === "string" ? m.messageId : "";
-  const idOk = raw.length >= 1 && raw.length <= 200 && SAFE_TEXT.test(raw);
-  // An id the database cannot store is kept as a fingerprint, with an
-  // error code only, so the message is recorded and deduplicated.
-  const id = idOk ? raw : `invalid-id:${sha256Hex(String(m.messageId))}`;
+  const raw = messageIdOf(element);
+  const idOk = raw !== null;
+  const id = raw ?? fingerprint(element);
   const parsed = idOk
-    ? parseInbound(m.payload, INBOUND_MAX_BYTES, ownTins)
+    ? parseInbound((element as InboundMessage).payload, INBOUND_MAX_BYTES,
+      ownTins)
     : { ok: false as const, codes: ["MESSAGE_ID_INVALID"] };
   if (parsed.ok === "foreign") return "foreign";
   const values = parsed.ok ? receivedValues(parsed.doc)
@@ -160,8 +182,7 @@ export async function syncInbound(ctx: Ctx): Promise<SyncResult> {
     return { ...out, problems: ["PROVIDER_RESPONSE_INVALID"] };
   }
   for (const m of list) {
-    const o = await storeOne(ctx, m as InboundMessage,
-      [me.id, tinFromTrn(profile.trn)]);
+    const o = await storeOne(ctx, m, [me.id, tinFromTrn(profile.trn)]);
     if (o === "duplicate") out.duplicates += 1;
     else out[o] += 1;
   }

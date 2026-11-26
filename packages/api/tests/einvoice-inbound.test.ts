@@ -86,6 +86,30 @@ describe("inbound e-invoices", () => {
       duplicates: 0 });
   });
 
+  it("a non-object element is unreadable with a hash id (N4, N11)",
+    async () => {
+      const w = await einvWorld("ei-n4");
+      for (const x of [null, 42, "str", [1], true,
+        { messageId: { a: 1 }, payload: {} },
+        { messageId: { b: 2 }, payload: {} }]) {
+        w.fake.deliver(ME, x as never);
+      }
+      w.fake.deliver(ME, msg("m-ok", canonical(OWN_TRN)));
+      const r = await w.sync();
+      expect(r.status, r.text).toBe(200);
+      expect(r.body).toMatchObject({ received: 1, unreadable: 7,
+        duplicates: 0 });
+      const rows = await w.ctx.deps.db.query<{ id: string }>(
+        `SELECT provider_message_id AS id FROM einvoices
+         WHERE company_id = $1 AND status = 'unreadable'`,
+        [w.s.companyId]);
+      const ids = rows.map((x) => x.id);
+      expect(new Set(ids).size).toBe(7);
+      for (const id of ids) expect(id).toMatch(/^invalid-id:[0-9a-f]{64}$/);
+      expect((await w.sync()).body).toMatchObject({ received: 0,
+        unreadable: 0, duplicates: 0 });
+    });
+
   it("a NUL or control character is unreadable, not a stuck cursor",
     async () => {
       const w = await einvWorld("ei4c");
