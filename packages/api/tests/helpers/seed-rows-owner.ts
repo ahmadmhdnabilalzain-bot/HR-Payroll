@@ -21,4 +21,9 @@ export async function seedOwnerRows(admin: Db, c: string, emp: string,
     `INSERT INTO gate_acknowledgements (company_id, run_id, fingerprint,
        acknowledged_by, acknowledged_at, note_enc)
      VALUES ($1, $2, $3, $4, $5, 'x')`, [c, run, H, emp, AT]);
+  await admin.query(
+    `INSERT INTO filings (company_id, kind, year, month, done_on,
+       recorded_by, recorded_at)
+     VALUES ($1, 'wps-salary', 2026, 1, '2026-02-01', $2, $3)`,
+    [c, emp, AT]);
 }

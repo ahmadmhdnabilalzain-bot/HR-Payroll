@@ -1,6 +1,7 @@
 import { IDS } from "./examples-people";
 import { GATE_STATEMENT } from "./owner/gate";
 import { REPLAY_STATEMENT } from "./owner/replay";
+import { COMPLIANCE_STATEMENT } from "./owner/compliance";
 
 /** Plan 11 example ids. */
 const X = (n: string) => `00000000-0000-4000-8000-0000000011${n}`;
@@ -21,6 +22,38 @@ const replayRow = {
     after: "8166.66" }],
   settlement: { status: "none", before: null, after: null, delta: null },
 };
+const ruleLine = { id: "deadline.wps.due", label: "WPS salary due date",
+  formula: "day param of the month after the period",
+  inputs: { period: "2026-06" }, result: "2026-07-01", rules: [{
+    key: "wpsDueDayOfNextMonth", value: "1", status: "secondary",
+    packId: "ae-deadlines", packVersion: "2026-06-01",
+    overridden: false }] };
+const deadline = { id: "wps-salary:2026-06", kind: "wps-salary",
+  period: { year: 2026, month: 6 }, dueDate: "2026-07-01",
+  alertFrom: "2026-07-02", status: "upcoming", statusLabel: "Upcoming",
+  doneOn: null, rule: ruleLine, productDefaults: [] };
+const filing = { kind: "gpssa", period: { year: 2026, month: 6 },
+  doneOn: "2026-07-14", amountDue: "1000.00", recordedBy: IDS.user,
+  recordedAt: AT };
+const exposure = { status: "not-assessed",
+  reason: "UNSOURCED_PARAM:wpsFinePerWorkerFils" };
+const check = { id: "wps-salary-last-period", label: "Salary paid",
+  status: "pass", basis: "rule", rule: ruleLine, reason: null, fix: null,
+  fixBy: null, exposure };
+const DEADLINE_EXAMPLES = {
+  Deadline: deadline,
+  DeadlineList: { items: [deadline] },
+  FilingPut: { doneOn: "2026-07-14", amountDue: "1000.00" },
+  Filing: filing,
+  FilingList: { items: [filing] },
+  Exposure: exposure,
+  ComplianceCheck: check,
+  ComplianceScore: { asOf: "2026-07-20", checks: [check],
+    score: { passed: 1, failed: 0, notAssessed: 0, notApplicable: 0,
+      percent: 100 }, exposure: { computedTotal: null, computedCount: 0,
+      notAssessedCount: 1 }, statement: COMPLIANCE_STATEMENT },
+};
+
 const REPLAY_EXAMPLES = {
   ReplayChange: change,
   ReplayRequest: { change },
@@ -57,4 +90,5 @@ export const OWNER_EXAMPLES: Readonly<Record<string, unknown>> = {
     effectiveFrom: "2026-01-01", source: "mohre-contract" },
   ContractSalaryList: { items: [contractSalary] },
   ...REPLAY_EXAMPLES,
+  ...DEADLINE_EXAMPLES,
 };

@@ -9,4 +9,6 @@ export const ownerErrors = {
   REPLAY_CHANGE_INVALID: "That rule or value cannot be tried here. " +
     "Check the rule name and the kind of value.",
   EMPLOYEE_NOT_IN_RUN: "Some chosen employees are not in this pay run.",
+  FILING_AMOUNT_NOT_ALLOWED: "An amount due can be entered for GPSSA " +
+    "payments only.",
 };

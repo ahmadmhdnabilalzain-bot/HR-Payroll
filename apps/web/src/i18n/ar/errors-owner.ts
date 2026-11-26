@@ -12,4 +12,6 @@ export const ownerErrors: Record<keyof typeof en, string> = {
   REPLAY_CHANGE_INVALID: "لا يمكن تجربة هذه القاعدة أو القيمة هنا. " +
     "تحقق من اسم القاعدة ونوع القيمة.",
   EMPLOYEE_NOT_IN_RUN: "بعض الموظفين المختارين ليسوا في مسير الرواتب هذا.",
+  FILING_AMOUNT_NOT_ALLOWED: "يمكن إدخال المبلغ المستحق لدفعات الهيئة " +
+    "العامة للمعاشات فقط.",
 };

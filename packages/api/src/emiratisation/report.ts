@@ -63,10 +63,16 @@ export async function loadEmiratisationSettings(tx: Db, companyId: string)
 /** GET /v1/emiratisation: the engine's planning estimate, unchanged. */
 export async function emiratisationReport(ctx: ReqCtx<unknown,
   { asOf?: string }>): Promise<EmiratisationReport> {
-  const c = ctx.tenant!.companyId;
   const asOf = ctx.query.asOf ?? dubaiDate(ctx.deps.now());
-  const st = await loadEmiratisationSettings(ctx.tx, c);
-  const input = await buildEmiratisationInput(ctx.tx, ctx.deps, c, asOf,
+  return emiratisationReportFor(ctx.tx, ctx.deps, ctx.tenant!.companyId,
+    asOf);
+}
+
+/** The report for one date (also used by Plan 11's calendar). */
+export async function emiratisationReportFor(tx: Db, deps: HandlerDeps,
+  c: string, asOf: string): Promise<EmiratisationReport> {
+  const st = await loadEmiratisationSettings(tx, c);
+  const input = await buildEmiratisationInput(tx, deps, c, asOf,
     st.sectorInScope);
   const r = computeEmiratisation(input, undefined, st.overrides);
   return { ...r, fineExposure: r.fineExposure === null ? null

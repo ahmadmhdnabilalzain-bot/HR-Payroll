@@ -26,3 +26,18 @@ export async function gateFlow(hit: Hitter, owner: string, c: string,
   await hit("replayPayRun", owner, c, { id: runId },
     { change: { kind: "raise", bps: 500 } });
 }
+
+/** Task 5, after the run is approved: calendar, filings and score. */
+export async function deadlineFlow(hit: Hitter, owner: string, c: string)
+  : Promise<void> {
+  const q = { query: "?from=2026-01-01&to=2026-12-31" };
+  await hit("listDeadlines", owner, c, {}, undefined, q);
+  await hit("downloadDeadlinesIcs", owner, c, {}, undefined, q);
+  await hit("putFiling", owner, c, { kind: "wps-salary", year: "2026",
+    month: "6" }, { doneOn: "2026-07-01" });
+  await hit("putFiling", owner, c, { kind: "wps-salary", year: "2026",
+    month: "7" }, { doneOn: "2026-08-01", amountDue: "1.00" });
+  await hit("listFilings", owner, c, {}, undefined,
+    { query: "?year=2026" });
+  await hit("getComplianceScore", owner, c);
+}

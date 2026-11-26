@@ -1,12 +1,17 @@
 import type { z } from "zod";
 import * as gate from "./owner/gate";
 import * as replay from "./owner/replay";
+import * as compliance from "./owner/compliance";
+import * as deadlines from "./owner/deadlines";
 
 /** Plan 11's named schemas (OpenAPI components and EXAMPLES keys). */
 const NAMES: [Record<string, unknown>, string[]][] = [
   [gate, ["GateFinding", "GateReport", "GateAcknowledge",
     "ContractSalary", "ContractSalaryCreate", "ContractSalaryList"]],
   [replay, ["ReplayChange", "ReplayRequest", "ReplayRow", "ReplayResult"]],
+  [deadlines, ["Deadline", "DeadlineList", "FilingPut", "Filing",
+    "FilingList"]],
+  [compliance, ["Exposure", "ComplianceCheck", "ComplianceScore"]],
 ];
 
 export const OWNER_SCHEMAS: Readonly<Record<string, z.ZodType>> =

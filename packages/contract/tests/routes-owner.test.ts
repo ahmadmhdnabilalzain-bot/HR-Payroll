@@ -6,6 +6,8 @@ const OWNER_ROUTE_IDS: string[] = [
   "getPayRunGate", "acknowledgeGateFinding", "listContractSalaries",
   "createContractSalary",
   "replayPayRun",
+  "listDeadlines", "downloadDeadlinesIcs", "listFilings", "putFiling",
+  "getComplianceScore",
 ];
 
 /** Public owner routes (Task 6 adds verifyPayslip). */
