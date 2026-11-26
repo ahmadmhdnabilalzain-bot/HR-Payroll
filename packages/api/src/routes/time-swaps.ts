@@ -5,6 +5,7 @@ import { ApiError } from "../http/errors";
 import { dubaiDate } from "../time/dubai";
 import { audit, co, nowIso, selfEmployee } from "../time/ctx";
 import { assertTimeDecidable } from "../time/decide";
+import { lockEmployeesInOrder } from "../time/lock-order";
 import {
   applySwap,
   canSeeSwap,
@@ -59,6 +60,10 @@ async function respond(ctx: IdCtx<{ accept: boolean }>) {
 
 function decider(to: "approved" | "rejected") {
   return async (ctx: IdCtx) => {
+    const s0 = await loadSwap(ctx.tx, co(ctx), ctx.params.id);
+    // Both parties' rows first, in id order, then the swap (M-7).
+    await lockEmployeesInOrder(ctx.tx, co(ctx), [s0.requester_employee_id,
+      s0.peer_employee_id]);
     const r = await loadSwap(ctx.tx, co(ctx), ctx.params.id, true);
     if (!(await canSeeSwap(ctx.tx, ctx.tenant!, r))) {
       throw new ApiError("NOT_FOUND");

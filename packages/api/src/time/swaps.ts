@@ -3,6 +3,7 @@ import type { Tenant } from "../auth/guard";
 import type { Db } from "../db/db";
 import { ApiError } from "../http/errors";
 import { leaveMap } from "./leave-map";
+import { lockEmployeesInOrder } from "./lock-order";
 import { rosterFlagsFor } from "./roster-flags";
 import { publishedSlotOn, readEntries, type EntryRow } from "./rosters";
 import { employeeRefs } from "./roster-write";
@@ -80,8 +81,7 @@ export async function checkNewSwap(tx: Db, t: Tenant, me: string,
   if (b.date < today || peerDate < today) {
     throw new ApiError("SWAP_IN_PAST");
   }
-  await tx.query("SELECT 1 FROM employees WHERE company_id = $1 AND id = " +
-    "ANY($2::uuid[]) FOR UPDATE", [t.companyId, [me, b.withEmployeeId]]);
+  await lockEmployeesInOrder(tx, t.companyId, [me, b.withEmployeeId]);
   const a = await publishedSlotOn(tx, t.companyId, me, b.date);
   const p = await publishedSlotOn(tx, t.companyId, b.withEmployeeId,
     peerDate);
