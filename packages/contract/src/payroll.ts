@@ -175,5 +175,11 @@ export const Payslip = z.object({
   reimbursementTotal: Money,
   salaryNet: Money,
   reimbursementNote: z.literal(REIMBURSEMENT_WPS_NOTE).nullable(),
+  /**
+   * Plan 11: `<verify url>#<code>` for an approved payslip (the code is
+   * a verification code, not an electronic signature), else null.
+   * Absent from older servers.
+   */
+  verificationUrl: z.string().nullable().optional(),
 });
 export type Payslip = z.infer<typeof Payslip>;

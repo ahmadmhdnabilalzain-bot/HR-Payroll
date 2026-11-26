@@ -5,6 +5,7 @@ import { toMoney } from "../db/money";
 import type { HandlerDeps } from "../deps";
 import { ApiError } from "../http/errors";
 import { sealerFor } from "../people/employees";
+import { liveTokens } from "../verify/seal";
 import type { ComputedPayslip } from "./compute";
 import type { ComputedSettlement } from "./compute-settlement";
 
@@ -57,8 +58,15 @@ interface SlipRow {
 async function readRows(tx: Db, deps: HandlerDeps, companyId: string,
   rows: SlipRow[]): Promise<Payslip[]> {
   const sealer = await sealerFor(tx, deps, companyId, "payslips");
-  return rows.map((r) => JSON.parse(sealer.open("body_enc", r.id,
-    r.body_enc)!) as Payslip);
+  const tokens = await liveTokens(tx, companyId, rows.map((r) => r.id));
+  return rows.map((r) => {
+    const p = JSON.parse(sealer.open("body_enc", r.id, r.body_enc)!) as
+      Payslip;
+    const t = r.status === "approved" ? tokens.get(r.id) : undefined;
+    // Plan 11: the verification link of an approved, sealed payslip.
+    return { ...p, verificationUrl: t === undefined ? null
+      : `${deps.verifyBaseUrl}#${t}` };
+  });
 }
 
 const SELECT = `SELECT p.id, p.employee_id, p.body_enc, r.status

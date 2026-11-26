@@ -11,6 +11,22 @@ export interface Config {
   chromePath: string | null;
   /** CHROME_NO_SANDBOX=1: Chrome's sandbox off (needed as root). */
   chromeNoSandbox: boolean;
+  /** Plan 11: the public payslip check page (https only). */
+  verifyBaseUrl: string;
+}
+
+/** PAYSLIP_VERIFY_URL: required, an https URL with no fragment. */
+function verifyUrl(text: string | undefined): string {
+  let u: URL | null = null;
+  try {
+    u = text === undefined ? null : new URL(text);
+  } catch {
+    u = null;
+  }
+  if (u === null || u.protocol !== "https:" || u.hash !== "") {
+    throw new Error("PAYSLIP_VERIFY_URL must be an https:// URL");
+  }
+  return text!;
 }
 
 const KEY_MESSAGE = "PAYROLL_MASTER_KEY must be 32 bytes base64";
@@ -42,5 +58,6 @@ export function loadConfig(env: Record<string, string | undefined>)
     masterKey: key, port, receiptsDir,
     chromePath: env.CHROME_PATH === undefined || env.CHROME_PATH === ""
       ? null : env.CHROME_PATH,
-    chromeNoSandbox: env.CHROME_NO_SANDBOX === "1" };
+    chromeNoSandbox: env.CHROME_NO_SANDBOX === "1",
+    verifyBaseUrl: verifyUrl(env.PAYSLIP_VERIFY_URL) };
 }

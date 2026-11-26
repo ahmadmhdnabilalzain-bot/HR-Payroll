@@ -18,6 +18,7 @@ import {
   releaseClaims,
 } from "../expenses/run-claims";
 import { assertGateClear } from "../gate/ack";
+import { issueSeals } from "../verify/seal";
 import { sealerFor } from "../people/employees";
 import { diffSnapshots, lastApproved, type Change } from "./changes";
 import { computePayRun, type RunSnapshot } from "./compute";
@@ -216,6 +217,7 @@ export async function approvePayRun(ctx: ReqCtx<unknown, unknown,
     action: "pay-run.approved", entityType: "pay-run", entityId: r.id,
     data: { year: r.year, month: r.month } });
   await markReimbursed(ctx, r.id, r.claim_count);
+  await issueSeals(tx, deps, c, r.id, ctx.user!.id);
   return toPayRun(await loadRun(tx, c, r.id));
 }
 

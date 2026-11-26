@@ -11,6 +11,8 @@ export const OWNER_ID_KIND: Record<string, string | null> = {
   downloadDeadlinesIcs: null,
   listFilings: null,
   getComplianceScore: null,
+  downloadPayslipPdf: "payslip",
+  listVerificationKeys: null,
 };
 
 export const OWNER_QUERY: Record<string, string> = {

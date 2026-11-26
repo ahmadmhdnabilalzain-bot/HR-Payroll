@@ -3,6 +3,7 @@ import * as gate from "./owner/gate";
 import * as replay from "./owner/replay";
 import * as compliance from "./owner/compliance";
 import * as deadlines from "./owner/deadlines";
+import * as verification from "./owner/verification";
 
 /** Plan 11's named schemas (OpenAPI components and EXAMPLES keys). */
 const NAMES: [Record<string, unknown>, string[]][] = [
@@ -12,6 +13,8 @@ const NAMES: [Record<string, unknown>, string[]][] = [
   [deadlines, ["Deadline", "DeadlineList", "FilingPut", "Filing",
     "FilingList"]],
   [compliance, ["Exposure", "ComplianceCheck", "ComplianceScore"]],
+  [verification, ["VerifyRequest", "VerifyResult", "VerificationKey",
+    "VerificationKeyList"]],
 ];
 
 export const OWNER_SCHEMAS: Readonly<Record<string, z.ZodType>> =

@@ -8,10 +8,12 @@ const OWNER_ROUTE_IDS: string[] = [
   "replayPayRun",
   "listDeadlines", "downloadDeadlinesIcs", "listFilings", "putFiling",
   "getComplianceScore",
+  "verifyPayslip", "downloadPayslipPdf", "listVerificationKeys",
+  "rotateVerificationKey", "revokeVerificationKey",
 ];
 
 /** Public owner routes (Task 6 adds verifyPayslip). */
-const PUBLIC_OWNER: string[] = [];
+const PUBLIC_OWNER: string[] = ["verifyPayslip"];
 
 describe("OWNER_ROUTES", () => {
   it("lists exactly the Plan 11 ids", () => {

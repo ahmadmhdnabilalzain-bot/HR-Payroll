@@ -27,6 +27,22 @@ export async function gateFlow(hit: Hitter, owner: string, c: string,
     { change: { kind: "raise", bps: 500 } });
 }
 
+/** Task 6, after the run is approved: PDF, verification and keys. */
+export async function verifyFlow(hit: Hitter, owner: string, emp: string,
+  c: string): Promise<void> {
+  const mine = await hit("listMyPayslips", emp, c);
+  const slip = mine.body.items[0];
+  await hit("downloadPayslipPdf", emp, c, { id: slip.id });
+  const token = String(slip.verificationUrl).split("#")[1];
+  await hit("verifyPayslip", null, null, {}, { token });
+  await hit("verifyPayslip", null, null, {}, { token: "v1.nope" });
+  await hit("listVerificationKeys", owner, c);
+  const old = token!.split(".")[1]!;
+  await hit("rotateVerificationKey", owner, c);
+  await hit("revokeVerificationKey", owner, c, { kid: old });
+  await hit("revokeVerificationKey", owner, c, { kid: old });
+}
+
 /** Task 5, after the run is approved: calendar, filings and score. */
 export async function deadlineFlow(hit: Hitter, owner: string, c: string)
   : Promise<void> {

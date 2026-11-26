@@ -24,7 +24,8 @@ async function main(): Promise<void> {
   const log = (line: Record<string, unknown>) =>
     process.stdout.write(`${JSON.stringify(line)}\n`);
   const app = createApp(systemDeps(db, cfg.masterKey,
-    fsBlobStore(cfg.receiptsDir), letterRenderer(cfg, log)));
+    fsBlobStore(cfg.receiptsDir), letterRenderer(cfg, log),
+    cfg.verifyBaseUrl));
   serve({ fetch: app.fetch, port: cfg.port });
   process.stdout.write(`${JSON.stringify({ event: "listening",
     port: cfg.port, migrations: "skipped (serve-only)" })}\n`);

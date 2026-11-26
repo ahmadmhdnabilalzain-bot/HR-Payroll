@@ -2,6 +2,7 @@ import { IDS } from "./examples-people";
 import { GATE_STATEMENT } from "./owner/gate";
 import { REPLAY_STATEMENT } from "./owner/replay";
 import { COMPLIANCE_STATEMENT } from "./owner/compliance";
+import { VERIFY_STATEMENT } from "./owner/verification";
 
 /** Plan 11 example ids. */
 const X = (n: string) => `00000000-0000-4000-8000-0000000011${n}`;
@@ -10,6 +11,11 @@ export const OWNER_IDS = {
 } as const;
 const AT = "2026-11-26T08:00:00Z";
 const FP = "a".repeat(64);
+const TOKEN = `v1.${"0".repeat(16)}.${IDS.company}.${IDS.payslip}.` +
+  "A".repeat(86);
+const key = { kid: "0123456789abcdef", status: "active", createdAt: AT,
+  publicKeyPem: "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA" +
+    "A".repeat(43) + "=\n-----END PUBLIC KEY-----\n" };
 
 const change = { kind: "raise", bps: 500 };
 const replayRow = {
@@ -91,4 +97,11 @@ export const OWNER_EXAMPLES: Readonly<Record<string, unknown>> = {
   ContractSalaryList: { items: [contractSalary] },
   ...REPLAY_EXAMPLES,
   ...DEADLINE_EXAMPLES,
+  VerifyRequest: { token: TOKEN },
+  VerifyResult: { status: "genuine", companyName: "Example LLC",
+    employeeName: "Example Person", period: { year: 2026, month: 3 },
+    gross: "9277.77", net: "9277.77", issuedAt: AT,
+    statement: VERIFY_STATEMENT },
+  VerificationKey: key,
+  VerificationKeyList: { items: [key] },
 };

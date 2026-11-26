@@ -16,9 +16,23 @@ import {
   FilingQuery,
 } from "./owner/deadlines";
 import { ReplayRequest, ReplayResult } from "./owner/replay";
+import {
+  KidParams,
+  VerificationKey,
+  VerificationKeyList,
+  VerifyRequest,
+  VerifyResult,
+} from "./owner/verification";
 import { FileContent } from "./files";
 import { IdParams } from "./primitives";
-import { PAYROLL, ten, type RouteDef } from "./route-def";
+import {
+  ALL_ROLES,
+  OWNER,
+  PAYROLL,
+  pub,
+  ten,
+  type RouteDef,
+} from "./route-def";
 
 const one = { params: IdParams };
 
@@ -60,6 +74,23 @@ const DEADLINES: readonly RouteDef[] = [
     path: "/v1/compliance/score", response: ComplianceScore }),
 ];
 
+/** Task 6: verifiable payslips and the payslip PDF. */
+const VERIFY: readonly RouteDef[] = [
+  pub({ id: "verifyPayslip", method: "POST", path: "/v1/verify/payslip",
+    body: VerifyRequest, response: VerifyResult }),
+  ten(ALL_ROLES, { id: "downloadPayslipPdf", method: "GET",
+    path: "/v1/payslips/{id}/pdf", ...one, response: FileContent,
+    contentType: "application/pdf" }),
+  ten(PAYROLL, { id: "listVerificationKeys", method: "GET",
+    path: "/v1/verification-keys", response: VerificationKeyList }),
+  ten(OWNER, { id: "rotateVerificationKey", method: "POST",
+    path: "/v1/verification-keys/rotate", response: VerificationKey,
+    status: 201, mfa: true }),
+  ten(OWNER, { id: "revokeVerificationKey", method: "POST",
+    path: "/v1/verification-keys/{kid}/revoke", params: KidParams,
+    response: VerificationKey, mfa: true }),
+];
+
 /**
  * Plan 11 (owner view, pre-pay gate, reports and evidence). Joined
  * last to ROUTES; each task appends its routes here.
@@ -68,4 +99,5 @@ export const OWNER_ROUTES: readonly RouteDef[] = [
   ...GATE,
   ...REPLAY,
   ...DEADLINES,
+  ...VERIFY,
 ];

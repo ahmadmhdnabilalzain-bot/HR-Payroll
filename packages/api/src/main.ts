@@ -54,7 +54,8 @@ async function main(argv: string[]): Promise<void> {
   const log = (line: Record<string, unknown>) =>
     process.stdout.write(`${JSON.stringify(line)}\n`);
   const pdf = letterRenderer(cfg, log);
-  const app = createApp(systemDeps(db, cfg.masterKey, blobs, pdf));
+  const app = createApp(systemDeps(db, cfg.masterKey, blobs, pdf,
+    cfg.verifyBaseUrl));
   const server = serve({ fetch: app.fetch, port: cfg.port });
   const stop = () => {
     server.close();

@@ -11,4 +11,8 @@ export const ownerErrors = {
   EMPLOYEE_NOT_IN_RUN: "Some chosen employees are not in this pay run.",
   FILING_AMOUNT_NOT_ALLOWED: "An amount due can be entered for GPSSA " +
     "payments only.",
+  KEY_NOT_FOUND: "That verification key does not exist.",
+  KEY_ALREADY_REVOKED: "That verification key is already revoked.",
+  PAYSLIP_NOT_APPROVED: "A PDF is available once the pay run is " +
+    "approved.",
 };

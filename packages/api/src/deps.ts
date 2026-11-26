@@ -33,6 +33,8 @@ export interface AppDeps {
   receiptReader: ReceiptReader;
   /** Letter PDFs (headless Chrome, or unavailable). */
   pdf: PdfRenderer;
+  /** Plan 11: the public payslip check page; QR codes link here. */
+  verifyBaseUrl: string;
 }
 
 /** What handlers get: everything but the raw database. */
@@ -43,7 +45,8 @@ export const PRODUCTION_PASSWORD_COST = { N: 65536 };
 
 /** The real clock, ids, randomness and stdout JSON log. */
 export function systemDeps(db: Db, kek: Uint8Array, blobs: BlobStore,
-  pdf: PdfRenderer = unavailableRenderer()): AppDeps {
+  pdf: PdfRenderer = unavailableRenderer(),
+  verifyBaseUrl = "https://verify.invalid"): AppDeps {
   const randomBytes = (n: number) => new Uint8Array(nodeRandomBytes(n));
   return {
     db,
@@ -59,5 +62,6 @@ export function systemDeps(db: Db, kek: Uint8Array, blobs: BlobStore,
     blobs,
     receiptReader: nullReceiptReader,
     pdf,
+    verifyBaseUrl,
   };
 }

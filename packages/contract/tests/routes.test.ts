@@ -42,7 +42,7 @@ describe("ROUTES", () => {
         "getEmployeeBank", "putApprovalChain", "putEmployeeBank",
         "putEmployeeSalary"]);
   });
-  it("public routes are exactly the four", () => {
+  it("public routes are exactly the four plus verifyPayslip", () => {
     const pub = ROUTES.filter((r) => r.auth === "public")
       .map((r) => `${r.method} ${r.path}`).sort();
     expect(pub).toEqual([
@@ -50,10 +50,11 @@ describe("ROUTES", () => {
       "POST /v1/auth/accept-invite",
       "POST /v1/auth/login",
       "POST /v1/signup",
+      "POST /v1/verify/payslip",
     ]);
     const ids = ROUTES.filter((r) => r.auth === "public").map((r) => r.id);
     expect(ids.sort()).toEqual(["acceptInvite", "health", "login",
-      "signup"]);
+      "signup", "verifyPayslip"]);
   });
   it("POST /v1/pay-runs declares Idempotency-Key", () => {
     const r = ROUTES.find((x) => x.method === "POST" &&

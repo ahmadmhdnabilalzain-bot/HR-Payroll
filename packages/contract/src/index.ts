@@ -50,4 +50,5 @@ export * from "./owner/gate";
 export * from "./owner/replay";
 export * from "./owner/deadlines";
 export * from "./owner/compliance";
+export * from "./owner/verification";
 export { OWNER_ERROR_STATUS } from "./errors-owner";

@@ -26,4 +26,13 @@ export async function seedOwnerRows(admin: Db, c: string, emp: string,
        recorded_by, recorded_at)
      VALUES ($1, 'wps-salary', 2026, 1, '2026-02-01', $2, $3)`,
     [c, emp, AT]);
+  const kid = c.replace(/-/g, "").slice(0, 16);
+  await admin.query(
+    `INSERT INTO verification_keys (company_id, kid, status, public_key,
+       seed_enc, created_at) VALUES ($1, $2, 'active', 'x', 'x', $3)`,
+    [c, kid, AT]);
+  await admin.query(
+    `INSERT INTO payslip_seals (company_id, payslip_id, kid, issued_at,
+       body_hash, token, status) VALUES ($1, $2, $3, $4, $5, 'x',
+       'current')`, [c, rowId(c, "b2"), kid, AT, H]);
 }

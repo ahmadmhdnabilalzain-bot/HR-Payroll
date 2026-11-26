@@ -80,6 +80,7 @@ export async function makeApp(opts: AppOpts = {}) {
     blobs: opts.blobs ?? memoryBlobStore(),
     receiptReader: opts.reader ?? nullReceiptReader,
     pdf: opts.pdf ?? textPdfRenderer(),
+    verifyBaseUrl: "https://verify.example.test",
   };
   const app = createApp(deps, opts.subjects === undefined ? {}
     : { subjects: opts.subjects });
