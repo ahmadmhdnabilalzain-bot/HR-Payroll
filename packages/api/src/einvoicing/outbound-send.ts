@@ -65,7 +65,24 @@ async function precheck(ctx: Ctx, profile: VatProfile, r: EinvRow) {
   return { sender, receiver: participantIdFor(r.buyer.trn), p };
 }
 
-type Outcome = SendResult | { kind: "invalid" };
+/** An acceptance whose other fields could not be read (re-review N2). */
+type Malformed = { kind: "accepted"; messageId: string | null;
+  taxDataReported: null; malformed: true };
+type Outcome = SendResult | Malformed | { kind: "invalid" };
+
+const MessageId = text(1, 200);
+
+/**
+ * The provider said `accepted`, so it may have issued the invoice: it
+ * is recorded as accepted (sale document created), never `failed`.
+ */
+function malformedAcceptance(raw: unknown): Malformed | null {
+  if (raw === null || typeof raw !== "object" ||
+    (raw as { kind?: unknown }).kind !== "accepted") return null;
+  const id = MessageId.safeParse((raw as { messageId?: unknown }).messageId);
+  return { kind: "accepted", messageId: id.success ? id.data : null,
+    taxDataReported: null, malformed: true };
+}
 
 /** The provider's answer, parsed strictly before anything is written. */
 const ProviderResult = z.discriminatedUnion("kind", [
@@ -90,16 +107,22 @@ async function call(provider: EInvoiceProvider, e: OutboundEnvelope)
     return { kind: "unavailable" };
   }
   const r = ProviderResult.safeParse(raw);
-  return r.success ? r.data : { kind: "invalid" };
+  if (r.success) return r.data;
+  return malformedAcceptance(raw) ?? { kind: "invalid" };
 }
 
 function errorsOf(out: Outcome) {
   if (out.kind === "rejected") return out.errors;
   if (out.kind === "unavailable") return [{ code: "PROVIDER_UNAVAILABLE",
     message: "The provider did not answer; send again later" }];
+  if ("malformed" in out) return [{ code: "PROVIDER_RESPONSE_MALFORMED",
+    message: "The provider accepted the invoice but part of its answer " +
+      "could not be read; check with the provider before raising a new " +
+      "invoice" }];
   if (out.kind === "invalid") return [{ code: "PROVIDER_RESPONSE_INVALID",
-    message: "The provider's answer could not be read; nothing was " +
-      "recorded from it" }];
+    message: "The provider's answer could not be read; the provider may " +
+      "have issued it, so check with the provider before raising a new " +
+      "invoice" }];
   return [];
 }
 

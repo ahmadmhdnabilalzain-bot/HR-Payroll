@@ -83,11 +83,34 @@ describe("outbound e-invoices (fake provider)", () => {
       [`${c.body.id}:1`, `${c.body.id}:1`]);
   });
 
-  for (const [name, res] of [
+  for (const [name, res, id] of [
     ["accepted with a bad flag", { kind: "accepted", messageId: "p-1",
-      taxDataReported: { x: 1 } }],
+      taxDataReported: { x: 1 } }, "p-1"],
     ["accepted with a string flag", { kind: "accepted", messageId: "p-1",
-      taxDataReported: "maybe" }],
+      taxDataReported: "maybe" }, "p-1"],
+    ["accepted with a long id", { kind: "accepted",
+      messageId: "x".repeat(201), taxDataReported: true }, null],
+  ] as const) {
+    it(`a malformed acceptance (${name}) is accepted with a finding (N2)`,
+      async () => {
+        const w = await einvWorld(`eo-n2-${name.length}`);
+        const c = await w.create();
+        w.fake.script = [res as never];
+        const r = await w.send(c.body.id, "k-1");
+        expect(r.status, r.text).toBe(200);
+        expect(r.body).toMatchObject({ status: "accepted",
+          providerMessageId: id, taxDataReported: null,
+          providerErrors: [{ code: "PROVIDER_RESPONSE_MALFORMED" }] });
+        expect(r.body.vatDocumentId).not.toBeNull();
+        for (const k of ["k-2", "k-3"]) {
+          const again = await w.send(c.body.id, k);
+          expect(again.body.error.code).toBe("EINVOICE_NOT_DRAFT");
+        }
+        expect(w.fake.sent).toHaveLength(1);
+      });
+  }
+
+  for (const [name, res] of [
     ["rejected with a lone surrogate", { kind: "rejected",
       errors: [{ code: "E1", message: "bad \ud800 field" }] }],
     ["an unknown kind", { kind: "queued" }],
