@@ -27,6 +27,16 @@ import {
   hrVisible,
 } from "./helpers/leak-hr";
 import { seedHr, type HrSeeded } from "./helpers/seed-hr";
+import {
+  TALENT_ID_KIND,
+  TALENT_KINDS,
+  TALENT_QUERY,
+  talentIdFor,
+  talentOwnerPaths,
+  talentSentinels,
+  talentVisible,
+} from "./helpers/leak-talent";
+import { seedTalent, type TalentSeeded } from "./helpers/seed-talent";
 
 /**
  * Review Focus 1. Each employee carries distinct values per field
@@ -71,6 +81,7 @@ const ID_KIND: Record<string, Kind> = {
   expenseUnpaid: null, expensePayouts: null,
   ...TIME_ID_KIND,
   ...HR_ID_KIND,
+  ...TALENT_ID_KIND,
 };
 
 /** Query strings a route needs. */
@@ -80,6 +91,7 @@ const QUERY: Record<string, string> = {
   expenseSummary: "?from=2026-01-01&to=2026-12-31&groupBy=employee",
   expenseVatRegister: "?from=2026-01-01&to=2026-12-31",
   ...TIME_QUERY,
+  ...TALENT_QUERY,
 };
 
 /** Whose expense claims (and their receipts) a role may open. */
@@ -91,6 +103,9 @@ function seesClaimsOf(role: Role, t: Target): boolean {
 /** Which targets a role may open on an employee or payslip route. */
 function visible(role: Role, t: Target | null, kind: Kind): boolean {
   if (kind !== null && HR_KINDS.includes(kind)) return hrVisible(role, kind);
+  if (kind !== null && TALENT_KINDS.includes(kind)) {
+    return talentVisible(role, kind);
+  }
   if (t === null) return true;
   if (kind === "claim" || kind === "receipt") return seesClaimsOf(role, t);
   if (role === "owner" || role === "hr") return true;
@@ -120,6 +135,7 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
   let runId: string;
   let sifId: string;
   let hr: HrSeeded;
+  let tal: TalentSeeded;
   const slips = {} as Record<Target, string>;
   let exp: Awaited<ReturnType<typeof seedExpenses>>;
   let sheets = {} as Record<Target, string>;
@@ -149,6 +165,7 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
       "/v1/leave-types", { name: "Type A", paid: true, annualDays: 30 }))
       .body.id;
     hr = await seedHr(ctx, s);
+    tal = await seedTalent(ctx, s);
   });
   /** Every `{id}` to try for a route, with the record it belongs to. */
   const idsFor = (kind: Kind): [Target | null, string | null][] =>
@@ -161,6 +178,8 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
     : kind === "receipt" ? TARGETS.map((t) => [t, exp.receipts[t]])
     : kind === "timesheet" ? TARGETS.map((t) => [t, sheets[t]])
     : kind === "leaveType" ? [[null, leaveTypeId]]
+    : kind !== null && TALENT_KINDS.includes(kind)
+      ? [[null, talentIdFor(kind, tal)]]
     : kind !== null ? [[null, hrIdFor(kind, hr)]] : [[null, null]];
   /** `employeeQuery` routes take the id as `?employeeId=`. */
   const path = (r: RouteDef, id: string | null) =>
@@ -184,7 +203,8 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
           expect(res.status, `${label}: ${res.text}`)
             .toBe(expected(r, role, t));
           const leaked = [...forbidden(role), ...(role === "manager" ||
-            role === "employee" ? hrSentinels(hr) : [])]
+            role === "employee" ? [...hrSentinels(hr),
+              ...talentSentinels(tal)] : [])]
             .filter((x) => res.text.includes(x));
           expect(leaked, label).toEqual([]);
           for (const x of TARGETS.filter((x) => !seesClaimsOf(role, x))) {
@@ -226,8 +246,9 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
         .toBe(EXPENSE_SENTINELS.report);
     });
 
-  it("owner bodies carry the HR sentinels too", async () => {
-    for (const [path, sentinel] of hrOwnerPaths(hr)) {
+  it("owner bodies carry the HR and talent sentinels too", async () => {
+    for (const [path, sentinel] of [...hrOwnerPaths(hr),
+      ...talentOwnerPaths(tal)]) {
       const r = await call(ctx.app, s.owner.token, s.companyId, "GET",
         path);
       expect(r.text, path).toContain(sentinel);
@@ -238,7 +259,8 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
     const b = await signup(ctx.app, "other");
     const mfa = await enableMfa(ctx.app, ctx.clock, b);
     const kinds: Kind[] = ["employee", "payslip", "payRun", "sifFile",
-      "claim", "receipt", "timesheet", "leaveType", ...HR_KINDS];
+      "claim", "receipt", "timesheet", "leaveType", ...HR_KINDS,
+      ...TALENT_KINDS];
     const allIds = kinds.flatMap((k) => idsFor(k).map(([, id]) => id!));
     for (const r of getRoutes.filter((x) => x.path.includes("{id}"))) {
       for (const id of allIds) {

@@ -3,6 +3,7 @@ import { seedDocumentRows } from "./seed-rows-documents";
 import { seedTimeRows } from "./seed-rows-time";
 import { seedHrRows } from "./seed-rows-hr";
 import { seedExpenseRows } from "./seed-rows-expenses";
+import { seedTalentRows } from "./seed-rows-talent";
 
 const AT = "2026-03-01T08:00:00.000Z";
 const H0 = "0".repeat(64);
@@ -113,6 +114,7 @@ async function seedOne(admin: Db, s: SeedCompany): Promise<void> {
     [c, H0]);
   await seedExpenseRows(admin, c, rowId(c, "f1"), s.userId);
   await seedDocumentRows(admin, c, rowId(c, "f1"), s.userId);
+  await seedTalentRows(admin, c, s.userId, rowId(c, "f1"));
 }
 
 /**

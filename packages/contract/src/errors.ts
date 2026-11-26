@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { TIME_ERROR_STATUS } from "./errors-time";
 import { HR_ERROR_STATUS } from "./errors-hr";
+import { TALENT_ERROR_STATUS } from "./errors-talent";
 
 /**
  * Plan 6 (approvals, receipts, expenses). Claim problem codes
@@ -117,6 +118,7 @@ export const ERROR_STATUS = {
   ...HR_ERROR_STATUS,
   ...EXPENSE_ERROR_STATUS,
   ...DOCUMENT_ERROR_STATUS,
+  ...TALENT_ERROR_STATUS,
 } as const;
 
 export type ErrorCode = keyof typeof ERROR_STATUS;

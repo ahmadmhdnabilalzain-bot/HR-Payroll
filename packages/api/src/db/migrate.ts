@@ -6,14 +6,24 @@ import type { Db } from "./db";
 export const MIGRATIONS_DIR = join(import.meta.dirname, "..", "..",
   "migrations");
 
-const NAME = /^\d{3}_[a-z0-9_]+\.sql$/;
+/** Three or four digits (Plans 10 to 13 use four), then a name. */
+const NAME = /^\d{3,4}_[a-z0-9_]+\.sql$/;
+
+/** Numeric order of the leading number: 908 runs before 1001. */
+export function byNumber(a: string, b: string): number {
+  const n = (f: string) => Number.parseInt(f, 10);
+  return n(a) - n(b) || (a < b ? -1 : a > b ? 1 : 0);
+}
 
 function migrationFiles(dir: string): string[] {
-  const sql = readdirSync(dir).filter((f) => f.endsWith(".sql")).sort();
-  for (const f of sql) {
-    if (!NAME.test(f)) {
+  const sql = readdirSync(dir).filter((f) => f.endsWith(".sql"))
+    .sort(byNumber);
+  const numbers = sql.map((f) => Number.parseInt(f, 10));
+  for (const [i, f] of sql.entries()) {
+    if (!NAME.test(f) || numbers.indexOf(numbers[i]!) !== i) {
       throw new CodedError("MIGRATION_NAME",
-        "migration files are named NNN_name.sql", { file: f });
+        "migration files are NNN_name.sql or NNNN_name.sql, one per number",
+        { file: f });
     }
   }
   return sql;
@@ -28,7 +38,10 @@ async function applied(db: Db): Promise<Set<string>> {
   return new Set(rows.map((r) => r.name));
 }
 
-/** Applies new `NNN_*.sql` files in order, each in its own transaction. */
+/**
+ * Applies new `NNN_*.sql` files in numeric order, each in its own
+ * transaction.
+ */
 export async function migrate(db: Db, dir: string): Promise<string[]> {
   const files = migrationFiles(dir);
   const done = await applied(db);

@@ -4,6 +4,7 @@ import { base32Decode, totpCode } from "../../src/auth/totp";
 import { documentFlow } from "./api-flow-documents";
 import { expenseReports, expensesFlow } from "./conformance-expenses";
 import { hrFlow } from "./conformance-hr";
+import { talentFlow } from "./conformance-talent";
 import { salaryOf } from "./seed";
 import { call, makeApp, PASSWORD, type Res } from "./test-app";
 
@@ -81,6 +82,7 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
   await timeFlow({ hit, owner, emp: e.body.token, c, empId: emp });
   await hrFlow(hit, { owner, ownerId: su.body.user.id, owner2,
     emp: e.body.token, empUserId: e.body.user.id, employeeId: emp, c });
+  await talentFlow({ hit, owner, owner2, c });
   await hit("listAuditEvents", owner, c, {}, undefined,
     { query: "?limit=10" });
   await hit("verifyAuditChain", owner, c);

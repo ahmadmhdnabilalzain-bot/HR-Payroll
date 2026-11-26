@@ -6,10 +6,12 @@ import { EXPENSE_ROUTES } from "./routes-expenses";
 import { PAY_ROUTES } from "./routes-pay";
 import { PEOPLE_ROUTES } from "./routes-people";
 import { LEAVE_ATTENDANCE_ROUTES, TIME_ROUTES } from "./routes-time";
+import { TALENT_ROUTES } from "./routes-talent";
 
 export type { Auth, Method, RouteDef } from "./route-def";
 export { DOCUMENT_ROUTES };
 export { LEAVE_ATTENDANCE_ROUTES, TIME_ROUTES } from "./routes-time";
+export { TALENT_ROUTES };
 
 /** Plan 3's and Plan 6's routes. */
 export const CORE_ROUTES: readonly RouteDef[] = [
@@ -22,9 +24,20 @@ export const CORE_ROUTES: readonly RouteDef[] = [
 
 export { HR_ROUTES };
 
+/**
+ * Route groups, one per plan area, in registration order. A plan adds
+ * its group here; `ROUTES` is their concatenation.
+ */
+export const ROUTE_GROUPS: readonly (readonly RouteDef[])[] = [
+  CORE_ROUTES,
+  HR_ROUTES,
+  DOCUMENT_ROUTES,
+  TIME_ROUTES,
+  TALENT_ROUTES,
+];
+
 /** Every HTTP route of the API. The server registers exactly these. */
-export const ROUTES: readonly RouteDef[] = [...CORE_ROUTES, ...HR_ROUTES,
-  ...DOCUMENT_ROUTES, ...TIME_ROUTES];
+export const ROUTES: readonly RouteDef[] = ROUTE_GROUPS.flat();
 
 export function routeById(id: string): RouteDef {
   const r = ROUTES.find((x) => x.id === id);

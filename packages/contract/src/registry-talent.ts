@@ -1,0 +1,19 @@
+import type { z } from "zod";
+import * as settings from "./talent-settings";
+
+function named(mod: Record<string, unknown>, names: readonly string[]) {
+  const out: Record<string, z.ZodType> = {};
+  for (const n of names) {
+    const s = mod[n];
+    if (s === undefined) throw new Error(`no schema ${n}`);
+    out[n] = s as z.ZodType;
+  }
+  return out;
+}
+
+/** Plan 10's named schemas (OpenAPI components and EXAMPLES keys). */
+export const TALENT_SCHEMAS: Readonly<Record<string, z.ZodType>> = {
+  ...named(settings, ["ScaleLevel", "RatingScaleCreate",
+    "RatingScaleUpdate", "RatingScale", "RatingScaleList",
+    "TalentSettingsBody", "TalentSettings", "TalentSettingsUpdate"]),
+};

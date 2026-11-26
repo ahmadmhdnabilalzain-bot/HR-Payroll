@@ -3,6 +3,7 @@
 import type { errors as en } from "../en/errors";
 import type { ArOf } from "../types";
 import { timeErrors } from "./errors-time";
+import { talentErrors } from "./errors-talent";
 
 export const errors: ArOf<typeof en> = {
   generic: "حدث خطأ. حاول مرة أخرى.",
@@ -101,6 +102,7 @@ export const errors: ArOf<typeof en> = {
   EXCLUDED_CLAIM_INVALID: "لا يمكن استبعاد إلا المطالبات المعتمدة التي " +
     "تنتظر الدفع من المسير.",
   ...timeErrors,
+  ...talentErrors,
   // Plan 8 (hiring, onboarding, tasks, exits, goals).
   TASK_TRANSITION: "لا يمكن نقل هذه المهمة إلى تلك الحالة.",
   REQUISITION_NOT_OPEN: "طلب التوظيف هذا غير مفتوح.",

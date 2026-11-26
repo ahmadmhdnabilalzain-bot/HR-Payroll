@@ -2,7 +2,7 @@ import { copyFileSync, mkdtempSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { MIGRATIONS_DIR, migrate } from "../src/db/migrate";
+import { byNumber, MIGRATIONS_DIR, migrate } from "../src/db/migrate";
 import { openPglite } from "../src/db/pglite";
 
 function copyOfMigrations(): string {
@@ -18,11 +18,11 @@ describe("migrate", () => {
     const db = await openPglite();
     const first = await migrate(db, MIGRATIONS_DIR);
     expect(first[0]).toBe("001_tenancy.sql");
-    expect(first).toEqual([...first].sort());
+    expect(first).toEqual([...first].sort(byNumber));
     expect(await migrate(db, MIGRATIONS_DIR)).toEqual([]);
     const rows = await db.query<{ name: string; applied_at: string }>(
       "SELECT name, applied_at FROM schema_migrations ORDER BY name");
-    expect(rows.map((r) => r.name)).toEqual(first);
+    expect(rows.map((r) => r.name).sort(byNumber)).toEqual(first);
     expect(rows[0]?.applied_at).toMatch(/Z$/);
     await db.close();
   });
@@ -34,6 +34,31 @@ describe("migrate", () => {
     await expect(migrate(db, dir)).rejects.toMatchObject(
       { code: "MIGRATION_NAME" });
     await db.close();
+  });
+
+  it("migrate_numeric_order", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "mig-num-"));
+    const log = (n: string) => `INSERT INTO mig_log (name) VALUES ('${n}');`;
+    writeFileSync(join(dir, "006_a.sql"),
+      `CREATE TABLE mig_log (seq serial, name text); ${log("006")}`);
+    for (const [f, n] of [["072_b.sql", "072"], ["908_c.sql", "908"],
+      ["1001_d.sql", "1001"]]) writeFileSync(join(dir, f!), log(n!));
+    const db = await openPglite();
+    expect(await migrate(db, dir)).toEqual(["006_a.sql", "072_b.sql",
+      "908_c.sql", "1001_d.sql"]);
+    const rows = await db.query<{ name: string }>(
+      "SELECT name FROM mig_log ORDER BY seq");
+    expect(rows.map((r) => r.name)).toEqual(["006", "072", "908", "1001"]);
+    await db.close();
+    for (const bad of ["1001-x.sql", "0072_e.sql"]) {
+      const d2 = mkdtempSync(join(tmpdir(), "mig-bad-"));
+      writeFileSync(join(d2, "072_b.sql"), "SELECT 1;");
+      writeFileSync(join(d2, bad), "SELECT 1;");
+      const db2 = await openPglite();
+      await expect(migrate(db2, d2), bad).rejects.toMatchObject(
+        { code: "MIGRATION_NAME" });
+      await db2.close();
+    }
   });
 
   it("rolls back a failing file and records nothing", async () => {

@@ -16,6 +16,7 @@ import * as sif from "./sif";
 import * as trace from "./trace";
 import * as user from "./user";
 import { TIME_SCHEMAS } from "./registry-time";
+import { TALENT_SCHEMAS } from "./registry-talent";
 
 /** Named schemas: OpenAPI components and the keys of `EXAMPLES`. */
 export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
@@ -46,6 +47,7 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...HR_SCHEMAS,
   ...EXPENSE_SCHEMAS,
   ...DOCUMENT_SCHEMAS,
+  ...TALENT_SCHEMAS,
 };
 
 function pick(
