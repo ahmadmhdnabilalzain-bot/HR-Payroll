@@ -19,6 +19,11 @@ import {
   type MyConsent,
 } from "./meeting-consent";
 import type { Recording } from "./meeting-recording";
+import {
+  TRANSCRIPT_NOTE,
+  type Transcript,
+  type TranscriptSegment,
+} from "./meeting-transcript";
 
 const ID = "00000000-0000-4000-8000-000000000e01";
 const HOST = "00000000-0000-4000-8000-000000000e02";
@@ -52,6 +57,14 @@ const recording: Recording = { id: "00000000-0000-4000-8000-000000000e04",
   meetingId: ID, status: "stored", startedAt: AT,
   stoppedAt: "2026-03-02T06:25:00.000Z", stopReason: "host",
   participantCount: 2, durationSeconds: 1500, bytes: 240000 };
+
+const segment: TranscriptSegment = { index: 0, startMs: 1000,
+  endMs: 4000, speaker: { label: "Speaker ?", userId: null },
+  text: "We will send the plan on Thursday.", language: "en" };
+const transcript: Transcript = { id: "00000000-0000-4000-8000-000000000e05",
+  meetingId: ID, recordingId: recording.id, status: "done",
+  provider: "whisper-self-hosted", segments: [segment],
+  accuracyNote: TRANSCRIPT_NOTE, completedAt: AT };
 
 const providers: MeetingProviders = { media: "not-configured",
   recording: "not-configured", transcription: "not-configured",
@@ -94,6 +107,9 @@ export const MEETING_EXAMPLES: Readonly<Record<string, unknown>> = {
   Recording: recording,
   RecordingList: { items: [recording] },
   RecordingAudio: "(audio bytes)",
+  TranscriptSegment: segment,
+  Transcript: transcript,
+  SpeakerMapUpdate: { map: [{ label: "Speaker ?", userId: HOST }] },
   RoomState: roomState,
   LockRequest: { locked: true },
 };

@@ -37,4 +37,9 @@ export async function seedMeetingRows(admin: Db, c: string, user: string)
        status, started_by, started_at, participant_user_ids)
      VALUES ($1, $2, $3, 'seed', 'failed', $4, $5, ARRAY[$4]::uuid[])`,
     [rowId(c, "44"), c, m, user, AT]);
+  await admin.query(
+    `INSERT INTO meeting_transcripts (id, company_id, meeting_id,
+       recording_id, status, provider, created_by, created_at)
+     VALUES ($1, $2, $3, $4, 'failed', 'seed', $5, $6)`,
+    [rowId(c, "45"), c, m, rowId(c, "44"), user, AT]);
 }

@@ -8,7 +8,11 @@ export interface HttpRequest {
   url: string;
   headers: Record<string, string>;
   body?: string;
+  /** A binary body instead of `body` (Plan 14's audio upload). */
+  bodyBytes?: Uint8Array;
   timeoutMs: number;
+  /** Stop reading past this (default 64 KiB; transcripts need more). */
+  maxResponseBytes?: number;
   /** Connect to this address (the host's checked IP), not a new lookup. */
   pinAddress?: string;
 }

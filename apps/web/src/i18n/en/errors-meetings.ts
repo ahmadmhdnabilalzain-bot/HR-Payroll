@@ -30,4 +30,10 @@ export const meetingErrors = {
   RECORDING_NOT_STORED: "This recording is not available.",
   CONSENT_NOTICE_OUTDATED: "The recording notice has changed. Read it " +
     "again before you answer.",
+  TRANSCRIPTION_CONSENT_MISSING: "Not everyone in the recording has " +
+    "agreed to a transcript.",
+  TRANSCRIPT_EXISTS: "This recording already has a transcript.",
+  TRANSCRIPT_NOT_READY: "The transcript is not ready yet.",
+  SPEAKER_NOT_PARTICIPANT: "Only people in the recording can be named " +
+    "as speakers.",
 };

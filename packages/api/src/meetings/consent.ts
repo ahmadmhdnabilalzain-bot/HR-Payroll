@@ -14,6 +14,7 @@ import { audit } from "./meetings";
 import { activeRecording, meetingConsent } from "./recording-rows";
 import { settingsRow } from "./settings-row";
 import { stopActive } from "./stop";
+import { eraseDerived } from "./derived-erase";
 
 /** SHA-256 of the exact English and Arabic text the person was shown. */
 export const NOTICE_HASH = sha256Hex(canonicalJson({ en: CONSENT_NOTICE.en,
@@ -125,5 +126,6 @@ export async function putMyConsent(ctx: ReqCtx<ConsentUpdate>, id: string)
     err = await stopForMe(ctx, a);
     await eraseMine(ctx, a);
   }
+  await eraseDerived(ctx, a, withdrawn);
   return err !== null ? new Refuse(err) : myConsent(ctx, a);
 }

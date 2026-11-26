@@ -5,6 +5,8 @@ import { registerMeetingScheduleRoutes } from "./routes/meetings-schedule";
 import { registerMeetingRoomRoutes } from "./routes/meetings-room";
 import { registerMeetingRecordingRoutes } from
   "./routes/meetings-recording";
+import { registerMeetingTranscriptRoutes } from
+  "./routes/meetings-transcript";
 
 /** Plan 14 routes: in-app meetings (each task adds its file). */
 export function registerMeetingApp(app: App, deps: AppDeps): void {
@@ -12,4 +14,5 @@ export function registerMeetingApp(app: App, deps: AppDeps): void {
   registerMeetingScheduleRoutes(app, deps);
   registerMeetingRoomRoutes(app, deps);
   registerMeetingRecordingRoutes(app, deps);
+  registerMeetingTranscriptRoutes(app, deps);
 }

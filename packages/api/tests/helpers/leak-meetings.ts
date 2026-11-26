@@ -16,6 +16,8 @@ export const MEETING_ID_KIND: Record<string, string | null> = {
   // No recording exists here: 404 for everyone (Task 9's own leak
   // suite downloads a real one).
   downloadRecording: "meetingNoRecording",
+  // The leak meeting has no transcript: 404 for everyone.
+  getTranscript: "meetingNoRecording",
 };
 
 /** `{recordingId}` for routes that take one (an unknown id is 404). */

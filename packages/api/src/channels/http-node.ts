@@ -61,14 +61,15 @@ export function sendWith(requestFn: RequestFn, scheme: string) {
         timeout: r.timeoutMs, ...(r.pinAddress === undefined ? {}
           : { lookup: pinned(r.pinAddress) }) }, (res) => {
         const chunks: Buffer[] = [];
+        const max = r.maxResponseBytes ?? MAX_BODY;
         let size = 0;
         const finish = () => settle(() => resolve({
           status: res.statusCode ?? 0, headers: headersOf(res.headers),
           body: Buffer.concat(chunks).toString("utf8") }));
         res.on("data", (c: Buffer) => {
-          chunks.push(c.subarray(0, MAX_BODY - size));
+          chunks.push(c.subarray(0, max - size));
           size += c.length;
-          if (size >= MAX_BODY) {
+          if (size >= max) {
             finish();
             res.destroy();
           }
@@ -84,7 +85,8 @@ export function sendWith(requestFn: RequestFn, scheme: string) {
       req.on("timeout", () => req.destroy(new HttpFailure("TIMEOUT")));
       req.on("error", (e) => settle(() => reject(e instanceof HttpFailure
         ? e : failure(e))));
-      if (r.body !== undefined) req.write(r.body);
+      if (r.bodyBytes !== undefined) req.write(r.bodyBytes);
+      else if (r.body !== undefined) req.write(r.body);
       req.end();
     });
   };

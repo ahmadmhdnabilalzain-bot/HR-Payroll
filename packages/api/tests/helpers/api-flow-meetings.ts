@@ -2,6 +2,8 @@ import type { Hitter } from "./api-flow";
 import { roomName } from "../../src/meetings/room-name";
 import { collectRecordings } from "../../src/meetings/collect";
 import { jobs } from "./meeting-world";
+import { runTranscriptions } from "../../src/meetings/transcribe";
+import { SEGMENTS } from "./meeting-ai";
 import type { makeApp } from "./test-app";
 
 type Ctx = Awaited<ReturnType<typeof makeApp>>;
@@ -30,7 +32,20 @@ export async function meetingFlow(_ctx: Ctx, hit: Hitter,
   await hit("getMeetingCompliance", u.owner, c);
   await schedule(hit, u);
   await roomFlow(_ctx, hit, u);
-  await recordingFlow(_ctx, hit, u);
+  const rec = await recordingFlow(_ctx, hit, u);
+  await transcriptFlow(_ctx, hit, u, rec);
+}
+
+async function transcriptFlow(ctx: Ctx, hit: Hitter, u: MeetingFlowUsers,
+  rec: { id: string; recordingId: string }) {
+  const c = u.company;
+  ctx.meet.transcriber.script(SEGMENTS);
+  await hit("requestTranscript", u.owner, c, rec);
+  const j = jobs(ctx);
+  await runTranscriptions(j.enter, j.jobDeps);
+  await hit("getTranscript", u.emp, c, { id: rec.id });
+  await hit("putSpeakerMap", u.owner, c, { id: rec.id }, { map: [
+    { label: "Speaker ?", userId: u.empUserId }] });
 }
 
 const CONSENT = (record: boolean) => ({ noticeVersion: "meetings-consent-v1",

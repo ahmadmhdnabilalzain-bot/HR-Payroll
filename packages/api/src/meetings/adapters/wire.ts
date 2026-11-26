@@ -8,6 +8,7 @@ import type { MeetingConfig } from "../../config-meetings";
 import type { MeetingPorts } from "../ports";
 import { livekitMedia } from "./livekit";
 import { notConfiguredMeetingPorts } from "./not-configured";
+import { whisperHttpTranscriber } from "./whisper-http";
 
 /**
  * An adapter may be wired only when its register entry is done
@@ -46,6 +47,7 @@ export function buildMeetingPorts(cfg: MeetingConfig, d: WireDeps)
   }
   if (cfg.whisper !== null) {
     requireReady("whisper-self-hosted", d.register);
+    p.transcriber = whisperHttpTranscriber(cfg.whisper, d.http);
   }
   return p;
 }

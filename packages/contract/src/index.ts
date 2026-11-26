@@ -60,6 +60,7 @@ export * from "./meetings";
 export * from "./meeting-room";
 export * from "./meeting-consent";
 export * from "./meeting-recording";
+export * from "./meeting-transcript";
 export * from "./errors-meetings";
 export * from "./routes";
 export { ALL_ROLES, DECIDERS, OWNER, PAYROLL } from "./route-def";

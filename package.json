@@ -14,6 +14,7 @@
     "letters:sample": "tsx packages/api/src/letters/sample.ts",
     "api:purge-wfh": "tsx packages/api/src/main.ts purge-wfh",
     "api:sweep-files": "tsx packages/api/src/main.ts sweep-files",
+    "meetings:asr-eval": "tsx packages/api/src/meetings/asr-eval-cli.ts",
     "lines": "node scripts/check-line-length.mjs",
     "lines:test": "node --test scripts/*.test.mjs",
     "typecheck": "pnpm -r --if-present typecheck",

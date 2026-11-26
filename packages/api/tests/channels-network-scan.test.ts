@@ -42,8 +42,10 @@ describe("network modules", () => {
     const meet = files.filter((x) => x.rel.startsWith("meetings/"));
     expect(meet.length).toBeGreaterThan(5);
     for (const f of meet.filter((x) => FS.test(x.text))) {
+      // The evaluation CLI is a shell that reads a local corpus.
       expect(["meetings/adapters/livekit.ts",
-        "meetings/adapters/whisper-http.ts"]).toContain(f.rel);
+        "meetings/adapters/whisper-http.ts",
+        "meetings/asr-eval-cli.ts"]).toContain(f.rel);
     }
     for (const f of meet) expect(HTTP.test(f.text), f.rel).toBe(false);
   });

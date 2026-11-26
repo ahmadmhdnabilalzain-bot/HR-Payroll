@@ -37,7 +37,8 @@ describe("error mapping", () => {
 
 const SRC = join(import.meta.dirname, "..", "src");
 // letters/sample.ts is a shell too (`pnpm letters:sample`).
-const SHELL = new Set(["main.ts", "deps.ts", "letters/sample.ts"]);
+const SHELL = new Set(["main.ts", "deps.ts", "letters/sample.ts",
+  "meetings/asr-eval-cli.ts"]);
 const BANNED = [/new Date\(\)/, /Date\.now\(/, /randomUUID\(/,
   /process\.env/, /Math\.random\(/];
 

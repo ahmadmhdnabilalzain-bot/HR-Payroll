@@ -28,4 +28,10 @@ export const meetingErrors: Record<keyof typeof en, string> = {
   RECORDING_NOT_STORED: "هذا التسجيل غير متاح.",
   CONSENT_NOTICE_OUTDATED: "تغيّر إشعار التسجيل. اقرأه مرة أخرى قبل أن " +
     "تجيب.",
+  TRANSCRIPTION_CONSENT_MISSING: "لم يوافق جميع من في التسجيل على النص " +
+    "المكتوب.",
+  TRANSCRIPT_EXISTS: "يوجد نص مكتوب لهذا التسجيل بالفعل.",
+  TRANSCRIPT_NOT_READY: "النص المكتوب غير جاهز بعد.",
+  SPEAKER_NOT_PARTICIPANT: "يمكن تسمية المتحدثين من بين من في التسجيل " +
+    "فقط.",
 };

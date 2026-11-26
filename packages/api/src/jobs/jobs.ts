@@ -3,6 +3,7 @@ import { deliverDueWebhooks } from "../webhooks/deliver";
 import type { HandlerDeps } from "../deps";
 import type { Enter } from "../http/context";
 import { collectRecordings } from "../meetings/collect";
+import { runTranscriptions } from "../meetings/transcribe";
 
 /** One background job: run once per `main.ts jobs` call. */
 export interface Job {
@@ -22,6 +23,8 @@ export const JOBS: readonly Job[] = [
   { name: "channel-purge", run: purgeChannelState },
   { name: "meeting-recordings", run: async (enter, deps) =>
     ({ ...await collectRecordings(enter, deps) }) },
+  { name: "meeting-transcripts", run: async (enter, deps) =>
+    ({ ...await runTranscriptions(enter, deps) }) },
 ];
 
 /** Expired SSO states and old rate counters (review M9). */

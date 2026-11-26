@@ -30,7 +30,9 @@ describe("migrate", () => {
       writeFileSync(join(ok, "1399_late.sql"),
         "CREATE TABLE late_one (id int);");
       const applied = await migrate(db, ok);
-      expect(applied.at(-1)).toBe("1399_late.sql");
+      // Later plans (Plan 14: 1401 on) sort after it; order is checked
+      // below for every file.
+      expect(applied).toContain("1399_late.sql");
       expect(applied.indexOf("601_approvals.sql"))
         .toBeLessThan(applied.indexOf("1399_late.sql"));
       expect(applied).toEqual([...applied].sort(byNumber));
