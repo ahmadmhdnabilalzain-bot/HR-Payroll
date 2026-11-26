@@ -123,9 +123,16 @@ describe("corporate tax worksheet", () => {
       await put(c.body.id, inputs(), 0);
       const f = await asUser(ctx, s, s.owner)("POST",
         `${BASE}/${c.body.id}/finalise`);
-      const [row] = await ctx.deps.db.query<{ result_json: unknown }>(
-        "SELECT result_json FROM ct_worksheets WHERE id = $1", [c.body.id]);
-      expect(row?.result_json).toEqual(f.body.result);
+      // Sealed like the inputs (Ruling 14): the finalised row shows no
+      // figure in clear (re-review N1).
+      const rows = await ctx.deps.db.query(
+        "SELECT * FROM ct_worksheets WHERE id = $1", [c.body.id]);
+      const text = JSON.stringify(rows, (_k, v) =>
+        typeof v === "bigint" ? String(v) : v);
+      expect(f.body.result.taxableIncome).toBe("475000.00");
+      for (const x of ["475000", "2500000", "9000"]) {
+        expect(text, x).not.toContain(x);
+      }
       const g = await hr()("GET", `${BASE}/${c.body.id}`);
       expect(g.body.result).toEqual(f.body.result);
       const upd = withTenant(ctx.deps.db, { companyId: s.companyId,

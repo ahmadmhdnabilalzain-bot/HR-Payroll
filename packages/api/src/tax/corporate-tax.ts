@@ -24,6 +24,8 @@ import { parseSigned } from "./to-engine";
 type Ctx = ReqCtx<unknown, unknown, unknown, unknown>;
 const TABLE = "ct_worksheets";
 const COLUMN = "inputs_enc";
+/** The finalised result, sealed like the inputs (Ruling 14). */
+const RESULT = "result_enc";
 
 interface CtRow {
   id: string;
@@ -32,7 +34,7 @@ interface CtRow {
   status: CtWorksheet["status"];
   version: number;
   inputs_enc: string | null;
-  result_json: CtWorksheet["result"];
+  result_enc: string | null;
 }
 
 const ZERO: CtWorksheetInputs = { accountingProfit: "0.00",
@@ -75,7 +77,8 @@ async function view(ctx: Ctx, r: CtRow): Promise<CtWorksheet> {
       r.inputs_enc);
   return { id: r.id, periodStart: r.period_start, periodEnd: r.period_end,
     status: r.status, version: r.version, inputs,
-    result: r.status === "final" ? r.result_json
+    result: r.status === "final" ? await openJson<CtWorksheet["result"]>(
+      ctx, TABLE, RESULT, r.id, r.result_enc!)
       : inputs === null ? null : resultOf(r, inputs), note: CT_NOTE,
     disclaimer: TAX_NOT_ADVICE };
 }
@@ -184,9 +187,9 @@ export async function finaliseCt(ctx: ReqCtx<unknown, unknown,
   // The finalised figures are stored: a later pack or engine change
   // never alters a worksheet the owner finalised (review I5).
   await ctx.tx.query(`UPDATE ct_worksheets SET status = 'final',
-      result_json = $4, updated_at = $3 WHERE company_id = $1 AND id = $2`,
+      result_enc = $4, updated_at = $3 WHERE company_id = $1 AND id = $2`,
   [ctx.tenant!.companyId, r.id, ctx.deps.now().toISOString(),
-    JSON.stringify(resultOf(r, inputs))]);
+    await sealJson(ctx, TABLE, RESULT, r.id, resultOf(r, inputs))]);
   await vatAudit(ctx.tx, auditOf(ctx, "ct.worksheet.finalised",
     "ct-worksheet", r.id, {}));
   return getCt(ctx);
