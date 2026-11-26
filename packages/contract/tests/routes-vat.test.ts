@@ -13,6 +13,8 @@ export const VAT_ROUTE_IDS = [
   "listTaxCategories", "createTaxCategory", "updateTaxCategory",
   "listVatDocuments", "createVatDocument", "getVatDocument",
   "updateVatDocument", "voidVatDocument", "importExpenseVat", "checkTrn",
+  "listEmployeeExpenseCases", "getEmployeeExpenseAssessment",
+  "putEmployeeExpenseAssessment",
 ];
 
 const profile = {

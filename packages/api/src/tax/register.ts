@@ -1,5 +1,7 @@
 import type { AppDeps } from "../deps";
 import type { App } from "../http/context";
+import { registerVatEmployeeExpenseRoutes } from
+  "../routes/vat-employee-expense";
 import { registerVatLedgerRoutes } from "../routes/vat-ledger";
 import { registerVatSetupRoutes } from "../routes/vat-setup";
 
@@ -7,4 +9,5 @@ import { registerVatSetupRoutes } from "../routes/vat-setup";
 export function registerTaxApp(app: App, deps: AppDeps): void {
   registerVatSetupRoutes(app, deps);
   registerVatLedgerRoutes(app, deps);
+  registerVatEmployeeExpenseRoutes(app, deps);
 }

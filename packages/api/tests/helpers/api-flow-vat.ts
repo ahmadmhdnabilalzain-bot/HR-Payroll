@@ -30,6 +30,7 @@ export async function vatFlow(hit: Hitter, owner: string, c: string)
     { nameAr: null });
   await hit("listTaxCategories", owner, c);
   await ledger(hit, owner, c, cat.body.id);
+  await decision17(hit, owner, c);
 }
 
 async function ledger(hit: Hitter, owner: string, c: string,
@@ -51,4 +52,23 @@ async function ledger(hit: Hitter, owner: string, c: string,
   await hit("importExpenseVat", owner, c, {}, { from: "2025-10-01",
     to: "2025-12-31" });
   await hit("checkTrn", owner, c, {}, { trn: "100000000000003" });
+}
+
+/** A purchase category and document with a Decision 17 assessment. */
+async function decision17(hit: Hitter, owner: string, c: string)
+  : Promise<string> {
+  const cat = await hit("createTaxCategory", owner, c, {}, {
+    code: "std-purchases", name: "Purchases", nameAr: null,
+    treatment: "standard", direction: "purchase" });
+  const doc = await hit("createVatDocument", owner, c, {}, {
+    direction: "purchase", kind: "tax-invoice", documentNumber: "P-1",
+    issueDate: "2025-11-12", counterpartyName: "Supplier LLC",
+    counterpartyTrn: "100000000000029", categoryId: cat.body.id,
+    emirate: null, net: "100.00", vat: "5.00", claimedVat: "5.00" });
+  await hit("listEmployeeExpenseCases", owner, c);
+  const path = { id: doc.body.id };
+  await hit("putEmployeeExpenseAssessment", owner, c, path,
+    { case: "transport", attestations: { "free-to-employee": true } });
+  await hit("getEmployeeExpenseAssessment", owner, c, path);
+  return doc.body.id;
 }

@@ -5,4 +5,5 @@ export * from "./profile";
 export * from "./categories";
 export * from "./parameters";
 export * from "./ledger";
+export * from "./employee-expense";
 export { TAX_IDS } from "./examples";

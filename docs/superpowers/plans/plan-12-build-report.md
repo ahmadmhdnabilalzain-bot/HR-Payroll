@@ -12,6 +12,7 @@ Base: `deffc89` (api-plan-6) merged with
 | merge | Merge branch 'claude/quirky-wozniak-b7xkvr' | done |
 | 6 | `feat(api): VAT registry, profile, categories` | done |
 | 7 | `feat(api): VAT ledger and expense import` | done |
+| 8 | `feat(api): Decision 17 assessments` | done |
 
 ## Merge resolution
 

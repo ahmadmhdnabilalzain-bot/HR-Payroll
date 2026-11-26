@@ -18,6 +18,11 @@ import {
   VatDocumentUpdate,
   VatDocumentVoid,
 } from "./tax/ledger";
+import {
+  EmployeeExpenseAssessmentPut,
+  EmployeeExpenseAssessmentView,
+  EmployeeExpenseCatalogue,
+} from "./tax/employee-expense";
 import { TaxParameters } from "./tax/parameters";
 import { TaxProfile, TaxProfileUpdate } from "./tax/profile";
 
@@ -66,6 +71,20 @@ const LEDGER: readonly RouteDef[] = [
     response: TrnCheck }),
 ];
 
+/** Task 8: Decision 17 conditions on purchase documents. */
+const DEC17: readonly RouteDef[] = [
+  ten(PAYROLL, { id: "listEmployeeExpenseCases", method: "GET",
+    path: "/v1/vat/employee-expense-cases",
+    response: EmployeeExpenseCatalogue }),
+  ten(PAYROLL, { id: "getEmployeeExpenseAssessment", method: "GET",
+    path: "/v1/vat/documents/{id}/employee-expense", ...one,
+    response: EmployeeExpenseAssessmentView }),
+  ten(PAYROLL, { id: "putEmployeeExpenseAssessment", method: "PUT",
+    path: "/v1/vat/documents/{id}/employee-expense", ...one,
+    body: EmployeeExpenseAssessmentPut,
+    response: EmployeeExpenseAssessmentView }),
+];
+
 /**
  * Plan 12: VAT, corporate tax and e-invoicing. Owner and hr only; no
  * DELETE route (removal is a status).
@@ -73,4 +92,5 @@ const LEDGER: readonly RouteDef[] = [
 export const VAT_ROUTES: readonly RouteDef[] = [
   ...SETUP,
   ...LEDGER,
+  ...DEC17,
 ];

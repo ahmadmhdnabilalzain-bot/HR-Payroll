@@ -28,4 +28,9 @@ export async function seedTaxRows(admin: Db, c: string, user: string)
        '2026-02-01', 'Buyer', $3, 'standard', 'DU', 0, 0, 'manual',
        'active', '[]', $4, $5, $5)`,
     [rowId(c, "d2"), c, rowId(c, "d1"), user, AT]);
+  await admin.query(
+    `INSERT INTO employee_expense_vat (company_id, document_id, case_code,
+       attestations, expense_date, outcome, result, assessed_by,
+       assessed_at) VALUES ($1, $2, 'parking', '{}', '2026-02-01',
+       'not-assessed', '{}', $3, $4)`, [c, rowId(c, "d2"), user, AT]);
 }
