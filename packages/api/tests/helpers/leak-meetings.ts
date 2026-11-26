@@ -11,9 +11,18 @@ export const MEETING_ID_KIND: Record<string, string | null> = {
   getMeeting: "meeting",
   getMeetingInvite: "meeting",
   getMeetingRoom: "meeting",
+  getMyConsent: "meeting",
+  listRecordings: "meeting",
+  // No recording exists here: 404 for everyone (Task 9's own leak
+  // suite downloads a real one).
+  downloadRecording: "meetingNoRecording",
 };
 
+/** `{recordingId}` for routes that take one (an unknown id is 404). */
+export const NO_RECORDING = "00000000-0000-4000-8000-00000000beef";
+
 /** The seeded meeting's organiser and participant only. */
-export function meetingVisible(role: string): boolean {
+export function meetingVisible(role: string, kind = "meeting"): boolean {
+  if (kind === "meetingNoRecording") return false;
   return role === "manager" || role === "employee";
 }

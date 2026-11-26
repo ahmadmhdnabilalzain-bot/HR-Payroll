@@ -22,4 +22,12 @@ export const meetingErrors = {
   CANNOT_ACT_ON_HOST: "You cannot do this to the host.",
   MEDIA_PROVIDER_FAILED: "The meeting service did not respond. Try " +
     "again.",
+  RECORDING_MODE_OFF: "This meeting was set up without recording.",
+  RECORDING_CONSENT_MISSING: "Not everyone in the meeting has agreed to " +
+    "be recorded.",
+  RECORDING_ACTIVE: "A recording is already running.",
+  RECORDING_NOT_ACTIVE: "No recording is running.",
+  RECORDING_NOT_STORED: "This recording is not available.",
+  CONSENT_NOTICE_OUTDATED: "The recording notice has changed. Read it " +
+    "again before you answer.",
 };

@@ -36,6 +36,7 @@ import { seedHr, type HrSeeded } from "./helpers/seed-hr";
 import {
   MEETING_ID_KIND,
   meetingVisible,
+  NO_RECORDING,
 } from "./helpers/leak-meetings";
 import { seedMeeting } from "./helpers/seed-meetings";
 
@@ -110,7 +111,9 @@ function seesClaimsOf(role: Role, t: Target): boolean {
 
 /** Which targets a role may open on an employee or payslip route. */
 function visible(role: Role, t: Target | null, kind: Kind): boolean {
-  if (kind === "meeting") return meetingVisible(role);
+  if (kind === "meeting" || kind === "meetingNoRecording") {
+    return meetingVisible(role, kind);
+  }
   if (kind !== null && HR_KINDS.includes(kind)) return hrVisible(role, kind);
   if (t === null) return true;
   if (kind === "claim" || kind === "receipt") return seesClaimsOf(role, t);
@@ -187,14 +190,15 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
     : kind === "receipt" ? TARGETS.map((t) => [t, exp.receipts[t]])
     : kind === "timesheet" ? TARGETS.map((t) => [t, sheets[t]])
     : kind === "leaveType" ? [[null, leaveTypeId]]
-    : kind === "meeting" ? [[null, meetingId]]
+    : kind === "meeting" || kind === "meetingNoRecording"
+      ? [[null, meetingId]]
     : kind !== null ? [[null, hrIdFor(kind, hr)]] : [[null, null]];
   /** `employeeQuery` routes take the id as `?employeeId=`. */
   const path = (r: RouteDef, id: string | null) =>
     ID_KIND[r.id] === "employeeQuery"
       ? `${r.path}?from=2026-03-01&to=2026-03-01&employeeId=${id}`
       : (id === null ? r.path : r.path.replace("{id}", id)
-        .replace("{index}", "0")) +
+        .replace("{index}", "0").replace("{recordingId}", NO_RECORDING)) +
         (r.id === "expensePayouts" ? `?payRunId=${runId}`
           : QUERY[r.id] ?? "");
 

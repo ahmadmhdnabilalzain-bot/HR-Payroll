@@ -8,6 +8,8 @@ import { COMPANY_A, seedTwoCompanies } from "./helpers/test-db";
 import { pgConcurrencyCases } from "./helpers/pg-concurrency";
 import { pgTimeConcurrencyCases } from "./helpers/pg-concurrency-time";
 import { pgHrConcurrencyCases } from "./helpers/pg-concurrency-hr";
+import { pgMeetingConcurrencyCases } from
+  "./helpers/pg-concurrency-meetings";
 import { recorder, runFlow, type Hit } from "./helpers/api-flow";
 import { makeApp } from "./helpers/test-app";
 
@@ -77,5 +79,6 @@ describe.skipIf(!ADMIN_URL)("real PostgreSQL, non-superuser runtime", () => {
     pgConcurrencyCases(() => freshPgPair(10));
     pgTimeConcurrencyCases(() => freshPgPair(10));
     pgHrConcurrencyCases(() => freshPgPair(10));
+    pgMeetingConcurrencyCases(() => freshPgPair(10));
   });
 });

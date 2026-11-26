@@ -6,6 +6,7 @@ import { audit } from "./meetings";
 import { mediaError } from "./outcome";
 import type { MediaOutcome, MeetingRole } from "./ports";
 import { roomStateOf } from "./room";
+import { addToActive } from "./recording-rows";
 
 interface Target { userId: string; role: MeetingRole;
   status: ParticipantStatus }
@@ -57,6 +58,7 @@ export async function admit(ctx: ReqCtx, id: string, userId: string,
   if (t.status !== "waiting") throw new ApiError("PARTICIPANT_NOT_WAITING");
   await check(ctx, a, userId);
   await setTarget(ctx, a, userId, "admitted");
+  await addToActive(ctx.tx, a.meeting.company_id, id, userId);
   await audit(ctx, "meeting.admitted", id, { targetUserId: userId });
   return reply(ctx, a);
 }

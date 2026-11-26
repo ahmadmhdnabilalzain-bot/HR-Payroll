@@ -27,4 +27,14 @@ export async function seedMeetingRows(admin: Db, c: string, user: string)
     `INSERT INTO meeting_joins (id, company_id, meeting_id, user_id, role,
        issued_at, expires_at) VALUES ($1, $2, $3, $4, 'host', $5, $5)`,
     [rowId(c, "42"), c, m, user, AT]);
+  await admin.query(
+    `INSERT INTO meeting_consents (id, company_id, meeting_id, user_id,
+       purpose, action, notice_version, notice_hash, at)
+     VALUES ($1, $2, $3, $4, 'record', 'granted', 'meetings-consent-v1',
+       $5, $6)`, [rowId(c, "43"), c, m, user, "a".repeat(64), AT]);
+  await admin.query(
+    `INSERT INTO meeting_recordings (id, company_id, meeting_id, provider,
+       status, started_by, started_at, participant_user_ids)
+     VALUES ($1, $2, $3, 'seed', 'failed', $4, $5, ARRAY[$4]::uuid[])`,
+    [rowId(c, "44"), c, m, user, AT]);
 }

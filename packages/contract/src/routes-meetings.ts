@@ -18,6 +18,13 @@ import {
   RoomState,
 } from "./meeting-room";
 import { IdParams, NoContent } from "./primitives";
+import { ConsentUpdate, MyConsent } from "./meeting-consent";
+import {
+  Recording,
+  RecordingAudio,
+  RecordingList,
+  RecordingParams,
+} from "./meeting-recording";
 import {
   ALL_ROLES,
   OWNER,
@@ -94,6 +101,31 @@ const ROOM: readonly RouteDef[] = [
 ];
 
 /**
+ * Task 5: each person's own consent and consent-gated audio recording.
+ * Downloads need MFA and are attachments only.
+ */
+const RECORDING: readonly RouteDef[] = [
+  ten(ALL_ROLES, { id: "getMyConsent", method: "GET",
+    path: "/v1/meetings/{id}/consent", ...one, response: MyConsent }),
+  ten(ALL_ROLES, { id: "putMyConsent", method: "PUT",
+    path: "/v1/meetings/{id}/consent", ...one, body: ConsentUpdate,
+    response: MyConsent }),
+  ten(ALL_ROLES, { id: "startRecording", method: "POST",
+    path: "/v1/meetings/{id}/recording/start", ...one,
+    response: Recording }),
+  ten(ALL_ROLES, { id: "stopRecording", method: "POST",
+    path: "/v1/meetings/{id}/recording/stop", ...one,
+    response: Recording }),
+  ten(ALL_ROLES, { id: "listRecordings", method: "GET",
+    path: "/v1/meetings/{id}/recordings", ...one,
+    response: RecordingList }),
+  ten(ALL_ROLES, { id: "downloadRecording", method: "GET",
+    path: "/v1/meetings/{id}/recordings/{recordingId}/audio",
+    params: RecordingParams, response: RecordingAudio,
+    contentType: "binary", mfa: true }),
+];
+
+/**
  * Plan 14: in-app meetings. No route is callable with an API key (none
  * is in API_KEY_SCOPES) and none is DELETE.
  */
@@ -101,4 +133,5 @@ export const MEETING_ROUTES: readonly RouteDef[] = [
   ...SETTINGS,
   ...SCHEDULE,
   ...ROOM,
+  ...RECORDING,
 ];

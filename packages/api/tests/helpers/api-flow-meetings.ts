@@ -1,5 +1,7 @@
 import type { Hitter } from "./api-flow";
 import { roomName } from "../../src/meetings/room-name";
+import { collectRecordings } from "../../src/meetings/collect";
+import { jobs } from "./meeting-world";
 import type { makeApp } from "./test-app";
 
 type Ctx = Awaited<ReturnType<typeof makeApp>>;
@@ -28,6 +30,42 @@ export async function meetingFlow(_ctx: Ctx, hit: Hitter,
   await hit("getMeetingCompliance", u.owner, c);
   await schedule(hit, u);
   await roomFlow(_ctx, hit, u);
+  await recordingFlow(_ctx, hit, u);
+}
+
+const CONSENT = (record: boolean) => ({ noticeVersion: "meetings-consent-v1",
+  purposes: { record, transcribe: record, summarise: record } });
+
+/** A recorded meeting; returns its id and the stored recording's id. */
+export async function recordingFlow(ctx: Ctx, hit: Hitter,
+  u: MeetingFlowUsers): Promise<{ id: string; recordingId: string }> {
+  const c = u.company;
+  const startsAt = new Date(ctx.clock.now.getTime() + 5 * 60_000)
+    .toISOString();
+  const m = await hit("createMeeting", u.owner, c, {}, { title: "Rec",
+    startsAt, durationMinutes: 30, participantUserIds: [u.empUserId],
+    recordingMode: "with-consent", lobby: false });
+  const id = m.body.id as string;
+  await hit("joinMeeting", u.owner, c, { id });
+  await hit("joinMeeting", u.emp, c, { id });
+  await hit("putMyConsent", u.owner, c, { id }, CONSENT(true));
+  await hit("putMyConsent", u.emp, c, { id }, CONSENT(true));
+  await hit("getMyConsent", u.emp, c, { id });
+  const r = await hit("startRecording", u.owner, c, { id });
+  await hit("stopRecording", u.owner, c, { id });
+  // The fake provider's newest recording is this one.
+  const pid = [...ctx.meet.media.recordings.keys()].at(-1)!;
+  const e = { kind: "recording-ended", eventId: `flow-${r.body.id}`,
+    room: roomName(c, id), providerRecordingId: pid, at: startsAt };
+  const signed = ctx.meet.media.event(e as never);
+  await hit("mediaWebhook", null, null, {}, e,
+    { headers: { authorization: signed.authorization } });
+  const j = jobs(ctx);
+  await collectRecordings(j.enter, j.jobDeps);
+  await hit("listRecordings", u.emp, c, { id });
+  await hit("downloadRecording", u.owner, c, { id,
+    recordingId: r.body.id });
+  return { id, recordingId: r.body.id as string };
 }
 
 async function roomFlow(ctx: Ctx, hit: Hitter, u: MeetingFlowUsers) {

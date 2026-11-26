@@ -21,4 +21,11 @@ export const meetingErrors: Record<keyof typeof en, string> = {
   PARTICIPANT_NOT_WAITING: "هذا الشخص ليس في غرفة الانتظار.",
   CANNOT_ACT_ON_HOST: "لا يمكنك القيام بهذا تجاه المضيف.",
   MEDIA_PROVIDER_FAILED: "لم تستجب خدمة الاجتماعات. حاول مرة أخرى.",
+  RECORDING_MODE_OFF: "تم إعداد هذا الاجتماع دون تسجيل.",
+  RECORDING_CONSENT_MISSING: "لم يوافق جميع الحاضرين على التسجيل.",
+  RECORDING_ACTIVE: "يوجد تسجيل قيد التشغيل بالفعل.",
+  RECORDING_NOT_ACTIVE: "لا يوجد تسجيل قيد التشغيل.",
+  RECORDING_NOT_STORED: "هذا التسجيل غير متاح.",
+  CONSENT_NOTICE_OUTDATED: "تغيّر إشعار التسجيل. اقرأه مرة أخرى قبل أن " +
+    "تجيب.",
 };

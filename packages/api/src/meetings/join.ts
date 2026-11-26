@@ -7,6 +7,7 @@ import { audit } from "./meetings";
 import { assertMeetingsOn } from "./gate";
 import { grantFor, joinWindow } from "./grants";
 import { mustOk } from "./outcome";
+import { addToActive } from "./recording-rows";
 import { endsAt } from "./view";
 
 const WAIT_LOBBY: JoinResult = { state: "waiting", reason: "lobby" };
@@ -61,6 +62,9 @@ async function admitted(ctx: ReqCtx, a: Access): Promise<JoinResult> {
   const expiresAt = new Date(now.getTime() + g.ttlSeconds * 1000)
     .toISOString();
   if (a.status !== "admitted") await setStatus(ctx, a, "admitted", null);
+  // Only reached past the consent check: they joined with consent.
+  await addToActive(ctx.tx, a.meeting.company_id, a.meeting.id,
+    ctx.user!.id);
   await ctx.tx.query(
     `INSERT INTO meeting_joins (id, company_id, meeting_id, user_id, role,
        issued_at, expires_at) VALUES ($1, $2, $3, $4, $5, $6, $7)`,

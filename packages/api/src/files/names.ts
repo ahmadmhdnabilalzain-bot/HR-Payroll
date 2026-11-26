@@ -24,7 +24,9 @@ export function safeFileName(name: string): string {
 }
 
 const EXT: Record<string, string> = { "application/pdf": "pdf",
-  "image/png": "png", "image/jpeg": "jpg" };
+  "image/png": "png", "image/jpeg": "jpg",
+  // Plan 14: meeting recordings (audio only).
+  "audio/ogg": "ogg", "audio/mp4": "m4a" };
 
 /**
  * The name with its extension replaced by (or given) the one for the

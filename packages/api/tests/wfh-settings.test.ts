@@ -115,7 +115,9 @@ describe("wfh settings and notice", () => {
       // Plan 7: a company library document's title.
       "library_documents.title", "library_documents.title_ar",
       // Plan 14: a meeting's sealed title (what the meeting is called).
-      "meetings.title_enc"]);
+      "meetings.title_enc",
+      // Plan 14: a meeting recording's audio MIME type (audio only).
+      "meeting_recordings.content_type"]);
     const cols = await ctx.deps.db.query<{ table_name: string;
       column_name: string }>(`SELECT table_name, column_name
       FROM information_schema.columns

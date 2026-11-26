@@ -14,6 +14,8 @@ const MEETING_ROUTE_IDS = [
   "joinMeeting", "getMeetingRoom", "admitParticipant", "denyParticipant",
   "removeParticipant", "muteParticipant", "muteAll", "lockMeeting",
   "endMeeting", "leaveMeeting", "mediaWebhook",
+  "getMyConsent", "putMyConsent", "startRecording", "stopRecording",
+  "listRecordings", "downloadRecording",
 ];
 
 /** Public meeting routes (signed by the provider). */

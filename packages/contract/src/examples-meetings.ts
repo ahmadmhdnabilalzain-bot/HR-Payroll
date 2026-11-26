@@ -13,6 +13,12 @@ import {
 } from "./meeting-settings";
 import type { Meeting, MeetingListItem } from "./meetings";
 import type { RoomState } from "./meeting-room";
+import {
+  CONSENT_NOTICE,
+  RECORDING_BANNER,
+  type MyConsent,
+} from "./meeting-consent";
+import type { Recording } from "./meeting-recording";
 
 const ID = "00000000-0000-4000-8000-000000000e01";
 const HOST = "00000000-0000-4000-8000-000000000e02";
@@ -36,6 +42,16 @@ const roomState: RoomState = { meetingId: ID, status: "live",
   banner: null, me: { role: "host", status: "admitted" },
   participants: meeting.participants,
   lobby: [{ userId: GUEST, displayName: "Omar", since: AT }] };
+
+const consent: MyConsent = { meetingId: ID,
+  noticeVersion: CONSENT_NOTICE.version,
+  purposes: { record: true, transcribe: true, summarise: false },
+  updatedAt: AT, notice: CONSENT_NOTICE, retentionDays: 30 };
+
+const recording: Recording = { id: "00000000-0000-4000-8000-000000000e04",
+  meetingId: ID, status: "stored", startedAt: AT,
+  stoppedAt: "2026-03-02T06:25:00.000Z", stopReason: "host",
+  participantCount: 2, durationSeconds: 1500, bytes: 240000 };
 
 const providers: MeetingProviders = { media: "not-configured",
   recording: "not-configured", transcription: "not-configured",
@@ -70,7 +86,14 @@ export const MEETING_EXAMPLES: Readonly<Record<string, unknown>> = {
   JoinResult: { state: "admitted", serverUrl: "wss://media.example.test",
     token: "eyJ.example.token", expiresAt: "2026-03-02T06:10:00.000Z",
     role: "host" },
-  RecordingBanner: { en: "Recording.", ar: "تسجيل.", arReviewed: false },
+  RecordingBanner: RECORDING_BANNER,
+  ConsentNotice: CONSENT_NOTICE,
+  MyConsent: consent,
+  ConsentUpdate: { noticeVersion: CONSENT_NOTICE.version,
+    purposes: { record: true, transcribe: false, summarise: false } },
+  Recording: recording,
+  RecordingList: { items: [recording] },
+  RecordingAudio: "(audio bytes)",
   RoomState: roomState,
   LockRequest: { locked: true },
 };

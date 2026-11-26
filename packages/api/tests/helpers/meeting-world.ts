@@ -1,4 +1,6 @@
 import { withTenant } from "../../src/db/tenant";
+import type { HandlerDeps } from "../../src/deps";
+import type { Enter } from "../../src/http/context";
 import { fakeMeetings, type FakeMeetingOpts } from "./fake-meetings";
 import { member, seedCompany, type Seeded, type SeedUser } from "./seed";
 import { seedMeeting, type MeetingOpts } from "./seed-meetings";
@@ -37,6 +39,17 @@ export async function meetingWorld(o: MeetingOpts & FakeMeetingOpts &
   const actions = async (action: string) => rows<{ data: unknown }>(
     "SELECT data FROM audit_events WHERE action = $1 ORDER BY seq",
     [action]);
+  const consent = (w: Who, record: boolean, transcribe = false,
+    summarise = false) => as(w, "PUT", "consent", {
+    noticeVersion: "meetings-consent-v1",
+    purposes: { record, transcribe, summarise } });
   return { ctx, s: s as Seeded, meetingId, start, third, as, at, toStart,
-    rows, actions, meet: ctx.meet };
+    rows, actions, consent, meet: ctx.meet, ...jobs(ctx) };
+}
+
+/** Background jobs as `main.ts jobs` runs them (enter, deps). */
+export function jobs(ctx: Ctx) {
+  const enter: Enter = (t, fn) => withTenant(ctx.deps.db, t, fn);
+  const { db: _db, ...deps } = ctx.deps;
+  return { enter, jobDeps: deps as HandlerDeps };
 }
