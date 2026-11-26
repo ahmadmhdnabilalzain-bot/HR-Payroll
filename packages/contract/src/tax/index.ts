@@ -7,4 +7,5 @@ export * from "./parameters";
 export * from "./ledger";
 export * from "./employee-expense";
 export * from "./returns";
+export * from "./corporate-tax";
 export { TAX_IDS } from "./examples";

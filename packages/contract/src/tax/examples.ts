@@ -1,3 +1,4 @@
+import { CT_EXAMPLES } from "./examples-ct";
 import {
   DEC17_NOTE,
   TAX_NOT_ADVICE,
@@ -128,6 +129,7 @@ const RETURN_EXAMPLES = {
 /** One valid example per Plan 12 response schema. */
 export const TAX_EXAMPLES: Readonly<Record<string, unknown>> = {
   ...RETURN_EXAMPLES,
+  ...CT_EXAMPLES,
   ConditionView: condition,
   CaseView: caseView,
   EmployeeExpenseCatalogue: { cases: [caseView], note: DEC17_NOTE },

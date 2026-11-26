@@ -8,7 +8,8 @@ import type { Clock } from "./test-app";
  * route (all are owner and hr only, so manager and employee get 403
  * before any lookup) and the query strings they need.
  */
-export type VatKind = "vatDocument" | "vatPurchase" | "vatReturn";
+export type VatKind = "vatDocument" | "vatPurchase" | "vatReturn" |
+  "ctWorksheet";
 
 export const VAT_ID_KIND: Record<string, VatKind | null> = {
   getVatParameters: null, getTaxProfile: null, listTaxCategories: null,
@@ -18,6 +19,7 @@ export const VAT_ID_KIND: Record<string, VatKind | null> = {
   listVatPeriods: null, getVatReturn: "vatReturn",
   getVatReturnChecklist: "vatReturn", exportVatReturn: "vatReturn",
   exportVatReturnDocuments: "vatReturn",
+  listCtWorksheets: null, getCtWorksheet: "ctWorksheet",
 };
 
 export const VAT_QUERY: Record<string, string> = {
@@ -50,5 +52,8 @@ export async function seedLeakVat(ctx: { app: App; clock: Clock },
     { case: "transport", attestations: {} }));
   const ret = await must(hr("POST", "/v1/vat/returns",
     { periodStart: "2025-10-01" }));
-  return { vatDocument: doc.id, vatPurchase: buy.id, vatReturn: ret.id };
+  const ct = await must(hr("POST", "/v1/corporate-tax/worksheets",
+    { periodStart: "2026-01-01", periodEnd: "2026-12-31" }));
+  return { vatDocument: doc.id, vatPurchase: buy.id, vatReturn: ret.id,
+    ctWorksheet: ct.id };
 }

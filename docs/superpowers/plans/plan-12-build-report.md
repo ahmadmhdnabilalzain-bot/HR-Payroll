@@ -14,6 +14,7 @@ Base: `deffc89` (api-plan-6) merged with
 | 7 | `feat(api): VAT ledger and expense import` | done |
 | 8 | `feat(api): Decision 17 assessments` | done |
 | 9 | `feat(api): VAT returns, export, checklist` | done |
+| 10 | `feat(api): corporate tax worksheet` | done |
 
 ## Merge resolution
 

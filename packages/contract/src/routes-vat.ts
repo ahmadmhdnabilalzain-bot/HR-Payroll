@@ -23,6 +23,12 @@ import {
   EmployeeExpenseAssessmentView,
   EmployeeExpenseCatalogue,
 } from "./tax/employee-expense";
+import {
+  CtWorksheet,
+  CtWorksheetCreate,
+  CtWorksheetList,
+  CtWorksheetUpdate,
+} from "./tax/corporate-tax";
 import { TaxParameters } from "./tax/parameters";
 import {
   DocumentRegister,
@@ -126,6 +132,24 @@ const RETURNS: readonly RouteDef[] = [
     response: DocumentRegister, mfa: true, contentType: csv }),
 ];
 
+/** Task 10: corporate tax worksheets. */
+const CT: readonly RouteDef[] = [
+  ten(PAYROLL, { id: "listCtWorksheets", method: "GET",
+    path: "/v1/corporate-tax/worksheets", response: CtWorksheetList }),
+  ten(PAYROLL, { id: "createCtWorksheet", method: "POST",
+    path: "/v1/corporate-tax/worksheets", body: CtWorksheetCreate,
+    response: CtWorksheet, status: 201 }),
+  ten(PAYROLL, { id: "getCtWorksheet", method: "GET",
+    path: "/v1/corporate-tax/worksheets/{id}", ...one,
+    response: CtWorksheet }),
+  ten(PAYROLL, { id: "updateCtWorksheet", method: "PUT",
+    path: "/v1/corporate-tax/worksheets/{id}", ...one,
+    body: CtWorksheetUpdate, response: CtWorksheet }),
+  ten(OWNER, { id: "finaliseCtWorksheet", method: "POST",
+    path: "/v1/corporate-tax/worksheets/{id}/finalise", ...one,
+    response: CtWorksheet, mfa: true }),
+];
+
 /**
  * Plan 12: VAT, corporate tax and e-invoicing. Owner and hr only; no
  * DELETE route (removal is a status).
@@ -135,4 +159,5 @@ export const VAT_ROUTES: readonly RouteDef[] = [
   ...LEDGER,
   ...DEC17,
   ...RETURNS,
+  ...CT,
 ];

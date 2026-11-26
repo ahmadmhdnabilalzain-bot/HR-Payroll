@@ -32,6 +32,23 @@ export async function vatFlow(hit: Hitter, owner: string, c: string)
   await ledger(hit, owner, c, cat.body.id);
   await decision17(hit, owner, c);
   await returns(hit, owner, c);
+  await corporateTax(hit, owner, c);
+}
+
+async function corporateTax(hit: Hitter, owner: string, c: string)
+  : Promise<void> {
+  const w = await hit("createCtWorksheet", owner, c, {},
+    { periodStart: "2026-01-01", periodEnd: "2026-12-31" });
+  const id = { id: w.body.id };
+  await hit("updateCtWorksheet", owner, c, id, { expectedVersion: 0,
+    inputs: { accountingProfit: "100000.00", adjustments: [],
+      revenue: "2000000.00", sbr: { elected: false,
+        revenueWithinThresholdInPriorPeriods: null,
+        qualifyingFreeZoneOrMneMember: null },
+      sbrLastPeriodEndOverride: null } });
+  await hit("getCtWorksheet", owner, c, id);
+  await hit("listCtWorksheets", owner, c);
+  await hit("finaliseCtWorksheet", owner, c, id);
 }
 
 /** Q4 2025 (the flow clock is March 2026): compute, file, export. */

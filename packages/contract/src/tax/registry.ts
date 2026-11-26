@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import * as categories from "./categories";
+import * as ct from "./corporate-tax";
 import * as d17 from "./employee-expense";
 import * as ledger from "./ledger";
 import * as parameters from "./parameters";
@@ -22,6 +23,9 @@ const NAMES: [Record<string, unknown>, string[]][] = [
     "VatPeriodList", "VatReturn", "VatReturnCompute", "MarkFiled",
     "Vat201Export", "RegisterRow", "DocumentRegister", "ChecklistItem",
     "UploadChecklist"]],
+  [ct, ["CtAdjustment", "CtWorksheetInputs", "CtWorksheetCreate",
+    "CtRule", "CtResult", "CtWorksheet", "CtWorksheetList",
+    "CtWorksheetUpdate"]],
 ];
 
 export const TAX_SCHEMAS: Readonly<Record<string, z.ZodType>> =
