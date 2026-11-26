@@ -254,7 +254,12 @@ describe("VAT 201 boxes", () => {
     const r = computeVat201(input([doc({ net: 1n })])).value;
     expect(r.warnings[0]).toEqual({ code: "LAYOUT_FROM_2021_GUIDE",
       box: null, periodStart: null });
-    expect(r.notComputed).toHaveLength(2);
+    expect(r.notComputed).toHaveLength(7);
+    const text = r.notComputed.join(" ").toLowerCase();
+    for (const word of ["apportionment", "bad debt", "designated zone",
+      "profit margin", "capital assets"]) {
+      expect(text, word).toContain(word);
+    }
   });
   it("trace_one_line_per_box", () => {
     const t = computeVat201(input([doc({ net: 100n, vat: 5n })])).trace;

@@ -32,6 +32,12 @@ const NOT_COMPUTED = [
   "Additional Reporting Requirements section (not read)",
   "Tax refunds to tourists and imported goods figures come from the " +
     "FTA; they are entered, not computed",
+  "Partial exemption and input tax apportionment: the claimed VAT the " +
+    "company enters must already reflect them",
+  "Bad debt relief adjustments",
+  "Designated zone rules",
+  "The profit margin scheme",
+  "The capital assets scheme",
 ];
 
 const NULL_FIG: BoxFigure = { amount: null, vat: null, adjustment: null };
