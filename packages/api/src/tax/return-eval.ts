@@ -94,6 +94,7 @@ export interface ReturnRow {
   inputs: VatReturnInputs;
   result: ReturnResult;
   snapshot_hash: string;
+  document_ids: string[];
   filed_on: string | null;
   fta_reference: string | null;
   marked_by: string | null;

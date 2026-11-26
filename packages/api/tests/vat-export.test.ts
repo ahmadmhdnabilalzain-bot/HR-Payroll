@@ -68,6 +68,25 @@ describe("VAT export and checklist", () => {
       x.documentNumber === "S-1").box).toBe("1");
   });
 
+  it("a stale draft is not exported; the register is the return's (I4)",
+    async () => {
+      const w = await returnsWorld("exs");
+      const c = await w.completeQ3();
+      await w.hr("POST", "/v1/vat/documents", purchase(
+        w.v.categories.stdPurchases, { documentNumber: "P-late",
+          issueDate: "2026-09-02", claimedVat: "5.00" }));
+      for (const p of ["export", "documents", "export?format=csv"]) {
+        const r = await w.hr("GET", `/v1/vat/returns/${c.body.id}/${p}`);
+        expect(r.status, p).toBe(409);
+        expect(r.body.error.code, p).toBe("RETURN_STALE");
+      }
+      const again = await w.completeQ3();
+      const reg = await w.hr("GET",
+        `/v1/vat/returns/${again.body.id}/documents`);
+      expect(reg.body.rows).toHaveLength(again.body.documentCount);
+      expect(reg.body.rows).toHaveLength(3);
+    });
+
   it("export_needs_mfa", async () => {
     const w = await returnsWorld("exm");
     const c = await w.completeQ3();
