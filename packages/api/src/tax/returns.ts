@@ -9,6 +9,7 @@ import { requireVatProfile, type VatProfile } from "./profile";
 import {
   DEFAULT_INPUTS,
   evaluate,
+  isStale,
   loadReturnRow,
   toVatReturn,
   type Evaluated,
@@ -165,6 +166,8 @@ export async function markFiled(ctx: ReqCtx<{ filedOn: string;
 
 export async function getReturn(ctx: ReqCtx<unknown, unknown,
   { id: string }>): Promise<VatReturn> {
-  return toVatReturn(await loadReturnRow(ctx.tx, ctx.tenant!.companyId,
-    ctx.params.id));
+  const c = ctx.tenant!.companyId;
+  const row = await loadReturnRow(ctx.tx, c, ctx.params.id);
+  const profile = await requireVatProfile(ctx.tx, c);
+  return toVatReturn(row, await isStale(ctx.tx, c, profile, row));
 }

@@ -7,11 +7,12 @@ import { CsvReply, type ReqCtx } from "../http/context";
 import { auditOf, vatAudit } from "./audit";
 import { uploadChecklist } from "./checklist";
 import { dueRule } from "./periods";
+import { requireVatProfile } from "./profile";
 import type { Db } from "../db/db";
 import { ApiError } from "../http/errors";
 import type { DocRow } from "./ledger-read";
 import {
-  evaluate,
+  isStale,
   loadReturnRow,
   toVatReturn,
   type ReturnRow,
@@ -36,17 +37,18 @@ async function audited(ctx: ExportCtx, id: string,
 
 /**
  * The return as computed, or 409 when its documents changed since
- * (review I4): an export never shows figures the ledger no longer has.
+ * (review I4) or its period left the calendar (N8): an export never
+ * shows figures the ledger no longer has. A filed return exports as
+ * filed: its period is closed to writes, and a claim withdrawn later
+ * does not change what was filed.
  */
 async function freshReturn(ctx: ExportCtx): Promise<ReturnRow> {
   const c = ctx.tenant!.companyId;
   const row = await loadReturnRow(ctx.tx, c, ctx.params.id);
-  // A filed return exports as filed: its period is closed to writes,
-  // and a claim withdrawn later does not change what was filed.
-  if (row.status === "marked-filed") return row;
-  const now = await evaluate(ctx.tx, c, { start: row.period_start,
-    end: row.period_end }, row.inputs);
-  if (now.hash !== row.snapshot_hash) throw new ApiError("RETURN_STALE");
+  const profile = await requireVatProfile(ctx.tx, c);
+  if (await isStale(ctx.tx, c, profile, row)) {
+    throw new ApiError("RETURN_STALE");
+  }
   return row;
 }
 
@@ -87,8 +89,10 @@ export async function exportDocuments(ctx: ExportCtx)
 
 export async function returnChecklist(ctx: ReqCtx<unknown, unknown,
   { id: string }>) {
-  const ret = toVatReturn(await loadReturnRow(ctx.tx,
-    ctx.tenant!.companyId, ctx.params.id));
+  const c = ctx.tenant!.companyId;
+  const row = await loadReturnRow(ctx.tx, c, ctx.params.id);
+  const profile = await requireVatProfile(ctx.tx, c);
+  const ret = toVatReturn(row, await isStale(ctx.tx, c, profile, row));
   return { returnId: ret.id,
     items: uploadChecklist(ret, dueRule(ret.periodEnd).status),
     note: VAT_EXPORT_NOTE };

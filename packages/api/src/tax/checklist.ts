@@ -14,6 +14,8 @@ export function uploadChecklist(ret: VatReturn, dueRuleStatus: string)
     w.code === "VOLUNTARY_DISCLOSURE_MAY_BE_NEEDED");
   const negative = ret.box14 !== null && ret.box14.startsWith("-");
   return [
+    item("up-to-date", "Compute the return again if its documents, " +
+      "expense claims or VAT calendar changed since", !ret.stale),
     item("check-layout", "Compare the boxes with the VAT 201 form on " +
       "EmaraTax; this layout is from the 2021 guide", null),
     item("box1-emirates", "Enter Box 1 for each emirate shown", null),

@@ -95,6 +95,11 @@ export const VatReturn = z.object({
   decision17Mismatches: z.array(Id),
   documentCount: z.number().int().min(0),
   snapshotHash: z.string().regex(/^[0-9a-f]{64}$/),
+  /**
+   * A draft whose documents, source claims or calendar changed since it
+   * was computed: compute it again. Never true for a filed return.
+   */
+  stale: z.boolean(),
   notComputed: z.array(z.string()),
   filed: z.object({ filedOn: IsoDate, ftaReference: z.string(),
     markedBy: Id }).nullable(),

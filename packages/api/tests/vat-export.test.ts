@@ -88,6 +88,44 @@ describe("VAT export and checklist", () => {
       expect(reg.body.rows).toHaveLength(3);
     });
 
+  it("GET and checklist mark a stale draft (N8)", async () => {
+    const w = await returnsWorld("ex-n8a");
+    const c = await w.completeQ3();
+    const fresh = await w.hr("GET", `/v1/vat/returns/${c.body.id}`);
+    expect(fresh.body.stale).toBe(false);
+    await w.hr("POST", "/v1/vat/documents", purchase(
+      w.v.categories.stdPurchases, { documentNumber: "P-late",
+        issueDate: "2026-09-02", claimedVat: "5.00" }));
+    const g = await w.hr("GET", `/v1/vat/returns/${c.body.id}`);
+    expect(g.status, g.text).toBe(200);
+    expect(g.body.stale).toBe(true);
+    const list = await w.hr("GET",
+      `/v1/vat/returns/${c.body.id}/checklist`);
+    expect(list.body.items[0]).toMatchObject({ id: "up-to-date",
+      done: false });
+    const again = await w.completeQ3();
+    expect(again.body.stale).toBe(false);
+    const ok = await w.hr("GET", `/v1/vat/returns/${c.body.id}/checklist`);
+    expect(ok.body.items[0]).toMatchObject({ id: "up-to-date",
+      done: true });
+  });
+
+  it("a draft whose period left the calendar is not exported (N8)",
+    async () => {
+      const w = await returnsWorld("ex-n8b");
+      const c = await w.completeQ3();
+      const p = await w.owner("PUT", "/v1/tax-profile", { ...vatProfile({
+        firstPeriodStart: "2026-02-01" }), expectedVersion: 1 });
+      expect(p.status, p.text).toBe(200);
+      for (const x of ["export", "documents", "export?format=csv"]) {
+        const r = await w.hr("GET", `/v1/vat/returns/${c.body.id}/${x}`);
+        expect(r.status, x).toBe(409);
+        expect(r.body.error.code, x).toBe("RETURN_STALE");
+      }
+      const g = await w.hr("GET", `/v1/vat/returns/${c.body.id}`);
+      expect(g.body.stale).toBe(true);
+    });
+
   it("a filed return exports the TRN and name it was filed with (M2)",
     async () => {
       const w = await returnsWorld("exm2");
@@ -118,7 +156,8 @@ describe("VAT export and checklist", () => {
     const r = await w.hr("GET", `/v1/vat/returns/${c.body.id}/checklist`);
     expect(r.status, r.text).toBe(200);
     expect(r.body.items.map((i: { id: string }) => i.id)).toEqual([
-      "check-layout", "box1-emirates", "fta-boxes", "input-tax-decided",
+      "up-to-date", "check-layout", "box1-emirates", "fta-boxes",
+      "input-tax-decided",
       "decision17-review", "pay-by-due", "record-reference"]);
     const by = (id: string) => r.body.items.find((i: { id: string }) =>
       i.id === id);

@@ -4,7 +4,11 @@ import {
   type VatReturn,
   type VatReturnInputs,
 } from "@payroll/contract";
-import { computeVat201, type VatPeriod } from "@payroll/engine";
+import {
+  computeVat201,
+  vatPeriods,
+  type VatPeriod,
+} from "@payroll/engine";
 import { canonicalJson, sha256Hex } from "../audit/canonical";
 import type { Db } from "../db/db";
 import { ApiError } from "../http/errors";
@@ -14,6 +18,7 @@ import {
 } from "../einvoicing/match";
 import { mismatchedDocuments } from "./employee-expense";
 import type { DocRow } from "./ledger-read";
+import type { VatProfile } from "./profile";
 import { hashView, toReturnView, toVat201Input } from "./to-engine";
 
 export const DEFAULT_INPUTS: VatReturnInputs = {
@@ -130,14 +135,35 @@ export interface ReturnRow {
   marked_by: string | null;
 }
 
-export function toVatReturn(r: ReturnRow): VatReturn {
+export function toVatReturn(r: ReturnRow, stale = false): VatReturn {
   return { id: r.id, periodStart: r.period_start,
     periodEnd: r.period_end, dueDate: r.due_date, status: r.status,
     version: r.version, inputs: r.inputs, ...r.result,
-    snapshotHash: r.snapshot_hash,
+    snapshotHash: r.snapshot_hash, stale,
     filed: r.filed_on === null ? null : { filedOn: r.filed_on,
       ftaReference: r.fta_reference!, markedBy: r.marked_by! },
     layoutNote: VAT201_LAYOUT_NOTE, note: TAX_NOT_ADVICE };
+}
+
+/** The stored period is still exactly a period of the calendar. */
+function inCalendar(profile: VatProfile, r: ReturnRow): boolean {
+  const [p] = vatPeriods(profile.firstPeriodStart, profile.periodMonths,
+    r.period_start, r.period_start);
+  return p !== undefined && p.start === r.period_start &&
+    p.end === r.period_end;
+}
+
+/**
+ * A draft is stale when its period left the calendar or its documents
+ * no longer hash as computed (re-review N8); a filed return never is.
+ */
+export async function isStale(tx: Db, companyId: string,
+  profile: VatProfile, r: ReturnRow): Promise<boolean> {
+  if (r.status === "marked-filed") return false;
+  if (!inCalendar(profile, r)) return true;
+  const now = await evaluate(tx, companyId, { start: r.period_start,
+    end: r.period_end }, r.inputs);
+  return now.hash !== r.snapshot_hash;
 }
 
 export async function loadReturnRow(tx: Db, companyId: string,

@@ -90,7 +90,7 @@ const vatReturn = {
   dueDate: "2026-10-28", status: "draft", completeness: "complete",
   version: 1, inputs, boxes, ...totals, problems: [], warnings: [],
   decision17Mismatches: [], documentCount: 2, snapshotHash: HASH,
-  notComputed: [], filed: null, layoutNote: VAT201_LAYOUT_NOTE,
+  stale: false, notComputed: [], filed: null, layoutNote: VAT201_LAYOUT_NOTE,
   note: TAX_NOT_ADVICE,
 };
 
