@@ -37,46 +37,56 @@ export async function loadSlip(tx: Db, deps: HandlerDeps, c: string,
 
 const bodyHash = (p: Payslip) => sha256Hex(canonicalJson(sealBody(p)));
 
-/** Signs one payslip with the active key and stores the seal. */
-async function sealOne(tx: Db, deps: HandlerDeps, c: string, p: Payslip)
-  : Promise<string> {
+/**
+ * Signs one payslip with the active key and stores the seal. The token
+ * is stored sealed under the company key (AAD names the payslip and
+ * key), so a database reader cannot replay it through the public
+ * route. An existing seal of the same key is never revived.
+ */
+async function sealOne(tx: Db, deps: HandlerDeps, c: string, p: Payslip,
+  status: "current" | "superseded"): Promise<string> {
   const issuedAt = deps.now().toISOString();
   const hash = bodyHash(p);
   const { kid, signature } = await signWithCompanyKey(tx, deps, c,
     sealMessage(c, p.id, hash, issuedAt));
   const token = formatToken(kid, c, p.id, signature);
-  await tx.query(`INSERT INTO payslip_seals (company_id, payslip_id, kid,
-      issued_at, body_hash, token, status)
-    VALUES ($1, $2, $3, $4, $5, $6, 'current')
-    ON CONFLICT (payslip_id, kid) DO UPDATE SET status = 'current'`,
-  [c, p.id, kid, issuedAt, hash, token]);
+  const s = await sealerFor(tx, deps, c, "payslip_seals");
+  const done = await tx.query(`INSERT INTO payslip_seals (company_id,
+      payslip_id, kid, issued_at, body_hash, token, status)
+    VALUES ($1, $2, $3, $4, $5, $6, $7)
+    ON CONFLICT (payslip_id, kid) DO NOTHING RETURNING kid`,
+  [c, p.id, kid, issuedAt, hash, s.seal("token", `${p.id}.${kid}`, token),
+    status]);
+  if (done.length === 0) return (await liveToken(tx, deps, c, p.id))!;
   return token;
 }
 
-/** The current token of a payslip from a key that is not revoked. */
-async function liveToken(tx: Db, c: string, payslipId: string)
-  : Promise<string | null> {
-  const [r] = await tx.query<{ token: string }>(`SELECT s.token
-    FROM payslip_seals s JOIN verification_keys k
-      ON k.company_id = s.company_id AND k.kid = s.kid
-    WHERE s.company_id = $1 AND s.payslip_id = $2 AND s.status = 'current'
-      AND k.status <> 'revoked' ORDER BY s.issued_at DESC LIMIT 1`,
-  [c, payslipId]);
-  return r?.token ?? null;
-}
-
-/** Live tokens of many payslips (for `verificationUrl`). */
-export async function liveTokens(tx: Db, c: string, ids: string[])
-  : Promise<Map<string, string>> {
+/**
+ * Tokens of many payslips from keys that are not revoked (a current
+ * seal first, else the latest superseded one), decrypted.
+ */
+export async function liveTokens(tx: Db, deps: HandlerDeps, c: string,
+  ids: string[]): Promise<Map<string, string>> {
   if (ids.length === 0) return new Map();
-  const rows = await tx.query<{ payslip_id: string; token: string }>(
-    `SELECT DISTINCT ON (s.payslip_id) s.payslip_id, s.token
+  const rows = await tx.query<{ payslip_id: string; kid: string;
+    token: string }>(
+    `SELECT DISTINCT ON (s.payslip_id) s.payslip_id, s.kid, s.token
      FROM payslip_seals s JOIN verification_keys k
        ON k.company_id = s.company_id AND k.kid = s.kid
      WHERE s.company_id = $1 AND s.payslip_id = ANY ($2::uuid[])
-       AND s.status = 'current' AND k.status <> 'revoked'
-     ORDER BY s.payslip_id, s.issued_at DESC`, [c, ids]);
-  return new Map(rows.map((r) => [r.payslip_id, r.token]));
+       AND k.status <> 'revoked'
+     ORDER BY s.payslip_id, (s.status = 'current') DESC,
+       s.issued_at DESC`, [c, ids]);
+  if (rows.length === 0) return new Map();
+  const s = await sealerFor(tx, deps, c, "payslip_seals");
+  return new Map(rows.map((r) => [r.payslip_id, s.open("token",
+    `${r.payslip_id}.${r.kid}`, r.token)!]));
+}
+
+async function liveToken(tx: Db, deps: HandlerDeps, c: string,
+  payslipId: string): Promise<string | null> {
+  return (await liveTokens(tx, deps, c, [payslipId])).get(payslipId) ??
+    null;
 }
 
 /** A seal for every current payslip of the run that has none live. */
@@ -87,9 +97,9 @@ export async function issueSeals(tx: Db, deps: HandlerDeps, c: string,
     ORDER BY id`, [c, runId]);
   let count = 0;
   for (const r of rows) {
-    if (await liveToken(tx, c, r.id) !== null) continue;
+    if (await liveToken(tx, deps, c, r.id) !== null) continue;
     const slip = await loadSlip(tx, deps, c, r.id);
-    await sealOne(tx, deps, c, slip!.payslip);
+    await sealOne(tx, deps, c, slip!.payslip, "current");
     count += 1;
   }
   await ownerAudit(tx, { companyId: c, at: deps.now().toISOString(),
@@ -98,10 +108,20 @@ export async function issueSeals(tx: Db, deps: HandlerDeps, c: string,
   return count;
 }
 
-/** The payslip's live token, sealing it with the active key if none. */
+/**
+ * The payslip's live token; with none (a revoked key), a new seal from
+ * the active key. A payslip a correction replaced keeps answering
+ * `superseded`: its new seal is born superseded.
+ */
 export async function ensureSeal(tx: Db, deps: HandlerDeps, c: string,
   p: Payslip): Promise<string> {
-  return await liveToken(tx, c, p.id) ?? sealOne(tx, deps, c, p);
+  const live = await liveToken(tx, deps, c, p.id);
+  if (live !== null) return live;
+  const [r] = await tx.query<{ superseded_by: string | null }>(
+    "SELECT superseded_by FROM payslips WHERE company_id = $1 AND id = $2",
+    [c, p.id]);
+  return sealOne(tx, deps, c, p, r?.superseded_by == null ? "current"
+    : "superseded");
 }
 
 const NOT_GENUINE: VerifyResult = { status: "not-genuine" };

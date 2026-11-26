@@ -13,7 +13,7 @@ import {
   type SnapshotEmployee,
 } from "../payroll/compute";
 import { loadRun, type RunRow } from "../payroll/pay-runs";
-import { payslipsOfRun } from "../payroll/payslips";
+import { slipsById } from "../corrections/view";
 import { openSnapshot } from "../payroll/snapshot";
 import type { GateInput } from "./checks";
 import { loadContracts } from "./contracts";
@@ -57,15 +57,24 @@ async function previousRun(tx: Db, deps: HandlerDeps, c: string,
   const snap = await openSnapshot(tx, deps, c, r.id, r.snapshot_enc);
   const version = new Map(snap.employees.map((e) =>
     [e.employeeId, e.salaryVersion]));
-  const slips = await currentSlips(tx, deps, c, r.id);
+  const slips = await currentSlips(tx, deps, c, prev);
   return slips.map((s) => ({ employeeId: s.employeeId,
     gross: parseAed(s.gross), salaryVersion: version.get(s.employeeId) ?? 0 }));
 }
 
-/** A run's payslips that are still current (Task 7 corrections). */
+/**
+ * Each employee's current payslip of a period (the original, or the
+ * one an approved correction put in its place), so a corrected month
+ * is compared at what was finally paid.
+ */
 async function currentSlips(tx: Db, deps: HandlerDeps, c: string,
-  runId: string) {
-  return payslipsOfRun(tx, deps, c, runId);
+  p: Period) {
+  const rows = await tx.query<{ id: string }>(`SELECT p.id FROM payslips p
+    JOIN pay_runs r ON r.company_id = p.company_id AND r.id = p.pay_run_id
+    WHERE p.company_id = $1 AND r.year = $2 AND r.month = $3
+      AND r.status = 'approved' AND p.superseded_by IS NULL`,
+  [c, p.year, p.month]);
+  return slipsById(tx, deps, c, rows.map((r) => r.id));
 }
 
 async function pendingLeave(tx: Db, c: string, p: Period) {

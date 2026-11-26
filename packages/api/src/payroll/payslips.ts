@@ -60,7 +60,8 @@ interface SlipRow {
 async function readRows(tx: Db, deps: HandlerDeps, companyId: string,
   rows: SlipRow[]): Promise<Payslip[]> {
   const sealer = await sealerFor(tx, deps, companyId, "payslips");
-  const tokens = await liveTokens(tx, companyId, rows.map((r) => r.id));
+  const tokens = await liveTokens(tx, deps, companyId,
+    rows.map((r) => r.id));
   return rows.map((r) => {
     const p = JSON.parse(sealer.open("body_enc", r.id, r.body_enc)!) as
       Payslip;

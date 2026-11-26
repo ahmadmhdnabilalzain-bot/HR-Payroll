@@ -107,6 +107,17 @@ describe("pay run corrections", () => {
     expect((await v(before[0].verificationUrl)).body.status)
       .toBe("superseded");
     expect((await v(fresh.verificationUrl)).body.status).toBe("genuine");
+    // Downloading the replaced payslip's PDF never revives its seal.
+    const pdf = await as(s.employee, "GET",
+      `/v1/payslips/${before[0].id}/pdf`);
+    expect(pdf.status).toBe(200);
+    expect((await v(before[0].verificationUrl)).body.status)
+      .toBe("superseded");
+    expect(old.verificationUrl).toBe(before[0].verificationUrl);
+    const rows = await ctx.deps.db.query<{ token: string }>(
+      "SELECT token FROM payslip_seals");
+    const clear = before[0].verificationUrl.split("#")[1];
+    expect(rows.some((r) => r.token === clear)).toBe(false);
   });
 
   it("delta_csv", async () => {
