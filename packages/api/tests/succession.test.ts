@@ -69,6 +69,15 @@ describe("succession readiness", () => {
     expect(g.status).toBe(403);
   });
 
+  it("succession_candidates_sealed", async () => {
+    const rows = await ctx.deps.db.query("SELECT * FROM succession_plans");
+    const text = JSON.stringify(rows);
+    expect(text).not.toContain("READINESS-SENTINEL");
+    expect(text).not.toContain("ready-now");
+    const r = await hit(s.hr, "GET", `/v1/succession-plans/${t.successionId}`);
+    expect(r.body.candidates[0].note).toBe("READINESS-SENTINEL");
+  });
+
   it("succession_note_text", async () => {
     const r = await hit(s.owner, "GET", `/v1/succession-plans/${planId}`);
     expect(r.body.note).toBe(SUCCESSION_NOTE);

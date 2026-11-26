@@ -11,6 +11,7 @@ import { ApiError } from "../http/errors";
 import { audit } from "./audit";
 import { changedKeys, co, found, nowIso, today, type IdCtx } from "./ctx";
 import { people, personRefs } from "./people";
+import { sealer } from "./seal";
 import { skillGaps } from "./skill-gaps";
 import { levelRows } from "./skills";
 
@@ -21,8 +22,18 @@ type Required = { skillId: string; level: number };
 interface PlanRow {
   id: string; title: string; incumbent_employee_id: string | null;
   department_id: string | null; required_skills: Required[];
-  candidates: Candidate[]; status: "active" | "archived";
-  updated_at: string;
+  candidates: Candidate[]; candidates_enc: string | null;
+  status: "active" | "archived"; updated_at: string;
+}
+
+/** Candidates (readiness and notes) are sealed per plan row. */
+const box = (ctx: ReqCtx) => sealer(ctx, "succession_plans",
+  "candidates_enc");
+
+async function opened(ctx: ReqCtx, rows: PlanRow[]): Promise<PlanRow[]> {
+  const b = await box(ctx);
+  return rows.map((r) => r.candidates_enc === null ? r
+    : { ...r, candidates: b.open<Candidate[]>(r.id, r.candidates_enc) });
 }
 
 async function toPlan(ctx: ReqCtx, r: PlanRow): Promise<SuccessionPlan> {
@@ -54,7 +65,7 @@ async function row(ctx: ReqCtx, id: string): Promise<PlanRow> {
   const [r] = await ctx.tx.query<PlanRow>(
     "SELECT * FROM succession_plans WHERE company_id = $1 AND id = $2",
     [co(ctx), id]);
-  return found(r);
+  return (await opened(ctx, [found(r)]))[0]!;
 }
 
 /** Candidates and incumbent active; no repeats; skills exist. */
@@ -81,7 +92,9 @@ export async function listPlans(ctx: ReqCtx) {
     `SELECT * FROM succession_plans WHERE company_id = $1
      ORDER BY title, id`, [co(ctx)]);
   const items: SuccessionPlan[] = [];
-  for (const r of rows) items.push(await toPlan(ctx, r));
+  for (const r of await opened(ctx, rows)) {
+    items.push(await toPlan(ctx, r));
+  }
   return { items };
 }
 
@@ -96,12 +109,12 @@ export async function createPlan(ctx: ReqCtx<SuccessionPlanCreate>) {
   const id = ctx.deps.newId();
   await ctx.tx.query(
     `INSERT INTO succession_plans (id, company_id, title,
-       incumbent_employee_id, department_id, required_skills, candidates,
-       status, created_by, updated_at)
+       incumbent_employee_id, department_id, required_skills,
+       candidates_enc, status, created_by, updated_at)
      VALUES ($1, $2, $3, $4, $5, $6, $7, 'active', $8, $9)`,
     [id, co(ctx), b.title, b.incumbentEmployeeId ?? null,
       b.departmentId ?? null, JSON.stringify(b.requiredSkills),
-      JSON.stringify(b.candidates), ctx.user!.id, nowIso(ctx)]);
+      (await box(ctx)).seal(id, b.candidates), ctx.user!.id, nowIso(ctx)]);
   await audit(ctx, "succession.plan.created", "succession-plan", id);
   return toPlan(ctx, await row(ctx, id));
 }
@@ -117,11 +130,13 @@ export async function updatePlan(ctx: IdCtx<SuccessionPlanUpdate>) {
   await check(ctx, incumbent, candidates, required);
   await ctx.tx.query(
     `UPDATE succession_plans SET title = $3, incumbent_employee_id = $4,
-       department_id = $5, required_skills = $6, candidates = $7,
-       status = $8, updated_at = $9 WHERE company_id = $1 AND id = $2`,
+       department_id = $5, required_skills = $6, candidates = NULL,
+       candidates_enc = $7, status = $8, updated_at = $9
+     WHERE company_id = $1 AND id = $2`,
     [co(ctx), p.id, pick(b.title, p.title), incumbent,
       pick(b.departmentId, p.department_id), JSON.stringify(required),
-      JSON.stringify(candidates), pick(b.status, p.status), nowIso(ctx)]);
+      (await box(ctx)).seal(p.id, candidates), pick(b.status, p.status),
+      nowIso(ctx)]);
   await audit(ctx, "succession.plan.updated", "succession-plan", p.id,
     { changed: changedKeys(b) });
   return toPlan(ctx, await row(ctx, p.id));

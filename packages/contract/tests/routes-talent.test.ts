@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  API_KEY_SCOPES,
   RatingScaleCreate,
   ROUTE_GROUPS,
   ROUTES,
@@ -85,6 +86,11 @@ describe("talent route guards", () => {
     const mfa = TALENT_ROUTES.filter((r) => r.mfa);
     expect(mfa.map((r) => r.id)).toEqual(["approveBonusProposal"]);
     expect(mfa[0]!.roles).toEqual(["owner"]);
+  });
+  it("no talent route is reachable with an API key", () => {
+    for (const r of TALENT_ROUTES) {
+      expect(API_KEY_SCOPES[r.id], r.id).toBeUndefined();
+    }
   });
   it("every bonus route is owner and hr only", () => {
     for (const r of TALENT_ROUTES.filter((x) => /bonus/i.test(x.id))) {
