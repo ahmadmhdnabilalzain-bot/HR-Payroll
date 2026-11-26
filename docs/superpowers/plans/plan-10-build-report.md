@@ -3,7 +3,8 @@
 Branch `api-plan-10`, worktree
 `/home/user/HR-Payroll/.claude/worktrees/agent-a414da0c095a51d35`, built
 on `claude/quirky-wozniak-b7xkvr` at `70c763f`, then merged with its
-tip `338ce48` (Plan 13 and review fixes). Not pushed.
+tip `338ce48` (Plan 13 and review fixes) and again with `c51186f`
+(ledger and design-skill notes only). Not pushed.
 
 ## Commits
 
@@ -19,6 +20,9 @@ tip `338ce48` (Plan 13 and review fixes). Not pushed.
 | 8 | `71a3760` | feat(api): policy acknowledgement tracking, kudos |
 | 9 | `0bb0f58` | feat(api): pulse surveys and eNPS, handover |
 | merge | `a741cce` | Merge claude/quirky-wozniak-b7xkvr into api-plan-10 |
+| report | `13d2d05` | docs: Plan 10 build report |
+| fix | `c547e8a` | fix(api): seal succession candidates; no talent route behind API keys |
+| merge | `be9e662` | Merge claude/quirky-wozniak-b7xkvr (c51186f) into api-plan-10 |
 
 ## Status
 
@@ -30,7 +34,7 @@ subagents, so they are for the coordinator to dispatch.
 
 ## Tests
 
-Final run after the merge (see "Final test counts" at the end).
+Final counts are at the end ("Final test counts").
 Every Review Focus test name is present: `survey_results_closed_only`,
 `suppression_blocks_subtraction`, `appraisal_peer_authors_hidden`,
 `bonus_hidden_from_manager_and_employee`, `bonus_never_auto_pays`,
@@ -132,15 +136,40 @@ leaves one response).
 18. Peer nominations need peers enabled (409 `REVIEW_KIND_DISABLED`).
 19. Survey groups whose department was renamed show the current name;
     a deleted department would show "Former team" (no deletes exist).
-20. Test discipline: Tasks 1 and 4 to 9 had their tests written next
-    to or before the code; Task 2's and Task 3's implementation was
-    written before their tests (the tests then passed first time). The
-    first Task 1 to 3 snapshot was split back into three commits by
-    script so each commit holds one task; each was checked with the
-    contract tests, typecheck, lines, web i18n, and the conformance,
-    leak, tenancy and RLS suites; the full api suite ran on snapshots
-    after Tasks 1, 2, 5 and 7 and after the merge.
-21. The api suite was run on a copy of the tree (scratchpad snapshot)
+20. Test discipline, stated plainly: red-then-green was seen only for
+    Task 1 (the contract route test and the migrate test failed first).
+    For Tasks 2 to 9 the code was written first and the tests then
+    passed on their first or second run, so the red step was not
+    observed. To compensate, the Review Focus guards were checked by
+    mutation after the build: each guard was broken, its named test
+    was seen failing, and the guard was restored:
+    - manager sees peers while `open` (`review-view.ts`): fail
+      `visibility manager open`, `appraisal_peer_authors_hidden`;
+    - results before close (`survey-answers.ts`): fail
+      `survey_results_closed_only`;
+    - overall below the minimum: fail
+      `survey_small_survey_overall_hidden`;
+    - the fold-shown-into-other loop (`suppression.ts`): fail
+      `suppression_blocks_subtraction`, `suppression_property`,
+      `survey_results_by_team`;
+    - the payslip-line check in mark-included (`bonus-pay.ts`): fail
+      `bonus_never_auto_pays`;
+    - UTC instead of the Dubai date in alerts (`certifications.ts`):
+      fail the `cert_alert_uses_dubai_date` route test.
+    The first Task 1 to 3 working tree was split back into three
+    commits by script so each commit holds one task.
+21. Commits that are not green on their own: `6a9787c` (Task 2) and
+    `c955f38` (Task 3) fail `wfh_no_switch_for_forbidden_capture`
+    (Plan 9's capture-column scan flags the new `title` columns); the
+    scan learned the Plan 10 columns in `ba5b692` (Task 4). The Task 1
+    commit was checked with a fixed conformance flow (the snapshot run
+    of Task 1 had 2 failures, both from the flow reusing an employee
+    that Plan 8's flow had exited; fixed before the commit). Full api
+    suite runs: after Task 1 (856 of 858, the 2 above), Task 2 (881
+    of 882, the WFH scan), Task 5 (947 pass), Task 7 (993 pass), after
+    the first merge (1232 pass) and after the second merge (see the
+    end).
+22. The api suite was run on a copy of the tree (scratchpad snapshot)
     so editing could continue; one early baseline run was spoiled by
     edits made while it read files and was discarded.
 
@@ -155,13 +184,36 @@ leaves one response).
 3. Appraisal and proposal rows still name the employee; only answers,
    reasons and amounts are sealed. Ratings are plain (Ruling 10).
 4. The bonus SIF bucket `otherAllowances` is unsourced (Ruling 12).
-5. Kudos reasons for hiding are stored in clear (owner and hr only).
-6. Compliance and alerts are computed on read; nobody is notified.
-7. Arabic text for the new error codes is marked NEEDS NATIVE REVIEW.
-8. A leftover throwaway PostgreSQL from the discarded baseline run
+5. Free text about people stored in clear (owner and hr, or the
+   people concerned, can read it through the API): kudos hide reasons,
+   training `waived_reason`, KPI reading notes and `employee_skills`
+   notes. Succession candidates (readiness and notes) were sealed in
+   `c547e8a` (migration 1010).
+6. A manager can learn which nominee has submitted a peer review while
+   the cycle is open, by trying to drop them (409
+   `PEER_ALREADY_SUBMITTED`). It reveals who, not what.
+7. Survey differencing across surveys: hr could run two surveys with
+   overlapping audiences and subtract; suppression works per survey.
+8. Unique-index races: a first review save racing another, or two
+   skills with one name at once, would surface as a 500 from the
+   unique index (only the bonus and survey races are handled and
+   tested on real PostgreSQL).
+9. Compliance and alerts are computed on read; nobody is notified.
+10. Arabic text for the new error codes is marked NEEDS NATIVE REVIEW.
+11. A leftover throwaway PostgreSQL from the discarded baseline run
    may still be running from a temp directory under /tmp
    (`payroll-pg-*`, started 06:05); it was not stopped because its
    owner could not be confirmed.
+
+## Plan 13 access paths (checked after the merge)
+
+- API keys are default deny (`API_KEY_SCOPES`); no talent route is in
+  it, and MFA routes are refused for keys. A contract test pins this.
+- SSO sessions carry MFA only after a TOTP code at the callback, so
+  `approveBonusProposal` still needs a real code.
+- Webhooks send a closed set of thin events (employee, leave, pay run,
+  expense claim); notifications are sent only from explicit call
+  sites. No talent action is forwarded.
 
 ## Independent review needed
 
@@ -172,3 +224,19 @@ leaves one response).
 - Task 4 and 5 (360 and calibration visibility): `talent/review-view.ts`,
   `talent/appraisals.ts`, `talent/reviews.ts`, `talent/calibration.ts`.
 - Whole branch (speed ruling), including the leak and tenancy wiring.
+
+## Final test counts
+
+Recorded after the second merge (`be9e662`):
+
+| Package | Files | Tests |
+|---|---|---|
+| contract | 15 | 172 |
+| engine | 53 | 584 |
+| wps | 11 | 173 |
+| time-client | 2 | 13 |
+| web (unit) | 17 | 103 |
+| api (with real PostgreSQL 16) | 183 | 1233 |
+
+`pnpm lines`, `lines:test`, `lines:ops`, `ops:test`, `typecheck`
+(every package) and `ops:typecheck` pass.
