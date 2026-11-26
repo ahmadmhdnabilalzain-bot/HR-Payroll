@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { ASSIST_AUDIT_CHECKS } from "../src/audit/allowlist-assist";
+import { CORE_AUDIT_KEYS } from "../src/audit/allowlist";
 import { CHANNEL_AUDIT_CHECKS } from "../src/audit/allowlist-channels";
 import { DOCUMENT_AUDIT_CHECKS } from "../src/audit/allowlist-documents";
 import { EXPENSE_AUDIT_CHECKS } from "../src/audit/allowlist-expenses";
@@ -25,4 +27,12 @@ describe("Plan 7 audit keys", () => {
       expect(Object.keys(CHANNEL_AUDIT_CHECKS)
         .filter((k) => others.has(k))).toEqual([]);
     });
+  it("Plan 17 shares no key with core or any other plan's list", () => {
+    const others = new Set([...CORE_AUDIT_KEYS,
+      ...Object.keys(EXPENSE_AUDIT_CHECKS), ...Object.keys(HR_CHECKS),
+      ...Object.keys(TIME_CHECKS), ...Object.keys(DOCUMENT_AUDIT_CHECKS),
+      ...Object.keys(CHANNEL_AUDIT_CHECKS)]);
+    expect(Object.keys(ASSIST_AUDIT_CHECKS).filter((k) => others.has(k)))
+      .toEqual([]);
+  });
 });

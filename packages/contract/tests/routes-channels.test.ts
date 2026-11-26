@@ -34,12 +34,16 @@ describe("CHANNEL_ROUTES", () => {
   it("holds exactly the channel ids in task order", () => {
     expect(CHANNEL_ROUTES.map((r) => r.id)).toEqual(CHANNEL_ROUTE_IDS);
   });
-  it("is the last route group and every entry is in ROUTES", () => {
-    expect(ROUTE_GROUPS.at(-1)).toBe(CHANNEL_ROUTES);
-    for (const r of CHANNEL_ROUTES) expect(ROUTES).toContain(r);
-    expect(ROUTES.slice(-CHANNEL_ROUTES.length)).toEqual(
-      [...CHANNEL_ROUTES]);
-  });
+  it("is one route group (once, by identity), every entry in ROUTES",
+    () => {
+      // Plan 17 appends its group after this one (Task 1).
+      expect(ROUTE_GROUPS.filter((g) => g === CHANNEL_ROUTES).length)
+        .toBe(1);
+      for (const r of CHANNEL_ROUTES) expect(ROUTES).toContain(r);
+      const at = ROUTES.indexOf(CHANNEL_ROUTES[0]!);
+      expect(ROUTES.slice(at, at + CHANNEL_ROUTES.length)).toEqual(
+        [...CHANNEL_ROUTES]);
+    });
   it("no (method, path) pair repeats and no route is DELETE", () => {
     const keys = ROUTES.map((r) => `${r.method} ${r.path}`);
     expect(new Set(keys).size).toBe(keys.length);

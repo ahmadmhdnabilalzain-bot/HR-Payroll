@@ -1,4 +1,5 @@
 import type { Db } from "../../src/db/db";
+import { seedAssistRows } from "./seed-rows-assist";
 import { seedChannelRows } from "./seed-rows-channels";
 import { seedDocumentRows } from "./seed-rows-documents";
 import { seedTimeRows } from "./seed-rows-time";
@@ -115,6 +116,7 @@ async function seedOne(admin: Db, s: SeedCompany): Promise<void> {
   await seedExpenseRows(admin, c, rowId(c, "f1"), s.userId);
   await seedChannelRows(admin, c, rowId(c, "f1"), s.userId);
   await seedDocumentRows(admin, c, rowId(c, "f1"), s.userId);
+  await seedAssistRows(admin, c, rowId(c, "f1"), s.userId);
 }
 
 /**

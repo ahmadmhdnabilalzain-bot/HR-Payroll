@@ -1,4 +1,5 @@
 import { CodedError } from "../coded-error";
+import { ASSIST_AUDIT_CHECKS } from "./allowlist-assist";
 import { CHANNEL_AUDIT_CHECKS } from "./allowlist-channels";
 import { DOCUMENT_AUDIT_CHECKS } from "./allowlist-documents";
 import { ISO_DATE, TIME_CHECKS } from "./allowlist-time";
@@ -37,7 +38,8 @@ const period: Check = (v) => {
     isInt(p.year) && isInt(p.month);
 };
 
-const CHECKS: Record<string, Check> = {
+/** Plan 3's own keys (other plans' lists are spread after these). */
+const CORE_CHECKS: Record<string, Check> = {
   changed: (v) => Array.isArray(v) && v.every(matches(FIELD)),
   role: matches(WORD),
   // A role word (role changes) or a date (roster ranges).
@@ -64,11 +66,18 @@ const CHECKS: Record<string, Check> = {
   oldClockOut: matches(TIME),
   newClockIn: matches(TIME),
   newClockOut: matches(TIME),
+};
+
+export const CORE_AUDIT_KEYS = Object.keys(CORE_CHECKS);
+
+const CHECKS: Record<string, Check> = {
+  ...CORE_CHECKS,
   ...TIME_CHECKS,
   ...HR_CHECKS,
   ...EXPENSE_AUDIT_CHECKS,
   ...CHANNEL_AUDIT_CHECKS,
   ...DOCUMENT_AUDIT_CHECKS,
+  ...ASSIST_AUDIT_CHECKS,
 };
 
 export const AUDIT_KEYS = Object.keys(CHECKS);

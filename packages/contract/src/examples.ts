@@ -1,3 +1,4 @@
+import { ASSIST_EXAMPLES } from "./examples-assist";
 import { CHANNEL_EXAMPLES } from "./examples-channels";
 import { DOCUMENT_EXAMPLES } from "./examples-documents";
 import { HR_EXAMPLES } from "./examples-hr";
@@ -21,4 +22,5 @@ export const EXAMPLES: Readonly<Record<string, unknown>> = {
   ...EXPENSE_EXAMPLES,
   ...CHANNEL_EXAMPLES,
   ...DOCUMENT_EXAMPLES,
+  ...ASSIST_EXAMPLES,
 };

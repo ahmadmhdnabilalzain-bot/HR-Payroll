@@ -1,0 +1,24 @@
+// NEEDS NATIVE REVIEW: authored by Claude, not yet confirmed by a
+// native speaker.
+import type { assistErrors as en } from "../en/errors-assist";
+
+export const assistErrors: Record<keyof typeof en, string> = {
+  IMPORT_FILE_TYPE: "ارفع ملف CSV أو ‎.xlsx. احفظ ملفات Excel القديمة " +
+    "بصيغة ‎.xlsx أولًا.",
+  IMPORT_FILE_ENCRYPTED: "الملف محمي بكلمة مرور. أزل كلمة المرور وارفعه " +
+    "مرة أخرى.",
+  IMPORT_FILE_TOO_LARGE: "حجم الملف أكبر من 5 ميغابايت. قسّمه إلى ملفات " +
+    "أصغر.",
+  IMPORT_FILE_TOO_COMPLEX: "المصنف كبير أو معقد جدًا للقراءة. احفظه " +
+    "بصيغة CSV وحاول مرة أخرى.",
+  IMPORT_PARSE_FAILED: "تعذرت قراءة الملف. تحقق من علامة اقتباس ناقصة " +
+    "أو ورقة تالفة.",
+  IMPORT_EMPTY: "لا يحتوي الملف على صفوف بيانات تحت العنوان.",
+  IMPORT_TOO_MANY_ROWS: "يحتوي الملف على أكثر من 5000 صف. قسّمه إلى " +
+    "ملفات أصغر.",
+  IMPORT_TOO_MANY_COLUMNS: "يحتوي الملف على أكثر من 100 عمود.",
+  IMPORT_CELL_TOO_LONG: "توجد خلية أطول من 1000 حرف.",
+  IMPORT_MAPPING_INVALID: "اختيارات الأعمدة غير صالحة. تأكد من استخدام " +
+    "كل عمود مرة واحدة.",
+  IMPORT_NOT_EDITABLE: "لم يعد من الممكن تغيير هذا الاستيراد.",
+};

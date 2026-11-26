@@ -1,0 +1,15 @@
+import type { z } from "zod";
+import * as imports from "./imports";
+
+/** Plan 17's named schemas (OpenAPI components and EXAMPLES keys). */
+const NAMES: [Record<string, unknown>, string[]][] = [
+  [imports, ["ImportField", "ImportUpload", "MappingUpdate",
+    "ImportCounts", "ImportBatch", "ImportBatchList"]],
+];
+
+export const ASSIST_SCHEMAS: Readonly<Record<string, z.ZodType>> =
+  Object.fromEntries(NAMES.flatMap(([mod, names]) => names.map((n) => {
+    const s = mod[n];
+    if (s === undefined) throw new Error(`no schema ${n}`);
+    return [n, s as z.ZodType];
+  })));

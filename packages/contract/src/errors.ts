@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ASSIST_ERROR_STATUS } from "./errors-assist";
 import { CHANNEL_ERROR_STATUS } from "./errors-channels";
 import { TIME_ERROR_STATUS } from "./errors-time";
 import { HR_ERROR_STATUS } from "./errors-hr";
@@ -123,6 +124,7 @@ export const ERROR_STATUS = {
   ...EXPENSE_ERROR_STATUS,
   ...CHANNEL_ERROR_STATUS,
   ...DOCUMENT_ERROR_STATUS,
+  ...ASSIST_ERROR_STATUS,
 } as const;
 
 export type ErrorCode = keyof typeof ERROR_STATUS;

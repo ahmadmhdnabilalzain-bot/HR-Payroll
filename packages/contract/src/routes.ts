@@ -1,5 +1,6 @@
 import type { RouteDef } from "./route-def";
 import { ACCOUNT_ROUTES } from "./routes-account";
+import { ASSIST_ROUTES } from "./routes-assist";
 import { CHANNEL_ROUTES } from "./routes-channels";
 import { DOCUMENT_ROUTES } from "./routes-documents";
 import { EXPENSE_ROUTES } from "./routes-expenses";
@@ -10,6 +11,7 @@ import { LEAVE_ATTENDANCE_ROUTES, TIME_ROUTES } from "./routes-time";
 
 export type { Auth, Method, RouteDef } from "./route-def";
 export { CHANNEL_ROUTES } from "./routes-channels";
+export { ASSIST_ROUTES, IMPORT_BODY_LIMIT } from "./routes-assist";
 export { DOCUMENT_ROUTES, HR_ROUTES };
 export { LEAVE_ATTENDANCE_ROUTES, TIME_ROUTES } from "./routes-time";
 
@@ -32,6 +34,7 @@ export const ROUTE_GROUPS: readonly (readonly RouteDef[])[] = [
   DOCUMENT_ROUTES,
   TIME_ROUTES,
   CHANNEL_ROUTES,
+  ASSIST_ROUTES,
 ];
 
 /** Every HTTP route of the API. The server registers exactly these. */

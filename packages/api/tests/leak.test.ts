@@ -33,6 +33,16 @@ import {
   hrVisible,
 } from "./helpers/leak-hr";
 import { seedHr, type HrSeeded } from "./helpers/seed-hr";
+import {
+  ASSIST_ID_KIND,
+  ASSIST_KINDS,
+  ASSIST_QUERY,
+  ASSIST_SKIP,
+  assistFixtures,
+  assistPath,
+  assistVisible,
+  type AssistIds,
+} from "./helpers/leak-assist";
 
 /**
  * Review Focus 1. Each employee carries distinct values per field
@@ -85,6 +95,7 @@ const ID_KIND: Record<string, Kind> = {
   listCalendarFeeds: null, getSsoSettings: null,
   listWebhookEndpoints: null, listWebhookDeliveries: null,
   listApiKeys: null,
+  ...ASSIST_ID_KIND,
 };
 
 /** Query strings a route needs. */
@@ -94,6 +105,7 @@ const QUERY: Record<string, string> = {
   expenseSummary: "?from=2026-01-01&to=2026-12-31&groupBy=employee",
   expenseVatRegister: "?from=2026-01-01&to=2026-12-31",
   ...TIME_QUERY,
+  ...ASSIST_QUERY,
 };
 
 /** Whose expense claims (and their receipts) a role may open. */
@@ -105,6 +117,9 @@ function seesClaimsOf(role: Role, t: Target): boolean {
 /** Which targets a role may open on an employee or payslip route. */
 function visible(role: Role, t: Target | null, kind: Kind): boolean {
   if (kind !== null && HR_KINDS.includes(kind)) return hrVisible(role, kind);
+  if (kind !== null && ASSIST_KINDS.includes(kind)) {
+    return assistVisible(role, kind);
+  }
   if (t === null) return true;
   if (kind === "claim" || kind === "receipt") return seesClaimsOf(role, t);
   if (role === "owner" || role === "hr") return true;
@@ -126,7 +141,7 @@ function expected(r: RouteDef, role: Role, t: Target | null): number {
 /** Plan 7's routes have their own suite (leak-documents.test.ts). */
 const DOC_IDS = new Set(DOCUMENT_ROUTES.map((r) => r.id));
 const getRoutes = ROUTES.filter((r) => r.method === "GET" &&
-  r.auth === "tenant" && !DOC_IDS.has(r.id));
+  r.auth === "tenant" && !DOC_IDS.has(r.id) && !ASSIST_SKIP.has(r.id));
 
 describe("no sensitive value leaks to a viewer who may not see it", () => {
   let ctx: Awaited<ReturnType<typeof makeApp>>;
@@ -139,6 +154,7 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
   let exp: Awaited<ReturnType<typeof seedExpenses>>;
   let sheets = {} as Record<Target, string>;
   let leaveTypeId = "";
+  let assist: AssistIds = {};
   beforeAll(async () => {
     ctx = await makeApp();
     s = await seedCompany(ctx, "leak");
@@ -165,6 +181,7 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
       "/v1/leave-types", { name: "Type A", paid: true, annualDays: 30 }))
       .body.id;
     hr = await seedHr(ctx, s);
+    assist = await assistFixtures(ctx, s);
   });
   /** Every `{id}` to try for a route, with the record it belongs to. */
   const idsFor = (kind: Kind): [Target | null, string | null][] =>
@@ -178,13 +195,14 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
     : kind === "receipt" ? TARGETS.map((t) => [t, exp.receipts[t]])
     : kind === "timesheet" ? TARGETS.map((t) => [t, sheets[t]])
     : kind === "leaveType" ? [[null, leaveTypeId]]
+    : kind !== null && ASSIST_KINDS.includes(kind) ? [[null, assist[kind]!]]
     : kind !== null ? [[null, hrIdFor(kind, hr)]] : [[null, null]];
   /** `employeeQuery` routes take the id as `?employeeId=`. */
   const path = (r: RouteDef, id: string | null) =>
     ID_KIND[r.id] === "employeeQuery"
       ? `${r.path}?from=2026-03-01&to=2026-03-01&employeeId=${id}`
-      : (id === null ? r.path : r.path.replace("{id}", id)
-        .replace("{index}", "0")) +
+      : (id === null ? r.path : assistPath(r.path.replace("{id}", id)
+        .replace("{index}", "0"))) +
         (r.id === "expensePayouts" ? `?payRunId=${runId}`
           : QUERY[r.id] ?? "");
 
@@ -301,7 +319,7 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
     const mfa = await enableMfa(ctx.app, ctx.clock, b);
     const kinds: Kind[] = ["employee", "payslip", "payRun", "sifFile",
       "claim", "receipt", "inboundItem", "timesheet", "leaveType",
-      ...HR_KINDS];
+      ...HR_KINDS, ...ASSIST_KINDS];
     const allIds = kinds.flatMap((k) => idsFor(k).map(([, id]) => id!));
     for (const r of getRoutes.filter((x) => x.path.includes("{id}"))) {
       for (const id of allIds) {
