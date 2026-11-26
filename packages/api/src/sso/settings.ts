@@ -56,12 +56,42 @@ export async function putSsoSettings(ctx: ReqCtx<SsoSettingsUpdate>)
      ON CONFLICT (company_id) DO UPDATE SET version = $2, body = $3,
        updated_by = $4, updated_at = $5`,
     [c, cur.version + 1, JSON.stringify(body), ctx.user!.id, at]);
+  if (body.enforceSso && !cur.body.enforceSso) {
+    await withdrawWhatsApp(ctx, at);
+  }
   const keys = Object.keys(DEFAULTS) as (keyof SsoSettingsBody)[];
   await channelAudit(ctx.tx, { companyId: c, at, actorUserId: ctx.user!.id,
     action: "sso.settings-updated", entityType: "company", entityId: c,
     data: { changed: keys.filter((k) => JSON.stringify(body[k]) !==
       JSON.stringify(cur.body[k])) } });
   return getSsoSettings(ctx);
+}
+
+/**
+ * Re-review R6: turning enforcement on ends every non-owner's WhatsApp
+ * opt-in in the company and voids their waiting actions, so approval
+ * taps need a number verified again inside an SSO session (the opt-in
+ * routes are tenant routes, which enforcement covers).
+ */
+async function withdrawWhatsApp(ctx: ReqCtx, at: string): Promise<void> {
+  const c = ctx.tenant!.companyId;
+  const nonOwners = `SELECT user_id FROM memberships WHERE company_id = $1
+    AND role <> 'owner'`;
+  const gone = await ctx.tx.query<{ id: string }>(
+    `UPDATE channel_opt_ins SET status = 'withdrawn', withdrawn_at = $2,
+       withdrawn_via = 'sso-enforced'
+     WHERE company_id = $1 AND status <> 'withdrawn'
+       AND user_id IN (${nonOwners}) RETURNING id`, [c, at]);
+  await ctx.tx.query(
+    `UPDATE channel_actions SET status = 'void' WHERE company_id = $1
+       AND status IN ('open', 'awaiting-reason')
+       AND recipient_user_id IN (${nonOwners})`, [c]);
+  for (const r of gone) {
+    await channelAudit(ctx.tx, { companyId: c, at,
+      actorUserId: ctx.user!.id, action: "whatsapp.opted-out",
+      entityType: "channel-opt-in", entityId: r.id,
+      data: { via: "sso-enforced" } });
+  }
 }
 
 /**

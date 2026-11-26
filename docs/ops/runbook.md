@@ -443,6 +443,22 @@ into a new volume; plan it as its own change.
 
 ## 10. Known gaps
 
+- **Offboarding with SSO enforcement on.** Disabling a person in the
+  company's identity provider (Google Workspace, Entra) stops new SSO
+  sign-ins only. There is no SCIM sync yet, so it does not revoke
+  their membership here, and app sessions already issued stay valid
+  until they expire (8 hours). To offboard, revoke the membership in
+  the app (the exit flow's "revoke access", Plan 8); that ends access,
+  notices, WhatsApp actions and calendar feeds at once.
+- **What enforcement covers.** `enforceSso` applies to app sessions.
+  When an owner turns it on, every non-owner WhatsApp opt-in in the
+  company is withdrawn (they verify again from an SSO session), so
+  WhatsApp approval taps follow it. Calendar feed URLs are the one
+  exception: they are read-only, show only dates and names already
+  visible to that person, and are revoked by the person, by
+  revoking the membership, or when the role drops below the feed's
+  scope; enforcement does not end them.
+
 - `packages/api/src/main.ts` always migrates before serving, using
   `MIGRATE_DATABASE_URL` or, failing that, `DATABASE_URL`. With the
   runtime role alone it fails ("no schema has been selected to create

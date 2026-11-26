@@ -17,7 +17,7 @@ const listOf = (values: readonly string[]): Check => (v) =>
 
 export const CHANNEL_AUDIT_CHECKS: Record<string, Check> = {
   consentVersion: isInt,
-  via: oneOf(["app", "whatsapp-stop", "replaced"]),
+  via: oneOf(["app", "whatsapp-stop", "replaced", "sso-enforced"]),
   errorCode: oneOf(ERROR_CODES),
   decision: oneOf(["approve", "reject"]),
   approvalId: (v) => typeof v === "string" && UUID_RE.test(v),
