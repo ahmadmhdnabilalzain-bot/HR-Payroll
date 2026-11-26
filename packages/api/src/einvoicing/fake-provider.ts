@@ -20,6 +20,8 @@ export class FakeEInvoiceProvider implements EInvoiceProvider {
   script: SendResult[] = [];
   readonly inbox = new Map<string, InboundMessage[]>();
   reported: boolean | null = null;
+  /** Test hook: the next cursor returned, whatever the inbox. */
+  cursorOverride: unknown = undefined;
   private readonly byKey = new Map<string, SendResult>();
   private n = 0;
 
@@ -33,10 +35,14 @@ export class FakeEInvoiceProvider implements EInvoiceProvider {
     return next;
   }
 
-  async fetchInbound(receiver: ParticipantRef, cursor: string | null) {
+  async fetchInbound(receiver: ParticipantRef, cursor: string | null,
+    limit: number) {
     const list = this.inbox.get(keyOf(receiver)) ?? [];
     const from = cursor === null ? 0 : Number(cursor);
-    return { messages: list.slice(from), cursor: String(list.length) };
+    const messages = list.slice(from, from + limit);
+    const next = this.cursorOverride !== undefined ? this.cursorOverride
+      : String(from + messages.length);
+    return { messages, cursor: next as string | null };
   }
 
   async status(_sender: ParticipantRef, _messageId: string) {

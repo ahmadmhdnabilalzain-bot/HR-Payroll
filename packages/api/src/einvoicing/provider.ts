@@ -31,11 +31,16 @@ export interface InboundMessage {
 export interface EInvoiceProvider {
   readonly name: string;
   send(e: OutboundEnvelope): Promise<SendResult>;
-  fetchInbound(receiver: ParticipantRef, cursor: string | null):
+  /** At most `limit` messages after `cursor`, and the next cursor. */
+  fetchInbound(receiver: ParticipantRef, cursor: string | null,
+    limit: number):
     Promise<{ messages: InboundMessage[]; cursor: string | null }>;
   status(sender: ParticipantRef, messageId: string):
     Promise<{ taxDataReported: boolean | null }>;
 }
+
+/** Product default: messages taken per sync (the VAT lock is held). */
+export const INBOUND_PER_SYNC = 200;
 
 /** Product default, not law: the largest received payload accepted. */
 export const INBOUND_MAX_BYTES = 1_048_576;

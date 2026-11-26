@@ -110,6 +110,29 @@ describe("inbound e-invoices", () => {
     expect(r.body).toMatchObject({ received: 1, foreign: 0 });
   });
 
+  it("a bad cursor is not stored; a sync takes at most 200 (M5)",
+    async () => {
+      const w = await einvWorld("ei-m5");
+      for (let i = 0; i < 205; i++) {
+        w.fake.deliver(ME, msg(`m-${i}`, canonical(OWN_TRN,
+          { number: `N-${i}` })));
+      }
+      const a = await w.sync();
+      expect(a.status, a.text).toBe(200);
+      expect(a.body.received).toBe(200);
+      const b = await w.sync();
+      expect(b.body.received).toBe(5);
+      w.fake.cursorOverride = "bad\u0000cursor";
+      w.fake.deliver(ME, msg("m-last", canonical(OWN_TRN,
+        { number: "N-last" })));
+      const c = await w.sync();
+      expect(c.status, c.text).toBe(200);
+      const [row] = await w.ctx.deps.db.query<{ cursor: string }>(
+        "SELECT cursor FROM einvoice_cursor WHERE company_id = $1",
+        [w.s.companyId]);
+      expect(row?.cursor).toBe("205");
+    });
+
   it("inbound_html_is_data", async () => {
     const w = await einvWorld("ei5");
     w.fake.deliver(ME, msg("m-h", canonical(OWN_TRN, { supplier: {

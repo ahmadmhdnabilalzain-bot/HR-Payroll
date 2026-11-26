@@ -14,6 +14,7 @@ import { suggestionsOf } from "./matching";
 import { ownParticipant } from "./outbound-send";
 import {
   INBOUND_MAX_BYTES,
+  INBOUND_PER_SYNC,
   type EInvoiceProvider,
   type InboundMessage,
   type ParticipantRef,
@@ -114,12 +115,21 @@ async function messages(ctx: Ctx, me: ParticipantRef) {
   const [cur] = await ctx.tx.query<{ cursor: string | null }>(
     "SELECT cursor FROM einvoice_cursor WHERE company_id = $1", [c]);
   const got = await ctx.deps.einvoiceProvider.fetchInbound(me,
-    cur?.cursor ?? null);
-  await ctx.tx.query(`INSERT INTO einvoice_cursor (company_id, cursor,
-      updated_at) VALUES ($1, $2, $3) ON CONFLICT (company_id)
-    DO UPDATE SET cursor = $2, updated_at = $3`,
-  [c, got.cursor, ctx.deps.now().toISOString()]);
-  return got.messages;
+    cur?.cursor ?? null, INBOUND_PER_SYNC);
+  const list = Array.isArray(got?.messages) ? got.messages : [];
+  // More than asked for: take the first ones and keep the old cursor,
+  // so nothing is skipped (review M5).
+  const capped = list.length > INBOUND_PER_SYNC;
+  const next = got?.cursor;
+  const cursorOk = next === null || (typeof next === "string" &&
+    next.length >= 1 && next.length <= 500 && SAFE_TEXT.test(next));
+  if (cursorOk && !capped) {
+    await ctx.tx.query(`INSERT INTO einvoice_cursor (company_id, cursor,
+        updated_at) VALUES ($1, $2, $3) ON CONFLICT (company_id)
+      DO UPDATE SET cursor = $2, updated_at = $3`,
+    [c, next, ctx.deps.now().toISOString()]);
+  }
+  return list.slice(0, INBOUND_PER_SYNC);
 }
 
 /**
