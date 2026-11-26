@@ -8,4 +8,8 @@ export const ownerErrors: Record<keyof typeof en, string> = {
     "البنود المفتوحة أولاً.",
   FINDING_NOT_ACKNOWLEDGEABLE: "لا يمكن تعليم هذا البند كمراجَع. " +
     "أصلحه بدلاً من ذلك.",
+  RUN_VOID: "تم إلغاء مسير الرواتب هذا.",
+  REPLAY_CHANGE_INVALID: "لا يمكن تجربة هذه القاعدة أو القيمة هنا. " +
+    "تحقق من اسم القاعدة ونوع القيمة.",
+  EMPLOYEE_NOT_IN_RUN: "بعض الموظفين المختارين ليسوا في مسير الرواتب هذا.",
 };

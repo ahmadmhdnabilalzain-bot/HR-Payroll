@@ -5,6 +5,7 @@ import {
   GateAcknowledge,
   GateReport,
 } from "./owner/gate";
+import { ReplayRequest, ReplayResult } from "./owner/replay";
 import { IdParams } from "./primitives";
 import { PAYROLL, ten, type RouteDef } from "./route-def";
 
@@ -25,10 +26,18 @@ const GATE: readonly RouteDef[] = [
     body: ContractSalaryCreate, response: ContractSalary, status: 201 }),
 ];
 
+/** Task 4: what-if and rule-change replay (never stored). */
+const REPLAY: readonly RouteDef[] = [
+  ten(PAYROLL, { id: "replayPayRun", method: "POST",
+    path: "/v1/pay-runs/{id}/replay", ...one, body: ReplayRequest,
+    response: ReplayResult }),
+];
+
 /**
  * Plan 11 (owner view, pre-pay gate, reports and evidence). Joined
  * last to ROUTES; each task appends its routes here.
  */
 export const OWNER_ROUTES: readonly RouteDef[] = [
   ...GATE,
+  ...REPLAY,
 ];

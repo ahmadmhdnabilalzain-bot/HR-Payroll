@@ -47,4 +47,5 @@ export * from "./registry";
 export * from "./openapi";
 export * from "./examples";
 export * from "./owner/gate";
+export * from "./owner/replay";
 export { OWNER_ERROR_STATUS } from "./errors-owner";

@@ -23,4 +23,6 @@ export async function gateFlow(hit: Hitter, owner: string, c: string,
     await hit("acknowledgeGateFinding", owner, c, { id: runId },
       { fingerprint: f.fingerprint, note: "conformance" });
   }
+  await hit("replayPayRun", owner, c, { id: runId },
+    { change: { kind: "raise", bps: 500 } });
 }

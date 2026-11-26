@@ -5,6 +5,7 @@ import { OWNER_ROUTES, ROUTES, SignedMoney } from "../src/index";
 const OWNER_ROUTE_IDS: string[] = [
   "getPayRunGate", "acknowledgeGateFinding", "listContractSalaries",
   "createContractSalary",
+  "replayPayRun",
 ];
 
 /** Public owner routes (Task 6 adds verifyPayslip). */

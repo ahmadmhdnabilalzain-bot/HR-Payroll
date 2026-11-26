@@ -5,4 +5,8 @@ export const ownerErrors = {
     "review the open items first.",
   FINDING_NOT_ACKNOWLEDGEABLE: "This item cannot be marked as reviewed. " +
     "Fix it instead.",
+  RUN_VOID: "This pay run was voided.",
+  REPLAY_CHANGE_INVALID: "That rule or value cannot be tried here. " +
+    "Check the rule name and the kind of value.",
+  EMPLOYEE_NOT_IN_RUN: "Some chosen employees are not in this pay run.",
 };
