@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { ROUTES } from "../src/index";
+import { ROUTES as ALL, VAT_ROUTES } from "../src/index";
+
+/** Plans 3 and 6; Plan 12 routes are checked in routes-vat.test.ts. */
+const ROUTES = ALL.filter((r) => !VAT_ROUTES.includes(r));
 
 function paramNames(path: string): string[] {
   return [...path.matchAll(/\{([a-zA-Z]+)\}/g)].map((m) => m[1] ?? "");

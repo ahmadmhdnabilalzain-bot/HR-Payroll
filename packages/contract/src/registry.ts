@@ -13,6 +13,7 @@ import { Health, NoContent } from "./primitives";
 import * as sif from "./sif";
 import * as trace from "./trace";
 import * as user from "./user";
+import { TAX_SCHEMAS } from "./tax/registry";
 
 /** Named schemas: OpenAPI components and the keys of `EXAMPLES`. */
 export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
@@ -40,6 +41,7 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...pick(audit, ["AuditEvent", "AuditVerifyResult", "AuditEventPage"]),
   ...pick(lists, Object.keys(lists)),
   ...EXPENSE_SCHEMAS,
+  ...TAX_SCHEMAS,
 };
 
 function pick(

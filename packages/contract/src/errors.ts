@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { TAX_ERROR_STATUS } from "./tax/errors";
 
 /**
  * Plan 6 (approvals, receipts, expenses). Claim problem codes
@@ -89,6 +90,7 @@ export const ERROR_STATUS = {
   ACCOUNT_LOCKED: 423,
   INTERNAL: 500,
   ...EXPENSE_ERROR_STATUS,
+  ...TAX_ERROR_STATUS,
 } as const;
 
 export type ErrorCode = keyof typeof ERROR_STATUS;

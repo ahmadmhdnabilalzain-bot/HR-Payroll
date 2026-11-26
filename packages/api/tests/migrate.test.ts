@@ -2,7 +2,7 @@ import { copyFileSync, mkdtempSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { MIGRATIONS_DIR, migrate } from "../src/db/migrate";
+import { byNumber, MIGRATIONS_DIR, migrate } from "../src/db/migrate";
 import { openPglite } from "../src/db/pglite";
 
 function copyOfMigrations(): string {
@@ -18,11 +18,13 @@ describe("migrate", () => {
     const db = await openPglite();
     const first = await migrate(db, MIGRATIONS_DIR);
     expect(first[0]).toBe("001_tenancy.sql");
-    expect(first).toEqual([...first].sort());
+    expect(first).toEqual([...first].sort(byNumber));
+    expect(first.indexOf("604_expense_claims.sql"))
+      .toBeLessThan(first.indexOf("1201_tax_profile.sql"));
     expect(await migrate(db, MIGRATIONS_DIR)).toEqual([]);
     const rows = await db.query<{ name: string; applied_at: string }>(
-      "SELECT name, applied_at FROM schema_migrations ORDER BY name");
-    expect(rows.map((r) => r.name)).toEqual(first);
+      "SELECT name, applied_at FROM schema_migrations");
+    expect(rows.map((r) => r.name).sort(byNumber)).toEqual(first);
     expect(rows[0]?.applied_at).toMatch(/Z$/);
     await db.close();
   });

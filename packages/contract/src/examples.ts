@@ -1,6 +1,7 @@
 import { EXPENSE_EXAMPLES } from "./examples-expenses";
 import { PAY_EXAMPLES } from "./examples-pay";
 import { PEOPLE_EXAMPLES } from "./examples-people";
+import { TAX_EXAMPLES } from "./tax/examples";
 
 export {
   IBAN_SENTINEL,
@@ -13,4 +14,5 @@ export const EXAMPLES: Readonly<Record<string, unknown>> = {
   ...PEOPLE_EXAMPLES,
   ...PAY_EXAMPLES,
   ...EXPENSE_EXAMPLES,
+  ...TAX_EXAMPLES,
 };

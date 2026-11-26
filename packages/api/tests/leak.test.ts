@@ -2,6 +2,7 @@ import { ROUTES, type RouteDef } from "@payroll/contract";
 import { beforeAll, describe, expect, it } from "vitest";
 import { enableMfa, call, makeApp, signup } from "./helpers/test-app";
 import { PLAN6_PENDING } from "./helpers/plan6-pending";
+import { VAT_ID_KIND } from "./helpers/leak-vat";
 import {
   addOwner,
   march,
@@ -48,6 +49,7 @@ const ID_KIND: Record<string, Kind> = {
   getPayRun: "payRun", listPayRunPayslips: "payRun",
   getSifFile: "sifFile", downloadSifFile: "sifFile",
   listAuditEvents: null, verifyAuditChain: null,
+  ...VAT_ID_KIND,
 };
 
 /** Query strings a route needs. */

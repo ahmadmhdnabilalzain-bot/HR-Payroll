@@ -7,7 +7,8 @@ const ALLOWED = new Set(["write-openapi.ts"]);
 const BANNED = /(?:from|import)\s*\(?\s*["'](node:|@payroll\/|hono|pg\b)/;
 
 describe("contract purity", () => {
-  const files = readdirSync(SRC).filter((f) => f.endsWith(".ts"));
+  const files = [...readdirSync(SRC), ...readdirSync(join(SRC, "tax"))
+    .map((f) => join("tax", f))].filter((f) => f.endsWith(".ts"));
   it("scans the source files", () => {
     expect(files.length).toBeGreaterThan(15);
   });
