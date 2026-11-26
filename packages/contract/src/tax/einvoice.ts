@@ -144,9 +144,12 @@ export const SendHeaders = z.object({
 /**
  * Why a sync did less than asked. PROVIDER_RESPONSE_INVALID: the
  * provider's list could not be read, so nothing was stored and the
- * cursor was kept (re-review N3).
+ * cursor was kept (re-review N3). SYNC_STALLED: the cursor could not
+ * move (more than asked for, a cursor that could not be stored, or a
+ * full page of repeats), so later messages may wait (re-review N5).
  */
-export const SyncProblem = z.enum(["PROVIDER_RESPONSE_INVALID"]);
+export const SyncProblem = z.enum(["PROVIDER_RESPONSE_INVALID",
+  "SYNC_STALLED"]);
 export type SyncProblem = z.infer<typeof SyncProblem>;
 
 export const SyncResult = z.object({

@@ -45,8 +45,12 @@ export async function getReadiness(ctx: Ctx): Promise<EinvoicingReadiness> {
   const r = await stored(ctx.tx, c);
   const asOf = dubaiDate(ctx.deps.now());
   const profile = await getTaxProfile(ctx.tx, c);
-  return { version: r.version, ...buildReadiness(profile, r.body, asOf,
-    await overdue(ctx.tx, c, asOf)) };
+  const view = buildReadiness(profile, r.body, asOf,
+    await overdue(ctx.tx, c, asOf));
+  const [cur] = await ctx.tx.query<{ stalled_at: string | null }>(
+    "SELECT stalled_at FROM einvoice_cursor WHERE company_id = $1", [c]);
+  if (cur?.stalled_at != null) view.warnings.push("INBOUND_SYNC_STALLED");
+  return { version: r.version, ...view };
 }
 
 function changedKeys(before: ReadinessBody, after: ReadinessBody) {

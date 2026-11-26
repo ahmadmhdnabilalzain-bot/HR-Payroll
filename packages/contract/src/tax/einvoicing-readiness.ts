@@ -39,7 +39,7 @@ export type ReadinessPut = z.infer<typeof ReadinessPut>;
 
 export const ReadinessWarning = z.enum(["TAX_GROUP_TIN_NOT_USABLE",
   "NO_TRN_FOR_PARTICIPANT_ID", "BAND_UNKNOWN", "APPOINTMENT_OVERDUE",
-  "COUNTS_ONLY_PRODUCT_INVOICES"]);
+  "COUNTS_ONLY_PRODUCT_INVOICES", "INBOUND_SYNC_STALLED"]);
 
 export const EinvoicingReadiness = z.object({
   version: z.number().int().min(0),

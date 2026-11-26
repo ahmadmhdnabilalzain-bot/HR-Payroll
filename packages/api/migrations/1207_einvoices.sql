@@ -69,6 +69,8 @@ CREATE TABLE einvoice_sends (
 CREATE TABLE einvoice_cursor (
   company_id uuid PRIMARY KEY REFERENCES companies (id),
   cursor text,
+  -- Set while the last sync could not move the cursor (re-review N5).
+  stalled_at timestamptz,
   updated_at timestamptz NOT NULL
 );
 

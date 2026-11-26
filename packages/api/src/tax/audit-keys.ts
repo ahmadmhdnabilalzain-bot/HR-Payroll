@@ -29,4 +29,7 @@ export const TAX_AUDIT_CHECKS: Record<string, Check> = {
   duplicateConfirmed: (v) => v === true,
   /** Which export (named apart from Plan 8's `kind`). */
   exportOf: oneOf(["return", "documents"]),
+  /** Sync problem codes (re-review N5). */
+  syncProblems: (v) => Array.isArray(v) && v.every(oneOf(
+    ["PROVIDER_RESPONSE_INVALID", "SYNC_STALLED"])),
 };

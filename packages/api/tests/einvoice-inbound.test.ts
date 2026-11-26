@@ -210,6 +210,41 @@ describe("inbound e-invoices", () => {
       });
   }
 
+  it("a rejected cursor is a visible SYNC_STALLED (N5)", async () => {
+    const w = await einvWorld("ei-n5a");
+    for (let i = 0; i < 2; i++) {
+      w.fake.deliver(ME, msg(`m-${i}`, canonical(OWN_TRN,
+        { number: `N-${i}` })));
+    }
+    w.fake.cursorOverride = "x".repeat(501);
+    const r = await w.sync();
+    expect(r.body).toMatchObject({ received: 2,
+      problems: ["SYNC_STALLED"] });
+    const ready = await w.hr("GET", "/v1/einvoicing/readiness");
+    expect(ready.body.warnings).toContain("INBOUND_SYNC_STALLED");
+    const log = await asUser(w.ctx, w.s, w.s.owner)("GET",
+      "/v1/audit-events?limit=10");
+    const ev = log.body.items.find((e: { action: string }) =>
+      e.action === "einvoice.received");
+    expect(ev.data).toMatchObject({ syncProblems: ["SYNC_STALLED"] });
+    w.fake.cursorOverride = undefined;
+    expect((await w.sync()).body).toMatchObject({ duplicates: 2,
+      problems: [] });
+    const after = await w.hr("GET", "/v1/einvoicing/readiness");
+    expect(after.body.warnings).not.toContain("INBOUND_SYNC_STALLED");
+  });
+
+  it("more than the cap is a visible SYNC_STALLED (N5)", async () => {
+    const w = await einvWorld("ei-n5b");
+    w.fake.messagesOverride = Array.from({ length: 201 }, (_x, i) =>
+      msg(`m-${i}`, canonical(OWN_TRN, { number: `N-${i}` })));
+    const r = await w.sync();
+    expect(r.body).toMatchObject({ received: 200,
+      problems: ["SYNC_STALLED"] });
+    const ready = await w.hr("GET", "/v1/einvoicing/readiness");
+    expect(ready.body.warnings).toContain("INBOUND_SYNC_STALLED");
+  }, 120_000);
+
   it("inbound_html_is_data", async () => {
     const w = await einvWorld("ei5");
     w.fake.deliver(ME, msg("m-h", canonical(OWN_TRN, { supplier: {

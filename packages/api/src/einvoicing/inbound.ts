@@ -133,30 +133,61 @@ async function refreshReported(tx: Db, companyId: string,
   return n;
 }
 
+interface Page { list: unknown[]; stalled: boolean; moved: boolean }
+
+const cursorOk = (next: unknown) => next === null ||
+  (typeof next === "string" && next.length >= 1 && next.length <= 500 &&
+    SAFE_TEXT.test(next));
+
+/**
+ * Moves the cursor, or, when it cannot move, keeps it and marks the
+ * company stalled so readiness shows it (re-review N5).
+ */
+async function saveCursor(ctx: Ctx, next: string | null | undefined) {
+  const c = ctx.tenant!.companyId;
+  const now = ctx.deps.now().toISOString();
+  if (next === undefined) {
+    await ctx.tx.query(`INSERT INTO einvoice_cursor (company_id, cursor,
+        stalled_at, updated_at) VALUES ($1, NULL, $2, $2)
+      ON CONFLICT (company_id) DO UPDATE SET stalled_at = $2,
+        updated_at = $2`, [c, now]);
+    return;
+  }
+  await ctx.tx.query(`INSERT INTO einvoice_cursor (company_id, cursor,
+      stalled_at, updated_at) VALUES ($1, $2, NULL, $3)
+    ON CONFLICT (company_id)
+    DO UPDATE SET cursor = $2, stalled_at = NULL, updated_at = $3`,
+  [c, next, now]);
+}
+
 /** null: the provider's list could not be read (re-review N3). */
 async function messages(ctx: Ctx, me: ParticipantRef):
-  Promise<unknown[] | null> {
+  Promise<Page | null> {
   const c = ctx.tenant!.companyId;
   const [cur] = await ctx.tx.query<{ cursor: string | null }>(
     "SELECT cursor FROM einvoice_cursor WHERE company_id = $1", [c]);
-  const got = await ctx.deps.einvoiceProvider.fetchInbound(me,
-    cur?.cursor ?? null, INBOUND_PER_SYNC);
+  const old = cur?.cursor ?? null;
+  const got = await ctx.deps.einvoiceProvider.fetchInbound(me, old,
+    INBOUND_PER_SYNC);
   if (got === null || typeof got !== "object" ||
     !Array.isArray(got.messages)) return null;
   const list: unknown[] = got.messages;
   // More than asked for: take the first ones and keep the old cursor,
-  // so nothing is skipped (review M5).
+  // so nothing is skipped (review M5), but say so (N5).
   const capped = list.length > INBOUND_PER_SYNC;
-  const next = got?.cursor;
-  const cursorOk = next === null || (typeof next === "string" &&
-    next.length >= 1 && next.length <= 500 && SAFE_TEXT.test(next));
-  if (cursorOk && !capped) {
-    await ctx.tx.query(`INSERT INTO einvoice_cursor (company_id, cursor,
-        updated_at) VALUES ($1, $2, $3) ON CONFLICT (company_id)
-      DO UPDATE SET cursor = $2, updated_at = $3`,
-    [c, next, ctx.deps.now().toISOString()]);
-  }
-  return list.slice(0, INBOUND_PER_SYNC);
+  const next: unknown = got.cursor;
+  const stalled = capped || !cursorOk(next);
+  await saveCursor(ctx, stalled ? undefined : next as string | null);
+  return { list: list.slice(0, INBOUND_PER_SYNC), stalled,
+    moved: !stalled && next !== old };
+}
+
+/** A full page that only repeated what is stored, cursor unmoved. */
+async function repeatedPage(ctx: Ctx, out: SyncResult, page: Page)
+  : Promise<boolean> {
+  if (page.moved || out.duplicates < INBOUND_PER_SYNC) return false;
+  await saveCursor(ctx, undefined);
+  return true;
 }
 
 /**
@@ -176,20 +207,24 @@ export async function syncInbound(ctx: Ctx): Promise<SyncResult> {
   }
   const out: SyncResult = { received: 0, duplicates: 0, unreadable: 0,
     foreign: 0, statusUpdates: 0, problems: [] };
-  const list = await messages(ctx, me);
+  const page = await messages(ctx, me);
   // A provider failure: nothing stored, cursor kept, nothing audited.
-  if (list === null) {
+  if (page === null) {
     return { ...out, problems: ["PROVIDER_RESPONSE_INVALID"] };
   }
-  for (const m of list) {
+  for (const m of page.list) {
     const o = await storeOne(ctx, m, [me.id, tinFromTrn(profile.trn)]);
     if (o === "duplicate") out.duplicates += 1;
     else out[o] += 1;
+  }
+  if (page.stalled || await repeatedPage(ctx, out, page)) {
+    out.problems.push("SYNC_STALLED");
   }
   out.statusUpdates = await refreshReported(ctx.tx, c,
     ctx.deps.einvoiceProvider, me);
   await vatAudit(ctx.tx, auditOf(ctx, "einvoice.received", "einvoice",
     null, { received: out.received, duplicates: out.duplicates,
-      unreadable: out.unreadable }));
+      unreadable: out.unreadable,
+      ...out.problems.length > 0 ? { syncProblems: out.problems } : {} }));
   return out;
 }
