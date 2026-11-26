@@ -33,7 +33,11 @@ import {
   hrVisible,
 } from "./helpers/leak-hr";
 import { seedHr, type HrSeeded } from "./helpers/seed-hr";
-import { MEETING_ID_KIND } from "./helpers/leak-meetings";
+import {
+  MEETING_ID_KIND,
+  meetingVisible,
+} from "./helpers/leak-meetings";
+import { seedMeeting } from "./helpers/seed-meetings";
 
 /**
  * Review Focus 1. Each employee carries distinct values per field
@@ -106,6 +110,7 @@ function seesClaimsOf(role: Role, t: Target): boolean {
 
 /** Which targets a role may open on an employee or payslip route. */
 function visible(role: Role, t: Target | null, kind: Kind): boolean {
+  if (kind === "meeting") return meetingVisible(role);
   if (kind !== null && HR_KINDS.includes(kind)) return hrVisible(role, kind);
   if (t === null) return true;
   if (kind === "claim" || kind === "receipt") return seesClaimsOf(role, t);
@@ -141,6 +146,7 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
   let exp: Awaited<ReturnType<typeof seedExpenses>>;
   let sheets = {} as Record<Target, string>;
   let leaveTypeId = "";
+  let meetingId = "";
   beforeAll(async () => {
     ctx = await makeApp();
     s = await seedCompany(ctx, "leak");
@@ -167,6 +173,7 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
       "/v1/leave-types", { name: "Type A", paid: true, annualDays: 30 }))
       .body.id;
     hr = await seedHr(ctx, s);
+    meetingId = (await seedMeeting(ctx, s)).meetingId;
   });
   /** Every `{id}` to try for a route, with the record it belongs to. */
   const idsFor = (kind: Kind): [Target | null, string | null][] =>
@@ -180,6 +187,7 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
     : kind === "receipt" ? TARGETS.map((t) => [t, exp.receipts[t]])
     : kind === "timesheet" ? TARGETS.map((t) => [t, sheets[t]])
     : kind === "leaveType" ? [[null, leaveTypeId]]
+    : kind === "meeting" ? [[null, meetingId]]
     : kind !== null ? [[null, hrIdFor(kind, hr)]] : [[null, null]];
   /** `employeeQuery` routes take the id as `?employeeId=`. */
   const path = (r: RouteDef, id: string | null) =>
@@ -303,7 +311,7 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
     const mfa = await enableMfa(ctx.app, ctx.clock, b);
     const kinds: Kind[] = ["employee", "payslip", "payRun", "sifFile",
       "claim", "receipt", "inboundItem", "timesheet", "leaveType",
-      ...HR_KINDS];
+      "meeting", ...HR_KINDS];
     const allIds = kinds.flatMap((k) => idsFor(k).map(([, id]) => id!));
     for (const r of getRoutes.filter((x) => x.path.includes("{id}"))) {
       for (const id of allIds) {

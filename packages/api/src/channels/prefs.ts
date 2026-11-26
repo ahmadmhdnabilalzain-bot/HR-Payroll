@@ -12,8 +12,20 @@ export async function getPrefs(tx: Db, companyId: string, userId: string)
     `SELECT body FROM notification_prefs
      WHERE company_id = $1 AND user_id = $2`, [companyId, userId]);
   if (r === undefined) return PREF_DEFAULTS;
-  const p = NotificationPrefs.safeParse(r.body);
+  const p = NotificationPrefs.safeParse(withNewKinds(r.body));
   return p.success ? p.data : PREF_DEFAULTS;
+}
+
+/**
+ * Stored prefs from before a plan added notification kinds (Plan 14)
+ * get the defaults for the new kinds only; the person's own choices
+ * for the other kinds are kept.
+ */
+function withNewKinds(body: unknown): unknown {
+  if (body === null || typeof body !== "object") return body;
+  const b = body as { kinds?: unknown };
+  if (b.kinds === null || typeof b.kinds !== "object") return body;
+  return { ...b, kinds: { ...PREF_DEFAULTS.kinds, ...b.kinds } };
 }
 
 /** A person's own setting: stored without an audit row. */

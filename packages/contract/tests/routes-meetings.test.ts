@@ -9,6 +9,8 @@ import {
 /** Every Plan 14 route id, in task order (each task appends). */
 const MEETING_ROUTE_IDS = [
   "getMeetingSettings", "putMeetingSettings", "getMeetingCompliance",
+  "listMeetings", "createMeeting", "getMeeting", "updateMeeting",
+  "cancelMeeting", "getMeetingInvite",
 ];
 
 /** Public meeting routes (signed by the provider). */

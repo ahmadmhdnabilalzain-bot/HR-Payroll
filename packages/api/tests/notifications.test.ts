@@ -91,7 +91,8 @@ describe("notifications", () => {
 
   it("templates are listed for owner and hr", async () => {
     const r = await get(ctx, s.hr, s, "/v1/notification-templates");
-    expect(r.body.items.length).toBe(9);
+    // Plan 13's nine plus Plan 14's three meeting kinds.
+    expect(r.body.items.length).toBe(12);
     expect(r.body.items.every((t: { arReviewed: boolean }) =>
       !t.arReviewed)).toBe(true);
     expect((await get(ctx, s.manager, s, "/v1/notification-templates"))

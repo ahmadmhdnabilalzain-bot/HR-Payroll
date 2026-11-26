@@ -113,7 +113,9 @@ describe("wfh settings and notice", () => {
       // Review I4: a company's own SSO domain, not a visited one.
       "sso_domains.domain",
       // Plan 7: a company library document's title.
-      "library_documents.title", "library_documents.title_ar"]);
+      "library_documents.title", "library_documents.title_ar",
+      // Plan 14: a meeting's sealed title (what the meeting is called).
+      "meetings.title_enc"]);
     const cols = await ctx.deps.db.query<{ table_name: string;
       column_name: string }>(`SELECT table_name, column_name
       FROM information_schema.columns

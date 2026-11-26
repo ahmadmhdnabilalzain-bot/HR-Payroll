@@ -10,4 +10,7 @@ export const meetingErrors = {
     "up yet.",
   MEDIA_WEBHOOK_INVALID: "The meeting service message could not be " +
     "verified.",
+  PARTICIPANT_NOT_MEMBER: "Only members of this company can be invited.",
+  MEETING_NOT_EDITABLE: "This meeting can no longer be changed.",
+  MEETING_IN_PAST: "Choose a start time that is not in the past.",
 };

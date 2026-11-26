@@ -22,4 +22,22 @@ export async function meetingFlow(_ctx: Ctx, hit: Hitter,
     summariesAllowed: true, retentionDays: 30, lobbyByDefault: true,
     expectedVersion: s.body.version });
   await hit("getMeetingCompliance", u.owner, c);
+  await schedule(hit, u);
+}
+
+const START = "2026-06-01T06:00:00.000Z";
+
+async function schedule(hit: Hitter, u: MeetingFlowUsers) {
+  const c = u.company;
+  const m = await hit("createMeeting", u.owner, c, {}, { title: "Sync",
+    startsAt: START, durationMinutes: 30, participantUserIds: [u.empUserId],
+    recordingMode: "with-consent" });
+  const id = m.body.id as string;
+  await hit("listMeetings", u.emp, c);
+  await hit("getMeeting", u.emp, c, { id });
+  await hit("updateMeeting", u.owner, c, { id }, { durationMinutes: 45 });
+  await hit("getMeetingInvite", u.emp, c, { id });
+  const x = await hit("createMeeting", u.owner, c, {}, { title: "Drop",
+    startsAt: START, durationMinutes: 15, participantUserIds: [u.empUserId] });
+  await hit("cancelMeeting", u.owner, c, { id: x.body.id });
 }

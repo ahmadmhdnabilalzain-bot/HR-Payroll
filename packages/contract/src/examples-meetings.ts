@@ -11,6 +11,24 @@ import {
   type MeetingProviders,
   type MeetingSettings,
 } from "./meeting-settings";
+import type { Meeting, MeetingListItem } from "./meetings";
+
+const ID = "00000000-0000-4000-8000-000000000e01";
+const HOST = "00000000-0000-4000-8000-000000000e02";
+const GUEST = "00000000-0000-4000-8000-000000000e03";
+const AT = "2026-03-02T06:00:00.000Z";
+
+const meeting: Meeting = { id: ID, title: "Weekly planning",
+  startsAt: AT, endsAt: "2026-03-02T06:30:00.000Z", durationMinutes: 30,
+  status: "scheduled", organiserUserId: HOST, recordingMode: "off",
+  lobby: true, locked: false, sequence: 0, myRole: "host",
+  createdAt: "2026-03-01T08:00:00.000Z", endedAt: null,
+  participants: [
+    { userId: HOST, displayName: "Sara", role: "host", status: "admitted" },
+    { userId: GUEST, displayName: "Omar", role: "participant",
+      status: "invited" }] };
+const { participants: _p, ...row } = meeting;
+const listItem: MeetingListItem = { ...row, participantCount: 2 };
 
 const providers: MeetingProviders = { media: "not-configured",
   recording: "not-configured", transcription: "not-configured",
@@ -35,4 +53,11 @@ export const MEETING_EXAMPLES: Readonly<Record<string, unknown>> = {
   LaunchState: launch,
   MeetingProviders: providers,
   ProcessorEntry: MEETING_PROCESSORS[0],
+  MeetingCreate: { title: "Weekly planning", startsAt: AT,
+    durationMinutes: 30, participantUserIds: [GUEST] },
+  MeetingUpdate: { durationMinutes: 45 },
+  MeetingParticipant: meeting.participants[0],
+  Meeting: meeting,
+  MeetingListItem: listItem,
+  MeetingList: { items: [listItem] },
 };

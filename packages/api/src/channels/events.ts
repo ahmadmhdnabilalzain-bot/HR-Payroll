@@ -2,6 +2,7 @@ import type { Period, SubjectType } from "@payroll/contract";
 import { notify, type EventCtx } from "./notify";
 import { recipientsFor } from "./recipients";
 import { webhookFanOut } from "../webhooks/fanout";
+import type { MeetingEvent } from "../meetings/recipients";
 
 export type Outcome3 = "approved" | "rejected" | "returned";
 
@@ -20,7 +21,8 @@ export type DomainEvent =
   | { type: "inbound.received"; itemId: string }
   | { type: "webhook.paused"; endpointId: string }
   | { type: "sso.linked"; userId: string; provider: "google" | "microsoft" }
-  | { type: "employee.created" | "employee.updated"; employeeId: string };
+  | { type: "employee.created" | "employee.updated"; employeeId: string }
+  | MeetingEvent;
 
 /**
  * Notifies every recipient, in the caller's transaction (an outbox).

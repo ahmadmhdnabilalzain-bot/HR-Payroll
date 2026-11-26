@@ -1,6 +1,7 @@
 import type { Db } from "../db/db";
 import type { DomainEvent } from "./events";
 import type { Recipient } from "./notify";
+import { meetingRecipients } from "../meetings/recipients";
 
 const SUBJECT = "subject.expense-claim";
 
@@ -129,6 +130,9 @@ export async function recipientsFor(tx: Db, c: string, e: DomainEvent)
     case "sso.linked": return to(await members(tx, c, [e.userId]),
       { kind: "security-sso-linked", link: null,
         vars: { provider: `provider.${e.provider}` } });
+    case "meeting.invited":
+    case "meeting.cancelled":
+    case "meeting.items-ready": return meetingRecipients(tx, c, e);
     default: return [];
   }
 }

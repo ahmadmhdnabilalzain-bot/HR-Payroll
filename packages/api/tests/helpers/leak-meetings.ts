@@ -7,4 +7,12 @@
 export const MEETING_ID_KIND: Record<string, string | null> = {
   getMeetingSettings: null,
   getMeetingCompliance: null,
+  listMeetings: null,
+  getMeeting: "meeting",
+  getMeetingInvite: "meeting",
 };
+
+/** The seeded meeting's organiser and participant only. */
+export function meetingVisible(role: string): boolean {
+  return role === "manager" || role === "employee";
+}

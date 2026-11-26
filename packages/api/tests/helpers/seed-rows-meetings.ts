@@ -14,5 +14,13 @@ export async function seedMeetingRows(admin: Db, c: string, user: string)
   await admin.query(
     `INSERT INTO meeting_settings (company_id, version, body, updated_by,
        updated_at) VALUES ($1, 1, '{}', $2, $3)`, [c, user, AT]);
-  void rowId;
+  const m = rowId(c, "41");
+  await admin.query(
+    `INSERT INTO meetings (id, company_id, organiser_user_id, title_enc,
+       starts_at, duration_minutes, status, recording_mode, lobby,
+       room_name, created_at) VALUES ($1, $2, $3, 'x', $4, 30,
+       'scheduled', 'off', true, $5, $4)`, [m, c, user, AT, `seed-${m}`]);
+  await admin.query(
+    `INSERT INTO meeting_participants (company_id, meeting_id, user_id,
+       role, status) VALUES ($1, $2, $3, 'host', 'admitted')`, [c, m, user]);
 }

@@ -34,6 +34,38 @@ const TEXT = { kind: "text" } as const;
 const DATE = { kind: "date" } as const;
 const term = (prefix: string) => ({ kind: "term", prefix }) as const;
 
+/**
+ * Plan 14: titles never go into a notice (they may name a person or a
+ * subject, Ruling 27); the date and time are UAE time.
+ */
+const MEETING_TEMPLATES = {
+  "meeting-invited": {
+    vars: { organiser: TEXT, date: DATE, time: TEXT },
+    en: { subject: "Meeting invitation from {organiser}",
+      body: "{organiser} invited you to a meeting on {date} at {time} " +
+        "(UAE time). Open the app for details and the calendar file." },
+    ar: { subject: "دعوة اجتماع من {organiser}",
+      body: "دعاك {organiser} إلى اجتماع يوم {date} الساعة {time} " +
+        "(بتوقيت الإمارات). افتح التطبيق للتفاصيل وملف التقويم." },
+    arReviewed: false, whatsappTemplate: null },
+  "meeting-cancelled": {
+    vars: { organiser: TEXT, date: DATE },
+    en: { subject: "Meeting cancelled",
+      body: "{organiser} cancelled the meeting on {date}." },
+    ar: { subject: "تم إلغاء الاجتماع",
+      body: "ألغى {organiser} الاجتماع المقرر يوم {date}." },
+    arReviewed: false, whatsappTemplate: null },
+  "meeting-items-ready": {
+    vars: { date: DATE },
+    en: { subject: "Meeting notes ready to review",
+      body: "Proposed notes and action items from your meeting on {date} " +
+        "are ready. Nothing becomes a task until you confirm it." },
+    ar: { subject: "ملاحظات الاجتماع جاهزة للمراجعة",
+      body: "الملاحظات والمهام المقترحة من اجتماعك يوم {date} جاهزة. لن " +
+        "تصبح أي منها مهمة قبل أن تؤكدها." },
+    arReviewed: false, whatsappTemplate: null },
+} satisfies Record<string, Template>;
+
 /** Message copy per kind. Names, dates, periods and terms only. */
 export const TEMPLATES: Record<NotificationKind, Template> = {
   "approval-pending": {
@@ -109,6 +141,7 @@ export const TEMPLATES: Record<NotificationKind, Template> = {
       body: "رمز التحقق هو {code}. ينتهي خلال 10 دقائق. لا تشاركه مع " +
         "أحد." },
     arReviewed: false, whatsappTemplate: "verify_code_v1" },
+  ...MEETING_TEMPLATES,
 };
 
 const CopySchema = z.object({ subject: z.string(), body: z.string() });
