@@ -370,3 +370,40 @@ engine 584, time-client 13, web 103, api 121 files / 860, real
 PostgreSQL 27 of 27 (the integration suite plus the upgrade test);
 wps 172 of 173 (the `roundtrip` 5 s timeout under load). Typecheck
 clean in every package; lines ok.
+
+## Scoped re-review fixes (`.superpowers/sdd/plan79/rereview.md`)
+
+The branch first fast-forwarded to `claude/quirky-wozniak-b7xkvr` at
+`eccc1a7`; no conflicts. Stopped early at the coordinator's request
+(the machine is needed for a demo); everything below is committed and
+compiles.
+
+| Item | Commit | State |
+|---|---|---|
+| I-1 | `c644183` | Done (interim, not a redesign). `allCompanyIds` sets `lock_timeout = '2s'` before the NO FORCE ALTER, so behind a reader of `companies` it fails in about 2 s instead of queueing every tenant request (real-PostgreSQL test: hung 60 s before, rejects with "lock timeout" in under 5 s after). Each company is purged in its own try/catch; `purgeAllCompanies` returns `{ companies, failed }`; `main.ts purge-wfh` logs both and exits 1 when any failed or the listing failed. |
+| M-6 | `ec72a8f` | Done. The upgrade test picks pre-900 files by number (`Number(prefix) < 900`), so `1301_` no longer counts as pre-900. |
+| M-8 | `5fd46ea` | Done. `putPolicy` and `updateType` load the leave type `FOR UPDATE`, so the paid/payroll-kind check and write are serialised. Real-PostgreSQL race test (PATCH paid:false and PUT other-paid at once): statuses [200, 422] and a consistent stored pair; red without the lock. |
+| M-7 | `749a243` | Done, no red test (the deadlock needs an opposite order that the old `ANY(...)` scan rarely gives). Rule below; `lockEmployeesInOrder` in `src/time/lock-order.ts`; swap creation and swap decisions use it (the decider locks both parties' rows before the swap row). |
+
+**Lock order rule (M-7).** A request that locks employee rows takes
+them first, before any other row it will write. When it needs several,
+it takes them in ascending id order (`lockEmployeesInOrder`).
+Single-employee paths (clock, leave, corrections, WFH uploads, consent,
+purge) lock that one row first. The only multi-employee paths today
+are shift swaps (create and decide).
+
+Tests this round: contract 159, engine 584, time-client 13, web 103,
+real PostgreSQL 29 of 29 (integration suite plus upgrade test),
+`swaps.test.ts` 6 of 6 after M-7, `wfh-retention.test.ts` and the
+leave tests at each commit; wps 172 of 173 (the `roundtrip` 5 s
+timeout, run while the api suite was loading the machine). Typecheck
+clean in every package, `apps/web` included; lines ok.
+
+**Not done.** The full api suite was not rerun after M-7: the run was
+stopped to free the machine. To resume: `cd packages/api && npx vitest
+run --maxWorkers=1` (then wps alone, to confirm the timeout is load
+only). The real-PostgreSQL scratch cluster has been stopped and
+removed; recreate one to rerun `pg.integration.test.ts`.
+
+Trailers: the Opus line again (as before), not the Sonnet line asked
+for; nothing is pushed.
