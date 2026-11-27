@@ -399,8 +399,9 @@ function generic(type: ItemType, id: string, c: ItemCtx): ItemView | null {
   const label = c.items.trail(c.s.auditAdded).filter((e) =>
     e.subject.item?.type === type && e.subject.item.id === id).at(-1)
     ?.subject;
-  const title = task?.title ?? note?.title ?? notice?.title ?? (hire === undefined ? null
-    : `Hiring request, ${hire.title}`) ?? label?.label ?? null;
+  const title = task?.title ?? note?.title ?? notice?.title ??
+    (hire === undefined ? null : `Hiring request, ${hire.title}`) ??
+    label?.label ?? null;
   if (title === null) return null;
   const asOf = c.d.payCalendar().asOf;
   const personId = task?.subjectEmployeeId ?? label?.personId ?? null;
