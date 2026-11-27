@@ -20,6 +20,8 @@ import p from "../people/page.module.css";
 import s from "./timeoff.module.css";
 import { Footnote } from "../components/explain";
 import { PageHead } from "../ui/templates";
+import { hrefOf } from "../demo/route";
+import { RowLink } from "../ui/RowLinkLocal";
 
 /**
  * Time off: your balance, the requests you may see (yours, your
@@ -71,7 +73,8 @@ function Balances(q: { id: string }) {
         </h2>
       </header>
       <div className={`${s.balances} ${p.card}`}>
-        <div className={s.balance} data-main="">
+        <RowLink href={hrefOf("me", "leave")} className={s.balance}
+          data-main="">
           <h3 className={s.balanceName}>{t("timeoff.annual")}</h3>
           {bal === null ? (
             <p className={s.balanceNote}>{t("timeoff.notJoined")}</p>
@@ -89,21 +92,21 @@ function Balances(q: { id: string }) {
               </p>
             </>
           )}
-        </div>
-        <div className={s.balance}>
+        </RowLink>
+        <RowLink href={hrefOf("me", "leave")} className={s.balance}>
           <h3 className={s.balanceName}>{t("timeoff.sick")}</h3>
           <p className={`${s.balanceMid} tabular`}>
             {t("timeoff.sickUsed", dayVars(sick, lang))}
           </p>
           <p className={s.balanceNote}>{t("timeoff.sickNote")}</p>
-        </div>
-        <div className={s.balance}>
+        </RowLink>
+        <RowLink href={hrefOf("me", "leave")} className={s.balance}>
           <h3 className={s.balanceName}>{t("timeoff.unpaid")}</h3>
           <p className={`${s.balanceMid} tabular`}>
             {t("timeoff.unpaidUsed", dayVars(unpaid, lang))}
           </p>
           <p className={s.balanceNote}>{t("timeoff.unpaidNote")}</p>
-        </div>
+        </RowLink>
       </div>
     </section>
   );

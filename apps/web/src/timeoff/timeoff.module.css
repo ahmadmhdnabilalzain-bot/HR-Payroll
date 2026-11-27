@@ -9,6 +9,10 @@
   display: grid;
   align-content: start;
   gap: var(--space-1);
+  /* The card opens My leave: room for the hover and the focus ring. */
+  margin: calc(-1 * var(--space-2));
+  padding: var(--space-2);
+  border-radius: var(--radius-control);
 }
 
 .balanceName {

@@ -844,3 +844,11 @@ Everything here runs on CSS transitions or WAAPI, so it shows up in
   `getAnimations()` cannot see; use `gsap.globalTimeline.pause()` and
   `.time()` for those.
 
+
+## Dead-click pass, Time and documents (dc2): status
+
+- Done: Time off balance cards (Annual, Sick, Unpaid) open My leave.
+- Done: a list's summary band figures open that filter (all lists).
+- Not done (Monday): leave ledger page, request record, chips, names.
+- Not done (Monday): sign, documents, change details, calendar, roster,
+  against, register days, crew status; guard e2e no-dead-time-docs.
