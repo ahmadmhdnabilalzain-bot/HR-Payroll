@@ -452,7 +452,9 @@ export function buildPdfBytes(doc: PdfDoc): Uint8Array {
   const [w, h] = doc.landscape === true ? [A4[1], A4[0]] : A4;
   const page = new Page(w, h);
   const c: Ctx = { doc, hide: doc.hideAmounts === true, reference,
-    code: doc.verification ?? letterCodeOf(reference, doc.kind),
+    code: doc.verification ?? (doc.verifyOf === undefined
+      ? letterCodeOf(reference, doc.kind)
+      : letterCodeOf(doc.verifyOf.letterId, doc.verifyOf.employeeId)),
     generated: formatDate(on, "en"), pages: [page], page, y: 0,
     left: MARGIN, width: w - MARGIN * 2, bottom: MARGIN + 18 };
   letterhead(c);

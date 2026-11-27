@@ -265,6 +265,8 @@ interface PdfDoc {
   /** The letter's own code (letterCodeOf(letterId, employeeId)) so
    * it resolves on the verification page; worked out otherwise. */
   verification?: string;
+  /** Or the letter it is: the file works out the same code. */
+  verifyOf?: { letterId: string; employeeId: string };
   /** Letters: the addressee block under the letterhead. */
   to?: string[];
   /** ISO; default the demo clock (2026-10-27). */
@@ -296,7 +298,10 @@ usePdfDoc(doc: PdfDoc): PdfDoc   // hideAmounts OR the viewer's rule
   report on the template gets "Download PDF" in its head.
 - Letters (bb1's template editor): pass `kind: "letter"`, `to`,
   the body as `paragraphs`, `signers` (with `stamp: true` for the
-  company stamp) and the letter's `verification` code.
+  company stamp) and `verifyOf: { letterId, employeeId }` (or the
+  `verification` code itself), so the printed code resolves on the
+  verification page. `letterPdf` in `people/papers/letter-pdf.ts`
+  is the reference letter builder.
 
 ## For builders of area packages (WP2 to WP10)
 

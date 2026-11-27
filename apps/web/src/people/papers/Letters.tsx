@@ -19,6 +19,8 @@ import { Stack, Status } from "./Status";
 import { usePapers, type Papers } from "./usePapers";
 import { LETTER_KIND, LETTER_KINDS, LETTER_STATUS, VERB } from "./words";
 import { signTab } from "../esign/Sign";
+import { DownloadPdf } from "../../pdf";
+import { letterPdf } from "./letter-pdf";
 
 const LIST = hrefOf("people", "papers", "letters");
 
@@ -181,17 +183,13 @@ export function LetterRecord(props: { id: string }) {
     </>
   )) : l.status === "issued" ? (
     <>
-      <button type="button" className={`${b.btn} ${b.secondary}`}
-        onClick={() => print()}>Print</button>
-      <button type="button" className={`${b.btn} ${b.secondary}`}
-        title="Opens the print window: choose Save as PDF"
-        onClick={() => print()}>Save as PDF</button>
+      <DownloadPdf doc={() => letterPdf(p, l)} />
     </>
   ) : l.step !== null ? (
     <button type="button" className={`${b.btn} ${b.secondary}`}
       onClick={() => p.dispatch({ type: "paper-undo", id: l.id })}>
       Reopen</button>
-  ) : undefined;
+  ) : <DownloadPdf doc={() => letterPdf(p, l)} label="Download draft PDF" />;
   return (
     <RecordTabs title={LETTER_KIND[l.kind]} back={{ label: "Letters",
       href: LIST }} lede={`${p.nameOf(l.employeeId)}, ` +

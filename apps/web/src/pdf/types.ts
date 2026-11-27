@@ -54,6 +54,8 @@ export interface PdfDoc {
   hideAmounts?: boolean;
   /** The letter's own code (letterCodeOf(letterId, employeeId)). */
   verification?: string;
+  /** Or the letter it is, so the file works the code out itself. */
+  verifyOf?: { letterId: string; employeeId: string };
   /** Letters: the addressee block under the letterhead. */
   to?: string[];
   /** ISO; default the demo clock (2026-10-27). */
