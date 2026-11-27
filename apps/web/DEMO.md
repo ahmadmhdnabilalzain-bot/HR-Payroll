@@ -303,6 +303,22 @@ usePdfDoc(doc: PdfDoc): PdfDoc   // hideAmounts OR the viewer's rule
   verification page. `letterPdf` in `people/papers/letter-pdf.ts`
   is the reference letter builder.
 
+**Status (pdf1, 27 Nov 2026).**
+1. Done: the generator, `DownloadPdf` and `usePdfDoc`, with unit tests
+   (bytes, pages, summary figures, masking, IT, same bytes each time).
+2. Done: every ReportPage report, plus audit, gratuity, comp plan,
+   inspection pack, payslip, every "why this number", letters, verification,
+   e-sign, salary file, settlement, bonus, commission, hiring budget and org
+   chart.
+3. Monday: anomaly checks and the error-remedy record (git stash on pdf1),
+   templates, Ask and the auditor's view. bb1's `LetterDoc` still needs
+   mapping to `PdfDoc`.
+4. e2e: pdf.spec and fix4 pass. explain-figures (exec dashboard), leak-scan
+   for the GM on dashboard-exec, and an exit-files axe timeout still fail.
+   They look like d3e's dashboard changes or load, but none of the three has
+   been checked against a clean d3e build yet.
+5. No full gate run after the last commit (machine freeze).
+
 ## For builders of area packages (WP2 to WP10)
 
 The shell follows `docs/design/2026-11-26-navigation-map.md`. Each
