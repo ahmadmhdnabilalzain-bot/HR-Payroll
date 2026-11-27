@@ -216,6 +216,22 @@ plain hyphen (`lib/csv`).
 package. Never write "compliant", "approved", "certified" or
 "guaranteed" (`tests/unit/demo-copy.test.ts`).
 
+**Every row that looks pressable goes somewhere.** Use
+`<RowLink>` or `useRowLink()` from `src/ui/RowLink.tsx` for any
+notice, bell item, To do, Waiting, expiry or list row:
+
+- `<RowLink href={hrefOf("time-off", id)}>...</RowLink>` renders a
+  real `<a>` (44px tall, pointer, hover only under
+  `@media (hover: hover)`, pressed state, inset focus ring).
+- A row holding its own buttons ("Later", "Sign off"): pass `nested`
+  (a `div` with `role="link"`, `tabindex="0"`, Enter and Space), or
+  spread `useRowLink({ href })` on your own `li`. Presses that start on
+  a control inside the row are left to that control.
+- No `href` but `onActivate` (open a sheet, snooze): `role="button"`.
+- `<RowChevron />` is the trailing chevron; `followHref(href)` moves.
+- Every row carries `data-rowlink`, which the guard
+  `e2e/no-dead-notifications.spec.ts` clicks one by one.
+
 ## For builders of area packages (WP2 to WP10)
 
 The shell follows `docs/design/2026-11-26-navigation-map.md`. Each
