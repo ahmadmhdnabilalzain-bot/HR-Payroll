@@ -86,3 +86,33 @@ describe("the audit trail grows with the demo", () => {
     expect(trail.verify(base + 1).brokenAt).toBe(base + 1);
   });
 });
+
+describe("each entry says which item and person it concerns", () => {
+  it("links IBANs, decisions and settled checks to their item", () => {
+    const issue = d.issues().find((i) => i.fixKind === "review" &&
+      i.employeeId !== null)!;
+    let s: DemoState = { ...INITIAL, role: "hr" };
+    s = run(s, { type: "iban", employeeId: "emp-023",
+      value: "AE070331234567890123456" });
+    s = run(s, { type: "decide", id: leave.id, verdict: "approve" });
+    s = run(s, { type: "resolve", id: issue.id, how: "reviewed" });
+    s = run(s, { type: "reopen", id: issue.id });
+    const [iban, dec, rev, back] = s.auditAdded;
+    expect(iban!.subject).toMatchObject({ personId: "emp-023",
+      item: { type: "pay-issue", id: "bank:emp-023" } });
+    expect(dec!.subject).toMatchObject({ personId: leave.employeeId,
+      item: { type: "decision", id: leave.id } });
+    expect(rev!.action).toBe("pay.issue-reviewed");
+    expect(rev!.subject.item).toEqual({ type: "pay-issue",
+      id: `${issue.code}:${issue.employeeId}` });
+    expect(back!.action).toBe("pay.issue-reopened");
+    const trail = reports.auditWith(s.auditAdded);
+    expect(trail.verify(null).ok).toBe(true);
+  });
+
+  it("keeps the seeded chain's fingerprints and adds the person", () => {
+    const seeded = reports.audit;
+    expect(seeded.some((r) => r.summary.includes("asked for"))).toBe(true);
+    expect(reports.auditWith([]).verify(null).ok).toBe(true);
+  });
+});

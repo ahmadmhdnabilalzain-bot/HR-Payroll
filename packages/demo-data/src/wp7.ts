@@ -117,10 +117,25 @@ export interface AuditEvent {
   actorId: string | null;
   action: string;
   area: AuditArea;
-  subject: { kind: string; id: string; label: string };
+  subject: AuditSubject;
   summary: string;
   prevHash: string;
   hash: string;
+}
+
+/**
+ * What an entry is about. `personId` is the employee it concerns (when
+ * one does) and `item` the item page it belongs to (apps/web
+ * `#/item/<type>/<id>`), so an item's history is a filter on the
+ * trail. Neither is part of the fingerprint: it covers `id` only, so
+ * adding them leaves every hash as it was.
+ */
+export interface AuditSubject {
+  kind: string;
+  id: string;
+  label: string;
+  personId?: string;
+  item?: { type: string; id: string };
 }
 
 export const AUDIT_CHAIN_NOTE = "Each entry's fingerprint " +
@@ -209,7 +224,8 @@ function leaveDrafts(c: DemoCompany): Draft[] {
     const what = `${kind} leave ${reportDate(r.startDate)} to ` +
       `${reportDate(r.endDate)}`;
     const subject = { kind: "leave", id: r.id,
-      label: `${nameOf(c, r.employeeId)}, ${what}` };
+      label: `${nameOf(c, r.employeeId)}, ${what}`,
+      personId: r.employeeId, item: { type: "leave", id: r.id } };
     const out: Draft[] = [{ at: asked, actorId: r.employeeId,
       action: "leave.requested", area: "time", subject,
       summary: `${nameOf(c, r.employeeId)} asked for ${what}` }];
@@ -229,7 +245,8 @@ function leaveDrafts(c: DemoCompany): Draft[] {
 function expenseDrafts(c: DemoCompany): Draft[] {
   return c.expenses.flatMap((x) => {
     const subject = { kind: "expense", id: x.id,
-      label: `${nameOf(c, x.employeeId)}, ${formatAed(x.amount)}` };
+      label: `${nameOf(c, x.employeeId)}, ${formatAed(x.amount)}`,
+      personId: x.employeeId, item: { type: "expense", id: x.id } };
     const who = nameOf(c, x.employeeId);
     const asked: Draft = { at: at(x.date, x.status === "pending"
       ? "10:50" : "15:20"), actorId: x.employeeId,
@@ -270,7 +287,8 @@ function payRunDrafts(c: DemoCompany): Draft[] {
   const oct = c.payRun;
   const ap = c.approvals.find((a) => a.kind === "pay-run")!;
   const octSubject = { kind: "pay-run", id: oct.id,
-    label: `Pay run ${reportMonth(monthKey(oct.year, oct.month))}` };
+    label: `Pay run ${reportMonth(monthKey(oct.year, oct.month))}`,
+    item: { type: "decision", id: ap.id } };
   out.push(
     { at: at(AS_OF, "09:28"), actorId: null, action: "payrun.calculated",
       area: "pay", subject: octSubject, summary: `Pay run for ` +
@@ -296,7 +314,7 @@ function peopleDrafts(c: DemoCompany): Draft[] {
   const back = c.payRun.backPay[0]!;
   const raised = employeeById(c, back.employeeId);
   const person = (e: DemoEmployee) => ({ kind: "employee", id: e.id,
-    label: e.fullName });
+    label: e.fullName, personId: e.id });
   const raise = formatAed(fils(BACK_PAY_RAISE));
   const settle = c.payRun.settlements.find((s) =>
     s.employeeId === leaver.id)!;
@@ -331,7 +349,7 @@ function peopleDrafts(c: DemoCompany): Draft[] {
 function accessDrafts(c: DemoCompany): Draft[] {
   const f = ACCESS_FACTS;
   const user = (id: string) => ({ kind: "user", id: `usr-${id.slice(4)}`,
-    label: nameOf(c, id) });
+    label: nameOf(c, id), personId: id });
   const invite = (id: string, role: string, time: string): Draft => ({
     at: at(f.firstInvites.on, time), actorId: f.firstInvites.by,
     action: "access.user-invited", area: "access", subject: user(id),

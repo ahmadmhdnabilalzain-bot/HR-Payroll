@@ -4,7 +4,22 @@
  * out), the last chain check run in this session and the "edit one
  * entry" demo. Shared by the Audit trail page and the IT dashboard.
  */
+import type { ItemType } from "../item/link";
+
 type AuditArea = "pay" | "people" | "time" | "access" | "setup";
+
+/**
+ * What an entry is about: `personId` is the employee it concerns, when
+ * one does, and `item` the item page it belongs to, so an item's
+ * history is a filter on the trail. The fingerprint covers `id` only.
+ */
+export interface AuditSubject {
+  kind: string;
+  id: string;
+  label: string;
+  personId?: string;
+  item?: { type: ItemType; id: string };
+}
 
 export interface AuditAddition {
   /** Action code, e.g. "access.api-key-revoked". */
@@ -13,7 +28,7 @@ export interface AuditAddition {
   actorId: string;
   /** The demo's date (ISO); the time follows the trail's last entry. */
   on: string;
-  subject: { kind: string; id: string; label: string };
+  subject: AuditSubject;
   summary: string;
 }
 

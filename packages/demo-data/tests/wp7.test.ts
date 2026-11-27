@@ -405,3 +405,19 @@ describe("variance, October against September", () => {
       .toThrow(/no history/i);
   });
 });
+
+describe("audit subjects name the person and the item", () => {
+  it("leave and expense entries carry the employee and their item", () => {
+    const ev = auditEvents(c);
+    const leave = ev.find((e) => e.action === "leave.requested")!;
+    expect(leave.subject.personId).toBe(leave.actorId);
+    expect(leave.subject.item).toEqual({ type: "leave",
+      id: leave.subject.id });
+    const exp = ev.find((e) => e.action === "expense.submitted")!;
+    expect(exp.subject.item?.type).toBe("expense");
+    const people = ev.filter((e) => e.subject.kind === "employee");
+    expect(people.every((e) => e.subject.personId === e.subject.id))
+      .toBe(true);
+    expect(verifyAuditChain(ev).ok).toBe(true);
+  });
+});

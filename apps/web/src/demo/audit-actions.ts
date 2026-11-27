@@ -5,6 +5,7 @@ import { bonusIdFor } from "./bonus-state";
 import type { SandboxDraftSpec } from "./sandbox-state";
 import type { Action, DemoState } from "./state";
 import { personFor } from "./time-off";
+import { bankItemId, issueItemId } from "../item/ids";
 
 /**
  * The audit trail entry an action in the demo adds (or null). Pure:
@@ -23,27 +24,33 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     subject: AuditAddition["subject"], summary: string): AuditAddition =>
     ({ action, area, actorId, on, subject, summary });
   const emp = (id: string): AuditAddition["subject"] =>
-    ({ kind: "employee", id, label: nameOf(id) });
+    ({ kind: "employee", id, label: nameOf(id), personId: id });
   switch (a.type) {
-    case "iban": return make("pay.iban-saved", "pay", emp(a.employeeId),
-      `${who} saved a bank account for ${nameOf(a.employeeId)}.`);
+    case "iban": return make("pay.iban-saved", "pay", bank(a.employeeId,
+      emp(a.employeeId)),
+    `${who} saved a bank account for ${nameOf(a.employeeId)}.`);
     case "unset-iban": return make("pay.iban-cleared", "pay",
-      emp(a.employeeId), `${who} cleared the bank account for ` +
-      `${nameOf(a.employeeId)}.`);
+      bank(a.employeeId, emp(a.employeeId)),
+      `${who} cleared the bank account for ${nameOf(a.employeeId)}.`);
+    case "resolve":
+    case "reopen": return settled(a, d, make, who);
     case "decide":
     case "undecide": return decision(a, s, d, make, who);
     case "time-decide": return make(a.verdict === "accept"
       ? "time.overtime-accepted" : "time.overtime-declined", "time",
-    { kind: "approval", id: a.id, label: "Overtime" },
+    { kind: "approval", id: a.id, label: "Overtime",
+      item: { type: "overtime", id: a.id } },
     `${who} ${a.verdict === "accept" ? "accepted" : "declined"} ` +
       "overtime.");
     case "request-leave": return make("time.leave-requested", "time",
-      emp(a.draft.employeeId), `${nameOf(a.draft.employeeId)} asked ` +
-      "for time off.");
+      { ...emp(a.draft.employeeId), item: { type: "leave",
+        id: `lr-new-${s.nextRequest}` } },
+      `${nameOf(a.draft.employeeId)} asked for time off.`);
     case "withdraw-leave":
     case "restore-leave": return make(a.type === "withdraw-leave"
       ? "time.leave-withdrawn" : "time.leave-restored", "time",
-    { kind: "leave-request", id: a.id, label: "Time off request" },
+    { kind: "leave-request", id: a.id, label: "Time off request",
+      item: { type: "leave", id: a.id } },
     `${who} ${a.type === "withdraw-leave" ? "withdrew" : "restored"} a ` +
       "time off request.");
     case "esign": return esign(a.entry, d, make);
@@ -107,11 +114,13 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     case "commission-decide":
     case "commission-undecide": return commission(a, make, who);
     case "check-mark": return make(`pay.check-${a.note.mark}`, "pay",
-      { kind: "check", id: a.id, label: "Anomaly check" },
+      { kind: "check", id: a.id, label: "Anomaly check",
+        personId: a.employeeId, item: { type: "anomaly", id: a.id } },
       `${who} marked a check on ${nameOf(a.employeeId)} as ` +
       `${a.note.mark === "reviewed" ? "reviewed" : "expected"}.`);
     case "check-unmark": return make("pay.check-mark-undone", "pay",
-      { kind: "check", id: a.id, label: "Anomaly check" },
+      { kind: "check", id: a.id, label: "Anomaly check",
+        personId: a.employeeId, item: { type: "anomaly", id: a.id } },
       `${who} took back a mark on a check on ${nameOf(a.employeeId)}.`);
     case "sandbox-save": return make("pay.sandbox-plan-saved", "pay",
       SANDBOX, `${who} saved a draft pay plan from the sandbox: ` +
@@ -178,7 +187,8 @@ function hiring(a: HiringAct, s: DemoState, d: DemoData, make: Make,
     d.hiring.requests().find((r) => r.id === id)?.title ??
     d.hiring.jobTitle(s.hiringNew.find((x) => x.id === id)?.jobKey ?? "");
   const req = (id: string) => ({ kind: "hiring-request", id,
-    label: `Hiring request, ${reqTitle(id)}` });
+    label: `Hiring request, ${reqTitle(id)}`,
+    item: { type: "hiring-request" as const, id } });
   const askOf = (id: string) => s.budgetAsks.find((x) => x.id === id);
   const budTitle = (budgetId: string | null, jobKey = ""): string =>
     d.hiring.budget().find((b) => b.id === budgetId)?.title ??
@@ -195,7 +205,8 @@ function hiring(a: HiringAct, s: DemoState, d: DemoData, make: Make,
       const id = `hreq-new-${s.nextHiring}`;
       const t = d.hiring.jobTitle(a.draft.jobKey);
       return make("people.hiring-request-raised", "people",
-        { kind: "hiring-request", id, label: `Hiring request, ${t}` },
+        { kind: "hiring-request", id, label: `Hiring request, ${t}`,
+          item: { type: "hiring-request", id } },
         `${who} raised a hiring request for ${t}.`);
     }
     case "hiring-raise-undo": return make("people.hiring-request-undone",
@@ -323,7 +334,9 @@ function decision(a: Extract<Action, { type: "decide" | "undecide" }>,
   const [code, yes, what, area] = CODES[item?.kind ?? "leave"]
     ?? CODES["leave"]!;
   const subject = { kind: "approval", id: a.id,
-    label: item?.title.en ?? "Approval" };
+    label: item?.title.en ?? "Approval",
+    item: { type: "decision" as const, id: a.id },
+    ...(item?.employeeId ? { personId: item.employeeId } : {}) };
   const area2 = area as AuditAddition["area"];
   if (a.type === "undecide") {
     return make(`${code}.decision-undone`, area2, subject,
@@ -342,7 +355,9 @@ function esign(e: Extract<Action, { type: "esign" }>["entry"],
     x.id === (e.kind === "remind" ? e.target : e.docId));
   const subject = { kind: "document", id: doc?.id ??
     (e.kind === "remind" ? e.target : e.docId),
-  label: doc?.title ?? "Joining pack" };
+  label: doc?.title ?? "Joining pack",
+  item: { type: "document" as const, id: doc?.id ??
+    (e.kind === "remind" ? e.target : e.docId) } };
   const act = e.kind === "sign" ? (e.verdict === "signed" ? "signed"
     : "declined to sign") : e.kind === "undo" ? "took back a signature on"
     : "sent a signing reminder for";
@@ -351,4 +366,30 @@ function esign(e: Extract<Action, { type: "esign" }>["entry"],
       : "people.signing-reminder";
   return make(code, "people", subject, `${e.name} ${act} ` +
     `${subject.label}.`);
+}
+
+/** An IBAN entry belongs to the person's bank-details item. */
+function bank(employeeId: string, subject: AuditAddition["subject"]):
+  AuditAddition["subject"] {
+  return { ...subject, item: { type: "pay-issue",
+    id: bankItemId(employeeId) } };
+}
+
+/** A pay-run issue marked reviewed (or renewal started), and its undo. */
+function settled(a: Extract<Action, { type: "resolve" | "reopen" }>,
+  d: DemoData, make: Make, who: string): AuditAddition | null {
+  const i = d.issues().find((x) => x.id === a.id);
+  if (i === undefined) return null;
+  const subject = { kind: "issue", id: i.id, label: i.title.en,
+    ...(i.employeeId === null ? {} : { personId: i.employeeId }),
+    item: { type: "pay-issue" as const, id: issueItemId(i) } };
+  if (a.type === "reopen") {
+    return make("pay.issue-reopened", "pay", subject,
+      `${who} reopened a pay-run check: ${i.title.en}.`);
+  }
+  const how = a.how === "renewal" ? "started the renewal for"
+    : "marked reviewed";
+  return make(a.how === "renewal" ? "pay.renewal-started"
+    : "pay.issue-reviewed", "pay", subject,
+  `${who} ${how} a pay-run check: ${i.title.en}.`);
 }
