@@ -1,5 +1,6 @@
 import type { AuditAddition } from "./audit-state";
 import type { Approval, DemoData } from "./data/types";
+import { accessChains, STAGE_WORD } from "./access-chain";
 import { approvalItems } from "./approvals";
 import { bonusIdFor } from "./bonus-state";
 import type { SandboxDraftSpec } from "./sandbox-state";
@@ -48,12 +49,22 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
       "time off request.");
     case "esign": return esign(a.entry, d, make);
     case "req-new": {
+      if (a.draft.kind === "access") {
+        const role = d.requests.requestableRoles.find((x) =>
+          x.id === a.draft.values["role"])?.label ?? "a role";
+        return make("access.request-raised", "access",
+          emp(a.draft.employeeId), `${nameOf(a.draft.employeeId)} asked ` +
+          `for access or a role change: ${role}. Line manager, HR and ` +
+          "IT sign it.");
+      }
       const line = a.draft.kind === "ticket" ? a.draft.values["line"] : "";
       return line === undefined || line === "" ? null
         : make("people.payslip-question-asked", "people",
           emp(a.draft.employeeId), `${nameOf(a.draft.employeeId)} asked ` +
           `HR about a payslip line: ${line}.`);
     }
+    case "req-chain-step":
+    case "req-chain-undo": return chainStep(a, s, d, make, who);
     case "req-new-undo": {
       const r = s.reqMade.find((x) => x.id === a.id);
       const line = r?.kind === "ticket" ? r.values["line"] : undefined;
@@ -310,6 +321,33 @@ function commission(a: Extract<Action, { type: `commission-${string}` }>,
   return make(`pay.${code}`, "pay", subject,
     `${who} ${text} the sales commission statements.`);
 }
+
+/** A signature on an access request (or one taken back), naming the
+ * stage: line manager, HR or IT (access-chain.ts). */
+function chainStep(a: Extract<Action, { type: "req-chain-step" |
+  "req-chain-undo" }>, s: DemoState, d: DemoData, make: Make,
+who: string): AuditAddition | null {
+  const r = accessChains(d, s).find((x) => x.id === a.id);
+  if (r === undefined) return null;
+  const subject = { kind: "access-request", id: a.id,
+    label: `Access request, ${r.roleLabel}` };
+  const of = nameOfReq(d, r.employeeId);
+  if (a.type === "req-chain-undo") {
+    return make("access.request-signature-undone", "access", subject,
+      `${who} took back their step on ${of} access request.`);
+  }
+  const n = r.chain.next;
+  const stage = n === null ? "" : ` as ${STAGE_WORD[n.stage]}`;
+  const at = `step ${String(r.chain.steps.length + 1)} of ` +
+    String(r.chain.signers.length);
+  const ok = a.step.status === "signed";
+  return make(ok ? "access.request-signed" : "access.request-declined",
+    "access", subject, `${who} ${ok ? "signed" : "declined"} ${of} ` +
+    `access request for ${r.roleLabel}${stage} (${at}).`);
+}
+
+const nameOfReq = (d: DemoData, id: string): string =>
+  `${d.employee(id).name.en}'s`;
 
 const CODES: Record<string, [string, string, string, string]> = {
   "pay-run": ["payrun", "signed off", "the pay run", "pay"],

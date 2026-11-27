@@ -1,6 +1,7 @@
 import type { Approval, DemoData } from "./data/types";
 import { approvalBlockedBy } from "./derive";
 import type { Action, DemoState, Role, Verdict } from "./state";
+import { accessApprovals } from "./access-chain";
 import { allApprovals, personFor } from "./time-off";
 
 /**
@@ -11,11 +12,15 @@ import { allApprovals, personFor } from "./time-off";
  * overtime. Only the checker decides, never the maker.
  */
 export function approvalItems(d: DemoData, s: DemoState): Approval[] {
-  return [...allApprovals(d, s), ...d.crewApprovals()];
+  return [...allApprovals(d, s), ...d.crewApprovals(),
+    ...accessApprovals(d, s)];
 }
 
 /** The decision recorded for an item, from the store it lives in. */
 export function verdictOf(s: DemoState, a: Approval): Verdict | undefined {
+  // An access step is open until it is signed; the next step is a new
+  // item for the next signer (access-chain.ts).
+  if (a.kind === "access") return undefined;
   if (a.kind === "overtime") {
     const t = s.timeDecided[a.id];
     return t === undefined ? undefined
@@ -33,12 +38,18 @@ export function mayDecide(d: DemoData, role: Role, a: Approval): boolean {
 /** The store action that records a decision (and the one to undo). */
 export function decideAction(d: DemoData, role: Role, a: Approval,
   verdict: Verdict): Action {
+  if (a.kind === "access") {
+    return { type: "req-chain-step", id: a.id, step: { status: verdict ===
+      "approve" ? "signed" : "declined", by: personFor(d, role), role,
+    on: d.requests.asOf, note: "" } };
+  }
   return a.kind === "overtime" ? { type: "time-decide", id: a.id,
     verdict: verdict === "approve" ? "accept" : "decline",
     by: personFor(d, role) } : { type: "decide", id: a.id, verdict };
 }
 
 export function undoAction(a: Approval): Action {
+  if (a.kind === "access") return { type: "req-chain-undo", id: a.id };
   return a.kind === "overtime" ? { type: "time-undo", id: a.id }
     : { type: "undecide", id: a.id };
 }

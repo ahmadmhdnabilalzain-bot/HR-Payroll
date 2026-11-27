@@ -399,7 +399,9 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "appr-reset":
     case "appr-reset-undo":
     case "appr-split":
-    case "appr-split-undo": return reduceRequests(s, a);
+    case "appr-split-undo":
+    case "req-chain-step":
+    case "req-chain-undo": return reduceRequests(s, a);
     case "plan-set":
     case "plan-signoff":
     case "plan-unsign": return reducePlanning(s, a);

@@ -87,9 +87,12 @@ export interface Employee {
   role: Localized;
 }
 
-/** "overtime": a crew's overtime asked for in advance; it is decided
+/** "access": a step of an access or role-change request, decided
+ * through the requests store (demo/access-chain.ts).
+ * "overtime": a crew's overtime asked for in advance; it is decided
  * through the Time store (time-decide), the others through `decided`. */
-export type ApprovalKind = "leave" | "pay-run" | "expense" | "overtime";
+export type ApprovalKind = "leave" | "pay-run" | "expense" | "overtime" |
+  "access";
 
 export interface Approval {
   id: string;

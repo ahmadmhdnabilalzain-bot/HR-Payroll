@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { useDemo } from "../demo/state";
 import type { ViewProps } from "../views";
+import { AccessToSign } from "../people/requests/ToSign";
 import { Approvals } from "./Approvals";
 import { Departments } from "./Departments";
 import { EmployeeHome } from "./EmployeeHome";
@@ -34,6 +35,7 @@ export function Home(p: Partial<ViewProps>) {
   const page = p.rest?.[0];
   if (page === "tasks") return <TasksPage />;
   if (page === "notices") return <NoticesPage />;
+  if (page === "sign") return <AccessToSign />;
   if (state.role === "employee") return <EmployeeHome />;
   if (state.role === "manager") return <ManagerHome />;
   if (state.role === "it") return <ItHome />;

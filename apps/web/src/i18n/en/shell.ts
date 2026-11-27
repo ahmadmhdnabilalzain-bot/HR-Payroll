@@ -91,6 +91,7 @@ export const shell = {
   signedInAs: "Signed in as {name}",
   signedInRole: "Signed in as {name}, {role}",
   signedInLead: "Signed in as",
+  toSign: "Access requests to sign",
   profile: "Profile",
   signOut: "Sign out",
   switchPerson: "Demo: switch person",

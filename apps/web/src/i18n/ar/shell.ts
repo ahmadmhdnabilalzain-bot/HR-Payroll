@@ -94,6 +94,7 @@ export const shell: ArOf<typeof en> = {
   signedInAs: "تم تسجيل الدخول باسم {name}",
   signedInRole: "تم تسجيل الدخول باسم {name}، {role}",
   signedInLead: "تم تسجيل الدخول باسم",
+  toSign: "طلبات صلاحية بانتظار توقيعك",
   profile: "الملف الشخصي",
   signOut: "تسجيل الخروج",
   switchPerson: "عرض تجريبي: تبديل الشخص",

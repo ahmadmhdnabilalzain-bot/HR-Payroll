@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useSignOut, useSwitchRole } from "../demo/actions";
 import { hrefOf } from "../demo/route";
+import { accessChains } from "../demo/access-chain";
 import { personaOf } from "../demo/sign-in";
 import { mayOpen } from "../nav/registry";
 import { personOf } from "../demo/derive";
@@ -74,6 +75,8 @@ export function RoleMenu() {
   const me = data.employee(personOf(data, state.role));
   const myName = me.name[lang];
   const links = personLinks(state.role, me.id);
+  const toSign = accessChains(data, state).filter((r) =>
+    r.chain.next?.personId === me.id).length;
   const close = (): void => setOpen(false);
   return (
     <div className={s.role} ref={box}>
@@ -146,6 +149,14 @@ export function RoleMenu() {
                 href={links.access} onClick={close}>
                 <Icon name="file" size={18} />
                 <span className={s.menuText}>{t("shell.requestRole")}</span>
+              </a>
+            )}
+            {(toSign > 0 || state.role !== "employee") && (
+              <a role="menuitem" className={`${s.menuItem} ${pm.link}`}
+                href={hrefOf("home", "sign")} onClick={close}>
+                <Icon name="check" size={18} />
+                <span className={s.menuText}>{t("shell.toSign")}</span>
+                {toSign > 0 && <span className={s.menuCount}>{toSign}</span>}
               </a>
             )}
             <button type="button" role="menuitem" className={s.menuItem}

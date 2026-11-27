@@ -9,6 +9,8 @@ import {
 import { History, type HistoryItem } from "../papers/History";
 import { NotFound } from "../papers/Outside";
 import { Stack, Status } from "../papers/Status";
+import { ChainDecision, chainHistory, chainLine, signChain, signsNext }
+  from "./chain";
 import { accessIsOpen, accessRows, type AccessRow } from "./model";
 import s from "./requests.module.css";
 import { useRequests, type Requests } from "./useRequests";
@@ -23,12 +25,13 @@ export function AccessQueue() {
   return (
     <FilterList title="Access requests"
       lede={"People asking for a role they do not have. Giving a role is " +
-        "your decision; the request shows who asked and why."}
+        "your decision; the request shows who asked and why. A request " +
+        "made here is signed by the line manager, HR, then IT."}
       rows={rows} rowKey={(r) => r.id}
       searchText={(r) => `${r.roleLabel} ${p.nameOf(r.employeeId)}`}
       rowHref={(r) => hrefOf("people", "requests", "access", r.id)}
       avatar={(r) => ({ id: r.employeeId, name: p.nameOf(r.employeeId) })}
-      rowActions={(r) => (
+      rowActions={(r) => r.chain !== null ? <ChainDecision p={p} r={r} /> : (
         <RowDecision open={accessIsOpen(r)} mine
           yes={{ label: "Give role", run: () => p.record(r.id, "granted",
             `${r.roleLabel} given to ${p.nameOf(r.employeeId)}.`,
@@ -53,7 +56,9 @@ export function AccessQueue() {
           r.waiting === null ? "" : waitText(r.waiting) },
         { key: "s", label: "Status", render: (r) => {
           const [word, tone] = ACCESS_STATUS[r.status];
-          return <Status word={word} tone={tone} />;
+          return r.chain === null ? <Status word={word} tone={tone} />
+            : <Stack main={<Status word={word} tone={tone} />}
+              sub={chainLine(p, r.chain)} />;
         } },
       ]}
       empty="Nothing waiting. Access requests arrive here." />
@@ -61,6 +66,7 @@ export function AccessQueue() {
 }
 
 function historyOf(p: Requests, r: AccessRow): HistoryItem[] {
+  if (r.chain !== null) return chainHistory(p, r, r.chain);
   const raised: HistoryItem = { text: `Asked for by ` +
     `${p.nameOf(r.employeeId)}`, when: p.when(r.raisedOn), tone: "info" };
   if (r.step === null) {
@@ -82,7 +88,14 @@ export function AccessRecord(props: { id: string }) {
   const [word] = ACCESS_STATUS[r.status];
   const set = (status: string, msg: string): void =>
     p.record(r.id, status, msg, r.step);
-  const actions = accessIsOpen(r) ? (
+  const actions = r.chain !== null ? (signsNext(p, r.chain) ? (
+    <>
+      <button type="button" className={`${b.btn} ${b.primary}`}
+        onClick={() => signChain(p, r, true)}>Sign</button>
+      <button type="button" className={`${b.btn} ${b.quiet}`}
+        onClick={() => signChain(p, r, false)}>Decline</button>
+    </>
+  ) : undefined) : accessIsOpen(r) ? (
     <>
       <button type="button" className={`${b.btn} ${b.primary}`}
         onClick={() => set("granted", `${r.roleLabel} given to ` +
@@ -112,6 +125,8 @@ export function AccessRecord(props: { id: string }) {
             { label: "Person", value: p.nameOf(r.employeeId) },
             { label: "Role asked for", value: r.roleLabel },
             { label: "Why", value: r.reason },
+            ...(r.chain === null ? [] : [{ label: "Signing",
+              value: chainLine(p, r.chain) }]),
           ]} />
           <a className={s.link} href={hrefOf("setup", "access", "who")}>
             See what this role can do</a>

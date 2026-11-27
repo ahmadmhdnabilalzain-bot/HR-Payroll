@@ -21,6 +21,7 @@ import { Avatar } from "../ui/Avatar";
 const KIND: Record<ApprovalKind, MessageKey> = {
   leave: "home.kindLeave", expense: "home.kindExpense",
   "pay-run": "home.kindPayRun", overtime: "home.kindOvertime",
+  access: "home.kindAccess",
 };
 
 /**

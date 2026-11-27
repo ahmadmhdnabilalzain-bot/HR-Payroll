@@ -60,7 +60,8 @@ function useItems() {
       tone: CHANGE_STATUS[r.status][1], href: hrefOf("me",
         "change-details") })),
     ...accessRows(p.data, p.state).filter((r) => r.employeeId === me)
-      .map((r): Item => ({ id: r.id, kind: "Access", on: r.raisedOn,
+      .map((r): Item => ({ id: r.id, kind: "Access or role change",
+        on: r.raisedOn,
         title: r.roleLabel, word: ACCESS_STATUS[r.status][0],
         tone: ACCESS_STATUS[r.status][1], href: hrefOf("me",
           "access-request") })),
@@ -103,6 +104,9 @@ export function MyAsks() {
                 onClick={() => setForm("travel")}>Ask for an air ticket
               </button>
             )}
+            <a className={`${b.btn} ${b.quiet}`}
+              href={hrefOf("me", "access-request")}>
+              Request access or a role change</a>
             <button type="button" className={`${b.btn} ${b.secondary}`}
               onClick={() => setForm("ticket")}>Ask HR a question</button>
             <button type="button" className={`${b.btn} ${b.primary}`}

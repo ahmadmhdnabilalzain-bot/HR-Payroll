@@ -61,6 +61,9 @@ export interface RequestsSlice {
   apprSplits: Record<string, ApprStamp>;
   /** Counter for ids: made in the reducer, so StrictMode stays sound. */
   nextReq: number;
+  /** Access request id to its signatures so far, in order (line
+   * manager, HR, IT: access-chain.ts). Append only; undo drops the last. */
+  reqChain: Record<string, ReqStep[]>;
 }
 
 export type RequestsAction =
@@ -73,11 +76,13 @@ export type RequestsAction =
   | { type: "appr-reset"; id: string; stamp: ApprStamp }
   | { type: "appr-reset-undo"; id: string }
   | { type: "appr-split"; id: string; stamp: ApprStamp }
-  | { type: "appr-split-undo"; id: string };
+  | { type: "appr-split-undo"; id: string }
+  | { type: "req-chain-step"; id: string; step: ReqStep }
+  | { type: "req-chain-undo"; id: string };
 
 export const REQUESTS_INITIAL: RequestsSlice = { reqSteps: {},
   reqMade: [], reqReplies: [], apprResets: {}, apprSplits: {},
-  nextReq: 1 };
+  nextReq: 1, reqChain: {} };
 
 const PREFIX: Record<ReqKind, string> = { profile: "pc", travel: "tv",
   ticket: "tk", access: "ar" };
@@ -99,7 +104,8 @@ export function reduceRequests<S extends RequestsSlice>(s: S,
       ...s.reqMade], nextReq: s.nextReq + 1 };
     case "req-new-undo":
       return { ...s, reqMade: s.reqMade.filter((x) => x.id !== a.id),
-        reqSteps: without(s.reqSteps, a.id) };
+        reqSteps: without(s.reqSteps, a.id),
+        reqChain: without(s.reqChain, a.id) };
     case "req-reply":
       return { ...s, reqReplies: [...s.reqReplies, { ...a.draft,
         id: `rp-${String(s.nextReq)}` }], nextReq: s.nextReq + 1 };
@@ -114,5 +120,13 @@ export function reduceRequests<S extends RequestsSlice>(s: S,
       return { ...s, apprSplits: { ...s.apprSplits, [a.id]: a.stamp } };
     case "appr-split-undo":
       return { ...s, apprSplits: without(s.apprSplits, a.id) };
+    case "req-chain-step":
+      return { ...s, reqChain: { ...s.reqChain,
+        [a.id]: [...(s.reqChain[a.id] ?? []), a.step] } };
+    case "req-chain-undo": {
+      const left = (s.reqChain[a.id] ?? []).slice(0, -1);
+      return { ...s, reqChain: left.length === 0 ? without(s.reqChain, a.id)
+        : { ...s.reqChain, [a.id]: left } };
+    }
   }
 }

@@ -96,6 +96,10 @@ const ACTION: Record<string, string> = {
   "setup.rule-change-undone": "Rule change taken back",
   "setup.connection-changed": "Connection changed",
   "access.review-signed-off": "Access review signed off",
+  "access.request-raised": "Access or role change asked for",
+  "access.request-signed": "Access request signed",
+  "access.request-declined": "Access request declined",
+  "access.request-signature-undone": "Access request step taken back",
   "access.review-sign-off-undone": "Access review sign off taken back",
 };
 

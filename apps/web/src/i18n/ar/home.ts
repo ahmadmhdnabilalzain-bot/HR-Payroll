@@ -141,6 +141,7 @@ export const home: ArOf<typeof en> = {
   kindExpense: "مصروف",
   kindPayRun: "دورة الرواتب",
   kindOvertime: "العمل الإضافي للفريق",
+  kindAccess: "صلاحية أو تغيير دور",
   expiriesTitle: "مستندات تنتهي صلاحيتها",
   expiriesSub: "خلال 60 يومًا",
   daysLeft: {
