@@ -391,26 +391,32 @@ function generic(type: ItemType, id: string, c: ItemCtx): ItemView | null {
     ? inboxTasks(c.d, c.s).find((x) => x.id === id) : undefined;
   const note = type === "notification"
     ? inboxNotes(c.d, c.s).find((x) => x.id === id) : undefined;
+  const notice = type === "notification" && note === undefined
+    ? c.d.home.notices(c.s.role).find((x) => x.id === id) : undefined;
   const hire = type === "hiring-request"
     ? c.d.hiring.requests().find((x) => x.id === id) : undefined;
   const history = historyOf(type, id, c);
   const label = c.items.trail(c.s.auditAdded).filter((e) =>
     e.subject.item?.type === type && e.subject.item.id === id).at(-1)
     ?.subject;
-  const title = task?.title ?? note?.title ?? (hire === undefined ? null
+  const title = task?.title ?? note?.title ?? notice?.title ?? (hire === undefined ? null
     : `Hiring request, ${hire.title}`) ?? label?.label ?? null;
   if (title === null) return null;
   const asOf = c.d.payCalendar().asOf;
   const personId = task?.subjectEmployeeId ?? label?.personId ?? null;
   const since = task === undefined ? note?.createdOn.iso ??
+    notice?.postedOn.iso ??
     history[0]?.at.slice(0, 10) ?? null : asOf;
   const kind = KIND_OF[type];
   const p = parties(kind, c, personId, null);
   const owner = task !== undefined ? [{ ...partyOf("employee", c, null),
-    roleText: "the task's owner", personId: task.assigneeId }] : p.owner;
-  const href = task?.href ?? note?.href ?? null;
+    roleText: "the task's owner", personId: task.assigneeId }]
+    : notice !== undefined ? [{ ...partyOf("employee", c, null),
+      roleText: "posted it", personId: notice.postedBy.employeeId }]
+      : p.owner;
+  const href = task?.screenHref ?? note?.screenHref ?? null;
   return { type, id, kind, typeLabel: TYPE_LABEL[type], title,
-    summary: task?.detail ?? note?.body ?? title,
+    summary: task?.detail ?? note?.body ?? notice?.body ?? title,
     status: task !== undefined ? (task.done ? { word: "Done",
       tone: "done" } : { word: task.dueText || "Open", tone: "warn" })
       : note !== undefined ? { word: note.unread ? "Unread" : "Read",
@@ -418,7 +424,9 @@ function generic(type: ItemType, id: string, c: ItemCtx): ItemView | null {
     open: task === undefined || !task.done, severity: null, since,
     sinceWhat: since === null ? "" : `Since ${day(since)}`,
     days: since === null ? null : daysBetween(since.slice(0, 10), asOf),
-    personId, why: task?.detail ?? note?.body ?? "As recorded in the " +
+    personId, why: task?.detail ?? note?.body ?? (notice === undefined
+      ? undefined : `A notice for ${notice.audienceText}.`) ??
+      "As recorded in the " +
       "audit trail below.", fix: href === null ? [] : ["Open it where " +
       "the work is done."], actions: [], owner, informed: p.informed,
     history, previous: previousOf(personId, type, id, c),

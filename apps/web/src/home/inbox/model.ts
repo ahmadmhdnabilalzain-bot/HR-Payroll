@@ -11,6 +11,7 @@ import { approvalItems } from "../../demo/approvals";
 import { areasFor, routeOf } from "../../nav/registry";
 import { hiringNotes, hiringTasks } from "../../people/hiring/model";
 import type { AreaRoute, NavCtx } from "../../nav/types";
+import { itemHref } from "../../item/link";
 
 /**
  * The inbox (WP10): the data's tasks and notifications with the demo's
@@ -26,12 +27,18 @@ export interface InboxTask extends HomeTask {
   tone: TaskTone;
   /** Marked done in this demo (so it can be undone). */
   doneHere: boolean;
+  /** The task's item page (`#/item/task/<id>`): every task opens it. */
   href: string | null;
+  /** The screen where the work is done, when it has one. */
+  screenHref?: string | null;
 }
 
 export interface InboxNote extends HomeNotification {
   unread: boolean;
+  /** The notification's item page: every notification opens it. */
   href: string | null;
+  /** The screen it pointed to before, when it has one. */
+  screenHref?: string | null;
 }
 
 /** Decisions and bank details have their own rows on every Home. */
@@ -97,13 +104,13 @@ export function inboxTasks(d: DemoData, s: DemoState): InboxTask[] {
     const doneHere = t.status === "open" && s.tasksDone.includes(t.id);
     const done = t.status === "done" || doneHere;
     return { ...t, done, doneHere, tone: done ? "done" : TONE[t.urgency],
-      href: targetHref(t.target, c) };
+      href: itemHref("task", t.id), screenHref: targetHref(t.target, c) };
   });
   // Hiring tasks open the request itself and close when it moves on.
   const hiring = hiringTasks(d, s).map((t): InboxTask => {
     const doneHere = s.tasksDone.includes(t.id);
     return { ...t, done: doneHere, doneHere, tone: doneHere ? "done"
-      : TONE[t.urgency] };
+      : TONE[t.urgency], href: itemHref("task", t.id), screenHref: t.href };
   });
   // Overdue first, then hiring (a person waits on it), then the rest.
   const open = rows.filter((t) => !t.done);
@@ -123,10 +130,12 @@ export function inboxNotes(d: DemoData, s: DemoState): InboxNote[] {
   const run = runApprovalId(d);
   const held = approvalBlockedBy(d, s).length > 0;
   const hiring = hiringNotes(d, s).map((n): InboxNote => ({ ...n,
+    href: itemHref("notification", n.id), screenHref: n.href,
     unread: !s.notesRead.includes(n.id) }));
   const data = d.home.notifications(s.role).filter((n) => !(held &&
     n.source.kind === "approval" && n.source.id === run)).map((n) => ({
-    ...n, href: targetHref(n.target, c),
+    ...n, href: itemHref("notification", n.id),
+    screenHref: targetHref(n.target, c),
     unread: !n.read && !s.notesRead.includes(n.id) &&
       !(n.source.kind === "approval" &&
         s.decided[n.source.id] !== undefined) }));

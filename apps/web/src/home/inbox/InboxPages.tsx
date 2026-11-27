@@ -4,6 +4,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { useMaskText } from "../../ui/mask";
 import { FilterList } from "../../ui/templates";
 import { inboxNotices, inboxTasks } from "./model";
+import { ItemLink } from "../../item/ItemLink";
 import { TaskAction, TaskTitle, TONE_KEY } from "./TaskList";
 import s from "./inbox.module.css";
 
@@ -53,7 +54,8 @@ export function NoticesPage() {
       columns={[
         { key: "notice", label: t("inbox.colNotice"), render: (x) => (
           <span className={s.main}>
-            <span className={s.what}>{x.title}</span>
+            <ItemLink type="notification" id={x.id} className={s.what}>
+              {x.title}</ItemLink>
             <span className={s.meta}>{mask(x.body)}</span>
           </span>) },
         { key: "posted", label: t("inbox.colPosted"), render: (x) =>

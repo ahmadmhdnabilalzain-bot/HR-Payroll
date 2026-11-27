@@ -1,4 +1,5 @@
 import { decisionsFor } from "../demo/approvals";
+import { issueItemId, itemHref } from "../item";
 import { isBlocking, openIssues, personOf }
   from "../demo/derive";
 import { useRunApproval } from "../demo/actions";
@@ -46,8 +47,7 @@ export function WaitingList() {
         name: data.employee(id).name[lang],
         what: a.kind === "pay-run" ? t("home.kindPayRun")
           : `${t(KIND[a.kind] ?? "home.kindLeave")} · ${a.title[lang]}`,
-        open: () => document.getElementById(`approval-${a.id}`)
-          ?.scrollIntoView({ block: "center", behavior: "smooth" }) };
+        open: () => { location.hash = itemHref("decision", a.id); } };
     });
   const issues = state.role !== "hr" ? [] : openIssues(data, state)
     .filter((i) => i.employeeId !== null)
@@ -56,7 +56,8 @@ export function WaitingList() {
     const id = i.employeeId ?? "";
     return { key: i.id, personId: id, name: data.employee(id).name[lang],
       what: i.title[lang],
-      open: () => dispatch({ type: "focus-issue", id: i.id }) };
+      open: () => { location.hash = itemHref("pay-issue",
+        issueItemId(i)); } };
   });
   const rows = [...decide, ...fix].slice(0, ROWS);
   if (rows.length === 0) return null;

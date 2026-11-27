@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { ItemLink } from "../item/ItemLink";
 import { useRunApproval } from "../demo/actions";
 import type { Approval, ApprovalKind } from "../demo/data/types";
 import {
@@ -78,8 +79,8 @@ function ApprovalRow(p: { a: Approval }) {
         a.employeeId ?? a.makerId).name.en} />
       <div className={s.main}>
         <span className={s.kind}>{t(KIND[a.kind])}</span>
-        <span className={s.what}>{isRun ? t("home.preparedBy",
-          { name: who }) : who}</span>
+        <ItemLink type="decision" id={a.id} className={s.what}>
+          {isRun ? t("home.preparedBy", { name: who }) : who}</ItemLink>
         <span className={s.meta}>
           {isRun ? null : `${a.title[lang]} · `}
           {t("home.requested", { date: formatDayMonth(a.requestedOn,

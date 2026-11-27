@@ -3,6 +3,7 @@ import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { amountsHidden, maskMoney } from "../../ui/mask";
 import { inboxNotices } from "./model";
+import { ItemLink } from "../../item/ItemLink";
 import s from "./inbox.module.css";
 
 /** Notices for the viewer's place: pinned first, then newest. */
@@ -28,7 +29,8 @@ export function NoticeList(p: { limit: number }) {
           {shown.map((n) => (
             <li key={n.id} className={s.row}>
               <div className={s.main}>
-                <span className={s.what}>{n.title}</span>
+                <ItemLink type="notification" id={n.id}
+                  className={s.what}>{n.title}</ItemLink>
                 <span className={s.body}>{amountsHidden(state)
                   ? maskMoney(n.body) : n.body}</span>
                 <span className={s.meta}>
