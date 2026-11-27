@@ -3,7 +3,9 @@ import type { FixKind, Issue } from "../demo/data/types";
 import { useMaskText } from "../ui/mask";
 import { useDemo, type Resolution } from "../demo/state";
 import type { MessageKey } from "../i18n/t";
+import { formatDayMonth } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
+import { B, fill } from "./board/words";
 import b from "../ui/button.module.css";
 import { Icon } from "../ui/Icon";
 import { useToast } from "../ui/Toast";
@@ -64,6 +66,12 @@ export function IssueRow(p: { issue: Issue; delay: number | null;
   const step = ONE_TAP[i.fixKind];
   const mask = useMaskText();
   const canAct = state.role === "hr" && i.employeeId !== null;
+  // The GM sees who is fixing what HR owns, since when, and can nudge.
+  const hrFixing = state.role === "gm" && i.employeeId !== null &&
+    i.kind === "issue";
+  const hr = data.employee(data.people.personas().hrId);
+  const nudge = (): void => toast.show(fill(B.nudged,
+    { name: hr.name[lang], role: hr.role[lang], what: i.title[lang] }));
   return (
     <li className={s.row} data-key={i.id} ref={row} tabIndex={-1}
       data-reveal={p.delay !== null ? "" : undefined}
@@ -77,11 +85,22 @@ export function IssueRow(p: { issue: Issue; delay: number | null;
           <span className={s.name}>{i.title[lang]}</span>
         </p>
         <p className={s.reason}>{mask(i.reason[lang])}</p>
+        {hrFixing && (
+          <p className={s.reason}>{fill(B.hrFixingRow, { name:
+            hr.name[lang], date: formatDayMonth(data.payCalendar().asOf,
+            lang) })}</p>
+        )}
         {canAct && editing && (
           <IbanForm employeeId={i.employeeId ?? ""} name={name}
             onCancel={() => setEditing(false)} onSave={saveIban} />
         )}
       </div>
+      {hrFixing && (
+        <div className={s.actions}>
+          <button type="button" className={`${b.btn} ${b.secondary}`}
+            onClick={nudge}>{B.nudge}</button>
+        </div>
+      )}
       {canAct && !editing && !flying && (
         <div className={s.actions}>
           {i.fixKind === "enter-iban" ? (

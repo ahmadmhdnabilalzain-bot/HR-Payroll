@@ -153,6 +153,9 @@ export const B = {
       "is next", declined: "Sent back to HR" } as Record<string, string>,
   hrFixing: "HR is fixing bank details for {names}, since {date}. " +
     "Next step: nudge HR.",
+  hrFixingRow: "HR is fixing: {name}, since {date}.",
+  nudge: "Nudge HR",
+  nudged: "Nudge sent to {name}, {role}: {what}",
   hrHandling: "HR is handling {n}: {docs} documents expiring, {gov} " +
     "government cases, {found} anomaly checks",
   paysLine: "Pays {date}, {when}",
