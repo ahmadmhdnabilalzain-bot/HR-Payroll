@@ -56,7 +56,7 @@ test("salary certificate: employee asks, HR then the GM sign off",
     await expect(page.getByText("Ready: download").first()).toBeVisible();
   });
 
-test("the manager is never shown a report's pay; return with comment",
+test("access request: the line manager returns it with a comment",
   async ({ page }, info) => {
     test.skip(info.project.name === "phone", "role menu is an avatar");
     await page.goto("/");
@@ -67,7 +67,8 @@ test("the manager is never shown a report's pay; return with comment",
     await asRole(page, /^Team manager/);
     await go(page, "#/me/ask/ask-1");
     await page.getByRole("button", { name: "Return with comment" }).click();
-    await page.getByLabel("Comment").fill("Which branch?");
+    await page.getByRole("textbox", { name: "Comment" })
+      .fill("Which branch?");
     await page.getByRole("button", { name: "Return", exact: true }).click();
     await expect(page.getByText(/Returned: Which branch/).first())
       .toBeVisible();
