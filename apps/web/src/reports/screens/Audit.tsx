@@ -39,9 +39,13 @@ export function Audit() {
   const tampered = state.auditTampered;
   /* Emirates ID shown in full: written down at once, newest first.
      These are not part of the checked chain (they hold no fingerprint). */
+  const whoOf = (id: string): string => {
+    const p = data.people.person(id);
+    return p === null ? id : `${p.name[lang]}, ${p.role[lang]}`;
+  };
   const shown: AuditView[] = state.eidLog.map((e, i) => ({
     id: `eid-${i}`, seq: 10000 + i, when: formatDate(e.on, lang),
-    who: data.people.person(e.by)?.name[lang] ?? e.by, area: "People",
+    who: whoOf(e.by), area: "People",
     action: "Emirates ID shown", summary: "Shown in full on the profile",
     subject: data.people.person(e.employeeId)?.name[lang] ?? e.employeeId,
     shortHash: "not chained", shortPrev: "" })).reverse();

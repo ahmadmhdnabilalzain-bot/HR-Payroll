@@ -62,7 +62,8 @@ function ApprovalRow(p: { a: Approval }) {
   const isRun = a.kind === "pay-run";
   const mine = mayDecide(data, state.role, a);
   const who = data.employee(a.employeeId ?? a.makerId).name[lang];
-  const checker = data.employee(a.checkerId).name[lang];
+  const ce = data.employee(a.checkerId);
+  const checker = `${ce.name[lang]}, ${ce.role[lang]}`;
   const blocked = isRun && !run.canDecide;
   const decide = (verdict: Verdict) => (): void => {
     if (isRun) run.decide(verdict);

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useDemo } from "../../demo/state";
-import { requestRows } from "../../demo/time-off";
+import { personFor, requestRows } from "../../demo/time-off";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { rangeText } from "../../people/words";
 import { Status } from "../../people/team/common";
@@ -25,6 +25,7 @@ export function LeaveFor() {
   const people = data.people.people().filter((x) => x.status !== "left" &&
     x.status !== "joining");
   const hr = data.people.personas().hrId;
+  const me = personFor(data, state.role);
   const types = data.people.leaveTypes();
   const reasons = data.people.reasons();
   return (
@@ -79,7 +80,8 @@ export function LeaveFor() {
           dispatch({ type: "request-leave", draft: { employeeId: who,
             leaveTypeId: type, startDate: from, endDate: to,
             halves: count.halves, reasonKey: v["reason"] ?? "",
-            note: `Recorded by HR for ${names.name(who)}`,
+            note: `Recorded by HR (${names.name(me)}) for ` +
+              names.name(who),
             requestedOn: data.people.asOf, checkerId: checker } });
           toast.show(W.sent(names.name(checker)));
           return null;
