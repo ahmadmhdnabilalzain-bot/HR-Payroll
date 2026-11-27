@@ -12,6 +12,7 @@ import type { MessageKey } from "../i18n/t";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
+import { GradeChip } from "../ui/GradeChip";
 import s from "./Self.module.css";
 
 const STATE: Record<RequestRow["state"], MessageKey> = {
@@ -63,7 +64,8 @@ export function RequestList(p: { title: string; rows: RequestRow[];
               <li key={r.id} className={s.row}>
                 <div className={s.rowMain}>
                   <span className={s.rowTitle}>
-                    {p.showName === true ? `${nameOf(r.employeeId)} · ` : ""}
+                    {p.showName === true && <>{nameOf(r.employeeId)}
+                      <GradeChip id={r.employeeId} />{" · "}</>}
                     {type?.name[lang]}
                   </span>
                   <span className={s.meta}>
