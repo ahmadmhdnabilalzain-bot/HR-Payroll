@@ -1,0 +1,470 @@
+import { AS_OF, letterCodeOf } from "@payroll/demo-data";
+import { formatDate, formatMoney, formatSignedMoney } from "../../i18n/format";
+import { maskMoney, MONEY_MASK } from "../../ui/mask";
+import type {
+  PdfAlign, PdfCell, PdfDoc, PdfKind, PdfSection, PdfSigner, PdfTable,
+} from "../types";
+import { literal, widthOf, wrap, type Face } from "./encode";
+import { num, writePdf, type PageOut } from "./writer";
+
+/**
+ * A PdfDoc laid out on A4 pages: the letterhead, the title block,
+ * the sections (paragraphs, label and value lines, tables that run
+ * over pages with their header row repeated), the signers, and on
+ * every page the footer with "Page n of N" (written once all pages
+ * are known). Ink and greys only.
+ */
+
+export const COMPANY = "Zarqan Demo Bank";
+export const ADDRESS = ["Head office, Corniche Road West",
+  "P.O. Box 0000, Abu Dhabi", "United Arab Emirates",
+  "A fictional company"];
+export const FOOT = "Fictional demo data";
+
+const A4: [number, number] = [595.28, 841.89];
+const MARGIN = 56.69; // 20 mm
+const INK = 0.08;
+const GREY = 0.42;
+const RULE = 0.8;
+
+const KIND_WORD: Record<PdfKind, string> = { report: "Report",
+  letter: "Letter", payslip: "Payslip", statement: "Statement",
+  list: "List" };
+const PREFIX: Record<PdfKind, string> = { report: "RPT", letter: "LTR",
+  payslip: "PSL", statement: "STM", list: "LST" };
+
+function fnv(text: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h >>> 0;
+}
+
+/** "RPT-2026-1027-417": kind, the date, three digits from the title. */
+export function referenceOf(kind: PdfKind, title: string, on: string)
+  : string {
+  const [y = "2026", m = "10", d = "27"] = on.split("-");
+  const n = String((fnv(`${kind}|${title}`) % 999) + 1).padStart(3, "0");
+  return `${PREFIX[kind]}-${y}-${m}${d}-${n}`;
+}
+
+const ISO = /^\d{4}-\d{2}-\d{2}$/;
+const dateText = (s: string): string =>
+  ISO.test(s) ? formatDate(s, "en") : s;
+
+/** One cell as the file prints it, masked when amounts are hidden. */
+export function cellText(c: PdfCell, hide: boolean): string {
+  if (typeof c === "number") return c.toLocaleString("en-US");
+  if (typeof c === "string") {
+    if (c === "" || c === "-") return "–";
+    return hide ? maskMoney(c) : c;
+  }
+  if (hide) return MONEY_MASK;
+  return c.signed === true ? formatSignedMoney(c.fils, "en")
+    : formatMoney(c.fils, "en");
+}
+
+interface Run {
+  x: number; y: number; text: string; size: number; face: Face;
+  gray: number;
+}
+
+class Page {
+  ops: string[] = [];
+  constructor(readonly w: number, readonly h: number) {}
+  text(r: Run): void {
+    if (r.text === "") return;
+    this.ops.push(`BT /${r.face === "bold" ? "F2" : "F1"} ${num(r.size)} ` +
+      `Tf ${num(r.gray)} g 1 0 0 1 ${num(r.x)} ${num(r.y)} Tm ` +
+      `${literal(r.text)} Tj ET`);
+  }
+  /** Text ending at x. */
+  textEnd(r: Run): void {
+    this.text({ ...r, x: r.x - widthOf(r.text, r.size, r.face) });
+  }
+  line(x1: number, y1: number, x2: number, y2: number, w: number,
+    gray: number): void {
+    this.ops.push(`${num(gray)} G ${num(w)} w ${num(x1)} ${num(y1)} m ` +
+      `${num(x2)} ${num(y2)} l S`);
+  }
+  rect(x: number, y: number, w: number, h: number, gray: number): void {
+    this.ops.push(`${num(gray)} g ${num(x)} ${num(y)} ${num(w)} ` +
+      `${num(h)} re f`);
+  }
+  raw(op: string): void {
+    this.ops.push(op);
+  }
+}
+
+/** The mark: an ink tile with a paper "Z" cut through it. */
+function logo(p: Page, x: number, y: number, s: number): void {
+  p.rect(x, y, s, s, INK);
+  const i = s * 0.24;
+  p.raw(`1 G ${num(s * 0.11)} w 0 J 0 j ${num(x + i)} ${num(y + s - i)} m ` +
+    `${num(x + s - i)} ${num(y + s - i)} l ${num(x + i)} ${num(y + i)} l ` +
+    `${num(x + s - i)} ${num(y + i)} l S`);
+}
+
+/** A round company stamp, turned a little, in a soft ink. */
+function stamp(p: Page, cx: number, cy: number, on: string): void {
+  const a = (-9 * Math.PI) / 180;
+  const c = Math.cos(a);
+  const s = Math.sin(a);
+  const k = 0.5523;
+  const circle = (r: number): string => `${num(r)} 0 m ` +
+    `${num(r)} ${num(r * k)} ${num(r * k)} ${num(r)} 0 ${num(r)} c ` +
+    `${num(-r * k)} ${num(r)} ${num(-r)} ${num(r * k)} ${num(-r)} 0 c ` +
+    `${num(-r)} ${num(-r * k)} ${num(-r * k)} ${num(-r)} 0 ${num(-r)} c ` +
+    `${num(r * k)} ${num(-r)} ${num(r)} ${num(-r * k)} ${num(r)} 0 c S`;
+  const ink = 0.3;
+  p.raw(`q ${num(c)} ${num(s)} ${num(-s)} ${num(c)} ${num(cx)} ${num(cy)} ` +
+    `cm ${ink} G 1.6 w ${circle(36)} 0.6 w ${circle(31)}`);
+  const mid = (t: string, y: number, size: number, face: Face): void =>
+    p.text({ x: -widthOf(t, size, face) / 2, y, text: t, size, face,
+      gray: ink });
+  mid("ZARQAN", 11, 8, "bold");
+  mid("DEMO BANK", 2, 8, "bold");
+  p.line(-22, -3, 22, -3, 0.5, ink);
+  mid("HUMAN RESOURCES", -11, 5, "bold");
+  mid(on.toUpperCase(), -19, 4.6, "regular");
+  p.raw("Q");
+}
+
+/** A short pen line, the same for the same name. */
+function signature(p: Page, x: number, y: number, name: string): void {
+  let h = fnv(name);
+  const pts: string[] = [`${num(x)} ${num(y)} m`];
+  let at = x;
+  for (let i = 0; i < 5; i++) {
+    const dx = 14 + (h % 9);
+    const up = 6 + ((h >>> 4) % 10);
+    h = Math.imul(h ^ (h >>> 7), 2654435761) >>> 0;
+    pts.push(`${num(at + dx * 0.3)} ${num(y + up)} ${num(at + dx * 0.7)} ` +
+      `${num(y - up * 0.6)} ${num(at + dx)} ${num(y + (i % 2) * 3)} c`);
+    at += dx;
+  }
+  p.raw(`${INK} G 1.1 w 1 J 1 j ${pts.join(" ")} S 0 J 0 j`);
+}
+
+interface Ctx {
+  doc: PdfDoc;
+  hide: boolean;
+  reference: string;
+  code: string;
+  generated: string;
+  pages: Page[];
+  page: Page;
+  y: number;
+  left: number;
+  width: number;
+  bottom: number;
+}
+
+const s = (c: Ctx, t: string): string => c.hide ? maskMoney(t) : t;
+
+function letterhead(c: Ctx): void {
+  const p = c.page;
+  const top = p.h - MARGIN;
+  const right = c.left + c.width;
+  logo(p, c.left, top - 30, 30);
+  p.text({ x: c.left + 40, y: top - 13, text: COMPANY, size: 15,
+    face: "bold", gray: INK });
+  p.text({ x: c.left + 40, y: top - 26, text: "Human resources and payroll",
+    size: 8, face: "regular", gray: GREY });
+  ADDRESS.forEach((line, i) => p.textEnd({ x: right, y: top - 5 - i * 9.5,
+    text: line, size: 7.5, face: "regular", gray: GREY }));
+  p.line(c.left, top - 44, right, top - 44, 0.6, RULE * 0.9);
+  c.y = top - 66;
+}
+
+function runningHead(c: Ctx): void {
+  const p = c.page;
+  const top = p.h - MARGIN;
+  const right = c.left + c.width;
+  logo(p, c.left, top - 12, 12);
+  p.text({ x: c.left + 18, y: top - 9, text: COMPANY, size: 9,
+    face: "bold", gray: INK });
+  p.textEnd({ x: right, y: top - 9, text: s(c, c.doc.title), size: 8,
+    face: "regular", gray: GREY });
+  p.line(c.left, top - 18, right, top - 18, 0.5, RULE);
+  c.y = top - 38;
+}
+
+function newPage(c: Ctx): void {
+  const [w, h] = c.doc.landscape === true ? [A4[1], A4[0]] : A4;
+  c.page = new Page(w, h);
+  c.pages.push(c.page);
+  if (c.pages.length === 1) letterhead(c);
+  else runningHead(c);
+}
+
+/** Room for `h` points, or a new page. */
+function need(c: Ctx, h: number): void {
+  if (c.y - h < c.bottom) newPage(c);
+}
+
+function para(c: Ctx, text: string, o: { size?: number; face?: Face;
+  gray?: number; lead?: number; x?: number; width?: number } = {}): void {
+  const size = o.size ?? 9.5;
+  const lead = o.lead ?? size * 1.45;
+  const x = o.x ?? c.left;
+  for (const line of wrap(s(c, text), size, o.face ?? "regular",
+    o.width ?? c.width)) {
+    need(c, lead);
+    c.y -= lead;
+    c.page.text({ x, y: c.y + lead * 0.28, text: line, size,
+      face: o.face ?? "regular", gray: o.gray ?? INK });
+  }
+}
+
+/** Label over value, in a grid of three. */
+function facts(c: Ctx, items: [string, string][]): void {
+  const cols = 3;
+  const w = c.width / cols;
+  for (let i = 0; i < items.length; i += cols) {
+    need(c, 30);
+    items.slice(i, i + cols).forEach(([label, value], j) => {
+      const x = c.left + j * w;
+      c.page.text({ x, y: c.y - 9, text: label, size: 7.5, face: "regular",
+        gray: GREY });
+      const v = wrap(value, 9.5, "bold", w - 10)[0] ?? "";
+      c.page.text({ x, y: c.y - 22, text: v, size: 9.5, face: "bold",
+        gray: INK });
+    });
+    c.y -= 30;
+  }
+}
+
+function titleBlock(c: Ctx): void {
+  const d = c.doc;
+  c.page.text({ x: c.left, y: c.y, text: KIND_WORD[d.kind].toUpperCase(),
+    size: 7.5, face: "bold", gray: GREY });
+  c.y -= 6;
+  para(c, d.title, { size: 18, face: "bold", lead: 23 });
+  if (d.subtitle !== undefined && d.subtitle !== "") {
+    c.y -= 2;
+    para(c, d.subtitle, { size: 10, gray: GREY, lead: 14 });
+  }
+  c.y -= 10;
+  const meta: [string, string][] = [["Reference", c.reference],
+    ["Generated", c.generated], ["Verification code", c.code],
+    ...(d.meta ?? []).map(([l, v]): [string, string] =>
+      [s(c, l), cellText(v, c.hide)])];
+  facts(c, meta);
+  c.y -= 4;
+  c.page.line(c.left, c.y, c.left + c.width, c.y, 0.5, RULE);
+  c.y -= 8;
+}
+
+function letterBlock(c: Ctx): void {
+  const d = c.doc;
+  const right = c.left + c.width;
+  c.page.textEnd({ x: right, y: c.y, text: c.generated, size: 9.5,
+    face: "regular", gray: INK });
+  c.page.text({ x: c.left, y: c.y, text: `Ref. ${c.reference}`, size: 9.5,
+    face: "regular", gray: GREY });
+  c.y -= 10;
+  if (d.to !== undefined && d.to.length > 0) {
+    c.y -= 8;
+    d.to.forEach((line, i) => para(c, line, { face: i === 0 ? "bold"
+      : "regular" }));
+  }
+  for (const [label, v] of d.meta ?? []) {
+    para(c, `${label}: ${cellText(v, c.hide)}`, { gray: GREY });
+  }
+  c.y -= 14;
+  para(c, d.title, { size: 12.5, face: "bold", lead: 17 });
+  if (d.subtitle !== undefined && d.subtitle !== "") {
+    para(c, d.subtitle, { gray: GREY });
+  }
+  c.y -= 6;
+}
+
+function heading(c: Ctx, text: string): void {
+  need(c, 54);
+  c.y -= 14;
+  para(c, text, { size: 11, face: "bold", lead: 15 });
+  c.y -= 4;
+}
+
+function kvs(c: Ctx, items: [string, PdfCell][]): void {
+  const right = c.left + c.width;
+  for (const [label, v] of items) {
+    const value = cellText(v, c.hide);
+    const vw = Math.min(widthOf(value, 9.5, "regular"), c.width * 0.55);
+    const lines = wrap(s(c, label), 9.5, "regular", c.width - vw - 16);
+    const h = lines.length * 13 + 7;
+    need(c, h);
+    lines.forEach((l, i) => c.page.text({ x: c.left, y: c.y - 13 - i * 13,
+      text: l, size: 9.5, face: "regular", gray: GREY }));
+    const vl = wrap(value, 9.5, "regular", c.width * 0.55)[0] ?? "";
+    c.page.textEnd({ x: right, y: c.y - 13, text: vl, size: 9.5,
+      face: typeof v === "object" ? "bold" : "regular", gray: INK });
+    c.y -= h;
+    c.page.line(c.left, c.y, right, c.y, 0.4, RULE + 0.07);
+  }
+}
+
+const isFigure = (x: PdfCell): boolean => typeof x !== "string";
+
+/** Column widths: figures keep their width, text columns share the
+ * rest (and wrap). */
+function widths(t: PdfTable, align: PdfAlign[], texts: string[][],
+  total: number): number[] {
+  const n = t.columns.length;
+  const nat = t.columns.map((h, j) => Math.max(
+    widthOf(h, 7.5, "bold"),
+    ...texts.map((r) => widthOf(r[j] ?? "", 8.5, "regular") + 0.5),
+  ) + 12);
+  const sum = nat.reduce((a, b) => a + b, 0);
+  if (sum <= total) {
+    const firstText = align.findIndex((a) => a === "start");
+    const k = firstText < 0 ? n - 1 : firstText;
+    return nat.map((w, j) => j === k ? w + (total - sum) : w);
+  }
+  const fixed = nat.reduce((a, w, j) => a + (align[j] === "end" ? w : 0), 0);
+  const flex = sum - fixed;
+  if (fixed < total * 0.8 && flex > 0) {
+    const scale = (total - fixed) / flex;
+    return nat.map((w, j) => align[j] === "end" ? w : w * scale);
+  }
+  return nat.map((w) => (w * total) / sum);
+}
+
+function table(c: Ctx, t: PdfTable): void {
+  const n = t.columns.length;
+  const all = [...t.rows, ...(t.total === undefined ? [] : [t.total])];
+  const align: PdfAlign[] = t.columns.map((_, j) => t.align?.[j] ??
+    (all.some((r) => r[j] !== undefined && isFigure(r[j]!)) ? "end"
+      : "start"));
+  const texts = all.map((r) => t.columns.map((_, j) =>
+    cellText(r[j] ?? "", c.hide)));
+  const ws = widths(t, align, texts, c.width);
+  const pad = 6;
+  const draw = (cells: string[], size: number, face: Face)
+    : { lines: string[][]; h: number } => {
+    const lines = cells.map((v, j) => wrap(v, size, face,
+      Math.max(10, (ws[j] ?? 40) - pad * 2)));
+    const h = Math.max(...lines.map((l) => l.length)) * (size + 3) + 9;
+    return { lines, h };
+  };
+  const put = (lines: string[][], size: number, face: Face,
+    gray: number): void => {
+    let x = c.left;
+    lines.forEach((ls, j) => {
+      const w = ws[j] ?? 40;
+      ls.forEach((l, i) => {
+        const y = c.y - 6 - size - i * (size + 3) + 1;
+        if (align[j] === "end") {
+          c.page.textEnd({ x: x + w - pad, y, text: l, size, face, gray });
+        } else c.page.text({ x: x + pad, y, text: l, size, face, gray });
+      });
+      x += w;
+    });
+  };
+  const head = (): void => {
+    const hd = draw(t.columns.map((h) => s(c, h)), 7.5, "bold");
+    c.page.rect(c.left, c.y - hd.h, c.width, hd.h, 0.93);
+    put(hd.lines, 7.5, "bold", 0.2);
+    c.y -= hd.h;
+  };
+  const headH = draw(t.columns, 7.5, "bold").h;
+  need(c, headH + 24);
+  head();
+  texts.forEach((cells, i) => {
+    const isTotal = t.total !== undefined && i === texts.length - 1;
+    const face: Face = isTotal ? "bold" : "regular";
+    const row = draw(cells.slice(0, n), 8.5, face);
+    if (c.y - row.h < c.bottom) {
+      newPage(c);
+      head();
+    }
+    if (isTotal) {
+      c.page.line(c.left, c.y, c.left + c.width, c.y, 1.2, INK);
+    }
+    put(row.lines, 8.5, face, INK);
+    c.y -= row.h;
+    if (!isTotal) {
+      c.page.line(c.left, c.y, c.left + c.width, c.y, 0.4, RULE + 0.06);
+    }
+  });
+  c.y -= 4;
+}
+
+function section(c: Ctx, x: PdfSection): void {
+  if (x.heading !== undefined && x.heading !== "") heading(c, x.heading);
+  for (const t of x.paragraphs ?? []) {
+    para(c, t);
+    c.y -= 5;
+  }
+  if (x.kvs !== undefined && x.kvs.length > 0) kvs(c, x.kvs);
+  if (x.table !== undefined) {
+    if (x.kvs !== undefined || (x.paragraphs?.length ?? 0) > 0) c.y -= 6;
+    table(c, x.table);
+  }
+}
+
+function signers(c: Ctx, list: PdfSigner[]): void {
+  const colW = c.width / 2;
+  for (let i = 0; i < list.length; i += 2) {
+    need(c, 118);
+    c.y -= 18;
+    const top = c.y;
+    list.slice(i, i + 2).forEach((sg, j) => {
+      const x = c.left + j * colW;
+      const on = dateText(sg.signedOn);
+      if (sg.stamp === true) stamp(c.page, x + colW - 58, top - 40, on);
+      signature(c.page, x + 4, top - 44, sg.name);
+      c.page.line(x, top - 56, x + colW * 0.55, top - 56, 0.6, GREY);
+      c.page.text({ x, y: top - 69, text: sg.name, size: 10, face: "bold",
+        gray: INK });
+      c.page.text({ x, y: top - 81, text: sg.role, size: 8.5,
+        face: "regular", gray: GREY });
+      c.page.text({ x, y: top - 92, text: `Signed ${on}`, size: 8,
+        face: "regular", gray: GREY });
+    });
+    c.y = top - 100;
+  }
+}
+
+function footers(c: Ctx): void {
+  const total = c.pages.length;
+  c.pages.forEach((p, i) => {
+    const right = c.left + c.width;
+    const y = MARGIN - 14;
+    p.line(c.left, MARGIN + 2, right, MARGIN + 2, 0.5, RULE);
+    p.text({ x: c.left, y, text: FOOT, size: 7.5, face: "bold",
+      gray: GREY });
+    const mid = `${c.reference}  ·  Verification code ${c.code}`;
+    p.text({ x: c.left + (c.width - widthOf(mid, 7.5, "regular")) / 2, y,
+      text: mid, size: 7.5, face: "regular", gray: GREY });
+    p.textEnd({ x: right, y, text: `Page ${i + 1} of ${total}`, size: 7.5,
+      face: "regular", gray: GREY });
+  });
+}
+
+/** The whole file, as bytes. */
+export function buildPdfBytes(doc: PdfDoc): Uint8Array {
+  const on = doc.generatedOn ?? AS_OF;
+  const reference = doc.reference ?? referenceOf(doc.kind, doc.title, on);
+  const [w, h] = doc.landscape === true ? [A4[1], A4[0]] : A4;
+  const page = new Page(w, h);
+  const c: Ctx = { doc, hide: doc.hideAmounts === true, reference,
+    code: doc.verification ?? letterCodeOf(reference, doc.kind),
+    generated: formatDate(on, "en"), pages: [page], page, y: 0,
+    left: MARGIN, width: w - MARGIN * 2, bottom: MARGIN + 18 };
+  letterhead(c);
+  if (doc.kind === "letter") letterBlock(c);
+  else titleBlock(c);
+  doc.sections.forEach((x) => section(c, x));
+  if (doc.signers !== undefined && doc.signers.length > 0) {
+    signers(c, doc.signers);
+  }
+  footers(c);
+  const pages: PageOut[] = c.pages.map((p) => ({ width: p.w, height: p.h,
+    content: p.ops.join("\n") }));
+  return writePdf(pages, { title: c.hide ? maskMoney(doc.title)
+    : doc.title, subject: `${KIND_WORD[doc.kind]} ${reference}`, date: on });
+}

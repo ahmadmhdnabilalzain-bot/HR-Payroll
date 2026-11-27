@@ -15,6 +15,11 @@ export const tpl = {
   nextMonth: "Next",
   who: "Who",
   csv: "Download CSV",
+  pdf: "Download PDF",
+  pdfMaking: "Making the PDF",
+  pdfMenu: "Print or share",
+  share: "Share link",
+  linkCopied: "Link copied",
   print: "Print",
   changes: "Changes",
   explainHint: "Figures with a dotted line open how they are " +
