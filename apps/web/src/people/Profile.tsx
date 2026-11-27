@@ -38,6 +38,29 @@ import s from "./Profile.module.css";
 import { Avatar } from "../ui/Avatar";
 import { MoreMenu, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
+import { useRowLink } from "../ui/RowLink";
+import { mayOpen } from "../nav/registry";
+import type { Role } from "../demo/state";
+
+/** A route's href when the role may open it, else undefined. */
+function openable(role: Role, section: Parameters<typeof hrefOf>[0],
+  ...rest: string[]): string | undefined {
+  return mayOpen(role, { section, rest } as Parameters<typeof mayOpen>[1])
+    ? hrefOf(section, ...rest) : undefined;
+}
+
+/** A list row that opens its record when there is one (dc3). */
+function Go(q: { href: string | undefined; className?: string | undefined;
+  children: ReactNode }) {
+  const r = useRowLink({ href: q.href });
+  if (q.href === undefined) {
+    return <li className={q.className}>{q.children}</li>;
+  }
+  return (
+    <li {...r} className={[q.className, r.className].filter(Boolean)
+      .join(" ")}>{q.children}</li>
+  );
+}
 
 function years(from: string, to: string): number {
   const [fy, fm, fd] = from.split("-").map(Number);
@@ -263,6 +286,7 @@ function Pay(q: { person: Person }) {
   const { data } = useDemo();
   const slip = data.people.payslip(q.person.id);
   const month = formatMonth(data.headline().runMonth, lang);
+  const slipHref = hrefOf("people", q.person.id, "payslip");
   if (slip === null) {
     return (
       <Section id="pay-title" title={t("people.pay")}>
@@ -273,14 +297,14 @@ function Pay(q: { person: Person }) {
   return (
     <Section id="pay-title" title={t("people.pay")}>
       <ul className={s.group}>
-        <li className={s.line}>
+        <Go className={s.line} href={slipHref}>
           <span>{t("people.gross")}</span>
           <Money value={slip.grossFils} />
-        </li>
-        <li className={s.line}>
+        </Go>
+        <Go className={s.line} href={slipHref}>
           <span>{t("people.deductions")}</span>
           <Money value={slip.deductionsFils} />
-        </li>
+        </Go>
         <li>
           <a className={s.rowLink}
             href={hrefOf("people", q.person.id, "payslip")}>
@@ -301,8 +325,11 @@ function Pay(q: { person: Person }) {
 
 function Documents(q: { person: Person }) {
   const { lang, t } = useLocale();
-  const { data } = useDemo();
+  const { data, state } = useDemo();
   const docs = data.people.documentsOf(q.person.id);
+  const own = personFor(data, state.role) === q.person.id;
+  const docHref = own ? openable(state.role, "me", "documents")
+    : openable(state.role, "people", "papers", "visas");
   return (
     <Section id="docs-title" title={t("people.documents")}>
       {docs.length === 0 ? (
@@ -315,7 +342,7 @@ function Documents(q: { person: Person }) {
               ? t("people.inDays", { count: d.daysLeft })
               : t("people.agoDays", { count: -d.daysLeft });
             return (
-              <li key={d.id} className={s.item}>
+              <Go key={d.id} className={s.item} href={docHref}>
                 <span className={s.dot} data-tone={tone} aria-hidden="true" />
                 <span className={s.itemMain}>
                   <span className={s.itemTitle}>{d.kind[lang]}</span>
@@ -325,7 +352,7 @@ function Documents(q: { person: Person }) {
                   </span>
                 </span>
                 <span className={s.itemEnd}>{word}</span>
-              </li>
+              </Go>
             );
           })}
         </ul>
@@ -341,29 +368,32 @@ function Leave(q: { person: Person }) {
   const bal = annualNow(data, state, q.person.id);
   const sick = usedHalves(rows, q.person.id, "lt-sick");
   const unpaid = usedHalves(rows, q.person.id, "lt-unpaid");
+  const own = personFor(data, state.role) === q.person.id;
+  const leaveHref = own && state.role !== "hr" && state.role !== "gm"
+    ? openable(state.role, "me", "leave") : openable(state.role, "time-off");
   return (
     <Section id="leave-title" title={t("people.timeOff")}
       end={<a className={s.link} href={hrefOf("time-off")}>
         {t("people.seeTimeOff")}</a>}>
       <ul className={s.group}>
         {bal !== null && bal.basis === null && (
-          <li className={s.line}>
+          <Go className={s.line} href={leaveHref}>
             <span>{t("timeoff.annual")}</span>
             <span className={s.lineEnd}>
               {t("people.annualOf", {
                 taken: daysText(bal.takenHalves, t, lang),
                 pending: daysText(bal.pendingHalves, t, lang) })}
             </span>
-          </li>
+          </Go>
         )}
-        <li className={s.line}>
+        <Go className={s.line} href={leaveHref}>
           <span>{t("people.sickUsed")}</span>
           <span className="tabular">{daysText(sick, t, lang)}</span>
-        </li>
-        <li className={s.line}>
+        </Go>
+        <Go className={s.line} href={leaveHref}>
           <span>{t("people.unpaidUsed")}</span>
           <span className="tabular">{daysText(unpaid, t, lang)}</span>
-        </li>
+        </Go>
       </ul>
       {bal !== null && bal.basis !== null && (
         <p className={s.foot}>
@@ -384,13 +414,15 @@ function Notes(q: { person: Person }) {
   const notes = openItemsOf(data, state, q.person.id)
     .filter((n) => n.fixKind !== "renew-document");
   if (notes.length === 0) return null;
+  const fixHref = state.role === "hr"
+    ? openable(state.role, "pay-run", "fix") : undefined;
   return (
     <Section id="notes-title" title={t("people.notes")}>
       <ul className={s.group}>
         {notes.map((n) => {
           const sev = severityOf(data, n);
           return (
-            <li key={n.id} className={s.item}>
+            <Go key={n.id} className={s.item} href={fixHref}>
               <span className={s.dot} aria-hidden="true"
                 data-tone={sev === "stops-pay" ? "danger" : "warn"} />
               <span className={s.itemMain}>
@@ -402,7 +434,7 @@ function Notes(q: { person: Person }) {
                 {sev === "stops-pay" ? t("people.stopsPay")
                   : t("people.check")}
               </span>
-            </li>
+            </Go>
           );
         })}
       </ul>
@@ -460,7 +492,7 @@ function Next(q: { person: Person }) {
   );
 }
 
-interface Event { date: string; text: string }
+interface Event { date: string; text: string; href?: string }
 
 /** What happened, newest first, from the records the demo holds. */
 function History(q: { person: Person }) {
@@ -475,18 +507,23 @@ function History(q: { person: Person }) {
   const ev: Event[] = [];
   if (canSeePay(data, state, x.id) && data.people.payslip(x.id) !== null) {
     ev.push({ date: asOf, text: t("people.hSlip", {
-      month: formatMonth(data.headline().runMonth, lang) }) });
+      month: formatMonth(data.headline().runMonth, lang) }),
+    href: hrefOf("people", x.id, "payslip") });
   }
   if (state.ibans[x.id] !== undefined && canSeePay(data, state, x.id)) {
     ev.push({ date: asOf, text: t("people.hIban") });
   }
+  const own = personFor(data, state.role) === x.id;
+  const leaveHref = own && state.role !== "hr" && state.role !== "gm"
+    ? openable(state.role, "me", "leave") : openable(state.role, "time-off");
   for (const r of requestRows(data, state)) {
     if (r.employeeId !== x.id) continue;
     const type = types.find((y) => y.id === r.leaveTypeId)?.name[lang]
       ?? "";
     const w = word[r.state];
     ev.push({ date: r.startDate, text: t("people.hLeave", { type,
-      state: w === undefined ? r.state : t(w) }) });
+      state: w === undefined ? r.state : t(w) }),
+    ...(leaveHref === undefined ? {} : { href: leaveHref }) });
   }
   if (x.probationEndsOn !== null && x.probationEndsOn <= asOf) {
     ev.push({ date: x.probationEndsOn, text: t("people.hProbation") });
@@ -500,11 +537,11 @@ function History(q: { person: Person }) {
       <h2 id="hist-title" className={s.nextLabel}>{t("people.history")}</h2>
       <ol className={s.timeline}>
         {ev.slice(0, 6).map((e, i) => (
-          <li key={i} className={s.event}>
+          <Go key={i} className={s.event} href={e.href}>
             <span className={s.eventDot} aria-hidden="true" />
             <span className={s.eventText}>{e.text}</span>
             <span className={s.eventDate}>{dayText(e.date, lang)}</span>
-          </li>
+          </Go>
         ))}
       </ol>
     </section>

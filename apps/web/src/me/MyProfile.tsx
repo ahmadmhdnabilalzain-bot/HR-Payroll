@@ -40,7 +40,9 @@ export function MyProfile() {
             { label: t("me.nationality"),
               value: countryName(x.nationality, lang) },
             { label: t("me.approver"),
-              value: approver?.name[lang] ?? "" }]} />) },
+              value: approver === null ? "" : (
+                <a href={hrefOf("people", approver.id)}>
+                  {approver.name[lang]}</a>) }]} />) },
         { id: "pay", label: t("me.tabPay"), render: () => (
           <>
             <KeyValues items={[{ label: t("me.iban"),

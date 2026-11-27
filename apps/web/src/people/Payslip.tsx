@@ -7,7 +7,8 @@ import {
 import type { PayslipLineView, PayslipView } from "../demo/data/people-types";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
-import { canSeePay } from "../demo/time-off";
+import { canSeePay, personFor } from "../demo/time-off";
+import { mayOpen } from "../nav/registry";
 import { formatDayMonth, formatMonth } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
@@ -98,8 +99,14 @@ export function Payslip(q: { id: string }) {
 /** Beside the document: where the pay went, Print, the working. */
 function Aside(q: { slip: PayslipView }) {
   const { lang, t } = useLocale();
-  const { data } = useDemo();
+  const { data, state } = useDemo();
   const x = data.people.person(q.slip.employeeId);
+  // Paid to opens where the bank details are kept; Paid on the month's
+  // pay run where the role may open it (dc3).
+  const toHref = personFor(data, state.role) === q.slip.employeeId
+    ? hrefOf("me", "profile") : hrefOf("people", q.slip.employeeId);
+  const onHref = mayOpen(state.role, { section: "pay-run", rest: ["runs"] })
+    ? hrefOf("pay-run", "runs") : undefined;
   const to = lastFour(x?.ibanMasked ?? null);
   const day = formatDayMonth(data.payCalendar().payday, lang);
   const net = useExplained(q.slip, q.slip.netTraceId, t("people.net"));
@@ -108,14 +115,16 @@ function Aside(q: { slip: PayslipView }) {
       <dl className={s.asideFacts}>
         <div>
           <dt>{t("people.paidTo")}</dt>
-          <dd>{q.slip.held !== null ? t("people.held")
-            : to === null ? t("people.ibanMissing")
-              : <span dir="ltr" className="tabular">{to}</span>}</dd>
+          <dd><a className={s.asideLink} href={toHref}>
+            {q.slip.held !== null ? t("people.held")
+              : to === null ? t("people.ibanMissing")
+                : <span dir="ltr" className="tabular">{to}</span>}</a></dd>
         </div>
         {q.slip.held === null && (
           <div>
             <dt>{t("people.paidOn")}</dt>
-            <dd>{day}</dd>
+            <dd>{onHref === undefined ? day
+              : <a className={s.asideLink} href={onHref}>{day}</a>}</dd>
           </div>
         )}
       </dl>

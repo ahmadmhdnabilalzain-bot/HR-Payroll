@@ -232,6 +232,16 @@ notice, bell item, To do, Waiting, expiry or list row:
 - Every row carries `data-rowlink`, which the guard
   `e2e/no-dead-notifications.spec.ts` clicks one by one.
 
+### dc3 status (people and pay rows), wave 1
+
+- Done: profile pay, leave, document, open-item and history rows open
+  (RowLink); payslip "Paid to" and "Paid on" (HR/GM: past runs) link.
+- Done: names in Team probation and appraisal and the approver on My
+  profile open #/people/<id>. RowLink cherry-picked from dc1.
+- Not done (Monday): past-month payslip page and My payslips rows,
+  bank and payment records, appraisal record, Help step rows, the
+  minimal card, employment and document records, e2e guard spec.
+
 ## For builders of area packages (WP2 to WP10)
 
 The shell follows `docs/design/2026-11-26-navigation-map.md`. Each
