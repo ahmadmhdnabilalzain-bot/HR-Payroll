@@ -16,7 +16,8 @@ import { asText, BANNED_WORDS } from "./wpd-scan";
 const c = buildDemoCompany();
 const seed = chatSeed(c);
 const persona = Object.fromEntries(homeRolePersonas(c).map((p) =>
-  [p.role, p.employeeId]));
+  [p.role, p.employeeId])) as Record<"hr" | "gm" | "it" | "manager" |
+  "employee", string>;
 
 describe("WPE messages", () => {
   it("is the same on every call, at fixed demo times", () => {
