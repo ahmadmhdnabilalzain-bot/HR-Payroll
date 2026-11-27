@@ -194,7 +194,16 @@ function people(e: Env): Command[] {
         hint: x.role[e.lang], keywords: `${x.name.en} ${x.name.ar} payslip ` +
           "pay salary", run: () => navigate("people", id, "payslip") }];
     });
-  return [...fromIssues, ...fromApprovals, ...profiles, ...payslips];
+  // "Message <name>": anyone employed but the viewer (chat is not pay,
+  // so the IT manager can write to anyone too).
+  const me = personOf(e.data, e.state.role);
+  const messages = e.data.people.people().filter((x) => x.id !== me &&
+    x.status !== "left").map((x): Command => ({ id: `message:${x.id}`,
+    group: "people", icon: "chat", label: `Message ${x.name.en}`,
+    hint: x.role[e.lang], keywords: `${x.name.en} ${x.name.ar} chat ` +
+      "write talk message", run: () => navigate("messages", "to", x.id) }));
+  return [...fromIssues, ...fromApprovals, ...profiles, ...payslips,
+    ...messages];
 }
 
 /** Do, then people with open items, then the pages to go to. */

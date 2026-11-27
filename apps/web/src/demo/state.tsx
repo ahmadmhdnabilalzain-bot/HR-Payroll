@@ -190,6 +190,12 @@ import {
   type PoliciesSlice,
 } from "./policies-state";
 import {
+  MESSAGES_INITIAL,
+  reduceMessages,
+  type MessagesAction,
+  type MessagesSlice,
+} from "./messages-state";
+import {
   ESIGN_INITIAL,
   reduceEsign,
   type EsignAction,
@@ -202,7 +208,7 @@ export type Role = "hr" | "gm" | "manager" | "employee" | "it";
 /** "s": a section's own page of areas (`#/s/people`, the phone tab);
  * "me": the employee's own pages (payslips, documents, leave...). */
 export type Section = "home" | "pay-run" | "people" | "time-off" |
-  "reports" | "setup" | "s" | "me";
+  "reports" | "setup" | "s" | "me" | "messages";
 
 export type Verdict = "approve" | "decline";
 
@@ -217,7 +223,7 @@ export interface DemoState
     AuditSlice, PrivacySlice, VerifySlice, RuleChangeSlice, PlanningSlice,
     SandboxSlice, ReferralSlice, AuditorSlice, FinishSlice, EsignSlice,
     BonusSlice, CommissionSlice, ChecksSlice, HiringSlice,
-    PoliciesSlice {
+    PoliciesSlice, MessagesSlice {
   role: Role;
   hideAmounts: boolean;
   /** Employee id to the IBAN a person entered (re-checked live). */
@@ -276,6 +282,7 @@ export type Action =
   | BonusAction
   | CommissionAction
   | PoliciesAction
+  | MessagesAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
   | { type: "notes-read"; ids: string[] }
@@ -305,6 +312,7 @@ export const INITIAL: DemoState = {
   ...BONUS_INITIAL,
   ...COMMISSION_INITIAL,
   ...POLICIES_INITIAL,
+  ...MESSAGES_INITIAL,
   tasksDone: [], notesRead: [],
 };
 
@@ -478,6 +486,11 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "commission-undecide": return reduceCommission(s, a);
     case "policy-ack":
     case "policy-unack": return reducePolicies(s, a);
+    case "chat-start":
+    case "chat-send":
+    case "chat-read":
+    case "chat-ack":
+    case "chat-vote": return reduceMessages(s, a);
   }
 }
 

@@ -1,4 +1,5 @@
 import { hrefOf } from "../../demo/route";
+import { MessageButton } from "../../messages/MessageButton";
 import b from "../../ui/button.module.css";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import { NotFound } from "../papers/Outside";
@@ -64,10 +65,13 @@ export function TicketRecord(props: { id: string }) {
     stats={[{ label: "Status", value: word },
       { label: "Opened", value: p.when(t.raisedOn) },
       { label: "Topic", value: t.category }]}
-    actions={t.status === "solved" ? undefined : (
-      <button type="button" className={`${b.btn} ${b.secondary}`}
-        onClick={solve}>Mark solved</button>
-    )}
+    actions={<>
+      <MessageButton personId={t.employeeId} />
+      {t.status === "solved" ? null : (
+        <button type="button" className={`${b.btn} ${b.secondary}`}
+          onClick={solve}>Mark solved</button>
+      )}
+    </>}
     tabs={[
       { id: "messages", label: "Messages", render: () => (
         <Thread t={t} r={p} as="hr" />) },

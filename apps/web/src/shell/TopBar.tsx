@@ -15,6 +15,7 @@ import {
 } from "../nav/registry";
 import type { SectionId } from "../nav/types";
 import { NotificationsButton } from "../home/inbox/Notifications";
+import { MessagesButton } from "../messages/MessagesButton";
 import { Icon } from "../ui/Icon";
 import { SectionPanel } from "./SectionPanel";
 import { RoleMenu } from "./RoleMenu";
@@ -71,6 +72,7 @@ export function TopBar(p: { route: Route; onSearch(): void }) {
             <span className="visually-hidden">{t("shell.searchHint")}</span>
             <kbd className={s.kbd} aria-hidden="true">⌘K</kbd>
           </button>
+          <MessagesButton className={s.iconBtn ?? ""} />
           <span className={s.deskTools}>
             <NotificationsButton className={s.iconBtn ?? ""} />
             <AmountsToggle />

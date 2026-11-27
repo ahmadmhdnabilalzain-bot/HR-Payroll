@@ -4,7 +4,9 @@ import { barFor, WORD } from "../nav/registry";
 import type { SectionId } from "../nav/types";
 import type { ViewProps } from "../views";
 import { SectionList } from "./SectionList";
+import { hrefOf } from "../demo/route";
 import s from "./SectionPage.module.css";
+import l from "./SectionList.module.css";
 
 const IDS: readonly SectionId[] = ["people", "time", "pay", "reports",
   "setup", "requests", "me"];
@@ -30,6 +32,18 @@ export function SectionPage(p: ViewProps) {
             level={id === undefined ? 3 : 2} />
         </div>
       ))}
+      {id === undefined && !words.includes("me") && (
+        <div className={s.block}>
+          <h2 className={s.word}>Messages</h2>
+          <ul className={l.areas}>
+            <li>
+              <a className={l.area} data-area="" href={hrefOf("messages")}>
+                <span className={l.label}>Messages</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

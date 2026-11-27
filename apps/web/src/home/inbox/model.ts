@@ -10,6 +10,7 @@ import type { DemoState, Section } from "../../demo/state";
 import { approvalItems } from "../../demo/approvals";
 import { areasFor, routeOf } from "../../nav/registry";
 import { hiringNotes, hiringTasks } from "../../people/hiring/model";
+import { messageNotes } from "../../messages/model";
 import type { AreaRoute, NavCtx } from "../../nav/types";
 
 /**
@@ -130,8 +131,10 @@ export function inboxNotes(d: DemoData, s: DemoState): InboxNote[] {
     unread: !n.read && !s.notesRead.includes(n.id) &&
       !(n.source.kind === "approval" &&
         s.decided[n.source.id] !== undefined) }));
+  const chats = messageNotes(d, s).map((n): InboxNote => ({ ...n,
+    unread: !s.notesRead.includes(n.id) }));
   // Newest first; a sort that keeps the data's own order on a tie.
-  return [...data, ...hiring].sort((a, b) =>
+  return [...chats, ...data, ...hiring].sort((a, b) =>
     b.createdOn.iso.localeCompare(a.createdOn.iso));
 }
 

@@ -9,6 +9,7 @@ import type { FilesData } from "./files-types";
 import type { FinishData } from "./finish-types";
 import type { MoreData } from "./more-types";
 import type { PoliciesData } from "./policies-types";
+import type { MessagesData } from "./messages-types";
 import type { VerifyData } from "./verify-types";
 import type { ChecksData } from "./checks-types";
 import type { HiringData } from "./hiring-types";
@@ -185,6 +186,8 @@ export interface DemoData {
   hiring: HiringData;
   /** The policy library and cited answers (policies-types.ts). */
   policies: PoliciesData;
+  /** Seeded chats and announcements (messages-types.ts). */
+  messages: MessagesData;
 }
 
 export type IbanAttempt = { ok: true } | { ok: false; reason: Localized };

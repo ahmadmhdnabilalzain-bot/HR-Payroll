@@ -26,6 +26,7 @@ import { adaptPapers } from "./papers";
 import { adaptMore } from "./more";
 import { adaptVerify } from "./verify";
 import { adaptPolicies } from "./policies";
+import { adaptMessages } from "./messages";
 import { adaptEsign } from "./esign";
 import { adaptMoves } from "./moves";
 import { adaptHome } from "./home";
@@ -145,6 +146,7 @@ export function adapt(c: DemoCompany): DemoData {
     checks: adaptChecks(c),
     hiring: adaptHiring(c, people.personas().managerId),
     policies: adaptPolicies(),
+    messages: adaptMessages(c),
   };
 }
 
