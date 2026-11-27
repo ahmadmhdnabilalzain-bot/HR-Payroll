@@ -6,6 +6,7 @@ import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
 import { Icon } from "../../ui/Icon";
 import { PageHead } from "../../ui/templates";
+import { DownloadPdf, type PdfDoc } from "../../pdf";
 import { profileHref } from "./common";
 import { fill, W } from "./words";
 import s from "./org.module.css";
@@ -106,7 +107,15 @@ export function OrgChart() {
     x.node.children.length > 0).map((x) => x.node.employeeId);
   return (
     <div className={s.page}>
-      <PageHead title={w.title} lede={w.lede} />
+      <PageHead title={w.title} lede={w.lede} actions={(
+        <DownloadPdf doc={(): PdfDoc => ({ kind: "list", title: w.title,
+          subtitle: w.lede, sections: [{ table: { columns: ["Person",
+            "Title", "Department", "Reports to", "Team"],
+          rows: [...all.values()].map((x) => [x.node.name, x.node.title,
+            x.node.departmentText, x.parent === null ? "\u2013"
+              : all.get(x.parent)?.node.name ?? "",
+            sizeOf(x.node) - 1]) } }] })} />
+      )} />
       <div className={s.tools}>
         <label className={s.search} htmlFor={searchId}>
           <Icon name="search" size={18} />

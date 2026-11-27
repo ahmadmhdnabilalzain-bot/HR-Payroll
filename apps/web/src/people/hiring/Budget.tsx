@@ -7,6 +7,7 @@ import { useDemo } from "../../demo/state";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
+import type { PdfDoc } from "../../pdf";
 import {
   FilterList,
   KeyValues,
@@ -125,6 +126,24 @@ export function BudgetList() {
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => setAdding(true)}>Add a position</button>
         ) : undefined}
+        pdf={(list): PdfDoc => {
+          const sum = data.hiring.totals(list);
+          return { kind: "report", title: "Hiring budget", landscape: true,
+            subtitle: "Positions the General manager has budgeted, by " +
+              "department, and what is spent against each.",
+            sections: [{ kvs: [["First-year budget", { fils: sum.firstYear }],
+              ["Committed", { fils: sum.committed }],
+              ["Offered", { fils: sum.offered }],
+              ["Left", { fils: sum.left }]],
+            paragraphs: [data.hiring.budgetBasis] },
+            { table: { columns: ["Position", "Department", "Owner", "Status",
+              "First year", "Left"], rows: list.map((r) => [r.title,
+              r.departmentText, r.ownerName,
+              data.hiring.budgetStatusText[r.status],
+              { fils: r.cost.firstYear }, { fils: r.left }]),
+            total: ["Total", "", "", "", { fils: sum.firstYear },
+              { fils: sum.left }] } }] };
+        }}
         empty="No positions here. Choose another department or status." />
       <AddPosition open={adding} onClose={() => setAdding(false)} />
     </>
