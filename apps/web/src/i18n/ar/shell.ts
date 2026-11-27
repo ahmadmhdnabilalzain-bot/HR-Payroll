@@ -13,7 +13,7 @@ export const shell: ArOf<typeof en> = {
   navPeople: "الموظفون",
   navTimeOff: "الإجازات",
   navReports: "التقارير",
-  navTime: "الوقت",
+  navTime: "العمليات",
   navPay: "الرواتب",
   navSetup: "الإعداد",
   navRequests: "الطلبات",

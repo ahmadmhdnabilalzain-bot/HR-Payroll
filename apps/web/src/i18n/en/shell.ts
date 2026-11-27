@@ -11,7 +11,7 @@ export const shell = {
   navPeople: "People",
   navTimeOff: "Time off",
   navReports: "Reports",
-  navTime: "Time",
+  navTime: "Operations",
   navPay: "Pay",
   navSetup: "Setup",
   navRequests: "Requests",

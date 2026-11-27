@@ -28,6 +28,7 @@ import { AREAS as SETUP_STRUCTURE } from "./setup-structure";
 import { AREAS as SWEEP_PAY } from "./sweep-pay";
 import { AREAS as SWEEP_PEOPLE } from "./sweep-people";
 import { AREAS as TIME } from "./time";
+import { AREAS as OPERATIONS } from "./operations";
 import { AREAS as VERIFY } from "./verify";
 import { AREAS as TIME_FINISH } from "./time-finish";
 import { AREAS as ESIGN } from "./esign";
@@ -44,6 +45,7 @@ export const ALL_AREAS: readonly Area[] = [
   ...PEOPLE_PAPERS,
   ...PEOPLE_TALENT,
   ...PEOPLE_SAFETY,
+  ...OPERATIONS,
   ...TIME,
   ...PAY,
   ...PAYROLL_EXTRAS,

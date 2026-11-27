@@ -1,4 +1,7 @@
+import { Suspense } from "react";
 import type { ViewProps } from "../views";
+import { MySchedule, MyTasks } from "../ops/Mine";
+import { Loading } from "../ui/templates";
 import { MeMore, MORE_PAGES } from "./MeMore";
 import { Cover } from "../home/extra/Cover";
 import { MyExpenses } from "../home/extra/MyExpenses";
@@ -33,6 +36,12 @@ export function Me(p: ViewProps) {
     case "kpis": return <MyKpis />;
     case "report-incident": return <ReportIncident />;
     case "team-reviews": return <TeamReviews />;
+    case "schedule": return (
+      <Suspense fallback={<Loading label="Loading" />}><MySchedule />
+      </Suspense>);
+    case "tasks": return (
+      <Suspense fallback={<Loading label="Loading" />}>
+        <MyTasks rest={p.rest} /></Suspense>);
     default: return <MyPayslips />;
   }
 }

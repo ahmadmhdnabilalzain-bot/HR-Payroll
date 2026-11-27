@@ -23,7 +23,7 @@ export const AREAS: readonly Area[] = [
     archetype: "LF", roles: TEAM, route: at(["balances"]),
     keywords: "annual sick unpaid days left entitlement" },
   { id: "time.today", section: "time", group: "attendance",
-    label: { en: "Today", ar: "الحضور اليوم" }, status: "live",
+    label: { en: "Clock-ins today", ar: "بصمات اليوم" }, status: "live",
     archetype: "LF", roles: WATCH, route: at(["attendance"]),
     count: attendanceLook,
     keywords: "attendance today clock in out present absent late " +

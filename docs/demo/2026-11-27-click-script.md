@@ -315,7 +315,7 @@ Duties, and Import, are OPTIONAL.
   only", the last access review, "Data import 4 of 12 rows ready", "Audit
   chain 58 entries in the chain". After the check: "All 58 entries match.
   Checked just now."
-- The IT manager's bar is Home, People, Time, Reports, Setup. No pay
+- The IT manager's bar is Home, People, Operations, Reports, Setup. No pay
   figures in the menus; amounts in the audit trail show as dots for IT.
 - Roles: 11 roles in plain words, for example "HR manager: prepares the
   pay run and the salary file; cannot sign it off" and "IT administrator:
@@ -353,21 +353,22 @@ working as designed: switch to HR manager.
 
 **Click.**
 1. "Viewing as", then "HR manager".
-2. Top bar "People": a panel opens with short groups. Esc. Then "Time",
+2. Top bar "People": a panel opens with short groups. Esc. Then
+   "Operations",
    then "Pay", the same way.
 3. Press Cmd and K together (Ctrl and K on Windows). Type "James". Press
    Esc. Type "leave" to show open items and areas together. Esc.
 
 **They see.** Six words in the top bar that never grow: Home, People,
-Time, Pay, Reports, Setup. Each opens a panel of groups (for Pay: This
+Operations, Pay, Reports, Setup. Each opens a panel of groups (for Pay: This
 month, Changes, Owed and leaving), with small counts of things waiting
 (People shows "Hiring requests 1 waiting"; Reports shows "Anomaly checks"
 with a count: 7 on a fresh load, 8 by this point in the script). Pay also lists Bonus runs, Sales commission and the
 Pay-structure sandbox.
 Cmd K lists people, areas and actions, for example "Open issue: James
 Whitfield, Final settlement needs notice pay" first for "James". On the
-phones: a bottom bar (Home, People, Time, Pay, More;
-an employee sees Home, Pay, Time, Requests, More) and a search button at
+phones: a bottom bar (Home, People, Operations, Pay, More;
+an employee sees Home, Pay, Operations, Requests, More) and a search button at
 the top.
 
 **Say.** "A short menu, and every feature behind it, two clicks at most.
@@ -416,6 +417,26 @@ not to the pay figures.
 panel: "Bonus runs" (This month) and "Sales commission" (Changes). As HR
 send the draft; switch to GM and sign off. Same rule as pay: the preparer
 cannot sign. Read the amounts off the screen.
+
+**H. Operations: Team today, Schedules, Attendance today.** Top bar
+"Operations", group "Today".
+1. As General manager: "Team today". Four boxes (Now, Out today and
+   tomorrow, Deadlines this week, Waiting on me), one box per department
+   (click one to drill in), then everyone, overdue first, with the next
+   deadline. Click a person: their status, shift and 3 to 5 tasks.
+2. "Attendance today": 27 present, 2 late (Omar Farouk, Youssef Adel),
+   1 absent (Nimal Perera, no clock-in), each exception linked to the
+   page where it is decided.
+3. "Schedules": the week of 26 October, today's column marked, Day,
+   Late and Night shifts, "Next week" for the late and night rota.
+4. As Team manager (Arjun Menon): "Team today", "Give a task" to Jose
+   Reyes. As Employee (Jose Reyes): it is on Home under "To do" and in
+   the notifications; "My schedule": tap a day to ask for a swap.
+
+Tasks given in the demo go to "To do" only, never to "Waiting for a
+decision" (HR still 4). At the start Home's To-do counts are unchanged
+(HR 13, GM 9): the seeded daily work shows on Team today and My tasks.
+The Operations panel's "Clock-ins today" now counts 3 to look at.
 
 **C. Anomaly checks.** Reports panel, "Analysis and trail", "Anomaly
 checks": unusual swings, duplicate or new bank details; mark each once
