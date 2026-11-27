@@ -4,10 +4,14 @@ import { useMaskText } from "../ui/mask";
 import { useDemo, type Resolution } from "../demo/state";
 import type { MessageKey } from "../i18n/t";
 import { useLocale } from "../i18n/LocaleProvider";
+import { formatDayMonth } from "../i18n/format";
 import b from "../ui/button.module.css";
 import { Icon } from "../ui/Icon";
 import { useToast } from "../ui/Toast";
 import { IbanForm } from "./IbanForm";
+import { ItemLink } from "../item";
+import { issueItemId } from "../item/ids";
+import { NudgeHr } from "../item/NudgeHr";
 import { useIbanFlight } from "./useIbanFlight";
 import { useSaveIban } from "./useSaveIban";
 import s from "./IssueList.module.css";
@@ -74,14 +78,23 @@ export function IssueRow(p: { issue: Issue; delay: number | null;
       </span>
       <div className={s.body}>
         <p className={s.titleRow}>
-          <span className={s.name}>{i.title[lang]}</span>
+          <ItemLink type="pay-issue" id={issueItemId(i)}
+            className={`${s.name} ${s.itemLink}`}>{i.title[lang]}</ItemLink>
         </p>
         <p className={s.reason}>{mask(i.reason[lang])}</p>
+        {state.role === "gm" && (
+          <p className={s.owner}>{`HR is fixing: ${data.employee(data.people
+            .personas().hrId).name[lang]}, since ` +
+            formatDayMonth(data.payCalendar().asOf, lang)}</p>
+        )}
         {canAct && editing && (
           <IbanForm employeeId={i.employeeId ?? ""} name={name}
             onCancel={() => setEditing(false)} onSave={saveIban} />
         )}
       </div>
+      {state.role === "gm" && (
+        <div className={s.actions}><NudgeHr issue={i} /></div>
+      )}
       {canAct && !editing && !flying && (
         <div className={s.actions}>
           {i.fixKind === "enter-iban" ? (

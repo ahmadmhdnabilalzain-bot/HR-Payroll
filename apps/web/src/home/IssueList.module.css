@@ -49,6 +49,7 @@
 }
 
 .row {
+  position: relative;
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr) auto;
   align-items: start;
@@ -249,4 +250,42 @@
   .formFoot {
     scroll-margin-block-end: 90px;
   }
+}
+
+/* The title opens the item page; the whole row is its target (the
+ * link stretches over it) while buttons and the form stay on top. */
+.itemLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.itemLink::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.itemLink:hover {
+  text-decoration: underline;
+}
+
+.itemLink:focus-visible {
+  outline: none;
+}
+
+.itemLink:focus-visible::after {
+  border-radius: var(--radius-control);
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.actions,
+.form {
+  position: relative;
+  z-index: 1;
+}
+
+.owner {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
 }

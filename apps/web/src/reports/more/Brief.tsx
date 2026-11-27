@@ -1,4 +1,5 @@
 import { fils } from "@payroll/engine";
+import { BeforeSignOff } from "../../item/BeforeSignOff";
 import { Explainable } from "../../components/explain";
 import type { Explanation } from "../../components/explain/types";
 import { waitingList } from "../../demo/approvals";
@@ -115,7 +116,8 @@ export function OwnerBriefScreen() {
     ? [r[0]!, r[1]!, phrase(beforeApproval(data, state))] : r);
   return (
     <ReportPage title="Owner brief" period={brief.title} crumbs={crumbs}
-      chart={<Summary label="This week in brief" columns={columns} />}
+      chart={<><Summary label="This week in brief" columns={columns} />
+        <BeforeSignOff id="brief-before" /></>}
       explain={(r, c) => c === 2 ? why[r] : undefined}
       columns={[{ label: "Item" }, { label: "What it is, and what next" },
         { label: "Figure", end: true }]}

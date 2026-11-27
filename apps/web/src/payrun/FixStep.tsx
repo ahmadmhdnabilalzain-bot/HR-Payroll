@@ -1,4 +1,5 @@
 import { fils, type Fils } from "@payroll/engine";
+import { issueItemId, ItemLink } from "../item";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { ExplainLink } from "../components/explain";
 import type { Issue } from "../demo/data/types";
@@ -234,7 +235,8 @@ function BlockerRow(p: { issue: Issue; canFix: boolean;
       data-key={i.id}>
       <span className={s.rowMain}>
         <KindTag kind="stops" />
-        <span className={s.name}>{i.title[lang]}
+        <span className={s.name}><ItemLink type="pay-issue"
+          id={issueItemId(i)}>{i.title[lang]}</ItemLink>
           <span className={s.who}> · {name}</span></span>
         <span className={s.reasonMain}>
           {mask(plainOnly(i.reason[lang]))}</span>
@@ -289,7 +291,8 @@ function CheckRow(p: { issue: Issue; canAct: boolean; index: number }) {
       style={{ "--i": Math.min(p.index, 8) } as object}>
       <span className={s.rowMain}>
         <KindTag kind={done !== undefined ? "fixed" : "check"} />
-        <span className={s.name}>{i.title[lang]}
+        <span className={s.name}><ItemLink type="pay-issue"
+          id={issueItemId(i)}>{i.title[lang]}</ItemLink>
           {name !== "" && <span className={s.who}> · {name}</span>}</span>
         <span className={s.reasonMain}>
           {mask(plainOnly(i.reason[lang]))}</span>

@@ -3,6 +3,7 @@ import { decisionsFor, waitingList } from "../../demo/approvals";
 import { isBlocking, openIssues } from "../../demo/derive";
 import { useLiveExplain } from "../../demo/live-explain-load";
 import { useDemo } from "../../demo/state";
+import { BeforeSignOff } from "../../item/BeforeSignOff";
 import { useRunDetail } from "../../demo/useRunDetail";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
@@ -69,6 +70,7 @@ export function DashboardHr() {
   const board = (
     <div className={s.board}>
       <Tiles label="Key figures" tiles={hrTiles(src, data, state, words)} />
+      <BeforeSignOff id="dash-hr-before" />
       <div className={s.panels}>
         <Panel id="dash-nat" wide title="People by nationality"
           note={`${nat.total} people, as of ${formatDate(nat.asOf, lang)}`}>
@@ -144,6 +146,7 @@ export function DashboardExec() {
             gross: run.explain["run:gross"],
             paid: run.explain["run:people"] }} />
       </div>
+      <BeforeSignOff id="dash-exec-before" />
       <div className={s.panels}>
         <Panel id="dash-trend" wide title="Gross pay, month on month"
           note={`Change against the month before, ${src.months[1]!.label
