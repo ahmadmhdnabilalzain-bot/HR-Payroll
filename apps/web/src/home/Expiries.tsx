@@ -3,7 +3,8 @@ import { formatDayMonth } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import s from "./Side.module.css";
 
-/** Documents expiring within 60 days, soonest first (from the data). */
+/** Documents expiring within 60 days, soonest first (from the data);
+ * an expired one reads "Expired" (bb6: the feed has expired papers). */
 const WINDOW_DAYS = 60;
 /** Fewer days than this reads as urgent. */
 const URGENT_DAYS = 14;
@@ -37,7 +38,8 @@ export function Expiries() {
             </div>
             <span className={`${s.days} tabular`}
               data-urgent={d.daysLeft < URGENT_DAYS}>
-              {t("home.daysLeft", { count: d.daysLeft })}
+              {d.daysLeft < 0 ? t("reports.expired")
+                : t("home.daysLeft", { count: d.daysLeft })}
             </span>
           </li>
         ))}

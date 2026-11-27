@@ -1,0 +1,159 @@
+import { useDemo } from "../../demo/state";
+import { personFor } from "../../demo/time-off";
+import { useLocale } from "../../i18n/LocaleProvider";
+import b from "../../ui/button.module.css";
+import {
+  FilterList,
+  PageFoot,
+  PageHead,
+  StatusPill,
+  type StatusTone,
+} from "../../ui/templates";
+import { useToast } from "../../ui/Toast";
+import { dayText } from "../words";
+import {
+  expiryCounts,
+  expiryFor,
+  hrHandling,
+  inTab,
+  isHr,
+  itemHref,
+  renewalDraft,
+  TABS,
+  type ExpiryView,
+} from "./model";
+import s from "./expiry.module.css";
+import { hrefOf } from "../../demo/route";
+
+const TONE: Record<string, StatusTone> = { expired: "stop", "30": "warn",
+  "60": "neutral", "90": "neutral", later: "done" };
+
+/** The bucket as a dot and a word ("Expired", "Within 30 days"). */
+export function BucketPill(p: { row: ExpiryView }) {
+  return <StatusPill tone={TONE[p.row.bucket] ?? "neutral"}>
+    {p.row.display.bucket}</StatusPill>;
+}
+
+/** The fictional file name an upload stands for (no bytes). */
+export const uploadName = (r: ExpiryView): string =>
+  `renewed-${r.kind}.pdf`;
+
+/** "Start renewal" and "Upload renewal": one hook for list and record. */
+export function useExpiryActions() {
+  const { data, state, dispatch } = useDemo();
+  const toast = useToast();
+  const me = personFor(data, state.role);
+  const start = (r: ExpiryView): void => {
+    dispatch({ type: "expiry-renew", draft: renewalDraft(data, state, r) });
+    toast.show(r.employeeId === null ? "Renewal started. A task is on " +
+      "the HR list." : `Renewal started. ${r.holderName} is told in ` +
+      "the app.", () => dispatch({ type: "expiry-unrenew", rowId: r.id }));
+  };
+  const upload = (r: ExpiryView): void => {
+    dispatch({ type: "expiry-upload", upload: { rowId: r.id, by: me,
+      role: state.role, on: data.expiry.asOf, fileName: uploadName(r) } });
+    toast.show("Renewal uploaded. HR checks it next.",
+      () => dispatch({ type: "expiry-unupload", rowId: r.id }));
+  };
+  return { start, upload, me };
+}
+
+/** The one action a row offers the viewer. */
+export function RowAction(p: { row: ExpiryView }) {
+  const { state } = useDemo();
+  const a = useExpiryActions();
+  const r = p.row;
+  if (isHr(state.role)) {
+    if (r.renewalCase !== null) {
+      return <a className={`${b.btn} ${b.quiet}`} href={hrefOf("people",
+        "papers", "visas", r.renewalCase)}>Open case</a>;
+    }
+    if (r.renewal !== null) {
+      return <span className={s.meta}>Renewal started</span>;
+    }
+    return <button type="button" className={`${b.btn} ${b.quiet}`}
+      onClick={() => a.start(r)}>Start renewal</button>;
+  }
+  if (r.employeeId !== a.me) return null;
+  if (r.upload !== null) {
+    return <span className={s.chip}>{r.upload.fileName}</span>;
+  }
+  return <button type="button" className={`${b.btn} ${b.quiet}`}
+    onClick={() => a.upload(r)}>Upload renewal</button>;
+}
+
+/**
+ * Documents expiring (`#/people/papers/expiring`): the one expiry feed,
+ * tabs by kind, Expired / 30 / 60 / 90 days. HR works it; the GM sees
+ * one line; anyone else sees their own papers with "Upload renewal".
+ */
+export function Expiring() {
+  const { data, state } = useDemo();
+  const { lang } = useLocale();
+  if (state.role === "gm") return <GmLine />;
+  const hr = isHr(state.role);
+  const all = expiryFor(data, state);
+  const rows = hr ? all.filter((r) => r.bucket !== "later") : all;
+  const later = all.length - rows.length;
+  const c = expiryCounts(data);
+  return (
+    <FilterList title={hr ? "Documents expiring" : "My papers"}
+      lede={hr ? "Visas, labour cards, Emirates IDs, passports, medical " +
+        "insurance and the company's licences that have ended or end " +
+        "within 90 days. Expired first."
+        : "Your papers and when each one ends. Upload a renewal when " +
+          "you have it."}
+      rows={rows} rowKey={(r) => r.id}
+      searchText={(r) => `${r.holderName} ${r.display.kind}`}
+      searchPlaceholder="Search a name or a paper"
+      segments={TABS.filter((t) => hr || t.id !== "licences").map((t) =>
+        ({ id: t.id, label: t.label, match: (r: ExpiryView) =>
+          inTab(t.id, r) }))}
+      meta={hr ? <Counts expired={c.byBucket.expired}
+        d30={c.byBucket["30"]} d60={c.byBucket["60"]}
+        d90={c.byBucket["90"]} later={later} /> : undefined}
+      rowHref={(r) => itemHref("expiry", r.id)}
+      avatar={(r) => r.employeeId === null ? undefined
+        : { id: r.employeeId, name: r.holderName }}
+      columns={[
+        { key: "who", label: hr ? "Holder" : "Paper", render: (r) => hr
+          ? <span>{r.holderName}<span className={s.meta}>
+            {" "}· {r.display.kind}</span></span> : r.display.kind },
+        { key: "on", label: "Ends", render: (r) => (
+          <span>{dayText(r.expiresOn, lang)}<span className={s.meta}>
+            {" "}· {r.display.when}</span></span>) },
+        { key: "b", label: "Status", render: (r) => <BucketPill row={r} /> },
+      ]}
+      rowActions={(r) => <RowAction row={r} />}
+      empty={hr ? "Nothing ends within 90 days." : "No papers with an " +
+        "end date on file."} />
+  );
+}
+
+/** Expired / 30 / 60 / 90 days: the feed's counts, one line. */
+function Counts(p: { expired: number; d30: number; d60: number;
+  d90: number; later: number }) {
+  return (
+    <ul className={s.counts} aria-label="Counts">
+      <li>Expired <strong>{p.expired}</strong></li>
+      <li>30 days <strong>{p.d30}</strong></li>
+      <li>60 days <strong>{p.d60}</strong></li>
+      <li>90 days <strong>{p.d90}</strong></li>
+      {p.later > 0 && <li>Later <strong>{p.later}</strong></li>}
+    </ul>
+  );
+}
+
+/** The GM is not bothered with each paper: one line, HR handles it. */
+function GmLine() {
+  const { data, state } = useDemo();
+  const n = hrHandling(data, state);
+  return (
+    <>
+      <PageHead title="Documents expiring"
+        lede="HR renews visas, labour cards, IDs and cover." />
+      <p className={s.line}>HR is handling: <strong>{n}</strong></p>
+      <PageFoot />
+    </>
+  );
+}
