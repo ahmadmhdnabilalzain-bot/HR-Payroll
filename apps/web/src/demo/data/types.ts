@@ -15,6 +15,7 @@ import type { HiringData } from "./hiring-types";
 import type { EsignData } from "./esign-types";
 import type { TalentData } from "./talent-types";
 import type { TeamData } from "./team-types";
+import type { BoardData } from "./board-types";
 
 /**
  * What the screens read: a thin view over `@payroll/demo-data`, built
@@ -185,6 +186,8 @@ export interface DemoData {
   hiring: HiringData;
   /** The policy library and cited answers (policies-types.ts). */
   policies: PoliciesData;
+  /** The Home priority board (board-types.ts). */
+  board: BoardData;
 }
 
 export type IbanAttempt = { ok: true } | { ok: false; reason: Localized };
