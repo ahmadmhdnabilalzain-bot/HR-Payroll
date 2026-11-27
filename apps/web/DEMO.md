@@ -216,6 +216,32 @@ plain hyphen (`lib/csv`).
 package. Never write "compliant", "approved", "certified" or
 "guaranteed" (`tests/unit/demo-copy.test.ts`).
 
+## The item page (shared, branch item1)
+
+Every row, tile, chip, notification and task that names one thing
+links to its own **item page**: what it is, why it happened, how to
+fix it (with the action in place), who owns it, who is told, next
+steps that create work in the app, and its history from the audit
+trail. Build once, use everywhere: never hand-build the hash.
+
+- **Route:** `#/item/<type>/<id>` (section `"item"`, open to every
+  role; the page itself hides what a role may not see: IT never sees
+  pay, hidden amounts stay masked).
+- **Types** (`ITEM_TYPES`, `src/item/link.ts`): `pay-issue`,
+  `decision`, `expiry`, `request`, `letter`, `task`, `notification`,
+  `gov-letter`, `anomaly`, `hiring-request`, `leave`, `expense`,
+  `overtime`, `document`. The id is the item's own id in the data
+  (a pay-run issue id, an approval id, a document id, ...).
+- **API** (`import { itemHref, ItemLink } from "../item"`):
+  - `itemHref(type, id): string` gives the hash, for an `href` or a
+    `location.hash` move.
+  - `<ItemLink type="pay-issue" id={issue.id} className={...}>`
+    renders a plain anchor (all anchor props pass through) with
+    `data-item="<type>/<id>"` so tests can find item links.
+  - `itemOf(rest)` parses a route's rest; `isItemType(x)` checks one.
+- An item page is a view: opening it never changes a count or a
+  headline figure.
+
 ## For builders of area packages (WP2 to WP10)
 
 The shell follows `docs/design/2026-11-26-navigation-map.md`. Each
