@@ -89,6 +89,19 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
       return make(`time.${a.type}`, "time", subject,
         `${who} ${verb} the task ${what}.`);
     }
+    case "swap-ask": return make("time.swap-asked", "time",
+      emp(a.draft.fromId), `${nameOf(a.draft.fromId)} asked to ` +
+      `${a.draft.kind === "swap" ? "swap" : "be covered for"} a shift ` +
+      `with ${nameOf(a.draft.toId)}.`);
+    case "swap-ask-undo":
+    case "swap-undecide": return make(`time.${a.type}`, "time",
+      { kind: "swap", id: a.id, label: "Shift swap" },
+      `${who} took back a shift swap step.`);
+    case "swap-decide": return make(a.verdict.verdict === "accept"
+      ? "time.swap-accepted" : "time.swap-declined", "time",
+    { kind: "swap", id: a.id, label: "Shift swap" }, `${who} ` +
+      `${a.verdict.verdict === "accept" ? "accepted" : "declined"} a ` +
+      "shift swap.");
     case "rule-edit": return make("setup.rule-changed", "setup",
       { kind: "rule", id: a.edit.key, label: a.edit.what },
       `${who} changed a rule: ${a.edit.what}.`);

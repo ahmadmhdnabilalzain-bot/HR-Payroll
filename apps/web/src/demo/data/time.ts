@@ -6,8 +6,11 @@ import {
   overtimePreApprovals,
   punches,
   rosterPlan,
+  shiftKey,
   shifts,
+  staffSchedule,
   unmatchedPunches,
+  workTasks,
 } from "@payroll/demo-data";
 import type { TimeData, TimeSource } from "./time-types";
 
@@ -24,6 +27,7 @@ export function buildTimeSource(): TimeSource {
   const c = buildDemoCompany();
   const against = attendanceAgainstShifts(c);
   const plan = rosterPlan(c);
+  const sc = staffSchedule(c);
   const data: TimeData = {
     asOf: c.asOf,
     lateGraceMinutes: LATE_GRACE_MINUTES,
@@ -66,6 +70,10 @@ export function buildTimeSource(): TimeSource {
         shiftId: x.shiftId, pending: x.pending })) })),
     rosterChecks: plan.flags.map((f) => ({ employeeId: f.employeeId,
       code: f.code, dates: f.dates })),
+    schedule: { weeks: sc.weeks, rows: sc.rows,
+      swaps: sc.swaps.map(({ display: _d, ...x }) => x), key: shiftKey() },
+    workTasks: workTasks(c).map((t) => ({ ...t,
+      linkedTo: t.linkedTo === null ? null : { ...t.linkedTo } })),
   };
   return { data };
 }

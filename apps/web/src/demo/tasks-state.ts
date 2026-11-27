@@ -52,7 +52,30 @@ export interface TaskComment {
   text: string;
 }
 
+/** A shift swap or cover asked for in the demo (My schedule). */
+export interface SwapAsk {
+  id: string;
+  kind: "swap" | "cover";
+  fromId: string;
+  toId: string;
+  date: string;
+  deciderId: string;
+  reason: string;
+  /** ISO date: the demo's today. */
+  on: string;
+}
+
+export interface SwapVerdict {
+  verdict: "accept" | "decline";
+  by: string;
+  on: string;
+}
+
 export interface TasksSlice {
+  /** Swaps asked for in the demo, newest first. */
+  swapsMade: SwapAsk[];
+  /** Swap id (seeded or made) to the manager's decision. */
+  swapDecided: Record<string, SwapVerdict>;
   /** Tasks made in the demo, newest first. */
   tasksMade: SharedTask[];
   /** Task id to who marked it done (the id is also in tasksDone). */
@@ -71,10 +94,19 @@ export type TasksAction =
   | { type: "task-reopen"; id: string }
   | { type: "task-comment"; taskId: string; byId: string; on: string;
     text: string }
-  | { type: "task-uncomment"; id: string };
+  | { type: "task-uncomment"; id: string }
+  | { type: "swap-ask"; draft: Omit<SwapAsk, "id"> }
+  | { type: "swap-ask-undo"; id: string }
+  | { type: "swap-decide"; id: string; verdict: SwapVerdict }
+  | { type: "swap-undecide"; id: string };
 
-export const TASKS_INITIAL: TasksSlice = { tasksMade: [],
+export const TASKS_INITIAL: TasksSlice = { swapsMade: [], swapDecided: {},
+  tasksMade: [],
   taskDoneBy: {}, taskComments: [], nextTask: 1 };
+
+/** The id the next `swap-ask` makes. */
+export const nextSwapId = (s: TasksSlice): string =>
+  `sw-new-${String(s.nextTask)}`;
 
 /** The id the next `task-assign` makes, for a toast's undo. */
 export const nextTaskId = (s: TasksSlice): string =>
@@ -114,5 +146,17 @@ export function reduceTasks<S extends WithDone>(s: S, a: TasksAction): S {
     case "task-uncomment":
       return { ...s, taskComments: s.taskComments.filter((x) =>
         x.id !== a.id) };
+    case "swap-ask":
+      return { ...s, swapsMade: [{ ...a.draft,
+        id: `sw-new-${String(s.nextTask)}` }, ...s.swapsMade],
+      nextTask: s.nextTask + 1 };
+    case "swap-ask-undo":
+      return { ...s, swapsMade: s.swapsMade.filter((x) => x.id !== a.id),
+        swapDecided: without(s.swapDecided, a.id) };
+    case "swap-decide":
+      return { ...s, swapDecided: { ...s.swapDecided,
+        [a.id]: a.verdict } };
+    case "swap-undecide":
+      return { ...s, swapDecided: without(s.swapDecided, a.id) };
   }
 }

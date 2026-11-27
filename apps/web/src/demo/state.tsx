@@ -491,7 +491,11 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "task-mark-done":
     case "task-reopen":
     case "task-comment":
-    case "task-uncomment": return reduceTasks(s, a);
+    case "task-uncomment":
+    case "swap-ask":
+    case "swap-ask-undo":
+    case "swap-decide":
+    case "swap-undecide": return reduceTasks(s, a);
   }
 }
 

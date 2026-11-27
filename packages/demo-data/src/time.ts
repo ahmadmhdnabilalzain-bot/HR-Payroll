@@ -9,6 +9,7 @@ import {
   calculatePayslip,
   checkRoster,
   computeDaySheet,
+  daysBetween,
   DEFAULT_PAYROLL_PACKS,
   fils,
   formatAed,
@@ -22,7 +23,7 @@ import {
   type ShiftSlot,
   type TimeFlag,
 } from "@payroll/engine";
-import { AS_OF, isWorkingDay } from "./calendar";
+import { AS_OF, isWorkingDay, weekday } from "./calendar";
 import { displayDate, duration } from "./display";
 import { NIGHT_OVERTIME, OVERTIME, payslipInput } from "./pay-inputs";
 import { payslipWithoutPension } from "./pension";
@@ -47,11 +48,48 @@ const shift = (id: string, label: string, start: number, end: number,
 export function shifts(): ShiftTemplate[] {
   return [shift("sh-hq", "Head office day", 480, 1020, 60),
     shift("sh-branch", "Branch day", 480, 1020, 60),
-    shift("sh-it-night", "IT upgrade window", 1320, 1440, 0)];
+    shift("sh-it-night", "IT upgrade window", 1320, 1440, 0),
+    shift("sh-late", "Late", 660, 1200, 60),
+    shift("sh-night", "Night", 1320, 1800, 30)];
 }
 
-const slotFor = (e: DemoEmployee) => (e.location === "hq-abu-dhabi"
-  ? shifts()[0]! : shifts()[1]!);
+/** The first Monday of the staff schedules: the demo's own week. */
+export const SCHEDULE_FROM = "2026-10-26";
+
+const weekNo = (date: string): number =>
+  Math.floor(daysBetween(SCHEDULE_FROM, date) / 7);
+
+/**
+ * Late and night shifts planned after the demo's today (sample
+ * rotation): payments officers stay late mid-week for the cut-off, one
+ * teller a branch opens late on Thursday, and IT takes the Friday
+ * night window in turn. Everyone else, and every day up to today,
+ * is the day shift (today's clock-ins assume 08:00).
+ */
+export function plannedShiftId(e: DemoEmployee, date: string)
+  : string | null {
+  if (date <= AS_OF || !isWorkingDay(date)) return null;
+  const wd = weekday(date);
+  const turn = weekNo(date) % 2;
+  if (e.id === "emp-017" && wd === 3) return "sh-late";
+  if (e.id === "emp-018" && wd === 4) return "sh-late";
+  if (wd === 4 && [["emp-007", "emp-008"], ["emp-009", "emp-010"]]
+    .some((pair) => pair[turn] === e.id)) return "sh-late";
+  if (wd === 5 && ["emp-030", "emp-031"][turn] === e.id) {
+    return "sh-night";
+  }
+  return null;
+}
+
+/** The person's day shift: head office or branch hours. */
+export const slotFor = (e: DemoEmployee) => (e.location ===
+  "hq-abu-dhabi" ? shifts()[0]! : shifts()[1]!);
+
+/** The shift a person is planned on that working day. */
+export const shiftOn = (e: DemoEmployee, date: string): ShiftTemplate => {
+  const id = plannedShiftId(e, date);
+  return shifts().find((x) => x.id === id) ?? slotFor(e);
+};
 
 const timeParams = () => loadTimeParams(selectPack(TIME_PACKS, AS_OF),
   undefined);
@@ -80,7 +118,7 @@ function cellOf(c: DemoCompany, e: DemoEmployee, date: string)
       pending: leave.status === "pending",
       label: leave.status === "pending" ? "Leave (pending)" : "Leave" };
   }
-  const s = slotFor(e);
+  const s = shiftOn(e, date);
   return { date, kind: "shift", shiftId: s.id, pending: false,
     label: `${s.label}, ${s.display.hours}` };
 }
@@ -96,7 +134,8 @@ export function rosterPlan(c: DemoCompany): RosterPlan {
   const p = timeParams();
   const flags = rows.flatMap((r) => checkRoster({ employeeId: r.employeeId,
     days: r.cells.map((x) => ({ date: x.date, slot: x.kind === "shift"
-      ? slotFor(c.employees.find((e) => e.id === r.employeeId)!).slot
+      ? shiftOn(c.employees.find((e) => e.id === r.employeeId)!, x.date)
+        .slot
       : x.kind === "rest" ? "rest" : null, holiday: false,
     companyRestDay: x.kind === "rest", ramadan: false,
     onApprovedLeave: x.kind === "leave" && !x.pending })) }, p)
