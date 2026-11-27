@@ -18,8 +18,9 @@ export const tpl = {
   pdf: "Download PDF",
   pdfMaking: "Making the PDF",
   pdfMenu: "Print or share",
-  share: "Share link",
-  linkCopied: "Link copied",
+  share: "Share",
+  linkCopied: "Link copied: {title}",
+  shareFailed: "Copy the address bar to share this report.",
   print: "Print",
   changes: "Changes",
   explainHint: "Figures with a dotted line open how they are " +

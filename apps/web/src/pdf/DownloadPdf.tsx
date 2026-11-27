@@ -4,6 +4,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { amountsHidden } from "../ui/mask";
 import { MoreMenu } from "../ui/templates/Menu";
+import { shareReport } from "../ui/templates/reportPdf";
 import { downloadPdf } from "./make";
 import type { PdfDoc } from "./types";
 import s from "./pdf.module.css";
@@ -44,12 +45,10 @@ export function DownloadPdf(p: { doc: PdfDoc | (() => PdfDoc);
     }
   };
   const share = async (): Promise<void> => {
-    try {
-      await navigator.clipboard.writeText(location.href);
-      setSaid(t("tpl.linkCopied"));
-    } catch {
-      setSaid(location.href);
-    }
+    const title = (typeof p.doc === "function" ? p.doc() : p.doc).title;
+    const r = await shareReport(title);
+    if (r === "copied") setSaid(t("tpl.linkCopied", { title }));
+    else if (r === "none") setSaid(t("tpl.shareFailed"));
   };
   return (
     <span className={s.wrap} data-pdf="">
