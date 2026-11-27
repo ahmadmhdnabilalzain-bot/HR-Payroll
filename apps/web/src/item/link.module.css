@@ -1,0 +1,12 @@
+/* An item link reads as the text it wraps (ink, no blue), underlined
+ * on hover and focus. Zero specificity, so the row's own class wins. */
+:where(.link) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.link):hover,
+:where(.link):focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

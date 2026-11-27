@@ -1,5 +1,6 @@
 import { confirmations } from "../demo/derive";
 import { useDemo } from "../demo/state";
+import { issueItemId, ItemLink } from "../item";
 import { useLocale } from "../i18n/LocaleProvider";
 import s from "./Side.module.css";
 
@@ -22,7 +23,8 @@ export function Setup() {
         {list.map((i) => (
           <li key={i.id} className={s.row}>
             <div className={s.main}>
-              <span className={s.what}>{i.title[lang]}</span>
+              <ItemLink type="pay-issue" id={issueItemId(i)}
+                className={s.what}>{i.title[lang]}</ItemLink>
               <span className={s.meta}>{i.reason[lang]}</span>
             </div>
           </li>

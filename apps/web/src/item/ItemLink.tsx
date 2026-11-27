@@ -1,5 +1,6 @@
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { itemHref, type ItemType } from "./link";
+import s from "./link.module.css";
 
 export interface ItemLinkProps
   extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> {
@@ -14,9 +15,11 @@ export interface ItemLinkProps
  * click always opens the root: what it is, why, how to fix it and its
  * history. It is a plain anchor: style it with `className`.
  */
-export function ItemLink({ type, id, children, ...rest }: ItemLinkProps) {
+export function ItemLink({ type, id, children, className, ...rest }:
+  ItemLinkProps) {
   return (
-    <a {...rest} href={itemHref(type, id)} data-item={`${type}/${id}`}>
+    <a {...rest} className={`${s.link} ${className ?? ""}`}
+      href={itemHref(type, id)} data-item={`${type}/${id}`}>
       {children}
     </a>
   );

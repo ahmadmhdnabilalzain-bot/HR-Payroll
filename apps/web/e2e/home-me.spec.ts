@@ -32,8 +32,11 @@ test("employee-sends-papers-from-home-and-reads-notes", async ({ page }) => {
       .toBeVisible();
   }
 
+  // A task opens its item page (the root); the work is one link on.
   await page.getByRole("link",
     { name: "Send your residence visa papers to HR" }).click();
+  await expect(page).toHaveURL(/#\/item\/task\//);
+  await page.getByRole("link", { name: "Open where it is done" }).click();
   await expect(page).toHaveURL(/#\/me\/documents$/);
   await expect(page.getByRole("heading", { level: 1 }))
     .toHaveText("My documents");

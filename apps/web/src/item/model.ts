@@ -282,7 +282,8 @@ function payIssue(id: string, c: ItemCtx): ItemView | null {
       .sort((a, b) => a.at.localeCompare(b.at)),
     previous: previousOf(i.employeeId, "pay-issue", id, c),
     solvedBefore: solvedBefore("pay-issue", id, c),
-    context: { label: "Open the Fix step", href: "#/pay-run/fix" },
+    context: c.s.role === "hr" || c.s.role === "gm"
+      ? { label: "Open the Fix step", href: "#/pay-run/fix" } : null,
     amount: null };
 }
 
@@ -375,8 +376,10 @@ function expiry(id: string, c: ItemCtx): ItemView | null {
       e.subject.kind === "issue" && e.subject.id === issue.id)],
     previous: previousOf(x.employeeId, "expiry", id, c),
     solvedBefore: solvedBefore("expiry", id, c),
-    context: { label: "Open documents expiring",
-      href: "#/reports/documents" }, amount: null };
+    context: c.s.role === "hr" || c.s.role === "gm"
+      ? { label: "Open documents expiring", href: "#/reports/documents" }
+      : c.s.role === "employee" ? { label: "Open my documents",
+        href: "#/me/documents" } : null, amount: null };
 }
 
 function addDays(iso: string, n: number): string {
@@ -439,12 +442,19 @@ function generic(type: ItemType, id: string, c: ItemCtx): ItemView | null {
 export function itemView(type: ItemType, id: string, c: ItemCtx):
   ItemView | null {
   const to = canonical(type, id, c);
-  switch (to.type) {
-    case "pay-issue": return payIssue(to.id, c);
-    case "decision": return decision(to.id, c);
-    case "expiry": return expiry(to.id, c);
-    default: return generic(to.type, to.id, c);
-  }
+  const v = to.type === "pay-issue" ? payIssue(to.id, c)
+    : to.type === "decision" ? decision(to.id, c)
+      : to.type === "expiry" ? expiry(to.id, c)
+        : generic(to.type, to.id, c);
+  // Opened from a task or a notification: its own screen is the place
+  // the work is done for this viewer (the employee's own documents).
+  const from = type === "task"
+    ? inboxTasks(c.d, c.s).find((x) => x.id === id)?.screenHref
+    : type === "notification"
+      ? inboxNotes(c.d, c.s).find((x) => x.id === id)?.screenHref
+      : undefined;
+  return v === null || from === undefined || from === null || to.type === type
+    ? v : { ...v, context: { label: "Open where it is done", href: from } };
 }
 
 const PAY_KINDS = new Set<DutyKind>(["pay-issue", "pay-sign-off",

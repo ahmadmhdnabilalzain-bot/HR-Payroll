@@ -120,14 +120,17 @@ export function hrTiles(src: ReportsSource, d: DemoData, s: DemoState,
   const ms = src.months;
   const hrs = (m: number): number => Math.round(m / 6) / 10;
   return [
-    countTile("paid", "People paid", now.headcount, before.headcount,
+    { ...countTile("paid", "People paid", now.headcount, before.headcount,
       short(before), ms.map((m) => m.headcount)),
+    href: "#/reports/headcount" },
     issuesTile(beforeApproval(d, s), words),
-    countTile("leave", `Leave days, ${short(now)}`, leaveDays(now),
+    { ...countTile("leave", `Leave days, ${short(now)}`, leaveDays(now),
       leaveDays(before), short(before), ms.map(leaveDays), "days"),
-    countTile("overtime", `Overtime hours, ${short(now)}`,
+    href: "#/reports/leave" },
+    { ...countTile("overtime", `Overtime hours, ${short(now)}`,
       hrs(now.overtimeMinutes), hrs(before.overtimeMinutes),
       short(before), ms.map((m) => hrs(m.overtimeMinutes)), "hours"),
+    href: "#/reports/overtime" },
   ];
 }
 
