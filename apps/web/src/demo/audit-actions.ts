@@ -2,6 +2,7 @@ import type { AuditAddition } from "./audit-state";
 import type { Approval, DemoData } from "./data/types";
 import { approvalItems } from "./approvals";
 import { bonusIdFor } from "./bonus-state";
+import { expiryAudit } from "./expiry-audit";
 import type { SandboxDraftSpec } from "./sandbox-state";
 import type { Action, DemoState } from "./state";
 import { personFor } from "./time-off";
@@ -144,6 +145,16 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     case "budget-ask-undo":
     case "budget-decide":
     case "budget-undecide": return hiring(a, s, d, make, who);
+    case "expiry-renew":
+    case "expiry-unrenew":
+    case "expiry-upload":
+    case "expiry-unupload":
+    case "gov-status":
+    case "gov-assign":
+    case "gov-comment":
+    case "gov-uncomment":
+    case "gov-reply":
+    case "gov-unreply": return expiryAudit(a, s, d, make, who);
     default: return null;
   }
 }

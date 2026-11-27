@@ -651,6 +651,67 @@ are in `docs/demo/copy-audit.md`.
 - State: `demo/hiring-state.ts`; overlays: `people/hiring/model.ts`;
   data: `packages/demo-data/src/wpe-hiring.ts`.
 
+## Expiries, government letters, Waiting on HR (bb6, stable API)
+
+HR's top priority: papers running out, letters from authorities and
+what staff are waiting for. Needs action, not decisions: none of it
+feeds "Waiting for a decision" or the headline figures.
+
+**Routes (stable; Home tiles may link to them).**
+
+| Route | Screen | Who |
+| --- | --- | --- |
+| `#/people/papers/expiring` | Documents expiring (tabs by kind) | all |
+| `#/people/papers/expiring/<row id>` | One paper: history, next | all |
+| `#/people/papers/gov-letters` | Government letters | HR (GM: line) |
+| `#/people/papers/gov-letters/<id>` | One letter: reply, comments | HR |
+| `#/people/papers/waiting` | Waiting on HR | HR (GM: line) |
+
+HR works the lists. The GM sees one line, "HR is handling: N"
+(`hrHandling`). Anyone else sees only their own papers on Documents
+expiring, with "Upload renewal" (a fictional file chip). Area ids:
+`people.expiring` (core, now routed here), `people.gov-letters`,
+`people.waiting-hr`, `me.papers-expiring` (`nav/areas/expiry.ts`).
+
+**Selectors** (`src/people/expiry/model.ts`; data in
+`packages/demo-data/src/wpe-expiry.ts`, `wpe-gov-letters.ts`,
+`wpe-waiting.ts`):
+
+- `expiryFeed(data, state)`: every paper with an end date (residence
+  visa, labour card, Emirates ID, passport, medical insurance, the
+  company's trade licence, establishment card and group medical
+  policy), soonest first, numbers masked, with `renewal` and `upload`
+  from the store. `data.documents()` is the same feed's people rows,
+  so Home, the report, People, the expiry list and the insurance
+  register all agree (`tests/unit/expiry-feed.test.ts`).
+- `expiryCounts(data)`: `byBucket` (`expired`, `"30"`, `"60"`, `"90"`),
+  `byKind`, `byPerson`, `total`, `peopleUrgent`. One rule,
+  `bucketOf(daysLeft)`: under 0 expired, 0 to 30, 31 to 60, 61 to 90.
+  `urgentCount(c)` is Expired plus 30 days (the "within 30 days" tile).
+- `governmentLetters(data, state)`, `governmentLetterCounts(data,
+  state)`: `open`, `overdue`, `dueToday`, `new`, `inProgress`,
+  `replied`, `closed`. Overdue first.
+- `waitingOnHr(data, state)`: one row per thing across staff requests,
+  profile changes, help desk cases (only those whose last word is the
+  employee's) and letter requests; `type`, `employeeId`, `ageDays`,
+  `sla` (`overdue`, `due-today`, `on-time`; words Overdue, Due today,
+  On time), overdue first. `waitingCounts(data, state)`. A thing closed
+  on its own page leaves the list.
+
+**Actions** (`src/demo/expiry-state.ts`, each writes an audit line in
+`demo/expiry-audit.ts`): `expiry-renew` / `expiry-unrenew`,
+`expiry-upload` / `expiry-unupload`, `gov-status`, `gov-assign`,
+`gov-comment` / `gov-uncomment`, `gov-reply` / `gov-unreply`.
+
+**Seams.** `renewalTaskDraft` already has bb4's `task-assign` draft
+shape; until the shared task list is on this branch the task lives in
+`state.renewals` (owner the HR officer, due 7 days before the end
+date, 3 days from today when that is sooner). `itemHref(type, id)`
+stands in for item1's `ItemLink` (types `expiry`, `gov-letter`,
+`request`). The draft reply is drawn with `Paper` until pdf1's
+generator lands. `GradeChip` in `Waiting.tsx` is empty until bb3's
+grade chip lands.
+
 ## Checks
 
 `pnpm --filter @payroll/web test` and `pnpm --filter @payroll/web

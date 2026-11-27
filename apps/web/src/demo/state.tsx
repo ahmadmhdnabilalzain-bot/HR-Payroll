@@ -195,6 +195,12 @@ import {
   type EsignAction,
   type EsignSlice,
 } from "./esign-state";
+import {
+  EXPIRY_INITIAL,
+  reduceExpiry,
+  type ExpiryAction,
+  type ExpirySlice,
+} from "./expiry-state";
 
 /** manager and employee: the team view and the self view; it: the IT
  * manager (access, connections, the audit chain; no company pay). */
@@ -217,7 +223,8 @@ export interface DemoState
     AuditSlice, PrivacySlice, VerifySlice, RuleChangeSlice, PlanningSlice,
     SandboxSlice, ReferralSlice, AuditorSlice, FinishSlice, EsignSlice,
     BonusSlice, CommissionSlice, ChecksSlice, HiringSlice,
-    PoliciesSlice {
+    PoliciesSlice,
+    ExpirySlice {
   role: Role;
   hideAmounts: boolean;
   /** Employee id to the IBAN a person entered (re-checked live). */
@@ -276,6 +283,7 @@ export type Action =
   | BonusAction
   | CommissionAction
   | PoliciesAction
+  | ExpiryAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
   | { type: "notes-read"; ids: string[] }
@@ -305,6 +313,7 @@ export const INITIAL: DemoState = {
   ...BONUS_INITIAL,
   ...COMMISSION_INITIAL,
   ...POLICIES_INITIAL,
+  ...EXPIRY_INITIAL,
   tasksDone: [], notesRead: [],
 };
 
@@ -478,6 +487,16 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "commission-undecide": return reduceCommission(s, a);
     case "policy-ack":
     case "policy-unack": return reducePolicies(s, a);
+    case "expiry-renew":
+    case "expiry-unrenew":
+    case "expiry-upload":
+    case "expiry-unupload":
+    case "gov-status":
+    case "gov-assign":
+    case "gov-comment":
+    case "gov-uncomment":
+    case "gov-reply":
+    case "gov-unreply": return reduceExpiry(s, a);
   }
 }
 

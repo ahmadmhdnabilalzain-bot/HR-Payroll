@@ -10,6 +10,7 @@ import type { FinishData } from "./finish-types";
 import type { MoreData } from "./more-types";
 import type { PoliciesData } from "./policies-types";
 import type { VerifyData } from "./verify-types";
+import type { ExpiryData } from "./expiry-types";
 import type { ChecksData } from "./checks-types";
 import type { HiringData } from "./hiring-types";
 import type { EsignData } from "./esign-types";
@@ -175,6 +176,8 @@ export interface DemoData {
   more: MoreData;
   /** Verifiable letters and document intake (verify-types.ts). */
   verify: VerifyData;
+  /** bb6: one expiry feed, government letters, Waiting on HR. */
+  expiry: ExpiryData;
   /** Comp-off, grants, incident reports (finish-types.ts). */
   finish: FinishData;
   /** Electronic signing (esign-types.ts). */

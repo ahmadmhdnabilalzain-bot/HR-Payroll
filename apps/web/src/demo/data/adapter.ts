@@ -5,7 +5,6 @@ import {
   costByDepartment,
   DEMO_AR_REVIEWED,
   DEMO_LABELS,
-  documents,
   employeeById,
   fakeIban,
   headline,
@@ -25,6 +24,7 @@ import { adaptFinish } from "./finish";
 import { adaptPapers } from "./papers";
 import { adaptMore } from "./more";
 import { adaptVerify } from "./verify";
+import { adaptExpiry } from "./expiry";
 import { adaptPolicies } from "./policies";
 import { adaptEsign } from "./esign";
 import { adaptMoves } from "./moves";
@@ -85,6 +85,7 @@ export function adapt(c: DemoCompany): DemoData {
   const h = headline(c);
   const run = payRunApproval(c);
   const people = adaptPeople(c);
+  const expiry = adaptExpiry(c);
   const crew: Approval[] = overtimePreApprovals(c).map((p) => ({
     id: p.id, kind: "overtime", employeeId: p.requestedBy,
     title: both(`Crew overtime for ${p.people.length} people, ` +
@@ -118,8 +119,11 @@ export function adapt(c: DemoCompany): DemoData {
     crewApprovals: () => crew,
     employee: (id) => toEmployee(c, id),
     employees: () => c.employees.map((e) => toEmployee(c, e.id)),
-    documents: () => documents(c).map((d) => ({ ...d,
-      kind: label(`doc.${d.kind}`) })),
+    // bb6: the one expiry feed (people's papers; licences are in
+    // expiry.feed() only), so every surface counts the same rows.
+    documents: () => expiry.feed().flatMap((d) => d.employeeId === null
+      ? [] : [{ id: d.id, employeeId: d.employeeId, expiresOn: d.expiresOn,
+        daysLeft: d.daysLeft, kind: label(`doc.${d.kind}`) }]),
     payCalendar: () => {
       const p = payCalendar(c);
       return { asOf: p.asOf, cutOff: p.cutOff, approveBy: p.approveBy,
@@ -140,6 +144,7 @@ export function adapt(c: DemoCompany): DemoData {
     home: adaptHome(c),
     more: adaptMore(c),
     verify: adaptVerify(c),
+    expiry,
     finish: adaptFinish(c),
     esign: adaptEsign(c),
     checks: adaptChecks(c),
