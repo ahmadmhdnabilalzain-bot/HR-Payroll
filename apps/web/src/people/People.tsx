@@ -50,7 +50,8 @@ export function People(p: ViewProps) {
     return <Outside text="notFound" />;
   }
   if (!canSee(data, state, who)) return <Outside text="notVisible" />;
-  return sub === "payslip" ? <Payslip id={who} /> : <Profile id={who} />;
+  return sub === "payslip" ? <Payslip id={who} />
+    : <Profile id={who} view={sub} />;
 }
 
 function Outside(p: { text: "notFound" | "notVisible" }) {

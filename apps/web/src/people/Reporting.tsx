@@ -2,7 +2,8 @@ import { useState } from "react";
 import type { Person } from "../demo/data/people-types";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
-import { canSee, personFor } from "../demo/time-off";
+import { canSee, personFor, requestRows } from "../demo/time-off";
+import { RequestList } from "../home/RequestList";
 import { Avatar } from "../ui/Avatar";
 import { GradeChip, personHref } from "../ui/GradeChip";
 import { G } from "./team/org-words";
@@ -147,5 +148,17 @@ export function Kpis(q: { person: Person }) {
           {w.all}</a>}
       </div>
     </section>
+  );
+}
+
+/** The Requests view of the profile: the person's leave requests as
+ * the viewer may see them, with the usual decide and withdraw. */
+export function PersonRequests(q: { person: Person }) {
+  const { data, state } = useDemo();
+  const rows = requestRows(data, state).filter((r) =>
+    r.employeeId === q.person.id);
+  return (
+    <RequestList title="Leave requests" rows={rows}
+      empty={`No leave requests from ${q.person.name.en} yet.`} />
   );
 }

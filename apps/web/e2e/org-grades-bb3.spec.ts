@@ -95,3 +95,23 @@ test("list rows and approval cards carry the grade", async ({ page }) => {
   await expect(card.locator("[data-reports-to]")).toContainText(
     "Reports to");
 });
+
+test("the profile is a hub with a tab per part", async ({ page }) => {
+  await page.goto("/#/people/emp-016");
+  const views = page.locator("[data-profile-views]");
+  await expect(views.getByRole("link")).toHaveCount(8);
+  await views.getByRole("link", { name: "Job and grade" }).click();
+  await expect(page).toHaveURL(/#\/people\/emp-016\/job$/);
+  await expect(page.locator("[data-reporting]")).toBeVisible();
+  await expect(page.locator("[data-kpis]")).toHaveCount(0);
+  await views.getByRole("link", { name: "KPIs" }).click();
+  await expect(page.locator("[data-kpis]")).toBeVisible();
+  await expect(page.locator("[data-reporting]")).toHaveCount(0);
+});
+
+test("a deep link opens the org chart at a person", async ({ page }) => {
+  await page.goto("/#/people/team/org/emp-017");
+  await expect(page.locator("[data-focus=true]")).toContainText(
+    "Jose Reyes");
+  await expect(page.locator("[data-trail]")).toContainText("Arjun Menon");
+});

@@ -70,11 +70,15 @@ export function OrgChart(q0: { focus?: string | undefined }) {
     (place === "" || n.locationText === place);
   const path = new Set(focus === null ? [] : pathOf(focus));
   useEffect(() => {
-    if (focus === null) return;
-    const el = box.current?.querySelector<HTMLElement>(
-      `[data-person="${focus}"]`);
-    el?.scrollIntoView({ block: "center", behavior: "auto" });
-    el?.focus({ preventScroll: true });
+    if (focus === null) return undefined;
+    // A frame later, after the shell's own scroll on a route change.
+    const raf = requestAnimationFrame(() => {
+      const el = box.current?.querySelector<HTMLElement>(
+        `[data-person="${focus}"]`);
+      el?.scrollIntoView({ block: "center", behavior: "auto" });
+      el?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(raf);
   }, [focus]);
   const findMe = (): void => {
     setQ(""); setDept(""); setGrade(""); setPlace("");

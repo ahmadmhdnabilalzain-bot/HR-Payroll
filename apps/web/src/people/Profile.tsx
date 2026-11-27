@@ -37,7 +37,7 @@ import p from "./page.module.css";
 import s from "./Profile.module.css";
 import { Avatar } from "../ui/Avatar";
 import { GradeChip, ReportsToLine } from "../ui/GradeChip";
-import { Kpis, Reporting } from "./Reporting";
+import { Kpis, PersonRequests, Reporting } from "./Reporting";
 import { MoreMenu, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 
@@ -57,7 +57,21 @@ function years(from: string, to: string): number {
  * right 4 the next action and the person's history. Pay only for HR,
  * the GM and the person.
  */
-export function Profile(q: { id: string }) {
+/** The profile's views: one hub, a tab per part of the record. */
+const VIEWS = [
+  { id: "", label: "Overview" },
+  { id: "job", label: "Job and grade" },
+  { id: "pay", label: "Pay" },
+  { id: "documents", label: "Documents and expiries" },
+  { id: "leave", label: "Leave and attendance" },
+  { id: "requests", label: "Requests" },
+  { id: "kpis", label: "KPIs" },
+  { id: "timeline", label: "Timeline" },
+] as const;
+export const PROFILE_VIEWS: readonly string[] = VIEWS.map((v) => v.id)
+  .filter((v) => v !== "");
+
+export function Profile(q: { id: string; view?: string | undefined }) {
   const { lang, t } = useLocale();
   const { data, state } = useDemo();
   const x = data.people.person(q.id);
@@ -65,6 +79,11 @@ export function Profile(q: { id: string }) {
   const me = personFor(data, state.role) === x.id;
   const backKey: MessageKey = state.role === "manager" ? "people.backTeam"
     : "people.back";
+  const pay = canSeePay(data, state, x.id);
+  const views = VIEWS.filter((v) => v.id !== "pay" || pay);
+  const view = views.some((v) => v.id === q.view) ? q.view ?? "" : "";
+  const all = view === "";
+  const on = (...ids: string[]): boolean => all || ids.includes(view);
   return (
     <div className={`${p.page} ${s.page}`}>
       <header className={s.header}>
@@ -89,20 +108,33 @@ export function Profile(q: { id: string }) {
         </div>
         <Summary person={x} />
       </header>
+      <nav className={s.views} aria-label="Parts of the record"
+        data-profile-views="">
+        {views.map((v) => (
+          <a key={v.id} href={v.id === "" ? hrefOf("people", x.id)
+            : hrefOf("people", x.id, v.id)}
+            aria-current={v.id === view ? "page" : undefined}>
+            {v.label}</a>
+        ))}
+      </nav>
       <div className={s.grid}>
         <div className={s.main}>
-          <Notes person={x} />
-          {canSeePay(data, state, x.id) && <Pay person={x} />}
-          <Leave person={x} />
-          <Reporting person={x} />
-          <Kpis person={x} />
-          <Employment person={x} />
-          <Documents person={x} />
+          {on() && <Notes person={x} />}
+          {pay && on("pay") && <Pay person={x} />}
+          {on("leave") && <Leave person={x} />}
+          {on("job") && <Reporting person={x} />}
+          {on("kpis") && <Kpis person={x} />}
+          {on("job") && <Employment person={x} />}
+          {on("documents") && <Documents person={x} />}
+          {view === "requests" && <PersonRequests person={x} />}
+          {view === "timeline" && <History person={x} />}
         </div>
-        <div className={s.side}>
-          <Next person={x} />
-          <History person={x} />
-        </div>
+        {all && (
+          <div className={s.side}>
+            <Next person={x} />
+            <History person={x} />
+          </div>
+        )}
       </div>
       <Footnote />
     </div>
