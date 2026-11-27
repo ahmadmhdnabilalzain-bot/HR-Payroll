@@ -28,6 +28,10 @@ function routesOf(role: Role): string[] {
       hash("pay-run", ["settlements", id]));
   }
   out.push(hash("pay-run", ["fix"]), hash("reports", ["inspection", "room"]));
+  // Item pages (item1): a pay issue, a decision with an amount, an
+  // expiry; the page hides itself from a role that may not see it.
+  out.push(hash("item", ["pay-issue", "bank:emp-023"]),
+    hash("item", ["decision", "ap-004"]), hash("item", ["expiry", "doc-001"]));
   return [...new Set(out)].filter((h) => {
     const [section, ...rest] = h.replace(/^#\/?/, "").split("/");
     return h === "#/" || mayOpen(role, { section: section as never, rest });

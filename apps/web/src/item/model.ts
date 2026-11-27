@@ -13,6 +13,7 @@ import type { StatusTone } from "../ui/templates";
 import { BANK_CODES, bankItemId, issueItemId } from "./ids";
 import type { ItemType } from "./link";
 import { anomaly, leave, leaveOfApproval } from "./more";
+import { request } from "./requests";
 
 /**
  * The item page as plain data (item1): what an item is, why it
@@ -456,7 +457,8 @@ export function itemView(type: ItemType, id: string, c: ItemCtx):
       : to.type === "expiry" ? expiry(to.id, c)
         : to.type === "leave" ? leave(to.id, c)
           : to.type === "anomaly" ? anomaly(to.id, c)
-            : generic(to.type, to.id, c);
+            : to.type === "request" ? request(to.id, c) ??
+              generic(to.type, to.id, c) : generic(to.type, to.id, c);
   // Opened from a task or a notification: its own screen is the place
   // the work is done for this viewer (the employee's own documents).
   const from = type === "task"

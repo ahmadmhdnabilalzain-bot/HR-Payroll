@@ -255,9 +255,12 @@ describe("Home and the guard", () => {
     expect(ids("manager")).toEqual([]);
     expect(ids("it")).toEqual([]);
     expect(ids("employee")).toEqual([]);
-    const href = inboxTasks(d, as("hr")).find((t) =>
-      t.id === "hiring:review:hreq-005")!.href;
-    expect(href).toBe("#/people/hiring/requests/hreq-005");
+    // The task opens its item page; the request's own screen is the
+    // page's "Open where it is done" (item1).
+    const task = inboxTasks(d, as("hr")).find((t) =>
+      t.id === "hiring:review:hreq-005")!;
+    expect(task.href).toBe("#/item/task/hiring%3Areview%3Ahreq-005");
+    expect(task.screenHref).toBe("#/people/hiring/requests/hreq-005");
   });
 
   it("notes tell HR of the manager's request, as a message", () => {

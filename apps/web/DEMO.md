@@ -242,6 +242,106 @@ trail. Build once, use everywhere: never hand-build the hash.
 - An item page is a view: opening it never changes a count or a
   headline figure.
 
+**Which id for which type** (the page also accepts the data's raw id
+and opens the one root a thing has):
+
+- `pay-issue`: `issueItemId(issue)`, `<code>:<employeeId>`, e.g.
+  `OVERTIME_DAILY_CAP_EXCEEDED:emp-017`; a person's bank issues
+  (missing or mistyped IBAN) share one root, `bank:<employeeId>`
+  (`bankItemId`).
+- `decision`: the approval id (`ap-004`); a leave decision opens as
+  its leave.
+- `expiry`: the document id (`doc-001`); `DOCUMENT_EXPIRING` issues
+  and `document/doc-*` open here.
+- `leave`: the leave request id (`lr-new-1` for one made in the demo).
+- `anomaly`: the finding id (`net-swing:emp-014`).
+- `task`: the Home task id; opens its source item when it has one.
+- `notification`: the notification or notice id (`note-hr-4`); opens
+  its source item when it has one.
+- `hiring-request`: the hiring request id (`hreq-005`).
+- `request`, `letter`, `gov-letter`, `expense`, `overtime`,
+  `document`: the record's id in its own data. A generic page from
+  the audit trail until its owner adds a view; an id with no data
+  shows "not in the data", never a crash.
+
+**What the page shows** (`src/item/model.ts`, pure, tested in
+`tests/unit/item-page.test.ts`): one sentence, status word, severity,
+since when (days on the demo clock), who it concerns (face, name,
+grade chip); Why this happened (the data's own reason); How to fix it
+(the data's fix text and the existing action in place: enter IBAN,
+mark reviewed, start renewal, sign off or decline a request, mark a
+check; the pay run itself is signed on its own step); Owner and
+Informed (the responsibility matrix); Next steps; History.
+
+**Who may open it:** HR and the GM, everything; IT never pay items;
+a manager their own and their team's; an employee their own.
+
+**Next steps** (`src/item/ItemSteps.tsx`, slice `demo/item-state.ts`):
+Assign to, Ask, Remind, Escalate to GM or HR, Nudge (the owner), Add
+a note; each has a person and a due date, writes an `item-step` (shown
+in History with its words and due date) and one audit entry
+(`item.task-assigned`, `item.question-asked`, `item.reminder-sent`,
+`item.escalated`, `item.nudged`, `item.note-added`; undo writes
+`item.step-undone`). **Seams** (`src/item/seams.ts`): `assignTask`
+will also dispatch bb4's `task-assign` (draft: title, assigneeId =
+toId, assignerId = byId, dueDate = due, createdBy, createdOn, note;
+bb4 please add `"item"` to `TaskLinkType` so `linkedTo` can be
+`{ type: "item", id: "<type>/<id>" }`), and `askPerson` will open a
+bb5 thread whose first message is the question, linked to
+`itemHref(type, id)`. Until they land, both are kept on the item.
+
+**History:** a filter on the audit trail. Every entry now says what it
+concerns: `subject.personId` and `subject.item { type, id }` (seeded
+trail in `packages/demo-data/src/wp7.ts`, demo actions in
+`demo/audit-actions.ts`). The fingerprint still covers `subject.id`
+only, so the chain verifies as before. Add `item` to the subject of any
+new audit entry and it appears on that item's History. Marking a check
+reviewed, starting a renewal and reopening now write entries too.
+Previous occurrences are other entries about the same person; Solved
+before shows the last time the same kind of item was settled.
+
+**Responsibility matrix** (owner's verdict, point 19:
+`packages/demo-data/src/responsibility.ts`, `RESPONSIBILITY`,
+`ownersFor(kind, amount)`, `dutyOf(kind)`). Roles use bb1's
+who-signs-what words (`hr`, `hr-officer`, `gm`, `deputy`,
+`line-manager`, `it`, `it-officer`, plus `employee`), so a row's
+first owner is the first signer in bb1's chain for the same request.
+
+| Kind | Owner (in order) | Informed |
+| --- | --- | --- |
+| pay-issue | HR | GM |
+| pay-sign-off | GM | HR |
+| expiry (visa, labour card, insurance, Emirates ID) | HR | line manager |
+| leave | line manager, then HR | employee |
+| expense | line manager, HR, GM above `EXPENSE_LIMIT` | employee |
+| overtime | GM | line manager, HR |
+| hiring-request | HR, then GM | line manager |
+| bonus, commission | GM | HR |
+| gov-letter | HR | GM |
+| anomaly | HR | none |
+| it-access | IT | line manager |
+| letter, request, document | HR | employee |
+
+**Routing on screens:** a role sees ACTIONS for what it owns and a
+quiet line for the rest. The GM's Home issue rows read "HR is fixing:
+<name>, since <date>" with **Nudge HR**; the GM's expiry panel reads
+"HR is handling: N document expiries" (rows still open the item);
+`<BeforeSignOff>` (`src/item/BeforeSignOff.tsx`, on the HR and
+Executive dashboards and the owner brief) lists for the GM "Needs
+you" (the GM's own decisions; the pay run once it is sent) and "HR is
+fixing: N", and for HR "Yours to fix: N". Counts are the shared
+figures; nothing here changes them.
+
+**Wired so far:** Home issue rows (whole row), Fix step rows, Before
+sign-off lists, Home decisions, Waiting for you, expiries, setup to
+confirm, every notification (bell) and task (`href` in
+`home/inbox/model.ts` is now the item page; the old screen link is
+`screenHref`, used as the page's "Open where it is done"), notices,
+anomaly rows. **Guard:** `e2e/item-links.spec.ts` fails on any row or
+tile with no link or button on each role's Home, the HR and Executive
+dashboards, the owner brief, tasks, notices and the bell; exceptions
+are listed in the spec with reasons. New rows must use `ItemLink`.
+
 ## For builders of area packages (WP2 to WP10)
 
 The shell follows `docs/design/2026-11-26-navigation-map.md`. Each

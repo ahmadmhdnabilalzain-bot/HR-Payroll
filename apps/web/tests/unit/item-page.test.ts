@@ -131,4 +131,16 @@ describe("the item page model", () => {
     s = { ...s, role: "it" };
     expect(mayView(v, "it", ctx(s))).toBe(false);
   });
+
+  it("opens a help desk ticket and an access request as requests", () => {
+    const tk = base.requests.tickets()[0]!;
+    const v = itemView("request", tk.id, ctx(hr))!;
+    expect(v.owner.map((o) => o.role)).toEqual(["hr"]);
+    expect(v.history.length).toBeGreaterThan(0);
+    const ac = base.requests.accessRequests()[0];
+    if (ac !== undefined) {
+      expect(itemView("request", ac.id, ctx(hr))!.owner[0]!.role)
+        .toBe("it");
+    }
+  });
 });
