@@ -131,7 +131,8 @@ export function Schedules() {
   const d = useDepts(all.map((r) => r.employeeId));
   const rows = all.filter((r) => d.keep(r.employeeId));
   const days = daysOf(rows.length > 0 ? rows : all, week.from);
-  const [day, setDay] = useState(Math.max(0, days.indexOf(t.asOf)));
+  const todayIdx = (new Date(`${t.asOf}T00:00:00Z`).getUTCDay() + 6) % 7;
+  const [day, setDay] = useState(todayIdx);
   const swipe = useSwipe((dir) => setDay((x) => Math.min(6,
     Math.max(0, x + dir))));
   const published = weekPublished(week, state);
@@ -202,7 +203,7 @@ export function Schedules() {
             <button type="button" className={`${b.btn} ${b.quiet} ` +
               s.btn} onClick={() => {
               setWi(first);
-              setDay(Math.max(0, days.indexOf(t.asOf)));
+              setDay(todayIdx);
             }}>This week</button>
           )}
         </div>

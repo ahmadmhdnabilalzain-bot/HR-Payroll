@@ -484,3 +484,7 @@
   padding: var(--space-2) var(--space-4);
   box-shadow: inset 0 -1px 0 var(--color-divider);
 }
+
+.wide {
+  inline-size: 100%;
+}

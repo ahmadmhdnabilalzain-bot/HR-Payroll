@@ -17,7 +17,13 @@ import {
   tasksOf,
   weekPublished,
 } from "./model";
-import { dueOf, PhaseStatus, ShiftPill, shiftWords } from "./parts";
+import {
+  dueOf,
+  ItemLink,
+  PhaseStatus,
+  ShiftPill,
+  shiftWords,
+} from "./parts";
 import { swapLine } from "./Schedules";
 import { DoneButton, TaskSheet } from "./TaskParts";
 import s from "./ops.module.css";
@@ -137,11 +143,11 @@ export function MySchedule() {
                   </>
                 );
                 return (
-                  <li key={c.date} className={s.item}
+                  <li key={c.date} className={can ? undefined : s.item}
                     data-today={c.date === t.asOf}>
                     {can ? (
-                      <button type="button" className={`${s.cellBtn} ` +
-                        s.item} aria-label={`${dayText(c.date, who.lang)}`
+                      <button type="button" className={`${s.cellBtn} ${s.item} ` +
+                        s.wide} aria-label={`${dayText(c.date, who.lang)}`
                         + `, ${shiftWords(c)}. Ask for a swap`}
                         onClick={() => setAsk(c)}>{body}</button>
                     ) : body}
@@ -197,7 +203,6 @@ export function MyTasks(p: { rest: string[] }) {
           "on Home under To do."}
         rows={rows} rowKey={(x) => x.id}
         searchText={(x) => x.title}
-        rowHref={(x) => hrefOf("me", "tasks", x.id)}
         rowActions={(x) => <DoneButton task={x} />}
         segments={[
           { id: "open", label: "Open", match: (x) => x.phase !== "done" },
@@ -208,7 +213,9 @@ export function MyTasks(p: { rest: string[] }) {
           { id: "done", label: "Done", match: (x) => x.phase === "done" },
         ]}
         columns={[
-          { key: "t", label: "Task", render: (x) => x.title },
+          { key: "t", label: "Task", render: (x) => (
+            <ItemLink type="task" id={x.id}
+              href={hrefOf("me", "tasks", x.id)}>{x.title}</ItemLink>) },
           { key: "s", label: "Status", render: (x) => (
             <PhaseStatus phase={x.phase} />) },
           { key: "d", label: "Deadline", render: (x) =>
@@ -217,7 +224,8 @@ export function MyTasks(p: { rest: string[] }) {
             x.assignerId === who.me ? "You" : who.name(x.assignerId) },
         ]}
         empty="Nothing here. Pick another filter." />
-      <TaskSheet id={p.rest[1]} back={hrefOf("me", "tasks")} />
+      <TaskSheet id={p.rest[1]} back={hrefOf("me", "tasks")}
+        allowed={new Set([who.me])} />
     </>
   );
 }

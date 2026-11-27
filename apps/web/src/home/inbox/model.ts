@@ -11,7 +11,11 @@ import { approvalItems } from "../../demo/approvals";
 import { areasFor, routeOf } from "../../nav/registry";
 import { hiringNotes, hiringTasks } from "../../people/hiring/model";
 import type { AreaRoute, NavCtx } from "../../nav/types";
-import { assignedInbox, assignedNotes } from "../../tasks/model";
+import {
+  assignedInbox,
+  assignedNotes,
+  swapNotes,
+} from "../../tasks/model";
 
 /**
  * The inbox (WP10): the data's tasks and notifications with the demo's
@@ -129,7 +133,8 @@ export function inboxNotes(d: DemoData, s: DemoState): InboxNote[] {
   const c = { data: d, state: s };
   const run = runApprovalId(d);
   const held = approvalBlockedBy(d, s).length > 0;
-  const hiring = [...hiringNotes(d, s), ...assignedNotes(d, s)]
+  const hiring = [...hiringNotes(d, s), ...assignedNotes(d, s),
+    ...swapNotes(d, s)]
     .map((n): InboxNote => ({ ...n, unread: !s.notesRead.includes(n.id) }));
   const data = d.home.notifications(s.role).filter((n) => !(held &&
     n.source.kind === "approval" && n.source.id === run)).map((n) => ({

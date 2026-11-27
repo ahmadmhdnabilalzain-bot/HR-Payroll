@@ -310,7 +310,7 @@ function linkOf(goals: Map<string, string>, dept: string,
 
 /**
  * Each person's work, 3 to 5 tasks, given by their manager (the GM's
- * are their own). One task in two that fell due before today is done.
+ * are their own). Some that fell due before today are done, some not.
  */
 export function workTasks(c: DemoCompany): WorkTask[] {
   const staff = c.employees.filter((e) => e.joiningDate <= AS_OF &&
@@ -324,7 +324,7 @@ export function workTasks(c: DemoCompany): WorkTask[] {
     return list.slice(0, n).map(([title, l], k): WorkTask => {
       const off = DUE[i % DUE.length]![k]!;
       const due = addDays(AS_OF, off);
-      const done = off < 0 && (i + k) % 2 === 1;
+      const done = off < 0 && i % 4 === 2;
       return { id: `wt-${e.id}-${k + 1}`, title, assigneeId: e.id,
         assignerId: boss, dueDate: due, status: done ? "done" : "open",
         linkedTo: linkOf(goals, e.departmentId, l), createdBy: boss,

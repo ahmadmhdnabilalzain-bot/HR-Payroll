@@ -126,7 +126,9 @@ describe("work tasks (bb4)", () => {
     expect(open.some((t) => t.dueDate < c.asOf)).toBe(true);
     expect(open.some((t) => t.dueDate === c.asOf)).toBe(true);
     expect(open.some((t) => t.dueDate > c.asOf)).toBe(true);
-    for (const t of tasks.filter((x) => x.status === "done")) {
+    const done = tasks.filter((x) => x.status === "done");
+    expect(done.length).toBeGreaterThan(0);
+    for (const t of done) {
       expect(t.dueDate < c.asOf).toBe(true);
     }
   });

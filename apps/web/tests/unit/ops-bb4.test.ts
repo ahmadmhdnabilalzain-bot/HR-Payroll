@@ -8,6 +8,7 @@ import {
   type Role,
 } from "../../src/demo/state";
 import { visibleIds } from "../../src/demo/time-off";
+import { inboxNotes } from "../../src/home/inbox/model";
 import {
   exceptionsToday,
   mondayOf,
@@ -109,5 +110,27 @@ describe("team today (bb4)", () => {
     const done = reduce(s, { type: "task-done", id: "task-new-1" });
     expect(tasksOf(t, done, new Set(["emp-017"])).find((x) =>
       x.id === "task-new-1")?.phase).toBe("done");
+  });
+
+  it("a task link opens only for the people the viewer may see", () => {
+    const gmTask = t.workTasks.find((x) => x.assigneeId === "emp-001")!;
+    expect(tasksOf(t, INITIAL, new Set(["emp-017"])).some((x) =>
+      x.id === gmTask.id)).toBe(false);
+    expect(tasksOf(t, INITIAL, seen("manager")).some((x) =>
+      x.id === gmTask.id)).toBe(false);
+    expect(tasksOf(t, INITIAL, seen("gm")).some((x) =>
+      x.id === gmTask.id)).toBe(true);
+  });
+
+  it("a swap asked in the demo notifies the deciding manager", () => {
+    expect(inboxNotes(d, as("manager")).some((n) =>
+      n.source.kind === "swap")).toBe(false);
+    const s = reduce(as("employee"), { type: "swap-ask", draft: {
+      kind: "swap", fromId: "emp-017", toId: "emp-019",
+      date: "2026-10-28", deciderId: "emp-016", reason: "",
+      on: "2026-10-27" } });
+    const notes = inboxNotes(d, { ...s, role: "manager" });
+    expect(notes.find((n) => n.source.kind === "swap")?.title)
+      .toBe("Jose Reyes asked for a shift swap");
   });
 });

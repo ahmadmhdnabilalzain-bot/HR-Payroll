@@ -111,11 +111,13 @@ export function TaskDetail(p: { task: TaskView }) {
 }
 
 /** One task in a side sheet (the record a task link opens). */
-export function TaskSheet(p: { id: string | undefined; back: string }) {
+export function TaskSheet(p: { id: string | undefined; back: string;
+  /** Whose tasks the viewer may open: a link to anyone else's fails. */
+  allowed: Set<string> }) {
   const t = useTimeData();
   const { state } = useDemo();
   const task = p.id === undefined ? undefined
-    : tasksOf(t, state).find((x) => x.id === p.id);
+    : tasksOf(t, state, p.allowed).find((x) => x.id === p.id);
   return (
     <Sheet open={task !== undefined} title={task?.title ?? ""}
       onClose={() => { location.hash = p.back; }}>

@@ -100,3 +100,24 @@ export function assignedNotes(d: DemoData, s: DemoState)
     read: false, source: { kind: "task", id: t.id }, target: TASKS_HREF,
     href: TASKS_HREF }));
 }
+
+/**
+ * A notification for each swap asked in the demo that waits for the
+ * viewer's decision (the seeded ones are on Schedules only).
+ */
+export function swapNotes(d: DemoData, s: DemoState)
+  : (HomeNotification & { href: string })[] {
+  const me = personFor(d, s.role);
+  const href = hrefOf("time-off", "schedules");
+  return s.swapsMade.filter((x) => x.deciderId === me &&
+    s.swapDecided[x.id] === undefined).map((x) => {
+    const from = d.people.person(x.fromId)?.name.en ?? "";
+    const to = d.people.person(x.toId)?.name.en ?? "";
+    return { id: `note-${x.id}`, assigneeId: me, createdOn: { iso: x.on,
+      display: shortDay(x.on) }, agoText: "Today", level: "action",
+      title: `${from} asked for a shift ${x.kind === "swap" ? "swap"
+        : "cover"}`, body: `With ${to}, ${shortDay(x.date)}. Decide on ` +
+        "Schedules.", read: false, source: { kind: "swap", id: x.id },
+      target: href, href };
+  });
+}

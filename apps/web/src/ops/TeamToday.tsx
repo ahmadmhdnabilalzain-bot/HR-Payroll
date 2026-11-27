@@ -179,7 +179,6 @@ export function TeamToday(p: { rest: string[] }) {
         searchText={(r) => `${who.name(r.id)} ${who.jobOf(r.id)} ` +
           r.tasks.map((x) => x.title).join(" ")}
         avatar={(r) => ({ id: r.id, name: who.name(r.id) })}
-        rowHref={(r) => hrefOf("time-off", "team-today", r.id)}
         segments={[
           { id: "all", label: "Everyone", match: () => true },
           { id: "overdue", label: "Overdue", match: (r) => r.overdue > 0 },
@@ -188,7 +187,9 @@ export function TeamToday(p: { rest: string[] }) {
             "absent" || r.presence === "leave" },
         ]}
         columns={[
-          { key: "n", label: "Person", render: (r) => who.name(r.id) },
+          { key: "n", label: "Person", render: (r) => (
+            <a className={s.link} href={hrefOf("time-off", "team-today",
+              r.id)}>{who.name(r.id)}</a>) },
           { key: "s", label: "Status", render: (r) => (
             <PresenceStatus presence={r.presence} />) },
           { key: "h", label: "Shift", render: (r) => r.shift === null ? "–"
@@ -198,7 +199,9 @@ export function TeamToday(p: { rest: string[] }) {
           { key: "x", label: "Next deadline", render: (r) => r.next === null
             ? "Nothing open" : (
               <span className={s.itemMain}>
-                <span>{r.next.title}</span>
+                <ItemLink type="task" id={r.next.id}
+                  href={taskHref(state.role, r.next.id)}>{r.next.title}
+                </ItemLink>
                 <span className={`${s.itemEnd} ${s.start}`}>
                   <PhaseStatus phase={r.next.phase} />
                   {r.next.phase !== "due-today" && (
@@ -239,7 +242,6 @@ export function Tasks(p: { rest: string[] }) {
         filters={d.picker}
         rows={rows} rowKey={(x) => x.id}
         searchText={(x) => `${x.title} ${who.name(x.assigneeId)}`}
-        rowHref={(x) => taskHref(state.role, x.id)}
         segments={[
           { id: "open", label: "Open", match: (x) => x.phase !== "done" },
           { id: "overdue", label: "Overdue", match: (x) =>
@@ -249,7 +251,9 @@ export function Tasks(p: { rest: string[] }) {
           { id: "done", label: "Done", match: (x) => x.phase === "done" },
         ]}
         columns={[
-          { key: "t", label: "Task", render: (x) => x.title },
+          { key: "t", label: "Task", render: (x) => (
+            <ItemLink type="task" id={x.id}
+              href={taskHref(state.role, x.id)}>{x.title}</ItemLink>) },
           { key: "p", label: "For", render: (x) => who.name(x.assigneeId) },
           { key: "s", label: "Status", render: (x) => (
             <PhaseStatus phase={x.phase} />) },
@@ -257,9 +261,10 @@ export function Tasks(p: { rest: string[] }) {
             `${dueOf(x, t.asOf)}, ${dayText(x.dueDate, who.lang)}` },
         ]}
         empty="No tasks here. Pick another filter or clear the search." />
-      <TaskSheet id={p.rest[1]} back={hrefOf("time-off", "tasks")} />
+      <TaskSheet id={p.rest[1]} back={hrefOf("time-off", "tasks")}
+        allowed={who.visible} />
       <AssignSheet open={assign} onClose={() => setAssign(false)}
-        people={[...who.visible]} />
+        people={t.activeToday.filter((id) => who.visible.has(id))} />
     </>
   );
 }
