@@ -19,6 +19,8 @@ import s from "./App.module.css";
 
 /** The opening (#/welcome): three.js and its scenes load only here. */
 const Welcome = lazy(() => import("./welcome/Welcome"));
+/** The chairman's read-only board loads only for him. */
+const CompanyStatus = lazy(() => import("./shell/CompanyStatus"));
 
 /** The demo shell: ribbon, slim top bar, one section, the palette. */
 export function App() {
@@ -29,7 +31,7 @@ export function App() {
   /* The first load plays the opening once (HR and the GM, laptops);
    * any move to a page ends it. */
   const [first, setFirst] = useState(() => state.signedIn &&
-    opensAtFirstLoad(state.role, location.hash));
+    !state.readOnly && opensAtFirstLoad(state.role, location.hash));
   /* Signed in from the sign-in screen: the opening plays now, if it
    * would have played at the first load (HR or the GM, laptop, Home). */
   const signedIn = useCallback((role: Role): void => {
@@ -82,6 +84,9 @@ export function App() {
   );
   if (!state.signedIn && !atWelcome) {
     return <SignIn onSignedIn={signedIn} />;
+  }
+  if (state.readOnly && !atWelcome) {
+    return <Suspense fallback={null}><CompanyStatus /></Suspense>;
   }
   if (atWelcome) {
     return (

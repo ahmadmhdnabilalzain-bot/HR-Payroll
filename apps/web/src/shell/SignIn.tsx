@@ -1,7 +1,8 @@
 import { useRef } from "react";
 import { PRODUCT_NAME } from "../brand";
 import { useSignIn } from "../demo/actions";
-import { otherStaff, personaOf, type SignedIn } from "../demo/sign-in";
+import { CHAIRMAN, otherStaff, personaOf, type SignedIn }
+  from "../demo/sign-in";
 import { useDemo, type Role } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Avatar } from "../ui/Avatar";
@@ -26,32 +27,35 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
   const link = useRef(!atHome(location.hash));
   const pick = (who: SignedIn) => (): void => {
     signIn(who);
-    p.onSignedIn(who.role);
+    if (who.readOnly !== true) p.onSignedIn(who.role);
   };
   const card = (id: string, role: Role, who: SignedIn, i: number) => {
     const e = data.people.person(id);
     if (e === null) return null;
-    const roleWord = t(ROLE_KEY[role]);
-    return (
-      <li key={id} className={s.item} style={{ "--i": i } as object}>
-        <button type="button" className={s.card} onClick={pick(who)}
-          aria-label={t("shell.signInAs", { name: e.name[lang],
-            role: roleWord })}>
-          <Avatar id={e.id} name={e.name.en} size="md" />
-          <span className={s.text}>
-            <span className={s.name}>{e.name[lang]}</span>
-            <span className={s.job}>{e.role[lang]}</span>
-            <span className={s.tags}>
-              <span className={s.chip}>
-                {t("shell.grade", { grade: String(e.grade) })}</span>
-              <span className={s.roleWord}>{roleWord}</span>
-            </span>
-          </span>
-          <Icon name="chevronEnd" size={18} />
-        </button>
-      </li>
-    );
+    return face({ id: e.id, name: e.name[lang], nameEn: e.name.en,
+      job: e.role[lang], grade: t("shell.grade", { grade: String(e.grade) }),
+      role: t(ROLE_KEY[role]) }, who, i);
   };
+  const face = (f: { id: string; name: string; nameEn: string;
+    job: string; grade: string | null; role: string }, who: SignedIn,
+  i: number) => (
+    <li key={f.id} className={s.item} style={{ "--i": i } as object}>
+      <button type="button" className={s.card} onClick={pick(who)}
+        aria-label={t("shell.signInAs", { name: f.name, role: f.role })}>
+        <Avatar id={f.id} name={f.nameEn} size="md" />
+        <span className={s.text}>
+          <span className={s.name}>{f.name}</span>
+          <span className={s.job}>{f.job}</span>
+          <span className={s.tags}>
+            {f.grade !== null && <span className={s.chip}>{f.grade}</span>}
+            {f.role !== f.job && (
+              <span className={s.roleWord}>{f.role}</span>)}
+          </span>
+        </span>
+        <Icon name="chevronEnd" size={18} />
+      </button>
+    </li>
+  );
   const staff = otherStaff(data);
   return (
     <main className={s.page}>
@@ -75,6 +79,13 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
         <ul className={s.list}>
           {staff.map((id, i) => card(id, "employee",
             { role: "employee", meId: id }, ROLES.length + i))}
+        </ul>
+        <h2 className={s.head}>{t("shell.signInBoard")}</h2>
+        <ul className={s.list}>
+          {face({ id: CHAIRMAN.word, name: CHAIRMAN.name[lang],
+            nameEn: CHAIRMAN.name.en, job: CHAIRMAN.job[lang], grade: null,
+            role: t("shell.readOnly") }, { role: "gm", meId: null,
+            readOnly: true }, ROLES.length + staff.length)}
         </ul>
       </div>
     </main>

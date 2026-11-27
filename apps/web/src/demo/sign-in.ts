@@ -23,7 +23,17 @@ export interface SignedIn {
   role: Role;
   /** An employee who is not the employee persona, else null. */
   meId: string | null;
+  /** The chairman: the General manager's view, read only, as one
+   * board (shell/CompanyStatus.tsx). No sixth role. */
+  readOnly?: boolean;
 }
+
+/** A fictional chairman, not on the payroll (matches no seeded name). */
+export const CHAIRMAN = {
+  word: "chairman",
+  name: { en: "Dr. Sultan Al Owais", ar: "د. سلطان العويس" },
+  job: { en: "Chairman", ar: "رئيس مجلس الإدارة" },
+} as const;
 
 const isRole = (v: string): v is Role =>
   (PERSONA_ROLES as readonly string[]).includes(v);
@@ -41,12 +51,13 @@ export function otherStaff(d: DemoData): string[] {
 export function parseSignedIn(v: string | null,
   staff: readonly string[]): SignedIn | null {
   if (v === null || v === "") return null;
+  if (v === CHAIRMAN.word) return { role: "gm", meId: null, readOnly: true };
   if (isRole(v)) return { role: v, meId: null };
   return staff.includes(v) ? { role: "employee", meId: v } : null;
 }
 
 export function storedWord(s: SignedIn): string {
-  return s.meId ?? s.role;
+  return s.readOnly === true ? CHAIRMAN.word : s.meId ?? s.role;
 }
 
 export function readSignedIn(staff: readonly string[]): SignedIn | null {

@@ -6,9 +6,11 @@ import { auditFor } from "../../src/demo/audit-actions";
 import { buildDemoData } from "../../src/demo/data/adapter";
 import type { DemoData } from "../../src/demo/data/types";
 import {
+  CHAIRMAN,
   otherStaff,
   parseSignedIn,
   personaOf,
+  storedWord,
   withMe,
 } from "../../src/demo/sign-in";
 import { INITIAL, reduce, type Action, type DemoState, type Role }
@@ -27,6 +29,19 @@ describe("demo sign-in", () => {
       .toEqual({ role: "employee", meId: staff[0] });
     expect(parseSignedIn("emp-999", staff)).toBeNull();
     expect(parseSignedIn(null, staff)).toBeNull();
+  });
+
+  it("the chairman is the GM's view, read only, and on no payroll", () => {
+    const c = parseSignedIn("chairman", []);
+    expect(c).toEqual({ role: "gm", meId: null, readOnly: true });
+    expect(storedWord(c!)).toBe("chairman");
+    const names = base.people.people().map((x) => x.name.en);
+    expect(names).not.toContain(CHAIRMAN.name.en.replace(/^Dr\. /, ""));
+    expect(names.some((n) => n.includes("Owais"))).toBe(false);
+    const s = reduce(INITIAL, { type: "sign-in", role: "gm", meId: null,
+      readOnly: true });
+    expect(s.readOnly).toBe(true);
+    expect(reduce(s, { type: "role", role: "hr" }).readOnly).toBe(false);
   });
 
   it("the HR persona is Fatima Al Ketbi, HR manager", () => {

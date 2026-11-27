@@ -224,6 +224,8 @@ export interface DemoState
   signedIn: boolean;
   /** One of the other staff, signed in as the employee; else null. */
   meId: string | null;
+  /** The chairman's read-only board (demo/sign-in.ts CHAIRMAN). */
+  readOnly: boolean;
   hideAmounts: boolean;
   /** Employee id to the IBAN a person entered (re-checked live). */
   ibans: Record<string, string>;
@@ -241,7 +243,8 @@ export interface DemoState
 
 export type Action =
   | { type: "role"; role: Role }
-  | { type: "sign-in"; role: Role; meId: string | null }
+  | { type: "sign-in"; role: Role; meId: string | null;
+    readOnly?: boolean }
   | { type: "sign-out" }
   | { type: "toggle-amounts" }
   | { type: "iban"; employeeId: string; value: string }
@@ -289,7 +292,8 @@ export type Action =
   | { type: "notes-unread"; ids: string[] };
 
 export const INITIAL: DemoState = {
-  role: "hr", signedIn: false, meId: null, hideAmounts: false, ibans: {},
+  role: "hr", signedIn: false, meId: null, readOnly: false,
+  hideAmounts: false, ibans: {},
   resolved: {}, decided: {},
   focusIssue: null, sourcesOpen: false, ...LEAVE_INITIAL, ...RULES_INITIAL,
   ...ACCESS_INITIAL, ...TIME_INITIAL, ...PAPERS_INITIAL, ...TEAM_INITIAL,
@@ -324,10 +328,12 @@ function without<T>(r: Record<string, T>, key: string): Record<string, T> {
 export function reduce(s: DemoState, a: Action): DemoState {
   switch (a.type) {
     case "role":
-      return { ...s, role: a.role, meId: null, eidShown: null };
+      return { ...s, role: a.role, meId: null, readOnly: false,
+        eidShown: null };
     case "sign-in": return { ...s, role: a.role, meId: a.meId,
-      signedIn: true, eidShown: null };
-    case "sign-out": return { ...s, signedIn: false, eidShown: null };
+      readOnly: a.readOnly === true, signedIn: true, eidShown: null };
+    case "sign-out":
+      return { ...s, signedIn: false, readOnly: false, eidShown: null };
     case "toggle-amounts": return { ...s, hideAmounts: !s.hideAmounts };
     case "iban":
       return { ...s, ibans: { ...s.ibans, [a.employeeId]: a.value } };
@@ -510,7 +516,8 @@ export interface Demo {
 /** A browser that signed in before starts signed in (sign-in.ts). */
 function signedInAtLoad(s: DemoState, src: DemoSource): DemoState {
   const who = readSignedIn(otherStaff(src.at({})));
-  return who === null ? s : { ...s, ...who, signedIn: true };
+  return who === null ? s : { ...s, role: who.role, meId: who.meId,
+    readOnly: who.readOnly === true, signedIn: true };
 }
 
 const DemoContext = createContext<Demo | null>(null);

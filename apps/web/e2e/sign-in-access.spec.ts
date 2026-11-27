@@ -51,3 +51,17 @@ test("employee-asks-for-access-three-people-sign", async ({ page }) => {
   await page.getByRole("menuitem", { name: "Sign out" }).click();
   await expect(h1(page)).toHaveText("Sign in to Zarqan Demo Bank");
 });
+
+test("the-chairman-sees-one-read-only-board", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Sign in as Dr. Sultan Al Owais/ })
+    .click();
+  await expect(h1(page)).toHaveText("Company status");
+  await expect(page.getByText("Waiting on the General manager"))
+    .toBeVisible();
+  await expect(page.getByText("Audit trail")).toBeVisible();
+  /* Read only: the one button is Sign out. */
+  await expect(page.getByRole("button")).toHaveCount(1);
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(h1(page)).toHaveText("Sign in to Zarqan Demo Bank");
+});
