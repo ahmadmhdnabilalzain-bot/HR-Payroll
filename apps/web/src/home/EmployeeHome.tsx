@@ -69,6 +69,13 @@ export function EmployeeHome() {
           )}
         </section>
       </div>
+      <nav className={s.card} aria-label={t("inbox.todayAtWork")}>
+        <h2 className={s.label}>{t("inbox.todayAtWork")}</h2>
+        <a className={`${b.btn} ${b.secondary}`}
+          href={hrefOf("me", "schedule")}>{t("inbox.mySchedule")}</a>
+        <a className={`${b.btn} ${b.secondary}`}
+          href={hrefOf("me", "tasks")}>{t("inbox.myTasks")}</a>
+      </nav>
       {asking && <LeaveForm employeeId={me} onDone={() => setAsking(false)} />}
       <RequestList title={t("home.myRequests")} rows={mine}
         empty={t("timeoff.requestsEmpty")} />
