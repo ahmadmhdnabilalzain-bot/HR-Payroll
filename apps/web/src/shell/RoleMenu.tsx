@@ -93,7 +93,8 @@ export function RoleMenu() {
         <Icon name="chevronDown" size={14} />
       </button>
       {menu.mounted && (
-        <div className={s.menu} role="menu" data-leaving={menu.leaving}
+        <div className={`${s.menu} ${pm.menu}`} role="menu"
+          data-leaving={menu.leaving}
           data-vt="role-menu"
           inert={menu.leaving} aria-hidden={menu.leaving || undefined}
           aria-label={t("shell.signedInAs", { name: myName })}>

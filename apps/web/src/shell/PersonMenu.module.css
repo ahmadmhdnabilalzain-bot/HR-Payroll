@@ -32,3 +32,10 @@
   text-decoration: none;
   min-height: 44px;
 }
+
+/* The menu never runs under the phone's bottom bar: it scrolls. */
+.menu {
+  max-block-size: calc(100dvh - 160px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

@@ -46,18 +46,18 @@ test.describe("laptop", () => {
     await expect(film(page)).toHaveCount(0);
   });
 
-  test("plays-after-signing-in-as-hr", async ({ browser, baseURL }) => {
-    const ctx = await browser.newContext({ baseURL: baseURL ?? ORIGIN,
-      viewport: { width: 1280, height: 800 } });
-    const page = await ctx.newPage();
+  test("plays-after-signing-in-as-hr", async ({ page }) => {
+    await page.addInitScript(() => localStorage.removeItem("signedIn"));
     await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 }))
+      .toHaveText(/^Sign in to /);
     await expect(film(page)).toHaveCount(0);
     await page.getByRole("button", { name: /Sign in as Fatima Al Ketbi/ })
       .click();
     await expect(film(page)).toBeVisible();
     await page.getByRole("button", { name: "Skip" }).click();
+    await expect(film(page)).toHaveCount(0);
     await expect(page).toHaveTitle(home);
-    await ctx.close();
   });
 
   test("skip-ends-it-at-once", async ({ page }) => {

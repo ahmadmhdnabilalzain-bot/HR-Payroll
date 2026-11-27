@@ -1,0 +1,53 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/* From a browser that never signed in (the opening already seen):
+ * the owner's question, end to end. Sign in as an employee, open an HR
+ * page by its link, ask for access, and have the line manager, HR and
+ * IT sign it in turn; the audit trail names each of them. */
+const ORIGIN = process.env["E2E_BASE_URL"] ?? "http://localhost:4173";
+test.use({ storageState: { cookies: [], origins: [{ origin: ORIGIN,
+  localStorage: [{ name: "opening", value: "seen" }] }] } });
+
+const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
+
+async function switchTo(page: Page, name: RegExp): Promise<void> {
+  await page.getByRole("button", { name: /Signed in as/ }).click();
+  await page.getByRole("menuitemradio", { name }).click();
+}
+
+test("employee-asks-for-access-three-people-sign", async ({ page }) => {
+  await page.goto("/#/people/team/org");
+  await expect(h1(page)).toHaveText("Sign in to Zarqan Demo Bank");
+  await expect(page.getByText("Demo sign-in: no password needed."))
+    .toBeVisible();
+  await page.getByRole("button", { name: /Sign in as Jose Reyes/ }).click();
+  /* The deep link opens: not Jose's page, and not a dead end. */
+  await expect(h1(page)).toHaveText("This page is for HR");
+  await expect(page.getByRole("button", { name: /Signed in as Jose Reyes/ }))
+    .toBeVisible();
+  await page.getByRole("link", { name: "Request access or a role change" })
+    .click();
+  await expect(h1(page)).toHaveText("Request access or a role change");
+  await page.getByRole("button", { name: "Request access or a role change" })
+    .click();
+  await page.getByLabel("Why you need it").fill("Cover for the payroll");
+  await page.getByRole("button", { name: "Send request" }).click();
+  await expect(page.getByText(/Waiting for Arjun Menon/).first())
+    .toBeVisible();
+  for (const who of [/Team manager/, /HR manager/, /IT manager/]) {
+    await switchTo(page, who);
+    await page.goto("/#/home/sign");
+    await expect(h1(page)).toHaveText("Access requests to sign");
+    await page.getByRole("button", { name: "Sign", exact: true }).click();
+  }
+  await switchTo(page, /HR manager/);
+  await page.goto("/#/reports/audit");
+  for (const name of ["Arjun Menon", "Fatima Al Ketbi", "Vikram Rao"]) {
+    await expect(page.getByText(new RegExp(`^${name} signed Jose ` +
+      "Reyes's access request")).first()).toBeVisible();
+  }
+  /* Sign out lands on the sign-in screen; the story stays. */
+  await page.getByRole("button", { name: /Signed in as/ }).click();
+  await page.getByRole("menuitem", { name: "Sign out" }).click();
+  await expect(h1(page)).toHaveText("Sign in to Zarqan Demo Bank");
+});
