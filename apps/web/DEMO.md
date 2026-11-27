@@ -232,6 +232,13 @@ notice, bell item, To do, Waiting, expiry or list row:
 - Every row carries `data-rowlink`, which the guard
   `e2e/no-dead-notifications.spec.ts` clicks one by one.
 
+**Status, dead notifications (branch dc1, 27 Nov 2026).**
+- Done: `RowLink`, `useRowLink`, `RowChevron`, `followHref` (above).
+- Not done (Monday): the notice page `#/home/notices/<id>` with History.
+- Not done (Monday): bell, Notices, To do and Waiting rows on RowLink;
+  the 'Later' chip snooze with undo.
+- Not done (Monday): guard `e2e/no-dead-notifications.spec.ts`.
+
 ## For builders of area packages (WP2 to WP10)
 
 The shell follows `docs/design/2026-11-26-navigation-map.md`. Each
