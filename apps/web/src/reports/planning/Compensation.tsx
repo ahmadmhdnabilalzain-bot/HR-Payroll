@@ -14,6 +14,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
 import { useToast } from "../../ui/Toast";
+import type { PdfDoc } from "../../pdf";
 import { ApprovalForm, FilterList, type FormValues } from "../../ui/templates";
 import { useMoney } from "../fmt";
 import { usePlanningSource } from "./load";
@@ -146,6 +147,21 @@ export function CompensationScreen() {
               {statusOf(r)}</span>) },
         ]}
         empty="No one matches. Clear the search to see everyone."
+        pdf={(shown): PdfDoc => ({ kind: "report", landscape: true,
+          title: "Compensation planning", subtitle: `${m.year} increases, ` +
+            `from ${m.effectiveText}.`,
+          sections: [{ table: { columns: ["Person", "Mid-year rating",
+            "Basic now", "Guideline", "Proposed, a month", "Status"],
+          rows: shown.map((r) => {
+            const n = r.signed?.steps ?? r.proposal?.steps ?? 0;
+            return [r.name, r.ratingText, { fils: r.basic },
+              r.display.guideline, n === 0 ? "None"
+                : { fils: stepFils(m.step, n) }, statusOf(r)];
+          }), align: ["start", "start", "end", "start", "end", "start"] } },
+          { heading: "Pools by department", paragraphs: [m.basis],
+            table: { columns: ["Department", "Rated people", "Pool"],
+              rows: m.pools.map((x) => [x.departmentText, x.eligible,
+                { fils: x.pool }]) } }] })}
         actions={primary} />
       <div className={s.wrap}>
         <div className={s.scroll} tabIndex={0} role="region"

@@ -1,6 +1,7 @@
 import { Explainable } from "../../components/explain";
 import { Money } from "../../ui/Money";
 import { FilterList } from "../../ui/templates";
+import type { PdfDoc } from "../../pdf";
 import { useCostSource } from "./load";
 import type { CostSource } from "./source";
 import s from "./cost.module.css";
@@ -60,6 +61,15 @@ export function GratuityProvisionScreen() {
                   <Money value={r.amount} size="sm" tween={false} />
                 </Explainable>) },
         ]}
+        pdf={(shown): PdfDoc => ({ kind: "report",
+          title: "Gratuity provision", subtitle: g.display.counts,
+          sections: [{ kvs: [[`Company's accrued liability estimate, ${
+            src.asOfText}`, { fils: g.total }]], paragraphs: [g.basis] },
+          { table: { columns: ["Person", "Department", "Service",
+            "Provision"], rows: shown.map((r) => [r.name, r.departmentText,
+            r.display.service, r.amount === null ? r.display.amount
+              : { fils: r.amount }]), align: ["start", "start", "start",
+            "end"] } }] })}
         empty="Nobody matches. Clear the search to see everyone." />
     </>
   );

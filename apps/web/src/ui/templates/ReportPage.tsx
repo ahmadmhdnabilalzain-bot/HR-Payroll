@@ -1,4 +1,6 @@
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import type { Fils } from "@payroll/engine";
+import { isValidElement, useLayoutEffect, useRef, type ReactNode }
+  from "react";
 import { Explainable } from "../../components/explain/Explain";
 import type { Explanation } from "../../components/explain/types";
 import { useDemo } from "../../demo/state";
@@ -6,6 +8,7 @@ import { formatNumber } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { toCsv as csvOf, type Cell } from "../../lib/csv";
 import { downloadText } from "../../lib/download";
+import { DownloadPdf, reportPdf, type PdfDoc } from "../../pdf";
 import { amountsHidden, maskMoney, useMaskText } from "../mask";
 import { Money } from "../Money";
 import { dur, easeOut, reduced, useEntrance, useReveal, veil }
@@ -86,6 +89,8 @@ export function ReportPage(p: {
   id?: string;
   /** One more action before the menu (e.g. run a check). */
   actions?: ReactNode;
+  /** More for the PDF (sections after the table, landscape, kind). */
+  pdf?: Partial<PdfDoc>;
 }) {
   const { t } = useLocale();
   const { state } = useDemo();
@@ -99,6 +104,11 @@ export function ReportPage(p: {
     toCsv(p.columns, (p.total === undefined ? p.rows
       : [...p.rows, p.total]).map(text)), "text/csv;charset=utf-8");
   const end = (j: number): boolean => p.columns[j]?.end === true;
+  // The file is built from the same rows the table draws.
+  const pdfDoc = (): PdfDoc => reportPdf({ title: p.title,
+    period: p.period, columns: p.columns, rows: p.rows, total: p.total,
+    figure: figureOf(p.figure), note: p.note, foot: p.foot,
+    extra: p.pdf });
   const hinted = p.figure?.explanation !== undefined ||
     p.explain !== undefined;
   const note = [p.note, hinted ? t("tpl.explainHint") : undefined]
@@ -153,7 +163,8 @@ export function ReportPage(p: {
       aria-labelledby={p.id ?? "report-title"} data-record-head="">
       <PageHead id={p.id ?? "report-title"} title={p.title}
         lede={p.period} meta={p.meta} crumbs={p.crumbs} actions={(
-          <>{p.actions}<MoreMenu items={[{ label: t("tpl.csv"),
+          <>{p.actions}<DownloadPdf doc={pdfDoc} menu={false} />
+          <MoreMenu items={[{ label: t("tpl.csv"),
             onSelect: download, disabled: hidden,
             hint: t("tpl.hiddenCsv") },
           { label: t("tpl.print"), onSelect: () => print() }]} /></>
@@ -214,6 +225,23 @@ export function ReportPage(p: {
       <PageFoot extra={p.foot} />
     </article>
   );
+}
+
+/** The figure as a cell for the PDF: text, a number, or the amount
+ * a <Money value> shows; anything else is left out, never guessed. */
+function figureOf(f: { label: string; value: ReactNode } | undefined)
+  : { label: string; value: Cell } | undefined {
+  if (f === undefined) return undefined;
+  const v = f.value;
+  if (typeof v === "string" || typeof v === "number") {
+    return { label: f.label, value: v };
+  }
+  if (isValidElement<{ value?: unknown; signed?: boolean }>(v) &&
+    typeof v.props.value === "bigint") {
+    return { label: f.label, value: { fils: v.props.value as Fils,
+      signed: v.props.signed === true } };
+  }
+  return undefined;
 }
 
 /** A cell with a working behind it is its own trigger. */

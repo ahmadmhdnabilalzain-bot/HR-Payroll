@@ -13,6 +13,9 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { PageHead } from "../ui/templates";
+import { DownloadPdf } from "../pdf";
+import { explainWords } from "../pdf/words";
+import { payslipPdf } from "./payslip-pdf";
 import { AskName, AskProvider } from "../me/ask/AskLine";
 import type { LineRef } from "../me/ask/line";
 import { dayText, lineLabel } from "./words";
@@ -119,6 +122,13 @@ function Aside(q: { slip: PayslipView }) {
           </div>
         )}
       </dl>
+      <DownloadPdf menu={false} doc={() => payslipPdf({ slip: q.slip,
+        name: x?.name[lang] ?? "", role: x?.role[lang] ?? "",
+        number: x?.number ?? "", lang, t,
+        month: formatMonth(data.headline().runMonth, lang),
+        paidTo: q.slip.held !== null ? t("people.held") : to ??
+          t("people.ibanMissing"),
+        net: { explanation: net, words: explainWords(t) } })} />
       <button type="button" onClick={() => print()}
         className={[b.btn, b.secondary, p.tall, s.print].join(" ")}>
         {t("people.print")}

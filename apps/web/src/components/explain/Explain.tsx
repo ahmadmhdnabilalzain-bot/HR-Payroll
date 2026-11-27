@@ -14,6 +14,8 @@ import { Icon } from "../../ui/Icon";
 import { useMaskText } from "../../ui/mask";
 import { FLIGHT_MS as SPRING_MS, SPRING } from "../../ui/flight";
 import { Money } from "../../ui/Money";
+import { DownloadPdf } from "../../pdf/DownloadPdf";
+import { explainPdf } from "../../pdf/explain";
 import { assembly } from "./assembly";
 import type { Fils } from "@payroll/engine";
 import type {
@@ -460,6 +462,12 @@ export function ExplainPanel(p: { explanation: Explanation;
           )}
           <p className={`${s.scope} ${s.after}`}>
             {t("explain.scope", { scope: e.scope })}
+          </p>
+          <p className={s.after}>
+            <DownloadPdf menu={false} doc={() => explainPdf(e, {
+              working: t("explain.working"), inputs: t("explain.inputs"),
+              rules: t("explain.rules"), notDone: t("explain.notDone"),
+              limit: t("explain.limit"), status: (x) => t(STATUS[x]) })} />
           </p>
         </div>
       </div>

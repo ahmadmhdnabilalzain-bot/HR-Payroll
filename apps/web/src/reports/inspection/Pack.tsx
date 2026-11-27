@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { PdfDoc } from "../../pdf";
 import { Money } from "../../ui/Money";
 import type { AuditData } from "./data";
 import { useLivePack } from "./live";
@@ -144,4 +145,45 @@ export function PackBody(p: { pack: InspectionPack; month: string }) {
       <p className={s.sub}>{pack.note}</p>
     </article>
   );
+}
+
+/** The same month of evidence as a PDF, from the same live pack. */
+export function packPdf(pack: InspectionPack): PdfDoc {
+  const r = pack.register;
+  return {
+    kind: "report", title: `Inspection pack, ${pack.title}`,
+    subtitle: pack.note,
+    sections: [
+      { heading: "Payroll register", kvs: [["Status", pack.statusText],
+        ["People paid", r.display.headcount], ["Gross pay", { fils: r.gross }],
+        ["Deductions", { fils: r.deductions }], ["Net pay", { fils: r.net }]],
+      table: { columns: ["Person", "Employee no", "Gross", "Net"],
+        rows: r.lines.map((l) => [l.name, l.number, { fils: l.gross },
+          { fils: l.net }]) } },
+      { heading: "Sign-offs, with who and when", ...(pack.signOffs.length
+        === 0 ? { paragraphs: ["No sign-offs recorded for this month."] }
+        : { table: { columns: ["What", "Asked by", "Decision"],
+          rows: pack.signOffs.map((x) => [`${x.kindText}: ${x.subject}`,
+            x.askedOn === "" ? x.askedBy : `${x.askedBy}, ${x.askedOn}`,
+            x.decidedOn === "Not yet" ? `Waiting for ${x.decider}`
+              : `${x.outcomeText} by ${x.decider}, ${x.decidedOn}`]) } }) },
+      { heading: "Salary file register", ...(pack.files.length === 0
+        ? { paragraphs: ["No salary file recorded for this month."] }
+        : { table: { columns: ["File", "Name", "By, when"],
+          rows: pack.files.map((f) => [f.what, f.name,
+            `${f.who}, ${f.when}`]) } }) },
+      { heading: "Exceptions, with their reasons", ...(pack.exceptions
+        .length === 0 ? { paragraphs: ["No exceptions recorded for this " +
+          "month."] } : { table: { columns: ["Exception", "Reason",
+        "Status"], rows: pack.exceptions.map((x) => [x.title, x.reason,
+        `${x.severityText}. ${x.statusText}`]) } }) },
+      { heading: "Audit chain check", paragraphs: [pack.chain.text,
+        `Last entry up to this month: ${pack.chain.headOn}, fingerprint ` +
+        `${pack.chain.headShort}. Worked out in the browser; it shows the ` +
+        "idea and is not a legal proof."] },
+      { heading: "Policy versions in force", table: { columns: ["Policy",
+        "Kept by", "Version"], rows: pack.policies.map((x) => [x.name,
+        x.owner, `${x.version}, from ${x.inForceFrom}`]) } },
+    ],
+  };
 }
