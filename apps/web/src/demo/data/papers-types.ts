@@ -7,7 +7,8 @@ import type { Fils } from "@payroll/engine";
  * screens format them. The `base` status is the package's; the demo's
  * own decisions sit in the store (papers-state.ts).
  */
-export type LetterKind = "salary-certificate" | "noc" | "experience";
+export type LetterKind = "salary-certificate" | "noc" | "experience" |
+  "employment-proof" | "bank-letter" | "visa-letter" | "address-proof";
 export type LetterBase = "issued" | "pending" | "draft";
 
 export interface PaperLetter {

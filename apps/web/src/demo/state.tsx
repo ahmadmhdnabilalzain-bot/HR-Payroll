@@ -190,6 +190,12 @@ import {
   type PoliciesSlice,
 } from "./policies-state";
 import {
+  ASKS_INITIAL,
+  reduceAsks,
+  type AsksAction,
+  type AsksSlice,
+} from "./asks-state";
+import {
   ESIGN_INITIAL,
   reduceEsign,
   type EsignAction,
@@ -217,7 +223,7 @@ export interface DemoState
     AuditSlice, PrivacySlice, VerifySlice, RuleChangeSlice, PlanningSlice,
     SandboxSlice, ReferralSlice, AuditorSlice, FinishSlice, EsignSlice,
     BonusSlice, CommissionSlice, ChecksSlice, HiringSlice,
-    PoliciesSlice {
+    PoliciesSlice, AsksSlice {
   role: Role;
   hideAmounts: boolean;
   /** Employee id to the IBAN a person entered (re-checked live). */
@@ -276,6 +282,7 @@ export type Action =
   | BonusAction
   | CommissionAction
   | PoliciesAction
+  | AsksAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
   | { type: "notes-read"; ids: string[] }
@@ -305,6 +312,7 @@ export const INITIAL: DemoState = {
   ...BONUS_INITIAL,
   ...COMMISSION_INITIAL,
   ...POLICIES_INITIAL,
+  ...ASKS_INITIAL,
   tasksDone: [], notesRead: [],
 };
 
@@ -478,6 +486,14 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "commission-undecide": return reduceCommission(s, a);
     case "policy-ack":
     case "policy-unack": return reducePolicies(s, a);
+    case "ask-new":
+    case "ask-mark":
+    case "ask-unmark":
+    case "ask-print":
+    case "signing-edit":
+    case "signing-undo":
+    case "template-save":
+    case "template-undo": return reduceAsks(s, a);
   }
 }
 

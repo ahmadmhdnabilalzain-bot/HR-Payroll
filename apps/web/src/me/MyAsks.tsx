@@ -5,7 +5,7 @@ import { ApprovalForm, FilterList, KeyValues, RecordTabs }
   from "../ui/templates";
 import { letterRows } from "../people/papers/model";
 import { Status } from "../people/papers/Status";
-import { LETTER_KINDS, LETTER_KIND, LETTER_STATUS } from
+import { LETTER_KIND, LETTER_STATUS } from
   "../people/papers/words";
 import {
   accessRows,
@@ -44,7 +44,8 @@ function useItems() {
     ...letterRows(p.data, p.state).filter((l) => l.employeeId === me)
       .map((l): Item => ({ id: l.id, kind: "Letter", on: l.requestedOn,
         title: LETTER_KIND[l.kind], word: LETTER_STATUS[l.status][0],
-        tone: LETTER_STATUS[l.status][1] })),
+        tone: LETTER_STATUS[l.status][1], ...(l.askId === null ? {}
+          : { href: hrefOf("me", "ask", l.askId) }) })),
     ...travelRows(p.data, p.state).filter((r) => r.employeeId === me)
       .map((r): Item => ({ id: r.id, kind: "Air ticket", on: r.raisedOn,
         title: r.title, word: TRAVEL_STATUS[r.status][0],
@@ -71,9 +72,7 @@ function useItems() {
 /** E07: my requests and letters, with the forms to ask for more. */
 export function MyAsks() {
   const { p, items } = useItems();
-  const [form, setForm] = useState<"letter" | "ticket" | "travel" | null>(
-    null);
-  const gm = p.data.people.personas().gmId;
+  const [form, setForm] = useState<"ticket" | "travel" | null>(null);
   const me = p.me;
   const ent = p.data.requests.entitlements().find((x) =>
     x.employeeId === me);
@@ -105,34 +104,10 @@ export function MyAsks() {
             )}
             <button type="button" className={`${b.btn} ${b.secondary}`}
               onClick={() => setForm("ticket")}>Ask HR a question</button>
-            <button type="button" className={`${b.btn} ${b.primary}`}
-              onClick={() => setForm("letter")}>Ask for a letter</button>
+            <a className={`${b.btn} ${b.primary}`}
+              href={hrefOf("me", "ask")}>Ask for a letter</a>
           </>
         )} />
-      <ApprovalForm key={`l${String(p.state.nextPaper)}`}
-        open={form === "letter"} title="Ask for a letter"
-        maker={p.nameOf(me)} checker={p.nameOf(gm)}
-        submitLabel="Send for signature" onClose={close}
-        fields={[
-          { key: "kind", label: "Which letter", kind: "select",
-            required: true, options: LETTER_KINDS.map(([value, label]) =>
-              ({ value, label })), initial: "salary-certificate" },
-          { key: "purpose", label: "What is it for", kind: "text",
-            required: true },
-          { key: "to", label: "Addressed to", kind: "text",
-            help: "Leave empty for 'To whom it may concern'." },
-        ]}
-        onSubmit={(v) => {
-          const kind = LETTER_KINDS.find(([k]) => k === v["kind"]);
-          if (kind === undefined) return "Choose a letter.";
-          p.dispatch({ type: "letter-new", draft: { kind: kind[0],
-            employeeId: me, purpose: v["purpose"] ?? "",
-            addressee: (v["to"] ?? "") === "" ? "To whom it may concern"
-              : v["to"] ?? "", requestedOn: p.data.papers.asOf,
-            checkerId: gm, by: me } });
-          p.toast.show("Letter request sent. The General manager signs it.");
-          return null;
-        }} />
       <ApprovalForm key={`t${String(p.state.nextReq)}`}
         open={form === "ticket"} title="Ask HR a question"
         maker={p.nameOf(me)} checker={p.nameOf(p.data.requests.ownerId)}

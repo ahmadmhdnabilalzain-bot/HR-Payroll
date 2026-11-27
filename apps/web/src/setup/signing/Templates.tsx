@@ -1,0 +1,253 @@
+import { useRef, useState } from "react";
+import { chainFor, stepsFor, templatesOf } from "../../asks/model";
+import { ChainSteps, LetterView } from "../../asks/parts";
+import s from "../../asks/asks.module.css";
+import type {
+  AskField,
+  Audience,
+  Letterhead,
+  RequestGroup,
+  RequestTemplate,
+  RequestTypeId,
+} from "../../demo/data/signing-types";
+import { hrefOf, navigate } from "../../demo/route";
+import { useDemo } from "../../demo/state";
+import { personFor } from "../../demo/time-off";
+import { NotFound } from "../../people/papers/Outside";
+import b from "../../ui/button.module.css";
+import { FilterList, PageFoot, PageHead, StatusPill } from
+  "../../ui/templates";
+import t from "../../ui/templates/templates.module.css";
+import { useToast } from "../../ui/Toast";
+
+const LIST = hrefOf("setup", "request-templates");
+const FIELDS: AskField[] = ["purpose", "addressee", "embassy", "bank",
+  "system", "level"];
+const GROUPS: RequestGroup[] = ["letters", "access"];
+
+/**
+ * Setup, request templates (owner's verdict, item 11b): HR and the GM
+ * create, edit, duplicate, publish and unpublish the letters staff can
+ * ask for. The text uses placeholders filled from the requester's
+ * record; the preview uses a real person's record. Every save is
+ * checked (known placeholders, pay only where allowed) and audited.
+ */
+export function Templates(p: { rest: string[] }) {
+  return p.rest[0] === undefined ? <TemplateList />
+    : <TemplateEdit key={p.rest[0]} id={p.rest[0]} />;
+}
+
+function TemplateList() {
+  const { data, state } = useDemo();
+  const rows = templatesOf(data, state);
+  return (
+    <FilterList title="Request templates"
+      lede={"The letters and requests staff can ask for, with the text " +
+        "and who signs. Staff fill nothing in: their record does."}
+      rows={rows} rowKey={(x) => x.id} searchText={(x) => x.name}
+      rowHref={(x) => hrefOf("setup", "request-templates", x.id)}
+      segments={[{ id: "all", label: "All", match: () => true },
+        { id: "on", label: "Published", match: (x) => x.published },
+        { id: "off", label: "Not published", match: (x) => !x.published }]}
+      columns={[
+        { key: "n", label: "Template", render: (x) => x.name },
+        { key: "g", label: "Kind", render: (x) =>
+          data.signing.groupText[x.group] },
+        { key: "c", label: "Signed by", render: (x) =>
+          stepsFor(data, state, x.signing).map((r) =>
+            data.signing.roleText[r.role]).join(", then ") },
+        { key: "s", label: "Status", render: (x) => (
+          <StatusPill tone={x.published ? "ok" : "neutral"}>
+            {x.published ? "Published" : "Not published"}</StatusPill>) },
+      ]}
+      actions={(
+        <a className={`${b.btn} ${b.primary}`}
+          href={hrefOf("setup", "request-templates", "new")}>
+          New template</a>)}
+      empty="No templates." />
+  );
+}
+
+const blank = (n: number): RequestTemplate => ({ id: `tpl-new-${n}`,
+  name: "", group: "letters", signing: "employment-proof",
+  body: "This letter confirms that {employee name} works at {company} " +
+    "as {job title} since {joining date}.\n\nPurpose: {purpose}. This " +
+    "letter is issued by the company on request.",
+  letterhead: "head-office", fields: ["purpose", "addressee"],
+  showsPay: false, audience: "everyone", turnaroundDays: null,
+  published: false, summary: "" });
+
+function TemplateEdit(p: { id: string }) {
+  const { data, state, dispatch } = useDemo();
+  const toast = useToast();
+  const all = templatesOf(data, state);
+  const found = p.id === "new" ? blank(state.nextAsk)
+    : all.find((x) => x.id === p.id) ?? null;
+  const [d, setD] = useState<RequestTemplate | null>(found);
+  const [error, setError] = useState<string | null>(null);
+  const people = data.people.people().filter((x) => x.status !== "left");
+  const [who, setWho] = useState(data.people.personas().employeeId);
+  const body = useRef<HTMLTextAreaElement>(null);
+  if (d === null) {
+    return <NotFound what="template" back="Request templates" href={LIST} />;
+  }
+  const me = personFor(data, state.role);
+  const set = (patch: Partial<RequestTemplate>): void =>
+    setD((x) => x === null ? x : { ...x, ...patch });
+  const save = (next: RequestTemplate, what: string): boolean => {
+    const err = data.signing.checkTemplate(next, stepsFor(data, state,
+      next.signing));
+    setError(err);
+    if (err !== null) return false;
+    const fixed = { ...next, summary: next.summary === ""
+      ? `${next.name}, from your record.` : next.summary };
+    dispatch({ type: "template-save", edit: { template: fixed, by: me,
+      on: data.signing.asOf, what } });
+    toast.show(`${what[0]!.toUpperCase()}${what.slice(1)}.`, () =>
+      dispatch({ type: "template-undo", id: fixed.id }));
+    return true;
+  };
+  const isNew = !all.some((x) => x.id === d.id);
+  const insert = (k: string): void => {
+    const el = body.current;
+    const at = el?.selectionStart ?? d.body.length;
+    set({ body: `${d.body.slice(0, at)}{${k}}${d.body.slice(at)}` });
+  };
+  const chain = chainFor(data, state, d.signing, who);
+  const choices: Partial<Record<AskField, string>> = {};
+  for (const f of d.fields) {
+    const first = data.signing.options(f, d.signing)[0];
+    if (first !== undefined) choices[f] = first;
+  }
+  return (
+    <div className={s.page}>
+      <PageHead title={isNew ? "New template" : d.name}
+        back={{ label: "Request templates", href: LIST }}
+        badge={<StatusPill tone={d.published ? "ok" : "neutral"} pill>
+          {d.published ? "Published" : "Not published"}</StatusPill>} />
+      <div className={s.split}>
+        <section className={s.form} aria-label="Template">
+          <label className={t.field}>Name
+            <input value={d.name} onChange={(e) =>
+              set({ name: e.target.value })} />
+          </label>
+          <label className={t.field}>Kind
+            <select value={d.group} onChange={(e) =>
+              set({ group: e.target.value as RequestGroup })}>
+              {GROUPS.map((g) => (
+                <option key={g} value={g}>{data.signing.groupText[g]}
+                </option>))}
+            </select>
+          </label>
+          <label className={t.field}>Who signs (from Who signs what)
+            <select value={d.signing} onChange={(e) =>
+              set({ signing: e.target.value as RequestTypeId })}>
+              {data.signing.table.filter((r) => r.group === "letters" ||
+                r.group === "access").map((r) => (
+                <option key={r.type} value={r.type}>{r.label}: {stepsFor(
+                  data, state, r.type).map((x) =>
+                  data.signing.roleText[x.role]).join(", then ")}
+                </option>))}
+            </select>
+          </label>
+          <label className={t.field}>Letterhead
+            <select value={d.letterhead} onChange={(e) =>
+              set({ letterhead: e.target.value as Letterhead })}>
+              {(["head-office", "plain"] as const).map((x) => (
+                <option key={x} value={x}>{data.signing.letterheadText[x]}
+                </option>))}
+            </select>
+          </label>
+          <label className={t.field}>Who may ask for it
+            <select value={d.audience} onChange={(e) =>
+              set({ audience: e.target.value as Audience })}>
+              {(["everyone", "confirmed"] as const).map((x) => (
+                <option key={x} value={x}>{data.signing.audienceText[x]}
+                </option>))}
+            </select>
+          </label>
+          <label className={t.field}>Ready in
+            <select value={d.turnaroundDays === null ? ""
+              : String(d.turnaroundDays)} onChange={(e) => set({
+              turnaroundDays: e.target.value === "" ? null
+                : Number(e.target.value) })}>
+              <option value="">As the chain takes</option>
+              {[1, 2, 3, 5].map((n) => (
+                <option key={n} value={String(n)}>{n} working{" "}
+                  {n === 1 ? "day" : "days"}</option>))}
+            </select>
+          </label>
+          <fieldset className={s.checks}>
+            <legend className={s.sectionTitle}>Staff choose</legend>
+            {FIELDS.map((f) => (
+              <label key={f} className={s.check}>
+                <input type="checkbox" checked={d.fields.includes(f)}
+                  onChange={(e) => set({ fields: e.target.checked
+                    ? [...d.fields, f] : d.fields.filter((x) => x !== f) })} />
+                {data.signing.fieldText[f]}
+              </label>))}
+            <label className={s.check}>
+              <input type="checkbox" checked={d.showsPay}
+                onChange={(e) => set({ showsPay: e.target.checked })} />
+              May show pay
+            </label>
+          </fieldset>
+          <label className={t.field}>Text
+            <textarea ref={body} className={s.body} value={d.body}
+              onChange={(e) => set({ body: e.target.value })} />
+            <small>A blank line starts a new paragraph.</small>
+          </label>
+          <div className={s.chips} aria-label="Insert a placeholder">
+            {data.signing.placeholders.filter((k) => k !== "salary" ||
+              d.showsPay).map((k) => (
+              <button key={k} type="button" className={s.chip}
+                onClick={() => insert(k)}>{`{${k}}`}</button>))}
+          </div>
+          {error !== null && <p className={s.warn} role="alert">{error}</p>}
+          <div className={s.actions}>
+            <button type="button" className={`${b.btn} ${b.primary}`}
+              onClick={() => { if (save(d, isNew ? "created a template"
+                : "edited a template") && isNew) {
+                navigate("setup", "request-templates", d.id);
+              } }}>Save</button>
+            {!isNew && (
+              <button type="button" className={`${b.btn} ${b.secondary}`}
+                onClick={() => { const next = { ...d,
+                  published: !d.published };
+                if (save(next, next.published ? "published a template"
+                  : "unpublished a template")) setD(next); }}>
+                {d.published ? "Unpublish" : "Publish"}</button>)}
+            {!isNew && (
+              <button type="button" className={`${b.btn} ${b.quiet}`}
+                onClick={() => { const copy = { ...d,
+                  id: `tpl-new-${state.nextAsk}`,
+                  name: `${d.name} (copy)`, published: false };
+                if (save(copy, "duplicated a template")) {
+                  navigate("setup", "request-templates", copy.id);
+                } }}>Duplicate</button>)}
+          </div>
+        </section>
+        <section className={s.form} aria-label="Preview">
+          <label className={t.field}>Preview for
+            <select value={who} onChange={(e) => setWho(e.target.value)}>
+              {people.map((x) => (
+                <option key={x.id} value={x.id}>{x.name.en}</option>))}
+            </select>
+          </label>
+          {d.group === "letters" && (
+            <LetterView doc={{ name: d.name === "" ? "New template"
+              : d.name, body: d.body, letterhead: d.letterhead,
+            showsPay: d.showsPay, employeeId: who, choices,
+            addressee: data.signing.addressee(choices),
+            on: data.signing.asOf, chain: chain.steps, signed: [],
+            draft: true }} />)}
+          <p className={s.route}>{data.signing.chainText(chain)}</p>
+          <ChainSteps chain={chain.steps} current={1} />
+          {chain.warnings.map((w) => (
+            <p key={w} className={s.warn}>{w}</p>))}
+        </section>
+      </div>
+      <PageFoot />
+    </div>
+  );
+}

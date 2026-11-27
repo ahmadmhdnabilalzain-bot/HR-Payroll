@@ -791,3 +791,87 @@ Everything here runs on CSS transitions or WAAPI, so it shows up in
   `getAnimations()` cannot see; use `gsap.globalTimeline.pause()` and
   `.time()` for those.
 
+
+## Request catalogue and who signs what (bb1, Claude's calls)
+
+Owner's verdict items 1(b), 10, 11 and 11b. Nobody picks who signs.
+
+- **The table.** `WHO_SIGNS` in `packages/demo-data/src/wpf-signing.ts`
+  maps each request type to ordered steps by role (`hr`, `hr-officer`,
+  `gm`, `deputy`, `line-manager`, `it`, `it-officer`), each with a
+  turnaround in working days and an optional `onlyAbove` amount. Each
+  row also carries `owner` (the role that acts on it), `informed`
+  (roles that see it as "being handled", with no action) and
+  `slaDays`. Items that are not requests (visa or Emirates ID expiry,
+  insurance, probation end, warnings, the pay run) are in
+  `ITEM_OWNERS` with the same `owner` / `informed` / `slaDays` shape,
+  for the item pages' responsibility matrix (the GM is `informed` on a
+  visa expiry, never its owner). Screens read it as
+  `data.signing.table` (types in `src/demo/data/signing-types.ts`).
+- **Resolving.** `data.signing.chain(type, personId, steps?, amount?)`
+  names each step's holder from the staff list (HR manager Fatima Al
+  Ketbi, GM Khalid Al Nuaimi, line manager from reports-to via
+  `managerIdFor`), never the requester (their stand-in signs: the HR
+  officer for the HR manager, the deputy for the GM), collapses one
+  person twice in a row, and returns `warnings` for a step that
+  resolves to nobody. `chainText` gives "Goes to Fatima Al Ketbi, then
+  Khalid Al Nuaimi · about 2 working days". The chain is frozen on the
+  request when it is sent; a Setup edit only routes new requests.
+- **Store** (`src/demo/asks-state.ts`, append only): `catAsks`,
+  `askMarks` (signed / returned / declined / resent / withdrawn, per
+  step), `askPrints`, `signingEdits`, `templateEdits`. Actions
+  `ask-new`, `ask-mark`, `ask-unmark`, `ask-print`, `signing-edit`,
+  `signing-undo`, `template-save`, `template-undo`; each writes one
+  audit entry (`audit-actions.ts`, `people.request-*`,
+  `people.letter-printed`, `setup.who-signs-*`, `setup.template-*`);
+  a letter that shows pay says "(shows pay)", never the amount.
+- **Rules** (`src/asks/model.ts`): `stepsFor`, `templatesOf`,
+  `chainFor`, `progressOf` / `askRows` ("Step 1 of 2", "Waiting for
+  Fatima Al Ketbi", "Ready: download"), `maySeePay` (the person, HR
+  and the GM; never IT or a line manager; Hide amounts masks through
+  `Money`), `askTasks` and `askNotes` (added to the Home inbox beside
+  hiring's: the signer whose step waits gets a "Sign off: ..." To do
+  row, the requester a note per step). Only requests sent in the
+  session make rows, so the seeded counts (HR "Waiting for a decision"
+  4, HR 13 and GM 9 open tasks) are unchanged; a request is never an
+  approval, so it never counts as "Waiting for a decision".
+- **Screens.** `#/me/ask` "Request something" (Me, phone More via the
+  Me section page, the palette; every role): cards grouped by intent
+  with search, each with its chain and time, then "Your requests".
+  `#/me/ask/new/<template>`: the record prefilled and read only
+  (passport and Emirates ID masked, pay only where the template may
+  show it), drop-downs only (purpose, embassy, bank, addressee, system,
+  access level), the stepper and the letter preview. `#/me/ask/<id>`
+  and, for HR and the GM, `#/people/papers/letters/<id>`: the tracker
+  (status, stepper with "If away, goes to ...", letter with the shared
+  `SignStamp` per signed step, history), Sign off / Return with
+  comment / Decline for the signer whose step waits, Withdraw, Send
+  again and Download / Print for the requester. Ready salary
+  certificates and NOCs get a verification code (People, Verify).
+  Setup: `#/setup/who-signs` (HR and GM read; the GM edits, checked by
+  `checkSteps`: a letter that shows pay never goes to a line manager
+  or IT) and `#/setup/request-templates` (HR and GM create, edit,
+  duplicate, publish and unpublish; placeholders such as
+  `{employee name}`, `{job title}`, `{grade}`, `{joining date}`,
+  `{salary}` (only with "May show pay"), `{addressee}`, `{purpose}`;
+  live preview on any person's record; `checkTemplate` refuses unknown
+  placeholders and pay where it is not allowed). IT is not offered
+  either screen.
+- **Seeded letters** (lt-1 to lt-4) keep their old one-signer flow
+  with the GM and make no To do rows; the Letters list shows both.
+  The old HR "Request a letter" form and the Me "Ask for a letter"
+  form (free text, signer fixed in code) are gone: both buttons open
+  the catalogue.
+- **Letter to PDF (for the shared generator in `src/pdf/`).** A
+  letter is `LetterDoc` (`src/asks/parts.tsx`): `{ name, body,
+  letterhead: "head-office" | "plain", showsPay, employeeId, choices,
+  addressee, reference, on (ISO), chain: ChainStep[], signed:
+  AskMark[] }`. Paragraphs come from `data.signing.paragraphs(body)`
+  as text and placeholder segments; values from
+  `data.signing.values(record, { purpose, addressee }, on)`; `{salary}`
+  is the record's `monthlySalary` (fils), drawn only when `maySeePay`.
+  Signer block: each `signed` mark's `name`, `title`, `on`; the
+  verification code from `codeRows`. Until the generator lands,
+  Download and Print open the print window (the Paper prints alone).
+- **Item links.** `askHref(d, s, ask)` is the seam for the shared
+  `itemHref(type, id)` once it lands.

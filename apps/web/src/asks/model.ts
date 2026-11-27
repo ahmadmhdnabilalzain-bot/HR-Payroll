@@ -1,0 +1,248 @@
+import type { HomeNotification, HomeTask } from "../demo/data/home-types";
+import type {
+  AskField,
+  Chain,
+  ChainStep,
+  RequestTemplate,
+  RequestTypeId,
+  SignStepRule,
+} from "../demo/data/signing-types";
+import type { DemoData } from "../demo/data/types";
+import type { Ask, AskMark, AsksSlice } from "../demo/asks-state";
+import { hrefOf } from "../demo/route";
+import type { DemoState, Role } from "../demo/state";
+import { personFor } from "../demo/time-off";
+
+/**
+ * The request catalogue's rules, pure: the templates and the who-signs
+ * table as the store has changed them, a request's progress along its
+ * frozen chain, who may see pay on a letter, and the To do rows and
+ * notifications each step makes. Screens and the inbox read these, so
+ * a sign-off made anywhere shows everywhere.
+ */
+
+type S = Pick<DemoState, "role" | "hideAmounts"> & AsksSlice;
+
+/** The steps for a request type: the latest Setup edit, else the table. */
+export function stepsFor(d: DemoData, s: Pick<AsksSlice, "signingEdits">,
+  type: RequestTypeId): readonly SignStepRule[] {
+  const edit = [...s.signingEdits].reverse().find((e) => e.type === type);
+  if (edit !== undefined) return edit.steps;
+  return d.signing.table.find((r) => r.type === type)?.steps ?? [];
+}
+
+/** Templates: seeded ones with their latest edit, then new ones. */
+export function templatesOf(d: DemoData,
+  s: Pick<AsksSlice, "templateEdits">): RequestTemplate[] {
+  const latest = new Map<string, RequestTemplate>();
+  for (const e of s.templateEdits) latest.set(e.template.id, e.template);
+  const seeded = d.signing.templates.map((t) => latest.get(t.id) ?? t);
+  const known = new Set(seeded.map((t) => t.id));
+  return [...seeded, ...[...latest.values()].filter((t) =>
+    !known.has(t.id))];
+}
+
+export const templateById = (d: DemoData, s: S, id: string)
+  : RequestTemplate | null =>
+  templatesOf(d, s).find((t) => t.id === id) ?? null;
+
+/** The chain a request would follow now, for this person. */
+export function chainFor(d: DemoData, s: S, type: RequestTypeId,
+  employeeId: string): Chain {
+  return d.signing.chain(type, employeeId, stepsFor(d, s, type));
+}
+
+/** May this person ask for this template (published, audience)? */
+export function mayRequest(d: DemoData, t: RequestTemplate,
+  employeeId: string): boolean {
+  if (!t.published) return false;
+  if (t.audience === "everyone") return true;
+  const p = d.people.person(employeeId);
+  return p !== null && p.status !== "probation";
+}
+
+export type AskState = "waiting" | "returned" | "declined" | "ready" |
+  "withdrawn";
+
+export interface AskProgress {
+  state: AskState;
+  /** The step waiting now (state "waiting"), else null. */
+  current: ChainStep | null;
+  /** This round's sign-offs, by step order. */
+  signed: AskMark[];
+  /** The last decision of any kind (for history and the comment). */
+  last: AskMark | null;
+  /** Every mark, oldest first. */
+  marks: AskMark[];
+  readyOn: string | null;
+}
+
+/** Where a request stands: a return or a resend starts a new round. */
+export function progressOf(a: Ask, all: readonly AskMark[]): AskProgress {
+  const marks = all.filter((m) => m.askId === a.id);
+  const last = marks.at(-1) ?? null;
+  const from = marks.map((m) => m.verdict).lastIndexOf("resent");
+  const round = marks.slice(from + 1);
+  const signed = round.filter((m) => m.verdict === "signed");
+  const stop = round.find((m) => m.verdict !== "signed");
+  const base = { signed, last, marks };
+  if (stop?.verdict === "withdrawn") {
+    return { ...base, state: "withdrawn", current: null, readyOn: null };
+  }
+  if (stop?.verdict === "declined") {
+    return { ...base, state: "declined", current: null, readyOn: null };
+  }
+  if (stop?.verdict === "returned") {
+    return { ...base, state: "returned", current: null, readyOn: null };
+  }
+  const next = a.chain.find((c) => !signed.some((m) => m.order === c.order));
+  return next === undefined
+    ? { ...base, state: "ready", current: null,
+      readyOn: signed.at(-1)?.on ?? a.sentOn }
+    : { ...base, state: "waiting", current: next, readyOn: null };
+}
+
+export interface AskRow extends Ask {
+  progress: AskProgress;
+  /** "Step 1 of 2" while waiting. */
+  stepText: string;
+  /** "Waiting for Fatima Al Ketbi", "Ready: download", ... */
+  statusText: string;
+}
+
+export const STATE_TONE: Record<AskState, "warn" | "ok" | "stop" |
+  "neutral"> = { waiting: "warn", returned: "warn", declined: "stop",
+  ready: "ok", withdrawn: "neutral" };
+
+export function askRows(s: Pick<AsksSlice, "catAsks" | "askMarks">)
+  : AskRow[] {
+  return s.catAsks.map((a) => {
+    const p = progressOf(a, s.askMarks);
+    const n = a.chain.length;
+    const stepText = p.current === null ? ""
+      : `Step ${p.current.order} of ${n}`;
+    const statusText = p.state === "waiting"
+      ? `Waiting for ${p.current!.name}`
+      : p.state === "ready" ? (a.type === "access" ? "Done: access given"
+        : "Ready: download")
+        : p.state === "returned" ? `Returned by ${p.last?.name ?? "HR"}`
+          : p.state === "declined" ? `Declined by ${p.last?.name ?? "HR"}`
+            : "Withdrawn";
+    return { ...a, progress: p, stepText, statusText };
+  });
+}
+
+export const askById = (s: Pick<AsksSlice, "catAsks" | "askMarks">,
+  id: string): AskRow | null =>
+  askRows(s).find((a) => a.id === id) ?? null;
+
+/** Does the viewer take part (requester, a signer, or HR or the GM)? */
+export function mayView(d: DemoData, s: Pick<DemoState, "role">,
+  a: Ask): boolean {
+  const me = personFor(d, s.role);
+  return a.employeeId === me || a.by === me || s.role === "hr" ||
+    s.role === "gm" || a.chain.some((c) => c.personId === me ||
+      c.delegateId === me);
+}
+
+/**
+ * Pay on a letter: the person it is about, and HR and the GM. Never IT
+ * or a line manager (owner's verdict), whatever the table says. Hide
+ * amounts masks it for everyone (Money does that).
+ */
+export function maySeePay(d: DemoData, role: Role, employeeId: string)
+  : boolean {
+  if (role === "hr" || role === "gm") return true;
+  return personFor(d, role) === employeeId;
+}
+
+/** The request's own page (seam for the shared item link). */
+export function askHref(d: DemoData, s: Pick<DemoState, "role">,
+  a: Ask): string {
+  const letter = a.type !== "access";
+  return letter && (s.role === "hr" || s.role === "gm")
+    ? hrefOf("people", "papers", "letters", a.id)
+    : hrefOf("me", "ask", a.id);
+}
+
+const task = (me: string, id: string, title: string, detail: string,
+  href: string): HomeTask & { href: string } => ({ id, assigneeId: me,
+  title, detail, dueOn: null, dueText: "", urgency: "soon",
+  priority: "normal", status: "open", completedOn: null,
+  source: { kind: "checklist", id }, subjectEmployeeId: null,
+  target: href, href });
+
+/**
+ * To do rows: the signer whose step is waiting, and the requester when
+ * a request comes back. Only requests sent in the demo make rows, so
+ * the seeded Home counts stay as they are. Each closes when the request
+ * moves on.
+ */
+export function askTasks(d: DemoData, s: S)
+  : (HomeTask & { href: string })[] {
+  const me = personFor(d, s.role);
+  const nameOf = (id: string): string => d.people.person(id)?.name.en
+    ?? id;
+  const out: (HomeTask & { href: string })[] = [];
+  for (const a of askRows(s)) {
+    const href = askHref(d, s, a);
+    const p = a.progress;
+    if (p.state === "waiting" && p.current!.personId === me) {
+      out.push(task(me, `ask:${a.id}:${p.current!.order}:${
+        p.marks.length}`, `Sign off: ${a.name} for ${nameOf(a.employeeId)}`,
+      `${a.stepText} · sent ${a.sentOn.slice(8)} ${monthOf(a.sentOn)}`,
+      href));
+    }
+    if (p.state === "returned" && a.employeeId === me) {
+      out.push(task(me, `ask:${a.id}:returned:${p.marks.length}`,
+        `Look at the comment on your ${a.name.toLowerCase()}`,
+        p.last?.comment ?? "", href));
+    }
+  }
+  return out;
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug",
+  "Sep", "Oct", "Nov", "Dec"];
+const monthOf = (iso: string): string =>
+  MONTHS[Number(iso.slice(5, 7)) - 1] ?? "";
+
+/** Notifications to the requester as each step is decided. */
+export function askNotes(d: DemoData, s: S)
+  : (HomeNotification & { href: string })[] {
+  const me = personFor(d, s.role);
+  const out: (HomeNotification & { href: string })[] = [];
+  for (const a of askRows(s)) {
+    if (a.employeeId !== me) continue;
+    for (const m of a.progress.marks) {
+      if (m.verdict === "resent" || m.verdict === "withdrawn") continue;
+      const done = m.verdict === "signed" && m.order === a.chain.length;
+      const title = m.verdict === "signed" ? (done
+        ? `Your ${a.name.toLowerCase()} is ready`
+        : `${m.name} signed off your ${a.name.toLowerCase()}`)
+        : m.verdict === "returned"
+          ? `${m.name} returned your ${a.name.toLowerCase()}`
+          : `${m.name} declined your ${a.name.toLowerCase()}`;
+      out.push(note(me, `ask-note:${m.seq}`, title, m.comment ?? (done
+        ? "Open it to download or print." : ""), m.on, askHref(d, s, a)));
+    }
+  }
+  return out;
+}
+
+const note = (me: string, id: string, title: string, body: string,
+  on: string, href: string): HomeNotification & { href: string } => ({
+  id, assigneeId: me, title, body, read: false, level: "info",
+  createdOn: { iso: on, display: `${Number(on.slice(8))} ${monthOf(on)}` },
+  agoText: "Today", source: { kind: "request", id }, target: href, href });
+
+/** The choices a template's drop-downs start on (nothing typed). */
+export function firstChoices(d: DemoData, t: RequestTemplate)
+  : Partial<Record<AskField, string>> {
+  const out: Partial<Record<AskField, string>> = {};
+  for (const f of t.fields) {
+    const first = d.signing.options(f, t.signing)[0];
+    if (first !== undefined) out[f] = first;
+  }
+  return out;
+}

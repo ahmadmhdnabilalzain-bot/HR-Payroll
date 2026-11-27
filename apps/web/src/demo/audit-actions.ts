@@ -62,6 +62,14 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
           emp(r.employeeId), `${nameOf(r.employeeId)} withdrew a ` +
           `payslip question: ${line}.`);
     }
+    case "ask-new":
+    case "ask-mark":
+    case "ask-unmark":
+    case "ask-print":
+    case "signing-edit":
+    case "signing-undo":
+    case "template-save":
+    case "template-undo": return askAudit(a, s, make, who, nameOf);
     case "policy-ack":
     case "policy-unack": {
       const p = d.policies.byId(a.policyId);
@@ -351,4 +359,62 @@ function esign(e: Extract<Action, { type: "esign" }>["entry"],
       : "people.signing-reminder";
   return make(code, "people", subject, `${e.name} ${act} ` +
     `${subject.label}.`);
+}
+
+
+/**
+ * The request catalogue's trail: a request sent, each step signed off,
+ * returned or declined, an undo, a print of a ready letter, and every
+ * change to the who-signs table or a template. A letter that shows pay
+ * says so ("shows pay"), never the amount.
+ */
+function askAudit(a: Action, s: DemoState, make: Make, who: string,
+  nameOf: (id: string) => string): AuditAddition | null {
+  const ask = (id: string) => s.catAsks.find((x) => x.id === id);
+  const subj = (id: string): AuditAddition["subject"] => {
+    const x = ask(id);
+    return { kind: "request", id, label: x === undefined ? "Request"
+      : `${x.name}, ${nameOf(x.employeeId)}` };
+  };
+  const pay = (id: string): string => ask(id)?.showsPay === true
+    ? " (shows pay)" : "";
+  switch (a.type) {
+    case "ask-new": {
+      const x = a.draft;
+      return make("people.request-sent", "people", { kind: "request",
+        id: x.templateId, label: `${x.name}, ${nameOf(x.employeeId)}` },
+      `${who} sent a request for a ${x.name.toLowerCase()}` +
+        `${x.showsPay ? " (shows pay)" : ""} for ${nameOf(x.employeeId)}` +
+        `; it goes to ${x.chain.map((c) => c.name).join(", then ")}.`);
+    }
+    case "ask-mark": {
+      const m = a.mark;
+      const verb = { signed: "signed off", returned: "returned",
+        declined: "declined", resent: "sent again",
+        withdrawn: "withdrew" }[m.verdict];
+      return make(`people.request-${m.verdict}`, "people",
+        subj(m.askId), `${who} ${verb} step ${m.order} of a ` +
+        `request${pay(m.askId)}${m.comment === null ? ""
+          : `: ${m.comment}`}.`);
+    }
+    case "ask-unmark": return make("people.request-step-undone", "people",
+      subj(a.askId), `${who} took back the last step on a request.`);
+    case "ask-print": return make("people.letter-printed", "people",
+      subj(a.askId), `${who} printed or downloaded a ready letter` +
+      `${pay(a.askId)}.`);
+    case "signing-edit": return make("setup.who-signs-changed", "setup",
+      { kind: "who-signs", id: a.edit.type, label: a.edit.type },
+      `${who} changed who signs: ${a.edit.what}.`);
+    case "signing-undo": return make("setup.who-signs-undone", "setup",
+      { kind: "who-signs", id: a.requestType, label: a.requestType },
+      `${who} undid a change to who signs.`);
+    case "template-save": return make("setup.template-saved", "setup",
+      { kind: "template", id: a.edit.template.id,
+        label: a.edit.template.name },
+      `${who} ${a.edit.what}: ${a.edit.template.name}.`);
+    case "template-undo": return make("setup.template-undone", "setup",
+      { kind: "template", id: a.id, label: "Template" },
+      `${who} undid a template change.`);
+    default: return null;
+  }
 }

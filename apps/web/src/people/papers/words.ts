@@ -23,6 +23,7 @@ export const REQUEST_STATUS: Record<RequestStatus, [string, Tone]> = {
 export const LETTER_STATUS: Record<LetterStatus, [string, Tone]> = {
   draft: ["Draft", "quiet"], pending: ["For signature", "warn"],
   issued: ["Issued", "ok"], withdrawn: ["Withdrawn", "quiet"],
+  returned: ["Returned", "warn"], declined: ["Declined", "quiet"],
 };
 
 export const VISA_STATUS: Record<VisaStatus, [string, Tone]> = {
@@ -38,6 +39,9 @@ export const WARNING_STATUS: Record<WarningStatus, [string, Tone]> = {
 export const LETTER_KIND: Record<LetterKind, string> = {
   "salary-certificate": "Salary certificate", noc: "No-objection letter",
   experience: "Experience letter",
+  "employment-proof": "Proof of employment", "bank-letter": "Bank letter",
+  "visa-letter": "Visa or embassy letter",
+  "address-proof": "Proof of address",
 };
 
 export const ROLE_WORD: Record<Role, string> = { hr: "HR manager",

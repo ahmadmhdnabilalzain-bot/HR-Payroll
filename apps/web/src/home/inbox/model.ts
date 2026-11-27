@@ -10,6 +10,7 @@ import type { DemoState, Section } from "../../demo/state";
 import { approvalItems } from "../../demo/approvals";
 import { areasFor, routeOf } from "../../nav/registry";
 import { hiringNotes, hiringTasks } from "../../people/hiring/model";
+import { askNotes, askTasks } from "../../asks/model";
 import type { AreaRoute, NavCtx } from "../../nav/types";
 
 /**
@@ -100,7 +101,8 @@ export function inboxTasks(d: DemoData, s: DemoState): InboxTask[] {
       href: targetHref(t.target, c) };
   });
   // Hiring tasks open the request itself and close when it moves on.
-  const hiring = hiringTasks(d, s).map((t): InboxTask => {
+  const hiring = [...hiringTasks(d, s), ...askTasks(d, s)]
+    .map((t): InboxTask => {
     const doneHere = s.tasksDone.includes(t.id);
     return { ...t, done: doneHere, doneHere, tone: doneHere ? "done"
       : TONE[t.urgency] };
@@ -122,7 +124,8 @@ export function inboxNotes(d: DemoData, s: DemoState): InboxNote[] {
   const c = { data: d, state: s };
   const run = runApprovalId(d);
   const held = approvalBlockedBy(d, s).length > 0;
-  const hiring = hiringNotes(d, s).map((n): InboxNote => ({ ...n,
+  const hiring = [...hiringNotes(d, s), ...askNotes(d, s)]
+    .map((n): InboxNote => ({ ...n,
     unread: !s.notesRead.includes(n.id) }));
   const data = d.home.notifications(s.role).filter((n) => !(held &&
     n.source.kind === "approval" && n.source.id === run)).map((n) => ({

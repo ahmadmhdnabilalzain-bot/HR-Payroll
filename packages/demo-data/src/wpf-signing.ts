@@ -66,6 +66,12 @@ export interface WhoSignsRow {
   steps: SignStepRule[];
   /** Plain words for the decision each step makes. */
   verb: "sign off" | "book";
+  /** Who owns the item (acts on it, chases it); never a name. */
+  owner: SignRole;
+  /** Who sees it as "being handled", with no action of their own. */
+  informed: SignRole[];
+  /** Working days from sending to ready (the service level). */
+  slaDays: number;
 }
 
 const st = (role: SignRole, turnaroundDays = 1,
@@ -75,28 +81,63 @@ const st = (role: SignRole, turnaroundDays = 1,
 /** The table, in the order Setup shows it. */
 export const WHO_SIGNS: readonly WhoSignsRow[] = [
   { type: "salary-certificate", label: "Salary certificate",
-    group: "letters", verb: "sign off", steps: [st("hr"), st("gm")] },
+    group: "letters", owner: "hr", informed: ["gm"], slaDays: 2,
+    verb: "sign off", steps: [st("hr"), st("gm")] },
   { type: "employment-proof", label: "Proof of employment",
-    group: "letters", verb: "sign off", steps: [st("hr")] },
+    group: "letters", owner: "hr", informed: [], slaDays: 1,
+    verb: "sign off", steps: [st("hr")] },
   { type: "bank-letter", label: "Bank letter", group: "letters",
+    owner: "hr", informed: [], slaDays: 1,
     verb: "sign off", steps: [st("hr")] },
   { type: "visa-letter", label: "Visa or embassy letter",
-    group: "letters", verb: "sign off", steps: [st("hr"), st("gm")] },
+    group: "letters", owner: "hr", informed: ["gm"], slaDays: 2,
+    verb: "sign off", steps: [st("hr"), st("gm")] },
   { type: "noc", label: "No-objection letter", group: "letters",
+    owner: "hr", informed: ["gm"], slaDays: 2,
     verb: "sign off", steps: [st("hr"), st("gm")] },
   { type: "experience", label: "Experience letter", group: "letters",
+    owner: "hr", informed: [], slaDays: 1,
     verb: "sign off", steps: [st("hr")] },
   { type: "address-proof", label: "Proof of address", group: "letters",
+    owner: "hr", informed: [], slaDays: 1,
     verb: "sign off", steps: [st("hr")] },
   { type: "access", label: "Access or a role change", group: "access",
+    owner: "it", informed: ["hr", "line-manager"], slaDays: 3,
     verb: "sign off", steps: [st("line-manager"), st("hr"), st("it")] },
-  { type: "leave", label: "Time off", group: "time", verb: "sign off",
+  { type: "leave", label: "Time off", group: "time",
+    owner: "line-manager", informed: ["hr"], slaDays: 2, verb: "sign off",
     steps: [st("line-manager"), st("hr")] },
   { type: "expense", label: "Expense claim", group: "money",
+    owner: "line-manager", informed: ["hr"], slaDays: 3,
     verb: "sign off", steps: [st("line-manager"), st("hr"),
       st("gm", 1, EXPENSE_LIMIT)] },
   { type: "hiring", label: "Hiring request", group: "hiring",
+    owner: "hr", informed: ["gm"], slaDays: 4,
     verb: "sign off", steps: [st("hr", 2), st("gm", 2)] },
+];
+
+/**
+ * Items that are not requests, and who owns them (the GM sees these as
+ * "HR is handling", never as an action of his own).
+ */
+export interface ItemOwner { item: string; label: string; owner: SignRole;
+  informed: SignRole[]; slaDays: number }
+
+export const ITEM_OWNERS: readonly ItemOwner[] = [
+  { item: "visa-expiry", label: "Residence visa near expiry", owner: "hr",
+    informed: ["gm"], slaDays: 10 },
+  { item: "emirates-id-expiry", label: "Emirates ID near expiry",
+    owner: "hr", informed: [], slaDays: 10 },
+  { item: "passport-expiry", label: "Passport near expiry", owner: "hr",
+    informed: [], slaDays: 10 },
+  { item: "insurance-expiry", label: "Medical insurance near expiry",
+    owner: "hr", informed: ["gm"], slaDays: 5 },
+  { item: "probation-end", label: "Probation ending", owner:
+    "line-manager", informed: ["hr"], slaDays: 5 },
+  { item: "warning", label: "Warning letter", owner: "hr",
+    informed: ["line-manager"], slaDays: 3 },
+  { item: "pay-run", label: "Monthly pay run", owner: "hr",
+    informed: ["gm"], slaDays: 2 },
 ];
 
 export const whoSignsRow = (type: RequestTypeId): WhoSignsRow => {

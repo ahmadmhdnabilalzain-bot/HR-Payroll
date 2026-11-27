@@ -1,0 +1,176 @@
+import { useState } from "react";
+import type { AskVerdict } from "../demo/asks-state";
+import { hrefOf } from "../demo/route";
+import { useDemo } from "../demo/state";
+import { personFor } from "../demo/time-off";
+import { NotFound } from "../people/papers/Outside";
+import b from "../ui/button.module.css";
+import { RecordTabs, Sheet } from "../ui/templates";
+import t from "../ui/templates/templates.module.css";
+import { useToast } from "../ui/Toast";
+import { askById, mayView, STATE_TONE } from "./model";
+import { ChainSteps, LetterView, longDate } from "./parts";
+import s from "./asks.module.css";
+
+const VERB: Record<AskVerdict, string> = { signed: "Signed off",
+  returned: "Returned with a comment", declined: "Declined",
+  resent: "Sent again", withdrawn: "Withdrawn" };
+
+/**
+ * One request: where it stands (step N of M, waiting for whom), the
+ * chain as a stepper, the letter as generated, and the history. The
+ * signer whose step is waiting signs off, returns it with a comment or
+ * declines; the requester withdraws, sends again after a return, and
+ * downloads or prints once it is ready. `back` is the list it opened
+ * from (Letters for HR and the GM, Request something for staff).
+ */
+export function AskRecord(p: { id: string; back?: { label: string;
+  href: string } }) {
+  const { data, state, dispatch } = useDemo();
+  const toast = useToast();
+  const [sheet, setSheet] = useState<"returned" | "declined" | null>(null);
+  const [comment, setComment] = useState("");
+  const [fresh, setFresh] = useState<string | null>(null);
+  const back = p.back ?? { label: "Request something",
+    href: hrefOf("me", "ask") };
+  const a = askById(state, p.id);
+  if (a === null || !mayView(data, state, a)) {
+    return <NotFound what="request" back={back.label} href={back.href} />;
+  }
+  const me = personFor(data, state.role);
+  const person = data.people.person(me);
+  const pr = a.progress;
+  const myTurn = pr.state === "waiting" && pr.current?.personId === me;
+  const isMine = a.employeeId === me;
+  const on = data.signing.asOf;
+  const mark = (verdict: AskVerdict, order: number, note: string | null)
+    : void => dispatch({ type: "ask-mark", mark: { askId: a.id, order,
+    verdict, by: me, name: person?.name.en ?? me,
+    title: person?.role.en ?? "", role: state.role, on,
+    comment: note } });
+  const undo = (msg: string): void => toast.show(msg, () =>
+    dispatch({ type: "ask-unmark", askId: a.id }));
+  const signOff = (): void => {
+    const order = pr.current!.order;
+    mark("signed", order, null);
+    setFresh(`${a.id}:${order}`);
+    const next = a.chain.find((c) => c.order === order + 1);
+    undo(next === undefined ? "Signed off. The letter is ready."
+      : `Signed off. Sent to ${next.name}.`);
+  };
+  const stop = (): void => {
+    if (sheet === null) return;
+    mark(sheet, pr.current!.order, comment.trim() === "" ? null
+      : comment.trim());
+    setSheet(null);
+    setComment("");
+    undo(sheet === "returned" ? "Returned with your comment."
+      : "Declined.");
+  };
+  const print = (): void => {
+    dispatch({ type: "ask-print", askId: a.id, by: me, on });
+    globalThis.print();
+  };
+  const letter = a.type !== "access";
+  const actions = myTurn ? (
+    <>
+      <button type="button" className={`${b.btn} ${b.primary}`}
+        onClick={signOff}>Sign off</button>
+      <button type="button" className={`${b.btn} ${b.secondary}`}
+        onClick={() => setSheet("returned")}>Return with comment</button>
+      <button type="button" className={`${b.btn} ${b.quiet}`}
+        onClick={() => setSheet("declined")}>Decline</button>
+    </>
+  ) : pr.state === "ready" && letter && (isMine || state.role === "hr" ||
+    state.role === "gm") ? (
+    <>
+      <button type="button" className={`${b.btn} ${b.primary}`}
+        title="Opens the print window: choose Save as PDF"
+        onClick={print}>Download</button>
+      <button type="button" className={`${b.btn} ${b.secondary}`}
+        onClick={print}>Print</button>
+    </>
+  ) : pr.state === "returned" && isMine ? (
+    <button type="button" className={`${b.btn} ${b.primary}`}
+      onClick={() => { mark("resent", 0, null);
+        undo(`Sent again to ${a.chain[0]!.name}.`); }}>Send again</button>
+  ) : pr.state === "waiting" && isMine ? (
+    <button type="button" className={`${b.btn} ${b.quiet}`}
+      onClick={() => { mark("withdrawn", 0, null); undo("Withdrawn."); }}>
+      Withdraw</button>
+  ) : undefined;
+  const next = pr.state === "waiting"
+    ? `${a.stepText}: waiting for ${pr.current!.name}, ` +
+      `${pr.current!.roleText}.` +
+      (pr.current!.delegateName === null ? ""
+        : ` If away, it goes to ${pr.current!.delegateName}.`)
+    : pr.state === "ready" ? (letter ? "Ready: download or print it. " +
+      "Banks check it with its verification code." : "Done: IT gives the " +
+      "access.") : pr.state === "returned"
+      ? `Returned: ${pr.last?.comment ?? "see the comment"}.`
+      : pr.state === "declined" ? `Declined${pr.last?.comment == null ? ""
+        : `: ${pr.last.comment}`}.` : "Withdrawn.";
+  const stopped = pr.state === "returned" || pr.state === "declined"
+    ? pr.last : null;
+  const steps = (
+    <ChainSteps chain={a.chain} signed={pr.signed}
+      current={pr.current?.order ?? null} stopped={stopped} />
+  );
+  return (
+    <>
+      <RecordTabs title={a.name} back={back}
+        lede={`${data.people.person(a.employeeId)?.name.en ?? ""}, ` +
+          (data.people.person(a.employeeId)?.role.en ?? "")}
+        status={{ word: a.stepText === "" ? a.statusText : a.stepText,
+          tone: STATE_TONE[pr.state] }}
+        stats={[{ label: "Sent", value: longDate(a.sentOn) },
+          { label: "Waiting for", value: pr.current?.name ?? "Nobody" },
+          { label: "Expected", value: `about ${a.workingDays} working ` +
+            (a.workingDays === 1 ? "day" : "days") }]}
+        next={next} actions={actions}
+        tabs={[
+          ...(letter ? [{ id: "letter", label: "Letter", render: () => (
+            <LetterView fresh={fresh} doc={{ name: a.name, body: a.body,
+              letterhead: a.letterhead, showsPay: a.showsPay,
+              employeeId: a.employeeId, choices: a.choices,
+              addressee: a.addressee, reference: a.reference,
+              on: pr.readyOn ?? a.sentOn, chain: a.chain,
+              signed: pr.signed, draft: false }} />) }] : []),
+          { id: "steps", label: "Who signs", render: () => steps },
+          { id: "history", label: "History", render: () => (
+            <ul className={s.mine}>
+              <li className={s.mineRow}><span>Sent by{" "}
+                {data.people.person(a.by)?.name.en ?? a.by}</span>
+              <span className={s.muted}>{longDate(a.sentOn)}</span></li>
+              {pr.marks.map((m) => (
+                <li key={m.seq} className={s.mineRow}>
+                  <span>{VERB[m.verdict]} by {m.name}
+                    {m.order > 0 ? `, step ${m.order}` : ""}
+                    {m.comment === null ? "" : `: ${m.comment}`}</span>
+                  <span className={s.muted}>{longDate(m.on)}</span>
+                </li>))}
+            </ul>) },
+        ]} />
+      <Sheet open={sheet !== null} onClose={() => setSheet(null)}
+        title={sheet === "returned" ? "Return with a comment" : "Decline"}>
+        <div className={s.form}>
+          <p className={s.muted}>{sheet === "returned"
+            ? `${data.people.person(a.employeeId)?.name.en ?? ""} sees ` +
+              "your comment and can send it again."
+            : "The request closes. Say why."}</p>
+          <label className={t.field}>Comment
+            <textarea value={comment} rows={3}
+              onChange={(e) => setComment(e.target.value)} />
+          </label>
+          <div className={s.actions}>
+            <button type="button" className={`${b.btn} ${b.primary}`}
+              disabled={comment.trim() === ""} onClick={stop}>
+              {sheet === "returned" ? "Return" : "Decline"}</button>
+            <button type="button" className={`${b.btn} ${b.quiet}`}
+              onClick={() => setSheet(null)}>Cancel</button>
+          </div>
+        </div>
+      </Sheet>
+    </>
+  );
+}

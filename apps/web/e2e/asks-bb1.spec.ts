@@ -1,0 +1,105 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/** The request catalogue: no typing, no choosing who signs. */
+async function asRole(page: Page, name: RegExp): Promise<void> {
+  await page.getByRole("button", { name: /Viewing as/ }).click();
+  await page.getByRole("menuitemradio", { name }).click();
+}
+
+const go = async (page: Page, hash: string): Promise<void> => {
+  await page.evaluate((h) => { location.hash = h; }, hash);
+};
+
+test("salary certificate: employee asks, HR then the GM sign off",
+  async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "role menu is an avatar");
+    await page.goto("/");
+    await asRole(page, /^Employee/);
+    await go(page, "#/me/ask");
+    await expect(page.getByRole("heading", { level: 1,
+      name: "Request something" })).toBeVisible();
+    const card = page.getByRole("link", { name: /^Salary certificate/ });
+    await expect(card).toContainText("Goes to Fatima Al Ketbi, then " +
+      "Khalid Al Nuaimi · about 2 working days");
+    await card.click();
+    await expect(page.getByText("Jose Reyes").first()).toBeVisible();
+    // Drop-downs only: no text box on the form.
+    await expect(page.locator("main input[type=text], main textarea"))
+      .toHaveCount(0);
+    await page.getByLabel("What it is for").selectOption("Personal loan");
+    await page.getByRole("button", { name: "Send to Fatima Al Ketbi" })
+      .click();
+    await expect(page.getByText("Step 1 of 2").first()).toBeVisible();
+    await expect(page.getByText(/waiting for Fatima Al Ketbi/).first())
+      .toBeVisible();
+
+    await asRole(page, /^HR manager/);
+    await go(page, "#/");
+    await page.getByRole("link", { name: /Sign off: Salary certificate/ })
+      .first().click();
+    await page.getByRole("button", { name: "Sign off", exact: true })
+      .click();
+    await expect(page.getByText(/waiting for Khalid Al Nuaimi/).first())
+      .toBeVisible();
+
+    await asRole(page, /^General manager/);
+    await go(page, "#/people/papers/letters");
+    await page.getByRole("link", { name: /Salary certificate.*Jose Reyes/ })
+      .first().click();
+    await page.getByRole("button", { name: "Sign off", exact: true })
+      .click();
+    await expect(page.getByRole("button", { name: "Download" }))
+      .toBeVisible();
+
+    await asRole(page, /^Employee/);
+    await go(page, "#/me/ask");
+    await expect(page.getByText("Ready: download").first()).toBeVisible();
+  });
+
+test("the manager is never shown a report's pay; return with comment",
+  async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "role menu is an avatar");
+    await page.goto("/");
+    await asRole(page, /^Employee/);
+    await go(page, "#/me/ask/new/tpl-access");
+    await page.getByRole("button", { name: /^Send to / }).click();
+    await expect(page.getByText("Step 1 of 3").first()).toBeVisible();
+    await asRole(page, /^Team manager/);
+    await go(page, "#/me/ask/ask-1");
+    await page.getByRole("button", { name: "Return with comment" }).click();
+    await page.getByLabel("Comment").fill("Which branch?");
+    await page.getByRole("button", { name: "Return", exact: true }).click();
+    await expect(page.getByText(/Returned: Which branch/).first())
+      .toBeVisible();
+  });
+
+test("who signs what and templates under Setup", async ({ page }, info) => {
+  test.skip(info.project.name === "phone", "role menu is an avatar");
+  await page.goto("/#/setup/who-signs");
+  await expect(page.getByRole("heading", { level: 1,
+    name: "Who signs what" })).toBeVisible();
+  await expect(page.getByText(new RegExp("HR manager \\(Fatima Al " +
+    "Ketbi\\), then General manager \\(Khalid Al Nuaimi\\)")).first())
+    .toBeVisible();
+  await go(page, "#/setup/who-signs/salary-certificate");
+  await expect(page.getByText(/Only the General manager can/))
+    .toBeVisible();
+  await go(page, "#/setup/request-templates/tpl-bank-letter");
+  await expect(page.getByRole("button", { name: "Duplicate" }))
+    .toBeVisible();
+  await page.getByRole("button", { name: "Unpublish" }).click();
+  await expect(page.getByText("Not published").first()).toBeVisible();
+});
+
+test("the catalogue fits a phone", async ({ page }, info) => {
+  test.skip(info.project.name !== "phone", "phone only");
+  await page.goto("/#/me/ask");
+  await expect(page.getByRole("heading", { level: 1,
+    name: "Request something" })).toBeVisible();
+  const w = await page.evaluate(() =>
+    document.documentElement.scrollWidth);
+  expect(w).toBeLessThanOrEqual(360);
+  const box = await page.getByRole("link", { name: /^Bank letter/ })
+    .boundingBox();
+  expect(box!.height).toBeGreaterThanOrEqual(44);
+});
