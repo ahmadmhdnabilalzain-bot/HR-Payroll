@@ -50,6 +50,10 @@ export const DEMO_LABELS_EN = {
   "case.loan-over-cap": "Loan instalment above the cap",
   "doc.residence-visa": "Residence visa",
   "doc.emirates-id": "Emirates ID (masked)", "doc.passport": "Passport",
+  "doc.labour-card": "Labour card",
+  "doc.medical-insurance": "Medical insurance",
+  "doc.trade-licence": "Trade licence",
+  "doc.establishment-card": "Establishment card",
   "expiry.expired": "Expired", "expiry.expiring-30": "Expires within " +
     "30 days", "expiry.expiring-90": "Expires within 90 days",
   "expiry.valid": "Valid",

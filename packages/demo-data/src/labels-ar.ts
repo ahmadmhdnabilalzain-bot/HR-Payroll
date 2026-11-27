@@ -57,6 +57,10 @@ export const DEMO_LABELS_AR: Record<DemoLabelKey, string> = {
   "doc.residence-visa": "تأشيرة الإقامة",
   "doc.emirates-id": "الهوية الإماراتية (مخفية)",
   "doc.passport": "جواز السفر",
+  "doc.labour-card": "بطاقة العمل",
+  "doc.medical-insurance": "التأمين الصحي",
+  "doc.trade-licence": "الرخصة التجارية",
+  "doc.establishment-card": "بطاقة المنشأة",
   "expiry.expired": "منتهية", "expiry.expiring-30": "تنتهي خلال 30 يومًا",
   "expiry.expiring-90": "تنتهي خلال 90 يومًا", "expiry.valid": "سارية",
   "approval.pay-run": "مسير رواتب أكتوبر: أعده مدير الموارد البشرية " +

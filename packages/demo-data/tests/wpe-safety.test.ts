@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   AS_OF,
   COVER_RENEWAL,
+  coverEndsOn,
   FIRE_BRIEFING,
   NEW_JOINER_DAYS,
   buildDemoCompany,
@@ -29,10 +30,13 @@ describe("WPE health insurance", () => {
           expect(r.cardMasked).toMatch(/^•••• \d{4}$/);
         }
         expect(r.status === "card-pending").toBe(r.cardMasked === null);
-        expect(r.renewalOn.iso).toBe(COVER_RENEWAL);
+        // bb6: one end date per person, shared with the expiry feed.
+        expect(r.renewalOn.iso).toBe(coverEndsOn(r.employeeId));
       }
       expect(rows.filter((r) => r.status === "card-pending")).toHaveLength(1);
       expect(rows.filter((r) => r.status === "ended")).toHaveLength(1);
+      expect(rows.filter((r) => r.renewalOn.iso !== COVER_RENEWAL))
+        .toHaveLength(2);
       expect(asText(rows)).not.toMatch(/AED|premium|quote/i);
     }));
 

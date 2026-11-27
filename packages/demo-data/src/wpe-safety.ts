@@ -4,6 +4,7 @@ import { plural, type DisplayDate } from "./display";
 import { AL_AIN, HQ, KHALIDIYA } from "./roster-data";
 import type { DemoCompany, DemoEmployee } from "./types";
 import { FIRE_BRIEFING } from "./wpd-talent";
+import { coverEndsOn, GROUP_COVER_ENDS } from "./wpe-expiry";
 import {
   jobTitleText,
   placeText,
@@ -40,10 +41,12 @@ export const NEW_JOINER_DAYS = 30;
  * P46 Health insurance
  * ---------------------------------------------------------------- */
 
-export type CoverStatus = "covered" | "card-pending" | "ended";
+export type CoverStatus = "covered" | "card-pending" | "ended" |
+  "expired";
 
 export const INSURER = "Zarqan Demo Insurance";
-export const COVER_RENEWAL = "2026-12-31";
+/** The group policy's renewal (one source: the expiry feed). */
+export const COVER_RENEWAL = GROUP_COVER_ENDS;
 export const INSURANCE_BASIS = "A register of who is covered. It holds no " +
   "premiums and no quotes. Card numbers are masked. The cards " +
   "stand in until the insurer's list is loaded.";
@@ -64,7 +67,8 @@ export interface InsuranceCoverRow {
 }
 
 const WORD: Record<CoverStatus, string> = { covered: "Covered",
-  "card-pending": "Card pending", ended: "Cover ended" };
+  "card-pending": "Card pending", ended: "Cover ended",
+  expired: "Cover expired" };
 
 /** Four digits from the employee number: sample, never a real card. */
 const lastFour = (e: DemoEmployee): string =>
@@ -72,10 +76,13 @@ const lastFour = (e: DemoEmployee): string =>
 
 /** Everyone who has joined, one row each; a leaver's cover has ended. */
 export function insuranceCoverRows(c: DemoCompany): InsuranceCoverRow[] {
-  const renewal = shortDateOf(COVER_RENEWAL);
   return c.employees.filter((e) => e.joiningDate <= AS_OF).map((e) => {
+    // One end date per person, shared with the expiry feed.
+    const ends = coverEndsOn(e.id);
+    const renewal = shortDateOf(ends);
     const status: CoverStatus = e.leavingDate !== null ? "ended"
-      : daysIn(e) < NEW_JOINER_DAYS ? "card-pending" : "covered";
+      : daysIn(e) < NEW_JOINER_DAYS ? "card-pending"
+        : ends < AS_OF ? "expired" : "covered";
     const card = status === "card-pending" ? null : `•••• ${lastFour(e)}`;
     return { id: `cov-${e.id}`, employeeId: e.id, name: e.fullName,
       jobText: jobTitleText(e.jobKey), placeText: placeText(e.location),
@@ -84,7 +91,8 @@ export function insuranceCoverRows(c: DemoCompany): InsuranceCoverRow[] {
       renewalOn: renewal, display: { status: status === "ended"
         ? `Cover ended ${shortDateText(e.leavingDate!)}` : WORD[status],
       card: card ?? "Not issued yet",
-      renewal: `Renews ${renewal.display}` } };
+      renewal: status === "expired" ? `Ended ${renewal.display}`
+        : `Renews ${renewal.display}` } };
   });
 }
 
