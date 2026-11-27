@@ -126,3 +126,33 @@ test("leave-left-reads-one-way-on-me-and-home", async ({ page }) => {
   await expect(page.getByText(/22½ days left/).first()).toBeVisible();
   await expect(page.getByText(/22\.5 days/)).toHaveCount(0);
 });
+
+test("hr-home-is-a-priority-board-in-urgency-order", async ({ page }) => {
+  await page.goto("/");
+  const board = page.getByRole("region", { name: "Priorities" });
+  const tiles = board.getByRole("list", { name: "Priorities" })
+    .getByRole("article");
+  await expect(tiles).toHaveCount(12);
+  await expect(tiles.first().getByRole("heading"))
+    .toHaveText("Letters to sign");
+  await expect(tiles.first().getByText("Needs action")).toBeVisible();
+  await expect(board.getByText("Jose Reyes: Residence visa, in 12 days"))
+    .toBeVisible();
+  // The scripted figures stay as they were.
+  await expect(page.getByText("2 items block sign-off")).toBeVisible();
+  await tiles.filter({ hasText: "Expiring documents" })
+    .getByRole("link", { name: "Expiring documents", exact: true }).click();
+  await expect(page).toHaveURL(/#\/reports\/documents/);
+});
+
+test("gm-board-leads-with-decisions-and-hr-handles-the-rest",
+  async ({ page }) => {
+    await page.goto("/");
+    await asRole(page, "General manager");
+    const board = page.getByRole("region", { name: "Priorities" });
+    await expect(board.getByRole("article").first().getByRole("heading"))
+      .toHaveText("Decisions");
+    await expect(board.getByText(/^HR is handling \d+/)).toBeVisible();
+    await expect(board.getByText(/HR is fixing bank details for Priya/))
+      .toBeVisible();
+  });

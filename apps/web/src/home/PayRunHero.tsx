@@ -20,7 +20,6 @@ import { CardIban } from "./CardIban";
 import { StatusAction, StatusSentence } from "./StatusLead";
 import { StepTracker } from "./StepTracker";
 import { usePhone } from "./usePhone";
-import { WaitingList } from "./WaitingList";
 import nt from "./NetTrend.module.css";
 import s from "./PayRunHero.module.css";
 
@@ -50,8 +49,8 @@ export function PayRunHero() {
     setOpened(true);
     setEditing(i);
   };
-  // Phones: the chart moves below the strip (Home) and a short
-  // "Waiting for you" list joins the first screen.
+  // Phones: the chart moves below the strip (Home); the short
+  // "Waiting for you" list follows the priority board there.
   const phone = usePhone();
   // Once per load: a slow soft light crosses the card and the rails
   // fill; after that the card is simply there.
@@ -106,7 +105,6 @@ export function PayRunHero() {
               </>
             )}
           </div>
-          {phone && <WaitingList />}
         </div>
         {!phone && (
           <Suspense fallback={<div className={nt.placeholder} />}>

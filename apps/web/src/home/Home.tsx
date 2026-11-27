@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { useDemo } from "../demo/state";
 import type { ViewProps } from "../views";
 import { Approvals } from "./Approvals";
+import { HomeBoard } from "./board/HomeBoard";
 import { Departments } from "./Departments";
 import { EmployeeHome } from "./EmployeeHome";
 import { Expiries } from "./Expiries";
@@ -16,6 +17,7 @@ import { NetTrend } from "./NetTrend";
 import { PeopleStrip } from "./PeopleStrip";
 import { Setup } from "./Setup";
 import { usePhone } from "./usePhone";
+import { WaitingList } from "./WaitingList";
 import nt from "./NetTrend.module.css";
 import s from "./Home.module.css";
 
@@ -25,8 +27,10 @@ import s from "./Home.module.css";
  * at most three issues, approvals). The IT manager: access, connections
  * and the audit chain. The team manager: the requests waiting for them
  * and their team today. The employee: their own pay day, payslip and
- * leave. Only HR and the GM see company pay. Every Home ends with the
- * role's tasks and notices (`#/home/tasks`, `#/home/notices`).
+ * leave. Only HR and the GM see company pay. Under the pay run, HR,
+ * the GM and the team manager read their priority board (board/).
+ * Every Home ends with the role's tasks and notices (`#/home/tasks`,
+ * `#/home/notices`).
  */
 export function Home(p: Partial<ViewProps>) {
   const { state } = useDemo();
@@ -42,6 +46,8 @@ export function Home(p: Partial<ViewProps>) {
       {/* A role switch starts the card afresh (the slot keeps no height
         from the form someone else opened). */}
       <PayRunHero key={state.role} />
+      <HomeBoard />
+      {phone && <WaitingList />}
       <PeopleStrip />
       {phone && (
         <Suspense fallback={<div className={nt.placeholder} />}>
