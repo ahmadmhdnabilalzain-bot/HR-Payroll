@@ -160,6 +160,12 @@ import {
 } from "./audit-state";
 import { auditFor } from "./audit-actions";
 import {
+  ITEM_INITIAL,
+  reduceItem,
+  type ItemAction,
+  type ItemSlice,
+} from "./item-state";
+import {
   HOLD_INITIAL,
   reduceHolds,
   type HoldAction,
@@ -217,7 +223,7 @@ export interface DemoState
     AuditSlice, PrivacySlice, VerifySlice, RuleChangeSlice, PlanningSlice,
     SandboxSlice, ReferralSlice, AuditorSlice, FinishSlice, EsignSlice,
     BonusSlice, CommissionSlice, ChecksSlice, HiringSlice,
-    PoliciesSlice {
+    PoliciesSlice, ItemSlice {
   role: Role;
   hideAmounts: boolean;
   /** Employee id to the IBAN a person entered (re-checked live). */
@@ -276,6 +282,7 @@ export type Action =
   | BonusAction
   | CommissionAction
   | PoliciesAction
+  | ItemAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
   | { type: "notes-read"; ids: string[] }
@@ -291,6 +298,7 @@ export const INITIAL: DemoState = {
   ...HOLD_INITIAL,
   ...MORE_INITIAL,
   ...AUDIT_INITIAL,
+  ...ITEM_INITIAL,
   ...PRIVACY_INITIAL,
   ...VERIFY_INITIAL,
   ...RULE_CHANGE_INITIAL,
@@ -463,6 +471,8 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "audit-append":
     case "audit-check":
     case "audit-tamper": return reduceAudit(s, a);
+    case "item-step":
+    case "item-step-undo": return reduceItem(s, a);
     case "rule-change-step":
     case "rule-change-undo": return reduceRuleChange(s, a);
     case "esign": return reduceEsign(s, a);

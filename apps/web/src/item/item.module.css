@@ -1,0 +1,227 @@
+/* The item page: main on the left, History on the right (laptop);
+ * one column with a Summary / History segment on a phone. Built on
+ * the shared template frame (templates.module.css .page), so it moves
+ * like every other page. Colours are tokens only. */
+.page {
+  align-content: start;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.main {
+  display: grid;
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
+.side {
+  position: sticky;
+  inset-block-start: var(--space-5);
+  padding: var(--space-5);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface-secondary);
+}
+
+.block {
+  display: grid;
+  gap: var(--space-3);
+  padding-block-end: var(--space-5);
+  border-block-end: 1px solid var(--color-hairline);
+}
+
+.h {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.h3 {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.text {
+  margin: 0;
+  max-inline-size: 72ch;
+  font-size: var(--text-md);
+  line-height: 22px;
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: 18px;
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  font-size: var(--text-md);
+  line-height: 22px;
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.acts > button {
+  min-block-size: 44px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  list-style: none;
+}
+
+.person {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.person a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--color-text);
+}
+
+.chip {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-secondary);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.who {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  font-size: var(--text-md);
+}
+
+.who dt {
+  color: var(--color-text-muted);
+}
+
+.who dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+
+.party {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 480px;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+/* Phones: --text-md is 17 px, so an input never zooms in on focus. */
+.field input,
+.field select,
+.field textarea {
+  min-block-size: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-md);
+}
+
+.error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}
+
+.history {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.timeline {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  display: grid;
+  gap: 2px;
+  padding-inline-start: var(--space-4);
+  border-inline-start: 2px solid var(--color-hairline);
+  font-size: var(--text-md);
+  line-height: 20px;
+}
+
+.timeline li:last-child {
+  border-inline-start-color: var(--color-text);
+}
+
+.when {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.detail {
+  color: var(--color-text);
+  font-style: italic;
+}
+
+@media (max-width: 760px) {
+  .cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    position: static;
+  }
+}

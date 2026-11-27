@@ -1,0 +1,111 @@
+import { describe, expect, it } from "vitest";
+import { auditFor } from "../../src/demo/audit-actions";
+import { buildDemoSource } from "../../src/demo/data/adapter";
+import { buildItemsData } from "../../src/demo/data/items";
+import { figures } from "../../src/demo/figures";
+import { INITIAL, reduce, type Action, type DemoState }
+  from "../../src/demo/state";
+import { parseHash } from "../../src/demo/route";
+import { issueItemId } from "../../src/item/ids";
+import { itemHref, itemOf, ITEM_TYPES } from "../../src/item/link";
+import { itemView, mayView, type ItemCtx } from "../../src/item/model";
+
+const src = buildDemoSource();
+const base = src.at({});
+const items = buildItemsData();
+const ctx = (s: DemoState): ItemCtx => ({ d: src.at(s.ibans), base, s,
+  items });
+
+function run(s: DemoState, a: Action): DemoState {
+  const next = reduce(s, a);
+  const e = next === s ? null : auditFor(a, s, src.at(s.ibans));
+  return e === null ? next : reduce(next, { type: "audit-append",
+    entry: e });
+}
+
+describe("item links", () => {
+  it("round-trips every type through the hash", () => {
+    for (const type of ITEM_TYPES) {
+      const href = itemHref(type, "SIF:51/x");
+      const r = parseHash(href);
+      expect(r.section).toBe("item");
+      expect(itemOf(r.rest)).toEqual({ type, id: "SIF:51/x" });
+    }
+  });
+});
+
+describe("the item page model", () => {
+  const hr: DemoState = { ...INITIAL, role: "hr" };
+  it("opens every pay-run issue with why, fix and owner", () => {
+    for (const i of base.issues().filter((x) => x.kind === "issue")) {
+      const v = itemView("pay-issue", i.id, ctx(hr));
+      expect(v, i.id).not.toBeNull();
+      expect(v!.why.length).toBeGreaterThan(10);
+      expect(v!.owner.length).toBeGreaterThan(0);
+      expect(v!.history.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("routes a pay-run issue to HR and tells the GM", () => {
+    const i = base.issues().find((x) => x.code === "SIF_HELD_NO_IBAN")!;
+    const v = itemView("pay-issue", issueItemId(i), ctx(hr))!;
+    expect(v.owner.map((o) => o.role)).toEqual(["hr"]);
+    expect(v.informed.map((o) => o.role)).toEqual(["gm"]);
+    expect(v.status.word).toBe("Stops pay");
+    expect(v.actions[0]?.kind).toBe("enter-iban");
+  });
+
+  it("keeps the page after the fix, with the fix in its history", () => {
+    const i = base.issues().find((x) => x.code === "SIF_HELD_NO_IBAN")!;
+    const s = run(hr, { type: "iban", employeeId: i.employeeId!,
+      value: src.bankLetterIban(i.employeeId!) });
+    const v = itemView("pay-issue", issueItemId(i), ctx(s))!;
+    expect(v.status.word).toBe("Fixed");
+    expect(v.history.some((h) => /saved a bank account/.test(h.text)))
+      .toBe(true);
+  });
+
+  it("writes a next step to the history and the trail", () => {
+    const i = base.issues().find((x) => x.code === "IBAN_CHECKSUM")!;
+    const id = issueItemId(i);
+    const s = run(hr, { type: "item-step", draft: { item: { type:
+      "pay-issue", id }, kind: "remind", toId: i.employeeId, byId:
+      "emp-028", due: "2026-10-29", text: "Bank letter, please",
+    on: "2026-10-27", personId: i.employeeId, label: i.title.en } });
+    const v = itemView("pay-issue", id, ctx(s))!;
+    expect(v.history.at(-1)).toMatchObject({ due: "2026-10-29",
+      detail: "Bank letter, please" });
+    expect(s.auditAdded.at(-1)!.action).toBe("item.reminder-sent");
+  });
+
+  it("canonicalises one root per thing", () => {
+    const doc = base.issues().find((x) => x.code === "DOCUMENT_EXPIRING")!;
+    expect(itemView("pay-issue", doc.id, ctx(hr))!.type).toBe("expiry");
+    expect(itemView("document", doc.subjectId!, ctx(hr))!.type)
+      .toBe("expiry");
+    expect(itemView("notification", "note-hr-4", ctx(hr))!.type)
+      .toBe("pay-issue");
+  });
+
+  it("never shows pay to IT; the employee sees only their own", () => {
+    const i = base.issues().find((x) => x.code === "SIF_HELD_NO_IBAN")!;
+    const it: DemoState = { ...INITIAL, role: "it" };
+    const v = itemView("pay-issue", issueItemId(i), ctx(it))!;
+    expect(mayView(v, "it", ctx(it))).toBe(false);
+    expect(mayView(v, "gm", ctx(it))).toBe(true);
+    const emp: DemoState = { ...INITIAL, role: "employee" };
+    expect(mayView(v, "employee", ctx(emp))).toBe(false);
+  });
+
+  it("changes no headline figure by being opened", () => {
+    const before = figures(base, hr);
+    for (const i of base.issues()) itemView("pay-issue", i.id, ctx(hr));
+    expect(figures(base, hr)).toEqual(before);
+  });
+
+  it("gives a page to a decision, a task and an unknown id", () => {
+    expect(itemView("decision", "ap-004", ctx(hr))?.title)
+      .toMatch(/Taxi/);
+    expect(itemView("letter", "nope", ctx(hr))).toBeNull();
+  });
+});

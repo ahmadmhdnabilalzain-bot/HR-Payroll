@@ -34,6 +34,8 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
       `${who} cleared the bank account for ${nameOf(a.employeeId)}.`);
     case "resolve":
     case "reopen": return settled(a, d, make, who);
+    case "item-step":
+    case "item-step-undo": return itemStep(a, s, make, who, nameOf);
     case "decide":
     case "undecide": return decision(a, s, d, make, who);
     case "time-decide": return make(a.verdict === "accept"
@@ -392,4 +394,35 @@ function settled(a: Extract<Action, { type: "resolve" | "reopen" }>,
   return make(a.how === "renewal" ? "pay.renewal-started"
     : "pay.issue-reviewed", "pay", subject,
   `${who} ${how} a pay-run check: ${i.title.en}.`);
+}
+
+const STEP_WORDS: Record<string, [string, string]> = {
+  assign: ["item.task-assigned", "gave a task to"],
+  ask: ["item.question-asked", "asked"],
+  remind: ["item.reminder-sent", "sent a reminder to"],
+  escalate: ["item.escalated", "escalated to"],
+  nudge: ["item.nudged", "nudged"],
+  note: ["item.note-added", "added a note to"],
+};
+
+/** A next step on an item page, and its undo: never an amount. */
+function itemStep(a: Extract<Action, { type: `item-step${string}` }>,
+  s: DemoState, make: Make, who: string,
+  nameOf: (id: string) => string): AuditAddition | null {
+  const st = a.type === "item-step" ? a.draft
+    : s.itemSteps.find((x) => x.id === a.id);
+  if (st === undefined) return null;
+  const subject = { kind: "item", id: st.item.id, label: st.label,
+    item: st.item, ...(st.personId === null ? {}
+      : { personId: st.personId }) };
+  const area = st.item.type === "pay-issue" || st.item.type === "expense"
+    ? "pay" : "people";
+  if (a.type === "item-step-undo") {
+    return make("item.step-undone", area, subject,
+      `${who} took back a step on ${st.label}.`);
+  }
+  const [code, verb] = STEP_WORDS[st.kind] ?? STEP_WORDS["note"]!;
+  const to = st.toId === null || st.kind === "note" ? st.label
+    : `${nameOf(st.toId)} about ${st.label}`;
+  return make(code, area, subject, `${who} ${verb} ${to}.`);
 }
