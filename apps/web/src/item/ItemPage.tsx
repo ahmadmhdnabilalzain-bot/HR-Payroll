@@ -40,7 +40,9 @@ export function ItemPage({ rest }: ViewProps) {
   if (ref === null || v === null) {
     return <Missing what={ref === null ? "item" : TYPE_LABEL[ref.type]} />;
   }
-  if (!mayView(v, state.role, ctx)) return <Missing what="item" hidden />;
+  if (!mayView(v, state.role, ctx, ref)) {
+    return <Missing what="item" hidden />;
+  }
   return <ItemBody v={v} ctx={ctx} />;
 }
 

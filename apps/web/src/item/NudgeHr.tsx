@@ -4,7 +4,7 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { issueItemId } from "./ids";
+import { issueItemRef } from "./ids";
 import { recordStep } from "./seams";
 
 /**
@@ -20,7 +20,7 @@ export function NudgeHr(p: { issue: Issue }) {
   const asOf = data.payCalendar().asOf;
   const nudge = (): void => {
     const id = nextItemStepId(state);
-    recordStep(dispatch, { item: { type: "pay-issue", id: issueItemId(i) },
+    recordStep(dispatch, { item: issueItemRef(i),
       kind: "nudge", toId: hr, byId: personFor(data, state.role),
       due: null, text: `Where does this stand? ${i.title.en}.`, on: asOf,
       personId: i.employeeId, label: i.title.en });

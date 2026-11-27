@@ -10,3 +10,27 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* `stretch`: on a row with no other control, the link covers the row
+ * (a 44 px target at least); the row is the positioning box. */
+li:has(> * > .stretch),
+li:has(> .stretch) {
+  position: relative;
+}
+
+.stretch::after {
+  position: absolute;
+  inset: 0;
+  min-block-size: 44px;
+  content: "";
+}
+
+.stretch:focus-visible {
+  outline: none;
+}
+
+.stretch:focus-visible::after {
+  border-radius: var(--radius-control);
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}

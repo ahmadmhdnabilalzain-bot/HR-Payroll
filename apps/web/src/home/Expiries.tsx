@@ -27,7 +27,7 @@ export function Expiries() {
         {list.map((d) => (
           <li key={d.id} className={s.row}>
             <div className={s.main}>
-              <ItemLink type="expiry" id={d.id} className={s.what}>
+              <ItemLink stretch type="expiry" id={d.id} className={s.what}>
                 {data.employee(d.employeeId).name[lang]}
               </ItemLink>
               <span className={s.meta}>

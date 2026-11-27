@@ -12,6 +12,7 @@ import { IbanForm } from "./IbanForm";
 import { ItemLink } from "../item";
 import { issueItemId } from "../item/ids";
 import { NudgeHr } from "../item/NudgeHr";
+import { issueSince } from "../item/since";
 import { useIbanFlight } from "./useIbanFlight";
 import { useSaveIban } from "./useSaveIban";
 import s from "./IssueList.module.css";
@@ -85,7 +86,7 @@ export function IssueRow(p: { issue: Issue; delay: number | null;
         {state.role === "gm" && (
           <p className={s.owner}>{`HR is fixing: ${data.employee(data.people
             .personas().hrId).name[lang]}, since ` +
-            formatDayMonth(data.payCalendar().asOf, lang)}</p>
+            formatDayMonth(issueSince(i, data), lang)}</p>
         )}
         {canAct && editing && (
           <IbanForm employeeId={i.employeeId ?? ""} name={name}

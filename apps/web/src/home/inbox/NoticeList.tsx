@@ -29,7 +29,7 @@ export function NoticeList(p: { limit: number }) {
           {shown.map((n) => (
             <li key={n.id} className={s.row}>
               <div className={s.main}>
-                <ItemLink type="notification" id={n.id}
+                <ItemLink stretch type="notification" id={n.id}
                   className={s.what}>{n.title}</ItemLink>
                 <span className={s.body}>{amountsHidden(state)
                   ? maskMoney(n.body) : n.body}</span>

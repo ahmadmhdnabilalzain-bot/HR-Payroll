@@ -6,10 +6,12 @@ import type { Approval, DemoData, Issue } from "../demo/data/types";
 import { isBlocking, runApprovalId, approvalBlockedBy } from "../demo/derive";
 import { stepsOn, type ItemStep } from "../demo/item-state";
 import type { DemoState, Resolution, Role } from "../demo/state";
-import { personFor } from "../demo/time-off";
+import { canSeePay, personFor } from "../demo/time-off";
+import { findMoney } from "../ui/moneyScan";
 import { inboxNotes, inboxTasks } from "../home/inbox/model";
 import { formatDayMonth } from "../i18n/format";
 import type { StatusTone } from "../ui/templates";
+import { expirySince } from "./since";
 import { BANK_CODES, bankItemId, issueItemId } from "./ids";
 import type { ItemType } from "./link";
 import { anomaly, leave, leaveOfApproval } from "./more";
@@ -192,11 +194,24 @@ export function parties(kind: DutyKind, c: ItemCtx, personId: string | null,
 }
 
 /** The trail lines about this item, plus its next steps in full. */
+/**
+ * A trail line the viewer may read: one that names an amount only when
+ * the viewer may see that person's pay (IT and a manager never read a
+ * report's salary in a History line).
+ */
+function readable(e: TrailEntry, c: ItemCtx): boolean {
+  if (findMoney(e.summary).length === 0) return true;
+  const who = e.subject.personId;
+  return who === undefined ? c.s.role === "hr" || c.s.role === "gm"
+    : canSeePay(c.d, c.s, who);
+}
+
 export function historyOf(type: ItemType, id: string, c: ItemCtx,
   match?: (e: TrailEntry) => boolean): HistoryLine[] {
   const trail = c.items.trail(c.s.auditAdded).filter((e) =>
-    !e.action.startsWith("item.") && ((e.subject.item?.type === type &&
-      e.subject.item.id === id) || (match?.(e) ?? false)));
+    !e.action.startsWith("item.") && readable(e, c) &&
+    ((e.subject.item?.type === type && e.subject.item.id === id) ||
+      (match?.(e) ?? false)));
   const steps = stepsOn(c.s, type, id).map(stepLine(c));
   return [...trail.map((e): HistoryLine => ({ key: `aud-${e.seq}`,
     at: e.at, actorId: e.actorId, text: e.summary })), ...steps]
@@ -222,6 +237,7 @@ export function previousOf(personId: string | null, type: ItemType, id: string,
   if (personId === null) return [];
   return c.items.trail(c.s.auditAdded).filter((e) =>
     e.subject.personId === personId && !e.action.startsWith("item.") &&
+    readable(e, c) &&
     !(e.subject.item?.type === type && e.subject.item.id === id))
     .slice(-4).reverse().map((e) => ({ key: `prev-${e.seq}`, at: e.at,
       actorId: e.actorId, text: e.summary }));
@@ -359,8 +375,7 @@ function expiry(id: string, c: ItemCtx): ItemView | null {
   const kind = x.kind.en.replace(/\s*\(masked\)/, "");
   const asOf = c.d.payCalendar().asOf;
   const near = x.daysLeft <= 30;
-  const flagged = near ? addDays(x.expiresOn, -30) : asOf;
-  const since = flagged < asOf ? flagged : asOf;
+  const since = expirySince(x.expiresOn, x.daysLeft, asOf);
   return { type: "expiry", id, kind: "expiry", typeLabel: TYPE_LABEL.expiry,
     title: `${kind}: ${name}`, summary: `${name}'s ${kind.toLowerCase()} ` +
       `expires on ${day(x.expiresOn)}, in ${x.daysLeft} days.`,
@@ -392,11 +407,6 @@ function expiry(id: string, c: ItemCtx): ItemView | null {
         href: "#/me/documents" } : null, amount: null };
 }
 
-function addDays(iso: string, n: number): string {
-  const t = Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1,
-    Number(iso.slice(8, 10))) + n * 86400000;
-  return new Date(t).toISOString().slice(0, 10);
-}
 
 /** A task, notification or any other item: what the data says of it. */
 function generic(type: ItemType, id: string, c: ItemCtx): ItemView | null {
@@ -466,8 +476,13 @@ export function itemView(type: ItemType, id: string, c: ItemCtx):
     : type === "notification"
       ? inboxNotes(c.d, c.s).find((x) => x.id === id)?.screenHref
       : undefined;
-  return v === null || from === undefined || from === null || to.type === type
-    ? v : { ...v, context: { label: "Open where it is done", href: from } };
+  if (v === null) return null;
+  // An entry already in History is not an earlier occurrence.
+  const seen = new Set(v.history.map((h) => h.key.replace(/^aud-/, "")));
+  const out = { ...v, previous: v.previous.filter((p) =>
+    !seen.has(p.key.replace(/^prev-/, ""))) };
+  return from === undefined || from === null || to.type === type ? out
+    : { ...out, context: { label: "Open where it is done", href: from } };
 }
 
 const PAY_KINDS = new Set<DutyKind>(["pay-issue", "pay-sign-off",
@@ -478,13 +493,26 @@ const PAY_KINDS = new Set<DutyKind>(["pay-issue", "pay-sign-off",
  * never sees pay; a manager sees their own and their team's; an
  * employee sees their own.
  */
-export function mayView(v: ItemView, role: Role, c: ItemCtx): boolean {
+export function mayView(v: ItemView, role: Role, c: ItemCtx,
+  from?: { type: ItemType; id: string }): boolean {
   if (role === "hr" || role === "gm") return true;
   const me = personFor(c.d, role);
   if (role === "it" && PAY_KINDS.has(v.kind)) return false;
+  // Anything in the viewer's own tasks, bell or notices is theirs.
+  if (from !== undefined && inOwnInbox(from, c)) return true;
   if (v.owner.some((o) => o.personId === me)) return true;
   if (v.personId === null) return false;
   if (v.personId === me) return true;
   return role === "manager" &&
     c.d.people.person(v.personId)?.approverId === me;
+}
+
+/** The ref is one of the viewer's own tasks, notifications or notices. */
+function inOwnInbox(r: { type: ItemType; id: string }, c: ItemCtx):
+  boolean {
+  if (r.type === "task") return inboxTasks(c.d, c.s).some((x) =>
+    x.id === r.id);
+  if (r.type !== "notification") return false;
+  return inboxNotes(c.d, c.s).some((x) => x.id === r.id) ||
+    c.d.home.notices(c.s.role).some((x) => x.id === r.id);
 }

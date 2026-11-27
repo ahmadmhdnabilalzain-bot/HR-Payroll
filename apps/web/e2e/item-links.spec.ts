@@ -76,10 +76,13 @@ test("the GM's dashboard lists every error as a link to its item",
     await expect(page).toHaveURL(/#\/item\/pay-issue\/bank%3Aemp-023/);
     await expect(page.getByRole("heading", { name: "Why this happened" }))
       .toBeVisible();
-    await expect(page.getByRole("heading", { name: "History" }))
-      .toBeVisible();
     await page.getByRole("button", { name: "Nudge HR" }).click();
     await page.getByRole("button", { name: "Nudge HR" }).last().click();
+    // On a phone the History is a segment under the summary.
+    const seg = page.getByRole("button", { name: "History", exact: true });
+    if (await seg.isVisible()) await seg.click();
+    await expect(page.getByRole("heading", { name: "History" }))
+      .toBeVisible();
     await expect(page.getByText(/^Nudged Fatima/).first()).toBeVisible();
   });
 

@@ -9,6 +9,10 @@ import { parseHash } from "../../src/demo/route";
 import { issueItemId } from "../../src/item/ids";
 import { itemHref, itemOf, ITEM_TYPES } from "../../src/item/link";
 import { itemView, mayView, type ItemCtx } from "../../src/item/model";
+import { inboxNotes, inboxNotices, inboxTasks }
+  from "../../src/home/inbox/model";
+import type { Role } from "../../src/demo/state";
+import { findMoney } from "../../src/ui/moneyScan";
 
 const src = buildDemoSource();
 const base = src.at({});
@@ -141,6 +145,47 @@ describe("the item page model", () => {
     if (ac !== undefined) {
       expect(itemView("request", ac.id, ctx(hr))!.owner[0]!.role)
         .toBe("it");
+    }
+  });
+
+  it("opens every task, notification and notice of every role", () => {
+    const roles: Role[] = ["hr", "gm", "manager", "employee", "it"];
+    for (const role of roles) {
+      const s: DemoState = { ...INITIAL, role };
+      const refs = [
+        ...inboxTasks(base, s).map((x) => ["task", x.id] as const),
+        ...inboxNotes(base, s).map((x) => ["notification", x.id] as const),
+        ...inboxNotices(base, s).map((x) =>
+          ["notification", x.id] as const)];
+      for (const [type, id] of refs) {
+        const v = itemView(type, id, ctx(s));
+        expect(v, `${role} ${type} ${id}`).not.toBeNull();
+        expect(mayView(v!, role, ctx(s), { type, id }),
+          `${role} ${type} ${id}`).toBe(true);
+      }
+    }
+  });
+
+  it("keeps a renewal on its expiry, not in earlier occurrences", () => {
+    const doc = base.issues().find((x) => x.code === "DOCUMENT_EXPIRING")!;
+    const s = run(hr, { type: "resolve", id: doc.id, how: "renewal" });
+    const v = itemView("expiry", doc.subjectId!, ctx(s))!;
+    expect(v.history.some((h) => /started the renewal/.test(h.text)))
+      .toBe(true);
+    expect(v.previous.some((h) => /started the renewal/.test(h.text)))
+      .toBe(false);
+    expect(v.solvedBefore ?? "").not.toMatch(/Jose|Reyes/);
+  });
+
+  it("shows no amount in History to IT or a manager", () => {
+    for (const role of ["it", "manager"] as const) {
+      const s: DemoState = { ...INITIAL, role };
+      for (const t of inboxTasks(base, s)) {
+        const v = itemView("task", t.id, ctx(s))!;
+        const text = [...v.history, ...v.previous].map((h) => h.text)
+          .join(" ");
+        expect(findMoney(text), `${role} ${t.id}`).toEqual([]);
+      }
     }
   });
 });

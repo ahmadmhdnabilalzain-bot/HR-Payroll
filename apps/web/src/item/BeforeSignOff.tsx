@@ -5,7 +5,9 @@ import {
   openIssues,
   runApprovalId,
 } from "../demo/derive";
+import type { Issue } from "../demo/data/types";
 import { useDemo } from "../demo/state";
+import { issueSince } from "./since";
 import { formatDayMonth } from "../i18n/format";
 import { useMaskText } from "../ui/mask";
 import { StatusPill } from "../ui/templates";
@@ -28,7 +30,8 @@ export function BeforeSignOff(p: { id?: string }) {
   const gm = state.role === "gm";
   const issues = openIssues(data, state);
   const hrName = data.employee(data.people.personas().hrId).name.en;
-  const since = formatDayMonth(data.payCalendar().asOf, "en");
+  const since = (i: Issue): string =>
+    formatDayMonth(issueSince(i, data), "en");
   const mine = gm ? decisionsFor(data, state) : [];
   const run = runApprovalId(data);
   const held = approvalBlockedBy(data, state).length > 0;
@@ -73,7 +76,7 @@ export function BeforeSignOff(p: { id?: string }) {
                   className={s.link}>{i.title.en}</ItemLink>
                 <span className={s.meta}>{[i.employeeId === null ? null
                   : data.employee(i.employeeId).name.en,
-                gm ? `${hrName} since ${since}` : `since ${since}`]
+                `${gm ? `${hrName} since` : "since"} ${since(i)}`]
                   .filter(Boolean).join(" · ")}</span>
                 {!gm && <span className={s.meta}>
                   {mask(i.suggestedFix.en)}</span>}

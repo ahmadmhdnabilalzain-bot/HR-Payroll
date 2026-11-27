@@ -23,7 +23,7 @@ export function Setup() {
         {list.map((i) => (
           <li key={i.id} className={s.row}>
             <div className={s.main}>
-              <ItemLink type="pay-issue" id={issueItemId(i)}
+              <ItemLink stretch type="pay-issue" id={issueItemId(i)}
                 className={s.what}>{i.title[lang]}</ItemLink>
               <span className={s.meta}>{i.reason[lang]}</span>
             </div>

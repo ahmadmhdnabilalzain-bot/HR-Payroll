@@ -7,6 +7,8 @@ export interface ItemLinkProps
   type: ItemType;
   id: string;
   children: ReactNode;
+  /** The link covers its row (use only on a row with no button). */
+  stretch?: boolean;
 }
 
 /**
@@ -15,10 +17,11 @@ export interface ItemLinkProps
  * click always opens the root: what it is, why, how to fix it and its
  * history. It is a plain anchor: style it with `className`.
  */
-export function ItemLink({ type, id, children, className, ...rest }:
-  ItemLinkProps) {
+export function ItemLink({ type, id, children, className, stretch,
+  ...rest }: ItemLinkProps) {
   return (
-    <a {...rest} className={`${s.link} ${className ?? ""}`}
+    <a {...rest} className={`${s.link} ${stretch === true ? s.stretch : ""} ${
+        className ?? ""}`}
       href={itemHref(type, id)} data-item={`${type}/${id}`}>
       {children}
     </a>

@@ -22,3 +22,15 @@ export function issueItemId(i: Pick<Issue, "code" | "employeeId" |
 
 export const bankItemId = (employeeId: string): string =>
   `bank:${employeeId}`;
+
+/**
+ * The one item a pay-run issue belongs to: an expiring document is its
+ * expiry (`expiry/<doc>`), anything else its pay-run issue. Write audit
+ * entries and next steps against this, so History finds them.
+ */
+export function issueItemRef(i: Pick<Issue, "code" | "employeeId" |
+  "subjectId" | "id">): { type: "pay-issue" | "expiry"; id: string } {
+  return i.code === "DOCUMENT_EXPIRING" && i.subjectId !== null
+    ? { type: "expiry", id: i.subjectId }
+    : { type: "pay-issue", id: issueItemId(i) };
+}

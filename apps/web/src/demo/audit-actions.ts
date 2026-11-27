@@ -5,7 +5,7 @@ import { bonusIdFor } from "./bonus-state";
 import type { SandboxDraftSpec } from "./sandbox-state";
 import type { Action, DemoState } from "./state";
 import { personFor } from "./time-off";
-import { bankItemId, issueItemId } from "../item/ids";
+import { bankItemId, issueItemRef } from "../item/ids";
 
 /**
  * The audit trail entry an action in the demo adds (or null). Pure:
@@ -384,7 +384,7 @@ function settled(a: Extract<Action, { type: "resolve" | "reopen" }>,
   if (i === undefined) return null;
   const subject = { kind: "issue", id: i.id, label: i.title.en,
     ...(i.employeeId === null ? {} : { personId: i.employeeId }),
-    item: { type: "pay-issue" as const, id: issueItemId(i) } };
+    item: issueItemRef(i) };
   if (a.type === "reopen") {
     return make("pay.issue-reopened", "pay", subject,
       `${who} reopened a pay-run check: ${i.title.en}.`);
