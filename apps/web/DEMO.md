@@ -844,3 +844,21 @@ Everything here runs on CSS transitions or WAAPI, so it shows up in
   `getAnimations()` cannot see; use `gsap.globalTimeline.pause()` and
   `.time()` for those.
 
+
+## The item page (item2, stable API)
+
+One page for anything a manager can click: an error on the pay-run
+list, a notice, a decision, an expiry, a request. It says what the
+item is and lets them act, so nobody has to phone anyone.
+
+- **Route:** `#/item/<type>/<id>` (section `item`, view `ItemPage` in
+  `src/item/ItemPage.tsx`).
+- **Link helper:** `itemHref(type, id)` from `src/item/href.ts`.
+  Never build the hash by hand.
+- **Component:** `<ItemLink type id>` from `src/item/ItemLink.tsx`; it
+  renders an `<a>` and passes other props (className, aria) through.
+- **Types** (`ItemKind`, list `ITEM_TYPES`): `pay-issue`, `decision`,
+  `expiry`, `request`, `letter`, `task`, `notification`, `gov-letter`,
+  `anomaly`, `hiring-request`, `leave`, `expense`, `overtime`,
+  `document`. `parseItem(rest)` reads a route back.
+- Item pages are views: they change no headline figure and no count.
