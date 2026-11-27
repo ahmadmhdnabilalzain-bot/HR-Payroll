@@ -176,7 +176,11 @@ export function GovLetterRecord(p: { id: string }) {
   ...(l.reply === null ? [] : [{ when: when(l.reply.on),
     what: `Reply drafted by ${name(l.reply.by)}` }]),
   ...(l.repliedOn === null ? [] : [{ when: when(l.repliedOn),
-    what: "Replied" }])];
+    what: "Replied" }]),
+  ...(state.govOwner[l.id] === undefined ? [] : [{ when: when(on),
+    what: `Handed to ${name(l.ownerId)}` }]),
+  ...(state.govStatus[l.id] === undefined ? [] : [{ when: when(on),
+    what: `Marked ${words[l.status].toLowerCase()}` }])];
   return (
     <RecordTabs title={l.subject} lede={l.authority}
       back={{ label: "Government letters", href: LIST }}

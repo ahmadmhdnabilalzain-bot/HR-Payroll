@@ -5,6 +5,7 @@ export const T = {
       "renews. A register only.",
     person: "Person", status: "Status", card: "Card", renewal: "Renewal",
     all: "All", pending: "Card pending", ended: "Cover ended",
+    expired: "Cover expired", renewOn: "Renew it on Documents expiring",
     covered: "Covered", empty: "Nobody here.",
     back: "Health insurance", insurer: "Insurer", starts: "Cover starts",
     ends: "Cover ended", renews: "Renews", cover: "Cover",

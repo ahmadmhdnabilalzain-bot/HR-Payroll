@@ -44,10 +44,12 @@ export function useExpiryActions() {
   const toast = useToast();
   const me = personFor(data, state.role);
   const start = (r: ExpiryView): void => {
-    dispatch({ type: "expiry-renew", draft: renewalDraft(data, state, r) });
-    toast.show(r.employeeId === null ? "Renewal started. A task is on " +
-      "the HR list." : `Renewal started. ${r.holderName} is told in ` +
-      "the app.", () => dispatch({ type: "expiry-unrenew", rowId: r.id }));
+    const draft = renewalDraft(data, state, r);
+    dispatch({ type: "expiry-renew", draft });
+    const task = `Task for ${data.employee(draft.assigneeId).name.en}`;
+    toast.show(r.employeeId === null ? `Renewal started. ${task}.`
+      : `Renewal started. ${task}; ${r.holderName} sees it on their ` +
+        "papers.", () => dispatch({ type: "expiry-unrenew", rowId: r.id }));
   };
   const upload = (r: ExpiryView): void => {
     dispatch({ type: "expiry-upload", upload: { rowId: r.id, by: me,
@@ -78,8 +80,14 @@ export function RowAction(p: { row: ExpiryView }) {
   if (r.upload !== null) {
     return <span className={s.chip}>{r.upload.fileName}</span>;
   }
-  return <button type="button" className={`${b.btn} ${b.quiet}`}
-    onClick={() => a.upload(r)}>Upload renewal</button>;
+  return (
+    <span className={s.row}>
+      {r.renewal !== null && <span className={s.meta}>HR started the
+        renewal</span>}
+      <button type="button" className={`${b.btn} ${b.quiet}`}
+        onClick={() => a.upload(r)}>Upload renewal</button>
+    </span>
+  );
 }
 
 /**

@@ -7,6 +7,7 @@ import { INITIAL, reduce, type DemoState, type Role }
 import { ALL_AREAS } from "../../src/nav/areas";
 import { mayOpen } from "../../src/nav/registry";
 import { isDecision } from "../../src/nav/short";
+import { findMoney } from "../../src/ui/moneyScan";
 import {
   expiryCounts,
   expiryFeed,
@@ -63,6 +64,12 @@ describe("one expiry feed: every surface agrees", () => {
     expect(gone.length).toBeGreaterThan(0);
   });
 
+  it("shows no amount (the hide-amounts scan finds nothing)", () => {
+    const text = JSON.stringify([feed, governmentLetters(data, at("hr")),
+      waitingOnHr(data, at("hr"))]);
+    expect([...findMoney(text)]).toEqual([]);
+  });
+
   it("shows no full ID number anywhere", () => {
     for (const r of feed) expect(r.numberMasked).toMatch(/\*/);
     expect(JSON.stringify(feed)).not.toMatch(/784\d{12}/);
@@ -103,6 +110,15 @@ describe("needs action, never a decision", () => {
     expect(s.renewals["doc-002"]?.notifiedId).toBe(row.employeeId);
     expect(s.renewals["doc-002"]?.taskId).toBe("renewal-task-1");
     expect(auditFor(a, hr, data)?.action).toBe("people.renewal-started");
+    // The holder sees it on their own papers.
+    const asHolder = { ...s, role: "employee" as const };
+    const own = expiryFor(data, asHolder).find((r) => r.id === "doc-001");
+    const holder = reduce(asHolder, { type: "expiry-renew",
+      draft: renewalDraft(data, hr, data.expiry.feed()
+        .find((r) => r.id === "doc-001")!) });
+    expect(own?.renewal).toBeNull();
+    expect(expiryFor(data, holder).find((r) => r.id === "doc-001")
+      ?.renewal?.notifiedId).toBe("emp-017");
     const back = reduce(s, { type: "expiry-unrenew", rowId: "doc-002" });
     expect(back.renewals).toEqual({});
   });

@@ -18,6 +18,8 @@ import {
   payslipByEmployee,
   type DemoCompany,
   type DemoEmployee,
+  expiryFeed,
+  expiryState,
 } from "@payroll/demo-data";
 import { toExplanation } from "./people-explain";
 import type { Localized } from "./types";
@@ -239,10 +241,12 @@ export function adaptPeople(c: DemoCompany): PeopleData {
       explainOf(c, payslipId, traceId, title, lang),
     emiratesIdFull: (id) => c.employees.find((e) => e.id === id)
       ?.emiratesId.value ?? null,
-    documentsOf: (id) => c.documents.filter((d) => d.employeeId === id)
-      .map((d) => ({ id: d.id, employeeId: d.employeeId,
-        kind: label(`doc.${d.kind}`), numberMasked: d.number.masked,
-        expiresOn: d.expiresOn, daysLeft: d.daysLeft, state: d.state })),
+    // bb6: the one expiry feed, so the profile lists the same papers.
+    documentsOf: (id) => expiryFeed(c).filter((d) => d.employeeId === id)
+      .map((d) => ({ id: d.id, employeeId: id,
+        kind: label(`doc.${d.kind}`), numberMasked: d.numberMasked,
+        expiresOn: d.expiresOn, daysLeft: d.daysLeft,
+        state: expiryState(d.daysLeft) })),
     leaveTypes: () => c.leaveTypes.map((t) => ({
       id: t.id as LeaveTypeId, name: label(t.labelKey), paid: t.paid,
       annualDays: t.annualDays })),
