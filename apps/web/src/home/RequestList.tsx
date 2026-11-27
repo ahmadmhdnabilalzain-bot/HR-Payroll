@@ -12,6 +12,7 @@ import type { MessageKey } from "../i18n/t";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
+import { lengthHalves } from "../timeoff/draft";
 import s from "./Self.module.css";
 
 const STATE: Record<RequestRow["state"], MessageKey> = {
@@ -38,10 +39,15 @@ export function RequestList(p: { title: string; rows: RequestRow[];
   /** "Same days as Rafiq Hossain (16 Nov – 20 Nov)", for the approver. */
   const overlap = (r: RequestRow): string => {
     const xs = overlapsOf(all, r, visible);
+    const range = (x: RequestRow): string =>
+      formatDayMonth(x.startDate, lang) + (x.endDate === x.startDate ? ""
+        : ` – ${formatDayMonth(x.endDate, lang)}`);
+    // Each person once, with all their ranges.
+    const who = [...new Set(xs.map((x) => x.employeeId))];
     return xs.length === 0 ? "" : t("timeoff.overlapsWith", {
-      names: formatList(xs.map((x) => `${nameOf(x.employeeId)} (` +
-        `${formatDayMonth(x.startDate, lang)} – ` +
-        `${formatDayMonth(x.endDate, lang)})`), lang) });
+      names: formatList(who.map((id) => `${nameOf(id)} (` +
+        xs.filter((x) => x.employeeId === id).map(range).join(", ") +
+        ")"), lang) });
   };
   return (
     <section className={s.list} aria-label={p.title}>
@@ -71,7 +77,10 @@ export function RequestList(p: { title: string; rows: RequestRow[];
                     {r.endDate === r.startDate ? "" :
                       ` – ${formatDayMonth(r.endDate, lang)}`}
                     {" · "}
-                    {t("timeoff.workingDays", dayVars(r.halves, lang))}
+                    {type?.rule.basis === "calendar"
+                      ? t("timeoff.calendarDays",
+                        dayVars(lengthHalves(type.rule, r), lang))
+                      : t("timeoff.workingDays", dayVars(r.halves, lang))}
                   </span>
                   {decide && overlap(r) !== "" && (
                     <span className={s.meta} data-overlap="">

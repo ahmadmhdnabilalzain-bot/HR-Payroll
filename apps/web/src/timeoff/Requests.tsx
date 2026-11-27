@@ -16,6 +16,7 @@ import { dayText, daysText, rangeText, type Tone } from "../people/words";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import p from "../people/page.module.css";
+import { lengthHalves } from "./draft";
 import s from "./timeoff.module.css";
 
 const TYPE: Record<LeaveTypeId, MessageKey> = {
@@ -64,9 +65,13 @@ export function Requests(q: { fresh: string | null }) {
     data.people.person(id)?.name[lang] ?? "";
   const overlap = (r: RequestRow): string => {
     const xs = overlapsOf(rows, r, ids);
+    // Each person once, with all their ranges.
+    const who = [...new Set(xs.map((x) => x.employeeId))];
     return xs.length === 0 ? "" : t("timeoff.overlapsWith", {
-      names: formatList(xs.map((x) => `${nameOf(x.employeeId)} (` +
-        `${rangeText(x.startDate, x.endDate, lang)})`), lang) });
+      names: formatList(who.map((id) => `${nameOf(id)} (` +
+        xs.filter((x) => x.employeeId === id).map((x) =>
+          rangeText(x.startDate, x.endDate, lang)).join(", ") + ")"),
+      lang) });
   };
   return (
     <section className={p.section} aria-labelledby="req-title">
@@ -135,7 +140,8 @@ function Row(q: { r: RequestRow; showName: boolean; mine: boolean;
             {rangeText(r.startDate, r.endDate, lang)}
           </span>
           <span className={`${s.reqDays} tabular`}>
-            {daysText(r.halves, t, lang)}
+            {daysText(lengthHalves(data.people.leaveTypes().find((x) =>
+              x.id === r.leaveTypeId)?.rule, r), t, lang)}
           </span>
         </span>
         {q.mine && q.overlap !== "" && (

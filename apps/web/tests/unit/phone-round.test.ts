@@ -47,9 +47,10 @@ describe("every leave type can be asked for, with its rule", () => {
     const base = (id: Parameters<typeof problemOf>[0], a: string, b: string,
       proofAdded: boolean) => problemOf(id, a, b, count(a, b), null, [],
       { rule: rule(id), serviceYears: 5, proofAdded });
-    expect(base("lt-sick", "2026-11-02", "2026-11-03", false))
+    expect(base("lt-sick", "2026-11-02", "2026-11-04", false))
       .toBe("errProof");
-    expect(base("lt-sick", "2026-11-02", "2026-11-03", true)).toBeNull();
+    expect(base("lt-sick", "2026-11-02", "2026-11-04", true)).toBeNull();
+    expect(base("lt-sick", "2026-11-02", "2026-11-03", false)).toBeNull();
     expect(base("lt-bereavement", "2026-11-09", "2026-11-14", true))
       .toBe("errMax");
     expect(base("lt-parental", "2026-11-23", "2026-11-27", true))
@@ -94,7 +95,7 @@ describe("why this number: net pay and overtime", () => {
     const e = P.explain(jose.id, "earn.overtime.normal", "Overtime", "en");
     expect(e.summary).not.toMatch(/minutes/);
     expect(e.summary).toContain("6 hours");
-    expect(e.steps.some((x) => /exact hourly rate/.test(x.text)))
+    expect(e.steps.some((x) => x.text === "Rounding"))
       .toBe(true);
   });
 });

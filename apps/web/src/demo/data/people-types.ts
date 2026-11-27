@@ -115,7 +115,9 @@ export interface LeaveRuleView {
   basis: "working" | "calendar";
   proof: Localized | null;
   proofFile: string | null;
+  proofOverDays: number;
   noticeDays: number;
+  noticeOverDays: number;
   minServiceYears: number;
   source: Localized;
 }
