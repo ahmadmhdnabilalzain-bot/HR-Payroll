@@ -138,6 +138,7 @@ export const payrun = {
   draft: "Draft: the file is final once the General manager signs off.",
   ready: "Ready to upload to {bank}.",
   download: "Download salary file",
+  summaryPdf: "Download summary PDF",
   summaryTitle: "The file in brief",
   sumPeople: "People in the file",
   sumAmount: "Total",

@@ -8,6 +8,7 @@ import { Money } from "../ui/Money";
 import { useDemo } from "../demo/state";
 import { demoClockIso, nowMs } from "./model";
 import { FILE_DOWNLOADED } from "./RunBar";
+import { DownloadPdf } from "../pdf";
 import s from "./PayRun.module.css";
 
 /** When the file was downloaded in this visit (ms), if it was. */
@@ -78,6 +79,29 @@ export function PayStep() {
         <h3 id="summary-title" className={s.blockTitle}>
           {t("payrun.summaryTitle")}
         </h3>
+        <p className={s.blockSub}>
+          <DownloadPdf menu={false} label={t("payrun.summaryPdf")}
+            doc={() => ({ kind: "statement",
+              title: `${t("payrun.fileLabel")}: ${t("payrun.summaryTitle")}`,
+              subtitle: t("payrun.fileMeta", { count: f.people,
+                bank: f.bank, date: formatDate(f.dated, lang) }),
+              sections: [{ kvs: [
+                [t("payrun.sumPeople"), f.people],
+                [t("payrun.sumAmount"), { fils: f.total }],
+                [t("payrun.sumBank"), f.bank],
+                [t("payrun.sumDated"), formatDate(f.dated, lang)],
+                [t("payrun.fileName"), f.fileName],
+                [t("payrun.lines"), t("payrun.linesValue", {
+                  total: formatNumber(f.lines.total, lang),
+                  salary: formatNumber(f.lines.salary, lang),
+                  allowance: formatNumber(f.lines.allowance, lang),
+                  control: formatNumber(f.lines.control, lang) })],
+                [t("payrun.heldOut"), f.heldOut === 0 ? t("payrun.nobody")
+                  : t("payrun.fileLine", { count: f.heldOut })]] },
+              { heading: t("payrun.findingsTitle"),
+                paragraphs: issues.length === 0 ? [t("payrun.findingsNone")]
+                  : issues.map((x) => `${x.title}. ${x.text}`) }] })} />
+        </p>
         <dl className={`${s.group} ${s.summary}`}>
           <div className={s.sumLine}>
             <dt>{t("payrun.sumPeople")}</dt>

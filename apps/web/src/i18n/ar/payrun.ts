@@ -132,6 +132,7 @@ export const payrun: ArOf<typeof en> = {
   draft: "مسودة: يصبح الملف نهائيًا بعد توقيع المدير العام.",
   ready: "جاهز للرفع إلى {bank}.",
   download: "تنزيل ملف الرواتب",
+  summaryPdf: "تنزيل الملخص بصيغة PDF",
   summaryTitle: "الملف باختصار",
   sumPeople: "الموظفون في الملف",
   sumAmount: "الإجمالي",
