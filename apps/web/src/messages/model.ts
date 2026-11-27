@@ -41,9 +41,12 @@ export function messagesIn(d: DemoData, s: S, convId: string,
   viewer: string = meOf(d, s)): ChatMessage[] {
   const conv = everyConv(d, s).find((x) => x.id === convId);
   if (conv === undefined || !conv.memberIds.includes(viewer)) return [];
+  // The writer and the channel's posters (HR, the GM) see every
+  // announcement; anyone else only those for their audience.
   return [...d.messages.seed().messages, ...s.chatSent].filter((m) =>
-    m.conversationId === convId && d.messages.inAudience(m.audience,
-      viewer));
+    m.conversationId === convId && (m.fromId === viewer ||
+      conv.posterIds.includes(viewer) ||
+      d.messages.inAudience(m.audience, viewer)));
 }
 
 /** The last message a person has read here (session, else seeded). */

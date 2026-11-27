@@ -111,6 +111,22 @@ describe("messages: privacy by design", () => {
       pinned: false } }, s, d)).toBeNull();
   });
 
+  it("HR sees her post to a department she is not in; others do not",
+    () => {
+      const hr = as("hr");
+      const dept = d.people.departments().find((x) =>
+        x.id !== d.people.person(P.hrId)!.departmentId &&
+        x.id !== d.people.person(P.employeeId)!.departmentId)!;
+      const m = msg(hr, "ch-announcements", P.hrId, "For one team", {
+        audience: { kind: "department", id: dept.id, label: dept.name.en } });
+      const s = run(hr, { type: "chat-send", message: m });
+      expect(messagesIn(d, s, "ch-announcements").map((x) => x.id))
+        .toContain(m.id);
+      expect(messagesIn(d, as("employee", s), "ch-announcements")
+        .map((x) => x.id)).not.toContain(m.id);
+      expect(seenBy(d, s, m).of).toBeGreaterThan(0);
+    });
+
   it("announcements and acknowledgements do, without the words", () => {
     const s = as("gm");
     const a: Action = { type: "chat-send", message: msg(s,

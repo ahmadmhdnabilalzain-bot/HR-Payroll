@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { findMoney } from "../src/ui/moneyScan";
 
 const roleAs = async (page: Page, name: string): Promise<void> => {
   await page.locator("button[aria-haspopup=menu]").click();
@@ -75,6 +76,13 @@ test("a new message from the picker, and hidden amounts mask chat",
     await page.getByRole("button", { name: "Open chat" }).click();
     await expect(page.getByText(/start of your conversation with Karim/))
       .toBeVisible();
+    const box = page.getByRole("textbox", { name: "Message Karim Saade" });
+    await box.fill("Do you have five minutes for the cost centre file?");
+    await box.press("Enter");
+    const log = page.getByRole("log");
+    await expect(log.getByText(/five minutes for the cost centre/))
+      .toBeVisible();
+    await expect(log.getByText(/^(Delivered|Sent)$/)).toBeVisible();
     await page.goto("/#/messages/ch-team");
     await expect(page.getByText(/AED 45 a head/)).toBeVisible();
     await page.goto("/#/");
@@ -84,4 +92,30 @@ test("a new message from the picker, and hidden amounts mask chat",
     await page.goto("/#/messages/ch-team");
     await expect(page.getByText(/AED ••••••/)).toBeVisible();
     await expect(page.getByText(/AED 45/)).toHaveCount(0);
+    for (const h of ["#/messages", "#/messages/ch-team",
+      "#/messages/ch-announcements", "#/messages/new"]) {
+      await page.goto(`/${h}`);
+      await expect(page.locator("main :is(h1, h2):visible").first())
+        .toBeVisible();
+      const text = await page.evaluate(() => document.body.innerText +
+        [...document.querySelectorAll("[aria-label],[title]")].map((el) =>
+          `${el.getAttribute("aria-label") ?? ""} ` +
+          (el.getAttribute("title") ?? "")).join(" "));
+      expect([h, findMoney(text)]).toEqual([h, []]);
+    }
+  });
+
+test("HR posts to one department and sees who has read it",
+  async ({ page }) => {
+    await page.goto("/#/messages/ch-announcements");
+    await page.getByRole("combobox", { name: "To" })
+      .selectOption({ label: "Finance" });
+    const box = page.getByRole("textbox", { name: "Write an announcement" });
+    await box.fill("Finance: the month-end close moves to Thursday.");
+    await page.getByRole("button", { name: "Post" }).click();
+    const card = page.getByRole("article").filter({ hasText:
+      "month-end close moves" });
+    await expect(card.getByText("To: Finance")).toBeVisible();
+    await expect(card.getByText(/^Seen by 0 of \d+/)).toBeVisible();
+    await clean(page);
   });

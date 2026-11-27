@@ -82,6 +82,18 @@ describe("WPE messages", () => {
     expect(inAudience(c, branch.audience, persona.employee)).toBe(false);
     expect(messagesFor(c, "ch-announcements", persona.employee)
       .map((m) => m.id)).not.toContain("ann-branches");
+    // HR and the GM see every announcement, theirs or not.
+    for (const p of [persona.hr, persona.gm]) {
+      expect(messagesFor(c, "ch-announcements", p).map((m) => m.id))
+        .toContain("ann-branches");
+    }
+  });
+
+  it("the pay run chat links the real bank details request", () => {
+    const m = seed.messages.find((x) => x.id === "grp-pay-run-1")!;
+    const ref = m.refs[0]!;
+    expect(ref.kind).toBe("request");
+    expect(ref.label).toMatch(/bank/);
   });
 
   it("presence is a word from attendance, or nothing", () => {

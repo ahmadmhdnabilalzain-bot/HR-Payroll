@@ -3,6 +3,7 @@ import { shortDateText } from "./wp3";
 import type { DemoCompany, DemoEmployee } from "./types";
 import { homeRolePersonas, type HomeRole } from "./wp10";
 import { holidays } from "./wpd-templates";
+import { helpTickets } from "./wpe-requests";
 
 /**
  * WPE messages: staff talk to each other in the app, not by email.
@@ -157,7 +158,8 @@ export function chatSeed(c: DemoCompany): ChatSeed {
     c.documents[0];
   const docText = doc === undefined ? "document"
     : doc.kind.replace(/-/g, " ");
-  const ticket = "tk-1041";
+  const bankAsk = helpTickets(c).find((t) => t.category === "Bank details");
+  const asker = c.employees.find((e) => e.id === bankAsk?.employeeId);
 
   const shift = dm("dm-shift", manager, employee);
   const paper = dm("dm-document", hr, employee);
@@ -215,9 +217,10 @@ export function chatSeed(c: DemoCompany): ChatSeed {
     ]),
     ...thread(payGroup.id, [
       [officer, `${yesterday}T10:15`, "Two bank details are still open " +
-        "on the run. Juma has a request in for his IBAN.",
-      { refs: [{ kind: "request", id: ticket,
-        label: "IBAN correction request" }] }],
+        "on the run." + (asker === undefined ? "" : ` ${first(asker)} ` +
+        "has a request in about a new bank."),
+      { refs: bankAsk === undefined ? [] : [{ kind: "request",
+        id: bankAsk.id, label: bankAsk.subject }] }],
       [finance, `${yesterday}T10:40`, "Thanks. I will check the salary " +
         "file once both are fixed.",
       { files: [{ name: "Bank file checklist.xlsx", type: "Sheet",
@@ -339,14 +342,16 @@ export function conversationsFor(c: DemoCompany, personId: string)
 }
 
 /** A conversation's messages for one viewer: none if not a member;
- * announcements only where the viewer is in the audience. */
+ * announcements only where the viewer is in the audience, or wrote
+ * it, or posts in the channel (HR and the GM see every announcement). */
 export function messagesFor(c: DemoCompany, conversationId: string,
   personId: string): ChatMessage[] {
   const seed = chatSeed(c);
   const conv = seed.conversations.find((x) => x.id === conversationId);
   if (conv === undefined || !conv.memberIds.includes(personId)) return [];
   return seed.messages.filter((m) => m.conversationId === conversationId &&
-    inAudience(c, m.audience, personId));
+    (m.fromId === personId || conv.posterIds.includes(personId) ||
+      inAudience(c, m.audience, personId)));
 }
 
 /** Short day words for a message time: "Today", "Yesterday" or a date. */
