@@ -11,6 +11,7 @@ import { approvalItems } from "../../demo/approvals";
 import { areasFor, routeOf } from "../../nav/registry";
 import { hiringNotes, hiringTasks } from "../../people/hiring/model";
 import type { AreaRoute, NavCtx } from "../../nav/types";
+import { assignedInbox, assignedNotes } from "../../tasks/model";
 
 /**
  * The inbox (WP10): the data's tasks and notifications with the demo's
@@ -105,6 +106,12 @@ export function inboxTasks(d: DemoData, s: DemoState): InboxTask[] {
     return { ...t, done: doneHere, doneHere, tone: doneHere ? "done"
       : TONE[t.urgency] };
   });
+  // Tasks given to the viewer in the demo (the shared task list).
+  for (const t of assignedInbox(d, s)) {
+    const doneHere = s.tasksDone.includes(t.id);
+    hiring.push({ ...t, done: doneHere, doneHere, tone: doneHere ? "done"
+      : TONE[t.urgency] });
+  }
   // Overdue first, then hiring (a person waits on it), then the rest.
   const open = rows.filter((t) => !t.done);
   const late = open.filter((t) => t.urgency === "overdue");
@@ -122,8 +129,8 @@ export function inboxNotes(d: DemoData, s: DemoState): InboxNote[] {
   const c = { data: d, state: s };
   const run = runApprovalId(d);
   const held = approvalBlockedBy(d, s).length > 0;
-  const hiring = hiringNotes(d, s).map((n): InboxNote => ({ ...n,
-    unread: !s.notesRead.includes(n.id) }));
+  const hiring = [...hiringNotes(d, s), ...assignedNotes(d, s)]
+    .map((n): InboxNote => ({ ...n, unread: !s.notesRead.includes(n.id) }));
   const data = d.home.notifications(s.role).filter((n) => !(held &&
     n.source.kind === "approval" && n.source.id === run)).map((n) => ({
     ...n, href: targetHref(n.target, c),

@@ -195,6 +195,12 @@ import {
   type EsignAction,
   type EsignSlice,
 } from "./esign-state";
+import {
+  reduceTasks,
+  TASKS_INITIAL,
+  type TasksAction,
+  type TasksSlice,
+} from "./tasks-state";
 
 /** manager and employee: the team view and the self view; it: the IT
  * manager (access, connections, the audit chain; no company pay). */
@@ -217,7 +223,7 @@ export interface DemoState
     AuditSlice, PrivacySlice, VerifySlice, RuleChangeSlice, PlanningSlice,
     SandboxSlice, ReferralSlice, AuditorSlice, FinishSlice, EsignSlice,
     BonusSlice, CommissionSlice, ChecksSlice, HiringSlice,
-    PoliciesSlice {
+    PoliciesSlice, TasksSlice {
   role: Role;
   hideAmounts: boolean;
   /** Employee id to the IBAN a person entered (re-checked live). */
@@ -276,6 +282,7 @@ export type Action =
   | BonusAction
   | CommissionAction
   | PoliciesAction
+  | TasksAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
   | { type: "notes-read"; ids: string[] }
@@ -305,6 +312,7 @@ export const INITIAL: DemoState = {
   ...BONUS_INITIAL,
   ...COMMISSION_INITIAL,
   ...POLICIES_INITIAL,
+  ...TASKS_INITIAL,
   tasksDone: [], notesRead: [],
 };
 
@@ -478,6 +486,12 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "commission-undecide": return reduceCommission(s, a);
     case "policy-ack":
     case "policy-unack": return reducePolicies(s, a);
+    case "task-assign":
+    case "task-unassign":
+    case "task-mark-done":
+    case "task-reopen":
+    case "task-comment":
+    case "task-uncomment": return reduceTasks(s, a);
   }
 }
 
