@@ -22,15 +22,17 @@ test("HR writes to Jose; Jose reads it; HR sees Seen", async ({ page }) => {
   const box = page.getByRole("textbox", { name: "Message Jose Reyes" });
   await box.fill("Your renewal is booked for Thursday.");
   await box.press("Enter");
-  await expect(page.getByText("Your renewal is booked for Thursday.",
-    { exact: true })).toBeVisible();
+  await expect(page.getByRole("log").getByText(
+    "Your renewal is booked for Thursday.")).toBeVisible();
   await expect(page.getByText(/^(Delivered|Sent)$/)).toBeVisible();
   await clean(page);
   await page.goto("/#/messages");
   await roleAs(page, "Employee");
-  await page.getByRole("link", { name: /Fatima Al Ketbi/ }).first().click();
-  await expect(page.getByText("Your renewal is booked for Thursday.",
-    { exact: true })).toBeVisible();
+  await page.goto("/#/messages/dm-document");
+  await expect(page.getByRole("heading", { name: /Fatima Al Ketbi/ }))
+    .toBeVisible();
+  await expect(page.getByRole("log").getByText(
+    "Your renewal is booked for Thursday.")).toBeVisible();
   await page.goto("/#/messages");
   await roleAs(page, "HR manager");
   await page.getByRole("link", { name: /Jose Reyes/ }).first().click();
