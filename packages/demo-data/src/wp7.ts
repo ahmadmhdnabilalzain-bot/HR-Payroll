@@ -117,7 +117,13 @@ export interface AuditEvent {
   actorId: string | null;
   action: string;
   area: AuditArea;
-  subject: { kind: string; id: string; label: string };
+  /**
+   * What the entry is about. `type` (an item page type) and `personId`
+   * (the person it concerns) let an item page build its history; both
+   * are optional and outside the hash, so the chain is unchanged.
+   */
+  subject: { kind: string; id: string; label: string; type?: string;
+    personId?: string | null };
   summary: string;
   prevHash: string;
   hash: string;

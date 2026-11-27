@@ -862,3 +862,11 @@ item is and lets them act, so nobody has to phone anyone.
   `anomaly`, `hiring-request`, `leave`, `expense`, `overtime`,
   `document`. `parseItem(rest)` reads a route back.
 - Item pages are views: they change no headline figure and no count.
+
+**Status (item2, wave 1 cut).** Done: route, `itemHref`, `<ItemLink>`,
+a stub `ItemPage` (names the type only); audit subjects now carry
+optional `type` (item page type) and `personId`, filled in
+`audit-actions.ts` (`withItem`), outside the hash so the chain still
+verifies (test added). Not done (Monday): the page body (summary, why,
+fix, owner, next steps, History), the responsibility table, wiring
+`ItemLink` into rows, the GM "HR is handling" line and the guard test.
