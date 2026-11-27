@@ -309,28 +309,30 @@ function kvs(c: Ctx, items: [string, PdfCell][]): void {
 
 const isFigure = (x: PdfCell): boolean => typeof x !== "string";
 
-/** Column widths: figures keep their width, text columns share the
- * rest (and wrap). */
+/** Column widths: each column at least its longest word, figures at
+ * their width; what is left goes to the columns that would wrap. */
 function widths(t: PdfTable, align: PdfAlign[], texts: string[][],
   total: number): number[] {
   const n = t.columns.length;
+  const longest = (s: string, size: number, face: Face): number =>
+    Math.max(0, ...s.split(/ +/).map((w) => widthOf(w, size, face)));
   const nat = t.columns.map((h, j) => Math.max(
     widthOf(h, 7.5, "bold"),
     ...texts.map((r) => widthOf(r[j] ?? "", 8.5, "regular") + 0.5),
   ) + 12);
+  const min = t.columns.map((h, j) => align[j] === "end" ? nat[j]!
+    : Math.min(nat[j]!, Math.max(longest(h, 7.5, "bold"),
+      ...texts.map((r) => longest(r[j] ?? "", 8.5, "regular"))) + 12));
   const sum = nat.reduce((a, b) => a + b, 0);
   if (sum <= total) {
     const firstText = align.findIndex((a) => a === "start");
     const k = firstText < 0 ? n - 1 : firstText;
     return nat.map((w, j) => j === k ? w + (total - sum) : w);
   }
-  const fixed = nat.reduce((a, w, j) => a + (align[j] === "end" ? w : 0), 0);
-  const flex = sum - fixed;
-  if (fixed < total * 0.8 && flex > 0) {
-    const scale = (total - fixed) / flex;
-    return nat.map((w, j) => align[j] === "end" ? w : w * scale);
-  }
-  return nat.map((w) => (w * total) / sum);
+  const floor = min.reduce((a, b) => a + b, 0);
+  if (floor >= total) return min.map((w) => (w * total) / floor);
+  const give = nat.reduce((a, w, j) => a + (w - min[j]!), 0);
+  return min.map((m, j) => m + ((nat[j]! - m) * (total - floor)) / give);
 }
 
 function table(c: Ctx, t: PdfTable): void {

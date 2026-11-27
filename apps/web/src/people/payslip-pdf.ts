@@ -43,8 +43,9 @@ export function payslipPdf(p: {
     x !== undefined);
   if (notes.length > 0) sections.push({ paragraphs: notes });
   if (p.net !== undefined) {
-    sections.push({ heading: t("people.howNet") },
-      ...explainSections(p.net.explanation, p.net.words));
+    const [summary, ...rest] = explainSections(p.net.explanation,
+      p.net.words, { result: false });
+    sections.push({ heading: t("people.howNet"), ...summary }, ...rest);
   }
   return {
     kind: "payslip",

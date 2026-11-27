@@ -19,19 +19,21 @@ const cell = (v: ExplainValue | undefined): PdfCell =>
 
 /** "Why this number" as sections: the working, what went in, the
  * rules with their source, and what it leaves out. */
-export function explainSections(e: Explanation, w: ExplainWords)
-  : PdfSection[] {
+export function explainSections(e: Explanation, w: ExplainWords,
+  o: { result?: boolean } = {}): PdfSection[] {
   const out: PdfSection[] = [
-    { kvs: [[e.result.label, cell(e.result.value)]],
-      paragraphs: [e.summary] },
-    { heading: w.working, table: { columns: [w.working, ""],
+    o.result === false ? { paragraphs: [e.summary] }
+      : { kvs: [[e.result.label, cell(e.result.value)]],
+        paragraphs: [e.summary] },
+    { heading: w.working, table: { columns: ["Step", "Amount"],
       rows: e.steps.map((x) => [x.limit === undefined ? x.text
         : `${w.limit}: ${x.text}`, x.limit !== undefined
         ? { fils: x.limit.cap } : cell(x.value)]),
       align: ["start", "end"] } },
   ];
   if (e.inputs.length > 0) {
-    out.push({ heading: w.inputs, table: { columns: [w.inputs, "", ""],
+    out.push({ heading: w.inputs, table: { columns: ["Input", "From",
+      "Value"],
       rows: e.inputs.map((x) => [x.label, x.from, cell(x.value)]),
       align: ["start", "start", "end"] } });
   }
