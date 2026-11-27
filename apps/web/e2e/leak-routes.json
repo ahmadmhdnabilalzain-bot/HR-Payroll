@@ -186,7 +186,10 @@
   "#/people/emp-003/payslip",
   "#/pay-run/settlements/emp-003",
   "#/pay-run/fix",
-  "#/reports/inspection/room"
+  "#/reports/inspection/room",
+  "#/item/pay-issue/bank:emp-023",
+  "#/item/decision/ap-004",
+  "#/item/expiry/doc-001"
  ],
  "gm": [
   "#/",
@@ -375,7 +378,10 @@
   "#/people/emp-003/payslip",
   "#/pay-run/settlements/emp-003",
   "#/pay-run/fix",
-  "#/reports/inspection/room"
+  "#/reports/inspection/room",
+  "#/item/pay-issue/bank:emp-023",
+  "#/item/decision/ap-004",
+  "#/item/expiry/doc-001"
  ],
  "manager": [
   "#/",
@@ -415,7 +421,10 @@
   "#/people/emp-002",
   "#/people/emp-002/payslip",
   "#/people/emp-003",
-  "#/people/emp-003/payslip"
+  "#/people/emp-003/payslip",
+  "#/item/pay-issue/bank:emp-023",
+  "#/item/decision/ap-004",
+  "#/item/expiry/doc-001"
  ],
  "employee": [
   "#/",
@@ -445,7 +454,10 @@
   "#/people/emp-002",
   "#/people/emp-002/payslip",
   "#/people/emp-003",
-  "#/people/emp-003/payslip"
+  "#/people/emp-003/payslip",
+  "#/item/pay-issue/bank:emp-023",
+  "#/item/decision/ap-004",
+  "#/item/expiry/doc-001"
  ],
  "it": [
   "#/",
@@ -517,6 +529,9 @@
   "#/people/emp-002",
   "#/people/emp-002/payslip",
   "#/people/emp-003",
-  "#/people/emp-003/payslip"
+  "#/people/emp-003/payslip",
+  "#/item/pay-issue/bank:emp-023",
+  "#/item/decision/ap-004",
+  "#/item/expiry/doc-001"
  ]
 }
