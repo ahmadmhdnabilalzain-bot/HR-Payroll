@@ -692,7 +692,8 @@ e2e`. Screenshot, axe and recording scripts live outside the repo.
 
 - **When:** plays once by itself at the first load of the demo (or
   right after signing in, when signed out), for HR and the GM, on a
-  laptop only (fine pointer with hover, 1024 px wide or more), with motion allowed and WebGL. It plays over Home, which
+  laptop only (fine pointer with hover, 1024 px wide or more), with
+  motion allowed and WebGL. It plays over Home, which
   waits underneath (inert) and shows as the film fades. A deep link
   (any hash but Home) never plays it. "Seen" is kept in localStorage
   (`opening`); blocked storage counts as seen. "Replay opening" in the
