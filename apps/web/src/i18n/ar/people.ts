@@ -103,7 +103,9 @@ export const people: ArOf<typeof en> = {
   noteConfirm: "للتأكيد",
   noteInfo: "للعلم",
   notVisible: "هذا الملف خارج نطاق عرضك.",
-  notVisibleHint: "غيّر الدور لرؤيته، أو عد إلى قائمتك.",
+  notVisibleHint: "استخدم «عرض تجريبي: تبديل الشخص» في القائمة العلوية " +
+    "لرؤيته، " +
+    "أو عد إلى قائمتك.",
   notFound: "لا يوجد موظف بهذا الرابط.",
   slipMonths: "صافي الراتب حسب الشهر",
   payslipShort: "قسيمة راتب {month}",

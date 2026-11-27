@@ -25,7 +25,6 @@ export const shell: ArOf<typeof en> = {
   notInDemo: "ليس ضمن هذا العرض",
   search: "بحث",
   searchHint: "ابحث عن الموظفين والإجراءات",
-  viewingAs: "العرض بصفة",
   roleHr: "مديرة الموارد البشرية",
   roleGm: "المدير العام",
   roleIt: "مدير تقنية المعلومات",

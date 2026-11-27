@@ -23,7 +23,6 @@ export const shell = {
   notInDemo: "Not built yet",
   search: "Search",
   searchHint: "Search people and actions",
-  viewingAs: "Viewing as",
   roleHr: "HR manager",
   roleGm: "General manager",
   roleIt: "IT manager",

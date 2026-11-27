@@ -92,7 +92,8 @@ export const people = {
   noteConfirm: "To confirm",
   noteInfo: "For information",
   notVisible: "This profile is outside your view.",
-  notVisibleHint: "Switch role to see it, or go back to your list.",
+  notVisibleHint: "Use Demo: switch person in the top menu to see " +
+    "it, or go back to your list.",
   notFound: "There is no one with this staff link.",
   slipMonths: "Net pay by month",
   payslipShort: "{month} payslip",

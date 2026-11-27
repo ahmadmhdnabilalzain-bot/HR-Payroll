@@ -118,7 +118,6 @@ export const payrun: ArOf<typeof en> = {
   ibanTypo: "في الملف: خطأ في الآيبان",
   goFix: "اذهب إلى التصحيح",
   onlyGm: "لا يوقّع على هذه الدورة إلا {name}، المدير العام.",
-  viewAsGm: "العرض كمدير عام",
   openChecks: n("{count} بند لم يُعلّم كمراجَع بعد."),
   allChecked: "كل البنود مُعلّمة كمراجَعة.",
   payTitle: "الصرف",
