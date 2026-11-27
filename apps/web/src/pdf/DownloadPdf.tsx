@@ -61,7 +61,7 @@ export function DownloadPdf(p: { doc: PdfDoc | (() => PdfDoc);
           { label: t("tpl.print"), onSelect: () => print() },
           { label: t("tpl.share"), onSelect: () => { void share(); } }]} />
       )}
-      <span className={s.said} role="status">{said}</span>
+      {said !== "" && <span className={s.said} role="status">{said}</span>}
     </span>
   );
 }
