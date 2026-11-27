@@ -656,10 +656,42 @@ are in `docs/demo/copy-audit.md`.
 `pnpm --filter @payroll/web test` and `pnpm --filter @payroll/web
 e2e`. Screenshot, axe and recording scripts live outside the repo.
 
+## Sign-in and the person menu (demo/sign-in.ts, shell/SignIn.tsx)
+
+- **First screen:** "Sign in to Zarqan Demo Bank", demo sign-in, no
+  password. Cards for the five people of the story (Fatima Al Ketbi,
+  HR manager; Khalid Al Nuaimi, General manager; Vikram Rao, IT
+  manager; Arjun Menon, team manager; Jose Reyes, employee) and "Other
+  staff" (three of Arjun Menon's other reports, signed in as employees:
+  `otherStaff`). Each card: avatar, name, job, grade, role. Picking one
+  sets the role and the identity (`withMe` makes "me" that person).
+  Cards rise in on the motion tokens; reduced motion shows them still.
+- **Kept:** localStorage `signedIn` = a role word ("hr", "gm", "it",
+  "manager", "employee") or a staff person's id. The story stays in
+  memory: Sign out keeps it (the next person picks it up), a reload
+  starts it again but keeps who is signed in.
+- **Deep links:** signed out, any hash shows sign-in first; the hash is
+  left alone, so the page opens once someone signs in. A page the person
+  may not open says whose it is ("This page is for HR") with "Request
+  access or a role change" (staff) and Back to Home.
+- **Top bar:** "Signed in as <name>". The person menu: the person and
+  job, Profile, Request access or a role change (staff), Access requests
+  to sign, Sign out, then "Demo: switch person" with the five people.
+  Every in-page shortcut reads "Demo: switch to <name>, <job>".
+- **Access or role change:** signed by the line manager, HR, then IT
+  (`demo/access-chain.ts`, fixed until the who-signs table lands: pass
+  its stages to `accessSigners`). The next signer sees it in their
+  decisions (approval kind "access"), on `#/home/sign` and on the access
+  queue; each signature is an audit entry with the person's name.
+- **e2e:** `playwright.config.ts` seeds `signedIn=hr` beside `opening`
+  for every spec. Specs open the person menu with `/Signed in as/` and
+  pick a `menuitemradio` by role word, as before.
+  `e2e/sign-in-access.spec.ts` starts signed out.
+
 ## The opening (first load for HR and GM; #/welcome to replay)
 
-- **When:** plays once by itself at the first load of the demo, for HR
-  and the GM, on a laptop only (fine pointer with hover, 1024 px wide
+- **When:** plays once by itself at the first load of the demo (or
+  right after signing in, when signed out), for HR and the GM, on a laptop only (fine pointer with hover, 1024 px wide
   or more), with motion allowed and WebGL. It plays over Home, which
   waits underneath (inert) and shows as the film fades. A deep link
   (any hash but Home) never plays it. "Seen" is kept in localStorage
@@ -691,8 +723,9 @@ e2e`. Screenshot, axe and recording scripts live outside the repo.
   shows the five scenes as one still, composed page with a Skip.
 - **Colours:** ink, paper and the cool greys only (`--color-cine-*`).
   No pointer tilt or parallax; the camera drifts with the story only.
-- **e2e:** `playwright.config.ts` seeds "seen" for every spec;
-  `e2e/opening.spec.ts` clears it to play the film.
+- **e2e:** `playwright.config.ts` seeds "seen" and `signedIn=hr` for
+  every spec; `e2e/opening.spec.ts` keeps only `signedIn` to play the
+  film, and signs in from the sign-in screen once.
 
 ### Known problems (2026-11-26, branch cine2)
 

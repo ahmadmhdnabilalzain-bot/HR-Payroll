@@ -22,7 +22,8 @@ authority. Say "as we read the law" and "we will confirm".
 1. Open the demo link in Chrome or Safari on the laptop, in a fresh
    window (a new private window is best). Reload once so the story starts
    fresh. Check the top left says "MubinFlow demo: fictional data".
-   The opening film plays once per browser, at the first load, and only on
+   The opening film plays once per browser, after the first sign-in as
+   HR or the General manager, and only on
    a laptop with a mouse, a wide window and WebGL. "Skip" is visible the
    whole time: use it if the room is waiting; it lands on Home. If you
    already saw it on this browser, it will not play again: use a fresh
@@ -30,6 +31,12 @@ authority. Say "as we read the law" and "we will confirm".
    opening" (offered to the HR manager and the General manager). On the
    phones there is no film at the first load; a replay there shows a
    still picture instead.
+   **First step: sign in as Fatima Al Ketbi (HR manager).** The demo
+   opens on "Sign in to Zarqan Demo Bank" (demo sign-in: no password
+   needed). Click "Fatima Al Ketbi, HR manager". The film plays after
+   this click. From then on the top bar says "Signed in as Fatima
+   Al Ketbi"; every switch in this script is the person menu (the round
+   initials, top right), section "Demo: switch person".
 2. Make sure the theme is light (the sun and moon button, top right).
 3. Zoom the browser to 110% or 125% if the room is large (Cmd and +).
 4. Keep the offline file (mubinflow-demo.html) on the laptop desktop. It
@@ -43,7 +50,9 @@ authority. Say "as we read the law" and "we will confirm".
 
 "Open the link on your phone. Your phone has its own copy of the demo, so
 tap anything you like. Nothing you do reaches my screen and nothing is
-saved. To change who you are, tap the round initials at the top right."
+saved. It starts by asking who you are: pick a person, no password. To
+change who you are, tap the round initials at the top right, then 'Demo:
+switch person', or 'Sign out' to pick again."
 
 ## 60-second recovery card
 
@@ -53,9 +62,12 @@ saved. To change who you are, tap the round initials at the top right."
 - **A screen looks wrong, blank or stuck:** reload. The story restarts at
   step 1; the two bank details take about 30 seconds to redo. Esc closes
   any panel.
-- **Wrong person on screen:** the round initials, top right, switch role.
-  Pick the role the step names. A page the new role may not see opens that
-  role's Home: that is the design.
+- **Wrong person on screen:** the round initials, top right, then "Demo:
+  switch person". Pick the person the step names. A page the new person
+  may not see opens their Home: that is the design.
+- **The sign-in screen shows:** someone pressed "Sign out" (or it is a
+  fresh browser). Click "Fatima Al Ketbi, HR manager"; the story so far
+  is kept until a reload.
 - **Showing amounts is a problem** (screen-sharing, a visitor behind
   you): the "Hide amounts" button in the top bar masks every figure.
   Press it again to show them.
@@ -167,8 +179,8 @@ story restarts at step 1 (about 30 seconds to catch up).
 ## Step 3. Switch to the General Manager and sign off (5:00 to 7:00)
 
 **Click.**
-1. Top right, "Viewing as HR manager". Choose "General manager, Khalid Al
-   Nuaimi".
+1. Top right, "Signed in as Fatima Al Ketbi". Under "Demo: switch
+   person" choose "General manager, Khalid Al Nuaimi".
 2. Click "Sign off October pay".
 
 **They see.** As the GM, Home reads "October pay waits for your sign-off".
@@ -188,7 +200,7 @@ run page records the sign-off with name, role and date.
 
 **If it goes wrong.** If "Sign off October pay" is missing, a bank detail
 is still open: switch back to HR manager and finish step 2. If the role
-menu does not open, press Esc and click "Viewing as" again.
+menu does not open, press Esc and click "Signed in as" again.
 
 ## Step 4. The salary file (7:00 to 9:00)
 
@@ -263,12 +275,12 @@ phone at the same time (round initials, top right, then "Employee").
 Their phone does not talk to the laptop: each device has its own copy.
 
 **Click.**
-1. "Viewing as", then "Employee, Jose Reyes".
+1. Person menu ("Signed in as", top right), "Demo: switch person", then "Employee, Jose Reyes".
 2. "Request leave". Leave the defaults (Annual leave, 16 Nov to 17 Nov,
    Travel). Click "Send request".
-3. "Viewing as", then "Team manager, Arjun Menon".
+3. Person menu ("Signed in as", top right), "Demo: switch person", then "Team manager, Arjun Menon".
 4. On Jose Reyes's row, click "Book".
-5. "Viewing as", then "Employee" again, to show the result.
+5. Person menu ("Signed in as", top right), "Demo: switch person", then "Employee" again, to show the result.
 
 **They see.** The employee's Home: "Your October pay arrives on 30 Oct.",
 net pay AED 12,450.00, "Annual leave left: 22½ days left". The form shows
@@ -289,14 +301,26 @@ Two people in the same team asked for 16 and 17 November.
 
 **If it goes wrong.** If "Request leave" says the dates overlap, change the
 first day to 23 November. If the request does not appear for Arjun
-Menon, you are probably viewing as someone else: check "Viewing as". On a
+Menon, you are probably signed in as someone else: check "Signed in as". On a
 phone, Safari can reload a tab left in the background, which resets the
 demo; that is expected.
+
+**OPTIONAL extra: an employee asks for a role.** As "Employee, Jose
+Reyes", open the person menu and choose "Request access or a role
+change". Click the button of the same name, pick a role, type why, "Send
+request": it reads "Waiting for Arjun Menon, Operations manager (Line
+manager), step 1 of 3". Switch to "Team manager, Arjun Menon", person menu,
+"Access requests to sign", "Sign". Then "HR manager" (it is also in her
+Home decisions) and "IT manager" the same way. Reports, Audit trail shows
+one line per signature, each with the person's name and job. Say: "Nobody
+gives themselves a role. The line manager, HR and IT each sign, and the
+trail shows who." If an employee opens an HR link, the page says "This
+page is for HR" with the same request button.
 
 ## Step 7. IT manager view (15:00 to 19:00)
 
 **Click.**
-1. "Viewing as", then "IT manager, Vikram Rao".
+1. Person menu ("Signed in as", top right), "Demo: switch person", then "IT manager, Vikram Rao".
 2. On Home, on the "Audit chain" card, click "Check the chain".
 3. Top bar "Setup", then "Access and sign-off" (it opens Users). Click
    the tab "Roles", then the tab "Duties".
@@ -352,7 +376,7 @@ working as designed: switch to HR manager.
 ## Step 8. Menu panels and Cmd K (19:00 to 21:00)
 
 **Click.**
-1. "Viewing as", then "HR manager".
+1. Person menu ("Signed in as", top right), "Demo: switch person", then "HR manager".
 2. Top bar "People": a panel opens with short groups. Esc. Then "Time",
    then "Pay", the same way.
 3. Press Cmd and K together (Ctrl and K on Windows). Type "James". Press
@@ -397,7 +421,7 @@ minutes).**
 3. People, then "Hiring budget": "First-year budget AED 1,395,284.67",
    "Committed AED 340,659.67", "Offered AED 759,600.00", "Left AED
    295,025.00", one row per budgeted position.
-4. Optional: "Viewing as", then "General manager". His "To do" on Home
+4. Optional: Person menu ("Signed in as", top right), "Demo: switch person", then "General manager". His "To do" on Home
    lists "Sign off the hiring request for Payments officer" (the one HR
    just sent), then "Sign off the hiring request for AML analyst" and
    "Sign off a budget change for Relationship manager". Then switch back
