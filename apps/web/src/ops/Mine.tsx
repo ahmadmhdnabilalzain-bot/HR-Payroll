@@ -18,6 +18,7 @@ import {
   weekPublished,
 } from "./model";
 import {
+  deadlineText,
   dueOf,
   ItemLink,
   PhaseStatus,
@@ -147,7 +148,7 @@ export function MySchedule() {
                     data-today={c.date === t.asOf}>
                     {can ? (
                       <button type="button"
-                        className={`${s.cellBtn} ${s.item} ${s.wide}`}
+                        className={`${s.item} ${s.itemBtn}`}
                         aria-label={`${dayText(c.date, who.lang)}, ` +
                           `${shiftWords(c)}. Ask for a swap`}
                         onClick={() => setAsk(c)}>{body}</button>
@@ -220,7 +221,7 @@ export function MyTasks(p: { rest: string[] }) {
           { key: "s", label: "Status", render: (x) => (
             <PhaseStatus phase={x.phase} />) },
           { key: "d", label: "Deadline", render: (x) =>
-            `${dueOf(x, t.asOf)}, ${dayText(x.dueDate, who.lang)}` },
+            deadlineText(x, t.asOf, who.lang) },
           { key: "g", label: "Given by", render: (x) =>
             x.assignerId === who.me ? "You" : who.name(x.assignerId) },
         ]}

@@ -9,6 +9,7 @@ import { useTimeData, useWho } from "../time/shared";
 import { daysFrom } from "../tasks/model";
 import { tasksOf, teamToday, type PersonToday } from "./model";
 import {
+  deadlineText,
   dueOf,
   ItemLink,
   PhaseStatus,
@@ -258,7 +259,7 @@ export function Tasks(p: { rest: string[] }) {
           { key: "s", label: "Status", render: (x) => (
             <PhaseStatus phase={x.phase} />) },
           { key: "d", label: "Deadline", render: (x) =>
-            `${dueOf(x, t.asOf)}, ${dayText(x.dueDate, who.lang)}` },
+            deadlineText(x, t.asOf, who.lang) },
         ]}
         empty="No tasks here. Pick another filter or clear the search." />
       <TaskSheet id={p.rest[1]} back={hrefOf("time-off", "tasks")}

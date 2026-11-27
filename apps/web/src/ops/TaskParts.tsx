@@ -10,6 +10,7 @@ import { useToast } from "../ui/Toast";
 import { useTimeData, useWho } from "../time/shared";
 import { tasksOf, type PersonToday, type TaskView } from "./model";
 import {
+  deadlineText,
   dueOf,
   ItemLink,
   linkHref,
@@ -69,8 +70,8 @@ export function TaskDetail(p: { task: TaskView }) {
     <div className={s.drawer}>
       <p className={`${s.itemEnd} ${s.start}`}>
         <PhaseStatus phase={x.phase} />
-        <span className={s.muted}>{dueOf(x, t.asOf)},{" "}
-          {dayText(x.dueDate, who.lang)}</span>
+        <span className={s.muted}>{deadlineText(x, t.asOf, who.lang)}
+        </span>
       </p>
       <p className={s.muted}>For {who.name(x.assigneeId)}. Given by{" "}
         {who.name(x.assignerId)}, {who.jobOf(x.assignerId)}.</p>

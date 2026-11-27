@@ -5,7 +5,9 @@ import type { DemoState, Section } from "../demo/state";
 import type { TaskLinkType } from "../demo/tasks-state";
 import { mayOpen } from "../nav/registry";
 import type { Tone } from "../people/words";
-import { dueWords, type TaskPhase } from "../tasks/model";
+import { daysFrom, dueWords, type TaskPhase } from "../tasks/model";
+import type { Lang } from "../i18n/types";
+import { dayText } from "../people/words";
 import { Status } from "../time/shared";
 import type { Presence, TaskView } from "./model";
 import s from "./ops.module.css";
@@ -89,6 +91,19 @@ export function linkHref(role: DemoState["role"], l: { type: string;
 export function linkWords(l: TaskView["linkedTo"]): string | null {
   if (l === null || l.label === "") return null;
   return `${l.type === "goal" ? "Goal" : "Project"}: ${l.label}`;
+}
+
+/** "Today", "Tomorrow, 28 October", "2 days overdue, 25 October". */
+export function deadlineText(t: TaskView, asOf: string, lang: Lang)
+  : string {
+  const day = dayText(t.dueDate, lang);
+  const n = daysFrom(asOf, t.dueDate);
+  if (n === 0) return `Today, ${day}`;
+  if (n === 1) return `Tomorrow, ${day}`;
+  if (n < 0 && t.phase !== "done") {
+    return `${-n} ${n === -1 ? "day" : "days"} overdue, ${day}`;
+  }
+  return day;
 }
 
 export const dueOf = (t: TaskView, asOf: string): string =>
