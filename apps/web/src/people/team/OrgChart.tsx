@@ -61,10 +61,11 @@ export function OrgChart(q0: { focus?: string | undefined }) {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
   const filtered = words.length > 0 || dept !== "" || grade !== "" ||
     place !== "";
+  const hay = (n: OrgChartNode): string => [n.name, n.title,
+    n.departmentText, data.grades.of(n.employeeId)?.code ?? ""].join(" ")
+    .toLowerCase();
   const hit = (n: OrgChartNode): boolean => words.every((w) =>
-    `${n.name} ${n.title} ${n.departmentText} ` +
-    `${data.grades.of(n.employeeId)?.code ?? ""}`.toLowerCase()
-      .includes(w)) && (dept === "" || n.departmentText === dept) &&
+    hay(n).includes(w)) && (dept === "" || n.departmentText === dept) &&
     (grade === "" || String(n.grade) === grade) &&
     (place === "" || n.locationText === place);
   const path = new Set(focus === null ? [] : pathOf(focus));
@@ -81,7 +82,7 @@ export function OrgChart(q0: { focus?: string | undefined }) {
     setFocus(me);
   };
   const nodes = [...all.values()].map((x) => x.node);
-  const opts = (xs: string[]) => [{ value: "", label: G.org.any },
+  const opts = (xs: string[], any: string) => [{ value: "", label: any },
     ...[...new Set(xs)].sort().map((v) => ({ value: v, label: v }))];
   const keep = useMemo(() => {
     if (!filtered) return null;
@@ -171,11 +172,13 @@ export function OrgChart(q0: { focus?: string | undefined }) {
       </div>
       <div className={s.filters} role="group" aria-label={G.org.filters}>
         <Picker label={G.org.dept} value={dept} onChange={setDept}
-          options={opts(nodes.map((n) => n.departmentText))} />
+          options={opts(nodes.map((n) => n.departmentText),
+            G.org.anyDept)} />
         <Picker label={G.org.place} value={place} onChange={setPlace}
-          options={opts(nodes.map((n) => n.locationText))} />
+          options={opts(nodes.map((n) => n.locationText),
+            G.org.anyPlace)} />
         <Picker label={G.org.grade} value={grade} onChange={setGrade}
-          options={[{ value: "", label: G.org.any },
+          options={[{ value: "", label: G.org.anyGrade },
             ...data.grades.ladder().map((g) => ({ value: String(g.grade),
               label: g.display.title }))]} />
       </div>
@@ -272,7 +275,7 @@ function Person(p: { n: OrgChartNode; depth: number; place: string | null;
         : <button type="button" className={s.person} {...marks}
           onClick={() => p.onRole(n.employeeId)}>{body}</button>}
       <button type="button" className={s.info}
-        aria-label={fill(G.role.openFor, { title: `${n.title} (${n.name})` })}
+        aria-label={fill(G.role.openFor, { name: n.name })}
         onClick={() => p.onRole(n.employeeId)}>
         <Icon name="info" size={16} />
       </button>

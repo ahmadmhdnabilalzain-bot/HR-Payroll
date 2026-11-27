@@ -20,7 +20,7 @@ export function GradeChip(p: { id: string | null | undefined;
   return (
     <span className={`${s.chip} ${p.className ?? ""}`} title={g.text}
       data-grade={g.code}>
-      <span className="visually-hidden">Grade </span>
+      <span className="visually-hidden">{" Grade "}</span>
       {g.code}
       <span className="visually-hidden">, {g.levelName}</span>
     </span>
@@ -52,7 +52,7 @@ export function ReportsToLine(p: { id: string | null | undefined;
     : <a href={personHref(canSee(data, state, id), id)}>{name}</a>;
   return (
     <p className={`${s.line} ${p.className ?? ""}`} data-reports-to="">
-      <span>Reports to</span>
+      <span>Reports to</span>{" "}
       {r.manager === null ? <span>{r.managerText}</span> : (
         <span>
           {who(r.manager.employeeId, r.manager.name)}
@@ -60,6 +60,7 @@ export function ReportsToLine(p: { id: string | null | undefined;
           {`, ${r.manager.title}`}
         </span>
       )}
+      {r.dotted !== null && " "}
       {r.dotted !== null && (
         <span data-dotted="">
           {"· Dotted line to "}

@@ -36,7 +36,7 @@ import {
 import p from "./page.module.css";
 import s from "./Profile.module.css";
 import { Avatar } from "../ui/Avatar";
-import { GradeChip } from "../ui/GradeChip";
+import { GradeChip, ReportsToLine } from "../ui/GradeChip";
 import { Kpis, Reporting } from "./Reporting";
 import { MoreMenu, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
@@ -84,6 +84,7 @@ export function Profile(q: { id: string }) {
                   {statusLong(x, t, lang)}
                 </span>)}
             </>}
+            meta={<ReportsToLine id={x.id} />}
             actions={<Actions person={x} />} />
         </div>
         <Summary person={x} />
