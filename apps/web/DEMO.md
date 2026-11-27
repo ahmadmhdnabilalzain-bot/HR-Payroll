@@ -216,6 +216,88 @@ plain hyphen (`lib/csv`).
 package. Never write "compliant", "approved", "certified" or
 "guaranteed" (`tests/unit/demo-copy.test.ts`).
 
+## PDF documents (stable API, `src/pdf/`)
+
+Every document the demo shows can be saved as a real PDF file
+(`application/pdf`, made in the browser as a Blob; nothing is sent
+anywhere). One generator, no outside library: the writer and its
+Helvetica metrics load in their own chunk on the first click (the
+offline single file inlines it). Latin text only (Arabic is hidden).
+
+```ts
+import { DownloadPdf, usePdfDoc, type PdfDoc } from "../pdf";
+
+type PdfCell = Cell; // string | number | { fils; signed? } (lib/csv)
+interface PdfTable {
+  columns: string[];
+  rows: PdfCell[][];
+  /** Per column; numbers and amounts default to "end". */
+  align?: ("start" | "end")[];
+  /** Bold under a rule (a report's total row). */
+  total?: PdfCell[];
+}
+interface PdfSection {
+  heading?: string;
+  paragraphs?: string[];
+  table?: PdfTable;
+  kvs?: [string, PdfCell][];
+}
+interface PdfSigner {
+  name: string; role: string;
+  /** ISO date ("2026-10-27") or display text. */
+  signedOn: string;
+  /** Draw the company stamp beside the signature. */
+  stamp?: boolean;
+}
+interface PdfDoc {
+  kind: "report" | "letter" | "payslip" | "statement" | "list";
+  title: string;
+  subtitle?: string;
+  /** "RPT-2026-1027-001"; worked out from kind and title if left out. */
+  reference?: string;
+  meta?: [string, PdfCell][];
+  sections: PdfSection[];
+  signers?: PdfSigner[];
+  /** A4 landscape for wide tables (default portrait). */
+  landscape?: boolean;
+  /** Masks every amount inside the file as "AED ••••••". */
+  hideAmounts?: boolean;
+  /** The letter's own code (letterCodeOf(letterId, employeeId)) so
+   * it resolves on the verification page; worked out otherwise. */
+  verification?: string;
+  /** Letters: the addressee block under the letterhead. */
+  to?: string[];
+  /** ISO; default the demo clock (2026-10-27). */
+  generatedOn?: string;
+}
+
+buildPdf(doc: PdfDoc): Promise<Blob>        // lazy chunk
+downloadPdf(doc: PdfDoc, filename?: string): Promise<void>
+usePdfDoc(doc: PdfDoc): PdfDoc   // hideAmounts OR the viewer's rule
+<DownloadPdf doc={doc | () => doc} filename? />
+```
+
+- Every file carries the letterhead (Zarqan Demo Bank, a fictional
+  address, the vector mark, a thin rule), the title and reference,
+  "Generated 27 October 2026" (the demo clock), "Page n of N",
+  "Fictional demo data" and a verification code in the letters'
+  scheme (`letterCodeOf`, "VL-XXXX-XXXX"), on A4 with 20 mm margins.
+  Tables run over pages with the header row repeated; amounts are
+  right aligned in tabular digits with the true minus (U+2212).
+- **Hidden amounts and the IT role apply inside the file.** Always go
+  through `<DownloadPdf>` or `usePdfDoc` (they OR in
+  `amountsHidden(state)`, never override it to false); call
+  `buildPdf` directly only in tests. Money cells become
+  "AED ••••••" and every string is run through `maskMoney`.
+- **Figures come from the screen's own model** (the rows a report
+  draws, the payslip lines), never typed into the doc.
+- `ReportPage` builds its PDF from its own columns, rows, total and
+  figure (a `pdf` prop adds sections or sets `landscape`); every
+  report on the template gets "Download PDF" in its head.
+- Letters (bb1's template editor): pass `kind: "letter"`, `to`,
+  the body as `paragraphs`, `signers` (with `stamp: true` for the
+  company stamp) and the letter's `verification` code.
+
 ## For builders of area packages (WP2 to WP10)
 
 The shell follows `docs/design/2026-11-26-navigation-map.md`. Each
