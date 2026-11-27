@@ -12,6 +12,7 @@ import { formatDayMonth } from "../i18n/format";
 import type { StatusTone } from "../ui/templates";
 import { BANK_CODES, bankItemId, issueItemId } from "./ids";
 import type { ItemType } from "./link";
+import { anomaly, leave, leaveOfApproval } from "./more";
 
 /**
  * The item page as plain data (item1): what an item is, why it
@@ -43,7 +44,9 @@ export type FixAction =
   | { kind: "enter-iban"; employeeId: string }
   | { kind: "resolve"; issueId: string; how: Resolution; label: string }
   | { kind: "reopen"; issueId: string }
-  | { kind: "decide"; approval: Approval };
+  | { kind: "decide"; approval: Approval }
+  | { kind: "check-mark"; id: string; employeeId: string }
+  | { kind: "check-unmark"; id: string; employeeId: string };
 
 export interface ItemView {
   type: ItemType;
@@ -105,9 +108,10 @@ const APPROVAL_KIND: Record<Approval["kind"], DutyKind> = {
   overtime: "overtime",
 };
 
-const day = (iso: string): string => formatDayMonth(iso.slice(0, 10), "en");
+export const day = (iso: string): string =>
+  formatDayMonth(iso.slice(0, 10), "en");
 
-function daysBetween(from: string, to: string): number {
+export function daysBetween(from: string, to: string): number {
   const t = (x: string): number => Date.UTC(Number(x.slice(0, 4)),
     Number(x.slice(5, 7)) - 1, Number(x.slice(8, 10)));
   return Math.round((t(to) - t(from)) / 86400000);
@@ -121,7 +125,8 @@ export function canonical(type: ItemType, id: string, c: ItemCtx):
   { type: ItemType; id: string } {
   const all = [...c.base.issues(), ...c.d.issues()];
   if (type === "pay-issue") {
-    const i = all.find((x) => x.id === id || issueItemId(x) === id);
+    const i = all.find((x) => x.id === id || issueItemId(x) === id ||
+      `${x.code}:${x.employeeId ?? x.subjectId}` === id);
     if (i?.code === "DOCUMENT_EXPIRING" && i.subjectId !== null) {
       return { type: "expiry", id: i.subjectId };
     }
@@ -130,9 +135,13 @@ export function canonical(type: ItemType, id: string, c: ItemCtx):
   if (type === "document" && c.d.documents().some((x) => x.id === id)) {
     return { type: "expiry", id };
   }
-  if ((type === "leave" || type === "expense" || type === "overtime") &&
+  if ((type === "expense" || type === "overtime") &&
     approvalItems(c.d, c.s).some((a) => a.id === id)) {
     return { type: "decision", id };
+  }
+  if (type === "decision" || type === "leave") {
+    const lr = leaveOfApproval(id, c);
+    if (lr !== null) return { type: "leave", id: lr };
   }
   if (type === "notification" || type === "task") {
     const src = type === "task"
@@ -162,7 +171,7 @@ export function sourceItem(src: { kind: string; id: string }, c: ItemCtx):
 }
 
 /** Who stands behind a role for this item (null: the role only). */
-function partyOf(role: DutyRole, c: ItemCtx, personId: string | null):
+export function partyOf(role: DutyRole, c: ItemCtx, personId: string | null):
   Party {
   const p = c.d.people.personas();
   const who = role === "hr" ? p.hrId : role === "gm" ? p.gmId
@@ -172,7 +181,7 @@ function partyOf(role: DutyRole, c: ItemCtx, personId: string | null):
   return { role, roleText: c.items.roleText[role], personId: who };
 }
 
-function parties(kind: DutyKind, c: ItemCtx, personId: string | null,
+export function parties(kind: DutyKind, c: ItemCtx, personId: string | null,
   amount: Fils | null): { owner: Party[]; informed: Party[] } {
   return { owner: c.items.owners(kind, amount).map((r) =>
     partyOf(r, c, personId)),
@@ -182,7 +191,7 @@ function parties(kind: DutyKind, c: ItemCtx, personId: string | null,
 }
 
 /** The trail lines about this item, plus its next steps in full. */
-function historyOf(type: ItemType, id: string, c: ItemCtx,
+export function historyOf(type: ItemType, id: string, c: ItemCtx,
   match?: (e: TrailEntry) => boolean): HistoryLine[] {
   const trail = c.items.trail(c.s.auditAdded).filter((e) =>
     !e.action.startsWith("item.") && ((e.subject.item?.type === type &&
@@ -207,7 +216,7 @@ function stepLine(c: ItemCtx): (x: ItemStep) => HistoryLine {
 }
 
 /** Other entries about the same person: earlier occurrences. */
-function previousOf(personId: string | null, type: ItemType, id: string,
+export function previousOf(personId: string | null, type: ItemType, id: string,
   c: ItemCtx): HistoryLine[] {
   if (personId === null) return [];
   return c.items.trail(c.s.auditAdded).filter((e) =>
@@ -445,7 +454,9 @@ export function itemView(type: ItemType, id: string, c: ItemCtx):
   const v = to.type === "pay-issue" ? payIssue(to.id, c)
     : to.type === "decision" ? decision(to.id, c)
       : to.type === "expiry" ? expiry(to.id, c)
-        : generic(to.type, to.id, c);
+        : to.type === "leave" ? leave(to.id, c)
+          : to.type === "anomaly" ? anomaly(to.id, c)
+            : generic(to.type, to.id, c);
   // Opened from a task or a notification: its own screen is the place
   // the work is done for this viewer (the employee's own documents).
   const from = type === "task"

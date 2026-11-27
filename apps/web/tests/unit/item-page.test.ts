@@ -108,4 +108,27 @@ describe("the item page model", () => {
       .toMatch(/Taxi/);
     expect(itemView("letter", "nope", ctx(hr))).toBeNull();
   });
+
+  it("opens a leave decision as the leave, owned by the approver", () => {
+    const v = itemView("decision", "ap-002", ctx(hr))!;
+    expect(v.type).toBe("leave");
+    expect(v.owner[0]!.personId).toBe("emp-016");
+    const mgr: DemoState = { ...INITIAL, role: "manager" };
+    const m = itemView("decision", "ap-002", ctx(mgr))!;
+    expect(mayView(m, "manager", ctx(mgr))).toBe(true);
+    expect(m.actions[0]?.kind).toBe("decide");
+  });
+
+  it("opens an anomaly finding and records its mark", () => {
+    const f = base.checks.anomalies([]).findings[0]!;
+    let s = run(hr, { type: "check-mark", id: f.id,
+      employeeId: f.employeeId, note: { mark: "reviewed", by: "emp-028",
+        role: "hr", on: "2026-10-27" } });
+    const v = itemView("anomaly", f.id, ctx(s))!;
+    expect(v.status.word).toBe("Reviewed");
+    expect(v.history.some((h) => /marked a check/.test(h.text)))
+      .toBe(true);
+    s = { ...s, role: "it" };
+    expect(mayView(v, "it", ctx(s))).toBe(false);
+  });
 });

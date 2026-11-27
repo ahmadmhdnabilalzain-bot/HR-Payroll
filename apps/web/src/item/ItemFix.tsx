@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { decideAction, mayDecide, undoAction } from "../demo/approvals";
 import { useDemo } from "../demo/state";
+import { personFor } from "../demo/time-off";
 import { IbanForm } from "../home/IbanForm";
 import { useSaveIban } from "../home/useSaveIban";
 import { useLocale } from "../i18n/LocaleProvider";
@@ -56,6 +57,9 @@ function mayAct(v: ItemView, ctx: ItemCtx, role: string): boolean {
   if (a.kind === "decide") {
     return mayDecide(ctx.d, role as never, a.approval);
   }
+  if (a.kind === "check-mark" || a.kind === "check-unmark") {
+    return role === "hr" || role === "gm";
+  }
   return role === "hr";
 }
 
@@ -96,6 +100,28 @@ function Act(p: { a: FixAction; v: ItemView; ctx: ItemCtx }) {
       <button type="button" className={`${b.btn} ${b.secondary}`}
         onClick={() => dispatch({ type: "reopen", id: a.issueId })}>
         Reopen</button>
+    );
+    case "check-mark": return (
+      <>
+        {(["reviewed", "expected"] as const).map((mark) => (
+          <button key={mark} type="button" className={`${b.btn} ${
+            mark === "reviewed" ? b.primary : b.secondary}`}
+          onClick={() => {
+            dispatch({ type: "check-mark", id: a.id,
+              employeeId: a.employeeId, note: { mark, by: personFor(ctx.d,
+                state.role), role: state.role,
+              on: ctx.d.payCalendar().asOf } });
+            toast.show(`Marked ${name} as ${mark}`, () => dispatch({
+              type: "check-unmark", id: a.id, employeeId: a.employeeId }));
+          }}>{mark === "reviewed" ? "Mark reviewed"
+              : "Mark as expected"}</button>
+        ))}
+      </>
+    );
+    case "check-unmark": return (
+      <button type="button" className={`${b.btn} ${b.secondary}`}
+        onClick={() => dispatch({ type: "check-unmark", id: a.id,
+          employeeId: a.employeeId })}>Take back the mark</button>
     );
     case "decide": {
       const go = (verdict: "approve" | "decline"): void => {

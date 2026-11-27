@@ -124,7 +124,7 @@ function Facts(p: { v: ItemView; name: string | null;
   return (
     <ul className={s.facts} aria-label="About this item">
       <li>{v.typeLabel}</li>
-      {v.severity !== null && (
+      {v.severity !== null && v.severity.word !== v.status.word && (
         <li><StatusPill tone={v.severity.tone}>{v.severity.word}
         </StatusPill></li>
       )}

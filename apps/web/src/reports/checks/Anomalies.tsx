@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { itemHref } from "../../item/link";
 import type { AnomalyFinding } from "../../demo/data/checks-types";
 import { hrefOf } from "../../demo/route";
 import { useDemo, type DemoState } from "../../demo/state";
@@ -64,7 +65,7 @@ export function AnomaliesScreen() {
         rows={rows} rowKey={(r) => r.id}
         searchText={(r) => `${r.name} ${r.departmentText} ${r.ruleLabel} ` +
           r.what}
-        rowHref={(r) => hrefOf("people", r.employeeId)}
+        rowHref={(r) => itemHref("anomaly", r.id)}
         segments={[
           { id: "all", label: "All", match: () => true },
           { id: "open", label: "To check", match: (r) => r.note === null },

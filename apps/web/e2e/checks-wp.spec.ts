@@ -13,14 +13,14 @@ async function asRole(page: Page, name: string): Promise<void> {
   await page.getByRole("menuitemradio", { name }).click();
 }
 
-test("anomaly checks: findings link to people, marks are undoable",
+test("anomaly checks: findings open their item, marks are undoable",
   async ({ page }) => {
     await page.goto("/#/reports/anomalies");
     await expect(page.getByRole("heading", { level: 1,
       name: "Anomaly checks" })).toBeVisible();
     await expect(page.getByText("Nothing found").first()).toBeVisible();
     await expect(page.getByRole("link", { name: /James Whitfield/ })
-      .first()).toHaveAttribute("href", /#\/people\/emp-014/);
+      .first()).toHaveAttribute("href", /#\/item\/anomaly\/.*emp-014/);
     const row = page.getByRole("listitem").filter({
       hasText: "Kavya Iyer" }).first();
     await row.getByRole("button", { name: "Reviewed" }).click();
