@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import type { DemoData, DemoSource } from "./data/types";
+import { otherStaff, readSignedIn, withMe } from "./sign-in";
 import {
   reduceTime,
   TIME_INITIAL,
@@ -219,6 +220,10 @@ export interface DemoState
     BonusSlice, CommissionSlice, ChecksSlice, HiringSlice,
     PoliciesSlice {
   role: Role;
+  /** Someone picked a person on the sign-in screen (demo/sign-in.ts). */
+  signedIn: boolean;
+  /** One of the other staff, signed in as the employee; else null. */
+  meId: string | null;
   hideAmounts: boolean;
   /** Employee id to the IBAN a person entered (re-checked live). */
   ibans: Record<string, string>;
@@ -236,6 +241,8 @@ export interface DemoState
 
 export type Action =
   | { type: "role"; role: Role }
+  | { type: "sign-in"; role: Role; meId: string | null }
+  | { type: "sign-out" }
   | { type: "toggle-amounts" }
   | { type: "iban"; employeeId: string; value: string }
   | { type: "unset-iban"; employeeId: string }
@@ -282,7 +289,8 @@ export type Action =
   | { type: "notes-unread"; ids: string[] };
 
 export const INITIAL: DemoState = {
-  role: "hr", hideAmounts: false, ibans: {}, resolved: {}, decided: {},
+  role: "hr", signedIn: false, meId: null, hideAmounts: false, ibans: {},
+  resolved: {}, decided: {},
   focusIssue: null, sourcesOpen: false, ...LEAVE_INITIAL, ...RULES_INITIAL,
   ...ACCESS_INITIAL, ...TIME_INITIAL, ...PAPERS_INITIAL, ...TEAM_INITIAL,
   ...MOVES_INITIAL, ...PAY_INITIAL, ...SAFETY_INITIAL, ...REQUESTS_INITIAL,
@@ -315,7 +323,11 @@ function without<T>(r: Record<string, T>, key: string): Record<string, T> {
 
 export function reduce(s: DemoState, a: Action): DemoState {
   switch (a.type) {
-    case "role": return { ...s, role: a.role, eidShown: null };
+    case "role":
+      return { ...s, role: a.role, meId: null, eidShown: null };
+    case "sign-in": return { ...s, role: a.role, meId: a.meId,
+      signedIn: true, eidShown: null };
+    case "sign-out": return { ...s, signedIn: false, eidShown: null };
     case "toggle-amounts": return { ...s, hideAmounts: !s.hideAmounts };
     case "iban":
       return { ...s, ibans: { ...s.ibans, [a.employeeId]: a.value } };
@@ -493,14 +505,21 @@ export interface Demo {
   dispatch(a: Action): void;
 }
 
+/** A browser that signed in before starts signed in (sign-in.ts). */
+function signedInAtLoad(s: DemoState, src: DemoSource): DemoState {
+  const who = readSignedIn(otherStaff(src.at({})));
+  return who === null ? s : { ...s, ...who, signedIn: true };
+}
+
 const DemoContext = createContext<Demo | null>(null);
 
 /** Demo state lives in memory only: a reload starts the story again. */
 export function DemoProvider(p: { source: DemoSource;
   children: ReactNode }) {
-  const [state, rawDispatch] = useReducer(reduce, INITIAL);
-  const data = useMemo(() => p.source.at(state.ibans),
-    [p.source, state.ibans]);
+  const [state, rawDispatch] = useReducer(reduce, INITIAL,
+    (s0) => signedInAtLoad(s0, p.source));
+  const data = useMemo(() => withMe(p.source.at(state.ibans), state.meId),
+    [p.source, state.ibans, state.meId]);
   const latest = useRef({ state, data });
   latest.current = { state, data };
   /** Every action that matters also adds one entry to the audit trail

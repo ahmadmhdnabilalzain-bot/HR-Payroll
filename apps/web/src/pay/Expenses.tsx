@@ -1,3 +1,4 @@
+import { switchLabel } from "../demo/sign-in";
 import { useSwitchRole } from "../demo/actions";
 import type { Approval } from "../demo/data/types";
 import { mayDecide } from "../demo/approvals";
@@ -155,7 +156,7 @@ function ClaimPage(p: { x: ExpenseView }) {
               {a.checkerId === data.runPeople().checkerId && (
                 <button type="button" className={`${b.btn} ${b.secondary}`}
                   onClick={() => switchRole("gm")}>
-                  View as General manager</button>
+                  {switchLabel(data, "gm")}</button>
               )}
             </div>
           )}

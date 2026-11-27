@@ -1,3 +1,4 @@
+import { switchLabel } from "../demo/sign-in";
 import { useRunApproval, useSwitchRole } from "../demo/actions";
 import { isBlocking, openIssues, runApprovalId } from "../demo/derive";
 import { useDemo } from "../demo/state";
@@ -185,7 +186,7 @@ export function ApproveStep(p: { go: Go }) {
                   <button type="button"
                     className={`${b.btn} ${b.secondary} ${s.act}`}
                     onClick={() => switchRole("gm")}>
-                    {t("payrun.viewAsGm")}
+                    {switchLabel(data, "gm")}
                   </button>
                 )}
               </div>

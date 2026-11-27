@@ -1,3 +1,4 @@
+import { switchLabel } from "../../demo/sign-in";
 import { useState } from "react";
 import { hrefOf } from "../../demo/route";
 import { useSwitchRole } from "../../demo/actions";
@@ -174,7 +175,7 @@ export function LetterRecord(props: { id: string }) {
   ) : (
     <>
       <button type="button" className={`${b.btn} ${b.secondary}`}
-        onClick={() => switchRole("gm")}>View as General manager</button>
+        onClick={() => switchRole("gm")}>{switchLabel(p.data, "gm")}</button>
       <button type="button" className={`${b.btn} ${b.quiet}`}
         onClick={() => act("withdrawn", "Letter withdrawn.")}>
         Withdraw</button>

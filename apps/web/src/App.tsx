@@ -3,11 +3,12 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState }
 import { documentTitle } from "./brand";
 import { showArabic } from "./demo/flags";
 import { useRoute } from "./demo/route";
-import { useDemo } from "./demo/state";
+import { useDemo, type Role } from "./demo/state";
 import { useLocale } from "./i18n/LocaleProvider";
 import { CommandPalette, usePaletteHotkeys } from "./shell/CommandPalette";
 import { GroupTabs } from "./shell/GroupTabs";
 import { Outside } from "./shell/Outside";
+import { SignIn } from "./shell/SignIn";
 import { PhoneTabs, TopBar } from "./shell/TopBar";
 import { mayOpen } from "./nav/registry";
 import { startPrefetch } from "./demo/prefetch";
@@ -27,8 +28,13 @@ export function App() {
   const atWelcome = useWelcome();
   /* The first load plays the opening once (HR and the GM, laptops);
    * any move to a page ends it. */
-  const [first, setFirst] = useState(() =>
+  const [first, setFirst] = useState(() => state.signedIn &&
     opensAtFirstLoad(state.role, location.hash));
+  /* Signed in from the sign-in screen: the opening plays now, if it
+   * would have played at the first load (HR or the GM, laptop, Home). */
+  const signedIn = useCallback((role: Role): void => {
+    if (opensAtFirstLoad(role, location.hash)) setFirst(true);
+  }, []);
   useEffect(() => {
     if (!first) return undefined;
     markOpeningSeen();
@@ -74,6 +80,9 @@ export function App() {
     <CommandPalette open={palette} arabicShown={arabicShown}
       onClose={() => setPalette(false)} />
   );
+  if (!state.signedIn && !atWelcome) {
+    return <SignIn onSignedIn={signedIn} />;
+  }
   if (atWelcome) {
     return (
       <>

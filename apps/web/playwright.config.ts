@@ -3,8 +3,9 @@ import { defineConfig } from "@playwright/test";
 /**
  * Chromium only (the preinstalled browser; downloads are disabled).
  * The phone project is a 360 px Chromium viewport, not a WebKit preset.
- * Every spec starts with the opening already seen (it plays once, at
- * the first load); e2e/opening.spec.ts clears that to play it.
+ * Every spec starts signed in as HR (`signedIn=hr`, demo/sign-in.ts)
+ * with the opening already seen (it plays once, at the first load);
+ * e2e/opening.spec.ts clears both, signs in, and plays it.
  */
 /** E2E_BASE_URL: test an already running preview (no build, no server). */
 const BASE = process.env["E2E_BASE_URL"];
@@ -17,7 +18,8 @@ export default defineConfig({
   use: {
     baseURL: BASE ?? DEFAULT,
     storageState: { cookies: [], origins: [{ origin: BASE ?? DEFAULT,
-      localStorage: [{ name: "opening", value: "seen" }] }] },
+      localStorage: [{ name: "opening", value: "seen" },
+        { name: "signedIn", value: "hr" }] }] },
     browserName: "chromium",
     trace: "off",
   },
