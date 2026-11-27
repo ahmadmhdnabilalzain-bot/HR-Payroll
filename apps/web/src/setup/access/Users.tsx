@@ -7,7 +7,8 @@ import { useExternalUsers } from "../auditor/useExternal";
 import { Status } from "./ui";
 import s from "./access.module.css";
 
-const AREAS = ["Self-service", "People", "Operations", "Pay", "Reports", "Setup"];
+const AREAS = ["Self-service", "People", "Operations", "Pay", "Reports",
+  "Setup"];
 const base = (...r: string[]): string => hrefOf("setup", "access", ...r);
 
 const isAdmin = (d: AccessData, rolesText: string): boolean =>

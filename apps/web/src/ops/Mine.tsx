@@ -146,8 +146,8 @@ export function MySchedule() {
                   <li key={c.date} className={can ? undefined : s.item}
                     data-today={c.date === t.asOf}>
                     {can ? (
-                      <button type="button" className={`${s.cellBtn} ${s.item} ` +
-                        s.wide} aria-label={`${dayText(c.date, who.lang)}`
+                      <button type="button"
+                        className={`${s.cellBtn} ${s.item} ${s.wide}`} aria-label={`${dayText(c.date, who.lang)}`
                         + `, ${shiftWords(c)}. Ask for a swap`}
                         onClick={() => setAsk(c)}>{body}</button>
                     ) : body}
