@@ -1,4 +1,5 @@
 import type { LeaveTypeId } from "../demo/data/people-types";
+import { GradeChip, ReportsToLine } from "../ui/GradeChip";
 import { hrefOf } from "../demo/route";
 import { useDemo, type Verdict } from "../demo/state";
 import {
@@ -123,10 +124,15 @@ function Row(q: { r: RequestRow; showName: boolean; mine: boolean;
       data-state={r.state}>
       <div className={s.reqMain}>
         {q.showName && (
-          <a className={s.reqName} href={hrefOf("people", r.employeeId)}>
-            {name}
-          </a>
+          <span>
+            <a className={s.reqName} href={hrefOf("people", r.employeeId)}>
+              {name}
+            </a>
+            <GradeChip id={r.employeeId} />
+          </span>
         )}
+        {q.showName && !own && (
+          <ReportsToLine id={r.employeeId} links={false} />)}
         <span className={s.reqWhat}>
           <span>{t(TYPE[r.leaveTypeId])}</span>
           <span className={s.reqDates}>

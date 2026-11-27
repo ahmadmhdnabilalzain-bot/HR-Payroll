@@ -58,3 +58,23 @@
   font-size: var(--text-sm);
   font-weight: 600;
 }
+
+/* A face with the grade on its lower edge: in list rows the first
+ * column is not always the name (a letter's title, a loan), so the
+ * grade sits on the person's face, where it can only mean them. */
+.face {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  justify-items: center;
+  padding-block-end: 8px;
+}
+
+.onFace {
+  position: absolute;
+  inset-block-end: 0;
+  margin-inline-start: 0;
+  block-size: 18px;
+  padding-inline: 5px;
+  background: var(--color-surface);
+}

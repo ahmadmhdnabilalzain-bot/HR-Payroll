@@ -12,7 +12,7 @@ import type { MessageKey } from "../i18n/t";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { GradeChip } from "../ui/GradeChip";
+import { GradeChip, ReportsToLine } from "../ui/GradeChip";
 import s from "./Self.module.css";
 
 const STATE: Record<RequestRow["state"], MessageKey> = {
@@ -75,6 +75,8 @@ export function RequestList(p: { title: string; rows: RequestRow[];
                     {" · "}
                     {t("timeoff.workingDays", dayVars(r.halves, lang))}
                   </span>
+                  {decide && <ReportsToLine id={r.employeeId}
+                    links={false} />}
                   {decide && overlap(r) !== "" && (
                     <span className={s.meta} data-overlap="">
                       {overlap(r)}</span>

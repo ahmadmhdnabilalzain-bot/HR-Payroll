@@ -16,7 +16,9 @@ import { Sites } from "./Sites";
 export function Team(p: ViewProps) {
   const allowed = useAllowed();
   // The org chart and the company grades are for everyone (no pay).
-  if (p.rest[0] === "org") return <OrgChart focus={p.rest[1]} />;
+  if (p.rest[0] === "org") {
+    return <OrgChart key={p.rest[1] ?? ""} focus={p.rest[1]} />;
+  }
   if (p.rest[0] === "grades") return <CompanyGrades />;
   if (!allowed) return <Outside />;
   switch (p.rest[0]) {

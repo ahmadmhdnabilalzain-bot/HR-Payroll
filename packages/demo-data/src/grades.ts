@@ -368,6 +368,8 @@ export const roleProfiles = (c: DemoCompany): RoleProfile[] =>
  * ---------------------------------------------------------------- */
 
 export type KpiState = "on-track" | "at-risk" | "behind" | "none";
+/** A single goal's state: a finished goal says "Done". */
+export type GoalState = "done" | "on-track" | "at-risk" | "behind";
 
 export interface PersonKpis {
   employeeId: string;
@@ -376,22 +378,25 @@ export interface PersonKpis {
   stateText: string;
   /** "2 KPIs: 1 on track, 1 at risk". */
   summary: string;
-  goals: (GoalView & { state: Exclude<KpiState, "none">;
-    stateText: string })[];
+  goals: (GoalView & { state: GoalState; stateText: string })[];
 }
 
 /** Below this share of the target an at-risk goal is behind: about 20
  * points under the year's pace (82% of 2026 gone by 27 Oct). */
 export const BEHIND_PCT = 62;
-const KPI_WORDS: Record<KpiState, string> = { "on-track": "On track",
-  "at-risk": "At risk", behind: "Behind", none: "No KPIs set yet" };
+const KPI_WORDS: Record<KpiState | GoalState, string> = { done: "Done",
+  "on-track": "On track", "at-risk": "At risk", behind: "Behind",
+  none: "No KPIs set yet" };
 
-const goalState = (g: GoalView): Exclude<KpiState, "none"> =>
-  g.status !== "at-risk" ? "on-track"
+/** The goal screens' own status, with "at risk" split: far under the
+ * pace it reads "Behind". */
+const goalState = (g: GoalView): GoalState => g.status === "done"
+  ? "done" : g.status === "on-track" ? "on-track"
     : g.progressPct < BEHIND_PCT ? "behind" : "at-risk";
 
 /** The person's own goals this year and the overall state in words:
- * the worst of them (behind, then at risk, then on track). */
+ * the worst of them (behind, then at risk, then on track; a done goal
+ * counts as on track). */
 export function personKpis(c: DemoCompany, employeeId: string)
   : PersonKpis {
   const goals = goalViews(c, { employeeId }).filter((g) =>
@@ -402,7 +407,7 @@ export function personKpis(c: DemoCompany, employeeId: string)
   const has = (s: KpiState) => goals.some((g) => g.state === s);
   const state: KpiState = goals.length === 0 ? "none" : has("behind")
     ? "behind" : has("at-risk") ? "at-risk" : "on-track";
-  const parts = (["on-track", "at-risk", "behind"] as const)
+  const parts = (["done", "on-track", "at-risk", "behind"] as const)
     .map((s) => [s, goals.filter((g) => g.state === s).length] as const)
     .filter(([, n]) => n > 0)
     .map(([s, n]) => `${n} ${KPI_WORDS[s].toLowerCase()}`);

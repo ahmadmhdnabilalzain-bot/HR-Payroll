@@ -1,6 +1,7 @@
 import { hrefOf } from "../demo/route";
 import { useOptionalDemo } from "../demo/state";
 import { canSee } from "../demo/time-off";
+import { Avatar } from "./Avatar";
 import s from "./GradeChip.module.css";
 
 /**
@@ -86,5 +87,15 @@ export function PersonMeta(p: { id: string; name?: string }) {
       <span className={s.metaName}>{name}<GradeChip id={p.id} /></span>
       <ReportsToLine id={p.id} />
     </div>
+  );
+}
+
+/** A face with the person's grade on its lower edge (list rows). */
+export function FaceWithGrade(p: { id: string; name: string }) {
+  return (
+    <span className={s.face}>
+      <Avatar id={p.id} name={p.name} />
+      <GradeChip id={p.id} className={s.onFace} />
+    </span>
   );
 }

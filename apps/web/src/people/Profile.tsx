@@ -63,8 +63,8 @@ const VIEWS = [
   { id: "job", label: "Job and grade" },
   { id: "pay", label: "Pay" },
   { id: "documents", label: "Documents and expiries" },
-  { id: "leave", label: "Leave and attendance" },
-  { id: "requests", label: "Requests" },
+  { id: "leave", label: "Leave" },
+  { id: "requests", label: "Leave requests" },
   { id: "kpis", label: "KPIs" },
   { id: "timeline", label: "Timeline" },
 ] as const;

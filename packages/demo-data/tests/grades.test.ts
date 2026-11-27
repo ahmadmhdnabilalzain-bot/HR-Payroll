@@ -166,6 +166,13 @@ describe("a person's KPIs", () => {
       expect(k.state).toBe(has("behind") ? "behind" : has("at-risk")
         ? "at-risk" : "on-track");
       expect(k.goals.every((g) => g.kind !== "department")).toBe(true);
+      for (const g of k.goals) {
+        if (g.status === "done") expect(g.state).toBe("done");
+        if (g.status === "on-track") expect(g.state).toBe("on-track");
+        if (g.status === "at-risk") {
+          expect(["at-risk", "behind"]).toContain(g.state);
+        }
+      }
     }
     expect([...states].sort()).toEqual(["at-risk", "behind", "none",
       "on-track"]);
