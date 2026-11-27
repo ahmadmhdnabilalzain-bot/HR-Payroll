@@ -12,6 +12,11 @@ source-cited, with an open API and Arabic from the start.
 
 ## Current state
 
+- **Operations (bb4, branch bb4):** the Time word reads Operations;
+  Attendance today, Team today, Tasks, Schedules, My schedule, My
+  tasks and the shared task list slice (`apps/web/DEMO.md`, "Shared
+  task list, schedules and today").
+
 - Research, design v2 and the master feature list (38 unique items plus
   parity) are approved by the owner.
 - **Plan 1 (payroll engine) is built, reviewed and pushed.** A pure

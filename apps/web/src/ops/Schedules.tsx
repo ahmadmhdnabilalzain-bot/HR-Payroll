@@ -19,7 +19,7 @@ import {
   type SwapView,
 } from "./model";
 import { byTeam } from "./AttendanceToday";
-import { ShiftPill, shiftWords } from "./parts";
+import { ShiftPill } from "./parts";
 import { useDepts } from "./TeamToday";
 import s from "./ops.module.css";
 
@@ -287,12 +287,9 @@ function DayList(p: { date: string; rows: ScheduleRowData[];
         {onShift(p.rows, p.date)} on shift.</p>
       <ul className={s.list}>
         {items.map((x) => (
-          <li key={x.id} className={s.item}>
-            <span className={s.itemMain}>
-              <strong>{who.name(x.id)}</strong>
-              <span className={s.muted}>{shiftWords(x.cell)}</span>
-            </span>
-            <span className={s.itemEnd}><ShiftPill cell={x.cell} /></span>
+          <li key={x.id} className={s.dayItem}>
+            <strong>{who.name(x.id)}</strong>
+            <ShiftPill cell={x.cell} />
           </li>
         ))}
       </ul>

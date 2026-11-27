@@ -587,6 +587,20 @@ do not keep their own. In-app only: nothing is emailed.
 A manager sees their own team; HR and the GM see everyone; IT sees
 attendance only (no pay is on any of these pages).
 
+**Operations.** The bar word that was "Time" reads "Operations"; its
+routes stay `#/time-off/...`. Group "Today": Attendance today, Team
+today, Tasks, My tasks, Messages (bb5: the area `ops.messages` in
+`src/nav/areas/operations.ts` is `planned`; set it `live` with your
+route), Announcements (`#/home/notices`). "Clock-ins today" is the
+older attendance list (`#/time-off/attendance`). Group "Rosters" adds
+Schedules and My schedule.
+
+**Task links.** Every task row links through `ItemLink` (type `task`)
+in `src/ops/parts.tsx`, a seam with the same props as the shared
+`<ItemLink>` from the item1 package; swap the import when it lands.
+A task opens at `#/time-off/tasks/<id>` (managers, HR, GM) or
+`#/me/tasks/<id>` (everyone else).
+
 **Task shape** (`SharedTask`, `apps/web/src/demo/tasks-state.ts`):
 `id`, `title`, `assigneeId`, `assignerId`, `dueDate` (ISO),
 `status` (`"open"` or `"done"`; Overdue, Due today and On track are

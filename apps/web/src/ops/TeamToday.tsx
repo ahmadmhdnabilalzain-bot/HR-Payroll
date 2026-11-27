@@ -115,7 +115,7 @@ export function TeamToday(p: { rest: string[] }) {
                 n + r.overdue, 0), tone: "stop" as const },
               { label: "Due this week", value: week.length },
             ]} />
-            <div className={s.teams}>
+            <div className={s.four}>
               <div className={s.team}>
                 <div className={s.teamHead}><span>Now</span></div>
                 <p>{inNow} in, {late.length} late, {absent.length} absent
@@ -159,7 +159,7 @@ export function TeamToday(p: { rest: string[] }) {
               <div className={s.teams} aria-label="By department">
                 {roll.map((x) => (
                   <button key={x.id} type="button"
-                    className={`${s.team} ${s.cellBtn}`}
+                    className={`${s.team} ${s.deptBtn}`}
                     aria-pressed={d.dept === x.id}
                     onClick={() => d.setDept(d.dept === x.id ? "all"
                       : x.id)}>
@@ -201,7 +201,8 @@ export function TeamToday(p: { rest: string[] }) {
                 <span>{r.next.title}</span>
                 <span className={`${s.itemEnd} ${s.start}`}>
                   <PhaseStatus phase={r.next.phase} />
-                  <span className={s.muted}>{dueOf(r.next, t.asOf)}</span>
+                  {r.next.phase !== "due-today" && (
+                    <span className={s.muted}>{dueOf(r.next, t.asOf)}</span>)}
                 </span>
               </span>) },
         ]}
