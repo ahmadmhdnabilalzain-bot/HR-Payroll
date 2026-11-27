@@ -8,7 +8,7 @@ async function toggleAmounts(page: Page, phone: boolean): Promise<void> {
       .click();
     return;
   }
-  await page.getByRole("button", { name: /Viewing as/ }).click();
+  await page.getByRole("button", { name: /Signed in as/ }).click();
   await page.getByRole("menuitemcheckbox", { name: "Hide amounts" }).click();
   await page.keyboard.press("Escape");
 }

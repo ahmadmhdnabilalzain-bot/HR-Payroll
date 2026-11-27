@@ -39,10 +39,10 @@ test("time-pages-open-and-employee-is-turned-away", async ({ page }) => {
   for (const slug of ["attendance", "register", "register/emp-008",
     "against", "roster", "plan", "balances", "overtime/crew"]) {
     await open(page, slug);
-    await expect(page.getByText("outside your view")).toHaveCount(0);
+    await expect(page.getByText(/This page is (for |outside)/)).toHaveCount(0);
   }
   await roleAs(page, "Employee");
   await open(page, "overtime");
-  await expect(page.getByText("This page is outside your view."))
+  await expect(page.getByText(/^This page is (for |outside)/))
     .toBeVisible();
 });

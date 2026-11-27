@@ -29,7 +29,8 @@ test("letter-requested-then-signed-by-the-general-manager", async ({
   await expect(row).toBeVisible();
   await row.click();
   await expect(page.getByText("For signature").first()).toBeVisible();
-  await page.getByRole("button", { name: "View as General manager" })
+  await page.getByRole("button", { name:
+    /Demo: switch to Khalid Al Nuaimi/ })
     .click();
   await page.getByRole("button", { name: "Sign and issue" }).click();
   await expect(page.getByRole("button", { name: "Print" })).toBeVisible();

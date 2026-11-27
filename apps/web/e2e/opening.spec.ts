@@ -2,8 +2,11 @@ import { expect, test, type Page } from "@playwright/test";
 import { PRODUCT_NAME } from "../src/brand";
 
 /* The opening plays once, at the first load, so these specs start
- * from a browser that has not seen it (the config marks it seen). */
-test.use({ storageState: { cookies: [], origins: [] } });
+ * from a browser that has not seen it (the config marks it seen), but
+ * signed in as HR (the film plays after sign-in). */
+const ORIGIN = process.env["E2E_BASE_URL"] ?? "http://localhost:4173";
+test.use({ storageState: { cookies: [], origins: [{ origin: ORIGIN,
+  localStorage: [{ name: "signedIn", value: "hr" }] }] } });
 
 /** Records whether the 3D chunk (three.js, the stage) is fetched. */
 function watchStage(page: Page): () => boolean {
@@ -41,6 +44,20 @@ test.describe("laptop", () => {
     await page.reload();
     await expect(page).toHaveTitle(home);
     await expect(film(page)).toHaveCount(0);
+  });
+
+  test("plays-after-signing-in-as-hr", async ({ browser, baseURL }) => {
+    const ctx = await browser.newContext({ baseURL: baseURL ?? ORIGIN,
+      viewport: { width: 1280, height: 800 } });
+    const page = await ctx.newPage();
+    await page.goto("/");
+    await expect(film(page)).toHaveCount(0);
+    await page.getByRole("button", { name: /Sign in as Fatima Al Ketbi/ })
+      .click();
+    await expect(film(page)).toBeVisible();
+    await page.getByRole("button", { name: "Skip" }).click();
+    await expect(page).toHaveTitle(home);
+    await ctx.close();
   });
 
   test("skip-ends-it-at-once", async ({ page }) => {
@@ -95,11 +112,11 @@ test.describe("laptop", () => {
     await page.getByRole("button", { name: "Skip" }).click();
     await expect(page).toHaveTitle(home);
     await expect(page).toHaveURL(/#\/home$/);
-    await page.getByRole("button", { name: /Viewing as/ }).click();
+    await page.getByRole("button", { name: /Signed in as/ }).click();
     await page.getByRole("menuitemradio", { name: "General manager" })
       .click();
     expect(await replay()).toBe(1);
-    await page.getByRole("button", { name: /Viewing as/ }).click();
+    await page.getByRole("button", { name: /Signed in as/ }).click();
     await page.getByRole("menuitemradio", { name: /Employee/ }).first()
       .click();
     expect(await replay()).toBe(0);

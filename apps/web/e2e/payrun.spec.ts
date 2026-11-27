@@ -25,7 +25,8 @@ test("pay-run: fix both IBANs, the GM approves, the file opens",
       .toHaveCount(0);
 
     await page.goto("/#/pay-run/approve");
-    await page.getByRole("button", { name: "View as General Manager" })
+    await page.getByRole("button", { name:
+    /Demo: switch to Khalid Al Nuaimi/ })
       .click();
     await page.getByRole("button", { name: "Sign off pay run" }).click();
     await expect(page.getByText("Sign-off recorded")).toBeVisible();

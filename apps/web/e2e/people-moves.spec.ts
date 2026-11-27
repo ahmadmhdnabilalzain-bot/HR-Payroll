@@ -42,7 +42,8 @@ test("offer: sign-off goes to the General manager", async ({ page }) => {
   await page.goto("/#/people/moves/offers/offer-005");
   await page.getByRole("button", { name: /to sign off/ }).click();
   await expect(page.getByText("Waiting").first()).toBeVisible();
-  await page.getByRole("button", { name: "View as General manager" })
+  await page.getByRole("button", { name:
+    /Demo: switch to Khalid Al Nuaimi/ })
     .click();
   await page.getByRole("button", { name: "Sign off and send" }).click();
   await expect(page.getByText("With candidate")).toBeVisible();

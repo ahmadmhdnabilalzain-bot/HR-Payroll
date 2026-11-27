@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 /** E16 and X34: asking about a payslip line, asking for a report. */
 async function asRole(page: Page, name: string): Promise<void> {
-  await page.getByRole("button", { name: /Viewing as/ }).click();
+  await page.getByRole("button", { name: /Signed in as/ }).click();
   await page.getByRole("menuitemradio", { name }).click();
 }
 

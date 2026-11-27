@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 /** WP10: the inbox, Me and the IT Home, as each role uses them. */
 async function asRole(page: Page, name: string): Promise<void> {
-  await page.getByRole("button", { name: /Viewing as/ }).click();
+  await page.getByRole("button", { name: /Signed in as/ }).click();
   await page.getByRole("menuitemradio", { name }).click();
 }
 
@@ -11,7 +11,7 @@ test("employee-sends-papers-from-home-and-reads-notes", async ({ page }) => {
   await asRole(page, "Employee");
   // The bell is in the bar on a desktop and in the avatar menu on a
   // phone; either way it names the unread count.
-  const menu = page.getByRole("button", { name: /Viewing as/ });
+  const menu = page.getByRole("button", { name: /Signed in as/ });
   const bell = page.getByRole("button", { name: /Notifications, \d+ unread/ });
   await page.getByRole("heading", { level: 1 }).waitFor();
   const phone = !(await bell.isVisible());
@@ -83,7 +83,7 @@ test("deep-links-outside-the-role-are-turned-away", async ({ page }) => {
     "#/pay-run/review", "#/time-off/attendance"]) {
     await page.evaluate((h) => { location.hash = h; }, hash);
     await expect(page.getByRole("heading", { level: 1,
-      name: "This page is outside your view." })).toBeVisible();
+      name: /^This page is (for |outside)/ })).toBeVisible();
     await expect(page.getByText(/933,730\.94|938,680\.94/)).toHaveCount(0);
   }
   await page.getByRole("link", { name: "Back to Home" }).click();
@@ -103,11 +103,11 @@ test("it-manager-has-the-time-word-and-sees-attendance", async ({ page }) => {
   await page.goto("/");
   await asRole(page, "IT manager");
   await page.evaluate(() => { location.hash = "#/time-off/attendance"; });
-  await expect(page.getByText("This page is outside your view."))
+  await expect(page.getByText(/^This page is (for |outside)/))
     .toHaveCount(0);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await page.evaluate(() => { location.hash = "#/time-off/overtime"; });
-  await expect(page.getByText("This page is outside your view."))
+  await expect(page.getByText(/^This page is (for |outside)/))
     .toBeVisible();
 });
 

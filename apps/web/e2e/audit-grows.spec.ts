@@ -13,7 +13,8 @@ test("the audit trail grows with each demo action, as the IT manager sees it",
     await expect(page.getByRole("button", { name: "Enter IBAN" }))
       .toHaveCount(0);
     await page.goto("/#/pay-run/approve");
-    await page.getByRole("button", { name: "View as General Manager" })
+    await page.getByRole("button", { name:
+    /Demo: switch to Khalid Al Nuaimi/ })
       .click();
     await page.getByRole("button", { name: "Sign off pay run" }).click();
     await expect(page.getByText("Sign-off recorded")).toBeVisible();
