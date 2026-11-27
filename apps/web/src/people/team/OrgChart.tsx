@@ -1,5 +1,5 @@
 import { gsap } from "gsap";
-import { useId, useLayoutEffect, useMemo, useRef, useState,
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState,
   type KeyboardEvent, type RefObject } from "react";
 import type { OrgChartNode } from "../../demo/data/team-types";
 import { useDemo } from "../../demo/state";
@@ -11,6 +11,11 @@ import { fill, W } from "./words";
 import s from "./org.module.css";
 import { Avatar } from "../../ui/Avatar";
 import { Footnote } from "../../components/explain";
+import { canSee, personFor } from "../../demo/time-off";
+import { GradeChip } from "../../ui/GradeChip";
+import { Picker } from "../Picker";
+import { G } from "./org-words";
+import { RoleSheet } from "./RoleSheet";
 
 /** Everyone at and below a node, counting the node itself. */
 function sizeOf(n: OrgChartNode): number {
@@ -31,20 +36,55 @@ function flat(n: OrgChartNode, parent: string | null,
  * the visible rows (right opens a team, left closes it or goes up);
  * touch has 44 px targets. A search shows only the branches with a hit.
  */
-export function OrgChart() {
-  const { data } = useDemo();
+export function OrgChart(q0: { focus?: string | undefined }) {
+  const { data, state } = useDemo();
   const root = data.team.chart();
   const all = useMemo(() => flat(root, null, new Map()), [root]);
-  const [open, setOpen] = useState<Set<string>>(
-    () => new Set([root.employeeId]));
+  const me = personFor(data, state.role);
+  const pathOf = (id: string): string[] => {
+    const out: string[] = [];
+    for (let at: string | null = all.get(id)?.parent ?? null; at !== null;
+      at = all.get(at)?.parent ?? null) out.push(at);
+    return out;
+  };
+  const [focus, setFocus] = useState<string | null>(
+    () => q0.focus !== undefined && all.has(q0.focus) ? q0.focus : null);
+  const [open, setOpen] = useState<Set<string>>(() => new Set([
+    root.employeeId, ...(focus === null ? [] : pathOf(focus))]));
   const [q, setQ] = useState("");
+  const [dept, setDept] = useState("");
+  const [grade, setGrade] = useState("");
+  const [place, setPlace] = useState("");
+  const [sheet, setSheet] = useState<string | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const searchId = useId();
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const filtered = words.length > 0 || dept !== "" || grade !== "" ||
+    place !== "";
   const hit = (n: OrgChartNode): boolean => words.every((w) =>
-    `${n.name} ${n.title} ${n.departmentText}`.toLowerCase().includes(w));
+    `${n.name} ${n.title} ${n.departmentText} ` +
+    `${data.grades.of(n.employeeId)?.code ?? ""}`.toLowerCase()
+      .includes(w)) && (dept === "" || n.departmentText === dept) &&
+    (grade === "" || String(n.grade) === grade) &&
+    (place === "" || n.locationText === place);
+  const path = new Set(focus === null ? [] : pathOf(focus));
+  useEffect(() => {
+    if (focus === null) return;
+    const el = box.current?.querySelector<HTMLElement>(
+      `[data-person="${focus}"]`);
+    el?.scrollIntoView({ block: "center", behavior: "auto" });
+    el?.focus({ preventScroll: true });
+  }, [focus]);
+  const findMe = (): void => {
+    setQ(""); setDept(""); setGrade(""); setPlace("");
+    setOpen((prev) => new Set([...prev, ...pathOf(me)]));
+    setFocus(me);
+  };
+  const nodes = [...all.values()].map((x) => x.node);
+  const opts = (xs: string[]) => [{ value: "", label: G.org.any },
+    ...[...new Set(xs)].sort().map((v) => ({ value: v, label: v }))];
   const keep = useMemo(() => {
-    if (words.length === 0) return null;
+    if (!filtered) return null;
     const ids = new Set<string>();
     for (const [id, x] of all) {
       if (!hit(x.node)) continue;
@@ -52,7 +92,7 @@ export function OrgChart() {
         at = all.get(at)?.parent ?? null) ids.add(at);
     }
     return ids;
-  }, [q, all]);
+  }, [q, dept, grade, place, all]);
   const matches = keep === null ? all.size
     : [...all.values()].filter((x) => hit(x.node)).length;
   const toggle = (id: string, to?: boolean): void => {
@@ -122,15 +162,37 @@ export function OrgChart() {
             onClick={() => setOpen(new Set([root.employeeId]))}>
             {w.collapseAll}</button>
         </div>
+        {all.has(me) && (
+          <button type="button" className={`${b.btn} ${b.secondary} ${s.tall}`}
+            onClick={findMe} data-find-me="">{G.org.findMe}</button>)}
         <span className={s.count} aria-live="polite">
           {fill(w.shown, { n: matches, total: all.size })}
         </span>
       </div>
+      <div className={s.filters} role="group" aria-label={G.org.filters}>
+        <Picker label={G.org.dept} value={dept} onChange={setDept}
+          options={opts(nodes.map((n) => n.departmentText))} />
+        <Picker label={G.org.place} value={place} onChange={setPlace}
+          options={opts(nodes.map((n) => n.locationText))} />
+        <Picker label={G.org.grade} value={grade} onChange={setGrade}
+          options={[{ value: "", label: G.org.any },
+            ...data.grades.ladder().map((g) => ({ value: String(g.grade),
+              label: g.display.title }))]} />
+      </div>
+      {focus !== null && path.size > 0 && (
+        <p className={s.trail} data-trail="">
+          {fill(G.org.path, { path: [...pathOf(focus)].reverse()
+            .map((id) => all.get(id)!.node.name)
+            .concat(all.get(focus)!.node.name).join(" → ") })}
+        </p>
+      )}
       {keep !== null && matches === 0 ? (
         <div className={s.empty}>
           <p>{fill(w.none, { q: q.trim() })}</p>
           <button type="button" className={s.clear}
-            onClick={() => setQ("")}>{w.clear}</button>
+            onClick={() => {
+              setQ(""); setDept(""); setGrade(""); setPlace("");
+            }}>{w.clear}</button>
         </div>
       ) : (
         <div className={s.card} ref={box} onKeyDown={onKey}
@@ -138,10 +200,14 @@ export function OrgChart() {
           <ul className={s.tree}>
             <Branch node={root} depth={0} parentPlace={null} keep={keep}
               hit={hit} isOpen={isOpen} toggle={toggle} tone={tone}
-              lead={words.length > 0} />
+              lead={filtered} me={me} focus={focus} path={path}
+              onRole={setSheet} />
           </ul>
         </div>
       )}
+      <RoleSheet jobKey={sheet === null ? null
+        : data.grades.roleOf(sheet)?.jobKey ?? null} personId={sheet}
+        onClose={() => setSheet(null)} />
       <Footnote />
     </div>
   );
@@ -158,26 +224,59 @@ interface BranchProps {
   lead: boolean;
   /** Department name to grey tone (1 to 4), fixed per chart. */
   tone(dept: string): number;
+  me: string;
+  focus: string | null;
+  path: Set<string>;
+  onRole(id: string): void;
 }
 
-/** The person: face, name, title (and place when it changes). */
+/**
+ * The person: face, name and grade, title (and place when it
+ * changes). Opens the profile where the viewer may see it, else the
+ * role description; a small button opens the role description too.
+ */
 function Person(p: { n: OrgChartNode; depth: number; place: string | null;
-  match: boolean }) {
+  match: boolean; me: boolean; focus: boolean; onPath: boolean;
+  onRole(id: string): void }) {
   const { n } = p;
-  return (
-    <a className={s.person} href={profileHref(n.employeeId)}
-      data-person={n.employeeId} data-match={p.match ? "true" : undefined}>
+  const { data, state } = useDemo();
+  const see = canSee(data, state, n.employeeId);
+  const body = (
+    <>
       <Avatar id={n.employeeId} name={n.name} className={s.avatar}
         size={p.depth === 0 ? "lg" : p.depth === 1 ? "md" : "sm"} />
       <span className={s.who}>
-        <span className={s.name}>{n.name}</span>
+        <span className={s.nameRow}>
+          <span className={s.name}>{n.name}</span>
+          <GradeChip id={n.employeeId} />
+          {p.me && <span className={s.you} data-you="">
+            {G.org.you}</span>}
+        </span>
         <span className={s.title}>
           {n.title}{p.place === null || p.depth === 0 ? ""
             : `, ${p.place}`}
         </span>
         {p.depth === 1 && <span className={s.dept}>{n.departmentText}</span>}
       </span>
-    </a>
+    </>
+  );
+  const marks = { "data-person": n.employeeId,
+    "data-match": p.match ? "true" : undefined,
+    "data-me": p.me ? "true" : undefined,
+    "data-focus": p.focus ? "true" : undefined,
+    "data-path": p.onPath ? "true" : undefined };
+  return (
+    <span className={s.box}>
+      {see ? <a className={s.person} href={profileHref(n.employeeId)}
+        aria-current={p.me ? "true" : undefined} {...marks}>{body}</a>
+        : <button type="button" className={s.person} {...marks}
+          onClick={() => p.onRole(n.employeeId)}>{body}</button>}
+      <button type="button" className={s.info}
+        aria-label={fill(G.role.openFor, { title: `${n.title} (${n.name})` })}
+        onClick={() => p.onRole(n.employeeId)}>
+        <Icon name="info" size={16} />
+      </button>
+    </span>
   );
 }
 
@@ -238,7 +337,9 @@ function Branch(p: BranchProps) {
         {p.depth >= 2 && (toggle ?? (
           <span className={s.spacer} aria-hidden="true" />))}
         <Person n={n} depth={p.depth} place={place}
-          match={p.lead && p.hit(n)} />
+          match={p.lead && p.hit(n)} me={n.employeeId === p.me}
+          focus={n.employeeId === p.focus}
+          onPath={p.path.has(n.employeeId)} onRole={p.onRole} />
         {p.depth >= 2 && team > 0 && <span className={s.team}>{size}</span>}
       </div>
       {p.depth <= 1 && (

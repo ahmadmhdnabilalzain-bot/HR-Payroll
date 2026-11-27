@@ -36,6 +36,8 @@ import {
 import p from "./page.module.css";
 import s from "./Profile.module.css";
 import { Avatar } from "../ui/Avatar";
+import { GradeChip } from "../ui/GradeChip";
+import { Kpis, Reporting } from "./Reporting";
 import { MoreMenu, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 
@@ -75,10 +77,13 @@ export function Profile(q: { id: string }) {
             lede={`${x.role[lang]} · ${x.department[lang]} · ` +
               `${shortBranch(x.branch[lang])}` +
               (me ? ` · ${t("people.you")}` : "")}
-            badge={x.status === "active" ? undefined : (
-              <span className={p.status} data-tone={statusTone(x)}>
-                {statusLong(x, t, lang)}
-              </span>)}
+            badge={<>
+              <GradeChip id={x.id} />
+              {x.status !== "active" && (
+                <span className={p.status} data-tone={statusTone(x)}>
+                  {statusLong(x, t, lang)}
+                </span>)}
+            </>}
             actions={<Actions person={x} />} />
         </div>
         <Summary person={x} />
@@ -88,6 +93,8 @@ export function Profile(q: { id: string }) {
           <Notes person={x} />
           {canSeePay(data, state, x.id) && <Pay person={x} />}
           <Leave person={x} />
+          <Reporting person={x} />
+          <Kpis person={x} />
           <Employment person={x} />
           <Documents person={x} />
         </div>
@@ -227,7 +234,8 @@ function Employment(q: { person: Person }) {
           <Fact label={t("people.lastDay")}>{dayText(x.leftOn, lang)}</Fact>
         )}
         <Fact label={t("people.grade")}>
-          <span className="tabular">{x.grade}</span>
+          <span className="tabular">
+            {data.grades.of(x.id)?.text ?? x.grade}</span>
         </Fact>
         <Fact label={t("people.nationality")}>
           {countryName(x.nationality, lang)}

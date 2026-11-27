@@ -59,7 +59,8 @@ export function TicketRecord(props: { id: string }) {
   const solve = (): void => p.record(t.id, "solved", "Ticket marked " +
     "solved.", t.step);
   return (
-    <RecordTabs title={t.subject} lede={`${p.nameOf(t.employeeId)}, ` +
+    <RecordTabs person={t.employeeId}
+      title={t.subject} lede={`${p.nameOf(t.employeeId)}, ` +
       p.roleOf(t.employeeId)} back={{ label: "HR help desk", href: LIST }}
     stats={[{ label: "Status", value: word },
       { label: "Opened", value: p.when(t.raisedOn) },

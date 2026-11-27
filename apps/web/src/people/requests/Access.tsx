@@ -97,7 +97,8 @@ export function AccessRecord(props: { id: string }) {
       Reopen</button>
   ) : undefined;
   return (
-    <RecordTabs title={r.roleLabel} lede={`${p.nameOf(r.employeeId)}, ` +
+    <RecordTabs person={r.employeeId}
+      title={r.roleLabel} lede={`${p.nameOf(r.employeeId)}, ` +
       p.roleOf(r.employeeId)} back={{ label: "Access requests",
       href: LIST }}
     stats={[{ label: "Status", value: word },

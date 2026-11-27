@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Icon } from "../Icon";
 import { Avatar } from "../Avatar";
+import { GradeChip } from "../GradeChip";
 import { useGlide } from "../glide";
 import b from "../button.module.css";
 import { PageFoot } from "./PageFoot";
@@ -248,6 +249,7 @@ function Row<T>(q: { p: RowProps<T>; r: T; k: string }) {
     <span key={c.key} className={s.cellMain} data-row-main="">
       {who !== undefined && <Avatar id={who.id} name={who.name} />}
       <span className={s.cellText}>{maskNode(mask, c.render(r))}</span>
+      {who !== undefined && <GradeChip id={who.id} />}
     </span>
   ));
   const row = href === undefined ? <div className={s.row}>{cells}</div>
