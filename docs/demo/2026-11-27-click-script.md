@@ -189,7 +189,9 @@ story restarts at step 1 (about 30 seconds to catch up).
 His "Priorities" lead with "Decisions" (3 wait for you), then Letters to
 sign, Budget and headcount, Hiring, the October pay run, KPIs and Team
 today, with one quiet line "HR is handling 15: ..." for what HR owns
-(documents, government cases, anomaly checks).
+(documents, government cases, anomaly checks). Under "Before sign-off"
+each open item reads "HR is fixing: Fatima Al Ketbi, since 27 Oct." with
+a "Nudge HR" button (it only shows a message in the demo).
 After the click a stamp reads "Sign-off recorded, Khalid Al Nuaimi, 27
 October 2026 at 09:30", Home reads "October salary file is next", with
 the button "Open the salary file", and "Step 4 of 4 · Pay". The list
