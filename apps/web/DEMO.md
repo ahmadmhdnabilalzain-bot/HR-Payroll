@@ -574,6 +574,12 @@ are in `docs/demo/copy-audit.md`.
 bb4 owns the shared task list. Other areas add tasks through it; they
 do not keep their own. In-app only: nothing is emailed.
 
+**Status (bb4, 27 Nov).** Done: the task slice, Operations word,
+Attendance today, Team today, Tasks, Schedules, My schedule, My tasks.
+Not done: Arabic for the Operations screens (English only, like Time),
+an open-shift board, a chairman role, the real `<ItemLink>` (seam
+here). Last full unit run green; e2e ops-bb4 green before the freeze.
+
 **Routes (stable; Home tiles and other areas may link to them).**
 
 | Route | Screen | Who may open it |
