@@ -1,6 +1,7 @@
 import { fils } from "@payroll/engine";
 import { letterCodeOf } from "@payroll/demo-data";
 import { describe, expect, it } from "vitest";
+import { INITIAL, reduce } from "../../src/demo/state";
 import { buildDemoData } from "../../src/demo/data/adapter";
 import { buildRunSource } from "../../src/demo/data/run-detail";
 import { formatMoney } from "../../src/i18n/format";
@@ -87,11 +88,16 @@ describe("PDF generator", () => {
   });
 
   it("masks the file for the IT manager, even with amounts shown", () => {
-    const doc = withViewer(summaryDoc(), { hideAmounts: false, role: "it" });
+    const asIt = reduce(INITIAL, { type: "role", role: "it" });
+    expect(asIt.hideAmounts).toBe(false);
+    const doc = withViewer(summaryDoc(), asIt);
     expect(doc.hideAmounts).toBe(true);
     const out = text(doc);
     expect(out).not.toContain("933,730.94");
     expect(out).toContain(MONEY_MASK);
+    // Hide amounts, switched on by the viewer, reaches the file too.
+    const hr = reduce(INITIAL, { type: "toggle-amounts" });
+    expect(text(withViewer(summaryDoc(), hr))).not.toContain("933,730.94");
     // A doc that asks to hide cannot be turned back on by the viewer.
     expect(withViewer({ ...summaryDoc(), hideAmounts: true },
       { hideAmounts: false, role: "hr" }).hideAmounts).toBe(true);
