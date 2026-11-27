@@ -81,15 +81,19 @@ export function RoleMenu() {
   return (
     <div className={s.role} ref={box}>
       <button type="button" className={s.roleBtn} aria-haspopup="menu"
-        aria-expanded={open} onClick={() => setOpen(!open)}
-        aria-label={t("shell.signedInRole", { name: myName,
-          role: roleLabel(state.role) })}>
+        aria-expanded={open} onClick={() => setOpen(!open)}>
         <Avatar id={me.id} name={me.name.en} size="xs" />
         {bell.unread > 0 && <span className={s.dot} aria-hidden="true" />}
+        {/* The name reads "Signed in as Fatima Al Ketbi, HR manager";
+          * on a phone the words hide and only the avatar shows. */}
         <span className={`${s.roleText} ${pm.who}`}>
-          <span className={pm.whoLead}>{t("shell.signedInLead")}</span>
+          <span className={pm.whoLead}>{t("shell.signedInLead")} </span>
           <span>{myName}</span>
         </span>
+        <span className="visually-hidden">
+          <span className={pm.phoneName}>{t("shell.signedInAs",
+            { name: myName })}</span>
+          {`, ${roleLabel(state.role)}`}</span>
         <Icon name="chevronDown" size={14} />
       </button>
       {menu.mounted && (

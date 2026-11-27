@@ -34,12 +34,21 @@ test("employee-asks-for-access-three-people-sign", async ({ page }) => {
   await page.getByRole("button", { name: "Send request" }).click();
   await expect(page.getByText(/Waiting for Arjun Menon/).first())
     .toBeVisible();
-  for (const who of [/Team manager/, /HR manager/, /IT manager/]) {
-    await switchTo(page, who);
-    await page.goto("/#/home/sign");
-    await expect(h1(page)).toHaveText("Access requests to sign");
-    await page.getByRole("button", { name: "Sign", exact: true }).click();
-  }
+  await switchTo(page, /Team manager/);
+  await page.goto("/#/home/sign");
+  await expect(h1(page)).toHaveText("Access requests to sign");
+  await page.getByRole("button", { name: "Sign", exact: true }).click();
+  /* HR's step is a decision on HR's Home, like any other; once signed,
+   * HR's Home lists it as waiting for Vikram Rao. */
+  await switchTo(page, /HR manager/);
+  await page.goto("/#/home");
+  const row = page.locator("li", { hasText: "Access or role change" });
+  await row.getByRole("button", { name: "Sign off" }).click();
+  await expect(row.getByText(/Waiting for Vikram Rao, IT manager/))
+    .toBeVisible();
+  await switchTo(page, /IT manager/);
+  await page.goto("/#/home/sign");
+  await page.getByRole("button", { name: "Sign", exact: true }).click();
   await switchTo(page, /HR manager/);
   await page.goto("/#/reports/audit");
   for (const name of ["Arjun Menon", "Fatima Al Ketbi", "Vikram Rao"]) {
@@ -65,3 +74,21 @@ test("the-chairman-sees-one-read-only-board", async ({ page }) => {
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(h1(page)).toHaveText("Sign in to Zarqan Demo Bank");
 });
+
+for (const name of ["Nimal Perera", "Rafiq Hossain", "Shamma Al Zaabi"]) {
+  test(`other-staff-${name.split(" ")[0]!.toLowerCase()}-signs-in`,
+    async ({ page }) => {
+      await page.goto("/");
+      await page.getByRole("button", { name: new RegExp(`Sign in as ` +
+        name) }).click();
+      await expect(page.getByRole("button",
+        { name: new RegExp(`Signed in as ${name}`) })).toBeVisible();
+      await expect(h1(page)).toBeVisible();
+      for (const hash of ["#/me/payslips", "#/me/hr-requests",
+        "#/me/access-request"]) {
+        await page.goto(`/${hash}`);
+        await expect(h1(page)).toBeVisible();
+        await expect(h1(page)).not.toHaveText(/This page is/);
+      }
+    });
+}

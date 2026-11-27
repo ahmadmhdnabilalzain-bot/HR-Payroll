@@ -39,3 +39,15 @@
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+
+/* The name for screen readers on a phone, where the words are hidden;
+ * on a wider screen the visible words carry it. */
+.phoneName {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .phoneName {
+    display: inline;
+  }
+}

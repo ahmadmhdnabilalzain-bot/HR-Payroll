@@ -57,5 +57,5 @@ test("exit-interviews-signatures-files-and-time-extras", async (
   await page.getByRole("menuitemradio", { name: /Employee/ }).click();
   await page.goto("/#/time-off/more/liability");
   await expect(page.getByRole("heading", { level: 1,
-    name: "Outside your view" })).toBeVisible();
+    name: /This page is (for |outside)/ })).toBeVisible();
 });

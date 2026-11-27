@@ -108,8 +108,8 @@ function Board() {
         sub={`of ${String(goals.length)} goals and KPIs`} />
       <Tile i={6} label="Documents expiring" value={docs}
         sub="Within 30 days or already ended" />
-      <Tile i={7} label="Government letters" value="Not yet"
-        sub="The register is not in the demo yet" />
+      {/* Government letters: no register in the demo yet, so no tile
+        * (add one here when the register lands). */}
       <Tile i={8} label="Waiting on the General manager" value={gm}
         sub="Decisions for the GM to make" />
       <Tile i={9} label="Audit trail" value={trail.rows.length}

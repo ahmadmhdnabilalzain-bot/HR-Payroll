@@ -56,7 +56,7 @@ test("pay-records-are-outside-an-employees-view", async ({ page }) => {
   await page.getByRole("menuitemradio", { name: /Employee/ }).click();
   await page.evaluate(() => { location.hash = "#/pay-run/loans/LN-2041"; });
   await expect(page.getByRole("heading", { level: 1,
-    name: "Outside your view" })).toBeVisible();
+    name: /This page is (for |outside)/ })).toBeVisible();
   await expect(page.getByText("Ayesha Siddiqui")).toHaveCount(0);
 });
 

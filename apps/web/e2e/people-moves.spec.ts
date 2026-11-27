@@ -69,6 +69,6 @@ test("other roles are kept out", async ({ page }) => {
   await page.getByRole("button", { name: /HR manager/ }).click();
   await page.getByRole("menuitemradio", { name: /Employee/ }).click();
   await page.goto("/#/people/moves/leavers");
-  await expect(page.getByRole("heading", { name: "Outside your view" }))
-    .toBeVisible();
+  await expect(page.getByRole("heading",
+    { name: /This page is (for |outside)/ })).toBeVisible();
 });

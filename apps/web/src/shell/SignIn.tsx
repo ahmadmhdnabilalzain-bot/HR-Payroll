@@ -40,12 +40,15 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
     job: string; grade: string | null; role: string }, who: SignedIn,
   i: number) => (
     <li key={f.id} className={s.item} style={{ "--i": i } as object}>
-      <button type="button" className={s.card} onClick={pick(who)}
-        aria-label={t("shell.signInAs", { name: f.name, role: f.role })}>
+      <button type="button" className={s.card} onClick={pick(who)}>
         <Avatar id={f.id} name={f.nameEn} size="md" />
         <span className={s.text}>
-          <span className={s.name}>{f.name}</span>
-          <span className={s.job}>{f.job}</span>
+          <span className={s.name}>
+            <span className="visually-hidden">
+              {t("shell.signInAs")} </span>
+            {f.name}<span className="visually-hidden">, </span></span>
+          <span className={s.job}>{f.job}
+            <span className="visually-hidden">, </span></span>
           <span className={s.tags}>
             {f.grade !== null && <span className={s.chip}>{f.grade}</span>}
             {f.role !== f.job && (
