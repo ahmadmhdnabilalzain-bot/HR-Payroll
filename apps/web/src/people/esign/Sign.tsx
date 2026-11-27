@@ -36,6 +36,8 @@ import {
   type EsignRow,
 } from "./model";
 import { PackLine } from "./PackLine";
+import { DownloadPdf } from "../../pdf";
+import { esignPdf } from "./esign-pdf";
 import s from "./esign.module.css";
 import { E } from "./words";
 
@@ -203,6 +205,10 @@ export function SignBlock(p: { docId: string; as?: Signer;
         {mine !== null && (
           <button type="button" className={`${b.btn} ${b.quiet} ${s.tall}`}
             onClick={() => undo(row, mine, who)}>{E.undo}</button>)}
+        {row.progress.signed > 0 && (
+          <DownloadPdf doc={() => esignPdf(row, fp)} menu={false}
+            label={row.progress.word === "Signed" ? "Download signed PDF"
+              : "Download PDF"} />)}
         {row.progress.word === "Awaiting signature" &&
           row.progress.next?.personId !== who.by &&
           (state.role === "hr" || state.role === "gm") && (
