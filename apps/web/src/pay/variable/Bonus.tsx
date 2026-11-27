@@ -12,6 +12,7 @@ import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
+import { DownloadPdf, type PdfDoc } from "../../pdf";
 import { useToast } from "../../ui/Toast";
 import {
   ApprovalForm,
@@ -177,6 +178,21 @@ function Run(p: { run: BonusRun }) {
           onClick={() => dispatch({ type: "bonus-unsend", id: r.id })}>
           Take back from sign off</button>
       )}
+      <DownloadPdf menu={false} doc={(): PdfDoc => ({ kind: "statement",
+        title: `Bonus run: ${r.label}`, subtitle: `${BONUS_WORD[st]}. ` +
+          `Paid on ${v.bonus.payDateText}.`,
+        meta: [["People", r.totals.count]],
+        sections: [{ kvs: [["Gross bonus", { fils: r.totals.gross }],
+          ["Net bonus", { fils: r.totals.net }]] },
+        { heading: "People in the run", table: { columns: ["Person", "Job",
+          "Rating", "Rate of basic", "Bonus", "Deductions", "Net"],
+        rows: rows.map((x) => [x.name, x.jobText, x.rating, x.display.rate,
+          { fils: x.bonus }, { fils: x.deductions }, { fils: x.net }]),
+        total: ["Total", "", "", "", { fils: r.totals.gross }, "",
+          { fils: r.totals.net }] } },
+        { paragraphs: [v.bonus.notComputed] },
+        { heading: "History", kvs: history.map((h): [string, string] =>
+          [h.what, h.when]) }] })} />
       {(st === "signed" || st === "declined") && isGm && (
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={() => dispatch({ type: "bonus-undecide", id: r.id })}>

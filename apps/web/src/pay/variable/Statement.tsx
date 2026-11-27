@@ -1,5 +1,6 @@
 import { Explainable } from "../../components/explain";
 import { Money } from "../../ui/Money";
+import type { PdfCell, PdfDoc } from "../../pdf";
 import type { CommissionStatement, VariableSource } from "./source";
 import s from "../pay.module.css";
 
@@ -47,4 +48,25 @@ export function StatementLines(p: { v: VariableSource;
           <Money value={st.net} size="sm" /></Explainable>)}
     </ul>
   );
+}
+
+/** The same statement as a PDF: the same lines, from the same data. */
+export function statementPdf(v: VariableSource, st: CommissionStatement,
+  title: string): PdfDoc {
+  return {
+    kind: "statement", title, subtitle: `${st.jobText}, ${st.departmentText}`,
+    sections: [{ kvs: [
+      ["Monthly sales target", { fils: st.target }],
+      ["Sales booked in October", { fils: st.booked }],
+      ["Attainment (sales booked against the target)",
+        st.display.attainment],
+      ...st.bands.map((x): [string, PdfCell] => [`${x.label} (${
+        x.rateText} on the sales in this band)`, { fils: x.commission }]),
+      ["Commission before clawback", { fils: st.commission }],
+      ["Clawback", st.clawback === 0n ? "None"
+        : { fils: st.clawback, signed: true }],
+      ["Commission to pay", { fils: st.net }]] },
+    { heading: "The plan", paragraphs: [v.commission.basis,
+      v.commission.notComputed] }],
+  };
 }
