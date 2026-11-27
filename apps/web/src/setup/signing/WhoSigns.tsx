@@ -1,3 +1,4 @@
+import { formatAed } from "@payroll/engine";
 import { useState } from "react";
 import { stepsFor, typeShowsPay } from "../../asks/model";
 import { ChainSteps, longDate } from "../../asks/parts";
@@ -19,11 +20,11 @@ import { useToast } from "../../ui/Toast";
 
 const LIST = hrefOf("setup", "who-signs");
 
-/** Rows a flow reads today: letters and access. Time off, expenses and
- * hiring keep their own routing for now (the table holds them for the
+/** Rows a flow reads today: letters, access and expense claims. Time off
+ * and hiring keep their own routing for now (the table holds them for the
  * item pages' owner and informed columns). */
 const routed = (r: { group: string }): boolean =>
-  r.group === "letters" || r.group === "access";
+  r.group === "letters" || r.group === "access" || r.group === "money";
 
 /** Holders behind a role, named (the line manager differs per person). */
 function holderText(d: ReturnType<typeof useDemo>["data"], role: SignRole,
@@ -50,6 +51,7 @@ function WhoSignsList() {
   const { data, state } = useDemo();
   const sample = data.people.personas().employeeId;
   const roleText = data.signing.roleText;
+  const mask = useMaskText();
   return (
     <FilterList title="Who signs what"
       lede={"Each request goes to these roles, in order. The names come " +
@@ -63,7 +65,8 @@ function WhoSignsList() {
         { key: "s", label: "Signed by, in order", render: (r) =>
           stepsFor(data, state, r.type).map((x) => `${roleText[x.role]} (${
             holderText(data, x.role, sample)})${x.onlyAbove === null ? ""
-            : ", above the limit"}`).join(", then ") },
+            : mask(`, only above ${formatAed(x.onlyAbove)}`)}`)
+          .join(", then ") },
         { key: "o", label: "Owner", render: (r) => roleText[r.owner] },
         { key: "i", label: "Kept informed", render: (r) =>
           r.informed.length === 0 ? "Nobody"

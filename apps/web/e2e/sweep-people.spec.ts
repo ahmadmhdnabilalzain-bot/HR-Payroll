@@ -49,23 +49,29 @@ test("cover: a manager asks, HR agrees", async ({ page }) => {
   await expect(page.locator("span[data-tone=ok]")).toHaveText("In place");
 });
 
-test("expenses: an employee sends a claim, the manager decides it", async ({
+test("expenses: a claim goes line manager, then HR; no one picks", async ({
   page }) => {
   await page.goto("/#/home");
   await roleAs(page, "Employee");
   await page.goto("/#/me/expenses");
   await page.getByRole("button", { name: "New claim" }).click();
+  await expect(page.getByText("Goes to Arjun Menon, then Fatima Al Ketbi " +
+    "(and Khalid Al Nuaimi above AED 1,000.00)")).toBeVisible();
   await page.getByLabel("What it is for").selectOption("Taxi and parking");
   await page.getByLabel("Amount (AED)").fill("85.50");
   await page.getByRole("button", { name: "Send claim" }).click();
-  await expect(page.getByText("Waiting for Arjun Menon")).toBeVisible();
+  await expect(page.getByText(/Step 1 of 2: Waiting for Arjun Menon/))
+    .toBeVisible();
   await roleAs(page, "Team manager");
-  await page.goto("/#/me/expenses");
-  await expect(page.getByText("Claims waiting for you")).toBeVisible();
-  await page.getByRole("button", { name: /^Agree: Jose/ }).click();
+  await page.goto("/#/home");
+  await expect(page.getByText("Sign off: Expense claim for Jose Reyes")
+    .first()).toBeVisible();
+  await page.goto("/#/me/ask/ask-1");
+  await page.getByRole("button", { name: "Sign off", exact: true }).click();
   await roleAs(page, "Employee");
   await page.goto("/#/me/expenses");
-  await expect(page.getByText("Agreed", { exact: true })).toBeVisible();
+  await expect(page.getByText(/Step 2 of 2: Waiting for Fatima/))
+    .toBeVisible();
 });
 
 test("expenses: a bad amount is refused in plain words", async ({ page }) => {

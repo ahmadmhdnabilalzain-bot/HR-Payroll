@@ -66,14 +66,15 @@ function ClaimActions(p: { x: ExpenseView }) {
   );
 }
 
-/** R23: expense claims, decided by the person's manager. */
+/** R23: expense claims (earlier ones keep their one decision on Home). */
 export function Expenses() {
   const pay = usePay();
   return (
     <FilterList title="Expense claims"
-      lede={"Claims with their receipts. The person's manager decides, " +
-        "or the General manager above the claim limit; an agreed claim " +
-        "is repaid with the next pay run."}
+      lede={"Claims with their receipts. New claims go to the line " +
+        "manager, then HR, then the General manager above the limit (see " +
+        "Setup, Who signs what); each step shows in the signer's To do. " +
+        "An agreed claim is repaid with the next pay run."}
       rows={pay.expenses} rowKey={(x) => x.id}
       searchText={(x) => `${x.name} ${x.title}`}
       rowHref={(x) => hrefOf("pay-run", "expenses", x.id)}

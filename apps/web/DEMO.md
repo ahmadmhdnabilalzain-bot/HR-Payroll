@@ -849,8 +849,8 @@ Owner's verdict items 1(b), 10, 11 and 11b. Nobody picks who signs.
   again and Download / Print for the requester. Ready salary
   certificates and NOCs get a verification code (People, Verify).
   Setup: `#/setup/who-signs` lists only the rows a flow reads today
-  (letters and access; time off, expenses and hiring keep their own
-  routing and stay in the data for the owner and informed columns)
+  (letters, access and expense claims; time off and hiring keep their
+  own routing and stay in the data for the owner and informed columns)
   (HR and GM read; the GM edits, checked by
   `checkSteps`: a letter that shows pay never goes to a line manager
   or IT) and `#/setup/request-templates` (HR and GM create, edit,
@@ -886,3 +886,23 @@ Owner's verdict items 1(b), 10, 11 and 11b. Nobody picks who signs.
   Download and Print open the print window (the Paper prints alone).
 - **Item links.** `askHref(d, s, ask)` is the seam for the shared
   `itemHref(type, id)` once it lands.
+
+- **Expense claims (exp1).** A new claim reads the `expense` row: line
+  manager, then HR, then the General manager only above the limit
+  (`EXPENSE_LIMIT`, AED 1,000.00, from the expense rules in wp9; not a
+  new number). Nobody picks a signer. My expenses (`#/me/expenses`)
+  "New claim" says "Goes to <line manager>, then Fatima Al Ketbi (and
+  Khalid Al Nuaimi above AED 1,000.00)" before sending (`claimRouteText`);
+  the claim is an `Ask` of type `expense` with a `claim` field (kind,
+  date, amount, note), chain frozen with the amount, and its tracker is
+  the request tracker (`#/me/ask/<id>`: Claim, Who signs, History). Each
+  waiting step is a "Sign off: Expense claim for <name>" To do row for
+  that signer; each step writes the usual `people.request-*` audit entry
+  (no amount in it). IT sees no amount; Hide amounts masks it. Claims
+  seeded in the data keep their one decision on Home, so "Waiting for a
+  decision" (HR 4) and the open tasks (HR 13, GM 9) are unchanged
+  (`tests/unit/expense-chain.test.ts`). A claim sent in the session is a
+  request, never an approval, so it no longer adds to "Waiting for a
+  decision" (it used to, through the old single decider). Setup, Who signs
+  what lists the expense row (edits are checked: it starts with the line
+  manager).

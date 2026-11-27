@@ -215,8 +215,8 @@ export function claimRoute(c: DemoCompany, employeeId: string,
     AED(EXPENSE_LIMIT)}.` };
 }
 
-export const CLAIM_LIMIT_TEXT = `Claims up to ${AED(EXPENSE_LIMIT)} go to ` +
-  "your line manager, larger ones to the General manager. An agreed " +
+export const CLAIM_LIMIT_TEXT = "A claim goes to your line manager, then " +
+  `HR, and to the General manager above ${AED(EXPENSE_LIMIT)}. An agreed ` +
   "claim is repaid with the next pay run.";
 
 /** A claim needs a kind, a date in the demo's year up to today, an amount. */

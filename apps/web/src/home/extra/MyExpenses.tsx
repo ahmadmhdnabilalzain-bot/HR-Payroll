@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { fils, type Fils } from "@payroll/engine";
-import type { Claim } from "../../demo/more-state";
+import { askHref, askRows, chainFor, claimRouteText, stepsFor }
+  from "../../asks/model";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { parseAmountInput } from "../../i18n/amount-input";
@@ -9,15 +10,16 @@ import s from "../../people/team/team.module.css";
 import { dayText } from "../../people/words";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
+import { useMaskText } from "../../ui/mask";
 import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList } from "../../ui/templates";
 import { fill, X } from "./words";
 
 const W = X.claim;
 
-type Now = "waiting" | "agreed" | "declined";
+type Now = "waiting" | "agreed" | "declined" | "closed";
 const TONE: Record<Now, Tone> = { waiting: "warn", agreed: "ok",
-  declined: "plain" };
+  declined: "plain", closed: "plain" };
 
 interface Row {
   id: string;
@@ -25,19 +27,22 @@ interface Row {
   date: string;
   amount: Fils;
   now: Now;
-  checkerId: string | null;
-  claim: Claim | null;
+  /** The status as words ("Step 1 of 3: Waiting for Arjun Menon"). */
+  word: string;
+  href: string | null;
 }
 
 /**
- * E08, My expenses: the claims the viewer made, new ones sent to the
- * line manager (up to the limit) or the General manager. A claim is
- * one more approval in the shared inbox, so the decider sees it on
- * Home and the decision reads back here.
+ * E08, My expenses: the claims the viewer made. A new claim follows the
+ * who-signs table (line manager, then HR, then the General manager
+ * above the limit): nobody picks who signs, the form says where it
+ * goes, and the request tracker shows each step after sending. Claims
+ * sent before this keep their one decision on Home.
  */
 export function MyExpenses() {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
+  const mask = useMaskText();
   const [open, setOpen] = useState(false);
   const me = personFor(data, state.role);
   const myName = data.people.person(me)?.name.en ?? "";
@@ -48,32 +53,30 @@ export function MyExpenses() {
     return v === undefined ? "waiting" : v === "approve" ? "agreed"
       : "declined";
   };
+  const asked = askRows(state).filter((a) => a.type === "expense" &&
+    a.employeeId === me && a.claim !== undefined);
   const rows: Row[] = [
-    ...state.claims.filter((c) => c.employeeId === me && !c.withdrawn)
-      .map((c): Row => ({ id: c.id, title: c.note === "" ? c.kind
-        : `${c.kind}, ${c.note}`, date: c.date, amount: c.amount,
-      now: nowOf(c.approvalId), checkerId: c.checkerId, claim: c })),
+    ...asked.map((a): Row => {
+      const st = a.progress.state;
+      return { id: a.id, title: a.claim!.note === "" ? a.claim!.kind
+        : `${a.claim!.kind}, ${a.claim!.note}`, date: a.claim!.date,
+      amount: a.claim!.amount, href: askHref(data, state, a),
+      now: st === "waiting" || st === "returned" ? "waiting"
+        : st === "ready" ? "agreed" : st === "declined" ? "declined"
+          : "closed",
+      word: st === "ready" ? "Signed off, repaid with the next pay run"
+        : a.stepText === "" ? a.statusText
+          : `${a.stepText}: ${a.statusText}` };
+    }),
     ...data.approvalsInbox().filter((a) => a.kind === "expense" &&
-      a.employeeId === me).map((a): Row => ({ id: a.id,
-      title: a.title.en, date: a.requestedOn, amount: a.amountFils ??
-        fils(0n), now: nowOf(a.id), checkerId: a.checkerId, claim: null })),
+      a.employeeId === me).map((a): Row => ({ id: a.id, title: a.title.en,
+      date: a.requestedOn, amount: a.amountFils ?? fils(0n),
+      now: nowOf(a.id), href: null, word: nowOf(a.id) === "waiting"
+        ? fill(W.waiting, { name: nameOf(a.checkerId) })
+        : nowOf(a.id) === "agreed" ? W.agreed : W.declined })),
   ];
-  const takeBack = (c: Claim): void => {
-    dispatch({ type: "more-claim-withdraw", id: c.id });
-    toast.show(W.taken, () => dispatch({ type: "more-claim-restore",
-      id: c.id }));
-  };
-  const toDecide = state.claims.filter((c) => !c.withdrawn &&
-    c.checkerId === me && c.employeeId !== me);
-  const decide = (c: Claim, v: "approve" | "decline"): void => {
-    dispatch({ type: "decide", id: c.approvalId, verdict: v });
-    toast.show(`${v === "approve" ? W.agreed : W.declined}: ${
-      nameOf(c.employeeId)}, ${c.kind}`, () => dispatch({ type: "undecide",
-      id: c.approvalId }));
-  };
-  const word = (r: Row): string => r.now === "waiting"
-    ? fill(W.waiting, { name: nameOf(r.checkerId ?? "") })
-    : r.now === "agreed" ? W.agreed : W.declined;
+  const chain = chainFor(data, state, "expense", me);
+  const routeText = claimRouteText(chain);
   return (
     <>
       <FilterList title={W.title} lede={W.lede} rows={rows}
@@ -84,6 +87,7 @@ export function MyExpenses() {
           { id: "closed", label: W.closed, match: (r) =>
             r.now !== "waiting" },
         ]}
+        rowHref={(r) => r.href ?? undefined}
         actions={(
           <button type="button" className={`${b.btn} ${b.primary} ${s.tall}`}
             onClick={() => setOpen(true)}>{W.add}</button>)}
@@ -96,55 +100,12 @@ export function MyExpenses() {
           { key: "a", label: W.amount, end: true, render: (r) =>
             <Money value={r.amount} size="sm" /> },
           { key: "s", label: W.status, render: (r) => (
-            <Status tone={TONE[r.now]}>{word(r)}</Status>) },
-          { key: "x", label: "", end: true, render: (r) =>
-            r.claim !== null && r.now === "waiting" ? (
-              <button type="button"
-                className={`${b.btn} ${b.quiet} ${s.tall}`}
-                onClick={() => takeBack(r.claim!)}>{W.takeBack}</button>)
-              : null },
+            <Status tone={TONE[r.now]}>{r.word}</Status>) },
         ]}
         empty={W.empty} />
-      {toDecide.length > 0 && (
-        <section className={s.after} aria-labelledby="claims-team">
-          <h2 id="claims-team" className={s.sectionTitle}>{W.teamTitle}</h2>
-          <ul className={s.group}>
-            {toDecide.map((c) => (
-              <li key={c.id}><span className={s.line}>
-                <span className={s.lineMain}>
-                  <span>{nameOf(c.employeeId)}, {c.kind}</span>
-                  <small>{dayText(c.date, "en")}{c.note === "" ? ""
-                    : `, ${c.note}`}</small>
-                  <Money value={c.amount} size="sm" />
-                </span>
-                {state.decided[c.approvalId] === undefined ? (
-                  <span className={s.btnRow}>
-                    <button type="button"
-                      className={`${b.btn} ${b.secondary} ${s.tall}`}
-                      aria-label={`${W.agree}: ${nameOf(c.employeeId)}`}
-                      onClick={() => decide(c, "approve")}>{W.agree}
-                    </button>
-                    <button type="button"
-                      className={`${b.btn} ${b.quiet} ${s.tall}`}
-                      aria-label={`${W.decline}: ${nameOf(c.employeeId)}`}
-                      onClick={() => decide(c, "decline")}>{W.decline}
-                    </button>
-                  </span>) : (
-                  <span>
-                    <Status tone={state.decided[c.approvalId] === "approve"
-                      ? "ok" : "plain"}>{state.decided[c.approvalId] ===
-                      "approve" ? W.agreed : W.declined}</Status>
-                    <button type="button"
-                      className={`${b.btn} ${b.quiet} ${s.tall}`}
-                      onClick={() => dispatch({ type: "undecide",
-                        id: c.approvalId })}>{W.undo}</button>
-                  </span>)}
-              </span></li>))}
-          </ul>
-        </section>)}
       {open && (
         <ApprovalForm open title={W.form} maker={myName}
-          checker={nameOf(data.more.claimRoute(me, 0n).checkerId)}
+          checker="" route={mask(routeText)}
           submitLabel={W.submit} onClose={() => setOpen(false)}
           fields={[
             { key: "kind", label: W.kind, kind: "select", required: true,
@@ -154,7 +115,7 @@ export function MyExpenses() {
             { key: "date", label: W.date, kind: "date", required: true,
               initial: data.people.asOf },
             { key: "amount", label: W.amount, kind: "text", required: true,
-              help: data.more.claimLimitText },
+              help: W.limitHelp },
             { key: "note", label: W.note, kind: "textarea",
               help: W.receiptHelp },
           ]}
@@ -167,12 +128,18 @@ export function MyExpenses() {
               amount, note: (v["note"] ?? "").trim() };
             const err = data.more.checkClaim(input);
             if (err !== null) return err;
-            const route = data.more.claimRoute(me, amount);
-            dispatch({ type: "more-claim", draft: { employeeId: me,
-              kind: input.kind, date: input.date, amount: fils(amount),
-              note: input.note, checkerId: route.checkerId,
-              requestedOn: data.people.asOf } });
-            toast.show(fill(W.sent, { name: nameOf(route.checkerId) }));
+            const sent = data.signing.chain("expense", me,
+              stepsFor(data, state, "expense"), amount);
+            if (sent.steps.length === 0) return sent.warnings[0] ?? W.noRoute;
+            dispatch({ type: "ask-new", draft: { templateId: "expense-claim",
+              name: "Expense claim", body: "", letterhead: "plain",
+              showsPay: false, type: "expense", employeeId: me, choices: {},
+              addressee: "", chain: sent.steps,
+              workingDays: sent.workingDays, sentOn: data.signing.asOf,
+              by: me, role: state.role, claim: { kind: input.kind,
+                date: input.date, amount: fils(amount),
+                note: input.note } } });
+            toast.show(fill(W.sent, { name: sent.steps[0]!.name }));
             return null;
           }} />)}
     </>

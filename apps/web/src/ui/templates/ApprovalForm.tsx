@@ -30,6 +30,8 @@ export function ApprovalForm(p: {
   fields: FormField[];
   maker: string;
   checker: string;
+  /** Replaces the "Prepared by, decides" line (a chain of steps). */
+  route?: string;
   submitLabel: string;
   onSubmit(values: FormValues): string | null;
   onClose(): void;
@@ -80,7 +82,8 @@ export function ApprovalForm(p: {
           </label>
         ))}
         <p className={s.route} id={`${id}-route`}>
-          {t("tpl.makerChecker", { maker: p.maker, checker: p.checker })}
+          {p.route ?? t("tpl.makerChecker", { maker: p.maker,
+            checker: p.checker })}
         </p>
         {error !== null && <p className={s.error} role="alert">{error}</p>}
         <div className={s.formActions}>
