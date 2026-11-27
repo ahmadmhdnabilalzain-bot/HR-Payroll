@@ -5,6 +5,7 @@ import {
   chainFor,
   maySeePay,
   templatesOf,
+  typeShowsPay,
 } from "../../src/asks/model";
 import { auditFor } from "../../src/demo/audit-actions";
 import type { AskDraft } from "../../src/demo/asks-state";
@@ -61,6 +62,19 @@ describe("the request catalogue", () => {
     expect(waitingCount(d, hr)).toBe(4);
     expect(askTasks(d, hr)).toEqual([]);
     expect(askTasks(d, as(INITIAL, "gm"))).toEqual([]);
+    expect(open(INITIAL, "hr")).toHaveLength(13);
+    expect(open(INITIAL, "gm")).toHaveLength(9);
+  });
+
+  it("a new pay-bearing template blocks IT on its chain", () => {
+    const t = d.signing.templates.find((x) => x.signing === "noc")!;
+    expect(typeShowsPay(d, INITIAL, "noc")).toBe(false);
+    const s = reduce(INITIAL, { type: "template-save", edit: { template:
+      { ...t, id: "tpl-new-1", showsPay: true }, by: FATIMA,
+    on: d.signing.asOf, what: "created a template" } });
+    expect(typeShowsPay(d, s, "noc")).toBe(true);
+    expect(d.signing.checkSteps("noc", [{ role: "it", turnaroundDays: 1,
+      onlyAbove: null }], typeShowsPay(d, s, "noc"))).toMatch(/IT/);
   });
 
   it("a salary certificate goes to Fatima, then Khalid", () => {

@@ -46,6 +46,15 @@ export const templateById = (d: DemoData, s: S, id: string)
   : RequestTemplate | null =>
   templatesOf(d, s).find((t) => t.id === id) ?? null;
 
+/** Does any template on this chain show pay (published or not)? */
+export const typeShowsPay = (d: DemoData,
+  s: Pick<AsksSlice, "templateEdits">, type: RequestTypeId): boolean =>
+  templatesOf(d, s).some((t) => t.signing === type && t.showsPay);
+
+/** Letter kinds that get a verification code once ready. */
+export const HAS_CODE: readonly RequestTypeId[] = ["salary-certificate",
+  "noc"];
+
 /** The chain a request would follow now, for this person. */
 export function chainFor(d: DemoData, s: S, type: RequestTypeId,
   employeeId: string): Chain {
@@ -123,7 +132,7 @@ export function askRows(s: Pick<AsksSlice, "catAsks" | "askMarks">)
       : `Step ${p.current.order} of ${n}`;
     const statusText = p.state === "waiting"
       ? `Waiting for ${p.current!.name}`
-      : p.state === "ready" ? (a.type === "access" ? "Done: access given"
+      : p.state === "ready" ? (a.type === "access" ? "Done: signed off"
         : "Ready: download")
         : p.state === "returned" ? `Returned by ${p.last?.name ?? "HR"}`
           : p.state === "declined" ? `Declined by ${p.last?.name ?? "HR"}`
@@ -153,7 +162,8 @@ export function mayView(d: DemoData, s: Pick<DemoState, "role">,
 export function maySeePay(d: DemoData, role: Role, employeeId: string)
   : boolean {
   if (role === "hr" || role === "gm") return true;
-  return personFor(d, role) === employeeId;
+  // IT sees no pay at all, its own included (owner's verdict).
+  return role !== "it" && personFor(d, role) === employeeId;
 }
 
 /** The request's own page (seam for the shared item link). */

@@ -23,7 +23,7 @@ test("letter-requested-then-signed-by-the-general-manager", async ({
   page }) => {
   await page.goto("/#/people/papers/letters");
   // A letter is asked for in the catalogue: nobody picks who signs.
-  await page.getByRole("link", { name: "Request a letter" }).click();
+  await page.getByRole("link", { name: "Open the request catalogue" }).click();
   await expect(page.getByRole("heading", { level: 1,
     name: "Request something" })).toBeVisible();
   await page.goto("/#/people/papers/letters");

@@ -117,8 +117,8 @@ export function AskForm(p: { templateId: string }) {
             <h2 className={s.sectionTitle}>What IT will set up</h2>
             <p>{choices.level ?? ""}: {choices.system ?? ""}, for{" "}
               {(choices.purpose ?? "").toLowerCase()}.</p>
-            <p className={s.muted}>IT makes the change only after the
-              last sign-off; the access list in Setup shows it.</p>
+            <p className={s.muted}>IT sets up the access after the last
+              sign-off.</p>
           </section>
         )}
       </div>

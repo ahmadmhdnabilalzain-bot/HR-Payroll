@@ -8,7 +8,8 @@ import b from "../ui/button.module.css";
 import { RecordTabs, Sheet } from "../ui/templates";
 import t from "../ui/templates/templates.module.css";
 import { useToast } from "../ui/Toast";
-import { askById, mayView, STATE_TONE } from "./model";
+import { codeRows } from "../people/verify/model";
+import { askById, HAS_CODE, mayView, STATE_TONE } from "./model";
 import { ChainSteps, LetterView, longDate } from "./parts";
 import s from "./asks.module.css";
 
@@ -31,6 +32,7 @@ export function AskRecord(p: { id: string; back?: { label: string;
   const [sheet, setSheet] = useState<"returned" | "declined" | null>(null);
   const [comment, setComment] = useState("");
   const [fresh, setFresh] = useState<string | null>(null);
+  const [tab, setTab] = useState<string>("");
   const back = p.back ?? { label: "Request something",
     href: hrefOf("me", "ask") };
   const a = askById(state, p.id);
@@ -69,8 +71,13 @@ export function AskRecord(p: { id: string; back?: { label: string;
   };
   const print = (): void => {
     dispatch({ type: "ask-print", askId: a.id, by: me, on });
-    globalThis.print();
+    // The letter tab first, so the print window holds the letter.
+    setTab("letter");
+    setTimeout(() => globalThis.print(), 0);
   };
+  const code = pr.state === "ready"
+    ? codeRows(data, state).find((c) => c.id === a.id)?.code ?? null
+    : null;
   const letter = a.type !== "access";
   const actions = myTurn ? (
     <>
@@ -104,9 +111,11 @@ export function AskRecord(p: { id: string; back?: { label: string;
       `${pr.current!.roleText}.` +
       (pr.current!.delegateName === null ? ""
         : ` If away, it goes to ${pr.current!.delegateName}.`)
-    : pr.state === "ready" ? (letter ? "Ready: download or print it. " +
-      "Banks check it with its verification code." : "Done: IT gives the " +
-      "access.") : pr.state === "returned"
+    : pr.state === "ready" ? (letter ? "Ready: download or print it." +
+      (HAS_CODE.includes(a.type) && code !== null ? ` Verification code ${
+        code}: a bank can check it with the company.` : "")
+      : "Done: every step signed off. IT sets up the access.")
+      : pr.state === "returned"
       ? `Returned: ${pr.last?.comment ?? "see the comment"}.`
       : pr.state === "declined" ? `Declined${pr.last?.comment == null ? ""
         : `: ${pr.last.comment}`}.` : "Withdrawn.";
@@ -127,13 +136,15 @@ export function AskRecord(p: { id: string; back?: { label: string;
           { label: "Waiting for", value: pr.current?.name ?? "Nobody" },
           { label: "Expected", value: `about ${a.workingDays} working ` +
             (a.workingDays === 1 ? "day" : "days") }]}
-        next={next} actions={actions}
+        next={next} actions={actions} onTab={setTab}
+        tab={tab === "" ? (a.type === "access" ? "steps" : "letter") : tab}
         tabs={[
           ...(letter ? [{ id: "letter", label: "Letter", render: () => (
             <LetterView fresh={fresh} doc={{ name: a.name, body: a.body,
               letterhead: a.letterhead, showsPay: a.showsPay,
               employeeId: a.employeeId, choices: a.choices,
-              addressee: a.addressee, reference: a.reference,
+              addressee: a.addressee, reference: code === null
+                ? a.reference : `${a.reference} · Code ${code}`,
               on: pr.readyOn ?? a.sentOn, chain: a.chain,
               signed: pr.signed, draft: false }} />) }] : []),
           { id: "steps", label: "Who signs", render: () => steps },

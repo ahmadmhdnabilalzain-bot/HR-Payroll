@@ -85,7 +85,7 @@ export function Letters() {
         empty="No letters yet. Ask for one with the button above."
         actions={(
           <a className={`${b.btn} ${b.primary}`}
-            href={hrefOf("me", "ask")}>Request a letter</a>
+            href={hrefOf("me", "ask")}>Open the request catalogue</a>
         )} />
     </>
   );

@@ -848,7 +848,10 @@ Owner's verdict items 1(b), 10, 11 and 11b. Nobody picks who signs.
   comment / Decline for the signer whose step waits, Withdraw, Send
   again and Download / Print for the requester. Ready salary
   certificates and NOCs get a verification code (People, Verify).
-  Setup: `#/setup/who-signs` (HR and GM read; the GM edits, checked by
+  Setup: `#/setup/who-signs` lists only the rows a flow reads today
+  (letters and access; time off, expenses and hiring keep their own
+  routing and stay in the data for the owner and informed columns)
+  (HR and GM read; the GM edits, checked by
   `checkSteps`: a letter that shows pay never goes to a line manager
   or IT) and `#/setup/request-templates` (HR and GM create, edit,
   duplicate, publish and unpublish; placeholders such as
@@ -860,8 +863,16 @@ Owner's verdict items 1(b), 10, 11 and 11b. Nobody picks who signs.
 - **Seeded letters** (lt-1 to lt-4) keep their old one-signer flow
   with the GM and make no To do rows; the Letters list shows both.
   The old HR "Request a letter" form and the Me "Ask for a letter"
-  form (free text, signer fixed in code) are gone: both buttons open
-  the catalogue.
+  form (free text, signer fixed in code) are gone: Letters has "Open
+  the request catalogue" and Me "Ask for a letter" opens it. HR no
+  longer raises a letter for someone else: the person asks. Me
+  "Request access" now opens the catalogue's access request (line
+  manager, then HR, then IT); its seeded rows stay listed.
+- **Stand-ins are shown, not acted on**: "If away, goes to ..." and
+  the requester's own request going to the stand-in (HR's own goes to
+  Grace Wanjiru, the GM's second step to Rashid Al Falasi, IT's own
+  access to Emily Carter). No demo role acts as those three, so such a
+  request waits there.
 - **Letter to PDF (for the shared generator in `src/pdf/`).** A
   letter is `LetterDoc` (`src/asks/parts.tsx`): `{ name, body,
   letterhead: "head-office" | "plain", showsPay, employeeId, choices,

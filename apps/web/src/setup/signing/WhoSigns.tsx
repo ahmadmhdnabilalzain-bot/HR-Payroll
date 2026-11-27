@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { stepsFor } from "../../asks/model";
+import { stepsFor, typeShowsPay } from "../../asks/model";
 import { ChainSteps, longDate } from "../../asks/parts";
 import s from "../../asks/asks.module.css";
 import type {
@@ -14,9 +14,16 @@ import { NotFound } from "../../people/papers/Outside";
 import b from "../../ui/button.module.css";
 import { FilterList, PageFoot, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
+import { useMaskText } from "../../ui/mask";
 import { useToast } from "../../ui/Toast";
 
 const LIST = hrefOf("setup", "who-signs");
+
+/** Rows a flow reads today: letters and access. Time off, expenses and
+ * hiring keep their own routing for now (the table holds them for the
+ * item pages' owner and informed columns). */
+const routed = (r: { group: string }): boolean =>
+  r.group === "letters" || r.group === "access";
 
 /** Holders behind a role, named (the line manager differs per person). */
 function holderText(d: ReturnType<typeof useDemo>["data"], role: SignRole,
@@ -48,7 +55,7 @@ function WhoSignsList() {
       lede={"Each request goes to these roles, in order. The names come " +
         "from the staff list; nobody chooses who signs. The General " +
         "manager can change a chain."}
-      rows={[...data.signing.table]} rowKey={(r) => r.type}
+      rows={data.signing.table.filter(routed)} rowKey={(r) => r.type}
       searchText={(r) => r.label}
       rowHref={(r) => hrefOf("setup", "who-signs", r.type)}
       columns={[
@@ -71,7 +78,8 @@ function WhoSignsList() {
 function WhoSignsEdit(p: { type: RequestTypeId }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
-  const row = data.signing.table.find((r) => r.type === p.type);
+  const row = data.signing.table.filter(routed).find((r) =>
+    r.type === p.type);
   const current = row === undefined ? [] : stepsFor(data, state, p.type);
   const [steps, setSteps] = useState<SignStepRule[]>(() => [...current]);
   const [error, setError] = useState<string | null>(null);
@@ -81,8 +89,7 @@ function WhoSignsEdit(p: { type: RequestTypeId }) {
   }
   const gm = state.role === "gm";
   const sample = data.people.personas().employeeId;
-  const showsPay = data.signing.templates.some((x) => x.signing === p.type &&
-    x.showsPay);
+  const showsPay = typeShowsPay(data, state, p.type);
   const chain = data.signing.chain(p.type, sample, steps);
   const people = data.people.people().filter((x) => x.status !== "left");
   const nobody = people.filter((x) => data.signing.chain(p.type, x.id,
@@ -90,6 +97,7 @@ function WhoSignsEdit(p: { type: RequestTypeId }) {
   const me = personFor(data, state.role);
   const log = state.signingEdits.filter((e) => e.type === p.type);
   const roleText = data.signing.roleText;
+  const mask = useMaskText();
   const set = (i: number, patch: Partial<SignStepRule>): void =>
     setSteps((xs) => xs.map((x, j) => j === i ? { ...x, ...patch } : x));
   const save = (): void => {
@@ -161,7 +169,7 @@ function WhoSignsEdit(p: { type: RequestTypeId }) {
         <section className={s.form} aria-labelledby="ws-example">
           <h2 id="ws-example" className={s.sectionTitle}>For{" "}
             {data.people.person(sample)?.name.en}, it goes to</h2>
-          <p className={s.route}>{data.signing.chainText(chain)}</p>
+          <p className={s.route}>{mask(data.signing.chainText(chain))}</p>
           <ChainSteps chain={chain.steps} current={1} />
           <h2 className={s.sectionTitle}>Changes</h2>
           {log.length === 0 ? <p className={s.muted}>No changes yet.</p> : (

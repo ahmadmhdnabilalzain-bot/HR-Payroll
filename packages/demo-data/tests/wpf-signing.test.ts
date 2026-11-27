@@ -126,11 +126,13 @@ describe("who signs what", () => {
         .toBeNull();
     });
 
-  it("seeded approvals keep their decider (Waiting counts unchanged)",
-    () => {
-      // The table is read for new requests; the seeded inbox is as built.
-      expect(approvalsInbox(c).length).toBeGreaterThan(0);
-    });
+  it("seeded approvals are not re-routed by the table", () => {
+    // The table routes new requests only; the seeded inbox keeps the
+    // deciders it was built with (HR's Waiting for a decision stays 4).
+    const pay = approvalsInbox(c).find((a) => a.kind === "pay-run")!;
+    expect(pay.makerEmployeeId).toBe(FATIMA);
+    expect(pay.checkerEmployeeId).toBe(KHALID);
+  });
 });
 
 function holderOfName(role: "deputy"): string {

@@ -54,6 +54,30 @@ test("salary certificate: employee asks, HR then the GM sign off",
     await asRole(page, /^Employee/);
     await go(page, "#/me/ask");
     await expect(page.getByText("Ready: download").first()).toBeVisible();
+    await page.getByRole("link", { name: /Salary certificate.*sent/ })
+      .click();
+    const paper = page.getByRole("article", { name: "Letter" });
+    await expect(paper).toContainText(/AED\s?[\d,]+\.\d\d/);
+    await expect(paper).toContainText(/Code /);
+    await page.getByRole("button", { name: /Hide amounts/ }).first().click();
+    await expect(paper).not.toContainText(/[\d,]+\.\d\d/);
+  });
+
+test("pay never shows to IT or the line manager; Me lists the catalogue",
+  async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "role menu is an avatar");
+    await page.goto("/");
+    await asRole(page, /^IT manager/);
+    await go(page, "#/me/ask/new/tpl-salary-certificate");
+    await expect(page.getByText("Not shown to you").first()).toBeVisible();
+    await expect(page.getByRole("article", { name: "Letter" }))
+      .not.toContainText(/[\d,]+\.\d\d/);
+    await asRole(page, /^Employee/);
+    await go(page, "#/s/me");
+    await page.getByRole("link", { name: /Request something/ }).first()
+      .click();
+    await expect(page.getByRole("heading", { level: 1,
+      name: "Request something" })).toBeVisible();
   });
 
 test("access request: the line manager returns it with a comment",
