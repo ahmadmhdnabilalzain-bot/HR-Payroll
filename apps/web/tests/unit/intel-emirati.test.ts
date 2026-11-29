@@ -151,7 +151,8 @@ describe("options and the MOHRE contribution", () => {
     expect(contribution(pos, bank, asOf)).toBeNull();
     const m = contribution(pos, { ...bank, regime: "MOHRE_50" }, asOf)!;
     expect(m.monthly).toBe(1000000n * 4n);
-    expect(m.status).toBe("official");
+    // A government summary page, not the resolution text (rules.ts).
+    expect(m.status).toBe("secondary");
     expect(m.label).toMatch(/MOHRE sets the figure/);
   });
 });
