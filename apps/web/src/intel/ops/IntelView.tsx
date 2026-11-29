@@ -8,7 +8,9 @@ import { CreepPage } from "./CreepPage";
 import { Front } from "./Front";
 import { enabled, moduleOf, offReason, type OpsModuleId } from "./module";
 import { OneOnOnePage } from "./OneOnOnePage";
+import { PpePage } from "./PpePage";
 import { RampPage } from "./RampPage";
+import { RollCallPage } from "./RollCallPage";
 import { Settings } from "./Settings";
 import { SkillsPage } from "./SkillsPage";
 import { NotAvailable, NotOn, useOps } from "./ui";
@@ -30,6 +32,8 @@ const PAGES: Readonly<Record<string, ComponentType<{ id?: string }>>> = {
   "bus-factor": BusFactorPage,
   skills: SkillsPage,
   ramp: RampPage,
+  ppe: PpePage,
+  "roll-call": RollCallPage,
   "role-creep": CreepPage,
   "one-on-one": OneOnOnePage,
 };

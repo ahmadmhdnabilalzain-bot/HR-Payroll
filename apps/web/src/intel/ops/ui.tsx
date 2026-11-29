@@ -33,6 +33,10 @@ export interface TaskDraftIn {
 export interface Act {
   /** Log a step and say so, with an undo on the toast. */
   log(e: OpsFields, said: string): void;
+  /** Several steps at once (a roll-call test), one undo; `by` is the
+   * person each step is for (the demo's simulated responders). */
+  logMany(list: readonly { e: OpsFields; by?: string }[], said: string)
+    : void;
   /** Make a task (a person's "Book") and log the step that links it. */
   book(t: TaskDraftIn, e: (taskId: string) => OpsFields, said: string)
     : string;
@@ -44,14 +48,21 @@ export function useAct(): Act {
   const { state, dispatch } = useDemo();
   const c = useOps();
   const toast = useToast();
-  const draft = (e: OpsFields): OpsDraftEvent =>
-    ({ ...e, by: c.viewer.me, on: c.asOf }) as OpsDraftEvent;
+  const draft = (e: OpsFields, by?: string): OpsDraftEvent =>
+    ({ ...e, by: by ?? c.viewer.me, on: c.asOf }) as OpsDraftEvent;
   return {
     nextId: (prefix) => nextOpsId(state, prefix),
     log: (e, said) => {
       const seq = state.ops.next;
       dispatch({ type: "ops-log", event: draft(e) });
       toast.show(said, () => dispatch({ type: "ops-unlog", seq }));
+    },
+    logMany: (list, said) => {
+      const from = state.ops.next;
+      list.forEach((x) => dispatch({ type: "ops-log",
+        event: draft(x.e, x.by) }));
+      toast.show(said, () => list.forEach((_x, i) => dispatch({
+        type: "ops-unlog", seq: from + i })));
     },
     book: (t, e, said) => {
       const taskId = nextTaskId(state);
