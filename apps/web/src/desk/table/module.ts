@@ -15,7 +15,7 @@ export default defineModule({
   permissions: ["desk.table"],
   areas: () => deskAreas(IDEA, [
     { id: "desk.table", section: "people", group: "insight",
-      label: { en: "Build a staff table", ar: "جدول الموظفين بالكلمات" },
+      label: { en: "Staff table", ar: "جدول الموظفين بالكلمات" },
       status: "live", archetype: "custom", roles: ["hr", "gm"],
       route: at("table"),
       keywords: "prompt to view build table list filter ask question " +

@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
+import { findMoney } from "../../src/ui/moneyScan";
 import { showDesk as show } from "../helpers/show";
 
 describe("outsourced vendors, rendered", () => {
@@ -21,6 +22,7 @@ describe("outsourced vendors, rendered", () => {
     const list = await screen.findByRole("list", { name: "Vendors" });
     expect(list.textContent).not.toMatch(/3,528/);
     expect(list.textContent).toContain("•");
+    expect(findMoney(document.body.textContent ?? "")).toEqual([]);
   });
 
   it("proposes to finance as a task, then records the answer", async () => {

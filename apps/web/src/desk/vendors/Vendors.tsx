@@ -104,8 +104,12 @@ function Card(p: { x: Standing }) {
           </table>
         </div>)}
       {owing(x) && (
-        <p>Proposed deduction at the agreed rate:{" "}
-          <Money value={x.proposal} size="md" /></p>)}
+        <p>{x.proposedHours === null ? "Proposed deduction"
+          : `Proposed to finance (${String(x.proposedHours)} hours)`} at
+          the agreed rate: <Money value={x.proposal} size="md" /></p>)}
+      {x.proposedHours !== null && x.proposedHours !== x.missed && (
+        <p className={s.meta}>Counted since: {String(x.missed)} hours
+          short. The figure finance was asked about has not changed.</p>)}
       <div className={s.actions}>
         {owing(x) && x.proposedTaskId === null && (
           <button type="button" className={`${b.btn} ${b.primary}`}

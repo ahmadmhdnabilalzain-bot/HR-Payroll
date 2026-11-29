@@ -34,8 +34,12 @@ export interface Standing {
   coverageTenths: number;
   met: boolean;
   shortDays: ShortDay[];
-  /** What the missed hours come to at the agreed rate. */
+  /** What the missed hours come to at the agreed rate. Once proposed
+   * to finance it is the hours written on the proposal, so a later
+   * check-in does not move a figure finance has been asked about. */
   proposal: Fils;
+  /** The hours that were proposed, or null: nothing proposed yet. */
+  proposedHours: number | null;
   /** The task booked for finance, or null: nothing proposed yet. */
   proposedTaskId: string | null;
   answer: Answer | null;
@@ -86,10 +90,13 @@ export function standings(c: DeskCtx, s: DeskSlice): Standing[] {
       : Math.round(checked * 1000 / contracted);
     const asked = lastEntry(s, IDEA, "vendor-propose", vendor.id);
     const ans = lastEntry(s, IDEA, "vendor-answer", vendor.id);
+    const proposedHours = asked === null ? null
+      : Math.round(Number(asked.data["hours"]));
     return { vendor, from, to: c.asOf, days: days.length, contracted,
       checked, missed, coverageTenths: tenths,
-      met: tenths >= vendor.slaPercent * 10, shortDays,
-      proposal: fils(BigInt(missed) * BigInt(vendor.rate)),
+      met: tenths >= vendor.slaPercent * 10, shortDays, proposedHours,
+      proposal: fils(BigInt(proposedHours ?? missed) *
+        BigInt(vendor.rate)),
       proposedTaskId: asked === null ? null : String(asked.data["taskId"]),
       answer: ans === null || asked === null || ans.seq < asked.seq
         ? null : (ans.data["answer"] === "declined" ? "declined"
@@ -98,7 +105,8 @@ export function standings(c: DeskCtx, s: DeskSlice): Standing[] {
 }
 
 /** What is proposed: below the agreed line, missed hours at the rate. */
-export const owing = (x: Standing): boolean => !x.met && x.missed > 0;
+export const owing = (x: Standing): boolean => x.proposedHours !== null ||
+  (!x.met && x.missed > 0);
 
 export const totalProposed = (list: readonly Standing[]): Fils =>
   fils(list.filter(owing).reduce((n, x) => n + BigInt(x.proposal), 0n));

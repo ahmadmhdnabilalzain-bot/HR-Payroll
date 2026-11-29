@@ -1,6 +1,7 @@
 import { allAssets, type HeldAsset } from "../../it/model";
 import { addDaysIso, isOffice, type DeskCtx, type Viewer } from "../ctx";
 import { ACCESS_SYSTEMS, type AccessSystem } from "../data";
+import { deskOn } from "../flags";
 import { entriesOf, type DeskSlice } from "../log";
 import { IDEA } from "./id";
 
@@ -56,7 +57,9 @@ export function leaversOf(c: DeskCtx, s: DeskSlice): Leaver[] {
   }
   const closed = entriesOf(s, IDEA, "access-close");
   const reviews = entriesOf(s, IDEA, "access-review");
-  const held = allAssets(c.d, c.s).filter((a) => !a.returned);
+  // IT's equipment list is read only while the IT module is on.
+  const held = deskOn("it")
+    ? allAssets(c.d, c.s).filter((a) => !a.returned) : [];
   return [...days].map(([employeeId, lastDay]): Leaver => {
     const systems = ACCESS_SYSTEMS.map((system): SystemRow => {
       const hit = closed.filter((e) => e.ref === employeeId &&

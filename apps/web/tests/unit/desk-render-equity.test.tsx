@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
+import { findMoney } from "../../src/ui/moneyScan";
 import { showDesk as show } from "../helpers/show";
 
 describe("share plans, rendered", () => {
@@ -22,6 +23,7 @@ describe("share plans, rendered", () => {
     const list = await screen.findByRole("list", { name: "Share plans" });
     expect(list.textContent).not.toMatch(/49,440|120\.00|240,000/);
     expect(list.textContent).toContain("•");
+    expect(findMoney(document.body.textContent ?? "")).toEqual([]);
   });
 
   it("marks reviewed and asks finance, each once", async () => {

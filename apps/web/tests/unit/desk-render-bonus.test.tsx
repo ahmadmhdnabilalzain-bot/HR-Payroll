@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
+import { findMoney } from "../../src/ui/moneyScan";
 import { showDesk as show } from "../helpers/show";
 
 describe("bonus pool drafts, rendered", () => {
@@ -48,6 +49,7 @@ describe("bonus pool drafts, rendered", () => {
       { name: "Drafts side by side" });
     expect(table.textContent).not.toMatch(/400,000|13,333/);
     expect(table.textContent).toContain("•");
+    expect(findMoney(document.body.textContent ?? "")).toEqual([]);
   });
 
   it("is not available to the IT manager or a line manager", async () => {

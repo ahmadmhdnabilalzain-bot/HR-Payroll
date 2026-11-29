@@ -59,6 +59,18 @@ describe("a week a person sent", () => {
     const it_ = send(start("it"), "emp-017", "2026-10-26");
     expect(sentTo(ctx(it_), it_)).toEqual([]);
   });
+  it("reaches an IT manager who is the approver, who reads it on the " +
+    "desk page and not as an item", () => {
+    const it_ = send(start("it"), "emp-031", "2026-10-26");
+    expect(sentTo(ctx(it_), it_).length).toBe(1);
+    expect(mayRead(ctx(it_), "emp-031")).toBe(true);
+    expect(resolveItem({ d, s: it_, time: t }, "desk",
+      "week.emp-031_2026-10-26").status).not.toBe("ok");
+    const f = resolveItem({ d, s: { ...it_, role: "hr" }, time: t },
+      "desk", "week.emp-031_2026-10-26");
+    if (f.status !== "ok") throw new Error("not ok");
+    expect(f.model.record?.href).toBe("#/desk/week/emp-031_2026-10-26");
+  });
   it("the owner does not see their own send in the incoming list", () => {
     const own = send(start("employee"), "emp-017", "2026-10-26");
     expect(sentTo(ctx(own), own)).toEqual([]);

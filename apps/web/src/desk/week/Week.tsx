@@ -1,19 +1,18 @@
 import { use, useState } from "react";
 import { loadTimeSource } from "../../demo/data/time-load";
+import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { formatDate, formatDayMonth } from "../../i18n/format";
-import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { RowChevron, RowLink } from "../../ui/RowLink";
 import { useDesk } from "../ctx";
-import { deskItemId } from "../define";
 import { lastEntry } from "../log";
-import { Basis, Page, Pill, Strip, useDo } from "../ui";
+import { Basis, NotAvailable, Page, Pill, Strip, useDo } from "../ui";
 import s from "../desk.module.css";
 import { weekDoc } from "./doc";
-import { hm, IDEA, keyOf, mondayOf, parseKey, sentTo, summaryWords,
-  teamWeek, weekOf, type Week as WeekT } from "./model";
+import { hm, IDEA, keyOf, mayRead, mondayOf, parseKey, sentTo,
+  summaryWords, teamWeek, weekOf, type Week as WeekT } from "./model";
 
 /**
  * `#/desk/week`: your own week, built from the time you clocked and the
@@ -23,7 +22,42 @@ import { hm, IDEA, keyOf, mondayOf, parseKey, sentTo, summaryWords,
  * more, and the weeks people chose to send; no one sees a colleague's
  * hours unless the colleague sent them.
  */
-export function Week(_p: { rest: string[] }) {
+export function Week(p: { rest: string[] }) {
+  const [sentKey] = p.rest;
+  return sentKey === undefined ? <Mine /> : <Sent keyed={sentKey} />;
+}
+
+/** A week someone sent, read-only, for the person it was sent to (an
+ * IT manager too, who cannot open desk item pages). Anyone else reads
+ * "not available". */
+function Sent(p: { keyed: string }) {
+  const c = useDesk();
+  const { state } = useDemo();
+  const time = use(loadTimeSource()).data;
+  const k = parseKey(p.keyed);
+  const sent = k === null ? null
+    : lastEntry(state, IDEA, "week-send", p.keyed);
+  if (k === null || sent === null || !mayRead(c, k.employeeId)) {
+    return <NotAvailable />;
+  }
+  const w = weekOf(c, time.days, k.employeeId, k.monday);
+  return (
+    <Page id="week-sent" title={`${c.name(k.employeeId)}: week of ` +
+      formatDate(k.monday, "en")}
+    lede={`A week sent on ${formatDate(sent.on, "en")}, read now from the
+      records.`}
+    back={{ label: "My week", href: hrefOf("desk", "week") }}>
+      <Strip items={[["Clocked", hm(w.minutes)], ["Tasks due",
+        w.tasks.length], ["Done", w.done], ["Open", w.open]]} />
+      <p role="status" className={s.meta}>{summaryWords(w)}</p>
+      <DaysTable w={w} />
+      <Basis>The person chose to send this week to you. It is not used to
+        rank or score anyone.</Basis>
+    </Page>
+  );
+}
+
+function Mine() {
   const c = useDesk();
   const { state } = useDemo();
   const act = useDo();
@@ -67,8 +101,7 @@ export function Week(_p: { rest: string[] }) {
           <>
             <Pill strong>Sent {formatDate(sent.on, "en")}</Pill>
             <a className={`${b.btn} ${b.quiet}`}
-              href={itemHref("desk", deskItemId("week", key))}>
-              Open the sent week</a>
+              href={hrefOf("desk", "week", key)}>Open the sent week</a>
           </>)}
       </div>
       {team !== null && (
@@ -90,7 +123,7 @@ export function Week(_p: { rest: string[] }) {
               return (
                 <li key={e.seq}>
                   <RowLink className={s.card}
-                    href={itemHref("desk", deskItemId("week", e.ref))}>
+                    href={hrefOf("desk", "week", e.ref)}>
                     <span className={s.cardTitle}>{c.name(k.employeeId)}:
                       {" "}week of {formatDate(k.monday, "en")}</span>
                     <span className={s.meta}>Sent {formatDate(e.on, "en")}

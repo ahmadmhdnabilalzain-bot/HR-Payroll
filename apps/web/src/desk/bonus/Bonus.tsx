@@ -60,7 +60,9 @@ export function Bonus(p: { rest: string[] }) {
         {formatDate(BONUS_POOL.enteredOn, "en")}). The split is the rule
         applied to the staff list; the odd fils go to the largest share.
         People still to start are left out. A draft changes no pay; the
-        pay run is never touched here.</Basis>
+        pay run is never touched here. This is separate from the
+        off-cycle bonus runs under Pay: the pool here is the annual one the
+        finance team entered, and nothing is posted to those runs.</Basis>
     </Page>
   );
 }

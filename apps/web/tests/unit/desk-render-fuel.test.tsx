@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
+import { findMoney } from "../../src/ui/moneyScan";
 import { showDesk as show } from "../helpers/show";
 
 describe("fuel card fills, rendered", () => {
@@ -33,6 +34,7 @@ describe("fuel card fills, rendered", () => {
     const table = await screen.findByRole("table", { name: "All fills" });
     expect(table.textContent).not.toMatch(/\d{2,3}\.\d{2}/);
     expect(table.textContent).toContain("•");
+    expect(findMoney(document.body.textContent ?? "")).toEqual([]);
   });
 
   it("is not available to the IT manager", async () => {

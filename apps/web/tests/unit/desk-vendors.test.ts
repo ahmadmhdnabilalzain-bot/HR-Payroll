@@ -63,6 +63,24 @@ describe("outsourced vendor check", () => {
       data: { answer: "declined" } });
     expect(of(s, "vnd-guard").answer).toBe("declined");
   });
+  it("a figure proposed to finance does not move with later check-ins",
+    () => {
+      let s = log(start("hr"), { idea: IDEA, kind: "vendor-propose",
+        ref: "vnd-guard", data: { hours: 84, taskId: "task-new-1" } });
+      s = log(s, { idea: IDEA, kind: "vendor-answer", ref: "vnd-guard",
+        data: { answer: "signed-off" } });
+      const before = of(s, "vnd-guard");
+      s = log(s, { idea: IDEA, kind: "vendor-checkin", ref: "vnd-guard",
+        data: { date: d.people.asOf, people: 2, hours: 24 } });
+      const after = of(s, "vnd-guard");
+      expect(after.missed).toBe(108);
+      expect(after.proposedHours).toBe(84);
+      expect(after.proposal).toBe(before.proposal);
+      expect(after.proposal).toBe(84n * 4_200n);
+      expect(after.answer).toBe("signed-off");
+      expect(owing(after)).toBe(true);
+      expect(totalProposed(standings(ctx(s), s))).toBe(84n * 4_200n);
+    });
   it("names no one: vendor staff are counted", () => {
     const text = JSON.stringify(standings(ctx(start("hr")), start("hr")),
       (_k, v) => typeof v === "bigint" ? String(v) : v)

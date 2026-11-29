@@ -32,7 +32,7 @@ export function weekItem(c: Ctx, key: string, _v: Viewer)
     how: w.tasks.map((t) => `${t.title}: ${t.phase === "done" ? "done"
       : t.phase === "overdue" ? "late" : "open"}.`),
     fix: { kind: "steps" }, fixTitle: "Tasks due that week",
-    record: { href: hrefOf("desk", "week"), label: "Open the week" },
+    record: { href: hrefOf("desk", "week", key), label: "Open the week" },
     pay: false, facts: w.days.filter((x) => x.minutes > 0).map((x) => ({
       label: `${x.name} ${formatDate(x.date, "en")}`,
       value: `${hm(x.minutes)} clocked`, iso: x.date })) };

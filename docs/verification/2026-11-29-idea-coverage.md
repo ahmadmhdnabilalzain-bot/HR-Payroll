@@ -152,8 +152,11 @@ only; no title is invented for them.
 ||||deduction proposal for finance|
 |K03|Fuel and maintenance anomalies|BATCH|desk.fuel (batch 2): fuel part|
 ||||only; sample day detail that ties to|
-||||the fleet's statement lines; upkeep|
-||||anomalies not built|
+||||the fleet's statement lines. The|
+||||ledger's fuel against leave and travel|
+||||is not built: the demo has no leave|
+||||for any driver in the fuel months.|
+||||Upkeep anomalies not built|
 |K04|Decision post-mortem log|BUILT|intel-people decisions|
 |K05|Relocation soft-landing timeline|BATCH|desk.landing|
 |K06|Career lattice, gratuity|BUILT|intel-pay lattice (engine only)|
@@ -200,8 +203,10 @@ Build next (web, applicable):
 |U15|Leave dates with team coverage|BATCH|desk.dates (a page beside the|
 ||||request sheet, not inside it)|
 |U16|Draft branches for bonus pools|BATCH|desk.bonus (batch 2): drafts and|
-||||sign-off; nothing posts; structure|
-||||drafts stay in intel-workforce|
+||||sign-off; nothing posts; separate|
+||||from the off-cycle bonus runs;|
+||||structure drafts stay in|
+||||intel-workforce|
 |U17|Drag-to-delegate in who-signs|NOT BUILT|shared (governance routing)|
 |U18|Natural-language undo drawer|NOT BUILT|shared (state, every slice)|
 |U19|Auto-fix chips on errors|BUILT|autofix (IBAN, dates, names)|
@@ -289,6 +294,11 @@ for your company". The Ledger rulings the batch follows: decisions are
 book, sign off or decline; nothing here is an approval, so "Waiting for a
 decision" and the headline figures do not move; IT sees no pay; Hide
 amounts masks every amount on screen and in the PDF, CSV and Excel files.
+One exception, batch 2: "Write a leave request" (desk-paste, U26) sends
+through the leave request form's own action, exactly as the form does, so
+a request it sends lands with the approver and does appear in their
+"Waiting for a decision". It sends only after the form's own checks pass
+and has the form's own undo (withdraw).
 
 ### Per module: the steps it removes, and the settings it would add
 

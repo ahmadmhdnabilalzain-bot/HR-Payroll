@@ -33,8 +33,7 @@ export function Concierge(_p: { rest: string[] }) {
   const { state } = useDemo();
   const [text, setText] = useState("");
   const places = useMemo((): Place[] => {
-    const seat = seatOf({ role: state.role, seatGrants: state.seatGrants,
-      readOnly: state.readOnly });
+    const seat = seatOf(state);
     const nav = { data: c.d, state };
     const out: Place[] = areasFor(seat).map((a) => {
       const r = routeOf(a, nav);

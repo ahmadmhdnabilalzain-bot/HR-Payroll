@@ -15,7 +15,7 @@ export default defineModule({
   permissions: ["desk.concierge"],
   areas: () => deskAreas(IDEA, [
     { id: "desk.concierge", section: "me", group: "mine",
-      label: { en: "Where do I go?", ar: "أين أذهب؟" },
+      label: { en: "Find a screen", ar: "أين أذهب؟" },
       status: "live", archetype: "custom",
       roles: ["hr", "gm", "manager", "employee", "it"],
       route: at("concierge"),

@@ -15,7 +15,7 @@ export default defineModule({
   permissions: ["desk.paste"],
   areas: () => deskAreas(IDEA, [
     { id: "desk.paste", section: "me", group: "mine",
-      label: { en: "Write a leave request", ar: "اكتب طلب إجازة" },
+      label: { en: "Paste a request", ar: "اكتب طلب إجازة" },
       status: "live", archetype: "custom",
       roles: ["hr", "gm", "manager", "employee", "it"], route: at("paste"),
       keywords: "paste draft write leave request in words message " +
