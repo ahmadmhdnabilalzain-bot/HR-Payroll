@@ -200,6 +200,9 @@ async function settledAudit(page: Page): Promise<Finding[]> {
   if (f.length === 0) return f;
   await page.waitForTimeout(1600);
   await sweep(page);
+  // The sweep scrolls rows into view, which starts their own entrance
+  // veils; those too must come off within the fail-open window.
+  await page.waitForTimeout(1800);
   f = await audit(page);
   return f;
 }
