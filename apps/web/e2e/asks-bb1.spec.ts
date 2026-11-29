@@ -48,7 +48,7 @@ test("salary certificate: employee asks, HR then the GM sign off",
       .first().click();
     await page.getByRole("button", { name: "Sign off", exact: true })
       .click();
-    await expect(page.getByRole("button", { name: "Download PDF" }))
+    await expect(page.getByRole("button", { name: "Download", exact: true }))
       .toBeVisible();
 
     await asRole(page, /^Employee/);
