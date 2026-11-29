@@ -168,7 +168,7 @@ describe("mock rules: files, users, audit", () => {
       .toBe("MFA_CODE_INVALID");
     const me = await m.api.mfaConfirm("123456", DEMO_PASSWORD);
     expect(me.user.mfaEnrolled).toBe(true);
-    await m.signIn("owner@demo.test");
+    await m.signIn("owner@demo.test", "123456");
     const inv = await m.api.inviteUser({ email: "new@demo.test",
       role: "hr" });
     expect(inv.setupToken.length).toBeGreaterThan(0);
