@@ -48,7 +48,7 @@ test.describe("laptop", () => {
 
   test("plays-after-signing-in-as-hr", async ({ page }) => {
     await page.addInitScript(() => localStorage.removeItem("signedIn"));
-    await page.goto("/");
+    await page.goto("/?film=1");
     await expect(page.getByRole("heading", { level: 1 }))
       .toHaveText(/^Sign in to /);
     await expect(film(page)).toHaveCount(0);

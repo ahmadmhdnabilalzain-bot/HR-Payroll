@@ -125,7 +125,9 @@ test("the-new-pages-pass-axe-and-hide-amounts", async ({ page },
 });
 
 test.describe("opening", () => {
-  test.use({ storageState: { cookies: [], origins: [] } });
+  const origin = process.env["E2E_BASE_URL"] ?? "http://localhost:4173";
+  test.use({ storageState: { cookies: [], origins: [{ origin,
+    localStorage: [{ name: "signedIn", value: "hr" }] }] } });
   test.skip(({ viewport }) => (viewport?.width ?? 0) < 1024,
     "laptop only");
 
