@@ -23,7 +23,7 @@ Feature counts below are the number of bullet lines in each vendor's section (a 
 
 | Vendor | Feature bullets | Main source depth |
 |---|---|---|
-| Bayzat | 104 positive (111 bullets incl. not-found notes) | 33 product pages, 17 help-centre index pages, 8 help articles read (Lulu x5, payment solution, MyPay, 2025 release list) |
+| Bayzat | 104 positive (111 bullets incl. not-found notes) | 33 product pages, 17 help-centre index pages, 6 help articles read with content (Lulu wire, Lulu FAQs, MyPay, payment solution, 2025 release list; Lulu documentation and payment FAQ bodies returned empty) |
 | ZenHR | 75 positive (81 bullets incl. not-found notes) | 7 module pages, UAE page, AI page, marketplace page, release-notes blog, help-centre home |
 | Paylite | 54 positive (61 bullets incl. not-found notes) | 12 pages (home, 6 platform pages, UAE hr-software page, WPS page, GP integration, 2 blog pages) |
 | Yomly | 41 positive (49 bullets incl. not-found notes) | 9 product pages, help-centre Help and Release-notes indexes |
