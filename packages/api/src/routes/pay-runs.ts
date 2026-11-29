@@ -2,6 +2,12 @@ import type { PayRunCreate } from "@payroll/contract";
 import type { AppDeps } from "../deps";
 import { register, type App, type ReqCtx } from "../http/context";
 import {
+  declineAccountCorrection,
+  listAccountCorrections,
+  requestAccountCorrection,
+  signOffAccountCorrection,
+} from "../payroll/account-corrections";
+import {
   approvePayRun,
   createPayRun,
   loadRun,
@@ -36,6 +42,10 @@ export function registerPayRunRoutes(app: App, deps: AppDeps): void {
   });
   register(app, deps, "voidPayRun", voidPayRun);
   register(app, deps, "approvePayRun", approvePayRun);
+  register(app, deps, "requestAccountCorrection", requestAccountCorrection);
+  register(app, deps, "listAccountCorrections", listAccountCorrections);
+  register(app, deps, "signOffAccountCorrection", signOffAccountCorrection);
+  register(app, deps, "declineAccountCorrection", declineAccountCorrection);
   register(app, deps, "listMyPayslips", async (ctx) => ({
     items: await myPayslips(ctx.tx, ctx.deps, ctx.tenant!) }));
   register(app, deps, "getPayslip", (ctx: IdCtx) =>

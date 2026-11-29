@@ -66,6 +66,18 @@ const payRun = {
   reimbursementNote: null,
 };
 
+const bankCorrection = {
+  id: "00000000-0000-4000-8000-000000000094",
+  payRunId: IDS.payRun,
+  status: "requested",
+  requestedBy: IDS.user,
+  requestedAt: "2026-04-01T08:00:00Z",
+  decidedBy: null,
+  decidedAt: null,
+  employeeIds: [IDS.employee],
+  stillBlockedCount: 0,
+};
+
 const sifFile = {
   id: IDS.sifFile,
   payRunId: IDS.payRun,
@@ -103,6 +115,8 @@ export const PAY_EXAMPLES: Record<string, unknown> = {
   PayslipList: { items: [payslip] },
   PayRun: payRun,
   PayRunList: { items: [payRun] },
+  AccountCorrection: bankCorrection,
+  AccountCorrectionList: { items: [bankCorrection] },
   SifFile: sifFile,
   SifText: "SCR,...\n",
   SalaryFile: salaryFile,

@@ -70,6 +70,7 @@ const ID_KIND: Record<string, Kind> = {
   getLeaveBalances: "employee", listAttendance: null,
   listMyPayslips: null, getPayslip: "payslip", listPayRuns: null,
   getPayRun: "payRun", listPayRunPayslips: "payRun",
+  listAccountCorrections: "payRun",
   getSifFile: "sifFile", downloadSifFile: "sifFile",
   getSalaryFile: "sifFile", downloadSalaryFile: "sifFile",
   listAuditEvents: null, verifyAuditChain: null,

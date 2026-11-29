@@ -10,6 +10,7 @@ const ROUTE_IDS: Record<ApiMethod, string> = {
   mfaConfirm: "confirmMfa",
   getCompany: "getCompany",
   updateCompany: "updateCompany",
+  setWpsRoute: "setWpsRoute",
   listDepartments: "listDepartments",
   listEmployees: "listEmployees",
   getEmployee: "getEmployee",

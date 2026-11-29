@@ -49,6 +49,7 @@ function accountMethods(call: Call, items: ItemsFn, byId: ById) {
       call("mfaConfirm", { body: { code, password } }),
     getCompany: () => call("getCompany"),
     updateCompany: (u) => call("updateCompany", { body: u }),
+    setWpsRoute: (route) => call("setWpsRoute", { body: { route } }),
     listUsers: () => items("listUsers"),
     inviteUser: (r) => call("inviteUser", { body: r }),
     changeUserRole: (userId, role) =>

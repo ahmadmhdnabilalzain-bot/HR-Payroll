@@ -10,6 +10,7 @@ export * from "./leave";
 export * from "./attendance";
 export * from "./trace";
 export * from "./payroll";
+export * from "./payroll-corrections";
 export * from "./sif";
 export * from "./audit";
 export * from "./approval-subjects";

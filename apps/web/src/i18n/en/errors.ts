@@ -268,4 +268,18 @@ export const errors = {
     "hand.",
   READING_SUPPLIER_UNKNOWN: "The supplier on this document is not on " +
     "your list yet.",
+  PAYEE_IBAN_INVALID: "Some people on this run have an account number " +
+    "that fails its check. Correct them, then void this draft and make " +
+    "the run again.",
+  CORRECTION_NOTHING_TO_FIX: "There is nothing to correct: no one on this " +
+    "run is blocked and has a new valid account.",
+  CORRECTION_FILE_ISSUED: "A usable file exists for this run, so its " +
+    "accounts cannot be corrected.",
+  CORRECTION_PENDING: "A correction for this run is waiting for a " +
+    "second person.",
+  CORRECTION_INPUTS_CHANGED: "The stored account changed after this " +
+    "correction was asked for. Decline it and ask again.",
+  CORRECTION_NOT_OPEN: "This correction has been decided already.",
+  FILE_SUPERSEDED: "A later file replaced this one. Open the run's " +
+    "current file.",
 } satisfies EnNamespace;

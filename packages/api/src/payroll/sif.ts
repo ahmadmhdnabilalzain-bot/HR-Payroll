@@ -8,6 +8,8 @@ import { ApiError } from "../http/errors";
 import { leaveDays, periodBounds } from "../leave/days";
 import { listEmployees } from "../people/employees";
 import { dubaiDate, dubaiTime } from "../time/dubai";
+import { withCorrections } from "./payee-account";
+import { signedOffAccounts } from "./account-corrections";
 import type { SnapshotEmployee } from "./compute";
 import { loadRun } from "./pay-runs";
 import { payslipsOfRun } from "./payslips";
@@ -22,7 +24,7 @@ export interface SifInput {
   bankRoutingCode: string | null;
   period: { year: number; month: number };
   payslips: Payslip[];
-  /** The approved run's employees: bank and labour id as approved. */
+  /** The approved run's employees: payment details, labour id. */
   snapshot: Map<string, SnapshotEmployee>;
   at: Date;
 }
@@ -61,7 +63,7 @@ function employeeLine(p: Payslip, s: SnapshotEmployee,
 /**
  * The SIF batch for an approved run: pay lines only (fixed bucket to
  * EDR fixed, the seven EVP buckets to variable and EVP); a leaver's
- * settlement is never included. Bank details and labour ids come from
+ * settlement is never included. Account details and labour ids come from
  * the approved snapshot, never from live rows, so a change after
  * approval cannot redirect approved pay. Every employee missing them
  * is named, not just the first.
@@ -89,7 +91,7 @@ export function buildSifBatch(i: SifInput): SifBatch {
  * The header of a sample salary file (an `excluded` route):
  * the company has no employer id or payer routing code for it, so the
  * sample layout carries all zeros, never a real identifier. The
- * format of the payroll bank needs its specification (not built).
+ * format of the payroll file needs its specification (not built).
  */
 export const SAMPLE_EMPLOYER_ID = "0000000000000";
 export const SAMPLE_ROUTING_CODE = "000000000";
@@ -108,18 +110,21 @@ export async function loadSifBatch(tx: Db, deps: HandlerDeps,
     [companyId]);
   const snap = await openSnapshot(tx, deps, companyId, run.id,
     run.snapshot_enc);
+  const effective = withCorrections(snap.employees,
+    (await signedOffAccounts(tx, deps, companyId, run.id)).accounts);
   return buildSifBatch({
     employerId: sample ? SAMPLE_EMPLOYER_ID : c?.wps_employer_id ?? null,
     bankRoutingCode: sample ? SAMPLE_ROUTING_CODE
       : c?.wps_bank_routing ?? null,
     period: { year: run.year, month: run.month },
     payslips: await payslipsOfRun(tx, deps, companyId, run.id),
-    snapshot: new Map(snap.employees.map((e) => [e.employeeId, e])), at });
+    snapshot: new Map(effective.map((e) => [e.employeeId, e])), at });
 }
 
 /**
- * Employees of the run whose live bank details or labour id differ
- * from the approved snapshot (or cannot be read): reported, not used.
+ * Employees of the run whose live payment details or labour id differ
+ * from what the file uses (the approved snapshot with any signed-off
+ * correction laid over it), or cannot be read: reported, not used.
  */
 export async function bankDrift(tx: Db, deps: HandlerDeps,
   companyId: string, runId: string): Promise<string[]> {
@@ -128,7 +133,9 @@ export async function bankDrift(tx: Db, deps: HandlerDeps,
     run.snapshot_enc);
   const live = new Map((await listEmployees(tx, deps, companyId))
     .map((e) => [e.id, e]));
-  return snap.employees.filter((s) => {
+  const used = withCorrections(snap.employees,
+    (await signedOffAccounts(tx, deps, companyId, run.id)).accounts);
+  return used.filter((s) => {
     const e = live.get(s.employeeId);
     return e === undefined || e.unreadable.length > 0 ||
       e.labourPersonId !== s.labourPersonId ||

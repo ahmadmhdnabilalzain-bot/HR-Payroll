@@ -1800,8 +1800,8 @@ checked before design (24p). Flagged for the next advisor check.
   downloaded.
   The check stays a warning in the library default (the guides' own
   samples carry dummy IBANs). Residual: the run keeps the IBAN it was
-  approved with, so a bad one in an approved run needs the correction
-  path that is not built; supplier IBAN entry is not checked yet.
+  approved with, so a bad one in an approved run needed a correction path
+  (built in 24ac); supplier IBAN entry is not checked yet.
 - Pages (14): `listJournals` and `listPostingExceptions` take `limit`
   (1 to 200, default 200) and `after`; the answer says `truncated` and
   gives `next`. Journals key on `chain_seq`; exceptions on time (to the
@@ -1814,7 +1814,7 @@ checked before design (24p). Flagged for the next advisor check.
   first choice creates the profile with the 2010 backfill's values
   (production, SME, layers at 1). No reviewer: the CHECK allows none
   and the route is not a client-owned key of 2004. Residual: a file
-  made under the old route is still not re-issued after a change.
+  made under the old route is replaced by the next file (built in 24ac).
 - Masking (11): money is masked by type. A column marked `money`
   (report columns, PDF tables, sheets) is masked by its place; typed
   `{ fils }` cells always. Text, which has no type, uses a fail-closed
@@ -1827,6 +1827,64 @@ checked before design (24p). Flagged for the next advisor check.
   fictional "bank digits 999"); none are missed that the scan flags. `maskCsvColumns` reads real CSV. The
   salary file does not download while amounts are hidden (the same
   rule as the reconciliation CSV).
+
+### 24ac. Bad account on a run: check, correction, re-issue (technical rulings, 29 Nov)
+
+Closes the residual of 24ab (IBAN) and the route gap (13). Advisor checked
+before design (24p); flagged for the next advisor check. Migration 2015
+(if another branch also takes 2015, renumber on merge).
+
+- Approval check: `approvePayRun` counts payees whose stored account fails
+  the strict file check (length 23 and mod 97, the two things that stop a
+  file; a test pins the predicate against the file validator) and refuses
+  with `PAYEE_IBAN_INVALID`, detail `count` only, never an account. The run
+  carries `payeesWithInvalidIban`, counted when the draft is made (a draft
+  cannot change without its hash changing). Refuse, not flag: a flag is
+  clicked through and leaves a run with no way to a file. Missing details are
+  not counted: creating a run already refuses it (`PAY_RUN_PROBLEMS`).
+  Fixing the employee changes a draft's hash, so the way on stays: void
+  the draft and make the run again.
+- Correction (for runs approved before the check): a record of its own,
+  never an edit of the run, its snapshot or its approval (the run is
+  frozen by trigger). Payroll staff request; a different owner with MFA
+  signs off or declines (database CHECK as well as the handler). Words:
+  requested, signed-off, declined. The request seals the live details,
+  only for payees whose approved account fails the check and only to a
+  live account that passes it: a usable approved account is never replaced,
+  so a later edit cannot redirect approved pay (`sif.ts` property kept).
+  Sign-off re-reads the stored details and refuses if they moved
+  (`CORRECTION_INPUTS_CHANGED`; decline and ask again). One open request
+  per run. Refused when a usable file already exists
+  (`CORRECTION_FILE_ISSUED`). The next file is built from the snapshot with
+  signed-off details laid over it (one function for the file and for the
+  drift report); gross, payslips and the file total are unchanged, and a
+  test asserts it. Audit: `pay-run.account-correction.requested` and
+  `.signed-off` or `.declined` (counts only), after the original
+  `pay-run.approved`, which stays in the chain.
+- Re-issue: `sif_files` is now a chain (migration: one root per run, a
+  file replaced once, same run). The current file is the one nothing
+  replaces. Generating after a signed-off correction, or under the other
+  file kind after a route change, makes a new file that replaces the
+  current one (201, `supersedes`); the old row stays, is not given out
+  (`FILE_SUPERSEDED` on download) and the audit entry `sif.superseded` or
+  `salary-file.superseded` records which file, why, and whether the old
+  one had been downloaded (also `supersedesWasDownloaded` on the answer):
+  two files of one run may then both have reached the payer, which is a
+  double-payment risk for the person to settle outside the product.
+  Re-issue after a route change needs no second person: the route change
+  was an owner action with MFA and no pay or account changes. `required`
+  and `unconfirmed` make the same bytes, so only a change between the SIF
+  kind and the plain kind makes a new file. It is lazy (on the next
+  generate), not inside the route change, which could fail on missing
+  settings.
+- Web: `setWpsRoute` on the client, route map, mock handler and error
+  texts (English, and Arabic marked for native review as elsewhere). No
+  Setup screen: the app never mounts the API client (review item 2), so a
+  screen that calls it would throw and a demo-only one would be a dead
+  control; the route is already shown on the rules page. Build it with the
+  API wiring.
+- Not done: no screen for corrections; the correction covers the account
+  only (not the labour id); a settlement is still outside the file.
 
 ### 24w. Later sectors deferred (owner, 29 Nov)
 

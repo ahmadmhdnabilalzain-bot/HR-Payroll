@@ -68,6 +68,7 @@ export type {
   TraceRule,
   User,
   WorkerClass,
+  WpsRouteUpdate,
 } from "@payroll/contract";
 /** Wire shapes, for adapters that hold validated bodies. */
 export type {

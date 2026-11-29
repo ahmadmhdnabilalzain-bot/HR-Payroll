@@ -25,6 +25,7 @@ import type {
   Me,
   MfaEnrolResponse,
   Role,
+  WpsRouteUpdate,
 } from "./contract";
 
 export type LeaveListQuery = {
@@ -49,6 +50,14 @@ export interface ApiClient {
   mfaConfirm(code: string, password: string): Promise<Me>;
   getCompany(): Promise<Company>;
   updateCompany(u: CompanyUpdate): Promise<Company>;
+  /**
+   * The owner's choice of the file route (`PUT /v1/company/wps-route`;
+   * owner with an MFA session). It writes a config version and the
+   * profile together. A run's file made under the old route is replaced
+   * by the next file made for it, and the answer to that says whether
+   * the old one had been downloaded.
+   */
+  setWpsRoute(route: WpsRouteUpdate["route"]): Promise<Company>;
   listDepartments(): Promise<Department[]>;
   listEmployees(): Promise<AppEmployee[]>;
   getEmployee(id: string): Promise<AppEmployee>;

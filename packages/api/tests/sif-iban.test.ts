@@ -48,7 +48,17 @@ async function approvedRun(name: string, bad: boolean) {
   }
   const runId: string = (await postRun(ctx, s.hr, s, `${name}-1`, march))
     .body.id;
-  await as(owner2, "POST", `/v1/pay-runs/${runId}/approve`);
+  if (bad) {
+    // Approval now refuses a bad account (LEDGER 24ac), so a run that
+    // was approved with one before the check is seeded as the owner
+    // role: draft to approved, by someone other than the creator.
+    await ctx.deps.db.query(
+      `UPDATE pay_runs SET status = 'approved', approved_by = $2,
+         approved_at = now() WHERE id = $1`, [runId, owner2.userId]);
+  } else {
+    const ok = await as(owner2, "POST", `/v1/pay-runs/${runId}/approve`);
+    expect(ok.status, ok.text).toBe(200);
+  }
   await as(s.owner, "PATCH", "/v1/company", { wps: WPS });
   return { ctx, s, runId, as,
     sif: () => as(s.hr, "POST", `/v1/pay-runs/${runId}/sif`),
@@ -97,8 +107,9 @@ describe("a file with an IBAN error is not made", () => {
     });
 
   it("the approved run keeps the IBAN it was approved with", async () => {
-    // Known limit (review item 5): there is no correction path for an
-    // approved run, so a later fix of the employee does not reach it.
+    // Fixing the employee alone never reaches an approved run: the file
+    // is built from the approved snapshot. The way through is a signed-off
+    // correction (account-corrections.test.ts, LEDGER 24ac).
     const put = await w.as(w.s.owner, "PUT",
       `/v1/employees/${w.s.emp.report}/bank`,
       { routingCode: ROUTING, iban: GOOD });

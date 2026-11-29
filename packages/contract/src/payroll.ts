@@ -105,6 +105,12 @@ export const PayRun = z.object({
   /** REIMBURSEMENT_WPS_NOTE when the run pays claims, else null. */
   reimbursementNote: ReimbursementNote.nullable(),
   /**
+   * Payees whose stored account fails the check, counted when the run
+   * was made; a draft with any cannot be signed off. A count only,
+   * never an account. Absent from older servers.
+   */
+  payeesWithInvalidIban: z.number().int().min(0).optional(),
+  /**
    * For the approver: employees who are new, or whose salary, bank
    * details or labour id changed, since the last approved run (field
    * names only). Absent from older servers.
