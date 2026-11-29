@@ -309,7 +309,7 @@ async function clickAll(page: Page, hash: string, max: number)
 }
 
 async function pickRole(page: Page, role: Role): Promise<void> {
-  await page.getByRole("button", { name: /Viewing as/ }).click();
+  await page.getByRole("button", { name: /Signed in as/ }).click();
   await page.getByRole("menuitemradio", { name: ROLE_NAME[role] })
     .click({ timeout: 5000 });
   await page.waitForTimeout(400);

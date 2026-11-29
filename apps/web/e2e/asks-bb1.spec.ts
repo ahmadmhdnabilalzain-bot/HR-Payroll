@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 /** The request catalogue: no typing, no choosing who signs. */
 async function asRole(page: Page, name: RegExp): Promise<void> {
-  await page.getByRole("button", { name: /Viewing as/ }).click();
+  await page.getByRole("button", { name: /Signed in as/ }).click();
   await page.getByRole("menuitemradio", { name }).click();
 }
 
