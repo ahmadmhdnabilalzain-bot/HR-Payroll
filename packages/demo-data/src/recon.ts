@@ -103,7 +103,7 @@ const FILE_REF: Record<SalaryRoute, Record<ReconPeriod, string>> = {
 };
 
 /**
- * The bank's own words on its statement, by route. Only the words
+ * The words on the statement, by route. Only the words
  * change with the route: the lines, the amounts and the dates do not.
  */
 const STATEMENT_WORDS: Record<SalaryRoute, { fileTag: string;

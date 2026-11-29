@@ -137,6 +137,34 @@ describe("layers and merge", () => {
       || p.where === "")).toBe(true);
   });
 
+  it("four layers: a sub-profile sits between the sector and the client",
+    () => {
+      const sub: LayerInput = { name: "sub-profile", id: "sub-hospitality",
+        version: "1", config: { sector: { subProfile: "hospitality" },
+          words: { site: "outlet", sites: "outlets" } } };
+      const r = resolveLayers([BASE, LAYERS["sector-sme@1"]!, sub,
+        client({ words: { sites: "venues" } })]);
+      expect(r.ok).toBe(true);
+      if (!r.ok) return;
+      expect(r.config.sector.subProfile).toBe("hospitality");
+      expect(r.config.words.site).toBe("outlet");
+      expect(r.config.words.sites).toBe("venues");
+      expect(r.provenance["words.site"]).toBe("sub-profile");
+      expect(r.provenance["words.sites"]).toBe("client");
+      expect(r.provenance["payroll.wps"]).toBe("sector");
+    });
+
+  it("layers out of order are refused (a lock binds only later layers)",
+    () => {
+      const weak = client({ security: { passwordMinLength: 4 } });
+      const r = resolveLayers([weak, BASE]);
+      expect(r.ok).toBe(false);
+      if (r.ok) return;
+      expect(r.problems[0]?.message).toContain("comes after client");
+      const sector = resolveLayers([LAYERS["sector-sme@1"]!, BASE]);
+      expect(sector.ok).toBe(false);
+    });
+
   it("does not change the layers it is given", () => {
     const before = JSON.stringify([BASE, SECTOR_BANK]);
     resolveLayers([BASE, SECTOR_BANK]);
@@ -282,6 +310,17 @@ describe("dry run", () => {
       below: smeBelow, manifests }).ok).toBe(false);
   });
 
+  it("refuses layers that are not the ones the pack extends", () => {
+    const swapped = [LAYERS["sector-sme@1"]!, LAYERS["base@1"]!];
+    const r = dryRunApply({ current: null, pack: smePack,
+      below: swapped, manifests });
+    expect(r.ok).toBe(false);
+    expect(r.problems[0]?.where).toBe("extends");
+    const few = dryRunApply({ current: null, pack: smePack,
+      below: [LAYERS["base@1"]!], manifests });
+    expect(few.ok).toBe(false);
+  });
+
   it("flags a module switched on without its dependency", () => {
     const p = buildPack({ ...smePack, config: { modules: {
       "pay-run": { enabled: false, flags: {}, settings: {} },
@@ -292,14 +331,15 @@ describe("dry run", () => {
       message: 'needs "pay-run", which is off' }]);
   });
 
-  it("apply then roll back restores the digest", () => {
+  it("the same pack gives the same config and digest every time", () => {
     const a = dryRunApply({ current: null, pack: smePack, below: smeBelow,
       manifests });
-    const base = dryRunApply({ current: null, pack: smePack,
+    const b = dryRunApply({ current: null, pack: smePack,
       below: smeBelow, manifests });
-    expect(a.config).toEqual(base.config);
+    expect(a.config).toEqual(b.config);
     expect(sha256(canonical(a.config as unknown as Json)))
-      .toBe(sha256(canonical(base.config as unknown as Json)));
+      .toBe(sha256(canonical(b.config as unknown as Json)));
+    // Apply, rollback and the version history are step 12.
   });
 });
 

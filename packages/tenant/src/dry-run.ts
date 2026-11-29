@@ -65,6 +65,13 @@ export function dryRunApply(i: DryRunInput): DryRunResult {
     problems.push({ where: f.path,
       message: `looks like a ${f.what}; packs hold configuration only` });
   }
+  // The layers handed in must be the ones the pack extends, in order.
+  const named = i.below.map((l) => `${l.id}@${l.version}`);
+  if (JSON.stringify(named) !== JSON.stringify(pack.manifest.extends)) {
+    return fail([...problems, { where: "extends", message: "the pack " +
+      `extends ${pack.manifest.extends.join(", ")} but ` +
+      `${named.join(", ")} were given` }]);
+  }
   const res = resolveLayers([...i.below, packLayer(pack)]);
   if (!res.ok) return fail([...problems, ...res.problems]);
   const config = res.config;

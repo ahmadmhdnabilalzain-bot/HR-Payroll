@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  applyIbanFix,
   buildDemoCompany,
   buildStatement,
+  employeesWithCase,
   expectedItems,
+  fakeIban,
   type DemoCompany,
 } from "../src/index";
 
@@ -47,6 +50,19 @@ describe("the salary-file route", () => {
     expect(plain.salaryRoute).toBe("plain");
     expect(plain.sif.fileName).toMatch(/\.txt$/);
     expect(wordsOf(plain).filter((w) => WORDS.test(w))).toEqual([]);
+  });
+
+  it("keeps the route when HR enters an IBAN (the file is rebuilt)", () => {
+    const held = employeesWithCase(plain, "missing-iban")[0]!;
+    const n = Number(held.id.slice(4));
+    const r = applyIbanFix(plain, held.id, fakeIban(n).value);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.demo.salaryRoute).toBe("plain");
+    expect(r.demo.sif.employees).toBe(plain.sif.employees + 1);
+    expect(wordsOf(r.demo).filter((w) => WORDS.test(w))).toEqual([]);
+    const w = applyIbanFix(wps, held.id, fakeIban(n).value);
+    expect(w.ok && w.demo.sif.fileName).toMatch(/\.SIF$/);
   });
 
   it("only words differ: same file, same amounts, same lines", () => {

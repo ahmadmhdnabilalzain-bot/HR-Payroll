@@ -49,7 +49,7 @@ export function applyIbanFix(demo: DemoCompany, employeeId: string,
   const payslips = demo.payRun.payslips.map((s) => s.employeeId ===
     employeeId ? { ...s, sif: { included: true as const } } : s);
   const payRun = { ...demo.payRun, payslips, totals: totalsOf(payslips) };
-  const sif = buildSif(demo.company, employees, payRun);
+  const sif = buildSif(demo.company, employees, payRun, demo.salaryRoute);
   const mine = sif.findings.filter((f) => f.value === value &&
     BAD.includes(f.code));
   if (mine.length > 0) {

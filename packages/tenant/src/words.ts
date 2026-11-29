@@ -1,11 +1,10 @@
 import type { TenantConfig, WordKey } from "./config";
 
 /**
- * The tenant words (spec 2.3). Two senses of "bank" never share a key:
- * `theEmployer` is the client itself, `payrollBank` is the bank that
- * receives the salary file and sends the statement. The employee's own
- * bank ("bank details", "bank account") is generic and stays in the
- * catalogue.
+ * The tenant words (spec 2.3). Two senses never share a key:
+ * `theEmployer` is the client itself, `payrollBank` is the party that
+ * receives the file and sends the statement. The employee's own account
+ * wording is generic and stays in the catalogue.
  */
 export type Words = Readonly<Record<WordKey, string>>;
 
@@ -16,7 +15,7 @@ export function wordsOf(c: Pick<TenantConfig, "words">): Words {
   return c.words;
 }
 
-/** "the bank" with a capital for the start of a sentence. */
+/** A word with a capital for the start of a sentence. */
 export function capital(s: string): string {
   return s === "" ? s : s.charAt(0).toUpperCase() + s.slice(1);
 }

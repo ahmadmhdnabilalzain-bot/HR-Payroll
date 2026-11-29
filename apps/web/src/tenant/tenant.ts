@@ -10,11 +10,12 @@ import {
 /**
  * The tenant of this browser session (tenant-configuration spec 4.4).
  * No database: the config is resolved once from the bundled pack, named
- * by `?tenant=` (the demo bundles one: the demo bank). Screens never
+ * by `?tenant=` (the demo bundles one). Screens never
  * hold a client's name or sector word as a literal; they read it here:
- * `words()` for the tenant words, `wps()` for the salary-file route,
- * `enabled()` for a module. Not reactive on purpose: the tenant does not
- * change while the page is open.
+ * `words()` for the tenant words and `wps()` for the salary-file route
+ * (module flags, `enabled(moduleId)`, are spec step 7, not built yet).
+ * Not reactive on purpose: the tenant does not change while the page is
+ * open.
  */
 let current: TenantConfig | null = null;
 
@@ -50,7 +51,7 @@ export const wordsAr = (): Words => tenantConfig().wordsAr;
 export const wps = (): WpsState => tenantConfig().payroll.wps;
 
 /** True only when the salary file route is the WPS one: the wording,
- * the SIF label and the settings page show for no other value. */
+ * the file label and the settings page show for no other value. */
 export const wpsRequired = (): boolean => wps() === "required";
 
 /** Words for `t()` and for code: the tenant's, as `{name}` variables,

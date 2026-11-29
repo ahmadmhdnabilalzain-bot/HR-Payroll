@@ -14,8 +14,9 @@ import {
 
 /**
  * The hard test of spec 4.2 (a, b, d): no query without a tenant.
- * (c), the route sweep, is `leak.test.ts`: every GET route as every
- * role with another company's ids.
+ * Not built here: (c), the route sweep (every route called as company A
+ * with a company B id, expecting not-found). `leak.test.ts` is a
+ * different test: it hunts sentinel values in the bodies a role gets.
  */
 const SRC = join(import.meta.dirname, "..", "src");
 

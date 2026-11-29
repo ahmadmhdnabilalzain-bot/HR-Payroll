@@ -1,4 +1,5 @@
 import {
+  LAYER_NAMES,
   TenantConfigSchema,
   type Json,
   type LayerName,
@@ -24,6 +25,19 @@ export type Resolution =
  * (spec 3.1: unknown keys are errors).
  */
 export function resolveLayers(layers: readonly LayerInput[]): Resolution {
+  // A lock binds the layers after the one that declares it, so the
+  // order is the rule: base, sector, sub-profile, client.
+  const order: Problem[] = [];
+  layers.forEach((l, i) => {
+    const before = layers[i - 1];
+    if (before !== undefined && LAYER_NAMES.indexOf(l.name) <
+      LAYER_NAMES.indexOf(before.name)) {
+      order.push({ where: "extends", message: `${l.name} "${l.id}" ` +
+        `comes after ${before.name} "${before.id}": layers go base, ` +
+        "sector, sub-profile, client" });
+    }
+  });
+  if (order.length > 0) return { ok: false, problems: order };
   const m = mergeLayers(layers);
   const problems: Problem[] = m.errors.map((e) => ({
     where: e.key, message: `${e.layer}: ${e.message}` }));
