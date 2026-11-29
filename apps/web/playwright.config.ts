@@ -11,9 +11,19 @@ import { defineConfig } from "@playwright/test";
 const BASE = process.env["E2E_BASE_URL"];
 const DEFAULT = "http://localhost:4173";
 
+/**
+ * One worker by default: a 16 GB machine shared with other agents
+ * cannot hold more browsers (the last full run lost 14 to the kernel's
+ * out-of-memory kill). E2E_WORKERS or --workers raises it. The named
+ * shards (`pnpm e2e:shard`, scripts/e2e-shards.mjs) run one group at a
+ * time against one preview server.
+ */
+const WORKERS = Number(process.env["E2E_WORKERS"] ?? "1");
+
 export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
+  workers: WORKERS,
   reporter: "list",
   use: {
     baseURL: BASE ?? DEFAULT,
@@ -22,6 +32,8 @@ export default defineConfig({
         { name: "signedIn", value: "hr" }] }] },
     browserName: "chromium",
     trace: "off",
+    // /dev/shm is small on shared machines: a full one crashes tabs.
+    launchOptions: { args: ["--disable-dev-shm-usage"] },
   },
   projects: [
     { name: "desktop", use: { viewport: { width: 1280, height: 800 } } },
@@ -30,7 +42,8 @@ export default defineConfig({
   ...(BASE !== undefined ? {} : { webServer: {
     command: "pnpm exec vite build && pnpm exec vite preview --port 4173",
     url: DEFAULT,
-    reuseExistingServer: false,
+    // E2E_REUSE=1: use a server that already answers on 4173.
+    reuseExistingServer: process.env["E2E_REUSE"] === "1",
     timeout: 120000,
   } }),
 });

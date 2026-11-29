@@ -2908,3 +2908,30 @@ gross 938,680.94, file 908,430.94 with 25,300.00 held; asserted in
 - Not done: held salary, fines, bonus and commission sends have no
   recipient and no note; pay requests still have no GM list of their own;
   the audit mappers belong to another agent.
+### 24af. E2E on a small machine, and the scenario plan (agent, 29 Nov)
+
+Rulings recorded (technical, no owner decision needed):
+
+- The suite runs as named shards, one at a time, one worker (cap 2),
+  against one preview server: `pnpm e2e:shard <name|group|all|list|
+  verify>`, `pnpm e2e:serve`, `pnpm e2e:stop` (apps/web/scripts/
+  e2e-shards.mjs). Every shard has a time limit. Give each run its own
+  `E2E_PORT`; a server that answers is reused and not rebuilt unless
+  `--rebuild`. `scripts/e2e-shards.test.mjs` (in `pnpm lines:test`)
+  fails when a spec file is in no shard; `verify` checks every test.
+- The fail-open walk and the new no-blank-page walk run in chunks (one
+  test, one fresh page, per chunk) with a progress file in
+  `apps/web/e2e-progress/` (git-ignored); `--resume` continues. No
+  assertion was changed; the checks per route are the same.
+- Playwright cannot load a spec that imports the app's registry
+  (`import.meta.glob`): `action-first.spec.ts` did, so the whole run
+  stopped at load. It now loads the adapter through Vite
+  (`e2e/demo-source.ts`). Its IT test reloads after setting the seat.
+- New specs: `scenario-month`, `scenario-flows`, `no-blank-page`; plan
+  in docs/verification/2026-11-29-scenario-plan.md.
+- Cross-role journeys J1 to J6 (owner's demo definition, 24as) are in
+  `scenario-journeys`; J2 (expense reaches HR) and J3 (new person in the
+  People list) fail today and are findings, not loosened.
+- Findings left for the owner of each area (not hidden): see the
+  results section of the plan (Najma `#/doc` blanks the app; intel
+  specs drifted; dead tiles on Governance pulse and routing).

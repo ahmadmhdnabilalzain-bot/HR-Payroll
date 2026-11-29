@@ -1,6 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
-import { buildDemoData, buildDemoSource } from "../src/demo/data/adapter";
+import { demoAdapter } from "./demo-source";
 
+// The adapter is loaded through Vite (see demo-source.ts): importing it
+// straight cannot run in node (import.meta.glob in the module registry).
+const { buildDemoData, buildDemoSource } = await demoAdapter();
 const data = buildDemoData();
 const visa = data.expiry.feed().find((r) => r.employeeId !== null &&
   r.kind === "residence-visa" && r.renewalCase === null)!;
@@ -157,6 +160,8 @@ test.describe("spreadsheet mode", () => {
   test("IT sees no bank column and no audit diff", async ({ page }) => {
     await page.goto("/");
     await page.evaluate(() => localStorage.setItem("signedIn", "it"));
+    // The seat is read at load: a hash change alone stays HR.
+    await page.reload();
     await open(page, "/people");
     await page.getByRole("button", { name: "Spreadsheet view" }).click();
     await expect(page.getByRole("columnheader",

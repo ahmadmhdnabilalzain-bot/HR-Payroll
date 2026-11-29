@@ -1,0 +1,87 @@
+/**
+ * The named groups ("shards") of the Playwright suite. Each runs alone
+ * on one worker (`pnpm e2e:shard <name>`), so a 16 GB shared machine is
+ * never asked for more than one browser at a time. A spec file may sit
+ * in more than one shard only when the shards split it by `grep`
+ * (leak-scan, failopen, no-blank-page). The unit test
+ * `scripts/e2e-shards.test.mjs` (root) keeps every spec in a shard.
+ *
+ * Fields: files (spec paths), grep (a title filter), project, env,
+ * timeoutMin (the whole shard is stopped after this), group
+ * (quick, walks or failopen: what `all` runs, in that order).
+ */
+
+const spec = (...names) => names.map((n) => `e2e/${n}.spec.ts`);
+
+const ROLES = ["hr", "gm", "manager", "employee", "it"];
+const SIZES = { phone: "428x926", desktop: "1366x768" };
+
+const shard = (name, group, timeoutMin, files, more = {}) =>
+  [name, { group, timeoutMin, files, ...more }];
+
+const quick = [
+  shard("core", "quick", 20, spec("smoke", "opening", "sign-in-access",
+    "seats", "home-me", "w1c-misc", "messages", "safety", "privacy",
+    "fix1-consistency", "fix4", "action-first")),
+  shard("pay", "quick", 20, spec("payrun", "pay", "payroll-extras",
+    "money-roll", "recon", "variable-pay", "expense-chain", "cost-wp12",
+    "pdf", "sandbox-ledger", "rule-change", "checks-wp")),
+  shard("people", "quick", 25, spec("people-moves", "team", "papers",
+    "expiry-papers", "exit-files", "esign-d5", "hiring", "recruiting",
+    "talent", "appraisals", "org-grades-bb3", "okr", "policies-h15",
+    "open-document", "docread")),
+  shard("requests", "quick", 20, spec("ask-words", "asks-bb1",
+    "requests-wp14", "it-requests", "pro-share", "ops-bb4", "audit-room",
+    "audit-grows")),
+  shard("time", "quick", 20, spec("time", "time-finish", "shifts", "clock",
+    "planning-wp25", "fleet")),
+  shard("intel", "quick", 25, spec("intel-governance-seats",
+    "intel-governance", "intel-ops", "intel-pay", "intel-people",
+    "intel-workforce")),
+  shard("reports", "quick", 20, spec("reports-wp7", "dashboards-d3",
+    "explain-figures", "verify-wp27", "sweep-wp19-reports")),
+  shard("setup", "quick", 15, spec("setup-access", "setup-erp",
+    "setup-rules", "setup-structure")),
+  shard("sweeps", "quick", 20, spec("sweep-people", "sweep-wp19-more")),
+  shard("golden", "quick", 25, spec("golden-text"),
+    { project: "desktop" }),
+  shard("scenarios", "quick", 20, spec("scenario-month", "scenario-flows",
+    "scenario-journeys")),
+];
+
+const walks = [
+  shard("nodead-bell", "walks", 20, spec("no-dead-bell")),
+  shard("nodead-clicks", "walks", 75, spec("no-dead-clicks")),
+  shard("nodead-dashboards", "walks", 20, spec("no-dead-dashboards")),
+  shard("nodead-home", "walks", 25, spec("no-dead-home")),
+  shard("leak-bank-hidden", "walks", 60, spec("leak-scan"),
+    { grep: "no amount shows while hidden: [a-z_]+$",
+      project: "desktop" }),
+  shard("leak-bank-action", "walks", 60, spec("leak-scan"),
+    { grep: "no amount shows after an action while hidden: [a-z_]+$",
+      project: "desktop" }),
+  ...["najma", "mirsal", "elnilein"].map((t) => shard(`leak-${t}`, "walks",
+    45, spec("leak-scan"), { grep: `while hidden: ${t},`,
+      project: "desktop" })),
+  shard("blank-bank", "walks", 40, spec("no-blank-page"),
+    { grep: "bank, ", project: "desktop" }),
+  ...["najma", "mirsal", "elnilein"].map((t) => shard(`blank-${t}`,
+    "walks", 40, spec("no-blank-page"), { grep: `${t}, `,
+      project: "desktop" })),
+];
+
+/** One shard per role and size: each is hours as one test, minutes as
+ * chunks, and resumes from its progress file. */
+const failopen = [
+  shard("failopen-weak-graphics", "failopen", 10, spec("failopen"),
+    { grep: "weak graphics", project: "desktop" }),
+  ...ROLES.flatMap((role) => Object.entries(SIZES).map(([size, wh]) =>
+    shard(`failopen-${role}-${size}`, "failopen", role === "hr" ||
+      role === "gm" ? 90 : 45, spec("failopen"), {
+      grep: `fail-open absent ${role} ${wh}`, project: "desktop",
+      env: { FAILOPEN_ROLES: role, FAILOPEN_SIZES: wh },
+    }))),
+];
+
+export const SHARDS = Object.fromEntries([...quick, ...walks, ...failopen]);
+export const GROUPS = ["quick", "walks", "failopen"];
