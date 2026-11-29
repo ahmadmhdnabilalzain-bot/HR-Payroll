@@ -1791,3 +1791,17 @@ not committed, `src/pdf/brand-assets/` is git-ignored) and drawing an
 image in the PDF writer (ASCII only today; the name is drawn as a
 wordmark meanwhile). The salary file (text/plain, machine format) carries
 no mark.
+
+### 24z. UI upgrade scope: full theme and shell (owner, 29 Nov)
+
+The owner chose the full theme and shell upgrade (the 24n list, including
+the shell, theme and Home items held back: U07, U17, U18, U21, U22, U23,
+U24, U27, U29, U32, U33) plus the visual finish of existing screens. The
+goal: visuals superior to any competitor in the UAE market. Rules stand:
+ink/paper/grey only, no client brand colour on screens, one codebase per
+tenant, Vite + React + CSS modules, type tokens 12/13/15/17/22/28/56,
+GSAP motion with reduced-motion, Hide amounts masks, fix order spacing,
+colour, icons, copy, type, layout, details, visuals, motion. Before it
+starts: the design toolchain is proven to run (one real call per tool),
+the UAE competitor benchmark is read, and density, finance B and the code
+review are merged. The advisor reviews the result in full.
