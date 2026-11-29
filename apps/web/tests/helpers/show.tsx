@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { configure, render } from "@testing-library/react";
 import { useEffect, useState } from "react";
 import { buildDemoSource } from "../../src/demo/data/adapter";
 import { DeskRouter } from "../../src/desk/DeskRouter";
@@ -6,6 +6,10 @@ import type { DeskDraft } from "../../src/desk/log";
 import { DemoProvider, useDemo, type Role } from "../../src/demo/state";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { ToastProvider } from "../../src/ui/Toast";
+
+/** A desk page is a lazy chunk: on a busy machine the first wait can run
+ * past the one second the library allows, so waits get five. */
+configure({ asyncUtilTimeout: 5000 });
 
 export const source = buildDemoSource();
 
