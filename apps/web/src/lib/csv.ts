@@ -15,17 +15,23 @@ export function filsDecimal(f: Fils): string {
   return `${neg ? "-" : ""}${a / 100n}.${frac}`;
 }
 
+/** Same rule as the server writer (packages/api/src/http/csv.ts). */
+const FORMULA = /^(?:[\t\r]| *[=+\-@＝＋－＠])/;
+const NEEDS_QUOTES = /[",;\r\n]/;
+
 /**
- * Text that a spreadsheet would read as a formula (= + - @, and tab or
- * carriage return in front) gets an apostrophe in front, so it stays
- * text. Our own numbers and amounts are written as plain numbers.
+ * Text that a spreadsheet would read as a formula gets an apostrophe in
+ * front, so it stays text: tab or carriage return first, or a first
+ * non-space character of = + - @ or their full-width forms. Our own
+ * numbers and amounts are written as plain numbers.
  */
 export function guard(text: string): string {
-  return /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+  return FORMULA.test(text) ? `'${text}` : text;
 }
 
+/** A semicolon is quoted too, for locales that list with semicolons. */
 function quote(v: string): string {
-  return /[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+  return NEEDS_QUOTES.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
 }
 
 export function cellText(c: Cell): string {

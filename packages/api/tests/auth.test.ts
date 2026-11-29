@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { ApiErrorBody, ERROR_CODES } from "@payroll/contract";
 import {
   call,
+  enableMfa,
   enrolOnly,
   login,
   makeApp,
@@ -40,7 +41,8 @@ describe("auth", () => {
     const dup = await call(ctx.app, null, null, "POST", "/v1/signup", {
       companyName: "Other", email: "ACME@example.com", password: PASSWORD,
       displayName: "X" });
-    expectError(dup, 409, "EMAIL_TAKEN");
+    // Not 409 EMAIL_TAKEN: signup does not say an email has an account.
+    expectError(dup, 400, "VALIDATION_FAILED");
   });
 
   it("auth_login_same_error_for_unknown_and_wrong", async () => {
@@ -55,15 +57,17 @@ describe("auth", () => {
     expect(ok.status).toBe(200);
   });
 
-  it("auth_lockout_after_5", async () => {
+  it("auth_delay_after_5 (a delay, never a lock-out; see " +
+    "auth-throttle.test.ts)", async () => {
     const a = await signup(ctx.app, "acme");
     for (let i = 0; i < 5; i++) {
       expectError(await login(ctx.app, a.email, "wrong password!!"), 401,
         "INVALID_CREDENTIALS");
     }
-    expectError(await login(ctx.app, a.email, PASSWORD), 423,
-      "ACCOUNT_LOCKED");
-    ctx.clock.advance(15 * 60 * 1000 + 1000);
+    // Held: the right password gets the same 401 as a wrong one.
+    expectError(await login(ctx.app, a.email, PASSWORD), 401,
+      "INVALID_CREDENTIALS");
+    ctx.clock.advance(60 * 1000 + 1000);
     expect((await login(ctx.app, a.email, PASSWORD)).status).toBe(200);
   });
 
@@ -180,7 +184,9 @@ describe("auth", () => {
   });
 
   it("auth_role_forbidden", async () => {
-    const a = await signup(ctx.app, "acme");
+    const plain = await signup(ctx.app, "acme");
+    const a = { ...plain, token: (await enableMfa(ctx.app, ctx.clock,
+      plain)).token };
     const inv = await call(ctx.app, a.token, a.companyId, "POST",
       "/v1/users/invite", { email: "emp@example.com", role: "employee" });
     const acc = await call(ctx.app, null, null, "POST",

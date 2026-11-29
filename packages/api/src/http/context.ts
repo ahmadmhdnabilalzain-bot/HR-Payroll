@@ -1,5 +1,5 @@
 import { routeById, type RouteDef } from "@payroll/contract";
-import type { Context, Hono } from "hono";
+import type { Context, Hono, MiddlewareHandler } from "hono";
 import {
   authenticate,
   checkMfa,
@@ -16,6 +16,7 @@ import { checkSsoEnforced } from "../sso/settings";
 import { contentDisposition, nameForType } from "../files/names";
 import type { LetterPage } from "../pdf/renderer";
 import { routeBodyLimit } from "./body-limit";
+import { clientIpOf } from "./client-ip";
 import { ApiError, asError } from "./errors";
 import { validate, type Validated } from "./validate";
 
@@ -43,6 +44,11 @@ export type Enter = <T>(ctx: TenantCtx, fn: (tx: Db) => Promise<T>) =>
 export interface ReqCtx<B = any, Q = any, P = any, H = any> {
   deps: HandlerDeps;
   requestId: string;
+  /**
+   * The caller's address (see client-ip.ts), for throttling and
+   * security events. Never an identity: it can be shared or spoofed.
+   */
+  clientIp: string;
   user: Authed["user"] | null;
   session: Authed["session"] | null;
   tenant: Tenant | null;
@@ -121,6 +127,14 @@ export class Refuse {
 
 export type Handler = (ctx: ReqCtx) => Promise<unknown>;
 
+/**
+ * Runs on a public `rawBody` route before the body is read: it checks
+ * the caller's credential from the headers, so a stranger cannot make
+ * the server buffer a large body. It throws to refuse.
+ */
+export type BeforeBody = (c: { deps: HandlerDeps;
+  rawHeader: (name: string) => string | undefined }) => void;
+
 const NO_TX: Db = new Proxy({} as Db, {
   get() {
     throw new Error("public routes have no transaction; use ctx.enter");
@@ -176,15 +190,32 @@ function binary(c: Context<Env>, out: BinaryReply) {
   return c.body(out.bytes as Uint8Array<ArrayBuffer>, 200);
 }
 
+function credentialFirst(def: RouteDef, deps: AppDeps,
+  beforeBody: BeforeBody): MiddlewareHandler<Env> {
+  const { db: _db, ...handlerDeps } = deps;
+  return async (c, next) => {
+    if (c.req.method === def.method) {
+      c.set("routeId", def.id);
+      beforeBody({ deps: handlerDeps,
+        rawHeader: (name) => c.req.header(name) });
+    }
+    await next();
+  };
+}
+
 /**
  * Registers a handler for a contract route id. Authentication, then
  * (in the request's one transaction) membership, role, MFA,
  * validation and the handler, in that order.
  */
 export function register(app: App, deps: AppDeps, routeId: string,
-  handler: Handler): void {
+  handler: Handler, beforeBody?: BeforeBody): void {
   const def = routeById(routeId);
   const path = def.path.replace(/\{([a-zA-Z]+)\}/g, ":$1");
+  // Before the body limit: that middleware reads a body that has no
+  // Content-Length (up to the limit) before any handler runs.
+  if (beforeBody !== undefined) app.use(path, credentialFirst(def, deps,
+    beforeBody));
   if (def.bodyLimit !== undefined) app.use(path, routeBodyLimit(def));
   app.on(def.method, path, async (c) => {
     c.set("routeId", def.id);
@@ -213,6 +244,7 @@ function base(c: Context<Env>, deps: AppDeps, v: Validated) {
   const { db: _db, ...handlerDeps } = deps;
   const onFailure = (undo: Cleanup) => c.get("cleanups").push(undo);
   return { deps: handlerDeps, requestId: c.get("requestId"), onFailure,
+    clientIp: clientIpOf(c, deps.trustProxyHops ?? 0),
     ...v, rawHeader: (name: string) => c.req.header(name) };
 }
 

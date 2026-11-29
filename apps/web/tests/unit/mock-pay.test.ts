@@ -99,7 +99,7 @@ describe("mock client: pay runs", () => {
 
   it("audit-chain", async () => {
     const m = mockApi();
-    await m.signIn("owner@demo.test");
+    await m.signIn("owner@demo.test", "123456");
     const before = await m.api.listAuditEvents();
     await m.api.updateCompany({ name: "Sample Trading LLC (demo) 2" });
     const after = await m.api.listAuditEvents();

@@ -1,14 +1,27 @@
+import { createHash } from "node:crypto";
 import type { LoginRequest, LoginResponse, Me } from "@payroll/contract";
 import type { Db } from "../db/db";
 import type { HandlerDeps } from "../deps";
 import type { Enter } from "../http/context";
+import {
+  accountFailed,
+  gateIp,
+  ipFailed,
+  pairCleared,
+  pairHeld,
+} from "../http/auth-throttle";
+import { UNKNOWN_IP } from "../http/client-ip";
 import { ApiError } from "../http/errors";
 import { membershipsOf, toUser, userById, type UserRow } from "./accounts";
 import { hashPassword, verifyPassword } from "./password";
 import { createSession } from "./session";
 import { base32Decode, totpStep } from "./totp";
 
-/** Security policy (not statutory): 5 failures lock for 15 minutes. */
+/**
+ * Security policy (not statutory): 5 wrong passwords on a signed-in
+ * check (MFA set-up) lock that check for 15 minutes. Sign-in itself
+ * is throttled per (account, address) in http/auth-throttle.ts.
+ */
 export const MAX_FAILED_LOGINS = 5;
 export const LOCK_MS = 15 * 60 * 1000;
 
@@ -65,6 +78,9 @@ export async function passwordCheck(tx: Db, deps: HandlerDeps, u: UserRow,
   if (u.password_hash !== null &&
     await verifyPassword(password, u.password_hash)) return "ok";
   await recordFailure(tx, deps, u.id);
+  if (u.failed_logins + 1 >= MAX_FAILED_LOGINS) {
+    deps.log({ event: "auth.account-locked", userId: u.id });
+  }
   return "fail";
 }
 
@@ -92,25 +108,118 @@ export async function consumeTotp(tx: Db, deps: HandlerDeps, u: UserRow,
   return claimed.length === 1;
 }
 
+/** Wrong codes (after the right password) before a delay starts. */
+export const TOTP_FREE_FAILURES = 5;
+export const TOTP_DELAY_BASE_MS = 30_000;
+/** The longest the delay grows to: short, so it cannot become a lock. */
+export const TOTP_DELAY_MAX_MS = 5 * 60_000;
+
+/** A count older than this (no counted attempt since) is forgotten. */
+export const TOTP_DECAY_MS = 60 * 60_000;
+/** Networks remembered per account as trusted for the code delay. */
+const TRUSTED_NETS = 5;
+/** Wrong codes a trusted network may try during a delay, per hour. */
+export const TOTP_TRUSTED_CAP = 10;
+
+/** A one-way key for (account, network); the network is never stored. */
+const netKey = (userId: string, net: string) => createHash("sha256")
+  .update(`${userId}|${net}`).digest("base64url").slice(0, 22);
+
+/**
+ * A code check with a delay that holds from every address. The count
+ * is kept in the database and only grows after the password was
+ * right, so a stranger cannot start it. Every attempt is counted
+ * first, in one UPDATE that also refuses during a delay (the row lock
+ * makes parallel attempts, here or at the SSO callback, queue and
+ * count one by one); a code tried during the delay is not looked at,
+ * right or wrong. Bounds: one delay is at most five minutes; a count
+ * is forgotten after a quiet hour. A network that signed in with a
+ * code before (the last five; never "unknown") may pass an active
+ * delay, but its wrong codes are counted like any other and it has
+ * its own cap of ten a quiet hour, after which it waits like the
+ * rest. Success resets the counts and remembers the network. A delay
+ * start is logged.
+ */
+export async function totpAttempt(tx: Db, deps: HandlerDeps, u: UserRow,
+  code: string, net: string): Promise<boolean> {
+  const key = netKey(u.id, net);
+  const trusted = net !== UNKNOWN_IP &&
+    (u.totp_trusted_nets ?? []).includes(key);
+  const now = deps.now().toISOString();
+  const old = `(totp_failed_at IS NULL OR totp_failed_at <
+    $3::timestamptz - $6::numeric * interval '1 millisecond')`;
+  const failures = `(CASE WHEN ${old} THEN 0 ELSE totp_failures END)`;
+  const tfailures = `(CASE WHEN ${old} THEN 0
+    ELSE totp_trusted_failures END)`;
+  const [row] = await tx.query<{ totp_failures: number }>(
+    `UPDATE users SET
+       totp_failures = ${failures} + 1,
+       totp_trusted_failures = CASE WHEN $7::boolean THEN ${tfailures} + 1
+         ELSE ${tfailures} END,
+       totp_failed_at = $3::timestamptz,
+       totp_delay_until = GREATEST(
+         CASE WHEN totp_delay_until > $3::timestamptz
+           THEN totp_delay_until END,
+         CASE WHEN ${failures} + 1 >= $2
+           THEN $3::timestamptz + LEAST($4::numeric, $5::numeric *
+             power(2, ${failures} + 1 - $2)) * interval '1 millisecond'
+           END)
+     WHERE id = $1 AND (totp_delay_until IS NULL
+       OR totp_delay_until <= $3::timestamptz
+       OR ($7::boolean AND ${tfailures} < $8))
+     RETURNING totp_failures`,
+    [u.id, TOTP_FREE_FAILURES, now, TOTP_DELAY_MAX_MS,
+      TOTP_DELAY_BASE_MS, TOTP_DECAY_MS, trusted, TOTP_TRUSTED_CAP]);
+  if (row === undefined) return false;
+  if (row.totp_failures >= TOTP_FREE_FAILURES) {
+    deps.log({ event: "auth.totp-delay-started", userId: u.id,
+      failures: row.totp_failures });
+  }
+  if (!(u.mfa_enrolled && await consumeTotp(tx, deps, u, code))) {
+    return false;
+  }
+  await tx.query(
+    `UPDATE users SET totp_failures = 0, totp_trusted_failures = 0,
+       totp_delay_until = NULL, totp_failed_at = NULL,
+       totp_trusted_nets = CASE WHEN $4::boolean THEN (ARRAY[$2::text] ||
+         array_remove(totp_trusted_nets, $2::text))[1:$3::int]
+         ELSE totp_trusted_nets END
+     WHERE id = $1`, [u.id, key, TRUSTED_NETS, net !== UNKNOWN_IP]);
+  return true;
+}
+
 type Outcome =
   | { kind: "ok"; userId: string; mfa: boolean }
-  | { kind: "fail" }
-  | { kind: "locked" };
+  | { kind: "fail"; userId: string | null };
 
-async function check(tx: Db, deps: HandlerDeps, b: LoginRequest)
-  : Promise<Outcome> {
+/** Where a sign-in came from, for throttling and security events. */
+export interface Net {
+  ip: string;
+  requestId: string;
+}
+
+/**
+ * The password and code check. Every way to fail (no such account, a
+ * service account, an SSO-only account with no password, a wrong
+ * password, a wrong code) burns one hash at the same cost and returns
+ * the same outcome, so neither the answer nor its timing says which.
+ * The database lock is not used here: it belongs to the signed-in
+ * checks (`passwordCheck`), because anyone can type a wrong password.
+ */
+async function check(tx: Db, deps: HandlerDeps, b: LoginRequest,
+  net: string): Promise<Outcome> {
   const u = await lockUser(tx, { email: b.email });
   // API key service users never sign in with a password.
-  if (u === null || u.kind === "service") {
+  if (u === null || u.kind === "service" || u.password_hash === null) {
     await verifyPassword(b.password, await dummyHash(deps));
-    return { kind: "fail" };
+    return { kind: "fail", userId: null };
   }
-  const pw = await passwordCheck(tx, deps, u, b.password);
-  if (pw !== "ok") return { kind: pw };
-  if (b.totp !== undefined &&
-    !(u.mfa_enrolled && await consumeTotp(tx, deps, u, b.totp))) {
-    await recordFailure(tx, deps, u.id);
-    return { kind: "fail" };
+  if (!await verifyPassword(b.password, u.password_hash)) {
+    return { kind: "fail", userId: u.id };
+  }
+  if (b.totp !== undefined && !await totpAttempt(tx, deps, u, b.totp,
+    net)) {
+    return { kind: "fail", userId: u.id };
   }
   await tx.query("UPDATE users SET failed_logins = 0, locked_until = NULL" +
     " WHERE id = $1", [u.id]);
@@ -123,16 +232,33 @@ export function credentialError(outcome: "fail" | "locked"): ApiError {
 }
 
 /**
- * Every sign-in password check goes through here. The failure counter
- * commits before the error is thrown, so the lockout holds even
- * though the response is 401.
+ * Every sign-in password check goes through here. In order: the
+ * address limit (429, before any hashing), the (account, address)
+ * delay (answered like a wrong password, after burning one hash so
+ * the time matches), then the check. One answer, 401
+ * INVALID_CREDENTIALS, for unknown, wrong and delayed. Failures are
+ * logged as security events by user id, never with the email.
  */
 export async function verifyCredentials(enter: Enter, deps: HandlerDeps,
-  b: LoginRequest): Promise<{ userId: string; mfa: boolean }> {
+  b: LoginRequest, net: Net): Promise<{ userId: string; mfa: boolean }> {
+  gateIp(deps, net.ip, "auth");
+  if (pairHeld(deps, b.email, net.ip)) {
+    await verifyPassword(b.password, await dummyHash(deps));
+    deps.log({ requestId: net.requestId, event: "auth.login-held",
+      ip: net.ip });
+    throw credentialError("fail");
+  }
   const out = await enter({ companyId: null, userId: null },
-    (tx) => check(tx, deps, b));
-  if (out.kind !== "ok") throw credentialError(out.kind);
-  return out;
+    (tx) => check(tx, deps, b, net.ip));
+  if (out.kind === "ok") {
+    pairCleared(deps, b.email, net.ip);
+    return out;
+  }
+  ipFailed(deps, net.ip);
+  deps.log({ requestId: net.requestId, event: "auth.login-failed",
+    userId: out.userId, ip: net.ip });
+  if (out.userId !== null) accountFailed(deps, out.userId, net.requestId);
+  throw credentialError("fail");
 }
 
 /** Session, user and memberships. `tx` must have app.user_id set. */
@@ -146,8 +272,8 @@ export async function signedIn(tx: Db, deps: HandlerDeps, userId: string,
 }
 
 export async function login(enter: Enter, deps: HandlerDeps,
-  b: LoginRequest): Promise<LoginResponse> {
-  const out = await verifyCredentials(enter, deps, b);
+  b: LoginRequest, net: Net): Promise<LoginResponse> {
+  const out = await verifyCredentials(enter, deps, b, net);
   return enter({ companyId: null, userId: out.userId },
     (tx) => signedIn(tx, deps, out.userId, out.mfa));
 }

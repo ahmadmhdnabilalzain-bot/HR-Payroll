@@ -33,6 +33,9 @@ x-api-env: &api-env
   # Encrypted receipt files (a volume on the api service; the migrate
   # job never writes there, but the config loader needs the value).
   RECEIPTS_DIR: /var/lib/payroll/receipts
+  # The TLS reverse proxy in front adds the caller's address to
+  # X-Forwarded-For; sign-in throttling reads it (0 ignores it).
+  TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-1}
 
 services:
   db:

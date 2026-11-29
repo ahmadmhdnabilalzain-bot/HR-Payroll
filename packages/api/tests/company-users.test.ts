@@ -28,7 +28,10 @@ describe("company and users", () => {
   let a: Account;
   beforeEach(async () => {
     ctx = await makeApp();
-    a = await signup(ctx.app, "acme");
+    const plain = await signup(ctx.app, "acme");
+    // Inviting and company changes need a code (security review 1).
+    a = { ...plain, token: (await enableMfa(ctx.app, ctx.clock, plain))
+      .token };
   });
 
   it("owner sets WPS settings and the change is audited", async () => {
@@ -84,29 +87,31 @@ describe("company and users", () => {
     expect(ok.body.memberships.length).toBe(2);
   });
 
-  it("accept-invite password guesses count toward lockout", async () => {
-    const b = await signup(ctx.app, "beta");
-    const token = await invite(ctx, a, b.email, "employee");
-    for (let i = 0; i < 5; i++) {
-      const r = await accept(ctx, token, "not the password!");
-      expect(r.body.error.code).toBe("INVALID_CREDENTIALS");
-    }
-    const locked = await accept(ctx, token);
-    expect(locked.status).toBe(423);
-    expect(locked.body.error.code).toBe("ACCOUNT_LOCKED");
-    expect((await login(ctx.app, b.email, PASSWORD)).status).toBe(423);
-  });
+  it("accept-invite password guesses are delayed, never a lock-out",
+    async () => {
+      const b = await signup(ctx.app, "beta");
+      const token = await invite(ctx, a, b.email, "employee");
+      for (let i = 0; i < 5; i++) {
+        const r = await accept(ctx, token, "not the password!");
+        expect(r.body.error.code).toBe("INVALID_CREDENTIALS");
+      }
+      const held = await accept(ctx, token);
+      expect(held.status).toBe(401);
+      expect(held.body.error.code).toBe("INVALID_CREDENTIALS");
+      expect((await login(ctx.app, b.email, PASSWORD)).status).toBe(401);
+      ctx.clock.advance(61_000);
+      expect((await accept(ctx, token)).status).toBe(200);
+    });
 
   it("the owner changes a role with MFA; the last owner stays", async () => {
     const hr = await accept(ctx, await invite(ctx, a, "hr@example.com",
       "hr"));
     const hrId = hr.body.user.id as string;
     const path = `/v1/users/${hrId}`;
-    const noMfa = await call(ctx.app, a.token, a.companyId, "PATCH", path,
-      { role: "manager" });
-    expect(noMfa.body.error.code).toBe("MFA_ENROLMENT_REQUIRED");
-    const mfa = await enableMfa(ctx.app, ctx.clock, a);
-    a = { ...a, token: mfa.token };
+    const weak = await login(ctx.app, a.email, PASSWORD);
+    const noMfa = await call(ctx.app, weak.body.token, a.companyId,
+      "PATCH", path, { role: "manager" });
+    expect(noMfa.body.error.code).toBe("MFA_REQUIRED");
     const ok = await call(ctx.app, a.token, a.companyId, "PATCH", path,
       { role: "manager" });
     expect(ok.status, ok.text).toBe(200);

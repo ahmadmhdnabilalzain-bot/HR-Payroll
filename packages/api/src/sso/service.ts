@@ -4,10 +4,12 @@ import type {
   SsoStartRequest,
 } from "@payroll/contract";
 import { userById } from "../auth/accounts";
-import { consumeTotp, recordFailure, signedIn } from "../auth/login";
+import { lockUser, signedIn, totpAttempt } from "../auth/login";
 import { findSession } from "../auth/session";
 import type { SsoProvider } from "../channels/ports";
 import type { ReqCtx } from "../http/context";
+import { gateIp, ipFailed, pairCleared, pairHeld } from
+  "../http/auth-throttle";
 import { ApiError } from "../http/errors";
 import { inviteAccept, linkIdentity, loginUser } from "./accounts";
 import { IdTokenError, ISSUER_OK, verifyIdToken } from "./id-token";
@@ -86,21 +88,26 @@ async function bearerUser(ctx: ReqCtx): Promise<string | null> {
 
 async function session(ctx: ReqCtx<SsoCallbackRequest>, userId: string,
   p: SsoProvider, org: string | null): Promise<LoginResponse> {
+  gateIp(ctx.deps, ctx.clientIp, "auth");
   const out = await ctx.enter({ companyId: null, userId }, async (tx) => {
-    const u = (await userById(tx, userId))!;
+    // Locked, so parallel callbacks for one user count one by one.
+    const u = (await lockUser(tx, { id: userId }))!;
     // A locked or service account gets the same answer as no link.
     const locked = u.locked_until !== null &&
       Date.parse(u.locked_until) > ctx.deps.now().getTime();
     if (locked || u.kind === "service") throw new ApiError("SSO_NOT_LINKED");
     let mfa = false;
     if (ctx.body.totp !== undefined) {
-      mfa = u.mfa_enrolled && await consumeTotp(tx, ctx.deps, u,
-        ctx.body.totp);
-      // Review M3: counted toward the lockout, committed before the 401.
+      // The sign-in limits apply here too: held like a wrong code.
+      if (pairHeld(ctx.deps, u.email, ctx.clientIp)) return null;
+      mfa = await totpAttempt(tx, ctx.deps, u, ctx.body.totp,
+        ctx.clientIp);
+      // Review M3: counted (a delay), committed before the 401.
       if (!mfa) {
-        await recordFailure(tx, ctx.deps, u.id);
+        ipFailed(ctx.deps, ctx.clientIp);
         return null;
       }
+      pairCleared(ctx.deps, u.email, ctx.clientIp);
     }
     return signedIn(tx, ctx.deps, userId, mfa, `sso:${p}`, org);
   });

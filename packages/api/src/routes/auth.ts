@@ -18,6 +18,7 @@ import {
   signedIn,
 } from "../auth/login";
 import { hashPassword } from "../auth/password";
+import { gateIp } from "../http/auth-throttle";
 import { expireSession, revokeOtherSessions } from "../auth/session";
 import { base32Encode } from "../auth/totp";
 import type { Db } from "../db/db";
@@ -31,14 +32,22 @@ const ISSUER = "HR Payroll";
 const isUniqueViolation = (e: unknown) =>
   (e as { code?: unknown }).code === "23505";
 
+/**
+ * The answer for an email that already has an account. It does not
+ * say so (no 409 EMAIL_TAKEN). The hash was computed first, so the
+ * time matches a new signup. A new signup still returns a session and
+ * this does not, so the two can be told apart until signup needs a
+ * confirmed email: the address limit is what bounds that.
+ */
+const signupRefused = () => new ApiError("VALIDATION_FAILED",
+  "The account could not be created");
+
 async function createAll(tx: Db, ctx: ReqCtx<SignupRequest>,
   passwordHash: string, ids: { companyId: string; userId: string })
   : Promise<LoginResponse> {
   const { deps, body: b } = ctx;
   const at = deps.now().toISOString();
-  if (await userByEmail(tx, b.email) !== null) {
-    throw new ApiError("EMAIL_TAKEN");
-  }
+  if (await userByEmail(tx, b.email) !== null) throw signupRefused();
   await insertUser(tx, { id: ids.userId, email: b.email,
     displayName: b.displayName, passwordHash, at });
   await tx.query(
@@ -56,13 +65,14 @@ async function createAll(tx: Db, ctx: ReqCtx<SignupRequest>,
 
 async function signup(ctx: ReqCtx<SignupRequest>) {
   const { deps } = ctx;
+  gateIp(deps, ctx.clientIp, "signup");
   const ids = { companyId: deps.newId(), userId: deps.newId() };
   const hash = await hashPassword(ctx.body.password, deps.passwordCost,
     deps.randomBytes(16));
   try {
     return await ctx.enter(ids, (tx) => createAll(tx, ctx, hash, ids));
   } catch (e) {
-    if (isUniqueViolation(e)) throw new ApiError("EMAIL_TAKEN");
+    if (isUniqueViolation(e)) throw signupRefused();
     throw e;
   }
 }
@@ -119,7 +129,8 @@ export function registerAuthRoutes(app: App, deps: AppDeps): void {
   register(app, deps, "health", async () => ({ status: "ok" }));
   register(app, deps, "signup", signup);
   register(app, deps, "login", (ctx: ReqCtx<LoginRequest>) =>
-    login(ctx.enter, ctx.deps, ctx.body));
+    login(ctx.enter, ctx.deps, ctx.body, { ip: ctx.clientIp,
+      requestId: ctx.requestId }));
   register(app, deps, "logout", async (ctx) => {
     await expireSession(ctx.tx, ctx.session!.tokenHash, ctx.deps.now());
     return null;

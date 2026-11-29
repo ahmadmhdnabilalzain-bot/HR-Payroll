@@ -226,13 +226,13 @@ const WEBHOOKS: readonly RouteDef[] = [
     mfa: true }),
   ten(OWNER, { id: "testWebhookEndpoint", method: "POST",
     path: "/v1/webhook-endpoints/{id}/test", ...one,
-    response: WebhookDelivery, status: 201 }),
+    response: WebhookDelivery, status: 201, mfa: true }),
   ten(PAYROLL, { id: "listWebhookDeliveries", method: "GET",
     path: "/v1/webhook-deliveries", query: WebhookDeliveryQuery,
     response: WebhookDeliveryList }),
   ten(OWNER, { id: "redeliverWebhook", method: "POST",
     path: "/v1/webhook-deliveries/{id}/redeliver", ...one,
-    response: WebhookDelivery, status: 201 }),
+    response: WebhookDelivery, status: 201, mfa: true }),
 ];
 
 /** Task 9: API keys (owner with MFA for every change). */

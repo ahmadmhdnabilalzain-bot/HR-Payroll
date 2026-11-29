@@ -12,6 +12,8 @@ import {
 } from "./ports/documents";
 import { nullReceiptReader, type ReceiptReader } from "./receipts/reader";
 import { unavailableRenderer, type PdfRenderer } from "./pdf/renderer";
+import type { AuthLimits } from "./http/auth-throttle";
+import { PRODUCTION_AUTH_LIMITS } from "./http/auth-throttle";
 import type { BlobStore } from "./storage/blob";
 
 /** One structured log line. Never a request or response body. */
@@ -40,6 +42,13 @@ export interface AppDeps {
   pdf: PdfRenderer;
   /** Who holds a finance grant (A1a); none until it is injected. */
   grantHolders?: GrantHolders;
+  /** Sign-in throttling (default: the production limits). */
+  authLimits?: AuthLimits;
+  /**
+   * Trusted reverse proxies in front of the API (TRUST_PROXY_HOPS):
+   * how X-Forwarded-For is read. 0 ignores the header.
+   */
+  trustProxyHops?: number;
 }
 
 /** What handlers get: everything but the raw database. */
@@ -52,6 +61,7 @@ export const PRODUCTION_PASSWORD_COST = { N: 65536 };
 export interface SystemExtras {
   channels?: ChannelPorts;
   pdf?: PdfRenderer;
+  trustProxyHops?: number;
 }
 
 /** The real clock, ids, randomness and stdout JSON log. */
@@ -74,5 +84,7 @@ export function systemDeps(db: Db, kek: Uint8Array, blobs: BlobStore,
     channels: extra.channels ?? notConfiguredPorts({
       publicApiBaseUrl: null, publicAppBaseUrl: null }),
     pdf: extra.pdf ?? unavailableRenderer(),
+    authLimits: PRODUCTION_AUTH_LIMITS,
+    trustProxyHops: extra.trustProxyHops ?? 0,
   };
 }

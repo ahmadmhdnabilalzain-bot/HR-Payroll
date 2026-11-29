@@ -63,6 +63,20 @@ async function intakeTx(tx: Db, deps: HandlerDeps, companyId: string,
 }
 
 /**
+ * The provider's Basic credential, checked from the headers alone, so
+ * it can run before the body (up to 36 MB) is read: 503 when not set
+ * up, 401 when wrong.
+ */
+export function checkHookCredential(deps: HandlerDeps,
+  header: (name: string) => string | undefined): void {
+  const adapter = deps.channels.inboundEmail;
+  if (!adapter.configured) throw new ApiError("HOOK_NOT_CONFIGURED");
+  if (!adapter.authenticate(header("authorization"))) {
+    throw new ApiError("HOOK_SIGNATURE_INVALID");
+  }
+}
+
+/**
  * POST /v1/hooks/email/{provider}. Status codes follow the provider's
  * retry rule (non-200 is retried, 403 stops): 503 not set up, 401 bad
  * credentials, 403 bad payload or unknown mailbox (nothing stored).
@@ -70,11 +84,7 @@ async function intakeTx(tx: Db, deps: HandlerDeps, companyId: string,
  * ever sent.
  */
 export async function intakeEmail(ctx: ReqCtx): Promise<{ ok: true }> {
-  const adapter = ctx.deps.channels.inboundEmail;
-  if (!adapter.configured) throw new ApiError("HOOK_NOT_CONFIGURED");
-  if (!adapter.authenticate(ctx.rawHeader?.("authorization"))) {
-    throw new ApiError("HOOK_SIGNATURE_INVALID");
-  }
+  checkHookCredential(ctx.deps, (name) => ctx.rawHeader?.(name));
   const e = parseBody(ctx);
   const box = parseMailboxHash(e.mailboxHash);
   if (box === null) throw new ApiError("INBOUND_REFUSED");

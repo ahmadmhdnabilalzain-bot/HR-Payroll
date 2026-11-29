@@ -23,6 +23,10 @@ import { nullReceiptReader } from "../../src/receipts/reader";
 import type { PdfRenderer } from "../../src/pdf/renderer";
 import { textPdfRenderer } from "./text-pdf";
 import { memoryBlobStore, type BlobStore } from "../../src/storage/blob";
+import {
+  PRODUCTION_AUTH_LIMITS,
+  type AuthLimits,
+} from "../../src/http/auth-throttle";
 import { createTestDb } from "./test-db";
 import { fakeChannels, type FakeChannels } from "./fake-channels";
 
@@ -38,7 +42,19 @@ export function sequentialId(n: number): string {
   return `00000000-0000-4000-8000-${n.toString(16).padStart(12, "0")}`;
 }
 
+/**
+ * The production policy, but with address limits no suite reaches (the
+ * test clock never advances unless a test says so).
+ */
+export const TEST_AUTH_LIMITS: AuthLimits = { ...PRODUCTION_AUTH_LIMITS,
+  perIpPerMinute: 1_000_000, perIpFailures: 1_000_000,
+  signupPerIpPerHour: 1_000_000 };
+
 export interface AppOpts {
+  /** Sign-in throttling (default: no address limits). */
+  authLimits?: Partial<AuthLimits>;
+  /** Trusted proxies: read X-Forwarded-For (default 0: ignored). */
+  trustProxyHops?: number;
   start?: string;
   db?: Db;
   calendar?: CalendarPort;
@@ -85,6 +101,8 @@ export async function makeApp(opts: AppOpts = {}) {
     receiptReader: opts.reader ?? nullReceiptReader,
     channels: fakes.ports,
     pdf: opts.pdf ?? textPdfRenderer(),
+    authLimits: { ...TEST_AUTH_LIMITS, ...opts.authLimits },
+    trustProxyHops: opts.trustProxyHops ?? 0,
   };
   const app = createApp(deps, opts.subjects === undefined ? {}
     : { subjects: opts.subjects });

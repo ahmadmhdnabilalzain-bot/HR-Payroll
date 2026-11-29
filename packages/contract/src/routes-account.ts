@@ -37,7 +37,8 @@ export const ACCOUNT_ROUTES: readonly RouteDef[] = [
   ten(ALL_ROLES, { id: "getCompany", method: "GET", path: "/v1/company",
     response: Company }),
   ten(OWNER, { id: "updateCompany", method: "PATCH",
-    path: "/v1/company", body: CompanyUpdate, response: Company }),
+    path: "/v1/company", body: CompanyUpdate, response: Company,
+    mfa: true }),
   ten(OWNER, { id: "listUsers", method: "GET", path: "/v1/users",
     response: CompanyUserList }),
   ten(OWNER, { id: "changeUserRole", method: "PATCH",
@@ -45,5 +46,5 @@ export const ACCOUNT_ROUTES: readonly RouteDef[] = [
     response: CompanyUser, mfa: true }),
   ten(OWNER, { id: "inviteUser", method: "POST",
     path: "/v1/users/invite", body: InviteRequest,
-    response: InviteResponse, status: 201 }),
+    response: InviteResponse, status: 201, mfa: true }),
 ];

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { sha256Hex } from "../src/audit/canonical";
 import { withTenant } from "../src/db/tenant";
+import { exitFixtures } from "./helpers/exit-fixtures";
 import { fakeChannels } from "./helpers/fake-channels";
 import type { FakeOidc } from "./helpers/fake-oidc";
 import { seedCompany, type Seeded } from "./helpers/seed";
@@ -275,21 +276,26 @@ describe("SSO with OpenID Connect", () => {
       expect(again.body.error.code).toBe("SSO_NOT_LINKED");
     });
 
-  it("M3: wrong TOTP codes at the SSO callback lock the account",
+  it("M3: wrong TOTP codes at the SSO callback start a delay",
     async () => {
       const ctx = await makeApp();
       const a = await signup(ctx.app, "ssom3");
       const m = await enableMfa(ctx.app, ctx.clock, a);
       expect((await sso(ctx, "google", google("g-m3", a.email),
         { link: m.token })).status).toBe(200);
+      // This network signed in with a code above: forget that, so the
+      // delay applies (a trusted network passes it).
+      await db(ctx, "UPDATE users SET totp_trusted_nets = '{}'");
       for (let i = 0; i < 5; i++) {
         const r = await sso(ctx, "google", google("g-m3", a.email),
           { totp: "000000" });
         expect(r.status).toBe(401);
       }
-      const [u] = await db(ctx, "SELECT locked_until FROM users WHERE " +
-        "id = $1", [a.userId]);
-      expect(u!.locked_until).not.toBeNull();
+      const [u] = await db(ctx, "SELECT totp_delay_until, locked_until " +
+        "FROM users WHERE id = $1", [a.userId]);
+      expect(u!.totp_delay_until).not.toBeNull();
+      // A delay, not a lock: the account itself is not locked.
+      expect(u!.locked_until).toBeNull();
     });
 
   it("M9: SSO starts are limited; expired states are purged",
@@ -328,6 +334,56 @@ describe("SSO with OpenID Connect", () => {
       .toBe(200);
   });
 
+  describe("invite guards on the SSO path (security review 4)", () => {
+    /** An open employee invite for h@acme.test, pointed at `employeeId`. */
+    async function pointedInvite(ctx: Ctx, s: Seeded, employeeId: string) {
+      const inv = await call(ctx.app, s.owner.token, s.companyId, "POST",
+        "/v1/users/invite", { email: "h@acme.test", role: "employee" });
+      await withTenant(ctx.deps.db, { companyId: s.companyId, userId: null },
+        (tx) => tx.query(`UPDATE invites SET employee_id = $3
+          WHERE company_id = $1 AND email = $2`,
+        [s.companyId, "h@acme.test", employeeId]));
+      return inv.body.setupToken as string;
+    }
+    const accept = (ctx: Ctx, token: string) => sso(ctx, "google",
+      google("g-h", "h@acme.test"),
+      { start: { intent: "invite", inviteToken: token } });
+
+    it("an invite spent by a closed exit is refused with 410", async () => {
+      const ctx = await makeApp();
+      const s = await seedCompany(ctx, "ssoexit");
+      const fx = exitFixtures(ctx, s);
+      const employeeId = await fx.staff();
+      const issuedBefore = await call(ctx.app, s.owner.token, s.companyId,
+        "POST", "/v1/users/invite", { email: "h@acme.test",
+          role: "employee" });
+      const x = await fx.approvedExit(employeeId, "2026-01-15");
+      await fx.clearTasks(x.id);
+      await fx.settle(x.id);
+      await fx.must(fx.revoke(x.id));
+      await fx.must(fx.by(s.hr, "POST", `/v1/exits/${x.id}/close`));
+      await withTenant(ctx.deps.db, { companyId: s.companyId, userId: null },
+        (tx) => tx.query(`UPDATE invites SET employee_id = $3, used_at = NULL
+          WHERE company_id = $1 AND email = $2`,
+        [s.companyId, "h@acme.test", employeeId]));
+      const r = await accept(ctx, issuedBefore.body.setupToken);
+      expect(r.status, r.text).toBe(410);
+      expect(r.body.error.code).toBe("INVITE_USED");
+      expect(await db(ctx, "SELECT 1 FROM users WHERE email = $1",
+        ["h@acme.test"])).toEqual([]);
+    });
+
+    it("an employee who already has a login gives 409, not 500",
+      async () => {
+        const ctx = await makeApp();
+        const s = await seedCompany(ctx, "ssolink");
+        const token = await pointedInvite(ctx, s, s.emp.report);
+        const r = await accept(ctx, token);
+        expect(r.status, r.text).toBe(409);
+        expect(r.body.error.code).toBe("EMPLOYEE_ALREADY_LINKED");
+      });
+  });
+
   it("sso_not_configured and settings need owner MFA", async () => {
     const ctx = await makeApp({ channels: fakeChannels({ oidc: false }) });
     const r = await call(ctx.app, null, null, "POST",
@@ -339,5 +395,22 @@ describe("SSO with OpenID Connect", () => {
         microsoftTenantIds: [], jitEmployees: false, enforceSso: false,
         expectedVersion: 0 });
     expect(put.status).toBe(403);
+  });
+});
+
+describe("the SSO callback has the sign-in limits (security review)", () => {
+  it("is limited per address like a password sign-in", async () => {
+    const ctx = await makeApp({ authLimits: { perIpPerMinute: 5 } });
+    const a = await signup(ctx.app, "ssolim");
+    const m = await enableMfa(ctx.app, ctx.clock, a);
+    expect((await sso(ctx, "google", google("g-lim", a.email),
+      { link: m.token })).status).toBe(200);
+    ctx.clock.advance(61_000);
+    const results = [];
+    for (let i = 0; i < 6; i++) {
+      results.push((await sso(ctx, "google", google("g-lim", a.email)))
+        .status);
+    }
+    expect(results).toEqual([200, 200, 200, 200, 200, 429]);
   });
 });

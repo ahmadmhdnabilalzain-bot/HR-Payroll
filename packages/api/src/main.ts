@@ -103,7 +103,8 @@ async function main(argv: string[]): Promise<void> {
     process.stdout.write(`${JSON.stringify(line)}\n`);
   const pdf = letterRenderer(cfg, log);
   const app = createApp(systemDeps(db, cfg.masterKey, blobs,
-    { channels: buildChannelPorts(cfg), pdf }));
+    { channels: buildChannelPorts(cfg), pdf,
+      trustProxyHops: cfg.trustProxyHops }));
   const server = serve({ fetch: app.fetch, port: cfg.port });
   const stop = () => {
     server.close();

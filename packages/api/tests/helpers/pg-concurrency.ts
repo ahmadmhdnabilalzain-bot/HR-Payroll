@@ -1,6 +1,8 @@
 import { expect, it } from "vitest";
 import { appendAudit } from "../../src/audit/audit";
 import { verifyChain } from "../../src/audit/audit";
+import { userById } from "../../src/auth/accounts";
+import { totpAttempt } from "../../src/auth/login";
 import { withTenant } from "../../src/db/tenant";
 import {
   call,
@@ -29,16 +31,37 @@ const statuses = (rs: { status: number }[]) =>
 
 /** Races that pglite cannot show (it runs one transaction at a time). */
 export function pgConcurrencyCases(open: () => Promise<DbPair>): void {
-  it("20 parallel wrong passwords: 5 counted, then locked", async () => {
+  it("20 parallel wrong passwords: 5 checked, 15 delayed", async () => {
     const ctx = await makeApp({ db: (await open()).db });
     const a = await signup(ctx.app, "race");
     const rs = await Promise.all(Array.from({ length: 20 }, () =>
       login(ctx.app, a.email, "wrong password!!")));
     const s = statuses(rs);
-    expect(s.filter((x) => x === 401).length).toBe(5);
-    expect(s.filter((x) => x === 423).length).toBe(15);
-    expect((await login(ctx.app, a.email, PASSWORD)).status).toBe(423);
+    // One answer for all of them, and the delay holds the other 15.
+    expect(s.filter((x) => x === 401).length).toBe(20);
+    expect(ctx.logs.filter((l) => l.event === "auth.login-held").length)
+      .toBe(15);
+    expect((await login(ctx.app, a.email, PASSWORD)).status).toBe(401);
   });
+
+  it("20 parallel wrong codes: 5 counted, the rest refused by the delay",
+    async () => {
+      const ctx = await makeApp({ db: (await open()).db });
+      const a = await signup(ctx.app, "totprace");
+      await enrolOnly(ctx.app, ctx.clock, a.token);
+      // As the SSO callback loads it: no row lock before the attempt.
+      const rs = await Promise.all(Array.from({ length: 20 }, () =>
+        withTenant(ctx.deps.db, { companyId: null, userId: a.userId },
+          async (tx) => totpAttempt(tx, ctx.deps, (await userById(tx,
+            a.userId))!, "000000", "203.0.113.0"))));
+      expect(rs.every((x) => x === false)).toBe(true);
+      const [u] = await withTenant(ctx.deps.db, { companyId: null,
+        userId: null }, (tx) => tx.query<{ totp_failures: number;
+        totp_delay_until: string | null }>("SELECT totp_failures, " +
+        "totp_delay_until FROM users WHERE id = $1", [a.userId]));
+      expect(u!.totp_failures).toBe(5);
+      expect(u!.totp_delay_until).not.toBeNull();
+    });
 
   it("one TOTP code sent twice at once signs in once", async () => {
     const ctx = await makeApp({ db: (await open()).db });
@@ -54,7 +77,8 @@ export function pgConcurrencyCases(open: () => Promise<DbPair>): void {
   it("parallel accepts of one invite: one 200, the rest 410", async () => {
     const ctx = await makeApp({ db: (await open()).db });
     const a = await signup(ctx.app, "inv");
-    const inv = await call(ctx.app, a.token, a.companyId, "POST",
+    const ma = (await enableMfa(ctx.app, ctx.clock, a)).token;
+    const inv = await call(ctx.app, ma, a.companyId, "POST",
       "/v1/users/invite", { email: "new@example.com", role: "hr" });
     const body = { setupToken: inv.body.setupToken, password: PASSWORD,
       displayName: "New" };
@@ -66,12 +90,13 @@ export function pgConcurrencyCases(open: () => Promise<DbPair>): void {
   it("two owners demoting each other at once keep one owner", async () => {
     const ctx = await makeApp({ db: (await open()).db });
     const a = await signup(ctx.app, "own");
-    const inv = await call(ctx.app, a.token, a.companyId, "POST",
+    const mfaA = await enableMfa(ctx.app, ctx.clock, a);
+    const inv = await call(ctx.app, mfaA.token, a.companyId, "POST",
       "/v1/users/invite", { email: "own2@example.com", role: "owner" });
     const b = await call(ctx.app, null, null, "POST",
       "/v1/auth/accept-invite", { setupToken: inv.body.setupToken,
         password: PASSWORD, displayName: "Owner Two" });
-    const ta = (await enableMfa(ctx.app, ctx.clock, a)).token;
+    const ta = mfaA.token;
     const tb = (await enableMfa(ctx.app, ctx.clock, { token: b.body.token,
       email: "own2@example.com" })).token;
     const rs = await Promise.all([
