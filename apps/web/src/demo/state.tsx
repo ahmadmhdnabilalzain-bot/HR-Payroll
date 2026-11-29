@@ -221,6 +221,13 @@ import {
   type ExpirySlice,
 } from "./expiry-state";
 
+import {
+  RECON_INITIAL,
+  reduceRecon,
+  type ReconAction,
+  type ReconSlice,
+} from "./recon-state";
+
 /** manager and employee: the team view and the self view; it: the IT
  * manager (access, connections, the audit chain; no company pay). */
 export type Role = "hr" | "gm" | "manager" | "employee" | "it";
@@ -243,7 +250,7 @@ export interface DemoState
     SandboxSlice, ReferralSlice, AuditorSlice, FinishSlice, EsignSlice,
     BonusSlice, CommissionSlice, ChecksSlice, HiringSlice,
     PoliciesSlice, AsksSlice, TasksSlice, MessagesSlice,
-    ExpirySlice {
+    ExpirySlice, ReconSlice {
   role: Role;
   /** Someone picked a person on the sign-in screen (demo/sign-in.ts). */
   signedIn: boolean;
@@ -315,6 +322,7 @@ export type Action =
   | TasksAction
   | MessagesAction
   | ExpiryAction
+  | ReconAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
   | { type: "notes-read"; ids: string[] }
@@ -350,6 +358,7 @@ export const INITIAL: DemoState = {
   ...TASKS_INITIAL,
   ...MESSAGES_INITIAL,
   ...EXPIRY_INITIAL,
+  ...RECON_INITIAL,
   tasksDone: [], notesRead: [],
 };
 
@@ -566,6 +575,18 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "gov-uncomment":
     case "gov-reply":
     case "gov-unreply": return reduceExpiry(s, a);
+    case "recon-load":
+    case "recon-unload":
+    case "recon-resolve":
+    case "recon-unresolve":
+    case "recon-match":
+    case "recon-unmatch":
+    case "recon-rule-add":
+    case "recon-rule-remove":
+    case "recon-ready":
+    case "recon-unready":
+    case "recon-sign":
+    case "recon-unsign": return reduceRecon(s, a);
   }
 }
 
