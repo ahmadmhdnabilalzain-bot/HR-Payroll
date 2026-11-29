@@ -15,6 +15,7 @@ import { Money } from "../ui/Money";
 import { Avatar } from "../ui/Avatar";
 import { ChangeNote, CountChange, monthName, SignedMoney } from "./Change";
 import { RollMoney } from "./Roll";
+import { SeeChanged } from "../netchange/SeeChanged";
 import { SheetToggle } from "../grid/SheetPage";
 import { RunSheet } from "../grid/sheets/RunSheet";
 import s from "./PayRun.module.css";
@@ -160,6 +161,7 @@ function PersonLine(p: { p: PersonRow; i: number; typo: boolean;
             {flag}
           </span>
         )}
+        <SeeChanged row={r} month={p.month} />
       </span>
       <span className={s.rowChangeCol}>
         {r.prevNet === null

@@ -15,6 +15,7 @@ import {
 } from "@payroll/demo-data";
 import { fils, type Fils } from "@payroll/engine";
 import { withIbans } from "./adapter";
+import { breakdown } from "../../netchange/breakdown";
 import { explainAll } from "./run-explain";
 import { figureExplains } from "./run-figures";
 import type {
@@ -125,7 +126,8 @@ function peopleOf(c: DemoCompany, prev: Map<string, Prev>)
       net: s.payslip.net, prevNet: p?.payslip.net ?? null, change,
       significant: change !== 0n && reasons.length > 0, reasons,
       inFile: s.sif.included, national: s.pension !== null,
-      explainId: `person:${e.id}` };
+      explainId: `person:${e.id}`,
+      breakdown: breakdown(s.payslip, p?.payslip ?? null) };
   });
 }
 
