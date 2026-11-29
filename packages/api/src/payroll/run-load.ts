@@ -1,5 +1,10 @@
 import type { Period } from "@payroll/contract";
-import { fils, type Absence, type DeductionKind } from "@payroll/engine";
+import {
+  fils,
+  unusedLeaveAtExit,
+  type Absence,
+  type DeductionKind,
+} from "@payroll/engine";
 import type { Db } from "../db/db";
 import type { HandlerDeps } from "../deps";
 import { periodBounds } from "../leave/days";
@@ -143,6 +148,39 @@ async function serviceUnpaid(tx: Db, companyId: string, p: Person,
   return a.half ? null : a.absences.length;
 }
 
+/**
+ * A leaver's unused annual leave as an exact share of a day, from the
+ * stored annual leave type (policy kind `annual`) and the approved
+ * annual leave taken in the year of leaving (LEDGER 24bg). Null when
+ * no leave type is of the annual kind or it has no days a year (the
+ * run then asks for the days by name), or when there is more than one
+ * annual type (a person's call).
+ */
+async function unusedLeaveOf(tx: Db, companyId: string, p: Person,
+  kinds: Map<string, { payrollKind: string }>)
+  : Promise<{ num: number; den: number } | null> {
+  const annual = [...kinds].filter(([, k]) => k.payrollKind === "annual");
+  if (annual.length !== 1) return null;
+  const [typeId] = annual[0]!;
+  const t = await tx.query<{ annual_days: number | null }>(
+    `SELECT annual_days FROM leave_types WHERE company_id = $1
+       AND id = $2`, [companyId, typeId]);
+  const days = t[0]?.annual_days ?? null;
+  if (days === null) return null;
+  const year = p.lastWorkingDate!.slice(0, 4);
+  const rows = await leaveRows(tx, companyId, `${year}-01-01`,
+    p.lastWorkingDate!, [p.id]);
+  const takenHalves = rows.filter((r) => r.leave_type_id === typeId)
+    .reduce((n, r) => n + r.halves, 0);
+  const u = unusedLeaveAtExit({ joiningDate: p.joiningDate,
+    lastWorkingDate: p.lastWorkingDate!, annualDays: days, takenHalves });
+  return { num: Number(u.num), den: Number(u.den) };
+}
+
+const leaverOfMonth = (p: Person, first: string, last: string): boolean =>
+  p.lastWorkingDate !== null && p.lastWorkingDate >= first &&
+  p.lastWorkingDate <= last;
+
 export interface LoadedInputs { byEmployee: Map<string, SnapshotInputs>;
   timeInputs: TimeInputs }
 
@@ -189,9 +227,10 @@ export async function loadRunInputs(tx: Db, deps: HandlerDeps,
       sickDaysUsedBefore: Math.floor((src.sickHalvesBefore[p.id] ?? 0) / 2),
       maternityDaysUsedBefore: src.maternityRunBefore[p.id] ?? 0,
       deductions: mine?.deductions ?? [], loans: mine?.loans ?? [],
-      serviceUnpaidLeaveDays: p.lastWorkingDate !== null &&
-        p.lastWorkingDate >= first && p.lastWorkingDate <= last
+      serviceUnpaidLeaveDays: leaverOfMonth(p, first, last)
         ? await serviceUnpaid(tx, companyId, p, kinds) : 0,
+      unusedLeave: leaverOfMonth(p, first, last)
+        ? await unusedLeaveOf(tx, companyId, p, kinds) : null,
       unrecordedDays: timeInputs === "timesheets"
         ? time.flagsNotDeducted.filter((f) => f.employeeId === p.id).length
         : 0,

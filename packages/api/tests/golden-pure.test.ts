@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { computePayRun } from "../src/payroll/compute";
-import { demo, demoSnapshot } from "./helpers/demo-run";
+import { unusedLeaveAtExit } from "@payroll/demo-data/settlement";
+import { demo, demoSnapshot, unusedLeaveOfDemo } from "./helpers/demo-run";
 
 /**
  * The API's computation on the demo company's stored records, person
@@ -44,14 +45,25 @@ describe("golden (pure): the API run against the demo, per person", () => {
         typeof v === "bigint" ? v.toString() : v));
   });
 
-  it("settles the leaver: gratuity equals the demo's, leave pay gaps", () => {
+  it("settles the leaver to the fil: gratuity, leave pay and total", () => {
     const d = demo.payRun.settlements[0]!;
     const s = byId.get(d.employeeId)!.settlement!;
     if (s.status !== "computed") throw new Error("refused");
     expect(s.gratuity).toBe(d.result.gratuity);
-    // The demo counts 18.71 unused days; the engine takes whole days
-    // (19 entered), so leave pay differs by the fraction of a day.
-    expect(s.leavePay - d.result.leavePay).toBe(27581n);
-    expect(s.total).toBe(19197808n);
+    // One rule (LEDGER 24bg): the exact share of a day, rounded once
+    // in fils, as the demo does.
+    expect(s.leavePay).toBe(d.result.leavePay);
+    expect(s.total).toBe(d.result.total);
+    expect(s.total).toBe(19170227n);
   });
+
+  it("the engine's accrual equals the demo's for every leaver case",
+    () => {
+      for (const e of demo.employees) {
+        if (e.leavingDate === null) continue;
+        const u = unusedLeaveOfDemo(e)!;
+        const mine = unusedLeaveAtExit(e, demo.leaveRequests, 30);
+        expect(BigInt(u.num) * mine.den).toBe(mine.num * BigInt(u.den));
+      }
+    });
 });

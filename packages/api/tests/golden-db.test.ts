@@ -84,7 +84,7 @@ describe("golden (database): the API pay run on the demo company", () => {
     expect(t.status, t.text).toBe(200);
   }
 
-  async function leave(kind: "unpaid" | "sick", typeId: string,
+  async function leave(kind: "unpaid" | "sick" | "annual", typeId: string,
     employeeId: string, dates: string[]) {
     const id = ctx.deps.newId();
     await inTx(async (tx) => {
@@ -143,8 +143,16 @@ describe("golden (database): the API pay run on the demo company", () => {
       { name: "Unpaid", paid: false, annualDays: null });
     const sk = await as(owner, "POST", "/v1/leave-types",
       { name: "Sick", paid: true, annualDays: null });
+    const an = await as(owner, "POST", "/v1/leave-types",
+      { name: "Annual", paid: true, annualDays: 30 });
     expect(un.status, un.text).toBe(201);
     expect(sk.status, sk.text).toBe(201);
+    expect(an.status, an.text).toBe(201);
+    await inTx((tx) => tx.query(`INSERT INTO leave_policies (company_id,
+      leave_type_id, payroll_kind, accrual, joining_year_pro_rata,
+      day_count, half_days, min_notice_days, allow_negative, updated_at)
+      VALUES ($1, $2, 'annual', 'monthly', false, 'working', true, 0,
+      false, now())`, [company, an.body.id]));
     await inTx((tx) => tx.query(`INSERT INTO leave_policies (company_id,
       leave_type_id, payroll_kind, accrual, joining_year_pro_rata,
       day_count, half_days, min_notice_days, allow_negative, updated_at)
@@ -154,6 +162,16 @@ describe("golden (database): the API pay run on the demo company", () => {
       const id = api.get(e.id)!;
       if (e.cases.includes("unpaid-leave")) {
         await leave("unpaid", un.body.id, id, UNPAID_DATES);
+      }
+      // The stored annual leave of the demo (the leaver's five days).
+      for (const r of demo.leaveRequests.filter((x) =>
+        x.employeeId === e.id && x.leaveTypeId === "lt-annual")) {
+        const days: string[] = [];
+        for (let t = Date.parse(`${r.startDate}T00:00:00Z`);
+          t <= Date.parse(`${r.endDate}T00:00:00Z`); t += 86_400_000) {
+          days.push(new Date(t).toISOString().slice(0, 10));
+        }
+        await leave("annual", an.body.id, id, days);
       }
       if (e.cases.includes("probation")) {
         await leave("sick", sk.body.id, id, [PROBATION_SICK_DATE]);
@@ -179,8 +197,7 @@ describe("golden (database): the API pay run on the demo company", () => {
   const backPay = demo.employees.find((e) => e.cases.includes("back-pay"))!;
   const body = () => ({ period: { year: 2026, month: 10 }, entries: [
     { employeeId: api.get(backPay.id), oneOffs: [BACK_PAY] },
-    { employeeId: api.get(leaver.id), unusedLeaveDays: 19,
-      serviceUnpaidLeaveDays: 0 }] });
+    { employeeId: api.get(leaver.id), serviceUnpaidLeaveDays: 0 }] });
   let runId = "";
 
   it("creates the run: gross, net and what is held", async () => {
@@ -213,11 +230,13 @@ describe("golden (database): the API pay run on the demo company", () => {
     }
     const lv = byId.get(api.get(leaver.id))!;
     expect(lv.settlement.status).toBe("computed");
-    // Gratuity equals the demo's; leave pay differs (whole days: see
-    // golden-pure.test.ts) so the total is 191,978.08, not 191,702.27.
-    expect(lv.settlement.gratuity).toBe(money(
-      demo.payRun.settlements[0]!.result.gratuity));
-    expect(lv.settlement.total).toBe("191978.08");
+    // Unused leave is derived from the stored annual leave: gratuity,
+    // leave pay and total equal the demo's to the fil (LEDGER 24bg).
+    const dm = demo.payRun.settlements[0]!.result;
+    expect(lv.settlement.gratuity).toBe(money(dm.gratuity));
+    expect(lv.settlement.leavePay).toBe(money(dm.leavePay));
+    expect(lv.settlement.total).toBe(money(dm.total));
+    expect(lv.settlement.total).toBe("191702.27");
   });
 
   it("approval refuses the typo account, then goes through", async () => {

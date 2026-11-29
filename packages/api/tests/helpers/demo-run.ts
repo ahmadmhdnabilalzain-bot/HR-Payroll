@@ -1,5 +1,5 @@
 import type { PayRunEntry, SifBucket } from "@payroll/contract";
-import type { Allowance } from "@payroll/engine";
+import { unusedLeaveAtExit, type Allowance } from "@payroll/engine";
 import { buildDemoCompany } from "@payroll/demo-data/company";
 import { DEMO_PERIOD } from "@payroll/demo-data/calendar";
 import { payslipInput } from "@payroll/demo-data/pay-inputs";
@@ -35,6 +35,24 @@ export function componentsOf(e: DemoEmployee): SnapshotComponent[] {
     sifBucket: BUCKET[a.kind] }))];
 }
 
+/**
+ * A leaver's unused annual leave from the stored leave records and the
+ * annual leave type's days a year, through the engine's one rule.
+ */
+export function unusedLeaveOfDemo(e: DemoEmployee) {
+  if (e.leavingDate === null) return null;
+  const year = e.leavingDate.slice(0, 4);
+  const annual = demo.leaveTypes.find((t) => t.id === "lt-annual")!;
+  const takenHalves = demo.leaveRequests.filter((r) =>
+    r.employeeId === e.id && r.leaveTypeId === "lt-annual" &&
+    r.status === "approved" && r.startDate.startsWith(year))
+    .reduce((n, r) => n + r.halves, 0);
+  const u = unusedLeaveAtExit({ joiningDate: e.joiningDate,
+    lastWorkingDate: e.leavingDate, annualDays: annual.annualDays!,
+    takenHalves });
+  return { num: Number(u.num), den: Number(u.den) };
+}
+
 /** The demo's stored leave, overtime and loan for `e`, as inputs. */
 export function inputsOfDemo(e: DemoEmployee) {
   const i = payslipInput(e, PERIOD);
@@ -44,7 +62,8 @@ export function inputsOfDemo(e: DemoEmployee) {
   sickDaysUsedBefore: 0, maternityDaysUsedBefore: 0,
   deductions: [],
   loans: i.loans.map((l) => ({ id: `loan-${l.ref}`, ...l })),
-  serviceUnpaidLeaveDays: 0, unrecordedDays: 0,
+  serviceUnpaidLeaveDays: 0, unusedLeave: unusedLeaveOfDemo(e),
+  unrecordedDays: 0,
   missing: [] as string[] };
 }
 
@@ -66,10 +85,10 @@ export function demoEntries(): PayRunEntry[] {
       return [{ employeeId: e.id, oneOffs: [BACK_PAY] }];
     }
     if (e.cases.includes("leaver")) {
-      // Whole days: the engine's settlement takes whole days; the demo
-      // counts 18.71 (see the golden test for the gap).
-      return [{ employeeId: e.id, unusedLeaveDays: 19,
-        serviceUnpaidLeaveDays: 0 }];
+      // Unused leave is derived from the stored annual leave (an exact
+      // share of a day, LEDGER 24bg); only the service unpaid count is
+      // entered.
+      return [{ employeeId: e.id, serviceUnpaidLeaveDays: 0 }];
     }
     return [];
   });

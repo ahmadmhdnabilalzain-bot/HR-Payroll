@@ -8,6 +8,7 @@ import {
   explainTrace,
   GRATUITY_PACKS,
   type Fils,
+  type LeaveShare,
   type GratuityOutcome,
 } from "@payroll/engine";
 
@@ -35,13 +36,15 @@ export interface Leaver {
 
 /**
  * Gratuity and unused leave pay through the engine. `basic` is the
- * stored recurring basic (never a run override); both day counts are
- * HR-entered (the caller refuses a leaver without them). An engine refusal
+ * stored recurring basic (never a run override); the service unpaid
+ * count and the unused leave (whole days entered, or an exact share
+ * derived from records) come from the caller, which refuses a leaver
+ * without them. An engine refusal
  * (old law, GCC national, ...) becomes a "refused" settlement, not an
  * error. Not added to gross and not put in the SIF.
  */
 export function settle(l: Leaver, basic: Fils, serviceUnpaidDays: number,
-  unusedLeaveDays: number): ComputedSettlement {
+  unusedLeaveDays: number | LeaveShare): ComputedSettlement {
   try {
     const r = calculateSettlement({ gratuity: {
       joiningDate: l.joiningDate, lastWorkingDate: l.lastWorkingDate,

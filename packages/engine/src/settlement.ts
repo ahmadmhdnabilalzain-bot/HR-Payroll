@@ -9,6 +9,7 @@ import {
   intParam,
   roundingParam,
 } from "./gratuity-params";
+import type { LeaveShare } from "./leave-accrual";
 import { add, mulDiv, type Fils } from "./money";
 import { selectPack } from "./rules/select";
 import type { ParamValue, RulePack } from "./rules/types";
@@ -17,7 +18,12 @@ import type { Traced } from "./trace-types";
 
 export interface SettlementInput {
   gratuity: GratuityInput;
-  unusedLeaveDays: number;
+  /**
+   * Unused annual leave: whole days, or an exact share of a day
+   * (`{ num, den }`, from `unusedLeaveAtExit`). One rule for both: leave
+   * pay is basic / divisor x days, rounded once in fils (LEDGER 24bg).
+   */
+  unusedLeaveDays: number | LeaveShare;
 }
 
 export interface SettlementResult {
@@ -32,6 +38,23 @@ export interface SettlementResult {
 
 /** No sourced rule exists for these yet; they are never guessed. */
 const NOT_COMPUTED = ["notice pay", "deductions", "other dues"];
+
+/** Whole days as a share; a share is checked and kept as it is. */
+function shareOf(days: number | LeaveShare): LeaveShare {
+  if (typeof days !== "number") {
+    if (days.den <= 0n || days.num < 0n) {
+      throw new EngineError(
+        "INVALID_LEAVE_DAYS",
+        "unused leave must be a share of at least 0 over a positive " +
+          "denominator",
+        { value: `${days.num}/${days.den}` },
+      );
+    }
+    return days;
+  }
+  assertLeaveDays(days);
+  return { num: BigInt(days), den: 1n };
+}
 
 function assertLeaveDays(days: number): void {
   if (!Number.isSafeInteger(days) || days < 0) {
@@ -48,15 +71,14 @@ export function calculateSettlement(
   packs: readonly RulePack[],
   overrides?: Record<string, ParamValue>,
 ): Traced<SettlementResult> {
-  assertLeaveDays(input.unusedLeaveDays);
+  const share = shareOf(input.unusedLeaveDays);
   const g = calculateGratuity(input.gratuity, packs, overrides);
   const pack = selectPack(packs, input.gratuity.lastWorkingDate);
   const base = fixedParam(pack, "leavePayBase", overrides, "basic");
   const divisor = intParam(pack, "leavePayDivisor", overrides, 1);
   const mode = roundingParam(pack, overrides);
   const basic = input.gratuity.lastBasicMonthly;
-  const days = BigInt(input.unusedLeaveDays);
-  const leavePay = mulDiv(basic, days, divisor.v, mode.v);
+  const leavePay = mulDiv(basic, share.num, share.den * divisor.v, mode.v);
   const total = add(g.value.amount, leavePay);
   const t = new TraceBuilder();
   g.trace.forEach((l) => t.add(l));
@@ -66,7 +88,8 @@ export function calculateSettlement(
       "rounded once",
     inputs: { lastBasicMonthly: String(basic),
       leavePayDivisor: String(divisor.v),
-      unusedLeaveDays: String(days), leavePayBase: base.v,
+      unusedLeaveDays: share.den === 1n ? String(share.num)
+        : `${share.num}/${share.den}`, leavePayBase: base.v,
       roundingMode: mode.v },
     result: String(leavePay),
     rules: [base.rule, divisor.rule, mode.rule],
