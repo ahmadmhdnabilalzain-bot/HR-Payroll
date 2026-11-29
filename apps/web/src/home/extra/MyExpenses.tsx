@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { fils, type Fils } from "@payroll/engine";
+import { DropBar } from "../../docread/DropDocument";
 import { askHref, askRows, chainFor, claimRouteText, stepsFor }
   from "../../asks/model";
 import { useDemo } from "../../demo/state";
@@ -75,10 +76,19 @@ export function MyExpenses() {
         ? fill(W.waiting, { name: nameOf(a.checkerId) })
         : nowOf(a.id) === "agreed" ? W.agreed : W.declined })),
   ];
+  // A claim prepared from a document: the form opens with it filled in.
+  const pending = state.drafts.find((d) => d.target === "expense" &&
+    d.state === "draft" && d.by === me);
+  const pv = pending?.values ?? {};
   const chain = chainFor(data, state, "expense", me);
   const routeText = claimRouteText(chain);
   return (
     <>
+      <DropBar target="expense" />
+      {pending !== undefined && !open && (
+        <p className={s.note} role="status">A claim is ready from a
+          document. <button type="button" className={`${b.btn} ${b.secondary}`}
+            onClick={() => setOpen(true)}>Open the claim</button></p>)}
       <FilterList title={W.title} lede={W.lede} rows={rows}
         rowKey={(r) => r.id} searchText={(r) => r.title}
         segments={[
@@ -113,10 +123,13 @@ export function MyExpenses() {
                 ...data.more.expenseKinds.map((k) => ({ value: k,
                   label: k }))] },
             { key: "date", label: W.date, kind: "date", required: true,
-              initial: data.people.asOf },
+              initial: pv.issueDate ?? data.people.asOf },
             { key: "amount", label: W.amount, kind: "text", required: true,
+              initial: (pv.total ?? "").replace(/,/g, ""),
               help: W.limitHelp },
             { key: "note", label: W.note, kind: "textarea",
+              initial: pending === undefined ? "" : [pv.supplier, pv.number]
+                .filter((x) => x !== undefined && x !== "").join(", "),
               help: W.receiptHelp },
           ]}
           onSubmit={(v) => {
@@ -139,6 +152,10 @@ export function MyExpenses() {
               by: me, role: state.role, claim: { kind: input.kind,
                 date: input.date, amount: fils(amount),
                 note: input.note } } });
+            if (pending !== undefined) {
+              dispatch({ type: "docread-handover", draftId: pending.id,
+                ref: null });
+            }
             toast.show(fill(W.sent, { name: sent.steps[0]!.name }));
             return null;
           }} />)}

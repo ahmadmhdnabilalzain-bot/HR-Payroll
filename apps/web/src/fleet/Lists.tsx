@@ -1,4 +1,5 @@
 import { useDemo } from "../demo/state";
+import { DropBar } from "../docread/DropDocument";
 import { itemHref } from "../item/href";
 import { Money } from "../ui/Money";
 import { FilterList, StatusPill } from "../ui/templates";
@@ -83,6 +84,8 @@ export function Fines() {
         f.vehicle.plate), name(f.driverId), f.fine.offence,
       { fils: f.fine.amount }, FINE_TEXT[f.status]]) } }] });
   return (
+    <>
+    <DropBar target="fine" />
     <FilterList title="Traffic fines"
       lede={state.role === "gm" ? "Fines the company is asked to pay, and " +
         "recovery proposals, waiting for your sign-off."
@@ -121,6 +124,7 @@ export function Fines() {
           <StatusPill tone={TONE[f.status]}>{f.waiting === null
             ? FINE_TEXT[f.status] : "Waiting for sign-off"}</StatusPill>) }]}
       empty="No fines to show." />
+    </>
   );
 }
 

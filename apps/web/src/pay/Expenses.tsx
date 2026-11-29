@@ -1,4 +1,5 @@
 import { adHocSubject } from "../docs/href";
+import { DropBar } from "../docread/DropDocument";
 import { OpenDocument } from "../docs/OpenDocument";
 import { switchLabel } from "../demo/sign-in";
 import { useSwitchRole } from "../demo/actions";
@@ -73,6 +74,8 @@ function ClaimActions(p: { x: ExpenseView }) {
 export function Expenses() {
   const pay = usePay();
   return (
+    <>
+    <DropBar target="expense" />
     <FilterList title="Expense claims"
       lede={"Claims with their receipts. New claims go to the line " +
         "manager, then HR, then the General manager above the limit (see " +
@@ -92,6 +95,7 @@ export function Expenses() {
         { key: "st", label: "Status", render: (x) => <ClaimStatus x={x} /> },
       ]}
       empty="No expense claims. A claim appears here once it is sent." />
+    </>
   );
 }
 
