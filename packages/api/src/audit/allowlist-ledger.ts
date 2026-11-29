@@ -33,4 +33,11 @@ export const LEDGER_AUDIT_CHECKS: Record<string, Check> = {
   ledgerHeadSeq: isInt,
   ledgerHeadHash: word(/^[0-9a-f]{64}$/),
   ledgerAnchorDate: word(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/),
+  // Slice B: payables. Kinds, counts and the file hash; never a name,
+  // a number, a TRN, an amount or document text.
+  billKind: word(/^(bill|credit-note)$/),
+  readSource: word(/^(manual|reading|xml|text-layer|ocr)$/),
+  fileSha256: word(/^[0-9a-f]{64}$/),
+  findingCount: isInt,
+  itemCount: isInt,
 };

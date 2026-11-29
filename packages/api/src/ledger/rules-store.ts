@@ -1,6 +1,7 @@
 import {
   BUILTIN_RULES,
   dryRun,
+  SAMPLE_BILLS,
   type AccountFacts,
   type PostingEventInput,
   type PostingEventType,
@@ -67,6 +68,8 @@ export const SAMPLE_EVENTS: Record<PostingEventType, PostingEventInput> = {
       "schedule.vehicle-insurance": 200n,
       "schedule.government-fees": 100n,
       "schedule.professional-fees": 300n, "schedule.total": 2_100n } }] },
+  bill: SAMPLE_BILLS.bill,
+  "bill-credit-note": SAMPLE_BILLS["bill-credit-note"],
 };
 
 export interface RuleVersionRow {

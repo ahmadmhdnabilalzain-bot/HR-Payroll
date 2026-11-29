@@ -31,7 +31,7 @@ type Terms = Record<string, string>;
 export interface EventPayload {
   v: 1;
   groups: { department: string | null; headcount: number;
-    terms: Terms }[];
+    terms: Terms; account?: string | null; taxCode?: string | null }[];
   detail?: { employees: { ref: string; terms: Terms }[] };
 }
 
@@ -42,7 +42,9 @@ const termsOut = (t: Readonly<Partial<Record<PostingTerm, bigint>>>)
 export function payloadOf(groups: readonly PostingGroup[],
   detail?: { employees: { ref: string; terms: Terms }[] }): EventPayload {
   return { v: 1, groups: groups.map((g) => ({ department: g.department,
-    headcount: g.headcount, terms: termsOut(g.terms) })),
+    headcount: g.headcount, terms: termsOut(g.terms),
+    ...(g.account === undefined ? {} : { account: g.account }),
+    ...(g.taxCode === undefined ? {} : { taxCode: g.taxCode }) })),
   ...(detail === undefined ? {} : { detail }) };
 }
 
@@ -51,7 +53,9 @@ export function inputOf(event: PostingEventType, p: EventPayload)
   return { event, groups: p.groups.map((g) => ({
     department: g.department, headcount: g.headcount,
     terms: Object.fromEntries(Object.entries(g.terms).map(([k, v]) =>
-      [k, BigInt(v)])) as PostingGroup["terms"] })) };
+      [k, BigInt(v)])) as PostingGroup["terms"],
+    ...(g.account === undefined ? {} : { account: g.account }),
+    ...(g.taxCode === undefined ? {} : { taxCode: g.taxCode }) })) };
 }
 
 const aad = (companyId: string, id: string) =>

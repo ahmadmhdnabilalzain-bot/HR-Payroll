@@ -95,8 +95,12 @@ async function raise(tx: Db, p: Principal, s: Stamp, e: EventRow,
   into.push({ eventId: e.id, code, detail });
 }
 
+const BILL_KINDS = ["bill", "bill-credit-note"];
+
 const MEMO: Partial<Record<PostingEventType, string>> = {
   "pay-run": "Pay run", "final-settlement": "Final settlement",
+  "pay-run-correction": "Pay run correction", bill: "Supplier bill",
+  "bill-credit-note": "Supplier credit note",
   "accrual-run": "Provision movement",
   "accrual-adjustment": "Actuarial difference",
   "payroll-accrual": "Payroll accrual",
@@ -115,7 +119,8 @@ interface Checked {
 }
 
 function linesOf(r: { lines: { accountCode: string; debit: bigint;
-  credit: bigint; departmentId: string | null }[] }) {
+  credit: bigint; departmentId: string | null; taxCode?: string | null;
+  vatAmount?: bigint | null }[] }) {
   return r.lines;
 }
 
@@ -139,6 +144,14 @@ async function check(tx: Db, p: Principal, s: Stamp, key: CompanyKey,
     detail: r.code === "UNBALANCED" || r.code === "NEGATIVE_TERM"
       ? "see the event" : r.detail };
   const accounts = await accountFacts(tx, p.companyId, p.entityId);
+  if (BILL_KINDS.includes(e.event)) {
+    const pay = r.lines.map((l) => l.accountCode).filter((c) =>
+      accounts.get(c)?.class === "pay-confidential");
+    if (pay.length > 0) {
+      return { code: "BILL_ON_PAY_ACCOUNT", detail: [...new Set(pay)]
+        .join(",") };
+    }
+  }
   const bad = r.lines.map((l) => l.accountCode).filter((c) =>
     accounts.get(c)?.active !== true);
   if (bad.length > 0) {
@@ -178,7 +191,10 @@ async function post(tx: Db, p: Principal, s: Stamp, key: CompanyKey,
     sourceId: e.source_id, ruleId: ok.ruleId, ruleVersion: ok.ruleVersion,
     memo: memoOf(e), detail, lines: ok.lines.map((l) => ({
       accountCode: l.accountCode, debit: l.debit as never,
-      credit: l.credit as never, departmentId: l.departmentId })) },
+      credit: l.credit as never, departmentId: l.departmentId,
+      ...(l.taxCode === undefined || l.taxCode === null ? {}
+        : { taxCode: l.taxCode, vatAmount: (l.vatAmount ?? 0n) as never }),
+    })) },
   key, { preparedBy: e.prepared_by, signedOffBy: e.signed_off_by });
   ids.push(posted.id);
   await tx.query(
@@ -194,6 +210,18 @@ async function post(tx: Db, p: Principal, s: Stamp, key: CompanyKey,
          posted_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
       [s.newId(), p.companyId, p.entityId, e.source_id, e.event,
         e.revision, e.id, posted.id, prior?.journalId ?? null, s.at]);
+  }
+  if (BILL_KINDS.includes(e.event)) {
+    await tx.query(
+      `INSERT INTO bill_postings (company_id, bill_id, journal_id,
+         rule_id, rule_version, posted_at)
+       VALUES ($1, $2, $3, $4, $5, $6)`,
+      [p.companyId, e.source_id, posted.id, ok.ruleId, ok.ruleVersion,
+        s.at]);
+    await tx.query(
+      `UPDATE bills SET status = 'booked', booked_at = $3
+       WHERE company_id = $1 AND id = $2 AND status = 'signed-off'`,
+      [p.companyId, e.source_id, s.at]);
   }
   await buildGlBatch(tx, p, s, ids);
   await tx.query(

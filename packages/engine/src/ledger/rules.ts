@@ -12,6 +12,7 @@ export const POSTING_TERMS = [
   "employer.social", "net.file", "net.held", "social.security",
   "deduction.loan", "deduction.fine", "deduction.other",
   "settlement.gratuity", "settlement.leave", "settlement.net",
+  "bill.net", "bill.vat", "bill.gross",
   // Slice E: the provision a leaver's settlement clears, and what is
   // left to expense (short) or to give back (over) on each balance.
   "provision.gratuity-held", "provision.leave-held",
@@ -30,11 +31,22 @@ export const POSTING_TERMS = [
 ] as const;
 export type PostingTerm = (typeof POSTING_TERMS)[number];
 
+/** Terms of a supplier bill: never pay, never rolled up. */
+export const BILL_TERMS: readonly PostingTerm[] = ["bill.net", "bill.vat",
+  "bill.gross"];
+
 /** Events that carry pay: their lines stay on pay-confidential accounts. */
-export const POSTING_EVENTS = ["pay-run", "pay-run-correction",
-  "final-settlement", "accrual-run", "accrual-adjustment",
-  "payroll-accrual", "prepayment-release", "expense-accrual"] as const;
+export const PAY_EVENTS = ["pay-run", "pay-run-correction",
+  "final-settlement"] as const;
+/** Supplier bills and credit notes (finance slice B). */
+export const BILL_EVENTS = ["bill", "bill-credit-note"] as const;
+export const POSTING_EVENTS = [...PAY_EVENTS, ...BILL_EVENTS,
+  "accrual-run", "accrual-adjustment", "payroll-accrual",
+  "prepayment-release", "expense-accrual"] as const;
 export type PostingEventType = (typeof POSTING_EVENTS)[number];
+
+export const isBillEvent = (e: PostingEventType): boolean =>
+  (BILL_EVENTS as readonly string[]).includes(e);
 
 /**
  * Pay terms that may reach an account outside the pay-confidential
@@ -61,12 +73,19 @@ export const ROLL_UP_GROUP_SIZE = 3;
 
 export type RuleSide = "debit" | "credit";
 
+/** The account word of a rule line whose account comes with the group. */
+export const CODED_ACCOUNT = "coded";
+
 export interface RuleLine {
+  /** Four digits, or `coded` with dimension `coded` (a bill's lines). */
   account: string;
   side: RuleSide;
   term: PostingTerm;
-  /** `department`: one line per group; `none`: one line in total. */
-  dimension: "department" | "none";
+  /**
+   * `department`: one line per group; `none`: one line in total;
+   * `coded`: one line per group, on the account the group names.
+   */
+  dimension: "department" | "none" | "coded";
 }
 
 export interface PostingRule {
@@ -85,6 +104,10 @@ export interface PostingGroup {
   department: string | null;
   headcount: number;
   terms: Readonly<Partial<Record<PostingTerm, bigint>>>;
+  /** A bill group: the account its lines were coded to. */
+  account?: string | null;
+  /** A bill group: the tax code of its lines (never inferred). */
+  taxCode?: string | null;
 }
 
 export interface PostingEventInput {
@@ -97,6 +120,9 @@ export interface RuleLineOut {
   debit: LedgerFils;
   credit: LedgerFils;
   departmentId: string | null;
+  /** A coded line: its tax code and the VAT shown on the document. */
+  taxCode?: string | null;
+  vatAmount?: LedgerFils | null;
 }
 
 export type EvaluateRefusal = "NO_LINES" | "NEGATIVE_TERM"
@@ -146,8 +172,14 @@ export function rollUp(groups: readonly PostingGroup[],
 function checkShape(rule: PostingRule): Evaluated | null {
   if (rule.lines.length === 0) return refuse("NO_LINES", rule.id);
   for (const l of rule.lines) {
-    if (!isTerm(l.term) || !/^[0-9]{4}$/.test(l.account)) {
+    const coded = l.dimension === "coded";
+    if (!isTerm(l.term) || (coded ? l.account !== CODED_ACCOUNT
+      : !/^[0-9]{4}$/.test(l.account))) {
       return refuse("BAD_RULE", `${l.account} ${l.term}`);
+    }
+    // A bill rule uses bill terms only, and a pay rule never does.
+    if (isBillEvent(rule.event) !== BILL_TERMS.includes(l.term)) {
+      return refuse("BAD_RULE", `${rule.event} ${l.term}`);
     }
   }
   return null;
@@ -170,7 +202,9 @@ export function evaluateRule(rule: PostingRule, event: PostingEventInput,
   if (rule.event !== event.event) {
     return refuse("WRONG_EVENT", `${rule.event} against ${event.event}`);
   }
-  const groups = rollUp(event.groups, rollUpSize);
+  // A bill has no headcount: its groups are never rolled up.
+  const groups = isBillEvent(event.event) ? [...event.groups]
+    : rollUp(event.groups, rollUpSize);
   for (const g of groups) {
     for (const [k, v] of Object.entries(g.terms)) {
       if (!isTerm(k)) return refuse("UNKNOWN_TERM", k);
@@ -184,19 +218,33 @@ export function evaluateRule(rule: PostingRule, event: PostingEventInput,
     }
   }
   const out = new Map<string, { account: string; side: RuleSide;
-    department: string | null; amount: bigint }>();
+    department: string | null; amount: bigint; taxCode: string | null;
+    vat: bigint | null }>();
   const add = (account: string, side: RuleSide, department: string | null,
-    amount: bigint) => {
+    amount: bigint, tax?: { taxCode: string | null; vat: bigint }) => {
     if (amount === 0n) return;
-    const key = `${side}|${account}|${department ?? ""}`;
+    const taxCode = tax?.taxCode ?? null;
+    const key = `${side}|${account}|${department ?? ""}|${taxCode ?? ""}`;
     const have = out.get(key);
     if (have === undefined) {
-      out.set(key, { account, side, department, amount });
-    } else have.amount += amount;
+      out.set(key, { account, side, department, amount, taxCode,
+        vat: tax === undefined ? null : tax.vat });
+    } else {
+      have.amount += amount;
+      if (tax !== undefined) have.vat = (have.vat ?? 0n) + tax.vat;
+    }
   };
   for (const l of rule.lines) {
     if (l.dimension === "none") {
       add(l.account, l.side, null, termTotal(groups, l.term));
+    } else if (l.dimension === "coded") {
+      for (const g of groups) {
+        if (g.account === undefined || g.account === null) {
+          return refuse("BAD_RULE", "a coded line needs a coded group");
+        }
+        add(g.account, l.side, null, g.terms[l.term] ?? 0n,
+          { taxCode: g.taxCode ?? null, vat: g.terms["bill.vat"] ?? 0n });
+      }
     } else {
       for (const g of groups) {
         add(l.account, l.side, g.department, g.terms[l.term] ?? 0n);
@@ -206,7 +254,9 @@ export function evaluateRule(rule: PostingRule, event: PostingEventInput,
   const lines = [...out.values()].map((x): RuleLineOut => ({
     accountCode: x.account, departmentId: x.department,
     debit: x.side === "debit" ? ledgerFils(x.amount) : LEDGER_ZERO,
-    credit: x.side === "credit" ? ledgerFils(x.amount) : LEDGER_ZERO }));
+    credit: x.side === "credit" ? ledgerFils(x.amount) : LEDGER_ZERO,
+    ...(x.taxCode === null ? {} : { taxCode: x.taxCode,
+      vatAmount: ledgerFils(x.vat ?? 0n) }) }));
   if (lines.length < 2) return refuse("NO_LINES", rule.id);
   const debit = ledgerSum(lines.map((l) => l.debit));
   const credit = ledgerSum(lines.map((l) => l.credit));
@@ -223,7 +273,7 @@ export interface AccountFacts {
 
 export interface DryRunIssue {
   code: "ACCOUNT_UNKNOWN" | "ACCOUNT_INACTIVE" | "PAY_ON_OPEN_ACCOUNT"
-    | EvaluateRefusal;
+    | "BILL_ON_PAY_ACCOUNT" | EvaluateRefusal;
   detail: string;
 }
 
@@ -237,12 +287,20 @@ export function dryRun(rule: PostingRule, accounts: ReadonlyMap<string,
   const issues: DryRunIssue[] = [];
   const r = evaluateRule(rule, sample);
   if (!r.ok) issues.push({ code: r.code, detail: r.detail });
+  const bill = isBillEvent(rule.event);
   for (const l of rule.lines) {
+    // A coded account comes with each bill line and is checked when the
+    // bill posts (open, and never a pay account).
+    if (l.dimension === "coded") continue;
     const a = accounts.get(l.account);
     if (a === undefined) {
       issues.push({ code: "ACCOUNT_UNKNOWN", detail: l.account });
     } else if (!a.active) {
       issues.push({ code: "ACCOUNT_INACTIVE", detail: l.account });
+    } else if (bill) {
+      if (a.class === "pay-confidential") {
+        issues.push({ code: "BILL_ON_PAY_ACCOUNT", detail: l.account });
+      }
     } else if (isPayTerm(l.term) && a.class !== "pay-confidential" &&
       !OPEN_RUN_TOTAL_TERMS.includes(l.term)) {
       issues.push({ code: "PAY_ON_OPEN_ACCOUNT",

@@ -163,19 +163,22 @@ export const RULE_TERMS = ["earnings.basic", "earnings.housing-transport",
   "earnings.other-allowances", "earnings.overtime", "earnings.other-pay",
   "employer.social", "net.file", "net.held", "social.security",
   "deduction.loan", "deduction.fine", "deduction.other",
-  "settlement.gratuity", "settlement.leave", "settlement.net"] as const;
+  "settlement.gratuity", "settlement.leave", "settlement.net",
+  "bill.net", "bill.vat", "bill.gross"] as const;
 
+/** `coded` is a bill rule line: the account comes with the bill line. */
 export const RuleLineWire = z.object({
-  account: z.string().regex(/^[0-9]{4}$/),
+  account: z.string().regex(/^([0-9]{4}|coded)$/),
   side: z.enum(["debit", "credit"]),
   term: z.enum(RULE_TERMS),
-  dimension: z.enum(["department", "none"]),
+  dimension: z.enum(["department", "none", "coded"]),
 });
 
 export const RuleProposalCreate = z.object({
   entityId: Id,
   ruleId: z.string().regex(/^[a-z][a-z0-9-]{1,59}$/),
-  event: z.enum(["pay-run", "final-settlement"]),
+  event: z.enum(["pay-run", "final-settlement", "bill",
+    "bill-credit-note"]),
   series: z.string().regex(SERIES_SHAPE),
   effectiveFrom: IsoDate,
   lines: z.array(RuleLineWire).min(2).max(40),

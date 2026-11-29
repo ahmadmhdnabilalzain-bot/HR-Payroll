@@ -9,6 +9,7 @@ import { CHANNEL_SCHEMAS } from "./registry-channels";
 import { DOCUMENT_SCHEMAS } from "./registry-documents";
 import { EXPENSE_SCHEMAS } from "./registry-expenses";
 import { LEDGER_SCHEMAS } from "./registry-ledger";
+import { PAYABLES_SCHEMAS } from "./registry-payables";
 import * as leave from "./leave";
 import * as lists from "./lists";
 import * as payroll from "./payroll";
@@ -51,6 +52,7 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...CHANNEL_SCHEMAS,
   ...DOCUMENT_SCHEMAS,
   ...LEDGER_SCHEMAS,
+  ...PAYABLES_SCHEMAS,
 };
 
 function pick(

@@ -2,6 +2,7 @@ import {
   API_KEY_SCOPES,
   DOCUMENT_ROUTES,
   LEDGER_ROUTES,
+  PAYABLES_ROUTES,
   ROUTES,
   type RouteDef,
 } from "@payroll/contract";
@@ -134,8 +135,8 @@ function expected(r: RouteDef, role: Role, t: Target | null): number {
  * Plan 7's routes have their own suite (leak-documents.test.ts), and the
  * ledger routes theirs (ledger-routes.test.ts: grants, not roles).
  */
-const DOC_IDS = new Set([...DOCUMENT_ROUTES, ...LEDGER_ROUTES]
-  .map((r) => r.id));
+const DOC_IDS = new Set([...DOCUMENT_ROUTES, ...LEDGER_ROUTES,
+  ...PAYABLES_ROUTES].map((r) => r.id));
 const getRoutes = ROUTES.filter((r) => r.method === "GET" &&
   r.auth === "tenant" && !DOC_IDS.has(r.id));
 

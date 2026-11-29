@@ -62,6 +62,7 @@ export async function seedLedgerRows(admin: Db, c: string,
   await seedControlRows(admin, c, user);
   await seedPostingRows(admin, c, user);
   await seedBatchRows(admin, c, user);
+  await seedPayablesRows(admin, c, user);
 }
 
 /**
@@ -232,4 +233,65 @@ async function seedBatchRows(admin: Db, c: string, user: string)
        chain_seq, head_hash, audit_seq, audit_hash, created_by,
        created_at) VALUES ($1, $2, '2026-03-02', 1, $3, 1, $4, $5, $6)`,
     [c, e, HEX_B, HEX_0, user, AT]);
+}
+
+/**
+ * One row in every payables table (1809, 1813): a supplier with a
+ * change request and a check, a read, a bill taken to booked through
+ * its own states, its posting, and a payment proposal holding it.
+ */
+async function seedPayablesRows(admin: Db, c: string, user: string)
+  : Promise<void> {
+  const e = entityOf(c);
+  const sup = ledgerRowId(c, "f1");
+  const bill = ledgerRowId(c, "f2");
+  const batch = ledgerRowId(c, "f3");
+  const other = ledgerRowId(c, "f4");
+  await admin.query(
+    `INSERT INTO suppliers (id, company_id, entity_id, name, kind,
+       created_by, created_at) VALUES ($1, $2, $3, 'Seed supplier',
+       'company', $4, $5)`, [sup, c, e, user, AT]);
+  await admin.query(
+    `INSERT INTO supplier_change_requests (id, company_id, entity_id,
+       supplier_id, new_bank_kind, reason, requested_by, requested_at)
+     VALUES ($1, $2, $3, $4, 'none', 'Seed', $5, $6)`,
+    [ledgerRowId(c, "f5"), c, e, sup, user, AT]);
+  await admin.query(
+    `INSERT INTO supplier_verifications (id, company_id, supplier_id,
+       outcome, method, checked_by, checked_at)
+     VALUES ($1, $2, $3, 'verified', 'printout', $4, $5)`,
+    [ledgerRowId(c, "f6"), c, sup, user, AT]);
+  await admin.query(
+    `INSERT INTO document_reads (id, company_id, entity_id, source,
+       reader_id, reader_kind, sha256, fields, created_by, created_at)
+     VALUES ($1, $2, $3, 'manual', 'demo', 'demo', $4, '{}', $5, $6)`,
+    [ledgerRowId(c, "f7"), c, e, HEX_A, user, AT]);
+  await admin.query(
+    `INSERT INTO bills (id, company_id, entity_id, supplier_id, number,
+       net_total, vat_total, gross_total, created_by, created_at)
+     VALUES ($1, $2, $3, $4, 'SEED-1', 100, 5, 105, $5, $6)`,
+    [bill, c, e, sup, user, AT]);
+  await admin.query(
+    `UPDATE bills SET status = 'submitted', content_hash = $3,
+       submitted_by = $4, submitted_at = $5 WHERE company_id = $1
+       AND id = $2`, [c, bill, HEX_B, user, AT]);
+  await admin.query(
+    `UPDATE bills SET status = 'signed-off', decided_by = $3,
+       decided_at = $4 WHERE company_id = $1 AND id = $2`,
+    [c, bill, other, AT]);
+  await admin.query(
+    `UPDATE bills SET status = 'booked', booked_at = $3
+     WHERE company_id = $1 AND id = $2`, [c, bill, AT]);
+  await admin.query(
+    `INSERT INTO bill_postings (company_id, bill_id, journal_id, rule_id,
+       rule_version, posted_at) VALUES ($1, $2, $3, 'bill', 1, $4)`,
+    [c, bill, journalOf(c), AT]);
+  await admin.query(
+    `INSERT INTO payment_batches (id, company_id, entity_id, total,
+       content_hash, proposed_by, proposed_at)
+     VALUES ($1, $2, $3, 105, $4, $5, $6)`, [batch, c, e, HEX_A, user, AT]);
+  await admin.query(
+    `INSERT INTO payment_batch_items (company_id, batch_id, line_no,
+       bill_id, supplier_id, amount, bank_version)
+     VALUES ($1, $2, 1, $3, $4, 105, 0)`, [c, batch, bill, sup]);
 }

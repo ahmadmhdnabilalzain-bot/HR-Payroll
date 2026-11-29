@@ -4,7 +4,7 @@ import {
   type FinanceGrant,
   type FinanceSettings,
 } from "@payroll/contract";
-import { BUILTIN_RULES } from "@payroll/engine";
+import { BILL_RULE_DEFS, BUILTIN_RULES } from "@payroll/engine";
 import { withTenant } from "../../src/db/tenant";
 import type { Db } from "../../src/db/db";
 import { applyFinanceSettings } from "../../src/ledger/module";
@@ -99,5 +99,70 @@ export async function ledgerFlow(hit: Hitter, w: LedgerWorld, c: string,
   await hit("listPeriods", owner, c, {}, undefined, { query: q });
   await hit("anchorLedgerHead", owner, c, {}, undefined, { query: q });
   await hit("getLedgerIntegrity", owner, c, {}, undefined, { query: q });
+  await payablesFlow(hit, w, c, owner, owner2);
   await reportsFlow(hit, w.entity, c, owner);
+}
+
+const XML = `<Invoice><ID>FLOW-1</ID><IssueDate>2026-11-03</IssueDate>
+<AccountingSupplierParty><Party><PartyTaxScheme>
+<CompanyID>100555555500003</CompanyID></PartyTaxScheme></Party>
+</AccountingSupplierParty><LegalMonetaryTotal>
+<TaxExclusiveAmount>20.00</TaxExclusiveAmount>
+<TaxInclusiveAmount>21.00</TaxInclusiveAmount></LegalMonetaryTotal>
+<TaxTotal><TaxAmount>1.00</TaxAmount></TaxTotal>
+<InvoiceLine><ID>1</ID><LineExtensionAmount>20.00</LineExtensionAmount>
+<TaxTotal><TaxAmount>1.00</TaxAmount></TaxTotal>
+<Item><Name>Flow</Name></Item></InvoiceLine></Invoice>`;
+
+/** One call to every payables route (suppliers, bills, proposals). */
+async function payablesFlow(hit: Hitter, w: LedgerWorld, c: string,
+  owner: string, owner2: string): Promise<void> {
+  const q = `?entityId=${w.entity}`;
+  const sup = await hit("createSupplier", owner, c, {}, { entityId:
+    w.entity, name: "Flow Supplier", kind: "company",
+  trn: "100555555500003" });
+  const id = sup.body.id as string;
+  await hit("listSuppliers", owner, c, {}, undefined, { query: q });
+  const chg = await hit("requestSupplierBankChange", owner, c, { id }, {
+    bank: { kind: "ae-iban", iban: "AE070331234567890123456" },
+    reason: "Flow" });
+  await hit("approveStep", owner2, c, { id: chg.body.approvalId },
+    { stepOrder: 1 });
+  await hit("recordSupplierVerification", owner, c, { id },
+    { outcome: "verified", method: "printout" });
+  const body = { supplierId: id, kind: "bill", number: "FLOW-0",
+    issueDate: "2026-11-03", supplyDate: null, dueDate: null,
+    currency: "AED", exchangeRate: null, lines: [{ description: "Flow",
+      quantity: null, unitPrice: null, net: "20.00", vat: "1.00",
+      accountCode: "6120", taxCode: "SR", treatment: "standard" }],
+    stated: { net: "20.00", vat: "1.00", gross: "21.00" },
+    facts: { taxInvoiceHeld: null, paymentMethod: null,
+      eInvoiceKept: null }, poReference: null, precedingBillId: null };
+  const bill = await hit("createBill", owner, c, {}, { entityId: w.entity,
+    ...body });
+  const { kind: _k, ...update } = body;
+  await hit("updateBill", owner, c, { id: bill.body.id }, update);
+  await hit("getBill", owner, c, { id: bill.body.id });
+  await hit("listBills", owner, c, {}, undefined, { query: q });
+  const sub = await hit("submitBill", owner, c, { id: bill.body.id }, {});
+  await hit("approveStep", owner2, c, { id: sub.body.approvalId },
+    { stepOrder: 1 });
+  // The bill rule goes live by proposal and a second person's sign-off,
+  // then the run books the bill, so a proposal can hold it.
+  for (const d of BILL_RULE_DEFS) {
+    await hit("proposePostingRule", owner, c, {}, { entityId: w.entity,
+      ruleId: d.ruleId, event: d.event, series: d.series,
+      effectiveFrom: "2026-01-01", lines: d.lines });
+    await hit("signOffPostingRule", owner2, c,
+      { ruleId: d.ruleId, version: "1" }, undefined, { query: q });
+  }
+  await hit("runPosting", owner, c, {}, undefined, { query: q });
+  await hit("createBillFromXml", owner, c, {}, { entityId: w.entity,
+    xml: XML });
+  await hit("createBillFromReading", owner, c, {}, { entityId: w.entity,
+    supplierId: id, reading: { readerId: "demo", readerKind: "demo",
+      fileId: null, sha256: "e".repeat(64), fields: {}, lines: [] } });
+  await hit("proposePaymentBatch", owner, c, {}, { entityId: w.entity,
+    billIds: [bill.body.id] });
+  await hit("listPaymentBatches", owner, c, {}, undefined, { query: q });
 }

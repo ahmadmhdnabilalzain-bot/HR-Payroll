@@ -6,7 +6,7 @@ import { toMoney } from "../db/money";
 import { ApiError } from "../http/errors";
 import { subjectEntity } from "./grant-holders";
 import { asApi } from "./api-errors";
-import { decideDraft, reversesPay } from "./manual";
+import { decideDraft, touchesPay } from "./manual";
 import {
   approvePeriodClose,
   declinePeriodClose,
@@ -56,7 +56,7 @@ export const journalSubject: SubjectHandler = {
       [companyId, id]);
     if (d === undefined) throw new ApiError("NOT_FOUND");
     const over = d.total_debit > MONEY_MAX_FILS;
-    const masked = over || await reversesPay(tx, companyId, d);
+    const masked = over || await touchesPay(tx, companyId, d);
     const total = over ? fils(MONEY_MAX_FILS) : fils(d.total_debit);
     return { claimantEmployeeId: null, claimantUserId: null,
       claimantUserIds: [], makerUserIds: [d.prepared_by],
