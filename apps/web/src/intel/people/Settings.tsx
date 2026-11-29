@@ -1,0 +1,128 @@
+import { useState } from "react";
+import b from "../../ui/button.module.css";
+import { PageHead } from "../../ui/templates";
+import { canSettings } from "./access";
+import { MODULES, PROFILE_WORD, PROFILES, type IntelSettings, type Profile }
+  from "./modules";
+import { css as s, NotAvailable, Notice } from "./parts";
+import { useIntel } from "./useIntel";
+
+/**
+ * `#/intel/culture-settings`: the ten modules, each a switch with its gate
+ * written beside it (LEDGER 24t: a feature with a residual legal risk
+ * ships off for real tenants, with the risk next to the switch). The
+ * client decides its own legal settings and stays the controller of its
+ * data. HR and the General manager only.
+ */
+export function Settings() {
+  const i = useIntel();
+  if (!canSettings(i.viewer)) return <NotAvailable />;
+  const st = i.is.settings;
+  return (
+    <section className={s.page} aria-labelledby="is-h">
+      <PageHead id="is-h" title="People and culture modules"
+        lede={"Each module is switched on or off for this company. Where a " +
+          "module carries a legal risk it is off by default for a real " +
+          "company, with the risk beside the switch."}
+        back={{ label: "Setup", href: "#/setup" }} />
+      <Notice strong title="Your decision">The company decides its own
+        legal settings and stays the controller of its data. Nothing here
+        says the product, or your use of it, is lawful.</Notice>
+      <div className={s.card}>
+        <div className={s.cardHead}>
+          <h2 className={s.cardTitle}>Defaults of a company type</h2>
+          <span className={s.muted}>Now: {PROFILE_WORD[st.profile]}</span>
+        </div>
+        <div className={s.row}>
+          {PROFILES.map((p: Profile) => (
+            <button key={p} type="button" aria-pressed={st.profile === p}
+              className={`${b.btn} ${b.secondary}`}
+              onClick={() => {
+                i.do({ type: "profile", profile: p });
+                i.audit("setup.intel-profile", "People and culture " +
+                  "modules", `The defaults of a ${PROFILE_WORD[p]} were ` +
+                  "applied to the people and culture modules.");
+              }}>{PROFILE_WORD[p]}</button>))}
+        </div>
+      </div>
+      {i.is.note !== null && <Notice strong title="Not switched on"
+        label="Refusal">{i.is.note}</Notice>}
+      <ul className={s.list}>
+        {MODULES.map((m) => {
+          const on = st.flags[m.id];
+          return (
+            <li key={m.id} className={s.item}>
+              <div className={s.cardHead}>
+                <h3 className={s.cardTitle}>{m.title}</h3>
+                <label className={s.check}>
+                  <input type="checkbox" checked={on}
+                    aria-label={`${m.title}: ${on ? "on" : "off"}`}
+                    onChange={() => {
+                      i.do({ type: "flag", id: m.id, on: !on });
+                      i.audit("setup.intel-module", m.title,
+                        `The module "${m.title}" was switched ` +
+                        `${on ? "off" : "on"}.`);
+                    }} />
+                  {on ? "On" : "Off"}
+                </label>
+              </div>
+              <p className={s.body}>{m.job}</p>
+              <p className={s.muted}>{m.gate}</p>
+            </li>);
+        })}
+      </ul>
+      <Fields st={st} />
+    </section>
+  );
+}
+
+function Fields(p: { st: IntelSettings }) {
+  const i = useIntel();
+  const { st } = p;
+  const [ref, setRef] = useState(st.securityReviewRef);
+  const [imp, setImp] = useState(st.impactRef);
+  return (
+    <div className={s.card}>
+      <h2 className={s.cardTitle}>Settings these modules add</h2>
+      <div className={s.form}>
+        <label className={s.field}>Smallest group any result may show
+          (never under 5)
+          <input className={s.input} type="number" min={5}
+            value={st.minGroup} onChange={(e) => i.do({ type: "setting",
+              patch: { minGroup: Math.max(5, Number(e.target.value)) } })} />
+        </label>
+        <label className={s.field}>Knowledge kept for (months)
+          <input className={s.input} type="number" min={0}
+            value={st.retentionMonths} onChange={(e) => i.do({
+              type: "setting", patch: { retentionMonths:
+                Math.max(0, Number(e.target.value)) } })} />
+        </label>
+        <label className={s.field}>Independent reviewer for concerns
+          <select className={s.input} value={st.reviewerGrant}
+            onChange={(e) => i.do({ type: "setting", patch: {
+              reviewerGrant: e.target.value as IntelSettings[
+                "reviewerGrant"] } })}>
+            <option value="compliance_officer">Compliance officer</option>
+            <option value="auditor_readonly">Auditor</option>
+          </select></label>
+        <label className={s.field}>Security review reference (concerns
+          channel)
+          <input className={s.input} value={ref}
+            onChange={(e) => setRef(e.target.value)}
+            onBlur={() => i.do({ type: "setting",
+              patch: { securityReviewRef: ref } })} /></label>
+        <label className={s.field}>Impact assessment reference (retention
+          indicators)
+          <input className={s.input} value={imp}
+            onChange={(e) => setImp(e.target.value)}
+            onBlur={() => i.do({ type: "setting",
+              patch: { impactRef: imp } })} /></label>
+        <label className={s.field}>Data room link lifetime (hours)
+          <input className={s.input} type="number" min={1}
+            value={st.linkHours} onChange={(e) => i.do({ type: "setting",
+              patch: { linkHours: Math.max(1, Number(e.target.value)) } })} />
+        </label>
+      </div>
+    </div>
+  );
+}

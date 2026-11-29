@@ -2,6 +2,7 @@ import type { Role, Section } from "../demo/state";
 import type { MessageKey } from "../i18n/t";
 import type { IconName } from "../ui/Icon";
 import { moduleOn } from "../intel/modules";
+import { moduleOnById } from "../intel/people/flag";
 import { VIEWS } from "../views";
 import { ALL_AREAS } from "./areas";
 import { GROUPS } from "./groups";
@@ -119,6 +120,7 @@ export function routeOf(a: Area, c: NavCtx): AreaRoute {
 export function isReachable(a: Area, role: Viewer): boolean {
   if (a.status !== "live") return false;
   if (a.module !== undefined && !moduleOn(a.module)) return false;
+  if (a.flag !== undefined && !moduleOnById(a.flag)) return false;
   if (!roleAllows(a, role)) return false;
   const section = typeof a.route === "function" ? null : a.route.section;
   return section === null || VIEWS[section] !== undefined;

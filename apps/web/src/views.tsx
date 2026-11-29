@@ -6,6 +6,7 @@ import { FleetView } from "./fleet/FleetView";
 import { IntelRouter } from "./intel/IntelRouter";
 import { ItView } from "./it/ItView";
 import { ItemPage } from "./item/ItemPage";
+import { IntelView } from "./intel/people/IntelView";
 import { OkrView } from "./okr/OkrView";
 import { Me } from "./me/Me";
 import { Messages } from "./messages/Messages";

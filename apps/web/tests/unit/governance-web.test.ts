@@ -153,7 +153,9 @@ describe("an off module leaves no link", () => {
   it("IT and the employee have no governance link at all", () => {
     expect(ids("it")).toEqual([]);
     expect(ids("employee")).toEqual([]);
-    expect(ids("manager")).toEqual([]);
+    // The leaver knowledge wiki (people module) is open to managers.
+    expect(ids("manager").filter((x) => x !== "intel.knowledge"))
+      .toEqual([]);
   });
 });
 

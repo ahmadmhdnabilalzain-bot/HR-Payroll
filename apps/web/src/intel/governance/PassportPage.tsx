@@ -6,7 +6,7 @@ import {
   SITES,
   settingValue,
 } from "../../demo/data/governance";
-import type { Clearance, Site, WorkerClearance }
+import type { SiteClearance, Site, WorkerClearance }
   from "../../demo/data/governance-types";
 import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
@@ -19,7 +19,7 @@ import { Block, GovPage, NotOpen, SceneNote, Strip, govHref } from "./bits";
 import { storedSettings } from "./model";
 import s from "./gov.module.css";
 
-const TONE: Record<Clearance, "ok" | "warn" | "stop"> = { cleared: "ok",
+const TONE: Record<SiteClearance, "ok" | "warn" | "stop"> = { cleared: "ok",
   warn: "warn", blocked: "stop" };
 
 function useBoard(site: Site): WorkerClearance[] {
@@ -63,7 +63,7 @@ function Sites() {
 
 function SiteCard(p: { site: Site }) {
   const board = useBoard(p.site);
-  const n = (c: Clearance): number => board.filter((w) => w.state === c)
+  const n = (c: SiteClearance): number => board.filter((w) => w.state === c)
     .length;
   return (
     <li className={s.card}>
@@ -84,7 +84,7 @@ function SitePage(p: { site: Site }) {
   const { lang } = useLocale();
   const v = viewerOf(data, state);
   const board = useBoard(p.site);
-  const n = (c: Clearance): number => board.filter((w) => w.state === c)
+  const n = (c: SiteClearance): number => board.filter((w) => w.state === c)
     .length;
   return (
     <GovPage id="site-h" title={p.site.name}

@@ -50,6 +50,10 @@ export const BLURB: Readonly<Record<string, string>> = {
   "intel.law": "Has a law or rule behind a policy changed?",
   "intel.gov-settings": "Which governance modules are on, and with what " +
     "numbers?",
+  "intel.room": "Which documents can an investor or the board open, " +
+    "until when, and who has opened them?",
+  "intel.esg": "How does the workforce look for the company's own " +
+    "sustainability reporting?",
   "it.report": "How long do IT requests take, and is the stock enough?",
   "fleet.report": "What do the company cars and their fines cost, and " +
     "who is driving what?",

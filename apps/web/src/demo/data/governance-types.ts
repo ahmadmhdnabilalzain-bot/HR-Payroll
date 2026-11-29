@@ -14,7 +14,7 @@ export type {
   BinderInput,
   BinderSection,
   ChangeNote,
-  Clearance,
+  SiteClearance,
   DiffPart,
   Effective,
   FraudFinding,

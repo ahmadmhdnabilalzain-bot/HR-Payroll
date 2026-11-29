@@ -101,12 +101,12 @@ export function passportRows(c: DemoCompany): PaperRow[] {
   return [...feed, ...site];
 }
 
-export type Clearance = "cleared" | "warn" | "blocked";
+export type SiteClearance = "cleared" | "warn" | "blocked";
 
 export interface PaperCheck {
   kind: RequiredKind;
   label: string;
-  state: Clearance;
+  state: SiteClearance;
   expiresOn: string | null;
   note: string;
   source: PaperRow["source"] | "none";
@@ -114,18 +114,18 @@ export interface PaperCheck {
 
 export interface WorkerClearance {
   employeeId: string;
-  state: Clearance;
+  state: SiteClearance;
   checks: PaperCheck[];
   /** The words for the dispatch list. */
   reasons: string[];
 }
 
-const RANK: Record<Clearance, number> = { cleared: 0, warn: 1, blocked: 2 };
-const worst = (a: Clearance, b: Clearance): Clearance =>
+const RANK: Record<SiteClearance, number> = { cleared: 0, warn: 1, blocked: 2 };
+const worst = (a: SiteClearance, b: SiteClearance): SiteClearance =>
   RANK[a] >= RANK[b] ? a : b;
 
 /**
- * Clearance of one worker for one site on a date. Blocked: a paper is
+ * SiteClearance of one worker for one site on a date. Blocked: a paper is
  * missing or ended. Warn: a paper ends within `warnDays`, or before the
  * assignment ends. Otherwise cleared. There is no override.
  */
@@ -159,13 +159,13 @@ export function clearanceFor(rows: readonly PaperRow[], site: Site,
     return { kind, label, state: "cleared", expiresOn: r.expiresOn,
       note: `${label}: in date to ${date}.`, source: r.source };
   });
-  const state = checks.reduce<Clearance>((s, k) => worst(s, k.state),
+  const state = checks.reduce<SiteClearance>((s, k) => worst(s, k.state),
     "cleared");
   return { employeeId, state, checks, reasons: checks
     .filter((k) => k.state !== "cleared").map((k) => k.note) };
 }
 
-export const CLEARANCE_WORD: Record<Clearance, string> = {
+export const CLEARANCE_WORD: Record<SiteClearance, string> = {
   cleared: "Cleared", warn: "Cleared with a warning",
   blocked: "Not cleared" };
 
@@ -182,5 +182,5 @@ export function siteBoard(c: DemoCompany, siteId: string, onDate: string,
 }
 
 /** May a dispatcher send this worker? Blocked never; warn with an ack. */
-export const mayDispatch = (state: Clearance, acknowledged: boolean)
+export const mayDispatch = (state: SiteClearance, acknowledged: boolean)
   : boolean => state === "cleared" || (state === "warn" && acknowledged);

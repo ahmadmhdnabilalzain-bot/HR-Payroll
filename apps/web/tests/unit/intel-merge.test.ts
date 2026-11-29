@@ -283,8 +283,9 @@ describe("registration", () => {
 
   it("IT, managers and employees reach none of it", () => {
     for (const role of ["it", "manager", "employee"] as const) {
-      expect(areasFor(role).filter((a) => a.id.startsWith("intel.")))
-        .toEqual([]);
+      // intel.knowledge (the leaver wiki) is open to managers by design.
+      expect(areasFor(role).filter((a) => a.id.startsWith("intel.")
+        && a.id !== "intel.knowledge")).toEqual([]);
     }
   });
 
