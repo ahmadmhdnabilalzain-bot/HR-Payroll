@@ -87,3 +87,4 @@ export * from "./wpr-recruiting";
 export * from "./okr";
 export * from "./intel-pay-liability";
 export * from "./intel-pay-holdback";
+export * from "./intel-pay-wps";

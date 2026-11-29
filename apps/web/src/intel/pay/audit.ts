@@ -51,8 +51,6 @@ export function ipAudit(a: IpAction, s: DemoState, _d: DemoData,
       "signed off a commission release.");
     case "hb-cancel": return line("hb-cancel", "Cancelled sale",
       "recorded a cancelled sale.");
-    case "hb-ready": return line("hb-ready", "Commission release",
-      "marked a person's held commission ready to release.");
     case "finding-task": return line("finding-task", "Recurring charge",
       "made a task from a finding.");
     case "finding-dismiss": return line("finding-dismiss",

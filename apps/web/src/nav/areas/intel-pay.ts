@@ -18,6 +18,13 @@ export const AREAS: readonly Area[] = [
     route: at("liability"),
     keywords: "gratuity end of service unused leave liability ticker " +
       "forecast cash flow earmark accrual method" },
+  { id: "ip.wps", section: "pay", group: "month",
+    label: { en: "File check before the bank",
+      ar: "فحص الملف قبل البنك" },
+    status: "live", archetype: "custom", roles: OFFICE, noIt: true,
+    route: at("wps"),
+    keywords: "salary file bank file wps sif pre-flight check iban " +
+      "routing amount fix proposal re-check bank rules" },
   { id: "ip.holdback", section: "pay", group: "changes",
     label: { en: "Commission hold-back", ar: "حجز العمولة" },
     status: "live", archetype: "custom", roles: WITH_EMPLOYEE, noIt: true,

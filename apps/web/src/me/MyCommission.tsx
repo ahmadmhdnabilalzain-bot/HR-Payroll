@@ -30,7 +30,8 @@ export function MyCommission() {
           <StatementLines v={v} st={st} label="My commission statement" />
           <p className={s.note}>It joins {v.commission.paidWith}.</p>
           <DownloadDoc menu={false} doc={() => statementPdf(v, st,
-            `Commission statement, ${v.commission.monthText}: ${st.name}`, hold)} />
+            `Commission statement, ${v.commission.monthText}: ${st.name}`,
+            hold)} />
         </>
       ) : (
         <p className={s.muted}>Your statement for {v.commission.monthText}

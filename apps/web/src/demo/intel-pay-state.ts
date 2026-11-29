@@ -44,14 +44,13 @@ export type IpEvent = Base & (
   | { kind: "earmark-decision"; earmarkSeq: number;
     verdict: "signed" | "declined" }
   | { kind: "wps-note"; profileId: string; text: string; source: string;
-    check: { type: "iban-bank-id" | "routing-code" | "name-max-length";
+    check: { type: "iban-bank-id" | "routing-code";
       value: string } | null }
   | { kind: "wps-fix"; fixId: string; choice: string }
   | { kind: "wps-sample"; active: boolean }
   | { kind: "hb-paid"; lineId: string; paidOn: string }
   | { kind: "hb-release"; lineId: string }
   | { kind: "hb-cancel"; lineId: string; cancelledOn: string }
-  | { kind: "hb-ready"; employeeId: string }
   | { kind: "finding-task"; findingId: string; step: string;
     taskId: string }
   | { kind: "finding-dismiss"; findingId: string; reason: string }

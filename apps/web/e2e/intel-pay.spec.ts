@@ -93,3 +93,43 @@ test("hold-back: record a payment, the GM signs the release",
       .click();
     await expect(page.getByText("Released").first()).toBeVisible();
   });
+
+test("file check: no WPS wording when it does not apply; fixes and recheck",
+  async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "role menu is an avatar");
+    await page.goto("/");
+    await go(page, "#/intel-pay/wps");
+    await expect(h1(page, "Bank file check")).toBeVisible();
+    const body = await page.locator("main").innerText();
+    expect(body).not.toMatch(/WPS|SIF/);
+    await page.getByRole("button", { name: "Load the sample with faults" })
+      .click();
+    await expect(page.getByText(/An amount is not written with two/))
+      .toBeVisible();
+    const n = await page.getByRole("button", { name: "Use this fix" })
+      .count();
+    expect(n).toBeGreaterThanOrEqual(3);
+    for (let i = 0; i < 8; i++) {
+      const b = page.getByRole("button", { name: "Use this fix" });
+      if ((await b.count()) === 0) break;
+      await b.first().click();
+      await page.waitForTimeout(150);
+    }
+    await expect(page.getByRole("button", { name: "Use this fix" }))
+      .toHaveCount(0);
+    await page.getByRole("button", { name: "Check again" }).click();
+    await expect(page.getByRole("status").filter({
+      hasText: /problems cleared/ })).toBeVisible();
+    await page.getByLabel("Bank", { exact: true }).selectOption({ index: 1 });
+    await page.getByLabel("Note", { exact: true }).fill("Use the new guide");
+    await expect(page.getByRole("button", { name: "Save note" }))
+      .toBeDisabled();
+    await page.getByLabel(/^Source/).fill("Bank letter, 1 Oct 2026");
+    await page.getByRole("button", { name: "Save note" }).click();
+    await expect(page.getByText(/Bank letter, 1 Oct 2026/)).toBeVisible();
+    await go(page, "#/intel-pay/settings");
+    await page.getByLabel("Applies", { exact: true }).selectOption("yes");
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await go(page, "#/intel-pay/wps");
+    await expect(h1(page, "Salary file check (WPS)")).toBeVisible();
+  });
