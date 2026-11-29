@@ -455,6 +455,14 @@ function Leave(q: { person: Person }) {
           <span>{t("people.unpaidUsed")}</span>
           <span className="tabular">{daysText(unpaid, t, lang)}</span>
         </Go>
+        {state.role !== "it" && (
+          <Go className={s.line}
+            href={hrefOf("absence", "person", q.person.id)}>
+            <span>{t("absence.profileLine")}</span>
+            <span className="tabular">{t("absence.profileCount", {
+              n: state.absences.filter((r) => !r.voided &&
+                r.employeeId === q.person.id).length })}</span>
+          </Go>)}
       </ul>
       {bal !== null && bal.basis !== null && (
         <p className={s.foot}>

@@ -1,5 +1,7 @@
 import type { DemoData } from "../../demo/data/types";
 import type { DemoState } from "../../demo/state";
+import { personFor } from "../../demo/time-off";
+import { PRIVATE_DOC_TYPES } from "../../absence/rules";
 
 export interface DocVersion { version: number; fileName: string;
   bytes: number; note: string; by: string | null; on: string | null }
@@ -18,7 +20,11 @@ export function docGroups(d: DemoData, s: DemoState): DocGroup[] {
     versions: [{ ...x.first, by: null, on: null }],
     numberMasked: x.numberMasked, expires: x.expires.display });
   }
+  // Leave proof is private to HR and the person (24bb).
+  const me = personFor(d, s.role);
   for (const u of s.uploads) {
+    if (PRIVATE_DOC_TYPES.has(u.docType) && s.role !== "hr" &&
+      u.employeeId !== me) continue;
     const key = `${u.employeeId}|${u.docType}`;
     const g = map.get(key) ?? { key, employeeId: u.employeeId,
       docType: u.docType, versions: [], numberMasked: null, expires: null };

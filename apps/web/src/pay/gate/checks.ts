@@ -23,6 +23,9 @@ export interface GateInput {
   nextRun: string;
   contracts: ContractCheck;
   holds: number;
+  /** People below their full month, and unexplained absences still
+   * open (absence/impact.ts); null until the notice is ready. */
+  notFull?: { people: number; decide: number; text: string };
   list(names: string[]): string;
 }
 
@@ -66,6 +69,9 @@ export function gateChecks(g: GateInput): GateCheck[] {
       detail: mism.length === 0 ? `All ${g.contracts.checked} payslips ` +
         "match their contract and grade band." : mism.map((m) =>
         `${m.name}: ${m.text}`).join(" ") },
+    ...(g.notFull === undefined ? [] : [{ id: "not-full",
+      label: "People not paid in full", pass: true,
+      to: ["pay-run", "review"], detail: g.notFull.text }]),
     { id: "holds", label: "Salary holds", pass: true,
       to: ["pay-run", "gate", "holds"],
       detail: g.holds === 0 ? "No salary is held." : `${people(g.holds)} ` +

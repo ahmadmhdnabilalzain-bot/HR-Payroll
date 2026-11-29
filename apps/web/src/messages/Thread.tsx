@@ -1,3 +1,4 @@
+import { StartCall } from "../absence/StartCall";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties }
   from "react";
 import type { ChatMessage, Conversation } from "../demo/data/messages-types";
@@ -101,6 +102,7 @@ export function Thread(p: { conv: Conversation | null;
           </h2>
           <p className={m.muted}>{sub}</p>
         </div>
+        {other !== null && <StartCall personId={other} />}
       </header>
       <div className={m.scroller} ref={scroller} role="log"
         aria-label={`Messages with ${title}`} aria-live="polite">

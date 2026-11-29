@@ -18,7 +18,17 @@ export interface DayAccount { employedDays: number;
   maternity: LeaveSteps | null; flags: PayslipFlag[] }
 
 /** Last ordinal (days used this year) of each pay step. */
-interface Steps { fullEnd: number; halfEnd: number; unpaidEnd: number }
+export interface StepEnds { fullEnd: number; halfEnd: number;
+  unpaidEnd: number }
+
+export type DayBand = "full" | "half" | "unpaid" | "beyond";
+
+/** The pay band of the n-th day used in the year (1 is the first). */
+export function bandAt(n: number, s: StepEnds): DayBand {
+  if (n <= s.fullEnd) return "full";
+  if (n <= s.halfEnd) return "half";
+  return n <= s.unpaidEnd ? "unpaid" : "beyond";
+}
 
 function datesOf(input: PayslipInput, kind: AbsenceKind): string[] {
   return input.absences.filter((a) => a.kind === kind)
@@ -26,7 +36,7 @@ function datesOf(input: PayslipInput, kind: AbsenceKind): string[] {
 }
 
 /** Days in date order; probation days are unpaid and not counted. */
-function stepDays(days: string[], usedBefore: number, s: Steps,
+export function stepDays(days: string[], usedBefore: number, s: StepEnds,
   probationEnd: string | null): LeaveSteps {
   const r = { fullPay: 0, halfPay: 0, unpaid: 0, beyond: 0, probation: 0,
     usedAfter: usedBefore };
@@ -36,16 +46,16 @@ function stepDays(days: string[], usedBefore: number, s: Steps,
       continue;
     }
     r.usedAfter += 1;
-    const n = r.usedAfter;
-    if (n <= s.fullEnd) r.fullPay += 1;
-    else if (n <= s.halfEnd) r.halfPay += 1;
-    else if (n <= s.unpaidEnd) r.unpaid += 1;
+    const band = bandAt(r.usedAfter, s);
+    if (band === "full") r.fullPay += 1;
+    else if (band === "half") r.halfPay += 1;
+    else if (band === "unpaid") r.unpaid += 1;
     else r.beyond += 1;
   }
   return r;
 }
 
-function sickSteps(input: PayslipInput, p: PayrollParams):
+export function sickSteps(input: PayslipInput, p: PayrollParams):
   LeaveSteps | null {
   const days = datesOf(input, "sick");
   if (days.length === 0) return null;
@@ -57,7 +67,7 @@ function sickSteps(input: PayslipInput, p: PayrollParams):
   return stepDays(days, input.sickDaysUsedBefore, s, probation);
 }
 
-function maternitySteps(input: PayslipInput, p: PayrollParams):
+export function maternitySteps(input: PayslipInput, p: PayrollParams):
   LeaveSteps | null {
   const days = datesOf(input, "maternity");
   if (days.length === 0) return null;

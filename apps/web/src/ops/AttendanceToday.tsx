@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { UnexplainedPanel } from "../absence/Unexplained";
 import { useClockOverlay } from "../clock/overlay";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
@@ -68,6 +69,7 @@ export function AttendanceToday() {
           : p === "late" && n(p) > 0 ? "warn" as const : undefined,
         pressed: only === p,
         onClick: () => setOnly(only === p ? null : p) }))} />
+      <UnexplainedPanel />
       <div className={s.filters}>
         <label>Team
           <select value={dept} onChange={(e) => setDept(e.target.value)}>
