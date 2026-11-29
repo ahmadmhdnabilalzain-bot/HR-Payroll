@@ -4683,3 +4683,56 @@ Owner decisions open
    to `docs/legal/register.md` (research item 9: after review).
 5. GCC end-of-service gratuity: the refusal stays until a source is
    found.
+
+## 24bx. Journal export with the client's account mapping (29 Nov)
+
+Built. Payroll, ledger and books are one system (24bz): a paid run posts
+to the ledger once, and the export only reads it. No named connector is
+built (24by); the export is a file for the client's own accounting
+system, and the mapping is how our accounts meet theirs.
+
+- Engine (`packages/engine/src/ledger/export.ts`): a pure formatter, in
+  whole fils with two-place decimals and no floating point. Layouts:
+  generic (one row per journal line), summary (one row per journal), and
+  two plain-CSV import files whose columns follow the vendors' own import
+  guides (Xero, QuickBooks Online); those two need the client's accounts
+  and stop on an unmapped account, and Xero stops above its 300-line
+  limit. Text cells that start with = + - or @ are written as text. The
+  file's debits and credits are summed from the same fils that are
+  written. Also the client chart reader (two columns, with a dry run and
+  row-level problems) and the mapping checks.
+- Web (`apps/web/src/gexport`): `#/ledger/export` (Reports, Finance
+  links; HR and the General manager, and the Finance seat): layout, dates,
+  byte order mark, optional checksum row, CSV or Excel, and a result
+  panel that says whether the file equals the trial balance for the
+  dates; a file that does not tie cannot be taken. Setup, Accounting
+  (was "General ledger"): the client's chart (paste or CSV, dry run) and
+  the account mapping. A mapping or chart change is asked for by one
+  person and signed by a different one; until then nothing changes.
+  Every export is logged once, whole (who, layout, dates, file, records,
+  debit, credit, SHA-256 of the bytes); a refused step writes nothing.
+  The Periods page shows "Exported on" per month. Exporting never
+  changes the books.
+- Hide amounts: with amounts hidden no file is made (a file with amounts
+  cannot be hidden once downloaded), the page shows why, and the log's
+  amounts are masked. The mask scan finds no figure on the page.
+- Demo files carry a demo line in generic CSV; import-ready files carry
+  none (it would be a bad row in the other system).
+- Words in English and Arabic; the Arabic is marked as checked by the
+  advisor method only (24u).
+- Tests: engine `ledger-export` (layouts, totals equal the books, guards,
+  chart reader, mapping checks), web `gexport-rules` (ask, sign by a
+  second person, decline, export log, who may do what) and
+  `gexport-words` (keys equal in both languages), `kernel-registry`
+  lists (area `ledger.export`, action `gex-log`, state `gexLog` and
+  `nextGex`, inbox and task provider `gexport`, one more slice).
+  Playwright: `ledger-export.spec.ts` in the `ledger` shard.
+- Later, per client (24by): named connectors once a client names its
+  system; direct bank payment per bank.
+- Verified 29 Nov: `pnpm lines`, `pnpm typecheck`, `pnpm lines:test` (27);
+  engine `ledger-export` (19); 21 web unit files (250 tests: registry,
+  gexport rules and words, i18n, Arabic parity and audit, boundaries,
+  audit coverage, masks, routes, seats, setup); `leak-routes` lists
+  regenerated; Playwright `ledger` shard, desktop (4 passed, with the new
+  walk). NOT run: the other shards, the phone project, `leak-scan`
+  against a build, Safari, the full unit suite in one pass.

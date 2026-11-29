@@ -1,6 +1,7 @@
 import type { PeriodStatus } from "@payroll/engine";
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
+import { exportedLine } from "../gexport/periodLine";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Status } from "../pay/parts";
@@ -95,6 +96,9 @@ function Month(p: { period: string; api: LedgerApi; say: Say }) {
         <span className={s.link}>{monthName(period, lang)}</span>
         <span><Status tone={tone}>{say(`status.${status}` as WordKey)}
         </Status></span>
+        {exportedLine(api.s.gexLog, period, lang) !== null && (
+          <span className={s.note}>
+            {exportedLine(api.s.gexLog, period, lang)}</span>)}
         {ask !== undefined && (
           <span className={s.note}>{say("p.waiting", { name: gm })}. {
             say("p.asked", { name: api.d.employee(ask.by).name.en,

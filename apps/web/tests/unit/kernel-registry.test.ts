@@ -47,6 +47,9 @@ const PAYABLES_AREAS = ["payables.suppliers", "payables.bills",
 /** The pay run's Finance check and Other payments (24bf). */
 const FLOW_AREAS = ["pay.check", "otherpay.list"];
 
+/** The journal export page (24bx). */
+const GEX_AREAS = ["ledger.export"];
+
 /** The daily-work desk's second batch (append-only, own lines). */
 const DESK_BATCH_2 = [
   "desk.paste",
@@ -74,7 +77,7 @@ const ADDED = {
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
     ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, "me.resign",
-    ...FLOW_AREAS],
+    ...FLOW_AREAS, ...GEX_AREAS],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
@@ -103,7 +106,9 @@ const ADDED = {
     "hrf-paypolicy", "hrf-short-reason", "hrf-short-decide",
     "absence-justify",
     // The Emirati records module (24bt): one reducer type, one slice.
-    "emirati"],
+    "emirati",
+    // The journal export log (24bx).
+    "gex-log"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -112,8 +117,8 @@ const ADDED = {
     "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign",
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
-    "payPolicy", "shortNotes", "emirati"],
-  slices: 11,
+    "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex"],
+  slices: 12,
 };
 
 /**
@@ -226,7 +231,8 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "hrflags", "ledger", "otherpay", "pay", "payables",
+        "absence", "gexport", "hrflags", "ledger", "otherpay", "pay",
+        "payables",
         "payrun", "people-expiry",
         "people-more", "people-requests", "resign", "timeoff"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
@@ -234,7 +240,7 @@ describe("the registry equals today's lists", () => {
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
       .toEqual(["hiring", "asks", "recruiting", "absence", "emirati",
-        "hrflags",
+        "gexport", "hrflags",
         "ledger", "otherpay", "pay", "payables", "payrun", "people-expiry",
         "people-more", "resign"]);
   });

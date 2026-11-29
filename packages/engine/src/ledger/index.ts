@@ -25,3 +25,4 @@ export * from "./report-cash";
 export * from "./report-lines";
 export * from "./report-close";
 export * from "./report-document";
+export * from "./export";
