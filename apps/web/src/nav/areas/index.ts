@@ -39,6 +39,7 @@ import { AREAS as MESSAGES } from "./messages";
 import { AREAS as EXPIRY } from "./expiry";
 import { AREAS as RECON } from "./recon";
 import { AREAS as IT } from "./it";
+import { AREAS as RECRUITING } from "./recruiting";
 
 /**
  * Every area, from a fixed list of files: WP1's core plus one file per
@@ -85,4 +86,5 @@ export const ALL_AREAS: readonly Area[] = [
   ...EXPIRY,
   ...RECON,
   ...IT,
+  ...RECRUITING,
 ];

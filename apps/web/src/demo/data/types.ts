@@ -11,6 +11,7 @@ import type { MoreData } from "./more-types";
 import type { PoliciesData } from "./policies-types";
 import type { SigningData } from "./signing-types";
 import type { ItData } from "./it-types";
+import type { RecruitingData } from "./recruiting-types";
 import type { GradesData } from "./grades-types";
 import type { MessagesData } from "./messages-types";
 import type { VerifyData } from "./verify-types";
@@ -198,6 +199,8 @@ export interface DemoData {
   checks: ChecksData;
   /** Hiring budget (positions) and hiring requests. */
   hiring: HiringData;
+  /** Deeper recruiting (recruiting-types.ts). */
+  recruiting: RecruitingData;
   /** The policy library and cited answers (policies-types.ts). */
   policies: PoliciesData;
   /** Who signs what, request templates, the requester's record. */

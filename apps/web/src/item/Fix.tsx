@@ -9,6 +9,7 @@ import { useIbanFlight } from "../home/useIbanFlight";
 import { useSaveIban } from "../home/useSaveIban";
 import { DoneButton } from "../ops/TaskParts";
 import { RowAction } from "../people/expiry/Expiring";
+import { RecPanel } from "../recruiting/panels/RecPanel";
 import { RowDecision } from "../ui/templates/RowDecision";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
@@ -36,6 +37,7 @@ export function FixPanel(p: { m: ItemModel }) {
     case "check": return <CheckFix f={f} />;
     case "task": return <div className={s.row}><DoneButton task={f.task} />
     </div>;
+    case "rec": return <RecPanel item={f.item} id={f.id} />;
     case "steps": return null;
   }
 }

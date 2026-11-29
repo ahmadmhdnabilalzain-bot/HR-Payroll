@@ -23,6 +23,7 @@ export type Fix =
   | { kind: "gov"; letter: GovView }
   | { kind: "check"; id: string; personId: string }
   | { kind: "task"; task: TaskView }
+  | { kind: "rec"; item: ItemKind; id: string }
   | { kind: "steps" };
 
 export interface Fact {

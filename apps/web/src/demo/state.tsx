@@ -233,6 +233,12 @@ import {
   type ReconAction,
   type ReconSlice,
 } from "./recon-state";
+import {
+  REC_INITIAL,
+  reduceRec,
+  type RecAction,
+  type RecSlice,
+} from "./recruiting-state";
 
 /** manager and employee: the team view and the self view; it: the IT
  * manager (access, connections, the audit chain; no company pay). */
@@ -256,7 +262,7 @@ export interface DemoState
     SandboxSlice, ReferralSlice, AuditorSlice, FinishSlice, EsignSlice,
     BonusSlice, CommissionSlice, ChecksSlice, HiringSlice,
     PoliciesSlice, AsksSlice, TasksSlice, MessagesSlice,
-    ExpirySlice, ReconSlice, ItSlice {
+    ExpirySlice, ReconSlice, ItSlice, RecSlice {
   role: Role;
   /** Someone picked a person on the sign-in screen (demo/sign-in.ts). */
   signedIn: boolean;
@@ -330,6 +336,7 @@ export type Action =
   | ExpiryAction
   | ReconAction
   | ItAction
+  | RecAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
   | { type: "notes-read"; ids: string[] }
@@ -367,6 +374,7 @@ export const INITIAL: DemoState = {
   ...EXPIRY_INITIAL,
   ...RECON_INITIAL,
   ...IT_INITIAL,
+  ...REC_INITIAL,
   tasksDone: [], notesRead: [],
 };
 
@@ -597,6 +605,7 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "recon-unsign": return reduceRecon(s, a);
     case "it-log":
     case "it-unlog": return reduceIt(s, a);
+    case "rec": return reduceRec(s, a);
   }
 }
 
