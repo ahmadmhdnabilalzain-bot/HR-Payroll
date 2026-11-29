@@ -5011,3 +5011,20 @@ this session (no browser could be started on the shared machine).
 5. Hiring chain: only the pay run's two chains are offered. A one-step
    chain (HR alone) is not built.
 6. The IT manager and the chairman's board cannot ask for an advance.
+
+### 24ck. Owner answers on the exit settlement (29 Nov)
+
+- The leaver signs the settlement document in the app (an employee-side
+  page showing their own document). The cancellation lock stays.
+- The notice period is 40 days: a per-client default with a per-contract
+  override, not a constant. (The 1/30 daily divisor stays a stated,
+  configurable assumption.)
+- An allowance the employee owes may be deducted from the settlement:
+  an explicit line on the signed document, on by default, switchable per
+  client, removable per case by HR. The research notes ER Art 29 does
+  not list it; no lawfulness claim is made.
+- Notice pay on closure or insolvency: owner did not understand the
+  question; stays "Needs HR decision" with no figure, HR may add the
+  line with a reason. To be re-asked in plain words.
+- Gratuity after dismissal for failing duties: owner does not know; the
+  advisor was asked to check. Settle from the sourced text.
