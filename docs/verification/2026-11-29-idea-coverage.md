@@ -261,6 +261,62 @@ book, sign off or decline; nothing here is an approval, so "Waiting for a
 decision" and the headline figures do not move; IT sees no pay; Hide
 amounts masks every amount on screen and in the PDF, CSV and Excel files.
 
+### Per module: the steps it removes, and the settings it would add
+
+Manual steps are counted by walking the job before and after (24b rule 6)
+and are estimates until a client's own week is timed. Every setting below
+is a hard-coded DEMO VALUE today (in `packages/demo-data/src/desk.ts` or a
+`model.ts`); each is meant to move into the tenant configuration as the
+module's settings (24m, 24q rule 1) and none is a rule of law.
+
+- desk-landing. Before: a checklist in a spreadsheet, one chase message
+  per owner (about 10 messages and a sheet per starter). After: one page
+  per starter, tick or book (1 tap a step). Settings: the checklist (steps,
+  owners, day offsets), the window of days a person counts as new (60).
+- desk-cover. Before: read the person's task list, guess a colleague, ask
+  each by message (4 steps per task). After: one proposal per task, one
+  tap books them all. Settings: look-ahead days (30), the rule for a
+  backup (same role, then same department, then the approver).
+- desk-agency. Before: remember each agreement, check the leave date by
+  hand, write to the agency and to finance (5 steps). After: guarantee end
+  shown, hold and follow-up in 2 taps. Settings: agencies with their
+  guarantee days and agreement reference (from signed agreements).
+- desk-courier. Before: a list in a notebook, one call per handover (about
+  6 steps per original). After: a queue with a run sheet and one tap to
+  mark a run sent. Settings: the letter kinds that go on paper, the days
+  from ready to delivered (3).
+- desk-trees. Before: ask HR which leave or letter, wait for a reply (2
+  steps and a wait). After: 2 to 3 taps to the company's own rule. Settings:
+  the trees (questions and answers), which leave and letter they point to.
+- desk-dates. Before: ask colleagues who is away, open a calendar (3
+  steps). After: pick dates, see cover. Settings: the thin-cover line
+  (50 in 100), the smallest group shown without names (5), the longest
+  span (31 days).
+- desk-asof. Before: ask for a headcount report at a date and wait. After:
+  move a date. Settings: how far ahead (365 days).
+
+### Legal position of the batch (consistency check, not legal advice)
+
+I found no open gate on the seven modules, so default-on is defensible,
+under the register's rule that no screen claims compliance or lawfulness.
+Two points were found and fixed in review and are PROPOSED register rows
+(`docs/legal/register.md` is not edited here):
+
+- D-PR1, check dates: a count of a very small team can name the person.
+  Design chosen: a viewer who is not shown names sees counts only for a
+  team of five or more, never a peer's undecided request; a read-only seat
+  is never shown names; below five the page says so. The threshold is a
+  design choice, as in P07, not a legal one. Gate: on.
+- D-PR2, company by date: figures for a coming date would read as a
+  forecast (register IP05, LEDGER 24l). Design chosen: the end-of-service
+  and unused-leave figures are shown for today and past dates only, as
+  computed entitlements; a coming date shows headcount and dated events
+  only. Past pay uses today's rates, said on the page and in the files.
+  Gate: on.
+
+Audit lines carry the idea's verb and an entry number, never a name, a
+staff id, a typed note, an amount or an item link (test over every verb).
+
 ## Not built, and why (the rest of the list)
 
 - `later`, safe but not in this batch: G09, G12, G14 guardrail rules

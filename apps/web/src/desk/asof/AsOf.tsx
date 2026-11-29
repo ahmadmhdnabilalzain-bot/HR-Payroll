@@ -6,7 +6,8 @@ import { demoCompany } from "../../tenant/company";
 import { addDaysIso, useDeskLite } from "../ctx";
 import { Basis, Page, Strip } from "../ui";
 import s from "../desk.module.css";
-import { NO_RULES, NOTE_ENGINE, NOTE_PAY, snapshotDoc } from "./doc";
+import { missingWord, NOTE_ENGINE, NOTE_PAY, snapshotDoc }
+  from "./doc";
 import { AHEAD_DAYS, earliestOf, latestOf, offsetOf, snapshotOf }
   from "./model";
 
@@ -53,9 +54,9 @@ export function AsOf(_p: { rest: string[] }) {
       <Strip items={[["People employed", x.headcount],
         ["Monthly basic pay", <Money key="b" value={x.basicBill}
           size="md" />],
-        ["End of service, computed", x.entitlement === null ? NO_RULES
+        ["End of service, computed", x.entitlement === null ? missingWord(x.missing)
           : <Money key="e" value={x.entitlement} size="md" />],
-        ["Unused leave", x.leaveValue === null ? NO_RULES
+        ["Unused leave", x.leaveValue === null ? missingWord(x.missing)
           : <Money key="l" value={x.leaveValue} size="md" />]]} />
       <section className={s.section} aria-label="By department">
         <h2 className={s.h2}>By department</h2>

@@ -22,7 +22,7 @@ export function coverItem(c: Ctx, key: string, _v: Viewer)
     title: `Cover while away: ${dc.name(a.employeeId)}`,
     what: `Away ${day(a.from)} to ${day(a.to)}. ${String(a.tasks.length)}` +
       ` open ${a.tasks.length === 1 ? "task" : "tasks"}, ` +
-      `${String(a.tasks.length - left.length)} covered or not needed.`,
+      `${String(a.tasks.length - left.length)} covered or declined.`,
     why: "Work that is due while someone is away needs a named person, " +
       "or it waits until they are back.",
     since: { iso: a.from, word: "Away from" },

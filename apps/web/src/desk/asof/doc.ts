@@ -3,14 +3,18 @@ import type { PdfDoc } from "../../pdf/types";
 import type { Snapshot } from "./model";
 
 export const NO_RULES = "No rules for this date";
+export const NOT_PROJECTED = "Not projected for a coming date";
+
+export const missingWord = (m: Snapshot["missing"]): string =>
+  m === "future" ? NOT_PROJECTED : NO_RULES;
 
 export const NOTE_PAY = "Pay uses each person's monthly basic on file " +
   "today. Earlier rates are not held, so a past date shows today's " +
   "rates for the people who were employed then.";
 
 export const NOTE_ENGINE = "End-of-service and unused-leave figures come " +
-  "from the engine's rules for the date, as computed entitlements. They " +
-  "are not a provision and not a forecast.";
+  "from the engine's rules for a date that has happened, as computed " +
+  "entitlements. Nothing is projected for a coming date.";
 
 /** One date as a document: the PDF, CSV and Excel files read the same
  * rows. Amount cells are amounts, so Hide amounts and the IT rule mask
@@ -26,8 +30,8 @@ export function snapshotDoc(x: Snapshot, today: string): PdfDoc {
       { heading: "Figures", kvs: [["People employed", x.headcount],
         ["Monthly basic pay, today's rates", { fils: x.basicBill }],
         ["End of service, computed entitlement", x.entitlement === null
-          ? NO_RULES : { fils: x.entitlement }],
-        ["Unused leave", x.leaveValue === null ? NO_RULES
+          ? missingWord(x.missing) : { fils: x.entitlement }],
+        ["Unused leave", x.leaveValue === null ? missingWord(x.missing)
           : { fils: x.leaveValue }]] },
       { heading: "By department", table: { columns: ["Department",
         "People"], rows: x.byDept.map((r) => [r.name, r.count]) } },

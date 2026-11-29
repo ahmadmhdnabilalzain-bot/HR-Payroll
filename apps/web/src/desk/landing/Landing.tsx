@@ -46,8 +46,11 @@ export function Landing(p: { rest: string[] }) {
         ["Steps late", plans.reduce((n, x) => n + x.overdue, 0)],
         ["Due this week", plans.reduce((n, x) => n + x.soon, 0)]]} />
       {plans.length === 0 ? (
-        <p className={s.muted}>Nobody new in the last two months, and no
-          offer waiting to start.</p>
+        <p className={s.muted}>{c.viewer.role === "employee"
+          ? "You are past your first weeks, so there is nothing for you " +
+            "here."
+          : "Nobody new in the last two months, and no offer waiting " +
+            "to start."}</p>
       ) : (
         <ul className={s.list} aria-label="New starters">
           {plans.map((x) => <Row key={x.hire.key} plan={x}

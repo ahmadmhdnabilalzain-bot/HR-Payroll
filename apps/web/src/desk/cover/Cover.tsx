@@ -113,7 +113,7 @@ function TaskRow(p: { t: CoverTask; a: Absence; c: DeskCtx;
   const act = useDo();
   const { t, a, c } = p;
   const status = t.bookedTaskId !== null ? "Cover booked"
-    : t.waived ? "Not needed" : t.backupId === null ? "No one free"
+    : t.waived ? "Declined" : t.backupId === null ? "No one free"
       : "Proposed";
   const can = !c.viewer.readOnly && t.bookedTaskId === null &&
     !t.waived;
@@ -131,7 +131,7 @@ function TaskRow(p: { t: CoverTask; a: Absence; c: DeskCtx;
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => act.log({ idea: IDEA, kind: "cover-waive",
               ref: a.key, data: { sourceId: t.task.id } },
-            "Marked as not needed.")}>Not needed</button>)}</td>
+            "Cover declined for this task.")}>Decline</button>)}</td>
     </tr>
   );
 }

@@ -7,6 +7,8 @@ export * from "@payroll/demo-data/desk";
 
 /** The engine's day figures, read as of any date (intel-pay). */
 export {
+  agencyFeeOf,
+  FORBIDDEN_WORDS,
   tickerEmployedOn,
   tickerEvents,
   tickerOn,

@@ -1,4 +1,6 @@
+import { useMemo } from "react";
 import { hrefOf } from "../../demo/route";
+import { demoCompany } from "../../tenant/company";
 import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { itemHref } from "../../item/href";
@@ -33,7 +35,9 @@ export function Agency(p: { rest: string[] }) {
   const c = useDesk();
   const { state } = useDemo();
   const ledger = useReferrals().rows;
-  const all = placementsOf(c, state, ledger);
+  const co = useMemo(() => demoCompany(), []);
+  const all = placementsOf(c, state, ledger, (id) =>
+    co.employees.find((e) => e.id === id)?.basicMonthly ?? null);
   const [key] = p.rest;
   const list = key === undefined ? all : all.filter((x) => x.key === key);
   return (

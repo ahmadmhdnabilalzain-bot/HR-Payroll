@@ -44,9 +44,10 @@ export function Dates(_p: { rest: string[] }) {
       {r.ok && (
         <>
           <p role="status" className={s.meta}>{summaryOf(days)}</p>
-          <Strip items={[["Days checked", days.length],
-            ["Team size", r.team], ["Days with thin cover",
-              days.filter((x) => x.thin).length]]} />
+          <Strip items={r.masked ? [["Days checked", days.length]]
+            : [["Days checked", days.length], ["Team size", r.team],
+              ["Days with thin cover", days.filter((x) => x.thin)
+                .length]]} />
           <ol className={s.days} aria-label="Cover by day">
             {days.map((x) => <Day key={x.date} x={x} day={day} />)}
           </ol>
@@ -71,7 +72,8 @@ function Day(p: { x: DayCell; day(iso: string): string }) {
   return (
     <li className={`${s.day} ${x.thin ? s.dayStrong : ""}`}>
       <span>{p.day(x.date)}</span>
-      <span>{x.team === 0 ? "No team to compare"
+      <span>{x.masked ? "Counts hidden: small team" : x.team === 0
+        ? "No team to compare"
         : `${String(x.team - x.away)} of ${String(x.team)} in`}</span>
       {x.thin && <Pill strong>Thin cover</Pill>}
       {x.asked > 0 && <span className={s.meta}>{String(x.asked)} asked

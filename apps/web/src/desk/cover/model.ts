@@ -17,7 +17,7 @@ export interface CoverTask {
   basis: string;
   /** The task a person booked for the backup, or null. */
   bookedTaskId: string | null;
-  /** True when this task was marked "not needed". */
+  /** True when someone declined cover for this task. */
   waived: boolean;
   /** "before": due before the first day away, so it may be finished
    * first; "during": due while away. */

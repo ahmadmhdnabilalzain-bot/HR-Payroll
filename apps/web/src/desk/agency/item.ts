@@ -1,5 +1,6 @@
 import { buildReferralSource } from "../../demo/data/referrals";
 import { hrefOf } from "../../demo/route";
+import { demoCompany } from "../../tenant/company";
 import { formatDate } from "../../i18n/format";
 import type { Ctx, ItemModel } from "../../item/types";
 import { ctxOf, type Viewer } from "../ctx";
@@ -14,7 +15,9 @@ export function agencyItem(c: Ctx, key: string, v: Viewer)
   : ItemModel | null {
   if (!mayOpen(v)) return null;
   const dc = ctxOf(c.d, c.s, c.time);
-  const p = placementsOf(dc, c.s, buildReferralSource().rows)
+  const co = demoCompany();
+  const p = placementsOf(dc, c.s, buildReferralSource().rows, (id) =>
+    co.employees.find((e) => e.id === id)?.basicMonthly ?? null)
     .find((x) => x.key === key);
   if (p === undefined) return null;
   const day = (iso: string): string => formatDate(iso, "en");

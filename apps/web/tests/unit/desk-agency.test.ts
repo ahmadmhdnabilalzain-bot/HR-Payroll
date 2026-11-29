@@ -3,16 +3,21 @@ import { fils } from "@payroll/engine";
 import { buildReferralSource } from "../../src/demo/data/referrals";
 import { placementsDoc } from "../../src/desk/agency/doc";
 import { agencyItem } from "../../src/desk/agency/item";
+import { agencyFeeOf } from "../../src/desk/data";
 import { claimTask, IDEA, mayOpen, onHold, placementsOf, totalOnHold }
   from "../../src/desk/agency/model";
 import { csvOfSheets, sheetsFor } from "../../src/lib/exportData";
+import { demoCompany } from "../../src/tenant/company";
 import { ctx, d, log, start, t } from "../helpers/desk";
 
 const rows = buildReferralSource().rows;
+const co = demoCompany();
+const basicOf = (id: string): bigint | null =>
+  co.employees.find((e) => e.id === id)?.basicMonthly ?? null;
 
 describe("agency placements", () => {
   const c = ctx(start("hr"));
-  const all = placementsOf(c, c.s, rows);
+  const all = placementsOf(c, c.s, rows, basicOf);
   const by = (k: string) => all.find((x) => x.key === k)!;
   it("holds every agency hire: the ledger's and the extra ones", () => {
     expect(all.map((x) => x.key).sort())
@@ -29,12 +34,16 @@ describe("agency placements", () => {
     expect(kavya.guaranteeEnds).toBe("2027-01-03");
     expect(kavya.daysLeft).toBe(68);
     expect(kavya.role).toBe("Teller");
+    // The same terms as the ledger: 8 percent of twelve months' basic.
+    expect(kavya.fee).toBe(agencyFeeOf(fils(450_000n)));
+    expect(kavya.fee).toBe(fils(432_000n));
   });
   it("a leaver inside the guarantee is flagged, after it is not", () => {
     const rana = by("pl-earlier-1");
     expect(rana.state).toBe("left-inside");
     expect(rana.employeeId).toBeNull();
-    const late = placementsOf({ ...c, asOf: "2027-06-01" }, c.s, rows);
+    const late = placementsOf({ ...c, asOf: "2027-06-01" }, c.s, rows,
+      basicOf);
     expect(late.find((x) => x.key === "pl-emp-009")!.state).toBe("over");
   });
   it("holds the fee only when a person says so, and settles from the log",
@@ -42,16 +51,16 @@ describe("agency placements", () => {
       expect(onHold(by("pl-earlier-1"))).toBe(false);
       const s1 = log(c.s, { idea: IDEA, kind: "agency-hold",
         ref: "pl-earlier-1" });
-      const a1 = placementsOf(ctx(s1), s1, rows);
+      const a1 = placementsOf(ctx(s1), s1, rows, basicOf);
       expect(onHold(a1.find((x) => x.key === "pl-earlier-1")!)).toBe(true);
-      expect(totalOnHold(a1)).toBe(fils(1_800_000n));
+      expect(totalOnHold(a1)).toBe(fils(499_200n));
       const s2 = log(s1, { idea: IDEA, kind: "agency-claim",
         ref: "pl-earlier-1", data: { taskId: "task-new-1" } });
-      expect(placementsOf(ctx(s2), s2, rows).find((x) =>
+      expect(placementsOf(ctx(s2), s2, rows, basicOf).find((x) =>
         x.key === "pl-earlier-1")!.claimTaskId).toBe("task-new-1");
       const s3 = log(s2, { idea: IDEA, kind: "agency-settle",
         ref: "pl-earlier-1", data: { outcome: "replacement" } });
-      const a3 = placementsOf(ctx(s3), s3, rows);
+      const a3 = placementsOf(ctx(s3), s3, rows, basicOf);
       expect(a3.find((x) => x.key === "pl-earlier-1")!.outcome)
         .toBe("replacement");
       expect(totalOnHold(a3)).toBe(fils(0n));
@@ -77,7 +86,7 @@ describe("agency placements", () => {
     expect(shown).toMatch(/6,?240/);
     const hidden = csvOfSheets(sheetsFor(doc, { hideAmounts: true,
       role: "hr" }));
-    expect(hidden).not.toMatch(/6,?240|18,?000|21,?600/);
+    expect(hidden).not.toMatch(/6,?240|4,?992|4,?320/);
     expect(doc.sections.at(-1)!.paragraphs!.join(" "))
       .toContain("changes no payment");
   });

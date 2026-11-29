@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { fils } from "@payroll/engine";
 import { demoCompany } from "../../src/tenant/company";
-import { NOTE_PAY, snapshotDoc } from "../../src/desk/asof/doc";
+import { NOTE_ENGINE, NOTE_PAY, snapshotDoc }
+  from "../../src/desk/asof/doc";
+import { FORBIDDEN_WORDS } from "../../src/desk/data";
 import { AHEAD_DAYS, earliestOf, latestOf, mayOpen, offsetOf, snapshotOf }
   from "../../src/desk/asof/model";
 import { csvOfSheets, sheetsFor } from "../../src/lib/exportData";
@@ -43,6 +45,7 @@ describe("the company on a date", () => {
       const x = snapshotOf(co, today, "2019-04-01");
       expect(x.entitlement).toBeNull();
       expect(x.leaveValue).toBeNull();
+      expect(x.missing).toBe("no-rules");
       expect(x.headcount).toBeGreaterThan(0);
       expect(JSON.stringify(snapshotDoc(x, today), (_k, v) =>
         typeof v === "bigint" ? v.toString() : v))
@@ -54,6 +57,23 @@ describe("the company on a date", () => {
     expect(x.events.length).toBeGreaterThan(0);
     expect(x.events.every((e) => e.date > today && e.date <= x.date))
       .toBe(true);
+    expect(x.entitlement).toBeNull();
+    expect(x.leaveValue).toBeNull();
+    expect(x.missing).toBe("future");
+    expect(JSON.stringify(snapshotDoc(x, today), (_k, v) =>
+      typeof v === "bigint" ? v.toString() : v))
+      .toContain("Not projected for a coming date");
+  });
+  it("uses no word that makes a figure read as financial promotion", () => {
+    const texts = [NOTE_PAY, NOTE_ENGINE];
+    for (const date of ["2024-01-01", today, "2027-03-01"]) {
+      const doc = snapshotDoc(snapshotOf(co, today, date), today);
+      texts.push(JSON.stringify(doc, (_k, v) => typeof v === "bigint"
+        ? v.toString() : v));
+    }
+    for (const t of texts) {
+      for (const re of FORBIDDEN_WORDS) expect(t, String(re)).not.toMatch(re);
+    }
   });
   it("clamps a date outside the range instead of failing", () => {
     expect(snapshotOf(co, today, "1990-01-01").date).toBe(earliestOf(co));

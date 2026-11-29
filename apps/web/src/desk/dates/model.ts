@@ -13,6 +13,11 @@ export const MAX_DAYS = 31;
  * starting point for the demo; a tenant sets its own. */
 export const TEAM_MIN_IN_PCT = 50;
 
+/** A viewer who is not shown names sees counts only for a team of at
+ * least this many: below it a count names the person (register P07 uses
+ * five for the same reason). A design choice, not a legal threshold. */
+export const MIN_GROUP = 5;
+
 /** Every seat may check dates; nothing here shows pay. */
 export const mayOpen = (_v: Viewer): boolean => true;
 
@@ -31,8 +36,12 @@ export interface DayCell {
   team: number;
   /** Team members on booked leave that day. */
   away: number;
-  /** Team members whose leave is asked and not yet decided. */
+  /** Team members whose leave is asked and not yet decided. Only a
+   * viewer who is shown names sees it. */
   asked: number;
+  /** True when the team is too small to count without naming anyone:
+   * the counts are left out for this viewer. */
+  masked: boolean;
   /** Names, only when the viewer may see who: office and managers. */
   names: string[];
   thin: boolean;
@@ -42,7 +51,7 @@ export interface DayCell {
 }
 
 export type Check =
-  | { ok: true; days: DayCell[]; team: number }
+  | { ok: true; days: DayCell[]; team: number; masked: boolean }
   | { ok: false; why: string };
 
 const valid = (iso: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(iso) &&
@@ -64,7 +73,8 @@ export function checkDates(c: DeskCtx, from: string, to: string): Check {
   }
   const v = c.viewer;
   const team = teamOf(c, v.me);
-  const sees = isOffice(v) || v.role === "manager";
+  const sees = !v.readOnly && (isOffice(v) || v.role === "manager");
+  const masked = !sees && team.length < MIN_GROUP;
   const oc = opsCtx(c.d, c.s, null);
   const rules = clashOn(oc.set, "clash") ? clashRulesOf(oc) : null;
   const on = (l: { employeeId: string; startDate: string;
@@ -80,17 +90,19 @@ export function checkDates(c: DeskCtx, from: string, to: string): Check {
     const mine = c.leave.some((l) => l.employeeId === v.me && on(l, date))
       ? "booked" : c.waiting.some((l) => l.employeeId === v.me &&
         on(l, date)) ? "asked" : null;
-    days.push({ date, team: team.length, away: away.length,
-      asked: asked.length,
+    days.push({ date, team: masked ? 0 : team.length,
+      away: masked ? 0 : away.length,
+      asked: sees ? asked.length : 0, masked,
       names: sees ? [...away, ...asked].map((id) => c.name(id)) : [],
-      thin: team.length > 0 && (team.length - away.length) * 100 /
-        team.length < TEAM_MIN_IN_PCT,
+      thin: !masked && team.length > 0 &&
+        (team.length - away.length) * 100 / team.length <
+        TEAM_MIN_IN_PCT,
       own: mine,
       warnings: rules === null ? [] : checkClash({ date, kind: "deadline" },
         rules).filter((w) => w.rule === "holiday" ||
         w.rule === "ramadan") });
   }
-  return { ok: true, days, team: team.length };
+  return { ok: true, days, team: masked ? 0 : team.length, masked };
 }
 
 /** One plain sentence on the span as a whole. */
@@ -98,8 +110,11 @@ export function summaryOf(days: readonly DayCell[]): string {
   const thin = days.filter((d) => d.thin).length;
   const own = days.filter((d) => d.own !== null).length;
   const notes = days.filter((d) => d.warnings.length > 0).length;
-  const parts = [thin === 0 ? "Cover looks fine on every day."
-    : `Cover is thin on ${String(thin)} ${thin === 1 ? "day" : "days"}.`];
+  const parts = [days.some((d) => d.masked)
+    ? "Your team is too small to show cover without naming people. " +
+      "Ask your manager, who can see it."
+    : thin === 0 ? "Cover looks fine on every day."
+      : `Cover is thin on ${String(thin)} ${thin === 1 ? "day" : "days"}.`];
   if (own > 0) parts.push(`You already have leave on ${String(own)} of ` +
     `these days.`);
   if (notes > 0) parts.push(`${String(notes)} ${notes === 1 ? "day has"

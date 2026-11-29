@@ -10,7 +10,7 @@ export default definePage({
   title: "Cover while away",
   mayOpen,
   verbs: { "cover-book": "booked cover for a task while someone is away",
-    "cover-waive": "marked a task as needing no cover" },
+    "cover-waive": "declined cover for a task" },
   subject: () => ({ kind: "cover", label: "Cover while away" }),
   item: coverItem,
   View: lazy(() => import("./Cover").then((m) => ({ default: m.Cover }))),

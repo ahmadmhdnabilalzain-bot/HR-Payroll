@@ -28,13 +28,55 @@ describe("leave dates with team cover", () => {
     expect(mon!.away).toBe(0);
     expect(mon!.thin).toBe(false);
   });
-  it("names the people to a manager and only counts for an employee", () => {
+  it("names the people to a manager, counts only for a big team", () => {
     const m = checkDates(mgr, "2026-11-16", "2026-11-16");
-    const e = checkDates(emp, "2026-11-16", "2026-11-16");
-    if (!m.ok || !e.ok) throw new Error("not ok");
+    if (!m.ok) throw new Error("not ok");
     expect(m.days[0]!.names).toEqual(["Rafiq Hossain"]);
+    expect(m.days[0]!.masked).toBe(false);
+    // Nine peers share Sara's approver: counts show, names never do,
+    // and a peer's undecided request is not shown at all.
+    const big = ctx({ ...start("employee"), meId: "emp-002" });
+    const leave = [{ employeeId: "emp-004", startDate: "2026-11-16",
+      endDate: "2026-11-16" }];
+    const e = checkDates({ ...big, leave, waiting: [{ employeeId:
+      "emp-003", startDate: "2026-11-16", endDate: "2026-11-16" }] },
+    "2026-11-16", "2026-11-16");
+    if (!e.ok) throw new Error("not ok");
+    expect(e.team).toBe(9);
+    expect(e.days[0]!.away).toBe(1);
+    expect(e.days[0]!.asked).toBe(0);
     expect(e.days[0]!.names).toEqual([]);
-    expect(e.days[0]!.asked).toBe(1);
+    expect(e.days[0]!.masked).toBe(false);
+  });
+  it("hides every count from a small team, so no count names a person",
+    () => {
+      // Two analysts report to one manager: each is the other's team.
+      const pair = ctx({ ...start("employee"), meId: "emp-022" });
+      expect(teamOf(pair, "emp-022")).toEqual(["emp-023"]);
+      const leave = [{ employeeId: "emp-023", startDate: "2026-11-16",
+        endDate: "2026-11-17" }];
+      const r = checkDates({ ...pair, leave, waiting: leave },
+        "2026-11-16", "2026-11-17");
+      if (!r.ok) throw new Error("not ok");
+      expect(r.masked).toBe(true);
+      for (const x of r.days) {
+        expect([x.team, x.away, x.asked, x.thin, x.names])
+          .toEqual([0, 0, 0, false, []]);
+      }
+      expect(summaryOf(r.days)).toMatch(/too small/);
+      const doc = coverageDoc(r.days, "Priya Nair", pair.asOf);
+      expect(JSON.stringify(doc)).not.toMatch(/Hossain|emp-023/);
+      expect(JSON.stringify(doc)).toContain("Hidden: team under five");
+      // The employee on a three-person team is hidden too.
+      const three = checkDates(emp, "2026-11-16", "2026-11-16");
+      expect(three.ok && three.masked).toBe(true);
+    });
+  it("a read-only seat is never shown names", () => {
+    const ro = ctx({ ...start("manager"), readOnly: true });
+    const r = checkDates(ro, "2026-11-16", "2026-11-16");
+    if (!r.ok) throw new Error("not ok");
+    expect(r.days[0]!.names).toEqual([]);
+    expect(r.days[0]!.asked).toBe(0);
   });
   it("marks thin cover under half of the team in", () => {
     const busy = { ...mgr, leave: ["emp-017", "emp-018", "emp-019"].map(
@@ -80,9 +122,10 @@ describe("leave dates with team cover", () => {
       expect(r.days[0]!.warnings).toEqual([]);
     });
   it("the file holds no names for an employee and no pay", () => {
-    const r = checkDates(emp, "2026-11-16", "2026-11-18");
+    const r = checkDates(mgr, "2026-11-16", "2026-11-18");
     if (!r.ok) throw new Error(r.why);
-    const doc = coverageDoc(r.days, "Jose Reyes", emp.asOf);
+    const nameless = r.days.map((x) => ({ ...x, names: [] }));
+    const doc = coverageDoc(nameless, "Jose Reyes", emp.asOf);
     const text = JSON.stringify(doc);
     expect(text).not.toMatch(/Rafiq|"fils"|AED/);
     expect(doc.title).toBe("Team cover, 16 November 2026 to 18 November 2026");

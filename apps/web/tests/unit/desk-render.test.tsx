@@ -135,7 +135,7 @@ describe("agency placements, rendered", () => {
   it("masks the fees when amounts are hidden", async () => {
     show(["agency"], "hr", undefined, true);
     const list = await screen.findByRole("list", { name: "Placements" });
-    expect(list.textContent).not.toMatch(/6,240|18,000|21,600/);
+    expect(list.textContent).not.toMatch(/6,240|4,992|4,320/);
     expect(list.textContent).toContain("\u2022");
   });
 
@@ -227,11 +227,13 @@ describe("check dates, rendered", () => {
     expect(screen.getByText(/Cover looks fine on every day/)).toBeTruthy();
   });
 
-  it("shows an employee counts and no names", async () => {
+  it("hides the counts from an employee on a small team", async () => {
     show(["dates"], "employee");
     const days = await screen.findByRole("list", { name: "Cover by day" });
     expect(days.textContent).not.toMatch(/Rafiq/);
-    expect(days.textContent).toMatch(/2 of 3 in|3 of 3 in/);
+    expect(days.textContent).not.toMatch(/\d of \d in/);
+    expect(days.textContent).toContain("Counts hidden: small team");
+    expect(screen.getByText(/too small to show cover/)).toBeTruthy();
   });
 
   it("says plainly when the span is wrong", async () => {

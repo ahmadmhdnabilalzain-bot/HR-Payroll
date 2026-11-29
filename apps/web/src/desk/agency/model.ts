@@ -2,7 +2,7 @@ import type { Fils } from "@payroll/engine";
 import { fils } from "@payroll/engine";
 import type { ReferralRow } from "../../demo/data/referrals";
 import { formatDate } from "../../i18n/format";
-import { AGENCY_TERMS, EXTRA_PLACEMENTS } from "../data";
+import { agencyFeeOf, AGENCY_TERMS, EXTRA_PLACEMENTS } from "../data";
 import { addDaysIso, daysBetweenIso, isOffice, type DeskCtx, type Viewer }
   from "../ctx";
 import { entriesOf, lastEntry, type DeskSlice } from "../log";
@@ -46,7 +46,8 @@ export const OUTCOME_WORD = { credit: "Credit note received",
 /** Every agency placement: the fees ledger's, then the ones the
  * ledger does not hold. A placement is one person from one agency. */
 export function placementsOf(c: DeskCtx, s: DeskSlice,
-  ledger: readonly ReferralRow[]): Placement[] {
+  ledger: readonly ReferralRow[],
+  basicOf: (employeeId: string) => bigint | null): Placement[] {
   const terms = new Map(AGENCY_TERMS.map((t) => [t.agency, t]));
   const own: Omit<Placement, "guaranteeEnds" | "state" | "daysLeft" |
     "held" | "claimTaskId" | "outcome" | "guaranteeDays" |
@@ -65,7 +66,8 @@ export function placementsOf(c: DeskCtx, s: DeskSlice,
     own.push({ key: x.key, agency: x.agency, name: x.name,
       role: p?.role.en ?? x.role, employeeId: x.employeeId,
       startOn: x.startOn, leftOn: p?.leftOn ?? x.leftOn,
-      fee: fils(x.feeFils) });
+      fee: agencyFeeOf(fils((x.employeeId === null ? null
+        : basicOf(x.employeeId)) ?? x.basicMonthly)) });
   }
   return own.map((o) => {
     const t = terms.get(o.agency);

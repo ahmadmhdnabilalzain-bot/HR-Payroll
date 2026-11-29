@@ -119,7 +119,9 @@ export const AGENCY_TERMS: readonly AgencyTerms[] = [
     guaranteeDays: 60 },
 ];
 
-/** A placement the ledger does not hold (fee in fils, as agreed). */
+/** A placement the ledger does not hold. The fee follows the ledger's
+ * own terms (8 percent of twelve months' basic); a person on the staff
+ * list is read at their own basic, anyone else at `basicMonthly`. */
 export interface ExtraPlacement {
   key: string;
   agency: string;
@@ -130,16 +132,17 @@ export interface ExtraPlacement {
   role: string;
   startOn: string;
   leftOn: string | null;
-  feeFils: bigint;
+  /** Monthly basic in fils, for a person who is not on the staff list. */
+  basicMonthly: bigint;
 }
 
 export const EXTRA_PLACEMENTS: readonly ExtraPlacement[] = [
   { key: "pl-emp-009", agency: "Falcon Search Partners",
     employeeId: "emp-009", name: "Kavya Iyer", role: "",
-    startOn: "2026-10-05", leftOn: null, feeFils: 2_160_000n },
+    startOn: "2026-10-05", leftOn: null, basicMonthly: 450_000n },
   { key: "pl-earlier-1", agency: "Gulf Crest Staffing", employeeId: null,
     name: "Rana Haddad", role: "Customer service officer",
-    startOn: "2026-08-17", leftOn: "2026-10-12", feeFils: 1_800_000n },
+    startOn: "2026-08-17", leftOn: "2026-10-12", basicMonthly: 520_000n },
 ];
 
 /** Letter kinds the company sends on paper with a wet signature. */
