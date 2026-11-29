@@ -127,9 +127,53 @@ Not found / not read: SuccessFactors Employee Central, Time Tracking, Onboarding
 
 **Other (titles from BZ-HOME navigation, pages not read, not counted as features):** shift scheduler, employee records, onboarding-offboarding, applicant tracking system, performance management, employee survey, accounts payable, corporate cards, cross-border payments, Bayzat Studio, workflows, task manager, employee ticketing, AI knowledge hub, AI reporting, AI assistant, learning management system, payroll tax calculator, leave salary report, timesheet billing, organization chart, employee events, labour-law reference pages.
 
-### 5.2 ZenHR (ZEN-HOME index only)
+### 5.2 ZenHR (tier 1 vendor product pages; all read mode "extract" = tool-quoted text of the page; vendor claims)
 
-Module pages exist and were not read: payroll, attendance and time tracking, employee self-service, employee management, performance and evaluation, reporting and analytics, applicant tracking system, earned wage access ("zenEWA"), AI HR software, enterprise HR software, HR letters templates, API documentation. Free calculators on the site: UAE gratuity, Emiratisation, service termination, salary, tax, Nitaqat, GOSI. Marketplace integrations listed: Mudad, GOSI, Muqeem, SAP Business One, SAP ByDesign, Dynamics 365 Finance and Operations, NetSuite, Odoo, ZenATS, LinkedIn, ZKTeco, QuickBooks, Xero, Classera, Tameeni, Altibbi, Almatar, Zoom, Slack. All of these are names from navigation only; they are not features read from a page. **[earned wage access (zenEWA) is a candidate for follow-up]**
+Sources: ZP = https://www.zenhr.com/en/modules/payroll ; ZA = https://www.zenhr.com/en/modules/attendance-and-time-tracking ; ZM = https://www.zenhr.com/en/modules/employee-management ; ZE = https://www.zenhr.com/en/earned-wage-access-zenewa ; ZU = https://www.zenhr.com/en/hr-software-uae. Home page link list (ZEN-HOME) gave the module URLs. Note: ZP and ZE copy is largely Saudi-focused; items are listed with that caveat.
+
+**Payroll** (ZP)
+- Cost centre management: allocate payroll cost across departments, projects, work locations, with cost-centre reports. **[new]**
+- Multi-branch and payroll-by-entity processing, separate cycles with localised rules per branch or legal entity. **[new]**
+- Social insurance and tax localised reports using official templates (GOSI, WPS, income tax). **[new]**
+- Overtime requests: employee submits, manager approves, HR chooses paid overtime or time off; custom overtime rules with multiple rates by day type, shift or duration. **[new]**
+- Employee financial requests (per diem, transport, out-of-pocket purchases) with custom approval workflow. **[new]**
+- Health insurance deductions and dependants coverage view in self-service. **[new]**
+- Timesheets and project management: log hours by project, task, activity or job site; budget tracking. **[new]**
+- Vacation in-advance salary: pay salary early for the current or several coming months, prorated allowances, deductions and GOSI, reminder for return date. **[new]**
+- Provisions calculator for severance, gratuity and leave entitlements in real time. **[new]**
+- Company expenses recorded and allocated to cost centres. **[new]**
+- Loan management: requests, approval, repayment schedule, automatic monthly deduction, remaining balance. **[new vs ZenHR in B1; Zoho and Darwinbox have loans too]**
+- WPS file generation and bank salary transfer templates in the format required by a bank. **[new]**
+- Payroll journal entry export to QuickBooks, SAP, Xero and NetSuite. **[new]**
+- Business travel requests with destination, dates, purpose, budget review, expense tracking. **[new]**
+- Service termination and end-of-service benefits: gratuity, final settlement, notice periods, unused leave. **[new]**
+- Air tickets: entitlement tracking, requests, allowances on annual leave, relocation or repatriation. **[new]**
+- Service termination benefit (EOSB) encashment: employee requests early encashment from self-service with eligibility rules and limits. **[new, notable]**
+- Vacation encashment: employee requests encashment of unused days, eligibility rules, limits, approval workflow, payout reflected in payroll. **[new]**
+- Salary package templates (basic, allowances, deductions, benefits). **[new]**
+- Gross-up salary calculator (Egypt localisation): computes gross needed for a fixed net. Not UAE. **[new, not relevant to UAE]**
+
+**Earned wage access "ZenEWA"** (ZE; Saudi-specific wording)
+- Employees withdraw part of earned salary, based on days already worked, any time from the desktop or mobile app; transfer to the bank "within seconds"; the amount is deducted automatically from the next payroll; fees shown before the request; admin sets eligibility rules, limits, fee contribution and approval flows by job grade, department or branch; activated from the integrations marketplace; the page claims compliance with Shariah, WPS and Mudad (Saudi). Fees "in KSA start at 15 SAR per transaction" (page FAQ; an illustration on the page shows 2.900 SAR; the page is internally inconsistent). **[new, notable]** UAE availability: not stated; the page speaks only about Saudi regulation.
+
+**Attendance, shifts and timesheets** (ZA; devices and mobile excluded from scope, kept where the feature is a rule)
+- Shift management for regular, roster, split, overnight and flexible shifts with grace periods, bulk assignment, templates, automatic employee notification. **[new]**
+- Missing punch workflow with manager approval reflected in attendance and payroll. **[new]**
+- Recommendations page: suggests time off, overtime and other entries from attendance records and can auto-apply eligible overtime by company rules. **[new]**
+- Rule-based disciplinary recommendations: detects repeated lateness, unexcused absence, missing punches and suggests written warnings, salary deductions or suspensions, which HR approves. **[new, notable]**
+- AI-powered leave and attendance intelligence: absence patterns, overtime trends, lateness, team coverage, forecast of workforce availability. **[new]**
+- Geo-restricted clock-in at multiple sites; QR clock-in with Wi-Fi or IP restriction (device-adjacent, listed for completeness).
+- Leave management: annual, sick, maternity, paternity, unpaid and custom types, accrual rules, country rules, leave reports. **[new]**
+
+**Core HR** (ZM)
+- Custom onboarding and offboarding with tracking and reminders; final settlement management for EOSB and gratuity; asset management (assign, track, recover property); HR task management with checklists and audits; roles and permissions; HR letters and templates with e-signatures and history; document management with expiry alerts; salary scales (grades). **[new]**
+
+**UAE** (ZU)
+- WPS file generation "and submission" in the MOHRE-approved format, "fully traceable" (the page says generation and submission; no bank-connectivity detail is given, so "submission" is a vendor claim to verify). Gratuity by tenure, contract type (limited or unlimited) and termination reason. Multiple workweeks and holidays across free-zone and mainland companies. Multi-currency payroll. Bilingual Arabic and English. Custom report builder with WPS and GOSI compliance reports; OKRs with 360-degree feedback and competency evaluation; organisational hierarchy. **[new]**
+- Free public calculators for UAE gratuity and Emiratisation (home page links; pages not opened).
+- Integrations named: QuickBooks, Xero, Odoo, Microsoft Dynamics 365 (ZU); full marketplace list in ZEN-HOME index.
+
+Not read: ZenHR employee self-service, performance and evaluation, reporting and analytics, applicant tracking, AI HR software, enterprise pages.
 
 ## 6. Pages that could not be opened, or were not read
 
