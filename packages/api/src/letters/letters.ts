@@ -61,8 +61,9 @@ async function audit(ctx: ReqCtx, action: string, id: string | null,
 const RENDER_LIMIT: Limit = { name: "letter-render", perUser: 20,
   perCompany: 120 };
 
-function limitRenders(ctx: ReqCtx): void {
-  rateLimit(ctx.deps, ctx.tenant!.companyId, ctx.user!.id, RENDER_LIMIT);
+function limitRenders(ctx: ReqCtx): Promise<void> {
+  return rateLimit(ctx.tx, ctx.deps, ctx.tenant!.companyId, ctx.user!.id,
+    RENDER_LIMIT);
 }
 
 /**
@@ -71,7 +72,7 @@ function limitRenders(ctx: ReqCtx): void {
  */
 export async function previewLetter(ctx: ReqCtx<LetterRequest>)
   : Promise<RenderThen> {
-  limitRenders(ctx);
+  await limitRenders(ctx);
   const p = await prepareLetter(ctx, ctx.body, PREVIEW_WATERMARK);
   return new RenderThen(p.page, async (ctx2, bytes)
     : Promise<LetterPreview> => {
@@ -91,7 +92,7 @@ export async function previewLetter(ctx: ReqCtx<LetterRequest>)
  */
 export async function issueLetter(ctx: ReqCtx<LetterRequest>)
   : Promise<RenderThen> {
-  limitRenders(ctx);
+  await limitRenders(ctx);
   const p = await prepareLetter(ctx, ctx.body, null);
   // The gate follows the text: any version holding Arabic is marked.
   if (p.version.review_status === "needs-native-review" ||

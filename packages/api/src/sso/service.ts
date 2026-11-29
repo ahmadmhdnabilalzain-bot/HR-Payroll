@@ -7,7 +7,7 @@ import { userById } from "../auth/accounts";
 import { lockUser, signedIn, totpAttempt } from "../auth/login";
 import { findSession } from "../auth/session";
 import type { SsoProvider } from "../channels/ports";
-import type { ReqCtx } from "../http/context";
+import type { Enter, ReqCtx } from "../http/context";
 import { gateIp, ipFailed, pairCleared, pairHeld } from
   "../http/auth-throttle";
 import { ApiError } from "../http/errors";
@@ -88,7 +88,7 @@ async function bearerUser(ctx: ReqCtx): Promise<string | null> {
 
 async function session(ctx: ReqCtx<SsoCallbackRequest>, userId: string,
   p: SsoProvider, org: string | null): Promise<LoginResponse> {
-  gateIp(ctx.deps, ctx.clientIp, "auth");
+  await gateIp(ctx.enter, ctx.deps, ctx.clientIp, "auth");
   const out = await ctx.enter({ companyId: null, userId }, async (tx) => {
     // Locked, so parallel callbacks for one user count one by one.
     const u = (await lockUser(tx, { id: userId }))!;
@@ -98,16 +98,21 @@ async function session(ctx: ReqCtx<SsoCallbackRequest>, userId: string,
     if (locked || u.kind === "service") throw new ApiError("SSO_NOT_LINKED");
     let mfa = false;
     if (ctx.body.totp !== undefined) {
+      // Counted in this transaction: it holds the user lock, and a
+      // second one would wait on it (the count commits with it).
+      const inTx: Enter = (_t, fn) => fn(tx);
       // The sign-in limits apply here too: held like a wrong code.
-      if (pairHeld(ctx.deps, u.email, ctx.clientIp)) return null;
+      if (await pairHeld(inTx, ctx.deps, u.email, ctx.clientIp)) {
+        return null;
+      }
       mfa = await totpAttempt(tx, ctx.deps, u, ctx.body.totp,
         ctx.clientIp);
       // Review M3: counted (a delay), committed before the 401.
       if (!mfa) {
-        ipFailed(ctx.deps, ctx.clientIp);
+        await ipFailed(inTx, ctx.deps, ctx.clientIp);
         return null;
       }
-      pairCleared(ctx.deps, u.email, ctx.clientIp);
+      await pairCleared(inTx, u.email, ctx.clientIp);
     }
     return signedIn(tx, ctx.deps, userId, mfa, `sso:${p}`, org);
   });

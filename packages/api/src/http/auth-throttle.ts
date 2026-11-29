@@ -1,15 +1,17 @@
 import { createHash } from "node:crypto";
+import type { Db } from "../db/db";
 import type { HandlerDeps } from "../deps";
+import type { Enter } from "./context";
 import { ApiError } from "./errors";
 
 /**
  * Throttling for the public sign-in endpoints (signup, login,
- * accept-invite). Counters live in this process's memory, per app,
- * keyed by its keyring object: a restart, or a second process, starts
- * afresh. This is the documented fallback; a shared store with TTLs
- * (the database) is open work. The one counter that must hold from
- * every address, the wrong-code delay, is in the database
- * (auth/login.ts, `totpAttempt`).
+ * accept-invite). The counters live in the database
+ * (`throttle_counters`, migration 2015), so a restart, or a second
+ * API instance, sees the same counts. Each step runs in its own short
+ * transaction and commits whatever the request does next, so a
+ * refused or failed request still counts. The wrong-code delay is
+ * kept per account in `users` (auth/login.ts, `totpAttempt`).
  *
  * Two rules matter more than the numbers:
  * - A stranger must not be able to lock the real user out. Wrong
@@ -18,6 +20,8 @@ import { ApiError } from "./errors";
  * - The answer never says whether an account exists. The (account,
  *   address) counter keys on the submitted text, so it behaves the
  *   same for an email that has no account.
+ *
+ * Every time comes from `deps.now()`, never from the database clock.
  */
 export interface AuthLimits {
   /** Sign-in style requests per address per minute (any account). */
@@ -33,7 +37,7 @@ export interface AuthLimits {
   maxDelayMs: number;
   /** Failed sign-ins on one account in an hour that raise an alert. */
   accountAlertFailures: number;
-  /** Most keys held in memory per table (see `Table`). */
+  /** Most rows kept per kind of counter (see `put`). */
   maxKeys: number;
 }
 
@@ -55,106 +59,74 @@ const HOUR = 60 * MINUTE;
 /** A shared bucket takes this many times a single key's limit. */
 const COARSE = 50;
 
-/** A fixed window: its own span, and the limit it counts against. */
-interface Window { start: number; n: number; span: number; max: number }
-interface Pair { count: number; until: number; last: number;
-  max: number }
+/** One row of `throttle_counters` (a window, or a pair's delay). */
+interface Row {
+  start_ms: bigint;
+  span_ms: bigint;
+  n: number;
+  max_n: bigint;
+  until_ms: bigint;
+}
+
+interface Slot { start: number; span: number; n: number; max: number;
+  until: number }
+
+const slotOf = (r: Row): Slot => ({ start: Number(r.start_ms),
+  span: Number(r.span_ms), n: r.n, max: Number(r.max_n),
+  until: Number(r.until_ms) });
+
+/** The row, locked, so concurrent callers count one by one. */
+async function lock(tx: Db, kind: string, key: string)
+  : Promise<Slot | undefined> {
+  const [r] = await tx.query<Row>(
+    `SELECT start_ms, span_ms, n, max_n, until_ms FROM throttle_counters
+     WHERE kind = $1 AND key = $2 FOR UPDATE`, [kind, key]);
+  return r === undefined ? undefined : slotOf(r);
+}
+
+/** Writes the slot (a new row, or a reset of an expired one). */
+async function save(tx: Db, kind: string, key: string, s: Slot)
+  : Promise<void> {
+  await tx.query(
+    `INSERT INTO throttle_counters (kind, key, start_ms, span_ms, n,
+       max_n, until_ms) VALUES ($1, $2, $3, $4, $5, $6, $7)
+     ON CONFLICT (kind, key) DO UPDATE SET start_ms = $3, span_ms = $4,
+       n = $5, max_n = $6, until_ms = $7`,
+    [kind, key, s.start, s.span, s.n, String(s.max), s.until]);
+}
+
+const bump = (tx: Db, kind: string, key: string, n: number,
+  until?: number, last?: number) => tx.query(
+  `UPDATE throttle_counters SET n = $3,
+     until_ms = coalesce($4::bigint, until_ms),
+     start_ms = coalesce($5::bigint, start_ms)
+   WHERE kind = $1 AND key = $2`, [kind, key, n, until ?? null,
+    last ?? null]);
 
 /**
- * One table per kind of key, each bounded. When a table is full:
- * expired entries go first, then the oldest entry that holds no
- * count inside its window (`hot` entries, those with a count or a
- * delay, are never evicted, so a flood cannot reset anyone's count).
- * If every entry is hot, the new key falls back to a coarse shared
- * bucket (50 times one key's limit) that the checks read like any
- * other limit: a few new callers pass, a flood is refused (429, or
- * 401 for sign-in pairs), and unrelated callers recover when entries
- * expire.
+ * Room for one new row of a kind: below `max` rows, or after expired
+ * rows (and, when `evict`, the oldest row that is not hot) are
+ * removed. Hot rows are never evicted: a flood of new keys cannot
+ * reset anyone's count. False when there is still no room.
  */
-class Table<V> {
-  readonly m = new Map<string, V>();
-  constructor(private readonly expired: (v: V, now: number) => boolean,
-    private readonly hot: (v: V, now: number) => boolean) {}
-
-  get(key: string): V | undefined {
-    return this.m.get(key);
-  }
-
-  put(key: string, v: V, now: number, max: number): boolean {
-    if (this.m.size >= max) {
-      for (const [k, x] of this.m) {
-        if (this.expired(x, now)) this.m.delete(k);
-      }
-    }
-    if (this.m.size >= max) {
-      for (const [k, x] of this.m) {
-        if (!this.hot(x, now)) {
-          this.m.delete(k);
-          break;
-        }
-      }
-    }
-    if (this.m.size >= max) return false;
-    this.m.set(key, v);
-    return true;
-  }
+async function room(tx: Db, kind: string, now: number, max: number,
+  evict: boolean): Promise<boolean> {
+  const [r] = await tx.query<{ ok: boolean }>(
+    "SELECT throttle_make_room($1, $2, $3, $4) AS ok",
+    [kind, now, max, evict]);
+  return r?.ok === true;
 }
-
-/** Hot (never evicted): at or near its limit, inside its span. */
-const windowTable = () => new Table<Window>(
-  (w, now) => now - w.start >= w.span,
-  (w, now) => now - w.start < w.span && w.n >= w.max - 1);
-
-class State {
-  max = PRODUCTION_AUTH_LIMITS.maxKeys;
-  readonly ipRate = windowTable();
-  readonly ipFail = windowTable();
-  readonly ipSignup = windowTable();
-  readonly acct = windowTable();
-  readonly pairs = new Table<Pair>(
-    (p, now) => now - p.last > FAIL_WINDOW && p.until <= now,
-    (p, now) => p.until > now || (now - p.last <= FAIL_WINDOW &&
-      p.count >= p.max - 1));
-  readonly coarse = new Map<string, Window>();
-}
-
-const states = new WeakMap<object, State>();
-
-function stateOf(deps: HandlerDeps): State {
-  let s = states.get(deps.keyring);
-  if (s === undefined) {
-    s = new State();
-    states.set(deps.keyring, s);
-  }
-  s.max = limitsOf(deps).maxKeys;
-  return s;
-}
-
-const limitsOf = (deps: HandlerDeps): AuthLimits =>
-  deps.authLimits ?? PRODUCTION_AUTH_LIMITS;
 
 /** A short, one-way key: the submitted email is never kept as text. */
 const digest = (text: string) => createHash("sha256")
   .update(text.normalize("NFKC").trim().toLowerCase()).digest("base64url")
   .slice(0, 22);
 
-/**
- * Counts into a fixed window (the window's own span, its own limit);
- * seconds to wait when over, else null. `count` false only looks.
- */
-function windowHit(s: State, t: Table<Window>, ip: string, key: string,
-  now: number, span: number, max: number, count = true): number | null {
-  let w = t.get(key);
-  if (w === undefined || now - w.start >= span) {
-    if (!count) return null;
-    w = { start: now, n: 0, span, max };
-    if (!t.put(key, w, now, s.max)) return coarseHit(s, ip, now, span, max);
-  }
-  if (w.n >= max) return Math.max(1, Math.ceil((w.start + span - now) /
-    1000));
-  if (count) w.n++;
-  return null;
-}
+const limitsOf = (deps: HandlerDeps): AuthLimits =>
+  deps.authLimits ?? PRODUCTION_AUTH_LIMITS;
+
+const waitOf = (s: Slot, now: number) =>
+  Math.max(1, Math.ceil((s.start + s.span - now) / 1000));
 
 /** The overflow share: an IPv4 /24 (an IPv6 key is already a /64). */
 const prefixOf = (ip: string) => /^\d+\.\d+\.\d+\.\d+$/.test(ip)
@@ -164,38 +136,57 @@ const prefixOf = (ip: string) => /^\d+\.\d+\.\d+\.\d+$/.test(ip)
  * The overflow bucket for callers a full table has no room for. One
  * bucket per network prefix and kind, so a flood from one prefix uses
  * up only that prefix's share, never another prefix's. The bucket
- * map is bounded too: past the bound, expired buckets go, and a new
+ * rows are bounded too: past the bound, expired buckets go, and a new
  * prefix with no room is refused.
  */
-function overflow(s: State, kind: string, ip: string, now: number,
-  span: number, max: number): number | null {
+async function overflow(tx: Db, deps: HandlerDeps, kind: string,
+  ip: string, now: number, span: number, max: number)
+  : Promise<number | null> {
   const id = `${kind}|${prefixOf(ip)}`;
-  let w = s.coarse.get(id);
+  let w = await lock(tx, "coarse", id);
   if (w === undefined || now - w.start >= span) {
-    if (w === undefined && s.coarse.size >= s.max) {
-      for (const [k, x] of s.coarse) {
-        if (now - x.start >= x.span) s.coarse.delete(k);
-      }
-      if (s.coarse.size >= s.max) return Math.ceil(span / 1000);
-    }
-    w = { start: now, n: 0, span, max };
-    s.coarse.set(id, w);
+    if (w === undefined && !await room(tx, "coarse", now,
+      limitsOf(deps).maxKeys, false)) return Math.ceil(span / 1000);
+    w = { start: now, span, n: 0, max, until: 0 };
+    await save(tx, "coarse", id, w);
   }
-  if (w.n >= w.max) return Math.max(1, Math.ceil((w.start + span - now) /
-    1000));
-  w.n++;
+  if (w.n >= w.max) return waitOf(w, now);
+  await bump(tx, "coarse", id, w.n + 1);
   return null;
 }
 
-const coarseHit = (s: State, ip: string, now: number, span: number,
-  max: number) => overflow(s, `w${span}:${max}`, ip, now, span,
-  max * COARSE);
+/**
+ * Counts into a fixed window (the window's own span, its own limit);
+ * seconds to wait when over, else null. `count` false only looks.
+ */
+async function windowHit(tx: Db, deps: HandlerDeps, kind: string,
+  ip: string, key: string, now: number, span: number, max: number,
+  count = true): Promise<number | null> {
+  let w = await lock(tx, kind, key);
+  if (w === undefined || now - w.start >= span) {
+    if (!count) return null;
+    if (w === undefined && !await room(tx, kind, now,
+      limitsOf(deps).maxKeys, true)) {
+      return overflow(tx, deps, `w${span}:${max}`, ip, now, span,
+        max * COARSE);
+    }
+    w = { start: now, span, n: 0, max, until: 0 };
+    await save(tx, kind, key, w);
+  }
+  if (w.n >= max) return waitOf(w, now);
+  if (count) await bump(tx, kind, key, w.n + 1);
+  return null;
+}
 
 function refuse(wait: number): never {
   const e = new ApiError("RATE_LIMITED");
   e.retryAfterSeconds = wait;
   throw e;
 }
+
+/** One short transaction, outside any tenant, committed on return. */
+const own = <T>(enter: Enter, fn: (tx: Db) => Promise<T>) =>
+  enter({ companyId: null, userId: null }, fn);
 
 export type Gate = "auth" | "signup";
 
@@ -204,15 +195,17 @@ export type Gate = "auth" | "signup";
  * request; over a limit, 429 RATE_LIMITED with Retry-After. The 15
  * minute failure count is checked here and filled by `ipFailed`.
  */
-export function gateIp(deps: HandlerDeps, ip: string, gate: Gate): void {
-  const s = stateOf(deps);
+export async function gateIp(enter: Enter, deps: HandlerDeps, ip: string,
+  gate: Gate): Promise<void> {
   const now = deps.now().getTime();
   const l = limitsOf(deps);
-  const over = windowHit(s, s.ipRate, ip, `${gate}:${ip}`, now, MINUTE,
-    l.perIpPerMinute) ?? windowHit(s, s.ipFail, ip, ip, now,
-    FAIL_WINDOW, l.perIpFailures, false) ?? (gate === "signup"
-    ? windowHit(s, s.ipSignup, ip, ip, now, HOUR, l.signupPerIpPerHour)
-    : null);
+  const over = await own(enter, async (tx) =>
+    await windowHit(tx, deps, "ip-rate", ip, `${gate}:${ip}`, now, MINUTE,
+      l.perIpPerMinute)
+    ?? await windowHit(tx, deps, "ip-fail", ip, ip, now, FAIL_WINDOW,
+      l.perIpFailures, false)
+    ?? (gate === "signup" ? await windowHit(tx, deps, "ip-signup", ip, ip,
+      now, HOUR, l.signupPerIpPerHour) : null));
   if (over !== null) {
     deps.log({ event: "auth.ip-throttled", gate, ip });
     refuse(over);
@@ -220,20 +213,23 @@ export function gateIp(deps: HandlerDeps, ip: string, gate: Gate): void {
 }
 
 /** One failed sign-in from this address (any account). */
-export function ipFailed(deps: HandlerDeps, ip: string): void {
-  const s = stateOf(deps);
+export async function ipFailed(enter: Enter, deps: HandlerDeps,
+  ip: string): Promise<void> {
   const now = deps.now().getTime();
   const max = limitsOf(deps).perIpFailures;
-  const w = s.ipFail.get(ip);
-  if (w !== undefined && now - w.start < FAIL_WINDOW) {
-    w.n++;
-    return;
-  }
-  windowHit(s, s.ipFail, ip, ip, now, FAIL_WINDOW, max);
+  await own(enter, async (tx) => {
+    const w = await lock(tx, "ip-fail", ip);
+    if (w !== undefined && now - w.start < FAIL_WINDOW) {
+      await bump(tx, "ip-fail", ip, w.n + 1);
+      return;
+    }
+    await windowHit(tx, deps, "ip-fail", ip, ip, now, FAIL_WINDOW, max);
+  });
 }
 
 const delayOf = (l: AuthLimits, count: number) =>
-  Math.min(l.maxDelayMs, l.baseDelayMs * 2 ** (count - l.freeAttempts));
+  Math.min(l.maxDelayMs, l.baseDelayMs *
+    2 ** Math.min(count - l.freeAttempts, 30));
 
 /**
  * Counts one sign-in attempt on (account text, address) before the
@@ -244,41 +240,39 @@ const delayOf = (l: AuthLimits, count: number) =>
  * of pairs that are all in a delay, a new pair is not tracked (the
  * address limit still applies to it).
  */
-export function pairHeld(deps: HandlerDeps, email: string, ip: string)
-  : boolean {
-  const s = stateOf(deps);
+export function pairHeld(enter: Enter, deps: HandlerDeps, email: string,
+  ip: string): Promise<boolean> {
   const l = limitsOf(deps);
   const now = deps.now().getTime();
   const key = `${digest(email)}|${ip}`;
-  let p = s.pairs.get(key);
-  if (p === undefined || (now - p.last > FAIL_WINDOW && p.until <= now)) {
-    const fresh: Pair = { count: 0, until: 0, last: now,
-      max: l.freeAttempts };
-    if (!s.pairs.put(key, fresh, now, s.max)) {
-      // No room: the pair is not tracked, and every untracked pair
-      // shares one bucket (fail closed once that is used up).
-      return p === undefined && untrackedHeld(s, ip, now,
-        l.freeAttempts * COARSE);
+  return own(enter, async (tx) => {
+    let p = await lock(tx, "pair", key);
+    if (p === undefined || (now - p.start > FAIL_WINDOW &&
+      p.until <= now)) {
+      if (p === undefined && !await room(tx, "pair", now, l.maxKeys,
+        true)) {
+        // No room: the pair is not tracked, and every untracked pair
+        // shares one bucket (fail closed once that is used up).
+        return await overflow(tx, deps, "pair", ip, now, FAIL_WINDOW,
+          l.freeAttempts * COARSE) !== null;
+      }
+      p = { start: now, span: FAIL_WINDOW, n: 0, max: l.freeAttempts,
+        until: 0 };
+      await save(tx, "pair", key, p);
     }
-    p = fresh;
-  }
-  if (p.until > now) return true;
-  p.count++;
-  p.last = now;
-  if (p.count >= l.freeAttempts) p.until = now + delayOf(l, p.count);
-  return false;
-}
-
-/** The overflow share of pairs a full table has no room for. */
-function untrackedHeld(s: State, ip: string, now: number, max: number)
-  : boolean {
-  return overflow(s, "pair", ip, now, FAIL_WINDOW, max) !== null;
+    if (p.until > now) return true;
+    const n = p.n + 1;
+    await bump(tx, "pair", key, n, n >= l.freeAttempts
+      ? now + delayOf(l, n) : p.until, now);
+    return false;
+  });
 }
 
 /** The right password: forget the guesses from this address. */
-export function pairCleared(deps: HandlerDeps, email: string, ip: string)
-  : void {
-  stateOf(deps).pairs.m.delete(`${digest(email)}|${ip}`);
+export async function pairCleared(enter: Enter, email: string,
+  ip: string): Promise<void> {
+  await own(enter, (tx) => tx.query("SELECT throttle_forget($1, $2)",
+    ["pair", `${digest(email)}|${ip}`]));
 }
 
 /**
@@ -286,20 +280,25 @@ export function pairCleared(deps: HandlerDeps, email: string, ip: string)
  * limit in an hour a security event is logged once per hour; nothing
  * is locked (a lock would let a stranger do the locking).
  */
-export function accountFailed(deps: HandlerDeps, userId: string,
-  requestId: string): void {
-  const s = stateOf(deps);
+export async function accountFailed(enter: Enter, deps: HandlerDeps,
+  userId: string, requestId: string): Promise<void> {
   const now = deps.now().getTime();
   const l = limitsOf(deps);
-  let w = s.acct.get(userId);
-  if (w === undefined || now - w.start >= HOUR) {
-    w = { start: now, n: 0, span: HOUR, max: Number.MAX_SAFE_INTEGER };
-    // The alert is best effort: with no room it is skipped.
-    if (!s.acct.put(userId, w, now, s.max)) return;
-  }
-  w.n++;
-  if (w.n === l.accountAlertFailures) {
+  const n = await own(enter, async (tx) => {
+    let w = await lock(tx, "acct", userId);
+    if (w === undefined || now - w.start >= HOUR) {
+      // The alert is best effort: with no room it is skipped.
+      if (w === undefined && !await room(tx, "acct", now, l.maxKeys,
+        true)) return 0;
+      w = { start: now, span: HOUR, n: 0, max: Number.MAX_SAFE_INTEGER,
+        until: 0 };
+      await save(tx, "acct", userId, w);
+    }
+    await bump(tx, "acct", userId, w.n + 1);
+    return w.n + 1;
+  });
+  if (n === l.accountAlertFailures) {
     deps.log({ requestId, event: "auth.account-under-attack", userId,
-      failures: w.n });
+      failures: n });
   }
 }
