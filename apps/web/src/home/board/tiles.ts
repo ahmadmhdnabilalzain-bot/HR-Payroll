@@ -39,7 +39,8 @@ export type TileId = "today" | "documents" | "insurance" | "government" |
   "requests" | "letters" | "reviews" | "kpis" | "hiring" | "leave" |
   "moments" | "compliance" | "decisions" | "team" | "payrun" | "budget" |
   "my-team" | "my-requests" | "my-reviews" | "recon" | "claims" |
-  "close" | "pro-cases" | "regulated" | "branch" | "commissions";
+  "close" | "pro-cases" | "regulated" | "branch" | "commissions" |
+  "resignations";
 
 export interface Tile {
   id: TileId;
@@ -570,8 +571,9 @@ export function myReviewsTile(c: Ctx): Tile {
 
 /** Tiles the modules add, only for modules the tenant has switched on
  * (spec 2.7 rule 3); none for a tenant that has none of those. */
-function moduleTiles(c: Ctx, board: "hr" | "gm"): Tile[] {
-  return registry().tiles(enabled).filter((t) => t.boards.includes(board))
+function moduleTiles(c: Ctx, board: "hr" | "gm" | "manager"): Tile[] {
+  return registry().tiles(enabled).filter((t) => t.boards.includes(board) &&
+    (t.when === undefined || t.when(c.d, c.s)))
     .map((t) => t.provide(c.d, c.s));
 }
 
@@ -624,7 +626,8 @@ export function companyBoard(d: DemoData, s: DemoState): Tile[] {
 /** Team manager: my people today, my requests, reviews due. */
 export function managerBoard(d: DemoData, s: DemoState): Tile[] {
   const c = { d, s };
-  return byPriority([myTeamTile(c), myRequestsTile(c), myReviewsTile(c)]);
+  return byPriority([myTeamTile(c), myRequestsTile(c), myReviewsTile(c),
+    ...moduleTiles(c, "manager")]);
 }
 
 export interface Chip { id: TileId; count: number; label: string;

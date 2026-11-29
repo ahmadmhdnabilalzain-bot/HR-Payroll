@@ -126,7 +126,10 @@ export interface TaskDef {
  * boards of the roles it names, only while the module is on. */
 export interface TileDef {
   id: string;
-  boards: readonly ("hr" | "gm")[];
+  boards: readonly ("hr" | "gm" | "manager")[];
+  /** When it returns false the tile is left out (a tile that only
+   * exists while something waits). */
+  when?(d: DemoData, s: DemoState): boolean;
   provide(d: DemoData, s: DemoState): Tile;
 }
 

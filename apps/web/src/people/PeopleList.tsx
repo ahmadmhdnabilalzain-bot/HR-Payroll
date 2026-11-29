@@ -1,3 +1,4 @@
+import { useResignWord } from "../resign/Status";
 import { useMemo, useState } from "react";
 import type { Person } from "../demo/data/people-types";
 import { hrefOf } from "../demo/route";
@@ -45,7 +46,11 @@ export function PeopleList(p: { dept?: string | undefined } = {}) {
   const team = state.role === "manager";
   const depts = data.people.departments().filter((d) =>
     mine.some((x) => x.departmentId === d.id));
-  const status = (x: Person) => x.status !== "active" ? (
+  const resigning = useResignWord();
+  const status = (x: Person) => x.status === "active" &&
+    resigning(x.id) !== null ? (
+    <StatusPill tone="warn">{resigning(x.id)}</StatusPill>
+  ) : x.status !== "active" ? (
     <span title={statusLong(x, t, lang)}>
       <StatusPill tone={TONE[statusTone(x)]}>
         {statusWord(x, t)}</StatusPill>
