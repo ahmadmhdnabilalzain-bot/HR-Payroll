@@ -19,7 +19,7 @@ export const timeErrors = {
     "future, at most 24 hours.",
   ATTENDANCE_OVERLAP: "These times overlap another record that day.",
   TIMESHEET_LOCKED: "That day's timesheet is submitted or signed off.",
-  CLOCK_OUT_TOO_LATE: "It is more than 24 hours since you checked in. " +
+  CLOCK_OUT_TOO_LATE: "It is more than 24 hours since you logged arrival. " +
     "Ask for a correction instead.",
   TIMESHEET_TRANSITION: "The timesheet cannot move to that state now.",
   PERIOD_NOT_ENDED: "The month has not ended yet.",
@@ -38,8 +38,8 @@ export const timeErrors = {
   TRACKING_DISABLED: "Work-from-home tracking is off.",
   NOT_TRACKED: "Tracking does not apply to you.",
   CONSENT_REQUIRED: "Tracking needs your consent to the current notice.",
-  NOT_REMOTE_RECORD: "You are not checked in for remote work.",
-  TRACKING_LIMIT_REACHED: "Tracking stopped: the check-out is missing.",
+  NOT_REMOTE_RECORD: "You have not logged attendance for remote work.",
+  TRACKING_LIMIT_REACHED: "Tracking stopped: the departure log is missing.",
   ALREADY_PAUSED: "Tracking is already paused.",
   NOT_PAUSED: "Tracking is not paused.",
   SAMPLE_OUTSIDE_CLOCKED_TIME: "Some times are outside your clocked " +

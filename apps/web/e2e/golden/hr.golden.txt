@@ -1716,14 +1716,14 @@ Your rating
 Absences
 Attendance corrections
 Calls
-Clock-in log
+Attendance log
 Cut-off and calls
-Due to work, no clock-in, no leave and no message after 10:00. HR decides what the day is; pay follows.
+Due to work, no attendance logged, no leave and no message after 10:00. HR decides what the day is; pay follows.
 External meeting link (demo)
 FK
 Fatima Al Ketbi
 Home
-Kiosk check-in
+Kiosk attendance
 Leave balances
 Leave records (0)
 Leave that asks for a paper (a medical report, a birth certificate) stays Proof awaited until it arrives. HR can add it for the person.
@@ -1737,7 +1737,7 @@ Off
 Operations
 Pay
 People
-Phone clock-in
+Phone attendance
 Proof awaited (0)
 Punches
 Register
@@ -2123,8 +2123,8 @@ Absences
 Attendance corrections
 Capture
 Choose a retention period
-Clock-in capture (tenant setting)
-Clock-in log
+Attendance capture (tenant setting)
+Attendance log
 FK
 Fatima Al Ketbi
 HR and the General manager
@@ -2132,18 +2132,18 @@ HR and the line manager
 HR only
 Home
 Keep photos for
-Kiosk check-in
+Kiosk attendance
 MubinFlow demo: fictional data
 My time card
-New companies start with this off. Each person agrees first, and can clock in without it.
+New companies start with this off. Each person agrees first, and can log attendance without it.
 No clock events yet today.
 Off
 Operations
 Pay
 People
-Phone clock-in
-Photo and location at clock-in and clock-out
-Photo at clock-in and clock-out
+Phone attendance
+Photo and location when attendance is logged
+Photo when attendance is logged
 Punches
 Register
 Reports
@@ -11671,7 +11671,7 @@ No corrections asked.
 Operations
 Pay
 People
-Phone clock-in
+Phone attendance
 Present
 Punches
 Register
@@ -12697,7 +12697,7 @@ Compliance
 Corporate banking
 Credit and risk
 Decide
-Due to work, no clock-in, no leave and no message after 10:00. HR decides what the day is; pay follows.
+Due to work, no attendance logged, no leave and no message after 10:00. HR decides what the day is; pay follows.
 Emily Carter
 Equipment records
 Exceptions
@@ -12737,7 +12737,7 @@ MubinFlow demo: fictional data
 My tasks
 My week
 Nimal Perera
-No clock-in and no leave booked
+No attendance logged and no leave booked
 Nobody is unexplained today. The check runs after 10:00; move the demo clock on the Clock card to try it.
 Noora Al Shamsi
 Not in yet
@@ -16757,14 +16757,14 @@ Absent, unpaid. No punches
 Action
 All
 Attendance corrections
-Clock-in log
+Attendance log
 Correct
 Correct a day
 FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 Home
-Kiosk check-in
+Kiosk attendance
 Late arrival. In 08:21, out 17:21
 Late arrival. In 08:25, out 17:25
 Late arrival. In 08:34, out 17:34
@@ -16780,7 +16780,7 @@ Operations
 Pay
 People
 Person
-Phone clock-in
+Phone attendance
 Punches
 Recorded
 Register
@@ -16821,7 +16821,7 @@ Absences
 Aisha Al Marri
 Al Ain branch
 Attendance corrections
-Clock-in log
+Attendance log
 FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
@@ -16830,7 +16830,7 @@ Home
 In this list
 Inside the area
 Khalidiya branch
-Kiosk check-in
+Kiosk attendance
 MubinFlow demo: fictional data
 My time card
 Omar Farouk
@@ -16838,7 +16838,7 @@ Operations
 Pay
 People
 Person
-Phone clock-in
+Phone attendance
 Punches
 Radius: 150 m
 Register
@@ -16849,12 +16849,12 @@ Setup
 Signed in as
 Site
 Sites and areas
-Staff clock in from their phone inside a site's area. Outside every site, the punch waits for HR. Example sites and radii. Your location is never read: you choose where you are.
+Staff log attendance from their phone inside a site's area. Outside every site, the punch waits for HR. Example sites and radii. Your location is never read: you choose where you are.
 Staff: 22
 Staff: 4
 Status
 Today
-Try a clock-in
+Try logging attendance
 When
 Work from home
 [aria-label] Hide amounts
@@ -16862,7 +16862,7 @@ Work from home
 [aria-label] Messages
 [aria-label] MubinFlow
 [aria-label] Notifications, 13 unread
-[aria-label] Phone clock-in
+[aria-label] Phone attendance
 [aria-label] Sections
 [aria-label] Sites and areas
 [aria-label] Summary
@@ -16881,7 +16881,7 @@ Absences
 Aisha Al Marri Relationship manager 4 4 Within the limit
 Arjun Menon Operations manager 4 4 Within the limit
 Attendance corrections
-Clock-in log
+Attendance log
 Copy link
 Download
 Download PDF
@@ -16897,7 +16897,7 @@ Home
 Jose Reyes Payments officer 4 4 Within the limit
 Juma Al Zaabi Accountant 4 2 Over by 2
 Karim Saade Finance manager 4 2 Over by 2
-Kiosk check-in
+Kiosk attendance
 Latifa Al Hammadi Relationship officer 4 4 Within the limit
 Lina Khoury Credit and risk manager 4 4 Within the limit
 Majid Al Ketbi Credit analyst 4 4 Within the limit
@@ -16911,7 +16911,7 @@ Pay
 People
 People over their limit
 Person Job Days Allowed Status
-Phone clock-in
+Phone attendance
 Print
 Priya Nair Credit analyst 4 4 Within the limit
 Punches
@@ -16945,26 +16945,26 @@ Youssef Adel AML analyst 4 2 Over by 2
 ⌘K
 ## #/time-off/more/kiosk
 , HR manager
-A code on the wall of each site. A person scans it with their phone to check in.
+A code on the wall of each site. A person scans it with their phone to log attendance.
 Absences
 Al Ain branch
 Attendance corrections
-Clock-in log
+Attendance log
 FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 Head office
 Home
 Khalidiya branch
-Kiosk check-in
+Kiosk attendance
 MubinFlow demo: fictional data
 My time card
-Nobody has checked in at a kiosk yet.
+Nobody has logged attendance at a kiosk yet.
 Not a working QR code.
 Operations
 Pay
 People
-Phone clock-in
+Phone attendance
 Punches
 Register
 Reports
@@ -26239,7 +26239,7 @@ https://teams.zarqan-demo.test/hooks/hr-decisions. A sample address on a .test d
 36 months after leaving
 60 months after leaving
 Changes
-Clock-in times, leave taken, overtime. Sample, to confirm with counsel. Type a number of months.
+Attendance times, leave taken, overtime. Sample, to confirm with counsel. Type a number of months.
 Company
 Compare old payroll
 Contracts, visa and permit papers, letters. Sample, to confirm with counsel. Type a number of months.
@@ -26306,7 +26306,7 @@ Article 4(10), duties in other laws, as we read it
 Article 4(4), occupational medicine, as we read it
 Article 4(8), employment obligations, as we read it
 Article 4(9), the employment contract, as we read it
-Clock-in times, leave taken, overtime.
+Attendance times, leave taken, overtime.
 Company
 Compare old payroll
 Contracts, visa and permit papers, letters.
@@ -29084,7 +29084,7 @@ Attendance corrections
 Attendance today
 Ayesha Siddiqui
 Branch reader
-Clock-in log
+Attendance log
 Emily Carter
 Everyone
 FK
@@ -29101,7 +29101,7 @@ Juma Al Zaabi
 Karim Saade
 Kavya Iyer
 Khalid Al Nuaimi
-Kiosk check-in
+Kiosk attendance
 Late
 Latifa Al Hammadi
 Lina Khoury
@@ -29121,7 +29121,7 @@ Out
 Pay
 People
 Person
-Phone clock-in
+Phone attendance
 Phone, inside the office area
 Priya Nair
 Punches
@@ -29189,7 +29189,7 @@ Arjun Menon
 Attendance corrections
 Attendance register
 Ayesha Siddiqui
-Clock-in log
+Attendance log
 Days in
 Emily Carter
 Everyone
@@ -29206,7 +29206,7 @@ Juma Al Zaabi
 Karim Saade
 Kavya Iyer
 Khalid Al Nuaimi
-Kiosk check-in
+Kiosk attendance
 Late
 Latifa Al Hammadi
 Lina Khoury
@@ -29226,7 +29226,7 @@ Overtime
 Pay
 People
 Person
-Phone clock-in
+Phone attendance
 Priya Nair
 Punches
 Rafiq Hossain
@@ -29277,8 +29277,8 @@ All
 An out punch with no in punch that day.
 Attendance corrections
 Badge
-Clock-in log
-Clock-ins to match
+Attendance log
+Punches to match
 DEMO-BADGE-0020
 DEMO-BADGE-0042
 FK
@@ -29286,14 +29286,14 @@ Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 Head office reader
 Home
-Kiosk check-in
+Kiosk attendance
 Match
 MubinFlow demo: fictional data
 My time card
 Operations
 Pay
 People
-Phone clock-in
+Phone attendance
 Punches
 Reader
 Reader punches that no person or in and out pair explains.
@@ -29310,7 +29310,7 @@ What happened
 When
 Work from home
 [aria-label] 2 To match: show these
-[aria-label] Clock-ins to match
+[aria-label] Punches to match
 [aria-label] Filter
 [aria-label] Hide amounts
 [aria-label] In this group

@@ -12,7 +12,7 @@ import { Grants } from "../finish/Grants";
 /**
  * `#/time-off/more/<screen>`: record leave for someone (T03), leave
  * encashment (T05), leave liability (T06), attendance corrections
- * (T11), phone check-in (T12), work from home (T15), kiosk check-in
+ * (T11), phone attendance (T12), work from home (T15), kiosk attendance
  * (T16) and the leave-safe roster (T23). Who may open each is the
  * registry's `roles` (the shell's route guard).
  */

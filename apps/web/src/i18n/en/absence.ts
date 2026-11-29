@@ -18,8 +18,8 @@ export const absence = {
   hrDecides: "HR decides what the day is.",
   decide: "What happened",
   unexplainedTitle: "Unexplained absence today",
-  unexplainedLede: "Due to work, no check-in, no leave and no message " +
-    "after {cutoff}. HR decides what the day is; pay follows.",
+  unexplainedLede: "Due to work, no attendance logged, no leave and no " +
+    "message after {cutoff}. HR decides what the day is; pay follows.",
   unexplainedNone: "Nobody is unexplained today. The check runs after " +
     "{cutoff}; move the demo clock on the Clock card to try it.",
   shiftFrom: "Shift from {time}.",
@@ -110,8 +110,9 @@ export const absence = {
   fHalfMin: "Fewest hours that count as a half day",
   fUnjust: "Days of pay for each unjustified absent day",
   justifyTitle: "Record a justification",
-  justifyLede: "An unauthorised absence stays unpaid and red beside the " +
-    "name until HR records what it was.",
+  justifyLede: "An unauthorised absence stays red beside the name " +
+    "until HR records what it was. It costs pay only if the company's " +
+    "policy says so.",
   justifyKind: "It was",
   justifyText: "Justification (HR only)",
   justifySave: "Record justification",

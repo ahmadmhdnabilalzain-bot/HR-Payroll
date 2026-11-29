@@ -8,15 +8,16 @@ import { noShowKey } from "./state";
 
 /**
  * Unexplained absence (24bb): a person who was due to work today (the
- * roster and the clock), has no check-in, no leave record, no approved
+ * roster and the clock), has no attendance logged, no leave record, no approved
  * absence and no HR record, once the company's cut-off time has passed.
  * Before the cut-off nothing is an unexplained absence, so a fresh demo
  * has none; the demo clock (Clock card, "Demo controls") moves the day.
- *
- * Who is checked: people whose day the clock decides (they start the day
- * not checked in, or have clocked today) and anyone the Time data shows
- * with no record for today and no leave. The Time data is a chunk that
- * may not have loaded yet; until it has, only the clock's people count.
+  *
+ * Who is checked: people whose day the clock decides (they start the
+ * day with no attendance logged, or have logged today) and anyone the
+ * Time data shows with no record for today and no leave. The Time data
+ * is a chunk that may not have loaded yet; until it has, only the
+ * clock's people count.
  */
 export interface Unexplained {
   /** `${employeeId}|${date}`, also the item page's id (with `:`). */

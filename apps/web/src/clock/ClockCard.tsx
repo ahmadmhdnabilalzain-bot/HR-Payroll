@@ -10,9 +10,9 @@ import s from "./clock.module.css";
 const hm = (m: number): string => `${Math.floor(m / 60)} h ${String(
   m % 60).padStart(2, "0")} min`;
 
-const STATUS = { "not-in": "You have not checked in today.",
+const STATUS = { "not-in": "You have not logged attendance today.",
   working: "You are working.", "on-break": "You are on a break.",
-  done: "You have checked out for today." } as const;
+  done: "You have logged your departure for today." } as const;
 
 /** Words for one event line in today's list. */
 const KIND = { in: "In", out: "Out", "break-start": "Break starts",
@@ -64,7 +64,7 @@ export function ClockCard() {
         data-testid="office-attendance">
         <h2 id="clock-title" className={s.title}>Your attendance</h2>
         <p className={s.big}>Your time comes from the office devices.</p>
-        <p className={s.muted}>Check in and check out in the app is for
+        <p className={s.muted}>Logging attendance in the app is for
           people who work from home. At the office your punches come from
           the company's own attendance system, so there is nothing to do
           here.</p>
@@ -74,7 +74,7 @@ export function ClockCard() {
   return (
     <section className={s.card} aria-labelledby="clock-title">
       <div className={s.head}>
-        <h2 id="clock-title" className={s.title}>Check in and out</h2>
+        <h2 id="clock-title" className={s.title}>Log attendance</h2>
         {waiting > 0 && <span className={s.badge}>
           Waiting to send: {waiting}</span>}
       </div>
@@ -101,8 +101,8 @@ export function ClockCard() {
       </div>
       {v.overtime !== null && (
         <p className={s.note}>{v.overtime.entry.minutes} minutes after your
-          shift. It waits for a decision and feeds the {data.clock
-          .runFor(v.date)} run, not October's.</p>)}
+          shift. It waits for a decision. It changes pay only if the
+          company's policy says so.</p>)}
       {v.events.length > 0 && (
         <ul className={s.events} aria-label="Today's clock events">
           {v.events.map((e) => (

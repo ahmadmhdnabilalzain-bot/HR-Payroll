@@ -64,16 +64,16 @@ export const M = {
     sent: "Correction sent for sign-off.", done: "Signed off.",
     no: "Declined.", needDay: "Choose a day in October.",
     notOct: "Choose a day in October 2026.", worth: "One day of basic" },
-  phone: { title: "Phone clock-in",
-    lede: "Staff check in from their phone inside a site's area. " +
+  phone: { title: "Phone attendance",
+    lede: "Staff log attendance from their phone inside a site's area. " +
       "Outside every site, the punch waits for HR.",
     all: "All", outside: "Outside a site", person: "Person", site: "Site",
     when: "When", status: "Status", inside: "Inside the area",
-    outsideWord: "Outside, to match", try: "Try a clock-in",
-    submit: "Check in", time: "Time (hh:mm)", where: "Where are you",
+    outsideWord: "Outside, to match", try: "Try logging attendance",
+    submit: "Log attendance", time: "Time (hh:mm)", where: "Where are you",
     nowhere: "Outside every site", sites: "Sites and areas",
     radius: "Radius", staff: "Staff", empty: "No phone punches yet.",
-    done: (n: string): string => `Check-in recorded for ${n}.`,
+    done: (n: string): string => `Attendance logged for ${n}.`,
     badTime: "Type the time as hh:mm, like 08:30." },
   wfh: { title: "Work from home",
     period: "October 2026", person: "Person", job: "Job", days: "Days",
@@ -81,14 +81,15 @@ export const M = {
     over: (n: number): string => `Over by ${n}`,
     figure: "People over their limit",
     csv: "work-from-home-2026-10.csv" },
-  kiosk: { title: "Kiosk check-in",
+  kiosk: { title: "Kiosk attendance",
     lede: "A code on the wall of each site. A person scans it with " +
-      "their phone to check in.",
+      "their phone to log attendance.",
     site: "Site", person: "Person", when: "When", status: "Status",
-    scan: "Scan the code", submit: "Check in", empty:
-      "Nobody has checked in at a kiosk yet.", checked: "Checked in",
+    scan: "Scan the code", submit: "Log attendance", empty:
+      "Nobody has logged attendance at a kiosk yet.", checked: "Logged",
     code: "Not a working QR code.",
-    done: (n: string): string => `${n} checked in.`, time: "Time (hh:mm)",
+    done: (n: string): string => `${n} logged attendance.`,
+    time: "Time (hh:mm)",
     badTime: "Type the time as hh:mm, like 08:30." },
   cover: { title: "Minimum on shift", lede: "November: leave on the " +
     "calendar, and what it costs to cover a team that falls short.",

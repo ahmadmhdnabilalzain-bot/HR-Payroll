@@ -23,7 +23,7 @@ export function NoticeSheet(p: { open: boolean; employeeId: string;
     p.onDone(agreed);
   };
   return (
-    <Sheet open={p.open} title="Before you check in" onClose={p.onClose}>
+    <Sheet open={p.open} title="Before you log attendance" onClose={p.onClose}>
       <div className={s.stack}>
         {lines.map((l) => <p key={l} className={s.muted}>{l}</p>)}
         <p className={s.note}>{data.clock.noticeReview} Questions for
@@ -44,8 +44,9 @@ export function NoticeSheet(p: { open: boolean; employeeId: string;
 
 export interface Taken { captured: Captured; time: string }
 
-const WORD: Record<ClockKind, string> = { in: "Check in", out: "Check out",
-  "break-start": "Start break", "break-end": "End break" };
+const WORD: Record<ClockKind, string> = { in: "Log arrival",
+  out: "Log departure", "break-start": "Start break",
+  "break-end": "End break" };
 
 /** Where the fix put the person, in the words the screen uses. */
 export function placeWords(g: Geofence): string {
@@ -54,7 +55,7 @@ export function placeWords(g: Geofence): string {
 }
 
 /**
- * The live front camera for one check-in or check-out: a still with
+ * The live front camera for one logged arrival or departure: a still with
  * the time and site written on it, one location fix, then a reason
  * from a list when the person is away from a site or something was
  * missing. The clock event is recorded whatever the camera or the
@@ -132,7 +133,7 @@ export function CaptureSheet(p: { kind: ClockKind; employeeId: string;
             {cameraGap !== null && <p className={s.note} role="status">
               {cameraGap === "camera-refused"
                 ? "The camera was not allowed." : "No camera was found."}
-              {" "}You can still check in: choose why below.</p>}
+              {" "}You can still log attendance: choose why below.</p>}
           </>)}
         {still !== null && <img className={s.shot} src={still}
           alt="The photo just taken, with the time and site on it" />}

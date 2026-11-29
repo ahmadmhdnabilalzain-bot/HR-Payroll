@@ -17,7 +17,7 @@ import {
 } from "@payroll/demo-data";
 import type { ClockData } from "./clock-types";
 
-/** The check-in view of the company, from the package. */
+/** The attendance-logging view of the company, from the package. */
 export function adaptClock(c: DemoCompany): ClockData {
   const emp = (id: string) => c.employees.find((e) => e.id === id);
   return {

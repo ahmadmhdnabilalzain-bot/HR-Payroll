@@ -1645,7 +1645,7 @@ Your rating
 , General manager
 Absences
 Attendance corrections
-Clock-in log
+Attendance log
 Due to work, no check-in, no leave and no message after 10:00. HR decides what the day is; pay follows.
 Home
 KN
@@ -1661,7 +1661,7 @@ Nothing recorded yet.
 Operations
 Pay
 People
-Phone clock-in
+Phone attendance
 Proof awaited (0)
 Punches
 Register
@@ -2013,7 +2013,7 @@ Visa or embassy letter
 , General manager
 Absences
 Attendance corrections
-Clock-in log
+Attendance log
 Home
 KN
 Khalid Al Nuaimi
@@ -2023,7 +2023,7 @@ No clock events yet today.
 Operations
 Pay
 People
-Phone clock-in
+Phone attendance
 Photos are opened by HR only.
 Punches
 Register
@@ -11047,7 +11047,7 @@ No corrections asked.
 Operations
 Pay
 People
-Phone clock-in
+Phone attendance
 Present
 Punches
 Register
@@ -16030,7 +16030,7 @@ Absent, unpaid. No punches
 Action
 All
 Attendance corrections
-Clock-in log
+Attendance log
 Fictional demo data. Rules as we read them.
 Home
 KN
@@ -16050,7 +16050,7 @@ Operations
 Pay
 People
 Person
-Phone clock-in
+Phone attendance
 Punches
 Recorded
 Register
@@ -16091,7 +16091,7 @@ Absences
 Aisha Al Marri
 Al Ain branch
 Attendance corrections
-Clock-in log
+Attendance log
 Fictional demo data. Rules as we read them.
 Head office
 Home
@@ -16107,7 +16107,7 @@ Operations
 Pay
 People
 Person
-Phone clock-in
+Phone attendance
 Punches
 Radius: 150 m
 Register
@@ -16118,12 +16118,12 @@ Setup
 Signed in as
 Site
 Sites and areas
-Staff check in from their phone inside a site's area. Outside every site, the punch waits for HR. Example sites and radii. Your location is never read: you choose where you are.
+Staff log attendance from their phone inside a site's area. Outside every site, the punch waits for HR. Example sites and radii. Your location is never read: you choose where you are.
 Staff: 22
 Staff: 4
 Status
 Today
-Try a clock-in
+Try logging attendance
 When
 Work from home
 [aria-label] Hide amounts
@@ -16131,7 +16131,7 @@ Work from home
 [aria-label] Messages
 [aria-label] MubinFlow
 [aria-label] Notifications, 14 unread
-[aria-label] Phone clock-in
+[aria-label] Phone attendance
 [aria-label] Sections
 [aria-label] Sites and areas
 [aria-label] Summary
@@ -16150,7 +16150,7 @@ Absences
 Aisha Al Marri Relationship manager 4 4 Within the limit
 Arjun Menon Operations manager 4 4 Within the limit
 Attendance corrections
-Clock-in log
+Attendance log
 Copy link
 Download
 Download PDF
@@ -16179,7 +16179,7 @@ Pay
 People
 People over their limit
 Person Job Days Allowed Status
-Phone clock-in
+Phone attendance
 Print
 Priya Nair Credit analyst 4 4 Within the limit
 Punches
@@ -25540,7 +25540,7 @@ https://teams.zarqan-demo.test/hooks/hr-decisions. A sample address on a .test d
 36 months after leaving
 60 months after leaving
 Changes
-Clock-in times, leave taken, overtime. Sample, to confirm with counsel. Type a number of months.
+Attendance times, leave taken, overtime. Sample, to confirm with counsel. Type a number of months.
 Company
 Compare old payroll
 Contracts, visa and permit papers, letters. Sample, to confirm with counsel. Type a number of months.
@@ -25607,7 +25607,7 @@ Article 4(10), duties in other laws, as we read it
 Article 4(4), occupational medicine, as we read it
 Article 4(8), employment obligations, as we read it
 Article 4(9), the employment contract, as we read it
-Clock-in times, leave taken, overtime.
+Attendance times, leave taken, overtime.
 Company
 Compare old payroll
 Contracts, visa and permit papers, letters.
@@ -27320,7 +27320,7 @@ Last punch today at 17:21
 Last punch today at 17:34
 Leave
 MubinFlow demo: fictional data
-Office staff's time comes from punches sent by the client's own biometric attendance system, connected for each client. This list shows what has arrived; punches that match no one wait to be matched. Check in and check out in the app is for people who work from home.
+Office staff's time comes from punches sent by the client's own biometric attendance system, connected for each client. This list shows what has arrived; punches that match no one wait to be matched. Logging attendance in the app is for people who work from home.
 Operations
 Pay
 People
@@ -28175,7 +28175,7 @@ Attendance corrections
 Attendance today
 Ayesha Siddiqui
 Branch reader
-Clock-in log
+Attendance log
 Emily Carter
 Everyone
 Fatima Al Ketbi
@@ -28211,7 +28211,7 @@ Out
 Pay
 People
 Person
-Phone clock-in
+Phone attendance
 Phone, inside the office area
 Priya Nair
 Punches
@@ -28279,7 +28279,7 @@ Arjun Menon
 Attendance corrections
 Attendance register
 Ayesha Siddiqui
-Clock-in log
+Attendance log
 Days in
 Emily Carter
 Everyone
@@ -28315,7 +28315,7 @@ Overtime
 Pay
 People
 Person
-Phone clock-in
+Phone attendance
 Priya Nair
 Punches
 Rafiq Hossain
@@ -28366,8 +28366,8 @@ All
 An out punch with no in punch that day.
 Attendance corrections
 Badge
-Clock-in log
-Clock-ins to match
+Attendance log
+Punches to match
 DEMO-BADGE-0020
 DEMO-BADGE-0042
 Fictional demo data. Rules as we read them.
@@ -28381,7 +28381,7 @@ My time card
 Operations
 Pay
 People
-Phone clock-in
+Phone attendance
 Punches
 Reader
 Reader punches that no person or in and out pair explains.
@@ -28398,7 +28398,7 @@ What happened
 When
 Work from home
 [aria-label] 2 To match: show these
-[aria-label] Clock-ins to match
+[aria-label] Punches to match
 [aria-label] Filter
 [aria-label] Hide amounts
 [aria-label] In this group

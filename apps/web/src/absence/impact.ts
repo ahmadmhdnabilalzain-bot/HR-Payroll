@@ -2,6 +2,7 @@ import type { Absence, Fils } from "@payroll/engine";
 import { HOLD_WORDS, heldOutIds } from "../payfx/hold";
 import type { DemoData } from "../demo/data/types";
 import { hrefOf } from "../demo/route";
+import { payPolicyOf } from "../hrflags/state";
 import type { DemoState } from "../demo/state";
 import { requestRows } from "../demo/time-off";
 import { itemHref } from "../item/href";
@@ -60,7 +61,10 @@ export interface PayImpact {
 const pad = (n: number): string => String(n).padStart(2, "0");
 
 /** Records and booked session requests that cost pay, as engine
- * absences inside the run's month. */
+ * absences inside the run's month. An unauthorised (unjustified) day
+ * costs pay only when the company's policy says so (24cg,
+ * `payroll.payUnjustifiedAbsence`, off by default): until then it is a
+ * red flag for HR and appears in no pay figure. */
 export function sessionAbsences(d: DemoData, s: DemoState, id: string,
   year: number, month: number): { absences: Absence[];
   unauthorised: Set<string>; awaiting: Set<string> } {
@@ -68,6 +72,7 @@ export function sessionAbsences(d: DemoData, s: DemoState, id: string,
   const to = `${year}-${pad(month)}-${pad(new Date(Date.UTC(year, month,
     0)).getUTCDate())}`;
   const inMonth = (iso: string): boolean => iso >= from && iso <= to;
+  const payUnjust = payPolicyOf(s).payUnjustified;
   const abs: Absence[] = [];
   const unauth = new Set<string>();
   const wait = new Set<string>();
@@ -75,6 +80,7 @@ export function sessionAbsences(d: DemoData, s: DemoState, id: string,
     awaiting = false): void => {
     // Sick or maternity days whose proof has not come are unpaid for
     // now; the proof gives them their band (a decision for HR).
+    if (kind === "unauthorised" && !payUnjust) return;
     const e = awaiting ? "unpaid" : kind === "sick" ? "sick"
       : kind === "maternity" ? "maternity" : kind === "unpaid" ||
         kind === "unauthorised" ? "unpaid" : null;

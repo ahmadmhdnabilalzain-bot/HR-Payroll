@@ -103,7 +103,8 @@ const KIND_WHY: Record<Approval["kind"], string> = {
   expense: "Until it is signed off the claim is not paid with the run.",
   "pay-run": "Pay is held until the run is signed off; the salary file " +
     "is made only after that.",
-  overtime: "Overtime is paid only once it is accepted.",
+  overtime: "Accepting records the decision. It changes pay only if the " +
+    "company's policy says so.",
   access: "The person waits for access until every step has signed.",
 };
 

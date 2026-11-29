@@ -23,7 +23,9 @@ function trackingText(s: WfhStatus): string {
 function textOf(state: IndicatorView["state"], s: WfhStatus): string {
   if (state === "tracking") return trackingText(s);
   if (state === "paused") return "Tracking paused";
-  if (state === "stopped-limit") return "Clock-out missing: tracking stopped";
+  if (state === "stopped-limit") {
+    return "Departure not logged: tracking stopped";
+  }
   if (state === "location-error") return "Location could not be read";
   return "Tracking off";
 }

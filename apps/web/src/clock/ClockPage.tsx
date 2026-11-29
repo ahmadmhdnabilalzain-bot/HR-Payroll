@@ -8,7 +8,7 @@ import s from "./clock.module.css";
 export function ClockPage() {
   return (
     <div className={s.page}>
-      <PageHead title="Check in and out"
+      <PageHead title="Log attendance"
         lede="Start and end your day, and your breaks, here or from the
           button on your phone." />
       <ClockCard />

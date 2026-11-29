@@ -36,6 +36,8 @@ export function PaySettings(_p: ViewProps) {
   const now = payPolicyOf(state);
   const [policy, setPolicy] = useState<NoAccountPolicy>(
     now.noAccountPolicy);
+  const [payUnjust, setPayUnjust] = useState<boolean>(
+    now.payUnjustified);
   const [cutoff, setCutoff] = useState<string>(
     now.cutoffDay === null ? "" : String(now.cutoffDay));
   if (state.role !== "hr" && state.role !== "gm") {
@@ -46,6 +48,7 @@ export function PaySettings(_p: ViewProps) {
   const save = (): void => {
     dispatch({ type: "hrf-paypolicy", by: personFor(data, state.role),
       on: data.people.asOf, noAccountPolicy: policy,
+      payUnjustified: payUnjust,
       cutoffDay: cutoff === "" ? null : Number(cutoff) });
     toast.show(t("flags.saved"));
   };
@@ -70,6 +73,16 @@ export function PaySettings(_p: ViewProps) {
               <strong>{t(POLICY_WORD[k][0])}</strong></span>
               <span className={s.muted}>{t(POLICY_WORD[k][1])}</span>
             </label>))}
+        </fieldset>
+        <fieldset className={s.form}>
+          <legend><strong>{t("flags.payTitle")}</strong></legend>
+          <label className={s.choice} data-on={payUnjust}>
+            <span><input type="checkbox" checked={payUnjust}
+              disabled={!may}
+              onChange={(e) => setPayUnjust(e.target.checked)} />{" "}
+            <strong>{t("flags.payUnjust")}</strong></span>
+            <span className={s.muted}>{t("flags.payUnjustHelp")}</span>
+          </label>
         </fieldset>
         <label>
           <strong>{t("flags.cutoffLabel")}</strong>

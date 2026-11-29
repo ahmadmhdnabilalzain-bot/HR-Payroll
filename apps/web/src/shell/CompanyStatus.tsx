@@ -116,8 +116,8 @@ function Board() {
       line: `${String(heads.uaeNationals)} UAE nationals; ` +
         `${String(probation)} on probation.` },
     { name: "Time and attendance", lead: `${String(inToday)} in today`,
-      line: `${String(late)} late, ${String(absent)} absent or not ` +
-        "checked in." },
+      line: `${String(late)} late, ${String(absent)} absent or with ` +
+        "no attendance logged." },
     { name: "Hiring", lead: `${String(openPos)} open positions`,
       line: `${String(totals.positions)} budgeted positions.` },
     { name: "Goals and performance", lead: `${String(atRisk)} at risk`,
@@ -143,8 +143,8 @@ function Board() {
       <Tile i={1} label="Headcount" value={heads.headcount}
         sub={`${String(heads.uaeNationals)} UAE nationals`} />
       <Tile i={2} label="Attendance today" value={inToday}
-        sub={`${String(late)} late, ${String(absent)} absent or not ` +
-          "checked in"} />
+        sub={`${String(late)} late, ${String(absent)} absent or with ` +
+          "no attendance logged"} />
       <Tile i={3} label="Open positions" value={openPos}
         sub="Budgeted, not yet filled" />
       <Tile i={4} label="Hiring budget left"

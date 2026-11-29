@@ -24,6 +24,7 @@ const NO_SHOW = "emp-020";
 /** Signs in, moves the demo clock past the cut-off, optionally records
  * an unauthorised day for the clerk, then mounts the page. */
 function Steps(p: { role: Role; record: boolean; hide: boolean;
+  payUnjust?: boolean;
   children: React.ReactNode }) {
   const { dispatch, data, state } = useDemo();
   const [ready, setReady] = useState(false);
@@ -33,6 +34,10 @@ function Steps(p: { role: Role; record: boolean; hide: boolean;
     once.current = true;
     dispatch({ type: "sign-in", role: "hr", meId: null });
     dispatch({ type: "clock-now", time: "12:00" });
+    if (p.payUnjust === true) {
+      dispatch({ type: "hrf-paypolicy", by: "x", on: data.people.asOf,
+        noAccountPolicy: "hold", cutoffDay: null, payUnjustified: true });
+    }
     if (p.record) {
       dispatch({ type: "absence-record", draft: recordDraft(data, state, {
         employeeId: NO_SHOW, kind: "unauthorised",
@@ -47,12 +52,12 @@ function Steps(p: { role: Role; record: boolean; hide: boolean;
 }
 
 const show = (ui: React.ReactNode, o: Partial<{ role: Role;
-  record: boolean; hide: boolean }> = {}) => render(
+  record: boolean; hide: boolean; payUnjust: boolean }> = {}) => render(
   <LocaleProvider>
     <DemoProvider source={source}>
       <ToastProvider>
         <Steps role={o.role ?? "hr"} record={o.record ?? false}
-          hide={o.hide ?? false}>
+          hide={o.hide ?? false} payUnjust={o.payUnjust ?? false}>
           <Suspense fallback={null}>{ui}</Suspense>
         </Steps>
       </ToastProvider>
@@ -91,7 +96,7 @@ describe("the Absences page", () => {
 describe("Not paid in full", () => {
   it("shows the person, the reason and the days; the count agrees",
     async () => {
-      show(<NotPaidInFull />, { record: true });
+      show(<NotPaidInFull />, { record: true, payUnjust: true });
       await waitFor(() => expect(document.body.textContent)
         .toContain("unauthorised absence, unpaid"));
       const title = screen.getByRole("heading", { level: 3 });
@@ -101,12 +106,14 @@ describe("Not paid in full", () => {
     }, SLOW);
 
   it("Hide amounts masks the difference; IT sees nothing", async () => {
-    show(<NotPaidInFull />, { record: true, hide: true });
+    show(<NotPaidInFull />, { record: true, hide: true,
+      payUnjust: true });
     await waitFor(() => expect(document.body.textContent)
       .toContain("unauthorised absence, unpaid"));
     expect(document.body.textContent).not.toMatch(/\d,\d{3}\.\d{2}/);
     cleanup();
-    show(<NotPaidInFull />, { record: true, role: "it" });
+    show(<NotPaidInFull />, { record: true, role: "it",
+      payUnjust: true });
     await waitFor(() => expect(document.body.textContent).toBe(""));
   }, SLOW);
 

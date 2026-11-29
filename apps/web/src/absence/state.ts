@@ -74,7 +74,7 @@ export interface PolicyChange { version: number; by: string; on: string;
   values: Record<string, number | boolean> }
 
 export interface AbsenceSettings {
-  /** "HH:MM": after this no check-in is an unexplained absence. */
+  /** "HH:MM": after this no logged attendance is an unexplained absence. */
   cutoff: string;
   /** Null: the tenant's own setting stands (default off). */
   callsProvider: "off" | "meeting-link" | null;

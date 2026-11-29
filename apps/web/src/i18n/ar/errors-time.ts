@@ -21,7 +21,7 @@ export const timeErrors: Record<keyof typeof en, string> = {
     "المستقبل، ولا تزيد على 24 ساعة.",
   ATTENDANCE_OVERLAP: "هذه الأوقات تتداخل مع سجل آخر في ذلك اليوم.",
   TIMESHEET_LOCKED: "كشف دوام ذلك اليوم مقدَّم أو موقَّع عليه.",
-  CLOCK_OUT_TOO_LATE: "مرت أكثر من 24 ساعة على تسجيل الدخول. اطلب " +
+  CLOCK_OUT_TOO_LATE: "مرت أكثر من 24 ساعة على تسجيل الحضور. اطلب " +
     "تصحيحًا بدلًا من ذلك.",
   TIMESHEET_TRANSITION: "لا يمكن نقل كشف الدوام إلى هذه الحالة الآن.",
   PERIOD_NOT_ENDED: "لم ينته الشهر بعد.",
@@ -40,8 +40,8 @@ export const timeErrors: Record<keyof typeof en, string> = {
   TRACKING_DISABLED: "تتبع العمل من المنزل متوقف.",
   NOT_TRACKED: "التتبع لا ينطبق عليك.",
   CONSENT_REQUIRED: "يحتاج التتبع إلى موافقتك على الإشعار الحالي.",
-  NOT_REMOTE_RECORD: "أنت غير مسجل للعمل عن بعد.",
-  TRACKING_LIMIT_REACHED: "توقف التتبع: تسجيل الخروج مفقود.",
+  NOT_REMOTE_RECORD: "لم تسجّل الحضور للعمل عن بعد.",
+  TRACKING_LIMIT_REACHED: "توقف التتبع: تسجيل الانصراف مفقود.",
   ALREADY_PAUSED: "التتبع متوقف مؤقتًا بالفعل.",
   NOT_PAUSED: "التتبع غير متوقف مؤقتًا.",
   SAMPLE_OUTSIDE_CLOCKED_TIME: "بعض الأوقات خارج وقت تسجيلك.",

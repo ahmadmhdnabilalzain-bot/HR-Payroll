@@ -19,8 +19,8 @@ export function weekDoc(w: Week, name: string, today: string): PdfDoc {
     meta: [["Clocked", hm(w.minutes)], ["Tasks due", w.tasks.length],
       ["Done", w.done], ["Open", w.open]],
     sections: [
-      { heading: "Days", table: { columns: ["Day", "Date", "Checked in",
-        "Checked out", "Time", "Note"], rows: w.days.map((x) => [x.name,
+      { heading: "Days", table: { columns: ["Day", "Date", "Arrival logged",
+        "Departure logged", "Time", "Note"], rows: w.days.map((x) => [x.name,
         d(x.date), x.in ?? "", x.out ?? "", x.minutes > 0
           ? hm(x.minutes) : "", [STATE[x.state] ?? "", x.off]
           .filter((y) => y !== "").join(". ")]) } },

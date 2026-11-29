@@ -9,7 +9,7 @@ export function Devices(p: { d: StructureData }) {
       lede="Office staff's time comes from punches sent by the client's
         own biometric attendance system, connected for each client. This
         list shows what has arrived; punches that match no one wait to be
-        matched. Check in and check out in the app is for people who work
+        matched. Logging attendance in the app is for people who work
         from home."
       rows={p.d.devices} rowKey={(x) => x.id}
       searchText={(x) => `${x.label} ${x.display.where}`}

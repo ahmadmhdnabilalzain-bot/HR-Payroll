@@ -3,7 +3,7 @@ import type { Role } from "./state";
 
 /**
  * What was done on the WP17 screens during the demo (exit interviews,
- * signatures, files, leave pay, corrections, clock-ins). One slice in
+ * signatures, files, leave pay, corrections, attendance logs). One slice in
  * the demo store behind one action type, `files`. Every entry names
  * who, their role and the demo's date, and has an undo. Files are
  * never stored here, only their names and sizes (the bytes stay in

@@ -5028,3 +5028,95 @@ this session (no browser could be started on the shared machine).
   line with a reason. To be re-asked in plain words.
 - Gratuity after dismissal for failing duties: owner does not know; the
   advisor was asked to check. Settle from the sourced text.
+
+## 24ch. Attendance wording and flag-only pay items (29 Nov)
+
+Build of the owner ruling 24cg. Not pushed, not deployed.
+
+### 1. "Log" for attendance
+- The attendance verb is now Log in the web demo, English and Arabic:
+  the card and page "Log attendance", the buttons "Log arrival" and "Log
+  departure" ("Take photo and log arrival", "Confirm: log arrival"), the
+  toast "Arrival logged, 08:02.", the palette action "Log attendance"
+  (the internal id `clock-in`, routes and `CLOCK_*` codes are kept; the
+  old words stay in search keywords, and "check in" still finds the
+  action). Items, bell text, audit lines, Time pages ("Attendance log",
+  "Attendance logged today", "Punches to match", "Phone attendance",
+  "Kiosk attendance"), absence text, the week CSV ("Arrival logged",
+  "Departure logged"), the correction reasons and the notice words.
+- "Sign in / Sign out" stays for login only. The login words are never
+  used for attendance: Arabic uses تسجيل الحضور and تسجيل الانصراف (the
+  three Arabic error lines that said تسجيل الدخول/الخروج for attendance
+  were changed). The Arabic is Claude's own and needs native review, as
+  every file under `i18n/ar` already says.
+- Not touched on purpose: OKR "check-ins", the vendor "check-in" (the
+  premises check and its code), the recruiting and induction "30-day
+  check-in", "Checked in this session" (the audit chain), "IBAN does not
+  check out", "Needs checking".
+- `packages/demo-data/src/clock.ts` (reason lists, notice, counsel
+  question), `wpe-privacy.ts` and `packages/time-client` (indicator text,
+  comments) carry the new words. String values only: the demo-data barrel
+  is unchanged and its barrel test passes; demo-data (800) and time-client
+  tests pass.
+- Goldens and e2e: `e2e/golden/hr.golden.txt` and `gm.golden.txt` were
+  edited by hand on the attendance lines only, and `clock.spec.ts`,
+  `exit-files.spec.ts` and `blank-allow.ts` follow the new words. The
+  Playwright suite was NOT run here (no browser pass), so the golden edit
+  is unverified until the e2e shards run.
+- Residual: the engine and API keep the words `clockIn`, `clockOut` and
+  `CLOCK_OUT_TOO_LATE` as names in code and in the contract; API error
+  messages and `packages/api` notice templates ("while you are clocked
+  in") were not edited (API out of this slice).
+- Overtime texts: three lines said extra hours feed the run or are paid
+  once accepted (clock card, My attendance, approval item). They now say
+  the decision changes pay only if the company's policy says so.
+
+### 2. Items that depend on a client policy are flags only
+Audit of every place where one of the five items could touch pay:
+
+| Item | Where it touched pay | Now |
+|---|---|---|
+| Unjustified absence | web `absence/impact.ts` (`sessionAbsences`): a session-recorded "unauthorised" day became an engine unpaid absence and moved the "Not paid in full" shortfall | Off by default behind `payroll.payUnjustifiedAbsence` |
+| No payment account | held out of the file (24bj) | Unchanged: the one ruled exception |
+| Half day | none: the web classifies it (text); the API lists `HALF_DAY_ABSENCE` for hand entry and deducts nothing | No pay path; nothing to gate |
+| Hours below the standard | none: flagged; no deduction | No pay path; nothing to gate |
+| Extra hours (time above the standard day, read from attendance) | none: no pay figure reads them in the web or the API | No pay path; nothing to gate |
+| Unrecorded absence (scheduled day, no record, no leave) | API: `flagsNotDeducted`, never deducted | Unchanged |
+
+- The setting is a version of the Pay settings (`#/paypolicy`), per
+  client, in the same versioned list as the payment-account policy and
+  the cut-off day. Default off; older saved versions read as off. A
+  client's policy can switch it on later with no rebuild. Off, a
+  recorded unauthorised day stays a red flag for HR and appears in no
+  pay figure and no "Not paid in full" row; on, it costs the engine's
+  one day as before.
+- The settings page says plainly what is a flag only (extra hours, half
+  day, hours below the standard) and that a person with no payment
+  account is always held out. No switch exists for items that no pay
+  figure reads, so there is no dead control.
+- Tests (`pay-effects-policy.test.ts`, plus the four updated suites):
+  with the defaults the headline stays net 933,730.94, gross 938,680.94,
+  file 908,430.94 with 25,300.00 held, October against September
+  -19,669.06, the leaver 191,702.27; a session unauthorised day changes
+  no figure and no row by default; with the setting on only that
+  person's shortfall appears (and goes away when a later version turns it
+  off); a half day, a short day and an extra-hours day move no shortfall
+  with the setting on or off.
+
+### Owner questions left open (not decided here)
+1. Approved overtime in the API (`packages/api/src/time/pay-inputs.ts`
+   through `payroll/run-load.ts`): a timesheet day with an approved
+   decision (a person signs it) is priced by the engine, as is the
+   demo's own October overtime, which is part of the pinned headline.
+   I did not gate it: stripping it would move the pinned figures. I read
+   "extra hours" in 24cg as time worked above the standard day that the
+   attendance records show (the open point in 24bk), not an approved
+   overtime decision. If the owner means the approved decision too, the
+   gate is one policy flag read in `loadRunInputs`; say so.
+2. Days of pay per unjustified day above 1 still shapes words only.
+3. Pre-existing, confirmed by running the same three tests on the
+   commit before this slice (01cb9dc7): `arabic-parity` finds
+   `errors.PASSWORD_REJECTED` outside its baseline, `i18n.test.ts` finds
+   four `PAYMENT_*` error codes with no English text, and `mask-leaks`
+   fails on the PDF hidden-amounts case. The rest of the web unit suite
+   passes (2,545 tests).

@@ -1,9 +1,9 @@
 /**
- * Employee clock-in (phone and laptop): the sites with coordinates and
- * radii, the company's clock policy, the reason lists, the notice
- * wording, a person's shift on a day, the engine's day sheet for a
- * clocked day and where an extra hour goes in pay. Sample data; the
- * coordinates are example points near each place, not surveyed.
+ * Employee attendance logging (phone and laptop): the sites with coordinates
+ * and radii, the company's clock policy, the reason lists, the notice wording,
+ * a person's shift on a day, the engine's day sheet for a clocked day and
+ * where an extra hour goes in pay. Sample data; the coordinates are example
+ * points near each place, not surveyed.
  */
 import {
   computeDaySheet,
@@ -63,7 +63,7 @@ export const AWAY_REASONS: readonly Reason[] = [
   { id: "other", label: "Another reason: HR will ask" },
 ];
 
-/** A photo or place could not be taken: record the clock-in anyway. */
+/** A photo or place could not be taken: record the attendance anyway. */
 export const GAP_REASONS: readonly Reason[] = [
   { id: "no-camera", label: "This device has no camera" },
   { id: "camera-refused", label: "I did not allow the camera" },
@@ -75,8 +75,8 @@ export const GAP_REASONS: readonly Reason[] = [
 
 /** A day to correct: why it needs fixing, from a list. */
 export const FIX_REASONS: readonly Reason[] = [
-  { id: "forgot-out", label: "I forgot to clock out" },
-  { id: "forgot-in", label: "I forgot to clock in" },
+  { id: "forgot-out", label: "I forgot to log my departure" },
+  { id: "forgot-in", label: "I forgot to log my arrival" },
   { id: "device", label: "My phone or the network failed" },
   { id: "site", label: "I was at another site" },
   { id: "other", label: "Another reason: my manager will ask" },
@@ -87,7 +87,7 @@ export const NOTICE_REVIEW = "Provisional wording. Not reviewed by counsel.";
 
 /** Counsel questions to settle before this goes live. */
 export const NOTICE_QUESTIONS: readonly string[] = [
-  "Is a clock-in photo biometric or sensitive personal data?",
+  "Is an attendance photo biometric or sensitive personal data?",
   "Does consent hold when the employer requires the photo?",
   "Which retention period fits the purpose?",
 ];
@@ -97,11 +97,11 @@ export function clockNotice(company: string, retentionDays: number,
   mode: "off" | "photo" | "photo+location"): string[] {
   const lines = [
     `${company} records when you start, break and finish work.`,
-    "While you are clocked in, a bar says: Time tracking is on. You " +
-      "can pause it there at any time.",
+    "While you are logged as working, a bar says: Time tracking is on. " +
+      "You can pause it there at any time.",
   ];
   if (mode !== "off") {
-    lines.push("When you clock in and clock out, the front camera takes " +
+    lines.push("When you log arrival and departure, the front camera takes " +
       "one photo with the time and the site written on it. It is a " +
       "record that a person may look at. It does not prove who you " +
       "are, and no face matching is done.");
@@ -116,9 +116,9 @@ export function clockNotice(company: string, retentionDays: number,
     "the site's name. HR sees exceptions and, by default, the photo. " +
     "Every look at a photo is logged.",
   `Photos are deleted after ${retentionDays} days. If you decline, you ` +
-    "can still clock in: HR is told why there is no photo.",
-  "You may withdraw your agreement at any time on this page. Clock-in " +
-    "never depends on the photo.",
+    "can still log attendance: HR is told why there is no photo.",
+  "You may withdraw your agreement at any time on this page. Logging " +
+    "attendance never depends on the photo.",
   "It is not used to work out pay by itself: a person reviews it " +
     "before it affects attendance or overtime.");
   return lines;
