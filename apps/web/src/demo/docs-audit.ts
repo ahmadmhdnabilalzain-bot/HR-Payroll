@@ -3,6 +3,7 @@ import { isDocKind } from "../docs/kinds";
 import type { DocOp } from "../docs/docs-state";
 import type { AuditAddition } from "./audit-state";
 import type { DemoData } from "./data/types";
+import { CHAIRMAN } from "./sign-in";
 import type { DemoState } from "./state";
 
 type Make = (action: string, area: AuditAddition["area"],
@@ -19,7 +20,10 @@ const docIdOf = (a: DocOp): string => a.op === "open" ? a.open.docId
  * is never written, only that it was shown.
  */
 export function docAudit(a: DocOp, s: DemoState, d: DemoData,
-  make: Make, who: string): AuditAddition | null {
+  make: Make, seat: string): AuditAddition | null {
+  // The chairman sits in the General manager's seat but is not that
+  // person: the line says who really opened it.
+  const who = s.readOnly ? CHAIRMAN.name.en : seat;
   const id = docIdOf(a);
   const [kind = "", ...rest] = id.split("/");
   const doc = isDocKind(kind) ? resolveDoc({ d, s }, kind, rest.join("/"))

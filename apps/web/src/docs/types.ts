@@ -87,8 +87,9 @@ export interface SamplePage { w: number; h: number; svg: string }
 /** What the port hands back for one open. */
 export interface OpenGrant {
   doc: DocRecord;
-  mime: "image/svg+xml";
-  /** The bytes of each page (here: the drawn sample, as text). */
+  mime: string;
+  /** The drawn pages (demo). Empty for the real service: the viewer
+   * then offers the signed address `url`. */
   pages: SamplePage[];
   /** A short-lived address; the demo's is a local one that lapses. */
   url: string;

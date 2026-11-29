@@ -12,7 +12,10 @@ import type { DocRecord, Viewer } from "./types";
  * - A line manager: their own, and their team's papers that carry no
  *   pay (identity, claims, cases, IT files), the policies.
  * - HR and the General manager (and the chairman, read only): all.
- * - IT: IT files and the policies; never a personal or a pay paper.
+ * - IT: IT files and the policies, and their own papers like anyone's;
+ *   never another person's personal or pay paper.
+ * Everyone's own papers come first: the holder may open, show the
+ * number and add a version (HR may for anyone).
  */
 type Subject = Pick<DocRecord, "cls" | "holderId">;
 
@@ -48,17 +51,17 @@ export function viewerFor(d: DemoData, id: string): Viewer {
 export function mayOpen(v: Viewer, doc: Subject): boolean {
   if (v.role === "hr" || v.role === "gm") return true;
   if (doc.cls === "policy") return true;
-  if (v.role === "it") return doc.cls === "it";
   const own = doc.holderId !== null && doc.holderId === v.id;
   if (doc.cls === "company") return false;
   if (own) return true;
+  if (v.role === "it") return doc.cls === "it";
   if (v.role === "manager" && doc.holderId !== null &&
     v.teamIds.includes(doc.holderId)) return doc.cls !== "pay";
   return false;
 }
 
 const editor = (v: Viewer, doc: Subject): boolean => !v.readOnly &&
-  (v.role === "hr" || (v.role === "employee" && doc.holderId === v.id));
+  (v.role === "hr" || (doc.holderId !== null && doc.holderId === v.id));
 
 /** HR, or the holder: Show number is one tap and is logged. */
 export const mayReveal = (v: Viewer, doc: DocRecord): boolean =>

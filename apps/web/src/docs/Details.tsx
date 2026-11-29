@@ -1,4 +1,5 @@
 import { hrefOf } from "../demo/route";
+import { CHAIRMAN } from "../demo/sign-in";
 import { useDemo } from "../demo/state";
 import { useMaskText } from "../ui/mask";
 import b from "../ui/button.module.css";
@@ -45,10 +46,12 @@ function openedBy(d: DocRecord, s0: ReturnType<typeof useDemo>["state"],
   const by = new Map<string, { n: number; on: string }>();
   for (const o of s0.docOpens) {
     if (o.docId !== d.id || o.refused) continue;
-    const x = by.get(o.by);
-    by.set(o.by, { n: (x?.n ?? 0) + 1, on: o.on });
+    const k = o.chairman === true ? "chairman" : o.by;
+    const x = by.get(k);
+    by.set(k, { n: (x?.n ?? 0) + 1, on: o.on });
   }
-  return [...by].map(([id, x]) => `${name(id)}, ${longDate(x.on)}` +
+  return [...by].map(([id, x]) => `${id === "chairman"
+    ? CHAIRMAN.name.en : name(id)}, ${longDate(x.on)}` +
     (x.n > 1 ? ` (${x.n} times)` : ""));
 }
 

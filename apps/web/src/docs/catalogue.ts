@@ -192,7 +192,9 @@ function payslipDoc(c: DocCtx, subject: string): DocRecord | null {
   const slip = p === null ? null : c.d.people.payslip(subject);
   if (p === null || slip === null) return null;
   const r = blank("payslip", subject);
-  r.title = `Payslip, ${slip.month}`;
+  r.title = `Payslip, ${new Intl.DateTimeFormat("en", { timeZone:
+    "UTC", month: "long", year: "numeric" }).format(new Date(
+    `${slip.month}-01T00:00:00Z`))}`;
   r.holderId = p.id;
   r.holderName = p.name.en;
   r.issuedOn = slip.payEnd;
@@ -235,6 +237,10 @@ function paperDoc(c: DocCtx, kind: DocKind, subject: string):
     if (x === undefined) return null;
     const p = person(c, x.subjectId);
     r.title = x.title; r.holderId = p?.id ?? null;
+    // A paper that states salary is a pay paper (the team's manager
+    // does not open it; Hide amounts masks it).
+    r.hasPay = /AED\s*\d|salary/i.test(`${x.title} ${x.lines.join(" ")}`);
+    if (r.hasPay) r.cls = "pay";
     r.holderName = x.subjectName; r.source = x.seeded.length === 0
       ? "Waiting for signatures" : `Signed by ${x.seeded.length} of ` +
         `${x.signers.length} before the demo day`;

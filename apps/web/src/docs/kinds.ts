@@ -74,8 +74,5 @@ export const kindOfType = (type: string): DocKind | null =>
 
 /** The page of the sample that holds a field (0 is the first). */
 export function fieldPage(kind: DocKind, field: string): number {
-  if (kind === "contract") return field === "salary" ? 1 : 0;
-  if (kind === "passport" || kind === "emirates-id" ||
-    kind === "medical-insurance") return 0;
-  return 0;
+  return kind === "contract" && field === "salary" ? 1 : 0;
 }

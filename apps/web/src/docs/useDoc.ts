@@ -54,7 +54,8 @@ export function useOpenDoc(kind: DocKind, subject: string,
       logged.current = visit;
       dispatch({ type: "doc", op: { op: "open", open: { docId: id,
         by: viewer.id, role: viewer.role, on: data.expiry.asOf,
-        refused: !r.ok } } });
+        refused: !r.ok, ...(viewer.readOnly ? { chairman: true } : {}) }
+      } });
     });
     return () => { live = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps

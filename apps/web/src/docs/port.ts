@@ -69,7 +69,9 @@ export class DemoDocumentPort implements DocumentPort {
 }
 
 /** The real adapter: one fetch of the grant route. The viewer then
- * reads the signed address (an image or a PDF) until it lapses. */
+ * offers the signed address (an image or a PDF) until it lapses.
+ * A SKETCH: not wired to a running server (the route is not built);
+ * the path takes the document id and the current version. */
 export class ApiDocumentPort implements DocumentPort {
   constructor(private readonly call: (path: string) =>
     Promise<{ status: number; body: unknown }>,
@@ -85,7 +87,7 @@ export class ApiDocumentPort implements DocumentPort {
     if (r.status === 403 || doc === null) return { ok: false,
       reason: "denied", title: doc?.title ?? "Document" };
     const g = parseGrant(r.body);
-    return { ok: true, grant: { doc, mime: "image/svg+xml", pages: [],
+    return { ok: true, grant: { doc, mime: g.mime, pages: [],
       url: g.url, expiresAt: Date.parse(g.expiresAt) } };
   }
 }

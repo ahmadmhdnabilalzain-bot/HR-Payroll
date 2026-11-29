@@ -37,6 +37,9 @@ const otherPassport = feed.find((r) => r.kind === "passport" &&
   r.employeeId !== null && r.employeeId !== P.employeeId &&
   d.people.person(r.employeeId)?.approverId !== P.managerId)!;
 
+const personOf = (r: Role): string => r === "gm" ? P.gmId
+  : r === "it" ? P.itId : r === "manager" ? P.managerId : P.employeeId;
+
 const doc = (id: string, kind = "passport" as const) =>
   resolveDoc(ctx(), kind, id)!;
 
@@ -76,17 +79,37 @@ describe("who may open what", () => {
       .toBe(true);
   });
 
-  it("IT opens no personal or pay paper, only IT files and policies", () => {
+  it("IT opens IT files, policies and their own, no one else's", () => {
     const v = viewerOf(d, as("it"));
     for (const x of allDocs(ctx())) {
-      const ok = x.cls === "policy";
+      const ok = x.cls === "policy" || (x.holderId === P.itId &&
+        x.cls !== "company");
       expect(mayOpen(v, x), `${x.id} (${x.cls})`).toBe(ok);
     }
+    const mine = allDocs(ctx()).filter((x) => x.holderId === P.itId &&
+      x.cls !== "company");
+    expect(mine.length).toBeGreaterThan(0);
+    expect(mine.every((x) => mayOpen(v, x))).toBe(true);
     const itFile = resolveDoc(ctx(), "it-file",
       `${P.itId}~Laptop return form`)!;
     expect(mayOpen(v, itFile)).toBe(true);
     expect(mayOpen(viewerOf(d, as("employee")), itFile)).toBe(false);
   });
+
+  it("the holder shows their own number and adds a version, any role",
+    () => {
+      let seen = 0;
+      for (const role of ["manager", "it", "gm"] as const) {
+        const own = allDocs(ctx()).find((x) => x.kind === "passport" &&
+          x.holderId === personOf(role));
+        if (own === undefined) continue;
+        seen += 1;
+        const v = viewerOf(d, as(role));
+        expect(mayReveal(v, own), role).toBe(true);
+        expect(mayReplace(v, own), role).toBe(true);
+      }
+      expect(seen).toBeGreaterThan(0);
+    });
 
   it("company licences are for HR and the GM only", () => {
     const lic = doc("lic-001", "trade-licence" as never);
@@ -294,6 +317,16 @@ describe("the audit trail", () => {
     const e = s.auditAdded.at(-1)!;
     expect(e.action).toBe("people.document-refused");
     expect(e.summary).toContain("not shown to them");
+  });
+
+  it("the chairman is named, not the General manager's seat", () => {
+    const s = run(as("gm", true), { type: "doc", op: { op: "open", open: {
+      docId: id, by: P.gmId, role: "gm", on: d.expiry.asOf,
+      refused: false, chairman: true } } });
+    const e = s.auditAdded.at(-1)!;
+    expect(e.summary).toContain("Dr. Sultan Al Owais opened passport of");
+    expect(e.summary).not.toContain(d.employee(P.gmId).name.en);
+    expect(s.docOpens.at(-1)!.chairman).toBe(true);
   });
 
   it("showing a number is logged without the number", () => {

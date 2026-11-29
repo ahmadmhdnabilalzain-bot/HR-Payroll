@@ -1,3 +1,5 @@
+import { adHocSubject } from "../docs/href";
+import { OpenDocument } from "../docs/OpenDocument";
 import { switchLabel } from "../demo/sign-in";
 import { useSwitchRole } from "../demo/actions";
 import type { Approval } from "../demo/data/types";
@@ -149,7 +151,9 @@ function ClaimPage(p: { x: ExpenseView }) {
           <KeyValues items={[
             ...(a === undefined ? [] : [{ label: "Decides",
               value: whoIs(data, a.checkerId) }]),
-            { label: "Receipt", value: x.receipt },
+            { label: "Receipt", value: <OpenDocument kind="receipt"
+              subject={adHocSubject(x.employeeId, x.title)}>
+              {x.receipt}</OpenDocument> },
           ]} />
           {a !== undefined && verdict === undefined && !isChecker && (
             <div className={s.decide}>

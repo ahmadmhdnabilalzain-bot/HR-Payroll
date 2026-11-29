@@ -1,3 +1,4 @@
+import { downloadBytes } from "../lib/download";
 import type { SamplePage } from "./types";
 
 /** An SVG string as an address an <img> can show. */
@@ -43,14 +44,8 @@ export async function pagesToPng(pages: SamplePage[]): Promise<Blob | null> {
   return new Promise((done) => canvas.toBlob((b) => done(b), "image/png"));
 }
 
-/** Save a blob under a name through an anchor. */
-export function saveBlob(blob: Blob, name: string): void {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 30_000);
+/** Save a blob under a name (the repo's own download helper). */
+export async function saveBlob(blob: Blob, name: string): Promise<void> {
+  downloadBytes(name, new Uint8Array(await blob.arrayBuffer()),
+    blob.type);
 }

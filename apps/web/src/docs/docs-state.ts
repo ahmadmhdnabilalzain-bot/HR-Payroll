@@ -8,7 +8,9 @@ import type { Role } from "../demo/state";
  * size, like the Files screen's uploads.
  */
 export interface DocOpen { docId: string; by: string; role: Role;
-  on: string; refused: boolean }
+  on: string; refused: boolean;
+  /** The chairman (read only): `by` is the General manager's seat. */
+  chairman?: boolean }
 export interface DocAdd { docId: string; version: number;
   fileName: string; bytes: number; note: string; by: string; on: string;
   expiresOn: string | null }

@@ -1,4 +1,5 @@
 import { hrefOf } from "../demo/route";
+import { CHAIRMAN } from "../demo/sign-in";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { printPdf } from "../pdf/make";
@@ -60,7 +61,7 @@ function Denied(p: { title: string; viewer: Who }) {
       <div className={s.denied}>
         <h2>Not shown to you</h2>
         <p>This document exists. It is not shown to you.</p>
-        <p>Ask the person who owns it to send it to you.</p>
+        <p>Your role does not open it. If you need it, ask HR.</p>
         <div className={s.row}>
           {p.viewer.id !== hr && (
             <a className={`${b.btn} ${b.primary}`}
@@ -97,7 +98,8 @@ function Open(p: { grant: Extract<OpenResult, { ok: true }>;
   const { data, state, dispatch } = useDemo();
   const { lang } = useLocale();
   const doc = p.grant.grant.doc;
-  const me = data.employee(p.viewer.id).name[lang];
+  const me = p.viewer.readOnly ? CHAIRMAN.name[lang]
+    : data.employee(p.viewer.id).name[lang];
   const on = data.expiry.asOf;
   const take = (how: "original" | "watermarked" | "print"): void => {
     dispatch({ type: "doc", op: { op: "take", docId: doc.id,
@@ -113,7 +115,7 @@ function Open(p: { grant: Extract<OpenResult, { ok: true }>;
     void get.then(async (r) => {
       if (!r.ok) return;
       const png = await pagesToPng(r.grant.pages);
-      if (png !== null) saveBlob(png, doc.fileName.replace(
+      if (png !== null) await saveBlob(png, doc.fileName.replace(
         /\.png$/, how === "original" ? ".png" : "-copy.png"));
     });
   };
@@ -134,9 +136,19 @@ function Open(p: { grant: Extract<OpenResult, { ok: true }>;
           {t === "stop" ? "Expired" : t === "warn" ? "Ends soon"
             : "Valid"}</StatusPill>} />
       <div className={s.page}>
-        <Viewer pages={p.grant.grant.pages} title={doc.title}
-          startPage={page} tools={<MoreMenu text="Download"
-            label="Download or print" items={items} />} />
+        {p.grant.grant.pages.length === 0 ? (
+          <div className={s.denied}>
+            <h2>The file</h2>
+            <p>It opens from a signed address that lapses in a minute.</p>
+            <a className={`${b.btn} ${b.primary}`} href={p.grant.grant.url}
+              target="_blank" rel="noopener noreferrer">
+              Open the file</a>
+          </div>
+        ) : (
+          <Viewer pages={p.grant.grant.pages} title={doc.title}
+            startPage={page} tools={<MoreMenu text="Download"
+              label="Download or print" items={items} />} />
+        )}
         <div className={s.panel} id="doc-panel">
           <Details doc={doc} viewer={p.viewer} shown={p.shown} />
           <Replace doc={doc} viewer={p.viewer} />

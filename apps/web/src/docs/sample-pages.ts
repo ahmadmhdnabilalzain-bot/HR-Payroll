@@ -73,23 +73,30 @@ function card(c: DrawCtx, issuer: string, label: string): SamplePage {
       text(34, 256, "Signature (sample)", { size: 11, fill: C.G4 });
     return frame(c, 540, 340, issuer, back);
   }
-  const body = silhouette(24, 56, 100, 126) +
-    field(c, 148, 74, `${label} number`, c.numberText, "number", 360) +
-    field(c, 148, 126, "Name", fact(r, "Name"), "name", 360) +
-    field(c, 148, 178, "Nationality (code)", fact(r, "Nationality"),
-      undefined, 160) +
-    field(c, 330, 178, "Expires", fact(r, "Date of expiry"), "expiry",
-      190) +
-    text(24, 280, fact(r, "Job title"), { size: 12, fill: C.G4 });
+  // A card held by the company has no photo and no nationality.
+  const own = r.holderId !== null;
+  const x = own ? 148 : 24;
+  const body = (own ? silhouette(24, 56, 100, 126) : "") +
+    field(c, x, 74, `${label} number`, c.numberText, "number", 360) +
+    field(c, x, 126, own ? "Name" : "Holder", fact(r, "Name") ||
+      r.holderName, "name", 480) +
+    (own ? field(c, x, 178, "Nationality (code)",
+      fact(r, "Nationality"), undefined, 160) : "") +
+    field(c, own ? 330 : x, 178, "Expires", fact(r, "Date of expiry"),
+      "expiry", 190) +
+    text(24, 280, own ? fact(r, "Job title") : fact(r, "Employer"),
+      { size: 12, fill: C.G4 });
   return frame(c, 540, 340, issuer, body);
 }
 
 /** An A4 page of labelled rows, with grey bars for body text. */
 function form(c: DrawCtx, issuer: string, title: string,
   rows: [string, string][], key?: Record<string, string>): SamplePage {
-  let y = 130;
-  let out = text(36, 84, title, { size: 22, bold: true }) +
-    text(36, 104, c.rec.holderName, { size: 12, fill: C.G4 });
+  const head = wrap(title, 32).slice(0, 2);
+  let y = 130 + (head.length - 1) * 26;
+  let out = head.map((l, i) => text(36, 84 + i * 26, l, { size: 22,
+    bold: true })).join("") + text(36, 104 + (head.length - 1) * 26,
+    c.rec.holderName, { size: 12, fill: C.G4 });
   for (const [label, value] of rows.slice(0, 8)) {
     const lines = wrap(value, 46);
     out += field(c, 36, y, label, lines[0] ?? "", key?.[label], 520);
@@ -162,8 +169,9 @@ function certificate(c: DrawCtx): SamplePage {
 /** Receipts, quotations, case files and the like. */
 function plain(c: DrawCtx): SamplePage {
   const r = c.rec;
-  return form(c, `${fact(r, "Employer") || "Fictional company"}`,
-    r.title, r.facts.filter((f) => f[1] !== ""));
+  return form(c, r.kind === "gov-letter" ? "Sample issuer (fictional)"
+    : fact(r, "Employer") || "Fictional company", r.title,
+  r.facts.filter((f) => f[1] !== ""));
 }
 
 /** One page of the sample file for this document. */
