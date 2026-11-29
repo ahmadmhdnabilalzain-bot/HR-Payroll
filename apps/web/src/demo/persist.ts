@@ -168,10 +168,14 @@ function store(): Storage | null {
 function clearAll(own = false): void {
   const st = store();
   if (st === null) return;
-  const from = own ? ownPrefix() : STORY_PREFIX;
   try {
     for (const k of Object.keys(st)) {
-      if (k.startsWith(from) || (!own && k.startsWith(LOAD_PREFIX))) {
+      const story = k.startsWith(STORY_PREFIX);
+      // This company's copies, and copies from before they were kept
+      // per company; a reset takes every company's and the markers.
+      const mine = story && (k.startsWith(ownPrefix()) ||
+        !k.startsWith(`${STORY_PREFIX}:`));
+      if (own ? mine : story || k.startsWith(LOAD_PREFIX)) {
         st.removeItem(k);
       }
     }
