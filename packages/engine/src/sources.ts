@@ -1,6 +1,7 @@
 import { EngineError } from "./errors";
 import { deepFreeze } from "./freeze";
 import type { RuleSource } from "./rules/types";
+import { EMIRATISATION_SOURCES } from "./sources-emiratisation";
 import { TAX_SOURCES } from "./sources-tax";
 
 const LAW_URL = "https://uaelegislation.gov.ae/en/legislations/1541";
@@ -55,6 +56,7 @@ const ARTICLES: Record<string, RuleSource> = {
 export const SOURCES: Record<string, RuleSource> = deepFreeze({
   ...ARTICLES,
   ...TAX_SOURCES,
+  ...EMIRATISATION_SOURCES,
   LAW_33_2021: {
     url: LAW_URL,
     note: "Federal Decree-Law 33 of 2021, Articles 29 and 51",

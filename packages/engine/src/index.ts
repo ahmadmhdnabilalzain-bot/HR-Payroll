@@ -65,3 +65,6 @@ export * from "./tax/corporate-tax";
 export * from "./tax/einvoicing";
 export * from "./ledger";
 export * from "./vat";
+export * from "./sources-emiratisation";
+export * from "./rules/emiratisation-rules";
+export * from "./emiratisation/rules-calc";
