@@ -49,13 +49,19 @@ const EVENT_COLS = `e.id, e.source_type, e.source_id, e.revision, e.event,
 
 const PAYROLL_KINDS = ["pay-run", "final-settlement"];
 
+/**
+ * An event (`posting_events e`) not yet posted: it has no journal. The
+ * posting command and the close checklist read the same predicate.
+ */
+export const UNPOSTED_EVENT = `NOT EXISTS (SELECT 1 FROM posting_journals pj
+  WHERE pj.company_id = e.company_id AND pj.event_id = e.id)`;
+
 async function pending(tx: Db, companyId: string, entityId: string)
   : Promise<EventRow[]> {
   return tx.query<EventRow>(
     `SELECT ${EVENT_COLS} FROM posting_events e
      WHERE e.company_id = $1 AND e.entity_id = $2
-       AND NOT EXISTS (SELECT 1 FROM posting_journals pj
-         WHERE pj.company_id = e.company_id AND pj.event_id = e.id)
+       AND ${UNPOSTED_EVENT}
      ORDER BY e.source_type, e.source_id, e.revision, e.created_at, e.id`,
     [companyId, entityId]);
 }
@@ -89,15 +95,20 @@ async function raise(tx: Db, p: Principal, s: Stamp, e: EventRow,
   into.push({ eventId: e.id, code, detail });
 }
 
-const MEMO: Record<PostingEventType, string> = { "pay-run": "Pay run",
-  "pay-run-correction": "Pay run correction",
-  "final-settlement": "Final settlement", bill: "Supplier bill",
-  "bill-credit-note": "Supplier credit note" };
-
-const memoOf = (e: EventRow) =>
-  `${MEMO[e.event]} ${e.entry_date.slice(0, 7)}`;
-
 const BILL_KINDS = ["bill", "bill-credit-note"];
+
+const MEMO: Partial<Record<PostingEventType, string>> = {
+  "pay-run": "Pay run", "final-settlement": "Final settlement",
+  "pay-run-correction": "Pay run correction", bill: "Supplier bill",
+  "bill-credit-note": "Supplier credit note",
+  "accrual-run": "Provision movement",
+  "accrual-adjustment": "Actuarial difference",
+  "payroll-accrual": "Payroll accrual",
+  "prepayment-release": "Prepaid release",
+  "expense-accrual": "Expense accrual" };
+
+const memoOf = (e: EventRow) => `${MEMO[e.event] ?? e.event} ${
+  e.entry_date.slice(0, 7)}`;
 
 interface Checked {
   lines: ReturnType<typeof linesOf>;

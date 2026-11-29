@@ -1,3 +1,5 @@
+import { LEDGER_REPORT_EXAMPLES } from "./examples-ledger-reports";
+
 const ID = "7b1e0f84-0000-4000-8000-000000000a01";
 const ENT = "7b1e0f84-0000-4000-8000-000000000a02";
 const HASH = "a".repeat(64);
@@ -15,8 +17,9 @@ const journal = {
       debit: "0.00", credit: "938680.94", departmentId: null }],
 };
 
-/** One valid example per slice A1b response schema. */
+/** One valid example per slice A1b response schema (and slice D's). */
 export const LEDGER_EXAMPLES: Record<string, unknown> = {
+  ...LEDGER_REPORT_EXAMPLES,
   JournalRead: journal,
   JournalReadList: { items: [journal] },
   JournalDraftView: { id: ID, entityId: ENT, status: "prepared",

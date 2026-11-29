@@ -1756,7 +1756,7 @@ see something, never blank pages. The advisor sets how much data:
   merge; before the full e2e and before Arabic. The dead-click and
   fail-open walks are sharded per section with a fresh page.
 
-### 24w. Finance slice B: payables, as built (29 Nov)
+### 24aa. Finance slice B: payables, as built (29 Nov)
 
 Status word: BACKED on the API and tested on PostgreSQL; the web
 screens are not built (no walk, so not "walked").
@@ -1781,3 +1781,53 @@ screens are not built (no walk, so not "walked").
 - Cut and open: see the slice report (no web, no foreign currency, no
   purchase orders so the match answers "no order on file", no ageing,
   no `files` XML mime, no field reviews, no supplier threshold test).
+
+### 24w. Later sectors deferred (owner, 29 Nov)
+
+The hospitality and logistics seed profiles (and the Dana pack, and other
+sector seed generators) are deferred to later next week. Not built now.
+The bank, insurer and construction profiles stay as built.
+
+### 24x. Arabic letters and the review gate (technical ruling, 29 Nov)
+
+The API refuses to issue an Arabic letter until `letterTemplateNativeReview`
+records a named reviewer ("reviewed"). Ruling 24u says there is no
+reviewer and Arabic is never labelled reviewed. Resolution: add a distinct
+state "checked by the advisor method, not native reviewed" (glossary,
+parity audit, blind back-translation, rendering check). Issuing an Arabic
+letter is allowed in that state, the letter and the Setup screen say so
+plainly, and the word "reviewed" is never used for it. Built in the
+Arabic translation slice (after demo-data density merges). Web PDFs stay
+English until shaping is proven (docs/arabic/pdf-plan.md); the API letter
+path (headless Chrome, embedded font) can render Arabic today.
+### 24y. El Nilein pack built (agent note, 29 Nov)
+
+`elnilein` is a pack on the bank layer (`?tenant=elnilein`), beside the
+untouched demo bank. Public details only, read from nileinuae.com on 29
+Nov 2026: name, Arabic name (nileinuae.com/ar/), address and telephone
+line (contact page) and the indigo of the site's buttons (#312782; the
+page's primary read #2C3686, so the owner confirms). Left out on purpose:
+e-mail address, licence or registration number, the licensing line, the
+"since 1977" claim. Roster and pay are the demo bank's, so the headline
+figures are the same. The colour is in the PDF letterhead only. Every
+PDF, CSV and Excel file of a tenant with `demoMark`, a brand colour or a
+logo slot says "Demo, sample data"; its stamp reads DEMO, SAMPLE DATA,
+never the client's name. Open: the logo file (slot `elnilein-logo`, bytes
+not committed, `src/pdf/brand-assets/` is git-ignored) and drawing an
+image in the PDF writer (ASCII only today; the name is drawn as a
+wordmark meanwhile). The salary file (text/plain, machine format) carries
+no mark.
+
+### 24z. UI upgrade scope: full theme and shell (owner, 29 Nov)
+
+The owner chose the full theme and shell upgrade (the 24n list, including
+the shell, theme and Home items held back: U07, U17, U18, U21, U22, U23,
+U24, U27, U29, U32, U33) plus the visual finish of existing screens. The
+goal: visuals superior to any competitor in the UAE market. Rules stand:
+ink/paper/grey only, no client brand colour on screens, one codebase per
+tenant, Vite + React + CSS modules, type tokens 12/13/15/17/22/28/56,
+GSAP motion with reduced-motion, Hide amounts masks, fix order spacing,
+colour, icons, copy, type, layout, details, visuals, motion. Before it
+starts: the design toolchain is proven to run (one real call per tool),
+the UAE competitor benchmark is read, and density, finance B and the code
+review are merged. The advisor reviews the result in full.

@@ -87,7 +87,11 @@ never in the stored layer.
   the demo)
 - `identity.emirate`, `address[]`, `phone` (Notes: letterhead and letters)
 - `identity.letterhead` (Notes: tagline, footer, signatory line, `logoAssetId`,
-  `logoDarkAssetId` (assets sit in the existing files store, kind `brand`))
+  `logoDarkAssetId` (assets sit in the existing files store, kind `brand`),
+  `brandColour` ("#rrggbb", used inside the PDF letterhead only, never on
+  the app screens) and `demoMark` (every PDF, CSV and Excel file says
+  "Demo, sample data"; a pack with a brand colour or a logo slot is a demo
+  tenant whatever this flag says))
 - `identity.languages` (Notes: `primary: "en"`, `secondary: "ar"`,
   `secondaryEnabled: false` until review)
 - `identity.currency` (Notes: fixed `AED` (UAE only))

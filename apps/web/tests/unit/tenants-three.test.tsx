@@ -56,8 +56,10 @@ import { VIEWS, type ViewProps } from "../../src/views";
 import { pdfText } from "../helpers/pdf-text";
 
 /**
- * Three demo tenants from one codebase (tenant spec 8, T6, T9): the
- * demo bank, the demo insurer and a small contractor. Each shows its own
+ * Four tenants from one codebase (tenant spec 8, T6, T9): the demo
+ * bank, the demo insurer, a small contractor and the first client's
+ * pack, El Nilein Bank (bank layer, the demo bank's fictional roster).
+ * Each shows its own
  * words and modules; the bank's headline numbers do not move. Each
  * tenant also has its own workforce (spec steps 4 and 5): its own
  * people, departments, grades and pay (tenant-workforce.test.ts).
@@ -67,7 +69,7 @@ const config = (id: string): TenantConfig => {
   if (!r.ok) throw new Error(JSON.stringify(r.problems));
   return r.config;
 };
-const TENANTS = ["zarqan", "najma", "mirsal"] as const;
+const TENANTS = ["zarqan", "najma", "mirsal", "elnilein"] as const;
 const INSURER_ONLY = ["commissions", "regulated-roles"] as const;
 const use = (id: string): void => setTenantConfig(config(id));
 
@@ -84,6 +86,7 @@ describe("each tenant has its own words", () => {
         "unconfirmed"],
       mirsal: ["Mirsal Demo Contracting", "the company", "sme",
         "required"],
+      elnilein: ["El Nilein Bank", "the bank", "bank", "excluded"],
     } as const;
     for (const id of TENANTS) {
       use(id);
@@ -96,22 +99,28 @@ describe("each tenant has its own words", () => {
 
   it("no tenant carries another's name or the bank's words", () => {
     const text = (id: string): string => JSON.stringify(config(id));
-    expect(text("najma")).not.toMatch(/Zarqan|Mirsal|\bthe bank\b/i);
-    expect(text("mirsal")).not.toMatch(/Zarqan|Najma|\bthe bank\b/i);
-    expect(text("zarqan")).not.toMatch(/Najma|Mirsal/);
+    expect(text("najma")).not.toMatch(
+      /Zarqan|Mirsal|El Nilein|\bthe bank\b/i);
+    expect(text("mirsal")).not.toMatch(
+      /Zarqan|Najma|El Nilein|\bthe bank\b/i);
+    expect(text("zarqan")).not.toMatch(/Najma|Mirsal|El Nilein/);
+    // The client's pack is a bank, so "the bank" is its own word; it
+    // carries no other tenant's name.
+    expect(text("elnilein")).not.toMatch(/Zarqan|Najma|Mirsal/);
   });
 
   it("the letterhead and a PDF carry the tenant's own name", () => {
     for (const [id, name] of [["zarqan", "Zarqan Demo Bank"],
       ["najma", "Najma Demo Insurance"],
-      ["mirsal", "Mirsal Demo Contracting"]] as const) {
+      ["mirsal", "Mirsal Demo Contracting"],
+      ["elnilein", "El Nilein Bank"]] as const) {
       use(id);
       expect(LETTERHEAD.name).toBe(name);
       const out = pdfText(buildPdfBytes({ kind: "report", title: "Check",
         sections: [{ paragraphs: ["x"] }] })).join("\n");
       expect(out).toContain(name);
       for (const other of ["Zarqan Demo Bank", "Najma Demo Insurance",
-        "Mirsal Demo Contracting"]) {
+        "Mirsal Demo Contracting", "El Nilein Bank"]) {
         if (other !== name) expect(out).not.toContain(other);
       }
     }
@@ -192,9 +201,12 @@ describe("T9: a hidden module is absent everywhere, present elsewhere",
       expect(bank).toContain("pay.commission");
       expect(sme).not.toContain("pay.commission");
       expect(insurer).not.toContain("pay.commission");
+      // El Nilein is on the bank layer: the bank's areas, no others.
+      expect(ids("elnilein")).toEqual(bank);
       // Everything else is shown to all three, in the same order.
       const rest = (l: string[]): string[] => l.filter((x) =>
-        !own.includes(x) && x !== "pay.commission");
+        !own.includes(x) && x !== "pay.commission" &&
+        !x.startsWith("labour."));
       expect(rest(insurer)).toEqual(rest(bank));
       expect(rest(sme)).toEqual(rest(bank));
       // The reports list is the same filter.
@@ -406,6 +418,11 @@ describe("T6: the bank's headline numbers do not move", () => {
     statements(60);
     roleRows(AS_OF, roleIds(INITIAL));
     use("zarqan");
+    check();
+  });
+
+  it("under the client's pack the numbers are the bank's own", () => {
+    use("elnilein");
     check();
   });
 

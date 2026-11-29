@@ -97,6 +97,37 @@ export const errors = {
   RECEIPT_TYPE_NOT_ALLOWED: "Receipts must be JPEG, PNG or PDF files.",
   NO_ELIGIBLE_APPROVER: "Nobody else can sign this off. Add another " +
     "owner, HR user or person who signs off first.",
+  GRANT_REQUIRED: "You need a finance grant for this entity to do " +
+    "that.",
+  OWNER_REQUIRED: "Only an owner can do that.",
+  SOD_REFUSED: "The person who prepared this cannot sign it off.",
+  JOURNAL_NOT_FOUND: "That journal was not found.",
+  DRAFT_NOT_FOUND: "That draft was not found.",
+  CLOSE_REQUEST_NOT_FOUND: "That close request was not found.",
+  RULE_NOT_FOUND: "That posting rule was not found.",
+  NOT_SIGNED_OFF: "This has not been signed off yet.",
+  NOTHING_TO_SIGN_OFF: "There is nothing waiting to be signed off.",
+  PERIOD_MOVE: "That period change is not allowed from its current " +
+    "state.",
+  PERIOD_CLOSED: "That period is closed.",
+  PERIOD_SOFT_CLOSED: "That period is soft closed. A signed-off " +
+    "exception is needed to post to it.",
+  NO_OPEN_PERIOD: "There is no open period to post to.",
+  DRAFT_NOT_WAITING: "This draft is not waiting for a decision.",
+  DRAFT_NOT_SIGNED_OFF: "This draft has not been signed off.",
+  CLOSE_NOT_WAITING: "This close request is not waiting for a decision.",
+  RULE_NOT_WAITING: "This rule is not waiting for a decision.",
+  POSTING_WORKER_MISSING: "No posting worker has been pinned for this " +
+    "company.",
+  ALREADY_REVERSED: "This journal has already been reversed.",
+  REVERSAL_OF_REVERSAL: "A reversal cannot itself be reversed.",
+  ENTITY_MISMATCH: "That does not belong to this entity.",
+  ACCOUNT_NOT_OPEN: "That account is not open for posting.",
+  RULE_DRY_RUN_FAILED: "The trial run of this rule did not pass. Check " +
+    "the rule and try again.",
+  RULE_SHAPE: "The posting rule is not in a valid shape.",
+  INVALID_PERIOD: "That period is not valid.",
+  REASON_REQUIRED: "A reason is needed.",
   CHAIN_LOCKED: "This sign-off chain is fixed and cannot be changed " +
     "here.",
   CHAIN_INVALID: "The sign-off chain is not valid. Check the tiers and " +

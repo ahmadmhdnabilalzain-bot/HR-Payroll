@@ -12,11 +12,14 @@ const ROUTES_VAT = join(CONTRACT, "routes-vat.ts");
 const PRODUCT_DIRS = [join(API, "tax"), join(API, "einvoicing"),
   join(CONTRACT, "tax"), join(CONTRACT, "einvoicing"),
   // Finance (slice A0): the ledger folder of the api.
-  join(API, "ledger")];
+  join(API, "ledger"),
+  // Finance (slice B): payables.
+  join(API, "payables")];
 
 /** Product files outside those folders, by name pattern. */
 const PRODUCT_FILES: [string, RegExp][] = [
-  [CONTRACT, /^routes-(vat|tax|einvoic).*\.ts$/],
+  [CONTRACT, /^routes-(vat|tax|einvoic|payables).*\.ts$/],
+  [join(API, "routes"), /^payables\.ts$/],
   [join(API, "routes"), /^(vat|tax|einvoic).*\.ts$/],
   [CONTRACT, /^(ledger|approval-subjects).*\.ts$/],
   [join(CONTRACT, "modules"), /^finance\.ts$/],

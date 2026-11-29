@@ -105,10 +105,19 @@ describe("ROUTES", () => {
       expect(ROUTES.find((r) => r.id === id)?.roles, id)
         .toEqual(["owner", "hr"]);
     }
-    const csv = ROUTES.filter((r) => r.contentType === "text/csv-optional")
-      .map((r) => r.id).sort();
+    const csv = ROUTES.filter((r) => r.contentType === "text/csv-optional"
+      && r.id.startsWith("expense")).map((r) => r.id).sort();
     expect(csv).toEqual(["expensePayouts", "expenseSummary",
       "expenseVatRegister"]);
+    // Slice D's seven finance reports answer CSV too, read only.
+    const ledger = ROUTES.filter((r) => r.contentType === "text/csv-optional"
+      && r.id.startsWith("ledger")).map((r) => r.id).sort();
+    expect(ledger).toEqual(["ledgerBalanceSheet", "ledgerByDimension",
+      "ledgerCashView", "ledgerCloseChecklist", "ledgerGeneralLedger",
+      "ledgerProfitAndLoss", "ledgerTrialBalance"]);
+    expect(ROUTES.filter((r) => r.id.startsWith("ledger")
+      && r.path.includes("/reports/")).every((r) => r.method === "GET"))
+      .toBe(true);
   });
 });
 

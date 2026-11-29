@@ -13,6 +13,21 @@ export const POSTING_TERMS = [
   "deduction.loan", "deduction.fine", "deduction.other",
   "settlement.gratuity", "settlement.leave", "settlement.net",
   "bill.net", "bill.vat", "bill.gross",
+  // Slice E: the provision a leaver's settlement clears, and what is
+  // left to expense (short) or to give back (over) on each balance.
+  "provision.gratuity-held", "provision.leave-held",
+  "settlement.gratuity-short", "settlement.gratuity-over",
+  "settlement.leave-short", "settlement.leave-over",
+  // Slice E: the month-end movement of each provision, up or down.
+  "accrual.gratuity-up", "accrual.gratuity-down",
+  "accrual.leave-up", "accrual.leave-down",
+  "accrual.actuarial-up", "accrual.actuarial-down",
+  // Slice E: salary earned and not yet in a pay run, a company total.
+  "accrual.payroll",
+  // Slice E: prepaid and accrued expense schedules (no pay in them).
+  "schedule.software", "schedule.medical-insurance",
+  "schedule.vehicle-insurance", "schedule.government-fees",
+  "schedule.professional-fees", "schedule.total",
 ] as const;
 export type PostingTerm = (typeof POSTING_TERMS)[number];
 
@@ -25,7 +40,9 @@ export const PAY_EVENTS = ["pay-run", "pay-run-correction",
   "final-settlement"] as const;
 /** Supplier bills and credit notes (finance slice B). */
 export const BILL_EVENTS = ["bill", "bill-credit-note"] as const;
-export const POSTING_EVENTS = [...PAY_EVENTS, ...BILL_EVENTS] as const;
+export const POSTING_EVENTS = [...PAY_EVENTS, ...BILL_EVENTS,
+  "accrual-run", "accrual-adjustment", "payroll-accrual",
+  "prepayment-release", "expense-accrual"] as const;
 export type PostingEventType = (typeof POSTING_EVENTS)[number];
 
 export const isBillEvent = (e: PostingEventType): boolean =>
@@ -38,6 +55,18 @@ export const isBillEvent = (e: PostingEventType): boolean =>
  */
 export const OPEN_RUN_TOTAL_TERMS: readonly PostingTerm[] = [
   "social.security"];
+
+/** A term that carries no pay: the dry run does not class its account. */
+export const isPayTerm = (t: PostingTerm): boolean =>
+  !t.startsWith("schedule.");
+
+/**
+ * A held provision must be cleared by the rule that posts it. A rule
+ * that leaves such a term out would book the settlement in full and
+ * keep the liability, so it is refused, never dropped.
+ */
+export const MUST_POST_TERMS: readonly PostingTerm[] = [
+  "provision.gratuity-held", "provision.leave-held"];
 
 /** A group smaller than this cannot post on its own (spec 3.3). */
 export const ROLL_UP_GROUP_SIZE = 3;
@@ -97,7 +126,8 @@ export interface RuleLineOut {
 }
 
 export type EvaluateRefusal = "NO_LINES" | "NEGATIVE_TERM"
-  | "UNKNOWN_TERM" | "UNBALANCED" | "WRONG_EVENT" | "BAD_RULE";
+  | "UNKNOWN_TERM" | "UNBALANCED" | "WRONG_EVENT" | "BAD_RULE"
+  | "UNUSED_TERM";
 
 export type Evaluated =
   | { ok: true; lines: RuleLineOut[]; total: LedgerFils }
@@ -179,6 +209,12 @@ export function evaluateRule(rule: PostingRule, event: PostingEventInput,
     for (const [k, v] of Object.entries(g.terms)) {
       if (!isTerm(k)) return refuse("UNKNOWN_TERM", k);
       if ((v ?? 0n) < 0n) return refuse("NEGATIVE_TERM", k);
+    }
+  }
+  for (const t of MUST_POST_TERMS) {
+    if (termTotal(groups, t) > 0n &&
+      !rule.lines.some((l) => l.term === t)) {
+      return refuse("UNUSED_TERM", t);
     }
   }
   const out = new Map<string, { account: string; side: RuleSide;
@@ -265,7 +301,7 @@ export function dryRun(rule: PostingRule, accounts: ReadonlyMap<string,
       if (a.class === "pay-confidential") {
         issues.push({ code: "BILL_ON_PAY_ACCOUNT", detail: l.account });
       }
-    } else if (a.class !== "pay-confidential" &&
+    } else if (isPayTerm(l.term) && a.class !== "pay-confidential" &&
       !OPEN_RUN_TOTAL_TERMS.includes(l.term)) {
       issues.push({ code: "PAY_ON_OPEN_ACCOUNT",
         detail: `${l.account} ${l.term}` });

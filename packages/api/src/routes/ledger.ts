@@ -7,7 +7,6 @@ import {
 import { parseLedgerMoney } from "@payroll/engine";
 import { openRequest } from "../approvals/requests";
 import type { SubjectHandlers } from "../approvals/subjects";
-import { CodedError } from "../coded-error";
 import type { Db } from "../db/db";
 import type { AppDeps } from "../deps";
 import { register, type App, type ReqCtx } from "../http/context";
@@ -25,9 +24,10 @@ import { ensurePostingWorker } from "../ledger/posting-worker";
 import {
   assertAuditReader,
   assertGrant,
-  loadPrincipal,
   type Principal,
 } from "../ledger/principal";
+import { assertReader, principalFor } from "../ledger/route-access";
+import { registerLedgerReportRoutes } from "./ledger-reports";
 import {
   listRuleVersions,
   proposeRule,
@@ -38,26 +38,6 @@ type Q = { entityId: string };
 const co = (ctx: ReqCtx) => ctx.tenant!.companyId;
 const stamp = (ctx: ReqCtx) => ({ at: ctx.deps.now().toISOString(),
   newId: ctx.deps.newId });
-
-/** The caller on one entity of this company (404 for another's). */
-async function principalFor(ctx: ReqCtx, entityId: string)
-  : Promise<Principal> {
-  const [e] = await ctx.tx.query(
-    `SELECT 1 FROM ledger_entities WHERE company_id = $1 AND id = $2`,
-    [co(ctx), entityId]);
-  if (e === undefined) throw new ApiError("NOT_FOUND");
-  return loadPrincipal(ctx.tx, { companyId: co(ctx), entityId,
-    userId: ctx.user!.id, mfa: ctx.session?.mfa === true,
-    now: ctx.deps.now().toISOString() });
-}
-
-/** Any finance grant on the entity, or an owner: may read its books. */
-function assertReader(p: Principal): void {
-  if (!p.isOwner && p.grants.size === 0) {
-    throw new CodedError("GRANT_REQUIRED",
-      "This needs a finance grant on this entity");
-  }
-}
 
 function contentOf(b: JournalDraftCreate["content"]): ManualContent {
   if (b.kind === "reversal") {
@@ -146,6 +126,7 @@ async function readJournals(tx: Db, p: Principal, where: string,
 
 export function registerLedgerRoutes(app: App, deps: AppDeps,
   handlers: SubjectHandlers): void {
+  registerLedgerReportRoutes(app, deps);
   register(app, deps, "listJournals", (ctx: ReqCtx<unknown, Q & {
     period?: string }>) => guarded(async () => {
     const p = await principalFor(ctx, ctx.query.entityId);

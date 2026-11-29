@@ -423,3 +423,95 @@ describe("words", () => {
       .toBe("The bank checks {thing}");
   });
 });
+
+describe("the client pack (El Nilein Bank, bank layer)", () => {
+  const pack = PACKS["elnilein"]!;
+  const cfg = (): TenantConfig => {
+    const r = resolvePack(pack);
+    if (!r.ok) throw new Error(JSON.stringify(r.problems));
+    return r.config;
+  };
+  const strings = (v: Json): string[] => typeof v === "string" ? [v]
+    : Array.isArray(v) ? v.flatMap(strings)
+      : v !== null && typeof v === "object"
+        ? Object.values(v).flatMap(strings) : [];
+
+  it("validates, carries its digest and holds no secret or personal " +
+    "data", () => {
+    expect(digestMatches(pack)).toBe(true);
+    expect(scanForSecrets(pack.config as Json)).toEqual([]);
+    const c = cfg();
+    expect(c.kind).toBe("sandbox");
+    expect(c.sector.profile).toBe("bank");
+    expect(pack.manifest.extends).toEqual(["base@1", "sector-bank@1"]);
+    expect(pack.seed).toBeUndefined();
+  });
+
+  it("the digest is fixed by its content, and edits move it", () => {
+    expect(pack.digest).toMatch(/^sha256-[0-9a-f]{64}$/);
+    expect(buildPack({ ...pack, config: { ...pack.config } }).digest)
+      .toBe(pack.digest);
+    const other = buildPack({ ...pack, manifest: { ...pack.manifest,
+      version: "1.0.1" } });
+    expect(other.digest).not.toBe(pack.digest);
+  });
+
+  it("the demo bank's pack is untouched and the tenants differ", () => {
+    expect(PACKS["zarqan"]!.digest).toBe("sha256-95a6797751a69fca4b33f756" +
+      "abbe82c4fde4669e7d027997f7d2a703349cd059");
+    const z = resolved();
+    expect(z.identity.letterhead.brandColour).toBeNull();
+    expect(z.identity.letterhead.demoMark).toBe(false);
+    expect(z.identity.letterhead.logoAssetId).toBeNull();
+    const c = cfg();
+    expect(c.identity.name).toBe("El Nilein Bank");
+    expect(c.identity.nameAr).toBe("بنك النيلين");
+    expect(c.words.employer).toBe("El Nilein Bank");
+    expect(c.words.theEmployer).toBe("the bank");
+    expect(c.payroll.wps).toBe(z.payroll.wps);
+  });
+
+  it("states only public details: no licence, tax number or e-mail",
+    () => {
+      const c = cfg();
+      expect(c.identity.tradeLicence).toBeNull();
+      expect(c.identity.taxRegistrationNumber).toBeNull();
+      expect(strings(pack.config as Json).join("\n"))
+        .not.toMatch(/@|\bP\.?O\.? Box\b|\blicen[cs]e number\b/i);
+      expect(c.identity.address).toEqual(["Sultan Bin Nahyan Building",
+        "Al Danah Zone 1", "Abu Dhabi", "Tel +971 2 626 9995"]);
+    });
+
+  it("a brand colour or a logo slot comes with the demo mark and " +
+    "a sandbox tenant (24u)", () => {
+    for (const p of Object.values(PACKS)) {
+      const r = resolvePack(p);
+      if (!r.ok) throw new Error(JSON.stringify(r.problems));
+      const l = r.config.identity.letterhead;
+      if (l.brandColour !== null || l.logoAssetId !== null) {
+        expect([p.manifest.id, l.demoMark, r.config.kind])
+          .toEqual([p.manifest.id, true, "sandbox"]);
+      }
+    }
+    const l = cfg().identity.letterhead;
+    expect(l.brandColour).toBe("#312782");
+    expect(l.logoAssetId).toBe("elnilein-logo");
+    expect(pack.assets).toEqual({});
+  });
+
+  it("a brand colour must be a six-digit hex", () => {
+    const r = resolveLayers([...below(), client({ identity: {
+      letterhead: { brandColour: "indigo" } } })]);
+    expect(r.ok).toBe(false);
+  });
+
+  it("no pack, layer or word claims a legal or regulatory status", () => {
+    const text = [...Object.values(PACKS).map((p) => p.config),
+      ...Object.values(LAYERS).map((l) => l.config)]
+      .flatMap((c) => strings(c as Json)).join("\n");
+    const claims = ["lawful", "compliant", "complies", "exempt",
+      "certified", "licen[cs]ed", "regulated by", "approved by",
+      "guarantee", "100 ?%", "central bank", "supervis"];
+    expect(text).not.toMatch(new RegExp(claims.join("|"), "i"));
+  });
+});

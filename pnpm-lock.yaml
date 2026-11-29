@@ -72,6 +72,9 @@ importers:
       '@axe-core/playwright':
         specifier: 4.14.1
         version: 4.14.1(playwright-core@1.63.0)
+      '@payroll/glossary':
+        specifier: workspace:*
+        version: link:../../packages/glossary
       '@playwright/test':
         specifier: 1.63.0
         version: 1.63.0
@@ -183,6 +186,12 @@ importers:
       zod:
         specifier: 4.6.7
         version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+
+  packages/glossary:
     devDependencies:
       '@types/node':
         specifier: 22.20.7

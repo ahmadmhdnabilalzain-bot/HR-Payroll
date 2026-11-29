@@ -51,6 +51,13 @@ const Identity = z.strictObject({
   letterhead: z.strictObject({
     tagline: Text, footer: Text, signatoryLine: MaybeText,
     logoAssetId: MaybeText, logoDarkAssetId: MaybeText,
+    /** The brand colour, "#rrggbb": used inside the PDF letterhead only,
+     * never on the app screens (owner ruling 24u). */
+    brandColour: z.string().regex(/^#[0-9a-fA-F]{6}$/).nullable(),
+    /** A demo tenant: every PDF, CSV and Excel file says "Demo, sample
+     * data". Read from the pack alone; no screen or address switches
+     * it off. */
+    demoMark: z.boolean(),
   }),
   languages: z.strictObject({
     primary: z.literal("en"), secondary: z.literal("ar"),

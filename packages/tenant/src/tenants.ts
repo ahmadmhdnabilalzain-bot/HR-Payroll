@@ -1,5 +1,6 @@
 import { BASE } from "../layers/base";
 import { SECTORS } from "../layers/sectors";
+import { ELNILEIN } from "../packs/elnilein";
 import { MIRSAL } from "../packs/mirsal";
 import { NAJMA } from "../packs/najma";
 import { ZARQAN } from "../packs/zarqan";
@@ -19,6 +20,7 @@ export const PACKS: Readonly<Record<string, TenantPack>> = {
   zarqan: ZARQAN,
   najma: NAJMA,
   mirsal: MIRSAL,
+  elnilein: ELNILEIN,
 };
 
 export const DEFAULT_TENANT = "zarqan";

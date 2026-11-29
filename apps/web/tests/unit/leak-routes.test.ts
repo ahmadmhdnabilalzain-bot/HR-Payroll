@@ -31,7 +31,7 @@ const DIR = resolve(process.cwd(), "e2e/leak-routes.d");
  * change what the golden text walks.
  */
 const TENANT_DIR = resolve(process.cwd(), "e2e/leak-routes.t");
-const TENANTS = ["najma", "mirsal"] as const;
+const TENANTS = ["najma", "mirsal", "elnilein"] as const;
 
 /** `routesOf` for each seat while another tenant is set. */
 function routesFor(tenant: (typeof TENANTS)[number]):
@@ -170,6 +170,14 @@ describe("the route list the leak scan walks", () => {
       // Sales commission is the default tenant's alone.
       expect(of("najma")).not.toContain("#/pay-run/commission");
       expect(of("mirsal")).not.toContain("#/pay-run/commission");
+    });
+
+  it("the client's list is the demo bank's own, with the bank's modules",
+    () => {
+      const of = (t: string): Record<string, string[]> => JSON.parse(
+        readFileSync(resolve(TENANT_DIR, `${t}.json`), "utf8"));
+      expect(of("elnilein")).toEqual(Object.fromEntries(
+        SEATS.map((x) => [x.name, now[x.name]])));
     });
 
   it("each file is a module of the registry, or core", () => {

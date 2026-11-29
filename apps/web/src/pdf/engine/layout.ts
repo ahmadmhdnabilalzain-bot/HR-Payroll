@@ -65,15 +65,22 @@ export function cellText(c: PdfCell, hide: boolean): string {
 interface Run {
   x: number; y: number; text: string; size: number; face: Face;
   gray: number;
+  /** A brand colour (letterhead only); the grey is used when left out. */
+  rgb?: readonly [number, number, number];
 }
+
+const colour = (rgb: readonly [number, number, number]): string =>
+  rgb.map(num).join(" ");
 
 class Page {
   ops: string[] = [];
   constructor(readonly w: number, readonly h: number) {}
   text(r: Run): void {
     if (r.text === "") return;
+    const fill = r.rgb === undefined ? `${num(r.gray)} g`
+      : `${colour(r.rgb)} rg`;
     this.ops.push(`BT /${r.face === "bold" ? "F2" : "F1"} ${num(r.size)} ` +
-      `Tf ${num(r.gray)} g 1 0 0 1 ${num(r.x)} ${num(r.y)} Tm ` +
+      `Tf ${fill} 1 0 0 1 ${num(r.x)} ${num(r.y)} Tm ` +
       `${literal(r.text)} Tj ET`);
   }
   /** Text ending at x. */
@@ -83,6 +90,11 @@ class Page {
   line(x1: number, y1: number, x2: number, y2: number, w: number,
     gray: number): void {
     this.ops.push(`${num(gray)} G ${num(w)} w ${num(x1)} ${num(y1)} m ` +
+      `${num(x2)} ${num(y2)} l S`);
+  }
+  lineRgb(x1: number, y1: number, x2: number, y2: number, w: number,
+    rgb: readonly [number, number, number]): void {
+    this.ops.push(`${colour(rgb)} RG ${num(w)} w ${num(x1)} ${num(y1)} m ` +
       `${num(x2)} ${num(y2)} l S`);
   }
   rect(x: number, y: number, w: number, h: number, gray: number): void {
@@ -103,6 +115,20 @@ function logo(p: Page, x: number, y: number, s: number): void {
     `${num(x + s - i)} ${num(y + i)} l S`);
 }
 
+/**
+ * The two big lines of the stamp. A demo tenant's stamp says it is a
+ * demo, never the client's name: a round stamp and a pen signature
+ * under a real company's name could pass as genuine. Others take
+ * their own name, split before "Demo" when it has one, so the demo
+ * company's stamp reads as it always did.
+ */
+function stampWords(): [string, string] {
+  if (LETTERHEAD.demoMark !== null) return ["DEMO", "SAMPLE DATA"];
+  const w = LETTERHEAD.name.toUpperCase().split(/\s+/);
+  const cut = w.length > 2 && w[w.length - 2] === "DEMO" ? 2 : 1;
+  return [w.slice(0, w.length - cut).join(" "), w.slice(-cut).join(" ")];
+}
+
 /** A round company stamp, turned a little, in a soft ink. */
 function stamp(p: Page, cx: number, cy: number, on: string): void {
   const a = (-9 * Math.PI) / 180;
@@ -117,11 +143,18 @@ function stamp(p: Page, cx: number, cy: number, on: string): void {
   const ink = 0.3;
   p.raw(`q ${num(c)} ${num(s)} ${num(-s)} ${num(c)} ${num(cx)} ${num(cy)} ` +
     `cm ${ink} G 1.6 w ${circle(36)} 0.6 w ${circle(31)}`);
-  const mid = (t: string, y: number, size: number, face: Face): void =>
-    p.text({ x: -widthOf(t, size, face) / 2, y, text: t, size, face,
+  // A name line wider than the inner ring (about 50 points at this
+  // height) is set smaller to fit. The shipped lines already fit and
+  // keep their size, and the two small lines are never touched.
+  const mid = (t: string, y: number, size: number, face: Face): void => {
+    const fit = size < 8 ? size
+      : Math.min(size, size * 50 / widthOf(t, size, face));
+    p.text({ x: -widthOf(t, fit, face) / 2, y, text: t, size: fit, face,
       gray: ink });
-  mid("ZARQAN", 11, 8, "bold");
-  mid("DEMO BANK", 2, 8, "bold");
+  };
+  const [top, bottom] = stampWords();
+  mid(top, 11, 8, "bold");
+  mid(bottom, 2, 8, "bold");
   p.line(-22, -3, 22, -3, 0.5, ink);
   mid("HUMAN RESOURCES", -11, 5, "bold");
   mid(on.toUpperCase(), -19, 4.6, "regular");
@@ -160,19 +193,41 @@ interface Ctx {
 
 const s = (c: Ctx, t: string): string => c.hide ? maskMoney(t) : t;
 
+/** "Demo, sample data", as real text, when the tenant is a demo. */
+function demoMarkLine(c: Ctx, y: number, size: number): void {
+  const m = LETTERHEAD.demoMark;
+  if (m !== null) {
+    c.page.textEnd({ x: c.left + c.width, y, text: m, size, face: "bold",
+      gray: INK });
+  }
+}
+
 function letterhead(c: Ctx): void {
   const p = c.page;
   const top = p.h - MARGIN;
   const right = c.left + c.width;
-  logo(p, c.left, top - 30, 30);
-  p.text({ x: c.left + 40, y: top - 13, text: LETTERHEAD.name, size: 15,
-    face: "bold", gray: INK });
-  p.text({ x: c.left + 40, y: top - 26, text: LETTERHEAD.tagline,
-    size: 8, face: "regular", gray: GREY });
+  const brand = LETTERHEAD.brand;
+  if (brand === null) {
+    logo(p, c.left, top - 30, 30);
+    p.text({ x: c.left + 40, y: top - 13, text: LETTERHEAD.name, size: 15,
+      face: "bold", gray: INK });
+    p.text({ x: c.left + 40, y: top - 26, text: LETTERHEAD.tagline,
+      size: 8, face: "regular", gray: GREY });
+  } else {
+    // The name as a wordmark in the brand colour (the logo slot is
+    // empty, or its image cannot be drawn yet: see brandAssets.ts).
+    p.text({ x: c.left, y: top - 14, text: LETTERHEAD.name, size: 17,
+      face: "bold", gray: INK, rgb: brand });
+    p.text({ x: c.left, y: top - 27, text: LETTERHEAD.tagline,
+      size: 8, face: "regular", gray: GREY });
+  }
   LETTERHEAD.address.forEach((line, i) => p.textEnd({ x: right,
     y: top - 5 - i * 9.5, text: line, size: 7.5, face: "regular",
     gray: GREY }));
-  p.line(c.left, top - 44, right, top - 44, 0.6, RULE * 0.9);
+  if (brand === null) {
+    p.line(c.left, top - 44, right, top - 44, 0.6, RULE * 0.9);
+  } else p.lineRgb(c.left, top - 44, right, top - 44, 1, brand);
+  demoMarkLine(c, top - 56, 8);
   c.y = top - 66;
 }
 
@@ -180,12 +235,19 @@ function runningHead(c: Ctx): void {
   const p = c.page;
   const top = p.h - MARGIN;
   const right = c.left + c.width;
-  logo(p, c.left, top - 12, 12);
-  p.text({ x: c.left + 18, y: top - 9, text: LETTERHEAD.name, size: 9,
-    face: "bold", gray: INK });
+  const brand = LETTERHEAD.brand;
+  if (brand === null) {
+    logo(p, c.left, top - 12, 12);
+    p.text({ x: c.left + 18, y: top - 9, text: LETTERHEAD.name, size: 9,
+      face: "bold", gray: INK });
+  } else {
+    p.text({ x: c.left, y: top - 9, text: LETTERHEAD.name, size: 9,
+      face: "bold", gray: INK, rgb: brand });
+  }
   p.textEnd({ x: right, y: top - 9, text: s(c, c.doc.title), size: 8,
     face: "regular", gray: GREY });
   p.line(c.left, top - 18, right, top - 18, 0.5, RULE);
+  demoMarkLine(c, top - 29, 7);
   c.y = top - 38;
 }
 

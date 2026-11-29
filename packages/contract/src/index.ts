@@ -21,6 +21,7 @@ export * from "./ledger-dimensions";
 export * from "./ledger-journal";
 export * from "./ledger-posting";
 export * from "./ledger-payables";
+export * from "./ledger-reports";
 export * from "./modules/finance";
 export * from "./approvals";
 export * from "./receipts";
