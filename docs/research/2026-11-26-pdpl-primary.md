@@ -69,7 +69,7 @@ Date: 2026-11-26. Research notes, not legal advice.
   and establishments located in free zones in the Country and have
   special legislations regarding Personal Data protection."
 - Employment: NOT FOUND as an exemption. No employee-data carve-out
-  exists; employment appears only as a lawful basis (Art 4(8)).
+  exists; employment appears mainly as a lawful basis (Art 4(8)); Art 4(4) also names employees (occupational medicine; quote check row 1.06).
 - Free zones: 2(2)(g) exempts free-zone entities only where the free
   zone has its own data protection legislation. DIFC and ADGM are
   NOT named in the federal text (NOT FOUND); that they have their own
@@ -339,3 +339,12 @@ Date: 2026-11-26. Research notes, not legal advice.
   jurisdiction and confirm with counsel.
 - Have counsel confirm the Arabic text and current status before
   launch.
+
+## Update 29 Nov 2026 (second pass D1, D2; quote check section 4.1)
+
+Executive regulations of the PDPL and UAE Data Office guidance documents were
+still not located on 29 Nov (STILL NOT FOUND). The portal's related-legislation
+page for the law lists only Federal Decree-Law 30/2024 (Know Your Client
+platform) and 26/2025 (Child Digital Safety). Not issued is likeliest; this is
+not confirmed. No other change: every quote above was re-fetched and
+matched, with one stretch noted at Art 4(4) (rows 1.01 to 1.18).

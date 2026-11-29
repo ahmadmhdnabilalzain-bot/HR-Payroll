@@ -395,3 +395,18 @@ Decree-Law (Federal Decree-Law 47 of 2022) was not read.
 - Note: Boru Consulting and other consultancy pages that surfaced in
   search were used only to find instrument numbers, never as a source of rule
   text.
+
+## Updates 29 Nov 2026 (second pass V7 to V13; quote check section 4.7)
+
+- MD 243 Art 4, Art 6(5) and Art 11 are replaced by MD 197/2026 (read from the
+  MoF copy, marked CONFIDENTIAL with a blank issue date; gazette copy not
+  seen). MD 197 replaces Arts 4, 6(5) and 11 only, so Art 6(6) stands.
+- E-invoicing mandatory field list: FOUND (V 1.1, 28 October 2026; 51 fields
+  for a tax invoice, 49 for a commercial invoice). The Data Dictionary and
+  PINT-AE specification: still NOT FOUND (not fetched).
+- Accredited service provider list: FOUND (MoF page modified 27 Nov 2026,
+  90 entries, MD 168/2026 Art 13).
+- Penalties: Cabinet Decision 173/2026 repeals Cabinet Decision 106/2025.
+- VAT 201 current layout: still NOT FOUND (the FTA page shows the boxes as
+  images).
+- MoF Guidelines: the file reads V 2.1, 25 November 2026.
