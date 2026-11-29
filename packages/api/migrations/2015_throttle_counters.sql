@@ -45,9 +45,12 @@ CREATE FUNCTION throttle_make_room(p_kind text, p_now bigint,
   BEGIN
     SELECT count(*) INTO c FROM throttle_counters WHERE kind = p_kind;
     IF c < p_max THEN RETURN true; END IF;
-    DELETE FROM throttle_counters
-    WHERE kind = p_kind AND p_now - start_ms >= span_ms
-      AND until_ms <= p_now;
+    -- Rows another request holds are skipped, never waited for.
+    DELETE FROM throttle_counters t
+    WHERE (t.kind, t.key) IN (
+      SELECT x.kind, x.key FROM throttle_counters x
+      WHERE x.kind = p_kind AND p_now - x.start_ms >= x.span_ms
+        AND x.until_ms <= p_now FOR UPDATE SKIP LOCKED);
     SELECT count(*) INTO c FROM throttle_counters WHERE kind = p_kind;
     IF c < p_max THEN RETURN true; END IF;
     IF p_evict THEN

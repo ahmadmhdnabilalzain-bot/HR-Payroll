@@ -60,6 +60,8 @@ function masterKey(text: string | undefined): Uint8Array | null {
   return key.length === 32 ? new Uint8Array(key) : null;
 }
 
+type Env = Record<string, string | undefined>;
+
 /** Fewer distinct bytes than this is not a random key. */
 const MIN_DISTINCT_KEY_BYTES = 16;
 
@@ -68,8 +70,7 @@ const MIN_DISTINCT_KEY_BYTES = 16;
  * Exactly that value, not "anything but development": a local run
  * with the variable unset keeps its defaults.
  */
-export const isProduction = (env: Record<string, string | undefined>) =>
-  env.NODE_ENV === "production";
+export const isProduction = (env: Env) => env.NODE_ENV === "production";
 
 /** The variable names, never a value, in one message. */
 function refuse(problems: string[]): never {
@@ -77,21 +78,47 @@ function refuse(problems: string[]): never {
     `the environment:\n${problems.map((p) => `- ${p}`).join("\n")}`);
 }
 
-function trustProxyHops(env: Record<string, string | undefined>,
-  problems: string[]): number {
-  const text = env.TRUST_PROXY_HOPS;
-  if (isProduction(env) && (text === undefined || text === "")) {
-    // A wrong count shares one address key across callers, or lets a
-    // caller choose its own: it must be a decision, not a default.
-    problems.push("TRUST_PROXY_HOPS is required in production (the " +
-      "number of reverse proxies in front of the API, 0 to 3)");
-    return 0;
+/** What every run needs: present and well formed. */
+function problemsOf(env: Env): string[] {
+  const problems: string[] = [];
+  if (masterKey(env.PAYROLL_MASTER_KEY) === null) {
+    problems.push(KEY_MESSAGE);
   }
-  const hops = Number(text ?? "0");
+  if (env.DATABASE_URL === undefined || env.DATABASE_URL === "") {
+    problems.push("DATABASE_URL is required");
+  }
+  const port = Number(env.PORT ?? "8787");
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    problems.push("PORT must be a whole number from 1 to 65535");
+  }
+  if (env.RECEIPTS_DIR === undefined || env.RECEIPTS_DIR === "") {
+    problems.push("RECEIPTS_DIR is required");
+  }
+  const hops = Number(env.TRUST_PROXY_HOPS ?? "0");
   if (!Number.isInteger(hops) || hops < 0 || hops > 3) {
     problems.push("TRUST_PROXY_HOPS must be a whole number from 0 to 3");
   }
-  return hops;
+  return problems;
+}
+
+/**
+ * What a deployed API needs on top (NODE_ENV=production): the proxy
+ * count as a decision, not a default (a wrong count shares one address
+ * key across callers, or lets a caller choose its own), and a master
+ * key that looks random.
+ */
+export function productionProblems(env: Env): string[] {
+  const problems: string[] = [];
+  if (env.TRUST_PROXY_HOPS === undefined || env.TRUST_PROXY_HOPS === "") {
+    problems.push("TRUST_PROXY_HOPS is required in production (the " +
+      "number of reverse proxies in front of the API, 0 to 3)");
+  }
+  const key = masterKey(env.PAYROLL_MASTER_KEY);
+  if (key !== null && new Set(key).size < MIN_DISTINCT_KEY_BYTES) {
+    problems.push("PAYROLL_MASTER_KEY is not random (too few distinct " +
+      "bytes in production)");
+  }
+  return problems;
 }
 
 /**
@@ -99,33 +126,14 @@ function trustProxyHops(env: Record<string, string | undefined>,
  * missing or bad required variable is reported together, by name, so
  * a deployment is fixed in one pass; nothing starts until all pass.
  */
-export function loadConfig(env: Record<string, string | undefined>)
-  : Config {
-  const problems: string[] = [];
-  const key = masterKey(env.PAYROLL_MASTER_KEY);
-  if (key === null) problems.push(KEY_MESSAGE);
-  else if (isProduction(env) &&
-    new Set(key).size < MIN_DISTINCT_KEY_BYTES) {
-    problems.push("PAYROLL_MASTER_KEY is not random (too few distinct " +
-      "bytes in production)");
-  }
-  const databaseUrl = env.DATABASE_URL;
-  if (databaseUrl === undefined || databaseUrl === "") {
-    problems.push("DATABASE_URL is required");
-  }
-  const port = Number(env.PORT ?? "8787");
-  if (!Number.isInteger(port) || port < 1 || port > 65535) {
-    problems.push("PORT must be a whole number from 1 to 65535");
-  }
-  const receiptsDir = env.RECEIPTS_DIR;
-  if (receiptsDir === undefined || receiptsDir === "") {
-    problems.push("RECEIPTS_DIR is required");
-  }
-  const hops = trustProxyHops(env, problems);
+export function loadConfig(env: Env): Config {
+  const problems = problemsOf(env);
   if (problems.length > 0) refuse(problems);
-  return { databaseUrl: databaseUrl!,
-    migrateUrl: env.MIGRATE_DATABASE_URL ?? databaseUrl!,
-    masterKey: key!, port, receiptsDir: receiptsDir!,
+  const hops = Number(env.TRUST_PROXY_HOPS ?? "0");
+  const databaseUrl = env.DATABASE_URL!;
+  return { databaseUrl, migrateUrl: env.MIGRATE_DATABASE_URL ?? databaseUrl,
+    masterKey: masterKey(env.PAYROLL_MASTER_KEY)!,
+    port: Number(env.PORT ?? "8787"), receiptsDir: env.RECEIPTS_DIR!,
     channels: loadChannelConfig(env),
     publicApiBaseUrl: httpsUrl(env, "PUBLIC_API_BASE_URL"),
     publicAppBaseUrl: httpsUrl(env, "PUBLIC_APP_BASE_URL"),
@@ -136,4 +144,15 @@ export function loadConfig(env: Record<string, string | undefined>)
       env.JOBS_LIST_DATABASE_URL === "" ? null
       : env.JOBS_LIST_DATABASE_URL,
     trustProxyHops: hops, signupEnabled: signupEnabledFrom(env) };
+}
+
+/**
+ * The entry points' loader (main.ts, deploy/serve.ts): loadConfig,
+ * with the production rules added and every problem listed at once.
+ */
+export function loadStartConfig(env: Env): Config {
+  const problems = [...problemsOf(env),
+    ...(isProduction(env) ? productionProblems(env) : [])];
+  if (problems.length > 0) refuse(problems);
+  return loadConfig(env);
 }

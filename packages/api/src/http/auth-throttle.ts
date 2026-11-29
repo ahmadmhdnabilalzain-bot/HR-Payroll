@@ -75,25 +75,34 @@ const slotOf = (r: Row): Slot => ({ start: Number(r.start_ms),
   span: Number(r.span_ms), n: r.n, max: Number(r.max_n),
   until: Number(r.until_ms) });
 
-/** The row, locked, so concurrent callers count one by one. */
-async function lock(tx: Db, kind: string, key: string)
+/** The row; `forUpdate` locks it so concurrent callers count in turn. */
+async function lock(tx: Db, kind: string, key: string, forUpdate = true)
   : Promise<Slot | undefined> {
   const [r] = await tx.query<Row>(
     `SELECT start_ms, span_ms, n, max_n, until_ms FROM throttle_counters
-     WHERE kind = $1 AND key = $2 FOR UPDATE`, [kind, key]);
+     WHERE kind = $1 AND key = $2${forUpdate ? " FOR UPDATE" : ""}`,
+    [kind, key]);
   return r === undefined ? undefined : slotOf(r);
 }
 
-/** Writes the slot (a new row, or a reset of an expired one). */
-async function save(tx: Db, kind: string, key: string, s: Slot)
-  : Promise<void> {
-  await tx.query(
+const values = (kind: string, key: string, s: Slot) => [kind, key,
+  s.start, s.span, s.n, String(s.max), s.until];
+
+/** True when this call created the row (it holds the lock on it). */
+async function insertNew(tx: Db, kind: string, key: string, s: Slot)
+  : Promise<boolean> {
+  const rows = await tx.query(
     `INSERT INTO throttle_counters (kind, key, start_ms, span_ms, n,
        max_n, until_ms) VALUES ($1, $2, $3, $4, $5, $6, $7)
-     ON CONFLICT (kind, key) DO UPDATE SET start_ms = $3, span_ms = $4,
-       n = $5, max_n = $6, until_ms = $7`,
-    [kind, key, s.start, s.span, s.n, String(s.max), s.until]);
+     ON CONFLICT (kind, key) DO NOTHING RETURNING kind`,
+    values(kind, key, s));
+  return rows.length === 1;
 }
+
+const reset = (tx: Db, kind: string, key: string, s: Slot) => tx.query(
+  `UPDATE throttle_counters SET start_ms = $3, span_ms = $4, n = $5,
+     max_n = $6, until_ms = $7 WHERE kind = $1 AND key = $2`,
+  values(kind, key, s));
 
 const bump = (tx: Db, kind: string, key: string, n: number,
   until?: number, last?: number) => tx.query(
@@ -115,6 +124,29 @@ async function room(tx: Db, kind: string, now: number, max: number,
     "SELECT throttle_make_room($1, $2, $3, $4) AS ok",
     [kind, now, max, evict]);
   return r?.ok === true;
+}
+
+/**
+ * The row for a key, locked and ready to count: a live row; an
+ * expired one reset to `fresh`; or a new one (room made first). Null
+ * when a new row has no room. A new row is inserted with DO NOTHING,
+ * so callers racing to create it cannot reset each other's count: the
+ * loser waits for the winner's commit, then counts on top of it.
+ */
+async function claim(tx: Db, kind: string, key: string, fresh: Slot,
+  expired: (s: Slot) => boolean, makeRoom: () => Promise<boolean>)
+  : Promise<Slot | null> {
+  for (let tries = 0; tries < 3; tries++) {
+    const s = await lock(tx, kind, key);
+    if (s !== undefined) {
+      if (!expired(s)) return s;
+      await reset(tx, kind, key, fresh);
+      return fresh;
+    }
+    if (!await makeRoom()) return null;
+    if (await insertNew(tx, kind, key, fresh)) return fresh;
+  }
+  return null;
 }
 
 /** A short, one-way key: the submitted email is never kept as text. */
@@ -143,13 +175,11 @@ async function overflow(tx: Db, deps: HandlerDeps, kind: string,
   ip: string, now: number, span: number, max: number)
   : Promise<number | null> {
   const id = `${kind}|${prefixOf(ip)}`;
-  let w = await lock(tx, "coarse", id);
-  if (w === undefined || now - w.start >= span) {
-    if (w === undefined && !await room(tx, "coarse", now,
-      limitsOf(deps).maxKeys, false)) return Math.ceil(span / 1000);
-    w = { start: now, span, n: 0, max, until: 0 };
-    await save(tx, "coarse", id, w);
-  }
+  const w = await claim(tx, "coarse", id,
+    { start: now, span, n: 0, max, until: 0 },
+    (s) => now - s.start >= span,
+    () => room(tx, "coarse", now, limitsOf(deps).maxKeys, false));
+  if (w === null) return Math.ceil(span / 1000);
   if (w.n >= w.max) return waitOf(w, now);
   await bump(tx, "coarse", id, w.n + 1);
   return null;
@@ -162,19 +192,21 @@ async function overflow(tx: Db, deps: HandlerDeps, kind: string,
 async function windowHit(tx: Db, deps: HandlerDeps, kind: string,
   ip: string, key: string, now: number, span: number, max: number,
   count = true): Promise<number | null> {
-  let w = await lock(tx, kind, key);
-  if (w === undefined || now - w.start >= span) {
-    if (!count) return null;
-    if (w === undefined && !await room(tx, kind, now,
-      limitsOf(deps).maxKeys, true)) {
-      return overflow(tx, deps, `w${span}:${max}`, ip, now, span,
-        max * COARSE);
-    }
-    w = { start: now, span, n: 0, max, until: 0 };
-    await save(tx, kind, key, w);
+  if (!count) {
+    const w = await lock(tx, kind, key, false);
+    if (w === undefined || now - w.start >= span || w.n < max) return null;
+    return waitOf(w, now);
+  }
+  const w = await claim(tx, kind, key,
+    { start: now, span, n: 0, max, until: 0 },
+    (s) => now - s.start >= span,
+    () => room(tx, kind, now, limitsOf(deps).maxKeys, true));
+  if (w === null) {
+    return overflow(tx, deps, `w${span}:${max}`, ip, now, span,
+      max * COARSE);
   }
   if (w.n >= max) return waitOf(w, now);
-  if (count) await bump(tx, kind, key, w.n + 1);
+  await bump(tx, kind, key, w.n + 1);
   return null;
 }
 
@@ -246,19 +278,16 @@ export function pairHeld(enter: Enter, deps: HandlerDeps, email: string,
   const now = deps.now().getTime();
   const key = `${digest(email)}|${ip}`;
   return own(enter, async (tx) => {
-    let p = await lock(tx, "pair", key);
-    if (p === undefined || (now - p.start > FAIL_WINDOW &&
-      p.until <= now)) {
-      if (p === undefined && !await room(tx, "pair", now, l.maxKeys,
-        true)) {
-        // No room: the pair is not tracked, and every untracked pair
-        // shares one bucket (fail closed once that is used up).
-        return await overflow(tx, deps, "pair", ip, now, FAIL_WINDOW,
-          l.freeAttempts * COARSE) !== null;
-      }
-      p = { start: now, span: FAIL_WINDOW, n: 0, max: l.freeAttempts,
-        until: 0 };
-      await save(tx, "pair", key, p);
+    const p = await claim(tx, "pair", key,
+      { start: now, span: FAIL_WINDOW, n: 0, max: l.freeAttempts,
+        until: 0 },
+      (s) => now - s.start > FAIL_WINDOW && s.until <= now,
+      () => room(tx, "pair", now, l.maxKeys, true));
+    if (p === null) {
+      // No room: the pair is not tracked, and every untracked pair
+      // shares one bucket (fail closed once that is used up).
+      return await overflow(tx, deps, "pair", ip, now, FAIL_WINDOW,
+        l.freeAttempts * COARSE) !== null;
     }
     if (p.until > now) return true;
     const n = p.n + 1;
@@ -285,15 +314,13 @@ export async function accountFailed(enter: Enter, deps: HandlerDeps,
   const now = deps.now().getTime();
   const l = limitsOf(deps);
   const n = await own(enter, async (tx) => {
-    let w = await lock(tx, "acct", userId);
-    if (w === undefined || now - w.start >= HOUR) {
-      // The alert is best effort: with no room it is skipped.
-      if (w === undefined && !await room(tx, "acct", now, l.maxKeys,
-        true)) return 0;
-      w = { start: now, span: HOUR, n: 0, max: Number.MAX_SAFE_INTEGER,
-        until: 0 };
-      await save(tx, "acct", userId, w);
-    }
+    // The alert is best effort: with no room it is skipped.
+    const w = await claim(tx, "acct", userId,
+      { start: now, span: HOUR, n: 0, max: Number.MAX_SAFE_INTEGER,
+        until: 0 },
+      (s) => now - s.start >= HOUR,
+      () => room(tx, "acct", now, l.maxKeys, true));
+    if (w === null) return 0;
     await bump(tx, "acct", userId, w.n + 1);
     return w.n + 1;
   });
