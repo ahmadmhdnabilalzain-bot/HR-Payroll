@@ -14,6 +14,7 @@ import {
   type ItField,
   type ItRequestType,
 } from "./wpg-it";
+import { FLEET_ITEM_OWNERS } from "./wpg-fleet";
 
 /**
  * Who signs what (owner's verdict, items 10, 11 and 11b): every request
@@ -151,6 +152,7 @@ export const ITEM_OWNERS: readonly ItemOwner[] = [
   { item: "pay-run", label: "Monthly pay run", owner: "hr",
     informed: ["gm"], slaDays: 2 },
   ...IT_ITEM_OWNERS,
+  ...FLEET_ITEM_OWNERS,
 ];
 
 export const whoSignsRow = (type: RequestTypeId): WhoSignsRow => {
