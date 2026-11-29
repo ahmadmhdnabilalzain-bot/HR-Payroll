@@ -13,6 +13,8 @@ import {
   type ExpiryView,
 } from "../../people/expiry/model";
 import { canSeePay, personFor, visibleIds } from "../../demo/time-off";
+import { densityKey, readDensity, writeDensity, type Density }
+  from "../../prefs/density";
 import { findNamed, type Named, type Query } from "./text";
 import type { ActionCtx, ActionDef, Offer } from "./types";
 
@@ -252,5 +254,33 @@ export const openDocument: ActionDef = {
   },
 };
 
-export const CORE_ACTIONS: ActionDef[] = [runPay, renewPaper, sharePro,
+// -- density ----------------------------------------------------------
+
+export const setDensityAction: ActionDef = {
+  id: "density",
+  examples: ["Compact rows", "Comfortable rows"],
+  can: () => true,
+  offers(c, q) {
+    if (!q.has("density", "rows", "dense", "spacing")) return [];
+    const want: Density | null = q.has("compact", "dense", "tight")
+      ? "compact" : q.has("comfortable", "spacious", "loose")
+        ? "comfortable" : null;
+    if (want === null) return [];
+    const key = densityKey(c.state.role, c.state.meId);
+    return [{ key: `density:${want}`, icon: "eye", changesState: false,
+      score: 130, title: `Use ${want} rows`,
+      preview: `Lists, grids and tables use ${want} rows from now on, ` +
+        "for you only.", run: () => {
+        const before = readDensity(key);
+        writeDensity(key, want);
+        dispatchEvent(new Event("mubinflow:density"));
+        return { message: `Rows are now ${want}.`, undo: () => {
+          writeDensity(key, before);
+          dispatchEvent(new Event("mubinflow:density"));
+        } };
+      } }];
+  },
+};
+
+export const CORE_ACTIONS: ActionDef[] = [setDensityAction, runPay, renewPaper, sharePro,
   requestLetter, clockIn, explainNet, openDocument];

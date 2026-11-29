@@ -21,6 +21,7 @@ import { Icon } from "../ui/Icon";
 import { useModal } from "../ui/presence";
 import { commands, GROUP_ORDER, ranked, type Command, type Group }
   from "./commands";
+import { DensityApply } from "../prefs/useDensity";
 import { ActionHost } from "./actions/ActionHost";
 import { usePaletteActions } from "./actions/usePaletteActions";
 import a from "./actions/actions.module.css";
@@ -59,6 +60,7 @@ export function CommandPalette(p: { open: boolean; arabicShown: boolean;
           onClose={p.onClose} />}
       </dialog>
       <ActionHost />
+      <DensityApply />
     </>
   );
 }

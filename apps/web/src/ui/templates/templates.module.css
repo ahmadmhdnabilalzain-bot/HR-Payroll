@@ -421,7 +421,7 @@
   grid-auto-flow: column;
   align-items: center;
   gap: var(--space-4);
-  min-block-size: 56px;
+  min-block-size: var(--row-h, 56px);
   padding-inline: var(--space-4);
 }
 

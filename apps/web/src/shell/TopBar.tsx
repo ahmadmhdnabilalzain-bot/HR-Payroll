@@ -6,6 +6,7 @@ import { useDemo } from "../demo/state";
 import { showArabic } from "../demo/flags";
 import { useLocale } from "../i18n/LocaleProvider";
 import { useTheme } from "../theme/ThemeProvider";
+import { DensityToggle } from "../prefs/useDensity";
 import {
   areasFor,
   barFor,
@@ -79,6 +80,7 @@ export function TopBar(p: { route: Route; onSearch(): void }) {
           <span className={s.deskTools}>
             <AmountsToggle />
             <ThemeToggle />
+            <DensityToggle className={s.iconBtn ?? ""} />
           </span>
           {showArabic(data.arReviewed, location.search) && <LangToggle />}
           <RoleMenu />
