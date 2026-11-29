@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 async function asRole(page: Page, name: string): Promise<void> {
-  await page.getByRole("button", { name: /Viewing as/ }).click();
+  await page.getByRole("button", { name: /Signed in as/ }).click();
   await page.getByRole("menuitemradio", { name }).click();
 }
 
@@ -68,7 +68,8 @@ test("owner-brief-and-dashboards-follow-the-story", async ({ page },
   await expect(page.getByRole("button", { name: "Enter IBAN" }))
     .toHaveCount(0);
   await page.evaluate(() => { location.hash = "#/pay-run/approve"; });
-  await page.getByRole("button", { name: "View as General Manager" })
+  await page.getByRole("button", { name:
+    /Demo: switch to Khalid Al Nuaimi/ })
     .click();
   await page.getByRole("button", { name: "Sign off pay run" }).click();
   // Six checks are open: the GM signs over them knowingly.

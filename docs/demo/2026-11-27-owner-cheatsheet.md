@@ -7,8 +7,9 @@ Backup: mubinflow-demo.html on the laptop desktop (double click, no internet).
 - Laptop (big screen): a fresh window, reload once, check top left says
   "MubinFlow demo: fictional data". The opening film plays once, on a
   laptop only; Skip is always visible. Replay: Cmd K, "Replay opening".
-- Your iPhone: open the link in Safari. Check Home loads, tap the round
-  initials (role menu), tap search at the top. Do this before they arrive.
+- Your iPhone: open the link in Safari. Sign in as Fatima Al Ketbi (HR
+  manager), check Home loads, tap the round initials (the person menu:
+  "Demo: switch person" is there), tap search at the top. Do this before they arrive.
 
 ## How the three open it
 HR Manager, General Manager, IT Manager: each opens the link in Safari on

@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 const SHOTS = process.env.FT3_SHOTS;
 
 async function asRole(page: Page, name: string): Promise<void> {
-  await page.getByRole("button", { name: /Viewing as/ }).click();
+  await page.getByRole("button", { name: /Signed in as/ }).click();
   await page.getByRole("menuitemradio", { name }).click();
 }
 
@@ -16,7 +16,7 @@ async function hideAmounts(page: Page, on: boolean): Promise<void> {
     await bar.first().click();
     return;
   }
-  await page.getByRole("button", { name: /Viewing as/ }).click();
+  await page.getByRole("button", { name: /Signed in as/ }).click();
   await page.getByRole("menuitemcheckbox", { name: /amounts/i }).click();
   await page.keyboard.press("Escape");
 }
@@ -118,7 +118,7 @@ test("ledger: mark payable as a draft, take it back; IT is turned away",
     for (const h of ["#/people/moves/referrals", "#/pay-run/more/sandbox"]) {
       await page.evaluate((x) => { location.hash = x; }, h);
       await expect(page.getByRole("heading", { level: 1,
-        name: "This page is outside your view." })).toBeVisible();
+        name: /^This page is (for |outside)/ })).toBeVisible();
       await expect(page.getByText(/AED \d/)).toHaveCount(0);
     }
   });

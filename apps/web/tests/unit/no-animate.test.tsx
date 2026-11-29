@@ -94,6 +94,7 @@ describe("Home and Reports draw with Element.animate removed", () => {
     vi.stubGlobal("ResizeObserver", Observer);
     vi.stubGlobal("scrollTo", () => undefined);
     localStorage.setItem("opening", "seen");
+    localStorage.setItem("signedIn", "hr");
   });
   afterAll(() => {
     cleanup();

@@ -125,6 +125,7 @@ export const home = {
   kindExpense: "Expense",
   kindPayRun: "Pay run",
   kindOvertime: "Crew overtime",
+  kindAccess: "Access or role change",
   expiriesTitle: "Documents expiring",
   expiriesSub: "Next 60 days",
   daysLeft: { one: "{count} day", other: "{count} days" },

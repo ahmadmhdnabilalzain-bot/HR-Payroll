@@ -51,5 +51,5 @@ test("skills-training-and-surveys-flow", async ({ page }, info) => {
   await expect(page).toHaveURL(/#\/home$/);
   await page.evaluate((h) => { location.hash = h; }, at);
   await expect(page.getByRole("heading", { level: 1,
-    name: "Outside your view" })).toBeVisible();
+    name: /This page is (for |outside)/ })).toBeVisible();
 });

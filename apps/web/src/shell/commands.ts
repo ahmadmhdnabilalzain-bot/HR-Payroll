@@ -1,3 +1,4 @@
+import { personaOf } from "../demo/sign-in";
 import type { DemoData } from "../demo/data/types";
 import { decisionsFor } from "../demo/approvals";
 import { openIssues, personOf } from "../demo/derive";
@@ -120,9 +121,10 @@ function actions(e: Env): Command[] {
       run: () => e.dispatch({ type: "toggle-amounts" }) },
     ...ROLES.filter((r) => r !== e.state.role).map((r): Command => ({
       id: `role:${r}`, group: "actions",
-      label: e.t("shell.actRole", { role: e.t(ROLE_KEY[r]) }),
-      hint: e.data.employee(personOf(e.data, r)).name[e.lang],
-      icon: "user", keywords: "role switch view as",
+      label: e.t("shell.actRole", { role: e.t(ROLE_KEY[r]),
+        name: e.data.employee(personaOf(e.data, r)).name[e.lang] }),
+      hint: "", icon: "user",
+      keywords: "demo switch person role sign in view as",
       run: () => e.switchRole(r) })));
   if (e.timeOffShown && !company) {
     list.push({ id: "request-leave", group: "actions",

@@ -18,7 +18,8 @@ test("loan-request-is-decided-by-the-gm", async ({ page }) => {
   await row.click();
   await expect(page.getByText(/Waiting for .*General Manager/i))
     .toBeVisible();
-  await page.getByRole("button", { name: "View as General Manager" })
+  await page.getByRole("button", { name:
+    /Demo: switch to Khalid Al Nuaimi/ })
     .click();
   await page.getByRole("button", { name: "Sign off", exact: true }).click();
   await expect(page.getByText(/^Signed off by /)).toBeVisible();
@@ -50,18 +51,19 @@ test("pay-records-are-outside-an-employees-view", async ({ page }) => {
     name: "Ayesha Siddiqui" })).toBeVisible();
   await page.evaluate(() => { location.hash = "#/home"; });
   await page.getByRole("heading", { level: 1 }).first().waitFor();
-  await page.getByRole("button", { name: /HR manager|Viewing as/ })
+  await page.getByRole("button", { name: /Signed in as/ })
     .first().click();
   await page.getByRole("menuitemradio", { name: /Employee/ }).click();
   await page.evaluate(() => { location.hash = "#/pay-run/loans/LN-2041"; });
   await expect(page.getByRole("heading", { level: 1,
-    name: "Outside your view" })).toBeVisible();
+    name: /This page is (for |outside)/ })).toBeVisible();
   await expect(page.getByText("Ayesha Siddiqui")).toHaveCount(0);
 });
 
 test("expense-claim-is-decided-through-the-inbox-id", async ({ page }) => {
   await page.goto("/#/pay-run/expenses/exp-002");
-  await page.getByRole("button", { name: "View as General Manager" })
+  await page.getByRole("button", { name:
+    /Demo: switch to Khalid Al Nuaimi/ })
     .click();
   await page.getByRole("button", { name: "Sign off", exact: true }).click();
   await expect(page.getByText(/^Signed off by /)).toBeVisible();
@@ -72,7 +74,7 @@ test("expense-claim-is-decided-through-the-inbox-id", async ({ page }) => {
 
 test("it-opens-pay-groups-and-elements-from-setup", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: /Viewing as/ }).first().click();
+  await page.getByRole("button", { name: /Signed in as/ }).first().click();
   await page.getByRole("menuitemradio", { name: /IT manager/ }).click();
   for (const [hash, title] of [["groups", "Pay groups"],
     ["elements", "Pay elements"]] as const) {

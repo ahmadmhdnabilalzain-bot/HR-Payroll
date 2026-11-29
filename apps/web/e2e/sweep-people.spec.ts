@@ -12,7 +12,8 @@ test("new employee: HR adds from the offer, the GM signs off", async ({
   await page.getByRole("button", { name: /Add record: Faisal/ }).click();
   await page.getByRole("button", { name: "Send for sign-off" }).click();
   await expect(page.getByText("Waiting for sign-off")).toBeVisible();
-  await page.getByRole("button", { name: "View as General manager" })
+  await page.getByRole("button", { name:
+    /Demo: switch to Khalid Al Nuaimi/ })
     .click();
   await page.getByRole("button", { name: /Sign off: Faisal/ }).click();
   await expect(page.getByText("Signed off").first()).toBeVisible();

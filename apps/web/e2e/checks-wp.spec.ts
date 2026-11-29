@@ -9,7 +9,7 @@ async function settle(page: Page): Promise<void> {
 }
 
 async function asRole(page: Page, name: string): Promise<void> {
-  await page.getByRole("button", { name: /Viewing as/ }).click();
+  await page.getByRole("button", { name: /Signed in as/ }).click();
   await page.getByRole("menuitemradio", { name }).click();
 }
 
@@ -72,7 +72,7 @@ test("the checks turn away the IT manager and show no amounts",
     for (const h of ["anomalies", "templates"]) {
       await page.evaluate((x) => { location.hash = `#/reports/${x}`; }, h);
       await expect(page.getByRole("heading", { level: 1 }))
-        .toContainText("outside your view");
+        .toContainText(/This page is (for |outside)/);
       await expect(page.getByText(/AED \d/)).toHaveCount(0);
     }
   });

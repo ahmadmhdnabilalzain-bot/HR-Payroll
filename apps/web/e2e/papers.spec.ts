@@ -29,7 +29,8 @@ test("letter-requested-then-signed-by-the-general-manager", async ({
   await expect(row).toBeVisible();
   await row.click();
   await expect(page.getByText("For signature").first()).toBeVisible();
-  await page.getByRole("button", { name: "View as General manager" })
+  await page.getByRole("button", { name:
+    /Demo: switch to Khalid Al Nuaimi/ })
     .click();
   await page.getByRole("button", { name: "Sign and issue" }).click();
   await expect(page.getByRole("button", { name: "Print" })).toBeVisible();
@@ -45,7 +46,7 @@ test("papers-are-for-hr-and-the-gm-only", async ({ page }, info) => {
   await expect(page).toHaveURL(/#\/home$/);
   await page.evaluate((h) => { location.hash = h; }, at);
   await expect(page.getByRole("heading", { level: 1,
-    name: "Outside your view" })).toBeVisible();
+    name: /This page is (for |outside)/ })).toBeVisible();
 });
 
 test("areas-are-reachable-from-the-people-section", async ({ page }) => {

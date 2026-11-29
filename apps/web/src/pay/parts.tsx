@@ -1,3 +1,4 @@
+import { switchLabel } from "../demo/sign-in";
 import type { ReactNode } from "react";
 import { useSwitchRole } from "../demo/actions";
 import { personOf } from "../demo/derive";
@@ -125,7 +126,7 @@ export function RequestPanel(p: { r: PayRequest; what: string }) {
           <p>{`Only ${data.employee(p.r.checkerId).name.en} can decide.`}</p>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => switchRole(gmDecides ? "gm" : "hr")}>
-            {gmDecides ? "View as General manager" : "View as HR manager"}
+            {switchLabel(data, gmDecides ? "gm" : "hr")}
           </button>
           {me === p.r.makerId && (
             <button type="button" className={`${b.btn} ${b.quiet}`}

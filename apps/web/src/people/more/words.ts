@@ -20,8 +20,8 @@ export const M = {
     signOff: "Sign off",
     decline: "Decline",
     undo: "Undo",
-    asGm: "View as General manager",
-    asGmHelp: "A record waits for the General manager. Switch to sign it off.",
+    asGmHelp: "A record waits for the General manager. Use Demo: switch " +
+      "person to sign it off.",
     submit: "Send for sign-off",
     form: "New employee record",
     fromOffer: "From the accepted offer {no}",

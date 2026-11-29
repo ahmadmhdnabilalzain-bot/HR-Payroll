@@ -70,5 +70,5 @@ test("a-manager-switched-onto-the-org-chart-lands-on-home",
       .toHaveText(/waits? for you/);
     await page.evaluate(() => { location.hash = "#/people/team/org"; });
     await expect(page.getByRole("heading", { level: 1,
-      name: "This page is outside your view." })).toBeVisible();
+      name: /^This page is (for |outside)/ })).toBeVisible();
   });

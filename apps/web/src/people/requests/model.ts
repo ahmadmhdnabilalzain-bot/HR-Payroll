@@ -1,3 +1,4 @@
+import { chainOf, type Chain } from "../../demo/access-chain";
 import type {
   AccessRequest,
   HelpTicket,
@@ -193,26 +194,37 @@ export interface AccessRow extends Omit<AccessRequest, "base" | "raisedOn" |
   step: ReqStep | null;
   isNew: boolean;
   waiting: number | null;
+  /** Made in the demo: signed by line manager, HR, then IT. */
+  chain: Chain | null;
 }
 
 export const accessIsOpen = (r: AccessRow): boolean => r.status === "open";
 
 export function accessRows(d: DemoData, s: DemoState): AccessRow[] {
   const asOf = d.requests.asOf;
-  const row = (r: Omit<AccessRow, "status" | "step" | "waiting">,
+  const row = (r: Omit<AccessRow, "status" | "step" | "waiting" | "chain">,
     base: AccessStatus): AccessRow => {
     const step = stepOf(s, r.id);
     const status = (step?.status ?? base) as AccessStatus;
     return { ...r, status, step, waiting: waitOf(status !== "open",
-      r.raisedOn, asOf) };
+      r.raisedOn, asOf), chain: null };
+  };
+  /* A request made here goes through its chain: the status and the
+   * last step come from the signatures, never from one click. */
+  const chained = (r: AccessRow): AccessRow => {
+    const chain = chainOf(d, s, r.id, r.employeeId);
+    const status: AccessStatus = chain.status === "waiting" ? "open"
+      : chain.status;
+    return { ...r, chain, status, step: chain.steps.at(-1) ?? null,
+      waiting: waitOf(status !== "open", r.raisedOn, asOf) };
   };
   const made = madeOf(s, "access").map((m) => {
     const role = d.requests.requestableRoles.find((x) =>
       x.id === m.values["role"]);
-    return row({ id: m.id, employeeId: m.employeeId,
+    return chained(row({ id: m.id, employeeId: m.employeeId,
       roleId: m.values["role"] ?? "", roleLabel: role?.label ?? "",
       reason: m.values["reason"] ?? "", raisedOn: m.raisedOn,
-      isNew: true }, "open");
+      isNew: true }, "open"));
   });
   const given = d.requests.accessRequests().map((r) => {
     const { base, raisedOn, display: _display, ...rest } = r;

@@ -85,7 +85,7 @@ async function openExplains(page: Page): Promise<string[]> {
 }
 
 async function pickRole(page: Page, role: Role): Promise<void> {
-  await page.getByRole("button", { name: /Viewing as/ }).click();
+  await page.getByRole("button", { name: /Signed in as/ }).click();
   await page.getByRole("menuitemradio", { name: ROLE_NAME[role] })
     .click({ timeout: 5000 });
   const hide = page.getByRole("button", { name: /Hide amounts|Show amounts/ })

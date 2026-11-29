@@ -7,7 +7,7 @@ const clean = async (page: Page) => {
 };
 
 const asRole = async (page: Page, name: string) => {
-  await page.getByRole("button", { name: /Viewing as/ }).click();
+  await page.getByRole("button", { name: /Signed in as/ }).click();
   await page.getByRole("menuitemradio", { name }).click();
 };
 

@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 async function asRole(page: Page, name: string): Promise<void> {
-  await page.getByRole("button", { name: /Viewing as/ }).click();
+  await page.getByRole("button", { name: /Signed in as/ }).click();
   await page.getByRole("menuitemradio", { name }).click();
 }
 
@@ -43,6 +43,6 @@ test("cost-reports-turn-away-an-employee", async ({ page }) => {
   await asRole(page, "Employee");
   await page.evaluate(() => { location.hash = "#/reports/employer-cost"; });
   await expect(page.getByRole("heading", { level: 1,
-    name: "This page is outside your view." })).toBeVisible();
+    name: /^This page is (for |outside)/ })).toBeVisible();
   await expect(page.getByText(/AED \d/)).toHaveCount(0);
 });

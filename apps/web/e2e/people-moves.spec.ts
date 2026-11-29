@@ -42,7 +42,8 @@ test("offer: sign-off goes to the General manager", async ({ page }) => {
   await page.goto("/#/people/moves/offers/offer-005");
   await page.getByRole("button", { name: /to sign off/ }).click();
   await expect(page.getByText("Waiting").first()).toBeVisible();
-  await page.getByRole("button", { name: "View as General manager" })
+  await page.getByRole("button", { name:
+    /Demo: switch to Khalid Al Nuaimi/ })
     .click();
   await page.getByRole("button", { name: "Sign off and send" }).click();
   await expect(page.getByText("With candidate")).toBeVisible();
@@ -68,6 +69,6 @@ test("other roles are kept out", async ({ page }) => {
   await page.getByRole("button", { name: /HR manager/ }).click();
   await page.getByRole("menuitemradio", { name: /Employee/ }).click();
   await page.goto("/#/people/moves/leavers");
-  await expect(page.getByRole("heading", { name: "Outside your view" }))
-    .toBeVisible();
+  await expect(page.getByRole("heading",
+    { name: /This page is (for |outside)/ })).toBeVisible();
 });

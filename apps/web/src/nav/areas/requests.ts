@@ -83,7 +83,7 @@ export const AREAS: readonly Area[] = [
     route: me("hr-requests"), count: answered,
     keywords: "E07 letter air ticket question hr help desk ticket" },
   { id: "requests.access", section: "requests", group: "mine",
-    label: { en: "Request access", ar: "طلب صلاحية" }, status: "live",
+    label: { en: "Access or role", ar: "صلاحية أو دور" }, status: "live",
     archetype: "FA", roles: STAFF, route: me("access-request"),
-    keywords: "E15 role access request" },
+    keywords: "E15 role access request change permission" },
 ];

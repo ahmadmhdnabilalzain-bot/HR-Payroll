@@ -1,3 +1,4 @@
+import { switchLabel } from "../../demo/sign-in";
 import { useState } from "react";
 import { fils } from "@payroll/engine";
 import type { NewHireStart } from "../../demo/data/more-types";
@@ -97,7 +98,8 @@ export function NewEmployee() {
             {waiting && (
               <button type="button"
                 className={`${b.btn} ${b.secondary} ${s.tall}`}
-                onClick={() => switchRole("gm")}>{W.asGm}</button>)}
+                onClick={() => switchRole("gm")}>{switchLabel(data, "gm")}
+                </button>)}
             <button type="button"
               className={`${b.btn} ${b.primary} ${s.tall}`}
               onClick={() => setTarget({ start: null })}>{W.add}</button>

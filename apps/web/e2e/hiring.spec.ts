@@ -16,7 +16,7 @@ async function settle(page: Page): Promise<void> {
  * request instead of email.
  */
 async function asRole(page: Page, name: string): Promise<void> {
-  await page.getByRole("button", { name: /Viewing as/ }).click();
+  await page.getByRole("button", { name: /Signed in as/ }).click();
   await page.getByRole("menuitemradio", { name }).click();
 }
 
@@ -169,14 +169,14 @@ test("the manager, IT and the employee are turned away",
       "#/people/hiring/budget/bud-pos-014",
       "#/people/hiring/requests/hreq-002"]) {
       await go(page, hash);
-      await expect(h1(page)).toContainText("outside your view");
+      await expect(h1(page)).toContainText(/This page is (for |outside)/);
     }
     for (const role of ["IT manager", "Employee"]) {
       await asRole(page, role);
       for (const hash of ["#/people/hiring/budget",
         "#/people/hiring/requests", "#/people/hiring/requests/hreq-002"]) {
         await go(page, hash);
-        await expect(h1(page)).toContainText("outside your view");
+        await expect(h1(page)).toContainText(/This page is (for |outside)/);
         await expect(page.getByText(/AED \d/)).toHaveCount(0);
       }
     }

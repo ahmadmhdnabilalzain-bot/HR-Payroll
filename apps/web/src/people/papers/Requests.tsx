@@ -95,9 +95,17 @@ export function Requests() {
   );
 }
 
+/** Who raised a request made in the demo: name and job, never "HR". */
+function byOf(p: Papers, id: string): string {
+  const by = p.state.newRequests.find((x) => x.id === id)?.by;
+  const e = by === undefined ? null : p.data.people.person(by);
+  return e === null ? "HR" : `${e.name.en}, ${e.role.en}`;
+}
+
 function historyOf(p: Papers, r: RequestRow): HistoryItem[] {
   const raised: HistoryItem = r.isNew
-    ? { text: `Raised for ${p.nameOf(r.employeeId)} by HR`,
+    ? { text: `Raised for ${p.nameOf(r.employeeId)} by ` +
+      byOf(p, r.id),
       when: p.when(r.raisedOn), tone: "info" }
     : { text: `Raised by ${p.nameOf(r.employeeId)}`,
       when: p.when(r.raisedOn), tone: "info" };

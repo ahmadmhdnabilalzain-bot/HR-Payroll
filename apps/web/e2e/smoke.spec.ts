@@ -35,7 +35,7 @@ test("dark-theme", async ({ page }) => {
   // On a phone the theme sits in the one overflow menu (the avatar).
   if (await desk.isVisible()) await desk.click();
   else {
-    await page.getByRole("button", { name: /Viewing as/ }).click();
+    await page.getByRole("button", { name: /Signed in as/ }).click();
     await page.getByRole("menuitem", { name: "Switch to dark theme" })
       .click();
   }

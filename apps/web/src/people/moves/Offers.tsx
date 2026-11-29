@@ -1,3 +1,4 @@
+import { switchLabel } from "../../demo/sign-in";
 import type { HiringOffer } from "../../demo/data/moves-types";
 import { useSwitchRole } from "../../demo/actions";
 import { hrefOf } from "../../demo/route";
@@ -97,7 +98,8 @@ function OfferRecord(p: { id: string }) {
         btn("primary", "Sign off and send", () =>
           go("sent", `Offer sent to ${o.candidateName}`))}
       {now === "waiting" && actor.role !== "gm" &&
-        btn("secondary", "View as General manager", () => switchRole("gm"))}
+        btn("secondary", switchLabel(data, "gm"),
+          () => switchRole("gm"))}
       {now === "sent" && btn("primary", "Record accepted", () =>
         go("accepted", `${o.candidateName} accepted`))}
       {now === "sent" && btn("secondary", "Record declined", () =>

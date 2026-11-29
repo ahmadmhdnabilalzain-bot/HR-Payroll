@@ -10,6 +10,7 @@ import { reducedMotion } from "./motion";
 import { canMove, moveWithin } from "../ui/routeMotion";
 import { mayOpen } from "../nav/registry";
 import { hrefOf, parseHash } from "./route";
+import { writeSignedIn, type SignedIn } from "./sign-in";
 import { useDemo, type Role, type Verdict } from "./state";
 
 export interface RunApproval {
@@ -64,6 +65,7 @@ export function useSwitchRole(): (role: Role) => void {
         dispatchEvent(new HashChangeEvent("hashchange",
           { oldURL, newURL: location.href }));
       }
+      writeSignedIn({ role, meId: null });
       flushSync(() => dispatch({ type: "role", role }));
       // Not { behavior: "instant" }: Safari before 16.4 throws on it.
       scrollTo(0, 0);
@@ -86,4 +88,27 @@ interface Transition { ready?: Promise<unknown>; finished?: Promise<unknown> }
 export function quiet(vt: Transition | undefined): void {
   vt?.ready?.catch(() => undefined);
   vt?.finished?.catch(() => undefined);
+}
+
+/** Signs in as a person (the sign-in screen): role and identity, kept
+ * for the next load. The page stays where the link pointed. */
+export function useSignIn(): (who: SignedIn) => void {
+  const { dispatch } = useDemo();
+  return (who) => {
+    writeSignedIn(who);
+    dispatch({ type: "sign-in", role: who.role, meId: who.meId,
+      readOnly: who.readOnly === true });
+    scrollTo({ top: 0, left: 0, behavior: "instant" });
+  };
+}
+
+/** Signs out: back to the sign-in screen. The story (requests made,
+ * decisions) stays, so the next person picks it up. */
+export function useSignOut(): () => void {
+  const { dispatch } = useDemo();
+  return () => {
+    writeSignedIn(null);
+    dispatch({ type: "sign-out" });
+    scrollTo({ top: 0, left: 0, behavior: "instant" });
+  };
 }
