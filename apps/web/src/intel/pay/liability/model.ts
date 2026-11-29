@@ -16,7 +16,7 @@ import {
   type TickerPlannedLeaver,
   type TickerPoint,
   type TickerSource,
-} from "@payroll/demo-data";
+} from "../data";
 import type { IpEvent } from "../../../demo/intel-pay-state";
 import type { IpSettings } from "../settings";
 

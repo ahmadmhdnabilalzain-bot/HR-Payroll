@@ -1,4 +1,4 @@
-import { buildDemoCompany, type DemoCompany } from "@payroll/demo-data";
+import { buildDemoCompany, type DemoCompany } from "./data";
 import { useCallback, useMemo } from "react";
 import type { DemoData } from "../../demo/data/types";
 import type { IpDraftEvent, IpEvent, IpStep } from "../../demo/intel-pay-state";

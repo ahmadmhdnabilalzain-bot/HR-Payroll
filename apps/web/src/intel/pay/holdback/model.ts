@@ -5,7 +5,7 @@ import {
   type DemoCompany,
   type HoldBackInput,
   type HoldBackView,
-} from "@payroll/demo-data";
+} from "../data";
 import { fils, type Fils } from "@payroll/engine";
 import type { IpEvent } from "../../../demo/intel-pay-state";
 import type { IpSettings } from "../settings";

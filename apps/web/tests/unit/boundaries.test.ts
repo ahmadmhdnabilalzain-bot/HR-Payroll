@@ -119,6 +119,7 @@ describe("boundaries", () => {
       "src/demo/data/appraisal-rules.ts",
       "src/demo/data/appraisal-types.ts",
       "src/demo/data/appraisal.ts",
+      "src/intel/pay/data.ts",
     ];
     expect([...filesImporting(/^@payroll\/demo-data/)].sort())
       .toEqual([...allowed].sort());

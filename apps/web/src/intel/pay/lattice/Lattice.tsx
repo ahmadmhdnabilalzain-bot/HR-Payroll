@@ -2,7 +2,7 @@ import {
   LATTICE_NO_PAY,
   latticeOf,
   type Lattice as LatticeData,
-} from "@payroll/demo-data";
+} from "../data";
 import { useState } from "react";
 import type { PdfDoc } from "../../../pdf/types";
 import { DownloadDoc } from "../../../ui/DownloadDoc";

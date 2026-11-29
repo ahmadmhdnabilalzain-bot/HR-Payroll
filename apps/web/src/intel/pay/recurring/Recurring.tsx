@@ -5,7 +5,7 @@ import {
   recurringLines,
   SOURCE_WORD,
   type Finding,
-} from "@payroll/demo-data";
+} from "../data";
 import { addDays, fils } from "@payroll/engine";
 import { useMemo, useState } from "react";
 import { useDemo } from "../../../demo/state";

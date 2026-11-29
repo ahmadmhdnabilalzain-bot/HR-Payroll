@@ -1,5 +1,5 @@
 import { HOLDBACK_LEGAL, type HoldBackView, type LineStatus }
-  from "@payroll/demo-data";
+  from "../data";
 import { fils, type Fils } from "@payroll/engine";
 import { useMemo, useState } from "react";
 import type { PdfDoc } from "../../../pdf/types";

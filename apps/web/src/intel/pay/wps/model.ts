@@ -6,7 +6,7 @@ import {
   type BankProfile,
   type DemoCompany,
   type FileCheck,
-} from "@payroll/demo-data";
+} from "../data";
 import type { IpEvent } from "../../../demo/intel-pay-state";
 import type { IpSettings } from "../settings";
 

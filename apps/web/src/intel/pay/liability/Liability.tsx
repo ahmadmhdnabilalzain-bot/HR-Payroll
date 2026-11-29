@@ -1,6 +1,7 @@
-import { fils, formatAed, parseAed } from "@payroll/engine";
+import { fils, formatAed } from "@payroll/engine";
+import { typedFils } from "../money";
 import { useMemo, useState } from "react";
-import { ACCRUAL_METHODS } from "@payroll/demo-data";
+import { ACCRUAL_METHODS } from "../data";
 import type { AccrualMethod } from "../../../demo/intel-pay-state";
 import { Money } from "../../../ui/Money";
 import { useMaskText } from "../../../ui/mask";
@@ -162,7 +163,7 @@ function MethodBox() {
           if (pick === "") return;
           if (pick === "actuarial-supplied") {
             step({ kind: "setting", change: { key: "actuarialFigure",
-              value: parseAed(fig.trim()) } },
+              value: typedFils(fig.trim()) } },
             "Auditor's figure saved");
           }
           set(pick);

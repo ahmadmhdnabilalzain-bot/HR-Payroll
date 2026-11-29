@@ -5,9 +5,9 @@ import {
   sliderResult,
   type SliderResult,
   type TakeFrom,
-} from "@payroll/demo-data";
+} from "../data";
 import { useState } from "react";
-import type { DemoEmployee } from "@payroll/demo-data";
+import type { DemoEmployee } from "../data";
 import type { PdfDoc } from "../../../pdf/types";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { Money } from "../../../ui/Money";

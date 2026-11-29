@@ -1,4 +1,4 @@
-import { ACCRUAL_METHODS } from "@payroll/demo-data";
+import { ACCRUAL_METHODS } from "./data";
 import { useState } from "react";
 import type { AccrualMethod, DayCount, WpsApplies }
   from "../../demo/intel-pay-state";
@@ -181,16 +181,18 @@ function Other(p: { act: boolean }) {
   const set = ip.settings;
   const num = (key: "priceJumpBps" | "renewalLeadDays", v: string): void => {
     const n = Number(v);
-    if (Number.isInteger(n) && n > 0) {
-      ip.step({ kind: "setting", change: { key, value: n } }, "Saved");
+    const value = key === "priceJumpBps" ? Math.round(n * 100) : n;
+    if (Number.isFinite(n) && n > 0 && (key === "priceJumpBps"
+      || Number.isInteger(n))) {
+      ip.step({ kind: "setting", change: { key, value } }, "Saved");
     }
   };
   return (
     <div className={s.form}>
       <div className={s.field}><label htmlFor="ip-s-jump">Price jump flagged
-        above (basis points; 1000 is 10%)</label>
-        <input id="ip-s-jump" className={s.input} inputMode="numeric"
-          defaultValue={set.priceJumpBps} disabled={!p.act}
+        above (percent)</label>
+        <input id="ip-s-jump" className={s.input} inputMode="decimal"
+          defaultValue={set.priceJumpBps / 100} disabled={!p.act}
           onBlur={(e) => num("priceJumpBps", e.target.value)} /></div>
       <div className={s.field}><label htmlFor="ip-s-lead">Dependants'
         renewal starts this many days early</label>

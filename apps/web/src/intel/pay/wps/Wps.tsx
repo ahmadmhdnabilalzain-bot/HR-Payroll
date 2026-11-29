@@ -1,5 +1,5 @@
 import { BANK_DECIDES, personOfLine, plainFinding, type FixProposal }
-  from "@payroll/demo-data";
+  from "../data";
 import { useMemo, useState } from "react";
 import { hrefOf } from "../../../demo/route";
 import type { PdfDoc } from "../../../pdf/types";

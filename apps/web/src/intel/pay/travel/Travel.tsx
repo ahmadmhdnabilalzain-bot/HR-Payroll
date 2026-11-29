@@ -6,8 +6,8 @@ import {
   settleTrip,
   type PerDiemRate,
   type Settlement,
-} from "@payroll/demo-data";
-import { parseAed } from "@payroll/engine";
+} from "../data";
+import { typedFils } from "../money";
 import { useMemo, useState } from "react";
 import type { PdfDoc } from "../../../pdf/types";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
@@ -104,7 +104,7 @@ function Rates(p: { rates: PerDiemRate[]; act: boolean }) {
   const [aed, setAed] = useState("");
   const [src, setSrc] = useState("");
   const parsed = /^\d+(\.\d{1,2})?$/.test(aed.trim())
-    ? parseAed(aed.trim()) : null;
+    ? typedFils(aed.trim()) : null;
   const mine = ofKind(ip.log, "rate");
   return (
     <Section id="ip-tr-rates" title="Per-diem rates"

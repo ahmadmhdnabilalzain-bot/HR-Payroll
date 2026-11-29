@@ -8,8 +8,8 @@ import {
   renewalsDue,
   sponsorBlockers,
   type AllowanceClaim,
-} from "@payroll/demo-data";
-import { parseAed } from "@payroll/engine";
+} from "../data";
+import { typedFils } from "../money";
 import { useMemo, useState } from "react";
 import { useDemo } from "../../../demo/state";
 import { nextTaskId } from "../../../demo/tasks-state";
@@ -166,7 +166,7 @@ function Allowances(p: { sponsor: string; claims: AllowanceClaim[];
   const [amt, setAmt] = useState("");
   const [note, setNote] = useState("");
   const parsed = /^\d+(\.\d{1,2})?$/.test(amt.trim())
-    ? parseAed(amt.trim()) : null;
+    ? typedFils(amt.trim()) : null;
   const refusal = parsed === null ? null : claimRefusal(b, kind,
     kind === "school" ? child : null, parsed);
   const canClaim = canAct(ip.viewer) && (p.own || ip.viewer.role === "hr");
