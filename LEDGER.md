@@ -4094,3 +4094,43 @@ before the chain build (24p); flagged for the next advisor check. Migration
   can write to HR with a reason or justification. The justification stays
   with that day's record. What the shortfall costs in pay is a per-client
   policy, not set here (see 24bj item 4 and 24bk).
+
+## 24bm. Tests, build and deploy repairs (2026-11-29)
+
+- The API image now copies `packages/monitor` and `packages/demo-data`
+  (their `package.json` in the install stage, monitor `src` in the runtime
+  stage); before, `serve` died at its first import. `scripts/deploy-image.test.mjs`
+  fails when a workspace package imported by `packages/api/src` or
+  `deploy/*.ts` (or a link in the API's own dependencies) is not copied.
+  Docker had no daemon here: the install stage was simulated in a temporary
+  directory and the entry points imported from it.
+- One serve path: `packages/api/src/start-server.ts` (`startServer`,
+  `runServer`) is called by `main.ts` and `deploy/serve.ts`: monitor start,
+  `/healthz` and `/readyz`, SIGTERM and SIGINT handling. The image health
+  check now asks `/readyz`. `entrypoint.sh` runs `rotate-master-key`,
+  `jobs`, `sweep-files` and `purge-wfh` (each migrates first, so both
+  database URLs are checked). The three architecture guards name
+  `start-server.ts` beside `main.ts`.
+- CI: the unit matrix lists every package with a test script (a test keeps
+  it so), a `web-build` job, and the PostgreSQL job runs every file in
+  `scripts/pg-test-files.json` and fails unless each ran (no all-skipped
+  file).
+- Guards: the registry test again checks that entries outside the frozen
+  legacy order come after it, sorted; audit exemptions must name an
+  existing source file or a rule number; the baseline test fails on an
+  entry already cleaned; web tests that mount `DemoProvider` clear the demo
+  story (`tests/helpers/story.ts`, with a test that finds a file that does
+  not).
+- `react-router` and `@tanstack/react-query` removed from the web app.
+- e2e shard runner: progress lines carry the source (commit plus a hash of
+  uncommitted changes) and a hash of `dist/`; `--resume` ignores lines for
+  other code, `dist/` is rebuilt unless built from this code, and an
+  all-skipped run is not a pass. Long-walk chunks use the same run id.
+- Compose passes, and `.env.example` documents, the monitor, provider,
+  jobs, pack-key and Chrome variables (a test reads the names from the
+  config code). `MONITOR_RELEASE` is deliberately not passed.
+- The ledger integrity route now writes `ledger.integrity-checked` (counts
+  only) through `recordIntegrityCheck`.
+- Not changed, said so: `render.yaml` and `render.live.yaml` are byte
+  identical (the live Blueprint); their comments still call render.yaml a
+  placeholder. Left for the owner.
