@@ -3899,3 +3899,207 @@ Tests and results (web, one worker, one browser, trace off):
   checks that every state-changing action writes one audit line without an
   amount, IBAN or TRN and that a refused step writes none. Arabic is
   marked "needs native review" and was not read by a native speaker.
+
+## 24bf. The pay run chain, the file's life, Other payments (29 Nov)
+
+Status word: BUILT in the web demo (the pay run's own folder
+`apps/web/src/payrun/flow` plus a new module folder `apps/web/src/otherpay`,
+both found by the kernel). The API is NOT built: spec section 10.1
+(`docs/specs/2026-11-29-api-pay-computation.md`) now records why it is not
+small (two tables and a migration, a database CHECK, the unbuilt correction
+record, inbox kinds, file lifecycle, Other payments) and the rules the demo
+proves. Not deployed, not pushed, no pull request. Rulings applied: 24az,
+24ba, 24bc (nothing here assumes a particular institution: the route a file
+takes is typed by a named person, not assumed).
+
+What a person can do
+- The chain (Setup, Who signs what, new section "Who signs off a payment
+  run"): HR prepares, Finance checks, the General Manager signs off is the
+  default and is a per-company setting (two presets: with or without the
+  Finance step; the pay run and Other payments each have their own). Only
+  the General Manager changes it, each change is audited, and a run already
+  signed off keeps its chain. Each step is a different person from every
+  earlier step; a step is taken back only by its owner, only while it is the
+  latest step, and never once the pay file is issued.
+- Finance step: its own page `#/pay-run/check` (totals only, never a
+  person's pay line, so the Finance officer seat may open it through a
+  grant). The Finance seat checks or sends the run back to HR with a reason
+  (HR sends it again). Until Finance has checked, the General Manager's
+  sign-off is refused: on every screen (the button says why) and in the
+  reducer (`hold`), so Home, the palette and the item routes cannot bypass
+  it. The pay-run journal still posts only when the final step signs off.
+- The untouched story: the run is at the General Manager, as before. The
+  Finance step reads "Checked by Finance" by the person who holds the
+  Finance officer seat (`demo/seats.ts`), at 09:38 on the run's day, between
+  HR's 09:30 and the General Manager. It is a seed in the web state (the
+  slice's `check: undefined` means "the seed stands"); taking it back or
+  redoing it stores the real answer. It is not an approvals inbox item, so
+  HR's "Waiting for a decision" stays 4. A company with no Finance seat
+  holder is not held up (its seed reads "no one holds the Finance seat").
+- The pay file's life, on the Pay step (card "The file's life"): File issued
+  (HR, once; refused to anyone who checked or signed the run), Submitted (a
+  named person: where it went, portal, email, host to host or exchange
+  house, and the reference typed), Paid or returned person by person (every
+  line is paid unless marked; a returned line is typed one by one or pasted
+  as a list "line, paid or returned, reason"; a row that cannot be read is
+  reported, never guessed), Reconciled (the existing statement match, signed
+  off by the General Manager), Closed (the Finance seat or the General
+  Manager, never the person who issued the file; only when the books marked
+  the file paid, the statement match is signed off and every returned line
+  has a paid rectification). A second issue is refused, names the first
+  file, and the refusal is audited. No recall: after the issue the General
+  Manager's sign-off and the Finance check cannot be taken back (`undecide`
+  is refused in the reducer once a file exists).
+- The ledger's "mark the pay file as paid" is now the step after the result:
+  the card and HR's To-do wait for the result to be recorded. With returned
+  lines the file's clearing journal leaves them out (they stay in 2110,
+  salaries payable), and the rectification that pays a line clears the same
+  amount.
+- Other payments (Pay, `#/otherpay`): bonus, commission, reimbursement and
+  rectification are entered here (HR drafts and sends; Finance checks; the
+  General Manager signs off; HR or Finance records the payment with the
+  reference). Every screen and its PDF say "Not a payroll". A rectification
+  names the run and a reason: a line the institution returned (the amount
+  is that line's own, one live rectification per line) or an error found in
+  a paid run; it is refused until the run's file is issued (before issue
+  the run goes back to draft). Bonus runs, commission statements and leaver
+  settlements keep their own screens and figures and are listed in this
+  area under their type as read-only links, so the headline numbers cannot
+  move.
+- Where it shows: the Pay nav (Finance check, Other payments, each with the
+  person's own count), Home To-do and the bell for the person who acts (the
+  Finance seat, HR, the General Manager), the audit trail (one line per
+  step; names and counts only, never an amount, account, reference or the
+  person paid), the ledger (below). Hide amounts masks every amount and
+  every amount field on every new page. The IT manager, a manager and an
+  employee are turned away. The Finance seat sees an Other payment's type,
+  reason and amount but never the name of the person paid.
+
+THE EDIT IN THE LEDGER (smallest, told as asked)
+- `ledger/derive.ts`: `Sources.others` (plain journals from
+  `otherpay/events.ts`, series OP, source "other-payment", placed in an open
+  month and balance-checked like every journal) and `Sources.rejected` (the
+  returned lines' amount, left out of the file's clearing journal).
+  `ledger/sources.ts` fills both. Entries: signed off Dr 5090 Other pay, Cr
+  2020 accrued (2130 for a reimbursement); paid Dr that account, Cr 1090. A
+  returned line has no sign-off entry and clears 2110 on payment. No account
+  was added.
+- `ledger/PaidCard.tsx`, `ledger/notes.ts`, `ledger/words.ts`: the
+  mark-as-paid card and HR's To-do wait for the result.
+  `ledger/LedgerView.tsx`: the pages open for a seat whose grant lists them.
+  `ledger/sources.ts`: the Finance seat may act (the General Manager still
+  signs). `ledger/areas.ts`: the person is `meOf`.
+
+Edits outside the two folders (each small; merge notes)
+- `nav/seats.ts` (the one shared list): the Finance officer grant gains
+  `pay.check`, `otherpay.list`, the five ledger areas and the four payables
+  areas; the Accountant gains the ledger and payables areas. None is person
+  pay, so the test that forbids a grant listing a person's pay still holds
+  (`pay.run`, `pay.approve`, `pay.file` stay out). This closes the 24ax
+  residual: the finance seats can now open the ledger and Payables pages.
+- `payables/usePay.ts`, `payables/work.ts`, `payables/areas.ts` and
+  `ledger/*`: the signed-in person is `meId ?? persona` (`meOf` in
+  `payrun/flow/view.ts`), so the two finance seats are two different people
+  (the second person rule). `demo/audit-actions.ts`: the actor of an audit
+  line is the same person (it was the role's persona, which named the wrong
+  person for a seat holder).
+- `demo/state.tsx`: `decide` approve is refused while the Finance check is
+  held, `undecide` is refused once the file is issued. `demo/actions.ts`:
+  `canDecide` also needs Finance, new field `financeWaiting`.
+  `payrun/ApproveStep.tsx`, `PayRun.tsx`, `PayStep.tsx`, `useDecide.ts`,
+  `PayRun.module.css`, `module.ts`; `setup/signing/WhoSigns.tsx` (the chain
+  setting under the list).
+- Tests that moved on purpose: `kernel-registry` (ADDED lists: two areas, one
+  section, 14 action types, two state keys, slices 7 to 9, note and task ids
+  `otherpay` and `payrun`), `stepper` (one field), `ledger` (HR's mark-paid
+  To-do waits for the result), `payables-reflect` (the finance seats are now
+  told, only of what waits for them), `e2e/ledger.spec.ts` (issue, submit and
+  result come before mark as paid), `e2e/golden/hr` and `gm` (see below),
+  `e2e/leak-routes.d` and `.t` regenerated (new `otherpay.json` and
+  `payrun.json`).
+
+DEMO DATA CHANGES THIS NEEDS (not made: `packages/demo-data` and
+`apps/web/src/demo/data/*` are read only here)
+- The seeded Finance check should come from data, not from a constant: the
+  run needs a Finance step record (a Finance employee id and a time) beside
+  `makerEmployeeId` and `checkerEmployeeId`; the web reads 09:38 and the
+  seat holder from `demo/seats.ts` today.
+- A sample result list for the file (a few returned lines with reasons)
+  would let the walk import it instead of typing; the walk types a list.
+- An approvals-inbox kind per chain step, once the API has them (spec 10.1).
+
+Residuals, said plainly
+- API chain, file lifecycle and Other payments: not built (spec 10.1).
+- The Finance seat cannot open the Pay step (it shows each person's pay and
+  no grant may list it), so issuing, submitting and recording the result are
+  HR's; the Finance seat checks, closes (from `#/pay-run/check`) and
+  reconciles (Pay, Bank reconciliation, already its own).
+- With a returned line the books show the file journal reduced, so the
+  statement match for the file reads "differs" (the demo's statement carries
+  the whole file) and its journal waits. The existing "Re-issue in the next
+  file" step of the reconciliation is the older design and still exists
+  beside the new rule (a change after issue is a rectification). Not
+  reconciled by this work: owner to decide whether to retire it.
+- "Download salary file" is a copy and still works before the issue; the
+  issue is the controlled act. The bonus, commission and settlement screens
+  and their files carry no "Not a payroll" label (their screens were not
+  edited); the label is on the Other payments area, its PDF and its journals
+  ("Other payment, not a payroll").
+- No item pages for pay run steps or Other payments (no item kind was added).
+  They reflect on their own pages, Home To-do, the bell, the audit trail, the
+  nav counts and the ledger.
+- Other payments: one person per payment; no foreign currency; no payment
+  file; no statement check for them (their payment stops at 1090, released
+  and not yet cleared). Whether an Other payment goes in a salary file or by
+  an ordinary transfer is unknown (24ba, 24bc); the demo records the payment
+  as a named person's typed record.
+- Owner decision wanted: a Finance seat that checks an Other payment sees the
+  amount and type but not the payee's name; a one-person payment's amount is
+  in effect that person's pay. The area is not in the list of person-pay
+  areas. Change it if the owner prefers the Finance seat sees the name, or
+  does not see the amount.
+- `e2e/golden/hr` and `gm` were rewritten on purpose and the diff is larger
+  than this work (+1529 lines): the golden text on this branch was already
+  behind earlier merges (the ledger pages, "Leave entitlements", the tab
+  tooltip, "1 of 6 checks stop pay"). New from this work: "Finance check",
+  "Other payments" and the Setup section. Review before it is kept.
+- Arabic of the new text (`payrun/flow/words.ts`, `otherpay/words.ts`, the
+  ledger addition) is authored by Claude and marked "needs native review";
+  it was not read by a native speaker.
+
+Tests and results (web, one worker, one browser, trace off; vitest 5.1.2)
+- Unit: the whole web suite, 233 files, 2447 passed, 1 skipped. New:
+  `runflow-rules` (the chain machine incl. a property test of any run of
+  steps; the Finance step and its hold from any screen; issue once, the
+  refused second audited; no recall; submit, result and close in order and
+  by whom; the result list; a property that paid plus returned equals the
+  file; the books with a returned line; every tenant's untouched story),
+  `otherpay-rules` (the chain, undo, decline, the chain a payment was sent
+  under, the month's journal and headline unchanged, rectification rules, a
+  property that every posting balances, who sees what, Home rows, audit
+  lines with no amount), `flow-render` (25 renders: every Other payments
+  page with Hide amounts, the not-available seats, the Finance seat without
+  the payee's name, the Finance check page, the setting, the file's life, and
+  the ledger and Payables pages for the Finance officer and the Accountant),
+  `flow-words` (English and Arabic keys and placeholders equal; no "bank",
+  "approved" or compliance claim). `kernel-registry`, i18n, boundaries,
+  audit-coverage and the headline tests (net 933,730.94, gross 938,680.94,
+  file 908,430.94 with 25,300.00 held, HR waiting 4) pass in that run.
+- `pnpm lines`, `pnpm typecheck` (every package), `pnpm lines:test` (27,
+  including the tenant words ratchet, baseline not moved): pass.
+- Playwright, desktop, one worker, against a build on a private port:
+  `pay-chain.spec.ts` (the walk: HR fixes the accounts; Finance takes its
+  check back and Home shows the To-do; the General Manager is held until
+  Finance checks; sign-off; issue, the refused second issue, submit, a typed
+  result list; the books mark it paid and Undo is gone; the statement match
+  is signed off; close; then a bonus as an Other payment with its own chain,
+  Finance without the name, paid, its journal OP-0001 beside PR-0001, Hide
+  amounts masks the page) passes; neighbours `payrun`, `ledger` (updated),
+  `payables`, `recon`, `seats`, `setup-access`, `pay` pass (27 tests).
+  `golden-text` (hr and gm) was rewritten (see above) and then re-run
+  against the new files: 2 passed.
+- NOT run: the full e2e suite, the phone project, `leak-scan`,
+  `blank-pages`, `no-dead-clicks`, `no-dead-bell`, the other tenants'
+  Playwright passes for the new routes (the leak route lists were
+  regenerated and the unit route test passes), Safari. The new spec is in
+  the `pay` shard.

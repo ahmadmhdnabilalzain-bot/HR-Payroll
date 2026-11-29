@@ -48,6 +48,12 @@ test("sign off, mark the file paid, see the journals and the match",
     // HR marks the file as paid; the clearing journal posts.
     await pickRole(page, /^HR/);
     await page.goto("/#/pay-run/pay");
+    // The file's life comes first: issued, submitted, the result typed.
+    await page.getByRole("button", { name: /^Issue the .*file$/ }).click();
+    await page.getByLabel("Reference you were given").fill("PORTAL-1");
+    await page.getByRole("button", { name: "Record where it went" })
+      .click();
+    await page.getByRole("button", { name: "Record the result" }).click();
     await page.getByRole("button", { name:
       /Mark as paid, uploaded to/ }).click();
     await expect(page.getByText(/Marked as paid by/)).toBeVisible();

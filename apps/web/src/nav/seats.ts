@@ -69,7 +69,13 @@ export const GRANTS: readonly Grant[] = [
       "reports.journal", "reports.cost-budget", "reports.forecast",
       "reports.loans", "people.centres", "setup.gl", "setup.erp",
       "reports.audit", "it.assets", "intel.fraud", "intel.room",
-      "intel.decisions"],
+      "intel.decisions",
+      // The pay run's Finance check (totals only), the ledger, supplier
+      // payables and Other payments (LEDGER 24bf).
+      "pay.check", "otherpay.list", "ledger.journals", "ledger.chart",
+      "ledger.trial", "ledger.matrix", "ledger.periods",
+      "payables.suppliers", "payables.bills", "payables.payments",
+      "payables.statement"],
     data: ["expense claims", "bank statement and its matches",
       "ledger journal and export", "cost against budget and forecast",
       "loans, fines and charges owed by staff", "provision totals",
@@ -81,7 +87,10 @@ export const GRANTS: readonly Grant[] = [
     job: "Prepares claims, reconciliation and loan lines for the finance " +
       "officer to check.",
     areas: ["pay.expenses", "pay.recon", "reports.recon", "pay.fines",
-      "pay.loans", "reports.loans", "reports.journal"],
+      "pay.loans", "reports.loans", "reports.journal", "ledger.journals",
+      "ledger.chart", "ledger.trial", "ledger.matrix", "ledger.periods",
+      "payables.suppliers", "payables.bills", "payables.payments",
+      "payables.statement"],
     data: ["expense claims", "bank statement and its matches",
       "loans, fines and charges owed by staff", "ledger journal"],
     pay: "totals", assignedBy: ["gm", "hr"], hrNeedsGmSignOff: true,

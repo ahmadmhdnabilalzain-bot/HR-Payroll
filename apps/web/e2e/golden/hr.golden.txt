@@ -382,6 +382,7 @@ waiting for HR
 /
 0 days
 0 days taken, 0 days waiting
+0 recorded
 0.00
 1
 10B
@@ -415,6 +416,7 @@ AED
 AED 0.00
 AED 97,250.00
 AM
+Absences and balances
 Annual leave
 Annual leave left
 Annual leave, Booked
@@ -685,6 +687,7 @@ This settlement was not found. Go back to the list to pick another.
 /
 0 days
 0 days taken, 0 days waiting
+0 recorded
 0.00
 1
 10B
@@ -709,6 +712,7 @@ This settlement was not found. Go back to the list to pick another.
 AED
 AED 0.00
 AED 14,650.00
+Absences and balances
 Annual leave
 Annual leave left
 Annual leave, Booked
@@ -945,6 +949,7 @@ This settlement was not found. Go back to the list to pick another.
 /
 0 days
 0 days taken, 0 days waiting
+0 recorded
 0.00
 1
 10 years
@@ -973,6 +978,7 @@ AED
 AED 0.00
 AED 42,550.00
 AS
+Absences and balances
 Annual leave
 Annual leave left
 Annual leave, Booked
@@ -1705,6 +1711,158 @@ Your rating
 [title] Search people and actions
 [title] Switch to dark theme
 ⌘K
+## #/absence
+, HR manager
+Absences
+Attendance corrections
+Calls
+Clock-in log
+Cut-off and calls
+Due to work, no clock-in, no leave and no message after 10:00. HR decides what the day is; pay follows.
+External meeting link (demo)
+FK
+Fatima Al Ketbi
+Home
+Kiosk check-in
+Leave balances
+Leave records (0)
+Leave that asks for a paper (a medical report, a birth certificate) stays Proof awaited until it arrives. HR can add it for the person.
+Meeting link address
+MubinFlow demo: fictional data
+My time card
+No proof is awaited.
+Nobody is unexplained today. The check runs after 10:00; move the demo clock on the Clock card to try it.
+Nothing recorded yet.
+Off
+Operations
+Pay
+People
+Phone clock-in
+Proof awaited (0)
+Punches
+Register
+Reports
+Save
+Search
+Search people and actions
+Setup
+Signed in as
+The app carries no video of its own. A call opens a meeting link at the address above and notes in the chat who started it and when.
+Today
+Unexplained absence today (0)
+Unexplained after (time)
+Who did not turn up, what HR recorded, and the proof still awaited. Pay for each day follows what is recorded here.
+Work from home
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[placeholder] https://
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/absence/balances
+, HR manager
+Aisha Al Marri
+Annual leave 30 days full pay 0 30 Full pay Law
+Arjun Menon
+Ayesha Siddiqui
+Balances
+Bereavement leave 5 days full pay 0 5 Full pay Law
+Check dates
+Comp-off days
+Cover while away
+Days used and left this year, and what the next day pays. Read from the rule packs; each rule names its source.
+Emily Carter
+FK
+Fatima Al Ketbi
+Grace Wanjiru
+Hajj leave No entitlement found in the law's text. Company policy only.
+Hamdan Al Dhaheri
+Hessa Al Mheiri
+Home
+James Whitfield
+Jose Reyes
+Juma Al Zaabi
+Karim Saade
+Kavya Iyer
+Khalid Al Nuaimi
+Latifa Al Hammadi
+Leave balances
+Leave encashment
+Leave entitlements
+Leave grants
+Leave liability
+Leave year 2026
+Lina Khoury
+Majid Al Ketbi
+Maria Santos
+Mariam Al Suwaidi
+Maternity leave 45 days full pay, 15 days half pay, 45 days unpaid 0 60 Full pay Law
+Maternity leave on full pay (days)
+Maternity leave on half pay (days)
+Moza Al Kaabi
+MubinFlow demo: fictional data
+Nimal Perera
+No company values yet: the law's apply.
+Noora Al Shamsi
+Omar Farouk
+Operations
+Parental leave 5 days full pay 0 5 Full pay Law
+Pay
+People
+Person
+Priya Nair
+Rafiq Hossain
+Rashid Al Falasi
+Read from the official English text of the Decree-Law. Verify with a lawyer before relying on it.
+Record leave
+Reports
+Requests
+Saeed Al Mazrouei
+Sara Haddad
+Save a new version
+Search
+Search people and actions
+Set a value to replace the law's for sick and maternity pay days. Each save is a new version; the balance says whose rule applies. A value under the law's is saved and flagged.
+Setup
+Shamma Al Zaabi
+Sick leave 15 days full pay, 30 days half pay, 45 days unpaid 0 90 Full pay Law
+Sick leave in a year (days)
+Sick leave on full pay (days)
+Sick leave on half pay (days)
+Signed in as
+Study leave 10 days full pay 0 10 Full pay Law
+The company's own values
+The law: 15
+The law: 30
+The law: 45
+The law: 90
+Type What the rule gives Used Left Next day pays Whose rule
+Unpaid leave Only with the employer's agreement; unpaid. 0 - Unpaid Law
+Vikram Rao
+Youssef Adel
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
 ## #/me/ask
 , HR manager
 A licence for a tool you need for your work.
@@ -1817,6 +1975,8 @@ HR manager
 HR manager (Fatima Al Ketbi)
 HR manager (Fatima Al Ketbi), then General manager (Khalid Al Nuaimi)
 HR manager, Line manager
+HR prepares, Finance checks, the General Manager signs off
+HR prepares, the General Manager signs off
 Home
 IT manager
 IT manager (Vikram Rao)
@@ -1830,10 +1990,13 @@ MubinFlow demo: fictional data
 New equipment
 No-objection letter
 Nobody
+Only the General Manager changes this.
 Operations
 Other IT request
+Other payments
 Owner
 Pay
+Pay run
 People
 Permissions
 Printer or meeting-room problem
@@ -1854,8 +2017,10 @@ Sign-off rules
 Signed by, in order
 Signed in as
 Software or licence
+The pay run and Other payments each follow a chain. Each step is a different person. The General Manager changes it, and each change is audited.
 Users
 Visa or embassy letter
+Who signs off a payment run
 Who signs what
 [aria-label] Hide amounts
 [aria-label] In this group
@@ -1954,6 +2119,7 @@ Workforce intelligence
 30 days
 60 days
 90 days
+Absences
 Attendance corrections
 Capture
 Choose a retention period
@@ -2432,6 +2598,7 @@ FK
 Fatima Al Ketbi
 Home
 Leave encashment
+Leave entitlements
 Leave grants
 Leave liability
 Leave waiting for a decision
@@ -2500,6 +2667,7 @@ First day
 Home
 Last day
 Leave encashment
+Leave entitlements
 Leave grants
 Leave liability
 MubinFlow demo: fictional data
@@ -2538,10 +2706,10 @@ Team size
 , HR manager
 , entered 30 September 2026 by Finance team. Vests evenly over 48 months after 12.
 , shared by units granted.
+1,550 units
 120.00
 13 units on 1 November 2026
 15,720.00
-1550
 20,160.00
 23,225.80
 240,000.00
@@ -2555,7 +2723,7 @@ Team size
 6 units on 1 November 2026
 7 units on 1 November 2026
 7,440.00
-810
+810 units
 92,903.24
 97,200.00
 AED
@@ -5787,6 +5955,7 @@ Emirates NBD
 FK
 Fatima Al Ketbi
 File check
+Finance check
 Fix list
 Fixed in this copy
 Format notes a person entered from the bank's own guide. A note with no check is a reminder and is never claimed as checked. A note without a source cannot be saved.
@@ -5807,6 +5976,7 @@ Off-cycle
 Open the pay run's fix step
 Operations
 Or paste file text to check
+Other payments
 Past runs
 Pay
 Pay run
@@ -5900,6 +6070,7 @@ Download PDF
 FK
 Fatima Al Ketbi
 File check
+Finance check
 Findings are prompts, not decisions: nothing is cancelled and no supplier is contacted. Licence seats and the PRO retainer are lines entered from supplier invoices (the demo seeds them); fuel-card and bank-fee lines come from the fleet and reconciliation data. There is no finance ledger yet.
 Fuel card
 Fuel card FC-****-0856: billed on 2026-10-28, after the car came back on 2026-10-19
@@ -5915,6 +6086,7 @@ Nobody holds it
 Off-cycle
 Open findings
 Operations
+Other payments
 PRO retainer
 Past runs
 Pay
@@ -7321,6 +7493,7 @@ AED 1,793,441.10
 Add to the room
 Anti-bribery policy
 As if each person left on 27 Oct 2026, with basic salary as in the October pay run. Unpaid leave is counted as 0 days. Labour Law gratuity only: leave pay, notice pay and other dues are not in it.
+Chart of accounts
 Code of conduct
 Contracts
 Cost and budget
@@ -7350,6 +7523,7 @@ HR manager, 1 Jul 2026, code-of-conduct.pdf
 HR manager, 27 Oct 2026, headcount-payroll-october.pdf
 Headcount and payroll evidence, October
 Home
+Journals
 Lasts
 Links
 Links in use
@@ -7369,7 +7543,9 @@ Payroll forecast
 Payroll journal
 People
 People and pay
+Periods and close
 Policies
+Posting matrix
 Reports
 Search
 Search people and actions
@@ -7378,6 +7554,7 @@ Setup
 Signed in as
 The company's usual lifetime (72 hours)
 Title
+Trial balance
 Who it is for
 Who opened what
 [aria-label] Download as
@@ -8667,6 +8844,351 @@ Withdrawn
 [title] Search people and actions
 [title] Switch to dark theme
 ⌘K
+## #/ledger/journals
+, HR manager
+0
+Chart of accounts
+Copy link
+Cost and budget
+Data room
+Download
+Download PDF
+Each row is a line of the posting matrix and where it stands now.
+Expense claim signed off
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Gratuity liability
+Home
+Journal Date Source What it is Amount State
+Journals
+Journals posted
+Leaver settlement signed off
+MubinFlow demo: fictional data
+New manual journal
+Not posted: no account is set for a claim's category yet
+Nothing is posted yet. The pay run posts the moment the General manager signs it off.
+Operations
+Pay
+Pay run signed off
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posted so far
+Posting matrix
+Print
+Reports
+Salary file marked as paid
+Search
+Search people and actions
+Setup
+Signed in as
+Statement line matched
+Trial balance
+Waits for HR to mark the salary file as paid
+Waits for a leaver's settlement to be signed off
+Waits for the General manager to sign off the pay run
+Waits for the pay run's journal
+What posts next
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[aria-label] What posts next
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/ledger/accounts
+, HR manager
+1090 Payments released, not yet cleared Asset Cr Clearing Payroll account What has been released for payment and not yet seen on a statement. A credit balance is expected; a debit balance is an exception.
+1095 Settlement control, client ledger Asset Cr Clearing Payroll account Stands in for cash where the client's own ledger holds the cash (the financial-services profiles).
+1110 Staff loans and advances Asset Dr Pay, restricted Payroll account Loan instalments taken from pay.
+1120 Prepayments Asset Dr Normal – Paid ahead of the service.
+1130 Fines and charges to recover from staff Asset Dr Pay, restricted Payroll account Fines taken from pay.
+1210 Computer equipment, cost Asset Dr Normal – Capitalised computer equipment.
+1215 Computer equipment, accumulated depreciation Asset Cr Normal – Depreciation to date.
+1220 Vehicles, cost Asset Dr Normal – Company cars at cost.
+1225 Vehicles, accumulated depreciation Asset Cr Normal – Depreciation to date.
+1415 Input VAT, held pending Asset Dr Tax – VAT on a document, held until a person decides.
+2010 Trade payables Liability Cr Normal – Supplier bills not yet paid.
+2020 Accrued expenses Liability Cr Normal – Expenses incurred and not yet billed.
+2110 Salaries payable, pay file Liability Cr Pay, restricted Payroll account Net pay in the pay file, until the file is released.
+2115 Net pay held Liability Cr Pay, restricted Payroll account Net pay held out of the pay file.
+2130 Reimbursements payable Liability Cr Normal – Expense claims signed off and not yet paid.
+2140 Social security payable Liability Cr Normal Payroll account A run total, not a person's pay.
+2150 Other deductions payable Liability Cr Pay, restricted Payroll account Other amounts taken from pay.
+2210 Gratuity provision Liability Cr Pay, restricted – End-of-service gratuity set aside.
+2220 Leave provision Liability Cr Pay, restricted – Unused leave set aside.
+2230 Air-ticket provision Liability Cr Pay, restricted – Air tickets set aside.
+2410 Intercompany payable Liability Cr Normal – Owed to a group company.
+48 accounts
+4910 Gain on disposal of assets Income Cr Normal – Gain when an asset is sold.
+5010 Salaries Expense Dr Pay, restricted Payroll account Basic pay, by department.
+5020 Housing and transport Expense Dr Pay, restricted Payroll account Housing and transport allowances.
+5030 Other allowances Expense Dr Pay, restricted Payroll account Phone and other allowances.
+5040 Overtime Expense Dr Pay, restricted Payroll account Overtime pay.
+5090 Other pay Expense Dr Pay, restricted Payroll account One-off and other pay.
+5110 Employer social security Expense Dr Pay, restricted Payroll account The employer's share.
+5210 Gratuity Expense Dr Pay, restricted Payroll account Gratuity paid to leavers.
+5220 Leave Expense Dr Pay, restricted Payroll account Unused leave paid to leavers.
+5230 Air tickets Expense Dr Pay, restricted – Air tickets for staff.
+5310 Medical insurance Expense Dr Normal – Cover for staff.
+5410 Visa and ID costs Expense Dr Normal – Visas and cards.
+5420 Recruitment Expense Dr Normal – Agency and advert costs.
+5430 Training Expense Dr Normal – Courses and fees.
+6110 Computer equipment expensed Expense Dr Normal – Small computer purchases written off.
+6120 Software Expense Dr Normal – Subscriptions and licences.
+6130 Depreciation Expense Dr Normal – Month-end depreciation.
+6140 Loss on disposal of assets Expense Dr Normal – Loss when an asset is sold.
+6210 Fuel Expense Dr Normal – Company car fuel.
+6220 Salik and tolls Expense Dr Normal – Tolls.
+6230 Traffic fines Expense Dr Normal – Not deductible.
+6240 Vehicle insurance Expense Dr Normal – Cover for company cars.
+6310 Account charges Expense Dr Normal – Charges taken from the account.
+6410 Government and PRO fees Expense Dr Normal – Fees at cost.
+6420 Professional and agent fees Expense Dr Normal – Agents and advisers.
+6510 Entertainment, non-staff Expense Dr Normal – Guests and clients.
+6990 Exchange differences Expense Dr Normal – Currency gains and losses.
+Account Type Normal side Class Payroll account Holds
+Chart of accounts
+Copy link
+Cost and budget
+Data room
+Download
+Download PDF
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Gratuity liability
+Home
+Journals
+MubinFlow demo: fictional data
+Open in this ledger
+Operations
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Print
+Reports
+Search
+Search people and actions
+Setup
+Signed in as
+The accounts the books use. Payroll accounts are marked; each opens its lines, and each line opens its journal.
+Trial balance
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/ledger/trial
+, HR manager
+0.00
+AED
+AED 0.00
+Account Debit Credit Balance Side
+Chart of accounts
+Copy link
+Cost and budget
+Data room
+Debits equal credits, exactly
+Download
+Download PDF
+Everything posted, to the demo's today
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Gratuity liability
+Home
+Journals
+MubinFlow demo: fictional data
+Nothing is posted yet, so there is nothing to add up. Sign off the pay run and the accounts fill in.
+Operations
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Print
+Reports
+Search
+Search people and actions
+Setup
+Signed in as
+Trial balance
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/ledger/matrix
+, HR manager
+BM statement-matched v1
+Cash is the settlement control account: the client's own ledger holds the cash.
+Chart of accounts
+Cost and budget
+Cr 1090 Payments released, not yet cleared net pay in the salary file
+Cr 1095 Settlement control, client ledger net pay in the salary file
+Cr 1110 Staff loans and advances loan instalments taken from pay
+Cr 1130 Fines and charges to recover from staff fines taken from pay
+Cr 2110 Salaries payable, pay file net pay in the salary file
+Cr 2110 Salaries payable, pay file the settlement, net
+Cr 2115 Net pay held net pay held out of the file
+Cr 2130 Reimbursements payable the claim
+Cr 2140 Social security payable social security
+Cr 2150 Other deductions payable other deductions
+Data room
+Dr 1090 Payments released, not yet cleared net pay in the salary file
+Dr 2110 Salaries payable, pay file net pay in the salary file
+Dr 5010 Salaries basic pay, by department
+Dr 5020 Housing and transport housing and transport, by department
+Dr 5030 Other allowances other allowances, by department
+Dr 5040 Overtime overtime, by department
+Dr 5090 Other pay other pay, by department
+Dr 5110 Employer social security employer social security (not computed in the demo)
+Dr 5210 Gratuity gratuity
+Dr 5220 Leave unused leave pay
+Dr the claim's expense account the claim
+EX expense-claim v1
+Event Posts Series Rule Where it stands
+Expense claim signed offThe General manager signs off
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Gratuity liability
+Home
+Journals
+Leaver settlement signed offThe General manager signs off
+Manual journals and reversals are posted by hand and are not in this table: see Journals.
+MubinFlow demo: fictional data
+Not posted: no account is set for a claim's category yet
+Operations
+PF salary-file-release v1
+PR final-settlement v1
+PR pay-run v1
+Pay
+Pay run signed offThe General manager signs off
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Reports
+Salary file marked as paidHR marks it
+Search
+Search people and actions
+Setup
+Shown, not posted. The spec names no account for a claim's category, so the demo posts nothing for a claim until that map is decided.
+Signed in as
+Statement line matchedAutomatic, when the statement matches
+Trial balance
+Waits for HR to mark the salary file as paid
+Waits for a leaver's settlement to be signed off
+Waits for the General manager to sign off the pay run
+Waits for the pay run's journal
+Which event posts which accounts. The demo makes its journals from this table, so what you read here is what posts.
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Posting matrix
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/ledger/periods
+, HR manager
+A month is open, soft-closed or closed. Moving one needs a reason and a second person to sign it off. A closed month stays closed; a late event posts to the next open month, tagged with the month it belongs to.
+Ask to soft-close
+August 2026
+Chart of accounts
+Closed
+Closed for good
+Cost and budget
+Data room
+December 2026
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Gratuity liability
+Home
+Journals
+Month locks
+MubinFlow demo: fictional data
+Nothing has been asked yet. September and earlier are closed; October is open until someone asks to close it.
+November 2026
+October 2026
+Open
+Operations
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Reports
+Search
+Search people and actions
+September 2026
+Setup
+Signed in as
+Trial balance
+What was decided
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] Month locks
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[aria-label] What was decided
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
 ## #/me/policies
 , HR manager
 All policies
@@ -9329,6 +9851,7 @@ Kavya Iyer
 Khalid Al Nuaimi
 Latifa Al Hammadi
 Leave encashment
+Leave entitlements
 Leave grants
 Leave liability
 Lina Khoury
@@ -9429,6 +9952,7 @@ for payroll costs and month-end accruals
 +AED 566.41
 , HR manager
 1 more than September
+1 sick day unpaid
 1,180.64
 11,019.36
 12,450.00
@@ -9439,6 +9963,7 @@ for payroll costs and month-end accruals
 2,000.00
 20,758.07
 22,141.93
+222.57
 25,300.00
 250.00
 3 days of unpaid leave
@@ -9452,12 +9977,14 @@ for payroll costs and month-end accruals
 933,730.94
 938,680.94
 AED
+AED 1,180.64
 AED 11,019.36
 AED 12,450.00
 AED 14,719.06
 AED 19,050.00
 AED 19,669.06
 AED 20,758.07
+AED 222.57
 AED 25,300.00
 AED 4,950.00
 AED 44,600.00
@@ -9468,19 +9995,24 @@ AED 938,680.94
 AS
 Against September
 Agreed for the November 2026 run
+Amounts are the difference to a full month, worked out by the payroll engine. Absences recorded here after the run was prepared are shown; the run's totals above are not recalculated.
 Ayesha Siddiqui
+Clock
 Continue to Fix
 Credit and risk
 Decisions made since the run was prepared. They are paid or taken in the November 2026 run; this month's figures do not change.
+Deduction: Loan repayment LN-2041
 Deductions
 Done
 Every total is the sum of the payslips, set beside September.
+Everyone whose pay in this run is below their full month, with the reason and the days. Open a person for the evidence.
 FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 Finance
 Fix
 Gross pay
+Held out of the salary file: account details
 Held: bank details
 Home
 How this is worked out: Deductions, whole run
@@ -9495,11 +10027,14 @@ JZ
 James Whitfield
 James Whitfield's final settlement is paid outside this run. Settlement and gratuity
 Joined on 5 October, paid from that day; A sick day in probation is unpaid
+Joined part-way: paid from 5 October 2026
 Jose Reyes
 Juma Al Zaabi
 KI
 Kavya Iyer
+Leave record
 Left on 15 October, paid to that day
+Left part-way: paid to 15 October 2026
 Loan repayments started
 MS
 Maria Santos
@@ -9508,6 +10043,7 @@ Net pay
 New basic salary; Back pay for September
 New this month
 No change
+Not paid in full (5)
 Nothing yet. A signed-off expense claim, correction, bonus, loan or recovered fine shows here.
 OF
 October 2026 pay run
@@ -9523,7 +10059,9 @@ People
 People paid
 Person
 Priya Nair
+Proof
 Reports
+Request
 Review
 Search
 Search people and actions
@@ -9572,6 +10110,7 @@ more than September
 ## #/pay-run/approve
 , HR manager
 27 October 2026 at 09:30
+27 October 2026 at 09:38
 6 checks are not marked reviewed yet.
 908,430.94
 933,730.94
@@ -9580,14 +10119,17 @@ AED 908,430.94
 AED 933,730.94
 Back
 Bank details still need fixing for Priya Nair and Juma Al Zaabi. The whole run waits until they are right.
+Checked by Finance
 FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
+Finance manager
 Fix
 General manager
 Go to Fix
 HR manager
 Home
+Karim Saade
 Khalid Al Nuaimi
 MubinFlow demo: fictional data
 Net pay to 31 people
@@ -9847,6 +10389,7 @@ AED 8,650.00
 AED 9,750.00
 AED 908,430.94
 AED 97,250.00
+Available once the General manager signs off the pay run.
 Back
 Bank
 Bank account number has a typo
@@ -9866,11 +10409,13 @@ Home
 Juma Al Zaabi's IBAN does not add up: one digit is probably mistyped, so the bank would return this payment.
 Line Name Account Days Fixed pay Variable pay Total
 Lines
+Mark the salary file as paid
 MubinFlow demo: fictional data
 Needs a fix
 Next
 Next: bank reconciliation
 October 2026 pay run
+Once the file is uploaded to the bank, say so here. The clearing entry posts and the reconciliation waits for the statement.
 Operations
 Pay
 Pays on 30 Oct
@@ -9900,6 +10445,7 @@ Zarqan Demo Bank
 [aria-label] Download as
 [aria-label] Download salary file
 [aria-label] Hide amounts
+[aria-label] Mark the salary file as paid
 [aria-label] Messages
 [aria-label] MubinFlow
 [aria-label] Notifications, 13 unread
@@ -12151,6 +12697,7 @@ Compliance
 Corporate banking
 Credit and risk
 Decide
+Due to work, no clock-in, no leave and no message after 10:00. HR decides what the day is; pay follows.
 Emily Carter
 Equipment records
 Exceptions
@@ -12191,6 +12738,7 @@ My tasks
 My week
 Nimal Perera
 No clock-in and no leave booked
+Nobody is unexplained today. The check runs after 10:00; move the demo clock on the Clock card to try it.
 Noora Al Shamsi
 Not in yet
 Omar Farouk
@@ -12218,6 +12766,7 @@ Tasks
 Team
 Team today
 Traffic fines
+Unexplained absence today (0)
 Vikram Rao
 Youssef Adel
 [aria-label] Hide amounts
@@ -13006,6 +13555,63 @@ This week, 26 October – 1 November
 [title] Search people and actions
 [title] Switch to dark theme
 ⌘K
+## #/otherpay
+, HR manager
+0 bonus runs made here
+Anything paid outside the month's payroll is an Other payment: a bonus, a commission, a reimbursement, or a rectification. It has its own sign-off, its own payment record and its own entries in the books, and it never changes the month's payroll or its totals.
+Bank reconciliation
+Bonus
+Bonus runs
+Branch pay
+Checks before pay
+Commission
+FK
+Fatima Al Ketbi
+File check
+Finance check
+Handled in their own screens
+Home
+Leaver settlement
+MubinFlow demo: fictional data
+New Other payment
+No Other payment has been made yet.
+Not a payroll
+Off-cycle
+Operations
+Other payments
+Past runs
+Pay
+Pay run
+People
+Recurring charges
+Reports
+Salary file
+Salary file list
+Search
+Search people and actions
+Setup
+Sign-off
+Signed in as
+Supplier bills
+Supplier payments
+Supplier statement check
+Suppliers
+These keep their own screens and figures. They are listed here by type, read only.
+What-if
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
 ## #/pay-run/more/sandbox
 , HR manager
 Add transport top-up for everyone
@@ -13171,6 +13777,7 @@ FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 File check
+Finance check
 Home
 How the bonus is worked out
 MubinFlow demo: fictional data
@@ -13178,6 +13785,7 @@ New bonus run
 No bonus run yet. Prepare the Q3 performance bonus.
 Off-cycle
 Operations
+Other payments
 Past runs
 Pay
 Pay run
@@ -13253,6 +13861,7 @@ FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 File check
+Finance check
 First month shown
 Gross
 Home
@@ -13265,6 +13874,7 @@ Net
 October 2026
 Off-cycle
 Operations
+Other payments
 Paid 29 June
 Paid 29 September
 Paid 30 August
@@ -13336,6 +13946,7 @@ Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 File check
 Final settlement
+Finance check
 Home
 In the November 2026 run
 James Whitfield
@@ -13346,6 +13957,7 @@ November 2026 run
 Off-cycle
 Off-cycle payments
 Operations
+Other payments
 Outside the run
 Past runs
 Pay
@@ -14035,10 +14647,11 @@ Transport allowance
 ## #/pay-run/gate
 , HR manager
 1
-1 of 5 checks stop pay. Open a check to put it right; this page follows at once.
+1 of 6 checks stop pay. Open a check to put it right; this page follows at once.
 3 people over 10% or new; each has a reason.
-5
-5 of 5
+5 not paid in full, with the reason on each. 0 unexplained absence(s) to decide before release.
+6
+6 of 6
 All
 All 31 payslips match their contract and grade band.
 Bank details for everyone paid
@@ -14052,6 +14665,7 @@ FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 File check
+Finance check
 Home
 MubinFlow demo: fictional data
 No salary is held.
@@ -14060,12 +14674,14 @@ Off-cycle
 Open pay corrections
 Open the first stop
 Operations
+Other payments
 Pass
 Past runs
 Pay
 Pay matches each contract
 Pay run
 People
+People not paid in full
 Priya Nair and Juma Al Zaabi: IBAN missing or mistyped.
 Recurring charges
 Reports
@@ -14085,7 +14701,6 @@ Supplier statement check
 Suppliers
 What it found
 What-if
-[aria-label] 1 Stop: show these
 [aria-label] Checks before pay
 [aria-label] Filter
 [aria-label] Hide amounts
@@ -14094,7 +14709,6 @@ What-if
 [aria-label] MubinFlow
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
-[aria-label] Summary
 [aria-label] Switch to dark theme
 [title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
@@ -14135,6 +14749,7 @@ Fatima Al Ketbi
 Fatima Al Ketbi, Human resources
 Fictional demo data. Rules as we read them.
 File check
+Finance check
 Grace Wanjiru, Human resources
 Gross pay
 Hamdan Al Dhaheri, Retail and branches
@@ -14165,6 +14780,7 @@ October run
 Off-cycle
 Omar Farouk, Corporate banking
 Operations
+Other payments
 Overtime hours to add
 Past runs
 Pay
@@ -14237,6 +14853,7 @@ Fatima Al Ketbi
 Fatima Al Ketbi AE37 9990 0000 0000 0000 028 AED 53,900.00 27 October 2026 Pay
 Fictional demo data. Rules as we read them.
 File check
+Finance check
 Grace Wanjiru AE10 9990 0000 0000 0000 029 AED 18,350.00 27 October 2026 Pay
 Hamdan Al Dhaheri AE06 9990 0000 0000 0000 004 AED 41,500.00 27 October 2026 Pay
 Hessa Al Mheiri AE48 9990 0000 0000 0000 024 AED 30,700.00 27 October 2026 Pay
@@ -14260,6 +14877,7 @@ October 2026, file 9900000000031261027093000.txt, to Zarqan Demo Bank
 Off-cycle
 Omar Farouk AE81 9990 0000 0000 0000 012 AED 44,600.00 27 October 2026 Pay
 Operations
+Other payments
 Past runs
 Pay
 Pay run
@@ -14528,6 +15146,7 @@ Variance
 A view of the month's pay for the finance team, worked out from the October run totals. It is not an accounting entry: nothing is posted, and account codes are for your accountant to map. Employer costs are not in it. Figures with a dotted line open how they are worked out.
 AED
 AED 938,680.94
+Chart of accounts
 Copy link
 Cost and budget
 Data room
@@ -14541,6 +15160,7 @@ Gratuity liability
 Home
 How this is worked out: Credits
 How this is worked out: Debits
+Journals
 Line Department Debit Credit
 MubinFlow demo: fictional data
 Net pay held out of the salary file Whole company – AED 25,300.00
@@ -14551,6 +15171,8 @@ Pay
 Payroll forecast
 Payroll journal
 People
+Periods and close
+Posting matrix
 Print
 Reports
 Salary cost: Back pay on basic salary Corporate banking AED 1,000.00 –
@@ -14597,6 +15219,7 @@ Setup
 Signed in as
 Taken from pay: Loan instalment Whole company – AED 4,950.00
 Total – AED 938,680.94
+Trial balance
 [aria-label] Download as
 [aria-label] Hide amounts
 [aria-label] In this group
@@ -14921,11 +15544,13 @@ Desert Rose Stationery Trading
 FK
 Fatima Al Ketbi
 File check
+Finance check
 Gulf Peak Technology Trading LLC
 Home
 MubinFlow demo: fictional data
 Off-cycle
 Operations
+Other payments
 Overview
 Past runs
 Pay
@@ -14967,7 +15592,7 @@ Who the company buys from, and the account each is paid into. A payment account 
 [aria-label] Sections
 [aria-label] Supplier payables
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -15011,6 +15636,7 @@ Every bill a supplier sent, in the state it is in. A draft is never booked by it
 FK
 Fatima Al Ketbi
 File check
+Finance check
 From documents that were read
 GP-2026-0388
 GP-2026-0415
@@ -15026,6 +15652,7 @@ MubinFlow demo: fictional data
 No signed-off supplier invoice is waiting. Open Documents read
 Off-cycle
 Operations
+Other payments
 Overview
 Paid
 Past runs
@@ -15061,7 +15688,7 @@ What-if
 [aria-label] Sections
 [aria-label] Supplier payables
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -15091,10 +15718,12 @@ Checks before pay
 FK
 Fatima Al Ketbi
 File check
+Finance check
 Home
 MubinFlow demo: fictional data
 Off-cycle
 Operations
+Other payments
 Overview
 PB-0001
 PB-0002
@@ -15130,7 +15759,7 @@ What-if
 [aria-label] Sections
 [aria-label] Supplier payables
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -15161,6 +15790,7 @@ Every paid batch is on the statement.
 FK
 Fatima Al Ketbi
 File check
+Finance check
 Home
 Lines with no payment: account charges, or a payment that was not recorded here.
 Matched by the batch reference, 12 October 2026
@@ -15168,6 +15798,7 @@ MubinFlow demo: fictional data
 Nothing is matched from an amount alone, and a line is used once. The payroll reconciliation is separate.
 Off-cycle
 Operations
+Other payments
 Overview
 PB-0001
 Paid batches against your account statement lines. A line confirms a batch when its amount is the batch total and its text carries the batch reference.
@@ -15203,7 +15834,79 @@ What-if
 [aria-label] Sections
 [aria-label] Supplier payables
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/pay-run/check
+, HR manager
+27 October 2026 at 09:30
+27 October 2026 at 09:38
+6 checks are not reviewed yet.
+908,430.94
+933,730.94
+AED
+AED 908,430.94
+AED 933,730.94
+Bank reconciliation
+Bonus runs
+Branch pay
+Checked by Finance
+Checks before pay
+FK
+Fatima Al Ketbi
+File check
+Finance check
+Finance check of the pay run
+Finance manager
+General manager
+HR manager
+HR prepared the October 2026 run. Finance checks the totals, then the General Manager gives the final sign-off.
+Home
+In the file, 30 people
+Karim Saade
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+Net pay to 31 people
+Not yet
+Off-cycle
+Open the pay run
+Operations
+Other payments
+Past runs
+Pay
+Pay run
+People
+Prepared by HR
+Recurring charges
+Reports
+Salary file
+Salary file list
+Search
+Search people and actions
+Setup
+Sign-off
+Signed in as
+Supplier bills
+Supplier payments
+Supplier statement check
+Suppliers
+The run is already checked.
+Waiting for the General Manager
+What you are checking
+What-if
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[aria-label] Who signs off the pay run
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -15825,6 +16528,7 @@ Fictional demo data. Rules as we read them.
 HR records leave for a person who asked in person or by message. It goes to their manager like any request.
 Home
 Leave encashment
+Leave entitlements
 Leave grants
 Leave liability
 MubinFlow demo: fictional data
@@ -15881,6 +16585,7 @@ Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 Home
 Leave encashment
+Leave entitlements
 Leave grants
 Leave liability
 Moza Al Kaabi
@@ -15966,6 +16671,7 @@ Karim Saade
 Khalid Al Nuaimi
 Latifa Al Hammadi
 Leave encashment
+Leave entitlements
 Leave grants
 Leave liability
 Leave liability and tickets
@@ -16046,6 +16752,7 @@ AED 258.33
 AED 266.67
 AED 508.33
 AED 966.67
+Absences
 Absent, unpaid. No punches
 Action
 All
@@ -16110,6 +16817,7 @@ Youssef Adel
 2
 27 October, 07:53
 27 October, 08:34
+Absences
 Aisha Al Marri
 Al Ain branch
 Attendance corrections
@@ -16169,6 +16877,7 @@ Work from home
 ## #/time-off/more/wfh
 , HR manager
 6
+Absences
 Aisha Al Marri Relationship manager 4 4 Within the limit
 Arjun Menon Operations manager 4 4 Within the limit
 Attendance corrections
@@ -16237,6 +16946,7 @@ Youssef Adel AML analyst 4 2 Over by 2
 ## #/time-off/more/kiosk
 , HR manager
 A code on the wall of each site. A person scans it with their phone to check in.
+Absences
 Al Ain branch
 Attendance corrections
 Clock-in log
@@ -21144,8 +21854,10 @@ FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 File check
+Finance check
 Home
 How lines are matched
+In the ledger
 Load and match
 Load bank statement
 Marked as a bank charge. Taught by Fatima Al Ketbi, 30 September. Settled 1 line in October 2026.
@@ -21153,6 +21865,7 @@ MubinFlow demo: fictional data
 October 2026
 Off-cycle
 Operations
+Other payments
 Past runs
 Pay
 Pay run
@@ -21175,12 +21888,14 @@ Supplier payments
 Supplier statement check
 Suppliers
 The bank statement for October 2026 has not been loaded. Pick the statement file below; the matching is done for you.
+The salary file is not marked as paid yet. Mark it on the Pay step.
 Waiting for the bank statement
 What the payroll says should have been paid, against the bank statement for October 2026. Nothing posts or pays without sign off.
 What-if
 ZDB-PAYROLL-2026-09.csv
 ZDB-PAYROLL-2026-10.csv
 [aria-label] Hide amounts
+[aria-label] In the ledger
 [aria-label] In this group
 [aria-label] Load bank statement
 [aria-label] Messages
@@ -21672,6 +22387,7 @@ Ask for reports
 Audit trail
 Bank reconciliation statement
 Branch reports
+Chart of accounts
 Cost and budget
 Cost by department
 Data room
@@ -21680,6 +22396,7 @@ Document expiry
 Emiratisation optimiser
 Employer cost
 Error-remedy record
+Every account with its debits and credits, which balance.
 FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
@@ -21704,12 +22421,14 @@ IT dashboard
 IT requests report
 Inspection pack
 Is access, the connections and the audit chain in order?
+Journals
 Law watch
 Leave and absence
 Loans report
 MubinFlow demo: fictional data
 Nationalities
 OKR report
+Open, soft-closed and closed months, and who signs a close.
 Operations
 Overtime cost
 Owner brief
@@ -21723,6 +22442,8 @@ Payroll summary
 Payroll trend
 People
 People and dashboards
+Periods and close
+Posting matrix
 Process and rules
 Ready reports to open, with the view you saved.
 Report templates
@@ -21737,6 +22458,8 @@ Setup
 Show report
 Sign-off report
 Signed in as
+The accounts the books use, payroll accounts marked.
+Trial balance
 Variance
 What did each pay element come to, against last month?
 What do the company cars and their fines cost, and who is driving what?
@@ -21748,12 +22471,14 @@ What evidence can we hand an inspector for a month?
 What is this month's pay, and how does it compare with last month?
 What needs the owner this week, in one page?
 What share of staff are Emirati nationals, and what would one hire or leaver change?
+What was posted to the books, and what waits to be.
 What will November and December cost, against the plan?
 Where do approvals wait, by department and kind?
 Where does pay differ for people of the same grade, tenure and rating?
 Which approval steps are stalled, and who stands in?
 Which department costs the most?
 Which documents can an investor or the board open, until when, and who has opened them?
+Which event posts to which accounts.
 Which governance modules are on, and with what numbers?
 Which lines on this run look different from last month, by plain rules?
 Which objectives and key results are on track, and which are not?
@@ -21778,6 +22503,7 @@ Workforce ESG report
 [aria-label] Switch to dark theme
 [placeholder] For example: variance for September
 [title] Did the bank pay what the payroll said, and what is left to explain?
+[title] Every account with its debits and credits, which balance.
 [title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Group payroll, headcount, leave or overtime your own way.
 [title] Has a law or rule behind a policy changed?
@@ -21793,9 +22519,11 @@ Workforce ESG report
 [title] Is access, the connections and the audit chain in order?
 [title] Messages
 [title] Notifications, 13 unread
+[title] Open, soft-closed and closed months, and who signs a close.
 [title] Ready reports to open, with the view you saved.
 [title] Search people and actions
 [title] Switch to dark theme
+[title] The accounts the books use, payroll accounts marked.
 [title] What did each pay element come to, against last month?
 [title] What do the company cars and their fines cost, and who is driving what?
 [title] What does HR need to look at today?
@@ -21806,12 +22534,14 @@ Workforce ESG report
 [title] What is this month's pay, and how does it compare with last month?
 [title] What needs the owner this week, in one page?
 [title] What share of staff are Emirati nationals, and what would one hire or leaver change?
+[title] What was posted to the books, and what waits to be.
 [title] What will November and December cost, against the plan?
 [title] Where do approvals wait, by department and kind?
 [title] Where does pay differ for people of the same grade, tenure and rating?
 [title] Which approval steps are stalled, and who stands in?
 [title] Which department costs the most?
 [title] Which documents can an investor or the board open, until when, and who has opened them?
+[title] Which event posts to which accounts.
 [title] Which governance modules are on, and with what numbers?
 [title] Which lines on this run look different from last month, by plain rules?
 [title] Which objectives and key results are on track, and which are not?
@@ -22216,6 +22946,7 @@ AED
 AED 1,793,441.10
 As if each person left on 27 Oct 2026, with basic salary as in the October pay run. Unpaid leave is counted as 0 days. Labour Law gratuity only: leave pay, notice pay and other dues are not in it. James Whitfield has left; the gratuity is in the final settlement and not in this total. Figures with a dotted line open how they are worked out.
 As of 27 Oct 2026
+Chart of accounts
 Company's accrued liability estimate
 Compliance
 Copy link
@@ -22237,12 +22968,15 @@ How this is worked out: Company gratuity provision
 How this is worked out: Gratuity liability
 Human resources
 Information technology
+Journals
 MubinFlow demo: fictional data
 Operations
 Pay
 Payroll forecast
 Payroll journal
 People
+Periods and close
+Posting matrix
 Print
 Reports
 Retail and branches
@@ -22251,6 +22985,7 @@ Search people and actions
 Setup
 Signed in as
 Total
+Trial balance
 [aria-label] Download as
 [aria-label] Hide amounts
 [aria-label] In this group
@@ -23030,6 +23765,7 @@ AED
 AED 9,509,429.79
 Actual pay, January to October
 All departments
+Chart of accounts
 Compliance
 Compliance AED 624,600.00 AED 520,500.00 AED 526,500.00 AED 6,000.00 over AED 633,600.00 (estimate) AED 9,000.00 over
 Copy link
@@ -23055,6 +23791,7 @@ Human resources
 Human resources AED 867,000.00 AED 722,500.00 AED 722,500.00 On budget AED 867,000.00 (estimate) On budget
 Information technology
 Information technology AED 933,600.00 AED 778,000.00 AED 778,792.97 AED 792.97 over AED 934,392.97 (estimate) AED 792.97 over
+Journals
 MubinFlow demo: fictional data
 Operations
 Operations AED 1,104,000.00 AED 920,000.00 AED 919,879.43 AED 120.57 under AED 1,103,879.43 (estimate) AED 120.57 under
@@ -23062,6 +23799,8 @@ Pay
 Payroll forecast
 Payroll journal
 People
+Periods and close
+Posting matrix
 Print
 Reports
 Retail and branches
@@ -23071,6 +23810,7 @@ Search people and actions
 Setup
 Signed in as
 The 2026 budget is the January payroll, kept for twelve months: what the year's starting staff cost in the payroll. Growth seats opened during the year are not in it, so they show as over budget. January to October are the payroll's own runs, worked out again from today's pay and joining dates. November and December are estimates. They work the payroll out again for everyone employed in the month: the leaver is out, the October hire has a full month, accepted offers start on their joining dates, and October's back pay, overtime and unpaid leave do not repeat. No overtime or unpaid leave is assumed, and the 2027 increases start on 1 Jan 2027, after both months.
+Trial balance
 Whole company AED 11,422,800.00 AED 9,519,000.00 AED 9,509,429.79 AED 9,570.21 under AED 11,379,979.79 (estimate) AED 42,820.21 under
 [aria-label] Departments
 [aria-label] Download as
@@ -23095,6 +23835,7 @@ AED
 AED 11,379,979.79
 Apr 2026 Actual, paid AED 951,900.00 AED 951,900.00 On budget –
 Aug 2026 Actual, paid AED 951,900.00 AED 953,441.67 AED 1,541.67 over –
+Chart of accounts
 Copy link
 Cost and budget
 Data room
@@ -23108,6 +23849,7 @@ Fictional demo data. Rules as we read them.
 Gratuity liability
 Home
 Jan 2026 Actual, paid AED 951,900.00 AED 951,900.00 On budget –
+Journals
 Jul 2026 Actual, paid AED 951,900.00 AED 953,068.49 AED 1,168.49 over –
 Jun 2026 Actual, paid AED 951,900.00 AED 951,983.33 AED 83.33 over –
 Mar 2026 Actual, paid AED 951,900.00 AED 951,962.50 AED 62.50 over –
@@ -23122,7 +23864,9 @@ Pay
 Payroll forecast
 Payroll journal
 People
+Periods and close
 Plan against actual, 2026
+Posting matrix
 Print
 Reports
 Search
@@ -23130,6 +23874,7 @@ Search people and actions
 Sep 2026 Actual, paid AED 951,900.00 AED 953,400.00 AED 1,500.00 over –
 Setup
 Signed in as
+Trial balance
 Year end, estimate (AED 42,820.21 under against the plan)
 [aria-label] Download as
 [aria-label] Hide amounts
@@ -23159,6 +23904,7 @@ Ask for reports
 Audit trail
 Bank reconciliation statement
 Branch reports
+Chart of accounts
 Cost and budget
 Cost by department
 Data room
@@ -23168,6 +23914,7 @@ Each report comes straight from this month's data. Download it as a spreadsheet 
 Emiratisation optimiser
 Employer cost
 Error-remedy record
+Every account with its debits and credits, which balance.
 FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
@@ -23192,12 +23939,14 @@ IT dashboard
 IT requests report
 Inspection pack
 Is access, the connections and the audit chain in order?
+Journals
 Law watch
 Leave and absence
 Loans report
 MubinFlow demo: fictional data
 Nationalities
 OKR report
+Open, soft-closed and closed months, and who signs a close.
 Operations
 Overtime cost
 Owner brief
@@ -23211,6 +23960,8 @@ Payroll summary
 Payroll trend
 People
 People and dashboards
+Periods and close
+Posting matrix
 Process and rules
 Ready reports to open, with the view you saved.
 Report templates
@@ -23224,6 +23975,8 @@ Setup
 Show report
 Sign-off report
 Signed in as
+The accounts the books use, payroll accounts marked.
+Trial balance
 Variance
 What did each pay element come to, against last month?
 What do the company cars and their fines cost, and who is driving what?
@@ -23235,12 +23988,14 @@ What evidence can we hand an inspector for a month?
 What is this month's pay, and how does it compare with last month?
 What needs the owner this week, in one page?
 What share of staff are Emirati nationals, and what would one hire or leaver change?
+What was posted to the books, and what waits to be.
 What will November and December cost, against the plan?
 Where do approvals wait, by department and kind?
 Where does pay differ for people of the same grade, tenure and rating?
 Which approval steps are stalled, and who stands in?
 Which department costs the most?
 Which documents can an investor or the board open, until when, and who has opened them?
+Which event posts to which accounts.
 Which governance modules are on, and with what numbers?
 Which lines on this run look different from last month, by plain rules?
 Which objectives and key results are on track, and which are not?
@@ -23265,6 +24020,7 @@ Workforce ESG report
 [aria-label] Switch to dark theme
 [placeholder] For example: variance for September
 [title] Did the bank pay what the payroll said, and what is left to explain?
+[title] Every account with its debits and credits, which balance.
 [title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Group payroll, headcount, leave or overtime your own way.
 [title] Has a law or rule behind a policy changed?
@@ -23280,9 +24036,11 @@ Workforce ESG report
 [title] Is access, the connections and the audit chain in order?
 [title] Messages
 [title] Notifications, 13 unread
+[title] Open, soft-closed and closed months, and who signs a close.
 [title] Ready reports to open, with the view you saved.
 [title] Search people and actions
 [title] Switch to dark theme
+[title] The accounts the books use, payroll accounts marked.
 [title] What did each pay element come to, against last month?
 [title] What do the company cars and their fines cost, and who is driving what?
 [title] What does HR need to look at today?
@@ -23293,12 +24051,14 @@ Workforce ESG report
 [title] What is this month's pay, and how does it compare with last month?
 [title] What needs the owner this week, in one page?
 [title] What share of staff are Emirati nationals, and what would one hire or leaver change?
+[title] What was posted to the books, and what waits to be.
 [title] What will November and December cost, against the plan?
 [title] Where do approvals wait, by department and kind?
 [title] Where does pay differ for people of the same grade, tenure and rating?
 [title] Which approval steps are stalled, and who stands in?
 [title] Which department costs the most?
 [title] Which documents can an investor or the board open, until when, and who has opened them?
+[title] Which event posts to which accounts.
 [title] Which governance modules are on, and with what numbers?
 [title] Which lines on this run look different from last month, by plain rules?
 [title] Which objectives and key results are on track, and which are not?
@@ -24245,7 +25005,7 @@ Your last working day follows your notice period: 90 days, ending 25 January 202
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -27829,6 +28589,7 @@ Emily Carter
 FK
 Fatima Al Ketbi
 File check
+Finance check
 From
 General manager signs off Wed 28 October
 Grace Wanjiru
@@ -27868,6 +28629,7 @@ Omar Farouk
 One file goes to the bank. Here is who is in it, under the branch they belong to. The branch totals add up to the file total, and the people held out add up to the held amount.
 Open shifts and swaps
 Operations
+Other payments
 Past runs
 Patterns and rules
 Pay
@@ -28080,6 +28842,7 @@ Fictional demo data. Rules as we read them.
 Home
 Jose Reyes
 Leave encashment
+Leave entitlements
 Leave grants
 Leave liability
 Maria Santos
@@ -28145,6 +28908,7 @@ Fictional demo data. Rules as we read them.
 Give a grant
 Home
 Leave encashment
+Leave entitlements
 Leave grants
 Leave liability
 MubinFlow demo: fictional data
@@ -28223,6 +28987,7 @@ Khalid Al Nuaimi
 Latifa Al Hammadi
 Leave balances
 Leave encashment
+Leave entitlements
 Leave grants
 Leave liability
 Lina Khoury
@@ -28312,6 +29077,7 @@ Youssef Adel
 3
 30
 30 of 30
+Absences
 Aisha Al Marri
 Arjun Menon
 Attendance corrections
@@ -28416,6 +29182,7 @@ Youssef Adel
 31 of 31
 6 h
 88 h
+Absences
 Absent
 Aisha Al Marri
 Arjun Menon
@@ -28503,6 +29270,7 @@ Youssef Adel
 2 of 2
 26 October, 17:04
 27 October, 07:58
+Absences
 Action
 Al Ain branch reader
 All

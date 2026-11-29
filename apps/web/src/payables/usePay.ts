@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useDemo } from "../demo/state";
-import { personFor } from "../demo/time-off";
+import { meOf } from "../payrun/flow/view";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { seatOfState, mayView, type Seat } from "./access";
@@ -13,7 +13,7 @@ export function usePay() {
   const { data, state, dispatch } = useDemo();
   const { lang } = useLocale();
   const say: Say = useWords();
-  const me = personFor(data, state.role);
+  const me = meOf(data, state);
   const seat: Seat = seatOfState(state);
   const w = useMemo(() => world(state.payables), [state.payables]);
   const rec = useMemo(() => reconcile(w), [w]);

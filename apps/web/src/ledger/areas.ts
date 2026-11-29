@@ -1,6 +1,6 @@
 // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
 import type { Area } from "../nav/types";
-import { personFor } from "../demo/time-off";
+import { meOf } from "../payrun/flow/view";
 import { waitingAsks } from "./periods";
 import { waitingJournals } from "./state";
 
@@ -21,7 +21,7 @@ export const AREAS: readonly Area[] = [
     route: at("journals"),
     count: ({ data, state }) => {
       if (state.role !== "gm") return null;
-      const me = personFor(data, state.role);
+      const me = meOf(data, state);
       const n = waitingJournals(state.ledgerLog).filter((j) =>
         j.by !== me).length + waitingAsks(state.ledgerLog).filter((a) =>
         a.by !== me).length;
@@ -57,7 +57,7 @@ export const AREAS: readonly Area[] = [
     route: at("periods"),
     count: ({ data, state }) => {
       if (state.role !== "gm") return null;
-      const me = personFor(data, state.role);
+      const me = meOf(data, state);
       const n = waitingAsks(state.ledgerLog).filter((a) =>
         a.by !== me).length;
       return n === 0 ? null : n;

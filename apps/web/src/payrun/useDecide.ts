@@ -16,12 +16,13 @@ export function useDecide(): {
   undo(): void;
 } {
   const { t } = useLocale();
-  const { data, dispatch } = useDemo();
+  const { data, state, dispatch } = useDemo();
   const a = useRunApproval();
   const toast = useToast();
   const id = runApprovalId(data);
   const undo = (): void => {
-    if (id === null) return;
+    // No recall once the pay file is issued (LEDGER 24bf).
+    if (id === null || state.runFlow.file !== null) return;
     forgetDecision(id);
     dispatch({ type: "undecide", id });
   };

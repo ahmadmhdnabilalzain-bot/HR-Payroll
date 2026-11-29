@@ -13,6 +13,7 @@ import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { NotFound } from "../../people/papers/Outside";
 import b from "../../ui/button.module.css";
+import { ChainSetting } from "../../payrun/flow/ChainSetting";
 import { FilterList, PageFoot, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { useMaskText } from "../../ui/mask";
@@ -54,6 +55,7 @@ function WhoSignsList() {
   const roleText = data.signing.roleText;
   const mask = useMaskText();
   return (
+    <>
     <FilterList title="Who signs what"
       lede={"Each request goes to these roles, in order. The names come " +
         "from the staff list; nobody chooses who signs. The General " +
@@ -78,6 +80,8 @@ function WhoSignsList() {
           `${r.slaDays} working ${r.slaDays === 1 ? "day" : "days"}` },
       ]}
       empty="No request types." />
+    <ChainSetting />
+    </>
   );
 }
 

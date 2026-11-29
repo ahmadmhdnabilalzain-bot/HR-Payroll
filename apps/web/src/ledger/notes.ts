@@ -1,7 +1,7 @@
 import { runApprovalId } from "../demo/derive";
 import type { DemoData } from "../demo/data/types";
 import type { DemoState } from "../demo/state";
-import { personFor } from "../demo/time-off";
+import { meOf } from "../payrun/flow/view";
 import type { NoteRow, TaskRow } from "../kernel/define";
 import { payrollBank, salaryFile } from "../tenant/say";
 import { waitingAsks } from "./periods";
@@ -48,7 +48,7 @@ const prepared = (log: readonly LedgerEvent[], seq: number) =>
 
 /** To do: the second person's sign-offs, and HR's file to mark. */
 export function ledgerTasks(d: DemoData, s: DemoState): TaskRow[] {
-  const me = personFor(d, s.role);
+  const me = meOf(d, s);
   const out: TaskRow[] = [];
   for (const j of waitingJournals(s.ledgerLog)) {
     if (j.by === me || s.role !== "gm") continue;
@@ -65,7 +65,8 @@ export function ledgerTasks(d: DemoData, s: DemoState): TaskRow[] {
       text: `${d.employee(a.by).name.en} طلب ذلك مع السبب.` }));
   }
   const paid = s.ledgerLog.some((e) => e.kind === "paid");
-  if (s.role === "hr" && phaseSigned(d, s) && !paid) {
+  if (s.role === "hr" && phaseSigned(d, s) && !paid &&
+    s.runFlow.result !== null) {
     out.push(task(me, "paid", `Mark the ${salaryFile()} as paid`,
       `Once it is uploaded to ${payrollBank()}. The clearing entry posts.`,
       "#/pay-run/pay", { title: "حدّد الملف كمدفوع",
@@ -76,7 +77,7 @@ export function ledgerTasks(d: DemoData, s: DemoState): TaskRow[] {
 
 /** The bell: what was decided about what you asked, and what is new. */
 export function ledgerNotes(d: DemoData, s: DemoState): NoteRow[] {
-  const me = personFor(d, s.role);
+  const me = meOf(d, s);
   const out: NoteRow[] = [];
   const today = d.payCalendar().asOf;
   const log = s.ledgerLog;

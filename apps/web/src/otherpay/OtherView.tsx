@@ -1,0 +1,96 @@
+import { hrefOf } from "../demo/route";
+import type { ViewProps } from "../kernel/ui";
+import { Amt, NotPayroll, Page, Status } from "./bits";
+import { OtherForm } from "./OtherForm";
+import { OtherPage } from "./OtherPage";
+import { stateOf, waitingSeat } from "./model";
+import { useOther, type Other } from "./useOther";
+import { waitingFor } from "./work";
+import b from "../ui/button.module.css";
+import s from "./otherpay.module.css";
+
+/**
+ * The bonus runs, commission statements and leaver settlements keep
+ * their own screens, because they carry their own figures; this page
+ * lists them under their type and links there, read only. Nothing here
+ * moves their numbers.
+ */
+function Elsewhere(p: { o: Other }) {
+  const { say, state } = p.o;
+  const rows: [string, string, string][] = [
+    [say("type.bonus"), hrefOf("pay-run", "bonus"),
+      say("els.count", { n: state.bonusRuns.length })],
+    [say("type.commission"), hrefOf("pay-run", "commission"), ""],
+    [say("type.settlement"), hrefOf("pay-run", "settlements"), ""],
+  ];
+  return (
+    <>
+      <h2 className={s.h2}>{say("els.title")}</h2>
+      <p className={s.muted}>{say("els.sub")}</p>
+      <ul className={s.rows}>
+        {rows.map(([label, href, note]) => (
+          <li key={label} className={s.row}>
+            <span className={s.rowMain}>
+              <a href={href}>{label}</a>
+              <span className={s.muted}>{note}</span>
+            </span>
+            <span className={s.rowSide}><NotPayroll say={say} /></span>
+          </li>))}
+      </ul>
+    </>
+  );
+}
+
+function List(p: { o: Other }) {
+  const { o } = p;
+  const { say, state, seat, me } = o;
+  const mine = new Set(waitingFor(state, me).map((x) => x.id));
+  const items = [...state.otherPay.items].reverse();
+  return (
+    <Page title={say("list.title")}>
+      <p className={s.honest}>{say("list.honest")}</p>
+      {seat === "hr" && (
+        <p><a className={`${b.btn} ${b.primary}`}
+          href={hrefOf("otherpay", "new")}>{say("act.new")}</a></p>)}
+      {items.length === 0 ? <p className={s.muted}>{say("list.none")}</p> : (
+        <ul className={s.rows}>
+          {items.map((x) => (
+            <li key={x.id} className={s.row}>
+              <span className={s.rowMain}>
+                <a href={hrefOf("otherpay", x.id)}>
+                  {x.id}: {say(`type.${x.type}`)}</a>
+                <span className={s.muted}>{o.payee(x.payee)}</span>
+                <span className={s.muted}>
+                  {waitingSeat(x) === null ? "" : say("list.waits",
+                    { who: say(`seat.${waitingSeat(x) ?? "hr"}`) })}
+                  {mine.has(x.id) ? ` ${say("list.you")}` : ""}</span>
+              </span>
+              <span className={s.rowSide}>
+                <Amt n={x.amount} />
+                <Status state={stateOf(x)} say={say} />
+                <NotPayroll say={say} />
+              </span>
+            </li>))}
+        </ul>
+      )}
+      {o.names && <Elsewhere o={o} />}
+    </Page>
+  );
+}
+
+/** `#/otherpay/...`: the list, the form, one payment. It guards the seat. */
+export function OtherView(p: ViewProps) {
+  const o = useOther();
+  const [a, c] = p.rest;
+  if (!o.allowed) {
+    return (
+      <Page title={o.say("na.title")}>
+        <p className={s.note}>{o.say("na.body")}</p>
+      </Page>
+    );
+  }
+  if (a === undefined || a === "") return <List o={o} />;
+  if (a === "new") return <OtherForm o={o} id="" />;
+  if (c === "edit") return <OtherForm o={o} id={a} />;
+  return <OtherPage o={o} id={a} />;
+}

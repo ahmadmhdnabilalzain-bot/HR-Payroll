@@ -11,6 +11,7 @@ import { Icon } from "../ui/Icon";
 import type { ViewProps } from "../views";
 import { isPayArea, PayArea } from "../pay/PayArea";
 import { ApproveStep } from "./ApproveStep";
+import { CheckView } from "./flow/CheckView";
 import { FixStep } from "./FixStep";
 import { stepOf, STEPS, type StepId } from "./model";
 import { PayStep } from "./PayStep";
@@ -90,6 +91,7 @@ export function useGoStep(at: StepId, swap: RefObject<HTMLElement | null>)
  * revisions, ...) when the first segment names one.
  */
 export function PayRun(p: ViewProps) {
+  if (p.rest[0] === "check") return <CheckView />;
   return isPayArea(p.rest[0]) ? <PayArea rest={p.rest} />
     : <RunSteps rest={p.rest} />;
 }

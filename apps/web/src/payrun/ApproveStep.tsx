@@ -12,6 +12,9 @@ import { useRef } from "react";
 import { useHeightTween } from "../ui/heightTween";
 import { ReleaseStatus } from "./ReleaseStatus";
 import b from "../ui/button.module.css";
+import { ChainItem } from "./flow/ChainList";
+import { financeRow } from "./flow/rows";
+import { useRunFlow } from "./flow/useRunFlow";
 import { decisionTime, demoClockIso, nowMs } from "./model";
 import { useDecide } from "./useDecide";
 import type { Go } from "./PayRun";
@@ -46,9 +49,12 @@ export function ApproveStep(p: { go: Go }) {
     .length;
   const blockedNames = a.blockedBy.map((x) => data.employee(x).name[lang]);
   const { decide, undo } = useDecide();
+  const flow = useRunFlow();
+  const fin = financeRow(flow, true);
   // Undo sits under the decision it takes back (the stamp, or "Sent
   // back") and in the toast; nowhere else.
-  const undoBtn = a.isChecker && id !== null && verdict !== undefined && (
+  const undoBtn = a.isChecker && id !== null && verdict !== undefined &&
+    state.runFlow.file === null && (
     <button type="button"
       className={`${b.btn} ${b.quiet} ${s.act} ${s.chainUndo}`}
       onClick={undo}>{t("payrun.undo")}</button>
@@ -64,6 +70,8 @@ export function ApproveStep(p: { go: Go }) {
   const reason = !waiting ? null
     : blocked ? t("payrun.blocked", { count: blockedNames.length,
       names: names(blockedNames) })
+      : a.financeWaiting ? flow.say("approve.waitFinance",
+        { name: flow.who(flow.v.holder) })
       : !a.isChecker ? t("payrun.onlyGm", { name: checker.name[lang] })
         : t("payrun.payAfter", { name: checker.name[lang] });
   const decidedAt = at === null ? formatDate(cal.asOf, lang)
@@ -93,6 +101,7 @@ export function ApproveStep(p: { go: Go }) {
               </p>
             </div>
           </li>
+          {fin !== null && <ChainItem row={fin} />}
           <li className={s.chainItem}
             data-state={verdict === "approve" ? "done"
               : verdict === "decline" ? "bad" : "now"}>
