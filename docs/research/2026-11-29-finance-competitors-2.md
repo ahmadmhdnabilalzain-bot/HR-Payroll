@@ -1,7 +1,11 @@
 # Bookkeeping and finance competitors, part 2: Yomly, ZenHR, Odoo, Zoho Books, Wafeq
 
 Retrieved 2026-11-29. Read-only research; no product code touched. Scope is the
-UAE only (owner instruction, 29 Nov). Saudi, other GCC and foreign rules are
+UAE only (owner instruction, 29 Nov): every competitor is judged only on its UAE
+offering (UAE VAT, payroll, WPS, banks, pricing). Other-country features and
+reviews are dropped; a non-UAE source is kept only where it is the sole
+evidence of a general capability and is then labelled "not UAE". Darwinbox was
+added on a later instruction (section 2.7). Saudi, other GCC and foreign rules are
 left out. ADGM and DIFC are not researched; whether the first client could sit
 in either is an open question (section 7), not a finding.
 
@@ -82,6 +86,9 @@ a tool, not the full page. "Excerpt" = search-result snippet only.
 | S68 | https://www.g2.com/products/zoho-books/reviews?qs=pros-and-cons | T2 | Extract of page 1; 335 reviews, 4.4 | reviews to 25 Nov 2026 |
 | S69 | https://softwarefinder.com/accounting-software/wafeq/reviews | T2 | Extract | undated |
 | S70 | https://www.capterra.com/p/275474/Wafeq/reviews/ | T2 | Extract | reviews dated Nov 2022 (over 12 months old) |
+| S71 | https://explore.darwinbox.com/org/hr-payroll-software-dubai-uae | T1 | Extract returned one sentence (WPS definition) only | none |
+| S72 | https://darwinbox.com/blog/10-best-payroll-software-uae-gcc-middle-east | T1 (vendor blog, self-ranked first) | Extract | modified 25 Jun 2026 |
+| S73 | https://www.gartner.com/reviews/market/hcm-suites-for-1000-employee-enterprises/vendor/darwinbox | T2 | Extract; reviewer region not shown | review dated 4 Jun 2026 |
 
 Not reached: G2 pages for Wafeq (page returned no review text), ZenHR (guessed
 slug, 404) and Yomly (scrape failed). That is "not found", not proof of no
@@ -133,7 +140,7 @@ reviews. The MoF ASP register was not opened, so both ASP accreditation numbers
 | E-invoicing | The Odoo UAE localisation page extract mentions none. Search results show only third-party app-store modules for PINT AE (S50); a forum question asks whether Odoo 19 Online is ready. | not found natively; third-party only |
 | Period locks | "Lock Everything" date; admin exceptions per user or for everyone with a reason, logged in chatter on the company record; "Hard Lock date ... is irreversible" (S44). | extract |
 | Immutability | SHA-256 hash over name, date, journal, company, debit, credit, account, partner, chained to the previous entry; Secure Entries wizard; "Data Inalterability Check Report" (S45). | extract |
-| Bank feeds | Auto-sync every twelve hours; providers Plaid (US, Canada), Yodlee (Europe), Salt Edge ("worldwide"), Enable Banking (Scandinavia). UAE institutions not named; "Some providers restrict refreshes to once per day" (S47). | extract; UAE coverage not found |
+| Bank feeds | Auto-sync every twelve hours; providers Plaid (US, Canada: not UAE), Yodlee (Europe: not UAE), Salt Edge ("worldwide", the only one that could cover the UAE), Enable Banking (Scandinavia: not UAE). UAE institutions not named; "Some providers restrict refreshes to once per day" (S47). | extract; UAE coverage not found |
 | Reconciliation | Reconciliation models for automatic matching (search excerpt of v17 docs; Odoo 18.3 forum thread complains the model-based matching changed). Not read in full. | excerpt |
 | Payroll posting | "The accounts are linked to each payroll rule as a debit or credit"; a draft entry is generated per employee or per run; "a warning is raised if it is not balanced and it will not generate the entry" (S43). | extract |
 | End-of-service | Eligible after one year. 21 days per year "for the first five years" (daily wage = basic / 30), and "more than 5 years ... 30 days of salary for each year they spent". The extract does not mention a two-years'-wage cap or the 21-then-30 split in Article 51 (first-note L1). Monthly EOS provision rule: "Monthly Wage / 30 x 21 / 12" under five years, "Monthly Wage / 30 x 30 / 12" over five; "not shown to the employee ... only for internal use". Leave provision too. | extract; **possible mismatch with Art. 51 (unverified, test it by running a payslip)** |
@@ -154,8 +161,8 @@ reviews. The MoF ASP register was not opened, so both ASP accreditation numbers
 | Approvals | "Setup sales and purchase approvals" and "Create custom user roles" from Professional (S51). | extract |
 | Multi-currency | From Professional (S51). | extract |
 | Budgets, fixed assets, cash-flow forecast | Premium (S51). | extract |
-| Bank feeds | "fetched every 24 hours ... for the banks that don't require multi-factor authentication"; if MFA, "manual refresh is limited to once a day". That page is the US edition; Plaid is US and Canada only (S54). UAE bank list: **not found**. A Zoho community result says feeds are not available on the Free plan (search excerpt). | extract; UAE coverage not found |
-| Reconciliation | "best match" and "possible matches"; multi-line matching; "custom bank rules to even automatically create transactions"; duplicate detection; PDF reconciliation statements (Oman edition page, S54). | extract |
+| Bank feeds | "fetched every 24 hours ... for the banks that don't require multi-factor authentication"; if MFA, "manual refresh is limited to once a day". That page is the US edition (not UAE; kept only as the sole evidence of the feed mechanism) (S54). UAE bank list: **not found**. A Zoho community result says feeds are not available on the Free plan (search excerpt). | extract; UAE coverage not found |
+| Reconciliation | "best match" and "possible matches"; multi-line matching; "custom bank rules to even automatically create transactions"; duplicate detection; PDF reconciliation statements (Oman edition page, not UAE; sole evidence of the matching feature, S54). | extract |
 | Audit trail | "lets you view Audit Trail, through which you can find out how, when and who modified a transaction" (search excerpt, S56). Contents of deleted records, export, tamper evidence: not found. | excerpt |
 | API | Public REST API; "API Access" from Standard (S51). The page extract shows only error examples (a message citing "maximum call rate limit of 1000"); the unit and plan scaling were not captured (S55). | partial |
 | Zoho Expense | Free (3 users): "Receipt capture with AI-powered OCR", GPS mileage, accounting integrations, multi-currency. Standard adds corporate card management, "Real-time card feeds for Visa & Mastercard", multiple policies, cash advances. Premium adds live budget tracking and advanced approval management (S57). Prices shown as "AED 18 11" and "AED 33 22" per user per month; the page does not make clear which figure is monthly and which annual, so no price is stated here. | extract; price ambiguous |
@@ -178,7 +185,7 @@ reviews. The MoF ASP register was not opened, so both ASP accreditation numbers
 | Audit | "Track document changes (History)" from Plus (S58). Tamper-evidence, hash chain, hard lock: not found. | partial |
 | Multi-entity | Branches (1 free on Plus, unlimited on Premium); consolidation on Premium, and "Advanced consolidation with intercompany eliminations (paid add-on)" at Enterprise (S58). | full |
 | Payroll | Premium: payroll, employees, employee expense claims "streamlined with payroll" (S58). Gratuity accrual and WPS file: not found. | claim; accrual not found |
-| API | REST API at `api.wafeq.com/v1`, API key and OAuth; accounts, projects, cost centres are API objects; idempotency keys. "Webhooks are documented for the ZATCA Phase 2 API and the UAE e-invoicing portal. For the Public API, the documented approach is incremental polling." Plans: e-invoicing API on Plus; advanced ERP API on Enterprise (S62). | extract; explicit limit |
+| API | REST API at `api.wafeq.com/v1`, API key and OAuth; accounts, projects, cost centres are API objects; idempotency keys. "Webhooks are documented for the ... UAE e-invoicing portal" (the extract also named a Saudi API: not UAE). For the Public API, the documented approach is incremental polling." Plans: e-invoicing API on Plus; advanced ERP API on Enterprise (S62). | extract; explicit limit |
 | Cost centres, projects | From Plus (S58). | full |
 
 ### 2.6 Xero, QuickBooks (reference only, UAE pages)
@@ -187,8 +194,26 @@ reviews. The MoF ASP register was not opened, so both ASP accreditation numbers
 |---|---|---|
 | Xero AE | Page shows dollar prices: Premium "$8.20 per month for the first 3 months, then $82"; Lite $7. Multi-currency Premium only; "Auto-reconcile transactions" optional at $5 on Starter, included above; "Smart Document Capture" in all plans; bulk reconcile from Standard. Starter and Standard prices were not captured. UAE VAT return, UAE bank feeds, payroll: not captured (S66). | extract, partial |
 | QuickBooks AE | Prices in AED but "you'll be billed in US dollars": Simple Start AED 84.47, Plus AED 194.64, Advanced AED 359.91 per month on the displayed monthly rate; "Automated bank feeds", multi-currency, workflow automation and custom report builder in Advanced (S67). Intuit's help says payroll in the global edition is recorded by manual journal (first-note S24). UAE VAT return not captured. | extract, partial |
-| Qoyod | Pricing and e-invoicing pages in search results are in Saudi riyals and Saudi e-invoicing; UAE availability **not found**. Dropped per owner scope. | not found |
+| Qoyod | UAE availability **not found**; search results show Saudi-only pricing and e-invoicing. Dropped per owner scope. | not found |
 | "Bayzat Books" | **Not found.** A search returns only Bayzat's accounting integration pages (first-note S2) and an unrelated product named BayziBook. | not found |
+
+### 2.7 Darwinbox (enterprise HCM, India-origin; UAE offering only)
+
+Evidence is thin: the UAE payroll landing page extract (S71) returned only a
+generic WPS definition, and the vendor blog (S72) is a vendor ranking itself
+first. Nothing below was read in full. Treat every cell as "vendor claim".
+
+| Area | What the pages say | Evidence |
+|---|---|---|
+| UAE payroll | "Native payroll across the GCC with WPS-format file generation"; "End-of-service benefit calculation and national pension contributions by country"; "Nationalization tracking, including Emiratisation"; Arabic and bilingual payslips; multi-currency (S72). Only the UAE items count here. | vendor claim |
+| Finance view | "regional labor cost and end-of-service liabilities can be viewed together" (S72). That is a reporting claim; GL posting and accrual journals: **not found**. | vendor claim; accrual not found |
+| Ledger, bank reconciliation, VAT, e-invoicing | Not found (S71, S72). | not found |
+| Accounting integrations | The search for Darwinbox finance, ERP and expense pages on the vendor domain returned no results; named ERPs, journal mechanism and mapping: **not found**. | not found |
+| Expense and travel | Not found for the UAE offering in this pass (no page retrieved). | not found |
+| WPS layouts | "WPS-format file generation" only; per-bank layouts not stated. | claim |
+| Multi-entity | "multiple currencies" and multi-country claimed; UAE entity features not read. | claim |
+| API | Not found. | not found |
+| Pricing | No UAE price or tier found; sales-led assumed but not confirmed. | not found |
 
 ## 3. Feature matrix (all eight)
 
@@ -216,6 +241,13 @@ not proof). Bayzat and Keka come from the first note.
 | Core reports (TB, GL, P&L, BS, cash flow, ageing) | N/F | N/F | N/F | N/F | Not read | Not read | Not read | "over 40 reports" |
 | API and webhooks | Not found | Add-on | Not found | Advanced Bundle | Custom plan only | Y | Y (Standard); webhooks: user report of flaky behaviour | REST; polling, no webhooks documented |
 | Entry price (UAE) | Not published | Not published | Not published | Not published | US$31.10 per user (approx.) | AED 35 per org (Standard payroll) | AED 60 to 69 per org | AED 57 to 69 per org |
+
+**Darwinbox column (added).** Native ledger N/F; journals N/F; period lock N/F;
+tamper evidence N/F; bank feeds N/F; rules N/F; OCR N/F; approvals not read;
+VAT201 N/F; e-invoicing N/F; payroll journal posting not found (view only, C);
+gratuity accrual to GL N/F (EOSB calculation, C); expense and cards N/F; multi-entity
+C; audit trail not read; core reports N/F; API N/F; price not published.
+Source S71 to S73; the evidence is the thinnest of all nine.
 
 I did not read any vendor's trial-balance, general-ledger, balance-sheet,
 cash-flow or ageing report definitions. Zoho and Odoo certainly ship them; do
@@ -329,6 +361,13 @@ Steps are what an operator does today against what the product should do.
     tied to journals. Prove: trial balance equals the sum of journals; GL
     drill-down from each statement line.
 
+### 5.2 Where Darwinbox changes the ranking
+
+It does not move any evidence label. Its UAE page evidence is too thin to show a
+ledger, accrual or integration mechanism, so items 1 to 8 stay "likely gap"
+against it. Its pitch is the combined view of labour cost and end-of-service
+liability (S72); item 4 (accrual tied to the GL) is the answer to that claim.
+
 ## 6. Weak spots users report (dated)
 
 Review evidence is thin for Yomly and ZenHR (none found). Dates are as shown on
@@ -342,12 +381,13 @@ the page; items over 12 months are marked.
   troubleshooting. Support responsiveness is frequently reported as slow."
   (Business owner, 5 of 5 overall, updated 6 Jul 2026.)
 - "Sometimes bank feeds are delayed or transactions do not sync accurately"
-  (undated in the extract; the reviewer refers to Indian banking).
+  (undated; reviewer refers to Indian banking: not UAE, shown only as the sole evidence of feed delay in general).
 - "flaky webhook behavior and narrow API payload structure ... three of the
   webhook triggers silently failed" and "CSV import ... rejected the whole file"
   (Mid-market, 22 Oct 2026, incentivised review).
-- Most bank-feed complaints are from Indian users; they do not prove UAE feed
-  problems, but UAE feed coverage is itself unpublished (section 2.4).
+- Reviewer regions are mostly Asia (180 of 335) and Middle East 18; none of the quoted
+  complaints is shown as UAE. Treat them as general product evidence (not UAE).
+  UAE feed coverage is itself unpublished (section 2.4).
 
 **Wafeq**
 - "After months of paying them, they suddenly removed the bank integrations
@@ -368,6 +408,13 @@ the page; items over 12 months are marked.
 - No review found. The vendor's own help article warns of duplicate employee
   records in Odoo if identifiers are not matched first (S40, June 2025).
 
+**Darwinbox (not UAE-specific)**
+- Gartner Peer Insights, 4 Jun 2026: "communication issues during payroll
+  setup"; "All modules except Payroll and Leave and attendance are very good for
+  us." Reviewer region not shown, so this is general evidence only (not UAE; S73).
+- G2 page for Darwinbox could not be extracted (empty result). No UAE-specific
+  complaint found.
+
 **Yomly, Bayzat, Keka**
 - Yomly: none found. Bayzat and Keka: see first note section 4.
 
@@ -381,7 +428,7 @@ the page; items over 12 months are marked.
   second case.
 - **Q-C.** Odoo EOS: run a payslip for an employee with seven years to see
   whether the over-five-years rule follows Article 51.
-- **Not established:** Zoho UAE bank-feed institutions; Zoho audit-trail depth;
+- **Not established:** Darwinbox UAE accounting integrations, expense, API and pricing; Zoho UAE bank-feed institutions; Zoho audit-trail depth;
   Wafeq approval mechanics; Odoo reconciliation models in full; the e-invoicing
   ASP register entries for Zoho and Wafeq; ZenHR API endpoints; Yomly and ZenHR
   reviews and prices; report definitions for any vendor; Xero Starter and
