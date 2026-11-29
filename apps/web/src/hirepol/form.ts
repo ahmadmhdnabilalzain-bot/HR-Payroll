@@ -49,10 +49,15 @@ export function formOf(x: HireExtras | null, e: LibEntry | undefined):
     reasonNote: x?.reasonNote ?? "" };
 }
 
-export function extrasOf(f: ExtrasForm, chain: HireChainId):
-  { ok: true; extras: HireExtras } | { ok: false; why: ExtrasWhy } {
+/** An empty Basic is the foot of the grade's band (`floor`), the
+ * figure the request is costed at, so a request is never sent with no
+ * basic and the form's earlier flow is unchanged. */
+export function extrasOf(f: ExtrasForm, chain: HireChainId,
+  floor: number): { ok: true; extras: HireExtras } |
+  { ok: false; why: ExtrasWhy } {
   const parts = (["basic", "housing", "transport", "other"] as const)
-    .map((k) => [k, filsOfText(f.pkg[k])] as const);
+    .map((k) => [k, k === "basic" && f.pkg.basic.trim() === "" ? floor
+      : filsOfText(f.pkg[k])] as const);
   if (parts.some(([, v]) => v === null)) return { ok: false,
     why: "bad-package" };
   const pkg = Object.fromEntries(parts) as Package;
@@ -65,8 +70,10 @@ export function extrasOf(f: ExtrasForm, chain: HireChainId):
 }
 
 /** The fields as they stand, not checked: a saved draft keeps them. */
-export function rawExtras(f: ExtrasForm, chain: HireChainId): HireExtras {
-  const n = (k: Allowance): number => filsOfText(f.pkg[k]) ?? 0;
+export function rawExtras(f: ExtrasForm, chain: HireChainId,
+  floor: number): HireExtras {
+  const n = (k: Allowance): number => k === "basic" &&
+    f.pkg.basic.trim() === "" ? floor : filsOfText(f.pkg[k]) ?? 0;
   return { templateId: f.templateId, title: f.title,
     pkg: { basic: n("basic"), housing: n("housing"),
       transport: n("transport"), other: n("other") },

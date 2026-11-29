@@ -47,6 +47,11 @@ const PAYABLES_AREAS = ["payables.suppliers", "payables.bills",
 /** The pay run's Finance check and Other payments (24bf). */
 const FLOW_AREAS = ["pay.check", "otherpay.list"];
 
+/** The hiring requisition's settings and Finance check, and leave
+ * salary in advance (24cf). */
+const REQ_AREAS = ["people.hiring-setup", "hirepol.check",
+  "me.leave-advance", "leaveadv.list"];
+
 /** The daily-work desk's second batch (append-only, own lines). */
 const DESK_BATCH_2 = [
   "desk.paste",
@@ -73,9 +78,9 @@ const ADDED = {
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
     ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, "me.resign",
-    ...FLOW_AREAS],
+    ...FLOW_AREAS, ...REQ_AREAS],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
-    "absence", "payables", "otherpay"],
+    "absence", "payables", "otherpay", "hirepol", "leaveadv"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence"],
   fixKinds: ["commissions", "regrole", "resign", "absence"],
@@ -97,7 +102,13 @@ const ADDED = {
     // The pay run's chain and the file's life, and Other payments (24bf).
     "rf-chain", "rf-check", "rf-check-undo", "rf-resubmit", "rf-issue",
     "rf-submit", "rf-result", "rf-close", "op-save", "op-send", "op-sign",
-    "op-decline", "op-undo", "op-paid"],
+    "op-decline", "op-undo", "op-paid",
+    // The hiring requisition's settings and check, and leave salary in
+    // advance (24cf).
+    "hp-chain", "hp-nationality", "hp-tpl-save", "hp-tpl-reset",
+    "hp-tpl-add", "hp-tpl-remove", "hp-check", "hp-check-undo",
+    "la-send", "la-sign", "la-decline", "la-undo", "la-withdraw",
+    "la-paid", "la-policy"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -105,8 +116,9 @@ const ADDED = {
     "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
     "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign",
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
-    "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay"],
-  slices: 9,
+    "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
+    "hirePol", "leaveAdv"],
+  slices: 11,
 };
 
 /**

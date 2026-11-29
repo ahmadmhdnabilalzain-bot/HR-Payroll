@@ -29,6 +29,7 @@ export const EN = {
   "els.sub": "These keep their own screens and figures. They are listed " +
     "here by type, read only.",
   "els.count": "{n} bonus runs made here",
+  "els.leaveAdv": "{n} requests made here",
   "act.new": "New Other payment",
   "act.save": "Save the draft", "act.cancel": "Cancel",
   "act.send": "Send for sign-off", "act.edit": "Edit the draft",
@@ -37,6 +38,7 @@ export const EN = {
   "act.undo": "Take back my step", "act.paid": "Record as paid",
   "type.bonus": "Bonus", "type.commission": "Commission",
   "type.settlement": "Leaver settlement",
+  "type.leaveAdvance": "Leave salary in advance",
   "type.reimbursement": "Reimbursement",
   "type.rectification": "Rectification",
   "st.draft": "Draft", "st.waiting": "Waiting for sign-off",
@@ -131,6 +133,7 @@ export const AR: Record<WordKey, string> = {
   "els.sub": "هذه تحتفظ بشاشاتها وأرقامها. تُعرض هنا حسب النوع للقراءة " +
     "فقط.",
   "els.count": "{n} دورات مكافآت أُنشئت هنا",
+  "els.leaveAdv": "{n} طلبات أُنشئت هنا",
   "act.new": "دفعة أخرى جديدة",
   "act.save": "احفظ المسودة", "act.cancel": "إلغاء",
   "act.send": "أرسل للتوقيع", "act.edit": "عدّل المسودة",
@@ -139,6 +142,7 @@ export const AR: Record<WordKey, string> = {
   "act.undo": "تراجع عن خطوتي", "act.paid": "سجّل كمدفوعة",
   "type.bonus": "مكافأة", "type.commission": "عمولة",
   "type.settlement": "تسوية مغادر",
+  "type.leaveAdvance": "الراتب مقدماً قبل الإجازة",
   "type.reimbursement": "تعويض",
   "type.rectification": "تصحيح",
   "st.draft": "مسودة", "st.waiting": "بانتظار التوقيع",

@@ -101,12 +101,16 @@ describe("what a request carries", () => {
   it("reads the typed form, and refuses what is not an amount", () => {
     const f = formOf(null, undefined);
     const ok = extrasOf({ ...f, pkg: { basic: "8,000", housing: "3000.50",
-      transport: "", other: "" } }, "hr-gm");
+      transport: "", other: "" } }, "hr-gm", 1);
     expect(ok.ok && ok.extras.pkg).toEqual({ basic: 800_000,
       housing: 300_050, transport: 0, other: 0 });
     const bad = extrasOf({ ...f, pkg: { basic: "eight", housing: "",
-      transport: "", other: "" } }, "hr-gm");
+      transport: "", other: "" } }, "hr-gm", 1);
     expect(bad).toEqual({ ok: false, why: "bad-package" });
+    // An empty basic is the foot of the band the request is costed at.
+    const floor = extrasOf({ ...f, pkg: { basic: "", housing: "",
+      transport: "", other: "" } }, "hr-gm", 450_000);
+    expect(floor.ok && floor.extras.pkg.basic).toBe(450_000);
   });
 
   it("is kept on the raised request; a bad one is not raised", () => {

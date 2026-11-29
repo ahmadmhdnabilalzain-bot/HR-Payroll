@@ -3,6 +3,7 @@ import { askRows } from "../asks/model";
 import { bonusStatus } from "../demo/bonus-state";
 import { hrefOf } from "../demo/route";
 import type { DemoState } from "../demo/state";
+import { effectsOf } from "../leaveadv/model";
 import type { NextRun } from "./engine";
 
 /**
@@ -34,6 +35,9 @@ export interface FxItem {
 }
 
 export interface FxContext {
+  /** The next run's pay month, "2026-11" (a leave advance's first
+   * instalment falls in it or before). */
+  nextMonthKey: string;
   fines: readonly { id: string; employeeId: string; amount: Fils;
     offence: string }[];
   bonusRows: readonly { employeeId: string; net: Fils;
@@ -41,7 +45,7 @@ export interface FxContext {
 }
 
 type Src = Pick<DemoState, "catAsks" | "askMarks" | "payRequests" |
-  "decided" | "fineDecisions" | "bonusRuns">;
+  "decided" | "fineDecisions" | "bonusRuns" | "leaveAdv">;
 
 /** Every decided effect, in the order it was decided in the store. */
 export function fxItems(s: Src, c: FxContext): FxItem[] {
@@ -70,6 +74,14 @@ export function fxItems(s: Src, c: FxContext): FxItem[] {
         direction: "take", wage: false, months, principal: r.amount,
         href: hrefOf("pay-run", "loans", r.id) });
     }
+  }
+  // A leave salary advance signed off (24cf): recovered like an advance,
+  // from the month its policy names. It is not paid through the run.
+  for (const a of effectsOf(s.leaveAdv.items, c.nextMonthKey)) {
+    out.push({ id: a.id, kind: "advance", employeeId: a.employeeId,
+      label: "Leave salary advance repayment", amount: a.instalment,
+      direction: "take", wage: false, months: a.months,
+      principal: a.principal, href: hrefOf("leaveadv", a.id) });
   }
   for (const f of c.fines) {
     if (s.fineDecisions[f.id]?.choice !== "recover") continue;

@@ -144,7 +144,9 @@ export function buildPayFx(): PayFx {
   const base = demoCompany();
   const sept = new Map((pastRuns(base).find((r) => r.month === 9)
     ?.payslips ?? []).map((s) => [s.employeeId, s]));
+  const when = nextMonth(base);
   const ctx: FxContext = {
+    nextMonthKey: `${when.year}-${String(when.month).padStart(2, "0")}`,
     fines: trafficFines(base).map((f) => ({ id: f.id,
       employeeId: f.employeeId, amount: f.amount, offence: f.offence })),
     bonusRows: bonusPlan(base).rows.map((r) => ({

@@ -59,7 +59,8 @@ export const EN = {
   "form.template": "Start from a template",
   "form.templateHelp": "Fills the description, the criteria and the " +
     "years. You can still edit them.",
-  "form.basicHelp": "AED a month",
+  "form.basicHelp": "AED a month. Left empty, it is the foot of the " +
+    "grade's band.",
   "form.aed": "AED a month, 0 for none",
   "form.perMonth": "For one person, before any deduction",
   "form.years": "Years of experience",
@@ -155,7 +156,8 @@ export const AR: Record<keyof typeof EN, string> = {
   "form.title": "الحزمة والمتطلبات",
   "form.template": "ابدأ من قالب",
   "form.templateHelp": "يملأ الوصف والمعايير والسنوات. ويمكنك تعديلها.",
-  "form.basicHelp": "درهم في الشهر",
+  "form.basicHelp": "درهم في الشهر. إن تُرك فارغاً فهو أدنى نطاق " +
+    "الدرجة.",
   "form.aed": "درهم في الشهر، 0 إن لم يوجد",
   "form.perMonth": "لشخص واحد، قبل أي خصم",
   "form.years": "سنوات الخبرة",

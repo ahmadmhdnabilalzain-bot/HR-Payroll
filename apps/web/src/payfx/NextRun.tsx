@@ -23,7 +23,7 @@ export function useNextRun(): { fx: PayFx | null; items: FxItem[];
   const { state } = useDemo();
   const items = useMemo(() => fx === null ? [] : fxItems(state, fx.ctx),
     [state.catAsks, state.askMarks, state.payRequests, state.decided,
-      state.fineDecisions, state.bonusRuns, fx]);
+      state.fineDecisions, state.bonusRuns, state.leaveAdv, fx]);
   const next = useMemo(() => fx === null ? EMPTY : fx.nextRun(items),
     [fx, items]);
   return { fx, items, next };

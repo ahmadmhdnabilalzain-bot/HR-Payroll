@@ -183,9 +183,10 @@ export function RequestForm(p: { budgetId: string | null }) {
     startIso: start, urgency, timeToFillDays: Number(ttf), grade,
     jobDescription: jd, mustHave: lines(must), niceToHave: lines(nice),
     stages: stages.filter((x) => x.name.trim() !== ""),
-    hiringManagerId: boss, extras: rawExtras(ex, pol.chain) });
+    hiringManagerId: boss, extras: rawExtras(ex, pol.chain,
+      Number(band.min)) });
   const submit = (): void => {
-    const x = extrasOf(ex, pol.chain);
+    const x = extrasOf(ex, pol.chain, Number(band.min));
     const draft = { ...draftNow(), ...(x.ok ? { extras: x.extras } : {}) };
     const found = data.hiring.check(draft);
     if (!x.ok) found.push(say(`why.${x.why}`));
