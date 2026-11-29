@@ -129,8 +129,10 @@ describe("bill checks", () => {
         { code: "VAT_ON_NON_STANDARD", severity: "error" }));
     });
   it("typed VAT must follow net and rate: a property", () => {
+    // The pack allows one fil of rounding (vatMismatchToleranceFils), so
+    // a difference must be two fils or more to be off the rate.
     fc.assert(fc.property(fc.integer({ min: 1, max: 100_000_000 }),
-      fc.integer({ min: 1, max: 5_000_000 }), (k, bump) => {
+      fc.integer({ min: 2, max: 5_000_000 }), (k, bump) => {
         const net = BigInt(k) * 20n;
         const vat = net / 20n;
         const mk = (v: bigint) => bill({ lines: [line({ net: L(net),

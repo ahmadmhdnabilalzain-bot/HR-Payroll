@@ -9,7 +9,7 @@ import type { PostingEventInput, PostingRule } from "./rules";
  *   payable (2110) are cleared to "payments released, not yet cleared"
  *   (1090).
  * - `statement-match`: the statement carries the file's debit. 1090 is
- *   cleared to the cash side, which is the mode's own: the bank
+ *   cleared to the cash side, which is the mode's own: the cash
  *   account 1010 where the entity keeps books, the settlement control
  *   1095 where the client's own general ledger holds the cash.
  *
