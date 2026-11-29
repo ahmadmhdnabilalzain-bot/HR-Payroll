@@ -19,6 +19,11 @@ export interface BillKey {
   total: bigint;
   issueDate: string | null;
   fileSha256: string | null;
+  /**
+   * False for a draft: it is not on file yet, so it can be the same
+   * file but is not a bill to match by number or by total. Default true.
+   */
+  committed?: boolean;
 }
 
 export interface Duplicate {
@@ -54,6 +59,7 @@ export function findDuplicates(candidate: BillKey,
     if (e.id === candidate.id) continue;
     if (candidate.fileSha256 !== null &&
       e.fileSha256 === candidate.fileSha256) push("same-file", e.id);
+    if (e.committed === false) continue;
     if (e.supplierId !== candidate.supplierId) continue;
     const sameNumber = norm(candidate.number) !== "" &&
       norm(e.number) === norm(candidate.number);

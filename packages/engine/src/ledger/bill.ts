@@ -169,6 +169,8 @@ export function checkBill(d: BillDraft): BillCheck {
     if (v !== null && !isValidIsoDate(v)) add(findings, "BAD_DATE",
       "error", path);
   }
+  // The journal needs a date: without an issue date nothing can post.
+  if (d.issueDate === null) add(findings, "BAD_DATE", "error", "issueDate");
   if (d.issueDate !== null && d.dueDate !== null &&
     isValidIsoDate(d.issueDate) && isValidIsoDate(d.dueDate) &&
     d.dueDate < d.issueDate) {

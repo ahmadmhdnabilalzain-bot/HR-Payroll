@@ -1755,3 +1755,29 @@ see something, never blank pages. The advisor sets how much data:
 - Sequence: one serial agent after finance A1b and the WPS follow-up
   merge; before the full e2e and before Arabic. The dead-click and
   fail-open walks are sharded per section with a fresh page.
+
+### 24w. Finance slice B: payables, as built (29 Nov)
+
+Status word: BACKED on the API and tested on PostgreSQL; the web
+screens are not built (no walk, so not "walked").
+
+- Tables (1809, 1813): suppliers with a sealed bank detail that moves
+  only by an approved change request, supplier checks, bills with
+  frozen content after submit, bill postings, payment proposals,
+  document reads (the received XML kept sealed and write-once).
+- Flow: draft, submit (maker), sign off on the approval spine (a
+  different person; makers of any edit are excluded), then the posting
+  run books it under a bill rule. The bill rules are engine data and
+  go live only through propose and sign-off by two people (no built-in
+  version), so a signed-off bill waits with a `NO_RULE` exception.
+- Words: waiting for sign-off, signed off and waiting to be booked,
+  booked, declined. A bill cannot be coded to a pay account.
+- Inbound XML: a strict reader (no type declaration, no entity, size
+  and depth caps) with element paths in a data file marked unverified.
+  The field list of the data dictionary was not found, so a reading is
+  `unvalidated`, carries `EINVOICE_FIELD_LIST_NOT_APPLIED`, and no
+  line is given a tax code or an account (`UND`, uncoded) unless the
+  supplier's own last coding is suggested with its basis.
+- Cut and open: see the slice report (no web, no foreign currency, no
+  purchase orders so the match answers "no order on file", no ageing,
+  no `files` XML mime, no field reviews, no supplier threshold test).

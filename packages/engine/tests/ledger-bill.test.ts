@@ -175,6 +175,13 @@ describe("duplicates", () => {
       [old])).toEqual([]);
     expect(findDuplicates(base, [base])).toEqual([]);
   });
+  it("a draft is the same file, but not a bill to match by number", () => {
+    const draft = { ...old, committed: false };
+    expect(findDuplicates(base, [draft]).map((d) => d.kind)).toEqual(
+      ["same-file"]);
+    expect(findDuplicates({ ...base, fileSha256: null }, [draft]))
+      .toEqual([]);
+  });
   it("the same file under another supplier is still the same file", () => {
     expect(findDuplicates(base, [{ ...old, supplierId: "s2" }])
       .map((d) => d.kind)).toEqual(["same-file"]);

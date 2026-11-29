@@ -1,6 +1,7 @@
 import {
   BUILTIN_RULES,
   dryRun,
+  SAMPLE_BILLS,
   type AccountFacts,
   type PostingEventInput,
   type PostingEventType,
@@ -35,6 +36,8 @@ export const SAMPLE_EVENTS: Record<PostingEventType, PostingEventInput> = {
   "final-settlement": { event: "final-settlement", groups: [
     { department: null, headcount: 1, terms: { "settlement.gratuity":
       12_000n, "settlement.leave": 3_000n, "settlement.net": 15_000n } }] },
+  bill: SAMPLE_BILLS.bill,
+  "bill-credit-note": SAMPLE_BILLS["bill-credit-note"],
 };
 
 export interface RuleVersionRow {
