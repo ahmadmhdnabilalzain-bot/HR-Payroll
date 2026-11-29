@@ -17,6 +17,10 @@ const Recurring = lazy(() => import("./recurring/Recurring")
   .then((m) => ({ default: m.Recurring })));
 const Finding = lazy(() => import("./recurring/Recurring")
   .then((m) => ({ default: m.FindingPage })));
+const Lattice = lazy(() => import("./lattice/Lattice")
+  .then((m) => ({ default: m.LatticePage })));
+const Travel = lazy(() => import("./travel/Travel")
+  .then((m) => ({ default: m.Travel })));
 const Settings = lazy(() => import("./Settings")
   .then((m) => ({ default: m.Settings })));
 
@@ -33,6 +37,8 @@ const Settings = lazy(() => import("./Settings")
  *   #/intel-pay/dependants      family visas, school and ticket balances
  *   #/intel-pay/recurring       recurring charges and findings
  *   #/intel-pay/finding/<id>    one finding, with its next steps
+ *   #/intel-pay/lattice         next grades, skills, gratuity estimate
+ *   #/intel-pay/travel          per diem and business trips
  *   #/intel-pay/settings        the settings this module adds
  */
 export function IntelPayView(p: ViewProps) {
@@ -54,6 +60,8 @@ function pageOf(page: string | undefined, id: string | undefined) {
     case "dependants": return <Dependants />;
     case "recurring": return <Recurring />;
     case "finding": return <Finding id={id ?? ""} />;
+    case "lattice": return <Lattice />;
+    case "travel": return <Travel />;
     case "settings": return <Settings />;
     default: return <NotAvailable />;
   }

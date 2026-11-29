@@ -173,7 +173,8 @@ export function findRecurring(c: DemoCompany, jumpBps: number,
       out.push({ ...base, id: `f-seat-${k}`, kind: "leaver-billed",
         title: `${last.product}: ${emp.fullName} left on ${
           emp.leavingDate}`, why: `The seat was billed on ${
-          last.billedOn}, after the last working day.`, personId: emp.id, steps: [
+          last.billedOn}, after the last working day.`,
+        personId: emp.id, steps: [
           STEP("cancel", "it", "Cancel the seat", "Ask IT to remove " +
             "the seat from the licence and tell the supplier."),
           STEP("reassign", "it", "Reassign the seat", "Give the seat to " +

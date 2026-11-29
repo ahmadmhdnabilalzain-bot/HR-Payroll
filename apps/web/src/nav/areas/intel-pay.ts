@@ -2,6 +2,7 @@
 import type { Area } from "../types";
 
 const OFFICE = ["hr", "gm"] as const;
+const ALL_STAFF = ["hr", "gm", "manager", "employee"] as const;
 const WITH_EMPLOYEE = ["hr", "gm", "employee"] as const;
 const at = (...rest: string[]) => ({ section: "intel-pay" as const, rest });
 
@@ -50,6 +51,18 @@ export const AREAS: readonly Area[] = [
     route: at("recurring"),
     keywords: "recurring charges subscriptions licences shadow card fuel " +
       "retainer bank fee duplicate price jump leaver" },
+  { id: "ip.lattice", section: "people", group: "growth",
+    label: { en: "Career lattice", ar: "المسار الوظيفي" },
+    status: "live", archetype: "custom", roles: ALL_STAFF, noIt: true,
+    route: at("lattice"),
+    keywords: "career lattice next grade promotion skills competencies " +
+      "role profile gratuity estimate" },
+  { id: "ip.travel", section: "pay", group: "changes",
+    label: { en: "Business travel", ar: "السفر للعمل" },
+    status: "live", archetype: "custom", roles: WITH_EMPLOYEE, noIt: true,
+    route: at("travel"),
+    keywords: "business travel per diem trip destination rate expense " +
+      "draft attendance" },
   { id: "ip.settings", section: "setup", group: "pay",
     label: { en: "Pay intelligence settings",
       ar: "إعدادات ذكاء الرواتب" },

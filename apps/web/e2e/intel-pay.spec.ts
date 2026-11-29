@@ -133,3 +133,135 @@ test("file check: no WPS wording when it does not apply; fixes and recheck",
     await go(page, "#/intel-pay/wps");
     await expect(h1(page, "Salary file check (WPS)")).toBeVisible();
   });
+
+test("slider: consequences first, then agreement and sign-off",
+  async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "role menu is an avatar");
+    await page.goto("/");
+    await go(page, "#/intel-pay/slider");
+    await expect(h1(page, "Compensation slider")).toBeVisible();
+    await expect(page.getByText("Move a slider to see the consequences."))
+      .toBeVisible();
+    await page.getByLabel(/^Education stipend/).fill("3");
+    await page.getByLabel("Basic first, then allowances").check();
+    await expect(page.getByText("The rule pack's base rules")).toBeVisible();
+    await expect(page.getByText("Contract wording that would change"))
+      .toBeVisible();
+    const save = page.getByRole("button", { name: "Save as a proposal" });
+    await expect(save).toBeDisabled();
+    await page.getByLabel("I have read the consequences above").check();
+    await save.click();
+    await expect(page.getByText("Waiting for the employee's agreement"))
+      .toBeVisible();
+    await page.getByRole("button", { name: "Record the employee's agreement" })
+      .click();
+    await asRole(page, /General manager/);
+    await go(page, "#/intel-pay/slider");
+    await page.getByRole("button", { name: "Sign off", exact: true }).click();
+    await expect(page.getByRole("main").getByText("Signed off",
+      { exact: true })).toBeVisible();
+  });
+
+test("recurring charges: a finding, its steps become tasks, undo",
+  async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "role menu is an avatar");
+    await page.goto("/");
+    await go(page, "#/intel-pay/recurring");
+    await expect(h1(page, "Recurring charges")).toBeVisible();
+    await page.getByRole("link", { name: /Document editor licence/ }).click();
+    await expect(page.getByText("Cancel the seat")).toBeVisible();
+    await page.getByRole("button", { name: "Make a task" }).first().click();
+    await expect(page.getByText("Task made", { exact: true }).first())
+      .toBeVisible();
+    await page.getByRole("button", { name: "Take the task back" }).click();
+    await page.getByLabel("Reason").fill("Seat is for the successor");
+    await page.getByRole("button", { name: "Dismiss with a reason" }).click();
+    await expect(page.getByText(/Dismissed: Seat is for the successor/))
+      .toBeVisible();
+  });
+
+test("dependants: a claim over the balance is refused; renewal starts early",
+  async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "role menu is an avatar");
+    await page.goto("/");
+    await go(page, "#/intel-pay/dependants");
+    await expect(h1(page, "Dependants and allowances")).toBeVisible();
+    await page.getByLabel("Amount (AED)").fill("99999");
+    await expect(page.getByRole("alert").filter({ hasText: /is left for/ }))
+      .toBeVisible();
+    await page.getByLabel("Amount (AED)").fill("1000");
+    await page.getByLabel(/^Note/).fill("Term 2 invoice");
+    await page.getByRole("button", { name: "Record the claim" }).click();
+    await expect(page.getByText(/Term 2 invoice/).first()).toBeVisible();
+    await page.getByRole("button", { name: "Start now" }).first().click();
+    await expect(page.getByText("Task made", { exact: true }).first())
+      .toBeVisible();
+  });
+
+test("travel: a rate is needed; the draft is a proposal", async ({ page },
+  info) => {
+  test.skip(info.project.name === "phone", "role menu is an avatar");
+  await page.goto("/");
+  await go(page, "#/intel-pay/travel");
+  await expect(page.getByText(/not modelled/).first()).toBeVisible();
+  await expect(page.getByText(/Enter a rate with its source/)).toBeVisible();
+  await page.getByRole("button", { name: "Settle into an expense draft" })
+    .first().click();
+  await expect(page.getByText(/A draft only/)).toBeVisible();
+  await page.getByLabel("Destination").fill("Singapore");
+  await page.getByLabel("Rate a day (AED)").fill("500");
+  await expect(page.getByRole("button", { name: "Save the rate" }))
+    .toBeDisabled();
+  await page.getByLabel(/^Source/).fill("Travel policy 2.1, 1 Oct 2026");
+  await page.getByRole("button", { name: "Save the rate" }).click();
+  await expect(page.getByText(/Enter a rate with its source/))
+    .toHaveCount(0);
+});
+
+test("lattice: a manager sees the team without pay; HR sees the estimate",
+  async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "role menu is an avatar");
+    await page.goto("/");
+    await asRole(page, /Team manager/);
+    await go(page, "#/intel-pay/lattice");
+    await expect(h1(page, "Career lattice")).toBeVisible();
+    const t = await page.locator("main").innerText();
+    expect(t).not.toMatch(/AED/);
+    expect(t).not.toMatch(/\binvest|\bsavings|\bwealth|\breturns?\b/i);
+    await asRole(page, /HR manager/);
+    await go(page, "#/intel-pay/lattice");
+    await page.getByLabel("Person", { exact: true }).selectOption("emp-016");
+    await expect(page.getByText("End-of-service estimate")).toBeVisible();
+    const h = await page.locator("main").innerText();
+    expect(h).not.toMatch(/\binvest|\bsavings|\bwealth|\breturns?\b/i);
+  });
+
+test("an employee sees own pages and not the company ones",
+  async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "role menu is an avatar");
+    await page.goto("/");
+    await asRole(page, /Employee/);
+    for (const p of ["slider", "lattice", "holdback", "dependants",
+      "travel"]) {
+      await go(page, `#/intel-pay/${p}`);
+      await expect(page.locator("main h1")).not.toHaveText(
+        /This page is for HR|Not available/);
+    }
+    for (const p of ["liability", "wps", "recurring", "settings"]) {
+      await go(page, `#/intel-pay/${p}`);
+      await expect(h1(page, /This page is for HR|Not available/))
+        .toBeVisible();
+    }
+  });
+
+test("HR Waiting for a decision stays four after every step",
+  async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "role menu is an avatar");
+    await page.goto("/");
+    await go(page, "#/intel-pay/wps");
+    await page.getByRole("button", { name: "Load the sample with faults" })
+      .click();
+    await go(page, "#/home");
+    await expect(page.getByText(/Waiting for a decision.*4|4.*Waiting for/s)
+      .first()).toBeVisible();
+  });

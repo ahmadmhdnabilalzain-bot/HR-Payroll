@@ -44,7 +44,8 @@ function Body() {
   const mine = DEPENDANTS.filter((x) => x.sponsorId === sponsor);
   const claims: AllowanceClaim[] = useMemo(() => [...DEP_SEED_CLAIMS,
     ...ofKind(log, "dep-claim").map((e): AllowanceClaim => ({
-      id: `ac-new-${String(e.seq)}`, sponsorId: e.sponsorId, depId: e.depId === "family" ? null : e.depId,
+      id: `ac-new-${String(e.seq)}`, sponsorId: e.sponsorId,
+      depId: e.depId === "family" ? null : e.depId,
       allowance: e.allowance, amount: e.amount, on: e.on, note: e.note }))],
   [log]);
   const bal = balanceFor(c, sponsor, claims, ip.today);
@@ -222,7 +223,8 @@ function Allowances(p: { sponsor: string; claims: AllowanceClaim[];
             parsed === null || refusal !== null || note.trim() === ""}
           onClick={() => {
             if (parsed === null) return;
-            ip.step({ kind: "dep-claim", sponsorId: p.sponsor, depId: kind === "school" ? child
+            ip.step({ kind: "dep-claim", sponsorId: p.sponsor,
+              depId: kind === "school" ? child
               : "family", allowance: kind, amount: parsed,
             note: note.trim() }, "Claim recorded");
             setAmt(""); setNote("");

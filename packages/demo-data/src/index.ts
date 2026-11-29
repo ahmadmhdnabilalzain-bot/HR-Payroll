@@ -91,3 +91,5 @@ export * from "./intel-pay-wps";
 export * from "./intel-pay-slider";
 export * from "./intel-pay-dependants";
 export * from "./intel-pay-recurring";
+export * from "./intel-pay-lattice";
+export * from "./intel-pay-travel";

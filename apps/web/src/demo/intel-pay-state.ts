@@ -59,7 +59,8 @@ export type IpEvent = Base & (
   | { kind: "slider-agree"; sliderSeq: number; agreedOn: string }
   | { kind: "slider-sign"; sliderSeq: number;
     verdict: "signed" | "declined" }
-  | { kind: "dep-claim"; sponsorId: string; depId: string; allowance: "school" | "ticket";
+  | { kind: "dep-claim"; sponsorId: string; depId: string;
+    allowance: "school" | "ticket";
     amount: Fils; note: string }
   | { kind: "dep-renewal"; depId: string; docKind: "visa" | "eid";
     taskId: string }
