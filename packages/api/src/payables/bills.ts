@@ -111,6 +111,7 @@ export function toDraft(r: BillRow, s: { name: string; address: string |
     trn: s.trn }, number: r.number, issueDate: r.issue_date,
   supplyDate: r.supply_date, dueDate: r.due_date, currency: r.currency,
   exchangeRate: r.exchange_rate, lines: r.lines.map(lineOf),
+  unreadFields: r.facts.unread ?? [],
   stated: { net: ledgerFils(r.net_total), vat: ledgerFils(r.vat_total),
     gross: ledgerFils(r.gross_total) } };
 }
@@ -168,6 +169,8 @@ export interface BillSource {
   readId: string | null;
   fileId: string | null;
   fileSha256: string | null;
+  /** A pre-allocated id (a claimed file names it). */
+  id?: string;
 }
 
 const sums = (c: BillContent) => ({ net: fromWire(c.stated.net),
@@ -178,7 +181,7 @@ export async function createBill(tx: Db, p: Principal, s: Stamp,
   c: BillContent, src: BillSource): Promise<string> {
   assertGrant(p, "prepare");
   await validate(tx, p, c);
-  const id = s.newId();
+  const id = src.id ?? s.newId();
   const t = sums(c);
   await tx.query(
     `INSERT INTO bills (id, company_id, entity_id, supplier_id, kind,
@@ -237,15 +240,16 @@ export async function updateBill(tx: Db, p: Principal, s: Stamp, id: string,
     newId: s.newId });
 }
 
-async function keysOfEntity(tx: Db, p: Principal, skip: string)
+async function keysOfEntity(tx: Db, p: Principal, skip: string,
+  kind: string)
   : Promise<BillKey[]> {
   const rows = await tx.query<{ id: string; supplier_id: string;
     number: string | null; gross_total: bigint; issue_date: string | null;
     file_sha256: string | null; status: string }>(
     `SELECT id, supplier_id, number, gross_total, issue_date, file_sha256,
        status FROM bills WHERE company_id = $1 AND entity_id = $2
-       AND id <> $3 AND status <> 'declined' AND kind = 'bill'`,
-    [p.companyId, p.entityId, skip]);
+       AND id <> $3 AND status <> 'declined' AND kind = $4`,
+    [p.companyId, p.entityId, skip, kind]);
   return rows.map((r) => ({ id: r.id, supplierId: r.supplier_id,
     number: r.number, total: r.gross_total, issueDate: r.issue_date,
     fileSha256: r.file_sha256, committed: r.status !== "draft" }));
@@ -287,7 +291,8 @@ export async function submitBill(tx: Db, p: Principal, s: Stamp, id: string,
       { codes: [...new Set(check.findings.filter((f) =>
         f.severity === "error").map((f) => f.code))].join(",") });
   }
-  const dups = findDuplicates(keyOf(row), await keysOfEntity(tx, p, id));
+  const dups = findDuplicates(keyOf(row),
+    await keysOfEntity(tx, p, id, row.kind));
   if (dups.length > 0 && (override === null || override.trim() === "")) {
     throw new CodedError("DUPLICATE_NEEDS_REASON",
       "This looks like a bill already on file; give a reason to go on",
@@ -386,8 +391,9 @@ export async function billView(tx: Db, p: Principal, row: BillRow)
     open.push(flag("EINVOICE_FIELD_LIST_NOT_APPLIED"));
   }
   const live = row.status === "draft" || row.status === "submitted";
-  const dups = live && row.kind === "bill"
-    ? findDuplicates(keyOf(row), await keysOfEntity(tx, p, row.id)) : [];
+  const dups = live
+    ? findDuplicates(keyOf(row),
+      await keysOfEntity(tx, p, row.id, row.kind)) : [];
   const [ap] = await tx.query<{ id: string }>(
     `SELECT id FROM approval_requests WHERE company_id = $1
        AND subject_type = 'bill' AND subject_id = $2

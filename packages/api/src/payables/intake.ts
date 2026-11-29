@@ -56,8 +56,7 @@ const val = (r: Reading, k: keyof Reading["fields"]): string | undefined =>
  * model's guess; the person confirms it on the review.
  */
 async function lastCoding(tx: Db, p: Principal, supplierId: string)
-  : Promise<{ line: Pick<BillLineWire, "accountCode" | "taxCode" |
-    "treatment">; basis: string } | null> {
+  : Promise<{ line: Pick<BillLineWire, "accountCode">; basis: string } | null> {
   const [b] = await tx.query<{ number: string | null;
     lines: BillLineWire[] }>(
     `SELECT number, lines FROM bills WHERE company_id = $1
@@ -69,9 +68,9 @@ async function lastCoding(tx: Db, p: Principal, supplierId: string)
   if (b === undefined || l === undefined || l.accountCode === null) {
     return null;
   }
-  return { line: { accountCode: l.accountCode, taxCode: l.taxCode,
-    treatment: l.treatment }, basis: `Account and tax code last used for ` +
-    `this supplier${b.number === null ? "" : `, bill ${b.number}`}` };
+  return { line: { accountCode: l.accountCode },
+    basis: `Account last used for this supplier${b.number === null ? ""
+      : `, bill ${b.number}`}` };
 }
 
 async function withCoding(tx: Db, p: Principal, c: BillContent)
@@ -136,13 +135,18 @@ export async function billFromReading(tx: Db, key: CompanyKey,
   rd: Reading): Promise<string> {
   assertGrant(p, "prepare");
   let sha = rd.sha256;
+  const billId = s.newId();
   if (rd.fileId !== null) {
-    const [f] = await tx.query<{ sha256: string; attached_to: string |
-      null }>(`SELECT sha256, attached_to FROM files WHERE company_id = $1
-      AND id = $2`, [p.companyId, rd.fileId]);
-    if (f === undefined || f.attached_to !== null) {
+    // Claimed first, by its uploader only, once: nothing is inserted
+    // for a file that is not the caller's or is already attached.
+    const [f] = await tx.query<{ sha256: string }>(
+      `UPDATE files SET attached_to = $3 WHERE company_id = $1
+         AND id = $2 AND attached_to IS NULL AND uploaded_by = $4
+       RETURNING sha256`,
+      [p.companyId, rd.fileId, `bill:${billId}`, p.userId]);
+    if (f === undefined) {
       throw new CodedError("READING_REFUSED",
-        "The file is missing or already attached");
+        "The file is missing, not yours, or already attached");
     }
     if (f.sha256 !== rd.sha256) {
       throw new CodedError("READING_REFUSED",
@@ -160,6 +164,20 @@ export async function billFromReading(tx: Db, key: CompanyKey,
     treatment: "undetermined" }));
   const currency = /^[A-Z]{3}$/.test(val(rd, "currency") ?? "")
     ? val(rd, "currency")! : "AED";
+  const unread: string[] = [];
+  for (const k of ["subtotal", "vat", "total"] as const) {
+    if (val(rd, k) !== undefined && wireOf(val(rd, k)) === null) {
+      unread.push(`stated.${k}`);
+    }
+  }
+  rd.lines.forEach((l, i) => {
+    for (const [n, v] of [["net", l.net], ["vat", l.vat],
+      ["unitPrice", l.unitPrice]] as const) {
+      if (v !== null && v !== "" && wireOf(v) === null) {
+        unread.push(`lines[${i}].${n}`);
+      }
+    }
+  });
   const content: BillContent = { supplierId: sup.id, kind: "bill",
     number: val(rd, "number")?.slice(0, 80) || null,
     issueDate: dateOf(val(rd, "issueDate")), supplyDate: null,
@@ -167,7 +185,8 @@ export async function billFromReading(tx: Db, key: CompanyKey,
     lines, stated: { net: wireOf(val(rd, "subtotal")) ?? "0.00",
       vat: wireOf(val(rd, "vat")) ?? "0.00",
       gross: wireOf(val(rd, "total")) ?? "0.00" },
-    facts: NO_FACTS, poReference: val(rd, "po")?.slice(0, 80) || null,
+    facts: { ...NO_FACTS, ...(unread.length > 0 ? { unread } : {}) },
+    poReference: val(rd, "po")?.slice(0, 80) || null,
     precedingBillId: null };
   const sources = Object.values(rd.fields).map((f) => f!.source);
   const source = sources.includes("ocr") ? "ocr"
@@ -176,12 +195,8 @@ export async function billFromReading(tx: Db, key: CompanyKey,
     readerId: rd.readerId, readerKind: rd.readerKind, fileId: rd.fileId,
     sha256: sha, fields: { fields: rd.fields, lines: rd.lines } });
   const id = await createBill(tx, p, s, await withCoding(tx, p, content),
-    { source: "reading", readId, fileId: rd.fileId, fileSha256: sha });
-  if (rd.fileId !== null) {
-    await tx.query(`UPDATE files SET attached_to = $3
-      WHERE company_id = $1 AND id = $2 AND attached_to IS NULL`,
-    [p.companyId, rd.fileId, `bill:${id}`]);
-  }
+    { source: "reading", readId, fileId: rd.fileId, fileSha256: sha,
+      id: billId });
   await appendAudit(tx, { companyId: p.companyId, at: s.at,
     actorUserId: p.userId, action: "payables.document-read",
     entityType: "bill", entityId: id,
@@ -228,7 +243,9 @@ export async function billFromXml(tx: Db, key: CompanyKey, p: Principal,
       taxCode: "UND", treatment: "undetermined" as const })),
     stated: { net: money(d.stated.net), vat: money(d.stated.vat),
       gross: money(d.stated.gross) },
-    facts: { ...NO_FACTS, eInvoiceKept: true }, poReference: null,
+    facts: { ...NO_FACTS, eInvoiceKept: true,
+      ...(d.unreadFields !== undefined && d.unreadFields.length > 0
+        ? { unread: [...d.unreadFields] } : {}) }, poReference: null,
     precedingBillId: null };
   const readId = await insertRead(tx, key, p, s, { source: "xml",
     readerId: "xml-ubl-like", readerKind: "xml", fileId: null, sha256: sha,

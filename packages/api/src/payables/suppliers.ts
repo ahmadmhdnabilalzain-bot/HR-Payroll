@@ -182,7 +182,7 @@ export async function requestBankChange(tx: Db, key: CompanyKey,
     [id, p.companyId, p.entityId, supplierId, bank?.kind ?? "none", enc,
       reason, p.userId, s.at]);
   // The hash covers the sealed text, not the detail: a bank number is
-  // low in guessable content and must not be recoverable from the log.
+  // low in guessable content and must not be read back from the log.
   await logAction(tx, { companyId: p.companyId, entityId: p.entityId,
     subjectType: SUBJECT, subjectId: id, action: "request",
     userId: p.userId, contentHash: sha256Hex(`${id}:${enc ?? "none"}`),

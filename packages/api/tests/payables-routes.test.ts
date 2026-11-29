@@ -405,7 +405,7 @@ describe("payables routes", () => {
     expect(r.status, r.text).toBe(201);
     expect(r.body.source).toBe("reading");
     expect(r.body.lines[0]).toMatchObject({ accountCode: "6120",
-      taxCode: "SR" });
+      taxCode: "UND", treatment: "undetermined" });
     expect(r.body.facts.codingBasis).toContain("last used");
     expect(r.body.findings.map((f2: { code: string }) => f2.code))
       .toContain("GROSS_NOT_NET_PLUS_VAT");
@@ -419,6 +419,89 @@ describe("payables routes", () => {
         fileId: null, sha256: "d".repeat(64), fields: { trn: f(TRN),
           supplier: f("Acme‮evil") }, lines: [] } });
     expect(sneaky.status).toBe(400);
+  });
+
+  it("an uploaded file is claimed by its uploader only, once, before "
+    + "anything is written", async () => {
+    const fid = randomUUID();
+    const sha = "9".repeat(64);
+    await ctx.deps.db.query(
+      `INSERT INTO files (id, company_id, name, mime, size, sha256,
+         blob_key, uploaded_by, uploaded_at) VALUES ($1, $2, 'a.pdf',
+         'application/pdf', 10, $3, $4, $5, now())`,
+      [fid, s.companyId, sha, `${s.companyId}/files/${fid}`,
+        s.hr.userId]);
+    const f = (v: string) => ({ value: v, confidence: 0.9,
+      source: "text-layer" });
+    const body = (hash: string) => ({ entityId: entity, reading: {
+      readerId: "demo", readerKind: "demo", fileId: fid, sha256: hash,
+      fields: { trn: f(TRN) }, lines: [] } });
+    const reads = async () => (await ctx.deps.db.query(
+      "SELECT 1 FROM document_reads")).length;
+    const before = await reads();
+    const other = await as(s.owner, "POST",
+      "/v1/payables/bills/from-reading", body(sha));
+    expect(other.body.error.code).toBe("READING_REFUSED");
+    const wrong = await as(s.hr, "POST", "/v1/payables/bills/from-reading",
+      body("8".repeat(64)));
+    expect(wrong.body.error.code).toBe("READING_REFUSED");
+    expect(await reads()).toBe(before);
+    const ok = await as(s.hr, "POST", "/v1/payables/bills/from-reading",
+      body(sha));
+    expect(ok.status, ok.text).toBe(201);
+    const [row] = await ctx.deps.db.query<{ attached_to: string }>(
+      "SELECT attached_to FROM files WHERE id = $1", [fid]);
+    expect(row!.attached_to).toBe(`bill:${ok.body.id}`);
+    const twice = await as(s.hr, "POST", "/v1/payables/bills/from-reading",
+      body(sha));
+    expect(twice.body.error.code).toBe("READING_REFUSED");
+  });
+
+  it("an unreadable amount is an error, never zero; history codes the "
+    + "account but never the tax treatment; reverse charge is refused",
+  async () => {
+    const f = (value: string) => ({ value, confidence: 0.9,
+      source: "text-layer" });
+    const r = await as(s.hr, "POST", "/v1/payables/bills/from-reading", {
+      entityId: entity, reading: { readerId: "demo", readerKind: "demo",
+        fileId: null, sha256: "b".repeat(64), fields: { trn: f(TRN),
+          number: f("U-1"), issueDate: f("2026-11-06"),
+          total: f("1,050.00") }, lines: [] } });
+    expect(r.status, r.text).toBe(201);
+    expect(r.body.findings).toContainEqual(expect.objectContaining(
+      { code: "UNREADABLE_FIELD", severity: "error" }));
+    const x = await as(s.hr, "POST", "/v1/payables/bills/from-xml", {
+      entityId: entity, xml: XML("X-9").replace("200.00", "2,00.0") });
+    expect(x.body.lines[0]).toMatchObject({ accountCode: "6120",
+      taxCode: "UND", treatment: "undetermined" });
+    expect(x.body.findings.map((q2: { code: string }) => q2.code))
+      .toContain("UNREADABLE_FIELD");
+    const rc = await bill({ number: "RC-1", ...sized(700),
+      lines: [line({ treatment: "reverse-charge", net: "700.00",
+        vat: "35.00" })] });
+    expect(rc.body.findings.map((q2: { code: string }) => q2.code))
+      .toContain("REVERSE_CHARGE_NOT_BUILT");
+    const sub = await as(s.hr, "POST",
+      `/v1/payables/bills/${rc.body.id}/submit`, {});
+    expect(sub.body.error.code).toBe("BILL_HAS_ERRORS");
+  });
+
+  it("another company cannot reach any payables route by id", async () => {
+    const o = await seedCompany(ctx, "payables-other");
+    const them = (m: string, p: string, b?: unknown) =>
+      call(ctx.app, o.owner.token, o.companyId, m, p, b);
+    const [b0] = await ctx.deps.db.query<{ id: string }>(
+      "SELECT id FROM bills LIMIT 1");
+    for (const [m, p] of [["GET", q("/v1/payables/suppliers")],
+      ["GET", q("/v1/payables/bills")],
+      ["GET", q("/v1/payables/payment-batches")],
+      ["GET", `/v1/payables/bills/${b0!.id}`],
+      ["POST", `/v1/payables/bills/${b0!.id}/submit`],
+      ["POST", `/v1/payables/suppliers/${supplier}/verifications`]]) {
+      const r = await them(m!, p!, m === "POST" ? (p!.endsWith("submit")
+        ? {} : { outcome: "verified", method: "printout" }) : undefined);
+      expect(r.status, p).toBe(404);
+    }
   });
 
   it("a credit note posts with its sides flipped", async () => {

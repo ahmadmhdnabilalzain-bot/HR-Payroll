@@ -57,6 +57,8 @@ export interface BillDraft {
   dueDate: string | null;
   currency: string;
   exchangeRate: string | null;
+  /** Names of fields a reader could not turn into an amount. */
+  unreadFields?: readonly string[];
   lines: readonly BillLine[];
   /** Totals as printed on the document. */
   stated: { net: LedgerFils; vat: LedgerFils; gross: LedgerFils };
@@ -66,7 +68,8 @@ export type BillFindingCode =
   | "LINES_NOT_TOTAL" | "VAT_LINES_NOT_TOTAL" | "GROSS_NOT_NET_PLUS_VAT"
   | "VAT_OFF_RATE" | "VAT_ON_NON_STANDARD" | "TRN_SHAPE" | "NO_LINES"
   | "BAD_DATE" | "PARTICULARS_MISSING" | "UNCODED_LINE"
-  | "FOREIGN_RATE_MISSING" | "DUE_BEFORE_ISSUE";
+  | "FOREIGN_RATE_MISSING" | "DUE_BEFORE_ISSUE" | "REVERSE_CHARGE_NOT_BUILT"
+  | "UNREADABLE_FIELD";
 
 export interface BillFinding {
   code: BillFindingCode;
@@ -183,7 +186,16 @@ export function checkBill(d: BillDraft): BillCheck {
     d.exchangeRate.trim() === "")) {
     add(findings, "FOREIGN_RATE_MISSING", "error", "exchangeRate");
   }
+  for (const f of d.unreadFields ?? []) {
+    add(findings, "UNREADABLE_FIELD", "error", f);
+  }
   d.lines.forEach((l, i) => {
+    // Reverse charge is analysis only in this mode (spec 3.7): it is not
+    // posted to the payable or to held input VAT, so it is not built.
+    if (l.treatment === "reverse-charge") {
+      add(findings, "REVERSE_CHARGE_NOT_BUILT", "error",
+        `lines[${i}].treatment`);
+    }
     if (l.accountCode === null) {
       add(findings, "UNCODED_LINE", "warning", `lines[${i}].accountCode`);
     }

@@ -1,9 +1,10 @@
 -- Finance slice B: payables (suppliers, bills, payment proposals).
 --
 -- Numbering: Appendix D1 gave slice B 1808, which slice A1b used for the
--- initial-state guards, so the payables tables sit here and the document
--- reads in 1813. Plan 12 and Plan 16 tables are not on this branch, so
--- the tables of Plan 16 (1601, 1603, 1604) are created here under their
+-- initial-state guards, so the payables tables and the document reads
+-- sit here; 1813 stays free for the exchange rates. Plan 12 and Plan 16
+-- tables are not on this branch, so the tables of Plan 16 (1601, 1603,
+-- 1604) are created here under their
 -- own names; purchase orders and goods receipts (1602) are not built.
 -- Nothing in this file moves money: a payment batch is a proposal.
 
@@ -186,6 +187,37 @@ CREATE TRIGGER supplier_verifications_append_only
   BEFORE UPDATE OR DELETE ON supplier_verifications
   FOR EACH ROW EXECUTE FUNCTION ledger_append_only();
 
+-- Document reads (spec 3.15): what a reader proposed from a document,
+-- kept beside the bill drafted from it; for a received XML the file
+-- itself, sealed and write-once, with its SHA-256. Audit entries name
+-- the hash, never the text.
+CREATE TABLE document_reads (
+  id uuid PRIMARY KEY,
+  company_id uuid NOT NULL REFERENCES companies (id),
+  entity_id uuid NOT NULL,
+  source text NOT NULL CHECK (source IN ('xml', 'text-layer', 'ocr',
+    'manual')),
+  reader_id text NOT NULL CHECK (char_length(reader_id) BETWEEN 1 AND 60),
+  reader_kind text NOT NULL CHECK (reader_kind IN ('demo', 'service',
+    'xml')),
+  file_id uuid,
+  sha256 text NOT NULL CHECK (sha256 ~ '^[0-9a-f]{64}$'),
+  fields jsonb NOT NULL CHECK (jsonb_typeof(fields) = 'object'),
+  xml_enc text CHECK ((source = 'xml') = (xml_enc IS NOT NULL)),
+  dictionary_version text,
+  created_by uuid NOT NULL,
+  created_at timestamptz NOT NULL,
+  UNIQUE (company_id, id),
+  FOREIGN KEY (company_id, entity_id)
+    REFERENCES ledger_entities (company_id, id),
+  FOREIGN KEY (company_id, file_id) REFERENCES files (company_id, id)
+);
+CREATE INDEX document_reads_by_hash
+  ON document_reads (company_id, entity_id, sha256);
+CREATE TRIGGER document_reads_append_only
+  BEFORE UPDATE OR DELETE ON document_reads
+  FOR EACH ROW EXECUTE FUNCTION ledger_append_only();
+
 -- Bills and credit notes. Amounts are as printed, in fils of the
 -- document currency; only an AED bill can be submitted in this slice.
 -- After submit the content is frozen: the sign-off binds to its hash.
@@ -240,6 +272,8 @@ CREATE TABLE bills (
   FOREIGN KEY (company_id, supplier_id)
     REFERENCES suppliers (company_id, id),
   FOREIGN KEY (company_id, file_id) REFERENCES files (company_id, id),
+  FOREIGN KEY (company_id, read_id)
+    REFERENCES document_reads (company_id, id),
   FOREIGN KEY (company_id, preceding_bill_id)
     REFERENCES bills (company_id, id),
   CHECK (decided_by IS NULL OR decided_by <> submitted_by),
@@ -469,7 +503,8 @@ DO $$
 DECLARE
   t text;
 BEGIN
-  FOREACH t IN ARRAY ARRAY['suppliers', 'supplier_change_requests',
+  FOREACH t IN ARRAY ARRAY['suppliers', 'document_reads',
+    'supplier_change_requests',
     'supplier_verifications', 'bills', 'bill_postings',
     'payment_batches', 'payment_batch_items'] LOOP
     EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', t);

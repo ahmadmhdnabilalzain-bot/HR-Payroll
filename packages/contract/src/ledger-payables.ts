@@ -128,6 +128,8 @@ export const BillFacts = z.object({
   eInvoiceKept: z.boolean().nullable(),
   /** Where a suggested coding came from (history, never a model). */
   codingBasis: text(1, 200).nullable().optional(),
+  /** Fields a reader could not read as amounts: fixed before submit. */
+  unread: z.array(text(1, 60)).max(60).optional(),
 });
 export type BillFacts = z.infer<typeof BillFacts>;
 

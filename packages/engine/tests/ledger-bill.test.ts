@@ -146,6 +146,17 @@ describe("bill checks", () => {
     expect(c.unverified.map((u) => u.code)).toContain(
       "TEXT_VERSION_ER59_60");
   });
+  it("reverse charge and an unreadable field are errors", () => {
+    const rc = bill({ lines: [line({ treatment: "reverse-charge" })] });
+    expect(codes(rc)).toContain("REVERSE_CHARGE_NOT_BUILT");
+    expect(submittable(checkBill(rc))).toBe(false);
+    const un = bill({ unreadFields: ["stated.total"] });
+    expect(codes(un)).toContain("UNREADABLE_FIELD");
+    expect(draftFromReading(readInvoiceXml(
+      "<Invoice><LegalMonetaryTotal><TaxInclusiveAmount>1,0"
+      + "</TaxInclusiveAmount></LegalMonetaryTotal></Invoice>"))
+      .unreadFields).toEqual(["stated.gross"]);
+  });
   it("an uncoded line is a warning (it cannot post), not an error", () => {
     const c = checkBill(bill({ lines: [line({ accountCode: null })] }));
     expect(c.findings).toContainEqual({ code: "UNCODED_LINE",

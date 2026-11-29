@@ -128,7 +128,20 @@ export function draftFromReading(r: InvoiceXmlReading): BillDraft {
     vat: amountOf(val(l.fields, "vat")) ?? ledgerFils(0n),
     accountCode: null, taxCode: "UND", treatment: "undetermined" }));
   const zero = ledgerFils(0n);
-  return { kind: r.kind,
+  const unread: string[] = [];
+  const amt = (f: readonly XmlField[], n: string, path: string) => {
+    const v = val(f, n);
+    const a = amountOf(v);
+    if (v !== undefined && a === null) unread.push(path);
+    return a;
+  };
+  r.lines.forEach((l, i) => {
+    for (const n of ["net", "vat", "unitPrice"]) {
+      amt(l.fields, n, `lines[${i}].${n}`);
+    }
+  });
+  for (const n of ["net", "vat", "gross"]) amt(r.totals, n, `stated.${n}`);
+  return { kind: r.kind, unreadFields: unread,
     supplier: { name: val(r.supplier, "name") ?? null,
       address: val(r.supplier, "address") ?? null,
       trn: val(r.supplier, "trn") ?? null },
