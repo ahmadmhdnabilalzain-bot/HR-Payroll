@@ -1,5 +1,56 @@
 # Handover
 
+## START HERE (updated 29 Nov 2026, account switch)
+
+Paste or follow this in a fresh session. Everything below this section is
+older background from 26 Nov and may be stale; trust this section and
+LEDGER.md first.
+
+Continue MubinFlow (HR, payroll and Operations for UAE SMEs; the demo company
+is "Zarqan Demo Bank") in repo ahmadmhdnabilalzain-bot/HR-Payroll.
+
+State
+- Live demo: https://hr-payroll-demo-site-223y.onrender.com, wave 1d, commit
+  7744898. The dev branch claude/quirky-wozniak-b7xkvr is the source.
+- Unmerged work is pushed as claude/wip-<name>: auth1, bb1-bb6, dc1-dc3,
+  exp1, item1, item2, pdf1, inv, pa, mob-a, mob-b, crit-a, crit-b,
+  rulereview, demo-seed-wip, api-plan-7/9/10/11/12/13/14/17.
+- Not in git: the pdf1 stash (anomaly and remedy PDFs) and the video assets.
+
+Read first
+1. LEDGER.md sections 22, 23, 23a-23d: the owner's verdict and the Monday list.
+2. docs/design/2026-11-27-owner-verdict.md: points 1 to 24, the contract.
+3. docs/demo/ (click script, cheatsheet, mobile checklist, render plan).
+
+Known gaps (Monday list)
+- Bell items "bank details to fix" open Review instead of Fix.
+- GM "Sign off October pay" is aria-disabled with no visual cue.
+- Item pages with history and next steps, sign-in, signing chains, HR Home
+  board, org chart and grades, schedules and Operations, messages, expiry
+  feed, real PDFs, dead-click fixers (dc1-dc3), expense routing.
+- Real Safari testing and Arabic native review. Video is paused.
+
+Rules (the owner's, non-negotiable)
+- Push only to claude/quirky-wozniak-b7xkvr (wip branches excepted). Never
+  open a pull request unless the owner says "open the pull request".
+- Laptop first, phone second. Use parallel agents. Text-only short updates.
+- Render: touch only hr-payroll-* resources, never manar-erp. Deploys are
+  manual (trigger_deploy, service srv-dc3urhajnfac73avp20g) and only after a
+  full gate: typecheck, pnpm lines, pnpm test, e2e, hidden-amount leak scan,
+  headline numbers, vendor-name and overclaim grep.
+- British spelling; ink, paper and grey only; 80-character lines; type
+  tokens 12/13/15/17/22/28/56.
+- Never name the vendor Keka on screens. The client is "the bank". No
+  compliance or regulator claims. Decisions are "sign off / book / decline",
+  never "approved". UAE-national pension stays "Not computed". IT sees no
+  pay; Hide amounts masks everywhere. Arabic stays hidden.
+- Headline numbers must not change: net 933,730.94; gross 938,680.94; file
+  908,430.94 with 25,300.00 held; Oct vs Sep -19,669.06; leaver settlement
+  191,702.27; HR "Waiting for a decision" 4.
+- Record every decision in LEDGER.md. Never ask for passwords or tokens.
+
+---
+
 Read this first. Keep it current: update it in the same commit as any change
 of state. Last updated: 2026-11-26 (demo build: merges, mobile stage and coverage 3 done).
 
