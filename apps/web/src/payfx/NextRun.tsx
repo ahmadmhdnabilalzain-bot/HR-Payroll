@@ -1,10 +1,11 @@
-import { use, useMemo } from "react";
+import { useMemo } from "react";
+import { fils } from "@payroll/engine";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Money } from "../ui/Money";
 import { fxItems, type FxItem } from "./effects";
 import type { NextPerson, NextRun, PayFx } from "./engine";
-import { loadPayFx } from "./load";
+import { loadPayFx, payfxIfLoaded } from "./load";
 import s from "./payfx.module.css";
 
 /**
@@ -13,15 +14,23 @@ import s from "./payfx.module.css";
  * a loan or advance, a recovered fine. The payslips come from the
  * same engine as every other payslip (payfx/engine.ts).
  */
-export function useNextRun(): { fx: PayFx; items: FxItem[]; next: NextRun } {
-  const fx = use(loadPayFx());
+export function useNextRun(): { fx: PayFx | null; items: FxItem[];
+  next: NextRun } {
+  // main.tsx loads the engine before the first screen; a test that did
+  // not sees an empty next run and starts the load.
+  const fx = payfxIfLoaded();
+  if (fx === null) void loadPayFx();
   const { state } = useDemo();
-  const items = useMemo(() => fxItems(state, fx.ctx),
+  const items = useMemo(() => fx === null ? [] : fxItems(state, fx.ctx),
     [state.catAsks, state.askMarks, state.payRequests, state.decided,
       state.fineDecisions, state.bonusRuns, fx]);
-  const next = useMemo(() => fx.nextRun(items), [fx, items]);
+  const next = useMemo(() => fx === null ? EMPTY : fx.nextRun(items),
+    [fx, items]);
   return { fx, items, next };
 }
+
+const EMPTY: NextRun = { month: "", people: [], baseNet: fils(0n),
+  net: fils(0n), payments: fils(0n), taken: fils(0n) };
 
 function Lines(p: { person: NextPerson }) {
   const { t } = useLocale();
