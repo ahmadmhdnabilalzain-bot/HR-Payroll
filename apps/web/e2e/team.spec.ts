@@ -41,7 +41,7 @@ info) => {
   await page.getByRole("button", { name: /HR manager/ }).click();
   await page.getByRole("menuitemradio", { name: /General manager/ }).click();
   await page.getByRole("button", { name: "Confirm employment" }).click();
-  await expect(page.getByText(/Khalid Al Nuaimi, General manager/))
+  await expect(page.getByText(/Khalid Al Nuaimi, General manager/).first())
     .toBeVisible();
   await page.getByRole("button", { name: "Undo", exact: true }).first()
     .click();

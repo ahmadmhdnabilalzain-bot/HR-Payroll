@@ -99,7 +99,7 @@ test("list rows and approval cards carry the grade", async ({ page }) => {
 test("the profile is a hub with a tab per part", async ({ page }) => {
   await page.goto("/#/people/emp-016");
   const views = page.locator("[data-profile-views]");
-  await expect(views.getByRole("link")).toHaveCount(8);
+  await expect(views.getByRole("link")).toHaveCount(9);
   await views.getByRole("link", { name: "Job and grade" }).click();
   await expect(page).toHaveURL(/#\/people\/emp-016\/job$/);
   await expect(page.locator("[data-reporting]")).toBeVisible();
