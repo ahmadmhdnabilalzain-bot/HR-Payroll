@@ -343,7 +343,8 @@ S 256 to 260 (outbox worker), S 271 to 272 (month-end accruals), S 308
 to 311 (settlement at period end) assume background execution.
 `packages/api/src/jobs/jobs.ts` runs jobs "once per `main.ts jobs` call"
 from an external scheduler; none is set up (`main.ts` line 42, Ruling 3).
-A worker has no tenant, so RLS hides every row; existing jobs use `SECURITY DEFINER` functions
+A worker has no tenant, so RLS hides every row; existing jobs use
+`SECURITY DEFINER` functions
 (1310, 1313). Specify the job, the definer function that lists companies
 with pending events, the per-company `withTenant` loop, idempotent retry,
 a visible "posting delayed" state, and the owner item for the scheduler.
