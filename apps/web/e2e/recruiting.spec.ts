@@ -176,7 +176,8 @@ test("an employee refers a candidate and follows only their own",
       .toBeVisible();
     await expect(main(page)).toContainText("proposal only");
     await go(page, "#/people/recruiting/board");
-    await expect(page.getByText(/for someone else|outside your view|for HR/i).first())
+    await expect(page.getByText(/for someone else|outside your view|for HR/i)
+      .first())
       .toBeVisible();
   });
 

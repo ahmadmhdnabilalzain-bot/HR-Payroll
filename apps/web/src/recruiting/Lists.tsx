@@ -38,8 +38,8 @@ export function Requisitions() {
       lede="Open positions from the hiring requests, with the job post and
         the pipeline."
       back={{ label: "Recruiting", href: hubHref() }}
-      summary={[]} rowKey={(r) => r.key} rowHref={(r) => itemHref("rec-requisition",
-        r.key)}
+      summary={[]} rowKey={(r) => r.key}
+      rowHref={(r) => itemHref("rec-requisition", r.key)}
       searchText={(r) => `${r.title} ${r.departmentText} ${r.key}`}
       segments={[{ id: "open", label: "Open", match: (r) =>
         r.status === "open" }, { id: "hold", label: "On hold",

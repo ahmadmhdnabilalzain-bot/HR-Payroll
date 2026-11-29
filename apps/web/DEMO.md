@@ -1506,3 +1506,35 @@ monitor". Built on the request catalogue; no parallel machinery.
   need people data that the store's start state does not have). The
   demo clock does not advance, so an automatic reminder only shows as a
   date. Technicians other than the systems engineer are names only.
+
+## Deeper recruiting (`src/recruiting/`, spec in docs/specs)
+
+Demo scene, in memory (24c). Reached from People, Recruiting
+(`#/people/recruiting[/board|interviews|offers|reports|requisitions|
+pool|referrals]`); records open on the shared item page, types
+`rec-requisition`, `rec-candidate`, `rec-interview`, `rec-offer`,
+`rec-reminder` (the working panels are `recruiting/panels/`).
+- **State:** one append-only log, action `{ type: "rec", op }`
+  (`demo/recruiting-state.ts`, views folded in `recruiting/log.ts`).
+  Stage and offer status of seeded records stay in `moveSteps`
+  (`stage:`, `offer:`), so the old boards agree. Data:
+  `packages/demo-data/src/wpr-recruiting.ts`.
+- **Counts:** only session steps reach Home (tasks, notes); seeded late
+  feedback sits under the page's own counter "Hiring". "Waiting for a
+  decision" (HR 4) and open tasks (HR 13, GM 9) are unchanged
+  (`tests/unit/recruiting.test.ts`).
+- **Fairness and access:** no ranking by a model; "Order by weighted
+  score" shows its basis; a person moves and decides, with a reason from
+  a fixed list. Nationality, pay asked and contact: HR and GM only.
+  Interviewers see the other scorecards only after filing their own. IT
+  and employee see no candidate (the employee refers and sees only their
+  own referrals).
+- **Offers:** pay from grade and step, band check blocks pay outside the
+  band, probation and notice from the engine, chain through the catalogue
+  resolver with the hiring manager as subject (HR manager; GM above AED
+  30,000.00 a month, a setting in the seed). Messages to candidates are
+  prepared, "not sent". Posting outside the bank is a disabled seam.
+- **Limits:** CV files are names; calendars are the staff schedules (six
+  weeks) plus bookings made here; Emiratisation target and retention are
+  settings, not findings; the lists' summary band is off (the template's
+  band fails axe on every short list).

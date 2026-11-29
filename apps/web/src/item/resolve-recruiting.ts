@@ -40,7 +40,8 @@ export const recRequisition: Resolver = (c, id) => {
       "Publish it inside the bank.", "Move candidates along the board."],
     fix: { kind: "rec", item: "rec-requisition", id },
     record: { href: hrefOf("people", "hiring", "requests", r.request.id),
-      label: "Open the hiring request" }, pay: false, facts: r.signedOffIso === null ? []
+      label: "Open the hiring request" }, pay: false,
+    facts: r.signedOffIso === null ? []
       : [{ label: "Signed off", value: `Request ${r.request.number}`,
         iso: r.signedOffIso }] };
 };
@@ -131,7 +132,8 @@ export const recOffer: Resolver = (c, id) => {
     fix: { kind: "rec", item: "rec-offer", id },
     record: o.seeded ? { href: hrefOf("people", "moves", "offers", id),
       label: "Open the offer letter page" } : { href: here("offers"),
-      label: "All offers" }, pay: true, facts: [{ label: "Prepared", value: o.number,
+      label: "All offers" }, pay: true,
+    facts: [{ label: "Prepared", value: o.number,
       iso: o.preparedOn }] };
 };
 
