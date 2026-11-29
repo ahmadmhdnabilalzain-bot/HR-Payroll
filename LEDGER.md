@@ -2279,3 +2279,72 @@ Owner: "for the demo only we use neon and render".
   database are deployed there yet.
 - Nothing is created, changed or deleted in the owner's Neon or Render
   accounts without the owner saying so; no passwords or tokens in chat.
+
+## 24al. Live error monitoring and uptime routes (2026-11-29)
+
+Owner decision: live error reports go to a Sentry-compatible backend,
+GlitchTip self-hosted in a UAE cloud region preferred, Sentry cloud the
+fallback; one DSN setting switches it; one project and release tag per
+client repository. Reports must never carry pay or personal data (the
+backend may be a third party, some clients are banks).
+
+**Owner ruling: the owner does not review pull requests** (not an IT
+expert, cannot add to a review). No step asks the owner to review or
+approve a pull request. The fix session is the checker: it reproduces,
+fixes on a branch, runs that client's tests, has an independent
+reviewer agent and the advisor check the diff, and merges to that
+client repository's fix branch only if all pass. Deploying to a live
+client system is NOT automatic until the owner authorises a written
+policy; the runbook holds "deploy policy: pending owner authorisation"
+with the proposed conditions (tests pass, independent check passes,
+automatic rollback available, never for pay computation or file
+generation). If the session cannot fix it (cannot reproduce, tests
+fail, change touches pay maths, needs client data) it stops, changes
+nothing, and the scheduled task emails the owner a plain-language
+summary; the owner then opens a session and says "fix it".
+
+**Built and tested.**
+- `packages/monitor` (`@payroll/monitor`, Sentry SDKs pinned at
+  11.20.0, the npm latest on 2026-11-29). Off unless a DSN is set.
+  Settings: dsn, environment, release, tenant tag, error sample rate
+  (1), tracing rate (0). Event builder copies an allowlist, never
+  removes from the SDK's event; breadcrumbs, replay, console and
+  network capture are off; a scrubber failure drops the event; user id
+  is a 16-digit SHA-256 prefix; route is a pattern.
+- Sentry SDK 11 has no `sendDefaultPii`; its `dataCollection` block
+  (all off) replaces it. The owner's "sendDefaultPii false" is met by
+  that block.
+- API: `reportServerError` in `app.ts` `onError` for status 500 and up
+  (one import and one call); `initServerMonitor` and `withHealth` in
+  `main.ts`. `GET /healthz` and `GET /readyz` answer before the app
+  (outside the contract table, which the conformance test fixes);
+  `/readyz` queries the database at most once per 5 seconds.
+- Web: `apps/web/src/monitor/init.ts` and one call in `main.tsx`;
+  the app's `maskMoney` runs first on messages.
+- Tests: monitor package 36, API monitor file 9, web 4. Existing API
+  `conformance`, `errors` and `security-headers` files still pass.
+  `pnpm lines`, `pnpm lines:test` (21) and `pnpm typecheck` pass. A
+  mutation check (email replacement disabled) made 4 tests fail.
+
+**Found while reading GlitchTip's install page (2026-11-29).** Its
+defaults delete data: 90 day retention and deletion of expired
+cold-storage files. That conflicts with 24ak. The runbook says to turn
+on cold storage, disable cold-file cleanup and raise the retention
+values; the highest accepted retention value was not checked, so a test
+install must confirm nothing expires.
+
+**Only described, not run.** GlitchTip install, UAE region (AWS
+me-central-1, Azure UAE North; names from the owner's brief, not
+checked), retention, per-client projects, alert channels, uptime
+monitors, source maps, the alert to session to email chain (including
+how an alert reaches the scheduled task; no relay and no read token
+exist), the scheduled-task notification email. No end to end run with a
+simulated alert. No send to a real server. No DSN, key or token was
+requested or used.
+
+**Residuals.** Bare lower-case names in unquoted message text cannot
+be recognised; short one or two digit numbers survive; jobs and CLI
+commands do not report; the compose file in `deploy/` must pass the
+`MONITOR_*` names (not edited); the web host's CSP must allow the
+monitor host; `pnpm-lock.yaml` changed (new package and two SDKs); the full
+API and web suites were not run, only the files named above.
