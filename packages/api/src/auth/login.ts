@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import type { LoginRequest, LoginResponse, Me } from "@payroll/contract";
 import type { Db } from "../db/db";
 import type { HandlerDeps } from "../deps";
@@ -76,6 +77,9 @@ export async function passwordCheck(tx: Db, deps: HandlerDeps, u: UserRow,
   if (u.password_hash !== null &&
     await verifyPassword(password, u.password_hash)) return "ok";
   await recordFailure(tx, deps, u.id);
+  if (u.failed_logins + 1 >= MAX_FAILED_LOGINS) {
+    deps.log({ event: "auth.account-locked", userId: u.id });
+  }
   return "fail";
 }
 
@@ -109,32 +113,70 @@ export const TOTP_DELAY_BASE_MS = 30_000;
 /** The longest the delay grows to: short, so it cannot become a lock. */
 export const TOTP_DELAY_MAX_MS = 5 * 60_000;
 
+/** A count older than this (no counted attempt since) is forgotten. */
+export const TOTP_DECAY_MS = 60 * 60_000;
+/** Networks remembered per account as trusted for the code delay. */
+const TRUSTED_NETS = 5;
+
+/** A one-way key for (account, network); the network is never stored. */
+const netKey = (userId: string, net: string) => createHash("sha256")
+  .update(`${userId}|${net}`).digest("base64url").slice(0, 22);
+
 /**
  * A code check with a delay that holds from every address. The count
  * is kept in the database and only grows after the password was
- * right, so a stranger cannot start it; a thief who has the password
- * can delay the real user's code sign-ins by at most five minutes, and
- * cannot guess faster than the delay allows. A code tried during the
- * delay is not looked at, right or wrong. Success resets the count.
+ * right, so a stranger cannot start it. The attempt is counted first,
+ * in one UPDATE that also refuses during a delay (the row lock makes
+ * parallel attempts, here or at the SSO callback, queue and count one
+ * by one); a code tried during the delay is not looked at, right or
+ * wrong. Bounds: one delay is at most five minutes; a count is
+ * forgotten after a quiet hour; a network that signed in with a code
+ * before (the last five) is not held by the delay, so the real user
+ * is not shut out by someone who has the password (that network is
+ * still limited by the per-(account, address) delay in
+ * auth-throttle.ts). Success resets the count and remembers the
+ * network. Starting a delay is logged.
  */
 export async function totpAttempt(tx: Db, deps: HandlerDeps, u: UserRow,
-  code: string): Promise<boolean> {
-  const now = deps.now().getTime();
-  if (u.totp_delay_until != null && Date.parse(u.totp_delay_until) > now) {
+  code: string, net: string): Promise<boolean> {
+  const key = netKey(u.id, net);
+  const trusted = (u.totp_trusted_nets ?? []).includes(key);
+  const now = deps.now().toISOString();
+  if (!trusted) {
+    const decayed = `(totp_failed_at IS NULL OR totp_failed_at <
+      $3::timestamptz - $6::numeric * interval '1 millisecond')`;
+    const [row] = await tx.query<{ totp_failures: number }>(
+      `UPDATE users SET
+         totp_failures = CASE WHEN ${decayed} THEN 0 ELSE totp_failures
+           END + 1,
+         totp_failed_at = $3::timestamptz,
+         totp_delay_until = CASE WHEN (CASE WHEN ${decayed} THEN 0
+             ELSE totp_failures END) + 1 >= $2
+           THEN $3::timestamptz + LEAST($4::numeric, $5::numeric *
+             power(2, (CASE WHEN ${decayed} THEN 0 ELSE totp_failures
+               END) + 1 - $2)) * interval '1 millisecond'
+           ELSE NULL END
+       WHERE id = $1 AND (totp_delay_until IS NULL
+         OR totp_delay_until <= $3::timestamptz)
+       RETURNING totp_failures`,
+      [u.id, TOTP_FREE_FAILURES, now, TOTP_DELAY_MAX_MS,
+        TOTP_DELAY_BASE_MS, TOTP_DECAY_MS]);
+    if (row === undefined) return false;
+    if (row.totp_failures >= TOTP_FREE_FAILURES) {
+      deps.log({ event: "auth.totp-delay-started", userId: u.id,
+        failures: row.totp_failures });
+    }
+  }
+  if (!(u.mfa_enrolled && await consumeTotp(tx, deps, u, code))) {
     return false;
   }
-  if (u.mfa_enrolled && await consumeTotp(tx, deps, u, code)) {
-    await tx.query("UPDATE users SET totp_failures = 0, " +
-      "totp_delay_until = NULL WHERE id = $1", [u.id]);
-    return true;
-  }
-  const n = (u.totp_failures ?? 0) + 1;
-  const until = n < TOTP_FREE_FAILURES ? null : new Date(now + Math.min(
-    TOTP_DELAY_MAX_MS, TOTP_DELAY_BASE_MS * 2 ** (n - TOTP_FREE_FAILURES)))
-    .toISOString();
-  await tx.query("UPDATE users SET totp_failures = $2, " +
-    "totp_delay_until = $3 WHERE id = $1", [u.id, n, until]);
-  return false;
+  await tx.query(
+    `UPDATE users SET totp_failures = 0, totp_delay_until = NULL,
+       totp_failed_at = NULL,
+       totp_trusted_nets = (ARRAY[$2::text] ||
+         array_remove(totp_trusted_nets, $2::text))[1:$3::int]
+     WHERE id = $1`, [u.id, key, TRUSTED_NETS]);
+  return true;
 }
 
 type Outcome =
@@ -155,8 +197,8 @@ export interface Net {
  * The database lock is not used here: it belongs to the signed-in
  * checks (`passwordCheck`), because anyone can type a wrong password.
  */
-async function check(tx: Db, deps: HandlerDeps, b: LoginRequest)
-  : Promise<Outcome> {
+async function check(tx: Db, deps: HandlerDeps, b: LoginRequest,
+  net: string): Promise<Outcome> {
   const u = await lockUser(tx, { email: b.email });
   // API key service users never sign in with a password.
   if (u === null || u.kind === "service" || u.password_hash === null) {
@@ -166,7 +208,8 @@ async function check(tx: Db, deps: HandlerDeps, b: LoginRequest)
   if (!await verifyPassword(b.password, u.password_hash)) {
     return { kind: "fail", userId: u.id };
   }
-  if (b.totp !== undefined && !await totpAttempt(tx, deps, u, b.totp)) {
+  if (b.totp !== undefined && !await totpAttempt(tx, deps, u, b.totp,
+    net)) {
     return { kind: "fail", userId: u.id };
   }
   await tx.query("UPDATE users SET failed_logins = 0, locked_until = NULL" +
@@ -197,7 +240,7 @@ export async function verifyCredentials(enter: Enter, deps: HandlerDeps,
     throw credentialError("fail");
   }
   const out = await enter({ companyId: null, userId: null },
-    (tx) => check(tx, deps, b));
+    (tx) => check(tx, deps, b, net.ip));
   if (out.kind === "ok") {
     pairCleared(deps, b.email, net.ip);
     return out;

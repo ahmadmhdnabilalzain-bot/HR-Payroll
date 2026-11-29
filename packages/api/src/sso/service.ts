@@ -4,7 +4,7 @@ import type {
   SsoStartRequest,
 } from "@payroll/contract";
 import { userById } from "../auth/accounts";
-import { signedIn, totpAttempt } from "../auth/login";
+import { lockUser, signedIn, totpAttempt } from "../auth/login";
 import { findSession } from "../auth/session";
 import type { SsoProvider } from "../channels/ports";
 import type { ReqCtx } from "../http/context";
@@ -87,14 +87,16 @@ async function bearerUser(ctx: ReqCtx): Promise<string | null> {
 async function session(ctx: ReqCtx<SsoCallbackRequest>, userId: string,
   p: SsoProvider, org: string | null): Promise<LoginResponse> {
   const out = await ctx.enter({ companyId: null, userId }, async (tx) => {
-    const u = (await userById(tx, userId))!;
+    // Locked, so parallel callbacks for one user count one by one.
+    const u = (await lockUser(tx, { id: userId }))!;
     // A locked or service account gets the same answer as no link.
     const locked = u.locked_until !== null &&
       Date.parse(u.locked_until) > ctx.deps.now().getTime();
     if (locked || u.kind === "service") throw new ApiError("SSO_NOT_LINKED");
     let mfa = false;
     if (ctx.body.totp !== undefined) {
-      mfa = await totpAttempt(tx, ctx.deps, u, ctx.body.totp);
+      mfa = await totpAttempt(tx, ctx.deps, u, ctx.body.totp,
+        ctx.clientIp);
       // Review M3: counted (a delay), committed before the 401.
       if (!mfa) return null;
     }

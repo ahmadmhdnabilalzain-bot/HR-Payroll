@@ -1,6 +1,8 @@
 import { expect, it } from "vitest";
 import { appendAudit } from "../../src/audit/audit";
 import { verifyChain } from "../../src/audit/audit";
+import { userById } from "../../src/auth/accounts";
+import { totpAttempt } from "../../src/auth/login";
 import { withTenant } from "../../src/db/tenant";
 import {
   call,
@@ -41,6 +43,25 @@ export function pgConcurrencyCases(open: () => Promise<DbPair>): void {
       .toBe(15);
     expect((await login(ctx.app, a.email, PASSWORD)).status).toBe(401);
   });
+
+  it("20 parallel wrong codes: 5 counted, the rest refused by the delay",
+    async () => {
+      const ctx = await makeApp({ db: (await open()).db });
+      const a = await signup(ctx.app, "totprace");
+      await enrolOnly(ctx.app, ctx.clock, a.token);
+      // As the SSO callback loads it: no row lock before the attempt.
+      const rs = await Promise.all(Array.from({ length: 20 }, () =>
+        withTenant(ctx.deps.db, { companyId: null, userId: a.userId },
+          async (tx) => totpAttempt(tx, ctx.deps, (await userById(tx,
+            a.userId))!, "000000", "203.0.113.0"))));
+      expect(rs.every((x) => x === false)).toBe(true);
+      const [u] = await withTenant(ctx.deps.db, { companyId: null,
+        userId: null }, (tx) => tx.query<{ totp_failures: number;
+        totp_delay_until: string | null }>("SELECT totp_failures, " +
+        "totp_delay_until FROM users WHERE id = $1", [a.userId]));
+      expect(u!.totp_failures).toBe(5);
+      expect(u!.totp_delay_until).not.toBeNull();
+    });
 
   it("one TOTP code sent twice at once signs in once", async () => {
     const ctx = await makeApp({ db: (await open()).db });

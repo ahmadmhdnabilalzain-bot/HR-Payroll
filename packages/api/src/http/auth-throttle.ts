@@ -6,8 +6,10 @@ import { ApiError } from "./errors";
  * Throttling for the public sign-in endpoints (signup, login,
  * accept-invite). Counters live in this process's memory, per app,
  * keyed by its keyring object: a restart, or a second process, starts
- * afresh (a shared store is later work; the limits below are the
- * floor, not a promise).
+ * afresh. This is the documented fallback; a shared store with TTLs
+ * (the database) is open work. The one counter that must hold from
+ * every address, the wrong-code delay, is in the database
+ * (auth/login.ts, `totpAttempt`).
  *
  * Two rules matter more than the numbers:
  * - A stranger must not be able to lock the real user out. Wrong
@@ -31,7 +33,7 @@ export interface AuthLimits {
   maxDelayMs: number;
   /** Failed sign-ins on one account in an hour that raise an alert. */
   accountAlertFailures: number;
-  /** Most keys held in memory per table; a full table refuses new ones. */
+  /** Most keys held in memory per table (see `Table`). */
   maxKeys: number;
 }
 
@@ -50,21 +52,65 @@ export const PRODUCTION_AUTH_LIMITS: AuthLimits = {
 const MINUTE = 60_000;
 const FAIL_WINDOW = 15 * MINUTE;
 const HOUR = 60 * MINUTE;
-/**
- * Bounds memory under a flood of distinct keys. A live entry is never
- * evicted to make room (that would hand an attacker a way to reset
- * their own count): when the table is full of live entries a new key
- * is refused with 429, until entries expire.
- */
-const MAX_KEYS = 100_000;
+/** A shared bucket takes this many times a single key's limit. */
+const COARSE = 50;
 
-interface Window { start: number; n: number }
+/** A fixed window: its own span, and the limit it counts against. */
+interface Window { start: number; n: number; span: number; max: number }
 interface Pair { count: number; until: number; last: number }
+
+/**
+ * One table per kind of key, each bounded. When a table is full:
+ * expired entries go first, then the oldest entry that is not
+ * currently refusing anyone (`hot`). Entries that are refusing a
+ * caller are never evicted, so an attacker cannot reset their own
+ * count by flooding. If every entry is hot, the caller is told there
+ * is no room and falls back to a coarse shared bucket (windows) or
+ * to the address limit alone (pairs): an unrelated new caller is
+ * never refused just because the table is full.
+ */
+class Table<V> {
+  readonly m = new Map<string, V>();
+  constructor(private readonly expired: (v: V, now: number) => boolean,
+    private readonly hot: (v: V, now: number) => boolean) {}
+
+  get(key: string): V | undefined {
+    return this.m.get(key);
+  }
+
+  put(key: string, v: V, now: number, max: number): boolean {
+    if (this.m.size >= max) {
+      for (const [k, x] of this.m) {
+        if (this.expired(x, now)) this.m.delete(k);
+      }
+    }
+    if (this.m.size >= max) {
+      for (const [k, x] of this.m) {
+        if (!this.hot(x, now)) {
+          this.m.delete(k);
+          break;
+        }
+      }
+    }
+    if (this.m.size >= max) return false;
+    this.m.set(key, v);
+    return true;
+  }
+}
+
+const windowTable = () => new Table<Window>(
+  (w, now) => now - w.start >= w.span, (w) => w.n >= w.max);
 
 class State {
   max = PRODUCTION_AUTH_LIMITS.maxKeys;
-  readonly windows = new Map<string, Window>();
-  readonly pairs = new Map<string, Pair>();
+  readonly ipRate = windowTable();
+  readonly ipFail = windowTable();
+  readonly ipSignup = windowTable();
+  readonly acct = windowTable();
+  readonly pairs = new Table<Pair>(
+    (p, now) => now - p.last > FAIL_WINDOW && p.until <= now,
+    (p, now) => p.until > now);
+  readonly coarse = new Map<string, Window>();
 }
 
 const states = new WeakMap<object, State>();
@@ -87,28 +133,36 @@ const digest = (text: string) => createHash("sha256")
   .update(text.normalize("NFKC").trim().toLowerCase()).digest("base64url")
   .slice(0, 22);
 
-/** Drops expired entries; true when there is room for a new key. */
-function room<V>(m: Map<string, V>, max: number,
-  expired: (v: V) => boolean): boolean {
-  if (m.size < max) return true;
-  for (const [k, v] of m) if (expired(v)) m.delete(k);
-  return m.size < max;
-}
-
-/** Counts into a fixed window; seconds to wait when over `max`. */
-function windowHit(s: State, key: string, now: number, span: number,
-  max: number, count = true): number | null {
-  const w = s.windows.get(key);
+/**
+ * Counts into a fixed window (the window's own span, its own limit);
+ * seconds to wait when over, else null. `count` false only looks.
+ */
+function windowHit(s: State, t: Table<Window>, key: string, now: number,
+  span: number, max: number, count = true): number | null {
+  let w = t.get(key);
   if (w === undefined || now - w.start >= span) {
     if (!count) return null;
-    if (w === undefined && !room(s.windows, s.max,
-      (x) => now - x.start >= HOUR)) return 60;
-    s.windows.set(key, { start: now, n: 1 });
-    return null;
+    w = { start: now, n: 0, span, max };
+    if (!t.put(key, w, now, s.max)) return coarseHit(s, now, span, max);
   }
   if (w.n >= max) return Math.max(1, Math.ceil((w.start + span - now) /
     1000));
   if (count) w.n++;
+  return null;
+}
+
+/** The shared bucket for callers a full table has no room for. */
+function coarseHit(s: State, now: number, span: number, max: number)
+  : number | null {
+  const id = `${span}:${max}`;
+  let w = s.coarse.get(id);
+  if (w === undefined || now - w.start >= span) {
+    w = { start: now, n: 0, span, max: max * COARSE };
+    s.coarse.set(id, w);
+  }
+  if (w.n >= w.max) return Math.max(1, Math.ceil((w.start + span - now) /
+    1000));
+  w.n++;
   return null;
 }
 
@@ -129,10 +183,11 @@ export function gateIp(deps: HandlerDeps, ip: string, gate: Gate): void {
   const s = stateOf(deps);
   const now = deps.now().getTime();
   const l = limitsOf(deps);
-  const over = windowHit(s, `ip:${gate}:${ip}`, now, MINUTE,
-    l.perIpPerMinute) ?? windowHit(s, `ipf:${ip}`, now, FAIL_WINDOW,
+  const over = windowHit(s, s.ipRate, `${gate}:${ip}`, now, MINUTE,
+    l.perIpPerMinute) ?? windowHit(s, s.ipFail, ip, now, FAIL_WINDOW,
     l.perIpFailures, false) ?? (gate === "signup"
-    ? windowHit(s, `ips:${ip}`, now, HOUR, l.signupPerIpPerHour) : null);
+    ? windowHit(s, s.ipSignup, ip, now, HOUR, l.signupPerIpPerHour)
+    : null);
   if (over !== null) {
     deps.log({ event: "auth.ip-throttled", gate, ip });
     refuse(over);
@@ -143,7 +198,13 @@ export function gateIp(deps: HandlerDeps, ip: string, gate: Gate): void {
 export function ipFailed(deps: HandlerDeps, ip: string): void {
   const s = stateOf(deps);
   const now = deps.now().getTime();
-  windowHit(s, `ipf:${ip}`, now, FAIL_WINDOW, Number.MAX_SAFE_INTEGER);
+  const max = limitsOf(deps).perIpFailures;
+  const w = s.ipFail.get(ip);
+  if (w !== undefined && now - w.start < FAIL_WINDOW) {
+    w.n++;
+    return;
+  }
+  windowHit(s, s.ipFail, ip, now, FAIL_WINDOW, max);
 }
 
 const delayOf = (l: AuthLimits, count: number) =>
@@ -154,21 +215,23 @@ const delayOf = (l: AuthLimits, count: number) =>
  * password is looked at, so a burst of parallel guesses is bounded.
  * True when the pair is in a delay: the caller answers exactly as it
  * does for a wrong password. The counter resets on a success
- * (`pairCleared`) or after 15 quiet minutes.
+ * (`pairCleared`) or after 15 quiet minutes. When the table is full
+ * of pairs that are all in a delay, a new pair is not tracked (the
+ * address limit still applies to it).
  */
 export function pairHeld(deps: HandlerDeps, email: string, ip: string)
   : boolean {
   const s = stateOf(deps);
   const l = limitsOf(deps);
   const now = deps.now().getTime();
-  const idle = (p: Pair) => now - p.last > FAIL_WINDOW && p.until <= now;
   const key = `${digest(email)}|${ip}`;
   let p = s.pairs.get(key);
-  if (p === undefined || idle(p)) {
-    // Only an idle entry is ever dropped; a full table refuses.
-    if (p === undefined && !room(s.pairs, l.maxKeys, idle)) refuse(60);
-    p = { count: 0, until: 0, last: now };
-    s.pairs.set(key, p);
+  if (p === undefined || (now - p.last > FAIL_WINDOW && p.until <= now)) {
+    const fresh: Pair = { count: 0, until: 0, last: now };
+    if (!s.pairs.put(key, fresh, now, s.max)) {
+      if (p === undefined) return false;
+    }
+    p = fresh;
   }
   if (p.until > now) return true;
   p.count++;
@@ -180,7 +243,7 @@ export function pairHeld(deps: HandlerDeps, email: string, ip: string)
 /** The right password: forget the guesses from this address. */
 export function pairCleared(deps: HandlerDeps, email: string, ip: string)
   : void {
-  stateOf(deps).pairs.delete(`${digest(email)}|${ip}`);
+  stateOf(deps).pairs.m.delete(`${digest(email)}|${ip}`);
 }
 
 /**
@@ -193,14 +256,11 @@ export function accountFailed(deps: HandlerDeps, userId: string,
   const s = stateOf(deps);
   const now = deps.now().getTime();
   const l = limitsOf(deps);
-  const key = `acct:${userId}`;
-  let w = s.windows.get(key);
+  let w = s.acct.get(userId);
   if (w === undefined || now - w.start >= HOUR) {
+    w = { start: now, n: 0, span: HOUR, max: Number.MAX_SAFE_INTEGER };
     // The alert is best effort: with no room it is skipped.
-    if (w === undefined && !room(s.windows, s.max,
-      (x) => now - x.start >= HOUR)) return;
-    w = { start: now, n: 0 };
-    s.windows.set(key, w);
+    if (!s.acct.put(userId, w, now, s.max)) return;
   }
   w.n++;
   if (w.n === l.accountAlertFailures) {

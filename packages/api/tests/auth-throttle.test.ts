@@ -328,33 +328,49 @@ describe("addresses are grouped by network", () => {
   });
 });
 
-describe("a full table refuses, it does not forget", () => {
-  it("live (account, address) entries are kept and new keys get 429",
-    async () => {
-      const ctx = await makeApp({ trustProxyHops: 1,
-        authLimits: { maxKeys: 6 } });
-      const a = await signup(ctx.app, "evict");
-      // The attacker is delayed at one address.
-      for (let i = 0; i < 5; i++) await login(ctx, "192.0.2.80", a.email,
-        WRONG);
-      // Flood of fresh keys fills the tables.
-      let refused = 0;
-      for (let i = 0; i < 20; i++) {
-        const r = await login(ctx, `203.0.113.${i + 1}`, `u${i}@example.com`,
+describe("a full table keeps delayed entries and still serves new callers",
+  () => {
+    it("a flood of fresh keys neither frees the attacker nor blocks others",
+      async () => {
+        const ctx = await makeApp({ trustProxyHops: 1,
+          authLimits: { maxKeys: 6 } });
+        const a = await signup(ctx.app, "evict");
+        // The attacker is delayed at one address.
+        for (let i = 0; i < 5; i++) await login(ctx, "192.0.2.80", a.email,
           WRONG);
-        if (r.status === 429) refused++;
-      }
-      expect(refused).toBeGreaterThan(0);
-      // The delayed entry was not evicted to make room: still held.
-      const again = await login(ctx, "192.0.2.80", a.email);
-      expect([401, 429]).toContain(again.status);
-      expect(again.status === 401 || again.status === 429).toBe(true);
-      ctx.clock.advance(2 * 60 * 60_000);
-      // Old entries have expired; the table has room again.
-      expect((await login(ctx, "203.0.113.250", a.email)).status).toBe(200);
-    });
+        // Flood: far more keys than the tables hold.
+        for (let i = 0; i < 40; i++) {
+          const r = await login(ctx, `203.0.113.${i + 1}`,
+            `u${i}@example.com`, WRONG);
+          expect(r.status).toBe(401);
+        }
+        // A fresh, legitimate address still signs in.
+        expect((await login(ctx, "198.51.100.77", a.email)).status)
+          .toBe(200);
+        // The delayed entry was not evicted to make room.
+        ctx.logs.length = 0;
+        expect((await login(ctx, "192.0.2.80", a.email)).status).toBe(401);
+        expect(ctx.logs.filter((l) => l.event === "auth.login-held"))
+          .toHaveLength(1);
+      });
 
-  it("the address window of a new caller does not exist before the gate",
+    it("with every entry hot, new callers share a coarse bucket, not a 429",
+      async () => {
+        const ctx = await makeApp({ trustProxyHops: 1,
+          authLimits: { maxKeys: 3, perIpPerMinute: 1 } });
+        const a = await signup(ctx.app, "hot");
+        // Three addresses at their limit make every entry hot.
+        for (let i = 1; i <= 3; i++) {
+          await login(ctx, `192.0.2.${i}`, a.email);
+          await login(ctx, `192.0.2.${i}`, a.email);
+        }
+        expect((await login(ctx, "198.51.100.1", a.email)).status)
+          .toBe(200);
+      });
+  });
+
+describe("the address gate runs first", () => {
+  it("a refused request makes no (account, address) entry",
     async () => {
       const ctx = await makeApp({ trustProxyHops: 1,
         authLimits: { maxKeys: 4, perIpPerMinute: 1 } });
@@ -421,4 +437,55 @@ describe("wrong codes are delayed from every address", () => {
       expect((await login(ctx, "198.51.100.200", a.email, PASSWORD, code()))
         .status).toBe(200);
     });
+});
+
+describe("the code delay: decay, trusted networks, alerts", () => {
+  async function mfaWorld(name: string) {
+    const ctx = await makeApp({ trustProxyHops: 1 });
+    const a = await signup(ctx.app, name);
+    const m = await enableMfa(ctx.app, ctx.clock, a);
+    return { ctx, a, code: m.code };
+  }
+  const bad = (ctx: Awaited<ReturnType<typeof makeApp>>, ip: string,
+    email: string) => login(ctx, ip, email, PASSWORD, "000000");
+
+  it("a count is forgotten after a quiet hour", async () => {
+    const { ctx, a, code } = await mfaWorld("decay");
+    for (let i = 0; i < 5; i++) await bad(ctx, `192.0.2.${i + 1}`, a.email);
+    ctx.clock.advance(61 * 60_000);
+    // Four more wrong codes start from zero: no delay yet.
+    for (let i = 0; i < 4; i++) await bad(ctx, `192.0.2.${i + 20}`, a.email);
+    expect((await login(ctx, "192.0.2.60", a.email, PASSWORD, code()))
+      .status).toBe(200);
+  });
+
+  it("a network that signed in with a code passes the delay", async () => {
+    const { ctx, a, code } = await mfaWorld("trusted");
+    // The real user signs in with a code from home.
+    ctx.clock.advance(31_000);
+    expect((await login(ctx, "198.51.100.10", a.email, PASSWORD, code()))
+      .status).toBe(200);
+    // Someone with the password guesses codes from elsewhere.
+    for (let i = 0; i < 5; i++) await bad(ctx, `203.0.113.${i + 1}`, a.email);
+    ctx.clock.advance(31_000);
+    await bad(ctx, "203.0.113.20", a.email);
+    ctx.clock.advance(61_000);
+    await bad(ctx, "203.0.113.21", a.email);
+    // A two minute delay is running; the code step has moved on.
+    ctx.clock.advance(31_000);
+    // The delay holds for a new network, not for the trusted one.
+    expect((await login(ctx, "203.0.113.99", a.email, PASSWORD, code()))
+      .status).toBe(401);
+    expect((await login(ctx, "198.51.100.10", a.email, PASSWORD, code()))
+      .status).toBe(200);
+  });
+
+  it("starting a delay is logged as a security event", async () => {
+    const { ctx, a } = await mfaWorld("alert");
+    ctx.logs.length = 0;
+    for (let i = 0; i < 6; i++) await bad(ctx, `192.0.2.${i + 1}`, a.email);
+    expect(ctx.logs.filter((l) => l.event === "auth.totp-delay-started"))
+      .toEqual([expect.objectContaining({ userId: a.userId,
+        failures: 5 })]);
+  });
 });

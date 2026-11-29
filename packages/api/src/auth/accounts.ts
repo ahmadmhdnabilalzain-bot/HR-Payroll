@@ -14,6 +14,7 @@ export interface UserRow {
   /** Wrong codes after the right password; see `totpAttempt`. */
   totp_failures?: number;
   totp_delay_until?: string | null;
+  totp_trusted_nets?: string[];
   /** "service" for API key users (Task 9). */
   kind?: "human" | "service";
 }

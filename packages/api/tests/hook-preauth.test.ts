@@ -50,10 +50,11 @@ describe("the email hook checks its credential before the body", () => {
   });
 });
 
-describe("the WhatsApp hook has a small body cap", () => {
-  it("refuses a large body with 413 before the signature", async () => {
+describe("the WhatsApp hook keeps the default body cap", () => {
+  it("refuses a body over 1 MiB with 413 before the signature",
+    async () => {
     const ctx = await makeApp();
-    const big = "x".repeat(300 * 1024);
+    const big = "x".repeat(1024 * 1024 + 1);
     const r = await ctx.app.request("/v1/hooks/whatsapp", {
       method: "POST", headers: { "content-type": "application/json",
         "content-length": String(big.length) }, body: big });

@@ -283,6 +283,9 @@ describe("SSO with OpenID Connect", () => {
       const m = await enableMfa(ctx.app, ctx.clock, a);
       expect((await sso(ctx, "google", google("g-m3", a.email),
         { link: m.token })).status).toBe(200);
+      // This network signed in with a code above: forget that, so the
+      // delay applies (a trusted network passes it).
+      await db(ctx, "UPDATE users SET totp_trusted_nets = '{}'");
       for (let i = 0; i < 5; i++) {
         const r = await sso(ctx, "google", google("g-m3", a.email),
           { totp: "000000" });
