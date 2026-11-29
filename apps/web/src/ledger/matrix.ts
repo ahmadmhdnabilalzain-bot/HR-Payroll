@@ -11,9 +11,10 @@ import type { Mode } from "./accounts";
  * accounts. Each row is one rule. The pay-run and final-settlement
  * rows are the engine's own built-in rules, and the salary-file and
  * statement rows are its two clearing rules (Appendix B), all read as
- * they are, so the demo and the API post by one list. The expense row is an interface only: the
- * spec gives no account for a claim's category, so the demo posts
- * nothing for a claim until the owner decides that map.
+ * they are, so the demo and the API post by one list. The expense row
+ * is an interface only: the spec gives no account for a claim's
+ * category, so the demo posts nothing for a claim until the owner
+ * decides that map.
  */
 export type EventKey = "pay-run" | "salary-file" | "stmt-match" |
   "final-settlement" | "expense-claim";
