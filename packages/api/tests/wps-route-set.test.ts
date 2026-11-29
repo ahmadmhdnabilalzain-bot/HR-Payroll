@@ -5,8 +5,9 @@ import { addOwner, seedCompany, type Seeded, type SeedUser } from
 import { call, login, makeApp, PASSWORD } from "./helpers/test-app";
 
 /**
- * A company with no profile row has no route chosen: the answer says
- * `unset` (and the log notes it) while it behaves as `required`. An
+ * A company whose route is NULL has none chosen (signup makes the
+ * profile row since 2018, with a NULL route, and version 1): the answer
+ * says `unset` (and the log notes it) while it behaves as `required`. An
  * owner with MFA sets the route; the change is a new config version,
  * which is the one way the guard of migration 2009 lets it through.
  */
@@ -35,9 +36,9 @@ describe("the salary-file route: unset, then chosen", () => {
       expect(ctx.logs).toContainEqual(expect.objectContaining({
         event: "tenant.wps-route.unset", companyId: s.companyId,
         appliedDefault: "required" }));
-      expect(await q(
-        "SELECT 1 FROM tenant_profile WHERE company_id = $1"))
-        .toHaveLength(0);
+      const [p] = await q<{ wps_route: string | null }>(
+        "SELECT wps_route FROM tenant_profile WHERE company_id = $1");
+      expect(p).toEqual({ wps_route: null });
     });
 
   it("only an owner may set it; HR, a manager and an employee may not",
@@ -47,8 +48,9 @@ describe("the salary-file route: unset, then chosen", () => {
         expect(r.status, r.text).toBe(403);
         expect(r.body.error.code).toBe("FORBIDDEN");
       }
+      // Only the version signup wrote.
       expect(await q("SELECT 1 FROM tenant_config_versions " +
-        "WHERE company_id = $1")).toHaveLength(0);
+        "WHERE company_id = $1")).toHaveLength(1);
     });
 
   it("an owner without an MFA session is refused", async () => {
@@ -64,7 +66,7 @@ describe("the salary-file route: unset, then chosen", () => {
     expect(r.body.error.code).toBe("VALIDATION_FAILED");
   });
 
-  it("the owner's first choice creates the profile and version 1",
+  it("the owner's first choice sets the route in version 2 (1 is signup's)",
     async () => {
       const r = await put(s.owner, "excluded");
       expect(r.status, r.text).toBe(200);
@@ -78,14 +80,15 @@ describe("the salary-file route: unset, then chosen", () => {
       const v = await q<{ version: number; parent_id: string | null;
         applied_by: string; digest: string; id: string }>(
         "SELECT * FROM tenant_config_versions WHERE company_id = $1");
-      expect(v).toHaveLength(1);
-      expect(v[0]).toMatchObject({ version: 1, parent_id: null,
+      v.sort((a, b) => a.version - b.version);
+      expect(v).toHaveLength(2);
+      expect(v[1]).toMatchObject({ version: 2, parent_id: v[0]!.id,
         applied_by: s.owner.userId });
-      expect(v[0]!.digest).toMatch(/^sha256-[0-9a-f]{64}$/);
+      expect(v[1]!.digest).toMatch(/^sha256-[0-9a-f]{64}$/);
       const [cur] = await q<{ version_id: string }>(
         "SELECT version_id FROM tenant_config_current " +
         "WHERE company_id = $1");
-      expect(cur!.version_id).toBe(v[0]!.id);
+      expect(cur!.version_id).toBe(v[1]!.id);
       const got = await as(s.hr, "GET", "/v1/company");
       expect(got.body).toMatchObject({ wpsRoute: "excluded",
         wpsRouteState: "set" });
@@ -100,16 +103,16 @@ describe("the salary-file route: unset, then chosen", () => {
       "company.wps-route.set");
     expect(rows).toHaveLength(1);
     expect(rows[0]!.data).toEqual({ from: "unset", to: "excluded",
-      version: 1 });
+      version: 2 });
   });
 
   it("the same value again writes no new version", async () => {
     expect((await put(owner2, "excluded")).status).toBe(200);
     expect(await q("SELECT 1 FROM tenant_config_versions " +
-      "WHERE company_id = $1")).toHaveLength(1);
+      "WHERE company_id = $1")).toHaveLength(2);
   });
 
-  it("a later change is version 2, child of version 1, through the guard",
+  it("a later change is version 3, child of version 2, through the guard",
     async () => {
       const r = await put(owner2, "unconfirmed");
       expect(r.status, r.text).toBe(200);
@@ -117,12 +120,12 @@ describe("the salary-file route: unset, then chosen", () => {
       const v = await q<{ version: number; parent_id: string | null;
         id: string }>("SELECT version, parent_id, id FROM " +
         "tenant_config_versions WHERE company_id = $1 ORDER BY version");
-      expect(v.map((x) => x.version)).toEqual([1, 2]);
-      expect(v[1]!.parent_id).toBe(v[0]!.id);
+      expect(v.map((x) => x.version)).toEqual([1, 2, 3]);
+      expect(v[2]!.parent_id).toBe(v[1]!.id);
       const [cur] = await q<{ version_id: string }>(
         "SELECT version_id FROM tenant_config_current " +
         "WHERE company_id = $1");
-      expect(cur!.version_id).toBe(v[1]!.id);
+      expect(cur!.version_id).toBe(v[2]!.id);
     });
 
   it("a route written without a version is still refused by the guard",

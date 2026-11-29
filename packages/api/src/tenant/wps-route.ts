@@ -16,7 +16,8 @@ import { ApiError } from "../http/errors";
 /**
  * The tenant's salary-file route (spec 2.5), read from its profile, and
  * whether anyone chose it. A company with no profile row has no route
- * chosen: it is `unset` and read as `required`, the safe default (the
+ * chosen (or a NULL route, which signup writes): it is `unset` and read
+ * as `required`, the safe default (the
  * value migration 2010 gives every existing company). A stored value
  * this code does not know is a loud error (never a quiet fallback): the
  * CHECK of migration 2013 makes it impossible unless the lists drift
@@ -30,10 +31,14 @@ export interface RouteState {
 
 export async function wpsRouteState(tx: Db, companyId: string):
   Promise<RouteState> {
-  const [row] = await tx.query<{ wps_route: string }>(
+  const [row] = await tx.query<{ wps_route: string | null }>(
     "SELECT wps_route FROM tenant_profile WHERE company_id = $1",
     [companyId]);
-  if (row === undefined) return { route: "required", chosen: false };
+  // No row (a company older than migration 2018 that no backfill
+  // reached) or a NULL route (made at signup): nobody chose one.
+  if (row === undefined || row.wps_route === null) {
+    return { route: "required", chosen: false };
+  }
   const known = WPS_ROUTES.find((r) => r === row.wps_route);
   if (known === undefined) {
     throw new Error(`unknown salary-file route "${row.wps_route}"`);

@@ -39,7 +39,7 @@ const PAY_RUNS: readonly RouteDef[] = [
     path: "/v1/pay-runs/{id}/void", ...one, response: PayRun }),
   ten(OWNER, { id: "approvePayRun", method: "POST",
     path: "/v1/pay-runs/{id}/approve", ...one, response: PayRun,
-    mfa: true }),
+    mfa: true, recentMfa: true }),
 ];
 
 const SIF_AND_AUDIT: readonly RouteDef[] = [

@@ -32,10 +32,10 @@ export const PEOPLE_ROUTES: readonly RouteDef[] = [
   // owner may change their own (SOD_VIOLATION).
   ten(PAYROLL, { id: "putEmployeeSalary", method: "PUT",
     path: "/v1/employees/{id}/salary", ...one, body: SalaryUpdate,
-    response: EmployeeView, mfa: true }),
+    response: EmployeeView, mfa: true, recentMfa: true }),
   ten(PAYROLL, { id: "putEmployeeBank", method: "PUT",
     path: "/v1/employees/{id}/bank", ...one, body: BankDetailsEntry,
-    response: EmployeeView, mfa: true }),
+    response: EmployeeView, mfa: true, recentMfa: true }),
   ten(PAYROLL, { id: "getEmployeeBank", method: "GET",
     path: "/v1/employees/{id}/bank", ...one, response: BankDetails,
     mfa: true }),

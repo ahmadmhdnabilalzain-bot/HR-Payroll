@@ -36,6 +36,7 @@ const MESSAGES: Partial<Record<ErrorCode, string>> = {
   TENANT_FORBIDDEN: "You are not a member of this company",
   FORBIDDEN: "Your role cannot do this",
   MFA_REQUIRED: "Sign in with your authenticator code first",
+  MFA_RECENT_REQUIRED: "Enter a new authenticator code to continue",
   MFA_ENROLMENT_REQUIRED: "Set up an authenticator app first",
   NOT_FOUND: "Not found",
   INTERNAL: "Something went wrong",

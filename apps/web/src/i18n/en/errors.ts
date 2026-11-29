@@ -19,6 +19,7 @@ export const errors = {
   FORBIDDEN: "Your role cannot do this.",
   TENANT_FORBIDDEN: "You are not a member of this company.",
   MFA_REQUIRED: "Sign in again with your authenticator code to continue.",
+  MFA_RECENT_REQUIRED: "Enter a new authenticator code to continue.",
   MFA_ENROLMENT_REQUIRED: "Add an authenticator app to your account " +
     "first.",
   SOD_VIOLATION: "You cannot sign off something you created. Another " +

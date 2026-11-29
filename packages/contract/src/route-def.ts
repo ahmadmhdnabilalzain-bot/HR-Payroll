@@ -11,6 +11,13 @@ export interface RouteDef {
   auth: Auth;
   roles: readonly Role[];
   mfa: boolean;
+  /**
+   * The code must also be recent: the session passed a code check no
+   * more than the configured window ago (MFA_RECENT_MINUTES), else
+   * MFA_RECENT_REQUIRED and the caller steps up (`stepUpMfa`). Only on
+   * a route that already has `mfa: true`.
+   */
+  recentMfa: boolean;
   params?: z.ZodObject;
   query?: z.ZodObject;
   body?: z.ZodType;
@@ -34,8 +41,10 @@ export interface RouteDef {
   rawBody?: boolean;
 }
 
-type Spec = Omit<RouteDef, "auth" | "roles" | "mfa" | "status"> & {
+type Spec = Omit<RouteDef, "auth" | "roles" | "mfa" | "recentMfa" |
+  "status"> & {
   mfa?: boolean;
+  recentMfa?: boolean;
   status?: 200 | 201 | 204;
 };
 
@@ -47,7 +56,8 @@ export const PAYROLL: readonly Role[] = ["owner", "hr"];
 export const OWNER: readonly Role[] = ["owner"];
 
 function build(auth: Auth, roles: readonly Role[], s: Spec): RouteDef {
-  return { ...s, auth, roles, mfa: s.mfa ?? false, status: s.status ?? 200 };
+  return { ...s, auth, roles, mfa: s.mfa ?? false,
+    recentMfa: s.recentMfa ?? false, status: s.status ?? 200 };
 }
 
 export const pub = (s: Spec): RouteDef => build("public", [], s);

@@ -235,19 +235,60 @@ is the first 8 hex digits of SHA-256 of the master key.
 
   The two must match. A different value means the API will fail to
   open sealed fields ("cipher made with another master key").
-- **Rotation is an open item.** There is no re-wrap command yet:
-  changing the key makes every existing sealed field unreadable. Until
-  a rotation tool exists (re-wrap each company data key and re-seal
-  global values under a new key id, keeping the old key for reads
-  during the change), do not change the key. If the key is exposed,
-  treat it as an incident: restrict access, keep the key, and plan the
-  rotation work; do not "rotate" by editing `.env`.
+- **Rotation.** Keys are versioned by id (the `<keyId>` in every sealed
+  value). To rotate: (1) generate a new key; (2) set
+  `PAYROLL_MASTER_KEY` to it and `PAYROLL_MASTER_KEY_PREVIOUS` to the
+  old one (several, newest first, comma separated), and restart: new
+  values are sealed with the new key and old ones still open; (3) run
+  `node --import tsx packages/api/src/main.ts rotate-master-key` (needs
+  `JOBS_LIST_DATABASE_URL`, as `sweep-files` does). It re-wraps every
+  company data key and re-seals the account authenticator secrets, and
+  prints `{"pending":0,"failed":0,...}` when every value is on the new
+  key; run it again if `pending` is not 0 (it is safe to repeat);
+  (4) only then remove the old key from `PAYROLL_MASTER_KEY_PREVIOUS`,
+  except the oldest key (see the last point).
+  A value no listed key opens is counted in `failed` and left alone.
+  Field values (salary, bank) are sealed with the company data key,
+  which does not change, so they are not rewritten. Keep the old key
+  until `pending` is 0 and the short-lived login states have expired
+  (a few minutes). **Not rotated:** values derived from the master key
+  (phone fingerprints, WhatsApp action links) stay on the oldest key
+  in the list, because they cannot be re-derived without the original
+  phone number. **The oldest key therefore stays in the list for as
+  long as those exist**: a leak of it exposes only those derived
+  values (not the data keys or secrets, which are re-sealed), and
+  removing it would stop STOP replies and action links from matching.
+  Tested on in-memory and real PostgreSQL databases, not on a
+  production-sized one.
 - Database passwords can be rotated: put the new value in
   `deploy/.env`, re-run `init-roles.sql` (it resets passwords; see the
   restore test for the psql call, with `-d payroll`), then
   `$DC up -d` to recreate the containers. Re-running `init-roles.sql`
   on a live, migrated database with unchanged passwords was tested
   (the API kept working); a password change itself is **untested**.
+
+### 5.1 Background jobs, session archive, recent code
+
+- **Jobs.** `JOBS_INTERVAL_MINUTES` (compose default 60, 0 turns it
+  off) makes each API process run the purge jobs every that many
+  minutes: `throttle-purge` (clears spent sign-in counters, moves ended
+  sessions to `sessions_archive`) and `channel-purge` (expired SSO
+  states, old rate counters). They are plain, repeatable statements, so
+  several API instances running them is harmless. Delivery jobs
+  (notification dispatch, webhook delivery) are **not** run in the
+  process; they stay on an external scheduler:
+  `node --import tsx packages/api/src/main.ts jobs` (needs both database
+  URLs, as `main` does), for example from cron every minute. Each run
+  logs `{"event":"job",...}` lines; a failure logs `job.failed`.
+- **Sessions are never deleted.** An ended session is moved to
+  `sessions_archive` (same columns, append only). The table grows by
+  one row per sign-in; plan its size with the backups.
+- **Recent code.** The routes marked `x-mfa-recent` in the OpenAPI
+  document (pay run approval, salary and bank writes, role changes and
+  invites, company changes, API keys and webhook endpoints) need a code
+  checked within `MFA_RECENT_MINUTES` (default 15, a product number the
+  owner has not ruled on). The caller steps up with
+  `POST /v1/auth/mfa/step-up`.
 
 ## 6. Monitoring and logs
 

@@ -23,7 +23,7 @@ interface ProfileRow {
   kind: string;
   base_version: string;
   sector_version: string;
-  wps_route: string;
+  wps_route: string | null;
 }
 
 export interface VersionRow {
@@ -55,7 +55,10 @@ function profileOf(r: ProfileRow): StoredProfile {
     kind: known(KINDS, r.kind, "kind"),
     baseVersion: r.base_version,
     sectorVersion: r.sector_version,
-    wpsRoute: known(WPS_STATES, r.wps_route, "salary-file route"),
+    // NULL is "not chosen" (migration 2018, ruling 24ab): it reads as
+    // required, and the caller marks the profile unset.
+    wpsRoute: r.wps_route === null ? "required"
+      : known(WPS_STATES, r.wps_route, "salary-file route"),
   };
 }
 
@@ -99,5 +102,6 @@ export async function readServed(tx: Db, companyId: string):
     throw new Error("tenant config does not resolve: " +
       JSON.stringify(r.problems));
   }
-  return r;
+  const chosen = profile !== undefined && profile.wps_route !== null;
+  return chosen ? r : { ...r, profileSet: false };
 }

@@ -46,6 +46,9 @@ async function mfaToken(ctx: Ctx, hit: Hitter, token: string,
   ctx.clock.advance(30_000);
   const l = await hit("login", null, null, {}, { email, password: PASSWORD,
     totp: code() });
+  // One step-up with a fresh code (the route's happy path).
+  ctx.clock.advance(30_000);
+  await hit("stepUpMfa", l.body.token, null, {}, { code: code() });
   return l.body.token;
 }
 

@@ -40,7 +40,7 @@ export type TenantConfigView = z.infer<typeof TenantConfigView>;
 
 /** `backfill`: made by the migration; `route-change`: one setting; `pack`:
  * a configuration pack. */
-export const TENANT_VERSION_SOURCES = ["backfill", "route-change",
+export const TENANT_VERSION_SOURCES = ["backfill", "signup", "route-change",
   "pack"] as const;
 export const TenantVersionSource = z.enum(TENANT_VERSION_SOURCES);
 

@@ -40,6 +40,12 @@ x-api-env: &api-env
   # Closed by default: a deployed API creates no companies. Set 1 only
   # on a throwaway test stack (deploy/smoke-test.sh signs up).
   SIGNUP_ENABLED: ${SIGNUP_ENABLED:-0}
+  # Older master keys, newest first, while a rotation runs (runbook 5).
+  PAYROLL_MASTER_KEY_PREVIOUS: ${PAYROLL_MASTER_KEY_PREVIOUS:-}
+  # How new a code check must be for the money and access routes.
+  MFA_RECENT_MINUTES: ${MFA_RECENT_MINUTES:-15}
+  # The API runs the purge jobs itself this often (0 turns it off).
+  JOBS_INTERVAL_MINUTES: ${JOBS_INTERVAL_MINUTES:-60}
 
 services:
   db:

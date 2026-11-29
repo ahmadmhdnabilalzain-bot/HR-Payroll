@@ -3,6 +3,7 @@ import type {
   LoginResponse,
   MfaConfirmRequest,
   MfaEnrolRequest,
+  MfaStepUpRequest,
   SignupRequest,
 } from "@payroll/contract";
 import { appendAudit } from "../audit/audit";
@@ -16,15 +17,21 @@ import {
   meOf,
   passwordCheck,
   signedIn,
+  totpAttempt,
 } from "../auth/login";
 import { hashPassword } from "../auth/password";
 import { gateIp } from "../http/auth-throttle";
-import { expireSession, revokeOtherSessions } from "../auth/session";
+import {
+  expireSession,
+  markMfa,
+  revokeOtherSessions,
+} from "../auth/session";
 import { base32Encode } from "../auth/totp";
 import type { Db } from "../db/db";
 import type { AppDeps } from "../deps";
 import { Refuse, register, type App, type ReqCtx } from "../http/context";
 import { seedStarterTemplates } from "../letters/template-store";
+import { createTenantRows } from "../tenant/provision";
 import { ApiError } from "../http/errors";
 
 const ISSUER = "HR Payroll";
@@ -59,6 +66,7 @@ async function createAll(tx: Db, ctx: ReqCtx<SignupRequest>,
   await appendAudit(tx, { companyId: ids.companyId, at,
     actorUserId: ids.userId, action: "company.created",
     entityType: "company", entityId: ids.companyId, data: {} });
+  await createTenantRows(tx, { ...ids, at, newId: deps.newId });
   await seedStarterTemplates(tx, ids.companyId, ids.userId, at, deps.newId);
   return signedIn(tx, deps, ids.userId, false);
 }
@@ -111,6 +119,25 @@ async function enrolMfa(ctx: ReqCtx<MfaEnrolRequest>) {
     `&issuer=${issuer}&algorithm=SHA1&digits=6&period=30` };
 }
 
+/**
+ * A fresh code on this session. It counts as a failed attempt on the
+ * same per-account delay as a sign-in with a wrong code (the failure
+ * is committed, then answered). On success the session is an MFA
+ * session as of now, which is what the `recentMfa` routes read.
+ */
+async function stepUp(ctx: ReqCtx<MfaStepUpRequest>) {
+  const { deps, session } = ctx;
+  const u = (await lockUser(ctx.tx, { id: ctx.user!.id }))!;
+  if (!u.mfa_enrolled) throw new ApiError("MFA_ENROLMENT_REQUIRED");
+  if (!await totpAttempt(ctx.tx, deps, u, ctx.body.code, ctx.clientIp)) {
+    securityLog(ctx, "mfa.step-up-failed");
+    return new Refuse(new ApiError("MFA_CODE_INVALID"));
+  }
+  await markMfa(ctx.tx, session!.tokenHash, deps.now());
+  securityLog(ctx, "mfa.step-up");
+  return meOf(ctx.tx, u, { mfa: true, expiresAt: session!.expiresAt });
+}
+
 /** Does not upgrade this session: sign in with a code for an MFA one. */
 async function confirmMfa(ctx: ReqCtx<MfaConfirmRequest>) {
   const { deps, session } = ctx;
@@ -142,4 +169,5 @@ export function registerAuthRoutes(app: App, deps: AppDeps): void {
     meOf(ctx.tx, ctx.user!, ctx.session!));
   register(app, deps, "enrolMfa", enrolMfa);
   register(app, deps, "confirmMfa", confirmMfa);
+  register(app, deps, "stepUpMfa", stepUp);
 }

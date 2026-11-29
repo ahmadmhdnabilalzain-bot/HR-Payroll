@@ -19,6 +19,7 @@ import { resolveLayers, type Problem } from "./resolve";
  *
  * The database stores three kinds of version (append only):
  * - `backfill`: made by the migration, an empty pack;
+ * - `signup`: the first version of a new company, no settings;
  * - `route-change`: one setting (`payroll.wps`) written when an owner
  *   chose the salary-file route; the route itself lives in the profile
  *   row, which is the value the API trusts;
@@ -49,7 +50,7 @@ export interface StoredTenant {
   versions: readonly StoredVersion[];
 }
 
-export type VersionSource = "backfill" | "route-change" | "pack";
+export type VersionSource = "backfill" | "signup" | "route-change" | "pack";
 
 const isObj = (v: unknown): v is Record<string, unknown> =>
   v !== null && typeof v === "object" && !Array.isArray(v);
@@ -61,6 +62,9 @@ export function versionSource(v: StoredVersion): VersionSource | null {
   if (v.digest === "backfill" && Object.keys(p).length === 0) {
     return "backfill";
   }
+  // The first version a new company gets at signup: no settings yet.
+  if (p["source"] === "signup" && isObj(p["config"]) &&
+    Object.keys(p["config"]).length === 0) return "signup";
   if (p["source"] === "route-change" && isObj(p["config"]) &&
     Object.keys(p["config"]).join() === "payroll.wps") return "route-change";
   return TenantPackSchema.safeParse(p).success ? "pack" : null;

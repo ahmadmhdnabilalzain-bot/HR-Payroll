@@ -39,7 +39,11 @@ describe("one place for transactions and adapters", () => {
     // Only the request plumbing and the session lookup reach deps.db;
     // handlers get ctx.tx (one withTenant per request) or ctx.enter.
     const allowed = new Set(["http/context.ts", "auth/guard.ts",
-      "main.ts", "app.ts", "deps.ts"]);
+      "main.ts", "app.ts", "deps.ts",
+      // The rotation command opens a tenant per company, like the
+      // sweep and purge commands that main.ts runs, and the scheduler
+      // start-up does the same as main.ts (LEDGER 24ai).
+      "crypto/rotate.ts", "jobs/start.ts"]);
     const raw = /\bdeps\.db\b|\.db\.(query|exec|transaction)\(|withTenant\(/;
     expect(raw.test("ctx.deps.db.query('x')")).toBe(true);
     expect(raw.test("withTenant(db, t, fn)")).toBe(true);

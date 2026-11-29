@@ -12,6 +12,8 @@ export interface Session {
   tokenHash: string;
   userId: string;
   mfa: boolean;
+  /** When the session last passed a code check (null: never). */
+  mfaAt?: string | null;
   expiresAt: string;
   via?: Via;
   /** "password", "sso:<provider>" or "api-key" (Tasks 7 and 9). */
@@ -39,10 +41,11 @@ export async function createSession(
   const now = deps.now();
   const expiresAt = new Date(now.getTime() + SESSION_MS).toISOString();
   await tx.query(
-    `INSERT INTO sessions (token_hash, user_id, mfa, expires_at, created_at,
-       auth_method, sso_org) VALUES ($1, $2, $3, $4, $5, $6, $7)`,
-    [tokenHash(token), userId, mfa, expiresAt, now.toISOString(),
-      authMethod, ssoOrg]);
+    `INSERT INTO sessions (token_hash, user_id, mfa, mfa_at, expires_at,
+       created_at, auth_method, sso_org)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+    [tokenHash(token), userId, mfa, mfa ? now.toISOString() : null,
+      expiresAt, now.toISOString(), authMethod, ssoOrg]);
   return { token, expiresAt };
 }
 
@@ -53,14 +56,24 @@ export async function findSession(
   now: Date,
 ): Promise<Session | null> {
   const [row] = await tx.query<{ user_id: string; mfa: boolean;
-    expires_at: string; auth_method: string; sso_org: string | null }>(
-    `SELECT user_id, mfa, expires_at, auth_method, sso_org FROM sessions
+    mfa_at: string | null; expires_at: string; auth_method: string;
+    sso_org: string | null }>(
+    `SELECT user_id, mfa, mfa_at, expires_at, auth_method, sso_org
+     FROM sessions
      WHERE token_hash = $1 AND expires_at > $2`,
     [tokenHash(token), now.toISOString()]);
   if (row === undefined) return null;
   return { tokenHash: tokenHash(token), userId: row.user_id, mfa: row.mfa,
+    mfaAt: row.mfa_at === null ? null : new Date(row.mfa_at).toISOString(),
     expiresAt: row.expires_at, authMethod: row.auth_method,
     ssoOrg: row.sso_org };
+}
+
+/** A code just passed on this session: it is an MFA session, as of now. */
+export async function markMfa(tx: Db, hash: string, now: Date) {
+  await tx.query(
+    "UPDATE sessions SET mfa = true, mfa_at = $2 WHERE token_hash = $1",
+    [hash, now.toISOString()]);
 }
 
 /** Logout: the row is expired, not deleted (the app role cannot delete). */

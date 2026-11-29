@@ -80,11 +80,20 @@ interface Flow {
 
 async function setRoute(w: World, route: WpsRoute): Promise<void> {
   await withTenant(w.ctx.deps.db, { companyId: w.s.companyId, userId: null },
-    (tx) => tx.query(
-      `INSERT INTO tenant_profile (company_id, kind, sector, base_version,
-         sector_version, created_at, updated_at, wps_route)
-       VALUES ($1, 'production', $2, '1', '1', $3, $3, $4)`,
-      [w.s.companyId, SECTOR[route], AT, route]));
+    async (tx) => {
+      // Signup made the profile (2018). The sector change needs a
+      // version with a reviewer: the company's own owner.
+      await tx.query(
+        `INSERT INTO tenant_config_versions (id, company_id, version,
+           digest, pack, reviewed_by, created_at)
+         VALUES ($1, $2, 90, $3, '{}', $4, $5)`,
+        [`00000000-0000-4000-8000-0000000000${route === "required" ? "a1"
+          : route === "excluded" ? "a2" : "a3"}`, w.s.companyId,
+          `sha256-${"6".repeat(64)}`, w.s.owner.userId, AT]);
+      await tx.query(
+        `UPDATE tenant_profile SET sector = $2, wps_route = $3
+         WHERE company_id = $1`, [w.s.companyId, SECTOR[route], route]);
+    });
 }
 
 async function flow(route: WpsRoute): Promise<Flow> {
@@ -298,7 +307,7 @@ describe("a file belongs to the kind it was made for", () => {
         await tx.query(
           `INSERT INTO tenant_config_versions (id, company_id, version,
              digest, pack, created_at)
-           VALUES ($1, $2, 1, $3, '{}', $4)`,
+           VALUES ($1, $2, 91, $3, '{}', $4)`,
           [V, f.w.s.companyId, `sha256-${"4".repeat(64)}`, AT]);
         await tx.query("UPDATE tenant_profile SET wps_route = 'required' " +
           "WHERE company_id = $1", [f.w.s.companyId]);
@@ -338,7 +347,7 @@ describe("a file made under required, read under unconfirmed", () => {
         await tx.query(
           `INSERT INTO tenant_config_versions (id, company_id, version,
              digest, pack, created_at)
-           VALUES ($1, $2, 1, $3, '{}', $4)`,
+           VALUES ($1, $2, 92, $3, '{}', $4)`,
           [V, f.w.s.companyId, `sha256-${"5".repeat(64)}`, AT]);
         await tx.query("UPDATE tenant_profile SET wps_route = " +
           "'unconfirmed' WHERE company_id = $1", [f.w.s.companyId]);
