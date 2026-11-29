@@ -3,6 +3,7 @@ import { hrefOf } from "../../demo/route";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
+import { useMaskText } from "../../ui/mask";
 import { PageHead } from "../../ui/templates";
 import { canOpen, type IpPage } from "./access";
 import { useIp } from "./store";
@@ -99,5 +100,7 @@ export function Btn(p: { kind?: "primary" | "secondary"; label: string;
 
 /** The limit sentence every figure of a screen rests on. */
 export function Basis(p: { children: ReactNode }) {
-  return <p className={s.note}>{p.children}</p>;
+  const mask = useMaskText();
+  return <p className={s.note}>{typeof p.children === "string"
+    ? mask(p.children) : p.children}</p>;
 }

@@ -149,9 +149,9 @@ function Body() {
       {bal === null ? <p className={s.muted}>No allowance terms are entered
         for this person.</p> : <Allowances sponsor={sponsor} claims={claims}
         own={own} />}
-      <Basis>{FAMILY_RULES_NOTE} Terms from the contract: {ALLOWANCE_TERMS
-        .find((t) => t.sponsorId === sponsor)?.clause ?? "none entered"}.
-      </Basis>
+      <Basis>{`${FAMILY_RULES_NOTE} Terms from the contract: ${
+        ALLOWANCE_TERMS.find((t) => t.sponsorId === sponsor)?.clause
+        ?? "none entered"}.`}</Basis>
     </section>
   );
 }

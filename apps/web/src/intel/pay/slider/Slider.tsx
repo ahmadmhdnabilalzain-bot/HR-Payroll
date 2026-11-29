@@ -10,6 +10,7 @@ import { useState } from "react";
 import type { DemoEmployee } from "../data";
 import type { PdfDoc } from "../../../pdf/types";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
+import { useMaskText } from "../../../ui/mask";
 import { Money } from "../../../ui/Money";
 import { PageHead } from "../../../ui/templates";
 import { canAct, canSign } from "../access";
@@ -46,6 +47,7 @@ function Body() {
   const [q, setQ] = useState<Record<string, number>>({});
   const [from, setFrom] = useState<TakeFrom>("allowances");
   const [read, setRead] = useState(false);
+  const mask = useMaskText();
   const r = sliderResult(e, q, from, ip.today);
   const any = Object.values(q).some((n) => n > 0);
   const acts = canAct(viewer) && (viewer.role === "hr" || own);
@@ -73,7 +75,7 @@ function Body() {
           {BENEFIT_CATALOGUE.map((b) => (
             <div key={b.id} className={s.slider}>
               <label htmlFor={`sl-${b.id}`}>{b.label}: <strong>{String(
-                q[b.id] ?? 0)}</strong> {b.unit}</label>
+                q[b.id] ?? 0)}</strong> {mask(b.unit)}</label>
               <input id={`sl-${b.id}`} type="range" min={0} max={b.max}
                 step={1} value={q[b.id] ?? 0} onChange={(x) => {
                   setRead(false);
@@ -144,6 +146,7 @@ function Now(p: { e: DemoEmployee; r: SliderResult }) {
 
 function Consequences(p: { r: SliderResult; e: DemoEmployee; any: boolean }) {
   const { r } = p;
+  const mask = useMaskText();
   return (
     <Section id="ip-sl-cons" title="What changes (read this first)"
       lede="Worked out by the engine from the numbers you set above.">
@@ -196,7 +199,7 @@ function Consequences(p: { r: SliderResult; e: DemoEmployee; any: boolean }) {
             <h3 className={s.cardTitle}>Contract wording that would change
             </h3>
             <ul className={s.list}>
-              {r.contract.map((t) => <li key={t} className={s.item}>{t}
+              {r.contract.map((t) => <li key={t} className={s.item}>{mask(t)}
               </li>)}
             </ul>
           </>)}
@@ -207,6 +210,7 @@ function Consequences(p: { r: SliderResult; e: DemoEmployee; any: boolean }) {
 function Proposals(p: { list: ReturnType<typeof ofKind<"slider">> }) {
   const ip = useIp();
   const day = useDay();
+  const mask = useMaskText();
   const { c, log, viewer } = ip;
   const agrees = ofKind(log, "slider-agree");
   const signs = ofKind(log, "slider-sign");
@@ -233,7 +237,7 @@ function Proposals(p: { list: ReturnType<typeof ofKind<"slider">> }) {
                 </div>
                 <ul className={s.list}>
                   {r.contract.slice(0, -1).map((t) => <li key={t}
-                    className={s.item}>{t}</li>)}
+                    className={s.item}>{mask(t)}</li>)}
                 </ul>
                 {ag === undefined ? null : <p className={s.muted}>Agreed on {
                   day(ag.agreedOn)}.</p>}

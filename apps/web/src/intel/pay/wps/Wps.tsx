@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { hrefOf } from "../../../demo/route";
 import type { PdfDoc } from "../../../pdf/types";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
+import { useMaskText } from "../../../ui/mask";
 import { PageHead } from "../../../ui/templates";
 import { canAct } from "../access";
 import { Basis, Btn, Chip, Guard, ipHref, Section, Strip, useDay }
@@ -133,9 +134,14 @@ function SourceBox(p: { v: WpsView; act: boolean; pasted: string | null;
 
 function Fix(p: { p: FixProposal; who: string; act: boolean }) {
   const ip = useIp();
+  const mask = useMaskText();
   const { p: x } = p;
+  const tail = (v: string): string => `ending ${v.slice(-4)}`;
   const cur = x.kind === "iban" || x.kind === "none" && /^AE/.test(x.current)
-    ? maskIban(x.current) : x.current;
+    ? maskIban(x.current) : /^\d{9}$/.test(x.current)
+      ? `Routing code ${tail(x.current)}`
+      : /^\d+(\.\d+)?$/.test(x.current) ? mask(`AED ${x.current}`)
+        : x.current;
   return (
     <li className={s.card}>
       <div className={s.cardHead}>
@@ -148,7 +154,9 @@ function Fix(p: { p: FixProposal; who: string; act: boolean }) {
           {x.choices.map((c) => (
             <li key={c.id} className={s.item}>
               <span className="tabular">{x.kind === "iban"
-                ? maskIban(c.value) : c.label}</span>
+                ? maskIban(c.value) : x.kind === "routing"
+                  ? `Routing code ${tail(c.value)}` : mask(`AED ${
+                    c.value}`)}</span>
               <Btn kind="primary" label="Use this fix" disabled={!p.act}
                 onClick={() => ip.step({ kind: "wps-fix", fixId: x.id,
                   choice: c.value }, "Fix applied to the copy")} />
