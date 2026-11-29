@@ -81,7 +81,7 @@ describe("the registry equals today's lists", () => {
     };
     expect(group([...reg.reducers].map(([t, s]) => [t, s.id])))
       .toEqual(group(Object.entries(today.reducers)));
-    expect(reg.list).toHaveLength(50);
+    expect(reg.list).toHaveLength(51);
   });
 
   it("the start state is the same", () => {
