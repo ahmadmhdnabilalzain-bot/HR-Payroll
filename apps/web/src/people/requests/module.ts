@@ -5,6 +5,7 @@ import {
   type RequestsSlice,
   reduceRequests,
 } from "../../demo/requests-state";
+import { requestNotes } from "./session";
 import { AREAS as REQUESTS_AREAS } from "../../nav/areas/requests";
 
 declare module "../../demo/state" {
@@ -26,4 +27,8 @@ export default defineModule({
       reduce: reduceRequests }),
   ],
   areas: () => [{ group: "requests", areas: REQUESTS_AREAS }],
+  notes: () => [
+    { id: "people-requests", place: "main",
+      provide: (d, s) => requestNotes(d, s) },
+  ],
 });

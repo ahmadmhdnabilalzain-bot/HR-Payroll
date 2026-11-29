@@ -26,6 +26,8 @@ import { seatOf } from "../../nav/seats";
 export type TaskTone = "overdue" | "soon" | "later" | "done";
 
 export interface InboxTask extends HomeTask {
+  /** Arabic wording a module may add (home/inbox/lang.ts). */
+  ar?: { title: string; text: string } | undefined;
   done: boolean;
   tone: TaskTone;
   /** Marked done in this demo (so it can be undone). */
@@ -37,6 +39,8 @@ export interface InboxTask extends HomeTask {
 }
 
 export interface InboxNote extends HomeNotification {
+  /** Arabic wording a module may add (home/inbox/lang.ts). */
+  ar?: { title: string; text: string } | undefined;
   unread: boolean;
   href: string;
   via: string | null;

@@ -3,8 +3,8 @@ import {
   complianceRows,
   letterIsOpen,
   letterRows,
+  queueRows,
   requestIsOpen,
-  requestRows,
   warningRows,
 } from "../../people/papers/model";
 import type { Area, AreaRoute, NavCtx } from "../types";
@@ -14,7 +14,7 @@ const papers = (...rest: string[]): AreaRoute =>
   ({ section: "people", rest: ["papers", ...rest] });
 
 const waitingRequests = (c: NavCtx): number =>
-  requestRows(c.data, c.state).filter(requestIsOpen).length;
+  queueRows(c.data, c.state).filter(requestIsOpen).length;
 const waitingLetters = (c: NavCtx): number =>
   letterRows(c.data, c.state).filter(letterIsOpen).length;
 const draftWarnings = (c: NavCtx): number =>

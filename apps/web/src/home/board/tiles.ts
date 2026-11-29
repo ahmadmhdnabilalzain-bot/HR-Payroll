@@ -14,15 +14,19 @@ import {
   daysBetweenIso,
   letterIsOpen,
   letterRows,
+  queueRows,
   requestIsOpen,
-  requestRows,
   visaRows,
 } from "../../people/papers/model";
+import { reviewViews } from "../../people/appraisal/model";
+import { reviewsToDo } from "../../people/appraisal/progress";
 import { formatMoney, formatMonthName } from "../../i18n/format";
 import { hrefOf } from "../../demo/route";
 import { registry } from "../../kernel/registry";
 import { enabled } from "../../tenant/modules";
+import { renewalsStarted } from "../../people/expiry/session";
 import { areaHref } from "../inbox/model";
+import { teamTodayRows } from "../inbox/team-today";
 import { B, fill, plural } from "./words";
 
 /**
@@ -156,6 +160,9 @@ export function documentsTile(c: Ctx): Tile {
   const k = documentBuckets(c.d);
   const soon = all.filter((x) => x.daysLeft <= 60);
   const worst = all[0];
+  // A renewal started does not change a count (the paper still ends);
+  // it shows as work in hand.
+  const started = renewalsStarted(c.d, c.s).length;
   const kinds = [...new Set(soon.map((x) => x.kind))].map((kind) =>
     `${kind} ${soon.filter((x) => x.kind === kind).length}`).join(" · ");
   return { id: "documents", title: B.documents, count: soon.length,
@@ -168,7 +175,8 @@ export function documentsTile(c: Ctx): Tile {
     worstHref: worst === undefined ? null : worst.employeeId === null
       ? link(c, "people.expiring") : personHref(worst.employeeId),
     facts: [fill(B.buckets, { e: k.expired, a: k.d30, b: k.d60,
-      c: k.d90 }), kinds].filter((x) => x !== ""),
+      c: k.d90 }), kinds, started === 0 ? "" : fill(B.renewalsStarted,
+      { n: started })].filter((x) => x !== ""),
     href: link(c, "people.expiring"), link: B.openDocuments,
     due: soon.length === 0 ? null : worst!.daysLeft };
 }
@@ -229,7 +237,7 @@ export function governmentTile(c: Ctx): Tile {
 // Staff requests ---------------------------------------------------------
 
 export function requestsTile(c: Ctx): Tile {
-  const open = requestRows(c.d, c.s).filter(requestIsOpen)
+  const open = queueRows(c.d, c.s).filter(requestIsOpen)
     .sort((a, b) => (b.waiting ?? 0) - (a.waiting ?? 0));
   const oldest = open[0];
   const byKind = [...new Set(open.map((r) => r.kind))].map((k) =>
@@ -512,7 +520,7 @@ export function budgetTile(c: Ctx): Tile {
 // Team manager -----------------------------------------------------------
 
 export function myTeamTile(c: Ctx): Tile {
-  const rows = c.d.home.teamToday(personFor(c.d, "manager"));
+  const rows = teamTodayRows(c.d, c.s);
   const out = rows.filter((r) => r.status !== "present");
   const first = out[0];
   return { id: "my-team", title: B.myTeam,
@@ -551,8 +559,11 @@ export function myReviewsTile(c: Ctx): Tile {
   const team = new Set(c.d.people.people().filter((p) =>
     p.approverId === me).map((p) => p.id));
   const cycle = c.d.team.cycles().find((x) => x.status === "open");
-  const left = cycle === undefined ? [] : c.d.team.appraisals(cycle.id)
-    .filter((a) => team.has(a.employeeId) && a.status !== "finalised");
+  // The reviews this manager has not sent yet: one that was sent here
+  // leaves the count (the same review views the Team reviews page reads).
+  const left = cycle === undefined ? [] : reviewViews(c.d, c.s, cycle.id)
+    .filter((r) => team.has(r.employeeId) && !r.managerSent);
+  const ready = cycle === undefined ? 0 : reviewsToDo(c.d, c.s, "team");
   const due = cycle === undefined ? null
     : daysBetweenIso(c.d.people.asOf, cycle.managerDueOn.iso);
   return { id: "my-reviews", title: B.myReviews, count: left.length,
@@ -562,7 +573,8 @@ export function myReviewsTile(c: Ctx): Tile {
     worst: cycle === undefined || left.length === 0 ? B.noReviewsDue
       : fill(B.myReviewWorst, { name: cycle.name,
         date: day(cycle.managerDueOn.iso) }),
-    facts: [], href: link(c, "me.team-reviews"), link: B.openReviews,
+    facts: left.length > 0 ? [fill(B.readyToRate, { n: ready })] : [],
+    href: link(c, "me.team-reviews"), link: B.openReviews,
     due: left.length === 0 ? null : due };
 }
 

@@ -1,5 +1,6 @@
 // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
 import { personFor } from "../../demo/time-off";
+import { fixesFor } from "../../people/more/session";
 import { reviewsToDo } from "../../people/appraisal/progress";
 import type { Area, NavCtx } from "../types";
 
@@ -38,10 +39,7 @@ function claimsWaiting(c: NavCtx): number {
 
 /** Time card corrections waiting for the viewer's decision. */
 function fixesWaiting(c: NavCtx): number {
-  const me = personFor(c.data, c.state.role);
-  return c.state.timeFixes.filter((x) => !x.withdrawn &&
-    x.checkerId === me && c.state.decided[x.approvalId] === undefined)
-    .length;
+  return fixesFor(c.state, personFor(c.data, c.state.role)).length;
 }
 
 /**

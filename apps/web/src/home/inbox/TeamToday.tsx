@@ -1,7 +1,7 @@
 import type { TeamTodayRow } from "../../demo/data/home-types";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
-import { personFor } from "../../demo/time-off";
+import { teamTodayRows } from "./team-today";
 import type { MessageKey } from "../../i18n/t";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { LinkItem } from "../../ui/RowLink";
@@ -17,8 +17,8 @@ const WORD: Record<TeamTodayRow["status"], [MessageKey, string]> = {
 /** E10: the manager's own people today, from the attendance record. */
 export function TeamToday() {
   const { t } = useLocale();
-  const { data } = useDemo();
-  const rows = data.home.teamToday(personFor(data, "manager"));
+  const { data, state } = useDemo();
+  const rows = teamTodayRows(data, state);
   return (
     <section className={s.panel} aria-labelledby="team-today">
       <header className={s.head}>

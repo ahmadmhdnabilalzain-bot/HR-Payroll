@@ -10,7 +10,9 @@ import {
 } from "../../ui/templates";
 import { NotFound } from "./Outside";
 import { History, type HistoryItem } from "./History";
-import { requestIsOpen, requestRows, type RequestRow } from "./model";
+import { queueRows, requestIsOpen, requestRows, type QueueRow,
+  type RequestRow }
+  from "./model";
 import s from "./papers.module.css";
 import { Stack, Status } from "./Status";
 import { usePapers, type Papers } from "./usePapers";
@@ -23,19 +25,20 @@ const LIST = hrefOf("people", "papers", "requests");
 export function Requests() {
   const p = usePapers();
   const [open, setOpen] = useState(false);
-  const rows = requestRows(p.data, p.state);
+  const rows = queueRows(p.data, p.state);
   const people = p.data.people.people().filter((x) => x.status !== "left");
   const hr = p.nameOf(p.me);
   return (
     <>
-      <FilterList title="Staff requests"
+      <FilterList<QueueRow> title="Staff requests"
         lede="What people have asked HR for. Open one to act on it."
         rows={rows} rowKey={(r) => r.id}
         searchText={(r) => `${r.title} ${p.nameOf(r.employeeId)}`}
-        rowHref={(r) => hrefOf("people", "papers", "requests", r.id)}
+        rowHref={(r) => r.href ?? hrefOf("people", "papers", "requests",
+          r.id)}
         avatar={(r) => ({ id: r.employeeId, name: p.nameOf(r.employeeId) })}
         rowActions={(r) => (
-          <RowDecision open={requestIsOpen(r)} mine
+          <RowDecision open={requestIsOpen(r) && r.href === null} mine
             yes={r.status === "open" ? { label: "Start", run: () =>
               p.record(r.id, "in-progress", "Request started.", r.step) }
               : { label: "Mark done", run: () => p.record(r.id, "done",
