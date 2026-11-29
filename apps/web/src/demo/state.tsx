@@ -14,6 +14,7 @@ import type { GrantId } from "../nav/seats";
 import { auditFor } from "./audit-actions";
 import { lazyRecord } from "../kernel/lazy";
 import { registry } from "../kernel/registry";
+import { seedHistory } from "./history-seed";
 /** manager and employee: the team view and the self view; it: the IT
  * manager (access, connections, the audit chain; no company pay). */
 export type Role = "hr" | "gm" | "manager" | "employee" | "it";
@@ -170,7 +171,8 @@ const DemoContext = createContext<Demo | null>(null);
 export function DemoProvider(p: { source: DemoSource;
   children: ReactNode }) {
   const [state, rawDispatch] = useReducer(reduce, INITIAL,
-    (s0) => signedInAtLoad({ ...s0 }, p.source));
+    (s0) => signedInAtLoad(seedHistory({ ...s0 }, p.source.at({}),
+      reduce), p.source));
   const data = useMemo(() => withMe(p.source.at(state.ibans), state.meId,
     state.role === "manager"), [p.source, state.ibans, state.meId,
     state.role]);

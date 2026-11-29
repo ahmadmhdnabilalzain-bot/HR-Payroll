@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { leakRoutes } from "./leak-routes";
+import { shardsOf } from "./shards";
 
 const routes = leakRoutes();
 
@@ -417,14 +418,19 @@ for (const [tenant, role] of PAIRS) {
     });
 }
 
-for (const [tenant, role] of PAIRS) {
-  test(`${who(tenant, role)}: nothing that looks pressable is dead`,
-    async ({ page }) => {
+/** One shard per section, each on a fresh page (e2e/shards.ts). */
+const SHARDS = PAIRS.map(([tenant, role]) =>
+  ({ tenant, role, shards: shardsOf(pathsOf(role, tenant)) }));
+
+for (const { tenant, role, shards } of SHARDS) {
+ for (const sh of shards) {
+  test(`${who(tenant, role)}: nothing that looks pressable is dead ` +
+    `[${sh.name}]`, async ({ page }) => {
     test.setTimeout(420_000);
     await signIn(page, role, tenant);
     const seen = new Set<string>();
     const dead: string[] = [];
-    for (const path of pathsOf(role, tenant)) {
+    for (const path of sh.paths) {
       if (seen.has(path)) continue;
       seen.add(path);
       await visit(page, path);
@@ -443,12 +449,12 @@ for (const [tenant, role] of PAIRS) {
     expect(dead, `${dead.length} dead\n${dead.join("\n")}`).toEqual([]);
   });
 
-  test(`${who(tenant, role)}: a sample of row links opens something`,
-    async ({ page }) => {
+  test(`${who(tenant, role)}: a sample of row links opens something ` +
+    `[${sh.name}]`, async ({ page }) => {
       test.setTimeout(240_000);
       await signIn(page, role, tenant);
-      const paths = pathsOf(role, tenant);
-      const stride = Math.max(1, Math.floor(paths.length / 24));
+      const paths = sh.paths;
+      const stride = Math.max(1, Math.floor(paths.length / 6));
       const failed: string[] = [];
       for (let i = 0; i < paths.length; i += stride) {
         const path = paths[i] ?? "#/home";
@@ -473,12 +479,12 @@ for (const [tenant, role] of PAIRS) {
     });
 
   // Every link the role is shown opens a real page, not a wall.
-  test(`${who(tenant, role)}: every link on the role's pages opens a page`,
-    async ({ page }) => {
+  test(`${who(tenant, role)}: every link on the role's pages opens a ` +
+    `page [${sh.name}]`, async ({ page }) => {
       test.setTimeout(420_000);
       await signIn(page, role, tenant);
       const found = new Map<string, string>();
-      for (const path of pathsOf(role, tenant)) {
+      for (const path of sh.paths) {
         await visit(page, path);
         const hrefs = await page.evaluate(() => [...document
           .querySelectorAll("main a[href^='#/'],main [data-href^='#/']")]
@@ -495,8 +501,11 @@ for (const [tenant, role] of PAIRS) {
       expect(bad, `${bad.length} of ${found.size} links\n${bad.join("\n")}`)
         .toEqual([]);
     });
+ }
 
-  // The bell and Notices: every item is a link to a real page.
+ {
+
+  // The bell and Notices: every item is a link to a real page (short).
   test(`${who(tenant, role)}: the bell and Notices open real pages`,
     async ({ page }) => {
       test.setTimeout(240_000);
@@ -534,4 +543,5 @@ for (const [tenant, role] of PAIRS) {
         .toHaveCount(0);
       expect(bad).toEqual([]);
     });
+ }
 }

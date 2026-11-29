@@ -59,7 +59,8 @@ function Go(q: { href: string | undefined; className?: string | undefined;
   children: ReactNode }) {
   const r = useItemLink({ href: q.href });
   if (q.href === undefined) {
-    return <li className={q.className}>{q.children}</li>;
+    // Nothing to open: information only (the dead-click walk skips it).
+    return <li className={q.className} data-static="">{q.children}</li>;
   }
   return (
     <li {...r} className={[q.className, r.className].filter(Boolean)

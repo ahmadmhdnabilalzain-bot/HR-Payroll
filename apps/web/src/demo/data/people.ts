@@ -21,6 +21,7 @@ import {
   expiryState,
 } from "@payroll/demo-data";
 import { people as P_EN } from "../../i18n/en/people";
+import { fillLeave } from "@payroll/demo-data/fill-leave";
 import { feedOf } from "./expiry";
 import { toExplanation } from "./people-explain";
 import type { Localized } from "./types";
@@ -162,7 +163,7 @@ function explainOf(c: DemoCompany, payslipId: string, traceId: string,
 }
 
 function requestsOf(c: DemoCompany): LeaveRequestView[] {
-  return c.leaveRequests.map((r) => ({ id: r.id,
+  return [...c.leaveRequests, ...fillLeave(c)].map((r) => ({ id: r.id,
     employeeId: r.employeeId, leaveTypeId: r.leaveTypeId as LeaveTypeId,
     startDate: r.startDate, endDate: r.endDate, halves: r.halves,
     status: r.status, reason: label(r.reasonKey),

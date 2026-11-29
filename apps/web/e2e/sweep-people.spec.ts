@@ -67,7 +67,9 @@ test("expenses: a claim goes line manager, then HR; no one picks", async ({
   await page.goto("/#/home");
   await expect(page.getByText("Sign off: Expense claim for Jose Reyes")
     .first()).toBeVisible();
-  await page.goto("/#/me/ask/ask-1");
+  // Not ask-1: the demo starts with finished requests.
+  await page.getByRole("link", { name: /Sign off: Expense claim for Jose/ })
+    .first().click();
   await page.getByRole("button", { name: "Sign off", exact: true }).click();
   await roleAs(page, "Employee");
   await page.goto("/#/me/expenses");

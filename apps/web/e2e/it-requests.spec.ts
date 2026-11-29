@@ -18,7 +18,8 @@ test("a monitor request: pick, sign off, deliver, then it is held",
     await go(page, "#/me/ask");
     await expect(page.getByRole("heading", { level: 2,
       name: "IT and equipment" })).toBeVisible();
-    await page.getByRole("link", { name: /^New equipment/ }).click();
+    await page.getByRole("link", { name: /^New equipment/ }).first()
+      .click();
     // Drop-downs only (one optional note box), and the kit is picked.
     await expect(page.locator("main input[type=text]")).toHaveCount(0);
     await page.getByLabel("What you need").selectOption("Monitor");
@@ -46,7 +47,8 @@ test("a monitor request: pick, sign off, deliver, then it is held",
 
     await asRole(page, /IT manager/);
     await go(page, "#/it/requests");
-    await expect(page.getByText(/For IT: 1/)).toBeVisible();
+    // Two requests wait at IT already (the demo starts with some).
+    await expect(page.getByText(/For IT: 3/)).toBeVisible();
     await page.getByRole("link", { name: /New equipment: Vista 27/ })
       .first().click();
     await expect(page.getByText("AED")).toHaveCount(0);

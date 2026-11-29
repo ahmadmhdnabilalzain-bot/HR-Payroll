@@ -88,8 +88,11 @@ test("access request: the line manager returns it with a comment",
     await go(page, "#/me/ask/new/tpl-access");
     await page.getByRole("button", { name: /^Send to / }).click();
     await expect(page.getByText("Step 1 of 3").first()).toBeVisible();
+    // The demo starts with finished requests, so the new one is not
+    // ask-1: read its address from the page that opened.
+    const mine = await page.evaluate(() => location.hash);
     await asRole(page, /^Team manager/);
-    await go(page, "#/me/ask/ask-1");
+    await go(page, mine);
     await page.getByRole("button", { name: "Return with comment" }).click();
     await page.getByRole("textbox", { name: "Comment" })
       .fill("Which branch?");
