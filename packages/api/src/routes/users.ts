@@ -95,7 +95,12 @@ async function inviteUser(ctx: ReqCtx<InviteRequest>) {
   return { setupToken, expiresAt };
 }
 
-/** Locks the invite row: parallel accepts queue, the losers get 410. */
+/**
+ * Locks the invite row: parallel accepts queue, the losers get 410. An
+ * invite for an employee whose exit closed after it was issued is
+ * spent too, so every way in (password or SSO) shares the guard. The
+ * token starts with the company id.
+ */
 export async function openInvite(tx: Db, deps: HandlerDeps,
   token: string) {
   const [inv] = await tx.query<InviteRow>(
@@ -106,6 +111,8 @@ export async function openInvite(tx: Db, deps: HandlerDeps,
   if (Date.parse(inv.expires_at) <= deps.now().getTime()) {
     throw new ApiError("INVITE_EXPIRED");
   }
+  await assertInviteNotSpentByExit(tx, token.split(".")[0]!.toLowerCase(),
+    inv, new Date(Date.parse(inv.expires_at) - INVITE_MS).toISOString());
   return inv;
 }
 
@@ -133,7 +140,7 @@ async function userFor(tx: Db, ctx: ReqCtx<AcceptInviteRequest>,
  * index also counts revoked memberships, so a revoked link still holds
  * the employee; only the same user can take it back.
  */
-async function assertEmployeeFree(tx: Db, m: { companyId: string;
+export async function assertEmployeeFree(tx: Db, m: { companyId: string;
   userId: string; employeeId: string | null }) {
   if (m.employeeId === null) return;
   const linked = await tx.query(
@@ -167,8 +174,6 @@ async function acceptIn(tx: Db, ctx: ReqCtx<AcceptInviteRequest>,
   const at = ctx.deps.now().toISOString();
   const inv = await openInvite(tx, ctx.deps, ctx.body.setupToken);
   const userId = await userFor(tx, ctx, inv.email, verifiedId);
-  await assertInviteNotSpentByExit(tx, companyId, inv,
-    new Date(Date.parse(inv.expires_at) - INVITE_MS).toISOString());
   await joinCompany(tx, { companyId, userId, role: inv.role,
     employeeId: inv.employee_id, at });
   await tx.query("UPDATE invites SET used_at = $2 WHERE id = $1",

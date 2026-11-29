@@ -5,7 +5,7 @@ import type { SsoProvider } from "../channels/ports";
 import type { Db } from "../db/db";
 import type { ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
-import { openInvite } from "../routes/users";
+import { assertEmployeeFree, openInvite } from "../routes/users";
 import {
   inviteEmailOk,
   jitEligible,
@@ -104,6 +104,8 @@ export async function inviteAccept(ctx: ReqCtx, p: SsoProvider,
     const userId = await newUser(tx, ctx, id, inv.email.toLowerCase());
     await addIdentity(tx, ctx, p, id, userId);
     const at = ctx.deps.now().toISOString();
+    await assertEmployeeFree(tx, { companyId, userId,
+      employeeId: inv.employee_id });
     await insertMembership(tx, { companyId, userId, role: inv.role,
       employeeId: inv.employee_id, at });
     await tx.query("UPDATE invites SET used_at = $2 WHERE id = $1",
