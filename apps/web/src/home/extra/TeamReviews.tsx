@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { AppraisalView, ProbationEvaluationView }
   from "../../demo/data/team-types";
 import type { ProbationRecord } from "../../demo/team-state";
+import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { Status, type Tone } from "../../people/team/common";
@@ -59,7 +60,7 @@ export function TeamReviews() {
         columns={[
           { key: "p", label: W.person, render: (a) => (
             <span className={s.name}>
-              <span>{a.employeeName}</span>
+              <a href={hrefOf("people", a.employeeId)}>{a.employeeName}</a>
               <span className={s.sub}>{a.title}</span>
             </span>) },
           { key: "s", label: W.appraisal, render: (a) => (
@@ -81,7 +82,8 @@ export function TeamReviews() {
             return (
               <li key={x.id}><span className={s.line}>
                 <span className={s.lineMain}>
-                  <span>{x.employeeName}</span>
+                  <a href={hrefOf("people", x.employeeId)}>
+                    {x.employeeName}</a>
                   <small>{fill(W.onProbation,
                     { date: x.probationEnd.display })}</small>
                   <Status tone={r === undefined ? "open" : "warn"}>
