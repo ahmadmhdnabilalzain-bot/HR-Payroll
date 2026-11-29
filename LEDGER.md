@@ -3919,3 +3919,14 @@ Tests and results (web, one worker, one browser, trace off):
   policy needs); a proposed task is created only after a person confirms
   the assignee and wording; the minutes are marked as machine-written
   until a person has read them; every use is audited.
+
+## 24bi. Owner direction: order of the closing steps (2026-11-29)
+
+1. Finish the last builds (Finance step, Other payments, API fixes).
+2. Full advisor review of the code, without the browser. Whatever it
+   finds is fixed and merged.
+3. Then the full walkthrough as a real company (browser, all roles,
+   tenants, the sharded e2e).
+4. When all is confirmed: the visuals, theme and UI upgrade ("Full theme
+   and shell", 24z), with one more review afterwards for anything not
+   clickable. Deploy only when the owner says.
