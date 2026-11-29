@@ -14,6 +14,7 @@ import { History, type HistoryItem } from "./History";
 import { letterIsOpen, letterRows, type LetterRow } from "./model";
 import { NotFound } from "./Outside";
 import s from "./papers.module.css";
+import { OpenDocument } from "../../docs/OpenDocument";
 import { Stack, Status } from "./Status";
 import { usePapers, type Papers } from "./usePapers";
 import { LETTER_KIND, LETTER_STATUS, VERB } from "./words";
@@ -75,7 +76,8 @@ export function Letters() {
         ]}
         columns={[
           { key: "k", label: "Letter", render: (l) => (
-            <Stack main={LETTER_KIND[l.kind]}
+            <Stack main={<OpenDocument kind="letter" subject={l.id}>
+              {LETTER_KIND[l.kind]}</OpenDocument>}
               sub={p.nameOf(l.employeeId)} />) },
           { key: "f", label: "For", render: (l) => l.purpose },
           { key: "r", label: "Requested",

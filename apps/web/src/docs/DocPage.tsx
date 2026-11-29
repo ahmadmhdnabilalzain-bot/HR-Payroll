@@ -36,7 +36,7 @@ export function DocPage({ rest }: { rest: string[] }) {
 
 function Gone(p: { title: string; why: string }) {
   return (
-    <section aria-labelledby="doc-h">
+    <section aria-labelledby="doc-h" className={s.wrap}>
       <PageHead id="doc-h" title={p.title} back={{ label: "Documents",
         href: FINDER }} />
       <div className={s.denied}>
@@ -53,7 +53,8 @@ function Denied(p: { title: string; viewer: Who }) {
   const { data } = useDemo();
   const hr = data.people.personas().hrId;
   return (
-    <section aria-labelledby="doc-h" data-doc-denied="">
+    <section aria-labelledby="doc-h" data-doc-denied=""
+      className={s.wrap}>
       <PageHead id="doc-h" title={p.title} back={{ label: "Documents",
         href: FINDER }} />
       <div className={s.denied}>
@@ -126,7 +127,7 @@ function Open(p: { grant: Extract<OpenResult, { ok: true }>;
   const t = tone(doc);
   const page = p.focus === null ? 0 : fieldPage(doc.kind, p.focus);
   return (
-    <section aria-labelledby="doc-h">
+    <section aria-labelledby="doc-h" className={s.wrap}>
       <PageHead id="doc-h" title={doc.title} lede={doc.holderName}
         back={{ label: "Documents", href: FINDER }}
         badge={t === null ? undefined : <StatusPill tone={t}>

@@ -9,6 +9,7 @@ import { useTimeData } from "../time/shared";
 import b from "../ui/button.module.css";
 import { PageHead, StatusPill } from "../ui/templates";
 import { useMaskText } from "../ui/mask";
+import { OpenItemDocument } from "../docs/OpenDocument";
 import { FixPanel } from "./Fix";
 import { History } from "./History";
 import { parseItem, type ItemKind } from "./href";
@@ -105,6 +106,7 @@ function View({ m }: { m: ItemModel }) {
               <p><a className={`${b.btn} ${b.quiet}`} href={m.record.href}>
                 {m.record.label}</a></p>
             )}
+            <OpenItemDocument type={m.type} id={m.id} />
           </Block>
           <Owner m={m} />
           <NextSteps m={m} />

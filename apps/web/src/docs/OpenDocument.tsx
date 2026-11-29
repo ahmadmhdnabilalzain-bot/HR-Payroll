@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
+import { useDemo } from "../demo/state";
 import b from "../ui/button.module.css";
+import { feedOf, rowIdFor } from "./catalogue";
 import { docHref } from "./href";
-import { KINDS } from "./kinds";
+import { isDocKind, KINDS } from "./kinds";
 import type { DocKind } from "./types";
 import s from "./docs.module.css";
 
@@ -36,4 +38,30 @@ export function OpenDocument(p: { kind: DocKind; subject: string;
       data-open-document="" aria-label={p.children === undefined
         ? `Open ${name}` : undefined}>{p.children ?? name}</a>
   );
+}
+
+/** On an item page: the document the item is about, when it is one
+ * (an expiring paper, a government letter, a letter). */
+export function OpenItemDocument(p: { type: string; id: string }) {
+  const { data } = useDemo();
+  const row = p.type === "expiry" || p.type === "document"
+    ? feedOf(data).find((r) => r.id === p.id) : undefined;
+  const kind: string | undefined = row?.kind ?? (p.type === "gov-letter"
+    ? "gov-letter" : p.type === "letter" ? "letter" : undefined);
+  if (kind === undefined || !isDocKind(kind)) return null;
+  return <OpenDocument kind={kind} subject={p.id} field="expiry"
+    variant="button">Open the document</OpenDocument>;
+}
+
+/** Open a person's paper by who holds it and what it is (screens that
+ * know the person and the kind but not the feed row). Nothing is shown
+ * when the person holds no such paper. */
+export function OpenHeld(p: { employeeId: string; kind: DocKind;
+  field?: string | undefined; children?: ReactNode;
+  variant?: "link" | "button" }) {
+  const { data } = useDemo();
+  const id = rowIdFor(data, p.employeeId, p.kind);
+  if (id === null) return null;
+  return <OpenDocument kind={p.kind} subject={id} field={p.field}
+    variant={p.variant ?? "button"}>{p.children}</OpenDocument>;
 }

@@ -1,3 +1,4 @@
+import { docRefHref } from "../docs/href";
 import type { HomeNotification } from "../demo/data/home-types";
 import type {
   ChatMessage,
@@ -213,7 +214,8 @@ export function refHref(d: DemoData, s: S, r: ChatRef): string | null {
       }
       case "payslip-line": return canSeePay(d, s, r.id)
         ? hrefOf("people", r.id, "payslip") : null;
-      case "document": return staff && r.id === me
+      case "document": return r.id.includes("/") ? docRefHref(r.id)
+        : staff && r.id === me
         ? hrefOf("me", "documents") : company
           ? hrefOf("people", r.id) : null;
       case "leave": return hrefOf("time-off");

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
+import { OpenDocument } from "../../docs/OpenDocument";
 import { personFor } from "../../demo/time-off";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
@@ -208,7 +209,9 @@ export function GovLetterRecord(p: { id: string }) {
             </ol>
             <ul className={s.chips} aria-label="Attachments">
               {l.attachments.map((f) => (
-                <li key={f.name} className={s.chip}>{f.name} · {f.size}</li>
+                <li key={f.name} className={s.chip}>
+                  <OpenDocument kind="gov-letter" subject={l.id}>
+                    {f.name}</OpenDocument> · {f.size}</li>
               ))}
             </ul>
             <KeyValues items={[

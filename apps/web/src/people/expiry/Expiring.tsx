@@ -1,4 +1,6 @@
 import { useDemo } from "../../demo/state";
+import { isDocKind } from "../../docs/kinds";
+import { OpenDocument } from "../../docs/OpenDocument";
 import { personFor } from "../../demo/time-off";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
@@ -58,6 +60,18 @@ export function useExpiryActions() {
       () => dispatch({ type: "expiry-unupload", rowId: r.id }));
   };
   return { start, upload, me };
+}
+
+/** The paper's name, as the link that opens it. */
+const kindName = (r: ExpiryView) => isDocKind(r.kind)
+  ? <OpenDocument kind={r.kind} subject={r.id} field="expiry">
+    {r.display.kind}</OpenDocument> : r.display.kind;
+
+/** Open the paper itself, at its end date (every row, every role). */
+function OpenPaper(p: { row: ExpiryView }) {
+  return isDocKind(p.row.kind) ? <OpenDocument kind={p.row.kind}
+    subject={p.row.id} field="expiry" variant="button">Open
+  </OpenDocument> : null;
 }
 
 /** The one action a row offers the viewer. */
@@ -126,13 +140,14 @@ export function Expiring() {
       columns={[
         { key: "who", label: hr ? "Holder" : "Paper", render: (r) => hr
           ? <span>{r.holderName}<span className={s.meta}>
-            {" "}· {r.display.kind}</span></span> : r.display.kind },
+            {" "}· {kindName(r)}</span></span> : kindName(r) },
         { key: "on", label: "Ends", render: (r) => (
           <span>{dayText(r.expiresOn, lang)}<span className={s.meta}>
             {" "}· {r.display.when}</span></span>) },
         { key: "b", label: "Status", render: (r) => <BucketPill row={r} /> },
       ]}
-      rowActions={(r) => <RowAction row={r} />}
+      rowActions={(r) => <><OpenPaper row={r} />
+        <RowAction row={r} /></>}
       empty={hr ? "Nothing ends within 90 days." : "No papers with an " +
         "end date on file."} />
   );

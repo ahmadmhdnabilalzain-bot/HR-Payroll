@@ -67,6 +67,11 @@ export const FILES_TYPE: Partial<Record<DocKind, string>> = {
   passport: "Passport", "residence-visa": "Residence visa",
   "emirates-id": "Emirates ID" };
 
+/** The paper kind a Files-screen type word names. */
+export const kindOfType = (type: string): DocKind | null =>
+  (Object.entries(FILES_TYPE).find(([, v]) => v === type)?.[0] as
+    DocKind | undefined) ?? null;
+
 /** The page of the sample that holds a field (0 is the first). */
 export function fieldPage(kind: DocKind, field: string): number {
   if (kind === "contract") return field === "salary" ? 1 : 0;

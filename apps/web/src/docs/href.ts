@@ -13,6 +13,13 @@ export function docHref(kind: DocKind, subject: string,
     : [field]));
 }
 
+/** The link for a document id as the audit and messages hold it
+ * (`<kind>/<subject>`). */
+export function docRefHref(id: string): string {
+  const i = id.indexOf("/");
+  return hrefOf("doc", id.slice(0, i), id.slice(i + 1));
+}
+
 /** A document that is not in the catalogue (a receipt, a quotation, a
  * case file): who it is for and what it is called, in one subject. */
 export const adHocSubject = (holderId: string | null, label: string):

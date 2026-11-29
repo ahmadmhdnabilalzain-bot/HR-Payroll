@@ -1,5 +1,7 @@
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
+import { isDocKind } from "../docs/kinds";
+import { OpenDocument } from "../docs/OpenDocument";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { FilterList } from "../ui/templates";
@@ -41,8 +43,12 @@ export function MyDocuments() {
         : `${task.title}. ${task.dueText}.`}
       actions={action} rows={rows} rowKey={(x) => x.id}
       columns={[
-        { key: "d", label: t("me.colDocument"), render: (x) =>
-          x.kindText.charAt(0).toUpperCase() + x.kindText.slice(1) },
+        { key: "d", label: t("me.colDocument"), render: (x) => {
+          const name = x.kindText.charAt(0).toUpperCase() +
+            x.kindText.slice(1);
+          return isDocKind(x.kind) ? <OpenDocument kind={x.kind}
+            subject={x.id}>{name}</OpenDocument> : name;
+        } },
         { key: "n", label: t("me.colNumber"), render: (x) => x.number },
         { key: "e", label: t("me.colExpires"), render: (x) =>
           `${x.expiresOn.display}, ${t("me.daysLeft", {
@@ -52,6 +58,8 @@ export function MyDocuments() {
             ? "warn" : "good"}>
             {x.daysLeft <= CHECK_DAYS ? t("me.docCheck") : t("me.docValid")}
           </span>) }]}
+      rowActions={(x) => isDocKind(x.kind) ? <OpenDocument kind={x.kind}
+        subject={x.id} variant="button">Open</OpenDocument> : null}
       empty={t("me.documentsEmpty")} />
   );
 }

@@ -5,7 +5,7 @@ import { hrefOf } from "../demo/route";
 import { formatMoney } from "../i18n/format";
 import { itemHref } from "../item/href";
 import { FILES_TYPE, KIND_LIST, KINDS } from "./kinds";
-import { splitSubject } from "./href";
+import { docHref, splitSubject } from "./href";
 import {
   birthDate, fictionalNumber, hash, longDate, yearsBefore,
 } from "./facts";
@@ -32,6 +32,19 @@ export function feedOf(d: DemoData): ExpiryRow[] {
   const rows = d.expiry.feed();
   FEEDS.set(d, rows);
   return rows;
+}
+
+/** The link that opens an expiry-feed paper, or null. */
+export function docLinkOf(d: DemoData, rowId: string): string | null {
+  const r = feedOf(d).find((x) => x.id === rowId);
+  return r === undefined ? null : docHref(r.kind, r.id);
+}
+
+/** The feed row (and so the document) of a person's paper. */
+export function rowIdFor(d: DemoData, employeeId: string,
+  kind: DocKind): string | null {
+  return feedOf(d).find((r) => r.employeeId === employeeId &&
+    r.kind === kind)?.id ?? null;
 }
 
 const slug = (t: string): string => t.toLowerCase()
@@ -218,19 +231,18 @@ function paperDoc(c: DocCtx, kind: DocKind, subject: string):
     return finish(c, r);
   }
   if (kind === "esign") {
-    const x = c.d.files.sign.docs().find((y) => y.id === subject);
+    const x = c.d.esign.docs().find((y) => y.id === subject);
     if (x === undefined) return null;
-    const p = c.d.people.people().find((y) => y.name.en === x.personName);
+    const p = person(c, x.subjectId);
     r.title = x.title; r.holderId = p?.id ?? null;
-    r.holderName = x.personName; r.number = x.reference;
-    r.numberMasked = x.reference; r.issuedOn = x.signedOn?.iso ?? null;
-    r.source = x.signedOn === null ? "Waiting for a signature"
-      : `Signed by ${x.signerName}`;
-    r.facts = [["Document", x.title], ["For", x.personName],
-      ["Reference", x.reference], ["Signer", `${x.signerName}, ` +
-        x.signerRole]];
-    r.linked = [{ label: "E-sign list", href:
-      hrefOf("people", "files", "signatures") }];
+    r.holderName = x.subjectName; r.source = x.seeded.length === 0
+      ? "Waiting for signatures" : `Signed by ${x.seeded.length} of ` +
+        `${x.signers.length} before the demo day`;
+    r.facts = [["Document", x.title], ["For", x.subjectName],
+      ["Signers", x.signers.map((y) => `${y.name} (${y.signsAs})`)
+        .join(", ")], ["Text", x.lines.join(" ")]];
+    r.linked = [{ label: "E-sign record", href:
+      hrefOf("people", "files", "signatures", x.id) }];
     return finish(c, r);
   }
   if (kind === "gov-letter") {
@@ -297,7 +309,7 @@ export function allDocs(c: DocCtx): DocRecord[] {
       const) add(resolveDoc(c, k, p.id));
   }
   for (const l of c.d.papers.letters()) add(resolveDoc(c, "letter", l.id));
-  for (const x of c.d.files.sign.docs()) add(resolveDoc(c, "esign", x.id));
+  for (const x of c.d.esign.docs()) add(resolveDoc(c, "esign", x.id));
   for (const g of c.d.expiry.govLetters()) {
     add(resolveDoc(c, "gov-letter", g.id));
   }
