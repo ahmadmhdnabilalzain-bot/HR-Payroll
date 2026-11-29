@@ -18,7 +18,8 @@ The PDPL note labels its items READ, not VERIFIED. I treated READ as VERIFIED.
 Method: each cited primary URL was re-fetched on 29 November 2026 with the
 Firecrawl scrape tool (direct curl is blocked by the proxy). Several pages
 were served from Firecrawl's cache (cached 27 to 29 November 2026); the
-cache time is not an official publication date. Large PDFs were saved to
+cache time is not an official publication date. Only MD 197 was refetched
+with maxAge 0 (a live pull); see row 7.05. Large PDFs were saved to
 disk and searched, so article numbers were read from the full text, not from
 extracts. Search-result excerpts were used only to find a URL, and every
 page quoted below was then opened.
@@ -39,21 +40,22 @@ Line numbers point at the note line where the claim starts.
 
 ## 2. Summary
 
-140 table rows (some rows group several quotes from one source).
+145 table rows (some rows group several quotes from one source).
 
 | Result | Rows |
 |---|---|
-| MATCH | 118 |
+| MATCH | 123 |
 | MISMATCH | 0 |
 | ARTICLE-NUMBER-WRONG | 4 (rows 2.10, 2.20, 2.21, 4.24) |
-| VERSION-DIFFERS | 3 (rows 4.03, 7.05, 7.06) |
-| UNREACHABLE | 7 (rows 1.18, 4.28, 6.07, 6.08, 7.15, 8.25, 8.26) |
+| VERSION-DIFFERS | 5 (rows 4.03, 4.30, 4.31, 4.32, 7.06) |
+| UNREACHABLE | 5 (rows 1.19, 4.28, 6.07, 6.08, 7.15) |
 | STRETCHED | 8 (rows 1.06, 2.04, 2.13, 2.15, 5.04, 5.09, 7.04, 8.23) |
 
 No quoted sentence was invented: every quote was found in a primary page,
-though some sat at a different article number than the note gave.
-UNREACHABLE rows are items with no cited URL or not opened, not failed
-fetches. Every URL the notes cite for a legal quote opened.
+though some sat at a different article number or in a newer or older text
+than the note gave. UNREACHABLE rows are items with no cited URL or only
+search snippets, not failed fetches. Every URL the notes cite for a legal
+quote opened.
 
 Highest-impact findings (details in sections 4 and 5):
 
@@ -63,9 +65,10 @@ Highest-impact findings (details in sections 4 and 5):
 2. VAT:122 says the MoF Guidelines copy read is V 1.1 of 1 June 2026. The
    cover of the file at that URL says "Version V 2.1, Date: 25 November 2026".
 3. MD 197 of 2026 (the 14 Business Days rule, the tax-group and exempt
-   financial-services exclusions, the new Article 11) is read, but the MoF
-   copy is marked CONFIDENTIAL, has a blank issue date and says "come into
-   force on 01 October" with no year. Say "text read, status not confirmed".
+   financial-services exclusions, the new Article 11) is read. A live
+   refetch prints "01 October 2026", but the MoF copy is still marked
+   CONFIDENTIAL with a blank issue date. Say "text read; gazette copy not
+   seen".
 4. VAT:190 says payroll data of bank staff "is Confidential Data". The Bank
    Outsourcing Regulation (Art 1.6) defines Confidential Data as data about a
    Bank customer. The same holds for insurers (Art 1, item 10).
@@ -73,13 +76,17 @@ Highest-impact findings (details in sections 4 and 5):
    Art 6.5(b) of the Fitness and Propriety Regulation.
 6. INT:714 and INT:709 put Open Finance consent at "Art 2" and the product
    scope list at "Art 1". They are Art 22 and Art 5.
-7. INT:273 calls ER Art 31 (14-day referral) and DL 33 Art 54 a conflict.
-   Art 54(4) hands the period to the Executive Regulation, so there is none.
-8. INT:659 names only the 20 and 50 per cent caps of DL 33 Art 25. Art 25
+7. INT:273 treats ER Art 31 (14-day referral) and DL 33 Art 54 as
+   possibly conflicting. DL 54(4) hands the period to the Executive
+   Regulation, so they look reconcilable; counsel to confirm.
+8. INT:655 names only the 20 and 50 per cent caps of DL 33 Art 25. Art 25
    also has 5 per cent, one quarter and five-day caps.
-9. The 1 September 2026 amendment of the VAT Executive Regulation replaces
-   Arts 29, 41, 52, 53, 55, 57 and 60, not only Art 29 (VAT:30, VAT:33).
-   The Arabic Art 53 and Art 55 match what the note used.
+9. The Arabic amendments page lists, under the 1 September 2026 header,
+   new and previous texts of ER Arts 29, 41, 52, 53, 55, 57 and 60, not only
+   Art 29 (VAT:30, VAT:33); the split between instruments is inferred from
+   page order. Arabic Arts 53 and 55 match the note. English ER 60(1)(e) and
+   57(1) as printed on the portal differ from the PDF the note quoted, and
+   the portal prints two Art 31 texts (rows 4.30 to 4.32).
 10. The PDPL quotes (Arts 1 to 29), the MD 340 quotes, the CBUAE
     outsourcing quotes, FTA Decisions 13 and 4 of 2026 and the Emiratisation
     figures (AED 10,000 per month, 96,000, 108,000) match. The only PDPL
@@ -132,6 +139,9 @@ Highest-impact findings (details in sections 4 and 5):
 | U41 | https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws |
 | U42 | https://doh.gov.ae/-/media/A78104416DF2440E89AC90FB75F11055.ashx |
 | U43 | https://uaelegislation.gov.ae/en/legislations/1534/download (Copyright Decree-Law 38/2021) |
+| U45 | https://mohre.gov.ae/en/media-center/news/10/7/2019/ (Arabic-slug page "MOHRE reduces fees of 145 services and transactions"; opened through the search result) |
+| U46 | https://www.mohre.gov.ae/en/services/work-permit-quotas-for-establishments-2022 |
+| U47 | https://ai.gov.ae/personal-data-protection-law/ |
 | U44 | http://search.taxcentral.ae/wp-content/uploads/2024/09/FINANCIAL-SERVICES-VAT-Guide-VATGFS1-July-2019.pdf (third-party mirror) |
 
 ## 4. Verification table
@@ -157,7 +167,8 @@ Highest-impact findings (details in sections 4 and 5):
 | 1.15 | PDPL:255-275 | Arts 22 and 23 cross-border transfer | U01 | MATCH | |
 | 1.16 | PDPL:284-296 | Art 26 penalties by Cabinet decision; Art 27; Art 9(4) | U01 | MATCH | |
 | 1.17 | PDPL:17-19 | Related legislation lists only KYC platform (30/2024) and Child Digital Safety (26/2025) | U02 | MATCH | |
-| 1.18 | PDPL:15-16, 36-52 | ai.gov.ae summary page; priviq, iconnectitbs, business-ciso, FTI pages on executive regulations and the new Federal Authority | none | UNREACHABLE | Not re-fetched; already labelled secondary in the note |
+| 1.18 | PDPL:15-16, 22 | AI Office summary page repeats the six-month regularisation rule and the Data Office as federal regulator | U47 | MATCH | "Data controllers and data processors shall adjust their statuses in conformity with the provisions of the law within a period of six months after the date of issuance of its Executive Regulation." and "The UAE Data Office will act as the federal data regulator in the UAE." |
+| 1.19 | PDPL:36-52 | priviq, iconnectitbs, business-ciso, FTI pages on executive regulations and the new Federal Authority | none | UNREACHABLE | Not attempted: search snippets only, already labelled secondary in the note |
 
 ### 4.2 Priority 2: CBUAE outsourcing and Fitness and Propriety
 
@@ -205,7 +216,7 @@ Highest-impact findings (details in sections 4 and 5):
 |---|---|---|---|---|---|
 | 4.01 | VAT:30 | Portal page: last update 01 Sep 2026, 7 amendments, Gazette 624; amendments in 2020, 2021 x2, 2022, 2024, 2025, 2026 | U08, U09 | MATCH | Issued 26 Nov 2017, effective 1 Jan 2018 |
 | 4.02 | VAT:31 | English PDF is older than the portal: P2 53(1)(c)(1) wording; 54(3) absent from P2 | U07, U08 | MATCH | P2 53(1)(c)(1): "If it is a legal obligation to provide such services or goods to such employees under any applicable labor law"; P2 Art 54 has clauses (1) and (2) only |
-| 4.03 | VAT:21, 30, 33 | "The 1 Sep 2026 amendment of article 29" (single amendment, 2026 entry) | U09 | VERSION-DIFFERS | The 01 Sep 2026 resolution replaces Arts 29, 41, 52, 53, 55, 57 and 60. The note's English quotes of ER 57 and ER 60 come from the older PDF; substance is unchanged (57: AED 5,000,000, 10 and 5 years; 60(8): "any other clause specified by a decision of the Minister"). Re-read ER 41 and ER 52 in the amended text before building |
+| 4.03 | VAT:21, 30, 33 | "The 1 Sep 2026 amendment of article 29" (single amendment, 2026 entry) | U09 | VERSION-DIFFERS | The amendments page shows one date header ("01 سبتمبر 2026") followed by new and previous texts of Arts 29, 41, 52, 53, 55, 57 and 60, then a further block (Arts 4, 54, 55) with no date shown. Which amending instrument each block belongs to is not printed by the scrape, so the split after Art 60 is an inference. Arts 53 and 55 (Arabic) match the wording the note used. Arts 57(1) and 60(1)(e) differ from the English PDF the note quoted (rows 4.30, 4.31) |
 | 4.04 | VAT:33 | Portal HTML index omits Art 55 between Parts Ten and Eleven; the amendments page prints the in-force Art 55 | U08, U09 | MATCH | Part Eleven in the HTML jumps from Art 54 to Art 56; Art 55 appears only on the amendments page |
 | 4.05 | VAT:86-90 | ER 55(1) to (18) in-force text (Arabic, translated by the note): 55(6)(d), 55(7)(a) to (d), 55(8) to (12), 55(11) AED 250,000, 55(13) to (18) | U09 | MATCH | Arabic matches the note's translation. 55(6)(d) refers to "clause (19)", which does not exist (clauses stop at 18): a dangling cross-reference, consistent with "clause 19, not printed" |
 | 4.06 | VAT:91 | English P2 55(7)(a): "the percentage of refundable input tax ... to the total of input tax"; Arabic says value of supplies | U07, U09 | MATCH | The conflict the note describes is real |
@@ -232,6 +243,10 @@ Highest-impact findings (details in sections 4 and 5):
 | 4.27 | VAT:179 | FTA Decision 4 of 2026: header "Issued 2 Jun 2026 (Effective 30 Jul 2026)", Art 5 "date of publication"; Art 2, 3(1), 3(3)(a), 4 quotes | U12 | MATCH | Date conflict inside the document confirmed |
 | 4.28 | VAT:102 | FTA Decision 17 of 2026 (six cases) | none | UNREACHABLE | Carried from the 26 Nov note; no URL in the note; not re-fetched |
 | 4.29 | VAT:22, 70, 76, 91 | FTA Financial Services guide VATGFS1: 4.1.2, 4.1.5, 4.1.7, 4.3.7, 5.1.3 and footnote 12, labelled "VERIFIED guidance" | U44 | MATCH | Text matches the mirror, but the source is a third-party mirror of a July 2019 guide, not tax.gov.ae. Label SECONDARY (see section 5) |
+| 4.30 | VAT:50 | ER 60(1)(e) credit-note particulars (quoted from the English PDF) | U08 | VERSION-DIFFERS | Current portal text adds a sentence: "In case multiple credit notes are issued in relation to the same tax invoice, the supply value stated in the tax invoice in the subsequent tax credit note shall be the value adjusted according to the previous tax credit note." Affects rule R07 (credit-note chains) |
+| 4.31 | VAT:92 | ER 57(1): "single item of expenditure" of "AED 5,000,000 or more excluding the tax", life 10 and 5 years | U08, U07 | VERSION-DIFFERS | Current portal text: "a Capital Asset shall be a business asset having a cost of (5,000,000) five million dirhams or more, exclusive of Tax, in respect of which Tax is paid and which has an estimated useful life equal to or exceeding" ten years (buildings) or five years (other). Amount and lives are the same; the "single item of expenditure" wording is the older text |
+| 4.32 | VAT:65, 66 (R11) | ER 31(1) to (3) export of services, 30-day presence test | U08, U07 | VERSION-DIFFERS | The portal HTML prints two Art 31 texts one after the other with no label. The first says "less than one month and if his presence in the State is not effectively connected" and has no clause 1(a)(3); the second equals the English PDF the note used ("less than (30) thirty days, or his presence in the State is not effectively connected"). Which governs is not shown: confirm with the Arabic text before coding R11 |
+| 4.33 | VAT:39-50, 58, 63-66, 107-116 | Other ER articles quoted from the English PDF (9 to 12, 28, 42, 43, 48, 49, 50, 51, 56, 58, 59, 61, 62, 63, 64, 71, 72) compared with the current portal HTML | U07, U08 | MATCH | Automated comparison: wording identical (similarity 1.0) except trivial punctuation in 11, 72 and 60 (apart from 60(1)(e)). Arts 29, 41, 53, 54, 57 differ because they were amended (53 and 54(3) already handled in rows 4.02 and 4.17) |
 
 ### 4.5 Priority 5: labour law (deductions, caps, hours, Ramadan)
 
@@ -240,12 +255,12 @@ Highest-impact findings (details in sections 4 and 5):
 | 5.01 | FIN:239, VAT:199, INT:246, 289 | DL 33 Art 51: 21 and 30 days on basic wage; part-year; unpaid absence excluded; last basic wage; "does not exceed two years' wage"; deductions; Cabinet alternatives | U17 | MATCH | Clause numbers (FIN says not preserved): 51(2)(a), (b); 51(3) part-year; 51(4) unpaid absence; 51(5) last basic wage; 51(6) two-year cap; 51(7) deductions; 51(8) Cabinet systems; 51(1) nationals follow pension law |
 | 5.02 | INT:461-463 | Art 25(1)(a) quote "recovering loans, within the maximum monthly deduction rate, after the worker's written consent, without any interests" | U17 | MATCH | Condensed without ellipses. Real: "Recovering loans granted to the Worker, within the maximum monthly deduction rate from the Worker's wage stipulated in this Article, after obtaining the Worker's written consent, and without any interests." |
 | 5.03 | INT:463-465 | Art 25(1)(b) excess payments up to 20% of wage; Art 25(2) all deductions never above 50% | U17 | MATCH | |
-| 5.04 | INT:659, 508-511 | Pre-flight "Net after deductions respects Art 25 caps (20 per cent, 50 per cent)" | U17 | STRETCHED | 20% applies only to recovering over-payments (25(1)(b)). Art 25 also caps: (f) violations at 5% of wage; (g) court-judgment debts at a quarter of wage (more for alimony); (h) damage repairs at five days' wage per month; 25(2) all deductions at 50% |
+| 5.04 | INT:655, 508-511 | Pre-flight "Net after deductions respects Art 25 caps (20 per cent, 50 per cent)" | U17 | STRETCHED | 20% applies only to recovering over-payments (25(1)(b)). Art 25 also caps: (f) violations at 5% of wage; (g) court-judgment debts at a quarter of wage (more for alimony); (h) damage repairs at five days' wage per month; 25(2) all deductions at 50% |
 | 5.05 | INT:236-247 | Art 47(1) to (3): unlawful termination (proven serious complaint or case); compensation "must not exceed the wage of the Worker for a period of three (3) months"; gratuity not prejudiced | U17 | MATCH | Number lost in the note is Art 47 |
 | 5.06 | INT:255-256 | Art 53: pay "within fourteen (14) days" of end of contract | U17 | MATCH | |
 | 5.07 | INT:257-268 | Art 54(2), (3), (5): Ministry resolves claims up to AED 50,000; court within 15 working days; court decides in 30 working days; Ministry may oblige wages for up to 2 months | U17 | MATCH | Number lost in the note is Art 54 |
 | 5.08 | INT:269-272 | ER Art 31(1), (2): amicable settlement; referral to court "within (14) Fourteen days as of the application date" | U18 | MATCH | |
-| 5.09 | INT:273-277 | "Conflict check": ER Art 31 (14-day referral) versus decree-law dispute article (AED 50,000, 15 and 30 working days); which governs is NOT FOUND | U17, U18 | STRETCHED | No conflict. DL 54(4): where amicable settlement is not possible "within the period specified by the Executive Regulation", and outside the AED 50,000 track in 54(2), the Ministry refers the dispute to court. ER 31(2) sets that period at 14 days. 54(2) and (3) are a separate track |
+| 5.09 | INT:273-277 | "Conflict check": ER Art 31 (14-day referral) versus decree-law dispute article (AED 50,000, 15 and 30 working days); which governs is NOT FOUND | U17, U18 | STRETCHED | The note's own wording is hedged, but the text may reconcile the two. DL 54(4): where amicable settlement is not possible "within the period specified by the Executive Regulation", outside the AED 50,000 track in 54(2), the Ministry refers the dispute to court; ER 31(2) sets 14 days. On its face ER 31(2) sends every unsettled dispute to court, while DL 54(2) lets the Ministry decide claims up to AED 50,000. Reconcilable via 54(4); counsel to confirm |
 | 5.10 | INT:356-358 | ER remote work definition; "The Ministry may create other work models" | U18 | MATCH | ER Art 5(1)(a) and 5(2) |
 | 5.11 | INT:83-88 | ER classification of establishments (criteria quote) | U18 | MATCH | ER Art 2(1) |
 | 5.12 | INT:761-762 | ER basis: "The normal working hours shall be reduced by two hours during the holy month of Ramadan." | U18 | MATCH | ER Art 15(2). DL 33 Art 17(4) leaves Ramadan hours to the ER; DL 33 Art 17(1) sets 8 hours a day, 48 a week |
@@ -273,7 +288,7 @@ Highest-impact findings (details in sections 4 and 5):
 | 7.02 | VAT:44, 146, FIN:247 | Art 6(5): "within fourteen (14) Business Days from the Date of Business Transaction" (MD 197); original "within 14 days" | U13, U14 | MATCH | |
 | 7.03 | VAT:117, 147 | Original MD 243 Art 11 required storage in the State; MD 197 drops it | U13, U14 | MATCH | Original: "store ... within the State in accordance with the timeline prescribed under the Tax Procedures Law". MD 197 Art 11: "retain ... for the period prescribed under the Tax Procedures Law and shall ensure that such records are capable of being produced to the Authority upon request" |
 | 7.04 | VAT:147 | "MD 243 Art 11: records must be held 'in an electronic system that preserves their integrity', 'promptly provided to the Federal Tax Authority', and 'retrieved and reproduced in a complete and readable form'" | U15, U13, U14 | STRETCHED | These phrases are in MoF Guidelines section 5.4 as the test for when "A Business will be regarded as having met the requirements of Article 11". They are guidance, not decision text, and are not in MD 243 or MD 197 |
-| 7.05 | VAT:12, 24, FIN:247 (S32 "verified by extraction", "in force 2026-10-01") | MD 197 is in force on 1 October 2026 | U13 | VERSION-DIFFERS | MoF PDF is marked "CONFIDENTIAL"; Article Four reads "shall come into force on 01 October" (no year); "Issued: Date: // 1448 Corresponding to: // 2026". An unsigned working copy. The MoF Guidelines section 5.4 and the FTA page refer to "MD No. 243 of 2025 and its amendments" and restate the amended Art 11, which supports effect, but no signed or gazetted text was seen |
+| 7.05 | VAT:12, 24, FIN:247 (S32 "verified by extraction", "in force 2026-10-01") | MD 197 is in force on 1 October 2026 | U13 | MATCH | A live refetch (maxAge 0, 29 Nov) prints "shall come into force on 01 October 2026." (the cached copy lacked the year). Caveats remain: every page is marked "CONFIDENTIAL", the issue line reads "Issued: Date: // 1448 Corresponding to: // 2026", and no gazette copy was seen. The MoF Guidelines section 5.4 and the FTA page refer to "MD No. 243 of 2025 and its amendments" and restate the amended Art 11 |
 | 7.06 | VAT:122, 264 (Q10) | "The copy fetched today is V 1.1 of 1 June 2026" | U15 | VERSION-DIFFERS | The cover of the file at this URL reads "Version V 2.1 / Date: 25 November 2026" (59 pages). Only the file name says V-1.1-01June2026. The FTA FAQ still cites "Guidelines V1.1 Section 10.5.1" |
 | 7.07 | VAT:126 | Guidelines 6.2 "Any supplies to or from natural persons who are not in Business are not within the scope of Electronic Invoicing"; FTA FAQ quote on B2C-only persons that receive B2B supplies | U15, U16 | MATCH | |
 | 7.08 | VAT:127, FIN:247 | Guidelines 8.3 table: 50m or more: ASP by 30 Oct 2026, implement 1 Jan 2027; below 50m: 31 Mar 2027 and 1 Jul 2027; Government Entity: ASP by 31 Mar 2027 | U15 | MATCH | Same table gives Government Entity implementation 1 Oct 2027, which agrees with the EY dates in FIN:247. "Pilot 1 July 2026" not checked |
@@ -295,7 +310,7 @@ Highest-impact findings (details in sections 4 and 5):
 | 8.04 | VAT:165 | CT Art 30(1) 30% of EBITDA; Art 30(6)(a) "A Bank"; Art 31 | U22 | MATCH | Art 30(6)(b) also excludes "An Insurance Provider" (relevant to the insurer client; not in the note) |
 | 8.05 | VAT:166 | CT Arts 34 to 36 and 55: arm's length, five methods, 50% related party (Art 35), master and local file (55(2)), 30 days (55(3), (4)) | U22 | MATCH | Art 36 is "Payments to Connected Persons" (deduction only to the extent of market value). The note says any remuneration limit to connected persons is "NOT READ"; the text is Art 36 |
 | 8.06 | VAT:167-168, 170 | CT Art 18(1)(a) to (d); Art 51(1); Art 53(1), (2) nine months; Art 43 currency | U22 | MATCH | |
-| 8.07 | VAT:169, FIN:243-245 (L6, L8) | CT Art 56(1): seven years, "Notwithstanding the provisions of the Tax Procedures Law" | U22 | MATCH | Article number (FIN: "not captured") is Art 56(1); Art 56(2) covers Exempt Persons |
+| 8.07 | VAT:169, FIN:244, 246 (L6, L8) | CT Art 56(1): seven years, "Notwithstanding the provisions of the Tax Procedures Law" | U22 | MATCH | Article number (FIN: "not captured") is Art 56(1); Art 56(2) covers Exempt Persons |
 | 8.08 | VAT:177 | Tax Procedures Law Art 4; Art 5(1), (2) Arabic and other languages | U23 | MATCH | |
 | 8.09 | VAT:178 | TP ER (Cabinet Res 74/2023) Art 2; Art 3(1)(a) to (c), 3(2); Art 4; Art 5(1), (2) | U24 | MATCH | |
 | 8.10 | VAT:181 | Commercial Transactions Law Arts 25 to 30 quotes | U25 | MATCH | Art 30(1) also covers "companies or establishments in respect of which a resolution is issued"; banks are named first |
@@ -313,8 +328,8 @@ Highest-impact findings (details in sections 4 and 5):
 | 8.22 | INT:841-846 | Copyright: employer owns economic rights in work related to its business or made with its tools; unrelated work belongs to the employee | U43 | MATCH | Number lost in the note is Art 28(2) and 28(3) |
 | 8.23 | INT:858-860 | Copyright: "compilations ... shall enjoy the protection should the compilation, arrangement or any effort therein be classified as innovation" used for job-posting databases | U43 | STRETCHED | That sentence closes Art 3 and refers to the unprotected categories in Art 3(2) to (4) (official documents, news, public-domain works). Database protection rests on Art 2(2): "Smart applications, software and software applications, databases and similar Works identified by a resolution of the Minister" |
 | 8.24 | INT:861-862 | Copyright Art 22(1)(c) "Software, software applications and databases, except as indicated in Clause (2)" | U43 | MATCH | |
-| 8.25 | INT:131-133 | MOHRE work-permit quotas page: Ta'qeem fees AED 406; commission cap 72 | none | UNREACHABLE | No URL in the note; not re-fetched |
-| 8.26 | INT:96-99, 129-130 | MOHRE 10 July 2019 news (S3), marked historical | none | UNREACHABLE | Slug not given in the note; not re-fetched |
+| 8.25 | INT:131-133 | MOHRE work-permit quotas page: valid Taqeem report; "Ta'qeem fees : 406 dirhams"; commission capped at 72; fees exclude "tax and collection charges" | U46 | MATCH | The page also says the service "is provided free of charge through MOHRE website and App. (only government fees are applicable)"; the note omits that line |
+| 8.26 | INT:96-99, 129-130 | MOHRE 10 July 2019 news (S3), marked historical: Category 1, Category 2 (levels A to D), Category 3; Emirati and GCC workers exempt from the permit fee | U45 | MATCH | Page text was returned in full by the search tool and not separately scraped. "MOHRE will continue to exempt establishments from the permit fee for employing an Emirati or GCC worker" |
 
 ## 5. Claims to downgrade to SECONDARY or correct in the notes
 
@@ -327,8 +342,9 @@ Highest-impact findings (details in sections 4 and 5):
 - VAT:147: the three Art 11 phrases are Ministry of Finance guidance
   (Guidelines section 5.4), not decision text. Label "official guidance".
 - VAT:12, 24, 44, 78, 117, 128, 146 and FIN:247 (S32): MD 197 of 2026. Text
-  read; entry into force and signature not confirmed (see row 7.05). Say
-  "text read from an unsigned MoF working copy".
+  and the 1 October 2026 date read; the copy is marked CONFIDENTIAL with a
+  blank issue date (row 7.05). Say "read from the MoF copy; gazette copy not
+  seen" rather than "in force, verified".
 - VAT:190 consequence (a): staff payroll data as "Confidential Data of
   employees". Not supported by Art 1.6; treat as an open question only.
 - INT:148-152, INT:198-199: the 1 July 2026 date and the half-year check
@@ -349,15 +365,19 @@ Highest-impact findings (details in sections 4 and 5):
 - VAT:122 and Q10 (VAT:264): the file served at the V-1.1 URL is "V 2.1,
   25 November 2026". Q10 can be closed; re-check that the 26 Nov note and
   the later pages agree on the section numbers used.
-- VAT:21, 30, 33: the 1 September 2026 amending resolution replaces ER
-  Arts 29, 41, 52, 53, 55, 57 and 60. The ER 55 and ER 53 text used is the
-  amended text. Re-read ER 41, 52, 57 and 60 in the amended version.
+- VAT:21, 30, 33: say the amendments page shows new texts of ER Arts 29,
+  41, 52, 53, 55, 57 and 60 under the 1 September 2026 header (instrument
+  split inferred). The ER 53 and ER 55 text used is the new text.
+- VAT:50 (ER 60(1)(e)) and VAT:92 (ER 57(1)): quote the current portal
+  wording (rows 4.30, 4.31). VAT:65-66 (ER 31, R11): the portal shows two
+  Art 31 texts; confirm in Arabic which governs before coding the 30-day
+  presence rule (row 4.32).
 - VAT:139, 265 (Q11): the 9900000099 endpoint rule is printed in the
   Guidelines appendix ("Applies where the transaction is classified as
   Export"); the question can be narrowed.
-- INT:273-277: remove the "conflict" between ER Art 31 and DL 33 Art 54;
-  54(4) delegates the period to the ER.
-- INT:659 (and the 508-511 tests): list every Art 25 cap (5 per cent,
+- INT:273-277: say the ER Art 31 and DL 33 Art 54 steps look reconcilable
+  through 54(4), which delegates the period to the ER (counsel to confirm).
+- INT:655 (and the 508-511 tests): list every Art 25 cap (5 per cent,
   quarter, five days, 20 per cent for over-payments, 50 per cent overall).
 - INT:1111-1114, 1134-1136: exit interview. Quote says "Authorised Person",
   an undefined term; call the Authorized-Individual reading an
@@ -390,11 +410,11 @@ Highest-impact findings (details in sections 4 and 5):
 ## 6. Not re-verified in this pass
 
 No URL was cited, or the item is carried from other notes, so these remain
-at the labels the notes give them: MOHRE 2019 news (S3), MOHRE quotas page,
-FTA Decision 17 of 2026, MD 244 and MD 66 and MD 168 of 2026, Cabinet
-Decision 106 of 2025 and 173 of 2026, Cabinet Resolutions 21/2020,
-37/2022, 43/2025, 209/2022, MOHRE Resolutions 279, 296, 455, 663, the
-Arabic originals, GPSSA, DIFC and ADGM texts, Dubai Law 23 of 2005 (excerpt),
-the N1 note (2026-11-26-vat-einvoicing-primary.md) and the two labour-law
-and WPS notes of 25 and 26 November. The Arabic original of any quote above
-was not compared, except ER Art 53 and Art 55 in Arabic (rows 4.03, 4.05).
+at the labels the notes give them: FTA Decision 17 of 2026, MD 244, MD 66
+and MD 168 of 2026, Cabinet Decisions 106 of 2025 and 173 of 2026, Cabinet
+Resolutions 21/2020, 37/2022, 43/2025 and 209/2022, MOHRE Resolutions 279,
+296, 455 and 663, the Arabic originals, GPSSA, DIFC and ADGM texts, Abu
+Dhabi Law 23 of 2005 (excerpt), the N1 note
+(2026-11-26-vat-einvoicing-primary.md) and the labour-law and WPS notes of
+25 and 26 November. The Arabic original of any quote above was not
+compared, except ER Arts 29, 53, 55, 57 and 60 in Arabic (rows 4.03, 4.05).
