@@ -37,6 +37,10 @@ const today: Today = JSON.parse(readWeb(
 const LABOUR_AREAS = ["labour.crews", "labour.papers", "labour.trades",
   "labour.report"];
 
+/** The finance ledger (24aw): its five pages, in Reports. */
+const LEDGER_AREAS = ["ledger.journals", "ledger.chart", "ledger.trial",
+  "ledger.matrix", "ledger.periods"];
+
 /** The daily-work desk's second batch (append-only, own lines). */
 const DESK_BATCH_2 = [
   "desk.paste",
@@ -61,18 +65,19 @@ const ADDED = {
   areas: ["commissions.statements", "commissions.clawbacks",
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
-    ...LABOUR_AREAS],
-  sections: ["commissions", "regulated-roles", "labour"],
+    ...LABOUR_AREAS, ...LEDGER_AREAS],
+  sections: ["commissions", "regulated-roles", "labour", "ledger"],
   itemKinds: ["agent-statement", "regulated-role", "labour"],
   fixKinds: ["commissions", "regrole"],
   reducers: ["agentcom-prepare", "agentcom-unprepare", "agentcom-decide",
     "agentcom-undecide", "agentcom-book", "agentcom-unbook",
     "regrole-signoff", "regrole-unsign", "agentcom-setting",
     "agentcom-setting-undo", "regrole-list", "regrole-list-undo",
-    "labour-log", "labour-unlog"],
+    "labour-log", "labour-unlog", "ledger-log"],
   stateKeys: ["agentMonths", "regRoleSignoffs", "agentSettings",
-    "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour"],
-  slices: 3,
+    "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
+    "ledgerLog", "nextLedger"],
+  slices: 4,
 };
 
 /**
@@ -181,14 +186,14 @@ describe("the registry equals today's lists", () => {
     expect(r.notes().filter((n) => n.place === "main").map((n) => n.id))
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
-        // Added with 24aq, after the legacy ones, by id.
-        "pay", "people-expiry", "people-more", "people-requests",
+        // Added with 24aq and 24aw, after the legacy ones, by id.
+        "ledger", "pay", "people-expiry", "people-more", "people-requests",
         "timeoff"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
-      .toEqual(["hiring", "asks", "recruiting", "people-expiry",
+      .toEqual(["hiring", "asks", "recruiting", "ledger", "people-expiry",
         "people-more"]);
   });
 

@@ -376,7 +376,9 @@ export function buildLedger(src: Sources): Ledger {
     }
     if (e.kind === "reverse") {
       const of = journals.find((j) => j.id === e.of);
-      if (of === undefined) continue;
+      // One reversal per journal, and a reversal is never reversed.
+      if (of === undefined || of.origin === "reversal" ||
+        journals.some((j) => j.reverses === of.id)) continue;
       const at = dated(`rev:${e.seq}`, of.postingDate, "reversal",
         status);
       if (at === null) continue;

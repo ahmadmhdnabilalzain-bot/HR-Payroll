@@ -47,15 +47,16 @@ const PC = "pay-confidential" as const;
 
 export const ACCOUNTS: readonly LedgerAccount[] = [
   a("1010", "Bank", "البنك", "asset", "debit", "normal",
-    "Cash at the bank (small-business books only).", { only: "B" }),
+    "Cash in the company's own bank account (small-business books " +
+      "only).", { only: "B" }),
   a("1090", "Payments released, not yet cleared",
     "مدفوعات صادرة لم تُسوَّ بعد", "asset", "credit", "clearing",
-    "What has been released to the bank and not yet seen on a " +
+    "What has been released for payment and not yet seen on a " +
       "statement. A credit balance is expected; a debit balance is " +
       "an exception.", { payroll: true }),
   a("1095", "Settlement control, client ledger",
     "حساب التسوية، دفتر العميل", "asset", "credit", "clearing",
-    "Stands in for the bank where the client's own ledger holds the " +
+    "Stands in for cash where the client's own ledger holds the " +
       "cash (bank and insurer profiles).", { only: "S", payroll: true }),
   a("1110", "Staff loans and advances", "قروض وسلف الموظفين", "asset",
     "debit", PC, "Loan instalments taken from pay.", { payroll: true }),
@@ -64,9 +65,9 @@ export const ACCOUNTS: readonly LedgerAccount[] = [
   a("1130", "Fines and charges to recover from staff",
     "غرامات ورسوم مستحقة على الموظفين", "asset", "debit", PC,
     "Fines taken from pay.", { payroll: true }),
-  a("1210", "IT equipment, cost", "معدات تقنية، التكلفة", "asset",
-    "debit", "normal", "Capitalised IT equipment."),
-  a("1215", "IT equipment, accumulated depreciation",
+  a("1210", "Computer equipment, cost", "معدات تقنية، التكلفة", "asset",
+    "debit", "normal", "Capitalised computer equipment."),
+  a("1215", "Computer equipment, accumulated depreciation",
     "معدات تقنية، مجمع الإهلاك", "asset", "credit", "normal",
     "Depreciation to date.", { contra: true }),
   a("1220", "Vehicles, cost", "مركبات، التكلفة", "asset", "debit",
@@ -131,8 +132,8 @@ export const ACCOUNTS: readonly LedgerAccount[] = [
     "Agency and advert costs."),
   a("5430", "Training", "التدريب", "expense", "debit", "normal",
     "Courses and fees."),
-  a("6110", "IT equipment expensed", "معدات تقنية مصروفة", "expense",
-    "debit", "normal", "Small IT purchases written off."),
+  a("6110", "Computer equipment expensed", "معدات تقنية مصروفة", "expense",
+    "debit", "normal", "Small computer purchases written off."),
   a("6120", "Software", "البرمجيات", "expense", "debit", "normal",
     "Subscriptions and licences."),
   a("6130", "Depreciation", "الإهلاك", "expense", "debit", "normal",
@@ -148,7 +149,7 @@ export const ACCOUNTS: readonly LedgerAccount[] = [
   a("6240", "Vehicle insurance", "تأمين المركبات", "expense", "debit",
     "normal", "Cover for company cars."),
   a("6310", "Bank charges", "رسوم بنكية", "expense", "debit", "normal",
-    "Fees the bank takes."),
+    "Charges taken from the account."),
   a("6410", "Government and PRO fees", "رسوم حكومية ورسوم المعقب",
     "expense", "debit", "normal", "Fees at cost."),
   a("6420", "Professional and agent fees", "أتعاب مهنية وأتعاب وكلاء",
@@ -177,7 +178,7 @@ export function factsOf(mode: Mode): AccountFact[] {
     wrongSide: x.code === "1090" ? "block-close" : "show" }));
 }
 
-/** The cash side of the clearing: the bank in B, the control in S. */
+/** The cash side of the clearing: account 1010 in B, 1095 in S. */
 export const cashAccount = (mode: Mode): string =>
   mode === "B" ? "1010" : "1095";
 

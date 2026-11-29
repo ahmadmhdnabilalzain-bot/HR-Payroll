@@ -3,7 +3,7 @@ import type { DemoData } from "../demo/data/types";
 import type { DemoState } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import type { NoteRow, TaskRow } from "../kernel/define";
-import { salaryFile } from "../tenant/say";
+import { payrollBank, salaryFile } from "../tenant/say";
 import { waitingAsks } from "./periods";
 import { waitingJournals, type LedgerEvent } from "./state";
 
@@ -67,7 +67,7 @@ export function ledgerTasks(d: DemoData, s: DemoState): TaskRow[] {
   const paid = s.ledgerLog.some((e) => e.kind === "paid");
   if (s.role === "hr" && phaseSigned(d, s) && !paid) {
     out.push(task(me, "paid", `Mark the ${salaryFile()} as paid`,
-      "Once it is uploaded to the bank. The clearing entry posts.",
+      `Once it is uploaded to ${payrollBank()}. The clearing entry posts.`,
       "#/pay-run/pay", { title: "حدّد الملف كمدفوع",
         text: "بعد رفعه إلى البنك يُرحَّل قيد التسوية." }));
   }

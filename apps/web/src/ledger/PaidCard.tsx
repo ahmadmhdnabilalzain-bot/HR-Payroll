@@ -16,7 +16,8 @@ import s from "./ledger.module.css";
 const FILE = hrefOf("ledger", "journals", `auto:file:${RUN}`);
 
 /**
- * On the Pay step: say that the salary file was uploaded to the bank.
+ * On the Pay step: say that the salary file was uploaded to the
+ * payroll bank.
  * HR marks it once the General manager has signed the run off; the
  * clearing journal posts at that moment (salaries payable to payments
  * released) and the reconciliation waits for the statement. It needs

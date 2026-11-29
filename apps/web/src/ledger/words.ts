@@ -224,7 +224,8 @@ export const WORDS = {
   "m.mode": ["Cash is the settlement control account: the client's own " +
     "ledger holds the cash.", "النقد هو حساب التسوية: دفتر العميل " +
     "يحتفظ بالنقد."],
-  "m.modeB": ["Cash is the bank account.", "النقد هو الحساب البنكي."],
+  "m.modeB": ["Cash is held in the company's own bank account.",
+    "النقد محفوظ في الحساب البنكي للشركة."],
   "ev.pay-run": ["Pay run signed off", "كشف الرواتب موقَّع"],
   "ev.salary-file": ["{SalaryFile} marked as paid",
     "الملف مُعلَّم كمدفوع"],
@@ -285,7 +286,6 @@ export const WORDS = {
   "class.tax": ["Tax", "ضريبة"],
   "class.clearing": ["Clearing", "تسوية"],
   // One account.
-  "a.title": ["{name}", "{name}"],
   "a.lede": ["Every line posted to this account, oldest first, with the " +
     "running balance. Each line opens its journal.",
   "كل سطر رُحِّل إلى هذا الحساب، من الأقدم، مع الرصيد الجاري. يفتح كل " +
@@ -363,8 +363,8 @@ export const WORDS = {
     "here. The clearing entry posts and the reconciliation waits for " +
     "the statement.", "بعد رفع الملف إلى {payrollBank} أعلن ذلك هنا. " +
     "يُرحَّل قيد التسوية وتنتظر المطابقة كشف الحساب."],
-  "paid.go": ["Mark as paid, uploaded to the bank",
-    "علّمه كمدفوع، مرفوع إلى البنك"],
+  "paid.go": ["Mark as paid, uploaded to {payrollBank}",
+    "علّمه كمدفوع، مرفوع إلى {payrollBank}"],
   "paid.done": ["Marked as paid by {name} on {date}",
     "علّمه {name} كمدفوع في {date}"],
   "paid.open": ["Open the journal", "افتح القيد"],

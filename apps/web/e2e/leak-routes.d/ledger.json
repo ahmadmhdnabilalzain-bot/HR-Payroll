@@ -1,0 +1,16 @@
+{
+ "hr": [
+  "#/ledger/journals",
+  "#/ledger/accounts",
+  "#/ledger/trial",
+  "#/ledger/matrix",
+  "#/ledger/periods"
+ ],
+ "gm": [
+  "#/ledger/journals",
+  "#/ledger/accounts",
+  "#/ledger/trial",
+  "#/ledger/matrix",
+  "#/ledger/periods"
+ ]
+}
