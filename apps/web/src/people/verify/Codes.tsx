@@ -8,7 +8,8 @@ import { History, type HistoryItem } from "../papers/History";
 import { NotFound } from "../papers/Outside";
 import { Stack, Status } from "../papers/Status";
 import { personFor } from "../../demo/time-off";
-import { DownloadPdf, type PdfDoc } from "../../pdf";
+import { type PdfDoc } from "../../pdf";
+import { DownloadDoc } from "../../ui/DownloadDoc";
 import { codeRows, whenOf, type CodeRow } from "./model";
 import v from "./verify.module.css";
 import { STATUS_TONE, V } from "./words";
@@ -101,7 +102,7 @@ export function CodeRecord(props: { id: string }) {
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={restore}>{V.restore}</button>
       ) : null}
-      <DownloadPdf doc={pdf} menu={false} />
+      <DownloadDoc doc={pdf} menu={false} />
     </>
   );
   return (

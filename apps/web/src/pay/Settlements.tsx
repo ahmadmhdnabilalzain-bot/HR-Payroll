@@ -31,7 +31,8 @@ import s from "./pay.module.css";
 import type { SettlementView } from "./types";
 import { signTab } from "../people/esign/Sign";
 import { useLocale } from "../i18n/LocaleProvider";
-import { DownloadPdf, PrintPdf, type PdfCell, type PdfDoc } from "../pdf";
+import { PrintPdf, type PdfCell, type PdfDoc } from "../pdf";
+import { DownloadDoc } from "../ui/DownloadDoc";
 import { explainSections } from "../pdf/explain";
 import { explainWords } from "../pdf/words";
 
@@ -163,7 +164,7 @@ function Statement(p: { x: SettlementView }) {
         actions={(
           <>
             <PrintPdf doc={statement} />
-            <DownloadPdf menu={false} label="Download statement PDF"
+            <DownloadDoc menu={false} label="Download statement PDF"
               doc={statement} />
             {isHr && sent === undefined && (
               <button type="button" className={`${b.btn} ${b.secondary}`}

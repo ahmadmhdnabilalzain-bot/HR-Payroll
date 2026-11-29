@@ -12,7 +12,8 @@ import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
-import { DownloadPdf, type PdfDoc } from "../../pdf";
+import { type PdfDoc } from "../../pdf";
+import { DownloadDoc } from "../../ui/DownloadDoc";
 import { useToast } from "../../ui/Toast";
 import {
   ApprovalForm,
@@ -206,7 +207,7 @@ function Run(p: { run: BonusRun }) {
           onClick={() => dispatch({ type: "bonus-unsend", id: r.id })}>
           Take back</button>
       )}
-      <DownloadPdf menu={false} doc={(): PdfDoc => ({ kind: "statement",
+      <DownloadDoc menu={false} doc={(): PdfDoc => ({ kind: "statement",
         title: `Bonus run: ${r.label}`, subtitle: `${BONUS_WORD[st]}. ` +
           `Paid on ${v.bonus.payDateText}.`,
         meta: [["People", r.totals.count]],

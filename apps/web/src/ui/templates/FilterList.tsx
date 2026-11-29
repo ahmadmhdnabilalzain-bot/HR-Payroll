@@ -9,6 +9,7 @@ import { lastRecord, saveView, savedView } from "./listMotion";
 import { useEntrance, useListFlip, useSwapIn } from "./listEnter";
 import { maskNode, useMaskText } from "../mask";
 import { DownloadPdf, type PdfDoc } from "../../pdf";
+import { DownloadData } from "../DownloadData";
 import { PageHead, type Crumb } from "./PageHead";
 import s from "./templates.module.css";
 import m from "./motion.module.css";
@@ -160,7 +161,8 @@ export function FilterList<T>(p: {
     <div className={s.page}>
       <PageHead title={p.title} lede={p.lede} actions={p.pdf === undefined
         ? p.actions : <>{p.actions}<DownloadPdf
-          doc={() => p.pdf!(shown)} /></>}
+          doc={() => p.pdf!(shown)} /><DownloadData
+          source={() => p.pdf!(shown)} /></>}
         back={p.back} crumbs={p.crumbs} meta={p.meta} />
       {band.length > 0 && (
         <dl className={s.band} aria-label={t("tpl.summary")}>

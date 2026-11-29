@@ -1,11 +1,10 @@
 import { hrefOf } from "../../demo/route";
-import { downloadText } from "../../lib/download";
-import { formatMoney } from "../../i18n/format";
-import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
-import { PageHead, toCsv } from "../../ui/templates";
+import { PageHead } from "../../ui/templates";
 import type { ViewProps } from "../../views";
-import { DownloadPdf, PrintPdf } from "../../pdf";
+import { PrintPdf } from "../../pdf";
+import { DownloadData } from "../../ui/DownloadData";
+import { DownloadDoc } from "../../ui/DownloadDoc";
 import { PackBody, packPdf } from "./Pack";
 import { useLivePack } from "./live";
 import { useAuditData } from "./load";
@@ -14,17 +13,10 @@ import s from "./audit.module.css";
 /** X33: one page per month of evidence for an inspector, printable. */
 export function Inspection(p: ViewProps) {
   const d = useAuditData();
-  const { lang } = useLocale();
   const key = d.months.find((m) => m.key === p.rest[1])?.key ??
     d.months.at(-1)!.key;
   const pack = d.packs[key]!;
   const live = useLivePack(pack, key);
-  const csv = (): void => downloadText(`payroll-register-${key}.csv`,
-    toCsv([{ label: "Employee no" }, { label: "Person" },
-      { label: "Gross (AED)" }, { label: "Net (AED)" }],
-    pack.register.lines.map((l) => [l.number, l.name,
-      formatMoney(l.gross, lang), formatMoney(l.net, lang)])),
-  "text/csv;charset=utf-8");
   return (
     <div className={s.page}>
       <PageHead title="Inspection pack"
@@ -33,11 +25,17 @@ export function Inspection(p: ViewProps) {
           is not an authority filing."
         actions={(
           <>
-            <DownloadPdf doc={() => packPdf(live)} menu={false} />
+            <DownloadDoc doc={() => packPdf(live)} menu={false} />
             <PrintPdf doc={() => packPdf(live)}
               className={`${b.btn} ${b.secondary} ${s.tap}`} />
-            <button type="button" className={`${b.btn} ${b.secondary} ${s.tap}`}
-              onClick={csv}>Register as CSV</button>
+            <DownloadData label="Download register"
+              filename={`payroll-register-${key}`}
+              source={() => [{ name: "Payroll register",
+                title: `Payroll register, ${pack.title}`,
+                header: ["Employee no", "Person", "Gross (AED)",
+                  "Net (AED)"],
+                rows: live.register.lines.map((l) => [l.number, l.name,
+                  { fils: l.gross }, { fils: l.net }]) }]} />
             <a className={`${b.btn} ${b.quiet} ${s.tap}`}
               href={hrefOf("reports", "inspection", "room")}>
               Auditor's view</a>

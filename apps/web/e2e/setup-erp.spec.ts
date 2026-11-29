@@ -58,8 +58,8 @@ test("erp-ledger-teams-say-nothing-is-connected", async ({ page }) => {
   await expect(page.getByRole("region", { name: "Posting preview" }))
     .toContainText("Total");
   const dl = page.waitForEvent("download");
-  await page.getByRole("button", { name: /Download payroll-posting/ })
-    .click();
+  await page.getByRole("button", { name: "Download as" }).click();
+  await page.getByRole("menuitem", { name: /^CSV/ }).click();
   expect((await dl).suggestedFilename()).toBe(
     "payroll-posting-october-2026.csv");
   await shot(page, "gl");

@@ -6,7 +6,8 @@ import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
 import { Icon } from "../../ui/Icon";
 import { PageHead } from "../../ui/templates";
-import { DownloadPdf, type PdfDoc } from "../../pdf";
+import { type PdfDoc } from "../../pdf";
+import { DownloadDoc } from "../../ui/DownloadDoc";
 import { profileHref } from "./common";
 import { fill, W } from "./words";
 import s from "./org.module.css";
@@ -153,7 +154,7 @@ export function OrgChart(q0: { focus?: string | undefined }) {
   return (
     <div className={s.page}>
       <PageHead title={w.title} lede={w.lede} actions={(
-        <DownloadPdf doc={(): PdfDoc => ({ kind: "list", title: w.title,
+        <DownloadDoc doc={(): PdfDoc => ({ kind: "list", title: w.title,
           subtitle: w.lede, sections: [{ table: { columns: ["Person",
             "Title", "Department", "Reports to", "Team"],
           rows: [...all.values()].map((x) => [x.node.name, x.node.title,

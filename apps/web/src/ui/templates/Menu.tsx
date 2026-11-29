@@ -16,7 +16,9 @@ export interface MenuItem {
  * print) live here, so a page shows at most one filled button. Arrow
  * keys move, Esc closes and returns focus.
  */
-export function MoreMenu(p: { items: MenuItem[]; label?: string }) {
+export function MoreMenu(p: { items: MenuItem[]; label?: string;
+  /** Words on the button instead of the "..." icon. */
+  text?: string }) {
   const { t } = useLocale();
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
@@ -43,11 +45,13 @@ export function MoreMenu(p: { items: MenuItem[]; label?: string }) {
   };
   return (
     <div className={s.menuWrap}>
-      <button ref={btn} type="button" className={s.moreBtn}
+      <button ref={btn} type="button"
+        className={p.text === undefined ? s.moreBtn
+          : `${s.moreBtn} ${s.moreText}`}
         aria-haspopup="menu" aria-expanded={open} aria-controls={id}
         aria-label={p.label ?? t("tpl.more")}
         onClick={() => setOpen((o) => !o)}>
-        <Icon name="more" size={20} />
+        {p.text ?? <Icon name="more" size={20} />}
       </button>
       {open && (
         <ul ref={list} id={id} role="menu" className={s.menu}

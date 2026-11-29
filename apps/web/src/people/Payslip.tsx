@@ -14,7 +14,8 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { PageHead } from "../ui/templates";
-import { DownloadPdf, PrintPdf } from "../pdf";
+import { PrintPdf } from "../pdf";
+import { DownloadDoc } from "../ui/DownloadDoc";
 import { explainWords } from "../pdf/words";
 import { payslipPdf } from "./payslip-pdf";
 import { AskName, AskProvider } from "../me/ask/AskLine";
@@ -138,7 +139,7 @@ function Aside(q: { slip: PayslipView }) {
           </div>
         )}
       </dl>
-      <DownloadPdf menu={false} doc={slipDoc} />
+      <DownloadDoc menu={false} doc={slipDoc} />
       <PrintPdf doc={slipDoc} label={t("people.print")}
         className={[b.btn, b.secondary, p.tall, s.print].join(" ")} />
       <ExplainLink explanation={net} className={s.asideLink}>
