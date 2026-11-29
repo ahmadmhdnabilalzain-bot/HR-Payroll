@@ -14,6 +14,13 @@ import type { RefusalReason } from "./types";
  */
 export const MAX_BYTES = 12 * 1024 * 1024;
 export const MAX_PAGES = 40;
+/** Document-wide limits, so many small streams cannot add up. */
+export const MAX_TOTAL_DECODED = 8 * 1024 * 1024;
+export const MAX_STREAMS = 200;
+export const MAX_STREAMS_PER_PAGE = 20;
+export const MAX_WALK = 2000;
+
+class Budget extends Error {}
 
 export interface RawRun { x: number; y: number; size: number; text: string }
 export interface RawPage { width: number; height: number; runs: RawRun[] }
@@ -272,7 +279,8 @@ function interpret(content: string, box: number[]): RawRun[] {
   return runs;
 }
 
-async function decode(o: Obj, inflate: Inflate): Promise<string | null> {
+async function decode(o: Obj, inflate: Inflate, room: number)
+  : Promise<string | null> {
   if (o.data === null) return null;
   const f = /\/Filter\s*(\[[^\]]*\]|\/\w+)/.exec(o.dict);
   if (f === null) return latin1(o.data);
@@ -281,7 +289,8 @@ async function decode(o: Obj, inflate: Inflate): Promise<string | null> {
     names[0] === "Fl")) {
     if (/\/DecodeParms/.test(o.dict) &&
       /\/Predictor\s+(1[0-5])/.test(o.dict)) return null;
-    return latin1(await inflate(o.data, "deflate"));
+    return latin1(await inflate(o.data, "deflate",
+      Math.max(0, Math.min(room, 2_000_000))));
   }
   return null;
 }
@@ -308,18 +317,40 @@ export async function readPdf(bytes: Uint8Array,
   const fallbackBox = [0, 0, 595.28, 841.89];
   let pageSpecs: { box: number[]; streams: Obj[] }[] = [];
   const cache = new Map<number, string | null>();
+  let decoded = 0;
   const text = async (o: Obj): Promise<string | null> => {
     if (!cache.has(o.num)) {
-      try { cache.set(o.num, await decode(o, inflate)); }
-      catch { cache.set(o.num, null); }
+      if (cache.size >= MAX_STREAMS) throw new Budget();
+      let t: string | null = null;
+      try {
+        t = await decode(o, inflate, MAX_TOTAL_DECODED - decoded);
+      } catch { t = null; }
+      decoded += t === null ? 0 : t.length;
+      if (decoded > MAX_TOTAL_DECODED) throw new Budget();
+      cache.set(o.num, t);
     }
     return cache.get(o.num) ?? null;
   };
+  try {
+    return await readPages();
+  } catch (e) {
+    if (e instanceof Budget) return fail("too-big", "The file is too " +
+      "large or too complex to read.");
+    throw e;
+  }
+  async function readPages(): Promise<PdfRead> {
 
+  if (pageObjs.length > MAX_PAGES) return fail("too-big",
+    `The file has more than ${MAX_PAGES} pages.`);
   if (pageObjs.length > 0) {
     // Page order from the page tree, else the file's order.
     const order: number[] = [];
+    const seen = new Set<number>();
+    let calls = 0;
     const walk = (n: number, depth: number): void => {
+      if (seen.has(n) || order.length > MAX_PAGES) return;
+      seen.add(n);
+      if (++calls > MAX_WALK) throw new Budget();
       const o = byNum.get(n);
       if (o === undefined || depth > 12) return;
       if (/\/Type\s*\/Page\b(?!s)/.test(o.dict)) { order.push(n); return; }
@@ -336,8 +367,9 @@ export async function readPdf(bytes: Uint8Array,
     pageSpecs = ids.map((n) => {
       const p = byNum.get(n)!;
       const c = /\/Contents\s*(\[[^\]]*\]|\d+\s+\d+\s+R)/.exec(p.dict);
-      const streams = c === null ? [] : refs(c[1]!).map((r) =>
-        byNum.get(r)).filter((x): x is Obj => x !== undefined);
+      const streams = c === null ? [] : [...new Set(refs(c[1]!))]
+        .slice(0, MAX_STREAMS_PER_PAGE).map((r) => byNum.get(r))
+        .filter((x): x is Obj => x !== undefined);
       return { box: mediaBox(p.dict, rootBox), streams };
     });
   } else {
@@ -351,6 +383,8 @@ export async function readPdf(bytes: Uint8Array,
       const t = await text(o);
       if (t !== null && /\bBT\b/.test(t) && /\bET\b/.test(t)) {
         pageSpecs.push({ box: fallbackBox, streams: [o] });
+        if (pageSpecs.length > MAX_PAGES) return fail("too-big",
+          `The file has more than ${MAX_PAGES} pages.`);
       }
     }
   }
@@ -358,7 +392,7 @@ export async function readPdf(bytes: Uint8Array,
     `The file has more than ${MAX_PAGES} pages.`);
 
   const pages: RawPage[] = [];
-  let sawImage = /\/Subtype\s*\/Image/.test(src);
+  const sawImage = /\/Subtype\s*\/Image/.test(src);
   for (const sp of pageSpecs) {
     let content = "";
     for (const st of sp.streams) {
@@ -383,6 +417,6 @@ export async function readPdf(bytes: Uint8Array,
     /[؀-ۿ]/.test(c)).length;
   if (good / chars.length < 0.85) return fail("unsupported",
     "The text is not stored as readable characters.");
-  sawImage = false;
   return { ok: true, pages, notes };
+  }
 }

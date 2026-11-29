@@ -5,11 +5,12 @@
  * grow without bound.
  */
 export type Inflate = (bytes: Uint8Array, format: "deflate" |
-  "deflate-raw") => Promise<Uint8Array>;
+  "deflate-raw", max?: number) => Promise<Uint8Array>;
 
 export const MAX_INFLATED = 2_000_000;
 
-export const inflate: Inflate = async (bytes, format) => {
+export const inflate: Inflate = async (bytes, format,
+  max = MAX_INFLATED) => {
   const ds = new DecompressionStream(format);
   const writer = ds.writable.getWriter();
   // Errors surface on the read side; do not leave a rejected promise.
@@ -22,7 +23,7 @@ export const inflate: Inflate = async (bytes, format) => {
     const { done, value } = await reader.read();
     if (done) break;
     total += value.length;
-    if (total > MAX_INFLATED) {
+    if (total > max) {
       void reader.cancel().catch(() => {});
       throw new Error("inflated data is too large");
     }

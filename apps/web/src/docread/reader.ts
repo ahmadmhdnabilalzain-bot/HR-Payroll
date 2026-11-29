@@ -40,8 +40,7 @@ export class DemoDocumentReader implements DocumentReader {
     } catch {
       return refuse("unsupported", "The file could not be opened.");
     }
-    if (!pdf.ok) return { ok: false, reason: pdf.reason,
-      message: pdf.message };
+    if (!pdf.ok) return refuse(pdf.reason, pdf.message);
     const ex = extractFields(pdf.pages);
     const pages: PageText[] = pdf.pages.map((p) => ({ width: p.width,
       height: p.height, runs: p.runs.map((r) => ({ x: r.x, y: r.y,
