@@ -26,6 +26,7 @@ import { adaptPapers } from "./papers";
 import { adaptMore } from "./more";
 import { adaptVerify } from "./verify";
 import { adaptExpiry } from "./expiry";
+import { adaptPro } from "./pro";
 import { adaptPolicies } from "./policies";
 import { adaptSigning } from "./signing";
 import { adaptGrades } from "./grades";
@@ -91,6 +92,7 @@ export function adapt(c: DemoCompany): DemoData {
   const run = payRunApproval(c);
   const people = adaptPeople(c);
   const expiry = adaptExpiry(c);
+  const pro = adaptPro(c);
   const crew: Approval[] = overtimePreApprovals(c).map((p) => ({
     id: p.id, kind: "overtime", employeeId: p.requestedBy,
     title: both(`Crew overtime for ${p.people.length} people, ` +
@@ -151,6 +153,7 @@ export function adapt(c: DemoCompany): DemoData {
     more: adaptMore(c),
     verify: adaptVerify(c),
     expiry,
+    pro,
     finish: adaptFinish(c),
     esign: adaptEsign(c),
     checks: adaptChecks(c),

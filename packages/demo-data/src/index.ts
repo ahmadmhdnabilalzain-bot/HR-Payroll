@@ -68,3 +68,4 @@ export * from "./wpf-signing";
 export * from "./home-board";
 export * from "./work-today";
 export * from "./wpe-messages";
+export * from "./wpf-pro";

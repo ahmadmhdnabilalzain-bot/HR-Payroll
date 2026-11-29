@@ -220,6 +220,12 @@ import {
   type ExpiryAction,
   type ExpirySlice,
 } from "./expiry-state";
+import {
+  PRO_INITIAL,
+  reducePro,
+  type ProAction,
+  type ProSlice,
+} from "./pro-state";
 
 /** manager and employee: the team view and the self view; it: the IT
  * manager (access, connections, the audit chain; no company pay). */
@@ -227,7 +233,7 @@ export type Role = "hr" | "gm" | "manager" | "employee" | "it";
 /** "s": a section's own page of areas (`#/s/people`, the phone tab);
  * "me": the employee's own pages (payslips, documents, leave...). */
 export type Section = "home" | "pay-run" | "people" | "time-off" |
-  "reports" | "setup" | "s" | "me" | "item" | "messages";
+  "reports" | "setup" | "s" | "me" | "item" | "messages" | "pro";
 
 export type Verdict = "approve" | "decline";
 
@@ -243,7 +249,7 @@ export interface DemoState
     SandboxSlice, ReferralSlice, AuditorSlice, FinishSlice, EsignSlice,
     BonusSlice, CommissionSlice, ChecksSlice, HiringSlice,
     PoliciesSlice, AsksSlice, TasksSlice, MessagesSlice,
-    ExpirySlice {
+    ExpirySlice, ProSlice {
   role: Role;
   /** Someone picked a person on the sign-in screen (demo/sign-in.ts). */
   signedIn: boolean;
@@ -315,6 +321,7 @@ export type Action =
   | TasksAction
   | MessagesAction
   | ExpiryAction
+  | ProAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
   | { type: "notes-read"; ids: string[] }
@@ -350,6 +357,7 @@ export const INITIAL: DemoState = {
   ...TASKS_INITIAL,
   ...MESSAGES_INITIAL,
   ...EXPIRY_INITIAL,
+  ...PRO_INITIAL,
   tasksDone: [], notesRead: [],
 };
 
@@ -566,6 +574,22 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "gov-uncomment":
     case "gov-reply":
     case "gov-unreply": return reduceExpiry(s, a);
+    case "pro-share":
+    case "pro-unshare":
+    case "pro-seen":
+    case "pro-say":
+    case "pro-unsay":
+    case "pro-ask":
+    case "pro-unask":
+    case "pro-answer":
+    case "pro-unanswer":
+    case "pro-quote":
+    case "pro-unquote":
+    case "pro-decide":
+    case "pro-undecide":
+    case "pro-move":
+    case "pro-unmove":
+    case "pro-set": return reducePro(s, a);
   }
 }
 
