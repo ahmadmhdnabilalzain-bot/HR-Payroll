@@ -4,8 +4,10 @@ import type { ViewProps } from "../../views";
 import { mayOpenPage, PAGE_MODULE } from "./access";
 import { BusFactorPage } from "./BusFactorPage";
 import { ClashPage } from "./ClashPage";
+import { ContractorsPage } from "./ContractorsPage";
 import { CreepPage } from "./CreepPage";
 import { Front } from "./Front";
+import { HousingPage } from "./HousingPage";
 import { enabled, moduleOf, offReason, type OpsModuleId } from "./module";
 import { OneOnOnePage } from "./OneOnOnePage";
 import { PpePage } from "./PpePage";
@@ -33,6 +35,8 @@ const PAGES: Readonly<Record<string, ComponentType<{ id?: string }>>> = {
   skills: SkillsPage,
   ramp: RampPage,
   ppe: PpePage,
+  contractors: ContractorsPage,
+  housing: HousingPage,
   "roll-call": RollCallPage,
   "role-creep": CreepPage,
   "one-on-one": OneOnOnePage,

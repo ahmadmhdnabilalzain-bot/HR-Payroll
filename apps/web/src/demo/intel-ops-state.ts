@@ -73,7 +73,6 @@ export type OpsEvent = Base & (
   | { kind: "rc-escalate"; rcId: string; employeeId: string; toId: string }
   | { kind: "rc-close"; rcId: string }
   | { kind: "hs-assign"; bedId: string; personKey: string; name: string }
-  | { kind: "hs-vacate"; bedId: string }
   | { kind: "hs-step"; personKey: string; step: "move-in" | "move-out";
     taskId: string }
   | { kind: "ct-prompt"; contractorId: string; taskId: string }

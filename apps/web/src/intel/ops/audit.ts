@@ -88,8 +88,6 @@ export function opsAudit(a: OpsAction, s: DemoState, d: DemoData,
       sub("roll-call", e.rcId, "A roll-call"), `${who} closed a roll-call.`);
     case "hs-assign": return make("people.bed-assigned", "people",
       sub("bed", e.bedId, "A bed"), `${who} assigned a bed.`);
-    case "hs-vacate": return make("people.bed-vacated", "people",
-      sub("bed", e.bedId, "A bed"), `${who} vacated a bed.`);
     case "hs-step": return make("people.housing-step-booked", "people",
       sub("housing", e.personKey, "A housing step"),
       `${who} booked a ${e.step === "move-in" ? "move-in" : "move-out"} ` +
