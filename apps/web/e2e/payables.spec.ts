@@ -1,0 +1,154 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/**
+ * Supplier payables, one walk: add a supplier, enter a bill, sign it
+ * off, put it in a batch, sign the batch off, mark it paid, enter the
+ * bank statement line, and see the state change in every list. People
+ * are switched in the page (a reload would start the story again).
+ */
+async function asRole(page: Page, name: RegExp): Promise<void> {
+  await page.getByRole("button", { name: /^Signed in as/ }).click();
+  await page.getByRole("menuitemradio", { name }).click();
+}
+const go = async (page: Page, hash: string): Promise<void> => {
+  await page.evaluate((h) => { location.hash = h; }, hash);
+};
+const waiting = async (page: Page): Promise<void> => {
+  await go(page, "#/reports/dashboard-hr");
+  await expect(page.locator("main tbody tr", { hasText:
+    "Waiting for a decision" })).toContainText("4");
+};
+const bell = async (page: Page, text: string | RegExp): Promise<void> => {
+  await page.getByRole("button", { name: /^Notifications/ }).first()
+    .click();
+  const sheet = page.getByRole("dialog", { name: "Notifications" });
+  await expect(sheet.getByText(text).first()).toBeVisible();
+  await page.keyboard.press("Escape");
+};
+const heading = (page: Page, name: string | RegExp) =>
+  page.getByRole("heading", { level: 1, name });
+
+test("a supplier bill: entered, signed off, paid, confirmed by the bank",
+  async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "role menu is an avatar");
+    await page.goto("/");
+    await waiting(page);
+
+    // HR adds a supplier with its bank detail.
+    await go(page, "#/payables/suppliers/new");
+    await page.getByLabel("Name", { exact: true }).fill("E2E Supplies LLC");
+    await page.getByLabel("Tax registration number (TRN)")
+      .fill("100999888777666");
+    await page.getByLabel("Address").fill("Abu Dhabi");
+    await page.getByRole("button", { name: "Use a sample account" }).click();
+    await page.getByLabel("Bank name").fill("Sample Bank A");
+    await page.getByLabel(/^Why/).fill("Bank letter");
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await expect(heading(page, "E2E Supplies LLC")).toBeVisible();
+    await expect(page.getByText(/waits for a second person to sign it off/)
+      .first()).toBeVisible();
+    await go(page, "#/payables/suppliers");
+    const row = page.locator("li", { hasText: "E2E Supplies LLC" }).first();
+    await expect(row).toContainText("Bank detail waiting for sign-off");
+
+    // The General manager is asked, and signs the bank detail off.
+    await asRole(page, /General manager/);
+    await bell(page, "A supplier bank detail waits for your sign-off");
+    await go(page, "#/payables/suppliers/sup-1");
+    await page.getByRole("button", { name: "Sign off", exact: true })
+      .click();
+    await expect(page.getByText(/Signed off by/)).toBeVisible();
+
+    // HR enters a bill; the engine works out the VAT; it is a draft.
+    await asRole(page, /HR manager/);
+    await bell(page, "A supplier bank detail was signed off");
+    await go(page, "#/payables/bills/new");
+    await page.getByLabel("Supplier", { exact: true })
+      .selectOption({ label: "E2E Supplies LLC" });
+    await page.getByLabel("Bill number").fill("E2E-001");
+    await page.getByLabel("Issue date").fill("2026-10-20");
+    await page.getByLabel("Line 1: what it is").fill("Software licences");
+    await page.getByLabel("Net amount").fill("2000.00");
+    await page.getByLabel("Account", { exact: true }).selectOption("6120");
+    await page.getByLabel("Tax code").selectOption("SR");
+    await page.getByRole("button", { name: "Work out VAT" }).click();
+    await expect(page.getByLabel("VAT shown")).toHaveValue("100.00");
+    await page.getByRole("button", { name: "Save the draft" }).click();
+    await expect(heading(page, "Bill E2E-001")).toBeVisible();
+    await expect(page.getByText("Draft", { exact: true }).first())
+      .toBeVisible();
+    await page.getByRole("button", { name: "Send for sign-off" }).click();
+    await expect(page.getByText(/waits for a second person to sign it off/)
+      .first()).toBeVisible();
+    await go(page, "#/payables/bills");
+    await expect(page.locator("li", { hasText: "E2E-001" }).first())
+      .toContainText("Waiting for sign-off");
+    await waiting(page);
+
+    // The General manager is asked, signs it off, and it is booked.
+    await asRole(page, /General manager/);
+    await bell(page, "A supplier bill waits for your sign-off");
+    await go(page, "#/payables/bills/bill-1");
+    await page.getByRole("button", { name: "Sign off and book" }).click();
+    await expect(page.getByText("Booked", { exact: true }).first())
+      .toBeVisible();
+    await expect(page.getByText(/Ready for the ledger/)).toBeVisible();
+    await expect(page.getByRole("cell", { name: /1415 Input VAT/ }))
+      .toBeVisible();
+    await expect(page.getByRole("cell", { name: /2010 Trade payables/ }))
+      .toBeVisible();
+
+    // HR puts it in a batch; the General manager signs the batch off.
+    await asRole(page, /HR manager/);
+    await bell(page, "Your supplier bill was signed off and booked");
+    await go(page, "#/payables/payments/new/bill-1");
+    await page.getByRole("button", { name: "Propose a payment batch" })
+      .click();
+    await expect(heading(page, "Payment batch PB-0003")).toBeVisible();
+    await expect(page.getByText(/No supplier payment file is made/))
+      .toBeVisible();
+    await asRole(page, /General manager/);
+    await go(page, "#/payables/payments/batch-1");
+    await page.getByRole("button", { name: "Sign off", exact: true })
+      .click();
+    await expect(page.getByText("Signed off", { exact: true }).first())
+      .toBeVisible();
+
+    // Marked as paid: the bill is paid in every list, not yet on the bank
+    // statement.
+    await page.getByRole("button", { name: "Mark as paid" }).click();
+    await expect(page.getByText("Paid", { exact: true }).first())
+      .toBeVisible();
+    await go(page, "#/payables/bills");
+    const bill = page.locator("li", { hasText: "E2E-001" }).first();
+    await expect(bill).toContainText("Paid");
+    await expect(bill).toContainText("Not on your bank statement yet");
+    await go(page, "#/payables/bank");
+    await expect(page.getByText("Not on statement")).toBeVisible();
+
+    // The bank statement line confirms it.
+    await go(page, "#/payables/payments/batch-1");
+    await page.getByRole("button", { name: "Add the line" }).click();
+    await expect(page.getByText("Your bank statement carries the payment."))
+      .toBeVisible();
+    await go(page, "#/payables/bills");
+    await expect(page.locator("li", { hasText: "E2E-001" }).first())
+      .toContainText("Bank statement confirms the payment");
+    await go(page, "#/payables/payments");
+    await expect(page.locator("li", { hasText: "PB-0003" }).first())
+      .toContainText("Bank statement confirms");
+    await go(page, "#/payables/bank");
+    await expect(page.locator("li", { hasText: "PB-0003" }).first())
+      .toContainText("Confirmed");
+    await go(page, "#/payables/suppliers");
+    await expect(page.locator("li", { hasText: "E2E Supplies LLC" })
+      .first()).toContainText("1 bills");
+
+    // Every step is in the audit trail, none with an amount.
+    await asRole(page, /IT manager/);
+    await go(page, "#/reports/audit");
+    await expect(page.getByText(/marked payment batch PB-0003 as paid/))
+      .toBeVisible();
+    await go(page, "#/payables/bills");
+    await expect(page.getByText("Not available")).toBeVisible();
+  });

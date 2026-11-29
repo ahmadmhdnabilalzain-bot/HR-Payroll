@@ -29,7 +29,7 @@ export const EN = {
   "bf.booked": "Booked", "bf.paid": "Paid", "bf.declined": "Declined",
   "ov.title": "Supplier payables",
   "ov.intro": "Enter a supplier bill, see where it shows, have a second " +
-    "person sign it off, pay it, and check the bank statement.",
+    "person sign it off, pay it, and check your bank statement.",
   "ov.suppliers": "Suppliers",
   "ov.suppliersNote": "{n} bank detail waiting for you",
   "ov.bills": "Bills", "ov.billsNote": "{n} waiting for your sign-off",
@@ -38,19 +38,19 @@ export const EN = {
   "ov.toPay": "Signed-off batches to mark as paid",
   "ov.toPayNote": "{n} batch waiting for your sign-off",
   "ov.unexplained": "Statement lines not explained",
-  "ov.unexplainedNote": "On the bank statement, with no payment",
+  "ov.unexplainedNote": "On your bank statement, with no payment",
   "ov.steps": "How an entry travels",
   "ov.s1": "Add the supplier with its bank detail. A second person signs " +
-    "the bank detail off.",
+    "off that bank detail.",
   "ov.s2": "Enter the bill by hand, or start it from a document that " +
     "was read. It stays a draft until you send it.",
   "ov.s3": "Send it for sign-off. A different person signs it off, and " +
     "it is booked for payment.",
   "ov.s4": "Pick booked bills and propose a payment batch. A different " +
     "person signs the batch off.",
-  "ov.s5": "Mark the batch as paid once the payment is made at the bank.",
-  "ov.s6": "Enter the bank statement line. The bank check confirms the " +
-    "payment, or lists what it cannot match.",
+  "ov.s5": "Mark the batch as paid once the payment is made at your bank.",
+  "ov.s6": "Enter the line from your bank statement. Bank check " +
+    "confirms the payment, or lists what it cannot match.",
   "ov.honest": "This records and checks. It moves no money, and it posts " +
     "no journal: the ledger reads the booked bills and paid batches.",
   "sup.title": "Suppliers",
@@ -66,7 +66,7 @@ export const EN = {
   "sup.bankRule": "A new or changed bank detail needs a second person to " +
     "sign it off. No payment uses it before then.",
   "sup.iban": "Account number (IBAN)", "sup.bankName": "Bank name",
-  "sup.why": "Why (for example the bank letter received)",
+  "sup.why": "Why (for example, a bank letter received)",
   "sup.whyDefault": "Bank letter received with the supplier form.",
   "sup.sampleIban": "Use a sample account",
   "sup.sampleNote": "Demo account, in the fake range, with correct " +
@@ -75,19 +75,19 @@ export const EN = {
   "sup.bankWaiting": "Bank detail waiting for sign-off",
   "sup.save": "Save", "sup.saved": "Supplier saved",
   "sup.added": "Supplier added", "sup.edit": "Edit the supplier",
-  "sup.editNote": "The bank detail has its own steps below.",
+  "sup.editNote": "Bank detail has its own steps below.",
   "sup.fromDoc": "Prefilled from a document that was read. Check each " +
     "field against the paper.",
   "sup.errName": "Enter a name, and a TRN of 15 digits or none.",
   "sup.errTrn": "A TRN has 15 digits.",
   "sup.errDupTrn": "A supplier with this TRN is already on file.",
   "sup.errIban": "This account number does not add up (the IBAN check " +
-    "digits are wrong). Check it against the bank letter.",
-  "sup.errBankName": "Enter the bank's name.",
+    "digits are wrong). Check it against the supplier's bank letter.",
+  "sup.errBankName": "Enter the name of the supplier's bank.",
   "sup.errWhy": "Say why, in a few words.",
   "sup.errSame": "This is the account already on file.",
   "sup.addedBy": "Added by",
-  "sup.changeTitle": "Change the bank detail",
+  "sup.changeTitle": "Change bank detail",
   "sup.changeSend": "Send for sign-off",
   "sup.changeSent": "Bank detail sent for sign-off",
   "sup.waitingNote": "A bank detail waits for a second person to sign it " +
@@ -125,7 +125,7 @@ export const EN = {
   "bill.noNumber": "(no number)",
   "bill.dates": "Issued {issued}, due {due}",
   "bill.confirmed": "Bank statement confirms the payment",
-  "bill.notOnStatement": "Not on the bank statement yet",
+  "bill.notOnStatement": "Not on your bank statement yet",
   "bill.heading": "Bill {n}", "bill.gone": "This bill is not on file.",
   "bill.enteredBy": "Entered by", "bill.decidedBy": "Decided by",
   "bill.reason": "Reason", "bill.dupReason": "Duplicate warning, reason",
@@ -225,7 +225,7 @@ export const EN = {
   "pay.batches": "Payment batches",
   "pay.count": "{n} bills", "pay.gone": "This batch is not on file.",
   "pay.confirmed": "Bank statement confirms",
-  "pay.notOnStatement": "Not on the bank statement yet",
+  "pay.notOnStatement": "Not on your bank statement yet",
   "pay.heading": "Payment batch {ref}", "pay.back": "Back to payments",
   "pay.proposedBy": "Proposed by", "pay.paidBy": "Marked as paid by",
   "pay.account": "Account to pay", "pay.amount": "Amount",
@@ -239,14 +239,14 @@ export const EN = {
   "pay.notYours": "You proposed it, so someone else signs it off.",
   "pay.signed": "Batch signed off", "pay.declined": "Batch declined",
   "pay.markNote": "Signed off. Mark it as paid once the payment has been " +
-    "made at the bank. This records it; it moves no money.",
+    "made at your bank. This records it; it moves no money.",
   "pay.markPaid": "Mark as paid", "pay.markedPaid": "Batch marked as paid",
-  "pay.stmtTitle": "Enter the bank statement line",
-  "pay.stmtNote": "Enter the line as the bank statement shows it. In the " +
+  "pay.stmtTitle": "Enter a bank statement line",
+  "pay.stmtNote": "Enter the line as your bank statement shows it. In the " +
     "demo you type it; the live product reads the statement.",
-  "pay.confirmedNote": "The bank statement carries the payment.",
+  "pay.confirmedNote": "Your bank statement carries the payment.",
   "bank.title": "Supplier bank check",
-  "bank.intro": "Paid batches against the bank statement lines. A line " +
+  "bank.intro": "Paid batches against your bank statement lines. A line " +
     "confirms a batch when its amount is the batch total and its text " +
     "carries the batch reference.",
   "bank.honest": "Nothing is matched from an amount alone, and a line is " +
@@ -527,7 +527,7 @@ function fill(text: string, v: Vars): string {
 }
 
 export const sayIn = (lang: "en" | "ar"): Say => (k, v = {}) =>
-  fill((lang === "ar" ? AR : EN)[k], v);
+  fill((lang === "ar" ? AR : EN)[k] ?? k, v);
 
 /** The module's words in the page's language. */
 export function useWords(): Say {

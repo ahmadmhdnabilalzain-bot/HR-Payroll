@@ -37,6 +37,10 @@ const today: Today = JSON.parse(readWeb(
 const LABOUR_AREAS = ["labour.crews", "labour.papers", "labour.trades",
   "labour.report"];
 
+/** Supplier payables (suppliers, bills, payment batches, bank check). */
+const PAYABLES_AREAS = ["payables.suppliers", "payables.bills",
+  "payables.payments", "payables.bank"];
+
 /** The daily-work desk's second batch (append-only, own lines). */
 const DESK_BATCH_2 = [
   "desk.paste",
@@ -61,18 +65,24 @@ const ADDED = {
   areas: ["commissions.statements", "commissions.clawbacks",
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
-    ...LABOUR_AREAS],
-  sections: ["commissions", "regulated-roles", "labour"],
+    ...LABOUR_AREAS, ...PAYABLES_AREAS],
+  sections: ["commissions", "regulated-roles", "labour", "payables"],
   itemKinds: ["agent-statement", "regulated-role", "labour"],
   fixKinds: ["commissions", "regrole"],
   reducers: ["agentcom-prepare", "agentcom-unprepare", "agentcom-decide",
     "agentcom-undecide", "agentcom-book", "agentcom-unbook",
     "regrole-signoff", "regrole-unsign", "agentcom-setting",
     "agentcom-setting-undo", "regrole-list", "regrole-list-undo",
-    "labour-log", "labour-unlog"],
+    "labour-log", "labour-unlog",
+    "pay-supplier-add", "pay-supplier-edit", "pay-bank-request",
+    "pay-bank-decide", "pay-bank-undo", "pay-bill-save",
+    "pay-bill-submit", "pay-bill-takeback", "pay-bill-decide",
+    "pay-bill-undo", "pay-batch-create", "pay-batch-decide",
+    "pay-batch-undo", "pay-batch-paid", "pay-stmt-add"],
   stateKeys: ["agentMonths", "regRoleSignoffs", "agentSettings",
-    "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour"],
-  slices: 3,
+    "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
+    "payables"],
+  slices: 4,
 };
 
 /**
@@ -182,14 +192,14 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, after the legacy ones, by id.
-        "pay", "people-expiry", "people-more", "people-requests",
-        "timeoff"]);
+        "pay", "payables", "people-expiry", "people-more",
+        "people-requests", "timeoff"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
-      .toEqual(["hiring", "asks", "recruiting", "people-expiry",
-        "people-more"]);
+      .toEqual(["hiring", "asks", "recruiting", "payables",
+        "people-expiry", "people-more"]);
   });
 
   it("demo-data exports: the barrel is frozen", () => {
