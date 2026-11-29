@@ -1225,3 +1225,42 @@ its daily work without other apps; measured by a daily-work map (job, role,
 frequency, status none/demo scene/backed/verified), kernel rule: one inbox,
 one request-and-signing engine, one item page, one document store, one ledger,
 one audit trail, one export; modules add data and rules only.
+
+### 24g. Intelligence features proposed by the owner (29 Nov): audit and rulings
+
+Status today (honest): 7 WPS pre-flight: validator and IBAN fix exist
+(packages/wps, pay-run Fix), no live bank-specific rules. 14 shift swaps: exist
+(bb4), guardrails being built with shifts. 13 exit and equipment return: exit
+flow and clearance exist, no licence revocation or courier connector.
+11 delegation: who-signs has away/delegate, no automatic SLA rerouting.
+6 gratuity liability: reports exist, no daily ticker or escrow. 1 what-if:
+rule-change preview and settlement calculation exist, no risk scoring.
+2 Emiratisation: headcount report only. Missing: 3, 4, 5, 8, 9, 10, 12, 15-20.
+Rulings (Claude's calls; research docs/research/2026-11-29-uae-intelligence-
+rules.md decides the legal position before each build):
+- Build, internal data, UAE only: 1 (exact calculations with the rule-pack
+  citations and flagged risks; NO "court dispute probability": no sourced
+  basis), 2 (after MOHRE/Nafis rules are read), 6 (live liability ticker; any
+  escrow transfer is an instruction needing sign-off and a bank connector),
+  7 (extend the pre-flight; bank-specific formats need the bank's spec), 11,
+  13 (internal steps; SaaS revocation and courier need the owner's accounts),
+  14, 18, 19, 9 (from internal tasks and time; Jira/GitHub are connectors),
+  16 (opt-in skills from certificates, training and goals).
+- Build in a limited form: 4 as "differences to review" between written policy
+  and recorded practice from records the company already holds, never a legal
+  conclusion; 15 as retention-risk indicators from HR-owned data (leave,
+  sickness, overtime, pay position, appraisal trend), shown with their basis
+  to HR and the line manager, no scoring of private messages; 17 from internal
+  calendars with grade-band rates, not individual pay; 20 as a consented
+  follow-up survey after exit with a conversational seam; 12 as an in-app
+  concierge first, WhatsApp as an adapter once the account exists; 3 as an
+  anonymised renewal data pack and request-for-quote document, insurers by
+  connector; 8 later; 10 as a salary-advance request through the signed chain
+  and the engine's deduction caps, not as lending.
+- Not as written: 5 (tracking where people log in from) conflicts with the
+  product's own work-from-home decision (no screenshots, no keystrokes, hourly
+  location only after notice and consent) and with PDPL; build only a UAE
+  residence-validity tracker from declared travel; permanent-establishment tax
+  is another country's law and out of scope (UAE only).
+- Every one needs a spec, a legal check (PDPL, labour law), and a data
+  protection impact note before it counts as done (24c).
