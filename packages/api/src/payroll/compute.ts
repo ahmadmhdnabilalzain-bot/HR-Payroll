@@ -15,6 +15,7 @@ import {
   type DeductionLineKind,
   type DeferredDeduction,
   type Fils,
+  type LeaveShare,
   type PayslipFlag,
 } from "@payroll/engine";
 import { applyReimbursements } from "../expenses/reimburse";
@@ -28,7 +29,11 @@ import {
   needsHours,
   needsProbation,
 } from "./run-input";
-import type { RunSnapshot, SnapshotEmployee } from "./run-types";
+import type {
+  RunSnapshot,
+  SnapshotEmployee,
+  SnapshotInputs,
+} from "./run-types";
 
 export type {
   RunSnapshot,
@@ -147,7 +152,8 @@ function entryProblems(e: SnapshotEmployee, x: PayRunEntry, p: Period)
       [...new Set(bad)]));
   }
   const settlementMissing = [
-    ...(x.unusedLeaveDays === undefined ? ["unusedLeaveDays"] : []),
+    ...(x.unusedLeaveDays === undefined && !hasUnusedLeave(inp)
+      ? ["unusedLeaveDays"] : []),
     ...(x.serviceUnpaidLeaveDays === undefined &&
       inp.serviceUnpaidLeaveDays === null
       ? ["serviceUnpaidLeaveDays"] : [])];
@@ -156,6 +162,32 @@ function entryProblems(e: SnapshotEmployee, x: PayRunEntry, p: Period)
       settlementMissing));
   }
   return out;
+}
+
+const hasUnusedLeave = (i: SnapshotInputs): boolean =>
+  i.unusedLeave !== undefined && i.unusedLeave !== null;
+
+/** The stored share of a day as the engine's exact share, or null. */
+function shareOf(i: SnapshotInputs): LeaveShare | null {
+  return hasUnusedLeave(i) ? { num: BigInt(i.unusedLeave!.num),
+    den: BigInt(i.unusedLeave!.den) } : null;
+}
+
+/** How a derived share was reached, shown before the leave pay line. */
+function accruedTrace(i: SnapshotInputs): TraceLine {
+  const u = i.unusedLeave!;
+  return { id: "leave.accrued", label: "Unused annual leave at exit",
+    formula: "annualDays x (fullMonths + workedInLastMonth / " +
+      "daysInLastMonth) / 12 - takenDays, kept as an exact share of a day",
+    inputs: { annualDays: String(u.annualDays),
+      fullMonths: String(u.fullMonths),
+      workedInLastMonth: String(u.workedInLastMonth),
+      daysInLastMonth: String(u.daysInLastMonth),
+      takenDays: String(u.takenDays),
+      basis: "Decree-Law 33 of 2021 Article 29(1)(c) gives leave for " +
+        "parts of the last year and names no method; this is our " +
+        "reading, from the stored annual leave" },
+    result: `${u.num}/${u.den} days`, rules: [] };
 }
 
 function lineTrace(l: ComputedLine): TraceLine {
@@ -200,7 +232,8 @@ function payslipOf(e: SnapshotEmployee, x: PayRunEntry, p: Period,
     joiningDate: e.joiningDate, lastWorkingDate: e.lastWorkingDate!,
     workerClass: e.workerClass }, basicOf(e)!.amount,
   x.serviceUnpaidLeaveDays ?? inp.serviceUnpaidLeaveDays!,
-  x.unusedLeaveDays!) : null;
+  x.unusedLeaveDays ?? shareOf(inp)!,
+  x.unusedLeaveDays === undefined ? accruedTrace(inp) : undefined) : null;
   const noTimesheets = (s.timeInputs ?? "none-recorded") ===
     "none-recorded" ? [NO_TIMESHEETS_NOTE] : [];
   const unrecorded = inp.unrecordedDays > 0

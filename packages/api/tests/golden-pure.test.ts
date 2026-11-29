@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { computePayRun } from "../src/payroll/compute";
-import { demo, demoSnapshot } from "./helpers/demo-run";
+import { unusedLeaveAtExit } from "@payroll/demo-data/settlement";
+import { demo, demoSnapshot, unusedLeaveOfDemo } from "./helpers/demo-run";
 
 /**
  * The API's computation on the demo company's stored records, person
@@ -44,14 +45,43 @@ describe("golden (pure): the API run against the demo, per person", () => {
         typeof v === "bigint" ? v.toString() : v));
   });
 
-  it("settles the leaver: gratuity equals the demo's, leave pay gaps", () => {
+  it("settles the leaver to the fil: gratuity, leave pay and total", () => {
     const d = demo.payRun.settlements[0]!;
     const s = byId.get(d.employeeId)!.settlement!;
     if (s.status !== "computed") throw new Error("refused");
     expect(s.gratuity).toBe(d.result.gratuity);
-    // The demo counts 18.71 unused days; the engine takes whole days
-    // (19 entered), so leave pay differs by the fraction of a day.
-    expect(s.leavePay - d.result.leavePay).toBe(27581n);
-    expect(s.total).toBe(19197808n);
+    // One rule (LEDGER 24bg): the exact share of a day, rounded once
+    // in fils, as the demo does.
+    expect(s.leavePay).toBe(d.result.leavePay);
+    expect(s.total).toBe(d.result.total);
+    expect(s.total).toBe(19170227n);
+    // The derivation is on the payslip, before the pay line.
+    const ids = s.trace.map((l) => l.id);
+    expect(ids.indexOf("leave.accrued")).toBe(ids.indexOf("leave.pay") - 1);
+    expect(s.trace.find((l) => l.id === "leave.accrued")!.result)
+      .toBe("6960/372 days");
   });
+
+  it("a whole-day entry overrides the stored share (no accrual line)",
+    () => {
+      const snap = demoSnapshot();
+      const l = demo.payRun.settlements[0]!.employeeId;
+      snap.entries = snap.entries.map((x) => x.employeeId === l
+        ? { ...x, unusedLeaveDays: 19 } : x);
+      const s = computePayRun(snap).payslips.find((p) =>
+        p.employeeId === l)!.settlement!;
+      if (s.status !== "computed") throw new Error("refused");
+      expect(s.leavePay).toBe(1805000n);
+      expect(s.trace.some((t) => t.id === "leave.accrued")).toBe(false);
+    });
+
+  it("the engine's accrual equals the demo's for every leaver case",
+    () => {
+      for (const e of demo.employees) {
+        if (e.leavingDate === null) continue;
+        const u = unusedLeaveOfDemo(e)!;
+        const mine = unusedLeaveAtExit(e, demo.leaveRequests, 30);
+        expect(BigInt(u.num) * mine.den).toBe(mine.num * BigInt(u.den));
+      }
+    });
 });

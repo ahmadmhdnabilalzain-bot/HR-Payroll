@@ -90,6 +90,7 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
   const runId = await payroll(hit, owner, owner2, e.body.token, c, emp);
   await salaryFileFlow(ctx, hit, owner, owner2, c);
   await correctionFlow(ctx, hit, { owner, owner2, c, emp });
+  await chainFlow(hit, owner, owner2, c);
 
   await tenantFlow(hit, owner, e.body.token, c);
   await expenseReports(hit, owner, c, runId);
@@ -104,6 +105,18 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
   await hit("verifyAuditChain", owner, c);
   await hit("logout", owner, null);
   await hit("getMe", owner, null);
+}
+
+/** The sign-off chain: set, read, one run signed through it. */
+async function chainFlow(hit: Hitter, owner: string, owner2: string,
+  c: string) {
+  await hit("getPayRunChain", owner, c);
+  await hit("putPayRunChain", owner, c, {}, { steps: [
+    { who: "hr", mfaStepUp: false }, { who: "owner", mfaStepUp: true }] });
+  const run = await hit("createPayRun", owner, c, {},
+    { period: { year: 2026, month: 8 }, entries: [] },
+    { headers: { "idempotency-key": "aug" } });
+  await hit("signOffPayRun", owner2, c, { id: run.body.id });
 }
 
 /**

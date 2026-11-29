@@ -72,16 +72,21 @@ said on the run and each payslip, and flagged in 24av for the owner.
 
 ### 3.2 Leaver settlement
 
-Gratuity and leave pay: `calculateSettlement` (engine), as now, with
-whole unused leave days. Unused leave days stay HR-entered on the run
-entry (a leaver without them is refused by name, as now). Service unpaid
-days are counted from approved unpaid leave from joining to the last
-working day; an entry value overrides; a half-day inside that span is
-refused by name (`serviceUnpaidLeaveDays`). The demo's fractional leave
-accrual is not moved into the engine: it would add a second leave rule
-beside the API's own balances. The golden test therefore compares the
-gratuity (exact) and reports the leave-pay gap with its cause.
-Settlement stays outside gross and the file (review 1.2 stays open).
+Gratuity and leave pay: `calculateSettlement` (engine). Unused leave
+is one rule in the engine (LEDGER 24bg): leave pay is basic / 30 x days,
+rounded once in fils, and the days are an exact share of a day
+(`unusedLeaveAtExit`, from Decree-Law 33 of 2021 Article 29(1)(c): leave
+for parts of the last year; Article 29(9): wages for the days regardless
+of their duration; Executive Regulation Article 19(2): cash equivalent
+of the balance by basic salary). The law names no method and no rounding
+of days, so the accrual is a stated reading and the share is not rounded.
+The run derives the share from the stored annual leave when the stored
+balance rules agree with that reading (one annual type credited monthly,
+no carried days or adjustments in the year, a full year of service);
+otherwise it asks for `unusedLeaveDays` by name. A whole-day run entry
+overrides the share. Service unpaid days are counted from approved unpaid
+leave as before. Settlement stays outside gross and the file (review 1.2
+stays open).
 
 ### 3.3 Time-input items that need a person
 
@@ -160,9 +165,9 @@ deduction). Stated as a residual, not hidden.
 - Golden: the demo company's records loaded into the test database; the
   API run must give net 933,730.94, gross 938,680.94, file 908,430.94
   with 25,300.00 held. The leaver: gratuity equals the demo's
-  (173,928.08); leave pay is 18,050.00 for 19 whole days entered
-  against the demo's 17,774.19 for 18.71 days, so the total is
-  191,978.08 against 191,702.27 (section 3.2). Explained, not forced.
+  (173,928.08), leave pay 17,774.19 for the exact share 6960/372 of a
+  day (18.71 shown), total 191,702.27: equal to the demo to the fil
+  (section 3.2, LEDGER 24bg).
 - Property tests (fast-check): sum of lines = total; net = gross -
   deductions and never below the rule; held amounts excluded from the
   file total; rounding once per line; same input twice gives equal
@@ -201,39 +206,83 @@ deducted). A deduction rule for them is a policy decision for the owner.
 No engine default moved: the golden figures are unchanged with the
 default policy.
 
-## 10. Approval chain (owner ruling 3, 24az): design for the next task
+## 10. Approval chain (owner ruling 3, 24az): BUILT (LEDGER 24bg)
 
-Not built in this task (the computation came first; the chain touches
-approval, the outbox event, the account-correction sign-off and the
-approvals inbox). Today: HR creates, one different owner with recent
-MFA approves (`pay_runs_sod` check and `approvePayRun`).
+Built as designed, with these decisions (the first four differ from the
+first sketch):
+- Tables (migration 2031): `pay_run_chain_versions` (versioned,
+  insert-only, owner with MFA writes, owner and HR read), `pay_run_signoffs`
+  (insert-only, forced RLS, no update or delete grant), and
+  `pay_runs.chain` / `chain_version` (the run's own copy, set once while a
+  draft). A step names who signs (`hr`, `finance`, `owner`) and whether it
+  needs a recent MFA code; the last step always does. Step 1 is the
+  preparer and is written when the run is made.
+- Separation of duties at the database: a unique key on (run, signer), and
+  a trigger that allows a signature only into a draft run with a chain, in
+  order. Another trigger approves a chain run only when every step is
+  signed and `approved_by` is the last signer. A CHECK cannot span rows, so
+  these are the unique key and triggers, plus the handler checks.
+- Who may sign: the route is owner and HR (they already see the run's pay).
+  `hr`: owner or HR; `owner`: the owner role; `finance`: owner or HR who
+  also holds the finance `approve` grant now, on the one active ledger
+  entity. A finance step is refused at configuration when there is no such
+  entity or no holder, so a run is not left to stall; a grant revoked
+  later leaves the step FORBIDDEN (void the draft, make it again). A
+  finance person with only the manager role cannot sign: widening the
+  route's roles is a one-line decision for the owner, and needs a way for
+  that person to read the run.
+- `approved` is set only by the last signature (or, without a chain, by
+  the single approval), through one function (`finalisePayRun`), which
+  also takes the deductions and queues the finance posting in the same
+  transaction. A run with a chain refuses the old approve route
+  (`CHAIN_SIGN_OFF_REQUIRED`); a company with no chain is unchanged.
+- MFA on the last step: the sign-off route checks the session's code time
+  in the handler (`checkRecentMfa`, the same rule as the `recentMfa`
+  routes), because the step is dynamic.
+- No recall once a file exists, and an approved run is never un-approved:
+  a run can be taken back only while it is a draft (void it and make it
+  again; its signatures go with it). After approval, a change is a
+  correction (section 7), never an edit.
+- Not built: one approvals-inbox kind per step (the run's `approvalChain`
+  shows the next step and who signed); a chain per pay group; a step for a
+  named person.
 
-Target: a list of steps per company, default HR prepares, Finance
-checks, GM gives the final sign-off.
-- Table `pay_run_chain_steps(company_id, position, role_or_grant,
-  mfa_step_up)` per company (versioned like the policy); a run copies
-  the chain it started under into `pay_run_signoffs(run_id, position,
-  signed_by, signed_at)`, insert-only.
-- Rule: step n needs a person who signed none of steps 1 to n-1 (the
-  same check as `SOD_VIOLATION` and `pay_runs_sod`, as a database
-  CHECK over the signoffs, not only the handler); the last step needs
-  `recentMfa`. "Finance checks" uses the finance grant `approve`; the
-  GM step is the owner role.
-- `approved` is set by the last signature only; `queuePayRunPosting`
-  and the deduction takes run in that transaction, as now.
-- No recall once a salary file exists (`sif_files` row): a change after
-  issue is a correction record signed off along the same chain, and
-  the file chain supersedes (24ac), never an edit of the run.
-- Needs: the pay-correction record of section 7, one approvals-inbox
-  kind per step, and a migration for the two tables.
+## 10a. Other payments (owner ruling 24ba): design, not built
 
-## 11. Hand-off to finance (not changed here)
+Not built in this task. A second payment in a month is not a payroll.
+- Table `other_payments(id, company_id, type, employee_id, amount_fils,
+  reason_code, linked_pay_run_id, status, prepared_by, ...)` with `type`
+  one of bonus, commission, settlement, reimbursement, rectification; a
+  rectification must name a paid pay run (`linked_pay_run_id` not null,
+  run approved) and a reason; the amount is sealed like a payslip body.
+- Its own chain, the same per-company steps and the same two rules (a
+  different person each step, recent MFA on the last) held in a second
+  versioned chain record, so a company can sign a bonus differently from a
+  payroll; its own signoff table.
+- Never part of the month's payroll totals: no row in `pay_runs`, no
+  change to `runTotals`, its own posting event (`other-payment`, a new
+  built-in rule) and its own payment record. Labelled "Not a payroll" in
+  the wire type and every export.
+- Routes (minimal): create, list, get, sign-off, void (draft only). Roles:
+  owner and HR; the response masks amounts as payslips do.
+- Open for the owner: whether it goes in a salary file or an ordinary
+  transfer (24ba).
 
-`ledger/payroll-events.ts` `slipTerms` reads gross lines and
-`salaryNet` as `net.file` for every payslip. With deductions or a held
-payee the pay-run journal has no `deduction.*` or `net.held` term, so
-it would not balance (credits less than debits). The posting rules
-already carry `deduction.loan`, `deduction.fine`, `deduction.other`
-and `net.held`. The fix is in finance code (three terms from the new
-`deductions`, `heldFromFile` and `salaryNet` fields of the payslip) and
-is left to the finance work, as instructed.
+## 7a. Pay correction after approval: design, not built
+
+A correction record for a paid or approved run: its own table linked to the
+run, carrying the changed lines (a rectification Other payment, section
+10a, for money owed; a deduction carried into the next month for money
+owed back), signed through the same chain, never an edit of the run or its
+snapshot. A superseding file follows the 24ac chain for a changed amount
+on a salary file. Needed first: section 10a.
+
+## 11. Finance journal (done, LEDGER 24bg)
+
+`ledger/payroll-events.ts` `slipTerms` reads the payslip's gross lines,
+`deductions`, and `salaryNet` with `heldFromFile`: file net to
+`net.file` (2110) or, for a held payee, `net.held` (2115); each
+deduction to its term (loan and overpayment: `deduction.loan`;
+violation and damage: `deduction.fine`; court debt and scheme:
+`deduction.other`; the employee's pension share: `social.security`).
+The golden run posts a balanced journal.

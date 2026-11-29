@@ -21,11 +21,13 @@ import {
 } from "./outbox";
 
 /**
- * The pay stream's source side (spec 3.6, Appendix B). What the API's
- * pay run has is gross earnings by component and the salary net; there
- * are no deduction, employer-cost or held-net lines yet (the run lists
- * them as not computed), so the adapter emits only what exists and the
- * rule drops the zero terms. Reimbursements are outside gross and
+ * The pay stream's source side (spec 3.6, Appendix B). A payslip gives
+ * gross earnings by component, what came off pay (`deductions`), the
+ * salary net, and whether the payee is held out of the file
+ * (`heldFromFile`). Gross is debited; the credits are the file net
+ * (2110) or, for a held payee, the held net (2115), plus each
+ * deduction in its own term, so a run balances (LEDGER 24bg). There is
+ * no employer-cost line yet. Reimbursements are outside gross and
  * outside the net pay file: they never reach 2110 here (they post from
  * the claim, Appendix B).
  */
@@ -45,6 +47,26 @@ export function termOf(l: Pick<PayslipLine, "kind" | "sifBucket">)
   }
 }
 
+/**
+ * Where a deduction is credited. The employee's pension share is a
+ * social security payable; a loan instalment (and a recovered
+ * overpayment, an advance) reduces staff loans and advances; a
+ * violation or damage charge reduces fines and charges to recover; a
+ * court debt or scheme amount is held for a third party (other
+ * deductions payable). An unknown kind goes to other deductions
+ * payable, never dropped, so the journal still balances.
+ */
+export function deductionTerm(kind: string): PostingTerm {
+  switch (kind) {
+    case "gpssa": return "social.security";
+    case "loan":
+    case "overpayment": return "deduction.loan";
+    case "violation":
+    case "damage": return "deduction.fine";
+    default: return "deduction.other";
+  }
+}
+
 const add = (t: Terms, k: PostingTerm, v: bigint): void => {
   t[k] = (t[k] ?? 0n) + v;
 };
@@ -52,7 +74,11 @@ const add = (t: Terms, k: PostingTerm, v: bigint): void => {
 function slipTerms(p: Payslip): Terms {
   const t: Terms = {};
   for (const l of p.lines) add(t, termOf(l), parseAed(l.amount));
-  add(t, "net.file", parseAed(p.salaryNet));
+  for (const d of p.deductions ?? []) {
+    add(t, deductionTerm(d.kind), parseAed(d.amount));
+  }
+  const held = p.heldFromFile !== null && p.heldFromFile !== undefined;
+  add(t, held ? "net.held" : "net.file", parseAed(p.salaryNet));
   return t;
 }
 

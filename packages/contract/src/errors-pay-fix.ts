@@ -15,6 +15,11 @@ export const PAY_FIX_ERROR_STATUS = {
   CORRECTION_INPUTS_CHANGED: 409,
   /** The correction was decided already. */
   CORRECTION_NOT_OPEN: 409,
+  /**
+   * The run signs off through its configured chain (LEDGER 24bg): the
+   * single approve route is refused for it.
+   */
+  CHAIN_SIGN_OFF_REQUIRED: 409,
   /** A later file replaced this one; only the current file is given out. */
   FILE_SUPERSEDED: 409,
 } as const;

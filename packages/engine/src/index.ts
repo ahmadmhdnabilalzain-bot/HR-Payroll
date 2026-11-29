@@ -6,6 +6,7 @@ export * from "./trace";
 export * from "./sources";
 export * from "./dates";
 export * from "./gratuity";
+export * from "./leave-accrual";
 export * from "./settlement";
 export * from "./preview";
 export * from "./rules/types";

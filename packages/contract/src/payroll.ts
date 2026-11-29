@@ -2,6 +2,7 @@ import { z } from "zod";
 import { ROUTE_NOT_CONFIRMED } from "./company";
 import { ComponentCode, SifBucket } from "./employee";
 import { ErrorCodeSchema } from "./errors";
+import { PayRunApprovalChain } from "./payroll-chain";
 import { Id, Money, Name, Period, Timestamp } from "./primitives";
 import { TraceLine } from "./trace";
 
@@ -123,6 +124,11 @@ export const PayRun = z.object({
   /** People computed but left out of the file for want of an account. */
   heldPayees: z.number().int().min(0).optional(),
   heldNet: Money.optional(),
+  /**
+   * The sign-off chain the run started under and who has signed which
+   * step; absent for a run without a configured chain (two-step).
+   */
+  approvalChain: PayRunApprovalChain.optional(),
   /**
    * `none-recorded`: the company had no timesheet for the month, so no
    * overtime or rest-day pay was read. `timesheets`: every person had

@@ -70,6 +70,15 @@ export interface SnapshotInputs {
   /** Unpaid leave over the service, counted from records; null when a
    * half day makes the count a person's call. */
   serviceUnpaidLeaveDays: number | null;
+  /**
+   * A leaver's unused annual leave as an exact share of a day (engine
+   * `unusedLeaveAtExit`, from the stored annual leave): null when not
+   * a leaver of the month or no annual leave type is configured. A
+   * run entry's whole days override it. LEDGER 24bg.
+   */
+  unusedLeave?: { num: number; den: number; annualDays: number;
+    fullMonths: number; workedInLastMonth: number;
+    daysInLastMonth: number; takenDays: number } | null;
   /** Scheduled work days with no record and no leave: never deducted,
    * said on the payslip. */
   unrecordedDays: number;
@@ -79,7 +88,8 @@ export interface SnapshotInputs {
 export const EMPTY_INPUTS: SnapshotInputs = {
   terms: null, absences: [], overtime: [], restDayWork: [],
   sickDaysUsedBefore: 0, maternityDaysUsedBefore: 0, deductions: [],
-  loans: [], serviceUnpaidLeaveDays: 0, unrecordedDays: 0, missing: [],
+  loans: [], serviceUnpaidLeaveDays: 0, unusedLeave: null,
+  unrecordedDays: 0, missing: [],
 };
 
 export interface SnapshotEmployee {

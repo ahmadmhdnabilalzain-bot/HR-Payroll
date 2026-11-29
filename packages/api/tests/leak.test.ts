@@ -92,6 +92,7 @@ const ID_KIND: Record<string, Kind> = {
   listWebhookEndpoints: null, listWebhookDeliveries: null,
   listApiKeys: null,
   getPayTerms: "employee", listPayDeductions: null, getPayrollPolicy: null,
+  getPayRunChain: null,
 };
 
 /** Query strings a route needs. */

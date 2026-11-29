@@ -1,6 +1,7 @@
 import {
   NOT_COMPUTED_PAY,
   REIMBURSEMENT_WPS_NOTE,
+  type ChainStep,
   type PayRun,
   type PayRunCreate,
 } from "@payroll/contract";
@@ -23,6 +24,7 @@ import { queuePayRunPosting } from "../ledger/payroll-events";
 import { sealerFor } from "../people/employees";
 import { reimbursementNoteFor, wpsRouteOf } from "../tenant/wps-route";
 import { payeesWithInvalidIban } from "./payee-account";
+import { startChain, withApprovalChain } from "./chain-store";
 import { diffSnapshots, lastApproved, type Change } from "./changes";
 import { computePayRun, type RunSnapshot } from "./compute";
 import { driftOf, runNotComputed, runTotals, takesOf } from "./run-totals";
@@ -62,6 +64,8 @@ export interface RunRow {
   held_net: bigint | null;
   time_inputs: "none-recorded" | "timesheets" | null;
   not_computed: string[] | null;
+  chain: ChainStep[] | null;
+  chain_version: number | null;
 }
 
 /**
@@ -76,7 +80,8 @@ export const RUN_SELECT = `SELECT r.*, (SELECT s.id FROM sif_files s
     AS sif_file_id
   FROM pay_runs r`;
 
-export const toPayRun = (r: RunRow, route: WpsRoute): PayRun => ({
+export const toPayRun = (r: RunRow, route: WpsRoute,
+  approvalChain?: PayRun["approvalChain"]): PayRun => ({
   id: r.id, period: { year: r.year, month: r.month }, status: r.status,
   createdBy: r.created_by, approvedBy: r.approved_by,
   createdAt: r.created_at, approvedAt: r.approved_at,
@@ -94,11 +99,14 @@ export const toPayRun = (r: RunRow, route: WpsRoute): PayRun => ({
   claimCount: r.claim_count, pendingClaimCount: r.pending_claim_count,
   payeesWithInvalidIban: r.invalid_iban_count,
   reimbursementNote: reimbursementNoteFor(route,
-    r.claim_count > 0 ? REIMBURSEMENT_WPS_NOTE : null) });
+    r.claim_count > 0 ? REIMBURSEMENT_WPS_NOTE : null),
+  ...(approvalChain === undefined ? {} : { approvalChain }) });
 
 /** The wire run with the tenant's salary-file route applied. */
 export async function toPayRunIn(tx: Db, r: RunRow): Promise<PayRun> {
-  return toPayRun(r, await wpsRouteOf(tx, r.company_id));
+  const route = await wpsRouteOf(tx, r.company_id);
+  return withApprovalChain(tx, [r], (x, c) => toPayRun(x, route, c))
+    .then((l) => l[0]!);
 }
 
 export async function loadRun(tx: Db, companyId: string, id: string,
@@ -213,28 +221,45 @@ export async function createPayRun(ctx: ReqCtx<PayRunCreate>, key: string)
     throw new ApiError("RUN_EXISTS_FOR_PERIOD");
   }
   await storePayslips(tx, deps, c, run.id, out.payslips);
+  const chainVersion = await startChain(tx, c, run.id, ctx.user!.id, run.at);
   await linkClaims(ctx, run.id, snap.reimbursements);
   await appendAudit(tx, { companyId: c, at: run.at,
     actorUserId: ctx.user!.id, action: "pay-run.created",
     entityType: "pay-run", entityId: run.id, data: { ...body.period,
       employeeCount: out.payslips.length, inputHash: run.inputHash,
       heldPayees: out.payslips.filter((p) => p.held !== null).length,
-      timeInputs: snap.timeInputs ?? "none-recorded" } });
+      timeInputs: snap.timeInputs ?? "none-recorded",
+      ...(chainVersion === null ? {} : { chainVersion }) } });
   return new Reply(201, await toPayRunIn(tx, await loadRun(tx, c, run.id)));
 }
 
 /**
  * Owner with an MFA session, not the creator, draft only; and the
  * inputs (salaries, unpaid leave) must still hash to the run's
- * inputHash, so a stale draft is never approved.
+ * inputHash, so a stale draft is never approved. A run with a
+ * configured chain signs off through `signOffPayRun` instead.
  */
 export async function approvePayRun(ctx: ReqCtx<unknown, unknown,
   { id: string }>): Promise<PayRun> {
+  const c = ctx.tenant!.companyId;
+  const r = await loadRun(ctx.tx, c, ctx.params.id, true);
+  if (r.status !== "draft") throw new ApiError("RUN_NOT_DRAFT");
+  if (r.chain !== null) throw new ApiError("CHAIN_SIGN_OFF_REQUIRED");
+  if (r.created_by === ctx.user!.id) throw new ApiError("SOD_VIOLATION");
+  return finalisePayRun(ctx, r);
+}
+
+/**
+ * The one place a run becomes approved: the last signature of its
+ * chain, or the single approval of a run without one. Checks the
+ * inputs and the pay again, then freezes the run, takes the
+ * deductions, queues the finance posting and emits the event, all in
+ * the caller's transaction.
+ */
+export async function finalisePayRun(ctx: ReqCtx<any, any, any>, r: RunRow)
+  : Promise<PayRun> {
   const { tx, deps } = ctx;
   const c = ctx.tenant!.companyId;
-  const r = await loadRun(tx, c, ctx.params.id, true);
-  if (r.status !== "draft") throw new ApiError("RUN_NOT_DRAFT");
-  if (r.created_by === ctx.user!.id) throw new ApiError("SOD_VIOLATION");
   const stored = await openSnapshot(tx, deps, c, r.id, r.snapshot_enc);
   const now = await buildSnapshot(tx, deps, c,
     { period: stored.period, entries: stored.entries }, { runId: r.id });
@@ -277,7 +302,8 @@ export async function approvePayRun(ctx: ReqCtx<unknown, unknown,
     action: "pay-run.approved", entityType: "pay-run", entityId: r.id,
     data: { year: r.year, month: r.month,
       heldPayees: again.payslips.filter((p) => p.held !== null).length,
-      deductionsTaken: takes.length } });
+      deductionsTaken: takes.length,
+      ...(r.chain === null ? {} : { chainSteps: r.chain.length }) } });
   await markReimbursed(ctx, r.id, r.claim_count);
   // The outbox row is written in this transaction, so it exists exactly
   // when the approval does (finance slice A1b, spec 3.6).

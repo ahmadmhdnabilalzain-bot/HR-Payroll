@@ -10,7 +10,8 @@ import { ROUTES } from "../src/routes";
  */
 const RECENT = ["approvePayRun", "changeUserRole", "createApiKey",
   "createWebhookEndpoint", "inviteUser", "putEmployeeBank",
-  "putEmployeeSalary", "rotateApiKey", "setWpsRoute", "updateCompany"];
+  "putEmployeeSalary", "putPayRunChain", "rotateApiKey", "setWpsRoute",
+  "updateCompany"];
 
 describe("recent-MFA routes", () => {
   it("are exactly the named ones, and each also needs MFA", () => {

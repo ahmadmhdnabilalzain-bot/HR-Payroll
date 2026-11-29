@@ -3968,3 +3968,117 @@ Tests and results (web, one worker, one browser, trace off):
    sees it in red beside the person's name. Whether one unjustified day
    costs one day or more of pay is a per-client policy setting. The
    salary file and payslip do not mention the reason.
+
+## 24bg. Pay-run journal, one leave-pay rule, approval chain (29 Nov)
+
+Closes three conditions left open by 24av. Advisor checked the approach
+before the chain build (24p); flagged for the next advisor check. Migration
+2031 (2011, 2012, 1813, 1814 stay reserved). Not pushed, not deployed.
+
+### 1. The finance journal of a computed run balances
+- `ledger/payroll-events.ts` now reads each payslip's `deductions` and
+  `heldFromFile`. Gross is debited; credits are the file net (2110), or
+  for a held payee the held net (2115), plus each deduction in its term.
+  The golden run (gross 938,680.94, net 933,730.94, held 25,300.00, a
+  loan instalment of 4,950.00) posts a balanced journal: 2110 credit
+  908,430.94, 2115 25,300.00, 1110 4,950.00.
+- Ruling taken, for sign-off: loan and overpayment credit 1110 (staff loans
+  and advances); violation and damage credit 1130 (fines and charges to
+  recover); court debt and scheme credit 2150 (other deductions payable);
+  the employee's pension share, when the engine takes one, credits 2140.
+  An unknown kind goes to 2150, never dropped. Nothing debits 1110 or 1130
+  when a deduction is created, so those accounts carry a credit balance
+  until finance books the original loan or charge (residual).
+- Tests: `pay-journal.test.ts` now asserts balance (the golden run, a held
+  payee, a loan, a deduction) and a fast-check property over random runs:
+  debits equal credits and equal gross; 2115 equals the run's held net;
+  2110 equals the net less held; the deduction accounts equal the total
+  deducted.
+
+### 2. Leaver settlement: one rule, the demo and the API agree to the fil
+- Gap before: 191,978.08 (API, 19 whole days entered) against 191,702.27
+  (demo, 18.71 days shown), 275.81. Cause: `calculateSettlement` took
+  whole days; the demo took an exact share (6960/372 of a day) and rounded
+  pay once.
+- Evidence read: the engine's leave-pay rule (`leavePayBase` basic,
+  official; divisor 30, a convention), Decree-Law 33 of 2021 Article 29(1)
+  (c) ("a leave for parts of the last year he spent at work, in the event
+  that his service ends before using his annual leave balance"), 29(9)
+  ("wages for the days ... regardless of their duration") and Executive
+  Regulation 19(2) (cash equivalent of the balance by basic salary), all
+  in `docs/research/2026-11-26-labour-law-primary.md` section 6. The law
+  names no method for the part year and no rounding of days.
+- Decision: leave pay is basic / 30 x days, rounded once in fils, and the
+  days are an exact share of a day. Rounding the days (to whole days or to
+  hundredths) would add a rule the law does not carry and would not match
+  the demo: 18.71 hundredths gives 17,774.50, not the demo's 17,774.19.
+  The demo is unchanged. `calculateSettlement` takes whole days or an exact
+  share (`unusedLeaveAtExit`, new in the engine, a stated reading marked as
+  such: 30 days a year credited month by month, the month of leaving by
+  days worked, annual leave taken that year subtracted). A whole number
+  and the same share give the same pay (property test).
+- The API derives the share from the stored annual leave only when its
+  balance rules agree with that reading: exactly one annual-kind type with
+  days a year, credited monthly, no carried days or adjustments in the
+  year, and a full year of service. Otherwise it asks for
+  `unusedLeaveDays` by name (`SETTLEMENT_INPUT_REQUIRED`). The derivation
+  is on the payslip as a `leave.accrued` trace line before `leave.pay`.
+  The API's own balance (`policy-balance.ts`) counts in half days and
+  carries days over; it is not used here, so the two can differ for a
+  person with carried days, which is why those cases are asked, not
+  guessed. Residuals: a whole-day run entry still overrides the share; the
+  exit module (`exits/settlement.ts`) still takes entered whole days, so
+  the same leaver can show a different figure there until it is moved to
+  the share; service of 6 to 12 months (Article 29(1)(b), two days a
+  month) is asked for, not derived.
+- Tests: `golden-pure` and `golden-db` assert gratuity 173,928.08, leave
+  pay 17,774.19 and total 191,702.27 equal to the demo to the fil; the
+  engine accrual equals the demo's for every leaver case; the engine has
+  tests for the share, the refusals and the whole-equals-share property.
+  A draft made before this build must be voided (its hash moves).
+
+### 3. Approval chain (spec section 10, built)
+- Per-company ordered chain, versioned and insert-only (default suggested:
+  HR prepares, Finance checks, the owner signs last). A run copies the chain
+  it started under. Each step is a different person (unique key and a
+  trigger at the database, and the handler); the last step needs a recent
+  MFA code (`checkRecentMfa`, the `recentMfa` rule, in the handler); only the
+  last signature sets `approved`, through one function shared with the single
+  approval, in the same transaction as the deduction takes and the finance
+  posting. A run with a chain refuses the old approve route
+  (`CHAIN_SIGN_OFF_REQUIRED`, texts in en and ar); a company with no chain
+  keeps today's two steps byte for byte.
+- Routes (owner and HR): `GET /v1/pay-run-chain`, `PUT /v1/pay-run-chain`
+  (owner, MFA and a recent code, added after the security review; pinned in
+  the recent-MFA route set, with a stale-step-up test), `POST
+  /v1/pay-runs/{id}/sign-off` (the recent code is checked in the handler
+  for steps that ask for it, always the last: a route flag cannot be per
+  step). Other payments routes do not exist yet; when built, their
+  decisions must carry the same flags. The run carries
+  `approvalChain` (steps, who signed, next) when it has one. Audit:
+  `pay-run-chain.updated`, `pay-run.signed-off`, and `pay-run.approved`
+  with the step count, words and counts only.
+- A finance step is refused at configuration without exactly one active
+  ledger entity and a current holder of the finance `approve` grant; at
+  signing the person must be owner or HR and hold that grant now. A finance
+  person with only the manager role cannot sign (the route would have to
+  show them pay): an owner decision.
+- No recall: an approved run is never un-approved; before approval the way
+  back is to void the draft and make it again. A test pins that a run with
+  a file cannot be voided.
+- Not built, said so: the approvals inbox kind per step; a chain per pay
+  group; Other payments (24ba) and pay correction after approval (spec 7a,
+  10a): written as spec sections, not built, because the gate was not green
+  with room to spare.
+- Tests: `pay-run-chain.test.ts` (9): no chain keeps the two-step run; only
+  the owner with MFA sets it and each rule is refused by name; two-step and
+  three-step chains with the role by step matrix (preparer, a second HR,
+  owner, manager, employee), the same person twice, the finance grant held
+  now (revoked later: forbidden), stale and absent MFA on the last step,
+  the database refusing out-of-order and repeat signatures, approval
+  without the last signature, a changed chain, deletes and updates; no
+  recall once a file exists. `conformance` and `leak` include the three
+  routes; the two new tables are in `tenant-isolation` and `rls-catalog`.
+- Gate (this branch, one worker): see the report in the session. Not run:
+  the web screens (none changed), the e2e suite, real PostgreSQL for the
+  new migration beyond the harness run.

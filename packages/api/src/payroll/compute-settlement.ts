@@ -8,6 +8,7 @@ import {
   explainTrace,
   GRATUITY_PACKS,
   type Fils,
+  type LeaveShare,
   type GratuityOutcome,
 } from "@payroll/engine";
 
@@ -35,26 +36,32 @@ export interface Leaver {
 
 /**
  * Gratuity and unused leave pay through the engine. `basic` is the
- * stored recurring basic (never a run override); both day counts are
- * HR-entered (the caller refuses a leaver without them). An engine refusal
+ * stored recurring basic (never a run override); the service unpaid
+ * count and the unused leave (whole days entered, or an exact share
+ * derived from records) come from the caller, which refuses a leaver
+ * without them. An engine refusal
  * (old law, GCC national, ...) becomes a "refused" settlement, not an
  * error. Not added to gross and not put in the SIF.
  */
 export function settle(l: Leaver, basic: Fils, serviceUnpaidDays: number,
-  unusedLeaveDays: number): ComputedSettlement {
+  unusedLeaveDays: number | LeaveShare, accrued?: TraceLine)
+  : ComputedSettlement {
   try {
     const r = calculateSettlement({ gratuity: {
       joiningDate: l.joiningDate, lastWorkingDate: l.lastWorkingDate,
       unpaidLeaveDays: serviceUnpaidDays, lastBasicMonthly: basic,
       workerClass: l.workerClass }, unusedLeaveDays }, GRATUITY_PACKS);
     const v = r.value;
+    // The derivation of an accrued share goes before the pay line.
+    const trace = accrued === undefined ? r.trace : r.trace.flatMap((l) =>
+      l.id === "leave.pay" ? [accrued, l] : [l]);
     return {
       status: "computed", gratuity: v.gratuity, leavePay: v.leavePay,
       total: v.total, outcome: v.outcome, reason: v.reason,
       notComputed: [...v.notComputed],
-      trace: r.trace,
-      explanation: { en: explainTrace(r.trace, "en"),
-        ar: explainTrace(r.trace, "ar"), arReviewed: false },
+      trace,
+      explanation: { en: explainTrace(trace, "en"),
+        ar: explainTrace(trace, "ar"), arReviewed: false },
       includedInSif: false,
     };
   } catch (e) {

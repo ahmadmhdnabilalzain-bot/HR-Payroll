@@ -12,6 +12,14 @@ export const PAY_AUDIT_CHECKS: Record<string, Check> = {
   heldPayees: isInt,
   deductionsTaken: isInt,
   timeInputs: oneOf(["none-recorded", "timesheets"]),
+  // The sign-off chain (LEDGER 24bg): who signed which step, by word.
+  chainVersion: isInt,
+  chainSteps: isInt,
+  signStep: isInt,
+  signOf: isInt,
+  signWho: oneOf(["hr", "finance", "owner"]),
+  chainWho: (v) => Array.isArray(v) && v.length >= 2 && v.length <= 5 &&
+    v.every(oneOf(["hr", "finance", "owner"])),
   consentOnFile: (v) => typeof v === "boolean",
   overtimeMinMinutes: isInt,
   overtimeRoundMinutes: isInt,

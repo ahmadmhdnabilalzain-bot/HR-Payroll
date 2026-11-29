@@ -1,5 +1,11 @@
 import type { Period } from "@payroll/contract";
-import { fils, type Absence, type DeductionKind } from "@payroll/engine";
+import {
+  EngineError,
+  fils,
+  unusedLeaveAtExit,
+  type Absence,
+  type DeductionKind,
+} from "@payroll/engine";
 import type { Db } from "../db/db";
 import type { HandlerDeps } from "../deps";
 import { periodBounds } from "../leave/days";
@@ -143,6 +149,61 @@ async function serviceUnpaid(tx: Db, companyId: string, p: Person,
   return a.half ? null : a.absences.length;
 }
 
+/**
+ * A leaver's unused annual leave as an exact share of a day, from the
+ * stored annual leave type (policy kind `annual`, credited monthly) and
+ * the approved annual leave taken in the year of leaving (LEDGER 24bg).
+ * Null, so the run asks for the days by name, whenever the stored
+ * balance rules differ from the engine's reading: not exactly one
+ * annual type, no days a year, accrual not monthly, carried days or
+ * adjustments in the year, or under a full year of service.
+ */
+async function unusedLeaveOf(tx: Db, companyId: string, p: Person,
+  kinds: Map<string, { payrollKind: string }>)
+  : Promise<NonNullable<SnapshotInputs["unusedLeave"]> | null> {
+  const annual = [...kinds].filter(([, k]) => k.payrollKind === "annual");
+  if (annual.length !== 1) return null;
+  const [typeId] = annual[0]!;
+  const year = Number(p.lastWorkingDate!.slice(0, 4));
+  const [t] = await tx.query<{ annual_days: number | null;
+    accrual: string; carried: string; adj: string }>(
+    `SELECT t.annual_days, p.accrual,
+       (SELECT count(*) FROM leave_carryovers c WHERE c.company_id = $1
+         AND c.employee_id = $3 AND c.leave_type_id = $2
+         AND c.to_year = $4) AS carried,
+       (SELECT count(*) FROM leave_adjustments a WHERE a.company_id = $1
+         AND a.employee_id = $3 AND a.leave_type_id = $2
+         AND a.year = $4) AS adj
+     FROM leave_types t JOIN leave_policies p ON p.company_id =
+       t.company_id AND p.leave_type_id = t.id
+     WHERE t.company_id = $1 AND t.id = $2`,
+    [companyId, typeId, p.id, year]);
+  if (t === undefined || t.annual_days === null || t.accrual !== "monthly" ||
+    Number(t.carried) > 0 || Number(t.adj) > 0) return null;
+  const rows = await leaveRows(tx, companyId, `${year}-01-01`,
+    p.lastWorkingDate!, [p.id]);
+  const takenHalves = rows.filter((r) => r.leave_type_id === typeId)
+    .reduce((n, r) => n + r.halves, 0);
+  try {
+    const u = unusedLeaveAtExit({ joiningDate: p.joiningDate,
+      lastWorkingDate: p.lastWorkingDate!, annualDays: t.annual_days,
+      takenHalves });
+    return { num: Number(u.num), den: Number(u.den),
+      annualDays: t.annual_days, fullMonths: u.fullMonths,
+      workedInLastMonth: u.workedInLastMonth,
+      daysInLastMonth: u.daysInLastMonth, takenDays: u.takenDays };
+  } catch (e) {
+    if (e instanceof EngineError && e.code === "LEAVE_ACCRUAL_NOT_COVERED") {
+      return null;
+    }
+    throw e;
+  }
+}
+
+const leaverOfMonth = (p: Person, first: string, last: string): boolean =>
+  p.lastWorkingDate !== null && p.lastWorkingDate >= first &&
+  p.lastWorkingDate <= last;
+
 export interface LoadedInputs { byEmployee: Map<string, SnapshotInputs>;
   timeInputs: TimeInputs }
 
@@ -189,9 +250,10 @@ export async function loadRunInputs(tx: Db, deps: HandlerDeps,
       sickDaysUsedBefore: Math.floor((src.sickHalvesBefore[p.id] ?? 0) / 2),
       maternityDaysUsedBefore: src.maternityRunBefore[p.id] ?? 0,
       deductions: mine?.deductions ?? [], loans: mine?.loans ?? [],
-      serviceUnpaidLeaveDays: p.lastWorkingDate !== null &&
-        p.lastWorkingDate >= first && p.lastWorkingDate <= last
+      serviceUnpaidLeaveDays: leaverOfMonth(p, first, last)
         ? await serviceUnpaid(tx, companyId, p, kinds) : 0,
+      unusedLeave: leaverOfMonth(p, first, last)
+        ? await unusedLeaveOf(tx, companyId, p, kinds) : null,
       unrecordedDays: timeInputs === "timesheets"
         ? time.flagsNotDeducted.filter((f) => f.employeeId === p.id).length
         : 0,
