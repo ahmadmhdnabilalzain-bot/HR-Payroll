@@ -1761,3 +1761,16 @@ see something, never blank pages. The advisor sets how much data:
 The hospitality and logistics seed profiles (and the Dana pack, and other
 sector seed generators) are deferred to later next week. Not built now.
 The bank, insurer and construction profiles stay as built.
+
+### 24x. Arabic letters and the review gate (technical ruling, 29 Nov)
+
+The API refuses to issue an Arabic letter until `letterTemplateNativeReview`
+records a named reviewer ("reviewed"). Ruling 24u says there is no
+reviewer and Arabic is never labelled reviewed. Resolution: add a distinct
+state "checked by the advisor method, not native reviewed" (glossary,
+parity audit, blind back-translation, rendering check). Issuing an Arabic
+letter is allowed in that state, the letter and the Setup screen say so
+plainly, and the word "reviewed" is never used for it. Built in the
+Arabic translation slice (after demo-data density merges). Web PDFs stay
+English until shaping is proven (docs/arabic/pdf-plan.md); the API letter
+path (headless Chrome, embedded font) can render Arabic today.
