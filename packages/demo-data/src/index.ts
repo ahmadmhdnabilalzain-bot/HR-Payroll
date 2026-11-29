@@ -62,6 +62,7 @@ export * from "./wpe-bonus";
 export * from "./wpe-commission";
 export * from "./wpe-checks";
 export * from "./wpe-sandbox";
+export * from "./clock";
 export * from "./wpe-referrals";
 export * from "./wpe-hiring";
 export * from "./wpf-signing";
