@@ -63,6 +63,7 @@ export const GRANTS: readonly Grant[] = [
       "watches cost against budget.",
     areas: ["pay.expenses", "pay.recon", "reports.recon", "pay.fines",
       "pay.loans", "pay.gratuity-provision", "reports.gratuity-liability",
+      "ip.liability",
       "reports.journal", "reports.cost-budget", "reports.forecast",
       "reports.loans", "people.centres", "setup.gl", "setup.erp",
       "reports.audit", "it.assets"],
