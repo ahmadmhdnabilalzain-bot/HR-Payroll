@@ -1,5 +1,6 @@
 import { CodedError } from "../coded-error";
 import type { Db } from "./db";
+import { assertSchemaCurrent } from "./migrate";
 import { withTenant } from "./tenant";
 
 interface RoleRow {
@@ -12,7 +13,8 @@ interface RoleRow {
  * Refuses to serve with an unsafe runtime login role: a superuser or
  * BYPASSRLS role ignores row-level security, and a table owner can
  * TRUNCATE, disable triggers or drop policies. Also proves the role
- * may `SET ROLE payroll_app` (PostgreSQL 16 needs `WITH SET TRUE`).
+ * may `SET ROLE payroll_app` (PostgreSQL 16 needs `WITH SET TRUE`),
+ * and that every migration this code ships has been applied.
  */
 export async function assertRuntimeRole(db: Db): Promise<void> {
   const [r] = await db.query<RoleRow>(
@@ -32,4 +34,6 @@ export async function assertRuntimeRole(db: Db): Promise<void> {
   }
   await withTenant(db, { companyId: null, userId: null },
     (tx) => tx.query("SELECT 1"));
+  // A serve-only start never migrates: refuse a schema that is behind.
+  await assertSchemaCurrent(db);
 }
