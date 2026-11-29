@@ -105,4 +105,16 @@ export const shell = {
   outsideBack: "Back to Home",
   missingTitle: "This page does not exist",
   missingHelp: "The link may be old or mistyped.",
+  idleTitle: "Still there?",
+  idleBody: "There has been no activity for a while. Amounts are " +
+    "hidden until you answer.",
+  idleLeft: "Signing out in {time}",
+  idleLive: { one: "Signing out in {count} second.",
+    other: "Signing out in {count} seconds." },
+  idleStay: "Stay signed in",
+  idleOut: "Sign out now",
+  sinceLabel: "Sign-in reminder",
+  sinceNotice: "You have been signed in since {time}. Sign out when " +
+    "you leave.",
+  sinceDismiss: "Dismiss",
 } satisfies EnNamespace;

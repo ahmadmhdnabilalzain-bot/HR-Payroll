@@ -15,9 +15,22 @@ import { loadDemoSource } from "./demo/data/load";
 import { loadRunSource } from "./demo/data/run-load";
 import { DemoProvider } from "./demo/state";
 import { LocaleProvider } from "./i18n/LocaleProvider";
+import { SessionClockContext } from "./session/clock";
+import type { Clock } from "./session/machine";
+import { SessionReminder } from "./session/SessionReminder";
 import { ThemeProvider } from "./theme/ThemeProvider";
 import { ToastProvider } from "./ui/Toast";
 import { startMonitor } from "./monitor/init";
+
+/** The real time, read here and nowhere else (the boundaries test);
+ * the sign-out reminder takes it from context. */
+const CLOCK: Clock = {
+  now: () => Date.now(),
+  after: (fn, ms) => {
+    const h = setTimeout(fn, ms);
+    return () => clearTimeout(h);
+  },
+};
 
 /*
  * The client demo runs entirely in the browser: fictional data from
@@ -35,7 +48,10 @@ if (root !== null) {
         <ThemeProvider>
           <DemoProvider source={source}>
             <ToastProvider>
-              <App />
+              <SessionClockContext.Provider value={CLOCK}>
+                <App />
+                <SessionReminder />
+              </SessionClockContext.Provider>
             </ToastProvider>
           </DemoProvider>
         </ThemeProvider>

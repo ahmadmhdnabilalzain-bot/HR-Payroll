@@ -107,4 +107,20 @@ export const shell: ArOf<typeof en> = {
   switchTo: "عرض تجريبي: التبديل إلى {name}، {role}",
   missingTitle: "هذه الصفحة غير موجودة",
   missingHelp: "قد يكون الرابط قديماً أو مكتوباً بشكل خاطئ.",
+  // The sign-out reminder: checked by the advisor method, not native
+  // reviewed (LEDGER 24x). Never labelled reviewed.
+  idleTitle: "هل ما زلت هنا؟",
+  idleBody: "لا يوجد نشاط منذ مدة. المبالغ مخفية إلى أن تجيب.",
+  idleLeft: "تسجيل الخروج بعد {time}",
+  idleLive: { zero: "تسجيل الخروج بعد {count} ثانية.",
+    one: "تسجيل الخروج بعد ثانية واحدة.",
+    two: "تسجيل الخروج بعد ثانيتين.",
+    few: "تسجيل الخروج بعد {count} ثوانٍ.",
+    many: "تسجيل الخروج بعد {count} ثانية.",
+    other: "تسجيل الخروج بعد {count} ثانية." },
+  idleStay: "البقاء في الحساب",
+  idleOut: "تسجيل الخروج الآن",
+  sinceLabel: "تذكير بتسجيل الدخول",
+  sinceNotice: "سجّلت الدخول منذ {time}. سجّل الخروج عند مغادرتك.",
+  sinceDismiss: "إغلاق",
 };

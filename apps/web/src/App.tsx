@@ -10,6 +10,7 @@ import { GroupTabs } from "./shell/GroupTabs";
 import { Outside } from "./shell/Outside";
 import { IndicatorBar, PhoneClock } from "./clock/Bars";
 import clockCss from "./clock/clock.module.css";
+import { LongSessionNotice } from "./session/LongSessionNotice";
 import { SignIn } from "./shell/SignIn";
 import { PhoneTabs, TopBar } from "./shell/TopBar";
 import { mayOpen } from "./nav/registry";
@@ -157,6 +158,7 @@ export function App() {
       <div className={s.shell} inert={first}>
         <IndicatorBar />
         <TopBar route={route} onSearch={open} />
+        <LongSessionNotice />
         <main className={`${s.main} ${phoneClock ? clockCss.padded : ""}`}
           ref={main}>
           {lang === "ar" && (
