@@ -49,6 +49,6 @@ export const WORDS: Record<"en" | "ar", FileWords> = {
     signed: "وُقّع بتاريخ",
     page: (n, total) => `صفحة ${n} من ${total}`,
     hr: "الموارد البشرية",
-    demoLead: "بيانات تجريبية. ",
+    demoLead: "بيانات تجريبية · ",
   },
 };

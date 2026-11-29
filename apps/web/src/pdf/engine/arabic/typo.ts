@@ -1,6 +1,7 @@
 import type * as fontkit from "fontkit";
 import { stripControls } from "./bidi";
 import type { ArabicFonts, Script, Weight } from "./fonts";
+import { ARABIC } from "./script";
 import { shapeLine, type Piece, type ShapedLine } from "./shape";
 import { num, utf16Hex } from "../writer";
 
@@ -73,7 +74,7 @@ export class ArabicTypo {
       const plain = text.replace(SPACES, " ");
       const iso = isolateFigures(plain);
       hit = shapeLine(this.indic ? indicDigits(iso) : iso, weight,
-        this.rtl ? "rtl" : "ltr", this.fonts);
+        this.rtl && ARABIC.test(plain) ? "rtl" : "ltr", this.fonts);
       this.cache.set(key, hit);
     }
     return hit;

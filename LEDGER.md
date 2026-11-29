@@ -4307,3 +4307,25 @@ files (reviewers write to a folder outside the repository; fix commits,
 ledger entries, test names and comments describe fixes neutrally); no
 client names, numbers or secrets are committed; the repository is made
 private when the owner says.
+
+## 24bz. Arabic PDFs built (agent note, 29 Nov)
+
+Web PDFs now have an Arabic path beside the unchanged English writer
+(English files are pinned byte for byte by `pdf-english-golden.test.ts`,
+24bw). A `PdfDoc` with `lang: "ar"` is drawn on a mirrored page, text right
+to left, tables running right to left, with IBM Plex Sans Arabic embedded
+as subset CID fonts (fontkit shaping, bidi-js reordering, ToUnicode and
+ActualText so copy and search read in reading order). Any English-flagged
+document that happens to hold an Arabic letter is drawn left to right with
+the same fonts, never as "?". Words, dates, dates in letters, payslip,
+reports and the explain working take the viewer's language; digits are
+Western unless the client sets `identity.letterhead.arabicIndicDigits`
+(or the file says `digits`); words holding a digit (dates, amounts, codes,
+IBANs) are set as left-to-right isolates so they keep their order; codes
+with Latin letters keep Western digits. The client letterhead (Arabic name,
+brand colour, demo mark) is on the PDF only; Hide amounts and the IT role
+mask Arabic files exactly as English ones. The Arabic words the file
+prints around the text are authored, not native reviewed. Checked by
+rendering the files with `pdftoppm` and reading them, `pdffonts`
+(embedded, subset, ToUnicode) and `pdftotext`. Not done: Arabic letter
+templates (the catalogue's letters are English), a native reader's check.

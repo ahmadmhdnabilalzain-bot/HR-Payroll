@@ -478,8 +478,8 @@ export function ExplainPanel(p: { explanation: Explanation;
             {t("explain.scope", { scope: e.scope })}
           </p>
           <div className={s.after}>
-            <DownloadDoc menu={false} doc={() => explainPdf(e, explainWords(t, lang),
-              lang === "ar" ? lang : undefined)} />
+            <DownloadDoc menu={false} doc={() => explainPdf(e,
+              explainWords(t, lang), lang === "ar" ? lang : undefined)} />
           </div>
         </div>
       </div>
