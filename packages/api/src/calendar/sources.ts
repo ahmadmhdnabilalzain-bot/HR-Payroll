@@ -53,8 +53,9 @@ export async function holidaysFor(_tx: Db, _c: string, _from: string,
 export async function deadlinesFor(_tx: Db, _c: string, _from: string,
   _to: string, _route: WpsRoute): Promise<FeedDeadline[]> {
   // When Plan 11 lands, a `wps-salary` deadline is built only when
-  // `wpsComputed(route)` (the engine's `wpsDeadlineFor`); `feedEvents`
-  // checks the same rule again, so a source cannot leak one.
+  // `wpsComputed(route)` (the engine's `wpsDeadlineFor`: `required` and
+  // `unconfirmed`, not `excluded`); `feedEvents` checks the same rule
+  // again, so a source cannot leak one.
   return [];
 }
 

@@ -1,11 +1,10 @@
 import {
   SALARY_FILE_STATEMENT,
-  SIF_STATEMENT,
   type Finding,
   type SalaryFile,
   type SifFile,
 } from "@payroll/contract";
-import { EngineError, fils } from "@payroll/engine";
+import { EngineError, fils, type WpsRoute } from "@payroll/engine";
 import { defaultLayout, generateSif, validateSif } from "@payroll/wps";
 import { appendAudit } from "../audit/audit";
 import { looksSensitive } from "../audit/allowlist";
@@ -14,7 +13,11 @@ import { toMoney } from "../db/money";
 import { FileReply, Reply, type ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
 import { sealerFor } from "../people/employees";
-import { requireRoute } from "../tenant/wps-route";
+import {
+  requireKind,
+  sifStatementFor,
+  type FileKind,
+} from "../tenant/wps-route";
 import { dubaiDate } from "../time/dubai";
 import { loadRun } from "./pay-runs";
 import { bankDrift, loadSifBatch } from "./sif";
@@ -33,20 +36,17 @@ interface SifRow {
 }
 
 /**
- * The two names of one stored file. `sif` is the WPS file of a tenant
- * whose route is `required`. `plain` is the salary file of any other
- * route: the sample layout under a neutral path, file name, statement
- * and audit entry, with no WPS or SIF wording and no authority named.
- * Each kind answers only for its own route (404 otherwise, with no
- * reason given).
+ * The two names of one stored file (`fileKindOf` maps a route to one).
+ * `sif` is the file of a route whose file is computed: `required`, and
+ * `unconfirmed`, whose record carries the not-confirmed statement (the
+ * text is the same bytes). `plain` is the file of `excluded`: the sample
+ * layout under a neutral path, file name, statement and audit entry,
+ * with no authority named. Each kind answers only for its own routes
+ * (404 otherwise, with no reason given).
  */
-export type FileKind = "sif" | "plain";
-
 const KIND = {
-  sif: { route: "required", statement: SIF_STATEMENT,
-    entity: "sif-file", audit: "sif" },
-  plain: { route: "not-required", statement: SALARY_FILE_STATEMENT,
-    entity: "salary-file", audit: "salary-file" },
+  sif: { entity: "sif-file", audit: "sif" },
+  plain: { entity: "salary-file", audit: "salary-file" },
 } as const;
 
 const plainName = (n: string): string => n.replace(/\.SIF$/, ".txt");
@@ -73,8 +73,8 @@ function shown(f: Finding): Finding {
   return looksSensitive(f.value) ? { ...f, value: "(hidden)" } : f;
 }
 
-async function toFile(tx: Db, ctx: ReqCtx, r: SifRow, kind: FileKind):
-  Promise<SifFile | SalaryFile> {
+async function toFile(tx: Db, ctx: ReqCtx, r: SifRow, kind: FileKind,
+  route: WpsRoute): Promise<SifFile | SalaryFile> {
   const s = await sealerFor(tx, ctx.deps, ctx.tenant!.companyId,
     "sif_files");
   const findings = JSON.parse(s.open("findings_enc", r.id,
@@ -82,7 +82,8 @@ async function toFile(tx: Db, ctx: ReqCtx, r: SifRow, kind: FileKind):
   return { id: r.id, payRunId: r.pay_run_id, fileName: r.file_name,
     total: toMoney(fils(BigInt(r.total))), createdAt: r.created_at,
     findings: findings.map(shown), errorCount: r.error_count,
-    warningCount: r.warning_count, statement: KIND[kind].statement,
+    warningCount: r.warning_count, statement: kind === "plain"
+      ? SALARY_FILE_STATEMENT : sifStatementFor(route),
     bankChangedSinceApproval: r.bank_drift } as SifFile | SalaryFile;
 }
 
@@ -147,29 +148,29 @@ type IdCtx = ReqCtx<unknown, unknown, { id: string }>;
 /** Approved runs only; one file per run (a repeat returns it, 200). */
 async function generateFile(ctx: IdCtx, kind: FileKind): Promise<Reply> {
   const c = ctx.tenant!.companyId;
-  await requireRoute(ctx.tx, c, KIND[kind].route);
+  const route = await requireKind(ctx.tx, c, kind);
   const run = await loadRun(ctx.tx, c, ctx.params.id, true);
   if (run.status !== "approved") throw new ApiError("RUN_NOT_APPROVED");
   const prior = await byRun(ctx.tx, c, run.id);
   if (prior !== null) return new Reply(200, await toFile(ctx.tx, ctx,
-    sameKind(prior, kind), kind));
+    sameKind(prior, kind), kind, route));
   const id = await store(ctx, run.id, ctx.deps.now(), kind);
   return new Reply(201, await toFile(ctx.tx, ctx,
-    await loadSif(ctx.tx, c, id), kind));
+    await loadSif(ctx.tx, c, id), kind, route));
 }
 
 async function getFile(ctx: IdCtx, kind: FileKind) {
   const c = ctx.tenant!.companyId;
-  await requireRoute(ctx.tx, c, KIND[kind].route);
+  const route = await requireKind(ctx.tx, c, kind);
   return toFile(ctx.tx, ctx, sameKind(await loadSif(ctx.tx, c,
-    ctx.params.id), kind), kind);
+    ctx.params.id), kind), kind, route);
 }
 
 /** The file text (MFA route); every download is audited. */
 async function downloadFile(ctx: IdCtx, kind: FileKind):
   Promise<FileReply> {
   const c = ctx.tenant!.companyId;
-  await requireRoute(ctx.tx, c, KIND[kind].route);
+  await requireKind(ctx.tx, c, kind);
   const r = sameKind(await loadSif(ctx.tx, c, ctx.params.id), kind);
   const s = await sealerFor(ctx.tx, ctx.deps, c, "sif_files");
   await appendAudit(ctx.tx, { companyId: c,

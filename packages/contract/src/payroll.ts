@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ROUTE_NOT_CONFIRMED } from "./company";
 import { ComponentCode, SifBucket } from "./employee";
 import { ErrorCodeSchema } from "./errors";
 import { Id, Money, Name, Period, Timestamp } from "./primitives";
@@ -27,6 +28,16 @@ export const SERVICE_UNPAID_LEAVE_NOT_ENTERED =
 export const REIMBURSEMENT_WPS_NOTE = "Reimbursements are not in the " +
   "WPS salary file. Pay them by separate transfer. Whether they must " +
   "go through WPS is not sourced.";
+
+/** The same note for a tenant whose route is `unconfirmed`. */
+export const REIMBURSEMENT_NOTE_UNCONFIRMED =
+  `${REIMBURSEMENT_WPS_NOTE} ${ROUTE_NOT_CONFIRMED}`;
+
+/** The note a run or payslip can carry: one per route that shows it. */
+export const ReimbursementNote = z.union([
+  z.literal(REIMBURSEMENT_WPS_NOTE),
+  z.literal(REIMBURSEMENT_NOTE_UNCONFIRMED),
+]);
 
 export const PayRunEntry = z.object({
   employeeId: Id,
@@ -92,7 +103,7 @@ export const PayRun = z.object({
   /** Submitted, undecided claims of in-scope employees at creation. */
   pendingClaimCount: z.number().int().min(0),
   /** REIMBURSEMENT_WPS_NOTE when the run pays claims, else null. */
-  reimbursementNote: z.literal(REIMBURSEMENT_WPS_NOTE).nullable(),
+  reimbursementNote: ReimbursementNote.nullable(),
   /**
    * For the approver: employees who are new, or whose salary, bank
    * details or labour id changed, since the last approved run (field
@@ -174,6 +185,6 @@ export const Payslip = z.object({
   reimbursements: z.array(ReimbursementLine),
   reimbursementTotal: Money,
   salaryNet: Money,
-  reimbursementNote: z.literal(REIMBURSEMENT_WPS_NOTE).nullable(),
+  reimbursementNote: ReimbursementNote.nullable(),
 });
 export type Payslip = z.infer<typeof Payslip>;

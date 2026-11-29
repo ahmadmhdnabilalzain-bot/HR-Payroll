@@ -1,5 +1,5 @@
 import type { Company, CompanyUpdate } from "@payroll/contract";
-import type { WpsRoute } from "@payroll/engine";
+import { wpsComputed, type WpsRoute } from "@payroll/engine";
 import { appendAudit } from "../audit/audit";
 import type { Db } from "../db/db";
 import type { AppDeps } from "../deps";
@@ -16,14 +16,14 @@ interface CompanyRow {
 }
 
 /**
- * The employer id and routing code exist only on the `required` route.
- * Any other route returns `null`, whatever the columns hold: the
- * settings are not shown, and a route that is not `required` never
- * reads them.
+ * The employer id and routing code exist on the routes whose file is
+ * computed (`required`, `unconfirmed`). `excluded` returns `null`,
+ * whatever the columns hold: the settings are not shown, and that route
+ * never reads them.
  */
 function toCompany(r: CompanyRow, route: WpsRoute): Company {
   return { id: r.id, name: r.name, nameAr: r.name_ar, wpsRoute: route,
-    wps: route !== "required" ? null
+    wps: !wpsComputed(route) ? null
       : { employerId: r.wps_employer_id,
         bankRoutingCode: r.wps_bank_routing } };
 }
@@ -55,7 +55,7 @@ async function updateCompany(ctx: ReqCtx<CompanyUpdate>) {
   const route = await wpsRouteOf(tx, companyId);
   // A write is refused, never dropped: the caller must not believe that
   // settings were saved for a route that has none.
-  if (body.wps !== undefined && route !== "required") {
+  if (body.wps !== undefined && !wpsComputed(route)) {
     throw new ApiError("VALIDATION_FAILED", "these settings are not " +
       "available for this tenant's salary-file route", { field: "wps" });
   }

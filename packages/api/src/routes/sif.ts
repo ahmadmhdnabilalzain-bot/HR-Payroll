@@ -10,9 +10,9 @@ import {
 } from "../payroll/sif-files";
 
 /**
- * The WPS file routes answer for a tenant whose route is `required`;
- * the neutral salary file routes answer for every other route. Each
- * handler checks its own side (404 otherwise).
+ * The file routes answer for a tenant whose route is `required` or
+ * `unconfirmed`; the neutral ones answer for `excluded`. Each handler
+ * checks its own side (404 otherwise).
  */
 export function registerSifRoutes(app: App, deps: AppDeps): void {
   register(app, deps, "generateSif", generateSifFile);

@@ -14,12 +14,39 @@ export const WPS_ROUTES = ["required", "excluded", "unconfirmed"] as const;
 export type WpsRoute = (typeof WPS_ROUTES)[number];
 
 /**
- * The one rule over the three values: WPS dates, fines, the file
- * obligation and the WPS wording are computed or emitted only for
- * `required`. `excluded` and `unconfirmed` give the same result here and
- * stay different values, so a caller can still tell them apart.
+ * The said-once fragment of the `unconfirmed` route (register SP01):
+ * every string made for that route that names the route's rules carries
+ * it. It claims nothing either way. The contract holds the same text (a
+ * test pins both).
+ */
+export const ROUTE_NOT_CONFIRMED =
+  "Whether the Wage Protection System applies to the company is not " +
+  "confirmed; the company decides.";
+
+/** The short tag put after a label of the `unconfirmed` route. */
+export const NOT_CONFIRMED_TAG = "not confirmed";
+
+/**
+ * The one rule over the three values: dates, alert dates, fines and the
+ * file obligation are computed for `required` and `unconfirmed` (a
+ * missed deadline costs more than an extra alert). Only `excluded`
+ * hides them. The three values stay different values.
  */
 export function wpsComputed(route: WpsRoute): boolean {
+  switch (route) {
+    case "required":
+    case "unconfirmed":
+      return true;
+    case "excluded":
+      return false;
+  }
+}
+
+/**
+ * True only for `required`. A caller that shows a string for a computed
+ * route asks this too, and adds `ROUTE_NOT_CONFIRMED` when it is false.
+ */
+export function wpsConfirmed(route: WpsRoute): boolean {
   switch (route) {
     case "required":
       return true;
@@ -30,10 +57,10 @@ export function wpsComputed(route: WpsRoute): boolean {
 }
 
 /**
- * The deadline packs for a route. `required` is `DEADLINE_PACKS` itself
- * (the same objects); any other route gets the packs without the WPS
- * params (dates and unsourced fine figures), so nothing downstream can
- * read one by mistake.
+ * The deadline packs for a route. `required` and `unconfirmed` are
+ * `DEADLINE_PACKS` itself (the same objects); `excluded` gets the packs
+ * without the params of those dates and fines, so nothing downstream
+ * can read one by mistake.
  */
 export function deadlinePacksFor(route: WpsRoute,
   packs: readonly RulePack[] = DEADLINE_PACKS): readonly RulePack[] {
@@ -43,16 +70,28 @@ export function deadlinePacksFor(route: WpsRoute,
   })));
 }
 
-/** The WPS deadline of a period: a value only when the route is required. */
+/**
+ * The deadline of a period. `required` has a value. `unconfirmed` has
+ * the same value with each trace label tagged, and a `note` that says it
+ * is not confirmed. `excluded` has none.
+ */
 export type WpsDeadlineFor =
   | { route: "required"; deadline: Traced<WpsDeadline> }
-  | { route: "excluded" | "unconfirmed"; deadline: null };
+  | { route: "unconfirmed"; deadline: Traced<WpsDeadline>; note: string }
+  | { route: "excluded"; deadline: null };
 
 export function wpsDeadlineFor(route: WpsRoute, year: number, month: number,
   packs: readonly RulePack[] = DEADLINE_PACKS): WpsDeadlineFor {
-  if (wpsComputed(route)) {
-    return { route: "required",
-      deadline: wpsDeadline(year, month, packs) };
+  switch (route) {
+    case "required":
+      return { route, deadline: wpsDeadline(year, month, packs) };
+    case "unconfirmed": {
+      const d = wpsDeadline(year, month, packs);
+      return { route, note: ROUTE_NOT_CONFIRMED, deadline: {
+        value: d.value, trace: d.trace.map((l) => ({ ...l,
+          label: `${l.label} (${NOT_CONFIRMED_TAG})` })) } };
+    }
+    case "excluded":
+      return { route, deadline: null };
   }
-  return { route: route as "excluded" | "unconfirmed", deadline: null };
 }

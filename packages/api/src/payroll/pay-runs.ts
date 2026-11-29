@@ -20,7 +20,7 @@ import {
   releaseClaims,
 } from "../expenses/run-claims";
 import { sealerFor } from "../people/employees";
-import { wpsRouteOf } from "../tenant/wps-route";
+import { reimbursementNoteFor, wpsRouteOf } from "../tenant/wps-route";
 import { diffSnapshots, lastApproved, type Change } from "./changes";
 import { computePayRun, type RunSnapshot } from "./compute";
 import { problemsError } from "./problems";
@@ -72,8 +72,8 @@ export const toPayRun = (r: RunRow, route: WpsRoute): PayRun => ({
   sifFileId: r.sif_file_id, changedSinceLastRun: r.changes,
   reimbursementTotal: toMoney(fils(BigInt(r.reimbursement_total))),
   claimCount: r.claim_count, pendingClaimCount: r.pending_claim_count,
-  reimbursementNote: r.claim_count > 0 && route === "required"
-    ? REIMBURSEMENT_WPS_NOTE : null });
+  reimbursementNote: reimbursementNoteFor(route,
+    r.claim_count > 0 ? REIMBURSEMENT_WPS_NOTE : null) });
 
 /** The wire run with the tenant's salary-file route applied. */
 export async function toPayRunIn(tx: Db, r: RunRow): Promise<PayRun> {

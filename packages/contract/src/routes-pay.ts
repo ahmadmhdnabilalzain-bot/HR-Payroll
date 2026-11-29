@@ -52,7 +52,7 @@ const SIF_AND_AUDIT: readonly RouteDef[] = [
     path: "/v1/sif-files/{id}/download", ...one, response: SifText,
     contentType: "text/plain", mfa: true }),
   // The same file under the neutral name, for a tenant whose route is
-  // not `required` (the SIF names above answer 404 for that tenant).
+  // `excluded` (the names above answer 404 for that tenant).
   ten(PAYROLL, { id: "generateSalaryFile", method: "POST",
     path: "/v1/pay-runs/{id}/salary-file", ...one, response: SalaryFile,
     status: 201 }),

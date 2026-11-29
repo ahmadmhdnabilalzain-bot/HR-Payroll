@@ -11,6 +11,16 @@ export const WPS_ROUTES = ["required", "excluded", "unconfirmed"] as const;
 export const WpsRoute = z.enum(WPS_ROUTES);
 export type WpsRoute = z.infer<typeof WpsRoute>;
 
+/**
+ * The said-once fragment of the `unconfirmed` route (register SP01):
+ * every string made for that route that names the route's rules carries
+ * it. It claims nothing either way. The engine holds the same text (a
+ * test pins both).
+ */
+export const ROUTE_NOT_CONFIRMED =
+  "Whether the Wage Protection System applies to the company is not " +
+  "confirmed; the company decides.";
+
 export const WpsSettings = z.object({
   employerId: EmployerId.nullable(),
   bankRoutingCode: RoutingCode.nullable(),
@@ -23,8 +33,8 @@ export const Company = z.object({
   /** The tenant's salary-file route. */
   wpsRoute: WpsRoute,
   /**
-   * The employer id and routing code of the WPS file. `null` unless
-   * `wpsRoute` is `required`: no other route has these settings.
+   * The employer id and routing code of the file. `null` only when
+   * `wpsRoute` is `excluded`: that route has no such settings.
    */
   wps: WpsSettings.nullable(),
 });
@@ -33,7 +43,7 @@ export type Company = z.infer<typeof Company>;
 export const CompanyUpdate = z.object({
   name: Name.optional(),
   nameAr: z.string().max(200).nullable().optional(),
-  /** Refused unless `wpsRoute` is `required`. */
+  /** Refused when `wpsRoute` is `excluded`. */
   wps: WpsSettings.optional(),
 });
 export type CompanyUpdate = z.infer<typeof CompanyUpdate>;
