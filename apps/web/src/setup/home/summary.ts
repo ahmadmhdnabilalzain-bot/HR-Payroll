@@ -86,6 +86,7 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "intel.culture-settings": "Which people and culture modules are on, " +
     "and their gates",
   "setup.gl": "The payroll journal for the ledger",
+  "ledger.expense-map": "Which account each kind of expense is booked to",
   "setup.teams": "Decision messages in Teams",
   "setup.parallel": "Old payroll against this one, line by line",
   "setup.company": "Name, licence and addresses",
