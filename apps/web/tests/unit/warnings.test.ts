@@ -373,7 +373,7 @@ describe("tasks, notes and the audit trail", () => {
     let s = withRules();
     const lines: string[] = [];
     const run = (a: WarnAction): void => {
-      const line = auditFor(a as unknown as Action, s, d, HR);
+      const line = auditFor(a as unknown as Action, s, d);
       expect(line).not.toBeNull();
       lines.push(`${line?.summary} ${line?.subject.label}`);
       s = send(s, a);

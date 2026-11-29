@@ -4450,6 +4450,30 @@ What a person can do
 - Nobody decides their own: HR cannot act on a case about themselves; the
   General manager acts only on a case about HR.
 
+Checked (29 Nov, in a worktree whose `@payroll/*` packages resolve to the
+main checkout through symlinks, so a change under `packages/` was not
+exercised)
+- `pnpm lines` and `pnpm lines:test` pass; `tsc --noEmit` passes for the
+  web app and its node config.
+- Unit: `tests/unit/warnings.test.ts` (facts, suggestions, the ladder, the
+  reducer's holds, letters, who sees and acts, tasks, notes and a
+  no-leak check of every audit line), `warnings-render.test.tsx`, and the
+  kernel-registry ADDED lists (areas, section, item kind, fix kind, nine
+  action types, three state keys, one slice, notes and tasks providers).
+  The Arabic parity test passes with the glossary's sign-off words
+  (the approval words are forbidden in Arabic: "sign off" is "توقيع").
+  The leak-scan route list was regenerated (`e2e/leak-routes.d/warnings.json`).
+- e2e: `pnpm e2e:shard warnings` (two walks, desktop) passes. The
+  blank-ratchet reaches the warnings routes: `#/warnings` shows the rules in
+  force, and an empty own file is allow-listed for the seats that have no
+  warning (`e2e/blank-allow.ts`). The ratchet still fails for
+  `#/absence/person/emp-017` on the PRO seat (and others in the
+  `absence+desk` chunk): an absence-module page this change does not
+  touch (not re-checked on a clean tree).
+  `tests/unit/i18n.test.ts` "every-error-code-has-text" fails in this
+  worktree because the symlinked contract package is newer than the branch;
+  not related.
+
 Not built, and why
 - Hours below standard has no seeded rows (the seed has none); it is a pure
   rule over the Time days, tested on synthetic days. A day's justification
