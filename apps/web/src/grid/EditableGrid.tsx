@@ -405,7 +405,8 @@ export function EditableGrid<R>(p: {
                   <span key={c.key} role="gridcell" aria-colindex={j + 2}
                     data-cell={`${i}:${j}`} className={s.cell}
                     data-end={c.end === true || undefined}
-                    data-selected={inRange(sel, { row: i, col: j }) || undefined}
+                    data-selected={inRange(sel, { row: i, col: j })
+                      || undefined}
                     data-focus={here || undefined}
                     data-changed={changed || undefined}
                     data-bad={bad.has(key) || undefined}

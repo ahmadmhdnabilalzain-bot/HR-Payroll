@@ -161,7 +161,8 @@ export const sharePro: ActionDef = {
           return [{ key: `pro:${r.id}`, icon: "file", changesState: false,
             score: 150, title: `Open ${name}'s ${kindName(r)} PRO case`,
             preview: "This paper is already with the PRO; this opens " +
-              "the case.", run: () => { location.hash = caseHref(open.case.id); } }];
+              "the case.",
+            run: () => { location.hash = caseHref(open.case.id); } }];
         }
         if (pro === null) return [];
         return [{ key: `pro:${r.id}`, icon: "file", changesState: false,
@@ -282,5 +283,5 @@ export const setDensityAction: ActionDef = {
   },
 };
 
-export const CORE_ACTIONS: ActionDef[] = [setDensityAction, runPay, renewPaper, sharePro,
-  requestLetter, clockIn, explainNet, openDocument];
+export const CORE_ACTIONS: ActionDef[] = [setDensityAction, runPay,
+  renewPaper, sharePro, requestLetter, clockIn, explainNet, openDocument];

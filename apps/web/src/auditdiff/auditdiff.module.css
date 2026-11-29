@@ -9,7 +9,7 @@
 
 .title {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: var(--text-xl);
 }
 
 .lede,
@@ -22,7 +22,7 @@
 .table {
   inline-size: 100%;
   border-collapse: collapse;
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
 }
 
 .table th,

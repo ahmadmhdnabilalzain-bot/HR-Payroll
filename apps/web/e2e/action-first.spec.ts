@@ -37,7 +37,8 @@ test.describe("palette actions", () => {
     const dlg = page.getByRole("dialog", { name: /Renew .*\?/ });
     await expect(dlg).toBeVisible();
     await dlg.getByRole("button", { name: "Confirm" }).click();
-    const toast = page.getByRole("status").filter({ hasText: /Renewal started/ });
+    const toast = page.getByRole("status")
+      .filter({ hasText: /Renewal started/ });
     await expect(toast).toBeVisible();
     await toast.getByRole("button", { name: /Undo/ }).click();
     await palette(page, `renew ${first}'s visa`);
@@ -123,12 +124,14 @@ test.describe("spreadsheet mode", () => {
       el.dispatchEvent(new ClipboardEvent("paste", { clipboardData: dt,
         bubbles: true, cancelable: true }));
     });
-    await expect(page.getByText("4 changes, not saved", { exact: true })).toBeVisible();
+    await expect(page.getByText("4 changes, not saved", { exact: true }))
+      .toBeVisible();
     await page.keyboard.press("Control+z");
     await expect(page.getByRole("region", { name: "Unsaved changes" }))
       .toHaveCount(0);
     await page.keyboard.press("Control+Shift+z");
-    await expect(page.getByText("4 changes, not saved", { exact: true })).toBeVisible();
+    await expect(page.getByText("4 changes, not saved", { exact: true }))
+      .toBeVisible();
     await page.getByRole("button", { name: "Discard" }).click();
   });
 
