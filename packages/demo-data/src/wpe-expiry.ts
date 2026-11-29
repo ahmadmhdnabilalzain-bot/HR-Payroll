@@ -2,6 +2,7 @@ import { addDays, daysBetween } from "@payroll/engine";
 import { AS_OF } from "./calendar";
 import { displayDate, plural } from "./display";
 import type { DemoCompany, DemoEmployee } from "./types";
+import { dependantFeedEntries } from "./intel-pay-dependants";
 import { FLEET_VEHICLES, plateText, vehicleName } from "./wpg-fleet";
 
 /**
@@ -198,6 +199,10 @@ export function expiryFeed(c: DemoCompany): ExpiryRow[] {
       v.registrationEndsOn, null));
     out.push(row(`veh-ins-${v.id.slice(4)}`, "vehicle-insurance", null,
       holder, `Policy ****${v.vin.slice(-2)}`, v.insuranceEndsOn, null));
+  }
+  for (const x of dependantFeedEntries(c)) {
+    out.push(row(x.id, x.kind, x.employeeId, x.holderName, x.numberMasked,
+      x.expiresOn, null));
   }
   return out.sort((a, b) => a.daysLeft - b.daysLeft ||
     a.id.localeCompare(b.id));

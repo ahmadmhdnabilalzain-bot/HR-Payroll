@@ -1,4 +1,4 @@
-import { fils, mulDiv, type Fils } from "@payroll/engine";
+import { addDays, fils, mulDiv, type Fils } from "@payroll/engine";
 import { AS_OF } from "./calendar";
 import type { DemoCompany } from "./types";
 import {
@@ -68,8 +68,7 @@ export function salesLines(c: DemoCompany): SalesLine[] {
     const commissions = splitByWeights(st.commission, w);
     return amounts.map((amount, i): SalesLine => {
       const inv = stamp(i + 1);
-      const due = new Date(Date.parse(inv) + 30 * 86400000)
-        .toISOString().slice(0, 10);
+      const due = addDays(inv, 30);
       return { id: `sl-${st.employeeId.slice(4)}-${String(i + 1)}`,
         employeeId: st.employeeId,
         client: CLIENTS[(si * 3 + i) % CLIENTS.length]!,

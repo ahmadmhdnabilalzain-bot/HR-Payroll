@@ -31,6 +31,25 @@ export const AREAS: readonly Area[] = [
     route: at("holdback"),
     keywords: "commission hold back held until client pays release " +
       "clawback cancelled sale statement" },
+  { id: "ip.slider", section: "pay", group: "changes",
+    label: { en: "Compensation slider", ar: "منزلق التعويضات" },
+    status: "live", archetype: "custom", roles: WITH_EMPLOYEE, noIt: true,
+    route: at("slider"),
+    keywords: "compensation slider trade cash leave days allowance " +
+      "medical tier education stipend renewal review proposal" },
+  { id: "ip.dependants", section: "people", group: "papers",
+    label: { en: "Dependants and allowances",
+      ar: "المعالون والبدلات" },
+    status: "live", archetype: "custom", roles: WITH_EMPLOYEE, noIt: true,
+    route: at("dependants"),
+    keywords: "dependants family spouse children visa emirates id school " +
+      "allowance air ticket claim renewal sponsor" },
+  { id: "ip.recurring", section: "reports", group: "finance",
+    label: { en: "Recurring charges", ar: "المصروفات المتكررة" },
+    status: "live", archetype: "custom", roles: OFFICE, noIt: true,
+    route: at("recurring"),
+    keywords: "recurring charges subscriptions licences shadow card fuel " +
+      "retainer bank fee duplicate price jump leaver" },
   { id: "ip.settings", section: "setup", group: "pay",
     label: { en: "Pay intelligence settings",
       ar: "إعدادات ذكاء الرواتب" },

@@ -43,8 +43,15 @@ export function useIp(): IpApi {
   const today = data.payCalendar().asOf;
   const name = useCallback((id: string): string =>
     data.people.person(id)?.name.en ?? id, [data]);
-  const undo = useCallback((seq: number): void =>
-    dispatch({ type: "ip-unlog", seq }), [dispatch]);
+  const undo = useCallback((seq: number): void => {
+    // A step that made a task takes the task back with it.
+    const e = state.ipLog.find((x) => x.seq === seq);
+    if (e !== undefined && (e.kind === "finding-task" ||
+      e.kind === "dep-renewal")) {
+      dispatch({ type: "task-unassign", id: e.taskId });
+    }
+    dispatch({ type: "ip-unlog", seq });
+  }, [dispatch, state.ipLog]);
   const step = useCallback((event: IpStep,
     said: string): number => {
     const seq = state.nextIp;

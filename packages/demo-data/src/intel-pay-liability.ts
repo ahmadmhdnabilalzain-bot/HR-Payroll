@@ -4,6 +4,7 @@ import {
   balanceHalves,
   calculateGratuity,
   daysBetween,
+  daysInMonth,
   EMPLOYMENT_PACKS,
   fils,
   formatIsoDate,
@@ -273,8 +274,7 @@ export function tickerDaily(c: DemoCompany, from: string,
   method: AccrualMethodId | null, supplied: Fils | null,
   leavers: readonly TickerPlannedLeaver[]): TickerPoint[] {
   const p = parseIsoDate(from);
-  const last = formatIsoDate({ y: p.y, m: p.m,
-    d: new Date(Date.UTC(p.y, p.m, 0)).getUTCDate() });
+  const last = formatIsoDate({ y: p.y, m: p.m, d: daysInMonth(p.y, p.m) });
   const out: TickerPoint[] = [];
   for (let d = from; d <= last; d = addDays(d, 1)) {
     out.push(tickerTotalsOn(c, d, method, supplied, leavers));
@@ -287,9 +287,10 @@ export function tickerMonthEnds(from: string, n: number): string[] {
   const p = parseIsoDate(from);
   const out: string[] = [];
   for (let i = 0; i <= n; i++) {
-    const t = new Date(Date.UTC(p.y, p.m - 1 + i + 1, 0));
-    out.push(formatIsoDate({ y: t.getUTCFullYear(), m: t.getUTCMonth() + 1,
-      d: t.getUTCDate() }));
+    const idx = p.m - 1 + i;
+    const y = p.y + Math.floor(idx / 12);
+    const m = (idx % 12) + 1;
+    out.push(formatIsoDate({ y, m, d: daysInMonth(y, m) }));
   }
   return out;
 }

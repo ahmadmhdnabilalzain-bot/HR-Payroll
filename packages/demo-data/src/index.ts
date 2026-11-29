@@ -88,3 +88,6 @@ export * from "./okr";
 export * from "./intel-pay-liability";
 export * from "./intel-pay-holdback";
 export * from "./intel-pay-wps";
+export * from "./intel-pay-slider";
+export * from "./intel-pay-dependants";
+export * from "./intel-pay-recurring";

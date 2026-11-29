@@ -31,10 +31,10 @@ export function canOpen(v: IpViewer, page: IpPage): boolean {
   if (v.role === "it") return false;
   switch (page) {
     case "liability":
-    case "recurring": return OFFICE(v) || v.finance;
+    case "recurring":
+    case "finding": return OFFICE(v) || v.finance;
     case "wps":
-    case "settings":
-    case "finding": return OFFICE(v);
+    case "settings": return OFFICE(v);
     case "holdback":
     case "slider":
     case "dependants":
