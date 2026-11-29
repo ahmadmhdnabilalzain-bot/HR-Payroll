@@ -192,10 +192,9 @@ describe("corrections, bonus, loans and fines in the next run", () => {
     const s: DemoState = { ...INITIAL, bonusRuns: [run] };
     const n = fx.nextRun(itemsOf(s));
     expect(itemsOf(s)).toEqual([]);
-    for (const r of rows) {
-      const p = n.people.find((q) => q.employeeId === r.employeeId)!;
-      expect(p.net - p.baseNet).toBe(0n);
-    }
+    expect(n.people.filter((q) => rows.some((r) =>
+      r.employeeId === q.employeeId))).toEqual([]);
+    expect(n.net).toBe(n.baseNet);
   });
 
   it("mixed effects keep the journal balanced", () => {
