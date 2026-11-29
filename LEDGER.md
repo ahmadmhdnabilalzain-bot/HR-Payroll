@@ -3216,3 +3216,74 @@ system needs a way to rectify and to say so.
   it is not urgent. The original run is never edited (24az).
 - To check with the bank or a lawyer, not decided here: whether an Other
   payment goes in a WPS salary file or by an ordinary transfer.
+
+## 24bb. Leave rules, proof, unexplained absence, calls, pay notice (29 Nov)
+
+Owner requirement: HR is told before release that a person is not paid in
+full and why; HR is told when someone does not turn up and told nobody;
+leave balances follow the UAE rules with the pay band of the next day;
+a sick certificate is kept on the leave record. Built in
+`packages/engine/src/leave/`, `rules/leave-pack.ts` and
+`apps/web/src/absence/`. Advisor checked the plan before building.
+
+Rulings (Claude's calls, the owner can overrule):
+- **Sources.** Articles 29 to 34 were read in full from the official
+  English text (portal download, 29 Nov) and quoted in
+  `docs/legal/2026-11-29-leave-rules-check.md`. The session's own fetch
+  could not reach the official hosts; the text came through the scrape
+  connector. The Executive Regulation was not re-read. Hajj leave is not
+  in the text: no entitlement is held, company policy only. Every rule
+  carries "verify with a lawyer" and no screen says lawful or compliant.
+- **One band function.** `bandAt` (payroll/days.ts) is the single place
+  that turns "days used this year" into full, half, unpaid or beyond. The
+  payslip steps and the balance (`leaveBalance`) both call it, so they
+  cannot disagree (a test walks the boundary days against the payslip).
+- **Whose rule.** The pack is the law's minimum. A company value is a
+  versioned setting (`absencePolicy`, newest last); the balance says Law
+  or Company policy, and flags a value under the law's without refusing.
+- **Which run.** Today (27 Oct) is inside the October run. An absence
+  recorded in the session is recomputed for that person through
+  `calculatePayslip` (as a hold is) and shown in "Not paid in full" with
+  the engine's difference to a full month. The run's totals and headline
+  are NOT recalculated for absences (residual); the untouched story's
+  figures are unchanged and a test holds them.
+- **Day basis.** Sick and unpaid days in a record are the working days of
+  the span, as the seeded story counts them; the text of Art 31(3) does
+  not say. Maternity and bereavement are calendar days. Open point for a
+  lawyer.
+- **Proof.** A no-show recorded as sick or other leave that carries proof
+  always waits for it (the demo's "over two days" rule applies only to the
+  employee's own request). Sick or maternity days awaiting proof are
+  unpaid in the notice ("unpaid until the proof arrives") and take their
+  band once the proof is added. The file (PDF or image, 5 MB, type
+  checked) stays in this tab's memory (`people/files/blobs.ts`); the store
+  keeps name and size. Private to HR and the person: the Document library
+  hides these papers from IT, the manager and the General manager; a
+  manager sees only "Proof received". The audit line never names the file
+  or the reason.
+- **Unexplained absence.** Due to work today (roster), no clock-in, no
+  leave booked or waiting, no HR record, after the cut-off (default
+  10:00, a setting). Before it nothing is listed, so a fresh demo has none
+  and the clock's "Demo controls" moves the day. It is not an approval:
+  "Waiting for a decision 4" does not move. Surfaces: Home To-do, bell,
+  the Absences page, the Attendance page, an item page. Actions: message,
+  start call, record as sick leave (proof awaited), other leave,
+  unauthorised absence (unpaid, reason required), keep open.
+- **Calls.** `calls.provider` (module `messages` setting, default off; a
+  session setting on the Absences page overrides it). A call draws a room
+  id in the click, opens `<base>/<room>` from the provider's base address
+  and writes who started it and when into the chat and the trail. No
+  video is built. Real in-app video needs a media server or a provider's
+  embed with room tokens, consent and recording rules, and a decision on
+  data leaving the UAE.
+- **Not built.** Late and overtime policy effects (no such policy exists
+  in the repo to read); Art 30(4) sick-child leave has pack values but no
+  payslip step; ER misconduct cases for unpaid sick leave; the Hajj leave.
+
+Shared edits (kept small): i18n `en` and `ar` index (one line each),
+`people/files/docs.ts` (private papers filter), `messages/Thread.tsx`
+(call button), `ops/AttendanceToday.tsx` (panel), `pay/gate/checks.ts`
+and `Checks.tsx` (a non-blocking "People not paid in full" check),
+`payrun/ReviewStep.tsx` (the list), `engine/src/sources.ts` and
+`payroll/days.ts` (export of the step function), tests: kernel registry
+lists, boundaries allow-list (`absence/engine.ts`).

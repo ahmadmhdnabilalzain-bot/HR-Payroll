@@ -3,6 +3,8 @@ import type { EnNamespace } from "../types";
 /** Absences, leave balances, proof, calls and the pay impact notice. */
 export const absence = {
   title: "Absences",
+  profileLine: "Absences and balances",
+  profileCount: "{n} recorded",
   lede: "Who did not turn up, what HR recorded, and the proof still " +
     "awaited. Pay for each day follows what is recorded here.",
   outside: "You cannot open this page.",

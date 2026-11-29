@@ -12,6 +12,8 @@ const days = (pre: string, post: string): ArPlural => ({
 
 export const absence: ArOf<typeof en> = {
   title: "الغياب",
+  profileLine: "الغياب والأرصدة",
+  profileCount: "{n} مسجَّل",
   lede: "من لم يحضر، وما سجّلته الموارد البشرية، والمستندات المنتظرة. " +
     "يتبع أجر كل يوم ما يُسجَّل هنا.",
   outside: "لا يمكنك فتح هذه الصفحة.",

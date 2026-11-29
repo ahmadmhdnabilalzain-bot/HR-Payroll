@@ -16,13 +16,13 @@ export const AREAS: readonly Area[] = [
     keywords: "absence absent no show did not turn up unexplained sick " +
       "proof medical certificate unauthorised record call" },
   { id: "time.leave-balances", section: "time", group: "leave",
-    label: { en: "Leave balances", ar: "أرصدة الإجازات" },
+    label: { en: "Leave entitlements", ar: "استحقاقات الإجازات" },
     status: "live", archetype: "custom", roles: ["hr", "gm", "manager"],
     route: { section: "absence", rest: ["balances"] },
     keywords: "leave balance entitlement sick maternity parental " +
       "bereavement study unpaid half pay full pay days left policy" },
   { id: "me.absence", section: "me", group: "mine",
-    label: { en: "My absences and balances", ar: "غيابي وأرصدتي" },
+    label: { en: "My absences", ar: "غيابي" },
     status: "live", archetype: "custom", roles: ["employee", "manager"],
     route: (c) => ({ section: "absence", rest: ["person",
       personFor(c.data, c.state.role)] }),
