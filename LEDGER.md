@@ -2871,3 +2871,98 @@ Audit ranks 1 and 7 (`docs/verification/2026-11-29-write-reflect-audit.md`).
   hire adds one, pay run lists it, undo removes it, audit wording,
   profile detail and name change). One browser pass drove hire, sign
   off, People, profile, org chart, pay run, headcount and time off.
+
+## 24at. Resignation: employee request, chain, exit flow (2026-11-29)
+
+Owner request: every employee can send a resignation, with the letter
+prepared and editable, through the normal chain, and it must show where
+a person would look. Built as its own module (`apps/web/src/resign/`,
+registered through the kernel; no data file touched).
+
+- The form (`#/resign/new`, from "Request something" and the Me menu).
+  The last working day comes from the engine's `calculateNotice`
+  (kind "resignation", `EMPLOYMENT_PACKS`): the day notice is given is
+  the demo's own today (`data.people.asOf`, 27 Oct 2026; no wall clock)
+  plus the contract's notice days, counted from the day after (the
+  pack's own start rule); the final dues due date is the pack's
+  settlement rule from that day. Where the number comes from: the
+  contract days are the demo data's, set by grade (30 up to grade 4, 60
+  for grades 5 to 7, 90 for the heads, `noticeDaysForGrade`, read
+  through `data.workforce.seed`); the pack only bounds them (30 to 90,
+  Setup > Rules shows those). The rule is not editable in Setup, so no
+  override is passed. Nothing is typed in the app. The form shows
+  where it came from ("From your contract and the notice rules in
+  Setup"). A person in probation (the engine refuses a plain
+  resignation there) or without a workforce record gets a plain
+  sentence and is told to ask HR to record it; they do not get a blank
+  page.
+- The letter. One catalogue message (`resign.letterBody`, en and ar,
+  Arabic marked "needs native review" by its file header) filled with
+  the person's facts; company name from the data, never typed. The
+  person presses Edit to change the wording, "Done editing" to read it
+  again, "Reset to template" to bring the prepared text back. The text
+  sent is kept with the request, with an "edited" flag, and printed as
+  it stands (`pdf.ts`, a `PdfDoc` of kind "letter", so the tenant's
+  letterhead is drawn on the file only). The PDF engine draws Latin
+  text only, so the PDF is made from the stored text and an Arabic
+  letter would print as "?" (Arabic is hidden in the demo).
+- Send asks first and says the last working day and who decides first.
+  Withdraw is a mark (nothing is deleted, 24ak) and is allowed only
+  until someone has decided; a decision has an Undo in its toast.
+- The chain (`flow.ts`, pure). No resignation row exists in the
+  who-signs table (`data.signing`), so it is derived: the person's
+  line manager (`approverId`) signs off, then HR accepts. A step that
+  would repeat a person merges into the acceptance; the HR manager's
+  own is accepted by the General manager and the General manager's by
+  HR. So the General manager appears where the app's own reporting
+  line puts them (the team manager and the IT manager report to the
+  General manager). Decision words: Sign off or Decline for the first
+  step, Accept or Decline for the last; never "approved".
+- Termination. The repo has no separate termination flow: the only
+  HR-initiated ending is "Record a resignation" (People > Resignations,
+  `newEndings` in the moves slice), which says it goes to the General
+  manager. Before this change nothing let the General manager decide
+  it, so it could never become "accepted". Now the General manager's
+  sign-off is a mark in this module, and an ending HR recorded and an
+  employee's resignation are read as one list of rows (`model.ts`), so
+  the same screens, feeds and exit flow take both. The labour what-if
+  (Intel) models termination for HR to look at; it records nothing.
+- Where it shows. To do (manager, then HR, General manager for an HR
+  ending); the bell (the person whose step waits; the employee as each
+  step is decided; the manager when it is accepted); a Home tile
+  "Resignations" on the HR, General manager and team manager boards,
+  only while something waits for that person (so the untouched Home is
+  as it was); the count on the Me menu entry; the profile (a line
+  "Resignation submitted" or "accepted" with the last working day, and
+  the People list pill); the audit trail (sent, signed off, accepted,
+  declined, withdrawn, step undone; the subject opens the item page);
+  the item page `#/item/resign/<id>` with the decision in place; People >
+  Resignations (accepted ones, and the General manager can sign off
+  what HR recorded, in the row); Pay > Exit ("People leaving"), where
+  an accepted resignation joins the seeded leaver with its notice,
+  last day and pay-by day.
+- Shared files touched, each by a few lines: `kernel/define.ts`
+  (`TileDef` may name the manager board and has an optional `when`),
+  `home/board/tiles.ts` (the tile id, `moduleTiles` filters on `when`,
+  the manager board adds module tiles), `asks/Catalogue.tsx` (the
+  card), `people/Profile.tsx` and `people/PeopleList.tsx` (the status),
+  `people/moves/Ending.tsx` and `pay/more/Exit.tsx` (merge the
+  selectors), `i18n/en|ar/index.ts` (the `resign` namespace),
+  `tests/unit/kernel-registry.test.ts` (its ADDED lists),
+  `e2e/leak-routes.d/resign.json` (the module's routes). Not touched:
+  `state.tsx`, `people-overlay.ts`, `audit-actions.ts`, any
+  `demo/data/*`, `packages/demo-data`.
+- Not changed, on purpose: the pay run, `headline()`, Waiting for a
+  decision (HR 4), the people overlay and the settlement. A resignation
+  is a new request and adds only through the feeds above.
+- Residuals. The accepted person has no leaver checklist and no
+  settlement figure (those come from the seeded pay data); the exit
+  flow says so and "Open the settlement" is hidden for them. The status
+  word is derived (the `PersonStatus` type is in read-only data), so it
+  is a line beside the status, not a new status; the person stays
+  "active" in lists and the pay run until a last day passes (nothing
+  moves them to "left"). No agreed shorter notice and no notice
+  start-date edit. The palette does not find a resignation. The
+  Arabic letter prints as "?" in the PDF. Hiding amounts and IT are
+  unaffected (a resignation carries no pay). No grade rule for the
+  General manager's sign-off beyond the reporting line.

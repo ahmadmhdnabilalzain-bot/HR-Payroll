@@ -1,0 +1,44 @@
+{
+ "hr": [
+  "#/resign"
+ ],
+ "gm": [
+  "#/resign"
+ ],
+ "manager": [
+  "#/resign"
+ ],
+ "employee": [
+  "#/resign"
+ ],
+ "it": [
+  "#/resign"
+ ],
+ "finance_officer": [
+  "#/resign"
+ ],
+ "accountant": [
+  "#/resign"
+ ],
+ "pro_coordinator": [
+  "#/resign"
+ ],
+ "office_admin": [
+  "#/resign"
+ ],
+ "compliance_officer": [
+  "#/resign"
+ ],
+ "fleet_manager": [
+  "#/resign"
+ ],
+ "recruiter": [
+  "#/resign"
+ ],
+ "branch_manager": [
+  "#/resign"
+ ],
+ "auditor_readonly": [
+  "#/resign"
+ ]
+}

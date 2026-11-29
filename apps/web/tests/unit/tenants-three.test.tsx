@@ -263,8 +263,9 @@ describe("T9: a hidden module is absent everywhere, present elsewhere",
     it("the inbox and the providers leave it out", () => {
       const r = registry();
       const off = (m: string): boolean => !INSURER_ONLY.includes(m as never);
-      expect(r.tiles(off)).toEqual([]);
-      expect(r.tiles()).toHaveLength(2);
+      // Only the resignation tile stays: it belongs to no tenant flag.
+      expect(r.tiles(off).map((t) => t.id)).toEqual(["resignations"]);
+      expect(r.tiles()).toHaveLength(3);
       use("zarqan");
       expect(sectionOn("commissions")).toBe(false);
       expect(areaOn("commissions.report")).toBe(false);

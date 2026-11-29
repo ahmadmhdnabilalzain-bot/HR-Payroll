@@ -134,7 +134,8 @@ export function Endings() {
           if (last <= data.moves.asOf) {
             return "The last working day must be after today.";
           }
-          if (rows.some((r) => r.employeeId === who)) {
+          if (rows.some((r) => r.employeeId === who) || made.some((x) =>
+            x.employeeId === who && x.progress.phase === "waiting")) {
             return "A resignation is already on record for this person.";
           }
           dispatch({ type: "ending-new", draft: { employeeId: who,
