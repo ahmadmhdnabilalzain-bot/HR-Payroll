@@ -19,7 +19,7 @@ const has = (s: Seat, ...g: GrantId[]): boolean =>
 export function canAttach(s: Seat, t: Target): boolean {
   if (s.readOnly) return false;
   switch (t) {
-    case "expense": return s.role !== "it";
+    case "expense": return s.role === "manager" || s.role === "employee";
     case "payable": return s.role === "hr" || s.role === "gm" ||
       has(s, "finance_officer", "accountant");
     case "pro-quote": return s.role === "hr" || s.role === "gm" ||

@@ -202,7 +202,8 @@ not read this file: enter the details" and the same form, empty.
 
 ### 3.7 Roles and masking
 
-- Attach: `expense` any office or staff role (not IT); `payable`,
+- Attach: `expense` managers and employees (HR and the GM have no claim
+  form; Expenses is their list); `payable`,
   `pro-quote`, `fine` HR and General manager, plus a finance seat for
   `payable` (grant `finance_officer` or `accountant`); `it-cost` IT, HR,
   General manager; `employee-doc` HR and the employee for their own
