@@ -11,6 +11,7 @@ import { reviewsToDo } from "../../people/appraisal/progress";
 import { shortDay, Status, type Tone } from "../../people/team/common";
 import s from "../../people/team/team.module.css";
 import b from "../../ui/button.module.css";
+import { LinkItem } from "../../ui/RowLink";
 import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList } from "../../ui/templates";
 import { fill, X } from "./words";
@@ -86,7 +87,9 @@ export function TeamReviews() {
           {probation.map((x) => {
             const r = recordOf(x);
             return (
-              <li key={x.id}><span className={s.line}>
+              <LinkItem key={x.id}
+                href={hrefOf("people", x.employeeId)}><span
+                className={s.line}>
                 <span className={s.lineMain}>
                   <a href={hrefOf("people", x.employeeId)}>
                     {x.employeeName}</a>
@@ -108,7 +111,7 @@ export function TeamReviews() {
                         id: x.id });
                       toast.show(W.withdrawn);
                     }}>{W.withdraw}</button>)}
-              </span></li>);
+              </span></LinkItem>);
           })}
         </ul>
       </section>

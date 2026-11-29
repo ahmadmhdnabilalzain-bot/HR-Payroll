@@ -75,7 +75,7 @@ export function Erp(p: { page: string }) {
       <SettingsPage title={page.title} lede={lede} groups={groups}
         log={log} {...(canEdit ? { onSave } : {})} />
       <div className={s.rest}>
-        <TestConnection result={page.testResult} />
+        <TestConnection key={page.id} result={page.testResult} />
         {page.id === "erp" && <ErpPreview src={src} />}
         {page.id === "gl" && <PostingPreviewBlock src={src} />}
         {page.id === "teams" && <TeamsPreview src={src} />}

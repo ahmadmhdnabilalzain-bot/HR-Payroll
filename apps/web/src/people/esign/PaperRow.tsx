@@ -1,3 +1,4 @@
+import { LinkItem } from "../../ui/RowLink";
 import { useState } from "react";
 import { undoable } from "../../demo/esign-state";
 import { useDemo } from "../../demo/state";
@@ -57,7 +58,9 @@ export function PaperRow(p: { row: EsignRow; as: Signer;
       : `${mark.verdict === "signed" ? E.signed : E.declined} ${
         mark.on.display}`) : null;
   return (
-    <li className={s.paper} data-kind={p.kind} data-flip={p.flip}>
+    <LinkItem className={s.paper} data-kind={p.kind} data-flip={p.flip}
+      label={title} onActivate={() => setOpen(p.kind === "mine" ? "sign"
+        : "view")}>
       <span className={s.paperLine}>
         <span className={s.paperTitle}>{title}</span>
         {meta !== null && <span className={s.paperMeta}>{meta}</span>}
@@ -80,11 +83,11 @@ export function PaperRow(p: { row: EsignRow; as: Signer;
       {sign.mounted && (
         <SignSheet open={open === "sign"} row={row} who={as}
           fingerprint={fp} onClose={() => setOpen(null)} />)}
-      {p.kind === "closed" && (
+      {p.kind !== "mine" && (
         <Sheet open={open === "view"} title={title}
           onClose={() => setOpen(null)}>
           <SignBlock docId={row.doc.id} as={as} heading={false} />
         </Sheet>)}
-    </li>
+    </LinkItem>
   );
 }

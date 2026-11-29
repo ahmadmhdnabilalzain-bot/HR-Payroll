@@ -1400,3 +1400,14 @@
   grid-column: 2;
   margin-block-start: calc(var(--space-3) * -1);
 }
+
+/* A payment record opens the person it pays (PayStep). */
+.linkRow {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .linkRow:hover > * {
+    background: var(--color-surface-secondary);
+  }
+}

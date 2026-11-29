@@ -37,11 +37,13 @@ export const linkHref = (key: string): string =>
 
 function Profiles() {
   const { world } = useEsign();
+  const { data } = useDemo();
   return (
     <FilterList title={E.profiles} lede={E.profilesLede}
       rows={world.profiles} rowKey={(r) => r.key}
       searchText={(r) => `${r.name} ${r.role} ${r.email}`}
-      rowHref={(r) => r.source === "staff" ? undefined : linkHref(r.key)}
+      rowHref={(r) => r.source === "staff" && data.people.person(r.key) !== null
+        ? hrefOf("people", r.key) : linkHref(r.key)}
       segments={[
         { id: "all", label: E.all, match: () => true },
         { id: "new", label: "New people", match: (r) =>

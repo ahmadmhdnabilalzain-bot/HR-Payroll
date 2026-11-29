@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import type { ScheduleCellRow } from "../demo/data/time-types";
 import { hrefOf } from "../demo/route";
+import { LinkItem } from "../ui/RowLink";
 import { useDemo } from "../demo/state";
 import { nextSwapId } from "../demo/tasks-state";
 import { dayText, rangeText } from "../people/words";
@@ -20,6 +21,7 @@ import {
 import {
   deadlineText,
   dueOf,
+  hrefIfOpen,
   ItemLink,
   PhaseStatus,
   ShiftPill,
@@ -108,6 +110,8 @@ export function MySchedule() {
   const who = useWho();
   const { state, dispatch } = useDemo();
   const [ask, setAsk] = useState<ScheduleCellRow | null>(null);
+  // Days and swaps open My calendar where the role has one.
+  const cal = hrefIfOpen(state.role, "me", "calendar") ?? undefined;
   const row = scheduleRows(t, state).find((r) => r.employeeId === who.me);
   const from = mondayOf(t.asOf);
   const weeks = t.schedule.weeks.filter((w) => w.from >= from).slice(0, 2);
@@ -143,17 +147,19 @@ export function MySchedule() {
                     </span>
                   </>
                 );
-                return (
-                  <li key={c.date} className={can ? undefined : s.item}
-                    data-today={c.date === t.asOf}>
-                    {can ? (
-                      <button type="button"
-                        className={`${s.item} ${s.itemBtn}`}
-                        aria-label={`${dayText(c.date, who.lang)}, ` +
-                          `${shiftWords(c)}. Ask for a swap`}
-                        onClick={() => setAsk(c)}>{body}</button>
-                    ) : body}
+                // A day that cannot be swapped opens My calendar.
+                return can ? (
+                  <li key={c.date} data-today={c.date === t.asOf}>
+                    <button type="button"
+                      className={`${s.item} ${s.itemBtn}`}
+                      aria-label={`${dayText(c.date, who.lang)}, ` +
+                        `${shiftWords(c)}. Ask for a swap`}
+                      onClick={() => setAsk(c)}>{body}</button>
                   </li>
+                ) : (
+                  <LinkItem key={c.date} className={s.item}
+                    href={cal} data-today={c.date === t.asOf}>{body}
+                  </LinkItem>
                 );
               })}
           </ul>
@@ -164,7 +170,7 @@ export function MySchedule() {
         {mine.length === 0 ? <p className={s.muted}>None yet.</p> : (
           <ul className={s.list}>
             {mine.map((x) => (
-              <li key={x.id} className={s.item}>
+              <LinkItem key={x.id} className={s.item} href={cal}>
                 <span className={s.itemMain}>
                   <strong>{swapLine(x, who.name, dayText(x.date,
                     who.lang))}</strong>
@@ -182,7 +188,7 @@ export function MySchedule() {
                       type: "swap-ask-undo", id: x.id })}>Withdraw</button>
                   )}
                 </span>
-              </li>
+              </LinkItem>
             ))}
           </ul>
         )}

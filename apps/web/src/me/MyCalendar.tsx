@@ -1,5 +1,8 @@
 import { useState } from "react";
+import { hrefOf } from "../demo/route";
+import { mayOpen } from "../nav/registry";
 import { requestRows, visibleIds } from "../demo/time-off";
+import { leaveHref } from "../timeoff/leaveHref";
 import { MonthCalendar, type CalEvent } from "../ui/templates";
 import { History } from "../people/papers/History";
 import { useRequests } from "../people/requests/useRequests";
@@ -32,22 +35,29 @@ export function MyCalendar() {
   const leave = requestRows(p.data, p.state).filter((r) =>
     who.includes(r.employeeId) &&
     (r.state === "booked" || r.state === "waiting"));
+  // No page per day: leave opens its requests, a holiday the policies,
+  // payday the payslips, training the training list where allowed.
+  const to = (section: Parameters<typeof hrefOf>[0], ...rest: string[])
+    : string | undefined => mayOpen(p.state.role, { section, rest } as
+    Parameters<typeof mayOpen>[1]) ? hrefOf(section, ...rest) : undefined;
   const events: CalEvent[] = [
     ...leave.map((r): CalEvent => ({ rowId: r.employeeId,
+      href: leaveHref(p.data, p.state, r.employeeId),
       start: r.startDate, end: r.endDate,
       tone: r.state === "booked" ? "booked" : "waiting",
       label: `${types.find((t) => t.id === r.leaveTypeId)?.name[p.lang] ??
         "Leave"}${r.state === "waiting" ? ", waiting" : ""}` })),
     ...marks.filter((m) => m.kind === "holiday").map((m): CalEvent => ({
       rowId: "company", start: m.from, end: m.to, tone: "holiday",
-      label: m.label })),
+      label: m.label, href: to("me", "policies") })),
     ...marks.filter((m) => m.kind === "payday" || m.kind === "cutoff")
       .map((m): CalEvent => ({ rowId: "pay", start: m.from, end: m.to,
-        tone: "shift", label: m.label })),
+        tone: "shift", label: m.label, href: to("me", "payslips") })),
     ...marks.filter((m) => m.kind === "training" &&
       m.employeeId !== null && who.includes(m.employeeId))
       .map((m): CalEvent => ({ rowId: m.employeeId ?? "", start: m.from,
-        end: m.to, tone: "shift", label: `Training: ${m.label}` })),
+        end: m.to, tone: "shift", label: `Training: ${m.label}`,
+        href: to("people", "talent", "training") })),
   ];
   const [y, m] = month.split("-");
   const list = events.filter((e) => e.end >= `${month}-01` &&
@@ -74,7 +84,7 @@ export function MyCalendar() {
         when: e.start === e.end ? p.when(e.start)
           : `${p.when(e.start)} to ${p.when(e.end)}`,
         tone: e.tone === "booked" ? "ok" : e.tone === "waiting" ? "warn"
-          : "info" }))} />
+          : "info", href: e.href }))} />
       )}
     </MonthCalendar>
   );

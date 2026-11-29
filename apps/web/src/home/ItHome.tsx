@@ -4,6 +4,7 @@ import { formatDayMonth, formatLongDay, formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Icon } from "../ui/Icon";
+import { useToast } from "../ui/Toast";
 import { Inbox } from "./inbox/Inbox";
 import { areaHref } from "./inbox/model";
 import s from "./Self.module.css";
@@ -23,6 +24,7 @@ const W = {
   chainSub: "Every entry carries a fingerprint of the one before it, so " +
     "an entry changed after the fact shows at once.",
   notChecked: "Not checked yet",
+  checkedAgain: "Audit chain checked again.",
   open: "Open",
 };
 
@@ -30,6 +32,13 @@ const fill = (t: string, v: Record<string, string | number>): string =>
   t.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ""));
 
 type Tone = "bad" | "good" | "wait";
+
+/** The chain's words: they open the audit trail when the role may. */
+function ChainText(p: { href: string | null; children: ReactNode }) {
+  return p.href === null ? <div className={it.chainText}>{p.children}</div>
+    : <a className={`${it.chainText} ${it.chainLink}`} href={p.href}>
+      {p.children}</a>;
+}
 
 /** A tile: a 13 px label, a 34 px figure with its unit, a line under. */
 function Tile(p: { id: string; label: string; figure: string;
@@ -77,6 +86,7 @@ function Tile(p: { id: string; label: string; figure: string;
 export function ItHome() {
   const { lang, t } = useLocale();
   const { data, state, dispatch } = useDemo();
+  const toast = useToast();
   // The same check as the Audit trail page and the IT dashboard.
   const chain = state.auditCheck;
   const o = data.home.it();
@@ -139,7 +149,7 @@ export function ItHome() {
           href={areaHref(c, "setup.import")} />
       </ul>
       <section className={it.chain} aria-labelledby="it-chain">
-        <div className={it.chainText}>
+        <ChainText href={areaHref(c, "reports.audit")}>
           <h2 id="it-chain" className={it.label}>{W.chainTitle}</h2>
           <p className={it.figure}>
             <span className="tabular">
@@ -153,11 +163,15 @@ export function ItHome() {
           <p className={it.state} data-tone={chainState.tone} role="status">
             {chainState.word}</p>
           <p className={it.sub}>{W.chainSub}</p>
-        </div>
+        </ChainText>
         <button type="button"
           className={`${b.btn} ${b.primary} ${b.large} ${it.check}`}
-          onClick={() => dispatch({ type: "audit-check",
-            result: o.verifyChain(state.auditAdded, state.auditTampered) })}>
+          onClick={() => {
+            const r = o.verifyChain(state.auditAdded, state.auditTampered);
+            dispatch({ type: "audit-check", result: r });
+            // Said again even when nothing changed: it did check.
+            toast.show(W.checkedAgain);
+          }}>
           {chain === null ? t("inbox.itCheck") : t("inbox.itCheckAgain")}
         </button>
       </section>

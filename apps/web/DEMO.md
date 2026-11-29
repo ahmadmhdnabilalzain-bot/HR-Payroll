@@ -245,9 +245,12 @@ notice, bell item, To do, Waiting, expiry or list row:
   (RowLink); payslip "Paid to" and "Paid on" (HR/GM: past runs) link.
 - Done: names in Team probation and appraisal and the approver on My
   profile open #/people/<id>. RowLink cherry-picked from dc1.
-- Not done (Monday): past-month payslip page and My payslips rows,
-  bank and payment records, appraisal record, Help step rows, the
-  minimal card, employment and document records, e2e guard spec.
+- Done (dead-click round): past-month payslip page (`#/people/<id>/
+  payslip/<month>`), My payslips rows, payment records, appraisal rows,
+  Help steps, `LinkItem` / `useItemLink` for list items (no link role
+  on an `li`), and the guard `e2e/no-dead-clicks.spec.ts`.
+- Not done: the minimal card, employment and document records (the
+  item pages).
 
 ## PDF documents (stable API, `src/pdf/`)
 

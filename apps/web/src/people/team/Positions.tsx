@@ -1,3 +1,4 @@
+import { hrefOf } from "../../demo/route";
 import type { StaffPosition } from "../../demo/data/team-types";
 import { useDemo } from "../../demo/state";
 import { Money } from "../../ui/Money";
@@ -45,8 +46,10 @@ export function Positions() {
         { id: "vacant", label: w.vacant, match: (x) => x.status === "vacant" },
         { id: "hold", label: w.hold, match: (x) => x.status === "on-hold" },
       ]}
-      rowHref={(x) => (x.incumbentId === null ? undefined
-        : profileHref(x.incumbentId)) as string}
+      // A seat nobody holds opens the vacancies, where it is filled.
+      rowHref={(x) => x.incumbentId === null
+        ? hrefOf("people", "moves", "vacancies")
+        : profileHref(x.incumbentId)}
       columns={[
         { key: "seat", label: w.seat, render: (x) => (
           <span className={s.name}>

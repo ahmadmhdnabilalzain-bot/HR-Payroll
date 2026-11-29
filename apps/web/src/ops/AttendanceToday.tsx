@@ -4,6 +4,7 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { itemHref } from "../item/href";
 import { dayText } from "../people/words";
+import { LinkItem } from "../ui/RowLink";
 import { PageHead } from "../ui/templates";
 import tpl from "../ui/templates/templates.module.css";
 import { useTimeData, useWho } from "../time/shared";
@@ -89,10 +90,13 @@ export function AttendanceToday() {
                 const href = x.item !== undefined
                   ? itemHref("clock-alert", x.item)
                   : hrefIfOpen(seatOf(state), "time-off", ...x.page);
+                const to = href ?? (x.employeeId === null ? undefined
+                  : hrefOf("people", x.employeeId));
                 const name = x.employeeId === null ? "A badge no one owns"
                   : who.name(x.employeeId);
                 return (
-                  <li key={x.id} className={s.item}>
+                  <LinkItem key={x.id} className={s.item} href={to}
+                    {...(to === undefined ? { "data-static": "" } : {})}>
                     <span className={s.itemMain}>
                       <strong>{EXC[x.kind]}: {name}</strong>
                       <span className={s.muted}>{x.detail}</span>
@@ -105,7 +109,7 @@ export function AttendanceToday() {
                         </a>
                       </span>
                     )}
-                  </li>
+                  </LinkItem>
                 );
               })}
             </ul>
@@ -125,14 +129,15 @@ export function AttendanceToday() {
                 </div>
                 <ul className={s.people}>
                   {people.map((r) => (
-                    <li key={r.id} className={s.person}>
+                    <LinkItem key={r.id} className={s.person}
+                      href={hrefOf("people", r.id)}>
                       <a href={hrefOf("people", r.id)}>{who.name(r.id)}</a>
                       <span className={s.itemEnd}>
                         {r.clockIn !== null && (
                           <span className={s.muted}>{r.clockIn}</span>)}
                         <PresenceStatus presence={r.presence} />
                       </span>
-                    </li>
+                    </LinkItem>
                   ))}
                 </ul>
               </div>

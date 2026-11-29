@@ -68,6 +68,10 @@ export const people = {
   openPayslip: "Open the {month} payslip",
   payPrivate: "Pay is shown to the person, HR and the general manager.",
   noPayslip: "No payslip for {month}.",
+  pastSlipTitle: "Payslip for {month}",
+  pastSlipLede: "What was paid for the month. Every line of the pay is "
+    + "shown on the payslip for the current month.",
+  pastSlipPaid: "Paid",
   held: "Held out of the salary file",
   pensionNote: "Pension",
   documents: "Documents",
