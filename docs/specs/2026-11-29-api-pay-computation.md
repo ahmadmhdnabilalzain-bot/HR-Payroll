@@ -206,31 +206,76 @@ deducted). A deduction rule for them is a policy decision for the owner.
 No engine default moved: the golden figures are unchanged with the
 default policy.
 
-## 10. Approval chain (owner ruling 3, 24az): design for the next task
+## 10. Approval chain (owner ruling 3, 24az): BUILT (LEDGER 24bg)
 
-Not built in this task (the computation came first; the chain touches
-approval, the outbox event, the account-correction sign-off and the
-approvals inbox). Today: HR creates, one different owner with recent
-MFA approves (`pay_runs_sod` check and `approvePayRun`).
+Built as designed, with these decisions (the first four differ from the
+first sketch):
+- Tables (migration 2031): `pay_run_chain_versions` (versioned,
+  insert-only, owner with MFA writes, owner and HR read), `pay_run_signoffs`
+  (insert-only, forced RLS, no update or delete grant), and
+  `pay_runs.chain` / `chain_version` (the run's own copy, set once while a
+  draft). A step names who signs (`hr`, `finance`, `owner`) and whether it
+  needs a recent MFA code; the last step always does. Step 1 is the
+  preparer and is written when the run is made.
+- Separation of duties at the database: a unique key on (run, signer), and
+  a trigger that allows a signature only into a draft run with a chain, in
+  order. Another trigger approves a chain run only when every step is
+  signed and `approved_by` is the last signer. A CHECK cannot span rows, so
+  these are the unique key and triggers, plus the handler checks.
+- Who may sign: the route is owner and HR (they already see the run's pay).
+  `hr`: owner or HR; `owner`: the owner role; `finance`: owner or HR who
+  also holds the finance `approve` grant now, on the one active ledger
+  entity. A finance step is refused at configuration when there is no such
+  entity or no holder, so a run is not left to stall; a grant revoked
+  later leaves the step FORBIDDEN (void the draft, make it again). A
+  finance person with only the manager role cannot sign: widening the
+  route's roles is a one-line decision for the owner, and needs a way for
+  that person to read the run.
+- `approved` is set only by the last signature (or, without a chain, by
+  the single approval), through one function (`finalisePayRun`), which
+  also takes the deductions and queues the finance posting in the same
+  transaction. A run with a chain refuses the old approve route
+  (`CHAIN_SIGN_OFF_REQUIRED`); a company with no chain is unchanged.
+- MFA on the last step: the sign-off route checks the session's code time
+  in the handler (`checkRecentMfa`, the same rule as the `recentMfa`
+  routes), because the step is dynamic.
+- No recall once a file exists, and an approved run is never un-approved:
+  a run can be taken back only while it is a draft (void it and make it
+  again; its signatures go with it). After approval, a change is a
+  correction (section 7), never an edit.
+- Not built: one approvals-inbox kind per step (the run's `approvalChain`
+  shows the next step and who signed); a chain per pay group; a step for a
+  named person.
 
-Target: a list of steps per company, default HR prepares, Finance
-checks, GM gives the final sign-off.
-- Table `pay_run_chain_steps(company_id, position, role_or_grant,
-  mfa_step_up)` per company (versioned like the policy); a run copies
-  the chain it started under into `pay_run_signoffs(run_id, position,
-  signed_by, signed_at)`, insert-only.
-- Rule: step n needs a person who signed none of steps 1 to n-1 (the
-  same check as `SOD_VIOLATION` and `pay_runs_sod`, as a database
-  CHECK over the signoffs, not only the handler); the last step needs
-  `recentMfa`. "Finance checks" uses the finance grant `approve`; the
-  GM step is the owner role.
-- `approved` is set by the last signature only; `queuePayRunPosting`
-  and the deduction takes run in that transaction, as now.
-- No recall once a salary file exists (`sif_files` row): a change after
-  issue is a correction record signed off along the same chain, and
-  the file chain supersedes (24ac), never an edit of the run.
-- Needs: the pay-correction record of section 7, one approvals-inbox
-  kind per step, and a migration for the two tables.
+## 10a. Other payments (owner ruling 24ba): design, not built
+
+Not built in this task. A second payment in a month is not a payroll.
+- Table `other_payments(id, company_id, type, employee_id, amount_fils,
+  reason_code, linked_pay_run_id, status, prepared_by, ...)` with `type`
+  one of bonus, commission, settlement, reimbursement, rectification; a
+  rectification must name a paid pay run (`linked_pay_run_id` not null,
+  run approved) and a reason; the amount is sealed like a payslip body.
+- Its own chain, the same per-company steps and the same two rules (a
+  different person each step, recent MFA on the last) held in a second
+  versioned chain record, so a company can sign a bonus differently from a
+  payroll; its own signoff table.
+- Never part of the month's payroll totals: no row in `pay_runs`, no
+  change to `runTotals`, its own posting event (`other-payment`, a new
+  built-in rule) and its own payment record. Labelled "Not a payroll" in
+  the wire type and every export.
+- Routes (minimal): create, list, get, sign-off, void (draft only). Roles:
+  owner and HR; the response masks amounts as payslips do.
+- Open for the owner: whether it goes in a salary file or an ordinary
+  transfer (24ba).
+
+## 7a. Pay correction after approval: design, not built
+
+A correction record for a paid or approved run: its own table linked to the
+run, carrying the changed lines (a rectification Other payment, section
+10a, for money owed; a deduction carried into the next month for money
+owed back), signed through the same chain, never an edit of the run or its
+snapshot. A superseding file follows the 24ac chain for a changed amount
+on a salary file. Needed first: section 10a.
 
 ## 11. Finance journal (done, LEDGER 24bg)
 

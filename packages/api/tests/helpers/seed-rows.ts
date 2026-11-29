@@ -58,6 +58,9 @@ async function seedPeople(admin: Db, c: string): Promise<void> {
   await seedTimeRows(admin, c, rowId(c, "f1"));
 }
 
+const CHAIN = JSON.stringify([{ who: "hr", mfaStepUp: false },
+  { who: "owner", mfaStepUp: true }]);
+
 async function seedPay(admin: Db, c: string, emp: string): Promise<void> {
   const run = rowId(c, "b1");
   await admin.query(
@@ -92,6 +95,18 @@ async function seedPay(admin: Db, c: string, emp: string): Promise<void> {
   await admin.query(
     `INSERT INTO pay_deduction_takes (company_id, deduction_id, pay_run_id,
        taken_fils) VALUES ($1, $2, $3, 10000)`, [c, rowId(c, "b5"), run]);
+  await admin.query(
+    `INSERT INTO pay_run_chain_versions (company_id, version, steps,
+       set_by, set_at) VALUES ($1, 1, $2::jsonb, $3, $4)`,
+    [c, CHAIN,
+      emp, AT]);
+  await admin.query(
+    `UPDATE pay_runs SET chain = $2::jsonb, chain_version = 1
+     WHERE id = $1`, [run, CHAIN]);
+  await admin.query(
+    `INSERT INTO pay_run_signoffs (company_id, pay_run_id, step,
+       signed_by, signed_at) VALUES ($1, $2, 1, $3, $4)`,
+    [c, run, emp, AT]);
   await admin.query(
     `INSERT INTO payroll_policy_versions (company_id, version,
        overtime_min_minutes, overtime_round_minutes, overtime_rounding,

@@ -16,7 +16,7 @@ export const PAY_CHAIN_ROUTES: readonly RouteDef[] = [
     path: "/v1/pay-run-chain", response: PayRunChain }),
   ten(OWNER, { id: "putPayRunChain", method: "PUT",
     path: "/v1/pay-run-chain", body: PayRunChainInput,
-    response: PayRunChain, mfa: true }),
+    response: PayRunChain, mfa: true, recentMfa: true }),
   ten(PAYROLL, { id: "signOffPayRun", method: "POST",
     path: "/v1/pay-runs/{id}/sign-off", params: IdParams,
     response: PayRun }),

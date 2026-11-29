@@ -270,4 +270,11 @@ describe("pay run sign-off chain", () => {
         "WHERE pay_run_id = $1", [r.id]);
       expect(rows[0]!.c).toBe("1");
     });
+
+  it("setting the chain needs a recent code (clock moved on)", async () => {
+    ctx.clock.advance(60 * 60_000);
+    const r = await as(s.owner, "PUT", "/v1/pay-run-chain", { steps: TWO });
+    expect(r.status).toBe(403);
+    expect(code(r)).toBe("MFA_RECENT_REQUIRED");
+  });
 });
