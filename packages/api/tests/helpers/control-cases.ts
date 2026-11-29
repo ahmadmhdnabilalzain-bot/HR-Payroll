@@ -17,7 +17,7 @@ import {
   signOffLockException,
 } from "../../src/ledger/lock-exceptions";
 import { openControlWorld, type ControlWorld } from "./control-world";
-import { AT, simple } from "./journal-world";
+import { AT, companyKey, simple } from "./journal-world";
 import { COMPANY_A, type DbPair } from "./test-db";
 
 const code = (c: string) => expect.objectContaining({ code: c });
@@ -196,7 +196,8 @@ export function controlCases(open: () => Promise<DbPair>): void {
       const fin = await w.person("fin");
       const fin2 = await w.person("fin2");
       const ask = (to: "soft-closed" | "closed") => fin.as((tx, p, s) =>
-        requestPeriodClose(tx, p, s, "2026-03", to));
+        requestPeriodClose(tx, p, s, "2026-03", to,
+          companyKey(p.companyId)));
       await expect(ask("soft-closed")).rejects.toThrow(
         code("GRANT_REQUIRED"));
       await w.give(fin, "close-period");
@@ -204,7 +205,7 @@ export function controlCases(open: () => Promise<DbPair>): void {
       await expect(ask("closed")).rejects.toThrow(code("PERIOD_MOVE"));
       const id = await ask("soft-closed");
       const approve = (who: typeof fin, mfa: boolean) => who.as(
-        (tx, p, s) => approvePeriodClose(tx, p, s, id), { mfa });
+        (tx, p, s) => approvePeriodClose(tx, p, s, id, companyKey(p.companyId)), { mfa });
       await expect(approve(fin, true)).rejects.toThrow(code("SOD_REFUSED"));
       await expect(approve(fin2, false)).rejects.toThrow(
         code("MFA_REQUIRED"));

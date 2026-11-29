@@ -253,7 +253,8 @@ export function registerLedgerRoutes(app: App, deps: AppDeps,
     guarded(async () => {
     const p = await principalFor(ctx, ctx.body.entityId);
     const id = await requestPeriodClose(ctx.tx, p, stamp(ctx),
-      ctx.body.period, ctx.body.target);
+      ctx.body.period, ctx.body.target,
+      await companyKeyOf(ctx.tx, ctx.deps, p.companyId));
     const a = await openRequest(ctx, handlers, "period-close", id,
       ctx.user!.id);
     return { id, period: ctx.body.period, target: ctx.body.target,

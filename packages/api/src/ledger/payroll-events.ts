@@ -5,6 +5,7 @@ import {
   type PostingGroup,
   type PostingTerm,
 } from "@payroll/engine";
+import { CodedError } from "../coded-error";
 import type { CompanyKey } from "../crypto/keyring";
 import type { Db } from "../db/db";
 import { parseAed } from "../db/money";
@@ -12,6 +13,7 @@ import type { HandlerDeps } from "../deps";
 import { periodBounds } from "../leave/days";
 import { payslipsOfRun } from "../payroll/payslips";
 import { heldBalances, recordRelease } from "./accrual-store";
+import { asApi } from "./api-errors";
 import { lockHead } from "./journal-post";
 import {
   companyKeyOf,
@@ -190,6 +192,16 @@ export async function payrollEntity(tx: Db, companyId: string)
   return rows.length === 1 ? rows[0]!.id : null;
 }
 
+/** How many active ledger entities a company has: 0 (no finance, by
+ * design), 1 (pay posts there) or more (named refusal, LEDGER 24bq). */
+export async function activeEntityCount(tx: Db, companyId: string)
+  : Promise<number> {
+  const [r] = await tx.query<{ n: string }>(
+    `SELECT count(*)::text AS n FROM ledger_entities
+     WHERE company_id = $1 AND active`, [companyId]);
+  return Number(r!.n);
+}
+
 export interface ApprovedRun {
   id: string;
   year: number;
@@ -201,12 +213,20 @@ export interface ApprovedRun {
 /**
  * Called by `approvePayRun` in its own transaction: writes the pay-run
  * event, and the final-settlement event when the run has leavers with
- * a paid settlement. Nothing is written when finance has no entity (or
- * more than one: the entity for pay is a setting that is not built, so
- * the events wait to be queued by hand). Never posts: the worker does.
+ * a paid settlement. Nothing is written when finance has no entity (by
+ * design: payroll runs without a ledger). With more than one active
+ * entity the entity for pay is a setting that is not built, so the
+ * approval is refused by name rather than lost (`PAYROLL_ENTITY_AMBIGUOUS`);
+ * `backfillPayRunPosting` queues a run approved before. Never posts: the
+ * worker does.
  */
 export async function queuePayRunPosting(tx: Db, deps: HandlerDeps,
   companyId: string, run: ApprovedRun, at: string): Promise<void> {
+  if (await activeEntityCount(tx, companyId) > 1) {
+    throw asApi(new CodedError("PAYROLL_ENTITY_AMBIGUOUS",
+      "More than one ledger entity is active, so the pay entry has no " +
+      "single place to post"));
+  }
   const entityId = await payrollEntity(tx, companyId);
   if (entityId === null) return;
   const slips = await payslipsOfRun(tx, deps, companyId, run.id);
@@ -228,4 +248,31 @@ export async function queuePayRunPosting(tx: Db, deps: HandlerDeps,
       sourceType: "final-settlement", event: "final-settlement",
       payload: settle });
   }
+}
+
+/**
+ * Queues the posting events of pay runs that were approved while the
+ * company had no single ledger entity (or before finance was switched
+ * on). Safe to repeat: an event is unique by company, source type,
+ * source id and revision, and a settlement release is recorded once.
+ * Returns the runs it queued. Nothing is posted here; the worker does.
+ */
+export async function backfillPayRunPosting(tx: Db, deps: HandlerDeps,
+  companyId: string, at: string): Promise<string[]> {
+  const runs = await tx.query<{ id: string; year: number; month: number;
+    created_by: string; approved_by: string }>(
+    `SELECT r.id, r.year, r.month, r.created_by, r.approved_by
+     FROM pay_runs r
+     WHERE r.company_id = $1 AND r.status = 'approved'
+       AND r.approved_by IS NOT NULL
+       AND NOT EXISTS (SELECT 1 FROM posting_events e
+         WHERE e.company_id = r.company_id AND e.source_type = 'pay-run'
+           AND e.source_id = r.id::text)
+     ORDER BY r.year, r.month`, [companyId]);
+  for (const r of runs) {
+    await queuePayRunPosting(tx, deps, companyId, { id: r.id,
+      year: r.year, month: r.month, createdBy: r.created_by,
+      approvedBy: r.approved_by }, at);
+  }
+  return runs.map((r) => r.id);
 }

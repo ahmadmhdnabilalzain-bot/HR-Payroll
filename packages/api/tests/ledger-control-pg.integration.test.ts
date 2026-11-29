@@ -5,7 +5,7 @@ import {
   requestPeriodClose,
 } from "../src/ledger/period-close";
 import { openControlWorld } from "./helpers/control-world";
-import { simple } from "./helpers/journal-world";
+import { companyKey, simple } from "./helpers/journal-world";
 import { controlCases } from "./helpers/control-cases";
 import { matrixCases } from "./helpers/matrix-cases";
 import { ADMIN_URL, closeAll, freshPgPair } from "./helpers/pg-env";
@@ -30,13 +30,14 @@ describe.skipIf(!ADMIN_URL)("finance controls on real PostgreSQL", () => {
         await w.give(fin, "close-period");
         await w.give(fin2, "close-period");
         const req = await fin.as((tx, p, s) =>
-          requestPeriodClose(tx, p, s, "2026-03", "soft-closed"));
+          requestPeriodClose(tx, p, s, "2026-03", "soft-closed",
+            companyKey(p.companyId)));
         const body = simple(w.entityId);
         let release: () => void = () => undefined;
         const gate = new Promise<void>((r) => { release = r; });
         let closeDone = false;
         const closing = fin2.as(async (tx, p, s) => {
-          await approvePeriodClose(tx, p, s, req);
+          await approvePeriodClose(tx, p, s, req, companyKey(p.companyId));
           closeDone = true;
           await gate;
         }, { mfa: true });

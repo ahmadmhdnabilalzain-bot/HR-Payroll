@@ -116,6 +116,11 @@ export function toDraft(r: BillRow, s: { name: string; address: string |
     gross: ledgerFils(r.gross_total) } };
 }
 
+/** The code table says `zero`, a bill line says `zero-rated`. */
+function treatmentMatches(code: string, line: string): boolean {
+  return (code === "zero" ? "zero-rated" : code) === line;
+}
+
 /** What a save needs to be true before it is stored. */
 async function validate(tx: Db, p: Principal, c: BillContent)
   : Promise<void> {
@@ -125,12 +130,25 @@ async function validate(tx: Db, p: Principal, c: BillContent)
   }
   const codes = [...new Set(c.lines.map((l) => l.taxCode))];
   if (codes.length > 0) {
-    const have = await tx.query<{ code: string }>(
-      `SELECT code FROM tax_codes WHERE company_id = $1
-         AND code = ANY($2::text[])`, [p.companyId, `{${codes.join(",")}}`]);
+    const have = await tx.query<{ code: string; active: boolean;
+      direction: string; treatment: string }>(
+      `SELECT code, active, direction, treatment FROM tax_codes
+       WHERE company_id = $1 AND code = ANY($2::text[])`,
+      [p.companyId, `{${codes.join(",")}}`]);
     if (have.length !== codes.length) {
       throw new CodedError("TAX_CODE_UNKNOWN",
         "A line names a tax code the company does not have");
+    }
+    // A code must be open, usable on a purchase, and say what the line
+    // says: a zero-rated code on a standard line is a mismatch.
+    const byCode = new Map(have.map((h) => [h.code, h]));
+    for (const l of c.lines) {
+      const h = byCode.get(l.taxCode)!;
+      if (!h.active || h.direction === "output" ||
+        !treatmentMatches(h.treatment, l.treatment)) {
+        throw new CodedError("TAX_CODE_MISMATCH",
+          "A line's tax code does not fit its treatment or a purchase");
+      }
     }
   }
   const accounts = [...new Set(c.lines.flatMap((l) =>
@@ -284,8 +302,9 @@ export async function submitBill(tx: Db, p: Principal, s: Stamp, id: string,
       "Every line needs an account before it is submitted");
   }
   const sup = await loadSupplier(tx, p.companyId, row.supplier_id);
+  const reasoned = override !== null && override.trim().length >= 3;
   const check = checkBill(toDraft(row, { name: sup.name, address:
-    sup.address, trn: sup.trn }));
+    sup.address, trn: sup.trn }), { reason: reasoned });
   if (!submittable(check)) {
     throw new CodedError("BILL_HAS_ERRORS", "The bill has errors to fix",
       { codes: [...new Set(check.findings.filter((f) =>
@@ -304,7 +323,8 @@ export async function submitBill(tx: Db, p: Principal, s: Stamp, id: string,
        submitted_by = $4, submitted_at = $5, dup_override_reason = $6
      WHERE company_id = $1 AND id = $2`,
     [p.companyId, id, hash, p.userId, s.at,
-      dups.length > 0 ? override : null]);
+      dups.length > 0 || check.findings.some((f) =>
+        f.code === "VAT_OFF_RATE") ? override : null]);
   await logAction(tx, { companyId: p.companyId, entityId: p.entityId,
     subjectType: SUBJECT, subjectId: id, action: "prepare",
     userId: p.userId, contentHash: hash, at: s.at, newId: s.newId });
@@ -345,6 +365,17 @@ export async function decideBill(tx: Db, key: CompanyKey, p: Principal,
       subjectType: SUBJECT, subjectId: id, action: "decline",
       userId: p.userId, at: s.at, newId: s.newId });
     return;
+  }
+  // The sign-off reads the bill again: an undecided tax or an unreasoned
+  // VAT difference is refused here as well as at submit.
+  const signSup = await loadSupplier(tx, p.companyId, row.supplier_id);
+  const signCheck = checkBill(toDraft(row, { name: signSup.name,
+    address: signSup.address, trn: signSup.trn }),
+  { reason: row.dup_override_reason !== null });
+  if (!submittable(signCheck)) {
+    throw new CodedError("BILL_HAS_ERRORS", "The bill has errors to fix",
+      { codes: [...new Set(signCheck.findings.filter((f) =>
+        f.severity === "error").map((f) => f.code))].join(",") });
   }
   await logAction(tx, { companyId: p.companyId, entityId: row.entity_id,
     subjectType: SUBJECT, subjectId: id, action: "sign-off",

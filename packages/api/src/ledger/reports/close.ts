@@ -104,7 +104,8 @@ async function wrongSideCount(s: ReportScope, end: string)
  * never says a period may close; a close needs two people (spec 3.11).
  */
 export async function closeChecklist(s: ReportScope, period: string,
-  lines: StatementLineSource = NO_STATEMENT_LINES): Promise<CloseResult> {
+  lines: StatementLineSource = NO_STATEMENT_LINES,
+  provisionDifferences: number | null = null): Promise<CloseResult> {
   const { start, end } = monthBounds(period);
   const [c, e] = [s.p.companyId, s.p.entityId];
   const [year, month] = [Number(period.slice(0, 4)),
@@ -138,6 +139,7 @@ export async function closeChecklist(s: ReportScope, period: string,
       [c, e, year, month]),
     clearingWrongSide: await wrongSideCount(s, end),
     statementLines: await lines.unreconciled(s.tx, c, e, period),
+    provisionDifferences,
     vat: vatState({ mode: s.mode, emirate: s.emirate, periodStart: start,
       periodEnd: end, lines: await vatLines(s, start, end) }),
   };

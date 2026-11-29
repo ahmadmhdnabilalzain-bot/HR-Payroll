@@ -1,3 +1,4 @@
+import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
   BILL_RULE_DEFS,
@@ -111,16 +112,47 @@ describe("bill checks", () => {
       gross: L(106_000n) } }))).toContain("GROSS_NOT_NET_PLUS_VAT");
     expect(submittable(checkBill(bill({ lines: [] })))).toBe(false);
   });
-  it("VAT off the pack rate is a warning, VAT on a zero line an error",
-    () => {
+  it("VAT off the pack rate is an error unless a reason is given, VAT on "
+    + "a zero line an error", () => {
       const off = bill({ lines: [line({ vat: L(7_000n) })],
         stated: { net: L(100_000n), vat: L(7_000n), gross: L(107_000n) } });
       expect(checkBill(off).findings).toContainEqual(expect.objectContaining(
-        { code: "VAT_OFF_RATE", severity: "warning" }));
+        { code: "VAT_OFF_RATE", severity: "error" }));
+      expect(submittable(checkBill(off))).toBe(false);
+      expect(checkBill(off, { reason: true }).findings).toContainEqual(
+        expect.objectContaining({ code: "VAT_OFF_RATE",
+          severity: "warning" }));
+      expect(submittable(checkBill(off, { reason: true }))).toBe(true);
       const zero = bill({ lines: [line({ treatment: "zero-rated",
         taxCode: "ZR" })] });
       expect(checkBill(zero).findings).toContainEqual(expect.objectContaining(
         { code: "VAT_ON_NON_STANDARD", severity: "error" }));
+    });
+  it("typed VAT must follow net and rate: a property", () => {
+    fc.assert(fc.property(fc.integer({ min: 1, max: 100_000_000 }),
+      fc.integer({ min: 1, max: 5_000_000 }), (k, bump) => {
+        const net = BigInt(k) * 20n;
+        const vat = net / 20n;
+        const mk = (v: bigint) => bill({ lines: [line({ net: L(net),
+          vat: L(v) })], stated: { net: L(net), vat: L(v),
+          gross: L(net + v) } });
+        expect(submittable(checkBill(mk(vat)))).toBe(true);
+        const wrong = mk(vat + BigInt(bump));
+        expect(submittable(checkBill(wrong))).toBe(false);
+        expect(submittable(checkBill(wrong, { reason: true }))).toBe(true);
+      }));
+  });
+  it("a line whose tax is not decided is an error, however it is coded",
+    () => {
+      const und = bill({ lines: [line({ treatment: "undetermined",
+        taxCode: "UND", vat: L(0n) })], stated: { net: L(100_000n),
+        vat: L(0n), gross: L(100_000n) } });
+      expect(checkBill(und).findings).toContainEqual({
+        code: "TAX_NOT_DECIDED", severity: "error",
+        path: "lines[0].taxCode" });
+      expect(submittable(checkBill(und, { reason: true }))).toBe(false);
+      const code = bill({ lines: [line({ taxCode: "UND" })] });
+      expect(codes(code)).toContain("TAX_NOT_DECIDED");
     });
   it("an undetermined treatment is never checked or inferred", () => {
     const d = bill({ lines: [line({ treatment: "undetermined",

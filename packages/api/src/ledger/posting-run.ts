@@ -144,6 +144,10 @@ async function check(tx: Db, p: Principal, s: Stamp, key: CompanyKey,
     detail: r.code === "UNBALANCED" || r.code === "NEGATIVE_TERM"
       ? "see the event" : r.detail };
   const accounts = await accountFacts(tx, p.companyId, p.entityId);
+  if (BILL_KINDS.includes(e.event) &&
+    r.lines.some((l) => l.taxCode === "UND")) {
+    return { code: "TAX_NOT_DECIDED", detail: "UND" };
+  }
   if (BILL_KINDS.includes(e.event)) {
     const pay = r.lines.map((l) => l.accountCode).filter((c) =>
       accounts.get(c)?.class === "pay-confidential");

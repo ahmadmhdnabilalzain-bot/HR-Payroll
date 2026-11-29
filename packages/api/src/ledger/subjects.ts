@@ -13,6 +13,7 @@ import {
   loadCloseRequest,
   periodKey,
 } from "./period-close";
+import { companyKeyOf } from "./outbox";
 import { loadPrincipal, type Principal } from "./principal";
 import type { ReqCtx } from "../http/context";
 
@@ -109,7 +110,8 @@ export const periodCloseSubject: SubjectHandler = {
     const p = await principalOf(ctx, r.entity_id);
     try {
       if (outcome === "approved") {
-        await approvePeriodClose(ctx.tx, p, stamp(ctx), id);
+        await approvePeriodClose(ctx.tx, p, stamp(ctx), id,
+          await companyKeyOf(ctx.tx, ctx.deps, ctx.tenant!.companyId));
       } else {
         await declinePeriodClose(ctx.tx, p, stamp(ctx), id);
       }
