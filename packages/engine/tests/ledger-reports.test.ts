@@ -7,6 +7,7 @@ import {
   buildProfitAndLoss,
   buildTrialBalance,
   docToRows,
+  profitAndLossDoc,
   runLines,
   trialBalanceDoc,
   vatState,
@@ -236,6 +237,20 @@ describe("documents", () => {
       for (const r of rows) for (const c of r) expect(c.startsWith("-"))
         .toBe(false);
     }), RUNS);
+  });
+});
+
+describe("documents of a hidden result", () => {
+  it("a hidden result is blank, never a No", () => {
+    const js: Journal[] = [{ date: "2026-03-01", lines: [
+      { account: "5010", debit: 100n, credit: 0n },
+      { account: "2110", debit: 0n, credit: 100n }] }];
+    const pl = buildProfitAndLoss(FACTS, sumsOf(js, null, END, false),
+      false);
+    const rows = docToRows(profitAndLossDoc({ subtitle: "x", meta: [] },
+      pl));
+    expect(rows).toContainEqual(["Result is a loss", ""]);
+    expect(rows).toContainEqual(["Result", ""]);
   });
 });
 

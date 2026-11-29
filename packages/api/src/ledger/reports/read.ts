@@ -6,6 +6,7 @@ import {
   buildTrialBalance,
   CASH_ACCOUNT_CODES,
   runLines,
+  sumsBalance,
   type Amount,
   type BalanceSheet,
   type CashView,
@@ -54,8 +55,15 @@ export async function trialBalance(s: ReportScope, q: RangeQuery)
   const w = windowOf(s, q.from, q.to);
   const facts = await loadFacts(s);
   const sums = await accountSums(s, w, q);
+  // A dimension filter leaves some lines out, and a side of a journal
+  // with no department would then look unbalanced: read the whole
+  // ledger for the balance flag.
+  const filtered = q.departmentId !== undefined
+    || q.projectId !== undefined || q.businessLine !== undefined;
+  const whole = filtered ? await accountSums(s, w) : sums;
   return { ...stampOf(s), from: w.from, to: w.to,
-    ...buildTrialBalance(facts, sums, s.canSeePay) };
+    ...buildTrialBalance(facts, sums, s.canSeePay),
+    balanced: sumsBalance(whole) };
 }
 
 export async function profitAndLoss(s: ReportScope, q: RangeQuery)

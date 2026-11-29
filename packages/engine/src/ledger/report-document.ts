@@ -81,8 +81,10 @@ export function trialBalanceDoc(f: DocFrame, t: TrialBalance): ReportDoc {
       align: [START, START, END, END, END, END, END, END],
       rows: t.rows.map((r) => line(r.accountCode ?? "", r.name, r)),
       total: line("", "Total", t.totals) } },
-    { paragraphs: [t.balanced ? "Debits equal credits."
-      : "Debits do not equal credits: the ledger needs a look."] }] };
+    { paragraphs: [t.balanced
+      ? "Debits equal credits over the whole ledger."
+      : "Debits do not equal credits over the whole ledger: it needs a " +
+        "look."] }] };
 }
 
 function statementTable(s: StatementSection, total: string): DocTable {
@@ -102,8 +104,8 @@ export function profitAndLossDoc(f: DocFrame, p: ProfitAndLoss)
     { heading: "Expenses",
       table: statementTable(p.expenses, "Total expenses") },
     { kvs: [["Result", cell(p.result)],
-      ["Result is a loss", p.result !== null && p.result < 0n ? "Yes"
-        : "No"]] }] };
+      ["Result is a loss", p.result === null ? ""
+        : p.result < 0n ? "Yes" : "No"]] }] };
 }
 
 export function balanceSheetDoc(f: DocFrame, b: BalanceSheet): ReportDoc {

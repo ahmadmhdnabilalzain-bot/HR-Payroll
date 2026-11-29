@@ -173,13 +173,13 @@ export function buildChecklist(f: CloseFacts): CheckItem[] {
         : "The engine's proposal still lacks input", blocks: false };
   return [
     count("unposted-events", f.unpostedEvents,
-      "Approved events wait for the posting run"),
+      "Signed-off events are waiting to be booked"),
     count("posting-exceptions", f.openExceptions,
-      "Events that could not post are waiting for a fix"),
+      "Events that could not be booked are waiting for a fix"),
     count("waiting-drafts", f.waitingDrafts,
-      "Manual journals are waiting for a sign-off or a post"),
+      "Manual journals are waiting for a sign-off or to be booked"),
     count("waiting-closes", f.waitingCloses,
-      "A period close request is waiting for a second person"),
+      "A period close is waiting for a second person to sign it off"),
     count("lock-exceptions", f.lockExceptions,
       "A lock exception for this period is open"),
     wrong, lines, vat,

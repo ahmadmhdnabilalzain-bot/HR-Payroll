@@ -238,63 +238,95 @@ export function reportCases(open: () => Promise<DbPair>): void {
       fils: fc.integer({ min: 1, max: 5_000_000 }),
       day: fc.integer({ min: 1, max: 28 }),
       dept: fc.constantFrom(D1, D2, null) }),
-    { minLength: 23, maxLength: 26 });
+    { minLength: 6, maxLength: 9 });
 
     it("every figure equals the sum of the posted lines, across pages",
       async () => {
-        const [rows] = fc.sample(arb, { numRuns: 1, seed: 11 });
-        for (const r of rows!) {
-          await rig.svc.as((tx, p, s) => postSystemJournal(tx, p, s,
-            simple(rig.w.entityId, BigInt(r.fils), {
-              entryDate: `2026-03-${String(r.day).padStart(2, "0")}`,
-              sourceId: `ev-${randomUUID()}`,
-              lines: [{ ...dr(r.d, BigInt(r.fils)), departmentId: r.dept },
-                { ...cr(r.c, BigInt(r.fils)), departmentId: r.dept }] })));
-        }
         const who = await rig.reader("audit-read");
-        const t = await rig.read(who, (s) => trialBalance(s, {}));
-        const truth = await rig.w.admin.query<{ code: string; d: string;
-          c: string }>(
-          `SELECT account_code AS code, sum(debit)::text AS d,
-             sum(credit)::text AS c FROM journal_lines GROUP BY 1`);
-        for (const x of truth) {
-          const row = t.rows.find((r) => r.accountCode === x.code)!;
-          expect([row.debit, row.credit]).toEqual([BigInt(x.d),
-            BigInt(x.c)]);
-        }
-        expect(t.rows).toHaveLength(truth.length);
-        expect(t.totals.closing).toBe(0n);
-        // Walk 6120 seven lines at a time; nothing lost, nothing twice.
-        const seen: GlLine[] = [];
-        let after: string | undefined;
-        let pages = 0;
-        do {
-          const g = await rig.read(who, (s) => generalLedger(s,
-            { accountCode: "6120", limit: 7, after }));
-          seen.push(...g.lines);
-          after = g.next ?? undefined;
-          pages += 1;
-        } while (after !== undefined);
-        const n = await sum(
-          "SELECT count(*)::text AS n FROM journal_lines " +
-          "WHERE account_code = '6120'");
-        expect(seen).toHaveLength(Number(n));
-        expect(pages).toBeGreaterThan(1);
-        expect(new Set(seen.map((l) => `${l.journalId}:${l.lineNo}`)).size)
-          .toBe(seen.length);
-        const keys = seen.map((l) => l.postingDate);
-        expect([...keys].sort()).toEqual(keys);
-        const d6120 = await sum("SELECT COALESCE(sum(debit), 0)::text AS n"
-          + " FROM journal_lines WHERE account_code = '6120'");
-        expect(seen.reduce((a, l) => a + l.debit!, 0n)).toBe(BigInt(d6120));
-        const whole = await rig.read(who, (s) => generalLedger(s,
-          { accountCode: "6120", limit: 500 }));
-        expect(seen.at(-1)!.balance).toBe(whole.closing);
-        // The department drill adds up to the account, per department.
-        const dim = await rig.read(who, (s) => byDimension(s,
-          { dimension: "department", accountCode: "6120" }));
-        expect(dim.totals.debit).toBe(BigInt(d6120));
+        // Each run adds journals to the same ledger, so the pages grow.
+        await fc.assert(fc.asyncProperty(arb, async (rows) => {
+          for (const r of rows) {
+            await rig.svc.as((tx, p, s) => postSystemJournal(tx, p, s,
+              simple(rig.w.entityId, BigInt(r.fils), {
+                entryDate: `2026-03-${String(r.day).padStart(2, "0")}`,
+                sourceId: `ev-${randomUUID()}`,
+                lines: [{ ...dr(r.d, BigInt(r.fils)), departmentId: r.dept },
+                  { ...cr(r.c, BigInt(r.fils)), departmentId: r.dept }] })));
+          }
+          const t = await rig.read(who, (s) => trialBalance(s, {}));
+          const truth = await rig.w.admin.query<{ code: string; d: string;
+            c: string }>(
+            `SELECT account_code AS code, sum(debit)::text AS d,
+               sum(credit)::text AS c FROM journal_lines GROUP BY 1`);
+          for (const x of truth) {
+            const row = t.rows.find((r) => r.accountCode === x.code)!;
+            expect([row.debit, row.credit]).toEqual([BigInt(x.d),
+              BigInt(x.c)]);
+          }
+          expect(t.rows).toHaveLength(truth.length);
+          expect(t.totals.closing).toBe(0n);
+          // Walk 6120 seven lines at a time: nothing lost, nothing twice.
+          const seen: GlLine[] = [];
+          let after: string | undefined;
+          let pages = 0;
+          do {
+            const g = await rig.read(who, (s) => generalLedger(s,
+              { accountCode: "6120", limit: 7, after }));
+            seen.push(...g.lines);
+            after = g.next ?? undefined;
+            pages += 1;
+          } while (after !== undefined);
+          const n = await sum("SELECT count(*)::text AS n FROM "
+            + "journal_lines WHERE account_code = '6120'");
+          expect(seen).toHaveLength(Number(n));
+          if (Number(n) > 7) expect(pages).toBeGreaterThan(1);
+          expect(new Set(seen.map((l) => `${l.journalId}:${l.lineNo}`))
+            .size).toBe(seen.length);
+          const dates = seen.map((l) => l.postingDate);
+          expect([...dates].sort()).toEqual(dates);
+          const d6120 = BigInt(await sum("SELECT COALESCE(sum(debit), 0)"
+            + "::text AS n FROM journal_lines WHERE account_code = '6120'"));
+          expect(seen.reduce((a, l) => a + l.debit!, 0n)).toBe(d6120);
+          const whole = await rig.read(who, (s) => generalLedger(s,
+            { accountCode: "6120", limit: 500 }));
+          expect(seen.at(-1)!.balance).toBe(whole.closing);
+          const dim = await rig.read(who, (s) => byDimension(s,
+            { dimension: "department", accountCode: "6120" }));
+          expect(dim.totals.debit).toBe(d6120);
+          // A filter by department is the sum of that department's lines.
+          for (const d of [D1, D2]) {
+            const f = await rig.read(who, (s) => trialBalance(s,
+              { departmentId: d }));
+            const want = BigInt(await sum("SELECT COALESCE(sum(debit), 0)"
+              + "::text AS n FROM journal_lines WHERE department_id = $1",
+            [d]));
+            expect(f.totals.debit).toBe(want);
+            expect(f.balanced).toBe(true);
+          }
+        }), { numRuns: 4, seed: 11 });
       });
+
+    it("a department filter narrows the pay figures it holds", async () => {
+      await rig.payRun(HEADLINE);
+      const who = await rig.reader("view-pay-cost");
+      const t = await rig.read(who, (s) => trialBalance(s,
+        { departmentId: D1 }));
+      const row = (c: string) => t.rows.find((r) => r.accountCode === c)!;
+      expect(row("5010").debit).toBe(60000000n);
+      expect(row("5020").debit).toBe(20000000n);
+      // The credits sit on no department: the filter leaves them out,
+      // yet the ledger itself still balances.
+      expect(t.totals.debit).toBe(80000000n);
+      expect(t.totals.credit).toBe(0n);
+      expect(t.balanced).toBe(true);
+      const pl = await rig.read(who, (s) => profitAndLoss(s,
+        { departmentId: D2 }));
+      expect(pl.expenses.total).toBe(13868094n);
+      const g = await rig.read(who, (s) => generalLedger(s,
+        { accountCode: "5010", departmentId: D1 }));
+      expect(g.closing).toBe(60000000n);
+      expect(g.lines.every((l) => l.departmentId === D1)).toBe(true);
+    });
 
     it("a reversal nets every figure to zero as of a later date",
       async () => {
