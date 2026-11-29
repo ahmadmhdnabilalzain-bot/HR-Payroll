@@ -9,7 +9,9 @@ import { RecordTabs, Sheet } from "../ui/templates";
 import t from "../ui/templates/templates.module.css";
 import { useToast } from "../ui/Toast";
 import { codeRows } from "../people/verify/model";
-import { askById, HAS_CODE, mayView, STATE_TONE } from "./model";
+import { Money } from "../ui/Money";
+import { askById, HAS_CODE, isLetter, mayView, STATE_TONE }
+  from "./model";
 import { ChainSteps, LetterView, longDate } from "./parts";
 import s from "./asks.module.css";
 
@@ -33,9 +35,12 @@ export function AskRecord(p: { id: string; back?: { label: string;
   const [comment, setComment] = useState("");
   const [fresh, setFresh] = useState<string | null>(null);
   const [tab, setTab] = useState<string>("");
-  const back = p.back ?? { label: "Request something",
-    href: hrefOf("me", "ask") };
   const a = askById(state, p.id);
+  const claim = a?.claim;
+  const back = p.back ?? (claim !== undefined && a?.employeeId ===
+    personFor(data, state.role)
+    ? { label: "My expenses", href: hrefOf("me", "expenses") }
+    : { label: "Request something", href: hrefOf("me", "ask") });
   if (a === null || !mayView(data, state, a)) {
     return <NotFound what="request" back={back.label} href={back.href} />;
   }
@@ -57,7 +62,9 @@ export function AskRecord(p: { id: string; back?: { label: string;
     mark("signed", order, null);
     setFresh(`${a.id}:${order}`);
     const next = a.chain.find((c) => c.order === order + 1);
-    undo(next === undefined ? "Signed off. The letter is ready."
+    undo(next === undefined ? (claim === undefined
+      ? "Signed off. The letter is ready."
+      : "Signed off. It is repaid with the next pay run.")
       : `Signed off. Sent to ${next.name}.`);
   };
   const stop = (): void => {
@@ -78,7 +85,7 @@ export function AskRecord(p: { id: string; back?: { label: string;
   const code = pr.state === "ready"
     ? codeRows(data, state).find((c) => c.id === a.id)?.code ?? null
     : null;
-  const letter = a.type !== "access";
+  const letter = isLetter(a.type);
   const actions = myTurn ? (
     <>
       <button type="button" className={`${b.btn} ${b.primary}`}
@@ -114,6 +121,8 @@ export function AskRecord(p: { id: string; back?: { label: string;
     : pr.state === "ready" ? (letter ? "Ready: download or print it." +
       (HAS_CODE.includes(a.type) && code !== null ? ` Verification code ${
         code}: a bank can check it with the company.` : "")
+      : claim !== undefined ? "Done: every step signed off. It is repaid " +
+        "with the next pay run."
       : "Done: every step signed off. IT sets up the access.")
       : pr.state === "returned"
       ? `Returned: ${pr.last?.comment ?? "see the comment"}.`
@@ -137,8 +146,26 @@ export function AskRecord(p: { id: string; back?: { label: string;
           { label: "Expected", value: `about ${a.workingDays} working ` +
             (a.workingDays === 1 ? "day" : "days") }]}
         next={next} actions={actions} onTab={setTab}
-        tab={tab === "" ? (a.type === "access" ? "steps" : "letter") : tab}
+        tab={tab === "" ? (claim !== undefined ? "claim" : !letter ? "steps"
+          : "letter") : tab}
         tabs={[
+          ...(claim === undefined ? [] : [{ id: "claim", label: "Claim",
+            render: () => (
+              <dl className={s.facts}>
+                <div className={s.factRow}><dt>What it is for</dt>
+                  <dd>{claim.kind}</dd></div>
+                <div className={s.factRow}><dt>Date</dt>
+                  <dd>{longDate(claim.date)}</dd></div>
+                <div className={s.factRow}><dt>Amount</dt><dd>
+                  {state.role === "it" ? "Not shown to you"
+                    : <Money value={claim.amount} size="sm" />}</dd></div>
+                {claim.note !== "" && (
+                  <div className={s.factRow}><dt>Note</dt>
+                    <dd>{claim.note}</dd></div>)}
+                <div className={s.factRow}><dt>Receipt</dt>
+                  <dd>Kept by {data.people.person(a.employeeId)?.name.en}
+                  </dd></div>
+              </dl>) }]),
           ...(letter ? [{ id: "letter", label: "Letter", render: () => (
             <LetterView fresh={fresh} doc={{ name: a.name, body: a.body,
               letterhead: a.letterhead, showsPay: a.showsPay,

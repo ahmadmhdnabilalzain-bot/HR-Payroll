@@ -448,6 +448,12 @@ function askAudit(a: Action, s: DemoState, make: Make, who: string,
   switch (a.type) {
     case "ask-new": {
       const x = a.draft;
+      if (x.claim !== undefined) {
+        return make("people.request-sent", "people", { kind: "request",
+          id: x.templateId, label: `Expense claim, ${nameOf(x.employeeId)}` },
+        `${who} sent an expense claim for ${nameOf(x.employeeId)}; it ` +
+          `goes to ${x.chain.map((c) => c.name).join(", then ")}.`);
+      }
       return make("people.request-sent", "people", { kind: "request",
         id: x.templateId, label: `${x.name}, ${nameOf(x.employeeId)}` },
       `${who} sent a request for a ${x.name.toLowerCase()}` +

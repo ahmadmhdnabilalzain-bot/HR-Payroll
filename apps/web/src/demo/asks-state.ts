@@ -1,3 +1,4 @@
+import type { Fils } from "@payroll/engine";
 import type {
   AskField,
   ChainStep,
@@ -16,6 +17,10 @@ import type { Role } from "./state";
  * the who-signs table and to templates. Append only: an undo is its own
  * entry, so the history and the audit trail keep everything.
  */
+/** An expense claim's own fields (the receipt stays with the person). */
+export interface ClaimFields { kind: string; date: string; amount: Fils;
+  note: string }
+
 export interface Ask {
   id: string;
   templateId: string;
@@ -35,6 +40,8 @@ export interface Ask {
   by: string;
   role: Role;
   reference: string;
+  /** Set on an expense claim, which is not a letter. */
+  claim?: ClaimFields;
 }
 
 export type AskVerdict = "signed" | "returned" | "declined" | "resent" |

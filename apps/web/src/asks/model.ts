@@ -51,6 +51,23 @@ export const typeShowsPay = (d: DemoData,
   s: Pick<AsksSlice, "templateEdits">, type: RequestTypeId): boolean =>
   templatesOf(d, s).some((t) => t.signing === type && t.showsPay);
 
+/** Letters have a body and a print; access and claims do not. */
+export const isLetter = (type: RequestTypeId): boolean =>
+  type !== "access" && type !== "expense";
+
+/**
+ * What the claim form says before sending: the unconditional steps in
+ * order, then the steps above the limit in brackets. Reads the chain,
+ * so a Setup edit changes it.
+ */
+export function claimRouteText(ch: Chain): string {
+  const plain = ch.steps.filter((c) => c.condition === null);
+  const above = ch.steps.filter((c) => c.condition !== null);
+  const head = `Goes to ${plain.map((c) => c.name).join(", then ")}`;
+  return above.length === 0 ? head : `${head} (and ${above.map((c) =>
+    `${c.name} ${c.condition!.replace(/^only /, "")}`).join(", then ")})`;
+}
+
 /** Letter kinds that get a verification code once ready. */
 export const HAS_CODE: readonly RequestTypeId[] = ["salary-certificate",
   "noc"];
@@ -132,7 +149,7 @@ export function askRows(s: Pick<AsksSlice, "catAsks" | "askMarks">)
       : `Step ${p.current.order} of ${n}`;
     const statusText = p.state === "waiting"
       ? `Waiting for ${p.current!.name}`
-      : p.state === "ready" ? (a.type === "access" ? "Done: signed off"
+      : p.state === "ready" ? (!isLetter(a.type) ? "Done: signed off"
         : "Ready: download")
         : p.state === "returned" ? `Returned by ${p.last?.name ?? "HR"}`
           : p.state === "declined" ? `Declined by ${p.last?.name ?? "HR"}`
@@ -169,8 +186,7 @@ export function maySeePay(d: DemoData, role: Role, employeeId: string)
 /** The request's own page (seam for the shared item link). */
 export function askHref(d: DemoData, s: Pick<DemoState, "role">,
   a: Ask): string {
-  const letter = a.type !== "access";
-  return letter && (s.role === "hr" || s.role === "gm")
+  return isLetter(a.type) && (s.role === "hr" || s.role === "gm")
     ? hrefOf("people", "papers", "letters", a.id)
     : hrefOf("me", "ask", a.id);
 }

@@ -1,4 +1,4 @@
-import { askRows, type AskState } from "../../asks/model";
+import { askRows, isLetter, type AskState } from "../../asks/model";
 import type {
   LetterKind,
   PaperLetter,
@@ -98,7 +98,7 @@ export function letterRows(d: DemoData, s: DemoState): LetterRow[] {
     return { ...rest, status: (step?.status ?? b) as LetterStatus, step,
       isNew, signerId: signer, askId: null };
   };
-  const asked = askRows(s).filter((a) => a.type !== "access")
+  const asked = askRows(s).filter((a) => isLetter(a.type))
     .map((a): LetterRow => {
       const p = a.progress;
       const m = p.last;

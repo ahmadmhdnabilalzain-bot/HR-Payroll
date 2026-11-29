@@ -39,7 +39,8 @@ export const X = {
   },
   claim: {
     title: "My expenses",
-    lede: "Claims you sent and where they stand.",
+    lede: "Claims you sent and where each one stands. A claim goes to " +
+      "the people who sign, in order; you never choose who.",
     add: "New claim",
     form: "New expense claim",
     kind: "What it is for",
@@ -47,10 +48,12 @@ export const X = {
     amount: "Amount (AED)",
     note: "Note (optional)",
     receipt: "Receipt",
+    limitHelp: "An agreed claim is repaid with the next pay run.",
+    noRoute: "Nobody can sign this claim yet. Ask HR.",
     receiptHelp: "Keep the receipt. HR asks for it if the claim is " +
       "questioned.",
     submit: "Send claim",
-    sent: "Sent to {name}",
+    sent: "Sent to {name} to sign off",
     taken: "Claim taken back",
     takeBack: "Take back",
     waiting: "Waiting for {name}",
