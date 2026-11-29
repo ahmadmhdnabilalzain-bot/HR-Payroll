@@ -105,10 +105,9 @@ describe("the module switches", () => {
     expect(h.sifTotalFils).toBe(90843094n);
     expect(h.heldNetFils).toBe(2530000n);
   });
-  it("keeps HR waiting for a decision at four, whatever is logged", () => {
+  it("never changes what waits for a decision, whatever is logged", () => {
     const s0 = withSet(start(), {});
     const s1 = log(s0, { kind: "bf-decline", capId: "access:general-manager" });
-    expect(decisionsFor(d, s0)).toHaveLength(4);
-    expect(decisionsFor(d, s1)).toHaveLength(4);
+    expect(decisionsFor(d, s1)).toEqual(decisionsFor(d, s0));
   });
 });

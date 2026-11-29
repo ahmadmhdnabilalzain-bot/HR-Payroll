@@ -100,7 +100,7 @@ export const OPS_INITIAL: OpsSlice = { ops: { log: [], next: 1,
   settings: { sector: "bank", demo: true, on: {}, holidayAdd: [],
     holidayDrop: [], prayer: { on: false, start: "", end: "" },
     reorderDays: 30, municipal: null,
-    creep: { minItems: 3, sharePct: 40 }, tenureMonths: 12 } } };
+    creep: { minItems: 2, sharePct: 40 }, tenureMonths: 12 } } };
 
 /** The id the next entry gets (for a link after the save). */
 export const nextOpsId = (s: OpsSlice, prefix: string): string =>

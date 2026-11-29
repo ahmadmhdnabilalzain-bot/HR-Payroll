@@ -4,9 +4,13 @@ import type { ViewProps } from "../../views";
 import { mayOpenPage, PAGE_MODULE } from "./access";
 import { BusFactorPage } from "./BusFactorPage";
 import { ClashPage } from "./ClashPage";
+import { CreepPage } from "./CreepPage";
 import { Front } from "./Front";
 import { enabled, moduleOf, offReason, type OpsModuleId } from "./module";
+import { OneOnOnePage } from "./OneOnOnePage";
+import { RampPage } from "./RampPage";
 import { Settings } from "./Settings";
+import { SkillsPage } from "./SkillsPage";
 import { NotAvailable, NotOn, useOps } from "./ui";
 
 /**
@@ -24,6 +28,10 @@ import { NotAvailable, NotOn, useOps } from "./ui";
 const PAGES: Readonly<Record<string, ComponentType<{ id?: string }>>> = {
   clash: ClashPage,
   "bus-factor": BusFactorPage,
+  skills: SkillsPage,
+  ramp: RampPage,
+  "role-creep": CreepPage,
+  "one-on-one": OneOnOnePage,
 };
 
 export function IntelView(p: ViewProps) {
