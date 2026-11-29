@@ -17,6 +17,17 @@ export async function seedDocumentRows(admin: Db, c: string, emp: string,
        uploaded_by, uploaded_at) VALUES ($1, $2, 'f.pdf',
        'application/pdf', 1, $3, $4, $5, $6)`,
     [file, c, "0".repeat(64), `${c}/files/${file}`, user, AT]);
+  // A swept upload (2034): its own unclaimed file, marked.
+  const lone = rowId(c, "db");
+  await admin.query(
+    `INSERT INTO files (id, company_id, name, mime, size, sha256, blob_key,
+       uploaded_by, uploaded_at) VALUES ($1, $2, 'f.pdf',
+       'application/pdf', 1, $3, $4, $5, $6)`,
+    [lone, c, "0".repeat(64), `${c}/files/${lone}`, user, AT]);
+  await admin.query(
+    `INSERT INTO files_quarantine (company_id, file_id, archive_key,
+       reason) VALUES ($1, $2, $3, 'unclaimed')`,
+    [c, lone, `${c}/archive/${lone}`]);
   const doc = rowId(c, "d2");
   await admin.query(
     `INSERT INTO employee_documents (id, company_id, employee_id, type,

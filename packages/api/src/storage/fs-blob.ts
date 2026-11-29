@@ -5,10 +5,12 @@ import type { BlobStore } from "./blob";
 
 /**
  * `<companyId>/receipts/<id>`, `<companyId>/files/<id>` (Plan 7) or
- * `<companyId>/inbound/<id>` (Plan 13 email-in), nothing else (no
+ * `<companyId>/inbound/<id>` (Plan 13 email-in) or
+ * `<companyId>/archive/<id>` (swept uploads, kept), nothing else (no
  * `..`, no extra `/`).
  */
-const KEY = /^[0-9a-f-]{36}\/(receipts|files|inbound)\/[0-9a-f-]{36}$/;
+const KEY = new RegExp("^[0-9a-f-]{36}/(receipts|files|inbound|archive)" +
+  "/[0-9a-f-]{36}$");
 
 function pathOf(dir: string, key: string): string {
   if (!KEY.test(key)) {

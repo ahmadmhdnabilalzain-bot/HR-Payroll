@@ -6,11 +6,11 @@
  * also runs the purge jobs inside the API, see jobs/start.ts);
  * `tsx src/main.ts rotate-master-key` moves sealed values to the
  * current master key (crypto/rotate.ts);
- * `tsx src/main.ts purge-wfh` migrates, then deletes work-from-home
- * data past each company's retention (no scheduler);
- * `tsx src/main.ts sweep-files` deletes uploads nobody claimed within
- * 24 hours (needs JOBS_LIST_DATABASE_URL, a role that lists every
- * company past RLS, e.g. payroll_backup). The runtime
+ * `tsx src/main.ts purge-wfh` migrates, then moves work-from-home
+ * data past each company's retention to the archive (no scheduler);
+ * `tsx src/main.ts sweep-files` marks uploads nobody claimed within
+ * 24 hours as quarantined and moves their files to the archive (nothing
+ * is deleted). The runtime
  * role must be granted payroll_app by the operator:
  *   GRANT payroll_app TO <runtime role> WITH INHERIT FALSE, SET TRUE;
  */
@@ -29,6 +29,7 @@ import { opsExtras, startConfiguredScheduler } from "./jobs/start";
 import { rotateMasterKey } from "./crypto/rotate";
 import { letterRenderer } from "./pdf/setup";
 import type { Db } from "./db/db";
+import { listCompanyIds } from "./db/company-ids";
 import { purgeAllCompanies } from "./db/wfh-purge-all";
 import { sweepUnclaimedFiles } from "./db/files-sweep";
 import { fsBlobStore } from "./storage/fs-blob";
@@ -65,33 +66,31 @@ async function runJobs(cfg: Config): Promise<void> {
   }
 }
 
-async function purgeWfh(cfg: Config, db: Db): Promise<void> {
-  const owner = await openPg(cfg.migrateUrl, { max: 1 });
+async function purgeWfh(db: Db): Promise<void> {
   try {
-    const companies = await purgeAllCompanies(owner, db,
+    const companies = await purgeAllCompanies(db,
       { now: () => new Date() });
-    process.stdout.write(`${JSON.stringify({ event: "wfh-purged",
+    process.stdout.write(`${JSON.stringify({ event: "wfh-archived",
       companies })}\n`);
   } finally {
-    await owner.close();
     await db.close();
   }
 }
 
 async function sweepFiles(cfg: Config): Promise<void> {
-  if (cfg.jobsListUrl === null) {
-    throw new Error("JOBS_LIST_DATABASE_URL is required for sweep-files");
-  }
-  const list = await openPg(cfg.jobsListUrl, { max: 1 });
+  const db = await openPg(cfg.databaseUrl, { max: 2 });
   const owner = await openPg(cfg.migrateUrl, { max: 1 });
   try {
-    const removed = await sweepUnclaimedFiles({ list, owner,
+    await assertRuntimeRole(db);
+    const r = await sweepUnclaimedFiles({
+      companies: () => listCompanyIds(db), owner,
       blobs: fsBlobStore(cfg.receiptsDir), now: () => new Date(),
       olderThanHours: 24 });
     process.stdout.write(`${JSON.stringify({ event: "files-swept",
-      removed })}\n`);
+      archived: r.archived, failed: r.failed })}\n`);
+    if (r.failed.length > 0) process.exitCode = 1;
   } finally {
-    await list.close();
+    await db.close();
     await owner.close();
   }
 }
@@ -125,7 +124,8 @@ async function rotateKey(cfg: Config): Promise<void> {
 }
 
 async function main(argv: string[]): Promise<void> {
-  const cfg = loadStartConfig(process.env);
+  const cfg = loadStartConfig(process.env,
+    { allowJobsList: argv[2] === "rotate-master-key" });
   await runMigrations(cfg);
   if (argv[2] === "migrate") return;
   if (argv[2] === "sweep-files") return sweepFiles(cfg);
@@ -134,7 +134,7 @@ async function main(argv: string[]): Promise<void> {
   const db = await openPg(cfg.databaseUrl, { runtime: true,
     onIdleError: (l) => process.stdout.write(`${JSON.stringify(l)}\n`) });
   await assertRuntimeRole(db);
-  if (argv[2] === "purge-wfh") return purgeWfh(cfg, db);
+  if (argv[2] === "purge-wfh") return purgeWfh(db);
   const blobs = fsBlobStore(cfg.receiptsDir);
   const log = (line: Record<string, unknown>) =>
     process.stdout.write(`${JSON.stringify(line)}\n`);

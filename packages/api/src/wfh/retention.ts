@@ -21,30 +21,24 @@ export async function wfhCutoff(tx: Db, companyId: string, now: Date)
     : new Date(now.getTime() - days * 86_400_000).toISOString();
 }
 
-async function del(tx: Db, sql: string, args: unknown[]): Promise<number> {
-  return (await tx.query(`${sql} RETURNING 1`, args)).length;
-}
-
 /**
- * Deletes samples older than the cutoff and closed pauses that ended
- * before it (PDPL Art 5(7): kept no longer than needed). Audits the
- * three counts only, and only when something was deleted.
+ * Moves samples older than the cutoff and closed pauses that ended
+ * before it to the archive (PDPL Art 5(7): not kept in use longer than
+ * needed; LEDGER 24ak: never deleted). The database bounds the cutoff
+ * by its own clock. Audits the three counts only, and only when
+ * something was moved.
  */
 export async function purgeExpiredWfh(tx: Db, now: Date, companyId: string,
   actorUserId: string | null)
   : Promise<{ activity: number; locations: number; pauses: number }> {
   const cutoff = await wfhCutoff(tx, companyId, now);
   if (cutoff === null) return { activity: 0, locations: 0, pauses: 0 };
-  const args = [companyId, cutoff];
-  const out = {
-    activity: await del(tx, "DELETE FROM wfh_activity_minutes WHERE " +
-      "company_id = $1 AND at < $2", args),
-    locations: await del(tx, "DELETE FROM wfh_location_samples WHERE " +
-      "company_id = $1 AND at < $2", args),
-    // Closed pauses that ended, and open ones that started, before it.
-    pauses: await del(tx, "DELETE FROM wfh_pauses WHERE company_id = $1 " +
-      "AND coalesce(ended_at, started_at) < $2", args),
-  };
+  // Closed pauses that ended, and open ones that started, before it.
+  const [r] = await tx.query<{ activity: number; locations: number;
+    pauses: number }>("SELECT * FROM archive_wfh_data(NULL, $1, 'retention')",
+    [cutoff]);
+  const out = { activity: r?.activity ?? 0, locations: r?.locations ?? 0,
+    pauses: r?.pauses ?? 0 };
   if (out.activity + out.locations + out.pauses > 0) {
     await timeAudit(tx, { companyId, at: now.toISOString(), actorUserId,
       action: "wfh.purged", entityType: "wfh-data", entityId: null,

@@ -50,6 +50,8 @@ describe("wfh retention and erasure", () => {
     await as(s.employee, "GET", "/v1/wfh/me/status");
     expect(await count("wfh_activity_minutes")).toBe(0);
     expect(await count("wfh_location_samples")).toBe(0);
+    expect(await count("wfh_activity_minutes_archive")).toBe(10);
+    expect(await count("wfh_location_samples_archive")).toBe(1);
     const ev = await ctx.deps.db.query<{ data: Record<string, unknown> }>(
       "SELECT data FROM audit_events WHERE action = 'wfh.purged'");
     expect(ev.length).toBe(1);
@@ -85,11 +87,20 @@ describe("wfh retention and erasure", () => {
       { retentionDays: 60 });
     expect(await count("wfh_activity_minutes")).toBe(20);
     ctx.clock.now = new Date(first.getTime() + 31 * 86_400_000);
-    const n = await purgeAllCompanies(ctx.deps.db, ctx.deps.db, ctx.deps);
+    const n = await purgeAllCompanies(ctx.deps.db, ctx.deps);
     expect(n).toBe(2);
     const left = await ctx.deps.db.query<{ company_id: string }>(
       "SELECT company_id FROM wfh_activity_minutes");
     expect(left.length).toBe(10);
     for (const r of left) expect(r.company_id).toBe(other.companyId);
+    // The first company's rows were moved, not deleted.
+    const kept = await ctx.deps.db.query<{ company_id: string;
+      reason: string }>("SELECT company_id, reason FROM " +
+      "wfh_activity_minutes_archive");
+    expect(kept.length).toBe(10);
+    for (const r of kept) {
+      expect(r.company_id).toBe(s.companyId);
+      expect(r.reason).toBe("retention");
+    }
   });
 });
