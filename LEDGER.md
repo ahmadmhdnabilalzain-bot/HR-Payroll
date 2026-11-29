@@ -3216,3 +3216,17 @@ system needs a way to rectify and to say so.
   it is not urgent. The original run is never edited (24az).
 - To check with the bank or a lawyer, not decided here: whether an Other
   payment goes in a WPS salary file or by an ordinary transfer.
+
+## 24bc. Owner ruling: build the function, do not assume the bank (2026-11-29)
+
+Owner: do not assume scenarios. The bank and its details are not known
+yet. What matters is that the function is built and configurable; when the
+exact bank name and details arrive, the system is modified accordingly.
+
+- No work is started on the assumption of a particular bank, host, route
+  or contract. The WPS route stays a setting (required, excluded,
+  unconfirmed). One reported source says banks are excluded from WPS and
+  the owner expects every employer to go through it; both are handled by
+  the setting, and the question is open until the bank's facts are known.
+- The trust and procurement list (research 2026-11-29) is a reference,
+  not a work order. Items on it start only when the owner says so.
