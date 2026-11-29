@@ -26,7 +26,9 @@ WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY packages/api/package.json packages/api/
 COPY packages/contract/package.json packages/contract/
+COPY packages/demo-data/package.json packages/demo-data/
 COPY packages/engine/package.json packages/engine/
+COPY packages/monitor/package.json packages/monitor/
 COPY packages/tenant/package.json packages/tenant/
 COPY packages/wps/package.json packages/wps/
 COPY apps/web/package.json apps/web/
@@ -50,6 +52,7 @@ COPY packages/api/migrations packages/api/migrations
 COPY packages/api/tsconfig.json packages/api/
 COPY packages/contract/src packages/contract/src
 COPY packages/engine/src packages/engine/src
+COPY packages/monitor/src packages/monitor/src
 COPY packages/tenant/src packages/tenant/src
 COPY packages/tenant/layers packages/tenant/layers
 COPY packages/tenant/packs packages/tenant/packs
@@ -66,7 +69,7 @@ USER node
 EXPOSE 8787
 HEALTHCHECK --interval=15s --timeout=5s --start-period=30s --retries=3 \
   CMD ["node", "-e", "fetch('http://127.0.0.1:' + (process.env.PORT \
-|| 8787) + '/v1/health').then((r) => process.exit(r.ok ? 0 : 1), \
+|| 8787) + '/readyz').then((r) => process.exit(r.ok ? 0 : 1), \
 () => process.exit(1))"]
 ENTRYPOINT ["/app/deploy/entrypoint.sh"]
 CMD ["serve"]

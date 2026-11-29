@@ -14,8 +14,6 @@
  * role must be granted payroll_app by the operator:
  *   GRANT payroll_app TO <runtime role> WITH INHERIT FALSE, SET TRUE;
  */
-import { serve } from "@hono/node-server";
-import { createApp } from "./app";
 import { buildChannelPorts } from "./channels/wire";
 import { loadStartConfig, type Config } from "./config";
 import { MIGRATIONS_DIR, migrate } from "./db/migrate";
@@ -25,15 +23,13 @@ import { withTenant } from "./db/tenant";
 import type { Enter } from "./http/context";
 import { JOBS } from "./jobs/jobs";
 import { systemDeps } from "./deps";
-import { opsExtras, startConfiguredScheduler } from "./jobs/start";
 import { rotateMasterKey } from "./crypto/rotate";
-import { letterRenderer } from "./pdf/setup";
 import type { Db } from "./db/db";
 import { purgeAllCompanies } from "./db/wfh-purge-all";
 import { sweepUnclaimedFiles } from "./db/files-sweep";
 import { fsBlobStore } from "./storage/fs-blob";
-import { initServerMonitor } from "@payroll/monitor/node";
-import { buildSha, withHealth } from "./monitor/health";
+import { opsExtras } from "./jobs/start";
+import { openRuntimeDb, startServer } from "./start-server";
 
 async function runMigrations(cfg: Config): Promise<void> {
   const owner = await openPg(cfg.migrateUrl, { max: 1 });
@@ -131,33 +127,10 @@ async function main(argv: string[]): Promise<void> {
   if (argv[2] === "sweep-files") return sweepFiles(cfg);
   if (argv[2] === "jobs") return runJobs(cfg);
   if (argv[2] === "rotate-master-key") return rotateKey(cfg);
-  const db = await openPg(cfg.databaseUrl, { runtime: true,
-    onIdleError: (l) => process.stdout.write(`${JSON.stringify(l)}\n`) });
-  await assertRuntimeRole(db);
-  if (argv[2] === "purge-wfh") return purgeWfh(cfg, db);
-  const blobs = fsBlobStore(cfg.receiptsDir);
-  const log = (line: Record<string, unknown>) =>
-    process.stdout.write(`${JSON.stringify(line)}\n`);
-  const pdf = letterRenderer(cfg, log);
-  const deps = systemDeps(db, cfg.masterKey, blobs,
-    { channels: buildChannelPorts(cfg), pdf,
-      trustProxyHops: cfg.trustProxyHops,
-      signupEnabled: cfg.signupEnabled, ...opsExtras(cfg) });
-  const app = createApp(deps);
-  const scheduler = startConfiguredScheduler(cfg, deps, db);
-  const build = buildSha(process.env);
-  initServerMonitor({ MONITOR_RELEASE: build, ...process.env });
-  const served = withHealth(app, { db, build, now: () => Date.now() });
-  const server = serve({ fetch: served.fetch, port: cfg.port });
-  const stop = () => {
-    scheduler?.stop();
-    server.close();
-    void pdf.close().finally(() => process.exit(0));
-  };
-  process.once("SIGTERM", stop);
-  process.once("SIGINT", stop);
-  process.stdout.write(`${JSON.stringify({ event: "listening",
-    port: cfg.port })}\n`);
+  if (argv[2] === "purge-wfh") {
+    return purgeWfh(cfg, await openRuntimeDb(cfg));
+  }
+  await startServer(cfg);
 }
 
 main(process.argv).catch((err: unknown) => {
