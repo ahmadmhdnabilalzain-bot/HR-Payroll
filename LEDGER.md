@@ -3033,10 +3033,32 @@ Outside the folder (merge notes; each small):
   sub-tab row, and the text of the four new routes. Regenerate again
   after the merge.
 
-Not run: the full e2e suite; `blank-pages`, `no-dead-clicks`,
-`no-dead-bell` are listed in the final report with what was run.
-`audit-coverage` is not a test on this branch (nothing by that name was
-found); `tests/unit/payables-reflect.test.ts` checks that every
-state-changing action writes one audit line without an amount, IBAN or
-TRN and that a refused step writes none. Arabic is marked "needs native
-review" and was not read by a native speaker.
+- `e2e/blank-allow.ts`: one entry, `#/payables/bills [Waiting]` for hr
+  and gm (nothing waits until someone sends a bill; the 24w rule for
+  state-made lists).
+
+Tests and results (web, one worker, one browser, trace off):
+- Unit: the whole web suite, 207 files, 2165 passed, 1 skipped (on the
+  final tree; payables: `payables-rules` 22 incl.
+  table and fast-check properties for bill totals, VAT shares, batch
+  totals, paid once and the second-person rule; `payables-reflect` 14;
+  `payables-render` 20 incl. Hide amounts on every page; plus
+  kernel-registry, i18n, boundaries, leak-routes, tenant words).
+  `pnpm lines`, `pnpm typecheck` (all packages) and `pnpm lines:test`
+  pass.
+- E2E, against a build on a private port: `payables.spec.ts` (the walk:
+  supplier, bill, sign-off, batch, mark as paid, statement line, state in
+  every list, Hide amounts scan, IT turned away) passes; neighbours
+  `docread`, `audit-grows`, `smoke`, `seats`, `recon` pass; the
+  `blank-pages` and `no-dead-clicks` shards for hr and gm (and the three
+  other tenants for no-dead-clicks) and the hr/gm bell pass;
+  `golden-text` rewritten for hr and gm.
+- `leak-scan` for hr and gm fails on this branch for modules other than
+  this one (fleet plates, desk equity, documents, a people page: "Abu
+  Dhabi 9 AED" and "1550"); no line names a Payables route.
+- NOT run: the full e2e suite, the phone project, the leak-scan and
+  blank-pages for the other seats, Safari. `audit-coverage` is not a test
+  on this branch (nothing by that name was found); `payables-reflect`
+  checks that every state-changing action writes one audit line without an
+  amount, IBAN or TRN and that a refused step writes none. Arabic is
+  marked "needs native review" and was not read by a native speaker.
