@@ -4380,3 +4380,68 @@ private when the owner says.
 - Multi-currency: later, only if a client asks.
 - Leave salary in advance: employee submits a request before a vacation
   (like a salary advance); built as a feature, applied per client policy.
+
+## 24cd. The settlement document and the termination routes (29 Nov)
+
+Built from owner ruling 24cc. Research first, sourced and committed:
+`docs/research/2026-11-29-uae-exit-and-termination.md` (DL 33/2021 and
+Executive Regulation read in full on the day; u.ae and MOHRE pages;
+ILOE and the Savings Scheme). Nothing built claims that an ending, a
+letter or an amount is lawful; the steps stay "sign off / book / decline".
+
+- Settlement document (`apps/web/src/exitdocs/`, module `exitdocs`,
+  tab "Settlement document" on `Pay > Exit` and on
+  `Pay > Final settlements`). HR issues it from the computed settlement
+  (gratuity, unused leave, HR's other dues, the route's lines); it is a
+  snapshot, so what is signed stays on record. The person signs it (a
+  typed name matching their record and a tick that they have read it),
+  or HR records the signed paper copy, or records that it was not
+  signed. Every step has Undo and writes an audit line with no amount in
+  it. A document whose figures later move is shown as out of date and is
+  withdrawn and re-issued. The signature says the lines were read; it
+  is not a payment receipt (the existing `settle:` receipt paper stays).
+- The cancellation step ("Residence visa cancelled" in the leaver's
+  checklist) is locked in the UI until the live document is signed, and
+  says why. Only that item is locked; the other steps are free.
+- Masks: amounts are drawn by `<Money/>` and as PDF `{ fils }` cells in
+  a money column, so Hide amounts and the IT role mask the screen and
+  the file; no message, toast, audit line or file name holds an amount.
+  The PDF is English (the writer draws Latin text only).
+- Termination routes (engine `routeDues`, pure, 11 tests): resignation,
+  ended by the company with notice (this is the lack-of-performance
+  route: the law has no separate performance article), dismissal for
+  failing basic duties (Art 44(4): written investigation, two written
+  warnings of dismissal, a written reasoned decision), ended in
+  probation (Art 9, 14 days), closure (Art 42(7)), insolvency or
+  economic reasons (Art 42(8), ER 25). Gratuity and leave pay do not
+  change with the route (Art 51 has no exception).
+- Only these route lines are worked out: the warning allowance, the wage
+  for the notice days not served (Art 43(3)), paid by the company when
+  it ends the contract short, and in probation (Art 9(5)). An employee
+  who leaves short owes it, shown for information and NOT deducted (ER
+  29 does not list it). Notice-period wage is ordinary pay, not a
+  settlement line. Not worked out, shown as "Needs HR decision" or "Not
+  computed": notice pay on closure or insolvency, whether an Art 44
+  dismissal affects the gratuity, redundancy pay (no such payment found),
+  deductions, other dues, the Savings Scheme, unemployment insurance
+  (insurer-paid), and Art 47 compensation (a court figure).
+- The steps before a route are listed with their article; HR confirms
+  them, the system does not check them. Warnings on record for the
+  person are counted from the papers data. Lateness-to-warning ladders
+  are company policy (the law has none); they stay configuration.
+- Headline numbers unchanged: settlement 191,702.27 (a resignation adds
+  no line, asserted in `tests/unit/exitdocs.test.ts`), net 933,730.94.
+- Kernel: slice `exitdocs` (state `settleDocs`, `nextSettleDoc`; actions
+  `settle-doc-issue`, `-sign`, `-refuse`, `-withdraw`, `-undo`), added to
+  the ADDED lists of `kernel-registry.test.ts`. E2E: `exit-settlement`,
+  in the `resign` shard. Arabic: namespace `exitdoc`, parity with
+  English, marked as authored by Claude, not natively reviewed.
+- OPEN OWNER DECISIONS: (1) the daily rate for the notice allowance:
+  the law gives no divisor; 30 is assumed (as for the gratuity day) and
+  the screen says so; (2) whether the allowance may be deducted from an
+  employee who leaves short; (3) whether notice pay applies on closure
+  or insolvency; (4) whether the gratuity stays after an Art 44
+  dismissal; (5) which staff are on the Savings Scheme; (6) the
+  five-days-or-five-percent conflict for wage-deduction penalties is
+  not computed; (7) the cancellation lock is a screen rule: say if a
+  server-side rule is wanted.
