@@ -1,0 +1,95 @@
+import {
+  allocate,
+  AS_OF,
+  autoSchedule,
+  branchDef,
+  branchPay,
+  BRANCHES,
+  budgetOf,
+  buildShiftRoster,
+  checkPerson,
+  checkPlacement,
+  clock,
+  COVERAGE_RULES,
+  coverageGrid,
+  datesOf,
+  DEFAULT_SETTINGS,
+  dow,
+  dayWord,
+  employeeMap,
+  extraPay,
+  fileRows,
+  gapsOf,
+  gapWords,
+  holidayName,
+  hoursOf,
+  hoursText,
+  isWorkingDay,
+  loanDays,
+  monthChange,
+  mondayOf,
+  netMinutes,
+  PATTERNS,
+  PUBLISHED_UNTIL,
+  ROLE_WORD,
+  ROSTER_FROM,
+  ROSTER_WEEKS,
+  SEED_ASSIGNMENTS,
+  SEED_AWAY,
+  SEED_CLAIMS,
+  SEED_LOANS,
+  SEED_OPEN,
+  SEED_SWAPS,
+  shiftPeople,
+  shiftSlot,
+  SHIFTS,
+  suggest,
+  tieOut,
+  type DemoCompany,
+  type LeaveSpan,
+} from "@payroll/demo-data";
+import type { ShiftsData } from "./shifts-types";
+
+/** The Shifts view over the demo company (docs/specs/2026-11-29). */
+export function adaptShifts(c: DemoCompany): ShiftsData {
+  const people = shiftPeople(c);
+  const employees = employeeMap(c);
+  const leave: LeaveSpan[] = c.leaveRequests.filter((r) =>
+    r.status !== "rejected").map((r) => ({ employeeId: r.employeeId,
+    from: r.startDate, to: r.endDate, pending: r.status === "pending" }));
+  const pay = {
+    branches: () => branchPay(c), tie: () => tieOut(c),
+    file: () => fileRows(c), change: () => monthChange(c),
+    allocate: (loans: Parameters<typeof allocate>[1]) =>
+      allocate(c, loans), budgetOf,
+    loanDays: (l: { from: string; to: string }) => loanDays(l, 2026, 10),
+  };
+  return {
+    asOf: AS_OF, from: ROSTER_FROM, weeks: ROSTER_WEEKS,
+    publishedUntil: PUBLISHED_UNTIL, branches: BRANCHES,
+    branch: branchDef, people, employees, rules: COVERAGE_RULES,
+    roleWord: ROLE_WORD, shifts: SHIFTS, patterns: PATTERNS, leave,
+    seed: { assignments: SEED_ASSIGNMENTS, away: SEED_AWAY,
+      open: SEED_OPEN, claims: SEED_CLAIMS, swaps: SEED_SWAPS,
+      loans: SEED_LOANS },
+    holidayOn: holidayName, isWorkDay: isWorkingDay,
+    defaultSettings: () => DEFAULT_SETTINGS(ROSTER_FROM),
+    lib: {
+      build: (i) => buildShiftRoster({ people, from: ROSTER_FROM,
+        weeks: ROSTER_WEEKS, leave, holidayOn: holidayName,
+        isWorkDay: isWorkingDay, ...i }),
+      grid: (rows, dates) => coverageGrid(COVERAGE_RULES, rows, dates,
+        holidayName),
+      gaps: (g, over = false) => gapsOf(g, COVERAGE_RULES,
+        over ? "over" : "gap"),
+      gapWords, suggest, auto: autoSchedule, placement: checkPlacement,
+      checkPerson,
+      extraPay: (id, cells) => extraPay(employees.get(id)!, cells),
+      hours: (def, ramadan, date) => hoursText(def, ramadan, date),
+      netMinutes: (def, ramadan, date) =>
+        netMinutes(shiftSlot(def, ramadan, date)),
+      hoursOf, dayWord, hourWord: clock, mondayOf, dow, datesOf,
+    },
+    pay,
+  };
+}

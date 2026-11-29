@@ -262,6 +262,8 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     case "pro-move":
     case "pro-unmove":
     case "pro-set": return proAudit(a, s, d, make, who);
+    case "sh-do": return make(a.audit.action, "time", a.audit.subject,
+      a.audit.summary.replace("{who}", who));
     default: return isAppraisalAction(a)
       ? appraisalAudit(a, s, d, make, who) : null;
   }

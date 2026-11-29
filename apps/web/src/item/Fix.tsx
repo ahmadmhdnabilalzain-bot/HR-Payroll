@@ -12,6 +12,7 @@ import { RowAction } from "../people/expiry/Expiring";
 import { RowDecision } from "../ui/templates/RowDecision";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
+import { ShiftFix } from "../shifts/ShiftFix";
 import type { Fix, ItemModel } from "./types";
 import { nameOf } from "./util";
 import s from "./item.module.css";
@@ -36,6 +37,7 @@ export function FixPanel(p: { m: ItemModel }) {
     case "check": return <CheckFix f={f} />;
     case "task": return <div className={s.row}><DoneButton task={f.task} />
     </div>;
+    case "shift": return <ShiftFix item={f.item} id={f.id} />;
     case "steps": return null;
   }
 }

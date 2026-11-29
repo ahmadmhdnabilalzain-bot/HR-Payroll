@@ -234,6 +234,13 @@ import {
 } from "./pro-state";
 
 import {
+  SHIFTS_INITIAL,
+  reduceShifts,
+  type ShiftsAction,
+  type ShiftsSlice,
+} from "./shifts-state";
+
+import {
   RECON_INITIAL,
   reduceRecon,
   type ReconAction,
@@ -269,7 +276,7 @@ export interface DemoState
     SandboxSlice, ReferralSlice, AuditorSlice, FinishSlice, EsignSlice,
     BonusSlice, CommissionSlice, ChecksSlice, HiringSlice,
     PoliciesSlice, AsksSlice, TasksSlice, MessagesSlice,
-    ExpirySlice, ReconSlice, ItSlice, ProSlice, AppraisalSlice {
+    ExpirySlice, ReconSlice, ItSlice, ProSlice, AppraisalSlice, ShiftsSlice {
   role: Role;
   /** Someone picked a person on the sign-in screen (demo/sign-in.ts). */
   signedIn: boolean;
@@ -345,6 +352,7 @@ export type Action =
   | ItAction
   | ProAction
   | AppraisalAction
+  | ShiftsAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
   | { type: "notes-read"; ids: string[] }
@@ -384,6 +392,7 @@ export const INITIAL: DemoState = {
   ...IT_INITIAL,
   ...PRO_INITIAL,
   ...APPRAISAL_INITIAL,
+  ...SHIFTS_INITIAL,
   tasksDone: [], notesRead: [],
 };
 
@@ -656,6 +665,7 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "appr-proposal":
     case "appr-proposal-undo":
     case "appr-auto": return reduceAppraisal(s, a);
+    case "sh-do": return reduceShifts(s, a);
   }
 }
 
