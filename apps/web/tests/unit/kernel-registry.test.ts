@@ -1,0 +1,203 @@
+import { describe, expect, it } from "vitest";
+import * as demoData from "@payroll/demo-data";
+import { canonical, sha256 } from "@payroll/tenant";
+import { defineModule, slice } from "../../src/kernel/define";
+import { buildRegistry, registry } from "../../src/kernel/registry";
+import { buildUi, ui } from "../../src/kernel/ui";
+import { INITIAL } from "../../src/demo/state";
+import { SECTIONS } from "../../src/demo/route";
+import { ITEM_TYPES } from "../../src/item/href";
+import { ALL_AREAS } from "../../src/nav/areas";
+import { VIEWS } from "../../src/views";
+import { filesUnder, readWeb } from "../helpers/files";
+
+/**
+ * The module registry replaced six shared lists. The fixture holds what
+ * those lists said before (taken from the untouched code), so this
+ * proves the registered set equals today's set, in today's order.
+ */
+interface Today {
+  areas: [string, string, string][];
+  sections: string[];
+  views: string[];
+  itemTypes: string[];
+  fixKinds: string[];
+  reducers: Record<string, string>;
+  initialKeys: string[];
+  /** Per state key: the first 40 hex digits of the sha256 of its start
+   * value (a long text would not fit a line). */
+  initial: Record<string, string>;
+  auditCases: string[];
+  demoDataExports: string[];
+}
+const today: Today = JSON.parse(readWeb(
+  "tests/unit/fixtures/today-set.json"));
+
+const MODULES = filesUnder("src", [".ts"])
+  .filter((f) => f.endsWith("/module.ts"));
+
+describe("the registry equals today's lists", () => {
+  it("areas: same ids, same order", () => {
+    expect(ALL_AREAS.map((a) => [a.id, a.section, a.group]))
+      .toEqual(today.areas);
+  });
+
+  it("sections, in the same order", () => {
+    expect([...SECTIONS]).toEqual(today.sections);
+  });
+
+  it("views: the same sections have a view", () => {
+    expect(Object.keys(VIEWS).sort()).toEqual([...today.views].sort());
+  });
+
+  it("item kinds, in the same order, each with a resolver", () => {
+    expect([...ITEM_TYPES]).toEqual(today.itemTypes);
+    expect(Object.keys(registry().resolvers()).sort())
+      .toEqual([...today.itemTypes].sort());
+  });
+
+  it("fix kinds: the core ones and the modules' own", () => {
+    const kinds = new Set<string>();
+    for (const f of ["src/item/types.ts", ...MODULES]) {
+      for (const m of readWeb(f).matchAll(/\w+: \{ kind: "([\w-]+)"/g)) {
+        kinds.add(m[1] ?? "");
+      }
+    }
+    expect([...kinds].sort()).toEqual([...today.fixKinds].sort());
+    const panels = Object.keys(ui().fixes()).sort();
+    expect(panels).toEqual(["fleet", "intel", "okr", "rec", "shift"]);
+  });
+
+  it("reducers: every action type has the same reducer grouping", () => {
+    const reg = registry().slices();
+    expect([...reg.reducers.keys()].sort())
+      .toEqual(Object.keys(today.reducers).sort());
+    const group = (pairs: [string, string][]): string[] => {
+      const by = new Map<string, string[]>();
+      for (const [type, who] of pairs) {
+        by.set(who, [...(by.get(who) ?? []), type]);
+      }
+      return [...by.values()].map((v) => v.sort().join(",")).sort();
+    };
+    expect(group([...reg.reducers].map(([t, s]) => [t, s.id])))
+      .toEqual(group(Object.entries(today.reducers)));
+    expect(reg.list).toHaveLength(50);
+  });
+
+  it("the start state is the same", () => {
+    expect(Object.keys(INITIAL).sort()).toEqual([...today.initialKeys]
+      .sort());
+    const now = JSON.parse(JSON.stringify(INITIAL)) as Record<string,
+      unknown>;
+    const hashes = Object.fromEntries(Object.entries(now).map(([k, v]) =>
+      [k, sha256(canonical(v)).slice(0, 40)]));
+    expect(hashes).toEqual(today.initial);
+  });
+
+  it("audit: every case still has a writer, none has two", () => {
+    const text = readWeb("src/demo/audit-actions.ts");
+    const a = text.indexOf("export function auditFor");
+    const b = text.indexOf("const SANDBOX");
+    const switchCases = [...text.slice(a, b).matchAll(/case "([^"]+)":/g)]
+      .map((m) => m[1] ?? "");
+    const own = [...registry().audit().keys()];
+    expect(switchCases.filter((c) => own.includes(c))).toEqual([]);
+    const all = new Set([...switchCases, ...own]);
+    for (const c of today.auditCases) expect([c, all.has(c)])
+      .toEqual([c, true]);
+    // The appraisal writer also took the four request-chain types the
+    // old fallback (`appr-` prefix) sent to it; they write nothing.
+    const extra = [...all].filter((c) => !today.auditCases.includes(c));
+    expect(extra.every((c) => c.startsWith("appr-"))).toBe(true);
+  });
+
+  it("inbox: same providers, same order", () => {
+    const r = registry();
+    expect(r.notes().filter((n) => n.place === "main").map((n) => n.id))
+      .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
+        "tasks-swap", "appraisal", "fleet", "recruiting", "okr"]);
+    expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
+      .toEqual(["messages"]);
+    expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
+    expect(r.tasks().map((t) => t.id))
+      .toEqual(["hiring", "asks", "recruiting"]);
+  });
+
+  it("demo-data exports: the barrel is frozen", () => {
+    // A new data file is imported by its own path
+    // (`@payroll/demo-data/<file>`), never added to the barrel.
+    expect(Object.keys(demoData).sort()).toEqual(today.demoDataExports);
+  });
+});
+
+describe("the registry checks itself", () => {
+  it("every module is sound and nothing clashes", () => {
+    expect(() => registry().check()).not.toThrow();
+  });
+
+  it("module ids are the folder names", () => {
+    const ids = registry().modules.map((m) => m.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids.length).toBe(MODULES.length);
+  });
+
+  it("each module declares its types where it declares its data", () => {
+    for (const f of MODULES) {
+      const text = readWeb(f);
+      const list = (key: string): string[] => {
+        const m = new RegExp(`${key}: \\[([^\\]]*)\\]`).exec(text);
+        return [...(m?.[1] ?? "").matchAll(/"([\w-]+)"/g)]
+          .map((x) => x[1] ?? "");
+      };
+      for (const s of list("sections")) {
+        const re = new RegExp(`interface SectionMap \\{ "?${s}"?: true`);
+        expect([f, s, re.test(text)]).toEqual([f, s, true]);
+      }
+      for (const k of list("itemKinds")) {
+        const re = new RegExp(`interface ItemKindMap \\{ "?${k}"?: true`);
+        expect([f, k, re.test(text)]).toEqual([f, k, true]);
+      }
+    }
+  });
+
+  it("a duplicate is an error that names both owners", () => {
+    const two = (a: object, b: object) => buildRegistry([
+      defineModule({ id: "a", ...a }), defineModule({ id: "b", ...b })]);
+    expect(() => two({ sections: ["x"] }, { sections: ["x"] }).check())
+      .toThrow('section "x" is registered by both a and b');
+    expect(() => two({ itemKinds: ["k"] }, { itemKinds: ["k"] }).check())
+      .toThrow('item kind "k"');
+    const s = (id: string, t: string, key: string) => ({ slices: () => [
+      slice<{ type: string }>({ id, initial: { [key]: 1 },
+        types: { [t]: true }, reduce: (st) => st })] });
+    expect(() => two(s("s1", "go", "k1"), s("s2", "go", "k2")).check())
+      .toThrow('action type "go"');
+    expect(() => two(s("s1", "a1", "same"), s("s2", "a2", "same")).check())
+      .toThrow('state key "same"');
+    expect(() => buildRegistry([defineModule({ id: "a" }),
+      defineModule({ id: "a" })]).check()).toThrow("duplicate module id");
+  });
+
+  it("an item kind needs a resolver, and the reverse", () => {
+    expect(() => buildRegistry([defineModule({ id: "a",
+      itemKinds: ["k"] })]).check()).toThrow('"k" has no resolver');
+    expect(() => buildRegistry([defineModule({ id: "a",
+      resolvers: () => ({ k: () => null }) })]).check())
+      .toThrow('"k" is not a declared item kind');
+  });
+
+  it("a new module sorts after the existing ones, and costs no edit", () => {
+    const r = buildRegistry([...registry().modules, defineModule({
+      id: "zz-new", sections: ["zz"], areas: () => [{ group: "zz",
+        areas: [] }] })]);
+    expect(r.sections().slice(-1)).toEqual(["zz"]);
+    expect(r.sections().slice(0, today.sections.length))
+      .toEqual(today.sections);
+  });
+
+  it("a view or a fix panel registered twice is an error", () => {
+    const v = { views: () => ({ home: () => null }) };
+    expect(() => buildUi([{ id: "a", ...v }, { id: "b", ...v }]).views())
+      .toThrow('view "home" is registered by both a and b');
+  });
+});

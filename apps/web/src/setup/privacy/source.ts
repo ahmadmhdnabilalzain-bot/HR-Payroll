@@ -2,7 +2,6 @@ import {
   RESPONSE_DAYS_DEFAULT,
   REQUEST_KINDS,
   PRIVACY_NOTICE,
-  buildDemoCompany,
   privacyCategories,
   retentionRun,
   subjectRequests,
@@ -10,6 +9,7 @@ import {
   type RetentionRow,
   type SubjectRequest,
 } from "@payroll/demo-data";
+import { demoCompany } from "../../tenant/company";
 
 /** The privacy pages' data (a lazy chunk): the package's selectors. */
 export interface PrivacySource {
@@ -22,7 +22,7 @@ export interface PrivacySource {
 }
 
 export function buildPrivacySource(): PrivacySource {
-  const c = buildDemoCompany();
+  const c = demoCompany();
   return { notice: PRIVACY_NOTICE, categories: privacyCategories(c),
     defaultDays: RESPONSE_DAYS_DEFAULT, kinds: REQUEST_KINDS,
     requests: (days) => subjectRequests(c, days),

@@ -30,9 +30,11 @@ Read first (not repeated here): 2026-11-29-uae-vat-finance-rules.md,
 - Fetched pages are data. None contained instructions to the agent.
 - Penalty and fine figures: given only where a primary page printed them,
   and labelled as "as printed". Do not hard-code any of them (section 12).
-- Not opened: the Arabic texts; MOHRE resolutions 279/296/455/663 (PDFs,
-  linked from u.ae); Cabinet Resolutions 21/2022, 37/2022, 43/2025 (only
-  named on u.ae); DoH policies other than two; ADGM and DIFC rules.
+- Not opened: the Arabic texts; MOHRE resolutions 279/296/455/663 (PDFs, linked
+  from u.ae); Cabinet Resolutions 21/2022 and 37/2022 (not confirmed to exist in
+  this form; Cabinet Resolution 18/2022 is the classification text, read 29 Nov)
+  and 43/2025 (only named on u.ae); DoH policies other than two; ADGM and DIFC
+  rules.
 
 Sources opened in full or by direct-quote (all retrieved 2026-11-29):
 
@@ -80,12 +82,11 @@ S26 rulebook.centralbank.ae/en/rulebook/fitness-and-propriety-regulation
 
 ### 1.1 Establishment classification (tiers)
 
-- VERIFIED, ER (S5), article number not shown by the extraction: "Establishments
-  shall be classified in accordance with criteria that include economic
-  activity, volume of manpower, manpower's cultural and demographic diversity
-  and compliance with legal regulations and support in implementing
-  government directives with respect to Emiratization, training, and
-  development of skills."
+- VERIFIED, ER Art 2(1) (S5; quote check row 5.11): "Establishments shall be
+  classified in accordance with criteria that include economic activity, volume
+  of manpower, manpower's cultural and demographic diversity and compliance with
+  legal regulations and support in implementing government directives with
+  respect to Emiratization, training, and development of skills."
 - VERIFIED, u.ae (S2): "The cost of issuing and renewing a work permit ranges
   from AED 250 to AED 3,450, and it depends on the company's classification:
   A, B or C." "Companies with a history of violations and non-compliance will
@@ -93,21 +94,34 @@ S26 rulebook.centralbank.ae/en/rulebook/fitness-and-propriety-regulation
   companies' compliance with the UAE's labour law, the Wages Protection
   System, relevant MoHRE resolutions and directives ... and with the policy
   of promoting cultural and demographic diversity."
-- VERIFIED but HISTORICAL (S3, July 2019 news): an older scheme used
-  Category 1, Category 2 (levels A to D) and Category 3. Do not use it as
-  current. The 2022 scheme (Cabinet Resolution 21/2022, amended by 37/2022,
-  fee annexes are images) was NOT READ.
-- NOT FOUND: the numeric thresholds that put an establishment in A, B or C,
-  and the per-class fee table. Cabinet Resolution 37/2022 annexes are images
-  linked from u.ae; counsel or MOHRE must supply them.
-- VERIFIED (S17 Annex 1, step 4; Art preamble): on the eleventh day after
-  the wage due date, "in the event of a repeated violation within six
-  months", MOHRE applies the administrative fine under Cabinet Resolution
-  21/2020 and "Reclassifying the establishment into the Third Category in
-  accordance with ... Ministerial Resolution No. (209) of 2022". So a repeat
-  WPS delay is one input to the "third category" (Resolution 209/2022 text
-  NOT READ). The A/B/C of u.ae and the "Third Category" may be one scheme
-  under two names: NOT FOUND.
+- VERIFIED but HISTORICAL (S3, July 2019 news): an older scheme used Category 1,
+  Category 2 (levels A to D) and Category 3. Do not use it as current. The 2022
+  scheme is Cabinet Resolution 18/2022 (second pass LB8, read in full 29 Nov,
+  issued 14 Mar 2022, in force 1 Jun 2022); the earlier names "21/2022" and
+  "37/2022" were not confirmed (21/2020 is the fees resolution).
+- CHANGED 29 Nov (second pass LB8): Cabinet Resolution 18/2022
+  (https://uaelegislation.gov.ae/en/legislations/1558/download) has three
+  categories (first, second, third) with qualitative criteria, e.g. the first
+  category needs full compliance plus one of six criteria such as raising
+  Emiratisation "at a rate not less than 3 times the target"; the third is
+  non-commitment or proven violations. No size threshold, except Art 5 (50 or
+  more workers in a transitional period). "Class A, B, C" with numeric
+  thresholds does not exist in that text; the u.ae wording above is kept as
+  quoted (quote check row 8.13), and how the u.ae letters map to the categories
+  is NOT FOUND. Art 8: bank guarantee of "(3000) Dirhams for each worker or
+  insurance". The per-class fee table (Cabinet Resolution 21/2020 annex, MD
+  209/2022) was not read; the MOHRE press statement of 1 Jun 2022 (AED 250 first
+  category over two years, AED 1200 second, AED 3450 third) is not a fee
+  schedule: do not hard-code.
+- VERIFIED (S17 Annex 1, step 4; Art preamble): on the eleventh day after the
+  wage due date, "in the event of a repeated violation within six months", MOHRE
+  applies the administrative fine under Cabinet Resolution 21/2020 and
+  "Reclassifying the establishment into the Third Category in accordance with
+  ... Ministerial Resolution No. (209) of 2022". So a repeat WPS delay is one
+  input to the "third category" (Resolution 209/2022 text NOT READ). The A/B/C
+  of u.ae and the "Third Category" may be one scheme under two names: NOT FOUND
+  (the "Third Category" here is Ministerial Resolution 209/2022, second pass
+  LB8).
 - Requirement: store `mohre_class` (A/B/C), `class_source` and `as_of` per
   establishment as an input the user types or imports. Never compute the class.
   Never state a fee unless it comes from a dated, sourced fee table row.
@@ -145,11 +159,12 @@ S26 rulebook.centralbank.ae/en/rulebook/fitness-and-propriety-regulation
   establishments that fall short ... The contribution started at AED 6,000 in
   2022 for each position required to be filled by a UAE national and has
   since increased to AED 10,000 per month."
-- SECONDARY (teamed.global quoting WAM, search excerpt): half-year check
-  30 June (1 per cent), year-end (1 per cent); from 1 July 2026 AED 10,000
-  per month, AED 120,000 a year per unfilled position. The 12-month figure
-  is arithmetic on the monthly figure; the half-year split is SECONDARY.
-  The WAM article itself failed to load.
+- SECONDARY (teamed.global quoting WAM, search excerpt): half-year check 30 June
+  (1 per cent), year-end (1 per cent); from 1 July 2026 AED 10,000 per month
+  (quote check row 6.07: not re-fetched; the u.ae page gives AED 10,000 per
+  month with no date or half-year split), AED 120,000 a year per unfilled
+  position. The 12-month figure is arithmetic on the monthly figure; the
+  half-year split is SECONDARY. The WAM article itself failed to load.
 - VERIFIED (S1): 20 to 49 employees, 14 listed economic activities (includes
   "Financial and insurance activities"): one Emirati in 2024, one more in
   2025, "From the beginning of 2026, covered establishments must maintain the
@@ -195,10 +210,11 @@ Requirements for the what-if simulator (Emiratisation):
    present a headcount cut or reclassification as a way to avoid the target.
 5. Do not model Nafis payments to the employee as part of salary, and never
    let a what-if lower an Emirati's pay because of Nafis support (S1).
-6. Test ideas: 49 versus 50 headcount band flip; Emirati below AED 6,000
-   not counted (2026-11-25 note, from 1 July 2026); gap of zero gives zero;
-   reducing headcount below 50 shows the 43/2025 warning; unknown skilled
-   flag blocks the result.
+6. Test ideas: 49 versus 50 headcount band flip; Emirati below AED 6,000 not
+   counted (2026-11-25 note, from 1 July 2026; SECONDARY, the u.ae page states
+   the AED 6,000 minimum but not the 1 July 2026 date, quote check row 6.08);
+   gap of zero gives zero; reducing headcount below 50 shows the 43/2025
+   warning; unknown skilled flag blocks the result.
 
 ### 1.4 Banks and financial institutions (CBUAE track) [BANK-SPECIFIC]
 
@@ -216,9 +232,20 @@ Insurers: see section 15.3 for the insurance targets in the same release.
   five banks committing 1,700 hires for 2025 and 2026.
 - SECONDARY (peopleconnectglobal.com, Gulf News): March 2022 plan for 5,000
   managerial jobs in banking and insurance by 2026.
-- NOT FOUND: a CBUAE contribution or fine for missing the sector targets;
-  the legal instrument that makes 45 per cent binding on a single bank;
-  how the CBUAE counts "critical roles". Do not apply the MOHRE AED 10,000
+- CHANGED 29 Nov (second pass LB10): a CBUAE penalty regime exists. VERIFIED:
+  CBUAE Administrative and Financial Penalties for Emiratization Violations
+  Regulation, C 6/2025, effective 14/10/2025, In-Force
+(https://rulebook.centralbank.ae/en/rulebook/administrative-and-financial-penalties-emiratization-violations-regulation),
+  applying to licensed banks, financial institutions and insurers. Violations
+  are circumvention, fictitious Emiratisation, incorrect data, failure to
+  notify when a beneficiary stops working and unreported benefit changes
+  (Art 2, Schedule 1); Art 4: fictitious nationals "will not be counted";
+  Art 5.5: the CBUAE may reduce, waive, raise or instalment penalties. It
+  penalises circumvention and false data, not a missed percentage as such;
+  amounts are in Schedule 1 and are not copied. Its introduction says the
+  CBUAE collects "contributions". STILL NOT FOUND: contribution rates; the
+  legal instrument that makes 45 per cent binding on a single bank; how the
+  CBUAE counts "critical roles". Do not apply the MOHRE AED 10,000
   rule to a bank by assumption. Which regime a bank is under (MOHRE
   contribution, CBUAE supervisory target, or both) needs counsel or the bank.
 - Requirement: the simulator needs a `regime` switch per entity: `MOHRE_50`,
@@ -233,47 +260,53 @@ Insurers: see section 15.3 for the insurance targets in the same release.
 
 Earlier notes cover Arts 9, 43, 44, 51, 53. New reads below.
 
-- Unfair dismissal, VERIFIED (S4, extract lost the number; the 2026-11-26 note
-  places it at Art 47): "The termination of the Worker's service by the
-  Employer shall be unlawful if the termination of the Worker's service is
-  due to his filing a serious complaint to the Ministry or filing a case
-  against the Employer that has been proven to be true." The employer pays
-  "a fair compensation to the Worker estimated by the competent court".
-  "In all cases, the amount of compensation must not exceed the wage of the
-  Worker for a period of three (3) months, calculated according to the last
-  wage received thereby." It "shall not prejudice the right of the Worker to
-  the warning allowance and the end-of-service gratuity". Gratuity for a
-  foreign worker: "does not exceed two years' wage" (Art 51(6) in the earlier
-  note).
+- Unfair dismissal, VERIFIED (S4; Art 47, number confirmed 29 Nov, second pass
+  LB2 and quote check row 5.05): "The termination of the Worker's service by the
+  Employer shall be unlawful if the termination of the Worker's service is due
+  to his filing a serious complaint to the Ministry or filing a case against the
+  Employer that has been proven to be true." The employer pays "a fair
+  compensation to the Worker estimated by the competent court". "In all cases,
+  the amount of compensation must not exceed the wage of the Worker for a period
+  of three (3) months, calculated according to the last wage received thereby."
+  It "shall not prejudice the right of the Worker to the warning allowance and
+  the end-of-service gratuity". Gratuity for a foreign worker: "does not exceed
+  two years' wage" (Art 51(6) in the earlier note).
 - Important correction for a simulator: unlawfulness here is defined by
   retaliation for a proven complaint or case. The extract shows no general
   "arbitrary dismissal" head. So "three months cap" applies to that head. A
-  what-if must not call every termination "unfair" or compute a "dismissal
-  risk" from it. Whether other terminations can be unlawful: NOT FOUND in the
-  extract; the 2026-11-26 note read Art 44 (summary dismissal grounds) only
-  partly. Ask counsel.
+  what-if must not call every termination "unfair" or compute a "dismissal risk"
+  from it. Whether other terminations can be unlawful: NOT FOUND in the extract;
+  the 2026-11-26 note read Art 44 (summary dismissal grounds) only partly. Ask
+  counsel. Second pass LB2 (29 Nov): a text search of the full 46 pages for
+  "unlawful", "arbitrar" and "compensation" finds Art 47 as the only
+  unlawful-termination head (other compensation heads: warning allowance, work
+  injury, worker transfer); Art 44 (dismissal without warning, written
+  investigation) is the grounds list.
 - Final settlement, VERIFIED (S4): "within fourteen (14) days as of the date
   of the end of the contract, his wages and all other entitlements" (Art 53).
-- Individual disputes, VERIFIED (S4; heading "Individual Labor Disputes",
-  number lost in extraction): "The Ministry shall resolve the dispute by a
-  resolution whenever the value of the claim subject to the dispute does not
-  exceed the amount of (50,000) fifty thousand AED, or whenever the dispute
-  concerns the failure of either party to comply with the amicable settlement
-  resolution". A party may "file a case before the Competent Court of First
-  Instance ... within (15) fifteen working days from the date of notice or
-  announcement of the resolution. It shall decide on it within (30) thirty
-  working days". "During the course of the dispute, the Ministry may oblige
-  the Employer to continue paying the worker wages for a maximum period of
-  (2) months." A judicial-fee exemption heading exists; its text was not
-  extracted.
+- Individual disputes, VERIFIED (S4; Art 54 "Individual Labor Disputes", number
+  confirmed 29 Nov, second pass LB3 and quote check row 5.07, clauses 54(2),
+  (3), (5)): "The Ministry shall resolve the dispute by a resolution whenever
+  the value of the claim subject to the dispute does not exceed the amount of
+  (50,000) fifty thousand AED, or whenever the dispute concerns the failure of
+  either party to comply with the amicable settlement resolution". A party may
+  "file a case before the Competent Court of First Instance ... within (15)
+  fifteen working days from the date of notice or announcement of the
+  resolution. It shall decide on it within (30) thirty working days". "During
+  the course of the dispute, the Ministry may oblige the Employer to continue
+  paying the worker wages for a maximum period of (2) months." A judicial-fee
+  exemption heading exists; its text was not extracted.
 - ER Art 31, VERIFIED (S5): a dispute application goes to the Ministry which
   "take[s] what it deems necessary to resolve the dispute amicably"; if not
   achievable "the Ministry shall refer the dispute to the competent court
   within (14) Fourteen days as of the application date".
-- Conflict check: ER Art 31 (14-day referral, Cabinet Resolution 1/2022)
-  and the decree-law dispute article (AED 50,000 limit, 15 and 30 working
-  days) are both VERIFIED. A decree-law outranks an executive regulation
-  (inference). Which governs where they differ, and whether the ER wording
+- Conflict check: ER Art 31 (14-day referral, Cabinet Resolution 1/2022) and the
+  decree-law dispute article (AED 50,000 limit, 15 and 30 working days) are both
+  VERIFIED. Quote check 29 Nov (row 5.09): they may reconcile. DL 33 Art 54(4)
+  says that where an amicable settlement is not possible "within the period
+  specified by the Executive Regulation", outside the AED 50,000 track in 54(2),
+  the Ministry refers the dispute to court, and ER 31(2) sets that period at 14
+  days. Counsel to confirm (here, the advisor decision); whether the ER wording
   predates the 2024 amendment: NOT FOUND. Show both as "stated steps".
 - Wage cap on deductions from final pay: see section 6. The earlier note
   already records Art 25 and ER Art 29.
@@ -353,12 +386,12 @@ Requirements:
 
 ## 4. Remote work and cross-border (UAE only)
 
-- VERIFIED (S5, ER, article number not shown): "Remote work: the work is
-  performed wholly or partially outside the workplace and the connection
-  between the worker and the employer shall be electronic instead of the
-  physical presence – whether the work was parttime or fulltime." "The
-  Ministry may create other work models based on the requirements of the
-  labour market."
+- VERIFIED (S5, ER Art 5(1)(a) and 5(2); quote check row 5.10): "Remote work:
+  the work is performed wholly or partially outside the workplace and the
+  connection between the worker and the employer shall be electronic instead of
+  the physical presence – whether the work was parttime or fulltime." "The
+  Ministry may create other work models based on the requirements of the labour
+  market."
 - VERIFIED (S17, MD 340): WPS exclusion for "Foreign workers employed by
   foreign establishments or their branches within the UAE, who receive their
   wages outside the UAE, based on a request submitted by the establishment
@@ -373,14 +406,19 @@ Requirements:
   days abroad on remote work; any rule that a worker abroad needs a different
   permit. Do not research other countries (out of scope): a foreign
   tax or permanent establishment effect is not assessed here.
+- VERIFIED (quote check section 5.3): DL 33 Art 17(6) says that where a worker
+  "desires to perform his work remotely, whether from inside or outside the
+  State, and with the approval of the Employer, the Employer may stipulate
+  specific working hours". It is not a conflict with the NOT FOUND above, but it
+  is relevant to the cross-border tripwire.
 - Cybercrime decree-law (S20), Art 44 (verbatim list item): "Tracking,
   monitoring, revealing, transmitting, disclosing, copying or keeping the
-  geographic location data of third parties" is within an offence when done
-  "with the intention of invading the privacy ... without his consent in
-  cases other than those authorized by law". Penalty figures are printed on
-  the page; not repeated. A cross-border tripwire that tracks location
-  therefore needs consent or another lawful basis, and is better built from
-  declared travel than from device location.
+  geographic location data of third parties" (item 5, quote check row 8.19) is
+  within an offence when done "with the intention of invading the privacy ...
+  without his consent in cases other than those authorized by law". Penalty
+  figures are printed on the page; not repeated. A cross-border tripwire that
+  tracks location therefore needs consent or another lawful basis, and is better
+  built from declared travel than from device location.
 
 Requirements for the cross-border tripwire:
 1. Source of truth is a declared travel log, imported flights, or
@@ -418,9 +456,9 @@ to 19, 21 to 23). New checks today:
 - Retention: no fixed period in the PDPL.
 - Employee consent: "freely given" does not appear in the PDPL text (earlier
   note). The CBUAE Open Finance Regulation does require consent that is
-  "specific to the purpose ..., informed, unambiguous, and freely given"
-  (S11, Art 2.1), but that regulation governs financial customers, not
-  employer-employee data.
+  "specific to the purpose ..., informed, unambiguous, and freely given" (S11,
+  Art 22(2.1); quote check row 2.21), but that regulation governs financial
+  customers, not employer-employee data.
 
 CBUAE rules that touch a bank using analytics on its own employees:
 
@@ -459,10 +497,15 @@ Requirements:
 ## 6. Earned wage access (EWA) and salary advances
 
 - VERIFIED (S4, via 2026-11-26 note, Art 25(1)(a)): deductions allowed for
-  "recovering loans, within the maximum monthly deduction rate, after the
-  worker's written consent, without any interests". Art 25(1)(b): excess
-  payments, not above "twenty percent (20%) of the wage". Art 25(2):
-  multiple deductions never above "fifty percent (50%) of the wage".
+  "Recovering loans granted to the Worker, within the maximum monthly deduction
+  rate from the Worker's wage stipulated in this Article, after obtaining the
+  Worker's written consent, and without any interests" (full wording, quote
+  check row 5.02). Art 25(1)(b): excess payments, not above "twenty percent
+  (20%) of the wage". Art 25(2): multiple deductions never above "fifty percent
+  (50%) of the wage". Other Art 25 caps (second pass LB1, quote check row 5.04):
+  (f) violations "shall not exceed five percent (5%) of the wage"; (g)
+  court-judgment debts "shall not exceed a quarter of the wage" (more for
+  alimony); (h) damage "shall not exceed the wage of (5) five days per month".
 - VERIFIED (S14, CBUAE Decree-Law 6/2025, Art 61(1)): licensed financial
   activities include "Providing credit facilities of all types", "Providing
   funding facilities of all types", "Providing stored values services, retail
@@ -501,9 +544,11 @@ Requirements:
    deduction schedule" only. No vendor funds, no fee, no interest, no
    float.
 2. Written employee consent captured per advance with the repayment rate.
-3. Deduction engine caps: single recovery rule 20 per cent where the item is
-   an overpayment; 50 per cent overall; loan recovery within the "maximum
-   monthly deduction rate" (value NOT FOUND, configurable, empty by default).
+3. Deduction engine caps: 20 per cent only where the item is an overpayment; 5
+   per cent for violations, a quarter for court-judgment debts, five days' wage
+   a month for damage; 50 per cent overall (every Art 25 cap, not only 20 and
+   50); loan recovery within the "maximum monthly deduction rate" (value NOT
+   FOUND, configurable, empty by default).
 4. Anything funded by a third party is blocked behind a licence flag set by
    a human, with the licensed partner named.
 5. Test ideas: advance with interest field rejected; deductions summing above
@@ -542,9 +587,18 @@ Requirements:
 - Premium or quote rules for Abu Dhabi: the Healthcare Insurers Manual (48
   pages) was opened but the extraction returned only definitions. Approved
   plan lists, rating rules and broker conduct: NOT FOUND in what I read.
-- Employer deducting premium from salary: NOT FOUND in text read; the
-  Law 23/2005 text was not opened in full. Ask counsel before any premium
-  deduction feature.
+- Employer deducting premium from salary: CHANGED 29 Nov (second pass D4,
+  https://www.doh.gov.ae/-/media/0BE585B5E6814D81913697DD6E644C02.ashx, 106 pp,
+  direct-quote mode; article number NOT CAPTURED, unverified): "An Employer
+  shall be responsible for the cost of providing Basic Health Insurance Policies
+  to the Employee and Employee's dependents and shall not pass on the cost of
+  providing such policies, or any part thereof, to its Employees." The penalty
+  table lists "passing on part of the cost of the health insurance policy to the
+  Insured" with "a refund of the deducted amount". Basic policies only; the
+  employer duty covers "wife and three children under 18". Dubai (DHA) position:
+  secondary site only. DoH rules on employer sharing of data: PARTIAL (violation
+  20, confidentiality of the Insured's files; nothing specific to an employer or
+  HR vendor).
 
 Requirements for the insurance renewal engine:
 1. Ingest policy and claims data as aggregates: counts, cost by band, loss
@@ -576,8 +630,10 @@ Requirements for the insurance renewal engine:
   recording. It is conditioned on intent; read with counsel.
 - PDPL (earlier note): voice is a named identifier (Art 1); recordings need a
   basis; consent is withdrawable.
-- NOT FOUND: any UAE rule giving a general right to record calls at work
-  with notice only, and any TDRA statement on call-recording by employers.
+- NOT FOUND: any UAE rule giving a general right to record calls at work with
+  notice only, and any TDRA statement on call-recording by employers (TDRA pages
+  were not searched in the second pass, D3; Penal Code Art 431 is cited only by
+  a secondary guide and was not opened).
 
 Requirements:
 1. WhatsApp for HR is transactional by default (approvals, payslip ready,
@@ -598,6 +654,11 @@ Requirements:
 
 New reads from MD 340 of 2026 (S17, in force "as of June 1, 2026"):
 
+- NOTE (second pass LB6): the English item 10 "Banks and financial institutions"
+  sits under the English heading "Cases Excluded from Wage Protection System";
+  the Arabic signed text has the heading "excluded from the calculation" and
+  item 10 "البنوك والمصارف" (my reading: banks and banking institutions). The
+  Arabic prevails; insurers and finance companies are named in neither language.
 - VERIFIED: "All establishments registered with the Ministry shall pay the
   wages of their workers on the due date ... through the Wage Protection
   System approved by the Ministry, or any other systems adopted by the
@@ -652,8 +713,9 @@ Pre-flight validations to implement (rules are checks, not legal claims):
    reference; excluded employees are omitted from the SIF and from the 85
    per cent denominator only if the flag is evidenced.
 3. Month and year in one SIF only (2026-11-25 note).
-4. Net after deductions respects Art 25 caps (20 per cent, 50 per cent) and
-   shows the 85 per cent figure.
+4. Net after deductions respects every Art 25 cap (5 per cent violations, a
+   quarter court debts, five days damage, 20 per cent overpayments, 50 per cent
+   overall) and shows the 85 per cent figure.
 5. Delegate payroll: store the delegate and the MOHRE-notified date.
 6. Due date: first of the month; alert from day 2 (configurable). No
    hard-coded penalty days.
@@ -704,19 +766,19 @@ Requirements for the benefit reallocator:
 
 ### 11a. CBUAE Open Finance regulation
 
-- VERIFIED (S11): Circular 03/2025, "Issued on 10/7/2025 Status: In-Force".
-  It replaces C 7/2023 (marked Repealed; "effective from 15/4/2024").
-  Scope (Art 1 list as printed): deposits, payment accounts and services,
-  savings, cards, standing orders, direct debits, stored value, "credit,
-  loans and any other personal finance accounts and products", mortgages,
-  and "insurance products". Salary or payroll accounts are payment accounts
-  in effect; the list does not name payroll or employers.
-- Consent (Art 2): "specific to the purpose", "informed, unambiguous, and
-  freely given", "for each purpose in a manner that is clearly
-  distinguishable"; recurring consent valid "up to a maximum period of twelve
-  (12) months"; withdrawal "at any time and for any reason". Art 5: consent is
-  invalid if it covers "Personal Data that is not relevant or not limited to
-  what is necessary".
+- VERIFIED (S11): Circular 03/2025, "Issued on 10/7/2025 Status: In-Force". It
+  replaces C 7/2023 (marked Repealed; "effective from 15/4/2024"). Scope (Art 5
+  "Accounts and Products", list as printed; quote check row 2.20): deposits,
+  payment accounts and services, savings, cards, standing orders, direct debits,
+  stored value, "credit, loans and any other personal finance accounts and
+  products", mortgages, and "insurance products". Salary or payroll accounts are
+  payment accounts in effect; the list does not name payroll or employers.
+- Consent (Art 22 "Data Privacy and Consent", 22(2.1); quote check row 2.21):
+  "specific to the purpose", "informed, unambiguous, and freely given", "for
+  each purpose in a manner that is clearly distinguishable"; recurring consent
+  valid "up to a maximum period of twelve (12) months"; withdrawal "at any time
+  and for any reason". 22(5): consent is invalid if it covers "Personal Data
+  that is not relevant or not limited to what is necessary".
 - Art 61(1)(d) of DL 6/2025 (S14): "Providing open finance services" is a
   licensed activity. Who may access: licensed Open Finance Providers acting
   with user consent. Whether an employer or payroll vendor can be an
@@ -753,12 +815,13 @@ Requirements for the benefit reallocator:
 ### 11c. Ramadan and Eid announcements
 
 - VERIFIED (S19, MOHRE 12 Feb 2026): "MoHRE ... has announced a reduction of
-  normal working hours for private sector employees across the UAE by two
-  hours per day during the Holy Month of Ramadan." "Private sector companies
-  may implement flexible working arrangements or remote work within the
-  limits of the daily working hours set for the days of Ramadan". "This
-  decision is in implementation of the Implementing Regulations of Federal
-  Decree-Law No. 33 of 2021". Basis in the ER (S5): "The normal working
+  normal working hours for private sector employees across the UAE by two hours
+  per day during the Holy Month of Ramadan." "Private sector companies may
+  implement flexible working arrangements or remote work within the limits of
+  the daily working hours set for the days of Ramadan". "This decision is in
+  implementation of the Implementing Regulations of Federal Decree-Law No. 33 of
+  2021". Basis in the ER (S5, ER Art 15(2); DL 33 Art 17(4) leaves Ramadan hours
+  to the ER and Art 17(1) sets 8 hours a day, 48 a week): "The normal working
   hours shall be reduced by two hours during the holy month of Ramadan."
 - VERIFIED (MOHRE news list on S3 page): "2 and 3 December 2026 Declared as
   Official Holiday for the Private Sector" (13 Nov 2026 headline). Who
@@ -838,11 +901,11 @@ Requirements for the benefit reallocator:
   intercepting or recording communications without consent; reading content
   of private messages is the risk, logging file transfers on company systems
   is not named there. Counsel should confirm the line.
-- Copyright (S21): employer owns economic rights in a Work created in the
-  course of employment that is "related to activities or business of the
-  employer" or uses "the employer's ... information, tools ..." (employment
-  clause, article number lost; text quoted in substance). A Work "unrelated to
-  the employer's business" belongs to the employee.
+- Copyright (S21): employer owns economic rights in a Work created in the course
+  of employment that is "related to activities or business of the employer" or
+  uses "the employer's ... information, tools ..." (Art 28(2) and 28(3), quote
+  check row 8.22; text quoted in substance). A Work "unrelated to the employer's
+  business" belongs to the employee.
 - Labour law (earlier note): final dues within 14 days (Art 53); deductions
   for damage need the Art 25(1)(h) route; no wage may be withheld to force
   return of devices beyond Art 25.
@@ -856,13 +919,18 @@ Requirements for the benefit reallocator:
 - PDPL is not engaged by company postings that hold no personal data
   (inference; postings with recruiter names are personal data).
 - Copyright (S21): protected works include "databases and similar Works
-  identified by a resolution of the Minister"; compilations "shall enjoy the
-  protection should the compilation, arrangement or any effort therein be
-  classified as innovation". Copying a database for a single personal
-  non-commercial copy is excluded for databases except limited holder cases
-  ("Software, software applications and databases, except as indicated in
-  Clause (2)"). A separate sui generis database right: NOT FOUND in this text.
-  Website terms of the job board and contracts apply on top: not read.
+  identified by a resolution of the Minister"; CORRECTED 29 Nov (quote check row
+  8.23): the sentence "the compilation, arrangement or any effort therein ...
+  classified as innovation" closes Art 3 and refers to the unprotected
+  categories in Art 3(2) to (4) (official documents, news, public-domain works);
+  it does not extend database protection. Database protection rests on Art 2(2):
+  "Smart applications, software and software applications, databases and similar
+  Works identified by a resolution of the Minister". Copying a database for a
+  single personal non-commercial copy is excluded for databases except limited
+  holder cases ("Software, software applications and databases, except as
+  indicated in Clause (2)"). A separate sui generis database right: NOT FOUND in
+  this text. Website terms of the job board and contracts apply on top: not
+  read.
 - Requirement: use licensed feeds or user-supplied ranges; store derived
   statistics (median, count, source, date), not copied posting text; honour
   site terms and robots rules; keep the source URL. Test: raw posting text
@@ -906,7 +974,7 @@ counsel, X = do not build as framed.
 | Meeting cost | AC | Aggregate only; no recording (s8) |
 | Pay-equity simulator | AC | Aggregates; supports Nafis rule (s1.3) |
 | Time-to-productivity | AC | Aggregate; not an individual score |
-| Exit interviews | AC | Voluntary; mandatory for CBUAE posts (15.4) |
+| Exit interviews | AC | Voluntary; documented for CBUAE posts on one reading of F&P Art 10.5 (an interpretation, 15.4) |
 
 Notes on the first list:
 - [bank] marks a row whose answer changes if the client is a bank. The N
@@ -965,27 +1033,37 @@ Notes on the second list:
 
 ## 14. Questions for counsel and for MOHRE or the bank
 
-1. Which Emiratisation regime binds the bank client: MOHRE contribution,
-   CBUAE sector target, or both? Is there a CBUAE consequence for missing
-   45 per cent?
-2. Class A, B, C thresholds and the current fee annex (Cabinet Resolutions
-   21/2022 and 37/2022).
+1. Which Emiratisation regime binds the bank client: MOHRE contribution, CBUAE
+   sector target, or both? A CBUAE penalty regime exists (C 6/2025,
+   circumvention and false data); a consequence for missing 45 per cent as such
+   is NOT FOUND.
+2. Class A, B, C mapping and the current fee annex (Cabinet Resolution 18/2022
+   has no numeric thresholds; fee annex in Cabinet Resolution 21/2020 and MD
+   209/2022, not read).
 3. Whether any termination other than retaliation can be unlawful under DL 33
-   and what compensation applies (text beyond the Art 47 extract).
+   and what compensation applies (a full-text search of the 46 pages finds Art
+   47 as the only unlawful-termination head, second pass LB2).
 4. Whether an employer-funded advance with a vendor-run workflow needs any
    licence; whether a vendor-funded one is credit under Art 61(1)(b).
 5. Whether wages must go to the worker's own account; whether MD 340 exempts a
    bank's subsidiary payroll.
 6. Whether a payroll tool that only transmits a split or remittance
    instruction needs a payment-initiation licence.
-7. Employer duty to pay health premiums for family in Abu Dhabi; premium
-   deduction legality; DoH rules on broker quotes.
+7. Employer duty to pay health premiums for family in Abu Dhabi (found for Basic
+   policies, second pass D4, article number not captured); premium deduction
+   legality (the same text says the employer "shall not pass on" the cost of
+   Basic policies); DoH rules on broker quotes.
 8. Status of PDPL executive regulations and the new authority; DIFC and ADGM
    entities.
 9. Call recording consent standard in an HR setting.
-10. Transfer-pricing thresholds and VAT treatment of intercompany recharges.
-11. Does MD 340 Art 4(10) "Banks and financial institutions" cover an
-    insurer or Takaful company? Ask MOHRE in writing.
+10. Transfer-pricing thresholds (found, Ministerial Decision 97/2023 Art 2; see
+    the VAT note) and VAT treatment of intercompany recharges (disbursement
+    against reimbursement: FTA clarification VATP013 as reproduced at
+    solvefortax.com, PDF not opened, second pass V19).
+11. Does MD 340 Art 4(10) "Banks and financial institutions" cover an insurer or
+    Takaful company? The Arabic item 10 reads "البنوك والمصارف" (my reading:
+    banks and banking institutions); the English adds "financial institutions".
+    Ask MOHRE in writing.
 12. Whether the insurer's roles fall in CBUAE "Designated Functions" or
     "Material Risk Takers" lists (Attachment 1 to the Standards, not read).
 
@@ -994,8 +1072,10 @@ Notes on the second list:
 ### 15.1 Does MD 340 Art 4(10) cover insurers?
 
 - VERIFIED (S17, full text read): Art 4(10) is "Banks and financial
-  institutions". The resolution has Arts 1 to 8 and Annex 1 and contains no
-  definitions article, so neither term is defined there.
+  institutions" in the official English; the Arabic signed text has item 10
+  "البنوك والمصارف" under a heading that reads "excluded from the calculation"
+  (second pass LB6; my reading). The resolution has Arts 1 to 8 and Annex 1 and
+  contains no definitions article, so neither term is defined there.
 - VERIFIED vocabulary (S26, C 4/2024, in force from 31/10/2024): the CBUAE
   writes "Licensed Financial Institutions, Insurance Companies, Takaful
   Insurance Companies and Insurance-Related Professions (collectively,
@@ -1043,11 +1123,15 @@ Notes on the second list:
   - Effective date: "one month from the date of publication"; a non-compliant
     Company must give the CBUAE "within ninety (90) days" a compliance plan.
     The calendar date of publication was not extracted.
-- Not returned by the extractor (not proof of absence): the definitions of
-  "Confidential Data" and "Material Business Activity", and record-keeping
-  periods. So whether HR or payroll data is Confidential Data, and whether an
-  HR SaaS is a Material Business Activity, is open. The insurer assesses it
-  under 12.2(c); build as if the answer could be "yes".
+- CORRECTED 29 Nov (quote check row 2.15): both terms are defined on the page.
+  Art 1 item 10: "Confidential Data: Account or other data relating to a Company
+  customer..."; item 17: "Material Business Activity: An activity of the Company
+  that has the potential, if disrupted, to have a significant impact on the
+  Company's business operations or its ability to manage risks effectively." So
+  HR data is not Confidential Data as defined (the definition covers customer
+  data only); whether an HR SaaS is a Material Business Activity is still the
+  insurer's call under 12.2(c); build as if the answer could be "yes".
+  Record-keeping periods: see the second pass LB11 note in the VAT note, Q21.
 - Broker rules are separate and do not bind an insurer: Insurance Brokers'
   Regulation Art 15-1 (ten-year Personal Data records), Art 16-2 (data kept
   in the State), Art 17-4 (non-objection, 20 business days), Art 17-6 (no
@@ -1084,8 +1168,10 @@ Requirements (insurer tenant):
   insurers.
 - VERIFIED (S24 Art 2-6(f)): a broker applicant must submit a "training and
   Emiratization plan for UAE nationals".
-- NOT FOUND: a contribution or penalty tied to these sector targets; whether
-  MOHRE's AED 10,000 rule applies to an insurer.
+- NOT FOUND: a contribution rate tied to these sector targets; whether MOHRE's
+  AED 10,000 rule applies to an insurer. A CBUAE penalty regime for
+  circumvention and false data does exist and covers insurers (C 6/2025, section
+  1.4, second pass LB10).
 - Requirement: regime `CBUAE_SECTOR` applies to insurers too; the parameter
   `insurer_company` = 30 per cent by end 2026, editable, labelled "CBUAE
   sector target, not a legal quota for this company".
@@ -1094,24 +1180,33 @@ Requirements (insurer tenant):
 
 - VERIFIED (F&P Regulation C 4/2024): applies to Licensed Financial
   Institutions, Insurance Companies, Takaful Insurance Companies and
-  Insurance-Related Professions. Art 2.1: persons in specified positions
-  "must be authorised by the Central Bank ... and must demonstrate that they
-  are fit and proper", generally "members of the Board and Senior
-  Management, including the heads of Control Functions". Art 4.11: "In all
-  cases, a Licensee must obtain the non-objection of the Central Bank prior
-  to the termination, dismissal or removal of an Authorized Individual" (4.12
-  gives a route for serious misconduct, with immediate notice to the CBUAE).
-  Art 4.10: replace within the legal period or "ninety (90) days". Art 4.9:
-  no public announcement of appointments before authorisation. Art 5 (number not
-  shown by the extraction): Material Risk Takers assessed; reassessment "every
-  three (3) years or
-  prior to the renewal of the contract or reappointment". Art 9.5: keep CPD
-  records. Art 10.1: results confidential; "consent of the Person must be
-  obtained prior to sharing". Art 10.4: notify the CBUAE of a resignation or
-  retirement "no later than five (5) business days". Art 10.5: "A Licensee
-  must conduct an exit interview with an Authorised Person who has resigned
-  from their post ... documented and made available to the Central Bank,
-  upon request."
+  Insurance-Related Professions. Art 2.1: persons in specified positions "must
+  be authorised by the Central Bank ... and must demonstrate that they are fit
+  and proper", generally "members of the Board and Senior Management, including
+  the heads of Control Functions". Art 4.11: "In all cases, a Licensee must
+  obtain the non-objection of the Central Bank prior to the termination,
+  dismissal or removal of an Authorized Individual" (4.12 gives a route for
+  serious misconduct, with immediate notice to the CBUAE). Art 4.10: replace
+  within the legal period or "ninety (90) days". Art 4.9: no public announcement
+  of appointments before authorisation. CORRECTED 29 Nov (quote check row 2.10):
+  Art 5 only covers designating and assessing Material Risk Takers; the
+  reassessment is Art 6.5(b): "Regularly, and at a minimum, every three (3)years
+  or prior to the renewal of the contract or reappointment of the Person,
+  whichever is earlier". Art 6.5 also says the CBUAE "recommends that Authorised
+  Individuals undergo the Fit and Proper Process on an annual basis", and Art
+  4.8 requires CBUAE authorisation before reappointing or renewing an Authorized
+  Individual's contract (from the verification note, not re-opened here). Art
+  9.5: keep CPD records. Art 10.1: results confidential; "consent of the Person
+  must be obtained prior to sharing". Art 10.4: notify the CBUAE of a
+  resignation or retirement "immediately, but no later than five (5) business
+  days of the Licensee's receipt of the retirement or resignation notice" (the
+  clock starts at receipt of the notice; quote check row 2.12). Art 10.5: "A
+  Licensee must conduct an exit interview with an Authorised Person who has
+  resigned from their post ... documented and made available to the Central
+  Bank, upon request." Quote check row 2.13: the quote is verbatim but says
+  "Authorised Person", which Art 1 does not define (defined: Authorized
+  Individual, Material Risk Takers, Staff); applying Art 10.5 to Authorized
+  Individuals is an interpretation.
 - VERIFIED (S24): brokers need a CBUAE licence; a "Specialised Employee" is
   approved by the CBUAE for core brokerage; minimum experience (Art 5-3,
   5-4); 15 hours CPD a year (Art 5-6); fit and proper on a continuing basis
@@ -1131,9 +1226,11 @@ Requirements (HR register, insurer and bank):
    removal" (Art 4.11), the 4.12 exception, and the 5-business-day notice on
    resignation (Art 10.4). The termination date cannot be confirmed in the
    product until the non-objection reference is stored.
-3. Exit interview: mandatory and documented for an Authorised Individual who
-   resigns. The exit-interview feature needs a regulated mode (required,
-   stored, retrievable by the regulator), so "voluntary only" does not hold.
+3. Exit interview: documented for an Authorised Individual who resigns, on the
+   reading that Art 10.5's undefined "Authorised Person" means an Authorized
+   Individual (an interpretation, quote check row 2.13). The exit-interview
+   feature needs a regulated mode (required, stored, retrievable by the
+   regulator), so "voluntary only" does not hold.
 4. F&P files are confidential and shared only with consent or as UAE law
    requires: restrict to compliance and the head of HR.
 5. Test ideas: termination of an Authorised Individual without a

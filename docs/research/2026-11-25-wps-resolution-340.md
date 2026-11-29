@@ -1,7 +1,9 @@
 # WPS Resolution 340 of 2026 (summary, not verified)
 
 Researcher read snippets only. The resolution text was **not** read.
-No official PDF found. Everything here is `secondary` unless marked.
+Superseded 29 Nov (second pass LB7): an official English PDF and a signed
+Arabic text of the resolution exist and were read in full; see the 29 Nov
+notes. Everything below was written from snippets and is `secondary`.
 
 - Issued 12 May 2026, effective 1 June 2026. The researcher's brief said
   "Resolution 675 of 2022"; every source says 598 of 2022 was repealed.

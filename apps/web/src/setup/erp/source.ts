@@ -1,6 +1,5 @@
 import {
   accountMapping,
-  buildDemoCompany,
   costCentres,
   employeeSync,
   erpPages,
@@ -14,6 +13,7 @@ import {
   type SyncRow,
   type TeamsCard,
 } from "@payroll/demo-data";
+import { demoCompany } from "../../tenant/company";
 
 /** The ERP, ledger and Teams pages (a lazy chunk): package selectors. */
 export interface SetupErpSource {
@@ -29,7 +29,7 @@ export interface SetupErpSource {
 }
 
 export function buildSetupErpSource(): SetupErpSource {
-  const c = buildDemoCompany();
+  const c = demoCompany();
   const posting = postingPreview(c);
   return { pages: erpPages(c), mapping: accountMapping(),
     centres: costCentres(c), sync: employeeSync(c), posting,

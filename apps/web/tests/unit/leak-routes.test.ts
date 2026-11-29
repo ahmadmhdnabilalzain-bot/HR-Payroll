@@ -1,8 +1,10 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync }
+  from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildDemoData } from "../../src/demo/data/adapter";
 import { INITIAL, type Role } from "../../src/demo/state";
+import { registry } from "../../src/kernel/registry";
 import { areasFor, mayOpen, routeOf } from "../../src/nav/registry";
 import { GRANTS, type Seat } from "../../src/nav/seats";
 import { findMoney } from "../../src/ui/moneyScan";
@@ -17,49 +19,113 @@ const SEATS: { name: string; seat: Seat }[] = [
     .map((g) => ({ name: g.id,
       seat: { role: g.baseRole, grants: [g.id] } as Seat })),
 ];
-const FILE = resolve(process.cwd(), "e2e/leak-routes.json");
+/** One file per module (`core.json` for routes no area names). */
+const DIR = resolve(process.cwd(), "e2e/leak-routes.d");
 
 /** Every route a role may open: the registry's areas, plus a few
- * record pages that no area names, kept only if the guard lets in. */
-function routesOf(role: Seat): string[] {
+ * record pages that no area names, kept only if the guard lets in. The
+ * second part says which area gave the route (null: none did). */
+function routesOf(role: Seat): [string, string | null][] {
   const data = buildDemoData();
   const c = { data, state: { ...INITIAL, role: role.role,
     seatGrants: role.grants } };
   const hash = (s: string, rest: string[] = []): string =>
     "#/" + [s, ...rest].join("/");
-  const out = ["#/"];
+  const out: [string, string | null][] = [["#/", null]];
   for (const a of areasFor(role)) {
     const r = routeOf(a, c);
-    if (mayOpen(role, r)) out.push(hash(r.section, r.rest));
+    if (mayOpen(role, r)) out.push([hash(r.section, r.rest), a.id]);
   }
   const ids = data.employees().slice(0, 3).map((e) => e.id);
+  const extra: string[] = [];
   for (const id of ids) {
-    out.push(hash("people", [id]), hash("people", [id, "payslip"]),
+    extra.push(hash("people", [id]), hash("people", [id, "payslip"]),
       hash("pay-run", ["settlements", id]));
   }
-  out.push(hash("pay-run", ["fix"]), hash("reports", ["inspection", "room"]));
+  extra.push(hash("pay-run", ["fix"]),
+    hash("reports", ["inspection", "room"]));
   // Appraisals: the cycle's tabs and a review record (outcomes show pay).
   for (const tab of ["overview", "calibration", "outcomes", "reports"]) {
-    out.push(hash("people", ["growth", "appraisals", "cyc-2026-q4", tab]));
+    extra.push(hash("people", ["growth", "appraisals", "cyc-2026-q4",
+      tab]));
   }
-  out.push(hash("people", ["appraisal", "apr-cyc-2026-q4-emp-007"]));
-  return [...new Set(out)].filter((h) => {
+  extra.push(hash("people", ["appraisal", "apr-cyc-2026-q4-emp-007"]));
+  out.push(...extra.map((h): [string, string | null] => [h, null]));
+  const seen = new Set<string>();
+  return out.filter(([h]) => {
+    if (seen.has(h)) return false;
+    seen.add(h);
     const [section, ...rest] = h.replace(/^#\/?/, "").split("/");
     return h === "#/" || mayOpen(role, { section: section as never, rest });
   });
 }
 
-describe("the route list the leak scan walks", () => {
-  const now = Object.fromEntries(SEATS.map((x) => [x.name,
-    routesOf(x.seat)]));
+/** Area id to the module that registered it. */
+function ownerOfAreas(): Map<string, string> {
+  const owner = new Map<string, string>();
+  for (const m of registry().modules) {
+    for (const g of m.areas?.() ?? []) {
+      for (const a of g.areas) owner.set(a.id, m.id);
+    }
+  }
+  return owner;
+}
 
-  it("is up to date (LEAK_ROUTES_WRITE=1 rewrites e2e/leak-routes.json)",
+describe("the route list the leak scan walks", () => {
+  const pairs = Object.fromEntries(SEATS.map((x) => [x.name,
+    routesOf(x.seat)]));
+  const now = Object.fromEntries(Object.entries(pairs).map(([k, v]) =>
+    [k, v.map(([h]) => h)]));
+  const owner = ownerOfAreas();
+  /** Module id to seat to routes: each route sits in one file. */
+  const parts: Record<string, Record<string, string[]>> = {};
+  for (const [seat, list] of Object.entries(pairs)) {
+    for (const [h, area] of list) {
+      const m = area === null ? "core" : owner.get(area) ?? "core";
+      ((parts[m] ??= {})[seat] ??= []).push(h);
+    }
+  }
+
+  it("is up to date (LEAK_ROUTES_WRITE=1 rewrites e2e/leak-routes.d)",
     () => {
       if (process.env["LEAK_ROUTES_WRITE"] === "1") {
-        writeFileSync(FILE, JSON.stringify(now, null, 1) + "\n");
+        mkdirSync(DIR, { recursive: true });
+        for (const f of readdirSync(DIR)) rmSync(resolve(DIR, f));
+        for (const [m, p] of Object.entries(parts)) {
+          writeFileSync(resolve(DIR, `${m}.json`),
+            JSON.stringify(p, null, 1) + "\n");
+        }
       }
-      expect(JSON.parse(readFileSync(FILE, "utf8"))).toEqual(now);
+      expect(readdirSync(DIR).sort())
+        .toEqual(Object.keys(parts).map((m) => `${m}.json`).sort());
+      for (const [m, p] of Object.entries(parts)) {
+        expect(JSON.parse(readFileSync(resolve(DIR, `${m}.json`), "utf8")))
+          .toEqual(p);
+      }
     });
+
+  it("the files together hold exactly the routes of every seat", () => {
+    const union: Record<string, string[]> = {};
+    for (const f of readdirSync(DIR)) {
+      const p = JSON.parse(readFileSync(resolve(DIR, f), "utf8")) as
+        Record<string, string[]>;
+      for (const [seat, rs] of Object.entries(p)) {
+        union[seat] = [...(union[seat] ?? []), ...rs];
+      }
+    }
+    expect(Object.keys(union).sort()).toEqual(Object.keys(now).sort());
+    for (const seat of Object.keys(now)) {
+      expect([...(union[seat] ?? [])].sort()).toEqual([...(now[seat] ?? [])]
+        .sort());
+    }
+  });
+
+  it("each file is a module of the registry, or core", () => {
+    const ids = new Set(["core", ...registry().modules.map((m) => m.id)]);
+    for (const f of readdirSync(DIR)) {
+      expect([f, ids.has(f.replace(/\.json$/, ""))]).toEqual([f, true]);
+    }
+  });
 });
 
 describe("the shared money finder", () => {

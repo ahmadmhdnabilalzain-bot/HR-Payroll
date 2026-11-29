@@ -1,7 +1,6 @@
 import {
   bonusPlan,
   bonusTotals,
-  buildDemoCompany,
   commissionPlan,
   commissionTotals,
   type BonusPlan,
@@ -18,6 +17,7 @@ import {
   type ExplainRule,
   type Explanation,
 } from "../../components/explain/types";
+import { demoCompany } from "../../tenant/company";
 
 /**
  * The bonus run's and the commission statements' data (a lazy chunk):
@@ -54,7 +54,7 @@ const ROUND_RULE: ExplainRule = { text: "Each amount is rounded once, to " +
 citation: "Our own working, as we apply it" };
 
 export function buildVariableSource(): VariableSource {
-  const c = buildDemoCompany();
+  const c = demoCompany();
   const bonus = bonusPlan(c);
   const commission = commissionPlan(c);
   const scope = c.rulesScope;

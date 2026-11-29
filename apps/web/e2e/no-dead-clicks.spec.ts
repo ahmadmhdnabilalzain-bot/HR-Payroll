@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
-import routes from "./leak-routes.json" with { type: "json" };
+import { leakRoutes } from "./leak-routes";
+
+const routes = leakRoutes();
 
 /**
  * No dead clicks, for every role (laptop). Two blocks.
@@ -12,7 +14,7 @@ import routes from "./leak-routes.json" with { type: "json" };
  *    and its right, and a real click on the first must change the
  *    page (the hash, a sheet, a toast or a status line).
  * 2. Sweep: signed in as each role (localStorage signedIn), every route
- *    the role may open (leak-routes.json). Anything with a pointer
+ *    the role may open (leak-routes.d). Anything with a pointer
  *    cursor or `data-rowlink` must answer a real click; a row that
  *    names a person, a list whose other rows are links, and a card in a
  *    set of cards must reach a control. `data-static` marks the few

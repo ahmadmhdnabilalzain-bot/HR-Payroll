@@ -1,6 +1,5 @@
 import {
   boardPack,
-  buildDemoCompany,
   costByDepartment,
   departmentText,
   employerCostView,
@@ -34,6 +33,7 @@ import {
   money,
   type Explanation,
 } from "../../components/explain/types";
+import { demoCompany } from "../../tenant/company";
 
 /**
  * The owner brief, board pack, loans report and IT dashboard (a lazy
@@ -259,7 +259,7 @@ function docs(c: DemoCompany, id: string, title: string,
 }
 
 export function buildMoreSource(): MoreSource {
-  const c = buildDemoCompany();
+  const c = demoCompany();
   const brief = ownerBrief(c);
   const board = boardPack(c);
   return { brief, board, loans: loansReport(c), it: itDashboard(c),

@@ -1,5 +1,4 @@
 import {
-  buildDemoCompany,
   DRAFT_LABEL,
   NEXT_RUN_TEXT,
   referralLedger,
@@ -9,6 +8,7 @@ import {
   type ReferralStage,
   type ReferralSummary,
 } from "@payroll/demo-data";
+import { demoCompany } from "../../tenant/company";
 
 export type { ReferralRow, ReferralStage, ReferralSummary };
 export { DRAFT_LABEL, NEXT_RUN_TEXT, REFERRAL_TERMS };
@@ -20,6 +20,6 @@ export interface ReferralSource {
 }
 
 export function buildReferralSource(): ReferralSource {
-  const rows = referralLedger(buildDemoCompany());
+  const rows = referralLedger(demoCompany());
   return { rows, summary: (marked) => referralSummary(rows, marked) };
 }

@@ -1,7 +1,7 @@
 import type { Localized } from "../demo/data/types";
 import type { OpsSlice } from "../demo/intel-ops-state";
 import type { Role } from "../demo/state";
-import { hiddenAreaIds } from "../intel/ops/module";
+import { hiddenAreaIds } from "../intel/ops/ops-modules";
 
 /**
  * SEATS (LEDGER 24m, daily-work map section 3). The registry keeps five

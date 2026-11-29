@@ -38,6 +38,9 @@ importers:
       '@payroll/engine':
         specifier: workspace:*
         version: link:../../packages/engine
+      '@payroll/tenant':
+        specifier: workspace:*
+        version: link:../../packages/tenant
       '@payroll/time-client':
         specifier: workspace:*
         version: link:../../packages/time-client
@@ -176,6 +179,16 @@ importers:
         version: 22.20.7
 
   packages/engine:
+    dependencies:
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+
+  packages/tenant:
     dependencies:
       zod:
         specifier: 4.6.7

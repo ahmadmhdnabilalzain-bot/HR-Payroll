@@ -1,5 +1,5 @@
 import { checkClash, type ClashKind } from "./clash";
-import { enabled } from "./module";
+import { enabled } from "./ops-modules";
 import { clashRulesOf } from "./source";
 import { ClashNotes, useLiteOps } from "./ui";
 

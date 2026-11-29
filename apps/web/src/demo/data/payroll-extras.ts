@@ -1,7 +1,6 @@
 import {
   analyse,
   analysisDatasets,
-  buildDemoCompany,
   compareParallel,
   contractCheck,
   CUSTOM_FIELD_LIMITS,
@@ -22,6 +21,7 @@ import { money, type Explanation } from "../../components/explain/types";
 import { withIbans } from "./adapter";
 import { deptOf } from "./run-detail";
 import type { ExtrasSource } from "./payroll-extras-types";
+import { demoCompany } from "../../tenant/company";
 
 /**
  * WP16's half of the demo data: the package's payroll extras over the
@@ -58,7 +58,7 @@ function elementsExplain(r: ElementReport, scope: string): Explanation {
 }
 
 export function buildExtrasSource(): ExtrasSource {
-  const base = buildDemoCompany();
+  const base = demoCompany();
   const datasets = analysisDatasets(base);
   const elements = elementReport(base);
   const journals = new Map<string, PayrollJournal>();

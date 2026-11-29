@@ -8,7 +8,7 @@ import { ContractorsPage } from "./ContractorsPage";
 import { CreepPage } from "./CreepPage";
 import { Front } from "./Front";
 import { HousingPage } from "./HousingPage";
-import { enabled, moduleOf, offReason, type OpsModuleId } from "./module";
+import { enabled, moduleOf, offReason, type OpsModuleId } from "./ops-modules";
 import { OneOnOnePage } from "./OneOnOnePage";
 import { PpePage } from "./PpePage";
 import { RampPage } from "./RampPage";

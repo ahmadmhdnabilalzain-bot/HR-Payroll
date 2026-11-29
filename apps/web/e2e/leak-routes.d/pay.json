@@ -1,0 +1,68 @@
+{
+ "hr": [
+  "#/pay-run/runs",
+  "#/pay-run/off-cycle",
+  "#/pay-run/corrections",
+  "#/pay-run/revisions",
+  "#/pay-run/expenses",
+  "#/pay-run/fines",
+  "#/pay-run/deductions",
+  "#/pay-run/loans",
+  "#/pay-run/settlements",
+  "#/pay-run/groups",
+  "#/pay-run/elements",
+  "#/pay-run/gate",
+  "#/pay-run/gate/what-if",
+  "#/pay-run/gate/advice",
+  "#/pay-run/gate/holds",
+  "#/reports/elements",
+  "#/reports/journal",
+  "#/reports/analysis",
+  "#/reports/sign-offs",
+  "#/setup/migration/parallel",
+  "#/setup/migration/fields"
+ ],
+ "gm": [
+  "#/pay-run/runs",
+  "#/pay-run/off-cycle",
+  "#/pay-run/corrections",
+  "#/pay-run/revisions",
+  "#/pay-run/expenses",
+  "#/pay-run/fines",
+  "#/pay-run/deductions",
+  "#/pay-run/loans",
+  "#/pay-run/settlements",
+  "#/pay-run/groups",
+  "#/pay-run/elements",
+  "#/pay-run/gate",
+  "#/pay-run/gate/what-if",
+  "#/pay-run/gate/advice",
+  "#/pay-run/gate/holds",
+  "#/reports/elements",
+  "#/reports/journal",
+  "#/reports/analysis",
+  "#/reports/sign-offs",
+  "#/setup/migration/parallel",
+  "#/setup/migration/fields"
+ ],
+ "it": [
+  "#/pay-run/groups",
+  "#/pay-run/elements",
+  "#/setup/migration/fields"
+ ],
+ "finance_officer": [
+  "#/pay-run/expenses",
+  "#/pay-run/fines",
+  "#/pay-run/loans",
+  "#/reports/journal"
+ ],
+ "accountant": [
+  "#/pay-run/expenses",
+  "#/pay-run/fines",
+  "#/pay-run/loans",
+  "#/reports/journal"
+ ],
+ "fleet_manager": [
+  "#/pay-run/fines"
+ ]
+}

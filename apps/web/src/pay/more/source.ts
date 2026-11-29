@@ -1,5 +1,4 @@
 import {
-  buildDemoCompany,
   exitFlows,
   PRIOR_EVIDENCE,
   PRIOR_USE_NOTE,
@@ -7,6 +6,7 @@ import {
   type ExitFlow,
   type PriorEmploymentRow,
 } from "@payroll/demo-data";
+import { demoCompany } from "../../tenant/company";
 
 /** The Pay sweep's data (a lazy chunk): the package's selectors. */
 export interface PayMoreSource {
@@ -17,7 +17,7 @@ export interface PayMoreSource {
 }
 
 export function buildPayMoreSource(): PayMoreSource {
-  const c = buildDemoCompany();
+  const c = demoCompany();
   return { exits: exitFlows(c), prior: priorEmploymentRows(c),
     priorNote: PRIOR_USE_NOTE, evidence: PRIOR_EVIDENCE };
 }

@@ -10,22 +10,9 @@ import type { DemoState, Section } from "../../demo/state";
 import { approvalHref, approvalItems } from "../../demo/approvals";
 import { canSee, personFor } from "../../demo/time-off";
 import { areasFor, mayOpen, routeOf } from "../../nav/registry";
-import { hiringNotes, hiringTasks } from "../../people/hiring/model";
-import { askNotes, askTasks } from "../../asks/model";
-import { recruitingNotes, recruitingTasks } from "../../recruiting/tasks";
-import { itNotes } from "../../it/model";
-import { appraisalNotes } from "../../people/appraisal/notices";
-import { shiftNotes } from "../../shifts/notes";
-import { fleetNotes } from "../../fleet/work";
-import { messageNotes } from "../../messages/model";
-import { proNotes } from "../../pro/model";
-import { okrNotes } from "../../okr/notes";
 import type { AreaRoute, NavCtx } from "../../nav/types";
-import {
-  assignedInbox,
-  assignedNotes,
-  swapNotes,
-} from "../../tasks/model";
+import { registry } from "../../kernel/registry";
+import { assignedInbox } from "../../tasks/model";
 import { seatOf } from "../../nav/seats";
 
 /**
@@ -266,8 +253,7 @@ export function inboxTasks(d: DemoData, s: DemoState): InboxTask[] {
       ...itemLink(t, c, hrefOf("home", "tasks")) };
   });
   // Hiring tasks open the request itself and close when it moves on.
-  const hiring = [...hiringTasks(d, s), ...askTasks(d, s),
-    ...recruitingTasks(d, s)]
+  const hiring = registry().tasks().flatMap((p) => p.provide(d, s))
     .map((t): InboxTask => {
     const doneHere = s.tasksDone.includes(t.id);
     return { ...t, done: doneHere, doneHere, tone: doneHere ? "done"
@@ -296,22 +282,22 @@ export function inboxNotes(d: DemoData, s: DemoState): InboxNote[] {
   const c = { data: d, state: s };
   const run = runApprovalId(d);
   const held = approvalBlockedBy(d, s).length > 0;
-  const hiring = [...hiringNotes(d, s), ...askNotes(d, s),
-    ...itNotes(d, s), ...shiftNotes(d, s), ...assignedNotes(d, s),
-    ...swapNotes(d, s), ...appraisalNotes(d, s), ...fleetNotes(d, s),
-    ...recruitingNotes(d, s), ...okrNotes(d, s)]
+  // Modules add their own rows (kernel/define.ts `notes`, `tasks`).
+  const rows = (place: "lead" | "main") => registry().notes()
+    .filter((p) => p.place === place).flatMap((p) => p.provide(d, s))
     .map((n): InboxNote => ({ ...n, via: null,
       unread: !s.notesRead.includes(n.id) }));
+  const hiring = rows("main");
   const data = d.home.notifications(s.role).filter((n) => !(held &&
     n.source.kind === "approval" && n.source.id === run)).map((n) => ({
     ...n, ...itemLink(n, c, hrefOf("home")),
     unread: !n.read && !s.notesRead.includes(n.id) &&
       !(n.source.kind === "approval" &&
         s.decided[n.source.id] !== undefined) }));
-  const chats = messageNotes(d, s).map((n): InboxNote => ({ ...n,
-    via: null, unread: !s.notesRead.includes(n.id) }));
+  const chats = rows("lead");
+  const tail = registry().tailNotes().flatMap((p) => p.provide(d, s));
   // Newest first; a sort that keeps the data's own order on a tie.
-  return [...chats, ...data, ...hiring, ...proNotes(d, s)].sort((a, b) =>
+  return [...chats, ...data, ...hiring, ...tail].sort((a, b) =>
     b.createdOn.iso.localeCompare(a.createdOn.iso));
 }
 

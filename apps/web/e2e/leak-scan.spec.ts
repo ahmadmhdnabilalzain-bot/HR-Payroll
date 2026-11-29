@@ -1,13 +1,15 @@
 import { appendFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { findMoney } from "../src/ui/moneyScan";
-import routes from "./leak-routes.json" with { type: "json" };
+import { leakRoutes } from "./leak-routes";
+
+const routes = leakRoutes();
 
 /**
  * With "Hide amounts" on, no screen of any role may show a figure:
  * not in text, aria-labels, titles, SVG labels, the tab title, the
  * explain panel, the search palette or a toast. Walks every route
- * each role may open (leak-routes.json, kept honest by the unit test
+ * each role may open (e2e/leak-routes.d, kept honest by the unit test
  * tests/unit/leak-routes.test.ts) at 1440 x 900.
  */
 const ROLES = ["hr", "gm", "manager", "employee", "it", "finance_officer",
@@ -115,7 +117,7 @@ for (const role of ROLES) {
     await page.getByRole("heading", { level: 1 }).waitFor();
     await pickRole(page, role);
     const bad: string[] = [];
-    for (const hash of routes[role]) {
+    for (const hash of routes[role] ?? []) {
       if (process.env["LEAK_OUT"]) appendFileSync(
         `${process.env["LEAK_OUT"]}.prog`, `${Date.now()} ${role} ${hash}\n`);
       await page.evaluate((h) => { location.hash = h; }, hash);
@@ -163,7 +165,7 @@ for (const role of ROLES) {
       await page.getByRole("heading", { level: 1 }).waitFor();
       await pickRole(page, role);
       const bad: string[] = [];
-      for (const hash of routes[role]) {
+      for (const hash of routes[role] ?? []) {
         await page.evaluate((h) => { location.hash = h; }, hash);
         await page.waitForTimeout(120);
         if (process.env["LEAK_OUT"]) appendFileSync(

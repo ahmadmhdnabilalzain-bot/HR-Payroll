@@ -146,7 +146,9 @@ export const payrun = {
   allChecked: "Every check is marked reviewed.",
 
   payTitle: "Pay",
-  paySub: "The salary file to upload to the bank under the Wage " +
+  paySub: "The salary file to upload to {payrollBank}.",
+  /** For a tenant whose salary file route is WPS (payroll.wps). */
+  paySubWps: "The salary file to upload to {payrollBank} under the Wage " +
     "Protection System.",
   fileLabel: "Salary file",
   fileMeta: "{count} people · {bank} · dated {date}",
@@ -155,7 +157,8 @@ export const payrun = {
   fileHeadline: "Salary file for {count} people, {amount}, to {bank}, " +
     "dated {date}",
   draft: "Draft: the file is final once the General manager signs off.",
-  ready: "Ready to upload to {bank}. Not confirmed by MOHRE or a bank " +
+  ready: "Ready to upload to {bank}. Not confirmed by a bank test.",
+  readyWps: "Ready to upload to {bank}. Not confirmed by MOHRE or a bank " +
     "test.",
   download: "Download salary file",
   summaryPdf: "Download summary PDF",

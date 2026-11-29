@@ -4,16 +4,12 @@ import {
   settlementsToSend,
   waitingOf,
 } from "../../pay/derive";
-import { loadPay, payIfLoaded } from "../../pay/load";
+import { payIfLoaded } from "../../pay/load";
 import type { Area, NavCtx } from "../types";
 
 /** WP6: owned by its package builder (navigation map, section 7). */
 
 const HR_GM = ["hr", "gm"] as const;
-
-// The pay records load beside the entry chunk, so counts that read
-// them show once the panel is first opened.
-void loadPay();
 
 /** A count over the loaded records; null (no count) until they load. */
 const withPay = (f: (c: NavCtx, v: NonNullable<ReturnType<

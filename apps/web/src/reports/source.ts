@@ -3,7 +3,6 @@ import {
   auditEvents,
   auditRows,
   auditRowsOf,
-  buildDemoCompany,
   DEMO_LABELS,
   employeeById,
   HISTORY_SICK,
@@ -36,6 +35,7 @@ import type {
   ReportsSource,
   VarianceView,
 } from "./types";
+import { demoCompany } from "../tenant/company";
 
 /**
  * The only report file that imports the package (a lazy chunk, beside
@@ -218,7 +218,7 @@ function leavePeople(c: DemoCompany): LeavePerson[] {
 }
 
 export function buildReportsSource(): ReportsSource {
-  const c = buildDemoCompany();
+  const c = demoCompany();
   const events = auditEvents(c);
   const people = leavePeople(c);
   const active = people.filter((p) => p.annualTaken + p.sickDays +

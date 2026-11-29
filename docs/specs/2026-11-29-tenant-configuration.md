@@ -1085,3 +1085,35 @@ Risk: Arabic copy for the words map is unreviewed and stays hidden.
 Biggest risk overall: step 5 (seed generators) is large and carries
 vocabulary that a reader will judge as the product; each profile needs a
 domain read before it is shown to a prospect.
+
+## 11. Build status (29 Nov 2026, the serial kernel)
+
+Built, with the files: the audit and its ratchet (step 0:
+`scripts/audit-tenant-words.mjs`, `.test.mjs`, `tenant-words.baseline.json`;
+counts by package, not the per-file allow list of 6); the `@payroll/tenant`
+package (step 1: config schema, pack format and digest, layer merge with
+locks and provenance, diff, dry run, module manifest checks, base and sector
+layers, the Zarqan pack); the module registry (steps 8 and 13 for the shared
+lists: `apps/web/src/kernel`, a `module.ts` and `module.ui.tsx` per module);
+the tenant words, the salary-file route as a setting and its web gating
+(steps 3 and 9, web side: `apps/web/src/tenant`); migrations 2001 to 2010 and
+the isolation tests (step 11, part 1).
+
+Differences from the text above, on purpose:
+
+- 2006: the kind of a file is the prefix of `attached_to` and the existing
+  check already accepts `brand`, so there was nothing to widen; 2006 adds a
+  constraint that a brand asset is a PNG or JPEG of at most 1 MB.
+- 2007: the role CHECK is replaced by a name pattern; which roles exist is
+  decided by `tenant_role_grants` in the application (open question Q5).
+- 2010: every existing company is backfilled as `sme` (the route `required`,
+  as the API already requires the WPS settings), version 1, digest
+  `backfill`. 2011 and 2012 stay reserved and have no file.
+- The salary-file words for Arabic are carried by `wordsAr`, a second words
+  map (the English words are not valid inside Arabic text).
+- The ratchet counts words per package; it does not list files.
+
+Not built: step 2 beyond the Zarqan pack (no Najma, Mirsal or Dana pack),
+steps 4 to 7 (seed generators, words migration, module flags), step 9 outside
+the web (engine, API, `Company.wps` nullable), step 12 (apply, rollback,
+review, sandbox services), the route sweep of 4.2 c, the JSON Schema file.

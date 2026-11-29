@@ -5,7 +5,7 @@ const at = (...rest: string[]) => ({ section: "intel" as const, rest });
 
 /**
  * The intelligence and operations pack (docs/specs/2026-11-29-intel-
- * ops.md). Every area belongs to a module (intel/ops/module.ts); a
+ * ops.md). Every area belongs to a module (intel/ops/ops-modules.ts); a
  * module the company has switched off hides its areas (seat.hidden).
  * No count: nothing here is a decision in the approvals inbox, so
  * "Waiting for a decision" never moves. The IT manager sees none of the
