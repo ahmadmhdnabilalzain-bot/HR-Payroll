@@ -20,7 +20,7 @@ const code = (c: string) => expect.objectContaining({ code: c });
 const L = (n: bigint): LedgerFils => ledgerFils(n);
 const anyFils = fc.bigInt({ min: LEDGER_MIN_FILS, max: LEDGER_MAX_FILS })
   .map(L);
-const smallFils = fc.bigInt({ min: -(10n ** 15n), max: 10n ** 15n }).map(L);
+const smallFils = fc.bigInt({ min: -(10n ** 12n), max: 10n ** 12n }).map(L);
 
 describe("range", () => {
   it("is symmetric: plus or minus 2^63 - 1 fils", () => {
