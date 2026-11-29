@@ -1,3 +1,4 @@
+import { ResignBadge } from "../resign/Status";
 import { detailsFor } from "../demo/people-overlay";
 import { EquipmentSection } from "../it/Equipment";
 import { AppraisalHistory } from "./appraisal/TrendChart";
@@ -134,6 +135,7 @@ export function Profile(q: { id: string; view?: string | undefined }) {
                 <span className={p.status} data-tone={statusTone(x)}>
                   {statusLong(x, t, lang)}
                 </span>)}
+              <ResignBadge id={x.id} />
             </>}
             meta={<ReportsToLine id={x.id} />}
             actions={<Actions person={x} />} />

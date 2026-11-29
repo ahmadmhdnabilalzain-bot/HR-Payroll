@@ -5,6 +5,10 @@ import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList, KeyValues } from "../../ui/templates";
+import { useLocale } from "../../i18n/LocaleProvider";
+import { Decide } from "../../resign/Decide";
+import { rowHref, rowsOf, statusText, type Row as Res }
+  from "../../resign/model";
 import { dayText } from "../words";
 import { Dot } from "./Dot";
 import { useActor } from "./view";
@@ -41,25 +45,39 @@ interface Row {
   lastDay: string;
   state: "ended" | "waiting";
   mine: boolean;
+  /** The resignation row behind it (session endings), for its steps. */
+  res?: Res;
 }
 
 /**
  * End employment (P16): resignations on record, and a sheet to record
- * a new one. A new resignation goes to the General manager; until then
- * it says it is waiting, and can be withdrawn.
+ * a new one. A new resignation goes to the General manager, who signs
+ * it off (resign/); until then it says it is waiting, and can be
+ * withdrawn. Resignations employees sent and HR accepted are listed
+ * here too, in the same words, and open their own record.
  */
 export function Endings() {
   const { data, state, dispatch } = useDemo();
   const actor = useActor();
   const toast = useToast();
+  const { t } = useLocale();
   const [open, setOpen] = useState(false);
+  const made = rowsOf(data, state);
   const staff = data.people.people().filter((x) => x.status === "active" ||
     x.status === "probation");
   const gm = data.people.person(data.people.personas().gmId);
   const rows: Row[] = [
-    ...state.newEndings.map((n): Row => ({ id: n.id,
-      employeeId: n.employeeId, lastDay: n.lastDay, state: "waiting",
-      name: data.people.person(n.employeeId)?.name.en ?? "", mine: true })),
+    ...state.newEndings.map((n): Row => {
+      const res = made.find((x) => x.id === n.id);
+      return { id: n.id, employeeId: n.employeeId, lastDay: n.lastDay,
+        state: "waiting", mine: true,
+        name: data.people.person(n.employeeId)?.name.en ?? "",
+        ...(res === undefined ? {} : { res }) };
+    }),
+    ...made.filter((x) => x.source === "employee" &&
+      x.progress.phase === "accepted").map((x): Row => ({ id: x.id,
+      employeeId: x.employeeId, name: x.name, lastDay: x.lastDay,
+      state: "ended", mine: false, res: x })),
     ...data.moves.endings().map((e): Row => ({ id: e.employeeId,
       employeeId: e.employeeId, name: e.personName,
       lastDay: e.lastWorkingDay.iso, state: "ended", mine: false }))];
@@ -68,7 +86,8 @@ export function Endings() {
       <FilterList title="End employment" rows={rows}
         lede="Resignations on record, and one more to record."
         rowKey={(r) => r.id} searchText={(r) => r.name}
-        rowHref={(r) => r.mine ? NO_LINK
+        rowHref={(r) => r.mine ? NO_LINK : r.res !== undefined
+          ? rowHref(r.res)
           : hrefOf("people", "moves", "leavers", r.employeeId)}
         columns={[
           { key: "n", label: "Person", render: (r) => r.name },
@@ -76,12 +95,20 @@ export function Endings() {
             render: (r) => dayText(r.lastDay, "en") },
           { key: "s", label: "Status", end: true, render: (r) => r.mine ? (
             <span className={s.itemAct}>
-              <Dot tone="warn">Waiting for {gm?.name.en}</Dot>
-              <button type="button" className={`${b.btn} ${b.quiet}`}
-                onClick={() => {
-                  dispatch({ type: "ending-undo", id: r.id });
-                  toast.show(`${r.name}: resignation withdrawn`);
-                }}>Withdraw</button>
+              <Dot tone={r.res?.progress.phase === "accepted" ? "ok"
+                : r.res?.progress.phase === "declined" ? "neutral"
+                  : "warn"}>{r.res === undefined
+                ? `Waiting for ${gm?.name.en}`
+                : statusText(data, r.res, t)}</Dot>
+              {r.res !== undefined && <Decide row={r.res} />}
+              {(r.res === undefined || r.res.progress.marks.length === 0) &&
+                (
+                  <button type="button" className={`${b.btn} ${b.quiet}`}
+                    onClick={() => {
+                      dispatch({ type: "ending-undo", id: r.id });
+                      toast.show(`${r.name}: resignation withdrawn`);
+                    }}>Withdraw</button>
+                )}
             </span>
           ) : <Dot tone="neutral">On record</Dot> }]}
         empty="No resignations on record."
@@ -107,7 +134,8 @@ export function Endings() {
           if (last <= data.moves.asOf) {
             return "The last working day must be after today.";
           }
-          if (rows.some((r) => r.employeeId === who)) {
+          if (rows.some((r) => r.employeeId === who) || made.some((x) =>
+            x.employeeId === who && x.progress.phase === "waiting")) {
             return "A resignation is already on record for this person.";
           }
           dispatch({ type: "ending-new", draft: { employeeId: who,

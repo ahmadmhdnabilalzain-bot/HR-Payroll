@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { settlementLabel, settlementTotal } from "../../demo/figures";
 import { hrefOf } from "../../demo/route";
+import { useLocale } from "../../i18n/LocaleProvider";
+import { sessionExits } from "../../resign/exits";
 import { useDemo } from "../../demo/state";
 import { itemsNow } from "../../people/moves/view";
 import { Checklist } from "../../people/moves/Checklist";
@@ -17,9 +19,15 @@ import type { PayMoreSource } from "./source";
 type Flow = PayMoreSource["exits"][number];
 const LIST = hrefOf("pay-run", "more", "exit");
 
-/** R34: people leaving, each with one flow from resignation to pay. */
+/**
+ * R34: people leaving, each with one flow from resignation to pay.
+ * People whose resignation was accepted in the session (resign/) join
+ * the seeded leaver; they have no checklist or settlement figure yet.
+ */
 export function ExitList() {
-  const { exits } = usePayMore();
+  const { data, state } = useDemo();
+  const seeded = usePayMore().exits;
+  const exits = [...seeded, ...sessionExits(data, state, seeded)];
   return (
     <FilterList title="People leaving"
       lede={"One flow from resignation to the final payment, with the " +
@@ -40,8 +48,10 @@ export function ExitList() {
 
 /** One person's exit: steps, flags and the settlement. */
 export function ExitRecord(p: { id: string }) {
-  const { exits } = usePayMore();
-  const flow = exits.find((x) => x.employeeId === p.id);
+  const { data, state } = useDemo();
+  const seeded = usePayMore().exits;
+  const flow = [...seeded, ...sessionExits(data, state, seeded)]
+    .find((x) => x.employeeId === p.id);
   if (flow === undefined) {
     return <NotFound what="exit flow" back={{ label: "People leaving",
       href: LIST }} />;
@@ -90,15 +100,17 @@ function Flow(p: { flow: Flow }) {
     f.employeeId);
   const l = data.moves.leavers().find((x) => x.employeeId === f.employeeId);
   const [tab, setTab] = useState("steps");
+  const onRecord = l !== undefined;
+  const { t } = useLocale();
   return (
     <RecordTabs title={f.name} lede={`${f.jobText}. ${f.noticeText}.`}
       back={{ label: "People leaving", href: LIST }} tab={tab} onTab={setTab}
-      actions={(
+      actions={onRecord ? (
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("pay-run", "settlements", f.employeeId)}>
           Open the settlement
         </a>
-      )}
+      ) : undefined}
       stats={[
         { label: "Last day", value: f.lastDay },
         { label: "Pay by", value: f.payBy },
@@ -109,11 +121,11 @@ function Flow(p: { flow: Flow }) {
       ]}
       tabs={[
         { id: "steps", label: "Steps", render: () => l === undefined
-          ? <p className={s.muted}>No steps are recorded.</p>
+          ? <p className={s.muted}>{t("resign.noSteps")}</p>
           : <Checklist listId={l.id} items={l.items} subject={f.name} /> },
         { id: "flags", label: "To check", render: () => <Flags flow={f} /> },
-        { id: "settlement", label: "Settlement", render: () =>
-          l === undefined ? null : <Settlement leaver={l} /> },
+        ...(l === undefined ? [] : [{ id: "settlement",
+          label: "Settlement", render: () => <Settlement leaver={l} /> }]),
       ]} />
   );
 }

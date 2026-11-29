@@ -12,10 +12,12 @@ import { payfx } from "./payfx";
 import { payrun } from "./payrun";
 import { people } from "./people";
 import { reports } from "./reports";
+import { resign } from "./resign";
 import { shell } from "./shell";
 import { timeoff } from "./timeoff";
 import { tpl } from "./tpl";
 import { welcome } from "./welcome";
 
 export const ar: ArOf<EnCatalog> = { common, errors, shell, home,
-  people, timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome };
+  people, timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome,
+  resign };

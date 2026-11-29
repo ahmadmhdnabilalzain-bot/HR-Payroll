@@ -61,21 +61,23 @@ const ADDED = {
   areas: ["commissions.statements", "commissions.clawbacks",
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
-    ...LABOUR_AREAS],
-  sections: ["commissions", "regulated-roles", "labour"],
-  itemKinds: ["agent-statement", "regulated-role", "labour"],
-  fixKinds: ["commissions", "regrole"],
+    ...LABOUR_AREAS, "me.resign"],
+  sections: ["commissions", "regulated-roles", "labour", "resign"],
+  itemKinds: ["agent-statement", "regulated-role", "labour", "resign"],
+  fixKinds: ["commissions", "regrole", "resign"],
   reducers: ["agentcom-prepare", "agentcom-unprepare", "agentcom-decide",
     "agentcom-undecide", "agentcom-book", "agentcom-unbook",
     "regrole-signoff", "regrole-unsign", "agentcom-setting",
     "agentcom-setting-undo", "regrole-list", "regrole-list-undo",
-    "labour-log", "labour-unlog"],
+    "labour-log", "labour-unlog", "resign-new", "resign-mark",
+    "resign-unmark"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
   stateKeys: ["agentMonths", "regRoleSignoffs", "agentSettings",
-    "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour"],
-  slices: 3,
+    "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
+    "resignations", "resignMarks", "nextResign"],
+  slices: 4,
 };
 
 /**
@@ -129,7 +131,7 @@ describe("the registry equals today's lists", () => {
       ...ADDED.fixKinds].sort());
     const panels = Object.keys(ui().fixes()).sort();
     expect(panels).toEqual(["commissions", "fleet", "intel", "okr", "rec",
-      "regrole", "shift"]);
+      "regrole", "resign", "shift"]);
   });
 
   it("reducers: every action type has the same reducer grouping", () => {
@@ -189,13 +191,13 @@ describe("the registry equals today's lists", () => {
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, after the legacy ones, by id.
         "pay", "people-expiry", "people-more", "people-requests",
-        "timeoff"]);
+        "resign", "timeoff"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
       .toEqual(["hiring", "asks", "recruiting", "pay", "people-expiry",
-        "people-more"]);
+        "people-more", "resign"]);
   });
 
   it("demo-data exports: the barrel is frozen", () => {

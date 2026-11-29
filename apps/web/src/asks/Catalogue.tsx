@@ -1,3 +1,4 @@
+import { ResignCard } from "../resign/Status";
 import { useState } from "react";
 import type { RequestGroup } from "../demo/data/signing-types";
 import { hrefOf } from "../demo/route";
@@ -75,6 +76,8 @@ export function Catalogue() {
       })}
       {shown.length === 0 && (
         <p className={s.muted}>No request matches those words.</p>)}
+      {(want === "" || "resignation notice leaving".includes(want)) &&
+        <ResignCard />}
       <section className={s.group} aria-labelledby="ask-mine">
         <h2 id="ask-mine" className={s.groupTitle}>Your requests</h2>
         {mine.length === 0 ? (

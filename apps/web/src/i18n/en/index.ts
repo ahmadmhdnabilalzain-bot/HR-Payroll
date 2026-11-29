@@ -8,6 +8,7 @@ import { payfx } from "./payfx";
 import { payrun } from "./payrun";
 import { people } from "./people";
 import { reports } from "./reports";
+import { resign } from "./resign";
 import { shell } from "./shell";
 import { timeoff } from "./timeoff";
 import { tpl } from "./tpl";
@@ -15,6 +16,7 @@ import { welcome } from "./welcome";
 
 /** The English catalog; the Arabic one is typed from it. */
 export const en = { common, errors, shell, home, people,
-  timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome };
+  timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome,
+  resign };
 
 export type EnCatalog = typeof en;
