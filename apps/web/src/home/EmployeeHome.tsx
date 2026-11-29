@@ -11,6 +11,7 @@ import {
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
+import { ClockCard } from "../clock/ClockCard";
 import { Inbox } from "./inbox/Inbox";
 import { RequestSheet } from "../timeoff/RequestSheet";
 import { RequestList } from "./RequestList";
@@ -67,6 +68,7 @@ export function EmployeeHome() {
             onClick={() => setAsking(true)}>{t("home.requestLeave")}</button>
         </section>
       </div>
+      <ClockCard />
       <nav className={s.card} aria-label={t("inbox.todayAtWork")}>
         <h2 className={s.label}>{t("inbox.todayAtWork")}</h2>
         <a className={`${b.btn} ${b.secondary}`}

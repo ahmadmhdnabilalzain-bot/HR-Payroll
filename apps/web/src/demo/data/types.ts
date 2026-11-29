@@ -5,6 +5,7 @@ import type { HomeData } from "./home-types";
 import type { PeopleData } from "./people-types";
 import type { SafetyData } from "./safety-types";
 import type { RequestsData } from "./requests-types";
+import type { ClockData } from "./clock-types";
 import type { FilesData } from "./files-types";
 import type { FinishData } from "./finish-types";
 import type { MoreData } from "./more-types";
@@ -186,6 +187,8 @@ export interface DemoData {
   requests: RequestsData;
   /** Exit interviews, signatures, files, leave pay (files-types.ts). */
   files: FilesData;
+  /** Employee clock-in: sites, policy, reasons, shift (clock-types.ts). */
+  clock: ClockData;
   /** Hiring, joining and leaving (moves-types.ts). */
   moves: MovesData;
   /** Home and Me: tasks, notices, the IT view (home-types.ts). */

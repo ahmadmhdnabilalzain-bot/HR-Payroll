@@ -1798,3 +1798,54 @@ Spec: `docs/specs/2026-11-29-okr.md`. Status: demo scene.
 - **Chairman.** One tile on Company status (`okr/summary.ts`).
 - **Honest limits.** In-memory demo; the seed has nobody on leave today,
   so the "owner away" reason is unit-tested only; no Arabic.
+
+## Employee clock-in (src/clock, demo/clock-state.ts)
+
+Routes: `#/me/clock` (also the card on the employee Home and a one-tap
+button on phones), `#/me/attendance` (month, hours, overtime, fixes),
+`#/time-off/clock-log` (HR, the General manager, managers). Alerts open
+`#/item/clock-alert/<late|missing|away|gap>:<employee>:<date>`.
+
+- **What is captured, and what is not.** At clock-in and clock-out only:
+  one still from the live front camera (time and site burned in) and
+  one location fix. That is a record taken at the moment the person
+  acts. It is NOT screen capture, NOT keystroke logging and NOT
+  continuous location: the work-from-home decisions (no screenshots, no
+  keystrokes, location once an hour only after notice and consent,
+  category-level activity) are unchanged. Breaks take nothing.
+- **Tenant setting** (`clockSetting`, to be registered in the tenant
+  configuration registry of LEDGER 24m when its spec lands): off, photo,
+  or photo and location; a retention period is required to turn it on;
+  who may open a photo (HR only, HR and GM, HR and line manager). On
+  for the demo company only; a real tenant starts OFF.
+- **Live camera only.** `getUserMedia` on the front camera; no file
+  input, no gallery. The video is `playsinline` and `muted` (iPhone
+  Safari). Refused or no camera: the clock-in still records, with a
+  reason from a list and a flag for HR.
+- **No dead end.** Photo, place, notice, camera: any of them missing
+  still clocks in. Clock-in never depends on the photo.
+- **No identity claim.** The sheet says the photo is a record a person
+  reviews and proves nothing about who someone is. No face matching.
+- **Who sees what.** Employee: own. Manager: team in/late summaries and
+  the site's name, never a distance or coordinates. HR: exceptions
+  (away from site, no photo or place) and, by default, photos. IT:
+  nothing. Every photo opening is audited (`time.clock-photo-viewed`).
+  Photos never go into the store, the audit text, CSV, Excel or PDF:
+  they sit behind `FileServicePort` (clock/ports.ts), whose browser
+  adapter holds them in this tab's memory only. The real adapter is
+  the encrypted file service, not the document viewer.
+- **Time.** The demo uses the demo clock (a select under "Demo
+  controls") and says so on the sheet; the real product uses the
+  server's time. A capture made offline is marked "device time" until
+  sent. Offline is simulated by the "Online" tick under Demo controls.
+- **Notice wording is provisional** (not reviewed by counsel). Counsel
+  questions: is a clock-in photo biometric or sensitive data; does
+  consent hold when the employer requires it; which retention fits the
+  purpose. Law references in docs/legal/register.md (L01 to L04).
+- **Pay.** Clock data never reaches the October run (cut-off 22 Oct):
+  extra time after a shift becomes a claim for the next open run and
+  waits for a decision. Tests in `tests/unit/clock.test.ts` and
+  `packages/demo-data/tests/clock.test.ts` hold the headline figures.
+- **E2E.** `e2e/clock.spec.ts` starts Chromium with
+  `--use-fake-device-for-media-stream --use-fake-ui-for-media-stream`
+  and grants camera and geolocation at a set position; no real face.

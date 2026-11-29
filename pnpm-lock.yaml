@@ -38,6 +38,9 @@ importers:
       '@payroll/engine':
         specifier: workspace:*
         version: link:../../packages/engine
+      '@payroll/time-client':
+        specifier: workspace:*
+        version: link:../../packages/time-client
       '@payroll/wps':
         specifier: workspace:*
         version: link:../../packages/wps

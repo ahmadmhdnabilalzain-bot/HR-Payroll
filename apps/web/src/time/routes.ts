@@ -20,4 +20,5 @@ export const SLUG_ROLES: Record<string, readonly Role[]> = {
   today: WATCH, "team-today": TEAM, schedules: TEAM, tasks: TEAM,
   // Shifts and branch pay (docs/specs/2026-11-29-shifts-branches.md).
   shifts: TEAM,
+  "clock-log": TEAM,
 };

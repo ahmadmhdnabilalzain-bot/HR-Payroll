@@ -13,6 +13,7 @@ import { proAudit } from "./pro-audit";
 import { fleetAudit } from "../fleet/audit";
 import { recAudit } from "../recruiting/audit";
 import { okrAudit } from "../okr/audit";
+import { clockAudit } from "./clock-audit";
 import type { SandboxDraftSpec } from "./sandbox-state";
 import type { Action, DemoState } from "./state";
 import { personFor } from "./time-off";
@@ -274,6 +275,12 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     case "pro-set": return proAudit(a, s, d, make, who);
     case "sh-do": return make(a.audit.action, "time", a.audit.subject,
       a.audit.summary.replace("{who}", who));
+    case "clock-consent":
+    case "clock-consent-withdraw":
+    case "clock-event":
+    case "clock-undo":
+    case "clock-setting":
+    case "clock-photo-view": return clockAudit(a, s, d, make, who);
     default: return isAppraisalAction(a)
       ? appraisalAudit(a, s, d, make, who) : null;
   }

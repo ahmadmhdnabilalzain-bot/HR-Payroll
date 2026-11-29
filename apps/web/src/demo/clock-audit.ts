@@ -1,0 +1,55 @@
+import type { AuditAddition } from "./audit-state";
+import type { ClockAction } from "./clock-state";
+import type { DemoData } from "./data/types";
+import type { DemoState } from "./state";
+
+type Make = (action: string, area: AuditAddition["area"],
+  subject: AuditAddition["subject"], summary: string) => AuditAddition;
+
+const WORD = { in: "clocked in", out: "clocked out",
+  "break-start": "started a break", "break-end": "ended a break" } as const;
+
+/**
+ * The audit line for each clock step: an event, an undo, the answer to
+ * the notice, a change of the company's setting and every look at a
+ * photo. Names a person and a site; never a coordinate, a picture, or
+ * the text of a reason.
+ */
+export function clockAudit(a: ClockAction, s: DemoState, d: DemoData,
+  make: Make, who: string): AuditAddition | null {
+  const name = (id: string): string => d.employee(id).name.en;
+  const emp = (id: string): AuditAddition["subject"] =>
+    ({ kind: "employee", id, label: name(id), personId: id });
+  switch (a.type) {
+    case "clock-event": {
+      const d0 = a.draft;
+      const at = d0.placeName !== null ? ` at ${d0.placeName}`
+        : d0.away ? ", away from a site" : "";
+      return make(`time.clock-${d0.kind}`, "time", emp(d0.employeeId),
+        `${name(d0.employeeId)} ${WORD[d0.kind]}${at}.`);
+    }
+    case "clock-undo": {
+      const e = s.clockEvents.find((x) => x.id === a.id);
+      return e === undefined ? null : make("time.clock-undone", "time",
+        emp(e.employeeId), `${name(e.employeeId)} took back a clock ` +
+        "event.");
+    }
+    case "clock-consent": return make("time.clock-notice", "time",
+      emp(a.employeeId), `${name(a.employeeId)} ${a.agreed
+        ? "agreed to" : "declined"} the clock-in notice.`);
+    case "clock-consent-withdraw": return make("time.clock-withdrawn",
+      "time", emp(a.employeeId), `${name(a.employeeId)} withdrew ` +
+      "agreement to the clock-in photo.");
+    case "clock-setting": return make("time.clock-setting", "time",
+      { kind: "setting", id: "clock", label: "Clock-in capture" },
+      `${who} set clock-in capture to ${a.setting.mode}.`);
+    case "clock-photo-view": {
+      const e = s.clockEvents.find((x) => x.id === a.eventId);
+      return make("time.clock-photo-viewed", "time", e === undefined
+        ? { kind: "clock", id: a.eventId, label: "Clock-in photo" }
+        : emp(e.employeeId), `${who} opened a clock-in photo` +
+        `${e === undefined ? "" : ` of ${name(e.employeeId)}`}.`);
+    }
+    default: return null;
+  }
+}

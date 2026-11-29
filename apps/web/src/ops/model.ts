@@ -89,7 +89,13 @@ export const swappable = (c: ScheduleCellRow, asOf: string): boolean =>
 /* --------------------------- Attendance today -------------------- */
 
 export type Presence = "present" | "late" | "absent" | "leave" |
-  "remote";
+  "remote" | "not-yet";
+
+/** The clock-in overlay (clock/model.ts): a person's live row, or null
+ * when the seeded record stands. */
+export type LiveOf = (id: string) => { presence: "present" | "late" |
+  "absent" | "not-yet"; clockIn: string | null; lateMinutes: number } |
+  null;
 
 export interface PresenceRow {
   id: string;
@@ -106,9 +112,12 @@ const minutes = (hm: string): number => Number(hm.slice(0, 2)) * 60 +
  * the sample grace after 08:00. No record and no leave is absent.
  * Remote is from the work-from-home rule (Fridays only), so none today.
  */
-export function presenceRows(t: TimeData, visible: Set<string>)
-  : PresenceRow[] {
+export function presenceRows(t: TimeData, visible: Set<string>,
+  live?: LiveOf): PresenceRow[] {
   return t.activeToday.filter((id) => visible.has(id)).map((id) => {
+    const l = live?.(id) ?? null;
+    if (l !== null) return { id, presence: l.presence, clockIn: l.clockIn,
+      lateMinutes: l.lateMinutes };
     const day = t.days.find((d) => d.employeeId === id &&
       d.date === t.asOf);
     const late = day?.clockIn == null ? 0
@@ -122,7 +131,11 @@ export function presenceRows(t: TimeData, visible: Set<string>)
   });
 }
 
-export type ExceptionKind = "late" | "absent" | "missing" | "overtime";
+export type ExceptionKind = "late" | "absent" | "missing" | "overtime" |
+  "away" | "gap";
+
+const itemOf = (id: string | undefined): { item?: string } =>
+  id === undefined ? {} : { item: id };
 
 export interface AttendanceException {
   id: string;
@@ -132,25 +145,37 @@ export interface AttendanceException {
   /** Where the decision is made: a Time page slug path. */
   page: string[];
   detail: string;
+  /** A clock alert's item page id (`#/item/clock-alert/<id>`). */
+  item?: string;
 }
 
 /** Today's exceptions, each tied to the Time decision it needs. */
 export function exceptionsToday(t: TimeData, rows: PresenceRow[],
-  s: Pick<DemoState, "timeDecided" | "punchMatched">)
-  : AttendanceException[] {
+  s: Pick<DemoState, "timeDecided" | "punchMatched">,
+  alerts: { id: string; kind: string; employeeId: string;
+    detail: string }[] = []): AttendanceException[] {
+  const alertOf = (kind: string, id: string): string | undefined =>
+    alerts.find((a) => a.kind === kind && a.employeeId === id)?.id;
   const ids = new Set(rows.map((r) => r.id));
   const out: AttendanceException[] = [];
   for (const r of rows) {
     if (r.presence === "late") {
       out.push({ id: `late-${r.id}`, kind: "late", employeeId: r.id,
         page: ["register", r.id], detail: `In at ${r.clockIn ?? ""}, ` +
-          `${r.lateMinutes} minutes after the shift start` });
+          `${r.lateMinutes} minutes after the shift start`,
+        ...itemOf(alertOf("late", r.id)) });
     }
     if (r.presence === "absent") {
       out.push({ id: `absent-${r.id}`, kind: "absent", employeeId: r.id,
         page: ["register", r.id], detail: "No clock-in and no leave " +
-          "booked" });
+          "booked", ...itemOf(alertOf("missing", r.id)) });
     }
+  }
+  for (const a of alerts.filter((x) => x.kind === "away" ||
+    x.kind === "gap")) {
+    out.push({ id: `${a.kind}-${a.employeeId}`, kind: a.kind as
+      ExceptionKind, employeeId: a.employeeId, page: ["register",
+      a.employeeId], detail: a.detail, item: a.id });
   }
   for (const u of t.unmatched.filter((x) => x.date === t.asOf &&
     s.punchMatched[x.id] === undefined)) {
@@ -216,11 +241,11 @@ export interface PersonToday {
 
 /** Per person today: status, shift, tasks and the next deadline. */
 export function teamToday(t: TimeData, s: Pick<DemoState, "tasksMade" |
-  "tasksDone" | "swapsMade" | "swapDecided">, visible: Set<string>)
-  : PersonToday[] {
+  "tasksDone" | "swapsMade" | "swapDecided">, visible: Set<string>,
+  live?: LiveOf): PersonToday[] {
   const rows = scheduleRows(t, s);
   const tasks = tasksOf(t, s, visible);
-  return presenceRows(t, visible).map((p) => {
+  return presenceRows(t, visible, live).map((p) => {
     const mine = tasks.filter((x) => x.assigneeId === p.id);
     const open = mine.filter((x) => x.phase !== "done");
     return { id: p.id, presence: p.presence, clockIn: p.clockIn,

@@ -20,6 +20,7 @@ import {
 import { adaptAppraisal } from "./appraisal";
 import { adaptBoard } from "./board";
 import { adaptChecks } from "./checks";
+import { adaptClock } from "./clock";
 import { adaptFiles } from "./files";
 import { adaptHiring } from "./hiring";
 import { adaptFinish } from "./finish";
@@ -156,6 +157,7 @@ export function adapt(c: DemoCompany): DemoData {
     requests: adaptRequests(c),
     moves: adaptMoves(c),
     files: adaptFiles(c),
+    clock: adaptClock(c),
     home: adaptHome(c),
     more: adaptMore(c),
     verify: adaptVerify(c),

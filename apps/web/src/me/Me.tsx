@@ -9,6 +9,8 @@ import { MyKpis } from "../home/extra/MyKpis";
 import { MyAppraisal } from "../people/appraisal/MyAppraisal";
 import { TeamReviews } from "../home/extra/TeamReviews";
 import { MyTimeCard } from "../time/extra/MyTimeCard";
+import { ClockPage } from "../clock/ClockPage";
+import { MyAttendance } from "../clock/MyAttendance";
 import { ReportIncident } from "../time/finish/ReportIncident";
 import { MyDocuments } from "./MyDocuments";
 import { MySign } from "../people/esign/Esign";
@@ -35,6 +37,8 @@ export function Me(p: ViewProps) {
     case "cover": return <Cover />;
     case "expenses": return <MyExpenses />;
     case "timecard": return <MyTimeCard />;
+    case "clock": return <ClockPage />;
+    case "attendance": return <MyAttendance />;
     case "policies": return <Policies rest={p.rest.slice(1)} />;
     case "ask": return <Asks rest={p.rest.slice(1)} />;
     case "kpis": return <MyKpis />;

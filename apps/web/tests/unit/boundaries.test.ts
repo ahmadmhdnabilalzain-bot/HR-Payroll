@@ -24,7 +24,8 @@ describe("boundaries", () => {
   it("no-other-workspace-imports", () => {
     const bad = filesImporting(/^@payroll\//).filter((f) =>
       importsOf(f).some((i) => i.startsWith("@payroll/") &&
-        !/^@payroll\/(engine|wps|contract|demo-data)$/.test(i)));
+        !/^@payroll\/(engine|wps|contract|demo-data|time-client\/clock)$/
+          .test(i)));
     expect(bad).toEqual([]);
   });
 
@@ -39,6 +40,8 @@ describe("boundaries", () => {
       "src/demo/data/board.ts",
       "src/demo/data/checks-types.ts",
       "src/demo/data/checks.ts",
+      "src/demo/data/clock-types.ts",
+      "src/demo/data/clock.ts",
       "src/demo/data/expiry-types.ts",
       "src/demo/data/expiry.ts",
       "src/demo/data/pro-types.ts",

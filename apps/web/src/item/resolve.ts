@@ -8,6 +8,7 @@ import { expiry, govLetter, hiringRequest, letter, request }
 import { recCandidate, recInterview, recOffer, recReminder,
   recRequisition } from "./resolve-recruiting";
 import { notification, task } from "./resolve-work";
+import { clockAlert } from "../clock/item";
 import type { Ctx, ItemModel, Resolver } from "./types";
 import { shiftClaim, shiftGap, shiftSwap, shiftWarning }
   from "../shifts/resolve";
@@ -18,6 +19,7 @@ const RESOLVERS: Record<ItemKind, Resolver> = {
   "hiring-request": hiringRequest, leave: approvalKind("leave", "leave"),
   "shift-gap": shiftGap, "shift-warning": shiftWarning,
   "shift-claim": shiftClaim, "shift-swap": shiftSwap,
+  "clock-alert": clockAlert,
   expense: approvalKind("expense", "expense"),
   overtime: approvalKind("overtime", "overtime"),
   vehicle, fine, "fleet-reminder": reminder,

@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { useClockOverlay } from "../clock/overlay";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { itemHref } from "../item/href";
 import { dayText } from "../people/words";
 import { PageHead } from "../ui/templates";
 import tpl from "../ui/templates/templates.module.css";
@@ -14,9 +16,11 @@ import {
 import { hrefIfOpen, PresenceStatus, PRESENCE, Strip } from "./parts";
 import s from "./ops.module.css";
 
-const ORDER: Presence[] = ["present", "late", "absent", "leave", "remote"];
+const ORDER: Presence[] = ["present", "late", "absent", "leave", "remote",
+  "not-yet"];
 const EXC: Record<ExceptionKind, string> = { late: "Late",
-  absent: "Absent", missing: "Missing punch", overtime: "Overtime" };
+  absent: "Absent", missing: "Missing punch", overtime: "Overtime",
+  away: "Away from site", gap: "No photo or place" };
 
 /** Teams in the people list's order, with their people. */
 export function byTeam<T extends { id: string }>(rows: T[],
@@ -40,11 +44,13 @@ export function AttendanceToday() {
   const [dept, setDept] = useState("all");
   const deptOf = (id: string) => data.people.person(id)?.department[who
     .lang] ?? "";
-  const all = presenceRows(t, who.visible);
+  const clock = useClockOverlay();
+  const all = presenceRows(t, who.visible, clock.live);
   const rows = all.filter((r) => dept === "all" ||
     data.people.person(r.id)?.departmentId === dept);
   const shown = rows.filter((r) => only === null || r.presence === only);
-  const exc = exceptionsToday(t, rows, state);
+  const exc = exceptionsToday(t, rows, state,
+    clock.alerts(rows.map((r) => r.id)));
   const depts = data.people.departments().filter((d) => all.some((r) =>
     data.people.person(r.id)?.departmentId === d.id));
   const n = (p: Presence) => rows.filter((r) => r.presence === p).length;
@@ -79,7 +85,9 @@ export function AttendanceToday() {
           : (
             <ul className={s.list}>
               {exc.map((x) => {
-                const href = hrefIfOpen(state.role, "time-off", ...x.page);
+                const href = x.item !== undefined
+                  ? itemHref("clock-alert", x.item)
+                  : hrefIfOpen(state.role, "time-off", ...x.page);
                 const name = x.employeeId === null ? "A badge no one owns"
                   : who.name(x.employeeId);
                 return (

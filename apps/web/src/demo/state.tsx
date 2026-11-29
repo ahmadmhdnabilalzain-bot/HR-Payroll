@@ -10,6 +10,12 @@ import {
 import type { DemoData, DemoSource } from "./data/types";
 import { otherStaff, readSignedIn, withMe } from "./sign-in";
 import {
+  CLOCK_INITIAL,
+  reduceClock,
+  type ClockAction,
+  type ClockSlice,
+} from "./clock-state";
+import {
   reduceTime,
   TIME_INITIAL,
   type TimeAction,
@@ -302,7 +308,7 @@ export interface DemoState
     BonusSlice, CommissionSlice, ChecksSlice, HiringSlice,
     PoliciesSlice, AsksSlice, TasksSlice, MessagesSlice,
     ExpirySlice, ReconSlice, ItSlice, ProSlice, AppraisalSlice, ShiftsSlice,
-    DocsSlice, FleetSlice, RecSlice, OkrSlice {
+    DocsSlice, FleetSlice, RecSlice, OkrSlice, ClockSlice {
   role: Role;
   /** Someone picked a person on the sign-in screen (demo/sign-in.ts). */
   signedIn: boolean;
@@ -383,6 +389,7 @@ export type Action =
   | FleetAction
   | RecAction
   | OkrAction
+  | ClockAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
   | { type: "notes-read"; ids: string[] }
@@ -427,6 +434,7 @@ export const INITIAL: DemoState = {
   ...FLEET_INITIAL,
   ...REC_INITIAL,
   ...OKR_INITIAL,
+  ...CLOCK_INITIAL,
   tasksDone: [], notesRead: [],
 };
 
@@ -706,6 +714,16 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "rec": return reduceRec(s, a);
     case "okr-log":
     case "okr-unlog": return reduceOkr(s, a);
+    case "clock-consent":
+    case "clock-consent-withdraw":
+    case "clock-event":
+    case "clock-undo":
+    case "clock-pause":
+    case "clock-resume":
+    case "clock-online":
+    case "clock-now":
+    case "clock-setting":
+    case "clock-photo-view": return reduceClock(s, a);
   }
 }
 
