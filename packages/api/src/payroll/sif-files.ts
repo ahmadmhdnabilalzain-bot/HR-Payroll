@@ -16,6 +16,7 @@ import { sealerFor } from "../people/employees";
 import {
   requireKind,
   sifStatementFor,
+  wpsRouteState,
   type FileKind,
 } from "../tenant/wps-route";
 import { dubaiDate } from "../time/dubai";
@@ -116,12 +117,20 @@ function generate(batch: Parameters<typeof generateSif>[0],
 }
 
 /**
- * A file with an error finding is not a valid file: it is not made, and
- * one already stored with errors is not given out. The answer names each
+ * What stops a file: an error finding, and a failed IBAN check whatever
+ * severity it was stored with (a file made before the check was an error
+ * recorded it as a warning).
+ */
+const blocking = (f: Finding): boolean =>
+  f.severity === "error" || f.code === "IBAN_CHECKSUM";
+
+/**
+ * A file with a blocking finding is not a valid file: it is not made,
+ * and one already stored is not given out. The answer names each
  * finding's code and place, never its value (an IBAN, an amount).
  */
 function refuseErrors(kind: FileKind, findings: readonly Finding[]): never {
-  const errors = findings.filter((f) => f.severity === "error");
+  const errors = findings.filter(blocking);
   throw new ApiError(kind === "plain" ? "ENGINE_REFUSED"
     : "SIF_GENERATION_FAILED", "The file has errors; fix them first",
   { engineCode: "FILE_HAS_ERRORS", errors: errors.slice(0, 50).map((f) =>
@@ -165,6 +174,12 @@ type IdCtx = ReqCtx<unknown, unknown, { id: string }>;
 async function generateFile(ctx: IdCtx, kind: FileKind): Promise<Reply> {
   const c = ctx.tenant!.companyId;
   const route = await requireKind(ctx.tx, c, kind);
+  // The route drives the file made here: say so when it is the default.
+  if (!(await wpsRouteState(ctx.tx, c)).chosen) {
+    ctx.deps.log({ requestId: ctx.requestId,
+      event: "tenant.wps-route.unset", companyId: c, appliedDefault: route,
+      for: "file-generation" });
+  }
   const run = await loadRun(ctx.tx, c, ctx.params.id, true);
   if (run.status !== "approved") throw new ApiError("RUN_NOT_APPROVED");
   const prior = await byRun(ctx.tx, c, run.id);
@@ -189,10 +204,11 @@ async function downloadFile(ctx: IdCtx, kind: FileKind):
   await requireKind(ctx.tx, c, kind);
   const r = sameKind(await loadSif(ctx.tx, c, ctx.params.id), kind);
   const s = await sealerFor(ctx.tx, ctx.deps, c, "sif_files");
-  // A file stored with errors (made before generation refused them).
-  if (r.error_count > 0) {
-    refuseErrors(kind, JSON.parse(s.open("findings_enc", r.id,
-      r.findings_enc)!) as Finding[]);
+  // A file stored before generation refused errors is not given out.
+  const stored = JSON.parse(s.open("findings_enc", r.id,
+    r.findings_enc)!) as Finding[];
+  if (r.error_count > 0 || stored.some(blocking)) {
+    refuseErrors(kind, stored);
   }
   await appendAudit(ctx.tx, { companyId: c,
     at: ctx.deps.now().toISOString(), actorUserId: ctx.user!.id,

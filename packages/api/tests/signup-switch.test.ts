@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ApiErrorBody } from "@payroll/contract";
 import { loadConfig, signupEnabledFrom } from "../src/config";
@@ -53,5 +54,14 @@ describe("the signup switch", () => {
     delete (ctx.deps as { signupEnabled?: boolean }).signupEnabled;
     const r = await call(ctx.app, null, null, "POST", "/v1/signup", body);
     expect(r.status, r.text).toBe(404);
+  });
+
+  it("both server entries pass the switch to the app", () => {
+    // A missing line would leave signup closed even where it is set
+    // (the smoke stack), so each entry that serves must carry it.
+    for (const entry of ["../src/main.ts", "../../../deploy/serve.ts"]) {
+      const text = readFileSync(new URL(entry, import.meta.url), "utf8");
+      expect(text, entry).toContain("signupEnabled: cfg.signupEnabled");
+    }
   });
 });

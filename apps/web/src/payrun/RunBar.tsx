@@ -322,11 +322,11 @@ export function DownloadAction() {
   const f = useRunDetail().file;
   const full = t("payrun.download");
   const hidden = amountsHidden(state);
-  const why = t("tpl.hiddenCsv");
+  // The reason is a visible line on the Pay step (id "file-why").
   return (
     <button type="button" className={btn} disabled={a.phase !== "file" ||
-      hidden} aria-label={hidden ? `${full}: ${why}` : full}
-    title={hidden ? why : undefined} data-hidden-block={hidden || undefined}
+      hidden} aria-label={full}
+    aria-describedby={hidden ? "file-why" : undefined}
     onClick={() => {
       if (hidden) return;
       downloadText(f.fileName, f.text, "text/plain");

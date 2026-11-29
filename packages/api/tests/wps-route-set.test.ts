@@ -1,4 +1,4 @@
-import { Company } from "@payroll/contract";
+import { AuditEventPage, Company } from "@payroll/contract";
 import { beforeAll, describe, expect, it } from "vitest";
 import { addOwner, seedCompany, type Seeded, type SeedUser } from
   "./helpers/seed";
@@ -91,13 +91,16 @@ describe("the salary-file route: unset, then chosen", () => {
         wpsRouteState: "set" });
     });
 
-  it("the change is audited with from, to and the version", async () => {
-    const rows = await q<{ data: unknown }>(
-      "SELECT data FROM audit_events WHERE company_id = $1 AND " +
-      "action = 'company.wps-route.set'");
+  it("the change is audited with from, to and the version, readable " +
+    "through the audit route", async () => {
+    const r = await as(s.owner, "GET", "/v1/audit-events?limit=100");
+    expect(r.status, r.text).toBe(200);
+    const page = AuditEventPage.parse(r.body);
+    const rows = page.items.filter((e) => e.action ===
+      "company.wps-route.set");
     expect(rows).toHaveLength(1);
-    expect(JSON.stringify(rows[0]!.data)).toContain("unset");
-    expect(JSON.stringify(rows[0]!.data)).toContain("excluded");
+    expect(rows[0]!.data).toEqual({ from: "unset", to: "excluded",
+      version: 1 });
   });
 
   it("the same value again writes no new version", async () => {

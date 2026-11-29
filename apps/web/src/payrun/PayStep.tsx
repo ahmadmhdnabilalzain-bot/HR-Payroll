@@ -6,6 +6,7 @@ import { useRunDetail } from "../demo/useRunDetail";
 import { formatDate, formatNumber, formatTime } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Icon } from "../ui/Icon";
+import { amountsHidden } from "../ui/mask";
 import { Money } from "../ui/Money";
 import { useDemo } from "../demo/state";
 import { demoClockIso, nowMs } from "./model";
@@ -79,6 +80,8 @@ export function PayStep() {
           </p>
         </div>
       </div>
+      {ready && amountsHidden(state) && (
+        <p id="file-why" className={s.fileMeta}>{t("tpl.hiddenCsv")}</p>)}
 
       <ReconStep />
 

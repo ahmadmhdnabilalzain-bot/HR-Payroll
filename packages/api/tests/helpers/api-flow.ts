@@ -105,6 +105,9 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
  */
 async function salaryFileFlow(ctx: Ctx, hit: Hitter, owner: string,
   owner2: string, c: string) {
+  // Two changes: the first creates the profile (an INSERT), the second
+  // changes it (an UPDATE, where the guard of migration 2009 fires).
+  await hit("setWpsRoute", owner, c, {}, { route: "unconfirmed" });
   await hit("setWpsRoute", owner, c, {}, { route: "excluded" });
   const run = await hit("createPayRun", owner, c, {},
     { period: { year: 2026, month: 5 }, entries: [] },

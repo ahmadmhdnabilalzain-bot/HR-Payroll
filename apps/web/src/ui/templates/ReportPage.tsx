@@ -3,7 +3,7 @@ import { isValidElement, useLayoutEffect, useRef, type ReactNode }
   from "react";
 import { Explainable } from "../../components/explain/Explain";
 import type { Explanation } from "../../components/explain/types";
-import { useDemo } from "../../demo/state";
+import { useDemo, useOptionalDemo } from "../../demo/state";
 import { formatNumber } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { toCsv as csvOf, type Cell } from "../../lib/csv";
@@ -51,9 +51,9 @@ const isMoney = (c: Cell): c is Exclude<Cell, string | number> =>
 export function CellView(p: { c: Cell; money?: boolean | undefined }) {
   const { lang } = useLocale();
   const mask = useMaskText();
-  const { state } = useDemo();
+  const state = useOptionalDemo()?.state;
   if (p.money === true && typeof p.c !== "object" && p.c !== "" &&
-    p.c !== "-" && amountsHidden(state)) {
+    p.c !== "-" && state !== undefined && amountsHidden(state)) {
     return <>{MONEY_MASK}</>;
   }
   if (typeof p.c === "number") {

@@ -21,6 +21,16 @@ const LEAKS: readonly string[] = [
   "د.إ 5000", "Total 12,500", "AED 5", "−AED 1,180.64", "+908430.94",
   "-1,500.00", "5,000-6,000", "took 4,950.00 not 6,000.00",
   "Net 1,234.56", "(850)", "pay=850;", "Raise by 250.5.",
+  // Review of the first fix: Arabic pay phrases (monthly, yearly, daily).
+  "راتب 5000 شهرياً", "60000 سنوياً", "300 يومياً",
+  // Figures glued to a label, a slash, a hash or a currency code.
+  "Net:12,500.00", "Basic:52000", "5,000/6,000", "USD5,000.00",
+  "pay/52000", "Salary#12,500",
+  // Plain ranges.
+  "8000-12000", "AED 5000-6000", "between 8000 and 12000",
+  // A raise can read like a year: only "in", "during", "since", "until",
+  // "year" and "for" date a year.
+  "Raise to 2000", "raise by 2000", "from 2000 to 2500",
 ];
 
 /** Plain non-pay text the mask must leave alone. */
@@ -29,7 +39,12 @@ const KEPT: readonly string[] = [
   "RPT-2026-1027-001", "2026-10-27", "08:30:00", "E-0012", "INV-1050",
   "4.50 out of 5", "1.25x", "12 days", "October 27, 2026", "27 Oct 2026",
   "120 employees", "12.5%", "v2", "Q3", "2110 Salaries payable",
-  "784199000000111", "No amounts here",
+  "784199000000111", "No amounts here", "300 يوم", "5 سنوات", "12:30",
+  "27/10/2026", "2026/10/27", "ending 3456", "\u2022\u2022\u2022\u2022 3456",
+  "AE** **** **** **** ***0001", "784-****-*******-*", "12 of 250",
+  "Federal Decree-Law 33 of 2021, Article 31", "Resolution 340/2026",
+  "Choose days in 2026, the year of this balance.", "+971",
+  "\u0631\u0642\u0645 33 \u0644\u0633\u0646\u0629 2021",
 ];
 
 describe("the text mask fails closed on every shape of an amount", () => {

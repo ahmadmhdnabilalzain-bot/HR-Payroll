@@ -1,6 +1,8 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen }
+  from "@testing-library/react";
 import { Suspense, useEffect, useState, type ReactNode } from "react";
-import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi }
+  from "vitest";
 import { buildDemoSource } from "../../src/demo/data/adapter";
 import { loadRunSource } from "../../src/demo/data/run-load";
 import { runApprovalId } from "../../src/demo/derive";
@@ -41,11 +43,12 @@ describe("the salary file while amounts are hidden", () => {
     await loadRunSource();
   }, 30_000);
   beforeEach(() => vi.mocked(downloadText).mockClear());
+  afterEach(cleanup);
 
   it("downloads when amounts are shown", async () => {
     show(false);
     const b = await screen.findByRole("button",
-      { name: t("payrun.download") }, { timeout: 8000 });
+      { name: t("payrun.download") }, { timeout: 4000 });
     expect((b as HTMLButtonElement).disabled).toBe(false);
     fireEvent.click(b);
     expect(downloadText).toHaveBeenCalledTimes(1);
@@ -53,11 +56,13 @@ describe("the salary file while amounts are hidden", () => {
 
   it("is refused, with the reason, while Hide amounts is on", async () => {
     show(true);
-    const b = await screen.findByRole("button", {
-      name: new RegExp(t("tpl.hiddenCsv")) }, { timeout: 8000 }) as
+    const b = await screen.findByRole("button",
+      { name: t("payrun.download") }, { timeout: 4000 }) as
       HTMLButtonElement;
     expect(b.disabled).toBe(true);
-    expect(b.title).toBe(t("tpl.hiddenCsv"));
+    // The reason is a visible line on the Pay step, which the button
+    // points to for keyboard and touch users (PayStep, id "file-why").
+    expect(b.getAttribute("aria-describedby")).toBe("file-why");
     fireEvent.click(b);
     expect(downloadText).not.toHaveBeenCalled();
   });

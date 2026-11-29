@@ -2,6 +2,7 @@ import { ibanChecksumOk } from "@payroll/contract";
 import { ibanChecksumOk as wpsChecksumOk } from "@payroll/wps";
 import { beforeAll, describe, expect, it } from "vitest";
 import { withTenant } from "../src/db/tenant";
+import { sealerFor } from "../src/people/employees";
 import { saveBank } from "../src/people/employee-writes";
 import {
   addOwner,
@@ -107,20 +108,59 @@ describe("a file with an IBAN error is not made", () => {
 });
 
 describe("a stored file with an error is not downloaded", () => {
-  it("answers 422 and writes no download entry", async () => {
+  const download = (w: Awaited<ReturnType<typeof approvedRun>>, id: string) =>
+    w.as(w.s.hr, "GET", `/v1/sif-files/${id}/download`);
+  const noDownloadEntry = async (w: Awaited<ReturnType<typeof approvedRun>>) =>
+    expect(await w.ctx.deps.db.query(
+      "SELECT 1 FROM audit_events WHERE action = 'sif.downloaded'"))
+      .toHaveLength(0);
+
+  it("answers 422 for a file counted with an error", async () => {
     const w = await approvedRun("ibanstored", false);
     const made = await w.sif();
     expect(made.status, made.text).toBe(201);
     await w.ctx.deps.db.query(
       "UPDATE sif_files SET error_count = 1 WHERE company_id = $1",
       [w.s.companyId]);
-    const r = await w.as(w.s.hr, "GET",
-      `/v1/sif-files/${made.body.id}/download`);
+    const r = await download(w, made.body.id);
     expect(r.status, r.text).toBe(422);
     expect(r.body.error.code).toBe("SIF_GENERATION_FAILED");
     expect(r.headers.get("content-disposition")).toBeNull();
-    const audit = await w.ctx.deps.db.query(
-      "SELECT 1 FROM audit_events WHERE action = 'sif.downloaded'");
-    expect(audit).toHaveLength(0);
+    await noDownloadEntry(w);
   });
+
+  it("refuses the shape an older build stored: IBAN check as a warning",
+    async () => {
+      const w = await approvedRun("iballegacy", false);
+      const made = await w.sif();
+      expect(made.status, made.text).toBe(201);
+      // As an older build wrote it: the finding is a warning, so the
+      // error count is 0.
+      const sealer = await withTenant(w.ctx.deps.db, { companyId:
+        w.s.companyId, userId: null }, (tx) => sealerFor(tx, w.ctx.deps,
+        w.s.companyId, "sif_files"));
+      const findings = [{ code: "IBAN_CHECKSUM", severity: "warning",
+        line: 3, field: 4, value: "(hidden)",
+        message: "Account is not an IBAN that passes mod 97" }];
+      // Written as the owner role: the app role may not change a file.
+      await w.ctx.deps.db.query(
+        "UPDATE sif_files SET findings_enc = $2, error_count = 0, " +
+        "warning_count = 1 WHERE id = $1",
+        [made.body.id, sealer.seal("findings_enc", made.body.id,
+          JSON.stringify(findings))]);
+      const r = await download(w, made.body.id);
+      expect(r.status, r.text).toBe(422);
+      expect(r.body.error.detail.errors).toMatchObject([
+        { code: "IBAN_CHECKSUM" }]);
+      await noDownloadEntry(w);
+    });
+
+  it("says in the log when the file was made on a default route",
+    async () => {
+      const w = await approvedRun("ibanlog", false);
+      await w.sif();
+      expect(w.ctx.logs).toContainEqual(expect.objectContaining({
+        event: "tenant.wps-route.unset", for: "file-generation",
+        companyId: w.s.companyId }));
+    });
 });
