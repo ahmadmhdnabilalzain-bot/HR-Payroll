@@ -21,7 +21,7 @@ READY AFTER FIXES. Not ready to build as written.
 The design direction is right: sub-ledger, posting rules as data,
 immutable journals, statutory numbers only in packs, evidence labels,
 honest "not found" handling. The rulebook citations are mostly accurate
-(section 5 lists 41 checks: 30 pass, 5 partly, 6 fail).
+(section 5 lists 41 checks: 30 pass, 6 partly, 4 fail, 1 assumed).
 
 Three problems make the first build waves unsafe:
 
@@ -38,7 +38,7 @@ Fix the blockers and the majors marked "before wave 1" (section 7), then
 the spec is buildable. Everything else can be fixed in the slice that
 owns it.
 
-Counts: 3 blockers, 17 majors, 12 minors.
+Counts: 3 blockers, 18 majors, 14 minors.
 
 Method note. Findings carry file and line references into S, A, D and
 into the repo. Where I changed a verdict because of an outside read I say
@@ -81,7 +81,7 @@ slice depends on it. Add a test that every new subject type has a handler.
 
 (blocker)
 
-S 117 to 120 (principle 2): posting an already-signed event is automatic.
+S 115 to 119 (principle 2): posting an already-signed event is automatic.
 S 422 to 423 and A 33 to 34: for a pay run "the preparer, approver,
 poster and releaser are four different people (N2 #1)". A pay run is
 "approved by the existing chain".
@@ -97,7 +97,7 @@ poster and releaser are four different people (N2 #1)". A pay run is
   `draft`. A `posted` or `released` state cannot be added to `pay_runs`
   without changing that trigger. The state must live in new tables.
 - `pay-runs.ts` and `expenses/reimburse.ts` need an outbox write in the
-  approval transaction (S 253 to 255). Those files are not in the shared
+  approval transaction (S 256 to 260). Those files are not in the shared
   list.
 
 Fix. Decide the control: either (a) a human "post" step (a person
@@ -112,12 +112,12 @@ the shared list. Re-label N2 #1 until the chain is shown working.
 
 (blocker)
 
-S 296 to 297 and S 352 to 353: a named person signs one `tax_decision` per
+S 289 to 293 and S 352 to 353: a named person signs one `tax_decision` per
 period and Plan 12's `claimedVat` "is that signed figure"; Boxes 3, 9, 10
 and adjustments "come from the ledger".
 
 In bank and insurer profiles the ledger holds only the purchases our
-modules originate (S 53 to 56). Box 9 and Box 10 would be understated;
+modules originate (S 47 to 56). Box 9 and Box 10 would be understated;
 the residual ratio (ER 55(7)) and the AED 250,000 actual-use test
 (ER 55(11)) are entity-wide, so a recovery figure signed from our slice
 alone is wrong in kind, not only incomplete. Plan 12's engine
@@ -138,19 +138,19 @@ mode.
 
 ### F4. Parts of the spec make the sub-ledger a book of record (major)
 
-D 21 to 23 and S 47 to 52 keep the client's core as the record. But:
+D 21 to 23 and S 47 to 56 keep the client's core as the record. But:
 
-- A 141 and R28 to R31 (A 134 to 142) adopt Commercial Transactions Law
+- R28 to R31 (A 134 to 137) adopt Commercial Transactions Law
   duties (daily journal, no erasure, books retention) as "now"
   requirements for the sub-ledger. These are the record-keeper's duties.
-- S 381 to 383 builds retention classes, legal holds and purge for the
-  sub-ledger. S 388 to 391 builds regulator system access and a key
-  escrow procedure. S 441 to 443 ships a TB and GL pack and an "auditor
+- S 376 to 381 builds retention classes, legal holds and purge for the
+  sub-ledger. S 387 to 389 builds regulator system access and a key
+  escrow procedure. S 437 to 443 ships a TB and GL pack and an "auditor
   (internal, external, regulator)" login.
 - S 346 produces a VAT working "filing-ready".
 - A 45 posts `Dr 1090 Cr 1010` on a statement match: the sub-ledger posts
   cash movements on the bank's own account, which the core also posts.
-  Nothing says which lines export in a `gl_batch` (S 438 to 441), so a
+  Nothing says which lines export in a `gl_batch` (S 460 to 467), so a
   bank's GL receives the payment twice (once from the core, once from the
   batch).
 
@@ -166,7 +166,7 @@ a sub-ledger and names what it holds. (4) Keep Decision "Revisit if"
 
 ### F5. Region lock is a flag, not a control (major)
 
-S 230, S 382 to 384, R35 "now" (A 141): "replicate outside UAE: blocked".
+S 228 to 230, S 382 to 385, R35 "now" (A 141): "replicate outside UAE: blocked".
 A database flag cannot block hosting. `render.yaml`, `render.live.yaml`
 and `deploy/` set no region at all. One codebase with per-tenant
 configuration (24m) and a shared database cannot keep one tenant's rows
@@ -177,13 +177,13 @@ region, a boot check that refuses to start when `DEPLOY_REGION` differs
 from the company's `region_lock`, and a test of that check. Drop "blocked
 replication" from the R35 acceptance; test the boot check and the
 outsourcing register entry instead. Record the hosting decision as an
-owner item (S 897 to 903 does not list it).
+owner item (S 891 to 903 does not list it).
 
 ### F6. Lines are not sealed and the hash excludes the sealed detail
 
 (major)
 
-S 158 to 175: UPDATE and DELETE raise; hash covers "header, lines sorted,
+S 154 to 177: UPDATE and DELETE raise; hash covers "header, lines sorted,
 rule versions, source ids".
 
 - Lines are INSERT-granted. A later transaction can insert two balancing
@@ -192,14 +192,14 @@ rule versions, source ids".
   `journals.line_count` and `total_debit` written at post, a trigger that
   refuses a line insert for a journal not created in the same transaction
   (or a `sealed` flag set by the post function).
-- `journal_detail_enc` (S 189) is outside the hash. Hash its SHA-256, so
+- `journal_detail_enc` (S 189 to 190) is outside the hash. Hash its SHA-256, so
   the detail cannot change, and so a later erasure can destroy the key
   without breaking the chain (F27).
 - `ledger_heads` needs UPDATE (as `audit_heads`, 002 line 49): anyone with
   the app role can rewind it. Same accepted risk as audit; say so.
 - The engine package has no crypto and is `zod`-only
   (`packages/engine/package.json`); `sha256Hex` and `canonicalJson` live in
-  `packages/api/src/audit/canonical.ts` using `node:crypto`. S 128 puts
+  `packages/api/src/audit/canonical.ts` using `node:crypto`. S 122 to 123 puts
   "hash canonical form" in the pure core. Put the canonical string in the
   engine and the hash in the API; reuse `canonicalJson` (it already writes
   bigint as a string).
@@ -209,9 +209,9 @@ rule versions, source ids".
 S 187 to 194 aggregates pay lines and bans `employee_id` on
 `pay-confidential` lines. Gaps:
 
-- A 11 to 12 and S 202: 1110 (staff loans) and 1130 (fines recoverable)
+- A 10 to 14 and S 201 to 203: 1110 (staff loans) and 1130 (fines recoverable)
   carry the employee dimension in clear. They are not class
-  `pay-confidential` (S 146 to 147 lists 5010 to 5110, 2110, 2115, 2210 to
+  `pay-confidential` (S 145 to 148 lists 5010 to 5110, 2110, 2115, 2210 to
   2230 only). A loan balance per employee is as sensitive as pay.
 - A 46 "Settlement paid": a leaver's settlement is one person by nature.
   Posted as its own journal, its lines equal one person's gratuity and
@@ -222,7 +222,7 @@ S 187 to 194 aggregates pay lines and bans `employee_id` on
   block with roll-up as the default, and apply it per account group.
 - `employees` has `department_id` only (`005_people.sql` lines 23, 42); no
   branch or cost centre exists in any migration. Dimensioned payroll
-  posting (S 232 to 234, S 761 to 767) has no source data. Add the mapping
+  posting (S 231 to 234, S 761 to 767) has no source data. Add the mapping
   (employee to branch, cost centre, with effective dates) as a named
   prerequisite and list `employees` and `departments` in the shared files.
 - The company has one data key (`keyring.ts`); "decryptable only with
@@ -230,7 +230,7 @@ S 187 to 194 aggregates pay lines and bans `employee_id` on
   Say so. AAD in S 190 (`<company>:ledger:detail:<journal>`) has three
   parts; the codebase convention is `<company>:<table>:<column>:<row>`.
 - A rule must force pay-source events onto `pay-confidential` accounts, or
-  a new account of class `normal` can receive salaries (S 148 to 149).
+  a new account of class `normal` can receive salaries (S 145 to 148).
   Add that to the rule dry-run.
 
 ### F8. Money type is too small and `SignedMoney` does not exist (major)
@@ -255,7 +255,7 @@ and matching. A 181 says Plan 12 F2 (VAT ledger) is "superseded", but
 Plan 12 migrations 1201 to 1208 hold that ledger and its tests. A 185
 "adopt F1 to F4" and 1806 "create" cannot both stand; F2 (purchase orders
 and goods receipts) is needed for the "matched to PO and receipt" step
-(S 501 to 503, S 557).
+(S 557; PO reference at S 486).
 
 Fix. Add a table-by-table adoption map: which Plan 12 and Plan 16 tables
 are kept, which are replaced, and which plan text is amended before either
@@ -267,9 +267,11 @@ superseded parts. Reserve table names. Check the plans' route ids against
 
 - 1090 "Payments released, not yet cleared" (A 10): used with credits on
   release (A 44, 61, 200) and debits on match (A 45). It is a credit-normal
-  clearing account; a type of `asset` in the 1xxx range gives a negative
-  asset and misreports. Type it `liability` (class `clearing`) or move it
-  to 2xxx. The month-end control (S 267 to 270) needs the sign stated.
+  clearing account in the 1xxx range. A contra-cash presentation is a
+  normal pattern, but the spec never states the normal side or how the
+  balance is presented, and a plain `asset` type would show a negative
+  asset. State the normal side, the presentation and the sign for the
+  month-end control (S 267 to 270).
 - 2410 Intercompany (A 20) is a single liability. The charging entity has
   a receivable. Use a receivable and a payable pair (1150, 2410) per
   counterpart entity, or a signed account with a stated normal side.
@@ -282,9 +284,9 @@ superseded parts. Reserve table names. Check the plans' route ids against
   must take a treatment selector and default to "not decided".
 - A 201 to 202: clawback "not yet paid" mentions VAT (DL 63), "already
   paid" does not. If the VAT was already moved from 1415 to 1410 the
-  reversal hits 1410. State both. S 647 lists "charged back" as an event;
+  reversal hits 1410. State both. S 645 to 647 lists "charged back" as an event;
   Appendix B2 has no row for it.
-- S 29 to 31 of A: reconciliation kinds in `recon-match.ts` are
+- Reconciliation kinds in `recon-match.ts` (lines 29 to 30) are
   `bank-charge`, `not-payroll`, `bank-fee`, `ignore-duplicate`, `carry`,
   `raised`, `reissue`, `hold`, `manual`. A 91 to 99 omit `bank-fee` and
   `manual`. Both need a posting row or a stated "no entry".
@@ -305,14 +307,14 @@ superseded parts. Reserve table names. Check the plans' route ids against
   option and name the difference journal's accounts. IAS 19 remeasurements
   go to other comprehensive income, which this chart has no account for;
   say the client maps it.
-- "Statutory entitlement ... the legal liability" (S 217 to 218): the pack
+- "Statutory entitlement ... the legal liability" (S 217 to 219): the pack
   marks `dailyWageDivisor` and `partYearProRata` `secondary` and several
   others `convention`. Call it "computed entitlement" and show the
   statuses on the report.
 - `calculateGratuity` throws for `gcc-national`
   (`gratuity.ts` lines 77 to 91). The accrual loop must catch per employee
   and flag, not abort the month.
-- Leave provision "from `accruedHalves`" (S 827): that is the credit for one
+- Leave provision "from `accruedHalves`" (S 829): that is the credit for one
   year. The balance after taken, carried and expired halves comes from the
   balance function in `leave-accrual.ts`. Use that.
 - Acceptance check (S 833 to 834): 135 days at 10,000 / 30 is AED 45,000;
@@ -325,9 +327,9 @@ S 178 to 186 defines three statuses but not the matrix. Add:
 
 - Who may post in `soft-closed`, and whether system postings of late
   events go to an exception, to the next open period tagged with the
-  original period, or both (S 183 says the second; S 285 to 288 treats
+  original period, or both (S 183 says the second; S 258 to 260 treats
   closed-period as an exception).
-- The reversal date rule (S 170 to 172) when the original period is closed
+- The reversal date rule (S 166 to 170) when the original period is closed
   and the current one is also closed.
 - Intercompany pairs where one entity's period is closed.
 - Time zone for "posting date" (UAE time); month end near midnight.
@@ -337,10 +339,10 @@ S 178 to 186 defines three statuses but not the matrix. Add:
 
 ### F13. No worker, scheduler or cross-tenant enumeration (major)
 
-S 253 to 260 (outbox worker), S 273 (month-end accruals), S 296 to 300
-(period jobs) assume background execution. `packages/api/src/jobs/jobs.ts`
-runs jobs "once per `main.ts jobs` call" from an external scheduler; none
-is set up (`main.ts` line 42, Ruling 3). A worker has no tenant, so RLS
+S 256 to 260 (outbox worker), S 271 to 272 (month-end accruals), S 308
+to 311 (settlement at period end) assume background execution.
+`packages/api/src/jobs/jobs.ts` runs jobs "once per `main.ts jobs` call"
+from an external scheduler; none is set up (`main.ts` line 42, Ruling 3). A worker has no tenant, so RLS
 hides every row; existing jobs use `SECURITY DEFINER` functions
 (1310, 1313). Specify the job, the definer function that lists companies
 with pending events, the per-company `withTenant` loop, idempotent retry,
@@ -355,11 +357,13 @@ Art 30(6) was not read, so the default for an insurer is that the cap
 applies". The portal PDF the rulebook cites (P8, legislation 1582) reads
 Art 30(6): "Clauses 1 to 5 of this Article shall not apply to ...
 a. A Bank. b. An Insurance Provider. c. A natural person ... d. Any other
-Person as may be determined by the Minister." (Read via a query extraction
-of the same PDF on 29 Nov 2026; confirm on the page.) So the open item
-is answerable now. The flag `interest_cap_exempt` should default the same
-for bank and insurer, with the article cited, and I8 closes. The wider
-point stands: S 623 to 626 claims the articles "read" contain nothing
+Person as may be determined by the Minister." (Read twice on 29 Nov
+2026 through a query extraction of the same PDF, the second time with a
+neutral "quote Article 30 in full" prompt; still one tool and one copy, so
+a person must confirm it on the page.) So the open item looks answerable
+now. The flag `interest_cap_exempt` should default the same
+for bank and insurer, with the article cited, and I8 closes if the page
+confirms it. The wider point stands: S 623 to 626 claims the articles "read" contain nothing
 insurer-specific; they were read only in part.
 
 ### F15. Overclaimed leads, against the spec's own rule (major)
@@ -396,8 +400,8 @@ cite a source. Remove #19 as a lead until a dictionary exists.
 - Grants (S 414 to 417): no table shape. Specify `finance_grants(company,
   user, entity, grant, expires_at, granted_by)`, a maker-checker for
   granting, and an audit event. Grants are company-wide in S; add entity
-  scope (S 227 to 230 has several legal entities).
-- Auditor (S 74, 389 to 390): the only principals are four roles plus
+  scope (S 228 to 230 has several legal entities).
+- Auditor (S 74, 387 to 389): the only principals are four roles plus
   service users (`users.kind`, 1309). An external auditor or regulator
   needs a principal type, an invite path, MFA, an expiry and a log of what
   they read. Not specified.
@@ -412,7 +416,7 @@ cite a source. Remove #19 as a lead until a dictionary exists.
   never an approver (1309), so `created_by` on system postings is
   defined.
 - IBAN: `contract` `Iban = ^AE\d{21}$` (primitives.ts line 17). Overseas
-  suppliers and brokers (S 640, A 204) have non-AE IBANs; the field would
+  suppliers and brokers (S 654, A 204) have non-AE IBANs; the field would
   reject them. Add a foreign bank detail type.
 
 ### F17. Privacy and data protection thin for a ledger of people (major)
@@ -420,7 +424,7 @@ cite a source. Remove #19 as a lead until a dictionary exists.
 - No protection impact note (24c requires one for features touching
   personal data). Agents, brokers, sole-trader suppliers and employees
   appear with names, bank details and amounts.
-- S 381 to 383 purge and S 922 "PDPL erasure against retention" are left
+- S 376 to 381 purge and S 922 "PDPL erasure against retention" are left
   open, but the design fights itself: `files` rows are never deleted
   (`070_files.sql`), `payroll_app` has no DELETE grant on them, and
   `delete-grants.test.ts` pins the exact list of tables with DELETE
@@ -437,21 +441,21 @@ cite a source. Remove #19 as a lead until a dictionary exists.
 ### F18. VAT and tax computation details that will not survive contact (major)
 
 - `vatOnNet` (`vat-line.ts` line 33) rounds one amount; per-line calls
-  round per line, against S 187 and R06. Call it once per document and
+  round per line, against S 163 to 165 and R06. Call it once per document and
   allocate with largest remainder. `checkDocumentVat` allows a tolerance
-  of 1 fil by convention (`vat-pack.ts`), not "to the fils" (S 303 to 304).
+  of 1 fil by convention (`vat-pack.ts`), not "to the fils" (S 488 to 489).
 - `Vat201Doc` has one `treatment` per document and `direction` only
   `sale` or `purchase`. Mixed documents (standard plus zero lines) need a
   line-level adapter; sub-ledger mode has no sales and `computeVat201`
   will raise sale problems. Specify the adapter.
-- Per-document `claimedVat` against a per-period decision (S 296 to 298):
+- Per-document `claimedVat` against a per-period decision (S 289 to 293):
   define the allocation of the signed figure to documents.
 - Standard rate: the pack marks it `secondary` from a guide example
   (`vat-pack.ts` lines 13 to 21). The rulebook has now read the decree-law
   and the regulation. Re-source it before the VAT working is shown.
 - Tax year: ER 55(1) to 55(5) ties the tax year to the return periods, not
-  the fiscal year. S 229 has `fiscal year start` only; add the VAT tax-year
-  end (true-up timing S 305 to 307, 250,000 test).
+  the fiscal year. S 228 to 230 has `fiscal year start` only; add the
+  VAT tax-year end (true-up timing S 305 to 307, 250,000 test).
 - Box 9 meaning (S 339): the 2021 guide's Box 9 VAT column is the
   recoverable amount. State that irrecoverable VAT is excluded (R19).
 - Label `ER55-value-of-supplies` "Arabic in-force text" (S 302): the
@@ -472,7 +476,7 @@ most (S 575 to 588). Missing from G or from every slice:
   pass only if written that way; say so).
 - `files` changes: mime allows PDF, PNG and JPEG only (`070_files.sql`
   line 14) so XML needs a migration; there is no page-count column;
-  `attached_to` is write-once and single (S 197 to 198 needs a link table,
+  `attached_to` is write-once and single (S 184 to 186 needs a link table,
   which `bill_files` provides, but journals also need one).
 - MFA, step-up and idempotency keys on every post route.
 - A real-PostgreSQL race suite exists in outline
@@ -488,7 +492,7 @@ most (S 575 to 588). Missing from G or from every slice:
 - The graph (S 731 to 743) says B, C, D, E, G1 run in parallel after A.
   D's close checklist needs undecided VAT (C), the accrual run (E) and
   the exception queue (A); D's acceptance cannot be met in parallel.
-- B's bill lines carry attribution and tax codes (A 161, S 291 to 294),
+- B's bill lines carry attribution and tax codes (A 161, S 283 to 287),
   which belong to C (1807). B needs C's tax code table first, or tax
   codes move to A0.
 - Split allocation is claimed as lead N2 #6, but `cost_allocations` is in
@@ -522,10 +526,10 @@ rounding of a split never differs from the document total by a fil.
 
 ### F23. E-invoicing timing and field list (minor)
 
-S 529 to 530: for the 50m band the ASP date was 30 Oct 2026; today is
+S 528 to 530: for the 50m band the ASP date was 30 Oct 2026; today is
 29 Nov 2026, so that date has passed. The screen must show "overdue", not
 "due" (S 887 notes 1 Jan 2027 is weeks away). S 535 to 545 lists the
-fields while S 553 to 554 says "no field list in code (scan test)". A
+fields while S 546 to 555 says "no field list in code (scan test)". A
 zod model of the list is a field list in code; hold it as a data file per
 dictionary version. Slice F in wave 3 (S 741) will land after the live
 date; move the inbound-XML part earlier.
@@ -535,7 +539,7 @@ date; move the inbound-XML part earlier.
 S 321 "all five numbers": the text names 375,000, 100,000 and 10,000
 (three), plus a cash limit and a 12-month window, which the rulebook does
 not give as numbers. List them. R18 (rulebook line 229) says "payable
-blocked"; S 321 to 324 blocks input-tax approval only. Pick one and note
+blocked"; S 315 to 326 blocks input-tax approval only. Pick one and note
 the deviation (blocking only input tax is the narrower and more defensible
 reading of DL 54 bis, but say so).
 
@@ -557,7 +561,7 @@ there. S 101 says the ERP preview is `setup/erp/source.ts`; the chart is in
 - The scan `packages/engine/tests/no-tax-figures.test.ts` bans
   `recoverable` and `5%` in product folders. The chart names 1410 "Input
   VAT recoverable (decided)", 1130 "Fines recoverable", 1140 "Commissions
-  recoverable" (A 11 to 12, 193). They will fail the scan once it is
+  recoverable" (A 10 to 14, 193). They will fail the scan once it is
   extended to `src/ledger` (S 588), and S 940 forbids the word as a
   decision. Rename ("Input VAT, decided", "Fines to recover") or scope the
   allowlist, and state which directories are scanned: the scan reads API
@@ -568,9 +572,9 @@ there. S 101 says the ERP preview is `setup/erp/source.ts`; the chart is in
 
 ### F27. Hash chain, erasure and retention interplay (minor)
 
-Covered by F6 and F17; one note: S 380 extensions (+4, +1, +2) are the Tax
-Procedures rules on a 5-year base (TP ER Art 3); the ledger default is 7
-(CT Art 56). Say whether the extensions add to 7 or only to 5.
+Covered by F6 and F17; one note: the S 376 to 381 extensions (+4, +1, +2)
+are the Tax Procedures rules on a 5-year base (TP ER Art 3); the ledger
+default is 7 (CT Art 56). Say whether the extensions add to 7 or only to 5.
 
 ### F28. Intercompany (minor)
 
@@ -600,7 +604,7 @@ names only the ledger head.
 
 S 595 to 603: the ER 42 reading matches the rulebook (lines 72 to 75).
 Keep "usual reading not confirmed". I6 to I10 stay for counsel; I8 closes
-(F14).
+if F14 is confirmed on the page.
 
 ### F32. Slice acceptance wording (minor)
 
@@ -608,96 +612,149 @@ S 802 "Box 3 equals Box 10 for a fully recoverable reverse-charge bill" is
 right only for an entity with full recovery; the spec's bank cannot meet
 it for a real return (F3). Add the partial-recovery variant.
 
+## 4a. Binding rulings (LEDGER 24b, 24c, 24l, 24m)
+
+### F33. No tenant-configuration contribution, no pack path (major)
+
+24m: one codebase, everything client-specific is per-tenant configuration
+in a pack that can be exported, reviewed, re-applied and used to seed a
+sandbox tenant; "each module agent states which settings it adds"; the
+tenant-configuration spec is written "before more modules land". The
+finance spec:
+
+- Has no list of the settings it adds. They are scattered: sector profile,
+  mode, region lock, fiscal year (S 228 to 230), chart template and
+  `ext_code` (S 139 to 142), rule versions (S 254 to 255), chain tiers and
+  grant names (S 414 to 417, S 903), thresholds from Decision 13 (S 321),
+  ratio method (S 299 to 307), retention classes (S 376 to 381), lock
+  matrix (F12). Add one table: setting, scope (company, entity), default,
+  who changes it, whether it is exported in the pack.
+- Says templates are "then owned by the company" (S 139) with no export,
+  import or sandbox seeding path. Rules, chart, `ext_map` and grants must
+  round-trip through the pack, versioned.
+- Makes no mention of the tenant-configuration spec. I found none in
+  `docs/`. Treat it as a prerequisite of slice A0, or A0 must define the
+  minimum pack schema itself.
+- Slice A acceptance is "against the demo company" (S 751 to 767) with the
+  demo's hard-coded names. State that tests run on two seeded profiles
+  (bank and SME) from packs, so a hard-coded "bank" word fails.
+
+### F34. The insurer commission stream and the 24l test (minor)
+
+24l's five-part test: UAE, inside the denominator (running the company, not
+its line of business), useful to a bank or insurer, not another party's
+licensed activity, consistent with privacy decisions. The commission
+stream (S 645 to 668, A 193 to 206) is the insurer's acquisition cost: it
+passes only because 24l lists "commission clawback" as a priority for the
+insurer. The stream is also outside the bank profile. State the test in
+the spec, gate the stream to the insurer profile (a bank must never see
+the accounts, the dimension or the screens), keep it to gross events from
+the insurer's core (no commission calculation, no DAC, S 658 to 662), and
+re-check that agents and brokers as individuals fall under the privacy
+note (F17). WPS wording: S carries only an entity flag (R36, A 148) and
+names no WPS file in the posting tables; pass, but the PRO and
+reconciliation demos still carry WPS words (24l "known contradiction"),
+and the profile flag must hide them.
+
+### F35. Manual-step lines missing for slices F and G (minor)
+
+24b rule 6 requires "before N steps, after M" per feature. Slices A to E
+have a Removes line (S 771, 788, 807, 821, 839). F (S 842 to 854) and G
+(S 856 to 869) have none; budgets (S 427 to 429) and the GL release flow
+(S 460 to 467) have none either. Add them, or mark the slice as removing
+no steps and say why it is still wanted. 24c vocabulary (demo scene,
+backed, verified) is used consistently in S 84 to 99.
+
 ## 5. Verified claims
 
 Result key: OK = matches; WRONG = contradicted; PART = partly right.
 
-V1 [OK (needs 1800, F1)] Migrations 1801 to 1814 are free (S 570, D 60)  Checked
-    in: `packages/api/migrations` (001 to 013, 070 to 076, 601 to 605, 801 to
-    807, 901 to 908, 1301 to 1315); `db/migrate.ts` accepts 3 or 4 digits, sorts
-    numerically; two other branches sampled, none has 18xx
-V2 [OK] Plan 12 holds 1201 to 1208, Plan 16 1601 to 1610 (S 570)  Checked in:
-    plan 12 line 161, plan 16 line 210
-V3 [OK] Payslips sealed, only run gross in clear (S 109)  Checked in:
-    `007_payroll.sql` header and columns
-V4 [OK] `memberships.role` is owner, hr, manager, employee (S 415)  Checked in:
-    `001_tenancy.sql` line 58; `contract/roles.ts`
-V5 [OK] `audit_events` raises on UPDATE and DELETE; head locked `FOR UPDATE` (S
-    165, 172)  Checked in: `002_audit.sql`; `audit/audit.ts` `lockHead`
-V6 [WRONG (F1)] Approval spine reusable with new subject types (S 411)  Checked
-    in: `601_approvals.sql`, `contract/approvals.ts`
-V7 [WRONG (F2)] Pay run goes through "the existing chain" (A 33)  Checked in:
-    `payroll/pay-runs.ts` `approvePayRun`; Plan 6 ruling 10
-V8 [PART: sha256 yes; no page count; PDF, PNG, JPEG only] Files store keeps
-    SHA-256 and page count (S 480 to 481)  Checked in: `070_files.sql`
-V9 [OK] `ReceiptReader` seam, null by default, schema-checked output (S 479)
-    Checked in: `receipts/reader.ts`
-V10 [OK] Engine has `vatOnNet`, `checkDocumentVat`, `computeVat201`,
-    `computeCorporateTax`, `einvoicingDeadlines`, `tinFromTrn`,
-    `participantIdFor`, `accruedHalves` (S 102 to 105)  Checked in:
-    `engine/src/tax/*`, `time/leave-accrual.ts`
-V11 [WRONG name: `calculateGratuity`; cap is `capYearsOfWage` = 2 (OK)] Engine
-    has `computeGratuity` with the two-year cap (S 102 to 103)  Checked in:
-    `gratuity.ts`
-V12 [OK (it throws)] GCC nationals are refused by the engine (S 222)  Checked
-    in: `gratuity.ts` `refuseGccNational`
-V13 [OK (AED 45,000)] Gratuity 6 years on 10,000 = 5 x 21 + 1 x 30 days (S 833)
-    Checked in: `gratuity-pack.ts` lines 24 to 28, `dailyWageDivisor` 30
-V14 [WRONG path] `ROUTE_GROUPS` in `packages/api/src/routes/index` (S 747)
-    Checked in: `contract/src/routes.ts` line 29
-V15 [PART: no `SignedMoney`; 9 digits, non-negative] `Money` and `SignedMoney`
-    in contract (S 568)  Checked in: `contract/primitives.ts`
-V16 [PART: scans `api/src/tax`, `einvoicing`, contract tax files only; bans
-    "recoverable" (F26)] Plan 12 banned-wording scan applies (S 126, 588)
-    Checked in: `engine/tests/no-tax-figures.test.ts`
-V17 [OK; file path differs (F25)] ERP preview code 2120 (staff loans) typed
-    liability (S 101)  Checked in: `demo-data/src/wpe-erp.ts` line 75
-V18 [OK (2125, 2190 differ from A's 2150; not claimed)] Codes 5010 to 5090,
-    2110, 2115 match the demo (S 145)  Checked in: `wpe-erp.ts` lines 66 to 72
-V19 [PART: `bank-fee`, `manual` missing (F10)] Recon resolutions are those in
-    `recon-match.ts` (A 91)  Checked in: `recon-match.ts` lines 29 to 30
-V20 [OK] Plan 12 `claimedVat` is the decided figure (S 292)  Checked in: plan 12
-    line 137; `vat201-types.ts`
-V21 [OK] Plan 16 F1 to F10 as in A 176 to 189; `BankFileExporter`,
-    `AccountingAdapter` ports  Checked in: plan 16 lines 11 to 34, 996, 2298
-V22 [OK] ER 42(2) to (4) insurer reading (S 595 to 603)  Checked in: rulebook
-    1.5, lines 72 to 75
-V23 [OK] ER 53(1)(a) to (c) tags (S 281 to 289)  Checked in: rulebook 1.7
-V24 [OK ("five numbers" unclear, F24)] Decision 13: 375,000, 100,000, 10,000; 1
-    Oct 2026 (S 315 to 324)  Checked in: rulebook line 23, R18
-V25 [OK] ER 55(7)(c) whole percent; 55(9) to (10) true-up; 55(11) AED 250,000 (S
-    303 to 307)  Checked in: rulebook line 89
-V26 [OK (base issue F27)] Retention 7, 10, 15 years; extensions +4, +1, +2 (S
-    376 to 379)  Checked in: rulebook 3, 4.1
-V27 [OK] CT Art 33(2), 33(7), 32 at 50 percent (S 363 to 369)  Checked in:
-    rulebook 3
-V28 [PART: (b) names an Insurance Provider (F14)] CT Art 30(6)(a) names a Bank;
-    insurer unread (S 365, 628)  Checked in: portal PDF, Art 30(6)
-V29 [OK] E-invoicing dates by band; exempt financial services out (S 530 to 534)
-    Checked in: rulebook 2.1
-V30 [OK] CBUAE Arts 6.1, 6.3, 8.1; register, exit, breach (S 49, 383, 391)
-    Checked in: rulebook 4.2
-V31 [OK] Decision 4/2026: whole scans, system access, keys, third party (S 388
-    to 394)  Checked in: rulebook 4.1
-V32 [OK] ER 54(2) six months; DL 63 credit note; DL 64 recipient (S 295 to 297,
-    357)  Checked in: rulebook 1.2, 1.6
-V33 [OK] Reverse charge posting balances (S 313)  Checked in: rulebook 1.3
-V34 [OK] Odoo chain and hard lock parity; Zoho direct filing; Keka re-export;
-    Wafeq no webhooks (S 705 to 714)  Checked in: note 2 section 0, matrix; note
-    1 line 132
-V35 [OK labels; verdicts breach the rule (F15)] Evidence labels per item (A 216
-    to 236)  Checked in: note 2 section 5, note 1 section 6
-V36 [OK (40 IDs match); R28 to R31 and R35 queried (F4, F5)] R01 to R40 listed
-    with phases (A 105 to 146)  Checked in: rulebook section 6
-V37 [OK] Claimant, maker and linked users are excluded as approver (S 422 to
-    425)  Checked in: `approvals/subjects.ts` `employeeUsers`
-V38 [OK] Audit allowlists are per module files (S 748)  Checked in:
-    `audit/allowlist-*.ts`
-V39 [WRONG: external scheduler, none set up (F13)] Jobs run on a schedule (S
-    253)  Checked in: `jobs/jobs.ts`, `main.ts`
-V40 [WRONG place: hash is in API (F6)] Hash chain in the pure engine (S 128)
-    Checked in: `engine/package.json`, `audit/canonical.ts`
-V41 [OK] S, A, D have no line over 80 columns  Checked in: awk on all three
+- V1 [OK (needs 1800, F1)] Migrations 1801 to 1814 are free (S 565 to 573, D 60)
+  Checked in: `packages/api/migrations` (001 to 013, 070 to 076, 601 to 605, 801
+  to 807, 901 to 908, 1301 to 1315); `db/migrate.ts` accepts 3 or 4 digits,
+  sorts numerically; this worktree only (other branches not scanned)
+- V2 [OK] Plan 12 holds 1201 to 1208, Plan 16 1601 to 1610 (S 565 to 573)
+  Checked in: plan 12 line 161, plan 16 line 210
+- V3 [OK] Payslips sealed, only run gross in clear (S 107 to 109)  Checked in:
+  `007_payroll.sql` header and columns
+- V4 [OK] `memberships.role` is owner, hr, manager, employee (S 415)  Checked
+  in: `001_tenancy.sql` line 58; `contract/roles.ts`
+- V5 [OK] `audit_events` raises on UPDATE and DELETE; head locked `FOR UPDATE`
+  (S 166, 171 to 177)  Checked in: `002_audit.sql`; `audit/audit.ts` `lockHead`
+- V6 [WRONG (F1)] Approval spine reusable with new subject types (S 411)
+  Checked in: `601_approvals.sql`, `contract/approvals.ts`
+- V7 [PART (F2)] Pay run goes through "the existing chain" (A 33)  Checked in:
+  `payroll/pay-runs.ts` `approvePayRun`; Plan 6 ruling 10
+- V8 [PART: sha256 yes; no page count; PDF, PNG, JPEG only] Files store keeps
+  SHA-256 and page count (S 480 to 481)  Checked in: `070_files.sql`
+- V9 [OK] `ReceiptReader` seam, null by default, schema-checked output (S 482)
+  Checked in: `receipts/reader.ts`
+- V10 [OK] Engine has `vatOnNet`, `checkDocumentVat`, `computeVat201`,
+  `computeCorporateTax`, `einvoicingDeadlines`, `tinFromTrn`,
+  `participantIdFor`, `accruedHalves` (S 102 to 105)  Checked in:
+  `engine/src/tax/*`, `time/leave-accrual.ts`
+- V11 [WRONG name: `calculateGratuity`; cap is `capYearsOfWage` = 2 (OK)] Engine
+  has `computeGratuity` with the two-year cap (S 102 to 103)  Checked in:
+  `gratuity.ts`
+- V12 [OK (it throws)] GCC nationals are refused by the engine (S 222)  Checked
+  in: `gratuity.ts` `refuseGccNational`
+- V13 [OK (AED 45,000)] Gratuity 6 years on 10,000 = 5 x 21 + 1 x 30 days (S
+  833) Checked in: `gratuity-pack.ts` lines 24 to 28, `dailyWageDivisor` 30
+- V14 [WRONG path] `ROUTE_GROUPS` in `packages/api/src/routes/index` (S 747)
+  Checked in: `contract/src/routes.ts` line 29
+- V15 [PART: no `SignedMoney`; 9 digits, non-negative] `Money` and `SignedMoney`
+  in contract (S 568)  Checked in: `contract/primitives.ts`
+- V16 [PART: scans `api/src/tax`, `einvoicing`, contract tax files only; bans
+  "recoverable" (F26)] Plan 12 banned-wording scan applies (S 124 to 126, 588)
+  Checked in: `engine/tests/no-tax-figures.test.ts`
+- V17 [OK; file path differs (F25)] ERP preview code 2120 (staff loans) typed
+  liability (S 101)  Checked in: `demo-data/src/wpe-erp.ts` line 75
+- V18 [OK (2125, 2190 differ from A's 2150; not claimed)] Codes 5010 to 5090,
+  2110, 2115 match the demo (S 145)  Checked in: `wpe-erp.ts` lines 66 to 72
+- V19 [PART: `bank-fee`, `manual` missing (F10)] Recon resolutions are those in
+  `recon-match.ts` (A 91)  Checked in: `recon-match.ts` lines 29 to 30
+- V20 [OK] Plan 12 `claimedVat` is the decided figure (S 292)  Checked in: plan
+  12 line 137; `vat201-types.ts`
+- V21 [OK] Plan 16 F1 to F10 as in A 176 to 189; `BankFileExporter`,
+  `AccountingAdapter` ports  Checked in: plan 16 lines 11 to 34, 996, 2298
+- V22 [OK] ER 42(2) to (4) insurer reading (S 595 to 603)  Checked in: rulebook
+  1.5, lines 72 to 75
+- V23 [OK] ER 53(1)(a) to (c) tags (S 283 to 288)  Checked in: rulebook 1.7
+- V24 [OK ("five numbers" unclear, F24)] Decision 13: 375,000, 100,000, 10,000;
+  1 Oct 2026 (S 315 to 324)  Checked in: rulebook line 23, R18
+- V25 [OK] ER 55(7)(c) whole percent; 55(9) to (10) true-up; 55(11) AED 250,000
+  (S 303 to 307)  Checked in: rulebook line 89
+- V26 [OK (base issue F27)] Retention 7, 10, 15 years; extensions +4, +1, +2 (S
+  376 to 379)  Checked in: rulebook 3, 4.1
+- V27 [OK] CT Art 33(2), 33(7), 32 at 50 percent (S 363 to 369)  Checked in:
+  rulebook 3
+- V28 [PART: (b) names an Insurance Provider (F14)] CT Art 30(6)(a) names a
+  Bank; insurer unread (S 365, 628)  Checked in: portal PDF, Art 30(6)
+- V29 [OK] E-invoicing dates by band; exempt financial services out (S 530 to
+  534) Checked in: rulebook 2.1
+- V30 [OK] CBUAE Arts 6.1, 6.3, 8.1; register, exit, breach (S 49 to 52, 382 to
+  394) Checked in: rulebook 4.2
+- V31 [OK] Decision 4/2026: whole scans, system access, keys, third party (S 387
+  to 394)  Checked in: rulebook 4.1
+- V32 [OK] ER 54(2) six months; DL 63 credit note; DL 64 recipient (S 295 to
+  297, 357)  Checked in: rulebook 1.2, 1.6
+- V33 [OK] Reverse charge posting balances (S 313)  Checked in: rulebook 1.3
+- V34 [OK] Odoo chain and hard lock parity; Zoho direct filing; Keka re-export;
+  Wafeq no webhooks (S 705 to 714)  Checked in: note 2 section 0, matrix; note 1
+  line 132
+- V35 [OK labels; verdicts breach the rule (F15)] Evidence labels per item (A
+  216 to 236)  Checked in: note 2 section 5, note 1 section 6
+- V36 [OK (40 IDs match); R28 to R31 and R35 queried (F4, F5)] R01 to R40 listed
+  with phases (A 105 to 146)  Checked in: rulebook section 6
+- V37 [OK] Claimant, maker and linked users are excluded as approver (S 422 to
+  425)  Checked in: `approvals/subjects.ts` `employeeUsers`
+- V38 [OK] Audit allowlists are per module files (S 748)  Checked in:
+  `audit/allowlist-*.ts`
+- V39 [ASSUMED, ABSENT (F13)] Jobs and workers run on a schedule (S 256 to 260,
+  271)  Checked in: `jobs/jobs.ts`, `main.ts`
+- V40 [WRONG place: hash is in API (F6)] Hash chain in the pure engine (S 122 to
+  123) Checked in: `engine/package.json`, `audit/canonical.ts`
+- V41 [OK] S, A, D have no line over 80 columns  Checked in: awk on all three
 
 ## 6. Recommended changes to the slice plan
 
