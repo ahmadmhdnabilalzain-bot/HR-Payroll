@@ -21,7 +21,9 @@
     "lines:ops": "node scripts/check-ops-line-length.mjs",
     "ops:test": "node --test deploy/*.test.mjs",
     "ops:typecheck": "pnpm --filter @payroll/api exec tsc --noEmit -p ../../deploy/tsconfig.json",
-    "check": "pnpm lines && pnpm lines:ops && pnpm lines:test && pnpm ops:test && pnpm typecheck && pnpm ops:typecheck && pnpm test"
+    "check": "pnpm lines && pnpm lines:ops && pnpm lines:test && pnpm ops:test && pnpm typecheck && pnpm ops:typecheck && pnpm test",
+    "i18n:ar-parity": "pnpm --filter @payroll/web exec tsx scripts/arabic-parity.ts",
+    "i18n:ar-glossary": "pnpm --filter @payroll/web exec tsx scripts/arabic-glossary.ts"
   },
   "devDependencies": {
     "fast-check": "4.11.0",
