@@ -45,10 +45,11 @@ function suggestedNote(row: ExpiryView, gaps: string[]): string {
  * "Send to PRO". Disabled, with the reason beside it, when no PRO is
  * assigned. Nothing is sent: the note says so.
  */
-export function ShareWithPro(p: { row: ExpiryView }) {
+export function ShareWithPro(p: { row: ExpiryView; autoOpen?: boolean;
+  onClosed?(): void }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(p.autoOpen === true);
   const row = p.row;
   const active = activeCaseFor(data, state, row.id);
   const assigned = assignedPro(data, state);
@@ -98,7 +99,7 @@ export function ShareWithPro(p: { row: ExpiryView }) {
         setSentId(null); });
   };
   const close = (): void => { setOpen(false); setSentId(null);
-    setNote(null); setDeadline(null); setProId(null); };
+    setNote(null); setDeadline(null); setProId(null); p.onClosed?.(); };
   return (
     <>
       <button type="button" className={`${b.btn} ${b.quiet}`}

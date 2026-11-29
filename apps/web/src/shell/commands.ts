@@ -24,6 +24,8 @@ export interface Command {
   icon: IconName;
   /** Extra words that should match (both languages). */
   keywords: string;
+  /** What it will do, shown under the list while it is highlighted. */
+  detail?: string;
   run(): void;
 }
 
