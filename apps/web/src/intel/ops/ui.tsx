@@ -1,5 +1,5 @@
 import { use, useMemo, type ReactNode } from "react";
-import { loadTimeSource } from "../../demo/data/time-load";
+import { loadTimeSource, peekTime } from "../../demo/data/time-load";
 import type { OpsDraftEvent } from "../../demo/intel-ops-state";
 import { nextOpsId } from "../../demo/intel-ops-state";
 import { useDemo } from "../../demo/state";
@@ -16,6 +16,17 @@ import s from "./ops.module.css";
 export function useOps(): Ctx {
   const { data, state } = useDemo();
   const t = use(loadTimeSource()).data;
+  return useMemo(() => ctxOf(data, state, t), [data, state, t]);
+}
+
+/**
+ * The same picture without waiting for the Time data (tasks are left
+ * out): for a small overlay on another module's page, which must never
+ * suspend that page. Kit, housing and calendar rules need no tasks.
+ */
+export function useLiteOps(): Ctx {
+  const { data, state } = useDemo();
+  const t = peekTime();
   return useMemo(() => ctxOf(data, state, t), [data, state, t]);
 }
 

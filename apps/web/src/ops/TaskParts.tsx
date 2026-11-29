@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { DateClash } from "../intel/ops/DateClash";
 import { nextTaskId, type TaskLink } from "../demo/tasks-state";
 import { personFor } from "../demo/time-off";
 import { dayText } from "../people/words";
@@ -248,6 +249,7 @@ export function AssignSheet(p: { open: boolean; onClose(): void;
         <label htmlFor={ids.due}>Due</label>
         <input id={ids.due} type="date" value={due} min={asOf}
           onChange={(e) => setDue(e.target.value)} />
+        <DateClash date={due} kind="deadline" who={[to]} />
         <label htmlFor={ids.goal}>Goal it serves</label>
         <select id={ids.goal} value={goal} onChange={(e) =>
           setGoal(e.target.value)}>

@@ -5,6 +5,7 @@ import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { Money } from "../../ui/Money";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
+import { useKitTab } from "../../intel/ops/Overlays";
 import { Equipment } from "../../it/Equipment";
 import { assetsOf } from "../../it/model";
 import { Checklist } from "./Checklist";
@@ -59,6 +60,7 @@ function LeaverList() {
 
 function LeaverRecord(p: { id: string }) {
   const { data, state } = useDemo();
+  const kit = useKitTab(p.id);
   const l = data.moves.leavers().find((x) => x.employeeId === p.id);
   if (l === undefined) return <Missing what="leaver" />;
   const rows = itemsNow(l.id, l.items, state);
@@ -78,6 +80,7 @@ function LeaverRecord(p: { id: string }) {
         { id: "equipment", label: `Equipment (${assetsOf(data, state,
           l.employeeId).length})`, render: () => (
           <Equipment employeeId={l.employeeId} leaving />) },
+        ...(kit === null ? [] : [kit]),
         { id: "settlement", label: "Final settlement", render: () => (
           <Settlement leaver={l} />
         ) },

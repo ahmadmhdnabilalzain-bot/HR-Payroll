@@ -41,7 +41,7 @@ export function viewerOf(d: DemoData, s: DemoState): Viewer {
       .map((p) => p.id)) };
 }
 
-export function ctxOf(d: DemoData, s: DemoState, t: TimeData): Ctx {
+export function ctxOf(d: DemoData, s: DemoState, t: TimeData | null): Ctx {
   const asOf = d.people.asOf;
   const all = d.people.people();
   const byId = new Map(all.map((p) => [p.id, p]));
@@ -52,7 +52,7 @@ export function ctxOf(d: DemoData, s: DemoState, t: TimeData): Ctx {
     l.endDate >= asOf).map((l) => l.employeeId));
   return { d, s, asOf, set: s.ops.settings, viewer: viewerOf(d, s),
     staff: all.filter((p) => p.status !== "left"),
-    tasks: tasksOf(t, s), away, leave,
+    tasks: t === null ? [] : tasksOf(t, s), away, leave,
     name: (id) => byId.get(id)?.name.en ?? id,
     person: (id) => byId.get(id) };
 }
