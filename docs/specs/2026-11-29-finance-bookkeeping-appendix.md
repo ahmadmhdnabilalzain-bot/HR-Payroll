@@ -15,6 +15,11 @@ normal side (Dr or Cr), a class (normal, `pay-confidential`, `tax`,
 `clearing`) and the modes it is active in. Balances are signed: debit
 minus credit, held as `LedgerMoney` (spec 3.3). A balance on the side
 opposite to the normal side is shown with its sign, never hidden.
+The pay-confidential accounts are exactly these, and the database check on
+`employee_id` and the masking rule (spec 3.3, 3.9) read this one list: 1110,
+1130, 2110, 2115, 2150, 2210, 2220, 2230, 5010, 5020, 5030, 5040, 5090,
+5110, 5210, 5220, 5230. Social security payable (2140) and reimbursements
+(2130) are run totals and are not in it.
 Account names must not contain "recoverable", "filing-ready", "compliant"
 or "certified" (the banned-wording scan reads names, spec 3.17).
 
@@ -126,7 +131,7 @@ Expenses (claim approved, then reimbursed with the run or separately):
 | Event | Dr | Cr |
 | --- | --- | --- |
 | Claim approved, receipt with TRN and VAT | expense net; 1415 VAT | 2130 |
-| Receipt with VAT but no TRN | expense gross (no valid invoice) | 2130 |
+| Receipt with VAT but no TRN | expense net; 1415 VAT, flagged | 2130 |
 | Per diem and mileage (no VAT) | expense | 2130 |
 | Paid with the run, outside the file | 2130 | 1090 |
 | Paid separately | 2130 | 1090 |
@@ -169,7 +174,7 @@ Fleet charges (assumed interface; fleet not started):
 | Traffic fine received | 6230 (no VAT, R38) | 2010 or 2020 |
 | Fine recovery signed off | 1130 | 6230 |
 | Recovered through payroll | (payroll line) | 1130 |
-| Salik and parking | 6220; 1415 if a tax invoice | 2010 |
+| Salik and parking | 6220; 1415 if VAT shown | 2010 |
 | Fuel, repairs, insurance | 6210/6240; 1415 | 2010 |
 
 Fine recovery is a flagged proposal for HR; nothing is deducted without
@@ -181,8 +186,8 @@ Reconciliation. Resolution kinds are those in `recon-match.ts`
 
 | Resolution | Dr | Cr |
 | --- | --- | --- |
-| `bank-charge`, marked as a bank charge | 6310; 1415 if VAT shown | 1090 |
-| `bank-fee`, accepted as a fee on a matched payment | 6310; 1415 | 1090 |
+| `bank-charge`, a bank charge | 6310; 1415 if VAT shown | 1010 (B), 1095 (S) |
+| `bank-fee`, accepted as a fee | 6310; 1415 if VAT shown | 1010 (B), 1095 (S) |
 | `manual`, matched by hand | as a match (1090) | 1010 (B), 1095 (S) |
 | Returned payment (credit back) | 1010 (B), 1095 (S) | 1090 |
 | `hold`, pay held after a return | 1090 | 2115 |
@@ -190,10 +195,12 @@ Reconciliation. Resolution kinds are those in `recon-match.ts`
 | `not-payroll` | no entry; goes to finance | |
 | `carry`, `raised`, `ignore-duplicate` | no entry; item stays open | |
 
-A fee row posts only for the difference, from the line, never by itself.
+A fee row posts only the fee amount, from the statement line, never by
+itself; the payment it came with posts separately as a match against 1090.
 `manual` posts the matched amount like an automatic match and is flagged
 "matched by hand"; a difference needs its own resolution. Bank charges with
-VAT need the bank's tax invoice attached, else VAT stays in cost.
+VAT need the bank's tax invoice attached, else the VAT is held in 1415 and
+flagged `no-tax-invoice` (books mode leaves it in cost at settlement).
 
 Intercompany (spec 3.5). The charging entity posts Dr 1150 (counterpart),
 Cr the recovery in its expense accounts; the receiving entity posts Dr
@@ -229,7 +236,8 @@ cost account exists in this ledger (spec 3.18).
 ## Appendix C. Requirements R01 to R40
 
 Phase: now = built in the slices named in the spec. now* = the mechanism
-ships, the value stays empty until counsel or the FTA answers. books =
+ships, the value stays empty until counsel or the FTA answers. books* =
+books mode only, and the value stays empty until counsel answers. books =
 books mode only, later. later = after the first release. counsel = built
 only after the question closes. flag = recorded and shown, not computed.
 not built = removed from this scope. Test ideas are the rulebook's,
@@ -302,7 +310,7 @@ Slice in brackets. Plan and tenant-configuration numbers are in D2.
 | | ledger_settings, ledger_dimension_values (business line) |
 | 1802 | A0: tax_codes (typed, with `undetermined`, `import`) |
 | 1803 | A1a: journal_series, journals, journal_lines, journal_detail, |
-| | ledger_heads, triggers and seal |
+| | journal_drafts, journal_files, ledger_heads, triggers, seal |
 | 1804 | A1a: ledger_periods, lock_exceptions |
 | 1805 | A1a: finance_grants, finance_actions (SoD log) |
 | 1806 | A1b: posting_rules, posting_rule_versions, posting_events, |
@@ -310,10 +318,12 @@ Slice in brackets. Plan and tenant-configuration numbers are in D2.
 | | cost_allocations |
 | 1807 | A1b: gl_batches, gl_batch_lines, gl_acks |
 | 1808 | B: supplier_verifications, bill_line_tax, bill_postings |
-| 1809 | B: document_reads, field_reviews; `files_mime_check` final list |
+| 1809 | B: document_reads, field_reviews; `files.page_count`; |
+| | `files_mime_check` final list (pdf, png, jpeg, csv, zip, xml) |
 | 1810 | E: assets, asset_depreciation, prepayments, accrual_runs |
 | 1811 | books mode, later: vat_attributions, tax_decisions, vat_ratios, |
-| | vat_other_input |
+| | vat_other_input; `vat_documents.source` gains `ledger-bill`; |
+| | `tax_codes.plan12_category_id` (nullable link) |
 | 1812 | books mode, later: retention_classes, legal_holds, purge_requests |
 | 1813 | B: fx_rates (rate, date, evidence) |
 | 1814 | D: pack_runs |
@@ -329,13 +339,17 @@ skipped (`db/migrate.ts`). 1104 (Plan 11) changes the same approval
 constraints as 1800; 1800 drops them by name with `IF EXISTS` and sets the
 final shape, so it is correct in either order, but 1104 must not be applied
 after 1800 on a deployed database. `files_mime_check`: 070, then 1105
-(csv, zip), then 1809: the last in numeric order wins, 1809 lists the union
-(pdf, png, jpeg, csv, zip, xml), and a test pins the final list.
+(csv, zip), then 1809. 1809 lists the union (pdf, png, jpeg, csv, zip,
+xml) and a test pins it; the same rule applies: 1105 must be merged before
+1809 is applied, because a later-arriving 1105 would be applied after 1809
+and re-narrow the list (applied files are skipped, unapplied ones run in
+numeric order). The coordinator checks the order at each merge.
 
 ## Appendix D2. Plan adoption and table ownership
 
-Every table and every planned migration has one owner. Plans 12 and 16 are
-amended, not run, for the parts below. The numbers come from the branch
+Every table and every planned migration has one owner. Plan 12 is adopted
+as built; Plan 16 is amended in text, then built inside slice B. The numbers
+come from the branch
 survey in `2026-11-29-finance-revision-notes.md` (section 1).
 
 Plan 6 (HEAD, built): approvals and expenses. Adopted. Plan 6 owns
@@ -352,15 +366,15 @@ this branch only). Adopted as built, not superseded:
 - `tax_profiles`, `tax_categories` (1201): the VAT category list of the
   owner's VAT module. Finance `tax_codes` (1802) is the ledger's own table
   because its treatments (`undetermined`, `import`) are not in the Plan 12
-  CHECK; slice C adds a nullable `plan12_category_id` link when Plan 12
-  merges. One table per concept: `tax_categories` for the VAT register,
+  CHECK; migration 1811 (books mode) adds a nullable `plan12_category_id`
+  link. One table per concept: `tax_categories` for the VAT register,
   `tax_codes` for ledger lines.
 - `vat_documents` (1202), `employee_expense_vat` (1203), `vat_returns`
   (1204), `ct_worksheets` (1205): owned by Plan 12. In S profiles the VAT
   return module is hidden by configuration (spec 3.7); in B the ledger
   feeds it. A ledger bill links to one `vat_documents` row through
   `bill_postings`; `vat_documents.source` gains `ledger-bill` by an
-  amendment owned by slice C (books mode).
+  amendment owned by 1811 (slice C2, books mode).
 - `einvoicing_readiness`, `einvoices`, `einvoice_sends`, `einvoice_cursor`
   (1206 to 1208): owned by Plan 12. Inbound XML becomes a draft bill through
   Plan 12's match, then the 3.15 pipeline (slice B).
@@ -392,10 +406,13 @@ Tenant configuration (spec 2001 to 2012, not built): owns `tenant_profile`
 reviews, `tenant_role_grants` (2007; role-level grant names that modules
 register). Finance registers its nine grant names there. `finance_grants`
 (1805) holds the per-user, per-entity assignment with expiry and a
-maker-checker; the two do not overlap. Branch and cost-centre tables and the
+maker-checker. The shape of `tenant_role_grants` is not given in that
+spec, so "no overlap" is a design intent to confirm when 2007 is written. Branch
+and cost-centre tables and the
 employee assignment with effective dates are a prerequisite owned by tenant
-configuration; no number is assigned (2011 is reserved for follow-ups, and
-that spec's migration list must be amended). Finance holds no branch or
+configuration; no number is assigned (2011 and 2012 are reserved there for
+other follow-ups; that spec lists 2013 to 2019 as free, so 2013 is
+suggested, and its migration list must be amended). Finance holds no branch or
 cost-centre column.
 
 Plans 10, 13, 14, 17: no finance table. Plan 17 adds

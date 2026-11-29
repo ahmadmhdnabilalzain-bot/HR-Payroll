@@ -23,11 +23,13 @@ they create or alter.
 - api-plan-7: none (070 to 076 are already in HEAD).
 - api-plan-9: none (901 to 908 are already in HEAD).
 - api-plan-10: 1001 to 1010. rating_scales, talent_settings, skills,
-  employee_skills, succession_plans, objectives, kpis, kpi_readings,
-  appraisal_cycles, appraisals (+3 columns), appraisal_reviews,
-  appraisal_peers, bonus_plans, bonus_proposals, courses, certifications,
+  employee_skills, succession_plans, kpis, kpi_readings, objectives,
+  appraisal_cycles, appraisals, appraisal_reviews, appraisal_peers,
+  bonus_plans, bonus_proposals, courses, certifications,
   training_assignments, training_requirements, kudos, kudos_recipients,
-  surveys and three survey tables.
+  surveys, survey_invitees, survey_participation, survey_responses.
+  Alters `appraisals` (+4 columns: final_rating, final_reason_enc,
+  final_set_at, final_set_by) and `succession_plans` (+candidates_enc).
 - api-plan-11: 1101 to 1108. contract_salaries, gate_acknowledgements,
   filings, payslip_seals, verification_keys, pay_run_corrections,
   report_definitions, report_exports, report_schedules, evidence_items,
@@ -38,11 +40,16 @@ they create or alter.
   employee_expense_vat, vat_returns, ct_worksheets, einvoicing_readiness,
   einvoices, einvoice_sends, einvoice_cursor (1208 is an index).
 - api-plan-13: 1316. sso_start_counters.
-- api-plan-14: 1401 to 1406. meeting settings, participants, joins,
-  consents, recordings, transcripts, summaries, action items.
+- api-plan-14: 1401 to 1406. meeting_settings, meetings,
+  meeting_participants, meeting_joins, meeting_consents,
+  meeting_recordings, meeting_transcripts, meeting_summaries,
+  meeting_action_items.
 - api-plan-17: 1701 to 1705. import_batches, import_rows, parallel_runs,
-  intranet pages, posts and settings, directory_prefs, chat tables. Alters
-  `employees`, `attendance`, `leave_adjustments` (+import_batch_id).
+  intranet_posts, intranet_pages, intranet_page_versions,
+  intranet_settings, directory_prefs, chat_channels, chat_events,
+  chat_heads, chat_members, chat_messages, chat_reports, chat_settings.
+  Alters `employees`, `attendance`, `leave_adjustments`
+  (+import_batch_id).
 
 Findings that decide the finance spec.
 
@@ -56,8 +63,10 @@ Findings that decide the finance spec.
 - Plan 11 1104 also adds `pay_runs.kind` (`regular`, `correction`), so the
   payroll stream must name correction runs (spec Appendix B).
 - Plan 11 1105 widens `files_mime_check` (adds csv, zip) and the size cap.
-  Finance needs XML too (spec 3.15, 1809): one list, last in numeric
-  order wins, a test pins it.
+  Finance needs XML too (spec 3.15, 1809): 1809 lists the union and a
+  test pins it. Same merge-order rule as 1104 against 1800: 1105 must be
+  merged before 1809 is applied on a deployed database, or a
+  later-arriving 1105 would re-narrow the list.
 - Plan 16 has no branch: plan text only (`1601` to `1610`, tables listed
   in Appendix D2). Plans 15 and 16 are plan text; nothing is built.
 - Numbers: no branch and no HEAD file uses 1800 to 1819 or 2001 to 2012.
@@ -191,7 +200,8 @@ Each was read in the code in this worktree on 29 Nov 2026.
   follow-ups"). None creates a branch, cost centre or
   employee-assignment table. The spec therefore records it as a
   prerequisite owned by tenant configuration, number not yet assigned
-  (suggest 2011), and says A1b's dimensioned payroll posting is not ready
+  (suggest 2013: that spec lists 2013 to 2019 as free, and 2011 and 2012
+  are reserved there), and says A1b's dimensioned payroll posting is not ready
   until it exists. Until then payroll posts by department (which exists).
 - A "boot check" for hosting region: the ruling says delete the region
   test, so nothing was looked for; region is marked "not built".
@@ -202,6 +212,16 @@ Each was read in the code in this worktree on 29 Nov 2026.
 - Real-PostgreSQL behaviour of the proposed seal trigger (transaction id
   check) was not run; it is a design statement, to be proven by the A1a
   race suite.
+- The shape of `tenant_role_grants` (2007). The tenant-configuration spec
+  names the table and nothing more (grep finds only its name in the
+  migration list and the data-model list). The statement that it does not
+  overlap `finance_grants` is a design intent, not a reproduced fact.
+- Art 8.2. The review says "revisit if a client reads Art 8.2" without
+  naming the instrument. The rulebook (line 189) has Art 8.2 of the CBUAE
+  Outsourcing Regulation for Banks: activities not normally permitted to
+  be outsourced (senior management oversight, risk management,
+  compliance, internal audit, treasury and credit). The decision uses that
+  reading; the review's intent is inferred.
 - The review's lines "S 183" and similar refer to the pre-edit files; they
   were matched by content, not by number.
 
@@ -216,3 +236,11 @@ Each was read in the code in this worktree on 29 Nov 2026.
   mode. The spec records reverse-charge lines in the analysis and
   computes no box; the advisor should confirm.
 - Whether Plan 11 merges before 1800 (merge-order rule above).
+- Plan 12 must merge before slice B (Plan 16's `bills` reference
+  `tax_categories` and `vat_documents`; B2 matches through `einvoices`).
+- Plan 11 1105 must merge before 1809 (mime list), as 1104 before 1800.
+- The 1815 to 1819 reserve requested from the coordinator.
+- The tenant-configuration spec's stale "1801 to 1814 (finance)" and its
+  missing branch, cost-centre and assignment tables (prerequisite, suggested
+  number 2013).
+- The reading of "Art 8.2" in the decision (see section 4).

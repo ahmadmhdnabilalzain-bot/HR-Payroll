@@ -176,8 +176,8 @@ The typed chart is Appendix A.
   first batch; the SME books template adds 1010 bank, 1310 receivables,
   3xxx equity, 4xxx income, 8010 tax expense.
 - Codes 5010 to 5090 and 2110, 2115 keep the demo preview's codes so the
-  demo and the real chart agree. Pay accounts (5010 to 5110, 1110, 1130,
-  2110, 2115, 2150, 2210 to 2230) are class `pay-confidential`.
+  demo and the real chart agree. The pay-confidential accounts are listed
+  once, in Appendix A, and are class `pay-confidential`.
 - Arabic names are required fields, not an afterthought (R31).
 - Accounts are never deleted; a used account is deactivated, and a code
   never changes meaning (an `ext_code` change is versioned).
@@ -196,7 +196,7 @@ The typed chart is Appendix A.
 - Header: id, entity, series, number (gapless per entity and series,
   allocated inside the posting transaction under a row lock), entry date
   (event), posting date (period, in Asia/Dubai time), period, currency,
-  status (`posted` only; drafts live in `journal_drafts`), source type and
+  status (`posted` only; drafts live in `journal_drafts`, 1803), source type and
   id, source document file ids, rule id and version, reverses_id, memo,
   created by, approved by, `line_count`, `total_debit`, `tx_id`, `hash`,
   `prev_hash`.
@@ -259,8 +259,9 @@ The typed chart is Appendix A.
   list its file ids with SHA-256. Scans must be whole (Decision 4/2026:
   partial scanning is not accepted): page count is stored and checked.
   `files` has no page-count column and `attached_to` is write-once and
-  single, so a link table (`bill_attachments` for bills, a journal link
-  table for journals) and a page-count column are in the migrations.
+  single, so a link table (`bill_attachments`, Plan 16, for bills;
+  `journal_files`, 1803, for journals) and a `files.page_count` column
+  (1809) are in the migrations.
 - Pay confidentiality (the leak to avoid): payroll lines are aggregated by
   account and dimension (branch, department, cost centre), never one line
   per employee. Detail lives in `journal_detail_enc` sealed with the
@@ -500,7 +501,8 @@ population of the entity's documents.
   particulars, section 3.15), payment status and the six-month rule (ER
   54(2): unpaid six months after the agreed date reverses recovery),
   e-invoice kept where required (DL 55(1)(c)), supplier verified (R18),
-  and payment method (R17). A failed condition leaves VAT in cost.
+  and payment method (R17). A failed condition leaves VAT in cost (books
+  mode; in sub-ledger mode the flag is exported, nothing is decided).
 - Apportionment (R14, R15): residual input tax uses a ratio that is
   imported per tax period with its evidence file and sign-off: numerator
   and denominator entered from the client's core, the engine rounds to a
@@ -636,8 +638,8 @@ population of the entity's documents.
 - Masking: IBAN and pay-confidential accounts by role (R39), also inside
   PDFs and exports. Defined: a finance officer without `view-pay-cost` sees
   one "staff cost" row per entity in the trial balance, general ledger and
-  packs, so the P&L is usable; the pay accounts (5010 to 5110, 1110, 1130,
-  2110 to 2150, 2210 to 2230) and sealed detail need the grant.
+  packs, so the P&L is usable; the pay-confidential accounts (the list in
+  Appendix A) and the sealed detail need the grant.
 
 ### 3.10 Bank reconciliation link
 
@@ -647,8 +649,9 @@ resolution kinds in `recon-match.ts`). Statement import and matching stay as
 they are; an unmatched line never posts by itself. Resolutions need the same
 two roles as today (HR prepares, GM signs) and the signed period seals the
 1090 tie-out. Bank charges with VAT need the bank's tax invoice attached,
-else VAT stays in cost. In sub-ledger mode a match posts to 1095, not to a
-bank account (3.6).
+else the VAT is held in 1415 and flagged `no-tax-invoice` (in books mode the
+settlement leaves it in cost). In sub-ledger mode a match posts to 1095, not
+to a bank account (3.6).
 
 ### 3.11 Approvals and segregation of duties
 
@@ -776,9 +779,10 @@ reports are parity until compared live.
   for one period and entity, tied to the journals it carries (each batch
   stores the journal ids and line counts it exports). Export scope per
   profile: in sub-ledger mode the accrual-side lines export; cash-side
-  lines (1090 matches) export as memo, or map to a client clearing account,
-  never to a bank the client's core also posts, so the bank's GL does not
-  receive a payment twice. Adapters: generic CSV (the demo's `postingCsv`
+  lines (1090 matches) post against the control account 1095, which the
+  client's GL clears, and are never exported as a bank posting the client's
+  core also makes, so the bank's GL does not receive a payment twice. Adapters:
+  generic CSV (the demo's `postingCsv`
   is the seed), signed JSON over an API or webhook, and a client-specific
   file once the client supplies its spec (not researched). Release needs the
   `release` grant, MFA and a second approver (spine subject `gl-release`).
@@ -804,9 +808,11 @@ Each step is visible and none posts by itself.
 
 1. Intake: upload to the existing `files` store (PDF, PNG, JPEG; XML for
    e-invoices needs a mime addition, migration 1809, which lists the union
-   of 070, Plan 11 1105 and XML and is pinned by a test). SHA-256 and page
-   count are stored (a page-count column is added); a partial scan is
-   refused (Decision 4/2026 Art 3).
+   of 070, Plan 11 1105 and XML; a test pins the list, and 1105 must be
+   merged before 1809 is applied on any deployed database, the same rule
+   as 1104 against 1800). SHA-256 and page count are stored
+   (`files.page_count`, 1809); a partial scan is refused (Decision 4/2026
+   Art 3).
 2. Read: port `DocumentReader`, extending the `ReceiptReader` seam. Output
    is untrusted and schema-checked like `ReceiptSuggestion`. Each field
    has `value`, `confidence` (0 to 1), `source` (`xml`, `text-layer`,
@@ -1013,8 +1019,8 @@ alike, and no default is chosen in either direction. A register row is to
 be added to `docs/legal/register.md` (suggested id LF01); that file is not
 edited here. I9 reinsurance with related parties (Arts 34 to 36, 55); I10
 qualifying free-zone status where relevant. The profile flag
-`interest_cap_exempt` stays off, with the reason shown, until the register
-row is answered.
+`interest_cap_exempt` is unset (no value, not off), with the reason shown,
+until the register row is answered.
 
 CBUAE rules for insurers: the rulebook read only the Outsourcing
 Regulation for Banks (C 14/2021). An equivalent for insurance companies,
@@ -1109,10 +1115,14 @@ Appendix E. Summary of verdicts:
 Per competitor (what is true, what we do):
 
 - Bayzat: journals out, AP with initiator and authoriser, cards; no ledger,
-  VAT or reconciliation found. We hold all three; cards are out of scope.
+  VAT or reconciliation found (absence on its pages, weak evidence). We
+  build a ledger and a reconciliation link; VAT records are in 3.7; cards
+  are out of scope.
 - Keka: JV files out; JV re-export updates earlier entries; API and
   multi-entity are paid add-ons. We reverse by contra entry; API on all.
-- Yomly: "GL and JV codes" claim without mechanism or VAT. We show both.
+- Yomly: "GL and JV codes" claim without mechanism or VAT. We record GL codes
+  and tax
+  codes per line (3.2, 3.7); no comparison is claimed.
 - ZenHR: provision journals into Odoo, manual id matching, log kept 6 or
   12 months. We keep our ids and the trail.
 - Odoo: strongest chain (hash chain, hard lock, VAT 201 for manual
@@ -1146,7 +1156,7 @@ No slice order depends on a legal date.
 Order (arrows mean "needs merged first"):
 
 ```
-K1 job runner (kernel, not a blocker)
+K1 job runner (kernel, not a blocker)     Plan 12 merged (gate for B)
 A0 kernel --> A1a ledger core --> A1b rules, payroll, gl batches
                   |                   |
                   +--> B payables ----+--> B2 inbound XML --> F scope
@@ -1155,7 +1165,10 @@ A0 kernel --> A1a ledger core --> A1b rules, payroll, gl batches
               D reports, close, pack: after A1b, C1 and E
 ```
 
-Wave 1: A0. Wave 2: A1a. Wave 3: A1b, and B from A1a (its posting
+Gate before B: Plan 12 (1201 to 1208) merged, because Plan 16's `bills`
+reference `tax_categories` and `vat_documents` and B2 matches through
+Plan 12's `einvoices`. Wave 1: A0. Wave 2: A1a. Wave 3: A1b, and B from A1a (its
+posting
 acceptance waits for A1b). Wave 4: B2, C1, E. Wave 5: D, F. Books-mode work
 (C2 VAT engine, retention, external auditor, receivables, budgets, direct
 filing) is later.
@@ -1254,8 +1267,9 @@ warns "duplicate"; a scanned image says it cannot be read; nothing posts
 until the spine approves; maker cannot approve; Arabic supplier name round
 trips; a foreign bank detail is accepted for an overseas supplier; a fixture
 XML becomes a draft with every field at confidence 1.
-Before: owner picks nothing yet (no OCR vendor); the privacy note and the
-DPA check. After: security review of the upload and reader port (24c), then
+Before: Plan 12 merged; owner picks nothing yet (no OCR vendor); the
+privacy note and the DPA check. After: security review of the upload and reader
+port (24c), then
 the legal checklist (section 9).
 Removes: 14 steps to 4 per bill; 14 to 3 for an inbound XML bill. Recount
 when built.
@@ -1368,7 +1382,8 @@ security review.
 - Outsourcing: the client may treat this as a material activity needing
   regulator non-objection (Q22); the register entry and exit steps are
   built, the filing is the client's.
-- Merge order: Plan 11 1104 against 1800 (3.11); the tenant-configuration
+- Merge order: Plan 11 1104 against 1800 (3.11) and 1105 against 1809; Plan
+  12 before slice B; the tenant-configuration
   prerequisite for branch and cost centre; Plans 12 and 16 amended in text
   before either is built or merged.
 - No scheduler: posting is an idempotent command until K1 exists; a missed
@@ -1391,7 +1406,8 @@ Only decisions that are the owner's:
 6. Names for the finance grants at each client (for the SoD matrix).
 7. Hosting region and where the service runs (the module does not enforce
    it), and who owns the scheduler (kernel slice K1).
-8. Merge order of Plan 11 against 1800, and who amends Plans 12 and 16.
+8. Merge order of Plan 11 against 1800 and 1809, Plan 12 before slice B,
+   and who amends Plan 16 in text.
 
 ## 9. Counsel and FTA, and the legal checklist
 
@@ -1408,7 +1424,7 @@ Blockers by slice. Numbers are the rulebook's.
   dictionary and mandatory fields, endpoints, reporting timeline; the
   e-invoicing dates for each revenue band (flag only; register row to be
   added, suggested id LF02).
-- Slices A and D: Q1 and Q18 text versions and effective dates; Q19
+- Slices A1a, A1b and D: Q1 and Q18 text versions and effective dates; Q19
   electronic books; Q20 hosting at headquarters; Q21 CBUAE retention;
   Q23 where the client sits (mainland, ADGM, DIFC).
 - Slice B and A1b: Q22 whether payroll data is Confidential Data and the
