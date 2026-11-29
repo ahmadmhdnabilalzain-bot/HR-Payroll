@@ -2265,3 +2265,17 @@ IT." Fixes are made and checked by Claude and its agents, not by the owner.
   Proposed conditions: tests pass, independent check passes, rollback
   available, never for pay computation or file generation changes.
 - Earlier rule stands: no deploy and no pull request unless the owner says.
+
+## 24an. Owner ruling: Neon and Render are for the demo only (2026-11-29)
+
+Owner: "for the demo only we use neon and render".
+
+- Neon (database) and Render (hosting) hold the demo and nothing else.
+  Demo data only; no real client data, no client names or numbers.
+- Neon has no UAE or Middle East region (read from its region list on
+  2026-11-29: US, Frankfurt, London, Singapore, Sydney, Sao Paulo). Real
+  client deployments choose their own host and region per client.
+- Today Render serves the static web demo (render.yaml). No API and no
+  database are deployed there yet.
+- Nothing is created, changed or deleted in the owner's Neon or Render
+  accounts without the owner saying so; no passwords or tokens in chat.
