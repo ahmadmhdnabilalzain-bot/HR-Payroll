@@ -220,4 +220,29 @@ export const errors: ArOf<typeof en> = {
   // NEEDS NATIVE REVIEW: the two strings below.
   ACK_NOT_REQUIRED: "لا يطلب هذا المستند تأكيد الاطلاع.",
   FILE_QUOTA_EXCEEDED: "بلغت حد الرفع لهذا اليوم. حاول غداً.",
+  ACCOUNT_NOT_FOUND: "لم يُعثر على هذا الحساب.",
+  REPORT_RANGE: "اختر نطاق تواريخ يمكن للتقرير تغطيته.",
+  SUPPLIER_NOT_FOUND: "لم يُعثر على هذا المورّد.",
+  BILL_NOT_FOUND: "لم يُعثر على هذه الفاتورة.",
+  SUPPLIER_TRN_TAKEN: "يستخدم مورّد آخر هذا الرقم الضريبي.",
+  BILL_NOT_DRAFT: "لم تعد هذه الفاتورة مسودة، فلا يمكن تعديلها.",
+  BANK_CHANGE_OPEN: "يوجد تغيير في البيانات البنكية لهذا المورّد قيد " +
+    "الانتظار.",
+  DUPLICATE_NEEDS_REASON: "تبدو هذه الفاتورة مُدخلة من قبل. اذكر سبباً " +
+    "للإبقاء عليها.",
+  BATCH_BILL_TAKEN: "فاتورة في هذه القائمة موجودة في دفعة أخرى.",
+  BATCH_BANK_CHANGED: "تغيّرت البيانات البنكية لمورّد بعد إنشاء هذه " +
+    "الدفعة. أعد إنشاءها.",
+  BANK_KIND_MISMATCH: "لا تتطابق البيانات البنكية مع نوع الحساب المختار.",
+  BILL_HAS_ERRORS: "في هذه الفاتورة أخطاء يجب إصلاحها قبل قيدها.",
+  BILL_UNCODED: "يحتاج كل بند إلى حساب قبل قيد الفاتورة.",
+  BILL_CURRENCY_NOT_BUILT: "الفواتير بهذه العملة غير متاحة بعد.",
+  BILL_ON_PAY_ACCOUNT: "لا يمكن قيد فاتورة على حساب الرواتب.",
+  TAX_CODE_UNKNOWN: "رمز الضريبة هذا غير معروف.",
+  PRECEDING_BILL_INVALID: "الفاتورة التي تتبعها هذه الفاتورة غير صالحة.",
+  BATCH_BILL_NOT_BOOKED: "لا تدخل الدفعة إلا الفواتير المقيّدة.",
+  BATCH_BANK_MISSING: "لا توجد بيانات بنكية لمورّد في هذه الدفعة.",
+  XML_REFUSED: "تعذّرت قراءة ملف XML.",
+  READING_REFUSED: "تعذّرت قراءة المستند. أدخل الفاتورة يدوياً.",
+  READING_SUPPLIER_UNKNOWN: "المورّد في هذا المستند ليس في قائمتك بعد.",
 };

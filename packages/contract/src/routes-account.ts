@@ -1,4 +1,9 @@
-import { Company, CompanyUpdate, SignupRequest } from "./company";
+import {
+  Company,
+  CompanyUpdate,
+  SignupRequest,
+  WpsRouteUpdate,
+} from "./company";
 import { CompanyUserList } from "./lists";
 import { Health, IdParams, NoContent } from "./primitives";
 import { ALL_ROLES, OWNER, pub, ten, usr, type RouteDef } from "./route-def";
@@ -38,6 +43,10 @@ export const ACCOUNT_ROUTES: readonly RouteDef[] = [
     response: Company }),
   ten(OWNER, { id: "updateCompany", method: "PATCH",
     path: "/v1/company", body: CompanyUpdate, response: Company,
+    mfa: true }),
+  // Owner only, MFA; a new config version records the change (2009).
+  ten(OWNER, { id: "setWpsRoute", method: "PUT",
+    path: "/v1/company/wps-route", body: WpsRouteUpdate, response: Company,
     mfa: true }),
   ten(OWNER, { id: "listUsers", method: "GET", path: "/v1/users",
     response: CompanyUserList }),

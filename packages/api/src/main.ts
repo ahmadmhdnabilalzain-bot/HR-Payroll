@@ -104,7 +104,8 @@ async function main(argv: string[]): Promise<void> {
   const pdf = letterRenderer(cfg, log);
   const app = createApp(systemDeps(db, cfg.masterKey, blobs,
     { channels: buildChannelPorts(cfg), pdf,
-      trustProxyHops: cfg.trustProxyHops }));
+      trustProxyHops: cfg.trustProxyHops,
+      signupEnabled: cfg.signupEnabled }));
   const server = serve({ fetch: app.fetch, port: cfg.port });
   const stop = () => {
     server.close();

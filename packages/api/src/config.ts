@@ -31,6 +31,25 @@ export interface Config {
    * Sets how the caller's address is read for sign-in throttling.
    */
   trustProxyHops: number;
+  /**
+   * SIGNUP_ENABLED: whether `POST /v1/signup` creates a company. Off
+   * unless the variable says "1" or "true", or NODE_ENV is
+   * "development" or "test". A deployed API (NODE_ENV unset or
+   * "production") therefore cannot be used to create companies.
+   */
+  signupEnabled: boolean;
+}
+
+/** The switch: an explicit value wins; otherwise only dev and test. */
+export function signupEnabledFrom(env: Record<string, string | undefined>)
+  : boolean {
+  const v = env.SIGNUP_ENABLED?.trim().toLowerCase();
+  if (v === "1" || v === "true") return true;
+  if (v === "0" || v === "false") return false;
+  if (v !== undefined && v !== "") {
+    throw new Error("SIGNUP_ENABLED must be 1, true, 0 or false");
+  }
+  return env.NODE_ENV === "development" || env.NODE_ENV === "test";
 }
 
 const KEY_MESSAGE = "PAYROLL_MASTER_KEY must be 32 bytes base64";
@@ -72,5 +91,5 @@ export function loadConfig(env: Record<string, string | undefined>)
     jobsListUrl: env.JOBS_LIST_DATABASE_URL === undefined ||
       env.JOBS_LIST_DATABASE_URL === "" ? null
       : env.JOBS_LIST_DATABASE_URL,
-    trustProxyHops: hops };
+    trustProxyHops: hops, signupEnabled: signupEnabledFrom(env) };
 }

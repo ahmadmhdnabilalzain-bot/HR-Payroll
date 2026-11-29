@@ -1782,6 +1782,52 @@ screens are not built (no walk, so not "walked").
   purchase orders so the match answers "no order on file", no ageing,
   no `files` XML mime, no field reviews, no supplier threshold test).
 
+### 24ab. Review fixes 11, 4, 5, 14, 13 (technical rulings, 29 Nov)
+
+Taken from `docs/verification/2026-11-29-full-code-review.md`, advisor
+checked before design (24p). Flagged for the next advisor check.
+
+- Signup (4): `POST /v1/signup` answers 404 with no reason, before any
+  work, unless `SIGNUP_ENABLED` is on. Unset means off, except when
+  NODE_ENV is development or test. Tests build the app with it on;
+  `deploy/smoke-test.sh` signs up, so a throwaway stack sets it to 1.
+- IBAN (5, partial): a request IBAN passes mod 97 (`IbanEntry`, bank
+  write body only; responses and supplier bank keep the shape check so
+  stored values still read back). SIF generation uses `strictLayout`:
+  a failed check is an error, so a file with an error is refused and
+  nothing is stored; a stored file with errors, or with a failed IBAN
+  check at any severity (an older build wrote a warning), is never
+  downloaded.
+  The check stays a warning in the library default (the guides' own
+  samples carry dummy IBANs). Residual: the run keeps the IBAN it was
+  approved with, so a bad one in an approved run needs the correction
+  path that is not built; supplier IBAN entry is not checked yet.
+- Pages (14): `listJournals` and `listPostingExceptions` take `limit`
+  (1 to 200, default 200) and `after`; the answer says `truncated` and
+  gives `next`. Journals key on `chain_seq`; exceptions on time (to the
+  microsecond, as text) and id, both descending.
+- Route (13, partial): a company with no profile row is `unset` in the
+  API (`wpsRouteState`) and in a log line, and is read as `required`.
+  The log line is written on company reads and when a file is made.
+  `PUT /v1/company/wps-route` (owner, MFA) writes a config version and
+  then the profile, in one transaction, as the 2009 guard needs. The
+  first choice creates the profile with the 2010 backfill's values
+  (production, SME, layers at 1). No reviewer: the CHECK allows none
+  and the route is not a client-owned key of 2004. Residual: a file
+  made under the old route is still not re-issued after a change.
+- Masking (11): money is masked by type. A column marked `money`
+  (report columns, PDF tables, sheets) is masked by its place; typed
+  `{ fils }` cells always. Text, which has no type, uses a fail-closed
+  fallback (`ui/maskText.ts`): any figure beside a currency word, with
+  a decimal or a thousands separator, or of three digits or more, in
+  any script. It is still a pattern, so a one or two digit pay figure
+  in a sentence is not caught. Measured on the 2,573 strings of the demo
+  company and the English catalogue: 15 are masked that the e2e scan
+  would not flag (a pay formula such as "28500/365", a bare "365", a
+  fictional "bank digits 999"); none are missed that the scan flags. `maskCsvColumns` reads real CSV. The
+  salary file does not download while amounts are hidden (the same
+  rule as the reconciliation CSV).
+
 ### 24w. Later sectors deferred (owner, 29 Nov)
 
 The hospitality and logistics seed profiles (and the Dana pack, and other

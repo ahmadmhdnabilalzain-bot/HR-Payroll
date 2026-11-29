@@ -14,23 +14,36 @@ import type { Db } from "../db/db";
 import { ApiError } from "../http/errors";
 
 /**
- * The tenant's salary-file route (spec 2.5), read from its profile. A
- * company with no profile row is `required`, the value migration 2010
- * gives every existing company. A stored value this code does not know
- * is a loud error (never a quiet fallback): the CHECK of migration 2013
- * makes it impossible unless the lists drift apart, which a test pins.
+ * The tenant's salary-file route (spec 2.5), read from its profile, and
+ * whether anyone chose it. A company with no profile row has no route
+ * chosen: it is `unset` and read as `required`, the safe default (the
+ * value migration 2010 gives every existing company). A stored value
+ * this code does not know is a loud error (never a quiet fallback): the
+ * CHECK of migration 2013 makes it impossible unless the lists drift
+ * apart, which a test pins.
  */
-export async function wpsRouteOf(tx: Db, companyId: string):
-  Promise<WpsRoute> {
+export interface RouteState {
+  route: WpsRoute;
+  /** False: no profile row, so `route` is the default, not a choice. */
+  chosen: boolean;
+}
+
+export async function wpsRouteState(tx: Db, companyId: string):
+  Promise<RouteState> {
   const [row] = await tx.query<{ wps_route: string }>(
     "SELECT wps_route FROM tenant_profile WHERE company_id = $1",
     [companyId]);
-  if (row === undefined) return "required";
+  if (row === undefined) return { route: "required", chosen: false };
   const known = WPS_ROUTES.find((r) => r === row.wps_route);
   if (known === undefined) {
     throw new Error(`unknown salary-file route "${row.wps_route}"`);
   }
-  return known;
+  return { route: known, chosen: true };
+}
+
+export async function wpsRouteOf(tx: Db, companyId: string):
+  Promise<WpsRoute> {
+  return (await wpsRouteState(tx, companyId)).route;
 }
 
 /**

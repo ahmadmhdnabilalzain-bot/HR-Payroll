@@ -1,4 +1,5 @@
 import {
+  LEDGER_PAGE_MAX,
   type JournalDraftCreate,
   type JournalRead,
   type RepostCreate,
@@ -67,6 +68,7 @@ interface JRow {
   total_debit: bigint;
   line_count: number;
   hash: string;
+  seq: string;
 }
 
 interface LRow {
@@ -88,14 +90,16 @@ const money = (f: bigint) => `${f < 0n ? "-" : ""}${(f < 0n ? -f : f) /
  * anyone else it is `masked` and its totals and amounts are null.
  */
 async function readJournals(tx: Db, p: Principal, where: string,
-  args: unknown[]): Promise<JournalRead[]> {
-  const js = await tx.query<JRow>(
+  args: unknown[], limit = 1): Promise<JournalPage> {
+  const fetched = await tx.query<JRow>(
     `SELECT id, entity_id, series, number, posting_date, original_period,
        origin, rule_id, rule_version, reverses_id, total_debit,
-       line_count, hash FROM journals
+       line_count, hash, chain_seq::text AS seq FROM journals
      WHERE company_id = $1 AND entity_id = $2 ${where}
-     ORDER BY chain_seq DESC LIMIT 200`,
-    [p.companyId, p.entityId, ...args]);
+     ORDER BY chain_seq DESC LIMIT $${args.length + 3}`,
+    [p.companyId, p.entityId, ...args, limit + 1]);
+  // One row more than asked says there is more; it is never returned.
+  const js = fetched.slice(0, limit);
   const ls = js.length === 0 ? [] : await tx.query<LRow>(
     `SELECT journal_id, line_no, account_code, account_class, debit,
        credit, department_id FROM journal_lines
@@ -103,7 +107,7 @@ async function readJournals(tx: Db, p: Principal, where: string,
      ORDER BY journal_id, line_no`,
     [p.companyId, `{${js.map((j) => j.id).join(",")}}`]);
   const seePay = p.grants.has("view-pay-cost");
-  return js.map((j) => {
+  const items = js.map((j) => {
     const own = ls.filter((l) => l.journal_id === j.id);
     const masked = !seePay && own.some((l) =>
       l.account_class === "pay-confidential");
@@ -122,27 +126,92 @@ async function readJournals(tx: Db, p: Principal, where: string,
         credit: masked ? null : money(l.credit),
         departmentId: l.department_id })) };
   });
+  const more = fetched.length > limit;
+  return { items, truncated: more,
+    next: more ? js[js.length - 1]!.seq : null };
+}
+
+interface JournalPage {
+  items: JournalRead[];
+  truncated: boolean;
+  next: string | null;
+}
+
+/** One page of journals, newest first, from the `after` cursor. */
+function journalPage(tx: Db, p: Principal, q: { period?: string;
+  after?: string; limit?: number }): Promise<JournalPage> {
+  const where: string[] = [];
+  const args: unknown[] = [];
+  if (q.period !== undefined) {
+    args.push(Number(q.period.slice(0, 4)), Number(q.period.slice(5, 7)));
+    where.push("AND period_year = $3 AND period_month = $4");
+  }
+  if (q.after !== undefined) {
+    args.push(q.after);
+    where.push(`AND chain_seq < $${args.length + 2}::bigint`);
+  }
+  return readJournals(tx, p, where.join(" "), args,
+    q.limit ?? LEDGER_PAGE_MAX);
+}
+
+interface ExRow {
+  id: string;
+  event_id: string;
+  code: string;
+  detail: string;
+  status: string;
+  created_at: string;
+  cur: string;
+}
+
+/**
+ * One page of posting exceptions, newest first (time, then id, both
+ * descending). The cursor carries the time to the microsecond as the
+ * database wrote it, so no row is skipped or repeated at a page edge.
+ */
+async function exceptionPage(tx: Db, p: Principal, q: { after?: string;
+  limit?: number }) {
+  const limit = q.limit ?? LEDGER_PAGE_MAX;
+  const args: unknown[] = [p.companyId, p.entityId];
+  let after = "";
+  if (q.after !== undefined) {
+    const [at, id] = q.after.split("|");
+    args.push(at, id);
+    after = "AND (created_at, id) < ($3::timestamptz, $4::uuid)";
+  }
+  args.push(limit + 1);
+  const fetched = await tx.query<ExRow>(
+    `SELECT id, event_id, code, detail, status, created_at,
+       to_char(created_at AT TIME ZONE 'UTC',
+         'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS cur
+     FROM posting_exceptions WHERE company_id = $1 AND entity_id = $2
+       ${after}
+     ORDER BY created_at DESC, id DESC LIMIT $${args.length}`, args);
+  const rows = fetched.slice(0, limit);
+  const last = rows[rows.length - 1];
+  const more = fetched.length > limit;
+  return { items: rows.map((r) => ({ id: r.id, eventId: r.event_id,
+    code: r.code, detail: r.detail, status: r.status,
+    createdAt: r.created_at })), truncated: more,
+  next: more && last !== undefined ? `${last.cur}|${last.id}` : null };
 }
 
 export function registerLedgerRoutes(app: App, deps: AppDeps,
   handlers: SubjectHandlers): void {
   registerLedgerReportRoutes(app, deps);
   register(app, deps, "listJournals", (ctx: ReqCtx<unknown, Q & {
-    period?: string }>) => guarded(async () => {
-    const p = await principalFor(ctx, ctx.query.entityId);
-    assertReader(p);
-    const per = ctx.query.period;
-    return { items: await readJournals(ctx.tx, p, per === undefined ? ""
-      : "AND period_year = $3 AND period_month = $4",
-    per === undefined ? [] : [Number(per.slice(0, 4)),
-      Number(per.slice(5, 7))]) };
-  }));
+    period?: string; after?: string; limit?: number }>) =>
+    guarded(async () => {
+      const p = await principalFor(ctx, ctx.query.entityId);
+      assertReader(p);
+      return journalPage(ctx.tx, p, ctx.query);
+    }));
   register(app, deps, "getJournal", (ctx: ReqCtx<unknown, Q,
     { id: string }>) => guarded(async () => {
     const p = await principalFor(ctx, ctx.query.entityId);
     assertReader(p);
-    const [j] = await readJournals(ctx.tx, p, "AND id = $3",
-      [ctx.params.id]);
+    const [j] = (await readJournals(ctx.tx, p, "AND id = $3",
+      [ctx.params.id])).items;
     if (j === undefined) throw new ApiError("NOT_FOUND");
     return j;
   }));
@@ -217,21 +286,12 @@ export function registerLedgerRoutes(app: App, deps: AppDeps,
     await companyKeyOf(ctx.tx, ctx.deps, co(ctx)), await principalFor(ctx,
       ctx.body.entityId), stamp(ctx), ctx.body.sourceType,
     ctx.body.sourceId)));
-  register(app, deps, "listPostingExceptions", (ctx: ReqCtx<unknown, Q>) =>
-    guarded(async () => {
-      const p = await principalFor(ctx, ctx.query.entityId);
-      assertReader(p);
-      const rows = await ctx.tx.query<{ id: string; event_id: string;
-        code: string; detail: string; status: string;
-        created_at: string }>(
-        `SELECT id, event_id, code, detail, status, created_at
-         FROM posting_exceptions WHERE company_id = $1 AND entity_id = $2
-         ORDER BY created_at DESC, id LIMIT 200`,
-        [p.companyId, p.entityId]);
-      return { items: rows.map((r) => ({ id: r.id, eventId: r.event_id,
-        code: r.code, detail: r.detail, status: r.status,
-        createdAt: r.created_at })) };
-    }));
+  register(app, deps, "listPostingExceptions", (ctx: ReqCtx<unknown, Q & {
+    after?: string; limit?: number }>) => guarded(async () => {
+    const p = await principalFor(ctx, ctx.query.entityId);
+    assertReader(p);
+    return exceptionPage(ctx.tx, p, ctx.query);
+  }));
   register(app, deps, "pinPostingWorker", (ctx: ReqCtx<unknown, Q>) =>
     guarded(async () => ({ userId: await ensurePostingWorker(ctx.tx,
       await principalFor(ctx, ctx.query.entityId), stamp(ctx)) })));

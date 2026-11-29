@@ -22,6 +22,11 @@ export interface Sheet {
   rows: readonly (readonly Cell[])[];
   /** A sum row, bold. */
   total?: readonly Cell[];
+  /**
+   * Columns (by index) that hold pay figures: while amounts are
+   * hidden every cell there is masked by its place, whatever it holds.
+   */
+  money?: readonly number[];
 }
 
 // Style ids, in the order styles.xml lists them.

@@ -48,6 +48,7 @@ const company = {
   name: "Sample Trading LLC",
   nameAr: null,
   wpsRoute: "required",
+  wpsRouteState: "set",
   wps: { employerId: "0000000123456", bankRoutingCode: "802420101" },
 };
 const employee = {

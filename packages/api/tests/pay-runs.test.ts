@@ -151,7 +151,7 @@ describe("pay runs and payslips", () => {
     await as(s.owner, "PUT", `/v1/employees/${j.body.id}/salary`,
       salaryOf(SALARY_SENTINEL));
     await as(s.owner, "PUT", `/v1/employees/${j.body.id}/bank`,
-      { routingCode: "803320101", iban: "AE990000000000000000099" });
+      { routingCode: "803320101", iban: "AE090000000000000000099" });
     const r = await postRun(ctx, s.hr, s, "jun-1",
       { period: { year: 2026, month: 6 }, entries: [] });
     expect(r.status).toBe(422);
@@ -179,7 +179,7 @@ describe("pay runs and payslips", () => {
 
   it("a run lists who changed since the last approved run", async () => {
     await as(s.owner, "PUT", `/v1/employees/${s.emp.outsider}/bank`,
-      { routingCode: "803320101", iban: "AE880000000000000000088" });
+      { routingCode: "803320101", iban: "AE150000000000000000088" });
     const r = await postRun(ctx, s.hr, s, "aug-1", { period:
       { year: 2026, month: 8 }, entries: [] });
     expect(r.status, r.text).toBe(201);
@@ -189,6 +189,6 @@ describe("pay runs and payslips", () => {
       fields: ["bank"] });
     expect(changes).toContainEqual({ employeeId: s.emp.report,
       fields: ["salary"] });
-    expect(JSON.stringify(changes)).not.toMatch(/AE88|2300/);
+    expect(JSON.stringify(changes)).not.toMatch(/AE15|2300/);
   });
 });

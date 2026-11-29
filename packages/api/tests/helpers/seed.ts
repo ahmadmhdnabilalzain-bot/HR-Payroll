@@ -21,16 +21,16 @@ export type Target = "manager" | "report" | "report2" | "outsider";
 export const SENTINELS: Record<Target, { salary: string; fils: string;
   gross: string; iban: string; labour: string; eid: string }> = {
   manager: { salary: "1111.11", fils: "111111", gross: "2611.11",
-    iban: "AE110000000000000000011", labour: "77000000000001",
+    iban: "AE570000000000000000011", labour: "77000000000001",
     eid: "784199000000111" },
   report: { salary: "2222.22", fils: "222222", gross: "3722.22",
-    iban: "AE220000000000000000022", labour: "77000000000002",
+    iban: "AE510000000000000000022", labour: "77000000000002",
     eid: "784199000000222" },
   report2: { salary: SALARY_SENTINEL, fils: "777777", gross: "9277.77",
     iban: IBAN_SENTINEL, labour: "77000000000003",
     eid: "784199000000333" },
   outsider: { salary: "6666.66", fils: "666666", gross: "8166.66",
-    iban: "AE440000000000000000044", labour: "77000000000004",
+    iban: "AE390000000000000000044", labour: "77000000000004",
     eid: "784199000000444" },
 };
 

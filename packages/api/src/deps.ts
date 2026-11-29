@@ -50,6 +50,11 @@ export interface AppDeps {
    * how X-Forwarded-For is read. 0 ignores the header.
    */
   trustProxyHops?: number;
+  /**
+   * Whether `POST /v1/signup` may create a company. Closed unless
+   * `true`: a missing value never opens it.
+   */
+  signupEnabled?: boolean;
 }
 
 /** What handlers get: everything but the raw database. */
@@ -63,6 +68,7 @@ export interface SystemExtras {
   channels?: ChannelPorts;
   pdf?: PdfRenderer;
   trustProxyHops?: number;
+  signupEnabled?: boolean;
 }
 
 /** The real clock, ids, randomness and stdout JSON log. */
@@ -87,6 +93,7 @@ export function systemDeps(db: Db, kek: Uint8Array, blobs: BlobStore,
     pdf: extra.pdf ?? unavailableRenderer(),
     authLimits: PRODUCTION_AUTH_LIMITS,
     trustProxyHops: extra.trustProxyHops ?? 0,
+    signupEnabled: extra.signupEnabled ?? false,
 
     // A finance grant is held on an entity; the subject names it.
     grantHolders: financeGrantHolders(() => new Date().toISOString()),

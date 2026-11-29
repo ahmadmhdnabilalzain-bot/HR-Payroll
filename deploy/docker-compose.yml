@@ -36,6 +36,9 @@ x-api-env: &api-env
   # The TLS reverse proxy in front adds the caller's address to
   # X-Forwarded-For; sign-in throttling reads it (0 ignores it).
   TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-1}
+  # Closed by default: a deployed API creates no companies. Set 1 only
+  # on a throwaway test stack (deploy/smoke-test.sh signs up).
+  SIGNUP_ENABLED: ${SIGNUP_ENABLED:-0}
 
 services:
   db:

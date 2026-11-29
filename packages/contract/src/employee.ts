@@ -2,6 +2,7 @@ import { z } from "zod";
 import {
   Email,
   Iban,
+  IbanEntry,
   Id,
   IsoDate,
   Money,
@@ -48,6 +49,9 @@ export type SalaryUpdate = z.infer<typeof SalaryUpdate>;
 
 export const BankDetails = z.object({ routingCode: RoutingCode, iban: Iban });
 export type BankDetails = z.infer<typeof BankDetails>;
+/** The request body of an account change: the IBAN must pass mod 97. */
+export const BankDetailsEntry = z.object({ routingCode: RoutingCode,
+  iban: IbanEntry });
 
 export const BankMasked = z.object({
   routingCode: RoutingCode,

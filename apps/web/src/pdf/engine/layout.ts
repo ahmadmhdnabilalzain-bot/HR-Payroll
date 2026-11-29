@@ -51,10 +51,14 @@ const dateText = (s: string): string =>
   ISO.test(s) ? formatDate(s, "en") : s;
 
 /** One cell as the file prints it, masked when amounts are hidden. */
-export function cellText(c: PdfCell, hide: boolean): string {
+export function cellText(c: PdfCell, hide: boolean, money = false)
+  : string {
+  const blank = c === "" || c === "-";
+  // A pay column is masked by where it is, not by what it reads as.
+  if (hide && money && !blank) return MONEY_MASK;
   if (typeof c === "number") return c.toLocaleString("en-US");
   if (typeof c === "string") {
-    if (c === "" || c === "-") return "–";
+    if (blank) return "–";
     return hide ? maskMoney(c) : c;
   }
   if (hide) return MONEY_MASK;
@@ -401,7 +405,7 @@ function table(c: Ctx, t: PdfTable): void {
     (all.some((r) => r[j] !== undefined && isFigure(r[j]!)) ? "end"
       : "start"));
   const texts = all.map((r) => t.columns.map((_, j) =>
-    cellText(r[j] ?? "", c.hide)));
+    cellText(r[j] ?? "", c.hide, t.money?.includes(j) === true)));
   const ws = widths(t, align, texts, c.width);
   const pad = 6;
   const draw = (cells: string[], size: number, face: Face)

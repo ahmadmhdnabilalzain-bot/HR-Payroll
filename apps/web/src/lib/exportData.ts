@@ -1,6 +1,8 @@
 import type { PdfDoc } from "../pdf/types";
 import { MONEY_MASK, amountsHidden, maskMoney } from "../ui/mask";
-import { toCsv, type Cell } from "./csv";
+import { parseCsv, toCsv, type Cell } from "./csv";
+
+export { parseCsv };
 import type { Sheet } from "./xlsx";
 
 /**
@@ -21,11 +23,13 @@ export interface Viewer {
 /** One report table as a sheet. */
 export function reportSheet(p: { title: string; period?: string | undefined;
   columns: readonly string[]; rows: readonly (readonly Cell[])[];
-  total?: readonly Cell[] | undefined }): Sheet {
+  total?: readonly Cell[] | undefined;
+  money?: readonly number[] | undefined }): Sheet {
   return { name: p.title, title: p.title,
     ...(p.period === undefined ? {} : { subtitle: p.period }),
     header: p.columns, rows: p.rows,
-    ...(p.total === undefined ? {} : { total: p.total }) };
+    ...(p.total === undefined ? {} : { total: p.total }),
+    ...(p.money === undefined ? {} : { money: p.money }) };
 }
 
 /**
@@ -43,7 +47,9 @@ export function sheetsOfPdf(doc: PdfDoc): Sheet[] {
         : `${doc.title}: ${s.heading}`,
       ...(sub === undefined ? {} : { subtitle: sub }),
       header: s.table.columns, rows: s.table.rows,
-      ...(s.table.total === undefined ? {} : { total: s.table.total }) });
+      ...(s.table.total === undefined ? {} : { total: s.table.total }),
+      ...(s.table.money === undefined ? {}
+        : { money: s.table.money }) });
   }
   const fields: Cell[][] = [];
   if (doc.reference !== undefined) fields.push(["Reference", doc.reference]);
@@ -67,10 +73,16 @@ export function sheetsOfPdf(doc: PdfDoc): Sheet[] {
   return sheets;
 }
 
-function maskCell(c: Cell): Cell {
-  if (typeof c === "string") return maskMoney(c);
-  if (typeof c === "number") return c;
-  return MONEY_MASK;
+/**
+ * One cell while amounts are hidden. A typed amount is always the
+ * mask. In a pay column (`money`) so is any text or number that is
+ * not blank. Elsewhere text is cleaned of amounts by the text rule
+ * (the fallback for sentences) and a plain number is a count.
+ */
+function maskCell(c: Cell, money: boolean): Cell {
+  if (typeof c === "object") return MONEY_MASK;
+  if (money && c !== "" && c !== "-") return MONEY_MASK;
+  return typeof c === "string" ? maskMoney(c) : c;
 }
 
 /** Every amount in the sheets (cells, titles, tab names) as the mask. */
@@ -80,8 +92,11 @@ export function maskSheets(sheets: readonly Sheet[]): Sheet[] {
     ...(s.title === undefined ? {} : { title: maskMoney(s.title) }),
     ...(s.subtitle === undefined ? {} : { subtitle: maskMoney(s.subtitle) }),
     header: s.header.map(maskMoney),
-    rows: s.rows.map((r) => r.map(maskCell)),
-    ...(s.total === undefined ? {} : { total: s.total.map(maskCell) }) }));
+    rows: s.rows.map((r) => r.map((c, j) =>
+      maskCell(c, s.money?.includes(j) === true))),
+    ...(s.total === undefined ? {}
+      : { total: s.total.map((c, j) =>
+        maskCell(c, s.money?.includes(j) === true)) }) }));
 }
 
 /** The sheets this viewer may take away. */
@@ -115,40 +130,6 @@ export function csvOfSheets(sheets: readonly Sheet[]): string {
 /** "payroll-2026-10" from "payroll-2026-10.csv" or ".pdf" or none. */
 export function baseName(name: string): string {
   return name.replace(/\.(csv|pdf|xlsx)$/i, "");
-}
-
-/** RFC 4180 text back to rows (quotes, CRLF, a leading BOM). */
-export function parseCsv(text: string): string[][] {
-  const rows: string[][] = [];
-  let row: string[] = [];
-  let cell = "";
-  let quoted = false;
-  const src = text.replace(/^﻿/, "");
-  for (let i = 0; i < src.length; i++) {
-    const c = src[i]!;
-    if (quoted) {
-      if (c === '"' && src[i + 1] === '"') {
-        cell += '"';
-        i++;
-      } else if (c === '"') quoted = false;
-      else cell += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ",") {
-      row.push(cell);
-      cell = "";
-    } else if (c === "\n" || c === "\r") {
-      if (c === "\r" && src[i + 1] === "\n") i++;
-      row.push(cell);
-      rows.push(row);
-      row = [];
-      cell = "";
-    } else cell += c;
-  }
-  if (cell !== "" || row.length > 0) {
-    row.push(cell);
-    rows.push(row);
-  }
-  return rows;
 }
 
 /** A CSV file's text as one sheet (the first line is the header). */

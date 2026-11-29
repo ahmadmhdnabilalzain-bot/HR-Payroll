@@ -11,6 +11,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { downloadText } from "../lib/download";
 import { reducedMotion } from "../demo/motion";
 import { Icon } from "../ui/Icon";
+import { amountsHidden } from "../ui/mask";
 import { dur } from "../ui/templates/listEnter";
 import b from "../ui/button.module.css";
 import {
@@ -305,19 +306,32 @@ function ApproveState(p: { go: Go; ask(): void; anyChecks: boolean }) {
 /** Fired on window when the salary file is downloaded (Pay listens). */
 export const FILE_DOWNLOADED = "mubinflow:file-downloaded";
 
-/** Pay: the salary file, open only once the run is approved. */
-function DownloadAction() {
+/**
+ * Pay: the salary file, open only once the run is approved. The file
+ * is every person's pay and account in plain text, so while
+ * amounts are hidden (or for the IT role) it does not download at all:
+ * "Hide amounts masks everywhere, PDFs and exports included" (owner
+ * rule), and a masked copy would not be the file. The
+ * button says why and waits until amounts are shown, as the
+ * reconciliation CSV does.
+ */
+export function DownloadAction() {
   const { t } = useLocale();
   const a = useRunApproval();
+  const { state } = useDemo();
   const f = useRunDetail().file;
   const full = t("payrun.download");
+  const hidden = amountsHidden(state);
+  // The reason is a visible line on the Pay step (id "file-why").
   return (
-    <button type="button" className={btn} disabled={a.phase !== "file"}
-      aria-label={full}
-      onClick={() => {
-        downloadText(f.fileName, f.text, "text/plain");
-        dispatchEvent(new Event(FILE_DOWNLOADED));
-      }}>
+    <button type="button" className={btn} disabled={a.phase !== "file" ||
+      hidden} aria-label={full}
+    aria-describedby={hidden ? "file-why" : undefined}
+    onClick={() => {
+      if (hidden) return;
+      downloadText(f.fileName, f.text, "text/plain");
+      dispatchEvent(new Event(FILE_DOWNLOADED));
+    }}>
       <Label full={full} short={t("payrun.actDownload")} />
     </button>
   );

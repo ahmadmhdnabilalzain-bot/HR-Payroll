@@ -235,4 +235,37 @@ export const errors = {
   ACK_NOT_REQUIRED: "This document does not ask for an acknowledgement.",
   FILE_QUOTA_EXCEEDED: "Today's upload limit is reached. Try again " +
     "tomorrow.",
+  ACCOUNT_NOT_FOUND: "That account was not found.",
+  REPORT_RANGE: "Choose a date range the report can cover.",
+  SUPPLIER_NOT_FOUND: "That supplier was not found.",
+  BILL_NOT_FOUND: "That bill was not found.",
+  SUPPLIER_TRN_TAKEN: "Another supplier already uses that tax number.",
+  BILL_NOT_DRAFT: "This bill is no longer a draft, so it cannot be " +
+    "changed.",
+  BANK_CHANGE_OPEN: "A payment detail change for this supplier is already " +
+    "waiting.",
+  DUPLICATE_NEEDS_REASON: "This looks like a bill already entered. Give " +
+    "a reason to keep it.",
+  BATCH_BILL_TAKEN: "A bill in this list is already in another payment " +
+    "batch.",
+  BATCH_BANK_CHANGED: "A supplier's payment details changed after this " +
+    "batch was made. Rebuild it.",
+  BANK_KIND_MISMATCH: "These account details do not match the kind " +
+    "of account chosen.",
+  BILL_HAS_ERRORS: "This bill has errors to fix before it can be booked.",
+  BILL_UNCODED: "Every line needs an account before the bill can be " +
+    "booked.",
+  BILL_CURRENCY_NOT_BUILT: "Bills in that currency are not available " +
+    "yet.",
+  BILL_ON_PAY_ACCOUNT: "A bill cannot be booked to a payroll account.",
+  TAX_CODE_UNKNOWN: "That tax code is not known.",
+  PRECEDING_BILL_INVALID: "The bill this one follows is not valid.",
+  BATCH_BILL_NOT_BOOKED: "Only booked bills can go into a payment " +
+    "batch.",
+  BATCH_BANK_MISSING: "A supplier in this batch has no payment details.",
+  XML_REFUSED: "The XML file could not be read.",
+  READING_REFUSED: "The document could not be read. Enter the bill by " +
+    "hand.",
+  READING_SUPPLIER_UNKNOWN: "The supplier on this document is not on " +
+    "your list yet.",
 } satisfies EnNamespace;

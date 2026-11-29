@@ -12,8 +12,9 @@ function paramNames(path: string): string[] {
 }
 
 describe("ROUTES", () => {
-  it("core has 78 routes (Plan 3's 50, Plan 6's 25, 3 salary file)", () => {
-    expect(CORE_ROUTES.length).toBe(78);
+  it("core has 79 routes (Plan 3's 50, Plan 6's 25, 3 salary file, " +
+    "the route choice)", () => {
+    expect(CORE_ROUTES.length).toBe(79);
   });
   it("ids are unique", () => {
     const ids = ROUTES.map((r) => r.id);
@@ -42,7 +43,7 @@ describe("ROUTES", () => {
       ["approvePayRun", "changeUserRole", "downloadSalaryFile",
         "downloadSifFile", "getEmployeeBank", "inviteUser",
         "putApprovalChain", "putEmployeeBank", "putEmployeeSalary",
-        "updateCompany"]);
+        "setWpsRoute", "updateCompany"]);
   });
   it("public routes are the four plus the listed channel ids", () => {
     const ids = ROUTES.filter((r) => r.auth === "public").map((r) => r.id);
@@ -73,11 +74,11 @@ describe("ROUTES", () => {
       else expect(r.roles, r.id).toEqual([]);
     }
   });
-  it("owner-only routes are the four", () => {
+  it("owner-only routes are the seven", () => {
     const owner = CORE_ROUTES.filter((r) => r.roles.length === 1)
       .map((r) => r.id).sort();
     expect(owner).toEqual(["approvePayRun", "changeUserRole", "inviteUser",
-      "listUsers", "putApprovalChain",
+      "listUsers", "putApprovalChain", "setWpsRoute",
       "updateCompany"]);
   });
   it("only the two salary file downloads are text/plain", () => {
