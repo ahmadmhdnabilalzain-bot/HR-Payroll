@@ -37,7 +37,7 @@ describe("home priority board", () => {
     const rank = { action: 0, watch: 1, ok: 2 };
     const rest = hr.slice(late.length).map((t) => rank[t.status]);
     expect(rest).toEqual([...rest].sort((a, b) => a - b));
-    expect(hr[0]?.id).toBe("letters");
+    expect(hr[0]?.id).toBe("documents");
     expect(hr.at(-1)?.status).toBe("ok");
   });
 
@@ -55,8 +55,8 @@ describe("home priority board", () => {
 
   it("reads-the-figures-from-the-data", () => {
     const docs = tile(hr, "documents");
-    expect(docs.worst).toBe("Jose Reyes: Residence visa, in 12 days");
-    expect(docs.facts[0]).toBe("30 days: 3 · 60 days: 1 · 90 days: 0");
+    expect(docs.worst).toBe("Maria Santos: Passport, expired");
+    expect(docs.facts[0]).toBe("30 days: 10 · 60 days: 4 · 90 days: 3");
     expect(tile(hr, "today").count).toBe(d.board.today().present);
     expect(tile(hr, "compliance").facts[0]).toBe("2 stop pay, 6 to check");
     expect(tile(hr, "insurance").worst)

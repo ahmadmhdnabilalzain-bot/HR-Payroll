@@ -55,7 +55,7 @@ test("emirates-id-show-is-logged-and-masks-again", async ({ page }) => {
 
 test("expiry-register-says-what-it-tracks", async ({ page }) => {
   await page.goto("/#/reports/documents");
-  await expect(page.getByText(/Passports and contracts are not tracked/))
+  await expect(page.getByText(/Contracts are not tracked yet/))
     .toBeVisible();
 });
 

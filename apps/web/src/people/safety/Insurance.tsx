@@ -1,4 +1,5 @@
 import type { InsuranceCoverRow } from "../../demo/data/safety-types";
+import { hrefOf } from "../../demo/route";
 import b from "../../ui/button.module.css";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import { History } from "../papers/History";
@@ -23,7 +24,7 @@ function viewOf(r: InsuranceCoverRow, p: Safety): View {
 
 const tone = (s: InsuranceCoverRow["status"]) =>
   s === "covered" ? "ok" as const : s === "ended" ? "quiet" as const
-    : "warn" as const;
+    : s === "expired" ? "danger" as const : "warn" as const;
 
 /** P46, Health insurance: a register of who is covered. */
 export function Insurance(p: { rest: string[] }) {
@@ -42,6 +43,8 @@ export function Insurance(p: { rest: string[] }) {
       { id: "all", label: W.all, match: () => true },
       { id: "pending", label: W.pending, match: (x) =>
         viewOf(x, sf).status === "card-pending" },
+      { id: "expired", label: W.expired, match: (x) =>
+        x.status === "expired" },
       { id: "ended", label: W.ended, match: (x) => x.status === "ended" },
     ]}
     columns={[
@@ -87,7 +90,13 @@ function Cover(p: { row: InsuranceCoverRow | null; sf: Safety }) {
           ...(r.endsOn === null ? [] : [{ label: W.ends,
             value: r.endsOn.display }]),
           { label: W.card, value: v.card },
-          { label: W.renews, value: r.renewalOn.display }]} />
+          { label: r.status === "expired" ? W.expired : W.renews,
+            value: r.renewalOn.display },
+          // bb6: expired cover is renewed from the one expiry feed.
+          ...(r.status !== "expired" ? [] : [{ label: W.renewal,
+            value: <a href={hrefOf("people", "papers", "expiring",
+              `exp-${r.employeeId.slice(4)}-medical-insurance`)}>
+              {W.renewOn}</a> }])]} />
         {marked && (
           <History items={[{ text: p.sf.byLine("Card marked issued", m),
             tone: "ok" }]} />)}

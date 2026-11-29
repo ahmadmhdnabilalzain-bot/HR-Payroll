@@ -113,7 +113,9 @@ describe("home inbox (WP10)", () => {
   it("links-only-to-reachable-screens", () => {
     const hr = { data: d, state: as("hr") };
     expect(targetHref("pay/this-month", hr)).toBe("#/pay-run/review");
-    expect(targetHref("people/papers", hr)).toBe("#/reports/documents");
+    // bb6: Documents expiring is its own screen now.
+    expect(targetHref("people/papers", hr))
+      .toBe("#/people/papers/expiring");
     expect(targetHref("approvals/ap-001", hr)).toBe("#/pay-run/approve");
     expect(targetHref("nowhere/at/all", hr)).toBeNull();
     const it = { data: d, state: as("it") };

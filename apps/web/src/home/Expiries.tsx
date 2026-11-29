@@ -6,7 +6,8 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { RowLink } from "../ui/RowLink";
 import s from "./Side.module.css";
 
-/** Documents expiring within 60 days, soonest first (from the data). */
+/** Documents expiring within 60 days, soonest first (from the data);
+ * an expired one reads "Expired" (bb6: the feed has expired papers). */
 const WINDOW_DAYS = 60;
 /** Fewer days than this reads as urgent. */
 const URGENT_DAYS = 14;

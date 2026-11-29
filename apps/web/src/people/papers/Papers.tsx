@@ -11,6 +11,7 @@ import { RequestRecord, Requests } from "./Requests";
 import { VisaRecord, Visas } from "./Visas";
 import { WarningRecord, Warnings } from "./Warnings";
 import { hrefOf } from "../../demo/route";
+import { BB6_SCREENS, Bb6Screens } from "../expiry/Screens";
 
 /**
  * People papers: `#/people/papers/<screen>[/<id>]`. HR and the
@@ -19,8 +20,12 @@ import { hrefOf } from "../../demo/route";
  */
 export function Papers(p: ViewProps) {
   const { state } = useDemo();
-  if (!canWork(state)) return <Outside />;
   const [, screen, id] = p.rest;
+  // bb6: these check the role themselves (the employee sees own papers).
+  if (screen !== undefined && BB6_SCREENS.has(screen)) {
+    return <Bb6Screens screen={screen} id={id} />;
+  }
+  if (!canWork(state)) return <Outside />;
   switch (screen) {
     case "requests":
       return id === undefined ? <Requests /> : <RequestRecord id={id} />;

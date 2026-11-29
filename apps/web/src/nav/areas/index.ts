@@ -36,6 +36,7 @@ import { AREAS as ESIGN } from "./esign";
 import { AREAS as POLICIES } from "./policies";
 import { AREAS as ASKS } from "./asks";
 import { AREAS as MESSAGES } from "./messages";
+import { AREAS as EXPIRY } from "./expiry";
 
 /**
  * Every area, from a fixed list of files: WP1's core plus one file per
@@ -79,4 +80,5 @@ export const ALL_AREAS: readonly Area[] = [
   ...CHECKS,
   ...HIRING,
   ...ASKS,
+  ...EXPIRY,
 ];

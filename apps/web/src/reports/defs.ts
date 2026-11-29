@@ -126,9 +126,15 @@ function documents(e: Env): Table {
       { label: e.t("reports.colExpires"), end: false },
       { label: e.t("reports.colDaysLeft"), end: true },
       { label: e.t("reports.colStatus"), end: false }],
-    rows: docs.map((x) => [
-      e.data.employee(x.employeeId).name[e.lang], x.kind[e.lang],
-      formatDate(x.expiresOn, e.lang), x.daysLeft, status(x.daysLeft)]),
+    // bb6: the one expiry feed, the company's licences included.
+    rows: e.data.expiry.feed().map((x) => [
+      x.employeeId === null ? x.holderName
+        : e.data.employee(x.employeeId).name[e.lang],
+      e.lang === "en" ? x.display.kind
+        : e.data.documents().find((d) => d.id === x.id)?.kind.ar ??
+          x.display.kind,
+      formatDate(x.expiresOn, e.lang), x.daysLeft, e.lang === "en"
+        ? x.display.bucket : status(x.daysLeft)]),
     note: e.t("reports.docNote"),
     rowHref: (r) => docs[r] === undefined ? undefined
       : hrefOf("people", docs[r].employeeId),

@@ -3,6 +3,7 @@ import type { Approval, DemoData } from "./data/types";
 import { accessChains, STAGE_WORD } from "./access-chain";
 import { approvalItems } from "./approvals";
 import { bonusIdFor } from "./bonus-state";
+import { expiryAudit } from "./expiry-audit";
 import type { SandboxDraftSpec } from "./sandbox-state";
 import type { Action, DemoState } from "./state";
 import { personFor } from "./time-off";
@@ -216,6 +217,16 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     // A draft is the person's own until it is sent: no trail line.
     case "hiring-draft-save":
     case "hiring-draft-clear": return null;
+    case "expiry-renew":
+    case "expiry-unrenew":
+    case "expiry-upload":
+    case "expiry-unupload":
+    case "gov-status":
+    case "gov-assign":
+    case "gov-comment":
+    case "gov-uncomment":
+    case "gov-reply":
+    case "gov-unreply": return expiryAudit(a, s, d, make, who);
     default: return null;
   }
 }

@@ -1,0 +1,31 @@
+import { useDemo } from "../../demo/state";
+import { hrefOf } from "../../demo/route";
+import { NotFound, Outside } from "../papers/Outside";
+import { Expiring } from "./Expiring";
+import { ExpiryRecord } from "./ExpiryRecord";
+import { GovLetterRecord, GovLetters } from "./GovLetters";
+import { Waiting } from "./Waiting";
+
+/** The bb6 screens under People > Papers. */
+export const BB6_SCREENS: ReadonlySet<string> = new Set(["expiring",
+  "gov-letters", "waiting"]);
+
+/**
+ * `#/people/papers/expiring|gov-letters|waiting[/<id>]`. Documents
+ * expiring opens for every role (anyone but HR and the GM sees their
+ * own papers); the other two are HR's (the GM sees one line).
+ */
+export function Bb6Screens(p: { screen: string; id: string | undefined }) {
+  const { state } = useDemo();
+  const staff = state.role !== "hr" && state.role !== "gm";
+  if (p.screen === "expiring") {
+    return p.id === undefined ? <Expiring /> : <ExpiryRecord id={p.id} />;
+  }
+  if (staff) return <Outside />;
+  if (p.screen === "gov-letters") {
+    return p.id === undefined ? <GovLetters />
+      : <GovLetterRecord id={p.id} />;
+  }
+  if (p.screen === "waiting" && p.id === undefined) return <Waiting />;
+  return <NotFound what="page" back="People" href={hrefOf("people")} />;
+}

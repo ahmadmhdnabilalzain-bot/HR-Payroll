@@ -25,10 +25,11 @@ export const reports = {
     "confirmed yet.",
   docTitle: "Documents expiring",
   docBlurb: "Residence visas and Emirates IDs, soonest first.",
-  docNote: "Tracked here: residence visas and Emirates IDs that have an " +
-    "expiry date on file. Passports and contracts are not tracked " +
-    "yet. Days left are counted from the report date. Emirates " +
-    "ID numbers stay masked in this list and in the CSV.",
+  docNote: "Tracked here: residence visas, labour cards, Emirates IDs, " +
+    "passports, medical cover and the company's licences with an end " +
+    "date on file. Contracts are not tracked yet. Days left are " +
+    "counted from the report date. ID numbers stay masked in this " +
+    "list and in the CSV.",
   filesTitle: "Salary file register",
   filesBlurb: "Every salary file made, with its people, amount and date.",
   filesNote: "The bank checks each file again when it is uploaded.",
