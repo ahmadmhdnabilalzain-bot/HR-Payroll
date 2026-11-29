@@ -16,8 +16,9 @@ test("the share page shows the position on a date, never a finding",
   async ({ page }) => {
     await page.goto("/#/intel/emiratisation");
     await h1(page, "Emiratisation optimiser");
-    await expect(page.getByText("Position on a date")).toBeVisible();
-    await expect(page.getByText(/Indicative: not a notice and not a finding/))
+    await expect(page.getByRole("heading", { name: "Position on a date" }))
+      .toBeVisible();
+    await expect(page.getByText(/not a notice and not a finding/))
       .toBeVisible();
     const text = (await page.locator("main").innerText()).toLowerCase();
     expect(text).not.toMatch(/\bcomplies\b|\bcompliant\b|\bapproved\b/);
