@@ -17,7 +17,7 @@ import { call, login, makeApp, PASSWORD } from "./helpers/test-app";
 
 const WPS = { employerId: "0000000123456", bankRoutingCode: "802420101" };
 const AT = "2026-03-31T21:00:00.000Z";
-const NEW_IBAN = "AE990000000000000000099";
+const NEW_IBAN = "AE090000000000000000099";
 
 describe("SIF files", () => {
   let ctx: Awaited<ReturnType<typeof makeApp>>;

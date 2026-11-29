@@ -33,6 +33,12 @@ export const Company = z.object({
   /** The tenant's salary-file route. */
   wpsRoute: WpsRoute,
   /**
+   * `unset`: no one has chosen a route for this company yet, so
+   * `wpsRoute` is the safe default (`required`), not a choice. `set`:
+   * an owner chose it (or the company existed when routes began).
+   */
+  wpsRouteState: z.enum(["set", "unset"]),
+  /**
    * The employer id and routing code of the file. `null` only when
    * `wpsRoute` is `excluded`: that route has no such settings.
    */
@@ -47,6 +53,10 @@ export const CompanyUpdate = z.object({
   wps: WpsSettings.optional(),
 });
 export type CompanyUpdate = z.infer<typeof CompanyUpdate>;
+
+/** An owner's choice of the salary-file route (an MFA session). */
+export const WpsRouteUpdate = z.object({ route: WpsRoute });
+export type WpsRouteUpdate = z.infer<typeof WpsRouteUpdate>;
 
 export const SignupRequest = z.object({
   companyName: Name,

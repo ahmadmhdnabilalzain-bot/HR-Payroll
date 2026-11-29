@@ -56,6 +56,8 @@ export interface AppOpts {
   authLimits?: Partial<AuthLimits>;
   /** Trusted proxies: read X-Forwarded-For (default 0: ignored). */
   trustProxyHops?: number;
+  /** `POST /v1/signup` creates companies (default: yes, as in dev). */
+  signupEnabled?: boolean;
   start?: string;
   db?: Db;
   calendar?: CalendarPort;
@@ -104,6 +106,7 @@ export async function makeApp(opts: AppOpts = {}) {
     pdf: opts.pdf ?? textPdfRenderer(),
     authLimits: { ...TEST_AUTH_LIMITS, ...opts.authLimits },
     trustProxyHops: opts.trustProxyHops ?? 0,
+    signupEnabled: opts.signupEnabled ?? true,
 
     // Finance grants are held per entity; the subject names it.
     grantHolders: financeGrantHolders(() => clock.now.toISOString()),

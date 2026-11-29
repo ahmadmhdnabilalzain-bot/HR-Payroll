@@ -21,7 +21,7 @@ const journal = {
 export const LEDGER_EXAMPLES: Record<string, unknown> = {
   ...LEDGER_REPORT_EXAMPLES,
   JournalRead: journal,
-  JournalReadList: { items: [journal] },
+  JournalReadList: { items: [journal], truncated: false, next: null },
   JournalDraftView: { id: ID, entityId: ENT, status: "prepared",
     approvalId: ID, journalId: null },
   PostedJournalResult: { id: ID, series: "GJ", number: 1,
@@ -36,7 +36,7 @@ export const LEDGER_EXAMPLES: Record<string, unknown> = {
   PostingRunResult: { posted: 1, reposted: 0, exceptions: [] },
   PostingExceptionList: { items: [{ id: ID, eventId: ID,
     code: "ACCOUNT_NOT_OPEN", detail: "5020", status: "open",
-    createdAt: AT }] },
+    createdAt: AT }], truncated: false, next: null },
   PostingWorkerView: { userId: ID },
   RepostResult: { revision: 2, eventId: ID },
   RuleVersionList: { items: [{ ruleId: "pay-run", version: 1,

@@ -1,20 +1,9 @@
 import { useOptionalDemo } from "../demo/state";
+import { parseCsv, rawCsv } from "../lib/csv";
+import { MONEY_MASK, maskMoney } from "./maskText";
 
-/** What an amount reads as while amounts are hidden (as <Money/>). */
-export const MONEY_MASK = "AED ••••••";
-
-/** "AED 25,300.00", "+AED 5.00", "−AED 1,180.64", "AED 1,000" (any
- * space after AED), and in running text or a table cell a bare
- * "4,950.00", "1,000" or "52000.00" (not "108.71 days"). */
-const AMOUNT = new RegExp("[+\\u2212-]?AED[\\s\\u00a0\\u202f]*" +
-  "[+\\u2212-]?\\d[\\d,]*(?:\\.\\d+)?|(?<![\\d.,])(?:\\d{1,3}" +
-  "(?:,\\d{3})+(?:\\.\\d{2})?|\\d{3,}\\.\\d{2})" +
-  "(?![\\d]|\\s*(?:days?|hours?|h\\b|%))", "g");
-
-/** Every money amount in a sentence replaced by the mask. */
-export function maskMoney(text: string): string {
-  return text.replace(AMOUNT, MONEY_MASK);
-}
+/** What an amount reads as, and the text fallback (ui/maskText.ts). */
+export { MONEY_MASK, maskMoney };
 
 /** A node shown as text: strings are masked, elements pass through
  * (<Money/> masks itself). */
@@ -40,14 +29,19 @@ export function amountsHidden(s: { hideAmounts: boolean; role: string })
   return s.hideAmounts || s.role === "it";
 }
 
-/** A CSV with whole columns blanked out (by header), for a viewer who
- * may not read them; the values become the mask. */
+/**
+ * A CSV with whole columns blanked out (by header), for a viewer who
+ * may not read them; the values become "masked". The file is read as
+ * CSV (quoted commas and quotes stay inside their cell) and written
+ * back the same way, so a value like "25,300.00" in quotes cannot move
+ * the columns. A header that is not in the file masks nothing.
+ */
 export function maskCsvColumns(csv: string, headers: readonly string[])
   : string {
-  const lines = csv.split("\n");
-  const head = (lines[0] ?? "").split(",");
-  const cols = head.map((h, i) => headers.includes(h.replace(/"/g, "")
-    .trim()) ? i : -1).filter((i) => i >= 0);
-  return lines.map((l, n) => n === 0 || l === "" ? l : l.split(",")
-    .map((v, i) => cols.includes(i) ? "masked" : v).join(",")).join("\n");
+  const [head = [], ...rows] = parseCsv(csv);
+  const cols = new Set(head.flatMap((h, i) =>
+    headers.includes(h.trim()) ? [i] : []));
+  const out = rows.map((r) => r.length === 1 && r[0] === "" ? r
+    : r.map((v, i) => cols.has(i) ? "masked" : v));
+  return rawCsv([head, ...out]);
 }

@@ -10,6 +10,11 @@ export interface SifLayout {
   readonly currency: string;
   readonly source: string;
   readonly status: "secondary";
+  /**
+   * How a failed IBAN mod-97 check is reported (default "warning": the
+   * sample files in the layout guides carry dummy IBANs).
+   */
+  readonly ibanChecksum?: "warning" | "error";
 }
 
 export const defaultLayout: SifLayout = {
@@ -26,3 +31,10 @@ export const defaultLayout: SifLayout = {
     "(docs/research/2026-11-25-wps-sif-layout.md)",
   status: "secondary",
 };
+
+/**
+ * The layout a file for a real payment is checked against: the same,
+ * but an IBAN that fails mod 97 is an error, not a warning.
+ */
+export const strictLayout: SifLayout = { ...defaultLayout,
+  ibanChecksum: "error" };

@@ -1,7 +1,6 @@
 import { routeById } from "@payroll/contract";
 import { timeFlow } from "./conformance-time";
 import { base32Decode, totpCode } from "../../src/auth/totp";
-import { withTenant } from "../../src/db/tenant";
 import { channelFlow } from "./api-flow-channels";
 import { documentFlow } from "./api-flow-documents";
 import { expenseReports, expensesFlow } from "./conformance-expenses";
@@ -99,17 +98,14 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
 
 /**
  * The neutral salary file routes answer only for a route that is not
- * `required`, so the company takes the `excluded` route here (a profile
- * row, written as the app role) and one more run is filed, while the
+ * `required`, so the company takes the `excluded` route here (the
+ * owner's route, which writes a config version and the profile as the
+ * app role) and one more run is filed, while the
  * flow has one employee with pay and bank details.
  */
 async function salaryFileFlow(ctx: Ctx, hit: Hitter, owner: string,
   owner2: string, c: string) {
-  await withTenant(ctx.deps.db, { companyId: c, userId: null }, (tx) =>
-    tx.query(`INSERT INTO tenant_profile (company_id, kind, sector,
-        base_version, sector_version, created_at, updated_at, wps_route)
-      VALUES ($1, 'production', 'bank', '1', '1', $2, $2, 'excluded')`,
-    [c, ctx.clock.now.toISOString()]));
+  await hit("setWpsRoute", owner, c, {}, { route: "excluded" });
   const run = await hit("createPayRun", owner, c, {},
     { period: { year: 2026, month: 5 }, entries: [] },
     { headers: { "idempotency-key": "may" } });

@@ -3,7 +3,8 @@
 # health, a signup (a real write through row-level security as the
 # runtime role), a tenant write, and the audit chain check over HTTP.
 # Uses throwaway demo values only; run it against an empty test stack,
-# never production (it creates a company).
+# never production (it creates a company). Needs SIGNUP_ENABLED=1 on
+# the stack; a deployed API answers 404 to signup by default.
 #
 #   deploy/smoke-test.sh http://127.0.0.1:8787
 set -eu
@@ -31,7 +32,7 @@ signup="$(curl -fsS -X POST "$BASE/signup" -H "$JSON" -d "{
   \"companyName\": \"Smoke Test Co $STAMP\",
   \"email\": \"smoke-$STAMP@example.test\",
   \"password\": \"smoke-test-passphrase-$STAMP\",
-  \"displayName\": \"Smoke Tester\"}")" || fail "signup"
+  \"displayName\": \"Smoke Tester\"}")" || fail "signup (SIGNUP_ENABLED=1?)"
 token="$(field "$signup" o.token)"
 company="$(field "$signup" o.memberships[0].companyId)"
 echo "smoke: signup ok"

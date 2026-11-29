@@ -552,7 +552,7 @@ describe("payables routes", () => {
     // The bank detail moves after the proposal: the sign-off is refused.
     const chg = await as(s.hr, "POST",
       `/v1/payables/suppliers/${supplier}/bank-changes`, {
-        bank: { kind: "ae-iban", iban: "AE460261234567890123456" },
+        bank: { kind: "ae-iban", iban: "AE850261234567890123456" },
         reason: "Bank moved" });
     await decide(s.manager, chg.body.approvalId);
     const refused = await decide(s.manager, r.body.approvalId);

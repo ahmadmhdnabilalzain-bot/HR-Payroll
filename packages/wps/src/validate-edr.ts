@@ -36,8 +36,8 @@ function checkAccount(
     return;
   }
   if (!ibanChecksumOk(v)) {
-    report(ctx, "IBAN_CHECKSUM", "warning", r, 4,
-      "Account is not an IBAN that passes mod 97");
+    report(ctx, "IBAN_CHECKSUM", ctx.layout.ibanChecksum ?? "warning",
+      r, 4, "Account is not an IBAN that passes mod 97");
   }
   if (!/^[A-Z]{2}[0-9]{2}/.test(v)) return;
   if (routing !== null && v.slice(4, 7) !== routing.slice(1, 4)) {

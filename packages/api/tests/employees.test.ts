@@ -126,7 +126,7 @@ describe("employees and departments", () => {
       expect((await mine("salary", salaryOf("99999.00"))).body.error.code)
         .toBe("SOD_VIOLATION");
       expect((await mine("bank", { routingCode: "803320101",
-        iban: "AE990000000000000000099" })).body.error.code)
+        iban: "AE090000000000000000099" })).body.error.code)
         .toBe("SOD_VIOLATION");
       const o = await as("owner", "POST", "/v1/employees", { number: "S-2",
         fullName: "Owner Self", jobTitle: "Owner", nationality: "IN",

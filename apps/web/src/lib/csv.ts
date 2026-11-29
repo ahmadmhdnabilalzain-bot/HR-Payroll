@@ -56,3 +56,48 @@ export function toCsv(rows: readonly (readonly Cell[])[]): string {
 
 /** U+FEFF, written as an escape so the source stays plain. */
 const BOM = String.fromCharCode(0xfeff);
+
+/** RFC 4180 text back to rows (quotes, CRLF, a leading BOM). */
+export function parseCsv(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let cell = "";
+  let quoted = false;
+  const src = text.replace(/^﻿/, "");
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i]!;
+    if (quoted) {
+      if (c === '"' && src[i + 1] === '"') {
+        cell += '"';
+        i++;
+      } else if (c === '"') quoted = false;
+      else cell += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ",") {
+      row.push(cell);
+      cell = "";
+    } else if (c === "\n" || c === "\r") {
+      if (c === "\r" && src[i + 1] === "\n") i++;
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = "";
+    } else cell += c;
+  }
+  if (cell !== "" || row.length > 0) {
+    row.push(cell);
+    rows.push(row);
+  }
+  return rows;
+}
+
+/**
+ * Rows of text back to CSV text: quoted where needed, joined by the
+ * given line ending, and nothing added (no byte order mark, no guard
+ * apostrophe, no demo line). For a file read and written back as it
+ * was; a file made from data goes through `toCsv`.
+ */
+export function rawCsv(rows: readonly (readonly string[])[], eol = "\n")
+  : string {
+  return rows.map((r) => r.map(quote).join(",")).join(eol);
+}

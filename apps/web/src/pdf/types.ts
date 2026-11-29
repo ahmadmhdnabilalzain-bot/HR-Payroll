@@ -21,6 +21,12 @@ export interface PdfTable {
   align?: PdfAlign[];
   /** Bold under a rule (a report's total row). */
   total?: PdfCell[];
+  /**
+   * Columns (by index) that hold pay figures. While amounts are
+   * hidden every cell of such a column is masked by its place, whatever
+   * it holds: text, a bare number or an amount in fils.
+   */
+  money?: number[];
 }
 
 export interface PdfSection {

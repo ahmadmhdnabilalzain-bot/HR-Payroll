@@ -5,7 +5,7 @@ import {
   type SifFile,
 } from "@payroll/contract";
 import { EngineError, fils, type WpsRoute } from "@payroll/engine";
-import { defaultLayout, generateSif, validateSif } from "@payroll/wps";
+import { generateSif, strictLayout, validateSif } from "@payroll/wps";
 import { appendAudit } from "../audit/audit";
 import { looksSensitive } from "../audit/allowlist";
 import type { Db } from "../db/db";
@@ -115,6 +115,19 @@ function generate(batch: Parameters<typeof generateSif>[0],
   }
 }
 
+/**
+ * A file with an error finding is not a valid file: it is not made, and
+ * one already stored with errors is not given out. The answer names each
+ * finding's code and place, never its value (an IBAN, an amount).
+ */
+function refuseErrors(kind: FileKind, findings: readonly Finding[]): never {
+  const errors = findings.filter((f) => f.severity === "error");
+  throw new ApiError(kind === "plain" ? "ENGINE_REFUSED"
+    : "SIF_GENERATION_FAILED", "The file has errors; fix them first",
+  { engineCode: "FILE_HAS_ERRORS", errors: errors.slice(0, 50).map((f) =>
+    ({ code: f.code, line: String(f.line), field: String(f.field ?? "") })) });
+}
+
 async function store(ctx: ReqCtx, runId: string, at: Date, kind: FileKind) {
   const { tx, deps } = ctx;
   const c = ctx.tenant!.companyId;
@@ -122,8 +135,11 @@ async function store(ctx: ReqCtx, runId: string, at: Date, kind: FileKind) {
     kind === "plain"), kind);
   const fileName = kind === "plain" ? plainName(out.fileName)
     : out.fileName;
-  const findings = validateSif(out.text, defaultLayout, dubaiDate(at));
+  const findings = validateSif(out.text, strictLayout, dubaiDate(at));
   const errors = findings.filter((f) => f.severity === "error").length;
+  // Nothing is stored: one file per run, so a stored bad file would
+  // strand the run; a refusal lets HR fix the data and try again.
+  if (errors > 0) refuseErrors(kind, findings);
   const id = deps.newId();
   const s = await sealerFor(tx, deps, c, "sif_files");
   await tx.query(
@@ -173,6 +189,11 @@ async function downloadFile(ctx: IdCtx, kind: FileKind):
   await requireKind(ctx.tx, c, kind);
   const r = sameKind(await loadSif(ctx.tx, c, ctx.params.id), kind);
   const s = await sealerFor(ctx.tx, ctx.deps, c, "sif_files");
+  // A file stored with errors (made before generation refused them).
+  if (r.error_count > 0) {
+    refuseErrors(kind, JSON.parse(s.open("findings_enc", r.id,
+      r.findings_enc)!) as Finding[]);
+  }
   await appendAudit(ctx.tx, { companyId: c,
     at: ctx.deps.now().toISOString(), actorUserId: ctx.user!.id,
     action: `${KIND[kind].audit}.downloaded`,

@@ -6,8 +6,8 @@ import {
   type Fils,
 } from "@payroll/engine";
 import {
-  defaultLayout,
   generateSif,
+  strictLayout,
   validateSif,
   type EvpInput,
   type SifEmployee,
@@ -102,10 +102,19 @@ export function buildSif(r: SifRequest): MockSif {
     throw new MockFail("SIF_GENERATION_FAILED", e.message,
       { engineCode: e.code });
   }
-  const findings = validateSif(result.text, defaultLayout, r.today)
+  const findings = validateSif(result.text, strictLayout, r.today)
     .map((f) => ({ ...f }));
   const count = (s: string) => findings.filter((f) => f.severity === s)
     .length;
+  // As the api: a file with an error is refused, not stored, so the
+  // run is not stranded and the bad file never reaches a download.
+  if (count("error") > 0) {
+    throw new MockFail("SIF_GENERATION_FAILED",
+      "The file has errors; fix them first", { engineCode:
+        "FILE_HAS_ERRORS", errors: findings.filter((f) =>
+          f.severity === "error").map((f) => ({ code: f.code,
+          line: String(f.line), field: String(f.field ?? "") })) });
+  }
   return { text: result.text, file: { id: r.id, payRunId: r.payRunId,
     fileName: result.fileName, total: result.total,
     createdAt: r.createdAt, findings, errorCount: count("error"),

@@ -10,7 +10,8 @@ import { toCsv as csvOf, type Cell } from "../../lib/csv";
 import { downloadText } from "../../lib/download";
 import { reportSheet } from "../../lib/exportData";
 import { DownloadPdf, PrintPdf, reportPdf, type PdfDoc } from "../../pdf";
-import { amountsHidden, maskMoney, useMaskText } from "../mask";
+import { amountsHidden, MONEY_MASK, maskMoney, useMaskText }
+  from "../mask";
 import { DownloadData } from "../DownloadData";
 import { Money } from "../Money";
 import { rowClick } from "../rowClick";
@@ -30,6 +31,12 @@ export type { Cell } from "../../lib/csv";
 export interface ReportColumn {
   label: string;
   end?: boolean;
+  /**
+   * The column holds pay figures: while amounts are hidden every
+   * cell in it is masked by its place (screen, PDF, CSV, Excel),
+   * even a plain number or text that carries no `{ fils }`.
+   */
+  money?: boolean;
 }
 
 /** A CSV a spreadsheet opens: formula-safe, plain numbers, a BOM. */
@@ -41,9 +48,14 @@ const isMoney = (c: Cell): c is Exclude<Cell, string | number> =>
   typeof c === "object";
 
 /** One cell on screen: money through <Money/>, the rest as text. */
-export function CellView(p: { c: Cell }) {
+export function CellView(p: { c: Cell; money?: boolean | undefined }) {
   const { lang } = useLocale();
   const mask = useMaskText();
+  const { state } = useDemo();
+  if (p.money === true && typeof p.c !== "object" && p.c !== "" &&
+    p.c !== "-" && amountsHidden(state)) {
+    return <>{MONEY_MASK}</>;
+  }
   if (typeof p.c === "number") {
     return <span className="tabular">{formatNumber(p.c, lang)}</span>;
   }
@@ -106,7 +118,10 @@ export function ReportPage(p: {
   const { state } = useDemo();
   const toast = useToast();
   const masked = amountsHidden(state);
-  const money = [...p.rows, p.total ?? []].some((r) => r.some(isMoney));
+  const moneyCols = p.columns.flatMap((c, j) =>
+    c.money === true ? [j] : []);
+  const money = moneyCols.length > 0 ||
+    [...p.rows, p.total ?? []].some((r) => r.some(isMoney));
   const hidden = masked && money;
   // Amounts written inside text cells are masked in the file too.
   const text = (r: Cell[]): Cell[] => masked ? r.map((c) =>
@@ -190,7 +205,8 @@ export function ReportPage(p: {
                 period: p.period, columns: p.columns.map((c) => c.label),
                 rows: p.rows.map(text),
                 total: p.total === undefined ? undefined
-                  : text(p.total) })]} /></>
+                  : text(p.total),
+                money: moneyCols })]} /></>
         )} />
       {p.figure !== undefined && (
         <div className={s.figure} ref={fig}>
@@ -222,8 +238,9 @@ export function ReportPage(p: {
                   data-label={p.columns[j]?.label}>
                   {j === 0 && href !== undefined ? (
                     <a className={s.rowLink} href={href}>
-                      <CellView c={v} /></a>
-                  ) : <Why e={p.explain?.(i, j)}><CellView c={v} /></Why>}
+                      <CellView c={v} money={p.columns[j]?.money} /></a>
+                  ) : <Why e={p.explain?.(i, j)}>
+                    <CellView c={v} money={p.columns[j]?.money} /></Why>}
                   {j === 0 && p.bars?.[i] !== undefined && (
                     <span className={s.bar} aria-hidden="true">
                       <span className={s.fill} style={{ transform:
@@ -243,7 +260,7 @@ export function ReportPage(p: {
                 <td key={j} data-end={end(j)}
                   data-label={p.columns[j]?.label}>
                   <Why e={p.explain?.(p.rows.length, j)}>
-                    <CellView c={v} /></Why>
+                    <CellView c={v} money={p.columns[j]?.money} /></Why>
                 </td>
               ))}
             </tr>

@@ -14,10 +14,39 @@ import { Id, IsoDate, Timestamp, listOf, text } from "./primitives";
  * that entity, checked by the service, never a role.
  */
 export const EntityQuery = z.object({ entityId: Id });
+/** Rows per page of a ledger list (the page size when none is asked). */
+export const LEDGER_PAGE_MAX = 200;
+const PageLimit = z.coerce.number().int().min(1).max(LEDGER_PAGE_MAX)
+  .optional();
+/** `chain_seq` of the last journal of the page before. */
+export const JOURNAL_CURSOR = /^[0-9]{1,18}$/;
+/** The exception's `created_at` (microseconds, UTC), `|`, its id. */
+export const EXCEPTION_CURSOR =
+  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z\|[0-9a-f-]{36}$/;
+
 export const JournalListQuery = z.object({
   entityId: Id,
   period: z.string().regex(PERIOD_SHAPE).optional(),
+  limit: PageLimit,
+  /** The `next` of the page before; journals come newest first. */
+  after: z.string().regex(JOURNAL_CURSOR).optional(),
 });
+export const ExceptionListQuery = z.object({
+  entityId: Id,
+  limit: PageLimit,
+  after: z.string().regex(EXCEPTION_CURSOR).optional(),
+});
+
+/**
+ * A list that never hides rows: `truncated` is true when more exist
+ * past this page, and `next` is then the `after` for the next call
+ * (null on the last page). A caller that ignores both still knows it
+ * did not see everything.
+ */
+function pageOf<T extends z.ZodType>(item: T) {
+  return z.object({ items: z.array(item), truncated: z.boolean(),
+    next: z.string().nullable() });
+}
 
 /** A line of a manual journal as a person writes it. */
 export const ManualJournalLine = z.object({
@@ -94,7 +123,7 @@ export const JournalRead = z.object({
   lines: z.array(JournalLineRead),
 });
 export type JournalRead = z.infer<typeof JournalRead>;
-export const JournalReadList = listOf(JournalRead);
+export const JournalReadList = pageOf(JournalRead);
 
 export const PostedJournalResult = z.object({
   id: Id,
@@ -154,7 +183,7 @@ export const PostingExceptionRead = z.object({
   status: z.enum(["open", "resolved"]),
   createdAt: Timestamp,
 });
-export const PostingExceptionList = listOf(PostingExceptionRead);
+export const PostingExceptionList = pageOf(PostingExceptionRead);
 
 export const PostingWorkerCreate = z.object({});
 export const PostingWorkerView = z.object({ userId: Id });

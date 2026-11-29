@@ -24,6 +24,7 @@ export const COMPANY: Company = {
   name: "Sample Trading LLC (demo)",
   nameAr: "شركة نموذج التجارية ذ.م.م (تجريبي)",
   wpsRoute: "required",
+  wpsRouteState: "set",
   wps: { employerId: "0000000123456", bankRoutingCode: "203320101" },
 };
 

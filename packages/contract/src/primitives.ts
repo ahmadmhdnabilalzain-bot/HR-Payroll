@@ -15,6 +15,31 @@ export const PersonId = z.string().regex(/^\d{14}$/);
 /** Bank routing code (WPS), 9 digits. */
 export const RoutingCode = z.string().regex(/^\d{9}$/);
 export const Iban = z.string().regex(/^AE\d{21}$/);
+
+/**
+ * ISO 13616 mod 97: move the first four characters to the end, read
+ * letters as 10 to 35 and require the remainder 1. Uppercase only. The
+ * same rule as the salary-file validator (packages/wps); a test pins
+ * that the two agree.
+ */
+export function ibanChecksumOk(iban: string): boolean {
+  if (!/^[A-Z]{2}[0-9]{2}[A-Z0-9]{1,30}$/.test(iban)) return false;
+  let rem = 0;
+  for (const ch of iban.slice(4) + iban.slice(0, 4)) {
+    const code = ch.charCodeAt(0);
+    const n = code >= 65 ? code - 55 : code - 48;
+    rem = n >= 10 ? (rem * 100 + n) % 97 : (rem * 10 + n) % 97;
+  }
+  return rem === 1;
+}
+
+/**
+ * An IBAN as it is typed in: the shape and the check digits. Requests
+ * use this; a response keeps `Iban`, so a value stored before the
+ * check existed can still be read back.
+ */
+export const IbanEntry = Iban.refine(ibanChecksumOk,
+  { message: "IBAN check digits are wrong (mod 97)" });
 /** Employer id (WPS), 13 digits zero-padded. */
 export const EmployerId = z.string().regex(/^\d{13}$/);
 export const Lang = z.enum(["en", "ar"]);
