@@ -138,7 +138,7 @@ function LineRow(p: { l: LineStatus; name: string; active: boolean }) {
       <td>{l.line.invoice}<div className={s.muted}>due {day(l.line.dueOn)}
       </div></td>
       <td className={s.num}><Money value={l.line.amount} size="sm" /></td>
-      <td>{STATE_WORD[l.state] ?? l.state}
+      <td>{!p.active ? "Not held" : STATE_WORD[l.state] ?? l.state}
         {l.paidOn === null ? null : (
           <div className={s.muted}>client paid {day(l.paidOn)}</div>)}
         {l.state === "cancelled" ? (
