@@ -13,6 +13,7 @@ import { demoClockIso, nowMs } from "./model";
 import { FILE_DOWNLOADED } from "./RunBar";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import { ReconStep } from "../recon/ReconStep";
+import { LedgerPaid } from "../ledger/PaidCard";
 import { fileFormat, paySub, readyText } from "../tenant/salary";
 import s from "./PayRun.module.css";
 
@@ -83,6 +84,7 @@ export function PayStep() {
       {ready && amountsHidden(state) && (
         <p id="file-why" className={s.fileMeta}>{t("tpl.hiddenCsv")}</p>)}
 
+      <LedgerPaid />
       <ReconStep />
 
       <section aria-labelledby="summary-title" className={s.block}>

@@ -3370,3 +3370,98 @@ registered through the kernel; no data file touched).
   code on that path; `#/resign` sits in the Me tab strip, which links
   to `#/doc`). Not run: phone width, dark theme, Arabic on screen, the
   leak scan, no-dead-bell and no-dead-home.
+
+### 24aw. The finance ledger in the demo: entries that follow the events (29 Nov)
+
+Owner requirement: a proper demo where entries are reflected. Payroll is
+watched through the system, and when salaries are paid the reconciliation
+confirms it and the entries sit in the posting matrix. The finance side
+is real now, not a read-only report. Audit finding: no journals, bills,
+suppliers or ledger existed in the web demo
+(`docs/verification/2026-11-29-write-reflect-audit.md`). Bills, suppliers
+and payment batches belong to the payables agent (`apps/web/src/payables`,
+not created here); the ledger stops at that interface.
+
+One new folder, `apps/web/src/ledger` (module.ts and module.ui.tsx; no
+shared list edited). Pages, all under Reports, Finance links, for HR and
+the General manager (IT and everyone else are outside, by area route and
+by the view's own guard):
+
+- Journals (`#/ledger/journals`): posted journals, what waits for sign-off,
+  and where each posting event stands. One journal
+  (`#/ledger/journals/<id>`): balanced lines, who prepared and signed,
+  the rule and its version, a reversal with a reason. New manual journal
+  (`.../journals/new`): date, memo, reason, lines in AED to the fil, a
+  balance check as you type; HR prepares, the General manager signs off or
+  declines (the app's decision words), never the same person.
+- Chart of accounts (`#/ledger/accounts`) and one account
+  (`.../accounts/<code>`): Appendix A of the finance spec, the accounts
+  this product touches, payroll accounts marked, a running balance, each
+  line opens its journal. Bank and insurer clients keep their own ledger
+  (mode S: cash is 1095, no 1010); a small business uses 1010 (mode B).
+- Posting matrix (`#/ledger/matrix`): the rule table the demo makes its
+  journals from. The pay-run and final-settlement rows are the engine's
+  `BUILTIN_RULES`, read as they are; the salary-file and statement rows
+  are Appendix B's two clearing steps, which the engine has no event type
+  for, held as plain data.
+- Trial balance (`#/ledger/trial`): the engine's `buildTrialBalance` over
+  every posted journal; a test holds that the columns are equal.
+- Periods and close (`#/ledger/periods`): open, soft-closed, closed with
+  the engine's `canMovePeriod`; a move is a request with a reason by HR and
+  a decision by the General manager (sign off or decline), never the
+  asker. Placement uses the engine's `placePosting` lock matrix: a late
+  system posting goes to the next open month, tagged with its own.
+
+How it reflects (nothing is stored twice):
+
+- State is one append-only log, `ledgerLog` (`paid`, manual journal
+  prepared and decided, reversal, period ask and decision). Journals are
+  worked out from the demo's own events and that log by pure functions
+  (`derive.ts`); every journal passes the engine's `checkBalanced` before
+  it counts, so the trial balance always balances. The kernel cannot
+  react to the base `decide` action, so system journals are a selector,
+  not stored rows.
+- Pay run signed off: the existing Payroll journal report's lines (the
+  same `x.journal(ibans)`, no new maths) go through `evaluateRule` with the
+  engine's pay-run rule. Departments under three people roll up into the
+  company line (the engine's `rollUp`), so the posted journal has fewer
+  lines than the report; the totals are the same (gross 938,680.94; net in
+  file 908,430.94 and held 25,300.00 with two IBANs missing, or 933,730.94
+  in the file when both are fixed first). Employer social security is not
+  in the report ("not computed"), so nothing is posted to 5110.
+- Salary file marked as paid (new card on the Pay step, one import and one
+  line in `PayStep.tsx`): HR marks it after the General manager signs the
+  run; the clearing journal posts (Dr 2110, Cr 1090). The mark carries a
+  seal, the payroll journal as it stood then, so a bank detail changed
+  later cannot change a posted journal. A close request carries the ids
+  already posted, so a journal keeps its month when a month is closed
+  after it.
+- Statement matched: the reconciliation page shows an "In the ledger" card
+  (one import and one line in `Recon.tsx`). When HR loads the statement and
+  the salary file's debit matches to the fil, the match journal posts
+  (Dr 1090, Cr 1095), 1090 nets to nothing, and the card says so; if the
+  file changed after it was marked paid, the card says they differ.
+- Leaver settlement signed off: the engine's final-settlement rule over
+  the engine's gratuity and leave pay. Other dues HR adds (notice pay) have
+  no account in the matrix, so they are not posted and the total would not
+  balance if they were.
+- Expense claim signed off: shown in the matrix as an interface only. The
+  spec names no expense account for a claim's category and no VAT is
+  invented; nothing posts until the owner decides that map.
+- Take the pay run's sign-off back (its own Undo) and its journal goes
+  with it, and what hangs on it (the file journal, the match). That Undo is
+  outside this module; the ledger follows its source.
+
+Where people see it: audit lines for every step (area "pay", action
+`pay.ledger-*`, no amount, one in the trail per step); To-do for the
+General manager (a manual journal or a period move to sign off) and for HR
+(mark the file as paid); bell notes both ways (what waits, what was
+signed off or declined, the file marked as paid); area counts for the
+General manager. None is in the approvals inbox, so HR's "Waiting for a
+decision" stays 4. All amounts go through Money or masked cells and the
+CSV is off while amounts are hidden; account codes are always printed
+with their name so the money scan never reads a code as an amount.
+
+Words: every text has English and Arabic in `ledger/words.ts`
+(`NEEDS NATIVE REVIEW`, not reviewed), tenant words from the tenant config
+(`{salaryFile}`, `{payrollBank}`); no vendor name; no compliance claim.

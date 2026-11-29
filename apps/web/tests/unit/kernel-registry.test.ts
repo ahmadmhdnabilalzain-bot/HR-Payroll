@@ -37,6 +37,10 @@ const today: Today = JSON.parse(readWeb(
 const LABOUR_AREAS = ["labour.crews", "labour.papers", "labour.trades",
   "labour.report"];
 
+/** The finance ledger (24aw): its five pages, in Reports. */
+const LEDGER_AREAS = ["ledger.journals", "ledger.chart", "ledger.trial",
+  "ledger.matrix", "ledger.periods"];
+
 /** The daily-work desk's second batch (append-only, own lines). */
 const DESK_BATCH_2 = [
   "desk.paste",
@@ -61,23 +65,23 @@ const ADDED = {
   areas: ["commissions.statements", "commissions.clawbacks",
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
-    ...LABOUR_AREAS, "me.resign"],
-  sections: ["commissions", "regulated-roles", "labour", "resign"],
+    ...LABOUR_AREAS, ...LEDGER_AREAS, "me.resign"],
+  sections: ["commissions", "regulated-roles", "labour", "ledger", "resign"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign"],
   fixKinds: ["commissions", "regrole", "resign"],
   reducers: ["agentcom-prepare", "agentcom-unprepare", "agentcom-decide",
     "agentcom-undecide", "agentcom-book", "agentcom-unbook",
     "regrole-signoff", "regrole-unsign", "agentcom-setting",
     "agentcom-setting-undo", "regrole-list", "regrole-list-undo",
-    "labour-log", "labour-unlog", "resign-new", "resign-mark",
+    "labour-log", "labour-unlog", "ledger-log", "resign-new", "resign-mark",
     "resign-unmark"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
   stateKeys: ["agentMonths", "regRoleSignoffs", "agentSettings",
     "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
-    "resignations", "resignMarks", "nextResign"],
-  slices: 4,
+    "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign"],
+  slices: 5,
 };
 
 /**
@@ -189,15 +193,15 @@ describe("the registry equals today's lists", () => {
     expect(r.notes().filter((n) => n.place === "main").map((n) => n.id))
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
-        // Added with 24aq, after the legacy ones, by id.
-        "pay", "people-expiry", "people-more", "people-requests",
+        // Added with 24aq and 24aw, after the legacy ones, by id.
+        "ledger", "pay", "people-expiry", "people-more", "people-requests",
         "resign", "timeoff"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
-      .toEqual(["hiring", "asks", "recruiting", "pay", "people-expiry",
-        "people-more", "resign"]);
+      .toEqual(["hiring", "asks", "recruiting", "ledger", "pay",
+        "people-expiry", "people-more", "resign"]);
   });
 
   it("demo-data exports: the barrel is frozen", () => {

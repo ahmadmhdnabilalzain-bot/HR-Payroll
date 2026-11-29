@@ -6,6 +6,7 @@ import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Outside } from "../shell/Outside";
 import { PageFoot, PageHead } from "../ui/templates";
+import { ReconLedger } from "../ledger/PaidCard";
 import { ExceptionPage } from "./ExceptionPage";
 import { Exceptions } from "./Exceptions";
 import { ReconDownloads } from "./ReconDownloads";
@@ -46,6 +47,7 @@ function Overview(p: { period: ReconPeriod }) {
           : <ReconDownloads period={p.period} />} />
       <Periods period={p.period} />
       <Summary period={p.period} />
+      {p.period === CURRENT && <ReconLedger />}
       <LoadStep period={p.period} />
       <Exceptions period={p.period} />
       <TwoColumn period={p.period} />

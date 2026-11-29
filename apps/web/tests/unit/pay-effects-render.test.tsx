@@ -4,6 +4,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { fils } from "@payroll/engine";
 import { buildDemoSource } from "../../src/demo/data/adapter";
+import { loadExtras } from "../../src/demo/data/payroll-extras-load";
 import { loadRunSource } from "../../src/demo/data/run-load";
 import { loadPayFx } from "../../src/payfx/load";
 import { DemoProvider, useDemo } from "../../src/demo/state";
@@ -17,7 +18,7 @@ configure({ asyncUtilTimeout: 8000 });
 afterEach(cleanup);
 /* Loaded before render, as main.tsx does: no screen waits. */
 beforeAll(async () => {
-  await Promise.all([loadPayFx(), loadRunSource()]);
+  await Promise.all([loadPayFx(), loadRunSource(), loadExtras()]);
 }, 60000);
 const SLOW = 30000;
 
