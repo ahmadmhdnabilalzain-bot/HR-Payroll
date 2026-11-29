@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Fils } from "@payroll/engine";
-import type { MeritRow } from "@payroll/demo-data";
+import type { MeritRow } from "../../reports/planning/source";
 import { useMakerChecker } from "../../pay/parts";
 import type { PlanProposal } from "../../demo/planning-state";
 import { useDemo } from "../../demo/state";
