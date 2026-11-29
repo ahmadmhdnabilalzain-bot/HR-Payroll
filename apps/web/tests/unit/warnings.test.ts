@@ -82,7 +82,7 @@ describe("facts from attendance", () => {
         .toHaveLength(2);
       expect(factsOf(time, [{ ...sick, voided: true }], ABSENT,
         DEFAULT_SETTINGS).absence).toHaveLength(3);
-      const un = { ...sick, kind: "unauthorised" as const,
+      const un = { ...sick, employeeId: LATE, kind: "unauthorised" as const,
         startDate: "2026-10-14", endDate: "2026-10-14" };
       expect(factsOf(time, [un], LATE, DEFAULT_SETTINGS).absence
         .map((x) => x.date)).toEqual(["2026-10-14"]);
@@ -307,7 +307,8 @@ describe("the letter", () => {
 });
 
 describe("who sees and who acts", () => {
-  const s0 = book(withRules(), EMP === LATE ? ABSENT : LATE);
+  let s0: DemoState;
+  beforeAll(() => { s0 = book(withRules(), LATE); });
   it("HR acts, never on their own case; the GM only on HR's", () => {
     expect(mayAct(d, role(INITIAL, "hr"), LATE)).toBe(true);
     expect(mayAct(d, role(INITIAL, "hr"), HR)).toBe(false);
