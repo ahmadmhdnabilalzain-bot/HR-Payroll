@@ -1531,3 +1531,37 @@ rings (declared status only); "Withdraw earned wage" slider (24g ruling);
 legality); sound cues by default (optional, off by default, accessibility
 first); geo-spatial live operations map (parked for field SMEs).
 Each item needs a spec line stating the manual steps it removes (24b).
+
+### 24o. Legal position of the intelligence ideas (research read 29 Nov)
+
+Source: docs/research/2026-11-29-uae-intelligence-rules.md (rules labelled
+VERIFIED, SECONDARY or NOT FOUND; read it before any build). Rulings that
+change from 24g to 24n:
+- "Dispute probability": no official basis; build a rules checklist without a
+  percentage.
+- Cross-cultural friction checker as framed (nationality or culture
+  profiling): do not build; keep only the holiday, prayer-time and Ramadan
+  clash checker.
+- Needs a licence or counsel before building: own gratuity escrow (the
+  MOHRE-approved alternative end-of-service scheme is the lawful route), earned-
+  wage advances funded or charged by a third party (an employer's own interest-
+  free advance with written consent and the 20 percent and 50 percent caps is
+  an employment matter), attrition radar, per-diem settler VAT, loan and
+  tenancy verifier, remittance splitter, any WPS payroll-card feature.
+- Regulated roles (banks and insurers, CBUAE Fitness and Propriety C 4/2024):
+  non-objection before terminating an authorised individual (Art 4.11),
+  resignation notified within 5 business days (Art 10.4), a documented exit
+  interview is mandatory (Art 10.5). Build these as steps of the exit flow and
+  the termination what-if for regulated roles, not as optional features.
+- Emiratisation: CBUAE sector targets 45 percent for banks and 30 percent for
+  insurers by end 2026 (release of 22 April 2026); MOHRE contribution rules for
+  other employers; class and fee tables for work permits NOT FOUND, so they are
+  entered by a person with their source. Cabinet Resolution 43/2025 penalises
+  cutting headcount to avoid targets: the optimiser must warn.
+- WPS: banks excluded (MD 340 Art 4(10)); whether insurers are covered is NOT
+  FOUND, so the insurer profile defaults to in scope until counsel or MOHRE
+  evidence is recorded.
+- Insurer outsourcing: master system of record stays in the UAE and CBUAE
+  non-objection for material outsourcing (Risk Management and Internal Controls
+  Regulation for Insurance Companies, Art 12); HR data and materiality are the
+  insurer's call to confirm.
