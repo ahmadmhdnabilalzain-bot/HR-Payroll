@@ -8,7 +8,7 @@ import { candViews, intViews, nameOf, reminders, type IntView }
 import { reqByKey } from "../reqs";
 import { scoreOf } from "../score";
 import type { Slot } from "../slots";
-import { draftMessage, MESSAGE_WORD, NOT_SENT } from "../words";
+import { draftMessage, MESSAGE_WORD, notSent } from "../words";
 import { useRec } from "../useRec";
 import { Scroll } from "../Scroll";
 import { Scheduler } from "./Scheduler";
@@ -102,7 +102,7 @@ export function InterviewPanel(p: { id: string }) {
         <div className={s.group}>
           <h3 className={s.h3}>Message for the candidate</h3>
           <div className={s.draft}>{invite}</div>
-          <p className={s.quiet}>{NOT_SENT}</p>
+          <p className={s.quiet}>{notSent()}</p>
           <div className={s.row}>
             <button type="button" className={`${b.btn} ${b.secondary}`}
               onClick={() => rec.run({ kind: "message", candId: cand.id,

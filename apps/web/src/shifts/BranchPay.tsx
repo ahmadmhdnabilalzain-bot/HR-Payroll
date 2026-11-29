@@ -14,6 +14,7 @@ import { Frame } from "./parts";
 import { FileSplit, Loans } from "./PayParts";
 import type { Where } from "./route";
 import s from "./shifts.module.css";
+import { SalaryFile, salaryFile } from "../tenant/say";
 
 /**
  * October's pay run, branch by branch. Every row is a piece of the one
@@ -43,7 +44,7 @@ export function BranchPay(p: { where: Where; scope: Scope }) {
     <Frame where={p.where} scope={p.scope} pick="none" title="Branch pay"
       lede={"October's pay run seen branch by branch. It is the same run: " +
         "nothing is recomputed, and the rows add up to the company " +
-        "figures. The salary file stays one file."}
+        `figures. The ${salaryFile()} stays one file.`}
       actions={state.role === "manager" ? undefined : (
         <DownloadDoc doc={() => payDoc(d, v, signedWords)}
           filename="pay-run-by-branch-2026-10.pdf" />)}>
@@ -60,7 +61,7 @@ export function BranchPay(p: { where: Where; scope: Scope }) {
               ["branch", "Branch managers sign off", cal.asOf],
               ["hr", "HR consolidates", cal.asOf],
               ["gm", "General manager signs off", cal.approveBy],
-              ["file", "Salary file sent", cal.sifDue],
+              ["file", `${SalaryFile()} sent`, cal.sifDue],
               ["pay", "Payday", cal.payday]].map(([k, label, iso]) => (
               <tr key={k}><th scope="row">{label}</th>
                 <td>{d.shifts.lib.dayWord(iso!)}</td>

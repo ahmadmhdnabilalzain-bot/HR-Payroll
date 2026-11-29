@@ -27,6 +27,7 @@ import type { MoreSource } from "./source";
 
 type Item = MoreSource["brief"]["items"][number];
 import { briefRows } from "./rows";
+import { salaryFile } from "../../tenant/say";
 
 /**
  * The brief on one screen: what changed this week, what needs a
@@ -79,10 +80,10 @@ function useColumns(items: Item[], waitingWhy?: Explanation): Column[] {
           word: "Holds the whole run" } } : {}) },
       h.heldNetFils === 0n
         ? { key: "held", figure: "None",
-          text: "Held out of the salary file",
-          meta: "Everyone's pay is in the salary file" }
+          text: `Held out of the ${salaryFile()}`,
+          meta: `Everyone's pay is in the ${salaryFile()}` }
         : { key: "held", figure: <Money value={h.heldNetFils}
-          tween={false} />, text: "Held out of the salary file",
+          tween={false} />, text: `Held out of the ${salaryFile()}`,
         meta: "No valid bank account yet" },
       { key: "docs", figure: <Count n={n("docs-soon")} />,
         text: "Documents ending in 30 days",

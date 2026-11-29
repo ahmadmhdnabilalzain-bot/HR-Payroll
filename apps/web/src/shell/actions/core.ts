@@ -18,6 +18,7 @@ import { densityKey, readDensity, writeDensity, type Density }
   from "../../prefs/density";
 import { findNamed, type Named, type Query } from "./text";
 import type { ActionCtx, ActionDef, Offer } from "./types";
+import { salaryFile } from "../../tenant/say";
 
 /** Words that carry no meaning of their own in a typed request. */
 const FILLER = ["the", "a", "an", "of", "for", "to", "with", "my", "please",
@@ -92,7 +93,7 @@ export const runPay: ActionDef = {
       ? `${held} ${held === 1 ? "person still needs" : "people still need"} ` +
         "bank details"
       : phase === "approve" ? "it is waiting for sign-off"
-        : phase === "file" ? "it is signed off; the salary file is next"
+        : phase === "file" ? `it is signed off; the ${salaryFile()} is next`
           : "it was sent back to HR";
     return [{ key: "run-pay", icon: "arrowEnd", changesState: false,
       score: 200, title: `Run ${month} pay`,

@@ -12,6 +12,7 @@ import { filsOfInput } from "../derive";
 import s from "./gate.module.css";
 import tpl from "../../ui/templates/templates.module.css";
 import { Footnote } from "../../components/explain";
+import { SalaryFile } from "../../tenant/say";
 
 const aedOf = (f: Fils): string => {
   const v = f as bigint;
@@ -180,7 +181,7 @@ export function WhatIf() {
             after: r.run.after.gross },
           { label: "Net pay", before: r.run.before.net,
             after: r.run.after.net },
-          { label: "Salary file", before: r.run.before.inFile,
+          { label: SalaryFile(), before: r.run.before.inFile,
             after: r.run.after.inFile },
         ]} />
         <p className={s.muted}>Worked out by the same calculation as the pay

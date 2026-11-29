@@ -17,7 +17,7 @@ const SOURCES = ["Job portal", "Agency", "Walk-in", "Internal",
 
 /**
  * Add a candidate: the name, the CV file by name, the contact, the
- * source and what they asked. The nationality is for the bank's
+ * source and what they asked. The nationality is for the employer's
  * Emiratisation count only and is HR's alone to see. Sensitive
  * attributes beyond that are not asked for.
  */

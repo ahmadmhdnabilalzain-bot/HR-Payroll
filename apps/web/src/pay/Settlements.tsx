@@ -35,6 +35,7 @@ import { PrintPdf, type PdfCell, type PdfDoc } from "../pdf";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import { explainSections } from "../pdf/explain";
 import { explainWords } from "../pdf/words";
+import { salaryFile } from "../tenant/say";
 
 type Kv = [string, PdfCell];
 
@@ -73,7 +74,7 @@ export function Settlements() {
       lede={"Gratuity and unused leave for people leaving, worked out " +
         "here; notice pay and other dues are added by HR on the " +
         "settlement. A settlement is paid on its own, outside the pay " +
-        "run and the salary file."}
+        `run and the ${salaryFile()}.`}
       rows={pay.settlements} rowKey={(x) => x.employeeId}
       searchText={(x) => x.name}
       rowHref={(x) => hrefOf("pay-run", "settlements", x.employeeId)}
@@ -138,7 +139,7 @@ function Statement(p: { x: SettlementView }) {
   const statement = (): PdfDoc => ({ kind: "statement",
     title: `Final settlement statement: ${x.name}`,
     subtitle: `Last working day ${x.lastDay}. Pay by ${x.due}. ` +
-      "Paid on its own, outside the salary file.",
+      `Paid on its own, outside the ${salaryFile()}.`,
     sections: [{ kvs: [
       ["End-of-service gratuity", { fils: x.gratuity }],
       [`Unused annual leave (${x.unusedLeave}, at basic salary)`,

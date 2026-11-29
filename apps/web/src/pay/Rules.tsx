@@ -1,6 +1,7 @@
 import { hrefOf } from "../demo/route";
 import { SettingsPage } from "../ui/templates";
 import { usePay } from "./load";
+import { salaryFile } from "../tenant/say";
 
 /** Pay groups: who is paid together, and when (read-only here). */
 export function PayGroups() {
@@ -31,7 +32,7 @@ export function PayElements() {
   return (
     <SettingsPage title="Pay elements"
       lede={"Each line a payslip can carry: how it is set, and where it " +
-        "goes in the salary file."}
+        `goes in the ${salaryFile()}.`}
       groups={[{ title: "Earnings", items: of("earning") },
         { title: "Deductions", items: of("deduction") }]}
       log={[]} />

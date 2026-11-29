@@ -9,6 +9,7 @@ import { Money } from "../../ui/Money";
 import { ReportPage, type Cell } from "../../ui/templates";
 import { useReportCrumbs } from "../fmt";
 import { ReportEmpty, ReportFilter } from "../ReportFilter";
+import { payrollBank, salaryFile } from "../../tenant/say";
 
 type Show = "all" | "ready" | "waiting";
 
@@ -39,8 +40,8 @@ export function Files() {
     (k === "ready") === x.ready).length;
   return (
     <ReportPage crumbs={crumbs} title={t("reports.filesTitle")}
-      period={"Every salary file made for the bank: who is in it, the " +
-        "amount, the date and where it stands."}
+      period={`Every ${salaryFile()} made for ${payrollBank()}: who is in ` +
+        "it, the amount, the date and where it stands."}
       figure={{ label: "Total in the salary files",
         value: <Money value={total} tween={false} /> }}
       meta={(

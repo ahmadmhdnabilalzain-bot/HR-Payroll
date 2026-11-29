@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { useExtras } from "../../demo/data/payroll-extras-load";
 import { SettingsPage } from "../../ui/templates";
 import s from "../../pay/gate/gate.module.css";
+import { SalaryFile } from "../../tenant/say";
 
 function FieldsPage() {
   const x = useExtras();
@@ -14,7 +15,7 @@ function FieldsPage() {
           help: `${f.typeText}. ${f.required ? "Required" : "Optional"}. ` +
             f.help })) },
       { title: "Where they never show", items: [{ key: "limits",
-        label: "Salary file and payslip figures", value: "Never",
+        label: `${SalaryFile()} and payslip figures`, value: "Never",
         help: x.fieldLimits }] }]}
       log={[]} />
   );

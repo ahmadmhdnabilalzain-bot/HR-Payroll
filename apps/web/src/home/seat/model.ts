@@ -18,6 +18,7 @@ import {
   payrunTile,
   type Tile,
 } from "../board/tiles";
+import { PayrollBank } from "../../tenant/say";
 
 /**
  * The seat-adaptive Home (daily-work map, section 9, step 1). A person
@@ -57,7 +58,8 @@ export function reconTile(c: Ctx): Tile {
     count: loaded ? res.counts.open : 0, unit: "open to explain",
     status: status === "open" ? "action" : status === "waiting"
       ? "watch" : "ok",
-    worst: status === "waiting" ? "The bank statement is not loaded yet"
+    worst: status === "waiting"
+      ? `${PayrollBank()} statement is not loaded yet`
       : first === undefined ? status === "signed" ? "Signed off"
         : "Every line is explained" : first.title,
     facts: loaded ? [`${String(res.counts.matched)} of ` +

@@ -1,14 +1,17 @@
 import type { MessageKind } from "../demo/recruiting-state";
+import { theEmployer } from "../tenant/say";
 
 /**
  * Templated messages to a candidate, drafted for a person to review.
  * Nothing is sent from the app: a draft is saved on the candidate's
- * record as "Prepared, not sent", and a person copies it where the bank
- * sends mail. No message names a reason that touches a protected trait.
+ * record as "Prepared, not sent", and a person copies it where the
+ * employer sends mail. No message names a reason that touches a
+ * protected trait.
  */
 
-export const NOT_SENT = "Prepared, not sent. The app sends nothing " +
-  "outside itself: copy it into the bank's own mail.";
+export const notSent = (): string => "Prepared, not sent. The app " +
+  `sends nothing outside itself: copy it into ${theEmployer()}'s own ` +
+  "mail.";
 
 export const MESSAGE_WORD: Record<MessageKind, string> = {
   acknowledge: "Application received", invite: "Interview invitation",

@@ -4,6 +4,7 @@ import { candViews, intViews, isClosed, nameOf, reminders }
 import { offerOf } from "../recruiting/offers";
 import { reqByKey } from "../recruiting/reqs";
 import type { ItemModel, Resolver } from "./types";
+import { theEmployer } from "../tenant/say";
 
 /**
  * The recruiting records on the shared item page: a requisition, a
@@ -37,7 +38,8 @@ export const recRequisition: Resolver = (c, id) => {
       ? "On hold" : "Filled", personId: null,
     involves: [r.hiringManagerId, r.request.raisedById], ...OWNER,
     how: ["Check the job post built from the role profile.",
-      "Publish it inside the bank.", "Move candidates along the board."],
+      `Publish it inside ${theEmployer()}.`,
+      "Move candidates along the board."],
     fix: { kind: "rec", item: "rec-requisition", id },
     record: { href: hrefOf("people", "hiring", "requests", r.request.id),
       label: "Open the hiring request" }, pay: false,

@@ -1,5 +1,6 @@
 import type { OpsEvent } from "../../demo/intel-ops-state";
 import type { Ctx } from "./source";
+import { theEmployer } from "../../tenant/say";
 
 /**
  * The skills graph (spec idea 2), opt-in. A skill is a SUGGESTION until
@@ -41,7 +42,8 @@ function suggestions(c: Ctx, id: string): PersonSkill[] {
   const row = c.d.talent.skillMatrix().find((r) => r.employeeId === id);
   for (const x of row?.skills ?? []) {
     out.push({ key: x.skillId, name: x.name, level: x.held,
-      source: "Years in the bank (skill matrix)", state: "suggested" });
+      source: `Years in ${theEmployer()} (skill matrix)`,
+      state: "suggested" });
   }
   for (const r of c.d.talent.records({ employeeId: id })) {
     if (r.status !== "done") continue;

@@ -4,6 +4,7 @@ import type { RecAction, RecOp } from "../demo/recruiting-state";
 import type { DemoState } from "../demo/state";
 import { candViews, intViews, remId } from "./log";
 import { reqViews } from "./reqs";
+import { theEmployer } from "../tenant/say";
 
 type Make = (action: string, area: AuditAddition["area"],
   subject: AuditAddition["subject"], summary: string) => AuditAddition;
@@ -74,8 +75,8 @@ function line(op: RecOp, s: DemoState, m: M, cand: Sub, iv: Sub,
       "edited the job post.");
     case "post-publish": return m(op.on ? "job-post-published"
       : "job-post-unpublished", req(op.reqKey), op.on
-      ? "published the job post inside the bank. Nothing was posted " +
-        "outside." : "took the job post down.");
+      ? `published the job post inside ${theEmployer()}. Nothing was ` +
+        "posted outside." : "took the job post down.");
     case "setting": return m("recruiting-setting",
       { kind: "recruiting", id: op.key, label: "Recruiting setting" },
     `changed the recruiting setting ${op.key}.`);

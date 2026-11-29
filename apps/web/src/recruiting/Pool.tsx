@@ -15,6 +15,7 @@ import { Scroll } from "./Scroll";
 import { reqViews } from "./reqs";
 import { useRec } from "./useRec";
 import s from "./recruiting.module.css";
+import { theEmployer } from "../tenant/say";
 
 /**
  * The talent pool: people who asked to be kept, with the consent and
@@ -121,7 +122,7 @@ export function Referrals() {
         back={role === "employee" ? undefined
           : { label: "Recruiting", href: hubHref() }} />
       {vacancies.length === 0 ? <p className={s.quiet}>No position is
-        published inside the bank right now.</p> : (
+        published inside {theEmployer()} right now.</p> : (
         <form className={s.group} onSubmit={(e) => { e.preventDefault();
           send(); }} aria-labelledby="ref-f">
           <h2 id="ref-f" className={s.h3}>Refer someone</h2>

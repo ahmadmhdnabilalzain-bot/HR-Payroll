@@ -20,6 +20,7 @@ import {
   useWho,
 } from "./model";
 import s from "./recon.module.css";
+import { payrollBank } from "../tenant/say";
 
 const OTHER: ResolutionKind[] = ["bank-charge", "not-payroll"];
 
@@ -119,12 +120,13 @@ function Draft(p: { e: ReconException; period: ReconPeriod }) {
   const may = mayPrepare(state) && !r.locked && p.e.resolution === null;
   const sent = p.e.resolution?.message;
   return (
-    <section className={s.stack} aria-label="Message to the bank">
-      <h2 className={s.h2}>Message to the bank</h2>
+    <section className={s.stack}
+      aria-label={`Message to ${payrollBank()}`}>
+      <h2 className={s.h2}>Message to {payrollBank()}</h2>
       {may ? (
         <>
           <label className="visually-hidden" htmlFor="bank-msg">
-            Message to the bank</label>
+            Message to {payrollBank()}</label>
           <textarea id="bank-msg" className={s.draft} value={mask(text)}
             readOnly={mask(text) !== text}
             onChange={(ev) => setText(ev.target.value)} />
@@ -134,10 +136,10 @@ function Draft(p: { e: ReconException; period: ReconPeriod }) {
                 dispatch({ type: "recon-resolve", period: p.period,
                   entries: [{ id: p.e.id, res: { kind: "raised", ...who,
                     message: text } }] });
-                toast.show("Message sent to the bank", () => dispatch(
-                  { type: "recon-unresolve", period: p.period,
+                toast.show(`Message sent to ${payrollBank()}`, () =>
+                  dispatch({ type: "recon-unresolve", period: p.period,
                     ids: [p.e.id] }));
-              }}>Send to the bank</button>
+              }}>Send to {payrollBank()}</button>
           </div>
         </>
       ) : <p className={s.note}>{mask(sent ?? p.e.draft)}</p>}

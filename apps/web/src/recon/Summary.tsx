@@ -16,6 +16,7 @@ import {
 import s from "./recon.module.css";
 import { useDemo } from "../demo/state";
 import { whoIs } from "../pay/derive";
+import { PayrollBank } from "../tenant/say";
 
 const TONE: Record<ReconStatus, "neutral" | "done" | "check" | "bad"> = {
   waiting: "neutral", open: "check", ready: "check", sent: "check",
@@ -23,7 +24,7 @@ const TONE: Record<ReconStatus, "neutral" | "done" | "check" | "bad"> = {
 
 /**
  * The summary card: opening balance, what the payroll expected, what
- * the bank shows, the exceptions, the unexplained difference and the
+ * the payroll bank shows, the exceptions, the unexplained difference and the
  * status; then the one next step. HR sends it for sign off; the
  * General manager signs it off. A signed-off period is locked.
  */
@@ -46,7 +47,7 @@ export function Summary(p: { period: ReconPeriod }) {
         <Status tone={TONE[r.status]}>{statusWord(r.status, open)}</Status>
       </div>
       {!loaded ? (
-        <p className={s.note}>The bank statement for {r.label} has not
+        <p className={s.note}>{PayrollBank()} statement for {r.label} has not
           been loaded. Pick the statement file below; the matching is
           done for you.</p>
       ) : (

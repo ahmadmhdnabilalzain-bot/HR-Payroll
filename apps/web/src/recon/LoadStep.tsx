@@ -7,6 +7,7 @@ import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { mayPrepare, useRecon, useWho } from "./model";
 import s from "./recon.module.css";
+import { payrollBank } from "../tenant/say";
 
 /**
  * "Load bank statement": a simulated import. The period's demo file
@@ -50,7 +51,7 @@ export function LoadStep(p: { period: ReconPeriod }) {
   return (
     <section className={s.card} aria-label="Load bank statement">
       <h2 className={s.h2}>Load bank statement</h2>
-      <p className={s.note}>Pick the statement file the bank sent. This
+      <p className={s.note}>Pick the statement file {payrollBank()} sent. This
         demo has no live bank feed: the files below are demo files, and
         nothing is uploaded.</p>
       <ul className={s.files}>

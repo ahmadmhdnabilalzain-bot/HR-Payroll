@@ -11,7 +11,7 @@ import { reqViews } from "./reqs";
  * the interviews assigned to them: the name, the CV file name, the stage
  * and the scorecards, but never nationality, pay expectation or contact
  * details. IT and the employee see no candidate. Nationality is held for
- * the bank's Emiratisation reporting only (DL 33/2021 Art 4).
+ * the employer's Emiratisation reporting only (DL 33/2021 Art 4).
  */
 
 export interface Rights {

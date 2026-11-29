@@ -6,6 +6,7 @@ import { atRisk } from "./select";
 import { useOkr } from "./store";
 import { weightedMean } from "./math";
 import s from "./okr.module.css";
+import { theEmployer } from "../tenant/say";
 
 /**
  * `#/okr/dashboard`: for the General manager, the chairman (read only)
@@ -35,7 +36,7 @@ export function Dashboard() {
   return (
     <section className={s.page} aria-labelledby="dash-h">
       <PageHead id="dash-h" title="OKR dashboard"
-        lede={`Where the bank stands against its objectives, as at ${
+        lede={`Where ${theEmployer()} stands against its objectives, as at ${
           shortDay(view.asOf)}. Read from the check-ins and the live data; ` +
           "nothing is typed here."} />
       <Strip items={[["Company objectives", company.length],

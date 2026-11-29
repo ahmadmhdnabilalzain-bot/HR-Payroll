@@ -4,6 +4,7 @@ import { FINE_TEXT, fineById, vehicleById, world, type FineView }
   from "./model";
 import { allReminders, KIND_WORD, type Reminder } from "./reminders";
 import { dayWord, kmText, momentWord } from "./words";
+import { theEmployer } from "../tenant/say";
 
 /**
  * The item page's three fleet types (vehicle, fine, fleet-reminder).
@@ -90,7 +91,7 @@ export const fine: Resolver = (c, id) => {
       `time: ${f.driverId === null ? "no one on record"
         : nm(c, f.driverId)}.`,
     why: fineWhy(f),
-    since: { iso: f.fine.receivedOn, word: "Reached the bank on" },
+    since: { iso: f.fine.receivedOn, word: `Reached ${theEmployer()} on` },
     state: done ? "done" : "open", stateWord: FINE_TEXT[f.status],
     personId: f.driverId, involves: f.driverId === null ? []
       : [f.driverId], ownerKey: "vehicle-fine", ownerId: null,
@@ -102,7 +103,7 @@ export const fine: Resolver = (c, id) => {
     record: { href: hrefOf("fleet", "fines"), label: "Open Traffic fines" },
     pay: false, facts: [{ label: "Fine", value: f.fine.number,
       iso: f.fine.at.slice(0, 10) },
-    { label: "Notice reached the bank", value: f.fine.authority,
+    { label: `Notice reached ${theEmployer()}`, value: f.fine.authority,
       iso: f.fine.receivedOn }, { label: "Due", value: "As printed",
       iso: f.fine.dueOn },
     ...(f.fine.discountEndsOn === null ? [] : [{ label:

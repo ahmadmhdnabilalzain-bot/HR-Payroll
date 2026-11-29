@@ -6,7 +6,7 @@ import { STAGE_LABEL } from "../cand";
 import { nameOf, type CandView } from "../log";
 import { reqByKey } from "../reqs";
 import type { Decision, MessageKind } from "../../demo/recruiting-state";
-import { draftMessage, MESSAGE_WORD, NOT_SENT } from "../words";
+import { draftMessage, MESSAGE_WORD, notSent } from "../words";
 import { useRec } from "../useRec";
 import s from "../recruiting.module.css";
 
@@ -97,7 +97,7 @@ export function CandidateDecision(p: { c: CandView }) {
             <div className={s.group}>
               <h3 className={s.h3}>Message for the candidate</h3>
               <div className={s.draft}>{draft}</div>
-              <p className={s.quiet}>{NOT_SENT}</p>
+              <p className={s.quiet}>{notSent()}</p>
             </div>
           )}
           {verdict === "offer" && (

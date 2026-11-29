@@ -12,6 +12,7 @@ import { candViews, intViews, isClosed, nameOf, postOf } from "./log";
 import { offerViews, OFFER_WORD, type OfferState } from "./offers";
 import { reqViews, type ReqView } from "./reqs";
 import { hubHref } from "./nav";
+import { theEmployer } from "../tenant/say";
 
 const IV_WORD = { booked: "Booked", held: "Waiting for scorecards",
   done: "Done", cancelled: "Cancelled" } as const;
@@ -31,7 +32,7 @@ export function Requisitions() {
   const open = (r: ReqView): number => cands.filter((c) =>
     c.requisitionId === r.key && !isClosed(c)).length;
   const pub = (r: ReqView): string => postOf(data, state, r).published
-    ? "Published inside the bank" : "Not published";
+    ? `Published inside ${theEmployer()}` : "Not published";
   const em = state.role === "hr" || state.role === "gm";
   return (
     <FilterList title="Requisitions" rows={rows}

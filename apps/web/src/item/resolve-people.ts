@@ -8,6 +8,7 @@ import { LETTER_KIND } from "../people/papers/words";
 import { expiryKey } from "./owners";
 import type { ItemModel, Resolver } from "./types";
 import { nameOf } from "./util";
+import { theEmployer } from "../tenant/say";
 
 /**
  * People-side items: a paper that ends, a government letter, a staff
@@ -171,8 +172,8 @@ export const letter: Resolver = (c, id) => {
     title: `${LETTER_KIND[l.kind]}: ${nameOf(d, l.employeeId)}`,
     what: `${LETTER_KIND[l.kind]} for ${l.purpose}, addressed to ` +
       `${l.addressee}.`,
-    why: "The person needs it for something outside the bank, and it " +
-      "is not valid until it is signed.",
+    why: `The person needs it for something outside ${theEmployer()}, ` +
+      "and it is not valid until it is signed.",
     since: { iso: l.requestedOn, word: "Asked on" },
     state: open ? "open" : "done", stateWord: l.status === "issued"
       ? "Issued" : l.status === "pending" ? "Waiting to be signed"

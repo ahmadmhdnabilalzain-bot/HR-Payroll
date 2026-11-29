@@ -10,6 +10,7 @@ import { Scroll } from "./Scroll";
 import { hubHref } from "./nav";
 import { useRec } from "./useRec";
 import s from "./recruiting.module.css";
+import { TheEmployer, theEmployer } from "../tenant/say";
 
 const ALL_NOTE = "Counts of what people recorded in the app. Time to hire " +
   "runs from the application to the day the offer was accepted. A stage's " +
@@ -38,7 +39,8 @@ export function reportDoc(d: DemoData, a: Analytics): PdfDoc {
         ]) } },
       { heading: "Emiratisation", kvs: [["UAE nationals", a.emiratisation.uae],
         ["Headcount", a.emiratisation.headcount], ["Share, percent",
-          a.emiratisation.shareBps / 100], ["The bank's target, percent",
+          a.emiratisation.shareBps / 100],
+        [`${TheEmployer()}'s target, percent`,
           a.emiratisation.targetBps / 100], ["UAE nationals short of the " +
           "target at today's headcount", a.emiratisation.short],
         ["UAE national candidates in the pipeline", a.emiratisation
@@ -138,7 +140,7 @@ export function Reports() {
         <dl className={s.facts}>
           <dt>UAE nationals</dt><dd>{em.uae} of {em.headcount}, {percent(
             em.shareBps)}</dd>
-          <dt>The bank's target</dt><dd>{percent(em.targetBps)}, which is
+          <dt>{TheEmployer()}'s target</dt><dd>{percent(em.targetBps)}, which is
             {" "}{em.targetCount} people at today's headcount</dd>
           <dt>Short of it</dt><dd>{em.short} UAE national{em.short === 1
             ? "" : "s"} at today's headcount</dd>
@@ -170,7 +172,7 @@ function Settings() {
     <form className={s.group} onSubmit={(e) => e.preventDefault()}
       aria-labelledby="set-h">
       <h2 id="set-h" className={s.h3}>Settings HR owns</h2>
-      <p className={s.quiet}>These are the bank's own policy choices, not
+      <p className={s.quiet}>These are {theEmployer()}'s own policy choices, not
         findings of law. Retention: the personal data law sets no fixed
         period, only that data is kept while its purpose lasts.</p>
       <div className={s.grid2}>
