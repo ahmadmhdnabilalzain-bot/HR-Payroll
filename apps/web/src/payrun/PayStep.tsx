@@ -9,6 +9,7 @@ import { useDemo } from "../demo/state";
 import { demoClockIso, nowMs } from "./model";
 import { FILE_DOWNLOADED } from "./RunBar";
 import { DownloadPdf } from "../pdf";
+import { ReconStep } from "../recon/ReconStep";
 import s from "./PayRun.module.css";
 
 /** When the file was downloaded in this visit (ms), if it was. */
@@ -74,6 +75,8 @@ export function PayStep() {
           </p>
         </div>
       </div>
+
+      <ReconStep />
 
       <section aria-labelledby="summary-title" className={s.block}>
         <h3 id="summary-title" className={s.blockTitle}>
