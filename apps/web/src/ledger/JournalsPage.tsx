@@ -1,0 +1,128 @@
+import { fils } from "@payroll/engine";
+import { hrefOf } from "../demo/route";
+import { formatDate, formatNumber } from "../i18n/format";
+import { useLocale } from "../i18n/LocaleProvider";
+import { Status } from "../pay/parts";
+import b from "../ui/button.module.css";
+import { ReportPage, type Cell } from "../ui/templates";
+import { DraftActions } from "./Decide";
+import { sourceWord, stateWord } from "./bits";
+import type { Journal } from "./derive";
+import { useLedger, type LedgerApi } from "./sources";
+import { waitingJournals } from "./state";
+import { useSay, type Say, type WordKey } from "./words";
+import s from "./ledger.module.css";
+
+const NEXT: readonly { key: WordKey; event: string }[] = [
+  { key: "ev.pay-run", event: "pay-run" },
+  { key: "ev.salary-file", event: "salary-file" },
+  { key: "ev.bank-match", event: "bank-match" },
+  { key: "ev.final-settlement", event: "final-settlement" },
+  { key: "ev.expense-claim", event: "expense-claim" }];
+
+/** What waits for sign-off, and where each posting event stands. */
+function Panels(p: { api: LedgerApi; say: Say }) {
+  const { lang } = useLocale();
+  const { api, say } = p;
+  const waiting = waitingJournals(api.s.ledgerLog);
+  const stand = (event: string): { text: string; done: boolean } => {
+    if (event === "expense-claim") {
+      return { text: say("wait.no-map"), done: false };
+    }
+    const x = api.ledger.standing.find((r) => r.event === event);
+    return x === undefined ? { text: "", done: false }
+      : x.waiting === null ? { done: true, text: say("next.posted",
+        { n: formatNumber(x.posted, lang) }) }
+        : { done: false, text: say(`wait.${x.waiting}` as WordKey) };
+  };
+  return (
+    <>
+      {waiting.length > 0 && (
+        <section className={s.card} aria-label={say("draft.title")}>
+          <h2 className={s.h2}>{say("draft.title")}</h2>
+          <ul className={s.list}>
+            {waiting.map((j) => (
+              <li key={j.seq} className={s.item}>
+                <span className={s.itemMain}>
+                  <a className={s.link}
+                    href={hrefOf("ledger", "journals", `man:${j.seq}`)}>
+                    {j.memo}</a>
+                  <span className={s.note}>{say("draft.by", {
+                    name: api.d.employee(j.by).name.en,
+                    date: formatDate(j.on, lang) })}</span>
+                </span>
+                <DraftActions seq={j.seq} ledger={api} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <section className={s.card} aria-label={say("next.title")}>
+        <h2 className={s.h2}>{say("next.title")}</h2>
+        <p className={s.note}>{say("next.sub")}</p>
+        <ul className={s.list}>
+          {NEXT.map((n) => (
+            <li key={n.event} className={s.item}>
+              <a className={s.link} href={hrefOf("ledger", "matrix")}>
+                {say(n.key)}</a>
+              <Status tone={stand(n.event).done ? "done" : "check"}>
+                {stand(n.event).text}</Status>
+            </li>
+          ))}
+        </ul>
+      </section>
+      {api.ledger.exceptions.length > 0 && (
+        <section className={s.card} aria-label={say("exceptions.title")}>
+          <h2 className={s.h2}>{say("exceptions.title")}</h2>
+          <ul className={s.list}>
+            {api.ledger.exceptions.map((x) => (
+              <li key={x.id} className={s.item}>
+                {say("exceptions.row", { id: x.id })}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  );
+}
+
+/** The journals: posted, newest first, with what waits above them. */
+export function JournalsPage() {
+  const api = useLedger();
+  const say = useSay();
+  const { lang } = useLocale();
+  const { ledger } = api;
+  const rows = [...ledger.journals].sort((a, c) =>
+    c.postingDate.localeCompare(a.postingDate) ||
+    c.number.localeCompare(a.number));
+  const numberOf = (id: string): string => ledger.byId.get(id)?.number ??
+    id;
+  const cells: Cell[][] = rows.map((j: Journal) => [j.number,
+    formatDate(j.postingDate, lang), say(sourceWord(j.source)),
+    j.detail === "" ? "–" : j.detail, { fils: fils(j.total) },
+    stateWord(j, say, numberOf)]);
+  const mayNew = api.s.role === "hr" && api.canAct;
+  return (
+    <ReportPage title={say("journals.title")}
+      period={say("journals.period")}
+      figure={{ label: say("journals.figure"),
+        value: <span className="tabular">{formatNumber(rows.length,
+          lang)}</span> }}
+      chart={<Panels api={api} say={say} />}
+      columns={[{ label: say("col.number") }, { label: say("col.date") },
+        { label: say("col.source") }, { label: say("col.memo") },
+        { label: say("col.amount"), end: true, money: true },
+        { label: say("col.state") }]}
+      rows={cells} csvName="journals-2026-10.csv"
+      note={rows.length === 0 ? say("journals.none") : undefined}
+      rowHref={(r) => {
+        const j = rows[r];
+        return j === undefined ? undefined
+          : hrefOf("ledger", "journals", j.id);
+      }}
+      actions={mayNew ? (
+        <a className={`${b.btn} ${b.primary}`}
+          href={hrefOf("ledger", "journals", "new")}>
+          {say("journals.new")}</a>) : undefined} />
+  );
+}
