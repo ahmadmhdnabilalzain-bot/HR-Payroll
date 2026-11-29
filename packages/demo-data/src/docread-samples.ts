@@ -190,7 +190,7 @@ export function invoicePdf(s: SampleInvoice): Uint8Array {
     { x: 50, y: 91, size: 9, text: `${s.trnLabel}: ${s.trn}` },
     { x: 400, y: 62, size: 14, text: "TAX INVOICE", bold: true },
     { x: 400, y: 82, size: 10, text: `Invoice No: ${s.number}` },
-    { x: 400, y: 96, size: 10, text: `Date: ${printDate(s.issued)}` },
+    { x: 400, y: 96, size: 10, text: `Invoice date: ${printDate(s.issued)}` },
     { x: 400, y: 110, size: 10, text: `Due date: ${printDate(s.due)}` },
   ];
   if (s.po !== null) {
@@ -243,7 +243,7 @@ export function finePdf(s: SampleFine): Uint8Array {
     { x: 50, y: 90, size: 14, text: "TRAFFIC FINE NOTICE", bold: true },
     { x: 50, y: 130, size: 11, text: `Notice No: ${s.number}` },
     { x: 50, y: 148, size: 11, text: `Plate: ${s.plate}` },
-    { x: 50, y: 166, size: 11, text: `Date and time: ${printDate(d!)} ${t}` },
+    { x: 50, y: 166, size: 11, text: `Offence date and time: ${printDate(d!)} ${t}` },
     { x: 50, y: 184, size: 11, text: `Place: ${s.place}` },
     { x: 50, y: 202, size: 11, text: `Offence: ${s.offence}` },
     { x: 50, y: 220, size: 11, text: `Black points: ${s.points}` },
@@ -263,9 +263,9 @@ export function paperPdf(s: SamplePaper): Uint8Array {
     { x: 50, y: 90, size: 16, text: s.kind.toUpperCase(), bold: true },
     { x: 50, y: 130, size: 11, text: `Full name: ${s.holder}` },
     { x: 50, y: 148, size: 11, text: `Permit No: ${s.number}` },
-    { x: 50, y: 166, size: 11, text: `Date of issue: ${printDate(
+    { x: 50, y: 166, size: 11, text: `Issued on: ${printDate(
       s.issued)}` },
-    { x: 50, y: 184, size: 11, text: `Date of expiry: ${printDate(
+    { x: 50, y: 184, size: 11, text: `Expires on: ${printDate(
       s.expires)}` },
     { x: 50, y: 230, size: 9, text: "Sample copy. Fictional details." },
   ]]);

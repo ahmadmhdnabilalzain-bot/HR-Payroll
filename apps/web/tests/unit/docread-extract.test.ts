@@ -2,7 +2,8 @@
 import { deflateSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import {
-  expectedOf, fmtFils, invoicePdf, SAMPLE_INVOICES, textPdf,
+  expectedOf, finePdf, fmtFils, invoicePdf, paperPdf, SAMPLE_INVOICES,
+  textPdf,
 } from "@payroll/demo-data";
 import { DemoDocumentReader } from "../../src/docread/reader";
 import { readPdf } from "../../src/docread/pdf-read";
@@ -57,6 +58,34 @@ describe("sample invoices parse to the fields they were made from", () => {
       .toBe("sure");
   });
 });
+
+describe("the fine notice and the paper copy parse to what they hold",
+  () => {
+    it("a fine notice", async () => {
+      const r = await readBytes(finePdf({ number: "ADP-26-0041948",
+        plate: "Abu Dhabi 12 / 48213", at: "2026-10-18T18:42",
+        place: "Khalidiya", offence: "Speeding", amountFils: 70000n,
+        points: 4, authority: "Abu Dhabi Police" }));
+      if (!r.ok) throw new Error("not read");
+      expect(r.docClass).toBe("fine-notice");
+      expect(val(r, "noticeNumber")).toBe("ADP-26-0041948");
+      expect(val(r, "plate")).toBe("Abu Dhabi 12 / 48213");
+      expect(val(r, "offenceDate")).toBe("2026-10-18");
+      expect(val(r, "amount")).toBe("700.00");
+      expect(val(r, "place")).toBe("Khalidiya");
+    });
+    it("a visa copy", async () => {
+      const r = await readBytes(paperPdf({ kind: "Residence visa",
+        holder: "Test Holder", number: "201/2026/4477310",
+        issued: "2026-10-27", expires: "2028-10-27" }));
+      if (!r.ok) throw new Error("not read");
+      expect(r.docClass).toBe("identity-document");
+      expect(val(r, "holder")).toBe("Test Holder");
+      expect(val(r, "docType")).toBe("Residence visa");
+      expect(val(r, "idExpires")).toBe("2028-10-27");
+      expect(val(r, "idIssued")).toBe("2026-10-27");
+    });
+  });
 
 describe("the reader reads what is there, not what a sample is", () => {
   it("a text PDF that is not a sample: missing fields stay empty",

@@ -4,7 +4,7 @@ import { NotFound } from "../people/papers/Outside";
 import { caseHref } from "../pro/model";
 import b from "../ui/button.module.css";
 import { MONEY_MASK } from "../ui/mask";
-import { targetsFor } from "./access";
+import { canOpen, targetsFor } from "./access";
 import { findFine, findRow, proFees, sizeText } from "./apply";
 import {
   CLASS_WORD, classMismatch, fieldName, findings, TARGET_WORD,
@@ -65,9 +65,12 @@ export function Review(p: { id: string }) {
   const [error, setError] = useState("");
   const [subject, setSubject] = useState<string>("");
   const back = { label: "Documents read", href: "#/docread" };
-  if (r === undefined) return <NotFound what="reading" back={back.label} href={back.href} />;
-  // Identity papers: the person who attached them and HR only.
-  if (r.by !== me && r.target === "employee-doc" && seat.role !== "hr") {
+  if (r === undefined) {
+    return <NotFound what="reading" back={back.label} href={back.href} />;
+  }
+  // Only those who may open a reading see it (identity papers: the
+  // person who attached them, HR and the General manager).
+  if (!canOpen(seat, r.target, r.by, me) || r.status === "removed") {
     return <NotFound what="reading" back={back.label} href={back.href} />;
   }
   return <Body r={r} focus={focus} setFocus={setFocus} error={error}
@@ -111,7 +114,7 @@ function Body(p: { r: Reading; focus: FieldKey | null;
     : "unknown");
   const supplier = demoSupplierCheck.verify({ name: values.supplier ?? "",
     trn: values.trn ?? "", address: values.address ?? "" });
-  const editable = r.status === "review";
+  const editable = r.status === "review" && r.by === me;
   const allowed = targetsFor(p.dr.seat);
   const needsSubject = r.target === "pro-quote" || r.target === "it-cost";
   const cases = state.proCases.map((c) => ({ id: c.id, label: c.ref }));
@@ -131,8 +134,10 @@ function Body(p: { r: Reading; focus: FieldKey | null;
     if ((r.target === "payable" || r.target === "it-cost") &&
       (values.supplier ?? "") === "") return p.setError(
       "Enter the supplier first.");
+    const itNoFigures = r.target === "it-cost" && p.dr.seat.role === "it";
     if ((r.target === "payable" || r.target === "it-cost" ||
-      r.target === "expense") && parseFils(values.total ?? "") === null) {
+      r.target === "expense") && !itNoFigures &&
+      parseFils(values.total ?? "") === null) {
       return p.setError("Enter the total first.");
     }
     if (r.target === "employee-doc") {
@@ -162,15 +167,21 @@ function Body(p: { r: Reading; focus: FieldKey | null;
         state.proDecisions[x.id] === undefined)) return p.setError(
         "A quotation on this case is already waiting for a decision.");
       const total = fees.government + fees.service + fees.typing;
+      if (state.proMoves.some((m) => m.caseId === c.id &&
+        m.step === "closed")) return p.setError("This case is closed.");
+      if (total <= 0n) return p.setError("There are no fees to add.");
       dispatch({ type: "docread-prepare", draft });
       dispatch({ type: "pro-quote", quote: { caseId: c.id,
         kind: res.ok && res.docClass === "quotation" ? "quotation"
           : "invoice", fees: { government: fils(fees.government),
           service: fils(fees.service), typing: fils(fees.typing) },
-        total: fils(total), description: `From the document ` +
-          `${values.number ?? ""} (net of VAT)`.trim(),
+        total: fils(total), description: `From document ` +
+          `${values.number ?? ""}: net of VAT, ` +
+          `VAT as printed ${values.vat ?? "not read"}, attached by HR`
+          .replace("  ", " "),
         validUntil: addDays(p.dr.on, 30), fileName: r.fileName,
-        fileSize: sizeText(r.size), who: c.pro.name, on: p.dr.on } });
+        fileSize: sizeText(r.size), who: data.people.person(me)?.name.en ??
+          "HR", on: p.dr.on } });
       dispatch({ type: "docread-handover", draftId: draft.id,
         ref: `pq-${state.nextPro}` });
       location.hash = caseHref(c.id);
@@ -228,7 +239,7 @@ function Body(p: { r: Reading; focus: FieldKey | null;
                     value={hidden ? MONEY_MASK : values[k] ?? ""}
                     onFocus={() => p.setFocus(k)}
                     onChange={(e) => dispatch({ type: "docread-edit",
-                      id: r.id, key: k, value: e.target.value })} />
+                      id: r.id, by: me, key: k, value: e.target.value })} />
                   <span className={s.markRow}>
                     <MarkDot mark={mark} />
                     <span>{mark === "corrected" ? "Corrected by you"
@@ -268,7 +279,7 @@ function Body(p: { r: Reading; focus: FieldKey | null;
               <label htmlFor="dup-reason">Reason to go on anyway</label>
               <input id="dup-reason" type="text" value={r.reason}
                 onChange={(e) => dispatch({ type: "docread-reason",
-                  id: r.id, reason: e.target.value })} />
+                  id: r.id, by: me, reason: e.target.value })} />
             </div>)}
           {(docClass === "invoice" || docClass === "quotation") && (
             <>
@@ -284,7 +295,7 @@ function Body(p: { r: Reading; focus: FieldKey | null;
             <label htmlFor="target">Target</label>
             <select id="target" value={r.target} onChange={(e) => {
               p.setSubject("");
-              dispatch({ type: "docread-target", id: r.id,
+              dispatch({ type: "docread-target", id: r.id, by: me,
                 target: e.target.value as Target, subject: null });
             }}>
               {allowed.map((t) => <option key={t} value={t}>
@@ -298,7 +309,7 @@ function Body(p: { r: Reading; focus: FieldKey | null;
               <select id="subject" value={chosen ?? ""}
                 onChange={(e) => {
                   p.setSubject(e.target.value);
-                  dispatch({ type: "docread-target", id: r.id,
+                  dispatch({ type: "docread-target", id: r.id, by: me,
                     target: r.target, subject: e.target.value === ""
                       ? null : e.target.value });
                 }}>
@@ -314,7 +325,7 @@ function Body(p: { r: Reading; focus: FieldKey | null;
               onClick={prepare}>Prepare draft</button>
             <button type="button" className={`${b.btn} ${b.quiet}`}
               onClick={() => {
-                dispatch({ type: "docread-remove", id: r.id });
+                dispatch({ type: "docread-remove", id: r.id, by: me });
                 location.hash = "#/docread";
               }}>Remove this reading</button>
           </div>

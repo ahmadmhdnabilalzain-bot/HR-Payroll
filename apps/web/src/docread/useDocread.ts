@@ -21,7 +21,7 @@ export function useDocread() {
   const seat: Seat = { role: state.role, grants: state.seatGrants,
     readOnly: state.readOnly };
   const on = data.payCalendar().asOf;
-  const samples: SampleFile[] = sampleFiles(data);
+  const samples: SampleFile[] = sampleFiles(data, me);
 
   /** Read files and put them on the list; returns where to go. */
   const attach = useCallback(async (items: Incoming[], target: Target,

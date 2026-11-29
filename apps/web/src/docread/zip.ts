@@ -88,7 +88,7 @@ export async function readZip(bytes: Uint8Array,
     let data: Uint8Array;
     try {
       data = method === 0 ? raw : await inflate(raw, "deflate-raw",
-        ZIP_MAX_ENTRY);
+        Math.min(usize, ZIP_MAX_ENTRY));
     } catch { skip("damaged"); continue; }
     if (data.length !== usize || (crc32(data) >>> 0) !== crc) {
       skip("damaged"); continue;

@@ -7,6 +7,7 @@ import { CLASS_WORD, TARGET_WORD } from "./checks";
 import type { Draft, Reading } from "./docread-state";
 import { DropDocument } from "./DropDocument";
 import { isMoneyKey } from "./mask";
+import { parseFils, showFils } from "./money";
 import { type Target } from "./types";
 import { useDocread } from "./useDocread";
 import s from "./docread.module.css";
@@ -109,10 +110,8 @@ export function List(p: { bundle?: string }) {
                   {dayText(d.on)}. <a href={`#/docread/r/${d.readingId}`}>
                     Open the reading</a></span>
                 {d.target === "fine" && d.state === "draft" && (
-                  <span className={s.muted}>{d.ref !== null
-                    ? <>Matches a fine on file. <a href={`#/fleet/fines`}>
-                      Open fines</a></>
-                    : "No fine on file has this notice number."}</span>)}
+                  <span className={s.muted}>{fineNote(d,
+                    data.fleet.fines, canSee)}</span>)}
                 {d.target === "employee-doc" && d.state === "draft" && (
                   <span className={s.muted}>{d.ref !== null
                     ? `Proposes a new end date: ${d.values.idExpires ?? ""}.`
@@ -136,7 +135,8 @@ export function List(p: { bundle?: string }) {
                   </>)}
                 {d.state === "draft" && !may && (
                   <span className={s.muted}>{mine
-                    ? "Waiting for someone else to sign off."
+                    ? d.target === "expense" ? "Send it from My expenses."
+                      : "Waiting for someone else to sign off."
                     : "You do not sign this one off."}</span>)}
                 {d.state === "draft" && mine && (
                   <button type="button" className={`${b.btn} ${b.quiet}`}
@@ -164,6 +164,18 @@ export function List(p: { bundle?: string }) {
   );
 }
 
+function fineNote(d: Draft, fines: readonly { id: string;
+  amount: bigint }[], canSee: boolean): string {
+  const f = fines.find((x) => x.id === d.ref);
+  if (f === undefined) return "No fine on file has this notice number.";
+  if (!canSee) return "Matches a fine on file (Fleet, Traffic fines).";
+  const on = parseFils(d.values.amount ?? "");
+  return `Matches a fine on file. On the notice ${d.values.amount ?? ""}, ` +
+    `on file ${showFils(f.amount)}: ${on === f.amount ? "they agree"
+      : "they differ, check before signing off"}. Signing off records ` +
+    "the notice as seen; it changes no fine.";
+}
+
 function ReadingRow(p: { r: Reading; who: string }) {
   const r = p.r;
   return (
@@ -172,7 +184,7 @@ function ReadingRow(p: { r: Reading; who: string }) {
         <a href={`#/docread/r/${r.id}`}><strong>{r.fileName}</strong></a>
         <span className={s.muted}>{r.result.ok
           ? `Read as ${CLASS_WORD[r.result.docClass]}`
-          : "I could not read this file: enter the details"}
+          : r.result.message}
           {" "}for {TARGET_WORD[r.target]}, by {p.who}</span>
       </div>
       <span className={s.status} data-state="review">Check</span>

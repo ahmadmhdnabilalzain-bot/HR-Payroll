@@ -49,7 +49,7 @@ export function canSignOff(s: Seat, t: Target): boolean {
       has(s, "finance_officer");
     case "fine": return s.role === "hr" || s.role === "gm" ||
       has(s, "fleet_manager");
-    case "employee-doc": return s.role === "hr";
+    case "employee-doc": return s.role === "hr" || s.role === "gm";
     case "expense":
     case "pro-quote": return false;
   }
@@ -59,7 +59,7 @@ export function canSignOff(s: Seat, t: Target): boolean {
 export function canOpen(s: Seat, target: Target, by: string, me: string)
   : boolean {
   if (by === me) return true;
-  if (target === "employee-doc") return s.role === "hr";
+  if (target === "employee-doc") return s.role === "hr" || s.role === "gm";
   if (target === "expense") return s.role === "hr" || s.role === "gm" ||
     has(s, "finance_officer", "accountant");
   return canSignOff(s, target) || canAttach(s, target);

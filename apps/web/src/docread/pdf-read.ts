@@ -29,6 +29,9 @@ export type PdfRead =
   | { ok: true; pages: RawPage[]; notes: string[] }
   | { ok: false; reason: RefusalReason; message: string };
 
+const rx = (parts: string[], flags: string): RegExp =>
+  new RegExp(parts.join(""), flags);
+
 const fail = (reason: RefusalReason, message: string): PdfRead =>
   ({ ok: false, reason, message });
 
@@ -378,7 +381,9 @@ export async function readPdf(bytes: Uint8Array,
     notes.push("The page tree could not be read; each text stream is " +
       "shown as one page.");
     for (const o of objs) {
-      if (o.data === null || /\/Subtype\s*\/(?:Image|Form)|\/Type\s*\/(?:XRef|ObjStm|Metadata)|\/Length1|\/FontFile/
+      if (o.data === null || rx([
+          "\\/Subtype\\s*\\/(?:Image|Form)|\\/Type\\s*\\/(?:XRef|ObjS",
+          "tm|Metadata)|\\/Length1|\\/FontFile"], "")
         .test(o.dict)) continue;
       const t = await text(o);
       if (t !== null && /\bBT\b/.test(t) && /\bET\b/.test(t)) {
@@ -406,6 +411,9 @@ export async function readPdf(bytes: Uint8Array,
     const w = sp.box[2]! - sp.box[0]!, h = sp.box[3]! - sp.box[1]!;
     pages.push({ width: w, height: h, runs: interpret(content, sp.box) });
   }
+  if (pages.some((p) => p.runs.length > 5000)) return fail("too-big",
+    "A page holds too many pieces of text.");
+  for (const p of pages) for (const r of p.runs) r.text = r.text.slice(0, 400);
   const runs = pages.flatMap((p) => p.runs);
   const chars = runs.flatMap((r) => [...r.text]);
   if (chars.length === 0) {

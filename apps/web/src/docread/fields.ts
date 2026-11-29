@@ -20,6 +20,9 @@ export interface Extracted {
   lines: ReadLine[];
 }
 
+const rx = (parts: string[], flags: string): RegExp =>
+  new RegExp(parts.join(""), flags);
+
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug",
   "sep", "oct", "nov", "dec"];
 const DATE = "(\\d{4}-\\d{2}-\\d{2}|\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{4}|" +
@@ -72,9 +75,13 @@ function find(lines: Line[], re: RegExp,
 export function classOf(text: string): { docClass: DocClass;
   basis: string } {
   const rules: [DocClass, RegExp, string][] = [
-    ["fine-notice", /traffic\s+(?:fine|violation)|fine\s+notice|violation\s+notice|black\s+points/i,
+    ["fine-notice", rx([
+        "traffic\\s+(?:fine|violation)|fine\\s+notice|violation",
+        "\\s+notice|black\\s+points"], "i"),
       "the words of a fine notice"],
-    ["identity-document", /passport|residence\s+(?:visa|permit)|emirates\s+id|identity\s+card|labour\s+card|work\s+permit/i,
+    ["identity-document", rx([
+        "passport|residence\\s+(?:visa|permit)|emirates\\s+id|i",
+        "dentity\\s+card|labour\\s+card|work\\s+permit"], "i"),
       "the name of an identity paper"],
     ["quotation", /\bquotation\b|\bquote\b|pro-?forma/i,
       "the word quotation"],
@@ -114,7 +121,9 @@ function invoiceHits(lines: Line[]): { hits: Hit[]; rows: ReadLine[] } {
       f.line, f.from, f.to));
   };
 
-  label("number", /(?:tax\s+)?invoice\s*(?:no\.?|number|#|ref\.?)\s*[:#]?\s*([A-Z0-9][A-Z0-9\-/]{2,})/i,
+  label("number", rx([
+      "(?:tax\\s+)?invoice\\s*(?:no\\.?|number|#|ref\\.?)\\s*[:#",
+      "]?\\s*([A-Z0-9][A-Z0-9\\-/]{2,})"], "i"),
     (v) => /\d/.test(v), "Invoice number");
   label("issueDate", new RegExp("(?:invoice\\s+date|date\\s+of\\s+issue|" +
     "issue\\s+date|issued|date)\\s*[:]?\\s*" + DATE, "i"),
@@ -123,11 +132,15 @@ function invoiceHits(lines: Line[]): { hits: Hit[]; rows: ReadLine[] } {
   label("dueDate", new RegExp("(?:due\\s+date|payment\\s+due|due)\\s*[:]?" +
     "\\s*" + DATE, "i"), (v) => isoDate(v) !== null, "Due date", undefined,
   (v) => isoDate(v) ?? v);
-  label("po", /\b(?:PO|purchase\s+order)\s*(?:no\.?|number|ref\.?)?\s*[:#]\s*([A-Z0-9][A-Z0-9\-/]{2,})/i,
+  label("po", rx(["\\b(?:PO|purchase\\s+order)\\s*(?:no\\.?|number|ref\\.?)?",
+      "\\s*[:#]\\s*([A-Z0-9][A-Z0-9\\-/]{2,})"], "i"),
     () => true, "PO");
 
   // TRN: 15 digits, labelled.
-  const trn = find(lines, /(?:\bTRN\b|tax\s+registration\s+(?:number|no\.?)|VAT\s+(?:reg(?:istration)?\.?\s*)?(?:no\.?|number))\s*[:#]?\s*(\d[\d\s-]{12,20}\d)/i);
+  const trn = find(lines, rx([
+      "(?:\\bTRN\\b|tax\\s+registration\\s+(?:number|no\\.?)|VAT",
+      "\\s+(?:reg(?:istration)?\\.?\\s*)?(?:no\\.?|number))\\s*[",
+      ":#]?\\s*(\\d[\\d\\s-]{12,20}\\d)"], "i"));
   const t0 = trn[0];
   if (t0 !== undefined) {
     const digits = t0.m[1]!.replace(/\D/g, "");
@@ -179,7 +192,8 @@ function invoiceHits(lines: Line[]): { hits: Hit[]; rows: ReadLine[] } {
   }
   // Supplier: the largest text at the top that is not a document title.
   const first = lines.filter((l) => l.page === 0);
-  const title = /^(?:tax\s+)?(?:invoice|quotation|quote|receipt|credit\s+note)\b/i;
+  const title = rx(["^(?:tax\\s+)?(?:invoice|quotation|quote|receipt|credi",
+      "t\\s+note)\\b"], "i");
   const skipCell = (t: string): boolean => title.test(t.trim()) ||
     /^\s*(?:bill(?:ed)?\s+to|to|date|page)\b/i.test(t) ||
     !/[A-Za-z]{3}/.test(t);
@@ -187,12 +201,16 @@ function invoiceHits(lines: Line[]): { hits: Hit[]; rows: ReadLine[] } {
     !skipCell(c.text)).map((c) => ({ l, c })));
   const big = cands.reduce<typeof cands[number] | undefined>((b, x) =>
     b === undefined || x.l.size > b.l.size + 0.5 ? x : b, undefined);
-  const named = find(lines, /^\s*(?:supplier|vendor|from|issued\s+by)\s*:\s*(.+?)\s*$/i);
+  const named = find(lines, rx([
+      "^\\s*(?:supplier|vendor|from|issued\\s+by)\\s*:\\s*(.+?)",
+      "\\s*$"], "i"));
   if (named[0] !== undefined) {
     add(hit("supplier", named[0].m[1]!, "sure", "found beside the label " +
       "Supplier", named[0].line, named[0].from, named[0].to));
   } else if (big !== undefined) {
-    const co = /\b(?:LLC|L\.L\.C|FZE|FZ-?LLC|FZCO|Ltd|Limited|Trading|Establishment|Est\.?|Services|Co\.?|Company|Garage|Stationery|Furniture)\b/i
+    const co = rx(["\\b(?:LLC|L\\.L\\.C|FZE|FZ-?LLC|FZCO|Ltd|Limited|Tradin",
+        "g|Establishment|Est\\.?|Services|Co\\.?|Company|Garage|",
+        "Stationery|Furniture)\\b"], "i")
       .test(big.c.text);
     const from = big.l.text.indexOf(big.c.text, big.c.at);
     add(hit("supplier", big.c.text, co && trn.length > 0 ? "sure"
@@ -201,7 +219,10 @@ function invoiceHits(lines: Line[]): { hits: Hit[]; rows: ReadLine[] } {
     from + big.c.text.length));
     // Address: the next small line with a place word or a digit.
     const next = first[first.indexOf(big.l) + 1];
-    if (next !== undefined && /\d|box|street|road|abu dhabi|dubai|sharjah|ajman|fujairah|ras al|umm al|al ain|tower|building|floor|industrial|warehouse|shop|office/i
+    if (next !== undefined && rx([
+        "\\d|box|street|road|abu dhabi|dubai|sharjah|ajman|fuj",
+        "airah|ras al|umm al|al ain|tower|building|floor|indu",
+        "strial|warehouse|shop|office"], "i")
       .test(next.text) && !/\bTRN\b|invoice|date|tax reg|vat reg/i
       .test(next.text)) {
       add(hit("address", next.cells[0]?.text ?? next.text.trim(), "check",
@@ -248,7 +269,9 @@ function fineHits(lines: Line[]): Hit[] {
     hits.push(hit(key, v, ok === undefined || ok(raw) ? "sure" : "check",
       `found beside the label ${word}`, f.line, f.from, f.to));
   };
-  one("noticeNumber", /(?:notice|fine|violation|ticket)\s*(?:no\.?|number|#)\s*[:#]?\s*([A-Z0-9][A-Z0-9-]{4,})/i,
+  one("noticeNumber", rx([
+      "(?:notice|fine|violation|ticket)\\s*(?:no\\.?|number|#)",
+      "\\s*[:#]?\\s*([A-Z0-9][A-Z0-9-]{4,})"], "i"),
     "Notice number");
   one("plate", /(?:plate|vehicle)\s*(?:no\.?|number)?\s*:\s*(.+?)\s*$/i,
     "Plate");
@@ -256,7 +279,9 @@ function fineHits(lines: Line[]): Hit[] {
   one("offenceDate", new RegExp("(?:violation|offence|offense|incident)?" +
     "\\s*date(?:\\s+and\\s+time)?\\s*:\\s*" + DATE, "i"), "Date",
   (v) => isoDate(v) ?? v, (v) => isoDate(v) !== null);
-  one("amount", /(?:fine\s+)?amount(?:\s*\(AED\))?\s*:?\s*(?:AED\s*)?([\d,]+(?:\.\d{2})?)/i,
+  one("amount", rx([
+      "(?:fine\\s+)?amount(?:\\s*\\(AED\\))?\\s*:?\\s*(?:AED\\s*)?",
+      "([\\d,]+(?:\\.\\d{2})?)"], "i"),
     "Amount", (v) => showFils(parseFils(v) ?? 0n));
   const top = lines.find((l) => l.page === 0 && /[A-Za-z]{4}/.test(l.text) &&
     !/notice|fine|violation/i.test(l.text));
@@ -277,7 +302,8 @@ function idHits(lines: Line[], text: string): Hit[] {
       `found beside the label ${word}`, f.line, f.from, f.to));
   };
   one("holder", /(?:full\s+name|holder|name)\s*:\s*(.+?)\s*$/i, "Name");
-  one("idNumber", /(?:passport|permit|id|card|document|file)\s*(?:no\.?|number)\s*:\s*([A-Z0-9][A-Z0-9\s/-]{4,}?)\s*$/i,
+  one("idNumber", rx(["(?:passport|permit|id|card|document|file)\\s*(?:no\\.?|",
+      "number)\\s*:\\s*([A-Z0-9][A-Z0-9\\s/-]{4,}?)\\s*$"], "i"),
     "Number");
   one("idIssued", new RegExp("(?:date\\s+of\\s+issue|issued(?:\\s+on)?)" +
     "\\s*:\\s*" + DATE, "i"), "Date of issue", (v) => isoDate(v) ?? v,

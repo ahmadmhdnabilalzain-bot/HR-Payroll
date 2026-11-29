@@ -1,5 +1,5 @@
 import type { GrantId } from "../nav/seats";
-import { canSignOff, type Who } from "./access";
+import { canAttach, canSignOff, type Who } from "./access";
 import { blocks, duplicateOf } from "./duplicate";
 import type { FieldKey, ReadLine, ReadResult, Target } from "./types";
 
@@ -64,17 +64,18 @@ export interface DocreadSlice {
 
 export type DocreadAction =
   | { type: "docread-add"; readings: Reading[] }
-  | { type: "docread-edit"; id: string; key: FieldKey; value: string }
-  | { type: "docread-target"; id: string; target: Target;
+  | { type: "docread-edit"; id: string; by: string; key: FieldKey;
+    value: string }
+  | { type: "docread-target"; id: string; by: string; target: Target;
     subject: string | null }
-  | { type: "docread-reason"; id: string; reason: string }
+  | { type: "docread-reason"; id: string; by: string; reason: string }
   | { type: "docread-prepare"; draft: Draft }
   | { type: "docread-unprepare"; draftId: string }
   | { type: "docread-handover"; draftId: string; ref: string | null }
   | { type: "docread-decide"; draftId: string; verdict: "sign-off" |
     "decline"; by: string; on: string; reason: string }
   | { type: "docread-undecide"; draftId: string }
-  | { type: "docread-remove"; id: string };
+  | { type: "docread-remove"; id: string; by: string };
 
 export const DOCREAD_INITIAL: DocreadSlice = { readings: [], drafts: [] };
 
@@ -105,8 +106,11 @@ type Host = DocreadSlice & { role: Who; seatGrants: readonly GrantId[];
   readOnly: boolean };
 
 export function reduceDocread<S extends Host>(s: S, a: DocreadAction): S {
-  const upd = (id: string, f: (r: Reading) => Reading): S => ({ ...s,
-    readings: s.readings.map((r) => r.id === id ? f(r) : r) });
+  const seat = { role: s.role, grants: s.seatGrants, readOnly: s.readOnly };
+  // Only the person who attached a reading changes it.
+  const upd = (id: string, f: (r: Reading) => Reading, by?: string): S => ({
+    ...s, readings: s.readings.map((r) => r.id === id &&
+      (by === undefined || r.by === by) ? f(r) : r) });
   switch (a.type) {
     case "docread-add": {
       const fresh = a.readings.filter((r) =>
@@ -116,16 +120,17 @@ export function reduceDocread<S extends Host>(s: S, a: DocreadAction): S {
     }
     case "docread-edit":
       return upd(a.id, (r) => r.status !== "review" ? r : { ...r,
-        edits: { ...r.edits, [a.key]: a.value } });
+        edits: { ...r.edits, [a.key]: a.value } }, a.by);
     case "docread-target":
       return upd(a.id, (r) => r.status !== "review" ? r : { ...r,
-        target: a.target, subject: a.subject });
+        target: a.target, subject: a.subject }, a.by);
     case "docread-reason":
       return upd(a.id, (r) => r.status !== "review" ? r
-        : { ...r, reason: a.reason });
+        : { ...r, reason: a.reason }, a.by);
     case "docread-prepare": {
       const r = s.readings.find((x) => x.id === a.draft.readingId);
       if (r === undefined || prepareRefusal(s, r) !== null ||
+        r.by !== a.draft.by || !canAttach(seat, a.draft.target) ||
         s.drafts.some((d) => d.id === a.draft.id)) return s;
       return { ...upd(r.id, (x) => ({ ...x, status: "drafted",
         draftId: a.draft.id })), drafts: [...s.drafts, a.draft] };
@@ -160,7 +165,9 @@ export function reduceDocread<S extends Host>(s: S, a: DocreadAction): S {
         : d) };
     case "docread-remove": {
       const r = s.readings.find((x) => x.id === a.id);
-      if (r === undefined || r.status === "removed") return s;
+      if (r === undefined || r.status === "removed" || r.by !== a.by) {
+        return s;
+      }
       const d = r.draftId === null ? undefined : s.drafts.find((x) =>
         x.id === r.draftId);
       if (d !== undefined && d.state !== "draft") return s;

@@ -45,17 +45,24 @@ warning, never a silent switch.
   draft waits for a finance seat, HR or the General manager to sign off
   or decline. Booking is not built; the screen says so.
 - `pro-quote` (quotation, PRO fee invoice): lands in the PRO case. A quote
-  of kind quotation or invoice is added (`pro-quote`); the existing
-  decision (`pro-decide`) signs it off.
+  of kind quotation or invoice is added (`pro-quote`), recorded with the
+  attacher's name, fees net of VAT with the printed VAT in the
+  description; the existing decision (`pro-decide`) signs it off. That
+  existing flow lets the same HR person decide; this slice does not
+  change it (limit, see section 5).
 - `fine` (fine notice): matched to the fine in Fleet by notice number,
   else plate and date. A match is attached with its amount compared. No
-  match: the draft stays in the list ("no fine on file"). Fleet has no
-  "new fine" event; none is added here.
+  match: the draft stays in the list ("no fine on file"). The list shows
+  the notice amount against the amount on file. Sign-off records the
+  notice as seen and changes no fine. Fleet has no "new fine" event;
+  none is added here.
 - `it-cost` (supplier invoice): a draft cost note held in the docread
-  slice and shown on the request. IT has no cost event; none is added.
-  The IT role sees and edits no amounts.
+  slice and shown read only on the request. IT has no cost event; none
+  is added. The IT role sees and edits no amounts; an IT attacher may
+  prepare the draft without a total and finance completes it.
 - `employee-doc` (passport, visa, Emirates ID, labour card): proposes the
-  new end date for the person's row in Documents expiring. HR signs off;
+  new end date for the person's row in Documents expiring. HR or the
+  General manager (not the person who attached it) signs off;
   sign-off records the file against the row (`expiry-upload`) and shows
   the proposed date. The feed's own date is not rewritten by the demo.
 
@@ -262,6 +269,14 @@ fines; `expiry-upload`; `api/mock/sha256.ts`; `lib/xlsx.ts` (`crc32`,
 - Region boxes are estimates (character width times size).
 - No accuracy figure is claimed; marks only.
 - Booking is not built; a payable draft is a draft.
+
+- The PRO hand-off follows the existing case flow: the person who attached
+  the quote may also decide it there.
+- Tenant settings this module adds (24m): `docread.enabled` (module flag),
+  `docread.service` (off for real tenants), `docread.contractNote`,
+  `docread.retentionDays` (required to switch the service on),
+  `docread.allowIdentityDocuments` (off), and the per-target seats in
+  section 3.7. None is built as a screen; they are the `ReaderGate`.
 
 ## 6. Before and after (manual steps outside the build)
 

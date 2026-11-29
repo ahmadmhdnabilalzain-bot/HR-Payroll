@@ -68,5 +68,15 @@ export async function ingest(items: readonly Incoming[],
     target: ctx.target, subject: ctx.subject, result, edits: {},
     status: "review", reason: "", draftId: null });
   }
+  // A skipped or refused file is not lost: it is a reading that says so.
+  for (const k of skipped) {
+    const id = ctx.newId();
+    readings.push({ id, bundleId, fileName: k.name.split("/").pop() ??
+      k.name, mime: "", size: 0, hash: `skipped-${id}`, on: ctx.on,
+    by: ctx.by, role: ctx.role, target: ctx.target, subject: ctx.subject,
+    result: { ok: false, reason: "unsupported", message:
+      `${k.why}. I could not read this file: enter the details.` },
+    edits: {}, status: "review", reason: "", draftId: null });
+  }
   return { readings, skipped, bundleId };
 }

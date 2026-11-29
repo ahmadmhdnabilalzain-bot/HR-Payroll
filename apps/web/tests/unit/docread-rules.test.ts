@@ -119,7 +119,7 @@ describe("access", () => {
       .toBe(true);
     expect(canAttach(seat("hr", [], true), "payable")).toBe(false);
   });
-  it("identity papers: the attacher and HR only", () => {
+  it("identity papers: the attacher, HR and the GM only", () => {
     expect(canOpen(seat("employee", ["finance_officer"]), "employee-doc",
       "emp-1", "emp-9")).toBe(false);
     expect(canOpen(seat("it"), "employee-doc", "emp-1", "emp-9")).toBe(false);
@@ -132,6 +132,8 @@ describe("access", () => {
     expect(canSignOff(seat("it"), "payable")).toBe(false);
     expect(canSignOff(seat("manager"), "employee-doc")).toBe(false);
     expect(canSignOff(seat("hr"), "employee-doc")).toBe(true);
+    expect(canSignOff(seat("employee", ["finance_officer"]),
+      "employee-doc")).toBe(false);
   });
 });
 
@@ -181,6 +183,35 @@ describe("the maker is not the checker (direct dispatch)", () => {
   });
 });
 
+describe("only the maker changes a reading", () => {
+  const s = { ...DOCREAD_INITIAL, role: "hr" as const,
+    seatGrants: [] as never, readOnly: false, readings: [reading()] };
+  it("an edit, a retarget, a reason and a removal by another is ignored",
+    () => {
+      const e = reduceDocread(s, { type: "docread-edit", id: "r1",
+        by: "emp-9", key: "total", value: "1.00" });
+      expect(e.readings[0]!.edits).toEqual({});
+      const t = reduceDocread(s, { type: "docread-target", id: "r1",
+        by: "emp-9", target: "fine", subject: null });
+      expect(t.readings[0]!.target).toBe("payable");
+      const x = reduceDocread(s, { type: "docread-remove", id: "r1",
+        by: "emp-9" });
+      expect(x.readings[0]!.status).toBe("review");
+      const ok = reduceDocread(s, { type: "docread-edit", id: "r1",
+        by: "emp-1", key: "total", value: "1.00" });
+      expect(ok.readings[0]!.edits).toEqual({ total: "1.00" });
+    });
+  it("a draft by another person, or for a target the seat may not "
+    + "attach to, is refused", () => {
+    const by = reduceDocread(s, { type: "docread-prepare",
+      draft: draft({ by: "emp-9" }) });
+    expect(by.drafts).toHaveLength(0);
+    const it = { ...s, role: "it" as const };
+    expect(reduceDocread(it, { type: "docread-prepare",
+      draft: draft() }).drafts).toHaveLength(0);
+  });
+});
+
 describe("prepare and remove", () => {
   const base = { ...DOCREAD_INITIAL, role: "hr" as const,
     seatGrants: [] as never, readOnly: false };
@@ -198,7 +229,8 @@ describe("prepare and remove", () => {
   });
   it("removing a reading drops its text and any open draft", () => {
     const s = host("hr");
-    const n = reduceDocread(s, { type: "docread-remove", id: "r1" });
+    const n = reduceDocread(s, { type: "docread-remove", id: "r1",
+      by: "emp-1" });
     expect(n.readings[0]!.status).toBe("removed");
     expect(n.readings[0]!.result.ok).toBe(false);
     expect(n.drafts).toHaveLength(0);
@@ -266,6 +298,7 @@ describe("the port", () => {
       expect(items.map((i) => i.id)).toEqual(["name", "trn", "address",
         "risk"]);
       expect(items.find((i) => i.id === "trn")!.state).toBe("shape-off");
-      expect(items.map((i) => i.note).join(" ")).not.toMatch(/complian|lawful/i);
+      expect(items.map((i) => i.note).join(" "))
+        .not.toMatch(/complian|lawful/i);
     });
 });

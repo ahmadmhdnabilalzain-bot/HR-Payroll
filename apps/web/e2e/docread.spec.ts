@@ -66,7 +66,8 @@ test("a supplier invoice: read, check, draft, signed off by another",
     await expect(page.getByText("Al Noor Auto Garage LLC").first())
       .toBeVisible();
     await expect(page.getByLabel("Invoice number")).toHaveValue("AN-77214");
-    await expect(page.getByLabel("Total", { exact: true })).toHaveValue("1,443.75");
+    await expect(page.getByLabel("Total", { exact: true }))
+      .toHaveValue("1,443.75");
     await expect(page.getByText("Read as an invoice")).toBeVisible();
     await expect(page.getByText("Supplier details to verify")).toBeVisible();
     // One tap to correct; the corrected field is marked so.
@@ -130,9 +131,12 @@ test("a zip of documents opens as one list", async ({ page }, info) => {
     "b.png": PNG });
   await page.locator("input[type=file]").first().setInputFiles({
     name: "bundle.zip", mimeType: "application/zip", buffer: zip });
-  await expect(page.getByRole("heading", { name: /^To check \(2\)/ }))
+  await expect(page.getByRole("heading", { name: /^To check \(3\)/ }))
     .toBeVisible();
-  await expect(page.getByText(/Skipped:.*evil.pdf/)).toHaveCount(0);
+  // The refused entry is listed with its reason, not dropped.
+  await expect(page.getByText(
+    /the name leaves the folder. I could not read this file/))
+    .toBeVisible();
 });
 
 test("the IT role sees no amounts on an invoice", async ({ page }, info) => {
@@ -142,7 +146,8 @@ test("the IT role sees no amounts on an invoice", async ({ page }, info) => {
   await go(page, "#/docread");
   await page.getByLabel("Try a sample").selectOption("it-monitors");
   await expect(page.getByLabel("Invoice number")).toHaveValue("GP-2026-0412");
-  await expect(page.getByLabel("Total", { exact: true })).toHaveValue("AED ••••••");
+  await expect(page.getByLabel("Total", { exact: true }))
+    .toHaveValue("AED ••••••");
   await expect(page.getByLabel("Total", { exact: true })).toBeDisabled();
   await expect(page.locator("main")).not.toContainText("5,239.50");
   await expect(page.locator("main")).not.toContainText("4,990.00");
@@ -178,6 +183,9 @@ test("an employee's receipt fills the claim form; sending is the usual chain",
     await page.getByRole("button", { name: "Send claim" }).click();
     await expect(page.getByRole("button", { name: "Open the claim" }))
       .toHaveCount(0);
+    await go(page, "#/");
+    await asRole(page, /HR manager/);
+    await waiting(page);
   });
 
 test("a PRO invoice becomes a quote on the case, for HR to sign off",
@@ -211,3 +219,47 @@ test("the review screen has no accessibility violations",
     expect(r.violations.map((v) => `${v.id} ${v.nodes.map((n) =>
       n.html.slice(0, 80)).join(" | ")}`)).toEqual([]);
   });
+
+test("the dropzone is on fines, Documents and an IT request",
+  async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "role menu is an avatar");
+    await page.goto("/#/fleet/fines");
+    await expect(page.getByRole("heading", { name: "Drop a document" }))
+      .toBeVisible();
+    await page.getByLabel("Try a sample").selectOption("fine-notice");
+    await expect(page.getByLabel("Notice number")).toHaveValue(
+      "ADP-26-0041948");
+    await page.getByRole("button", { name: "Prepare draft" }).click();
+    await expect(page.getByText(/Matches a fine on file/)).toBeVisible();
+    await expect(page.getByText(/they agree/)).toBeVisible();
+    await go(page, "#/doc");
+    await expect(page.getByRole("heading", { name: "Drop a document" }))
+      .toBeVisible();
+    await asRole(page, /IT manager/);
+    await go(page, "#/it/requests");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  });
+
+test("an HR visa copy is signed off by the General manager",
+  async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "role menu is an avatar");
+    await page.goto("/#/docread");
+    await page.getByLabel("Document is for").selectOption("employee-doc");
+    await page.getByLabel("Try a sample").selectOption("visa-copy");
+    await page.getByRole("button", { name: "Prepare draft" }).click();
+    await asRole(page, /General manager/);
+    await go(page, "#/docread");
+    await page.getByRole("button", { name: "Sign off", exact: true })
+      .click();
+    await expect(page.getByText("Signed off", { exact: true }).first())
+      .toBeVisible();
+  });
+
+test("the review screen fits a phone", async ({ page }, info) => {
+  test.skip(info.project.name === "desktop", "phone only");
+  await page.goto("/#/docread");
+  await page.getByLabel("Try a sample").selectOption("it-monitors");
+  await expect(page.getByLabel("Invoice number")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth -
+    document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+});

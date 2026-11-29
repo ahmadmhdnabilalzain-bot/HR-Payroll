@@ -35,7 +35,7 @@ const TARGET_OF: Record<string, SampleFile["target"]> = {
   "wrong-total": "payable",
 };
 
-export function sampleFiles(d: DemoData): SampleFile[] {
+export function sampleFiles(d: DemoData, viewerId = ""): SampleFile[] {
   const inv = SAMPLE_INVOICES.map((s): SampleFile => ({ id: s.id,
     title: s.title, fileName: s.fileName, target: TARGET_OF[s.id] ??
       "payable", bytes: () => invoicePdf(s) }));
@@ -50,8 +50,10 @@ export function sampleFiles(d: DemoData): SampleFile[] {
       place: fine.place, offence: fine.offence, amountFils: fine.amount,
       points: fine.points, authority: fine.authority }) });
   }
-  const visa = d.expiry.feed().find((r) => r.kind === "residence-visa" &&
+  // A visa copy for the viewer's own paper when they hold one.
+  const visas = d.expiry.feed().filter((r) => r.kind === "residence-visa" &&
     r.employeeId !== null);
+  const visa = visas.find((r) => r.employeeId === viewerId) ?? visas[0];
   if (visa !== undefined) {
     const [y, m, day] = d.expiry.asOf.split("-");
     out.push({ id: "visa-copy", title: "Residence visa copy",
