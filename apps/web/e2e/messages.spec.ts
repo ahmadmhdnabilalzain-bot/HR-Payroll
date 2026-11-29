@@ -72,7 +72,8 @@ test("a new message from the picker, and hidden amounts mask chat",
     await page.goto("/#/messages/new");
     await page.getByPlaceholder("Name, role, department or grade")
       .fill("grade 8 finance");
-    await page.getByText("Karim Saade").click();
+    await page.getByRole("list", { name: "People" })
+      .getByText("Karim Saade").click();
     await page.getByRole("button", { name: "Open chat" }).click();
     await expect(page.getByText(/start of your conversation with Karim/))
       .toBeVisible();

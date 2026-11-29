@@ -43,10 +43,10 @@ export const B = {
 
   documents: "Expiring documents",
   in60: "in the next 60 days",
-  labourCard: "Labour card",
   noneExpiring: "Nothing expires in the next 60 days",
   docWorst: "{name}: {kind}, {when}",
-  buckets: "30 days: {a} · 60 days: {b} · 90 days: {c}",
+  buckets: "Expired {e} · 30 days: {a} · 60 days: {b} · " +
+    "90 days: {c}",
   openDocuments: "Open documents expiring",
 
   insurance: "Medical insurance",

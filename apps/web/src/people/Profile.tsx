@@ -43,7 +43,7 @@ import { GradeChip, ReportsToLine } from "../ui/GradeChip";
 import { Kpis, PersonRequests, Reporting } from "./Reporting";
 import { MoreMenu, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
-import { useRowLink } from "../ui/RowLink";
+import { useItemLink } from "../ui/RowLink";
 import { mayOpen } from "../nav/registry";
 import { seatOf, type Viewer } from "../nav/seats";
 
@@ -57,7 +57,7 @@ function openable(role: Viewer, section: Parameters<typeof hrefOf>[0],
 /** A list row that opens its record when there is one (dc3). */
 function Go(q: { href: string | undefined; className?: string | undefined;
   children: ReactNode }) {
-  const r = useRowLink({ href: q.href });
+  const r = useItemLink({ href: q.href });
   if (q.href === undefined) {
     return <li className={q.className}>{q.children}</li>;
   }

@@ -202,6 +202,9 @@ async function settledAudit(page: Page): Promise<Finding[]> {
   if (f.length === 0) return f;
   await page.waitForTimeout(1600);
   await sweep(page);
+  // The sweep scrolls rows into view, which starts their own entrance
+  // veils; those too must come off within the fail-open window.
+  await page.waitForTimeout(1800);
   f = await audit(page);
   return f;
 }
@@ -384,7 +387,10 @@ for (const [w, h] of SIZES) {
 }
 
 test.describe("the first-load opening", () => {
-  test.use({ storageState: { cookies: [], origins: [] } });
+  // Signed in (the sign-in page has no main links), opening not seen.
+  const origin = process.env["E2E_BASE_URL"] ?? "http://localhost:4173";
+  test.use({ storageState: { cookies: [], origins: [{ origin,
+    localStorage: [{ name: "signedIn", value: "hr" }] }] } });
   for (const [w, h] of [[1366, 768], [1536, 864]] as const) {
     test(`frees the product on weak graphics ${w}x${h}`,
       async ({ page }, info) => {

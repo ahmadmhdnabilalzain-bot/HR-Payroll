@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import { buildDemoData } from "../../src/demo/data/adapter";
 import { waitingCount } from "../../src/demo/approvals";
 import { INITIAL, type DemoState, type Role } from "../../src/demo/state";
+import { expiryCounts } from "../../src/people/expiry/model";
 import {
   byPriority,
+  documentItems,
   gmBoard,
   hrBoard,
   managerBoard,
@@ -56,13 +58,25 @@ describe("home priority board", () => {
   it("reads-the-figures-from-the-data", () => {
     const docs = tile(hr, "documents");
     expect(docs.worst).toBe("Maria Santos: Passport, expired");
-    expect(docs.facts[0]).toBe("30 days: 10 · 60 days: 4 · 90 days: 3");
+    expect(docs.facts[0]).toBe(
+      "Expired 4 · 30 days: 8 · 60 days: 6 · 90 days: 6");
     expect(tile(hr, "today").count).toBe(d.board.today().present);
     expect(tile(hr, "compliance").facts[0]).toBe("2 stop pay, 6 to check");
     expect(tile(hr, "insurance").worst)
       .toBe("Kavya Iyer: card not issued yet");
     expect(tile(hr, "hiring").worst)
       .toBe("Payments officer, Operations: waits for you");
+  });
+
+  it("counts-documents-as-documents-expiring-does", () => {
+    // One definition: the Home tile and the Documents expiring screen
+    // both read the expiry feed's buckets (people/expiry/model.ts).
+    const c = expiryCounts(d).byBucket;
+    const docs = tile(hr, "documents");
+    expect(docs.facts[0]).toBe(`Expired ${c.expired} · 30 days: ` +
+      `${c["30"]} · 60 days: ${c["60"]} · 90 days: ${c["90"]}`);
+    expect(docs.count).toBe(c.expired + c["30"] + c["60"]);
+    expect(documentItems(d).length).toBe(expiryCounts(d).total);
   });
 
   it("never-changes-the-waiting-for-a-decision-count", () => {
