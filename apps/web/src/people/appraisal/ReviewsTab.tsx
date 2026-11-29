@@ -1,21 +1,24 @@
+import { useState } from "react";
 import type { ApprLate } from "../../demo/data/appraisal-rules";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
-import { FilterList } from "../../ui/templates";
 import { Status, useMe, type Tone } from "../team/common";
-import s from "../team/team.module.css";
+import t from "../team/team.module.css";
 import { STATUS_WORD, type CycleView, type ReviewStatus,
   type ReviewView } from "./model";
 import { ratingWords } from "./pieces";
 import { ownerOf, reminderFor } from "./record";
 import { W } from "./words";
+import s from "./appraisal.module.css";
 
 const TONE: Record<ReviewStatus, Tone> = { "not-started": "plain",
   "self-draft": "plain", "self-in": "open", "manager-draft": "open",
   "manager-in": "warn", locked: "warn", shared: "ok",
   acknowledged: "ok" };
+
+type Seg = "all" | "todo" | "mgr" | "cal" | "late";
 
 /** Every review of the cycle: who has it now, and a way to nudge them. */
 export function ReviewsTab(p: { c: CycleView; rows: ReviewView[];
@@ -23,9 +26,22 @@ export function ReviewsTab(p: { c: CycleView; rows: ReviewView[];
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const me = useMe();
+  const [seg, setSeg] = useState<Seg>("all");
+  const [q, setQ] = useState("");
   const day = data.people.asOf;
   const lateIds = new Set(p.late.flatMap((l) => l.reviewId === null ? []
     : [l.reviewId]));
+  const match: Record<Seg, (r: ReviewView) => boolean> = {
+    all: () => true,
+    todo: (r) => r.status === "not-started" || r.status === "self-draft",
+    mgr: (r) => r.status === "self-in" || r.status === "manager-draft",
+    cal: (r) => r.status === "manager-in" || r.status === "locked",
+    late: (r) => lateIds.has(r.id) };
+  const label: Record<Seg, string> = { all: W.all, todo: W.notStarted,
+    mgr: W.waitingMgr, cal: W.withCal, late: W.late };
+  const shown = p.rows.filter((r) => match[seg](r) &&
+    `${r.name} ${r.title} ${r.managerName}`.toLowerCase()
+      .includes(q.trim().toLowerCase()));
   const remind = (r: ReviewView): void => {
     const o = ownerOf(data, state, r);
     if (o.id === null) return;
@@ -39,37 +55,41 @@ export function ReviewsTab(p: { c: CycleView; rows: ReviewView[];
     (r.status === "not-started" || r.status === "self-draft" ||
       r.status === "self-in" || r.status === "manager-draft");
   return (
-    <FilterList title={W.reviews} rows={p.rows} rowKey={(r) => r.id}
-      searchText={(r) => `${r.name} ${r.title} ${r.managerName}`}
-      avatar={(r) => ({ id: r.employeeId, name: r.name })}
-      rowHref={(r) => hrefOf("people", "appraisal", r.id)}
-      segments={[
-        { id: "all", label: W.all, match: () => true },
-        { id: "todo", label: W.notStarted, match: (r) =>
-          r.status === "not-started" || r.status === "self-draft" },
-        { id: "mgr", label: W.waitingMgr, match: (r) =>
-          r.status === "self-in" || r.status === "manager-draft" },
-        { id: "cal", label: W.withCal, match: (r) =>
-          r.status === "manager-in" || r.status === "locked" },
-        { id: "late", label: W.late, match: (r) => lateIds.has(r.id) },
-      ]}
-      rowActions={(r) => canNudge(r) ? (
-        <button type="button" className={`${b.btn} ${b.quiet}`}
-          aria-label={`Remind about ${r.name}`}
-          onClick={() => remind(r)}>Remind</button>) : null}
-      columns={[
-        { key: "p", label: W.person, render: (r) => (
-          <span className={s.name}>
-            <span>{r.name}</span>
-            <span className={s.sub}>{r.title}, {r.gradeCode}</span>
-          </span>) },
-        { key: "s", label: W.status, render: (r) => (
-          <Status tone={TONE[r.status]}>{STATUS_WORD[r.status]}</Status>) },
-        { key: "r", label: W.finalCol, render: (r) => r.finalRating === null
-          ? (r.selfSent ? "Self review in" : "Not rated yet")
-          : ratingWords(r.finalRating) },
-        { key: "m", label: W.reviewer, render: (r) => r.managerName },
-      ]}
-      empty={W.empty} />
+    <div className={s.block}>
+      <div className={s.actions} role="group" aria-label="Show">
+        {(Object.keys(match) as Seg[]).map((k) => (
+          <button key={k} type="button" aria-pressed={seg === k}
+            className={`${b.btn} ${seg === k ? b.primary : b.secondary}`}
+            onClick={() => setSeg(k)}>{label[k]}{" "}
+            {p.rows.filter(match[k]).length}</button>))}
+      </div>
+      <div className={s.field}>
+        <label htmlFor="rq">Search people</label>
+        <input id="rq" type="search" value={q}
+          onChange={(e) => setQ(e.target.value)} />
+      </div>
+      <ul className={s.rows}>
+        {shown.length === 0 && <li className={s.row}>{W.empty}</li>}
+        {shown.map((r) => (
+          <li key={r.id} className={s.row}>
+            <a className={s.rowMain}
+              href={hrefOf("people", "appraisal", r.id)}>
+              {r.name}
+              <small>{r.title}, {r.gradeCode}. Reviewer {r.managerName}.
+              </small>
+            </a>
+            <span className={s.rowActions}>
+              <Status tone={TONE[r.status]}>{STATUS_WORD[r.status]}</Status>
+              <span className={t.sub}>{r.finalRating === null
+                ? (r.selfSent ? "Self review in" : "Not rated yet")
+                : ratingWords(r.finalRating)}</span>
+              {canNudge(r) && (
+                <button type="button" className={`${b.btn} ${b.quiet}`}
+                  aria-label={`Remind about ${r.name}`}
+                  onClick={() => remind(r)}>Remind</button>)}
+            </span>
+          </li>))}
+      </ul>
+    </div>
   );
 }

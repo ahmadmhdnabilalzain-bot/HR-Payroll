@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 /**
@@ -183,4 +184,24 @@ test("the-trend-on-a-profile-opens-the-review", async ({ page }) => {
   await trend.getByRole("link", { name: /Mid-year review 2026/ }).first()
     .click();
   await expect(page).toHaveURL(/#\/people\/appraisal\/apr-cyc-2026-mid-/);
+});
+
+const PAGES = ["overview", "reviews", "calibration", "outcomes",
+  "reports", "setup"];
+for (const tab of PAGES) {
+  test(`axe-clean-in-the-page: cycle ${tab}`, async ({ page }) => {
+    await page.goto(`/#/people/growth/appraisals/${Q4}/${tab}`);
+    await page.getByRole("heading", { level: 1 }).waitFor();
+    await page.waitForTimeout(400);
+    const r = await new AxeBuilder({ page }).include("main").analyze();
+    expect(r.violations.map((v) => v.id)).toEqual([]);
+  });
+}
+
+test("axe-clean-in-the-page: a review record", async ({ page }) => {
+  await page.goto("/#/people/appraisal/apr-cyc-2026-q4-emp-007");
+  await page.getByRole("heading", { level: 1 }).waitFor();
+  await page.waitForTimeout(400);
+  const r = await new AxeBuilder({ page }).include("main").analyze();
+  expect(r.violations.map((v) => v.id)).toEqual([]);
 });
