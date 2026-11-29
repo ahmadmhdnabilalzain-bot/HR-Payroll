@@ -105,6 +105,10 @@ export const shell = {
   outsideBack: "Back to Home",
   missingTitle: "This page does not exist",
   missingHelp: "The link may be old or mistyped.",
+  crashTitle: "This page could not open",
+  crashHelp: "Something went wrong while drawing this page. Reload to " +
+    "try again, or go back to Home.",
+  crashReload: "Reload",
   idleTitle: "Still there?",
   idleBody: "There has been no activity for a while. Amounts are " +
     "hidden until you answer.",

@@ -1,3 +1,5 @@
+import { fils } from "@payroll/engine";
+import { askHref, askRows, type AskRow } from "../asks/model";
 import { adHocSubject } from "../docs/href";
 import { OpenDocument } from "../docs/OpenDocument";
 import { switchLabel } from "../demo/sign-in";
@@ -25,16 +27,46 @@ import type { ExpenseView } from "./types";
 
 const LIST = hrefOf("pay-run", "expenses");
 
-/** The inbox approval for a waiting claim (the one Home decides). */
-function useApproval(x: ExpenseView): Approval | undefined {
-  const { data } = useDemo();
-  return x.settled ? undefined : data.approvalsInbox().find((a) =>
-    a.kind === "expense" && a.employeeId === x.employeeId);
+/** A claim sent in the demo (an ask with a claim): its sign-off chain
+ * runs on its own page, so this list shows where it stands and opens it. */
+type ClaimRow = ExpenseView & { ask?: AskRow };
+
+const ASK_TONE: Record<AskRow["progress"]["state"], Tone> = {
+  waiting: "check", returned: "check", ready: "done", declined: "bad",
+  withdrawn: "neutral" };
+
+/** The seeded claims, then the ones people sent in this session. */
+function useClaimRows(): ClaimRow[] {
+  const pay = usePay();
+  const { data, state } = useDemo();
+  const { lang } = useLocale();
+  const sent = askRows(state).filter((a) => a.type === "expense" &&
+    a.claim !== undefined).map((a): ClaimRow => ({ id: a.id,
+    employeeId: a.employeeId, name: data.employee(a.employeeId).name.en,
+    title: a.claim!.note === "" ? a.claim!.kind
+      : `${a.claim!.kind}, ${a.claim!.note}`,
+    date: dayMonth(a.claim!.date, lang), amount: a.claim!.amount,
+    vat: fils(0n), receipt: "", settled: false, ask: a }));
+  return [...sent, ...pay.expenses];
 }
 
-function useClaimState(x: ExpenseView): [string, Tone] {
+/** The inbox approval for a waiting claim (the one Home decides). */
+function useApproval(x: ClaimRow): Approval | undefined {
+  const { data } = useDemo();
+  return x.settled || x.ask !== undefined ? undefined
+    : data.approvalsInbox().find((a) => a.kind === "expense" &&
+      a.employeeId === x.employeeId);
+}
+
+function useClaimState(x: ClaimRow): [string, Tone] {
   const { data, state } = useDemo();
   const a = useApproval(x);
+  if (x.ask !== undefined) {
+    const p = x.ask.progress;
+    return [p.state === "ready" ? "Signed off" : x.ask.stepText === ""
+      ? x.ask.statusText : `${x.ask.stepText}: ${x.ask.statusText}`,
+    ASK_TONE[p.state]];
+  }
   if (a === undefined) return ["Signed off earlier", "done"];
   const v = state.decided[a.id];
   return v === undefined ? [`Waiting for ${data.employee(a.checkerId)
@@ -42,17 +74,17 @@ function useClaimState(x: ExpenseView): [string, Tone] {
     ? ["Signed off", "done"] : ["Declined", "neutral"];
 }
 
-function ClaimStatus(p: { x: ExpenseView }) {
+function ClaimStatus(p: { x: ClaimRow }) {
   const [word, tone] = useClaimState(p.x);
   return <Status tone={tone}>{word}</Status>;
 }
 
 /** Sign off and Decline on the row, for the person who decides. */
-function ClaimActions(p: { x: ExpenseView }) {
+function ClaimActions(p: { x: ClaimRow }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const a = useApproval(p.x);
-  if (a === undefined) return null;
+  if (a === undefined || p.x.ask !== undefined) return null;
   const mine = mayDecide(data, state.role, a);
   const decide = (v: "approve" | "decline") => (): void => {
     dispatch({ type: "decide", id: a.id, verdict: v });
@@ -71,16 +103,18 @@ function ClaimActions(p: { x: ExpenseView }) {
 
 /** R23: expense claims (earlier ones keep their one decision on Home). */
 export function Expenses() {
-  const pay = usePay();
+  const rows = useClaimRows();
+  const { data, state } = useDemo();
   return (
     <FilterList title="Expense claims"
       lede={"Claims with their receipts. New claims go to the line " +
         "manager, then HR, then the General manager above the limit (see " +
         "Setup, Who signs what); each step shows in the signer's To do. " +
         "An agreed claim is repaid with the next pay run."}
-      rows={pay.expenses} rowKey={(x) => x.id}
+      rows={rows} rowKey={(x) => x.id}
       searchText={(x) => `${x.name} ${x.title}`}
-      rowHref={(x) => hrefOf("pay-run", "expenses", x.id)}
+      rowHref={(x) => x.ask === undefined
+        ? hrefOf("pay-run", "expenses", x.id) : askHref(data, state, x.ask)}
       avatar={(x) => ({ id: x.employeeId, name: x.name })}
       rowActions={(x) => <ClaimActions x={x} />}
       columns={[

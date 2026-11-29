@@ -266,7 +266,7 @@ test("alumni: only those who agreed, and a matching open role", async ({
 });
 
 test("a module switched off leaves no page and no link", async ({ page }) => {
-  await page.goto("/#/intel/settings");
+  await page.goto("/#/intel/culture-settings");
   await page.getByRole("checkbox", { name: /Decision post-mortem log: on/ })
     .click();
   await go(page, "#/intel/decisions");

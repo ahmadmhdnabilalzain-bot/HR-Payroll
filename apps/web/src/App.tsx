@@ -8,6 +8,7 @@ import { useLocale } from "./i18n/LocaleProvider";
 import { CommandPalette, usePaletteHotkeys } from "./shell/CommandPalette";
 import { GroupTabs } from "./shell/GroupTabs";
 import { Outside } from "./shell/Outside";
+import { RouteBoundary } from "./shell/RouteBoundary";
 import { IndicatorBar, PhoneClock } from "./clock/Bars";
 import clockCss from "./clock/clock.module.css";
 import { LongSessionNotice } from "./session/LongSessionNotice";
@@ -166,11 +167,13 @@ export function App() {
               {t("common.arReviewBanner")}
             </p>
           )}
-          {route.unknown === true ? <Outside key="missing" missing /> : <>
-            {allowed && <GroupTabs route={route} />}
-            {allowed ? <View key={shown} rest={route.rest} />
-            : <Outside key={`outside-${shown}`} />}
-          </>}
+          <RouteBoundary resetKey={`${shown}/${route.rest.join("/")}`}>
+            {route.unknown === true ? <Outside key="missing" missing /> : <>
+              {allowed && <GroupTabs route={route} />}
+              {allowed ? <View key={shown} rest={route.rest} />
+              : <Outside key={`outside-${shown}`} />}
+            </>}
+          </RouteBoundary>
         </main>
         <PhoneTabs route={route} />
         {phoneClock && <PhoneClock />}

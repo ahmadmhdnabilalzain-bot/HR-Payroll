@@ -2,6 +2,11 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const clean = async (page: import("@playwright/test").Page) => {
+  // A tab change fades the panel out and the next one in; axe reads a
+  // half-faded panel as a colour-contrast failure (1.0 to 1.1). Let the
+  // motion finish: the colours themselves pass.
+  await page.evaluate(() => Promise.all(document.getAnimations()
+    .map((a) => a.finished.catch(() => undefined))));
   const r = await new AxeBuilder({ page }).analyze();
   expect(r.violations.map((v) => v.id)).toEqual([]);
 };

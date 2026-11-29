@@ -128,8 +128,10 @@ function Results(p: { i: Intel }) {
       </div>
       {rows.length === 0 && <p className={s.muted}>No answers for this week
         in your group.</p>}
+      {/* Information only, by design (data-static): a group's answers
+        * never lead to who gave them, so the card opens nothing. */}
       {rows.map((g) => (
-        <div key={g.group} className={s.card}>
+        <div key={g.group} className={s.card} data-static="">
           <h3 className={s.cardTitle}>{g.group}</h3>
           {g.hidden || g.counts === null || g.n === null ? (
             <p className={s.muted}>{g.why === "small" ? `Fewer than ${min}` +

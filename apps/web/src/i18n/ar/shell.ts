@@ -107,6 +107,10 @@ export const shell: ArOf<typeof en> = {
   switchTo: "عرض تجريبي: التبديل إلى {name}، {role}",
   missingTitle: "هذه الصفحة غير موجودة",
   missingHelp: "قد يكون الرابط قديماً أو مكتوباً بشكل خاطئ.",
+  crashTitle: "تعذر فتح هذه الصفحة",
+  crashHelp: "حدث خطأ أثناء عرض هذه الصفحة. أعد التحميل للمحاولة " +
+    "مرة أخرى، أو عد إلى الرئيسية.",
+  crashReload: "إعادة التحميل",
   // The sign-out reminder: checked by the advisor method, not native
   // reviewed (LEDGER 24x). Never labelled reviewed.
   idleTitle: "هل ما زلت هنا؟",

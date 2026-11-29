@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { PRODUCT_NAME } from "../src/brand";
 import { findMoney } from "../src/ui/moneyScan";
 
 /**
@@ -168,7 +169,7 @@ for (const [tenant, company] of COMPANIES) {
       expect(await read(page)).not.toContain("Zarqan");
       await go(page, "#/pay-run/review");
       expect(await read(page)).not.toContain("Zarqan");
-      expect(await page.title()).toContain("MubinFlow");
+      expect(await page.title()).toContain(PRODUCT_NAME.en);
     });
 }
 

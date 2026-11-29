@@ -77,11 +77,13 @@ test("J3 a new person: HR adds, GM signs, manager and employee see them",
     await page.goto("/#/people/more/new");
     await page.getByRole("button", { name: "Add employee" }).click();
     await page.getByLabel("Full name").fill("Noor Al Hashimi");
-    await page.getByLabel("Department").selectOption("dept-retail");
+    // Operations: the team manager's own department, so the new person
+    // is on "Your team" (a manager lists their reports, not the company).
+    await page.getByLabel("Department").selectOption({ label: "Operations" });
     await page.getByLabel("Job title")
       .selectOption("customer-service-officer");
     await page.getByRole("combobox", { name: "Grade" }).selectOption("3");
-    await page.getByLabel("Place").selectOption("br-al-ain");
+    await page.getByLabel("Place").selectOption({ index: 1 });
     await page.getByLabel("Monthly basic pay (AED)").fill("9000");
     await page.getByLabel("Start date").fill("2026-11-16");
     await page.getByRole("button", { name: "Send for sign-off" }).click();
@@ -91,17 +93,27 @@ test("J3 a new person: HR adds, GM signs, manager and employee see them",
     await expect(main(page)).toContainText("Noor Al Hashimi");
     await page.getByRole("button", { name: /Sign off: Noor Al Hashimi/ })
       .click();
-    // Everyone's people list shows the new colleague once signed.
-    for (const who of [/^HR manager/, /^General manager/, /^Team manager/,
-      /^Employee/]) {
+    // HR, the GM and the manager list the new colleague once signed;
+    // the employee finds them in the org chart (their People page is
+    // their own profile).
+    for (const who of [/^HR manager/, /^General manager/,
+      /^Team manager/]) {
       await roleAs(page, who);
       await go(page, "#/people");
-      await page.getByRole("searchbox").or(page.getByRole("textbox",
-        { name: /search|find/i })).first().fill("Noor")
-        .catch(() => undefined);
+      // HR's list has a search box; the manager's short team list has
+      // none (a fill with nothing to find waits out the whole test).
+      const find = page.getByRole("searchbox").or(page.getByRole("textbox",
+        { name: /search|find/i })).first();
+      if (await find.count() > 0) await find.fill("Noor");
       await expect(main(page), String(who)).toContainText(
         "Noor Al Hashimi");
     }
+    await roleAs(page, /^Employee/);
+    await go(page, "#/people/team/org");
+    await page.getByRole("searchbox", { name: "Find a person" })
+      .fill("Noor");
+    await expect(main(page), "the employee's org chart")
+      .toContainText("Noor Al Hashimi");
   });
 
 test("J4 an IBAN: fixing it changes the salary file check and the total",

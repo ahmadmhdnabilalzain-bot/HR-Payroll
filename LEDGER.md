@@ -2935,3 +2935,69 @@ Rulings recorded (technical, no owner decision needed):
 - Findings left for the owner of each area (not hidden): see the
   results section of the plan (Najma `#/doc` blanks the app; intel
   specs drifted; dead tiles on Governance pulse and routing).
+
+### 24au. Product findings of the first e2e run (agent, 29 Nov)
+
+Fixed (each is a finding of `docs/verification/2026-11-29-scenario-plan.md`):
+
+- Najma `#/doc` crash: the expiry feed of the insurer holds
+  "regulated-role" rows, which are no paper and have no document kind;
+  the finder read a kind that was not there. `docs/catalogue.ts` skips
+  them (the feed still lists them on the expiry pages). New test:
+  `tests/unit/first-paint-<tenant>.test.tsx` (helper
+  `tests/helpers/first-paint.tsx`) draws the first paint of every route
+  of the leak lists, for the bank and the three tenants, as the first
+  seat that lists it; it fails on a crash panel or a blank page. It was
+  run against the old catalogue and found only `#/doc` on Najma. One
+  tenant per file (the run and report sources are built once per page
+  load, as in the browser).
+- Error boundary per route (`shell/RouteBoundary.tsx`, used in
+  `App.tsx` around the tab strip and the page): a page that throws shows
+  "This page could not open" with Reload and Back to Home, in ink,
+  paper and grey, en and ar (`shell.crash*`), and the shell stays up;
+  going to another route clears it. The panel uses no hook of the app's
+  state, so it also draws when the state is what threw. Logged once with
+  the route in the console. Test: `route-boundary.test.tsx`.
+- Dead tiles (nodead-clicks, hr/gm/manager on the bank and the three
+  tenants): on `#/intel/routing` a step that is on track now offers
+  "Open who signs what"; on `#/intel/pulse` the result cards are
+  information only by design (an answer never leads to who gave it) and
+  carry `data-static`. Re-run: the intel shard of nodead-clicks, 12
+  tests, passes.
+- Hide-amounts scan (`ui/moneyScan.ts`, with tests): share units are a
+  count, shown "1,550 units" on `#/desk/equity`, and the scan knows the
+  word "units". The masker writes "AED ••••••" over any long number (a
+  plate, a phone number); digits only before such a mask are not an
+  amount (this was "counts before AED" on `#/doc` and "+971" on
+  `#/me/change-details`). A real "5,000 AED" has no mask after it and is
+  still found; control cases are in `money-scan.test.ts`. The masker
+  still turns a plate or a phone number into a mask: over-masking, not a
+  leak, left as it is.
+- Spec drift, decided per case. Product right, spec updated: the
+  governance, people and operations settings moved to
+  `#/intel/governance-settings`, `#/intel/culture-settings` and
+  `#/intel/ops-settings` when the four intel families got one router, so
+  `intel-governance` ("Smallest group shown"), `intel-people` ("Decision
+  post-mortem log: on") and `intel-ops` ("Insight and operations"; `#/intel`
+  is the Governance hub) now open those pages. Open: the operations front
+  page (`ops/Front.tsx`) is no longer reached by any route.
+- `talent` colour-contrast was not a colour: axe read the panel while
+  the tab change was fading it (contrast 1.0 to 1.1). The spec waits for
+  the page's animations to finish; the tokens were not changed.
+- J2: HR's Expense claims list (`pay/Expenses.tsx`) now lists the claims
+  people send in the demo, with their step ("Step 1 of 2: Waiting for
+  ...") and a link to the claim's own page, beside the seeded claims.
+  Test: `expenses-reflect.test.tsx`. J3: the reflect fix was already in;
+  the spec asked for the new colleague on the manager's People page
+  (the hire was in Retail, the manager's team is Operations; a manager
+  lists a team, not the company) and on the employee's People page (their
+  own profile). It now hires into Operations and the employee finds the
+  person in the org chart. Both pass, desktop and phone.
+- Shard list: `blank-pages` (the 24v ratchet) and `session-reminder` were
+  in no shard (the unit test of the shard list failed on the merged
+  tree): `blank-ratchet` shard, and `session-reminder` in core.
+
+Not done: the golden texts need the reviewed rewrite (new equity text
+and 44 older lines); the full leak walks (60 minutes a seat) were not run
+here, only the three routes of the finding; the two hire/claim journeys
+are not yet checked in Arabic.

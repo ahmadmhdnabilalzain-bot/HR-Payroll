@@ -22,7 +22,7 @@ const shard = (name, group, timeoutMin, files, more = {}) =>
 const quick = [
   shard("core", "quick", 20, spec("smoke", "opening", "sign-in-access",
     "seats", "home-me", "w1c-misc", "messages", "safety", "privacy",
-    "fix1-consistency", "fix4", "action-first")),
+    "fix1-consistency", "fix4", "action-first", "session-reminder")),
   shard("pay", "quick", 20, spec("payrun", "pay", "payroll-extras",
     "money-roll", "recon", "variable-pay", "expense-chain", "cost-wp12",
     "pdf", "sandbox-ledger", "rule-change", "checks-wp")),
@@ -63,6 +63,9 @@ const walks = [
   ...["najma", "mirsal", "elnilein"].map((t) => shard(`leak-${t}`, "walks",
     45, spec("leak-scan"), { grep: `while hidden: ${t},`,
       project: "desktop" })),
+  // The LEDGER 24v ratchet: every route of every seat shows something.
+  shard("blank-ratchet", "walks", 40, spec("blank-pages"),
+    { project: "desktop" }),
   shard("blank-bank", "walks", 40, spec("no-blank-page"),
     { grep: "bank, ", project: "desktop" }),
   ...["najma", "mirsal", "elnilein"].map((t) => shard(`blank-${t}`,

@@ -17,4 +17,26 @@ describe("moneyScan", () => {
     () => {
       expect(findMoney("Total 1026 hello").length).toBeGreaterThan(0);
     });
+
+  it("does not read a count of share units as money", () => {
+    expect(findMoney("Units granted 1,550 units")).toEqual([]);
+    expect(findMoney("Units vested 1550 units")).toEqual([]);
+    expect(findMoney("12,345,678 units")).toEqual([]);
+    // The word is a unit only; a figure beside other words is found.
+    expect(findMoney("Total 1,550 Units granted").length).toBeGreaterThan(0);
+    expect(findMoney("Total 1550 unitsx").length).toBeGreaterThan(0);
+  });
+
+  it("does not read digits before a mask as an amount", () => {
+    // The masker writes "AED ••••••" over any long number: a plate or a
+    // phone number. The digits before it are the text's own.
+    expect(findMoney("Plate 9 AED \u2022\u2022\u2022\u2022\u2022\u2022"))
+      .toEqual([]);
+    expect(findMoney("+971 AED \u2022\u2022\u2022\u2022\u2022\u2022"))
+      .toEqual([]);
+    // A real figure written before AED is still found.
+    expect(findMoney("Pay 5,000 AED").length).toBeGreaterThan(0);
+    expect(findMoney("Pay 5000 AED").length).toBeGreaterThan(0);
+    expect(findMoney("Pay 5,000 AED \u2022").length).toBe(1);
+  });
 });
