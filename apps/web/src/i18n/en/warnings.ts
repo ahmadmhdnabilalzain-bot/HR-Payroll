@@ -26,6 +26,9 @@ export const warnings = {
   rulesOff: "All rules are off. Turn one on in the rules and wording " +
     "page, with this client's own thresholds.",
   suggestLine: "{rule}: {count} events, next step {step}, last {day}",
+  rulesNow: "Rules in force",
+  ruleOn: "On: {n} within {days} days",
+  ruleOff: "Off",
   casesTitle: "Cases",
   casesNone: "No case yet.",
   whatSeen: "What the rule saw",

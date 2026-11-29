@@ -41,6 +41,9 @@ export const warnings: ArOf<typeof en> = {
   rulesOff: "كل القواعد متوقفة. شغّل إحداها من صفحة القواعد والصياغة " +
     "بحدود هذا العميل.",
   suggestLine: "{rule}: {count} وقائع، الخطوة التالية {step}، آخرها {day}",
+  rulesNow: "القواعد السارية",
+  ruleOn: "مفعّلة: {n} خلال {days} يومًا",
+  ruleOff: "متوقفة",
   casesTitle: "القضايا",
   casesNone: "لا قضايا بعد.",
   whatSeen: "ما رصدته القاعدة",

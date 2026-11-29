@@ -36,6 +36,19 @@ export function WarningsList() {
             href={hrefOf("warnings", "settings")}>
             {t("warnings.settings")}</a>)} />
       <div className={s.block}>
+        <h2 className={s.h2}>{t("warnings.rulesNow")}</h2>
+        <ul className={s.list} data-testid="warn-rules-now">
+          {state.warnSettings.rules.map((r) => (
+            <li key={r.id} className={s.line}>
+              <a href={hrefOf("warnings", "settings")}>
+                {ruleWord(r.id, lang)}</a>
+              <span className={s.lineEnd}>{r.enabled
+                ? t("warnings.ruleOn", { n: r.threshold,
+                  days: r.windowDays }) : t("warnings.ruleOff")}</span>
+            </li>))}
+        </ul>
+      </div>
+      <div className={s.block}>
         <h2 className={s.h2}>{t("warnings.suggestedTitle")}</h2>
         {suggestions.length === 0 ? (
           <p className={s.muted} data-testid="warn-none">
