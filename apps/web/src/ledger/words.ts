@@ -4,6 +4,7 @@ import { useCallback } from "react";
 import { useLocale } from "../i18n/LocaleProvider";
 import { wordVars } from "../tenant/tenant";
 import type { Why } from "./periods";
+import { MAP_WORDS } from "./words-map";
 
 /**
  * The ledger's words, English and Arabic together. The shared i18n
@@ -218,10 +219,6 @@ export const WORDS = {
   "m.manual": ["Manual journals and reversals are posted by hand and " +
     "are not in this table: see Journals.",
   "القيود اليدوية والعكس تُرحَّل يدويًا وليست في هذا الجدول: راجع القيود."],
-  "m.expense": ["Shown, not posted. The spec names no account for a " +
-    "claim's category, so the demo posts nothing for a claim until " +
-    "that map is decided.", "معروض وغير مرحَّل. لا تحدد المواصفات حسابًا " +
-    "لفئة المطالبة، لذا لا يرحّل العرض شيئًا حتى يُحسم ذلك."],
   "m.coded": ["the claim's expense account", "حساب مصروف المطالبة"],
   "m.mode": ["Cash is the settlement control account: the client's own " +
     "ledger holds the cash.", "النقد هو حساب التسوية: دفتر العميل " +
@@ -400,6 +397,7 @@ export const WORDS = {
   "exceptions.row": ["{id}: the month is locked or no month is open",
     "{id}: الشهر مقفل أو لا شهر مفتوح"],
   "none": ["None", "لا شيء"],
+  ...MAP_WORDS,
 } as const satisfies Record<string, Pair>;
 
 export type WordKey = keyof typeof WORDS;

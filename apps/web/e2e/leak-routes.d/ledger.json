@@ -4,14 +4,16 @@
   "#/ledger/accounts",
   "#/ledger/trial",
   "#/ledger/matrix",
-  "#/ledger/periods"
+  "#/ledger/periods",
+  "#/ledger/expense-map"
  ],
  "gm": [
   "#/ledger/journals",
   "#/ledger/accounts",
   "#/ledger/trial",
   "#/ledger/matrix",
-  "#/ledger/periods"
+  "#/ledger/periods",
+  "#/ledger/expense-map"
  ],
  "finance_officer": [
   "#/ledger/journals",

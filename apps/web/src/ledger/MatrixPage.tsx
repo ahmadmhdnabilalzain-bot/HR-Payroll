@@ -84,7 +84,7 @@ export function MatrixPage() {
         </table>
         <p className={s.note}>{say(api.mode === "S" ? "m.mode"
           : "m.modeB")}</p>
-        <p className={s.note}>{say("m.expense")}</p>
+        <p className={s.note}>{say("m.claimNote")}</p>
         <p className={s.note}>{say("m.manual")}</p>
       </section>
       <PageFoot />

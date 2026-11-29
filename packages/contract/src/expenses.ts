@@ -4,11 +4,16 @@ import { PolicyCode } from "./expense-policy";
 import { Id, IsoDate, listOf, Money, text, Timestamp } from "./primitives";
 import { Trn } from "./receipts";
 
-/** Carried on every claim and every VAT report. */
+/**
+ * Carried on every claim and every VAT report. FTA Decision 17 of 2026
+ * was read in full from the FTA's own PDF (an unofficial English
+ * translation) on 29 Nov 2026; it is no longer known from summaries.
+ */
 export const VAT_STATEMENT = "VAT amounts and supplier TRNs are as " +
-  "entered by the claimant. Input VAT recovery is not assessed: FTA " +
-  "Decision 17 of 2026 on employee expenses is known only from " +
-  "secondary summaries.";
+  "entered by the claimant. Input VAT recovery is not assessed. FTA " +
+  "Decision 17 of 2026 on employee expenses was read in full from the " +
+  "FTA's own PDF (an unofficial translation) on 29 Nov 2026; whether " +
+  "it applies to a claim is for the company's accountant to confirm.";
 
 /** Input VAT recovery is never computed (no sourced rule). */
 export const VatRecoverability = z.literal("not-assessed");

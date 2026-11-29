@@ -387,7 +387,8 @@ not typecheck against the bank dataset yet).
   the WPS salary file** (whether they must be is not sourced; HR pays
   them by separate transfer from the payouts report). Input VAT is
   captured as entered and **recovery is never assessed** (FTA Decision
-  17 of 2026 is known only from secondary summaries). OCR is an
+  17 of 2026 was read in full from the FTA's own PDF on 29 Nov 2026,
+  an unofficial translation; it is still not applied to a claim). OCR is an
   interface only (the default reader suggests nothing). No web screens
   yet (Plan 4 follow-up). The approval spine serves expense claims
   only; leave and pay runs keep Plan 3's own checks. A receipt blob is

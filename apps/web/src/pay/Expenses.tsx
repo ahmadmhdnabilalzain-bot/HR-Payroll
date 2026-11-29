@@ -19,6 +19,7 @@ import {
   RowDecision,
 } from "../ui/templates";
 import { askHref, askRows, type AskRow } from "../asks/model";
+import { ClaimAccount } from "../ledger/ClaimAccount";
 import { dayMonth, whoIs } from "./derive";
 import { usePay } from "./load";
 import { NotFound, Status, type Tone } from "./parts";
@@ -183,6 +184,10 @@ function ClaimPage(p: { x: ExpenseView }) {
               subject={adHocSubject(x.employeeId, x.title)}>
               {x.receipt}</OpenDocument> },
           ]} />
+          <ClaimAccount claimId={a === undefined ? `claim:${x.id}`
+            : `claim:${a.id}`} label={x.title} vat={x.vat}
+          signedOff={a === undefined || verdict === "approve"}
+          earlier={a === undefined} />
           {a !== undefined && verdict === undefined && !isChecker && (
             <div className={s.decide}>
               <p>{`Only ${data.employee(a.checkerId).name.en} can decide ` +

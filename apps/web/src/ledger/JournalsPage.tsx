@@ -18,7 +18,8 @@ const NEXT: readonly { key: WordKey; event: string }[] = [
   { key: "ev.salary-file", event: "salary-file" },
   { key: "ev.stmt-match", event: "stmt-match" },
   { key: "ev.final-settlement", event: "final-settlement" },
-  { key: "ev.expense-claim", event: "expense-claim" }];
+  { key: "ev.expense-claim", event: "expense-claim" },
+  { key: "ev.expense-paid", event: "expense-paid" }];
 
 /** What waits for sign-off, and where each posting event stands. */
 function Panels(p: { api: LedgerApi; say: Say }) {
@@ -26,9 +27,6 @@ function Panels(p: { api: LedgerApi; say: Say }) {
   const { api, say } = p;
   const waiting = waitingJournals(api.s.ledgerLog);
   const stand = (event: string): { text: string; done: boolean } => {
-    if (event === "expense-claim") {
-      return { text: say("wait.no-map"), done: false };
-    }
     const x = api.ledger.standing.find((r) => r.event === event);
     return x === undefined ? { text: "", done: false }
       : x.waiting === null ? { done: true, text: say("next.posted",

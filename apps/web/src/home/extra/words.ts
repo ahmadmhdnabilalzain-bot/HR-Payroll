@@ -46,6 +46,10 @@ export const X = {
     kind: "What it is for",
     date: "Date",
     amount: "Amount (AED)",
+    vat: "VAT shown on the receipt (AED, optional)",
+    vatHelp: "Only what the receipt shows, included in the amount. " +
+      "Leave it empty when there is none.",
+    badVat: "Enter the VAT as a number that is not above the amount.",
     note: "Note (optional)",
     receipt: "Receipt",
     limitHelp: "An agreed claim is repaid with the next pay run.",

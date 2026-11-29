@@ -54,6 +54,7 @@ export * from "./explain/catalog";
 export * from "./explain/explain";
 export * from "./rules/vat-pack";
 export * from "./rules/employee-expense-vat-pack";
+export * from "./rules/expense-map-pack";
 export * from "./rules/ct-pack";
 export * from "./rules/einvoicing-pack";
 export * from "./tax/params-view";

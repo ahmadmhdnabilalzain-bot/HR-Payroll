@@ -41,7 +41,7 @@ function line(account: string, debit: bigint, credit: bigint): DraftLine {
 const SRC: Sources = { today: "2026-10-27", mode: "S", run: "2026-10",
   runSigned: false, payLines: null, headcounts: new Map(),
   settlements: [], recon: { loaded: false, signed: false, file: null },
-  log: [] };
+  claims: [], log: [] };
 
 /** A log that books each journal and has a second person sign it. */
 function logOf(journals: DraftLine[][], reverse: number[] = []):

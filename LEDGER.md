@@ -4841,3 +4841,80 @@ reads it. Gap table: IA-02 (named accounting connectors) is DECLINE;
 IA-03 (ERP connectors) is left LATER as it names ERPs, not accounting
 products. `packages/demo-data/tests/wpe-erp.test.ts` is untouched (it
 only forbids vendor names in WPE copy).
+
+## 24bn. Expense category to ledger account map, built (29 Nov)
+
+Owner ruling 24bj item 7, built from
+`docs/research/2026-11-29-expense-category-account-map.md` (sections 5 to
+8). Not pushed, not deployed. Every row is our design choice and the
+screen says "confirm with the accountant"; nothing claims compliance.
+
+What was built
+- Chart: the 15 accounts (5330, 6250, 6260, 6520 to 6550, 6610 to 6670,
+  6690) are in `accounts.json` with English and Arabic names (Arabic
+  needs native review). `accounts.json` is the authority. Renamed there
+  to pass the word ratchet and the money scan: 1010 "Cash account", 6310
+  "Account charges", 2110 "Salaries payable, pay file", 1210/1215/6110
+  "Computer equipment ...", 2330 "Net VAT payable to the FTA" (a name
+  that starts in capitals reads as an amount after a code). The demo
+  chart (`ledger/accounts.ts`) now has the same name, Arabic name, type,
+  side, class, mode and profile for every code, plus 1410, 1420, 2310 to
+  2330 and the insurer accounts (kept off the client's chart by a
+  `profile` flag). A drift test (`ledger-chart-drift`) holds it; the
+  eight SME-only codes not in the demo are listed in that test.
+  `payables/chart.ts` adds 1010 and its 6110 name follows the JSON.
+- Engine: rule pack `ae-expense-map` (23 categories, flat keys
+  `map.<code>.account|vat|receipt|route|d17case`, `map.fallback.account`,
+  every param `convention`, source "design choice, not law"); VAT code
+  `UND` everywhere except mileage and per diem (`none`, as the contract
+  fixes). `ledger/expense-map.ts`: `resolveExpenseMap` (unknown category
+  to 6690 and `UND` with a finding, never throws), `validateExpenseMap`
+  (account exists, open, expense, not pay-confidential; tax code in the
+  table; `none` only for the rated kinds; route and Decision 17 case
+  known), and `expenseClaimPosting` with `EXPENSE_CLAIM_RULE` and
+  `EXPENSE_PAID_RULE`, run through `evaluateRule`. No claim event was
+  added to `POSTING_EVENTS` (the database pins that list): the rules use
+  the bill event's shape with the credit on 2130. Residual.
+- Override mechanism, decision: in the demo, overrides are steps in the
+  ledger's own append-only log (`map-ask`, `map-decide`), so HR's
+  "Waiting for a decision" stays 4 and no slice, action type or shared
+  list changed. For the API the decision is the tenant module settings
+  (`tenant_module_settings`, module id `expense-map`), not a new table:
+  no migration, and the settings service already validates and audits.
+  See `docs/specs/2026-11-29-expense-map-api-note.md`.
+- Wiring: a claim signed off in the session posts Dr expense (net), Dr
+  1415 (only the VAT entered), Cr 2130 (series EX); marking the pay file
+  as paid repays the claims then signed off, Dr 2130, Cr 1090 (series
+  EP, sealed on the `paid` step). A claim signed off before the demo
+  posts nothing, so the untouched story has no new journal, task, note or
+  count. A signed change to the map applies to claims signed off after
+  it: the decision lists the claims already signed off, which keep their
+  account. The claim form has an optional "VAT shown on the receipt"
+  field; VAT is never worked out. The demo's free kind labels reach the
+  map through `categoryOfLabel` (Travel has no category: 6690 plus a
+  finding, until the company chooses an account).
+- Screens: Setup, Expense accounts (`#/ledger/expense-map`, area
+  `ledger.expense-map`, HR and the General manager, IT out): 23 rows,
+  design-choice label, change with a reason, a second person signs off or
+  declines, history, fallback and own categories. The claim page (pay
+  and My requests) shows the account, VAT code and held VAT. The posting
+  matrix rows and the Journals "what posts next" list are live.
+- Contract: `VAT_STATEMENT` now says Decision 17 was read in full from
+  the FTA PDF (unofficial translation) on 29 Nov 2026; still "recovery
+  not assessed". HANDOVER line updated.
+- API: claims do not reach the ledger, so no function was written; the
+  spec note covers it, including that companies with a chart already
+  copied lack the 15 accounts.
+
+Shared files touched (minimal): `demo/asks-state.ts` (optional `vat`),
+`home/extra/MyExpenses.tsx` and `words.ts` (VAT field), `pay/Expenses.tsx`
+and `asks/AskRecord.tsx` (one card each), `e2e/ledger.spec.ts`, kernel
+registry test (one area id), `HANDOVER.md`.
+
+Residuals
+- Arabic is marked needs native review; no native read.
+- VAT recovery, Salik, per diem VAT, WPS for reimbursements: unverified,
+  as in the research. Per group accounts not built.
+- Claims repaid through the file are not matched to statement lines: 1090
+  keeps their credit until a statement step exists for claims.
+- The tenant words ratchet baseline did not move.

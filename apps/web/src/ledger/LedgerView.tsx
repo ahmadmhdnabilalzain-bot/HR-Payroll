@@ -6,6 +6,7 @@ import { Loading } from "../ui/templates";
 import { ExportPage } from "../gexport/ExportPage";
 import type { ViewProps } from "../kernel/ui";
 import { AccountPage, ChartPage } from "./ChartPage";
+import { ExpenseMapPage } from "./ExpenseMapPage";
 import { JournalPage } from "./JournalPage";
 import { JournalsPage } from "./JournalsPage";
 import { MatrixPage } from "./MatrixPage";
@@ -32,6 +33,7 @@ function Routed(p: { rest: string[] }) {
     case "matrix": return <MatrixPage />;
     case "periods": return <PeriodsPage />;
     case "export": return <ExportPage />;
+    case "expense-map": return <ExpenseMapPage />;
     default:
       return id === "new" ? <NewJournal />
         : id === undefined ? <JournalsPage /> : <JournalPage id={id} />;

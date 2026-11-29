@@ -5,8 +5,9 @@ import type { TaxCode } from "./model";
  * supplier chart of its own (its journal holds the pay accounts only),
  * so these are copied from the starting chart the API ships
  * (packages/api/src/ledger/templates/accounts.json); a test reads that
- * file and fails if a code or a name here drifts from it. The client's
- * own chart replaces them when the ledger module joins.
+ * file and fails if a code or a name here drifts from it (the demo
+ * ledger chart, ledger/accounts.ts, is held to the same file). The
+ * client's own chart replaces them when the ledger module joins.
  */
 export interface Account {
   code: string;
@@ -25,7 +26,7 @@ export const CASH_ACCOUNT = "1010";
 export const EXPENSE_ACCOUNTS: readonly Account[] = [
   { code: "5410", en: "Visa and ID costs", ar: "تكاليف التأشيرات والهوية" },
   { code: "5430", en: "Training", ar: "التدريب" },
-  { code: "6110", en: "IT equipment expensed",
+  { code: "6110", en: "Computer equipment expensed",
     ar: "معدات تقنية المعلومات المحملة على المصروف" },
   { code: "6120", en: "Software", ar: "البرمجيات" },
   { code: "6210", en: "Fuel", ar: "الوقود" },
@@ -40,6 +41,7 @@ export const EXPENSE_ACCOUNTS: readonly Account[] = [
 
 /** The other accounts the events name, for the ledger's join. */
 export const SYSTEM_ACCOUNTS: readonly Account[] = [
+  { code: CASH_ACCOUNT, en: "Cash account", ar: "البنك" },
   { code: RELEASED_NOT_CLEARED, en: "Payments released, not yet cleared",
     ar: "مدفوعات صدرت ولم تتم تسويتها" },
   { code: INPUT_VAT_HELD, en: "Input VAT, held pending",

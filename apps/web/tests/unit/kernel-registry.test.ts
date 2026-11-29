@@ -39,7 +39,7 @@ const LABOUR_AREAS = ["labour.crews", "labour.papers", "labour.trades",
 
 /** The finance ledger (24aw): its five pages, in Reports. */
 const LEDGER_AREAS = ["ledger.journals", "ledger.chart", "ledger.trial",
-  "ledger.matrix", "ledger.periods"];
+  "ledger.matrix", "ledger.periods", "ledger.expense-map"];
 /** Supplier payables (suppliers, bills, payment batches, statement check). */
 const PAYABLES_AREAS = ["payables.suppliers", "payables.bills",
   "payables.payments", "payables.statement"];

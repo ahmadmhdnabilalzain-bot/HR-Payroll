@@ -6,6 +6,12 @@ import {
 } from "@payroll/engine";
 import { accountOf } from "./accounts";
 import {
+  whyNotMapAsk,
+  whyNotMapDecide,
+  type MapAsk,
+  type MapDecision,
+} from "./mapLog";
+import {
   statusesOf,
   waitingAsks,
   whyNotAsk,
@@ -61,18 +67,31 @@ interface Base {
 type PeriodStep = ({ kind: "period-ask" } & Omit<PeriodAsk, keyof Base>)
   | ({ kind: "period-decide" } & Omit<PeriodDecision, keyof Base>);
 
+/** A change to the expense category map, or its decision (mapLog.ts). */
+type MapStep = ({ kind: "map-ask" } & Omit<MapAsk, keyof Base>)
+  | ({ kind: "map-decide" } & Omit<MapDecision, keyof Base>);
+
+/** A claim signed off when the pay file was marked as paid (sealed). */
+export interface ClaimSeal {
+  id: string;
+  /** The claim in full, in fils (net and the VAT shown). */
+  gross: bigint;
+}
+
 export type LedgerEvent = Base & (
   /** The pay file of a month was marked as paid at the payroll provider. The
    * seal is the payroll journal as it stood then, so an account detail
    * changed later cannot change a journal that is already posted. */
-  | { kind: "paid"; run: string; seal: PayLineIn[] }
+  | { kind: "paid"; run: string; seal: PayLineIn[];
+    /** The claims signed off then: repaid with the run (Appendix B). */
+    claims?: ClaimSeal[] }
   /** A manual journal, prepared; it waits for a second person. */
   | ({ kind: "j-prepare" } & Draft)
   | { kind: "j-decide"; of: number; verdict: "sign" | "decline";
     note: string }
   /** A reversal of a posted journal, by its id. */
   | { kind: "reverse"; of: string; reason: string }
-  | PeriodStep);
+  | PeriodStep | MapStep);
 
 type Drop<E> = E extends LedgerEvent ? Omit<E, "seq"> : never;
 /** An event as the reducer takes it: who and when named, no seq yet. */
@@ -183,6 +202,9 @@ export function whyNot(log: readonly LedgerEvent[],
       e.reason);
     case "period-decide": return whyNotDecide(log, e.by, e.of,
       e.verdict, e.note);
+    case "map-ask": return whyNotMapAsk(log, e.changes, e.reason);
+    case "map-decide": return whyNotMapDecide(log, e.by, e.of, e.verdict,
+      e.note);
   }
 }
 
