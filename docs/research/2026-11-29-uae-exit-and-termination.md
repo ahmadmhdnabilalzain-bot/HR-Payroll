@@ -10,8 +10,8 @@ book / decline".
 
 | Tag | Source | Tier | Read |
 |---|---|---|---|
-| DL | Federal Decree-Law 33/2021, English text, https://uaelegislation.gov.ae/en/legislations/1541/download | primary | Arts 9, 39-53 re-read in full on 2026-11-29 |
-| ER | Cabinet Resolution 1/2022, English text, https://uaelegislation.gov.ae/en/legislations/1547/download | primary | Arts 8-9, 22-30 re-read in full on 2026-11-29 |
+| DL | Federal Decree-Law 33/2021, English text, https://uaelegislation.gov.ae/en/legislations/1541/download | primary | Arts 9, 39-53 printed and read on 2026-11-29 |
+| ER | Cabinet Resolution 1/2022, English text, https://uaelegislation.gov.ae/en/legislations/1547/download | primary | Arts 21-30 printed and read on 2026-11-29 (Art 19(2) and Art 31 are quoted from the 26 Nov extract) |
 | UAE-T | https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/terminating-employment-contracts (page says updated 12 Aug 2026) | government portal (MOHRE-sourced), secondary | full page |
 | UAE-E | https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/end-of-service-benefits-for-employees-in-the-private-sector (updated 15 Oct 2026) | government portal, secondary | full page |
 | UAE-D | https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/disciplinary-rules (updated 15 Oct 2026) | government portal, secondary | full page |
@@ -274,9 +274,15 @@ Added 2026-11-29 after a second pass.
   cancellation itself was not opened, so "no signed acknowledgement required
   for cancellation" stays NOT FOUND, not "confirmed absent". The
   settlement-then-cancellation order is the owner's ruling (24cc).
-- Unemployment insurance (ILOE), MOHRE news, 13 Dec 2023:
+- Unemployment insurance (ILOE), MOHRE news, 13 Dec 2023 (page opened in
+  full, tier 2, page modified 2026-11-27):
   https://mohre.gov.ae/en/media-center/news/13/12/2023/fines-to-be-imposed-on-workers-who-fail-to-comply-with-the-unemployment-insurance-scheme
-  and https://www.iloe.ae/ . "The compensation is paid for a maximum of three
+  (https://www.iloe.ae/ was read as a search excerpt only). The page also
+  says the claim needs "at least 12 consecutive months" of subscription,
+  that the right is forfeited if the person "cancels their residency and
+  leaves the country or joins a new job, within the processing period",
+  and that an unpaid scheme fine "will then be deducted from the employee's
+  salary or end-of-service benefits". "The compensation is paid for a maximum of three
   months from the date of unemployment for each claim, provided the employee
   in question was not terminated for disciplinary reasons, and has not
   voluntarily resigned." The insurer pays it, not the employer; claim rules

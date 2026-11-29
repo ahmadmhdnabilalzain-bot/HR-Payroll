@@ -35,8 +35,12 @@ export function SettleDocPanel(q: { settlement: SettlementView }) {
   const live = liveDoc(state, x.employeeId);
   const isHr = state.role === "hr" && !state.readOnly;
   const me = personFor(data, state.role);
+  // The notice comes from the ending on record (31 days for the seeded
+  // leaver), so the figures the document carries are the screen's own.
+  const noticeOnRecord = data.moves.endings().find((e) =>
+    e.employeeId === x.employeeId)?.noticeDays ?? 30;
   const [choice, setChoice] = useState<RouteChoice>({ route: "resignation",
-    period: "30", served: "30" });
+    period: String(noticeOnRecord), served: String(noticeOnRecord) });
   const ok = choiceOk(choice);
   const wage = data.papers.contractSalary(x.employeeId);
   const dues = state.otherDues[x.employeeId];

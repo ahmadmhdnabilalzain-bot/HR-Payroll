@@ -168,10 +168,9 @@ function linesFor(route: ExitRoute, left: number, allowance: Fils)
     case "closure":
     case "insolvency":
       // Neither Art 42(7)-(8) nor ER Art 25 says whether Art 43's
-      // allowance applies: shown for information, not in the total.
-      return [{ id: "allowance-closure", status: "needs-hr",
-        direction: "none", amount: allowance, inTotal: false,
-        basis: "DL Art 42(7)-(8), 43(3)" },
+      // allowance applies: no figure is given, only the question.
+      return [info("allowance-closure", "needs-hr",
+        "DL Art 42(7)-(8), 43(3)"),
       info("redundancy-pay", "not-computed", "not found in DL or ER"),
       info("ilo-insurance", "not-computed", "ILOE scheme"), ...common];
   }

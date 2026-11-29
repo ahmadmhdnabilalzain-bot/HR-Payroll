@@ -99,3 +99,17 @@ info) => {
     await expect(body).not.toContainText("191,702");
   }
 });
+
+test("the cancellation lock holds on the People leavers page too",
+  async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "role menu is an avatar");
+    await page.goto("/");
+    await asRole(page, /^HR/);
+    await go(page, "#/people/moves/leavers/emp-014");
+    await page.getByRole("tab", { name: "Checklist" }).click();
+    const visa = page.locator("main").locator("li",
+      { hasText: "Residence visa cancelled" });
+    await expect(visa).toContainText("Issue the settlement document");
+    await expect(visa.getByRole("button", { name: /Mark done/ }))
+      .toBeDisabled();
+  });

@@ -26,6 +26,7 @@ import { buildPdfBytes } from "../../src/pdf/engine/layout";
 import { registry } from "../../src/kernel/registry";
 import { EXIT_ROUTES, routeDues } from "@payroll/engine";
 import { pdfText } from "../helpers/pdf-text";
+import { withViewer } from "../../src/pdf/DownloadPdf";
 
 const src = buildDemoSource();
 const d = src.at({});
@@ -99,8 +100,8 @@ describe("routes", () => {
       expect(b.total).toBe(x.total);
       expect(b.lines.find((l) => l.id === "redundancy-pay")?.status)
         .toBe("not-computed");
-      expect(b.lines.find((l) => l.id === "allowance-closure")?.status)
-        .toBe("needs-hr");
+      expect(b.lines.find((l) => l.id === "allowance-closure"))
+        .toMatchObject({ status: "needs-hr", amount: null });
     }
   });
 
@@ -211,8 +212,24 @@ describe("the PDF and Hide amounts", () => {
   it("holds no figure while amounts are hidden", () => {
     const text = pdfText(buildPdfBytes({ ...signed(), hideAmounts: true }))
       .join("\n");
-    expect(text).not.toContain("191,702");
-    expect(text).not.toContain(String(x.gratuity / 100n));
+    for (const leak of ["191,702", "173,928", "17,774"]) {
+      expect(text, leak).not.toContain(leak);
+    }
+    expect(text).toContain(MONEY_MASK);
+  });
+
+  it("the shown file does hold the gratuity and the leave pay", () => {
+    const text = pdfText(buildPdfBytes(signed())).join("\n");
+    expect(text).toContain("173,928");
+    expect(text).toContain("17,774");
+  });
+
+  it("the IT role's file holds no figure, whatever the toggle says", () => {
+    const doc = withViewer(signed(), { hideAmounts: false, role: "it" });
+    const text = pdfText(buildPdfBytes(doc)).join("\n");
+    for (const leak of ["191,702", "173,928", "17,774"]) {
+      expect(text, leak).not.toContain(leak);
+    }
     expect(text).toContain(MONEY_MASK);
   });
 });

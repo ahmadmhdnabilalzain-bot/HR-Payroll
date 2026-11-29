@@ -40,6 +40,8 @@ export function settlementDocPdf(d: DemoData, doc: SettleDoc): PdfDoc {
     total: [t("exitdoc.pdfTotal"), "", "", { fils: doc.total }],
     align: ["start", "start", "start", "end"], money: [3] },
     paragraphs: [t("exitdoc.pdfDraftNote"), t("exitdoc.pdfAck"),
+      ...(doc.lines.some((l) => l.id === "allowance-due" ||
+        l.id === "allowance-owed") ? [t("exitdoc.assumed")] : []),
       ...(sign === null ? [t("exitdoc.pdfUnsigned")] : [])] }],
     ...(sign === null ? {} : { signers: [{
       name: sign.method === "typed" ? nm(doc.employeeId) : nm(sign.by),

@@ -4393,16 +4393,25 @@ letter or an amount is lawful; the steps stay "sign off / book / decline".
   tab "Settlement document" on `Pay > Exit` and on
   `Pay > Final settlements`). HR issues it from the computed settlement
   (gratuity, unused leave, HR's other dues, the route's lines); it is a
-  snapshot, so what is signed stays on record. The person signs it (a
-  typed name matching their record and a tick that they have read it),
-  or HR records the signed paper copy, or records that it was not
-  signed. Every step has Undo and writes an audit line with no amount in
+  snapshot, so what is signed stays on record. HR records the signed
+  paper copy, or records that it was not signed. The signing code for
+  the person themselves (a typed name matching their record and a tick
+  that they have read it) is built and tested, but it only shows when
+  the viewer is that person, and the panel sits on the Pay pages, so the
+  leaver cannot reach it in the demo: where the leaver signs is an open
+  owner decision (see the list). Every step has Undo and writes an audit line with no amount in
   it. A document whose figures later move is shown as out of date and is
   withdrawn and re-issued. The signature says the lines were read; it
   is not a payment receipt (the existing `settle:` receipt paper stays).
 - The cancellation step ("Residence visa cancelled" in the leaver's
-  checklist) is locked in the UI until the live document is signed, and
-  says why. Only that item is locked; the other steps are free.
+  checklist) is locked in the UI, inside the shared Checklist component
+  (so `Pay > Exit` and `People > Moves > Leavers` both keep it), until
+  the live document is signed, and says why. Only that item is locked.
+  There is no "record a termination" form: a route is chosen on the
+  document, and only the seeded leaver has a settlement figure. A person
+  whose ending was recorded in the session has none, so no document is
+  issued for them ("Not worked out"). No API endpoint was added for
+  `routeDues`.
 - Masks: amounts are drawn by `<Money/>` and as PDF `{ fils }` cells in
   a money column, so Hide amounts and the IT role mask the screen and
   the file; no message, toast, audit line or file name holds an amount.
@@ -4415,6 +4424,8 @@ letter or an amount is lawful; the steps stay "sign off / book / decline".
   probation (Art 9, 14 days), closure (Art 42(7)), insolvency or
   economic reasons (Art 42(8), ER 25). Gratuity and leave pay do not
   change with the route (Art 51 has no exception).
+- Closure and insolvency carry no figure at all: the allowance line is
+  "Needs HR decision" with no amount, because the text is silent.
 - Only these route lines are worked out: the warning allowance, the wage
   for the notice days not served (Art 43(3)), paid by the company when
   it ends the contract short, and in probation (Art 9(5)). An employee
@@ -4436,7 +4447,8 @@ letter or an amount is lawful; the steps stay "sign off / book / decline".
   the ADDED lists of `kernel-registry.test.ts`. E2E: `exit-settlement`,
   in the `resign` shard. Arabic: namespace `exitdoc`, parity with
   English, marked as authored by Claude, not natively reviewed.
-- OPEN OWNER DECISIONS: (1) the daily rate for the notice allowance:
+- OPEN OWNER DECISIONS: (0) where the leaver signs (a link, an
+  employee page, or on paper recorded by HR as now); (1) the daily rate for the notice allowance:
   the law gives no divisor; 30 is assumed (as for the gratuity day) and
   the screen says so; (2) whether the allowance may be deducted from an
   employee who leaves short; (3) whether notice pay applies on closure

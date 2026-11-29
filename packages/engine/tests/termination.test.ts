@@ -66,11 +66,11 @@ describe("routeDues", () => {
       "two-warnings", "reasoned-decision"]);
   });
 
-  it("closure and insolvency show the allowance without adding it", () => {
+  it("closure and insolvency ask HR and give no figure", () => {
     for (const route of ["closure", "insolvency"] as const) {
       const r = run(route, { noticeServedDays: 0 });
       expect(line(r, "allowance-closure")).toMatchObject({
-        status: "needs-hr", inTotal: false, amount: 3000000n });
+        status: "needs-hr", inTotal: false, amount: null });
       expect(line(r, "redundancy-pay")?.status).toBe("not-computed");
       expect(r.value.total).toBe(0n);
     }
