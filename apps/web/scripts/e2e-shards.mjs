@@ -48,6 +48,7 @@ const quick = [
   shard("resign", "quick", 10, spec("resign")),
   shard("ledger", "quick", 15, spec("ledger")),
   shard("payables", "quick", 15, spec("payables")),
+  shard("warnings", "quick", 15, spec("warnings")),
   shard("golden", "quick", 25, spec("golden-text"),
     { project: "desktop" }),
   shard("scenarios", "quick", 20, spec("scenario-month", "scenario-flows",
