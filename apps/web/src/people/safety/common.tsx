@@ -1,3 +1,4 @@
+import { useGranted } from "../../nav/useGranted";
 import { hrefOf } from "../../demo/route";
 import type { SafetyMark } from "../../demo/safety-state";
 import { useDemo } from "../../demo/state";
@@ -40,7 +41,8 @@ export type Safety = ReturnType<typeof useSafety>;
 /** HR and the General manager (the registry guards the same). */
 export function useAllowed(): boolean {
   const { state } = useDemo();
-  return state.role === "hr" || state.role === "gm";
+  const granted = useGranted();
+  return state.role === "hr" || state.role === "gm" || granted;
 }
 
 export type IncidentStatus = "open" | "action-taken" | "closed";

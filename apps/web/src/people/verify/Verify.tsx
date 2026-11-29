@@ -1,3 +1,4 @@
+import { useGranted } from "../../nav/useGranted";
 import { useDemo } from "../../demo/state";
 import { Outside } from "../../shell/Outside";
 import type { ViewProps } from "../../views";
@@ -15,8 +16,11 @@ import { Intake } from "./Intake";
 export function Verify(p: ViewProps) {
   const { state } = useDemo();
   const [screen, id] = p.rest;
+  const granted = useGranted();
   if (screen === "check") return <Check />;
-  if (state.role !== "hr" && state.role !== "gm") return <Outside />;
+  if (state.role !== "hr" && state.role !== "gm" && !granted) {
+    return <Outside />;
+  }
   switch (screen) {
     case "letters":
       return id === undefined ? <Codes /> : <CodeRecord id={id} />;

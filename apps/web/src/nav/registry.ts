@@ -4,7 +4,7 @@ import type { IconName } from "../ui/Icon";
 import { VIEWS } from "../views";
 import { ALL_AREAS } from "./areas";
 import { GROUPS } from "./groups";
-import { asSeat, grantsOpen, type Viewer } from "./seats";
+import { asSeat, grantsOpen, type GrantId, type Viewer } from "./seats";
 import type { Area, AreaRoute, Group, NavCtx, SectionId } from "./types";
 
 /** The bar per role (navigation map, section 1): fixed for a session. */
@@ -75,6 +75,30 @@ export function mayOpen(role: Viewer, r: AreaRoute): boolean {
   return a !== undefined && roleAllows(a, role);
 }
 
+/**
+ * True when one of the grants opens this path (the longest area route
+ * that starts it, as `mayOpen` finds it). Screens that check the role
+ * themselves let a grant in through this: the registry has already
+ * vetted the path, the screen only keeps its role-specific content.
+ */
+export function grantOpens(grants: readonly GrantId[], r: AreaRoute)
+  : boolean {
+  if (grants.length === 0) return false;
+  const path = keyOf(r);
+  let best: Area[] = [];
+  let len = 0;
+  for (const a of ALL_AREAS) {
+    if (a.status !== "live" || typeof a.route === "function") continue;
+    const k = keyOf(a.route);
+    if (k.length < 2 || k.length > path.length || k.length < len) continue;
+    if (!k.every((x, i) => path[i] === x)) continue;
+    if (k.length > len) best = [];
+    len = k.length;
+    best.push(a);
+  }
+  return best.some((a) => grantsOpen(grants, a.id));
+}
+
 export const WORD: Record<SectionId, MessageKey> = {
   home: "shell.navHome", people: "shell.navPeople", time: "shell.navTime",
   pay: "shell.navPay", reports: "shell.navReports", setup: "shell.navSetup",
@@ -127,6 +151,11 @@ const WORD_ORDER: readonly SectionId[] = ["home", "people", "time", "pay",
  */
 export function barFor(role: Viewer): SectionId[] {
   const seat = asSeat(role);
+  // No grants: the base role's bar, in its own order.
+  if (seat.grants.length === 0) {
+    return BAR[seat.role].filter((s) => s === "home" ||
+      areasFor(role, s).length > 0);
+  }
   const words = new Set<SectionId>(seat.readOnly === true ? ["home"]
     : BAR[seat.role]);
   if (seat.grants.length > 0) {

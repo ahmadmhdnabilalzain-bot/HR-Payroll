@@ -114,7 +114,7 @@ export const GRANTS: readonly Grant[] = [
       "acknowledgement and the audit trail.",
     areas: ["people.expiring", "people.doc-expiry", "people.compliance",
       "people.calendar", "people.emiratisation", "people.policies",
-      "people.training", "people.incidents", "people.gov-letters",
+      "people.training", "people.incidents",
       "reports.audit", "reports.inspection", "reports.safety-incidents",
       "reports.headcount", "reports.nationality", "reports.documents"],
     data: ["expiry feed", "regulated-role register (stub)",

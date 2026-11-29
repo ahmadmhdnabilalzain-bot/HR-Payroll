@@ -10,11 +10,19 @@ import routes from "./leak-routes.json" with { type: "json" };
  * each role may open (leak-routes.json, kept honest by the unit test
  * tests/unit/leak-routes.test.ts) at 1440 x 900.
  */
-const ROLES = ["hr", "gm", "manager", "employee", "it"] as const;
+const ROLES = ["hr", "gm", "manager", "employee", "it", "finance_officer",
+  "accountant", "pro_coordinator", "office_admin", "compliance_officer",
+  "fleet_manager", "recruiter", "branch_manager",
+  "auditor_readonly"] as const;
 type Role = (typeof ROLES)[number];
 const ROLE_NAME: Record<Role, RegExp> = {
   hr: /^HR manager/, gm: /^General manager/, manager: /^Team manager/,
   employee: /^Employee/, it: /^IT manager/,
+  finance_officer: /^Finance officer/, accountant: /^Accountant/,
+  pro_coordinator: /^PRO coordinator/, office_admin: /^Office admin/,
+  compliance_officer: /^Compliance officer/, fleet_manager: /^Fleet manager/,
+  recruiter: /^Recruiter/, branch_manager: /^Branch manager/,
+  auditor_readonly: /^Auditor/,
 };
 
 /** All text a viewer or a screen reader could read right now. */
@@ -86,7 +94,7 @@ async function openExplains(page: Page): Promise<string[]> {
 
 async function pickRole(page: Page, role: Role): Promise<void> {
   await page.getByRole("button", { name: /Signed in as/ }).click();
-  await page.getByRole("menuitemradio", { name: ROLE_NAME[role] })
+  await page.getByRole("menuitemradio", { name: ROLE_NAME[role] }).first()
     .click({ timeout: 5000 });
   const hide = page.getByRole("button", { name: /Hide amounts|Show amounts/ })
     .first();

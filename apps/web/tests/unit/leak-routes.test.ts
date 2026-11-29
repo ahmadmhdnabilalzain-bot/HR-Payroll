@@ -4,17 +4,27 @@ import { describe, expect, it } from "vitest";
 import { buildDemoData } from "../../src/demo/data/adapter";
 import { INITIAL, type Role } from "../../src/demo/state";
 import { areasFor, mayOpen, routeOf } from "../../src/nav/registry";
+import { GRANTS, type Seat } from "../../src/nav/seats";
 import { findMoney } from "../../src/ui/moneyScan";
 import { MONEY_MASK, maskMoney } from "../../src/ui/mask";
 
 const ROLES: readonly Role[] = ["hr", "gm", "manager", "employee", "it"];
+/** The base roles, then each seat (a grant on its base role). */
+const SEATS: { name: string; seat: Seat }[] = [
+  ...ROLES.map((r) => ({ name: r, seat: { role: r, grants: [] } as Seat })),
+  ...GRANTS.filter((g) => g.areas.length > 0 &&
+    g.id !== "chairman_readonly")
+    .map((g) => ({ name: g.id,
+      seat: { role: g.baseRole, grants: [g.id] } as Seat })),
+];
 const FILE = resolve(process.cwd(), "e2e/leak-routes.json");
 
 /** Every route a role may open: the registry's areas, plus a few
  * record pages that no area names, kept only if the guard lets in. */
-function routesOf(role: Role): string[] {
+function routesOf(role: Seat): string[] {
   const data = buildDemoData();
-  const c = { data, state: { ...INITIAL, role } };
+  const c = { data, state: { ...INITIAL, role: role.role,
+    seatGrants: role.grants } };
   const hash = (s: string, rest: string[] = []): string =>
     "#/" + [s, ...rest].join("/");
   const out = ["#/"];
@@ -35,7 +45,8 @@ function routesOf(role: Role): string[] {
 }
 
 describe("the route list the leak scan walks", () => {
-  const now = Object.fromEntries(ROLES.map((r) => [r, routesOf(r)]));
+  const now = Object.fromEntries(SEATS.map((x) => [x.name,
+    routesOf(x.seat)]));
 
   it("is up to date (LEAK_ROUTES_WRITE=1 rewrites e2e/leak-routes.json)",
     () => {

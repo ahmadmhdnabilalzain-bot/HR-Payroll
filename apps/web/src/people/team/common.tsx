@@ -1,3 +1,4 @@
+import { useGranted } from "../../nav/useGranted";
 import type { ReactNode } from "react";
 import type { DemoData } from "../../demo/data/types";
 import { hrefOf } from "../../demo/route";
@@ -8,7 +9,8 @@ import s from "./team.module.css";
 /** Team and Growth are for HR and the General manager (map section 7). */
 export function useAllowed(): boolean {
   const { state } = useDemo();
-  return state.role === "hr" || state.role === "gm";
+  const granted = useGranted();
+  return state.role === "hr" || state.role === "gm" || granted;
 }
 
 /**

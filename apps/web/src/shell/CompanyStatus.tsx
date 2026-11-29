@@ -96,12 +96,14 @@ function Board() {
   const gov = governmentLetterCounts(data, state);
   const attention = complianceRows(data, state).filter((r) =>
     r.attention).length;
+  const heldN = data.heldIds().length;
+  const held = `${String(heldN)} ${heldN === 1 ? "person" : "people"}`;
   const probation = data.people.people().filter((p) =>
     p.status === "probation").length;
   const areas: { name: string; lead: string; line: string }[] = [
     { name: "Pay run", lead: PHASE[runPhase(data, state)],
-      line: `Payday ${formatDayMonth(cal.payday, lang)}. Held back: ` +
-        `${String(data.heldIds().length)} people.` },
+      line: `Payday ${formatDayMonth(cal.payday, lang)}; ` +
+        `${held} held back.` },
     { name: "People", lead: `${String(heads.headcount)} on the payroll`,
       line: `${String(heads.uaeNationals)} UAE nationals; ` +
         `${String(probation)} on probation.` },
@@ -118,7 +120,7 @@ function Board() {
       `${String(gov.open)} government letters open.` },
     { name: "Compliance", lead: `${String(attention)} areas to check`,
       line: "From the compliance board; HR owns the follow-up." },
-    { name: "Decisions", lead: `${String(gm)} waiting on the General ` +
+    { name: "Decisions", lead: `${String(gm)} open for the General ` +
       "manager", line: "Decided by the General manager, not here." },
     { name: "Audit and controls", lead: `${String(trail.rows.length)} ` +
       "audit entries",

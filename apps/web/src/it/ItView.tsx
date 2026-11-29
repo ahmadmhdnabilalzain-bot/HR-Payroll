@@ -1,3 +1,4 @@
+import { useGranted } from "../nav/useGranted";
 import { useDemo } from "../demo/state";
 import { Outside } from "../time/Outside";
 import type { ViewProps } from "../views";
@@ -15,7 +16,9 @@ import { Stock } from "./Stock";
  */
 export function ItView(p: ViewProps) {
   const { state } = useDemo();
-  if (state.role !== "it" && state.role !== "hr" && state.role !== "gm") {
+  const granted = useGranted();
+  if (state.role !== "it" && state.role !== "hr" && state.role !== "gm" &&
+    !granted) {
     return <Outside />;
   }
   const [page, id] = p.rest;

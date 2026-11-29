@@ -28,7 +28,7 @@ export const SEAT_HOLDERS: readonly SeatHolder[] = [
     grants: ["office_admin"] },
   { id: "emp-024", job: "compliance-officer",
     grants: ["compliance_officer"] },
-  { id: "emp-016", job: "operations-manager",
+  { id: "emp-031", job: "systems-engineer",
     grants: ["fleet_manager"] },
   { id: "emp-029", job: "hr-officer", grants: ["recruiter"] },
   { id: "emp-003", job: "branch-manager", grants: ["branch_manager"] },
