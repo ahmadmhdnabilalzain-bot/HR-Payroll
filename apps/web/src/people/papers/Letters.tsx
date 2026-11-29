@@ -1,11 +1,9 @@
 import { switchLabel } from "../../demo/sign-in";
-import { useState } from "react";
 import { hrefOf } from "../../demo/route";
 import { useSwitchRole } from "../../demo/actions";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
 import {
-  ApprovalForm,
   FilterList,
   KeyValues,
   Paper,
@@ -18,30 +16,50 @@ import { NotFound } from "./Outside";
 import s from "./papers.module.css";
 import { Stack, Status } from "./Status";
 import { usePapers, type Papers } from "./usePapers";
-import { LETTER_KIND, LETTER_KINDS, LETTER_STATUS, VERB } from "./words";
+import { LETTER_KIND, LETTER_STATUS, VERB } from "./words";
 import { signTab } from "../esign/Sign";
+import { AskRecord } from "../../asks/AskRecord";
+import { askById } from "../../asks/model";
+import { personFor } from "../../demo/time-off";
 
 const LIST = hrefOf("people", "papers", "letters");
 
 /** P33: letters and salary certificates, and asking for one. */
 export function Letters() {
   const p = usePapers();
-  const [open, setOpen] = useState(false);
   const rows = letterRows(p.data, p.state);
-  const people = p.data.people.people().filter((x) => x.status !== "left" &&
-    x.status !== "joining");
   const gm = p.data.people.personas().gmId;
+  const me = personFor(p.data, p.state.role);
+  const person = p.data.people.person(me);
+  /** Sign off a catalogue letter's waiting step from the list. */
+  const signNext = (id: string): void => {
+    const a = askById(p.state, id);
+    const at = a?.progress.current;
+    if (a === null || at == null || at.personId !== me) return;
+    p.dispatch({ type: "ask-mark", mark: { askId: id, order: at.order,
+      verdict: "signed", by: me, name: person?.name.en ?? me,
+      title: person?.role.en ?? "", role: p.state.role,
+      on: p.data.signing.asOf, comment: null } });
+    p.toast.show("Signed off.", () => p.dispatch({ type: "ask-unmark",
+      askId: id }));
+  };
   return (
     <>
       <FilterList title="Letters"
-        lede="Salary certificates, no-objection and experience letters.
-          HR prepares them and the General manager signs."
+        lede="Every letter staff asked for. Each follows its chain in
+          Who signs what: the HR manager, and for some the General
+          manager after her."
         rows={rows} rowKey={(l) => l.id}
         searchText={(l) => `${LETTER_KIND[l.kind]} ${p.nameOf(l.employeeId)}
           ${l.purpose}`}
         rowHref={(l) => hrefOf("people", "papers", "letters", l.id)}
         avatar={(l) => ({ id: l.employeeId, name: p.nameOf(l.employeeId) })}
-        rowActions={(l) => (
+        rowActions={(l) => l.askId !== null ? (
+          <RowDecision open={l.status === "pending"}
+            mine={personFor(p.data, p.state.role) === l.signerId}
+            waitingFor={p.nameOf(l.signerId)}
+            yes={{ label: "Sign off", run: () => signNext(l.askId!) }} />
+        ) : (
           <RowDecision open={l.status === "pending"}
             mine={p.state.role === "gm"} waitingFor={p.nameOf(gm)}
             yes={{ label: "Sign and issue", run: () => p.record(l.id,
@@ -67,35 +85,9 @@ export function Letters() {
         ]}
         empty="No letters yet. Ask for one with the button above."
         actions={(
-          <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={() => setOpen(true)}>Request a letter</button>
+          <a className={`${b.btn} ${b.primary}`}
+            href={hrefOf("me", "ask")}>Open the request catalogue</a>
         )} />
-      <ApprovalForm key={p.state.nextPaper} open={open}
-        title="Request a letter" maker={p.nameOf(p.me)}
-        checker={p.nameOf(gm)} submitLabel="Send for signature"
-        onClose={() => setOpen(false)}
-        fields={[
-          { key: "who", label: "For", kind: "select", required: true,
-            options: people.map((x) => ({ value: x.id,
-              label: x.name[p.lang] })), initial: people[0]?.id ?? "" },
-          { key: "kind", label: "Letter", kind: "select", required: true,
-            options: LETTER_KINDS.map(([value, label]) =>
-              ({ value, label })), initial: "salary-certificate" },
-          { key: "purpose", label: "What it is for", kind: "text",
-            required: true, help: "For example: tenancy contract." },
-          { key: "to", label: "Addressed to", kind: "text",
-            initial: "To whom it may concern" },
-        ]}
-        onSubmit={(v) => {
-          const kind = LETTER_KINDS.find(([k]) => k === v["kind"]);
-          p.dispatch({ type: "letter-new", draft: {
-            kind: kind?.[0] ?? "salary-certificate",
-            employeeId: v["who"] ?? "", purpose: v["purpose"] ?? "",
-            addressee: v["to"] ?? "", requestedOn: p.data.papers.asOf,
-            checkerId: gm, by: p.me } });
-          p.toast.show("Letter sent for signature.");
-          return null;
-        }} />
     </>
   );
 }
@@ -152,6 +144,9 @@ export function LetterRecord(props: { id: string }) {
   const p = usePapers();
   const switchRole = useSwitchRole();
   const l = letterRows(p.data, p.state).find((x) => x.id === props.id);
+  if (l?.askId != null) {
+    return <AskRecord id={l.askId} back={{ label: "Letters", href: LIST }} />;
+  }
   if (l === undefined) {
     return <NotFound what="letter" back="Letters" href={LIST} />;
   }

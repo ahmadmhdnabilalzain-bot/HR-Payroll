@@ -22,10 +22,12 @@ test("staff-request-decision-and-undo", async ({ page }) => {
 test("letter-requested-then-signed-by-the-general-manager", async ({
   page }) => {
   await page.goto("/#/people/papers/letters");
-  await page.getByRole("button", { name: "Request a letter" }).click();
-  await page.getByLabel("What it is for").fill("Bank account opening");
-  await page.getByRole("button", { name: "Send for signature" }).click();
-  const row = page.getByRole("link", { name: /Aisha Al Marri/ });
+  // A letter is asked for in the catalogue: nobody picks who signs.
+  await page.getByRole("link", { name: "Open the request catalogue" }).click();
+  await expect(page.getByRole("heading", { level: 1,
+    name: "Request something" })).toBeVisible();
+  await page.goto("/#/people/papers/letters");
+  const row = page.getByRole("link", { name: /Hessa Al Mheiri/ });
   await expect(row).toBeVisible();
   await row.click();
   await expect(page.getByText("For signature").first()).toBeVisible();

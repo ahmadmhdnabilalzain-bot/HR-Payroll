@@ -25,6 +25,8 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.jobs": "Job titles and grades",
   "setup.documents": "Which papers each person needs",
   "setup.letters": "Letters HR sends, with their wording",
+  "setup.who-signs": "Who signs each letter and request, in order",
+  "setup.request-templates": "Request and letter templates HR can edit",
   "setup.checklists": "Steps for joining and leaving",
   "setup.kpis": "Goals a manager can set",
   "setup.rule-packs": "The rules pay follows, each with its source",

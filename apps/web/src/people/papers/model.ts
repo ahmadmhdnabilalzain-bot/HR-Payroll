@@ -1,4 +1,6 @@
+import { askRows, type AskState } from "../../asks/model";
 import type {
+  LetterKind,
   PaperLetter,
   PaperRequest,
   PaperStage,
@@ -71,14 +73,21 @@ export const requestIsOpen = (r: RequestRow): boolean =>
 
 // Letters --------------------------------------------------------------
 
-export type LetterStatus = "draft" | "pending" | "issued" | "withdrawn";
+const ASK_LETTER: Record<AskState, LetterStatus> = { waiting: "pending",
+  ready: "issued", returned: "returned", declined: "declined",
+  withdrawn: "withdrawn" };
+
+export type LetterStatus = "draft" | "pending" | "issued" | "withdrawn" |
+  "returned" | "declined";
 
 export interface LetterRow extends Omit<PaperLetter, "base"> {
   status: LetterStatus;
   step: PaperStep | null;
   isNew: boolean;
-  /** Who signs: the General manager. */
+  /** Who signs (the step waiting now, or the last to sign). */
   signerId: string;
+  /** A request from the catalogue: its chain and steps (asks/). */
+  askId: string | null;
 }
 
 export function letterRows(d: DemoData, s: DemoState): LetterRow[] {
@@ -87,8 +96,24 @@ export function letterRows(d: DemoData, s: DemoState): LetterRow[] {
     const step = stepOf(s, l.id);
     const { base: b, ...rest } = l;
     return { ...rest, status: (step?.status ?? b) as LetterStatus, step,
-      isNew, signerId: signer };
+      isNew, signerId: signer, askId: null };
   };
+  const asked = askRows(s).filter((a) => a.type !== "access")
+    .map((a): LetterRow => {
+      const p = a.progress;
+      const m = p.last;
+      return { id: a.id, kind: a.type as LetterKind,
+        employeeId: a.employeeId, requestedOn: a.sentOn,
+        purpose: a.choices.purpose ?? "", addressee: a.addressee,
+        reference: a.reference, monthlySalary: a.showsPay
+          ? d.papers.contractSalary(a.employeeId) : null,
+        status: ASK_LETTER[p.state],
+        step: m === null ? null : { status: ASK_LETTER[p.state], by: m.by,
+          role: m.role, on: m.on },
+        isNew: true, askId: a.id,
+        signerId: p.current?.personId ?? p.signed.at(-1)?.by ??
+          a.chain[0]?.personId ?? "" };
+    });
   const made = s.newLetters.map((l, i) => row({ id: l.id, kind: l.kind,
     employeeId: l.employeeId, requestedOn: l.requestedOn, base: "pending",
     purpose: l.purpose, addressee: l.addressee,
@@ -96,7 +121,8 @@ export function letterRows(d: DemoData, s: DemoState): LetterRow[] {
     monthlySalary: l.kind === "salary-certificate"
       ? d.papers.contractSalary(l.employeeId) : null }, true,
     l.checkerId));
-  return [...made, ...d.papers.letters().map((l) => row(l, false, gm))];
+  return [...asked, ...made,
+    ...d.papers.letters().map((l) => row(l, false, gm))];
 }
 
 export const letterIsOpen = (l: LetterRow): boolean =>
