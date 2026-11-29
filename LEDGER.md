@@ -1633,3 +1633,24 @@ agent re-fetches every VERIFIED quote in the 29 Nov research notes and reports
 mismatches. The advisor's earlier "confirmed" on the clock-in selfie meant
 only that it fits the product's own privacy decisions, not that it is lawful
 (register L01 to L04: needs counsel; off by default for real tenants).
+
+### 24t. No lawyer; the advisor is the legal gate (owner, 29 Nov)
+
+Owner: there will be no UAE lawyer; the advisor confirms legal questions.
+Operating rule: the advisor's verdict is the gate. "Needs counsel" is replaced
+by "advisor decision with the conservative design": for each such row the
+advisor picks the safest workable design (default off, explicit consent,
+minimisation, shorter retention, human decision, no automated effect, no
+claim), and the row is recorded with that choice and the reasons. Where the
+text read is silent, the advisor chooses between building behind an off flag or
+not building. Honest limits that stay in force: a model's verdict is not a
+legal opinion and does not bind a regulator or court; therefore (1) the product
+never states that it, or a client's use of it, is compliant or lawful; (2) the
+client contract and the product's configuration screens say the client decides
+its own legal settings and remains the controller of its data; (3) features
+carrying a residual legal risk ship off by default, with the risk written next
+to the switch; (4) the owner accepts the residual risk as a business decision
+(risk appetite is the owner's), recorded here as accepted on 29 Nov for rows
+decided by the advisor. The verifier agent's findings and any change in the law
+reopen rows. Register rows move from "needs counsel" to "advisor decision" with
+the chosen design.
