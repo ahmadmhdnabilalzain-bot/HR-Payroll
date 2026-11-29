@@ -1,5 +1,4 @@
 import {
-  buildDemoCompany,
   costBudget,
   meritPlan,
   workforcePlan,
@@ -7,6 +6,7 @@ import {
   type MeritPlan,
   type WorkforcePlan,
 } from "@payroll/demo-data";
+import { demoCompany } from "../../tenant/company";
 
 /**
  * The planning screens' data (a lazy chunk, beside the cost reports'):
@@ -21,7 +21,7 @@ export interface PlanningSource {
 }
 
 export function buildPlanningSource(): PlanningSource {
-  const c = buildDemoCompany();
+  const c = demoCompany();
   return { merit: meritPlan(c), workforce: workforcePlan(c),
     budget: costBudget(c) };
 }

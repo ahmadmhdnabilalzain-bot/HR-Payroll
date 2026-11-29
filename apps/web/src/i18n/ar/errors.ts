@@ -54,6 +54,8 @@ export const errors: ArOf<typeof en> = {
   SETTLEMENT_INPUT_REQUIRED: "أدخل بيانات الموظف المغادر.",
   COMPANY_WPS_SETTINGS_MISSING: "أضف رقم صاحب العمل في نظام حماية " +
     "الأجور ورمز توجيه البنك أولًا.",
+  COMPANY_SALARY_FILE_SETTINGS_MISSING: "أضف رقم صاحب العمل ورمز توجيه " +
+    "البنك أولًا.",
   EMPLOYEE_BANK_MISSING: "بعض الموظفين بلا بيانات بنكية.",
   SIF_GENERATION_FAILED: "تعذر إعداد ملف الرواتب.",
   ENGINE_REFUSED: "هذه الحالة غير مشمولة بعد، لذلك لم يُحسب شيء.",

@@ -1,5 +1,4 @@
 import {
-  buildDemoCompany,
   demoLabel,
   departmentText,
   displayDate,
@@ -28,6 +27,7 @@ import type {
   PayView,
   RunSlip,
 } from "../../pay/types";
+import { demoCompany } from "../../tenant/company";
 
 /**
  * WP6's half of the demo data (navigation map, section 7): the pay
@@ -255,5 +255,5 @@ export function payViewOf(c: DemoCompany): PayView {
 }
 
 export function buildPayView(): PayView {
-  return payViewOf(buildDemoCompany());
+  return payViewOf(demoCompany());
 }

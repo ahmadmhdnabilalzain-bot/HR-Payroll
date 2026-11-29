@@ -1,5 +1,4 @@
 import {
-  buildDemoCompany,
   draftDetail,
   draftProblem,
   draftTitle,
@@ -15,6 +14,7 @@ import {
   type SandboxResult,
   type SandboxRow,
 } from "@payroll/demo-data";
+import { demoCompany } from "../../tenant/company";
 
 export type { SandboxDraft, SandboxKind, SandboxLine, SandboxOptions,
   SandboxResult, SandboxRow };
@@ -32,6 +32,6 @@ export interface SandboxSource {
 }
 
 export function buildSandboxSource(): SandboxSource {
-  const c = buildDemoCompany();
+  const c = demoCompany();
   return { options: sandboxOptions(c), run: (d) => sandboxRun(c, d) };
 }

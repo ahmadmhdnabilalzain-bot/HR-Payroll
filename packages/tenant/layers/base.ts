@@ -30,6 +30,13 @@ export const BASE: LayerInput = {
       sites: "sites", salaryFile: "salary file",
       SalaryFile: "Salary file", fileFormat: "", staff: "staff",
     },
+    wordsAr: {
+      employer: "", theEmployer: "الشركة", TheEmployer: "الشركة",
+      payrollBank: "بنك الرواتب", ThePayrollBank: "بنك الرواتب",
+      payrollBankName: "", hq: "المقر الرئيسي", site: "موقع",
+      sites: "مواقع", salaryFile: "ملف الرواتب",
+      SalaryFile: "ملف الرواتب", fileFormat: "", staff: "الموظفون",
+    },
     modules: {},
     payroll: { wps: "unconfirmed", wageDueDate: "unconfirmed" },
     rulePacks: {},

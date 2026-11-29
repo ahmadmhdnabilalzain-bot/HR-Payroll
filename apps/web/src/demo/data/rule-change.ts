@@ -1,9 +1,9 @@
 import {
-  buildDemoCompany,
   ruleChangePreview,
   type RuleChangePreview,
   type RuleChangeRow,
 } from "@payroll/demo-data";
+import { demoCompany } from "../../tenant/company";
 
 export type { RuleChangePreview, RuleChangeRow };
 
@@ -18,5 +18,5 @@ export interface RuleChangeSource {
 }
 
 export function buildRuleChangeSource(): RuleChangeSource {
-  return { preview: ruleChangePreview(buildDemoCompany()) };
+  return { preview: ruleChangePreview(demoCompany()) };
 }

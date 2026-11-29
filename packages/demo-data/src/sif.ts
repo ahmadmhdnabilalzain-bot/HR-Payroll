@@ -6,7 +6,13 @@ import {
   validateSif,
 } from "@payroll/wps";
 import { DEMO_PERIOD, SIF_CREATED } from "./calendar";
-import type { DemoCompany, DemoEmployee, DemoPayRun, DemoSif } from "./types";
+import type {
+  DemoCompany,
+  DemoEmployee,
+  DemoPayRun,
+  DemoSif,
+  SalaryRoute,
+} from "./types";
 
 type Company = DemoCompany["company"];
 
@@ -17,7 +23,7 @@ type Company = DemoCompany["company"];
  * payslip without an IBAN is held out, with its reason.
  */
 export function buildSif(company: Company, employees: DemoEmployee[],
-  run: DemoPayRun): DemoSif {
+  run: DemoPayRun, route: SalaryRoute = "wps"): DemoSif {
   const byId = new Map(employees.map((e) => [e.id, e]));
   const rows = run.payslips.filter((s) => s.sif.included).map((s) => {
     const e = byId.get(s.employeeId)!;
@@ -29,7 +35,11 @@ export function buildSif(company: Company, employees: DemoEmployee[],
     createdDate: SIF_CREATED.date, createdTime: SIF_CREATED.time,
     month: { ...DEMO_PERIOD }, reference: "DEMO", employees: rows });
   const findings = validateSif(sif.text, defaultLayout, SIF_CREATED.date);
-  return { fileName: sif.fileName, text: sif.text, total: sif.total,
+  // The sample layout of a plain salary file is not named like a WPS
+  // file: same name, a plain extension.
+  const fileName = route === "wps" ? sif.fileName
+    : sif.fileName.replace(/\.SIF$/, ".txt");
+  return { fileName, text: sif.text, total: sif.total,
     recordCount: sif.lines.length, employees: rows.length, findings,
-    report: renderReport(findings, sif.fileName) };
+    report: renderReport(findings, fileName) };
 }

@@ -10,6 +10,7 @@ import { demoClockIso, nowMs } from "./model";
 import { FILE_DOWNLOADED } from "./RunBar";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import { ReconStep } from "../recon/ReconStep";
+import { fileFormat, paySub, readyText } from "../tenant/salary";
 import s from "./PayRun.module.css";
 
 /** When the file was downloaded in this visit (ms), if it was. */
@@ -45,7 +46,7 @@ export function PayStep() {
   return (
     <section aria-labelledby="step-title" className={s.step}>
       <h2 id="step-title" className={s.stepTitle}>{t("payrun.payTitle")}</h2>
-      <p className={s.stepSub}>{t("payrun.paySub")}</p>
+      <p className={s.stepSub}>{paySub(t)}</p>
 
       {/* The file as an object: what it is, the amount at display
           size, where it goes, and its state. Download is the row's
@@ -53,7 +54,8 @@ export function PayStep() {
       <div className={s.fileCard} data-ready={ready}>
         <span className={s.fileGlyph} aria-hidden="true">
           <Icon name="file" size={28} />
-          <span className={s.fileExt}>SIF</span>
+          {fileFormat() !== "" && (
+            <span className={s.fileExt}>{fileFormat()}</span>)}
         </span>
         <div className={s.fileCardText}>
           <p className={s.fileLabel}>{t("payrun.fileLabel")}</p>
@@ -71,7 +73,7 @@ export function PayStep() {
               : got !== null ? t("payrun.downloaded", { bank: f.bank,
                 time: formatTime(demoClockIso(got, f.dated, f.time),
                   lang) })
-                : t("payrun.ready", { bank: f.bank })}
+                : readyText(t, f.bank)}
           </p>
         </div>
       </div>

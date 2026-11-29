@@ -1,7 +1,6 @@
 import {
   applyIbanFix,
   approvalsInbox,
-  buildDemoCompany,
   costByDepartment,
   DEMO_AR_REVIEWED,
   DEMO_LABELS,
@@ -55,6 +54,7 @@ import type {
   Issue,
   Localized,
 } from "./types";
+import { demoCompany } from "../../tenant/company";
 
 /** A package label in both languages; unknown keys fail loudly. */
 function label(key: string): Localized {
@@ -192,7 +192,7 @@ export function withIbans(base: DemoCompany,
 }
 
 export function buildDemoSource(): DemoSource {
-  const base = buildDemoCompany();
+  const base = demoCompany();
   const cache = new Map<string, DemoData>();
   return {
     at: (ibans) => {
@@ -214,5 +214,5 @@ export function buildDemoSource(): DemoSource {
 
 /** One state for tests and tools: the company as built. */
 export function buildDemoData(): DemoData {
-  return adapt(buildDemoCompany());
+  return adapt(demoCompany());
 }

@@ -137,7 +137,9 @@ export const payrun: ArOf<typeof en> = {
   sentBackToast: "أُعيدت دورة الرواتب إلى الموارد البشرية.",
   allChecked: "كل البنود مُعلّمة كمراجَعة.",
   payTitle: "الصرف",
-  paySub: "ملف الرواتب لرفعه إلى البنك ضمن نظام حماية الأجور.",
+  paySub: "ملف الرواتب لرفعه إلى {payrollBank}.",
+  paySubWps: "ملف الرواتب لرفعه إلى {payrollBank} ضمن نظام حماية " +
+    "الأجور.",
   fileLabel: "ملف الرواتب",
   fileMeta: "{count} موظف · {bank} · بتاريخ {date}",
   downloaded: "تم التنزيل في {time}. ارفعه إلى {bank}؛ " +
@@ -146,6 +148,7 @@ export const payrun: ArOf<typeof en> = {
     "بتاريخ {date}",
   draft: "مسودة: يصبح الملف نهائيًا بعد توقيع المدير العام.",
   ready: "جاهز للرفع إلى {bank}.",
+  readyWps: "جاهز للرفع إلى {bank}.",
   download: "تنزيل ملف الرواتب",
   summaryPdf: "تنزيل الملخص بصيغة PDF",
   summaryTitle: "الملف باختصار",

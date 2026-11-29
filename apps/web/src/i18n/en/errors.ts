@@ -55,6 +55,8 @@ export const errors = {
   SETTLEMENT_INPUT_REQUIRED: "Enter the leaver's details.",
   COMPANY_WPS_SETTINGS_MISSING: "Add the company's WPS employer id and " +
     "bank routing code first.",
+  COMPANY_SALARY_FILE_SETTINGS_MISSING: "Add the company's employer id " +
+    "and bank routing code first.",
   EMPLOYEE_BANK_MISSING: "Some employees have no bank details.",
   SIF_GENERATION_FAILED: "The salary file could not be prepared.",
   ENGINE_REFUSED: "This case is not modelled yet, so nothing was " +

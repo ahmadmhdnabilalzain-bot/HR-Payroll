@@ -80,6 +80,9 @@ export const TenantConfigSchema = z.strictObject({
     subProfile: SubProfile.nullable(),
   }),
   words: Words,
+  /** The same words in Arabic (unreviewed: Arabic stays off until a
+   * native review, `identity.languages.secondaryEnabled`). */
+  wordsAr: Words,
   modules: z.record(z.string(), ModuleSwitch),
   payroll: z.strictObject({
     wps: WpsState,

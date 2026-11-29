@@ -17,6 +17,7 @@ import {
   PACKS,
   resolveLayers,
   resolvePack,
+  resolveSector,
   scanForSecrets,
   sha256,
   summarise,
@@ -299,6 +300,34 @@ describe("dry run", () => {
     expect(a.config).toEqual(base.config);
     expect(sha256(canonical(a.config as unknown as Json)))
       .toBe(sha256(canonical(base.config as unknown as Json)));
+  });
+});
+
+describe("sectors", () => {
+  it("set the salary-file route and the words (spec 2.2)", () => {
+    const by = (s: "bank" | "insurer" | "sme") => resolveSector(s);
+    expect(by("bank").payroll.wps).toBe("excluded");
+    expect(by("insurer").payroll.wps).toBe("unconfirmed");
+    expect(by("sme").payroll.wps).toBe("required");
+    expect(by("sme").words.fileFormat).toBe("SIF");
+    expect(by("bank").words.fileFormat).toBe("");
+    // The two senses of "bank": one for the bank, two for the others.
+    expect(by("bank").words.theEmployer).toBe(by("bank").words.payrollBank);
+    expect(by("insurer").words.theEmployer)
+      .not.toBe(by("insurer").words.payrollBank);
+  });
+
+  it("have Arabic words too, for every key", () => {
+    const c = resolveSector("bank");
+    expect(Object.keys(c.wordsAr).sort()).toEqual(Object.keys(c.words)
+      .sort());
+    expect(c.wordsAr.payrollBank).toBe("البنك");
+  });
+
+  it("never state the route as lawful (no claim in any layer)", () => {
+    const text = JSON.stringify([LAYERS["base@1"], LAYERS["sector-bank@1"],
+      LAYERS["sector-insurer@1"], LAYERS["sector-sme@1"]]);
+    expect(text).not.toMatch(/lawful|compliant|exempt|certified/i);
   });
 });
 

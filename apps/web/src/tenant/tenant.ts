@@ -44,6 +44,7 @@ export function setTenantConfig(c: TenantConfig | null): void {
 }
 
 export const words = (): Words => tenantConfig().words;
+export const wordsAr = (): Words => tenantConfig().wordsAr;
 
 /** `required`, `excluded` or `unconfirmed` (spec 2.5). */
 export const wps = (): WpsState => tenantConfig().payroll.wps;
@@ -52,7 +53,9 @@ export const wps = (): WpsState => tenantConfig().payroll.wps;
  * the SIF label and the settings page show for no other value. */
 export const wpsRequired = (): boolean => wps() === "required";
 
-/** Words for `t()` and for code: the tenant's, as `{name}` variables. */
-export function wordVars(): Readonly<Record<string, string>> {
-  return words();
+/** Words for `t()` and for code: the tenant's, as `{name}` variables,
+ * in the language of the text they fill. */
+export function wordVars(lang: "en" | "ar" = "en"):
+  Readonly<Record<string, string>> {
+  return lang === "ar" ? wordsAr() : words();
 }

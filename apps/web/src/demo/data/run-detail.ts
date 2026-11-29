@@ -1,5 +1,4 @@
 import {
-  buildDemoCompany,
   demoLabel,
   displayDate,
   duration,
@@ -27,6 +26,7 @@ import type {
   RunTotals,
   SalaryFile,
 } from "./run-types";
+import { demoCompany } from "../../tenant/company";
 
 /**
  * The pay run in detail, built from the same company state as the
@@ -220,7 +220,7 @@ export function detailOf(c: DemoCompany, prev: Map<string, Prev>)
 
 /** One detail per IBAN state, cached like the shared source. */
 export function buildRunSource(): RunSource {
-  const base = buildDemoCompany();
+  const base = demoCompany();
   const prev = september(base);
   const cache = new Map<string, RunDetail>();
   return {

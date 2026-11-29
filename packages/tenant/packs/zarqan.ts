@@ -30,6 +30,8 @@ export const ZARQAN: TenantPack = buildPack({
     },
     words: { employer: "Zarqan Demo Bank",
       payrollBankName: "Zarqan Demo Bank" },
+    wordsAr: { employer: "بنك زرقان التجريبي",
+      payrollBankName: "بنك زرقان التجريبي" },
     kind: "sandbox",
   },
   assets: {},

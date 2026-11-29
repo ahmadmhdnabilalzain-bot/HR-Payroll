@@ -1,7 +1,7 @@
 import { fils, formatAed, type Fils } from "@payroll/engine";
 import { displayDate } from "./display";
 import { pastMonthSlips } from "./pay";
-import type { DemoCompany, DemoEmployee } from "./types";
+import type { DemoCompany, DemoEmployee, SalaryRoute } from "./types";
 
 /**
  * Bank reconciliation data (FICTIONAL, deterministic): what the
@@ -96,8 +96,23 @@ export const OCT_CASES = {
   fee: "emp-006", returned: "emp-019", duplicate: "emp-010",
   late: "emp-021" } as const;
 
-const SIF_REF: Record<ReconPeriod, string> = { "2026-09": "SIF-SEP26",
-  "2026-10": "SIF-OCT26" };
+/** The reference of the salary file's control line, by route. */
+const FILE_REF: Record<SalaryRoute, Record<ReconPeriod, string>> = {
+  wps: { "2026-09": "SIF-SEP26", "2026-10": "SIF-OCT26" },
+  plain: { "2026-09": "SAL-SEP26", "2026-10": "SAL-OCT26" },
+};
+
+/**
+ * The bank's own words on its statement, by route. Only the words
+ * change with the route: the lines, the amounts and the dates do not.
+ */
+const STATEMENT_WORDS: Record<SalaryRoute, { fileTag: string;
+  creditTag: string; credit: string; fee: string }> = {
+  wps: { fileTag: "SIF", creditTag: "WPS", credit: "WPS CREDIT",
+    fee: "WPS FILE PROCESSING FEE" },
+  plain: { fileTag: "SFL", creditTag: "SCR", credit: "SALARY CREDIT",
+    fee: "SALARY FILE PROCESSING FEE" },
+};
 
 const personRef = (e: DemoEmployee): string => `PID${e.labourPersonId}`;
 
@@ -128,7 +143,8 @@ export function expectedItems(c: DemoCompany, period: ReconPeriod)
   const total = salary.reduce((n, x) => n + x.amount, 0n);
   const control: ExpectedItem = { id: "exp:file", kind: "salary-file",
     employeeId: null, name: "Salary file", iban: null,
-    ourRef: SIF_REF[period], amount: fils(total), due: "2026-10-29",
+    ourRef: FILE_REF[c.salaryRoute][period], amount: fils(total),
+    due: "2026-10-29",
     source: "Salary file total" };
   if (period === "2026-09") {
     return [{ ...control, due: "2026-09-28" }, ...salary];
@@ -177,19 +193,20 @@ export function buildStatement(c: DemoCompany, period: ReconPeriod)
   const paid = oct ? "2026-10-30" : "2026-09-29";
   const last = oct ? "2026-10-31" : "2026-09-30";
   const drafts: Draft[] = [];
+  const words = STATEMENT_WORDS[c.salaryRoute];
   const iban = (x: ExpectedItem): string => x.iban ?? "";
   drafts.push(line({ date: sent, valueDate: paid,
-    reference: refOf(sent, "SIF", 1), direction: "debit",
+    reference: refOf(sent, words.fileTag, 1), direction: "debit",
     amount: control.amount, ourRef: control.ourRef,
     narrative: `SALARY FILE ${control.ourRef} ${pad(salary.length, 2)} ` +
       "CREDITS" }));
   let n = 0;
   const confirm = (x: ExpectedItem, amount: Fils, extra = ""): Draft => {
     n += 1;
-    return line({ date: paid, reference: refOf(paid, "WPS", n),
+    return line({ date: paid, reference: refOf(paid, words.creditTag, n),
       direction: "credit", amount, memo: true, iban: iban(x),
-      ourRef: x.ourRef, narrative: `WPS CREDIT ${x.name.toUpperCase()} ` +
-        `${x.ourRef}${extra}` });
+      ourRef: x.ourRef, narrative: `${words.credit} ` +
+        `${x.name.toUpperCase()} ${x.ourRef}${extra}` });
   };
   for (const x of salary) {
     if (oct && x.employeeId === OCT_CASES.late) continue;
@@ -231,8 +248,7 @@ export function buildStatement(c: DemoCompany, period: ReconPeriod)
     drafts.push(bankLine(last, "PRO", 1, 185000n,
       "PAYMENT PRO SERVICES LLC VISA PROCESSING"));
     drafts.push(bankLine(last, "FEE", 1, 7500n, "ACCOUNT MAINTENANCE FEE"));
-    drafts.push(bankLine(last, "FEE", 2, 1500n,
-      "WPS FILE PROCESSING FEE"));
+    drafts.push(bankLine(last, "FEE", 2, 1500n, words.fee));
   } else {
     drafts.push(bankLine(last, "FEE", 1, 7500n, "ACCOUNT MAINTENANCE FEE"));
   }

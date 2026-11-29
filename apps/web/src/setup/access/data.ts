@@ -7,7 +7,6 @@ import {
   accessUserRows,
   APPROVAL_RULES,
   AS_OF,
-  buildDemoCompany,
   DATA_LOCATION,
   importSample,
   reportDate,
@@ -23,6 +22,7 @@ import {
   type SegregationCheck,
   accessWebhooks,
 } from "@payroll/demo-data";
+import { demoCompany } from "../../tenant/company";
 
 /**
  * Everything the Access, Connections and Data screens read, worked out
@@ -62,7 +62,7 @@ export interface AccessData {
 }
 
 export function buildAccessData(): AccessData {
-  const c = buildDemoCompany();
+  const c = demoCompany();
   const users = accessUserRows(c);
   const matrix = roleMatrix(c);
   const names = Object.fromEntries(c.employees.map((e) =>

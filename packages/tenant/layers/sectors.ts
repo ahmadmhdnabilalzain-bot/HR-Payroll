@@ -19,6 +19,10 @@ export const SECTOR_BANK: LayerInput = {
       payrollBank: "the bank", ThePayrollBank: "The bank",
       site: "branch", sites: "branches", fileFormat: "",
     },
+    wordsAr: {
+      theEmployer: "البنك", TheEmployer: "البنك", payrollBank: "البنك",
+      ThePayrollBank: "البنك", site: "فرع", sites: "فروع",
+    },
     payroll: { wps: "excluded", wageDueDate: "unconfirmed" },
     hr: { grades: { mode: "ladder", ladder: ["1", "2", "3", "4", "5",
       "6", "7", "8", "9", "10"] } },
@@ -37,6 +41,10 @@ export const SECTOR_INSURER: LayerInput = {
       payrollBank: "the payroll bank", ThePayrollBank: "The payroll bank",
       site: "office", sites: "offices", fileFormat: "",
     },
+    wordsAr: {
+      theEmployer: "شركة التأمين", TheEmployer: "شركة التأمين",
+      site: "مكتب", sites: "مكاتب",
+    },
     payroll: { wps: "unconfirmed", wageDueDate: "unconfirmed" },
     regulated: { enabled: true },
   },
@@ -53,6 +61,7 @@ export const SECTOR_SME: LayerInput = {
       payrollBank: "the payroll bank", ThePayrollBank: "The payroll bank",
       site: "site", sites: "sites", fileFormat: "SIF",
     },
+    wordsAr: { fileFormat: "SIF" },
     payroll: { wps: "required", wageDueDate: "applies" },
   },
 };
