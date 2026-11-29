@@ -2,7 +2,7 @@ import { fils } from "@payroll/engine";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
-import { formatDate } from "../../i18n/format";
+import { formatDate, formatNumber } from "../../i18n/format";
 import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
@@ -13,6 +13,11 @@ import { Basis, Page, Pill, Strip, useDo } from "../ui";
 import s from "../desk.module.css";
 import { planDoc } from "./doc";
 import { IDEA, plansOf, type PlanView } from "./model";
+
+/** A number of share units, written as a count ("1,550 units") so it
+ * is never read as an amount (the Hide amounts scan knows the word). */
+const units = (n: number): string =>
+  `${formatNumber(n, "en")} ${n === 1 ? "unit" : "units"}`;
 
 /**
  * `#/desk/equity`: each share plan the company runs, with who holds
@@ -74,7 +79,7 @@ function Plan(p: { x: PlanView }) {
         {" "}{String(x.plan.vestMonths)} months after{" "}
         {String(x.plan.cliffMonths)}.</p>
       <Strip items={[["Holders", x.holders.length], ["Units granted",
-        x.totalUnits], ["Units vested", x.totalVested],
+        units(x.totalUnits)], ["Units vested", units(x.totalVested)],
       ["Vested value", <Money key="v" value={x.totalValue} size="md" />]]} />
       <div className={s.tableWrap}>
         <table className={s.table} aria-label={`Holders: ${x.plan.name}`}>

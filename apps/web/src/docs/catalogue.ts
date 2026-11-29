@@ -123,6 +123,9 @@ function person(c: DocCtx, id: string) {
 
 function feedDoc(c: DocCtx, kind: DocKind, subject: string):
   DocRecord | null {
+  // A feed row that is no paper (an insurer's regulated role) has no
+  // document kind: it is on the expiry list, never in the finder.
+  if (!FEED_KINDS.includes(kind)) return null;
   const row = feedOf(c.d).find((r) => r.id === subject &&
     r.kind === kind);
   if (row === undefined) return null;
@@ -298,6 +301,7 @@ function adHocDoc(c: DocCtx, kind: DocKind, subject: string):
 /** One document by kind and subject, or null (not in the data). */
 export function resolveDoc(c: DocCtx, kind: DocKind, subject: string):
   DocRecord | null {
+  if (!(kind in KINDS)) return null;
   if (FEED_KINDS.includes(kind)) return feedDoc(c, kind, subject);
   if (kind === "payslip") return payslipDoc(c, subject);
   if (KINDS[kind].person === true) return personDoc(c, kind, subject);

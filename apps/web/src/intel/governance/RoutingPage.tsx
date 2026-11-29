@@ -82,8 +82,14 @@ function Step(p: { r: RouteRow; may: boolean }) {
       </div>
       <p className={s.muted}>Signs: {chain}. Waiting on{" "}
         {SIGN_ROLE_TEXT[role]} for {sample.waitingHours} hours.</p>
-      {verdict.kind === "ok" && <p>{name(verdict.holder)} can act. Nothing
-        to do.</p>}
+      {verdict.kind === "ok" && (
+        <>
+          <p>{name(verdict.holder)} can act. Nothing to do.</p>
+          <div className={s.row}>
+            <a className={`${b.btn} ${b.secondary}`}
+              href={hrefOf("setup", "who-signs")}>Open who signs what</a>
+          </div>
+        </>)}
       {verdict.kind === "reroute" && (
         <>
           <p>{name(verdict.from)} {TRIGGER_WORD[verdict.because]}. Route

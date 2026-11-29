@@ -7,13 +7,21 @@
 const AR = "\\u0660-\\u0669\\u06f0-\\u06f9";
 const D = `[\\d${AR}]`;
 
+/** A count of share units ("1,550 units"): plainly not an amount. */
+const UNITS = `(?![,\\u066c]${D}|[ \\t]units?(?![a-z]))`;
+
 const RULES: readonly [string, RegExp][] = [
   ["aed", new RegExp(`(?:AED|\\u062f\\.\\u0625|\\u062f\\u0631\\u0647\\u0645)` +
     `[\\s\\u00a0\\u202f]*[+\\u2212-]?${D}`, "g")],
+  // Not a figure that only sits before a mask: the masker writes "AED
+  // ••••••" for any long number (a plate "9 AED ••••••", a phone
+  // "+971 AED ••••••"), and the digits before it are the text's
+  // own, not an amount. A real "5,000 AED" has no mask after it.
   ["amount-aed-after", new RegExp(`(?<![\\w.,]|${D} )${D}[\\d,.${AR}]*` +
-    `[ \\u00a0\\u202f]*(?:AED|\\u062f\\.\\u0625)`, "g")],
+    `[ \\u00a0\\u202f]*(?:AED|\\u062f\\.\\u0625)(?![ \\u00a0\\u202f]*\u2022)`,
+  "g")],
   ["thousands", new RegExp(`(?<![\\d.,])${D}{1,3}(?:[,\\u066c]${D}{3})+` +
-    `(?:[.\\u066b]${D}+)?`, "g")],
+    `(?:[.\\u066b]${D}+)?${UNITS}`, "g")],
   // Not a rating ("4.50 out of 5") or a multiplier ("1.25x").
   ["decimal-2", new RegExp(`(?<![\\d.,])${D}{3,}\\.${D}{2}` +
     `(?![\\d%.]|x\\b|\\s*(?:out of|of 5|stars?|days?|hours?|h\\b))`, "g")],
@@ -23,7 +31,7 @@ const RULES: readonly [string, RegExp][] = [
     `[\\da-f]{4}[ \\t]|${D} )${D}{4,}` +
     // Nor a count of hours, minutes or days ("1026 h"): plainly time.
     `(?![\\w.,:/-]|%|[ \\t][\\da-f]{4}\\b|[ \\t][A-Z][a-z]|` +
-    `[ \\t](?:h|hrs?|hours?|minutes?|mins?|days?)\\b)`, "g")],
+    `[ \\t](?:h|hrs?|hours?|minutes?|mins?|days?|units?)\\b)`, "g")],
 ];
 
 /** A bare four-digit number that is plainly a year. */

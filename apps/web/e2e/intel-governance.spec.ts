@@ -206,7 +206,7 @@ test("latency hides small groups and the totals that would give them away",
   });
 
 test("the minimum group is a setting and moves the cells", async ({ page }) => {
-  await page.goto("/#/intel/settings");
+  await page.goto("/#/intel/governance-settings");
   const box = page.getByLabel(/Smallest group shown/);
   await box.fill("2");
   await page.locator("li", { has: box }).getByRole("button",

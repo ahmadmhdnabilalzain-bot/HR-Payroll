@@ -147,7 +147,7 @@ export const absence = {
     other: "{count} days unexplained, to decide" },
   rDeduct: "Deduction: {what}",
   rHold: "Salary on hold: {reason}",
-  rNotInFile: "Held out of the {salaryFile}: bank details",
+  rNotInFile: "Held out of the {salaryFile}: account details",
   rJoined: "Joined part-way: paid from {date}",
   rLeft: "Left part-way: paid to {date}",
   evRecord: "Leave record",

@@ -269,7 +269,7 @@ test("the dark theme and the page hold at a narrow width", async ({
   await page.setViewportSize({ width: 390, height: 800 });
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
-  await go(page, "#/intel");
+  await go(page, "#/intel/ops-settings");
   await expect(h1(page, "Insight and operations")).toBeVisible();
   const wide = await page.evaluate(() =>
     document.documentElement.scrollWidth > window.innerWidth + 1);
