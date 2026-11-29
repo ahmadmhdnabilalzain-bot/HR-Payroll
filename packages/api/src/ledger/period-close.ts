@@ -1,8 +1,10 @@
 import { canMovePeriod } from "@payroll/engine";
+import type { CompanyKey } from "../crypto/keyring";
 import { appendAudit } from "../audit/audit";
 import { CodedError } from "../coded-error";
 import type { Db } from "../db/db";
 import { logAction } from "./actions";
+import { assertMayClose } from "./close-gate";
 import type { Stamp } from "./grants";
 import { lockHead } from "./journal-post";
 import { applyPeriodMove, parsePeriod, statusOf } from "./periods";
@@ -49,7 +51,7 @@ export async function loadCloseRequest(tx: Db, companyId: string,
  * `approvePeriodClose`). The move is checked now and again at approval.
  */
 export async function requestPeriodClose(tx: Db, p: Principal, s: Stamp,
-  key: string, to: CloseTarget): Promise<string> {
+  key: string, to: CloseTarget, dataKey: CompanyKey): Promise<string> {
   assertGrant(p, "close-period");
   const { year, month } = parsePeriod(key);
   await lockHead(tx, p.companyId, p.entityId);
@@ -58,6 +60,7 @@ export async function requestPeriodClose(tx: Db, p: Principal, s: Stamp,
     throw new CodedError("PERIOD_MOVE",
       `A ${from} period cannot become ${to}`, { period: key });
   }
+  await assertMayClose(tx, dataKey, p, s.at, key);
   const id = s.newId();
   await tx.query(
     `INSERT INTO period_close_requests (id, company_id, entity_id,
@@ -80,7 +83,7 @@ export async function requestPeriodClose(tx: Db, p: Principal, s: Stamp,
  * again; the database refuses a move with no approved request.
  */
 export async function approvePeriodClose(tx: Db, p: Principal, s: Stamp,
-  requestId: string): Promise<void> {
+  requestId: string, dataKey: CompanyKey): Promise<void> {
   assertGrant(p, "close-period");
   assertStepUp(p);
   await lockHead(tx, p.companyId, p.entityId);
@@ -95,6 +98,8 @@ export async function approvePeriodClose(tx: Db, p: Principal, s: Stamp,
     throw new CodedError("SOD_REFUSED",
       "You asked for this close, so you cannot sign it off");
   }
+  // The checklist is read again now: it may have changed since the ask.
+  await assertMayClose(tx, dataKey, p, s.at, periodKey(r));
   await logAction(tx, { companyId: p.companyId, entityId: p.entityId,
     subjectType: SUBJECT, subjectId: r.id, action: "sign-off",
     userId: p.userId, at: s.at, newId: s.newId });

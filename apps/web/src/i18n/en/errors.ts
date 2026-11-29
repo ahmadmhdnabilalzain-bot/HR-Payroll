@@ -124,6 +124,11 @@ export const errors = {
   NOTHING_TO_SIGN_OFF: "There is nothing waiting to be signed off.",
   PERIOD_MOVE: "That period change is not allowed from its current " +
     "state.",
+  CLOSE_BLOCKED: "This period still has open items, so it cannot be " +
+    "closed yet. Open the close checklist to see them.",
+  PAYROLL_ENTITY_AMBIGUOUS: "This company has more than one active " +
+    "ledger entity, so the pay entry has no single place to post. Choose " +
+    "one entity for pay first.",
   PERIOD_CLOSED: "That period is closed.",
   PERIOD_SOFT_CLOSED: "That period is soft closed. A signed-off " +
     "exception is needed to post to it.",
@@ -272,6 +277,10 @@ export const errors = {
     "booked.",
   BILL_CURRENCY_NOT_BUILT: "Bills in that currency are not available " +
     "yet.",
+  TAX_CODE_MISMATCH: "A line's tax code does not fit its treatment, or it " +
+    "cannot be used on a purchase.",
+  BILL_IN_PAYMENT_BATCH: "This bill is in a payment proposal. Decline the " +
+    "proposal before reversing its entry.",
   BILL_ON_PAY_ACCOUNT: "A bill cannot be booked to a payroll account.",
   TAX_CODE_UNKNOWN: "That tax code is not known.",
   PRECEDING_BILL_INVALID: "The bill this one follows is not valid.",

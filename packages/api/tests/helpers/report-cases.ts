@@ -8,7 +8,8 @@ import { postSystemJournal, reverseSystemJournal } from
 import { prepareDraft } from "../../src/ledger/manual";
 import { payloadOf, writePostingEvent, type EventPayload } from
   "../../src/ledger/outbox";
-import { requestPeriodClose } from "../../src/ledger/period-close";
+import { approvePeriodClose, requestPeriodClose } from
+  "../../src/ledger/period-close";
 import { runPosting } from "../../src/ledger/posting-run";
 import { closeChecklist } from "../../src/ledger/reports/close";
 import {
@@ -465,7 +466,7 @@ export function reportCases(open: () => Promise<DbPair>): void {
           sourceId: "adj-1", lines: [dr("6120", 100n), cr("2010", 100n)] } }
       ));
       await maker.as((tx, p, s) => requestPeriodClose(tx, p, s, "2026-03",
-        "soft-closed"));
+        "soft-closed", companyKey(p.companyId)));
       const r = await rig.read(maker, (s) => closeChecklist(s, "2026-03"));
       expect(item(r, "waiting-drafts").count).toBe(1);
       expect(item(r, "waiting-closes").count).toBe(1);
@@ -490,6 +491,85 @@ export function reportCases(open: () => Promise<DbPair>): void {
         "2026-03"));
       expect(item(hidden, "clearing-wrong-side")).toMatchObject({
         count: null, status: "unavailable", blocks: false });
+    });
+
+    describe("a close reads the checklist (LEDGER 24bq)", () => {
+      const blocked = (id: string) => new RegExp(`CLOSE_BLOCKED.*${id}`);
+
+      it("is refused while an event waits to be booked, at the ask and at "
+        + "the sign-off", async () => {
+        const [a, b] = [await rig.reader("close-period"),
+          await rig.reader("close-period")];
+        const id = randomUUID();
+        await rig.w.admin.query(
+          `INSERT INTO pay_runs (id, company_id, year, month, status,
+             idempotency_key, request_hash, input_hash, snapshot_enc,
+             gross, employee_count, created_by, created_at)
+           VALUES ($1, $2, 2026, 3, 'approved', $3, $4, $4, 'x', 0, 1, $5,
+             $6)`, [id, COMPANY_A, `k-${id}`, "0".repeat(64), MAKER, AT]);
+        // Asked while clean, then an event arrives before the sign-off.
+        const req = await a.as((tx, p, s) => requestPeriodClose(tx, p, s,
+          "2026-03", "soft-closed", companyKey(p.companyId)));
+        await rig.w.as(COMPANY_A, USER_A, (tx) => writePostingEvent(tx,
+          theKey, { companyId: COMPANY_A, entityId: rig.w.entityId,
+            sourceType: "pay-run", sourceId: id, revision: 1,
+            event: "pay-run", entryDate: END, payload: payloadOf(HEADLINE),
+            preparedBy: MAKER, signedOffBy: CHECKER, at: AT,
+            newId: () => randomUUID() }));
+        await expect(b.as((tx, p, s) => approvePeriodClose(tx, p, s, req,
+          companyKey(p.companyId)), { mfa: true }))
+          .rejects.toThrow(blocked("unposted-events 1"));
+        await expect(a.as((tx, p, s) => requestPeriodClose(tx, p, s,
+          "2026-03", "soft-closed", companyKey(p.companyId))))
+          .rejects.toThrow(blocked("unposted-events 1"));
+        // Posted, the same sign-off goes through.
+        await rig.w.as(COMPANY_A, USER_A, (tx) => runPosting(tx, theKey,
+          stamp(AT), COMPANY_A, rig.w.entityId, USER_A));
+        await b.as((tx, p, s) => approvePeriodClose(tx, p, s, req,
+          companyKey(p.companyId)), { mfa: true });
+      });
+
+      it("is refused for an event that could not post", async () => {
+        await rig.w.admin.query(
+          "UPDATE ledger_accounts SET active = false WHERE code = '5020'");
+        await rig.payRun(HEADLINE);
+        const a = await rig.reader("close-period");
+        await expect(a.as((tx, p, s) => requestPeriodClose(tx, p, s,
+          "2026-03", "soft-closed", companyKey(p.companyId))))
+          .rejects.toThrow(blocked("posting-exceptions 1"));
+      });
+
+      it("sees a hidden clearing balance even without view-pay-cost",
+        async () => {
+          await rig.w.admin.query(
+            "UPDATE ledger_accounts SET wrong_side = 'block-close' "
+            + "WHERE code = '1090'");
+          await rig.post(900n, { lines: [dr("1090", 900n),
+            cr("5010", 900n)] });
+          const a = await rig.reader("close-period");
+          await expect(a.as((tx, p, s) => requestPeriodClose(tx, p, s,
+            "2026-03", "soft-closed", companyKey(p.companyId))))
+            .rejects.toThrow(blocked("clearing-wrong-side 1"));
+        });
+
+      it("is refused when a provision account differs from the books",
+        async () => {
+          await rig.post(700n, { lines: [dr("5210", 700n),
+            cr("2210", 700n)] });
+          const a = await rig.reader("close-period");
+          const err = await a.as((tx, p, s) => requestPeriodClose(tx, p,
+            s, "2026-03", "soft-closed", companyKey(p.companyId)))
+            .catch((e: Error) => e);
+          expect(String(err)).toMatch(blocked("provision-tie-out 1"));
+          expect(String(err)).not.toMatch(/700/);
+        });
+
+      it("lets a clean month through, soft then closed", async () => {
+        const a = await rig.reader("close-period");
+        const b = await rig.reader("close-period");
+        await closeMonth(a, b, "2026-03", "soft-closed");
+        await closeMonth(a, b, "2026-03", "closed");
+      });
     });
 
     it("a tax-coded line is counted for the VAT state, never filed",

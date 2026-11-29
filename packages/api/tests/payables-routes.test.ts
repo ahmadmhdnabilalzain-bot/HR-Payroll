@@ -473,13 +473,14 @@ describe("payables routes", () => {
       { code: "UNREADABLE_FIELD", severity: "error" }));
     const x = await as(s.hr, "POST", "/v1/payables/bills/from-xml", {
       entityId: entity, xml: XML("X-9").replace("200.00", "2,00.0") });
+    expect(x.status, x.text).toBe(201);
     expect(x.body.lines[0]).toMatchObject({ accountCode: "6120",
       taxCode: "UND", treatment: "undetermined" });
     expect(x.body.findings.map((q2: { code: string }) => q2.code))
       .toContain("UNREADABLE_FIELD");
     const rc = await bill({ number: "RC-1", ...sized(700),
-      lines: [line({ treatment: "reverse-charge", net: "700.00",
-        vat: "35.00" })] });
+      lines: [line({ treatment: "reverse-charge", taxCode: "RC",
+        net: "700.00", vat: "35.00" })] });
     expect(rc.body.findings.map((q2: { code: string }) => q2.code))
       .toContain("REVERSE_CHARGE_NOT_BUILT");
     const sub = await as(s.hr, "POST",
@@ -629,5 +630,93 @@ describe("payables routes", () => {
       "SELECT fields FROM document_reads WHERE id = $1", [r.body.readId]);
     expect(read!.fields.fields.number).toMatchObject({ mark: "check",
       confidence: 0.5 });
+  });
+
+  describe("tax checks and reversals (LEDGER 24bq)", () => {
+    const code = (r: { body: { error: { code: string } } }) =>
+      r.body.error.code;
+    const submit = (id: string, reason?: string) => as(s.hr, "POST",
+      `/v1/payables/bills/${id}/submit`,
+      reason === undefined ? {} : { overrideReason: reason });
+
+    it("a tax code must fit the line's treatment and a purchase",
+      async () => {
+        expect(code(await bill({ number: "TC-1", lines: [line({
+          taxCode: "ZR" })] }))).toBe("TAX_CODE_MISMATCH");
+        expect(code(await bill({ number: "TC-2", lines: [line({
+          treatment: "zero-rated" })] }))).toBe("TAX_CODE_MISMATCH");
+        await ctx.deps.db.query(
+          "UPDATE tax_codes SET active = false WHERE code = 'EX' AND " +
+          "company_id = $1", [s.companyId]);
+        expect(code(await bill({ number: "TC-3", lines: [line({
+          taxCode: "EX", treatment: "exempt", vat: "0.00" })] })))
+          .toBe("TAX_CODE_MISMATCH");
+        await ctx.deps.db.query(
+          "UPDATE tax_codes SET active = true WHERE code = 'EX' AND " +
+          "company_id = $1", [s.companyId]);
+        const ok = await bill({ number: "TC-4", lines: [line({
+          taxCode: "ZR", treatment: "zero-rated", vat: "0.00" })],
+        stated: { net: "1000.00", vat: "0.00", gross: "1000.00" } });
+        expect(ok.status, ok.text).toBe(201);
+      });
+
+    it("an undetermined tax line is refused at submit", async () => {
+      const b = await bill({ number: "UND-1", ...sized(500), lines: [line({
+        net: "500.00", vat: "25.00", taxCode: "UND",
+        treatment: "undetermined" })] });
+      expect(b.status, b.text).toBe(201);
+      const r = await submit(b.body.id as string, "I decide this later");
+      expect(code(r)).toBe("BILL_HAS_ERRORS");
+    });
+
+    it("VAT off the rate is refused unless a reason is given", async () => {
+      const wrong = { lines: [line({ net: "1000.00", vat: "500.00" })],
+        stated: { net: "1000.00", vat: "500.00", gross: "1500.00" } };
+      const b = await bill({ number: "VAT-1", ...wrong });
+      expect(b.status, b.text).toBe(201);
+      expect(code(await submit(b.body.id as string)))
+        .toBe("BILL_HAS_ERRORS");
+      const r = await submit(b.body.id as string, "Supplier charged a fee");
+      expect(r.status, r.text).toBe(200);
+      const [row] = await ctx.deps.db.query<{ dup_override_reason: string }>(
+        "SELECT dup_override_reason FROM bills WHERE id = $1",
+        [b.body.id]);
+      expect(row!.dup_override_reason).toBe("Supplier charged a fee");
+      expect((await decide(s.manager, r.body.approvalId, "reject")).status)
+        .toBe(200);
+    });
+
+    it("a reversed bill is no longer booked; a bill in a proposal blocks "
+      + "the reversal", async () => {
+      await give(s.hr, "post");
+      const b = await submitted({ number: "REV-1", ...sized(600) });
+      expect((await decide(s.manager, b.approvalId)).status).toBe(200);
+      expect((await runPosting()).body).toMatchObject({ posted: 1 });
+      const booked = await as(s.hr, "GET", `/v1/payables/bills/${b.id}`);
+      expect(booked.body.status).toBe("booked");
+      const journalId = booked.body.journalId as string;
+      const batch = await as(s.hr, "POST", "/v1/payables/payment-batches",
+        { entityId: entity, billIds: [b.id] });
+      expect(batch.status, batch.text).toBe(201);
+      const reverse = async () => {
+        const d = await as(s.hr, "POST", "/v1/ledger/journal-drafts",
+          { content: { kind: "reversal", entityId: entity, journalId } });
+        expect(d.status, d.text).toBe(201);
+        expect((await decide(s.manager, d.body.approvalId)).status)
+          .toBe(200);
+        return as(s.hr, "POST",
+          `/v1/ledger/journal-drafts/${d.body.id}/post`);
+      };
+      expect(code(await reverse())).toBe("BILL_IN_PAYMENT_BATCH");
+      expect((await decide(s.manager, batch.body.approvalId, "reject"))
+        .status).toBe(200);
+      const done = await reverse();
+      expect(done.status, done.text).toBe(200);
+      const after = await as(s.hr, "GET", `/v1/payables/bills/${b.id}`);
+      expect(after.body.status).toBe("reversed");
+      const again = await as(s.hr, "POST", "/v1/payables/payment-batches",
+        { entityId: entity, billIds: [b.id] });
+      expect(code(again)).toBe("BATCH_BILL_NOT_BOOKED");
+    });
   });
 });

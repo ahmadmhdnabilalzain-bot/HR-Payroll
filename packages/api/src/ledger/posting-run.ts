@@ -105,7 +105,9 @@ const MEMO: Partial<Record<PostingEventType, string>> = {
   "accrual-adjustment": "Actuarial difference",
   "payroll-accrual": "Payroll accrual",
   "prepayment-release": "Prepaid release",
-  "expense-accrual": "Expense accrual" };
+  "expense-accrual": "Expense accrual",
+  "salary-file-release": "Pay file released",
+  "statement-match": "Pay file matched to the statement" };
 
 const memoOf = (e: EventRow) => `${MEMO[e.event] ?? e.event} ${
   e.entry_date.slice(0, 7)}`;
@@ -144,6 +146,10 @@ async function check(tx: Db, p: Principal, s: Stamp, key: CompanyKey,
     detail: r.code === "UNBALANCED" || r.code === "NEGATIVE_TERM"
       ? "see the event" : r.detail };
   const accounts = await accountFacts(tx, p.companyId, p.entityId);
+  if (BILL_KINDS.includes(e.event) &&
+    r.lines.some((l) => l.taxCode === "UND")) {
+    return { code: "TAX_NOT_DECIDED", detail: "UND" };
+  }
   if (BILL_KINDS.includes(e.event)) {
     const pay = r.lines.map((l) => l.accountCode).filter((c) =>
       accounts.get(c)?.class === "pay-confidential");

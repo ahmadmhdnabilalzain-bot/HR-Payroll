@@ -1,6 +1,9 @@
 import {
   BUILTIN_RULES,
+  clearingEvent,
+  clearingRules,
   dryRun,
+  ledgerFils,
   SAMPLE_BILLS,
   type AccountFacts,
   type PostingEventInput,
@@ -68,6 +71,10 @@ export const SAMPLE_EVENTS: Record<PostingEventType, PostingEventInput> = {
       "schedule.vehicle-insurance": 200n,
       "schedule.government-fees": 100n,
       "schedule.professional-fees": 300n, "schedule.total": 2_100n } }] },
+  "salary-file-release": clearingEvent("salary-file-release",
+    ledgerFils(100_000n)),
+  "statement-match": clearingEvent("statement-match",
+    ledgerFils(100_000n)),
   bill: SAMPLE_BILLS.bill,
   "bill-credit-note": SAMPLE_BILLS["bill-credit-note"],
 };
@@ -114,7 +121,13 @@ export async function accountFacts(tx: Db, companyId: string,
  */
 export async function ensureBuiltinRules(tx: Db, companyId: string,
   entityId: string, userId: string, at: string): Promise<void> {
-  for (const r of BUILTIN_RULES) {
+  const [ent] = await tx.query<{ mode: "sub-ledger" | "books" }>(
+    `SELECT mode FROM ledger_entities WHERE company_id = $1 AND id = $2`,
+    [companyId, entityId]);
+  // The clearing rules name the mode's own cash account (1010 or 1095).
+  const rules = ent === undefined ? BUILTIN_RULES
+    : [...BUILTIN_RULES, ...clearingRules(ent.mode)];
+  for (const r of rules) {
     await tx.query(
       `INSERT INTO posting_rule_versions (company_id, entity_id, rule_id,
          version, event, definition, definition_hash, effective_from,

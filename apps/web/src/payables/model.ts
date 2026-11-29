@@ -120,6 +120,10 @@ export interface Batch {
   decideReason: string;
   paidBy: string | null;
   paidOn: string | null;
+  /** The payment account of each supplier (by IBAN) when the batch was
+   * signed off; payment stops if one has changed since (LEDGER 24bq).
+   * Absent on a batch signed off before this was kept. */
+  signedAccts?: Record<string, string>;
 }
 
 /** A debit line as the account statement shows it. */

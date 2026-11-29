@@ -20,6 +20,7 @@ import { PayablesView } from "../../src/payables/PayablesView";
 import { CheckView } from "../../src/payrun/flow/CheckView";
 import { ChainSetting } from "../../src/payrun/flow/ChainSetting";
 import { LifeCard } from "../../src/payrun/flow/LifeCard";
+import { ApproveStep } from "../../src/payrun/ApproveStep";
 import { financeHolder } from "../../src/payrun/flow/view";
 import { ToastProvider } from "../../src/ui/Toast";
 import { findMoney } from "../../src/ui/moneyScan";
@@ -278,4 +279,22 @@ describe("the chain setting and the file's life", () => {
       .toBeTruthy();
     expect(container.textContent).not.toContain("by the demo rule");
   });
+
+  it("takes the Undo away from the sign-off once the file is issued",
+    async () => {
+      const run = runApprovalId(d0)!;
+      const sign: Action = { type: "decide", id: run, verdict: "approve" };
+      show(<ApproveStep go={() => undefined} />, { role: "gm" }, [sign]);
+      expect(await screen.findByRole("button", { name: "Undo" },
+        { timeout: 4000 })).toBeTruthy();
+      cleanup();
+      const issue: Action = { type: "rf-issue", run, by: hr,
+        on: "2026-10-27", name: "salary.sif", people: 1, total: 1,
+        blockers: [] };
+      show(<ApproveStep go={() => undefined} />, { role: "gm" },
+        [sign, issue]);
+      await screen.findByRole("heading", { level: 2 },
+        { timeout: 4000 });
+      expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
+    });
 });

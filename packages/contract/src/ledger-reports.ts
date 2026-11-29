@@ -193,7 +193,7 @@ export const CHECK_STATUS_VALUES = ["ok", "attention", "unavailable",
 export const CHECK_ID_VALUES = ["unposted-events", "posting-exceptions",
   "waiting-drafts", "waiting-closes", "lock-exceptions",
   "clearing-wrong-side", "statement-lines", "vat-period",
-  "month-end-journals"] as const;
+  "month-end-journals", "provision-tie-out"] as const;
 export const VAT_STATE_VALUES = ["not-applicable", "no-vat-lines",
   "needs-input", "awaiting-fta-entry", "proposal-complete"] as const;
 

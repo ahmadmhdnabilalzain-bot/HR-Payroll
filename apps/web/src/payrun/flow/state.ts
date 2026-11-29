@@ -128,8 +128,8 @@ export function reduceRunFlow<S extends Host>(s: S, a: RunFlowAction): S {
         "approve", by: a.by, blockers: a.blockers, people: a.people,
       total: a.total });
       if (why !== null || name === "") return s;
-      return swap(s, { file: { by: a.by, on: a.on, name, people: a.people,
-        total: a.total } });
+      return swap(s, { file: { by: a.by, on: a.on, run: a.run, name,
+        people: a.people, total: a.total } });
     }
     case "rf-submit": {
       if (seat !== "hr") return s;

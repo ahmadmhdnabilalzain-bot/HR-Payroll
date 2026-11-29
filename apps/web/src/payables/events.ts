@@ -42,7 +42,9 @@ import {
  *   has no event for it, so the shape is this module's own: 2010 owed
  *   is cleared to 1090 "released, not yet cleared".
  * - `payment-cleared`: the account statement carries a line that matches
- *   the paid batch; 1090 moves to cash (1010).
+ *   the paid batch; 1090 moves to the cash account, which the ledger
+ *   names for its mode (1010 in B, 1095 in S: `cashAccount`); the
+ *   second argument of `ledgerEvents`, 1010 when left out.
  *
  * VAT recoverability is not decided here: the VAT goes to the "held
  * pending" account 1415, as the engine's bill rule does.
@@ -71,7 +73,8 @@ const dr = (account: string, amount: number): SuggestedLine =>
 const cr = (account: string, amount: number): SuggestedLine =>
   ({ account, debit: LEDGER_ZERO, credit: lf(amount) });
 
-export function ledgerEvents(p: PayablesState): LedgerEvent[] {
+export function ledgerEvents(p: PayablesState,
+  cash: string = CASH_ACCOUNT): LedgerEvent[] {
   const w = world(p);
   const out: LedgerEvent[] = [];
   for (const b of w.bills) {
@@ -109,7 +112,7 @@ export function ledgerEvents(p: PayablesState): LedgerEvent[] {
       .map((l) => l.date).sort().pop() ?? bt.paidOn;
     out.push({ kind: "payment-cleared", batchId: bt.id, ref: bt.ref,
       date: last, total: lf(total), statementLineIds: m.lineIds,
-      lines: [dr(RELEASED_NOT_CLEARED, total), cr(CASH_ACCOUNT, total)] });
+      lines: [dr(RELEASED_NOT_CLEARED, total), cr(cash, total)] });
   }
   return out;
 }

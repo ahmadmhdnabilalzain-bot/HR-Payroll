@@ -273,14 +273,28 @@ describe("close checklist", () => {
       count: 0 });
   });
 
-  it("an open item is attention, and only a wrong-side clearing blocks",
-    () => {
-      const items = buildChecklist(facts({ unpostedEvents: 2,
-        clearingWrongSide: 1 }));
-      expect(items.filter((i) => i.blocks).map((i) => i.id))
-        .toEqual(["clearing-wrong-side"]);
-      expect(items[0]).toMatchObject({ status: "attention", count: 2 });
-    });
+  it("an open item is attention; what stops a close blocks", () => {
+    const items = buildChecklist(facts({ unpostedEvents: 2,
+      clearingWrongSide: 1, waitingCloses: 1, lockExceptions: 1,
+      provisionDifferences: 1 }));
+    expect(items.filter((i) => i.blocks).map((i) => i.id).sort())
+      .toEqual(["clearing-wrong-side", "provision-tie-out",
+        "unposted-events"]);
+    expect(items[0]).toMatchObject({ status: "attention", count: 2 });
+  });
+
+  it("each blocking count blocks on its own, and zero never does", () => {
+    for (const k of ["unpostedEvents", "openExceptions",
+      "clearingWrongSide", "provisionDifferences"] as const) {
+      expect(buildChecklist(facts({ [k]: 1 })).some((i) => i.blocks))
+        .toBe(true);
+      expect(buildChecklist(facts({ [k]: 0 })).some((i) => i.blocks))
+        .toBe(false);
+    }
+    expect(buildChecklist(facts()).find((i) => i.id ===
+      "provision-tie-out")).toMatchObject({ status: "unavailable",
+      blocks: false });
+  });
 
   it("a hidden amount makes the wrong-side count unavailable", () => {
     const items = buildChecklist(facts({ clearingWrongSide: null }));

@@ -12,7 +12,7 @@ import { Iban, Id, IsoDate, Money, SAFE_TEXT, Timestamp, listOf, text }
  */
 
 export const BillStatus = z.enum(["draft", "submitted", "signed-off",
-  "declined", "booked"]);
+  "declined", "booked", "reversed"]);
 export type BillStatus = z.infer<typeof BillStatus>;
 
 /** What each state is called on screen (sign off, book, decline). */
@@ -22,6 +22,7 @@ export const BILL_STATUS_WORDS: Readonly<Record<BillStatus, string>> = {
   "signed-off": "Signed off, waiting to be booked",
   declined: "Declined",
   booked: "Booked",
+  reversed: "Reversed, no longer owed",
 };
 
 export const Bic = z.string().regex(/^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/);

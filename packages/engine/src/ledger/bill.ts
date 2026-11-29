@@ -64,12 +64,15 @@ export interface BillDraft {
   stated: { net: LedgerFils; vat: LedgerFils; gross: LedgerFils };
 }
 
+/** The tax code a line carries until a person decides its tax. */
+export const UNDECIDED_CODE = "UND";
+
 export type BillFindingCode =
   | "LINES_NOT_TOTAL" | "VAT_LINES_NOT_TOTAL" | "GROSS_NOT_NET_PLUS_VAT"
   | "VAT_OFF_RATE" | "VAT_ON_NON_STANDARD" | "TRN_SHAPE" | "NO_LINES"
   | "BAD_DATE" | "PARTICULARS_MISSING" | "UNCODED_LINE"
   | "FOREIGN_RATE_MISSING" | "DUE_BEFORE_ISSUE" | "REVERSE_CHARGE_NOT_BUILT"
-  | "UNREADABLE_FIELD";
+  | "UNREADABLE_FIELD" | "TAX_NOT_DECIDED";
 
 export interface BillFinding {
   code: BillFindingCode;
@@ -106,7 +109,8 @@ function arithmetic(d: BillDraft, out: BillFinding[]): void {
 }
 
 /** VAT once per document and treatment group, against the pack. */
-function vatAgainstPack(d: BillDraft, out: BillFinding[]): void {
+function vatAgainstPack(d: BillDraft, out: BillFinding[],
+  reasoned: boolean): void {
   const on = d.supplyDate ?? d.issueDate;
   if (on === null || !isValidIsoDate(on)) return;
   const groups = new Map<BillTreatment, { net: bigint; vat: bigint }>();
@@ -122,8 +126,12 @@ function vatAgainstPack(d: BillDraft, out: BillFinding[]): void {
     const found = checkDocumentVat({ treatment: treatment as never,
       net: fils(g.net), vat: fils(g.vat) }, on);
     for (const f of found) {
-      add(out, f.code === "VAT_ON_NON_STANDARD" ? "VAT_ON_NON_STANDARD"
-        : "VAT_OFF_RATE", f.severity, `lines[treatment=${treatment}]`);
+      // Standard VAT off the rate is an error, unless a reason is given
+      // (a second person then signs the bill with that reason in view).
+      const off = f.code !== "VAT_ON_NON_STANDARD";
+      add(out, off ? "VAT_OFF_RATE" : "VAT_ON_NON_STANDARD",
+        off && !reasoned ? "error" : f.severity,
+        `lines[treatment=${treatment}]`);
     }
   }
 }
@@ -163,10 +171,11 @@ function particulars(d: BillDraft, out: BillFinding[]):
  * against the pack, the supplier's TRN shape, particulars of the
  * document (ER 59, supplier side only), dates, coding.
  */
-export function checkBill(d: BillDraft): BillCheck {
+export function checkBill(d: BillDraft,
+  opts: { reason?: boolean } = {}): BillCheck {
   const findings: BillFinding[] = [];
   arithmetic(d, findings);
-  vatAgainstPack(d, findings);
+  vatAgainstPack(d, findings, opts.reason === true);
   for (const [path, v] of [["issueDate", d.issueDate],
     ["supplyDate", d.supplyDate], ["dueDate", d.dueDate]] as const) {
     if (v !== null && !isValidIsoDate(v)) add(findings, "BAD_DATE",
@@ -195,6 +204,10 @@ export function checkBill(d: BillDraft): BillCheck {
     if (l.treatment === "reverse-charge") {
       add(findings, "REVERSE_CHARGE_NOT_BUILT", "error",
         `lines[${i}].treatment`);
+    }
+    // A line whose tax is not decided never goes forward (LEDGER 24bq).
+    if (l.treatment === "undetermined" || l.taxCode === UNDECIDED_CODE) {
+      add(findings, "TAX_NOT_DECIDED", "error", `lines[${i}].taxCode`);
     }
     if (l.accountCode === null) {
       add(findings, "UNCODED_LINE", "warning", `lines[${i}].accountCode`);

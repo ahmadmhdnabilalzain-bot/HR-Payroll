@@ -17,7 +17,7 @@ export type CheckStatus = (typeof CHECK_STATUSES)[number];
 export const CHECK_IDS = ["unposted-events", "posting-exceptions",
   "waiting-drafts", "waiting-closes", "lock-exceptions",
   "clearing-wrong-side", "statement-lines", "vat-period",
-  "month-end-journals"] as const;
+  "month-end-journals", "provision-tie-out"] as const;
 export type CheckId = (typeof CHECK_IDS)[number];
 
 export interface CheckItem {
@@ -136,6 +136,9 @@ export interface CloseFacts {
   clearingWrongSide: number | null;
   /** Unreconciled statement lines; null when no store holds them. */
   statementLines: number | null;
+  /** Provision accounts whose ledger balance differs from the booked
+   * month-end closing; null when the reader cannot compute it. */
+  provisionDifferences?: number | null;
   vat: VatState;
 }
 
@@ -148,7 +151,7 @@ function count(id: CheckId, n: number, detail: string,
 const unavailable = (id: CheckId, detail: string): CheckItem =>
   ({ id, status: "unavailable", count: null, detail, blocks: false });
 
-/** The nine items, in the order a person works through them. */
+/** The ten items, in the order a person works through them. */
 export function buildChecklist(f: CloseFacts): CheckItem[] {
   const wrong: CheckItem = f.clearingWrongSide === null
     ? unavailable("clearing-wrong-side", "A hidden amount decides this; " +
@@ -173,9 +176,9 @@ export function buildChecklist(f: CloseFacts): CheckItem[] {
         : "The engine's proposal still lacks input", blocks: false };
   return [
     count("unposted-events", f.unpostedEvents,
-      "Signed-off events are waiting to be booked"),
+      "Signed-off events are waiting to be booked", true),
     count("posting-exceptions", f.openExceptions,
-      "Events that could not be booked are waiting for a fix"),
+      "Events that could not be booked are waiting for a fix", true),
     count("waiting-drafts", f.waitingDrafts,
       "Manual journals are waiting for a sign-off or to be booked"),
     count("waiting-closes", f.waitingCloses,
@@ -185,5 +188,11 @@ export function buildChecklist(f: CloseFacts): CheckItem[] {
     wrong, lines, vat,
     unavailable("month-end-journals", "Accruals and depreciation runs " +
       "are not built yet; nothing here says they were done"),
+    f.provisionDifferences === undefined || f.provisionDifferences === null
+      ? unavailable("provision-tie-out", "The provision tie-out is read " +
+        "where the company key is held; a close checks it")
+      : count("provision-tie-out", f.provisionDifferences,
+        "A provision account differs from the booked month-end closing",
+        true),
   ];
 }

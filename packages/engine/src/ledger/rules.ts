@@ -28,6 +28,9 @@ export const POSTING_TERMS = [
   "schedule.software", "schedule.medical-insurance",
   "schedule.vehicle-insurance", "schedule.government-fees",
   "schedule.professional-fees", "schedule.total",
+  // The pay file's clearing steps (LEDGER 24bq): what was owed, what
+  // was released and not yet cleared, and the cash side.
+  "release.owed", "release.cleared", "release.cash",
 ] as const;
 export type PostingTerm = (typeof POSTING_TERMS)[number];
 
@@ -41,8 +44,9 @@ export const PAY_EVENTS = ["pay-run", "pay-run-correction",
 /** Supplier bills and credit notes (finance slice B). */
 export const BILL_EVENTS = ["bill", "bill-credit-note"] as const;
 export const POSTING_EVENTS = [...PAY_EVENTS, ...BILL_EVENTS,
-  "accrual-run", "accrual-adjustment", "payroll-accrual",
-  "prepayment-release", "expense-accrual"] as const;
+  "salary-file-release", "statement-match", "accrual-run",
+  "accrual-adjustment", "payroll-accrual", "prepayment-release",
+  "expense-accrual"] as const;
 export type PostingEventType = (typeof POSTING_EVENTS)[number];
 
 export const isBillEvent = (e: PostingEventType): boolean =>
@@ -54,7 +58,7 @@ export const isBillEvent = (e: PostingEventType): boolean =>
  * pay (Appendix A names 2140 and 2130 as run totals). Nothing else.
  */
 export const OPEN_RUN_TOTAL_TERMS: readonly PostingTerm[] = [
-  "social.security"];
+  "social.security", "release.cleared", "release.cash"];
 
 /** A term that carries no pay: the dry run does not class its account. */
 export const isPayTerm = (t: PostingTerm): boolean =>

@@ -265,7 +265,9 @@ export function reducePayables<S extends Host>(s: S, a: PayablesAction): S {
       return set({ batches: swap(p.batches, a.id, (x) => ({ ...x,
         state: a.verdict === "sign-off" ? "signed-off" : "declined",
         decidedBy: a.by, decidedOn: a.on,
-        decideReason: clean(a.reason, 300) })) });
+        decideReason: clean(a.reason, 300),
+        ...(a.verdict === "sign-off" ? { signedAccts: acctsOf(w, b) }
+          : {}) })) });
     }
     case "pay-batch-undo": {
       const b = p.batches.find((x) => x.id === a.id);
@@ -274,9 +276,12 @@ export function reducePayables<S extends Host>(s: S, a: PayablesAction): S {
       const taken = b.state === "declined" && b.billIds.some((id) =>
         holdingBatch(w, id) !== undefined);
       if (taken) return s;
-      return set({ batches: swap(p.batches, a.id, (x) => ({ ...x,
-        state: "waiting", decidedBy: null, decidedOn: null,
-        decideReason: "" })) });
+      return set({ batches: swap(p.batches, a.id, (x) => {
+        const back = { ...x, state: "waiting" as const, decidedBy: null,
+          decidedOn: null, decideReason: "" };
+        delete back.signedAccts;
+        return back;
+      }) });
     }
     case "pay-batch-paid": {
       const b = p.batches.find((x) => x.id === a.id);
@@ -307,9 +312,25 @@ export function stoppedBy(w: ReturnType<typeof world>, b: Batch):
     const bill = w.bills.find((x) => x.id === id);
     if (bill === undefined) return id;
     if (pendingChange(w, bill.supplierId) !== undefined) return id;
-    if (bankOf(w, bill.supplierId) === null) return id;
+    const now = bankOf(w, bill.supplierId);
+    if (now === null) return id;
+    // The account the signer saw is the account that is paid.
+    const seen = b.signedAccts?.[bill.supplierId];
+    if (seen !== undefined && seen !== now.iban) return id;
   }
   return null;
+}
+
+/** Each supplier's payment account (IBAN) as the signer sees it now. */
+function acctsOf(w: ReturnType<typeof world>, b: Batch)
+  : Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const id of b.billIds) {
+    const sup = w.bills.find((x) => x.id === id)?.supplierId;
+    const now = sup === undefined ? null : bankOf(w, sup);
+    if (sup !== undefined && now !== null) out[sup] = now.iban;
+  }
+  return out;
 }
 
 export { PAYABLES_INITIAL, batchOf };

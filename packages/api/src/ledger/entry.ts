@@ -8,6 +8,7 @@ import { canonicalJson, sha256Hex } from "../audit/canonical";
 import { CodedError } from "../coded-error";
 import type { Db } from "../db/db";
 import { actionsOn, logAction } from "./actions";
+import { assertBillReversible, markBillReversed } from "./bill-link";
 import type { Stamp } from "./grants";
 import { insertJournal, lockHead } from "./journal-post";
 import { insertReversal, loadJournal } from "./journal-reverse";
@@ -188,6 +189,7 @@ export async function postManual(tx: Db, p: Principal, s: Stamp,
     if (header.entity_id !== p.entityId) {
       throw new CodedError("ENTITY_MISMATCH", "Wrong entity");
     }
+    await assertBillReversible(tx, p.companyId, c.journalId);
     const at = await place(tx, p, s, "reversal", header.posting_date,
       c.journalId);
     exceptionId = at.exceptionId;
@@ -195,6 +197,7 @@ export async function postManual(tx: Db, p: Principal, s: Stamp,
       { origin: "manual", postingDate: at.postingDate,
         originalPeriod: at.originalPeriod, memo: c.memo ?? null,
         ...people });
+    await markBillReversed(tx, p, s, c.journalId);
   }
   if (exceptionId !== null) {
     await useException(tx, p, s, exceptionId, posted.id);

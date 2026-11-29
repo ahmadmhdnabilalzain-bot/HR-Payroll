@@ -5,13 +5,15 @@ import { buildDemoSource } from "../../src/demo/data/adapter";
 import { buildExtrasSource } from "../../src/demo/data/payroll-extras";
 import { buildPayView } from "../../src/demo/data/pay";
 import { runApprovalId } from "../../src/demo/derive";
-import { INITIAL, reduce, type Action, type DemoState, type Role }
+import { decisionLocked, INITIAL, reduce, type Action, type DemoState,
+  type Role }
   from "../../src/demo/state";
 import { personFor } from "../../src/demo/time-off";
 import { inboxNotes, inboxTasks } from "../../src/home/inbox/model";
 import { ledgerFils } from "@payroll/engine";
 import { buildLedger, closeBlocker, trialOf, type Ledger }
   from "../../src/ledger/derive";
+import { matrixOf } from "../../src/ledger/matrix";
 import { payLinesOf, sourcesOf } from "../../src/ledger/sources";
 import { ledgerNotes, ledgerTasks } from "../../src/ledger/notes";
 import { waitingJournals, type LedgerDraftEvent } from "../../src/ledger/state";
@@ -123,11 +125,55 @@ describe("the pay run signed off posts the payroll journal", () => {
     expect(String(tb.totals.debit)).toBe("93868094");
   });
 
-  it("goes when the sign-off is taken back, and so does what hangs on it",
+  it("goes when the sign-off is taken back before the file is issued",
     () => {
-      const back = run(s, paid, { type: "undecide", id: runId });
+      const back = run(s, sign, { type: "undecide", id: runId });
       expect(ledgerOf(back).journals).toEqual([]);
     });
+
+  it("stays once the file is issued: no Undo, no flip, journals kept",
+    () => {
+      const signed = run(s, sign);
+      const issuedFile = { ...signed, runFlow: { ...signed.runFlow,
+        file: { by: hr, on: "2026-10-27", run: runId, name: "f.sif",
+          people: 1, total: 1 } } };
+      const before = ledgerOf(issuedFile).journals;
+      expect(before.length).toBeGreaterThan(0);
+      expect(decisionLocked(issuedFile, runId)).toBe(true);
+      for (const a of [{ type: "undecide", id: runId },
+        { type: "decide", id: runId, verdict: "decline" }] as Action[]) {
+        const after = run(issuedFile, a);
+        expect(after.decided[runId]).toBe("approve");
+        expect(ledgerOf(after).journals).toEqual(before);
+      }
+    });
+
+  it("stays once the books mark the issued file paid", () => {
+    const signed = run(s, sign);
+    const issuedFile = { ...signed, runFlow: { ...signed.runFlow,
+      file: { by: hr, on: "2026-10-27", run: runId, name: "f.sif",
+        people: 1, total: 1 } } };
+    const back = run(issuedFile, paid, { type: "undecide", id: runId });
+    expect(back.decided[runId]).toBe("approve");
+    expect(ledgerOf(back).journals.length).toBeGreaterThan(0);
+  });
+
+  it("freezes no other decision when a paid entry stands", () => {
+    const other = run(s, paid, { type: "decide", id: "other",
+      verdict: "approve" }, { type: "undecide", id: "other" });
+    expect(other.decided.other).toBeUndefined();
+  });
+
+  it("locks only the run's own decision once the file is issued", () => {
+    const signed = run(s, sign, { type: "decide", id: "other",
+      verdict: "approve" });
+    const issuedFile = { ...signed, runFlow: { ...signed.runFlow,
+      file: { by: hr, on: "2026-10-27", run: runId, name: "f.sif",
+        people: 1, total: 1 } } };
+    expect(decisionLocked(issuedFile, "other")).toBe(false);
+    expect(run(issuedFile, { type: "undecide", id: "other" })
+      .decided.other).toBeUndefined();
+  });
 
   it("tells HR on To-do to mark the file as paid, with no amount", () => {
     // Only once the file's result is recorded (the pay run's own steps
@@ -188,6 +234,23 @@ describe("the salary file marked as paid, and the statement", () => {
       expect(l2.standing.find((r) => r.event === "stmt-match")?.waiting)
         .toBe("file-differs");
     });
+
+  it("posts what the posting matrix and the engine's rules say", () => {
+    const l2 = ledgerOf(run(s1, load));
+    for (const [id, event, mode] of [["auto:file:2026-10", "salary-file",
+      "S"], ["auto:stmt:2026-10", "stmt-match", "S"]] as const) {
+      const row = matrixOf(mode).find((r) => r.event === event)!;
+      const j = l2.byId.get(id)!;
+      expect(j.lines.map((y) => [y.account, y.debit > 0n ? "debit"
+        : "credit"])).toEqual(row.lines.map((y) => [y.account, y.side]));
+      expect(j.number.startsWith(row.series)).toBe(true);
+      expect(j.ruleId).toBe(row.ruleId);
+    }
+    expect(matrixOf("B").find((r) => r.event === "stmt-match")!
+      .lines[1]!.account).toBe("1010");
+    expect(matrixOf("S").find((r) => r.event === "stmt-match")!
+      .lines[1]!.account).toBe("1095");
+  });
 
   it("uses account 1010 where the tenant keeps books itself", () => {
     const l = buildLedger({ ...sourcesOf(d0, s1, x, pay), mode: "B" });
