@@ -86,6 +86,7 @@ describe("boundaries", () => {
       "src/reports/cost/source.ts",
       "src/reports/planning/source.ts",
       "src/pay/variable/source.ts",
+      "src/absence/engine.ts",
       "src/payfx/engine.ts",
       "src/reports/more/source.ts",
       "src/pay/more/source.ts",

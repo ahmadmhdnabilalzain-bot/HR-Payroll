@@ -3,6 +3,7 @@ import { approvalBlockedBy } from "../../demo/derive";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { useRunDetail } from "../../demo/useRunDetail";
+import { DecideFirst, usePayImpact } from "../../absence/PayImpact";
 import { formatList } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
@@ -20,7 +21,8 @@ const go = (c: GateCheck): string => {
 /** R15: what must hold before pay goes out, each pass or stop. */
 export function Checks() {
   const { data, state } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
+  const impact = usePayImpact();
   const d = useRunDetail();
   const x = useExtras();
   const pay = usePay();
@@ -33,10 +35,17 @@ export function Checks() {
     correctionsBooked: pay.corrections.length, nextRun: pay.nextRun,
     contracts: x.contracts, holds: state.salaryHolds.length,
     list: (names) => formatList(names, lang),
+    notFull: { people: impact.rows.length,
+      decide: impact.decideFirst.length,
+      text: impact.rows.length === 0 ? t("absence.checkNotFullNone")
+        : t("absence.checkNotFullSome", { n: impact.rows.length,
+          m: impact.decideFirst.length }) },
   });
   const stop = checks.find((c) => !c.pass);
   const stops = checks.filter((c) => !c.pass).length;
   return (
+    <>
+    <DecideFirst impact={impact} />
     <FilterList title="Checks before pay"
       lede={stops === 0 ? "Every check passes. October can go to the " +
         "General manager." : `${stops} of ${checks.length} checks stop ` +
@@ -59,5 +68,6 @@ export function Checks() {
         { key: "detail", label: "What it found", render: (c) => c.detail },
       ]}
       empty="Nothing stops pay. Choose All to see every check." />
+    </>
   );
 }

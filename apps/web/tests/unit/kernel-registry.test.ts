@@ -58,24 +58,32 @@ const DESK_BATCH_2 = [
  * left with today's lists, and the new entries must come last.
  */
 const ADDED = {
-  areas: ["commissions.statements", "commissions.clawbacks",
+  areas: ["time.absences", "time.leave-balances", "me.absence",
+    "commissions.statements", "commissions.clawbacks",
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
     ...LABOUR_AREAS],
-  sections: ["commissions", "regulated-roles", "labour"],
-  itemKinds: ["agent-statement", "regulated-role", "labour"],
-  fixKinds: ["commissions", "regrole"],
+  sections: ["commissions", "regulated-roles", "labour",
+    "absence"],
+  itemKinds: ["agent-statement", "regulated-role", "labour",
+    "absence"],
+  fixKinds: ["commissions", "regrole", "absence"],
   reducers: ["agentcom-prepare", "agentcom-unprepare", "agentcom-decide",
     "agentcom-undecide", "agentcom-book", "agentcom-unbook",
     "regrole-signoff", "regrole-unsign", "agentcom-setting",
     "agentcom-setting-undo", "regrole-list", "regrole-list-undo",
-    "labour-log", "labour-unlog"],
+    "labour-log", "labour-unlog",
+    // The absence module (24bb).
+    "absence-record", "absence-void", "absence-proof", "absence-keep-open",
+    "absence-policy", "absence-settings", "absence-call"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
   stateKeys: ["agentMonths", "regRoleSignoffs", "agentSettings",
-    "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour"],
-  slices: 3,
+    "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
+    "absences", "absenceMarks", "absenceCalls", "absencePolicy",
+    "absenceSettings", "absenceSeq"],
+  slices: 4,
 };
 
 /**
@@ -128,8 +136,8 @@ describe("the registry equals today's lists", () => {
     expect([...kinds].sort()).toEqual([...today.fixKinds,
       ...ADDED.fixKinds].sort());
     const panels = Object.keys(ui().fixes()).sort();
-    expect(panels).toEqual(["commissions", "fleet", "intel", "okr", "rec",
-      "regrole", "shift"]);
+    expect(panels).toEqual(["absence", "commissions", "fleet", "intel",
+      "okr", "rec", "regrole", "shift"]);
   });
 
   it("reducers: every action type has the same reducer grouping", () => {
@@ -188,13 +196,14 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, after the legacy ones, by id.
-        "pay", "people-expiry", "people-more", "people-requests",
+        "absence", "pay", "people-expiry", "people-more", "people-requests",
         "timeoff"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
-      .toEqual(["hiring", "asks", "recruiting", "pay", "people-expiry",
+      .toEqual(["hiring", "asks", "recruiting", "absence", "pay",
+        "people-expiry",
         "people-more"]);
   });
 

@@ -1,3 +1,4 @@
+import { absence } from "./absence";
 import { common } from "./common";
 import { errors } from "./errors";
 import { explain } from "./explain";
@@ -14,7 +15,7 @@ import { tpl } from "./tpl";
 import { welcome } from "./welcome";
 
 /** The English catalog; the Arabic one is typed from it. */
-export const en = { common, errors, shell, home, people,
+export const en = { absence, common, errors, shell, home, people,
   timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome };
 
 export type EnCatalog = typeof en;

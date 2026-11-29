@@ -2,6 +2,7 @@
 // native speaker.
 import type { EnCatalog } from "../en";
 import type { ArOf } from "../types";
+import { absence } from "./absence";
 import { common } from "./common";
 import { errors } from "./errors";
 import { explain } from "./explain";
@@ -17,5 +18,5 @@ import { timeoff } from "./timeoff";
 import { tpl } from "./tpl";
 import { welcome } from "./welcome";
 
-export const ar: ArOf<EnCatalog> = { common, errors, shell, home,
+export const ar: ArOf<EnCatalog> = { absence, common, errors, shell, home,
   people, timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome };
