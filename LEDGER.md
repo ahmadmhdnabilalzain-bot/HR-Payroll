@@ -3899,3 +3899,23 @@ Tests and results (web, one worker, one browser, trace off):
   checks that every state-changing action writes one audit line without an
   amount, IBAN or TRN and that a refused step writes none. Arabic is
   marked "needs native review" and was not read by a native speaker.
+
+## 24bh. Owner direction: meeting links now, AI meeting assistant later (2026-11-29)
+
+- Video calls: no in-app video. Each client says which meeting tool it
+  uses (for example Microsoft Teams); the app generates a meeting link
+  for that tool and people join there (the `calls.provider` setting, built
+  in 24bb, takes the client's base address).
+- Later, optional, sold as an extra: an AI assistant (Claude through an
+  API, per client) that summarises a meeting on a button press, writes
+  the minutes, shares them with the people in the meeting, and proposes
+  tasks from clear instructions ("I need you to do this"), working out
+  who is being addressed. Not built; not promised as available. Owner
+  will present it to clients as a possible feature at an extra cost.
+- Design guards to hold when it is built: off by default per client; the
+  client must approve it and where the content goes (a bank may refuse
+  sending meeting content to an outside AI service); a transcript must
+  exist (the meeting tool must provide it, with the consent the client's
+  policy needs); a proposed task is created only after a person confirms
+  the assignee and wording; the minutes are marked as machine-written
+  until a person has read them; every use is audited.
