@@ -8,7 +8,7 @@ import { ApiError } from "../http/errors";
 import { leaveDays, periodBounds } from "../leave/days";
 import { listEmployees } from "../people/employees";
 import { dubaiDate, dubaiTime } from "../time/dubai";
-import { withCorrections } from "./payee-account";
+import { accountOf, withCorrections } from "./payee-account";
 import { signedOffAccounts } from "./account-corrections";
 import type { SnapshotEmployee } from "./compute";
 import { loadRun } from "./pay-runs";
@@ -50,9 +50,10 @@ function employeeLine(p: Payslip, s: SnapshotEmployee,
   const payEnd = s.lastWorkingDate !== null && s.lastWorkingDate < last
     ? s.lastWorkingDate : last;
   const personId = s.labourPersonId!;
-  const routing = s.bank!.routingCode;
+  const acct = accountOf(s)!;
+  const routing = acct.routingCode;
   const variable = sumOf(p, (b) => b !== "fixed");
-  const edr = { personId, routingCode: routing, account: s.bank!.iban,
+  const edr = { personId, routingCode: routing, account: acct.iban,
     payStart, payEnd, days: leaveDays(payStart, payEnd),
     fixed: sumOf(p, (b) => b === "fixed"), variable,
     unpaidLeaveDays: s.unpaidLeaveDays };

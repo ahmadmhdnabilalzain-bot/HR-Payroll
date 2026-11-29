@@ -14,6 +14,7 @@ import {
   checkEmployeeRefs,
   checkSalary,
   insertEmployee,
+  bankIsUnchanged,
   saveBank,
   saveSalary,
   updateEmployee,
@@ -95,6 +96,8 @@ async function putSalary(ctx: IdCtx<SalaryUpdate>) {
 async function putBank(ctx: IdCtx<BankDetails>) {
   notSelf(ctx);
   const row = await visible(ctx);
+  if (await bankIsUnchanged(ctx.tx, ctx.deps, company(ctx), row.id,
+    ctx.body)) return view(ctx, row.id);
   await saveBank(ctx.tx, ctx.deps, company(ctx), row.id, ctx.body);
   await audit(ctx, "employee.bank.updated", row.id,
     { changed: ["routingCode", "iban"] });

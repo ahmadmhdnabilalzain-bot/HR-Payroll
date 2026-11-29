@@ -142,6 +142,27 @@ export async function saveSalary(tx: Db, deps: HandlerDeps,
 }
 
 /** Routing code and IBAN sealed together, under the new bank version. */
+/**
+ * True when the stored detail is exactly this one. A save of the same
+ * value is then skipped, so it neither leaves an audit entry nor takes
+ * over as the recorded author of the account (LEDGER 24ac).
+ */
+export async function bankIsUnchanged(tx: Db, deps: HandlerDeps,
+  companyId: string, id: string, b: BankDetails): Promise<boolean> {
+  const [r] = await tx.query<{ iban_enc: string | null;
+    bank_version: number }>(`SELECT iban_enc, bank_version FROM employees
+    WHERE company_id = $1 AND id = $2`, [companyId, id]);
+  if (r === undefined || r.iban_enc === null) return false;
+  try {
+    const s = await sealerFor(tx, deps, companyId);
+    const was = JSON.parse(s.open("iban_enc", id, r.iban_enc,
+      r.bank_version)!) as BankDetails;
+    return was.routingCode === b.routingCode && was.iban === b.iban;
+  } catch {
+    return false;
+  }
+}
+
 export async function saveBank(tx: Db, deps: HandlerDeps, companyId: string,
   id: string, b: BankDetails): Promise<number> {
   const s = await sealerFor(tx, deps, companyId);

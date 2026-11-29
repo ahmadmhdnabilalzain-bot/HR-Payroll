@@ -356,6 +356,28 @@ describe("the one who wrote the account decides nothing on it", () => {
   });
 });
 
+describe("saving the same account again", () => {
+  it("leaves no entry and does not take over as the writer", async () => {
+    const w = await badIbanRun("samesave");
+    await w.putBank(w.s.emp.report, GOOD2, w.owner2);
+    const count = async () => (await w.actions())
+      .filter((a) => a === "employee.bank.updated").length;
+    const before = await count();
+    // The same value, saved by someone else: nothing is written.
+    expect((await w.putBank(w.s.emp.report, GOOD2, w.s.hr)).status)
+      .toBe(200);
+    expect(await count()).toBe(before);
+    // owner2 is still the writer of record, so cannot sign off.
+    const req = await w.request(w.runId, w.s.owner);
+    expect(req.status, req.text).toBe(201);
+    const r = await w.signOff(req.body.id, w.owner2);
+    expect(r.body.error.code).toBe("SOD_VIOLATION");
+    // A different value is a real change and is recorded.
+    await w.putBank(w.s.emp.report, GOOD3, w.s.hr);
+    expect(await count()).toBe(before + 1);
+  });
+});
+
 describe("a correction never reaches further than a blocked payee", () => {
   it("an account that passes is not replaced by a later edit", async () => {
     const w = await world("narrow");
