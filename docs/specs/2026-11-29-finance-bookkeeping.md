@@ -1206,6 +1206,38 @@ head (owner); decide the merge order of Plan 11 and 1800. After: merge, gate.
 Removes: no manual step of its own (kernel); the steps removed are counted
 in the slices that use it.
 
+A0 as built (29 Nov 2026, backed: contract, migrations, RLS, tests; no
+web, no posting rules, no journals). Adoption map: Appendix D2 is the
+map and was checked against the tree and the branches; it needed no change
+beyond the settings row below.
+- Migrations 1800 (approval spine, no tables), 1801 (`ledger_entities`,
+  `ledger_accounts`, `ledger_ext_map`, `ledger_dimension_values`), 1802
+  (`tax_codes`). A collision check against `packages/api/migrations` and
+  the `origin/claude/wip-api-plan-*` branches found no 18xx to 20xx file.
+- Spine: subject types are a registry (`contract/src/approval-subjects.ts`,
+  per-module lists, one shape check shared with the database); chain mode,
+  `needsClaimant`, `mfaToDecide` and `chainLocked` are registry entries,
+  not wire fields. Chains list and change only for types with a handler.
+  A `grant` step never falls back to hr or owner; the resolver is
+  `deps.grantHolders` (none until `finance_grants`, 1805, in A1a, so a
+  grant step is refused until then). No finance handler is registered yet
+  (A1a to B); the contract reserves the eight names.
+- Settings: no `ledger_settings` table (this changes D1). The module
+  fragment (`contract/src/modules/finance.ts`) and the backend hook
+  (`api/src/ledger/module.ts`: `applySettings`, `exportFinanceSettings`)
+  are for the tenant registry to wire; the hook writes entities, chart,
+  tax codes and export codes only. The other keys stay in the tenant
+  store and are read by the slices that own them.
+- Chart: templates are data (`api/src/ledger/templates/*.json`, one
+  account list plus three template definitions); Arabic names are drafts
+  (`nameArReviewed` false). The SME codes 3010, 3020, 4010, 4020 and 8010
+  and the CT tag `not-applicable` (for 8010) are proposals to confirm.
+- Not done in A0: the browser `WHO_SIGNS` rows and `RequestGroup` for
+  finance (editing `wpf-signing.ts` ripples into web UI); the finance
+  who-signs default is `grantSteps` on the registry entry until then.
+  VAT 201 box keys are an empty list on every seeded tax code (the
+  mapping is for slice C).
+
 ### Slice A1a: ledger core, locks, grants, integrity (L)
 
 Owns: `packages/engine/src/ledger/*` (balance, allocate, canonical string),
