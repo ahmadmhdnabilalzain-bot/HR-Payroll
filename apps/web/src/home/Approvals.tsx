@@ -12,6 +12,7 @@ import { reducedMotion, useFlip } from "../demo/motion";
 import { hrefOf, useRoute } from "../demo/route";
 import { useDemo, type Verdict } from "../demo/state";
 import { formatDayMonth, formatList } from "../i18n/format";
+import { itemHref } from "../item/href";
 import type { MessageKey } from "../i18n/t";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
@@ -121,7 +122,7 @@ function ApprovalRow(p: { a: Approval }) {
     ? t("home.approveWaits", { names: formatList(run.blockedBy.map((id) =>
       data.employee(id).name[lang]), lang) }) : undefined;
   // The whole row opens its record; Sign off and Decline keep theirs.
-  const link = useRowLink({ href: approvalHref(a) });
+  const link = useRowLink({ href: itemHref("decision", a.id) });
   return (
     <li data-flip={a.id} id={`approval-${a.id}`}>
       <div {...link}

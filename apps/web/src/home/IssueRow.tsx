@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FixKind, Issue } from "../demo/data/types";
 import { useMaskText } from "../ui/mask";
 import { hrefOf } from "../demo/route";
+import { itemHref } from "../item/href";
 import { useDemo, type Resolution } from "../demo/state";
 import type { MessageKey } from "../i18n/t";
 import { formatDayMonth } from "../i18n/format";
@@ -89,7 +90,9 @@ export function IssueRow(p: { issue: Issue; delay: number | null;
   // keeps its own step. While the bank form is open or its pay is in
   // flight the line is not a link (a stray click must not leave).
   // (No aria-disabled then: it would disable the form inside it.)
-  const link = useRowLink({ href: issueHref(i) });
+  // The GM does not fix it: the line opens the item (who, since when).
+  const link = useRowLink({ href: state.role === "gm"
+    ? itemHref("pay-issue", i.id) : issueHref(i) });
   const asLink = !(editing || flying);
   // The GM sees who is fixing what HR owns, since when, and can nudge.
   const hrFixing = state.role === "gm" && i.employeeId !== null &&

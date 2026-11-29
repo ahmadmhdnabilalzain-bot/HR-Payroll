@@ -1,4 +1,5 @@
 import { hrefOf } from "../../demo/route";
+import { itemHref as itemPageHref } from "../../item/href";
 
 /**
  * Where an item on a dashboard opens. A seam: the item pages (one
@@ -16,11 +17,14 @@ export type ItemType = "issue" | "approval" | "person" | "document" |
 
 export function itemHref(type: ItemType, id = ""): string {
   switch (type) {
-    case "issue": return hrefOf("pay-run", "fix");
-    case "approval": return hrefOf("home", "decisions");
+    case "issue": return id === "" ? hrefOf("pay-run", "fix")
+      : itemPageHref("pay-issue", id);
+    case "approval": return id === "" ? hrefOf("home", "decisions")
+      : itemPageHref("decision", id);
     case "person": return id === "" ? hrefOf("people")
       : hrefOf("people", id);
-    case "document": return hrefOf("reports", "documents");
+    case "document": return id === "" ? hrefOf("reports", "documents")
+      : itemPageHref("document", id);
     case "run": return hrefOf("pay-run", id === "" ? "review" : id);
     case "report": return hrefOf("reports", ...(id === "" ? [] : [id]));
   }

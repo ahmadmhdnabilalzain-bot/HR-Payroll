@@ -1263,13 +1263,20 @@ item is and lets them act, so nobody has to phone anyone.
   `document`. `parseItem(rest)` reads a route back.
 - Item pages are views: they change no headline figure and no count.
 
-**Status (item2, wave 1 cut).** Done: route, `itemHref`, `<ItemLink>`,
-a stub `ItemPage` (names the type only); audit subjects now carry
-optional `type` (item page type) and `personId`, filled in
-`audit-actions.ts` (`withItem`), outside the hash so the chain still
-verifies (test added). Not done (Monday): the page body (summary, why,
-fix, owner, next steps, History), the responsibility table, wiring
-`ItemLink` into rows, the GM "HR is handling" line and the guard test.
+**Status (item3).** Done: the page body for all 14 types in
+`src/item/`: `resolve*.ts` (one pure model per type, `resolveItem`),
+`access.ts` (a typed link obeys the same rules as the lists; IT never
+sees pay or papers), `owners.ts` (the responsibility table, read from
+`data.signing.owners` and `data.signing.table`), `Fix.tsx` (the fix in
+place, reusing the bank form, the decision buttons, the renewal, Done),
+`steps.ts` + `NextSteps.tsx` (prepared reminder in one tap, ask, remind,
+escalate, message, note, assign; in-app only, each written to the
+trail) and `History.tsx` (trail rows about the item, then the record's
+own dated facts; nothing invented). Entry points: the bell, Home's
+Decisions rows, the phone Waiting list, the GM's issue lines, dashboard
+issue lines, Documents expiring, Government letters and Waiting on HR
+rows. Not swapped: To do and Notices rows, the task links in
+Operations (they open their own pages).
 
 ## Dead-click pass, Time and documents (dc2): status
 

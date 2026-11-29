@@ -16,6 +16,7 @@ import type {
   Upload,
 } from "../../demo/expiry-state";
 import { hrefOf } from "../../demo/route";
+import { itemHref as itemPageHref } from "../../item/href";
 import type { DemoState, Role } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { letterRows, requestIsOpen, requestRows } from "../papers/model";
@@ -57,14 +58,11 @@ export type ItemType = "expiry" | "gov-letter" | "request";
  */
 export function itemHref(type: ItemType, id: string, d?: DemoData,
   s?: DemoState): string {
-  if (type === "expiry") return hrefOf("people", "papers", "expiring", id);
-  if (type === "gov-letter") {
-    return hrefOf("people", "papers", "gov-letters", id);
-  }
+  if (type !== "request") return itemPageHref(type, id);
   const row = d !== undefined && s !== undefined
     ? waitingOnHr(d, s).find((r) => r.id === id) : undefined;
   return row === undefined ? hrefOf("people", "papers", "waiting")
-    : sourceHref(row);
+    : itemPageHref("request", row.id);
 }
 
 /** Where a queue row is worked on: its own list's record. */
