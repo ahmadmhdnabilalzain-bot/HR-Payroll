@@ -18,7 +18,7 @@ export function adaptTalent(c: DemoCompany): TalentData {
     skills: () => SKILLS,
     skillMatrix: () => skillMatrix(c),
     skillSummary: () => skillSummary(c),
-    skillBasis: SKILL_BASIS,
+    skillBasis: SKILL_BASIS(),
     courses: () => trainingCourseViews(c),
     records: (f) => trainingRecords(c, f),
     surveys: () => surveyViews(c),

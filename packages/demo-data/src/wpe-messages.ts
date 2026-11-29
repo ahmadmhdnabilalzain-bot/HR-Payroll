@@ -4,6 +4,7 @@ import type { DemoCompany, DemoEmployee } from "./types";
 import { homeRolePersonas, type HomeRole } from "./wp10";
 import { holidays } from "./wpd-templates";
 import { helpTickets } from "./wpe-requests";
+import { deptLabel, salaryFile } from "./workforce";
 
 /**
  * WPE messages: staff talk to each other in the app, not by email.
@@ -221,8 +222,8 @@ export function chatSeed(c: DemoCompany): ChatSeed {
         "has a request in about a new bank."),
       { refs: bankAsk === undefined ? [] : [{ kind: "request",
         id: bankAsk.id, label: bankAsk.subject }] }],
-      [finance, `${yesterday}T10:40`, "Thanks. I will check the salary " +
-        "file once both are fixed.",
+      [finance, `${yesterday}T10:40`,
+        `Thanks. I will check the ${salaryFile()} once both are fixed.`,
       { files: [{ name: "Bank file checklist.xlsx", type: "Sheet",
         sizeText: "Sheet, 38 KB" }] }],
       [hr, `${AS_OF}T09:30`, "I am on the second one this morning. " +
@@ -277,7 +278,7 @@ function announcements(c: DemoCompany, hr: string, gm: string)
       text: "Branch teams: on the National Day eve the branches close " +
         "at 13:00. The roster has the cover shifts.",
       audience: { kind: "department", id: retail.id,
-        label: "Retail and branches" }, poll: null, pinned: false },
+        label: deptLabel("retail") }, poll: null, pinned: false },
     { ...base, id: "ann-poll", fromId: hr, at: `${AS_OF}T08:00`,
       text: "Year-end gathering: which evening suits you best?",
       audience: all, pinned: false, poll: { question: "Which evening " +

@@ -8,6 +8,7 @@ import type {
   SignStepRule,
 } from "./data/signing-types";
 import type { Role } from "./state";
+import { codePrefix } from "../tenant/workforce";
 
 /**
  * The request catalogue during the demo (owner's verdict, items 10 to
@@ -100,7 +101,8 @@ export function reduceAsks<S extends AsksSlice>(s: S, a: AsksAction): S {
   switch (a.type) {
     case "ask-new":
       return { ...s, catAsks: [{ ...a.draft, id: `ask-${n}`,
-        reference: `ZB-REQ-2026-${String(500 + n).padStart(4, "0")}` },
+        reference: `${codePrefix()}-REQ-2026-${String(500 + n)
+          .padStart(4, "0")}` },
       ...s.catAsks], nextAsk: n + 1 };
     case "ask-mark":
       return { ...s, askMarks: [...s.askMarks, { ...a.mark, seq: n }],

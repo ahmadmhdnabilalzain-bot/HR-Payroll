@@ -16,22 +16,23 @@ import {
 import { AS_OF, isWorkingDay, PAY_CALENDAR } from "./calendar";
 import { LATE_GRACE_MINUTES, shiftOn } from "./time";
 import type { DemoCompany, DemoEmployee } from "./types";
+import { placeShort } from "./workforce";
 
 export interface ClockPlace { id: string; name: string; lat: number;
   lng: number; radiusM: number }
 
 /** Example points; the radius is the company's own setting. */
-const POINTS: Record<string, [string, number, number]> = {
-  "hq-abu-dhabi": ["Head office", 24.4539, 54.3773],
-  "br-khalidiya": ["Khalidiya branch", 24.4667, 54.3667],
-  "br-al-ain": ["Al Ain branch", 24.2075, 55.7447],
+const POINTS: Record<string, [number, number]> = {
+  "hq-abu-dhabi": [24.4539, 54.3773],
+  "br-khalidiya": [24.4667, 54.3667],
+  "br-al-ain": [24.2075, 55.7447],
 };
 
 export const CLOCK_RADIUS_M = 150;
 
 export function clockPlaces(): ClockPlace[] {
-  return Object.entries(POINTS).map(([id, [name, lat, lng]]) => ({ id,
-    name, lat, lng, radiusM: CLOCK_RADIUS_M }));
+  return Object.entries(POINTS).map(([id, [lat, lng]]) => ({ id,
+    name: placeShort(id), lat, lng, radiusM: CLOCK_RADIUS_M }));
 }
 
 /** What the company has set for the clock (a tenant setting). */

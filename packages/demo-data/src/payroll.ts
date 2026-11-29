@@ -24,14 +24,16 @@ import type {
   DemoPayslip,
   RunTotals,
 } from "./types";
+import { salaryFile } from "./workforce";
 
 export const BACK_PAY_LABEL = "Back pay on basic salary";
 export const BACK_PAY_NOTE = "The September raise was on basic salary " +
   "only; the housing allowance is unchanged.";
 
 /** No IBAN: the payslip is computed but held out of the SIF. */
-export const HELD_NO_IBAN = "No IBAN on file: this salary cannot go " +
-  "in the salary file until the bank details are entered.";
+export const HELD_NO_IBAN = (): string => "No IBAN on file: this " +
+  `salary cannot go in the ${salaryFile()} until the bank details are ` +
+  "entered.";
 
 export function employedIn(e: DemoEmployee, year: number, month: number)
   : boolean {
@@ -59,7 +61,7 @@ export function slipOf(e: DemoEmployee, o: InputOpts, id: string)
     note: EMPLOYER_PENSION_NOT_COMPUTED }
     : { status: "computed", amount: r.value.employerCost },
   sif: e.iban === null
-    ? { included: false, reason: HELD_NO_IBAN } : { included: true } };
+    ? { included: false, reason: HELD_NO_IBAN() } : { included: true } };
 }
 
 /**

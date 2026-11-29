@@ -3,6 +3,7 @@ import { AS_OF } from "./calendar";
 import { dateOf, type DisplayDate } from "./display";
 import { letters, type LetterKind } from "./papers";
 import type { DemoCompany } from "./types";
+import { emailDomain } from "./workforce";
 
 /**
  * WPE verifiable letters (P34) and document intake (P54). FICTIONAL
@@ -178,7 +179,7 @@ const SAMPLES: [IntakeSource, string, string | null, string | null,
 
 const emailOf = (name: string): string =>
   `${name.toLowerCase().replace(/[^a-z ]/g, "").trim().replace(/ +/g, ".")}` +
-  "@zarqan-demo.test";
+  `@${emailDomain()}`;
 
 /** Documents that came in before the demo day, and where each went. */
 export function intakeSamples(c: DemoCompany): IntakeSample[] {
@@ -187,7 +188,7 @@ export function intakeSamples(c: DemoCompany): IntakeSample[] {
   return SAMPLES.map(([source, fileName, who, docType, daysAgo, time,
     expires], i) => {
     const on = addDays(AS_OF, -daysAgo);
-    const from = who === null ? "unknown.sender@zarqan-demo.test"
+    const from = who === null ? `unknown.sender@${emailDomain()}`
       : source === "email" ? emailOf(nameOf(who))
         : source === "upload" ? `${nameOf(who)}, in the staff portal`
           : "HR desk";

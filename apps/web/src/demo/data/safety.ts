@@ -17,7 +17,7 @@ import type { SafetyData } from "./safety-types";
 export function adaptSafety(c: DemoCompany): SafetyData {
   return {
     cover: () => insuranceCoverRows(c),
-    insurer: INSURER,
+    insurer: INSURER(),
     insuranceBasis: INSURANCE_BASIS,
     incidents: () => incidents(c),
     byMonth: (closed) => incidentsByMonth(c, closed),

@@ -11,6 +11,7 @@ import { pastMonthSlips } from "./pay";
 import { BRANCHES, branchOfLocation, type LoanSeed } from "./shifts-seed";
 import type { DemoCompany, DemoPayslip } from "./types";
 import { isPaidWorkDay } from "./wpd-templates";
+import { SalaryFile } from "./workforce";
 
 const OVERTIME_KINDS = ["overtime", "rest-day", "holiday"];
 
@@ -71,7 +72,7 @@ export function tieOut(c: DemoCompany): TieOut[] {
   return [
     line("net", "Net pay", sum(rows.map((r) => r.net)), t.net),
     line("gross", "Gross pay", sum(rows.map((r) => r.gross)), t.gross),
-    line("file", "Salary file total", sum(rows.map((r) => r.file)),
+    line("file", `${SalaryFile()} total`, sum(rows.map((r) => r.file)),
       c.sif.total),
     line("held", "Held out of the file", sum(rows.map((r) => r.held)),
       t.heldNet),

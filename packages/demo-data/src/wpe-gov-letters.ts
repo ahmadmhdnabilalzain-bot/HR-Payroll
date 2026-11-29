@@ -2,6 +2,7 @@ import { daysBetween } from "@payroll/engine";
 import { AS_OF } from "./calendar";
 import { displayDate, plural } from "./display";
 import type { DemoCompany } from "./types";
+import { salaryFile } from "./workforce";
 
 /**
  * bb6: the government letters register. Letters and notices that come
@@ -52,9 +53,12 @@ const SEEDS: readonly Seed[] = [
     employeeId: null,
     summary: "An inspector will visit the head office. Please have the " +
       "records listed ready, and confirm a contact person.",
-    asks: ["Confirm a contact person and a visit date",
-      "Employment contracts for the people listed",
-      "Labour cards for the people listed", "September salary file"],
+    get asks() {
+      return ["Confirm a contact person and a visit date",
+        "Employment contracts for the people listed",
+        "Labour cards for the people listed",
+        `September ${salaryFile()}`];
+    },
     attachments: [{ name: "inspection-notice.pdf", size: "212 KB" }],
     repliedOn: null,
     comments: [["emp-029", "2026-10-15", "Contracts pulled for all " +

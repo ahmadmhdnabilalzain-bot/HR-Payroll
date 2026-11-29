@@ -15,6 +15,7 @@ import {
   reportMonth,
   verifyAuditChain,
 } from "./wp7";
+import { payrollBank, SalaryFile, salaryFile } from "./workforce";
 
 /**
  * WPE audit: the outside auditor's access (S25), the inspection pack
@@ -189,8 +190,8 @@ function packFiles(c: DemoCompany, month: string): PackFile[] {
     (e.subject.id === `run-${month}` ||
       (month === "2026-10" && e.subject.kind === "sif")))
     .map((e) => ({ id: e.id, name: e.subject.label,
-      what: e.action === "wps.file-created" ? "Salary file created"
-        : "Salary file marked as sent to the bank",
+      what: e.action === "wps.file-created" ? `${SalaryFile()} created`
+        : `${SalaryFile()} marked as sent to ${payrollBank()}`,
       who: e.actorId === null ? "The system"
         : employeeById(c, e.actorId).fullName, when: stampOf(e.at) }));
 }
@@ -334,8 +335,8 @@ export function errorRemedies(c: DemoCompany): ErrorRemedy[] {
     i.employeeId !== null).map((i): ErrorRemedy => {
     const e = employeeById(c, i.employeeId!);
     return { id: `file-${i.code}-${e.id}`, personName: e.fullName,
-      monthText: "October 2026", source: "Salary file check",
-      what: i.plainReason.en, foundBy: "The salary file check, by the " +
+      monthText: "October 2026", source: `${SalaryFile()} check`,
+      what: i.plainReason.en, foundBy: `The ${salaryFile()} check, by the ` +
         "system", foundOn: reportDate(AS_OF), fix: i.suggestedFix.en,
       amount: null, paidIn: STOPS_PAY.has(i.code) ? "Not paid until fixed"
         : "Nothing held back", open: true,

@@ -7,8 +7,24 @@ import { DEMO_LABELS_EN } from "../src/labels-en";
 import { BASIC_STEP, GRADE_BASIC, STAFF } from "../src/roster-data";
 import {
   activateWorkforce,
+  codeInitials,
+  codePrefix,
   emailDomainOf,
+  employerNoun,
+  EmployerNoun,
+  hqWord,
+  landmark,
   numberPrefixOf,
+  partnerName,
+  payrollBank,
+  PayrollBank,
+  placeArea,
+  placeShort,
+  salaryFile,
+  SalaryFile,
+  SHIPPED_WORDS,
+  theEmployer,
+  TheEmployer,
   type WorkforceIdentity,
 } from "../src/workforce";
 
@@ -179,5 +195,61 @@ describe("a client on the shipped roster (the bank layer's seed)", () => {
       .toBe("Payroll account, El Nilein Bank");
     expect(bodies()).toContain("works at El Nilein Bank as {job}");
     expect(bodies()).not.toMatch(/Zarqan/);
+  });
+});
+
+describe("a second bank: the same people on sites named by position", () => {
+  const CLIENT: WorkforceIdentity = { name: "El Nilein Bank",
+    nameAr: "بنك النيلين", emirate: "Abu Dhabi", hq: "Head office" };
+
+  it("takes none of the shipped bank's districts, codes or hosts", () => {
+    activateWorkforce("bank", CLIENT);
+    const c = buildDemoCompany();
+    const text = JSON.stringify(c, (_k, v: unknown) =>
+      typeof v === "bigint" ? v.toString() : v);
+    expect(text).not.toMatch(/Zarqan|zarqan|Khalidiya|Al Ain|ZB-|ZDB/);
+    expect(c.employees[0]?.number).toBe("EB-0001");
+    expect(DEMO_LABELS_EN["location.br-khalidiya"]).toBe("Branch A");
+    expect(DEMO_LABELS_EN["location.hq-abu-dhabi"])
+      .toBe("Head office, Abu Dhabi");
+  });
+
+  it("the codes and short names follow the active company", () => {
+    activateWorkforce("default");
+    expect(codePrefix()).toBe("ZB");
+    expect(codeInitials()).toBe("ZDB");
+    expect(placeShort("br-khalidiya")).toBe("Khalidiya branch");
+    expect(placeArea("br-khalidiya")).toBe("Khalidiya");
+    activateWorkforce("insurer", IDENTITY.insurer);
+    expect(codePrefix()).toBe("NI");
+    expect(codeInitials()).toBe("NDI");
+    expect(placeShort("br-khalidiya")).toBe("Deira office");
+    expect(placeArea("br-al-ain")).toBe("Al Quoz");
+  });
+
+  it("the words are the tenant's, and the shipped ones without one", () => {
+    activateWorkforce("default");
+    expect([theEmployer(), TheEmployer(), payrollBank(), PayrollBank(),
+      salaryFile(), SalaryFile(), hqWord()]).toEqual([
+      "the bank", "The bank", "the bank", "The bank", "salary file",
+      "Salary file", "Head office"]);
+    activateWorkforce("insurer", { ...IDENTITY.insurer, words: {
+      ...SHIPPED_WORDS, theEmployer: "the insurer",
+      TheEmployer: "The insurer", payrollBank: "the payroll bank",
+      ThePayrollBank: "The payroll bank" } });
+    expect(theEmployer()).toBe("the insurer");
+    expect(PayrollBank()).toBe("The payroll bank");
+    expect(salaryFile()).toBe("salary file");
+    expect(employerNoun()).toBe("insurer");
+    expect(EmployerNoun()).toBe("Insurer");
+  });
+
+  it("a partner and a landmark are the shipped ones only for it", () => {
+    activateWorkforce("default");
+    expect(partnerName("Insurance")).toBe("Zarqan Demo Insurance");
+    expect(landmark()).toBe("Corniche");
+    activateWorkforce("bank", CLIENT);
+    expect(partnerName("Academy")).not.toMatch(/Zarqan/);
+    expect(landmark()).not.toBe("Corniche");
   });
 });

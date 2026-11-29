@@ -26,6 +26,7 @@ import { employedIn } from "./payroll";
 import { payslipWithoutPension } from "./pension";
 import { BACK_PAY_RAISE } from "./roster";
 import type { DemoCompany, DemoEmployee, PayslipBasis } from "./types";
+import { hqWord } from "./workforce";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December"];
@@ -405,7 +406,7 @@ export function payGroups(c: DemoCompany): PayGroup[] {
   const ids = (hq: boolean) => c.payRun.payslips.map((s) =>
     s.employeeId).filter((id) => (c.employees.find((e) => e.id === id)!
     .location === "hq-abu-dhabi") === hq);
-  return [{ id: "pg-hq", label: "Head office, monthly",
+  return [{ id: "pg-hq", label: `${hqWord()}, monthly`,
     employeeIds: ids(true), payday: "Last working day" },
   { id: "pg-branches", label: "Branches, monthly",
     employeeIds: ids(false), payday: "Last working day" }];

@@ -17,6 +17,7 @@ import {
   text,
   type Explanation,
 } from "../../components/explain/types";
+import { SalaryFile, salaryFile } from "../../tenant/say";
 
 /**
  * The pay run's headline figures as sums (a lazy chunk, beside
@@ -74,7 +75,7 @@ export function figureExplains(c: DemoCompany): Record<string, Explanation> {
       text: d.name, value: count(d.slips.length, people(d.slips.length)) })),
     scope }));
   const held = slips.filter((s) => !s.sif.included);
-  put(sumExplain({ id: "run:held", title: "Held out of the salary file",
+  put(sumExplain({ id: "run:held", title: `Held out of the ${salaryFile()}`,
     subject: "Whole pay run",
     summary: "Net pay of the people with no valid bank account yet. It " +
       "is held, never part-paid, and folds into the file once the " +
@@ -82,15 +83,15 @@ export function figureExplains(c: DemoCompany): Record<string, Explanation> {
     resultLabel: "Held out",
     parts: held.map((s) => ({ text: emp.get(s.employeeId)?.fullName ?? "",
       value: money(s.payslip.net) })),
-    totalText: "Held out of the salary file", scope }));
+    totalText: `Held out of the ${salaryFile()}`, scope }));
   const inFile = slips.filter((s) => s.sif.included);
-  put(sumExplain({ id: "run:file", title: "In the salary file",
+  put(sumExplain({ id: "run:file", title: `In the ${salaryFile()}`,
     subject: "Whole pay run",
     summary: "Net pay of everyone with a valid bank account, person by " +
-      "person. Held pay is not in the file.", resultLabel: "Salary file",
+      "person. Held pay is not in the file.", resultLabel: `${SalaryFile()}`,
     parts: inFile.map((s) => ({ text: emp.get(s.employeeId)?.fullName ??
       "", value: money(s.payslip.net) })),
-    totalText: `Salary file, ${people(inFile.length)}`, scope }));
+    totalText: `${SalaryFile()}, ${people(inFile.length)}`, scope }));
   const cost = costByDepartment(c);
   for (const d of depts) {
     const row = cost.find((x) => x.departmentId === d.id);

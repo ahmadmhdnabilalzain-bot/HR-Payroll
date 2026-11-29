@@ -11,6 +11,7 @@ import {
   shortDateOf,
   shortDateText,
 } from "./wp3";
+import { aJob, partnerName } from "./workforce";
 
 /**
  * WPE safety and cover: the health insurance register (P46), the safety
@@ -44,7 +45,10 @@ export const NEW_JOINER_DAYS = 30;
 export type CoverStatus = "covered" | "card-pending" | "ended" |
   "expired";
 
-export const INSURER = "Zarqan Demo Insurance";
+/** "a teller" with a capital: "A teller". */
+const capA = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+
+export const INSURER = (): string => partnerName("Insurance");
 /** The group policy's renewal (one source: the expiry feed). */
 export const COVER_RENEWAL = GROUP_COVER_ENDS;
 export const INSURANCE_BASIS = "A register of who is covered. It holds no " +
@@ -153,7 +157,7 @@ function seeds(c: DemoCompany): Seed[] {
       actions: [["2026-07-09", "Cable moved into a floor channel.", hrOff]] },
     { id: "inc-002", title: "Wet floor, no warning sign",
       what: "The floor was wet after cleaning and the sign was missing. " +
-        "A teller stumbled and was not hurt.", severity: "low",
+        `${capA(aJob("teller"))} stumbled and was not hurt.`, severity: "low",
       status: "closed", on: "2026-08-19", place: KHALIDIYA, who: teller,
       reporter: khalMgr, actions: [["2026-08-20",
         "Cleaners reminded to leave the sign until the floor is dry.",
@@ -182,8 +186,9 @@ function seeds(c: DemoCompany): Seed[] {
         `drill on ${shortDateText(FIRE_BRIEFING.on)} at ` +
         `${FIRE_BRIEFING.time}.`, hrMgr]] },
     { id: "inc-006", title: "Chair with a broken arm rest",
-      what: "A teller reported a broken arm rest on a counter chair. " +
-        "No injury.", severity: "low", status: "open", on: "2026-10-22",
+      what: `${capA(aJob("teller"))} reported a broken arm rest on a ` +
+        "counter chair. No injury.", severity: "low", status: "open",
+      on: "2026-10-22",
       place: KHALIDIYA, who: teller, reporter: khalMgr, actions: [] },
     { id: "inc-007", title: "Hot water spill in the pantry",
       what: "A kettle was knocked over in the head office pantry. " +

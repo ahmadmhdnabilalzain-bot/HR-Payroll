@@ -13,6 +13,7 @@ import { BASIC_STEP, GRADE_BASIC, GRADE_TRANSPORT } from "./roster-data";
 import type { DemoCompany, DemoEmployee, DocumentKind } from "./types";
 import { departmentText, jobTitleText, shortDateText } from "./wp3";
 import { ACCESS_ROLES, APPROVAL_RULES, EXPENSE_LIMIT } from "./wp9";
+import { SalaryFile, salaryFile } from "./workforce";
 
 /**
  * WPD structure: the Setup lists a bank HR manager and the IT manager
@@ -245,7 +246,7 @@ export function payrollExclusions(c: DemoCompany): PayrollExclusion[] {
         "Payroll rules", `Joined ${shortDateText(e.joiningDate)}`);
     }
     if (!s.sif.included) {
-      add(e, "Salary file", "held-out", s.sif.reason,
+      add(e, `${SalaryFile()}`, "held-out", s.sif.reason,
         "Check", `Held in the ${monthName(c)} run`);
     }
     if (e.cases.includes("probation") && s.payslip.unpaidDays > 0) {
@@ -258,7 +259,7 @@ export function payrollExclusions(c: DemoCompany): PayrollExclusion[] {
     const e = emps.get(st.employeeId)!;
     add(e, "October pay run", "outside-run", "Left the company on " +
       `${shortDateText(e.leavingDate!)}; the final settlement is paid ` +
-      "outside the pay run and the salary file.", "Check",
+      `outside the pay run and the ${salaryFile()}.`, "Check",
     shortDateText(e.leavingDate!));
   }
   return out;

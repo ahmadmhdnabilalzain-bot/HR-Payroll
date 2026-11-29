@@ -55,7 +55,7 @@ export const payrun: ArOf<typeof en> = {
   colName: "الاسم",
   colNet: "الصافي",
   colChange: "مقارنة بشهر {month}",
-  colFile: "ملف الرواتب",
+  colFile: "{SalaryFile}",
   inFile: "في الملف",
   held: "محجوز: لا آيبان",
   newThisMonth: "جديد هذا الشهر",
@@ -81,7 +81,7 @@ export const payrun: ArOf<typeof en> = {
   kindConfirm: "للتأكيد",
   kindFixed: "تم",
   fixedTitle: "تم التصحيح",
-  fixedIban: "أُدخل الآيبان لـ {name}. أُعيد فحص ملف الرواتب وانضم " +
+  fixedIban: "أُدخل الآيبان لـ {name}. أُعيد فحص {salaryFile} وانضم " +
     "الراتب إليه.",
   stopsHead: "يوقف الصرف",
   checkHead: "للمراجعة",
@@ -92,8 +92,8 @@ export const payrun: ArOf<typeof en> = {
   ibanDigits: "أرقام فقط بعد AE",
   ibanCount: n("{count} من 23 حرفاً"),
   ibanOk: "مكتمل، وأرقام التحقق صحيحة",
-  nothingToFix: "لا شيء يوقف ملف الرواتب الآن.",
-  fileNow: "ملف الرواتب الآن",
+  nothingToFix: "لا شيء يوقف {salaryFile} الآن.",
+  fileNow: "{SalaryFile} الآن",
   fileLine: n("{count} موظف"),
   heldNow: "محجوز",
   noneHeld: "لا أحد محجوز",
@@ -112,7 +112,7 @@ export const payrun: ArOf<typeof en> = {
   notYet: "لم يُتخذ قرار بعد",
   payAfter: "يُفتح الصرف بعد أن يوقّع {name} على الدورة.",
   payHeld: "الرواتب موقوفة حتى التوقيع",
-  payReleased: "أُفرج عن الرواتب إلى ملف الرواتب",
+  payReleased: "أُفرج عن الرواتب إلى {salaryFile}",
   approveTitle: "التوقيع على الرواتب",
   approveSub: "شخص يُعد الدورة وآخر يوقّع عليها.",
   prepared: "الإعداد",
@@ -121,7 +121,7 @@ export const payrun: ArOf<typeof en> = {
   recordedWhen: "{date} الساعة {time}",
   whatYouApprove: "ما الذي يُعتمد",
   netTo: n("صافي الرواتب لـ {count} موظف"),
-  fileTo: "ملف الرواتب، {count} موظف",
+  fileTo: "{SalaryFile}، {count} موظف",
   approveBtn: "التوقيع على الرواتب",
   declineBtn: "إعادة",
   undo: "تراجع",
@@ -141,21 +141,21 @@ export const payrun: ArOf<typeof en> = {
   sentBackToast: "أُعيدت دورة الرواتب إلى الموارد البشرية.",
   allChecked: "كل البنود مُعلّمة كمراجَعة.",
   payTitle: "الصرف",
-  paySub: "ملف الرواتب لرفعه إلى {payrollBank}.",
-  paySubWps: "ملف الرواتب لرفعه إلى {payrollBank} ضمن نظام حماية " +
+  paySub: "{salaryFile} لرفعه إلى {payrollBank}.",
+  paySubWps: "{salaryFile} لرفعه إلى {payrollBank} ضمن نظام حماية " +
     "الأجور.",
   routeNote: "لم يتأكد انطباق نظام حماية الأجور على {theEmployer}؛ " +
     "و{theEmployer} هي التي تقرر.",
-  fileLabel: "ملف الرواتب",
+  fileLabel: "{SalaryFile}",
   fileMeta: "{count} موظف · {bank} · بتاريخ {date}",
   downloaded: "تم التنزيل في {time}. ارفعه إلى {bank}؛ " +
-    "يفحصه البنك مرة أخرى عند الرفع.",
+    "يفحصه {payrollBank} مرة أخرى عند الرفع.",
   fileHeadline: "ملف رواتب لـ {count} موظف، {amount}، إلى {bank}، " +
     "بتاريخ {date}",
   draft: "مسودة: يصبح الملف نهائيًا بعد توقيع المدير العام.",
   ready: "جاهز للرفع إلى {bank}.",
   readyWps: "جاهز للرفع إلى {bank}.",
-  download: "تنزيل ملف الرواتب",
+  download: "تنزيل {salaryFile}",
   summaryPdf: "تنزيل الملخص بصيغة PDF",
   summaryTitle: "الملف باختصار",
   sumPeople: "الموظفون في الملف",
@@ -169,8 +169,8 @@ export const payrun: ArOf<typeof en> = {
   heldOut: "محجوز",
   nobody: "لا أحد",
   findingsTitle: "ما وجده فحص الملف",
-  findingsSub: "يُفحص التنسيق وكل حساب هنا قبل خروج الملف. ويفحصه البنك " +
-    "مجددًا عند رفعه.",
+  findingsSub: "يُفحص التنسيق وكل حساب هنا قبل خروج الملف. ويفحصه " +
+    "{ThePayrollBank} مجددًا عند رفعه.",
   findingsNone: "لم تُوجد مشكلات في الملف.",
   line: "السطر {n}",
   note: "ملاحظة",
@@ -182,5 +182,5 @@ export const payrun: ArOf<typeof en> = {
   colFixed: "الراتب الثابت",
   colVariable: "الراتب المتغير",
   colTotal: "المجموع",
-  showText: "اعرض الملف كما يستلمه البنك",
+  showText: "اعرض الملف كما يستلمه {payrollBank}",
 };

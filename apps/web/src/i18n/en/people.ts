@@ -74,7 +74,7 @@ export const people = {
   pastSlipLede: "What was paid for the month. Every line of the pay is "
     + "shown on the payslip for the current month.",
   pastSlipPaid: "Paid",
-  held: "Held out of the salary file",
+  held: "Held out of the {salaryFile}",
   pensionNote: "Pension",
   documents: "Documents",
   noDocuments: "No documents with an expiry date on file.",

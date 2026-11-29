@@ -5,6 +5,7 @@ import { employeeById, payslipByEmployee } from "./selectors";
 import type { DemoCompany } from "./types";
 import { departmentText, jobTitleText } from "./wp3";
 import { sha256Hex } from "./wp7";
+import { SalaryFile, salaryFile } from "./workforce";
 
 /**
  * Idea 4 (spec 4): the evidence binder. Pure: the web side gathers what
@@ -102,11 +103,11 @@ export function buildBinder(c: DemoCompany, input: BinderInput,
     ["Deductions", formatAed(slip.payslip.totalDeductions)],
     ["Net pay", formatAed(slip.payslip.net)]];
   sections.push({ id: "pay", pay: true,
-    title: input.usesWps ? "Payslip and salary file entry" : "Payslip",
+    title: input.usesWps ? `Payslip and ${salaryFile()} entry` : "Payslip",
     paragraphs: slip === null ? ["No payslip is on file for this month."]
       : [], ...(rows.length === 0 ? {} : { table: { columns: ["Line",
       "Amount"], rows: [...rows, ...(input.usesWps && slip !== null ? [
-        ["Salary file", slip.sif.included ? "Included in the file"
+        [`${SalaryFile()}`, slip.sif.included ? "Included in the file"
           : `Held: ${slip.sif.reason}`],
         ["Account", e.iban === null ? "None on file" : e.iban.masked]]
         : [])] } }) });

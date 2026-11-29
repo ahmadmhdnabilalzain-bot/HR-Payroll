@@ -28,22 +28,30 @@ import { setTenantConfig, wordVars } from "../../src/tenant/tenant";
 const BASELINE = join(__dirname, "tenant-forbidden.baseline.json");
 
 const PEOPLE = "Zarqan|زرقان|El Nilein|النيلين|Najma|نجمة|Mirsal|مرسال";
+/** What belongs to the demo bank alone (name, number prefixes, its
+ * mail host and its districts): no other tenant shows any of it. */
+const ZARQAN_ONLY = "\\bZD?B-|\\bZDB\\d|zarqan-demo|Khalidiya|Al Ain|" +
+  "Corniche";
 const OTHER_NAMES: Record<string, string> = {
   zarqan: "Najma|نجمة|Mirsal|مرسال|El Nilein|النيلين",
   najma: "Zarqan|زرقان|Mirsal|مرسال|El Nilein|النيلين",
   mirsal: "Zarqan|زرقان|Najma|نجمة|El Nilein|النيلين",
   elnilein: "Zarqan|زرقان|Najma|نجمة|Mirsal|مرسال",
 };
+/** The employee's own bank words are generic (spec 8.1): "the bank
+ * letter", "the bank details" are not the client or the payroll bank. */
+const GENERIC = "(?! (?:letter|details|account|statement|reference|table)" +
+  "\\b)";
 /** What a tenant that is not a bank must not show (spec 8.1). */
-const BANK_ONLY = "\\bthe bank('s)?\\b|\\bTeller\\b|Corporate banking|" +
-  "Retail and branches|Khalidiya|Al Ain branch|Branch manager|" +
-  "Core banking";
+const BANK_ONLY = `\\bthe bank('s)?\\b${GENERIC}|\\bTeller\\b|` +
+  "Corporate banking|Retail and branches|Branch manager|Core banking";
 
 const TENANTS = ["zarqan", "najma", "mirsal", "elnilein"] as const;
 
 /** The forbidden list of one tenant. */
 function forbiddenFor(id: string, c: TenantConfig): RegExp {
   const parts = [OTHER_NAMES[id] ?? PEOPLE];
+  if (id !== "zarqan") parts.push(ZARQAN_ONLY);
   if (c.sector.profile !== "bank") parts.push(BANK_ONLY);
   return new RegExp(parts.join("|"), "i");
 }
@@ -71,27 +79,51 @@ function catalogueOffenders(id: string, c: TenantConfig): string[] {
   return out;
 }
 
-/** Every string in a value, with its path (indices dropped, so the
- * offenders group by field and the list stays short). */
-function strings(v: unknown, path = "", seen = new Set<object>()):
+/**
+ * Every string in a value, with its path (indices dropped, so the
+ * offenders group by field and the list stays short). With `call`, a
+ * function that takes no argument is called and what it returns is
+ * walked too (the adapter keeps most of its text behind such
+ * accessors); its path ends in "()".
+ */
+function strings(v: unknown, path = "", call = false,
+  seen = new Set<unknown>(), budget = { n: 3_000_000 }):
   { path: string; text: string }[] {
+  if (budget.n-- <= 0) return [];
   if (typeof v === "string") return [{ path, text: v }];
+  if (typeof v === "function") {
+    if (!call || v.length !== 0 || seen.has(v)) return [];
+    seen.add(v);
+    let r: unknown;
+    try { r = (v as () => unknown)(); } catch { return []; }
+    return strings(r, `${path}()`, call, seen, budget);
+  }
   if (v === null || typeof v !== "object" || seen.has(v)) return [];
   seen.add(v);
   if (Array.isArray(v)) {
-    return v.flatMap((x) => strings(x, path, seen));
+    return v.flatMap((x) => strings(x, path, call, seen, budget));
   }
   if (v instanceof Map) {
-    return [...v.values()].flatMap((x) => strings(x, path, seen));
+    return [...v.values()].flatMap((x) =>
+      strings(x, path, call, seen, budget));
   }
   return Object.entries(v).flatMap(([k, x]) =>
-    strings(x, path === "" ? k : `${path}.${k}`, seen));
+    strings(x, path === "" ? k : `${path}.${k}`, call, seen, budget));
 }
 
-function dataOffenders(id: string, c: TenantConfig): string[] {
+/** A field that is a key (a position in the organisation: "teller",
+ * "br-khalidiya", spec 11.2), looked up in a label table to be shown,
+ * never shown itself. The words on it are the client's (labels). */
+const KEY_FIELD = new RegExp("(?:^|\\.)(?:id|siteId|jobKey|location|" +
+  "role|canCover|skillId)(?:\\(\\))?$");
+
+function dataOffenders(id: string, c: TenantConfig, deep: boolean):
+  string[] {
   const re = forbiddenFor(id, c);
   const hit = new Set<string>();
-  for (const s of strings(buildDemoData())) {
+  for (const s of strings(buildDemoData(), "", deep)) {
+    if (deep !== s.path.includes("(")) continue;
+    if (KEY_FIELD.test(s.path)) continue;
     if (re.test(s.text)) hit.add(s.path);
   }
   return [...hit].sort();
@@ -100,24 +132,27 @@ function dataOffenders(id: string, c: TenantConfig): string[] {
 interface Baseline {
   catalogue: Record<string, string[]>;
   data: Record<string, string[]>;
+  /** Text reached through the adapter's accessors (measured after the
+   * first two were; same rule: it only shrinks). */
+  deep: Record<string, string[]>;
 }
 const read = (): Baseline => existsSync(BASELINE)
   ? JSON.parse(readFileSync(BASELINE, "utf8")) as Baseline
-  : { catalogue: {}, data: {} };
+  : { catalogue: {}, data: {}, deep: {} };
 
 const WRITE = process.env["TENANT_FORBIDDEN_WRITE"] === "1";
-const now: Baseline = { catalogue: {}, data: {} };
+const now: Baseline = { catalogue: {}, data: {}, deep: {} };
 
 afterEach(() => setTenantConfig(null));
 
 for (const id of TENANTS) {
   describe(`${id}: forbidden words (T2 catalogues, T3 data)`, () => {
-    for (const kind of ["catalogue", "data"] as const) {
+    for (const kind of ["catalogue", "data", "deep"] as const) {
       it(`${kind}: no offender beyond the baseline`, () => {
         const c = config(id);
         setTenantConfig(c);
         const found = kind === "catalogue" ? catalogueOffenders(id, c)
-          : dataOffenders(id, c);
+          : dataOffenders(id, c, kind === "deep");
         now[kind][id] = found;
         if (WRITE) return;
         const listed = new Set(read()[kind][id] ?? []);
@@ -174,10 +209,11 @@ describe("the baseline", () => {
     const b = read();
     expect(b.catalogue["zarqan"] ?? []).toEqual([]);
     expect(b.data["zarqan"] ?? []).toEqual([]);
+    expect(b.deep["zarqan"] ?? []).toEqual([]);
   });
 
   it("reports the entries cleaned since (never failing)", () => {
-    for (const kind of ["catalogue", "data"] as const) {
+    for (const kind of ["catalogue", "data", "deep"] as const) {
       for (const id of TENANTS) {
         const stale = (read()[kind][id] ?? []).filter((x) =>
           !(now[kind][id] ?? []).includes(x));

@@ -17,6 +17,7 @@ import {
 } from "./wp9";
 import { auditEvents, payrollHistory, verifyAuditChain } from "./wp7";
 import { departmentText, shortDateText } from "./wp3";
+import { salaryFile } from "./workforce";
 
 /**
  * WPE reports for owners and IT: the weekly owner brief (X25), the
@@ -99,7 +100,7 @@ export function ownerBrief(c: DemoCompany): OwnerBrief {
         "stands today.", amount: h.net,
       next: `Waits for ${checker} to sign off.`,
       live: "approvals-waiting" }),
-    item({ id: "held", area: "Pay", item: "Held out of the salary file",
+    item({ id: "held", area: "Pay", item: `Held out of the ${salaryFile()}`,
       text: "Pay with no valid bank account is held, never part-paid.",
       amount: h.heldNet, next: "Enter the bank account to release it.",
       live: "held" }),
@@ -111,7 +112,7 @@ export function ownerBrief(c: DemoCompany): OwnerBrief {
       text: `${nameOf(c, settle.employeeId)}: final settlement, paid ` +
         "outside the run. Notice pay and other dues are added by HR.",
       amount: settle.result.total,
-      next: "Paid on its own, not in the salary file.",
+      next: `Paid on its own, not in the ${salaryFile()}.`,
       live: "settlement", subjectId: settle.employeeId })]),
     item({ id: "headcount", area: "People", item: "On the payroll",
       text: h.headcountText, count: h.payslips,

@@ -1,6 +1,7 @@
 import { addDays, type Fils } from "@payroll/engine";
 import { AS_OF } from "./calendar";
 import { fleetAed, type Moment } from "./wpg-fleet";
+import { landmark, placeArea } from "./workforce";
 
 /**
  * Fleet: the lines against a car. FICTIONAL notices and amounts, seeded
@@ -36,25 +37,36 @@ export interface FleetFine {
 const day = (n: number): string => addDays(AS_OF, n);
 const ADP = "Abu Dhabi Police";
 
-const fine = (n: number, vehicleId: string, at: Moment, place: string,
+/** A place that names the tenant's own site is given as a function, so
+ * it is read when shown. */
+type Where = string | (() => string);
+const lazyPlace = <T extends { place: string }>(o: Omit<T, "place">,
+  place: Where): T => typeof place === "string"
+  ? { ...o, place } as T
+  : Object.defineProperty({ ...o }, "place", { enumerable: true,
+    get: place }) as T;
+
+const fine = (n: number, vehicleId: string, at: Moment, place: Where,
   offence: string, amount: number, points: number, receivedAgo: number,
   discountIn: number | null, status: FineSeedStatus = "new"): FleetFine =>
-  ({ id: `fine-${String(n).padStart(3, "0")}`, vehicleId,
-    number: `ADP-26-${String(41800 + n * 37).padStart(7, "0")}`, at, place,
+  lazyPlace<FleetFine>({ id: `fine-${String(n).padStart(3, "0")}`,
+    vehicleId,
+    number: `ADP-26-${String(41800 + n * 37).padStart(7, "0")}`, at,
     offence, authority: ADP, amount: fleetAed(amount), points,
     receivedOn: day(-receivedAgo), dueOn: day(60 - receivedAgo),
-    discountEndsOn: discountIn === null ? null : day(discountIn), status });
+    discountEndsOn: discountIn === null ? null : day(discountIn), status },
+  place);
 
 export const FLEET_FINES: readonly FleetFine[] = [
   fine(1, "veh-003", "2026-10-12T14:20", "Sheikh Zayed Bridge",
     "Exceeding the speed limit", 600, 4, 13, 9),
-  fine(2, "veh-003", "2026-05-28T10:05", "Corniche Road",
+  fine(2, "veh-003", "2026-05-28T10:05", () => `${landmark()} Road`,
     "Parking in a prohibited place", 300, 0, 140, null, "closed"),
   fine(3, "veh-003", "2026-06-01T22:10", "Mussafah Industrial",
     "Not keeping a safe distance", 400, 4, 7, 18),
   fine(4, "veh-002", "2026-10-18T18:42", "Al Khaleej Al Arabi Street",
     "Exceeding the speed limit", 700, 4, 8, 14),
-  fine(5, "veh-004", "2026-10-20T11:15", "Khalidiya",
+  fine(5, "veh-004", "2026-10-20T11:15", () => placeArea("br-khalidiya"),
     "Parking in a prohibited place", 300, 0, 5, 20),
   fine(6, "veh-004", "2026-10-25T09:30", "Hamdan Street",
     "Stopping on the hard shoulder", 400, 0, 1, 25),
@@ -64,7 +76,8 @@ export const FLEET_FINES: readonly FleetFine[] = [
     "Using a phone while driving", 800, 4, 11, 12),
   fine(9, "veh-007", "2026-08-09T20:30", "Yas Island",
     "Exceeding the speed limit", 600, 4, 75, null),
-  fine(10, "veh-008", "2026-06-20T08:20", "Al Ain Road",
+  fine(10, "veh-008", "2026-06-20T08:20",
+    () => `${placeArea("br-al-ain")} Road`,
     "Crossing a red light", 800, 4, 130, null, "closed"),
 ];
 
@@ -83,9 +96,9 @@ export interface FleetCharge {
 
 let n = 0;
 const chg = (vehicleId: string, at: Moment, kind: ChargeKind,
-  operator: string, place: string, amount: number): FleetCharge =>
-  ({ id: `chg-${String(++n).padStart(3, "0")}`, vehicleId, at, kind,
-    operator, place, amount: fleetAed(amount) });
+  operator: string, place: Where, amount: number): FleetCharge =>
+  lazyPlace<FleetCharge>({ id: `chg-${String(++n).padStart(3, "0")}`,
+    vehicleId, at, kind, operator, amount: fleetAed(amount) }, place);
 
 export const FLEET_CHARGES: readonly FleetCharge[] = [
   chg("veh-001", "2026-10-04T08:12", "toll", "Salik", "Al Garhoud", 4),
@@ -105,9 +118,9 @@ export const FLEET_CHARGES: readonly FleetCharge[] = [
   chg("veh-003", "2026-10-22T12:35", "parking", "City parking",
     "Hamdan Street", 12),
   chg("veh-004", "2026-10-14T10:15", "parking", "City parking",
-    "Khalidiya", 8),
+    () => placeArea("br-khalidiya"), 8),
   chg("veh-004", "2026-10-19T14:00", "parking", "City parking",
-    "Khalidiya", 8),
+    () => placeArea("br-khalidiya"), 8),
   chg("veh-005", "2026-10-09T09:40", "toll", "Darb", "Sheikh Zayed Bridge",
     4),
   chg("veh-005", "2026-10-16T09:35", "parking", "City parking",

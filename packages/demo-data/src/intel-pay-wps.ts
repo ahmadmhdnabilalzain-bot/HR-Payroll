@@ -9,6 +9,7 @@ import {
 } from "@payroll/wps";
 import { AS_OF } from "./calendar";
 import type { DemoCompany } from "./types";
+import { PayrollBank, payrollBank } from "./workforce";
 
 /**
  * File check before the bank (docs/specs/2026-11-29-intel-pay.md,
@@ -45,14 +46,16 @@ export function bankProfiles(): BankProfile[] {
   return ROUTING_CODES.map((r, i): BankProfile => ({
     id: `bank-${r.entityId}`, bank: r.name, routingCode: r.code,
     notes: i === 0 ? [{ id: "sample-1",
-      text: "Sample reminder: ask the bank for its current file guide " +
+      text: `Sample reminder: ask ${payrollBank()} for its current file ` +
+        `guide ` +
         "before each year end.", source: BANK_SAMPLE_SOURCE,
       enteredBy: "emp-029", enteredOn: "2026-10-12", check: null }] : [] }));
 }
 
-export const BANK_DECIDES = "The bank decides what it accepts. Rules here " +
-  "are notes you entered with their source; the product ships none of its " +
-  "own and does not claim the file will be accepted.";
+export const BANK_DECIDES = (): string => `${PayrollBank()} decides ` +
+  "what it accepts. Rules here are notes you entered with their source; " +
+  "the product ships none of its own and does not claim the file will be " +
+  "accepted.";
 
 const PLAIN: Record<string, string> = {
   ACCOUNT_LENGTH: "The account number is not 23 characters long (AE and " +
@@ -171,7 +174,7 @@ export function proposalsFor(text: string, findings: readonly Finding[])
       out.push(hits.length === 1 ? { ...base, id: `routing:${f.line}`,
         field: 3, kind: "routing", advice: "", choices: [{ id: "r0",
           value: hits[0]!.code, label: hits[0]!.label }] }
-        : none("Ask the bank for the routing code that matches this " +
+        : none(`Ask ${payrollBank()} for the routing code that matches this ` +
           "person's account."));
     } else if (f.code === "AMOUNT_FORMAT" && /^\d+(\.\d+)?$/.test(f.value)) {
       const [w, fr = ""] = f.value.split(".");

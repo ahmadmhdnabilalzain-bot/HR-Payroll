@@ -23,6 +23,7 @@ import {
   movesDataOf,
   offerViews,
 } from "./wp3";
+import { hqWord, placeShort } from "./workforce";
 
 /**
  * WPE exit interviews, signatures, documents and the leave and
@@ -388,9 +389,9 @@ export const GEOFENCE_NOTE = "Example sites and radii. Your location is " +
 
 /** The three places staff may clock in from (radius in metres). */
 export function clockSites(c: DemoCompany): ClockSite[] {
-  const names: Record<string, string> = { "hq-abu-dhabi": "Head office",
-    "br-khalidiya": "Khalidiya branch", "br-al-ain": "Al Ain branch" };
-  return Object.entries(names).map(([id, name]) => {
+  const ids = ["hq-abu-dhabi", "br-khalidiya", "br-al-ain"];
+  return ids.map((id) => {
+    const name = placeShort(id);
     const staff = live(c).filter((e) => e.location === id).length;
     return { id, name, radius: 150, staff,
       display: `${name}, within 150 metres` };
@@ -406,7 +407,7 @@ export function phonePunches(c: DemoCompany): PhoneEntry[] {
     d.status === "present").flatMap((d) => {
     const e = byId(c, d.employeeId);
     if (e.jobKey !== "relationship-manager") return [];
-    return [{ employeeId: e.id, name: e.fullName, site: "Head office",
+    return [{ employeeId: e.id, name: e.fullName, site: hqWord(),
       when: `${displayDate(d.date)}, ${hm(d.clockIn)}`, inside: true }];
   });
 }

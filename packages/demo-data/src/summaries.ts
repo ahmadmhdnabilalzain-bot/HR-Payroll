@@ -8,6 +8,7 @@ import {
 import { dateOf, plural, type DisplayDate } from "./display";
 import { issuesOf } from "./issues";
 import type { DemoCompany } from "./types";
+import { SalaryFile } from "./workforce";
 
 export interface CalendarItem { key: string; label: string;
   date: DisplayDate; basis: "planned date" | "our reading" }
@@ -41,7 +42,7 @@ export function payCalendar(c: DemoCompany): PayCalendar {
   const items = [sample("cutOff", "Cut-off for changes", p.cutOff),
     sample("asOf", "Today", p.asOf),
     sample("approveBy", "Sign off by", p.approveBy),
-    sample("salaryFileSent", "Salary file sent", p.salaryFileSent),
+    sample("salaryFileSent", `${SalaryFile()} sent`, p.salaryFileSent),
     sample("payday", "Payday", p.payday),
     ...(due === null ? [] : [{ key: "settlementDue",
       label: "Final settlement due", date: { iso: due.iso,

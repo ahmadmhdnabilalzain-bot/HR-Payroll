@@ -34,8 +34,9 @@ const KINDS: { kind: SandboxKind; label: string }[] = [
   { kind: "overtime-rates", label: "Change overtime rates" },
 ];
 
-const PAGE_LEDE = "Try a change to how people are paid and see October " +
-  "worked out again for the people it reaches. " + SANDBOX_NOT_SAVED;
+const pageLede = (): string => "Try a change to how people are paid " +
+  "and see October worked out again for the people it reaches. " +
+  SANDBOX_NOT_SAVED();
 
 /** The pay-structure sandbox (R41): a what-if, never the real run. */
 export function Sandbox() {
@@ -188,7 +189,7 @@ export function Sandbox() {
   if (draft === null || result === null) {
     return (
       <div className={s.page}>
-        <PageHead title="Pay-structure sandbox" lede={PAGE_LEDE}
+        <PageHead title="Pay-structure sandbox" lede={pageLede()}
           crumbs={[{ label: "Pay run", href: hrefOf("pay-run") }]}
           actions={draft === null ? undefined : (
             <button type="button" className={`${b.btn} ${b.quiet}`}
@@ -230,7 +231,7 @@ export function Sandbox() {
     <>
       <ReportPage id="sb-title" title="Pay-structure sandbox"
         crumbs={[{ label: "Pay run", href: hrefOf("pay-run") }]}
-        period={`${detail}. ${SANDBOX_NOT_SAVED} ${result.scopeText}. ` +
+        period={`${detail}. ${SANDBOX_NOT_SAVED()} ${result.scopeText}. ` +
           result.summaryText}
         meta={picker}
         figure={{ label: "Change to net pay", value: (

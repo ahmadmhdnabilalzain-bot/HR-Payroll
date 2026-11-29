@@ -1,6 +1,6 @@
 import { act, cleanup, render, screen, waitFor }
   from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { runApprovalId } from "../../src/demo/derive";
 import { DemoProvider } from "../../src/demo/state";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
@@ -34,6 +34,9 @@ const show = (rest: string[], o: { role?: "hr" | "gm" | "it" | "employee";
     </DemoProvider>
   </LocaleProvider>); });
 
+// The demo story is kept in sessionStorage (demo/persist.ts): each test
+// starts from a clean tab.
+beforeEach(() => { try { sessionStorage.clear(); } catch { /* none */ } });
 afterEach(cleanup);
 
 describe("the ledger pages", () => {

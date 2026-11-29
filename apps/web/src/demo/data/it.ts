@@ -29,8 +29,8 @@ import type { ItData } from "./it-types";
 export function adaptIt(c: DemoCompany): ItData {
   return {
     kindText: IT_KIND_TEXT, classText: COST_CLASS_TEXT, kinds: IT_KINDS,
-    models: IT_MODELS, software: IT_SOFTWARE, sites: IT_SITES,
-    siteOfLocation: (l) => SITE_OF_LOCATION[l] ?? IT_SITES[0]!,
+    models: IT_MODELS, software: IT_SOFTWARE, sites: IT_SITES(),
+    siteOfLocation: (l) => SITE_OF_LOCATION[l] ?? IT_SITES()[0]!,
     stock: IT_STOCK, team: itTeam(c), assets: seedAssets(c),
     oldAfterYears: OLD_AFTER_YEARS,
     limits: { A: CLASS_A_MAX, B: CLASS_B_MAX }, kindCode: KIND_CODE,

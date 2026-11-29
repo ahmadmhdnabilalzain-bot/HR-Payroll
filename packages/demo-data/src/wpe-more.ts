@@ -17,6 +17,7 @@ import {
   movesDataOf,
 } from "./wp3";
 import { gradeBands, jobCatalogue } from "./wpd-structure";
+import { codePrefix } from "./workforce";
 
 /**
  * WPE more: the new-employee sheet (P04), the claim route for My
@@ -61,7 +62,8 @@ export interface NewHireStart {
 
 /** Number the next record takes, after the staff list and the ones made. */
 export const nextEmployeeNumber = (c: DemoCompany, made = 0): string =>
-  `ZB-${String(c.employees.length + 1 + made).padStart(4, "0")}`;
+  `${codePrefix()}-${String(c.employees.length + 1 + made)
+    .padStart(4, "0")}`;
 
 /** Accepted offers whose person is not yet on the staff list. */
 export function newHireStarts(c: DemoCompany): NewHireStart[] {

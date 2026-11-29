@@ -16,6 +16,14 @@ import {
   GRADE_TRANSPORT,
 } from "./roster-data";
 import type { DemoCompany, DemoEmployee } from "./types";
+import {
+  aJob,
+  jobLabel,
+  placeArea,
+  placeShort,
+  salaryFile,
+  theEmployer,
+} from "./workforce";
 
 /**
  * WP3: hiring, joining and leaving. FICTIONAL candidates, offers,
@@ -315,8 +323,8 @@ function reqSpecs(es: readonly DemoEmployee[]): ReqSpec[] {
       location: hire.location, grade: hire.grade, openings: 1,
       status: "filled", reason: "growth",
       positions: [positionIdOf(hire.id)], openedOn: "2026-07-13",
-      published: false, note: "Filled: the new teller joined on " +
-      `${shortDateText(hire.joiningDate)}.` },
+      published: false, note: `Filled: the new ${jobLabel("teller")
+        .toLowerCase()} joined on ${shortDateText(hire.joiningDate)}.` },
     { id: "req-002", jobKey: leaver.jobKey, dept: leaver.departmentId,
       location: leaver.location, grade: leaver.grade, openings: 1,
       status: "open", reason: "backfill", replaces: leaver.id,
@@ -345,7 +353,9 @@ const CANDS: readonly CandSpec[] = [
     applied: "2026-07-20", source: "Job portal", offer: "offer-001",
     interviews: [["2026-07-29", "pass", "Good with customers"],
       ["2026-08-05", "pass", "Counted cash without errors"]],
-    note: "Joined as a teller after the offer was accepted." },
+    get note() {
+      return `Joined as ${aJob("teller")} after the offer was accepted.`;
+    } },
   { id: "cand-002", req: "req-001", name: "Hana Mustafa", nat: "EG",
     stage: "rejected", applied: "2026-07-22", source: "Job portal",
     interviews: [["2026-07-30", "fail", "Asked for a head office role"]],
@@ -373,8 +383,11 @@ const CANDS: readonly CandSpec[] = [
     note: "UAE national; the panel has not sent its feedback yet." },
   { id: "cand-008", req: "req-003", name: "Faisal Chaudhry", nat: "PK",
     stage: "offer", applied: "2026-09-14", source: "Former staff",
-    offer: "offer-003", former: true, interviews: [
-      ["2026-09-22", "pass", "Knows the bank's credit forms"]],
+    offer: "offer-003", former: true,
+    get interviews(): [string, InterviewOutcome, string][] {
+      return [["2026-09-22", "pass",
+        `Knows ${theEmployer()}'s credit forms`]];
+    },
     note: "Worked here before; offer accepted, joins again in November." },
   { id: "cand-009", req: "req-003", name: "Mona Elsayed", nat: "EG",
     stage: "withdrawn", applied: "2026-09-10", source: "Agency",
@@ -559,9 +572,10 @@ function buildJoiners(es: readonly DemoEmployee[], offers: HiringOffer[],
       isoIn(j, -3), isoIn(j, -3)],
     ["passport-copies", "Passport and photo copies collected", "hr", j, j],
     ["system-access", "Laptop and system access ready", "it", j, j],
-    ["induction", "Branch induction with the branch manager", "manager",
+    ["induction", `Branch induction with the ${jobLabel("branch-manager")
+      .toLowerCase()}`, "manager",
       isoIn(j, 4), isoIn(j, 4)],
-    ["bank-details", "Bank account details for the salary file",
+    ["bank-details", `Bank account details for the ${salaryFile()}`,
       "finance", isoIn(j, 7), bankDone],
     ["medical", "Medical fitness test", "hr", isoIn(j, 7), isoIn(j, 6)],
     ["residence-id", "Residence visa and Emirates ID application", "hr",
@@ -671,13 +685,14 @@ function buildMoves(es: readonly DemoEmployee[], offers: HiringOffer[],
   return [
     mk("move-001", noora, seat("dept-retail", "br-khalidiya", noora.jobKey,
       noora.grade), now(noora), "2026-02-01", "completed",
-    "Moved to the Al Ain branch; no change in role or pay."),
+    `Moved to the ${placeShort("br-al-ain")}; no change in role or pay.`),
     mk("move-002", nimal, seat("dept-retail", "br-khalidiya", "teller",
       nimal.grade), now(nimal), "2026-03-02", "completed",
     "Moved from the branch counter to the head office archive."),
     mk("move-003", saeed, now(saeed), seat(saeed.departmentId, "br-al-ain",
       saeed.jobKey, saeed.grade), "2026-11-16", "approved",
-    "Covers the Al Ain counter while a teller is on leave."),
+    `Covers the ${placeArea("br-al-ain")} counter while ${aJob("teller")} ` +
+      "is on leave."),
     { id: "move-004", kind: "rejoin", status: "approved",
       statusText: "Offer accepted, starts later", employeeId: null,
       personName: former.name, effectiveOn: re.joiningDate,

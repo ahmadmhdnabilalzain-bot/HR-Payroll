@@ -8,6 +8,7 @@ import {
 import { AS_OF } from "./calendar";
 import { dateOf, displayDate, plural, type DisplayDate } from "./display";
 import type { DemoCompany, DemoEmployee } from "./types";
+import { salaryFile } from "./workforce";
 
 /**
  * WPE privacy and retention (S26). FICTIONAL sample data. This is a
@@ -65,7 +66,7 @@ export function privacyCategories(c: DemoCompany): PrivacyCategory[] {
       sensitive: false, seenBy: ["HR manager", "General manager"],
       sampleMonths: 60 }),
     cat({ id: "pay", name: "Pay and bank",
-      holds: "Salary, payslips, bank account for the salary file.",
+      holds: `Salary, payslips, bank account for the ${salaryFile()}.`,
       why: "To pay salary and show what was paid.",
       basis: OTHER_LAWS, sensitive: false,
       seenBy: ["HR manager", "General manager"], sampleMonths: 60 }),

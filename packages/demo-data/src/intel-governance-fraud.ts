@@ -4,6 +4,7 @@ import { displayDate } from "./display";
 import { settingValue } from "./intel-governance-modules";
 import type { DemoCompany } from "./types";
 import { expiryFeed, PERSON_KINDS } from "./wpe-expiry";
+import { salaryFile } from "./workforce";
 
 /**
  * Idea 1 (spec 1): payroll checks. Pure rules over a facts table, plus
@@ -198,7 +199,7 @@ export function fraudFindings(facts: FraudFacts,
     out.push(make("shared-iban", "Two people are paid to one account",
       g.map((p) => p.id), [`${g.length} people share an account ending ` +
         `${tail(g[0]!.iban!)}.`, ...g.map((p) => `${p.name} joined ` +
-        `${day(p.joinedOn)}.`)], "The salary file and the roster."));
+        `${day(p.joinedOn)}.`)], `The ${salaryFile()} and the roster.`));
   }
   for (const g of groups(facts.people, (p) => p.eid)) {
     out.push(make("shared-eid", "Two people hold one Emirates ID number",

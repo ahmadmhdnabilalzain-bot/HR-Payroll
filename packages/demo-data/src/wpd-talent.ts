@@ -12,6 +12,12 @@ import {
   shortDateText,
 } from "./wp3";
 import { employedIn } from "./payroll";
+import {
+  EmployerNoun,
+  hqWord,
+  partnerName,
+  theEmployer,
+} from "./workforce";
 
 /**
  * WPD talent: skills, training and engagement surveys. FICTIONAL
@@ -57,8 +63,9 @@ const DEPT_SKILLS: Record<string, string[]> = {
   it: ["sk-systems"],
 };
 
-export const SKILL_BASIS = "Levels worked out from years in the " +
-  "bank (under 1 year is level 1, 1 to 2 is 2, 3 to 6 is 3, 7 and more " +
+export const SKILL_BASIS = (): string => "Levels worked out from " +
+  `years in ${theEmployer()} ` +
+  "(under 1 year is level 1, 1 to 2 is 2, 3 to 6 is 3, 7 and more " +
   "is 4). Required level follows grade (up to 3 is 2, 4 to 6 is 3, 7 and " +
   "above is 4). They stand in until managers record assessed levels.";
 
@@ -124,21 +131,27 @@ export interface TrainingCourse { id: string; name: string;
   provider: string; mandatory: boolean; repeatDays: number | null;
   audience: string }
 
-const PROVIDER = "Zarqan Demo Academy";
+const academy = (): string => partnerName("Academy");
 
 export const TRAINING_COURSES: readonly TrainingCourse[] = [
-  { id: "tr-induction", name: "Bank induction", provider: PROVIDER,
-    mandatory: true, repeatDays: null, audience: "New joiners, within 30 " +
-      "days" },
+  { id: "tr-induction", mandatory: true, repeatDays: null,
+    get name() { return `${EmployerNoun()} induction`; },
+    get provider() { return academy(); },
+    audience: "New joiners, within 30 days" },
   { id: "tr-aml", name: "Anti-money-laundering refresher",
-    provider: PROVIDER, mandatory: true, repeatDays: 365,
+    get provider() { return academy(); }, mandatory: true,
+    repeatDays: 365,
     audience: "Retail, corporate, operations, credit, compliance" },
-  { id: "tr-data", name: "Customer data protection", provider: PROVIDER,
-    mandatory: true, repeatDays: 365, audience: "All staff" },
-  { id: "tr-fire", name: "Fire safety briefing", provider: PROVIDER,
-    mandatory: true, repeatDays: 365, audience: "Head office staff" },
-  { id: "tr-lead", name: "Leading a team", provider: PROVIDER,
-    mandatory: false, repeatDays: null, audience: "Grades 7 to 9" },
+  { id: "tr-data", name: "Customer data protection",
+    get provider() { return academy(); }, mandatory: true,
+    repeatDays: 365, audience: "All staff" },
+  { id: "tr-fire", name: "Fire safety briefing",
+    get provider() { return academy(); }, mandatory: true,
+    repeatDays: 365,
+    get audience() { return `${hqWord()} staff`; } },
+  { id: "tr-lead", name: "Leading a team",
+    get provider() { return academy(); }, mandatory: false,
+    repeatDays: null, audience: "Grades 7 to 9" },
 ];
 
 export const FIRE_BRIEFING = { on: "2026-11-04", time: "10:00" } as const;

@@ -4,6 +4,7 @@ import type {
   Resolution,
 } from "./data/recon-types";
 import type { Role } from "./state";
+import { codeInitials } from "../tenant/workforce";
 
 /**
  * Bank reconciliation, done during the demo (Pay > Bank reconciliation).
@@ -65,7 +66,8 @@ export const SEED_RULE: LearnedRule = { id: "rule-seed-fee",
 const HR_SEP: Who = { by: "emp-028", role: "hr", on: "2026-09-30" };
 
 export const RECON_INITIAL: ReconSlice = { recon: {
-  loaded: { "2026-09": { ...HR_SEP, file: "ZDB-PAYROLL-2026-09.csv" } },
+  loaded: { "2026-09": { ...HR_SEP,
+    get file() { return `${codeInitials()}-PAYROLL-2026-09.csv`; } } },
   resolutions: {}, manual: {}, rules: [SEED_RULE],
   ready: { "2026-09": HR_SEP },
   signed: { "2026-09": { by: "emp-001", role: "gm", on: "2026-10-01",

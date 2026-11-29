@@ -1,11 +1,11 @@
 import { AS_OF } from "./calendar";
-import { DEMO_EMAIL_DOMAIN } from "./roster";
 import { payCalendar } from "./summaries";
 import type { DemoCompany } from "./types";
 import { plural } from "./display";
 import { APPROVAL_RULES, accessUsers } from "./wp9";
 import { holidays } from "./wpd-templates";
 import { shortDateText } from "./wp3";
+import { emailDomain } from "./workforce";
 
 /**
  * WPE connections (S32 decisions by WhatsApp, S33 email in, S34
@@ -118,12 +118,12 @@ function emailIn(c: DemoCompany): ConnectPage {
     groups: [
       { title: "Address", items: [
         item("em:address", "Receiving address",
-          `hr@inbox.${DEMO_EMAIL_DOMAIN}`,
+          `hr@inbox.${emailDomain()}`,
           "An example address on a .test domain. It does not exist."),
         item("em:switch", "Email in", "Off",
           "Off until a real address is set up for the company.", ON_OFF),
         item("em:senders", "Who may send", "Company only",
-          `Only senders at @${DEMO_EMAIL_DOMAIN} are read; others are ` +
+          `Only senders at @${emailDomain()} are read; others are ` +
           "held for HR to look at.", ["Company only", "Anyone"]),
       ] },
       { title: "Where a message goes", items: [
@@ -149,7 +149,7 @@ function calendar(c: DemoCompany): ConnectPage {
   const feed = (id: string, label: string, n: number, who: string,
     tail: string, what: string): ConnectItem => item(`cal:${id}`, label,
     "Off", `${plural(n, "event", "events")}: ${what}. For ${who}. ` +
-    `Address https://calendar.${DEMO_EMAIL_DOMAIN}/feeds/${id}/` +
+    `Address https://calendar.${emailDomain()}/feeds/${id}/` +
     `${"*".repeat(8)}${tail}`, ON_OFF);
   return { id: "calendar", title: "Calendar feeds",
     lede: "Show leave, holidays and dates in a phone or desktop " +

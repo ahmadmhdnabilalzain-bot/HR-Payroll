@@ -29,6 +29,14 @@ import {
 } from "./wp3";
 import { jobCatalogue } from "./wpd-structure";
 import { reportMonth } from "./wp7";
+import {
+  deptLabel,
+  employerNoun,
+  jobLabel,
+  salaryFile,
+  term,
+  theEmployer,
+} from "./workforce";
 
 /**
  * WPE hiring: the hiring budget (positions management has budgeted,
@@ -219,7 +227,8 @@ interface SeatSpec { positionId: string; requisitionId: string;
 const SEATS: readonly SeatSpec[] = [
   { positionId: "", requisitionId: "req-001", steps: 0, start: null,
     requestId: "hreq-001", signedOn: "2026-07-10",
-    note: "Filled: the new teller is on the payroll." },
+    get note() { return `Filled: the new ${jobLabel("teller")
+      .toLowerCase()} is on the payroll.`; } },
   { positionId: "", requisitionId: "req-002", steps: 4,
     start: "2026-12-01", requestId: "hreq-002", signedOn: "2026-09-18",
     note: "Replaces the relationship manager who left; budgeted four " +
@@ -438,9 +447,11 @@ const DUTIES: Record<string, string[]> = {
   credit: ["Analyse financial statements and cash flow.",
     "Write credit papers with a clear recommendation.",
     "Review covenants and flag early warning signs."],
-  it: ["Run and patch the bank's servers and core systems.",
-    "Look after user access and backups.",
-    "Fix incidents and write down what was done."],
+  get it() {
+    return [`Run and patch ${theEmployer()}'s servers and core systems.`,
+      "Look after user access and backups.",
+      "Fix incidents and write down what was done."];
+  },
   operations: ["Process payments and transfers on time.",
     "Check every instruction against the client's mandate.",
     "Keep the records and the daily reconciliations in order."],
@@ -460,11 +471,17 @@ const DUTIES: Record<string, string[]> = {
 
 const MUST: Record<string, string[]> = {
   branch: ["Two years at a bank counter", "Arabic and English"],
-  corporate: ["Five years in corporate banking", "A book of clients"],
+  get corporate() {
+    return [`Five years in ${deptLabel("corp").toLowerCase()}`,
+      "A book of clients"];
+  },
   credit: ["Three years of credit analysis", "Strong with spreadsheets"],
   it: ["Three years running Linux and Windows servers",
     "Network basics"],
-  operations: ["Two years in bank operations", "Accurate with detail"],
+  get operations() {
+    return [`Two years in ${employerNoun()} operations`,
+      "Accurate with detail"];
+  },
   compliance: ["Three years in compliance or AML",
     "Clear writing in English"],
   finance: ["A degree in accounting", "Two years closing the month"],
@@ -477,8 +494,8 @@ const NICE: Record<string, string[]> = {
   branch: ["Has sold savings products"],
   corporate: ["Knows trade finance"],
   credit: ["Has worked with SME lending"],
-  it: ["Has run a core banking system"],
-  operations: ["Knows the salary file process"],
+  get it() { return [`Has run ${term("coreSystem")}`]; },
+  get operations() { return [`Knows the ${salaryFile()} process`]; },
   compliance: ["Has a recognised AML qualification"],
   finance: ["Has worked with payroll journals"],
   hr: ["Has run a payroll"],

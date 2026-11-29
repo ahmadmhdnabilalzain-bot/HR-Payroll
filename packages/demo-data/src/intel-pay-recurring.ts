@@ -6,6 +6,7 @@ import { IT_SOFTWARE } from "./wpg-it";
 import { FLEET_ASSIGNMENTS, FLEET_VEHICLES } from "./wpg-fleet";
 import { FLEET_COSTS } from "./wpg-fleet-lines";
 import { PRO_DIRECTORY } from "./wpf-pro";
+import { PayrollBank, payrollBank } from "./workforce";
 
 /**
  * Recurring-charge finder (docs/specs/2026-11-29-intel-pay.md, section
@@ -104,7 +105,7 @@ function feeLines(c: DemoCompany): ChargeLine[] {
   return (["2026-09", "2026-10"] as const).flatMap((p) =>
     buildStatement(c, p).lines.filter((l) => l.narrative.includes("FEE"))
       .map((l): ChargeLine => ({ id: `fee-${l.id}`, source: "bank-fee",
-        supplier: "The bank", product: l.narrative.toLowerCase()
+        supplier: `${PayrollBank()}`, product: l.narrative.toLowerCase()
           .replace(/^./, (m) => m.toUpperCase()),
         holder: { kind: "company", id: "" }, month: p, billedOn: l.date,
         amount: l.amount, ref: l.reference })));
@@ -278,13 +279,14 @@ export function findRecurring(c: DemoCompany, jumpBps: number,
   for (const [k, ls] of feeSeries) {
     if (ls.length === 1 && ls[0]!.month === cur) {
       out.push({ id: `f-new-${k.replace(/\W+/g, "-").toLowerCase()}`,
-        kind: "new-charge", source: "bank-fee", supplier: "The bank",
+        kind: "new-charge", source: "bank-fee", supplier: `${PayrollBank()}`,
         title: `${k}: new this month`, why: "It was not on last month's " +
           "statement.", personId: null, evidence: ls,
         monthly: ls[0]!.amount, steps: [STEP("ask-supplier", "hr",
-          "Ask the bank what it is for", "Ask the bank for the fee's " +
+          `Ask ${payrollBank()} what it is ` +
+            `for`, `Ask ${payrollBank()} for the fee's ` +
           "terms and whether it applies to this company."),
-        STEP("cancel", "it", "Ask to stop it", "Ask the bank to stop " +
+        STEP("cancel", "it", "Ask to stop it", `Ask ${payrollBank()} to stop ` +
           "the fee if it does not apply."),
         STEP("reassign", "hr", "Note it", "Add it to the list of " +
           "expected charges if it is right.")] });
