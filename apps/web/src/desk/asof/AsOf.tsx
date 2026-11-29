@@ -54,7 +54,8 @@ export function AsOf(_p: { rest: string[] }) {
       <Strip items={[["People employed", x.headcount],
         ["Monthly basic pay", <Money key="b" value={x.basicBill}
           size="md" />],
-        ["End of service, computed", x.entitlement === null ? missingWord(x.missing)
+        ["End of service, computed", x.entitlement === null
+          ? missingWord(x.missing)
           : <Money key="e" value={x.entitlement} size="md" />],
         ["Unused leave", x.leaveValue === null ? missingWord(x.missing)
           : <Money key="l" value={x.leaveValue} size="md" />]]} />
