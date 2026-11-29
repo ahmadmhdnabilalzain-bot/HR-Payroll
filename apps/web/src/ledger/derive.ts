@@ -367,7 +367,7 @@ export function buildLedger(src: Sources): Ledger {
       stmt = add(seal({ ...base(stmtId, SERIES.stmt, "system",
         "stmt-match"), entryDate: src.today, postingDate: p.postingDate,
       period: periodOf(p.postingDate), originalPeriod: p.originalPeriod,
-      ruleId: "statement-matched", ruleVersion: 1, rolledUp: false,
+      ruleId: "statement-match", ruleVersion: 1, rolledUp: false,
       lines: [lineOf(1, "1090", fileJournal.total, 0n, null),
         lineOf(2, cashAccount(src.mode), 0n, fileJournal.total, null)] },
       count), stmtId, "unbalanced");

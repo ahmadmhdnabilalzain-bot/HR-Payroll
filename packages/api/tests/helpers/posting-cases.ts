@@ -21,7 +21,8 @@ import {
   proposeRule,
   signOffRule,
 } from "../../src/ledger/rules-store";
-import { BUILTIN_RULES } from "@payroll/engine";
+import { BUILTIN_RULES, clearingEvent, ledgerFils }
+  from "@payroll/engine";
 import { openControlWorld, stamp, type ControlWorld, type Person }
   from "./control-world";
 import { AT, companyKey } from "./journal-world";
@@ -116,6 +117,54 @@ export function postingCases(open: () => Promise<DbPair>): void {
         "SELECT count(*)::text AS n FROM payroll_postings");
       expect(pp!.n).toBe("1");
     });
+
+    it("clears the paid file to 1090, then the statement to 1095",
+      async () => {
+        await queue(await payRun(3), 1);
+        const file = randomUUID();
+        const step = (event: "salary-file-release" | "statement-match",
+          fileId: string, amount: bigint) => w.as(COMPANY_A, USER_A,
+          (tx) => writePostingEvent(tx, key(), {
+            companyId: COMPANY_A, entityId: w.entityId, sourceType: event,
+            sourceId: fileId, revision: 1, event, entryDate: "2026-03-31",
+            payload: payloadOf(clearingEvent(event, ledgerFils(amount))
+              .groups), preparedBy: MAKER, signedOffBy: CHECKER, at: AT,
+            newId: () => randomUUID() }));
+        await step("salary-file-release", file, 908_430_94n);
+        await step("statement-match", file, 908_430_94n);
+        expect(await run()).toMatchObject({ posted: 3, exceptions: [] });
+        // The file only: the 25,300.00 held stays owed in 2115.
+        expect(BigInt(await sum("2110", "credit"))
+          - BigInt(await sum("2110", "debit"))).toBe(0n);
+        expect(await sum("2115", "credit")).toBe("2530000");
+        expect(await sum("1090", "credit")).toBe("90843094");
+        expect(await sum("1090", "debit")).toBe("90843094");
+        expect(await sum("1095", "credit")).toBe("90843094");
+        const js = await w.admin.query<{ series: string;
+          total_debit: bigint }>(
+          "SELECT series, total_debit FROM journals ORDER BY chain_seq");
+        expect(js.map((j) => j.series)).toEqual(["PR", "PF", "BM"]);
+        expect(js.slice(1).every((j) => j.total_debit === 90843094n))
+          .toBe(true);
+      });
+
+    it("a clearing step is refused unbalanced, never half posted",
+      async () => {
+        const bad = payloadOf([{ department: null, headcount: 0, terms: {
+          "release.owed": 100n, "release.cleared": 90n } }]);
+        await w.as(COMPANY_A, USER_A, (tx) => writePostingEvent(tx, key(), {
+          companyId: COMPANY_A, entityId: w.entityId,
+          sourceType: "salary-file-release", sourceId: randomUUID(),
+          revision: 1, event: "salary-file-release",
+          entryDate: "2026-03-31", payload: bad, preparedBy: MAKER,
+          signedOffBy: CHECKER, at: AT, newId: () => randomUUID() }));
+        const r = await run();
+        expect(r.posted).toBe(0);
+        expect(r.exceptions).toHaveLength(1);
+        const [n] = await w.admin.query<{ n: string }>(
+          "SELECT count(*)::text AS n FROM journals");
+        expect(n!.n).toBe("0");
+      });
 
     it("builds one balanced GL batch with the journal", async () => {
       await queue(await payRun(3), 1);

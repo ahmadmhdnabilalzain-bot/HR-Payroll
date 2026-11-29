@@ -13,6 +13,7 @@ import { inboxNotes, inboxTasks } from "../../src/home/inbox/model";
 import { ledgerFils } from "@payroll/engine";
 import { buildLedger, closeBlocker, trialOf, type Ledger }
   from "../../src/ledger/derive";
+import { matrixOf } from "../../src/ledger/matrix";
 import { payLinesOf, sourcesOf } from "../../src/ledger/sources";
 import { ledgerNotes, ledgerTasks } from "../../src/ledger/notes";
 import { waitingJournals, type LedgerDraftEvent } from "../../src/ledger/state";
@@ -233,6 +234,23 @@ describe("the salary file marked as paid, and the statement", () => {
       expect(l2.standing.find((r) => r.event === "stmt-match")?.waiting)
         .toBe("file-differs");
     });
+
+  it("posts what the posting matrix and the engine's rules say", () => {
+    const l2 = ledgerOf(run(s1, load));
+    for (const [id, event, mode] of [["auto:file:2026-10", "salary-file",
+      "S"], ["auto:stmt:2026-10", "stmt-match", "S"]] as const) {
+      const row = matrixOf(mode).find((r) => r.event === event)!;
+      const j = l2.byId.get(id)!;
+      expect(j.lines.map((y) => [y.account, y.debit > 0n ? "debit"
+        : "credit"])).toEqual(row.lines.map((y) => [y.account, y.side]));
+      expect(j.number.startsWith(row.series)).toBe(true);
+      expect(j.ruleId).toBe(row.ruleId);
+    }
+    expect(matrixOf("B").find((r) => r.event === "stmt-match")!
+      .lines[1]!.account).toBe("1010");
+    expect(matrixOf("S").find((r) => r.event === "stmt-match")!
+      .lines[1]!.account).toBe("1095");
+  });
 
   it("uses account 1010 where the tenant keeps books itself", () => {
     const l = buildLedger({ ...sourcesOf(d0, s1, x, pay), mode: "B" });
