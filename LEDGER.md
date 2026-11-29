@@ -1189,3 +1189,27 @@ real as files). Backed: none. Verified in a browser: none yet.
   Odoo and Zoho. Research: docs/research/2026-11-29-finance-competitors.md
   (Keka, Bayzat, Zoho Payroll, Odoo) plus a second note for Yomly, ZenHR,
   Odoo Accounting and Zoho Books; VAT and tax primary note to follow.
+
+### 24e. Added by the owner, 29 Nov (UAE only; queued behind spec and review)
+
+Both build on what exists (bb4 schedules and Operations, Plan 8 hiring, Plan 10
+goals, grades, the engine's time and overtime packs). Each needs a spec, a
+challenge review and backing (24c) before it counts as done.
+- Complex shift scheduling and multi-branch UAE payroll: shift patterns and
+  rotations (fixed, rotating, split, night, Ramadan hours), per-branch rosters
+  with coverage rules (minimum heads per role and hour), open shifts and
+  bidding, swaps with rules, availability and leave-aware auto-scheduling,
+  overtime and rest-day premiums from the UAE labour-law pack, branch cost
+  centres, per-branch pay calendars and sign-off, branch-level SIF and
+  reports, cross-branch transfers and loans of staff with cost split. UAE law
+  only; every figure sourced in the rule-packs.
+- Deeper recruiting: job requisitions tied to the hiring budget, structured
+  job posts, candidate pipeline with scoring scorecards, interview scheduling
+  against calendars, offer letters from templates with the signing chain,
+  Emiratisation targets shown on the requisition, onboarding handoff, talent
+  pool and referrals, source and time-to-hire analytics. No automated
+  rejection by a model; any ranking shows its basis and a person decides.
+- OKRs: company, department and personal objectives with key results, weights
+  and check-ins, alignment tree to the org chart, progress from live data where
+  a KPI exists, links to appraisals (24, appraisals agent) as evidence only,
+  not as an automatic rating, reminders and a quarterly review ritual.
