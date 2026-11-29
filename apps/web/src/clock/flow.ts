@@ -16,7 +16,7 @@ import {
 /**
  * What one clock event takes from the device, in this order: one
  * location fix (only when the company, the notice and the person all
- * allow it, and only at clock-in or clock-out), then one still with the
+ * allow it, and only at check-in or check-out), then one still with the
  * time and the site burned into it, sent to the file service. A refusal
  * or a missing device never stops the clock event: it becomes a gap
  * with its reason, and HR is told. Nothing here loops or watches.

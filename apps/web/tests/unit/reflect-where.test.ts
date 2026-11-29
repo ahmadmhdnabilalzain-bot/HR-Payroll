@@ -207,7 +207,7 @@ describe("expiry renewal, appraisal progress and the clock", () => {
     expect(tileCount(s1, "my-reviews")).toBe(before - 1);
   });
 
-  it("makes both Homes agree on whether Jose has clocked in", () => {
+  it("makes both Homes agree on whether Jose has checked in", () => {
     const s = as("manager");
     const row = teamTodayRows(d, s).find((r) => r.employeeId === jose);
     const live = liveRow(d, s, jose);

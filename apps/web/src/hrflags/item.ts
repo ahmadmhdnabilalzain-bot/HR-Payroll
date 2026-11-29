@@ -2,6 +2,7 @@ import { hm } from "../absence/classify";
 import { hrefOf } from "../demo/route";
 import type { Ctx, ItemModel, Resolver } from "../item/types";
 import { nameOf } from "../item/util";
+import { personFor } from "../demo/time-off";
 import { parseShortId } from "./notes";
 import { shortDaysOf } from "./flags";
 import { shortKey } from "./state";
@@ -18,6 +19,11 @@ export const shortfallItem: Resolver = (c: Ctx, id: string):
   const a = parseShortId(id);
   if (a === null || c.d.people.person(a.employeeId) === null) return null;
   const { d, s } = c;
+  // IT sees nothing of a person's hours or words.
+  if (s.role === "it") return null;
+  // The words and the file are private to HR and the person; anyone
+  // else who may open the page reads only that a reason came.
+  const own = s.role === "hr" || personFor(d, s.role) === a.employeeId;
   const note = s.shortNotes[shortKey(a.employeeId, a.date)];
   const row = (shortDaysOf(d, s).get(a.employeeId) ?? []).find((x) =>
     x.date === a.date);
@@ -50,9 +56,12 @@ export const shortfallItem: Resolver = (c: Ctx, id: string):
     facts: [
       { label: "Worked", value: worked || "Under the standard",
         iso: a.date },
-      ...(note === undefined || note.reason === "" ? [] : [{
-        label: "Reason sent", value: note.reason, iso: note.sentOn }]),
-      ...(note?.fileName == null ? [] : [{ label: "File",
+      ...(note === undefined || note.reason === "" ? []
+        : own ? [{ label: "Reason sent", value: note.reason,
+          iso: note.sentOn }]
+          : [{ label: "Reason received", value: "Yes",
+            iso: note.sentOn }]),
+      ...(!own || note?.fileName == null ? [] : [{ label: "File",
         value: note.fileName, iso: note.sentOn }]),
       ...(decided === null || justified === undefined ? [] : [{
         label: stateWord, value: `Marked on ${decided.on}`,

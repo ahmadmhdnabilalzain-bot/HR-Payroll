@@ -6,8 +6,11 @@ import { Status } from "./ui";
 export function Devices(p: { d: StructureData }) {
   return (
     <FilterList title="Attendance devices and feeds"
-      lede="The clocks and phones that send punches in. Punches that
-        match no one wait to be matched on the attendance screens."
+      lede="Office staff's time comes from punches sent by the client's
+        own biometric attendance system, connected for each client. This
+        list shows what has arrived; punches that match no one wait to be
+        matched. Check in and check out in the app is for people who work
+        from home."
       rows={p.d.devices} rowKey={(x) => x.id}
       searchText={(x) => `${x.label} ${x.display.where}`}
       segments={[{ id: "all", label: "All", match: () => true },

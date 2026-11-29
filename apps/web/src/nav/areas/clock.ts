@@ -5,16 +5,16 @@ import type { Area } from "../types";
 const STAFF = ["manager", "employee"] as const;
 
 /**
- * Employee clock-in: the clock and My attendance (Me), and the
- * Clock-in log for HR, the General manager and managers (Time). The
+ * Employee check-in: the clock and My attendance (Me), and the
+ * Check-in log for HR, the General manager and managers (Time). The
  * log shows a manager the team's events with the site's name only.
  */
 export const AREAS: readonly Area[] = [
   { id: "me.clock", section: "me", group: "mine",
-    label: { en: "My clock", ar: "بصمتي" },
+    label: { en: "Check in", ar: "بصمتي" },
     status: "live", archetype: "custom", roles: STAFF,
     route: { section: "me", rest: ["clock"] },
-    keywords: "clock in out start work break finish phone photo" },
+    keywords: "clock check in out start work break finish phone photo" },
   { id: "me.attendance", section: "me", group: "mine",
     label: { en: "My attendance", ar: "حضوري" }, status: "live",
     archetype: "custom", roles: STAFF,

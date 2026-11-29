@@ -6,7 +6,7 @@ import type { DemoState } from "./state";
 type Make = (action: string, area: AuditAddition["area"],
   subject: AuditAddition["subject"], summary: string) => AuditAddition;
 
-const WORD = { in: "clocked in", out: "clocked out",
+const WORD = { in: "checked in", out: "checked out",
   "break-start": "started a break", "break-end": "ended a break" } as const;
 
 /**
@@ -36,8 +36,8 @@ export function clockAudit(a: ClockAction, s: DemoState, d: DemoData,
     }
     case "clock-consent": return make("time.clock-notice", "time",
       emp(a.employeeId), a.agreed
-        ? `${name(a.employeeId)} agreed to the clock-in notice.`
-        : `${name(a.employeeId)} chose to clock in without the photo.`);
+        ? `${name(a.employeeId)} agreed to the check-in notice.`
+        : `${name(a.employeeId)} chose to check in without the photo.`);
     case "clock-pause":
     case "clock-resume": return make(`time.clock-${a.type === "clock-pause"
       ? "paused" : "resumed"}`, "time", emp(a.employeeId),
@@ -45,15 +45,15 @@ export function clockAudit(a: ClockAction, s: DemoState, d: DemoData,
       : "resumed"} time tracking.`);
     case "clock-consent-withdraw": return make("time.clock-withdrawn",
       "time", emp(a.employeeId), `${name(a.employeeId)} withdrew ` +
-      "agreement to the clock-in photo.");
+      "agreement to the check-in photo.");
     case "clock-setting": return make("time.clock-setting", "time",
       { kind: "setting", id: "clock", label: "Clock-in capture" },
-      `${who} set clock-in capture to ${a.setting.mode}.`);
+      `${who} set check-in capture to ${a.setting.mode}.`);
     case "clock-photo-view": {
       const e = s.clockEvents.find((x) => x.id === a.eventId);
       return make("time.clock-photo-viewed", "time", e === undefined
         ? { kind: "clock", id: a.eventId, label: "Clock-in photo" }
-        : emp(e.employeeId), `${who} opened a clock-in photo` +
+        : emp(e.employeeId), `${who} opened a check-in photo` +
         `${e === undefined ? "" : ` of ${name(e.employeeId)}`}.`);
     }
     default: return null;

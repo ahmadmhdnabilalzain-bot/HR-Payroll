@@ -19,6 +19,7 @@ import { densityKey, readDensity, writeDensity, type Density }
 import { findNamed, type Named, type Query } from "./text";
 import type { ActionCtx, ActionDef, Offer } from "./types";
 import { salaryFile } from "../../tenant/say";
+import { checksInInApp } from "../../hrflags/workmode";
 
 /** Words that carry no meaning of their own in a typed request. */
 const FILLER = ["the", "a", "an", "of", "for", "to", "with", "my", "please",
@@ -208,19 +209,21 @@ export const requestLetter: ActionDef = {
   },
 };
 
-// -- clock in ---------------------------------------------------------
+// -- check in ---------------------------------------------------------
 
 export const clockIn: ActionDef = {
   id: "clock-in",
-  examples: ["Clock in"],
+  examples: ["Check in"],
   can: (c) => sees(c, { section: "me", rest: ["clock"] }),
   offers(c, q) {
-    if (!q.has("clock", "punch") || !q.has("in", "start")) return [];
+    if (!q.has("clock", "punch", "check") || !q.has("in", "start")) return [];
     const v = dayView(c.data, c.state, meOf(c.data, c.state),
       todayOf(c.data));
     if (v.phase !== "not-in") return [];
+    // Check in in the app is for people who work from home (24bk).
+    if (!checksInInApp(c.data, meOf(c.data, c.state))) return [];
     return [{ key: "clock-in", icon: "calendar", changesState: true,
-      score: 200, title: "Clock in",
+      score: 200, title: "Check in",
       preview: `Records your start at ${c.state.clockNow}, with the ` +
         "same notice and checks as the clock page. You can take it back " +
         "for two minutes.", run: () => c.host({ kind: "clock-in" }) }];

@@ -59,7 +59,7 @@ export const AREAS: readonly Area[] = [
     label: { en: "Phone clock-in", ar: "تسجيل الحضور بالهاتف" },
     status: "live", archetype: "FA", roles: ["hr", "gm", "it"],
     route: more("phone"),
-    keywords: "T12 phone clock in geofence site area mobile" },
+    keywords: "T12 phone check in geofence site area mobile" },
   { id: "time.wfh", section: "time", group: "attendance",
     label: { en: "Work from home", ar: "العمل من المنزل" },
     status: "live", archetype: "RP", roles: ["hr", "gm", "it"],

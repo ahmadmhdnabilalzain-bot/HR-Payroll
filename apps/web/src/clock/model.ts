@@ -19,7 +19,7 @@ import type { DemoState, Role } from "../demo/state";
 import { personFor } from "../demo/time-off";
 
 /**
- * Employee clock-in, as pure selectors over the data and the store:
+ * Employee check-in, as pure selectors over the data and the store:
  * one person's day, the rules for a photo and a place, the overlay the
  * Time boards read, and the alerts. Who may see what is decided here:
  * a manager reads a summary (in, late, the site's name), never a
@@ -122,7 +122,7 @@ export const mayReadClock = (r: Role): boolean =>
 
 /**
  * Today's row for a person the clock decides: someone with events
- * today, or someone who starts the day not clocked in. Null for
+ * today, or someone who starts the day not checked in. Null for
  * everyone else (the seeded record stands).
  */
 export function liveRow(d: DemoData, s: DemoState, id: string)
@@ -183,12 +183,12 @@ export function alertsToday(d: DemoData, s: DemoState,
         ""}, ${row.lateMinutes} minutes after the shift start.` });
     if (row?.presence === "absent") out.push({ id: alertId("missing", id,
       date), kind: "missing", employeeId: id, date,
-    detail: "No clock-in yet, and no leave booked." });
+    detail: "No check-in yet, and no leave booked." });
     if (s.role !== "hr" && s.role !== "gm") continue;
     const evs = dayView(d, s, id, date, true).events;
     if (evs.some((e) => e.away)) out.push({ id: alertId("away", id, date),
       kind: "away", employeeId: id, date,
-      detail: "Clocked in or out away from a site, with a reason." });
+      detail: "Checked in or out away from a site, with a reason." });
     if (evs.some((e) => e.gaps.length > 0)) out.push({ id: alertId("gap",
       id, date), kind: "gap", employeeId: id, date,
     detail: "A wanted photo or place is missing, with a reason." });

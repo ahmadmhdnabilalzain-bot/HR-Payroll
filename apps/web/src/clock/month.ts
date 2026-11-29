@@ -74,7 +74,7 @@ export function monthOf(d: DemoData, s: DemoState, t: TimeData,
       const over = sh !== null && minuteOf(s.clockNow) > sh.start +
         d.clock.graceMinutes;
       return { ...base, mark: over ? "absent" : "none",
-        detail: "Not clocked in yet." };
+        detail: "Not checked in yet." };
     }
     const cin = mins(row.clockIn);
     const cout = mins(row.clockOut);

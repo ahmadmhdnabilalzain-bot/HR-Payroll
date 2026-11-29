@@ -338,7 +338,7 @@ function files(op: Op, c: AuditCtx): AuditAddition | null {
       `document from the file of ${nm(c, op.employeeId)}.`);
     case "clock": return c.make("time.clock-recorded", "time",
       emp(c, op.draft.employeeId), `${nm(c, op.draft.employeeId)} ` +
-      `clocked in or out ${op.draft.via === "kiosk" ? "at the kiosk"
+      `checked in or out ${op.draft.via === "kiosk" ? "at the kiosk"
         : "from a phone"}.`);
     case "unclock": return c.make("time.clock-record-undone", "time",
       sub("clock", op.id, "Clock record"),
