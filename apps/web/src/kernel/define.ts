@@ -100,8 +100,12 @@ export function audit<A extends { type: string }>(
     handle: handle as unknown as AuditDef["handle"] };
 }
 
-export type NoteRow = HomeNotification & { href: string };
-export type TaskRow = HomeTask & { href: string };
+export type NoteRow = HomeNotification & { href: string;
+  /** Arabic wording of the title and body (optional). */
+  ar?: { title: string; text: string } };
+export type TaskRow = HomeTask & { href: string;
+  /** Arabic wording of the title and detail (optional). */
+  ar?: { title: string; text: string } };
 
 /** Inbox rows. `lead` rows come before the data's own notifications,
  * `main` rows after them, `tail` rows are already complete rows. */

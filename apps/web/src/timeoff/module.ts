@@ -5,6 +5,7 @@ import {
   type LeaveSlice,
   reduceLeave,
 } from "../demo/leave-state";
+import { leaveNotes } from "./notes";
 
 declare module "../demo/state" {
   interface DemoState extends LeaveSlice {}
@@ -19,5 +20,8 @@ export default defineModule({
         "request-leave": true, "restore-leave": true, "withdraw-leave": true,
       },
       reduce: reduceLeave }),
+  ],
+  notes: () => [
+    { id: "timeoff", place: "main", provide: (d, s) => leaveNotes(d, s) },
   ],
 });

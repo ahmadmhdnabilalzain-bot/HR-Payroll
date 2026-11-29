@@ -180,12 +180,16 @@ describe("the registry equals today's lists", () => {
     const r = registry();
     expect(r.notes().filter((n) => n.place === "main").map((n) => n.id))
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
-        "tasks-swap", "appraisal", "fleet", "recruiting", "okr"]);
+        "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
+        // Added with 24aq, after the legacy ones, by id.
+        "pay", "people-expiry", "people-more", "people-requests",
+        "timeoff"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
-      .toEqual(["hiring", "asks", "recruiting"]);
+      .toEqual(["hiring", "asks", "recruiting", "people-expiry",
+        "people-more"]);
   });
 
   it("demo-data exports: the barrel is frozen", () => {

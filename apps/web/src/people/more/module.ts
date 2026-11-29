@@ -5,6 +5,7 @@ import {
   type MoreSlice,
   reduceMore,
 } from "../../demo/more-state";
+import { moreNotes, moreTasks } from "./session";
 
 declare module "../../demo/state" {
   interface DemoState extends MoreSlice {}
@@ -24,5 +25,12 @@ export default defineModule({
         "more-hire-restore": true, "more-hire-withdraw": true,
       },
       reduce: reduceMore }),
+  ],
+  notes: () => [
+    { id: "people-more", place: "main",
+      provide: (d, s) => moreNotes(d, s) },
+  ],
+  tasks: () => [
+    { id: "people-more", provide: (d, s) => moreTasks(d, s) },
   ],
 });

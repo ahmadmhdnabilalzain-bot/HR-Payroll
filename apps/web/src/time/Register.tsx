@@ -1,4 +1,6 @@
 import { hrefOf } from "../demo/route";
+import { useDemo } from "../demo/state";
+import { agreedFixes } from "../people/more/session";
 import type { DayRow, SheetRow } from "../demo/data/time-types";
 import { dayText, type Tone } from "../people/words";
 import { FilterList, RecordTabs } from "../ui/templates";
@@ -54,6 +56,8 @@ const DAY: Record<DayRow["state"], [string, Tone]> = {
 export function RegisterRecord(q: { id: string }) {
   const t = useTimeData();
   const who = useWho();
+  const { state } = useDemo();
+  const fixes = agreedFixes(state, q.id);
   const sheet = t.sheets.find((x) => x.employeeId === q.id);
   if (sheet === undefined || !who.visible.has(q.id)) return <Outside />;
   const days = t.days.filter((d) => d.employeeId === q.id)
@@ -78,16 +82,44 @@ export function RegisterRecord(q: { id: string }) {
               <span className={s.num}>Out</span>
               <span className={s.num}>Worked</span>
             </li>
-            {days.map((d) => (
+            {days.map((d) => {
+              const fix = fixes.find((f) => f.date === d.date);
+              return (
               <li key={d.date} className={s.dayRow}>
                 <span>{dayText(d.date, who.lang)}</span>
-                <Status tone={DAY[d.state][1]}>{DAY[d.state][0]}</Status>
-                <span className={s.num}>{d.clockIn ?? "–"}</span>
-                <span className={s.num}>{d.clockOut ?? "–"}</span>
+                {fix === undefined
+                  ? <Status tone={DAY[d.state][1]}>{DAY[d.state][0]}</Status>
+                  : <Status tone="ok">Corrected, agreed</Status>}
+                <span className={s.num}>{fix !== undefined &&
+                  fix.part !== "absent" && fix.part !== "out"
+                  ? fix.clockIn : d.clockIn ?? "–"}</span>
+                <span className={s.num}>{fix !== undefined &&
+                  fix.part !== "absent" && fix.part !== "in"
+                  ? fix.clockOut : d.clockOut ?? "–"}</span>
                 <span className={s.num}>{hm(d.workedMinutes)}</span>
               </li>
-            ))}
+              );
+            })}
           </ul>) },
+        ...(fixes.length === 0 ? [] : [{ id: "fixes",
+          label: `Corrections (${fixes.length})`, render: () => (
+          <div className={s.picker}>
+            <p className={s.note}>Agreed here by the person who decides.
+              The monthly totals above are as exported; a correction is
+              kept as its own line and does not change pay in this demo.
+            </p>
+            <ul className={s.dayList} aria-label="Corrections">
+              {fixes.map((f) => (
+                <li key={f.id} className={s.dayRow}>
+                  <span>{dayText(f.date, who.lang)}</span>
+                  <Status tone="ok">Agreed</Status>
+                  <span className={s.num}>{f.part === "absent"
+                    ? "Absent day" : `${f.clockIn} to ${f.clockOut}`}
+                  </span>
+                  <span>{f.reason}</span>
+                </li>))}
+            </ul>
+          </div>) }]),
         { id: "late", label: "Late and absence", render: () => (
           <div className={s.picker}>
             <p className={s.note}>

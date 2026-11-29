@@ -7,6 +7,7 @@ import { Icon } from "../../ui/Icon";
 import { Sheet } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
 import { itemHref } from "../../item/href";
+import { textIn, titleIn } from "./lang";
 import { inboxNotes } from "./model";
 import s from "./inbox.module.css";
 
@@ -44,7 +45,7 @@ export function useUnread(): { label: string; unread: number } {
 
 /** The notifications sheet, opened by the bell or the phone menu. */
 export function NotificationsSheet(p: { open: boolean; onClose(): void }) {
-  const { t } = useLocale();
+  const { t, lang } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const setOpen = (v: boolean): void => {
@@ -67,9 +68,10 @@ export function NotificationsSheet(p: { open: boolean; onClose(): void }) {
                     href={itemHref("notification", n.id)} onClick={() => {
                       dispatch({ type: "notes-read", ids: [n.id] });
                       setOpen(false);
-                    }}>{n.title}</a>
+                    }}>{titleIn(n, lang)}</a>
                   <span className={s.body}>{amountsHidden(state)
-                    ? maskMoney(n.body) : n.body}</span>
+                    ? maskMoney(textIn(n, n.body, lang))
+                    : textIn(n, n.body, lang)}</span>
                   {n.via !== null && (
                     <span className={s.meta}>{n.via}</span>
                   )}

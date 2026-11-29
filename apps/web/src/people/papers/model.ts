@@ -11,6 +11,7 @@ import type { DemoData } from "../../demo/data/types";
 import type { PaperStep } from "../../demo/papers-state";
 import type { DemoState, Section } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
+import { sessionRequests } from "./session-requests";
 
 /**
  * The papers rows as the screens read them: the package's records
@@ -70,6 +71,32 @@ function base(r: PaperRequest, s: DemoState, asOf: string, isNew: boolean,
 
 export const requestIsOpen = (r: RequestRow): boolean =>
   r.status === "open" || r.status === "in-progress";
+
+/**
+ * A row of the Staff requests queue: the papers rows (HR works them on
+ * this page, `href` null) and what staff asked through the requests
+ * screens in the demo (worked on their own page, `href` says where).
+ */
+export interface QueueRow extends RequestRow { href: string | null }
+
+/**
+ * The one list behind the Staff requests page, its Home tile, its
+ * navigation count and the compliance overview. The seeded help desk,
+ * travel and change rows are not in it (they have their own pages), so
+ * nothing moves until someone asks in the demo.
+ */
+export function queueRows(d: DemoData, s: DemoState): QueueRow[] {
+  const asOf = d.papers.asOf;
+  const made = sessionRequests(d, s).map((r): QueueRow => ({ id: r.id,
+    kind: r.kind, title: r.title, employeeId: r.employeeId,
+    raisedOn: r.raisedOn, base: "open", assignedToId:
+      d.papers.queueOwnerId, linksTo: null, status: r.status, step: null,
+    isNew: true, note: "", href: r.href, waiting: r.status === "done" ||
+      r.status === "declined" ? null
+      : daysBetweenIso(r.raisedOn, asOf) }));
+  return [...made, ...requestRows(d, s).map((r): QueueRow =>
+    ({ ...r, href: null }))];
+}
 
 // Letters --------------------------------------------------------------
 
@@ -211,7 +238,7 @@ export function complianceRows(d: DemoData, s: DemoState)
   const docs = d.documents().filter((x) => x.daysLeft <= 30).length;
   const visas = visaRows(d, s).filter((v) => v.status !== "completed")
     .length;
-  const reqs = requestRows(d, s).filter(requestIsOpen).length;
+  const reqs = queueRows(d, s).filter(requestIsOpen).length;
   const lets = letterRows(d, s).filter(letterIsOpen).length;
   const warns = warningRows(d, s).filter((w) => w.status === "draft")
     .length;

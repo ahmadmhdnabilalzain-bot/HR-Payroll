@@ -6,6 +6,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
 import { RequestSheet } from "../timeoff/RequestSheet";
+import { OtherRequests } from "../home/OtherRequests";
 import { RequestList } from "../home/RequestList";
 import s from "../home/Self.module.css";
 import { Footnote } from "../components/explain";
@@ -53,6 +54,7 @@ export function MyRequests() {
       <PageHead title={t("me.requestsTitle")} lede={t("me.requestsLede")} />
       <RequestList title={t("home.myRequests")} rows={mine}
         empty={t("timeoff.requestsEmpty")} />
+      <OtherRequests />
       <Footnote />
     </div>
   );

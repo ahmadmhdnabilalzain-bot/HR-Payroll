@@ -11,6 +11,7 @@ import type { MessageKey } from "../i18n/t";
 import type { T } from "../i18n/t";
 import type { Lang } from "../i18n/types";
 import type { IconName } from "../ui/Icon";
+import { sessionRecords } from "./records";
 import { WELCOME_HASH } from "../welcome/route";
 
 export type Group = "go" | "actions" | "people";
@@ -214,7 +215,11 @@ function people(e: Env): Command[] {
 export const GROUP_ORDER: Group[] = ["actions", "people", "go"];
 
 export function commands(e: Env): Command[] {
-  const all = [...actions(e), ...people(e)];
+  // Things made in this session, so a client can find what they sent.
+  const made = sessionRecords(e.data, e.state).map((r): Command => ({
+    id: r.id, group: "go", label: r.label, hint: r.hint, icon: "file",
+    keywords: r.keywords, run: () => { location.hash = r.href; } }));
+  const all = [...actions(e), ...people(e), ...made];
   return GROUP_ORDER.flatMap((g) => all.filter((c) => c.group === g));
 }
 

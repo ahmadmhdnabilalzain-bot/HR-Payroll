@@ -3,70 +3,20 @@ import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
 import { ApprovalForm, FilterList, KeyValues, RecordTabs }
   from "../ui/templates";
-import { letterRows } from "../people/papers/model";
 import { Status } from "../people/papers/Status";
-import { LETTER_KIND, LETTER_STATUS } from
-  "../people/papers/words";
-import {
-  accessRows,
-  changeRows,
-  ticketRows,
-  travelRows,
-} from "../people/requests/model";
+import { myRequestItems } from "./requests-model";
+import { ticketRows } from "../people/requests/model";
 import { NotFound } from "../people/papers/Outside";
 import { Thread } from "../people/requests/Thread";
 import { useRequests } from "../people/requests/useRequests";
-import {
-  ACCESS_STATUS,
-  CHANGE_STATUS,
-  TICKET_STATUS,
-  TRAVEL_STATUS,
-  type Tone,
-} from "../people/requests/words";
+import { TICKET_STATUS } from "../people/requests/words";
 
 const LIST = hrefOf("me", "hr-requests");
-
-interface Item {
-  id: string;
-  kind: string;
-  title: string;
-  on: string;
-  word: string;
-  tone: Tone;
-  href?: string;
-}
 
 /** The viewer's own requests of every kind, newest first. */
 function useItems() {
   const p = useRequests();
-  const me = p.me;
-  const items: Item[] = [
-    ...letterRows(p.data, p.state).filter((l) => l.employeeId === me)
-      .map((l): Item => ({ id: l.id, kind: "Letter", on: l.requestedOn,
-        title: LETTER_KIND[l.kind], word: LETTER_STATUS[l.status][0],
-        tone: LETTER_STATUS[l.status][1], ...(l.askId === null ? {}
-          : { href: hrefOf("me", "ask", l.askId) }) })),
-    ...travelRows(p.data, p.state).filter((r) => r.employeeId === me)
-      .map((r): Item => ({ id: r.id, kind: "Air ticket", on: r.raisedOn,
-        title: r.title, word: TRAVEL_STATUS[r.status][0],
-        tone: TRAVEL_STATUS[r.status][1] })),
-    ...ticketRows(p.data, p.state).filter((t) => t.employeeId === me)
-      .map((t): Item => ({ id: t.id, kind: "Question to HR", on:
-        t.raisedOn, title: t.subject, word: TICKET_STATUS[t.status][0],
-      tone: TICKET_STATUS[t.status][1], href: hrefOf("me", "hr-requests",
-        t.id) })),
-    ...changeRows(p.data, p.state).filter((r) => r.employeeId === me)
-      .map((r): Item => ({ id: r.id, kind: "Change of details", on:
-        r.raisedOn, title: r.field, word: CHANGE_STATUS[r.status][0],
-      tone: CHANGE_STATUS[r.status][1], href: hrefOf("me",
-        "change-details") })),
-    ...accessRows(p.data, p.state).filter((r) => r.employeeId === me)
-      .map((r): Item => ({ id: r.id, kind: "Access or role change",
-        on: r.raisedOn,
-        title: r.roleLabel, word: ACCESS_STATUS[r.status][0],
-        tone: ACCESS_STATUS[r.status][1], href: hrefOf("me",
-          "access-request") })),
-  ].sort((a, c) => c.on.localeCompare(a.on));
+  const items = myRequestItems(p.data, p.state, p.me);
   return { p, items };
 }
 

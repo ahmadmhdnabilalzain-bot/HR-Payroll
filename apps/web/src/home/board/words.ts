@@ -75,7 +75,8 @@ export const B = {
   target: "Our working rule: answer within {n} days",
   kind: { "bank-details": "Bank details", letter: "Letters",
     "air-ticket": "Air tickets", "profile-change": "Profile changes",
-    "salary-advance": "Salary advances" } as Record<string, string>,
+    "salary-advance": "Salary advances", other: "Questions and other" } as
+    Record<string, string>,
   openRequests: "Open staff requests",
 
   letters: "Letters to sign",
@@ -173,6 +174,8 @@ export const B = {
   myLeaveWorst: "{name}: {from} to {to}",
   myReviews: "Reviews due",
   toFinish: "to finish",
+  renewalsStarted: "Renewals started {n}",
+  readyToRate: "{n} ready to rate now",
   noReviewsDue: "No review is due",
   myReviewWorst: "{name}: manager reviews by {date}",
 };

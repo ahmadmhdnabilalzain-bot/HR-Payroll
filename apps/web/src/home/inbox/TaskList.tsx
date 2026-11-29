@@ -6,6 +6,7 @@ import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { Icon } from "../../ui/Icon";
 import { useToSign } from "../../people/esign/ToSignCard";
+import { titleIn } from "./lang";
 import { inboxTasks, type InboxTask, type TaskTone } from "./model";
 import tl from "../TextLink.module.css";
 import s from "./inbox.module.css";
@@ -16,7 +17,7 @@ export const TONE_KEY: Record<TaskTone, MessageKey> = {
 
 /** Mark done (with undo in the toast), or undo one marked here. */
 export function TaskAction(p: { task: InboxTask }) {
-  const { t } = useLocale();
+  const { t, lang } = useLocale();
   const { dispatch } = useDemo();
   const toast = useToast();
   const x = p.task;
@@ -33,7 +34,7 @@ export function TaskAction(p: { task: InboxTask }) {
     <button type="button" className={`${b.btn} ${b.quiet} ${s.act}`}
       onClick={() => {
         dispatch({ type: "task-done", id: x.id });
-        toast.show(t("inbox.doneToast", { title: x.title }), () =>
+        toast.show(t("inbox.doneToast", { title: titleIn(x, lang) }), () =>
           dispatch({ type: "task-undone", id: x.id }));
       }}>
       {t("inbox.markDone")}
@@ -58,7 +59,9 @@ export function TaskStatus(p: { tone: TaskTone }) {
 }
 
 export function TaskTitle(p: { task: InboxTask }) {
-  return <a className={s.what} href={p.task.href}>{p.task.title}</a>;
+  const { lang } = useLocale();
+  return <a className={s.what} href={p.task.href}>
+    {titleIn(p.task, lang)}</a>;
 }
 
 /**
@@ -68,12 +71,13 @@ export function TaskTitle(p: { task: InboxTask }) {
  */
 function TaskRow(p: { task: InboxTask }) {
   const x = p.task;
+  const { lang } = useLocale();
   return (
     <li className={`${s.row} ${s.linkRow} ${s.stretch}`}
       data-done={x.done}>
       <div className={s.main}>
         <a className={`${s.what} ${s.stretched}`}
-          href={x.href}>{x.title}</a>
+          href={x.href}>{titleIn(x, lang)}</a>
         <span className={s.meta}>{x.dueText}</span>
         {x.via !== null && <span className={s.meta}>{x.via}</span>}
       </div>

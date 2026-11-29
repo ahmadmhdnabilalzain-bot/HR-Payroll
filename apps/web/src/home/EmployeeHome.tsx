@@ -14,6 +14,7 @@ import { Money } from "../ui/Money";
 import { ClockCard } from "../clock/ClockCard";
 import { Inbox } from "./inbox/Inbox";
 import { RequestSheet } from "../timeoff/RequestSheet";
+import { OtherRequests } from "./OtherRequests";
 import { RequestList } from "./RequestList";
 import s from "./Self.module.css";
 
@@ -81,6 +82,7 @@ export function EmployeeHome(p: { above?: ReactNode } = {}) {
         onSent={() => undefined} from={[20, 21]} />
       <RequestList title={t("home.myRequests")} rows={mine}
         empty={t("timeoff.requestsEmpty")} />
+      <OtherRequests />
       <Inbox />
     </div>
   );

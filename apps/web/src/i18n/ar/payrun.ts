@@ -60,7 +60,7 @@ export const payrun: ArOf<typeof en> = {
   held: "محجوز: لا آيبان",
   newThisMonth: "جديد هذا الشهر",
   joinersTitle: "ينضمون في التشغيل القادم",
-  joinersSub: "تم اعتمادهم ولم يُصرف لهم بعد. ليسوا ضمن أرقام هذا " +
+  joinersSub: "تم التوقيع على تعيينهم ولم يُصرف لهم بعد. ليسوا ضمن أرقام هذا " +
     "التشغيل.",
   joinerStarts: "يبدأ في {date}",
   noChange: "بلا تغيير",

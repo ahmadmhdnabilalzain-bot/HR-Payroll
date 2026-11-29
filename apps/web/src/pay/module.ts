@@ -6,6 +6,7 @@ import {
   reducePay,
 } from "./pay-state";
 import { AREAS as PAY_AREAS } from "../nav/areas/pay";
+import { payNotes } from "./notes";
 import { loadPay } from "./load";
 import { AREAS as PAYROLL_EXTRAS_AREAS } from "../nav/areas/payroll-extras";
 
@@ -24,6 +25,9 @@ export default defineModule({
         "pay-withdraw": true,
       },
       reduce: reducePay }),
+  ],
+  notes: () => [
+    { id: "pay", place: "main", provide: (d, s) => payNotes(d, s) },
   ],
   areas: () => {
     // The pay records load beside the entry chunk, so the panel counts

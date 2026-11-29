@@ -1,6 +1,7 @@
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { textIn } from "./lang";
 import { useMaskText } from "../../ui/mask";
 import { FilterList, RecordTabs } from "../../ui/templates";
 import { saveView, savedView } from "../../ui/templates/listMotion";
@@ -21,7 +22,7 @@ export const TASK_TONES: readonly TaskTone[] = ["overdue", "soon", "later"];
  */
 export function TasksPage(p: { tone?: string | undefined }) {
   const mask = useMaskText();
-  const { t } = useLocale();
+  const { t, lang } = useLocale();
   const { data, state } = useDemo();
   const rows = inboxTasks(data, state);
   const tone = TASK_TONES.find((x) => x === p.tone);
@@ -54,7 +55,7 @@ export function TasksPage(p: { tone?: string | undefined }) {
         { key: "task", label: t("inbox.colTask"), render: (x) => (
           <span className={s.main}>
             <TaskTitle task={x} />
-            <span className={s.meta}>{mask(x.detail)}</span>
+            <span className={s.meta}>{mask(textIn(x, x.detail, lang))}</span>
             {x.via !== null && <span className={s.meta}>{x.via}</span>}
           </span>) },
         { key: "due", label: t("inbox.colDue"), render: (x) => x.dueText },

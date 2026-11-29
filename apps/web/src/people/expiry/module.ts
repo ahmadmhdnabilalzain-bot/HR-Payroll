@@ -6,6 +6,7 @@ import {
   reduceExpiry,
 } from "../../demo/expiry-state";
 import { AREAS as EXPIRY_AREAS } from "../../nav/areas/expiry";
+import { renewalNotes, renewalTasks } from "./session";
 import { expiryAudit } from "../../demo/expiry-audit";
 
 declare module "../../demo/state" {
@@ -26,6 +27,13 @@ export default defineModule({
       reduce: reduceExpiry }),
   ],
   areas: () => [{ group: "expiry", areas: EXPIRY_AREAS }],
+  notes: () => [
+    { id: "people-expiry", place: "main",
+      provide: (d, s) => renewalNotes(d, s) },
+  ],
+  tasks: () => [
+    { id: "people-expiry", provide: (d, s) => renewalTasks(d, s) },
+  ],
   audit: () => [
     audit<ExpiryAction>({
       "expiry-renew": true, "expiry-unrenew": true, "expiry-unupload": true,
