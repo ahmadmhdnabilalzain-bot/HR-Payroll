@@ -8,7 +8,11 @@
 # migrations are found relative to the source). There is no compile
 # step yet; see docs/ops/ops-kit-report.md.
 
-ARG NODE_IMAGE=node:22-bookworm-slim
+# The base image is pinned by digest (the index of node:22-bookworm-slim,
+# read from the registry on 2026-11-29). Security fixes arrive by changing
+# this line on purpose; scripts/hygiene.test.mjs fails on an unpinned one.
+ARG NODE_IMAGE=node:22-bookworm-slim\
+@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
 # The pnpm version the lockfile was written with. The root package.json
 # has no packageManager field, so it is pinned here and in CI.
 ARG PNPM_VERSION=10.28.0

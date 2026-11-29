@@ -23,7 +23,8 @@ x-api-image: &api-image
     context: ..
     dockerfile: deploy/Dockerfile
     args:
-      NODE_IMAGE: ${NODE_IMAGE:-node:22-bookworm-slim}
+      NODE_IMAGE: "${NODE_IMAGE:-node:22-bookworm-slim@sha256:\
+        be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb}"
 
 x-api-env: &api-env
   DATABASE_URL: "postgres://payroll_runtime:${PAYROLL_RUNTIME_PASSWORD:?}\
