@@ -1095,3 +1095,22 @@ Queued, not started (machine has four cores; no more than about seven agents):
   reimbursements, PRO fees and reconciliation bank charges, ledger and trial
   balance by month, locked after sign-off, export file, PDF/CSV/Excel. Scope
   awaiting the owner's confirmation.
+- Finance module including bookkeeping (owner: "better than" the current
+  systems; research agent running, output docs/research/2026-11-29-finance-
+  competitors.md). Spec first, then a challenge review, then build. Never name
+  a competitor on screen ("your current system").
+- Document intelligence (owner, 29 Nov): staff attach a document (for example
+  an IT supplier's invoice) and the app reads it and prefills the matching
+  entry: supplier, invoice number, dates, lines, VAT, total and IBAN; targets
+  are an expense claim, a payable invoice in finance, a PRO quotation, a fine,
+  an IT request cost, or an employee document (a visa copy updates the expiry
+  feed). Design: one extraction port (the existing receipt OCR port is the
+  seam), a review screen with a confidence mark per field and the page image
+  beside it, nothing is posted until a person signs off, duplicate invoice
+  check (supplier, number, amount), audit entry with the file hash. HONEST
+  LIMIT: a browser-only demo cannot truly read arbitrary scans. The demo reader
+  extracts real text from the bundled sample documents (and from any PDF whose
+  text layer it can parse) and says so on screen; the live product needs an OCR
+  or document-AI service, to be chosen with a data-protection check because the
+  documents leave the bank's systems. Never present fixture output as general
+  reading.
