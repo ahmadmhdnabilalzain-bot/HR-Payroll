@@ -9,6 +9,7 @@ import { CommandPalette, usePaletteHotkeys } from "./shell/CommandPalette";
 import { GroupTabs } from "./shell/GroupTabs";
 import { Outside } from "./shell/Outside";
 import { IndicatorBar, PhoneClock } from "./clock/Bars";
+import clockCss from "./clock/clock.module.css";
 import { SignIn } from "./shell/SignIn";
 import { PhoneTabs, TopBar } from "./shell/TopBar";
 import { mayOpen } from "./nav/registry";
@@ -113,6 +114,9 @@ export function App() {
     seen.observe(el, { subtree: true, childList: true, characterData: true });
     return () => seen.disconnect();
   }, [home, lang, welcome]);
+  /* The one-tap phone clock: not where the clock itself is on screen. */
+  const phoneClock = !(route.section === "me" && route.rest[0] === "clock")
+    && !(route.section === "home" && state.role === "employee");
   const paletteEl = (
     <CommandPalette open={palette} arabicShown={arabicShown}
       onClose={() => setPalette(false)} />
@@ -145,7 +149,8 @@ export function App() {
       <div className={s.shell} inert={first}>
         <IndicatorBar />
         <TopBar route={route} onSearch={open} />
-        <main className={s.main} ref={main}>
+        <main className={`${s.main} ${phoneClock ? clockCss.padded : ""}`}
+          ref={main}>
           {lang === "ar" && (
             <p className={s.banner} role="note">
               {t("common.arReviewBanner")}
@@ -158,8 +163,7 @@ export function App() {
           </>}
         </main>
         <PhoneTabs route={route} />
-        {!(route.section === "me" && route.rest[0] === "clock") && (
-          <PhoneClock />)}
+        {phoneClock && <PhoneClock />}
       </div>
       {first && (
         <Suspense fallback={<OpeningCover label={t("welcome.skip")}

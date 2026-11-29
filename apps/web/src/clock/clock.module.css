@@ -283,12 +283,27 @@
 
 .page {
   display: grid;
-  gap: var(--space-4);
-  max-inline-size: 960px;
+  gap: var(--space-5);
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: 40px var(--page-pad) var(--space-8);
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding-block-end: 96px;
+  }
 }
 
 .photoGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: var(--space-3);
+}
+
+/* Room under the page for the phone clock button. */
+@media (max-width: 767px) {
+  .padded {
+    padding-block-end: 80px;
+  }
 }
