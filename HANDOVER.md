@@ -2,6 +2,10 @@
 
 ## START HERE (updated 29 Nov 2026, account switch)
 
+**Update 29 Nov (later):** the Monday list is merged on branch
+`claude/affectionate-carson-0qoxdu` (LEDGER section 24). That branch, not
+quirky-wozniak, is the current source until the owner says otherwise.
+
 Paste or follow this in a fresh session. Everything below this section is
 older background from 26 Nov and may be stale; trust this section and
 LEDGER.md first.

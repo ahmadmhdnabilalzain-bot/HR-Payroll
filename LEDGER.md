@@ -1036,3 +1036,37 @@ dashboards; the rest is the dc1 to dc3 and item2 branches.
   (voice-over, Remotion project, music) in the old scratchpad. Redo or ask.
 - Local-only scratch (playwright.*.config.ts, probes) was deliberately not
   committed.
+
+## 24. Monday integration, 29 Nov 2026 (session branch)
+
+Branch note: this session was scoped to `claude/affectionate-carson-0qoxdu`,
+so the integration lives there; `claude/quirky-wozniak-b7xkvr` (the live
+build) is untouched. No pull request, no deploy.
+
+Merged serially onto the session branch, each with typecheck, lines and the
+web and demo-data unit tests: dc1, item2 (shell only), dc2, dc3, auth1, bb1,
+exp1, bb2, bb3, bb4, bb5, bb6, pdf1, then docs-only inv, mob-a, mob-b, crit-a,
+crit-b, rulereview, and pa (leave rules). Not merged: api-plan-*, demo-seed-wip,
+item1 (do not use).
+
+Rulings made while merging (Claude's calls, the owner can overrule):
+- One access-request path: the request catalogue's access card opens
+  auth1's signing-chain request (`#/me/access-request`); no second form.
+- `shiftsOn` counts each person once on their planned shift (bb4 added Late
+  and Night templates); shifts nobody works are left out.
+- The Home board reads the one expiry feed (bb6): an expired passport makes
+  Documents the first tile and its 30/60/90-day counts are 10, 4 and 3. The
+  click script and cheatsheet still describe the old order: refresh them.
+- Copy: "Card waiting" (wave 1 ruling) kept over bb6's "Card pending".
+- Bank-details bell notes and to-dos open `#/pay-run/fix`, not Review.
+- GM "Sign off October pay": the disabled look already exists in
+  `button.module.css` (grey, reason beneath); recheck in dark theme.
+- `downloadReportPdf` in `ui/templates/reportPdf.ts` is now unused (pdf1
+  replaced it); remove it in the next cleanup.
+- Known open from pdf1: anomaly and remedy PDFs (stash lost), report
+  templates, Ask, auditor view, mapping bb1's `LetterDoc` onto `PdfDoc`.
+- Pending-features file (docs/demo/pending-features.md) is the 26 Nov scope
+  list and is stale; "pending features" means the Monday list in section 23.
+  Coverage-3 rows needing an unconfirmed fund rate (pension), native Arabic
+  review, direct WPS, agent actions, AI resume screening, KPI pay and earned
+  wage access are not built on purpose.
