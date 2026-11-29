@@ -3195,3 +3195,24 @@ Rulings recorded (technical, no owner decision needed):
   sensible defaults, and report missing inputs by name.
 - Open question to the owner, explained in plain words: whether a second,
   separate payment for the same month is ever needed (see reply).
+
+## 24ba. Owner ruling: a second payment is not a payroll (2026-11-29)
+
+Owner: a second payment in the same month is not a salary; it happens once
+or twice a year (bonus, commission). It is not a normal payroll, and the
+system needs a way to rectify and to say so.
+
+- One payroll per pay group per month. A second payroll run for the same
+  month is not offered. This replaces the research proposal's
+  "supplementary batch" for payroll lines (research note 6.2).
+- Anything else paid is an "Other payment" with its own type: bonus,
+  commission, leaver settlement, reimbursement, rectification. It is
+  labelled "Not a payroll" on screen and in every export, has its own
+  sign-off chain (same words), its own payment record and ledger entries,
+  and never changes the month's payroll totals or headline figures.
+- Missed or wrong items in a paid payroll are handled by a rectification
+  (an Other payment of type rectification, linked to the original run and
+  the reason), or by an adjustment carried into next month's payroll when
+  it is not urgent. The original run is never edited (24az).
+- To check with the bank or a lawyer, not decided here: whether an Other
+  payment goes in a WPS salary file or by an ordinary transfer.
