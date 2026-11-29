@@ -121,13 +121,14 @@ decision" with 4, and the list "Before sign-off: 2 items block sign-off ·
 up. Under the pay run card, "Priorities": a row of "Needs you today"
 chips, then twelve tiles in order of urgency (overdue first, then "Needs
 action", "Watch", "OK"), each with a count, the one worst item named and
-a link to the list. On a fresh load the first six read "Needs action":
-Letters to sign 3 (an experience letter waiting 12 days), Staff
-requests 5 (an air ticket waiting 8 days), Checks and dates 7, Expiring
-documents 4 (Jose Reyes's residence visa in 12 days), Government cases
-3, Hiring 2 (Payments officer waits for you). Then Probation and
-reviews, Leave, Medical insurance, KPIs and goals ("Watch"), Today (30
-of 30 at work) and Birthdays and anniversaries ("OK"). Further down,
+a link to the list. On a fresh load the first seven read "Needs action":
+Documents 14 (Maria Santos's passport has expired), Letters to sign 3 (an
+experience letter waiting 12 days), Staff requests 5 (an air ticket
+waiting 8 days), Checks and dates 7 (bank details: 2 people), Government
+cases 3, Today 29 (Nimal Perera has no record), Hiring 2 (Payments
+officer waits for you). Then "Watch": Probation and reviews, Leave,
+Medical insurance, KPIs and goals; and "OK": Birthdays and
+anniversaries. Further down,
 "To do" starts with "Sign 5 documents" (waiting for your signature),
 then the overdue visa task, then "Review the hiring request for
 Payments officer" (step 9 A, hiring).
