@@ -3174,3 +3174,69 @@ Rulings recorded (technical, no owner decision needed):
 - Findings left for the owner of each area (not hidden): see the
   results section of the plan (Najma `#/doc` blanks the app; intel
   specs drifted; dead tiles on Governance pulse and routing).
+
+### 24ay. Tenant words in the demo data and the catalogues (technical rulings, 29 Nov)
+
+Scope: the three areas 24ag left (`apps/web/src/demo`, `packages/demo-data`,
+the English and Arabic catalogues). Class A held: a fresh golden of the
+final tree equals a fresh golden of the tree before the work (HR and GM,
+301 routes), and a dump of every string of the demo data and the filled
+catalogues for the demo bank is identical before and after. The old
+committed goldens were stale from earlier merges; they are rewritten and
+every changed line is explained in
+`docs/verification/2026-11-29-golden-refresh.md`.
+
+- One mechanism, the existing one. The tenant words travel with the
+  workforce identity (as `hq` did): `activateFor` passes them, the data
+  package reads them when a text is built (`theEmployer`, `payrollBank`,
+  `salaryFile`, `hqWord`, plus `codePrefix`, `codeInitials`, `emailDomain`,
+  `placeShort`, `placeArea`, `jobLabel`, `deptLabel`, `term`,
+  `partnerName`, `landmark`). Catalogues use the `{theEmployer}`-style
+  placeholders, in both languages (placeholder parity kept).
+- Never at load. A module-level table that said a word is now a getter,
+  or a function of the same exported name (the demo-data barrel is
+  frozen). Two tests pin it: `words-load.test.ts` (a word read while
+  modules load is recorded with file and line) and `words-lazy.test.ts`
+  (a first set of words must not survive a switch).
+- A second bank (El Nilein) has its own workforce entry, `bank`: the
+  shipped people and departments, sites named by position (Branch A and
+  B), no district, code prefix or mail host of the demo bank. It is
+  chosen by comparing the tenant's name with the data package's own
+  company, so no client name is written in `apps/web/src`.
+- Sense calls: `the bank` is the payroll bank where it receives the
+  file, sends the statement or checks the file; it is the client in role
+  texts, objectives and notes. Generic wording (bank letter, details,
+  account, statement, reference) stays and is exempt in the detector.
+- Left, with reasons: `home.routingNote` (its Arabic is a different
+  sentence naming the demo bank; changing it needs new Arabic); six
+  catalogue keys whose Arabic uses an indefinite or plural form of the
+  salary-file word (`home.statusFile`, `home.signedOffNote`,
+  `payrun.fileHeadline`, `reports.filesTitle`, `reports.filesBlurb`,
+  `welcome.s5Body`); the word definitions themselves (`SHIPPED_WORDS`,
+  `DEMO_BANK`, `labels-en`); the other fictional banks in the letter
+  addressee list ("Al Waha Demo Bank"); Abu Dhabi as an emirate in rule
+  text and letter templates; staff home districts in the people seed;
+  pulse and survey group names (keys that match department labels);
+  comments; field names; the WPS and SIF words (they belong to the
+  salary-file route, not to the client); regulator names. The Arabic
+  detector checks names only (the Arabic word for the bank cannot be told
+  apart from the employee's own bank).
+- Key fields (`id`, `siteId`, `jobKey`, `location`, `role`, `canCover`,
+  `skillId`) are positions (spec 11.2), looked up in label tables, never
+  shown; the forbidden-word scan skips them. Of the 36 data offenders per
+  non-bank tenant in the committed baseline, about 20 were such keys; the
+  rest were cleaned. The scan now also calls the adapter's accessors
+  ("deep"), which the old scan never reached, and flags Zarqan codes, mail
+  host and districts for every tenant but the demo bank.
+- Counts (audit baseline, before to after): web.theBank 51 to 44,
+  web.bank 438 to 433, web.salaryFile 116 to 81, demo-data.zarqan 11 to
+  4, demo-data.demoBank 10 to 7, demo-data.theBank 77 to 41,
+  demo-data.bankPossessive 18 to 9, demo-data.bank 290 to 252,
+  demo-data.salaryFile 59 to 19, demo-data.headOffice 25 to 12,
+  demo-data.places 75 to 51, demo-data.bankingVocab 43 to 36; api.bank 76
+  to 75 and api.sif 12 to 11 are the baseline catching up with other
+  agents' work. No key rose. The forbidden-word baseline: catalogue 8 to
+  1 per non-bank tenant, data 36 to 0 (and El Nilein 1 to 0), deep 0.
+- Not run: the browser leak scan for the other tenants (T4). The full web
+  unit suite has one failure that is not from this work:
+  `brand.test.ts` (`e2e/scenario-flows.spec.ts` holds the brand name).
