@@ -1,0 +1,50 @@
+import { Suspense, type ComponentType } from "react";
+import { Loading } from "../../ui/templates";
+import type { ViewProps } from "../../views";
+import { mayOpenPage, PAGE_MODULE } from "./access";
+import { ClashPage } from "./ClashPage";
+import { Front } from "./Front";
+import { enabled, moduleOf, offReason, type OpsModuleId } from "./module";
+import { Settings } from "./Settings";
+import { NotAvailable, NotOn, useOps } from "./ui";
+
+/**
+ * `#/intel`: the intelligence and operations pack.
+ *
+ *   #/intel                    the modules that are on for this seat
+ *   #/intel/bus-factor, skills, ramp, one-on-one[/<id>], role-creep,
+ *   contractors, clash, housing, ppe, roll-call[/<id>]
+ *   #/intel/settings           HR: switches, holidays, limits
+ *
+ * The shell lets any role reach an unlisted `#/intel/...` path, so
+ * every page here checks the module switch and the role itself. A
+ * module that is off answers with "not on for your company".
+ */
+const PAGES: Readonly<Record<string, ComponentType<{ id?: string }>>> = {
+  clash: ClashPage,
+};
+
+export function IntelView(p: ViewProps) {
+  return (
+    <Suspense fallback={<Loading label="Loading" />}>
+      <Routed rest={p.rest} />
+    </Suspense>
+  );
+}
+
+function Routed(p: { rest: string[] }) {
+  const c = useOps();
+  const [page, id] = p.rest;
+  if (page === undefined) return <Front />;
+  if (page === "settings") return <Settings />;
+  const mod = PAGE_MODULE[page];
+  const View = PAGES[page];
+  if (mod === undefined || View === undefined) return <NotAvailable />;
+  if (!enabled(c.set, mod as OpsModuleId)) {
+    return <NotOn title={moduleOf(mod)?.title ?? "This page"}
+      why={offReason(c.set, mod as OpsModuleId)}
+      canSwitch={c.viewer.role === "hr"} />;
+  }
+  if (!mayOpenPage(page, c.viewer)) return <NotAvailable />;
+  return <View {...(id === undefined ? {} : { id })} />;
+}

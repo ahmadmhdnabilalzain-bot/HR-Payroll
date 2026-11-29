@@ -24,6 +24,8 @@ const BAR: Record<Role, readonly SectionId[]> = {
  */
 export function roleAllows(a: Area, who: Viewer): boolean {
   const seat = asSeat(who);
+  // A module the company has switched off leaves no area (24q rule 3).
+  if (seat.hidden?.includes(a.id) === true) return false;
   // A read-only seat (the chairman) reaches only what its grants list.
   if (seat.readOnly === true) return grantsOpen(seat.grants, a.id);
   const role = seat.role;

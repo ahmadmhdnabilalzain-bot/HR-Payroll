@@ -29,6 +29,7 @@ import type { ReconData } from "./recon-types";
 import type { AppraisalData } from "./appraisal-types";
 import type { ShiftsData } from "./shifts-types";
 import type { OkrData } from "./okr-types";
+import type { IntelOpsData } from "./intel-ops-types";
 
 /**
  * What the screens read: a thin view over `@payroll/demo-data`, built
@@ -233,6 +234,8 @@ export interface DemoData {
   shifts: ShiftsData;
   /** Objectives and key results (okr-types.ts). */
   okr: OkrData;
+  /** Intelligence and operations pack's own datasets. */
+  intelOps: IntelOpsData;
 }
 
 export type IbanAttempt = { ok: true } | { ok: false; reason: Localized };
