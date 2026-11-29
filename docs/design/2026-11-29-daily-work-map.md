@@ -11,17 +11,18 @@ new walk in a browser.
 - The map has 349 jobs: 319 applicable to every client (A), 18 applicable only
   to an insurer (I), 7 outside the denominator (X) and 5 parked for SME field
   work (P).
-- Frequency-weighted, 81.8% of the demo bank's weekly work has an area (strict
+- Frequency-weighted, 81.6% of the demo bank's weekly work has an area (strict
   credit; 88.0% if a partly covered job counts in full). For a 250-person
-  company it is 86.3% (93.3%).
+  company it is 86.2% (93.3%).
 - Verified is 0.0% and backed is 0.0% in every segment. LEDGER 24c: nothing
   built this session is past demo scene. packages/api holds migrations for
   people, leave, payroll, SIF, documents, letters, approvals, expenses and
-  channels; none is wired to the web screens or walked in a browser, so none
-  counts.
+  channels; apps/web/src/api has an HTTP client beside the mock one, but I did
+  not check what main.tsx uses or whether any screen was walked on it:
+  UNVERIFIED, and none counts.
 - The score is flattering because one job dominates: chat messages (45.6% of the
-  250-person weight). With chat halved the 250-person score is 82.2%; without
-  it, 74.8%. Frequency counts events, not minutes: treat the ranking as a first
+  250-person weight). With chat halved the 250-person score is 82.1%; without
+  it, 74.6%. Frequency counts events, not minutes: treat the ranking as a first
   cut.
 - The biggest gaps are not features. They are seats (finance, PRO and
   administration, compliance and the chairman cannot open the areas that exist),
@@ -107,9 +108,10 @@ manager and branch manager to manager; HR manager and HR officer to hr (one
 role, so no maker and checker inside HR); GM to gm; IT manager to it. Finance
 officer, office administrator or PRO, compliance officer and insurer staff have
 NO seat: they sign in as employee. The chairman is the GM view, read only, shown
-as one board (shell/CompanyStatus.tsx, sign-in.ts): nine tiles, no areas. A job
-counts as covered only if the role can open the area; the build script checked
-every D and d row against the role lists in the registry.
+as one board (shell/CompanyStatus.tsx, sign-in.ts): about ten tiles, no areas. A
+job counts as covered only if the role can open the area; every D and d row was
+checked against role lists that I copied by hand from the registry source
+(including noIt); I did not run the registry.
 
 ## 4. Headcount in role (hats, not seats)
 
@@ -225,7 +227,7 @@ internal jobs of licensed staff.
 |LM28|See which papers expire in team|0.2|M|-|N|F|A|
 |LM29|Report an incident for a staff member|0.02|P|me.report-incident|D|-|A|
 |LM30|Run a meeting and record actions|3|M|-|N|F|A|
-|LM31|Escalate an item to HR or GM|0.5|WM|~item|D|-|A|
+|LM31|Escalate an item to HR or GM|0.5|WM|~item|d|F|A|
 |LM32|Approve a salary raise proposal|0.03|XE|people.comp-plan!|N|R|A|
 |LM33|Check a worker's site credentials|1|XP|-|N|F|P|
 
@@ -448,7 +450,7 @@ internal jobs of licensed staff.
 |BM16|Renew a branch permit|0.05|G|-|N|FS|A|
 |BM17|Send branch announcements|0.5|W|ops.announcements|D|-|A|
 |BM18|Hand documents to the PRO|0.5|WP|-|N|F|A|
-|BM19|Escalate a staff issue to HR|1|W|~item|D|-|A|
+|BM19|Escalate a staff issue to HR|1|W|~item|d|F|A|
 |BM20|Induct a branch joiner|0.1|M|ops.tasks|d|F|A|
 |BM21|Run the branch month-end checks|0.25|XP|-|N|F|A|
 |BM22|Compare branch schedule to attendance|2|X|time.against|D|-|A|
@@ -575,19 +577,19 @@ denominator of S2.
 |Role|Jobs|sum w|sum w x c|Score|
 |---|--:|--:|--:|--:|
 |Employee|43|1,142.1|1,033.0|90.4%|
-|Line manager|32|371.4|317.2|85.4%|
+|Line manager|32|371.4|315.2|84.9%|
 |HR manager|40|23.3|22.7|97.5%|
 |HR officer|48|47.0|42.0|89.2%|
 |General manager|26|37.1|30.8|83.0%|
 |Finance, accountant|32|89.0|0.0|0.0%|
 |IT manager|26|42.3|32.2|76.0%|
-|Branch manager|21|47.5|31.5|66.3%|
+|Branch manager|21|47.5|30.5|64.2%|
 |Office admin, PRO|28|46.1|7.5|16.3%|
 |Chairman, owner|12|8.7|3.0|34.5%|
 |Compliance, licences|11|3.6|0.0|0.0%|
-|**All**|319|1,858.1|1,519.8|**81.8%**|
+|**All**|319|1,858.1|1,516.8|**81.6%**|
 
-Arithmetic: 1,519.8 / 1,858.1 = 81.8% strict; with partly covered jobs counted
+Arithmetic: 1,516.8 / 1,858.1 = 81.6% strict; with partly covered jobs counted
 in full, 1,634.7 / 1,858.1 = 88.0%. Verified: 0 / 1,858.1 = 0.0%. Backed: 0.0%.
 
 ### 6.2 S2: 250 people, bank or SME
@@ -595,19 +597,19 @@ in full, 1,634.7 / 1,858.1 = 88.0%. Verified: 0 / 1,858.1 = 0.0%. Backed: 0.0%.
 |Role|Jobs|sum w|sum w x c|Score|
 |---|--:|--:|--:|--:|
 |Employee|43|9,210.8|8,330.4|90.4%|
-|Line manager|32|1,392.9|1,189.5|85.4%|
+|Line manager|32|1,392.9|1,182.0|84.9%|
 |HR manager|40|23.3|22.7|97.5%|
 |HR officer|48|141.1|125.9|89.2%|
 |General manager|26|37.1|30.8|83.0%|
 |Finance, accountant|32|266.9|0.0|0.0%|
 |IT manager|26|84.7|64.3|76.0%|
-|Branch manager|21|142.5|94.5|66.3%|
+|Branch manager|21|142.5|91.5|64.2%|
 |Office admin, PRO|28|138.3|22.5|16.3%|
 |Chairman, owner|12|8.7|3.0|34.5%|
 |Compliance, licences|11|7.1|0.0|0.0%|
-|**All**|319|11,453.3|9,883.6|**86.3%**|
+|**All**|319|11,453.3|9,873.1|**86.2%**|
 
-Arithmetic: 9,883.6 / 11,453.3 = 86.3% strict; with partly covered jobs counted
+Arithmetic: 9,873.1 / 11,453.3 = 86.2% strict; with partly covered jobs counted
 in full, 10,681.1 / 11,453.3 = 93.3%. Verified: 0 / 11,453.3 = 0.0%. Backed:
 0.0%.
 
@@ -616,34 +618,34 @@ in full, 10,681.1 / 11,453.3 = 93.3%. Verified: 0 / 11,453.3 = 0.0%. Backed:
 |Role|Jobs|sum w|sum w x c|Score|
 |---|--:|--:|--:|--:|
 |Employee|43|9,210.8|8,330.4|90.4%|
-|Line manager|32|1,392.9|1,189.5|85.4%|
+|Line manager|32|1,392.9|1,182.0|84.9%|
 |HR manager|40|23.3|22.7|97.5%|
 |HR officer|48|141.1|125.9|89.2%|
 |General manager|26|37.1|30.8|83.0%|
 |Finance, accountant|32|266.9|0.0|0.0%|
 |IT manager|26|84.7|64.3|76.0%|
-|Branch manager|23|146.1|94.5|64.7%|
+|Branch manager|23|146.1|91.5|62.6%|
 |Office admin, PRO|28|138.3|22.5|16.3%|
 |Chairman, owner|12|8.7|3.0|34.5%|
 |Compliance, licences|11|7.1|0.0|0.0%|
 |Agency, commission|11|48.0|0.0|0.0%|
 |Claims, underwriting|5|33.0|16.5|50.0%|
-|**All**|337|11,537.9|9,900.1|**85.8%**|
+|**All**|337|11,537.9|9,889.6|**85.7%**|
 
-Arithmetic: 9,900.1 / 11,537.9 = 85.8% strict; with partly covered jobs counted
+Arithmetic: 9,889.6 / 11,537.9 = 85.7% strict; with partly covered jobs counted
 in full, 10,708.1 / 11,537.9 = 92.8%. Verified: 0 / 11,537.9 = 0.0%. Backed:
 0.0%.
 
 ### 6.4 Sensitivity: chat dominates
 
-S1: chat jobs weigh 727.0 of 1,858.1 (39.1%). Chat halved: 77.4%. Chat removed:
-70.1%.
+S1: chat jobs weigh 727.0 of 1,858.1 (39.1%). Chat halved: 77.2%. Chat removed:
+69.8%.
 
-S2: chat jobs weigh 5,226.0 of 11,453.3 (45.6%). Chat halved: 82.2%. Chat
-removed: 74.8%.
+S2: chat jobs weigh 5,226.0 of 11,453.3 (45.6%). Chat halved: 82.1%. Chat
+removed: 74.6%.
 
-Unweighted: 213 of 337 applicable jobs have an area (63.2%); 168 of them fully
-(49.9%).
+Unweighted: 213 of 337 applicable jobs have an area (63.2%); 166 of them fully
+(49.3%).
 
 ## 7. The top 40 uncovered jobs
 
@@ -719,7 +721,11 @@ hold 6.7%.
 ### 7.2 The biggest partly covered jobs
 
 Residual = w x (1 - credit) for status d. Clocking in and out alone is the
-largest single residual.
+largest single residual: the phone clock-in screen (time.phone,
+time/more/Clock.tsx) is open to hr, gm and it only, and employees get a
+read-only time card (time/extra/MyTimeCard.tsx). Read from the code, not walked.
+It outranks every Track 1 step, so the clock-in integration belongs beside step
+1 in the build order.
 
 |ID|Job|Residual 250|Exit|
 |---|---|--:|---|
@@ -733,8 +739,8 @@ largest single residual.
 |BM02|Approve branch leave with cover|9.0|F|
 |EMP07|Request sick leave with certificate|7.5|C|
 |LM24|Read team KPI summary|7.5|F|
+|LM31|Escalate an item to HR or GM|7.5|F|
 |ADM23|Manage the GM calendar|7.5|FI|
-|ADM25|Collect signatures on paper|4.5|F|
 
 ## 8. Why people leave: weight lost by cause
 
@@ -744,7 +750,7 @@ exit code. Share of the segment total.
 |Code|Cause|Jobs|S1 share|S2 share|
 |---|---|--:|--:|--:|
 |I|missing integration|11|4.5%|5.6%|
-|F|missing feature|76|9.4%|5.4%|
+|F|missing feature|78|9.6%|5.4%|
 |R|role cannot open it|55|3.9%|2.4%|
 |C|no document capture|5|0.3%|0.3%|
 |S|outside party's step|2|0.1%|0.1%|
@@ -779,11 +785,11 @@ Messages (ops.messages, status D). For people who will not open the app,
 decisions by message are a bridge (setup.whatsapp, demo scene). Evidence
 (channels note, READ, Meta pricing page updated 18 Nov 2026): the UAE is a
 priced market; templates are the only message type outside the 24-hour window,
-Arabic and English need separate templates, opt-in is required. The UAE rate in
-AED was NOT FOUND. Whether a bank or insurer may keep business chat on WhatsApp
-for record keeping: UNVERIFIED. CONFLICT to settle: coverage-3 skipped team chat
-for the bank (it has its own), while verdict point 4 demands in-app chat; the
-map follows the verdict and weighs chat heavily.
+Arabic and English need separate templates; opt-in is required (EXCERPT only).
+The UAE rate in AED was NOT FOUND. Whether a bank or insurer may keep business
+chat on WhatsApp for record keeping: UNVERIFIED. CONFLICT to settle: coverage-3
+skipped team chat for the bank (it has its own), while verdict point 4 demands
+in-app chat; the map follows the verdict and weighs chat heavily.
 
 ### Spreadsheets
 
@@ -826,14 +832,17 @@ general ledger by export or API; the bank's GL stays the book of record (the
 regulated book). For an SME with no accounting system the same ledger can be its
 books, switched on per company. Not built: finance is queued behind a spec
 (24c). UAE e-invoicing (VAT note, READ by its author, not re-read here): an
-accredited provider is required on both sides (Peppol PINT AE, MD 168/2026); for
-a business under AED 50 million the dates read as appoint by 31 March 2027, live
-by 1 July 2027; so the app bridges to an accredited provider and does not issue
-e-invoices itself. The VAT 201 guide (2021 edition) shows boxes 1 to 15 for
-manual entry in EmaraTax; NO upload format was found. Compliance wording stays
-off screens until counsel signs (24d). Insurers: VAT on life against general
-insurance and corporate tax for insurers are open research items (24l),
-UNVERIFIED.
+accredited provider is required on both sides (Art. 5 of MD 243/2025 as amended
+by MD 197/2026; accreditation rules MD 168/2026; Peppol PINT AE). Art. 4
+excludes financial services exempt from VAT, which may take much of a bank's or
+insurer's own business out of e-invoicing: UNVERIFIED reading of the note's
+excerpt. For a business under AED 50 million the dates read as appoint by 31
+March 2027, live by 1 July 2027; so the app bridges to an accredited provider
+and does not issue e-invoices itself. The VAT 201 guide (2021 edition) shows
+boxes 1 to 15 for manual entry in EmaraTax; NO upload format was found.
+Compliance wording stays off screens until counsel signs (24d). Insurers: VAT on
+life against general insurance and corporate tax for insurers are open research
+items (24l), UNVERIFIED.
 
 ### Bank portal
 
@@ -891,7 +900,7 @@ and depend on my estimates.
 
 ### Track 0: back and verify what is already covered (first)
 
-The ten covered jobs below carry 83.5% of all earned weight in S2. Making them
+The ten covered jobs below carry 83.6% of all earned weight in S2. Making them
 backed and verified would lift the verified score from 0.0% to 72.0% on its own,
 against at most 6.7% of S2 for every uncovered applicable job combined. Chat
 dominates both numbers (section 6.4), so read the order, not the percentages.
@@ -1019,8 +1028,9 @@ limited (smaller than asked), connector (needs an outside account), parked (SME
 or field), na (not applicable under the section 2 test). Segment: * all, B bank,
 I insurer, S SME. Gate: PDPL, LAW (labour law), MOHRE, CPL (counsel), CBUAE, REV
 (needs review or research first), - none. 24g items 8, 18 and 19 are named by
-number only in the ledger. Law statements there are provisional until the
-intelligence-rules note is read.
+number only in the ledger, and the owner's original numbered list is not on any
+branch I could search, so other 24g titles are reconstructed from the rulings.
+Law statements there are provisional until the intelligence-rules note is read.
 
 |ID|Idea|Verdict|Seg|Gate|Depends on|
 |---|---|---|---|---|---|
@@ -1028,7 +1038,7 @@ intelligence-rules note is read.
 |G02|Emiratisation tracker|build|*|MOHRE|rules read|
 |G03|Renewal census pack|limited|I,S|PDPL|insurer link|
 |G04|Policy against practice|limited|*|LAW,PDPL|records|
-|G05|Where people log in from|na|-|PDPL|residence only|
+|G05|Residence-validity tracker|limited|*|PDPL|declared travel|
 |G06|Gratuity liability ticker|build|*|LAW|engine, bank link|
 |G07|WPS pre-flight|build|S|CBUAE|bank spec, profile|
 |G08|Idea 8, not named in ledger|limited|?|REV|later|
@@ -1059,7 +1069,7 @@ intelligence-rules note is read.
 |H13|Desk and visa optimiser|limited|*|PDPL|declared days|
 |H14|Exit IP protection|limited|*|PDPL|access review|
 |H15|Reading personal email|na|-|PDPL|-|
-|I01|Commission hold-back|build|I,S|LAW|CRM link|
+|I01|Commission hold-back|build|B,I,S|LAW|CRM link|
 |I02|Shadow-subscription finder|build|*|-|ledger|
 |I03|Approval-latency heatmap|build|*|PDPL|audit|
 |I04|Role-creep indicator|limited|*|PDPL|tasks|
@@ -1098,13 +1108,13 @@ intelligence-rules note is read.
 |K08|ESG workforce report|limited|*|-|HR data|
 |K09|Whistleblower channel|limited|B,I|PDPL,CPL|backend, review|
 |K10|Knowledge capture at exit|limited|*|PDPL|consent|
-|K11|Temp-worker dispatch|parked|S|MOHRE|agencies|
+|K11|Temp-worker dispatch|na|-|MOHRE|outside, 24l|
 |K12|Building systems, energy|na|-|-|outside|
 |K13|Duplicate-work radar|na|-|-|outside|
 |K14|Wearable health trends|na|-|PDPL|-|
 |K15|Bias-by-outcome model|na|-|PDPL|-|
 
-Count: 79 ideas: build 33, connector 3, limited 22, na 13, parked 8.
+Count: 79 ideas: build 33, connector 3, limited 23, na 13, parked 7.
 
 Insurer priorities from 24l that the map already carries: commission clawback
 (AGT04), fraud controls (REG09, J02, J03, I08), data room (K07), regulated-role
@@ -1114,7 +1124,9 @@ register (REG01 to REG03, CLU01), training and acknowledgement log (REG04).
 
 - Frequencies, 250-person headcounts and the 'today' column are estimates from
   general knowledge of UAE offices, not measurements. Replace them with the
-  first client's interviews; the build script recomputes every score.
+  first client's interviews. The scores were computed by a script that is not in
+  the repo; the rows in section 5 are the input and sections 6 to 8 can be
+  redone from them.
 - Status is read from the registry, the role lists and the ledger. No job was
   walked in a browser for this map; D and d are claims about demo scenes, not
   evidence.
