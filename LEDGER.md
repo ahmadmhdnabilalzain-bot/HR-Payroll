@@ -2229,3 +2229,108 @@ a sector change fails without a new reviewed version.
   made by a real camera, was tried. The kept orientation segment is
   minimal (exiftool's validate warns about missing resolution tags).
 - `pnpm audit`, the web unit and e2e suites.
+
+### 24aj. Sign-out reminder: idle dialog and long-session notice (29 Nov)
+
+Owner request: "the app should give a reminder about sign out". Built as
+one module, `apps/web/src/session` (`module.ts`, `module.ui.tsx`; the
+module owns no section, state or item page, so the registry merges
+nothing from it).
+
+**What it does.**
+- After no pointer, key, touch or scroll activity (tab visible), a modal
+  alert dialog: "Still there?", the time left, "Stay signed in" (focused
+  first; Escape does the same) and "Sign out now". Nobody answers: the
+  app signs out. Wording says nothing about compliance or lawfulness.
+- While the dialog is up amounts are hidden (the Hide amounts switch,
+  turned on only if it was off, and turned back on every way out). The
+  mask is not an audit event (`toggle-amounts` writes no line).
+- A quiet one-line notice in the shell after 8 hours signed in: "You
+  have been signed in since HH:MM. Sign out when you leave." with
+  Dismiss. HH:MM is 24-hour, Dubai time. Back at the next sign-in.
+- Screen readers: `role=alertdialog`, labelled and described; the number
+  on screen is `aria-hidden`; a separate polite live region speaks when
+  the dialog opens and at 30 and 10 seconds (60 too when the countdown
+  is longer), never every second. Reduced motion: the only animation sits
+  inside `prefers-reduced-motion: no-preference`. Focus returns to the
+  element that had it.
+
+**How a tenant sets the numbers.** Module settings, like commissions:
+`modules.session.settings` in a pack, all optional:
+`idleMinutes` (15), `countdownSeconds` (60), `longSessionHours` (8);
+`modules.session.enabled: false` switches the reminder and the notice
+off. The module is on for every sector unless a pack says otherwise.
+The El Nilein pack sets `idleMinutes: 10`; no other pack was touched.
+A value that is missing, zero, negative or not a number falls back to
+the default. Decision: idle and long-session times are clamped to the
+tenant's own `security.sessionIdleMinutes` (base 15, locked at most 15)
+and `sessionAbsoluteMinutes` (480), so the reminder never waits longer
+than the session is allowed to. The digest of the El Nilein pack moved
+with its content (no test pins the value).
+
+**Test-only shortening.** `?sessionIdleSeconds=N` and
+`?sessionCountdownSeconds=N` (N at least 1 second). They can only
+shorten what the tenant set; a larger, zero, negative or garbled value
+is ignored and the query can never switch the module on or lengthen a
+wait. They ship in the production build because the e2e runs on one.
+
+**Rulings.**
+- The idle machine (`machine.ts`) is driven by the time of the last
+  activity, never by timeouts added up: sign-out is at
+  `last + idle + countdown`. A laptop that slept, or a throttled
+  background tab, lands in the right phase when it wakes. Activity that
+  arrives after the idle time has passed is not counted as activity.
+- A hidden tab sets no timer while active (nothing is on screen). When
+  it is shown again it checks the clock: past the idle time it shows the
+  dialog with the time that is left; past the sign-out time it signs out
+  at once, with no dialog. Once the dialog is up, the countdown runs
+  even if the tab is hidden. Consequence: a tab nobody looks at stays
+  signed in (in the demo, whose state is per tab) until it is shown.
+- Activity in the dialog's own tab does not close it; only an answer
+  does. Another tab's activity or "Stay" closes it and puts the mask back.
+- Tabs talk through a `BroadcastChannel`, else a `storage` event, all in
+  try/catch; the page is the same with neither. Messages: activity (sent
+  at most every 5 s), stay, signed out. A sign-out in one tab signs out
+  the others (the server logout is called once, by the tab that ended).
+  Incoming messages are shape-checked.
+- Sign-out reuses `useSignOut` (storage word cleared, demo state
+  `sign-out`). Where an API client is mounted, `logout()` is called too;
+  its failure, rejection or throw never holds the sign-out back. To do
+  that without a new endpoint, `useOptionalApi()` (null when no
+  ApiProvider) was added to `api/ApiProvider.tsx`. `main.tsx` mounts no
+  ApiProvider today, so no real API mode exists to exercise this.
+- The real clock is read only in `main.tsx` (the boundaries test
+  "clock-only-in-main"); it hands the reminder a `Clock` through
+  `SessionClockContext`. With none provided the reminder and the notice
+  do nothing.
+- The sign-in time has its own key `signedInSince` in localStorage: set
+  when a sign-in is first seen, cleared at sign-out; a tab that loads
+  signed in with no mark (the e2e seed) starts it now.
+- Mounts (the kernel has no mount hook, and `App` returns early for the
+  chairman board, the opening and outside pages): `<SessionReminder/>`
+  beside `<App/>` in `main.tsx` (so the chairman is covered too) and
+  `<LongSessionNotice/>` under the top bar in `App.tsx`.
+- Strings: keys `idle*` and `since*` in the existing `shell` namespace
+  (en and ar). The Arabic is checked by the advisor method, not native
+  reviewed (24x) and is not called reviewed.
+
+**Tests.** `session-machine.test.ts` (23, fake timers: idle, warn,
+countdown, stay, sign-out, cross-tab, hidden tab, reduced settings),
+`session-parts.test.ts` (settings, announce marks, channel, since),
+`session-render.test.tsx` (31: dialog attributes, focus in and back,
+Escape, live region marks, mask, sign-out and logout cases, tabs, tenant
+numbers, notice, motion), `e2e/session-reminder.spec.ts` (6 tests on
+desktop and phone). Full web unit suite: 194 files, 2043 tests passed
+(`--maxWorkers=1`). E2E on its own port with
+`E2E_BASE_URL`, one worker, trace off.
+
+**Not done / residuals.**
+- `signedInSince` outlives a browser restart (the sign-in itself does),
+  so the notice can say "since" a time on an earlier day; it shows
+  HH:MM only, as asked.
+- The hidden-tab rule above is a choice; a stricter one (sign out a
+  hidden tab on a timer) needs an owner ruling.
+- No real API session was tested; the logout path is tested with fakes.
+- A screen reader was not run; the attributes and the live region are
+  tested, the speech is not.
+- The Arabic strings and RTL layout were not looked at by a person.

@@ -49,6 +49,12 @@ export const ELNILEIN: TenantPack = buildPack({
     words: { employer: "El Nilein Bank",
       payrollBankName: "El Nilein Bank" },
     wordsAr: { employer: "بنك النيلين", payrollBankName: "بنك النيلين" },
+    // The idle reminder (apps/web/src/session): ten minutes, not the
+    // default fifteen. The other settings keep their defaults.
+    modules: {
+      session: { enabled: true, flags: {},
+        settings: { idleMinutes: 10 } },
+    },
     kind: "sandbox",
   },
   assets: {},
