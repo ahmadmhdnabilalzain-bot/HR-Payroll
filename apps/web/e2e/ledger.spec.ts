@@ -103,6 +103,31 @@ test("a manual journal needs a second person; Hide amounts masks it",
     expect(findMoney((await page.locator("main").innerText()))).toEqual([]);
   });
 
+test("the expense map: a change needs a second person, then it moves",
+  async ({ page }) => {
+    await page.goto("/#/ledger/expense-map");
+    await expect(page.getByRole("heading", { level: 1,
+      name: "Expense accounts" })).toBeVisible();
+    await expect(page.getByRole("rowheader")).toHaveCount(23);
+    await expect(page.getByText("Design choice, confirm with the " +
+      "accountant").first()).toBeVisible();
+    await page.getByRole("button", { name: "Change: Meals" }).click();
+    await page.getByLabel("Ledger account").selectOption("6620");
+    await page.getByLabel("Why it changes").fill("Booked with hotels");
+    await page.getByRole("button", { name: "Send for sign-off" }).click();
+    await expect(page.getByText("Change waiting for sign-off").first())
+      .toBeVisible();
+    await expect(page.getByRole("button", { name: "Sign off" }))
+      .toHaveCount(0);
+    await pickRole(page, /^General manager/);
+    await page.getByRole("button", { name: "Sign off" }).first().click();
+    await expect(page.getByText("6620 Business travel, hotels").first())
+      .toBeVisible();
+    await page.getByRole("button", { name: /Hide amounts/ }).first()
+      .click();
+    expect(findMoney((await page.locator("main").innerText()))).toEqual([]);
+  });
+
 test("the IT manager is outside the ledger", async ({ page }) => {
   await page.goto("/#/ledger/trial");
   await pickRole(page, /^IT/);

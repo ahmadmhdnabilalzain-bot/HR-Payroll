@@ -69,7 +69,7 @@ export const EXPENSE_MAP_DEFS: readonly ExpenseMapDef[] = deepFreeze([
   rated("mileage", "Mileage, own vehicle", "بدل المسافة، مركبة خاصة",
     "mileage", "6260", "Priced at a dated company rate; no VAT line"),
   rated("per-diem", "Per diem", "بدل السفر اليومي", "per-diem", "6650",
-    "No VAT line; pay and WPS treatment unverified"),
+    "No VAT line; pay treatment unverified"),
   r("meals", "Meals", "الوجبات", "6640",
     "Regulation 53(2)(a) hospitality is for non-staff; Decision 17 " +
       "case 2 is remote"),
