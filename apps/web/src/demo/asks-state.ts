@@ -20,7 +20,9 @@ import { codePrefix } from "../tenant/workforce";
  */
 /** An expense claim's own fields (the receipt stays with the person). */
 export interface ClaimFields { kind: string; date: string; amount: Fils;
-  note: string }
+  note: string;
+  /** The VAT shown on the receipt, when the person entered it. */
+  vat?: Fils }
 
 export interface Ask {
   id: string;

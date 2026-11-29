@@ -3,6 +3,10 @@ import {
   checkBalanced,
   EngineError,
   evaluateRule,
+  EXPENSE_CLAIM_RULE,
+  EXPENSE_PAID_RULE,
+  expenseClaimPosting,
+  expensePaidEvent,
   ledgerFils,
   ledgerSum,
   LEDGER_ZERO,
@@ -16,7 +20,9 @@ import {
   type PostingTerm,
   type TrialBalance,
 } from "@payroll/engine";
-import { cashAccount, factsOf, type Mode } from "./accounts";
+import { accountsFor, cashAccount, factsOf, type Mode } from "./accounts";
+import type { ClaimIn } from "./claims";
+import { overridesFor } from "./mapLog";
 import { PAY_RULE, SETTLE_RULE } from "./matrix";
 import { statusesOf, type Why } from "./periods";
 import type { LedgerEvent, PayLineIn } from "./state";
@@ -62,6 +68,8 @@ export interface Sources {
   /** People paid, by department name. */
   headcounts: ReadonlyMap<string, number>;
   settlements: readonly SettlementIn[];
+  /** The claims signed off so far (claims.ts). */
+  claims: readonly ClaimIn[];
   recon: ReconIn;
   log: readonly LedgerEvent[];
 }
@@ -77,7 +85,8 @@ export interface JLine {
 
 export type Origin = "system" | "manual" | "reversal";
 export type SourceKey = "pay-run" | "salary-file" | "stmt-match" |
-  "final-settlement" | "manual" | "reversal";
+  "final-settlement" | "expense-claim" | "expense-paid" | "manual" |
+  "reversal";
 
 export interface Journal {
   id: string;
@@ -106,10 +115,13 @@ export interface Journal {
   total: LedgerFils;
   /** True when small departments were rolled up into the company. */
   rolledUp: boolean;
+  /** Findings of the expense map for a claim journal (codes). */
+  flags?: readonly string[];
 }
 
 export type WaitingWhy = "run-unsigned" | "file-unpaid" | "no-statement" |
-  "file-differs" | "none-agreed" | "no-map" | "no-run-entry";
+  "file-differs" | "none-agreed" | "no-map" | "no-run-entry" |
+  "no-claims";
 
 export interface Standing {
   event: SourceKey;
@@ -301,6 +313,36 @@ export function buildLedger(src: Sources): Ledger {
   standing.push({ event: "final-settlement", posted: settled,
     waiting: settled > 0 ? null : "none-agreed" });
 
+  // Expense claims signed off: the category map names the account, the
+  // engine's rule posts net, the VAT shown (held) and the total owed.
+  const open = (a: string): boolean => accountsFor(src.mode)
+    .some((x) => x.code === a);
+  const claimJournals = new Map<string, Journal>();
+  for (const c of src.claims) {
+    const id = `auto:claim:${c.id}`;
+    const post = expenseClaimPosting([{ category: c.category,
+      net: c.gross - c.vat, vat: c.vat }], src.today,
+    overridesFor(src.log, c.id), open);
+    const ev = evaluateRule(EXPENSE_CLAIM_RULE, post.event);
+    const p = dated(id, src.today, "system", statusFor(src.log, id));
+    if (!ev.ok) {
+      exceptions.push({ id, why: "unbalanced", detail: ev.code });
+      continue;
+    }
+    if (p === null) continue;
+    const j = add(seal({ ...base(id, EXPENSE_CLAIM_RULE.series, "system",
+      "expense-claim"), detail: c.name, entryDate: src.today,
+    postingDate: p.postingDate, period: periodOf(p.postingDate),
+    originalPeriod: p.originalPeriod, ruleId: EXPENSE_CLAIM_RULE.id,
+    ruleVersion: EXPENSE_CLAIM_RULE.version, rolledUp: false,
+    flags: post.findings.map((f) => f.code),
+    lines: ev.lines.map((l, i) => lineOf(i + 1, l.accountCode, l.debit,
+      l.credit, l.departmentId)) }, count), id, "unbalanced");
+    if (j !== null) claimJournals.set(c.id, j);
+  }
+  standing.push({ event: "expense-claim", posted: claimJournals.size,
+    waiting: claimJournals.size > 0 ? null : "no-claims" });
+
   // The pay file, marked as paid (needs the run's own entry).
   const paid = src.log.find((e): e is Extract<LedgerEvent,
     { kind: "paid" }> => e.kind === "paid" && e.run === src.run);
@@ -322,6 +364,33 @@ export function buildLedger(src: Sources): Ledger {
       "unbalanced");
     }
   }
+  // Claims signed off when the file was marked as paid are repaid with
+  // it (Appendix B, "paid with the run, outside the file").
+  const repaid = (paid?.claims ?? []).filter((c) =>
+    claimJournals.has(c.id));
+  const repaidTotal = repaid.reduce((n, c) => n +
+    (src.claims.find((x) => x.id === c.id)?.gross ?? 0n), 0n);
+  const repaidId = `auto:claims-paid:${src.run}`;
+  let repaidJournal: Journal | null = null;
+  if (paid !== undefined && repaidTotal > 0n) {
+    const ev = evaluateRule(EXPENSE_PAID_RULE,
+      expensePaidEvent(repaidTotal));
+    const p = dated(repaidId, paid.on, "system",
+      statusesOf(src.log.filter((e) => e.seq < paid.seq)));
+    if (ev.ok && p !== null) {
+      repaidJournal = add(seal({ ...base(repaidId, EXPENSE_PAID_RULE.series,
+        "system", "expense-paid"), entryDate: paid.on,
+      postingDate: p.postingDate, period: periodOf(p.postingDate),
+      originalPeriod: p.originalPeriod, postedBy: paid.by,
+      ruleId: EXPENSE_PAID_RULE.id, ruleVersion: EXPENSE_PAID_RULE.version,
+      rolledUp: false, lines: ev.lines.map((l, i) => lineOf(i + 1,
+        l.accountCode, l.debit, l.credit, l.departmentId)) }, count),
+      repaidId, "unbalanced");
+    }
+  }
+  standing.push({ event: "expense-paid", posted: repaidJournal === null
+    ? 0 : 1, waiting: repaidJournal !== null ? null
+      : paid === undefined ? "file-unpaid" : "no-claims" });
   standing.push({ event: "salary-file", posted: fileJournal === null
     ? 0 : 1, waiting: fileJournal !== null ? null
       : runJournal === null ? "no-run-entry" : "file-unpaid" });

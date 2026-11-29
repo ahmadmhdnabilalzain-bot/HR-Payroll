@@ -13,7 +13,7 @@ import { cell, Page, sourceWord, stateWord, useAcct, WhyLine }
 import { DraftActions } from "./Decide";
 import { useLedger, type LedgerApi } from "./sources";
 import { whyNot } from "./state";
-import { useSay, type Say } from "./words";
+import { useSay, type Say, type WordKey } from "./words";
 import type { Journal } from "./derive";
 import s from "./ledger.module.css";
 
@@ -87,6 +87,9 @@ function Posted(p: { j: Journal; api: LedgerApi }) {
       value: who(j.signedBy) }]),
     ...(j.ruleId === null ? [] : [{ label: say("j.rule"),
       value: `${j.ruleId} v${j.ruleVersion ?? 1}` }]),
+    ...((j.flags ?? []).length === 0 ? [] : [{ label: say("j.flags"),
+      value: (j.flags ?? []).map((f) => say(`flag.${f}` as WordKey))
+        .join("; ") }]),
     ...(j.reverses === null ? [] : [{ label: say("j.reverses"),
       value: link(j.reverses) }]),
     ...(j.reversedBy === null ? [] : [{ label: say("j.reversedBy"),

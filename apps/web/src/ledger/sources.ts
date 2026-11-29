@@ -11,6 +11,7 @@ import type { PayView } from "../pay/types";
 import { CURRENT, resolutionsOf } from "../recon/model";
 import { tenantConfig } from "../tenant/tenant";
 import type { Mode } from "./accounts";
+import { claimsOf } from "./claims";
 import {
   buildLedger,
   postedSystemIds,
@@ -68,6 +69,7 @@ export function sourcesOf(d: DemoData, s: DemoState, x: ExtrasSource,
       total: v.total, agreed: requestsOf(s, ["settlement"]).some((r) =>
         r.employeeId === v.employeeId &&
         requestState(s, r) === "agreed") })),
+    claims: claimsOf(d, s, pay.expenses),
     recon: reconIn(d, s), log: s.ledgerLog };
 }
 

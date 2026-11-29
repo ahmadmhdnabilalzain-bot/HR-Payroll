@@ -4,6 +4,7 @@ import type { DemoState } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import type { NoteRow, TaskRow } from "../kernel/define";
 import { payrollBank, salaryFile } from "../tenant/say";
+import { waitingMapAsks } from "./mapLog";
 import { waitingAsks } from "./periods";
 import { waitingJournals, type LedgerEvent } from "./state";
 
@@ -17,6 +18,7 @@ import { waitingJournals, type LedgerEvent } from "./state";
  */
 const JOURNALS = "#/ledger/journals";
 const PERIODS = "#/ledger/periods";
+const MAP = "#/ledger/expense-map";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug",
   "Sep", "Oct", "Nov", "Dec"];
@@ -64,6 +66,13 @@ export function ledgerTasks(d: DemoData, s: DemoState): TaskRow[] {
     PERIODS, { title: `وقّع: نقل ${a.period} إلى ${a.to}`,
       text: `${d.employee(a.by).name.en} طلب ذلك مع السبب.` }));
   }
+  for (const a of waitingMapAsks(s.ledgerLog)) {
+    if (a.by === me || s.role !== "gm") continue;
+    out.push(task(me, `em:${a.seq}`, "Sign off: expense account change",
+      `${d.employee(a.by).name.en} asked, with a reason.`, MAP,
+      { title: "وقّع: تغيير حساب مصروفات",
+        text: `${d.employee(a.by).name.en} طلب ذلك مع السبب.` }));
+  }
   const paid = s.ledgerLog.some((e) => e.kind === "paid");
   if (s.role === "hr" && phaseSigned(d, s) && !paid) {
     out.push(task(me, "paid", `Mark the ${salaryFile()} as paid`,
@@ -95,7 +104,26 @@ export function ledgerNotes(d: DemoData, s: DemoState): NoteRow[] {
       PERIODS, { title: "نقل فترة بانتظارك",
         text: `نقل ${a.period} إلى ${a.to}.` }));
   }
+  for (const a of waitingMapAsks(log)) {
+    if (s.role !== "gm" || a.by === me) continue;
+    out.push(note(me, `emw-${a.seq}`, a.on, today, "action",
+      "An expense account change waits for you",
+      `${d.employee(a.by).name.en} asked, with a reason.`, MAP,
+      { title: "تغيير حساب مصروفات بانتظارك",
+        text: `${d.employee(a.by).name.en} طلب ذلك مع السبب.` }));
+  }
   for (const e of log) {
+    if (e.kind === "map-decide") {
+      const a = log.find((x) => x.kind === "map-ask" && x.seq === e.of);
+      if (a === undefined || a.by !== me) continue;
+      const signed = e.verdict === "sign";
+      out.push(note(me, `emd-${e.seq}`, e.on, today, "info", signed
+        ? "Your expense account change was signed off"
+        : "Your expense account change was declined", signed
+        ? "It applies to claims signed off from now." : e.note, MAP,
+      { title: signed ? "تم توقيع تغيير الحساب" : "تم رفض تغيير الحساب",
+        text: signed ? "يسري على المطالبات الموقَّعة من الآن." : e.note }));
+    }
     if (e.kind === "j-decide") {
       const p = prepared(log, e.of);
       if (p === undefined || p.by !== me) continue;

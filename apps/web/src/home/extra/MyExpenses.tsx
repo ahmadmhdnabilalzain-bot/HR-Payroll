@@ -127,6 +127,8 @@ export function MyExpenses() {
             { key: "amount", label: W.amount, kind: "text", required: true,
               initial: (pv.total ?? "").replace(/,/g, ""),
               help: W.limitHelp },
+            { key: "vat", label: W.vat, kind: "text", initial: "",
+              help: W.vatHelp },
             { key: "note", label: W.note, kind: "textarea",
               initial: pending === undefined ? "" : [pv.supplier, pv.number]
                 .filter((x) => x !== undefined && x !== "").join(", "),
@@ -136,6 +138,16 @@ export function MyExpenses() {
             let amount: bigint;
             try { amount = parseAmountInput(v["amount"] ?? ""); } catch {
               return W.badAmount;
+            }
+            // The VAT shown on the receipt, only when the person enters
+            // it: it is never worked out here (LEDGER 24bn).
+            let vat = 0n;
+            const vatText = (v["vat"] ?? "").trim();
+            if (vatText !== "") {
+              try { vat = parseAmountInput(vatText); } catch {
+                return W.badVat;
+              }
+              if (vat > amount) return W.badVat;
             }
             const input = { kind: v["kind"] ?? "", date: v["date"] ?? "",
               amount, note: (v["note"] ?? "").trim() };
@@ -151,7 +163,8 @@ export function MyExpenses() {
               workingDays: sent.workingDays, sentOn: data.signing.asOf,
               by: me, role: state.role, claim: { kind: input.kind,
                 date: input.date, amount: fils(amount),
-                note: input.note } } });
+                note: input.note,
+                ...(vat > 0n ? { vat: fils(vat) } : {}) } } });
             if (pending !== undefined) {
               dispatch({ type: "docread-handover", draftId: pending.id,
                 ref: null });

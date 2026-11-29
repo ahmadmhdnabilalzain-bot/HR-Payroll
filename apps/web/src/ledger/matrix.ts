@@ -1,5 +1,7 @@
 import {
   BUILTIN_RULES,
+  EXPENSE_CLAIM_RULE,
+  EXPENSE_PAID_RULE,
   type PostingRule,
   type RuleLine,
 } from "@payroll/engine";
@@ -11,12 +13,13 @@ import { cashAccount, type Mode } from "./accounts";
  * rows are the engine's own built-in rules, read as they are; the
  * salary-file and statement rows are the two clearing steps of
  * Appendix B, which the engine has no event type for, so the demo holds
- * them here as plain data. The expense row is an interface only: the
- * spec gives no account for a claim's category, so the demo posts
- * nothing for a claim until the owner decides that map.
+ * them here as plain data. The two expense rows are the engine's own
+ * claim rules (ledger/expense-map.ts): the claim's category names the
+ * account through the category map (Setup, Expense accounts), the VAT
+ * shown on the receipt is held in 1415 and nothing decides its recovery.
  */
 export type EventKey = "pay-run" | "salary-file" | "stmt-match" |
-  "final-settlement" | "expense-claim";
+  "final-settlement" | "expense-claim" | "expense-paid";
 
 export type Signer = "gm" | "hr" | "system";
 
@@ -56,6 +59,9 @@ const TERM_WORD: Record<string, string> = {
   "settlement.gratuity": "term.gratuity",
   "settlement.leave": "term.leave",
   "settlement.net": "term.settleNet",
+  "bill.net": "term.claimNet",
+  "bill.vat": "term.claimVat",
+  "bill.gross": "term.claimGross",
 };
 
 const fromRule = (r: PostingRule): MatrixLine[] => r.lines.map(
@@ -88,10 +94,12 @@ export function matrixOf(mode: Mode): MatrixRow[] {
     { event: "final-settlement", series: settle.series, ruleId: settle.id,
       ruleVersion: settle.version, signer: "gm", live: true,
       lines: fromRule(settle) },
-    { event: "expense-claim", series: "EX", ruleId: "expense-claim",
-      ruleVersion: 1, signer: "gm", live: false,
-      lines: [{ account: "coded", side: "debit", holds: "term.claim" },
-        { account: "2130", side: "credit", holds: "term.claim" }] },
+    { event: "expense-claim", series: EXPENSE_CLAIM_RULE.series,
+      ruleId: EXPENSE_CLAIM_RULE.id, ruleVersion: EXPENSE_CLAIM_RULE.version,
+      signer: "gm", live: true, lines: fromRule(EXPENSE_CLAIM_RULE) },
+    { event: "expense-paid", series: EXPENSE_PAID_RULE.series,
+      ruleId: EXPENSE_PAID_RULE.id, ruleVersion: EXPENSE_PAID_RULE.version,
+      signer: "hr", live: true, lines: fromRule(EXPENSE_PAID_RULE) },
   ];
 }
 

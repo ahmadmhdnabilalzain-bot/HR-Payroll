@@ -15,6 +15,7 @@ import { askRecordPdf } from "../pdf/ask";
 import { letterDocPdf } from "../pdf/letter";
 import { codeRows } from "../people/verify/model";
 import { Money } from "../ui/Money";
+import { ClaimAccount } from "../ledger/ClaimAccount";
 import { askById, HAS_CODE, isLetter, mayView, STATE_TONE }
   from "./model";
 import { ChainSteps, LetterView, longDate } from "./parts";
@@ -164,6 +165,7 @@ export function AskRecord(p: { id: string; back?: { label: string;
         tabs={[
           ...(claim === undefined ? [] : [{ id: "claim", label: "Claim",
             render: () => (
+              <>
               <dl className={s.facts}>
                 <div className={s.factRow}><dt>What it is for</dt>
                   <dd>{claim.kind}</dd></div>
@@ -180,7 +182,10 @@ export function AskRecord(p: { id: string; back?: { label: string;
                     {" "}<OpenDocument kind="receipt" subject={adHocSubject(
                       a.employeeId, claim.kind)}>Open the receipt
                     </OpenDocument></dd></div>
-              </dl>) }]),
+              </dl>
+              <ClaimAccount claimId={a.id} label={claim.kind}
+                vat={claim.vat ?? null} signedOff={pr.state === "ready"} />
+              </>) }]),
           ...(letter ? [{ id: "letter", label: "Letter", render: () => (
             <LetterView fresh={fresh} doc={{ name: a.name, body: a.body,
               letterhead: a.letterhead, showsPay: a.showsPay,

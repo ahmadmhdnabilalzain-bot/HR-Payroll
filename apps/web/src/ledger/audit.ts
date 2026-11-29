@@ -36,6 +36,14 @@ export function ledgerAudit(a: LedgerAction, s: DemoState, make: Make,
     case "period-ask": return line("period-asked", "Period",
       `asked to move ${e.period} to ${e.to}; it waits for a second ` +
         "person.");
+    case "map-ask": return line("map-asked", "Expense accounts",
+      "asked to change the expense account map with a reason; it waits " +
+        "for a second person to sign it off.");
+    case "map-decide": return line(e.verdict === "sign"
+      ? "map-signed" : "map-declined", "Expense accounts",
+    e.verdict === "sign" ? "signed off a change to the expense account " +
+      "map; it applies to claims signed off from now."
+      : "declined a change to the expense account map; nothing changed.");
     case "period-decide": return line(e.verdict === "sign"
       ? "period-signed" : "period-declined", "Period",
     e.verdict === "sign" ? "signed off a period move."

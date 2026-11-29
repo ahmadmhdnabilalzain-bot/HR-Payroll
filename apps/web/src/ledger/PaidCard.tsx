@@ -8,6 +8,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { useExtras } from "../demo/data/payroll-extras-load";
+import { claimsOf } from "./claims";
 import { payLinesOf, RUN, useLedger } from "./sources";
 import { whyNot } from "./state";
 import { useSay } from "./words";
@@ -36,8 +37,11 @@ export function LedgerPaid() {
   const signed = runPhase(d, state) === "file";
   const mine = state.role === "hr" && !state.readOnly;
   const seal = payLinesOf(x, state.ibans);
+  // The claims signed off now are repaid with the file (Appendix B).
+  const claims = claimsOf(d, state, null).map((c) => ({ id: c.id,
+    gross: c.gross }));
   const why = whyNot(state.ledgerLog, { kind: "paid", run: RUN, seal,
-    by: me, on: today });
+    claims, by: me, on: today });
   return (
     <section className={s.card} aria-label={say("paid.title")}>
       <div className={s.cardHead}>
@@ -58,7 +62,7 @@ export function LedgerPaid() {
                 <button type="button" className={`${b.btn} ${b.primary}`}
                   disabled={why !== null} onClick={() => {
                     dispatch({ type: "ledger-log", event: { kind: "paid",
-                      run: RUN, seal, by: me, on: today } });
+                      run: RUN, seal, claims, by: me, on: today } });
                     toast.show(say("paid.toast"));
                   }}>{say("paid.go")}</button>
               </div>
