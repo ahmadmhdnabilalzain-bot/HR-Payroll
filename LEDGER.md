@@ -1730,3 +1730,28 @@ The first client is El Nilein Bank (public site nileinuae.com). Rulings:
 - **Plan:** merge running agents, test scenarios end to end, then the UI
   pass, then a full advisor review and its fixes. Target about five to six
   hours.
+
+### 24v. Demo data density: no blank pages (owner, 29 Nov)
+
+The owner: the demo must be functional; wherever the client browses they
+see something, never blank pages. The advisor sets how much data:
+
+- Every reachable page is populated, deliberately clear (listed with a
+  reason), or a bug. A truly blank page is always a bug.
+- Lists show about three to eight rows covering each status the screen
+  can show. Tiles, reports and charts are non-zero; a trend has at least
+  three periods. Every seat has something in its inbox, bell and own
+  pages. Every person profile tab has content and documents open. A few
+  "all clear" pages stay on purpose.
+- Method: measure first (a report mode over the golden-text walk, all 14
+  seats, secondary tabs and filter bands included, and time-windowed
+  views against the demo clock), then fill, then keep a ratchet with an
+  allow-list of deliberately clear routes.
+- Constraints: new data is additive, in its own demo-data files with
+  fictional names only, adds no pay inputs, does not change the HR
+  "Waiting for a decision" count of 4, and the headline figures are
+  re-asserted. Bank goldens are regenerated once and each change
+  explained. Nothing is invented about El Nilein.
+- Sequence: one serial agent after finance A1b and the WPS follow-up
+  merge; before the full e2e and before Arabic. The dead-click and
+  fail-open walks are sharded per section with a fresh page.
