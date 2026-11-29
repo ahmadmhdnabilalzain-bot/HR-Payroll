@@ -39,8 +39,8 @@ export const recRequisition: Resolver = (c, id) => {
     how: ["Check the job post built from the role profile.",
       "Publish it inside the bank.", "Move candidates along the board."],
     fix: { kind: "rec", item: "rec-requisition", id },
-    record: { href: here("requisitions", id), label: "Open the " +
-      "requisition" }, pay: false, facts: r.signedOffIso === null ? []
+    record: { href: hrefOf("people", "hiring", "requests", r.request.id),
+      label: "Open the hiring request" }, pay: false, facts: r.signedOffIso === null ? []
       : [{ label: "Signed off", value: `Request ${r.request.number}`,
         iso: r.signedOffIso }] };
 };
@@ -129,8 +129,9 @@ export const recOffer: Resolver = (c, id) => {
       "The people on the chain sign off, one after the other.",
       "Give the letter and record the answer."],
     fix: { kind: "rec", item: "rec-offer", id },
-    record: { href: here("offers", id), label: "Open the offer" },
-    pay: true, facts: [{ label: "Prepared", value: o.number,
+    record: o.seeded ? { href: hrefOf("people", "moves", "offers", id),
+      label: "Open the offer letter page" } : { href: here("offers"),
+      label: "All offers" }, pay: true, facts: [{ label: "Prepared", value: o.number,
       iso: o.preparedOn }] };
 };
 

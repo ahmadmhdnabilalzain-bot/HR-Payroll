@@ -1,6 +1,5 @@
 import type { Fils } from "@payroll/engine";
-import { useDemo, type DemoState } from "../demo/state";
-import type { DemoData } from "../demo/data/types";
+import { useDemo } from "../demo/state";
 import type { PdfDoc } from "../pdf";
 import { personFor } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
@@ -148,4 +147,3 @@ export function Offers() {
   );
 }
 
-export type { DemoData, DemoState };

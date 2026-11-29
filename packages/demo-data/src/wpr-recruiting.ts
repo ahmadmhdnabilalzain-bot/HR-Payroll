@@ -269,13 +269,15 @@ export function recInterviews(c: DemoCompany): RecInterview[] {
   for (const cand of movesDataOf(c).candidates) {
     cand.interviews.forEach((iv, i) => {
       const id = `${cand.id}-i${i + 1}`;
+      // A round waiting for feedback is the hiring manager's round.
+      const round = iv.outcome === "awaiting-feedback" ? 1 : i;
       const status = iv.outcome === "scheduled" ? "booked" as const
         : iv.outcome === "awaiting-feedback" ? "awaiting" as const
           : "done" as const;
       out.push({ id, candidateId: cand.id,
-        stageName: STAGE_NAMES[Math.min(i, 2)]!, iso: iv.date.iso,
+        stageName: STAGE_NAMES[Math.min(round, 2)]!, iso: iv.date.iso,
         time: TIMES[(Number(cand.id.slice(-3)) + i) % TIMES.length]!,
-        panelIds: panelFor(c, cand.requisitionId, i, id), status,
+        panelIds: panelFor(c, cand.requisitionId, round, id), status,
         outcome: iv.outcome === "pass" ? "pass"
           : iv.outcome === "fail" ? "fail" : null });
     });

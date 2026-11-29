@@ -1,17 +1,15 @@
 import { useState } from "react";
 import type { CandidateStage } from "../demo/data/moves-types";
-import { personFor } from "../demo/time-off";
 import { useDemo } from "../demo/state";
 import { itemHref } from "../item/href";
 import b from "../ui/button.module.css";
-import { PageHead } from "../ui/templates";
-import { Sheet } from "../ui/templates";
+import { PageHead, Sheet } from "../ui/templates";
 import { rightsFor } from "./access";
 import { candScore, FORWARD, STAGE_LABEL, stageAge } from "./cand";
 import { candViews, isClosed, type CandView } from "./log";
 import { hubHref, screenHref } from "./nav";
 import { AddCandidate } from "./panels/AddCandidate";
-import { reqByKey, reqViews } from "./reqs";
+import { reqByKey } from "./reqs";
 import { scoreText } from "./score";
 import { useRec } from "./useRec";
 import s from "./recruiting.module.css";
@@ -29,13 +27,9 @@ const COLS: CandidateStage[] = ["applied", "screening", "interview",
 export function Board(p: { reqKey?: string | undefined }) {
   const rec = useRec();
   const { data, state } = rec;
-  const me = personFor(data, state.role);
   const [byScore, setByScore] = useState(false);
   const [adding, setAdding] = useState(false);
   const [over, setOver] = useState<CandidateStage | null>(null);
-  const reqs = reqViews(data, state).filter((r) => state.role !== "manager"
-    || r.hiringManagerId === me || r.request.raisedById === me ||
-    true);
   const all = candViews(data, state).filter((c) =>
     rightsFor(data, state, c).open && (p.reqKey === undefined ||
       c.requisitionId === p.reqKey));
@@ -81,9 +75,6 @@ export function Board(p: { reqKey?: string | undefined }) {
           <label><input type="checkbox" checked={byScore} onChange={(e) =>
             setByScore(e.target.checked)} /> Order by weighted score</label>
         )}
-        {reqs.length > 1 && chosen === null && (
-          <span className={s.quiet}>{reqs.filter((r) => r.status === "open")
-            .length} open positions</span>)}
       </div>
       {byScore && (
         <p className={s.note}>Ordered by weighted score, highest first:

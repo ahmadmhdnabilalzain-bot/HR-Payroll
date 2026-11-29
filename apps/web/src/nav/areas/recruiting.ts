@@ -4,9 +4,10 @@ import type { Area, AreaRoute, NavCtx } from "../types";
 
 /**
  * Deeper recruiting (spec docs/specs/2026-11-29-recruiting.md): the
- * hub, positions, the pipeline board, interviews, offers, the talent
- * pool, reports, and referrals for everyone but IT. Records open on
- * the shared item page. The hub's count is the page's own counter,
+ * hub, the pipeline board, interviews, offers, reports, and referrals
+ * for everyone but IT. Requisitions and the talent pool are one tap
+ * from the hub (the group's tab bar stays short). Records open on the
+ * shared item page. The hub's count is the page's own counter,
  * "Hiring"; it is never part of "Waiting for a decision".
  */
 const OFFICE = ["hr", "gm"] as const;
@@ -20,12 +21,8 @@ export const AREAS: readonly Area[] = [
     label: { en: "Recruiting", ar: "الاستقطاب" }, status: "live",
     archetype: "custom", roles: STAFF, route: go(), count: hiring,
     keywords: "recruiting recruitment hiring hub pipeline candidates " +
-      "interviews scorecards offers onboarding" },
-  { id: "people.rec-requisitions", section: "people", group: "hiring",
-    label: { en: "Requisitions", ar: "الشواغر المفتوحة" }, status: "live",
-    archetype: "LF", roles: STAFF, route: go("requisitions"),
-    keywords: "requisition open position job post posting vacancy " +
-      "emiratisation target" },
+      "interviews scorecards offers onboarding requisition open " +
+      "position job post talent pool silver medallist retention" },
   { id: "people.rec-board", section: "people", group: "hiring",
     label: { en: "Pipeline board", ar: "لوحة المرشحين" }, status: "live",
     archetype: "custom", roles: STAFF, route: go("board"),
@@ -41,11 +38,6 @@ export const AREAS: readonly Area[] = [
     status: "live", archetype: "LF", roles: OFFICE, route: go("offers"),
     keywords: "offers offer letter template salary band signing chain " +
       "accept decline onboarding handoff" },
-  { id: "people.rec-pool", section: "people", group: "hiring",
-    label: { en: "Talent pool", ar: "مخزون المواهب" }, status: "live",
-    archetype: "LF", roles: ["hr"], route: go("pool"),
-    keywords: "talent pool silver medallist consent keep until " +
-      "retention" },
   { id: "people.rec-reports", section: "people", group: "hiring",
     label: { en: "Recruiting reports", ar: "تقارير الاستقطاب" },
     status: "live", archetype: "RP", roles: OFFICE, route: go("reports"),

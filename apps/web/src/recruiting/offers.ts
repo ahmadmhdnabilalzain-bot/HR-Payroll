@@ -179,7 +179,7 @@ export function offerViews(d: DemoData, s: DemoState): OfferView[] {
       ? [{ order: e.op.order, verdict: e.op.verdict, name: e.op.name,
         comment: e.op.comment, on: e.on }] : []);
   const out: OfferView[] = [];
-  d.moves.offers().forEach((o, i) => {
+  d.moves.offers().forEach((o) => {
     const r = reqOf(o.requisitionId);
     if (r === undefined) return;
     const status = offerNow(o, s);
@@ -220,7 +220,6 @@ export function offerViews(d: DemoData, s: DemoState): OfferView[] {
         probationMonths: o.probationMonths, managerId:
         r.hiringManagerId, existing: joiner?.id ?? null }),
       preparedOn: o.preparedOn.iso });
-    void i;
   });
   for (const e of live) {
     if (e.op.kind !== "offer-new") continue;

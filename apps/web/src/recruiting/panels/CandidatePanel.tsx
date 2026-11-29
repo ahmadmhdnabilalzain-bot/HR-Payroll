@@ -98,12 +98,13 @@ function Profile(p: { c: CandView; rights: Rights }) {
             reporting; only HR and the General manager see it)</span>
         </dd></>)}
         {rights.expectation && (<><dt>Pay asked</dt><dd>
-          <Money value={c.expectation} size="sm" /> a month, basic
+          {c.expectation === 0n ? "Not given" : <><Money
+            value={c.expectation} size="sm" /> a month, basic</>}
           {band !== null && !band.ok && (
             <span className={s.late}> Outside the grade band.</span>)}
         </dd></>)}
       </dl>
-      {c.note !== "" && <p>{c.note}</p>}
+      {c.note !== "" && rights.contact && <p>{c.note}</p>}
       {rights.edit && (c.stageNow === "applied" ||
         c.stageNow === "screening" || c.stageNow === "interview") && (
         <div className={s.row}>
@@ -305,7 +306,6 @@ function DataTab(p: { c: CandView }) {
           (Article 15, Federal Decree-Law 45 of 2021). Where another law
           requires keeping a record, keep it and say why.</p>
       </div>
-      {data.recruiting.defaults.keepMonths > 0 && null}
     </div>
   );
 }
