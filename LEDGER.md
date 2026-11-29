@@ -1452,3 +1452,24 @@ excluding banks; put WPS behind the sector profile before showing the bank.
 Law statements in 24g to 24k are PROVISIONAL until the intelligence-rules note
 is read. Backlog table of all ideas (id, verdict, segment, legal gate,
 depends on) to be written from the daily-work map.
+
+### 24m. Many clients (owner, 29 Nov): one product, configured per client
+
+The owner will approach many different clients (bank, insurer, SMEs in
+hospitality, logistics, construction, retail and others). Binding design rule:
+ONE codebase, no forks. Everything client-specific is configuration held per
+tenant: sector profile and terminology (the client's name, "the bank" as a
+profile word), enabled modules, rule-packs and their versions, letterhead and
+brand (demo letterhead becomes the default template), chart of accounts and
+posting rules, who-signs table, request and letter templates, grades, leave
+and shift policies, expiry rules, report packs, roles and permissions, and
+integrations. Tenant isolation is row-level security in the real backend (the
+existing design) and a hard test: no query without a tenant. Onboarding a
+client is a checklist plus import, not development: a configuration pack
+(YAML or JSON) that can be exported, reviewed and re-applied, with a sandbox
+tenant seeded from it. Parked field and blue-collar ideas (24l) return as
+optional modules for SME segments; nothing sector-specific is hard-coded in
+screens, data or tests. Next step: a tenant-configuration spec (fields, packs,
+defaults, migration of the demo's hard-coded "Zarqan Demo Bank" and "the bank"
+strings) written before more modules land; each module agent states which
+settings it adds to the tenant configuration.
