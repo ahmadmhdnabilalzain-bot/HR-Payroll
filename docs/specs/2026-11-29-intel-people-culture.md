@@ -62,7 +62,8 @@ CBUAE):
   step applies where the employer ends the employment, and the screen says
   which of the two it is dealing with.
 - Art 10.4: notify the CBUAE of a resignation or retirement "no later than
-  five (5) business days". The app creates the step with a due date =
+  five (5) business days" (the full text: of the Licensee's receipt of the
+  notice, so the clock starts at receipt; quote-verification row 2.12). The app creates the step with a due date =
   notice received date + 5 business days (tenant weekend and holidays), the
   reference and a proof file name. Overdue is shown in words.
 - Art 10.5: "A Licensee must conduct an exit interview with an Authorised
@@ -165,7 +166,7 @@ build". Real anonymity needs the backend and a security review before it is
 called anonymous (LEDGER 24k). Port (`WhistlePort`): `open(category, text)
 -> caseKey`; `reply(caseKey, text)`; `read(caseKey) -> thread`; responders:
 `list()`, `respond(caseId, text, asRole)`, `escalate(caseId, to)`. Rules for
-the real service: key-only authentication (a 128-bit random key shown once,
+the real service: key-only authentication (a random key of at least 120 bits shown once,
 stored only as a hash), no access logs with IP, no cookies, no analytics, no
 third-party scripts, response-time padding, a separate database and
 credentials from the HR system, a key-loss notice (no recovery by design),
@@ -385,6 +386,16 @@ Defaults are listed as demo / bank and insurer / sme.
 One-line shared edits are listed in the build report. The module registry
 (tenant spec 3.6) is not on this branch, so the module list lives in
 `apps/web/src/intel/people/modules.ts` in the registry's shape.
+
+Notes after the quote check (docs/legal/2026-11-29-quote-verification.md):
+row 2.12 the five days run from receipt of the notice; row 2.13 'Authorised
+Person' is not defined, so applying Art 10.5 to Authorised Individuals and
+material risk takers is an interpretation (STRETCHED). The whistleblower
+channel is ON for the demo tenant (with the notice) and OFF for real tenants
+until a review is recorded. The data room is off by default for a bank in this
+spec because it needs finance to enter documents first; the tenant spec 7.4
+lists it in the bank pack, so the bank pack turns it on only when finance has
+entered its first document (one-line change to the pack).
 
 ## 13. What is not built (honest limits)
 

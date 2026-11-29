@@ -16,6 +16,11 @@
   padding: var(--space-6) var(--space-4) var(--space-8);
 }
 
+.outsideMain {
+  display: grid;
+  gap: var(--space-4);
+}
+
 @media (max-width: 720px) {
   .page {
     padding-inline: var(--space-4);

@@ -16,7 +16,7 @@ import { createStore } from "./store";
  * small non-secret function. The demo screens say "Demo: anonymity is not
  * implemented in this build". A real service needs its own backend,
  * database and credentials, a slow salted hash, no access logs with
- * addresses, no cookies and no analytics, and a security review.
+ * addresses, no browser storage and no analytics, and a security review.
  */
 
 export type Speaker = "reporter" | "hr" | "reviewer" | "gm" | "chair";

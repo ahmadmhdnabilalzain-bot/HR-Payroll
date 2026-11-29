@@ -1849,3 +1849,35 @@ button on phones), `#/me/attendance` (month, hours, overtime, fixes),
 - **E2E.** `e2e/clock.spec.ts` starts Chromium with
   `--use-fake-device-for-media-stream --use-fake-ui-for-media-stream`
   and grants camera and geolocation at a set position; no real face.
+
+## People and culture intelligence (`src/intel/people/`; spec in docs/specs)
+
+Ten modules, each a switch in Setup, "Culture modules"
+(`#/intel/settings`); a module that is off leaves no area, link or search
+hit (`Area.flag`, nav/registry.ts). Rules and seeds are in
+`packages/demo-data/src/intel-people*.ts`; the slice is `state.ts` (its own
+store, outside the demo reducer, so anonymous actions never reach the audit
+trail). Nothing here says anything is compliant or lawful; the company
+decides its own legal settings. Claude's calls:
+- **Regulated exits** (Leavers > Exit steps; `#/intel/exit`): the Central
+  Bank steps as we read Art 4.11, 10.4 (five business days from receiving
+  the notice) and 10.5. HR flags who is regulated. The leaver is a
+  resignation, so Art 4.11 shows "Not needed". A planned termination is a
+  what-if in the slice: it adds no leaver and no settlement. Clearance sits
+  beside the settlement date and warns; it never holds the settlement.
+- **Knowledge at exit**: a guard refuses text that looks like a credential;
+  voice is recorded in the browser after consent, only name and size kept.
+- **Follow-up survey, pulse**: answers carry a group and a value only; a
+  group under five is hidden, and one more is held back when a total is
+  shown. The pulse opens on Fridays; "Demo: ask as if today were Friday".
+- **Concerns** (`#/intel/report`, outside the shell; HR and the reviewer
+  seat at `#/intel/concerns`): own store and port, key-only access, no
+  audit, banner "Demo: anonymity is not implemented in this build".
+- **Data room**: links expire on the demo's own day ("move the day on");
+  every open is logged; pages are watermarked and open in the docs viewer.
+- **ESG**: parity by grade band, hidden under five; the commuting estimate
+  needs a factor and distances with sources (demo entries are labelled
+  fictional).
+- **Retention prompts**: indicators with their basis, no score; off for
+  real tenants (profiling).
+Demo keys for the seeded concerns are on the check page.

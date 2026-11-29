@@ -92,7 +92,7 @@ export function OutsideFrame(p: { company: string; sub: string;
         <strong>{p.company}</strong>
         <p className={s.muted}>{p.sub}</p>
       </header>
-      <main>{p.children}</main>
+      <main className={s.outsideMain}>{p.children}</main>
     </div>
   );
 }

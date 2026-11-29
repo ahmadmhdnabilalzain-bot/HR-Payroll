@@ -229,6 +229,7 @@ test("the data room: a link, an open in the log, then it expires",
     await page.getByRole("button", { name: "Make the link" }).click();
     await page.getByRole("link", { name: /Open as the link holder/ })
       .click();
+    await expect(page.getByText(/Shared with Board observer/)).toBeVisible();
     await page.getByRole("button", { name: "Open" }).click();
     await expect(page.getByRole("img", { name: /Code of conduct, page 1/ }))
       .toBeVisible();
