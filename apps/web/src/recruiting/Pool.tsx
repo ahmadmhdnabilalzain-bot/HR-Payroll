@@ -11,6 +11,7 @@ import { useMaskText } from "../ui/mask";
 import { PageHead } from "../ui/templates";
 import { candViews, nameOf, postOf } from "./log";
 import { hubHref } from "./nav";
+import { Scroll } from "./Scroll";
 import { reqViews } from "./reqs";
 import { useRec } from "./useRec";
 import s from "./recruiting.module.css";
@@ -36,7 +37,7 @@ export function Pool() {
       {pool.length === 0 ? <p className={s.quiet}>Nobody is in the pool.
         Add someone from their Data and consent tab, with their agreement.
       </p> : (
-        <div className={s.scroll}>
+        <Scroll label="Talent pool table">
           <table className={s.table}>
             <caption className="visually-hidden">Talent pool</caption>
             <thead><tr><th scope="col">Person</th><th scope="col">Last
@@ -75,7 +76,7 @@ export function Pool() {
               })}
             </tbody>
           </table>
-        </div>
+        </Scroll>
       )}
       <p className={s.quiet}>The match is by role only: the same job. It is
         a suggestion for a person to act on, not a ranking.</p>
@@ -151,7 +152,7 @@ export function Referrals() {
         <h2 className={s.h3}>{role === "hr" || role === "gm"
           ? "All referrals" : "Your referrals"}</h2>
         {shown.length === 0 ? <p className={s.quiet}>None yet.</p> : (
-          <div className={s.scroll}>
+          <Scroll label="Referrals table">
             <table className={s.table}>
               <caption className="visually-hidden">Referrals</caption>
               <thead><tr><th scope="col">Person</th>
@@ -167,7 +168,7 @@ export function Referrals() {
                   <td>{formatDate(c.appliedIso, lang)}</td></tr>))}
               </tbody>
             </table>
-          </div>
+          </Scroll>
         )}
       </div>
       <p className={s.note}>{mask(`Bonus, as proposed: ${formatAed(

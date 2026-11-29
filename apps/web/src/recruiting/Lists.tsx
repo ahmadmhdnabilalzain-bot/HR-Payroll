@@ -38,7 +38,7 @@ export function Requisitions() {
       lede="Open positions from the hiring requests, with the job post and
         the pipeline."
       back={{ label: "Recruiting", href: hubHref() }}
-      rowKey={(r) => r.key} rowHref={(r) => itemHref("rec-requisition",
+      summary={[]} rowKey={(r) => r.key} rowHref={(r) => itemHref("rec-requisition",
         r.key)}
       searchText={(r) => `${r.title} ${r.departmentText} ${r.key}`}
       segments={[{ id: "open", label: "Open", match: (r) =>
@@ -85,7 +85,8 @@ export function Interviews() {
     <FilterList title="Interviews" rows={rows}
       lede="Booked interviews, and the scorecards still due."
       back={{ label: "Recruiting", href: hubHref() }}
-      rowKey={(i) => i.id} rowHref={(i) => itemHref("rec-interview", i.id)}
+      summary={[]} rowKey={(i) => i.id}
+      rowHref={(i) => itemHref("rec-interview", i.id)}
       searchText={(i) => `${who(i.candidateId)} ${i.stageName}`}
       segments={[{ id: "up", label: "Booked", match: (i) =>
         i.status === "booked" }, { id: "due", label: "Scorecards due",
@@ -122,7 +123,8 @@ export function Offers() {
     <FilterList title="Offers" rows={rows}
       lede="Offers from the template, with who signs and the answer."
       back={{ label: "Recruiting", href: hubHref() }}
-      rowKey={(o) => o.id} rowHref={(o) => itemHref("rec-offer", o.id)}
+      summary={[]} rowKey={(o) => o.id}
+      rowHref={(o) => itemHref("rec-offer", o.id)}
       searchText={(o) => `${o.candidateName} ${o.title} ${o.number}`}
       segments={[{ id: "sign", label: "To sign", match: (o) =>
         o.state === "signing" || o.state === "ready" },

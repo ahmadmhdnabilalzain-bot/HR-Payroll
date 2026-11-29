@@ -6,6 +6,7 @@ import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
 import { analyticsOf, percent, type Analytics } from "./analytics";
 import { settingOf } from "./log";
+import { Scroll } from "./Scroll";
 import { hubHref } from "./nav";
 import { useRec } from "./useRec";
 import s from "./recruiting.module.css";
@@ -76,12 +77,13 @@ export function Reports() {
       </div>
       <div className={s.group}>
         <h2 className={s.h3}>Stage conversion</h2>
-        <div className={s.scroll}><table className={s.table}>
+        <Scroll label="Stage conversion table"><table className={s.table}>
           <caption className="visually-hidden">Stage conversion</caption>
           <thead><tr><th scope="col">Stage</th><th scope="col"
             className={s.num}>Reached</th><th scope="col"
             className={s.num}>Of the stage before</th><th scope="col">
-            </th></tr></thead>
+            <span className="visually-hidden">Share of those who applied
+            </span></th></tr></thead>
           <tbody>
             {a.funnel.map((f) => (
               <tr key={f.stage}><th scope="row">{f.label}</th>
@@ -93,11 +95,11 @@ export function Reports() {
                     Math.max(1, a.funnel[0]!.reached))}%` }} /></div></td>
               </tr>))}
           </tbody>
-        </table></div>
+        </table></Scroll>
       </div>
       <div className={s.group}>
         <h2 className={s.h3}>Source effectiveness</h2>
-        <div className={s.scroll}><table className={s.table}>
+        <Scroll label="Source effectiveness table"><table className={s.table}>
           <caption className="visually-hidden">Sources</caption>
           <thead><tr><th scope="col">Source</th><th scope="col"
             className={s.num}>Candidates</th><th scope="col"
@@ -112,11 +114,11 @@ export function Reports() {
                 <td className={s.num}>{x.offers}</td>
                 <td className={s.num}>{x.hired}</td></tr>))}
           </tbody>
-        </table></div>
+        </table></Scroll>
       </div>
       <div className={s.group}>
         <h2 className={s.h3}>Time in stage, against the target</h2>
-        <div className={s.scroll}><table className={s.table}>
+        <Scroll label="Time in stage table"><table className={s.table}>
           <caption className="visually-hidden">Time in stage</caption>
           <thead><tr><th scope="col">Stage</th><th scope="col"
             className={s.num}>People now</th><th scope="col"
@@ -129,7 +131,7 @@ export function Reports() {
                 <td className={s.num}>{x.avgDays ?? ""}</td>
                 <td className={s.num}>{x.overTarget}</td></tr>))}
           </tbody>
-        </table></div>
+        </table></Scroll>
       </div>
       <div className={s.group}>
         <h2 className={s.h3}>Emiratisation</h2>

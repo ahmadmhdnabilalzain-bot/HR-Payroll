@@ -1,4 +1,6 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
 
 /**
  * Deeper recruiting (docs/specs/2026-11-29-recruiting.md): HR runs one
@@ -188,4 +190,71 @@ test("Hide amounts masks the offer and its band", async ({ page },
   await page.getByRole("button", { name: /Hide amounts/ }).first().click();
   await expect(page.locator("main")).not.toContainText(/AED\s*\d/);
   await expect(page.locator("main")).not.toContainText(/\d{2},\d{3}/);
+});
+
+test("the report and the offer letter download as PDF, CSV and Excel",
+  async ({ page }, info) => {
+    test.skip(info.project.name !== "desktop", "one size is enough");
+    await page.goto("/#/people/recruiting/reports");
+    await expect(h1(page)).toHaveText("Recruiting reports");
+    const take = async (menu: RegExp | null): Promise<Buffer> => {
+      const wait = page.waitForEvent("download");
+      if (menu === null) {
+        await page.getByRole("button", { name: "Download PDF" }).click();
+      } else {
+        await page.getByRole("button", { name: "Download as" }).click();
+        await page.getByRole("menuitem", { name: menu }).click();
+      }
+      return readFileSync((await (await wait).path()));
+    };
+    const pdf = await take(null);
+    expect(pdf.subarray(0, 5).toString("latin1")).toBe("%PDF-");
+    expect(pdf.length).toBeGreaterThan(3000);
+    const csv = (await take(/^CSV/)).toString("utf8");
+    expect(csv).toContain("Stage conversion");
+    expect(csv).toContain("Source effectiveness");
+    expect(csv).toMatch(/Job portal,\d+,\d+,\d+,\d+/);
+    const xlsx = await take(/^Excel/);
+    expect(xlsx.subarray(0, 2).toString("latin1")).toBe("PK");
+    // The screen's own figure is the file's figure.
+    const shown = await page.locator("tr", { hasText: "Applied" }).first()
+      .locator("td").first().innerText();
+    expect(csv).toContain(`Applied,${shown}`);
+
+    await go(page, "#/item/rec-offer/offer-002");
+    await expect(h1(page)).toContainText("Daniel Okafor");
+    const letter = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Download PDF" }).click();
+    const bytes = readFileSync((await (await letter).path()));
+    expect(bytes.subarray(0, 5).toString("latin1")).toBe("%PDF-");
+  });
+
+/** Let entrances and exits settle: axe reads colours mid-fade. */
+async function settle(page: Page): Promise<void> {
+  await page.waitForFunction(() => document.getAnimations().every((x) =>
+    x.playState !== "running" ||
+    x.effect?.getTiming().iterations === Infinity));
+}
+
+const SCREENS = ["#/people/recruiting", "#/people/recruiting/board",
+  "#/people/recruiting/requisitions", "#/people/recruiting/interviews",
+  "#/people/recruiting/offers", "#/people/recruiting/pool",
+  "#/people/recruiting/reports", "#/people/recruiting/referrals",
+  "#/item/rec-requisition/req-002", "#/item/rec-candidate/cand-007",
+  "#/item/rec-interview/cand-007-i1", "#/item/rec-offer/offer-005",
+  "#/item/rec-reminder/rem:cand-007-i1:emp-029"];
+
+test("every recruiting screen is free of axe violations and of sideways " +
+  "scroll", async ({ page }) => {
+  await page.goto("/");
+  for (const hash of SCREENS) {
+    await go(page, hash);
+    await expect(h1(page)).toBeVisible();
+    await settle(page);
+    const bad = await new AxeBuilder({ page }).analyze();
+    expect(bad.violations.map((v) => `${hash}: ${v.id}`)).toEqual([]);
+    const wide = await page.evaluate(() => document.documentElement
+      .scrollWidth > document.documentElement.clientWidth);
+    expect(wide, `${hash} scrolls sideways`).toBe(false);
+  }
 });

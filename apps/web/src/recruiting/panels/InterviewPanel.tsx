@@ -10,6 +10,7 @@ import { scoreOf } from "../score";
 import type { Slot } from "../slots";
 import { draftMessage, MESSAGE_WORD, NOT_SENT } from "../words";
 import { useRec } from "../useRec";
+import { Scroll } from "../Scroll";
 import { Scheduler } from "./Scheduler";
 import s from "../recruiting.module.css";
 
@@ -160,7 +161,7 @@ function ScoresBlock(p: { iv: IntView; basis: ReturnType<typeof scoreOf>;
   return (
     <div className={s.group}>
       <h3 className={s.h3}>Scorecards</h3>
-      <div className={s.scroll}>
+      <Scroll label="Scorecards table">
         <table className={s.table}>
           <caption className="visually-hidden">Ratings by interviewer
           </caption>
@@ -178,7 +179,7 @@ function ScoresBlock(p: { iv: IntView; basis: ReturnType<typeof scoreOf>;
             ))}
           </tbody>
         </table>
-      </div>
+      </Scroll>
       <p>Weighted score: <strong>{p.basis.score === null ? "none yet"
         : `${p.basis.score.toFixed(1)} of 5`}</strong></p>
       <p className={s.quiet}>{p.basis.text}</p>
