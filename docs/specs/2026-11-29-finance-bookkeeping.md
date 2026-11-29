@@ -1206,6 +1206,63 @@ head (owner); decide the merge order of Plan 11 and 1800. After: merge, gate.
 Removes: no manual step of its own (kernel); the steps removed are counted
 in the slices that use it.
 
+A0 as built (29 Nov 2026, backed: contract, migrations, RLS, tests; no
+web, no posting rules, no journals). Adoption map: Appendix D2 is the
+map and was checked against the tree and the branches; it needed no change
+beyond the settings row below.
+- Migrations 1800 (approval spine, no tables), 1801 (`ledger_entities`,
+  `ledger_accounts`, `ledger_ext_map`, `ledger_dimension_values`), 1802
+  (`tax_codes`). A collision check against `packages/api/migrations` and
+  the `origin/claude/wip-api-plan-*` branches found no 18xx to 20xx file.
+- Spine: subject types are a registry (`contract/src/approval-subjects.ts`,
+  per-module lists, one shape check shared with the database); chain mode,
+  `needsClaimant`, `mfaToDecide` and `chainLocked` are registry entries,
+  not wire fields. Chains list and change only for types with a handler.
+  A `grant` step never falls back to hr or owner; the resolver is
+  `deps.grantHolders` (none until `finance_grants`, 1805, in A1a, so a
+  grant step is refused until then). No finance handler is registered yet
+  (A1a to B); the contract reserves the eight names.
+- Settings: no `ledger_settings` table (this changes D1). The module
+  fragment (`contract/src/modules/finance.ts`) and the backend hook
+  (`api/src/ledger/module.ts`: `applySettings`, `exportFinanceSettings`)
+  are for the tenant registry to wire; the hook writes entities, chart,
+  tax codes and export codes only. The other keys stay in the tenant
+  store and are read by the slices that own them.
+- Chart: templates are data (`api/src/ledger/templates/*.json`, one
+  account list plus three template definitions); Arabic names are drafts
+  (`nameArReviewed` false). The SME codes 3010, 3020, 4010, 4020 and 8010
+  and the CT tag `not-applicable` (for 8010) are proposals to confirm.
+- `LedgerMoney` (wire and engine) is stricter than the regex in 3.3: no
+  leading zero, no `-0.00`, range plus or minus 2^63 - 1 fils (symmetric,
+  so negation never overflows). Every slice imports it, so a later
+  change here is a contract change. Arithmetic is checked: overflow
+  throws `LEDGER_OVERFLOW`; `ledgerSplit` is largest remainder.
+- Registry acceptance, as built: every type that has a handler is
+  registered, and every registered type has a chain mode and a who-signs
+  entry. The converse (every registered type has a handler) is NOT yet
+  true: the eight finance names are reserved with no handler until A1a
+  to B. A grant step is re-checked at decide time and in the inbox
+  (a revoked grant loses the step).
+- Tax positions proposed, to confirm with the finance head and counsel:
+  the CT tag on each expense account, and 6230 defaulting to tax code
+  `OOS` (R38, no VAT on a fine). Government and PRO fees (6410) default
+  to `UND` (no inference, Q7 open).
+- Not added in A0: the `LEDGER_ROUTES` stub (no route exists yet; a
+  stub would only add conformance and OpenAPI rows with nothing behind
+  them). Stale text elsewhere: the tenant-configuration spec (4.2,
+  item 7, and 4.3 "1801 to 1814") and the revision notes still say
+  finance has a settings table; finance now uses 1800 to 1814.
+- Existing tests edited: `migrate.test.ts` (its "late" file moved from
+  1399 to 9999 because 1800 sorts after 1399), `purity.test.ts` (the
+  import scanner ignores the word inside a string), the tax-figure scan test
+  (adds the ledger folders) and the tenancy seed helper
+  `seed-rows.ts` (rows for the new tables).
+- Not done in A0: the browser `WHO_SIGNS` rows and `RequestGroup` for
+  finance (editing `wpf-signing.ts` ripples into web UI); the finance
+  who-signs default is `grantSteps` on the registry entry until then.
+  VAT 201 box keys are an empty list on every seeded tax code (the
+  mapping is for slice C).
+
 ### Slice A1a: ledger core, locks, grants, integrity (L)
 
 Owns: `packages/engine/src/ledger/*` (balance, allocate, canonical string),

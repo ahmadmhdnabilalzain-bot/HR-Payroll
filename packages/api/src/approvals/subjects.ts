@@ -1,18 +1,24 @@
-import type { ApprovalTask, SubjectType } from "@payroll/contract";
+import type {
+  ApprovalTask,
+  FinanceGrant,
+  SubjectType,
+} from "@payroll/contract";
 import type { Fils } from "@payroll/engine";
 import type { Db } from "../db/db";
 import type { ReqCtx } from "../http/context";
 
 /** What the spine needs to know about one subject (a claim, ...). */
 export interface SubjectFacts {
-  claimantEmployeeId: string;
+  /** Null for a subject with no claimant (a lock, a close). */
+  claimantEmployeeId: string | null;
   claimantUserId: string | null;
   /** Every user linked to the claimant employee (all are excluded). */
   claimantUserIds: string[];
   /** Who wrote the subject (creator, editors): never its approver. */
   makerUserIds: string[];
   lineManagerUserId: string | null;
-  total: Fils;
+  /** Null for a subject with no amount (chain mode `no-amount`). */
+  total: Fils | null;
   overLimit: boolean;
   summary: ApprovalTask["summary"];
 }
@@ -26,6 +32,17 @@ export interface SubjectHandler {
   canView(ctx: ReqCtx, subjectId: string): Promise<boolean>;
   onClosed(ctx: ReqCtx, subjectId: string, outcome: Outcome): Promise<void>;
 }
+
+/**
+ * Who holds a finance grant now (users, in one company). The grant
+ * table (`finance_grants`, 1805) arrives with slice A1a; until a
+ * resolver is injected nobody holds a grant, so a grant step has no
+ * eligible approver and the request is refused (422), never widened.
+ */
+export type GrantHolders = (tx: Db, companyId: string,
+  grant: FinanceGrant) => Promise<string[]>;
+
+export const noGrantHolders: GrantHolders = async () => [];
 
 export type SubjectHandlers = ReadonlyMap<SubjectType, SubjectHandler>;
 

@@ -1,17 +1,20 @@
 import { z } from "zod";
+import { SubjectType } from "./approval-subjects";
+import { FinanceGrant } from "./ledger-grants";
 import { Id, listOf, Money, text, Timestamp } from "./primitives";
 
 /**
  * The shared approval spine: chains of amount tiers per subject type,
- * resolved to steps at submit. Expense claims are the first subject.
+ * resolved to steps at submit. Expense claims are the first subject;
+ * subject types are a registry (`approval-subjects.ts`).
  */
-export const SubjectType = z.enum(["expense-claim"]);
-export type SubjectType = z.infer<typeof SubjectType>;
 
 export const ApproverSpec = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("line-manager") }),
   z.object({ kind: z.literal("role"), role: z.enum(["owner", "hr"]) }),
   z.object({ kind: z.literal("user"), userId: Id }),
+  /** A holder of a finance grant (spec 3.11); it never falls back. */
+  z.object({ kind: z.literal("grant"), grant: FinanceGrant }),
 ]);
 export type ApproverSpec = z.infer<typeof ApproverSpec>;
 
@@ -83,7 +86,8 @@ export const ApprovalTask = z.object({
   summary: z.object({
     employeeName: z.string(),
     title: z.string(),
-    total: Money,
+    /** Null for a subject with no amount (a lock, a close). */
+    total: Money.nullable(),
     flagCodes: z.array(z.string()),
   }),
 });

@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "taxCodes": [
+    {
+      "code": "SR",
+      "name": "Standard rate",
+      "nameAr": "السعر المعياري",
+      "nameArReviewed": false,
+      "direction": "both",
+      "treatment": "standard",
+      "boxes": []
+    },
+    {
+      "code": "ZR",
+      "name": "Zero rate",
+      "nameAr": "السعر الصفري",
+      "nameArReviewed": false,
+      "direction": "both",
+      "treatment": "zero",
+      "boxes": []
+    },
+    {
+      "code": "EX",
+      "name": "Exempt",
+      "nameAr": "معفى",
+      "nameArReviewed": false,
+      "direction": "both",
+      "treatment": "exempt",
+      "boxes": []
+    },
+    {
+      "code": "OOS",
+      "name": "Out of scope",
+      "nameAr": "خارج النطاق",
+      "nameArReviewed": false,
+      "direction": "both",
+      "treatment": "out-of-scope",
+      "boxes": []
+    },
+    {
+      "code": "RC",
+      "name": "Reverse charge",
+      "nameAr": "الاحتساب العكسي",
+      "nameArReviewed": false,
+      "direction": "input",
+      "treatment": "reverse-charge",
+      "boxes": []
+    },
+    {
+      "code": "IMP",
+      "name": "Import",
+      "nameAr": "استيراد",
+      "nameArReviewed": false,
+      "direction": "input",
+      "treatment": "import",
+      "boxes": []
+    },
+    {
+      "code": "UND",
+      "name": "Not decided",
+      "nameAr": "لم يُحدد بعد",
+      "nameArReviewed": false,
+      "direction": "both",
+      "treatment": "undetermined",
+      "boxes": []
+    }
+  ]
+}

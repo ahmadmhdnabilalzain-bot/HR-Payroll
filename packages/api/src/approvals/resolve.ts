@@ -1,4 +1,4 @@
-import type { ApproverSpec, Role } from "@payroll/contract";
+import type { ApproverSpec, ChainMode, Role } from "@payroll/contract";
 import type { Fils } from "@payroll/engine";
 import { ApiError } from "../http/errors";
 
@@ -9,8 +9,13 @@ import { ApiError } from "../http/errors";
 export interface ResolveInput {
   tiers: { approver: ApproverSpec; minTotal: Fils }[];
   overLimitApprover: "owner" | "hr";
-  total: Fils;
+  /** `amount`: tiers on the total. `no-amount`: every tier applies. */
+  mode?: ChainMode;
+  /** Null for a subject with no amount (only valid in `no-amount`). */
+  total: Fils | null;
   overLimit: boolean;
+  /** Holders of each finance grant now (a `grant` step's candidates). */
+  grantHolders?: Partial<Record<string, string[]>>;
   claimantUserId: string | null;
   submitterUserId: string;
   /** Also never eligible: other claimant users, the subject's makers. */
@@ -32,7 +37,12 @@ export type Verdict = "ok" | "NOT_AN_APPROVER" | "SOD_VIOLATION" |
   "APPROVER_NEEDED_LATER";
 
 function appliedTiers(i: ResolveInput): ApproverSpec[] {
-  const out = i.tiers.filter((t) => t.minTotal <= i.total)
+  if (i.mode === "no-amount") return i.tiers.map((t) => t.approver);
+  if (i.total === null) {
+    throw new Error("an amount-mode subject needs a total");
+  }
+  const total = i.total;
+  const out = i.tiers.filter((t) => t.minTotal <= total)
     .map((t) => t.approver);
   const escalate = i.overLimit && !out.some((a) => a.kind === "role" &&
     a.role === i.overLimitApprover);
@@ -48,15 +58,22 @@ function candidates(a: ApproverSpec, i: ResolveInput,
     return member(i.lineManagerUserId) ? [i.lineManagerUserId!] : [];
   }
   if (a.kind === "user") return member(a.userId) ? [a.userId] : [];
+  if (a.kind === "grant") {
+    return (i.grantHolders?.[a.grant] ?? []).filter((u) => member(u))
+      .sort();
+  }
   return i.members.filter((m) => m.role === a.role &&
     !excluded.has(m.userId)).map((m) => m.userId).sort();
 }
 
-/** An empty line-manager, user or hr step falls to hr, then owner. */
+/**
+ * An empty line-manager, user or hr step falls to hr, then owner. A
+ * grant step never falls back: the grant is the control (3.11).
+ */
 function stepFor(a: ApproverSpec, order: number, i: ResolveInput,
   excluded: Set<string>): ResolvedStep {
   const chain: ApproverSpec[] = [a];
-  if (!(a.kind === "role" && a.role === "owner")) {
+  if (a.kind !== "grant" && !(a.kind === "role" && a.role === "owner")) {
     if (!(a.kind === "role" && a.role === "hr")) {
       chain.push({ kind: "role", role: "hr" });
     }

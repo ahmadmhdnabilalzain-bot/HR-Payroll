@@ -42,7 +42,8 @@ function breaches(text: string): string[] {
   return BANNED.filter(([, re]) => re.test(code)).map(([name]) => name);
 }
 
-const SPEC = /(?:from|import)\s*\(?\s*"([^"]+)"/g;
+// Not inside a word or a string: `"import", "x"` is a list, not an import.
+const SPEC = /(?<![\w"'`])(?:from|import)\s*\(?\s*"([^"]+)"/g;
 
 function specifiers(text: string): string[] {
   return [...stripComments(text).matchAll(SPEC)].map((m) => m[1] ?? "");
@@ -89,6 +90,11 @@ describe("pure core", () => {
     const tax = core.filter((f) =>
       relative(SRC, f).split("\\").join("/").startsWith("tax/"));
     expect(tax.some((f) => f.endsWith("employee-expense.ts"))).toBe(true);
+  });
+  it("a string that spells 'import' is not an import", () => {
+    expect(specifiers('const k = ["import", "undetermined"];')).toEqual([]);
+    expect(specifiers('import { x } from "node:fs";')).toEqual(
+      ["node:fs"]);
   });
   it("the scanner flags planted breaches", () => {
     expect(breaches('import { x } from "node:fs";')).toEqual(

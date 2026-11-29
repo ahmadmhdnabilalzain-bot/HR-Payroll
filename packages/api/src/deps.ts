@@ -1,4 +1,5 @@
 import { randomBytes as nodeRandomBytes, randomUUID } from "node:crypto";
+import type { GrantHolders } from "./approvals/subjects";
 import { notConfiguredPorts } from "./channels/not-configured";
 import type { ChannelPorts } from "./channels/ports";
 import { keyringFromKey, type Keyring } from "./crypto/keyring";
@@ -37,6 +38,8 @@ export interface AppDeps {
   channels: ChannelPorts;
   /** Letter PDFs (headless Chrome, or unavailable). */
   pdf: PdfRenderer;
+  /** Who holds a finance grant (A1a); none until it is injected. */
+  grantHolders?: GrantHolders;
 }
 
 /** What handlers get: everything but the raw database. */

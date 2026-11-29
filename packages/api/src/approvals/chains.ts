@@ -1,14 +1,16 @@
 import {
-  SubjectType,
+  registrationFor,
   type ApprovalChain,
   type ApprovalChainUpdate,
   type ApprovalTier,
+  type SubjectType,
 } from "@payroll/contract";
 import { appendAudit } from "../audit/audit";
 import type { Db } from "../db/db";
 import { parseAed } from "../db/money";
 import type { ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
+import type { SubjectHandlers } from "./subjects";
 
 interface ChainRow {
   version: number;
@@ -16,15 +18,22 @@ interface ChainRow {
   over_limit_approver: "owner" | "hr";
 }
 
-/** With no stored chain: the line manager approves everything. */
+/**
+ * With no stored chain: the line manager approves everything; a
+ * finance subject starts with its registered grant step.
+ */
 function defaultChain(type: SubjectType): ApprovalChain {
+  const w = registrationFor(type).whoSigns;
+  const approver: ApprovalTier["approver"] = "grantSteps" in w
+    ? { kind: "grant", grant: w.grantSteps[0]! }
+    : { kind: "line-manager" };
   return { subjectType: type, version: 0,
-    tiers: [{ approver: { kind: "line-manager" }, minTotal: "0.00" }],
-    overLimitApprover: "owner" };
+    tiers: [{ approver, minTotal: "0.00" }], overLimitApprover: "owner" };
 }
 
 export async function getChain(tx: Db, companyId: string,
   type: SubjectType): Promise<ApprovalChain> {
+  if (registrationFor(type).chainLocked) return defaultChain(type);
   const [r] = await tx.query<ChainRow>(
     `SELECT version, tiers, over_limit_approver FROM approval_chains
      WHERE company_id = $1 AND subject_type = $2`, [companyId, type]);
@@ -33,11 +42,14 @@ export async function getChain(tx: Db, companyId: string,
     overLimitApprover: r.over_limit_approver };
 }
 
-export async function listChains(tx: Db, companyId: string)
-  : Promise<ApprovalChain[]> {
+/** One chain per registered handler, in registration order. */
+export async function listChains(tx: Db, companyId: string,
+  handlers: SubjectHandlers): Promise<ApprovalChain[]> {
   const out: ApprovalChain[] = [];
-  for (const t of SubjectType.options) out.push(await getChain(tx, companyId,
-    t));
+  for (const t of handlers.keys()) {
+    if (registrationFor(t).chainLocked) continue;
+    out.push(await getChain(tx, companyId, t));
+  }
   return out;
 }
 
@@ -46,12 +58,13 @@ export async function listChains(tx: Db, companyId: string)
  * applies), and a named user must be a member of the company.
  */
 async function chainProblems(tx: Db, companyId: string,
-  tiers: ApprovalTier[]): Promise<string[]> {
+  tiers: ApprovalTier[], noAmount: boolean): Promise<string[]> {
   const paths: string[] = [];
   if (parseAed(tiers[0]!.minTotal) !== 0n) paths.push("tiers.0.minTotal");
   tiers.forEach((t, i) => {
     const prev = tiers[i - 1];
-    if (prev !== undefined &&
+    // No amount: every tier is a step, so each starts at 0.00.
+    if (noAmount ? parseAed(t.minTotal) !== 0n : prev !== undefined &&
       parseAed(t.minTotal) < parseAed(prev.minTotal)) {
       paths.push(`tiers.${i}.minTotal`);
     }
@@ -82,9 +95,15 @@ const UPDATE = `UPDATE approval_chains SET version = version + 1,
 
 /** Owner with MFA (route): optimistic on `expectedVersion`. */
 export async function putChain(ctx: ReqCtx, type: SubjectType,
-  body: ApprovalChainUpdate): Promise<ApprovalChain> {
+  body: ApprovalChainUpdate, handlers: SubjectHandlers)
+  : Promise<ApprovalChain> {
   const c = ctx.tenant!.companyId;
-  const paths = await chainProblems(ctx.tx, c, body.tiers);
+  // Only a type some module has a handler for has a chain.
+  if (!handlers.has(type)) throw new ApiError("NOT_FOUND");
+  const reg = registrationFor(type);
+  if (reg.chainLocked) throw new ApiError("CHAIN_LOCKED");
+  const paths = await chainProblems(ctx.tx, c, body.tiers,
+    reg.chainMode === "no-amount");
   if (paths.length > 0) {
     throw new ApiError("CHAIN_INVALID", undefined, { paths });
   }

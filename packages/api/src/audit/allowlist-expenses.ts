@@ -1,4 +1,8 @@
-import { ClaimFlagCode, ReceiptContentType } from "@payroll/contract";
+import {
+  ClaimFlagCode,
+  ReceiptContentType,
+  SUBJECT_TYPE_SHAPE,
+} from "@payroll/contract";
 
 /**
  * Plan 6 audit keys: ids, counts, codes and types only. Never an
@@ -13,7 +17,8 @@ const oneOf = (values: readonly string[]): Check => (v) =>
   typeof v === "string" && values.includes(v);
 
 export const EXPENSE_AUDIT_CHECKS: Record<string, Check> = {
-  subjectType: oneOf(["expense-claim"]),
+  // Any registered subject type: a short lower-case code, never text.
+  subjectType: (v) => typeof v === "string" && SUBJECT_TYPE_SHAPE.test(v),
   stepCount: isInt,
   stepOrder: isInt,
   tierCount: isInt,

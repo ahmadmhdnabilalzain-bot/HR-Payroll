@@ -8,7 +8,7 @@ export type Outcome3 = "approved" | "rejected" | "returned";
 /** Business events emitted inside the business transaction. */
 export type DomainEvent =
   | { type: "approval.pending"; approvalId: string; stepOrder: number;
-    subjectType: SubjectType; requesterEmployeeId: string }
+    subjectType: SubjectType; requesterEmployeeId: string | null }
   | { type: "approval.closed"; approvalId: string;
     subjectType: SubjectType; subjectId: string; outcome: Outcome3;
     claimantUserId: string | null }
