@@ -49,7 +49,7 @@ test("the system finds the driver and tells them; the company pays only " +
   "after a sign-off", async ({ page }) => {
   await page.goto("/#/fleet/fines");
   await expect(page.getByText(/Fleet: \d+/).first()).toBeVisible();
-  await page.getByRole("link", { name: /Exceeding the speed limit, Abu Dhabi 12 61794/ })
+  await page.getByRole("link", { name: /Exceeding.*Abu Dhabi 12 61794/ })
     .first().click();
   await expect(page.getByText(/Found by the system: Jose Reyes held/))
     .toBeVisible();
@@ -72,7 +72,7 @@ test("a fine with no driver on record waits for HR to pick one",
     await page.goto("/#/item/fine/fine-003");
     await expect(page.getByText(/No driver on record/).first())
       .toBeVisible();
-    await expect(page.getByRole("button", { name: "Propose recovery from the employee" }))
+    await expect(page.getByRole("button", { name: /Propose recovery/ }))
       .toBeDisabled();
     await page.getByLabel("Driver").selectOption({ label: "Rafiq Hossain" });
     await page.getByRole("button", { name: "Use this driver" }).click();
