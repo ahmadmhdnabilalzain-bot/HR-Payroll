@@ -4298,3 +4298,83 @@ Tests and results (web, one worker, one browser, trace off; vitest 5.1.2)
   Playwright passes for the new routes (the leak route lists were
   regenerated and the unit route test passes), Safari. The new spec is in
   the `pay` shard.
+
+## 24bt. Emiratisation and NAFIS as built-in rules and views (29 Nov)
+
+Closes 24bj item 6 for the parts that have a source. Built from
+`docs/research/2026-11-29-emiratisation-nafis-gcc.md` only; a value the
+note could not find is stored as unsourced and shown as such, never
+filled in. Nothing on any screen or in any file says a company complies,
+is lawful, or has been accepted by anyone; every figure is indicative,
+shows its source tier and its status, and carries the lawyer flag until
+counsel clears it.
+
+Built
+- Engine: rule pack `ae-emiratisation` (2026-11-29), 50 rules, each with
+  status (official, single-source, convention, unsourced), source tier,
+  dates it holds, and the lawyer flag. The target is open-ended on
+  purpose: after 2026 there is no figure and the code says so. Pure
+  calculations in `emiratisation/rules-calc.ts`: headcount band (under
+  20, 20 to 49, 50 or more), the dated target, required posts and gap
+  (the rounding is marked a convention, MoHRE's not found), hires
+  needed, the AED 6,000 wage test (single-source), plain and strict
+  counts side by side, the contribution exposure as an indicative
+  figure, the 49 to 50 band shift, and the GCC share, with GCC
+  nationals counted apart and not as Emiratis.
+- Web, module `emirati` (one state slice, one audit writer, one To-do
+  provider), as tabs of the workforce intelligence section: the
+  Emiratisation page now shows a position on a date (rule view); Emirati
+  records (group, skilled flag and reason, permit, WPS, pension state,
+  company facts, emirate per site); Nafis (enrolment, periods, a list
+  of contract and pay changes to report, marked reported by HR); GCC
+  and pension. A change that moves the count is a proposal and counts
+  only after a second person signs it off (the author cannot). A
+  profile block shows the person's record. The rule view downloads as
+  a PDF section.
+- Audit lines hold the actor, the kind of step and a record id only:
+  no name, no nationality, no typed note.
+
+Kept as ruled
+- UAE-national pension stays "Not computed" on the payslip. The note
+  shows the rates are official but which fund covers the person (Abu
+  Dhabi fund, GPSSA under Law 7 or Decree-Law 57) depends on the
+  employer's emirate and first-employment date; the page records those
+  and computes nothing.
+- "GCC national refused by name" stays in the gratuity engine
+  (`UNSOURCED_PARAM`, message flagged "no sourced rule exists") because
+  gratuity after registration was not found; the pension side of the
+  GCC rules is sourced and shown, but does not lift the refusal.
+- The "sector target, not a legal quota" note now shows only for the
+  CBUAE sector regime; for a private-sector tenant of 50 or more the
+  page uses the MoHRE rules. For banks and insurers the private-sector
+  10% is not applied: the page says the target is to be confirmed with
+  the client and shows the CBUAE sector figure as a reference only.
+- Nafis amounts were not verified (nafis.gov.ae unreachable): no amount
+  is shown as fact, and the page says pay must not be reduced for a
+  Nafis beneficiary (Art 4(2) as read).
+
+Tests
+- Engine: `emirati-rules`, `emirati-calc` (with the existing pack and
+  position tests): 69 pass.
+- Web unit: `emirati-words` (keys and placeholders, no compliance,
+  approval or vendor words, Not computed kept, native-review mark),
+  `emirati-state` (proposal, second person, decline, withdraw, Nafis
+  periods, company facts), `emirati-render` (every page for HR and the
+  General manager; Not available for IT, manager, employee with no
+  figure; Hide amounts), and `kernel-registry` with the module added to
+  its ADDED lists (reducer `emirati`, state key `emirati`, slice 10, the
+  To-do provider after `absence`).
+- Playwright: `emirati.spec.ts` added to the `intel` shard.
+
+Owner decisions open
+1. Which target binds a bank or insurer beyond the CBUAE sector figure,
+   and whether the private-sector 10% also applies to them: not found.
+2. Which count MoHRE uses for "hire N more": plain or strict (permit,
+   WPS, pension). Both are shown until told.
+3. Targets after 2026, check dates, the contribution formula (MD
+   279/2022) and Nafis amounts: not found; counsel or the client to
+   supply.
+4. Whether to add rows for Emiratisation, GCC pension and Nafis duties
+   to `docs/legal/register.md` (research item 9: after review).
+5. GCC end-of-service gratuity: the refusal stays until a source is
+   found.
