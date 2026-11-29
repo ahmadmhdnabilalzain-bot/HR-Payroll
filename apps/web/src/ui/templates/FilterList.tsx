@@ -165,13 +165,13 @@ export function FilterList<T>(p: {
           source={() => p.pdf!(shown)} /></>}
         back={p.back} crumbs={p.crumbs} meta={p.meta} />
       {band.length > 0 && (
-        <dl className={s.band} aria-label={t("tpl.summary")}>
+        <div className={s.band} role="group" aria-label={t("tpl.summary")}>
           {band.map((x) => (
             <BandFigure key={x.label} x={x}
               seg={p.segments?.find((g) => g.label === x.label)?.id}
               onSeg={setSeg} />
           ))}
-        </dl>
+        </div>
       )}
       {(searching || chipRow || (p.rows.length > 0 &&
         p.filters !== undefined)) && (
@@ -257,11 +257,11 @@ function BandFigure(q: { x: ListSummary; seg: string | undefined;
   onSeg(id: string): void }) {
   const seg = q.seg;
   const row = useRowLink({ onActivate: seg === undefined ? undefined
-    : () => q.onSeg(seg), label: `${q.x.label}: show these` });
+    : () => q.onSeg(seg), label: `${q.x.value} ${q.x.label}: show these` });
   const body = (
     <>
-      <dd className="tabular">{q.x.value}</dd>
-      <dt>{q.x.label}</dt>
+      <span className={`${s.bandValue} tabular`}>{q.x.value}</span>
+      <span className={s.bandLabel}>{q.x.label}</span>
     </>
   );
   if (seg === undefined) return <div data-static="">{body}</div>;

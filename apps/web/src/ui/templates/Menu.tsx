@@ -11,10 +11,18 @@ export interface MenuItem {
   hint?: string;
 }
 
+/** The button's name: the visible words, then the longer label. */
+function nameOf(text: string | undefined, label: string): string {
+  if (text === undefined) return label;
+  return label.toLowerCase().startsWith(text.toLowerCase()) ? label
+    : `${text}, ${label}`;
+}
+
 /**
  * The "..." menu on a page head: secondary page actions (download,
  * print) live here, so a page shows at most one filled button. Arrow
- * keys move, Esc closes and returns focus.
+ * keys move, Esc closes and returns focus. With `text` the button's
+ * name keeps the visible words in it ("label in name", WCAG 2.5.3).
  */
 export function MoreMenu(p: { items: MenuItem[]; label?: string;
   /** Words on the button instead of the "..." icon. */
@@ -49,7 +57,7 @@ export function MoreMenu(p: { items: MenuItem[]; label?: string;
         className={p.text === undefined ? s.moreBtn
           : `${s.moreBtn} ${s.moreText}`}
         aria-haspopup="menu" aria-expanded={open} aria-controls={id}
-        aria-label={p.label ?? t("tpl.more")}
+        aria-label={nameOf(p.text, p.label ?? t("tpl.more"))}
         onClick={() => setOpen((o) => !o)}>
         {p.text ?? <Icon name="more" size={20} />}
       </button>

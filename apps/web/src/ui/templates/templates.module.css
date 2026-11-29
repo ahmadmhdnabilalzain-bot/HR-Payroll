@@ -293,15 +293,16 @@
   }
 }
 
-.band dd {
-  margin: 0;
+.bandValue {
+  display: block;
   font-size: 28px;
   font-weight: 600;
   line-height: 34px;
   letter-spacing: -0.3px;
 }
 
-.band dt {
+.bandLabel {
+  display: block;
   color: var(--color-text-muted);
   font-size: 13px;
   line-height: 18px;

@@ -25,7 +25,7 @@ const NOWHERE = /outside your view|does not exist|not found/i;
 const FRONT = /#\/(people|home)\/?$/;
 
 async function asRole(page: Page, name: string): Promise<void> {
-  await page.getByRole("button", { name: /Viewing as/ }).click();
+  await page.getByRole("button", { name: /Signed in as/ }).click();
   await page.getByRole("menuitemradio", { name }).click();
 }
 
