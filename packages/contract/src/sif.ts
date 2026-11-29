@@ -39,6 +39,18 @@ export const SifFile = z.object({
    * approved run's. The file always uses the approved values.
    */
   bankChangedSinceApproval: z.array(Id).optional(),
+  /**
+   * The earlier file of the run this one replaced (a route change or a
+   * signed-off account correction), else null. Absent from older servers.
+   */
+  supersedes: Id.nullable().optional(),
+  /**
+   * True when the file it replaced had been downloaded: two files of one
+   * run may then both have reached the payer. Null when nothing was replaced.
+   */
+  supersedesWasDownloaded: z.boolean().nullable().optional(),
+  /** The later file that replaced this one, else null. */
+  supersededBy: Id.nullable().optional(),
 });
 export type SifFile = z.infer<typeof SifFile>;
 

@@ -22,6 +22,7 @@ import {
 import { queuePayRunPosting } from "../ledger/payroll-events";
 import { sealerFor } from "../people/employees";
 import { reimbursementNoteFor, wpsRouteOf } from "../tenant/wps-route";
+import { payeesWithInvalidIban } from "./payee-account";
 import { diffSnapshots, lastApproved, type Change } from "./changes";
 import { computePayRun, type RunSnapshot } from "./compute";
 import { problemsError } from "./problems";
@@ -54,14 +55,19 @@ export interface RunRow {
   claim_count: number;
   pending_claim_count: number;
   changes: Change[];
+  invalid_iban_count: number;
 }
 
 /**
- * The run with its SIF file id (one per run), derived by a join so an
- * approved run row is never updated for it.
+ * The run with its current file id (the one nothing replaces: a
+ * run can have a chain of files, LEDGER 24ac), derived by a subquery so
+ * an approved run row is never updated for it.
  */
 export const RUN_SELECT = `SELECT r.*, (SELECT s.id FROM sif_files s
-    WHERE s.company_id = r.company_id AND s.pay_run_id = r.id) AS sif_file_id
+    WHERE s.company_id = r.company_id AND s.pay_run_id = r.id
+    AND NOT EXISTS (SELECT 1 FROM sif_files n
+      WHERE n.company_id = s.company_id AND n.supersedes = s.id))
+    AS sif_file_id
   FROM pay_runs r`;
 
 export const toPayRun = (r: RunRow, route: WpsRoute): PayRun => ({
@@ -73,6 +79,7 @@ export const toPayRun = (r: RunRow, route: WpsRoute): PayRun => ({
   sifFileId: r.sif_file_id, changedSinceLastRun: r.changes,
   reimbursementTotal: toMoney(fils(BigInt(r.reimbursement_total))),
   claimCount: r.claim_count, pendingClaimCount: r.pending_claim_count,
+  payeesWithInvalidIban: r.invalid_iban_count,
   reimbursementNote: reimbursementNoteFor(route,
     r.claim_count > 0 ? REIMBURSEMENT_WPS_NOTE : null) });
 
@@ -118,9 +125,9 @@ async function liveRunExists(tx: Db, companyId: string, b: PayRunCreate) {
 const INSERT_RUN = `INSERT INTO pay_runs (id, company_id, year, month,
     status, idempotency_key, request_hash, input_hash, snapshot_enc, gross,
     employee_count, created_by, created_at, changes, reimbursement_total,
-    claim_count, pending_claim_count)
+    claim_count, pending_claim_count, invalid_iban_count)
   VALUES ($1, $2, $3, $4, 'draft', $5, $6, $7, $8, $9, $10, $11, $12, $13,
-    $14, $15, $16)
+    $14, $15, $16, $17)
   ON CONFLICT DO NOTHING RETURNING id`;
 
 type Computed = ReturnType<typeof computePayRun>;
@@ -143,7 +150,8 @@ async function insertRun(ctx: ReqCtx<PayRunCreate>, key: string,
       inputHash, await sealSnapshot(tx, deps, c, id, snap),
       out.gross.toString(), out.payslips.length, ctx.user!.id, at,
       JSON.stringify(changes), reimbursed.toString(),
-      snap.reimbursements.length, pending]);
+      snap.reimbursements.length, pending, payeesWithInvalidIban(
+        snap.employees)]);
   return inserted.length === 0 ? null : { id, at, inputHash };
 }
 
@@ -214,6 +222,15 @@ export async function approvePayRun(ctx: ReqCtx<unknown, unknown,
   const mac = (await sealerFor(tx, deps, c)).mac;
   if (snapshotHash(now, mac) !== r.input_hash) {
     throw new ApiError("RUN_INPUTS_CHANGED");
+  }
+  // Counted again from the stored snapshot, whatever the column says: a
+  // run with an account that would stop its file is not signed off, so
+  // it is never approved into a state with no way to a file (LEDGER 24ac).
+  const invalid = payeesWithInvalidIban(stored.employees);
+  if (invalid > 0) {
+    throw new ApiError("PAYEE_IBAN_INVALID", `${invalid} payee(s) have a ` +
+      "payment account that fails the check. Correct them, then void this " +
+      "draft and make the run again.", { count: String(invalid) });
   }
   const at = deps.now().toISOString();
   await tx.query(

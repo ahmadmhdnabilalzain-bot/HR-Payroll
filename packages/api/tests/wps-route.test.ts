@@ -307,8 +307,23 @@ describe("a file belongs to the kind it was made for", () => {
       const a = await as(f.w, hr, "POST", `/v1/pay-runs/${f.runId}/sif`);
       const b = await as(f.w, hr, "GET", `/v1/sif-files/${id}`);
       const c = await as(f.w, hr, "GET", `/v1/salary-files/${id}`);
-      expect([a.status, b.status, c.status]).toEqual([404, 404, 404]);
-      expect(a.text + b.text).not.toContain("Sample layout");
+      // The old file is never relabelled or returned as the other kind.
+      expect([b.status, c.status]).toEqual([404, 404]);
+      // The new route needs the employer settings an `excluded` company
+      // never entered: refused, and the old file is left as it was.
+      expect(a.body.error.code).toBe("COMPANY_WPS_SETTINGS_MISSING");
+      const wps = await as(f.w, f.w.s.owner, "PATCH", "/v1/company",
+        { wps: { employerId: "0000000123456",
+          bankRoutingCode: "802420101" } });
+      expect(wps.status, wps.text).toBe(200);
+      // Making the file for the new route now replaces it (LEDGER 24ac;
+      // before, this answered 404 and the run had no file of its kind).
+      const made = await as(f.w, hr, "POST", `/v1/pay-runs/${f.runId}/sif`);
+      expect(made.status, made.text).toBe(201);
+      expect(made.body.supersedes).toBe(id);
+      // The fixture downloaded the old file: the answer says so.
+      expect(made.body.supersedesWasDownloaded).toBe(true);
+      expect(a.text + b.text + made.text).not.toContain("Sample layout");
     });
 });
 

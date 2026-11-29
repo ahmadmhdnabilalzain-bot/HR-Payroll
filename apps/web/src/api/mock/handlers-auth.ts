@@ -1,4 +1,10 @@
-import type { CompanyUpdate, LoginRequest, LoginResponse } from "../contract";
+import type {
+  Company,
+  CompanyUpdate,
+  LoginRequest,
+  LoginResponse,
+  WpsRouteUpdate,
+} from "../contract";
 import {
   later,
   makeToken,
@@ -10,6 +16,7 @@ import {
 } from "./context";
 import { MockFail } from "./fail";
 import { DEMO_PASSWORD, DEMO_TOTP } from "./options";
+import { COMPANY } from "./seed";
 import { record } from "./state";
 
 const DEMO_SECRET = "JBSWY3DPEHPK3PXP";
@@ -43,6 +50,27 @@ function updateCompany(c: Ctx, body: CompanyUpdate) {
   record(c.s, signedIn(c), { at: c.now, action: "company.updated",
     entityType: "company", entityId: next.id,
     data: { changed: Object.keys(body) } });
+  return next;
+}
+
+/**
+ * As the api: the owner's choice of the file route. A first choice or a
+ * change is one audit entry (the route words only). The settings of a
+ * route that has none are hidden, and come back with the route.
+ */
+function setWpsRoute(c: Ctx, body: WpsRouteUpdate) {
+  const before = c.s.company;
+  const same = before.wpsRouteState === "set" &&
+    before.wpsRoute === body.route;
+  if (same) return before;
+  const next: Company = { ...before, wpsRoute: body.route,
+    wpsRouteState: "set",
+    wps: body.route === "excluded" ? null : before.wps ?? COMPANY.wps };
+  c.s.company = next;
+  record(c.s, signedIn(c), { at: c.now, action: "company.wps-route.set",
+    entityType: "company", entityId: next.id, data: {
+      from: before.wpsRouteState === "set" ? before.wpsRoute : "unset",
+      to: body.route } });
   return next;
 }
 
@@ -96,4 +124,5 @@ export const AUTH_HANDLERS = {
   mfaConfirm: (c, r) => mfaConfirm(c, r.body as MfaBody),
   getCompany: (c) => c.s.company,
   updateCompany: (c, r) => updateCompany(c, r.body as CompanyUpdate),
+  setWpsRoute: (c, r) => setWpsRoute(c, r.body as WpsRouteUpdate),
 } satisfies Record<string, Handler>;

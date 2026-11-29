@@ -20,21 +20,16 @@ import {
   type FileKind,
 } from "../tenant/wps-route";
 import { dubaiDate } from "../time/dubai";
+import { signedOffAccounts } from "./account-corrections";
 import { loadRun } from "./pay-runs";
 import { bankDrift, loadSifBatch } from "./sif";
-
-interface SifRow {
-  id: string;
-  pay_run_id: string;
-  file_name: string;
-  total: bigint;
-  text_enc: string;
-  findings_enc: string;
-  error_count: number;
-  warning_count: number;
-  created_at: string;
-  bank_drift: string[];
-}
+import {
+  blocking,
+  currentFile,
+  replacementOf,
+  wasDownloaded,
+  type FileRow as SifRow,
+} from "./sif-chain";
 
 /**
  * The two names of one stored file (`fileKindOf` maps a route to one).
@@ -55,10 +50,11 @@ const plainName = (n: string): string => n.replace(/\.SIF$/, ".txt");
 /**
  * A stored file belongs to the kind it was made for, which its name
  * shows. After a route change the other kind's file is not this kind's
- * file: it is never relabelled and never returned (404). Making a new
- * file for the run after a change is not built (one file per run).
+ * file: it is never relabelled and never returned (404). The next
+ * generate for the run makes a new file of the right kind that replaces
+ * it (`reissue`).
  */
-const kindOfRow = (r: SifRow): FileKind =>
+const kindOfRow = (r: Pick<SifRow, "file_name">): FileKind =>
   r.file_name.endsWith(".txt") ? "plain" : "sif";
 
 function sameKind(r: SifRow, kind: FileKind): SifRow {
@@ -85,14 +81,10 @@ async function toFile(tx: Db, ctx: ReqCtx, r: SifRow, kind: FileKind,
     findings: findings.map(shown), errorCount: r.error_count,
     warningCount: r.warning_count, statement: kind === "plain"
       ? SALARY_FILE_STATEMENT : sifStatementFor(route),
-    bankChangedSinceApproval: r.bank_drift } as SifFile | SalaryFile;
-}
-
-async function byRun(tx: Db, companyId: string, runId: string) {
-  const [r] = await tx.query<SifRow>(
-    "SELECT * FROM sif_files WHERE company_id = $1 AND pay_run_id = $2",
-    [companyId, runId]);
-  return r ?? null;
+    bankChangedSinceApproval: r.bank_drift, supersedes: r.supersedes,
+    supersedesWasDownloaded: r.supersedes_downloaded,
+    supersededBy: await replacementOf(tx, ctx.tenant!.companyId, r.id),
+  } as SifFile | SalaryFile;
 }
 
 export async function loadSif(tx: Db, companyId: string, id: string) {
@@ -117,14 +109,6 @@ function generate(batch: Parameters<typeof generateSif>[0],
 }
 
 /**
- * What stops a file: an error finding, and a failed IBAN check whatever
- * severity it was stored with (a file made before the check was an error
- * recorded it as a warning).
- */
-const blocking = (f: Finding): boolean =>
-  f.severity === "error" || f.code === "IBAN_CHECKSUM";
-
-/**
  * A file with a blocking finding is not a valid file: it is not made,
  * and one already stored is not given out. The answer names each
  * finding's code and place, never its value (an IBAN, an amount).
@@ -137,7 +121,11 @@ function refuseErrors(kind: FileKind, findings: readonly Finding[]): never {
     ({ code: f.code, line: String(f.line), field: String(f.field ?? "") })) });
 }
 
-async function store(ctx: ReqCtx, runId: string, at: Date, kind: FileKind) {
+/** Why a new file replaces the run's current one (see `reissueReason`). */
+type Reissue = { prior: SifRow; reason: "route-changed" | "account-corrected" };
+
+async function store(ctx: ReqCtx, runId: string, at: Date, kind: FileKind,
+  re: Reissue | null) {
   const { tx, deps } = ctx;
   const c = ctx.tenant!.companyId;
   const out = generate(await loadSifBatch(tx, deps, c, runId, at,
@@ -146,31 +134,66 @@ async function store(ctx: ReqCtx, runId: string, at: Date, kind: FileKind) {
     : out.fileName;
   const findings = validateSif(out.text, strictLayout, dubaiDate(at));
   const errors = findings.filter((f) => f.severity === "error").length;
-  // Nothing is stored: one file per run, so a stored bad file would
-  // strand the run; a refusal lets HR fix the data and try again.
+  // Nothing is stored: a stored bad file would hold the run's place; a
+  // refusal lets HR fix the data and try again.
   if (errors > 0) refuseErrors(kind, findings);
   const id = deps.newId();
+  const replaced = re === null ? null
+    : await wasDownloaded(tx, c, re.prior.id);
   const s = await sealerFor(tx, deps, c, "sif_files");
   await tx.query(
     `INSERT INTO sif_files (id, company_id, pay_run_id, file_name, total,
        text_enc, findings_enc, error_count, warning_count, created_by,
-       created_at, bank_drift)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
+       created_at, bank_drift, supersedes, supersede_reason,
+       supersedes_downloaded, corrections_applied)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14,
+       $15, $16)`,
     [id, c, runId, fileName, out.total.toString(),
       s.seal("text_enc", id, out.text), s.seal("findings_enc", id,
         JSON.stringify(findings)), errors, findings.length - errors,
       ctx.user!.id, at.toISOString(),
-      JSON.stringify(await bankDrift(tx, deps, c, runId))]);
+      JSON.stringify(await bankDrift(tx, deps, c, runId)),
+      re?.prior.id ?? null, re?.reason ?? null, replaced,
+      (await signedOffAccounts(tx, deps, c, runId)).count]);
   await appendAudit(tx, { companyId: c, at: at.toISOString(),
     actorUserId: ctx.user!.id, action: `${KIND[kind].audit}.generated`,
     entityType: KIND[kind].entity, entityId: id, data: { fileName,
       errorCount: errors, warningCount: findings.length - errors } });
+  if (re !== null) {
+    // The chain is in the audit trail: which file, why, and whether the
+    // one it replaced had been downloaded (two may now be with the payer).
+    await appendAudit(tx, { companyId: c, at: at.toISOString(),
+      actorUserId: ctx.user!.id, action: `${KIND[kind].audit}.superseded`,
+      entityType: KIND[kind].entity, entityId: id, data: {
+        supersedes: re.prior.id, supersedeReason: re.reason,
+        wasDownloaded: replaced === true } });
+  }
   return id;
 }
 
 type IdCtx = ReqCtx<unknown, unknown, { id: string }>;
 
-/** Approved runs only; one file per run (a repeat returns it, 200). */
+/**
+ * Why the current file must be replaced, or null when it stands. The
+ * route kind decides first: `required` and `unconfirmed` make the same
+ * bytes (only the statement read at call time differs), so only a move
+ * between the two file kinds needs a new file. Otherwise a
+ * file made before the latest signed-off correction is out of date.
+ */
+export function reissueReason(prior: Pick<SifRow, "file_name" |
+  "corrections_applied">, kind: FileKind, signedOff: number):
+  Reissue["reason"] | null {
+  if (kindOfRow(prior) !== kind) return "route-changed";
+  return prior.corrections_applied < signedOff ? "account-corrected" : null;
+}
+
+/**
+ * Approved runs only. A repeat returns the current file (200). A file
+ * of the other kind (the route changed) or one made before a signed-off
+ * account correction is replaced by a new one (201); the old one stays on
+ * record, is no longer given out, and the audit entry says whether it
+ * had been downloaded.
+ */
 async function generateFile(ctx: IdCtx, kind: FileKind): Promise<Reply> {
   const c = ctx.tenant!.companyId;
   const route = await requireKind(ctx.tx, c, kind);
@@ -182,10 +205,15 @@ async function generateFile(ctx: IdCtx, kind: FileKind): Promise<Reply> {
   }
   const run = await loadRun(ctx.tx, c, ctx.params.id, true);
   if (run.status !== "approved") throw new ApiError("RUN_NOT_APPROVED");
-  const prior = await byRun(ctx.tx, c, run.id);
-  if (prior !== null) return new Reply(200, await toFile(ctx.tx, ctx,
-    sameKind(prior, kind), kind, route));
-  const id = await store(ctx, run.id, ctx.deps.now(), kind);
+  const prior = await currentFile(ctx.tx, c, run.id);
+  const reason = prior === null ? null : reissueReason(prior, kind,
+    (await signedOffAccounts(ctx.tx, ctx.deps, c, run.id)).count);
+  if (prior !== null && reason === null) {
+    return new Reply(200, await toFile(ctx.tx, ctx, sameKind(prior, kind),
+      kind, route));
+  }
+  const id = await store(ctx, run.id, ctx.deps.now(), kind,
+    prior === null || reason === null ? null : { prior, reason });
   return new Reply(201, await toFile(ctx.tx, ctx,
     await loadSif(ctx.tx, c, id), kind, route));
 }
@@ -203,6 +231,10 @@ async function downloadFile(ctx: IdCtx, kind: FileKind):
   const c = ctx.tenant!.companyId;
   await requireKind(ctx.tx, c, kind);
   const r = sameKind(await loadSif(ctx.tx, c, ctx.params.id), kind);
+  // Only the run's current file is given out.
+  if (await replacementOf(ctx.tx, c, r.id) !== null) {
+    throw new ApiError("FILE_SUPERSEDED");
+  }
   const s = await sealerFor(ctx.tx, ctx.deps, c, "sif_files");
   // A file stored before generation refused errors is not given out.
   const stored = JSON.parse(s.open("findings_enc", r.id,
