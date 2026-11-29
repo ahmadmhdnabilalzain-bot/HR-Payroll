@@ -11,7 +11,8 @@ import { personFor } from "../../demo/time-off";
  * Ratings and comments are visible to the person, their line manager
  * chain (the manager and everyone above, up to the General manager),
  * HR and the General manager. Never to a peer. The IT manager sees
- * none of it, except the person's own review when they are the person.
+ * none of it, not even their own: that review is read when they sign
+ * in as the person (a ruling, DEMO.md "Appraisals").
  * The person sees the manager's rating and comment only once results
  * are shared; the manager's private notes never reach the person.
  */
@@ -31,8 +32,8 @@ export const chainOf = (d: DemoData, employeeId: string): string[] =>
 /** How the viewer stands to the person the review is about. */
 export function relationOf(d: DemoData, v: Viewer, employeeId: string)
   : Relation {
-  if (v.personId === employeeId) return "self";
   if (v.role === "it") return "none";
+  if (v.personId === employeeId) return "self";
   if (v.role === "hr") return "hr";
   if (v.role === "gm") return "gm";
   return chainOf(d, employeeId).includes(v.personId) ? "chain" : "none";

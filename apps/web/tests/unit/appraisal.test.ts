@@ -65,10 +65,10 @@ describe("who may read an appraisal", () => {
     expect(rel("manager", "emp-004")).toBe("none");
     expect(rel("manager", "emp-016")).toBe("none");
   });
-  it("the IT manager sees none of it, except their own", () => {
+  it("the IT manager sees none of it, not even their own", () => {
     expect(rel("it", "emp-030")).toBe("none");
     expect(relationOf(d, { role: "it", personId: "emp-030" }, "emp-030"))
-      .toBe("self");
+      .toBe("none");
     expect(visibilityOf("none", "shared").open).toBe(false);
   });
   it("the line manager chain is the whole line, not only the boss", () => {

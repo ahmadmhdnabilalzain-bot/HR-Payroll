@@ -120,27 +120,34 @@ export function candidates(d: DemoData, c: CycleView,
   });
 }
 
+export type ToDoPart = "own" | "team" | "cycle" | "all";
+
 /**
  * "Reviews to do" for the person the role stands for: their own self
  * review, the team reviews waiting for them, calibration for HR and the
- * sign-off for the General manager. Appraisals only.
+ * sign-off for the General manager. Appraisals only: never part of the
+ * approvals inbox or "Waiting for a decision".
  */
-export function reviewsToDo(d: DemoData, s: DemoState): number {
+export function reviewsToDo(d: DemoData, s: DemoState,
+  part: ToDoPart = "all"): number {
+  if (s.role === "it") return 0;
   const me = personFor(d, s.role);
+  const want = (x: ToDoPart): boolean => part === "all" || part === x;
   let n = 0;
   for (const c of cycleViews(d, s)) {
     if (c.stage === "draft" || c.closed) continue;
-    const rows = reviewViews(d, s, c.spec.id);
-    for (const r of rows) {
+    for (const r of reviewViews(d, s, c.spec.id)) {
       const ctx = { stage: c.stage, locked: c.locked,
         selfSubmitted: r.selfSent, managerSubmitted: r.managerSent };
-      if (r.employeeId === me && !r.selfSent &&
+      if (want("own") && r.employeeId === me && !r.selfSent &&
         apprMay("self-edit", ctx).ok) n += 1;
-      if (r.managerId === me && r.selfSent && !r.managerSent &&
-        apprMay("manager-edit", ctx).ok) n += 1;
+      if (want("team") && r.managerId === me && r.selfSent &&
+        !r.managerSent && apprMay("manager-edit", ctx).ok) n += 1;
     }
-    if (s.role === "hr" && c.stage === "calibration") n += 1;
-    if (s.role === "gm" && c.stage === "signoff") n += 1;
+    if (want("cycle") && s.role === "hr" && c.stage === "calibration") {
+      n += 1;
+    }
+    if (want("cycle") && s.role === "gm" && c.stage === "signoff") n += 1;
   }
   return n;
 }

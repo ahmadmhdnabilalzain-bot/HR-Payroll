@@ -160,9 +160,10 @@ describe("home inbox (WP10)", () => {
         .employeeId}`);
     expect(href("employee", "October overtime recorded"))
       .toBe("#/me/timecard");
-    expect(href("employee", "Self-assessment sent")).toBe("#/me/kpis");
+    expect(href("employee", "Self-assessment sent"))
+      .toBe("#/me/appraisal/apr-cyc-2026-emp-017");
     expect(inboxNotes(d, as("employee")).find((x) =>
-      x.title === "Self-assessment sent")?.via).toMatch(/your goals/);
+      x.title === "Self-assessment sent")?.via).toBeNull();
     expect(href("hr", "Fire drill at the head office"))
       .toBe("#/home/notices/notice-005");
   });
@@ -194,7 +195,8 @@ describe("home inbox (WP10)", () => {
         // Me pages that exist (an unknown one shows My payslips).
         if (section === "me") {
           expect(["documents", "payslips", "timecard", "kpis",
-            "team-reviews", "calendar", "leave"]).toContain(rest[0]);
+            "team-reviews", "calendar", "leave", "appraisal"])
+            .toContain(rest[0]);
         }
       }
     }

@@ -28,6 +28,11 @@ function routesOf(role: Role): string[] {
       hash("pay-run", ["settlements", id]));
   }
   out.push(hash("pay-run", ["fix"]), hash("reports", ["inspection", "room"]));
+  // Appraisals: the cycle's tabs and a review record (outcomes show pay).
+  for (const tab of ["overview", "calibration", "outcomes", "reports"]) {
+    out.push(hash("people", ["growth", "appraisals", "cyc-2026-q4", tab]));
+  }
+  out.push(hash("people", ["appraisal", "apr-cyc-2026-q4-emp-007"]));
   return [...new Set(out)].filter((h) => {
     const [section, ...rest] = h.replace(/^#\/?/, "").split("/");
     return h === "#/" || mayOpen(role, { section: section as never, rest });

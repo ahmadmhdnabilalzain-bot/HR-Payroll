@@ -69,3 +69,17 @@ export function TrendChart(p: { personId: string }) {
     </div>
   );
 }
+
+/** The profile's "Appraisal history": nothing at all when the viewer
+ * may not read this person's appraisals (IT, a peer). */
+export function AppraisalHistory(p: { personId: string }) {
+  const { data, state } = useDemo();
+  const v = viewerOf(data, state.role);
+  if (!visibilityFor(data, v, p.personId, "shared").open) return null;
+  return (
+    <section className={s.block} aria-labelledby="appr-hist">
+      <h2 id="appr-hist" className={s.blockTitle}>Appraisal history</h2>
+      <TrendChart personId={p.personId} />
+    </section>
+  );
+}
