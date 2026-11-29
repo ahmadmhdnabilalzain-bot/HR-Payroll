@@ -18,7 +18,9 @@ const TONE: Record<ItemState, Tone> = { done: "ok", open: "neutral",
  * both undo it. Items done before the demo carry the data's own date.
  */
 export function Checklist(p: { listId: string; items: MoveChecklistItem[];
-  subject: string }) {
+  subject: string;
+  /** Why an item cannot be done yet (its words), or null. */
+  lockOf?: (itemKey: string) => string | null }) {
   const { data, state, dispatch } = useDemo();
   const actor = useActor();
   const toast = useToast();
@@ -38,12 +40,15 @@ export function Checklist(p: { listId: string; items: MoveChecklistItem[];
                     ? `Done by ${stepWho(data, step)}` : item.dueText}
                 </span>
                 {item.note !== null && <span>{item.note}</span>}
+                {st !== "done" && p.lockOf?.(item.key) != null && (
+                  <span data-locked={item.key}>{p.lockOf(item.key)}</span>)}
               </span>
             </div>
             <div className={s.itemAct}>
               <Dot tone={TONE[st]}>{WORD[st]}</Dot>
               {st !== "done" ? (
                 <button type="button" className={`${b.btn} ${b.secondary}`}
+                  disabled={p.lockOf?.(item.key) != null}
                   onClick={() => {
                     dispatch({ type: "move-step", key: key(item.key),
                       step: { value: "done", from: st, by: actor.id,

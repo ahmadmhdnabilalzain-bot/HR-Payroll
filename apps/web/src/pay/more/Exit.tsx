@@ -7,6 +7,8 @@ import { useDemo } from "../../demo/state";
 import { itemsNow } from "../../people/moves/view";
 import { Checklist } from "../../people/moves/Checklist";
 import { Settlement } from "../../people/moves/Settlement";
+import { lockedBy } from "../../exitdocs/model";
+import { SettleDocPanel } from "../../exitdocs/Panel";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
 import { FilterList, RecordTabs } from "../../ui/templates";
@@ -122,10 +124,20 @@ function Flow(p: { flow: Flow }) {
       tabs={[
         { id: "steps", label: "Steps", render: () => l === undefined
           ? <p className={s.muted}>{t("resign.noSteps")}</p>
-          : <Checklist listId={l.id} items={l.items} subject={f.name} /> },
+          : <Checklist listId={l.id} items={l.items} subject={f.name}
+            lockOf={(key) => {
+              const by = lockedBy(key, state, f.employeeId);
+              return by === null ? null : by === "none"
+                ? t("exitdoc.cancelLockedNone") : by === "waiting"
+                  ? t("exitdoc.cancelLockedWaiting")
+                  : t("exitdoc.cancelLockedRefused");
+            }} /> },
         { id: "flags", label: "To check", render: () => <Flags flow={f} /> },
         ...(l === undefined ? [] : [{ id: "settlement",
           label: "Settlement", render: () => <Settlement leaver={l} /> }]),
+        ...(settlement === undefined ? [] : [{ id: "settle-doc",
+          label: t("exitdoc.tab"), render: () => (
+            <SettleDocPanel settlement={settlement} />) }]),
       ]} />
   );
 }

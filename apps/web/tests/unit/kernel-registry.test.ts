@@ -97,7 +97,10 @@ const ADDED = {
     // The pay run's chain and the file's life, and Other payments (24bf).
     "rf-chain", "rf-check", "rf-check-undo", "rf-resubmit", "rf-issue",
     "rf-submit", "rf-result", "rf-close", "op-save", "op-send", "op-sign",
-    "op-decline", "op-undo", "op-paid"],
+    "op-decline", "op-undo", "op-paid",
+    // The settlement document of the exit flow (24cd).
+    "settle-doc-issue", "settle-doc-sign", "settle-doc-refuse",
+    "settle-doc-withdraw", "settle-doc-undo"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -105,8 +108,9 @@ const ADDED = {
     "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
     "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign",
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
-    "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay"],
-  slices: 9,
+    "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
+    "settleDocs", "nextSettleDoc"],
+  slices: 10,
 };
 
 /**
