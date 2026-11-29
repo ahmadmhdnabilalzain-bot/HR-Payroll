@@ -1,0 +1,239 @@
+# API pay computation (go-live blocker, 29 Nov 2026)
+
+Status: design, for the advisor check, then build. Ledger section 24av.
+Source of the blocker: `docs/verification/2026-11-29-full-code-review.md`
+1.1 ("the backed pay run computes nothing: net = gross").
+
+## 1. Goal and non-goals
+
+A pay run computes each person's pay from stored records through
+`packages/engine`, and the salary file pays the computed net. Money is
+integer fils throughout. The same stored inputs give the same output.
+
+Not built here (stated, not hidden): GPSSA for UAE nationals stays
+"Not computed" (owner ruling); ILOE, notice pay, income tax and the
+other lines of the engine's `NOT_COMPUTED` stay listed on every
+payslip; pay corrections after approval (section 7); screens (web is
+untouched).
+
+## 2. What changes in one paragraph
+
+`computePayRun` stops adding up typed amounts. It builds one engine
+`PayslipInput` per in-period person from a frozen snapshot, calls the
+engine (one entry point, section 4), and maps the engine payslip to the
+wire payslip (earnings lines, new deduction lines, net, held flag,
+trace). A person with **no bank account on file** is computed and
+**held out of the file** (named, counted, netted), as the demo does.
+This changes the 24ac ruling "refuse, not flag" for the missing case
+only: a missing labour id, and an account that fails the check, are
+refused as before. A held payee has a route to a file: 24ac's
+correction covers a payee with no approved account (the `blocked` rule),
+and a signed-off account puts them into the next file. This holds
+only before a usable file exists: after that 24ac refuses a correction
+(`CORRECTION_FILE_ISSUED`) and the held pay is paid outside the
+product. A test pins both. Named residual. The salary file pays
+net: deductions come off the buckets in the engine's order (the same
+adapter as `payslipToSifEmployee`, tested equal).
+
+## 3. Inputs per person, and where each comes from
+
+| Input | Stored where | Missing means |
+|---|---|---|
+| name, worker class, joining and last working date | `employees` | cannot be missing |
+| basic and allowances (monthly) | `employees.salary_enc` (salary version) | `SALARY_MISSING` |
+| probation end date, normal hours a day, shift worker | new `employee_pay_terms` | named only if the person has sick days (probation) or overtime or rest-day work (hours, shift): `VALIDATION_FAILED` missing `payTerms.probationEndDate` or `payTerms.normalHoursPerDay` |
+| unpaid, sick and maternity days in the month | approved leave (`leave_request_dates`, kind from `leave_policies.payroll_kind`) | none: zero days is a fact. A half-day absence is a named problem (3.3), never a whole day |
+| sick days used earlier this year, maternity run before | `loadPayInputSource` (existing) | none |
+| overtime, night overtime, rest-day and holiday work | approved timesheets with overtime decisions (existing Plan 9 `buildPayInputs`) | see 3.1 |
+| loans (instalment, balance, consent) | new `pay_deductions` kind `loan` | none: no row, no loan |
+| deductions (overpayment, violation, damage, court debt, scheme) | new `pay_deductions` | none |
+| pension | nationals: not computed (engine `gpssa: null` path, wording in the engine) | stated on every national's payslip |
+| salary-file route | tenant config (existing) | existing |
+| one-off earnings (bonus, back pay) | the run entry `oneOffs` (HR-entered, existing) | none |
+| leaver: unused leave, service unpaid leave | derived from leave records (3.2); an entry value overrides | `SETTLEMENT_INPUT_REQUIRED` naming the field |
+
+`componentOverrides` (typed monthly amounts) are no longer accepted:
+the run refuses them (`VALIDATION_FAILED`, missing `componentOverrides`)
+because they replace the computation. The contract field stays so old
+clients still parse the request.
+
+### 3.1 Time inputs (the one judgement call)
+
+Overtime exists only if a timesheet says so. Rule: if **no** timesheet
+exists for the company and month, the run reads no time inputs and says
+so on the run and every payslip ("no timesheets for this month:
+overtime and rest-day pay not included"). If **any** timesheet exists
+for the month, every in-period person needs an approved one:
+`VALIDATION_FAILED` missing `timesheet` for each person without, with
+the list and count in the 422 body. A timesheet that is not approved is
+named the same way. Nothing is assumed to be zero once a month is in
+use. Decision taken (advisor agreed): the "none exists" branch stands,
+said on the run and each payslip, and flagged in 24av for the owner.
+
+### 3.2 Leaver settlement
+
+Gratuity and leave pay: `calculateSettlement` (engine), as now, with
+whole unused leave days. Unused leave days stay HR-entered on the run
+entry (a leaver without them is refused by name, as now). Service unpaid
+days are counted from approved unpaid leave from joining to the last
+working day; an entry value overrides; a half-day inside that span is
+refused by name (`serviceUnpaidLeaveDays`). The demo's fractional leave
+accrual is not moved into the engine: it would add a second leave rule
+beside the API's own balances. The golden test therefore compares the
+gratuity (exact) and reports the leave-pay gap with its cause.
+Settlement stays outside gross and the file (review 1.2 stays open).
+
+### 3.3 Time-input items that need a person
+
+Every `needsManualEntry` item of `buildPayInputs` (half-day absence,
+stale sheet, clipped decision, work on an absence date, date outside
+service, sick counter with a half day) is a named problem, never
+a guess. A half-day absence is not deducted as a whole day.
+
+## 4. Engine entry point
+
+`calculateRunPayslip(input, packs)` in `packages/engine`: expat and GCC
+go to `calculatePayslip`; a UAE national goes to the same steps without
+GPSSA (the demo's `payslipWithoutPension`, moved into the engine so the
+API does not import demo data; the demo keeps its copy, a test in the
+API pins the two equal on the fixture). Output is the engine `Payslip`
+plus `Trace`. No clock, no environment: pure.
+
+## 5. Stored and frozen
+
+Migration 2030:
+- `employee_pay_terms(company_id, employee_id, probation_end_date,
+  normal_hours_per_day, shift_worker, updated_by, updated_at)`.
+- `pay_deductions(id, company_id, employee_id, kind, ref, amount_fils,
+  instalment_fils, consent_on_file, status open|settled|cancelled,
+  created_by, created_at)` and `pay_deduction_takes(deduction_id,
+  pay_run_id, taken_fils)`. Remaining = amount - sum(takes). Takes are
+  written when a run is **approved** (never on a draft), so a void
+  draft takes nothing. Deferred amounts (caps) stay remaining and are
+  requested again next month. All three tables: RLS, tenant policy,
+  app grants, no deletes.
+- `pay_runs.net`, `held_count`, `held_net` (null net = an older run,
+  read as gross).
+
+The snapshot (`RunSnapshot`) gains, per employee, the exact engine
+inputs (absences, overtime, rest-day work, counters, pay terms,
+deductions and loans with their ids, settlement inputs) and the time
+input state. It is sealed with the run as today and hashed into
+`input_hash`. The run's payslips are computed once from it and stored;
+approval re-reads live inputs and refuses if the hash moved
+(`RUN_INPUTS_CHANGED`, existing), then **recomputes from the stored
+snapshot** and refuses if any payslip's gross or net differs from the
+stored one (engine drift), so a draft cannot be approved on figures the
+code would no longer produce.
+
+## 6. Reporting, audit, access
+
+- Run basis: `pay_runs.net` null is an older run: it keeps the old
+  `notComputed` list ("gross as entered"); a run with a net lists the
+  engine's own `notComputed` lines only.
+- Missing inputs: 422 `PAY_RUN_PROBLEMS`, one problem per person with
+  `missing` names; the body adds `counts` per name. No amounts.
+- Held: the run reports `heldPayees` (count) and `heldNet`; audit data
+  carries counts and hashes, never names or amounts.
+- Audit: `pay-deduction.created`, `pay-deduction.cancelled`,
+  `employee.pay-terms.updated` (field names only), and the existing
+  `pay-run.created/approved/voided` now carry counts of held and
+  deferred.
+- Access: every new route is owner and HR only (`PAYROLL`); a manager
+  or employee gets 403; an employee still reads only their own approved
+  payslip. The API has no IT role; the grant `view-pay-cost` governs
+  ledger reads and is untouched, so a ledger reader without it still
+  sees masked pay, and no new endpoint exposes amounts to that reader.
+
+## 7. Corrections (24ac pattern) and what is not built
+
+Draft: void and make the run again (inputs are re-read). Account
+detail: the existing signed-off correction record (24ac) is untouched.
+A **pay** correction after approval (wrong overtime, a missed
+deduction) is not built: it needs its own record, signed off by a
+different owner, and a superseding file as in 24ac. Until then the fix
+is an adjustment line (one-off, positive or the next month's
+deduction). Stated as a residual, not hidden.
+
+## 8. Tests
+
+- Golden: the demo company's records loaded into the test database; the
+  API run must give net 933,730.94, gross 938,680.94, file 908,430.94
+  with 25,300.00 held. The leaver: gratuity equals the demo's
+  (173,928.08); leave pay is 18,050.00 for 19 whole days entered
+  against the demo's 17,774.19 for 18.71 days, so the total is
+  191,978.08 against 191,702.27 (section 3.2). Explained, not forced.
+- Property tests (fast-check): sum of lines = total; net = gross -
+  deductions and never below the rule; held amounts excluded from the
+  file total; rounding once per line; same input twice gives equal
+  output (fixed seed).
+- Engine: national entry point. API: missing-input reporting, 403
+  matrix, audit entries, approval drift.
+
+## 9. Company payroll policy (owner ruling 2, 24az)
+
+A versioned, insert-only, audited record per company
+(`payroll_policy_versions`; owner with MFA writes, owner and HR read).
+No row means the defaults, which change nothing: no threshold, whole
+minutes. A run freezes the version it used (in the snapshot, so in the
+hash). Fields built: `overtimeMinMinutes` (a day's approved overtime
+below it is not paid), `overtimeRoundMinutes` and `overtimeRounding`
+(down, nearest, up). The policy is applied to recorded overtime before
+the engine prices it (`applyOvertimePolicy`, pure).
+
+What the engine takes as parameters and what it hard-codes (checked in
+`packages/engine/src/payroll`):
+
+| Item | Where | Policy? |
+|---|---|---|
+| overtime and night uplifts, daily divisor, rest-day and holiday pay mode, caps by kind, deduction order, rounding modes, sick and maternity steps, night window, max normal hours | rule pack params (`PAYROLL_PACKS`), overridable per call (`overrides`) | sourced rules, not company policy; not exposed |
+| overtime minimum minutes a day | not in the engine (every minute is priced) | policy: added in the API, default 0 |
+| rounding of overtime minutes | not in the engine (minutes are exact) | policy: added in the API, default none |
+| absence | whole days only, no minute rule | not applicable; a half day is a named problem |
+| money rounding (half up, once per line) | pack param `roundingMode` | sourced; not exposed |
+
+Not in pay today, said so rather than hidden: late and early-leave
+minutes (timesheets carry them; nothing deducts them), and scheduled
+days with no record and no leave (`flagsNotDeducted`; counted on the
+payslip's `notComputed` as "N scheduled day(s) ... not deducted", never
+deducted). A deduction rule for them is a policy decision for the owner.
+
+No engine default moved: the golden figures are unchanged with the
+default policy.
+
+## 10. Approval chain (owner ruling 3, 24az): design for the next task
+
+Not built in this task (the computation came first; the chain touches
+approval, the outbox event, the account-correction sign-off and the
+approvals inbox). Today: HR creates, one different owner with recent
+MFA approves (`pay_runs_sod` check and `approvePayRun`).
+
+Target: a list of steps per company, default HR prepares, Finance
+checks, GM gives the final sign-off.
+- Table `pay_run_chain_steps(company_id, position, role_or_grant,
+  mfa_step_up)` per company (versioned like the policy); a run copies
+  the chain it started under into `pay_run_signoffs(run_id, position,
+  signed_by, signed_at)`, insert-only.
+- Rule: step n needs a person who signed none of steps 1 to n-1 (the
+  same check as `SOD_VIOLATION` and `pay_runs_sod`, as a database
+  CHECK over the signoffs, not only the handler); the last step needs
+  `recentMfa`. "Finance checks" uses the finance grant `approve`; the
+  GM step is the owner role.
+- `approved` is set by the last signature only; `queuePayRunPosting`
+  and the deduction takes run in that transaction, as now.
+- No recall once a salary file exists (`sif_files` row): a change after
+  issue is a correction record signed off along the same chain, and
+  the file chain supersedes (24ac), never an edit of the run.
+- Needs: the pay-correction record of section 7, one approvals-inbox
+  kind per step, and a migration for the two tables.
+
+## 11. Hand-off to finance (not changed here)
+
+`ledger/payroll-events.ts` `slipTerms` reads gross lines and
+`salaryNet` as `net.file` for every payslip. With deductions or a held
+payee the pay-run journal has no `deduction.*` or `net.held` term, so
+it would not balance (credits less than debits). The posting rules
+already carry `deduction.loan`, `deduction.fine`, `deduction.other`
+and `net.held`. The fix is in finance code (three terms from the new
+`deductions`, `heldFromFile` and `salaryNet` fields of the payslip) and
+is left to the finance work, as instructed.

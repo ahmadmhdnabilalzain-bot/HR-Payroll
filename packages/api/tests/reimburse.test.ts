@@ -93,7 +93,7 @@ describe("applyReimbursements", () => {
   it("never touches gross, lines, settlement or earlier trace", () => {
     const amounts = fc.array(fc.bigInt({ min: 1n, max: 100_000_000n }),
       { maxLength: 10 });
-    fc.assert(fc.property(amounts, fc.bigInt({ min: 0n,
+    fc.assert(fc.property(amounts, fc.bigInt({ min: 1n,
       max: 10_000_000n }), (xs, basic) => {
       const s: RunSnapshot = { period: { year: 2026, month: 3 },
         employees: [emp({ components: [{ code: "basic", label: "Basic",

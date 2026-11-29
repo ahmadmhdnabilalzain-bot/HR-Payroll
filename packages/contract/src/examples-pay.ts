@@ -109,7 +109,44 @@ const auditEvent = {
   hash: "b".repeat(64),
 };
 
+const payTerms = {
+  employeeId: IDS.employee,
+  probationEndDate: null,
+  normalHoursPerDay: 8,
+  shiftWorker: false,
+  updatedAt: "2026-03-01T08:00:00Z",
+};
+
+const payDeduction = {
+  id: "00000000-0000-4000-8000-000000000095",
+  employeeId: IDS.employee,
+  kind: "loan",
+  ref: "LN-2041",
+  amount: "24000.00",
+  instalment: "6000.00",
+  consentOnFile: true,
+  status: "open",
+  taken: "0.00",
+  remaining: "24000.00",
+  createdBy: IDS.user,
+  createdAt: "2026-03-01T08:00:00Z",
+  cancelledAt: null,
+};
+
+const payrollPolicy = {
+  overtimeMinMinutes: 0,
+  overtimeRoundMinutes: 1,
+  overtimeRounding: "nearest",
+  version: 0,
+  setBy: null,
+  setAt: null,
+};
+
 export const PAY_EXAMPLES: Record<string, unknown> = {
+  PayrollPolicy: payrollPolicy,
+  PayTerms: payTerms,
+  PayDeduction: payDeduction,
+  PayDeductionList: { items: [payDeduction] },
   Settlement: settlement,
   Payslip: payslip,
   PayslipList: { items: [payslip] },

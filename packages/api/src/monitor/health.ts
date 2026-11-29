@@ -15,6 +15,7 @@
  */
 import { Hono } from "hono";
 import type { Db } from "../db/db";
+import { pingDb } from "../db/ping";
 import { securityHeaders } from "../http/security-headers";
 
 export const READY_CACHE_MS = 5000;
@@ -39,20 +40,6 @@ export interface HealthOpts {
   now: () => number;
 }
 
-async function pingDb(db: Db): Promise<boolean> {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const limit = new Promise<boolean>((resolve) => {
-    timer = setTimeout(() => resolve(false), READY_TIMEOUT_MS);
-  });
-  try {
-    const ask = db.query("select 1 as ok").then(() => true,
-      () => false);
-    return await Promise.race([ask, limit]);
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 export function healthApp(h: HealthOpts): Hono {
   const app = new Hono();
   let cached: { at: number; ok: boolean } | null = null;
@@ -70,7 +57,7 @@ export function healthApp(h: HealthOpts): Hono {
       // One query in flight at a time: every caller that arrives while
       // it runs waits for that same answer, so a burst of calls cannot
       // become a burst of queries.
-      pending ??= pingDb(h.db).then((r) => {
+      pending ??= pingDb(h.db, READY_TIMEOUT_MS).then((r) => {
         cached = { at: t, ok: r };
         pending = null;
         return r;

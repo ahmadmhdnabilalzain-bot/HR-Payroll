@@ -43,6 +43,7 @@ const DB_FILES: Record<string, string> = {
   "migrate.ts": "the migration runner; owner connection by design",
   "files-sweep.ts": "owner connection: lists blob keys across companies",
   "wfh-purge-all.ts": "owner connection: lists company ids (rolled back)",
+  "ping.ts": "select 1 for the readiness route; reads no table or tenant",
 };
 
 describe("no query without a tenant: static", () => {

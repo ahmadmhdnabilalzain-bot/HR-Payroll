@@ -3669,3 +3669,79 @@ Not done: the golden texts need the reviewed rewrite (new equity text
 and 44 older lines); the full leak walks (60 minutes a seat) were not run
 here, only the three routes of the finding; the two hire/claim journeys
 are not yet checked in Arabic.
+
+### 24av. The API pay run computes pay from stored records (29 Nov)
+
+Closes the go-live blocker of `docs/verification/2026-11-29-full-code-review.md`
+1.1 (net = gross). Design in `docs/specs/2026-11-29-api-pay-computation.md`;
+advisor checked the design before the build (24p); flagged for the next
+advisor check. Migration 2030 (finance may hold 2021 to 2023).
+
+- One path: `calculateRunPayslip` (engine; expats and GCC through
+  `calculatePayslip`, UAE nationals through the same steps without
+  pension, which stays "Not computed" by owner ruling). The demo keeps
+  its own copy; the golden test pins them equal person by person.
+- Inputs, all stored: salary (existing); approved leave (unpaid, sick,
+  maternity by the leave policy kind); approved timesheets and overtime
+  decisions (existing Plan 9 pipeline); new `employee_pay_terms`
+  (probation end, hours a day, shift worker); new `pay_deductions`
+  (loans and deductions, with `pay_deduction_takes` written when a run is
+  approved, so deferred amounts come round again); new
+  `payroll_policy_versions` (overtime threshold and rounding; defaults
+  change nothing). Routes: pay terms, deductions (owner and HR), policy
+  (read owner and HR, write owner with MFA). All writes audited with field
+  names and counts only.
+- Missing inputs are named, with a count per name in the 422 body
+  (`detail.counts`), no new error codes: a timesheet, a half-day
+  absence, a stale or clipped timesheet, pay terms (only when sick days or
+  overtime need them), a labour id, a leaver's unused leave days, an
+  engine refusal by field (for example `INVALID_HOURS: ...`).
+- Rulings taken, for the owner to sign off or decline:
+  1. Time inputs: a month with no timesheet at all reads none and says so
+     on the run and every payslip; once any exists, every person needs an
+     approved one. 2. A person with no bank account is computed and held
+     out of the file (named, counted, netted); this narrows the 24ac
+     "refuse, not flag" for the missing case only. A held payee reaches a
+     file through the 24ac correction (it covers a payee with no approved
+     account). A missing labour id and an account that fails the check are
+     refused as before. 3. Typed monthly amounts (`componentOverrides`)
+     are refused: they replace the computation. One-offs stay. 4. A
+     half-day absence is not deducted as a whole day: it is a named
+     problem. 5. A GCC national is refused by name (the engine has no
+     sourced rule); before, the run took typed amounts for them.
+- The salary file pays the net (deductions off the buckets in the order
+  packages/wps uses, tested equal). Approval recomputes from the stored
+  snapshot and refuses if gross or net moved (`RUN_INPUTS_CHANGED`).
+- Golden (tests `golden-pure`, `golden-db`): net 933,730.94, gross
+  938,680.94, file 908,430.94 with 25,300.00 held, all 31 payslips equal
+  the demo's. Leaver: gratuity equals the demo's (173,928.08); leave pay
+  and total differ (see the report: 19 whole days entered against the
+  demo's 18.71, total 191,978.08 against 191,702.27).
+- CONDITION ON GO-LIVE (finance code, not changed here): the pay-run
+  journal. `ledger/payroll-events.ts` builds each payslip's terms from
+  gross lines and `salaryNet` only. Run through the posting rule
+  (`tests/pay-journal.test.ts`): a run with no deduction and no held payee
+  balances; a held payee balances but credits 2110, not 2115; a run with
+  a deduction, and the golden run, are refused as unbalanced. Finance
+  must read `deductions`, `totalDeductions` and `heldFromFile` from the
+  payslip (terms `deduction.*`, `net.held` already exist in the rules).
+- Also for sign-off: the nationals' pension wording in the engine drops
+  the place name (tenant-words ratchet), so it differs from the demo's;
+  back pay is an entered one-off here but derived in the demo (same
+  figure, different method); the 19 unused days in the golden are an
+  entry, not a rule; a draft made before this build must be voided (its
+  hash moves); late and early-leave minutes and unrecorded days are not
+  deducted (counted on the payslip); a held payee reaches a file only
+  through the 24ac correction before a file exists.
+- Policy (owner ruling 2): `payroll_policy_versions`, overtime minimum
+  and rounding, defaults change nothing; the engine's other parameters
+  are sourced rule-pack values, listed in spec section 9. The approval
+  chain (owner ruling 3) is a design in spec section 10, not built.
+- Not done: the approval chain (spec section 10, next task); pay
+  correction after approval (section 7); the finance journal for a run
+  with deductions or a held payee does not balance until
+  `ledger/payroll-events.ts` reads the new payslip fields (section 11,
+  not changed here); the settlement is still outside the file; sick and
+  maternity pay need a `payroll_kind` policy row on the leave type;
+  deduction amounts are stored in clear (like expense amounts), the run's
+  snapshot is sealed; no web screen (no `apps/web` change).

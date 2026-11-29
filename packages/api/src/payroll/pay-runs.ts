@@ -25,8 +25,9 @@ import { reimbursementNoteFor, wpsRouteOf } from "../tenant/wps-route";
 import { payeesWithInvalidIban } from "./payee-account";
 import { diffSnapshots, lastApproved, type Change } from "./changes";
 import { computePayRun, type RunSnapshot } from "./compute";
+import { driftOf, runNotComputed, runTotals, takesOf } from "./run-totals";
 import { problemsError } from "./problems";
-import { storePayslips } from "./payslips";
+import { payslipsOfRun, storePayslips } from "./payslips";
 import {
   buildSnapshot,
   openSnapshot,
@@ -56,6 +57,11 @@ export interface RunRow {
   pending_claim_count: number;
   changes: Change[];
   invalid_iban_count: number;
+  net: bigint | null;
+  held_count: number | null;
+  held_net: bigint | null;
+  time_inputs: "none-recorded" | "timesheets" | null;
+  not_computed: string[] | null;
 }
 
 /**
@@ -75,7 +81,14 @@ export const toPayRun = (r: RunRow, route: WpsRoute): PayRun => ({
   createdBy: r.created_by, approvedBy: r.approved_by,
   createdAt: r.created_at, approvedAt: r.approved_at,
   inputHash: r.input_hash, employeeCount: r.employee_count,
-  gross: toMoney(fils(BigInt(r.gross))), notComputed: [...NOT_COMPUTED_PAY],
+  gross: toMoney(fils(BigInt(r.gross))),
+  // A run made before computation says what it never computed.
+  notComputed: r.net === null ? [...NOT_COMPUTED_PAY]
+    : [...(r.not_computed ?? [])],
+  ...(r.net === null ? {} : { net: toMoney(fils(BigInt(r.net))),
+    heldPayees: r.held_count ?? 0,
+    heldNet: toMoney(fils(BigInt(r.held_net ?? 0n))),
+    ...(r.time_inputs === null ? {} : { timeInputs: r.time_inputs }) }),
   sifFileId: r.sif_file_id, changedSinceLastRun: r.changes,
   reimbursementTotal: toMoney(fils(BigInt(r.reimbursement_total))),
   claimCount: r.claim_count, pendingClaimCount: r.pending_claim_count,
@@ -125,9 +138,10 @@ async function liveRunExists(tx: Db, companyId: string, b: PayRunCreate) {
 const INSERT_RUN = `INSERT INTO pay_runs (id, company_id, year, month,
     status, idempotency_key, request_hash, input_hash, snapshot_enc, gross,
     employee_count, created_by, created_at, changes, reimbursement_total,
-    claim_count, pending_claim_count, invalid_iban_count)
+    claim_count, pending_claim_count, invalid_iban_count, net, held_count,
+    held_net, time_inputs, not_computed)
   VALUES ($1, $2, $3, $4, 'draft', $5, $6, $7, $8, $9, $10, $11, $12, $13,
-    $14, $15, $16, $17)
+    $14, $15, $16, $17, $18, $19, $20, $21, $22)
   ON CONFLICT DO NOTHING RETURNING id`;
 
 type Computed = ReturnType<typeof computePayRun>;
@@ -143,6 +157,7 @@ async function insertRun(ctx: ReqCtx<PayRunCreate>, key: string,
   const inputHash = snapshotHash(snap, mac);
   const changes = diffSnapshots(await lastApproved(tx, deps, c), snap);
   const reimbursed = snap.reimbursements.reduce((n, r) => n + r.amount, 0n);
+  const totals = runTotals(out.payslips);
   const pending = await pendingClaimCount(tx, c,
     snap.employees.map((e) => e.employeeId));
   const inserted = await tx.query(INSERT_RUN,
@@ -151,7 +166,9 @@ async function insertRun(ctx: ReqCtx<PayRunCreate>, key: string,
       out.gross.toString(), out.payslips.length, ctx.user!.id, at,
       JSON.stringify(changes), reimbursed.toString(),
       snap.reimbursements.length, pending, payeesWithInvalidIban(
-        snap.employees)]);
+        snap.employees), totals.net.toString(),
+      totals.heldCount, totals.heldNet.toString(),
+      snap.timeInputs ?? "none-recorded", runNotComputed(out.payslips)]);
   return inserted.length === 0 ? null : { id, at, inputHash };
 }
 
@@ -200,7 +217,9 @@ export async function createPayRun(ctx: ReqCtx<PayRunCreate>, key: string)
   await appendAudit(tx, { companyId: c, at: run.at,
     actorUserId: ctx.user!.id, action: "pay-run.created",
     entityType: "pay-run", entityId: run.id, data: { ...body.period,
-      employeeCount: out.payslips.length, inputHash: run.inputHash } });
+      employeeCount: out.payslips.length, inputHash: run.inputHash,
+      heldPayees: out.payslips.filter((p) => p.held !== null).length,
+      timeInputs: snap.timeInputs ?? "none-recorded" } });
   return new Reply(201, await toPayRunIn(tx, await loadRun(tx, c, run.id)));
 }
 
@@ -232,14 +251,33 @@ export async function approvePayRun(ctx: ReqCtx<unknown, unknown,
       "payment account that fails the check. Correct them, then void this " +
       "draft and make the run again.", { count: String(invalid) });
   }
+  // The same inputs must still give the same pay: recompute from the
+  // stored snapshot and compare with the stored payslips, so a draft is
+  // never approved on figures the code would no longer produce.
+  const again = computePayRun(stored);
+  const drift = driftOf(await payslipsOfRun(tx, deps, c, r.id),
+    again.payslips);
+  if (again.problems.length > 0 || drift.length > 0) {
+    throw new ApiError("RUN_INPUTS_CHANGED", "the pay no longer " +
+      "reproduces from this draft's inputs; void it and make it again",
+      { count: String(drift.length) });
+  }
   const at = deps.now().toISOString();
   await tx.query(
     `UPDATE pay_runs SET status = 'approved', approved_by = $3,
        approved_at = $4 WHERE company_id = $1 AND id = $2`,
     [c, r.id, ctx.user!.id, at]);
+  const takes = takesOf(stored, again.payslips);
+  for (const t of takes) {
+    await tx.query(`INSERT INTO pay_deduction_takes (company_id,
+      deduction_id, pay_run_id, taken_fils) VALUES ($1, $2, $3, $4)`,
+    [c, t.deductionId, r.id, t.taken.toString()]);
+  }
   await appendAudit(tx, { companyId: c, at, actorUserId: ctx.user!.id,
     action: "pay-run.approved", entityType: "pay-run", entityId: r.id,
-    data: { year: r.year, month: r.month } });
+    data: { year: r.year, month: r.month,
+      heldPayees: again.payslips.filter((p) => p.held !== null).length,
+      deductionsTaken: takes.length } });
   await markReimbursed(ctx, r.id, r.claim_count);
   // The outbox row is written in this transaction, so it exists exactly
   // when the approval does (finance slice A1b, spec 3.6).

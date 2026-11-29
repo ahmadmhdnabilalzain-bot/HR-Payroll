@@ -87,7 +87,7 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
   await expensesFlow(hit, owner, e.body.token, c);
   const led = await ledgerSetup(ctx.deps.db, c, su.body.user.id,
     o2.body.user.id);
-  const runId = await payroll(hit, owner, owner2, e.body.token, c);
+  const runId = await payroll(hit, owner, owner2, e.body.token, c, emp);
   await salaryFileFlow(ctx, hit, owner, owner2, c);
   await correctionFlow(ctx, hit, { owner, owner2, c, emp });
 
@@ -223,10 +223,21 @@ async function attendance(hit: Hitter, owner: string, emp: string,
 }
 
 async function payroll(hit: Hitter, owner: string, owner2: string,
-  emp: string, c: string) {
+  emp: string, c: string, empId: string) {
   const post = (key: string, month: number) => hit("createPayRun", owner, c,
     {}, { period: { year: 2026, month }, entries: [] },
     { headers: { "idempotency-key": key } });
+  await hit("getPayrollPolicy", owner, c);
+  await hit("putPayrollPolicy", owner, c, {}, { overtimeMinMinutes: 0,
+    overtimeRoundMinutes: 1, overtimeRounding: "nearest" });
+  await hit("putPayTerms", owner, c, { id: empId }, {
+    probationEndDate: null, normalHoursPerDay: 8, shiftWorker: false });
+  await hit("getPayTerms", owner, c, { id: empId });
+  const ded = await hit("createPayDeduction", owner, c, {}, {
+    employeeId: empId, kind: "damage", ref: "DM-1", amount: "100.00",
+    consentOnFile: true });
+  await hit("listPayDeductions", owner, c);
+  await hit("cancelPayDeduction", owner, c, { id: ded.body.id });
   const april = await post("apr", 4);
   await hit("voidPayRun", owner, c, { id: april.body.id });
   const run = await post("mar", 3);

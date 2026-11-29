@@ -19,6 +19,11 @@ type EvpBucket = Exclude<SifBucket, "fixed">;
 const EVP: EvpBucket[] = ["housing", "conveyance", "medical", "passage",
   "overtime", "otherAllowances", "leaveEncashment"];
 
+/** Deductions come off the buckets in this order (as packages/wps). */
+const TAKE_ORDER: readonly SifBucket[] = ["fixed", "otherAllowances",
+  "overtime", "leaveEncashment", "passage", "medical", "conveyance",
+  "housing"];
+
 export interface SifInput {
   employerId: string | null;
   bankRoutingCode: string | null;
@@ -29,13 +34,32 @@ export interface SifInput {
   at: Date;
 }
 
-function sumOf(p: Payslip, keep: (b: SifBucket) => boolean): Fils {
-  return fils(p.lines.filter((l) => keep(l.sifBucket))
-    .reduce((n, l) => n + parseAed(l.amount), 0n));
+/**
+ * What the file pays, by bucket: the pay lines, less the deductions
+ * taken in `TAKE_ORDER`. Fixed plus the EVP parts is the salary net
+ * (reimbursements are outside the file). A payslip made before
+ * computation has no deductions and is its lines, as it was.
+ */
+export function sifBuckets(p: Payslip): Record<SifBucket, bigint> {
+  const b = Object.fromEntries(TAKE_ORDER.map((k) => [k, 0n])) as
+    Record<SifBucket, bigint>;
+  for (const l of p.lines) b[l.sifBucket] += parseAed(l.amount);
+  let left: bigint = parseAed(p.totalDeductions ?? "0.00");
+  for (const k of TAKE_ORDER) {
+    const take = left < b[k] ? left : b[k];
+    b[k] -= take;
+    left -= take;
+  }
+  if (left > 0n) {
+    throw new ApiError("SIF_GENERATION_FAILED", "deductions exceed the " +
+      "pay lines of a payslip");
+  }
+  return b;
 }
 
-function evpOf(p: Payslip, personId: string, routing: string): EvpInput {
-  const by = (b: EvpBucket) => sumOf(p, (x) => x === b);
+function evpOf(b: Record<SifBucket, bigint>, personId: string,
+  routing: string): EvpInput {
+  const by = (k: EvpBucket) => fils(b[k]);
   return { personId, routingCode: routing, housing: by("housing"),
     conveyance: by("conveyance"), medical: by("medical"),
     passage: by("passage"), overtime: by("overtime"),
@@ -52,39 +76,54 @@ function employeeLine(p: Payslip, s: SnapshotEmployee,
   const personId = s.labourPersonId!;
   const acct = accountOf(s)!;
   const routing = acct.routingCode;
-  const variable = sumOf(p, (b) => b !== "fixed");
+  const b = sifBuckets(p);
+  const variable = fils(EVP.reduce((n, k) => n + b[k], 0n));
   const edr = { personId, routingCode: routing, account: acct.iban,
     payStart, payEnd, days: leaveDays(payStart, payEnd),
-    fixed: sumOf(p, (b) => b === "fixed"), variable,
-    unpaidLeaveDays: s.unpaidLeaveDays };
-  return variable > 0n ? { edr, evp: evpOf(p, personId, routing) }
+    fixed: fils(b.fixed), variable,
+    unpaidLeaveDays: p.unpaidDays ?? s.unpaidLeaveDays };
+  return variable > 0n ? { edr, evp: evpOf(b, personId, routing) }
     : { edr };
 }
 
 /**
+ * Who is in the file: everyone with a payment account (the approved
+ * one, or a signed-off correction laid over it). Someone with no
+ * account is held out: computed, counted, never in the file.
+ */
+export function inFile(payslips: Payslip[],
+  snapshot: Map<string, SnapshotEmployee>): Payslip[] {
+  return payslips.filter((p) => snapshot.get(p.employeeId)?.bank != null);
+}
+
+/**
  * The SIF batch for an approved run: pay lines only (fixed bucket to
- * EDR fixed, the seven EVP buckets to variable and EVP); a leaver's
- * settlement is never included. Account details and labour ids come from
- * the approved snapshot, never from live rows, so a change after
- * approval cannot redirect approved pay. Every employee missing them
- * is named, not just the first.
+ * EDR fixed, the seven EVP buckets to variable and EVP), net of what
+ * was deducted; a leaver's settlement is never included. Account
+ * details and labour ids come from the approved snapshot, never from
+ * live rows, so a change after approval cannot redirect approved pay.
+ * Every employee missing a labour id is named, not just the first; one
+ * with no account is held out (and a file with nobody in it is
+ * refused).
  */
 export function buildSifBatch(i: SifInput): SifBatch {
   if (i.employerId === null || i.bankRoutingCode === null) {
     throw new ApiError("COMPANY_WPS_SETTINGS_MISSING");
   }
+  const paid = inFile(i.payslips, i.snapshot);
   const missing = i.payslips.filter((p) => {
     const e = i.snapshot.get(p.employeeId);
-    return e === undefined || e.labourPersonId === null || e.bank === null;
+    return e === undefined || e.labourPersonId === null;
   }).map((p) => p.employeeId);
-  if (missing.length > 0) {
+  if (missing.length > 0 || paid.length === 0) {
     throw new ApiError("EMPLOYEE_BANK_MISSING", undefined,
-      { employeeIds: missing });
+      { employeeIds: missing.length > 0 ? missing
+        : i.payslips.map((p) => p.employeeId) });
   }
   return { employerId: i.employerId, bankRoutingCode: i.bankRoutingCode,
     createdDate: dubaiDate(i.at), createdTime: dubaiTime(i.at).hhmmss,
     month: i.period,
-    employees: i.payslips.map((p) => employeeLine(p,
+    employees: paid.map((p) => employeeLine(p,
       i.snapshot.get(p.employeeId)!, i.period)) };
 }
 

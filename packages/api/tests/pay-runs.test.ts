@@ -146,8 +146,7 @@ describe("pay runs and payslips", () => {
   it("problems list ids and codes, never amounts", async () => {
     const j = await as(s.hr, "POST", "/v1/employees", { number: "J-1",
       fullName: "Joiner", jobTitle: "Clerk", nationality: "IN",
-      workerClass: "expat-full-time", joiningDate: "2026-06-10",
-      labourPersonId: "00000000000099" });
+      workerClass: "expat-full-time", joiningDate: "2026-06-10" });
     await as(s.owner, "PUT", `/v1/employees/${j.body.id}/salary`,
       salaryOf(SALARY_SENTINEL));
     await as(s.owner, "PUT", `/v1/employees/${j.body.id}/bank`,
@@ -157,8 +156,10 @@ describe("pay runs and payslips", () => {
     expect(r.status).toBe(422);
     expect(r.body.error.code).toBe("PAY_RUN_PROBLEMS");
     expect(r.body.error.detail.problems).toEqual([{ employeeId: j.body.id,
-      code: "ENTERED_AMOUNTS_REQUIRED", missing: ["basic", "housing"] }]);
+      code: "EMPLOYEE_BANK_MISSING", missing: ["labourPersonId"] }]);
     expect(r.text).not.toContain(SALARY_SENTINEL);
+    await as(s.hr, "PATCH", `/v1/employees/${j.body.id}`,
+      { lastWorkingDate: "2026-06-30" });
   });
 
   it("a run needs bank details and a labour id for everyone", async () => {
@@ -172,7 +173,7 @@ describe("pay runs and payslips", () => {
     expect(r.status).toBe(422);
     expect(r.body.error.detail.problems).toContainEqual({
       employeeId: e.body.id, code: "EMPLOYEE_BANK_MISSING",
-      missing: ["bank", "labourPersonId"] });
+      missing: ["labourPersonId"] });
     await as(s.hr, "PATCH", `/v1/employees/${e.body.id}`,
       { lastWorkingDate: "2026-07-31" });
   });

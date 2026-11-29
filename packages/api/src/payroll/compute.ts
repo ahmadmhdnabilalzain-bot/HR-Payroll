@@ -1,65 +1,69 @@
 import {
   MONEY_MAX_FILS,
-  NOT_COMPUTED_PAY,
   REIMBURSEMENT_WPS_NOTE,
   type PayRunEntry,
   type PayRunProblem,
   type Period,
   type SifBucket,
   type TraceLine,
-  type WorkerClass,
 } from "@payroll/contract";
-import { fils, parseAed, type Fils } from "@payroll/engine";
+import {
+  calculateRunPayslip,
+  EngineError,
+  fils,
+  parseAed,
+  type DeductionLineKind,
+  type DeferredDeduction,
+  type Fils,
+  type PayslipFlag,
+} from "@payroll/engine";
 import { applyReimbursements } from "../expenses/reimburse";
 import { periodBounds } from "../leave/days";
 import { settle, type ComputedSettlement } from "./compute-settlement";
+import {
+  basicOf,
+  earningLines,
+  engineInputOf,
+  inputsOf,
+  needsHours,
+  needsProbation,
+} from "./run-input";
+import type { RunSnapshot, SnapshotEmployee } from "./run-types";
+
+export type {
+  RunSnapshot,
+  SnapshotComponent,
+  SnapshotEmployee,
+  SnapshotReimbursement,
+} from "./run-types";
 
 /**
- * Pure pay-run arithmetic: entered amounts in, lines and trace out.
- * No database, clock, environment or randomness. Nothing on
- * NOT_COMPUTED_PAY is computed; there are no deduction lines.
+ * Pure pay-run arithmetic: stored inputs in, lines and trace out. No
+ * database, clock, environment or randomness: the same snapshot gives
+ * the same payslips. Each person's month is the engine's
+ * (`calculateRunPayslip`); one-offs the run entry carries are added
+ * after it, outside proration and the deduction caps. Nothing is
+ * assumed: an input that is missing is a named problem.
  */
-export interface SnapshotComponent {
+export interface ComputedLine {
   code: string;
   label: string;
   amount: Fils;
   sifBucket: SifBucket;
-}
-
-export interface SnapshotEmployee {
-  employeeId: string;
-  name: string;
-  joiningDate: string;
-  lastWorkingDate: string | null;
-  workerClass: WorkerClass;
-  salaryVersion: number;
-  components: SnapshotComponent[];
-  unpaidLeaveDays: number;
-  /** As approved: the SIF is built from these, never from live rows. */
-  bank: { routingCode: string; iban: string } | null;
-  labourPersonId: string | null;
-}
-
-/** An approved expense claim paid with the run (outside gross). */
-export interface SnapshotReimbursement {
-  employeeId: string;
-  claimId: string;
-  title: string;
-  amount: Fils;
-}
-
-export interface RunSnapshot {
-  period: Period;
-  employees: SnapshotEmployee[];
-  entries: PayRunEntry[];
-  /** Sorted by claimId, so the input hash covers them. */
-  reimbursements: SnapshotReimbursement[];
-}
-
-export interface ComputedLine extends SnapshotComponent {
   kind: "recurring" | "override" | "one-off";
   traceId: string;
 }
+
+export interface ComputedDeduction {
+  ref: string;
+  kind: DeductionLineKind;
+  label: string;
+  amount: Fils;
+  traceId: string;
+}
+
+/** Why a payslip is computed but not in the payment file. */
+export type HeldReason = "no-payment-account";
 
 export interface ComputedPayslip {
   employeeId: string;
@@ -76,6 +80,15 @@ export interface ComputedPayslip {
   reimbursementTotal: Fils;
   salaryNet: Fils;
   reimbursementNote: typeof REIMBURSEMENT_WPS_NOTE | null;
+  /** What came off pay (caps applied); empty on an older payslip. */
+  deductions: ComputedDeduction[];
+  totalDeductions: Fils;
+  /** Unpaid days the engine counted (the payment file reports them). */
+  unpaidDays: number;
+  /** Deferred by the caps: asked for again next month. */
+  deferred: DeferredDeduction[];
+  flags: PayslipFlag[];
+  held: HeldReason | null;
 }
 
 export interface ComputedReimbursement {
@@ -95,12 +108,6 @@ export function inPeriod(e: SnapshotEmployee, p: Period): boolean {
     (e.lastWorkingDate === null || e.lastWorkingDate >= first);
 }
 
-function isPartial(e: SnapshotEmployee, p: Period): boolean {
-  const { first, last } = periodBounds(p);
-  return e.joiningDate > first || e.unpaidLeaveDays > 0 ||
-    (e.lastWorkingDate !== null && e.lastWorkingDate < last);
-}
-
 function isLeaver(e: SnapshotEmployee, p: Period): boolean {
   const { first, last } = periodBounds(p);
   return e.lastWorkingDate !== null && e.lastWorkingDate >= first &&
@@ -112,32 +119,37 @@ const repeated = (cs: string[]) =>
   cs.filter((c, i) => cs.indexOf(c) !== i);
 
 /**
- * Unknown override codes, one-off codes that clash with a component and
- * codes given twice are VALIDATION_FAILED; partial months need every
- * component entered; leavers need unusedLeaveDays and
- * serviceUnpaidLeaveDays (both HR-entered; neither is ever assumed).
+ * Typed monthly amounts replace the computation, so they are refused;
+ * one-off codes that clash with a component and codes given twice are
+ * VALIDATION_FAILED; inputs that need a person are named (time inputs,
+ * pay terms); a leaver needs unusedLeaveDays and a service unpaid
+ * count (entered, or counted from records, never assumed).
  */
 function entryProblems(e: SnapshotEmployee, x: PayRunEntry, p: Period)
   : Problem[] {
   const codes = e.components.map((c) => c.code);
-  const out: Problem[] = [];
-  const overCodes = (x.componentOverrides ?? []).map((o) => o.code);
+  const inp = inputsOf(e);
   const oneOffCodes = (x.oneOffs ?? []).map((o) => o.code);
-  const over = new Set(overCodes);
-  const bad = new Set([
-    ...overCodes.filter((c) => !codes.includes(c)),
+  const bad = [
+    ...((x.componentOverrides ?? []).length > 0
+      ? ["componentOverrides"] : []),
+    ...(basicOf(e) === undefined ? ["basic"] : []),
     ...oneOffCodes.filter((c) => codes.includes(c)),
-    ...repeated(overCodes), ...repeated(oneOffCodes)]);
-  if (bad.size > 0) {
-    out.push(problem(e.employeeId, "VALIDATION_FAILED", [...bad]));
-  }
-  if (isPartial(e, p) && codes.some((c) => !over.has(c))) {
-    out.push(problem(e.employeeId, "ENTERED_AMOUNTS_REQUIRED",
-      codes.filter((c) => !over.has(c))));
+    ...repeated(oneOffCodes),
+    ...inp.missing,
+    ...(needsHours(inp) && inp.terms === null
+      ? ["payTerms.normalHoursPerDay"] : []),
+    ...(needsProbation(inp) && inp.terms === null
+      ? ["payTerms.probationEndDate"] : [])];
+  const out: Problem[] = [];
+  if (bad.length > 0) {
+    out.push(problem(e.employeeId, "VALIDATION_FAILED",
+      [...new Set(bad)]));
   }
   const settlementMissing = [
     ...(x.unusedLeaveDays === undefined ? ["unusedLeaveDays"] : []),
-    ...(x.serviceUnpaidLeaveDays === undefined
+    ...(x.serviceUnpaidLeaveDays === undefined &&
+      inp.serviceUnpaidLeaveDays === null
       ? ["serviceUnpaidLeaveDays"] : [])];
   if (isLeaver(e, p) && settlementMissing.length > 0) {
     out.push(problem(e.employeeId, "SETTLEMENT_INPUT_REQUIRED",
@@ -146,46 +158,68 @@ function entryProblems(e: SnapshotEmployee, x: PayRunEntry, p: Period)
   return out;
 }
 
-function traceOf(l: ComputedLine, version: number): TraceLine {
-  const formula = { recurring: "entered monthly amount",
-    override: "entered amount for this run",
-    "one-off": "entered one-off amount" }[l.kind];
-  return { id: l.traceId, label: l.label, formula,
-    inputs: l.kind === "recurring" ? { salaryVersion: String(version) }
-      : { entry: "pay run input" },
+function lineTrace(l: ComputedLine): TraceLine {
+  return { id: l.traceId, label: l.label,
+    formula: "entered one-off amount", inputs: { entry: "pay run input" },
     result: String(l.amount), rules: [] };
 }
 
-function linesOf(e: SnapshotEmployee, x: PayRunEntry): ComputedLine[] {
-  const over = new Map((x.componentOverrides ?? []).map((o) =>
-    [o.code, parseAed(o.amount)]));
-  const recurring = e.components.map((c): ComputedLine => {
-    const o = over.get(c.code);
-    return o === undefined
-      ? { ...c, kind: "recurring", traceId: `pay.${c.code}` }
-      : { ...c, amount: o, kind: "override", traceId: `pay.${c.code}` };
-  });
+const kindOf = (id: string): DeductionLineKind =>
+  id.slice("ded.".length).split("#")[0] as DeductionLineKind;
+
+function mapEngine(e: SnapshotEmployee, x: PayRunEntry, p: Period,
+  s: RunSnapshot) {
+  const r = calculateRunPayslip(engineInputOf(e, p, s.wpsRoute, s.policy));
+  const v = r.value;
+  const recurring = earningLines(e, v).map((l): ComputedLine =>
+    ({ ...l, kind: "recurring" }));
   const oneOffs = (x.oneOffs ?? []).map((o): ComputedLine => ({
     code: o.code, label: o.label, amount: parseAed(o.amount),
     sifBucket: o.sifBucket, kind: "one-off", traceId: `pay.${o.code}` }));
-  return [...recurring, ...oneOffs];
+  const extra = fils(oneOffs.reduce((n, l) => n + l.amount, 0n));
+  const lines = [...recurring, ...oneOffs];
+  const trace = [...r.trace, ...oneOffs.map(lineTrace),
+    ...(oneOffs.length > 0 ? [{ id: "pay.net-with-one-offs",
+      label: "Net pay", formula: "salary net + one-off earnings",
+      inputs: { net: String(v.net), oneOffs: String(extra) },
+      result: String(fils(v.net + extra)), rules: [] }] : [])];
+  const deductions = v.deductions.map((d): ComputedDeduction => ({
+    ref: d.traceId === "ded.gpssa" ? "gpssa"
+      : d.traceId.split("#")[1] ?? d.traceId, kind: kindOf(d.traceId),
+    label: d.label, amount: d.amount, traceId: d.traceId }));
+  return { lines, trace, deductions, v, extra };
 }
 
-function payslipOf(e: SnapshotEmployee, x: PayRunEntry, p: Period)
-  : ComputedPayslip {
-  const lines = linesOf(e, x);
-  const gross = fils(lines.reduce((n, l) => n + l.amount, 0n));
-  const basic = e.components.find((c) => c.code === "basic")!.amount;
+function payslipOf(e: SnapshotEmployee, x: PayRunEntry, p: Period,
+  s: RunSnapshot): ComputedPayslip {
+  const m = mapEngine(e, x, p, s);
+  const gross = fils(m.v.gross + m.extra);
+  const net = fils(m.v.net + m.extra);
+  const inp = inputsOf(e);
   const settlement = isLeaver(e, p) ? settle({
     joiningDate: e.joiningDate, lastWorkingDate: e.lastWorkingDate!,
-    workerClass: e.workerClass }, basic, x.serviceUnpaidLeaveDays!,
-    x.unusedLeaveDays!) : null;
+    workerClass: e.workerClass }, basicOf(e)!.amount,
+  x.serviceUnpaidLeaveDays ?? inp.serviceUnpaidLeaveDays!,
+  x.unusedLeaveDays!) : null;
+  const noTimesheets = (s.timeInputs ?? "none-recorded") ===
+    "none-recorded" ? [NO_TIMESHEETS_NOTE] : [];
+  const unrecorded = inp.unrecordedDays > 0
+    ? [`${inp.unrecordedDays} scheduled day(s) with no record and no ` +
+      "leave: not deducted"] : [];
   return { employeeId: e.employeeId, employeeName: e.name, period: p,
-    lines, gross, net: gross, notComputed: [...NOT_COMPUTED_PAY],
-    settlement, trace: lines.map((l) => traceOf(l, e.salaryVersion)),
-    reimbursements: [], reimbursementTotal: fils(0n), salaryNet: gross,
-    reimbursementNote: null };
+    lines: m.lines, gross, net, notComputed: [...m.v.notComputed,
+      ...noTimesheets, ...unrecorded],
+    settlement, trace: m.trace, reimbursements: [],
+    reimbursementTotal: fils(0n), salaryNet: net,
+    reimbursementNote: null, deductions: m.deductions,
+    totalDeductions: m.v.totalDeductions, unpaidDays: m.v.unpaidDays,
+    deferred: m.v.deferred, flags: m.v.flags,
+    held: e.bank === null ? "no-payment-account" : null };
 }
+
+/** Said on a payslip when the month had no timesheet at all. */
+export const NO_TIMESHEETS_NOTE = "no timesheets for this month: " +
+  "overtime and rest-day pay are not included";
 
 function entryMap(s: RunSnapshot, problems: Problem[]) {
   const byId = new Map<string, PayRunEntry>();
@@ -202,28 +236,50 @@ function entryMap(s: RunSnapshot, problems: Problem[]) {
   return byId;
 }
 
+/**
+ * The engine refuses an input it cannot price (a bad code, a date
+ * outside the month, consent missing): named by field, never by value.
+ */
+function refusal(e: SnapshotEmployee, err: unknown): Problem {
+  if (!(err instanceof EngineError)) throw err;
+  const field = err.detail.field ??
+    (err.detail.workerClass === undefined ? undefined : "workerClass");
+  return problem(e.employeeId, "VALIDATION_FAILED",
+    [field === undefined ? err.code : `${err.code}: ${field}`]);
+}
+
 /** Every problem is returned; payslips only when there are none. */
 export function computePayRun(s: RunSnapshot): { problems: Problem[];
   payslips: ComputedPayslip[]; gross: Fils } {
   const problems: Problem[] = [];
   const entries = entryMap(s, problems);
   const paid = s.employees.filter((e) => inPeriod(e, s.period));
+  const slips: ComputedPayslip[] = [];
   for (const e of paid) {
     const x = entries.get(e.employeeId) ?? { employeeId: e.employeeId };
     if (e.components.length === 0) {
       problems.push(problem(e.employeeId, "SALARY_MISSING", ["salary"]));
-    } else problems.push(...entryProblems(e, x, s.period));
-    const wps = [...(e.bank === null ? ["bank"] : []),
-      ...(e.labourPersonId === null ? ["labourPersonId"] : [])];
-    if (wps.length > 0) {
-      problems.push(problem(e.employeeId, "EMPLOYEE_BANK_MISSING", wps));
+      continue;
+    }
+    const own = entryProblems(e, x, s.period);
+    problems.push(...own);
+    // A missing account holds the pay out of the file; a missing labour
+    // id still stops the run (no file line can be made without one).
+    if (e.labourPersonId === null) {
+      problems.push(problem(e.employeeId, "EMPLOYEE_BANK_MISSING",
+        ["labourPersonId"]));
+    }
+    if (own.length > 0) continue;
+    try {
+      slips.push(payslipOf(e, x, s.period, s));
+    } catch (err) {
+      problems.push(refusal(e, err));
     }
   }
   if (problems.length > 0) return { problems, payslips: [], gross: fils(0n) };
   // Reimbursements are added last, after the salary net is known.
-  const payslips = paid.map((e) => applyReimbursements(payslipOf(e,
-    entries.get(e.employeeId) ?? { employeeId: e.employeeId }, s.period),
-  s.reimbursements));
+  const payslips = slips.map((p) =>
+    applyReimbursements(p, s.reimbursements));
   const gross = fils(payslips.reduce((n, p) => n + p.gross, 0n));
   problems.push(...capProblems(payslips, gross));
   if (problems.length > 0) return { problems, payslips: [], gross: fils(0n) };

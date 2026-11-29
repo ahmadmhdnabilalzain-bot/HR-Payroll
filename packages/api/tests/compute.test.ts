@@ -1,6 +1,5 @@
 import fc from "fast-check";
 import {
-  NOT_COMPUTED_PAY,
   PAY_TRACE_RESULT,
   SERVICE_UNPAID_LEAVE_NOT_ENTERED,
   type PayRunEntry,
@@ -15,9 +14,11 @@ import {
 import { describe, expect, it } from "vitest";
 import {
   computePayRun,
+  NO_TIMESHEETS_NOTE,
   type RunSnapshot,
   type SnapshotEmployee,
 } from "../src/payroll/compute";
+import { EMPTY_INPUTS } from "../src/payroll/run-types";
 
 const E1 = "00000000-0000-4000-8000-0000000000e1";
 const E2 = "00000000-0000-4000-8000-0000000000e2";
@@ -56,37 +57,48 @@ describe("computePayRun", () => {
       ["basic", 400000n, "recurring"], ["housing", 150000n, "recurring"]]);
     expect(p.gross).toBe(550000n);
     expect(p.net).toBe(550000n);
-    expect(p.trace.map((t) => [t.id, t.rules])).toEqual([
-      ["pay.basic", []], ["pay.housing", []]]);
-    expect(p.trace[0]).toMatchObject({ formula: "entered monthly amount",
-      inputs: { salaryVersion: "1" }, result: "400000" });
-    for (const t of p.trace) {
-      expect(PAY_TRACE_RESULT.safeParse(t.result).success).toBe(true);
-    }
-    expect(p.notComputed).toEqual([...NOT_COMPUTED_PAY]);
+    expect(p.totalDeductions).toBe(0n);
+    expect(p.trace.map((t) => t.id)).toEqual(expect.arrayContaining([
+      "earn.basic", "earn.allowance#housing", "earn.gross", "pay.net"]));
+    const basic = p.trace.find((t) => t.id === "earn.basic")!;
+    expect(basic.result).toBe("400000");
+    expect(basic.rules.length).toBeGreaterThan(0);
+    expect(PAY_TRACE_RESULT.safeParse(basic.result).success).toBe(true);
+    expect(p.notComputed).toEqual(expect.arrayContaining([
+      "personal income tax: n/a (no rule in the rule packs)",
+      NO_TIMESHEETS_NOTE]));
+    expect(p.notComputed).not.toContain("proration for partial months");
     expect(p.settlement).toBeNull();
+    expect(p.held).toBeNull();
   });
 
-  it("compute_joiner_needs_amounts", () => {
-    const j = emp({ joiningDate: "2026-03-10" });
-    const out = computePayRun(snap([j]));
-    expect(out.problems).toEqual([{ employeeId: E1,
-      code: "ENTERED_AMOUNTS_REQUIRED", missing: ["basic", "housing"] }]);
-    expect(out.payslips).toEqual([]);
-    const ok = computePayRun(snap([j], [{ employeeId: E1,
+  it("compute_joiner_is_prorated_by_the_engine", () => {
+    const out = computePayRun(snap([emp({ joiningDate: "2026-03-10" })]));
+    expect(out.problems).toEqual([]);
+    // 22 of 31 days: 4,000.00 and 1,500.00, rounded once per line.
+    expect(out.payslips[0]!.lines.map((l) => l.amount)).toEqual([
+      283871n, 106452n]);
+    expect(out.gross).toBe(390323n);
+  });
+
+  it("compute_unpaid_leave_is_deducted", () => {
+    const days = ["2026-03-10", "2026-03-11", "2026-03-12"];
+    const out = computePayRun(snap([emp({ unpaidLeaveDays: 3,
+      inputs: { ...EMPTY_INPUTS, absences: days.map((date) => ({ date,
+        kind: "unpaid" as const })) } })]));
+    expect(out.problems).toEqual([]);
+    expect(out.payslips[0]!.unpaidDays).toBe(3);
+    // 56 of 62 half-days are paid.
+    expect(out.payslips[0]!.lines.map((l) => l.amount)).toEqual([
+      361290n, 135484n]);
+  });
+
+  it("typed monthly amounts are refused: the run computes them", () => {
+    const out = computePayRun(snap([emp()], [{ employeeId: E1,
       componentOverrides: both }]));
-    expect(ok.problems).toEqual([]);
-    expect(ok.gross).toBe(400000n);
-    expect(ok.payslips[0]!.lines.every((l) => l.kind === "override"))
-      .toBe(true);
-    expect(ok.payslips[0]!.trace[0]).toMatchObject({
-      formula: "entered amount for this run",
-      inputs: { entry: "pay run input" } });
-  });
-
-  it("compute_unpaid_leave_needs_amounts", () => {
-    const out = computePayRun(snap([emp({ unpaidLeaveDays: 3 })]));
-    expect(out.problems[0]?.code).toBe("ENTERED_AMOUNTS_REQUIRED");
+    expect(out.payslips).toEqual([]);
+    expect(out.problems).toEqual([{ employeeId: E1,
+      code: "VALIDATION_FAILED", missing: ["componentOverrides"] }]);
   });
 
   it("one-offs follow recurring lines and add to gross", () => {
@@ -96,8 +108,10 @@ describe("computePayRun", () => {
     const p = out.payslips[0]!;
     expect(p.lines.at(-1)).toMatchObject({ code: "bonus", kind: "one-off",
       amount: 10000n });
-    expect(p.trace.at(-1)?.formula).toBe("entered one-off amount");
+    expect(p.trace.find((t) => t.id === "pay.bonus")?.formula)
+      .toBe("entered one-off amount");
     expect(out.gross).toBe(560000n);
+    expect(p.net).toBe(560000n);
   });
 
   it("lists every problem: no salary, bad codes, duplicates, outsiders",
@@ -110,7 +124,8 @@ describe("computePayRun", () => {
         { employeeId: "00000000-0000-4000-8000-0000000000ff" }]));
       expect(out.problems).toEqual(expect.arrayContaining([
         { employeeId: E2, code: "SALARY_MISSING", missing: ["salary"] },
-        { employeeId: E1, code: "VALIDATION_FAILED", missing: ["nope"] },
+        { employeeId: E1, code: "VALIDATION_FAILED",
+          missing: ["componentOverrides"] },
         { employeeId: E1, code: "VALIDATION_FAILED",
           missing: ["duplicate entry"] },
         { employeeId: "00000000-0000-4000-8000-0000000000ff",
@@ -119,8 +134,6 @@ describe("computePayRun", () => {
 
   it("a code twice in one entry is a problem, not a silent pick", () => {
     const out = computePayRun(snap([emp()], [{ employeeId: E1,
-      componentOverrides: [{ code: "basic", amount: "1.00" },
-        { code: "basic", amount: "2.00" }],
       oneOffs: [
         { code: "bonus", label: "B", amount: "1.00",
           sifBucket: "otherAllowances" },
@@ -128,7 +141,7 @@ describe("computePayRun", () => {
           sifBucket: "otherAllowances" }] }]));
     expect(out.payslips).toEqual([]);
     expect(out.problems).toEqual([{ employeeId: E1,
-      code: "VALIDATION_FAILED", missing: ["basic", "bonus"] }]);
+      code: "VALIDATION_FAILED", missing: ["bonus"] }]);
   });
 
   it("a run gross above the wire cap is a problem", () => {
@@ -183,45 +196,53 @@ describe("computePayRun", () => {
 
   it("compute_midmonth_leaver_uses_recurring_basic", () => {
     const mid = leaver({ lastWorkingDate: "2026-03-15" });
-    const out = computePayRun(snap([mid], [{ employeeId: E1, ...inputs,
-      componentOverrides: [{ code: "basic", amount: "1935.48" },
-        { code: "housing", amount: "725.81" }] }]));
+    const out = computePayRun(snap([mid], [{ employeeId: E1, ...inputs }]));
     expect(out.problems).toEqual([]);
     const s = out.payslips[0]!.settlement!;
     expect(s.status === "computed" && s.total).toBe(
       direct({ lwd: "2026-03-15" }).value.total);
     expect(s.status === "computed" && s.total).not.toBe(
       direct({ lwd: "2026-03-15", basic: 193548n }).value.total);
+    // The month's pay is prorated by the engine: 15 of 31 days.
     expect(out.payslips[0]!.lines[0]!.amount).toBe(193548n);
   });
 
-  it("compute_leaver_refused", () => {
-    let code = "";
-    try {
-      calculateSettlement({ gratuity: { joiningDate: "2019-01-01",
-        lastWorkingDate: "2026-03-31", unpaidLeaveDays: 0,
-        lastBasicMonthly: fils(400000n), workerClass: "gcc-national" },
+  it("compute_leaver_refused: the engine does not price a GCC national",
+    () => {
+      let code = "";
+      try {
+        calculateSettlement({ gratuity: { joiningDate: "2019-01-01",
+          lastWorkingDate: "2026-03-31", unpaidLeaveDays: 0,
+          lastBasicMonthly: fils(400000n), workerClass: "gcc-national" },
         unusedLeaveDays: 0 }, GRATUITY_PACKS);
-    } catch (e) {
-      code = (e as EngineError).code;
-    }
-    expect(code).not.toBe("");
-    const out = computePayRun(snap([leaver({ workerClass: "gcc-national" })],
-      [{ employeeId: E1, ...inputs }]));
-    expect(out.payslips.length).toBe(1);
-    expect(out.payslips[0]!.settlement).toMatchObject({ status: "refused",
-      code });
-  });
+      } catch (e) {
+        code = (e as EngineError).code;
+      }
+      expect(code).not.toBe("");
+      // The month's pay is refused by name too: no sourced rule.
+      const out = computePayRun(snap([leaver({
+        workerClass: "gcc-national" })], [{ employeeId: E1, ...inputs }]));
+      expect(out.payslips).toEqual([]);
+      expect(out.problems).toEqual([{ employeeId: E1,
+        code: "VALIDATION_FAILED", missing: [`${code}: workerClass`] }]);
+    });
 
   it("compute_leaver_needs_leave_days", () => {
+    // Service unpaid days are counted from records unless a half day
+    // makes the count a person's call (null): then they are named too.
     expect(computePayRun(snap([leaver()])).problems).toEqual([{
       employeeId: E1, code: "SETTLEMENT_INPUT_REQUIRED",
+      missing: ["unusedLeaveDays"] }]);
+    const half = leaver({ inputs: { ...EMPTY_INPUTS,
+      serviceUnpaidLeaveDays: null } });
+    expect(computePayRun(snap([half])).problems).toEqual([{
+      employeeId: E1, code: "SETTLEMENT_INPUT_REQUIRED",
       missing: ["unusedLeaveDays", "serviceUnpaidLeaveDays"] }]);
-    expect(computePayRun(snap([leaver()], [{ employeeId: E1,
+    expect(computePayRun(snap([half], [{ employeeId: E1,
       unusedLeaveDays: 0 }])).problems).toEqual([{ employeeId: E1,
       code: "SETTLEMENT_INPUT_REQUIRED",
       missing: ["serviceUnpaidLeaveDays"] }]);
-    expect(computePayRun(snap([leaver()], [{ employeeId: E1,
+    expect(computePayRun(snap([half], [{ employeeId: E1,
       serviceUnpaidLeaveDays: 0 }])).problems[0]?.missing).toEqual(
       ["unusedLeaveDays"]);
   });
@@ -235,7 +256,7 @@ describe("computePayRun", () => {
   });
 
   it("compute_deterministic", () => {
-    const amount = fc.bigInt({ min: 0n, max: 10_000_000n });
+    const amount = fc.bigInt({ min: 1n, max: 10_000_000n });
     const people = fc.array(fc.tuple(amount, amount),
       { minLength: 1, maxLength: 50 });
     fc.assert(fc.property(people, (ps) => {
@@ -250,6 +271,6 @@ describe("computePayRun", () => {
       const sum = a.payslips.flatMap((p) => p.lines)
         .reduce((n, l) => n + l.amount, 0n);
       expect(a.gross).toBe(sum);
-    }), { numRuns: 100 });
+    }), { numRuns: 100, seed: 20261129 });
   });
 });

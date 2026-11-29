@@ -17,6 +17,14 @@ import {
   voidPayRun,
   type RunRow,
 } from "../payroll/pay-runs";
+import {
+  cancelPayDeduction,
+  createPayDeduction,
+  getPayTerms,
+  listPayDeductions,
+  putPayTerms,
+} from "../payroll/pay-records";
+import { getPayrollPolicy, putPayrollPolicy } from "../payroll/policy-store";
 import { myPayslips, payslipFor, payslipsOfRun } from "../payroll/payslips";
 import { wpsRouteOf } from "../tenant/wps-route";
 
@@ -46,6 +54,13 @@ export function registerPayRunRoutes(app: App, deps: AppDeps): void {
   register(app, deps, "listAccountCorrections", listAccountCorrections);
   register(app, deps, "signOffAccountCorrection", signOffAccountCorrection);
   register(app, deps, "declineAccountCorrection", declineAccountCorrection);
+  register(app, deps, "getPayrollPolicy", getPayrollPolicy);
+  register(app, deps, "putPayrollPolicy", putPayrollPolicy);
+  register(app, deps, "getPayTerms", getPayTerms);
+  register(app, deps, "putPayTerms", putPayTerms);
+  register(app, deps, "listPayDeductions", listPayDeductions);
+  register(app, deps, "createPayDeduction", createPayDeduction);
+  register(app, deps, "cancelPayDeduction", cancelPayDeduction);
   register(app, deps, "listMyPayslips", async (ctx) => ({
     items: await myPayslips(ctx.tx, ctx.deps, ctx.tenant!) }));
   register(app, deps, "getPayslip", (ctx: IdCtx) =>
