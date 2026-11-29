@@ -37,6 +37,8 @@ export const BLURB: Readonly<Record<string, string>> = {
     "is left?",
   "reports.dashboard-hr": "What does HR need to look at today?",
   "reports.dashboard-exec": "How is this pay run, in a few numbers?",
+  "reports.okr": "Which objectives and key results are on track, and " +
+    "which are not?",
   "it.report": "How long do IT requests take, and is the stock enough?",
   "reports.audit": "Who did what, and has the record been changed " +
     "since?",

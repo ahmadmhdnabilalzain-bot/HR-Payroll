@@ -1,0 +1,104 @@
+import { PageHead } from "../ui/templates";
+import { Strip } from "./bits";
+import { pctText, shortDay } from "./fmt";
+import { Bar, KrRow, objHref, okrHref, StatusMark, useName } from "./parts";
+import { atRisk } from "./select";
+import { useOkr } from "./store";
+import { weightedMean } from "./math";
+import s from "./okr.module.css";
+
+/**
+ * `#/okr/dashboard`: for the General manager, the chairman (read only)
+ * and HR. Every figure is read from the same key results the owners
+ * check in; nothing here is typed. Personal objectives are left out of
+ * the chairman's view by the visibility rule, not by this page.
+ */
+export function Dashboard() {
+  const { view, d } = useOkr();
+  const open = view.krs.filter((k) => view.cycle(k.cycleId)?.state ===
+    "open");
+  const company = view.objs.filter((o) => o.level === "company");
+  const risky = atRisk(open);
+  const fresh = open.filter((k) => k.live || k.daysSince < 14).length;
+  const depts = d.departments();
+  const heads = d.okr.heads;
+  const name = useName();
+  const rows = depts.map((dep) => {
+    const objs = view.objs.filter((o) => o.departmentId === dep.id &&
+      o.level === "department");
+    const krs = open.filter((k) => k.departmentId === dep.id &&
+      k.level !== "company");
+    return { id: dep.id, name: dep.name.en, objs, krs,
+      progress: weightedMean(objs.map((o) => ({ value: o.progress,
+        weight: 1 }))), risk: atRisk(krs).length };
+  });
+  return (
+    <section className={s.page} aria-labelledby="dash-h">
+      <PageHead id="dash-h" title="OKR dashboard"
+        lede={`Where the bank stands against its objectives, as at ${
+          shortDay(view.asOf)}. Read from the check-ins and the live data; ` +
+          "nothing is typed here."} />
+      <Strip items={[["Company objectives", company.length],
+        ["Key results open", open.length],
+        ["At risk", risky.length],
+        ["Checked in within 14 days", open.length === 0 ? "none"
+          : pctText(fresh / open.length)]]} />
+      <section className={s.section} aria-labelledby="dash-co">
+        <h2 id="dash-co" className={s.h2}>Company objectives</h2>
+        <div className={s.tableWrap}>
+          <table className={s.table}>
+            <caption className="visually-hidden">Company objectives
+            </caption>
+            <thead><tr><th scope="col">Objective</th>
+              <th scope="col">Owner</th><th scope="col">Own key results
+              </th><th scope="col">Aligned work</th>
+              <th scope="col">State</th></tr></thead>
+            <tbody>
+              {company.map((o) => (
+                <tr key={o.id}>
+                  <td><a href={objHref(o.id)}>{o.title}</a></td>
+                  <td>{name(o.ownerId)}</td>
+                  <td><Bar progress={o.progress} expected={o.expected}
+                    label={o.title} /></td>
+                  <td><Bar progress={o.rolled} label="Aligned work" /></td>
+                  <td><StatusMark status={o.status} /></td>
+                </tr>))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section className={s.section} aria-labelledby="dash-dep">
+        <h2 id="dash-dep" className={s.h2}>Departments</h2>
+        <div className={s.tableWrap}>
+          <table className={s.table}>
+            <caption className="visually-hidden">Departments</caption>
+            <thead><tr><th scope="col">Department</th>
+              <th scope="col">Head</th><th scope="col">Objectives</th>
+              <th scope="col">Progress</th><th scope="col">At risk</th>
+            </tr></thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.id}>
+                  <td><a href={okrHref("department", r.id)}>{r.name}</a></td>
+                  <td>{name(heads[r.id] ?? "")}</td>
+                  <td>{r.objs.length}</td>
+                  <td><Bar progress={r.progress} label={r.name} /></td>
+                  <td>{r.risk}</td>
+                </tr>))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section className={s.section} aria-labelledby="dash-risk">
+        <h2 id="dash-risk" className={s.h2}>At risk now</h2>
+        {risky.length === 0 ? <p className={s.muted}>Nothing is at risk.
+        </p> : (
+          <ul className={s.krs}>
+            {risky.map((k) => (
+              <KrRow key={k.id} k={k} showObjective={view.obj(
+                k.objectiveId)} />))}
+          </ul>)}
+      </section>
+    </section>
+  );
+}

@@ -8,7 +8,8 @@ import { hrefOf } from "../demo/route";
  */
 export const ITEM_TYPES = ["pay-issue", "decision", "expiry", "request",
   "letter", "task", "notification", "gov-letter", "anomaly",
-  "hiring-request", "leave", "expense", "overtime", "document"] as const;
+  "hiring-request", "leave", "expense", "overtime", "document",
+  "okr"] as const;
 
 export type ItemKind = (typeof ITEM_TYPES)[number];
 

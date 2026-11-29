@@ -1,3 +1,4 @@
+import { okrItem } from "../okr/item";
 import { tasksOf } from "../ops/model";
 import { taskHref } from "../ops/TaskParts";
 import { inboxNotes } from "../home/inbox/model";
@@ -51,6 +52,7 @@ function rootOf(c: Ctx, kind: string, id: string): ItemModel | null {
     case "document": return expiry(c, id);
     case "issue": return payIssue(c, id);
     case "task": return task(c, id);
+    case "okr": return okrItem(c, id);
     default: return null;
   }
 }

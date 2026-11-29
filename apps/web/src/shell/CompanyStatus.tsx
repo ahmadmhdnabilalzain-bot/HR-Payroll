@@ -8,6 +8,7 @@ import { CHAIRMAN } from "../demo/sign-in";
 import { useDemo } from "../demo/state";
 import { formatDayMonth } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
+import { okrBoard } from "../okr/summary";
 import { budgetRows } from "../people/hiring/model";
 import { useReportsSource } from "../reports/load";
 import { todayRows } from "../time/Today";
@@ -86,6 +87,7 @@ function Board() {
   const openPos = budget.filter((r) => r.status !== "filled").length;
   const goals = data.team.goals();
   const atRisk = goals.filter((g) => g.status === "at-risk").length;
+  const okr = okrBoard(data, state);
   const docs = data.documents().filter((d) => d.daysLeft <= 30).length;
   const gm = decisionsFor(data, { ...state, role: "gm" }).length;
   const trail = reports.auditWith(state.auditAdded);
@@ -108,6 +110,9 @@ function Board() {
         sub={`of ${String(goals.length)} goals and KPIs`} />
       <Tile i={6} label="Documents expiring" value={docs}
         sub="Within 30 days or already ended" />
+      <Tile i={7} label="Objectives at risk" value={okr.atRisk}
+        sub={`of ${String(okr.total)} open key results (company and ` +
+          "department)"} />
       {/* Government letters: no register in the demo yet, so no tile
         * (add one here when the register lands). */}
       <Tile i={8} label="Waiting on the General manager" value={gm}

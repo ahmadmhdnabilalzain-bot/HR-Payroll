@@ -539,3 +539,9 @@ export function okrSeed(c: DemoCompany): OkrSeed {
       decisions: ["Carry the unfinished payment checks into Q4.",
         "Keep the savings target for the next quarter."] }] };
 }
+
+/** The item page's responsibility row for a key result (wpf-signing). */
+export const OKR_ITEM_OWNERS = [{ item: "okr-check-in",
+  label: "Key result at risk or due a check-in",
+  owner: "line-manager" as const, informed: ["hr" as const],
+  slaDays: 7 }];

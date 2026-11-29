@@ -3,6 +3,7 @@ import { AS_OF } from "./calendar";
 import { managerIdFor, jobTitleText, shortDateText } from "./wp3";
 import type { DemoCompany, DemoEmployee } from "./types";
 import { EXPENSE_LIMIT } from "./wp9";
+import { OKR_ITEM_OWNERS } from "./okr";
 import {
   IT_FIELD_TEXT,
   IT_ITEM_OWNERS,
@@ -151,6 +152,7 @@ export const ITEM_OWNERS: readonly ItemOwner[] = [
   { item: "pay-run", label: "Monthly pay run", owner: "hr",
     informed: ["gm"], slaDays: 2 },
   ...IT_ITEM_OWNERS,
+  ...OKR_ITEM_OWNERS,
 ];
 
 export const whoSignsRow = (type: RequestTypeId): WhoSignsRow => {
