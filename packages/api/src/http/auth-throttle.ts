@@ -57,7 +57,8 @@ const COARSE = 50;
 
 /** A fixed window: its own span, and the limit it counts against. */
 interface Window { start: number; n: number; span: number; max: number }
-interface Pair { count: number; until: number; last: number }
+interface Pair { count: number; until: number; last: number;
+  max: number }
 
 /**
  * One table per kind of key, each bounded. When a table is full:
@@ -99,10 +100,10 @@ class Table<V> {
   }
 }
 
-/** A window still inside its span with a count is never evicted. */
+/** Hot (never evicted): at or near its limit, inside its span. */
 const windowTable = () => new Table<Window>(
   (w, now) => now - w.start >= w.span,
-  (w, now) => now - w.start < w.span && w.n > 0);
+  (w, now) => now - w.start < w.span && w.n >= w.max - 1);
 
 class State {
   max = PRODUCTION_AUTH_LIMITS.maxKeys;
@@ -112,8 +113,8 @@ class State {
   readonly acct = windowTable();
   readonly pairs = new Table<Pair>(
     (p, now) => now - p.last > FAIL_WINDOW && p.until <= now,
-    (p, now) => p.until > now || (p.count > 0 &&
-      now - p.last <= FAIL_WINDOW));
+    (p, now) => p.until > now || (now - p.last <= FAIL_WINDOW &&
+      p.count >= p.max - 1));
   readonly coarse = new Map<string, Window>();
 }
 
@@ -141,13 +142,13 @@ const digest = (text: string) => createHash("sha256")
  * Counts into a fixed window (the window's own span, its own limit);
  * seconds to wait when over, else null. `count` false only looks.
  */
-function windowHit(s: State, t: Table<Window>, key: string, now: number,
-  span: number, max: number, count = true): number | null {
+function windowHit(s: State, t: Table<Window>, ip: string, key: string,
+  now: number, span: number, max: number, count = true): number | null {
   let w = t.get(key);
   if (w === undefined || now - w.start >= span) {
     if (!count) return null;
     w = { start: now, n: 0, span, max };
-    if (!t.put(key, w, now, s.max)) return coarseHit(s, now, span, max);
+    if (!t.put(key, w, now, s.max)) return coarseHit(s, ip, now, span, max);
   }
   if (w.n >= max) return Math.max(1, Math.ceil((w.start + span - now) /
     1000));
@@ -155,13 +156,29 @@ function windowHit(s: State, t: Table<Window>, key: string, now: number,
   return null;
 }
 
-/** The shared bucket for callers a full table has no room for. */
-function coarseHit(s: State, now: number, span: number, max: number)
-  : number | null {
-  const id = `${span}:${max}`;
+/** The overflow share: an IPv4 /24 (an IPv6 key is already a /64). */
+const prefixOf = (ip: string) => /^\d+\.\d+\.\d+\.\d+$/.test(ip)
+  ? ip.split(".").slice(0, 3).join(".") + ".0/24" : ip;
+
+/**
+ * The overflow bucket for callers a full table has no room for. One
+ * bucket per network prefix and kind, so a flood from one prefix uses
+ * up only that prefix's share, never another prefix's. The bucket
+ * map is bounded too: past the bound, expired buckets go, and a new
+ * prefix with no room is refused.
+ */
+function overflow(s: State, kind: string, ip: string, now: number,
+  span: number, max: number): number | null {
+  const id = `${kind}|${prefixOf(ip)}`;
   let w = s.coarse.get(id);
   if (w === undefined || now - w.start >= span) {
-    w = { start: now, n: 0, span, max: max * COARSE };
+    if (w === undefined && s.coarse.size >= s.max) {
+      for (const [k, x] of s.coarse) {
+        if (now - x.start >= x.span) s.coarse.delete(k);
+      }
+      if (s.coarse.size >= s.max) return Math.ceil(span / 1000);
+    }
+    w = { start: now, n: 0, span, max };
     s.coarse.set(id, w);
   }
   if (w.n >= w.max) return Math.max(1, Math.ceil((w.start + span - now) /
@@ -169,6 +186,10 @@ function coarseHit(s: State, now: number, span: number, max: number)
   w.n++;
   return null;
 }
+
+const coarseHit = (s: State, ip: string, now: number, span: number,
+  max: number) => overflow(s, `w${span}:${max}`, ip, now, span,
+  max * COARSE);
 
 function refuse(wait: number): never {
   const e = new ApiError("RATE_LIMITED");
@@ -187,10 +208,10 @@ export function gateIp(deps: HandlerDeps, ip: string, gate: Gate): void {
   const s = stateOf(deps);
   const now = deps.now().getTime();
   const l = limitsOf(deps);
-  const over = windowHit(s, s.ipRate, `${gate}:${ip}`, now, MINUTE,
-    l.perIpPerMinute) ?? windowHit(s, s.ipFail, ip, now, FAIL_WINDOW,
-    l.perIpFailures, false) ?? (gate === "signup"
-    ? windowHit(s, s.ipSignup, ip, now, HOUR, l.signupPerIpPerHour)
+  const over = windowHit(s, s.ipRate, ip, `${gate}:${ip}`, now, MINUTE,
+    l.perIpPerMinute) ?? windowHit(s, s.ipFail, ip, ip, now,
+    FAIL_WINDOW, l.perIpFailures, false) ?? (gate === "signup"
+    ? windowHit(s, s.ipSignup, ip, ip, now, HOUR, l.signupPerIpPerHour)
     : null);
   if (over !== null) {
     deps.log({ event: "auth.ip-throttled", gate, ip });
@@ -208,7 +229,7 @@ export function ipFailed(deps: HandlerDeps, ip: string): void {
     w.n++;
     return;
   }
-  windowHit(s, s.ipFail, ip, now, FAIL_WINDOW, max);
+  windowHit(s, s.ipFail, ip, ip, now, FAIL_WINDOW, max);
 }
 
 const delayOf = (l: AuthLimits, count: number) =>
@@ -231,11 +252,12 @@ export function pairHeld(deps: HandlerDeps, email: string, ip: string)
   const key = `${digest(email)}|${ip}`;
   let p = s.pairs.get(key);
   if (p === undefined || (now - p.last > FAIL_WINDOW && p.until <= now)) {
-    const fresh: Pair = { count: 0, until: 0, last: now };
+    const fresh: Pair = { count: 0, until: 0, last: now,
+      max: l.freeAttempts };
     if (!s.pairs.put(key, fresh, now, s.max)) {
       // No room: the pair is not tracked, and every untracked pair
       // shares one bucket (fail closed once that is used up).
-      return p === undefined && untrackedHeld(s, now,
+      return p === undefined && untrackedHeld(s, ip, now,
         l.freeAttempts * COARSE);
     }
     p = fresh;
@@ -247,14 +269,10 @@ export function pairHeld(deps: HandlerDeps, email: string, ip: string)
   return false;
 }
 
-/** The shared bucket for pairs a full table has no room for. */
-function untrackedHeld(s: State, now: number, max: number): boolean {
-  let w = s.coarse.get("pair");
-  if (w === undefined || now - w.start >= FAIL_WINDOW) {
-    w = { start: now, n: 0, span: FAIL_WINDOW, max };
-    s.coarse.set("pair", w);
-  }
-  return ++w.n > w.max;
+/** The overflow share of pairs a full table has no room for. */
+function untrackedHeld(s: State, ip: string, now: number, max: number)
+  : boolean {
+  return overflow(s, "pair", ip, now, FAIL_WINDOW, max) !== null;
 }
 
 /** The right password: forget the guesses from this address. */

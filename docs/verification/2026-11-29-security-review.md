@@ -167,6 +167,13 @@ Open, stated plainly:
 - **`TRUST_PROXY_HOPS`** must equal the number of proxies in front of
   the API. At 0 behind a proxy every caller shares one address key, and
   that key can become a "trusted network" for the code delay.
-- **A full table falls back to a shared bucket** (50 times one key's
-  limit); a flood larger than that is refused (429 for addresses, 401
-  for sign-in pairs) until entries expire.
+- **A full table falls back to an overflow bucket per network prefix**
+  (an IPv4 /24 or IPv6 /64, 50 times one key's limit). Only entries at
+  or near their limit, or in a delay, are never evicted; the rest can
+  be. A flood from one prefix uses up its own prefix's share and is
+  refused (429 for addresses, 401 for sign-in pairs); other prefixes
+  are not affected.
+- **The in-memory limiter is per process and best effort.** It is not
+  shared across instances and a restart clears it. A shared database
+  or Redis store with TTLs is required before the API runs as more
+  than one instance.
