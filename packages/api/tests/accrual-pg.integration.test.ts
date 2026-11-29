@@ -7,5 +7,5 @@ describe.skipIf(!ADMIN_URL)("month-end accruals and provisions on "
   + "real PostgreSQL", () => {
   afterAll(closeAll);
   afterEach(closeAll);
-  accrualCases(() => freshPgPair(4));
+  accrualCases(() => freshPgPair(4), 1);
 });
