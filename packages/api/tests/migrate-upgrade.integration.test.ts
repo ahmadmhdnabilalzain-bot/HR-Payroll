@@ -37,15 +37,23 @@ async function roles(schema: string) {
   await root.close();
 }
 
-/** Every migration before Plan 9's, applied as the owner role. */
-async function migrateBefore900(owner: Db) {
+/** Every migration numbered below `limit`, applied as the owner role. */
+async function migrateBelow(owner: Db, limit: number) {
   const pre = mkdtempSync(join(tmpdir(), "upgmig-"));
   for (const f of readdirSync(MIGRATIONS_DIR)) {
-    if (f < "900") cpSync(join(MIGRATIONS_DIR, f), join(pre, f));
+    if (parseInt(f, 10) < limit) {
+      cpSync(join(MIGRATIONS_DIR, f), join(pre, f));
+    }
   }
   await migrate(owner, pre);
   rmSync(pre, { recursive: true, force: true });
 }
+
+const migrateBefore900 = (owner: Db) => migrateBelow(owner, 900);
+
+let seq = 0;
+const schemaName = () =>
+  `upg_${process.pid}_${Date.now() % 100000}_${seq++}`;
 
 /** Plan 3 rows in leave_requests and attendance (past RLS). */
 async function plan3Rows(admin: Db) {
@@ -81,7 +89,7 @@ async function plan3Rows(admin: Db) {
 describe.skipIf(!ADMIN_URL)("upgrade with existing rows, as the owner",
   () => {
     it("901-908 apply and backfill every Plan 3 request", async () => {
-      const schema = `upg_${process.pid}_${Date.now() % 100000}`;
+      const schema = schemaName();
       await roles(schema);
       const owner = await openPg(url(OWNER, schema), { max: 1 });
       const admin = await openPg(url(null, schema), { max: 1 });
@@ -107,3 +115,55 @@ describe.skipIf(!ADMIN_URL)("upgrade with existing rows, as the owner",
       }
     });
   });
+
+const TXT = "a".repeat(64);
+const AT = "2026-03-01T08:00:00.000Z";
+const P = "00000000-0000-4000-8000-0000000000d1";
+const Q = "00000000-0000-4000-8000-0000000000d2";
+const ENT = "00000000-0000-4000-8000-0000000000e5";
+
+/** A bill event and a bill rule, as slice B (1809) allowed them. */
+async function billRows(admin: Db) {
+  await admin.exec(`
+    INSERT INTO companies (id, name, dek_wrapped, created_at)
+      VALUES ('${C}', 'Co', 'x', now());
+    INSERT INTO ledger_entities (id, company_id, code, name, mode,
+      fiscal_year_start_month, created_by, created_at)
+      VALUES ('${ENT}', '${C}', 'MAIN', 'Main', 'sub-ledger', 1, '${P}',
+        '${AT}');
+    INSERT INTO posting_rule_versions (company_id, entity_id, rule_id,
+      version, event, definition, definition_hash, effective_from,
+      builtin, status, proposed_by, proposed_at)
+      VALUES ('${C}', '${ENT}', 'bill-rule', 1, 'bill', '{}', '${TXT}',
+        '2000-01-01', false, 'proposed', '${P}', '${AT}');
+    INSERT INTO posting_events (id, company_id, entity_id, source_type,
+      source_id, revision, event, entry_date, payload_enc, prepared_by,
+      signed_off_by, created_at)
+      VALUES ('00000000-0000-4000-8000-0000000000f6', '${C}', '${ENT}',
+        'bill', 'b1', 1, 'bill', '2026-01-31', 'v1.k.sealed', '${P}',
+        '${Q}', '${AT}');`);
+}
+
+describe.skipIf(!ADMIN_URL)("upgrade from slice B with bill rows", () => {
+  it("1850 and 1851 apply to a database that holds a bill rule and a " +
+    "bill event", async () => {
+    const schema = schemaName();
+    await roles(schema);
+    const owner = await openPg(url(OWNER, schema), { max: 1 });
+    const admin = await openPg(url(null, schema), { max: 1 });
+    try {
+      await migrateBelow(owner, 1810);
+      await billRows(admin);
+      const done = await migrate(owner, MIGRATIONS_DIR);
+      expect(done).toContain("1850_accruals.sql");
+      expect(done).toContain("1851_bill_events.sql");
+      const rows = await admin.query<{ event: string }>(
+        `SELECT event FROM posting_events UNION ALL
+         SELECT event FROM posting_rule_versions`);
+      expect(rows.map((r) => r.event)).toEqual(["bill", "bill"]);
+    } finally {
+      await owner.close();
+      await admin.close();
+    }
+  });
+});

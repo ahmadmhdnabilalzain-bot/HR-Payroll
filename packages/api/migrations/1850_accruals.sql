@@ -15,18 +15,21 @@
 --
 -- Every new table: tenant RLS, no DELETE grant, column-level UPDATE.
 
+-- Both event lists below are the union of 1809 (bill events) and this
+-- file, so a database that already holds a bill event or a bill rule
+-- upgrades cleanly. Migration 1851 states the same lists again.
 ALTER TABLE posting_rule_versions
   DROP CONSTRAINT posting_rule_versions_event_check;
 ALTER TABLE posting_rule_versions
   ADD CONSTRAINT posting_rule_versions_event_check CHECK (event IN (
-    'pay-run', 'pay-run-correction', 'final-settlement', 'accrual-run',
-    'accrual-adjustment', 'payroll-accrual', 'prepayment-release',
-    'expense-accrual'));
+    'pay-run', 'pay-run-correction', 'final-settlement', 'bill',
+    'bill-credit-note', 'accrual-run', 'accrual-adjustment',
+    'payroll-accrual', 'prepayment-release', 'expense-accrual'));
 ALTER TABLE posting_events DROP CONSTRAINT posting_events_event_check;
 ALTER TABLE posting_events ADD CONSTRAINT posting_events_event_check
   CHECK (event IN ('pay-run', 'pay-run-correction', 'final-settlement',
-    'accrual-run', 'accrual-adjustment', 'payroll-accrual',
-    'prepayment-release', 'expense-accrual'));
+    'bill', 'bill-credit-note', 'accrual-run', 'accrual-adjustment',
+    'payroll-accrual', 'prepayment-release', 'expense-accrual'));
 
 CREATE TABLE accrual_methods (
   company_id uuid NOT NULL REFERENCES companies (id),
