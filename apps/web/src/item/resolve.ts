@@ -28,7 +28,8 @@ const RESOLVERS: Record<ItemKind, Resolver> = {
   "rec-interview": recInterview, "rec-offer": recOffer,
   "rec-reminder": recReminder,
   okr: okrItem,
-  gov: govItem,
+  // Lazy: governance reads the approvals and OKR stores, which import back.
+  gov: (c, id) => govItem(c, id),
   // A document is a paper with an end date: the same record.
   document: (c, id) => {
     const m = expiry(c, id);
