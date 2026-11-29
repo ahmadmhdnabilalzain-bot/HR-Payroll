@@ -45,7 +45,8 @@ describe("one expiry feed: every surface agrees", () => {
       state: at("hr") });
     const company = feed.filter((r) => r.employeeId === null &&
       r.daysLeft <= 30).length;
-    expect(panel).toBe(home);
+    // The panel and the badge count the person rows and the company's.
+    expect(panel).toBe(home + company);
     expect(urgentCount(c)).toBe(home + company);
   });
 

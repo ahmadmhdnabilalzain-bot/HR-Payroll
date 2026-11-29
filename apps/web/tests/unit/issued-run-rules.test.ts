@@ -2,9 +2,7 @@ import { describe, expect, it } from "vitest";
 import { waitingCount } from "../../src/demo/approvals";
 import { buildDemoSource } from "../../src/demo/data/adapter";
 import {
-  accountsToFix,
   approvalBlockedBy,
-  heldOutNoAccount,
   runApprovalId,
   runPhase,
 } from "../../src/demo/derive";
@@ -144,39 +142,24 @@ describe("before the file is issued they work as they did", () => {
   });
 });
 
-describe("a missing payment account holds the person out, not the run", () => {
-  it("the untouched story: one person held out, one failing the check", () => {
-    expect(heldOutNoAccount(d)).toEqual(["emp-023"]);
-    expect(approvalBlockedBy(d, INITIAL)).toEqual(["emp-027"]);
-    expect(accountsToFix(d)).toEqual(["emp-023", "emp-027"]);
-    const h = d.headline();
-    expect(h.sifTotalFils).toBe(FILE_FILS);
-    expect(h.heldNetFils).toBe(HELD_FILS);
-    expect(waitingCount(d, asHr(INITIAL))).toBe(4);
-  });
+describe("the run is held until every account is fixed (unchanged)", () => {
+  it("the untouched story: two accounts stop the run, the figures stand",
+    () => {
+      expect(approvalBlockedBy(d, INITIAL)).toEqual(["emp-023", "emp-027"]);
+      const h = d.headline();
+      expect(h.sifTotalFils).toBe(FILE_FILS);
+      expect(h.heldNetFils).toBe(HELD_FILS);
+      expect(waitingCount(d, asHr(INITIAL))).toBe(4);
+    });
 
-  it("with the failing account fixed, the run can be signed and issued", () => {
+  it("with both fixed, the run can be signed and issued", () => {
     const fixed = accountsFixed(INITIAL);
     const after = source.at(fixed.ibans);
     expect(approvalBlockedBy(after, fixed)).toEqual([]);
-    // The person with no account is still held out, with the same
-    // figures; the run is open for sign-off.
-    expect(heldOutNoAccount(after)).toEqual(["emp-023"].filter(
-      (id) => after.heldIds().includes(id)));
     expect(runPhase(after, fixed)).toBe("approve");
     const s = issued(INITIAL);
     expect(s.decided[run]).toBe("approve");
     expect(s.runFlow.file?.people).toBe(30);
-  });
-
-  it("only a failing account number blocks the sign-off", () => {
-    const fixedOne = reduce(INITIAL, { type: "iban", employeeId: "emp-027",
-      value: source.bankLetterIban("emp-027") });
-    const after = source.at(fixedOne.ibans);
-    expect(approvalBlockedBy(after, fixedOne)).toEqual([]);
-    expect(after.heldIds()).toEqual(["emp-023"]);
-    expect(after.headline().heldNetFils).toBe(HELD_FILS);
-    expect(runView(after, asGm(fixedOne)).financeWaiting).toBe(false);
   });
 });
 
