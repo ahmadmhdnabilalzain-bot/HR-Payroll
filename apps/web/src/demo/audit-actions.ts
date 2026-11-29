@@ -21,14 +21,16 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
   const nameOf = (id: string): string => d.employee(id).name.en;
   const make = (action: string, area: AuditAddition["area"],
     subject: AuditAddition["subject"], summary: string): AuditAddition =>
-    ({ action, area, actorId, on, subject, summary });
+    ({ action, area, actorId, on, subject: withItem(subject, d),
+      summary });
   const emp = (id: string): AuditAddition["subject"] =>
     ({ kind: "employee", id, label: nameOf(id) });
   switch (a.type) {
-    case "iban": return make("pay.iban-saved", "pay", emp(a.employeeId),
+    case "iban": return make("pay.iban-saved", "pay",
+      { ...emp(a.employeeId), type: "pay-issue" },
       `${who} saved a bank account for ${nameOf(a.employeeId)}.`);
     case "unset-iban": return make("pay.iban-cleared", "pay",
-      emp(a.employeeId), `${who} cleared the bank account for ` +
+      { ...emp(a.employeeId), type: "pay-issue" }, `${who} cleared the bank account for ` +
       `${nameOf(a.employeeId)}.`);
     case "decide":
     case "undecide": return decision(a, s, d, make, who);
@@ -354,4 +356,28 @@ function esign(e: Extract<Action, { type: "esign" }>["entry"],
       : "people.signing-reminder";
   return make(code, "people", subject, `${e.name} ${act} ` +
     `${subject.label}.`);
+}
+
+/** The item page type an audit subject kind belongs to. */
+const ITEM_OF_KIND: Record<string, string> = {
+  approval: "decision", "leave-request": "leave",
+  "hiring-request": "hiring-request", document: "document",
+  check: "anomaly", issue: "pay-issue", budget: "hiring-request",
+};
+
+/**
+ * Names the item page and the person an entry concerns (the subject's
+ * `type` and `personId`), so an item page can build its history from
+ * the trail. An employee subject is the person; the item type follows
+ * the kind. Already set by the caller: kept. Outside the hash.
+ */
+export function withItem(sub: AuditAddition["subject"], d: DemoData):
+  AuditAddition["subject"] {
+  const type = sub.type ?? ITEM_OF_KIND[sub.kind];
+  const personId = sub.personId !== undefined ? sub.personId
+    : sub.kind === "employee" ? sub.id
+      : sub.kind === "approval" ? d.approvalsInbox().find((x) =>
+        x.id === sub.id)?.employeeId ?? null : null;
+  return { ...sub, ...(type === undefined ? {} : { type }),
+    ...(personId === null || personId === undefined ? {} : { personId }) };
 }

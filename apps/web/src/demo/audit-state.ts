@@ -13,7 +13,10 @@ export interface AuditAddition {
   actorId: string;
   /** The demo's date (ISO); the time follows the trail's last entry. */
   on: string;
-  subject: { kind: string; id: string; label: string };
+  /** `type` and `personId` name the item page and the person it
+   * concerns (see AuditEvent in the demo-data package). */
+  subject: { kind: string; id: string; label: string; type?: string;
+    personId?: string | null };
   summary: string;
 }
 

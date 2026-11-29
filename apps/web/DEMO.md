@@ -898,3 +898,29 @@ builder (docs/design/2026-11-27-safari-compat.md has the audit):
   a guard.
 - `e2e/failopen.spec.ts` walks every route with the APIs stubbed away
   (`FAILOPEN_PROFILE=absent`, default) or stalling (`stall`).
+
+## The item page (item2, stable API)
+
+One page for anything a manager can click: an error on the pay-run
+list, a notice, a decision, an expiry, a request. It says what the
+item is and lets them act, so nobody has to phone anyone.
+
+- **Route:** `#/item/<type>/<id>` (section `item`, view `ItemPage` in
+  `src/item/ItemPage.tsx`).
+- **Link helper:** `itemHref(type, id)` from `src/item/href.ts`.
+  Never build the hash by hand.
+- **Component:** `<ItemLink type id>` from `src/item/ItemLink.tsx`; it
+  renders an `<a>` and passes other props (className, aria) through.
+- **Types** (`ItemKind`, list `ITEM_TYPES`): `pay-issue`, `decision`,
+  `expiry`, `request`, `letter`, `task`, `notification`, `gov-letter`,
+  `anomaly`, `hiring-request`, `leave`, `expense`, `overtime`,
+  `document`. `parseItem(rest)` reads a route back.
+- Item pages are views: they change no headline figure and no count.
+
+**Status (item2, wave 1 cut).** Done: route, `itemHref`, `<ItemLink>`,
+a stub `ItemPage` (names the type only); audit subjects now carry
+optional `type` (item page type) and `personId`, filled in
+`audit-actions.ts` (`withItem`), outside the hash so the chain still
+verifies (test added). Not done (Monday): the page body (summary, why,
+fix, owner, next steps, History), the responsibility table, wiring
+`ItemLink` into rows, the GM "HR is handling" line and the guard test.

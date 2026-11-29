@@ -202,7 +202,7 @@ export type Role = "hr" | "gm" | "manager" | "employee" | "it";
 /** "s": a section's own page of areas (`#/s/people`, the phone tab);
  * "me": the employee's own pages (payslips, documents, leave...). */
 export type Section = "home" | "pay-run" | "people" | "time-off" |
-  "reports" | "setup" | "s" | "me";
+  "reports" | "setup" | "s" | "me" | "item";
 
 export type Verdict = "approve" | "decline";
 

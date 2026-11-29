@@ -58,6 +58,19 @@ describe("the audit trail grows with the demo", () => {
     expect(JSON.stringify(s.auditAdded)).not.toMatch(/AE07|AED|\d,\d{3}/);
   });
 
+  it("names the item type and the person an entry concerns", () => {
+    let s: DemoState = { ...INITIAL, role: "hr" };
+    s = run(s, { type: "iban", employeeId: some,
+      value: "AE070331234567890123456" });
+    s = run(s, { type: "decide", id: leave.id, verdict: "approve" });
+    const [a, b] = s.auditAdded;
+    expect(a!.subject.type).toBe("pay-issue");
+    expect(a!.subject.personId).toBe(some);
+    expect(b!.subject.type).toBe("decision");
+    expect(b!.subject.personId).toBe(leave.employeeId);
+    expect(reports.auditWith(s.auditAdded).verify(null).ok).toBe(true);
+  });
+
   it("an undo adds an entry, nothing is taken out", () => {
     let s: DemoState = { ...INITIAL, role: "hr" };
     s = run(s, { type: "decide", id: leave.id, verdict: "approve" });
