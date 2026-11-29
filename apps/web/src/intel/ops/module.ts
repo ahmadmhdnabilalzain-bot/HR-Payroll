@@ -76,7 +76,7 @@ export const OPS_MODULES: readonly OpsModule[] = [
     conflicts: [], needsConnector: ["push", "whatsapp", "sms"],
     settings: [], defaults: all(true, true, true), gated: true,
     register: "L13", permissions: ["intel.roll-call"], words: [],
-    areas: ["intel.roll-call"] },
+    areas: ["intel.roll-call", "intel.my-roll-call"] },
   { id: "housing", title: "Housing and bed-space", requires: [],
     conflicts: [], needsConnector: [], settings: ["municipal"],
     defaults: all(false, false, true), gated: true, register: "L14",
