@@ -1602,7 +1602,7 @@ tile; (5) every sector's default pack lists which modules it turns on; (6)
 demo tenants for at least three sectors (bank, insurer, one field-heavy SME)
 must render cleanly in tests.
 
-### 24r. Clock-in selfie and location (owner, 29 Nov; advisor confirmed)
+### 24r. Clock-in selfie and location (owner, 29 Nov)
 
 When an employee clocks in or out, a live front camera takes one selfie
 stamped with time and site, and one location fix is taken at that moment.
@@ -1615,3 +1615,21 @@ a person reviews the record. Visible to the employee and HR; the manager sees
 the site label only; IT nothing; every view audited; never in exports or audit
 text. Counsel list (provisional): whether a clock-in photo is biometric data
 under PDPL, and whether consent holds when the employer requires it.
+
+### 24s. Legal protocol (owner, 29 Nov)
+
+The owner is not the legal expert and asked that the advisor confirm legality.
+Neither Claude nor the advisor can certify UAE law. What "confirm" means
+here: the advisor checks each ruling against the primary text a research agent
+actually read and gives a verdict: supported by the text read, text silent,
+conflicts with the text read, or needs counsel; this is a consistency check,
+not legal advice, and the no-compliance-claim rule stays. Every legal point is
+a row in docs/legal/register.md (rule, source and article, label VERIFIED /
+SECONDARY / NOT FOUND, verdict, gate). Default gate when the text is silent or
+unread: build behind a tenant flag that is off and do not show it to a client
+as lawful. The owner gets one business question from this: when to engage a
+UAE lawyer for the "needs counsel" list, asked once as a batch. A verifier
+agent re-fetches every VERIFIED quote in the 29 Nov research notes and reports
+mismatches. The advisor's earlier "confirmed" on the clock-in selfie meant
+only that it fits the product's own privacy decisions, not that it is lawful
+(register L01 to L04: needs counsel; off by default for real tenants).
