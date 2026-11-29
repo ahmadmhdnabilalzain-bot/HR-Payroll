@@ -65,15 +65,15 @@ export const M = {
     no: "Declined.", needDay: "Choose a day in October.",
     notOct: "Choose a day in October 2026.", worth: "One day of basic" },
   phone: { title: "Phone clock-in",
-    lede: "Staff clock in from their phone inside a site's area. " +
+    lede: "Staff check in from their phone inside a site's area. " +
       "Outside every site, the punch waits for HR.",
     all: "All", outside: "Outside a site", person: "Person", site: "Site",
     when: "When", status: "Status", inside: "Inside the area",
     outsideWord: "Outside, to match", try: "Try a clock-in",
-    submit: "Clock in", time: "Time (hh:mm)", where: "Where are you",
+    submit: "Check in", time: "Time (hh:mm)", where: "Where are you",
     nowhere: "Outside every site", sites: "Sites and areas",
     radius: "Radius", staff: "Staff", empty: "No phone punches yet.",
-    done: (n: string): string => `Clock-in recorded for ${n}.`,
+    done: (n: string): string => `Check-in recorded for ${n}.`,
     badTime: "Type the time as hh:mm, like 08:30." },
   wfh: { title: "Work from home",
     period: "October 2026", person: "Person", job: "Job", days: "Days",

@@ -26,7 +26,7 @@ export const AREAS: readonly Area[] = [
     label: { en: "Clock-ins today", ar: "بصمات اليوم" }, status: "live",
     archetype: "LF", roles: WATCH, route: at(["attendance"]),
     count: attendanceLook,
-    keywords: "attendance today clock in out present absent late " +
+    keywords: "attendance today check in out present absent late " +
       "who is in" },
   { id: "time.register", section: "time", group: "attendance",
     label: { en: "Register", ar: "سجل الحضور" }, status: "live",

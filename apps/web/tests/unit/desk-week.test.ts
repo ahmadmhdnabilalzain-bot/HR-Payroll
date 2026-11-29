@@ -95,7 +95,7 @@ describe("a week a person sent", () => {
     const w = weekOf(ctx(s), t.days, "emp-017", "2026-10-19");
     const doc = weekDoc(w, "Jose Reyes", d.people.asOf);
     const csv = csvOfSheets(sheetsFor(doc, undefined));
-    expect(csv).toContain("Clocked in");
+    expect(csv).toContain("Checked in");
     expect(csv).toContain("10 h 30 min");
     expect(JSON.stringify(doc)).not.toMatch(/AED|salary|basic/i);
   });

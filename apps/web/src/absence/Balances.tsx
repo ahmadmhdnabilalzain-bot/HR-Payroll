@@ -12,6 +12,7 @@ import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { PageHead } from "../ui/templates";
 import { mayRecord } from "./actions";
+import { DEFAULTS, type DayPolicyKey } from "./classify";
 import { balancesOf, KIND_WORD, type BalanceRow } from "./rules";
 import { policyOf } from "./state";
 import s from "./absence.module.css";
@@ -92,9 +93,21 @@ const FIELDS: readonly { key: string; label: string; pack: string }[] = [
     pack: "pay" },
   { key: "maternityHalfPayDays", label: "absence.fMatHalf",
     pack: "pay" },
+  // The company's own day rules (24bk): no law value, a default.
+  { key: "standardHours", label: "absence.fStandard", pack: "own" },
+  { key: "breakMinutes", label: "absence.fBreak", pack: "own" },
+  { key: "halfDayHours", label: "absence.fHalfDay", pack: "own" },
+  { key: "halfDayMinHours", label: "absence.fHalfMin", pack: "own" },
+  { key: "unjustifiedDeductionDays", label: "absence.fUnjust",
+    pack: "own" },
 ];
 
+const OWN = new Set<string>(FIELDS.filter((f) => f.pack === "own")
+  .map((f) => f.key));
+const isOwn = (key: string): key is DayPolicyKey => OWN.has(key);
+
 const lawValue = (key: string): number => {
+  if (isOwn(key)) return DEFAULTS[key];
   const v = PAYROLL_PACKS[0]?.params[key]?.value;
   return typeof v === "number" ? v : 0;
 };
@@ -108,12 +121,15 @@ function Policy() {
   const shown = (k: string): string => vals[k] ??
     String(typeof now[k] === "number" ? now[k] : lawValue(k));
   const save = (): void => {
-    const values: Record<string, number | boolean> = {};
+    // Keys this form does not show carry over to the new version.
+    const values: Record<string, number | boolean> = { ...now };
     for (const f of FIELDS) {
       const n = Number(shown(f.key));
-      if (Number.isInteger(n) && n >= 0 && n !== lawValue(f.key)) {
-        values[f.key] = n;
-      }
+      const ok = isOwn(f.key) ? Number.isFinite(n) && n >= 0
+        : Number.isInteger(n) && n >= 0;
+      if (!ok) continue;
+      if (n !== lawValue(f.key)) values[f.key] = n;
+      else Reflect.deleteProperty(values, f.key);
     }
     dispatch({ type: "absence-policy", by: personFor(data, state.role),
       on: data.people.asOf, values });
@@ -136,7 +152,8 @@ function Policy() {
             <input inputMode="numeric" value={shown(f.key)}
               onChange={(e) => setVals({ ...vals,
                 [f.key]: e.target.value })} />
-            <small>{t("absence.lawSays", { n: lawValue(f.key) })}</small>
+            <small>{t(isOwn(f.key) ? "absence.ownDefault"
+              : "absence.lawSays", { n: lawValue(f.key) })}</small>
           </label>))}
         <button type="submit" className={`${b.btn} ${b.primary}`}>
           {t("absence.policySave")}</button>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { NoManualEdits, useGoesIntoText } from "../hrflags/GoesInto";
 import { Explainable } from "../components/explain";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
@@ -38,6 +39,7 @@ export function Corrections() {
   const pay = usePay();
   const toast = useToast();
   const mc = useMakerChecker();
+  const goes = useGoesIntoText();
   const [open, setOpen] = useState(false);
   const months = pay.runs.filter((r) => r.paid).map((r) => r.label);
   const reqs = requestsOf(state, ["correction"]).filter((r) =>
@@ -63,12 +65,14 @@ export function Corrections() {
       requestedOn: mc.today, makerId: mc.makerId,
       checkerId: mc.checkerId } });
     const id = `pay-new-${state.nextPay}`;
-    toast.show(`Sent to ${data.employee(mc.checkerId).name.en} to decide`,
+    toast.show(`Sent to ${data.employee(mc.checkerId).name.en} to decide. ` +
+      goes,
       () => dispatch({ type: "pay-withdraw", id }));
     return null;
   };
   return (
     <>
+      <NoManualEdits />
       <FilterList title="Pay corrections"
         lede={"Mistakes in months already paid. Each month is worked out " +
           "again with the record put right; the difference is paid in " +

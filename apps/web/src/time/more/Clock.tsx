@@ -14,7 +14,7 @@ const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 interface Line { id: string; employeeId: string; site: string;
   when: string; inside: boolean; mine: boolean }
 
-/** T12: phone clock-in with a site area, and a way to try it. */
+/** T12: phone check-in with a site area, and a way to try it. */
 export function Phone() {
   const { data, state } = useDemo();
   const names = useNames();
@@ -60,7 +60,7 @@ export function Phone() {
   );
 }
 
-/** A sheet to record one clock-in, by phone or at the kiosk. */
+/** A sheet to record one check-in, by phone or at the kiosk. */
 export function Try(p: { via: "phone" | "kiosk" }) {
   const { data, dispatch } = useDemo();
   const toast = useToast();

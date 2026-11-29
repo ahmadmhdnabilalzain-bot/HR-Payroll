@@ -220,7 +220,7 @@ describe("what the device is asked", () => {
     camera: CameraSession | null) => ({ kind, rules: r, places,
     time: "08:02", deviceTime: false, camera, cameraGap: null });
 
-  it("reads one location and one photo at clock-in, and burns the label",
+  it("reads one location and one photo at check-in, and burns the label",
     async () => {
       const log: string[] = [];
       let reads = 0;

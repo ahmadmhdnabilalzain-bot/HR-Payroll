@@ -11,11 +11,11 @@ import { useToast } from "../ui/Toast";
 import { captureRules, dayView, meOf, todayOf, type DayView } from "./model";
 import { CaptureSheet, NoticeSheet } from "./Sheets";
 
-export const WORDS: Record<ClockKind, string> = { in: "Clock in",
-  out: "Clock out", "break-start": "Start break", "break-end": "End break" };
+export const WORDS: Record<ClockKind, string> = { in: "Check in",
+  out: "Check out", "break-start": "Start break", "break-end": "End break" };
 
-const PAST: Record<ClockKind, string> = { in: "Clocked in",
-  out: "Clocked out", "break-start": "Break started",
+const PAST: Record<ClockKind, string> = { in: "Checked in",
+  out: "Checked out", "break-start": "Break started",
   "break-end": "Break ended" };
 
 /** Wall-clock ms, ticking each second only while something may be undone. */

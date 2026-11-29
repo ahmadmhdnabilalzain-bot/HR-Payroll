@@ -10,6 +10,8 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { B, fill } from "./board/words";
 import b from "../ui/button.module.css";
 import { Icon } from "../ui/Icon";
+import { isBlocking } from "../demo/derive";
+import { RedFlag } from "../hrflags/RedFlag";
 import { useRowLink } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
 import { IbanForm } from "./IbanForm";
@@ -113,6 +115,7 @@ export function IssueRow(p: { issue: Issue; delay: number | null;
       <div className={s.body}>
         <p className={s.titleRow}>
           <span className={s.name}>{i.title[lang]}</span>
+          {isBlocking(i) && <RedFlag>{t("flags.wStop")}</RedFlag>}
         </p>
         <p className={s.reason}>{mask(i.reason[lang])}</p>
         {hrFixing && (

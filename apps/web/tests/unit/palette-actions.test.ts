@@ -192,9 +192,9 @@ describe("the core actions", () => {
     expect(box.went[0]).toMatch(/^me\/ask\/new\//);
   });
 
-  it("clock in is a state change that hands over to the clock flow", () => {
+  it("check in is a state change that hands over to the clock flow", () => {
     const { ctx, box } = ctxFor("employee");
-    const o = offersFor(ctx, "clock in")[0]!;
+    const o = offersFor(ctx, "check in")[0]!;
     expect(o.changesState).toBe(true);
     o.run();
     expect(box.hosted).toEqual([{ kind: "clock-in" }]);

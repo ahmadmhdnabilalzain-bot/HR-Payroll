@@ -43,9 +43,13 @@ export interface AbsenceRecord {
   recordedOn: string;
   /** Taken back (never deleted). */
   voided: boolean;
+  /** HR's words when an unauthorised absence was later justified
+   * (24bk); null while none was recorded. HR only, never audited. */
+  justification?: string | null;
 }
 
-export type RecordDraft = Omit<AbsenceRecord, "id" | "proof" | "voided">;
+export type RecordDraft = Omit<AbsenceRecord, "id" | "proof" | "voided" |
+  "justification">;
 
 export interface NoShowMark {
   key: string;
@@ -70,7 +74,7 @@ export interface PolicyChange { version: number; by: string; on: string;
   values: Record<string, number | boolean> }
 
 export interface AbsenceSettings {
-  /** "HH:MM": after this no clock-in is an unexplained absence. */
+  /** "HH:MM": after this no check-in is an unexplained absence. */
   cutoff: string;
   /** Null: the tenant's own setting stands (default off). */
   callsProvider: "off" | "meeting-link" | null;
@@ -90,6 +94,9 @@ export interface AbsenceSlice {
 export type AbsenceAction =
   | { type: "absence-record"; draft: RecordDraft }
   | { type: "absence-void"; id: string }
+  | { type: "absence-justify"; id: string; kind: AbsenceKind;
+    days: number; proofNeeded: boolean; justification: string;
+    by: string; on: string }
   | { type: "absence-proof"; id: string; proof: Proof }
   | { type: "absence-keep-open"; employeeId: string; date: string;
     by: string; on: string }
@@ -119,7 +126,7 @@ export function reduceAbsence<S extends AbsenceSlice>(s: S,
       const d = a.draft;
       if (d.endDate < d.startDate || d.days < 1) return s;
       const rec: AbsenceRecord = { ...d, id: `abs-${s.absenceSeq}`,
-        proof: null, voided: false };
+        proof: null, voided: false, justification: null };
       const marks = d.noShowKey === null ? s.absenceMarks
         : { ...s.absenceMarks, [d.noShowKey]: { key: d.noShowKey,
           employeeId: d.employeeId, date: d.startDate, status: "settled",
@@ -134,6 +141,12 @@ export function reduceAbsence<S extends AbsenceSlice>(s: S,
       absenceMarks: Object.fromEntries(Object.entries(s.absenceMarks)
         .filter(([k]) => !s.absences.some((r) => r.id === a.id &&
           r.noShowKey === k))) };
+    case "absence-justify":
+      // An unauthorised absence turns into the leave HR was told of.
+      return { ...s, absences: s.absences.map((r) => r.id === a.id &&
+        !r.voided && r.kind === "unauthorised" && a.kind !== "unauthorised"
+        ? { ...r, kind: a.kind, days: a.days, proofNeeded: a.proofNeeded,
+          justification: a.justification.trim() } : r) };
     case "absence-proof":
       return { ...s, absences: s.absences.map((r) => r.id === a.id &&
         r.proof === null ? { ...r, proof: a.proof } : r) };

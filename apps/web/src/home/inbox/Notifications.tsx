@@ -8,6 +8,8 @@ import { Sheet } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
 import { itemHref } from "../../item/href";
 import { textIn, titleIn } from "./lang";
+import { RedFlag } from "../../hrflags/RedFlag";
+import { hrefOf } from "../../demo/route";
 import { inboxNotes } from "./model";
 import s from "./inbox.module.css";
 
@@ -69,6 +71,9 @@ export function NotificationsSheet(p: { open: boolean; onClose(): void }) {
                       dispatch({ type: "notes-read", ids: [n.id] });
                       setOpen(false);
                     }}>{titleIn(n, lang)}</a>
+                  {n.source.kind === "issue" &&
+                    n.href === hrefOf("pay-run", "fix") && (
+                    <RedFlag>{t("flags.wStop")}</RedFlag>)}
                   <span className={s.body}>{amountsHidden(state)
                     ? maskMoney(textIn(n, n.body, lang))
                     : textIn(n, n.body, lang)}</span>

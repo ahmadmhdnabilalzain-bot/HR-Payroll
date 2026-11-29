@@ -1,6 +1,7 @@
 import { workedMinutes } from "@payroll/time-client/clock";
 import { hhmmOf, minuteOf } from "../demo/clock-state";
 import { useDemo } from "../demo/state";
+import { checksInInApp } from "../hrflags/workmode";
 import b from "../ui/button.module.css";
 import { dayView, meOf, todayOf } from "./model";
 import { useClockActions, WORDS } from "./useClock";
@@ -9,9 +10,9 @@ import s from "./clock.module.css";
 const hm = (m: number): string => `${Math.floor(m / 60)} h ${String(
   m % 60).padStart(2, "0")} min`;
 
-const STATUS = { "not-in": "You have not clocked in today.",
+const STATUS = { "not-in": "You have not checked in today.",
   working: "You are working.", "on-break": "You are on a break.",
-  done: "You have clocked out for today." } as const;
+  done: "You have checked out for today." } as const;
 
 /** Words for one event line in today's list. */
 const KIND = { in: "In", out: "Out", "break-start": "Break starts",
@@ -57,10 +58,23 @@ export function ClockCard() {
   const mine = dayView(data, state, c.me, todayOf(data));
   const waiting = mine.events.filter((e) => e.queued).length;
   const sh = v.shift;
+  if (!checksInInApp(data, c.me)) {
+    return (
+      <section className={s.card} aria-labelledby="clock-title"
+        data-testid="office-attendance">
+        <h2 id="clock-title" className={s.title}>Your attendance</h2>
+        <p className={s.big}>Your time comes from the office devices.</p>
+        <p className={s.muted}>Check in and check out in the app is for
+          people who work from home. At the office your punches come from
+          the company's own attendance system, so there is nothing to do
+          here.</p>
+      </section>
+    );
+  }
   return (
     <section className={s.card} aria-labelledby="clock-title">
       <div className={s.head}>
-        <h2 id="clock-title" className={s.title}>Clock</h2>
+        <h2 id="clock-title" className={s.title}>Check in and out</h2>
         {waiting > 0 && <span className={s.badge}>
           Waiting to send: {waiting}</span>}
       </div>

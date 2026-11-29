@@ -69,16 +69,17 @@ const DESK_BATCH_2 = [
  */
 const ADDED = {
   areas: ["time.absences", "time.leave-balances", "me.absence",
+    "setup.pay-policy",
     "commissions.statements", "commissions.clawbacks",
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
     ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, "me.resign",
     ...FLOW_AREAS],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
-    "absence", "payables", "otherpay"],
+    "absence", "payables", "otherpay", "paypolicy"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
-    "absence"],
-  fixKinds: ["commissions", "regrole", "resign", "absence"],
+    "absence", "shortfall"],
+  fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall"],
   reducers: ["agentcom-prepare", "agentcom-unprepare", "agentcom-decide",
     "agentcom-undecide", "agentcom-book", "agentcom-unbook",
     "regrole-signoff", "regrole-unsign", "agentcom-setting",
@@ -97,7 +98,10 @@ const ADDED = {
     // The pay run's chain and the file's life, and Other payments (24bf).
     "rf-chain", "rf-check", "rf-check-undo", "rf-resubmit", "rf-issue",
     "rf-submit", "rf-result", "rf-close", "op-save", "op-send", "op-sign",
-    "op-decline", "op-undo", "op-paid"],
+    "op-decline", "op-undo", "op-paid",
+    // The red flags module and the justification action (24bk).
+    "hrf-paypolicy", "hrf-short-reason", "hrf-short-decide",
+    "absence-justify"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -105,8 +109,9 @@ const ADDED = {
     "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
     "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign",
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
-    "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay"],
-  slices: 9,
+    "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
+    "payPolicy", "shortNotes"],
+  slices: 11,
 };
 
 /**
@@ -160,7 +165,7 @@ describe("the registry equals today's lists", () => {
       ...ADDED.fixKinds].sort());
     const panels = Object.keys(ui().fixes()).sort();
     expect(panels).toEqual(["absence", "commissions", "fleet", "intel",
-      "okr", "rec", "regrole", "resign", "shift"]);
+      "okr", "rec", "regrole", "resign", "shift", "shortfall"]);
   });
 
   it("reducers: every action type has the same reducer grouping", () => {
@@ -219,15 +224,15 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "ledger", "otherpay", "pay", "payables", "payrun",
-        "people-expiry",
+        "absence", "hrflags", "ledger", "otherpay", "pay", "payables",
+        "payrun", "people-expiry",
         "people-more", "people-requests", "resign", "timeoff"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
-      .toEqual(["hiring", "asks", "recruiting", "absence", "ledger",
-        "otherpay", "pay", "payables", "payrun", "people-expiry",
+      .toEqual(["hiring", "asks", "recruiting", "absence", "hrflags",
+        "ledger", "otherpay", "pay", "payables", "payrun", "people-expiry",
         "people-more", "resign"]);
   });
 

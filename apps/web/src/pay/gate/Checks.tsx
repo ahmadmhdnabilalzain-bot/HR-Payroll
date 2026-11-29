@@ -11,6 +11,8 @@ import { FilterList } from "../../ui/templates";
 import { waitingOf } from "../derive";
 import { usePay } from "../load";
 import { Status } from "../parts";
+import fl from "../../hrflags/flags.module.css";
+import { RedFlag, useAccountPolicyText } from "../../hrflags/RedFlag";
 import { gateChecks, type GateCheck } from "./checks";
 
 const go = (c: GateCheck): string => {
@@ -26,9 +28,10 @@ export function Checks() {
   const d = useRunDetail();
   const x = useExtras();
   const pay = usePay();
+  const blocked = approvalBlockedBy(data, state).map((id) =>
+    data.employee(id).name.en);
   const checks = gateChecks({
-    blocked: approvalBlockedBy(data, state).map((id) =>
-      data.employee(id).name.en),
+    blocked,
     people: d.people, filePeople: d.file.people,
     limitPct: x.varianceLimitPct, limitText: x.varianceLimitText,
     correctionsWaiting: waitingOf(state, ["correction"]),
@@ -41,11 +44,17 @@ export function Checks() {
         : t("absence.checkNotFullSome", { n: impact.rows.length,
           m: impact.decideFirst.length }) },
   });
+  const policy = useAccountPolicyText();
   const stop = checks.find((c) => !c.pass);
   const stops = checks.filter((c) => !c.pass).length;
   return (
     <>
     <DecideFirst impact={impact} />
+    {checks.some((c) => c.flag === true && !c.pass) && (
+      <div className={fl.panel} role="alert" data-testid="account-stop">
+        <RedFlag big>{t("flags.checkStop", { n: blocked.length })}</RedFlag>
+        <p className={fl.note}>{blocked.join(", ")}. {policy}</p>
+      </div>)}
     <FilterList title="Checks before pay"
       lede={stops === 0 ? "Every check passes. October can go to the " +
         "General manager." : `${stops} of ${checks.length} checks stop ` +
@@ -63,8 +72,9 @@ export function Checks() {
       columns={[
         { key: "check", label: "Check", render: (c) => c.label },
         { key: "result", label: "Result", render: (c) => (
+          c.flag === true && !c.pass ? <RedFlag>Stop</RedFlag> : (
           <Status tone={c.pass ? "done" : "bad"}>
-            {c.pass ? "Pass" : "Stop"}</Status>) },
+            {c.pass ? "Pass" : "Stop"}</Status>)) },
         { key: "detail", label: "What it found", render: (c) => c.detail },
       ]}
       empty="Nothing stops pay. Choose All to see every check." />

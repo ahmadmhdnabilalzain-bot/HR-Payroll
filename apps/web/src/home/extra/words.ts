@@ -121,7 +121,7 @@ export const X = {
     mineTitle: "Your corrections",
     teamTitle: "Corrections waiting for you",
     badTime: "Write the time as hours and minutes, for example 08:05.",
-    outBefore: "Clock-out must be after clock-in.",
+    outBefore: "Clock-out must be after check-in.",
     pending: "A correction for this day is already waiting.",
     month: "{month}",
     emptyTeam: "No corrections waiting.",

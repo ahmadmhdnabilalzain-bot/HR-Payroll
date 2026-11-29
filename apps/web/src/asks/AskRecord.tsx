@@ -1,4 +1,5 @@
 import { adHocSubject } from "../docs/href";
+import { useGoesIntoText } from "../hrflags/GoesInto";
 import { OpenDocument } from "../docs/OpenDocument";
 import { useState } from "react";
 import type { AskVerdict } from "../demo/asks-state";
@@ -36,6 +37,7 @@ export function AskRecord(p: { id: string; back?: { label: string;
   href: string } }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
+  const goes = useGoesIntoText();
   const [sheet, setSheet] = useState<"returned" | "declined" | null>(null);
   const [comment, setComment] = useState("");
   const [fresh, setFresh] = useState<string | null>(null);
@@ -69,7 +71,7 @@ export function AskRecord(p: { id: string; back?: { label: string;
     const next = a.chain.find((c) => c.order === order + 1);
     undo(next === undefined ? (claim === undefined
       ? "Signed off. The letter is ready."
-      : "Signed off. It is repaid with the next pay run.")
+      : `Signed off. ${goes}`)
       : `Signed off. Sent to ${next.name}.`);
   };
   const stop = (): void => {
@@ -134,8 +136,7 @@ export function AskRecord(p: { id: string; back?: { label: string;
     : pr.state === "ready" ? (letter ? "Ready: download or print it." +
       (HAS_CODE.includes(a.type) && code !== null ? ` Verification code ${
         code}: a bank can check it with the company.` : "")
-      : claim !== undefined ? "Done: every step signed off. It is repaid " +
-        "with the next pay run."
+      : claim !== undefined ? `Done: every step signed off. ${goes}`
       : "Done: every step signed off. IT sets up the access.")
       : pr.state === "returned"
       ? `Returned: ${pr.last?.comment ?? "see the comment"}.`

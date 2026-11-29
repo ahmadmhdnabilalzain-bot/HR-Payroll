@@ -24,7 +24,7 @@ export function absenceNotes(d: DemoData, s: DemoState): NoteRow[] {
     for (const u of unexplainedToday(d, s)) {
       out.push(sessionNote(me, `absent-open:${itemIdOf(u)}`,
         u.date, `${nameOf(d, u.employeeId)} has not turned up`,
-        "No clock-in, no leave and no message. Contact them, then " +
+        "No check-in, no leave and no message. Contact them, then " +
         "record what happened.", itemHref("absence", itemIdOf(u)),
         { title: `${nameAr(d, u.employeeId)} لم يحضر`,
           text: "لا بصمة ولا إجازة ولا إبلاغ. تواصل معه ثم سجّل ما حدث." }));

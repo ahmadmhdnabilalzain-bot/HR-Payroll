@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 import type { Fils } from "@payroll/engine";
+import { NoManualEdits } from "../../hrflags/GoesInto";
 import { useExtras } from "../../demo/data/payroll-extras-load";
 import type { WhatIfChange } from "../../demo/data/payroll-extras-types";
 import { useDemo } from "../../demo/state";
@@ -119,6 +120,7 @@ export function WhatIf() {
         lede={"Change one person's October basic salary or add overtime, " +
           "and the run is worked out again. Nothing is saved, and " +
           "the pay run is not changed."} />
+      <NoManualEdits />
       <form className={s.tryCard} onSubmit={submit} noValidate
         aria-label="Change to try">
         <div className={s.fields}>

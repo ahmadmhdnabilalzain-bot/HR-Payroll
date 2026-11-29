@@ -27,7 +27,7 @@ describe("time data", () => {
   it("today lists everyone on the payroll once", () => {
     const rows = todayRows(t, new Set(t.activeToday));
     expect(rows).toHaveLength(t.activeToday.length);
-    // Today two arrived late and one has not clocked in (bb4).
+    // Today two arrived late and one has not checked in (bb4).
     expect(rows.filter(needsLook).map((r) => [r.id, r.kind])).toEqual([
       ["emp-012", "late"], ["emp-020", "none"], ["emp-025", "late"]]);
   });

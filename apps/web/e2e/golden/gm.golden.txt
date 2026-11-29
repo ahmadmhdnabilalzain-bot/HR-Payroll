@@ -248,6 +248,7 @@ Signed by Khalid Al Nuaimi
 Signed in as
 Sources
 Step 2 of 4 · Fix
+Stop
 Taxi and parking, client visits
 Taxi and parking, client visits · Requested 27 Oct
 Team today
@@ -1645,7 +1646,7 @@ Your rating
 Absences
 Attendance corrections
 Clock-in log
-Due to work, no clock-in, no leave and no message after 10:00. HR decides what the day is; pay follows.
+Due to work, no check-in, no leave and no message after 10:00. HR decides what the day is; pay follows.
 Home
 KN
 Khalid Al Nuaimi
@@ -1877,8 +1878,6 @@ HR manager
 HR manager (Fatima Al Ketbi)
 HR manager (Fatima Al Ketbi), then General manager (Khalid Al Nuaimi)
 HR manager, Line manager
-HR prepares, Finance checks, the General Manager signs off
-HR prepares, the General Manager signs off
 Home
 IT manager
 IT manager (Vikram Rao)
@@ -1896,10 +1895,8 @@ No-objection letter
 Nobody
 Operations
 Other IT request
-Other payments
 Owner
 Pay
-Pay run
 People
 Permissions
 Printer or meeting-room problem
@@ -1920,10 +1917,8 @@ Sign-off rules
 Signed by, in order
 Signed in as
 Software or licence
-The pay run and Other payments each follow a chain. Each step is a different person. The General Manager changes it, and each change is audited.
 Users
 Visa or embassy letter
-Who signs off a payment run
 Who signs what
 [aria-label] Hide amounts
 [aria-label] In this group
@@ -4094,6 +4089,100 @@ Traffic fines report
 [title] Search people and actions
 [title] Switch to dark theme
 ⌘K
+## #/paypolicy
+, General manager
+1
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+2
+20
+21
+22
+23
+24
+25
+26
+27
+28
+3
+3 h
+4
+4 h
+5
+6
+60 min
+7
+8
+8 h
+9
+A claim, correction, loan, fine, bonus or reimbursement made on or before this day of the month goes into this month's payroll while it is not closed. After it, or with none set, once the pay is worked out, it goes into next month's. The planned dates on the Pay calendar are separate.
+A person with no usable payment account
+A worked-out pay figure is never typed over. To pay an amount the company covers, add a payment for next month with a category and a reason.
+Attendance and absence numbers
+Break
+Change these on the Absences page
+Cut-off day for entries that affect pay
+Days of pay for each unjustified absent day
+Deductions
+End of service
+Fewest hours that count as a half day
+Half day length
+Hold
+Home
+KN
+Khalid Al Nuaimi
+Less than the half-day minimum is an absence. Time between a half day and the standard day is flagged for HR, never turned into a deduction by a guess. Ramadan hours come from the rule pack.
+MubinFlow demo: fictional data
+No version saved yet. The defaults apply: hold, and no cut-off day.
+None: after the pay is worked out
+Operations
+Pay
+Pay calendar
+Pay elements
+Pay exclusions
+Pay groups
+Pay intelligence settings
+Pay manually
+Pay next month
+Pay settings
+People
+Reports
+Rule change preview
+Salary file settings
+Save settings
+Search
+Search people and actions
+Setup
+Signed in as
+Standard working day
+The person is always shown as a stop item until the account is fixed. This setting says what the pay run does with them meanwhile.
+The person is held out of the salary file until the payment account is fixed. Nothing is paid to them in it.
+The person is left out of the salary file and the company pays them by hand; HR records that it was done.
+The person is left out of the salary file this month and paid together with next month's salary.
+Today an entry goes into November's payroll.
+Two choices for this company, kept as versions. Nothing already worked out in October changes.
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
 ## #/intel/fraud
 , General manager
 0
@@ -5618,7 +5707,6 @@ Download
 Download PDF
 Dubai Islamic Bank
 File check
-Finance check
 Fix list
 Fixed in this copy
 Format notes a person entered from the bank's own guide. A note with no check is a reminder and is never claimed as checked. A note without a source cannot be saved.
@@ -5638,7 +5726,6 @@ Off-cycle
 Open the pay run's fix step
 Operations
 Or paste file text to check
-Other payments
 Past runs
 Pay
 Pay run
@@ -5725,7 +5812,6 @@ Document editor licence: James Whitfield left on 2026-10-15
 Download
 Download PDF
 File check
-Finance check
 Findings are prompts, not decisions: nothing is cancelled and no supplier is contacted. Licence seats and the PRO retainer are lines entered from supplier invoices (the demo seeds them); fuel-card and bank-fee lines come from the fleet and reconciliation data. There is no finance ledger yet.
 Fuel card
 Fuel card FC-****-0856: billed on 2026-10-28, after the car came back on 2026-10-19
@@ -5743,7 +5829,6 @@ Nobody holds it
 Off-cycle
 Open findings
 Operations
-Other payments
 PRO retainer
 Past runs
 Pay
@@ -6341,6 +6426,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay settings
 People
 Per-diem days count
 Plan clause (reference and wording)
@@ -8729,6 +8815,7 @@ NS
 Name
 Needs attention
 Nimal Perera
+No payment account
 Noora Al Shamsi
 OF
 Omar Farouk
@@ -8740,6 +8827,7 @@ Org chart
 Overview
 PN
 Pay
+Payment account not valid
 Payments officer
 People
 Positions
@@ -9225,6 +9313,7 @@ Net pay
 New basic salary; Back pay for September
 New this month
 No change
+No payment account
 Not paid in full (5)
 Nothing yet. A signed-off expense claim, correction, bonus, loan or recovered fine shows here.
 OF
@@ -9235,10 +9324,12 @@ Only the people whose pay moved or is held, and why.
 Operations
 PN
 Pay
+Payment account not valid
 Pays on 30 Oct
 Pension for UAE nationals is not included. Why
 People
 People paid
+People who cannot be paid in the file (2)
 Person
 Priya Nair
 Proof
@@ -9257,6 +9348,7 @@ Step 1 of 4: Review, Done
 Step 2 of 4: Fix, 2 stop pay
 Step 3 of 4: Sign off, Waiting
 Step 4 of 4: Pay, Next
+The person is held out of the salary file until the payment account is fixed. Nothing is paid to them in it.
 VR
 Vikram Rao
 What changed since September
@@ -9292,7 +9384,6 @@ more than September
 ## #/pay-run/approve
 , General manager
 27 October 2026 at 09:30
-27 October 2026 at 09:38
 6 checks are not marked reviewed yet.
 908,430.94
 933,730.94
@@ -9301,17 +9392,14 @@ AED 908,430.94
 AED 933,730.94
 Back
 Bank details still need fixing for Priya Nair and Juma Al Zaabi. The whole run waits until they are right.
-Checked by Finance
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
-Finance manager
 Fix
 General manager
 Go to Fix
 HR manager
 Home
 KN
-Karim Saade
 Khalid Al Nuaimi
 MubinFlow demo: fictional data
 Net pay to 31 people
@@ -12077,7 +12165,7 @@ Compliance
 Corporate banking
 Credit and risk
 Decide
-Due to work, no clock-in, no leave and no message after 10:00. HR decides what the day is; pay follows.
+Due to work, no check-in, no leave and no message after 10:00. HR decides what the day is; pay follows.
 Emily Carter
 Equipment records
 Exceptions
@@ -12117,7 +12205,7 @@ MubinFlow demo: fictional data
 My tasks
 My week
 Nimal Perera
-No clock-in and no leave booked
+No check-in and no leave booked
 Nobody is unexplained today. The check runs after 10:00; move the demo clock on the Clock card to try it.
 Noora Al Shamsi
 Not in yet
@@ -12933,62 +13021,6 @@ This week, 26 October – 1 November
 [title] Search people and actions
 [title] Switch to dark theme
 ⌘K
-## #/otherpay
-, General manager
-0 bonus runs made here
-Anything paid outside the month's payroll is an Other payment: a bonus, a commission, a reimbursement, or a rectification. It has its own sign-off, its own payment record and its own entries in the books, and it never changes the month's payroll or its totals.
-Bank reconciliation
-Bonus
-Bonus runs
-Branch pay
-Checks before pay
-Commission
-File check
-Finance check
-Handled in their own screens
-Home
-KN
-Khalid Al Nuaimi
-Leaver settlement
-MubinFlow demo: fictional data
-No Other payment has been made yet.
-Not a payroll
-Off-cycle
-Operations
-Other payments
-Past runs
-Pay
-Pay run
-People
-Recurring charges
-Reports
-Salary file
-Salary file list
-Search
-Search people and actions
-Setup
-Sign-off
-Signed in as
-Supplier bills
-Supplier payments
-Supplier statement check
-Suppliers
-These keep their own screens and figures. They are listed here by type, read only.
-What-if
-[aria-label] Hide amounts
-[aria-label] In this group
-[aria-label] Messages
-[aria-label] MubinFlow
-[aria-label] Notifications, 14 unread
-[aria-label] Sections
-[aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
-[title] Hide amounts
-[title] Messages
-[title] Notifications, 14 unread
-[title] Search people and actions
-[title] Switch to dark theme
-⌘K
 ## #/pay-run/more/sandbox
 , General manager
 Add transport top-up for everyone
@@ -13151,7 +13183,6 @@ Branch pay
 Checks before pay
 Fictional demo data. Rules as we read them.
 File check
-Finance check
 Home
 How the bonus is worked out
 KN
@@ -13160,7 +13191,6 @@ MubinFlow demo: fictional data
 No bonus run yet. HR prepares one for you to sign off.
 Off-cycle
 Operations
-Other payments
 Past runs
 Pay
 Pay run
@@ -13234,7 +13264,6 @@ Checks before pay
 Each month as paid, worked out the same way. Open a month to see who changed and why, and every payslip.
 Fictional demo data. Rules as we read them.
 File check
-Finance check
 First month shown
 Gross
 Home
@@ -13249,7 +13278,6 @@ Net
 October 2026
 Off-cycle
 Operations
-Other payments
 Paid 29 June
 Paid 29 September
 Paid 30 August
@@ -13319,7 +13347,6 @@ Correction to September 2026
 Fictional demo data. Rules as we read them.
 File check
 Final settlement
-Finance check
 Home
 In the November 2026 run
 James Whitfield
@@ -13332,7 +13359,6 @@ November 2026 run
 Off-cycle
 Off-cycle payments
 Operations
-Other payments
 Outside the run
 Past runs
 Pay
@@ -13426,6 +13452,7 @@ September 2026
 Setup
 Signed in as
 Status
+To add an amount the company covers, make an entry with a category and a reason. A worked-out figure is never edited. Add a payment for next month
 To pay in November 2026
 [aria-label] 2 To pay in November 2026: show these
 [aria-label] Filter
@@ -13930,6 +13957,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay settings
 Payday
 People
 Reports
@@ -13993,6 +14021,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay settings
 People
 Phone allowance
 Reports
@@ -14041,7 +14070,6 @@ Check
 Checks before pay
 Fictional demo data. Rules as we read them.
 File check
-Finance check
 Home
 KN
 Khalid Al Nuaimi
@@ -14052,7 +14080,6 @@ Off-cycle
 Open pay corrections
 Open the first stop
 Operations
-Other payments
 Pass
 Past runs
 Pay
@@ -14061,6 +14088,7 @@ Pay run
 People
 People not paid in full
 Priya Nair and Juma Al Zaabi: IBAN missing or mistyped.
+Priya Nair, Juma Al Zaabi. The person is held out of the salary file until the payment account is fixed. Nothing is paid to them in it.
 Recurring charges
 Reports
 Result
@@ -14073,6 +14101,7 @@ Setup
 Sign-off
 Signed in as
 Stop
+Stop: 2 without a usable payment account.
 Supplier bills
 Supplier payments
 Supplier statement check
@@ -14125,7 +14154,6 @@ Emily Carter, Information technology
 Fatima Al Ketbi, Human resources
 Fictional demo data. Rules as we read them.
 File check
-Finance check
 Grace Wanjiru, Human resources
 Gross pay
 Hamdan Al Dhaheri, Retail and branches
@@ -14158,7 +14186,6 @@ October run
 Off-cycle
 Omar Farouk, Corporate banking
 Operations
-Other payments
 Overtime hours to add
 Past runs
 Pay
@@ -14184,6 +14211,7 @@ Supplier bills
 Supplier payments
 Supplier statement check
 Suppliers
+To add an amount the company covers, make an entry with a category and a reason. A worked-out figure is never edited. Add a payment for next month
 Two hours a day on October working days, daytime
 Vikram Rao, Information technology
 What-if
@@ -14229,7 +14257,6 @@ Emily Carter AE53 9990 0000 0000 0000 031 AED 23,550.00 27 October 2026 Pay
 Fatima Al Ketbi AE37 9990 0000 0000 0000 028 AED 53,900.00 27 October 2026 Pay
 Fictional demo data. Rules as we read them.
 File check
-Finance check
 Grace Wanjiru AE10 9990 0000 0000 0000 029 AED 18,350.00 27 October 2026 Pay
 Hamdan Al Dhaheri AE06 9990 0000 0000 0000 004 AED 41,500.00 27 October 2026 Pay
 Hessa Al Mheiri AE48 9990 0000 0000 0000 024 AED 30,700.00 27 October 2026 Pay
@@ -14255,7 +14282,6 @@ October 2026, file 9900000000031261027093000.txt, to Zarqan Demo Bank
 Off-cycle
 Omar Farouk AE81 9990 0000 0000 0000 012 AED 44,600.00 27 October 2026 Pay
 Operations
-Other payments
 Past runs
 Pay
 Pay run
@@ -14918,7 +14944,6 @@ Checks before pay
 Cloudline Software FZ-LLC
 Desert Rose Stationery Trading
 File check
-Finance check
 Gulf Peak Technology Trading LLC
 Home
 KN
@@ -14926,7 +14951,6 @@ Khalid Al Nuaimi
 MubinFlow demo: fictional data
 Off-cycle
 Operations
-Other payments
 Overview
 Past runs
 Pay
@@ -15010,7 +15034,6 @@ Draft
 Enter a bill
 Every bill a supplier sent, in the state it is in. A draft is never booked by itself.
 File check
-Finance check
 From documents that were read
 GP-2026-0388
 GP-2026-0415
@@ -15028,7 +15051,6 @@ MubinFlow demo: fictional data
 No signed-off supplier invoice is waiting. Open Documents read
 Off-cycle
 Operations
-Other payments
 Overview
 Paid
 Past runs
@@ -15092,14 +15114,12 @@ Branch pay
 CL-88107 Cloudline Software FZ-LLC
 Checks before pay
 File check
-Finance check
 Home
 KN
 Khalid Al Nuaimi
 MubinFlow demo: fictional data
 Off-cycle
 Operations
-Other payments
 Overview
 PB-0001
 PB-0002
@@ -15164,7 +15184,6 @@ Date
 Enter a statement line
 Every paid batch is on the statement.
 File check
-Finance check
 Home
 KN
 Khalid Al Nuaimi
@@ -15174,7 +15193,6 @@ MubinFlow demo: fictional data
 Nothing is matched from an amount alone, and a line is used once. The payroll reconciliation is separate.
 Off-cycle
 Operations
-Other payments
 Overview
 PB-0001
 Paid batches against your account statement lines. A line confirms a batch when its amount is the batch total and its text carries the batch reference.
@@ -15210,78 +15228,6 @@ What-if
 [aria-label] Sections
 [aria-label] Supplier payables
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
-[title] Hide amounts
-[title] Messages
-[title] Notifications, 14 unread
-[title] Search people and actions
-[title] Switch to dark theme
-⌘K
-## #/pay-run/check
-, General manager
-27 October 2026 at 09:30
-27 October 2026 at 09:38
-6 checks are not reviewed yet.
-908,430.94
-933,730.94
-AED
-AED 908,430.94
-AED 933,730.94
-Bank reconciliation
-Bonus runs
-Branch pay
-Checked by Finance
-Checks before pay
-Fatima Al Ketbi
-File check
-Finance check
-Finance check of the pay run
-Finance manager
-General manager
-HR manager
-HR prepared the October 2026 run. Finance checks the totals, then the General Manager gives the final sign-off.
-Home
-In the file, 30 people
-KN
-Karim Saade
-Khalid Al Nuaimi
-MubinFlow demo: fictional data
-Net pay to 31 people
-Not yet
-Off-cycle
-Open the pay run
-Operations
-Other payments
-Past runs
-Pay
-Pay run
-People
-Prepared by HR
-Recurring charges
-Reports
-Salary file
-Salary file list
-Search
-Search people and actions
-Setup
-Sign-off
-Signed in as
-Supplier bills
-Supplier payments
-Supplier statement check
-Suppliers
-The run is already checked.
-Waiting for the General Manager
-What you are checking
-What-if
-[aria-label] Hide amounts
-[aria-label] In this group
-[aria-label] Messages
-[aria-label] MubinFlow
-[aria-label] Notifications, 14 unread
-[aria-label] Sections
-[aria-label] Switch to dark theme
-[aria-label] Who signs off the pay run
 [title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
@@ -16172,7 +16118,7 @@ Setup
 Signed in as
 Site
 Sites and areas
-Staff clock in from their phone inside a site's area. Outside every site, the punch waits for HR. Example sites and radii. Your location is never read: you choose where you are.
+Staff check in from their phone inside a site's area. Outside every site, the punch waits for HR. Example sites and radii. Your location is never read: you choose where you are.
 Staff: 22
 Staff: 4
 Status
@@ -21023,7 +20969,6 @@ Checks before pay
 Debits that say ACCOUNT MAINTENANCE FEE are bank charges
 Fictional demo data. Rules as we read them.
 File check
-Finance check
 HR loads the statement.
 Home
 How lines are matched
@@ -21036,7 +20981,6 @@ MubinFlow demo: fictional data
 October 2026
 Off-cycle
 Operations
-Other payments
 Past runs
 Pay
 Pay run
@@ -25900,6 +25844,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay settings
 People
 Person Department Overtime in October Before After Difference
 Planned change to overtime pay from the November 2026 run (hypothetical, for demonstration)
@@ -26458,6 +26403,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay settings
 People
 Probation is at most six months. From the law
 Probation, at most
@@ -26541,6 +26487,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay settings
 Pension, court debt, overpayment, violation, damage, scheme, loan
 People
 Recovering an overpayment
@@ -26630,6 +26577,7 @@ Pay exclusions
 Pay groups
 Pay intelligence settings
 Pay run date
+Pay settings
 Payday, 30 Oct
 People
 Previous
@@ -26699,6 +26647,7 @@ Pay exclusions
 Pay for someone with no bank account stays out of the file until an IBAN is entered.
 Pay groups
 Pay intelligence settings
+Pay settings
 People
 People in this month's file
 Reports
@@ -27300,6 +27249,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay settings
 Pension
 Pension for UAE nationals employed in Abu Dhabi may fall under the Abu Dhabi pension fund rather than the federal fund; the rate must be confirmed with the fund before payroll. Not included in this figure.
 People
@@ -27370,6 +27320,7 @@ Last punch today at 17:21
 Last punch today at 17:34
 Leave
 MubinFlow demo: fictional data
+Office staff's time comes from punches sent by the client's own biometric attendance system, connected for each client. This list shows what has arrived; punches that match no one wait to be matched. Check in and check out in the app is for people who work from home.
 Operations
 Pay
 People
@@ -27382,7 +27333,6 @@ Search
 Search people and actions
 Setup
 Signed in as
-The clocks and phones that send punches in. Punches that match no one wait to be matched on the attendance screens.
 To match
 Today
 Where
@@ -27767,7 +27717,6 @@ Deductions
 Download
 Download PDF
 File check
-Finance check
 General manager signs off Wed 28 October
 Gross pay
 HR consolidates Tue 27 October
@@ -27788,7 +27737,6 @@ Off-cycle
 One file goes to the bank. Here is who is in it, under the branch they belong to. The branch totals add up to the file total, and the people held out add up to the held amount.
 Open shifts and swaps
 Operations
-Other payments
 Past runs
 Patterns and rules
 Pay

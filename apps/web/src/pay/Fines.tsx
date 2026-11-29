@@ -1,4 +1,5 @@
 import { personOf } from "../demo/derive";
+import { useGoesIntoText } from "../hrflags/GoesInto";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
@@ -33,11 +34,12 @@ function FineRow(p: { f: FineView }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const d = state.fineDecisions[p.f.id];
+  const goes = useGoesIntoText();
   const decide = (choice: FineChoice) => (): void => {
     dispatch({ type: "fine-decide", id: p.f.id, decision: { choice,
       by: personOf(data, state.role), on: data.payCalendar().asOf } });
     toast.show(choice === "bank" ? "Noted: the company pays this fine"
-      : "Noted: to recover from the employee",
+      : `Noted: to recover from the employee. ${goes}`,
     () => dispatch({ type: "fine-undo", id: p.f.id }));
   };
   return (
@@ -95,15 +97,17 @@ function FinePage(p: { f: FineView }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const d = state.fineDecisions[f.id];
+  const goes = useGoesIntoText();
   const decide = (choice: FineChoice): void => {
     dispatch({ type: "fine-decide", id: f.id, decision: { choice,
       by: personOf(data, state.role), on: data.payCalendar().asOf } });
     toast.show(choice === "bank" ? "Noted: the company pays this fine"
-      : "Noted: to recover from the employee",
+      : `Noted: to recover from the employee. ${goes}`,
     () => dispatch({ type: "fine-undo", id: f.id }));
   };
   return (
-    <RecordTabs title={f.name} lede={`${f.offence}, ${f.date}`}
+    <RecordTabs title={f.name} lede={`${f.offence}, ${f.date}` +
+        (d?.choice === "recover" ? `. ${goes}` : "")}
       back={{ label: "Traffic fines", href: LIST }}
       actions={d === undefined ? (
         <>

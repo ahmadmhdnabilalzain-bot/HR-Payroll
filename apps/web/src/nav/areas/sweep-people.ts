@@ -80,7 +80,7 @@ export const AREAS: readonly Area[] = [
     label: { en: "My time card", ar: "بطاقة دوامي" }, status: "live",
     archetype: "FA", roles: [...STAFF, ...HR_GM], route: mine("timecard"),
     count: fixesWaiting,
-    keywords: "E09 my time card clock in out correct attendance late" },
+    keywords: "E09 my time card check in out correct attendance late" },
   { id: "me.kpis", section: "me", group: "mine",
     label: { en: "My KPIs", ar: "مؤشراتي" }, status: "live",
     archetype: "LF", roles: STAFF, route: mine("kpis"),

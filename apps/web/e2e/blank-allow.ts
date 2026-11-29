@@ -30,8 +30,8 @@ const OWN_PAGE = ["accountant", "auditor_readonly", "branch_manager",
 export const ALLOW: readonly Allow[] = [
   // A person's own "ask" lists: clear until the person asks.
   { key: "#/me/clock", seats: [...OWN_PAGE, "employee"],
-    why: "The clock card for a person who has not clocked in yet today; " +
-      "it fills with the first clock-in." },
+    why: "The clock card for a person who has not checked in yet today; " +
+      "it fills with the first check-in." },
   { key: "#/me/report-incident", seats: [...OWN_PAGE, "employee"],
     why: "A person who has reported no incident: all clear is the good " +
       "state, and the button starts a report." },
@@ -69,7 +69,7 @@ export const ALLOW: readonly Allow[] = [
       "before HR does it." },
   { key: "#/time-off/clock-log", seats: ["branch_manager", "gm", "manager"],
     why: "Today's phone clock-ins in the viewer's scope; they appear as " +
-      "people clock in during the demo." },
+      "people check in during the demo." },
   { key: "#/people/papers/pro",
     seats: ["gm", "hr", "office_admin", "pro_coordinator"],
     why: "A PRO case starts when HR shares a paper; none is shared " +

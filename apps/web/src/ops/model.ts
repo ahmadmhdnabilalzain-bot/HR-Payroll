@@ -91,7 +91,7 @@ export const swappable = (c: ScheduleCellRow, asOf: string): boolean =>
 export type Presence = "present" | "late" | "absent" | "leave" |
   "remote" | "not-yet";
 
-/** The clock-in overlay (clock/model.ts): a person's live row, or null
+/** The check-in overlay (clock/model.ts): a person's live row, or null
  * when the seeded record stands. */
 export type LiveOf = (id: string) => { presence: "present" | "late" |
   "absent" | "not-yet"; clockIn: string | null; lateMinutes: number } |
@@ -167,7 +167,7 @@ export function exceptionsToday(t: TimeData, rows: PresenceRow[],
     }
     if (r.presence === "absent") {
       out.push({ id: `absent-${r.id}`, kind: "absent", employeeId: r.id,
-        page: ["register", r.id], detail: "No clock-in and no leave " +
+        page: ["register", r.id], detail: "No check-in and no leave " +
           "booked", ...itemOf(alertOf("missing", r.id)) });
     }
   }

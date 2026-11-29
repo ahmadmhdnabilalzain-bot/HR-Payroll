@@ -18,7 +18,7 @@ export const absence = {
   hrDecides: "HR decides what the day is.",
   decide: "What happened",
   unexplainedTitle: "Unexplained absence today",
-  unexplainedLede: "Due to work, no clock-in, no leave and no message " +
+  unexplainedLede: "Due to work, no check-in, no leave and no message " +
     "after {cutoff}. HR decides what the day is; pay follows.",
   unexplainedNone: "Nobody is unexplained today. The check runs after " +
     "{cutoff}; move the demo clock on the Clock card to try it.",
@@ -103,6 +103,24 @@ export const absence = {
   fMatFull: "Maternity leave on full pay (days)",
   fMatHalf: "Maternity leave on half pay (days)",
   lawSays: "The law: {n}",
+  ownDefault: "Default: {n}",
+  fStandard: "Standard working day (hours)",
+  fBreak: "Break (minutes)",
+  fHalfDay: "Half day length (hours)",
+  fHalfMin: "Fewest hours that count as a half day",
+  fUnjust: "Days of pay for each unjustified absent day",
+  justifyTitle: "Record a justification",
+  justifyLede: "An unauthorised absence stays unpaid and red beside the " +
+    "name until HR records what it was.",
+  justifyKind: "It was",
+  justifyText: "Justification (HR only)",
+  justifySave: "Record justification",
+  justifySaved: "Justification recorded. The flag is cleared.",
+  unjustDays: { one: "Not paid: {count} day, {pay} of pay each.",
+    other: "Not paid: {count} days, {pay} of pay each." },
+  unjustPolicy: "Company policy: {n} days of pay for each unjustified " +
+    "absent day. The amount shown is the one worked out for one day; " +
+    "the pay computation does not apply a higher number yet.",
   policySave: "Save a new version",
   policySaved: "Policy saved as a new version.",
   policyNone: "No company values yet: the law's apply.",

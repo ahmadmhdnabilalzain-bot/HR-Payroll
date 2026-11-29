@@ -21,6 +21,7 @@ import { SeeChanged } from "../netchange/SeeChanged";
 import { SheetToggle } from "../grid/SheetPage";
 import { RunSheet } from "../grid/sheets/RunSheet";
 import { NotPaidInFull } from "../absence/PayImpact";
+import { FlagPanel } from "../hrflags/Panel";
 import { NextRunPanel } from "../payfx/NextRun";
 import s from "./PayRun.module.css";
 
@@ -62,6 +63,8 @@ export function ReviewStep() {
           <p className={s.stepSub}>{t("payrun.reviewSub", { month })}</p>
         </div>
       </div>
+      <FlagPanel kinds={["no-account", "invalid-account"]}
+        title={t("flags.accountPanel")} />
       <dl className={s.totals}>
         <div className={`${s.total} ${s.totalLead}`}>
           <dt>{t("payrun.net")}</dt>

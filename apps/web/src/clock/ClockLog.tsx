@@ -12,8 +12,8 @@ import { mayOpenPhoto, todayOf } from "./model";
 import s from "./clock.module.css";
 
 const MODES: [CaptureMode, string][] = [["off", "Off"],
-  ["photo", "Photo at clock-in and clock-out"],
-  ["photo+location", "Photo and location at clock-in and clock-out"]];
+  ["photo", "Photo at check-in and clock-out"],
+  ["photo+location", "Photo and location at check-in and clock-out"]];
 const ACCESS: [PhotoAccess, string][] = [["hr", "HR only"],
   ["hr-gm", "HR and the General manager"],
   ["hr-manager", "HR and the line manager"]];
@@ -40,10 +40,10 @@ function Settings() {
   };
   return (
     <section className={s.card} aria-labelledby="clk-set">
-      <h2 id="clk-set" className={s.title}>Clock-in capture (tenant setting)
+      <h2 id="clk-set" className={s.title}>Check-in capture (tenant setting)
       </h2>
       <p className={s.muted}>New companies start with this off. Each
-        person agrees first, and can clock in without it.</p>
+        person agrees first, and can check in without it.</p>
       <label className={s.field}>Capture
         <select value={mode} onChange={(e) =>
           setMode(e.target.value as CaptureMode)}>

@@ -36,7 +36,8 @@ export default defineModule({
   slices: () => [
     slice<AbsenceAction>({ id: "absence", initial: ABSENCE_INITIAL,
       types: { "absence-record": true, "absence-void": true,
-        "absence-proof": true, "absence-keep-open": true,
+        "absence-justify": true, "absence-proof": true,
+        "absence-keep-open": true,
         "absence-policy": true, "absence-settings": true,
         "absence-call": true },
       reduce: reduceAbsence }),
