@@ -215,6 +215,12 @@ import {
   type ItSlice,
 } from "./it-state";
 import {
+  FLEET_INITIAL,
+  reduceFleet,
+  type FleetAction,
+  type FleetSlice,
+} from "./fleet-state";
+import {
   reduceTasks,
   TASKS_INITIAL,
   type TasksAction,
@@ -240,7 +246,8 @@ export type Role = "hr" | "gm" | "manager" | "employee" | "it";
 /** "s": a section's own page of areas (`#/s/people`, the phone tab);
  * "me": the employee's own pages (payslips, documents, leave...). */
 export type Section = "home" | "pay-run" | "people" | "time-off" |
-  "reports" | "setup" | "s" | "me" | "item" | "messages" | "it";
+  "reports" | "setup" | "s" | "me" | "item" | "messages" | "it" |
+  "fleet";
 
 export type Verdict = "approve" | "decline";
 
@@ -256,7 +263,7 @@ export interface DemoState
     SandboxSlice, ReferralSlice, AuditorSlice, FinishSlice, EsignSlice,
     BonusSlice, CommissionSlice, ChecksSlice, HiringSlice,
     PoliciesSlice, AsksSlice, TasksSlice, MessagesSlice,
-    ExpirySlice, ReconSlice, ItSlice {
+    ExpirySlice, ReconSlice, ItSlice, FleetSlice {
   role: Role;
   /** Someone picked a person on the sign-in screen (demo/sign-in.ts). */
   signedIn: boolean;
@@ -330,6 +337,7 @@ export type Action =
   | ExpiryAction
   | ReconAction
   | ItAction
+  | FleetAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
   | { type: "notes-read"; ids: string[] }
@@ -367,6 +375,7 @@ export const INITIAL: DemoState = {
   ...EXPIRY_INITIAL,
   ...RECON_INITIAL,
   ...IT_INITIAL,
+  ...FLEET_INITIAL,
   tasksDone: [], notesRead: [],
 };
 
@@ -597,6 +606,8 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "recon-unsign": return reduceRecon(s, a);
     case "it-log":
     case "it-unlog": return reduceIt(s, a);
+    case "fleet-log":
+    case "fleet-unlog": return reduceFleet(s, a);
   }
 }
 

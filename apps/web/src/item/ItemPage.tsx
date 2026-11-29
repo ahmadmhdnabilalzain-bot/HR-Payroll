@@ -94,7 +94,7 @@ function View({ m }: { m: ItemModel }) {
                 {sinceWords(m.since.iso, data.people.asOf)}.</p>
             </Block>
           )}
-          <Block id="fix" title="How to fix it">
+          <Block id="fix" title={m.fixTitle ?? "How to fix it"}>
             {m.how.length > 0 && (
               <ol className={s.how}>
                 {m.how.map((x) => <li key={x}>{mask(x)}</li>)}

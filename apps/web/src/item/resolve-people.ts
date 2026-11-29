@@ -32,6 +32,10 @@ const PAPER_WHY: Record<string, string> = {
     "the person's own embassy, which takes the longest.",
   "medical-insurance": "Cover that has ended leaves the person without " +
     "medical insurance until it is renewed.",
+  "vehicle-registration": "A car with an ended registration cannot be " +
+    "driven on the road, and the person holding it cannot use it.",
+  "vehicle-insurance": "A car has to be insured with a licensed insurer " +
+    "to be licensed or renewed; without it the car stays off the road.",
 };
 
 const PAPER_HOW = ["Start the renewal: a task goes to HR and the person " +

@@ -314,13 +314,15 @@ export const REFUSAL_TEXT: Record<AssignRefusal, string> = {
  * May a car be given to a person on a day? Null when yes, else why not.
  * The one reading of the rule: the screen and the derivation both call it.
  */
-export function assignRefusal(args: {
+export interface AssignCheck {
   status: VehicleStatus;
   holder: FleetAssignment | null;
   personCar: FleetAssignment | null;
   licence: DrivingLicence | null;
   on: string;
-}): AssignRefusal | null {
+}
+
+export function assignRefusal(args: AssignCheck): AssignRefusal | null {
   if (args.status !== "in-service") return "not-in-service";
   if (args.holder !== null) return "already-held";
   if (args.personCar !== null) return "person-has-car";

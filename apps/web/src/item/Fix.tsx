@@ -7,6 +7,7 @@ import { personFor } from "../demo/time-off";
 import { IbanForm } from "../home/IbanForm";
 import { useIbanFlight } from "../home/useIbanFlight";
 import { useSaveIban } from "../home/useSaveIban";
+import { FleetFix } from "../fleet/FleetFix";
 import { DoneButton } from "../ops/TaskParts";
 import { RowAction } from "../people/expiry/Expiring";
 import { RowDecision } from "../ui/templates/RowDecision";
@@ -36,6 +37,7 @@ export function FixPanel(p: { m: ItemModel }) {
     case "check": return <CheckFix f={f} />;
     case "task": return <div className={s.row}><DoneButton task={f.task} />
     </div>;
+    case "fleet": return <FleetFix f={f} />;
     case "steps": return null;
   }
 }

@@ -43,6 +43,8 @@ const EXPIRY_KEY: Record<string, string> = {
   "residence-visa": "visa-expiry", "labour-card": "visa-expiry",
   "emirates-id": "emirates-id-expiry", passport: "passport-expiry",
   "medical-insurance": "insurance-expiry",
+  "vehicle-registration": "vehicle-papers",
+  "vehicle-insurance": "vehicle-papers",
 };
 
 export const expiryKey = (kind: string): string | null =>

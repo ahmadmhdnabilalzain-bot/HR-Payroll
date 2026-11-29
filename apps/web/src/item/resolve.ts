@@ -1,3 +1,4 @@
+import { fine, reminder, vehicle } from "../fleet/resolve";
 import { mayView } from "./access";
 import type { ItemKind } from "./href";
 import { anomaly, approvalKind, decision, payIssue } from "./resolve-pay";
@@ -12,6 +13,7 @@ const RESOLVERS: Record<ItemKind, Resolver> = {
   "hiring-request": hiringRequest, leave: approvalKind("leave", "leave"),
   expense: approvalKind("expense", "expense"),
   overtime: approvalKind("overtime", "overtime"),
+  vehicle, fine, "fleet-reminder": reminder,
   // A document is a paper with an end date: the same record.
   document: (c, id) => {
     const m = expiry(c, id);

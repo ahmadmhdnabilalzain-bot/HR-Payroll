@@ -23,6 +23,7 @@ export type Fix =
   | { kind: "gov"; letter: GovView }
   | { kind: "check"; id: string; personId: string }
   | { kind: "task"; task: TaskView }
+  | { kind: "fleet"; of: "vehicle" | "fine" | "reminder"; id: string }
   | { kind: "steps" };
 
 export interface Fact {
@@ -57,6 +58,8 @@ export interface ItemModel {
   /** Steps in plain words: how to fix it. */
   how: string[];
   fix: Fix;
+  /** The title of the fix block, where "How to fix it" does not fit. */
+  fixTitle?: string;
   record: { href: string; label: string } | null;
   /** Pay items: the IT role never sees them. */
   pay: boolean;

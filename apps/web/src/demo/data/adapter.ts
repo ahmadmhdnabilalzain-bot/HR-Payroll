@@ -29,6 +29,7 @@ import { adaptExpiry } from "./expiry";
 import { adaptPolicies } from "./policies";
 import { adaptSigning } from "./signing";
 import { adaptIt } from "./it";
+import { adaptFleet } from "./fleet";
 import { adaptGrades } from "./grades";
 import { adaptMessages } from "./messages";
 import { adaptRecon } from "./recon";
@@ -160,6 +161,7 @@ export function adapt(c: DemoCompany): DemoData {
     policies: adaptPolicies(),
     signing: adaptSigning(c),
     it: adaptIt(c),
+    fleet: adaptFleet(c),
     board: adaptBoard(c),
     grades: adaptGrades(c),
     messages: adaptMessages(c),
