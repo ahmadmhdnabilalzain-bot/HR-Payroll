@@ -123,6 +123,9 @@ export const resign = {
   flagSettleTitle: "The settlement is not worked out",
   flagSettleText: "No settlement has been worked out for this person " +
     "yet. HR adds it from the last working day.",
+  howNotice: "Your last working day follows your notice period: {days} " +
+    "days, ending {day}.",
+  howWithdraw: "You can withdraw it until someone has decided on it.",
   noSteps: "The leaving checklist and the settlement are not set up " +
     "for this person yet.",
   pdfTitle: "Resignation letter",

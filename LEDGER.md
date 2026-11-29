@@ -2966,3 +2966,21 @@ registered through the kernel; no data file touched).
   Arabic letter prints as "?" in the PDF. Hiding amounts and IT are
   unaffected (a resignation carries no pay). No grade rule for the
   General manager's sign-off beyond the reporting line.
+- Tests. `tests/unit/resign.test.ts` (27: the notice date on the demo's
+  own today, the chain for all five personas, the state machine, every
+  place it shows, the HR-recorded ending, the letter, and the untouched
+  story: net 933,730.94, gross 938,680.94, file 908,430.94 with
+  25,300.00 held, Oct vs Sep -19,669.06, settlement 191,702.27, HR
+  waiting 4, also with a resignation in flight) and
+  `tests/unit/resign-render.test.tsx` (7: the form, Edit and Reset to
+  template, the confirmation, the kept text, the buttons by person).
+  `e2e/resign.spec.ts` walks employee (edited letter), manager, HR,
+  exit flow, endings, profile, bell, audit and the PDF (one worker, one
+  browser, trace off). Registry and ratchet files updated by their own
+  rules: `kernel-registry.test.ts` ADDED lists, `tenants-three.test.tsx`
+  (one more tile that belongs to no tenant flag), `e2e/leak-routes.d`
+  and `.t`, and the HR and General manager golden text (additions
+  only: the new page and card). Known and not mine: `arabic-parity`
+  fails on `payrun.joinersSub` (from 24ao), and the other tenants'
+  "every link opens a page" shard for `resign` meets the same `#/doc`
+  crash that their `me` shard already meets (`?tenant=najma`).

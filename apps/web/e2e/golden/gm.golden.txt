@@ -1651,6 +1651,7 @@ Fictional demo data. Rules as we read them.
 Find a screen
 For a bank: your job, joining date and salary.
 For an embassy, with your passport and job.
+Give notice and send your resignation letter.
 Goes to Fatima Al Ketbi (only above class A), then Vikram Rao · about 2 working days
 Goes to Fatima Al Ketbi (only above class A), then Vikram Rao · about 3 working days
 Goes to Fatima Al Ketbi · about 1 working day
@@ -1664,6 +1665,7 @@ IT and equipment
 KN
 Khalid Al Nuaimi
 Leave or letter?
+Leaving the company
 Letters
 Letters and requests. Your details are already filled in; you choose what it is for. Each one goes to the people who sign it, in order.
 MubinFlow demo: fictional data
@@ -1684,6 +1686,7 @@ Ready: download
 Replace faulty equipment
 Reports
 Request something
+Resignation
 Salary certificate
 Search
 Search people and actions
@@ -1695,6 +1698,7 @@ That you work here, with your job and joining date.
 The company has no objection, for the purpose you pick.
 Visa or embassy letter
 Your job and how long you have worked here.
+Your manager signs off, then HR accepts.
 Your monthly salary and job, for a bank or landlord.
 Your name and Emirates ID with the company address.
 Your requests
@@ -2227,6 +2231,7 @@ Read from: the names and keywords of the screens your seat can open, and the com
 Renew a visa
 Reports
 Request something
+Resignation
 Say what you want to do, in a few words. The page points to the screens that fit.
 Search
 Search people and actions
@@ -2707,6 +2712,7 @@ Raise a concern
 Read from: your words, the leave types open to you, your balance, the requests you already have, the company's calendar and who decides your requests. It reads dates and leave words only, keeps nothing, and guesses nothing it can say it does not know. Sending adds a waiting request exactly as the request form does. Leave only; for letters, use "Leave or letter?".
 Reports
 Request something
+Resignation
 Search
 Search people and actions
 Setup
@@ -2876,6 +2882,7 @@ Policy answers
 Raise a concern
 Reports
 Request something
+Resignation
 Search
 Search people and actions
 Setup
@@ -8030,6 +8037,7 @@ Probation policy
 Raise a concern
 Reports
 Request something
+Resignation
 Search
 Search people and actions
 Setup
@@ -23248,6 +23256,46 @@ e2851321...a8c2
 e3986c26...02df
 f1560509...f338
 f6d7eca9...24d8
+⌘K
+## #/resign
+, General manager
+Fictional demo data. Rules as we read them.
+Find a screen
+Home
+KN
+Khalid Al Nuaimi
+Leave or letter?
+MubinFlow demo: fictional data
+No resignations to show. Anyone on the staff list can send one.
+Operations
+Paste a request
+Pay
+People
+Policy answers
+Raise a concern
+Reports
+Request something
+Resign
+Resignation
+Resignations
+Resignations sent, waiting for a decision, and on record.
+Search
+Search people and actions
+Setup
+Signed in as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Search people and actions
+[title] Switch to dark theme
 ⌘K
 ## #/pay-run/commission
 , General manager

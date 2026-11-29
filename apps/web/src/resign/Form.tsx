@@ -33,7 +33,15 @@ export function ResignForm() {
   const back = { label: t("resign.listTitle"), href: hrefOf("resign") };
   const block = startBlock(data, state, me);
   const notice = noticeFor(data, me, today, t);
-  if (who === null) return null;
+  if (who === null) {
+    return (
+      <section className={`${s.page} ${s.frame}`}>
+        <PageHead title={t("resign.formTitle")} back={back} />
+        <p className={s.note} role="status">{t("resign.noticeNoRecord")}</p>
+        <PageFoot />
+      </section>
+    );
+  }
   if (block !== null || !notice.ok) {
     const own = rowsOf(data, state).find((r) => r.employeeId === me);
     return (
