@@ -21,6 +21,14 @@ import { ctx, d, start, t } from "../helpers/desk";
  */
 const ideas = (): string[] => deskPages().map((p) => p.id);
 
+/** Pages that open for any working seat, the IT manager included: they
+ * show the person's own records, no one else's and no pay. Every other
+ * page names people or pay and is closed to IT. Append only. */
+const OPEN_TO_IT = ["trees", "dates", "paste", "concierge", "safety",
+  "week", "access"];
+/** Pages a read-only seat may open (none shows people or pay). */
+const OPEN_TO_READ_ONLY = ["trees", "dates"];
+
 const tenant = (sector: "bank" | "insurer" | "sme", client: Layer = {})
   : TenantConfig => resolveSector(sector, client);
 
@@ -108,9 +116,12 @@ describe("the page contract", () => {
       const it_ = ctx(start("it")).viewer;
       const ro = ctx({ ...start("gm"), readOnly: true }).viewer;
       for (const p of deskPages()) {
-        if (["trees", "dates"].includes(p.path)) continue;
-        expect(p.mayOpen(it_), `${p.id} it`).toBe(false);
-        expect(p.mayOpen(ro), `${p.id} read-only`).toBe(false);
+        if (!OPEN_TO_IT.includes(p.path)) {
+          expect(p.mayOpen(it_), `${p.id} it`).toBe(false);
+        }
+        if (!OPEN_TO_READ_ONLY.includes(p.path)) {
+          expect(p.mayOpen(ro), `${p.id} read-only`).toBe(false);
+        }
       }
     });
   it("an item id is `<path>.<ref>` and nothing else", () => {
