@@ -1369,3 +1369,42 @@ a bot that logs in to ICP, GDRFA, MOHRE or free-zone portals (their terms and
 logins are the PRO's; the product prepares the full case package and checklist,
 the PRO files it).
 Every item needs spec, legal check and data note before done.
+
+### 24k. Fifth list of ideas (owner, 29 Nov): rulings
+
+Build on internal data: recruitment-agency tracker (inside recruiting:
+candidates submitted by agency, guarantee period from the contract, resignation
+inside it holds the agency's payables and opens a credit-note or replacement
+task; amounts from the signed agreement); outsourced-vendor SLA verifier
+(contracted staff checked in by QR at the premises, missed hours shown against
+the vendor's invoice as a proposed deduction for finance sign-off); fuel
+and maintenance anomaly detector (inside fleet: fuel lines against leave and
+travel records; flags only); decision post-mortem log (expected outcome
+recorded with the decision, checked after the review date; shown as learning
+data for leadership, not a ranking of managers); relocation soft-landing
+timeline for new hires (tasks, dates and PRO steps in one checklist; the
+vendors are the company's); career lattice from grades and role profiles, with
+a gratuity and savings projection that uses the engine's gratuity rules and
+labels every figure an estimate; investor and board data room (a live,
+permissioned index of contracts, vesting records, gratuity liability and
+payroll evidence with an access log; "certificates" wording avoided);
+ESG workforce report (gender pay parity, Emiratisation and diversity from the
+HR data; commuting emissions from declared home area and remote days, method
+shown); whistleblower channel built as its own anonymous service: no IP or
+session logging, the reporter holds a case key, HR and an independent
+reviewer reply through it, and the design is reviewed by security before it is
+called anonymous (real anonymity needs the backend; the demo shows the flow
+and says so); knowledge capture at exit (structured questions the leaver
+answers in writing or by voice with consent, stored in a searchable wiki
+the company owns; an AI interviewer only with consent and no secrets or
+passwords collected, credentials are rotated by IT).
+Connector-dependent (design the port, build when accounts exist): temp-worker
+dispatch (licensed staffing agencies only; dispatch to compliant workers and
+settlement need the MOHRE position checked first); building systems and energy
+(BMS, access control, door controllers for lone-worker alerts); duplicate-work
+radar across Notion and Jira.
+Not as written: wearable and health-trend data used by the employer (health
+data is sensitive under PDPL; the employer sees only aggregate, opt-in
+programme results, never individual trends, and never for pay or employment
+decisions); a model that decides which teams are "biased" from outcomes.
+Every item needs spec, legal check and data note before done.
