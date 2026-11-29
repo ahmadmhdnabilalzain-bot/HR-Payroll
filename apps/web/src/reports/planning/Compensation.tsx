@@ -9,7 +9,7 @@ import {
   type PlanItem,
   type PlanProposal,
 } from "../../demo/planning-state";
-import { formatDate, formatMoney } from "../../i18n/format";
+import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
@@ -35,7 +35,7 @@ export function CompensationScreen() {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const mc = useMakerChecker();
-  const { signed: plus } = useMoney();
+  const { signed: plus, m: money } = useMoney();
   const [open, setOpen] = useState(false);
   const [sheet, setSheet] = useState(false);
   const done = signedOffIds(state);
@@ -179,7 +179,7 @@ export function CompensationScreen() {
           aria-label="Pools by department">
         <table className={s.pools}>
           <caption className={s.basis}>Pools by department, in steps of{" "}
-            {formatMoney(m.step, lang)} a month</caption>
+            {money(m.step)} a month</caption>
           <thead>
             <tr>
               <th scope="col">Department</th>
@@ -198,11 +198,11 @@ export function CompensationScreen() {
                 <tr key={p.departmentId}>
                   <th scope="row">{p.departmentText}</th>
                   <td data-end="true">{p.eligible}</td>
-                  <td data-end="true">{formatMoney(p.pool, lang)}</td>
+                  <td data-end="true">{money(p.pool)}</td>
                   <td data-end="true">
-                    {formatMoney(stepFils(m.step, used), lang)}</td>
+                    {money(stepFils(m.step, used))}</td>
                   <td data-end="true">
-                    {formatMoney(stepFils(m.step, p.poolSteps - used), lang)}
+                    {money(stepFils(m.step, p.poolSteps - used))}
                   </td>
                 </tr>
               );
@@ -243,13 +243,13 @@ export function CompensationScreen() {
                 label: `${r.name}, up to ${r.allowedSteps} ` +
                   `${r.allowedSteps === 1 ? "step" : "steps"}` })) },
             { key: "steps", label: "Steps of " +
-              formatMoney(m.step, lang) + " a month", kind: "select",
+              money(m.step) + " a month", kind: "select",
             required: true, initial: "1",
             help: "0 clears a proposal. The guideline and the pool " +
               "are checked when you send it.",
             options: options.map((n) => ({ value: String(n),
               label: n === 0 ? "None" : `${n} ${n === 1 ? "step"
-                : "steps"}, ${formatMoney(stepFils(m.step, n), lang)}` })) },
+                : "steps"}, ${money(stepFils(m.step, n))}` })) },
           ]} />
       )}
     </>

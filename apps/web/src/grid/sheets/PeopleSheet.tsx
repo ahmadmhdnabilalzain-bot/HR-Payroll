@@ -9,6 +9,7 @@ import { amountsHidden } from "../../ui/mask";
 import { EditableGrid, type GridCol, type SaveResult } from "../EditableGrid";
 import type { Change } from "../model";
 import { DensityButton, SheetPage } from "../SheetPage";
+import { IssuedNote, useFileIssued } from "../../payrun/flow/IssuedNote";
 import { IBAN_KEY, ibanProblem, saveIbans, undoIbans } from "./shared";
 import type { ReactNode } from "react";
 
@@ -26,6 +27,7 @@ export function PeopleSheet(p: { rows: Person[]; back: ReactNode }) {
   const { lang } = useLocale();
   const { data, state, dispatch, source } = useDemo();
   const hr = state.role === "hr";
+  const issued = useFileIssued();
   const hidden = amountsHidden(state);
   const noPay = state.role === "it";
   const missing = useMemo(() => new Set(openIssues(data, state)
@@ -62,7 +64,7 @@ export function PeopleSheet(p: { rows: Person[]; back: ReactNode }) {
     ...(noPay ? [] : [{ key: IBAN_KEY, label: "Bank account (IBAN)",
       min: 210, grow: 1.4, sensitive: true,
       text: (x: Person) => missing.has(x.id) ? "" : x.ibanMasked ?? "",
-      editable: (x: Person) => hr && missing.has(x.id),
+      editable: (x: Person) => hr && !issued && missing.has(x.id),
       show: (x: Person, t: string) => t !== "" ? t : missing.has(x.id)
         ? "Missing: type it here" : "",
       check: (x: Person, t: string) => ibanProblem(source, state, lang,
@@ -122,6 +124,7 @@ export function PeopleSheet(p: { rows: Person[]; back: ReactNode }) {
         the fields an action can change today; every other cell is read
         only."
       back={p.back}>
+      {issued && hr && !noPay && <IssuedNote />}
       <EditableGrid label="People" rows={p.rows} rowId={(x) => x.id}
         rowName={(x) => x.name[lang]} cols={cols} masked={hidden}
         readOnly={state.readOnly} checkAll={checkAll} onSave={onSave}

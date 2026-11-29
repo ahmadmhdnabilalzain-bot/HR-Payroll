@@ -28,7 +28,7 @@ describe("audit diff", () => {
     expect(d!.old).toEqual({ text: "None on file" });
   });
 
-  it("a sign-off is Approved by, with from and to", () => {
+  it("a sign-off is Signed off by, with from and to", () => {
     const state = base({ planBatches: [{ id: "plan-batch-1", by: "emp-001",
       role: "gm", on: "2026-10-27", items: [{ employeeId: "emp-005",
         name: "n", departmentId: "d", departmentText: "D", steps: 1,
@@ -37,7 +37,7 @@ describe("audit diff", () => {
       actorId: "emp-001", on: "2026-10-27",
       subject: { kind: "plan", id: "pay-plan", label: "p" }, summary: "s" }] });
     const [d] = diffsFor(input(state));
-    expect(d!.byWord).toBe("Approved by");
+    expect(d!.byWord).toBe("Signed off by");
     expect(d!.old).toEqual({ fils: 1000000n });
     expect(d!.now).toEqual({ fils: 1050000n });
     expect(d!.at).toBe("t0");

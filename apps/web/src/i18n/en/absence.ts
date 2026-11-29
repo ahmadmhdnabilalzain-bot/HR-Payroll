@@ -138,6 +138,7 @@ export const absence = {
   npfLede: "Everyone whose pay in this run is below their full month, " +
     "with the reason and the days. Open a person for the evidence.",
   npfNone: "Everyone is paid in full.",
+  npfPrivate: "The reason is shown to HR and to the person only.",
   npfNote: "Amounts are the difference to a full month, worked out by " +
     "the payroll engine. Absences recorded here after the run was " +
     "prepared are shown; the run's totals above are not recalculated.",

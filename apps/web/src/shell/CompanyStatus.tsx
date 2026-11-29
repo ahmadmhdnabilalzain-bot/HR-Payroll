@@ -11,7 +11,11 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { busBoard } from "../intel/ops/summary";
 import { okrBoard } from "../okr/summary";
 import { budgetRows } from "../people/hiring/model";
-import { expiryCounts, governmentLetterCounts } from "../people/expiry/model";
+import {
+  expiryCounts,
+  governmentLetterCounts,
+  urgentCount,
+} from "../people/expiry/model";
 import { complianceRows } from "../people/papers/model";
 import { useReportsSource } from "../reports/load";
 import { todayRows } from "../time/Today";
@@ -92,7 +96,7 @@ function Board() {
   const atRisk = goals.filter((g) => g.status === "at-risk").length;
   const okr = okrBoard(data, state);
   const bus = busBoard(data, state, time);
-  const docs = data.documents().filter((d) => d.daysLeft <= 30).length;
+  const docs = urgentCount(expiryCounts(data));
   const gm = decisionsFor(data, { ...state, role: "gm" }).length;
   const trail = reports.auditWith(state.auditAdded);
   const chain = state.auditCheck ?? trail.verify(null);

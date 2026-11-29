@@ -110,7 +110,18 @@ function without<T>(r: Record<string, T>, key: string): Record<string, T> {
   return rest;
 }
 
+/**
+ * Once the pay file is issued, an account number or a salary hold no
+ * longer edits the run, the file total or the held figure: a change is
+ * a rectification (an Other payment), never an edit of the issued run
+ * (LEDGER 24az, 24ba). The screens say so in place of the control; this
+ * keeps a stale Undo, the palette or a future screen from doing it.
+ */
+const EDITS_THE_RUN: ReadonlySet<string> = new Set(["iban", "unset-iban",
+  "salary-hold", "salary-release"]);
+
 export function reduce(s: DemoState, a: Action): DemoState {
+  if (EDITS_THE_RUN.has(a.type) && s.runFlow.file !== null) return s;
   switch (a.type) {
     case "role":
       return { ...s, role: a.role, meId: null, seatGrants: [],

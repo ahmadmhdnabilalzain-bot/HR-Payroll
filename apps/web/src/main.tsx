@@ -19,6 +19,8 @@ import { LocaleProvider } from "./i18n/LocaleProvider";
 import { SessionClockContext } from "./session/clock";
 import type { Clock } from "./session/machine";
 import { SessionReminder } from "./session/SessionReminder";
+import { showBootFailure } from "./shell/bootFailure";
+import { LoadOk, RootBoundary } from "./shell/RootBoundary";
 import { ThemeProvider } from "./theme/ThemeProvider";
 import { ToastProvider } from "./ui/Toast";
 import { startMonitor } from "./monitor/init";
@@ -40,25 +42,34 @@ const CLOCK: Clock = {
  * (src/api) stays for the real product.
  */
 void startMonitor();
-const [source] = await Promise.all([loadDemoSource(), loadRunSource(),
-  loadPayFx()]);
 
 const root = document.getElementById("root");
-if (root !== null) {
-  createRoot(root).render(
-    <StrictMode>
-      <LocaleProvider>
-        <ThemeProvider>
-          <DemoProvider source={source}>
-            <ToastProvider>
-              <SessionClockContext.Provider value={CLOCK}>
-                <App />
-                <SessionReminder />
-              </SessionClockContext.Provider>
-            </ToastProvider>
-          </DemoProvider>
-        </ThemeProvider>
-      </LocaleProvider>
-    </StrictMode>,
-  );
+try {
+  const [source] = await Promise.all([loadDemoSource(), loadRunSource(),
+    loadPayFx()]);
+  if (root !== null) {
+    // A throw React cannot hand to a boundary (the locale provider, the
+    // panel itself) ends here, not in a blank page.
+    createRoot(root, { onUncaughtError: (e) => showBootFailure(e) }).render(
+      <StrictMode>
+        <LocaleProvider>
+          <RootBoundary>
+            <ThemeProvider>
+              <DemoProvider source={source}>
+                <ToastProvider>
+                  <SessionClockContext.Provider value={CLOCK}>
+                    <App />
+                    <SessionReminder />
+                  </SessionClockContext.Provider>
+                </ToastProvider>
+              </DemoProvider>
+            </ThemeProvider>
+            <LoadOk />
+          </RootBoundary>
+        </LocaleProvider>
+      </StrictMode>,
+    );
+  }
+} catch (error) {
+  showBootFailure(error);
 }

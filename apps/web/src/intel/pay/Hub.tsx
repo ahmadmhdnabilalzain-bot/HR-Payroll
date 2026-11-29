@@ -19,7 +19,7 @@ const JOBS: readonly [Exclude<IpPage, "finding">, string][] = [
     "labelled estimate of the gratuity."],
   ["dependants", "Family visas, Emirates IDs, school allowance and air " +
     "tickets, with renewals started early."],
-  ["travel", "Per-diem and attendance for approved business trips."],
+  ["travel", "Per-diem and attendance for signed-off business trips."],
   ["settings", "The settings this module adds, with their limits."],
 ];
 

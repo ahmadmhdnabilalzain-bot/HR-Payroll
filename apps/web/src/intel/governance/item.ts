@@ -61,7 +61,7 @@ export const govItem: Resolver = (c, id) => {
       r.draft.reason}`,
     why: outsideApp(r.draft.channel) ? "The instruction came from " +
       "outside the app. A voice, video or message request is not an " +
-      "approval: the person named must approve it here." : "Money that " +
+      "sign-off: the person named must sign it off here." : "Money that " +
       "moves to a new place or outside the run needs a second person and " +
       "a second device.",
     since: { iso: r.raisedOn, word: "Asked" },

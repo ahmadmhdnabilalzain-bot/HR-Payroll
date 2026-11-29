@@ -1,6 +1,7 @@
 // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
 import { approvalBlockedBy, runApprovalId } from "../../demo/derive";
 import { personFor, requestRows } from "../../demo/time-off";
+import { expiryCounts, urgentCount } from "../../people/expiry/model";
 import type { Area, NavCtx } from "../types";
 
 /** Leave requests waiting for the viewer (HR sees every waiting one). */
@@ -30,7 +31,7 @@ export const CORE_AREAS: readonly Area[] = [
     status: "live", archetype: "LF", roles: HR_GM,
     // bb6: the one expiry screen; the count is Expired plus 30 days.
     route: { section: "people", rest: ["papers", "expiring"] },
-    count: (c) => c.data.documents().filter((d) => d.daysLeft <= 30).length,
+    count: (c) => urgentCount(expiryCounts(c.data)),
     keywords: "visa passport emirates id labour card insurance expiry" },
   { id: "time.requests", section: "time", group: "leave",
     label: { en: "Leave requests", ar: "طلبات الإجازة" }, status: "live",

@@ -12,6 +12,7 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
+    setupFiles: ["tests/helpers/clear-storage.ts"],
     include: ["tests/**/*.test.ts?(x)"],
   },
 });

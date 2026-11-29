@@ -109,4 +109,13 @@ describe("Not paid in full", () => {
     show(<NotPaidInFull />, { record: true, role: "it" });
     await waitFor(() => expect(document.body.textContent).toBe(""));
   }, SLOW);
+
+  it("the reason is HR's and the person's: the General Manager "
+    + "sees the name, not the reason", async () => {
+    show(<NotPaidInFull />, { record: true, role: "gm" });
+    await waitFor(() => expect(document.body.textContent)
+      .toContain("shown to HR and to the person only"));
+    expect(document.body.textContent).not.toContain("unpaid");
+    expect(document.body.textContent).not.toContain("hold");
+  }, SLOW);
 });

@@ -10,8 +10,9 @@ import s from "./payfx.module.css";
 
 /**
  * The decisions the next pay run carries, read from the store (24ap):
- * a signed-off expense claim, a booked correction, a signed-off bonus,
- * a loan or advance, a recovered fine. The payslips come from the
+ * a signed-off expense claim, a booked correction, a loan or advance,
+ * a recovered fine. (A bonus is an Other payment, not a payroll, and is
+ * not carried: LEDGER 24ba.) The payslips come from the
  * same engine as every other payslip (payfx/engine.ts).
  */
 export function useNextRun(): { fx: PayFx | null; items: FxItem[];
@@ -23,7 +24,7 @@ export function useNextRun(): { fx: PayFx | null; items: FxItem[];
   const { state } = useDemo();
   const items = useMemo(() => fx === null ? [] : fxItems(state, fx.ctx),
     [state.catAsks, state.askMarks, state.payRequests, state.decided,
-      state.fineDecisions, state.bonusRuns, state.leaveAdv, fx]);
+      state.fineDecisions, state.leaveAdv, fx]);
   const next = useMemo(() => fx === null ? EMPTY : fx.nextRun(items),
     [fx, items]);
   return { fx, items, next };

@@ -1,6 +1,7 @@
 import { useId, useState, type FormEvent } from "react";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
+import { IssuedNote, useFileIssued } from "../payrun/flow/IssuedNote";
 import { suggestIban } from "../autofix/iban";
 import { FixChip } from "../autofix/FixChip";
 import b from "../ui/button.module.css";
@@ -22,6 +23,7 @@ export function IbanForm(p: { employeeId: string; name: string;
   onSave(value: string): void; onCancel(): void }) {
   const { lang, t } = useLocale();
   const { source, state } = useDemo();
+  const issued = useFileIssued();
   const id = useId();
   const [value, setValue] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -32,6 +34,8 @@ export function IbanForm(p: { employeeId: string; name: string;
     if (r.ok) p.onSave(clean);
     else setError(r.reason[lang]);
   };
+  // After the file is issued the account number is a rectification.
+  if (issued) return <IssuedNote />;
   return (
     <form className={s.form} onSubmit={submit} noValidate>
       <label className={s.formLabel} htmlFor={id}>

@@ -4,6 +4,7 @@ import { useDemo } from "../../demo/state";
 import { useRunDetail } from "../../demo/useRunDetail";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
+import { IssuedNote, useFileIssued } from "../../payrun/flow/IssuedNote";
 import { Money } from "../../ui/Money";
 import { useToast } from "../../ui/Toast";
 import { FilterList, Sheet } from "../../ui/templates";
@@ -23,6 +24,9 @@ export function Holds() {
   const { lang } = useLocale();
   const toast = useToast();
   const d = useRunDetail();
+  const issued = useFileIssued();
+  // The reason for a hold is HR's and the person's.
+  const hr = state.role === "hr";
   const [open, setOpen] = useState(false);
   const held = new Map(state.salaryHolds.map((h) => [h.employeeId, h]));
   const release = (h: SalaryHold): void => {
@@ -41,6 +45,7 @@ export function Holds() {
   };
   return (
     <>
+      {issued && <IssuedNote />}
       <FilterList title="Salary hold"
         lede={"Keep one person's October salary back while something is " +
           "sorted out. The salary is still worked out; it leaves the " +
@@ -49,8 +54,9 @@ export function Holds() {
         searchText={(p) => `${p.name} ${p.department}`}
         segments={[{ id: "all", label: "Everyone", match: () => true },
           { id: "held", label: "Held", match: (p) => held.has(p.id) }]}
-        actions={<button type="button" className={`${b.btn} ${b.primary}`}
-          onClick={() => setOpen(true)}>Hold a salary</button>}
+        actions={issued ? undefined
+          : <button type="button" className={`${b.btn} ${b.primary}`}
+            onClick={() => setOpen(true)}>Hold a salary</button>}
         columns={[
           { key: "who", label: "Person", render: (p) => p.name },
           { key: "dept", label: "Department", render: (p) => p.department },
@@ -63,7 +69,7 @@ export function Holds() {
           { key: "why", label: "Held by", render: (p) => {
             const h = held.get(p.id);
             return h === undefined ? "" : `${whoIs(data, h.by)}, ` +
-              `${dayMonth(h.on, lang)}: ${h.reason}`;
+              `${dayMonth(h.on, lang)}${hr ? `: ${h.reason}` : ""}`;
           } },
         ]}
         empty="No salary is held. Choose Hold a salary to keep one back." />
@@ -77,12 +83,16 @@ export function Holds() {
                 <li key={h.employeeId} className={s.listRow}>
                   <span>
                     <strong>{name}</strong>
-                    <span className={s.muted}> {h.reason}. Held by{" "}
+                    <span className={s.muted}>
+                      {hr ? ` ${h.reason}.` : ""} Held by{" "}
                       {whoIs(data, h.by)}, {dayMonth(h.on, lang)}.</span>
                   </span>
-                  <button type="button" className={`${b.btn} ${b.secondary}`}
-                    aria-label={`Release ${name}'s salary`}
-                    onClick={() => release(h)}>Release</button>
+                  {!issued && (
+                    <button type="button"
+                      className={`${b.btn} ${b.secondary}`}
+                      aria-label={`Release ${name}'s salary`}
+                      onClick={() => release(h)}>Release</button>
+                  )}
                 </li>
               );
             })}

@@ -285,7 +285,7 @@ function Earmark(p: { view: ReturnType<typeof buildTicker> }) {
     <Section id="ip-earmark" title="Earmark (a proposal)"
       lede="Setting money aside for this liability is a proposal. It needs
         sign-off and a bank connector, and this product never holds or moves
-        money: an escrow of its own would need a licence. The approved
+        money: an escrow of its own would need a licence. The named
         alternative scheme under Article 51(8) is a seam, not built; it was
         not read in full.">
       {!settings.earmarkProposals ? (

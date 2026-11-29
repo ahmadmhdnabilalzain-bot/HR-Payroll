@@ -58,20 +58,24 @@ export function reasonText(t: T, lang: "en" | "ar", r: Reason): string {
 function Row(p: { row: ImpactRow }) {
   const { t, lang } = useLocale();
   const { row } = p;
+  const { state } = useDemo();
+  // Why a person is short (sick leave, a hold) is theirs and HR's.
+  const why = state.role === "hr";
   const first = row.reasons[0];
   return (
     <li className={s.item} data-decide={row.decide}>
-      <a className={s.who} href={first?.evidence.find((e) =>
-        e.kind === "person")?.href ?? "#/people"}>{row.name}</a>
+      <a className={s.who} href={why ? first?.evidence.find((e) =>
+        e.kind === "person")?.href ?? "#/people" : "#/people"}>{row.name}</a>
       <span className={s.reasons}>
-        {row.reasons.map((r, i) => (
-          <span key={`${r.code}-${i}`}>{reasonText(t, lang, r)}</span>))}
+        {why ? row.reasons.map((r, i) => (
+          <span key={`${r.code}-${i}`}>{reasonText(t, lang, r)}</span>))
+          : <span>{t("absence.npfPrivate")}</span>}
       </span>
       {row.short !== null && row.short > 0n && (
         <span className={s.num}>
           <Money value={row.short} size="sm" tween={false} /></span>)}
       <span className={s.evidence}>
-        {[...new Map(row.reasons.flatMap((r) => r.evidence)
+        {why && [...new Map(row.reasons.flatMap((r) => r.evidence)
           .map((e) => [e.kind, e])).values()].map((e) => (
           <a key={e.kind} href={e.href}>{t(EV[e.kind]!)}</a>))}
       </span>

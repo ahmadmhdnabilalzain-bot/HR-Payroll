@@ -1,5 +1,6 @@
 import { fils, type Fils } from "@payroll/engine";
 import type { DemoData } from "../demo/data/types";
+import { keepBase } from "../demo/sign-in";
 import type { DemoState } from "../demo/state";
 
 /**
@@ -57,6 +58,7 @@ export function withHolds(d: DemoData, s: HoldSource): DemoData {
       return slip === null || why === undefined || !ids.includes(id)
         ? slip : { ...slip, held: `${HOLD_WORDS}: ${why}.` };
     } } };
+  keepBase(view, d);
   byKey.set(key, view);
   return view;
 }

@@ -31,7 +31,19 @@ export function otherAudit(a: OtherAction, c: AuditCtx):
       `${who} declined ${what} with a reason.`);
     case "op-undo": return make("pay.other-step-undone", "pay", subject,
       `${who} took back their step on ${what}.`);
-    case "op-paid": return make("pay.other-paid", "pay", subject,
-      `${who} recorded ${what} as paid. It is not part of the payroll.`);
+    case "op-paid": {
+      // A signed-off bonus run is paid here too, as a bonus.
+      const run = p !== undefined ? undefined
+        : s.bonusRuns.find((r) => r.id === a.id);
+      if (run === undefined) {
+        return make("pay.other-paid", "pay", subject, `${who} recorded ` +
+          `${what} as paid. It is not part of the payroll.`);
+      }
+      if (s.otherPay.runsPaid?.[run.id] !== undefined) return null;
+      return make("pay.other-paid", "pay", { kind: "other-payment",
+        id: run.id, label: `Bonus run ${run.id}, not a payroll` },
+      `${who} recorded a bonus run (${run.id}, not a payroll) as paid. ` +
+        "It is not part of the payroll.");
+    }
   }
 }
