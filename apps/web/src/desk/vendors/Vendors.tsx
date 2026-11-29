@@ -7,12 +7,12 @@ import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { Money } from "../../ui/Money";
-import { addDaysIso, useDeskLite } from "../ctx";
+import { addDaysIso, financeOf, useDeskLite } from "../ctx";
 import { deskItemId } from "../define";
 import { Basis, Page, Pill, Strip, useDo } from "../ui";
 import s from "../desk.module.css";
 import { standingsDoc } from "./doc";
-import { financeOf, IDEA, owing, percentWords, standings, totalProposed,
+import { IDEA, owing, percentWords, standings, totalProposed,
   type Standing } from "./model";
 
 /**

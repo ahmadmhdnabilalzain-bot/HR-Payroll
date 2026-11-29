@@ -103,13 +103,5 @@ export const owing = (x: Standing): boolean => !x.met && x.missed > 0;
 export const totalProposed = (list: readonly Standing[]): Fils =>
   fils(list.filter(owing).reduce((n, x) => n + BigInt(x.proposal), 0n));
 
-/** The person who gets the finance task: the finance department's
- * manager when the staff list has one, else the General manager. */
-export function financeOf(c: DeskCtx, fallback: string): string {
-  const own = c.staff.find((p) => /finance/i.test(p.department.en) &&
-    /manager|head|director/i.test(p.role.en));
-  return own?.id ?? fallback;
-}
-
 export const standingOf = (list: readonly Standing[], id: string)
   : Standing | undefined => list.find((x) => x.vendor.id === id);

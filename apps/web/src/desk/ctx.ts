@@ -93,6 +93,14 @@ export function useDeskLite(): DeskCtx {
   return useMemo(() => ctxOf(data, state, t), [data, state, t]);
 }
 
+/** The person who gets a task for finance: the finance department's
+ * manager when the staff list has one, else the fallback. */
+export function financeOf(c: DeskCtx, fallback: string): string {
+  const own = c.staff.find((p) => /finance/i.test(p.department.en) &&
+    /manager|head|director/i.test(p.role.en));
+  return own?.id ?? fallback;
+}
+
 /** Add days to an ISO date (UTC, no clock). */
 export function addDaysIso(iso: string, n: number): string {
   const d = new Date(`${iso}T00:00:00Z`);
