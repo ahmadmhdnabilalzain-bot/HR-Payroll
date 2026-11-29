@@ -10,6 +10,9 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "test": "vitest run",
     "e2e": "playwright test --trace off",
+    "e2e:shard": "node scripts/e2e-shard.mjs",
+    "e2e:serve": "node scripts/e2e-shard.mjs serve",
+    "e2e:stop": "node scripts/e2e-shard.mjs stop",
     "build:offline": "node scripts/build-offline.mjs"
   },
   "dependencies": {

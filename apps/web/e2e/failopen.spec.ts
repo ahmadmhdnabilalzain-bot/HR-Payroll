@@ -1,6 +1,9 @@
 import { appendFileSync } from "node:fs";
+import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { leakRoutes } from "./leak-routes";
+import { chunks, digest, passedKeys, PROGRESS_DIR, record }
+  from "./progress";
 
 const routes = leakRoutes();
 
@@ -26,6 +29,8 @@ const routes = leakRoutes();
  * FAILOPEN_CLICKS: max items clicked per route (default 6; Home and
  * Reports pages always click up to 40).
  * FAILOPEN_OUT: a file prefix; findings are appended there too.
+ * FAILOPEN_CHUNK: routes per test (default 20); FAILOPEN_RESUME=1 skips
+ * the chunks the progress file says passed (see below).
  */
 const PROFILE = process.env["FAILOPEN_PROFILE"] ?? "absent";
 const ROLES = (process.env["FAILOPEN_ROLES"] ??
@@ -323,65 +328,101 @@ async function pickRole(page: Page, role: Role): Promise<void> {
 const focus = (hash: string): boolean =>
   /^#\/(reports(\/[a-z-]+)?)?$/.test(hash);
 
+/**
+ * The walk is cut into chunks of FAILOPEN_CHUNK routes (default 20).
+ * Each chunk is its own test with its own page, so memory is given
+ * back between chunks and a crash costs one chunk. A line per chunk is
+ * kept in the progress file (e2e/progress.ts); with FAILOPEN_RESUME=1
+ * the chunks that already passed are skipped. The checks per route are
+ * unchanged.
+ */
+const CHUNK = Number(process.env["FAILOPEN_CHUNK"] ?? "20");
+const PROGRESS = process.env["FAILOPEN_PROGRESS"] ??
+  join(PROGRESS_DIR, "failopen.jsonl");
+const RESUME = process.env["FAILOPEN_RESUME"] === "1";
+const passed = RESUME ? passedKeys(PROGRESS) : new Set<string>();
+
+async function walkChunk(page: Page, role: Role, w: number, h: number,
+  list: readonly string[]): Promise<string[]> {
+  await page.addInitScript(stubs, PROFILE);
+  await page.setViewportSize({ width: w, height: h });
+  await page.goto("/");
+  await page.getByRole("heading", { level: 1 }).first().waitFor();
+  if (role !== "hr") await pickRole(page, role);
+  const hard: string[] = [];
+  const soft: string[] = [];
+  for (const hash of list) {
+    await page.evaluate((x) => { location.hash = x; }, hash);
+    await page.getByRole("heading", { level: 1 }).first()
+      .waitFor({ timeout: 5000 }).catch(() => undefined);
+    await page.waitForTimeout(150);
+    const found = (await settledAudit(page)).map((f) =>
+      `${role} ${w}x${h} ${hash} [${f.kind}] ${f.what}`);
+    hard.push(...found);
+    // Written as it goes, so a long walk cut short still reports.
+    if (OUT !== undefined) {
+      appendFileSync(`${OUT}.prog`, `${role} ${w}x${h} ${hash}\n`);
+      if (found.length > 0) {
+        appendFileSync(`${OUT}.live.txt`, found.join("\n") + "\n");
+      }
+    }
+    const n = focus(hash) ? 40 : CLICKS;
+    if (n > 0) {
+      for (const d of await clickAll(page, hash, n)) {
+        soft.push(`${role} ${w}x${h} [no effect] ${d}`);
+      }
+    }
+    if (PROFILE === "stall") {
+      const left = await page.evaluate(() =>
+        document.documentElement.dataset["routeMotion"] ?? null);
+      if (left !== null) hard.push(`${role} ${hash} route flag stuck`);
+    }
+  }
+  if (PROFILE === "stall") {
+    const log = await page.evaluate(() => (window as unknown as {
+      __failopen: { skips: number; transitions: number } }).__failopen);
+    if (log.transitions > 0 && log.skips === 0) {
+      hard.push(`${role} stalled transitions never skipped`);
+    }
+  }
+  const uniq = [...new Set(hard)];
+  if (OUT !== undefined) {
+    appendFileSync(`${OUT}.hard.txt`, uniq.join("\n") + "\n");
+    appendFileSync(`${OUT}.soft.txt`, [...new Set(soft)].join("\n") + "\n");
+  }
+  if (soft.length > 0) {
+    test.info().annotations.push({ type: "no-effect", description:
+      [...new Set(soft)].join("\n") });
+  }
+  return uniq;
+}
+
 for (const [w, h] of SIZES) {
   for (const role of ROLES) {
-    test(`fail-open ${PROFILE} ${role} ${w}x${h}`, async ({ page }, info) => {
-      test.skip(info.project.name !== "desktop", "sizes set here");
-      test.setTimeout(3_600_000);
-      await page.addInitScript(stubs, PROFILE);
-      await page.setViewportSize({ width: w, height: h });
-      await page.goto("/");
-      await page.getByRole("heading", { level: 1 }).first().waitFor();
-      if (role !== "hr") await pickRole(page, role);
-      const hard: string[] = [];
-      const soft: string[] = [];
-      const list = (routes as Record<Role, string[]>)[role]
-        .filter((x) => MATCH.test(x)).slice(0, MAX_ROUTES);
-      for (const hash of list) {
-        await page.evaluate((x) => { location.hash = x; }, hash);
-        await page.getByRole("heading", { level: 1 }).first()
-          .waitFor({ timeout: 5000 }).catch(() => undefined);
-        await page.waitForTimeout(150);
-        const found = (await settledAudit(page)).map((f) =>
-          `${role} ${w}x${h} ${hash} [${f.kind}] ${f.what}`);
-        hard.push(...found);
-        // Written as it goes, so a long walk cut short still reports.
-        if (OUT !== undefined) {
-          appendFileSync(`${OUT}.prog`, `${role} ${w}x${h} ${hash}\n`);
-          if (found.length > 0) {
-            appendFileSync(`${OUT}.live.txt`, found.join("\n") + "\n");
-          }
+    const all = ((routes as Record<Role, string[]>)[role] ?? [])
+      .filter((x) => MATCH.test(x)).slice(0, MAX_ROUTES);
+    const parts = chunks(all, CHUNK);
+    parts.forEach((list, i) => {
+      const key = `${PROFILE}:${role}:${w}x${h}:${i}:${digest(list)}`;
+      const name = `fail-open ${PROFILE} ${role} ${w}x${h} ` +
+        `part ${i + 1} of ${parts.length}`;
+      test(name, async ({ page }, info) => {
+        test.skip(info.project.name !== "desktop", "sizes set here");
+        test.skip(passed.has(key), "passed already (progress file)");
+        test.setTimeout(1_200_000);
+        let found: string[] = [];
+        let ok = false;
+        try {
+          found = await walkChunk(page, role, w, h, list);
+          expect(found).toEqual([]);
+          ok = true;
+        } finally {
+          // A throw (crash, timeout) leaves ok false: run again.
+          record(PROGRESS, { key, status: ok ? "passed" : "failed",
+            routes: list.length, findings: found.slice(0, 20),
+            at: new Date().toISOString() });
         }
-        const n = focus(hash) ? 40 : CLICKS;
-        if (n > 0) {
-          for (const d of await clickAll(page, hash, n)) {
-            soft.push(`${role} ${w}x${h} [no effect] ${d}`);
-          }
-        }
-        if (PROFILE === "stall") {
-          const left = await page.evaluate(() =>
-            document.documentElement.dataset["routeMotion"] ?? null);
-          if (left !== null) hard.push(`${role} ${hash} route flag stuck`);
-        }
-      }
-      if (PROFILE === "stall") {
-        const log = await page.evaluate(() => (window as unknown as {
-          __failopen: { skips: number; transitions: number } }).__failopen);
-        if (log.transitions > 0 && log.skips === 0) {
-          hard.push(`${role} stalled transitions never skipped`);
-        }
-      }
-      const uniq = [...new Set(hard)];
-      if (OUT !== undefined) {
-        appendFileSync(`${OUT}.hard.txt`, uniq.join("\n") + "\n");
-        appendFileSync(`${OUT}.soft.txt`, [...new Set(soft)].join("\n") +
-          "\n");
-      }
-      if (soft.length > 0) {
-        info.annotations.push({ type: "no-effect", description:
-          [...new Set(soft)].join("\n") });
-      }
-      expect(uniq).toEqual([]);
+      });
     });
   }
 }
