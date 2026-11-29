@@ -103,7 +103,7 @@ function View({ m }: { m: ItemModel }) {
             )}
             <FixPanel m={m} />
             {m.record !== null && (
-              <p><a className={`${b.btn} ${b.quiet}`} href={m.record.href}>
+              <p><a className={`${b.btn} ${b.secondary}`} href={m.record.href}>
                 {m.record.label}</a></p>
             )}
             <OpenItemDocument type={m.type} id={m.id} />

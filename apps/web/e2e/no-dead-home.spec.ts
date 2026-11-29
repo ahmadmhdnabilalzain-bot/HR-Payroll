@@ -116,7 +116,13 @@ async function pressEveryLink(page: Page, hrefs: string[]): Promise<void> {
     // To the middle: "in view" can still be under the sticky header
     // (Decisions, just shown, leaves the cards above it at the top).
     await el.evaluate((e) => e.scrollIntoView({ block: "center" }));
-    const box = await el.boundingBox();
+    // A link that wraps is pressed at its first line box: the middle of
+    // its bounding box can fall in the gap between two lines.
+    const box = await el.evaluate((e) => {
+      const r = e.getClientRects()[0];
+      return r === undefined ? null : { x: r.x, y: r.y, width: r.width,
+        height: r.height };
+    });
     if (box === null) { failed.push(`${href}: not on screen`); continue; }
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
     if (href.startsWith("#approvals")) {
@@ -163,8 +169,11 @@ for (const [role, name] of [["hr", null],
       .filter((x) => x.startsWith("#")))];
     // The GM decides no leave here; HR's run sign-off waits on the GM.
     // A notice opens its own record now, not the list of all notices.
+    // The hero links the pay run's Pay and Review steps (the sign-off
+    // step is reached from there and from Decisions).
     expect(hrefs).toEqual(expect.arrayContaining([
-      "#/pay-run/fix", "#/pay-run/approve", "#/reports/summary",
+      "#/pay-run/fix", "#/pay-run/pay", "#/pay-run/review",
+      "#/reports/summary",
       "#/people/papers/pension", "#/reports/departments",
       "#/home/tasks/soon",
       ...(role === "hr" ? ["#/time-off", "#approvals-title"] : [])]));
@@ -258,13 +267,13 @@ test("a-click-within-100ms-of-a-route-change-lands", async ({ page }) => {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Animation.enable");
   await cdp.send("Animation.setPlaybackRate", { playbackRate: 0 });
-  // Home to the pay run's sign-off step: a change of section.
-  const row = page.locator("main [data-href='#/pay-run/approve']").first();
+  // Home to the pay run's Pay step: a change of section.
+  const row = page.locator("main a[href='#/pay-run/pay']").first();
   await row.scrollIntoViewIfNeeded();
   const at = await row.boundingBox();
   expect(at).not.toBeNull();
-  await page.mouse.click(at!.x + 40, at!.y + at!.height / 2);
-  await page.waitForFunction(() => location.hash === "#/pay-run/approve");
+  await page.mouse.click(at!.x + at!.width / 2, at!.y + at!.height / 2);
+  await page.waitForFunction(() => location.hash === "#/pay-run/pay");
   await page.waitForTimeout(50);
   // The first link of the new page that is on screen, pressed at once.
   const next = await page.evaluate(() => {
@@ -292,9 +301,9 @@ test("captions-open-what-they-name", async ({ page }) => {
     [/^Net pay to 31 people$/, /#\/pay-run\/pay$/],
     [/^pays on 30 Oct$/, /#\/pay-run\/pay$/],
     [/^Next: Rafiq Hossain, from 16 Nov$/, /#\/people\/emp-\d+$/],
-    [/^Jose Reyes Residence visa, 8 Nov$/,
+    [/^Maria Santos Passport, 6 Oct$/,
       /#\/people\/files\/documents\/emp-\d+$/],
-    [/^Then Majid Al Ketbi, 21 Nov$/,
+    [/^Then Rafiq Hossain, 15 Oct$/,
       /#\/people\/files\/documents\/emp-\d+$/],
   ] as const) {
     await home(page);

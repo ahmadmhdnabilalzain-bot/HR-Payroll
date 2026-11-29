@@ -12,8 +12,8 @@ function paramNames(path: string): string[] {
 }
 
 describe("ROUTES", () => {
-  it("core has 75 routes (Plan 3's 50 plus Plan 6's 25)", () => {
-    expect(CORE_ROUTES.length).toBe(75);
+  it("core has 78 routes (Plan 3's 50, Plan 6's 25, 3 salary file)", () => {
+    expect(CORE_ROUTES.length).toBe(78);
   });
   it("ids are unique", () => {
     const ids = ROUTES.map((r) => r.id);
@@ -39,9 +39,10 @@ describe("ROUTES", () => {
     }
     expect(CORE_ROUTES.filter((x) => x.mfa).map((x) => x.id).sort())
       .toEqual(
-      ["approvePayRun", "changeUserRole", "downloadSifFile",
-        "getEmployeeBank", "inviteUser", "putApprovalChain",
-        "putEmployeeBank", "putEmployeeSalary", "updateCompany"]);
+      ["approvePayRun", "changeUserRole", "downloadSalaryFile",
+        "downloadSifFile", "getEmployeeBank", "inviteUser",
+        "putApprovalChain", "putEmployeeBank", "putEmployeeSalary",
+        "updateCompany"]);
   });
   it("public routes are the four plus the listed channel ids", () => {
     const ids = ROUTES.filter((r) => r.auth === "public").map((r) => r.id);
@@ -79,9 +80,10 @@ describe("ROUTES", () => {
       "listUsers", "putApprovalChain",
       "updateCompany"]);
   });
-  it("only the SIF download is text/plain", () => {
+  it("only the two salary file downloads are text/plain", () => {
     const text = CORE_ROUTES.filter((r) => r.contentType === "text/plain");
-    expect(text.map((r) => r.id)).toEqual(["downloadSifFile"]);
+    expect(text.map((r) => r.id).sort()).toEqual(
+      ["downloadSalaryFile", "downloadSifFile"]);
   });
   it("binary routes are GETs; the upload has a 7.5 MB body limit", () => {
     const binary = CORE_ROUTES.filter((r) => r.contentType === "binary");

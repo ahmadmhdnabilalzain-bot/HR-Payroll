@@ -30,6 +30,10 @@ const WPS: Record<string, RuleParam> = {
   wpsFineCapFils: UNSOURCED,
 };
 
+/** The WPS param keys: a route that is not `required` drops them. */
+export const WPS_PARAM_KEYS: readonly string[] = Object.freeze(
+  Object.keys(WPS));
+
 /** GPSSA dates and late addition (docs/research/2026-11-26-gpssa-primary). */
 const GPSSA: Record<string, RuleParam> = {
   // Art 12: "payable as of the first of the month following".

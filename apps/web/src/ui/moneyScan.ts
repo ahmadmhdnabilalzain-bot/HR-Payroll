@@ -21,7 +21,9 @@ const RULES: readonly [string, RegExp][] = [
   // nor a ledger code ("2110 Salaries payable").
   ["bare-1000", new RegExp("(?<![\\w.,#/:*-]|\u2022 |ending |" +
     `[\\da-f]{4}[ \\t]|${D} )${D}{4,}` +
-    `(?![\\w.,:/-]|%|[ \\t][\\da-f]{4}\\b|[ \\t][A-Z][a-z])`, "g")],
+    // Nor a count of hours, minutes or days ("1026 h"): plainly time.
+    `(?![\\w.,:/-]|%|[ \\t][\\da-f]{4}\\b|[ \\t][A-Z][a-z]|` +
+    `[ \\t](?:h|hrs?|hours?|minutes?|mins?|days?)\\b)`, "g")],
 ];
 
 /** A bare four-digit number that is plainly a year. */

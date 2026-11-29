@@ -70,7 +70,10 @@ test("employee-sees-own-papers-gm-one-line", async ({ page }, info) => {
   await expect(page.getByText(/renewed-.*\.pdf/).first()).toBeVisible();
   await clean(page);
   await page.goto("/#/people/papers/gov-letters");
-  await expect(page.getByText("This page is outside your view."))
+  // The wall now says who the page is for, and how to ask for access.
+  await expect(page.getByRole("heading", { level: 1 }))
+    .toHaveText(/^This page is for /);
+  await expect(page.getByText("Your sign-in does not include it."))
     .toBeVisible();
   await page.goto("/");
   await asRole(page, "General manager");

@@ -3,6 +3,7 @@ import type { ApprLate } from "../../demo/data/appraisal-rules";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
+import { LinkItem } from "../../ui/RowLink";
 import { useToast } from "../../ui/Toast";
 import { Status, useMe, type Tone } from "../team/common";
 import t from "../team/team.module.css";
@@ -71,7 +72,8 @@ export function ReviewsTab(p: { c: CycleView; rows: ReviewView[];
       <ul className={s.rows}>
         {shown.length === 0 && <li className={s.row}>{W.empty}</li>}
         {shown.map((r) => (
-          <li key={r.id} className={s.row}>
+          <LinkItem key={r.id} className={s.row}
+            href={hrefOf("people", "appraisal", r.id)}>
             <a className={s.rowMain}
               href={hrefOf("people", "appraisal", r.id)}>
               {r.name}
@@ -88,7 +90,7 @@ export function ReviewsTab(p: { c: CycleView; rows: ReviewView[];
                   aria-label={`Remind about ${r.name}`}
                   onClick={() => remind(r)}>Remind</button>)}
             </span>
-          </li>))}
+          </LinkItem>))}
       </ul>
     </div>
   );

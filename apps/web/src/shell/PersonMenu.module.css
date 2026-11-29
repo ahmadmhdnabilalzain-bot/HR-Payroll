@@ -3,6 +3,7 @@
   display: inline-grid;
   line-height: 1.15;
   text-align: start;
+  white-space: nowrap;
 }
 
 .whoLead {

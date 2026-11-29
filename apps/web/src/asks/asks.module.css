@@ -5,6 +5,13 @@
   padding-block-end: var(--space-6);
 }
 
+/* The shared page frame, for pages the shell does not pad. */
+.frame {
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: 40px var(--page-pad) var(--space-8);
+}
+
 .search {
   inline-size: 100%;
   max-inline-size: 480px;

@@ -12,7 +12,7 @@ import { accountDays, type DayAccount } from "./days";
 import { applyDeductions, type DeductionResult } from "./deductions";
 import { fixedEarnings } from "./earnings";
 import { computeGpssa, refuseGccNational, type GpssaResult } from "./gpssa";
-import { NOT_COMPUTED, notApplicableFor } from "./not-computed";
+import { notApplicableFor, notComputedFor } from "./not-computed";
 import {
   loadGpssaParams,
   loadPayrollParams,
@@ -168,7 +168,7 @@ function finish(input: PayslipInput, e: Parts, ded: DeductionResult,
     totalDeductions: ded.total, net, employerCost, caps: ded.caps,
     deferred: ded.deferred, loanBalances: ded.loanBalances,
     flags: e.flags,
-    notComputed: [...NOT_COMPUTED],
+    notComputed: [...notComputedFor(input.wpsRoute)],
     notApplicable: notApplicableFor(input.employee.workerClass) };
   return { value, trace };
 }

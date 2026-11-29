@@ -69,7 +69,8 @@ function employeeFor(slip: AppPayslip, e: MockEmployee): SifEmployee {
 }
 
 function checkInputs(r: SifRequest): Map<string, MockEmployee> {
-  const { employerId, bankRoutingCode } = r.company.wps;
+  const { employerId, bankRoutingCode } = r.company.wps ??
+    { employerId: null, bankRoutingCode: null };
   if (employerId === null || bankRoutingCode === null) {
     throw new MockFail("COMPANY_WPS_SETTINGS_MISSING",
       "company WPS settings are not set");
@@ -92,8 +93,8 @@ export function buildSif(r: SifRequest): MockSif {
   const period = r.slips[0]?.period ?? { year: 2000, month: 1 };
   let result;
   try {
-    result = generateSif({ employerId: r.company.wps.employerId ?? "",
-      bankRoutingCode: r.company.wps.bankRoutingCode ?? "",
+    result = generateSif({ employerId: r.company.wps?.employerId ?? "",
+      bankRoutingCode: r.company.wps?.bankRoutingCode ?? "",
       createdDate: r.createdDate, createdTime: r.createdTime,
       month: period, employees });
   } catch (e) {

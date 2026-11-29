@@ -42,9 +42,9 @@ describe("HR_ROUTES", () => {
   it("ids are exactly the planned list, in order", () => {
     expect(HR_ROUTES.map((r) => r.id)).toEqual(HR_ROUTE_IDS);
   });
-  it("final counts: 46 HR routes, core 75", () => {
+  it("final counts: 46 HR routes, core 78", () => {
     expect(HR_ROUTES.length).toBe(46);
-    expect(CORE_ROUTES.length).toBe(75);
+    expect(CORE_ROUTES.length).toBe(78);
   });
   it("every HR route is a tenant route", () => {
     for (const r of HR_ROUTES) expect(r.auth, r.id).toBe("tenant");

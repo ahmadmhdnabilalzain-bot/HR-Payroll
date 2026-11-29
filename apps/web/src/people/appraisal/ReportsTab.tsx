@@ -66,7 +66,8 @@ export function ReportsTab(p: { c: CycleView; rows: ReviewView[];
       {list.map((r) => (
         <section key={r.id} className={s.block} aria-label={r.title}>
           <h2 className={s.blockTitle}>{r.title}</h2>
-          <div style={{ overflowX: "auto" }}>
+          <div style={{ overflowX: "auto" }} tabIndex={0} role="region"
+            aria-label={`${r.title}: table`}>
             <table>
               <thead><tr>{r.columns.map((x) => <th key={x}
                 scope="col" style={{ textAlign: "start",

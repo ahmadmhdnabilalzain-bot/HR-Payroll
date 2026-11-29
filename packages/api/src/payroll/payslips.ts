@@ -5,6 +5,7 @@ import { toMoney } from "../db/money";
 import type { HandlerDeps } from "../deps";
 import { ApiError } from "../http/errors";
 import { sealerFor } from "../people/employees";
+import { wpsRouteOf } from "../tenant/wps-route";
 import type { ComputedPayslip } from "./compute";
 import type { ComputedSettlement } from "./compute-settlement";
 
@@ -57,8 +58,14 @@ interface SlipRow {
 async function readRows(tx: Db, deps: HandlerDeps, companyId: string,
   rows: SlipRow[]): Promise<Payslip[]> {
   const sealer = await sealerFor(tx, deps, companyId, "payslips");
-  return rows.map((r) => JSON.parse(sealer.open("body_enc", r.id,
-    r.body_enc)!) as Payslip);
+  // The stored body carries the reimbursement note that names the WPS
+  // file; a route that is not `required` does not show it.
+  const keep = (await wpsRouteOf(tx, companyId)) === "required";
+  return rows.map((r) => {
+    const p = JSON.parse(sealer.open("body_enc", r.id,
+      r.body_enc)!) as Payslip;
+    return keep ? p : { ...p, reimbursementNote: null };
+  });
 }
 
 const SELECT = `SELECT p.id, p.employee_id, p.body_enc, r.status

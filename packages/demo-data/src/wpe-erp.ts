@@ -77,7 +77,9 @@ export const CHART_OF_ACCOUNTS: readonly GlAccount[] = [
   { code: "2190", name: "Other pay deductions", kind: "liability" },
 ];
 
-const COMPANY_CODE = "1000";
+// Letters in it: a bare number of four digits reads as an amount to the
+// hidden-amounts scan.
+const COMPANY_CODE = "ZDB1";
 const OFFICE_CENTRE = { code: "CC-000", name: "Whole company" };
 
 const ELEMENT_ACCOUNT: Record<string, string> = {

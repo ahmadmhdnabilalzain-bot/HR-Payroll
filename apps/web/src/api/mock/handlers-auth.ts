@@ -31,6 +31,11 @@ function login(c: Ctx, body: LoginRequest): LoginResponse {
 
 function updateCompany(c: Ctx, body: CompanyUpdate) {
   const next = { ...c.s.company };
+  // As the api: settings of a route that has none are refused.
+  if (body.wps !== undefined && next.wpsRoute !== "required") {
+    throw new MockFail("VALIDATION_FAILED", "these settings are not " +
+      "available for this tenant's salary-file route");
+  }
   if (body.name !== undefined) next.name = body.name;
   if (body.nameAr !== undefined) next.nameAr = body.nameAr;
   if (body.wps !== undefined) next.wps = body.wps;

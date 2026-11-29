@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Icon } from "../Icon";
 import s from "./templates.module.css";
@@ -11,10 +11,18 @@ export interface MenuItem {
   hint?: string;
 }
 
+/** The button's name: the visible words, then the longer label. */
+function nameOf(text: string | undefined, label: string): string {
+  if (text === undefined) return label;
+  return label.toLowerCase().startsWith(text.toLowerCase()) ? label
+    : `${text}, ${label}`;
+}
+
 /**
  * The "..." menu on a page head: secondary page actions (download,
  * print) live here, so a page shows at most one filled button. Arrow
- * keys move, Esc closes and returns focus.
+ * keys move, Esc closes and returns focus. With `text` the button's
+ * name keeps the visible words in it ("label in name", WCAG 2.5.3).
  */
 export function MoreMenu(p: { items: MenuItem[]; label?: string;
   /** Words on the button instead of the "..." icon. */
@@ -39,6 +47,17 @@ export function MoreMenu(p: { items: MenuItem[]; label?: string;
     document.addEventListener("pointerdown", away);
     return () => document.removeEventListener("pointerdown", away);
   }, [open]);
+  // Opens towards the end edge; where that runs off the screen (a
+  // button at the start of a phone's row) it opens towards the start.
+  useLayoutEffect(() => {
+    const m = list.current;
+    if (!open || m === null) return;
+    m.removeAttribute("data-flip");
+    const r = m.getBoundingClientRect();
+    if (r.left < 0 || r.right > window.innerWidth) {
+      m.setAttribute("data-flip", "");
+    }
+  }, [open]);
   const close = (): void => {
     setOpen(false);
     btn.current?.focus();
@@ -49,7 +68,8 @@ export function MoreMenu(p: { items: MenuItem[]; label?: string;
         className={p.text === undefined ? s.moreBtn
           : `${s.moreBtn} ${s.moreText}`}
         aria-haspopup="menu" aria-expanded={open} aria-controls={id}
-        aria-label={p.label ?? t("tpl.more")}
+        aria-label={nameOf(p.text, p.label ?? t("tpl.more"))}
+        title={p.text === undefined ? p.label ?? t("tpl.more") : undefined}
         onClick={() => setOpen((o) => !o)}>
         {p.text ?? <Icon name="more" size={20} />}
       </button>

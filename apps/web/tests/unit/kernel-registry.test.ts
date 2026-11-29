@@ -51,11 +51,14 @@ const ADDED = {
   slices: 2,
 };
 
-/** `list` without the added entries, proving they sit at its end. */
+/**
+ * `list` without the added entries. Modules from parallel branches may
+ * land in any order, so the added entries are removed wherever they sit
+ * and each must be present; what is left must equal today's list.
+ */
 function untilAdded<T>(list: readonly T[], added: readonly T[]): T[] {
-  const tail = list.slice(list.length - added.length);
-  expect(tail).toEqual(added);
-  return list.slice(0, list.length - added.length);
+  for (const a of added) expect(list).toContain(a);
+  return list.filter((x) => !added.includes(x));
 }
 
 const MODULES = filesUnder("src", [".ts"])
@@ -64,9 +67,10 @@ const MODULES = filesUnder("src", [".ts"])
 describe("the registry equals today's lists", () => {
   it("areas: same ids, same order", () => {
     const all = ALL_AREAS.map((a) => [a.id, a.section, a.group]);
-    expect(all.slice(all.length - ADDED.areas.length).map((a) => a[0]))
-      .toEqual(ADDED.areas);
-    expect(all.slice(0, all.length - ADDED.areas.length))
+    for (const id of ADDED.areas) {
+      expect(all.map((a) => a[0])).toContain(id);
+    }
+    expect(all.filter((a) => !ADDED.areas.includes(a[0] as string)))
       .toEqual(today.areas);
   });
 
@@ -116,7 +120,7 @@ describe("the registry equals today's lists", () => {
       !ADDED.reducers.includes(t));
     expect(group(old.map(([t, s]) => [t, s.id])))
       .toEqual(group(Object.entries(today.reducers)));
-    expect(reg.list).toHaveLength(50 + ADDED.slices);
+    expect(reg.list).toHaveLength(51 + ADDED.slices);
   });
 
   it("the start state is the same", () => {
@@ -228,8 +232,8 @@ describe("the registry checks itself", () => {
       id: "zz-new", sections: ["zz"], areas: () => [{ group: "zz",
         areas: [] }] })]);
     expect(r.sections().slice(-1)).toEqual(["zz"]);
-    expect(r.sections().slice(0, today.sections.length))
-      .toEqual(today.sections);
+    expect(r.sections().filter((x) => !ADDED.sections.includes(x))
+      .slice(0, today.sections.length)).toEqual(today.sections);
   });
 
   it("a view or a fix panel registered twice is an error", () => {

@@ -85,10 +85,10 @@ export function RowAction(p: { row: ExpiryView }) {
   const r = p.row;
   if (isHr(seatOf(state))) {
     const first = r.renewalCase !== null
-      ? <a className={`${b.btn} ${b.quiet}`} href={hrefOf("people",
+      ? <a className={`${b.btn} ${b.secondary}`} href={hrefOf("people",
         "papers", "visas", r.renewalCase)}>Open case</a>
       : r.renewal !== null ? <span className={s.meta}>Renewal started</span>
-        : <button type="button" className={`${b.btn} ${b.quiet}`}
+        : <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={() => a.start(r)}>Start renewal</button>;
     return <span className={s.row}>{first}<ShareWithPro row={r} /></span>;
   }
@@ -100,7 +100,7 @@ export function RowAction(p: { row: ExpiryView }) {
     <span className={s.row}>
       {r.renewal !== null && <span className={s.meta}>HR started the
         renewal</span>}
-      <button type="button" className={`${b.btn} ${b.quiet}`}
+      <button type="button" className={`${b.btn} ${b.secondary}`}
         onClick={() => a.upload(r)}>Upload renewal</button>
     </span>
   );

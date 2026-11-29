@@ -87,9 +87,9 @@ export function Reports(p: { where: Where; scope: Scope }) {
             className={s.num}>Planned extra pay</th></tr></thead>
           <tbody>{r.coverage.map((x) => (
             <tr key={x.id}><th scope="row">{x.name}</th>
-              <td className={s.num}>{x.hours}</td>
-              <td className={s.num}>{x.gap}</td>
-              <td className={s.num}>{x.over}</td>
+              <td className={s.num}>{x.hours} h</td>
+              <td className={s.num}>{x.gap} h</td>
+              <td className={s.num}>{x.over} h</td>
               <td className={s.num}>{x.pct}%</td>
               <td className={s.num}>{money(x.extra)}</td></tr>))}</tbody>
         </table>

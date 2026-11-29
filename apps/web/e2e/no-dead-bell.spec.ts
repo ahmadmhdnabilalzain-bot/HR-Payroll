@@ -106,7 +106,7 @@ for (const [role, name] of ROLES) {
   });
 }
 
-test("manager-visa-note-opens-the-person-not-my-documents", async ({
+test("manager-visa-note-opens-its-item-page-about-the-person", async ({
   page }) => {
   await page.goto("/");
   await asRole(page, "Team manager");
@@ -114,13 +114,12 @@ test("manager-visa-note-opens-the-person-not-my-documents", async ({
   const item = (await bellItems(page))
     .filter({ hasText: "residence visa expires soon" });
   await item.click();
-  await expect(page).toHaveURL(/#\/people\/emp-\d+$/);
+  // By design the note opens its item page (verdict point 20): it names
+  // the person and the visa.
+  await expect(page).toHaveURL(/#\/item\/notification\/note-manager-\d+$/);
   await expect(page.getByRole("heading", { level: 1 }).first())
     .toContainText("Jose Reyes");
-  // The person's documents, with the visa, are on that page.
-  const docs = page.locator("section[aria-labelledby='docs-title']");
-  await expect(docs).toBeVisible();
-  await expect(docs).toContainText(/residence visa/i);
+  await expect(page.locator("main")).toContainText(/residence visa/i);
 });
 
 test("bell-sheet-at-1366", async ({ page }) => {

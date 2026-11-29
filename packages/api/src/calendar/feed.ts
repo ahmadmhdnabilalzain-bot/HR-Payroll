@@ -1,5 +1,5 @@
 import type { FeedScope } from "@payroll/contract";
-import { addDays } from "@payroll/engine";
+import { addDays, wpsComputed, type WpsRoute } from "@payroll/engine";
 import { escapeIcsText, foldIcsLine } from "../export/ics";
 
 export interface IcsEvent {
@@ -28,6 +28,11 @@ export interface FeedInput {
   holidays: { id: string; date: string; name: string;
     kind: "public" | "company" }[];
   deadlines: FeedDeadline[];
+  /**
+   * The tenant's salary-file route. Required on purpose: a caller that
+   * forgot it would show a WPS date to a tenant that has none.
+   */
+  wpsRoute: WpsRoute;
 }
 
 export const DEADLINE_LABELS: Record<FeedDeadline["kind"], string> = {
@@ -58,7 +63,11 @@ const pad = (n: number) => String(n).padStart(2, "0");
 /** Pure: the events a feed shows. */
 export function feedEvents(i: FeedInput): IcsEvent[] {
   if (i.scope === "company-deadlines") {
-    return i.deadlines.map((d) => ev(`deadline-${d.id}@payroll`, d.dueDate,
+    // The one rule (engine `wpsComputed`): a WPS entry is made only for
+    // a `required` route; the GPSSA and Emiratisation entries always.
+    const shown = i.deadlines.filter((d) => d.kind !== "wps-salary" ||
+      wpsComputed(i.wpsRoute));
+    return shown.map((d) => ev(`deadline-${d.id}@payroll`, d.dueDate,
       d.dueDate, DEADLINE_LABELS[d.kind] + (d.period === null ? ""
         : ` (${d.period.year}-${pad(d.period.month)})`),
       `Rule status: ${d.rule.status}. See the app for the source.`));

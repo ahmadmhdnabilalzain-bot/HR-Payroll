@@ -4,7 +4,7 @@ import {
   type PayRun,
   type PayRunCreate,
 } from "@payroll/contract";
-import { fils } from "@payroll/engine";
+import { fils, type WpsRoute } from "@payroll/engine";
 import { appendAudit } from "../audit/audit";
 import { emitEvent } from "../channels/events";
 import { eventCtx } from "../channels/notify";
@@ -20,6 +20,7 @@ import {
   releaseClaims,
 } from "../expenses/run-claims";
 import { sealerFor } from "../people/employees";
+import { wpsRouteOf } from "../tenant/wps-route";
 import { diffSnapshots, lastApproved, type Change } from "./changes";
 import { computePayRun, type RunSnapshot } from "./compute";
 import { problemsError } from "./problems";
@@ -32,6 +33,7 @@ import {
 } from "./snapshot";
 
 export interface RunRow {
+  company_id: string;
   id: string;
   year: number;
   month: number;
@@ -61,7 +63,7 @@ export const RUN_SELECT = `SELECT r.*, (SELECT s.id FROM sif_files s
     WHERE s.company_id = r.company_id AND s.pay_run_id = r.id) AS sif_file_id
   FROM pay_runs r`;
 
-export const toPayRun = (r: RunRow): PayRun => ({
+export const toPayRun = (r: RunRow, route: WpsRoute): PayRun => ({
   id: r.id, period: { year: r.year, month: r.month }, status: r.status,
   createdBy: r.created_by, approvedBy: r.approved_by,
   createdAt: r.created_at, approvedAt: r.approved_at,
@@ -70,7 +72,13 @@ export const toPayRun = (r: RunRow): PayRun => ({
   sifFileId: r.sif_file_id, changedSinceLastRun: r.changes,
   reimbursementTotal: toMoney(fils(BigInt(r.reimbursement_total))),
   claimCount: r.claim_count, pendingClaimCount: r.pending_claim_count,
-  reimbursementNote: r.claim_count > 0 ? REIMBURSEMENT_WPS_NOTE : null });
+  reimbursementNote: r.claim_count > 0 && route === "required"
+    ? REIMBURSEMENT_WPS_NOTE : null });
+
+/** The wire run with the tenant's salary-file route applied. */
+export async function toPayRunIn(tx: Db, r: RunRow): Promise<PayRun> {
+  return toPayRun(r, await wpsRouteOf(tx, r.company_id));
+}
 
 export async function loadRun(tx: Db, companyId: string, id: string,
   lock = false): Promise<RunRow> {
@@ -88,11 +96,12 @@ async function byKey(tx: Db, companyId: string, key: string) {
 }
 
 /** Same key and body: the stored run (200), even if it was voided. */
-function replay(r: RunRow, requestHash: string): Reply {
+async function replay(tx: Db, r: RunRow, requestHash: string):
+  Promise<Reply> {
   if (r.request_hash !== requestHash) {
     throw new ApiError("IDEMPOTENCY_KEY_REUSED");
   }
-  return new Reply(200, toPayRun(r));
+  return new Reply(200, await toPayRunIn(tx, r));
 }
 
 async function liveRunExists(tx: Db, companyId: string, b: PayRunCreate) {
@@ -145,10 +154,10 @@ async function insertRun(ctx: ReqCtx<PayRunCreate>, key: string,
 async function priorRun(tx: Db, c: string, key: string, body: PayRunCreate,
   requestHash: string): Promise<Reply | null> {
   const prior = await byKey(tx, c, key);
-  if (prior !== null) return replay(prior, requestHash);
+  if (prior !== null) return replay(tx, prior, requestHash);
   if (!(await liveRunExists(tx, c, body))) return null;
   const won = await byKey(tx, c, key);
-  if (won !== null) return replay(won, requestHash);
+  if (won !== null) return replay(tx, won, requestHash);
   throw new ApiError("RUN_EXISTS_FOR_PERIOD");
 }
 
@@ -174,7 +183,7 @@ export async function createPayRun(ctx: ReqCtx<PayRunCreate>, key: string)
   const run = await insertRun(ctx, key, requestHash, snap, out);
   if (run === null) {
     const winner = await byKey(tx, c, key);
-    if (winner !== null) return replay(winner, requestHash);
+    if (winner !== null) return replay(tx, winner, requestHash);
     throw new ApiError("RUN_EXISTS_FOR_PERIOD");
   }
   await storePayslips(tx, deps, c, run.id, out.payslips);
@@ -183,7 +192,7 @@ export async function createPayRun(ctx: ReqCtx<PayRunCreate>, key: string)
     actorUserId: ctx.user!.id, action: "pay-run.created",
     entityType: "pay-run", entityId: run.id, data: { ...body.period,
       employeeCount: out.payslips.length, inputHash: run.inputHash } });
-  return new Reply(201, toPayRun(await loadRun(tx, c, run.id)));
+  return new Reply(201, await toPayRunIn(tx, await loadRun(tx, c, run.id)));
 }
 
 /**
@@ -216,7 +225,7 @@ export async function approvePayRun(ctx: ReqCtx<unknown, unknown,
   await markReimbursed(ctx, r.id, r.claim_count);
   await emitEvent(eventCtx(ctx), { type: "pay-run.approved",
     payRunId: r.id, period: { year: r.year, month: r.month } });
-  return toPayRun(await loadRun(tx, c, r.id));
+  return toPayRunIn(tx, await loadRun(tx, c, r.id));
 }
 
 export async function voidPayRun(ctx: ReqCtx<unknown, unknown,
@@ -231,5 +240,5 @@ export async function voidPayRun(ctx: ReqCtx<unknown, unknown,
     action: "pay-run.voided", entityType: "pay-run", entityId: r.id,
     data: { year: r.year, month: r.month } });
   await releaseClaims(ctx, r.id);
-  return toPayRun(await loadRun(ctx.tx, c, r.id));
+  return toPayRunIn(ctx.tx, await loadRun(ctx.tx, c, r.id));
 }

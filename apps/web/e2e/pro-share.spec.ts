@@ -41,7 +41,7 @@ test("hr-shares-pro-quotes-hr-signs-off", async ({ page }) => {
   // The PRO's page: slim, no company menu, the link is the access.
   await expect(page.getByText("This link opens only this case."))
     .toBeVisible();
-  await expect(page.getByRole("button", { name: /Viewing as/ }))
+  await expect(page.getByRole("button", { name: /Signed in as/ }))
     .toHaveCount(0);
   await expect(page.getByText("Please start today.", { exact: true }))
     .toBeVisible();

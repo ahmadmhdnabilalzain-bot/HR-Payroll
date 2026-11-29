@@ -64,7 +64,7 @@ export function AskForm(p: { templateId: string }) {
     ["Nationality", r.nationality], ["Passport", r.passport],
     ["Emirates ID", r.emiratesId]];
   return (
-    <div className={s.page}>
+    <div className={`${s.page} ${s.frame}`}>
       <PageHead title={tpl.name} lede={tpl.summary}
         back={{ label: "Request something", href: LIST }} />
       <div className={s.split}>

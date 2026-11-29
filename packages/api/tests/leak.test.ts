@@ -69,6 +69,7 @@ const ID_KIND: Record<string, Kind> = {
   listMyPayslips: null, getPayslip: "payslip", listPayRuns: null,
   getPayRun: "payRun", listPayRunPayslips: "payRun",
   getSifFile: "sifFile", downloadSifFile: "sifFile",
+  getSalaryFile: "sifFile", downloadSalaryFile: "sifFile",
   listAuditEvents: null, verifyAuditChain: null,
   approvalInbox: null, listApprovalChains: null, getReceipt: "receipt",
   downloadReceipt: "receipt", listExpenseCategories: null,
@@ -113,11 +114,16 @@ function visible(role: Role, t: Target | null, kind: Kind): boolean {
   return role === "manager" ? t !== "outsider" : t === "report";
 }
 
+const NEUTRAL_FILE_IDS = new Set(["getSalaryFile", "downloadSalaryFile"]);
+
 function expected(r: RouteDef, role: Role, t: Target | null): number {
   if (!r.roles.includes(role)) return 403;
   if (SELF_ROUTES.has(r.id) && (role === "owner" || role === "hr")) {
     return 422;
   }
+  // This company's route is `required`: the neutral salary file routes
+  // answer 404 for everyone allowed (wps-route.test.ts covers the rest).
+  if (NEUTRAL_FILE_IDS.has(r.id)) return 404;
   const kind = ID_KIND[r.id] ?? null;
   if ((t !== null || kind !== null) && !visible(role, t, kind)) return 404;
   return r.status;

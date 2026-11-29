@@ -36,7 +36,7 @@ export function Catalogue() {
   const mine = askRows(state).filter((a) => a.employeeId === me);
   const it = new Map(itRows(data, state).map((r) => [r.id, r]));
   return (
-    <div className={s.page}>
+    <div className={`${s.page} ${s.frame}`}>
       <PageHead title="Request something"
         lede={"Letters and requests. Your details are already filled in; " +
           "you choose what it is for. Each one goes to the people who " +
