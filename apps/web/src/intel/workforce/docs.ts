@@ -80,8 +80,8 @@ asOf: string, extra: PdfSection[] = []): PdfDoc {
         "Indicative figures from the stated rates, each with its source " +
         "and status. Not a notice."] : [NOT_ADVICE,
         "The target is a sector target, not a legal quota for this " +
-        "company. No fine or contribution is computed for a bank or " +
-        "insurer."] },
+        "company. No fine or contribution is computed for a company " +
+        "under a sector target."] },
       ...extra,
       { heading: "Share against the target", table: { columns: ["View",
         "Counted", "Emirati nationals", "Share", "Posts required",
