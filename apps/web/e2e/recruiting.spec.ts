@@ -218,8 +218,9 @@ test("the report and the offer letter download as PDF, CSV and Excel",
     const xlsx = await take(/^Excel/);
     expect(xlsx.subarray(0, 2).toString("latin1")).toBe("PK");
     // The screen's own figure is the file's figure.
-    const shown = await page.locator("tr", { hasText: "Applied" }).first()
-      .locator("td").first().innerText();
+    const shown = await page.getByRole("region", { name:
+      "Stage conversion table" }).getByRole("row", { name: /^Applied/ })
+      .getByRole("cell").first().innerText();
     expect(csv).toContain(`Applied,${shown}`);
 
     await go(page, "#/item/rec-offer/offer-002");
