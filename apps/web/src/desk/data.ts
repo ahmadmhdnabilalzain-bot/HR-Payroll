@@ -4,6 +4,8 @@
  * file reads the seeds from here. FICTIONAL, for the demo.
  */
 export * from "@payroll/demo-data/desk";
+/** Batch 2 seeds: access systems, trainings, plans, vendors, fuel. */
+export * from "@payroll/demo-data/desk-more";
 
 /** The engine's day figures, read as of any date (intel-pay). */
 export {

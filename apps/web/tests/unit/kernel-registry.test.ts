@@ -33,6 +33,13 @@ interface Today {
 const today: Today = JSON.parse(readWeb(
   "tests/unit/fixtures/today-set.json"));
 
+/** The daily-work desk's second batch (append-only, own lines). */
+const DESK_BATCH_2 = [
+  "desk.paste",
+  "desk.concierge",
+  "desk.table",
+];
+
 /**
  * What modules added after the registry landed (the insurer's two).
  * Append-only: the checks below strip exactly these and compare what is
@@ -40,7 +47,8 @@ const today: Today = JSON.parse(readWeb(
  */
 const ADDED = {
   areas: ["commissions.statements", "commissions.clawbacks",
-    "commissions.report", "regroles.register", "regroles.report"],
+    "commissions.report", "regroles.register", "regroles.report",
+    ...DESK_BATCH_2],
   sections: ["commissions", "regulated-roles"],
   itemKinds: ["agent-statement", "regulated-role"],
   fixKinds: ["commissions", "regrole"],
