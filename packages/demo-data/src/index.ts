@@ -68,3 +68,6 @@ export * from "./wpf-signing";
 export * from "./home-board";
 export * from "./work-today";
 export * from "./wpe-messages";
+export * from "./appraisal";
+export * from "./appraisal-logic";
+export * from "./appraisal-seed";
