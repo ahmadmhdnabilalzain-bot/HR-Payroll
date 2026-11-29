@@ -25,7 +25,7 @@ const ideas = (): string[] => deskPages().map((p) => p.id);
  * show the person's own records, no one else's and no pay. Every other
  * page names people or pay and is closed to IT. Append only. */
 const OPEN_TO_IT = ["trees", "dates", "paste", "concierge", "safety",
-  "week"];
+  "week", "access"];
 /** Pages a read-only seat may open (none shows people or pay). */
 const OPEN_TO_READ_ONLY = ["trees", "dates"];
 
