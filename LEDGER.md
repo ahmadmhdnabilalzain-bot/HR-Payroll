@@ -1166,3 +1166,26 @@ Status of this session's features: item pages, PRO share, bank
 reconciliation, IT requests, appraisals, CSV and Excel export, letterhead
 PDFs, dead-click guard: demo scene (CSV/Excel and PDF are client-side and
 real as files). Backed: none. Verified in a browser: none yet.
+
+### 24d. Owner decisions on finance, 29 Nov
+
+- VAT: check UAE law and rules from primary sources and comply fully; do not
+  ask the owner. Claude's honest limit: compliance can only be asserted by the
+  FTA and counsel; the build follows the primary texts, cites them in
+  docs/research, marks anything unread, and puts the legal checklist and a
+  counsel review before any "compliant" wording appears (the "no compliance
+  claim" screen rule stays until counsel signs).
+- Product ledger (Claude's technical ruling): the product keeps its own
+  double-entry ledger as a SUB-LEDGER and posting engine, not the bank's
+  statutory book of record. The bank's general ledger and core system stay the
+  book of record (CBUAE-regulated); our ledger holds every payroll, expense,
+  PRO, fleet, IT and reconciliation posting as immutable, hash-chained,
+  period-locked journals with source documents, then posts to the bank's GL by
+  export or API. For SME clients without an accounting system the same ledger
+  can run as their books, switched on per company. Reasons: a regulated bank
+  will not move its book of record into an HR product; double-entry,
+  immutability and reconciliation to the GL are what auditors check.
+- Bookkeeping scope: must be much better than Bayzat, Keka, Yomly, ZenHR,
+  Odoo and Zoho. Research: docs/research/2026-11-29-finance-competitors.md
+  (Keka, Bayzat, Zoho Payroll, Odoo) plus a second note for Yomly, ZenHR,
+  Odoo Accounting and Zoho Books; VAT and tax primary note to follow.
