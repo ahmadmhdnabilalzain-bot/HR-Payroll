@@ -55,10 +55,12 @@ describe("unused leave at exit (one rule, exact share of a day)", () => {
       .toThrow(code("INVALID_LEAVE_DAYS"));
   });
 
-  it("a joiner in the year of leaving accrues from the month after",
-    () => {
-      const j = unusedLeaveAtExit({ joiningDate: "2026-03-10",
-        lastWorkingDate: "2026-10-15", annualDays: 30, takenHalves: 0 });
-      expect(j.fullMonths).toBe(6);
-    });
+  it("service under a full year is refused (a different rule)", () => {
+    expect(() => unusedLeaveAtExit({ joiningDate: "2026-03-10",
+      lastWorkingDate: "2026-10-15", annualDays: 30, takenHalves: 0 }))
+      .toThrow(code("LEAVE_ACCRUAL_NOT_COVERED"));
+    const ok = unusedLeaveAtExit({ joiningDate: "2025-10-15",
+      lastWorkingDate: "2026-10-15", annualDays: 30, takenHalves: 0 });
+    expect(ok.fullMonths).toBe(9);
+  });
 });

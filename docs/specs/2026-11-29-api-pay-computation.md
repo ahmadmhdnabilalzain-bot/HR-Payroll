@@ -72,16 +72,21 @@ said on the run and each payslip, and flagged in 24av for the owner.
 
 ### 3.2 Leaver settlement
 
-Gratuity and leave pay: `calculateSettlement` (engine), as now, with
-whole unused leave days. Unused leave days stay HR-entered on the run
-entry (a leaver without them is refused by name, as now). Service unpaid
-days are counted from approved unpaid leave from joining to the last
-working day; an entry value overrides; a half-day inside that span is
-refused by name (`serviceUnpaidLeaveDays`). The demo's fractional leave
-accrual is not moved into the engine: it would add a second leave rule
-beside the API's own balances. The golden test therefore compares the
-gratuity (exact) and reports the leave-pay gap with its cause.
-Settlement stays outside gross and the file (review 1.2 stays open).
+Gratuity and leave pay: `calculateSettlement` (engine). Unused leave
+is one rule in the engine (LEDGER 24bg): leave pay is basic / 30 x days,
+rounded once in fils, and the days are an exact share of a day
+(`unusedLeaveAtExit`, from Decree-Law 33 of 2021 Article 29(1)(c): leave
+for parts of the last year; Article 29(9): wages for the days regardless
+of their duration; Executive Regulation Article 19(2): cash equivalent
+of the balance by basic salary). The law names no method and no rounding
+of days, so the accrual is a stated reading and the share is not rounded.
+The run derives the share from the stored annual leave when the stored
+balance rules agree with that reading (one annual type credited monthly,
+no carried days or adjustments in the year, a full year of service);
+otherwise it asks for `unusedLeaveDays` by name. A whole-day run entry
+overrides the share. Service unpaid days are counted from approved unpaid
+leave as before. Settlement stays outside gross and the file (review 1.2
+stays open).
 
 ### 3.3 Time-input items that need a person
 
@@ -160,9 +165,9 @@ deduction). Stated as a residual, not hidden.
 - Golden: the demo company's records loaded into the test database; the
   API run must give net 933,730.94, gross 938,680.94, file 908,430.94
   with 25,300.00 held. The leaver: gratuity equals the demo's
-  (173,928.08); leave pay is 18,050.00 for 19 whole days entered
-  against the demo's 17,774.19 for 18.71 days, so the total is
-  191,978.08 against 191,702.27 (section 3.2). Explained, not forced.
+  (173,928.08), leave pay 17,774.19 for the exact share 6960/372 of a
+  day (18.71 shown), total 191,702.27: equal to the demo to the fil
+  (section 3.2, LEDGER 24bg).
 - Property tests (fast-check): sum of lines = total; net = gross -
   deductions and never below the rule; held amounts excluded from the
   file total; rounding once per line; same input twice gives equal
@@ -227,13 +232,12 @@ checks, GM gives the final sign-off.
 - Needs: the pay-correction record of section 7, one approvals-inbox
   kind per step, and a migration for the two tables.
 
-## 11. Hand-off to finance (not changed here)
+## 11. Finance journal (done, LEDGER 24bg)
 
-`ledger/payroll-events.ts` `slipTerms` reads gross lines and
-`salaryNet` as `net.file` for every payslip. With deductions or a held
-payee the pay-run journal has no `deduction.*` or `net.held` term, so
-it would not balance (credits less than debits). The posting rules
-already carry `deduction.loan`, `deduction.fine`, `deduction.other`
-and `net.held`. The fix is in finance code (three terms from the new
-`deductions`, `heldFromFile` and `salaryNet` fields of the payslip) and
-is left to the finance work, as instructed.
+`ledger/payroll-events.ts` `slipTerms` reads the payslip's gross lines,
+`deductions`, and `salaryNet` with `heldFromFile`: file net to
+`net.file` (2110) or, for a held payee, `net.held` (2115); each
+deduction to its term (loan and overpayment: `deduction.loan`;
+violation and damage: `deduction.fine`; court debt and scheme:
+`deduction.other`; the employee's pension share: `social.security`).
+The golden run posts a balanced journal.

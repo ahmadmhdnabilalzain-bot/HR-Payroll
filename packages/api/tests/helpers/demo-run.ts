@@ -50,7 +50,10 @@ export function unusedLeaveOfDemo(e: DemoEmployee) {
   const u = unusedLeaveAtExit({ joiningDate: e.joiningDate,
     lastWorkingDate: e.leavingDate, annualDays: annual.annualDays!,
     takenHalves });
-  return { num: Number(u.num), den: Number(u.den) };
+  return { num: Number(u.num), den: Number(u.den),
+    annualDays: annual.annualDays!, fullMonths: u.fullMonths,
+    workedInLastMonth: u.workedInLastMonth,
+    daysInLastMonth: u.daysInLastMonth, takenDays: u.takenDays };
 }
 
 /** The demo's stored leave, overtime and loan for `e`, as inputs. */

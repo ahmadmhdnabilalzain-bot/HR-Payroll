@@ -76,7 +76,9 @@ export interface SnapshotInputs {
    * a leaver of the month or no annual leave type is configured. A
    * run entry's whole days override it. LEDGER 24bg.
    */
-  unusedLeave?: { num: number; den: number } | null;
+  unusedLeave?: { num: number; den: number; annualDays: number;
+    fullMonths: number; workedInLastMonth: number;
+    daysInLastMonth: number; takenDays: number } | null;
   /** Scheduled work days with no record and no leave: never deducted,
    * said on the payslip. */
   unrecordedDays: number;

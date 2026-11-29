@@ -55,7 +55,25 @@ describe("golden (pure): the API run against the demo, per person", () => {
     expect(s.leavePay).toBe(d.result.leavePay);
     expect(s.total).toBe(d.result.total);
     expect(s.total).toBe(19170227n);
+    // The derivation is on the payslip, before the pay line.
+    const ids = s.trace.map((l) => l.id);
+    expect(ids.indexOf("leave.accrued")).toBe(ids.indexOf("leave.pay") - 1);
+    expect(s.trace.find((l) => l.id === "leave.accrued")!.result)
+      .toBe("6960/372 days");
   });
+
+  it("a whole-day entry overrides the stored share (no accrual line)",
+    () => {
+      const snap = demoSnapshot();
+      const l = demo.payRun.settlements[0]!.employeeId;
+      snap.entries = snap.entries.map((x) => x.employeeId === l
+        ? { ...x, unusedLeaveDays: 19 } : x);
+      const s = computePayRun(snap).payslips.find((p) =>
+        p.employeeId === l)!.settlement!;
+      if (s.status !== "computed") throw new Error("refused");
+      expect(s.leavePay).toBe(1805000n);
+      expect(s.trace.some((t) => t.id === "leave.accrued")).toBe(false);
+    });
 
   it("the engine's accrual equals the demo's for every leaver case",
     () => {

@@ -1,4 +1,5 @@
 import { daysInMonth, parseIsoDate } from "./dates";
+import { EngineError } from "./errors";
 
 /**
  * Unused annual leave at the end of service, as an exact share of a day
@@ -37,11 +38,22 @@ export interface UnusedLeave extends LeaveShare {
  * Accrual through the last working day: `annualDays` a year, each full
  * month of the year credited, and the month of leaving credited by the
  * days worked in it (15 of 31); annual leave taken that year is
- * subtracted; never below nothing.
+ * subtracted; never below nothing. Covers service of a full year or
+ * more only: Article 29(1)(b) (two days a month for six to twelve
+ * months) is a different rule and is refused here
+ * (`LEAVE_ACCRUAL_NOT_COVERED`), as are carried days and adjustments,
+ * which the caller must know are absent (see the API loader).
  */
 export function unusedLeaveAtExit(i: UnusedLeaveInput): UnusedLeave {
   const last = parseIsoDate(i.lastWorkingDate, "lastWorkingDate");
   const joined = parseIsoDate(i.joiningDate, "joiningDate");
+  const anniversary = (joined.y + 1) * 10000 + joined.m * 100 + joined.d;
+  if (last.y * 10000 + last.m * 100 + last.d < anniversary) {
+    throw new EngineError("LEAVE_ACCRUAL_NOT_COVERED",
+      "unused leave at exit is derived only for service of a full year " +
+      "or more (Article 29(1)(a)); enter the days", {
+        joiningDate: i.joiningDate, lastWorkingDate: i.lastWorkingDate });
+  }
   const fromMonth = joined.y < last.y ? 1 : joined.m + 1;
   const fullMonths = Math.max(0, last.m - fromMonth);
   const dim = daysInMonth(last.y, last.m);
