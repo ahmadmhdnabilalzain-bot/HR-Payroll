@@ -20,6 +20,8 @@ import {
 } from "../../people/papers/model";
 import { formatMoney, formatMonthName } from "../../i18n/format";
 import { hrefOf } from "../../demo/route";
+import { registry } from "../../kernel/registry";
+import { enabled } from "../../tenant/modules";
 import { areaHref } from "../inbox/model";
 import { B, fill, plural } from "./words";
 
@@ -37,7 +39,7 @@ export type TileId = "today" | "documents" | "insurance" | "government" |
   "requests" | "letters" | "reviews" | "kpis" | "hiring" | "leave" |
   "moments" | "compliance" | "decisions" | "team" | "payrun" | "budget" |
   "my-team" | "my-requests" | "my-reviews" | "recon" | "claims" |
-  "close" | "pro-cases" | "regulated" | "branch";
+  "close" | "pro-cases" | "regulated" | "branch" | "commissions";
 
 export interface Tile {
   id: TileId;
@@ -558,13 +560,20 @@ export function myReviewsTile(c: Ctx): Tile {
 
 // Boards -----------------------------------------------------------------
 
+/** Tiles the modules add, only for modules the tenant has switched on
+ * (spec 2.7 rule 3); none for a tenant that has none of those. */
+function moduleTiles(c: Ctx, board: "hr" | "gm"): Tile[] {
+  return registry().tiles(enabled).filter((t) => t.boards.includes(board))
+    .map((t) => t.provide(c.d, c.s));
+}
+
 /** HR manager: every daily job, by priority. */
 export function hrBoard(d: DemoData, s: DemoState): Tile[] {
   const c = { d, s };
   return byPriority([todayTile(c), documentsTile(c), insuranceTile(c),
     governmentTile(c), requestsTile(c), lettersTile(c), reviewsTile(c),
     kpisTile(c), hiringTile(c), leaveTile(c), momentsTile(c),
-    complianceTile(c)]);
+    complianceTile(c), ...moduleTiles(c, "hr")]);
 }
 
 /**
@@ -587,7 +596,7 @@ export function hrHandling(d: DemoData, s: DemoState): HrHandling {
 /** The company today, for the GM and a read-only status view. */
 function companyTiles(c: Ctx): Tile[] {
   return byPriority([teamTile(c), payrunTile(c), budgetTile(c),
-    kpisTile(c), hiringTile(c), lettersTile(c)]);
+    kpisTile(c), hiringTile(c), lettersTile(c), ...moduleTiles(c, "gm")]);
 }
 
 /** General manager: decisions first, then the company today. */

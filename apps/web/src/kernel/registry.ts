@@ -8,6 +8,7 @@ import type {
   SliceDef,
   TailNoteDef,
   TaskDef,
+  TileDef,
 } from "./define";
 import * as legacy from "./legacy-order";
 
@@ -65,10 +66,20 @@ export interface Registry {
   areas(): readonly Area[];
   resolvers(): Readonly<Record<string, Resolver>>;
   audit(): ReadonlyMap<string, AuditDef>;
-  notes(): readonly NoteDef[];
-  tailNotes(): readonly TailNoteDef[];
-  tasks(): readonly TaskDef[];
+  /** The providers below take `on`: a module that is off for the
+   * tenant adds nothing (24q rule 3). They are never cached filtered. */
+  notes(on?: ModuleOn): readonly NoteDef[];
+  tailNotes(on?: ModuleOn): readonly TailNoteDef[];
+  tasks(on?: ModuleOn): readonly TaskDef[];
+  tiles(on?: ModuleOn): readonly TileDef[];
+  /** The module that registered an area, section or item kind. */
+  ownerOf(kind: "area" | "section" | "itemKind", id: string):
+    string | null;
 }
+
+/** Is this module on for the tenant? */
+export type ModuleOn = (moduleId: string) => boolean;
+const ALWAYS: ModuleOn = () => true;
 
 const once = <T>(f: () => T): (() => T) => {
   let v: { v: T } | null = null;
@@ -151,11 +162,25 @@ export function buildRegistry(mods: readonly ModuleDef[]): Registry {
     }
     return out;
   });
-  const notes = once(() => ordered(mods.flatMap((m) => m.notes?.() ?? []),
-    legacy.NOTES_MAIN, (n) => n.id));
-  const tailNotes = once(() => mods.flatMap((m) => m.tailNotes?.() ?? []));
-  const tasks = once(() => ordered(mods.flatMap((m) => m.tasks?.() ?? []),
-    legacy.TASKS_MAIN, (t) => t.id));
+  const notes = once(() => ordered(mods.flatMap((m) => (m.notes?.() ?? [])
+    .map((n) => ({ m: m.id, n }))), legacy.NOTES_MAIN, (e) => e.n.id));
+  const tailNotes = once(() => mods.flatMap((m) => (m.tailNotes?.() ?? [])
+    .map((n) => ({ m: m.id, n }))));
+  const tasks = once(() => ordered(mods.flatMap((m) => (m.tasks?.() ?? [])
+    .map((t) => ({ m: m.id, t }))), legacy.TASKS_MAIN, (e) => e.t.id));
+  const tiles = once(() => mods.flatMap((m) => (m.tiles?.() ?? [])
+    .map((t) => ({ m: m.id, t }))));
+  const owners = once(() => {
+    const out = new Map<string, string>();
+    for (const m of mods) {
+      for (const g of m.areas?.() ?? []) {
+        for (const a of g.areas) out.set(`area:${a.id}`, m.id);
+      }
+      for (const s of m.sections ?? []) out.set(`section:${s}`, m.id);
+      for (const k of m.itemKinds ?? []) out.set(`itemKind:${k}`, m.id);
+    }
+    return out;
+  });
   const check = (): void => {
     const problems = validateManifests(mods);
     if (problems.length > 0) {
@@ -163,10 +188,19 @@ export function buildRegistry(mods: readonly ModuleDef[]): Registry {
         `${p.module}: ${p.message}`).join("; "));
     }
     sections(); itemKinds(); slices(); areas(); resolvers(); audit();
-    notes(); tailNotes(); tasks();
+    notes(); tailNotes(); tasks(); tiles(); owners();
   };
   return { modules: mods, check, sections, itemKinds, slices, areas,
-    resolvers, audit, notes, tailNotes, tasks };
+    resolvers, audit,
+    notes: (on = ALWAYS) => notes().filter((e) => on(e.m))
+      .map((e) => e.n),
+    tailNotes: (on = ALWAYS) => tailNotes().filter((e) => on(e.m))
+      .map((e) => e.n),
+    tasks: (on = ALWAYS) => tasks().filter((e) => on(e.m))
+      .map((e) => e.t),
+    tiles: (on = ALWAYS) => tiles().filter((e) => on(e.m))
+      .map((e) => e.t),
+    ownerOf: (kind, id) => owners().get(`${kind}:${id}`) ?? null };
 }
 
 /** The modules found under `src`, in path order. */

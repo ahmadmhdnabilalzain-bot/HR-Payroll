@@ -3,6 +3,7 @@ import type { MessageKey } from "../i18n/t";
 import type { IconName } from "../ui/Icon";
 import { moduleOn } from "../intel/modules";
 import { moduleOnById } from "../intel/people/flag";
+import { areaOn } from "../tenant/modules";
 import { VIEWS } from "../views";
 import { ALL_AREAS } from "./areas";
 import { GROUPS } from "./groups";
@@ -124,6 +125,9 @@ export function routeOf(a: Area, c: NavCtx): AreaRoute {
 /** Live, allowed for the role, and its route has a view: no dead ends. */
 export function isReachable(a: Area, role: Viewer): boolean {
   if (a.status !== "live") return false;
+  // The tenant's module flags (spec 2.7): a module that is off for this
+  // tenant leaves no panel entry, search hit or bar word.
+  if (!areaOn(a.id)) return false;
   if (a.module !== undefined && !moduleOn(a.module)) return false;
   if (a.flag !== undefined && !moduleOnById(a.flag)) return false;
   if (!roleAllows(a, role)) return false;

@@ -1,7 +1,10 @@
 import type { ComponentType } from "react";
 import type { Section } from "./demo/state";
 import { lazyRecord } from "./kernel/lazy";
+import { registry } from "./kernel/registry";
 import { ui, type ViewProps } from "./kernel/ui";
+import { NotOn } from "./tenant/NotOn";
+import { moduleTitle, sectionOn } from "./tenant/modules";
 
 /**
  * The views of the demo, one per top-level section. A section shows in
@@ -9,8 +12,23 @@ import { ui, type ViewProps } from "./kernel/ui";
  * view here, so there are never dead links. A module registers its view
  * in its own `module.ui.tsx` (`views: () => ({ okr: OkrView })`); this
  * file is never edited to add one.
+ *
+ * A view of a module the tenant has not switched on answers "not on for
+ * your company" (spec 2.7 rule 4), never a blank page. The check runs
+ * when the view renders, so a tenant change shows at once.
  */
 export type { ViewProps };
 
+function guarded(section: string, View: ComponentType<ViewProps>)
+  : ComponentType<ViewProps> {
+  function Guarded(p: ViewProps) {
+    if (sectionOn(section)) return <View {...p} />;
+    const m = registry().ownerOf("section", section) ?? section;
+    return <NotOn title={moduleTitle(m)} />;
+  }
+  return Guarded;
+}
+
 export const VIEWS: Partial<Record<Section, ComponentType<ViewProps>>> =
-  lazyRecord(() => ui().views());
+  lazyRecord(() => Object.fromEntries(Object.entries(ui().views())
+    .map(([k, v]) => [k, guarded(k, v)])));
