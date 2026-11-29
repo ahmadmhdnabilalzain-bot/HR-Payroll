@@ -371,6 +371,51 @@ describe("sectors", () => {
   });
 });
 
+describe("the demo packs (insurer and small company)", () => {
+  const cfg = (id: string): TenantConfig => {
+    const r = resolvePack(PACKS[id]!);
+    if (!r.ok) throw new Error(JSON.stringify(r.problems));
+    return r.config;
+  };
+
+  it("resolve, carry their digest and hold no secret or personal data",
+    () => {
+      for (const id of ["najma", "mirsal"]) {
+        const p = PACKS[id]!;
+        expect(digestMatches(p)).toBe(true);
+        expect(scanForSecrets(p.config as Json)).toEqual([]);
+        expect(cfg(id).kind).toBe("sandbox");
+      }
+    });
+
+  it("the insurer: its own words, route not confirmed, two modules on",
+    () => {
+      const c = cfg("najma");
+      expect(c.words.employer).toBe("Najma Demo Insurance");
+      expect(c.words.theEmployer).toBe("the insurer");
+      expect(c.payroll.wps).toBe("unconfirmed");
+      expect(c.modules["commissions"]?.enabled).toBe(true);
+      expect(c.modules["regulated-roles"]?.enabled).toBe(true);
+      expect(c.regulated.roles.length).toBeGreaterThan(0);
+      expect(JSON.stringify(c)).not.toMatch(/Zarqan|the bank\b/i);
+    });
+
+  it("the small company: the route is required, no insurer module", () => {
+    const c = cfg("mirsal");
+    expect(c.sector).toEqual({ profile: "sme", subProfile: "construction" });
+    expect(c.payroll.wps).toBe("required");
+    expect(c.modules["commissions"]).toBeUndefined();
+    expect(c.modules["regulated-roles"]).toBeUndefined();
+    expect(c.words.employer).toBe("Mirsal Demo Contracting");
+  });
+
+  it("the bank pack names neither insurer module", () => {
+    const c = cfg("zarqan");
+    expect(c.modules["commissions"]).toBeUndefined();
+    expect(c.regulated.enabled).toBe(false);
+  });
+});
+
 describe("words", () => {
   it("fills known words and leaves unknown ones visible", () => {
     const w = resolved().words;

@@ -17,10 +17,13 @@ import {
 
 /**
  * T8 of the tenant spec: the salary-file route is a tri-state setting.
- * `excluded` (the demo bank) and `unconfirmed` (the insurer) show a
- * plain salary file with no WPS, SIF or Wage Protection wording;
- * `required` shows all of it (the guard against hiding too much). The
- * product states no value as lawful: the client decides.
+ * `excluded` (the demo bank) shows a plain salary file with no WPS,
+ * SIF or Wage Protection wording; `required` shows all of it (the guard
+ * against hiding too much); `unconfirmed` (the insurer) keeps the file,
+ * its format name and its dates and says the route is not confirmed
+ * (register SP01: the text read is silent on insurers, so the product
+ * does not exclude one without evidence). The product states no value
+ * as lawful: the client decides.
  */
 const FORBIDDEN_EN = /Wage Protection|\bWPS\b|\bSIF\b/;
 const FORBIDDEN_AR = /نظام حماية الأجور|\bWPS\b|\bSIF\b/;
@@ -33,6 +36,7 @@ afterEach(() => setTenantConfig(null));
 
 /** Catalogue keys that exist only for the `required` route. */
 const REQUIRED_ONLY = new Set(["payrun.paySubWps", "payrun.readyWps",
+  "payrun.paySubUnconfirmed", "payrun.readyUnconfirmed",
   "errors.COMPANY_WPS_SETTINGS_MISSING"]);
 
 describe("the demo bank is the default tenant", () => {
@@ -51,8 +55,7 @@ describe("the demo bank is the default tenant", () => {
   });
 });
 
-for (const [name, make] of [["excluded (the bank)", bank],
-  ["unconfirmed (the insurer)", insurer]] as const) {
+for (const [name, make] of [["excluded (the bank)", bank]] as const) {
   describe(`salary file route ${name}`, () => {
     it("the Pay step has no WPS, SIF or Wage Protection wording", () => {
       setTenantConfig(make());
@@ -106,6 +109,41 @@ for (const [name, make] of [["excluded (the bank)", bank],
     });
   });
 }
+
+describe("salary file route unconfirmed (the insurer)", () => {
+  it("keeps the file, its format and its dates, and says not confirmed",
+    () => {
+      setTenantConfig(insurer());
+      const t = createT("en");
+      expect(wps()).toBe("unconfirmed");
+      expect(paySub(t)).toContain("is not confirmed");
+      expect(paySub(t)).toContain("the insurer decides");
+      expect(readyText(t, "the payroll bank")).toContain("not confirmed");
+      expect(fileFormat()).toBe("SIF");
+      const c = demoCompany();
+      expect(c.salaryRoute).toBe("wps");
+      expect(c.sif.fileName).toMatch(/\.SIF$/);
+      const page = wpsPage(buildDemoData());
+      expect(page.groups.map((g) => g.title)).toContain("Dates");
+      const route = page.groups.find((g) => g.title === "Salary file route");
+      expect(route?.items.map((r) => r.value))
+        .toEqual(["Not confirmed", "Not entered"]);
+    });
+
+  it("claims neither route lawful, in the words or the page", () => {
+    setTenantConfig(insurer());
+    const t = createT("en");
+    const text = [paySub(t), readyText(t, "x"),
+      JSON.stringify(wpsPage(buildDemoData()))].join(" ");
+    expect(text).not.toMatch(/\b(lawful|compliant|exempt|excluded by)\b/i);
+    expect(text).not.toMatch(/Counsel to confirm/);
+  });
+
+  it("the salary total is the same as for the other routes", () => {
+    setTenantConfig(insurer());
+    expect(demoCompany().sif.total).toBe(buildDemoDataTotal());
+  });
+});
 
 describe("salary file route required (an SME)", () => {
   it("keeps every piece of WPS wording (no over-hiding)", () => {

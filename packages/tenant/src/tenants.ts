@@ -1,5 +1,7 @@
 import { BASE } from "../layers/base";
 import { SECTORS } from "../layers/sectors";
+import { MIRSAL } from "../packs/mirsal";
+import { NAJMA } from "../packs/najma";
 import { ZARQAN } from "../packs/zarqan";
 import type { Layer, TenantConfig } from "./config";
 import type { LayerInput } from "./merge";
@@ -15,6 +17,8 @@ export const LAYERS: Readonly<Record<string, LayerInput>> = {
 /** The packs the demo bundles, by tenant id (`?tenant=` in the demo). */
 export const PACKS: Readonly<Record<string, TenantPack>> = {
   zarqan: ZARQAN,
+  najma: NAJMA,
+  mirsal: MIRSAL,
 };
 
 export const DEFAULT_TENANT = "zarqan";

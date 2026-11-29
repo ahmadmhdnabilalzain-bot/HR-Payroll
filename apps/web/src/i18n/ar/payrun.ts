@@ -140,6 +140,9 @@ export const payrun: ArOf<typeof en> = {
   paySub: "ملف الرواتب لرفعه إلى {payrollBank}.",
   paySubWps: "ملف الرواتب لرفعه إلى {payrollBank} ضمن نظام حماية " +
     "الأجور.",
+  paySubUnconfirmed: "ملف الرواتب لرفعه إلى {payrollBank}. لم يتأكد " +
+    "انطباق نظام حماية الأجور على {theEmployer}؛ و{theEmployer} " +
+    "هي التي تقرر.",
   fileLabel: "ملف الرواتب",
   fileMeta: "{count} موظف · {bank} · بتاريخ {date}",
   downloaded: "تم التنزيل في {time}. ارفعه إلى {bank}؛ " +
@@ -149,6 +152,8 @@ export const payrun: ArOf<typeof en> = {
   draft: "مسودة: يصبح الملف نهائيًا بعد توقيع المدير العام.",
   ready: "جاهز للرفع إلى {bank}.",
   readyWps: "جاهز للرفع إلى {bank}.",
+  readyUnconfirmed: "جاهز للرفع إلى {bank}. لم يتأكد انطباق مسار " +
+    "حماية الأجور على {theEmployer}.",
   download: "تنزيل ملف الرواتب",
   summaryPdf: "تنزيل الملخص بصيغة PDF",
   summaryTitle: "الملف باختصار",
