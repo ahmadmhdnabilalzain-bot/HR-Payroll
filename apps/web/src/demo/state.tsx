@@ -293,7 +293,7 @@ export type Role = "hr" | "gm" | "manager" | "employee" | "it";
  * "me": the employee's own pages (payslips, documents, leave...). */
 export type Section = "home" | "pay-run" | "people" | "time-off" |
   "reports" | "setup" | "s" | "me" | "item" | "messages" | "it" | "pro" |
-  "doc" | "fleet" | "okr";
+  "doc" | "fleet" | "okr" | "intel";
 
 export type Verdict = "approve" | "decline";
 

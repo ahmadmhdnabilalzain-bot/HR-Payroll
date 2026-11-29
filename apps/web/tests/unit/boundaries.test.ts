@@ -78,6 +78,7 @@ describe("boundaries", () => {
       "src/pay/variable/source.ts",
       "src/reports/more/source.ts",
       "src/pay/more/source.ts",
+      "src/intel/people/data.ts",
       "src/setup/more/source.ts",
       "src/setup/erp/source.ts",
       "src/setup/privacy/source.ts",

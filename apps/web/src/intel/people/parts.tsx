@@ -1,0 +1,109 @@
+import type { ReactNode } from "react";
+import { hrefOf } from "../../demo/route";
+import b from "../../ui/button.module.css";
+import { PageHead } from "../../ui/templates";
+import s from "./intel.module.css";
+
+export const ihref = (...rest: string[]): string => hrefOf("intel", ...rest);
+
+export { s as css };
+
+/** A page that does not exist, or that this person may not open. It
+ * says the same for both, and shows nothing personal. */
+export function NotAvailable(p: { why?: string }) {
+  return (
+    <section className={s.page} aria-labelledby="ip-na">
+      <PageHead id="ip-na" title="Not available"
+        lede={p.why ?? "It may be switched off, or it is not yours to " +
+          "open."}
+        back={{ label: "Home", href: hrefOf("home") }} />
+      <p><a className={`${b.btn} ${b.secondary}`} href={hrefOf("home")}>
+        Go to Home</a></p>
+    </section>
+  );
+}
+
+export function Strip(p: { items: readonly [string, string | number][] }) {
+  return (
+    <ul className={s.strip}>
+      {p.items.map(([label, v]) => (
+        <li key={label} className={s.stat}>
+          <span className={s.statValue}>{v}</span>
+          <span className={s.statLabel}>{label}</span>
+        </li>))}
+    </ul>
+  );
+}
+
+/** A state in words, with a mark (never colour alone). */
+export function Mark(p: { state: "done" | "open" | "warn" | "off";
+  children: ReactNode }) {
+  const dot = p.state === "done" ? `${s.markDot} ${s.markDone}`
+    : p.state === "warn" ? `${s.markDot} ${s.markWarn}` : s.markDot;
+  return (
+    <span className={s.mark}>
+      <span className={dot} aria-hidden="true" />{p.children}
+    </span>
+  );
+}
+
+export function Notice(p: { title?: string; strong?: boolean;
+  children: ReactNode; label?: string }) {
+  return (
+    <div className={`${s.notice} ${p.strong === true ? s.noticeStrong : ""}`}
+      role="note" aria-label={p.label}>
+      {p.title !== undefined && <strong>{p.title}</strong>}
+      <span>{p.children}</span>
+    </div>
+  );
+}
+
+export function Bar(p: { label: string; value: number; of: number;
+  text: string }) {
+  const pct = p.of <= 0 ? 0 : Math.round(100 * p.value / p.of);
+  return (
+    <div className={s.bar}>
+      <span>{p.label}</span>
+      <span className={s.barTrack} aria-hidden="true">
+        <span className={s.barFill} style={{ display: "block",
+          inlineSize: `${pct}%` }} />
+      </span>
+      <span>{p.text}</span>
+    </div>
+  );
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug",
+  "Sep", "Oct", "Nov", "Dec"];
+
+/** "12 Oct 2026" from an ISO date (the same in every browser). */
+export function dayText(iso: string): string {
+  const [y, m, d] = iso.split("-");
+  return `${Number(d)} ${MONTHS[Number(m) - 1] ?? ""} ${y ?? ""}`;
+}
+
+/** The frame of a page outside the shell: the company's name and the
+ * page, nothing else (no navigation, no other data). */
+export function OutsideFrame(p: { company: string; sub: string;
+  children: ReactNode }) {
+  return (
+    <div className={s.outside}>
+      <header>
+        <strong>{p.company}</strong>
+        <p className={s.muted}>{p.sub}</p>
+      </header>
+      <main>{p.children}</main>
+    </div>
+  );
+}
+
+/** Which `#/intel/...` pages open without the app's shell. */
+export const OUTSIDE_PAGES: readonly string[] = ["report", "answer",
+  "share"];
+export const isOutside = (rest: readonly string[]): boolean =>
+  OUTSIDE_PAGES.includes(rest[0] ?? "");
+
+/** The demo's clock as epoch milliseconds: nine in the morning, Dubai
+ * time, on the demo's day. The demo never reads the wall clock. */
+export const demoMs = (today: string, plusMs = 0): number =>
+  Date.parse(`${today}T09:00:00+04:00`) + plusMs;

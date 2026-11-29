@@ -643,7 +643,7 @@ export function commutingEmissions(people: readonly EsgPerson[],
     "Per person: distance for the declared home area (one way, km) x 2 x " +
     "commuting days x emission factor per km.",
     `Commuting days = ${WORKING_DAYS_YEAR} working days less remote days ` +
-    "(a year) less leave days.",
+    "(a year) less leave and holiday days (a company entry).",
     "Distances and the factor are entered by the company with their " +
     "sources; none is built into the product.",
   ];

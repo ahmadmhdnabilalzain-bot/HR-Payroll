@@ -33,7 +33,7 @@ const people = (): EsgPerson[] => buildDemoCompany().employees
     gender: e.gender, grade: e.grade, basic: Number(e.basicMonthly) / 100,
     uaeNational: e.workerClass === "uae-national",
     nationality: e.nationality, homeArea: homeAreaOf(e.id), remoteDays: 24,
-    leaveDays: 20 }));
+    leaveDays: 30 }));
 
 describe("small groups", () => {
   it("never lets the minimum fall under five", () => {

@@ -308,6 +308,9 @@ export const DISTANCE_SEED: readonly DistanceBand[] = [
     source: DEMO_SOURCE })),
 ];
 
+/** Leave and public holiday days a year taken off the 260 (an entry). */
+export const ESG_LEAVE_DAYS = { days: 30, source: DEMO_SOURCE };
+
 export const FACTOR_SEED: Factor = { mode: "Car", kgPerKm: 0.2,
   source: DEMO_SOURCE };
 

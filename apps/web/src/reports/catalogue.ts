@@ -41,6 +41,10 @@ export const BLURB: Readonly<Record<string, string>> = {
   "reports.dashboard-exec": "How is this pay run, in a few numbers?",
   "reports.okr": "Which objectives and key results are on track, and " +
     "which are not?",
+  "intel.room": "Which documents can an investor or the board open, " +
+    "until when, and who has opened them?",
+  "intel.esg": "How does the workforce look for the company's own " +
+    "sustainability reporting?",
   "it.report": "How long do IT requests take, and is the stock enough?",
   "fleet.report": "What do the company cars and their fines cost, and " +
     "who is driving what?",
