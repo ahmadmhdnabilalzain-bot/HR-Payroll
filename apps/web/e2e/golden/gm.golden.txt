@@ -5504,6 +5504,10 @@ Search people and actions
 Setup
 Sign-off
 Signed in as
+Supplier bills
+Supplier payments
+Supplier statement check
+Suppliers
 The IBAN does not add up: one digit is probably wrong.
 The bank decides what it accepts. Rules here are notes you entered with their source; the product ships none of its own and does not claim the file will be accepted. The bank-code table held here is partial and old.
 The wage protection system does not apply to this company, so this is a check of the bank file only. Change this in the settings.
@@ -5604,6 +5608,10 @@ Setup
 Show dismissed too
 Sign-off
 Signed in as
+Supplier bills
+Supplier payments
+Supplier statement check
+Suppliers
 The seat was billed on 2026-10-20, after the last working day.
 Up from the month before, billed on 1 line(s).
 Up from the month before, billed on 2 line(s).
@@ -12576,6 +12584,10 @@ Search people and actions
 Setup
 Sign-off
 Signed in as
+Supplier bills
+Supplier payments
+Supplier statement check
+Suppliers
 What-if
 [aria-label] Hide amounts
 [aria-label] In this group
@@ -12666,6 +12678,10 @@ Setup
 Sign-off
 Signed in as
 Status
+Supplier bills
+Supplier payments
+Supplier statement check
+Suppliers
 This month
 What-if
 [aria-label] Hide amounts
@@ -12742,6 +12758,10 @@ Search people and actions
 Setup
 Sign-off
 Signed in as
+Supplier bills
+Supplier payments
+Supplier statement check
+Suppliers
 What
 What-if
 When
@@ -13455,6 +13475,10 @@ Setup
 Sign-off
 Signed in as
 Stop
+Supplier bills
+Supplier payments
+Supplier statement check
+Suppliers
 What it found
 What-if
 [aria-label] 1 Stop: show these
@@ -13558,6 +13582,10 @@ Setup
 Shamma Al Zaabi, Operations
 Sign-off
 Signed in as
+Supplier bills
+Supplier payments
+Supplier statement check
+Suppliers
 Two hours a day on October working days, daytime
 Vikram Rao, Information technology
 What-if
@@ -13648,6 +13676,10 @@ Setup
 Shamma Al Zaabi AE86 9990 0000 0000 0000 019 AED 15,000.00 27 October 2026 Pay
 Sign-off
 Signed in as
+Supplier bills
+Supplier payments
+Supplier statement check
+Suppliers
 Vikram Rao AE80 9990 0000 0000 0000 030 AED 54,816.41 27 October 2026 Pay
 What-if
 Youssef Adel AE21 9990 0000 0000 0000 025 AED 22,850.00 27 October 2026 Pay
@@ -14259,6 +14291,312 @@ Where they never show
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] Where they never show
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/payables/suppliers
+, General manager
+1 bills
+2 bills
+Active
+Add a supplier
+Al Noor Auto Garage LLC
+Bank reconciliation
+Bills
+Bonus runs
+Branch pay
+Checks before pay
+Cloudline Software FZ-LLC
+Desert Rose Stationery Trading
+File check
+Gulf Peak Technology Trading LLC
+Home
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+Off-cycle
+Operations
+Overview
+Past runs
+Pay
+Pay run
+Payments
+People
+Recurring charges
+Reports
+Salary file
+Salary file list
+Sample Commercial A, AE** **** **** **** ***0011
+Sample Commercial A, AE** **** **** **** ***0013
+Sample Commercial B, AE** **** **** **** ***0012
+Sample Commercial B, AE** **** **** **** ***0015
+Sample Commercial C, AE** **** **** **** ***0014
+Search
+Search people and actions
+Setup
+Sign-off
+Signed in as
+Statement check
+Supplier bills
+Supplier payments
+Supplier statement check
+Suppliers
+Tamkeen Training Institute
+Tax registration number (TRN) 1002 3456 7800 003
+Tax registration number (TRN) 1004 5678 9000 003
+Tax registration number (TRN) 1005 6789 0100 003
+Tax registration number (TRN) 1007 8901 2300 003
+Tax registration number (TRN) 1008 9012 3400 003
+What-if
+Who the company buys from, and the account each is paid into. A payment account is used only after a second person signs it off.
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Sections
+[aria-label] Supplier payables
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/payables/bills
+, General manager
+1,890.00
+12,600.00
+2,205.00
+3,360.00
+4,725.00
+997.50
+AED
+AED 1,890.00
+AED 12,600.00
+AED 2,205.00
+AED 3,360.00
+AED 4,725.00
+AED 997.50
+AN-77102
+Account statement confirms the payment
+Al Noor Auto Garage LLC
+All
+All bills
+Bank reconciliation
+Bills
+Bonus runs
+Booked
+Branch pay
+CL-88107
+Checks before pay
+Cloudline Software FZ-LLC
+DR-5421
+Declined
+Desert Rose Stationery Trading
+Draft
+Enter a bill
+Every bill a supplier sent, in the state it is in. A draft is never booked by itself.
+File check
+From documents that were read
+GP-2026-0388
+GP-2026-0415
+Gulf Peak Technology Trading LLC
+Home
+Issued 12 October 2026, due 12 November 2026
+Issued 14 September 2026, due 14 October 2026
+Issued 2 October 2026, due 2 November 2026
+Issued 20 October 2026, due 20 November 2026
+Issued 22 September 2026, due 22 October 2026
+Issued 5 October 2026, due 5 November 2026
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+No signed-off supplier invoice is waiting. Open Documents read
+Off-cycle
+Operations
+Overview
+Paid
+Past runs
+Pay
+Pay run
+Payments
+People
+Recurring charges
+Reports
+Salary file
+Salary file list
+Search
+Search people and actions
+Setup
+Sign-off
+Signed in as
+Signed-off supplier invoices from Documents read. A bill started from one is a draft: you check it, code it and send it.
+Statement check
+Supplier bills
+Supplier payments
+Supplier statement check
+Suppliers
+TT-2026-221
+Tamkeen Training Institute
+Waiting
+What-if
+[aria-label] Filter bills
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Sections
+[aria-label] Supplier payables
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/payables/payments
+, General manager
+1 bills, Juma Al Zaabi, 22 October 2026
+12,600.00
+2 bills, Juma Al Zaabi, 10 October 2026
+4,725.00
+5,250.00
+A payment batch is a proposal until a second person signs it off. Marking it as paid records that the payment was made.
+AED
+AED 12,600.00
+AED 4,725.00
+AED 5,250.00
+Account statement confirms
+Bank reconciliation
+Bills
+Bonus runs
+Booked bills ready to pay
+Branch pay
+CL-88107 Cloudline Software FZ-LLC
+Checks before pay
+File check
+Home
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+Off-cycle
+Operations
+Overview
+PB-0001
+PB-0002
+Paid
+Past runs
+Pay
+Pay run
+Payment batches
+Payments
+People
+Propose a payment batch
+Recurring charges
+Reports
+Salary file
+Salary file list
+Search
+Search people and actions
+Setup
+Sign-off
+Signed in as
+Signed off
+Statement check
+Supplier bills
+Supplier payments
+Supplier statement check
+Suppliers
+What-if
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Sections
+[aria-label] Supplier payables
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/payables/statement
+, General manager
+13 October 2026
+15.00
+5,250.00
+AED
+AED 15.00
+AED 5,250.00
+Account charge, transfer fee
+Add the line
+Amount taken out
+Bank reconciliation
+Bills
+Bonus runs
+Branch pay
+Checks before pay
+Confirmed
+Confirmed by the statement
+Date
+Enter a statement line
+Every paid batch is on the statement.
+File check
+Home
+KN
+Khalid Al Nuaimi
+Lines with no payment: account charges, or a payment that was not recorded here.
+Matched by the batch reference, 12 October 2026
+MubinFlow demo: fictional data
+Nothing is matched from an amount alone, and a line is used once. The payroll reconciliation is separate.
+Off-cycle
+Operations
+Overview
+PB-0001
+Paid batches against your account statement lines. A line confirms a batch when its amount is the batch total and its text carries the batch reference.
+Paid, not on the statement yet
+Past runs
+Pay
+Pay run
+Payments
+People
+Recurring charges
+Reports
+Salary file
+Salary file list
+Search
+Search people and actions
+Setup
+Sign-off
+Signed in as
+Statement check
+Statement lines not explained
+Supplier bills
+Supplier payments
+Supplier statement check
+Suppliers
+Text on the line
+Type the line as your account statement shows it: date, text and the amount taken out. Nothing is filled in for you.
+What-if
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Sections
+[aria-label] Supplier payables
+[aria-label] Switch to dark theme
 [title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
 [title] Hide amounts
 [title] Messages
@@ -20022,6 +20360,10 @@ September 2026
 Setup
 Sign-off
 Signed in as
+Supplier bills
+Supplier payments
+Supplier statement check
+Suppliers
 The bank statement for October 2026 has not been loaded. Pick the statement file below; the matching is done for you.
 Waiting for the bank statement
 What the payroll says should have been paid, against the bank statement for October 2026. Nothing posts or pays without sign off.
@@ -26688,6 +27030,10 @@ Sign-off
 Signed in as
 Signed off by Mariam Al Suwaidi
 Step Planned date Head office Khalidiya branch Al Ain branch
+Supplier bills
+Supplier payments
+Supplier statement check
+Suppliers
 The salary file, by branch
 Waiting for Arjun Menon
 Waiting for Hamdan Al Dhaheri
