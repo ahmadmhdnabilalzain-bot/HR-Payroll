@@ -50,18 +50,24 @@ const person = fc.record({
     kind: fc.constantFrom(...KINDS),
     amount: money(3_000_000n, 1n) }), { maxLength: 3 }),
   bank: fc.boolean(),
+  /** A leaver: the last working day (an offset from the join day). */
+  leaveAfter: fc.option(fc.integer({ min: 0, max: 30 }), { nil: null }),
 });
 function build(p: {
   basic: bigint; housing: bigint; other: bigint; national: boolean;
   joinDay: number; unpaid: number[]; overtime: number[];
   loan: { instalment: bigint; balance: bigint } | null;
   deductions: { kind: DeductionKind; amount: bigint }[]; bank: boolean;
+  leaveAfter?: number | null;
 }, n: number): SnapshotEmployee {
   const join = DAYS[p.joinDay]!;
-  const ot = p.overtime.filter((d) => !p.unpaid.includes(d));
+  const last = p.leaveAfter === null || p.leaveAfter === undefined ? 30
+    : Math.min(30, p.joinDay + p.leaveAfter);
+  const ot = p.overtime.filter((d) => !p.unpaid.includes(d) && d <= last);
   return { employeeId: `00000000-0000-4000-8000-${String(n)
     .padStart(12, "0")}`, name: `P${n}`, joiningDate: join,
-  lastWorkingDate: null,
+  lastWorkingDate: p.leaveAfter === null || p.leaveAfter === undefined
+    ? null : DAYS[last]!,
   workerClass: p.national ? "uae-national" : "expat-full-time",
   salaryVersion: 1, unpaidLeaveDays: p.unpaid.length,
   components: [
@@ -77,7 +83,7 @@ function build(p: {
   inputs: { ...EMPTY_INPUTS,
     terms: { probationEndDate: null, normalHoursPerDay: 8,
       shiftWorker: false },
-    absences: p.unpaid.filter((d) => d >= p.joinDay).map((d) =>
+    absences: p.unpaid.filter((d) => d >= p.joinDay && d <= last).map((d) =>
       ({ date: DAYS[d]!, kind: "unpaid" as const })),
     overtime: ot.filter((d) => d >= p.joinDay).map((d) => ({
       date: DAYS[d]!, minutes: 90, nightMinutes: 0 })),
@@ -89,9 +95,15 @@ function build(p: {
       consentOnFile: true })) } };
 }
 
-const run = (ps: Parameters<typeof build>[0][]): RunSnapshot => ({
-  period: PERIOD, employees: ps.map(build), entries: [],
-  reimbursements: [], timeInputs: "timesheets" });
+/** A leaver needs the settlement inputs entered, as in a real run. */
+const run = (ps: Parameters<typeof build>[0][]): RunSnapshot => {
+  const employees = ps.map(build);
+  return { period: PERIOD, employees,
+    entries: employees.filter((e) => e.lastWorkingDate !== null).map((e) =>
+      ({ employeeId: e.employeeId, unusedLeaveDays: 0,
+        serviceUnpaidLeaveDays: 0 })),
+    reimbursements: [], timeInputs: "timesheets" };
+};
 
 const people = fc.array(person, { minLength: 1, maxLength: 12 });
 const cfg = { numRuns: 150, seed: SEED };
@@ -145,11 +157,11 @@ describe("pay run properties (fixed seed)", () => {
 
   it("the file's buckets equal packages/wps on the engine payslip", () => {
     fc.assert(fc.property(person, (p) => {
-      const e = build(p, 1);
+      const s = run([p]);
+      const e = s.employees[0]!;
       const r = calculateRunPayslip(engineInputOf(e, PERIOD, undefined));
       const wire: Payslip = toWirePayslip("p", "r",
-        computePayRun({ period: PERIOD, employees: [e], entries: [],
-          reimbursements: [], timeInputs: "timesheets" }).payslips[0]!);
+        computePayRun(s).payslips[0]!);
       const b = sifBuckets(wire);
       const sif = payslipToSifEmployee(r.value, { personId: "1",
         routingCode: "803320101", account: "AE070331234567890123456" });
@@ -161,11 +173,13 @@ describe("pay run properties (fixed seed)", () => {
 
   it("each salary line is the monthly amount rounded once", () => {
     fc.assert(fc.property(person, (p) => {
-      const e = build(p, 2);
-      const out = computePayRun({ period: PERIOD, employees: [e],
-        entries: [], reimbursements: [], timeInputs: "timesheets" });
+      const s = run([p]);
+      const e = s.employees[0]!;
+      const out = computePayRun(s);
       const unpaid = e.inputs!.absences.length;
-      const employed = 31 - p.joinDay;
+      const last = e.lastWorkingDate === null ? 31
+        : Number(e.lastWorkingDate.slice(8));
+      const employed = last - p.joinDay;
       const paidHalves = BigInt(2 * employed - 2 * unpaid);
       for (const l of out.payslips[0]!.lines.filter((x) =>
         x.kind === "recurring" && !x.traceId.startsWith("earn.overtime"))) {
