@@ -25,6 +25,8 @@ export function Holds() {
   const toast = useToast();
   const d = useRunDetail();
   const issued = useFileIssued();
+  // The reason for a hold is HR's and the person's.
+  const hr = state.role === "hr";
   const [open, setOpen] = useState(false);
   const held = new Map(state.salaryHolds.map((h) => [h.employeeId, h]));
   const release = (h: SalaryHold): void => {
@@ -67,7 +69,7 @@ export function Holds() {
           { key: "why", label: "Held by", render: (p) => {
             const h = held.get(p.id);
             return h === undefined ? "" : `${whoIs(data, h.by)}, ` +
-              `${dayMonth(h.on, lang)}: ${h.reason}`;
+              `${dayMonth(h.on, lang)}${hr ? `: ${h.reason}` : ""}`;
           } },
         ]}
         empty="No salary is held. Choose Hold a salary to keep one back." />
@@ -81,7 +83,8 @@ export function Holds() {
                 <li key={h.employeeId} className={s.listRow}>
                   <span>
                     <strong>{name}</strong>
-                    <span className={s.muted}> {h.reason}. Held by{" "}
+                    <span className={s.muted}>
+                      {hr ? ` ${h.reason}.` : ""} Held by{" "}
                       {whoIs(data, h.by)}, {dayMonth(h.on, lang)}.</span>
                   </span>
                   {!issued && (

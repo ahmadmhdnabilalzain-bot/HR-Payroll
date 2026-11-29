@@ -141,7 +141,7 @@ function Boom(): never {
   throw new Error("The shell threw");
 }
 
-describe("an error above the route boundary is a panel, not a blank page", () => {
+describe("an error above the route boundary is a panel", () => {
   it("shows the panel with Reset the demo story, and notes the crash", () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
     saveStory(told(), start());
