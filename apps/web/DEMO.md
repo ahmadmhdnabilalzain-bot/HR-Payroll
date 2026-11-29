@@ -1437,3 +1437,72 @@ for sign off (HR), sign off (GM). A signed-off month is locked: the
 reducer returns the same state. Hide amounts masks the page and the
 PDF; the CSV is disabled while hidden. Not built: Excel (seam:
 `ReconDownloads.tsx`, swap for `DownloadData`), a live bank feed.
+
+## IT requests (Claude's calls)
+
+Owner's request: "IT requests, if staff request something like a new
+monitor". Built on the request catalogue; no parallel machinery.
+
+- **Types.** Six rows in the who-signs table, group "IT and equipment":
+  `it-equipment`, `it-replace`, `it-software`, `it-access`, `it-fault`,
+  `it-other` (`packages/demo-data/src/wpg-it.ts`, spread into
+  `WHO_SIGNS`, `REQUEST_TEMPLATES` and `ITEM_OWNERS`). Their drop-downs
+  are `AskField` additions (kind, model, reason, urgency, needed, site,
+  fault, held, target, rights, topic) plus one optional note. Every
+  request is an `Ask` in `catAsks`, so the chain, marks, To do rows and
+  history are the catalogue's own.
+- **Cost class, never pay.** A model or licence has a class: A up to
+  AED 500, B up to AED 3,000, C above. The line manager signs only above
+  class A (`onlyAbove` on that step), IT fulfils last; the chain is
+  resolved with the cost and frozen at sending. Screens say "class A, B,
+  C". HR and the GM also see the unit cost with `<Money/>` (Hide amounts
+  masks it, also in the PDF); IT sees the class only. Setup, Who signs
+  what lists the six rows; the GM edits them (as for every row), and an
+  IT step can be set to "Always", "Above class A" or "Above class B".
+  An IT chain must end with IT (`itCheckSteps`).
+- **Slice** `demo/it-state.ts`: one append-only `itLog` (status, tech,
+  device, note, remind, escalate, return, restock) with `it-log` and
+  `it-unlog`. Everything else is worked out in `src/it/model.ts`: the
+  status (waiting for sign-off, ready to order, ordered with a date,
+  ready to collect, delivered, declined with a reason), stock after
+  reservations, equipment held, history, notes.
+- **Automatic (owner's principle: less manual work).** The form picks
+  the likely item and model from grade and what the person holds
+  (`suggestItem`); the chain follows the cost class; stock is reserved
+  by itself for a request at IT's step (oldest first, while the shelf has
+  one over the seeded holds); Delivered makes the asset record (tag and
+  serial) when none was given and takes the unit off the shelf; a replaced
+  device is taken back; a reminder falls due after the step's own days
+  (`reminderOn`); an old laptop (4 years or more) shows "Ask for a
+  replacement" with the form filled in; equipment still held shows on the
+  leaver's page (People, Joining and leaving, Leavers, Equipment tab).
+  Nothing is ordered or charged before the sign-off steps: the ordering
+  buttons only exist at IT's step.
+- **Routes.** `#/it/requests` (queue), `#/it/requests/<id>` (record, for
+  IT, HR and the GM), `#/it/stock`, `#/it/assets`, `#/it/report`; the
+  requester and the signer open `#/me/ask/<id>`. Areas in
+  `nav/areas/it.ts` (Operations, Today; Reports, Analysis).
+- **Counters.** "For IT" (`forItCount`: requests at IT's step plus items
+  at or below their reorder level) is its own number on the IT queue and
+  the area badge. It never feeds "Waiting for a decision" (HR stays 4).
+  The IT manager's To do reads "Fulfil: ...".
+- **Bell and audit.** Notes (`itNotes`, added in `home/inbox/model.ts`):
+  the signer, the IT manager, the requester per status, anyone reminded
+  or escalated to, and low stock for IT. Audit actions `time.it-*`
+  (`it/audit.ts`), never a price.
+- **Record page.** What it is, owner, since when, status steps, next
+  steps (remind, escalate, message, add a note), History on the side,
+  Who signs, and for IT a Fulfilment tab (technician suggested by
+  rotation, stock, device with tag and serial, status buttons).
+- **Equipment.** Seeded: a laptop for every active person, a screen for
+  some, with tags and since dates (`seedAssets`). Profile: tab
+  "Equipment"; Me, Profile: "My equipment".
+- **Report.** `#/it/report`: by type, by status, turnaround against the
+  target, stock, and manual steps before and after (9 before, 4 after:
+  a demo assumption, said so on the page). PDF through `src/pdf`; the
+  table file goes through `it/exportSeam.ts` (CSV today; swap for the
+  shared `DownloadData` and `xlsx` when they land).
+- **Not done.** No seeded IT requests (the queue starts empty; chains
+  need people data that the store's start state does not have). The
+  demo clock does not advance, so an automatic reminder only shows as a
+  date. Technicians other than the systems engineer are names only.

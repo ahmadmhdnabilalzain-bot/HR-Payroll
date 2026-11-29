@@ -5,6 +5,8 @@ import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { Money } from "../../ui/Money";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
+import { Equipment } from "../../it/Equipment";
+import { assetsOf } from "../../it/model";
 import { Checklist } from "./Checklist";
 import { Dot } from "./Dot";
 import { EndingDetails } from "./Ending";
@@ -73,6 +75,9 @@ function LeaverRecord(p: { id: string }) {
         { id: "checklist", label: "Checklist", render: () => (
           <Checklist listId={l.id} items={l.items} subject={l.personName} />
         ) },
+        { id: "equipment", label: `Equipment (${assetsOf(data, state,
+          l.employeeId).length})`, render: () => (
+          <Equipment employeeId={l.employeeId} leaving />) },
         { id: "settlement", label: "Final settlement", render: () => (
           <Settlement leaver={l} />
         ) },

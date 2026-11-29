@@ -53,7 +53,7 @@ export const typeShowsPay = (d: DemoData,
 
 /** Letters have a body and a print; access and claims do not. */
 export const isLetter = (type: RequestTypeId): boolean =>
-  type !== "access" && type !== "expense";
+  type !== "access" && type !== "expense" && !type.startsWith("it-");
 
 /**
  * What the claim form says before sending: the unconditional steps in
@@ -186,6 +186,9 @@ export function maySeePay(d: DemoData, role: Role, employeeId: string)
 /** The request's own page (seam for the shared item link). */
 export function askHref(d: DemoData, s: Pick<DemoState, "role">,
   a: Ask): string {
+  // IT requests have their own page (src/it), for IT, HR and the GM.
+  if (a.type.startsWith("it-") && (s.role === "it" || s.role === "hr" ||
+    s.role === "gm")) return hrefOf("it", "requests", a.id);
   return isLetter(a.type) && (s.role === "hr" || s.role === "gm")
     ? hrefOf("people", "papers", "letters", a.id)
     : hrefOf("me", "ask", a.id);
@@ -214,8 +217,11 @@ export function askTasks(d: DemoData, s: S)
     const href = askHref(d, s, a);
     const p = a.progress;
     if (p.state === "waiting" && p.current!.personId === me) {
+      const fulfil = a.type.startsWith("it-") &&
+        p.current!.role.startsWith("it");
       out.push(task(me, `ask:${a.id}:${p.current!.order}:${
-        p.marks.length}`, `Sign off: ${a.name} for ${nameOf(a.employeeId)}`,
+        p.marks.length}`, `${fulfil ? "Fulfil" : "Sign off"}: ${a.name} ` +
+        `for ${nameOf(a.employeeId)}`,
       `${a.stepText} · sent ${a.sentOn.slice(8)} ${monthOf(a.sentOn)}`,
       href));
     }

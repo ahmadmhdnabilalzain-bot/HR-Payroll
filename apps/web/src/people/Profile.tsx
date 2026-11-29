@@ -1,3 +1,4 @@
+import { EquipmentSection } from "../it/Equipment";
 import type { ReactNode } from "react";
 import type { Person } from "../demo/data/people-types";
 import { hrefOf, navigate } from "../demo/route";
@@ -86,6 +87,7 @@ const VIEWS = [
   { id: "job", label: "Job and grade" },
   { id: "pay", label: "Pay" },
   { id: "documents", label: "Documents and expiries" },
+  { id: "equipment", label: "Equipment" },
   { id: "leave", label: "Leave" },
   { id: "requests", label: "Leave requests" },
   { id: "kpis", label: "KPIs" },
@@ -149,6 +151,8 @@ export function Profile(q: { id: string; view?: string | undefined }) {
           {on("kpis") && <Kpis person={x} />}
           {on("job") && <Employment person={x} />}
           {on("documents") && <Documents person={x} />}
+          {on("equipment") && (
+            <EquipmentSection employeeId={x.id} mine={me} />)}
           {view === "requests" && <PersonRequests person={x} />}
           {view === "timeline" && <History person={x} />}
         </div>

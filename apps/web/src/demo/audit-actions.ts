@@ -5,6 +5,7 @@ import { approvalItems } from "./approvals";
 import { bonusIdFor } from "./bonus-state";
 import { expiryAudit } from "./expiry-audit";
 import { reconAudit } from "./recon-audit";
+import { itAudit } from "../it/audit";
 import type { SandboxDraftSpec } from "./sandbox-state";
 import type { Action, DemoState } from "./state";
 import { personFor } from "./time-off";
@@ -85,6 +86,8 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     case "signing-undo":
     case "template-save":
     case "template-undo": return askAudit(a, s, make, who, nameOf);
+    case "it-log":
+    case "it-unlog": return itAudit(a, s, d, make, who);
     case "policy-ack":
     case "policy-unack": {
       const p = d.policies.byId(a.policyId);
@@ -525,6 +528,13 @@ function askAudit(a: Action, s: DemoState, make: Make, who: string,
           id: x.templateId, label: `Expense claim, ${nameOf(x.employeeId)}` },
         `${who} sent an expense claim for ${nameOf(x.employeeId)}; it ` +
           `goes to ${x.chain.map((c) => c.name).join(", then ")}.`);
+      }
+      if (x.type.startsWith("it-")) {
+        return make("time.it-request-sent", "time", { kind: "request",
+          id: x.templateId, label: `${x.name}, ${nameOf(x.employeeId)}` },
+        `${who} sent an IT request (${x.name.toLowerCase()}) for ` +
+          `${nameOf(x.employeeId)}; it goes to ${x.chain.map((c) =>
+            c.name).join(", then ")}.`);
       }
       return make("people.request-sent", "people", { kind: "request",
         id: x.templateId, label: `${x.name}, ${nameOf(x.employeeId)}` },

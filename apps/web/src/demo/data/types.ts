@@ -10,6 +10,7 @@ import type { FinishData } from "./finish-types";
 import type { MoreData } from "./more-types";
 import type { PoliciesData } from "./policies-types";
 import type { SigningData } from "./signing-types";
+import type { ItData } from "./it-types";
 import type { GradesData } from "./grades-types";
 import type { MessagesData } from "./messages-types";
 import type { VerifyData } from "./verify-types";
@@ -201,6 +202,8 @@ export interface DemoData {
   policies: PoliciesData;
   /** Who signs what, request templates, the requester's record. */
   signing: SigningData;
+  /** IT requests: models, stock seed, team, equipment held. */
+  it: ItData;
   /** The Home priority board (board-types.ts). */
   board: BoardData;
   /** Grades, reporting lines, role profiles, KPIs (grades-types.ts). */

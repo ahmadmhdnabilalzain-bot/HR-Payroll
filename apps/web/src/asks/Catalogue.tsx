@@ -3,6 +3,7 @@ import type { RequestGroup } from "../demo/data/signing-types";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
+import { itRows, TONE } from "../it/model";
 import { PageFoot, PageHead, StatusPill } from "../ui/templates";
 import {
   askHref,
@@ -15,8 +16,8 @@ import {
 import { longDate } from "./parts";
 import s from "./asks.module.css";
 
-const ORDER: RequestGroup[] = ["letters", "access", "money", "time",
-  "hiring"];
+const ORDER: RequestGroup[] = ["letters", "access", "it", "money",
+  "time", "hiring"];
 
 /**
  * "Request something": every letter and request the viewer may ask
@@ -33,6 +34,7 @@ export function Catalogue() {
     mayRequest(data, t, me) && (want === "" ||
       `${t.name} ${t.summary}`.toLowerCase().includes(want)));
   const mine = askRows(state).filter((a) => a.employeeId === me);
+  const it = new Map(itRows(data, state).map((r) => [r.id, r]));
   return (
     <div className={s.page}>
       <PageHead title="Request something"
@@ -87,9 +89,11 @@ export function Catalogue() {
                     <span className={s.muted}>{" "}· sent{" "}
                       {longDate(a.sentOn)}</span>
                   </span>
-                  <StatusPill tone={STATE_TONE[a.progress.state]}>
-                    {a.stepText === "" ? a.statusText
-                      : `${a.stepText}: ${a.statusText}`}</StatusPill>
+                  <StatusPill tone={it.has(a.id) ? TONE[it.get(a.id)!.view]
+                    : STATE_TONE[a.progress.state]}>
+                    {it.has(a.id) ? it.get(a.id)!.viewText
+                      : a.stepText === "" ? a.statusText
+                        : `${a.stepText}: ${a.statusText}`}</StatusPill>
                 </a>
               </li>
             ))}

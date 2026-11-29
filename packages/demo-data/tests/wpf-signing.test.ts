@@ -30,7 +30,8 @@ describe("who signs what", () => {
     const want: RequestTypeId[] = ["salary-certificate",
       "employment-proof", "bank-letter", "visa-letter", "noc",
       "experience", "address-proof", "access", "leave", "expense",
-      "hiring"];
+      "hiring", "it-equipment", "it-replace", "it-software", "it-access",
+      "it-fault", "it-other"];
     expect(WHO_SIGNS.map((r) => r.type).sort()).toEqual([...want].sort());
   });
 
