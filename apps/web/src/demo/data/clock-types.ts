@@ -10,7 +10,7 @@ export type { ClockOvertime, ClockPlace, ClockShift, Reason };
 
 export type CaptureModeSetting = "off" | "photo" | "photo+location";
 
-/** The check-in screens' view of the company (clock.ts). */
+/** The attendance-logging screens' view of the company (clock.ts). */
 export interface ClockData {
   places: ClockPlace[];
   graceMinutes: number;
@@ -28,7 +28,7 @@ export interface ClockData {
   questions: readonly string[];
   notice(retentionDays: number, mode: CaptureModeSetting): string[];
   shift(employeeId: string, date: string): ClockShift | null;
-  /** True for staff who start the demo's today not checked in. */
+  /** True for staff who start the demo's today with no attendance logged. */
   startsNotIn(employeeId: string): boolean;
   daySheet(employeeId: string, date: string,
     spans: { start: number; end: number }[], open: boolean): DaySheet | null;

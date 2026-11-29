@@ -23,7 +23,7 @@ export const AREAS: readonly Area[] = [
     archetype: "LF", roles: TEAM, route: at(["balances"]),
     keywords: "annual sick unpaid days left entitlement" },
   { id: "time.today", section: "time", group: "attendance",
-    label: { en: "Clock-ins today", ar: "بصمات اليوم" }, status: "live",
+    label: { en: "Attendance logged today", ar: "بصمات اليوم" }, status: "live",
     archetype: "LF", roles: WATCH, route: at(["attendance"]),
     count: attendanceLook,
     keywords: "attendance today check in out present absent late " +
@@ -34,7 +34,7 @@ export const AREAS: readonly Area[] = [
     keywords: "attendance register timesheet hours worked late " +
       "absence month" },
   { id: "time.punches", section: "time", group: "attendance",
-    label: { en: "Clock-ins to match", ar: "بصمات بلا صاحب" }, status: "live",
+    label: { en: "Punches to match", ar: "بصمات بلا صاحب" }, status: "live",
     archetype: "LF", roles: HR_GM, route: at(["punches"]),
     count: punchesToMatch, keywords: "device reader badge unmatched" },
   { id: "time.roster", section: "time", group: "rosters",

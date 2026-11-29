@@ -155,10 +155,10 @@ describe("the lines that were missing", () => {
   it("the notice line says what the person chose", () => {
     const yes = run(as("employee"), { type: "clock-consent",
       employeeId: jose, agreed: true, on: "2026-10-27" } as Action);
-    expect(last(yes)).toBe("Jose Reyes agreed to the check-in notice.");
+    expect(last(yes)).toBe("Jose Reyes agreed to the attendance notice.");
     const no = run(as("employee"), { type: "clock-consent",
       employeeId: jose, agreed: false, on: "2026-10-27" } as Action);
-    expect(last(no)).toBe("Jose Reyes chose to check in without the " +
+    expect(last(no)).toBe("Jose Reyes chose to log attendance without the " +
       "photo.");
   });
 

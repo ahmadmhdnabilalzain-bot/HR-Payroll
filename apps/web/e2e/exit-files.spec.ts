@@ -45,8 +45,8 @@ test("exit-interviews-signatures-files-and-time-extras", async (
 
   for (const [path, title] of [
     ["liability", "Leave liability and tickets"],
-    ["corrections", "Attendance corrections"], ["phone", "Phone clock-in"],
-    ["wfh", "Work from home"], ["kiosk", "Kiosk check-in"],
+    ["corrections", "Attendance corrections"], ["phone", "Phone attendance"],
+    ["wfh", "Work from home"], ["kiosk", "Kiosk attendance"],
     ["cover", "Minimum on shift"], ["leave-for", "Record leave for someone"],
   ] as const) {
     await page.goto(`/#/time-off/more/${path}`);

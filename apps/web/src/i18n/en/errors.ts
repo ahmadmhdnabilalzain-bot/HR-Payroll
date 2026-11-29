@@ -42,8 +42,8 @@ export const errors = {
   LEAVE_OVERLAP: "These dates overlap another request for this person.",
   LEAVE_NOT_PENDING: "This request was already decided.",
   LEAVE_NOT_CANCELLABLE: "This request can no longer be cancelled.",
-  ALREADY_CLOCKED_IN: "Already checked in.",
-  NOT_CLOCKED_IN: "Not checked in.",
+  ALREADY_CLOCKED_IN: "Attendance is already logged.",
+  NOT_CLOCKED_IN: "Attendance is not logged.",
   IDEMPOTENCY_KEY_REUSED: "This form was already sent with other " +
     "details. Start the pay run again.",
   RUN_EXISTS_FOR_PERIOD: "A pay run already exists for this month.",

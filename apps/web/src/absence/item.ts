@@ -26,7 +26,7 @@ export const absenceItem: Resolver = (c: Ctx, id: string):
   const name = nameOf(d, a.employeeId);
   return { type: "absence", id, label: "Unexplained absence",
     title: `Unexplained absence: ${name}`,
-    what: `${name} was due to work, has not checked in, has no leave ` +
+    what: `${name} was due to work, has not logged attendance, has no leave ` +
       "booked and has told nobody.",
     why: "The day is either leave, sick leave or an unpaid absence. " +
       "Pay for the day depends on which, and the pay run shows it " +
@@ -45,5 +45,6 @@ export const absenceItem: Resolver = (c: Ctx, id: string):
     fixTitle: "What happened?", pay: true,
     record: { href: hrefOf("time-off", "attendance"),
       label: "Open attendance today" },
-    facts: [{ label: "Day", value: "No check-in, no leave", iso: a.date }] };
+    facts: [{ label: "Day", value: "No attendance logged, no leave",
+      iso: a.date }] };
 };

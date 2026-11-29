@@ -18,6 +18,7 @@ export function teamTodayRows(d: DemoData, s: DemoState): TeamTodayRow[] {
       return { ...r, status: "present", statusText: `At work since ${
         live.clockIn ?? ""}` };
     }
-    return { ...r, status: "no-record", statusText: "Not checked in yet" };
+    return { ...r, status: "no-record", statusText:
+      "No attendance logged yet" };
   });
 }

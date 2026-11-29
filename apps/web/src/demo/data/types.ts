@@ -190,7 +190,7 @@ export interface DemoData {
   requests: RequestsData;
   /** Exit interviews, signatures, files, leave pay (files-types.ts). */
   files: FilesData;
-  /** Employee check-in: sites, policy, reasons, shift (clock-types.ts). */
+  /** Attendance logging: sites, policy, reasons, shift (clock-types.ts). */
   clock: ClockData;
   /** Hiring, joining and leaving (moves-types.ts). */
   moves: MovesData;

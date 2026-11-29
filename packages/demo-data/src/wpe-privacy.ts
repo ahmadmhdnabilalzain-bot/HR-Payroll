@@ -81,7 +81,7 @@ export function privacyCategories(c: DemoCompany): PrivacyCategory[] {
       basis: OTHER_LAWS, sensitive: false,
       seenBy: ["HR manager", "General manager"], sampleMonths: 60 }),
     cat({ id: "time", name: "Time and attendance",
-      holds: "Clock-in times, leave taken, overtime.",
+      holds: "Attendance times, leave taken, overtime.",
       why: "To pay hours and leave correctly.",
       basis: "Article 4(8), employment obligations, as we read it",
       sensitive: false, seenBy: ["HR manager", "General manager",

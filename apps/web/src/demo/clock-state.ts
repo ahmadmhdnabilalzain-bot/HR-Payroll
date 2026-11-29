@@ -9,7 +9,8 @@ import {
 } from "@payroll/time-client/clock";
 
 /**
- * Employee check-in (apps/web/src/clock). One slice in the demo store:
+ * Employee attendance logging (apps/web/src/clock). One slice in the demo
+ * store:
  * clock events with where they were made, the person's answer to the
  * notice, the pause switch, the offline flag, the demo clock and the
  * company's capture setting. No coordinates and no picture are kept

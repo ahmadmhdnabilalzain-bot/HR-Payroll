@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * Employee check-in, with a live fake camera and a set position (the
+ * Employee attendance logging, with a live fake camera and a set position (the
  * flags below make Chromium serve a test pattern and answer the
  * prompts). No real face is used or kept.
  */
@@ -28,7 +28,7 @@ const roleAs = async (page: Page, name: string | RegExp): Promise<void> => {
 };
 
 const clock = (page: Page) => page.getByRole("button",
-  { name: "Check in", exact: true }).first();
+  { name: "Log arrival", exact: true }).first();
 
 /** First use: the notice, agree, the camera, the photo, confirm. */
 async function clockIn(page: Page, agree = true): Promise<void> {
@@ -39,21 +39,22 @@ async function clockIn(page: Page, agree = true): Promise<void> {
     : "Continue without the photo" }).click();
 }
 
-test("clock-in-photo-place-bar-and-manager-board", async ({ page }) => {
+test("log-photo-place-bar-and-manager-board", async ({ page }) => {
   await go(page, "#/");
   await roleAs(page, /Employee/);
   await hop(page, "#/me/clock");
-  await expect(page.getByText("You have not checked in today.")).toBeVisible();
+  await expect(page.getByText("You have not logged attendance today."))
+    .toBeVisible();
   await clockIn(page);
   const sheet = page.getByRole("dialog");
   await expect(sheet.locator("video")).toHaveAttribute("playsinline", "");
   await expect(sheet.locator("video")).toHaveJSProperty("muted", true);
   await expect(sheet.getByText(/does not prove who you are/)).toBeVisible();
-  await sheet.getByRole("button", { name: /Take photo and check in/i })
+  await sheet.getByRole("button", { name: /Take photo and log arrival/i })
     .click();
   await expect(sheet.getByText(/At Head office/)).toBeVisible();
   await expect(sheet.getByAltText(/photo just taken/)).toBeVisible();
-  await sheet.getByRole("button", { name: /Confirm: check in/ }).click();
+  await sheet.getByRole("button", { name: /Confirm: log arrival/ }).click();
   await expect(page.getByText("You are working.")).toBeVisible();
   const bar = page.getByRole("status").filter({ hasText:
     "Time tracking is on" });
@@ -66,7 +67,7 @@ test("clock-in-photo-place-bar-and-manager-board", async ({ page }) => {
   await expect(page.getByText("07:55").first()).toBeVisible();
 });
 
-test("late-check-in-opens-an-item-with-next-steps", async ({ page }) => {
+test("late-arrival-opens-an-item-with-next-steps", async ({ page }) => {
   await go(page, "#/me/clock");
   await roleAs(page, /Employee/);
   await hop(page, "#/me/clock");
@@ -79,7 +80,7 @@ test("late-check-in-opens-an-item-with-next-steps", async ({ page }) => {
   await expect(page.getByText(/Late: Jose Reyes/)).toBeVisible();
   await page.getByRole("link", { name: "Open the record" }).first().click();
   await expect(page.getByRole("heading", { level: 1 }))
-    .toContainText("Late clock-in");
+    .toContainText("Late arrival");
   await expect(page.getByRole("heading", { name: "What next" }))
     .toBeVisible();
 });
@@ -113,11 +114,11 @@ test("camera-refused-still-clocks-in-with-a-reason-and-an-hr-flag",
     await clockIn(page);
     const sheet = page.getByRole("dialog");
     await expect(sheet.getByText(/camera was not allowed/)).toBeVisible();
-    await sheet.getByRole("button", { name: "Check in", exact: true })
+    await sheet.getByRole("button", { name: "Log arrival", exact: true })
       .click();
     await sheet.getByLabel(/No photo or place/).selectOption({
       label: "I did not allow the camera" });
-    await sheet.getByRole("button", { name: /Confirm: check in/ }).click();
+    await sheet.getByRole("button", { name: /Confirm: log arrival/ }).click();
     await expect(page.getByText("You are working.")).toBeVisible();
     await roleAs(page, /HR/);
     await hop(page, "#/time-off/clock-log");
@@ -132,11 +133,11 @@ test("away-from-site-needs-a-reason-and-photo-opens-for-hr-only",
     await hop(page, "#/me/clock");
     await clockIn(page);
     const sheet = page.getByRole("dialog");
-    await sheet.getByRole("button", { name: /Take photo and check in/i })
+    await sheet.getByRole("button", { name: /Take photo and log arrival/i })
       .click();
     await expect(sheet.getByText(/Away from site: add a reason/).first())
       .toBeVisible();
-    const confirm = sheet.getByRole("button", { name: /Confirm: check in/ });
+    const confirm = sheet.getByRole("button", { name: /Confirm: log arrival/ });
     await expect(confirm).toBeDisabled();
     await sheet.getByLabel(/Away from site: add a reason/).selectOption({
       label: "At a client or partner" });
@@ -176,7 +177,7 @@ test("my-attendance-month-words-marks-and-a-fix", async ({ page }) => {
   await page.getByRole("button", { name: "Fix this day" }).click();
   const form = page.getByRole("dialog");
   await form.getByLabel(/Reason/).selectOption({
-    label: "I forgot to check out" });
+    label: "I forgot to log my departure" });
   await form.getByRole("button", { name: "Ask for the fix" }).click();
   await expect(page.getByText(/Waiting for/).first()).toBeVisible();
   await page.getByRole("button", { name: "How is this worked out?" })

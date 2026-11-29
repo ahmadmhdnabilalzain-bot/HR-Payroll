@@ -209,21 +209,22 @@ export const requestLetter: ActionDef = {
   },
 };
 
-// -- check in ---------------------------------------------------------
+// -- log attendance ---------------------------------------------------------
 
 export const clockIn: ActionDef = {
   id: "clock-in",
-  examples: ["Check in"],
+  examples: ["Log attendance"],
   can: (c) => sees(c, { section: "me", rest: ["clock"] }),
   offers(c, q) {
-    if (!q.has("clock", "punch", "check") || !q.has("in", "start")) return [];
+    if (!q.has("clock", "punch", "check", "attendance") ||
+      !q.has("in", "start", "log")) return [];
     const v = dayView(c.data, c.state, meOf(c.data, c.state),
       todayOf(c.data));
     if (v.phase !== "not-in") return [];
-    // Check in in the app is for people who work from home (24bk).
+    // Logging attendance in the app is for people who work from home.
     if (!checksInInApp(c.data, meOf(c.data, c.state))) return [];
     return [{ key: "clock-in", icon: "calendar", changesState: true,
-      score: 200, title: "Check in",
+      score: 200, title: "Log attendance",
       preview: `Records your start at ${c.state.clockNow}, with the ` +
         "same notice and checks as the clock page. You can take it back " +
         "for two minutes.", run: () => c.host({ kind: "clock-in" }) }];

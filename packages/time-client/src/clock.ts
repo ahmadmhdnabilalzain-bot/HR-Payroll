@@ -1,9 +1,9 @@
 /**
- * Employee clock-in rules, pure: the order of clock events, the consent
- * and policy gates for a one-off location reading, the geofence check,
+ * Employee attendance-logging rules, pure: the order of clock events, the
+ * consent and policy gates for a one-off location reading, the geofence check,
  * late and early flags, the offline queue, the two-minute undo and the
- * tracking indicator. No clock, storage or network is read here: the
- * app passes times in and supplies the one location reading itself.
+ * tracking indicator. No clock, storage or network is read here: the app
+ * passes times in and supplies the one location reading itself.
  */
 
 export type ClockKind = "in" | "break-start" | "break-end" | "out";
@@ -125,7 +125,7 @@ export function geofence(r: Reading | null, places: readonly Place[])
 
 /** What the company allows, and what the person agreed to. */
 export interface LocationRules {
-  /** The company policy: a reading at clock-in and clock-out. */
+  /** The company policy: a reading when attendance is logged. */
   policyAllows: boolean;
   noticeSeen: boolean;
   /** The person's own, separate choice about location. */
@@ -232,7 +232,7 @@ export const wantsLocation = (m: CaptureMode): boolean =>
 export interface PhotoRules { mode: CaptureMode; noticeSeen: boolean;
   agreed: boolean }
 
-/** One photo at clock-in and clock-out; never on a break. */
+/** One photo when attendance is logged; never on a break. */
 export function mayTakePhoto(r: PhotoRules, kind: ClockKind): boolean {
   return (kind === "in" || kind === "out") && wantsPhoto(r.mode) &&
     r.noticeSeen && r.agreed;

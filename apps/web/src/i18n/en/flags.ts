@@ -105,6 +105,6 @@ export const flags = {
   profileFlag: "Open the flags",
   devicesNote: "Office staff's time comes from punches sent by the " +
     "client's own attendance system, connected for each client. This " +
-    "list shows what has arrived. Check in and check out in the app " +
+    "list shows what has arrived. Logging attendance in the app " +
     "is for people who work from home.",
 } satisfies EnNamespace;

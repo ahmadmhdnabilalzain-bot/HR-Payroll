@@ -12,8 +12,8 @@ import { mayOpenPhoto, todayOf } from "./model";
 import s from "./clock.module.css";
 
 const MODES: [CaptureMode, string][] = [["off", "Off"],
-  ["photo", "Photo at check-in and clock-out"],
-  ["photo+location", "Photo and location at check-in and clock-out"]];
+  ["photo", "Photo when attendance is logged"],
+  ["photo+location", "Photo and location when attendance is logged"]];
 const ACCESS: [PhotoAccess, string][] = [["hr", "HR only"],
   ["hr-gm", "HR and the General manager"],
   ["hr-manager", "HR and the line manager"]];
@@ -40,10 +40,10 @@ function Settings() {
   };
   return (
     <section className={s.card} aria-labelledby="clk-set">
-      <h2 id="clk-set" className={s.title}>Check-in capture (tenant setting)
+      <h2 id="clk-set" className={s.title}>Attendance capture (tenant setting)
       </h2>
       <p className={s.muted}>New companies start with this off. Each
-        person agrees first, and can check in without it.</p>
+        person agrees first, and can log attendance without it.</p>
       <label className={s.field}>Capture
         <select value={mode} onChange={(e) =>
           setMode(e.target.value as CaptureMode)}>
@@ -98,7 +98,7 @@ export function ClockLog() {
     e.queued ? "Waiting to send" : ""].filter((x) => x !== "").join(", ");
   return (
     <div className={s.page}>
-      <PageHead title="Clock-in log"
+      <PageHead title="Attendance log"
         lede="Today's clock events. Photos are records a person reviews; they
           prove nothing about who someone is." />
       {hr && <Settings />}
@@ -120,7 +120,7 @@ export function ClockLog() {
           </ul>)}
         {!may && <p className={s.muted}>Photos are opened by HR only.</p>}
       </section>
-      <Sheet open={shown !== null} title="Clock-in photo"
+      <Sheet open={shown !== null} title="Attendance photo"
         onClose={() => setShown(null)}>
         {shown !== null && (
           <div className={s.stack}>

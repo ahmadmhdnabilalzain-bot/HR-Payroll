@@ -137,8 +137,8 @@ function Month() {
         onClose={() => setExplain(false)}>
         <div className={s.stack}>
           <p className={s.muted}>From the engine's day sheet for each day,
-            against your shift. Overtime waits for a decision before it is
-            paid. Today's extra time feeds the next open run.</p>
+            against your shift. Overtime waits for a decision. It changes
+            pay only if the company's policy says so.</p>
           {overtimeDays.length === 0 && <p className={s.muted}>
             No overtime this month.</p>}
           {overtimeDays.map((x) => {

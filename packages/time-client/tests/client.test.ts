@@ -66,7 +66,7 @@ describe("indicator", () => {
     expect(indicatorFor(status({ state: "paused" }), null).textEn)
       .toBe("Tracking paused");
     expect(indicatorFor(status({ state: "stopped-limit" }), null).textEn)
-      .toBe("Clock-out missing: tracking stopped");
+      .toBe("Departure not logged: tracking stopped");
   });
 });
 

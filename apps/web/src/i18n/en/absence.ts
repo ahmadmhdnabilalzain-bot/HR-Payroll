@@ -18,8 +18,8 @@ export const absence = {
   hrDecides: "HR decides what the day is.",
   decide: "What happened",
   unexplainedTitle: "Unexplained absence today",
-  unexplainedLede: "Due to work, no check-in, no leave and no message " +
-    "after {cutoff}. HR decides what the day is; pay follows.",
+  unexplainedLede: "Due to work, no attendance logged, no leave and no " +
+    "message after {cutoff}. HR decides what the day is; pay follows.",
   unexplainedNone: "Nobody is unexplained today. The check runs after " +
     "{cutoff}; move the demo clock on the Clock card to try it.",
   shiftFrom: "Shift from {time}.",
