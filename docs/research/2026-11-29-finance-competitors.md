@@ -17,7 +17,7 @@ UAE bank WPS channels.
    expense page mentions no cards and no VAT (S13).
 3. **Zoho Payroll UAE is the finance benchmark both should be measured
    against**: it posts monthly gratuity accrual to Zoho Books as a journal and
-   reports gratuity liability by date (S20, S21). Neither vendor page read
+   reports gratuity liability by date (S20, S19). Neither vendor page read
    shows this.
 4. **The bank client changes the brief.** MOHRE Resolution 340 of 2026,
    Article 4(10), lists "Banks and financial institutions" among the cases
@@ -34,6 +34,9 @@ Evidence labels used below:
   page; not opened in full. Treat as unconfirmed.
 - **vendor claim**: marketing wording, no mechanism shown.
 - **not found**: searched, nothing seen. Not the same as "absent".
+- Vendor feature claims are single-source (the vendor's own page) unless two
+  source IDs are cited. "Model extraction" means a tool returned an answer
+  or quotes drawn from the page, not the page itself.
 - Tiers: **T1** vendor or official primary source; **T2** reputable
   secondary (review platform, law-firm or big-four note); **T3** other
   (blogs, partners, competitors).
@@ -50,17 +53,17 @@ All retrieved 2026-11-29. "Page date" is what the page itself shows.
 | S4 | https://www.bayzat.com/integrations/quickbooks | T1 | full | "Last updated October 2026" |
 | S5 | https://www.bayzat.com/corporate-cards | T1 | full | none |
 | S6 | https://www.bayzat.com/finance | T1 | full | none |
-| S7 | https://www.bayzat.com/accounts-payable | T1 | model extraction only | none |
+| S7 | https://www.bayzat.com/accounts-payable | T1 | full (markdown) | none |
 | S8 | https://bayzathelp.zendesk.com/hc/en-gb/articles/32822973364625-Accounts-Payable-Partial-Payment | T1 | full | none |
 | S9 | https://www.bayzat.com/work-expenses | T1 | full | none |
 | S10 | https://www.bayzat.com/integrations/all (Tally, SAP, Dynamics, Workday, Airbase claims) | T1 | excerpt | none |
 | S11 | https://www.keka.com/ae/payroll-software | T1 | full | modified 2026-09-10 |
 | S12 | https://www.keka.com/ae/pricing | T1 | full | modified 2026-10-15 |
-| S13 | https://www.keka.com/ae/expense-management-software | T1 | model extraction only | modified 2026-09-10 |
+| S13 | https://www.keka.com/ae/expense-management-software | T1 | full (markdown) | modified 2026-09-10 |
 | S14 | https://help.keka.com/hc/en-us/articles/39946770475153-Accounting-Integration-with-Zoho-Books | T1 | full | none |
 | S15 | https://www.keka.com/marketplace/app/tallyforpayroll and /zohobooksforpayroll | T1 | excerpt | none |
-| S16 | https://developers.keka.com/ and /docs/getting-started-with-webhooks | T1 | excerpt | none |
-| S17 | https://www.g2.com/products/bayzat-bayzat/reviews?qs=pros-and-cons | T2 | full | reviews 2021 to Aug 2026 |
+| S16 | https://developers.keka.com/ and /docs/getting-started-with-webhooks | T1 | excerpt; the reference index page returned no extractable endpoint list | reference page modified 2025-11-06 |
+| S17 | https://www.g2.com/products/bayzat-bayzat/reviews?qs=pros-and-cons | T2 | page 1 of 2 only (about 10 of 14 reviews) | reviews 2021 to Aug 2026 |
 | S18 | https://www.g2.com/products/keka/reviews?qs=pros-and-cons | T2 | model extraction only | reviews to 2026-11-26 |
 | S19 | https://www.zoho.com/en-ae/payroll/pricing-comparison/ | T1 | full | none |
 | S20 | https://www.zoho.com/en-ae/payroll/whats-new/ | T1 | model extraction (quotes) | entries 2024 to 2026 |
@@ -72,7 +75,7 @@ All retrieved 2026-11-29. "Page date" is what the page itself shows.
 | S26 | https://peoplemanagingpeople.com/tools/keka-hr-review/ | T3 | excerpt | undated |
 | S27 | https://www.selectsoftwarereviews.com/reviews/keka | T3 | excerpt | undated |
 | S28 | https://www.zimyo.me/insights/alternative-to-bayzat/ and https://hrx360.com/hrx360-vs-bayzat | T3 (competitors) | excerpt | undated |
-| S29 | https://uaelegislation.gov.ae/en/legislations/1541/download (Decree-Law 33/2021) and the MOHRE copy | T1 | excerpt | in force |
+| S29 | https://uaelegislation.gov.ae/en/legislations/1541/download (Decree-Law 33/2021) and the MOHRE copy | T1 | Article 51 via verbatim-quote extraction of the 46-page official PDF | in force |
 | S30 | https://www.mohre.gov.ae/assets/download/1f19ab7b/Ministerial%20Resolution%20No.%200340%20of%202026.pdf.aspx | T1 | full | issued 2026-05-12 |
 | S31 | https://www.mohre.gov.ae/en/guidance-and-awareness-portal-new/wages-protection-system | T1 | full | modified 2026-11-23 |
 | S32 | https://mof.gov.ae/wp-content/uploads/2026/10/Ministerial-Decision-No.-197-of-2026-%E2%80%93-Amending-Certain-Provisions-of-Ministerial-Decision-No.-243-of-2025-on-the-Electronic-Invoicing-System_En.pdf | T1 | model extraction (quotes) | in force 2026-10-01 |
@@ -103,14 +106,14 @@ Article 2 (85%) and Article 4 (exclusions) are quoted in section 5.
 | Journal controls | Help article: "Single CTA to push records to accounting software" and "Audit trail for the records that will be pushed" (S3). | verified, T1 |
 | Cost-centre posting | Payroll FAQ: "For companies with multiple entities or cost centers, Bayzat distributes payroll costs automatically across your chart of accounts." Vendor claim; no mechanism, no allocation-percentage detail (S1). | vendor claim |
 | Bookkeeping or ledger | None seen. Page "Payroll and bookkeeping, together at last" describes automating data entry into your accounting system (S2). | not found |
-| Expense claims | Receipt OCR ("snap a picture"), "custom chain of approvals", approved expense "automatically added to that employee's payroll amount ... or paid in advance of the pay cycle" (S9, S1). | verified, T1 |
-| Corporate cards | Unlimited virtual and physical Mastercard cards; daily and monthly limits; online and international toggles; "cards are prepaid, spend can never leave the boundaries you fund"; "every card carries your limits, approvers, and cost centers"; out-of-policy spend "added to payroll as a salary deduction" (S5, S6). Issuing bank not named on pages read. | verified, T1 |
-| Accounts payable | "Every supplier invoice captured as it arrives, approved through flows that route themselves, and paid from one place, with payments reconciling straight into your accounting" (S6). Help centre shows Payment Initiator and Payment Authoriser roles, MFA on create and authorise, partial payments, payment advice download (S8). AP page extraction: "Automate journal entries, cost allocations, and reconciliations" (S7). | S6, S8 verified; S7 excerpt |
+| Expense claims | Receipt OCR (employees "simply snap a picture of their receipt"), "custom chain of approvals", approved expense "automatically added to that employee's payroll amount for the end of month"; S1 adds "or paid in advance of the pay cycle" (S9, S1). | verified, T1 |
+| Corporate cards | Unlimited virtual and physical Mastercard cards; daily and monthly limits; online and international toggles; "cards are prepaid, spend can never leave the boundaries you fund"; "every card carries your limits, approvers, and cost centers"; for out-of-policy spend, "reject it with a reason and add it to payroll as a salary deduction" (S5, S6). Issuing bank not named on pages read. | verified, T1 |
+| Accounts payable | "Every supplier invoice captured as it arrives, approved through flows that route themselves, and paid from one place, with payments reconciling straight into your accounting" (S6). Help centre shows Payment Initiator and Payment Authoriser roles, MFA on create and authorise, partial payments, payment advice download (S8). AP page (read in full): "Automate journal entries, cost allocations, and reconciliations"; "Access to Global AED Account With JP Morgan"; "30 global accounts in major currencies"; automated invoice handling, document management, "Real-time Reporting and Analytics". The page has no wording on VAT, e-invoicing, budgets, audit trail or multi-entity (S7). | S6, S7, S8 verified |
 | Bank reconciliation | Only the AP-to-accounting claim above. Reconciliation of company bank statements: not found. | not found |
 | Cross-border / FX | "Global accounts", 130+ countries, local-currency payouts (S6). Payroll "supports over 130 currencies" (S1). | vendor claim |
 | WPS and file formats | "Generates a compliant SIF ... in the exact format required by MOHRE and the Central Bank"; "Over 100 customized payroll templates ... payroll files and SIF files" (S1). Per-bank SIF layouts: not stated. Resolution 340 (1st-of-month due date, 85% test): not mentioned. | verified (claim), layouts not found |
 | End-of-service | FAQ: "21 days of basic salary per year for the first 5 years, then 30 days per year after", final settlement report with leave payout and loan deductions (S1). The FAQ does not mention the two-years'-wage cap in Article 51 (S29). Accrual to GL and liability report: not found. | verified (claim); accrual not found |
-| VAT / corporate tax | Not found on S1, S4, S6, S7, S9. | not found |
+| VAT / corporate tax | Not found on S1, S4, S6, S7, S9, all read in full. | not found |
 | Budgets / cost centres | Cost centres appear on cards (S5). Budgets: not found. | partial |
 | Approvals and audit | "Every transaction carries an owner, an approver and a timestamp, so audits become a search" (S6); payroll "approval processes", "audit-ready controls" (S1). | vendor claim |
 | Reports and exports | "AI to deliver intelligent insights ... forecast future payroll expenses" (S1). Vendor claim; no sample shown. | vendor claim |
@@ -118,8 +121,8 @@ Article 2 (85%) and Article 4 (exclusions) are quoted in section 5.
 | Pricing | Quote-based. `bayzat.com/pricing` returns 404 (retrieved 2026-11-29). Competitor pages (S28) say quote-based per employee per month; they have a commercial interest. | not published |
 | Tier gating | No page states which finance feature sits in which tier. | not found |
 
-Vendor statistics on S1 ("15-20 hours monthly", "99% fewer errors",
-"30-40% faster month-end close") are marketing figures with no method shown.
+Vendor statistics on S1 (15-20 hours saved monthly, errors cut by 99%,
+month-end close 30-40% faster) are marketing figures with no method shown.
 Do not repeat them.
 
 ### 2.2 Keka (keka.com/ae)
@@ -129,18 +132,18 @@ Do not repeat them.
 | Payroll journals and GL export | Help article: "Generate journal vouchers (JVs) every month"; "Export to Zoho Books" posts to "Accountant, Manual Journal", or "Download" as XLSX. "The sum of debit and credit entries should match." Re-finalised payroll: regenerate and re-export; earlier JVs move to Archives; "You cannot delete a JV once it has been exported" (S14). | verified, T1 |
 | Which accounting systems | Zoho Books (S14). Tally via XML journal vouchers, mapping done manually "no login needed" (S15). Expense page: "integrations to SAP, QuickBooks, and Xero" (S13). Mapping per legal entity (S15). | S14 verified; S13, S15 excerpt |
 | Bookkeeping or ledger | None seen. | not found |
-| Expense management | OCR receipt scan, "multi-level approval flows based on roles, departments, or expense types", mileage from attendance, advances settled against expenses, category budget caps, reimbursement "within payroll or off cycle", approved expenses "flow into accounting with mapped GL codes" (S13). | S13 excerpt |
+| Expense management | OCR receipt scan, "multi-level approval flows based on roles, departments, or expense types", claims routed "matched to the employee's entity, cost centre, and spend limit", mileage from attendance, advances settled against expenses, category caps ("Control budgets across travel, meals, mileage"), ride-platform expense capture, spend insight "across teams, departments, and cost centers", reimbursement "within payroll or off cycle", approved expenses "flow into accounting with mapped GL codes" (S13). | verified, T1 |
 | Expense tier | Pricing page lists expense management and accounting integration under Foundation (the lowest plan). Automatic distance calculation is an add-on (S12). | verified, T1 |
-| Corporate cards | Not on the expense page extraction (S13); not on S11 or S12. | not found |
+| Corporate cards | Not on S13, S11 or S12, all read in full. | not found |
 | Bank reconciliation | "automatic reconciliation" appears once in expense-to-accounting wording (S13). Bank statement reconciliation: not found. | not found |
 | WPS and file formats | "Generate salary information files (SIF) and payroll reports required for WPS salary transfers with built-in validations" (S11). Per-bank layouts not stated. Resolution 340: not mentioned. | verified (claim) |
 | End-of-service | "Automatically calculate gratuity ... tracked throughout employment and applied accurately during final settlements" (S11 FAQ). A "gratuity calculator" appears in the Strength plan under exit management (S12). GL accrual posting and liability report: not found. | claim; accrual not found |
 | UAE statutory | GPSSA contributions, sick-leave payout, annual-leave advance, air-ticket entitlement tracking (S11). | verified (claim) |
-| VAT / corporate tax | Expense page extraction: no VAT content (S13). | not found |
-| Budgeting / analytics | "Compare planned versus actual compensation costs, and forecast budgets" (S11). Headcount planning in Growth plan (S12). Payroll groups "by entity, project, pay type, or nationality" (S11). | vendor claim |
+| VAT / corporate tax | No VAT or tax wording on S13 or S11, read in full. | not found |
+| Budgeting / analytics | "Compare planned versus actual compensation costs, and forecast budgets" (S11). Headcount planning in Growth plan (S12). Payroll groups "by entity, project, pay type, or nationality" (S11). Expense category caps and cost-centre insight (S13). | vendor claim |
 | Approvals and audit | Multi-level expense approvals (S13); "Workflow Automation" in Growth plan (S12). Payroll audit log: not found. | partial |
 | Reports and exports | "Custom Reports Builder" in Growth plan (S12). JV export to XLSX (S14). | verified (S12, S14) |
-| Open API | `developers.keka.com` exists with REST docs and webhooks (S16). Pricing page lists "API & Webhooks" as an add-on, not part of any plan (S12). A third-party site puts API access in Growth; the vendor's own AE page prevails. | verified (add-on) |
+| Open API | `developers.keka.com` exists with REST docs and webhooks, including a salary-updated webhook event (S16 excerpt). A third-party listing says the API covers payroll and expense management (apis.io, T3, excerpt). I could not extract the endpoint index, so whether journal or ledger endpoints exist is **not confirmed**. Pricing page lists "API & Webhooks" as an add-on (S12). A third-party site puts API access in Growth; the vendor's own AE page prevails. | add-on verified; endpoints not confirmed |
 | Multi-entity | "Payroll for Multiple Legal Entities" is an add-on (S12). | verified |
 | Pricing | No prices on the AE page; "Give us a call" (S12). Third-party price listings seen in search results are in INR or USD for other regions and conflict with each other; not used. | not published |
 | Data hosting | "Keep payroll data securely hosted within UAE infrastructure" (S11). Relevant to the bank. | vendor claim |
@@ -170,17 +173,19 @@ Strength: a bank needing maker-checker with custom roles must buy up.
 | Xero | Xero Payroll "powered by Gusto" is a US product (S25). UAE payroll in Xero: a UAE accountant blog describes manual salary journals and WPS records; not checked against Xero documentation. | excerpt; T3 |
 | UAE bank WPS channels | MOHRE's page lists partner institutions: Al Ansari, LuLu, Al Fardan, GCC Exchange, ADIB, e&money, Wio, Habib Bank, Botim, mBank, Ajman Bank, Emirates NBD, DIB, First Gulf Exchange, Lari, FAB and Mashreq NEO (S31). SIF layouts differ by channel; see `2026-11-25-wps-sif-layout.md`. | verified, T1 |
 
-Reading across: only Zoho posts gratuity accrual to a ledger and only Odoo
-holds the whole chain (ledger, VAT201, corporate tax report, WPS file, EOS
-payslip) in one product. Odoo is the realistic "better than the SaaS
-payroll vendors" benchmark for the finance module.
+Reading across, of the pages seen: Zoho is the only one shown posting
+gratuity accrual to a ledger, and Odoo's UAE documentation (excerpts only)
+describes the widest chain in one product (ledger, VAT201, corporate tax
+report, WPS file, end-of-service payslip). Odoo is the likely benchmark for
+the finance module, but its docs were not opened in full and nothing was run.
 
 ## 4. Gaps and weak spots users report
 
 Dated, with staleness flagged. Reviews are thin.
 
-**Bayzat (G2, S17).** 14 reviews, 4.6 average, 11 five-star and 3
-four-star as shown. 13 of 14 from the Middle East.
+**Bayzat (G2, S17, page 1 of 2 read).** 14 reviews, 4.6 average, 11
+five-star and 3 four-star as shown. 13 of 14 from the Middle East. Second
+page of reviews not read.
 - Cost: "Bayzat's pricing structure may not be suitable for all businesses,
   especially for smaller companies or startups with limited budgets"
   (Mid-Market, 2023-06-08; stale).
@@ -191,23 +196,27 @@ four-star as shown. 13 of 14 from the Middle East.
 - "No accounting system integrations, but do let us download in custom
   formats" (Financial Services, 2021-03-06; stale, and contradicted by the
   current integration pages S3, S4. Do not use as a gap.)
-- The only 2026 review (2026-08-20) is flagged by G2 as from a "business
-  partner of the seller or seller's competitor, not included in G2 scores"
-  and lists no dislike.
+- The 2026 review on page 1 (2026-08-20) is flagged by G2 as from a
+  "business partner of the seller or seller's competitor, not included in G2
+  scores" and its dislike field repeats the praise text.
 - Finance-specific complaints (corporate cards, AP, gratuity accrual): none
   found. Corporate cards and AP pages look recent; there is no review
   evidence about them either way.
 
-**Keka (G2, S18, extraction).** 2,531 reviews, 4.4 average.
+**Keka (G2, S18, model extraction of the page).** 2,531 reviews, 4.4
+average. The extraction attributed dates and reviewers inconsistently (two
+different dislike texts carried the same date), so the dates below are "as
+reported by the extraction, not confirmed". Quotes are as extracted.
 - Support: "The backend team is a bit slow, and we usually have to wait for a
-  reply" (Mid-Market, updated 2026-11-19).
+  reply" (Mid-Market, updated 2026-11-19 as reported).
 - Reporting: "the analytics tools lack flexibility for more advanced,
   department-specific insights or customized dashboards without Excel
-  exports" (same reviewer, 2026-11-19).
+  exports" (Mid-Market, 2026-11-19 as reported).
 - Customisation: "Customization is sometimes limited in areas like shift
-  settings, complex salary structures, or policy exceptions" (same).
+  settings, complex salary structures, or policy exceptions" (same review as
+  reported).
 - Payslip: "no option available to download salary break-out in the pdf
-  format" (Mid-Market, updated 2026-10-16).
+  format" (Mid-Market, 2026-10-16 as reported).
 - The extraction stated that no review on that page mentions accounting
   integration, expenses or UAE. That is absence on one page, not proof.
 - Secondary (T3, undated, single source each): "Feature set is focused
@@ -227,15 +236,15 @@ owner's counsel and the bank's compliance team decide.
 
 | # | Point | Primary source | Status |
 |---|---|---|---|
-| L1 | End-of-service gratuity for foreign full-time workers with at least one year of continuous service: "21 days for each year of the first five years of service" and "30 days for each year in excess", calculated "according to the basic wage"; part-year benefit pro rata after one year; unpaid absence days excluded; based on last basic wage; "does not exceed two years' wage"; employer may deduct sums due by law or judgment. Nationals follow pension and social-security legislation. Cabinet may approve alternative end-of-service systems. Article 51 (S29). | Federal Decree-Law 33 of 2021, Art. 51, via uaelegislation.gov.ae and MOHRE copy | excerpt of official text; read the article before coding |
+| L1 | Article 51, foreign full-time worker "who has completed one or more years of continuous service": "The wage of twenty-one (21) days for each year of the first five years of service" and "The wage of thirty (30) days for each year in excess of that", "calculated according to the basic wage"; a benefit "for parts of the year in proportion to the amount spent in work, provided that he has completed one year of continuous service"; "The days of absence from work without pay shall not be included in the calculation of the duration of service"; calculated on "the last basic wage received"; total "does not exceed two years' wage"; the employer may deduct amounts due by law or by judgment; the Cabinet may approve alternative systems; nationals follow the pension legislation (S29). | Federal Decree-Law 33 of 2021, Art. 51 | verified by verbatim-quote extraction of the official PDF; clause numbers not preserved, so check them before citing in code |
 | L2 | Wage due date: "The first day of each Gregorian month shall be designated as the unified due date for the payment of workers' wages ... for the preceding Gregorian month." In force "as of June 1, 2026". Establishments pay "through the Wage Protection System approved by the Ministry" and "shall submit documents and data to prove the payment" (Art. 1, S30). | MOHRE Ministerial Resolution 340 of 2026 | verified, full text read |
 | L3 | 85% threshold: an establishment is compliant if "no later than the due date, it transfers no less than 85% of the total wages due"; a worker is not deemed unpaid if they receive "no less than 85% of their entitled wage value, provided that the difference results from established lawful deductions" (Art. 2, S30). | same | verified |
 | L4 | Exclusions from WPS include "10. Banks and financial institutions." Also workers on approved unpaid leave, absconding workers with a report filed, mission permits up to three months, and others (Art. 4, S30). | same | verified. See Q1 |
 | L5 | The resolution text read does not define a SIF layout or file format; the MOHRE page lists partner institutions (S31). | same | SIF layout stays per-channel; see existing SIF note |
 | L6 | Corporate tax records: a Taxable Person "shall maintain all records and documents for a period of (7) seven years following the end of the Tax Period to which they relate" (S34). FTA press note repeats seven years for taxable and exempt persons (S35). | Federal Decree-Law 47 of 2022 on Corporate and Business Tax; FTA | excerpt; article number not captured; S35 over 12 months old |
 | L7 | VAT records: the VAT law excerpt says capital-asset records are kept "for at least ten years". The general VAT retention period was not read. | Federal Decree-Law 8 of 2017, via uaelegislation.gov.ae | partly unverified |
-| L8 | Tax Procedures Law (Federal Decree-Law 28 of 2022) governs record keeping "notwithstanding" the corporate tax rule in some respects. Not read in full. | uaelegislation.gov.ae | unverified |
-| L9 | E-invoicing: Ministerial Decisions 243 and 244 of 2025 set the framework; MD 197 of 2026, in force 1 October 2026, rewrites Article 4 and sets issuance "within fourteen (14) Business Days from the Date of Business Transaction". Article 4(e) excludes "Financial services that are exempt from VAT or subject to VAT at the zero rate, in accordance with Article 42 of the VAT Executive Regulation" (S32). Phasing per EY (30 Sep 2025, over 12 months old): pilot 1 July 2026; mandatory 1 January 2027 for revenue of AED 50m or more; 1 July 2027 below that; government 1 October 2027 (S33). A T3 note says an appointment deadline moved to 30 October 2026 (S37). Dates not re-confirmed on mof.gov.ae. | MoF Ministerial Decisions | MD 197 verified by extraction; dates secondary |
+| L8 | The corporate tax record-keeping rule in L6 applies "notwithstanding the provisions of the Tax Procedures Law" (S34), so it overrides the Tax Procedures Law for corporate tax records. The Tax Procedures Law's own retention rule (Federal Decree-Law 28 of 2022) was not read. | uaelegislation.gov.ae | Tax Procedures Law rule not read |
+| L9 | E-invoicing: Ministerial Decisions 243 and 244 of 2025 set the framework; MD 197 of 2026, in force 1 October 2026, rewrites Article 4 and sets issuance "within fourteen (14) Business Days from the Date of Business Transaction". Article 4(e) excludes "Financial services that are exempt from VAT or subject to VAT at the zero rate, in accordance with Article 42 of the VAT Executive Regulation"; Article 4(f) excludes "Business Transactions carried out between Persons who are members of the same Tax Group, for a period of twenty-four (24) months starting from 1 January 2027" (S32). Phasing per EY (30 Sep 2025, over 12 months old): pilot 1 July 2026; mandatory 1 January 2027 for revenue of AED 50m or more; 1 July 2027 below that; government 1 October 2027 (S33). A T3 note says an appointment deadline moved to 30 October 2026 (S37). Dates not re-confirmed on mof.gov.ae. | MoF Ministerial Decisions | MD 197 verified by extraction; dates secondary |
 | L10 | Personal data in payroll and HR records: see `2026-11-26-pdpl-primary.md`. | Federal Decree-Law 45 of 2021 | not re-verified here |
 | L11 | Pension contributions (GPSSA for nationals): see `2026-11-26-gpssa-primary.md`. | GPSSA | not re-verified here |
 | L12 | DIFC Employee Workplace Savings (DEWS) applies to DIFC employers; Zoho lists a "DIFC-DEWS summary" report (S19). No DIFC primary text read. | DIFC | unverified |
@@ -269,17 +278,17 @@ is weak evidence); **unverified** = depends on facts I could not check.
 | 1 | **Native double-entry ledger** (chart of accounts, journals, trial balance, period view) that payroll, expenses and AP post into, plus export to the bank's GL | Finance sees cost and liability without a second system | Integrates out to Zoho Books, Tally, others (S14, S15); ledger not found | Integrates out (S3, S4); ledger not found | likely gap | Run payroll, open the trial balance, show salary expense and payables moving, export journal CSV |
 | 2 | **Gratuity accrual posted monthly** to expense and liability accounts, with a roll-forward report (opening, charge, paid, closing) and a by-date liability report; rules per L1 including the two-year cap and part-year pro rata | An audited balance-sheet liability; Zoho already does this (S20) | Tracks "throughout employment" (S11); GL posting not found | Calculates at exit (S1); accrual not found | likely gap | Month-end close screen, then the liability report as at any date, tied to the GL balance |
 | 3 | **Leave-pay and air-ticket accruals** as provisions in the GL | Unrecorded leave liability is a common audit finding | Tracks air-ticket entitlement (S11); provision posting not found | Leave salary and air-ticket pay items exist (S1); provision not found | likely gap | Show provision balance by employee and the journal behind it |
-| 4 | **Dimensional posting with split allocation** (cost centre, department, project, entity; for example 60/40 for a shared employee) | Branch and department P&L for a bank | Payroll groups by entity or project (S11); allocation depth not shown | Cost-centre distribution is a vendor claim (S1) | unverified | Allocate one employee across two cost centres, show both P&L lines |
+| 4 | **Dimensional posting with split allocation** (cost centre, department, project, entity; for example 60/40 for a shared employee) | Branch and department P&L for a bank | Expense claims route by entity, cost centre and spend limit; spend insight by cost centre (S13); payroll split across cost centres not shown | Cost-centre distribution of payroll is a vendor claim (S1) | partly covered; split allocation unverified | Allocate one employee across two cost centres, show both P&L lines |
 | 5 | **End-to-end segregation of duties**: a different person must prepare, approve, post to the GL and release the payment file, enforced by role, with the rule shown | Internal-audit control the bank will test | Custom roles need Strength plan (S12); payroll maker-checker not found | AP has initiator and authoriser with MFA (S8); payroll chain not found | likely gap | Try to approve your own run and be refused; show the audit entry |
 | 6 | **Period close and lock**: close checklist, locked periods, adjusting entries after lock | Stops silent changes after reporting | Re-finalise and regenerate JV after rollback (S14), which suggests no hard lock; not stated | not found | likely gap | Lock a month, attempt a backdated edit, show it blocked and the adjustment path |
 | 7 | **Reversal by contra-entry and an exportable audit pack** (who, what, when, before and after; payroll register tied to GL) | Auditors want reversals visible, not overwritten | JV re-export updates the earlier entry and archives older ones (S14) | "Audit trail for the records that will be pushed" (S3); tie-out report not found | likely gap | Reverse a posted run; show both entries and the one-click audit export |
 | 8 | **Bank reconciliation** of salary, reimbursement and AP payments against imported statement files, with unmatched-item queue | Closes the loop from approved payment to cleared cash | not found | AP "reconciling straight into your accounting" is a claim (S6); statement matching not found | likely gap | Upload a sample statement CSV, auto-match, resolve exceptions |
 | 9 | **UAE VAT on expense claims**: tax registration number captured from receipt, 5% split, recoverable versus blocked, feeding a VAT return working | VAT recovery and the VAT201 evidence trail; partial exemption rules for a bank are an open point (Q2) | VAT not found (S13) | VAT not found | likely gap | Submit a receipt, show net, VAT and recoverability, then the return working |
-| 10 | **Supplier e-invoice intake and the 14-business-day clock** under the e-invoicing decisions (L9), with scope decided per Article 4 | New obligation from 2026 to 2027; the bank needs to know which flows are in scope | AP not offered in pages read | AP page extraction shows no e-invoice wording (S7) | likely gap | Receive a structured invoice, validate fields, show the due-date clock; format per MoF guidelines, which I have not read |
+| 10 | **Supplier e-invoice intake and the 14-business-day clock** under the e-invoicing decisions (L9), with scope decided per Article 4 | New obligation from 2026 to 2027; the bank needs to know which flows are in scope | AP not offered in pages read | AP page, read in full, has no e-invoice wording (S7) | likely gap | Receive a structured invoice, validate fields, show the due-date clock; format per MoF guidelines, which I have not read |
 | 11 | **Corporate-tax tagging** of payroll and expense accounts (allowable, disallowed, partly allowable) with a working schedule | Feeds the corporate tax return; Odoo does a version (S22) | not found | not found | likely gap | Tag accounts, show the schedule that feeds a tax computation |
 | 12 | **Budget control at approval**: show remaining budget by cost centre when an approver acts; warn or block | Prevents overspend before it is posted | Category caps on expense claims (S13); AP and payroll budgets not found | Budgets not found | likely gap | Approve an invoice over budget, show the warning and override trail |
-| 13 | **Multi-entity with intercompany recharge** (staff cost recharged between group entities, eliminated on consolidation) | Group banks and holding structures | Multi-entity payroll is a paid add-on (S12) | Multi-entity claim only (S1) | verified gap on packaging (add-on); recharge unverified | Post a recharge between two entities, show elimination in a consolidated view |
-| 14 | **API and webhooks included**, with journal, ledger and approval endpoints and per-key audit | Integration with the bank's core systems | API and webhooks are a paid add-on (S12) | API documentation not found | verified gap (Keka add-on); Bayzat unverified | Show the OpenAPI spec and a webhook firing on a posted journal |
+| 13 | **Multi-entity with intercompany recharge** (staff cost recharged between group entities, eliminated on consolidation) | Group banks and holding structures | Multi-entity payroll is a paid add-on (S12): a packaging point, not a capability gap; recharge not found | Multi-entity claim only (S1); recharge not found | recharge: likely gap. Note MD 197 Art. 4(f) exempts same-tax-group transactions from e-invoicing for 24 months from 2027-01-01, which affects how recharges are documented | Post a recharge between two entities, show elimination in a consolidated view |
+| 14 | **API and webhooks included**, with journal, ledger and approval endpoints and per-key audit | Integration with the bank's core systems | API and webhooks are a paid add-on (S12): a packaging point, not a capability gap; journal endpoints not confirmed (S16) | API documentation not found | Keka: packaging point; Bayzat: likely gap (not found) | Show the OpenAPI spec and a webhook firing on a posted journal |
 | 15 | **WPS rule pack for SMEs**: day-1 due date, late alert from day 2, 85% test, exclusion codes, each parameter configurable (L2 to L4). Not the bank's headline; keep for the SME segment | SME clients cannot track the 2026 rule change by hand | Resolution 340 not mentioned on S11 | Not mentioned on S1 | likely gap | Run a late payroll, show alert and the 85% calculation; disclose Q1 for bank customers |
 
 Notes on the table:
@@ -309,6 +318,9 @@ Notes on the table:
 - The e-invoicing format and data model (Ministry guidelines v2.0, quoted by
   S37, not opened).
 - Which Zoho plan contains which finance row (S19 tick marks lost).
+- Keka API endpoint list (the reference index returned nothing extractable),
+  so whether journal or ledger endpoints exist is open.
+- Page 2 of Bayzat's G2 reviews, and the full text of Odoo's UAE docs.
 - Whether Zoho Books UAE handles VAT201 (not fetched); Odoo's report
   edition requirements.
 - Existing repo note `2026-11-25-uae-spend-ap-specialists.md` may cover
