@@ -1755,3 +1755,21 @@ see something, never blank pages. The advisor sets how much data:
 - Sequence: one serial agent after finance A1b and the WPS follow-up
   merge; before the full e2e and before Arabic. The dead-click and
   fail-open walks are sharded per section with a fresh page.
+
+### 24w. El Nilein pack built (agent note, 29 Nov)
+
+`elnilein` is a pack on the bank layer (`?tenant=elnilein`), beside the
+untouched demo bank. Public details only, read from nileinuae.com on 29
+Nov 2026: name, Arabic name (nileinuae.com/ar/), address and telephone
+line (contact page) and the indigo of the site's buttons (#312782; the
+page's primary read #2C3686, so the owner confirms). Left out on purpose:
+e-mail address, licence or registration number, the licensing line, the
+"since 1977" claim. Roster and pay are the demo bank's, so the headline
+figures are the same. The colour is in the PDF letterhead only. Every
+PDF, CSV and Excel file of a tenant with `demoMark`, a brand colour or a
+logo slot says "Demo, sample data"; its stamp reads DEMO, SAMPLE DATA,
+never the client's name. Open: the logo file (slot `elnilein-logo`, bytes
+not committed, `src/pdf/brand-assets/` is git-ignored) and drawing an
+image in the PDF writer (ASCII only today; the name is drawn as a
+wordmark meanwhile). The salary file (text/plain, machine format) carries
+no mark.

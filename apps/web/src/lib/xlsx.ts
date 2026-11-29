@@ -1,3 +1,4 @@
+import { demoMark } from "../tenant/demoMark";
 import { filsDecimal, guard, type Cell } from "./csv";
 
 /**
@@ -217,6 +218,8 @@ function sheetXml(sh: Sheet): string {
     n += 1;
     rows.push(rowXml(n, cells));
   };
+  const mark = demoMark();
+  if (mark !== null) line([inline("A" + (n + 1), mark, S_TEXT)]);
   if (sh.title !== undefined) {
     line([inline("A" + (n + 1), sh.title, S_TITLE)]);
   }

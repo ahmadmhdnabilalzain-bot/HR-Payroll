@@ -15,7 +15,8 @@ const tenantRoutes = (tenant: string | null): ReturnType<typeof leakRoutes> =>
  * tests/unit/leak-routes.test.ts) at 1440 x 900.
  *
  * The same walk runs once more for the insurer and the contractor
- * (`?tenant=najma`, `?tenant=mirsal`): their own people and pay, and the
+ * (`?tenant=najma`, `?tenant=mirsal`,
+ * `?tenant=elnilein`): their own people and pay, and the
  * routes of modules they do not have (which must answer "not on for
  * your company", never a figure). The tenant passes use the five core
  * seats; the bank's pass keeps all fourteen.
@@ -117,7 +118,7 @@ async function pickRole(page: Page, role: Role): Promise<void> {
 }
 
 /** The tenants the second pass walks (the bank is the default pass). */
-const TENANTS = ["najma", "mirsal"] as const;
+const TENANTS = ["najma", "mirsal", "elnilein"] as const;
 type Tenant = (typeof TENANTS)[number];
 const TENANT_ROLES: readonly Role[] = ["hr", "gm", "manager", "employee",
   "it"];
