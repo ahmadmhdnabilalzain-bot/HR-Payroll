@@ -280,7 +280,7 @@ With HR 1 · For sign-off 1 · On hold 1
 [aria-label] Show
 [aria-label] Switch to dark theme
 [aria-label] Who moved it most
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Fix
 [title] Grade 10B, Executive
 [title] Grade 7C, Manager
@@ -477,7 +477,7 @@ ZB-0001
 [aria-label] Rating by review cycle
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Grade 10B, Executive
 [title] Grade 3C, Officer
 [title] Grade 6A, Senior specialist
@@ -573,7 +573,7 @@ Zarqan Demo Bank
 [aria-label] Payment
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -606,7 +606,7 @@ This settlement was not found. Go back to the list to pick another.
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -741,7 +741,7 @@ ZB-0002
 [aria-label] Rating by review cycle
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Grade 10B, Executive
 [title] Grade 3C, Officer
 [title] Hide amounts
@@ -823,7 +823,7 @@ Zarqan Demo Bank
 [aria-label] Payment
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -856,7 +856,7 @@ This settlement was not found. Go back to the list to pick another.
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -997,7 +997,7 @@ ZB-0003
 [aria-label] Rating by review cycle
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Grade 10B, Executive
 [title] Grade 2A, Associate
 [title] Grade 2C, Associate
@@ -1089,7 +1089,7 @@ Zarqan Demo Bank
 [aria-label] Payment
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -1122,7 +1122,7 @@ This settlement was not found. Go back to the list to pick another.
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -1196,7 +1196,7 @@ To check
 [aria-label] Previous and next step
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -1230,7 +1230,7 @@ Signed in as
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -1305,7 +1305,7 @@ Who is late
 [aria-label] Stages
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -1441,7 +1441,7 @@ The guideline gives 3 steps at 5, up to the top of the grade's band.
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -1519,7 +1519,7 @@ Step Done Of Share
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -1608,7 +1608,7 @@ Your rating
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Grade 2A, Associate
 [title] Grade 7B, Manager
 [title] Hide amounts
@@ -1686,7 +1686,7 @@ Your requests
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search requests
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -1770,7 +1770,7 @@ Who signs what
 [aria-label] Switch to dark theme
 [aria-label] Who signs what
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -1843,7 +1843,7 @@ Visa or embassy letter
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -1882,7 +1882,7 @@ Work from home
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -1941,7 +1941,7 @@ Visas
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] Take a photo of a document
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -2337,7 +2337,7 @@ Zarqan Demo Bank
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search a name or a paper
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -2450,7 +2450,7 @@ Traffic fines
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -2522,7 +2522,7 @@ Try a sample
 [aria-label] Switch to dark theme
 [aria-label] Take a photo of a document
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -2611,7 +2611,7 @@ What
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -2770,7 +2770,7 @@ Traffic fines report
 [aria-label] Print or share
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -2789,7 +2789,7 @@ Case binder
 Changed on 26 October, 4 days before pay day (the window is 14).
 Check first
 Check soon
-Demo scene: sample data. Nothing here is filed, sent or kept after you reload.
+Demo scene: sample data. Nothing here is filed or sent; entries stay in this browser tab only.
 Each line says what to check, not what happened. There are often ordinary reasons. Nothing here changes pay.
 Family members can share a phone: this may be fine.
 Home
@@ -2832,7 +2832,7 @@ Youssef Adel joined 16 November 2023.
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -2853,7 +2853,7 @@ Ayesha Siddiqui
 Case binder
 Choose a person
 Choose a reason
-Demo scene: sample data. Nothing here is filed, sent or kept after you reload.
+Demo scene: sample data. Nothing here is filed or sent; entries stay in this browser tab only.
 Emily Carter
 Fatima Al Ketbi
 Grace Wanjiru
@@ -2908,7 +2908,7 @@ Youssef Adel
 [aria-label] Open a case
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -2932,7 +2932,7 @@ Bonus or off-cycle payment
 Change of salary account
 Choose a person
 Closed
-Demo scene: sample data. Nothing here is filed, sent or kept after you reload.
+Demo scene: sample data. Nothing here is filed or sent; entries stay in this browser tab only.
 Emily Carter
 Fatima Al Ketbi
 Fill a sample account
@@ -2993,7 +2993,7 @@ Youssef Adel
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -3012,7 +3012,7 @@ By department
 Compliance 9.9 h (6) Fewer than 5 Fewer than 5 Fewer than 5 Not shown
 Corporate banking 12.5 h (12) 24.7 h (11) Fewer than 5 Fewer than 5 Not shown
 Credit and risk 8.8 h (7) 27 h (7) Fewer than 5 Fewer than 5 Not shown
-Demo scene: sample data. Nothing here is filed, sent or kept after you reload.
+Demo scene: sample data. Nothing here is filed or sent; entries stay in this browser tab only.
 Department Leave Expenses Hiring Account changes All kinds
 Executive office Fewer than 5 27.7 h (6) Fewer than 5 Fewer than 5 Not shown
 Finance 8 h (6) 37 h (5) Fewer than 5 Fewer than 5 Not shown
@@ -3050,7 +3050,7 @@ Where approvals wait, by department and by kind of request. This is about the pr
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Fewer than 5 requests
 [title] Hidden: it would give away a group smaller than the minimum
 [title] Hide amounts
@@ -3071,7 +3071,7 @@ Approval speed
 Arjun Menon has not acted within the service time. No one can stand in yet.
 Bank letter
 Confirm the proposal
-Demo scene: sample data. Nothing here is filed, sent or kept after you reload.
+Demo scene: sample data. Nothing here is filed or sent; entries stay in this browser tab only.
 Expense claim
 Fatima Al Ketbi can act. Nothing to do.
 Fatima Al Ketbi has not acted within the service time. No one can stand in yet.
@@ -3125,7 +3125,7 @@ When someone who must sign is away, has left or is late, the step goes to the st
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -3144,7 +3144,7 @@ Central Bank rulebook
 Check now
 Choose a policy
 Date it was published
-Demo scene: sample data. Nothing here is filed, sent or kept after you reload.
+Demo scene: sample data. Nothing here is filed or sent; entries stay in this browser tab only.
 Draft the redline
 Drafts
 Dress and conduct policy
@@ -3197,7 +3197,7 @@ Waiting for sign-off
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -3229,7 +3229,7 @@ Clears a worker for a client site while papers are in date.
 Close to a pay run means within
 Compiles one person's records for a case into one file.
 Cooling-off after the confirmation
-Demo scene: sample data. Nothing here is filed, sent or kept after you reload.
+Demo scene: sample data. Nothing here is filed or sent; entries stay in this browser tab only.
 Demo tenant, bank sector. The company decides its own legal settings and remains the controller of its data. Nothing on these pages says that a use is lawful. To see another tenant, add ?sector=insurer, ?sector=sme or ?tenant=real to the address.
 Finds payroll records that need a person's look.
 Governance settings
@@ -3290,7 +3290,7 @@ Warn when a paper ends within (module off)
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -3385,7 +3385,7 @@ Who alone holds a skill, an approval or a system right, so you can train a secon
 [aria-label] Show
 [aria-label] Single points of failure
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -3473,7 +3473,7 @@ Your skills
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] Your skills
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -3528,7 +3528,7 @@ Weekly pulse
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -3599,7 +3599,7 @@ Your team
 [aria-label] Sections
 [aria-label] Shared agenda
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -3693,7 +3693,7 @@ Youssef Adel, AML analyst
 [aria-label] Role review prompts
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -3793,7 +3793,7 @@ With 3 or more signals
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -3860,7 +3860,7 @@ What is it
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -3894,7 +3894,7 @@ Signed in as
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -3926,7 +3926,7 @@ Signed in as
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -3976,7 +3976,7 @@ Who is safe and who needs help, answered by each person for themselves. Nothing 
 [aria-label] Roll-calls
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -4246,7 +4246,7 @@ Youssef Adel: 3 years of service
 [aria-label] Print or share
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] From the rule pack
 [title] Hide amounts
 [title] Messages
@@ -4331,7 +4331,7 @@ What-if
 [aria-label] Print or share
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -4427,7 +4427,7 @@ Wps file processing fee: new this month
 [aria-label] Print or share
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -4557,7 +4557,7 @@ Signed in as
 [aria-label] Print or share
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -4661,7 +4661,7 @@ Youssef Adel
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -4749,7 +4749,7 @@ Vendor review. 9 November 2026 to 13 November 2026, approved on 22 October 2026 
 [aria-label] Print or share
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -4840,7 +4840,7 @@ Visas
 [aria-label] Print or share
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -4934,7 +4934,7 @@ Youssef Adel
 [aria-label] Print or share
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -5004,7 +5004,7 @@ Turn hold-back on
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -5160,7 +5160,7 @@ Youssef Adel, Not regulated
 [aria-label] Regulated as, Youssef Adel
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -5219,7 +5219,7 @@ What people wrote or said before leaving, kept by the company for the people who
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -5293,7 +5293,7 @@ Work-life balance
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -5387,7 +5387,7 @@ What was learned
 [aria-label] Print or share
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -5451,7 +5451,7 @@ Why some groups are hidden
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -5501,7 +5501,7 @@ Where reporters go
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -5589,7 +5589,7 @@ Who opened what
 [aria-label] Print or share
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -5708,7 +5708,7 @@ Zakhir
 [aria-label] km one way, Saadiyat Island
 [aria-label] km one way, Yas Island
 [aria-label] km one way, Zakhir
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -5806,7 +5806,7 @@ Your decision
 [aria-label] Retention indicators: on
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -5986,7 +5986,7 @@ Youssef Adel, 5A
 [aria-label] Workforce intelligence
 [placeholder] 30
 [placeholder] AED
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -6031,7 +6031,7 @@ What-if
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] Workforce intelligence
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -6163,7 +6163,7 @@ Youssef Adel
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] Workforce intelligence
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -6246,7 +6246,7 @@ Worth a look
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] Workforce intelligence
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -6296,7 +6296,7 @@ What staff asked IT for, in the order to act on it. The stock is held for a requ
 [aria-label] Print or share
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -6413,7 +6413,7 @@ Vista 32-inch curved monitor
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -6619,7 +6619,7 @@ ZS-MON-24-773115
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -6730,7 +6730,7 @@ Withdrawn
 [aria-label] Print or share
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -6785,7 +6785,7 @@ Your question
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] For example: how do I report sick?
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -6832,7 +6832,7 @@ Threads on your items
 [aria-label] Switch to dark theme
 [aria-label] Threads on your items
 [placeholder] Search messages
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] New message
@@ -7042,7 +7042,7 @@ ZB-0031
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Name, role or staff number
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Grade 10B, Executive
 [title] Grade 1A, Entry
 [title] Grade 1B, Entry
@@ -7106,7 +7106,7 @@ Visas
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -7245,7 +7245,7 @@ Your balance
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Optional
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Grade 1A, Entry
 [title] Grade 3A, Officer
 [title] Grade 3C, Officer
@@ -7387,7 +7387,7 @@ What this month pays
 [aria-label] Pay run steps
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -7466,7 +7466,7 @@ What the sign-off covers
 [aria-label] Sign off pay run
 [aria-label] Switch to dark theme
 [aria-label] Who prepared and who signs off
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -7747,7 +7747,7 @@ Zarqan Demo Bank
 [aria-label] Previous and next step
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -7824,7 +7824,7 @@ Variance
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -7918,7 +7918,7 @@ Variance
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -7978,7 +7978,7 @@ Waiting for sign-off 1
 [aria-label] Sections
 [aria-label] Show files
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -8047,7 +8047,7 @@ Workforce ESG report
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -8222,7 +8222,7 @@ Zarqan Demo Bank Trade licence 30 November 2026 34 Within 60 days
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -8279,7 +8279,7 @@ Status
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -8324,7 +8324,7 @@ To check
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -8431,7 +8431,7 @@ Workforce ESG report
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] This week in brief
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -8536,7 +8536,7 @@ Workforce ESG report
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] The period in brief
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -8599,7 +8599,7 @@ Variance
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -8658,7 +8658,7 @@ Workforce ESG report
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -8722,7 +8722,7 @@ Who answered, in which role and when go in the audit trail, as for an answer on 
 [aria-label] Switch to dark theme
 [aria-label] What the message says
 [aria-label] Which requests can be answered by message
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -8785,7 +8785,7 @@ Who can read it
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -8856,7 +8856,7 @@ Who may send
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] Where a message goes
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -8925,7 +8925,7 @@ Transfers
 [aria-label] Summary
 [aria-label] Switch to dark theme
 [aria-label] To do: show these
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -9007,7 +9007,7 @@ Who signs what
 [aria-label] Set cover: Vikram Rao
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -9107,7 +9107,7 @@ Your days this month as the clocks recorded them. 19 days present of 19; overtim
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -9287,7 +9287,7 @@ Year 2026
 [aria-label] Serve every customer faster and better: 80%, expected 82%
 [aria-label] Staff engagement score: 84%, expected 82%
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -9438,7 +9438,7 @@ Your objectives and key results, and how they line up with your department's.
 [aria-label] Serve every customer faster and better: 80%, expected 82%
 [aria-label] Staff engagement score: 84%, expected 82%
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -9566,7 +9566,7 @@ Watch
 [aria-label] Security patches applied on time: 65%, expected 82%
 [aria-label] Switch to dark theme
 [aria-label] Unmatched bank lines older than 5 days: 9%, expected 28%
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -9637,7 +9637,7 @@ Signed in as
 [aria-label] Retail and branches: 61%
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -9755,7 +9755,7 @@ Stay ahead of financial crime risk
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -9919,7 +9919,7 @@ Where the bank stands against its objectives, as at 27 Oct. Read from the check-
 [aria-label] Serve every customer faster and better: 80%, expected 82%
 [aria-label] Switch to dark theme
 [aria-label] Unmatched bank lines older than 5 days: 9%, expected 28%
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -10037,7 +10037,7 @@ What slipped
 [aria-label] Switch to dark theme
 [aria-label] Unmatched bank lines older than 5 days: 9%, expected 28%
 [aria-label] Watch-list accounts waiting for review: 41%, expected 28%
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -10130,7 +10130,7 @@ Year 2026
 [aria-label] Print or share
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -10257,7 +10257,7 @@ Youssef Adel
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] Today's counts
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -10477,7 +10477,7 @@ Youssef Adel
 [aria-label] Switch to dark theme
 [aria-label] Team today
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Grade 10B, Executive
 [title] Grade 1A, Entry
 [title] Grade 1B, Entry
@@ -10699,7 +10699,7 @@ Youssef Adel
 [aria-label] Switch to dark theme
 [aria-label] Tasks
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -10761,7 +10761,7 @@ Your work, overdue first. Tasks given to you also show on Home under To do.
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -10828,7 +10828,7 @@ Welcome Kavya Iyer
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -10949,7 +10949,7 @@ Youssef Adel
 [aria-label] Switch to dark theme
 [aria-label] The week's shifts, scrolls sideways
 [title] Day, 08:00 to 17:00
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Late, 11:00 to 20:00
 [title] Leave
@@ -11022,7 +11022,7 @@ This week, 26 October – 1 November
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [title] Day, 08:00 to 17:00
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -11072,7 +11072,7 @@ Try a change to how people are paid and see October worked out again for the peo
 [aria-label] Sections
 [aria-label] Start from
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -11174,7 +11174,7 @@ Type
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] Totals
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -11219,7 +11219,7 @@ What-if
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -11323,7 +11323,7 @@ To pay
 [aria-label] Sales commission
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Grade 3A, Officer
 [title] Grade 5C, Specialist
 [title] Grade 7A, Manager
@@ -11423,7 +11423,7 @@ What-if
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -11503,7 +11503,7 @@ When
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -11569,7 +11569,7 @@ To pay in November 2026
 [aria-label] Summary
 [aria-label] Switch to dark theme
 [aria-label] To pay in November 2026: show these
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -11641,7 +11641,7 @@ With back pay
 [aria-label] Summary
 [aria-label] Switch to dark theme
 [aria-label] With back pay: show these
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -11715,7 +11715,7 @@ Waiting for Khalid Al Nuaimi
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Grade 7A, Manager
 [title] Grade 9B, Head of division
 [title] Hide amounts
@@ -11793,7 +11793,7 @@ Traffic fines
 [aria-label] Switch to dark theme
 [aria-label] To decide: show these
 [aria-label] Traffic fines
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Grade 3A, Officer
 [title] Grade 7A, Manager
 [title] Hide amounts
@@ -11863,7 +11863,7 @@ Signed in as
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -11948,7 +11948,7 @@ Status
 [aria-label] Starting: show these
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Grade 2A, Associate
 [title] Grade 3A, Officer
 [title] Grade 7C, Manager
@@ -12009,7 +12009,7 @@ What is in it
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Grade 7C, Manager
 [title] Hide amounts
 [title] Messages
@@ -12075,7 +12075,7 @@ Who is paid together. Both groups are paid in the same monthly run; the payday i
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -12140,7 +12140,7 @@ Transport allowance
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -12207,7 +12207,7 @@ What-if
 [aria-label] Stop: show these
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -12313,7 +12313,7 @@ Youssef Adel, Compliance
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] What changes
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -12398,7 +12398,7 @@ Youssef Adel AE21 9990 0000 0000 0000 025 AED 22,850.00 27 October 2026 Pay
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -12548,7 +12548,7 @@ Youssef Adel
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -12617,7 +12617,7 @@ Variance
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -12707,7 +12707,7 @@ Total – AED 938,680.94
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -12790,7 +12790,7 @@ Signed in as
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -12861,7 +12861,7 @@ Waiting for a decision
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -12930,7 +12930,7 @@ Vikram Rao AED 54,816.41 AED 54,722.01 +AED 94.40 Differs The old system pays ni
 [aria-label] Sample file
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -12997,7 +12997,7 @@ Where they never show
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] Where they never show
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -13148,7 +13148,7 @@ Workforce planning
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -13266,7 +13266,7 @@ Youssef Adel
 [aria-label] Signing profiles
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -13353,7 +13353,7 @@ Transfers
 [aria-label] Signing links
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -13397,7 +13397,7 @@ Transfers
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -13460,7 +13460,7 @@ Transfers
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -13529,7 +13529,7 @@ Your turn
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -13587,7 +13587,7 @@ Youssef Adel
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -13649,7 +13649,7 @@ Waiting for you
 [aria-label] Summary
 [aria-label] Switch to dark theme
 [aria-label] Waiting for you: show these
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -13753,7 +13753,7 @@ Youssef Adel
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -13828,7 +13828,7 @@ Youssef Adel
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -13888,7 +13888,7 @@ Work from home
 [aria-label] Sites and areas
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -13955,7 +13955,7 @@ Youssef Adel AML analyst 4 2 Over by 2
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -14071,7 +14071,7 @@ Youssef Adel
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] Try a leave
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Leave, waiting
 [title] Messages
@@ -14113,7 +14113,7 @@ Visas
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -14153,7 +14153,7 @@ Waiting on HR
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -14277,7 +14277,7 @@ Waiting
 [aria-label] Switch to dark theme
 [aria-label] Systems engineer: committed 0%, offered 0%, left 100%
 [aria-label] Teller: committed 100%, offered 0%, left 0%
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -14350,7 +14350,7 @@ Waiting on me
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -14424,7 +14424,7 @@ Teller
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -14507,7 +14507,7 @@ Waiting for an answer by 29 Oct 2026
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -14597,7 +14597,7 @@ To send
 [aria-label] Summary
 [aria-label] Switch to dark theme
 [aria-label] To send: show these
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -14662,7 +14662,7 @@ Signed in as
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -14728,7 +14728,7 @@ Transfers
 [aria-label] Still to do: show these
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -14793,7 +14793,7 @@ What to close, return and pay when someone leaves. Notice pay and other dues are
 [aria-label] Still to do: show these
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -14871,7 +14871,7 @@ Type
 [aria-label] Switch to dark theme
 [aria-label] Transfers and re-joins
 [aria-label] Transfers: show these
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -14926,7 +14926,7 @@ Transfers
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -15016,7 +15016,7 @@ What people have asked HR for. Open one to act on it.
 [aria-label] Sections
 [aria-label] Staff requests
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Grade 3C, Officer
 [title] Grade 5B, Specialist
 [title] Grade 5C, Specialist
@@ -15102,7 +15102,7 @@ Waiting on HR
 [aria-label] Summary
 [aria-label] Switch to dark theme
 [aria-label] To do: show these
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Grade 3C, Officer
 [title] Grade 6A, Senior specialist
 [title] Grade 7C, Manager
@@ -15172,7 +15172,7 @@ Visas and government cases
 [aria-label] Summary
 [aria-label] Switch to dark theme
 [aria-label] Visas and government cases
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -15228,7 +15228,7 @@ Warnings
 [aria-label] Summary
 [aria-label] Switch to dark theme
 [aria-label] Warnings
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -15292,7 +15292,7 @@ What is waiting on papers and rules, with a way in. It lists what we track; it d
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -15409,7 +15409,7 @@ Who
 [title] Cut-off
 [title] Emirates ID biometrics: Jose Reyes
 [title] Emirates ID biometrics: Kavya Iyer
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Labour card: Nimal Perera
 [title] Medical fitness test: Jose Reyes
@@ -15484,7 +15484,7 @@ Warnings
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -15563,7 +15563,7 @@ Warnings
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -15637,7 +15637,7 @@ Waiting on HR
 [aria-label] Profile change requests
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -15700,7 +15700,7 @@ Waiting on HR
 [aria-label] Switch to dark theme
 [aria-label] To book: show these
 [aria-label] Travel and air tickets
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -15765,7 +15765,7 @@ What is the overtime line on my payslip?
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -15847,7 +15847,7 @@ Who signs what
 [aria-label] Summary
 [aria-label] Switch to dark theme
 [aria-label] To do: show these
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Grade 3A, Officer
 [title] Grade 6A, Senior specialist
 [title] Hide amounts
@@ -15920,7 +15920,7 @@ Who signs what
 [aria-label] Summary
 [aria-label] Switch to dark theme
 [aria-label] Waiting: show these
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -16040,7 +16040,7 @@ Your manager decides. You see who decided and when.
 [aria-label] Walkthrough: 90 seconds, Send a sign-off back to waiting
 [aria-label] Walkthrough: 90 seconds, Update a record after a change request
 [placeholder] For example: payslip, letter, leave
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -16155,7 +16155,7 @@ Youssef Adel
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -16260,7 +16260,7 @@ Wet floor, no warning sign
 [aria-label] Safety incidents
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -16375,7 +16375,7 @@ Youssef Adel
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -16449,7 +16449,7 @@ Warnings
 [aria-label] Policies
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -16512,7 +16512,7 @@ Workforce ESG report
 [aria-label] Sections
 [aria-label] Show months
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -16632,7 +16632,7 @@ Youssef Adel
 [aria-label] Skills matrix
 [aria-label] Switch to dark theme
 [placeholder] Find a person
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -16705,7 +16705,7 @@ Workforce planning
 [aria-label] Summary
 [aria-label] Switch to dark theme
 [aria-label] Training and learning
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -16761,7 +16761,7 @@ Workforce planning
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -16819,7 +16819,7 @@ This month
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -16978,7 +16978,7 @@ Youssef Adel
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -17043,7 +17043,7 @@ Where people work today, by department. As of 27 Oct 2026.
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -17130,7 +17130,7 @@ Signed in as
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -17218,7 +17218,7 @@ Workforce planning
 [aria-label] Stages
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -17358,7 +17358,7 @@ Yearly goals for each department and each person. Status compares progress with 
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -17425,7 +17425,7 @@ Workforce planning
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -17488,7 +17488,7 @@ Transfers
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -17629,7 +17629,7 @@ You are here
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Name or job title
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Grade 10B, Executive
 [title] Grade 3C, Officer
 [title] Grade 6A, Senior specialist
@@ -17909,7 +17909,7 @@ Your grade
 [aria-label] Sections
 [aria-label] Sub-grades
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -18181,7 +18181,7 @@ Your grade
 [aria-label] Sections
 [aria-label] Sub-grades
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -18256,7 +18256,7 @@ Withdrawn
 [aria-label] Valid: show these
 [aria-label] Verifiable letters
 [aria-label] Withdrawn: show these
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -18299,7 +18299,7 @@ Waiting on HR
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -18375,7 +18375,7 @@ Visas
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -18575,7 +18575,7 @@ Youssef Adel
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -18616,7 +18616,7 @@ Visas
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -18671,7 +18671,7 @@ The outside firm that handles visas, cards, licences and cover with the authorit
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -18734,7 +18734,7 @@ ZDB-PAYROLL-2026-10.csv
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -18794,7 +18794,7 @@ Waiting for you
 [aria-label] Recruiting screens
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -18893,7 +18893,7 @@ Withdrew
 [aria-label] Screening, 3
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -18959,7 +18959,7 @@ When
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -19027,7 +19027,7 @@ Waiting for sign-off
 [aria-label] Print or share
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -19117,7 +19117,7 @@ Walk-in 1 0 0 0
 [aria-label] Stage conversion table
 [aria-label] Switch to dark theme
 [aria-label] Time in stage table
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -19163,7 +19163,7 @@ Why they fit
 [aria-label] Referrals table
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -19293,7 +19293,7 @@ Workforce ESG report
 [aria-label] Switch to dark theme
 [placeholder] For example: variance for September
 [title] Did the bank pay what the payroll said, and what is left to explain?
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Group payroll, headcount, leave or overtime your own way.
 [title] Has a law or rule behind a policy changed?
 [title] Hide amounts
@@ -19451,7 +19451,7 @@ What we found
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] The rules
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -19547,7 +19547,7 @@ Why did pay move against the month before?
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] Templates
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -19706,7 +19706,7 @@ Youssef Adel
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -19773,7 +19773,7 @@ Total
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -19858,7 +19858,7 @@ Youssef Adel Compliance AED 22,850.00 Nothing computed AED 22,850.00
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -19922,7 +19922,7 @@ Who signs what
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -20194,7 +20194,7 @@ ZB-0031
 [aria-label] Sections
 [aria-label] Sign-offs, with who and when
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -20292,7 +20292,7 @@ What went wrong
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -20462,7 +20462,7 @@ Youssef Adel
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -20526,7 +20526,7 @@ Workforce planning
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -20592,7 +20592,7 @@ Whole company AED 11,422,800.00 AED 9,519,000.00 AED 9,509,429.79 AED 9,570.21 u
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -20650,7 +20650,7 @@ Year end, estimate (AED 42,820.21 under against the plan)
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -20780,7 +20780,7 @@ Workforce ESG report
 [aria-label] Switch to dark theme
 [placeholder] For example: variance for September
 [title] Did the bank pay what the payroll said, and what is left to explain?
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Group payroll, headcount, leave or overtime your own way.
 [title] Has a law or rule behind a policy changed?
 [title] Hide amounts
@@ -20966,7 +20966,7 @@ Variance
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -21062,7 +21062,7 @@ Variance against last month
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -21170,7 +21170,7 @@ Variance
 [aria-label] Overtime cost by month
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -21235,7 +21235,7 @@ Workforce ESG report
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -21296,7 +21296,7 @@ Youssef Adel Compliance 22½ – 2 – –
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -21434,7 +21434,7 @@ Workforce ESG report
 [title] Corporate banking: 4
 [title] Credit and risk: 3
 [title] Egypt: 2, 7%
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Executive office: 2
 [title] Finance: 2
 [title] Hide amounts
@@ -21626,7 +21626,7 @@ Workforce ESG report
 [title] Compliance: AED 26,775.00
 [title] Corporate banking: AED 40,741.61
 [title] Credit and risk: AED 35,300.00
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Executive office: AED 55,950.00
 [title] Finance: AED 37,700.00
 [title] Hide amounts
@@ -21906,7 +21906,7 @@ Who
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -22014,7 +22014,7 @@ Who signs what
 [aria-label] Switch to dark theme
 [aria-label] Users and roles
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -22091,7 +22091,7 @@ Who signs what
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -22184,7 +22184,7 @@ Who signs what
 [aria-label] Switch to dark theme
 [aria-label] Who can do what
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -22245,7 +22245,7 @@ Who signs what
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] Who decides
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -22303,7 +22303,7 @@ Who signs what
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -22363,7 +22363,7 @@ Who signs what
 [aria-label] Sections
 [aria-label] Single sign-on
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -22448,7 +22448,7 @@ Who signs what
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -22509,7 +22509,7 @@ Webhooks
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -22564,7 +22564,7 @@ Working
 [aria-label] Summary
 [aria-label] Switch to dark theme
 [aria-label] Webhooks
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -22674,7 +22674,7 @@ Youssef Adel, line 10
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -22702,7 +22702,7 @@ Import sample
 KN
 Khalid Al Nuaimi
 MubinFlow demo: fictional data
-Not set up yet: nothing is saved, and a reload starts the story again.
+Not set up yet: entries stay in this browser tab only.
 Nothing here says the product holds a certification, has passed an audit, or meets a data-residency rule. We have not yet assessed UAE data-protection rules.
 Operations
 Pay
@@ -22736,7 +22736,7 @@ Where it runs
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -22838,7 +22838,7 @@ ZB-0005 Maria Santos Retail and branches CC-110 16 December 2017
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] What would be sent
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -22951,7 +22951,7 @@ When it sends
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] What would be sent
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -23024,7 +23024,7 @@ What would be sent
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] What would be sent
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -23089,7 +23089,7 @@ Time and attendance
 [aria-label] Requests from staff
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -23162,7 +23162,7 @@ Why: To pay salary and show what was paid.
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -23223,7 +23223,7 @@ Status
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -23287,7 +23287,7 @@ Time and attendance
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Nothing is due.
@@ -23376,7 +23376,7 @@ You can read this; HR decides now.
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] Whose notice
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -23577,7 +23577,7 @@ Yes
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -23680,7 +23680,7 @@ Wage (basic plus cash allowances)
 [aria-label] Sections
 [aria-label] Sick leave
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -23770,7 +23770,7 @@ Yes
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] Working hours
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -23834,7 +23834,7 @@ Yes
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] Work on a holiday
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -23932,7 +23932,7 @@ Yes
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -24013,7 +24013,7 @@ Yes
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -24101,7 +24101,7 @@ Who
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [title] Cut-off for changes, 22 Oct
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -24166,7 +24166,7 @@ Zarqan Demo Bank
 [aria-label] Salary file
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -24226,7 +24226,7 @@ Zarqan Demo Bank
 [aria-label] Rules this company uses
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -24354,7 +24354,7 @@ The job titles in use and the pay grades behind them. A grade sets the range a p
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -24417,7 +24417,7 @@ The papers kept for each person, and how early a reminder is raised before one e
 [aria-label] Reminders coming up
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -24469,7 +24469,7 @@ Used
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -24522,7 +24522,7 @@ The steps made for each new joiner and each leaver, who owns them and when they 
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -24628,7 +24628,7 @@ Watch-list accounts reviewed each month
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -24690,7 +24690,7 @@ Who signs what
 [aria-label] Sign-off levels
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -24775,7 +24775,7 @@ Why
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -24842,7 +24842,7 @@ Where
 [aria-label] Summary
 [aria-label] Switch to dark theme
 [aria-label] To match: show these
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -24945,7 +24945,7 @@ Who
 [aria-label] Public holidays, December 2026
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -25042,7 +25042,7 @@ Youssef Adel
 [aria-label] Shifts
 [aria-label] Switch to dark theme
 [aria-label] The week's roster, scrolls sideways
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -25144,7 +25144,7 @@ Youssef Adel
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -25270,7 +25270,7 @@ What-if
 [aria-label] Sections
 [aria-label] Shifts
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -25387,7 +25387,7 @@ Variance
 [aria-label] Sections
 [aria-label] Shifts
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -25457,7 +25457,7 @@ Worked Prophet's Birthday, Eid al-Fitr
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -25515,7 +25515,7 @@ Why
 [aria-label] Signed off: show these
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -25599,7 +25599,7 @@ Youssef Adel
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -25718,7 +25718,7 @@ Youssef Adel
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -25820,7 +25820,7 @@ Youssef Adel
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [placeholder] Search
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -25882,7 +25882,7 @@ Work from home
 [aria-label] Summary
 [aria-label] Switch to dark theme
 [aria-label] To match: show these
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -26005,7 +26005,7 @@ Youssef Adel H
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [title] Branch day, 08:00 to 17:00
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Head office day, 08:00 to 17:00
 [title] Hide amounts
 [title] Late, 11:00 to 20:00
@@ -26069,7 +26069,7 @@ Week
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -26148,7 +26148,7 @@ Youssef Adel 19 – – 27 October (21 min) None
 [aria-label] Notifications, 13 unread
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Hide amounts
 [title] Messages
 [title] Notifications, 13 unread
@@ -26209,7 +26209,7 @@ Waiting for Arjun Menon
 [aria-label] Overtime to decide
 [aria-label] Sections
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Grade 3A, Officer
 [title] Hide amounts
 [title] Messages
@@ -26264,7 +26264,7 @@ Waiting for you
 [aria-label] Sections
 [aria-label] Summary
 [aria-label] Switch to dark theme
-[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Grade 7C, Manager
 [title] Hide amounts
 [title] Messages

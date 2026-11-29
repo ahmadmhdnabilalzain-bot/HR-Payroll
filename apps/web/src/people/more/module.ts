@@ -16,9 +16,8 @@ export default defineModule({
   slices: () => [
     slice<MoreAction>({ id: "more", initial: MORE_INITIAL,
       types: {
-        "more-claim": true, "more-claim-restore": true,
-        "more-claim-withdraw": true, "more-cover": true,
-        "more-cover-restore": true, "more-cover-withdraw": true,
+        "more-cover": true, "more-cover-restore": true,
+        "more-cover-withdraw": true,
         "more-fix": true, "more-fix-restore": true,
         "more-fix-withdraw": true, "more-hire": true,
         "more-hire-restore": true, "more-hire-withdraw": true,

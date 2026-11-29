@@ -28,6 +28,30 @@ test("switches-to-arabic", async ({ page }) => {
   await expect(page.getByRole("note")).toBeVisible();
 });
 
+test("an entry survives a reload, and reset clears it", async (
+  { page }, info) => {
+  test.skip(info.project.name === "phone", "role menu is an avatar");
+  await page.goto("/#/pay-run/fix");
+  const open = page.getByRole("button", { name: "Enter IBAN" });
+  await expect(open.first()).toBeVisible();
+  const before = await open.count();
+  await open.first().click();
+  await page.getByRole("button", { name: "Fill from bank letter" }).click();
+  await page.getByRole("button", { name: "Save and check" }).click();
+  await expect(open).toHaveCount(before - 1);
+  // The IBAN is entered as its chip lands (a moment after the form
+  // closes); wait until the tab holds it, then reload.
+  await page.waitForFunction(() => Object.keys(sessionStorage).some(
+    (k) => k.startsWith("mubinflow-demo-story") &&
+      /"ibans":\{"/.test(sessionStorage.getItem(k) ?? "")));
+  // The story is kept in the tab: a reload does not undo the entry.
+  await page.reload();
+  await expect(open).toHaveCount(before - 1);
+  await page.locator("button[aria-haspopup=menu]").click();
+  await page.getByRole("menuitem", { name: "Reset the demo story" }).click();
+  await expect(open).toHaveCount(before);
+});
+
 test("dark-theme", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("heading", { level: 1 }).waitFor();

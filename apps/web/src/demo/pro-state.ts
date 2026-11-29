@@ -126,13 +126,10 @@ export type ProAction =
   | { type: "pro-unshare"; caseId: string }
   | { type: "pro-seen"; caseId: string; on: string }
   | { type: "pro-say"; msg: Omit<ProMessage, "id"> }
-  | { type: "pro-unsay"; id: string }
   | { type: "pro-ask"; ask: Omit<ProRequest, "id"> }
-  | { type: "pro-unask"; id: string }
   | { type: "pro-answer"; answer: ProAnswer }
   | { type: "pro-unanswer"; requestId: string }
   | { type: "pro-quote"; quote: Omit<ProQuote, "id"> }
-  | { type: "pro-unquote"; id: string }
   | { type: "pro-decide"; decision: ProDecision }
   | { type: "pro-undecide"; quoteId: string }
   | { type: "pro-move"; move: Omit<ProMove, "id"> }
@@ -204,20 +201,11 @@ export function reducePro<S extends ProSlice>(s: S, a: ProAction): S {
         : { ...s, nextPro: next, proMessages: [...s.proMessages,
           { ...a.msg, text, id: `pm-${s.nextPro}` }] };
     }
-    case "pro-unsay":
-      return s.proMessages.some((m) => m.id === a.id)
-        ? { ...s, proMessages: s.proMessages.filter((m) => m.id !== a.id) }
-        : s;
     case "pro-ask": {
       const detail = a.ask.detail.trim();
       return !open(s, a.ask.caseId) || detail === "" ? s
         : { ...s, nextPro: next, proRequests: [...s.proRequests,
           { ...a.ask, detail, id: `pr-${s.nextPro}` }] };
-    }
-    case "pro-unask": {
-      const r = s.proRequests.find((x) => x.id === a.id);
-      return r === undefined || s.proAnswers[a.id] !== undefined ? s
-        : { ...s, proRequests: s.proRequests.filter((x) => x.id !== a.id) };
     }
     case "pro-answer": {
       const r = s.proRequests.find((x) => x.id === a.answer.requestId);
@@ -236,11 +224,6 @@ export function reducePro<S extends ProSlice>(s: S, a: ProAction): S {
         q.fileName.trim() === "" ? s
         : { ...s, nextPro: next, proQuotes: [...s.proQuotes,
           { ...q, id: `pq-${s.nextPro}` }] };
-    }
-    case "pro-unquote": {
-      const q = s.proQuotes.find((x) => x.id === a.id);
-      return q === undefined || s.proDecisions[q.id] !== undefined ? s
-        : { ...s, proQuotes: s.proQuotes.filter((x) => x.id !== a.id) };
     }
     case "pro-decide": {
       const caseId = caseOfQuote(s, a.decision.quoteId);

@@ -94,7 +94,6 @@ export type TasksAction =
   | { type: "task-reopen"; id: string }
   | { type: "task-comment"; taskId: string; byId: string; on: string;
     text: string }
-  | { type: "task-uncomment"; id: string }
   | { type: "swap-ask"; draft: Omit<SwapAsk, "id"> }
   | { type: "swap-ask-undo"; id: string }
   | { type: "swap-decide"; id: string; verdict: SwapVerdict }
@@ -143,9 +142,6 @@ export function reduceTasks<S extends WithDone>(s: S, a: TasksAction): S {
       return { ...s, taskComments: [...s.taskComments, { id:
         `tc-${String(s.nextTask)}`, taskId: a.taskId, byId: a.byId,
       on: a.on, text: a.text }], nextTask: s.nextTask + 1 };
-    case "task-uncomment":
-      return { ...s, taskComments: s.taskComments.filter((x) =>
-        x.id !== a.id) };
     case "swap-ask":
       return { ...s, swapsMade: [{ ...a.draft,
         id: `sw-new-${String(s.nextTask)}` }, ...s.swapsMade],

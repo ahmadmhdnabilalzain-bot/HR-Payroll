@@ -2,8 +2,9 @@ import type { Fils } from "@payroll/engine";
 
 /**
  * WP18: what people do on the extra People, Time and Me screens during
- * the demo: a new employee sent for sign-off (P04), an expense claim
- * (E08), a time card correction (E09) and approval cover (H10). One
+ * the demo: a new employee sent for sign-off (P04), a time card
+ * correction (E09) and approval cover (H10). Expense claims go through
+ * the request catalogue (asks-state.ts), not this slice. One
  * slice in the demo store, like papers-state.ts: every record names
  * who made it, the demo's date, who decides, and has a way back. Each
  * request carries its own approval id ("more-ap-N"), so a decision
@@ -31,21 +32,6 @@ export interface NewHire {
 }
 
 export type NewHireDraft = Omit<NewHire, "id" | "approvalId" | "withdrawn">;
-
-export interface Claim {
-  id: string;
-  approvalId: string;
-  employeeId: string;
-  kind: string;
-  date: string;
-  amount: Fils;
-  note: string;
-  checkerId: string;
-  requestedOn: string;
-  withdrawn: boolean;
-}
-
-export type ClaimDraft = Omit<Claim, "id" | "approvalId" | "withdrawn">;
 
 export type FixPart = "in" | "out" | "both" | "absent";
 
@@ -84,7 +70,6 @@ export type CoverDraft = Omit<CoverReq, "id" | "approvalId" | "withdrawn">;
 
 export interface MoreSlice {
   newHires: NewHire[];
-  claims: Claim[];
   timeFixes: TimeFix[];
   covers: CoverReq[];
   /** Counter for ids: made in the reducer, so StrictMode stays sound. */
@@ -95,9 +80,6 @@ export type MoreAction =
   | { type: "more-hire"; draft: NewHireDraft }
   | { type: "more-hire-withdraw"; id: string }
   | { type: "more-hire-restore"; id: string }
-  | { type: "more-claim"; draft: ClaimDraft }
-  | { type: "more-claim-withdraw"; id: string }
-  | { type: "more-claim-restore"; id: string }
   | { type: "more-fix"; draft: TimeFixDraft }
   | { type: "more-fix-withdraw"; id: string }
   | { type: "more-fix-restore"; id: string }
@@ -105,7 +87,7 @@ export type MoreAction =
   | { type: "more-cover-withdraw"; id: string }
   | { type: "more-cover-restore"; id: string };
 
-export const MORE_INITIAL: MoreSlice = { newHires: [], claims: [],
+export const MORE_INITIAL: MoreSlice = { newHires: [],
   timeFixes: [], covers: [], nextMore: 1 };
 
 const flip = <T extends { id: string; withdrawn: boolean }>(xs: T[],
@@ -119,10 +101,6 @@ export function reduceMore<S extends MoreSlice>(s: S, a: MoreAction): S {
       return { ...s, newHires: [{ ...a.draft, id: `hire-new-${n}`,
         approvalId: `more-ap-${n}`, withdrawn: false }, ...s.newHires],
       nextMore: n + 1 };
-    case "more-claim":
-      return { ...s, claims: [{ ...a.draft, id: `claim-new-${n}`,
-        approvalId: `more-ap-${n}`, withdrawn: false }, ...s.claims],
-      nextMore: n + 1 };
     case "more-fix":
       return { ...s, timeFixes: [{ ...a.draft, id: `fix-new-${n}`,
         approvalId: `more-ap-${n}`, withdrawn: false }, ...s.timeFixes],
@@ -131,10 +109,6 @@ export function reduceMore<S extends MoreSlice>(s: S, a: MoreAction): S {
     case "more-hire-restore":
       return { ...s, newHires: flip(s.newHires, a.id,
         a.type === "more-hire-withdraw") };
-    case "more-claim-withdraw":
-    case "more-claim-restore":
-      return { ...s, claims: flip(s.claims, a.id,
-        a.type === "more-claim-withdraw") };
     case "more-fix-withdraw":
     case "more-fix-restore":
       return { ...s, timeFixes: flip(s.timeFixes, a.id,

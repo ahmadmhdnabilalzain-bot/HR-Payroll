@@ -172,7 +172,10 @@ describe("the registry equals today's lists", () => {
     // The appraisal writer also took the four request-chain types the
     // old fallback (`appr-` prefix) sent to it; they write nothing.
     const extra = [...all].filter((c) => !today.auditCases.includes(c));
-    expect(extra.every((c) => c.startsWith("appr-") ||
+    // Two clock types gained a writer in the write-and-reflect audit
+    // (24ar); the rest of that audit's lines live in audit-gaps.ts.
+    const later = ["clock-pause", "clock-resume"];
+    expect(extra.every((c) => c.startsWith("appr-") || later.includes(c) ||
       ADDED.reducers.includes(c))).toBe(true);
   });
 

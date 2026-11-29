@@ -2,7 +2,9 @@
 
 A browser-only demo of the product for a client showing: fictional
 data from `@payroll/demo-data`, no backend, no network calls, nothing
-saved (a reload starts the story again).
+sent. Entries are kept in the browser tab only (sessionStorage, see
+"Keeping the story" below): a reload keeps them, "Reset the demo story"
+in the person menu or `?reset=1` on the address starts the story again.
 
 ## Run and host
 
@@ -1034,9 +1036,9 @@ sheet says "Demo: no email leaves this browser".
   `#/people/papers/pro/<case>` (HR's case page), `#/setup/pro` (the
   assigned firm), `#/pro/<token>` (the PRO's page: no sign-in, no
   company menu, one case; opened from the sheet's "Open as the PRO
-  (demo)", and "Back to the bank (demo)" returns). Cases live in memory,
-  so a link opened in a new tab or after a reload says so and shows
-  nothing.
+  (demo)", and "Back to the bank (demo)" returns). Cases live in
+  the tab that made them, so a link opened in a new tab says so and
+  shows nothing; a reload in the same tab keeps them.
 - **Data.** `packages/demo-data/src/wpf-pro.ts`: three fictional firms on
   `.example`, who handles which paper, the required documents per paper
   (on file or missing), issue date, urgency, deadline asked, the fee
@@ -1077,8 +1079,10 @@ e2e`. Screenshot, axe and recording scripts live outside the repo.
   Cards rise in on the motion tokens; reduced motion shows them still.
 - **Kept:** localStorage `signedIn` = a role word ("hr", "gm", "it",
   "manager", "employee") or a staff person's id. The story stays in
-  memory: Sign out keeps it (the next person picks it up), a reload
-  starts it again but keeps who is signed in.
+  the tab (sessionStorage, `demo/persist.ts`): Sign out keeps it (the
+  next person picks it up) and so does a reload, which also keeps who is
+  signed in. "Reset the demo story" (person menu) or `?reset=1` clears
+  it.
 - **Deep links:** signed out, any hash shows sign-in first; the hash is
   left alone, so the page opens once someone signs in. A page the person
   may not open says whose it is ("This page is for HR") with "Request
@@ -1984,3 +1988,31 @@ code in `apps/web/src/intel/pay/`, data and maths in
 - **Counters.** None of this is an approval; "Waiting for a decision"
   stays 4. The area has its own count.
 - **E2E.** `e2e/docread.spec.ts` (port 4332 with E2E_BASE_URL).
+
+## Keeping the story (24ar)
+
+- **What it does.** An entry made in the demo (a hire, a claim, a leave
+  request, a decision) and its audit line are still there after a
+  reload. They live in the browser tab: `sessionStorage`, key
+  `mubinflow-demo-story-v<build>-<shape>`. A new tab, another browser or
+  another person starts clean. Nothing is sent anywhere.
+- **What is kept.** Every slice of the state, or none. Not kept: who is
+  signed in (`localStorage` keeps that), the role in use, view state
+  (`focusIssue`, `sourcesOpen`, `eidShown`), and the audit trail's "edit
+  one entry" switch and last check: after a reload the chain checks
+  clean and a presenter turns the switch on again.
+- **How.** `src/demo/persist.ts`: read once before the first render,
+  written 300 ms after the last change and at once when the page is
+  hidden or closed. Money (bigint) is tagged in the copy. A copy from
+  another build, of another shape, corrupt, or from a browser with
+  blocked or full storage is dropped for the start state; the page
+  never breaks.
+- **Start again.** The person menu, "Reset the demo story", or open the
+  address with `?reset=1` (the word is taken off the address).
+  A plain reload keeps the story: a presenter who wants step 1 again
+  must reset.
+- **The line a client sees.** The top bar hint says "Your entries are
+  kept in this browser tab only."
+- **Tests.** `tests/unit/persist.test.ts`, `persist-provider.test.tsx`;
+  e2e: `smoke.spec.ts` ("an entry survives a reload, and reset clears
+  it").

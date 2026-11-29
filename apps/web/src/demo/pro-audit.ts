@@ -46,19 +46,9 @@ export function proAudit(a: ProAction, s: DemoState, d: DemoData,
     case "pro-say": return on(a.msg.caseId, "comment",
       (c) => a.msg.from === "pro" ? `${pro(c)} commented on ${c.ref}.`
         : `${who} commented on ${c.ref}.`);
-    case "pro-unsay": {
-      const m = s.proMessages.find((x) => x.id === a.id);
-      return m === undefined ? null : on(m.caseId, "comment-removed",
-        (c) => `A comment on ${c.ref} was taken back.`);
-    }
     case "pro-ask": return on(a.ask.caseId, "request",
       (c) => `${pro(c)} asked HR for ${d.pro.askWord[a.ask.kind]
         .toLowerCase()} on ${c.ref}.`);
-    case "pro-unask": {
-      const r = s.proRequests.find((x) => x.id === a.id);
-      return r === undefined ? null : on(r.caseId, "request-removed",
-        (c) => `${pro(c)} took back a request on ${c.ref}.`);
-    }
     case "pro-answer": {
       const r = s.proRequests.find((x) => x.id === a.answer.requestId);
       return r === undefined ? null : on(r.caseId, a.answer.outcome ===
@@ -73,11 +63,6 @@ export function proAudit(a: ProAction, s: DemoState, d: DemoData,
     }
     case "pro-quote": return on(a.quote.caseId, "quote",
       (c) => `${pro(c)} attached a ${a.quote.kind} to ${c.ref}.`);
-    case "pro-unquote": {
-      const q = s.proQuotes.find((x) => x.id === a.id);
-      return q === undefined ? null : on(q.caseId, "quote-removed",
-        (c) => `${pro(c)} took back a ${q.kind} on ${c.ref}.`);
-    }
     case "pro-decide": {
       const q = s.proQuotes.find((x) => x.id === a.decision.quoteId);
       return q === undefined ? null : on(q.caseId, a.decision.outcome ===

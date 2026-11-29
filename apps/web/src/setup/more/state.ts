@@ -1,6 +1,7 @@
 /**
  * Choices made on the connection pages during the demo (WP19). They
- * live in the one demo store (demo/state.tsx), are lost on reload, and
+ * live in the one demo store (demo/state.tsx), are kept for the tab
+ * only (demo/persist.ts), and
  * record who chose, in which role and on which demo day. Each can be
  * undone. Nothing is connected: a choice only changes what the page
  * shows.

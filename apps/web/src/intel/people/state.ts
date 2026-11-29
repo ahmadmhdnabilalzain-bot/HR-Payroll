@@ -40,7 +40,7 @@ import { createStore } from "./store";
  * The people and culture slice. Pure transitions (`reduce`), one store.
  * Nothing here records WHO did an anonymous thing: a pulse answer, a
  * survey answer and a concern carry a group or a week, never a person.
- * Everything is in memory; a reload starts the story again.
+ * Everything is in memory and kept for the tab (demo/persist.ts).
  */
 
 export interface KnowledgeRec {

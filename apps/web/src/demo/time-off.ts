@@ -141,19 +141,13 @@ export function usedHalves(rows: RequestRow[], id: string,
 
 /** The demo's new requests as approvals, for Home's inbox. */
 export function sessionApprovals(d: DemoData, s: DemoState): Approval[] {
-  const claims: Approval[] = s.claims.filter((c) => !c.withdrawn)
-    .map((c) => ({ id: c.approvalId, kind: "expense", employeeId:
-      c.employeeId, title: { en: `Expense claim: ${c.kind}`,
-        ar: `Expense claim: ${c.kind}` }, requestedOn: c.requestedOn,
-    amountFils: c.amount, makerId: c.employeeId,
-    checkerId: c.checkerId }));
   const grants: Approval[] = s.grants.filter((g) => !g.withdrawn)
     .map((g) => ({ id: g.approvalId, kind: "leave", employeeId:
       g.employeeId, title: { en: `Leave grant: ${g.days} ` +
         `${g.days === 1 ? "day" : "days"}`, ar: `Leave grant: ${g.days} ` +
         `${g.days === 1 ? "day" : "days"}` }, requestedOn: g.requestedOn,
     amountFils: null, makerId: g.makerId, checkerId: g.checkerId }));
-  return [...claims, ...grants, ...sessionLeave(d, s)];
+  return [...grants, ...sessionLeave(d, s)];
 }
 
 function sessionLeave(d: DemoData, s: DemoState): Approval[] {

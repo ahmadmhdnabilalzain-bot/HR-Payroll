@@ -12,6 +12,7 @@ import { seatHolders } from "./seats";
 import { otherStaff, readSignedIn, withMe } from "./sign-in";
 import type { GrantId } from "../nav/seats";
 import { auditFor } from "./audit-actions";
+import { loadStory, usePersistStory } from "./persist";
 import { lazyRecord } from "../kernel/lazy";
 import { registry } from "../kernel/registry";
 /** manager and employee: the team view and the self view; it: the IT
@@ -166,11 +167,14 @@ function signedInAtLoad(s: DemoState, src: DemoSource): DemoState {
 
 const DemoContext = createContext<Demo | null>(null);
 
-/** Demo state lives in memory only: a reload starts the story again. */
+/** Demo state lives in memory and, for the tab, in sessionStorage
+ * (demo/persist.ts): a reload keeps the story; "Reset the demo story"
+ * (the role menu) or `?reset=1` starts it again. */
 export function DemoProvider(p: { source: DemoSource;
   children: ReactNode }) {
   const [state, rawDispatch] = useReducer(reduce, INITIAL,
-    (s0) => signedInAtLoad({ ...s0 }, p.source));
+    (s0) => signedInAtLoad(loadStory({ ...s0 }), p.source));
+  usePersistStory(state);
   const data = useMemo(() => withMe(p.source.at(state.ibans), state.meId,
     state.role === "manager"), [p.source, state.ibans, state.meId,
     state.role]);

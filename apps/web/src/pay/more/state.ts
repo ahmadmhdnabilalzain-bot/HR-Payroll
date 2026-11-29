@@ -2,9 +2,9 @@ import type { Fils } from "@payroll/engine";
 
 /**
  * Prior-employment pay records entered during the demo (R25). One
- * slice in the demo store; lost on reload. Each record names who
- * entered it, in which role and on which demo day, and can be checked
- * by a second person or taken back.
+ * slice in the demo store, kept for the tab only (demo/persist.ts).
+ * Each record names who entered it, in which role and on which demo
+ * day, and can be checked by a second person or taken back.
  */
 export interface PriorRecord {
   id: number;

@@ -34,8 +34,9 @@ const CLOCK: Clock = {
 
 /*
  * The client demo runs entirely in the browser: fictional data from
- * `@payroll/demo-data`, no network calls, nothing saved. The API
- * client groundwork (src/api) stays for the real product.
+ * `@payroll/demo-data`, no network calls, nothing sent; a tab keeps
+ * its own story (demo/persist.ts). The API client groundwork
+ * (src/api) stays for the real product.
  */
 void startMonitor();
 const [source] = await Promise.all([loadDemoSource(), loadRunSource()]);

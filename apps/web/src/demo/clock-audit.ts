@@ -35,8 +35,14 @@ export function clockAudit(a: ClockAction, s: DemoState, d: DemoData,
         "event.");
     }
     case "clock-consent": return make("time.clock-notice", "time",
-      emp(a.employeeId), `${name(a.employeeId)} ${a.agreed
-        ? "agreed to" : "declined"} the clock-in notice.`);
+      emp(a.employeeId), a.agreed
+        ? `${name(a.employeeId)} agreed to the clock-in notice.`
+        : `${name(a.employeeId)} chose to clock in without the photo.`);
+    case "clock-pause":
+    case "clock-resume": return make(`time.clock-${a.type === "clock-pause"
+      ? "paused" : "resumed"}`, "time", emp(a.employeeId),
+    `${name(a.employeeId)} ${a.type === "clock-pause" ? "paused"
+      : "resumed"} time tracking.`);
     case "clock-consent-withdraw": return make("time.clock-withdrawn",
       "time", emp(a.employeeId), `${name(a.employeeId)} withdrew ` +
       "agreement to the clock-in photo.");

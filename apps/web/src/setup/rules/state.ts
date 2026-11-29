@@ -1,7 +1,8 @@
 /**
  * Company choices made on the rule screens during the demo. They live
  * in the one demo store (demo/state.tsx) so a role switch keeps them;
- * a reload starts the story again. A choice is recorded with who made
+ * a reload keeps it for the tab (demo/persist.ts). A choice is
+ * recorded with who made
  * it, in which role, and on which day, and can be undone. It is the
  * company's own setting for the coming pay months: no figure already
  * in the October run changes.

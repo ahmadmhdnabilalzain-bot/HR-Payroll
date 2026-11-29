@@ -1,7 +1,8 @@
 /**
  * What a person does on the Access, Connections and Data screens in
  * the demo. It lives in the one demo store (demo/state.tsx) and is
- * lost on reload, like everything else. Each entry names who did it,
+ * kept for the tab only, like everything else (demo/persist.ts). Each
+ * entry names who did it,
  * in which role, and on which demo date.
  */
 export interface Stamp {

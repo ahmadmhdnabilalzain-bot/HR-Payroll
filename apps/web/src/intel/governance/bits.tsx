@@ -62,7 +62,7 @@ export function NotOpen(p: { off: boolean }) {
 }
 
 export const DEMO_SCENE = "Demo scene: sample data. Nothing here is " +
-  "filed, sent or kept after you reload.";
+  "filed or sent; entries stay in this browser tab only.";
 
 export function SceneNote() {
   return <p className={s.muted}>{DEMO_SCENE}</p>;

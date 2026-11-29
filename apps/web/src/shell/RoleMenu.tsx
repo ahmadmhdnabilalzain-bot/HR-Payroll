@@ -7,6 +7,7 @@ import { seatOf, seatWords, type Viewer } from "../nav/seats";
 import { seatHolders, seatRole } from "../demo/seats";
 import { mayOpen } from "../nav/registry";
 import { personOf } from "../demo/derive";
+import { resetStory } from "../demo/persist";
 import { useDemo, type Role } from "../demo/state";
 import type { MessageKey } from "../i18n/t";
 import { useLocale } from "../i18n/LocaleProvider";
@@ -233,6 +234,14 @@ export function RoleMenu() {
               })}
             </div>
           )}
+          <button type="button" role="menuitem" className={s.menuItem}
+            onClick={() => {
+              setOpen(false);
+              resetStory();
+            }}>
+            <Icon name="undo" size={18} />
+            <span className={s.menuText}>{t("shell.resetStory")}</span>
+          </button>
         </div>
       )}
       <NotificationsSheet open={notes} onClose={() => setNotes(false)} />

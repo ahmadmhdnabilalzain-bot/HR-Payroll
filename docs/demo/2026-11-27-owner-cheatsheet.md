@@ -4,7 +4,9 @@
 Backup: mubinflow-demo.html on the laptop desktop (double click, no internet).
 
 ## Open first
-- Laptop (big screen): a fresh window, reload once, check top left says
+- Laptop (big screen): a fresh window (a new tab starts a clean story;
+  in an old one use the person menu, "Reset the demo story"), reload
+  once, check top left says
   "MubinFlow demo: fictional data". The opening film plays once, on a
   laptop only; Skip is always visible. Replay: Cmd K, "Replay opening".
 - Your iPhone: open the link in Safari. Sign in as Fatima Al Ketbi (HR
@@ -14,14 +16,17 @@ Backup: mubinflow-demo.html on the laptop desktop (double click, no internet).
 ## How the three open it
 HR Manager, General Manager, IT Manager: each opens the link in Safari on
 their own iPhone. Each phone has its own copy: nothing they tap reaches
-your screen, nothing is saved, a reload restarts. No film on phones.
+your screen, and each tab keeps its own entries (a reload keeps them,
+"Reset the demo story" in the person menu starts again). No film on
+phones.
 Tell them once: "Tap anything. Round initials, top right, change who you
 are." Suggest HR Manager as Employee, GM as General manager, IT Manager as
 IT manager.
 
 ## Real versus demo
 - All data is fictional (Zarqan Demo Bank, every person, salary, IBAN).
-- Nothing is saved; reload restarts the story. No server behind it.
+- Entries are kept in the browser tab only (a reload keeps them; a new
+  tab or "Reset the demo story" starts clean). No server behind it.
 - Built and tested in the real system: pay run, bank check, salary file,
   gratuity, leave, roles, audit. Some panel screens are demo scenes only.
 - Numbers: net 933,730.94 (31 people); gross 938,680.94; file 908,430.94
@@ -67,6 +72,8 @@ IT manager.
   MOHRE and the WPS agent."
 
 ## If it goes wrong (60 seconds)
-Slow link: offline file. Odd screen: reload (story restarts). Wrong
+Slow link: offline file. Odd screen: reload; still odd: person menu,
+"Reset the demo story" (story restarts), or if the menu is out of reach
+open the address with `?reset=1` on the end. Wrong
 person: initials, top right. Amounts a problem: "Hide amounts" in the top
 bar. Film hangs: Skip.

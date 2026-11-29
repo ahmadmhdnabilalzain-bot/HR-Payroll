@@ -11,6 +11,9 @@ const PURE_PACKAGES = /[\\/]packages[\\/](engine|wps|contract)[\\/]/;
 
 export default defineConfig({
   plugins: [react()],
+  /* Names this build, so a story kept in a tab by an older build is
+   * dropped, not read by new code (src/demo/persist.ts). */
+  define: { __BUILD_ID__: JSON.stringify(Date.now().toString(36)) },
   server: { port: 5173 },
   preview: { port: 4173 },
   build: {
