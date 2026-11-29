@@ -30,4 +30,7 @@ export const LEDGER_ERROR_STATUS = {
   RULE_SHAPE: 422,
   INVALID_PERIOD: 422,
   REASON_REQUIRED: 422,
+  // Slice D, reports.
+  ACCOUNT_NOT_FOUND: 404,
+  REPORT_RANGE: 422,
 } as const;

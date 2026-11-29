@@ -8,6 +8,7 @@ import { BUILTIN_RULES } from "@payroll/engine";
 import { withTenant } from "../../src/db/tenant";
 import type { Db } from "../../src/db/db";
 import { applyFinanceSettings } from "../../src/ledger/module";
+import { reportsFlow } from "./conformance-ledger-reports";
 import type { Res } from "./test-app";
 
 type Hitter = (id: string, token: string | null, company: string | null,
@@ -98,4 +99,5 @@ export async function ledgerFlow(hit: Hitter, w: LedgerWorld, c: string,
   await hit("listPeriods", owner, c, {}, undefined, { query: q });
   await hit("anchorLedgerHead", owner, c, {}, undefined, { query: q });
   await hit("getLedgerIntegrity", owner, c, {}, undefined, { query: q });
+  await reportsFlow(hit, w.entity, c, owner);
 }
