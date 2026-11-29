@@ -3930,3 +3930,41 @@ Tests and results (web, one worker, one browser, trace off):
 4. When all is confirmed: the visuals, theme and UI upgrade ("Full theme
    and shell", 24z), with one more review afterwards for anything not
    clickable. Deploy only when the owner says.
+
+## 24bj. Owner rulings on the open payroll points (2026-11-29)
+
+1. Cut-off: an entry (claim, correction, loan, fine, bonus, reimbursement)
+   made after the month's payroll is calculated goes into the NEXT
+   month's payroll. A per-client cut-off day (for example the 10th)
+   decides whether an entry made before it still goes into the current
+   month when that payroll is not closed. To be agreed with each client;
+   not built (setting `payroll.cutoffDay`).
+2. A person with no payment account is an error shown as a big red flag
+   and a notification to HR, not a small warning. Until the client's
+   policy is known (manual payment, or two salaries together next month)
+   the person is held out of the file and flagged.
+3. No manual edits of a person's computed pay, ever. A cost the company
+   will cover (for example an expense a person paid) is entered by
+   whoever handles accounts as an input; if the month's payroll is not
+   closed it goes in per rule 1, otherwise into the next month.
+4. Half day is 4 hours. Time of 3 to 4 hours is counted as a half day;
+   less than that is an absence. Thresholds are client policy settings.
+   (A question to the owner on hours between 4 and a full day is open.)
+5. There is no "no timesheet" state. Time comes from attendance records:
+   biometric or device punches from the client's own system for people at
+   the office (connected per client), and check in / check out in the app
+   for people working from home (selfie, location, timestamp). Sign in /
+   sign out means logging in to the app only; check in / check out means
+   attendance. The pay computation must read these records.
+6. Emiratisation and NAFIS belong in the system as built-in rules, with
+   the data needed, showing whether a company must hire more people to
+   meet its target. Rules to be taken from official sources (research
+   task started). "GCC national refused by name" in the API stays only
+   until a sourced rule exists, and is flagged as such.
+7. Expense category to ledger account map: Claude builds a standard map
+   from what the UAE market and the competitors do; it is configurable
+   per client (research task started).
+8. An absence needs a justification; otherwise it is unpaid leave. HR
+   sees it in red beside the person's name. Whether one unjustified day
+   costs one day or more of pay is a per-client policy setting. The
+   salary file and payslip do not mention the reason.
