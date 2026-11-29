@@ -245,9 +245,8 @@ function core(p: WfPerson, input: EndInput, ctx: Ctx): Core {
     trace.push(...n.trace);
     const day = input.noticeGivenDate;
     const days = engineEmployment("empNoticeMinDays", day);
-    figures.push(fig("notice.days", "Notice period",  null,
-      `${String(notice.noticeDays)} days`, [days,
-        engineEmployment("empNoticeStartRule", day)],
+    figures.push(fig("notice.days", "Notice period", null,
+      `${String(notice.noticeDays)} days`, [days],
       inProbation ? "In probation" : null));
     figures.push(fig("notice.last", "Last working date", null,
       dayText(notice.lastWorkingDate), [engineEmployment(
@@ -272,16 +271,24 @@ function core(p: WfPerson, input: EndInput, ctx: Ctx): Core {
     unusedLeaveDays: leave }, GRATUITY_PACKS);
     settlement = s.value;
     trace.push(...s.trace);
-    const rules = [enginePayroll("dailyDivisor", last)];
     const paid = s.value.outcome === "paid";
-    figures.push(fig("eos.gratuity", "End-of-service gratuity",
+    const of = (pre: string) => s.trace.filter((l) =>
+      l.id.startsWith(pre)).flatMap((l) => l.rules);
+    const pack = GRATUITY_PACKS[0]!;
+    const cite = `Engine gratuity rule pack ${pack.version}, as in the ` +
+      "working";
+    const tfig = (id: string, label: string, m: Fils, t: string,
+      rs: readonly { status: string }[], note: string | null): Figure =>
+      ({ id, label, money: m, text: t, note, citation: cite,
+        status: weakest(rs.length === 0 ? [{ status: "convention" }]
+          : rs as { status: ResolvedParam["status"] }[]) });
+    figures.push(tfig("eos.gratuity", "End-of-service gratuity",
       s.value.gratuity, paid ? "Gratuity of the Labour Law"
-        : s.value.reason, rules,
-      "Engine gratuity pack; see the working"));
-    figures.push(fig("eos.leave", "Unused leave pay", s.value.leavePay,
-      `${String(leave)} whole days, rounded down`, rules));
-    figures.push(fig("eos.total", "Computed total", s.value.total,
-      "Gratuity plus leave pay", rules,
+        : s.value.reason, of("gratuity"), null));
+    figures.push(tfig("eos.leave", "Unused leave pay", s.value.leavePay,
+      `${String(leave)} whole days, rounded down`, of("leave"), null));
+    figures.push(tfig("eos.total", "Computed total", s.value.total,
+      "Gratuity plus leave pay", s.trace.flatMap((l) => l.rules),
       "Leaves out notice pay, deductions and other dues"));
   } catch (e) {
     reasons.push(plainReason(e));

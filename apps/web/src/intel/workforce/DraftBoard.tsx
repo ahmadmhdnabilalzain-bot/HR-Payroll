@@ -229,7 +229,10 @@ export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
                 {out.costs.map((c) => (
                   <tr key={c.personId}>
                     <td>{byId.get(c.personId)!.name}{c.reason !== null &&
-                      <span className={s.muted}> {c.reason}</span>}</td>
+                      <span className={s.muted}> {c.reason}</span>}
+                    {byId.get(c.personId)!.uaeNational && <span
+                      className={s.muted}> UAE national: pension rules,
+                      not the Labour Law gratuity</span>}</td>
                     <td>{unitName_(c.unitId)}</td>
                     <td className={s.num}>{c.noticeDays ?? ""}</td>
                     {[c.gratuity, c.leavePay, c.payInLieu, c.total].map(

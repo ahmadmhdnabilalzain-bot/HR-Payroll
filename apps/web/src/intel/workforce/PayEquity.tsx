@@ -76,8 +76,8 @@ export function PayEquity() {
                   <td className={s.num}>{gapText(r.rawBps ?? 0)}</td>
                   <td className={s.num}><ExplainLink explanation={
                     explainGap(r, analysed)}>{gapText(r.adjustedBps)}
-                  </ExplainLink>{r.highlight && <span className={`${
-                    s.mark} ${s.markStrong}`}> Worth a look</span>}</td>
+                  </ExplainLink>{r.highlight && <span className={`${s.mark} ${
+                    s.markStrong} ${s.after}`}>Worth a look</span>}</td>
                   <td className={s.num}>{gapText(r.explainedBps ?? 0)}</td>
                   <td className={s.num}>{r.costMonthly === null ? ""
                     : <Money value={r.costMonthly} size="sm" />}</td></>)}
