@@ -24,6 +24,9 @@ import {
   listPayDeductions,
   putPayTerms,
 } from "../payroll/pay-records";
+import { getPayRunChain, putPayRunChain, signOffPayRun } from
+  "../payroll/chain";
+import { withApprovalChain } from "../payroll/chain-store";
 import { getPayrollPolicy, putPayrollPolicy } from "../payroll/policy-store";
 import { myPayslips, payslipFor, payslipsOfRun } from "../payroll/payslips";
 import { wpsRouteOf } from "../tenant/wps-route";
@@ -37,10 +40,12 @@ export function registerPayRunRoutes(app: App, deps: AppDeps): void {
     createPayRun(ctx, ctx.headers["idempotency-key"]));
   register(app, deps, "listPayRuns", async (ctx) => {
     const route = await wpsRouteOf(ctx.tx, co(ctx));
-    return { items: (await ctx.tx.query<RunRow>(`${RUN_SELECT}
+    const rows = await ctx.tx.query<RunRow>(`${RUN_SELECT}
       WHERE r.company_id = $1
       ORDER BY r.year DESC, r.month DESC, r.created_at DESC, r.id`,
-    [co(ctx)])).map((r) => toPayRun(r, route)) };
+    [co(ctx)]);
+    return { items: await withApprovalChain(ctx.tx, rows, (r, chain) =>
+      toPayRun(r, route, chain)) };
   });
   register(app, deps, "getPayRun", async (ctx: IdCtx) =>
     toPayRunIn(ctx.tx, await loadRun(ctx.tx, co(ctx), ctx.params.id)));
@@ -50,6 +55,9 @@ export function registerPayRunRoutes(app: App, deps: AppDeps): void {
   });
   register(app, deps, "voidPayRun", voidPayRun);
   register(app, deps, "approvePayRun", approvePayRun);
+  register(app, deps, "getPayRunChain", getPayRunChain);
+  register(app, deps, "putPayRunChain", putPayRunChain);
+  register(app, deps, "signOffPayRun", signOffPayRun);
   register(app, deps, "requestAccountCorrection", requestAccountCorrection);
   register(app, deps, "listAccountCorrections", listAccountCorrections);
   register(app, deps, "signOffAccountCorrection", signOffAccountCorrection);

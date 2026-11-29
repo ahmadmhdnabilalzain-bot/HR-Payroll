@@ -142,7 +142,32 @@ const payrollPolicy = {
   setAt: null,
 };
 
+const payRunChain = {
+  configured: true,
+  version: 1,
+  steps: [{ who: "hr", mfaStepUp: false },
+    { who: "finance", mfaStepUp: false },
+    { who: "owner", mfaStepUp: true }],
+  setBy: IDS.user,
+  setAt: "2026-03-01T08:00:00Z",
+};
+
+const approvalChain = {
+  version: 1,
+  steps: [
+    { position: 1, who: "hr", mfaStepUp: false, signedBy: IDS.user,
+      signedAt: "2026-03-28T08:00:00Z" },
+    { position: 2, who: "finance", mfaStepUp: false, signedBy: null,
+      signedAt: null },
+    { position: 3, who: "owner", mfaStepUp: true, signedBy: null,
+      signedAt: null }],
+  next: 2,
+};
+
 export const PAY_EXAMPLES: Record<string, unknown> = {
+  PayRunChain: payRunChain,
+  PayRunChainInput: { steps: payRunChain.steps },
+  PayRunApprovalChain: approvalChain,
   PayrollPolicy: payrollPolicy,
   PayTerms: payTerms,
   PayDeduction: payDeduction,

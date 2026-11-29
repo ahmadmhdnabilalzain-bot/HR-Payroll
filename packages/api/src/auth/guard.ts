@@ -71,7 +71,15 @@ export function checkMfa(def: RouteDef, auth: Authed, now: Date,
       : "MFA_ENROLMENT_REQUIRED");
   }
   if (!def.recentMfa) return;
-  // A session with no recorded code time (an older row) is not recent.
+  checkRecentMfa(auth, now, recentMinutes);
+}
+
+/**
+ * The session passed a code check no more than `recentMinutes` ago.
+ * A session with no recorded code time (an older row) is not recent.
+ */
+export function checkRecentMfa(auth: Authed, now: Date,
+  recentMinutes: number = DEFAULT_MFA_RECENT_MINUTES): void {
   const at = auth.session.mfaAt === undefined || auth.session.mfaAt === null
     ? NaN : Date.parse(auth.session.mfaAt);
   if (!(now.getTime() - at <= recentMinutes * 60_000)) {

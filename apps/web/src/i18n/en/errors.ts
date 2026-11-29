@@ -293,6 +293,8 @@ export const errors = {
   PAYEE_IBAN_INVALID: "Some people on this run have an account number " +
     "that fails its check. Correct them, then void this draft and make " +
     "the run again.",
+  CHAIN_SIGN_OFF_REQUIRED: "This run is signed off step by step. Use the " +
+    "next sign-off step instead.",
   CORRECTION_NOTHING_TO_FIX: "There is nothing to correct: no one on this " +
     "run is blocked and has a new valid account.",
   CORRECTION_FILE_ISSUED: "A usable file exists for this run, so its " +
