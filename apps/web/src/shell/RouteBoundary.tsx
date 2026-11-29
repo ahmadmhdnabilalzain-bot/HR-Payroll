@@ -10,7 +10,7 @@ const ROW = { display: "flex", flexWrap: "wrap", gap: "var(--space-2)" } as
 /** What a page that threw shows: never a blank page. It uses the page
  * head's look but none of its hooks, so it still draws when the thing
  * that threw was the app's own state. */
-export function CrashPanel() {
+export function CrashPanel(p: { onReset?: () => void } = {}) {
   const { t: tr } = useLocale();
   return (
     <div className={t.page} role="alert" data-crash="">
@@ -27,6 +27,10 @@ export function CrashPanel() {
         <button type="button" className={`${b.btn} ${b.primary}`}
           onClick={() => location.reload()}>
           {tr("shell.crashReload")}</button>
+        {p.onReset !== undefined && (
+          <button type="button" className={`${b.btn} ${b.secondary}`}
+            onClick={p.onReset}>{tr("shell.resetStory")}</button>
+        )}
         <a className={`${b.btn} ${b.secondary}`} href={hrefOf("home")}>
           {tr("shell.outsideBack")}</a>
       </p>

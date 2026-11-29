@@ -48,12 +48,12 @@ function Body() {
   return (
     <section className={s.page} aria-labelledby="ip-tr">
       <PageHead id="ip-tr" title="Business travel"
-        lede="Per-diem from the company's own rate table for approved trips,
+        lede="Per-diem from the company's own rate table for signed-off trips,
           the days marked as business travel and an expense draft."
         actions={<DownloadDoc filename="business-travel"
           doc={() => travelDoc(rows, ip.name)} />} />
       <Basis>{NOT_MODELLED} The trips are seeded for the demo; in the
-        product they come from approved travel requests.</Basis>
+        product they come from signed-off travel requests.</Basis>
       <ul className={s.cards}>
         {rows.map((r) => {
           const done = settled.find((e) => e.requestId === r.request.id);
@@ -67,7 +67,7 @@ function Body() {
                 </Chip>
               </div>
               <p className={s.muted}>{r.request.purpose}. {day(
-                r.request.from)} to {day(r.request.to)}, approved on {day(
+                r.request.from)} to {day(r.request.to)}, signed off on {day(
                 r.request.approvedOn)} by {ip.name(r.request.approvedBy)}.</p>
               {r.rate === null ? <p className={s.note}>{r.blocked}</p> : (
                 <p>{r.days} day(s) at <Money value={r.rate.perDay}

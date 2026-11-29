@@ -8,8 +8,8 @@ import type { DemoState } from "../demo/state";
  * holds both sides (the bank account before and after, a signed-off
  * increase's from and to). Nothing is invented: the person who did it
  * and the time come from the audit entry written at the time, and when
- * there is no approval step the record says "Saved by", never
- * "Approved by". No device or network address is held, so none is shown.
+ * there is no sign-off step the record says "Saved by", never
+ * "Signed off by". No device or network address is held, so none is shown.
  */
 export type DiffKind = "iban" | "salary";
 
@@ -24,8 +24,8 @@ export interface DiffRecord {
   now: Side;
   /** Employee id of who did it (null: not recorded). */
   by: string | null;
-  /** "Approved by" for a signed-off step, "Saved by" for a direct save. */
-  byWord: "Approved by" | "Saved by";
+  /** "Signed off by" for a signed-off step, "Saved by" for a save. */
+  byWord: "Signed off by" | "Saved by";
   /** The demo's date, ISO. */
   on: string;
   /** The audit entry's time as the trail shows it, when found. */
@@ -79,7 +79,7 @@ export function diffsFor(i: Input): DiffRecord[] {
     b.items.forEach((it) => out.push({ id: `salary:${b.id}:${it.employeeId}`,
       kind: "salary", personId: it.employeeId, field: "Basic salary",
       old: { fils: it.from }, now: { fils: it.to }, by: b.by,
-      byWord: "Approved by", on: b.on, at: n < 0 ? null : i.whenAdded(n) }));
+      byWord: "Signed off by", on: b.on, at: n < 0 ? null : i.whenAdded(n) }));
   });
   return out;
 }

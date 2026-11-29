@@ -121,7 +121,7 @@ export const initialWhistle = (): WhistleState => ({
       conflict: false, thread: [
         { from: "reporter", on: "2026-10-25", text: "Two supplier " +
           "invoices in the same month look duplicated. I think they were " +
-          "approved by the same person who raised them." }] }],
+          "signed off by the same person who raised them." }] }],
 });
 
 export const whistleStore = createStore<WhistleState>(initialWhistle);

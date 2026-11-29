@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { tenantIdOf } from "../tenant/tenant";
 import type { DemoState } from "./state";
 
 /**
@@ -76,12 +77,28 @@ function stamp(text: string): string {
   return h.toString(36);
 }
 
-/** The key: build, and the names of the state's keys (a code change
- * that adds or drops a slice field starts a fresh story, in dev too). */
+/** The company of this page: the address names it (`?tenant=`). */
+function tenantOfPage(): string {
+  try {
+    return tenantIdOf(location.search);
+  } catch {
+    return "default";
+  }
+}
+
+/** Every key this company's stories use (any build, any shape). The
+ * colons cannot be in a company id, so "najma" never reads "najma-2". */
+function ownPrefix(): string {
+  return `${STORY_PREFIX}:${tenantOfPage()}:`;
+}
+
+/** The key: company, build, and the names of the state's keys (a code
+ * change that adds or drops a slice field starts a fresh story, in dev
+ * too). One company's story is never read as another company's. */
 export function storyKey(initial: DemoState): string {
   const names = Object.keys(initial).filter((k) => !OMIT.includes(k))
     .sort().join(",");
-  return `${STORY_PREFIX}-v${BUILD}-${stamp(names)}`;
+  return `${ownPrefix()}v${BUILD}-${stamp(names)}`;
 }
 
 /** The kept copy of a state: every key but `OMIT`. */
@@ -147,16 +164,59 @@ function store(): Storage | null {
   }
 }
 
-function clearAll(): void {
+/** Drops the kept copies: every company's (a reset), or this one's. */
+function clearAll(own = false): void {
   const st = store();
   if (st === null) return;
+  const from = own ? ownPrefix() : STORY_PREFIX;
   try {
     for (const k of Object.keys(st)) {
-      if (k.startsWith(STORY_PREFIX)) st.removeItem(k);
+      if (k.startsWith(from) || (!own && k.startsWith(LOAD_PREFIX))) {
+        st.removeItem(k);
+      }
     }
   } catch {
     // Blocked storage: nothing was kept, nothing to clear.
   }
+}
+
+/**
+ * The "last load ok" marker. A load that keeps a story writes this
+ * page's stamp; once the app has drawn, the stamp goes (`markLoadOk`).
+ * A stamp from another page, or "crash" (written when the app's root
+ * boundary caught something), means the last load did not reach a
+ * drawn page: that story is dropped, so a copy that crashed the app is
+ * never replayed on reload.
+ */
+export const LOAD_PREFIX = "mubinflow-demo-load";
+/** One marker per company, like the story it guards. */
+export const loadMark = (): string => `${LOAD_PREFIX}:${tenantOfPage()}`;
+const PAGE = String(typeof performance === "undefined" ? 0
+  : performance.timeOrigin);
+
+function setMark(st: Storage, v: string): void {
+  try {
+    st.setItem(loadMark(), v);
+  } catch {
+    // Not kept: the guard is off, nothing else is lost.
+  }
+}
+
+/** The app drew a page: the story just loaded is good. */
+export function markLoadOk(): void {
+  const st = store();
+  if (st === null) return;
+  try {
+    st.removeItem(loadMark());
+  } catch {
+    // Blocked storage.
+  }
+}
+
+/** The root boundary caught a crash: the next load starts clean. */
+export function markLoadCrashed(): void {
+  const st = store();
+  if (st !== null) setMark(st, "crash");
 }
 
 /** Set by a reset: nothing is written again before the page goes. */
@@ -180,7 +240,11 @@ export function saveStory(s: DemoState, initial: DemoState): void {
     if (text === last) return;
     const key = storyKey(initial);
     for (const k of Object.keys(st)) {
-      if (k.startsWith(STORY_PREFIX) && k !== key) st.removeItem(k);
+      // This company's older copies, and copies from before stories
+      // were kept per company; another company's story stays.
+      const old = k.startsWith(ownPrefix()) ? k !== key
+        : !k.startsWith(`${STORY_PREFIX}:`);
+      if (k.startsWith(STORY_PREFIX) && old) st.removeItem(k);
     }
     st.setItem(key, text);
     last = text;
@@ -210,6 +274,8 @@ export function loadStory(initial: DemoState): DemoState {
     if (new URLSearchParams(location.search).get("reset") === "1") {
       clearAll();
       stripResetParam();
+      const fresh = store();
+      if (fresh !== null) setMark(fresh, PAGE);
       return initial;
     }
   } catch {
@@ -219,10 +285,19 @@ export function loadStory(initial: DemoState): DemoState {
   if (st === null) return initial;
   try {
     const text = st.getItem(storyKey(initial));
+    const mark = st.getItem(loadMark());
+    if (mark !== null && mark !== PAGE) {
+      // The last load never drew a page (or ended in a crash): that
+      // copy is not replayed.
+      clearAll(true);
+      st.removeItem(loadMark());
+      return initial;
+    }
+    setMark(st, PAGE);
     const kept = text === null ? null : decodeStory(text, initial);
     if (kept === null) {
       // A copy of another build or shape, or a damaged one: gone.
-      clearAll();
+      clearAll(true);
       return initial;
     }
     last = text ?? "";

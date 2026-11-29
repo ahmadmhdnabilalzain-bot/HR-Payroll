@@ -102,6 +102,12 @@ export function writeSignedIn(s: SignedIn | null): void {
 const seen = new WeakMap<DemoData, Map<string, DemoData>>();
 const baseOf = new WeakMap<DemoData, DemoData>();
 
+/** A view laid over `from` (a hold, say) keeps the same base, so the
+ * personas are still read from the data nobody signed in over. */
+export function keepBase(view: DemoData, from: DemoData): void {
+  baseOf.set(view, baseOf.get(from) ?? from);
+}
+
 /** The persona a role stands for in the story (Jose for "employee"),
  * whoever is signed in: the switch-person lists name these. */
 export function personaOf(d: DemoData, role: Role): string {

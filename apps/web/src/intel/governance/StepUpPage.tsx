@@ -100,7 +100,7 @@ function Row(p: { r: StepReq }) {
         <p>Applies from {formatDate(r.effective.date, lang)}.{" "}
           {r.effective.why}</p>)}
       {r.stage === "done" && r.draft.kind === "off-cycle" && (
-        <p>Approved. Pay it by the normal route: nothing was paid from
+        <p>Signed off. Pay it by the normal route: nothing was paid from
           here.</p>)}
       <RequestActions requestId={r.id} />
     </li>

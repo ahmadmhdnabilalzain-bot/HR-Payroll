@@ -12,9 +12,59 @@
     <link rel="apple-touch-icon" href="/app-icon-180.png" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Payroll and HR demo</title>
+    <style>
+      /* A page that never started is never blank: after ten seconds
+         (at once when the script reports a failure, data-show) a plain
+         message and a Reload link appear beside the empty root. Ink,
+         paper and grey. Gone as soon as the app has drawn. */
+      #boot-fallback {
+        visibility: hidden;
+        animation: boot-reveal 0s linear 10s forwards;
+        max-width: 32rem;
+        margin: 15vh auto;
+        padding: 0 16px;
+        font: 15px/1.5 system-ui, sans-serif;
+        color: #15171a;
+      }
+      #boot-fallback[data-show] {
+        visibility: visible;
+        animation: none;
+      }
+      #root:not(:empty) + #boot-fallback {
+        display: none;
+      }
+      #boot-fallback h1 {
+        font-size: 22px;
+        font-weight: 500;
+        margin: 0 0 8px;
+      }
+      #boot-fallback p {
+        margin: 0 0 16px;
+        color: #5b6068;
+      }
+      #boot-fallback a {
+        display: inline-block;
+        padding: 8px 16px;
+        border: 1px solid #15171a;
+        border-radius: 4px;
+        background: #15171a;
+        color: #f6f6f4;
+        text-decoration: none;
+      }
+      @keyframes boot-reveal {
+        to {
+          visibility: visible;
+        }
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <div id="boot-fallback" role="alert">
+      <h1>The demo could not start</h1>
+      <p>Something went wrong while opening it. Reload to try again.</p>
+      <a href="">Reload</a>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
