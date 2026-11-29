@@ -1565,3 +1565,13 @@ change from 24g to 24n:
   non-objection for material outsourcing (Risk Management and Internal Controls
   Regulation for Insurance Companies, Art 12); HR data and materiality are the
   insurer's call to confirm.
+
+### 24p. Decision protocol (owner, 29 Nov)
+
+Before asking the owner for a decision, check with the advisor. Technical
+questions and recommendations are the advisor's and Claude's to settle and
+record; the owner decides business questions only (clients, scope priorities,
+pricing, which markets and sectors, risk appetite, what to show whom). When the
+advisor is unavailable, Claude decides the technical point, records the ruling
+and its reasons here, and flags it for the next advisor check. Counsel and
+regulator questions are neither: they go on the open-questions lists.
