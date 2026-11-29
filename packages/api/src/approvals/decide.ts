@@ -11,6 +11,7 @@ import type { ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
 import {
   handlerFor,
+  holdsStepGrant,
   holdsStepRole,
   loadRequest,
   loadSteps,
@@ -43,7 +44,8 @@ async function checkVisible(ctx: ReqCtx, handlers: SubjectHandlers,
  * request opened (claimant users, submitter, makers), every user
  * linked to the claimant employee now, and the approvers of earlier
  * steps may not decide. A role step also needs the role now: a user
- * demoted after submit loses the step (revises Ruling 11).
+ * demoted after submit loses the step (revises Ruling 11); a grant step
+ * needs the grant now.
  */
 async function actorVerdict(ctx: ReqCtx, r: RequestRow,
   steps: StepRow[]): Promise<Verdict> {
@@ -59,7 +61,8 @@ async function actorVerdict(ctx: ReqCtx, r: RequestRow,
   ctx.user!.id, prior, excluded);
   if (verdict !== "ok") return verdict;
   const step = steps.find((s) => s.step_order === r.current_step)!;
-  return holdsStepRole(ctx, step.approver) ? "ok" : "NOT_AN_APPROVER";
+  return holdsStepRole(ctx, step.approver) &&
+    await holdsStepGrant(ctx, step.approver) ? "ok" : "NOT_AN_APPROVER";
 }
 
 async function checkActor(ctx: ReqCtx, r: RequestRow, steps: StepRow[])

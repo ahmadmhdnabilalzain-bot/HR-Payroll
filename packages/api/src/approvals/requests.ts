@@ -190,6 +190,18 @@ interface TaskRow extends RequestRow {
 export const holdsStepRole = (ctx: ReqCtx, a: ApproverSpec) =>
   a.kind !== "role" || ctx.tenant!.role === a.role;
 
+/**
+ * A grant step needs the grant now (revoked or expired after submit
+ * loses the step, as a demoted role does). Other steps: always true.
+ */
+export async function holdsStepGrant(ctx: ReqCtx, a: ApproverSpec)
+  : Promise<boolean> {
+  if (a.kind !== "grant") return true;
+  const holders = await (ctx.deps.grantHolders ?? noGrantHolders)(
+    ctx.tx, ctx.tenant!.companyId, a.grant);
+  return holders.includes(ctx.user!.id);
+}
+
 /** Pending steps the caller may decide, oldest first. */
 export async function inbox(ctx: ReqCtx, handlers: SubjectHandlers)
   : Promise<ApprovalTask[]> {
@@ -207,8 +219,12 @@ export async function inbox(ctx: ReqCtx, handlers: SubjectHandlers)
   const today = dubaiDate(ctx.deps.now());
   const out: ApprovalTask[] = [];
   const me = ctx.user!.id;
-  for (const r of rows.filter((x) => holdsStepRole(ctx, x.approver) &&
-    !x.excluded_list.includes(me))) {
+  const mine = [];
+  for (const x of rows) {
+    if (holdsStepRole(ctx, x.approver) && !x.excluded_list.includes(me) &&
+      await holdsStepGrant(ctx, x.approver)) mine.push(x);
+  }
+  for (const r of mine) {
     const facts = await handlerFor(handlers, r.subject_type)
       .facts(ctx.tx, c, r.subject_id);
     out.push({ approvalId: r.id, subjectType: r.subject_type,

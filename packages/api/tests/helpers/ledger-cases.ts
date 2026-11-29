@@ -32,6 +32,13 @@ const TABLES: [string, string][] = [
   ["tax_codes", "code"],
 ];
 
+/** A column payroll_app may UPDATE, per table (none: append-only). */
+const SETTABLE: Record<string, string | undefined> = {
+  ledger_entities: "name", ledger_accounts: "name",
+  ledger_ext_map: undefined, ledger_dimension_values: "name",
+  tax_codes: "name",
+};
+
 const AT = "2026-03-02T08:00:00.000Z";
 const RLS = /row-level security/;
 
@@ -80,19 +87,25 @@ export function ledgerRlsCases(open: () => Promise<DbPair>): void {
 
       it("cannot update another company's row (it is invisible)",
         async () => {
+          const col = SETTABLE[table];
           const before = await admin.query(
             `SELECT * FROM ${table} WHERE company_id = $1 ORDER BY ${key}`,
             [COMPANY_B]);
-          let touched = -1;
-          try {
-            touched = (await as(COMPANY_A, USER_A, (tx) => tx.query(
-              `UPDATE ${table} SET company_id = company_id
-               WHERE company_id = $1 RETURNING 1`, [COMPANY_B]))).length;
-          } catch (e) {
-            // Column grants may refuse the statement outright.
-            expect(String(e)).toMatch(/permission denied|append-only/);
+          if (col === undefined) {
+            // Append-only: no UPDATE grant at all, for any row.
+            await expect(as(COMPANY_A, USER_A, (tx) => tx.query(
+              `UPDATE ${table} SET ext_code = 'x'`)))
+              .rejects.toThrow(/permission denied/);
+          } else {
+            const set = `UPDATE ${table} SET ${col} = ${col}`;
+            // Positive control: the same statement on its own rows hits.
+            const own = await as(COMPANY_A, USER_A, (tx) => tx.query(
+              `${set} WHERE company_id = $1 RETURNING 1`, [COMPANY_A]));
+            expect(own.length).toBeGreaterThan(0);
+            const theirs = await as(COMPANY_A, USER_A, (tx) => tx.query(
+              `${set} WHERE company_id = $1 RETURNING 1`, [COMPANY_B]));
+            expect(theirs).toEqual([]);
           }
-          expect(touched === 0 || touched === -1).toBe(true);
           expect(await admin.query(
             `SELECT * FROM ${table} WHERE company_id = $1 ORDER BY ${key}`,
             [COMPANY_B])).toEqual(before);

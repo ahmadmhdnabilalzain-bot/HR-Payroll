@@ -1232,6 +1232,31 @@ beyond the settings row below.
   account list plus three template definitions); Arabic names are drafts
   (`nameArReviewed` false). The SME codes 3010, 3020, 4010, 4020 and 8010
   and the CT tag `not-applicable` (for 8010) are proposals to confirm.
+- `LedgerMoney` (wire and engine) is stricter than the regex in 3.3: no
+  leading zero, no `-0.00`, range plus or minus 2^63 - 1 fils (symmetric,
+  so negation never overflows). Every slice imports it, so a later
+  change here is a contract change. Arithmetic is checked: overflow
+  throws `LEDGER_OVERFLOW`; `ledgerSplit` is largest remainder.
+- Registry acceptance, as built: every type that has a handler is
+  registered, and every registered type has a chain mode and a who-signs
+  entry. The converse (every registered type has a handler) is NOT yet
+  true: the eight finance names are reserved with no handler until A1a
+  to B. A grant step is re-checked at decide time and in the inbox
+  (a revoked grant loses the step).
+- Tax positions proposed, to confirm with the finance head and counsel:
+  the CT tag on each expense account, and 6230 defaulting to tax code
+  `OOS` (R38, no VAT on a fine). Government and PRO fees (6410) default
+  to `UND` (no inference, Q7 open).
+- Not added in A0: the `LEDGER_ROUTES` stub (no route exists yet; a
+  stub would only add conformance and OpenAPI rows with nothing behind
+  them). Stale text elsewhere: the tenant-configuration spec (4.2,
+  item 7, and 4.3 "1801 to 1814") and the revision notes still say
+  finance has a settings table; finance now uses 1800 to 1814.
+- Existing tests edited: `migrate.test.ts` (its "late" file moved from
+  1399 to 9999 because 1800 sorts after 1399), `purity.test.ts` (the
+  import scanner ignores the word inside a string), the tax-figure scan test
+  (adds the ledger folders) and the tenancy seed helper
+  `seed-rows.ts` (rows for the new tables).
 - Not done in A0: the browser `WHO_SIGNS` rows and `RequestGroup` for
   finance (editing `wpf-signing.ts` ripples into web UI); the finance
   who-signs default is `grantSteps` on the registry entry until then.

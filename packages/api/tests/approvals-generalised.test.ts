@@ -1,3 +1,7 @@
+import {
+  SUBJECT_REGISTRY,
+  type SubjectRegistration,
+} from "@payroll/contract";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { GrantHolders } from "../src/approvals/subjects";
 import {
@@ -155,6 +159,26 @@ describe("approval spine: no claimant, no amount, grant steps", () => {
         { stepOrder: 1, note: "again later" });
     });
 
+  it("a grant revoked after submit loses the step, in decide and inbox",
+    async () => {
+      holders = [o2.userId];
+      const v = await open(s.owner);
+      const seen = async () => (await as(o2, "GET", "/v1/approvals/inbox"))
+        .body.items.some((x: { approvalId: string }) =>
+          x.approvalId === v.id);
+      expect(await seen()).toBe(true);
+      holders = [];
+      expect(await seen()).toBe(false);
+      const r = await as(o2, "POST", `/v1/approvals/${v.id}/approve`,
+        { stepOrder: 1 });
+      expect(r.status, r.text).toBe(403);
+      expect(r.body.error.code).toBe("NOT_AN_APPROVER");
+      holders = [o2.userId];
+      expect(await seen()).toBe(true);
+      await as(o2, "POST", `/v1/approvals/${v.id}/reject`,
+        { stepOrder: 1, note: "again later" });
+    });
+
   it("two grant steps need two different holders", async () => {
     const put = await as(s.owner, "PUT", CHAIN, { tiers: [
       grant("close-period"), grant("approve")], overLimitApprover: "owner",
@@ -169,5 +193,31 @@ describe("approval spine: no claimant, no amount, grant steps", () => {
     const v = await open(s.owner);
     expect(v.steps.map((x) => x.order)).toEqual([1, 2]);
     ctx.deps.grantHolders = resolver;
+  });
+});
+
+describe("a locked chain", () => {
+  it("is not listed and cannot be changed (CHAIN_LOCKED)", async () => {
+    const reg = SUBJECT_REGISTRY as SubjectRegistration[];
+    const locked: SubjectRegistration = { type: "locked-demo",
+      module: "finance", chainMode: "no-amount", needsClaimant: false,
+      mfaToDecide: false, chainLocked: true,
+      whoSigns: { grantSteps: ["approve"] } };
+    reg.push(locked);
+    try {
+      const sub = lockSubjects("locked-demo");
+      const c = await makeApp({ subjects: [sub.handler] });
+      const s = await seedCompany(c, "locked");
+      const get = await call(c.app, s.owner.token, s.companyId, "GET",
+        "/v1/approval-chains");
+      expect(get.body.items).toEqual([]);
+      const put = await call(c.app, s.owner.token, s.companyId, "PUT",
+        "/v1/approval-chains/locked-demo", { tiers: [grant("approve")],
+          overLimitApprover: "owner", expectedVersion: 0 });
+      expect(put.status, put.text).toBe(409);
+      expect(put.body.error.code).toBe("CHAIN_LOCKED");
+    } finally {
+      reg.splice(reg.indexOf(locked), 1);
+    }
   });
 });

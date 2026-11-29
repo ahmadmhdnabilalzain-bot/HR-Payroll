@@ -11,14 +11,15 @@ const ROUTES_VAT = join(CONTRACT, "routes-vat.ts");
 /** Plan 12 product folders of VAT, tax and e-invoicing text. */
 const PRODUCT_DIRS = [join(API, "tax"), join(API, "einvoicing"),
   join(CONTRACT, "tax"), join(CONTRACT, "einvoicing"),
-  // Finance (slice A0): the ledger, and the module fragments.
-  join(API, "ledger"), join(CONTRACT, "modules")];
+  // Finance (slice A0): the ledger folder of the api.
+  join(API, "ledger")];
 
 /** Product files outside those folders, by name pattern. */
 const PRODUCT_FILES: [string, RegExp][] = [
   [CONTRACT, /^routes-(vat|tax|einvoic).*\.ts$/],
   [join(API, "routes"), /^(vat|tax|einvoic).*\.ts$/],
   [CONTRACT, /^(ledger|approval-subjects).*\.ts$/],
+  [join(CONTRACT, "modules"), /^finance\.ts$/],
 ];
 
 /** Statutory figures that live only in the engine rule-packs. */
