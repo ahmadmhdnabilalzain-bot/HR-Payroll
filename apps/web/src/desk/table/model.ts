@@ -23,11 +23,20 @@ export interface Built {
   people: Person[];
 }
 
-export const EXAMPLES = ["Everyone in Operations",
-  "Managers who joined after 1 July 2026",
-  "People on probation", "Analysts in Credit and risk",
-  "Joined in October 2026", "More than 2 years with the company",
-  "Who reports to Rashid Al Falasi"];
+/** Sentences to try, made from this company's own departments, roles
+ * and people, so no company's words are written into the screen. */
+export function examplesOf(c: DeskCtx): string[] {
+  const depts = [...new Set(c.staff.map((p) => p.department.en))].sort();
+  const month = MONTHS[Number(c.asOf.slice(5, 7)) - 1] ?? "";
+  const boss = c.staff.find((p) => c.staff.some((q) =>
+    q.approverId === p.id));
+  const out = [`Everyone in ${depts[0] ?? "a department"}`,
+    "People on probation", "Managers who joined after 1 July 2018",
+    `Joined in ${month[0]?.toUpperCase() ?? ""}${month.slice(1)} ` +
+      c.asOf.slice(0, 4), "More than 2 years with the company"];
+  if (boss !== undefined) out.push(`Who reports to ${boss.name.en}`);
+  return out;
+}
 
 const near = (q: string, w: string): boolean => q === w ||
   (q.length >= 4 && w.startsWith(q));

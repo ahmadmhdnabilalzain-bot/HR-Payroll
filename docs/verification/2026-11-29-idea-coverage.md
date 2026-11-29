@@ -11,8 +11,9 @@ Status words (the four asked for, plus the reason a row is not built):
 
 - BUILT: a demo scene exists. The Where column names the module, the
   nav area or the ledger line.
-- BATCH: built in this pass, in `apps/web/src/desk/` (section `desk`).
-  Its flag is per tenant (see "Flags" in the build note at the end).
+- BATCH: built in batch 1 or batch 2, in `apps/web/src/desk/` (section
+  `desk`). Its flag is per tenant (see "Flags" in the build note at the
+  end).
 - NOT BUILT: ruled "build" or "limited" but not found in the code.
   The reason follows: `shared` (needs an edit to a shared screen, theme
   or shell, which a module may not make), `finance` (needs the ledger,
@@ -22,7 +23,7 @@ Status words (the four asked for, plus the reason a row is not built):
   "Not as written", or by 24o. Not a sector question.
 - LEGAL: blocked by an open legal gate. No register row covers it (or
   the row is "not found"), so under 24s it needs an advisor decision and
-  an OFF flag first. This pass adds no register row.
+  an OFF flag first. Neither batch adds a register row.
 
 IDs are the ones the daily-work map uses (docs/design/2026-11-29-daily-
 work-map.md section 12: G for 24g, H 24h, I 24i, J 24j, K 24k). The
@@ -47,13 +48,14 @@ only; no title is invented for them.
 |G07|WPS pre-flight extension|BUILT|intel-pay wps; bank formats need|
 ||||the bank's spec|
 |G08|Idea 8 (no title in ledger)|NOT BUILT|unnamed; nothing to build from|
-|G09|Work from tasks and time|NOT BUILT|title partly named (24g);|
-||||`later`, needs a spec line first|
+|G09|Work from tasks and time|BATCH|desk.week (batch 2): a person's|
+||||own week; spec line below|
 |G10|Salary advance request|BUILT|pay Loans: advance request goes|
 ||||to a decision (caps not checked)|
 |G11|Delegation with rerouting|BUILT|intel-governance routing|
-|G12|In-app concierge|NOT BUILT|`later`; palette actions and|
-||||reports/ask cover part|
+|G12|In-app concierge|BATCH|desk.concierge (batch 2): routes|
+||||words to screens; palette actions|
+||||and reports/ask cover the rest|
 |G13|Exit and equipment return|BUILT|people-exit, intel-people exit;|
 ||||licence and courier: connector|
 |G14|Shift swap guardrails|NOT BUILT|swaps exist (shifts, ops); the|
@@ -86,8 +88,9 @@ only; no title is invented for them.
 ||||LEGAL (CBUAE rules unread)|
 |H12|Remittance split|N/A|licensed party (24l, 24o)|
 |H13|Desk and visa optimiser|LEGAL|declared attendance; PDPL, no row|
-|H14|Exit IP protection|NOT BUILT|exit flow closes systems (IT);|
-||||access review is `later`|
+|H14|Exit IP protection|BATCH|desk.access (batch 2): access review|
+||||of company systems only; the exit|
+||||flow still closes systems (IT)|
 |H15|Reading personal email|N/A|24h "Not as written"|
 
 ## 24i: third list
@@ -103,8 +106,9 @@ only; no title is invented for them.
 ||||days, signed off)|
 |I07|Emergency roll-call|BUILT|intel-ops roll-call|
 |I08|Labour-dispute evidence binder|BUILT|intel-governance binder|
-|I09|Safety micro-trainings|NOT BUILT|`later`; translations need|
-||||native review (English only)|
+|I09|Safety micro-trainings|BATCH|desk.safety (batch 2): English|
+||||only; translations need native|
+||||review; not tied to clock-in|
 |I10|Law-change handbook watch|BUILT|intel-governance lawwatch|
 |I11|Heat midday-break evidence|LEGAL|MOHRE text not read|
 |I12|Payroll cash-flow forecast|NOT BUILT|connector (bank balance)|
@@ -123,8 +127,9 @@ only; no title is invented for them.
 ||||only; passkeys need backend)|
 |J04|Compensation slider|BUILT|intel-pay slider (proposal)|
 |J05|Disallowed-expense tax flags|NOT BUILT|finance (ledger)|
-|J06|Equity and profit-share view|NOT BUILT|`later`; figures typed by the|
-||||finance team; intel-workforce|
+|J06|Equity and profit-share view|BATCH|desk.equity (batch 2): units and|
+||||pool as typed by finance; no|
+||||valuation; intel-workforce|
 ||||equity.ts is pay equity, not this|
 |J07|Fines and Salik reconciler|BUILT|fleet (fines, tolls, recovery as|
 ||||proposal)|
@@ -142,9 +147,13 @@ only; no title is invented for them.
 |---|---|---|---|
 |K01|Recruitment-agency tracker|BATCH|desk.agency (guarantee period;|
 ||||fees ledger is people.referrals)|
-|K02|Outsourced-vendor SLA verifier|NOT BUILT|`later`; QR check-in and a|
-||||deduction proposal (finance)|
-|K03|Fuel and maintenance anomalies|NOT BUILT|`later`; reads fleet costs|
+|K02|Outsourced-vendor SLA verifier|BATCH|desk.vendors (batch 2): counts at|
+||||the door, a shown code (no scanner),|
+||||deduction proposal for finance|
+|K03|Fuel and maintenance anomalies|BATCH|desk.fuel (batch 2): fuel part|
+||||only; sample day detail that ties to|
+||||the fleet's statement lines; upkeep|
+||||anomalies not built|
 |K04|Decision post-mortem log|BUILT|intel-people decisions|
 |K05|Relocation soft-landing timeline|BATCH|desk.landing|
 |K06|Career lattice, gratuity|BUILT|intel-pay lattice (engine only)|
@@ -190,9 +199,9 @@ Build next (web, applicable):
 |U14|Policy decision trees|BATCH|desk.trees|
 |U15|Leave dates with team coverage|BATCH|desk.dates (a page beside the|
 ||||request sheet, not inside it)|
-|U16|Draft branches for bonus pools|NOT BUILT|structure drafts exist|
-||||(intel-workforce DraftBoard);|
-||||bonus pools: finance, `later`|
+|U16|Draft branches for bonus pools|BATCH|desk.bonus (batch 2): drafts and|
+||||sign-off; nothing posts; structure|
+||||drafts stay in intel-workforce|
 |U17|Drag-to-delegate in who-signs|NOT BUILT|shared (governance routing)|
 |U18|Natural-language undo drawer|NOT BUILT|shared (state, every slice)|
 |U19|Auto-fix chips on errors|BUILT|autofix (IBAN, dates, names)|
@@ -202,14 +211,16 @@ Build next (web, applicable):
 |U23|Event modes (payday, audit)|NOT BUILT|shared (Home board)|
 |U24|Smart empty states, sample import|NOT BUILT|shared (every list)|
 |U25|Document dropzone for scans|BUILT|docread/DropDocument|
-|U26|Paste-to-draft for requests|NOT BUILT|`later`; leaves the demo's|
-||||request actions to the desk|
+|U26|Paste-to-draft for requests|BATCH|desk.paste (batch 2): leave only;|
+||||sends through the request form's own|
+||||checks; letters not drafted|
 |U27|Onion profiles (five facts)|NOT BUILT|shared (people profile)|
 |U28|Onboarding progress track|BATCH|desk.landing (the new hire's|
 ||||own page, plain steps)|
 |U29|Floating context pill|NOT BUILT|shared (shell)|
-|U30|Prompt-to-view (build a table)|NOT BUILT|reports/ask only matches to|
-||||existing reports; `later`|
+|U30|Prompt-to-view (build a table)|BATCH|desk.table (batch 2): the staff|
+||||list only, no pay; reports/ask still|
+||||matches to existing reports|
 |U31|Print-and-courier queue|BATCH|desk.courier|
 |U32|Sunlit and OLED themes|NOT BUILT|shared (theme tokens)|
 |U33|Empathetic mode|NOT BUILT|shared (Home, notices)|
@@ -231,12 +242,15 @@ on by default; geo-spatial live operations map. Status: N/A.
 ## Counts
 
 24g to 24k: 79 rows (3 of them unnamed in the ledger). 40 BUILT before
-this pass, 3 BATCH (J10, K01, K05), 22 NOT BUILT, 7 LEGAL, 7 N/A.
+batch 1, then 10 BATCH (batch 1: J10, K01, K05; batch 2: G09, G12, H14,
+I09, J06, K02, K03), 15 NOT BUILT, 7 LEGAL, 7 N/A.
 24n: 34 numbered rows plus the phase 2 list and the "not as written"
-list. 15 BUILT before this pass, 5 BATCH (U11, U14, U15, U28, U31),
-14 NOT BUILT. Eight ideas were built in this pass; K05 and U28 share one
-module (the plan is the relocation timeline, and its employee page is
-the onboarding track).
+list. 15 BUILT before batch 1, then 8 BATCH (batch 1: U11, U14, U15, U28,
+U31; batch 2: U16, U26, U30), 11 NOT BUILT. Batch 1 built eight ideas
+(K05 and U28 share one module: the plan is the relocation timeline, and
+its employee page is the onboarding track). Batch 2 built ten ideas in
+ten modules. K03 is built in its fuel part only (upkeep anomalies are
+not).
 
 ## The batch (built in this pass, `apps/web/src/desk/`)
 
@@ -249,6 +263,21 @@ the onboarding track).
 |desk-trees|#/desk/trees|U14|everyone|
 |desk-dates|#/desk/dates|U15|everyone (names: manager, HR)|
 |desk-asof|#/desk/asof|U11|HR, GM (amounts)|
+
+Batch 2 (same kernel family, same rules):
+
+|Module id|Path|Ideas|Who|
+|---|---|---|---|
+|desk-paste|#/desk/paste|U26|everyone but a read-only seat|
+|desk-concierge|#/desk/concierge|G12|everyone but a read-only seat|
+|desk-table|#/desk/table|U30|HR, GM (no pay)|
+|desk-safety|#/desk/safety|I09|everyone (counts: HR, GM, manager)|
+|desk-week|#/desk/week|G09|everyone (own week)|
+|desk-access|#/desk/access|H14|HR, GM, IT (no pay)|
+|desk-vendors|#/desk/vendors|K02|HR, GM (amounts)|
+|desk-fuel|#/desk/fuel|K03|HR, GM (amounts)|
+|desk-equity|#/desk/equity|J06|HR, GM (amounts)|
+|desk-bonus|#/desk/bonus|U16|HR, GM (amounts)|
 
 Every one is a demo scene (LEDGER 24c): in-memory demo state, nothing
 backed, nothing verified past the unit and render tests. Flags: each is a
@@ -295,6 +324,50 @@ module's settings (24m, 24q rule 1) and none is a rule of law.
 - desk-asof. Before: ask for a headcount report at a date and wait. After:
   move a date. Settings: how far ahead (365 days).
 
+Batch 2 (same method; seeds in `packages/demo-data/src/desk-more.ts`):
+
+- desk-paste (U26). Before: open the request form, pick a type, pick two
+  dates, type a reason (about 6 steps). After: paste the words you were
+  about to send, check what it understood, press Send (3 steps). Settings:
+  none of its own; it reads the leave types, balance and rules the request
+  form reads. It sends only what the form's own checks (`problemOf`,
+  `typesFor`, balance, overlap, service years) let through; a type that
+  needs a file is sent to the form.
+- desk-concierge (G12). Before: guess the bar word, open a panel, scan
+  it (3 to 5 steps). After: type the job in a few words (1 step). Settings:
+  the keywords each screen already carries; the company's questions.
+- desk-table (U30). Before: open People, set filters one by one, export
+  (5 to 7 steps). After: one sentence, then download (2 steps). Settings:
+  none (it reads departments, roles and statuses as the company has them).
+- desk-safety (I09). Before: print a sheet, collect signatures, file it
+  (about 4 steps a person). After: read, tap (2 steps), counts without a
+  chase. Settings: the trainings (title, minutes, points) in English.
+- desk-week (G09). Before: write the week out for a manager from memory
+  (about 5 steps). After: send the week the app already holds (1 step).
+  Settings: how many weeks back (8).
+- desk-access (H14). Before: ask IT by message for each system, one leaver
+  at a time (about 7 messages). After: one list, mark or book (1 to 2
+  taps). Settings: the list of company systems and who closes each.
+- desk-vendors (K02). Before: compare door counts to an invoice by hand,
+  write to finance (about 6 steps). After: the gap and a proposal in 1 tap.
+  Settings: each vendor's people, hours, rate, agreed share, code.
+- desk-fuel (K03). Before: read the card statement line by line (many
+  steps). After: only the lines worth a question (2 taps each). Settings:
+  the two-day line for a second fill.
+- desk-equity (J06). Before: a spreadsheet kept by finance, re-checked by
+  hand for vesting (about 5 steps). After: units, vested and the entered
+  price on one page (0 to 1 steps). Settings: plans, grants, price and pool
+  as the finance team types them; vesting months and cliff.
+- desk-bonus (U16). Before: copy a spreadsheet for each way of sharing
+  the pool, mail it for approval (about 6 steps). After: save, compare,
+  send (3 steps). Settings: the rules offered (equal, by basic pay).
+
+Batch 2 spec line for G09 (the ledger names this idea only in part): the
+narrow reading built is "work from tasks and time" as a person's own week,
+from the tasks given to them and the time they clocked, which they may send
+to the person who decides their requests. It ranks no one, and no one sees
+a colleague's hours unless the colleague sent them.
+
 ### Legal position of the batch (consistency check, not legal advice)
 
 I found no open gate on the seven modules, so default-on is defensible,
@@ -314,16 +387,38 @@ Two points were found and fixed in review and are PROPOSED register rows
   only. Past pay uses today's rates, said on the page and in the files.
   Gate: on.
 
+Batch 2 found no open gate either, and adds three PROPOSED register rows
+(`docs/legal/register.md` is not edited here):
+
+- D-PR3, access review (H14): it lists the company's own systems and
+  equipment only, never a personal account, message or device; the leaver's
+  name is shown to HR, the General manager and (as a list) IT, and no pay
+  is read. Gate: on.
+- D-PR4, my week (G09): hours and tasks are the person's own and leave the
+  page only when they send them, to their approver, HR or the General
+  manager. A line manager's team count of tasks is shown only for a team of
+  five or more. No ranking, no per-person hours of a colleague. PDPL gate:
+  on, to be read by counsel.
+- D-PR5, vendor hours (K02): vendor staff are counted, never named. A
+  deduction is a proposal on a vendor's invoice for finance to sign off, not
+  a deduction from a person's wages. Gate: on.
+
+Also noted, not rows: share plans (J06) show only the figures the finance
+team typed and compute no valuation or forecast; short trainings (I09) are
+English only, claim no certificate, and keep a count of five before a line
+manager sees one; bonus drafts (U16) pay and post nothing, and a draft is
+signed off by someone other than its maker.
+
 Audit lines carry the idea's verb and an entry number, never a name, a
 staff id, a typed note, an amount or an item link (test over every verb).
 
 ## Not built, and why (the rest of the list)
 
-- `later`, safe but not in this batch: G09, G12, G14 guardrail rules
-  (LEGAL as written), H14, I09 (English only, translations need review),
-  J06, K02, K03 (the demo fleet has no fuel line that breaks a rule, so
-  the page would be empty), U26 (needs the request sheet's own
-  validation to send, not just fill), U30, U16 (bonus pools need finance).
+- `later`, safe but not yet built: none is left from the batch 1 list
+  except G14's guardrail rules (LEGAL as written) and the upkeep half of
+  K03 (service and repair anomalies; the fleet records one line each).
+  U26 drafts leave only (letters are not drafted); G12 routes words to
+  screens and does not answer questions about records.
 - `shared`, needs an edit to a shell, theme, home or other module's
   screen, which a module may not make: U17, U18, U21, U22, U23, U24,
   U27, U29, U32, U33 (and U07).

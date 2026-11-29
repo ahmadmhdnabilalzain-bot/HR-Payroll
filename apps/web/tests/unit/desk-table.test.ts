@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { rowsOf, tableDoc } from "../../src/desk/table/doc";
-import { buildTable, EXAMPLES, mayOpen, tenureOf }
+import { buildTable, examplesOf, mayOpen, tenureOf }
   from "../../src/desk/table/model";
 import { csvOfSheets, sheetsFor } from "../../src/lib/exportData";
 import { ctx, start } from "../helpers/desk";
@@ -52,7 +52,9 @@ describe("a staff table from a sentence", () => {
       expect(none.people).toEqual([]);
     });
   it("every example finds a filter and someone", () => {
-    for (const x of EXAMPLES) {
+    const list = examplesOf(c);
+    expect(list.length).toBe(6);
+    for (const x of list) {
       const b = buildTable(c, x);
       expect(b.understood, x).toBe(true);
     }

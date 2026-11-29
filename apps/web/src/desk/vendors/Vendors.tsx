@@ -92,7 +92,8 @@ function Card(p: { x: Standing }) {
         <code>{x.vendor.code}</code></p>
       {x.shortDays.length > 0 && (
         <div className={s.tableWrap}>
-          <table className={s.table} aria-label={`Short days: ${x.vendor.name}`}>
+          <table className={s.table}
+            aria-label={`Short days: ${x.vendor.name}`}>
             <thead><tr><th>Day</th><th>People counted</th>
               <th>Hours counted</th><th>Hours short</th></tr></thead>
             <tbody>

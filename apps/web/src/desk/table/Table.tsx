@@ -6,7 +6,7 @@ import { useDeskLite } from "../ctx";
 import { Basis, Page, Pill, Strip } from "../ui";
 import s from "../desk.module.css";
 import { COLUMNS, rowsOf, tableDoc } from "./doc";
-import { buildTable, EXAMPLES } from "./model";
+import { buildTable, examplesOf } from "./model";
 
 /**
  * `#/desk/table`: ask for a list of people in words and get a table.
@@ -29,7 +29,7 @@ export function Table(_p: { rest: string[] }) {
             maxLength={160} onChange={(e) => setText(e.target.value)} />
         </label>
         <div className={s.actions} aria-label="Examples">
-          {EXAMPLES.map((x) => (
+          {examplesOf(c).map((x) => (
             <button key={x} type="button" className={`${b.btn} ${b.quiet}`}
               onClick={() => setText(x)}>{x}</button>))}
         </div>
