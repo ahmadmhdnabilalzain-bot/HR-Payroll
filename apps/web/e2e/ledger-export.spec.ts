@@ -4,9 +4,9 @@ import { findMoney } from "../src/ui/moneyScan";
 /**
  * The journal export (LEDGER 24bx), one walk. A pay run is signed off so
  * a journal is posted; HR takes the generic file as CSV, the export is
- * logged with its hash, an import-ready layout stops until the client's
- * accounts are mapped (with a way to Setup, Accounting), and Hide
- * amounts stops the file and masks the page.
+ * logged with its hash, the per-journal summary layout makes a file that
+ * ties to the trial balance too, and Hide amounts stops the file and
+ * masks the page.
  */
 async function signOffRun(page: Page): Promise<void> {
   await page.goto("/#/pay-run/fix");
@@ -24,7 +24,7 @@ async function signOffRun(page: Page): Promise<void> {
   await expect(page.getByText("Sign-off recorded")).toBeVisible();
 }
 
-test("export the posted journals, mapping stops a client layout, Hide " +
+test("export the posted journals, the summary layout ties too, Hide " +
   "amounts stops the file", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop", "one walk, desktop size");
   test.setTimeout(180_000);
@@ -46,15 +46,14 @@ test("export the posted journals, mapping stops a client layout, Hide " +
   await expect(page.getByText("Nothing has been exported yet."))
     .toHaveCount(0);
 
-  // A client layout needs the client's accounts: stopped, with the way on.
-  await page.getByRole("radio", { name: /Xero manual journals/ }).check();
-  await expect(page.getByText(/have no client account yet/)).toBeVisible();
-  await expect(page.getByRole("button", { name: "Download CSV" }))
-    .toBeDisabled();
-  await page.getByRole("link", { name: "Open Setup, Accounting" }).click();
-  await expect(page).toHaveURL(/#\/setup\/erp\/gl/);
-  await expect(page.getByRole("heading", { level: 1,
-    name: "Accounting" })).toBeVisible();
+  // The other layout (one row per journal) also ties and is also logged.
+  await page.getByRole("radio", { name: /Journal summary/ }).check();
+  await expect(page.getByText(/Equal to the trial balance/))
+    .toBeVisible();
+  const second = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download CSV" }).click();
+  expect((await second).suggestedFilename()).toMatch(/-summary\.csv$/);
+  await expect(page.locator("table tbody tr")).toHaveCount(2);
 
   // Hide amounts: no file with amounts, and no figure on the page.
   await page.goto("/#/ledger/export");

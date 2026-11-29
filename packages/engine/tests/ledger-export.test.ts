@@ -1,7 +1,6 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
-  XERO_LINE_LIMIT,
   buildExport,
   buildTrialBalance,
   checkMapEntry,
@@ -9,7 +8,6 @@ import {
   guardText,
   journalsInRange,
   readClientChart,
-  unmappedFor,
   writeCsv,
   type AccountFact,
   type AccountSums,
@@ -111,39 +109,6 @@ describe("the layouts", () => {
     const rows = read(writeCsv(r.table, { bom: false }));
     expect(rows[1]!.slice(4, 7)).toEqual(["3", "1000.00", "1000.00"]);
   });
-
-  it("xero: the guide's columns; narration and date on the first row only",
-    () => {
-      const r = buildExport({ layout: "xero", journals: SAMPLE,
-        map: MAP });
-      if (!r.ok) throw new Error(r.code);
-      expect(r.table.header).toEqual(["Narration", "Date", "Description",
-        "AccountCode", "TaxRate", "Amount"]);
-      const rows = read(writeCsv(r.table, { bom: false }));
-      expect(rows[1]).toEqual(["PR-0001 m", "27 Oct 2026", "m", "C5010",
-        "", "900.00"]);
-      expect(rows[2]![0]).toBe("");
-      expect(rows[2]![1]).toBe("");
-      expect(rows[3]).toEqual(["", "", "m", "C2110", "", "-1000.00"]);
-    });
-
-  it("xero: a real negative amount stays a number, never guarded", () => {
-    const r = buildExport({ layout: "xero", journals: SAMPLE, map: MAP });
-    if (!r.ok) throw new Error(r.code);
-    const text = writeCsv(r.table, { bom: false });
-    expect(text).toContain(",-1000.00\r\n");
-    expect(text).not.toContain("'-1000.00");
-  });
-
-  it("qbo: the guide's six columns, the client's account name", () => {
-    const r = buildExport({ layout: "qbo", journals: SAMPLE, map: MAP });
-    if (!r.ok) throw new Error(r.code);
-    expect(r.table.header).toEqual(["Journal No.", "Journal Date",
-      "Account Name", "Journal/Description", "Debits", "Credits"]);
-    const rows = read(writeCsv(r.table, { bom: false }));
-    expect(rows[1]).toEqual(["PR-0001", "2026-10-27", "Client Salaries",
-      "m", "900.00", ""]);
-  });
 });
 
 describe("what stops a file", () => {
@@ -158,38 +123,6 @@ describe("what stops a file", () => {
     expect(buildExport({ layout: "generic", journals: [bad] }))
       .toEqual({ ok: false, code: "EXPORT_UNBALANCED", journal:
         "MJ-0001" });
-  });
-
-  it("unmapped accounts are reported by code and block import-ready",
-    () => {
-      const part: ClientMap = new Map([["5010", { code: "400", name:
-        "Pay" }]]);
-      for (const layout of ["xero", "qbo"] as ExportLayout[]) {
-        const r = buildExport({ layout, journals: SAMPLE, map: part });
-        expect(r).toEqual({ ok: false, code: "EXPORT_UNMAPPED",
-          unmapped: ["1090", "2110", "5020"] });
-      }
-      expect(unmappedFor("generic", SAMPLE, undefined)).toEqual([]);
-      expect(buildExport({ layout: "generic", journals: SAMPLE }).ok)
-        .toBe(true);
-    });
-
-  it("xero needs a code and qbo needs a name", () => {
-    const codeOnly: ClientMap = new Map(CODES.map((c) => [c,
-      { code: `C${c}`, name: "" }]));
-    expect(buildExport({ layout: "xero", journals: SAMPLE,
-      map: codeOnly }).ok).toBe(true);
-    expect(buildExport({ layout: "qbo", journals: SAMPLE,
-      map: codeOnly }).ok).toBe(false);
-  });
-
-  it("xero stops at the guide's 300 lines", () => {
-    const many = Array.from({ length: 151 }, (_, i) =>
-      j(`MJ-${i}`, "2026-10-01", [["5010", 1n, 0n], ["2110", 0n, 1n]]));
-    const r = buildExport({ layout: "xero", journals: many, map: MAP });
-    expect(r).toEqual({ ok: false, code: "EXPORT_TOO_MANY_LINES",
-      limit: XERO_LINE_LIMIT, lines: 302 });
-    expect(buildExport({ layout: "generic", journals: many }).ok).toBe(true);
   });
 });
 
@@ -219,7 +152,7 @@ describe("the written file", () => {
     expect(plain.startsWith("Date,")).toBe(true);
   });
 
-  it("the checksum row: generic and summary only, and it matches", () => {
+  it("the checksum row is optional, and it matches", () => {
     for (const layout of ["generic", "summary"] as ExportLayout[]) {
       const r = buildExport({ layout, journals: SAMPLE, checksum: true });
       if (!r.ok) throw new Error(r.code);
@@ -229,12 +162,9 @@ describe("the written file", () => {
       expect(cents(rows[0]![4]!)).toBe(r.totals.debit);
       expect(cents(rows[0]![6]!)).toBe(r.totals.credit);
     }
-    for (const layout of ["xero", "qbo"] as ExportLayout[]) {
-      const r = buildExport({ layout, journals: SAMPLE, map: MAP,
-        checksum: true });
-      if (!r.ok) throw new Error(r.code);
-      expect(r.table.lead).toEqual([]);
-    }
+    const off = buildExport({ layout: "generic", journals: SAMPLE });
+    if (!off.ok) throw new Error(off.code);
+    expect(off.table.lead).toEqual([]);
   });
 
   it("the date range takes both end days", () => {
@@ -327,15 +257,11 @@ describe("property: an export ties to the trial balance", () => {
         const set = journalsInRange(all, from, to);
         fc.pre(set.length > 0);
         const tb = trialTotals(set);
-        for (const layout of ["generic", "summary", "xero", "qbo"] as
+        for (const layout of ["generic", "summary"] as
           ExportLayout[]) {
-          const r = buildExport({ layout, journals: set, map: MAP,
+          const r = buildExport({ layout, journals: set,
             checksum: true });
-          if (!r.ok) {
-            // Only the line limit may stop a mapped set.
-            expect(r.code).toBe("EXPORT_TOO_MANY_LINES");
-            continue;
-          }
+          if (!r.ok) throw new Error(r.code);
           expect(r.totals.debit).toBe(r.totals.credit);
           expect(r.totals.debit).toBe(tb.debit);
           expect(r.totals.credit).toBe(tb.credit);
@@ -348,13 +274,6 @@ describe("property: an export ties to the trial balance", () => {
             for (const x of data) { d += cents(x[6]!); c += cents(x[7]!); }
           } else if (layout === "summary") {
             for (const x of data) { d += cents(x[5]!); c += cents(x[6]!); }
-          } else if (layout === "xero") {
-            for (const x of data) {
-              const v = cents(x[5]!);
-              if (v > 0n) d += v; else c -= v;
-            }
-          } else {
-            for (const x of data) { d += cents(x[4]!); c += cents(x[5]!); }
           }
           expect(d).toBe(tb.debit);
           expect(c).toBe(tb.credit);
