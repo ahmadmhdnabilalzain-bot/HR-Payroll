@@ -94,10 +94,8 @@ export function AdvForm() {
             <select value={pick} onChange={(e) => {
               setPick(e.target.value);
               const r = own.find((x) => x.id === e.target.value);
-              if (r !== undefined) {
-                setFrom(r.startDate);
-                setTo(r.endDate);
-              }
+              setFrom(r === undefined ? soon : r.startDate);
+              setTo(r === undefined ? soon : r.endDate);
             }}>
               {own.map((r) => <option key={r.id} value={r.id}>
                 {o.day(r.startDate)} - {o.day(r.endDate)}</option>)}

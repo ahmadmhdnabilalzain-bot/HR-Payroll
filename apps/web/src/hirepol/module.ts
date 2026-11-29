@@ -27,13 +27,13 @@ const TYPES = Object.fromEntries(HIREPOL_ACTIONS.map((t) => [t, true])) as
  * people/hiring.
  */
 const AREAS: readonly Area[] = [
-  { id: "people.hiring-setup", section: "people", group: "hiring",
+  { id: "setup.hire-rules", section: "setup", group: "people",
     label: { en: "Hiring setup", ar: "إعداد التوظيف" }, status: "live",
     archetype: "custom", roles: ["hr", "gm"], route: { section: "hirepol" },
     keywords: "hiring setup job description template library who signs " +
       "off a hiring request chain nationality post draft requisition" },
-  { id: "hirepol.check", section: "people", group: "hiring",
-    label: { en: "Hiring requests to check", ar: "طلبات توظيف للمراجعة" },
+  { id: "hirepol.check", section: "pay", group: "month",
+    label: { en: "Hiring checks", ar: "مراجعة التوظيف" },
     status: "live", archetype: "custom", roles: ["hr", "gm"],
     route: { section: "hirepol", rest: ["check"] },
     count: (c) => {

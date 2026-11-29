@@ -32,6 +32,7 @@ export function waitingFor(s: DemoState, me: string): LeaveAdvance[] {
 }
 
 const PAGE = (id: string): string => hrefOf("leaveadv", id);
+const LAST = (a: LeaveAdvance): number => a.signs.length - 1;
 
 export function leaveAdvTasks(d: DemoData, s: DemoState): TaskRow[] {
   const me = meOf(d, s);
@@ -42,14 +43,12 @@ export function leaveAdvTasks(d: DemoData, s: DemoState): TaskRow[] {
     const st = stateOf(a);
     const n = a.signs.findIndex((x) => x === null);
     const key = st === "signed-off" ? "task.pay"
-      : n === CHAIN_LAST(a) ? "task.sign" : "task.check";
+      : n === LAST(a) ? "task.sign" : "task.check";
     return sessionTask(me, `la-task:${a.id}:${st}:${n}`,
       en(key, { id: a.id }), en("task.detail"), on, PAGE(a.id),
       { title: ar(key, { id: a.id }), text: ar("task.detail") });
   });
 }
-
-const CHAIN_LAST = (a: LeaveAdvance): number => a.signs.length - 1;
 
 /** The person who asked hears each step; nobody else is told here. */
 export function leaveAdvNotes(d: DemoData, s: DemoState): NoteRow[] {

@@ -31,13 +31,13 @@ const TYPES = Object.fromEntries(LEAVEADV_ACTIONS.map((t) => [t, true])) as
  */
 const AREAS: readonly Area[] = [
   { id: "me.leave-advance", section: "me", group: "mine",
-    label: { en: "Leave salary in advance", ar: "الراتب مقدماً قبل الإجازة" },
+    label: { en: "Leave advance", ar: "راتب مقدم للإجازة" },
     status: "live", archetype: "custom",
     roles: ["hr", "gm", "manager", "employee"], route: { section: "leaveadv" },
     keywords: "leave salary advance vacation holiday salary in advance " +
       "before leave request advance ask" },
   { id: "leaveadv.list", section: "pay", group: "changes",
-    label: { en: "Leave salary advances", ar: "الراتب مقدماً قبل الإجازة" },
+    label: { en: "Leave advances", ar: "رواتب مقدمة للإجازة" },
     status: "live", archetype: "custom", roles: ["hr", "gm"], noIt: true,
     route: { section: "leaveadv" },
     count: (c) => {

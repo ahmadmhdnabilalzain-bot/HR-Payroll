@@ -98,7 +98,6 @@ export const EN = {
   "terms.undone": "Check taken back.",
   "terms.notYetAtGm": "Not with the General manager yet.",
   "terms.post": "Open the post draft",
-  "terms.postSoon": "The post draft appears once the position is open.",
   "terms.back": "Back to the request",
   "chk.title": "Hiring requests to check",
   "chk.lede": "Finance checks the cost of a request before the General " +
@@ -193,7 +192,6 @@ export const AR: Record<keyof typeof EN, string> = {
   "terms.undone": "تم التراجع عن المراجعة.",
   "terms.notYetAtGm": "ليس عند المدير العام بعد.",
   "terms.post": "افتح مسودة الإعلان",
-  "terms.postSoon": "تظهر مسودة الإعلان حين يُفتح المنصب.",
   "terms.back": "عودة إلى الطلب",
   "chk.title": "طلبات توظيف للمراجعة",
   "chk.lede": "تراجع المالية تكلفة الطلب قبل أن يوقّعه المدير العام.",

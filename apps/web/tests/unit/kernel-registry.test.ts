@@ -49,7 +49,7 @@ const FLOW_AREAS = ["pay.check", "otherpay.list"];
 
 /** The hiring requisition's settings and Finance check, and leave
  * salary in advance (24cf). */
-const REQ_AREAS = ["people.hiring-setup", "hirepol.check",
+const REQ_AREAS = ["setup.hire-rules", "hirepol.check",
   "me.leave-advance", "leaveadv.list"];
 
 /** The daily-work desk's second batch (append-only, own lines). */
@@ -231,16 +231,16 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "ledger", "otherpay", "pay", "payables", "payrun",
-        "people-expiry",
+        "absence", "leaveadv", "ledger", "otherpay", "pay", "payables",
+        "payrun", "people-expiry",
         "people-more", "people-requests", "resign", "timeoff"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
-      .toEqual(["hiring", "asks", "recruiting", "absence", "ledger",
-        "otherpay", "pay", "payables", "payrun", "people-expiry",
-        "people-more", "resign"]);
+      .toEqual(["hiring", "asks", "recruiting", "absence", "hirepol",
+        "leaveadv", "ledger", "otherpay", "pay", "payables", "payrun",
+        "people-expiry", "people-more", "resign"]);
   });
 
   it("demo-data exports: the barrel is frozen", () => {

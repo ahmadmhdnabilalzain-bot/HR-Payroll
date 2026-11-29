@@ -99,11 +99,9 @@ export function Terms(p: { r: RequestNow }) {
       <h3>{o.say("terms.chain")}</h3>
       <ChainLine o={o} r={r} />
       <CheckBar o={o} r={r} />
-      {signed && r.requisitionId !== null && (
+      {signed && ["hr", "gm", "manager"].includes(o.state.role) && (
         <p><a href={hrefOf("people", "recruiting", "requisitions",
-          r.requisitionId)}>{o.say("terms.post")}</a></p>)}
-      {signed && r.requisitionId === null && x !== null && (
-        <p className={h.quiet}>{o.say("terms.postSoon")}</p>)}
+          r.requisitionId ?? r.id)}>{o.say("terms.post")}</a></p>)}
       <p><a href={requestHref(r.id)}>{o.say("terms.back")}</a></p>
     </div>
   );
