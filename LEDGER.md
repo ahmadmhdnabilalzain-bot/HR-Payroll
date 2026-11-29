@@ -2012,20 +2012,23 @@ new words (they are the existing `wordsAr`).
   `payrun/`, `api/src/payroll/sif*`, `api/src/payables`, contract
   `ledger-*` (other agents). Counts, in-scope files only (outside
   `apps/web/src/demo`, `packages/demo-data`, the catalogues): 843 hits in
-  243 files before, 659 in 213 after (66 files edited: 147 fewer in
+  243 files before, 662 in 213 after (66 files edited: 144 fewer in
   strings and code, 43 fewer in comments, 6 added in the new files'
-  comments). The audit by pattern for `web`: theBank 117 to 50,
-  bankPossessive 26 to 8, bank 498 to 437, salaryFile 153 to 116,
-  headOffice 2 to 1, places 6 to 5; the other packages are unchanged. The
-  baseline file was lowered for those `web.*` keys only (the `demo-data.*`
+  comments). The audit by pattern for `web` (measured at the start of
+  this work, then now): theBank 117 to 51, bankPossessive 26 to 9, bank
+  497 to 438, salaryFile 153 to 116, headOffice 2 to 1, places 6 to 5;
+  the other packages are unchanged. The baseline file said `web.bank`
+  498 (one above the measured 497: another agent had already removed
+  one), and it is now 438. The baseline file was lowered for those
+  `web.*` keys only (the `demo-data.*`
   lines are left as they were: that package belongs to the density agent,
   and its real counts are already a little below its baseline). The
   `web.*` counts also include the demo folder and the catalogues, so the
   Arabic and density agents' work lowers the same keys; a merge of the
   baseline file needs the lower number on each line.
-- Zero is not reachable and was not faked: of the 463 `bank` hits left
+- Zero is not reachable and was not faked: of the 464 `bank` hits left
   in scope, 118 are a generic phrase ("bank details", "bank account",
-  "bank statement" and the like) and the other 345 are field names, enum
+  "bank statement" and the like) and the other 346 are field names, enum
   values (the sector), regulator names, text built when a module loads,
   comments about the employee's own bank, or keywords. Some of the
   load-time text still says the client's own word (the finance seat's job
@@ -2038,5 +2041,22 @@ new words (they are the existing `wordsAr`).
   golden), so it is left for the owner; the two words in it stay counted.
   Also: ReqPanel and the Exit page still say "the central bank" (a
   regulator's name) for every tenant.
-- Not run: the browser specs (T4 leak scan, T6 golden, dead clicks), the
-  `*-pg.integration` suites, a Docker build.
+- What was and was not checked for the other tenants: only the words
+  functions, `statusWord` and the candidate-message line are asserted
+  under the insurer and the contractor (`tenant-say.test.ts`), plus one
+  test that a label built from a salary-file word that differs from the
+  bundled one still reaches its page (the bundled tenants share one
+  salary-file word, so every `salaryFile` conversion is a no-op in the
+  demo until a pack sets its own). The PRO portal, reconciliation, OKR,
+  fleet, bank advice and report screens are right by reading, and the
+  per-tenant browser pass (T4) was not run. One sense call was reverted
+  after review: "the bank's own guide" on the Intel Pay rule notes is
+  whichever bank a note is about, not the payroll bank, so it stays
+  literal.
+- Not run: the browser specs (T4 leak scan, T6 golden, dead clicks),
+  `pnpm web:build`, a Docker build, the `*-pg.integration` suites. The API
+  suite did not complete: 206 of 209 files passed (1640 tests); the
+  workers of `accrual`, `posting` and `ledger-kernel` were killed (SIGKILL,
+  memory on the shared machine) and on a rerun 43 of their 86 tests
+  passed, 12 skipped, the rest never ran. Those files import only the
+  test database, not the app or the new routes.

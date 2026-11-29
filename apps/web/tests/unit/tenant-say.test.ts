@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { PACKS, resolvePack, type TenantConfig } from "@payroll/tenant";
 import { afterEach, describe, expect, it } from "vitest";
 import { statusWord } from "../../src/recon/model";
+import { areaHref } from "../../src/reports/dash/itemSeam";
 import { notSent } from "../../src/recruiting/words";
 import {
   payrollBank,
@@ -76,6 +77,32 @@ describe("screens that build their text when shown", () => {
     use("najma");
     expect(notSent()).toContain("copy it into the insurer's own mail.");
     expect(notSent()).not.toMatch(/\bthe bank\b/);
+  });
+});
+
+describe("a label made from a word still finds its page", () => {
+  // The bundled tenants share one salary-file word, so build a tenant
+  // whose word differs and check the links that read the label text.
+  const other = (): TenantConfig => {
+    const c = config("zarqan");
+    return { ...c, words: { ...c.words, salaryFile: "salary payment file",
+      SalaryFile: "Salary payment file" } };
+  };
+
+  it("the dashboard's held-out row opens the same page", () => {
+    use("zarqan");
+    const want = areaHref(`Held out of the ${salaryFile()}`);
+    expect(want).toBeDefined();
+    setTenantConfig(other());
+    expect(salaryFile()).toBe("salary payment file");
+    expect(areaHref(`Held out of the ${salaryFile()}`)).toBe(want);
+  });
+
+  it("the brief's dated rows keep their own words (not converted)", () => {
+    setTenantConfig(other());
+    // These come from the report source, which still says the word the
+    // matcher reads; they must not move with the tenant's word.
+    expect(areaHref("Dates: Salary file sent")).toBeDefined();
   });
 });
 

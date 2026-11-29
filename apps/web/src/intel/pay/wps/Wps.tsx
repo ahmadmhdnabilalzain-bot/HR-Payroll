@@ -180,9 +180,9 @@ function Notes(p: { v: WpsView; act: boolean }) {
     (type === "" || val.trim() !== "");
   return (
     <Section id="ip-wps-notes" title="Bank rule notes"
-      lede={`Format notes a person entered from ${payrollBank()}'s own ` +
-        "guide. A note with no check is a reminder and is never claimed " +
-        "as checked. A note without a source cannot be saved."}>
+      lede={"Format notes a person entered from the bank's own guide. A " +
+        "note with no check is a reminder and is never claimed as " +
+        "checked. A note without a source cannot be saved."}>
       <ul className={s.cards}>
         {p.v.profiles.filter((b) => b.notes.length > 0).map((b) => (
           <li key={b.id} className={s.card}>
