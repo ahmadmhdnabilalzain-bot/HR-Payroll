@@ -97,7 +97,9 @@ const ADDED = {
     // The pay run's chain and the file's life, and Other payments (24bf).
     "rf-chain", "rf-check", "rf-check-undo", "rf-resubmit", "rf-issue",
     "rf-submit", "rf-result", "rf-close", "op-save", "op-send", "op-sign",
-    "op-decline", "op-undo", "op-paid"],
+    "op-decline", "op-undo", "op-paid",
+    // The Emirati records module (24bt): one reducer type, one slice.
+    "emirati"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -105,8 +107,8 @@ const ADDED = {
     "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
     "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign",
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
-    "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay"],
-  slices: 9,
+    "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay", "emirati"],
+  slices: 10,
 };
 
 /**
@@ -226,8 +228,8 @@ describe("the registry equals today's lists", () => {
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
-      .toEqual(["hiring", "asks", "recruiting", "absence", "ledger",
-        "otherpay", "pay", "payables", "payrun", "people-expiry",
+      .toEqual(["hiring", "asks", "recruiting", "absence", "emirati",
+        "ledger", "otherpay", "pay", "payables", "payrun", "people-expiry",
         "people-more", "resign"]);
   });
 
