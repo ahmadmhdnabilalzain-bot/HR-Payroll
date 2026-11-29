@@ -184,10 +184,6 @@ a.navItem:active {
   font-weight: 500;
 }
 
-.langShort {
-  display: none;
-}
-
 @media (hover: hover) {
   .iconBtn:hover,
   .langBtn:hover {
@@ -388,6 +384,18 @@ a.navItem:active {
   font-weight: 400;
 }
 
+/* The language button (always there since 24ca) takes room: a narrower
+ * search box keeps the bar on one line down to 1081 px. */
+@media (max-width: 1400px) {
+  .inner {
+    gap: var(--space-4);
+  }
+
+  .search {
+    min-inline-size: 120px;
+  }
+}
+
 @media (max-width: 1080px) {
   .search {
     min-inline-size: 0;
@@ -439,18 +447,6 @@ a.navItem:active {
 
   .brand :global(.wordmark) {
     block-size: 15px;
-  }
-
-  .langLong {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  .langShort {
-    display: inline;
   }
 
   .nav {

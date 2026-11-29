@@ -1,7 +1,7 @@
 import {
   createContext,
   useContext,
-  useEffect,
+  useLayoutEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -20,11 +20,15 @@ interface Locale {
 
 const LocaleContext = createContext<Locale | null>(null);
 
-/** Sets `<html lang dir>` and the title; remembers the choice. */
+/**
+ * Sets `<html lang dir>`; remembers the choice. index.html sets the
+ * same two attributes from the saved choice before the first paint,
+ * so a saved Arabic page never shows left to right first.
+ */
 export function LocaleProvider(p: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() =>
     loadPrefs().lang ?? "en");
-  useEffect(() => {
+  useLayoutEffect(() => {
     const html = document.documentElement;
     html.lang = lang;
     html.dir = dirOf(lang);

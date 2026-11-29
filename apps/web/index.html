@@ -57,6 +57,17 @@
         }
       }
     </style>
+    <script>
+      /* The saved language, before the first paint (no flash). Storage
+       * can be blocked: then the page stays English. */
+      try {
+        var p = JSON.parse(localStorage.getItem("prefs") || "{}");
+        if (p && p.lang === "ar") {
+          document.documentElement.lang = "ar";
+          document.documentElement.dir = "rtl";
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

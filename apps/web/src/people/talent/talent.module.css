@@ -355,3 +355,7 @@ a.line:focus-visible {
   align-items: center;
   min-block-size: 44px;
 }
+
+[dir="rtl"] .matrix tbody th {
+  box-shadow: inset 1px 0 0 var(--color-divider);
+}

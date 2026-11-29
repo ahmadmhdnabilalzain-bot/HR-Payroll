@@ -128,4 +128,6 @@ export const shell: ArOf<typeof en> = {
   sinceLabel: "تذكير بتسجيل الدخول",
   sinceNotice: "سجّلت الدخول منذ {time}. سجّل الخروج عند مغادرتك.",
   sinceDismiss: "إغلاق",
+  toArabic: "التبديل إلى العربية (من اليمين إلى اليسار)",
+  toEnglish: "التبديل إلى الإنجليزية (من اليسار إلى اليمين)",
 };

@@ -113,6 +113,12 @@ textarea {
   font-variant-numeric: tabular-nums;
 }
 
+/* Latin runs inside Arabic text (ids, codes, times, figures) keep their
+ * own order and do not pull the words next to them out of place. */
+:is(bdi, time, code, kbd, samp, .tabular) {
+  unicode-bidi: isolate;
+}
+
 .visually-hidden {
   position: absolute;
   /* Anchored: left at its static spot it could stretch the page. */

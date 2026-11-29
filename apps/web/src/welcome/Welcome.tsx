@@ -4,6 +4,7 @@ import { documentTitle, PRODUCT_NAME } from "../brand";
 import { navigate } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { formatMonth, formatMoney } from "../i18n/format";
+import { trailArrow } from "../i18n/arrow";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { Palette } from "./draw";
 import type { FaceWords } from "./faces";
@@ -54,7 +55,8 @@ function said(story: Story, m: (f: Fils) => string): string[] {
         : `${x.label} ${m(x.fils)}`).join("; ")}.`,
     `${story.rows.filter((r) => r.flag !== null).map((r) =>
       `${r.name}: ${r.flag?.title ?? ""}`).join("; ")}. ` +
-      `${m(story.file.beforeFils)} → ${m(story.file.afterFils)}.`,
+      `${m(story.file.beforeFils)} ${trailArrow()} ` +
+      `${m(story.file.afterFils)}.`,
     story.approvals.map((a) => `${a.title}, ${a.who}` +
       (a.amountFils === null ? "" : `, ${m(a.amountFils)}`)).join("; "),
     "",

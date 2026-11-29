@@ -46,8 +46,7 @@ export function usePaletteHotkeys(open: () => void): void {
   }, [open]);
 }
 
-export function CommandPalette(p: { open: boolean; arabicShown: boolean;
-  onClose(): void }) {
+export function CommandPalette(p: { open: boolean; onClose(): void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const shown = useModal(ref, p.open);
   return (
@@ -56,8 +55,7 @@ export function CommandPalette(p: { open: boolean; arabicShown: boolean;
         onClick={(e) => {
           if (e.target === ref.current) p.onClose();
         }}>
-        {shown && <Palette arabicShown={p.arabicShown}
-          onClose={p.onClose} />}
+        {shown && <Palette onClose={p.onClose} />}
       </dialog>
       <ActionHost />
       <DensityApply />
@@ -68,7 +66,7 @@ export function CommandPalette(p: { open: boolean; arabicShown: boolean;
 const GROUP_KEY: Record<Group, MessageKey> = { go: "shell.groupGo",
   actions: "shell.groupActions", people: "shell.groupPeople" };
 
-function Palette(p: { arabicShown: boolean; onClose(): void }) {
+function Palette(p: { onClose(): void }) {
   const { lang, t, setLang } = useLocale();
   const { data, state, dispatch } = useDemo();
   const { resolved, setPref } = useTheme();
@@ -85,7 +83,6 @@ function Palette(p: { arabicShown: boolean; onClose(): void }) {
   }, []);
   const listId = useId();
   const all = useMemo(() => commands({ data, state, dispatch, t, lang,
-    arabicShown: p.arabicShown,
     toggleTheme: () => setPref(resolved === "dark" ? "light" : "dark"),
     toggleLang: () => setLang(lang === "en" ? "ar" : "en"), switchRole,
     areas: areasFor(seatOf(state)).map((a) => ({ id: a.id,
@@ -96,7 +93,7 @@ function Palette(p: { arabicShown: boolean; onClose(): void }) {
     payRunShown: VIEWS["pay-run"] !== undefined,
     timeOffShown: VIEWS["time-off"] !== undefined, run,
     month: formatMonthName(data.headline().runMonth, lang) }),
-  [data, state, dispatch, t, lang, p.arabicShown, resolved, setPref,
+  [data, state, dispatch, t, lang, resolved, setPref,
     setLang, switchRole, run]);
   const ask = useAskContext();
   // X34: words that name a report offer to open it, set to the month

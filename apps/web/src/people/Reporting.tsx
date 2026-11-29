@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { trailArrow } from "../i18n/arrow";
 import type { Person } from "../demo/data/people-types";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
@@ -73,7 +74,7 @@ export function Reporting(q: { person: Person }) {
         )}
         {line.length > 1 && (
           <p className={s.muted}>{`${w.path}: ` +
-            line.map((m) => m.name).join(" → ")}</p>
+            line.map((m) => m.name).join(` ${trailArrow()} `)}</p>
         )}
         <div>
           <h3 className={s.h3}>{w.direct}</h3>

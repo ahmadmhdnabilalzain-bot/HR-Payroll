@@ -14,7 +14,7 @@ export const common: ArOf<typeof en> = {
   sampleData: "بيانات تجريبية",
   sampleDataHint: "بيانات تجريبية. تبقى إدخالاتك في علامة تبويب " +
     "المتصفح هذه فقط.",
-  arReviewBanner: "النص العربي بانتظار مراجعة متحدث أصلي",
+  arReviewBanner: "يُفحص النص العربي بطريقة آلية، ولم يراجعه متحدث أصلي",
   loading: "جارٍ التحميل",
   tryAgain: "حاول مرة أخرى",
   reference: "المرجع: {requestId}",
