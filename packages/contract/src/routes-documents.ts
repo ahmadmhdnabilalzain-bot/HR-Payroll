@@ -86,7 +86,7 @@ const VAULT: readonly RouteDef[] = [
     path: "/v1/document-settings", response: DocumentSettings }),
   ten(OWNER, { id: "documentSettingsPut", method: "PUT",
     path: "/v1/document-settings", body: DocumentSettings,
-    response: DocumentSettings }),
+    response: DocumentSettings, mfa: true }),
   ten(PAYROLL, { id: "documentRetentionDue", method: "GET",
     path: "/v1/document-retention", response: RetentionReport }),
 ];
@@ -134,7 +134,8 @@ const TEMPLATES: readonly RouteDef[] = [
     response: LetterTemplate }),
   ten(OWNER, { id: "letterTemplateNativeReview", method: "POST",
     path: "/v1/letter-templates/{id}/versions/{versionId}/native-review",
-    ...tv, body: NativeReviewRequest, response: LetterTemplate }),
+    ...tv, body: NativeReviewRequest, response: LetterTemplate,
+    mfa: true }),
 ];
 
 const LETTERS: readonly RouteDef[] = [
@@ -160,7 +161,7 @@ const EMIRATISATION: readonly RouteDef[] = [
     response: EmiratisationReport }),
   ten(OWNER, { id: "emiratisationSettingsPut", method: "PUT",
     path: "/v1/emiratisation/settings", body: EmiratisationSettingsPut,
-    response: EmiratisationSettings }),
+    response: EmiratisationSettings, mfa: true }),
   ten(PAYROLL, { id: "employeeEmiratisationPut", method: "PUT",
     path: "/v1/employees/{id}/emiratisation", ...one,
     body: EmiratisationFlags, response: EmiratisationFlags }),

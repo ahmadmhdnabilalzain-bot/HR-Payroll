@@ -28,7 +28,10 @@ describe("company and users", () => {
   let a: Account;
   beforeEach(async () => {
     ctx = await makeApp();
-    a = await signup(ctx.app, "acme");
+    const plain = await signup(ctx.app, "acme");
+    // Inviting and company changes need a code (security review 1).
+    a = { ...plain, token: (await enableMfa(ctx.app, ctx.clock, plain))
+      .token };
   });
 
   it("owner sets WPS settings and the change is audited", async () => {
@@ -102,11 +105,10 @@ describe("company and users", () => {
       "hr"));
     const hrId = hr.body.user.id as string;
     const path = `/v1/users/${hrId}`;
-    const noMfa = await call(ctx.app, a.token, a.companyId, "PATCH", path,
-      { role: "manager" });
-    expect(noMfa.body.error.code).toBe("MFA_ENROLMENT_REQUIRED");
-    const mfa = await enableMfa(ctx.app, ctx.clock, a);
-    a = { ...a, token: mfa.token };
+    const weak = await login(ctx.app, a.email, PASSWORD);
+    const noMfa = await call(ctx.app, weak.body.token, a.companyId,
+      "PATCH", path, { role: "manager" });
+    expect(noMfa.body.error.code).toBe("MFA_REQUIRED");
     const ok = await call(ctx.app, a.token, a.companyId, "PATCH", path,
       { role: "manager" });
     expect(ok.status, ok.text).toBe(200);
