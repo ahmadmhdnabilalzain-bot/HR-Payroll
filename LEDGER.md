@@ -2025,3 +2025,207 @@ for the next advisor check (24p).
   edit of a file that may have been applied, so it is the owner's call.
   A test (`posting-event-lists.test.ts`) now pins that, after all
   migrations, both event lists equal the engine's list.
+
+### 24ae. Security review items 6 to 11, the shared store, headers and env refusal (technical rulings, 29 Nov)
+
+Branch `worktree-agent-a9e9e15a0bac54b2f`, from `edab0560`. Taken from
+`docs/verification/2026-11-29-security-review.md` (items 6 to 11) and
+the deployment gaps of `2026-11-29-full-code-review.md` that are code.
+Advisor checked the plan before design (24p); flagged for the next
+check. The auth throttle design of 24 stands (the middle design with
+its documented residual); only its store moved.
+
+**Shared store (review items 2 and 3 residual, code review 9).**
+- Migration `2016_throttle_counters.sql` (2011, 2012, 1813 and 1814
+  stay reserved and unused). Table `throttle_counters`
+  (kind, key, start_ms, span_ms, n, max_n, until_ms), one row per
+  counter, no company, so it is global like `users` and `sessions`:
+  no RLS, in `GLOBAL_TABLES`. `rls-catalog.test.ts` pins that list;
+  its expected list gained `throttle_counters` (the same step the two
+  SSO tables took). Keys are one-way digests (the email is never
+  stored) and network addresses.
+- `payroll_app` may SELECT, INSERT and UPDATE; it has no DELETE (the
+  delete-grants test stands). Making room, forgetting a pair and the
+  purge are `SECURITY DEFINER` functions (`throttle_make_room`,
+  `throttle_forget`, `purge_throttle`), `search_path` pinned, revoked
+  from PUBLIC, in the 1313 style.
+- Same limits and answers. `auth-throttle.ts` is the same algorithm
+  over rows: fixed windows (address per minute, failures per 15
+  minutes, signup per hour, account failures per hour for the alert),
+  the (account, address) pair delay, the bounded kinds (`maxKeys` is
+  now a row cap per kind): expired rows go first, then the oldest row
+  that is not hot (a delay running, or a count at or near its limit
+  inside its window), and the per-prefix coarse buckets when there is
+  still no room. The five throttle test files, `sso.test.ts`,
+  `auth.test.ts` and `r5-renderer.test.ts` pass with no edit.
+- Every time comes from `deps.now()`, passed into each statement, never
+  the database clock.
+- Each step is its own short transaction that commits whatever the
+  request does next (a refused request still counts), except the SSO
+  callback, which already holds the user's row lock inside one
+  transaction: there the counts are written in that transaction (a
+  second connection would wait on the lock), and the existing
+  "return null so it commits, then answer 401" shape keeps them.
+- The old in-process store is removed (no second implementation kept).
+- Letter renders (20 a minute per user, 120 per company) use
+  `rate_counters` through `consumeRate`: aligned one-minute windows, in
+  the request's transaction, so a refused request, or one that fails
+  before it answers, leaves no count. A small change from the old
+  window that started at a caller's first call.
+- Job `throttle-purge` (in `main.ts jobs`, which no scheduler calls yet)
+  removes spent rows and, since nothing could before, sessions that
+  ended over a day ago. The one day is a retention number nobody ruled
+  on (an expired session is already unusable and nothing reads it
+  later): for the advisor to confirm or change.
+- Migration numbers: this slice built the throttle as 2015 and the
+  tenant guards as 2016. Merged as 2016 (throttle) and 2017 (tenant
+  guards), because 2015 went to the pay run corrections (24ac).
+- Test edit, the only one: `rls-catalog.test.ts` expects the global
+  list to include `throttle_counters` (title and list). No other
+  existing test was edited.
+- Test `throttle-shared.test.ts`: two apps on one database, a limit
+  hit on one is a 429 on the other and after a "restart"; a pair delay
+  and the signup and failure limits are shared; keys hold no email; the
+  runtime role cannot delete; the purge only removes spent rows.
+- Races: a new row is inserted with DO NOTHING and then locked, so
+  parallel first attempts cannot reset each other's count (an upsert
+  that overwrote did, found by the existing real-PostgreSQL race test).
+  `throttle-pg.integration.test.ts` (runs when DATABASE_URL is set, as
+  here): 30 parallel sign-ins over two instances let exactly the limit
+  pass; 20 parallel wrong passwords over two instances count 5 and hold
+  15; the purge job runs as the runtime role.
+- Residual: the bound check counts a kind's rows when a new key is
+  added (about 100,000 rows at most); concurrent new keys can overshoot
+  the cap by a few rows (best effort, as before). Two requests that
+  lock rows in opposite orders could deadlock and one would answer 500;
+  every step takes its rows in one fixed order, so none was seen. Rows
+  persist until the job runs. A refused 429 now costs a database
+  transaction or three where it cost nothing in memory (the limit is
+  still checked before any password hash, the expensive part).
+  `TRUST_PROXY_HOPS` and signup answering by success are unchanged.
+
+**API headers (item 6, code review 10).** Every answer, errors and 404
+included, carries `Cache-Control: no-store`, `X-Content-Type-Options:
+nosniff`, `Content-Security-Policy: default-src 'none'; frame-ancestors
+'none'`, `Referrer-Policy: no-referrer`, `Strict-Transport-Security:
+max-age=31536000` (no includeSubDomains: this host does not speak for
+its siblings; a browser honours it only over HTTPS) and a
+`Permissions-Policy` with the features off. A handler's own value wins,
+so downloads keep their sandbox policy. No CORS headers are sent.
+
+**Static site headers (item 6).** `render.yaml` and `render.live.yaml`
+(kept identical, and tested so) gain a CSP (`default-src 'self'`,
+`script-src 'self'`, styles allow inline because React sets style
+attributes, `img/font/connect/media/worker/object` allow `blob:` or
+`data:` where the PDF and download code opens blob URLs,
+`frame-ancestors 'none'`), a `Permissions-Policy` that leaves the
+camera, microphone and location to the site itself (the clock and
+voice-note screens use them) and denies the rest, and HSTS. Checked:
+the built app served with exactly these headers, loaded in headless
+Chrome: the sign-in screen, then signed in as HR, an appraisal report
+PDF downloaded, and an employee clock-in with the (fake) camera, the
+location and the photo: no violation except one
+`script-src eval` report, which is the schema library's try/catch
+probe (`Function("")`, it falls back when blocked); Chrome rejected
+`bluetooth` as an unknown Permissions-Policy feature, so it was
+removed. Not checked: voice notes, any other screen, and a PDF opened
+from a blob URL in a new tab (the Print menu was not found to drive);
+a violation there is possible and is the first thing to look at on the
+next preview. `connect-src 'self'` means a site
+that calls an API on another origin must add it. No `<meta>` CSP: the
+offline single-file build inlines its script.
+- Open, not done: `VITE_API_MODE` still defaults to `mock`.
+  `config.test.ts` pins that default and nothing reads the variable (the
+  code review's finding 2), so flipping it needs that assertion changed
+  and the demo builds given an explicit flag: left for the web owners.
+  The demo sign-in (a role word in `localStorage`) lives in
+  `apps/web/src/demo`, outside this slice.
+
+**Env refusal (code review gap).** `loadConfig` collects every missing
+or bad required variable and refuses once, by name, with no value. In
+production (exactly `NODE_ENV=production`, which the image sets;
+"unset" is not production, so `pnpm api:dev` is unchanged)
+`TRUST_PROXY_HOPS` must be set (compose already sets it) and the master
+key must have at least 16 distinct bytes. Those two rules live in
+`loadStartConfig`, which `main.ts` and `deploy/serve.ts` call, not in
+`loadConfig`: `signup-switch.test.ts` loads a production environment
+with a repeated-byte key and no proxy count and must keep passing.
+`check-env.mjs` mirrors the proxy rule for the api, migrate and serve
+targets.
+
+**Item 7 (PRO share portal): open.** The token and portal are demo code
+in `packages/demo-data` and `apps/web/src/pro`, outside this slice, and
+the contract has no PRO route. Ship conditions stand for the server
+version: 32 random bytes stored hashed, expiry, revocation, one case
+per token, a rate-limited public route (the shared store above),
+an audit entry, and no personal fields beyond what the PRO needs.
+
+**Item 8 (supply chain).** Actions are pinned to commit SHAs read from
+the repositories on 29 Nov: `actions/checkout` v5 `fbc6f399...`,
+`actions/setup-node` v5 `a0853c24...`, `pnpm/action-setup` v4 the peeled
+commit `b906affc...` (the tag is annotated). The `node:22-bookworm-slim`
+index digest was read from the registry on 29 Nov and pinned in the
+Dockerfile and compose. `.gitignore` ignores `.env` and `.env.*` but
+not `.env.example` (no tracked file is newly ignored).
+`scripts/hygiene.test.mjs` fails on an unpinned action or image. Still
+open: `pnpm audit`, a SAST step and a browser smoke in CI, and the
+postgres image tag.
+
+**Item 9 (EXIF).** `files/strip-metadata.ts`, with no new dependency and
+no re-encoding: JPEG application segments (EXIF, XMP, IPTC, the JFXX
+thumbnail, other trailers) and comments are dropped, as is everything
+after the first end-of-image (embedded second pictures); JFIF, the
+colour profile and the scan are kept byte for byte; PNG drops text,
+EXIF and time chunks and anything after IEND. The orientation is the
+only EXIF field kept (a minimal segment), so a phone photo stays upright.
+Applied at `storeFile`, `storeReceiptBytes` and kept inbound
+attachments, so the recorded size and sha256 describe the stored bytes.
+Residual: PDFs are untouched (author and tool fields remain); a file
+that does not parse is stored as uploaded; the receipt reader sees the
+stripped bytes.
+
+**Item 10 (tenant guards): partly done.** Migration
+`2017_tenant_guard_hardening.sql`: `reviewed_by` is a foreign key to
+users, and an outbound integration is refused when the company has no
+production profile (it failed open). Not done, and each would break a
+standing ruling or test: a required reviewer (24ab writes versions with
+none; `tenant-migrations.test.ts` expects an unreviewed version to allow
+a sector change), a reviewer who holds a live membership (the registry
+has not decided who reviews), foreign keys on `applied_by` and the pack
+review people (the seeds use stand-in ids), profile rows at signup
+(24ab: no row means `unset`), and a signature check on apply (the pack
+code runs in the browser and has no server apply path yet). They stay
+ship conditions for the registry: non-null reviewer with a live
+membership, signature required, profile rows at signup, and a test that
+a sector change fails without a new reviewed version.
+
+**Item 11 (design notes), status each.**
+- Recent-MFA before money actions: open. It changes `approvePayRun` and
+  the payment routes (outside this slice) and needs a policy number for
+  the window and a step-up call the web screens can use. Not invented
+  here.
+- `users`, `sessions`, `sso_*` without RLS: deliberate, unchanged;
+  sessions are now purged by the job (the review's own note).
+- One master key, no rotation: open (runbook section 5).
+- `ledger_ext_map.ext_code` formula guard: open, finance module; the
+  guard is needed when a general-ledger export exists.
+- Inbound email `Authentication-Results`: unchanged, fails safe.
+
+**Not run here (stated plainly).**
+- The docker build, the compose smoke test and CI itself. The compose
+  and Dockerfile edits (digest pin, env) were read, not built; the
+  compose YAML was parsed and gives the expected `NODE_IMAGE` value.
+- `tests/ledger-kernel.test.ts`: its worker is killed (SIGKILL) part
+  way in this environment, at the same place on `edab0560`, so 8 of
+  its 38 tests were not executed here, before or after. Every other API
+  test file passed (210 of 211 files, 1671 tests, 50 skipped).
+- Signed-in screens beyond the clock and one PDF download under the
+  CSP, and a PDF opened in a new tab.
+- The EXIF stripper was run on real files (a baseline JPEG, a
+  progressive JPEG and a PNG made with PIL and exiftool): pixels decode
+  identical, no GPS, make, model, comment, XMP or IPTC remains, the
+  orientation stays, and the progressive file decodes in PIL and ffmpeg.
+  No photo from a phone, and no file with an embedded second picture
+  made by a real camera, was tried. The kept orientation segment is
+  minimal (exiftool's validate warns about missing resolution tags).
+- `pnpm audit`, the web unit and e2e suites.

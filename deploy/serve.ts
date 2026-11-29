@@ -11,7 +11,7 @@ import { serve } from
   "../packages/api/node_modules/@hono/node-server/dist/index.mjs";
 import { createApp } from "../packages/api/src/app";
 import { buildChannelPorts } from "../packages/api/src/channels/wire";
-import { loadConfig } from "../packages/api/src/config";
+import { loadStartConfig } from "../packages/api/src/config";
 import { openPg } from "../packages/api/src/db/pg";
 import { assertRuntimeRole } from "../packages/api/src/db/role-check";
 import { systemDeps } from "../packages/api/src/deps";
@@ -19,7 +19,7 @@ import { letterRenderer } from "../packages/api/src/pdf/setup";
 import { fsBlobStore } from "../packages/api/src/storage/fs-blob";
 
 async function main(): Promise<void> {
-  const cfg = loadConfig(process.env);
+  const cfg = loadStartConfig(process.env);
   const db = await openPg(cfg.databaseUrl, { runtime: true,
     onIdleError: (l) => process.stdout.write(`${JSON.stringify(l)}\n`) });
   await assertRuntimeRole(db);

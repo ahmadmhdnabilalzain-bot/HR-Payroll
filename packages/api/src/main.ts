@@ -14,7 +14,7 @@
 import { serve } from "@hono/node-server";
 import { createApp } from "./app";
 import { buildChannelPorts } from "./channels/wire";
-import { loadConfig, type Config } from "./config";
+import { loadStartConfig, type Config } from "./config";
 import { MIGRATIONS_DIR, migrate } from "./db/migrate";
 import { openPg } from "./db/pg";
 import { assertRuntimeRole } from "./db/role-check";
@@ -89,7 +89,7 @@ async function sweepFiles(cfg: Config): Promise<void> {
 }
 
 async function main(argv: string[]): Promise<void> {
-  const cfg = loadConfig(process.env);
+  const cfg = loadStartConfig(process.env);
   await runMigrations(cfg);
   if (argv[2] === "migrate") return;
   if (argv[2] === "sweep-files") return sweepFiles(cfg);

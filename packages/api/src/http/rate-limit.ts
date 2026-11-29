@@ -1,14 +1,16 @@
+import { consumeRate } from "../channels/rate";
+import type { Db } from "../db/db";
 import type { HandlerDeps } from "../deps";
 import { ApiError } from "./errors";
 
 /**
- * Fixed one-minute windows, in this process's memory (a restart or a
- * second process starts afresh; a shared store is later work). State
- * is kept per app, keyed by its keyring object.
+ * Per-user and per-company limits for signed-in calls, in the
+ * database (`rate_counters`, fixed one-minute windows), so they hold
+ * across API instances and restarts. The count is written in the
+ * request's own transaction: a request that is refused, or fails
+ * before it answers, leaves no count behind.
  */
-const WINDOW_MS = 60_000;
-const state = new WeakMap<object, Map<string, { start: number;
-  n: number }>>();
+const WINDOW_SEC = 60;
 
 export interface Limit {
   name: string;
@@ -16,32 +18,18 @@ export interface Limit {
   perCompany: number;
 }
 
-function hit(m: Map<string, { start: number; n: number }>, key: string,
-  now: number, max: number): number | null {
-  const w = m.get(key);
-  if (w === undefined || now - w.start >= WINDOW_MS) {
-    m.set(key, { start: now, n: 1 });
-    return null;
-  }
-  if (w.n >= max) return Math.ceil((w.start + WINDOW_MS - now) / 1000);
-  w.n++;
-  return null;
-}
-
 /** Counts one call; over a limit, 429 RATE_LIMITED with Retry-After. */
-export function rateLimit(deps: HandlerDeps, companyId: string,
-  userId: string, l: Limit): void {
-  let m = state.get(deps.keyring);
-  if (m === undefined) {
-    m = new Map();
-    state.set(deps.keyring, m);
-  }
-  const now = deps.now().getTime();
-  const wait = hit(m, `${l.name}:u:${companyId}:${userId}`, now, l.perUser)
-    ?? hit(m, `${l.name}:c:${companyId}`, now, l.perCompany);
-  if (wait !== null) {
+export async function rateLimit(tx: Db, deps: HandlerDeps,
+  companyId: string, userId: string, l: Limit): Promise<void> {
+  const now = deps.now();
+  const user = await consumeRate(tx, companyId, l.name, `u:${userId}`,
+    l.perUser, WINDOW_SEC, now);
+  const over = user.allowed ? await consumeRate(tx, companyId, l.name, "c",
+    l.perCompany, WINDOW_SEC, now) : user;
+  if (!over.allowed) {
     const e = new ApiError("RATE_LIMITED");
-    e.retryAfterSeconds = Math.max(1, wait);
+    e.retryAfterSeconds = Math.max(1,
+      Math.ceil((over.resetAt.getTime() - now.getTime()) / 1000));
     throw e;
   }
 }

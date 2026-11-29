@@ -241,8 +241,8 @@ export function credentialError(outcome: "fail" | "locked"): ApiError {
  */
 export async function verifyCredentials(enter: Enter, deps: HandlerDeps,
   b: LoginRequest, net: Net): Promise<{ userId: string; mfa: boolean }> {
-  gateIp(deps, net.ip, "auth");
-  if (pairHeld(deps, b.email, net.ip)) {
+  await gateIp(enter, deps, net.ip, "auth");
+  if (await pairHeld(enter, deps, b.email, net.ip)) {
     await verifyPassword(b.password, await dummyHash(deps));
     deps.log({ requestId: net.requestId, event: "auth.login-held",
       ip: net.ip });
@@ -251,13 +251,15 @@ export async function verifyCredentials(enter: Enter, deps: HandlerDeps,
   const out = await enter({ companyId: null, userId: null },
     (tx) => check(tx, deps, b, net.ip));
   if (out.kind === "ok") {
-    pairCleared(deps, b.email, net.ip);
+    await pairCleared(enter, b.email, net.ip);
     return out;
   }
-  ipFailed(deps, net.ip);
+  await ipFailed(enter, deps, net.ip);
   deps.log({ requestId: net.requestId, event: "auth.login-failed",
     userId: out.userId, ip: net.ip });
-  if (out.userId !== null) accountFailed(deps, out.userId, net.requestId);
+  if (out.userId !== null) {
+    await accountFailed(enter, deps, out.userId, net.requestId);
+  }
   throw credentialError("fail");
 }
 

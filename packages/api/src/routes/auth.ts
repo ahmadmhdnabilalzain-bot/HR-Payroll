@@ -68,7 +68,7 @@ async function signup(ctx: ReqCtx<SignupRequest>) {
   // Closed on a deployed API (SIGNUP_ENABLED): refused before any work,
   // with no reason, as if the route were not there.
   if (deps.signupEnabled !== true) throw new ApiError("NOT_FOUND");
-  gateIp(deps, ctx.clientIp, "signup");
+  await gateIp(ctx.enter, deps, ctx.clientIp, "signup");
   const ids = { companyId: deps.newId(), userId: deps.newId() };
   const hash = await hashPassword(ctx.body.password, deps.passwordCost,
     deps.randomBytes(16));

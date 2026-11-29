@@ -204,7 +204,7 @@ async function acceptInvite(ctx: ReqCtx<AcceptInviteRequest>) {
   const raw = ctx.body.setupToken.split(".")[0] ?? "";
   if (!UUID.test(raw)) throw new ApiError("INVITE_INVALID");
   const { deps } = ctx;
-  gateIp(deps, ctx.clientIp, "auth");
+  await gateIp(ctx.enter, deps, ctx.clientIp, "auth");
   const companyId = raw.toLowerCase();
   const verifiedId = await verifiedExisting(ctx, companyId);
   const userId = await ctx.enter({ companyId, userId: null },

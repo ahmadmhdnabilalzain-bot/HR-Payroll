@@ -4,6 +4,7 @@ import type { App, Env } from "./http/context";
 import { ApiError, toErrorResponse } from "./http/errors";
 import { defaultBodyLimit } from "./http/body-limit";
 import { logRequest } from "./http/log";
+import { securityHeaders } from "./http/security-headers";
 import { registerAuthRoutes } from "./routes/auth";
 import { registerCompanyRoutes } from "./routes/company";
 import { registerDepartmentRoutes } from "./routes/departments";
@@ -52,6 +53,7 @@ function requestMiddleware(deps: AppDeps): MiddlewareHandler<Env> {
 /** The HTTP app. Every route comes from the contract's ROUTES table. */
 export function createApp(deps: AppDeps, opts: ExpenseAppOpts = {}): App {
   const app = new Hono<Env>();
+  app.use("*", securityHeaders());
   app.use("*", requestMiddleware(deps));
   app.use("*", defaultBodyLimit());
   app.onError((err, c) => {

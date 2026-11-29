@@ -4,3 +4,8 @@ dist/
 .superpowers/
 /out/
 apps/web/src/pdf/brand-assets/
+
+# Local environment files hold secrets; only the examples are tracked.
+.env
+.env.*
+!.env.example

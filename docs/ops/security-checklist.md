@@ -89,8 +89,8 @@ Nothing here has had an external penetration test.
   the sandbox.
 - [x] Letter renders are capped (3 at once, 6 waiting, then 503 with
   `Retry-After`) and rate-limited (20 a minute per user, 120 per
-  company, in process memory); they run outside database
-  transactions.
+  company, counted in the database, so every API instance shares them);
+  they run outside database transactions.
 - [x] Uploads are read before a database connection is taken; the
   runtime pool cuts statements at 30 s and idle transactions at 15 s;
   uploads have a daily quota (50 per user, 1000 per company).
@@ -115,13 +115,16 @@ Each item is a known gap, not an oversight to discover later.
 - [ ] **Email verification.** Sign-up does not verify the address; an
   invite is accepted by whoever holds the token.
 - [ ] **WAF.** None in front of the API.
-- [ ] **Rate limiting at the edge (and in the app).** None. Two
-  consequences: password guessing is slowed only by the per-account
-  lockout, and anyone can lock any account for 15 minutes with five
-  wrong passwords. Also, each sign-in costs a 64 MiB scrypt hash, so a
-  burst of sign-in or sign-up requests can exhaust the API's memory.
-  Put per-IP limits on `/v1/auth/login`, `/v1/signup` and invite
-  acceptance in the reverse proxy before going live.
+- [ ] **Rate limiting at the edge.** The app limits sign-in, signup and
+  invite acceptance per address and delays wrong passwords per
+  (account, address), in the database (`throttle_counters`), so the
+  limits hold across instances and restarts (LEDGER 24ae). Each
+  sign-in still costs a 64 MiB scrypt hash, so also put per-address
+  limits on `/v1/auth/login`, `/v1/signup` and invite acceptance in the
+  reverse proxy. `TRUST_PROXY_HOPS` must equal the real proxy count.
+  Run `main.ts jobs` regularly (it includes `throttle-purge`, which
+  also deletes sessions ended over a day ago); no scheduler runs it
+  for you.
 - [ ] **Backup encryption.** Dumps are written in clear on the host.
   Encryption (for example `age`), off-host copies, retention and
   scheduling are documented in the runbook but not automated.
@@ -129,16 +132,22 @@ Each item is a known gap, not an oversight to discover later.
   reverse proxy in front of port 8787. The compose network between the
   API and PostgreSQL is not encrypted (one host, private network); a
   database across a network needs `sslmode=require` or stricter.
-- [ ] **Security headers and CORS policy.** The API sets neither; the
-  reverse proxy or the web app host must (HSTS at least).
+- [ ] **Security headers and CORS policy.** The API sets no-store,
+  nosniff, a deny-all CSP, HSTS (no includeSubDomains) and a permissions
+  policy on every answer; the static site blueprint sets a CSP, a
+  permissions policy and HSTS (render.yaml; the CSP allows only the
+  site's own origin for fetches, so a site that calls an API on another
+  origin needs that origin added to `connect-src`). No CORS headers are
+  sent by either. The CSP was loaded in a browser for the sign-in screen
+only (LEDGER 24ae).
 - [ ] **Session revocation tooling.** No admin command; the runbook
   gives a manual SQL update (untested in effect).
 - [ ] **Alerting.** The runbook lists signals and thresholds; no alert
   rules or log shipping are configured.
-- [ ] **Supply chain.** GitHub Actions are pinned to major versions, not
-  commit SHAs; no image signing, SBOM, vulnerability scan,
-  `pnpm audit` or secret scanning in CI. The base images are pinned by
-  tag, not digest.
+- [ ] **Supply chain.** GitHub Actions are pinned to commit SHAs and the
+  base image to a digest (scripts/hygiene.test.mjs fails on a tag);
+  no image signing, SBOM, vulnerability scan, `pnpm audit` or secret
+  scanning in CI. The postgres image is still pinned by tag.
 - [ ] **Image size and contents.** The image runs TypeScript through
   tsx and includes dev dependencies (compilers, test tools), which
   widens what an attacker inside the container could use.

@@ -1,7 +1,9 @@
-# Continuous integration. Actions are pinned to major versions, not
-# commit SHAs: the SHAs could not be verified offline when this was
-# written (see docs/ops/ops-kit-report.md). Pin them to SHAs before
-# relying on this workflow for releases.
+# Continuous integration. Every third-party action is pinned to a
+# commit SHA (the tag it was taken from is in the comment); scripts/
+# pinned-actions.test.mjs fails on a tag or branch reference. To
+# update one, resolve the tag to its commit with
+# `git ls-remote <repo-url> refs/tags/<tag> 'refs/tags/<tag>^{}'`
+# (take the peeled line when there is one) and change both together.
 name: ci
 
 on:
@@ -22,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - uses: ./.github/actions/setup
       - run: pnpm lines
       - run: pnpm lines:ops
@@ -33,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - uses: ./.github/actions/setup
       - run: pnpm typecheck
       - run: pnpm ops:typecheck
@@ -52,7 +54,7 @@ jobs:
     env:
       DATABASE_URL: ""
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - uses: ./.github/actions/setup
       - run: pnpm --filter "@payroll/${{ matrix.package }}" test
 
@@ -83,7 +85,7 @@ jobs:
     env:
       DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/postgres
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - uses: ./.github/actions/setup
       - name: real-PostgreSQL suite
         run: >-
@@ -102,7 +104,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: random secrets for a throwaway stack
         run: |
           {
