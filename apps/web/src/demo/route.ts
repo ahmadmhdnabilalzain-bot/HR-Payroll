@@ -11,7 +11,7 @@ import type { Section } from "./state";
  */
 export const SECTIONS: readonly Section[] = ["home", "pay-run", "people",
   "time-off", "reports", "setup", "s", "me", "item", "messages", "it",
-  "pro"];
+  "pro", "doc"];
 
 export interface Route {
   section: Section;

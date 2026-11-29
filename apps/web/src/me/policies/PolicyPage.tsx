@@ -9,6 +9,7 @@ import { ROLE_WORD } from "../../people/papers/words";
 import { dayText } from "../../people/words";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
+import { OpenDocument } from "../../docs/OpenDocument";
 import { PageHead } from "../../ui/templates";
 import s from "../../people/requests/requests.module.css";
 import tpl from "../../ui/templates/templates.module.css";
@@ -53,6 +54,8 @@ export function PolicyPage(props: { id: string; section: string | null }) {
           <div><dt>Last reviewed: </dt>
             <dd>{dayText(pol.reviewed, lang)}</dd></div>
         </dl>
+        <p><OpenDocument kind="policy" subject={pol.id}
+          variant="button">Open as a document</OpenDocument></p>
         <div className={s.actions}>
           {current !== undefined ? (
             <>

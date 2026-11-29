@@ -1,5 +1,6 @@
 import { EquipmentSection } from "../it/Equipment";
 import { AppraisalHistory } from "./appraisal/TrendChart";
+import { docLinkOf } from "../docs/catalogue";
 import type { ReactNode } from "react";
 import type { Person } from "../demo/data/people-types";
 import { hrefOf, navigate } from "../demo/route";
@@ -389,7 +390,8 @@ function Documents(q: { person: Person }) {
               ? t("people.inDays", { count: d.daysLeft })
               : t("people.agoDays", { count: -d.daysLeft });
             return (
-              <Go key={d.id} className={s.item} href={docHref}>
+              <Go key={d.id} className={s.item}
+                href={docLinkOf(data, d.id) ?? docHref}>
                 <span className={s.dot} data-tone={tone} aria-hidden="true" />
                 <span className={s.itemMain}>
                   <span className={s.itemTitle}>{d.kind[lang]}</span>

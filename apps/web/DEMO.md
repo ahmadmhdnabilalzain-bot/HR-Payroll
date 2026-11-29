@@ -1639,3 +1639,71 @@ Spec: `docs/specs/2026-11-29-shifts-branches.md`. Status: demo scene.
   rule pack: shown as company setting, unverified, counsel to confirm.
 - Not decisions in the approvals inbox: "Waiting for a decision" is
   unchanged.
+
+## Open any document (docs, stable API)
+
+Anything the product names as a document opens in one viewer:
+passport, residence visa, Emirates ID, labour card, medical insurance
+card, contract, certificate, photo, trade licence, establishment card,
+payslip, letter, e-sign paper, government letter, policy, and (ad hoc)
+receipt, request attachment, quotation, invoice, PRO case file, fine
+notice, IT file.
+
+- **Route:** `#/doc` is the finder (every document the viewer may open,
+  with a count of those that exist but are not shown). `#/doc/<kind>/
+  <subject>[/<field>]` is one file; the field (`expiry`, `number`,
+  `salary`) opens the page that holds it with that field marked.
+- **Link helper:** `docHref(kind, subject, field?)` from `src/docs/
+  href.ts`; for a document not in the catalogue pass
+  `adHocSubject(holderId | null, "Taxi to client site")` as the subject.
+  Never build the hash by hand. Subjects: the expiry feed row id for the
+  seven feed kinds; the person id for contract, certificate, photo and
+  payslip; the letter, e-sign, government-letter and policy id.
+- **Component:** `<OpenDocument kind subject field? variant>` from
+  `src/docs/OpenDocument.tsx`: a real link (the name opens it) or, with
+  `variant="button"`, the explicit "Open". `<OpenHeld employeeId kind>`
+  opens a person's paper when the screen knows the person, not the row.
+  `<OpenItemDocument type id>` is the item page's one line.
+- **Wired:** Documents expiring (name and Open, at the end date),
+  the expiry record, My documents, My payslips (this month), People
+  files (per paper), E-sign register, Letters, Government letters
+  (attachments), the item page (expiry, document, letter, government
+  letter), policy pages, the person's profile papers, and a shared
+  document in a message. Other screens: use the component.
+- **Viewer:** zoom, rotate, page navigation, full screen (a phone
+  starts full screen; "Details" leads to the panel), Download (HR and
+  the GM: the original, and for identity papers a watermarked copy;
+  others: the watermarked copy), Print as PDF (a record sheet on the
+  letterhead; Hide amounts masks money in it), details panel (what was
+  read from the file, flags, type, number, dates, source, added by,
+  Opened by for HR and the GM, versions, linked items), Replace with
+  new version (HR, or the holder for their own; demo: only name and
+  size are kept; Undo), Send to a colleague (an in-app message with a
+  link; people who may not open it are not offered it).
+- **Access** (`src/docs/access.ts`, `mayOpen`): employee, own papers
+  (pay ones too); line manager, own and the team's papers except pay
+  and company papers; HR and GM, all; IT, IT files and policies only;
+  chairman, all, read only (no Show number, new version or share). A
+  document someone may not see shows "This document exists. It is not
+  shown to you." with Ask HR; never a dead end.
+- **Audit** (`demo/docs-audit.ts`): every open, refusal, Show number,
+  download, print, new version and share writes a line ("X opened
+  passport of Y"); a number is never written.
+- **Masking:** identity numbers are partly hidden until HR (or the
+  holder) taps Show number, which is logged. Hide amounts (and the IT
+  role) turn money inside a contract, payslip or letter into the mask.
+- **Automation:** the expiry rows and item page open the paper at its
+  end date; a line read from the file (type, number, end date); the
+  panel flags an expired paper and a number that differs from the
+  record (one named demo passport: the second passport row by id).
+- **Demo files:** each page is drawn at runtime as SVG (not a scan, no
+  binary assets): bank styling, ink and paper, "SAMPLE, fictional data"
+  across every page, in every download; no emblem, no valid machine
+  line, invented names. Dates of birth are made up from the staff number.
+- **Seam** (`src/docs/port.ts`): `DocumentPort.open(request)` returns
+  the record's metadata plus a short-lived address, or a refusal. The
+  demo adapter is `DemoDocumentPort`; `ApiDocumentPort` is the real
+  one (one call to `GET /v1/employee-documents/{id}/versions/{versionId}
+  /open`, schema `DocumentOpenGrant` in packages/contract). The route is
+  not registered or built in the API yet. Demo only: the drawn files,
+  the in-browser audit through the store, the local address.

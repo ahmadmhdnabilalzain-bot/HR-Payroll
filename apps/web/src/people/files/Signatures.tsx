@@ -1,4 +1,5 @@
 import { hrefOf } from "../../demo/route";
+import { OpenDocument } from "../../docs/OpenDocument";
 import { useDemo } from "../../demo/state";
 import { FilterList, RecordTabs } from "../../ui/templates";
 import { trailOf, waitingFor, type EsignRow } from "../esign/model";
@@ -47,7 +48,8 @@ export function Signatures(p: { rest: string[] }) {
       ]}
       columns={[
         { key: "d", label: E.paper, render: (r) => (
-          <span className={s.section}><span>{r.doc.title}</span>
+          <span className={s.section}><OpenDocument kind="esign"
+            subject={r.doc.id}>{r.doc.title}</OpenDocument>
             <small className={s.muted}>{r.doc.subjectName}</small></span>) },
         { key: "s", label: E.signers, render: (r) => (
           <span className={s.muted}>{r.doc.signers.map((x) =>

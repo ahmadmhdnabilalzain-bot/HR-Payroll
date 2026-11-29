@@ -5,6 +5,7 @@ import { approvalItems } from "./approvals";
 import { appraisalAudit } from "./appraisal-audit";
 import { isAppraisalAction } from "./appraisal-state";
 import { bonusIdFor } from "./bonus-state";
+import { docAudit } from "./docs-audit";
 import { expiryAudit } from "./expiry-audit";
 import { reconAudit } from "./recon-audit";
 import { itAudit } from "../it/audit";
@@ -224,6 +225,7 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     // A draft is the person's own until it is sent: no trail line.
     case "hiring-draft-save":
     case "hiring-draft-clear": return null;
+    case "doc": return docAudit(a.op, s, d, make, who);
     case "expiry-renew":
     case "expiry-unrenew":
     case "expiry-upload":

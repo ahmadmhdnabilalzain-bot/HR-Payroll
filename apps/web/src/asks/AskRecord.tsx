@@ -1,3 +1,5 @@
+import { adHocSubject } from "../docs/href";
+import { OpenDocument } from "../docs/OpenDocument";
 import { useState } from "react";
 import type { AskVerdict } from "../demo/asks-state";
 import { hrefOf } from "../demo/route";
@@ -174,8 +176,10 @@ export function AskRecord(p: { id: string; back?: { label: string;
                   <div className={s.factRow}><dt>Note</dt>
                     <dd>{claim.note}</dd></div>)}
                 <div className={s.factRow}><dt>Receipt</dt>
-                  <dd>Kept by {data.people.person(a.employeeId)?.name.en}
-                  </dd></div>
+                  <dd>Kept by {data.people.person(a.employeeId)?.name.en}.
+                    {" "}<OpenDocument kind="receipt" subject={adHocSubject(
+                      a.employeeId, claim.kind)}>Open the receipt
+                    </OpenDocument></dd></div>
               </dl>) }]),
           ...(letter ? [{ id: "letter", label: "Letter", render: () => (
             <LetterView fresh={fresh} doc={{ name: a.name, body: a.body,

@@ -253,6 +253,12 @@ import {
   type AppraisalAction,
   type AppraisalSlice,
 } from "./appraisal-state";
+import {
+  DOCS_INITIAL,
+  reduceDocs,
+  type DocAction,
+  type DocsSlice,
+} from "../docs/docs-state";
 
 /** manager and employee: the team view and the self view; it: the IT
  * manager (access, connections, the audit chain; no company pay). */
@@ -260,7 +266,8 @@ export type Role = "hr" | "gm" | "manager" | "employee" | "it";
 /** "s": a section's own page of areas (`#/s/people`, the phone tab);
  * "me": the employee's own pages (payslips, documents, leave...). */
 export type Section = "home" | "pay-run" | "people" | "time-off" |
-  "reports" | "setup" | "s" | "me" | "item" | "messages" | "it" | "pro";
+  "reports" | "setup" | "s" | "me" | "item" | "messages" | "it" | "pro" |
+  "doc";
 
 export type Verdict = "approve" | "decline";
 
@@ -276,7 +283,8 @@ export interface DemoState
     SandboxSlice, ReferralSlice, AuditorSlice, FinishSlice, EsignSlice,
     BonusSlice, CommissionSlice, ChecksSlice, HiringSlice,
     PoliciesSlice, AsksSlice, TasksSlice, MessagesSlice,
-    ExpirySlice, ReconSlice, ItSlice, ProSlice, AppraisalSlice, ShiftsSlice {
+    ExpirySlice, ReconSlice, ItSlice, ProSlice, AppraisalSlice,
+    ShiftsSlice, DocsSlice {
   role: Role;
   /** Someone picked a person on the sign-in screen (demo/sign-in.ts). */
   signedIn: boolean;
@@ -353,6 +361,7 @@ export type Action =
   | ProAction
   | AppraisalAction
   | ShiftsAction
+  | DocAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
   | { type: "notes-read"; ids: string[] }
@@ -393,6 +402,7 @@ export const INITIAL: DemoState = {
   ...PRO_INITIAL,
   ...APPRAISAL_INITIAL,
   ...SHIFTS_INITIAL,
+  ...DOCS_INITIAL,
   tasksDone: [], notesRead: [],
 };
 
@@ -599,6 +609,7 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "chat-read":
     case "chat-ack":
     case "chat-vote": return reduceMessages(s, a);
+    case "doc": return reduceDocs(s, a.op);
     case "expiry-renew":
     case "expiry-unrenew":
     case "expiry-upload":

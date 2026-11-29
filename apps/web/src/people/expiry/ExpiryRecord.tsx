@@ -2,6 +2,8 @@ import { hrefOf } from "../../demo/route";
 import { caseViews } from "../../pro/model";
 import { ShareWithPro, WithProLine } from "../../pro/ShareWithPro";
 import { useDemo } from "../../demo/state";
+import { isDocKind } from "../../docs/kinds";
+import { OpenDocument } from "../../docs/OpenDocument";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { KeyValues, RecordTabs, type StatusTone } from "../../ui/templates";
@@ -82,6 +84,9 @@ export function ExpiryRecord(p: { id: string }) {
               r.employeeId)}>{r.holderName}</a> },
           { label: "File", value: r.upload === null ? "None yet"
             : <span className={s.chip}>{uploadName(r)}</span> },
+          { label: "Paper", value: isDocKind(r.kind)
+            ? <OpenDocument kind={r.kind} subject={r.id} field="expiry">
+              Open the paper</OpenDocument> : "Not on file" },
           { label: "Note", value: data.expiry.note },
           ...(hr && pro.some((c) => !c.closed) ? [{ label: "With PRO",
             value: <WithProLine row={r} /> }] : []),

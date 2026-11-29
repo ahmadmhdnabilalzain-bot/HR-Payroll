@@ -4,6 +4,8 @@ import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
+import { kindOfType } from "../../docs/kinds";
+import { OpenHeld } from "../../docs/OpenDocument";
 import { Outside } from "../team/common";
 import { blobKey, dropFile, hasFile, keepFile, openFile } from "./blobs";
 import { Field, SheetForm, useActor, useNames } from "./common";
@@ -142,6 +144,9 @@ function PersonFiles(p: { employeeId: string; groups: DocGroup[] }) {
             {p.groups.map((g) => (
               <section key={g.key} aria-label={g.docType}>
                 <h2 className={f.title}>{g.docType}</h2>
+                {kindOfType(g.docType) !== null && (
+                  <OpenHeld employeeId={p.employeeId}
+                    kind={kindOfType(g.docType)!}>Open the paper</OpenHeld>)}
                 {g.numberMasked !== null && (
                   <KeyValues items={[
                     { label: D.number, value: g.numberMasked },

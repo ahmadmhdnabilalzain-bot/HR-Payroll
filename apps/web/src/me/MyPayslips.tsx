@@ -6,6 +6,7 @@ import { personFor } from "../demo/time-off";
 import { formatDayMonth, formatMonth } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Money } from "../ui/Money";
+import { OpenDocument } from "../docs/OpenDocument";
 import { FilterList } from "../ui/templates";
 import i from "../home/inbox/inbox.module.css";
 import { MyCommission } from "./MyCommission";
@@ -48,6 +49,8 @@ export function MyPayslips() {
             </span>) },
           { key: "n", label: t("me.colNet"), end: true,
             render: (x) => <Money value={x.netFils} size="sm" /> }]}
+        rowActions={(x) => x.current ? <OpenDocument kind="payslip"
+          subject={me} variant="button">Open</OpenDocument> : null}
         empty={t("me.payslipsEmpty")} />
     <Suspense fallback={null}><MyCommission /></Suspense>
     </>
