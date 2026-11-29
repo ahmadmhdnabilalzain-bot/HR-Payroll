@@ -4,7 +4,7 @@ import type { DemoState } from "../demo/state";
 
 /**
  * A salary hold (24ap): the person's October net leaves the salary
- * file and joins "held out". It is NOT a missing bank account, so it
+ * file and joins "held out". It is NOT a missing account number, so it
  * never feeds `heldIds()` (that list stops the run being signed off);
  * it has its own set. Pure fils arithmetic on nets the engine already
  * computed; the pay run's file, records and explanations are rebuilt
@@ -15,7 +15,7 @@ export type HoldSource = Pick<DemoState, "salaryHolds">;
 /** How a held payslip says why (also tells a hold from no IBAN). */
 export const HOLD_WORDS = "Salary on hold";
 
-/** Held people who are in the file now (a person with no bank account
+/** Held people who are in the file now (a person with no account
  * is already held out, so a hold on them moves nothing). */
 export function heldOutIds(d: DemoData, s: HoldSource): string[] {
   return s.salaryHolds.filter((h) => {

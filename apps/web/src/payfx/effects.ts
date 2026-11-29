@@ -109,7 +109,7 @@ export function nextJournal(n: NextRun, items: readonly FxItem[]) {
     { account: "Net pay not paid out, taken from pay", amount: n.taken },
   ].filter((l) => l.amount !== 0n);
   const credits: { account: string; amount: Fils }[] = [
-    { account: "Net pay to the salary file", amount: n.payments },
+    { account: "Net pay paid out", amount: n.payments },
     { account: "Taken from pay: loans, advances and fines",
       amount: n.taken },
   ].filter((l) => l.amount !== 0n);

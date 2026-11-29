@@ -108,8 +108,8 @@ export function holdCompany(c: DemoCompany,
   return { ...c, payRun, sif, approvals };
 }
 
-const HELD_TEXT = "Held out of the salary file until the bank details " +
-  "are entered.";
+/** The package's step for a person held for want of an account. */
+const HELD_STEP = /^Held out of the .* until /;
 
 /** The pay run's words, said right for a hold (not a missing IBAN). */
 function patched(d: RunDetail, holds: ReadonlyMap<string, string>)
@@ -119,13 +119,13 @@ function patched(d: RunDetail, holds: ReadonlyMap<string, string>)
     const e = explain[`person:${id}`];
     if (e === undefined) continue;
     explain[`person:${id}`] = { ...e, steps: e.steps.map((x) =>
-      x.text === HELD_TEXT ? { ...x, text: `Held out of the salary file: ` +
+      HELD_STEP.test(x.text) ? { ...x, text: `Held out: ` +
         `HR put the salary on hold (${why}).` } : x) };
   }
   const held = explain["run:held"];
   if (held !== undefined) {
     explain["run:held"] = { ...held, summary: "Net pay of the people " +
-      "with no valid bank account yet and of anyone HR has put on hold. " +
+      "with no valid account yet and of anyone HR has put on hold. " +
       "It is held, never part-paid." };
   }
   return { ...d, explain };
