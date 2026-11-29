@@ -118,7 +118,10 @@ export function veil(el: HTMLElement, o: { duration: number;
   // WAAPI) must not leave the veil drawn over the element.
   setTimeout(() => {
     if (el.dataset["veil"] === undefined) return;
-    if (a.playState === "finished" || a.playState === "idle") return;
+    // A stalled or stubbed animation may report finished or idle yet
+    // never fire "finish": the veil still comes off for an entrance.
+    if (o.out === true && (a.playState === "finished" ||
+      a.playState === "idle")) return;
     try {
       a.finish();
     } catch {

@@ -122,7 +122,7 @@ export function ItAskForm(p: { templateId: string; held?: string }) {
     ["Employee number", rec.number], ["Job title", rec.jobTitle],
     ["Grade", rec.grade], ["Site", choices.site ?? data.it.sites[0]!]];
   return (
-    <div className={s.page}>
+    <div className={`${s.page} ${s.frame}`}>
       <PageHead title={tpl.name} lede={tpl.summary}
         back={{ label: "Request something", href: LIST }} />
       <div className={s.split}>

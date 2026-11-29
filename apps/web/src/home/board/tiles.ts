@@ -125,40 +125,48 @@ export function todayTile(c: Ctx): Tile {
 
 // Expiring documents ---------------------------------------------------
 
-interface DocItem { employeeId: string; name: string; kind: string;
+interface DocItem { employeeId: string | null; name: string; kind: string;
   daysLeft: number }
 
-/** Visas, Emirates IDs, passports and labour cards, soonest first. */
+/**
+ * Every paper that has ended or ends within 90 days, soonest first:
+ * the one expiry feed, so Home counts what Documents expiring lists.
+ */
 export function documentItems(d: DemoData): DocItem[] {
-  return [...d.documents().map((x) => ({ employeeId: x.employeeId,
-    name: nameOf(d, x.employeeId),
-    kind: x.kind.en.replace(/\s*\(masked\)/, ""),
-    daysLeft: x.daysLeft })),
-  ...d.board.labourCards().map((x) => ({ employeeId: x.employeeId,
-    name: x.name,
-    kind: B.labourCard, daysLeft: x.daysLeft }))]
+  return d.expiry.feed().filter((x) => x.bucket !== "later")
+    .map((x) => ({ employeeId: x.employeeId, name: x.holderName,
+      kind: x.display.kind, daysLeft: x.daysLeft }))
     .sort((a, b) => a.daysLeft - b.daysLeft);
+}
+
+/**
+ * Expired, then 30, 60 and 90 days: the feed's own buckets (each paper
+ * in one), the same words and numbers as Documents expiring.
+ */
+export function documentBuckets(d: DemoData): { expired: number;
+  d30: number; d60: number; d90: number } {
+  const c = d.expiry.count(d.expiry.feed()).byBucket;
+  return { expired: c.expired, d30: c["30"], d60: c["60"], d90: c["90"] };
 }
 
 export function documentsTile(c: Ctx): Tile {
   const all = documentItems(c.d);
-  const within = (n: number) => all.filter((x) => x.daysLeft <= n);
-  const soon = within(60);
+  const k = documentBuckets(c.d);
+  const soon = all.filter((x) => x.daysLeft <= 60);
   const worst = all[0];
-  const kinds = [...new Set(soon.map((x) => x.kind))].map((k) =>
-    `${k} ${soon.filter((x) => x.kind === k).length}`).join(" · ");
+  const kinds = [...new Set(soon.map((x) => x.kind))].map((kind) =>
+    `${kind} ${soon.filter((x) => x.kind === kind).length}`).join(" · ");
   return { id: "documents", title: B.documents, count: soon.length,
     unit: B.in60,
-    status: within(30).length > 0 ? "action" : soon.length > 0 ? "watch"
+    status: k.expired + k.d30 > 0 ? "action" : soon.length > 0 ? "watch"
       : "ok",
     worst: worst === undefined || worst.daysLeft > 60 ? B.noneExpiring
       : fill(B.docWorst, { name: worst.name, kind: worst.kind,
         when: worst.daysLeft < 0 ? B.expired : daysWord(worst.daysLeft) }),
-    worstHref: worst === undefined ? null : personHref(worst.employeeId),
-    facts: [fill(B.buckets, { a: within(30).length,
-      b: within(60).length - within(30).length,
-      c: within(90).length - within(60).length }), kinds].filter((x) =>
-      x !== ""),
+    worstHref: worst === undefined ? null : worst.employeeId === null
+      ? link(c, "people.expiring") : personHref(worst.employeeId),
+    facts: [fill(B.buckets, { e: k.expired, a: k.d30, b: k.d60,
+      c: k.d90 }), kinds].filter((x) => x !== ""),
     href: link(c, "people.expiring"), link: B.openDocuments,
     due: soon.length === 0 ? null : worst!.daysLeft };
 }
