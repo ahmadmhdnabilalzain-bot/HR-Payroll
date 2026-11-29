@@ -49,7 +49,7 @@ export const AREAS: readonly Area[] = [
     status: "live", archetype: "custom", roles: OFFICE, noIt: true,
     route: at("matrix"),
     blurb: "Which event posts to which accounts.",
-    keywords: "posting matrix rules event pay run salary file " +
+    keywords: "posting matrix rules event pay run pay file " +
       "settlement expense accounts debit credit" },
   { id: "ledger.periods", section: "reports", group: "finance",
     label: { en: "Periods and close", ar: "الفترات والإقفال" },

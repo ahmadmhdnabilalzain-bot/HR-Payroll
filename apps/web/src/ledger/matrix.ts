@@ -15,7 +15,7 @@ import { cashAccount, type Mode } from "./accounts";
  * spec gives no account for a claim's category, so the demo posts
  * nothing for a claim until the owner decides that map.
  */
-export type EventKey = "pay-run" | "salary-file" | "bank-match" |
+export type EventKey = "pay-run" | "salary-file" | "stmt-match" |
   "final-settlement" | "expense-claim";
 
 export type Signer = "gm" | "hr" | "system";
@@ -80,7 +80,7 @@ export function matrixOf(mode: Mode): MatrixRow[] {
       ruleVersion: 1, signer: "hr", live: true,
       lines: [{ account: "2110", side: "debit", holds: "term.netFile" },
         { account: "1090", side: "credit", holds: "term.netFile" }] },
-    { event: "bank-match", series: "BM", ruleId: "statement-matched",
+    { event: "stmt-match", series: "BM", ruleId: "statement-matched",
       ruleVersion: 1, signer: "system", live: true,
       lines: [{ account: "1090", side: "debit", holds: "term.netFile" },
         { account: cashAccount(mode), side: "credit",

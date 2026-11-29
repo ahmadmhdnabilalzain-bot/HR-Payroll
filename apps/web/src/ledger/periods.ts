@@ -10,7 +10,7 @@ import {
  * to the next open month, tagged with the month they belong to).
  *
  * The demo starts with September and earlier closed (its pay run and
- * bank reconciliation are signed off) and October on open. Every move
+ * reconciliation are signed off) and October on open. Every move
  * is a request by one person and a decision by another; this file
  * folds the log of those into the state of each month. Pure.
  */

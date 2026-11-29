@@ -25,7 +25,7 @@ export type { PayLineIn };
 
 /**
  * The ledger, worked out. Nothing is stored here: the journals are the
- * demo's own events (the pay run signed off, the salary file marked as
+ * demo's own events (the pay run signed off, the pay file marked as
  * paid, the statement matched, a settlement signed off) put through the
  * posting rules of the engine, plus what people did in the ledger's own
  * log (manual journals, reversals). Take an event back and its journal
@@ -48,8 +48,8 @@ export interface SettlementIn {
 export interface ReconIn {
   loaded: boolean;
   signed: boolean;
-  /** The salary file against its debit on the statement. */
-  file: { expected: bigint; bank: bigint; difference: bigint } | null;
+  /** The pay file against its debit on the statement. */
+  file: { expected: bigint; debit: bigint; difference: bigint } | null;
 }
 
 export interface Sources {
@@ -76,7 +76,7 @@ export interface JLine {
 }
 
 export type Origin = "system" | "manual" | "reversal";
-export type SourceKey = "pay-run" | "salary-file" | "bank-match" |
+export type SourceKey = "pay-run" | "salary-file" | "stmt-match" |
   "final-settlement" | "manual" | "reversal";
 
 export interface Journal {
@@ -130,7 +130,7 @@ export interface Ledger {
   exceptions: Exception[];
 }
 
-const SERIES = { manual: "MJ", reversal: "RV", file: "PF", bank: "BM" };
+const SERIES = { manual: "MJ", reversal: "RV", file: "PF", stmt: "BM" };
 
 const TERM_OF_DEBIT: readonly [RegExp, PostingTerm][] = [
   [/^basic salary$|^back pay/i, "earnings.basic"],
@@ -301,7 +301,7 @@ export function buildLedger(src: Sources): Ledger {
   standing.push({ event: "final-settlement", posted: settled,
     waiting: settled > 0 ? null : "none-agreed" });
 
-  // The salary file, marked as paid (needs the run's own entry).
+  // The pay file, marked as paid (needs the run's own entry).
   const paid = src.log.find((e): e is Extract<LedgerEvent,
     { kind: "paid" }> => e.kind === "paid" && e.run === src.run);
   const fileId = `auto:file:${src.run}`;
@@ -326,31 +326,31 @@ export function buildLedger(src: Sources): Ledger {
     ? 0 : 1, waiting: fileJournal !== null ? null
       : runJournal === null ? "no-run-entry" : "file-unpaid" });
 
-  // The bank statement: the file's debit matched on the statement.
-  const bankId = `auto:bank:${src.run}`;
-  let bank: Journal | null = null;
-  let bankWhy: WaitingWhy | null = "file-unpaid";
+  // The statement: the file's debit matched on the statement.
+  const stmtId = `auto:stmt:${src.run}`;
+  let stmt: Journal | null = null;
+  let stmtWhy: WaitingWhy | null = "file-unpaid";
   if (fileJournal !== null) {
     const f = src.recon.file;
-    bankWhy = !src.recon.loaded || f === null ? "no-statement"
-      : f.difference !== 0n || f.bank !== fileJournal.total
+    stmtWhy = !src.recon.loaded || f === null ? "no-statement"
+      : f.difference !== 0n || f.debit !== fileJournal.total
         ? "file-differs" : null;
   }
-  if (fileJournal !== null && bankWhy === null) {
-    const p = dated(bankId, src.today, "system",
-      statusFor(src.log, bankId));
+  if (fileJournal !== null && stmtWhy === null) {
+    const p = dated(stmtId, src.today, "system",
+      statusFor(src.log, stmtId));
     if (p !== null) {
-      bank = add(seal({ ...base(bankId, SERIES.bank, "system",
-        "bank-match"), entryDate: src.today, postingDate: p.postingDate,
+      stmt = add(seal({ ...base(stmtId, SERIES.stmt, "system",
+        "stmt-match"), entryDate: src.today, postingDate: p.postingDate,
       period: periodOf(p.postingDate), originalPeriod: p.originalPeriod,
       ruleId: "statement-matched", ruleVersion: 1, rolledUp: false,
       lines: [lineOf(1, "1090", fileJournal.total, 0n, null),
         lineOf(2, cashAccount(src.mode), 0n, fileJournal.total, null)] },
-      count), bankId, "unbalanced");
+      count), stmtId, "unbalanced");
     }
   }
-  standing.push({ event: "bank-match", posted: bank === null ? 0 : 1,
-    waiting: bank !== null ? null : bankWhy });
+  standing.push({ event: "stmt-match", posted: stmt === null ? 0 : 1,
+    waiting: stmt !== null ? null : stmtWhy });
   standing.push({ event: "manual", posted: 0, waiting: null });
 
   // What people did in the ledger itself, in the order they did it.
@@ -454,7 +454,7 @@ export function accountLines(journals: readonly Journal[], code: string)
 }
 
 /** Why a month may not be closed yet, or null (a real month-end rule:
- * the month's own pay is posted first, and its salary file cleared). */
+ * the month's own pay is posted first, and its pay file cleared). */
 export function closeBlocker(l: Ledger, period: string,
   to: PeriodStatus, run: string): "run-unposted" | "file-uncleared" |
   null {

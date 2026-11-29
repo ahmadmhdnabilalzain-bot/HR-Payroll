@@ -147,7 +147,7 @@ describe("the salary file marked as paid, and the statement", () => {
     expect(String(f.total)).toBe("90843094");
     expect(String(bal(l1, "2110"))).toBe("0");
     expect(String(-bal(l1, "1090"))).toBe("90843094");
-    expect(l1.standing.find((r) => r.event === "bank-match")?.waiting)
+    expect(l1.standing.find((r) => r.event === "stmt-match")?.waiting)
       .toBe("no-statement");
   });
 
@@ -160,7 +160,7 @@ describe("the salary file marked as paid, and the statement", () => {
   it("posts the statement match once the statement is loaded", () => {
     const s2 = run(s1, load);
     const l2 = ledgerOf(s2);
-    const m = l2.byId.get("auto:bank:2026-10")!;
+    const m = l2.byId.get("auto:stmt:2026-10")!;
     expect(m.number).toBe("BM-0001");
     expect(m.lines.map((y) => y.account)).toEqual(["1090", "1095"]);
     expect(String(bal(l2, "1090"))).toBe("0");
@@ -178,18 +178,18 @@ describe("the salary file marked as paid, and the statement", () => {
       // The posted journal keeps the file as it was marked as paid.
       expect(String(l2.byId.get("auto:file:2026-10")!.total))
         .toBe("90843094");
-      expect(l2.byId.has("auto:bank:2026-10")).toBe(false);
-      expect(l2.standing.find((r) => r.event === "bank-match")?.waiting)
+      expect(l2.byId.has("auto:stmt:2026-10")).toBe(false);
+      expect(l2.standing.find((r) => r.event === "stmt-match")?.waiting)
         .toBe("file-differs");
     });
 
-  it("uses the bank account where the tenant keeps books itself", () => {
+  it("uses account 1010 where the tenant keeps books itself", () => {
     const l = buildLedger({ ...sourcesOf(d0, s1, x, pay), mode: "B" });
     // The match needs the statement; with it the cash side is 1010.
     const l2 = buildLedger({ ...sourcesOf(d0, run(s1, load), x, pay),
       mode: "B" });
     expect(l.journals.length).toBe(2);
-    expect(l2.byId.get("auto:bank:2026-10")?.lines[1]?.account)
+    expect(l2.byId.get("auto:stmt:2026-10")?.lines[1]?.account)
       .toBe("1010");
   });
 });

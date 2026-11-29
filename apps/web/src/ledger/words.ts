@@ -50,7 +50,7 @@ export const WORDS = {
   "source.pay-run": ["Pay run signed off", "كشف الرواتب موقَّع"],
   "source.salary-file": ["{SalaryFile} marked as paid",
     "الملف مُعلَّم كمدفوع"],
-  "source.bank-match": ["Statement matched", "كشف الحساب مطابق"],
+  "source.stmt-match": ["Statement matched", "كشف الحساب مطابق"],
   "source.final-settlement": ["Leaver settlement signed off",
     "تسوية مغادر موقَّعة"],
   "source.manual": ["Manual journal", "قيد يدوي"],
@@ -224,12 +224,12 @@ export const WORDS = {
   "m.mode": ["Cash is the settlement control account: the client's own " +
     "ledger holds the cash.", "النقد هو حساب التسوية: دفتر العميل " +
     "يحتفظ بالنقد."],
-  "m.modeB": ["Cash is held in the company's own bank account.",
+  "m.modeB": ["Cash is held in the company's own cash account.",
     "النقد محفوظ في الحساب البنكي للشركة."],
   "ev.pay-run": ["Pay run signed off", "كشف الرواتب موقَّع"],
   "ev.salary-file": ["{SalaryFile} marked as paid",
     "الملف مُعلَّم كمدفوع"],
-  "ev.bank-match": ["Statement line matched", "سطر كشف الحساب مطابق"],
+  "ev.stmt-match": ["Statement line matched", "سطر كشف الحساب مطابق"],
   "ev.final-settlement": ["Leaver settlement signed off",
     "تسوية مغادر موقَّعة"],
   "ev.expense-claim": ["Expense claim signed off", "مطالبة مصروف موقَّعة"],

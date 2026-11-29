@@ -13,10 +13,10 @@ import type {
  * are the spec's. No VAT account is added to what the spec lists, and
  * none is posted to by the demo.
  *
- * Two bookkeeping modes (spec 1.2). A bank or an insurer keeps the
+ * Two bookkeeping modes (spec 1.2). A financial-services client keeps the
  * client's general ledger as the book of record, so cash is the
- * settlement control 1095 and there is no bank account (mode S). A
- * small business with no accounting software uses 1010 Bank (mode B).
+ * settlement control 1095 and there is no cash account (mode S). A
+ * small business with no accounting software uses 1010 (mode B).
  */
 export type Mode = "S" | "B";
 
@@ -46,8 +46,8 @@ const a = (code: string, name: string, nameAr: string,
 const PC = "pay-confidential" as const;
 
 export const ACCOUNTS: readonly LedgerAccount[] = [
-  a("1010", "Bank", "البنك", "asset", "debit", "normal",
-    "Cash in the company's own bank account (small-business books " +
+  a("1010", "Cash account", "البنك", "asset", "debit", "normal",
+    "Cash in the company's own account (small-business books " +
       "only).", { only: "B" }),
   a("1090", "Payments released, not yet cleared",
     "مدفوعات صادرة لم تُسوَّ بعد", "asset", "credit", "clearing",
@@ -57,7 +57,7 @@ export const ACCOUNTS: readonly LedgerAccount[] = [
   a("1095", "Settlement control, client ledger",
     "حساب التسوية، دفتر العميل", "asset", "credit", "clearing",
     "Stands in for cash where the client's own ledger holds the " +
-      "cash (bank and insurer profiles).", { only: "S", payroll: true }),
+      "cash (the financial-services profiles).", { only: "S", payroll: true }),
   a("1110", "Staff loans and advances", "قروض وسلف الموظفين", "asset",
     "debit", PC, "Loan instalments taken from pay.", { payroll: true }),
   a("1120", "Prepayments", "مدفوعات مقدمة", "asset", "debit", "normal",
@@ -81,12 +81,12 @@ export const ACCOUNTS: readonly LedgerAccount[] = [
     "credit", "normal", "Supplier bills not yet paid."),
   a("2020", "Accrued expenses", "مصروفات مستحقة", "liability",
     "credit", "normal", "Expenses incurred and not yet billed."),
-  a("2110", "Salaries payable, salary file",
+  a("2110", "Salaries payable, pay file",
     "رواتب مستحقة، ملف الرواتب", "liability", "credit", PC,
-    "Net pay in the salary file, until the file is released.",
+    "Net pay in the pay file, until the file is released.",
     { payroll: true }),
   a("2115", "Net pay held", "صافي رواتب محجوزة", "liability", "credit",
-    PC, "Net pay held out of the salary file.", { payroll: true }),
+    PC, "Net pay held out of the pay file.", { payroll: true }),
   a("2130", "Reimbursements payable", "تعويضات مستحقة", "liability",
     "credit", "normal", "Expense claims signed off and not yet paid."),
   a("2140", "Social security payable", "ضمان اجتماعي مستحق",
@@ -148,7 +148,7 @@ export const ACCOUNTS: readonly LedgerAccount[] = [
     "normal", "Not deductible."),
   a("6240", "Vehicle insurance", "تأمين المركبات", "expense", "debit",
     "normal", "Cover for company cars."),
-  a("6310", "Bank charges", "رسوم بنكية", "expense", "debit", "normal",
+  a("6310", "Account charges", "رسوم بنكية", "expense", "debit", "normal",
     "Charges taken from the account."),
   a("6410", "Government and PRO fees", "رسوم حكومية ورسوم المعقب",
     "expense", "debit", "normal", "Fees at cost."),

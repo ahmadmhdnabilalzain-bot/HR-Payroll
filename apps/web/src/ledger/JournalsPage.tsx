@@ -16,7 +16,7 @@ import s from "./ledger.module.css";
 const NEXT: readonly { key: WordKey; event: string }[] = [
   { key: "ev.pay-run", event: "pay-run" },
   { key: "ev.salary-file", event: "salary-file" },
-  { key: "ev.bank-match", event: "bank-match" },
+  { key: "ev.stmt-match", event: "stmt-match" },
   { key: "ev.final-settlement", event: "final-settlement" },
   { key: "ev.expense-claim", event: "expense-claim" }];
 

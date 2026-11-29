@@ -16,8 +16,8 @@ import s from "./ledger.module.css";
 const FILE = hrefOf("ledger", "journals", `auto:file:${RUN}`);
 
 /**
- * On the Pay step: say that the salary file was uploaded to the
- * payroll bank.
+ * On the Pay step: say that the pay file was uploaded to the
+ * payroll provider.
  * HR marks it once the General manager has signed the run off; the
  * clearing journal posts at that moment (salaries payable to payments
  * released) and the reconciliation waits for the statement. It needs
@@ -75,19 +75,19 @@ function ReconInner() {
   const { lang } = useLocale();
   const paid = api.s.ledgerLog.find((e) => e.kind === "paid" &&
     e.run === RUN);
-  const bank = api.ledger.standing.find((x) => x.event === "bank-match");
+  const stmt = api.ledger.standing.find((x) => x.event === "stmt-match");
   const text = paid === undefined ? say("recon.notPaid")
-    : bank?.waiting === null ? say(api.s.recon.signed[RUN] !== undefined
+    : stmt?.waiting === null ? say(api.s.recon.signed[RUN] !== undefined
       ? "recon.signed" : "recon.matched")
-      : bank?.waiting === "file-differs" ? say("recon.differs")
+      : stmt?.waiting === "file-differs" ? say("recon.differs")
         : say("recon.waiting", { date: formatDate(paid.on, lang) });
   return (
     <section className={s.card} aria-label={say("recon.title")}>
       <div className={s.cardHead}>
         <h2 className={s.h2}>{say("recon.title")}</h2>
         {paid !== undefined && (
-          <a className={s.link} href={bank?.waiting === null
-            ? hrefOf("ledger", "journals", `auto:bank:${RUN}`) : FILE}>
+          <a className={s.link} href={stmt?.waiting === null
+            ? hrefOf("ledger", "journals", `auto:stmt:${RUN}`) : FILE}>
             {say("recon.open")}</a>)}
       </div>
       <p className={s.note} role="status">{text}</p>

@@ -62,8 +62,8 @@ type PeriodStep = ({ kind: "period-ask" } & Omit<PeriodAsk, keyof Base>)
   | ({ kind: "period-decide" } & Omit<PeriodDecision, keyof Base>);
 
 export type LedgerEvent = Base & (
-  /** The salary file of a month was marked as paid at the bank. The
-   * seal is the payroll journal as it stood then, so a bank detail
+  /** The pay file of a month was marked as paid at the payroll provider. The
+   * seal is the payroll journal as it stood then, so an account detail
    * changed later cannot change a journal that is already posted. */
   | { kind: "paid"; run: string; seal: PayLineIn[] }
   /** A manual journal, prepared; it waits for a second person. */

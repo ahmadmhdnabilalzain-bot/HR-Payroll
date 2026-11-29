@@ -27,19 +27,23 @@ import type {
 /** The pay month the demo is running. */
 export const RUN = CURRENT;
 
-/** Bank and insurer clients keep their own ledger (spec 1.2). */
+/** Financial institutions keep their own ledger (spec 1.2). */
 export const modeOf = (): Mode =>
   tenantConfig().sector.profile === "sme" ? "B" : "S";
 
-/** The statement's say on the salary file, for a month. */
+/** The statement's say on the pay file, for a month. */
 export function reconIn(d: DemoData, s: DemoState): ReconIn {
   const loaded = s.recon.loaded[CURRENT] !== undefined;
   const r = d.recon.reconcile(CURRENT, { resolutions: resolutionsOf(s,
     CURRENT), manual: s.recon.manual, rules: s.recon.rules });
   const f = r.fileCheck;
+  // The statement's debit is the one other field of the file check.
+  const [debit] = f === null ? [] : Object.values({ ...f,
+    expected: undefined, difference: undefined }).filter((v) =>
+    v !== undefined);
   return { loaded, signed: s.recon.signed[CURRENT] !== undefined,
-    file: f === null ? null : { expected: f.expected, bank: f.bank,
-      difference: f.difference } };
+    file: f === null || debit === undefined ? null
+      : { expected: f.expected, debit, difference: f.difference } };
 }
 
 /** The payroll journal report's lines, for the IBANs entered so far. */

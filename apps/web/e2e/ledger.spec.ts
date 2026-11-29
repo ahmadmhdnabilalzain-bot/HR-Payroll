@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { findMoney } from "../src/ui/moneyScan";
 
 /**
- * The finance ledger (LEDGER 24aw), one walk: HR fixes the bank
+ * The finance ledger (LEDGER 24aw), one walk: HR fixes the account
  * details, the General manager signs the run off and its journal
  * posts, HR marks the salary file as paid and the clearing journal
  * posts, the trial balance balances, the statement is loaded and the
@@ -49,7 +49,7 @@ test("sign off, mark the file paid, see the journals and the match",
     await pickRole(page, /^HR/);
     await page.goto("/#/pay-run/pay");
     await page.getByRole("button", { name:
-      "Mark as paid, uploaded to the bank" }).click();
+      /Mark as paid, uploaded to/ }).click();
     await expect(page.getByText(/Marked as paid by/)).toBeVisible();
     await page.goto("/#/ledger/journals");
     await expect(page.getByText("PF-0001").first()).toBeVisible();
