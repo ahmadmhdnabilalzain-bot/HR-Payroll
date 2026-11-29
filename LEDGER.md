@@ -2778,3 +2778,25 @@ and passes, including the new migrations.
 **Not run here, plainly.** `ledger-kernel.test.ts` and `posting.test.ts`
 (skipped by instruction); the docker build and compose; the web unit and
 e2e suites (only the two error-text files were edited, not run); CI.
+
+## 24as. Owner rulings: proper demo, no removal requests, Manar port later (2026-11-29)
+
+- Demo: static is fine. What matters is that a client can browse
+  anywhere, create entries, print a PDF, and see the effect elsewhere:
+  an employee (for example a teller) acts, then the HR manager or GM
+  signs in and sees it. Saving data across visits does not matter (the
+  reload-keeps-story feature is optional). Success test: no blank page,
+  no dead control, every entry reflected where a person would look.
+- Privacy: there is no "delete my data" option for staff. This is an HR
+  system, not a sign-up app; records are kept, including those of people
+  who resign or are terminated (they are archived). The Setup privacy
+  areas keep access ("see my data") but offer no removal. Any removal
+  would be done by the company outside the app. Retention periods and
+  any right-to-erasure question are for a lawyer per client; this entry
+  makes no claim about what the law requires.
+- Manar One port list (backup and recovery, key loss, nightly audit,
+  migration rehearsal): later. Only what shows in the demo is built now.
+- Extras list for the bank demo: "salary cards" is not assumed. A salary
+  file carries IBANs; whether El Nilein needs anything beyond that is to
+  be asked of the bank. Nothing is built from the extras list until the
+  owner approves a list.
