@@ -88,12 +88,16 @@ type Fetch = (req: Request) => Response | Promise<Response>;
 /** A fetch handler that answers the health paths and defers the rest. */
 export function withHealth(inner: { fetch: Fetch }, h: HealthOpts):
   { fetch: Fetch } {
+  // Hono's request handlers, bound once. They answer requests in
+  // process; nothing here reaches the network.
   const health = healthApp(h);
+  const askHealth = health.fetch.bind(health);
+  const askInner = inner.fetch.bind(inner);
   return {
     fetch: (req) => {
       const path = new URL(req.url).pathname;
       return path === "/healthz" || path === "/readyz"
-        ? health.fetch(req) : inner.fetch(req);
+        ? askHealth(req) : askInner(req);
     },
   };
 }
