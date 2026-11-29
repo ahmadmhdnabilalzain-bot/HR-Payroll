@@ -34,7 +34,39 @@ export const SAMPLE_EVENTS: Record<PostingEventType, PostingEventInput> = {
   "pay-run-correction": { event: "pay-run-correction", groups: [] },
   "final-settlement": { event: "final-settlement", groups: [
     { department: null, headcount: 1, terms: { "settlement.gratuity":
-      12_000n, "settlement.leave": 3_000n, "settlement.net": 15_000n } }] },
+      12_000n, "settlement.leave": 3_000n, "settlement.net": 15_000n,
+      "provision.gratuity-held": 5_000n, "provision.leave-held": 1_000n,
+      "settlement.gratuity-short": 7_000n,
+      "settlement.leave-short": 2_000n } }] },
+  "accrual-run": { event: "accrual-run", groups: [
+    { department: "00000000-0000-4000-8000-0000000000d1", headcount: 5,
+      terms: { "accrual.gratuity-up": 10_000n,
+        "accrual.gratuity-down": 2_000n, "accrual.leave-up": 4_000n,
+        "accrual.leave-down": 1_000n } }] },
+  "accrual-adjustment": { event: "accrual-adjustment", groups: [
+    { department: null, headcount: 0, terms: {
+      "accrual.actuarial-up": 5_000n,
+      "accrual.actuarial-down": 1_000n } }] },
+  "payroll-accrual": { event: "payroll-accrual", groups: [
+    { department: "00000000-0000-4000-8000-0000000000d1", headcount: 5,
+      terms: { "earnings.basic": 100_000n,
+        "earnings.housing-transport": 40_000n,
+        "earnings.other-allowances": 10_000n, "earnings.overtime": 5_000n,
+        "earnings.other-pay": 2_000n } },
+    { department: null, headcount: 0, terms: {
+      "accrual.payroll": 157_000n } }] },
+  "prepayment-release": { event: "prepayment-release", groups: [
+    { department: null, headcount: 0, terms: { "schedule.software": 1_000n,
+      "schedule.medical-insurance": 500n,
+      "schedule.vehicle-insurance": 200n,
+      "schedule.government-fees": 100n,
+      "schedule.professional-fees": 300n, "schedule.total": 2_100n } }] },
+  "expense-accrual": { event: "expense-accrual", groups: [
+    { department: null, headcount: 0, terms: { "schedule.software": 1_000n,
+      "schedule.medical-insurance": 500n,
+      "schedule.vehicle-insurance": 200n,
+      "schedule.government-fees": 100n,
+      "schedule.professional-fees": 300n, "schedule.total": 2_100n } }] },
 };
 
 export interface RuleVersionRow {
@@ -146,6 +178,9 @@ export async function proposeRule(tx: Db, p: Principal, s: Stamp,
     throw new CodedError("RULE_SHAPE", "A rule id and a series are words");
   }
   await lockHead(tx, p.companyId, p.entityId);
+  // The shipped versions come first, so a proposal for a shipped rule
+  // is always the next version and never takes the built-in's number.
+  await ensureBuiltinRules(tx, p.companyId, p.entityId, p.userId, s.at);
   const [top] = await tx.query<{ v: number | null }>(
     `SELECT max(version) AS v FROM posting_rule_versions
      WHERE company_id = $1 AND entity_id = $2 AND rule_id = $3`,

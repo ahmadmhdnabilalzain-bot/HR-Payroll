@@ -1,10 +1,18 @@
 import type { Payslip, PayslipLine } from "@payroll/contract";
-import type { PostingGroup, PostingTerm } from "@payroll/engine";
+import {
+  settleAgainstProvision,
+  type Balance,
+  type PostingGroup,
+  type PostingTerm,
+} from "@payroll/engine";
+import type { CompanyKey } from "../crypto/keyring";
 import type { Db } from "../db/db";
 import { parseAed } from "../db/money";
 import type { HandlerDeps } from "../deps";
 import { periodBounds } from "../leave/days";
 import { payslipsOfRun } from "../payroll/payslips";
+import { heldBalances, recordRelease } from "./accrual-store";
+import { lockHead } from "./journal-post";
 import {
   companyKeyOf,
   payloadOf,
@@ -85,9 +93,15 @@ export function payRunPayload(slips: readonly Payslip[],
   return payloadOf(groups, { employees });
 }
 
-/** Gratuity and leave pay of the run's leavers, in the control accounts. */
-export function settlementPayload(slips: readonly Payslip[])
-  : EventPayload | null {
+/**
+ * Gratuity and leave pay of the run's leavers, in the control accounts.
+ * `held` is the provision each leaver has built up: the settlement
+ * clears it first, so the journal releases what was held (2210, 2220)
+ * and expenses only the difference. With nothing held the terms say so
+ * and the journal is the same as before the provision existed.
+ */
+export function settlementPayload(slips: readonly Payslip[],
+  held: ReadonlyMap<string, Balance> = new Map()): EventPayload | null {
   const total: Terms = {};
   const employees: { ref: string; terms: Record<string, string> }[] = [];
   for (const p of slips) {
@@ -95,15 +109,50 @@ export function settlementPayload(slips: readonly Payslip[])
     if (s === null || s.status !== "computed" || s.outcome !== "paid") {
       continue;
     }
-    const t: Terms = { "settlement.gratuity": parseAed(s.gratuity),
-      "settlement.leave": parseAed(s.leavePay),
-      "settlement.net": parseAed(s.total) };
+    const gratuity = parseAed(s.gratuity);
+    const leave = parseAed(s.leavePay);
+    const r = settleAgainstProvision(gratuity, leave,
+      held.get(p.employeeId) ?? { gratuity: 0n, leave: 0n });
+    const t: Terms = { "settlement.gratuity": gratuity,
+      "settlement.leave": leave, "settlement.net": parseAed(s.total),
+      "provision.gratuity-held": r.gratuityHeld,
+      "provision.leave-held": r.leaveHeld,
+      "settlement.gratuity-short": r.gratuityShort,
+      "settlement.gratuity-over": r.gratuityOver,
+      "settlement.leave-short": r.leaveShort,
+      "settlement.leave-over": r.leaveOver };
     sum(total, t);
     employees.push({ ref: p.employeeId, terms: wire(t) });
   }
   if (employees.length === 0) return null;
   return payloadOf([{ department: null, headcount: employees.length,
     terms: total }], { employees });
+}
+
+/**
+ * The settlement payload of a run with the leavers' provision taken
+ * and recorded, in the approving transaction. The entity head is
+ * locked first, so a month end booking at the same moment either sees
+ * the release or is seen by it.
+ */
+export async function settlementWithProvision(tx: Db, key: CompanyKey,
+  e: { companyId: string; entityId: string; runId: string; at: string;
+    newId: () => string }, slips: readonly Payslip[])
+  : Promise<EventPayload | null> {
+  await lockHead(tx, e.companyId, e.entityId);
+  const book = await heldBalances(tx, key, e.companyId, e.entityId);
+  const settled = new Set(slips.filter((p) => p.settlement !== null &&
+    p.settlement.status === "computed" && p.settlement.outcome === "paid")
+    .map((p) => p.employeeId));
+  const held = new Map([...book.people].filter(([ref, b]) =>
+    settled.has(ref) && (b.gratuity > 0n || b.leave > 0n)));
+  const payload = settlementPayload(slips, held);
+  if (payload !== null && book.runId !== null && held.size > 0) {
+    await recordRelease(tx, key, { companyId: e.companyId,
+      entityId: e.entityId, sourceId: e.runId, runId: book.runId,
+      released: held, at: e.at, newId: e.newId });
+  }
+  return payload;
 }
 
 /** The one active entity of the company, or null (none, or several). */
@@ -146,7 +195,8 @@ export async function queuePayRunPosting(tx: Db, deps: HandlerDeps,
     newId: deps.newId };
   await writePostingEvent(tx, key, { ...base, sourceType: "pay-run",
     event: "pay-run", payload: payRunPayload(slips, deptOf) });
-  const settle = settlementPayload(slips);
+  const settle = await settlementWithProvision(tx, key, { companyId,
+    entityId, runId: run.id, at, newId: deps.newId }, slips);
   if (settle !== null) {
     await writePostingEvent(tx, key, { ...base,
       sourceType: "final-settlement", event: "final-settlement",

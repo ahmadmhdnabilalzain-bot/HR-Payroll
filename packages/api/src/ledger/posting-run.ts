@@ -89,8 +89,16 @@ async function raise(tx: Db, p: Principal, s: Stamp, e: EventRow,
   into.push({ eventId: e.id, code, detail });
 }
 
-const memoOf = (e: EventRow) => `${e.event === "pay-run" ? "Pay run"
-  : "Final settlement"} ${e.entry_date.slice(0, 7)}`;
+const MEMO: Partial<Record<PostingEventType, string>> = {
+  "pay-run": "Pay run", "final-settlement": "Final settlement",
+  "accrual-run": "Provision movement",
+  "accrual-adjustment": "Actuarial difference",
+  "payroll-accrual": "Payroll accrual",
+  "prepayment-release": "Prepaid release",
+  "expense-accrual": "Expense accrual" };
+
+const memoOf = (e: EventRow) => `${MEMO[e.event] ?? e.event} ${
+  e.entry_date.slice(0, 7)}`;
 
 interface Checked {
   lines: ReturnType<typeof linesOf>;
