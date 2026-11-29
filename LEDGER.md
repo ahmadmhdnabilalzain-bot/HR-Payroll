@@ -4298,3 +4298,47 @@ Tests and results (web, one worker, one browser, trace off; vitest 5.1.2)
   Playwright passes for the new routes (the leak route lists were
   regenerated and the unit route test passes), Safari. The new spec is in
   the `pay` shard.
+
+## 24bq. Finance fixes: balance, closes, entity, bills, file clearing (29 Nov)
+
+Status word: BUILT in the engine and the API (rules, events, closes,
+bills) and in the web demo (supplier journals, one rule list). Not
+deployed, not pushed, no pull request. Numbers unchanged: net
+933,730.94; file 908,430.94 with 25,300.00 held.
+
+- Pay journal: gross is debited; credits are the file net (2110), the
+  held net (2115) and each deduction in its own term, so a run balances
+  with deductions and holds (24bg). Headline test: 938,680.94 in, 908,430.94
+  + 25,300.00 + 4,950.00 out.
+- Paid file (Appendix B, two clearing steps): `salary-file-release`
+  (2110 to 1090, series PF) and `statement-match` (1090 to 1010 in books
+  mode, 1095 in sub-ledger mode, series BM) are engine posting rules
+  (`clearing.ts`), seeded per entity beside the pay-run rules, allowed by
+  migration 2041 (event lists and the built-in guard). The API queues a
+  step with `ledger/file-clearing.ts` (amount in fils, one entity, never
+  a person). The web posting matrix now reads the same rules, so the
+  demo and the API cannot differ. A file with returned lines clears only
+  the paid amount; the returned part stays in 2110.
+  NOT wired: nothing in the API calls the step yet, because the API has
+  no file lifecycle (issue, submit, result) and no statement match; spec
+  10.1 records that. The step is ready for it.
+- Closes: a month moves only when the close checklist has no blocking
+  item (`close-gate.ts`); the refusal names item and count, never an
+  amount.
+- Entity: a pay run approval with more than one active ledger entity is
+  refused by name (`PAYROLL_ENTITY_AMBIGUOUS`); one entity queues the
+  entry; none queues nothing; `backfillPayRunPosting` queues a run
+  approved before, once.
+- Bills: a line with undecided tax (`UND`) never goes forward; off-rate
+  VAT needs a reason, which the second person signs with in view; a
+  manual reversal of a bill's journal marks the bill `reversed` (it can
+  no longer enter a payment proposal; a bill in a live proposal blocks
+  the reversal).
+- Payables in the demo ledger: booked bills and paid proposals post one
+  journal each (series AP), balanced and placed in an open month.
+- Bank detail changes of a supplier: asked by one person, signed by a
+  different one (web reducer and the API's spine both refuse the same
+  person; the maker ids are in the spine facts).
+- Finance seat: totals and the journals without person pay; a journal
+  with a pay account line stays masked without `view-pay-cost` (the
+  clearing journals touch 2110, so they are masked for that seat).
