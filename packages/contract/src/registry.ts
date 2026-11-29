@@ -8,6 +8,7 @@ import { ApiErrorBody } from "./errors";
 import { CHANNEL_SCHEMAS } from "./registry-channels";
 import { DOCUMENT_SCHEMAS } from "./registry-documents";
 import { EXPENSE_SCHEMAS } from "./registry-expenses";
+import { LEDGER_SCHEMAS } from "./registry-ledger";
 import * as leave from "./leave";
 import * as lists from "./lists";
 import * as payroll from "./payroll";
@@ -49,6 +50,7 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...EXPENSE_SCHEMAS,
   ...CHANNEL_SCHEMAS,
   ...DOCUMENT_SCHEMAS,
+  ...LEDGER_SCHEMAS,
 };
 
 function pick(

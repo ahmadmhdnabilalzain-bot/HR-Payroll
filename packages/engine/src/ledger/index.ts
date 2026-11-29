@@ -3,3 +3,4 @@ export * from "./journal";
 export * from "./money";
 export * from "./periods";
 export * from "./treatment";
+export * from "./rules";

@@ -107,7 +107,50 @@ export async function verifyEntityChain(tx: Db, companyId: string,
   if (headSeq !== seq || (head !== undefined && head.hash !== prev)) {
     return { ok: false, checked, firstBadSeq: checked + 1 };
   }
+  const anchor = await badAnchor(tx, companyId, entityId);
+  if (anchor !== null) {
+    return { ok: false, checked, firstBadSeq: Math.max(1, anchor) };
+  }
   return { ok: true, checked, firstBadSeq: null };
+}
+
+interface AnchorRow {
+  chain_seq: bigint;
+  head_hash: string;
+  audit_seq: bigint;
+  audit_hash: string;
+  journal_hash: string | null;
+  audit_row_hash: string | null;
+  audit_data: Record<string, unknown> | null;
+}
+
+/**
+ * Reads every daily anchor back: the journal at the anchored position
+ * still has the anchored hash, and the audit event still carries the
+ * same head and its recorded hash. Returns the first bad position.
+ */
+async function badAnchor(tx: Db, companyId: string, entityId: string)
+  : Promise<number | null> {
+  const rows = await tx.query<AnchorRow>(
+    `SELECT a.chain_seq, a.head_hash, a.audit_seq, a.audit_hash,
+       (SELECT j.hash FROM journals j WHERE j.company_id = a.company_id
+          AND j.entity_id = a.entity_id AND j.chain_seq = a.chain_seq)
+         AS journal_hash,
+       (SELECT e.hash FROM audit_events e WHERE e.company_id = a.company_id
+          AND e.seq = a.audit_seq) AS audit_row_hash,
+       (SELECT e.data FROM audit_events e WHERE e.company_id = a.company_id
+          AND e.seq = a.audit_seq) AS audit_data
+     FROM ledger_anchors a WHERE a.company_id = $1 AND a.entity_id = $2
+     ORDER BY a.anchor_date`, [companyId, entityId]);
+  for (const a of rows) {
+    const seq = Number(a.chain_seq);
+    const here = seq === 0 ? GENESIS_HASH : a.journal_hash;
+    const d = a.audit_data;
+    if (here !== a.head_hash || a.audit_row_hash !== a.audit_hash ||
+      d === null || d.ledgerHeadHash !== a.head_hash ||
+      d.ledgerHeadSeq !== seq) return seq;
+  }
+  return null;
 }
 
 /** The same, for every entity of the company; the first failure wins. */

@@ -12,6 +12,8 @@ export interface ActionIn {
   action: FinanceAction;
   userId: string;
   contentHash?: string | null;
+  /** On a post row: the journal it booked (1806 ties people to it). */
+  journalId?: string | null;
   at: string;
   newId: () => string;
 }
@@ -63,8 +65,9 @@ export async function logAction(tx: Db, a: ActionIn): Promise<void> {
   refuse(a, await actionsOn(tx, a.companyId, a.subjectType, a.subjectId));
   await tx.query(
     `INSERT INTO finance_actions (id, company_id, entity_id, subject_type,
-       subject_id, action, user_id, bound_hash, at)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+       subject_id, action, user_id, bound_hash, at, journal_id)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
     [a.newId(), a.companyId, a.entityId, a.subjectType, a.subjectId,
-      a.action, a.userId, a.contentHash ?? null, a.at]);
+      a.action, a.userId, a.contentHash ?? null, a.at,
+      a.journalId ?? null]);
 }

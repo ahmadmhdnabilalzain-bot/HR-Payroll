@@ -10,7 +10,7 @@ import {
   type ManualContent,
 } from "../../src/ledger/entry";
 import { verifyLedger } from "../../src/ledger/integrity";
-import { closePeriod } from "../../src/ledger/periods";
+import { closeMonth } from "./close";
 import {
   requestLockException,
   signOffLockException,
@@ -31,6 +31,7 @@ export function matrixCases(open: () => Promise<DbPair>): void {
   let w: ControlWorld;
   let svc: Person;
   let fin: Person;
+  let fin2: Person;
   let maker: Person;
   let checker: Person;
   let poster: Person;
@@ -42,12 +43,8 @@ export function matrixCases(open: () => Promise<DbPair>): void {
       entryDate: date, ...over };
   };
   const lockMonth = async (month: string, to: "soft-closed" | "closed") => {
-    await fin.as((tx, p, s) => closePeriod(tx, p, s, month, "soft-closed"),
-      { mfa: true });
-    if (to === "closed") {
-      await fin.as((tx, p, s) => closePeriod(tx, p, s, month, "closed"),
-        { mfa: true });
-    }
+    await closeMonth(fin, fin2, month, "soft-closed");
+    if (to === "closed") await closeMonth(fin, fin2, month, "closed");
   };
   const system = (date: string) => svc.as((tx, p, s) =>
     postSystemJournal(tx, p, s, body(date)));
@@ -69,6 +66,8 @@ export function matrixCases(open: () => Promise<DbPair>): void {
     w = await openControlWorld(open);
     svc = await w.person("worker", "hr", "service");
     fin = await w.person("fin");
+    fin2 = await w.person("fin2");
+    await w.give(fin2, "close-period");
     maker = await w.person("maker");
     checker = await w.person("checker");
     poster = await w.person("poster");
@@ -251,7 +250,7 @@ export function matrixCases(open: () => Promise<DbPair>): void {
            tx_id, chain_seq, prev_hash, hash, created_at)
          VALUES ($1, $2, $3, 'RX', $4, '2026-03-10', '2026-03-10', 2026, 3,
            'system', 'test-event', $5, $6, 2, 5, 0, $4, $7, $7, $8)`,
-        [id, COMPANY_A, w.entityId, o.seq, o.source ?? "x", w.owner.id,
+        [id, COMPANY_A, w.entityId, o.seq, o.source ?? "x", svc.id,
           "8".repeat(64), o.createdAt ?? AT]);
       await tx.query(
         `INSERT INTO journal_lines (company_id, journal_id, entity_id,

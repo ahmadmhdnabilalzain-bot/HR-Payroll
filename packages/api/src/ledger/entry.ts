@@ -50,7 +50,8 @@ function entityOf(c: ManualContent): string {
   return c.kind === "entry" ? c.journal.entityId : c.entityId;
 }
 
-async function place(tx: Db, p: Principal, s: Stamp, kind: PlacementKind,
+export async function place(tx: Db, p: Principal, s: Stamp,
+  kind: PlacementKind,
   date: string, subjectRef: string): Promise<{ postingDate: string;
   originalPeriod: string | null; exceptionId: string | null }> {
   const key = periodOf(date);
@@ -74,7 +75,8 @@ async function place(tx: Db, p: Principal, s: Stamp, kind: PlacementKind,
  * is tagged with the month it belonged to.
  */
 export async function postSystemJournal(tx: Db, p: Principal, s: Stamp,
-  j: EntryBody, key?: CompanyKey): Promise<PostedJournal> {
+  j: EntryBody, key?: CompanyKey, people?: { preparedBy: string;
+    signedOffBy: string }): Promise<PostedJournal> {
   if (!p.isService) {
     throw new CodedError("NOT_SERVICE_USER",
       "Only the posting worker posts a system journal");
@@ -86,7 +88,7 @@ export async function postSystemJournal(tx: Db, p: Principal, s: Stamp,
   const at = await place(tx, p, s, "system", j.entryDate, "-");
   const posted = await insertJournal(tx, writer(p, s, key), { ...j,
     origin: "system", postingDate: at.postingDate,
-    originalPeriod: at.originalPeriod });
+    originalPeriod: at.originalPeriod, ...(people ?? {}) });
   if (at.exceptionId !== null) {
     await useException(tx, p, s, at.exceptionId, posted.id);
   }
@@ -199,6 +201,7 @@ export async function postManual(tx: Db, p: Principal, s: Stamp,
   }
   await logAction(tx, { companyId: p.companyId, entityId: p.entityId,
     subjectType: SUBJECT, subjectId: ticket, action: "post",
-    userId: p.userId, contentHash: hash, at: s.at, newId: s.newId });
+    userId: p.userId, contentHash: hash, journalId: posted.id, at: s.at,
+    newId: s.newId });
   return posted;
 }

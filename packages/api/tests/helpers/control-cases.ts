@@ -7,8 +7,10 @@ import {
   signOffGrant,
 } from "../../src/ledger/grants";
 import {
-  closePeriod,
-} from "../../src/ledger/periods";
+  approvePeriodClose,
+  requestPeriodClose,
+} from "../../src/ledger/period-close";
+import { closeMonth } from "./close";
 import {
   declineLockException,
   requestLockException,
@@ -119,8 +121,39 @@ export function controlCases(open: () => Promise<DbPair>): void {
            VALUES (gen_random_uuid(), $1, $2, $3, 'post', 'active',
              '2027-01-01T00:00:00Z', $4, $5)`,
           [COMPANY_A, w.entityId, clerk.id, w.owner.id, AT])))
-          .rejects.toThrow(/check constraint/);
+          .rejects.toThrow(/starts as proposed/);
       });
+
+    it("a raw insert of an active grant or a signed-off exception is "
+      + "refused for the app role; the service path still works",
+    async () => {
+      const clerk = await w.person("clerk");
+      const second = await w.person("owner2", "owner");
+      const raw = (status: string) => w.owner.as((tx) => tx.query(
+        `INSERT INTO finance_grants (id, company_id, entity_id, user_id,
+           grant_name, status, expires_at, proposed_by, proposed_at,
+           decided_by, decided_at, step_up_checked)
+         VALUES (gen_random_uuid(), $1, $2, $3, 'post', $4,
+           '2027-01-01T00:00:00Z', $5, $6, $7, $6, true)`,
+        [COMPANY_A, w.entityId, clerk.id, status, w.owner.id, AT,
+          second.id]));
+      await expect(raw("active")).rejects.toThrow(/starts as proposed/);
+      const exc = (extra: string) => w.owner.as((tx) => tx.query(
+        `INSERT INTO lock_exceptions (id, company_id, entity_id, kind,
+           period_year, period_month, subject_ref, reason, expires_at,
+           requested_by, requested_at, ${extra})
+         VALUES (gen_random_uuid(), $1, $2, 'reopen', 2026, 3, '2026-03',
+           'r', '2026-06-01T00:00:00Z', $3, $4, 'signed-off', $5, $4,
+           true)`, [COMPANY_A, w.entityId, w.owner.id, AT, second.id]));
+      await expect(exc("status, decided_by, decided_at, step_up_checked"))
+        .rejects.toThrow(/starts as requested/);
+      const id = await w.owner.as((tx, p, s) => proposeGrant(tx, p, s,
+        { userId: clerk.id, grant: "prepare", expiresAt: LATER }));
+      await second.as((tx, p, s) => signOffGrant(tx, p, s, id),
+        { mfa: true });
+      expect(await clerk.as(async (_t, p) => p.grants.has("prepare")))
+        .toBe(true);
+    });
   });
 
   describe("the segregation-of-duties log", () => {
@@ -158,39 +191,55 @@ export function controlCases(open: () => Promise<DbPair>): void {
   });
 
   describe("period locks", () => {
-    it("close needs the grant and a step-up session, one step at a time",
-      async () => {
-        const fin = await w.person("fin");
-        const close = (to: "soft-closed" | "closed", mfa = true) =>
-          fin.as((tx, p, s) => closePeriod(tx, p, s, "2026-03", to), { mfa });
-        await expect(close("soft-closed")).rejects.toThrow(
-          code("GRANT_REQUIRED"));
-        await w.give(fin, "close-period");
-        await expect(close("soft-closed", false)).rejects.toThrow(
-          code("MFA_REQUIRED"));
-        await expect(close("closed")).rejects.toThrow(code("PERIOD_MOVE"));
-        await close("soft-closed");
-        await close("closed");
-        await expect(close("soft-closed")).rejects.toThrow(
-          code("PERIOD_MOVE"));
-        const [r] = await w.admin.query<{ status: string }>(
-          "SELECT status FROM ledger_periods WHERE month = 3");
-        expect(r!.status).toBe("closed");
-      });
+    it("a close is asked by one holder and approved by another, "
+      + "stepped up, one step at a time", async () => {
+      const fin = await w.person("fin");
+      const fin2 = await w.person("fin2");
+      const ask = (to: "soft-closed" | "closed") => fin.as((tx, p, s) =>
+        requestPeriodClose(tx, p, s, "2026-03", to));
+      await expect(ask("soft-closed")).rejects.toThrow(
+        code("GRANT_REQUIRED"));
+      await w.give(fin, "close-period");
+      await w.give(fin2, "close-period");
+      await expect(ask("closed")).rejects.toThrow(code("PERIOD_MOVE"));
+      const id = await ask("soft-closed");
+      const approve = (who: typeof fin, mfa: boolean) => who.as(
+        (tx, p, s) => approvePeriodClose(tx, p, s, id), { mfa });
+      await expect(approve(fin, true)).rejects.toThrow(code("SOD_REFUSED"));
+      await expect(approve(fin2, false)).rejects.toThrow(
+        code("MFA_REQUIRED"));
+      await approve(fin2, true);
+      await closeMonth(fin, fin2, "2026-03", "closed");
+      await expect(ask("soft-closed")).rejects.toThrow(code("PERIOD_MOVE"));
+      const [r] = await w.admin.query<{ status: string }>(
+        "SELECT status FROM ledger_periods WHERE month = 3");
+      expect(r!.status).toBe("closed");
+    });
+
+    it("the database refuses a move with no approved request", async () => {
+      const fin = await w.person("fin");
+      await w.give(fin, "close-period");
+      await expect(w.owner.as((tx) => tx.query(
+        `INSERT INTO ledger_periods (company_id, entity_id, year, month,
+           status, changed_by, changed_at)
+         VALUES ($1, $2, 2026, 3, 'soft-closed', $3, $4)`,
+        [COMPANY_A, w.entityId, w.owner.id, AT])))
+        .rejects.toThrow(/signed-off request from two people/);
+    });
 
     it("the database keeps closed final and gates a reopen", async () => {
       const fin = await w.person("fin");
+      const fin2 = await w.person("fin2");
       await w.give(fin, "close-period");
-      await fin.as((tx, p, s) => closePeriod(tx, p, s, "2026-03",
-        "soft-closed"), { mfa: true });
+      await w.give(fin2, "close-period");
+      await closeMonth(fin, fin2, "2026-03", "soft-closed");
       const upd = (to: string, reason: string | null) => w.owner.as(
         (tx) => tx.query(
           `UPDATE ledger_periods SET status = $1, reason = $2
            WHERE month = 3`, [to, reason]));
       await expect(upd("open", "because")).rejects.toThrow(
         /signed-off lock exception/);
-      await fin.as((tx, p, s) => closePeriod(tx, p, s, "2026-03",
-        "closed"), { mfa: true });
+      await closeMonth(fin, fin2, "2026-03", "closed");
       await expect(upd("open", "because")).rejects.toThrow(/final/);
     });
   });
@@ -201,8 +250,7 @@ export function controlCases(open: () => Promise<DbPair>): void {
       const b = await w.person("fin-b");
       await w.give(a, "close-period", "post");
       await w.give(b, "close-period");
-      await a.as((tx, p, s) => closePeriod(tx, p, s, "2026-03",
-        "soft-closed"), { mfa: true });
+      await closeMonth(a, b, "2026-03", "soft-closed");
       return { a, b };
     };
     const reopen = (who: Awaited<ReturnType<typeof setup>>["a"]) =>
@@ -230,9 +278,8 @@ export function controlCases(open: () => Promise<DbPair>): void {
 
     it("a closed month cannot be reopened; an open one needs no exception",
       async () => {
-        const { a } = await setup();
-        await a.as((tx, p, s) => closePeriod(tx, p, s, "2026-03", "closed"),
-          { mfa: true });
+        const { a, b } = await setup();
+        await closeMonth(a, b, "2026-03", "closed");
         await expect(reopen(a)).rejects.toThrow(
           code("PERIOD_NOT_REOPENABLE"));
         await expect(a.as((tx, p, s) => requestLockException(tx, p, s,

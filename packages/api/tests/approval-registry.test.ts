@@ -51,7 +51,8 @@ describe("approval subject registry", () => {
       expect(SUBJECT_REGISTRY.map((r) => r.type), h.type)
         .toContain(h.type);
     }
-    expect(DEFAULT_SUBJECTS.map((h) => h.type)).toEqual(["expense-claim"]);
+    expect(DEFAULT_SUBJECTS.map((h) => h.type)).toEqual(["expense-claim",
+      "journal", "period-close"]);
   });
 
   it("the expense claim keeps its claimant and amount tiers", () => {

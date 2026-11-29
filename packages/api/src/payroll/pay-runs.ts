@@ -19,6 +19,7 @@ import {
   pendingClaimCount,
   releaseClaims,
 } from "../expenses/run-claims";
+import { queuePayRunPosting } from "../ledger/payroll-events";
 import { sealerFor } from "../people/employees";
 import { reimbursementNoteFor, wpsRouteOf } from "../tenant/wps-route";
 import { diffSnapshots, lastApproved, type Change } from "./changes";
@@ -223,6 +224,10 @@ export async function approvePayRun(ctx: ReqCtx<unknown, unknown,
     action: "pay-run.approved", entityType: "pay-run", entityId: r.id,
     data: { year: r.year, month: r.month } });
   await markReimbursed(ctx, r.id, r.claim_count);
+  // The outbox row is written in this transaction, so it exists exactly
+  // when the approval does (finance slice A1b, spec 3.6).
+  await queuePayRunPosting(tx, deps, c, { id: r.id, year: r.year,
+    month: r.month, createdBy: r.created_by, approvedBy: ctx.user!.id }, at);
   await emitEvent(eventCtx(ctx), { type: "pay-run.approved",
     payRunId: r.id, period: { year: r.year, month: r.month } });
   return toPayRunIn(tx, await loadRun(tx, c, r.id));

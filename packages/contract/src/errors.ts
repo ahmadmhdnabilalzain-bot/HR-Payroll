@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { CHANNEL_ERROR_STATUS } from "./errors-channels";
+import { LEDGER_ERROR_STATUS } from "./errors-ledger";
 import { TIME_ERROR_STATUS } from "./errors-time";
 import { HR_ERROR_STATUS } from "./errors-hr";
 
@@ -124,6 +125,7 @@ export const ERROR_STATUS = {
   ...EXPENSE_ERROR_STATUS,
   ...CHANNEL_ERROR_STATUS,
   ...DOCUMENT_ERROR_STATUS,
+  ...LEDGER_ERROR_STATUS,
 } as const;
 
 export type ErrorCode = keyof typeof ERROR_STATUS;

@@ -5,12 +5,13 @@ import { DOCUMENT_ROUTES } from "./routes-documents";
 import { EXPENSE_ROUTES } from "./routes-expenses";
 import { HR_ROUTES } from "./routes-hr";
 import { PAY_ROUTES } from "./routes-pay";
+import { LEDGER_ROUTES } from "./routes-ledger";
 import { PEOPLE_ROUTES } from "./routes-people";
 import { LEAVE_ATTENDANCE_ROUTES, TIME_ROUTES } from "./routes-time";
 
 export type { Auth, Method, RouteDef } from "./route-def";
 export { CHANNEL_ROUTES } from "./routes-channels";
-export { DOCUMENT_ROUTES, HR_ROUTES };
+export { DOCUMENT_ROUTES, HR_ROUTES, LEDGER_ROUTES };
 export { LEAVE_ATTENDANCE_ROUTES, TIME_ROUTES } from "./routes-time";
 
 /** Plan 3's and Plan 6's routes. */
@@ -31,6 +32,7 @@ export const ROUTE_GROUPS: readonly (readonly RouteDef[])[] = [
   HR_ROUTES,
   DOCUMENT_ROUTES,
   TIME_ROUTES,
+  LEDGER_ROUTES,
   CHANNEL_ROUTES,
 ];
 

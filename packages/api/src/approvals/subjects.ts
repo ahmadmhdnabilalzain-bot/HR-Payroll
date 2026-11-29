@@ -33,14 +33,23 @@ export interface SubjectHandler {
   onClosed(ctx: ReqCtx, subjectId: string, outcome: Outcome): Promise<void>;
 }
 
+/** The subject a grant step is for: a grant is held per entity. */
+export interface SubjectRef {
+  type: string;
+  id: string;
+}
+
 /**
- * Who holds a finance grant now (users, in one company). The grant
- * table (`finance_grants`, 1805) arrives with slice A1a; until a
- * resolver is injected nobody holds a grant, so a grant step has no
- * eligible approver and the request is refused (422), never widened.
+ * Who holds a finance grant now (users, in one company). A grant is
+ * held on an entity, and a request has none of its own, so the spine
+ * passes the subject and the resolver finds the entity from it (the
+ * finance resolver reads it from the subject's row). Until a resolver
+ * is injected, or for a subject it does not know, nobody holds a
+ * grant, so a grant step has no eligible approver and the request is
+ * refused (422), never widened.
  */
 export type GrantHolders = (tx: Db, companyId: string,
-  grant: FinanceGrant) => Promise<string[]>;
+  grant: FinanceGrant, subject?: SubjectRef) => Promise<string[]>;
 
 export const noGrantHolders: GrantHolders = async () => [];
 
