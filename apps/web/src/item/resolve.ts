@@ -1,4 +1,5 @@
 import { registry } from "../kernel/registry";
+import { itemKindOn } from "../tenant/modules";
 import { mayView } from "./access";
 import type { ItemKind } from "./href";
 import type { Ctx, ItemModel } from "./types";
@@ -21,6 +22,8 @@ export type Found =
  * open that, it stays a plain notification.
  */
 export function resolveItem(c: Ctx, type: ItemKind, id: string): Found {
+  // An item of a module that is off for this tenant is not found.
+  if (!itemKindOn(type)) return { status: "missing" };
   const m = resolverOf(type)(c, id);
   if (m === null) return { status: "missing" };
   return mayView(c, m) ? { status: "ok", model: m }

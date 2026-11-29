@@ -1,7 +1,8 @@
 import type { DemoData } from "../../demo/data/types";
 import { formatDate } from "../../i18n/format";
 import type { Lang } from "../../i18n/types";
-import { wpsRequired } from "../../tenant/tenant";
+import { words, wps as wpsRoute, wpsShown }
+  from "../../tenant/tenant";
 import { sampleHolidayText } from "../structure/data";
 import { holidayDatesLoaded, ruleOf } from "./data";
 import type { GroupSpec, ItemSpec, PageSpec } from "./RuleSettings";
@@ -177,7 +178,7 @@ export function wpsPage(d: DemoData): PageSpec {
   const held = d.heldIds().length;
   // The due date, the late alert and the fine belong to the WPS route:
   // for any other route they are not shown (no due date is invented).
-  const wps = wpsRequired();
+  const wps = wpsShown();
   return { title: "Salary file settings",
     lede: "The settings of the monthly salary file" +
       `${wps ? " (the WPS file)" : ""}. The ` +
@@ -203,6 +204,18 @@ export function wpsPage(d: DemoData): PageSpec {
         { key: "wps:routing", label: "Bank routing code",
           value: "Looked up in a bundled table",
           help: "This bank's routing code is not in that table." }),
+      ...(wpsRoute() === "unconfirmed" ? [g("Salary file route",
+        { key: "wps:route", label: "Status", value: "Not confirmed",
+          help: "Whether the Wage Protection route applies to " +
+            `${words().theEmployer} is not confirmed. ` +
+            `${words().TheEmployer} decides. Keep the ministry's reply, ` +
+            "its date and its reference with the company records before " +
+            "switching the route off." },
+        { key: "wps:evidence", label: "Evidence reference",
+          value: "Not entered",
+          help: "Shown for information: the reference is kept with " +
+            "the company records." })]
+        : []),
       ...(wps ? [g("Dates",
         r(DL, "wpsDueDayOfNextMonth", "Salary due"),
         r(DL, "wpsLateAlertDayOfNextMonth", "Late alert from"),

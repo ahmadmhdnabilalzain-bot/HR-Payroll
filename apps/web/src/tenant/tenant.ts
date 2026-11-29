@@ -50,9 +50,15 @@ export const wordsAr = (): Words => tenantConfig().wordsAr;
 /** `required`, `excluded` or `unconfirmed` (spec 2.5). */
 export const wps = (): WpsState => tenantConfig().payroll.wps;
 
-/** True only when the salary file route is the WPS one: the wording,
- * the file label and the settings page show for no other value. */
+/** True only when the route is confirmed (`required`). */
 export const wpsRequired = (): boolean => wps() === "required";
+
+/** True unless the route is `excluded`. An `unconfirmed` tenant keeps
+ * the WPS file, its format label and its dates, beside a plain note
+ * that the route is not confirmed (register SP01): the product never
+ * says which value is lawful, and a client switches to `excluded` only
+ * with evidence. */
+export const wpsShown = (): boolean => wps() !== "excluded";
 
 /** Words for `t()` and for code: the tenant's, as `{name}` variables,
  * in the language of the text they fill. */

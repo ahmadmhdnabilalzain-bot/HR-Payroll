@@ -16,9 +16,6 @@ import { num, writePdf, type PageOut } from "./writer";
  * are known). Ink and greys only.
  */
 
-const COMPANY = LETTERHEAD.name;
-const ADDRESS = LETTERHEAD.address;
-const FOOT = LETTERHEAD.foot;
 
 const A4: [number, number] = [595.28, 841.89];
 const MARGIN = 56.69; // 20 mm
@@ -168,12 +165,13 @@ function letterhead(c: Ctx): void {
   const top = p.h - MARGIN;
   const right = c.left + c.width;
   logo(p, c.left, top - 30, 30);
-  p.text({ x: c.left + 40, y: top - 13, text: COMPANY, size: 15,
+  p.text({ x: c.left + 40, y: top - 13, text: LETTERHEAD.name, size: 15,
     face: "bold", gray: INK });
   p.text({ x: c.left + 40, y: top - 26, text: LETTERHEAD.tagline,
     size: 8, face: "regular", gray: GREY });
-  ADDRESS.forEach((line, i) => p.textEnd({ x: right, y: top - 5 - i * 9.5,
-    text: line, size: 7.5, face: "regular", gray: GREY }));
+  LETTERHEAD.address.forEach((line, i) => p.textEnd({ x: right,
+    y: top - 5 - i * 9.5, text: line, size: 7.5, face: "regular",
+    gray: GREY }));
   p.line(c.left, top - 44, right, top - 44, 0.6, RULE * 0.9);
   c.y = top - 66;
 }
@@ -183,7 +181,7 @@ function runningHead(c: Ctx): void {
   const top = p.h - MARGIN;
   const right = c.left + c.width;
   logo(p, c.left, top - 12, 12);
-  p.text({ x: c.left + 18, y: top - 9, text: COMPANY, size: 9,
+  p.text({ x: c.left + 18, y: top - 9, text: LETTERHEAD.name, size: 9,
     face: "bold", gray: INK });
   p.textEnd({ x: right, y: top - 9, text: s(c, c.doc.title), size: 8,
     face: "regular", gray: GREY });
@@ -436,7 +434,7 @@ function footers(c: Ctx): void {
     const right = c.left + c.width;
     const y = MARGIN - 14;
     p.line(c.left, MARGIN + 2, right, MARGIN + 2, 0.5, RULE);
-    p.text({ x: c.left, y, text: FOOT, size: 7.5, face: "bold",
+    p.text({ x: c.left, y, text: LETTERHEAD.foot, size: 7.5, face: "bold",
       gray: GREY });
     const mid = `${c.reference}  ·  Verification code ${c.code}`;
     p.text({ x: c.left + (c.width - widthOf(mid, 7.5, "regular")) / 2, y,

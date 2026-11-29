@@ -214,9 +214,13 @@ link.
   label, no WPS calendar entry; the file is a salary payment file in the payroll
   bank's own format)
 - `unconfirmed` (Source: insurer default; whether an insurer is a "financial
-  institution" is open (Q25, I11); Product behaviour: same screens as
-  `excluded`; Setup shows one card "Counsel to confirm" with the question; no
-  claim either way)
+  institution" is open (Q25, I11; register SP01); Product behaviour: the
+  register governs (24t, no counsel step): the WPS file, the SIF label and
+  the due-date settings stay, beside a plain "not confirmed, the company
+  decides" line on the Pay step and a Setup group with the status and an
+  evidence reference (ministry reply, date, reference); an exclusion needs that
+  evidence; no claim either way. This replaces the earlier text "same screens
+  as `excluded`" and "Counsel to confirm")
 
 `payroll.wageDueDate` is also `applies | unconfirmed` because the
 research (Q1) does not say whether the first-of-month due date binds an
@@ -980,8 +984,9 @@ Four demo tenants, all fictional, each produced from a pack (3.5):
 
 ### 8.1 Forbidden and required words
 
-- Najma (Forbidden anywhere: `Zarqan`, `زرقان`, `\b[Tt]he bank('s)?\b`, `Wage
-  Protection`, `\bWPS\b`, `\bSIF\b`, `wps-salary`, Teller, "Corporate banking",
+- Najma (Forbidden anywhere: `Zarqan`, `زرقان`, `\b[Tt]he bank('s)?\b`
+  (the WPS words are NOT forbidden for Najma while its route is `unconfirmed`,
+  register SP01; they must come with "not confirmed"), `wps-salary`, Teller, "Corporate banking",
   "Retail and branches", Khalidiya, "Al Ain branch", "Branch manager", "Core
   banking"; Required somewhere: `Najma Demo Insurance`, "the insurer", "payroll
   bank", the regulated-role register)
@@ -1117,3 +1122,40 @@ Not built: step 2 beyond the Zarqan pack (no Najma, Mirsal or Dana pack),
 steps 4 to 7 (seed generators, words migration, module flags), step 9 outside
 the web (engine, API, `Company.wps` nullable), step 12 (apply, rollback,
 review, sandbox services), the route sweep of 4.2 c, the JSON Schema file.
+
+### 11.1 Build status, insurer as the second tenant (29 Nov 2026)
+
+Built: module flags (step 7): `enabled(moduleId)` in `apps/web/src/tenant/
+modules.ts`; the registry names the owner of each area, section and item kind
+and filters its note, task, tail-note and Home-tile providers on request (it
+is never filtered itself, so a hidden module keeps its data); `isReachable`
+(panel, bar, palette, "go to", Reports list), the inbox, the Home boards, the
+views ("not on for your company" page) and the item resolver read it. A module
+adds a Home tile with `tiles` and a report line with `Area.blurb`, with no
+shared edit. Test T9 and the three-tenant test are in
+`tests/unit/module-flags.test.ts` and `tests/unit/tenants-three.test.tsx`.
+
+Packs (step 2, part): `najma` (insurer: its words, `unconfirmed` route, two
+modules on, five sample regulated roles) and `mirsal` (SME, construction,
+route `required`); the insurer layer turns on `commissions` and
+`regulated-roles`; the bank layer and the Zarqan pack are unchanged. The PDF
+letterhead reads the tenant's identity (step 3, part).
+
+Modules (insurer only, `sectors: ["insurer"]`): `commissions` (agent and
+broker statements, cancelled policies that give commission back, a report;
+register IN01) and `regulated-roles` (register of listed roles with the fact
+of a record, sign-off as complete as entered, a report; register IN02). Each
+adds one state slice, one item kind, one section, a Home tile and its own
+audit lines; one setting, `commissions.clawbackWindowDays`.
+
+Decided (register governs over this spec, 24t): the `unconfirmed` route keeps
+the WPS file and its label (see 2.5); the Najma forbidden list no longer
+holds the WPS words (8.1).
+
+Not built: steps 4 and 5 (Najma and Mirsal still render the bank roster, the
+company name inside demo data and the bank's department names; the three-tenant
+test proves words, modules, wording and figures, not a different workforce);
+the regulated-role record is not yet a kind in the expiry feed; the leak scan
+(`e2e/leak-scan.spec.ts`) walks the default tenant only, so the insurer
+routes need a `?tenant=najma` pass; Setup has no editor for `regulated.roles`
+or the commission settings (they come from the pack).

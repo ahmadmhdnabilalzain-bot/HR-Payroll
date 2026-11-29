@@ -1,6 +1,6 @@
 import { ar } from "./ar";
 import { en, type EnCatalog } from "./en";
-import { wordVars, wpsRequired } from "../tenant/tenant";
+import { wordVars, wpsShown } from "../tenant/tenant";
 import type { Lang } from "./types";
 
 type Value = string | Readonly<Record<string, string>>;
@@ -63,7 +63,7 @@ export function createT(lang: Lang): T {
 export function errorText(e: { code: string }, t: T): string {
   // The salary-file settings error names the WPS route only for a
   // tenant on that route; for any other it says it in plain words.
-  if (e.code === "COMPANY_WPS_SETTINGS_MISSING" && !wpsRequired()) {
+  if (e.code === "COMPANY_WPS_SETTINGS_MISSING" && !wpsShown()) {
     return t("errors.COMPANY_SALARY_FILE_SETTINGS_MISSING");
   }
   const key = `errors.${e.code}`;

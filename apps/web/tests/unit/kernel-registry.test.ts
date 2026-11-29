@@ -33,27 +33,58 @@ interface Today {
 const today: Today = JSON.parse(readWeb(
   "tests/unit/fixtures/today-set.json"));
 
+/**
+ * What modules added after the registry landed (the insurer's two).
+ * Append-only: the checks below strip exactly these and compare what is
+ * left with today's lists, and the new entries must come last.
+ */
+const ADDED = {
+  areas: ["commissions.statements", "commissions.clawbacks",
+    "commissions.report", "regroles.register", "regroles.report"],
+  sections: ["commissions", "regulated-roles"],
+  itemKinds: ["agent-statement", "regulated-role"],
+  fixKinds: ["commissions", "regrole"],
+  reducers: ["agentcom-prepare", "agentcom-unprepare", "agentcom-decide",
+    "agentcom-undecide", "agentcom-book", "agentcom-unbook",
+    "regrole-signoff", "regrole-unsign"],
+  stateKeys: ["agentMonths", "regRoleSignoffs"],
+  slices: 2,
+};
+
+/** `list` without the added entries, proving they sit at its end. */
+function untilAdded<T>(list: readonly T[], added: readonly T[]): T[] {
+  const tail = list.slice(list.length - added.length);
+  expect(tail).toEqual(added);
+  return list.slice(0, list.length - added.length);
+}
+
 const MODULES = filesUnder("src", [".ts"])
   .filter((f) => f.endsWith("/module.ts"));
 
 describe("the registry equals today's lists", () => {
   it("areas: same ids, same order", () => {
-    expect(ALL_AREAS.map((a) => [a.id, a.section, a.group]))
+    const all = ALL_AREAS.map((a) => [a.id, a.section, a.group]);
+    expect(all.slice(all.length - ADDED.areas.length).map((a) => a[0]))
+      .toEqual(ADDED.areas);
+    expect(all.slice(0, all.length - ADDED.areas.length))
       .toEqual(today.areas);
   });
 
   it("sections, in the same order", () => {
-    expect([...SECTIONS]).toEqual(today.sections);
+    expect(untilAdded([...SECTIONS], ADDED.sections as never[]))
+      .toEqual(today.sections);
   });
 
   it("views: the same sections have a view", () => {
-    expect(Object.keys(VIEWS).sort()).toEqual([...today.views].sort());
+    expect(Object.keys(VIEWS).sort()).toEqual([...today.views,
+      ...ADDED.sections].sort());
   });
 
   it("item kinds, in the same order, each with a resolver", () => {
-    expect([...ITEM_TYPES]).toEqual(today.itemTypes);
+    expect(untilAdded([...ITEM_TYPES], ADDED.itemKinds as never[]))
+      .toEqual(today.itemTypes);
     expect(Object.keys(registry().resolvers()).sort())
-      .toEqual([...today.itemTypes].sort());
+      .toEqual([...today.itemTypes, ...ADDED.itemKinds].sort());
   });
 
   it("fix kinds: the core ones and the modules' own", () => {
@@ -63,15 +94,17 @@ describe("the registry equals today's lists", () => {
         kinds.add(m[1] ?? "");
       }
     }
-    expect([...kinds].sort()).toEqual([...today.fixKinds].sort());
+    expect([...kinds].sort()).toEqual([...today.fixKinds,
+      ...ADDED.fixKinds].sort());
     const panels = Object.keys(ui().fixes()).sort();
-    expect(panels).toEqual(["fleet", "intel", "okr", "rec", "shift"]);
+    expect(panels).toEqual(["commissions", "fleet", "intel", "okr", "rec",
+      "regrole", "shift"]);
   });
 
   it("reducers: every action type has the same reducer grouping", () => {
     const reg = registry().slices();
     expect([...reg.reducers.keys()].sort())
-      .toEqual(Object.keys(today.reducers).sort());
+      .toEqual([...Object.keys(today.reducers), ...ADDED.reducers].sort());
     const group = (pairs: [string, string][]): string[] => {
       const by = new Map<string, string[]>();
       for (const [type, who] of pairs) {
@@ -79,17 +112,20 @@ describe("the registry equals today's lists", () => {
       }
       return [...by.values()].map((v) => v.sort().join(",")).sort();
     };
-    expect(group([...reg.reducers].map(([t, s]) => [t, s.id])))
+    const old = [...reg.reducers].filter(([t]) =>
+      !ADDED.reducers.includes(t));
+    expect(group(old.map(([t, s]) => [t, s.id])))
       .toEqual(group(Object.entries(today.reducers)));
-    expect(reg.list).toHaveLength(50);
+    expect(reg.list).toHaveLength(50 + ADDED.slices);
   });
 
   it("the start state is the same", () => {
-    expect(Object.keys(INITIAL).sort()).toEqual([...today.initialKeys]
-      .sort());
+    expect(Object.keys(INITIAL).sort()).toEqual([...today.initialKeys,
+      ...ADDED.stateKeys].sort());
     const now = JSON.parse(JSON.stringify(INITIAL)) as Record<string,
       unknown>;
-    const hashes = Object.fromEntries(Object.entries(now).map(([k, v]) =>
+    const hashes = Object.fromEntries(Object.entries(now).filter(([k]) =>
+      !ADDED.stateKeys.includes(k)).map(([k, v]) =>
       [k, sha256(canonical(v)).slice(0, 40)]));
     expect(hashes).toEqual(today.initial);
   });
@@ -108,7 +144,8 @@ describe("the registry equals today's lists", () => {
     // The appraisal writer also took the four request-chain types the
     // old fallback (`appr-` prefix) sent to it; they write nothing.
     const extra = [...all].filter((c) => !today.auditCases.includes(c));
-    expect(extra.every((c) => c.startsWith("appr-"))).toBe(true);
+    expect(extra.every((c) => c.startsWith("appr-") ||
+      ADDED.reducers.includes(c))).toBe(true);
   });
 
   it("inbox: same providers, same order", () => {

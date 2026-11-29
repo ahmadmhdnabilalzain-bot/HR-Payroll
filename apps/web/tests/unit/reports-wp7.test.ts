@@ -65,7 +65,7 @@ describe("report catalogue and formats", () => {
     const live = ALL_AREAS.filter((a) => a.section === "reports" &&
       a.status === "live" && a.id !== "reports.all");
     expect(live.length).toBeGreaterThanOrEqual(13);
-    expect(live.filter((a) => (BLURB[a.id] ?? "") === "")
+    expect(live.filter((a) => (BLURB[a.id] ?? a.blurb ?? "") === "")
       .map((a) => a.id)).toEqual([]);
   });
 

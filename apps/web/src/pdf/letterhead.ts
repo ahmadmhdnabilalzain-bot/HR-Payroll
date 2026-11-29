@@ -1,14 +1,20 @@
+import { tenantConfig } from "../tenant/tenant";
+
 /**
- * The one demo letterhead, shared by every PDF (all of it fictional).
- * The layout draws the mark, the name, the tagline and the address
- * block from here; nothing else holds these words.
+ * The letterhead shared by every PDF: the tenant's own name, tagline,
+ * address and page foot (spec 2.1, `identity`), read when a file is
+ * made, so one build serves every tenant. The layout draws the mark,
+ * the name, the tagline and the address block from here; nothing else
+ * holds these words. The demo tenants are all fictional.
  */
 export const LETTERHEAD = {
-  name: "Zarqan Demo Bank",
-  tagline: "Human resources and payroll",
-  address: ["Head office, Corniche Road West",
-    "P.O. Box 0000, Abu Dhabi", "United Arab Emirates",
-    "Tel +971 0 000 0000, a fictional company"],
+  get name(): string { return tenantConfig().identity.name; },
+  get tagline(): string {
+    return tenantConfig().identity.letterhead.tagline;
+  },
+  get address(): readonly string[] {
+    return tenantConfig().identity.address;
+  },
   /** The foot of every page. */
-  foot: "Fictional demo data",
-} as const;
+  get foot(): string { return tenantConfig().identity.letterhead.footer; },
+};

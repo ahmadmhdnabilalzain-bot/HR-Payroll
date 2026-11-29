@@ -5,7 +5,9 @@ import type { LayerInput } from "../src/merge";
  * route; it states no legal rule and no penalty figure. For the salary
  * file route the bank layer says `excluded` (the research reads the
  * labour ministry resolution as listing banks), the insurer layer says
- * `unconfirmed` (open question), the SME layer says `required`.
+ * `unconfirmed` (open question; the file and its format name stay until
+ * the company records evidence, register SP01), the SME layer says
+ * `required`.
  */
 export const SECTOR_BANK: LayerInput = {
   name: "sector",
@@ -39,13 +41,22 @@ export const SECTOR_INSURER: LayerInput = {
     words: {
       theEmployer: "the insurer", TheEmployer: "The insurer",
       payrollBank: "the payroll bank", ThePayrollBank: "The payroll bank",
-      site: "office", sites: "offices", fileFormat: "",
+      // The route is unconfirmed, not excluded: the file keeps its
+      // format name until the company records evidence (register SP01).
+      site: "office", sites: "offices", fileFormat: "SIF",
     },
     wordsAr: {
       theEmployer: "شركة التأمين", TheEmployer: "شركة التأمين",
-      site: "مكتب", sites: "مكاتب",
+      site: "مكتب", sites: "مكاتب", fileFormat: "SIF",
     },
     payroll: { wps: "unconfirmed", wageDueDate: "unconfirmed" },
+    // The modules this sector turns on (spec 7.4, ledger 24q rule 5):
+    // the agents and brokers commission register and the regulated
+    // role register. Both are record-keeping only (register IN01, IN02).
+    modules: {
+      commissions: { enabled: true, flags: {}, settings: {} },
+      "regulated-roles": { enabled: true, flags: {}, settings: {} },
+    },
     regulated: { enabled: true },
   },
 };

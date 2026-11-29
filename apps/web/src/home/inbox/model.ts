@@ -12,6 +12,7 @@ import { canSee, personFor } from "../../demo/time-off";
 import { areasFor, mayOpen, routeOf } from "../../nav/registry";
 import type { AreaRoute, NavCtx } from "../../nav/types";
 import { registry } from "../../kernel/registry";
+import { enabled } from "../../tenant/modules";
 import { assignedInbox } from "../../tasks/model";
 import { seatOf } from "../../nav/seats";
 
@@ -253,7 +254,7 @@ export function inboxTasks(d: DemoData, s: DemoState): InboxTask[] {
       ...itemLink(t, c, hrefOf("home", "tasks")) };
   });
   // Hiring tasks open the request itself and close when it moves on.
-  const hiring = registry().tasks().flatMap((p) => p.provide(d, s))
+  const hiring = registry().tasks(enabled).flatMap((p) => p.provide(d, s))
     .map((t): InboxTask => {
     const doneHere = s.tasksDone.includes(t.id);
     return { ...t, done: doneHere, doneHere, tone: doneHere ? "done"
@@ -283,7 +284,7 @@ export function inboxNotes(d: DemoData, s: DemoState): InboxNote[] {
   const run = runApprovalId(d);
   const held = approvalBlockedBy(d, s).length > 0;
   // Modules add their own rows (kernel/define.ts `notes`, `tasks`).
-  const rows = (place: "lead" | "main") => registry().notes()
+  const rows = (place: "lead" | "main") => registry().notes(enabled)
     .filter((p) => p.place === place).flatMap((p) => p.provide(d, s))
     .map((n): InboxNote => ({ ...n, via: null,
       unread: !s.notesRead.includes(n.id) }));
@@ -295,7 +296,8 @@ export function inboxNotes(d: DemoData, s: DemoState): InboxNote[] {
       !(n.source.kind === "approval" &&
         s.decided[n.source.id] !== undefined) }));
   const chats = rows("lead");
-  const tail = registry().tailNotes().flatMap((p) => p.provide(d, s));
+  const tail = registry().tailNotes(enabled)
+    .flatMap((p) => p.provide(d, s));
   // Newest first; a sort that keeps the data's own order on a tie.
   return [...chats, ...data, ...hiring, ...tail].sort((a, b) =>
     b.createdOn.iso.localeCompare(a.createdOn.iso));

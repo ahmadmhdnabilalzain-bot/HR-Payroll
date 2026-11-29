@@ -150,6 +150,9 @@ export const payrun = {
   /** For a tenant whose salary file route is WPS (payroll.wps). */
   paySubWps: "The salary file to upload to {payrollBank} under the Wage " +
     "Protection System.",
+  /** Said after the plain line when the route is not confirmed. */
+  routeNote: "Whether the Wage Protection System applies to " +
+    "{theEmployer} is not confirmed; {theEmployer} decides.",
   fileLabel: "Salary file",
   fileMeta: "{count} people · {bank} · dated {date}",
   downloaded: "Downloaded at {time}. Upload it to {bank}; the bank " +

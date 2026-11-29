@@ -6,6 +6,7 @@ import type {
   HomeTask,
 } from "../demo/data/home-types";
 import type { Action, DemoState } from "../demo/state";
+import type { Tile } from "../home/board/tiles";
 import type { InboxNote } from "../home/inbox/model";
 import type { Resolver } from "../item/types";
 import type { Area } from "../nav/types";
@@ -121,6 +122,14 @@ export interface TaskDef {
   provide(d: DemoData, s: DemoState): readonly TaskRow[];
 }
 
+/** A Home board tile a module adds (spec 2.7 rule 3): shown on the
+ * boards of the roles it names, only while the module is on. */
+export interface TileDef {
+  id: string;
+  boards: readonly ("hr" | "gm")[];
+  provide(d: DemoData, s: DemoState): Tile;
+}
+
 /** What a module adds to the app. */
 export interface ModuleDef extends ModuleManifest {
   /** Top-level route sections the module owns (`#/okr/...`). */
@@ -134,6 +143,7 @@ export interface ModuleDef extends ModuleManifest {
   notes?: () => readonly NoteDef[];
   tailNotes?: () => readonly TailNoteDef[];
   tasks?: () => readonly TaskDef[];
+  tiles?: () => readonly TileDef[];
 }
 
 export function defineModule<const M extends ModuleDef>(m: M): M {

@@ -140,6 +140,8 @@ export const payrun: ArOf<typeof en> = {
   paySub: "ملف الرواتب لرفعه إلى {payrollBank}.",
   paySubWps: "ملف الرواتب لرفعه إلى {payrollBank} ضمن نظام حماية " +
     "الأجور.",
+  routeNote: "لم يتأكد انطباق نظام حماية الأجور على {theEmployer}؛ " +
+    "و{theEmployer} هي التي تقرر.",
   fileLabel: "ملف الرواتب",
   fileMeta: "{count} موظف · {bank} · بتاريخ {date}",
   downloaded: "تم التنزيل في {time}. ارفعه إلى {bank}؛ " +
