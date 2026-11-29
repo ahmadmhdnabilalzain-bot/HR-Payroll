@@ -22,10 +22,10 @@ describe("boundaries", () => {
   });
 
   it("no-other-workspace-imports", () => {
+    const ok = new RegExp("^@payroll/(engine|wps|contract|demo-data|" +
+      "tenant|time-client/clock)$");
     const bad = filesImporting(/^@payroll\//).filter((f) =>
-      importsOf(f).some((i) => i.startsWith("@payroll/") &&
-        !/^@payroll\/(engine|wps|contract|demo-data|time-client\/clock)$/
-          .test(i)));
+      importsOf(f).some((i) => i.startsWith("@payroll/") && !ok.test(i)));
     expect(bad).toEqual([]);
   });
 
