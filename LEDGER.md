@@ -1114,3 +1114,24 @@ Queued, not started (machine has four cores; no more than about seven agents):
   or document-AI service, to be chosen with a data-protection check because the
   documents leave the bank's systems. Never present fixture output as general
   reading.
+
+### 24b. Standing principle (owner, 29 Nov): extremely advanced, least manual work
+
+Every screen and flow is judged by how much typing, choosing and chasing it
+removes. Rules for every builder, binding like the verdict list:
+1. Nothing is typed that the system knows (details, dates, who signs,
+   amounts from the pay run); drop-downs only where a choice is needed.
+2. Read, do not retype: documents are read into entries (see document
+   intelligence); bank lines, claims and fines are matched automatically.
+3. Suggest the next step with the item (assign, remind, escalate, message,
+   draft the reply) and offer it as one tap; drafts are prepared, a person
+   signs off.
+4. Detect and prevent: duplicates, expiries, missing documents, mismatches and
+   late approvals are found by the app and raised to the owner of the matter,
+   not found by people.
+5. Recurring work is scheduled, templated or automatic, with a visible rule
+   and undo; no automation acts on money without a sign-off step.
+6. Each feature states in its spec the manual steps it removes ("before: N
+   steps, after: M"); a feature that adds work without removing it is sent back.
+7. Honest automation: say what was inferred and from what; show confidence;
+   one tap to correct; never invent data to look smart.
