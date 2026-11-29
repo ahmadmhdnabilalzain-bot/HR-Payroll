@@ -8,6 +8,8 @@ import { useToast } from "../ui/Toast";
 import { PageHead } from "../ui/templates";
 import { mayRecord, recordDraft } from "./actions";
 import { BalanceTable } from "./Balances";
+import { FlagsFor } from "../hrflags/RedFlag";
+import { Justify } from "./Justify";
 import { ProofLine } from "./Proof";
 import { KIND_WORD, spanDays } from "./rules";
 import type { AbsenceKind, AbsenceRecord } from "./state";
@@ -38,6 +40,7 @@ export function RecordList(p: { records: readonly AbsenceRecord[] }) {
               {r.reason}</span>}
             {r.voided ? <span className={s.quiet}>
               {t("absence.takenBack")}</span> : <ProofLine record={r} />}
+            {own && <Justify record={r} />}
             {mayRecord(state) && !r.voided && (
               <button type="button" className={`${b.btn} ${b.secondary}`}
                 onClick={() => dispatch({ type: "absence-void",
@@ -112,6 +115,7 @@ export function PersonAbsence(p: { employeeId: string }) {
   return (
     <div className={s.page}>
       <PageHead title={person.name.en} lede={t("absence.personLede")}
+        actions={<FlagsFor employeeId={p.employeeId} />}
         back={{ label: t("absence.title"), href: hrefOf("absence") }} />
       <BalanceTable employeeId={p.employeeId} />
       <section className={s.block} aria-labelledby="rec-title">

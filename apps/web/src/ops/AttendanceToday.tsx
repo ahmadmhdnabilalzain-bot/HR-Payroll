@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { UnexplainedPanel } from "../absence/Unexplained";
+import { FlagPanel } from "../hrflags/Panel";
 import { useClockOverlay } from "../clock/overlay";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
@@ -69,6 +70,7 @@ export function AttendanceToday() {
           : p === "late" && n(p) > 0 ? "warn" as const : undefined,
         pressed: only === p,
         onClick: () => setOnly(only === p ? null : p) }))} />
+      <FlagPanel kinds={["unjustified", "below-standard"]} />
       <UnexplainedPanel />
       <div className={s.filters}>
         <label>Team

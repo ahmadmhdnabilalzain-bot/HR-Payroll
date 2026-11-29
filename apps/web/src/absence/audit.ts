@@ -12,7 +12,8 @@ import type { AbsenceAction } from "./state";
  */
 type Handled = AbsenceAction["type"];
 const TYPES: Record<Handled, true> = { "absence-record": true,
-  "absence-void": true, "absence-proof": true, "absence-keep-open": true,
+  "absence-void": true,
+  "absence-justify": true, "absence-proof": true, "absence-keep-open": true,
   "absence-policy": true, "absence-settings": true, "absence-call": true };
 
 export const absenceAudit = (): AuditDef => audit<AbsenceAction>(TYPES,
@@ -34,6 +35,13 @@ export const absenceAudit = (): AuditDef => audit<AbsenceAction>(TYPES,
         return r === undefined ? null : c.make("time.absence-voided",
           "time", emp(r.employeeId), `${c.who} took back the absence ` +
           `record of ${name(r.employeeId)}. It stays in the history.`);
+      }
+      case "absence-justify": {
+        const r = c.s.absences.find((x) => x.id === a.id);
+        return r === undefined ? null : c.make("time.absence-justified",
+          "time", emp(r.employeeId), `${c.who} recorded a justification ` +
+          `for the absence of ${name(r.employeeId)}; it is now ` +
+          `${KIND_WORD[a.kind].toLowerCase()}.`);
       }
       case "absence-proof": {
         const r = c.s.absences.find((x) => x.id === a.id);

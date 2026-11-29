@@ -9,6 +9,9 @@ export interface GateCheck {
   detail: string;
   /** Where to put it right: [section, ...rest] for hrefOf. */
   to: string[];
+  /** A stop-level item shown as a big red flag when it does not
+   * pass (24bk): the payment account of a person paid. */
+  flag?: boolean;
 }
 
 export interface GateInput {
@@ -47,7 +50,7 @@ export function gateChecks(g: GateInput): GateCheck[] {
   const mism = g.contracts.mismatches;
   return [
     { id: "iban", label: "Bank details for everyone paid",
-      pass: g.blocked.length === 0, to: ["pay-run", "fix"],
+      pass: g.blocked.length === 0, to: ["pay-run", "fix"], flag: true,
       detail: g.blocked.length === 0 ? `All ${g.filePeople} IBANs pass ` +
         "their check." : `${g.list(g.blocked)}: IBAN missing or ` +
         "mistyped." },

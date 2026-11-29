@@ -3,6 +3,7 @@ import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import { hhmmOf } from "../demo/clock-state";
+import { FlagsFor } from "../hrflags/RedFlag";
 import { itemIdOf, unexplainedToday } from "./detect";
 import { Resolve } from "./Resolve";
 import s from "./absence.module.css";
@@ -34,6 +35,7 @@ export function UnexplainedPanel(p: { compact?: boolean }) {
               <a className={s.who}
                 href={itemHref("absence", itemIdOf(u))}>
                 {data.people.person(u.employeeId)?.name.en}</a>
+              <FlagsFor employeeId={u.employeeId} />
               <span className={s.quiet}>
                 {u.shiftStart === null ? "" : t("absence.shiftFrom",
                   { time: hhmmOf(u.shiftStart) })}

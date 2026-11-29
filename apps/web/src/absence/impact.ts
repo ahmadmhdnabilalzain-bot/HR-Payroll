@@ -7,6 +7,7 @@ import { requestRows } from "../demo/time-off";
 import { itemHref } from "../item/href";
 import { unexplainedToday, itemIdOf, type Unexplained } from "./detect";
 import type { AbsenceFx, BasePerson } from "./engine";
+import { dayPolicyOf } from "./classify";
 import { datesOf, kindOfType, payDates, usedDays } from "./rules";
 import type { AbsenceKind } from "./state";
 
@@ -103,8 +104,8 @@ export function sessionAbsences(d: DemoData, s: DemoState, id: string,
 }
 
 function reasonsOf(p: BasePerson, unauth: ReadonlySet<string>,
-  wait: ReadonlySet<string>, y: number, m: number, id: string):
-  Reason[] {
+  wait: ReadonlySet<string>, y: number, m: number, id: string,
+  unjustDays: number): Reason[] {
   const out: Reason[] = [];
   const mine = hrefOf("absence", "person", id);
   const person = { kind: "person" as const, href: hrefOf("people", id) };
@@ -120,7 +121,7 @@ function reasonsOf(p: BasePerson, unauth: ReadonlySet<string>,
     vars: {}, evidence: [{ kind: "request", href: hrefOf("time-off") },
       clock, person] });
   if (nUnauth > 0) out.push({ code: "unauthorised", days: nUnauth,
-    vars: {}, evidence: [{ kind: "record", href: mine },
+    vars: { n: String(unjustDays) }, evidence: [{ kind: "record", href: mine },
       clock, person] });
   const sick = p.sick;
   if (sick !== null) {
@@ -180,7 +181,7 @@ export function payImpact(fx: AbsenceFx, d: DemoData, s: DemoState):
         : fx.withAbsences(id, ses.absences, usedDays(d, s, id, "sick",
           from), usedDays(d, s, id, "maternity", from)) ?? base;
       reasons.push(...reasonsOf(live, ses.unauthorised, ses.awaiting,
-        fx.year, fx.month, id));
+        fx.year, fx.month, id, dayPolicyOf(s).unjustifiedDays));
       const gap = live.fullSlip.net - live.slip.net;
       short = (gap > 0n ? gap : 0n) as Fils;
       const held = d.people.payslip(id)?.held ?? null;

@@ -47,7 +47,12 @@ export function reasonText(t: T, lang: "en" | "ar", r: Reason): string {
   if (r.vars["date"] !== undefined) {
     vars["date"] = formatDate(r.vars["date"], lang);
   }
-  return t(WORD[r.code], vars);
+  const text = t(WORD[r.code], vars);
+  // The client's own number of days of pay per unjustified day (24bk).
+  // Words only: the amount in the row is the engine's one-day figure.
+  const n = r.vars["n"];
+  return r.code === "unauthorised" && n !== undefined && n !== "1"
+    ? `${text}. ${t("absence.unjustPolicy", { n })}` : text;
 }
 
 function Row(p: { row: ImpactRow }) {

@@ -6,6 +6,7 @@ import { useDemo } from "../demo/state";
 import { visibleIds } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import { FilterList, StatusPill, type StatusTone } from "../ui/templates";
+import { FlagsFor, useFlags } from "../hrflags/RedFlag";
 import { attentionIds } from "./attention";
 import b from "../ui/button.module.css";
 import { filterPeople, shortBranch } from "./filter";
@@ -38,6 +39,7 @@ export function PeopleList(p: { dept?: string | undefined } = {}) {
     return data.people.people().filter((x) => ids.has(x.id));
   }, [data, state]);
   const needs = attentionIds(data, state);
+  const flags = useFlags();
   const rows = filterPeople(mine, "", dept);
   if (sheet) {
     return <PeopleSheet rows={rows}
@@ -99,7 +101,9 @@ export function PeopleList(p: { dept?: string | undefined } = {}) {
           x.department[lang] },
         { key: "b", label: t("people.colBranch"), render: (x) =>
           shortBranch(x.branch[lang]) },
-        { key: "s", label: t("people.colStatus"), render: status },
+        { key: "s", label: t("people.colStatus"), render: (x) => (
+          <span className={s.who}>{status(x)}
+            <FlagsFor employeeId={x.id} all={flags} /></span>) },
       ]}
       empty={dept === null ? t("people.emptyAny") : t("people.emptyDept")} />
   );

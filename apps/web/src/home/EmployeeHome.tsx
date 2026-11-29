@@ -12,6 +12,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { ClockCard } from "../clock/ClockCard";
+import { HoursBelow } from "../hrflags/Short";
 import { Inbox } from "./inbox/Inbox";
 import { RequestSheet } from "../timeoff/RequestSheet";
 import { OtherRequests } from "./OtherRequests";
@@ -47,6 +48,7 @@ export function EmployeeHome(p: { above?: ReactNode } = {}) {
         </h1>
       </header>
       {p.above}
+      <HoursBelow />
       <div className={s.cards}>
         <section className={s.card} aria-labelledby="self-net">
           <h2 id="self-net" className={s.label}>{t("home.selfNet")}</h2>
