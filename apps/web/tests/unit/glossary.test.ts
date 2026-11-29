@@ -6,7 +6,8 @@ const OFFICIAL = new RegExp("^https://(uaelegislation\\.gov\\.ae|" +
   "(www\\.)?mohre\\.gov\\.ae|gpssa\\.gov\\.ae|tax\\.gov\\.ae|" +
   "centralbank\\.ae|rulebook\\.centralbank\\.ae)/");
 
-const strip = (s: string): string => s.replace(/[ً-ٰٟ]/g, "");
+const strip = (s: string): string =>
+  s.replace(/[\u064B-\u065F\u0670]/g, "");
 const approved = FORBIDDEN_AR.find((g) => g.id === "approved")!;
 
 describe("Arabic glossary", () => {

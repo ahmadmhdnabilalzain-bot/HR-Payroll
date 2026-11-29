@@ -10,11 +10,12 @@
  * and on a baseline line that no longer matches a gap, so the list can
  * only shrink on purpose. This script does not change any catalogue.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync }
+  from "node:fs";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { auditCatalogs, findingId, type AuditResult, type Finding }
-  from "@payroll/glossary";
+import { auditCatalogs, findingId, FORBIDDEN_AR, foldArabic, matchesOf,
+  type AuditResult, type Finding } from "@payroll/glossary";
 import { auditInput } from "./arabic-audit-input";
 
 const WEB = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -26,6 +27,24 @@ const REPORT = join(WEB, "..", "..", "docs", "arabic", "parity-report.md");
 export function formatBaseline(open: readonly Finding[]): string {
   const lines = open.map((f) => `  ${JSON.stringify(findingId(f))}`);
   return `[\n${lines.join(",\n")}\n]\n`;
+}
+
+function wrapLines(text: string, width: number, first: string,
+  rest: string): string[] {
+  const lines: string[] = [];
+  let line = first;
+  let empty = true;
+  for (const w of text.split(/\s+/)) {
+    if (!empty && line.length + 1 + w.length > width) {
+      lines.push(line);
+      line = rest;
+      empty = true;
+    }
+    line += empty ? w : ` ${w}`;
+    empty = false;
+  }
+  lines.push(line);
+  return lines;
 }
 
 const clip = (s: string, n: number): string =>
@@ -55,7 +74,75 @@ const KIND_NOTE: Record<string, string> = {
   "en-wps": "English WPS wording outside the WPS-only messages",
 };
 
-export function reportText(r: AuditResult, total: number): string {
+export interface OutsideFile {
+  readonly path: string;
+  /** Forbidden Arabic wording found in the file, group and words. */
+  readonly hits: readonly string[];
+}
+
+const SKIP = new Set(["node_modules", "dist", "dist-offline"]);
+
+function sourceFiles(dir: string): string[] {
+  const out: string[] = [];
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) {
+      if (!SKIP.has(e.name)) out.push(...sourceFiles(p));
+    } else if (/\.tsx?$/.test(e.name)) out.push(p);
+  }
+  return out;
+}
+
+/**
+ * Arabic written outside the Arabic catalogue (navigation labels, demo
+ * data, seeds, letter templates, the engine's explanations). The key
+ * and placeholder checks cannot see it, so the report names it and
+ * runs the forbidden-wording lists over the whole file text. It is not
+ * in the baseline and fails nothing.
+ */
+export function outsideCatalogue(): OutsideFile[] {
+  const repo = join(WEB, "..", "..");
+  const roots = [join(WEB, "src"), ...readdirSync(join(repo, "packages"))
+    .map((p) => join(repo, "packages", p, "src"))
+    .filter((p) => existsSync(p))];
+  const out: OutsideFile[] = [];
+  for (const root of roots) {
+    for (const f of sourceFiles(root)) {
+      const rel = relative(repo, f);
+      if (rel.includes("i18n/ar/") || rel.startsWith("packages/glossary/")) {
+        continue;
+      }
+      const text = readFileSync(f, "utf8");
+      if (!/\p{Script=Arabic}/u.test(text)) continue;
+      const folded = foldArabic(text);
+      const hits: string[] = [];
+      for (const g of FORBIDDEN_AR) {
+        if (g.wpsRouteOnly === true) continue;
+        const m = new Set(matchesOf(g, folded));
+        if (m.size > 0) hits.push(`${g.id}: ${[...m].join(" | ")}`);
+      }
+      out.push({ path: rel, hits });
+    }
+  }
+  return out.sort((a, b) => a.path.localeCompare(b.path));
+}
+
+/** Where the catalogue's words differ from the glossary, known today. */
+const DIVERGENCES: readonly string[] = [
+  "الإجازة بدون راتب (timeoff.unpaid) against the law's " +
+    "الإجازة بدون أجر (glossary: unpaid-leave).",
+  "محجوزة / حجزها (timeoff.booked, bookedBy) is the glossary's book " +
+    "verb; the English is Booked. Keep, and check it by back-translation.",
+  "قسيمة الراتب (payslip) is the catalogue's word and is unverified: " +
+    "no official Arabic text was opened for it.",
+  "ملف الرواتب (salary file) is unverified in the same way.",
+  "The labour law says أجر (wage) for basic salary and allowances; the " +
+    "catalogue says راتب in places (people.pay). The glossary uses the " +
+    "law's word for legal terms; everyday pay screens may keep راتب.",
+];
+
+export function reportText(r: AuditResult, total: number,
+  outside: readonly OutsideFile[] = []): string {
   const by = new Map<string, Finding[]>();
   for (const f of r.open) by.set(f.kind, [...(by.get(f.kind) ?? []), f]);
   const out: string[] = [
@@ -92,7 +179,27 @@ export function reportText(r: AuditResult, total: number): string {
     }
     out.push("");
   }
-  out.push("## Reading the approval gaps", "",
+  out.push("## Arabic outside the catalogue (not covered by the checks)", "",
+    `${outside.length} source files hold Arabic outside \`i18n/ar\`. The`,
+    "key, placeholder and English-leak checks do not see them. The",
+    "forbidden-wording lists were run over each whole file (informational,",
+    "not in the baseline). By folder:", "");
+  const dirs = new Map<string, number>();
+  for (const o of outside) {
+    const d = o.path.replace(/\/[^/]+$/, "");
+    dirs.set(d, (dirs.get(d) ?? 0) + 1);
+  }
+  for (const [d, n] of [...dirs].sort()) out.push(`- ${d}: ${n}`);
+  out.push("", "Files with forbidden wording inside:", "");
+  const bad = outside.filter((o) => o.hits.length > 0);
+  if (bad.length === 0) out.push("- none");
+  for (const o of bad) {
+    out.push(`- \`${o.path}\``);
+    for (const h of o.hits) out.push(`  - ${clip(h, 70)}`);
+  }
+  out.push("", "## Known divergences from the glossary", "");
+  for (const d of DIVERGENCES) out.push(...wrapLines(d, 78, "- ", "  "));
+  out.push("", "## Reading the approval gaps", "",
     "The glossary (docs/arabic/glossary.md) fixes the decision verbs:",
     "sign off is توقيع, book is حجز (leave only), decline is رفض.",
     "اعتماد and موافقة (and their forms) are out as decision words.",
@@ -115,7 +222,8 @@ function main(): void {
   }
   if (process.argv.includes("--report")) {
     mkdirSync(dirname(REPORT), { recursive: true });
-    writeFileSync(REPORT, reportText(r, Object.keys(input.en).length));
+    writeFileSync(REPORT, reportText(r, Object.keys(input.en).length,
+      outsideCatalogue()));
     process.stdout.write("report written\n");
   }
 }

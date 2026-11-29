@@ -18,7 +18,6 @@
     "@payroll/contract": "workspace:*",
     "@payroll/demo-data": "workspace:*",
     "@payroll/engine": "workspace:*",
-    "@payroll/glossary": "workspace:*",
     "@payroll/tenant": "workspace:*",
     "@payroll/time-client": "workspace:*",
     "@payroll/wps": "workspace:*",
@@ -32,6 +31,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@payroll/glossary": "workspace:*",
     "@playwright/test": "1.63.0",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",

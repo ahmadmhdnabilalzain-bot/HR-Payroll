@@ -5,14 +5,14 @@ repository exists, was updated in the last six months (since
 29 May 2026), its licence, and what it contains. Nothing here is
 installed or added to any package.json.
 
-How checked. The GitHub API and the GitHub MCP tools were refused for
-repositories outside this session, so `pushed_at` was not read. Instead:
-(a) the npm registry (`npm view`, publish and modified dates, licence,
-repository URL); (b) the GitHub repository page, read through Firecrawl
-(latest commit date, licence, archived banner); (c) the published
-package downloaded with `npm pack` into a scratch folder (not
-installed, no scripts run) and its files read. "Date source" below says
-which gave the date.
+How checked. `gh` and the GitHub MCP tools were refused for
+repositories outside this session. Instead: (a) the npm registry
+(`npm view`: licence, repository URL, modified date); (b) the GitHub
+repository page, and for pdfkit and bidi-js the GitHub API JSON
+(`pushed_at`, `archived`), both read through Firecrawl; (c) the
+published package downloaded with `npm pack` into a scratch folder (not
+installed, no scripts run) and its files read. Each line below says
+which source gave its date.
 
 ## Candidates
 
@@ -20,11 +20,11 @@ which gave the date.
   OpenType shaping. MIT. Commit 28 Nov 2026, release 12 Nov 2026
   (GitHub page). Candidate for stage 2.
 - pdfkit 0.21.0 (foliojs/pdfkit): PDF writer on fontkit, embeds
-  fonts. MIT. npm modified 20 Nov 2026. Candidate for stage 2, with
-  bidi-js.
+  fonts. MIT. GitHub API `pushed_at` 28 Nov 2026, not archived (read
+  through Firecrawl). Candidate for stage 2, with bidi-js.
 - bidi-js 1.1.0 (lojjic/bidi-js): Unicode bidi algorithm, no
-  dependencies. MIT. npm modified 6 Sep 2026 (the GitHub page gave no
-  date). Candidate.
+  dependencies. MIT. GitHub API `pushed_at` 6 Sep 2026, not archived (read
+  through Firecrawl). Candidate.
 - @lingual/i18n-check 0.9.5 (lingualdev/i18n-check): key parity and
   ICU checks for locale files. MIT. Commit 8 Oct 2026, release 3 May
   2026 (GitHub page). Not needed now.

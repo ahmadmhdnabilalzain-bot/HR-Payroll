@@ -16,7 +16,7 @@
  */
 export function foldArabic(text: string): string {
   return text
-    .replace(/[ً-ٰٟـ]/g, "")
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
     .replace(/[أإآٱ]/g, "ا")
     .replace(/ؤ/g, "و")
     .replace(/[ئى]/g, "ي");
@@ -31,7 +31,7 @@ export function foldArabic(text: string): string {
 function word(stems: readonly string[]): RegExp {
   return new RegExp("(?<!\\p{L})[وفبلكس]{0,2}(?:ال)?" +
     `(?:${stems.join("|")})` +
-    "(?:ها|هم|كم|نا|ان|ين|ون|ات|[هكةا])?(?!\\p{L})", "gu");
+    "(?:ها|هم|كم|نا|ان|ين|ون|وا|ات|[هكةا])?(?!\\p{L})", "gu");
 }
 
 export interface ForbiddenGroup {
@@ -48,7 +48,8 @@ export const FORBIDDEN_AR: readonly ForbiddenGroup[] = [
     patterns: [
       word(["اعتماد", "اعتمد", "اعتمدت", "اعتمدنا", "يعتمد", "تعتمد",
         "نعتمد", "معتمد", "موافقة", "موافقات", "موافقت", "موافق", "يوافق",
-        "توافق", "وافق", "وافقت", "وافقنا", "تصديق"]),
+        "توافق", "نوافق", "اوافق", "وافق", "وافقت", "وافقنا",
+        "تصديق"]),
       /(?<!\p{L})(?:تمت|تم)\s+(?:ال)?مصادقة|مصادق\s+عليه/gu,
     ] },
   { id: "compliant", label: "compliant, compliance",

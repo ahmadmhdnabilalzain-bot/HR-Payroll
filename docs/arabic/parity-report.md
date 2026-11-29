@@ -57,6 +57,82 @@ Arabic approval wording (sign off, book, decline)
 - english-only `tpl.downloadXlsx`
   - A product name and a file type, Latin in Arabic too.
 
+## Arabic outside the catalogue (not covered by the checks)
+
+101 source files hold Arabic outside `i18n/ar`. The
+key, placeholder and English-leak checks do not see them. The
+forbidden-wording lists were run over each whole file (informational,
+not in the baseline). By folder:
+
+- apps/web/src/api/mock: 3
+- apps/web/src/commissions: 1
+- apps/web/src/demo: 1
+- apps/web/src/desk/access: 1
+- apps/web/src/desk/agency: 1
+- apps/web/src/desk/asof: 1
+- apps/web/src/desk/bonus: 1
+- apps/web/src/desk/concierge: 1
+- apps/web/src/desk/courier: 1
+- apps/web/src/desk/cover: 1
+- apps/web/src/desk/dates: 1
+- apps/web/src/desk/equity: 1
+- apps/web/src/desk/fuel: 1
+- apps/web/src/desk/landing: 1
+- apps/web/src/desk/paste: 1
+- apps/web/src/desk/safety: 1
+- apps/web/src/desk/table: 1
+- apps/web/src/desk/trees: 1
+- apps/web/src/desk/vendors: 1
+- apps/web/src/desk/week: 1
+- apps/web/src/docread: 3
+- apps/web/src/i18n/en: 1
+- apps/web/src/nav: 3
+- apps/web/src/nav/areas: 50
+- apps/web/src/regulated-roles: 1
+- apps/web/src/shell: 1
+- packages/api/src/letters: 5
+- packages/api/src/pdf: 1
+- packages/contract/src: 5
+- packages/demo-data/src: 6
+- packages/engine/src/explain: 3
+
+Files with forbidden wording inside:
+
+- `apps/web/src/nav/areas/intel-ops.ts`
+  - approved: الاعتماد
+- `apps/web/src/nav/areas/intel.ts`
+  - approved: موافقة | الموافقات
+- `apps/web/src/nav/areas/setup-structure.ts`
+  - approved: اعتماد
+- `apps/web/src/nav/groups.ts`
+  - approved: والموافقات
+- `apps/web/src/nav/short.ts`
+  - approved: الاعتماد
+- `packages/contract/src/templates.ts`
+  - approved: الموافقة | موافقة
+- `packages/contract/src/whatsapp-actions.ts`
+  - approved: الموافقة
+- `packages/contract/src/whatsapp.ts`
+  - approved: اوافق | الموافقة
+- `packages/demo-data/src/labels-ar.ts`
+  - approved: معتمد
+  - compliant: الامتثال | امتثال
+- `packages/engine/src/explain/payroll-catalog.ts`
+  - lawful: القانوني
+
+## Known divergences from the glossary
+
+- الإجازة بدون راتب (timeoff.unpaid) against the law's الإجازة بدون أجر
+  (glossary: unpaid-leave).
+- محجوزة / حجزها (timeoff.booked, bookedBy) is the glossary's book verb; the
+  English is Booked. Keep, and check it by back-translation.
+- قسيمة الراتب (payslip) is the catalogue's word and is unverified: no
+  official Arabic text was opened for it.
+- ملف الرواتب (salary file) is unverified in the same way.
+- The labour law says أجر (wage) for basic salary and allowances; the
+  catalogue says راتب in places (people.pay). The glossary uses the law's word
+  for legal terms; everyday pay screens may keep راتب.
+
 ## Reading the approval gaps
 
 The glossary (docs/arabic/glossary.md) fixes the decision verbs:

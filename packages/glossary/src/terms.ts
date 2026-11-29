@@ -196,7 +196,7 @@ const LEGAL: readonly GlossaryTerm[] = [
   { id: "emiratisation", en: "Emiratisation", category: "legal",
     status: "sourced", ar: "التوطين",
     sources: [{ text: "MOHRE news item of 6 Jan 2023, Arabic page",
-      where: "first paragraph",
+      where: "page text",
       url: "https://mohre.gov.ae/ar/media-center/news/6/1/2023/" +
         "mohre-applies-financial-contributions-to-companies-failing-" +
         "to-raise-emiratisation-rates-by-2-during-",
@@ -221,9 +221,13 @@ const LEGAL: readonly GlossaryTerm[] = [
     note: "Printed with a hamza under the alef (الإشتراك) in the text." },
   { id: "cbuae", en: "Central Bank of the UAE", category: "body",
     status: "sourced", ar: "مصرف الإمارات العربية المتحدة المركزي",
-    sources: [{ text: "CBUAE website, Arabic home page",
-      where: "page title", url: "https://centralbank.ae/",
-      quote: "مصرف الإمارات العربية المتحدة المركزي | الصفحة الرئيسية" }] },
+    sources: [{ text: "CBUAE website, Arabic IBAN page",
+      where: "page metadata (twitter:title)",
+      url: "https://centralbank.ae/ar/our-operations/" +
+        "payments-and-settlements/regulations-and-standards/iban/",
+      quote: "مصرف الإمارات العربية المتحدة المركزي | الصفحة الرئيسية" }],
+    note: "The name appears in the page's metadata title of the page " +
+      "that was opened; the home page itself was not opened." },
 ];
 
 const FINANCE: readonly GlossaryTerm[] = [

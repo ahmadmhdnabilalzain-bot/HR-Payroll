@@ -355,7 +355,7 @@ official text was not opened (they are listed as unverified).
 
 - Arabic: التوطين
 - Status: sourced
-- Source: MOHRE news item of 6 Jan 2023, Arabic page, first paragraph
+- Source: MOHRE news item of 6 Jan 2023, Arabic page, page text
   - Page opened: https://mohre.gov.ae/ar/media-center/news/6/1/2023/mohre-applies-financial-contributions-to-companies-failing-to-raise-emiratisation-rates-by-2-during-
   - Exact quote: يأتي ذلك تنفيذا لقرار مجلس الوزراء الذي يقضي برفع نسب التوطين
     بمعدل 2% سنويا من الوظائف المهارية لدى المنشآت التي لديها 50 موظفا فأكثر
@@ -406,9 +406,11 @@ official text was not opened (they are listed as unverified).
 
 - Arabic: مصرف الإمارات العربية المتحدة المركزي
 - Status: sourced
-- Source: CBUAE website, Arabic home page, page title
-  - Page opened: https://centralbank.ae/
+- Source: CBUAE website, Arabic IBAN page, page metadata (twitter:title)
+  - Page opened: https://centralbank.ae/ar/our-operations/payments-and-settlements/regulations-and-standards/iban/
   - Exact quote: مصرف الإمارات العربية المتحدة المركزي | الصفحة الرئيسية
+- Note: The name appears in the page's metadata title of the page that was
+  opened; the home page itself was not opened.
 
 ## Finance, tax and banking
 

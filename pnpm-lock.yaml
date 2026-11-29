@@ -38,9 +38,6 @@ importers:
       '@payroll/engine':
         specifier: workspace:*
         version: link:../../packages/engine
-      '@payroll/glossary':
-        specifier: workspace:*
-        version: link:../../packages/glossary
       '@payroll/tenant':
         specifier: workspace:*
         version: link:../../packages/tenant
@@ -75,6 +72,9 @@ importers:
       '@axe-core/playwright':
         specifier: 4.14.1
         version: 4.14.1(playwright-core@1.63.0)
+      '@payroll/glossary':
+        specifier: workspace:*
+        version: link:../../packages/glossary
       '@playwright/test':
         specifier: 1.63.0
         version: 1.63.0

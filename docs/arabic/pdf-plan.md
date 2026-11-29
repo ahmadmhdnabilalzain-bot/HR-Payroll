@@ -59,14 +59,38 @@ scratch folder, no files added to the repository):
 What this does not prove: only one Arabic letter was looked at, by a
 model reading an image, not by a native reader. The Chrome path needs
 `CHROME_PATH`; without it the API answers 503 for letters (by design).
-The letter body text is the starter templates' Arabic, which is under
-the native-review gate (`needsNativeReview`, `letterTemplateNativeReview`)
-and is never auto-marked reviewed.
+### The review gate on API letters (read, and a conflict for the owner)
+
+Read in `packages/api/src/letters/arabic.ts`, `letters.ts` line 99,
+`templates.ts` (`nativeReview`) and `tests/r2-arabic-gate.test.ts`:
+
+- `needsNativeReview` is true for any template with `lang` "ar", and
+  for any template whose text holds an Arabic letter.
+- Issuing a letter from such a template answers 422
+  `ARABIC_NOT_REVIEWED` until a version has `review_status =
+  'reviewed'`.
+- The only way to set that is the owner's `letterTemplateNativeReview`
+  call, which takes a free-text `reviewerName` and stores `reviewed`,
+  the name and the time.
+
+So today no Arabic letter can be issued unless the owner records a
+named reviewer. LEDGER 24u says there is no human reviewer and Arabic
+is never labelled "reviewed". Both cannot hold: either Arabic letters
+stay unissuable, or someone types a reviewer name and the record says
+"reviewed", which 24u forbids. This needs an owner ruling (for example
+a distinct state such as "checked by the advisor method, not native
+reviewed", with its own wording on the letter record). Nothing was
+changed here.
+
+For now treat the Chrome result as a rendering finding only: the
+engine can draw Arabic letters correctly, but no Arabic letter or
+PDF should be issued to anyone until that ruling is made. **All PDFs
+stay English for now.**
 
 ## Plan
 
-Stage 0 (now, done): web PDFs stay English; API letters can carry Arabic
-text behind the existing review gate. Nothing to change.
+Stage 0 (now): all PDFs stay English, web and API. Owner ruling needed
+on the review state (above).
 
 Stage 1: make the web side say so. A PDF button on an Arabic screen
 should download the English file and say so in the label ("PDF, English")
