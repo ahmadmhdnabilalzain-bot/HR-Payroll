@@ -1264,3 +1264,37 @@ rules.md decides the legal position before each build):
   is another country's law and out of scope (UAE only).
 - Every one needs a spec, a legal check (PDPL, labour law), and a data
   protection impact note before it counts as done (24c).
+
+### 24h. Second list of ideas (owner, 29 Nov): rulings
+
+Build, internal data, UAE only: org merge sandbox (drag departments, duplicate
+roles, severance from the engine's settlement); bus-factor tester (from tasks,
+skills, access and delegation data, cross-training plans as proposals);
+dependant visa and schooling/air-ticket allowances (dates, balances, PRO share
+60 days early); 1-on-1 copilot from the app's own records (goals, tasks,
+leave, past notes; no Slack or Jira reading until connectors exist);
+holiday, Ramadan and Friday-prayer clash checker for invites and rosters (UAE
+calendar; Ramadan hours as company-confirmed dates after the official
+announcement, never auto-detected from the moon sighting); per-diem and
+business-travel settler from approved travel requests (receipts by document
+reading); multi-entity intercompany recharge splitter (UAE entities: mainland,
+free zone, DIFC/ADGM; recharge invoices need the finance ledger and VAT
+engine, counsel on transfer pricing); misclassification shield for
+contractors (internal signals: fixed hours, repeat identical invoices,
+company email; flags for HR/counsel, never a legal conclusion); hiring ROI and
+revenue-per-head (department cost from payroll; revenue from the bank's GL or
+an SME's accounting/CRM through a connector, none assumed).
+Build limited or after research: market salary radar (only from lawful
+published salary data or a licensed feed; scraping job sites needs a terms
+check); salary and tenancy verification for employees (a verified digital
+salary certificate with a verification code exists in letters; open-finance
+APIs depend on CBUAE rules, research first; the bank client may use it for its
+own products, a counsel and data-protection item); multi-currency remittance
+split on payday (needs a licensed exchange or bank partner; payment of wages
+to the employee's own account and any split instruction need the MOHRE/WPS
+position checked first); office space and visa desk optimiser (declared
+attendance only; no Wi-Fi or badge tracking without a lawful basis); IP-leak
+protection on offboarding (checklist and access review of company systems
+the company owns, no personal-account monitoring; PDPL check).
+Not as written: reading personal email forwards or personal accounts.
+Every item needs spec, legal check and data protection note before "done".
