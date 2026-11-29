@@ -1877,3 +1877,82 @@ colour, icons, copy, type, layout, details, visuals, motion. Before it
 starts: the design toolchain is proven to run (one real call per tool),
 the UAE competitor benchmark is read, and density, finance B and the code
 review are merged. The advisor reviews the result in full.
+
+### 24ad. Finance slice E routes, slice F ports, reader mapper, 1851 (technical rulings, 29 Nov)
+
+Status words: slice E is BACKED on the API (routes, tests on pglite);
+not walked, no screens. Slice F is engine only. Not run: the
+`*-pg.integration` suites (no real PostgreSQL in this session). Flagged
+for the next advisor check (24p).
+
+- Slice E routes (14, contract `ledger-month-end.ts`, `routes-month-end.ts`,
+  api `routes/month-end.ts`). The client sends a period (and the
+  auditor's figure for the actuarial method); the server reads people and
+  leave itself. Setting the method, signing off and booking are step-up
+  routes. Booking is idempotent. Sign-off by the preparer is refused.
+- Pay masking: every total, balance and adjustment is null without
+  view-pay-cost, on the dry run, the run list, one run, the tie-out and
+  the roll-forward (the last two return no rows, `masked: true`).
+  Known leftover: the dry run's `flags` and `skipped` lists carry an
+  employee reference and a reason (for example why a person is left out)
+  for any finance reader. Not changed here (it is slice E's existing
+  view); decide whether those should be hidden without view-pay-cost.
+- One entity only: employees carry no entity, and the people are read
+  company-wide, so with two active ledger entities each would accrue
+  everyone. The routes refuse (`MONTH_END_ENTITY_SCOPE`) unless the
+  company has exactly one active entity, the rule the pay stream uses.
+  Lifting it needs an employee-to-entity link first.
+- Leave provision: uses the one leave type whose policy kind is `annual`;
+  none means no leave provision; more than one is refused
+  (`MONTH_END_LEAVE_TYPE`). Nothing is guessed. Book recomputes with the
+  same rule and the auditor's figure stored on the run, so a change of
+  leave types after sign-off shows as a stale plan.
+- Rule proposals could not carry the month-end events or terms (the wire
+  list stopped at slice B). Added, pinned by a test against the engine
+  lists; `pay-run-correction` stays out (no proposal route for it).
+- Error codes added with statuses: MONTH_END_NOT_FOUND, SCHEDULE_NOT_FOUND,
+  MONTH_END_EXISTS, MONTH_END_NOT_WAITING, SCHEDULE_NOT_WAITING,
+  DRY_RUN_STALE, MONTH_END_POSTING_FAILED, MONTH_END_BLOCKED,
+  MONTH_END_ENTITY_SCOPE, MONTH_END_LEAVE_TYPE, PROVISION_NEGATIVE,
+  SCHEDULE_SHAPE. Arabic texts were added to `ar/errors.ts` only for
+  these; they are checked by the advisor method, not native reviewed
+  (24x), and are never called reviewed.
+- Not built, still open for slice E: assets and depreciation (the spec
+  lists them), air-ticket accrual, the web screens, the blocked reasons
+  as codes (they are strings from the plan today), the real PostgreSQL
+  race files for the month end.
+- Signed amounts: the tie-out difference and the actuarial adjustment can
+  be negative. They go on the wire as `LedgerMoney` (signed); a table and
+  property test covers both 64-bit edges and zero.
+- Slice F (spec: `docs/specs/2026-11-29-slice-f-einvoice-ports.md`):
+  ports, an empty dictionary, a refusing mapper, a scope flag over the
+  existing deadlines. Plan 12's provider port is on
+  `origin/claude/wip-api-plan-12`; the shape was copied, not imported, so
+  the two should be merged into one when Plan 12 lands. No storage for the
+  scope switch (Plan 12's `einvoicing_readiness`), no route, no screen.
+- Reader mapper (`billReadingFrom`, contract): a pure function from the
+  reader's result to the body of `POST /payables/bills/from-reading`,
+  which only creates a DRAFT; a person signs off on the spine. A mark
+  (sure, check, unsure) is carried as `mark` and as an ordinal rank
+  (0.75, 0.5, 0.25) in `confidence`, which the server never reads; 1 stays
+  for XML. The ranks are not measured accuracy and must not be shown as
+  percentages. Amounts lose only grouping commas, spaces and AED; line VAT
+  is never derived. The web screens still do not call the API (not
+  touched here).
+- Migration 1851 is LEFT as it is, and 1850 is left unedited. Evidence:
+  the runner records applied files by name only (no checksum); nothing
+  in the repository shows which databases applied 1850; deploys are
+  manual and no finance deploy is recorded, but a developer database
+  could have. Folding is therefore not provably safe. Finding, shown by
+  an experiment (a database at 1809 holding a bill rule, then 1809 to
+  1851): 1850 as written FAILS there ("check constraint
+  posting_rule_versions_event_check is violated by some row"), and the
+  runner stops, so 1851 never runs. Any database that ran slice B and
+  proposed a bill rule before 1850 is blocked. Options for the owner:
+  (a) if no database has applied 1850, change the two event lists in 1850
+  to the union and delete 1851; (b) if any has, editing 1850 to the union
+  and KEEPING 1851 still gives every database the same end state (the
+  edit only changes what a not-yet-applied database does), but it is an
+  edit of a file that may have been applied, so it is the owner's call.
+  A test (`posting-event-lists.test.ts`) now pins that, after all
+  migrations, both event lists equal the engine's list.
