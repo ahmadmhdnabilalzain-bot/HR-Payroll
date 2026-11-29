@@ -69,7 +69,12 @@ export interface Sources {
   rejected?: bigint;
   /** Journals for Other payments, "Not a payroll" (otherpay/events). */
   others?: readonly OtherPosting[];
+  /** Journals for booked bills and paid proposals (ledger/supplier). */
+  supplier?: readonly SupplierPosting[];
 }
+
+/** The same shape: plain lines, balanced, with the step's date. */
+export type SupplierPosting = OtherPosting;
 
 /** One journal an Other payment asks for: plain lines, balanced. */
 export interface OtherPosting {
@@ -92,7 +97,8 @@ export interface JLine {
 
 export type Origin = "system" | "manual" | "reversal";
 export type SourceKey = "pay-run" | "salary-file" | "stmt-match" |
-  "final-settlement" | "manual" | "reversal" | "other-payment";
+  "final-settlement" | "manual" | "reversal" | "other-payment" |
+  "supplier";
 
 export interface Journal {
   id: string;
@@ -146,7 +152,7 @@ export interface Ledger {
 }
 
 const SERIES = { manual: "MJ", reversal: "RV", file: "PF", stmt: "BM",
-  other: "OP" };
+  other: "OP", supplier: "AP" };
 
 const TERM_OF_DEBIT: readonly [RegExp, PostingTerm][] = [
   [/^basic salary$|^back pay/i, "earnings.basic"],
@@ -379,6 +385,19 @@ export function buildLedger(src: Sources): Ledger {
       detail: o.detail, entryDate: o.date, postingDate: p.postingDate,
       period: periodOf(p.postingDate), originalPeriod: p.originalPeriod,
       postedBy: o.by, ruleId: "other-payment", ruleVersion: 1,
+      rolledUp: false, lines: o.lines.map((l, i) => lineOf(i + 1,
+        l.account, l.debit, l.credit, null)) }, count), o.id,
+    "unbalanced");
+  }
+
+  // Supplier bills and payments: payables' own events, one journal each.
+  for (const o of src.supplier ?? []) {
+    const p = dated(o.id, o.date, "system", statusFor(src.log, o.id));
+    if (p === null) continue;
+    add(seal({ ...base(o.id, SERIES.supplier, "system", "supplier"),
+      detail: o.detail, entryDate: o.date, postingDate: p.postingDate,
+      period: periodOf(p.postingDate), originalPeriod: p.originalPeriod,
+      postedBy: o.by, ruleId: "supplier-payables", ruleVersion: 1,
       rolledUp: false, lines: o.lines.map((l, i) => lineOf(i + 1,
         l.account, l.debit, l.credit, null)) }, count), o.id,
     "unbalanced");

@@ -57,6 +57,7 @@ export const WORDS = {
   "source.reversal": ["Reversal", "عكس قيد"],
   "source.other-payment": ["Other payment, not a payroll",
     "دفعة أخرى، ليست كشف رواتب"],
+  "source.supplier": ["Supplier bill or payment", "فاتورة مورّد أو دفعة"],
   // What posts next.
   "next.title": ["What posts next", "ما سيُرحَّل لاحقًا"],
   "next.sub": ["Each row is a line of the posting matrix and where it " +
