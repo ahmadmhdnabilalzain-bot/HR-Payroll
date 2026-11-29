@@ -17,6 +17,14 @@ import {
 } from "@payroll/contract";
 import { parseAed, type Fils } from "@payroll/engine";
 
+/** The document reader's result as a draft bill (Payables). */
+export { billReadingFrom } from "@payroll/contract";
+export type {
+  MapContext,
+  MapResult,
+  ReaderResult,
+} from "@payroll/contract";
+
 export {
   ApiErrorBody,
   ERROR_CODES,

@@ -1,0 +1,110 @@
+import type { PostingEventInput } from "@payroll/engine";
+import { billTotal, billVat, postingEventOf } from "./bills";
+import {
+  BANK,
+  INPUT_VAT_HELD,
+  RELEASED_NOT_CLEARED,
+  TRADE_PAYABLES,
+} from "./chart";
+import type { Fils, PayablesState } from "./model";
+import {
+  batchTotal,
+  reconcile,
+  supplierOf,
+  world,
+} from "./world";
+
+/**
+ * THE INTERFACE FOR THE LEDGER MODULE. Payables posts nothing. It
+ * states, as plain data derived from its own state, what has happened
+ * and which journal lines that suggests. The ledger module reads
+ * `ledgerEvents(state.payables)` and posts (or ignores) them; because
+ * the list is derived, taking a decision back removes its event at
+ * once and nothing needs un-posting by hand.
+ *
+ * - `bill-booked`: a second person signed the bill off. `posting` is
+ *   the engine's own `PostingEventInput` for event "bill" (one group
+ *   per account and tax code, with bill.net, bill.vat, bill.gross), so
+ *   the ledger can feed it to the posting rules unchanged. `lines` is
+ *   the journal the engine's BILL_RULE_DEFS data suggests (net to each
+ *   coded account, the VAT to 1415, the total owed to 2010). The live
+ *   bill rule is the company's own and needs two people to sign it
+ *   off; these lines are a suggestion, not a rule.
+ * - `batch-paid`: someone marked a signed-off batch as paid. The engine
+ *   has no event for it, so the shape is this module's own: 2010 owed
+ *   is cleared to 1090 "released, not yet cleared".
+ * - `payment-cleared`: the bank statement carries a line that matches
+ *   the paid batch; 1090 moves to the bank (1010).
+ *
+ * VAT recoverability is not decided here: the VAT goes to the "held
+ * pending" account 1415, as the engine's bill rule does.
+ */
+export interface SuggestedLine {
+  account: string;
+  debit: Fils;
+  credit: Fils;
+}
+
+export type LedgerEvent =
+  | { kind: "bill-booked"; billId: string; supplierId: string;
+    supplierName: string; number: string; date: string;
+    posting: PostingEventInput; net: Fils; vat: Fils; gross: Fils;
+    lines: SuggestedLine[] }
+  | { kind: "batch-paid"; batchId: string; ref: string; date: string;
+    total: Fils; items: { billId: string; supplierId: string;
+      amount: Fils }[]; lines: SuggestedLine[] }
+  | { kind: "payment-cleared"; batchId: string; ref: string; date: string;
+    total: Fils; statementLineIds: string[]; lines: SuggestedLine[] };
+
+const dr = (account: string, amount: Fils): SuggestedLine =>
+  ({ account, debit: amount, credit: 0 });
+const cr = (account: string, amount: Fils): SuggestedLine =>
+  ({ account, debit: 0, credit: amount });
+
+export function ledgerEvents(p: PayablesState): LedgerEvent[] {
+  const w = world(p);
+  const out: LedgerEvent[] = [];
+  for (const b of w.bills) {
+    if (b.state !== "booked" && b.state !== "paid") continue;
+    const s = supplierOf(w, b.supplierId);
+    const posting = postingEventOf(b, s);
+    const net = b.lines.reduce((a, l) => a + l.net, 0);
+    const vat = billVat(b);
+    const byAccount = new Map<string, Fils>();
+    for (const l of b.lines) {
+      byAccount.set(l.account, (byAccount.get(l.account) ?? 0) + l.net);
+    }
+    out.push({ kind: "bill-booked", billId: b.id, supplierId: b.supplierId,
+      supplierName: s?.name ?? "", number: b.number,
+      date: b.decidedOn ?? b.issueDate, posting, net, vat,
+      gross: billTotal(b), lines: [
+        ...[...byAccount].map(([a, n]) => dr(a, n)),
+        ...(vat > 0 ? [dr(INPUT_VAT_HELD, vat)] : []),
+        cr(TRADE_PAYABLES, billTotal(b))] });
+  }
+  const rec = reconcile(w);
+  for (const bt of w.batches) {
+    if (bt.state !== "paid" || bt.paidOn === null) continue;
+    const total = batchTotal(w, bt);
+    out.push({ kind: "batch-paid", batchId: bt.id, ref: bt.ref,
+      date: bt.paidOn, total, items: bt.billIds.map((id) => {
+        const bill = w.bills.find((x) => x.id === id)!;
+        return { billId: id, supplierId: bill.supplierId,
+          amount: billTotal(bill) };
+      }), lines: [dr(TRADE_PAYABLES, total),
+        cr(RELEASED_NOT_CLEARED, total)] });
+    const m = rec.matched.find((x) => x.batchId === bt.id);
+    if (m === undefined) continue;
+    const last = w.statement.filter((l) => m.lineIds.includes(l.id))
+      .map((l) => l.date).sort().pop() ?? bt.paidOn;
+    out.push({ kind: "payment-cleared", batchId: bt.id, ref: bt.ref,
+      date: last, total, statementLineIds: m.lineIds,
+      lines: [dr(RELEASED_NOT_CLEARED, total), cr(BANK, total)] });
+  }
+  return out;
+}
+
+/** Debits and credits of an event's suggested lines. */
+export const linesBalance = (lines: readonly SuggestedLine[]): boolean =>
+  lines.reduce((a, l) => a + l.debit, 0) ===
+  lines.reduce((a, l) => a + l.credit, 0);
