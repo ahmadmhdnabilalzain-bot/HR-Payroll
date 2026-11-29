@@ -102,6 +102,8 @@ const SEEDS: readonly Seed[] = [
  * chain is not in this company's data is skipped. */
 export function seedHistory(s0: DemoState, d: DemoData, reduce: Reduce)
   : DemoState {
+  // The insurer and the contractor have other people under these ids.
+  if (!d.people.bankRoster) return s0;
   let s = s0;
   for (const x of SEEDS) {
     const person = d.people.person(x.who);

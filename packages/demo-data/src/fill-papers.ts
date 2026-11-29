@@ -1,4 +1,5 @@
 import { dateOf, displayDate } from "./display";
+import { seatPeople } from "./fill-seats";
 import type { DemoWarning, VisaCase } from "./papers";
 import type { DemoCompany } from "./types";
 
@@ -12,8 +13,11 @@ import type { DemoCompany } from "./types";
 
 const nameOf = (c: DemoCompany, id: string): string =>
   c.employees.find((e) => e.id === id)?.fullName ?? id;
+/** Only the demo bank's own roster (the same ids are other people in
+ * another tenant's workforce). */
 const has = (c: DemoCompany, id: string): boolean =>
-  c.employees.some((e) => e.id === id && e.leavingDate === null);
+  seatPeople(c).length > 0 && c.employees.some((e) => e.id === id
+    && e.leavingDate === null);
 
 const FEES = "Government fees are not shown: no fee schedule is loaded.";
 

@@ -9,6 +9,7 @@ import {
   fillTravel,
 } from "../src/fill-requests";
 import { SEAT_PEOPLE, seatPeople } from "../src/fill-seats";
+import { activateWorkforce } from "../src/workforce";
 
 /**
  * The fill files (LEDGER 24v) are additive and finished: nothing they
@@ -32,12 +33,15 @@ describe("the fill files", () => {
     expect(fillWarnings(c).every((r) => r.status === "closed")).toBe(true);
   });
 
-  it("add leave that is decided, past and not on the demo's today", () => {
+  it("add leave that is decided and dated before 2026", () => {
     const rows = fillLeave(c);
     expect(rows.length).toBeGreaterThan(30);
     for (const r of rows) {
       expect(r.status === "approved" || r.status === "rejected").toBe(true);
+      // 2025: no 2026 balance, no October punch is touched.
+      expect(r.endDate.startsWith("2025"), r.id).toBe(true);
       expect(r.endDate < AS_OF, r.id).toBe(true);
+      expect(r.halves, r.id).toBeGreaterThan(0);
       expect(r.leaveTypeId).toBe("lt-annual");
     }
   });
@@ -60,5 +64,21 @@ describe("the fill files", () => {
     const h = headlineTotals(c);
     expect(String(h.net)).toBe("93373094");
     expect(String(h.gross)).toBe("93868094");
+  });
+
+  it("add nothing for the insurer's or the contractor's people", () => {
+    try {
+      for (const w of ["insurer", "construction"] as const) {
+        activateWorkforce(w);
+        const o = buildDemoCompany();
+        expect(seatPeople(o), w).toEqual([]);
+        expect(fillLeave(o), w).toEqual([]);
+        expect(fillChanges(o), w).toEqual([]);
+        expect(fillVisas(o), w).toEqual([]);
+        expect(fillWarnings(o), w).toEqual([]);
+      }
+    } finally {
+      activateWorkforce("default");
+    }
   });
 });

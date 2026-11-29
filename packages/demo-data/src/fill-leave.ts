@@ -6,13 +6,22 @@ import type { DemoCompany, DemoLeaveRequest, LeaveStatus } from "./types";
 
 /**
  * Decided leave for the seats' own pages and the leave lists (LEDGER
- * 24v): days already taken, and one request turned down. All are in the
- * past, none is pending, so the approvals queues, the cover desk and the
- * "Waiting for a decision" count do not move, and "who is off" and the
- * attendance feed stay as they were. Annual leave only, paid, on
- * ordinary working weeks (no public holiday inside), so no pay input
- * changes. Fictional.
+ * 24v): breaks already taken, and one request turned down. All of it is
+ * dated in 2025, a year before the demo's today, on purpose:
+ *
+ * - the leave balances of 2026 (the screens, the liability and the
+ *   encashment page read them from two places) stay as they were, so no
+ *   person's "days left" changes;
+ * - the attendance and the pay month (October 2026) have no overlap, so no
+ *   person is "present" on a day they were on leave;
+ * - none is pending, so the approvals queues, the cover desk and the
+ *   "Waiting for a decision" count do not move.
+ *
+ * Annual leave only, paid; no pay input changes. Fictional. The dates
+ * below are written for 2026 and moved back exactly 52 weeks, so each
+ * keeps its weekday.
  */
+const AGO = -364;
 
 /** [employee, from, to, status, reason]. */
 const PLAN: readonly [string, string, string, LeaveStatus, string][] = [
@@ -56,15 +65,19 @@ const halves = (from: string, to: string): number =>
 export function fillLeave(c: DemoCompany): DemoLeaveRequest[] {
   const seats = new Set(seatPeople(c));
   const planned = PLAN.filter(([id]) => seats.has(id)).map(([id, from, to,
-    status, reasonKey]) => ({ id, from, to, status, reasonKey }));
+    status, reasonKey]) => ({ id, from: addDays(from, AGO),
+    to: addDays(to, AGO), status, reasonKey }));
   // Everyone else on the roster has a short break already taken, so a
-  // person's Leave requests tab is never empty (joined before it).
-  const others = c.employees.filter((e) => e.leavingDate === null
-    && !seats.has(e.id) && !c.leaveRequests.some((r) =>
-      r.employeeId === e.id));
+  // person's Leave requests tab is never empty. Joined at least three
+  // weeks before it; a person who joined too late has none.
+  const others = c.employees.filter((e) => seats.size > 0
+    && e.leavingDate === null && !seats.has(e.id)
+    && !c.leaveRequests.some((r) => r.employeeId === e.id));
   const taken = others.flatMap((e, i) => {
-    const from = addDays("2026-08-03", (i % 8) * 7 + (i % 3));
-    return e.joiningDate >= from ? [] : [{ id: e.id, from,
+    const first = addDays("2025-08-04", (i % 8) * 7 + (i % 3));
+    const from = e.joiningDate > addDays(first, -21)
+      ? addDays(e.joiningDate, 21) : first;
+    return from > "2025-12-12" ? [] : [{ id: e.id, from,
       to: addDays(from, 2), status: "approved" as LeaveStatus,
       reasonKey: ["reason.travel", "reason.family", "reason.rest"][i % 3]!
     }];

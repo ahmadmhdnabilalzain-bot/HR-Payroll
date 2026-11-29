@@ -22,6 +22,7 @@ import {
 } from "@payroll/demo-data";
 import { people as P_EN } from "../../i18n/en/people";
 import { fillLeave } from "@payroll/demo-data/fill-leave";
+import { isBankRoster } from "@payroll/demo-data/fill-seats";
 import { feedOf } from "./expiry";
 import { toExplanation } from "./people-explain";
 import type { Localized } from "./types";
@@ -254,6 +255,7 @@ export function adaptPeople(c: DemoCompany): PeopleData {
   return {
     asOf: c.asOf,
     personas: () => personas,
+    bankRoster: isBankRoster((id) => byId.get(id)?.name.en),
     people: () => people,
     person: (id) => byId.get(id) ?? null,
     departments: () => c.departments.map((d) => ({ id: d.id,

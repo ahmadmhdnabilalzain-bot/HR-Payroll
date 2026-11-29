@@ -191,6 +191,9 @@ export interface Personas {
 export interface PeopleData {
   asOf: string;
   personas(): Personas;
+  /** The roster is the demo bank's own (the fills and the starting
+   * history were written for those people; other tenants differ). */
+  bankRoster: boolean;
   people(): Person[];
   person(id: string): Person | null;
   departments(): DepartmentOption[];

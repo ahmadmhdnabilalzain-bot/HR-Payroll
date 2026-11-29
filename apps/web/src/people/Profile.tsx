@@ -56,11 +56,14 @@ function openable(role: Viewer, section: Parameters<typeof hrefOf>[0],
 
 /** A list row that opens its record when there is one (dc3). */
 function Go(q: { href: string | undefined; className?: string | undefined;
-  children: ReactNode }) {
+  /** A line with nothing to open is information only (history). */
+  info?: boolean; children: ReactNode }) {
   const r = useItemLink({ href: q.href });
   if (q.href === undefined) {
-    // Nothing to open: information only (the dead-click walk skips it).
-    return <li className={q.className} data-static="">{q.children}</li>;
+    return (
+      <li className={q.className}
+        {...(q.info === true ? { "data-static": "" } : {})}>{q.children}</li>
+    );
   }
   return (
     <li {...r} className={[q.className, r.className].filter(Boolean)
@@ -601,7 +604,7 @@ function History(q: { person: Person }) {
       <h2 id="hist-title" className={s.nextLabel}>{t("people.history")}</h2>
       <ol className={s.timeline}>
         {ev.slice(0, 6).map((e, i) => (
-          <Go key={i} className={s.event} href={e.href}>
+          <Go key={i} className={s.event} href={e.href} info>
             <span className={s.eventDot} aria-hidden="true" />
             <span className={s.eventText}>{e.text}</span>
             <span className={s.eventDate}>{dayText(e.date, lang)}</span>
