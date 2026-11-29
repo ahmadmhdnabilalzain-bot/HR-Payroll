@@ -46,6 +46,7 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.eos": "Gratuity and final settlement",
   "ip.settings": "Accrual method, hold-back and the pay intelligence choices",
   "setup.deductions": "Caps on what pay can be reduced by",
+  "setup.pay-policy": "Payment account policy and the cut-off day",
   "setup.calendar": (c) => `Payday ${formatDayMonth(
     c.data.payCalendar().payday, "en")}`,
   "setup.wps": "Salary file format and bank",

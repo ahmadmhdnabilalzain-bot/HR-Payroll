@@ -8,7 +8,7 @@ import { payPolicyOf } from "./state";
  * ruling 24bj point 1). The entry kinds are a claim, a correction, a
  * loan, a fine, a bonus and a reimbursement.
  *
- * - The month's payroll is closed (the salary file is issued): the
+ * - The month's payroll is closed (the payment file is issued): the
  *   entry goes into NEXT month's payroll, always.
  * - Otherwise, with a cut-off day set and the entry made on or before
  *   that day of the month: this month's payroll (it is worked out

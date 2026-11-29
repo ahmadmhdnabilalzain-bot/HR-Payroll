@@ -9,16 +9,16 @@ export const flags = {
   wBelow: { one: "Below standard hours: {count} day",
     other: "Below standard hours: {count} days" },
   polHold: "Hold",
-  polHoldDoes: "The person is held out of the salary file until the " +
-    "payment account is fixed. Nothing is paid to them in the file.",
+  polHoldDoes: "The person is held out of the {salaryFile} until the " +
+    "payment account is fixed. Nothing is paid to them in it.",
   polManual: "Pay manually",
-  polManualDoes: "The person is left out of the salary file and the " +
+  polManualDoes: "The person is left out of the {salaryFile} and the " +
     "company pays them by hand; HR records that it was done.",
   polNext: "Pay next month",
-  polNextDoes: "The person is left out of the salary file this month " +
+  polNextDoes: "The person is left out of the {salaryFile} this month " +
     "and paid together with next month's salary.",
   polNote: "Only Hold is applied in full. The other two change the " +
-    "wording of the pay run in this demo; the salary file stays the same.",
+    "wording of the pay run in this demo; the {salaryFile} stays the same.",
   outside: "You cannot open this page.",
   setTitle: "Pay settings",
   setLede: "Two choices for this company, kept as versions. Nothing " +

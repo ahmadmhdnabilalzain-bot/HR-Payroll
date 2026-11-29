@@ -226,7 +226,7 @@ describe("days below the standard", () => {
       const s = as("hr");
       const a = auditFor({ type: "hrf-short-reason", employeeId: jose,
         date: TODAY, reason: "SECRET WORDS", fileName: "secret.pdf",
-        on: TODAY }, s, d, "T");
+        on: TODAY }, s, d);
       const text = JSON.stringify(a);
       expect(text).toContain(TODAY);
       expect(text).not.toContain("SECRET");
@@ -318,7 +318,7 @@ describe("an absence nobody justified", () => {
         startDate: TODAY, endDate: TODAY, reason: "x", fromNoShow: true }) });
     const a = auditFor({ type: "absence-justify", id: rec.absences[0]!.id,
       kind: "sick", days: 1, proofNeeded: true,
-      justification: "SECRET WORDS", by: "x", on: TODAY }, rec, d, "T");
+      justification: "SECRET WORDS", by: "x", on: TODAY }, rec, d);
     expect(JSON.stringify(a)).not.toContain("SECRET");
   });
 });

@@ -4082,3 +4082,114 @@ before the chain build (24p); flagged for the next advisor check. Migration
 - Gate (this branch, one worker): see the report in the session. Not run:
   the web screens (none changed), the e2e suite, real PostgreSQL for the
   new migration beyond the harness run.
+
+## 24bk. Red flags, cut-off day, no manual edits, check in and out, half day (29 Nov)
+
+Web side of the owner rulings 24bj (points 1 to 5 and 8) and of 24bl (the
+standard working day, hours below it flagged). Demo only; no API work, no
+data-package or `demo/data` edit. Not pushed, not deployed. Advisor
+checked the plan before the build; a security review of the item page led
+to the privacy rule in point 7.
+
+### What was built
+1. **Payment account flag.** One selector (`hrflags/flags.ts`,
+   `personFlags`) builds every flag; each count and each list reads it.
+   A person with no payment account (`d.heldIds()`) or an invalid one
+   (`d.badIbanIds()`) is a red flag: the stop tone, an alert icon, bold
+   words ("No payment account", "Payment account not valid"), never
+   colour alone. Shown on Checks before pay (a big banner at the top and
+   in the result column), on the pay run Review (a panel; one mount line in
+   `payrun/ReviewStep.tsx`, a merge overlap to expect with the Finance
+   step agent), in the People list and profile beside the name, on Home
+   in the blocker rows and in the bell rows the demo data already has for
+   "bank details to fix" (their counts are unchanged: no new row was
+   added). HR reads all flags; the General manager reads the account
+   flags; manager, employee and IT read none. `payroll.noAccountPolicy`
+   (`hold` default, `manual`, `pay-next-month`) is a versioned setting;
+   Hold is applied in full (the person stays out of the file, as the demo
+   already does); the other two change the wording only. The headline
+   figures and the counts are unchanged (a test pins 933,730.94 net,
+   938,680.94 gross, 908,430.94 in the file, 25,300.00 held).
+2. **Cut-off day.** `payroll.cutoffDay` (default none), versioned, in
+   Setup, Pay, "Pay settings" (`#/paypolicy`). Every entry that affects pay
+   (expense claim, correction, loan or advance, fine recovery, bonus) says
+   which month's payroll it goes into: in the confirmation and on the
+   request page. Rule (`hrflags/cutoff.ts`): closed payroll, next month;
+   else made on or before the cut-off day, this month; else next month.
+   The demo's October payroll is calculated and not closed, today is the
+   27th: November. The pay-effects module (`payfx`) is NOT re-routed by a
+   cut-off day (it keeps putting every decided entry in the next run), so
+   with a cut-off day of 28 the sentence says October while the next-run
+   list still says November. Residual, reported.
+3. **No manual edits.** Searched the web app for inputs on pay figures.
+   None types over a computed figure: the only editable run column is a
+   missing IBAN, "Compensation" takes proposed steps, the corrections, loan,
+   settlement and revision forms create entries with approval. The What-if
+   page types a try-out and saves nothing; it now says so. One line, "Add a
+   payment for next month", links to the correction flow, on What-if,
+   Corrections and Pay settings.
+4. **Attendance vocabulary.** "Sign in / Sign out" stays for logging in to
+   the app only (checked: no attendance use found). "Check in / Check out"
+   (and "checked in", "check-in") now name attendance in the clock module,
+   palette action, nav labels, audit lines, bell text, item pages, Time
+   words, absence text and the catalogue. "Punch" stays for device records.
+   `workMode` (`hrflags/workmode.ts`): no stored field exists and the data
+   files are not edited, so it is read: the clock seed's phone person
+   (`startsNotIn`) is remote, people in a work-from-home team
+   (`files.clock.wfh()`) are hybrid, the rest office. Office people see
+   "Your time comes from the office devices" in place of the Check in card
+   and are not offered the palette action; the Devices page says punches
+   come from the client's own biometric system, connected per client.
+   Selfie, place and time are the clock module's own and were not changed.
+5. **Half day and absence policy.** In the absence policy form (versioned
+   like the rest): half day length 4 h, fewest hours for a half day 3 h,
+   standard day 8 h, break 60 min, days of pay per unjustified day 1.
+   `absence/classify.ts`: under 3 h an absence, 3 h to 4 h inclusive a half
+   day, above that and under the standard a day below the standard
+   (flagged, no deduction), the standard or more a full day. Boundary tests
+   at 2h59, 3h00, 3h59, 4h00 (and 4h01, 7h59, 8h00). Ramadan comes from the
+   rule pack (`intelOps.ramadanCut`) when the company's Ramadan period
+   covers the day. The form's save keeps keys it does not show.
+6. **Unjustified absence.** An open no-show, or a record of kind
+   unauthorised, is red beside the name (People list, profile, Absences
+   person page, Attendance page panel, Absence panel) until HR records a
+   justification (`absence-justify`: the record becomes the leave HR names,
+   sick leave waits for proof). `absence.unjustifiedDeductionDays` feeds
+   the "Not paid in full" reason text; payslip and file never carry it. The
+   amount in that row is the engine's one-day figure: with a policy above 1
+   the text says so ("the pay computation does not apply a higher number
+   yet"). Residual: the pay computation does not read the number.
+7. **Hours below the standard (24bl).** Standard day setting as above
+   (`attendance.standardHours`, `attendance.breakMinutes`, versioned in the
+   absence policy). A completed day under the standard is flagged for HR
+   (one line per person with the days; a recorded half day, leave and
+   non-working days are not flagged). The employee sees "Hours below the
+   standard" on Home with "Write to HR about this day" (a reason and an
+   optional file name, kept with that day). HR reads it on the item page
+   (`#/item/shortfall/<person>:<date>`) and marks it justified (flag clears,
+   no pay effect) or not justified (stays flagged; costs nothing until a
+   client policy exists). Bell for HR when a reason arrives, bell for the
+   employee when HR answers; To-do one line per person. Privacy: the words
+   and the file name show only to HR and the person; a manager or the GM
+   reads "Reason received"; IT gets no page; audit lines name the day, never
+   the words or the file. Seeded days: none is below 8 h, so the fresh demo
+   has no new flag, row or count (tested).
+
+### Open policy values (not guessed)
+- What a not-justified day below the standard costs: nothing, until a
+  client policy exists.
+- What a half day costs in pay: the pay computation does not read half
+  days; they are classified and shown only.
+- `manual` and `pay-next-month` for a person with no account: wording only.
+- Days of pay per unjustified day above 1: text only (see point 6).
+- Whether the time the person works above 8 h counts anywhere: not set.
+
+### Residuals and notes
+- OKR "Check-ins" (progress updates) and the vendor "check-in" count share
+  the word with attendance. Not renamed; owner to decide on a different
+  word for one of them.
+- Words in `packages/demo-data` and `packages/time-client` (reason lists,
+  notice text, the tracking bar) still say "clock in"/"clocked in"; those
+  files are read only here.
+- The pay computation does not yet read check-in/check-out records
+  (ruling 24bj point 5); only the web side is built.
