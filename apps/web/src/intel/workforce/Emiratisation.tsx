@@ -19,6 +19,13 @@ import {
   type Change,
 } from "./emirati";
 import { explainShare } from "./explain";
+import { leaversOf } from "../../emirati/changes";
+import { modelSections } from "../../emirati/doc";
+import { Fig, RuleFlag } from "../../emirati/Fig";
+import { buildModel } from "../../emirati/position";
+import { RulePosition } from "../../emirati/RuleView";
+import { useEmirati } from "../../emirati/useEmirati";
+import { useWords } from "../../emirati/words";
 import { Closed, Strip, BASIS } from "./parts";
 import { Nav } from "./Nav";
 import { Proposals } from "./Proposals";
@@ -33,6 +40,7 @@ import s from "./intel.module.css";
  */
 export function Emiratisation() {
   const { state } = useDemo();
+  const say = useWords();
   const { seed, asOf, settings, who, run, actor } = useIntel();
   const [hireN, setHireN] = useState(1);
   const [hireEm, setHireEm] = useState(true);
@@ -51,6 +59,13 @@ export function Emiratisation() {
     [seed.people, settings, changes]);
   const opts = useMemo(() => options(seed.people, settings, seed.grades,
     [3, 5, 7]), [seed.people, settings, seed.grades]);
+  const emi = useEmirati();
+  const leavers = leaversOf(state);
+  const ruleDoc = useMemo(() => modelSections(buildModel({ say,
+    lang: emi.lang, day: asOf, profile: settings.sectorProfile,
+    regime: settings.regime, recs: emi.recs, company: emi.em.company,
+    leaverIds: leavers }), say), [say, emi.lang, asOf, settings,
+    emi.recs, emi.em.company, leavers.join(",")]);
   if (!state.intel.flags["intel.emiratisation"]) return <Closed off />;
   if (!isOffice(who)) return <Closed off={false} />;
   const word = settings.countingRule === "skilled-only"
@@ -58,9 +73,9 @@ export function Emiratisation() {
   const doc = () => emiratiDoc({ target: settings.targetBps === null
     ? "not entered" : bpsText(settings.targetBps),
   source: settings.targetSource, rule: word,
-  regime: settings.regime === "MOHRE_50" ? "MOHRE (50 or more staff)"
-    : "CBUAE sector target" }, now, isNeeds(scen) ? null : scen, opts,
-  asOf);
+  regime: settings.regime === "MOHRE_50" ? "MoHRE (50 or more staff)"
+    : "CBUAE sector target", sector: settings.regime === "CBUAE_SECTOR" },
+  now, isNeeds(scen) ? null : scen, opts, asOf, ruleDoc);
   const contrib = !isNeeds(now) ? contribution(now, settings, asOf) : null;
   return (
     <section className={s.page} aria-labelledby="em-h">
@@ -70,8 +85,10 @@ export function Emiratisation() {
           "counting fewer people."}
         actions={<DownloadDoc doc={doc} filename="emiratisation" />} />
       <Nav current="emiratisation" />
-      <p className={s.note}>{BASIS} The target is a sector target, not a
-        legal quota for this company.</p>
+      <p className={s.note}>{BASIS}{settings.regime === "CBUAE_SECTOR" &&
+        " The target is a sector target, not a legal quota for this " +
+        "company."}</p>
+      <RulePosition />
       {isNeeds(now) ? (
         <div className={s.warn} role="alert">
           {now.reasons.map((r) => <p key={r}>{r}</p>)}
@@ -82,13 +99,19 @@ export function Emiratisation() {
           ["Emirati nationals", now.nationals],
           ["Share", <ExplainLink key="e" explanation={explainShare(now,
             settings, "now")}>{bpsText(now.shareBps)}</ExplainLink>],
-          ["Target", bpsText(settings.targetBps ?? 0)],
-          ["Gap in posts", now.gap]]} />
+          [settings.regime === "CBUAE_SECTOR" ? "Sector figure" : "Target",
+            bpsText(settings.targetBps ?? 0)],
+          ["Gap in posts", <Fig key="g" id="gap-posts" say={say}
+            keys={["emirati.band50.requiredRounding"]}>{now.gap}</Fig>]]} />
+        <p className={s.muted}>{say("round.note")}</p>
         <p className={s.muted}>Counting rule: {word}. Target source:{" "}
           {settings.targetSource}</p>
         {contrib !== null && (
-          <p className={s.note}>Contribution as read: <Money
-            value={contrib.monthly} size="sm" /> a month. {contrib.label}</p>)}
+          <p className={s.note} data-contribution="">Indicative
+            contribution: <Money value={contrib.monthly} size="sm" /> a
+            month. {contrib.label}{" "}
+            <RuleFlag say={say} keys={["emirati.contribution.monthlyPerPostFils",
+              "emirati.contribution.formula"]} /></p>)}
         <div className={s.card}>
           <h2 className={s.h2}>Try a change</h2>
           <div className={s.row}>

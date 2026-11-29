@@ -1,4 +1,5 @@
 import {
+  emiratiRule,
   EMPLOYMENT_PACKS,
   PAYROLL_PACKS,
   requireParam,
@@ -37,6 +38,15 @@ const convention = (value: ParamValue, note: string): RuleParam =>
   ({ value, status: "convention",
     source: { url: "docs/specs/2026-11-29-intel-workforce.md", note } });
 
+/** A value the engine's Emiratisation pack holds, with its status as
+ * the engine reports it (a single source is "secondary" here). */
+function fromEngine(key: string, url: string): RuleParam {
+  const r = emiratiRule(key);
+  return { value: r.value, status: r.status === "official" ? "official"
+    : r.status === "single-source" ? "secondary" : "unsourced",
+  source: { url, note: r.note } };
+}
+
 const INTEL_PACK: RulePack = {
   id: "ae-workforce-intel",
   version: "2026-11-29",
@@ -66,17 +76,16 @@ const INTEL_PACK: RulePack = {
     // Business days are weekdays: official holidays are not applied.
     businessDayRule: convention("weekdays-only",
       "Business days are Monday to Friday; holidays not applied"),
-    // CBUAE release of 22 April 2026, as printed.
-    sectorTargetBps_bank: official(4500, CBUAE,
-      "CBUAE press release 22 April 2026: banking 45% by end of 2026; " +
-      "a sector target, not a quota for one company"),
-    sectorTargetBps_insurer: official(3000, CBUAE,
-      "CBUAE press release 22 April 2026: insurance companies 30% by " +
-      "end of 2026; a sector target, not a quota for one company"),
-    // u.ae: "AED 10,000 per month" for each unfilled post (MOHRE).
-    mohreMonthlyContributionFils: official(1000000, UAE,
-      "u.ae, Employing Emiratis in the private sector: AED 10,000 a " +
-      "month; MOHRE sets the figure"),
+    // CBUAE release of 22 April 2026, as printed: one page, not
+    // confirmed as a target for one company (the engine's rule, 24bt).
+    sectorTargetBps_bank: fromEngine(
+      "emirati.cbuae.sectorTarget.banking", CBUAE),
+    sectorTargetBps_insurer: fromEngine(
+      "emirati.cbuae.sectorTarget.insurance", CBUAE),
+    // u.ae: AED 10,000 a month for each unfilled post. One page, no
+    // effective date and no formula (the engine's rule, 24bt).
+    mohreMonthlyContributionFils: fromEngine(
+      "emirati.contribution.monthlyPerPostFils", UAE),
     // Owner rule (LEDGER 24h, 24k): no group under five shown.
     payEquityMinGroup: convention(5,
       "Small-group suppression: no group under 5 is shown"),

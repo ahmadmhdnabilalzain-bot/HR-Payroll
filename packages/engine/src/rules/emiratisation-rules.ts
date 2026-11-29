@@ -173,11 +173,11 @@ const MONEY: EmiratiRule[] = [
       "establishment's actual status before the circumvention." }),
 ];
 
-/** Banks and insurers: their own regime, binding target not found. */
+/** CBUAE licensed firms: own regime, binding target not found. */
 const CBUAE: EmiratiRule[] = [
   notFound("emirati.cbuae.regime", "Unconfirmed for this sector: " +
-    "whether the MoHRE contribution also binds a bank or an insurer, " +
-    "and which target binds one company, was not found. Target for " +
+    "whether the MoHRE contribution also binds a licensed lender or " +
+    "insurer, and which target binds one company, was not found. Target for " +
     "the sector to be confirmed with the client."),
   notFound("emirati.cbuae.bindingInstrument", "The instrument that " +
     "makes a sector target binding on one company (Cabinet Resolution " +

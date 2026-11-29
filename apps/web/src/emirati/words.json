@@ -1,0 +1,45 @@
+{
+  "note": "Sector nouns and emirate names, kept as data. No client name.",
+  "sector": {
+    "bank": "banks",
+    "insurer": "insurers",
+    "sme": "companies"
+  },
+  "sectorAr": {
+    "bank": "المصارف",
+    "insurer": "شركات التأمين",
+    "sme": "الشركات"
+  },
+  "emirates": {
+    "AD": "Abu Dhabi",
+    "DU": "Dubai",
+    "SH": "Sharjah",
+    "AJ": "Ajman",
+    "UQ": "Umm Al Quwain",
+    "RK": "Ras Al Khaimah",
+    "FU": "Fujairah"
+  },
+  "emiratesAr": {
+    "AD": "أبوظبي",
+    "DU": "دبي",
+    "SH": "الشارقة",
+    "AJ": "عجمان",
+    "UQ": "أم القيوين",
+    "RK": "رأس الخيمة",
+    "FU": "الفجيرة"
+  },
+  "gcc": {
+    "SA": "Saudi Arabia",
+    "KW": "Kuwait",
+    "QA": "Qatar",
+    "BH": "Bahrain",
+    "OM": "Oman"
+  },
+  "gccAr": {
+    "SA": "السعودية",
+    "KW": "الكويت",
+    "QA": "قطر",
+    "BH": "البحرين",
+    "OM": "عُمان"
+  }
+}
