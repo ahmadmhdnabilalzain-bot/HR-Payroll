@@ -58,6 +58,10 @@ export const payrun = {
   inFile: "In the file",
   held: "Held: bank details",
   newThisMonth: "New this month",
+  joinersTitle: "Joining next run",
+  joinersSub: "Signed off and not yet paid. They are not in this run's " +
+    "figures.",
+  joinerStarts: "Starts {date}",
   noChange: "No change",
   settlement: "{name}'s final settlement is paid outside this run.",
   settlementLink: "Settlement and gratuity",

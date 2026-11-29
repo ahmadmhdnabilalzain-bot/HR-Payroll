@@ -6,6 +6,7 @@ import { visibleIds } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import { FilterList, StatusPill, type StatusTone } from "../ui/templates";
 import { attentionIds } from "./attention";
+import b from "../ui/button.module.css";
 import { filterPeople, shortBranch } from "./filter";
 import { Picker } from "./Picker";
 import { SheetToggle } from "../grid/SheetPage";
@@ -55,7 +56,12 @@ export function PeopleList(p: { dept?: string | undefined } = {}) {
   return (
     <FilterList<Person>
       title={team ? t("people.titleTeam") : t("people.title")}
-      actions={<SheetToggle on={false} onChange={setSheet} />}
+      actions={<>
+        <SheetToggle on={false} onChange={setSheet} />
+        {state.role === "hr" && (
+          <a className={`${b.btn} ${b.primary}`}
+            href={hrefOf("people", "more")}>{t("people.addEmployee")}</a>)}
+      </>}
       rows={rows} rowKey={(x) => x.id}
       searchText={(x) => `${x.name[lang]} ${x.name.en} ${x.role[lang]} ` +
         `${x.number}`}

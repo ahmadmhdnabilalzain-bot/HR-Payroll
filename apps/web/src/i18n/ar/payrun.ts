@@ -59,6 +59,10 @@ export const payrun: ArOf<typeof en> = {
   inFile: "في الملف",
   held: "محجوز: لا آيبان",
   newThisMonth: "جديد هذا الشهر",
+  joinersTitle: "ينضمون في التشغيل القادم",
+  joinersSub: "تم اعتمادهم ولم يُصرف لهم بعد. ليسوا ضمن أرقام هذا " +
+    "التشغيل.",
+  joinerStarts: "يبدأ في {date}",
   noChange: "بلا تغيير",
   settlement: "تُصرف التسوية النهائية لـ {name} خارج هذه الدورة.",
   settlementLink: "التسوية ومكافأة نهاية الخدمة",

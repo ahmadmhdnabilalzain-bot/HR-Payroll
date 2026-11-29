@@ -64,6 +64,8 @@ export const people: ArOf<typeof en> = {
   emiratesId: "الهوية الإماراتية",
   eidShow: "إظهار",
   eidHide: "إخفاء",
+  addEmployee: "إضافة موظف",
+  eidNotYet: "غير مسجلة بعد",
   eidNote: "يظهر لمسؤول الموارد البشرية ويُسجَّل في سجل التدقيق. " +
     "يُخفى عند مغادرة الصفحة.",
   iban: "رقم الآيبان",

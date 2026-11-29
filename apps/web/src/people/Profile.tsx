@@ -1,3 +1,4 @@
+import { detailsFor } from "../demo/people-overlay";
 import { EquipmentSection } from "../it/Equipment";
 import { AppraisalHistory } from "./appraisal/TrendChart";
 import { docLinkOf } from "../docs/catalogue";
@@ -307,7 +308,8 @@ function Employment(q: { person: Person }) {
           <span className={s.email}>{x.email}</span>
         </Fact>
         <Fact label={t("people.emiratesId")}>
-          <EmiratesId person={x} />
+          {x.emiratesIdMasked === "" ? t("people.eidNotYet")
+            : <EmiratesId person={x} />}
         </Fact>
         {canSeePay(data, state, x.id) && (
           <Fact label={t("people.iban")}>
@@ -316,6 +318,9 @@ function Employment(q: { person: Person }) {
                 {lastFour(x.ibanMasked) ?? x.ibanMasked}</span>}
           </Fact>
         )}
+        {detailsFor(data, state, x.id).filter((d) =>
+          d.fieldId !== "name").map((d) => (
+          <Fact key={d.fieldId} label={d.label}>{d.value}</Fact>))}
         {approver !== null && (
           <Fact label={t("people.requestsGoTo")}>
             {seeApprover
