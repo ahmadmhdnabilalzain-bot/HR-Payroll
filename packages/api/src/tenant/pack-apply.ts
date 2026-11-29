@@ -154,6 +154,10 @@ export async function applyPack(tx: Db, deps: HandlerDeps, a: PackApply)
     throw new ApiError("VALIDATION_FAILED",
       "The pack sets a client-owned key and needs a reviewer");
   }
+  // The person who applies a pack is not the person who reviews it.
+  if (a.reviewedBy !== null && a.reviewedBy === a.appliedBy) {
+    throw new ApiError("SOD_VIOLATION");
+  }
   await tx.query("SELECT 1 FROM companies WHERE id = $1 FOR UPDATE",
     [a.companyId]);
   const at = deps.now().toISOString();

@@ -300,6 +300,14 @@ describe("applying a pack on the server", () => {
     expect(cur).toEqual({ version: 2, digest: pack.digest });
   });
 
+  it("refuses a pack whose reviewer is the person applying it",
+    async () => {
+      const { s, run } = await world();
+      const pack = signed({ words: { employer: "x" } });
+      await expect(run(pack, s.owner.userId)).rejects.toMatchObject({
+        code: "SOD_VIOLATION" });
+    });
+
   it("refuses a bad pack and writes nothing", async () => {
     const { ctx, s, run } = await world();
     const pack = signed({ words: { employer: "x" } });
