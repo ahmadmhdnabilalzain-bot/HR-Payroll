@@ -2229,3 +2229,37 @@ a sector change fails without a new reviewed version.
   made by a real camera, was tried. The kept orientation segment is
   minimal (exiftool's validate warns about missing resolution tags).
 - `pnpm audit`, the web unit and e2e suites.
+
+### 24ah. API test memory: pglite clones were never closed (29 Nov)
+
+Branch `worktree-agent-abdd7fc0cbfb55236`, from `b9cbe239`. Test and
+resource hygiene only; no behaviour, finance or production code changed.
+
+**Root cause (measured).** `tests/helpers/test-db.ts` `createTestDb()`
+clones a migrated pglite template. Each clone is its own WASM
+PostgreSQL. The shared case files (`ledger-cases.ts`, `posting-cases.ts`,
+and 21 other files through `createTestDb`) open one clone per test in
+`beforeEach` and nothing ever closed it; no test file has an
+`afterEach`. A probe (template, then clone and `SELECT 1`, never
+closed) showed resident memory rising by about 275 MB per clone (454 MB
+at the template, 2.7 GB after eight clones). A file with 38 tests
+therefore needs about 10 GB; the OOM killer ended the worker at 30 to
+34 tests. Not a leak in production code, and not a large fixture.
+
+**Change.** `createTestDb()` now registers `onTestFinished` to close
+the clone it hands out. A clone opened outside a test (a `beforeAll`)
+has no test to hang on to and is left open for its file, as before.
+One edit in the shared helper covers every file that uses it.
+
+**Memory, `vitest --maxWorkers=1`, peak resident of the process tree
+(sampled every 0.5 s; my guard killed the run at 5 GB).**
+- `ledger-kernel.test.ts`: before, over 4.9 GB and still rising when
+  stopped (killed by my guard); after, 1084 MB, 38 of 38 tests.
+- `posting.test.ts`: before, over 4.9 GB when stopped by the guard;
+  after, 1221 MB, 23 of 23 tests.
+
+**Residuals.** The "before" figures are lower bounds (runs were cut at
+5 GB, not run to the OOM kill). The roughly 1.1 GB floor is the
+template database plus one live clone and the Node baseline. Files that
+call `openPglite` directly (`migrate.test.ts`, `migration-1800.test.ts`,
+`tenant-migrations.test.ts`) were not changed.

@@ -1,3 +1,4 @@
+import { onTestFinished } from "vitest";
 import type { Db } from "../../src/db/db";
 import { MIGRATIONS_DIR, migrate } from "../../src/db/migrate";
 import { clonePglite, openPglite } from "../../src/db/pglite";
@@ -11,10 +12,30 @@ async function migratedTemplate(): Promise<Db> {
   return db;
 }
 
+/**
+ * Close a clone when the test that opened it finishes. Each pglite
+ * clone is its own WASM PostgreSQL (hundreds of MB resident), and
+ * nothing closed them, so a per-test `beforeEach` open grew a worker
+ * by one instance per test until the OOM killer ended it. A clone
+ * opened outside a test (a `beforeAll`) has no test to hang on to and
+ * stays open for its file.
+ */
+function closeWithTest(db: Db): void {
+  try {
+    onTestFinished(async () => {
+      await db.close();
+    });
+  } catch {
+    // Not inside a test or a per-test hook: the caller owns it.
+  }
+}
+
 /** A fresh pglite database with every migration applied. */
 export async function createTestDb(): Promise<Db> {
   template ??= migratedTemplate();
-  return clonePglite(await template);
+  const db = await clonePglite(await template);
+  closeWithTest(db);
+  return db;
 }
 
 /**
