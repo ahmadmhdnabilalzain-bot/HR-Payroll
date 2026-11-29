@@ -33,7 +33,8 @@ test("export the posted journals, mapping stops a client layout, Hide " +
   await page.goto("/#/ledger/export");
   await expect(page.getByRole("heading", { level: 1,
     name: "Journal export" })).toBeVisible();
-  await expect(page.getByText(/Equal to the trial balance/)).toBeVisible();
+  await expect(page.getByText(/Equal to the trial balance/))
+    .toBeVisible();
   await expect(page.getByText("Nothing has been exported yet."))
     .toBeVisible();
 
