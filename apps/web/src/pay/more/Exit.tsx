@@ -7,6 +7,7 @@ import { useDemo } from "../../demo/state";
 import { itemsNow } from "../../people/moves/view";
 import { Checklist } from "../../people/moves/Checklist";
 import { Settlement } from "../../people/moves/Settlement";
+import { SettleDocPanel } from "../../exitdocs/Panel";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
 import { FilterList, RecordTabs } from "../../ui/templates";
@@ -126,6 +127,9 @@ function Flow(p: { flow: Flow }) {
         { id: "flags", label: "To check", render: () => <Flags flow={f} /> },
         ...(l === undefined ? [] : [{ id: "settlement",
           label: "Settlement", render: () => <Settlement leaver={l} /> }]),
+        ...(settlement === undefined ? [] : [{ id: "settle-doc",
+          label: t("exitdoc.tab"), render: () => (
+            <SettleDocPanel settlement={settlement} />) }]),
       ]} />
   );
 }

@@ -108,7 +108,10 @@ const ADDED = {
     // The Emirati records module (24bt): one reducer type, one slice.
     "emirati",
     // The journal export log (24bx).
-    "gex-log"],
+    "gex-log",
+    // The settlement document of the exit flow (24cd).
+    "settle-doc-issue", "settle-doc-sign", "settle-doc-refuse",
+    "settle-doc-withdraw", "settle-doc-undo"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -117,8 +120,9 @@ const ADDED = {
     "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign",
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
-    "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex"],
-  slices: 12,
+    "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
+    "settleDocs", "nextSettleDoc"],
+  slices: 13,
 };
 
 /**

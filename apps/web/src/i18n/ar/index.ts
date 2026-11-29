@@ -5,6 +5,7 @@ import type { ArOf } from "../types";
 import { absence } from "./absence";
 import { common } from "./common";
 import { errors } from "./errors";
+import { exitdoc } from "./exitdoc";
 import { explain } from "./explain";
 import { flags } from "./flags";
 import { home } from "./home";
@@ -22,4 +23,4 @@ import { welcome } from "./welcome";
 
 export const ar: ArOf<EnCatalog> = { absence, common, errors, shell, home,
   people, timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome,
-  resign, flags };
+  resign, flags, exitdoc };

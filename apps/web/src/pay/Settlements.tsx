@@ -36,6 +36,7 @@ import { DownloadDoc } from "../ui/DownloadDoc";
 import { explainSections } from "../pdf/explain";
 import { explainWords } from "../pdf/words";
 import { salaryFile } from "../tenant/say";
+import { SettleDocPanel } from "../exitdocs/Panel";
 
 type Kv = [string, PdfCell];
 
@@ -261,6 +262,8 @@ function Statement(p: { x: SettlementView }) {
           ...(sent === undefined ? [] : [{ id: "decision",
             label: "Decision", render: () => (
               <RequestPanel r={sent} what="Settlement" />) }]),
+          { id: "settle-doc", label: t("exitdoc.tab"), render: () => (
+            <SettleDocPanel settlement={x} />) },
           signTab(`settle:${x.employeeId}`),
         ]} />
       {open && (

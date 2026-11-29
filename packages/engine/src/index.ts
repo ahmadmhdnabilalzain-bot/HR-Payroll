@@ -8,6 +8,7 @@ export * from "./dates";
 export * from "./gratuity";
 export * from "./leave-accrual";
 export * from "./settlement";
+export * from "./termination";
 export * from "./preview";
 export * from "./rules/types";
 export * from "./rules/select";
