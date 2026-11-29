@@ -10,7 +10,8 @@ import type { Ctx, ItemModel, Resolver } from "./types";
 const RESOLVERS: Record<ItemKind, Resolver> = {
   "pay-issue": payIssue, decision, expiry, request, letter, task,
   notification, "gov-letter": govLetter, anomaly,
-  "clock-alert": clockAlert, "hiring-request": hiringRequest, leave: approvalKind("leave", "leave"),
+  "clock-alert": clockAlert, "hiring-request": hiringRequest,
+  leave: approvalKind("leave", "leave"),
   expense: approvalKind("expense", "expense"),
   overtime: approvalKind("overtime", "overtime"),
   // A document is a paper with an end date: the same record.

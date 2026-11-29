@@ -72,11 +72,14 @@ export const meOf = (d: DemoData, s: Pick<DemoState, "role">): string =>
   personFor(d, s.role);
 
 /** The rules for one capture at a clock event. */
-export function captureRules(s: DemoState, employeeId: string) {
+export function captureRules(s: DemoState, employeeId: string,
+  answered?: boolean) {
   const c = s.clockConsent[employeeId];
   const mode = s.clockSetting.mode;
-  const seen = c !== undefined;
-  const agreed = c?.agreed === true;
+  // `answered`: the notice was just answered and the store has not
+  // caught up yet in this render.
+  const seen = c !== undefined || answered !== undefined;
+  const agreed = answered ?? c?.agreed === true;
   return {
     mode,
     seen,

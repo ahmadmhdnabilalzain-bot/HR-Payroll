@@ -68,8 +68,8 @@ export function useClockActions(): ClockActions {
       gapReason: null, ...x } });
     toast.show(`${PAST[kind]}, ${state.clockNow}.`);
   };
-  const go = (kind: ClockKind): void => {
-    const r = captureRules(state, me);
+  const go = (kind: ClockKind, answered?: boolean): void => {
+    const r = captureRules(state, me, answered);
     if (r.photo(kind) || r.place(kind)) setCapture(kind);
     else {
       // A wanted photo with no agreement is flagged for HR, not blocked.
@@ -87,7 +87,8 @@ export function useClockActions(): ClockActions {
     <>
       {notice !== null && (
         <NoticeSheet open employeeId={me} onClose={() => setNotice(null)}
-          onDone={() => { const k = notice; setNotice(null); go(k); }} />)}
+          onDone={(agreed) => { const k = notice; setNotice(null);
+            go(k, agreed); }} />)}
       {capture !== null && (
         <CaptureSheet kind={capture} employeeId={me}
           onClose={() => setCapture(null)}
