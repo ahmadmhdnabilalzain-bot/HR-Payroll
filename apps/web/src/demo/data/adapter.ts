@@ -31,6 +31,7 @@ import { adaptSigning } from "./signing";
 import { adaptIt } from "./it";
 import { adaptGrades } from "./grades";
 import { adaptMessages } from "./messages";
+import { adaptOkr } from "./okr";
 import { adaptRecon } from "./recon";
 import { adaptEsign } from "./esign";
 import { adaptMoves } from "./moves";
@@ -164,6 +165,7 @@ export function adapt(c: DemoCompany): DemoData {
     grades: adaptGrades(c),
     messages: adaptMessages(c),
     recon: adaptRecon(c),
+    okr: adaptOkr(c),
   };
 }
 

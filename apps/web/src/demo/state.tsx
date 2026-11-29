@@ -233,6 +233,12 @@ import {
   type ReconAction,
   type ReconSlice,
 } from "./recon-state";
+import {
+  OKR_INITIAL,
+  reduceOkr,
+  type OkrAction,
+  type OkrSlice,
+} from "./okr-state";
 
 /** manager and employee: the team view and the self view; it: the IT
  * manager (access, connections, the audit chain; no company pay). */
@@ -240,7 +246,7 @@ export type Role = "hr" | "gm" | "manager" | "employee" | "it";
 /** "s": a section's own page of areas (`#/s/people`, the phone tab);
  * "me": the employee's own pages (payslips, documents, leave...). */
 export type Section = "home" | "pay-run" | "people" | "time-off" |
-  "reports" | "setup" | "s" | "me" | "item" | "messages" | "it";
+  "reports" | "setup" | "s" | "me" | "item" | "messages" | "it" | "okr";
 
 export type Verdict = "approve" | "decline";
 
@@ -256,7 +262,7 @@ export interface DemoState
     SandboxSlice, ReferralSlice, AuditorSlice, FinishSlice, EsignSlice,
     BonusSlice, CommissionSlice, ChecksSlice, HiringSlice,
     PoliciesSlice, AsksSlice, TasksSlice, MessagesSlice,
-    ExpirySlice, ReconSlice, ItSlice {
+    ExpirySlice, ReconSlice, ItSlice, OkrSlice {
   role: Role;
   /** Someone picked a person on the sign-in screen (demo/sign-in.ts). */
   signedIn: boolean;
@@ -330,6 +336,7 @@ export type Action =
   | ExpiryAction
   | ReconAction
   | ItAction
+  | OkrAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
   | { type: "notes-read"; ids: string[] }
@@ -367,6 +374,7 @@ export const INITIAL: DemoState = {
   ...EXPIRY_INITIAL,
   ...RECON_INITIAL,
   ...IT_INITIAL,
+  ...OKR_INITIAL,
   tasksDone: [], notesRead: [],
 };
 
@@ -597,6 +605,8 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "recon-unsign": return reduceRecon(s, a);
     case "it-log":
     case "it-unlog": return reduceIt(s, a);
+    case "okr-log":
+    case "okr-unlog": return reduceOkr(s, a);
   }
 }
 
