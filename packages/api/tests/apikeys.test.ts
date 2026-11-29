@@ -95,7 +95,7 @@ describe("API keys", () => {
       const url = `/v1/employees/${s.emp.report}`;
       for (const body of [{ lastWorkingDate: "2026-12-31" },
         { labourPersonId: "12345678901234" },
-        { emiratesIdNumber: "784-1990-1234567-1" },
+        { emiratesIdNumber: "784199000000999" },
         { managerId: s.emp.report }, { email: "swap@example.test" }]) {
         const r = await asKey(ctx, write.secret, s.companyId, "PATCH", url,
           body);
