@@ -3,7 +3,7 @@ import { maskIbanTail } from "../demo/data/governance";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { Amt, crumb, Page, Status, Tabs } from "./Bits";
+import { AmountInput, Amt, crumb, Page, Status, Tabs } from "./Bits";
 import { maySign, mayWork } from "./access";
 import { billTotal } from "./bills";
 import type { Pay } from "./usePay";
@@ -235,10 +235,8 @@ export function BatchPage(p: { pay: Pay; id: string }) {
             <label className={s.field}>{say("bank.text")}
               <input value={text} placeholder={`Transfer ${batch.ref}`}
                 onChange={(e) => setText(e.target.value)} /></label>
-            <label className={s.field}>{say("bank.amount")}
-              <input value={amt} inputMode="decimal"
-                placeholder={plainAmt(batchTotal(w, batch))}
-                onChange={(e) => setAmt(e.target.value)} /></label>
+            <AmountInput label={say("bank.amount")} value={amt}
+              placeholder={say("bank.sameTotal")} onChange={setAmt} />
           </div>
           <div className={s.actions}>
             <button type="submit" className={`${b.btn} ${b.secondary}`}>

@@ -2,6 +2,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { DemoProvider, type Role } from "../../src/demo/state";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
+import { AmountInput } from "../../src/payables/Bits";
 import { PayablesView } from "../../src/payables/PayablesView";
 import { ToastProvider } from "../../src/ui/Toast";
 import { findMoney } from "../../src/ui/moneyScan";
@@ -57,4 +58,30 @@ describe("Payables pages", () => {
       expect(container.textContent).not.toContain("GP-2026-0388");
     });
   }
+
+  it("an amount field shows the mask, not the figure, while hidden", () => {
+    for (const [hide, role] of [[true, "hr"], [false, "it"]] as const) {
+      const { container } = render(
+        <LocaleProvider>
+          <DemoProvider source={source}>
+            <As role={role} hide={hide}>
+              <AmountInput label="Net" value="3200.00" onChange={() => {}} />
+            </As>
+          </DemoProvider>
+        </LocaleProvider>);
+      const input = container.querySelector("input")!;
+      expect(input.value).not.toContain("3200");
+      expect(input.readOnly).toBe(true);
+      cleanup();
+    }
+    const { container } = render(
+      <LocaleProvider>
+        <DemoProvider source={source}>
+          <As role="hr">
+            <AmountInput label="Net" value="3200.00" onChange={() => {}} />
+          </As>
+        </DemoProvider>
+      </LocaleProvider>);
+    expect(container.querySelector("input")!.value).toBe("3200.00");
+  });
 });

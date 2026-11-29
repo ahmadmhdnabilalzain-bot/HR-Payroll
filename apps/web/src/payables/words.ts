@@ -269,6 +269,7 @@ export const EN = {
   "bank.amount": "Amount taken out", "bank.add": "Add the line",
   "bank.added": "Statement line added",
   "bank.err": "Enter the text and an amount as digits and a point.",
+  "bank.sameTotal": "Same as the batch total",
 } as const;
 
 export type WordKey = keyof typeof EN;
@@ -519,6 +520,7 @@ export const AR: Record<WordKey, string> = {
   "bank.amount": "المبلغ المسحوب", "bank.add": "أضف البند",
   "bank.added": "أُضيف بند الكشف",
   "bank.err": "أدخل النص والمبلغ بأرقام ونقطة.",
+  "bank.sameTotal": "مثل إجمالي الدفعة",
 };
 
 function fill(text: string, v: Vars): string {

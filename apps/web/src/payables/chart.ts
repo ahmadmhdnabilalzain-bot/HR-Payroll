@@ -55,6 +55,10 @@ export const accountName = (code: string, lang: "en" | "ar"): string => {
   return a === undefined ? code : a[lang];
 };
 
+/** "6120: Software". The colon keeps a code from reading as an amount. */
+export const accountLabel = (code: string, lang: "en" | "ar"): string =>
+  `${code}: ${accountName(code, lang)}`;
+
 export const isExpenseAccount = (code: string): boolean =>
   EXPENSE_ACCOUNTS.some((a) => a.code === code);
 

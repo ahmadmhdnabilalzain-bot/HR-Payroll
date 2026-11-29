@@ -2,7 +2,7 @@ import { useState } from "react";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { Amt, crumb, Page, Tabs } from "./Bits";
+import { AmountInput, Amt, crumb, Page, Tabs } from "./Bits";
 import { billNet, billTotal, billVat, duplicatesOf, findingsOf,
   workOutVat } from "./bills";
 import { EXPENSE_ACCOUNTS, TAX_CODE_NAMES } from "./chart";
@@ -110,9 +110,8 @@ export function BillForm(p: { pay: Pay; id: string; initial?: BillInput }) {
           <label className={s.field}>{say("form.number")}
             <input value={f.number} onChange={(e) =>
               setF({ ...f, number: e.target.value })} /></label>
-          <label className={s.field}>{say("form.printed")}
-            <input value={f.printed} inputMode="decimal" onChange={(e) =>
-              setF({ ...f, printed: e.target.value })} /></label>
+          <AmountInput label={say("form.printed")} value={f.printed}
+            onChange={(v) => setF({ ...f, printed: v })} />
           <label className={s.field}>{say("form.issued")}
             <input type="date" value={f.issueDate} onChange={(e) =>
               setF({ ...f, issueDate: e.target.value })} /></label>
@@ -127,12 +126,10 @@ export function BillForm(p: { pay: Pay; id: string; initial?: BillInput }) {
               <label className={s.field}>{say("form.desc", { n: i + 1 })}
                 <input value={l.description} onChange={(e) =>
                   setLine(l.key, { description: e.target.value })} /></label>
-              <label className={s.field}>{say("form.net")}
-                <input value={l.net} inputMode="decimal" onChange={(e) =>
-                  setLine(l.key, { net: e.target.value })} /></label>
-              <label className={s.field}>{say("form.vat")}
-                <input value={l.vat} inputMode="decimal" onChange={(e) =>
-                  setLine(l.key, { vat: e.target.value })} /></label>
+              <AmountInput label={say("form.net")} value={l.net}
+                onChange={(v) => setLine(l.key, { net: v })} />
+              <AmountInput label={say("form.vat")} value={l.vat}
+                onChange={(v) => setLine(l.key, { vat: v })} />
             </div>
             <div className={s.grid2}>
               <label className={s.field}>{say("form.account")}
@@ -140,7 +137,7 @@ export function BillForm(p: { pay: Pay; id: string; initial?: BillInput }) {
                   { account: e.target.value })}>
                   <option value="">{say("form.pick")}</option>
                   {EXPENSE_ACCOUNTS.map((a) => <option key={a.code}
-                    value={a.code}>{a.code} {a[pay.lang]}</option>)}
+                    value={a.code}>{a.code}: {a[pay.lang]}</option>)}
                 </select></label>
               <label className={s.field}>{say("form.tax")}
                 <select value={l.taxCode} onChange={(e) => setLine(l.key,

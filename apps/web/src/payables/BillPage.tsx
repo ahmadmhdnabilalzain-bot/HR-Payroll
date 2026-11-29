@@ -7,7 +7,7 @@ import { BillForm } from "./BillForm";
 import { maySign, mayWork } from "./access";
 import { blocking, billNet, billTotal, billVat, duplicatesOf, findingsOf }
   from "./bills";
-import { accountName, TAX_CODE_NAMES } from "./chart";
+import { accountLabel, TAX_CODE_NAMES } from "./chart";
 import { ledgerEvents } from "./events";
 import type { Bill } from "./model";
 import type { Pay } from "./usePay";
@@ -106,8 +106,8 @@ export function BillPage(p: { pay: Pay; id: string; edit: boolean }) {
           <tbody>
             {bill.lines.map((l) => (
               <tr key={l.id}><td>{l.description}</td>
-                <td>{l.account === "" ? "-" : `${l.account} ${
-                  accountName(l.account, pay.lang)}`}</td>
+                <td>{l.account === "" ? "-"
+                  : accountLabel(l.account, pay.lang)}</td>
                 <td>{l.taxCode} {TAX_CODE_NAMES[l.taxCode][pay.lang]}</td>
                 <td className={s.num}><Amt n={l.net} /></td>
                 <td className={s.num}>{l.vat === null ? "-"
@@ -214,7 +214,7 @@ export function BillPage(p: { pay: Pay; id: string; edit: boolean }) {
                 <th className={s.num}>{say("jr.credit")}</th></tr></thead>
               <tbody>
                 {events.lines.map((l, i) => (
-                  <tr key={`${l.account}${i}`}><td>{l.account} {accountName(
+                  <tr key={`${l.account}${i}`}><td>{accountLabel(
                     l.account, pay.lang)}</td>
                   <td className={s.num}>{l.debit > 0 ? <Amt n={l.debit} />
                     : ""}</td>

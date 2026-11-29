@@ -2,7 +2,7 @@ import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { Amt, Page, Status, Tabs } from "./Bits";
+import { AmountInput, Amt, Page, Status, Tabs } from "./Bits";
 import { mayWork } from "./access";
 import type { Pay } from "./usePay";
 import { tryAmt } from "./util";
@@ -100,9 +100,8 @@ export function BankCheck(p: { pay: Pay }) {
             <label className={s.field}>{say("bank.text")}
               <input value={text} onChange={(e) =>
                 setText(e.target.value)} /></label>
-            <label className={s.field}>{say("bank.amount")}
-              <input value={amt} inputMode="decimal" onChange={(e) =>
-                setAmt(e.target.value)} /></label>
+            <AmountInput label={say("bank.amount")} value={amt}
+              onChange={setAmt} />
           </div>
           {err !== "" && <p className={s.error} role="alert">{err}</p>}
           <div className={s.actions}>

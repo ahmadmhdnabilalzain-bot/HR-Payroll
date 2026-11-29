@@ -111,7 +111,7 @@ export function SupplierForm(p: FormProps) {
           <input value={f.nameAr} dir="rtl" onChange={(e) =>
             setF({ ...f, nameAr: e.target.value })} /></label>
         <label className={s.field}>{say("sup.trn")}
-          <input value={f.trn} inputMode="numeric" onChange={(e) =>
+          <input value={fmtTrn(f.trn)} inputMode="numeric" onChange={(e) =>
             setF({ ...f, trn: e.target.value.replace(/\s+/g, "") })} />
         </label>
         <label className={s.field}>{say("sup.address")}
@@ -228,7 +228,7 @@ export function SupplierPage(p: { pay: Pay; id: string }) {
             <input value={f.nameAr} dir="rtl" onChange={(e) =>
               setF({ ...f, nameAr: e.target.value })} /></label>
           <label className={s.field}>{say("sup.trn")}
-            <input value={f.trn} inputMode="numeric" onChange={(e) =>
+            <input value={fmtTrn(f.trn)} inputMode="numeric" onChange={(e) =>
               setF({ ...f, trn: e.target.value.replace(/\s+/g, "") })} />
           </label>
           <label className={s.field}>{say("sup.address")}

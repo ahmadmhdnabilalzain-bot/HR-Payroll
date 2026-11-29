@@ -2908,3 +2908,111 @@ gross 938,680.94, file 908,430.94 with 25,300.00 held; asserted in
 - Not done: held salary, fines, bonus and commission sends have no
   recipient and no note; pay requests still have no GM list of their own;
   the audit mappers belong to another agent.
+
+## 24ax. Supplier payables in the demo: suppliers, bills, batches, bank check (29 Nov)
+
+Status word: BUILT in the web demo (one module folder,
+`apps/web/src/payables`, found by the kernel; no shared list edited).
+The API's slice B is untouched; the screens do not call it. Not
+deployed, not pushed.
+
+What a person can do (HR enters, the General manager signs off, or the
+other way round; the finance seats join once `nav/seats.ts` lists the
+four area ids for them, see the merge notes):
+- Suppliers (`#/payables/suppliers`): list, add, edit, TRN (15 digits,
+  no duplicate), bank detail with the existing mod-97 IBAN check
+  (`ibanValid` from `demo/data/governance`). A new or changed bank
+  detail is a request that a second person signs off; no payment uses
+  it before then. The supplier's own page shows the history.
+- Bills (`#/payables/bills`): enter by hand or start from a
+  signed-off "supplier invoice" draft of Documents read (mapped by the
+  contract's `billReadingFrom`, never auto-booked). Lines carry an
+  account (the demo's minimal chart) and a tax code (SR, ZR, EX, OOS,
+  UND). VAT is typed from the document or worked out on request by the
+  engine (`vatRatesOn`, `computeDocumentVat`: once per bill, shared by
+  largest remainder); a line from a reading starts with no account, no
+  VAT and `UND`, and the bill cannot be sent until a person decides.
+  The engine's `checkBill` findings are listed in words; an error stops
+  the send. A likely duplicate (engine `findDuplicates`) needs a reason.
+  States: draft, waiting for sign-off, booked, paid, declined. The
+  maker takes back before a decision; the decider takes back after.
+- Payments (`#/payables/payments`): pick booked bills, propose a
+  batch, a second person signs it off, then "Mark as paid" records
+  that the payment was made. No payment file is made: the contract's
+  batch says `file.available: false`, no supplier-payment layout is
+  sourced in the repo, and the WPS neutral file is a salary layout.
+  The page says so. A paid bill cannot be paid twice; a bill sits in
+  one live batch; a supplier with a bank change waiting, or none signed
+  off, holds its bills back.
+- Bank check (`#/payables/bank`): a paid batch is confirmed when a
+  statement line has the batch total and carries the batch reference
+  (or, for a one-bill batch, the supplier's first word); a line is used
+  once; nothing is matched from an amount alone. The statement is typed
+  in (demo); the seeded batch has its line and a bank charge stays
+  unexplained. This is NOT the payroll reconciliation (`pay.recon`,
+  demo-data), which is untouched.
+
+Where an entry shows: the supplier list and page, the bills list and
+page ("Where this shows": list, supplier, batch, bank check, ledger),
+the payments list, the bank check, the nav count (what waits for the
+person; none is a decision, so Waiting for a decision stays 4), Home
+To-do and the bell for the person who signs off (and the maker's
+outcome notes), the audit trail (one line per step, names and numbers
+only, never an amount, IBAN or TRN) and the palette (suppliers, bills
+and batches made in the session). Everything amount-bearing is
+`<Money/>`: Hide amounts masks it; the IT manager, a manager and an
+employee get "Not available" and no figure. The untouched demo is
+unchanged: the seeds are all settled, no provider returns a row before
+someone acts, and the four headline figures and HR's 4 are asserted.
+
+Decision words: sign off, book, decline; never "approved". Money is
+whole fils in an integer (a safe-integer check on every amount, cap
+10 billion AED); the state is JSON-safe (the kernel test saves it).
+
+THE INTERFACE FOR THE LEDGER MODULE (`payables/events.ts`):
+`ledgerEvents(state.payables): LedgerEvent[]`, derived, so a take-back
+removes its event. Three kinds, each with `lines: {account, debit,
+credit}[]` that balance (fils):
+- `bill-booked`: `billId, supplierId, supplierName, number, date,
+  net, vat, gross`, `posting` (the engine's own `PostingEventInput`,
+  event "bill", one group per account and tax code with `bill.net`,
+  `bill.vat`, `bill.gross`, from `billEvent`), and suggested lines: Dr
+  each coded expense account, Dr 1415 Input VAT held pending, Cr 2010
+  Trade payables (the engine's BILL_RULE_DEFS data). The live bill rule
+  still needs two people (24aa); VAT recoverability is not decided.
+- `batch-paid`: `batchId, ref, date, total, items[]`; suggested Dr
+  2010, Cr 1090 Payments released, not yet cleared. The engine has no
+  event for it; the shape is this module's own.
+- `payment-cleared`: when a statement line confirms the batch; Dr 1090,
+  Cr 1010 Bank.
+Accounts: the demo has no supplier chart (its journal holds the pay
+accounts), so `payables/chart.ts` copies 2010, 1415, 1090, 1010 and
+ten expense codes from the API's starting chart; a test reads
+`packages/api/src/ledger/templates/accounts.json` and fails on any
+drift in a code, a name or an Arabic name.
+
+Edits outside the folder (each small; merge notes):
+- `src/api/contract.ts`: re-exports `billReadingFrom` and three types
+  (the boundary test lets only that file import the contract).
+- `src/shell/records.ts`: two lines, the palette calls
+  `payablesRecords`.
+- `tests/unit/kernel-registry.test.ts`: the added lists (areas,
+  section, 15 action types, state key, slice 3 to 4, notes and tasks
+  ids). The ledger module's agent edits the same lists: expect a
+  conflict on those lines.
+- `e2e/leak-routes.d/payables.json` (generated).
+
+Not done, on purpose or for lack of a source:
+- Finance seats (`finance_officer`, `accountant`) cannot open the
+  pages until `nav/seats.ts` adds `payables.suppliers`,
+  `payables.bills`, `payables.payments`, `payables.bank` to both
+  grants (shared list, not edited). The module's own seat rules
+  already allow them.
+- Documents read still says "Booking comes with the finance ledger,
+  a later step" (and an e2e asserts it); the bills page lists the
+  signed-off drafts instead. Reword both when the owner agrees.
+- No foreign currency, reverse charge, credit notes or purchase
+  orders (the engine refuses reverse charge in this mode); no payment
+  file; the statement is typed, not read.
+- Arabic is marked "needs native review" and was not read by a native
+  speaker. Tax words and accounts follow the API template's Arabic.

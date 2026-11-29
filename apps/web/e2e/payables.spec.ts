@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { findMoney } from "../src/ui/moneyScan";
 
 /**
  * Supplier payables, one walk: add a supplier, enter a bill, sign it
@@ -25,6 +26,9 @@ const bell = async (page: Page, text: string | RegExp): Promise<void> => {
   await expect(sheet.getByText(text).first()).toBeVisible();
   await page.keyboard.press("Escape");
 };
+/** A select inside its wrapping label (the label's text starts so). */
+const select = (page: Page, label: RegExp) =>
+  page.locator("label", { hasText: label }).locator("select");
 const heading = (page: Page, name: string | RegExp) =>
   page.getByRole("heading", { level: 1, name });
 
@@ -63,14 +67,14 @@ test("a supplier bill: entered, signed off, paid, confirmed by the bank",
     await asRole(page, /HR manager/);
     await bell(page, "A supplier bank detail was signed off");
     await go(page, "#/payables/bills/new");
-    await page.getByLabel("Supplier", { exact: true })
-      .selectOption({ label: "E2E Supplies LLC" });
+    await select(page, /^Supplier/).selectOption({ label:
+      "E2E Supplies LLC" });
     await page.getByLabel("Bill number").fill("E2E-001");
     await page.getByLabel("Issue date").fill("2026-10-20");
     await page.getByLabel("Line 1: what it is").fill("Software licences");
     await page.getByLabel("Net amount").fill("2000.00");
-    await page.getByLabel("Account", { exact: true }).selectOption("6120");
-    await page.getByLabel("Tax code").selectOption("SR");
+    await select(page, /^Account/).selectOption("6120");
+    await select(page, /^Tax code/).selectOption("SR");
     await page.getByRole("button", { name: "Work out VAT" }).click();
     await expect(page.getByLabel("VAT shown")).toHaveValue("100.00");
     await page.getByRole("button", { name: "Save the draft" }).click();
@@ -93,9 +97,9 @@ test("a supplier bill: entered, signed off, paid, confirmed by the bank",
     await expect(page.getByText("Booked", { exact: true }).first())
       .toBeVisible();
     await expect(page.getByText(/Ready for the ledger/)).toBeVisible();
-    await expect(page.getByRole("cell", { name: /1415 Input VAT/ }))
+    await expect(page.getByRole("cell", { name: /1415: Input VAT/ }))
       .toBeVisible();
-    await expect(page.getByRole("cell", { name: /2010 Trade payables/ }))
+    await expect(page.getByRole("cell", { name: /2010: Trade payables/ }))
       .toBeVisible();
 
     // HR puts it in a batch; the General manager signs the batch off.
@@ -144,11 +148,31 @@ test("a supplier bill: entered, signed off, paid, confirmed by the bank",
     await expect(page.locator("li", { hasText: "E2E Supplies LLC" })
       .first()).toContainText("1 bills");
 
+    // Hide amounts: no figure on any page of the walk, in text or inputs.
+    await asRole(page, /HR manager/);
+    await page.getByRole("button", { name: "Hide amounts" }).click();
+    for (const hash of ["#/payables", "#/payables/suppliers",
+      "#/payables/suppliers/sup-1", "#/payables/bills",
+      "#/payables/bills/bill-1", "#/payables/bills/new",
+      "#/payables/payments", "#/payables/payments/batch-1",
+      "#/payables/payments/batch-s1", "#/payables/bank"]) {
+      await go(page, hash);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      const texts = await page.evaluate(() => [document.body.innerText,
+        ...[...document.querySelectorAll("input, select")].map((e) =>
+          (e as HTMLInputElement).value),
+        ...[...document.querySelectorAll("[placeholder], [aria-label]")]
+          .map((e) => `${e.getAttribute("placeholder") ?? ""} ${
+            e.getAttribute("aria-label") ?? ""}`)]);
+      expect(texts.flatMap((x) => findMoney(x)), hash).toEqual([]);
+    }
+
     // Every step is in the audit trail, none with an amount.
     await asRole(page, /IT manager/);
     await go(page, "#/reports/audit");
     await expect(page.getByText(/marked payment batch PB-0003 as paid/))
       .toBeVisible();
     await go(page, "#/payables/bills");
-    await expect(page.getByText("Not available")).toBeVisible();
+    // The IT manager is turned away at the route, and sees no figure.
+    await expect(heading(page, "This page is for HR")).toBeVisible();
   });
