@@ -2,8 +2,10 @@
 
 ## START HERE (updated 29 Nov 2026, account switch)
 
-**Update 29 Nov (later):** the Monday list is merged on branch
-`claude/affectionate-carson-0qoxdu` (LEDGER section 24). That branch, not
+**Update 29 Nov (later):** most of the Monday list is merged on branch
+`claude/affectionate-carson-0qoxdu` (LEDGER sections 24 to 24c); item pages
+and the dead-click leftovers were still being built; no merged commit has
+passed the owner's full gate yet. That branch, not
 quirky-wozniak, is the current source until the owner says otherwise.
 
 Paste or follow this in a fresh session. Everything below this section is

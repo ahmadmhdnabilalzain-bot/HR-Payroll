@@ -1135,3 +1135,34 @@ removes. Rules for every builder, binding like the verdict list:
    steps, after: M"); a feature that adds work without removing it is sent back.
 7. Honest automation: say what was inferred and from what; show confidence;
    one tap to correct; never invent data to look smart.
+
+### 24c. The bar is the real product, not the demo (owner, 29 Nov)
+
+Owner: "dont consider the build readiness just for the demo. i need
+perfection." Written bar, binding:
+- A feature counts as done only when it is (1) designed from a spec and
+  challenged, (2) backed: contract schema, API route, migration, row-level
+  security, audit entry, tests, and (3) verified in a browser by walking the
+  real job as the person, on the exact commit. A screen on in-memory demo
+  state is a "demo scene", not a feature.
+- Status vocabulary for every feature: demo scene / backed / verified. Honest
+  status below; none of the features built this session is past "demo scene"
+  except where noted.
+- Nothing is called ready, done or merged without evidence; every miss is
+  reported. "Perfection" cannot be certified; the written bar and the open
+  list are the commitment.
+- Needs the owner's accounts or decisions, cannot be made real from the build
+  container: outbound email, a document-reading (OCR) service, a live bank
+  feed or statement import, an accounting-system connection, Safari and
+  Vivobook testing, native Arabic review, counsel review of the PRO link and of
+  fines recovery, a penetration test, real hosting and key management.
+- Order from now: verify and back what exists before new modules (fleet,
+  finance, document reading stay queued behind a spec and a fresh review).
+  Money (reconciliation, quotation to payable, fines recovery) gets the
+  independent money review; the PRO link and document reading get a security
+  review and the legal checklist in prelaunch-audit.md.
+
+Status of this session's features: item pages, PRO share, bank
+reconciliation, IT requests, appraisals, CSV and Excel export, letterhead
+PDFs, dead-click guard: demo scene (CSV/Excel and PDF are client-side and
+real as files). Backed: none. Verified in a browser: none yet.
