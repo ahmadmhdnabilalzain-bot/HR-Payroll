@@ -83,8 +83,8 @@ another agent's read; I cite it by file, not by its URLs.
 ## 1. Direct answer
 
 Yes. There is not one reason; there are eighteen rows below, and for a bank's
-first-pass vendor review the competitors lead us on most of them today.
-The decisive ones are not about features:
+first-pass vendor review the competitors lead us on most of them today. The
+decisive ones are not about features:
 
 (a) Most vendors I read state ISO 27001 and/or SOC 2 Type II and several state
 third-party penetration tests (vendor statements; no certificate or report was
@@ -111,8 +111,8 @@ outsider has checked them.
 
 Closable before a first paying bank: the paper (DPA, sub-processor list, breach
 terms, recovery targets, SLA draft, questionnaire answers), the engineering gaps
-(UAE host, TLS, KMS, backup encryption, edge limits, CI scans) and a
-third-party penetration test. Not closable in that time: a SOC 2 Type II report
+(UAE host, TLS, KMS, backup encryption, edge limits, CI scans) and a third-party
+penetration test. Not closable in that time: a SOC 2 Type II report
 (it covers a period of operation by its own definition), a track record,
 references, funding or company size, and probably an ISO 27001 certificate.
 Whether a bank accepts a bank-hosted, bank-audited deployment in place of those
@@ -585,74 +585,82 @@ Y (yes), P (partly), N (no).
 Each item is a design property checked by our own tests and AI reviews. None is
 independently verified, so none is yet an advantage that a bank has seen.
 
-1. Tenant isolation enforced in the database. Row-level security on every tenant
-   table, forced for the table owner; the API role is not a superuser, has no
-   BYPASSRLS, owns nothing, and the API refuses to start otherwise. Executed
-   catalog check on `8a0461b`: 115 tables, all but five global tables have RLS
-   enabled and forced (24ae and 24ai have since added two more global tables,
-   `throttle_counters` and `sessions_archive`), 125 policies, none without the
-   company function; cross-tenant probes returned 403 and 404; a positive
-   control returned 200
+1. [built and tested] Tenant isolation enforced in the database. Row-level
+   security on every tenant table, forced for the table owner; the API role is
+   not a superuser, has no BYPASSRLS, owns nothing, and the API refuses to start
+   otherwise. Executed catalog check on `8a0461b`: 115 tables, all but five
+   global tables have RLS enabled and forced (24ae and 24ai have since added two
+   more global tables, `throttle_counters` and `sessions_archive`), 125
+   policies, none without the company function; cross-tenant probes returned 403
+   and 404; a positive control returned 200
    (security-review.md baseline table; `rls-catalog.test.ts`; the
    real-PostgreSQL suite runs in CI and fails if skipped). Vendors say "logical
    separation" by identifiers or containers [S5][S6] and "multi-tenant storage"
    with application-level authorisation
    ([S3] Annexure A.2d). Mine is a stronger design statement; it is not proof
    against an outsider's test (G02).
-2. Two-person and fresh-factor controls on money. Pay-run approval needs an
-   owner session with a second factor, a person other than the creator, a draft
-   run, and re-hashed inputs
-   (`payroll/pay-runs.ts`); a recent-MFA window on ten named routes
-   (migration 2019, `recent-mfa-and-jobs.test.ts`); a contract test fails when
-   an owner-only write lacks MFA (`owner-step-up.test.ts`); ledger grants with
-   separation of duty in the database. Bayzat claims "Critical workflows like
-   payments processing and changing sensitive employee data require
-   re-authentication" and "Custom Approval Flows" [S1]: equal in claim; ours is
-   checked by tests, theirs by an auditor we cannot see.
-3. Tamper-evident audit. Hash-chained, append-only per company, update, delete
-   and truncate refused by triggers, allowlisted fields so secrets are not
-   written, a verify command, and a detected deliberate edit (runbook 7.2;
-   `audit.test.ts`). Vendors say "Every action is logged and timestamped" [S1]
-   and "audit trails" without a tamper claim in the pages I read.
-4. Field-level encryption with context binding. AES-256-GCM with per-company
-   keys, associated data binding company, table, column and row; versioned
-   master keys and a re-wrap job (24ai; `keyring.test.ts`,
-   `recent-mfa-and-jobs.test.ts`). Vendors say "encrypted at rest" [S3][S5].
-   Gap: master key in an environment variable (G11).
-5. Authentication hardening. scrypt (N 2^16), delayed rather than locked wrong
-   passwords, a database-shared throttle that holds across instances and
-   restarts, uniform 401 for unknown, wrong and SSO-only
+2. [built and tested] Two-person and fresh-factor controls on money. Pay-run
+   approval needs an owner session with a second factor, a person other than the
+   creator, a draft run, and re-hashed inputs
+   (`payroll/pay-runs.ts`); a recent-MFA window on ten named routes (migration
+   2019; `recent-mfa-and-jobs.test.ts`: an older code asks again, a step-up with
+   a fresh code reopens the window); `owner-step-up.test.ts` (a password-only
+   session cannot invite an owner; six other owner-only writes refuse it too);
+   ledger grants with separation of duty in the database. Bayzat claims
+   "Critical workflows like payments processing and changing sensitive employee
+   data require re-authentication" and "Custom Approval Flows" [S1]: equal in
+   claim; ours is checked by tests, theirs by an auditor we cannot see.
+3. [built and tested] Tamper-evident audit. Hash-chained, append-only per
+   company, update, delete and truncate refused by triggers, allowlisted fields
+   so secrets are not written, a verify command, and a detected deliberate edit
+   (runbook 7.2; `audit.test.ts`). Vendors say "Every action is logged and
+   timestamped" [S1] and "audit trails" without a tamper claim in the pages I
+   read.
+4. [built and tested] Field-level encryption with context binding. AES-256-GCM
+   with per-company keys, associated data binding company, table, column and
+   row; `keyring.test.ts` (round trip, wrong AAD refused, another company's key
+   refused); versioned master keys and a re-wrap job are described in LEDGER
+   24ai as tested on pglite and a real PostgreSQL (I did not open that test).
+   Vendors say "encrypted at rest" [S3][S5]. Gap: master key in an environment
+   variable (G11).
+5. [built and tested] Authentication hardening. scrypt (N 2^16), delayed rather
+   than locked wrong passwords, a database-shared throttle that holds across
+   instances and restarts, uniform 401 for unknown, wrong and SSO-only
    (24ae; `throttle-shared.test.ts`, `throttle-pg.integration.test.ts` on a real
    PostgreSQL). Note two repo documents are stale on this: the security review's
    "open" list (per-process throttle) and its "locked" description are
    superseded by 24ae and 24ai; the checklist's own "Not done" list still holds
    rows that code now answers (headers, throttle, Actions SHAs).
-6. Code and data ownership. If a client holds a private repository and its own
-   database, it can inspect the code, run its own scans, and is better placed to
-   meet CBUAE 5.2 ("unfettered access to all of its data ... upon termination").
-   A multi-tenant vendor can only offer a contract and a 30-day retrieval window
+6. [described only] Code and data ownership. If a client holds a private
+   repository and its own database, it can inspect the code, run its own scans,
+   and is better placed to meet CBUAE 5.2 ("unfettered access to all of its data
+   ... upon termination"). A multi-tenant vendor can only offer a contract and a
+   30-day retrieval window
    (Keka [S3] cl. 11c). This is a design property; not tested with a bank; and
    it moves operational duties (patching, backup, TLS) to whoever hosts (G11).
-7. Tailoring per client (sector profile, modules, role grants, rule packs,
-   signed packs verified with ed25519 in `tenant/pack-apply.ts`). Built in part:
-   the API does not read the module switches yet (G10). Odoo is the closest peer
-   in "self-hostable and customisable"
+7. [built, not independently verified] Tailoring per client (sector profile,
+   modules, role grants, rule packs, signed packs verified with ed25519 in
+   `tenant/pack-apply.ts`). Built in part: the API does not read the module
+   switches yet (G10). Odoo is the closest peer in "self-hostable and
+   customisable"
    (its hosting list is in G03, [S19]), with a large partner base we lack.
-8. Masking by role and type. Server-side money masking in the ledger
+8. [built, not independently verified] Masking by role and type. Server-side
+   money masking in the ledger
    (`view-pay-cost` grant, owner is no exception) and one serialiser for people
    data; client masking is by regex fallback and weaker
    (full-code-review 4). Vendors say role-based access [S1][S3]; none states
    per-field pay masking in the pages read.
-9. Input handling. Upload sniffing by magic bytes, size caps, SSRF guard on
-   webhooks, parameterised SQL with identifier maps, CSV formula guards,
-   letter-PDF sandbox (security-review "Checked and found sound"). EXIF is not
-   stripped (finding 9, open).
-10. Contract honesty on law. Vendors' DPAs and pages claim compliance; our
-    screens make no compliance claim, and every legal row cites a primary text
-    with a stated gap (24s). This is a trust asset only if a bank values caution
-    over reassurance.
-11. Equal: WPS SIF generation (all vendors claim it), TOTP MFA, role-based
-    access, scoped API keys and webhooks, encryption in transit and at rest
+9. [built and tested] Input handling. Upload sniffing by magic bytes, size caps,
+   SSRF guard on webhooks, parameterised SQL with identifier maps, CSV formula
+   guards, letter-PDF sandbox (security-review "Checked and found sound"). EXIF
+   is not stripped (finding 9, open).
+10. [described only] Contract honesty on law. Vendors' DPAs and pages claim
+    compliance; our screens make no compliance claim, and every legal row cites
+    a primary text with a stated gap (24s). This is a trust asset only if a bank
+    values caution over reassurance.
+11. [built and tested] Equal: WPS SIF generation (all vendors claim it), TOTP
+    MFA, role-based access, scoped API keys and webhooks, encryption in transit
+    and at rest
     (when TLS is added).
 
 ## 4. Due-diligence questionnaire, with our answer today
@@ -884,3 +892,4 @@ substitutes in G08.
     `docs/legal/register.md` beyond rows L01 to L11; `packages/api/src` beyond
     targeted greps. Test files were checked only for test titles that match the
     claim made.
+
