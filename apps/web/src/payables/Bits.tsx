@@ -45,7 +45,7 @@ export function Page(p: { title: string; children: ReactNode }) {
 const TABS: [WordKey, string[]][] = [
   ["tab.home", []], ["tab.suppliers", ["suppliers"]],
   ["tab.bills", ["bills"]], ["tab.payments", ["payments"]],
-  ["tab.bank", ["bank"]],
+  ["tab.stmt", ["statement"]],
 ];
 
 /** The five pages of Payables, one row; the current one is marked. */

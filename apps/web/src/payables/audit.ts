@@ -30,28 +30,28 @@ export function payablesAudit(a: PayablesAction, c: AuditCtx):
   switch (a.type) {
     case "pay-supplier-add": return make("pay.supplier-added", "pay",
       { kind: "supplier", id: "new", label: a.fields.name },
-      `${who} added the supplier ${a.fields.name}.` + (a.bank === null ? ""
-        : " A bank detail waits for a second person to sign it off."));
+      `${who} added the supplier ${a.fields.name}.` + (a.acct === null ? ""
+        : " A payment account waits for a second person to sign it off."));
     case "pay-supplier-edit": return make("pay.supplier-edited", "pay",
-      sup(a.id), `${who} changed the details of a supplier (not the bank ` +
-      "detail).");
-    case "pay-bank-request": return make("pay.bank-change-requested", "pay",
-      sup(a.supplierId), `${who} asked to change the bank detail of ` +
+      sup(a.id), `${who} changed the details of a supplier (not the payment ` +
+      "account).");
+    case "pay-acct-request": return make("pay.acct-change-requested", "pay",
+      sup(a.supplierId), `${who} asked to change the payment account of ` +
       `${supplierOf(w, a.supplierId)?.name ?? "a supplier"}. A second ` +
       "person signs it off before any payment uses it.");
-    case "pay-bank-decide": {
+    case "pay-acct-decide": {
       const ch = w.changes.find((x) => x.id === a.id);
-      return make(a.verdict === "sign-off" ? "pay.bank-change-signed-off"
-        : "pay.bank-change-declined", "pay", sup(ch?.supplierId ?? ""),
+      return make(a.verdict === "sign-off" ? "pay.acct-change-signed-off"
+        : "pay.acct-change-declined", "pay", sup(ch?.supplierId ?? ""),
       `${who} ${a.verdict === "sign-off" ? "signed off" : "declined"} a ` +
-        "bank detail for " + (supplierOf(w, ch?.supplierId ?? "")?.name ??
+        "payment account for " + (supplierOf(w, ch?.supplierId ?? "")?.name ??
         "a supplier") + ".");
     }
-    case "pay-bank-undo": {
+    case "pay-acct-undo": {
       const ch = w.changes.find((x) => x.id === a.id);
-      return make("pay.bank-change-decision-undone", "pay",
+      return make("pay.acct-change-decision-undone", "pay",
         sup(ch?.supplierId ?? ""), `${who} took back a decision on a ` +
-        "bank detail.");
+        "payment account.");
     }
     case "pay-bill-save": return make(a.bill.id === ""
       ? "pay.bill-drafted" : "pay.bill-edited", "pay",
@@ -89,7 +89,7 @@ export function payablesAudit(a: PayablesAction, c: AuditCtx):
       `${who} marked payment batch ${batchOf(w, a.id)?.ref ?? ""} as paid.` +
       " This records that the payment was made; it moves no money.");
     case "pay-stmt-add": return make("pay.statement-line-added", "pay",
-      { kind: "bank-statement", id: "new", label: "Bank statement line" },
-      `${who} entered a bank statement line dated ${a.date}.`);
+      { kind: "statement", id: "new", label: "Account statement line" },
+      `${who} entered a account statement line dated ${a.date}.`);
   }
 }

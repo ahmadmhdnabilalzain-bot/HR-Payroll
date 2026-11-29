@@ -20,7 +20,7 @@ export interface Account {
 export const TRADE_PAYABLES = "2010";
 export const INPUT_VAT_HELD = "1415";
 export const RELEASED_NOT_CLEARED = "1090";
-export const BANK = "1010";
+export const CASH_ACCOUNT = "1010";
 
 export const EXPENSE_ACCOUNTS: readonly Account[] = [
   { code: "5410", en: "Visa and ID costs", ar: "تكاليف التأشيرات والهوية" },
@@ -30,7 +30,6 @@ export const EXPENSE_ACCOUNTS: readonly Account[] = [
   { code: "6120", en: "Software", ar: "البرمجيات" },
   { code: "6210", en: "Fuel", ar: "الوقود" },
   { code: "6240", en: "Vehicle insurance", ar: "تأمين المركبات" },
-  { code: "6310", en: "Bank charges", ar: "الرسوم البنكية" },
   { code: "6410", en: "Government and PRO fees",
     ar: "الرسوم الحكومية ورسوم المعقّب", taxCode: "UND" },
   { code: "6420", en: "Professional and agent fees",
@@ -41,7 +40,6 @@ export const EXPENSE_ACCOUNTS: readonly Account[] = [
 
 /** The other accounts the events name, for the ledger's join. */
 export const SYSTEM_ACCOUNTS: readonly Account[] = [
-  { code: BANK, en: "Bank", ar: "البنك" },
   { code: RELEASED_NOT_CLEARED, en: "Payments released, not yet cleared",
     ar: "مدفوعات صدرت ولم تتم تسويتها" },
   { code: INPUT_VAT_HELD, en: "Input VAT, held pending",

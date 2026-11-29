@@ -129,7 +129,7 @@ export function BatchPage(p: { pay: Pay; id: string }) {
     if (n === null || n === 0) return;
     pay.act({ type: "pay-stmt-add", date, text: text === ""
       ? `Transfer ${batch.ref}` : text, amount: n, by: pay.me });
-    toast.show(say("bank.added"));
+    toast.show(say("stm.added"));
   };
   return (
     <Page title={say("pay.heading", { ref: batch.ref })}>
@@ -161,13 +161,13 @@ export function BatchPage(p: { pay: Pay; id: string }) {
               const bill = billOf(w, id);
               const sup = bill === undefined ? undefined
                 : supplierOf(w, bill.supplierId);
-              const bank = sup === undefined ? null : bankOf(w, sup.id);
+              const acct = sup === undefined ? null : bankOf(w, sup.id);
               return bill === undefined ? null : (
                 <tr key={id}><td>{sup?.name}</td>
                   <td><a href={hrefOf("payables", "bills", id)}>
                     {bill.number}</a></td>
-                  <td>{bank === null ? say("sup.noBank") : `${
-                    bank.bankName}, ${maskIbanTail(bank.iban)}`}</td>
+                  <td>{acct === null ? say("sup.noAcct") : `${
+                    acct.bankName}, ${maskIbanTail(acct.iban)}`}</td>
                   <td className={s.num}><Amt n={billTotal(bill)} /></td>
                 </tr>);
             })}
@@ -229,22 +229,22 @@ export function BatchPage(p: { pay: Pay; id: string }) {
           <h2 className={s.h2}>{say("pay.stmtTitle")}</h2>
           <p className={s.muted}>{say("pay.stmtNote")}</p>
           <div className={s.grid2}>
-            <label className={s.field}>{say("bank.date")}
+            <label className={s.field}>{say("stm.date")}
               <input type="date" value={date} onChange={(e) =>
                 setDate(e.target.value)} /></label>
-            <label className={s.field}>{say("bank.text")}
+            <label className={s.field}>{say("stm.text")}
               <input value={text} placeholder={`Transfer ${batch.ref}`}
                 onChange={(e) => setText(e.target.value)} /></label>
-            <AmountInput label={say("bank.amount")} value={amt}
-              placeholder={say("bank.sameTotal")} onChange={setAmt} />
+            <AmountInput label={say("stm.amount")} value={amt}
+              placeholder={say("stm.sameTotal")} onChange={setAmt} />
           </div>
           <div className={s.actions}>
             <button type="submit" className={`${b.btn} ${b.secondary}`}>
-              {say("bank.add")}</button></div>
+              {say("stm.add")}</button></div>
         </form>)}
       {batch.state === "paid" && confirmed && <p className={s.note}>
-        {say("pay.confirmedNote")} <a href={hrefOf("payables", "bank")}>
-          {say("tab.bank")}</a></p>}
+        {say("pay.confirmedNote")} <a href={hrefOf("payables", "statement")}>
+          {say("tab.stmt")}</a></p>}
     </Page>
   );
 }

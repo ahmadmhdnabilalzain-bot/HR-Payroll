@@ -3,12 +3,12 @@
   "#/payables/suppliers",
   "#/payables/bills",
   "#/payables/payments",
-  "#/payables/bank"
+  "#/payables/statement"
  ],
  "gm": [
   "#/payables/suppliers",
   "#/payables/bills",
   "#/payables/payments",
-  "#/payables/bank"
+  "#/payables/statement"
  ]
 }

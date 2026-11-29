@@ -18,7 +18,7 @@ const PAGES: string[][] = [[], ["suppliers"], ["suppliers", "new"],
   ["suppliers", "sup-s1"], ["bills"], ["bills", "new"],
   ["bills", "bill-s1"], ["bills", "bill-s4"], ["bills", "bill-s5"],
   ["bills", "bill-s6"], ["payments"], ["payments", "new", "bill-s4"],
-  ["payments", "batch-s1"], ["payments", "batch-s2"], ["bank"]];
+  ["payments", "batch-s1"], ["payments", "batch-s2"], ["statement"]];
 
 function show(rest: string[], role: Role, hide: boolean) {
   return render(

@@ -8,7 +8,7 @@ import { EXPENSE_ACCOUNTS, SYSTEM_ACCOUNTS } from "../../src/payables/chart";
 import { linesBalance, ledgerEvents } from "../../src/payables/events";
 import {
   PAYABLES_INITIAL,
-  type Bank,
+  type PayAcct,
   type BillLine,
   type PayablesState,
 } from "../../src/payables/model";
@@ -37,8 +37,8 @@ const step = (p: PayablesState, a: PayablesAction, role: Role = "hr"):
 const run = (p: PayablesState, ...as: PayablesAction[]): PayablesState =>
   as.reduce((x, a) => step(x, a), p);
 
-const bank = (n: number): Bank => ({ iban: sampleIban(n),
-  bankName: "Sample Bank A" });
+const bank = (n: number): PayAcct => ({ iban: sampleIban(n),
+  bankName: "Sample Commercial A" });
 
 const line = (net: number, vat: number | null, taxCode: BillLine["taxCode"]
   = "SR", i = 1): BillLine => ({ id: `l${i}`, description: "x", net, vat,
@@ -50,12 +50,12 @@ const input = (over: Partial<BillInput> = {}): BillInput => ({ id: "",
     vat: 5_000, account: "6120", taxCode: "SR" }], printedTotal: null,
   source: "hand", fromDraft: null, fileHash: null, ...over });
 
-/** A supplier with a signed-off bank detail, ready for bills. */
+/** A supplier with a signed-off payment account, ready for bills. */
 const withSupplier = (): PayablesState => run(PAYABLES_INITIAL,
   { type: "pay-supplier-add", fields: { name: "Test Supplies LLC",
     nameAr: "", trn: "100111222333444", address: "Abu Dhabi" }, by: A,
-  on: DAY, bank: { bank: bank(7), reason: "Bank letter" } },
-  { type: "pay-bank-decide", id: "chg-1", verdict: "sign-off", by: B,
+  on: DAY, acct: { acct: bank(7), reason: "Account letter" } },
+  { type: "pay-acct-decide", id: "chg-1", verdict: "sign-off", by: B,
     on: DAY });
 
 /** Enter, send and sign off one bill. */
@@ -207,10 +207,10 @@ describe("batches", () => {
         id: fc.constantFrom("batch-1", "batch-2", "batch-3"), by: who }),
       fc.record({ type: fc.constant("pay-bill-undo" as const),
         id: fc.constantFrom("bill-1", "bill-2"), by: who }),
-      fc.record({ type: fc.constant("pay-bank-request" as const),
-        supplierId: fc.constant("sup-1"), bank: fc.constant(bank(9)),
+      fc.record({ type: fc.constant("pay-acct-request" as const),
+        supplierId: fc.constant("sup-1"), acct: fc.constant(bank(9)),
         reason: fc.constant("new letter"), by: who, on: fc.constant(DAY) }),
-      fc.record({ type: fc.constant("pay-bank-decide" as const),
+      fc.record({ type: fc.constant("pay-acct-decide" as const),
         id: fc.constant("chg-2"), verdict: fc.constantFrom("sign-off" as
           const, "decline" as const), by: who, on: fc.constant(DAY) }));
     fc.assert(fc.property(fc.array(act, { maxLength: 40 }), (steps) => {
@@ -243,14 +243,14 @@ describe("batches", () => {
 });
 
 describe("the second person", () => {
-  it("is never the one who made it, for a bill, a bank detail, a batch",
+  it("is never the one who made it, for a bill, a payment account, a batch",
     () => {
       let p = withSupplier();
-      const wait = step(withSupplier(), { type: "pay-bank-request",
-        supplierId: "sup-1", bank: bank(8), reason: "new letter", by: A,
+      const wait = step(withSupplier(), { type: "pay-acct-request",
+        supplierId: "sup-1", acct: bank(8), reason: "new letter", by: A,
         on: DAY });
       const s0 = seat("hr", wait);
-      expect(reducePayables(s0, { type: "pay-bank-decide", id: "chg-2",
+      expect(reducePayables(s0, { type: "pay-acct-decide", id: "chg-2",
         verdict: "sign-off", by: A, on: DAY })).toBe(s0);
       p = run(p, { type: "pay-bill-save", bill: input(), by: A, on: DAY },
         { type: "pay-bill-submit", id: "bill-1", by: A, dupReason: "" });
@@ -271,7 +271,7 @@ describe("the second person", () => {
       const s = seat(role, PAYABLES_INITIAL);
       expect(reducePayables(s, { type: "pay-supplier-add", fields: {
         name: "X", nameAr: "", trn: "", address: "" }, by: A, on: DAY,
-      bank: null })).toBe(s);
+      acct: null })).toBe(s);
     }
     const chair = { ...seat("gm", PAYABLES_INITIAL), readOnly: true };
     expect(reducePayables(chair, { type: "pay-stmt-add", date: DAY,
@@ -279,12 +279,12 @@ describe("the second person", () => {
   });
 });
 
-describe("a bank detail", () => {
+describe("a payment account", () => {
   it("is refused when the check digits are wrong, or no reason is given",
     () => {
       const add = (iban: string, reason: string): PayablesAction =>
         ({ type: "pay-supplier-add", fields: { name: "S", nameAr: "",
-          trn: "", address: "" }, by: A, on: DAY, bank: { bank: { iban,
+          trn: "", address: "" }, by: A, on: DAY, acct: { acct: { iban,
             bankName: "B" }, reason } });
       const s = seat("hr", PAYABLES_INITIAL);
       const good = sampleIban(3);
@@ -297,15 +297,15 @@ describe("a bank detail", () => {
   it("keeps a supplier's bills out of a batch until it is signed off", () => {
     let p = run(PAYABLES_INITIAL, { type: "pay-supplier-add", fields: {
       name: "S", nameAr: "", trn: "", address: "" }, by: A, on: DAY,
-    bank: { bank: bank(4), reason: "letter" } });
+    acct: { acct: bank(4), reason: "letter" } });
     p = booked(p, "N-1", 100_000);
-    expect(holdOf(world(p), "bill-1")).toBe("bank-waiting");
-    p = step(p, { type: "pay-bank-decide", id: "chg-1", verdict: "sign-off",
+    expect(holdOf(world(p), "bill-1")).toBe("acct-waiting");
+    p = step(p, { type: "pay-acct-decide", id: "chg-1", verdict: "sign-off",
       by: B, on: DAY });
     expect(holdOf(world(p), "bill-1")).toBeNull();
-    p = step(p, { type: "pay-bank-request", supplierId: "sup-1",
-      bank: bank(5), reason: "changed", by: A, on: DAY });
-    expect(holdOf(world(p), "bill-1")).toBe("bank-waiting");
+    p = step(p, { type: "pay-acct-request", supplierId: "sup-1",
+      acct: bank(5), reason: "changed", by: A, on: DAY });
+    expect(holdOf(world(p), "bill-1")).toBe("acct-waiting");
   });
 });
 
@@ -335,7 +335,7 @@ describe("a bill that may be a duplicate", () => {
     });
 });
 
-describe("the bank statement", () => {
+describe("the account statement", () => {
   const paid = (): PayablesState => {
     let p = booked(withSupplier(), "T-1", 100_000);
     p = run(p, { type: "pay-batch-create", billIds: ["bill-1"], by: A,

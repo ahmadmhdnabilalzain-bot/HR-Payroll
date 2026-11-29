@@ -6,7 +6,7 @@ import { blocking, duplicatesOf, findingsOf } from "./bills";
 import {
   isFils,
   PAYABLES_INITIAL,
-  type Bank,
+  type PayAcct,
   type BankChange,
   type Batch,
   type Bill,
@@ -48,14 +48,14 @@ export interface BillInput {
 
 export type PayablesAction =
   | { type: "pay-supplier-add"; fields: SupplierFields; by: string;
-    on: string; bank: { bank: Bank; reason: string } | null }
+    on: string; acct: { acct: PayAcct; reason: string } | null }
   | { type: "pay-supplier-edit"; id: string; fields: SupplierFields;
     by: string }
-  | { type: "pay-bank-request"; supplierId: string; bank: Bank;
+  | { type: "pay-acct-request"; supplierId: string; acct: PayAcct;
     reason: string; by: string; on: string }
-  | { type: "pay-bank-decide"; id: string; verdict: "sign-off" | "decline";
+  | { type: "pay-acct-decide"; id: string; verdict: "sign-off" | "decline";
     by: string; on: string }
-  | { type: "pay-bank-undo"; id: string; by: string }
+  | { type: "pay-acct-undo"; id: string; by: string }
   | { type: "pay-bill-save"; bill: BillInput; by: string; on: string }
   | { type: "pay-bill-submit"; id: string; by: string; dupReason: string }
   | { type: "pay-bill-takeback"; id: string; by: string }
@@ -71,7 +71,7 @@ export type PayablesAction =
     by: string };
 
 export const PAYABLES_TYPES = ["pay-supplier-add", "pay-supplier-edit",
-  "pay-bank-request", "pay-bank-decide", "pay-bank-undo", "pay-bill-save",
+  "pay-acct-request", "pay-acct-decide", "pay-acct-undo", "pay-bill-save",
   "pay-bill-submit", "pay-bill-takeback", "pay-bill-decide",
   "pay-bill-undo", "pay-batch-create", "pay-batch-decide",
   "pay-batch-undo", "pay-batch-paid", "pay-stmt-add"] as const;
@@ -95,7 +95,7 @@ function fieldsOk(f: SupplierFields): SupplierFields | null {
     address: clean(f.address, 300) };
 }
 
-function bankOk(b: Bank): Bank | null {
+function acctOk(b: PayAcct): PayAcct | null {
   const iban = cleanIban(b.iban);
   const bankName = clean(b.bankName, 100);
   return ibanValid(iban) && bankName !== "" ? { iban, bankName } : null;
@@ -144,15 +144,15 @@ export function reducePayables<S extends Host>(s: S, a: PayablesAction): S {
   switch (a.type) {
     case "pay-supplier-add": {
       const f = fieldsOk(a.fields);
-      const b = a.bank === null ? null : bankOk(a.bank.bank);
+      const b = a.acct === null ? null : acctOk(a.acct.acct);
       if (f === null || trnTaken(p, f.trn, "") ||
-        (a.bank !== null && (b === null || !reasonOk(a.bank.reason)))) {
+        (a.acct !== null && (b === null || !reasonOk(a.acct.reason)))) {
         return s;
       }
       const id = `sup-${p.next.supplier}`;
-      const change: BankChange[] = b === null || a.bank === null ? [] : [{
-        id: `chg-${p.next.change}`, supplierId: id, bank: b,
-        reason: clean(a.bank.reason, 300), by: a.by, on: a.on,
+      const change: BankChange[] = b === null || a.acct === null ? [] : [{
+        id: `chg-${p.next.change}`, supplierId: id, acct: b,
+        reason: clean(a.acct.reason, 300), by: a.by, on: a.on,
         state: "waiting", decidedBy: null, decidedOn: null }];
       return set({ suppliers: [...p.suppliers, { id, ...f, by: a.by,
         on: a.on }], changes: [...p.changes, ...change],
@@ -165,19 +165,19 @@ export function reducePayables<S extends Host>(s: S, a: PayablesAction): S {
         trnTaken(p, f.trn, a.id)) return s;
       return set({ edits: { ...p.edits, [a.id]: f } });
     }
-    case "pay-bank-request": {
-      const b = bankOk(a.bank);
+    case "pay-acct-request": {
+      const b = acctOk(a.acct);
       if (b === null || !reasonOk(a.reason) ||
         supplierOf(w, a.supplierId) === undefined ||
         pendingChange(w, a.supplierId) !== undefined ||
         bankOf(w, a.supplierId)?.iban === b.iban) return s;
       return set({ changes: [...p.changes, { id: `chg-${p.next.change}`,
-        supplierId: a.supplierId, bank: b, reason: clean(a.reason, 300),
+        supplierId: a.supplierId, acct: b, reason: clean(a.reason, 300),
         by: a.by, on: a.on, state: "waiting", decidedBy: null,
         decidedOn: null }],
       next: { ...p.next, change: p.next.change + 1 } });
     }
-    case "pay-bank-decide": {
+    case "pay-acct-decide": {
       const c = p.changes.find((x) => x.id === a.id);
       if (c === undefined || c.state !== "waiting" || c.by === a.by ||
         !maySign(seat)) return s;
@@ -185,7 +185,7 @@ export function reducePayables<S extends Host>(s: S, a: PayablesAction): S {
         state: a.verdict === "sign-off" ? "signed-off" : "declined",
         decidedBy: a.by, decidedOn: a.on })) });
     }
-    case "pay-bank-undo": {
+    case "pay-acct-undo": {
       const c = p.changes.find((x) => x.id === a.id);
       if (c === undefined || c.state === "waiting" || c.decidedBy !== a.by ||
         w.batches.some((b) => isLive(b) && b.billIds.some((id) =>
@@ -298,7 +298,7 @@ export function reducePayables<S extends Host>(s: S, a: PayablesAction): S {
 
 /**
  * Why a batch may not be signed off or paid right now: a supplier with
- * a bank detail change waiting, or none signed off. The bill's own
+ * a payment account change waiting, or none signed off. The bill's own
  * state is checked by the batch holding it (a held bill cannot change).
  */
 export function stoppedBy(w: ReturnType<typeof world>, b: Batch):

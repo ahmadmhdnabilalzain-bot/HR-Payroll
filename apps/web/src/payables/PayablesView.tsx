@@ -27,7 +27,7 @@ function Overview(p: { pay: Pay }) {
     [say("ov.ready"), ready, ["payments"], say("ov.readyNote")],
     [say("ov.toPay"), toPay, ["payments"], say("ov.toPayNote",
       { n: mine.batches.length })],
-    [say("ov.unexplained"), rec.unexplained.length, ["bank"],
+    [say("ov.unexplained"), rec.unexplained.length, ["statement"],
       say("ov.unexplainedNote")],
   ];
   return (
@@ -77,6 +77,6 @@ export function PayablesView(p: ViewProps) {
     return b === undefined ? <BatchList pay={pay} />
       : <BatchPage pay={pay} id={b} />;
   }
-  if (a === "bank") return <BankCheck pay={pay} />;
+  if (a === "statement") return <BankCheck pay={pay} />;
   return <Overview pay={pay} />;
 }

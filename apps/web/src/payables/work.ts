@@ -60,8 +60,8 @@ export function payablesTasks(d: DemoData, s: DemoState): TaskRow[] {
       `Bill ${b.number}`, b.on, BILLS(b.id), {
         title: `وقّع على فاتورة مورّد: ${name(b.supplierId)}`,
         text: `الفاتورة ${b.number}` })),
-    ...x.changes.map((c) => sessionTask(me, `pay-bank-task:${c.id}`,
-      `Sign off a supplier bank detail: ${name(c.supplierId)}`,
+    ...x.changes.map((c) => sessionTask(me, `pay-acct-task:${c.id}`,
+      `Sign off a supplier payment account: ${name(c.supplierId)}`,
       "A change of the account a supplier is paid into", c.on,
       SUPPLIER(c.supplierId), {
         title: `وقّع على بيانات حساب مورّد: ${name(c.supplierId)}`,
@@ -94,8 +94,8 @@ export function payablesNotes(d: DemoData, s: DemoState): NoteRow[] {
         text: `${name(b.supplierId)}، الفاتورة ${b.number}.` }));
   }
   for (const c of x.changes) {
-    out.push(sessionNote(me, `pay-bank-ask:${c.id}:${me}`, c.on,
-      "A supplier bank detail waits for your sign-off",
+    out.push(sessionNote(me, `pay-acct-ask:${c.id}:${me}`, c.on,
+      "A supplier payment account waits for your sign-off",
       `${name(c.supplierId)}. No payment uses it until you decide.`,
       SUPPLIER(c.supplierId), { title: "بيانات حساب مورّد بانتظار توقيعك",
         text: `${name(c.supplierId)}. لا دفعة تستخدمه قبل قرارك.` }));
@@ -123,9 +123,9 @@ export function payablesNotes(d: DemoData, s: DemoState): NoteRow[] {
   for (const c of w.changes) {
     if (c.by !== me || c.decidedBy === null || c.state === "waiting") continue;
     const ok = c.state === "signed-off";
-    out.push(sessionNote(me, `pay-bank-done:${c.id}:${me}:${ok ? "y" : "n"}`,
-      today, word(ok, "A supplier bank detail was signed off",
-        "A supplier bank detail was declined"), name(c.supplierId),
+    out.push(sessionNote(me, `pay-acct-done:${c.id}:${me}:${ok ? "y" : "n"}`,
+      today, word(ok, "A supplier payment account was signed off",
+        "A supplier payment account was declined"), name(c.supplierId),
       SUPPLIER(c.supplierId), { title: word(ok,
         "تم التوقيع على بيانات حساب المورّد", "تم رفض بيانات حساب المورّد"),
       text: name(c.supplierId) }, "info"));

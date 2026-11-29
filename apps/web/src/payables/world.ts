@@ -1,6 +1,6 @@
 import { billTotal } from "./bills";
 import type {
-  Bank,
+  PayAcct,
   BankChange,
   Batch,
   Bill,
@@ -48,11 +48,11 @@ export const billOf = (w: World, id: string): Bill | undefined =>
 export const batchOf = (w: World, id: string): Batch | undefined =>
   w.batches.find((b) => b.id === id);
 
-/** The bank detail in force: the latest one a second person signed. */
-export function bankOf(w: World, supplierId: string): Bank | null {
+/** The payment account in force: the latest one a second person signed. */
+export function bankOf(w: World, supplierId: string): PayAcct | null {
   const done = w.changes.filter((c) => c.supplierId === supplierId &&
     c.state === "signed-off");
-  return done.length === 0 ? null : done[done.length - 1]!.bank;
+  return done.length === 0 ? null : done[done.length - 1]!.acct;
 }
 
 /** A request for a new detail that no one has decided yet. */
@@ -64,7 +64,7 @@ export const pendingChange = (w: World, supplierId: string):
 export const holdingBatch = (w: World, billId: string): Batch | undefined =>
   w.batches.find((b) => isLive(b) && b.billIds.includes(billId));
 
-export type Hold = "not-booked" | "in-batch" | "no-bank" | "bank-waiting"
+export type Hold = "not-booked" | "in-batch" | "no-acct" | "acct-waiting"
   | "gone";
 
 /** Why a bill cannot go into a new batch, or null when it can. */
@@ -74,8 +74,8 @@ export function holdOf(w: World, billId: string): Hold | null {
   if (b.state !== "booked") return b.state === "paid" ? "in-batch"
     : "not-booked";
   if (holdingBatch(w, billId) !== undefined) return "in-batch";
-  if (pendingChange(w, b.supplierId) !== undefined) return "bank-waiting";
-  if (bankOf(w, b.supplierId) === null) return "no-bank";
+  if (pendingChange(w, b.supplierId) !== undefined) return "acct-waiting";
+  if (bankOf(w, b.supplierId) === null) return "no-acct";
   return null;
 }
 
@@ -85,7 +85,7 @@ export const batchTotal = (w: World, b: Batch): Fils =>
     return a + (bill === undefined ? 0 : billTotal(bill));
   }, 0);
 
-/** How a paid batch was found on the bank statement. */
+/** How a paid batch was found on the account statement. */
 export interface Matched {
   batchId: string;
   /** The statement lines that cover it, whole or per supplier. */
@@ -142,11 +142,11 @@ export function reconcile(w: World): Reconciliation {
     unexplained: w.statement.filter((l) => !used.has(l.id)) };
 }
 
-/** Has the bank statement confirmed this batch? */
+/** Has the account statement confirmed this batch? */
 export const confirmedBatch = (r: Reconciliation, batchId: string):
   boolean => r.matched.some((m) => m.batchId === batchId);
 
-/** The batch a paid bill was paid in, and whether the bank confirms. */
+/** The batch a paid bill was paid in, and whether the statement confirms. */
 export function billConfirmed(w: World, r: Reconciliation, billId: string)
   : boolean {
   const b = w.batches.find((x) => x.state === "paid" &&

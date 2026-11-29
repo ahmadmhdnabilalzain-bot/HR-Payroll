@@ -37,9 +37,9 @@ const today: Today = JSON.parse(readWeb(
 const LABOUR_AREAS = ["labour.crews", "labour.papers", "labour.trades",
   "labour.report"];
 
-/** Supplier payables (suppliers, bills, payment batches, bank check). */
+/** Supplier payables (suppliers, bills, payment batches, statement check). */
 const PAYABLES_AREAS = ["payables.suppliers", "payables.bills",
-  "payables.payments", "payables.bank"];
+  "payables.payments", "payables.statement"];
 
 /** The daily-work desk's second batch (append-only, own lines). */
 const DESK_BATCH_2 = [
@@ -74,8 +74,8 @@ const ADDED = {
     "regrole-signoff", "regrole-unsign", "agentcom-setting",
     "agentcom-setting-undo", "regrole-list", "regrole-list-undo",
     "labour-log", "labour-unlog",
-    "pay-supplier-add", "pay-supplier-edit", "pay-bank-request",
-    "pay-bank-decide", "pay-bank-undo", "pay-bill-save",
+    "pay-supplier-add", "pay-supplier-edit", "pay-acct-request",
+    "pay-acct-decide", "pay-acct-undo", "pay-bill-save",
     "pay-bill-submit", "pay-bill-takeback", "pay-bill-decide",
     "pay-bill-undo", "pay-batch-create", "pay-batch-decide",
     "pay-batch-undo", "pay-batch-paid", "pay-stmt-add"],

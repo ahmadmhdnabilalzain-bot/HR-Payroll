@@ -1,7 +1,7 @@
 import type { PostingEventInput } from "@payroll/engine";
 import { billTotal, billVat, postingEventOf } from "./bills";
 import {
-  BANK,
+  CASH_ACCOUNT,
   INPUT_VAT_HELD,
   RELEASED_NOT_CLEARED,
   TRADE_PAYABLES,
@@ -33,8 +33,8 @@ import {
  * - `batch-paid`: someone marked a signed-off batch as paid. The engine
  *   has no event for it, so the shape is this module's own: 2010 owed
  *   is cleared to 1090 "released, not yet cleared".
- * - `payment-cleared`: the bank statement carries a line that matches
- *   the paid batch; 1090 moves to the bank (1010).
+ * - `payment-cleared`: the account statement carries a line that matches
+ *   the paid batch; 1090 moves to cash (1010).
  *
  * VAT recoverability is not decided here: the VAT goes to the "held
  * pending" account 1415, as the engine's bill rule does.
@@ -99,7 +99,7 @@ export function ledgerEvents(p: PayablesState): LedgerEvent[] {
       .map((l) => l.date).sort().pop() ?? bt.paidOn;
     out.push({ kind: "payment-cleared", batchId: bt.id, ref: bt.ref,
       date: last, total, statementLineIds: m.lineIds,
-      lines: [dr(RELEASED_NOT_CLEARED, total), cr(BANK, total)] });
+      lines: [dr(RELEASED_NOT_CLEARED, total), cr(CASH_ACCOUNT, total)] });
   }
   return out;
 }

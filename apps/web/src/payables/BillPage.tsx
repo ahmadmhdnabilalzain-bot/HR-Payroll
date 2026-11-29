@@ -193,13 +193,13 @@ export function BillPage(p: { pay: Pay; id: string; edit: boolean }) {
           {say("tab.bills")}</a></li>
         {sup !== undefined && <li>{say("where.supplier")} <a href={hrefOf(
           "payables", "suppliers", sup.id)}>{sup.name}</a>
-          {bankOf(w, sup.id) === null ? ` (${say("sup.noBank")})`
+          {bankOf(w, sup.id) === null ? ` (${say("sup.noAcct")})`
             : pendingChange(w, sup.id) !== undefined
-              ? ` (${say("sup.bankWaiting")})` : ""}</li>}
+              ? ` (${say("sup.acctWaiting")})` : ""}</li>}
         {batch !== undefined && <li>{say("where.batch")} <a href={hrefOf(
           "payables", "payments", batch.id)}>{batch.ref}</a></li>}
-        {bill.state === "paid" && <li>{say("where.bank")} <a href={hrefOf(
-          "payables", "bank")}>{say("tab.bank")}</a></li>}
+        {bill.state === "paid" && <li>{say("where.stmt")} <a href={hrefOf(
+          "payables", "statement")}>{say("tab.stmt")}</a></li>}
         <li>{say(events === undefined ? "where.ledgerNo" : "where.ledgerYes")}
         </li>
       </ul>

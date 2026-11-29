@@ -14,8 +14,8 @@ const count = (pick: "bills" | "changes" | "batches") =>
   };
 
 /**
- * Supplier payables: suppliers with their bank details, supplier bills,
- * payment batches and the bank statement check. HR enters and the
+ * Supplier payables: suppliers with their payment accounts, supplier bills,
+ * payment batches and the account statement check. HR enters and the
  * General manager signs off, or the other way round: the person who
  * enters never signs off their own. The counts are their own numbers
  * (what waits for this person); none of these ids is a decision in the
@@ -27,7 +27,7 @@ export const AREAS: readonly Area[] = [
     label: { en: "Suppliers", ar: "الموردون" }, status: "live",
     archetype: "custom", roles: OFFICE, route: at("suppliers"),
     count: count("changes"), keywords: "supplier suppliers vendor vendors " +
-      "trn bank details iban change sign off payables" },
+      "trn payment accounts iban change sign off payables" },
   { id: "payables.bills", section: "pay", group: "month",
     label: { en: "Supplier bills", ar: "فواتير الموردين" },
     status: "live", archetype: "custom", roles: OFFICE, route: at("bills"),
@@ -39,9 +39,9 @@ export const AREAS: readonly Area[] = [
     route: at("payments"), count: count("batches"),
     keywords: "supplier payments payment batch pay bills mark as paid " +
       "sign off" },
-  { id: "payables.bank", section: "pay", group: "month",
-    label: { en: "Supplier bank check", ar: "مطابقة مدفوعات الموردين" },
-    status: "live", archetype: "custom", roles: OFFICE, route: at("bank"),
-    keywords: "supplier bank statement check reconciliation paid " +
+  { id: "payables.statement", section: "pay", group: "month",
+    label: { en: "Supplier statement check", ar: "مطابقة مدفوعات الموردين" },
+    status: "live", archetype: "custom", roles: OFFICE, route: at("statement"),
+    keywords: "supplier account statement check reconciliation paid " +
       "confirmed matched not on statement" },
 ];

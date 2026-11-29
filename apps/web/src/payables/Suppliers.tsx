@@ -14,14 +14,14 @@ import { bankOf, pendingChange, supplierOf } from "./world";
 import s from "./payables.module.css";
 
 const hintOf = (pay: Pay, id: string): string => {
-  const bank = bankOf(pay.w, id);
+  const acct = bankOf(pay.w, id);
   const wait = pendingChange(pay.w, id);
-  if (wait !== undefined) return pay.say("sup.bankWaiting");
-  return bank === null ? pay.say("sup.noBank")
-    : `${bank.bankName}, ${maskIbanTail(bank.iban)}`;
+  if (wait !== undefined) return pay.say("sup.acctWaiting");
+  return acct === null ? pay.say("sup.noAcct")
+    : `${acct.bankName}, ${maskIbanTail(acct.iban)}`;
 };
 
-/** `#/payables/suppliers`: every supplier and where its bank detail is. */
+/** `#/payables/suppliers`: every supplier and where its payment account is. */
 export function SupplierList(p: { pay: Pay }) {
   const { pay } = p;
   const { say, w } = pay;
@@ -61,7 +61,7 @@ export function SupplierList(p: { pay: Pay }) {
 
 interface FormProps { pay: Pay; fromDraft?: string }
 
-/** `#/payables/suppliers/new`: add a supplier, with its bank detail. */
+/** `#/payables/suppliers/new`: add a supplier, with its payment account. */
 export function SupplierForm(p: FormProps) {
   const { pay } = p;
   const { say, state } = pay;
@@ -73,7 +73,7 @@ export function SupplierForm(p: FormProps) {
     nameAr: "", trn: (v.trn ?? "").replace(/\D/g, ""),
     address: v.address ?? "" });
   const [iban, setIban] = useState((v.iban ?? "").replace(/\s+/g, ""));
-  const [bank, setBank] = useState("");
+  const [inst, setInst] = useState("");
   const [why, setWhy] = useState(iban === "" ? "" : say("sup.whyDefault"));
   const [tried, setTried] = useState(false);
   const trnBad = f.trn !== "" && !/^\d{15}$/.test(f.trn);
@@ -84,7 +84,7 @@ export function SupplierForm(p: FormProps) {
   const problems = [f.name.trim() === "" ? say("sup.errName") : "",
     trnBad ? say("sup.errTrn") : "", dupTrn ? say("sup.errDupTrn") : "",
     ibanBad ? say("sup.errIban") : "",
-    bankGiven && bank.trim() === "" ? say("sup.errBankName") : "",
+    bankGiven && inst.trim() === "" ? say("sup.errInst") : "",
     bankGiven && why.trim().length < 3 ? say("sup.errWhy") : ""]
     .filter((x) => x !== "");
   const save = (): void => {
@@ -92,8 +92,8 @@ export function SupplierForm(p: FormProps) {
     if (problems.length > 0) return;
     const id = `sup-${state.payables.next.supplier}`;
     pay.act({ type: "pay-supplier-add", fields: f, by: pay.me,
-      on: pay.today, bank: bankGiven ? { bank: { iban: ibanClean,
-        bankName: bank }, reason: why } : null });
+      on: pay.today, acct: bankGiven ? { acct: { iban: ibanClean,
+        bankName: inst }, reason: why } : null });
     toast.show(say("sup.added"));
     navigate("payables", "suppliers", id);
   };
@@ -117,8 +117,8 @@ export function SupplierForm(p: FormProps) {
         <label className={s.field}>{say("sup.address")}
           <input value={f.address} onChange={(e) =>
             setF({ ...f, address: e.target.value })} /></label>
-        <h2 className={s.h2}>{say("sup.bankTitle")}</h2>
-        <p className={s.muted}>{say("sup.bankRule")}</p>
+        <h2 className={s.h2}>{say("sup.acctTitle")}</h2>
+        <p className={s.muted}>{say("sup.acctRule")}</p>
         <label className={s.field}>{say("sup.iban")}
           <input value={iban} onChange={(e) => setIban(e.target.value)}
             dir="ltr" /></label>
@@ -128,8 +128,8 @@ export function SupplierForm(p: FormProps) {
               .supplier))}>{say("sup.sampleIban")}</button>
           <span className={s.muted}>{say("sup.sampleNote")}</span>
         </div>
-        <label className={s.field}>{say("sup.bankName")}
-          <input value={bank} onChange={(e) => setBank(e.target.value)} />
+        <label className={s.field}>{say("sup.instName")}
+          <input value={inst} onChange={(e) => setInst(e.target.value)} />
         </label>
         <label className={s.field}>{say("sup.why")}
           <input value={why} onChange={(e) => setWhy(e.target.value)} />
@@ -149,7 +149,7 @@ export function SupplierForm(p: FormProps) {
   );
 }
 
-/** `#/payables/suppliers/<id>`: one supplier, its bank detail history. */
+/** `#/payables/suppliers/<id>`: one supplier, its payment account history. */
 export function SupplierPage(p: { pay: Pay; id: string }) {
   const { pay } = p;
   const { say, w } = pay;
@@ -160,7 +160,7 @@ export function SupplierPage(p: { pay: Pay; id: string }) {
     nameAr: sup?.nameAr ?? "", trn: sup?.trn ?? "",
     address: sup?.address ?? "" });
   const [iban, setIban] = useState("");
-  const [bank, setBank] = useState("");
+  const [inst, setInst] = useState("");
   const [why, setWhy] = useState("");
   const [err, setErr] = useState("");
   if (sup === undefined) {
@@ -175,21 +175,21 @@ export function SupplierPage(p: { pay: Pay; id: string }) {
   const requestChange = (): void => {
     const c = cleanIban(iban);
     if (!ibanValid(c)) return setErr(say("sup.errIban"));
-    if (bank.trim() === "") return setErr(say("sup.errBankName"));
+    if (inst.trim() === "") return setErr(say("sup.errInst"));
     if (why.trim().length < 3) return setErr(say("sup.errWhy"));
     if (now?.iban === c) return setErr(say("sup.errSame"));
     setErr("");
-    pay.act({ type: "pay-bank-request", supplierId: sup.id,
-      bank: { iban: c, bankName: bank }, reason: why, by: pay.me,
+    pay.act({ type: "pay-acct-request", supplierId: sup.id,
+      acct: { iban: c, bankName: inst }, reason: why, by: pay.me,
       on: pay.today });
-    setIban(""); setBank(""); setWhy("");
+    setIban(""); setInst(""); setWhy("");
     toast.show(say("sup.changeSent"));
   };
   const decide = (id: string, verdict: "sign-off" | "decline"): void => {
-    pay.act({ type: "pay-bank-decide", id, verdict, by: pay.me,
+    pay.act({ type: "pay-acct-decide", id, verdict, by: pay.me,
       on: pay.today });
     toast.show(say(verdict === "sign-off" ? "sup.signed" : "sup.declined"),
-      () => pay.act({ type: "pay-bank-undo", id, by: pay.me }));
+      () => pay.act({ type: "pay-acct-undo", id, by: pay.me }));
   };
   const saveEdit = (): void => {
     if (f.name.trim() === "" || (f.trn !== "" && !/^\d{15}$/.test(f.trn))) {
@@ -242,15 +242,15 @@ export function SupplierPage(p: { pay: Pay; id: string }) {
               onClick={() => setEdit(false)}>{say("cancel")}</button>
           </div>
         </form>)}
-      <h2 className={s.h2}>{say("sup.bankTitle")}</h2>
-      <p>{now === null ? say("sup.noBank") : `${now.bankName}, ${
+      <h2 className={s.h2}>{say("sup.acctTitle")}</h2>
+      <p>{now === null ? say("sup.noAcct") : `${now.bankName}, ${
         maskIbanTail(now.iban)}`}</p>
-      <p className={s.muted}>{say("sup.bankRule")}</p>
+      <p className={s.muted}>{say("sup.acctRule")}</p>
       {wait !== undefined && (
         <div className={s.note}>
           <p>{say("sup.waitingNote", { name: pay.who(wait.by) })}</p>
-          <p className={s.muted}>{wait.bank.bankName}, {
-            maskIbanTail(wait.bank.iban)}. {wait.reason}</p>
+          <p className={s.muted}>{wait.acct.bankName}, {
+            maskIbanTail(wait.acct.iban)}. {wait.reason}</p>
           {work && wait.by !== pay.me && (
             <div className={s.actions}>
               <button type="button" className={`${b.btn} ${b.primary}`}
@@ -275,8 +275,8 @@ export function SupplierPage(p: { pay: Pay; id: string }) {
               onClick={() => setIban(sampleIban(41 + history.length))}>
               {say("sup.sampleIban")}</button>
           </div>
-          <label className={s.field}>{say("sup.bankName")}
-            <input value={bank} onChange={(e) => setBank(e.target.value)} />
+          <label className={s.field}>{say("sup.instName")}
+            <input value={inst} onChange={(e) => setInst(e.target.value)} />
           </label>
           <label className={s.field}>{say("sup.why")}
             <input value={why} onChange={(e) => setWhy(e.target.value)} />
@@ -294,7 +294,7 @@ export function SupplierPage(p: { pay: Pay; id: string }) {
         {history.map((c) => (
           <li key={c.id} className={s.row}>
             <div className={s.rowMain}>
-              <span>{c.bank.bankName}, {maskIbanTail(c.bank.iban)}</span>
+              <span>{c.acct.bankName}, {maskIbanTail(c.acct.iban)}</span>
               <span className={s.muted}>{say("sup.askedBy", { name:
                 pay.who(c.by), day: pay.day(c.on) })}</span>
               {c.decidedBy !== null && <span className={s.muted}>

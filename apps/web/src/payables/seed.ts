@@ -1,10 +1,10 @@
 import { sampleIban } from "../demo/data/governance";
-import type { Bank, BankChange, Batch, Bill, StatementLine, Supplier }
+import type { PayAcct, BankChange, Batch, Bill, StatementLine, Supplier }
   from "./model";
 
 /**
  * The company's payables before anyone acts in the demo: five suppliers,
- * a handful of SETTLED bills and one paid batch with its bank line. All
+ * a handful of SETTLED bills and one paid batch with its statement line. All
  * names, numbers and accounts are fictional (the accounts are in the
  * demo's fake range, with correct check digits). Everything here is
  * already decided, so no one has a sign-off waiting at the start and the
@@ -24,38 +24,38 @@ const sup = (n: number, name: string, nameAr: string, trn: string,
 export const SEED_SUPPLIERS: readonly Supplier[] = [
   sup(1, "Gulf Peak Technology Trading LLC",
     "الخليج بيك لتجارة التقنية ذ.م.م", "100234567800003",
-    "Office 1204, Business Tower, Khalifa Street, Abu Dhabi"),
+    "Office 1204, Business Tower, Khalifa Street"),
   sup(2, "Al Noor Auto Garage LLC", "ورشة النور للسيارات ذ.م.م",
-    "100456789000003", "Industrial Area 4, Mussafah, Abu Dhabi"),
+    "100456789000003", "Industrial Area 4, Mussafah"),
   sup(3, "Desert Rose Stationery Trading",
     "ديزرت روز لتجارة القرطاسية", "100567890100003",
-    "Shop 12, Hamdan Street, Abu Dhabi"),
+    "Shop 12, Hamdan Street"),
   sup(4, "Cloudline Software FZ-LLC", "كلاودلاين للبرمجيات", "100789012300003",
-    "Unit 5, Tech Park, Abu Dhabi"),
+    "Unit 5, Tech Park"),
   sup(5, "Tamkeen Training Institute", "معهد تمكين للتدريب",
-    "100890123400003", "Floor 3, Training Centre, Al Reem, Abu Dhabi"),
+    "100890123400003", "Floor 3, Training Centre, Al Reem"),
 ];
 
-const bank = (n: number, name: string): Bank =>
+const acct = (n: number, name: string): PayAcct =>
   ({ iban: sampleIban(n), bankName: name });
 
-const change = (n: number, supplierId: string, b: Bank,
+const change = (n: number, supplierId: string, b: PayAcct,
   state: BankChange["state"], on: string, reason: string): BankChange =>
-  ({ id: `chg-s${n}`, supplierId, bank: b, reason, by: MAKER, on, state,
+  ({ id: `chg-s${n}`, supplierId, acct: b, reason, by: MAKER, on, state,
     decidedBy: CHECKER, decidedOn: on });
 
 export const SEED_CHANGES: readonly BankChange[] = [
-  change(1, "sup-s1", bank(11, "Sample Bank A"), "signed-off",
-    "2026-08-04", "Bank letter received with the supplier form."),
-  change(2, "sup-s2", bank(12, "Sample Bank B"), "signed-off",
-    "2026-08-04", "Bank letter received with the supplier form."),
-  change(3, "sup-s3", bank(13, "Sample Bank A"), "signed-off",
-    "2026-08-05", "Bank letter received with the supplier form."),
-  change(4, "sup-s4", bank(14, "Sample Bank C"), "signed-off",
-    "2026-08-05", "Bank letter received with the supplier form."),
-  change(5, "sup-s5", bank(15, "Sample Bank B"), "signed-off",
-    "2026-08-06", "Bank letter received with the supplier form."),
-  change(6, "sup-s2", bank(16, "Sample Bank C"), "declined",
+  change(1, "sup-s1", acct(11, "Sample Commercial A"), "signed-off",
+    "2026-08-04", "Account letter received with the supplier form."),
+  change(2, "sup-s2", acct(12, "Sample Commercial B"), "signed-off",
+    "2026-08-04", "Account letter received with the supplier form."),
+  change(3, "sup-s3", acct(13, "Sample Commercial A"), "signed-off",
+    "2026-08-05", "Account letter received with the supplier form."),
+  change(4, "sup-s4", acct(14, "Sample Commercial C"), "signed-off",
+    "2026-08-05", "Account letter received with the supplier form."),
+  change(5, "sup-s5", acct(15, "Sample Commercial B"), "signed-off",
+    "2026-08-06", "Account letter received with the supplier form."),
+  change(6, "sup-s2", acct(16, "Sample Commercial C"), "declined",
     "2026-09-18", "Supplier asked by phone; no letter. Declined."),
 ];
 
@@ -103,6 +103,6 @@ export const SEED_BATCHES: readonly Batch[] = [
 export const SEED_STATEMENT: readonly StatementLine[] = [
   { id: "stm-s1", date: "2026-10-12", text: "Transfer PB-0001",
     amount: 525_000, by: CHECKER },
-  { id: "stm-s2", date: "2026-10-13", text: "Bank charge, transfer fee",
+  { id: "stm-s2", date: "2026-10-13", text: "Account charge, transfer fee",
     amount: 1_500, by: CHECKER },
 ];

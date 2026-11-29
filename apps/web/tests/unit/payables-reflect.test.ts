@@ -59,7 +59,7 @@ describe("the untouched story does not move", () => {
 
   it("adds no row, task, count or palette entry before anyone acts", () => {
     for (const role of ROLES) {
-      const x = mine(INITIAL, role, /^pay-(bill|bank|batch)-/);
+      const x = mine(INITIAL, role, /^pay-(bill|acct|batch)-/);
       expect(x.notes).toEqual([]);
       expect(x.tasks).toEqual([]);
       expect(sessionRecords(d, as(role))).toEqual([]);
@@ -74,11 +74,11 @@ describe("the untouched story does not move", () => {
   });
 });
 
-describe("a bill travels from entry to the bank statement", () => {
+describe("a bill travels from entry to the account statement", () => {
   const sup: PayablesAction = { type: "pay-supplier-add", fields: { name:
     "Walk Supplies LLC", nameAr: "", trn: "100999888777666", address: "AD" },
-  by: hr, on: d.payCalendar().asOf, bank: { bank: { iban: sampleIban(31),
-    bankName: "Sample Bank A" }, reason: "Bank letter" } };
+  by: hr, on: d.payCalendar().asOf, acct: { acct: { iban: sampleIban(31),
+    bankName: "Sample Commercial A" }, reason: "Account letter" } };
   const on = d.payCalendar().asOf;
   let w: Walk = { s: INITIAL, trail: [] };
 
@@ -86,18 +86,18 @@ describe("a bill travels from entry to the bank statement", () => {
     w = go(w, "hr", sup);
     expect(world(w.s.payables).suppliers.at(-1)?.name)
       .toBe("Walk Supplies LLC");
-    const ask = mine(w.s, "gm", /^pay-bank-/);
+    const ask = mine(w.s, "gm", /^pay-acct-/);
     expect(ask.tasks).toHaveLength(1);
     expect(ask.notes).toHaveLength(1);
-    expect(mine(w.s, "hr", /^pay-bank-/).tasks).toEqual([]);
+    expect(mine(w.s, "hr", /^pay-acct-/).tasks).toEqual([]);
     expect(mine(w.s, "it", /^pay-/)).toEqual({ notes: [], tasks: [] });
     expect(sessionRecords(d, as("hr", w.s)).map((r) => r.label))
       .toContain("Supplier, Walk Supplies LLC");
     expect(sessionRecords(d, as("it", w.s))).toEqual([]);
-    w = go(w, "gm", { type: "pay-bank-decide", id: "chg-1",
+    w = go(w, "gm", { type: "pay-acct-decide", id: "chg-1",
       verdict: "sign-off", by: gm, on });
-    expect(mine(w.s, "gm", /^pay-bank-ask/).tasks).toEqual([]);
-    expect(mine(w.s, "hr", /^pay-bank-done/).notes).toHaveLength(1);
+    expect(mine(w.s, "gm", /^pay-acct-ask/).tasks).toEqual([]);
+    expect(mine(w.s, "hr", /^pay-acct-done/).notes).toHaveLength(1);
   });
 
   it("a bill: draft, sent, signed off by the other person, booked", () => {
@@ -141,7 +141,7 @@ describe("a bill travels from entry to the bank statement", () => {
       e.kind === "payment-cleared" && e.batchId === "batch-1")).toBe(false);
   });
 
-  it("the bank statement then confirms it", () => {
+  it("the account statement then confirms it", () => {
     w = go(w, "hr", { type: "pay-stmt-add", date: on,
       text: "Transfer PB-0003", amount: 210_000, by: hr });
     expect(ledgerEvents(w.s.payables).filter((e) =>
@@ -153,7 +153,7 @@ describe("a bill travels from entry to the bank statement", () => {
 
   it("every step wrote one audit line, with no amount, IBAN or TRN", () => {
     expect(w.trail).toEqual(["pay.supplier-added",
-      "pay.bank-change-signed-off", "pay.bill-drafted", "pay.bill-sent",
+      "pay.acct-change-signed-off", "pay.bill-drafted", "pay.bill-sent",
       "pay.bill-signed-off", "pay.batch-proposed", "pay.batch-signed-off",
       "pay.batch-paid", "pay.statement-line-added"]);
     expect(w.s.auditAdded.filter((a) => a.action.startsWith("pay.")))

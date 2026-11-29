@@ -14,7 +14,7 @@ export const EN = {
   "tab.label": "Supplier payables",
   "tab.home": "Overview", "tab.suppliers": "Suppliers",
   "tab.bills": "Bills", "tab.payments": "Payments",
-  "tab.bank": "Bank check",
+  "tab.stmt": "Statement check",
   "na.title": "Not available",
   "na.body": "Supplier payables are for HR and the General manager, and " +
     "for the finance seats. Your seat does not open them.",
@@ -29,74 +29,74 @@ export const EN = {
   "bf.booked": "Booked", "bf.paid": "Paid", "bf.declined": "Declined",
   "ov.title": "Supplier payables",
   "ov.intro": "Enter a supplier bill, see where it shows, have a second " +
-    "person sign it off, pay it, and check your bank statement.",
+    "person sign it off, pay it, and check your account statement.",
   "ov.suppliers": "Suppliers",
-  "ov.suppliersNote": "{n} bank detail waiting for you",
+  "ov.suppliersNote": "{n} payment account waiting for you",
   "ov.bills": "Bills", "ov.billsNote": "{n} waiting for your sign-off",
   "ov.ready": "Booked, ready to pay",
   "ov.readyNote": "Not yet in a payment batch",
   "ov.toPay": "Signed-off batches to mark as paid",
   "ov.toPayNote": "{n} batch waiting for your sign-off",
   "ov.unexplained": "Statement lines not explained",
-  "ov.unexplainedNote": "On your bank statement, with no payment",
+  "ov.unexplainedNote": "On your account statement, with no payment",
   "ov.steps": "How an entry travels",
-  "ov.s1": "Add the supplier with its bank detail. A second person signs " +
-    "off that bank detail.",
+  "ov.s1": "Add the supplier with its payment account. A second person signs " +
+    "off that payment account.",
   "ov.s2": "Enter the bill by hand, or start it from a document that " +
     "was read. It stays a draft until you send it.",
   "ov.s3": "Send it for sign-off. A different person signs it off, and " +
     "it is booked for payment.",
   "ov.s4": "Pick booked bills and propose a payment batch. A different " +
     "person signs the batch off.",
-  "ov.s5": "Mark the batch as paid once the payment is made at your bank.",
-  "ov.s6": "Enter the line from your bank statement. Bank check " +
+  "ov.s5": "Mark the batch as paid once the payment has been made.",
+  "ov.s6": "Enter the line from your account statement. Statement check " +
     "confirms the payment, or lists what it cannot match.",
   "ov.honest": "This records and checks. It moves no money, and it posts " +
     "no journal: the ledger reads the booked bills and paid batches.",
   "sup.title": "Suppliers",
   "sup.intro": "Who the company buys from, and the account each is paid " +
-    "into. A bank detail is used only after a second person signs it off.",
+    "into. A payment account is used only after a second person signs it off.",
   "sup.add": "Add a supplier", "sup.addTitle": "Add a supplier",
   "sup.back": "Back to suppliers", "sup.gone": "This supplier is not on file.",
   "sup.name": "Name", "sup.nameAr": "Name in Arabic (optional)",
   "sup.trn": "Tax registration number (TRN)", "sup.noTrn": "No TRN on file",
   "sup.address": "Address", "sup.active": "Active",
   "sup.billCount": "{n} bills",
-  "sup.bankTitle": "Bank detail",
-  "sup.bankRule": "A new or changed bank detail needs a second person to " +
+  "sup.acctTitle": "Payment account",
+  "sup.acctRule": "A new or changed payment account needs a second person to " +
     "sign it off. No payment uses it before then.",
-  "sup.iban": "Account number (IBAN)", "sup.bankName": "Bank name",
-  "sup.why": "Why (for example, a bank letter received)",
-  "sup.whyDefault": "Bank letter received with the supplier form.",
+  "sup.iban": "Account number (IBAN)", "sup.instName": "Institution name",
+  "sup.why": "Why (for example, an account letter received)",
+  "sup.whyDefault": "Account letter received with the supplier form.",
   "sup.sampleIban": "Use a sample account",
   "sup.sampleNote": "Demo account, in the fake range, with correct " +
     "check digits.",
-  "sup.noBank": "No bank detail signed off yet",
-  "sup.bankWaiting": "Bank detail waiting for sign-off",
+  "sup.noAcct": "No payment account signed off yet",
+  "sup.acctWaiting": "Account waiting for sign-off",
   "sup.save": "Save", "sup.saved": "Supplier saved",
   "sup.added": "Supplier added", "sup.edit": "Edit the supplier",
-  "sup.editNote": "Bank detail has its own steps below.",
+  "sup.editNote": "The payment account has its own steps below.",
   "sup.fromDoc": "Prefilled from a document that was read. Check each " +
     "field against the paper.",
   "sup.errName": "Enter a name, and a TRN of 15 digits or none.",
   "sup.errTrn": "A TRN has 15 digits.",
   "sup.errDupTrn": "A supplier with this TRN is already on file.",
   "sup.errIban": "This account number does not add up (the IBAN check " +
-    "digits are wrong). Check it against the supplier's bank letter.",
-  "sup.errBankName": "Enter the name of the supplier's bank.",
+    "digits are wrong). Check it against the supplier's account letter.",
+  "sup.errInst": "Enter the name of the supplier's institution.",
   "sup.errWhy": "Say why, in a few words.",
   "sup.errSame": "This is the account already on file.",
   "sup.addedBy": "Added by",
-  "sup.changeTitle": "Change bank detail",
+  "sup.changeTitle": "Change the payment account",
   "sup.changeSend": "Send for sign-off",
-  "sup.changeSent": "Bank detail sent for sign-off",
-  "sup.waitingNote": "A bank detail waits for a second person to sign it " +
+  "sup.changeSent": "Payment account sent for sign-off",
+  "sup.waitingNote": "A payment account waits for a second person to sign it " +
     "off. It was asked for by {name}.",
   "sup.notYours": "You asked for it, so someone else signs it off.",
-  "sup.signed": "Bank detail signed off",
-  "sup.declined": "Bank detail declined",
-  "sup.history": "Bank detail history",
-  "sup.noHistory": "No bank detail has been entered.",
+  "sup.signed": "Payment account signed off",
+  "sup.declined": "Payment account declined",
+  "sup.history": "Payment account history",
+  "sup.noHistory": "No payment account has been entered.",
   "sup.askedBy": "Asked by {name} on {day}.",
   "sup.decidedYes": "Signed off by {name} on {day}.",
   "sup.decidedNo": "Declined by {name} on {day}.",
@@ -124,8 +124,8 @@ export const EN = {
   "bill.none": "No bill in this state.",
   "bill.noNumber": "(no number)",
   "bill.dates": "Issued {issued}, due {due}",
-  "bill.confirmed": "Bank statement confirms the payment",
-  "bill.notOnStatement": "Not on your bank statement yet",
+  "bill.confirmed": "Account statement confirms the payment",
+  "bill.notOnStatement": "Not on your account statement yet",
   "bill.heading": "Bill {n}", "bill.gone": "This bill is not on file.",
   "bill.enteredBy": "Entered by", "bill.decidedBy": "Decided by",
   "bill.reason": "Reason", "bill.dupReason": "Duplicate warning, reason",
@@ -150,13 +150,13 @@ export const EN = {
   "bill.toBatch": "Put in a payment batch",
   "hold.not-booked": "Only a booked bill can be paid.",
   "hold.in-batch": "Already in a payment batch.",
-  "hold.no-bank": "The supplier has no bank detail signed off.",
-  "hold.bank-waiting": "The supplier's bank detail change waits for " +
+  "hold.no-acct": "The supplier has no payment account signed off.",
+  "hold.acct-waiting": "The supplier's payment account change waits for " +
     "sign-off.",
   "hold.gone": "Not on file.",
   "where.title": "Where this shows",
   "where.list": "In the list:", "where.supplier": "Under the supplier:",
-  "where.batch": "In payment batch", "where.bank": "Checked on",
+  "where.batch": "In payment batch", "where.stmt": "Checked on",
   "where.ledgerYes": "Ready for the ledger: the booking is stated below " +
     "as the journal it suggests.",
   "where.ledgerNo": "Not booked, so nothing is stated to the ledger.",
@@ -177,7 +177,7 @@ export const EN = {
   "form.issued": "Issue date", "form.due": "Due date",
   "form.lines": "Lines", "form.desc": "Line {n}: what it is",
   "form.net": "Net amount", "form.vat": "VAT shown",
-  "form.account": "Account", "form.tax": "Tax code",
+  "form.account": "Ledger account", "form.tax": "Tax code",
   "form.addLine": "Add a line", "form.removeLine": "Remove this line",
   "form.workVat": "Work out VAT",
   "form.workVatNote": "Uses the rate in the rule pack on the issue date, " +
@@ -224,52 +224,52 @@ export const EN = {
   "pay.proposed": "Payment batch proposed",
   "pay.batches": "Payment batches",
   "pay.count": "{n} bills", "pay.gone": "This batch is not on file.",
-  "pay.confirmed": "Bank statement confirms",
-  "pay.notOnStatement": "Not on your bank statement yet",
+  "pay.confirmed": "Account statement confirms",
+  "pay.notOnStatement": "Not on your account statement yet",
   "pay.heading": "Payment batch {ref}", "pay.back": "Back to payments",
   "pay.proposedBy": "Proposed by", "pay.paidBy": "Marked as paid by",
-  "pay.account": "Account to pay", "pay.amount": "Amount",
-  "pay.noFile": "No supplier payment file is made: no bank layout for " +
+  "pay.account": "Account to pay into", "pay.amount": "Amount",
+  "pay.noFile": "No supplier payment file is made: no layout for " +
     "supplier payments is sourced here, and a sample layout would not be " +
-    "confirmed by any bank. The list above is what would be paid.",
-  "pay.stopped": "A supplier's bank detail is waiting for sign-off, or " +
+    "confirmed by any institution. The list above is what would be paid.",
+  "pay.stopped": "A supplier's payment account is waiting for sign-off, or " +
     "has none signed off. The batch cannot be signed off or paid yet.",
   "pay.waitingNote": "This batch waits for a second person to sign it " +
     "off. It was proposed by {name}.",
   "pay.notYours": "You proposed it, so someone else signs it off.",
   "pay.signed": "Batch signed off", "pay.declined": "Batch declined",
   "pay.markNote": "Signed off. Mark it as paid once the payment has been " +
-    "made at your bank. This records it; it moves no money.",
+    "made. This records it; it moves no money.",
   "pay.markPaid": "Mark as paid", "pay.markedPaid": "Batch marked as paid",
-  "pay.stmtTitle": "Enter a bank statement line",
-  "pay.stmtNote": "Enter the line as your bank statement shows it. In the " +
+  "pay.stmtTitle": "Enter a statement line",
+  "pay.stmtNote": "Enter the line as your account statement shows it. In the " +
     "demo you type it; the live product reads the statement.",
-  "pay.confirmedNote": "Your bank statement carries the payment.",
-  "bank.title": "Supplier bank check",
-  "bank.intro": "Paid batches against your bank statement lines. A line " +
+  "pay.confirmedNote": "Your account statement carries the payment.",
+  "stm.title": "Supplier statement check",
+  "stm.intro": "Paid batches against your account statement lines. A line " +
     "confirms a batch when its amount is the batch total and its text " +
     "carries the batch reference.",
-  "bank.honest": "Nothing is matched from an amount alone, and a line is " +
-    "used once. The payroll bank reconciliation is separate.",
-  "bank.matched": "Confirmed by the statement",
-  "bank.noneMatched": "No paid batch is confirmed yet.",
-  "bank.matchedBy": "{how}, {day}",
-  "bank.byRef": "Matched by the batch reference",
-  "bank.bySupplier": "Matched by the supplier's name",
-  "bank.confirmedWord": "Confirmed",
-  "bank.notOn": "Paid, not on the statement yet",
-  "bank.noneMissing": "Every paid batch is on the statement.",
-  "bank.notYet": "Not on statement", "bank.paidOn": "Marked as paid {day}",
-  "bank.unexplained": "Statement lines not explained",
-  "bank.unexplainedNote": "Lines with no payment: bank charges, or a " +
+  "stm.honest": "Nothing is matched from an amount alone, and a line is " +
+    "used once. The payroll reconciliation is separate.",
+  "stm.matched": "Confirmed by the statement",
+  "stm.noneMatched": "No paid batch is confirmed yet.",
+  "stm.matchedBy": "{how}, {day}",
+  "stm.byRef": "Matched by the batch reference",
+  "stm.bySupplier": "Matched by the supplier's name",
+  "stm.confirmedWord": "Confirmed",
+  "stm.notOn": "Paid, not on the statement yet",
+  "stm.noneMissing": "Every paid batch is on the statement.",
+  "stm.notYet": "Not on statement", "stm.paidOn": "Marked as paid {day}",
+  "stm.unexplained": "Statement lines not explained",
+  "stm.unexplainedNote": "Lines with no payment: account charges, or a " +
     "payment that was not recorded here.",
-  "bank.noneUnexplained": "Every statement line is explained.",
-  "bank.addTitle": "Enter a statement line",
-  "bank.date": "Date", "bank.text": "Text on the line",
-  "bank.amount": "Amount taken out", "bank.add": "Add the line",
-  "bank.added": "Statement line added",
-  "bank.err": "Enter the text and an amount as digits and a point.",
-  "bank.sameTotal": "Same as the batch total",
+  "stm.noneUnexplained": "Every statement line is explained.",
+  "stm.addTitle": "Enter a statement line",
+  "stm.date": "Date", "stm.text": "Text on the line",
+  "stm.amount": "Amount taken out", "stm.add": "Add the line",
+  "stm.added": "Statement line added",
+  "stm.err": "Enter the text and an amount as digits and a point.",
+  "stm.sameTotal": "Same as the batch total",
 } as const;
 
 export type WordKey = keyof typeof EN;
@@ -281,7 +281,7 @@ export const AR: Record<WordKey, string> = {
   "tab.label": "مدفوعات الموردين",
   "tab.home": "نظرة عامة", "tab.suppliers": "الموردون",
   "tab.bills": "الفواتير", "tab.payments": "المدفوعات",
-  "tab.bank": "مطابقة البنك",
+  "tab.stmt": "مطابقة البنك",
   "na.title": "غير متاح",
   "na.body": "مدفوعات الموردين للموارد البشرية والمدير العام ولمقاعد " +
     "المالية. مقعدك لا يفتحها.",
@@ -327,16 +327,16 @@ export const AR: Record<WordKey, string> = {
   "sup.trn": "رقم التسجيل الضريبي", "sup.noTrn": "لا يوجد رقم تسجيل",
   "sup.address": "العنوان", "sup.active": "نشط",
   "sup.billCount": "{n} فاتورة",
-  "sup.bankTitle": "بيانات الحساب",
-  "sup.bankRule": "بيانات حساب جديدة أو معدّلة تحتاج توقيع شخص ثانٍ. " +
+  "sup.acctTitle": "بيانات الحساب",
+  "sup.acctRule": "بيانات حساب جديدة أو معدّلة تحتاج توقيع شخص ثانٍ. " +
     "لا تستخدمها أي دفعة قبل ذلك.",
-  "sup.iban": "رقم الحساب (آيبان)", "sup.bankName": "اسم البنك",
+  "sup.iban": "رقم الحساب (آيبان)", "sup.instName": "اسم البنك",
   "sup.why": "السبب (مثلاً خطاب البنك المستلم)",
   "sup.whyDefault": "خطاب البنك مستلم مع نموذج المورّد.",
   "sup.sampleIban": "استخدم حساباً تجريبياً",
   "sup.sampleNote": "حساب تجريبي من نطاق وهمي وأرقام تحقق صحيحة.",
-  "sup.noBank": "لا بيانات حساب موقّع عليها بعد",
-  "sup.bankWaiting": "بيانات الحساب بانتظار التوقيع",
+  "sup.noAcct": "لا بيانات حساب موقّع عليها بعد",
+  "sup.acctWaiting": "بيانات الحساب بانتظار التوقيع",
   "sup.save": "احفظ", "sup.saved": "تم حفظ المورّد",
   "sup.added": "تمت إضافة المورّد", "sup.edit": "عدّل المورّد",
   "sup.editNote": "لبيانات الحساب خطواتها الخاصة أدناه.",
@@ -346,7 +346,7 @@ export const AR: Record<WordKey, string> = {
   "sup.errDupTrn": "يوجد مورّد بهذا الرقم الضريبي.",
   "sup.errIban": "رقم الحساب لا يستقيم (أرقام التحقق في الآيبان خاطئة). " +
     "قارنه بخطاب البنك.",
-  "sup.errBankName": "أدخل اسم البنك.",
+  "sup.errInst": "أدخل اسم البنك.",
   "sup.errWhy": "اذكر السبب بكلمات قليلة.",
   "sup.errSame": "هذا هو الحساب المسجّل أصلاً.",
   "sup.addedBy": "أضافه",
@@ -409,12 +409,12 @@ export const AR: Record<WordKey, string> = {
   "bill.toBatch": "ضعها في دفعة",
   "hold.not-booked": "لا تُدفع إلا الفاتورة المسجّلة.",
   "hold.in-batch": "موجودة في دفعة أصلاً.",
-  "hold.no-bank": "لا بيانات حساب موقّعة للمورّد.",
-  "hold.bank-waiting": "تغيير بيانات حساب المورّد بانتظار التوقيع.",
+  "hold.no-acct": "لا بيانات حساب موقّعة للمورّد.",
+  "hold.acct-waiting": "تغيير بيانات حساب المورّد بانتظار التوقيع.",
   "hold.gone": "غير مسجّلة.",
   "where.title": "أين تظهر",
   "where.list": "في القائمة:", "where.supplier": "عند المورّد:",
-  "where.batch": "في الدفعة", "where.bank": "تُفحص في",
+  "where.batch": "في الدفعة", "where.stmt": "تُفحص في",
   "where.ledgerYes": "جاهزة لدفتر الأستاذ: التسجيل مبيّن أدناه كالقيد " +
     "الذي يقترحه.",
   "where.ledgerNo": "غير مسجّلة، فلا شيء يُبلَّغ لدفتر الأستاذ.",
@@ -434,7 +434,7 @@ export const AR: Record<WordKey, string> = {
   "form.issued": "تاريخ الإصدار", "form.due": "تاريخ الاستحقاق",
   "form.lines": "البنود", "form.desc": "البند {n}: ما هو",
   "form.net": "المبلغ الصافي", "form.vat": "الضريبة الظاهرة",
-  "form.account": "الحساب", "form.tax": "رمز الضريبة",
+  "form.account": "حساب دفتر الأستاذ", "form.tax": "رمز الضريبة",
   "form.addLine": "أضف بنداً", "form.removeLine": "احذف هذا البند",
   "form.workVat": "احسب الضريبة",
   "form.workVatNote": "يستخدم السعر في حزمة القواعد بتاريخ الإصدار، مرة " +
@@ -497,30 +497,30 @@ export const AR: Record<WordKey, string> = {
   "pay.stmtNote": "أدخل البند كما يظهر في كشف البنك. في العرض التجريبي " +
     "تكتبه أنت؛ والمنتج الفعلي يقرأ الكشف.",
   "pay.confirmedNote": "كشف البنك يحمل الدفعة.",
-  "bank.title": "مطابقة بنك الموردين",
-  "bank.intro": "الدفعات المدفوعة مقابل بنود كشف البنك. يؤكد البند الدفعة " +
+  "stm.title": "مطابقة بنك الموردين",
+  "stm.intro": "الدفعات المدفوعة مقابل بنود كشف البنك. يؤكد البند الدفعة " +
     "حين يساوي مبلغه إجمالي الدفعة ويحمل نصه مرجعها.",
-  "bank.honest": "لا تُطابق دفعة من المبلغ وحده، ولا يُستخدم البند إلا " +
+  "stm.honest": "لا تُطابق دفعة من المبلغ وحده، ولا يُستخدم البند إلا " +
     "مرة. مطابقة بنك الرواتب منفصلة.",
-  "bank.matched": "مؤكدة بالكشف",
-  "bank.noneMatched": "لا دفعة مدفوعة مؤكدة بعد.",
-  "bank.matchedBy": "{how}، {day}",
-  "bank.byRef": "طُوبقت بمرجع الدفعة",
-  "bank.bySupplier": "طُوبقت باسم المورّد",
-  "bank.confirmedWord": "مؤكدة",
-  "bank.notOn": "مدفوعة وليست في الكشف بعد",
-  "bank.noneMissing": "كل دفعة مدفوعة موجودة في الكشف.",
-  "bank.notYet": "ليست في الكشف", "bank.paidOn": "سُجّلت كمدفوعة {day}",
-  "bank.unexplained": "بنود الكشف غير المفسَّرة",
-  "bank.unexplainedNote": "بنود بلا دفعة: رسوم بنكية، أو دفعة لم تُسجَّل " +
+  "stm.matched": "مؤكدة بالكشف",
+  "stm.noneMatched": "لا دفعة مدفوعة مؤكدة بعد.",
+  "stm.matchedBy": "{how}، {day}",
+  "stm.byRef": "طُوبقت بمرجع الدفعة",
+  "stm.bySupplier": "طُوبقت باسم المورّد",
+  "stm.confirmedWord": "مؤكدة",
+  "stm.notOn": "مدفوعة وليست في الكشف بعد",
+  "stm.noneMissing": "كل دفعة مدفوعة موجودة في الكشف.",
+  "stm.notYet": "ليست في الكشف", "stm.paidOn": "سُجّلت كمدفوعة {day}",
+  "stm.unexplained": "بنود الكشف غير المفسَّرة",
+  "stm.unexplainedNote": "بنود بلا دفعة: رسوم بنكية، أو دفعة لم تُسجَّل " +
     "هنا.",
-  "bank.noneUnexplained": "كل بنود الكشف مفسَّرة.",
-  "bank.addTitle": "أدخل بنداً من الكشف",
-  "bank.date": "التاريخ", "bank.text": "نص البند",
-  "bank.amount": "المبلغ المسحوب", "bank.add": "أضف البند",
-  "bank.added": "أُضيف بند الكشف",
-  "bank.err": "أدخل النص والمبلغ بأرقام ونقطة.",
-  "bank.sameTotal": "مثل إجمالي الدفعة",
+  "stm.noneUnexplained": "كل بنود الكشف مفسَّرة.",
+  "stm.addTitle": "أدخل بنداً من الكشف",
+  "stm.date": "التاريخ", "stm.text": "نص البند",
+  "stm.amount": "المبلغ المسحوب", "stm.add": "أضف البند",
+  "stm.added": "أُضيف بند الكشف",
+  "stm.err": "أدخل النص والمبلغ بأرقام ونقطة.",
+  "stm.sameTotal": "مثل إجمالي الدفعة",
 };
 
 function fill(text: string, v: Vars): string {

@@ -1,6 +1,6 @@
 /**
  * Payables in the demo: suppliers, supplier bills, payment batches and
- * the bank statement lines that confirm a payment. Plain data and pure
+ * the account statement lines that confirm a payment. Plain data and pure
  * functions, so the rules are tested without a screen.
  *
  * Money is whole fils in an integer (never a float): amounts are
@@ -10,7 +10,7 @@
  *
  * Nothing here moves money. A bill is booked for payment, a batch is a
  * proposal until a second person signs it off, and "Mark as paid"
- * records that a payment was made at the bank. It posts no journal:
+ * records that a payment was made. It posts no journal:
  * the ledger reads the events in events.ts.
  */
 export type Fils = number;
@@ -25,7 +25,7 @@ export const isFils = (n: unknown): n is Fils => typeof n === "number" &&
 export const TAX_CODES = ["SR", "ZR", "EX", "OOS", "UND"] as const;
 export type TaxCode = (typeof TAX_CODES)[number];
 
-export interface Bank {
+export interface PayAcct {
   /** AE and 21 digits, spaces removed, capitals. */
   iban: string;
   bankName: string;
@@ -42,20 +42,20 @@ export interface Supplier {
   on: string;
 }
 
-/** A supplier's editable fields (the bank detail has its own path). */
+/** A supplier's editable fields (the payment account has its own path). */
 export type SupplierFields = Pick<Supplier, "name" | "nameAr" | "trn" |
   "address">;
 
 export type ChangeState = "waiting" | "signed-off" | "declined";
 
 /**
- * One request to set or change a supplier's bank detail. The detail in
+ * One request to set or change a supplier's payment account. The detail in
  * force is the latest signed-off one. Nobody signs off their own.
  */
 export interface BankChange {
   id: string;
   supplierId: string;
-  bank: Bank;
+  acct: PayAcct;
   reason: string;
   by: string;
   on: string;
@@ -109,7 +109,7 @@ export type BatchState = "waiting" | "signed-off" | "declined" | "paid";
 
 export interface Batch {
   id: string;
-  /** "PB-0001": the reference a bank statement line carries. */
+  /** "PB-0001": the reference a account statement line carries. */
   ref: string;
   billIds: string[];
   state: BatchState;
@@ -122,7 +122,7 @@ export interface Batch {
   paidOn: string | null;
 }
 
-/** A debit line as the bank statement shows it. */
+/** A debit line as the account statement shows it. */
 export interface StatementLine {
   id: string;
   date: string;

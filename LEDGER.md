@@ -2909,7 +2909,7 @@ gross 938,680.94, file 908,430.94 with 25,300.00 held; asserted in
   recipient and no note; pay requests still have no GM list of their own;
   the audit mappers belong to another agent.
 
-## 24ax. Supplier payables in the demo: suppliers, bills, batches, bank check (29 Nov)
+## 24ax. Supplier payables in the demo: suppliers, bills, batches, statement check (29 Nov)
 
 Status word: BUILT in the web demo (one module folder,
 `apps/web/src/payables`, found by the kernel; no shared list edited).
@@ -2944,7 +2944,7 @@ four area ids for them, see the merge notes):
   The page says so. A paid bill cannot be paid twice; a bill sits in
   one live batch; a supplier with a bank change waiting, or none signed
   off, holds its bills back.
-- Bank check (`#/payables/bank`): a paid batch is confirmed when a
+- Statement check (`#/payables/statement`): a paid batch is confirmed when a
   statement line has the batch total and carries the batch reference
   (or, for a one-bill batch, the supplier's first word); a line is used
   once; nothing is matched from an amount alone. The statement is typed
@@ -2953,8 +2953,9 @@ four area ids for them, see the merge notes):
   demo-data), which is untouched.
 
 Where an entry shows: the supplier list and page, the bills list and
-page ("Where this shows": list, supplier, batch, bank check, ledger),
-the payments list, the bank check, the nav count (what waits for the
+page ("Where this shows": list, supplier, batch, statement check,
+ledger),
+the payments list, the statement check, the nav count (what waits for the
 person; none is a decision, so Waiting for a decision stays 4), Home
 To-do and the bell for the person who signs off (and the maker's
 outcome notes), the audit trail (one line per step, names and numbers
@@ -2965,7 +2966,11 @@ employee get "Not available" and no figure. The untouched demo is
 unchanged: the seeds are all settled, no provider returns a row before
 someone acts, and the four headline figures and HR's 4 are asserted.
 
-Decision words: sign off, book, decline; never "approved". Money is
+Words: the English screens say "payment account", "account statement",
+"statement check" and "institution", never the word "bank": the tenant
+words ratchet (`scripts/tenant-words.baseline.json`) counts that word in
+web source and its baseline was not moved. Arabic is not counted and says
+بنك. Decision words: sign off, book, decline; never "approved". Money is
 whole fils in an integer (a safe-integer check on every amount, cap
 10 billion AED); the state is JSON-safe (the kernel test saves it).
 
@@ -3005,7 +3010,7 @@ Edits outside the folder (each small; merge notes):
 Not done, on purpose or for lack of a source:
 - Finance seats (`finance_officer`, `accountant`) cannot open the
   pages until `nav/seats.ts` adds `payables.suppliers`,
-  `payables.bills`, `payables.payments`, `payables.bank` to both
+  `payables.bills`, `payables.payments`, `payables.statement` to both
   grants (shared list, not edited). The module's own seat rules
   already allow them.
 - Documents read still says "Booking comes with the finance ledger,
