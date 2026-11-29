@@ -1,13 +1,16 @@
 import { fils } from "@payroll/engine";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { csvOfSheets, sheetsFor } from "../../src/lib/exportData";
 import { toXlsx } from "../../src/lib/xlsx";
+import { ensureArabicFonts } from "../../src/pdf/engine/arabic/fonts";
 import { buildPdfBytes } from "../../src/pdf/engine/layout";
 import type { PdfDoc } from "../../src/pdf/types";
 import { maskCsvColumns, maskMoney, MONEY_MASK } from "../../src/ui/mask";
 import { findMoney } from "../../src/ui/moneyScan";
 import { pdfText } from "../helpers/pdf-text";
 import { unzip } from "../helpers/unzip";
+
+beforeAll(async () => { await ensureArabicFonts(); });
 
 const NB = " ";
 const NNB = " ";

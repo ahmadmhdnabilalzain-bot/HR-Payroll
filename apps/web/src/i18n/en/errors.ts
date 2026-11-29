@@ -26,6 +26,11 @@ export const errors = {
     "person must sign it off.",
   MFA_RESET_NOT_ALLOWED: "The authenticator for this account cannot be " +
     "reset here. The person can use a recovery code instead.",
+  PAYMENT_NO_FILE: "This run has no usable file to send yet.",
+  PAYMENT_ALREADY_SENT: "This run's file has already been sent.",
+  PAYMENT_FILE_MISMATCH: "The file's count or total differs from the run " +
+    "it was made for.",
+  PAYMENT_NOT_SENT: "This run's file has not been sent yet.",
   PASSWORD_REJECTED: "Choose a different password. It must be at least " +
     "12 characters, not a common password, and not based on your name " +
     "or email.",
