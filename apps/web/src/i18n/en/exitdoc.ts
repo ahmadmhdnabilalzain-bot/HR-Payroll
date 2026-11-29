@@ -149,7 +149,7 @@ export const exitdoc = {
   signedBy: "Signed by {name}, {date}",
   recordedBy: "Signed copy recorded by {name}, {date}",
   refusedBy: "Not signed. Recorded by {name}, {date}",
-  issuedBy: "Issued by {name}, {date}",
+  issuedBy: "Issued by {name}, {date}. Reference {ref}",
   onlyHr: "HR or PRO issues the document.",
   cancelLocked: "Locked until the settlement document is signed",
   cancelLockedNone: "Issue the settlement document, and have the person " +

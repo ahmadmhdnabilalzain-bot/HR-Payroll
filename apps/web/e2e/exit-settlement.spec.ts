@@ -42,9 +42,11 @@ test("settlement document: locked, issued, signed, then cancellation opens",
     await expect(main).toContainText("Needs HR decision");
     await expect(main).toContainText("Not computed");
     // The route picker: a closure adds no notice line and says why.
-    await page.getByLabel("Route").selectOption("closure");
-    await expect(main).toContainText("The law does not say whether notice");
-    await page.getByLabel("Route").selectOption("resignation");
+    const route = page.getByRole("combobox", { name: "Route" });
+    await route.selectOption("closure");
+    await expect(main).toContainText(
+      "The law does not say whether notice");
+    await route.selectOption("resignation");
     await page.getByRole("button", { name: "Issue the settlement document" })
       .click();
     await expect(main).toContainText("Waiting for the signature");

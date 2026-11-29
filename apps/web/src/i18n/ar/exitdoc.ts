@@ -142,7 +142,7 @@ export const exitdoc: ArOf<typeof en> = {
   signedBy: "وقّعها {name}، {date}",
   recordedBy: "سجّل {name} النسخة الموقّعة، {date}",
   refusedBy: "غير موقّعة. سجّلها {name}، {date}",
-  issuedBy: "أصدرها {name}، {date}",
+  issuedBy: "أصدرها {name}، {date}. المرجع {ref}",
   onlyHr: "تصدر الوثيقة الموارد البشرية أو مسؤول العلاقات الحكومية.",
   cancelLocked: "مقفلة حتى توقَّع وثيقة التسوية",
   cancelLockedNone: "أصدر وثيقة التسوية ودع الشخص يوقّعها قبل هذه الخطوة",

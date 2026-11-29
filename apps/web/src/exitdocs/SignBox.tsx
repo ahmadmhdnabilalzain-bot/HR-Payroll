@@ -56,7 +56,7 @@ export function SignBox(p2: { doc: SettleDoc; name: string }) {
     <section className={p.section}
       aria-label={tr("exitdoc.signTitle")}>
       <p className={p.note}>{tr("exitdoc.issuedBy", { name: who(doc.issuedBy),
-        date: when(doc.issuedOn) })}</p>
+        date: when(doc.issuedOn), ref: doc.reference })}</p>
       {doc.sign !== null && (
         <p role="status">{doc.sign.method === "typed"
           ? tr("exitdoc.signedBy", { name: p2.name,
