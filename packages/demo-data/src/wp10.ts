@@ -208,7 +208,7 @@ function peopleTasks(c: DemoCompany): HomeTask[] {
         title: `Fix the bank details of ${find(es, i.employeeId)
           .fullName}`, detail: i.plainReason.en,
         due: PAY_CALENDAR.approveBy, subject: i.employeeId,
-        target: "pay/this-month" })];
+        target: "pay/fix" })];
     }
     return i.fixKind === "confirm-pension" ? [mkTask({ assignee: hr,
       kind: "issue", id: `${i.code}/${k}`, title: i.title,
@@ -345,7 +345,7 @@ function notesOf(c: DemoCompany, role: HomeRole): NoteIn[] {
       x.fixKind === "enter-iban" && x.employeeId !== null)) {
       add(AS_OF, "warning", `${find(es, i.employeeId!).fullName}: bank ` +
         "details to fix", i.plainReason.en, false, "issue", i.code,
-        "pay/this-month");
+        "pay/fix");
     }
     for (const l of [...d.joiners, ...d.leavers]) {
       for (const i of l.items.filter((x) => x.state === "overdue" &&

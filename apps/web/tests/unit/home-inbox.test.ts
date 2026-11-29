@@ -113,6 +113,8 @@ describe("home inbox (WP10)", () => {
   it("links-only-to-reachable-screens", () => {
     const hr = { data: d, state: as("hr") };
     expect(targetHref("pay/this-month", hr)).toBe("#/pay-run/review");
+    // Bank details to fix open the Fix step, not Review.
+    expect(targetHref("pay/fix", hr)).toBe("#/pay-run/fix");
     // bb6: Documents expiring is its own screen now.
     expect(targetHref("people/papers", hr))
       .toBe("#/people/papers/expiring");
@@ -120,6 +122,7 @@ describe("home inbox (WP10)", () => {
     expect(targetHref("nowhere/at/all", hr)).toBeNull();
     const it = { data: d, state: as("it") };
     expect(targetHref("pay/this-month", it)).toBeNull();
+    expect(targetHref("pay/fix", it)).toBeNull();
     const emp = { data: d, state: as("employee") };
     expect(targetHref("people/papers", emp)).toBe("#/me/documents");
     expect(targetHref("me/documents/doc-001", emp)).toBe("#/me/documents");

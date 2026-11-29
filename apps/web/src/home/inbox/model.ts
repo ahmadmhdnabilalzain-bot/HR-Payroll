@@ -89,6 +89,11 @@ export function targetHref(target: string, c: NavCtx): string | null {
   if (head === "pay" && rest[0] === "this-month") {
     return areaHref(c, "pay.run");
   }
+  // Bank details to fix open the Fix step itself, not the Review step.
+  if (head === "pay" && rest[0] === "fix") {
+    return areaHref(c, "pay.run") === null ? null
+      : hrefOf("pay-run", "fix");
+  }
   if (head === "people" && rest[0] === "papers") {
     return staff ? areaHref(c, "me.documents")
       : areaHref(c, "people.expiring");
@@ -324,7 +329,8 @@ function noticeHref(target: string | null, c: NavCtx): string | null {
       : r === "employee" ? hrefOf("me", "kpis") : null;
   }
   if (head === "people") return personHref(c, id);
-  if (target === "pay/this-month" && !OFFICE.has(r)) {
+  if ((target === "pay/this-month" || target === "pay/fix")
+    && !OFFICE.has(r)) {
     return r === "it" ? null : hrefOf("me", "payslips");
   }
   return targetHref(target, c);
