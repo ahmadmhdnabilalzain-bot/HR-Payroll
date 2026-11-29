@@ -11,6 +11,7 @@ import { maskNode, useMaskText } from "../mask";
 import { PageHead, type Crumb } from "./PageHead";
 import s from "./templates.module.css";
 import m from "./motion.module.css";
+import { useRowLink } from "../RowLink";
 
 export interface ListColumn<T> {
   key: string;
@@ -158,10 +159,9 @@ export function FilterList<T>(p: {
       {band.length > 0 && (
         <dl className={s.band} aria-label={t("tpl.summary")}>
           {band.map((x) => (
-            <div key={x.label}>
-              <dd className="tabular">{x.value}</dd>
-              <dt>{x.label}</dt>
-            </div>
+            <BandFigure key={x.label} x={x}
+              seg={p.segments?.find((g) => g.label === x.label)?.id}
+              onSeg={setSeg} />
           ))}
         </dl>
       )}
@@ -239,6 +239,25 @@ export function FilterList<T>(p: {
       <PageFoot />
     </div>
   );
+}
+
+/**
+ * One band figure. A segment's count opens the list behind it (that
+ * filter); a figure with no segment (the total) is static.
+ */
+function BandFigure(q: { x: ListSummary; seg: string | undefined;
+  onSeg(id: string): void }) {
+  const seg = q.seg;
+  const row = useRowLink({ onActivate: seg === undefined ? undefined
+    : () => q.onSeg(seg), label: `${q.x.label}: show these` });
+  const body = (
+    <>
+      <dd className="tabular">{q.x.value}</dd>
+      <dt>{q.x.label}</dt>
+    </>
+  );
+  if (seg === undefined) return <div data-static="">{body}</div>;
+  return <div {...row}>{body}</div>;
 }
 
 /** A segment's count: on a change the new number rises in whole (never

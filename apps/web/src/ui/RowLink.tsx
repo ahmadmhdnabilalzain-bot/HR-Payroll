@@ -97,7 +97,8 @@ export function useRowLink(o: RowLinkOptions): RowLinkProps {
   };
 }
 
-type Base = RowLinkOptions & { children: ReactNode; className?: string };
+type Base = RowLinkOptions
+  & { children: ReactNode; className?: string | undefined };
 
 /**
  * A whole-row link (a real `<a>` when there is an `href` and nothing

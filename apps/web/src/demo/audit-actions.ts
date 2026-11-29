@@ -30,8 +30,8 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
       { ...emp(a.employeeId), type: "pay-issue" },
       `${who} saved a bank account for ${nameOf(a.employeeId)}.`);
     case "unset-iban": return make("pay.iban-cleared", "pay",
-      { ...emp(a.employeeId), type: "pay-issue" }, `${who} cleared the bank account for ` +
-      `${nameOf(a.employeeId)}.`);
+      { ...emp(a.employeeId), type: "pay-issue" },
+      `${who} cleared the bank account for ${nameOf(a.employeeId)}.`);
     case "decide":
     case "undecide": return decision(a, s, d, make, who);
     case "time-decide": return make(a.verdict === "accept"

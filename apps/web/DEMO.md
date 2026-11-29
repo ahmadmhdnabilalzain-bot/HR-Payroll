@@ -924,3 +924,11 @@ optional `type` (item page type) and `personId`, filled in
 verifies (test added). Not done (Monday): the page body (summary, why,
 fix, owner, next steps, History), the responsibility table, wiring
 `ItemLink` into rows, the GM "HR is handling" line and the guard test.
+
+## Dead-click pass, Time and documents (dc2): status
+
+- Done: Time off balance cards (Annual, Sick, Unpaid) open My leave.
+- Done: a list's summary band figures open that filter (all lists).
+- Not done (Monday): leave ledger page, request record, chips, names.
+- Not done (Monday): sign, documents, change details, calendar, roster,
+  against, register days, crew status; guard e2e no-dead-time-docs.

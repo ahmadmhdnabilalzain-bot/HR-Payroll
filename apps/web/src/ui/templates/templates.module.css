@@ -281,6 +281,12 @@
   background: var(--color-surface-secondary);
 }
 
+@media (hover: hover) {
+  .band > [data-rowlink]:hover {
+    background-color: var(--color-button-secondary);
+  }
+}
+
 .band dd {
   margin: 0;
   font-size: 28px;
