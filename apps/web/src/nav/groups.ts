@@ -37,4 +37,5 @@ export const GROUPS: readonly Group[] = [
   g("setup", "data", "Data and company", "البيانات والشركة"),
   g("requests", "mine", "Requests", "الطلبات"),
   g("me", "mine", "Me", "أنا"),
+  g("me", "messages", "Messages", "الرسائل"),
 ];

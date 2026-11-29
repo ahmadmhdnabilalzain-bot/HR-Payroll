@@ -3,6 +3,7 @@ import type { Section } from "./demo/state";
 import { Home } from "./home/Home";
 import { ItemPage } from "./item/ItemPage";
 import { Me } from "./me/Me";
+import { Messages } from "./messages/Messages";
 import { PayRun } from "./payrun/PayRun";
 import { People } from "./people/People";
 import { Reports } from "./reports/Reports";
@@ -31,4 +32,5 @@ export const VIEWS: Partial<Record<Section, ComponentType<ViewProps>>> = {
   s: SectionPage,
   me: Me,
   item: ItemPage,
+  messages: Messages,
 };

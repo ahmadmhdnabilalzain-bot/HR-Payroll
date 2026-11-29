@@ -771,6 +771,77 @@ open, GM 9, HR waiting 4).
 - State: `demo/hiring-state.ts`; overlays: `people/hiring/model.ts`;
   data: `packages/demo-data/src/wpe-hiring.ts`.
 
+## Messages (in-app chat, bb5; Claude's calls)
+
+The owner wants staff to talk in the app instead of email. `#/messages`
+(`src/messages/`), from the chat icon in the top bar (laptop and
+phone; an ink dot while something is unread), the phone's More page,
+the palette (`Message <name>` for everyone employed) and the
+`Messages` area (`me.messages`, its own group so no tabs sit over the
+chat).
+
+- **Routes:** `#/messages` (list; laptop shows "Pick a conversation"
+  beside it), `#/messages/<conversation>`, `#/messages/to/<person>`
+  (the viewer's direct chat with that person, or a new one made only
+  when the first message is sent), `#/messages/new` (picker: name,
+  role, department, grade, and In, Out or On leave from today's
+  attendance; no word without a record), `#/messages/requests` and
+  `#/messages/tasks` (request and task threads stay on their item and
+  open from here).
+- **Data:** `packages/demo-data/src/wpe-messages.ts`, seeded and fixed
+  at demo clock times (10:30 on 27 October and the day before): Arjun
+  and Jose about a shift swap and the overtime line, HR and Jose about
+  a document copy, the IT pair about the night upgrade, the October
+  pay run group, the Operations team channel (a team lunch in AED,
+  unrelated to pay, to show masking), and Announcements (the GM's
+  holiday schedule pinned with Acknowledge, an HR note for the branches
+  only, and a poll). Personas come from `homeRolePersonas`.
+- **Session state:** `demo/messages-state.ts`, append only: messages
+  and new conversations are never taken back; reads, acknowledgements
+  and votes are per person. Nobody replies on their own (no bots): a
+  new chat shows Sent or Delivered (Delivered once the person is In
+  today or has opened the chat) and Seen once they read it, which in
+  the demo means switching role and opening it.
+- **Privacy by design:** every selector in `messages/model.ts` takes
+  the viewer; a chat you are not in does not exist for you (the IT
+  manager and admins included; a deep link shows "This conversation is
+  not here"). An announcement reaches its audience only. Private chats
+  write nothing to the audit trail, not even who wrote to whom;
+  announcements and acknowledgements write one line each, without the
+  words. The list's footer says so.
+- **Bell:** one note per conversation with something unread ("New
+  message from Fatima Al Ketbi"); the words are in the masked body.
+  Messages never add to "Waiting for a decision".
+- **Hide amounts:** every word on screen and in labels goes through
+  `useMaskText`, so an AED figure someone writes is masked.
+- **Motion:** a new message rises in over `--dur-base`; the send
+  button fades up once there is something to send; the phone thread
+  enters over `--dur-slow`. Reduced motion: tokens at 0.01ms.
+- **Phone:** the open conversation is full screen over both bars with
+  a back link, safe-area padding, and the visual viewport's height (the
+  composer stays above the keyboard). Composer: 16 px text, Enter
+  sends, Shift+Enter is a new line, a 44 px send button.
+
+### `<MessageButton personId/>` (for other builders)
+
+`import { MessageButton } from "../messages/MessageButton"` (path from
+`src/<area>/`). A plain link to `#/messages/to/<personId>`: no
+dispatch, nothing to wire. It renders nothing on the viewer's own
+record and for someone who has left. `compact` shows the icon only
+(named "Message <name>" for screen readers), for an org chart box.
+`messageHref(personId)` gives the bare link.
+
+- Placed by bb5: the help desk ticket record (message the person who
+  raised it).
+- Handed to bb3 (owner of profile and org chart): the profile's action
+  row (`people/Profile.tsx`, `Actions`) and each org chart box.
+- Handed to bb4: task threads stay on tasks; a task page can add the
+  button for its assignee. When bb4's Operations grouping lands, move
+  `me.messages` (one line in `nav/areas/messages.ts`) into the section
+  and group it defines; Announcements go with it.
+- Links inside messages use `data-item-link` chips today; swap to the
+  shared `<ItemLink>` (item1) once it is merged.
+
 ## Checks
 
 `pnpm --filter @payroll/web test` and `pnpm --filter @payroll/web

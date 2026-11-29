@@ -15,6 +15,7 @@ import {
 } from "../nav/registry";
 import type { SectionId } from "../nav/types";
 import { NotificationsButton } from "../home/inbox/Notifications";
+import { MessagesButton } from "../messages/MessagesButton";
 import { Icon } from "../ui/Icon";
 import { SectionPanel } from "./SectionPanel";
 import { RoleMenu } from "./RoleMenu";
@@ -73,6 +74,7 @@ export function TopBar(p: { route: Route; onSearch(): void }) {
           </button>
           {/* The bell stays in the bar on a phone too. */}
           <NotificationsButton className={s.iconBtn ?? ""} />
+          <MessagesButton className={s.iconBtn ?? ""} />
           <span className={s.deskTools}>
             <AmountsToggle />
             <ThemeToggle />

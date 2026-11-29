@@ -197,6 +197,12 @@ import {
   type AsksSlice,
 } from "./asks-state";
 import {
+  MESSAGES_INITIAL,
+  reduceMessages,
+  type MessagesAction,
+  type MessagesSlice,
+} from "./messages-state";
+import {
   ESIGN_INITIAL,
   reduceEsign,
   type EsignAction,
@@ -215,7 +221,7 @@ export type Role = "hr" | "gm" | "manager" | "employee" | "it";
 /** "s": a section's own page of areas (`#/s/people`, the phone tab);
  * "me": the employee's own pages (payslips, documents, leave...). */
 export type Section = "home" | "pay-run" | "people" | "time-off" |
-  "reports" | "setup" | "s" | "me" | "item";
+  "reports" | "setup" | "s" | "me" | "item" | "messages";
 
 export type Verdict = "approve" | "decline";
 
@@ -230,7 +236,7 @@ export interface DemoState
     AuditSlice, PrivacySlice, VerifySlice, RuleChangeSlice, PlanningSlice,
     SandboxSlice, ReferralSlice, AuditorSlice, FinishSlice, EsignSlice,
     BonusSlice, CommissionSlice, ChecksSlice, HiringSlice,
-    PoliciesSlice, AsksSlice, TasksSlice {
+    PoliciesSlice, AsksSlice, TasksSlice, MessagesSlice {
   role: Role;
   /** Someone picked a person on the sign-in screen (demo/sign-in.ts). */
   signedIn: boolean;
@@ -300,6 +306,7 @@ export type Action =
   | PoliciesAction
   | AsksAction
   | TasksAction
+  | MessagesAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
   | { type: "notes-read"; ids: string[] }
@@ -333,6 +340,7 @@ export const INITIAL: DemoState = {
   ...POLICIES_INITIAL,
   ...ASKS_INITIAL,
   ...TASKS_INITIAL,
+  ...MESSAGES_INITIAL,
   tasksDone: [], notesRead: [],
 };
 
@@ -534,6 +542,11 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "swap-ask-undo":
     case "swap-decide":
     case "swap-undecide": return reduceTasks(s, a);
+    case "chat-start":
+    case "chat-send":
+    case "chat-read":
+    case "chat-ack":
+    case "chat-vote": return reduceMessages(s, a);
   }
 }
 

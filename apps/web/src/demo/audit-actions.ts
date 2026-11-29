@@ -123,6 +123,24 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     { kind: "swap", id: a.id, label: "Shift swap" }, `${who} ` +
       `${a.verdict.verdict === "accept" ? "accepted" : "declined"} a ` +
       "shift swap.");
+    // Messages: only announcements and their acknowledgements leave a
+    // line, and never their words. Private chats leave nothing at all,
+    // not even who wrote to whom (privacy by design).
+    case "chat-send": {
+      const conv = d.messages.seed().conversations.find((x) =>
+        x.id === a.message.conversationId);
+      return conv?.kind !== "announcements" ? null
+        : make("people.announcement-posted", "people", { kind:
+          "announcement", id: a.message.id, label: "Announcement" },
+        `${who} posted an announcement to ` +
+          `${a.message.audience?.label ?? "everyone"}.`);
+    }
+    case "chat-ack": return make("people.announcement-acknowledged",
+      "people", { kind: "announcement", id: a.messageId,
+        label: "Announcement" }, `${who} acknowledged an announcement.`);
+    case "chat-start":
+    case "chat-read":
+    case "chat-vote": return null;
     case "rule-edit": return make("setup.rule-changed", "setup",
       { kind: "rule", id: a.edit.key, label: a.edit.what },
       `${who} changed a rule: ${a.edit.what}.`);

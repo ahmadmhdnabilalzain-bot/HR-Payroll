@@ -35,6 +35,7 @@ import { AREAS as TIME_FINISH } from "./time-finish";
 import { AREAS as ESIGN } from "./esign";
 import { AREAS as POLICIES } from "./policies";
 import { AREAS as ASKS } from "./asks";
+import { AREAS as MESSAGES } from "./messages";
 
 /**
  * Every area, from a fixed list of files: WP1's core plus one file per
@@ -70,6 +71,7 @@ export const ALL_AREAS: readonly Area[] = [
   ...VERIFY,
   ...ESIGN,
   ...POLICIES,
+  ...MESSAGES,
   ...RULE_CHANGE,
   ...SANDBOX,
   ...AUDIT_ROOM,

@@ -40,11 +40,20 @@ const PATHS = {
   bell: "M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15l1.5-2ZM10 20.5a2 2 0 0 0 " +
     "4 0",
   more: "M5 12h.01M12 12h.01M19 12h.01",
+  chat: "M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 " +
+    "3.5v-3.5h.5a2 2 0 0 1-2-2v-8Z",
+  send: "M4.5 12h11M11 6.5l6 5.5-6 5.5",
+  reply: "M10 7.5 5 12l5 4.5M5.5 12H14a5 5 0 0 1 5 5v1",
+  clip: "M17.5 11.5 11 18a4 4 0 0 1-5.7-5.7l7-7a2.7 2.7 0 0 1 3.8 3.8l-7" +
+    " 7a1.3 1.3 0 0 1-1.9-1.9l6.3-6.3",
+  plus: "M12 5v14M5 12h14",
+  pin: "M9 4.5h6M10 4.5v5l-3 4h10l-3-4v-5M12 13.5V20",
 } as const;
 
 export type IconName = keyof typeof PATHS;
 
-const DIRECTIONAL = new Set<IconName>(["chevronEnd", "arrowEnd", "undo"]);
+const DIRECTIONAL = new Set<IconName>(["chevronEnd", "arrowEnd", "undo",
+  "send", "reply"]);
 
 export function Icon(p: { name: IconName; size?: number }) {
   const size = p.size ?? 16;

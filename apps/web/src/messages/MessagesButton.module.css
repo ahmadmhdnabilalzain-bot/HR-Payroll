@@ -1,0 +1,30 @@
+/* The Messages icon in the top bar: the shared icon button, with an
+ * ink dot at its corner while something is unread. */
+.btn {
+  position: relative;
+  text-decoration: none;
+}
+
+.btn[aria-current="page"] {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.badge {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 6px;
+  inline-size: 9px;
+  block-size: 9px;
+  border: 2px solid var(--color-bg);
+  border-radius: 50%;
+  background: var(--color-accent);
+  animation: badge var(--dur-base, 200ms) var(--ease-out) both;
+}
+
+@keyframes badge {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}

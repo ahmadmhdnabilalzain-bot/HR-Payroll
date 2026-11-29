@@ -29,6 +29,7 @@ import { adaptVerify } from "./verify";
 import { adaptPolicies } from "./policies";
 import { adaptSigning } from "./signing";
 import { adaptGrades } from "./grades";
+import { adaptMessages } from "./messages";
 import { adaptEsign } from "./esign";
 import { adaptMoves } from "./moves";
 import { adaptHome } from "./home";
@@ -153,6 +154,7 @@ export function adapt(c: DemoCompany): DemoData {
     signing: adaptSigning(c),
     board: adaptBoard(c),
     grades: adaptGrades(c),
+    messages: adaptMessages(c),
   };
 }
 
