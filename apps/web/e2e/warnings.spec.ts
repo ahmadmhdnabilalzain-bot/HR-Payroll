@@ -52,7 +52,8 @@ test("warnings: rules, a suggestion, a case, the letter, the file",
     const list = page.getByTestId("warn-suggestions");
     await expect(list).toContainText("late arrival: 3 events");
     await expect(list).toContainText("next step written caution");
-    await list.getByRole("link").first().click();
+    await list.locator("li", { hasText: "late arrival: 3" })
+      .getByRole("link").click();
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       "Suggested warning");
     await expect(page.getByTestId("warn-letter-preview")).toContainText(
@@ -94,7 +95,7 @@ test("warnings: rules, a suggestion, a case, the letter, the file",
     // The history is on the person's file (the people page, then here).
     await go(page, "#/people/emp-008");
     await expect(page.getByText("1 on file").first()).toBeVisible();
-    await page.getByRole("link", { name: /Warnings/ }).first().click();
+    await page.getByText("1 on file").first().click();
     await expect(page.getByTestId("warn-person-list")).toContainText(
       "WRN-2026-0001");
 
@@ -154,8 +155,8 @@ test("warnings: the employee's own case, statement, grievance, answer",
       .fill("My phone broke and I could not call.");
     await page.getByRole("button", { name: "Record the statement" })
       .click();
-    await expect(page.getByTestId("warn-statement")).toContainText(
-      "Written by Jose Reyes");
+    await expect(page.getByText("Written by Jose Reyes on").first())
+      .toBeVisible();
     await expect(page.getByRole("button", { name: /Sign off/ }))
       .toHaveCount(0);
 
