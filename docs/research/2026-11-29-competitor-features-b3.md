@@ -36,6 +36,10 @@ Question: "Is there any FEATURE a competitor has and we don't?" Features only (n
 | BZ-INS | https://www.bayzat.com/health-insurance | 1 | full |
 | BZ-BEN | https://www.bayzat.com/employee-benefits | 1 | full |
 | ZEN-HOME | https://www.zenhr.com/en (links) | 1 | index |
+| ZP / ZA / ZM / ZE / ZU | https://www.zenhr.com/en/modules/payroll, /modules/attendance-and-time-tracking, /modules/employee-management, /earned-wage-access-zenewa, /hr-software-uae | 1 | extract (tool-quoted page text) |
+| YM-P | https://yomly.com/our-platform/ | 1 | extract |
+| YM-PAY | https://help.yomly.com/hc/en-gb/articles/7489516683292-About-Payroll | 1 | full |
+| GH-HOME | https://www.gulfhr.com/ | 1 | extract |
 
 ## 2. Odoo (docs 20.0)
 
@@ -175,6 +179,40 @@ Sources: ZP = https://www.zenhr.com/en/modules/payroll ; ZA = https://www.zenhr.
 
 Not read: ZenHR employee self-service, performance and evaluation, reporting and analytics, applicant tracking, AI HR software, enterprise pages.
 
+### 5.3 Yomly (tier 1)
+
+- Payroll fully integrated with leave, benefits and expenses so changes flow into calculations. YM-PAY (help centre)
+- Bulk import of pay data by dragging CSV or XLS into a pay run and choosing columns; import of pay run adjustments (article title). YM-PAY **[new]**
+- Multi-currency payroll and region-based settings. YM-PAY
+- Dynamic pay categories (V2) built on a policies engine: rule-based categories assigned automatically, example "all employees working in a specific country who are citizens of the country". YM-PAY **[new, notable for Emiratisation-style rules]**
+- One-click payslip issuance, password-protected email attachments, custom payslip design with logo, faithful recreation and reprint of past payslips. YM-PAY **[new]**
+- Pre-loaded bank file templates "for all major banks in the GCC and MENA region" and professional-services creation of custom bank file templates. YM-PAY **[new]**
+- Pay run export formats: CSV, XLS, SAP GL input, WPS SIF "in styles used by different banks in the UAE", OFX, XML, JSON. YM-PAY **[new]**
+- Business intelligence reports per payroll stage (pay run report, cost to company analysis). YM-PAY
+- Multiple pay run models: regular monthly, ad hoc, final settlements, by location, currency, or payment type (salary, expense reimbursement). Pay run validation before execution against banking and regulatory requirements. YM-PAY **[new]**
+- Salary advance tool: repayment period and method, credit and debit history, outstanding liability report. YM-PAY
+- General ledger codes setup; leave encashment and EOS leave encashment recovery preferences; gratuity preferences; maternity leave preferences (pay run error article titles, not read). YM-PAY (titles) 
+- Module list on the platform page (vendor claims, one line each): core HR (records, leave, attendance, compliance), performance management (goals, progress, reviews), shift scheduling, data dashboards, automated payroll with local compliance, employee benefits (health, insurance), expense and claims. YM-P. Home-page search snippet also lists document storage and ATS (section 7).
+
+### 5.4 GulfHR (GH-HOME, tier 1 marketing headings, extract; vendor claims; the page metadata contains a localhost image URL, so the site looks recently rebuilt)
+
+- WPS file generation, IBAN validation, bank integration (wording: "Automated WPS file generation, IBAN validation, bank integration"; what "bank integration" means is not specified). **[new]**
+- Employee portal with instant payslips, leave requests, expense claims. 
+- Time tracking: biometric integration, GPS, shift management, overtime calculation (devices excluded from scope).
+- Performance: 360-degree reviews, KPI tracking, goal management, succession planning. **[new]**
+- Recruitment: ATS with AI screening, interview scheduling, offer management, onboarding workflows. **[new]**
+- Documents: digital document management, e-signatures, visa tracking, contract management. **[new]**
+- Leave: policies, approval workflows, holiday calendars, balance tracking.
+- Analytics: real-time HR metrics, custom reports, predictive analytics. **[new]**
+- Integration with SAP, Oracle, Dynamics 365, Xero. **[new]**
+- Workflow automation: custom approval workflows, notifications, rule-based actions. 
+- Compliance: UAE labour law, Saudi GOSI, GCC regulations, "automated updates". 
+Only the home page was read; there is no module-level page for any of these.
+
+### 5.5 Paylite
+
+No vendor product page was found. A web search for "Paylite UAE payroll WPS salary card features" returned only unrelated WPS guides (accelinfotec.com, bayzat.com blog, linkedin, taxeraacademy.ae). Not found; nothing listed.
+
 ## 6. Pages that could not be opened, or were not read
 
 | URL | Result |
@@ -189,8 +227,10 @@ Not read: ZenHR employee self-service, performance and evaluation, reporting and
 | https://docs.oracle.com/en/cloud/saas/readiness/hcm/26d/hure-26d/index.html | title page only |
 | https://download.oracle.com/ocomdocs/global/apps_26D/hcm/generic/spot/HCM_26D_Spotlight.pdf | exceeds 50 MiB limit |
 | curl to any vendor host | 403 from the agent proxy; not used |
+| Paylite vendor site | not found by search |
+| GulfHR module pages | not located (home page only) |
 
-Not opened at all (budget): SAP SuccessFactors module pages (Employee Central, Time Tracking, Onboarding, Recruiting, Performance and Goals, Learning, Compensation, Succession, Workforce Analytics, Service Center); Oracle docs for Core HR, Global Payroll, Absence, Time and Labor, Talent, Recruiting, Learning, Compensation, Benefits, Journeys, Help Desk; Odoo Payroll, Skills, Discuss, Documents, Sign, Helpdesk, Studio, e-invoicing; Bayzat time-off, attendance, shift scheduler, employee records, onboarding, ATS, performance, surveys, accounts payable, work expenses, corporate cards, workflows, AI pages, org chart, LMS; all ZenHR module pages; GulfHR; Yomly; Paylite (none mapped or read). The sibling file "competitor-features-a" does not exist on any branch or worktree, so no holes could be filled relative to it.
+Not opened at all (budget): SAP SuccessFactors module pages (Employee Central, Time Tracking, Onboarding, Recruiting, Performance and Goals, Learning, Compensation, Succession, Workforce Analytics, Service Center); Oracle docs for Core HR, Global Payroll, Absence, Time and Labor, Talent, Recruiting, Learning, Compensation, Benefits, Journeys, Help Desk; Odoo Payroll, Skills, Discuss, Documents, Sign, Helpdesk, Studio, e-invoicing; Bayzat time-off, attendance, shift scheduler, employee records, onboarding, ATS, performance, surveys, accounts payable, work expenses, corporate cards, workflows, AI pages, org chart, LMS; ZenHR self-service, performance, reporting, ATS, AI pages; GulfHR module pages; Yomly home and module pages beyond the platform page and one payroll help article; Paylite (no site found). The sibling file "competitor-features-a" does not exist on any branch or worktree, so no holes could be filled relative to it.
 
 ## 7. Snippet-only (do not rely on)
 
@@ -199,31 +239,35 @@ Not opened at all (budget): SAP SuccessFactors module pages (Employee Central, T
 - SAP Learning architecture page (architecture.learning.sap.com, tier 1 but snippet only): Employee Central Payroll "supports multiple ways of posting bank files to banks".
 - Oracle 26B third-party summary (opkey.com, tier 3, snippet only): update spans Core HR, Talent, Recruiting, Learning, Benefits, Payroll.
 
-## 8. Counts, counted from this file
+## 8. Counts (bullet lines in each vendor section of this file; includes a few sub-bullets-as-lines and a few "titles only" lines, so treat as upper bounds on distinct features)
 
-| Vendor | Features listed (full or extract) | Of which new vs B1 | Names-only items (not counted) |
-|---|---|---|---|
-| Odoo | 31 | 26 | n/a |
-| SAP SuccessFactors / SAP HCM | 4 (plus 1 titles-only) | 4 | about 10 modules not opened |
-| Oracle HCM | 0 individual features (5 product areas new) | 5 areas | about 20 release books |
-| Bayzat | 19 | 19 | about 25 pages |
-| ZenHR | 0 (names only) | 0 | about 25 |
-| GulfHR, Yomly, Paylite | 0, not read | 0 | n/a |
+| Vendor | Bullet lines | Read mode |
+|---|---|---|
+| Odoo (docs 20.0 and app pages) | 24 | extract, mostly |
+| SAP SuccessFactors / SAP HCM UAE | 5 | 2 pages full |
+| Oracle HCM | 2 | index only, no features |
+| Bayzat | 21 | 3 pages full, 1 index |
+| ZenHR | 32 | extract |
+| Yomly | 12 | 1 extract, 1 full |
+| GulfHR | 11 | home page extract |
+| Paylite | 0 | no page found |
+
+Every vendor is far below the 100-per-vendor target. The shortfall is real, not hidden: roughly 30 module pages were not opened (section 6).
 
 ## 9. The 15 most notable features not in the first pass
 
-1. Odoo automatic overtime rules with hour-of-day windows, public-holiday toggle, per-company and per-country scope, premium pay categories, and conversion of overtime to time-off balance (OD-OT).
-2. Odoo attendance validation by tolerance (auto-approve if close to expected hours, otherwise manager) with only validated hours feeding pay (OD-A).
-3. Odoo absence management: days with no attendance and no leave generate a technical attendance so missing hours are recorded (OD-A).
-4. SAP WPS file via a two-step Pre DME then FI DME program with WPS wage types for fixed and variable income (SAP-WPS).
-5. Bayzat group health insurance marketplace with online additions and deletions, document OCR, claims with a dedicated team, and an insurance dashboard (BZ-INS).
-6. Bayzat telehealth, pharmacy delivery and mental health support as employee benefits (BZ-INS, BZ-BEN, vendor claims).
-7. Bayzat AI payroll reports with anomaly flagging and payroll expense forecast (BZ-PAY, vendor claim).
-8. Bayzat loans module: eligibility, request, approval, disbursement and repayment through payroll (BZ-PAY).
-9. Bayzat 130+ currency multi-currency payroll with live FX and cross-border payments (BZ-PAY, vendor claim).
-10. Odoo employee referral programme with points, levels and a rewards shop (OD-REF).
-11. Odoo attendance device and location logging with check-in photo and break recording (OD-A).
-12. Odoo recruitment: self-service interview scheduling, job-board channel reporting, resume OCR, interview survey (OD-REC, OD-RECD).
-13. Odoo expense submission by email alias and one-click approval of a whole expense report (OD-EXP).
-14. Odoo presence derived from emails sent or corporate IP, not only check-ins (OD-EMP).
-15. ZenHR earned wage access (zenEWA) module, listed in navigation only; needs a page read before being treated as a feature (ZEN-HOME).
+1. ZenHR employee-requested EOSB (gratuity) encashment and vacation encashment with admin eligibility rules and limits (ZP, vendor claim).
+2. ZenHR earned wage access (zenEWA): withdraw earned salary mid-month, deducted at next payroll, admin-set limits and fees (ZE; Saudi wording, UAE availability not stated).
+3. ZenHR rule-based disciplinary recommendations from attendance violations, HR-approved (ZA, vendor claim).
+4. Yomly dynamic pay categories assigned automatically by policy, e.g. by country and citizenship (YM-PAY).
+5. Yomly pre-loaded bank file templates for GCC banks, WPS SIF styles per UAE bank, SAP GL and OFX exports (YM-PAY).
+6. Odoo automatic overtime rules with hour-of-day windows, public-holiday toggle, premium pay categories and conversion of overtime to time-off balance (OD-OT).
+7. Odoo attendance validation by tolerance, with only validated hours feeding pay (OD-A).
+8. Odoo absence management: days with no attendance and no leave create a technical attendance so missing hours are recorded (OD-A).
+9. SAP WPS file via two-step Pre DME and FI DME programs with WPS wage types for fixed and variable income (SAP-WPS).
+10. Bayzat group health insurance marketplace with online additions and deletions, document OCR, claims support and insurance dashboard (BZ-INS).
+11. Bayzat telehealth, pharmacy delivery and mental health support as employee benefits (BZ-INS, BZ-BEN, vendor claims).
+12. Bayzat AI payroll reports with anomaly flagging and payroll forecast (BZ-PAY, vendor claim).
+13. Bayzat loans module through payroll and 130+ currency payroll with live FX (BZ-PAY, vendor claims).
+14. ZenHR vacation in-advance salary with prorated GOSI/deductions and return-date reminders (ZP, vendor claim).
+15. Odoo employee referral programme with points, levels and a rewards shop; Odoo self-service interview scheduling and job-board channel reporting (OD-REF, OD-REC).
