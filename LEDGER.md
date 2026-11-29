@@ -4769,6 +4769,9 @@ Audit of every place where one of the five items could touch pay:
    overtime decision. If the owner means the approved decision too, the
    gate is one policy flag read in `loadRunInputs`; say so.
 2. Days of pay per unjustified day above 1 still shapes words only.
-3. Pre-existing, not from this slice: `arabic-parity` finds
-   `errors.PASSWORD_REJECTED` outside its baseline and `i18n.test.ts`
-   finds four `PAYMENT_*` error codes with no English text.
+3. Pre-existing, confirmed by running the same three tests on the
+   commit before this slice (01cb9dc7): `arabic-parity` finds
+   `errors.PASSWORD_REJECTED` outside its baseline, `i18n.test.ts` finds
+   four `PAYMENT_*` error codes with no English text, and `mask-leaks`
+   fails on the PDF hidden-amounts case. The rest of the web unit suite
+   passes (2,545 tests).
