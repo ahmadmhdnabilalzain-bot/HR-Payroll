@@ -9,6 +9,7 @@ import { CodedError } from "../coded-error";
 import type { Db } from "../db/db";
 import { logAction } from "./actions";
 import type { Stamp } from "./grants";
+import { lockHead } from "./journal-post";
 import { assertGrant, assertStepUp, type Principal } from "./principal";
 
 const KEY = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -63,6 +64,7 @@ export async function closePeriod(tx: Db, p: Principal, s: Stamp,
   assertGrant(p, "close-period");
   assertStepUp(p);
   const { year, month } = parsePeriod(key);
+  await lockHead(tx, p.companyId, p.entityId);
   const from = await statusOf(tx, p.companyId, p.entityId, key);
   if (!canMovePeriod(from, to)) {
     throw new CodedError("PERIOD_MOVE",

@@ -43,11 +43,9 @@ export async function openControlWorld(open: () => Promise<DbPair>)
       `INSERT INTO users (id, email, display_name, password_hash, kind,
          created_at) VALUES ($1, $2, $3, 'x', $4, $5)`,
       [id, `${tag}${n}@example.com`, tag, kind, AT]);
-    if (kind === "human") {
-      await w.admin.query(
-        `INSERT INTO memberships (company_id, user_id, role, created_at)
-         VALUES ($1, $2, $3, $4)`, [COMPANY_A, id, role, AT]);
-    }
+    await w.admin.query(
+      `INSERT INTO memberships (company_id, user_id, role, created_at)
+       VALUES ($1, $2, $3, $4)`, [COMPANY_A, id, role, AT]);
     return make(id);
   };
   const give = async (p: Person, ...grants: FinanceGrant[]) => {

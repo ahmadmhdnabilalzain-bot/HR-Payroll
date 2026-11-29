@@ -17,20 +17,31 @@ import { detailDigest, GENESIS_HASH, journalHash } from "./seal";
 const arrayLiteral = (xs: readonly string[]) => `{${xs.join(",")}}`;
 
 /**
+ * Takes the entity's head lock. Every posting and every period change
+ * takes it first, so a close cannot slip between a post's period check
+ * and its commit.
+ */
+export async function lockHead(tx: Db, companyId: string, entityId: string)
+  : Promise<{ seq: bigint; hash: string }> {
+  await tx.query(
+    `INSERT INTO ledger_heads (company_id, entity_id, seq, hash)
+     VALUES ($1, $2, 0, $3) ON CONFLICT (company_id, entity_id) DO NOTHING`,
+    [companyId, entityId, GENESIS_HASH]);
+  const [head] = await tx.query<{ seq: bigint; hash: string }>(
+    `SELECT seq, hash FROM ledger_heads
+     WHERE company_id = $1 AND entity_id = $2 FOR UPDATE`,
+    [companyId, entityId]);
+  return head!;
+}
+
+/**
  * Takes the entity's head, then its series, in that order always (so two
  * posts on one entity serialise on the head and never deadlock), and
  * returns the next chain position and journal number.
  */
 async function nextPosition(tx: Db, w: JournalWriter, entityId: string,
   series: string): Promise<{ seq: bigint; prev: string; number: bigint }> {
-  await tx.query(
-    `INSERT INTO ledger_heads (company_id, entity_id, seq, hash)
-     VALUES ($1, $2, 0, $3) ON CONFLICT (company_id, entity_id) DO NOTHING`,
-    [w.companyId, entityId, GENESIS_HASH]);
-  const [head] = await tx.query<{ seq: bigint; hash: string }>(
-    `SELECT seq, hash FROM ledger_heads
-     WHERE company_id = $1 AND entity_id = $2 FOR UPDATE`,
-    [w.companyId, entityId]);
+  const head = await lockHead(tx, w.companyId, entityId);
   await tx.query(
     `INSERT INTO journal_series (company_id, entity_id, series)
      VALUES ($1, $2, $3)
@@ -40,7 +51,7 @@ async function nextPosition(tx: Db, w: JournalWriter, entityId: string,
     `UPDATE journal_series SET last_number = last_number + 1
      WHERE company_id = $1 AND entity_id = $2 AND series = $3
      RETURNING last_number`, [w.companyId, entityId, series]);
-  return { seq: head!.seq + 1n, prev: head!.hash,
+  return { seq: head.seq + 1n, prev: head.hash,
     number: counter!.last_number };
 }
 

@@ -9,7 +9,7 @@ import { CodedError } from "../coded-error";
 import type { Db } from "../db/db";
 import { actionsOn, logAction } from "./actions";
 import type { Stamp } from "./grants";
-import { insertJournal } from "./journal-post";
+import { insertJournal, lockHead } from "./journal-post";
 import { insertReversal, loadJournal } from "./journal-reverse";
 import type {
   JournalIn,
@@ -82,6 +82,7 @@ export async function postSystemJournal(tx: Db, p: Principal, s: Stamp,
   if (j.entityId !== p.entityId) {
     throw new CodedError("ENTITY_MISMATCH", "Wrong entity for this principal");
   }
+  await lockHead(tx, p.companyId, p.entityId);
   const at = await place(tx, p, s, "system", j.entryDate, "-");
   const posted = await insertJournal(tx, writer(p, s, key), { ...j,
     origin: "system", postingDate: at.postingDate,
@@ -99,6 +100,7 @@ export async function reverseSystemJournal(tx: Db, p: Principal, s: Stamp,
     throw new CodedError("NOT_SERVICE_USER",
       "Only the posting worker posts a system journal");
   }
+  await lockHead(tx, p.companyId, p.entityId);
   const { header } = await loadJournal(tx, p.companyId, journalId);
   if (header.entity_id !== p.entityId) {
     throw new CodedError("ENTITY_MISMATCH", "Wrong entity for this principal");
@@ -152,6 +154,7 @@ export async function postManual(tx: Db, p: Principal, s: Stamp,
   if (entityOf(c) !== p.entityId) {
     throw new CodedError("ENTITY_MISMATCH", "Wrong entity for this principal");
   }
+  await lockHead(tx, p.companyId, p.entityId);
   const hash = contentHash(c);
   const done = await actionsOn(tx, p.companyId, SUBJECT, ticket);
   const maker = done.find((a) => a.action === "prepare"

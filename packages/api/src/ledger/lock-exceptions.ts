@@ -3,6 +3,7 @@ import { CodedError } from "../coded-error";
 import type { Db } from "../db/db";
 import { logAction } from "./actions";
 import type { Stamp } from "./grants";
+import { lockHead } from "./journal-post";
 import { parsePeriod, statusOf } from "./periods";
 import { assertGrant, assertStepUp, type Principal } from "./principal";
 
@@ -106,6 +107,7 @@ export async function signOffLockException(tx: Db, p: Principal, s: Stamp,
   id: string): Promise<void> {
   assertGrant(p, "close-period");
   assertStepUp(p);
+  await lockHead(tx, p.companyId, p.entityId);
   const r = await load(tx, p, id);
   if (r.status !== "requested") {
     throw new CodedError("EXCEPTION_NOT_WAITING",

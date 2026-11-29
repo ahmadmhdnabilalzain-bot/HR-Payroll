@@ -43,7 +43,9 @@ export async function loadPrincipal(tx: Db, i: PrincipalInput)
     [i.companyId, i.entityId, i.userId, i.now]);
   return { companyId: i.companyId, entityId: i.entityId, userId: i.userId,
     mfa: i.mfa, grants: new Set(rows.map((r) => r.grant_name)),
-    isOwner: who?.role === "owner", isService: who?.kind === "service" };
+    isOwner: who?.role === "owner",
+    // The posting worker is a service user of this company.
+    isService: who?.kind === "service" && who.role !== null };
 }
 
 /** The principal must hold the grant on this entity now. */

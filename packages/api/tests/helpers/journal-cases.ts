@@ -107,6 +107,18 @@ export function journalCoreCases(open: () => Promise<DbPair>): void {
         expect(ok.number).toBe(2n);
       });
 
+    it("a business line must be one the company defined", async () => {
+      const bl = (code: string) => simple(a(), 20n, { lines: [
+        { ...dr("6120", 20n), businessLine: code }, cr("2010", 20n)] });
+      await expect(post(bl("life"))).rejects.toThrow(/not defined/);
+      await w.admin.query(
+        `INSERT INTO ledger_dimension_values (id, company_id, kind, code,
+           name, name_ar, created_by, created_at)
+         VALUES (gen_random_uuid(), $1, 'business-line', 'life', 'Life',
+           'x', $2, $3)`, [COMPANY_A, USER_A, AT]);
+      expect((await post(bl("life"))).number).toBe(1n);
+    });
+
     it("refuses an inactive account", async () => {
       await w.as(COMPANY_A, USER_A, (tx) => tx.query(
         "UPDATE ledger_accounts SET active = false WHERE code = '6120'"));

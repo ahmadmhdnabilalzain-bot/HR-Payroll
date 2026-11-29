@@ -114,9 +114,6 @@ CREATE TABLE journal_lines (
     OR employee_ref ~ '^[A-Za-z0-9._:-]{8,120}$'),
   project_id uuid,
   business_line text,
-  business_line_kind text GENERATED ALWAYS AS (
-    CASE WHEN business_line IS NULL THEN NULL ELSE 'business-line' END
-  ) STORED,
   tax_code text,
   vat_amount bigint CHECK (vat_amount IS NULL OR vat_amount >= 0),
   -- Who decided a line whose account default was `undetermined`.
@@ -128,8 +125,6 @@ CREATE TABLE journal_lines (
     REFERENCES ledger_accounts (company_id, entity_id, code),
   FOREIGN KEY (company_id, department_id)
     REFERENCES departments (company_id, id),
-  FOREIGN KEY (company_id, business_line_kind, business_line)
-    REFERENCES ledger_dimension_values (company_id, kind, code),
   FOREIGN KEY (company_id, tax_code) REFERENCES tax_codes (company_id, code),
   CHECK ((debit > 0) <> (credit > 0)),
   CHECK (vat_amount IS NULL OR tax_code IS NOT NULL),
@@ -216,6 +211,12 @@ BEGIN
       AND x.code = NEW.account_code;
   IF NOT FOUND OR NOT a.active OR NOT (a.mode = ANY (a.modes)) THEN
     RAISE EXCEPTION 'account % is not open for posting', NEW.account_code;
+  END IF;
+  IF NEW.business_line IS NOT NULL AND NOT EXISTS (
+    SELECT 1 FROM ledger_dimension_values v
+    WHERE v.company_id = NEW.company_id AND v.kind = 'business-line'
+      AND v.code = NEW.business_line AND v.active) THEN
+    RAISE EXCEPTION 'business line % is not defined', NEW.business_line;
   END IF;
   NEW.account_class := a.class;
   RETURN NEW;
