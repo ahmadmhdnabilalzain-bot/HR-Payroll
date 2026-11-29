@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { LinkItem } from "../ui/RowLink";
 import { PageHead } from "../ui/templates";
 import s from "../people/requests/requests.module.css";
 import tpl from "../ui/templates/templates.module.css";
@@ -119,7 +120,9 @@ export function MyHelp() {
               <article key={c.id} className={s.card}>
                 <h2>{c.title}</h2>
                 <ol>
-                  {c.steps.map((x) => <li key={x}>{x}</li>)}
+                  {c.steps.map((x) => (
+                    <LinkItem key={x} href={c.href}>{x}</LinkItem>
+                  ))}
                 </ol>
                 <Walkthrough title={c.title} steps={c.steps} href={c.href}
                   go={c.go} />

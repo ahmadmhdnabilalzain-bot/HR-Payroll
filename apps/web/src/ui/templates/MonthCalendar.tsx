@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { LinkItem } from "../RowLink";
 import { PageFoot } from "./PageFoot";
 import { PageHead } from "./PageHead";
 import s from "./templates.module.css";
@@ -13,6 +14,8 @@ export interface CalEvent {
   end: string;
   tone: CalTone;
   label: string;
+  /** Where the bar and its line open; none leaves them plain. */
+  href?: string | undefined;
 }
 
 function daysOf(ym: string): string[] {
@@ -121,7 +124,12 @@ export function MonthCalendar(p: {
                       data-tone={e?.tone} data-start={starts}
                       data-end={e !== undefined && (e.end === d ||
                         d === last)} title={e?.label}>
-                      {starts && (
+                      {e?.href !== undefined ? (
+                        <a className={s.calLink} href={e.href}
+                          aria-label={starts ? e.label : undefined}
+                          tabIndex={starts ? undefined : -1}
+                          aria-hidden={starts ? undefined : true} />
+                      ) : starts && (
                         <span className="visually-hidden">{e.label}</span>
                       )}
                     </td>
@@ -136,7 +144,7 @@ export function MonthCalendar(p: {
         <ul className={s.agenda} aria-label={p.monthLabel}>
           {inMonth.length === 0 ? <li className={s.empty}>–</li>
             : inMonth.map((e, i) => (
-              <li key={i}>
+              <LinkItem key={i} href={e.href}>
                 <span className={s.agendaDay}>
                   {Number((e.start < first ? first : e.start).slice(8))}
                   {e.end > e.start && e.end <= last
@@ -152,7 +160,7 @@ export function MonthCalendar(p: {
                   <span className={s.dot} aria-hidden="true" />
                   {word(e.tone)}
                 </span>
-              </li>
+              </LinkItem>
             ))}
         </ul>
       )}

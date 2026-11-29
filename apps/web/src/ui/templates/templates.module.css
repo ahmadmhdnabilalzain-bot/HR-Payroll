@@ -1079,6 +1079,18 @@ li + li.actRow > .row {
   background: var(--tone);
 }
 
+/* A bar with a destination: the whole cell is its link. */
+.calLink {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.calLink:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
 .cal td[data-start="true"]::after {
   inset-inline-start: 3px;
   border-start-start-radius: 6px;

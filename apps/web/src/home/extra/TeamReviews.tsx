@@ -8,6 +8,7 @@ import { personFor } from "../../demo/time-off";
 import { Status, type Tone } from "../../people/team/common";
 import s from "../../people/team/team.module.css";
 import b from "../../ui/button.module.css";
+import { LinkItem } from "../../ui/RowLink";
 import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList } from "../../ui/templates";
 import { fill, X } from "./words";
@@ -51,6 +52,7 @@ export function TeamReviews() {
           { name: cycle.name })}. ${fill(W.managerDue,
           { date: cycle.managerDueOn.display })}.`}
         rows={rows} rowKey={(a) => a.id}
+        rowHref={(a) => hrefOf("people", a.employeeId)}
         searchText={(a) => `${a.employeeName} ${a.title}`}
         segments={[
           { id: "all", label: W.all, match: () => true },
@@ -60,7 +62,7 @@ export function TeamReviews() {
         columns={[
           { key: "p", label: W.person, render: (a) => (
             <span className={s.name}>
-              <a href={hrefOf("people", a.employeeId)}>{a.employeeName}</a>
+              {a.employeeName}
               <span className={s.sub}>{a.title}</span>
             </span>) },
           { key: "s", label: W.appraisal, render: (a) => (
@@ -80,7 +82,9 @@ export function TeamReviews() {
           {probation.map((x) => {
             const r = recordOf(x);
             return (
-              <li key={x.id}><span className={s.line}>
+              <LinkItem key={x.id}
+                href={hrefOf("people", x.employeeId)}><span
+                className={s.line}>
                 <span className={s.lineMain}>
                   <a href={hrefOf("people", x.employeeId)}>
                     {x.employeeName}</a>
@@ -102,7 +106,7 @@ export function TeamReviews() {
                         id: x.id });
                       toast.show(W.withdrawn);
                     }}>{W.withdraw}</button>)}
-              </span></li>);
+              </span></LinkItem>);
           })}
         </ul>
       </section>

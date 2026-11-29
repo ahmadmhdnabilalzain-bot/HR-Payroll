@@ -23,6 +23,7 @@ import { dayText, lineLabel } from "./words";
 import p from "./page.module.css";
 import s from "./Payslip.module.css";
 import dp from "../ui/depth.module.css";
+import { LinkItem } from "../ui/RowLink";
 import { useFirstReveal } from "../ui/firstReveal";
 
 /** Lines whose figure is worked out, not copied from the contract. */
@@ -169,14 +170,16 @@ function Months(q: { slip: PayslipView }) {
         {t("people.slipMonths")}</h2>
       <ol className={s.monthList}>
         {rows.map((x) => (
-          <li key={x.month} className={s.month} data-now={x.now}>
+          <LinkItem key={x.month} className={s.month} data-now={x.now}
+            href={x.now ? hrefOf("people", q.slip.employeeId, "payslip")
+              : hrefOf("people", q.slip.employeeId, "payslip", x.month)}>
             <span className={s.monthName}>{formatMonth(x.month, lang)}</span>
             <Money value={x.netFils} size="sm" tween={false} />
             <span className={s.monthBar} aria-hidden="true">
               <span style={{ inlineSize: `${Number(
                 (x.netFils * 1000n) / max) / 10}%` }} />
             </span>
-          </li>
+          </LinkItem>
         ))}
       </ol>
     </section>

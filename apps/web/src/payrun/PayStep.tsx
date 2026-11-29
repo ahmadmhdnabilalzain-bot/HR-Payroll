@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { useRunApproval } from "../demo/actions";
+import { hrefOf } from "../demo/route";
+import { rowClick } from "../ui/rowClick";
 import { useRunDetail } from "../demo/useRunDetail";
 import { formatDate, formatNumber, formatTime } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
@@ -34,7 +36,7 @@ function useDownloaded(): number | null {
  */
 export function PayStep() {
   const { lang, t } = useLocale();
-  const { state } = useDemo();
+  const { data, state } = useDemo();
   const a = useRunApproval();
   const d = useRunDetail();
   const f = d.file;
@@ -192,13 +194,21 @@ export function PayStep() {
             </tr>
           </thead>
           <tbody>
-            {f.records.map((r) => (
-              <tr key={r.line}>
+            {f.records.map((r) => {
+              // A record opens the person it pays (bank details live there).
+              const who = data.people.people().find((x) =>
+                x.name.en === r.name);
+              const href = who === undefined ? undefined
+                : hrefOf("people", who.id);
+              return (
+              <tr key={r.line} onClick={rowClick(href)} data-href={href}
+                className={href === undefined ? undefined : s.linkRow}>
                 <td className={s.lineCol} data-label={t("payrun.colLine")}>
                   <span className="tabular">{r.line}</span>
                 </td>
                 <th scope="row" className={s.who}>
-                  <span className={s.name}>{r.name}</span>
+                  {href === undefined ? <span className={s.name}>{r.name}</span>
+                    : <a className={s.name} href={href}>{r.name}</a>}
                 </th>
                 <td className={`${s.acctCol} ${s.mono}`}
                   data-label={t("payrun.colAccount")}>{r.account}</td>
@@ -218,7 +228,8 @@ export function PayStep() {
                   <Money value={r.total} size="sm" tween={false} />
                 </td>
               </tr>
-            ))}
+              );
+            })}
           </tbody>
         </table>
         <details className={s.raw}>

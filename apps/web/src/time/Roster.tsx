@@ -1,4 +1,7 @@
+import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { mayOpen } from "../nav/registry";
+import { LinkItem } from "../ui/RowLink";
 import type { TimeData } from "../demo/data/time-types";
 import { dayText, rangeText } from "../people/words";
 import b from "../ui/button.module.css";
@@ -43,6 +46,9 @@ export function Roster() {
   const t = useTimeData();
   const who = useWho();
   const { state } = useDemo();
+  // A shift has no page of its own: its card opens the planned weeks.
+  const plan = mayOpen(state.role, { section: "time-off",
+    rest: ["schedules"] }) ? hrefOf("time-off", "schedules") : undefined;
   const rows = t.roster.filter((r) => who.visible.has(r.employeeId));
   const shift = (id: string | null) => t.shifts.find((x) => x.id === id);
   const letters = lettersOf(t.shifts);
@@ -112,7 +118,8 @@ export function Roster() {
           <tbody>
             {rows.map((r) => (
               <tr key={r.employeeId}>
-                <th scope="row">{who.name(r.employeeId)}</th>
+                <th scope="row"><a href={hrefOf("people", r.employeeId)}>
+                  {who.name(r.employeeId)}</a></th>
                 {r.cells.map((c) => {
                   const sh = shift(c.shiftId);
                   const tone = c.kind === "shift" ? "shift"
@@ -143,12 +150,13 @@ export function Roster() {
         <h2 id="shifts-title" className={s.sectionTitle}>Shifts</h2>
         <ul className={s.shiftGrid}>
           {t.shifts.map((x) => (
-            <li key={x.id} className={s.shiftCard}>
+            <LinkItem key={x.id} className={s.shiftCard}
+              href={plan} label={`${x.label}, ${x.hours}`}>
               <strong><span className={s.keyCell}>{letters.get(x.id)}
               </span>{x.label}</strong>
               <span>{x.hours}</span>
               <span className={s.muted}>Break: {x.breakText}</span>
-            </li>
+            </LinkItem>
           ))}
         </ul>
       </section>
