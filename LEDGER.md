@@ -1601,3 +1601,17 @@ the tenant enabled; (4) a module's absence must leave no dead link or empty
 tile; (5) every sector's default pack lists which modules it turns on; (6)
 demo tenants for at least three sectors (bank, insurer, one field-heavy SME)
 must render cleanly in tests.
+
+### 24r. Clock-in selfie and location (owner, 29 Nov; advisor confirmed)
+
+When an employee clocks in or out, a live front camera takes one selfie
+stamped with time and site, and one location fix is taken at that moment.
+Distinction recorded so later sessions do not read it as a contradiction of the
+work-from-home decision: that decision bans screen capture, keystroke logging
+and continuous tracking; this is a single photo and a single fix at an action
+the employee starts. Tenant setting (off, photo, photo and location), with a
+retention period required to enable it. No face matching and no identity claim;
+a person reviews the record. Visible to the employee and HR; the manager sees
+the site label only; IT nothing; every view audited; never in exports or audit
+text. Counsel list (provisional): whether a clock-in photo is biometric data
+under PDPL, and whether consent holds when the employer requires it.
