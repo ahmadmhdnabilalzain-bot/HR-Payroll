@@ -138,7 +138,8 @@ Each item is a known gap, not an oversight to discover later.
   permissions policy and HSTS (render.yaml; the CSP allows only the
   site's own origin for fetches, so a site that calls an API on another
   origin needs that origin added to `connect-src`). No CORS headers are
-  sent by either. The CSP was not loaded in a browser (LEDGER 24ae).
+  sent by either. The CSP was loaded in a browser for the sign-in screen
+only (LEDGER 24ae).
 - [ ] **Session revocation tooling.** No admin command; the runbook
   gives a manual SQL update (untested in effect).
 - [ ] **Alerting.** The runbook lists signals and thresholds; no alert

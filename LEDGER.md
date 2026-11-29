@@ -1962,10 +1962,16 @@ attributes, `img/font/connect/media/worker/object` allow `blob:` or
 `data:` where the PDF and download code opens blob URLs,
 `frame-ancestors 'none'`), a `Permissions-Policy` that leaves the
 camera, microphone and location to the site itself (the clock and
-voice-note screens use them) and denies the rest, and HSTS. Not done:
-the CSP was not checked in a browser here, so a violation (for example
-a PDF opened from a blob URL in a new tab) is possible and is the first
-thing to look at on the next preview. `connect-src 'self'` means a site
+voice-note screens use them) and denies the rest, and HSTS. Checked:
+the built app served with exactly these headers, loaded in headless
+Chrome (sign-in screen, which renders): no violation except one
+`script-src eval` report, which is the schema library's try/catch
+probe (`Function("")`, it falls back when blocked); Chrome rejected
+`bluetooth` as an unknown Permissions-Policy feature, so it was
+removed. Not checked: any signed-in screen, the clock camera and
+location, voice notes, or a PDF opened from a blob URL in a new tab; a
+violation there is possible and is the first thing to look at on the
+next preview. `connect-src 'self'` means a site
 that calls an API on another origin must add it. No `<meta>` CSP: the
 offline single-file build inlines its script.
 - Open, not done: `VITE_API_MODE` still defaults to `mock`.
