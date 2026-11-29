@@ -5,6 +5,7 @@ import { Home } from "./home/Home";
 import { FleetView } from "./fleet/FleetView";
 import { ItView } from "./it/ItView";
 import { ItemPage } from "./item/ItemPage";
+import { OkrView } from "./okr/OkrView";
 import { Me } from "./me/Me";
 import { Messages } from "./messages/Messages";
 import { ProPortal } from "./pro/ProPortal";
@@ -41,4 +42,5 @@ export const VIEWS: Partial<Record<Section, ComponentType<ViewProps>>> = {
   pro: ProPortal,
   doc: DocPage,
   fleet: FleetView,
+  okr: OkrView,
 };

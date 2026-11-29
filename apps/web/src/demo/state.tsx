@@ -271,6 +271,12 @@ import {
   type DocAction,
   type DocsSlice,
 } from "../docs/docs-state";
+import {
+  OKR_INITIAL,
+  reduceOkr,
+  type OkrAction,
+  type OkrSlice,
+} from "./okr-state";
 
 /** manager and employee: the team view and the self view; it: the IT
  * manager (access, connections, the audit chain; no company pay). */
@@ -279,7 +285,7 @@ export type Role = "hr" | "gm" | "manager" | "employee" | "it";
  * "me": the employee's own pages (payslips, documents, leave...). */
 export type Section = "home" | "pay-run" | "people" | "time-off" |
   "reports" | "setup" | "s" | "me" | "item" | "messages" | "it" | "pro" |
-  "doc" | "fleet";
+  "doc" | "fleet" | "okr";
 
 export type Verdict = "approve" | "decline";
 
@@ -296,7 +302,7 @@ export interface DemoState
     BonusSlice, CommissionSlice, ChecksSlice, HiringSlice,
     PoliciesSlice, AsksSlice, TasksSlice, MessagesSlice,
     ExpirySlice, ReconSlice, ItSlice, ProSlice, AppraisalSlice, ShiftsSlice,
-    DocsSlice, FleetSlice, RecSlice {
+    DocsSlice, FleetSlice, RecSlice, OkrSlice {
   role: Role;
   /** Someone picked a person on the sign-in screen (demo/sign-in.ts). */
   signedIn: boolean;
@@ -376,6 +382,7 @@ export type Action =
   | DocAction
   | FleetAction
   | RecAction
+  | OkrAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
   | { type: "notes-read"; ids: string[] }
@@ -419,6 +426,7 @@ export const INITIAL: DemoState = {
   ...DOCS_INITIAL,
   ...FLEET_INITIAL,
   ...REC_INITIAL,
+  ...OKR_INITIAL,
   tasksDone: [], notesRead: [],
 };
 
@@ -696,6 +704,8 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "fleet-log":
     case "fleet-unlog": return reduceFleet(s, a);
     case "rec": return reduceRec(s, a);
+    case "okr-log":
+    case "okr-unlog": return reduceOkr(s, a);
   }
 }
 

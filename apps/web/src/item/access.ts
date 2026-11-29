@@ -4,7 +4,7 @@ import type { Ctx, ItemModel } from "./types";
 /** What an IT person may open: work they were given, notices and the
  * requests and decisions they take part in. Never pay, never papers. */
 const IT_TYPES: readonly string[] = ["task", "notification", "request",
-  "decision"];
+  "decision", "okr"];
 
 /**
  * May the viewer open this item? A hand-typed link must obey the same
@@ -14,6 +14,8 @@ const IT_TYPES: readonly string[] = ["task", "notification", "request",
  */
 export function mayView(c: Ctx, m: ItemModel): boolean {
   const { d, s } = c;
+  // A key result's resolver already applied the OKR visibility rule.
+  if (m.type === "okr") return true;
   const me = personFor(d, s.role);
   const mine = m.involves.includes(me) || m.ownerId === me;
   switch (s.role) {

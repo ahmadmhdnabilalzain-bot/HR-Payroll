@@ -19,6 +19,7 @@ import { shiftNotes } from "../../shifts/notes";
 import { fleetNotes } from "../../fleet/work";
 import { messageNotes } from "../../messages/model";
 import { proNotes } from "../../pro/model";
+import { okrNotes } from "../../okr/notes";
 import type { AreaRoute, NavCtx } from "../../nav/types";
 import {
   assignedInbox,
@@ -296,7 +297,7 @@ export function inboxNotes(d: DemoData, s: DemoState): InboxNote[] {
   const hiring = [...hiringNotes(d, s), ...askNotes(d, s),
     ...itNotes(d, s), ...shiftNotes(d, s), ...assignedNotes(d, s),
     ...swapNotes(d, s), ...appraisalNotes(d, s), ...fleetNotes(d, s),
-    ...recruitingNotes(d, s)]
+    ...recruitingNotes(d, s), ...okrNotes(d, s)]
     .map((n): InboxNote => ({ ...n, via: null,
       unread: !s.notesRead.includes(n.id) }));
   const data = d.home.notifications(s.role).filter((n) => !(held &&

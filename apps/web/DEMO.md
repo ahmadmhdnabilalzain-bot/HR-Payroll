@@ -1757,3 +1757,44 @@ pool|referrals]`); records open on the shared item page, types
   weeks) plus bookings made here; Emiratisation target and retention are
   settings, not findings; the lists' summary band is off (the template's
   band fails axe on every short list).
+
+## Objectives and key results (OKRs, `src/okr/`; Claude's calls)
+
+Spec: `docs/specs/2026-11-29-okr.md`. Status: demo scene.
+
+- **Data** `packages/demo-data/src/okr.ts` (seed, spec section "Data"):
+  cycles (Year 2026, Q3 closed with a saved review, Q4, Q1 2027), five
+  company objectives, one department objective each (key results linked
+  to Goals and KPIs, so they update by themselves), quarterly and personal
+  ones. `data.okr` is the only way screens read it.
+- **Slice** `demo/okr-state.ts`: one append-only `okrLog` (check-in,
+  objective, key result, weight, align, nudge, carry, review, close),
+  `okr-log` and `okr-unlog`. Everything else is worked out in
+  `okr/model.ts`; maths in `math.ts`, the detector in `risk.ts`, who sees
+  what in `access.ts` (all pure, unit-tested).
+- **Rules.** Progress (start to target, up or down), weights relative,
+  roll-up by weights, expected line linear per cycle, behind = more than
+  10 points under it (compared as whole percents, as Goals does), stale =
+  14 days, nudge due = 7, owner on leave. KPI-linked key results live in
+  the year cycle so they read exactly as on the Goals page.
+- **Visibility.** Company: everyone. Department: all but IT. Personal:
+  the person, their line manager chain, HR, the GM. IT: company and its
+  own only; the chairman: company and department only. `visibleView`
+  cuts the picture before any screen draws it; hand-typed links and the
+  item page obey it. Audit lines and bell notes never name a personal
+  objective or a value.
+- **Routes** `#/okr` (+ `cycle/<id>`, `objective/<id>`, `kr/<id>`, `tree`,
+  `dashboard`, `departments`, `department/<id>`, `me`, `person/<id>`,
+  `checkins`, `new`, `review/<cycle>`, `report`). Areas in
+  `nav/areas/okr.ts` (Operations, group "Objectives (OKRs)"; Reports;
+  Me). Own counter "OKRs" on Check-ins; never "Waiting for a decision".
+- **Bell and item page.** `okr/notes.ts` (at risk, weekly check-in due,
+  nudges); item type `okr` (`#/item/okr/<key result>`), fix = the check-in
+  in place (`okr/ItemFix.tsx`).
+- **Downloads.** `okr/doc.ts` builds one `PdfDoc` per report and review;
+  `DownloadDoc` gives PDF, CSV and Excel; Hide amounts masks money.
+- **Appraisals.** `okr/evidence.ts` `okrEvidence()` is a read selector with
+  no rating field. Not wired into `people/appraisal` (another agent's).
+- **Chairman.** One tile on Company status (`okr/summary.ts`).
+- **Honest limits.** In-memory demo; the seed has nobody on leave today,
+  so the "owner away" reason is unit-tested only; no Arabic.

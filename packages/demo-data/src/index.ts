@@ -83,3 +83,4 @@ export * from "./shifts-cover";
 export * from "./shifts-seed";
 export * from "./shifts-pay";
 export * from "./wpr-recruiting";
+export * from "./okr";

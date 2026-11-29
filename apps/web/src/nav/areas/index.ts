@@ -45,6 +45,7 @@ import { AREAS as SHIFTS } from "./shifts";
 import { AREAS as DOCS } from "./docs";
 import { AREAS as FLEET } from "./fleet";
 import { AREAS as RECRUITING } from "./recruiting";
+import { AREAS as OKR } from "./okr";
 
 /**
  * Every area, from a fixed list of files: WP1's core plus one file per
@@ -97,4 +98,5 @@ export const ALL_AREAS: readonly Area[] = [
   ...DOCS,
   ...FLEET,
   ...RECRUITING,
+  ...OKR,
 ];

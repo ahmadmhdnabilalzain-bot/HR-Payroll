@@ -1,4 +1,5 @@
 import { fine, reminder, vehicle } from "../fleet/resolve";
+import { okrItem } from "../okr/item";
 import { mayView } from "./access";
 import type { ItemKind } from "./href";
 import { anomaly, approvalKind, decision, payIssue } from "./resolve-pay";
@@ -23,6 +24,7 @@ const RESOLVERS: Record<ItemKind, Resolver> = {
   "rec-requisition": recRequisition, "rec-candidate": recCandidate,
   "rec-interview": recInterview, "rec-offer": recOffer,
   "rec-reminder": recReminder,
+  okr: okrItem,
   // A document is a paper with an end date: the same record.
   document: (c, id) => {
     const m = expiry(c, id);
