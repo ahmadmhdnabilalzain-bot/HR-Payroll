@@ -1,4 +1,6 @@
 import { hrefOf } from "../../demo/route";
+import { caseViews } from "../../pro/model";
+import { ShareWithPro, WithProLine } from "../../pro/ShareWithPro";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
@@ -45,6 +47,10 @@ export function ExpiryRecord(p: { id: string }) {
     ...(r.upload === null ? [] : [{ when: when(r.upload.on),
       what: `Renewal uploaded by ${name(r.upload.by)}` }]),
   ];
+  // The PRO desk: shared and closed are on the paper's own history.
+  const pro = caseViews(data, state).filter((c) => c.case.rowId === r.id);
+  history.push(...pro.flatMap((c) => c.history.filter((h) =>
+    /^(Shared with|HR closed)/.test(h.what))));
   const mine = r.employeeId === a.me;
   const action = hr && r.renewal === null && r.renewalCase === null &&
     r.bucket !== "later" ? (
@@ -64,7 +70,8 @@ export function ExpiryRecord(p: { id: string }) {
       stats={[{ label: "Ends", value: when(r.expiresOn) },
         { label: "Days left", value: r.display.when }]}
       next={nextOf(r, hr)}
-      {...(action === undefined ? {} : { actions: action })}
+      {...(action === undefined && !hr ? {} : { actions:
+        <>{action}{hr && <ShareWithPro row={r} />}</> })}
       history={history}
       tabs={[{ id: "details", label: "Details", render: () => (
         <KeyValues items={[
@@ -76,6 +83,8 @@ export function ExpiryRecord(p: { id: string }) {
           { label: "File", value: r.upload === null ? "None yet"
             : <span className={s.chip}>{uploadName(r)}</span> },
           { label: "Note", value: data.expiry.note },
+          ...(hr && pro.some((c) => !c.closed) ? [{ label: "With PRO",
+            value: <WithProLine row={r} /> }] : []),
         ]} />) }]} />
   );
 }
