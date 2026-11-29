@@ -6,6 +6,7 @@ import b from "../../ui/button.module.css";
 import { Icon } from "../../ui/Icon";
 import { Sheet } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
+import { itemHref } from "../../item/href";
 import { inboxNotes } from "./model";
 import s from "./inbox.module.css";
 
@@ -63,7 +64,7 @@ export function NotificationsSheet(p: { open: boolean; onClose(): void }) {
                   className={`${s.note} ${s.linkRow} ${s.stretch}`}>
                   {/* The title's link covers the whole notification. */}
                   <a className={`${s.noteTitle} ${s.stretched}`}
-                    href={n.href} onClick={() => {
+                    href={itemHref("notification", n.id)} onClick={() => {
                       dispatch({ type: "notes-read", ids: [n.id] });
                       setOpen(false);
                     }}>{n.title}</a>

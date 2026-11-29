@@ -5,8 +5,10 @@ import { useRunApproval } from "../demo/actions";
 import { useDemo } from "../demo/state";
 import type { MessageKey } from "../i18n/t";
 import { useLocale } from "../i18n/LocaleProvider";
+import { itemHref } from "../item/href";
 import { Avatar } from "../ui/Avatar";
 import { Icon } from "../ui/Icon";
+import { followHref } from "../ui/RowLink";
 import s from "./WaitingList.module.css";
 
 /** Rows on the phone's first screen. */
@@ -33,7 +35,7 @@ interface Row {
  */
 export function WaitingList() {
   const { lang, t } = useLocale();
-  const { data, state, dispatch } = useDemo();
+  const { data, state } = useDemo();
   const me = personOf(data, state.role);
   // The pay run waits for the viewer only once nothing holds it back
   // (until then it is not sent: the same rule as the strip's card).
@@ -46,8 +48,7 @@ export function WaitingList() {
         name: data.employee(id).name[lang],
         what: a.kind === "pay-run" ? t("home.kindPayRun")
           : `${t(KIND[a.kind] ?? "home.kindLeave")} · ${a.title[lang]}`,
-        open: () => document.getElementById(`approval-${a.id}`)
-          ?.scrollIntoView({ block: "center", behavior: "smooth" }) };
+        open: () => followHref(itemHref("decision", a.id)) };
     });
   const issues = state.role !== "hr" ? [] : openIssues(data, state)
     .filter((i) => i.employeeId !== null)
@@ -56,7 +57,7 @@ export function WaitingList() {
     const id = i.employeeId ?? "";
     return { key: i.id, personId: id, name: data.employee(id).name[lang],
       what: i.title[lang],
-      open: () => dispatch({ type: "focus-issue", id: i.id }) };
+      open: () => followHref(itemHref("pay-issue", i.id)) };
   });
   const rows = [...decide, ...fix].slice(0, ROWS);
   if (rows.length === 0) return null;

@@ -3,6 +3,7 @@ import type {
   Audience,
   Chain,
   ChainStep,
+  ItemOwner,
   Letterhead,
   Placeholder,
   RequestGroup,
@@ -26,6 +27,7 @@ export type {
   Audience,
   Chain,
   ChainStep,
+  ItemOwner,
   Letterhead,
   Placeholder,
   RequestGroup,
@@ -42,6 +44,8 @@ export interface SigningData {
   asOf: string;
   /** The table as built (Setup edits sit in the store). */
   table: readonly WhoSignsRow[];
+  /** Who owns the items that are not requests (the item pages). */
+  owners: readonly ItemOwner[];
   roles: readonly SignRole[];
   roleText: Record<SignRole, string>;
   delegateOf: Record<SignRole, SignRole>;

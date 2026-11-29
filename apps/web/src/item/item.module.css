@@ -1,0 +1,141 @@
+/* The item page: main column and History at the side (below on a
+   phone). Ink, paper and grey only; type from the tokens. */
+.page {
+  display: grid;
+  gap: var(--space-4);
+  padding-block-end: var(--space-7);
+}
+
+.via {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.layout {
+  display: grid;
+  align-items: start;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+}
+
+.main {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.block {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.h2 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.h3 {
+  margin-block-start: var(--space-4);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.how {
+  margin: 0;
+  padding-inline-start: var(--space-5);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.quiet {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.suggest {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-secondary);
+  justify-items: start;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.form textarea,
+.form select {
+  inline-size: 100%;
+  font: inherit;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-md);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-2);
+  border-block-end: 1px solid var(--color-divider);
+  text-align: start;
+  font-weight: 400;
+}
+
+.table thead th {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.table tbody th {
+  font-weight: 500;
+}
+
+.history {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.trail {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trail > li {
+  display: grid;
+  gap: 2px;
+  padding-inline-start: var(--space-3);
+  border-inline-start: 2px solid var(--color-divider-strong);
+  font-size: var(--text-md);
+}
+
+.when {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

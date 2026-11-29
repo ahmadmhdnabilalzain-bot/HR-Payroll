@@ -61,6 +61,15 @@ export interface AuditView {
   subject: string;
   shortHash: string;
   shortPrev: string;
+  /** What the entry is about (the item pages' history reads it). */
+  ref?: AuditRef;
+}
+
+export interface AuditRef {
+  kind: string;
+  id: string;
+  type: string | null;
+  personId: string | null;
 }
 
 export interface AuditCheck {
