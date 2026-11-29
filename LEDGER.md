@@ -1026,3 +1026,13 @@ dashboards; the rest is the dc1 to dc3 and item2 branches.
 - Still plain text: names caption under "Waiting for a decision"; trend axis
   month letters (the points above them work).
 - Freeze held at 12:00: no gate time left for these.
+
+## 23d. Where the unmerged work lives (29 Nov, for the account switch)
+- Live build = dev branch claude/quirky-wozniak-b7xkvr (wave 1d, deployed).
+- Every unmerged Monday-list branch is pushed as claude/wip-<name>:
+  auth1, bb1-bb6, dc1-dc3, exp1, item1, item2, pdf1, inv, pa, mob-a, mob-b,
+  crit-a, crit-b, rulereview, demo-seed-wip, api-plan-7/9/10/11/12/13/14/17.
+- Not in git: the pdf1 stash (anomaly and remedy PDFs) and the video assets
+  (voice-over, Remotion project, music) in the old scratchpad. Redo or ask.
+- Local-only scratch (playwright.*.config.ts, probes) was deliberately not
+  committed.
