@@ -8,7 +8,13 @@ export type AllowanceKind =
 export interface Allowance { code: string; kind: AllowanceKind;
   monthly: Fils }
 export type AbsenceKind = "unpaid" | "sick" | "maternity";
-export interface Absence { date: string; kind: AbsenceKind }
+/**
+ * `extraDays` (unpaid absence only): further days of pay the absence
+ * costs beyond its own date, set by a company policy for an unjustified
+ * absence (LEDGER 24bo). A whole number, 0 when absent.
+ */
+export interface Absence { date: string; kind: AbsenceKind;
+  extraDays?: number }
 export interface OvertimeEntry { date: string; minutes: number;
   nightMinutes: number }
 export interface RestDayWork { date: string;

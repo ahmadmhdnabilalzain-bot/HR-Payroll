@@ -51,6 +51,12 @@ export const SifFile = z.object({
   supersedesWasDownloaded: z.boolean().nullable().optional(),
   /** The later file that replaced this one, else null. */
   supersededBy: Id.nullable().optional(),
+  /**
+   * People of the run left out of this file for want of a payment
+   * account (a count, never a name or an account). Absent from older
+   * servers.
+   */
+  heldLeftOut: z.number().int().min(0).optional(),
 });
 export type SifFile = z.infer<typeof SifFile>;
 

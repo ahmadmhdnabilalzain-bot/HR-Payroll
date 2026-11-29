@@ -2,6 +2,8 @@ import {
   NOT_COMPUTED_PAY,
   REIMBURSEMENT_WPS_NOTE,
   type ChainStep,
+  type PayRunProblem,
+  type RunAttention,
   type PayRun,
   type PayRunCreate,
 } from "@payroll/contract";
@@ -22,10 +24,12 @@ import {
 } from "../expenses/run-claims";
 import { queuePayRunPosting } from "../ledger/payroll-events";
 import { sealerFor } from "../people/employees";
+import { dubaiDate } from "../time/dubai";
 import { reimbursementNoteFor, wpsRouteOf } from "../tenant/wps-route";
-import { payeesWithInvalidIban } from "./payee-account";
+import { payeesWithInvalidIban, uaeOnlyOf } from "./payee-account";
 import { startChain, withApprovalChain } from "./chain-store";
 import { diffSnapshots, lastApproved, type Change } from "./changes";
+import { attentionOf, undecidedDays } from "./attention";
 import { computePayRun, type RunSnapshot } from "./compute";
 import { driftOf, runNotComputed, runTotals, takesOf } from "./run-totals";
 import { problemsError } from "./problems";
@@ -66,6 +70,8 @@ export interface RunRow {
   not_computed: string[] | null;
   chain: ChainStep[] | null;
   chain_version: number | null;
+  uncomputed: PayRunProblem[];
+  attention: RunAttention[];
 }
 
 /**
@@ -94,6 +100,7 @@ export const toPayRun = (r: RunRow, route: WpsRoute,
     heldPayees: r.held_count ?? 0,
     heldNet: toMoney(fils(BigInt(r.held_net ?? 0n))),
     ...(r.time_inputs === null ? {} : { timeInputs: r.time_inputs }) }),
+  attention: r.attention, uncomputed: r.uncomputed,
   sifFileId: r.sif_file_id, changedSinceLastRun: r.changes,
   reimbursementTotal: toMoney(fils(BigInt(r.reimbursement_total))),
   claimCount: r.claim_count, pendingClaimCount: r.pending_claim_count,
@@ -147,9 +154,9 @@ const INSERT_RUN = `INSERT INTO pay_runs (id, company_id, year, month,
     status, idempotency_key, request_hash, input_hash, snapshot_enc, gross,
     employee_count, created_by, created_at, changes, reimbursement_total,
     claim_count, pending_claim_count, invalid_iban_count, net, held_count,
-    held_net, time_inputs, not_computed)
+    held_net, time_inputs, not_computed, uncomputed, attention)
   VALUES ($1, $2, $3, $4, 'draft', $5, $6, $7, $8, $9, $10, $11, $12, $13,
-    $14, $15, $16, $17, $18, $19, $20, $21, $22)
+    $14, $15, $16, $17, $18, $19, $20, $21, $22, $23::jsonb, $24::jsonb)
   ON CONFLICT DO NOTHING RETURNING id`;
 
 type Computed = ReturnType<typeof computePayRun>;
@@ -174,10 +181,48 @@ async function insertRun(ctx: ReqCtx<PayRunCreate>, key: string,
       out.gross.toString(), out.payslips.length, ctx.user!.id, at,
       JSON.stringify(changes), reimbursed.toString(),
       snap.reimbursements.length, pending, payeesWithInvalidIban(
-        snap.employees), totals.net.toString(),
+        snap.employees, uaeOnlyOf(snap.policy)), totals.net.toString(),
       totals.heldCount, totals.heldNet.toString(),
-      snap.timeInputs ?? "none-recorded", runNotComputed(out.payslips)]);
+      snap.timeInputs ?? "none-recorded", runNotComputed(out.payslips),
+      JSON.stringify(out.uncomputed), JSON.stringify(attentionOf({
+        payslips: out.payslips, uncomputed: out.uncomputed,
+        snapshot: snap }))]);
   return inserted.length === 0 ? null : { id, at, inputHash };
+}
+
+/**
+ * A month after the current Dubai month cannot be paid yet, and a month
+ * before the latest signed-off one needs the explicit flag (deduction
+ * balances were taken in month order). LEDGER 24bo.
+ */
+async function checkPeriod(ctx: ReqCtx<PayRunCreate>): Promise<void> {
+  const { tx, deps, body } = ctx;
+  const key = (p: { year: number; month: number }) =>
+    p.year * 12 + p.month;
+  const today = dubaiDate(deps.now());
+  const now = { year: Number(today.slice(0, 4)),
+    month: Number(today.slice(5, 7)) };
+  if (key(body.period) > key(now)) throw new ApiError("RUN_PERIOD_FUTURE");
+  const [r] = await tx.query<{ year: number; month: number }>(
+    `SELECT year, month FROM pay_runs WHERE company_id = $1
+     AND status = 'approved' ORDER BY year DESC, month DESC LIMIT 1`,
+    [ctx.tenant!.companyId]);
+  if (r !== undefined && key(body.period) < key(r) &&
+    body.allowEarlierPeriod !== true) {
+    throw new ApiError("RUN_PERIOD_OUT_OF_ORDER");
+  }
+}
+
+/**
+ * HR hears of people held out of the file for want of an account, when
+ * the run is made and again when it is signed off (24bj 2). A count
+ * only; the notice carries no name and no account.
+ */
+async function notifyHeld(ctx: ReqCtx<any, any, any>, payRunId: string,
+  period: PayRun["period"], heldPayees: number): Promise<void> {
+  if (heldPayees === 0) return;
+  await emitEvent(eventCtx(ctx), { type: "pay-run.attention", payRunId,
+    period, heldPayees });
 }
 
 /**
@@ -210,9 +255,14 @@ export async function createPayRun(ctx: ReqCtx<PayRunCreate>, key: string)
   const requestHash = sha256Hex(canonicalJson(body));
   const prior = await priorRun(tx, c, key, body, requestHash);
   if (prior !== null) return prior;
+  await checkPeriod(ctx);
   const snap = await buildSnapshot(tx, deps, c, body, { newRun: true });
   const out = computePayRun(snap);
   if (out.problems.length > 0) throw problemsError(out.problems);
+  // Nobody could be computed: the reasons are the answer, no run.
+  if (out.payslips.length === 0 && out.uncomputed.length > 0) {
+    throw problemsError(out.uncomputed);
+  }
   if (out.payslips.length === 0) throw new ApiError("RUN_EMPTY");
   const run = await insertRun(ctx, key, requestHash, snap, out);
   if (run === null) {
@@ -229,7 +279,12 @@ export async function createPayRun(ctx: ReqCtx<PayRunCreate>, key: string)
       employeeCount: out.payslips.length, inputHash: run.inputHash,
       heldPayees: out.payslips.filter((p) => p.held !== null).length,
       timeInputs: snap.timeInputs ?? "none-recorded",
+      uncomputed: out.uncomputed.length,
+      undecidedDays: undecidedDays(snap),
+      ...(body.allowEarlierPeriod === true ? { earlierPeriod: true } : {}),
       ...(chainVersion === null ? {} : { chainVersion }) } });
+  await notifyHeld(ctx, run.id, body.period,
+    out.payslips.filter((x) => x.held !== null).length);
   return new Reply(201, await toPayRunIn(tx, await loadRun(tx, c, run.id)));
 }
 
@@ -261,8 +316,14 @@ export async function finalisePayRun(ctx: ReqCtx<any, any, any>, r: RunRow)
   const { tx, deps } = ctx;
   const c = ctx.tenant!.companyId;
   const stored = await openSnapshot(tx, deps, c, r.id, r.snapshot_enc);
+  // Named items first: they are the reason to void and make it again.
+  const again = computePayRun(stored);
+  refuseOpenItems(stored, again);
+  const entities = await activeEntityCount(tx, c);
+  if (entities > 1) throw new ApiError("LEDGER_ENTITY_REQUIRED");
   const now = await buildSnapshot(tx, deps, c,
-    { period: stored.period, entries: stored.entries }, { runId: r.id });
+    { period: stored.period, entries: stored.entries },
+    { runId: r.id, asOf: stored.inputsAsOf ?? null });
   const mac = (await sealerFor(tx, deps, c)).mac;
   if (snapshotHash(now, mac) !== r.input_hash) {
     throw new ApiError("RUN_INPUTS_CHANGED");
@@ -270,7 +331,8 @@ export async function finalisePayRun(ctx: ReqCtx<any, any, any>, r: RunRow)
   // Counted again from the stored snapshot, whatever the column says: a
   // run with an account that would stop its file is not signed off, so
   // it is never approved into a state with no way to a file (LEDGER 24ac).
-  const invalid = payeesWithInvalidIban(stored.employees);
+  const invalid = payeesWithInvalidIban(stored.employees,
+    uaeOnlyOf(stored.policy));
   if (invalid > 0) {
     throw new ApiError("PAYEE_IBAN_INVALID", `${invalid} payee(s) have a ` +
       "payment account that fails the check. Correct them, then void this " +
@@ -279,7 +341,6 @@ export async function finalisePayRun(ctx: ReqCtx<any, any, any>, r: RunRow)
   // The same inputs must still give the same pay: recompute from the
   // stored snapshot and compare with the stored payslips, so a draft is
   // never approved on figures the code would no longer produce.
-  const again = computePayRun(stored);
   const drift = driftOf(await payslipsOfRun(tx, deps, c, r.id),
     again.payslips);
   if (again.problems.length > 0 || drift.length > 0) {
@@ -290,8 +351,14 @@ export async function finalisePayRun(ctx: ReqCtx<any, any, any>, r: RunRow)
   const at = deps.now().toISOString();
   await tx.query(
     `UPDATE pay_runs SET status = 'approved', approved_by = $3,
-       approved_at = $4 WHERE company_id = $1 AND id = $2`,
-    [c, r.id, ctx.user!.id, at]);
+       approved_at = $4, attention = $5::jsonb
+     WHERE company_id = $1 AND id = $2`,
+    [c, r.id, ctx.user!.id, at, JSON.stringify([...r.attention,
+      ...(entities === 1 ? [] : [{ code: "NOT_POSTED", level: "review",
+        count: again.payslips.length }])])]);
+  if (r.chain === null) {
+    await auditOneOffsSeen(tx, c, ctx.user!.id, r, at);
+  }
   const takes = takesOf(stored, again.payslips);
   for (const t of takes) {
     await tx.query(`INSERT INTO pay_deduction_takes (company_id,
@@ -302,16 +369,79 @@ export async function finalisePayRun(ctx: ReqCtx<any, any, any>, r: RunRow)
     action: "pay-run.approved", entityType: "pay-run", entityId: r.id,
     data: { year: r.year, month: r.month,
       heldPayees: again.payslips.filter((p) => p.held !== null).length,
-      deductionsTaken: takes.length,
+      deductionsTaken: takes.length, posted: entities === 1,
+      oneOffs: again.payslips.flatMap((x) => x.lines).filter((l) =>
+        l.kind === "one-off").length,
       ...(r.chain === null ? {} : { chainSteps: r.chain.length }) } });
   await markReimbursed(ctx, r.id, r.claim_count);
   // The outbox row is written in this transaction, so it exists exactly
   // when the approval does (finance slice A1b, spec 3.6).
   await queuePayRunPosting(tx, deps, c, { id: r.id, year: r.year,
     month: r.month, createdBy: r.created_by, approvedBy: ctx.user!.id }, at);
+  await notifyHeld(ctx, r.id, { year: r.year, month: r.month },
+    again.payslips.filter((x) => x.held !== null).length);
   await emitEvent(eventCtx(ctx), { type: "pay-run.approved",
     payRunId: r.id, period: { year: r.year, month: r.month } });
   return toPayRunIn(tx, await loadRun(tx, c, r.id));
+}
+
+/** Live ledger entities: pay posts to the one active entity only. */
+async function activeEntityCount(tx: Db, companyId: string)
+  : Promise<number> {
+  const [r] = await tx.query<{ n: string }>(
+    "SELECT count(*)::text AS n FROM ledger_entities WHERE company_id " +
+    "= $1 AND active", [companyId]);
+  return Number(r?.n ?? 0);
+}
+
+/**
+ * A run with a person who cannot be computed, or an absence day nobody
+ * has decided, is not signed off (LEDGER 24bo): void it and make it
+ * again once the inputs are in.
+ */
+function refuseOpenItems(stored: RunSnapshot,
+  again: ReturnType<typeof computePayRun>): void {
+  const people = new Set(again.uncomputed.map((p) => p.employeeId)).size;
+  if (people > 0) {
+    throw new ApiError("RUN_PEOPLE_NOT_COMPUTED", undefined,
+      { count: String(people) });
+  }
+  const days = undecidedDays(stored);
+  if (days > 0) {
+    throw new ApiError("RUN_ABSENCE_UNDECIDED", undefined,
+      { count: String(days) });
+  }
+}
+
+/**
+ * The same refusal from what the run stored when it was made: every
+ * signer of the chain meets it, not only the last one.
+ */
+/**
+ * The second person sees the typed one-offs listed on the run's attention
+ * list; an audit line records that they were shown (LEDGER 24bo, F9).
+ */
+export async function auditOneOffsSeen(tx: Db, companyId: string,
+  userId: string, r: Pick<RunRow, "id" | "attention">, at: string)
+  : Promise<void> {
+  const typed = r.attention.find((x) => x.code === "ONE_OFFS_TYPED");
+  if (typed === undefined) return;
+  await appendAudit(tx, { companyId, at, actorUserId: userId,
+    action: "pay-run.one-offs.listed", entityType: "pay-run",
+    entityId: r.id, data: { oneOffs: typed.count } });
+}
+
+export function refuseStoredStops(a: readonly RunAttention[]): void {
+  const n = (code: RunAttention["code"]) =>
+    a.find((x) => x.code === code)?.count ?? 0;
+  if (n("PEOPLE_NOT_COMPUTED") > 0) {
+    throw new ApiError("RUN_PEOPLE_NOT_COMPUTED", undefined,
+      { count: String(n("PEOPLE_NOT_COMPUTED")) });
+  }
+  if (n("ABSENCE_UNDECIDED") > 0) {
+    throw new ApiError("RUN_ABSENCE_UNDECIDED", undefined,
+      { count: String(n("ABSENCE_UNDECIDED")) });
+  }
 }
 
 export async function voidPayRun(ctx: ReqCtx<unknown, unknown,

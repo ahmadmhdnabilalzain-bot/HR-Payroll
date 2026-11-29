@@ -1,4 +1,3 @@
-import type { Period } from "@payroll/contract";
 import {
   EngineError,
   fils,
@@ -7,19 +6,13 @@ import {
   type DeductionKind,
 } from "@payroll/engine";
 import type { Db } from "../db/db";
-import type { HandlerDeps } from "../deps";
 import { periodBounds } from "../leave/days";
 import { leaveTypeKinds } from "../leave/payroll-kind";
-import { dubaiDate } from "../time/dubai";
-import { buildPayInputs } from "../time/pay-inputs";
-import { loadPayInputSource } from "../time/pay-inputs-load";
 import {
-  EMPTY_INPUTS,
   type SnapshotDeduction,
   type SnapshotInputs,
   type SnapshotLoan,
   type SnapshotTerms,
-  type TimeInputs,
 } from "./run-types";
 
 /**
@@ -31,23 +24,23 @@ export interface Person { id: string; joiningDate: string;
   lastWorkingDate: string | null }
 
 /** Names of the time-input items that need a person (never guessed). */
-const MANUAL_NAME: Record<string, string> = {
+export const MANUAL_NAME: Record<string, string> = {
   HALF_DAY_ABSENCE: "halfDayAbsence",
   WORK_ON_ABSENCE_DATE: "workOnAbsenceDate",
   DATE_OUTSIDE_SERVICE: "dateOutsideService",
   SICK_COUNTER_HAS_HALF_DAYS: "sickCounterHalfDay",
-  TIMESHEET_STALE: "timesheetStale",
+  TIMESHEET_STALE: "attendanceStale",
   DECISION_CLIPPED: "decisionClipped",
 };
 
 type Absent = Absence["kind"];
 const ABSENT: readonly string[] = ["unpaid", "sick", "maternity"];
 
-interface LeaveRow { employee_id: string; date: string; halves: number;
+export interface LeaveRow { employee_id: string; date: string; halves: number;
   leave_type_id: string }
 
 /** Approved leave dates of the span, one row per person, date, type. */
-async function leaveRows(tx: Db, companyId: string, from: string,
+export async function leaveRows(tx: Db, companyId: string, from: string,
   to: string, ids: string[]): Promise<LeaveRow[]> {
   if (ids.length === 0) return [];
   return tx.query<LeaveRow>(
@@ -65,7 +58,7 @@ async function leaveRows(tx: Db, companyId: string, from: string,
 interface Absences { absences: Absence[]; half: boolean }
 
 /** Whole-day absences by kind; a half day is a person's call. */
-function absencesOf(rows: LeaveRow[], kinds: Map<string, { payrollKind:
+export function absencesOf(rows: LeaveRow[], kinds: Map<string, { payrollKind:
   string }>, span: { from: string; to: string }): Absences {
   const by = new Map<string, number>();
   for (const r of rows) {
@@ -86,7 +79,7 @@ function absencesOf(rows: LeaveRow[], kinds: Map<string, { payrollKind:
   return { absences, half };
 }
 
-async function termsOf(tx: Db, companyId: string) {
+export async function termsOf(tx: Db, companyId: string) {
   const rows = await tx.query<{ employee_id: string;
     probation_end_date: string | null; normal_hours_per_day: number;
     shift_worker: boolean }>(
@@ -103,8 +96,13 @@ interface DedRow { id: string; employee_id: string; kind: string;
   ref: string; amount_fils: bigint; instalment_fils: bigint | null;
   consent_on_file: boolean; taken: bigint }
 
-/** Open deductions and loans with what is left after approved runs. */
-export async function openDeductions(tx: Db, companyId: string) {
+/**
+ * Open deductions and loans with what is left after approved runs. With
+ * `asOf`, only those recorded by then: a later entry goes to the next
+ * run (LEDGER 24bo, cut-off).
+ */
+export async function openDeductions(tx: Db, companyId: string,
+  asOf: string | null = null) {
   const rows = await tx.query<DedRow>(
     `SELECT d.id, d.employee_id, d.kind, d.ref, d.amount_fils,
        d.instalment_fils, d.consent_on_file,
@@ -113,7 +111,8 @@ export async function openDeductions(tx: Db, companyId: string) {
        0)::bigint AS taken
      FROM pay_deductions d
      WHERE d.company_id = $1 AND d.status = 'open'
-     ORDER BY d.employee_id, d.ref`, [companyId]);
+       AND ($2::timestamptz IS NULL OR d.created_at <= $2::timestamptz)
+     ORDER BY d.employee_id, d.ref`, [companyId, asOf]);
   const out = new Map<string, { deductions: SnapshotDeduction[];
     loans: SnapshotLoan[] }>();
   for (const r of rows) {
@@ -139,7 +138,7 @@ export async function openDeductions(tx: Db, companyId: string) {
  * records: whole days only. A half day makes the count a person's call
  * (null), as in the month.
  */
-async function serviceUnpaid(tx: Db, companyId: string, p: Person,
+export async function serviceUnpaid(tx: Db, companyId: string, p: Person,
   kinds: Map<string, { payrollKind: string }>): Promise<number | null> {
   const rows = await leaveRows(tx, companyId, p.joiningDate,
     p.lastWorkingDate!, [p.id]);
@@ -158,7 +157,7 @@ async function serviceUnpaid(tx: Db, companyId: string, p: Person,
  * annual type, no days a year, accrual not monthly, carried days or
  * adjustments in the year, or under a full year of service.
  */
-async function unusedLeaveOf(tx: Db, companyId: string, p: Person,
+export async function unusedLeaveOf(tx: Db, companyId: string, p: Person,
   kinds: Map<string, { payrollKind: string }>)
   : Promise<NonNullable<SnapshotInputs["unusedLeave"]> | null> {
   const annual = [...kinds].filter(([, k]) => k.payrollKind === "annual");
@@ -200,64 +199,6 @@ async function unusedLeaveOf(tx: Db, companyId: string, p: Person,
   }
 }
 
-const leaverOfMonth = (p: Person, first: string, last: string): boolean =>
-  p.lastWorkingDate !== null && p.lastWorkingDate >= first &&
+export const leaverOfMonth = (p: Person, first: string, last: string)
+  : boolean => p.lastWorkingDate !== null && p.lastWorkingDate >= first &&
   p.lastWorkingDate <= last;
-
-export interface LoadedInputs { byEmployee: Map<string, SnapshotInputs>;
-  timeInputs: TimeInputs }
-
-/** The inputs of every person in `people`, and the time-input state. */
-export async function loadRunInputs(tx: Db, deps: HandlerDeps,
-  companyId: string, period: Period, people: Person[])
-  : Promise<LoadedInputs> {
-  const { first, last } = periodBounds(period);
-  const kinds = await leaveTypeKinds(tx, companyId);
-  const terms = await termsOf(tx, companyId);
-  const ded = await openDeductions(tx, companyId);
-  const leave = await leaveRows(tx, companyId, first, last,
-    people.map((p) => p.id));
-  const src = await loadPayInputSource(tx, companyId, period.year,
-    period.month, dubaiDate(deps.now()));
-  const time = buildPayInputs(src);
-  const timeInputs: TimeInputs = src.timesheets.length > 0
-    ? "timesheets" : "none-recorded";
-  const byEmployee = new Map<string, SnapshotInputs>();
-  for (const p of people) {
-    const span = { from: p.joiningDate > first ? p.joiningDate : first,
-      to: p.lastWorkingDate !== null && p.lastWorkingDate < last
-        ? p.lastWorkingDate : last };
-    const a = absencesOf(leave.filter((r) => r.employee_id === p.id),
-      kinds, span);
-    const missing: string[] = a.half ? ["halfDayAbsence"] : [];
-    const t = time.employees.find((x) => x.employeeId === p.id);
-    if (timeInputs === "timesheets") {
-      if (time.missingTimesheets.includes(p.id)) missing.push("timesheet");
-      if (time.notApproved.some((x) => x.employeeId === p.id)) {
-        missing.push("timesheetNotApproved");
-      }
-      for (const m of t?.needsManualEntry ?? []) {
-        if (m.code !== "HALF_DAY_ABSENCE") {
-          missing.push(MANUAL_NAME[m.code] ?? m.code);
-        }
-      }
-    }
-    const mine = ded.get(p.id);
-    byEmployee.set(p.id, { ...EMPTY_INPUTS,
-      terms: terms.get(p.id) ?? null, absences: a.absences,
-      overtime: timeInputs === "timesheets" ? t?.overtime ?? [] : [],
-      restDayWork: timeInputs === "timesheets" ? t?.restDayWork ?? [] : [],
-      sickDaysUsedBefore: Math.floor((src.sickHalvesBefore[p.id] ?? 0) / 2),
-      maternityDaysUsedBefore: src.maternityRunBefore[p.id] ?? 0,
-      deductions: mine?.deductions ?? [], loans: mine?.loans ?? [],
-      serviceUnpaidLeaveDays: leaverOfMonth(p, first, last)
-        ? await serviceUnpaid(tx, companyId, p, kinds) : 0,
-      unusedLeave: leaverOfMonth(p, first, last)
-        ? await unusedLeaveOf(tx, companyId, p, kinds) : null,
-      unrecordedDays: timeInputs === "timesheets"
-        ? time.flagsNotDeducted.filter((f) => f.employeeId === p.id).length
-        : 0,
-      missing: [...new Set(missing)] });
-  }
-  return { byEmployee, timeInputs };
-}

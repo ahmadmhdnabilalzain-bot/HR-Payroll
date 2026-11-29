@@ -30,6 +30,22 @@ describe("accountDays", () => {
     expect(d.unpaidDays).toBe(3);
     expect(d.paidHalfDays).toBe(54n);
   });
+  it("an unpaid absence with extra days costs those days too", () => {
+    const { d } = account({ absences: [{ date: "2026-06-03",
+      kind: "unpaid", extraDays: 2 }] });
+    expect(d.unpaidDays).toBe(3);
+    expect(d.paidHalfDays).toBe(54n);
+  });
+  it("refuses extra days that are not whole, or on other kinds", () => {
+    for (const a of [{ date: "2026-06-03", kind: "unpaid" as const,
+      extraDays: -1 }, { date: "2026-06-03", kind: "unpaid" as const,
+      extraDays: 1.5 }, { date: "2026-06-03", kind: "sick" as const,
+      extraDays: 1 }, { date: "2026-06-03", kind: "unpaid" as const,
+      extraDays: 30 }]) {
+      const input = fx({ absences: [a] });
+      expect(() => validatePayslipInput(input, P)).toThrow();
+    }
+  });
   it("pays nothing for a whole unpaid month", () => {
     const { d } = account({ absences: absent("unpaid",
       dates("2026-06", 1, 30)) });

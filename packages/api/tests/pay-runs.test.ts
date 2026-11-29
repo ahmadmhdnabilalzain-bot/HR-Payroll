@@ -25,7 +25,7 @@ describe("pay runs and payslips", () => {
   const rows = (sql: string) => withTenant(ctx.deps.db, {
     companyId: s.companyId, userId: null }, (tx) => tx.query(sql));
   beforeAll(async () => {
-    ctx = await makeApp();
+    ctx = await makeApp({ start: "2028-01-05T08:00:00.000Z" });
     s = await seedCompany(ctx, "pay");
     owner2 = await addOwner(ctx, s);
   });
@@ -127,10 +127,20 @@ describe("pay runs and payslips", () => {
       { year: 2027, month: 2 }, entries: [{ employeeId: s.emp.report,
         oneOffs: [{ code: "bonus", label: "Bonus", amount: "999999999.99",
           sifBucket: "otherAllowances" }] }] });
-    expect(r.status).toBe(422);
-    expect(r.body.error.detail.problems).toEqual([{
+    // One person cannot be computed: the others are, and the run cannot
+    // be signed off while that person is named on it (LEDGER 24bo).
+    expect(r.status, r.text).toBe(201);
+    expect(r.body.uncomputed).toEqual([{
       employeeId: s.emp.report, code: "VALIDATION_FAILED",
       missing: ["gross"] }]);
+    expect(r.body.attention).toContainEqual({ code: "PEOPLE_NOT_COMPUTED",
+      level: "stop", count: 1 });
+    const a = await as(s.owner, "POST", `/v1/pay-runs/${r.body.id}/approve`);
+    expect(a.status).toBe(409);
+    expect(a.body.error.code).toBe("RUN_PEOPLE_NOT_COMPUTED");
+    expect(a.body.error.detail.count).toBe("1");
+    expect((await as(s.hr, "POST", `/v1/pay-runs/${r.body.id}/void`)).status)
+      .toBe(200);
   });
 
   it("a draft whose inputs changed cannot be approved", async () => {
@@ -153,11 +163,11 @@ describe("pay runs and payslips", () => {
       { routingCode: "803320101", iban: "AE090000000000000000099" });
     const r = await postRun(ctx, s.hr, s, "jun-1",
       { period: { year: 2026, month: 6 }, entries: [] });
-    expect(r.status).toBe(422);
-    expect(r.body.error.code).toBe("PAY_RUN_PROBLEMS");
-    expect(r.body.error.detail.problems).toEqual([{ employeeId: j.body.id,
+    expect(r.status, r.text).toBe(201);
+    expect(r.body.uncomputed).toEqual([{ employeeId: j.body.id,
       code: "EMPLOYEE_BANK_MISSING", missing: ["labourPersonId"] }]);
     expect(r.text).not.toContain(SALARY_SENTINEL);
+    await as(s.hr, "POST", `/v1/pay-runs/${r.body.id}/void`);
     await as(s.hr, "PATCH", `/v1/employees/${j.body.id}`,
       { lastWorkingDate: "2026-06-30" });
   });
@@ -170,10 +180,11 @@ describe("pay runs and payslips", () => {
       salaryOf("1000.00"));
     const r = await postRun(ctx, s.hr, s, "nb-1",
       { period: { year: 2027, month: 3 }, entries: [] });
-    expect(r.status).toBe(422);
-    expect(r.body.error.detail.problems).toContainEqual({
+    expect(r.status, r.text).toBe(201);
+    expect(r.body.uncomputed).toContainEqual({
       employeeId: e.body.id, code: "EMPLOYEE_BANK_MISSING",
       missing: ["labourPersonId"] });
+    await as(s.hr, "POST", `/v1/pay-runs/${r.body.id}/void`);
     await as(s.hr, "PATCH", `/v1/employees/${e.body.id}`,
       { lastWorkingDate: "2026-07-31" });
   });

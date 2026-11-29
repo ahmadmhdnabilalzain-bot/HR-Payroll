@@ -24,6 +24,7 @@ export interface FileRow {
   supersede_reason: "route-changed" | "account-corrected" | null;
   supersedes_downloaded: boolean | null;
   corrections_applied: number;
+  created_by: string;
 }
 
 /**

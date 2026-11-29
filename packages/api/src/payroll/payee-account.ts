@@ -1,4 +1,8 @@
-import { ibanChecksumOk, strictLayout } from "@payroll/wps";
+import {
+  ibanChecksumOk,
+  strictLayout,
+  verifiedIbanBankDigits,
+} from "@payroll/wps";
 
 /**
  * Pure rules for the payment account of a person on an approved run
@@ -25,22 +29,60 @@ export function accountOf(p: Pick<Payee, "bank">): Account | null {
 /**
  * True when the account would stop a file: the length and the mod 97
  * check, the two things the strict layout turns into errors on the
- * account field. A test pins this against the file validator.
+ * account field. A test pins this against the file validator. With
+ * `uaeOnly` (the company's policy is UAE accounts) a country code other
+ * than AE stops it too (LEDGER 24bo).
  */
-export const ibanStopsFile = (iban: string): boolean =>
-  iban.length !== strictLayout.accountLength || !ibanChecksumOk(iban);
+export const ibanStopsFile = (iban: string, uaeOnly = false): boolean =>
+  iban.length !== strictLayout.accountLength || !ibanChecksumOk(iban) ||
+  (uaeOnly && !iban.startsWith("AE"));
+
+/**
+ * The IBAN bank digits differ from the routing code where the pair is
+ * verified (see `verifiedIbanBankDigits`): a different bank's account on
+ * this payee's line. Other routing codes are not judged.
+ */
+export function routingMismatch(a: Account): boolean {
+  const digits = verifiedIbanBankDigits(a.routingCode);
+  return digits !== null && a.iban.length >= 7 &&
+    a.iban.slice(4, 7) !== digits;
+}
+
+/** An account that must not go into a file, by the rules above. */
+export const accountStops = (a: Account, uaeOnly = false): boolean =>
+  ibanStopsFile(a.iban, uaeOnly) || routingMismatch(a);
+
+/** Whether the company's frozen policy asks for UAE accounts only. */
+export const uaeOnlyOf = (p: { accountsPolicy?: string } | undefined):
+  boolean => (p?.accountsPolicy ?? "uae") === "uae";
 
 /** People with an account that stops a file (no account is not counted). */
-export const payeesWithInvalidIban = (payees: readonly Payee[]): number =>
+export const payeesWithInvalidIban = (payees: readonly Payee[],
+  uaeOnly = false): number =>
   payees.filter((p) => {
     const a = accountOf(p);
-    return a !== null && ibanStopsFile(a.iban);
+    return a !== null && accountStops(a, uaeOnly);
   }).length;
 
+/**
+ * People whose account is also another person's: the count of such
+ * people, for review before sign-off (a classic sign of a ghost payee).
+ * Never an account.
+ */
+export function sharedAccountPeople(payees: readonly Payee[]): number {
+  const by = new Map<string, number>();
+  for (const p of payees) {
+    const a = accountOf(p);
+    if (a !== null) by.set(a.iban, (by.get(a.iban) ?? 0) + 1);
+  }
+  return [...by.values()].filter((n) => n > 1)
+    .reduce((n, k) => n + k, 0);
+}
+
 /** A payee with no usable account: none stored, or one that fails. */
-function blocked(p: Payee): boolean {
+function blocked(p: Payee, uaeOnly: boolean): boolean {
   const a = accountOf(p);
-  return a === null || ibanStopsFile(a.iban);
+  return a === null || accountStops(a, uaeOnly);
 }
 
 /**
@@ -74,12 +116,12 @@ export interface Fixable {
  * so a later edit cannot redirect pay that was approved as it stood.
  */
 export function fixable(effective: readonly Payee[],
-  live: ReadonlyMap<string, Account | null>): Fixable {
+  live: ReadonlyMap<string, Account | null>, uaeOnly = false): Fixable {
   const fixes = new Map<string, Account>();
   let stillBlocked = 0;
-  for (const p of effective.filter(blocked)) {
+  for (const p of effective.filter((x) => blocked(x, uaeOnly))) {
     const now = live.get(p.employeeId) ?? null;
-    if (now !== null && !ibanStopsFile(now.iban) &&
+    if (now !== null && !accountStops(now, uaeOnly) &&
       !same(accountOf(p), now)) {
       fixes.set(p.employeeId, { routingCode: now.routingCode,
         iban: now.iban });

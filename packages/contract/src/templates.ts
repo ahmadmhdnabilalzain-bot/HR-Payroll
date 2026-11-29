@@ -100,6 +100,18 @@ export const TEMPLATES: Record<NotificationKind, Template> = {
       body: "تم ربط تسجيل دخول {provider} بحسابك. إن لم تكن أنت، أبلغ " +
         "المسؤول فورًا." },
     arReviewed: false, whatsappTemplate: null },
+  "pay-run-attention": {
+    vars: { period: TEXT, count: TEXT },
+    en: { subject: "Pay run {period}: {count} person(s) cannot be paid " +
+      "by file",
+    body: "{count} person(s) in the pay run for {period} have no payment " +
+      "account on record, so their pay is left out of the salary file. " +
+      "Open the run to resolve it before the file is made." },
+    ar: { subject: "مسير {period}: {count} شخص لا يمكن الدفع لهم بالملف",
+      body: "لدى {count} شخص في مسير {period} لا يوجد حساب دفع مسجل، " +
+        "لذلك يُستبعد أجرهم من ملف الرواتب. افتح المسير لمعالجة ذلك " +
+        "قبل إنشاء الملف." },
+    arReviewed: false, whatsappTemplate: null },
   "channel-verify-code": {
     vars: { code: { kind: "code" } },
     en: { subject: "Your verification code",

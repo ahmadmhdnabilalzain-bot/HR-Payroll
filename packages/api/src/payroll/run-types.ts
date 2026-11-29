@@ -53,6 +53,11 @@ export interface SnapshotTerms {
   shiftWorker: boolean;
 }
 
+export type AbsenceDecisionKind = "justified-leave" | "unpaid-leave" |
+  "unjustified";
+export interface AbsenceDecision { date: string;
+  decision: AbsenceDecisionKind }
+
 /**
  * Everything the engine needs for one person beyond the stored salary,
  * as read when the run was made. `missing` names inputs that need a
@@ -82,6 +87,13 @@ export interface SnapshotInputs {
   /** Scheduled work days with no record and no leave: never deducted,
    * said on the payslip. */
   unrecordedDays: number;
+  /**
+   * Scheduled work days with no record and no leave that HR has not yet
+   * decided (LEDGER 24bo): a run with any is not signed off.
+   */
+  unexplained: string[];
+  /** HR's decisions on unrecorded days of the month, as applied. */
+  absenceDecisions: AbsenceDecision[];
   missing: string[];
 }
 
@@ -89,7 +101,7 @@ export const EMPTY_INPUTS: SnapshotInputs = {
   terms: null, absences: [], overtime: [], restDayWork: [],
   sickDaysUsedBefore: 0, maternityDaysUsedBefore: 0, deductions: [],
   loans: [], serviceUnpaidLeaveDays: 0, unusedLeave: null,
-  unrecordedDays: 0, missing: [],
+  unrecordedDays: 0, unexplained: [], absenceDecisions: [], missing: [],
 };
 
 export interface SnapshotEmployee {
@@ -134,4 +146,9 @@ export interface RunSnapshot {
   wpsRoute?: WpsRoute;
   /** The payroll policy version this run used (absent: defaults). */
   policy?: FrozenPolicy;
+  /**
+   * Inputs recorded after this moment are not in the run (they go to
+   * the next month, LEDGER 24bo); absent: all inputs read were counted.
+   */
+  inputsAsOf?: string;
 }

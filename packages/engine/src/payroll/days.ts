@@ -147,7 +147,9 @@ export function accountDays(input: PayslipInput, w: PayWindow,
   const sick = sickSteps(input, p);
   const maternity = maternitySteps(input, p);
   traceSteps(t, input, p, sick, maternity);
-  const unpaidAbsences = datesOf(input, "unpaid").length;
+  const unpaidAbsences = datesOf(input, "unpaid").length +
+    input.absences.filter((a) => a.kind === "unpaid")
+      .reduce((n, a) => n + (a.extraDays ?? 0), 0);
   const unpaidDays = unpaidAbsences + unpaidOf(sick) + unpaidOf(maternity);
   const halfPayDays = (sick?.halfPay ?? 0) + (maternity?.halfPay ?? 0);
   const halves = halfDays(t, p, { employedDays, unpaidDays, halfPayDays,

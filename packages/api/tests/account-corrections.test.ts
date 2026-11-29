@@ -38,8 +38,9 @@ async function world(name: string) {
     "SELECT action FROM audit_events WHERE company_id = $1 ORDER BY seq"))
     .map((r) => r.action);
   return { ctx, s, owner2, as, q, putBank, actions,
-    sif: (id: string) => as(s.hr, "POST", `/v1/pay-runs/${id}/sif`),
-    plain: (id: string) => as(s.hr, "POST",
+    sif: (id: string, who = s.hr) => as(who, "POST",
+      `/v1/pay-runs/${id}/sif`),
+    plain: (id: string, who = s.hr) => as(who, "POST",
       `/v1/pay-runs/${id}/salary-file`),
     approve: (id: string) => as(owner2, "POST",
       `/v1/pay-runs/${id}/approve`),
@@ -424,7 +425,12 @@ describe("a new file when the route changes", () => {
     expect((await w.setRoute("excluded")).status).toBe(200);
     expect((await w.as(w.s.hr, "GET", `/v1/sif-files/${sif.body.id}`))
       .status).toBe(404);
-    const plain = await w.plain(run.body.id);
+    // The first file was downloaded: its replacement is made by a second
+    // person, never the one who made the first (LEDGER 24bo).
+    const alone = await w.plain(run.body.id);
+    expect(alone.status).toBe(403);
+    expect(alone.body.error.code).toBe("FILE_SECOND_PERSON_REQUIRED");
+    const plain = await w.plain(run.body.id, w.owner2);
     expect(plain.status, plain.text).toBe(201);
     expect(plain.body).toMatchObject({ supersedes: sif.body.id,
       supersedesWasDownloaded: true, supersededBy: null });

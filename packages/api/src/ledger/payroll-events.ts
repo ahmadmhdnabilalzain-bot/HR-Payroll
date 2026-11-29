@@ -120,6 +120,20 @@ export function payRunPayload(slips: readonly Payslip[],
 }
 
 /**
+ * A leaver is owed something when the computed settlement has an
+ * amount. Leave pay is owed whatever the gratuity outcome (a UAE
+ * national, or a leaver under the minimum service, still gets the cash
+ * value of unused leave: Decree-Law 33 of 2021 Art 29(9) and
+ * Executive Regulation Art 19(2); the research note, section 6), so
+ * the gate is the amount and never the gratuity outcome (LEDGER 24bo).
+ */
+export function owesSettlement(s: Payslip["settlement"] | undefined)
+  : s is NonNullable<Payslip["settlement"]> & { status: "computed" } {
+  return s !== null && s !== undefined && s.status === "computed" &&
+    parseAed(s.total) > 0n;
+}
+
+/**
  * Gratuity and leave pay of the run's leavers, in the control accounts.
  * `held` is the provision each leaver has built up: the settlement
  * clears it first, so the journal releases what was held (2210, 2220)
@@ -132,9 +146,7 @@ export function settlementPayload(slips: readonly Payslip[],
   const employees: { ref: string; terms: Record<string, string> }[] = [];
   for (const p of slips) {
     const s = p.settlement;
-    if (s === null || s.status !== "computed" || s.outcome !== "paid") {
-      continue;
-    }
+    if (!owesSettlement(s)) continue;
     const gratuity = parseAed(s.gratuity);
     const leave = parseAed(s.leavePay);
     const r = settleAgainstProvision(gratuity, leave,
@@ -167,8 +179,7 @@ export async function settlementWithProvision(tx: Db, key: CompanyKey,
   : Promise<EventPayload | null> {
   await lockHead(tx, e.companyId, e.entityId);
   const book = await heldBalances(tx, key, e.companyId, e.entityId);
-  const settled = new Set(slips.filter((p) => p.settlement !== null &&
-    p.settlement.status === "computed" && p.settlement.outcome === "paid")
+  const settled = new Set(slips.filter((p) => owesSettlement(p.settlement))
     .map((p) => p.employeeId));
   const held = new Map([...book.people].filter(([ref, b]) =>
     settled.has(ref) && (b.gratuity > 0n || b.leave > 0n)));

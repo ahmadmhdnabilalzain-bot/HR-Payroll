@@ -11,7 +11,13 @@ import type { ReqCtx } from "../http/context";
 import { grantHoldersFor } from "../ledger/grants";
 import { payrollEntity } from "../ledger/payroll-events";
 import { chainView as view } from "./chain-store";
-import { finalisePayRun, loadRun, toPayRunIn } from "./pay-runs";
+import {
+  auditOneOffsSeen,
+  finalisePayRun,
+  loadRun,
+  refuseStoredStops,
+  toPayRunIn,
+} from "./pay-runs";
 
 /**
  * The pay run's sign-off chain (LEDGER 24bg, spec section 10). The
@@ -116,6 +122,7 @@ export async function signOffPayRun(ctx: ReqCtx<unknown, unknown,
   const def = r.chain[step - 1];
   if (def === undefined) throw new ApiError("RUN_NOT_DRAFT");
   if (!(await mayCarry(ctx, def.who))) throw new ApiError("FORBIDDEN");
+  refuseStoredStops(r.attention);
   if (def.mfaStepUp) {
     if (!ctx.session!.mfa) throw new ApiError("MFA_REQUIRED");
     checkRecentMfa({ user: ctx.user!, session: ctx.session! },
@@ -130,6 +137,7 @@ export async function signOffPayRun(ctx: ReqCtx<unknown, unknown,
     action: "pay-run.signed-off", entityType: "pay-run", entityId: r.id,
     data: { year: r.year, month: r.month, signStep: step,
       signWho: def.who, signOf: r.chain.length } });
+  if (step === 2) await auditOneOffsSeen(tx, c, ctx.user!.id, r, at);
   if (step === r.chain.length) return finalisePayRun(ctx, r);
   return toPayRunIn(tx, await loadRun(tx, c, r.id));
 }

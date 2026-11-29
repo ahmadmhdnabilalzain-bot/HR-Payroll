@@ -130,8 +130,8 @@ const repeated = (cs: string[]) =>
  * pay terms); a leaver needs unusedLeaveDays and a service unpaid
  * count (entered, or counted from records, never assumed).
  */
-function entryProblems(e: SnapshotEmployee, x: PayRunEntry, p: Period)
-  : Problem[] {
+function entryProblems(e: SnapshotEmployee, x: PayRunEntry, p: Period,
+  cap: bigint | null): Problem[] {
   const codes = e.components.map((c) => c.code);
   const inp = inputsOf(e);
   const oneOffCodes = (x.oneOffs ?? []).map((o) => o.code);
@@ -139,8 +139,11 @@ function entryProblems(e: SnapshotEmployee, x: PayRunEntry, p: Period)
     ...((x.componentOverrides ?? []).length > 0
       ? ["componentOverrides"] : []),
     ...(basicOf(e) === undefined ? ["basic"] : []),
-    ...oneOffCodes.filter((c) => codes.includes(c)),
+    ...oneOffCodes.filter((c) => codes.includes(c) ||
+      ENGINE_CODES.includes(c)),
     ...repeated(oneOffCodes),
+    ...(cap !== null && (x.oneOffs ?? []).some((o) =>
+      parseAed(o.amount) > cap) ? ["oneOffs.cap"] : []),
     ...inp.missing,
     ...(needsHours(inp) && inp.terms === null
       ? ["payTerms.normalHoursPerDay"] : []),
@@ -151,6 +154,10 @@ function entryProblems(e: SnapshotEmployee, x: PayRunEntry, p: Period)
     out.push(problem(e.employeeId, "VALIDATION_FAILED",
       [...new Set(bad)]));
   }
+  const clash = isLeaver(e, p) ? entryOverRecords(x, inp) : [];
+  if (clash.length > 0) {
+    out.push(problem(e.employeeId, "VALIDATION_FAILED", clash));
+  }
   const settlementMissing = [
     ...(x.unusedLeaveDays === undefined && !hasUnusedLeave(inp)
       ? ["unusedLeaveDays"] : []),
@@ -160,6 +167,31 @@ function entryProblems(e: SnapshotEmployee, x: PayRunEntry, p: Period)
   if (isLeaver(e, p) && settlementMissing.length > 0) {
     out.push(problem(e.employeeId, "SETTLEMENT_INPUT_REQUIRED",
       settlementMissing));
+  }
+  return out;
+}
+
+/** Line codes the engine uses; a one-off may not take one. */
+const ENGINE_CODES = ["overtime", "night-overtime", "rest-day-work",
+  "holiday-work", "leave-encashment"];
+
+/**
+ * Stored records win for a leaver's settlement (24bj 3: no manual
+ * edits): an entered value that differs from what the records give is a
+ * named problem. An entry is used only where the records give nothing.
+ */
+export function entryOverRecords(x: PayRunEntry, i: SnapshotInputs)
+  : string[] {
+  const out: string[] = [];
+  if (x.serviceUnpaidLeaveDays !== undefined &&
+    i.serviceUnpaidLeaveDays !== null &&
+    x.serviceUnpaidLeaveDays !== i.serviceUnpaidLeaveDays) {
+    out.push("serviceUnpaidLeaveDays:differsFromRecords");
+  }
+  const u = i.unusedLeave;
+  if (x.unusedLeaveDays !== undefined && u !== undefined && u !== null &&
+    BigInt(x.unusedLeaveDays) * BigInt(u.den) !== BigInt(u.num)) {
+    out.push("unusedLeaveDays:differsFromRecords");
   }
   return out;
 }
@@ -231,17 +263,11 @@ function payslipOf(e: SnapshotEmployee, x: PayRunEntry, p: Period,
   const settlement = isLeaver(e, p) ? settle({
     joiningDate: e.joiningDate, lastWorkingDate: e.lastWorkingDate!,
     workerClass: e.workerClass }, basicOf(e)!.amount,
-  x.serviceUnpaidLeaveDays ?? inp.serviceUnpaidLeaveDays!,
-  x.unusedLeaveDays ?? shareOf(inp)!,
-  x.unusedLeaveDays === undefined ? accruedTrace(inp) : undefined) : null;
-  const noTimesheets = (s.timeInputs ?? "none-recorded") ===
-    "none-recorded" ? [NO_TIMESHEETS_NOTE] : [];
-  const unrecorded = inp.unrecordedDays > 0
-    ? [`${inp.unrecordedDays} scheduled day(s) with no record and no ` +
-      "leave: not deducted"] : [];
+  inp.serviceUnpaidLeaveDays ?? x.serviceUnpaidLeaveDays!,
+  shareOf(inp) ?? x.unusedLeaveDays!,
+  hasUnusedLeave(inp) ? accruedTrace(inp) : undefined) : null;
   return { employeeId: e.employeeId, employeeName: e.name, period: p,
-    lines: m.lines, gross, net, notComputed: [...m.v.notComputed,
-      ...noTimesheets, ...unrecorded],
+    lines: m.lines, gross, net, notComputed: [...m.v.notComputed],
     settlement, trace: m.trace, reimbursements: [],
     reimbursementTotal: fils(0n), salaryNet: net,
     reimbursementNote: null, deductions: m.deductions,
@@ -249,10 +275,6 @@ function payslipOf(e: SnapshotEmployee, x: PayRunEntry, p: Period,
     deferred: m.v.deferred, flags: m.v.flags,
     held: e.bank === null ? "no-payment-account" : null };
 }
-
-/** Said on a payslip when the month had no timesheet at all. */
-export const NO_TIMESHEETS_NOTE = "no timesheets for this month: " +
-  "overtime and rest-day pay are not included";
 
 function entryMap(s: RunSnapshot, problems: Problem[]) {
   const byId = new Map<string, PayRunEntry>();
@@ -281,51 +303,78 @@ function refusal(e: SnapshotEmployee, err: unknown): Problem {
     [field === undefined ? err.code : `${err.code}: ${field}`]);
 }
 
-/** Every problem is returned; payslips only when there are none. */
-export function computePayRun(s: RunSnapshot): { problems: Problem[];
-  payslips: ComputedPayslip[]; gross: Fils } {
+export interface ComputedRun {
+  /** Run-level problems: nothing is made while any stands. */
+  problems: Problem[];
+  /** People who cannot be computed, each named with the missing input. */
+  uncomputed: Problem[];
+  payslips: ComputedPayslip[];
+  gross: Fils;
+}
+
+/**
+ * Run-level problems (an entry for someone outside the period, a
+ * duplicate entry, a run gross the wire cannot carry) stop the run. A
+ * person who cannot be computed is named with the reason and the others
+ * are computed: the run is made, and it cannot be signed off while any
+ * such person remains (LEDGER 24bo).
+ */
+export function computePayRun(s: RunSnapshot): ComputedRun {
   const problems: Problem[] = [];
+  const uncomputed: Problem[] = [];
   const entries = entryMap(s, problems);
+  const cap = s.policy?.oneOffCap == null ? null
+    : parseAed(s.policy.oneOffCap);
   const paid = s.employees.filter((e) => inPeriod(e, s.period));
   const slips: ComputedPayslip[] = [];
   for (const e of paid) {
     const x = entries.get(e.employeeId) ?? { employeeId: e.employeeId };
     if (e.components.length === 0) {
-      problems.push(problem(e.employeeId, "SALARY_MISSING", ["salary"]));
+      uncomputed.push(problem(e.employeeId, "SALARY_MISSING", ["salary"]));
       continue;
     }
-    const own = entryProblems(e, x, s.period);
-    problems.push(...own);
+    const own = entryProblems(e, x, s.period, cap);
     // A missing account holds the pay out of the file; a missing labour
-    // id still stops the run (no file line can be made without one).
+    // id still stops this person (no file line can be made without one).
     if (e.labourPersonId === null) {
-      problems.push(problem(e.employeeId, "EMPLOYEE_BANK_MISSING",
+      own.push(problem(e.employeeId, "EMPLOYEE_BANK_MISSING",
         ["labourPersonId"]));
     }
-    if (own.length > 0) continue;
+    if (own.length > 0) {
+      uncomputed.push(...own);
+      continue;
+    }
     try {
       slips.push(payslipOf(e, x, s.period, s));
     } catch (err) {
-      problems.push(refusal(e, err));
+      uncomputed.push(refusal(e, err));
     }
   }
-  if (problems.length > 0) return { problems, payslips: [], gross: fils(0n) };
+  const none = { problems, uncomputed, payslips: [] as ComputedPayslip[],
+    gross: fils(0n) };
+  if (problems.length > 0) return none;
   // Reimbursements are added last, after the salary net is known.
-  const payslips = slips.map((p) =>
+  const withClaims = slips.map((p) =>
     applyReimbursements(p, s.reimbursements));
+  const over = capProblems(withClaims);
+  const payslips = withClaims.filter((p) =>
+    !over.some((o) => o.employeeId === p.employeeId));
+  uncomputed.push(...over);
   const gross = fils(payslips.reduce((n, p) => n + p.gross, 0n));
-  problems.push(...capProblems(payslips, gross));
-  if (problems.length > 0) return { problems, payslips: [], gross: fils(0n) };
-  return { problems, payslips, gross };
+  const last = payslips.at(-1);
+  if (gross > MONEY_MAX_FILS && last !== undefined) {
+    problems.push(problem(last.employeeId, "VALIDATION_FAILED",
+      ["runGross"]));
+    return none;
+  }
+  return { problems, uncomputed, payslips, gross };
 }
 
 /**
  * Amounts the wire format cannot carry (above 999,999,999.99 AED): a
- * payslip gross or net (with reimbursements), a settlement total,
- * or the run gross (reported on the
- * last employee).
+ * payslip gross or net (with reimbursements), or a settlement total.
  */
-function capProblems(ps: ComputedPayslip[], gross: Fils): Problem[] {
+function capProblems(ps: ComputedPayslip[]): Problem[] {
   const out: Problem[] = [];
   for (const p of ps) {
     const s = p.settlement;
@@ -338,10 +387,6 @@ function capProblems(ps: ComputedPayslip[], gross: Fils): Problem[] {
     if (over.length > 0) {
       out.push(problem(p.employeeId, "VALIDATION_FAILED", over));
     }
-  }
-  const last = ps.at(-1);
-  if (out.length === 0 && gross > MONEY_MAX_FILS && last !== undefined) {
-    out.push(problem(last.employeeId, "VALIDATION_FAILED", ["runGross"]));
   }
   return out;
 }

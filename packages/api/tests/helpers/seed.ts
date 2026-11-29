@@ -7,6 +7,8 @@ import {
   type Clock,
 } from "./test-app";
 import type { App } from "../../src/http/context";
+import type { AppDeps } from "../../src/deps";
+import { seedAttendance } from "./seed-attendance";
 
 export { IBAN_SENTINEL, SALARY_SENTINEL };
 
@@ -57,7 +59,7 @@ export interface Seeded {
     outsider: string };
 }
 
-type Ctx = { app: App; clock: Clock };
+type Ctx = { app: App; clock: Clock; deps: AppDeps };
 
 export function salaryOf(amount: string) {
   return { components: [
@@ -114,10 +116,20 @@ export function addOwner(ctx: Ctx, s: Seeded): Promise<SeedUser> {
 }
 
 /** POST /v1/pay-runs with an idempotency key. */
-export function postRun(ctx: Ctx, who: SeedUser, s: Seeded, key: string,
-  body: unknown) {
+export async function postRun(ctx: Ctx, who: SeedUser, s: Seeded,
+  key: string, body: unknown) {
+  // Time comes from attendance records: every person has an approved one.
+  const period = (body as { period?: { year: number; month: number } })
+    .period;
+  if (period !== undefined) {
+    await seedAttendance(ctx.deps, s.companyId, period, who.userId);
+  }
+  // Tests make months in any order; the order rule has its own test.
+  const sent = typeof body === "object" && body !== null &&
+    !("allowEarlierPeriod" in body) ? { ...body, allowEarlierPeriod: true }
+    : body;
   return call(ctx.app, who.token, s.companyId, "POST", "/v1/pay-runs",
-    body, { "idempotency-key": key });
+    sent, { "idempotency-key": key });
 }
 
 export const march = { period: { year: 2026, month: 3 }, entries: [] };

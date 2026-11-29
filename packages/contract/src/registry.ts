@@ -15,6 +15,7 @@ import { TENANT_SCHEMAS } from "./registry-tenant";
 import * as leave from "./leave";
 import * as lists from "./lists";
 import * as payroll from "./payroll";
+import * as absence from "./payroll-absence";
 import * as chain from "./payroll-chain";
 import * as corrections from "./payroll-corrections";
 import * as records from "./payroll-records";
@@ -50,6 +51,8 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...pick(trace, ["TraceRule", "TraceLine"]),
   ...pick(payroll, ["PayRunEntry", "PayRunCreate", "PayRunProblem",
     "PayRun", "PayslipLine", "Settlement", "Payslip"]),
+  ...pick(absence, ["AbsenceDecisionInput", "AbsenceDecision",
+    "UnexplainedAbsenceList"]),
   ...pick(corrections, ["AccountCorrection", "AccountCorrectionList"]),
   ...pick(policy, ["PayrollPolicyInput", "PayrollPolicy"]),
   ...pick(chain, ["PayRunChainInput", "PayRunChain", "PayRunApprovalChain"]),
