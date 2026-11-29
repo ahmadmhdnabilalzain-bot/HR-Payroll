@@ -1,9 +1,11 @@
 import { Hono, type MiddlewareHandler } from "hono";
+import { routePath } from "hono/route";
 import type { AppDeps } from "./deps";
 import type { App, Env } from "./http/context";
 import { ApiError, toErrorResponse } from "./http/errors";
 import { defaultBodyLimit } from "./http/body-limit";
 import { logRequest } from "./http/log";
+import { reportServerError } from "@payroll/monitor/node";
 import { securityHeaders } from "./http/security-headers";
 import { registerAuthRoutes } from "./routes/auth";
 import { registerCompanyRoutes } from "./routes/company";
@@ -58,8 +60,12 @@ export function createApp(deps: AppDeps, opts: ExpenseAppOpts = {}): App {
   app.use("*", defaultBodyLimit());
   app.onError((err, c) => {
     const r = toErrorResponse(err, c.get("requestId"));
-    if (r.status >= 500) deps.log({ requestId: c.get("requestId"),
-      ...internalLine(err) });
+    if (r.status >= 500) {
+      deps.log({ requestId: c.get("requestId"), ...internalLine(err) });
+      reportServerError(err, { requestId: c.get("requestId"),
+        route: routePath(c, -1), routeId: c.get("routeId"),
+        userId: c.get("userId") });
+    }
     const wait = (err as { retryAfterSeconds?: unknown }).retryAfterSeconds;
     if (typeof wait === "number") c.header("Retry-After", String(wait));
     return c.json(r.body, r.status as 500);

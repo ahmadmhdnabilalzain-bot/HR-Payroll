@@ -1,0 +1,86 @@
+/**
+ * Uptime-monitor routes: `GET /healthz` (the process is up) and
+ * `GET /readyz` (the database answers). No sign-in, no company data.
+ *
+ * They are outside the contract table on purpose: the contract lists
+ * the product API, and the conformance test requires exactly that list.
+ * `withHealth` answers these two paths first and passes everything else
+ * to the app untouched, so no existing route, body limit or rate rule
+ * changes.
+ *
+ * Rate rule: /healthz does no work. /readyz asks the database at most
+ * once every five seconds whatever the call rate (the answer is
+ * cached), so a flood of calls cannot become a flood of queries. Both
+ * answer only `ok` or `fail` and the build sha.
+ */
+import { Hono } from "hono";
+import type { Db } from "../db/db";
+import { securityHeaders } from "../http/security-headers";
+
+export const READY_CACHE_MS = 5000;
+const READY_TIMEOUT_MS = 2000;
+const SHA = /^[0-9a-f]{7,40}$/u;
+
+type Source = Readonly<Record<string, string | undefined>>;
+
+/** The git sha this build came from, or "unknown". */
+export function buildSha(env: Source): string {
+  for (const k of ["BUILD_SHA", "GIT_SHA", "RENDER_GIT_COMMIT",
+    "SOURCE_COMMIT"]) {
+    const v = (env[k] ?? "").trim().toLowerCase();
+    if (SHA.test(v)) return v;
+  }
+  return "unknown";
+}
+
+export interface HealthOpts {
+  db: Db;
+  build: string;
+  now: () => number;
+}
+
+async function pingDb(db: Db): Promise<boolean> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const limit = new Promise<boolean>((resolve) => {
+    timer = setTimeout(() => resolve(false), READY_TIMEOUT_MS);
+  });
+  try {
+    const ask = db.query("select 1 as ok").then(() => true,
+      () => false);
+    return await Promise.race([ask, limit]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export function healthApp(h: HealthOpts): Hono {
+  const app = new Hono();
+  let cached: { at: number; ok: boolean } | null = null;
+  app.use("*", securityHeaders());
+  app.get("/healthz", (c) => c.json({ status: "ok", build: h.build }));
+  app.get("/readyz", async (c) => {
+    const t = h.now();
+    if (cached === null || t - cached.at >= READY_CACHE_MS ||
+      t < cached.at) {
+      cached = { at: t, ok: await pingDb(h.db) };
+    }
+    return c.json({ status: cached.ok ? "ok" : "fail", build: h.build },
+      cached.ok ? 200 : 503);
+  });
+  return app;
+}
+
+type Fetch = (req: Request) => Response | Promise<Response>;
+
+/** A fetch handler that answers the health paths and defers the rest. */
+export function withHealth(inner: { fetch: Fetch }, h: HealthOpts):
+  { fetch: Fetch } {
+  const health = healthApp(h);
+  return {
+    fetch: (req) => {
+      const path = new URL(req.url).pathname;
+      return path === "/healthz" || path === "/readyz"
+        ? health.fetch(req) : inner.fetch(req);
+    },
+  };
+}

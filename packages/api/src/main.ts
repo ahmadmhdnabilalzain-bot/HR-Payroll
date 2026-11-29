@@ -27,6 +27,8 @@ import type { Db } from "./db/db";
 import { purgeAllCompanies } from "./db/wfh-purge-all";
 import { sweepUnclaimedFiles } from "./db/files-sweep";
 import { fsBlobStore } from "./storage/fs-blob";
+import { initServerMonitor } from "@payroll/monitor/node";
+import { buildSha, withHealth } from "./monitor/health";
 
 async function runMigrations(cfg: Config): Promise<void> {
   const owner = await openPg(cfg.migrateUrl, { max: 1 });
@@ -106,7 +108,10 @@ async function main(argv: string[]): Promise<void> {
     { channels: buildChannelPorts(cfg), pdf,
       trustProxyHops: cfg.trustProxyHops,
       signupEnabled: cfg.signupEnabled }));
-  const server = serve({ fetch: app.fetch, port: cfg.port });
+  const build = buildSha(process.env);
+  initServerMonitor({ MONITOR_RELEASE: build, ...process.env });
+  const served = withHealth(app, { db, build, now: () => Date.now() });
+  const server = serve({ fetch: served.fetch, port: cfg.port });
   const stop = () => {
     server.close();
     void pdf.close().finally(() => process.exit(0));

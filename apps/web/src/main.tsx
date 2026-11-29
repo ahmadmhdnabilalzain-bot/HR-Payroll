@@ -17,12 +17,14 @@ import { DemoProvider } from "./demo/state";
 import { LocaleProvider } from "./i18n/LocaleProvider";
 import { ThemeProvider } from "./theme/ThemeProvider";
 import { ToastProvider } from "./ui/Toast";
+import { startMonitor } from "./monitor/init";
 
 /*
  * The client demo runs entirely in the browser: fictional data from
  * `@payroll/demo-data`, no network calls, nothing saved. The API
  * client groundwork (src/api) stays for the real product.
  */
+void startMonitor();
 const [source] = await Promise.all([loadDemoSource(), loadRunSource()]);
 
 const root = document.getElementById("root");
