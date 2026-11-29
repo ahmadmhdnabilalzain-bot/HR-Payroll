@@ -142,7 +142,10 @@ describe("the no-show story: message, record sick leave, proof", () => {
 
   it("an unauthorised absence costs exactly the engine's day", () => {
     const fx = absenceFxIfLoaded()!;
-    const s = rec(noon(), "unauthorised", "No word, phone off");
+    // The company's policy switches the pay effect on (24cg).
+    const on = step(noon(), { type: "hrf-paypolicy", by: "x", on: TODAY,
+      noAccountPolicy: "hold", cutoffDay: null, payUnjustified: true });
+    const s = rec(on, "unauthorised", "No word, phone off");
     const row = payImpact(fx, d, s).rows.find((r) =>
       r.employeeId === NO_SHOW)!;
     expect(row.reasons.map((r) => r.code)).toContain("unauthorised");

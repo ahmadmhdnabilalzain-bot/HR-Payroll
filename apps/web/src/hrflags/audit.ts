@@ -17,7 +17,8 @@ export const flagsAudit = (): AuditDef => audit<FlagsAction>(TYPES,
       case "hrf-paypolicy": return c.make("pay.pay-policy", "setup",
         { kind: "setting", id: "pay-policy", label: "Pay settings" },
         `${c.who} saved version ${c.s.payPolicy.length + 1} of the pay ` +
-        "settings (payment account policy and cut-off day).");
+        "settings (payment account policy, cut-off day and what " +
+        "changes pay).");
       case "hrf-short-reason": return c.make("time.short-reason", "time",
         emp(a.employeeId), `${c.who} wrote to HR about ${a.date} ` +
         "(below the standard hours).");

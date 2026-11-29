@@ -30,6 +30,13 @@ export const flags = {
   accountPolicyLede: "The person is always shown as a stop item until " +
     "the account is fixed. This setting says what the pay run does " +
     "with them meanwhile.",
+  payTitle: "What changes pay",
+  payUnjust: "Count an unjustified absence as unpaid",
+  payUnjustHelp: "Off by default. An unjustified absence is a red flag " +
+    "for HR and costs no pay until this company's policy says so. " +
+    "Extra hours, a half day and hours below the standard are flags " +
+    "only: no pay figure reads them. A person with no payment account " +
+    "is always held out of the {salaryFile}.",
   cutoffLabel: "Cut-off day for entries that affect pay",
   cutoffNone: "None: after the pay is worked out",
   cutoffHelp: "A claim, correction, loan, fine, bonus or reimbursement " +
@@ -41,8 +48,8 @@ export const flags = {
   nowNext: "Today an entry goes into {month}'s payroll.",
   save: "Save settings",
   saved: "Pay settings saved as a new version.",
-  noVersion: "No version saved yet. The defaults apply: hold, and no " +
-    "cut-off day.",
+  noVersion: "No version saved yet. The defaults apply: hold, no " +
+    "cut-off day, and no pay effect from flags.",
   version: "Version {n}, saved on {on}.",
   attTitle: "Attendance and absence numbers",
   attStd: "Standard working day",

@@ -300,7 +300,8 @@ describe("an absence nobody justified", () => {
     });
   it("the policy number reaches the reason text, never the amount", () => {
     const fx = absenceFxIfLoaded()!;
-    const s0 = noon();
+    const s0 = run(noon(), { type: "hrf-paypolicy", by: "x", on: TODAY,
+      noAccountPolicy: "hold", cutoffDay: null, payUnjustified: true });
     const rec = run(s0, { type: "absence-record", draft: recordDraft(d, s0,
       { employeeId: NO_SHOW, kind: "unauthorised", startDate: TODAY,
         endDate: TODAY, reason: "No word", fromNoShow: true }) });
@@ -340,7 +341,7 @@ describe("the cut-off day", () => {
       expect(goesInto(d, as("hr"))).toMatchObject({ into: "next",
         why: "calculated", month: "2026-11", runMonth: "2026-10" });
       expect(payPolicyOf(INITIAL)).toEqual({ noAccountPolicy: "hold",
-        cutoffDay: null });
+        cutoffDay: null, payUnjustified: false });
     });
   it("a cut-off day is a versioned setting and changes the sentence",
     () => {

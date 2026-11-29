@@ -110,8 +110,9 @@ export const absence = {
   fHalfMin: "Fewest hours that count as a half day",
   fUnjust: "Days of pay for each unjustified absent day",
   justifyTitle: "Record a justification",
-  justifyLede: "An unauthorised absence stays unpaid and red beside the " +
-    "name until HR records what it was.",
+  justifyLede: "An unauthorised absence stays red beside the name " +
+    "until HR records what it was. It costs pay only if the company's " +
+    "policy says so.",
   justifyKind: "It was",
   justifyText: "Justification (HR only)",
   justifySave: "Record justification",

@@ -22,7 +22,8 @@ export function usePayImpact(): PayImpact {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [fx, data, state.absences, state.absenceMarks, state.absenceSettings,
       state.absencePolicy, state.clockNow, state.clockEvents,
-      state.salaryHolds, state.requests, state.decided, state.ibans]);
+      state.salaryHolds, state.payPolicy, state.requests, state.decided,
+      state.ibans]);
 }
 
 const WORD: Record<ReasonCode, Parameters<T>[0]> = {
