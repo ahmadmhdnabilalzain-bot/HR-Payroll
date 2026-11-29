@@ -134,15 +134,15 @@ test("hr-home-is-a-priority-board-in-urgency-order", async ({ page }) => {
     .getByRole("article");
   await expect(tiles).toHaveCount(12);
   await expect(tiles.first().getByRole("heading"))
-    .toHaveText("Letters to sign");
+    .toHaveText("Expiring documents");
   await expect(tiles.first().getByText("Needs action")).toBeVisible();
-  await expect(board.getByText("Jose Reyes: Residence visa, in 12 days"))
+  await expect(board.getByText("Maria Santos: Passport, expired"))
     .toBeVisible();
   // The scripted figures stay as they were.
   await expect(page.getByText("2 items block sign-off")).toBeVisible();
   await tiles.filter({ hasText: "Expiring documents" })
     .getByRole("link", { name: "Expiring documents", exact: true }).click();
-  await expect(page).toHaveURL(/#\/reports\/documents/);
+  await expect(page).toHaveURL(/#\/people\/papers\/expiring/);
 });
 
 test("gm-board-leads-with-decisions-and-hr-handles-the-rest",

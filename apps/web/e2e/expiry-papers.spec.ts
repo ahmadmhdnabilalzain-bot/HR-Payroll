@@ -13,7 +13,7 @@ const fits = async (page: Page) => expect(await page.evaluate(() =>
     document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 
 async function asRole(page: Page, name: string): Promise<void> {
-  await page.getByRole("button", { name: /Viewing as/ }).click();
+  await page.getByRole("button", { name: /Signed in as/ }).click();
   await page.getByRole("menuitemradio", { name }).click();
 }
 
