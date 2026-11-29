@@ -70,13 +70,16 @@ export interface SnapshotInputs {
   /** Unpaid leave over the service, counted from records; null when a
    * half day makes the count a person's call. */
   serviceUnpaidLeaveDays: number | null;
+  /** Scheduled work days with no record and no leave: never deducted,
+   * said on the payslip. */
+  unrecordedDays: number;
   missing: string[];
 }
 
 export const EMPTY_INPUTS: SnapshotInputs = {
   terms: null, absences: [], overtime: [], restDayWork: [],
   sickDaysUsedBefore: 0, maternityDaysUsedBefore: 0, deductions: [],
-  loans: [], serviceUnpaidLeaveDays: 0, missing: [],
+  loans: [], serviceUnpaidLeaveDays: 0, unrecordedDays: 0, missing: [],
 };
 
 export interface SnapshotEmployee {

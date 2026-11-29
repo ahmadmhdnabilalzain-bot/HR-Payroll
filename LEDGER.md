@@ -2956,6 +2956,26 @@ advisor check. Migration 2030 (finance may hold 2021 to 2023).
   the demo's. Leaver: gratuity equals the demo's (173,928.08); leave pay
   and total differ (see the report: 19 whole days entered against the
   demo's 18.71, total 191,978.08 against 191,702.27).
+- CONDITION ON GO-LIVE (finance code, not changed here): the pay-run
+  journal. `ledger/payroll-events.ts` builds each payslip's terms from
+  gross lines and `salaryNet` only. Run through the posting rule
+  (`tests/pay-journal.test.ts`): a run with no deduction and no held payee
+  balances; a held payee balances but credits 2110, not 2115; a run with
+  a deduction, and the golden run, are refused as unbalanced. Finance
+  must read `deductions`, `totalDeductions` and `heldFromFile` from the
+  payslip (terms `deduction.*`, `net.held` already exist in the rules).
+- Also for sign-off: the nationals' pension wording in the engine drops
+  the place name (tenant-words ratchet), so it differs from the demo's;
+  back pay is an entered one-off here but derived in the demo (same
+  figure, different method); the 19 unused days in the golden are an
+  entry, not a rule; a draft made before this build must be voided (its
+  hash moves); late and early-leave minutes and unrecorded days are not
+  deducted (counted on the payslip); a held payee reaches a file only
+  through the 24ac correction before a file exists.
+- Policy (owner ruling 2): `payroll_policy_versions`, overtime minimum
+  and rounding, defaults change nothing; the engine's other parameters
+  are sourced rule-pack values, listed in spec section 9. The approval
+  chain (owner ruling 3) is a design in spec section 10, not built.
 - Not done: the approval chain (spec section 10, next task); pay
   correction after approval (section 7); the finance journal for a run
   with deductions or a held payee does not balance until

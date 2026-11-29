@@ -133,7 +133,17 @@ const payDeduction = {
   cancelledAt: null,
 };
 
+const payrollPolicy = {
+  overtimeMinMinutes: 0,
+  overtimeRoundMinutes: 1,
+  overtimeRounding: "nearest",
+  version: 0,
+  setBy: null,
+  setAt: null,
+};
+
 export const PAY_EXAMPLES: Record<string, unknown> = {
+  PayrollPolicy: payrollPolicy,
   PayTerms: payTerms,
   PayDeduction: payDeduction,
   PayDeductionList: { items: [payDeduction] },

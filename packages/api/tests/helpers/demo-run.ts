@@ -44,7 +44,8 @@ export function inputsOfDemo(e: DemoEmployee) {
   sickDaysUsedBefore: 0, maternityDaysUsedBefore: 0,
   deductions: [],
   loans: i.loans.map((l) => ({ id: `loan-${l.ref}`, ...l })),
-  serviceUnpaidLeaveDays: 0, missing: [] as string[] };
+  serviceUnpaidLeaveDays: 0, unrecordedDays: 0,
+  missing: [] as string[] };
 }
 
 export function snapshotEmployee(e: DemoEmployee): SnapshotEmployee {

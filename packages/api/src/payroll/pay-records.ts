@@ -5,7 +5,12 @@ import type {
   PayTerms,
   PayTermsUpdate,
 } from "@payroll/contract";
-import { fils } from "@payroll/engine";
+import {
+  DEFAULT_PAYROLL_PACKS,
+  fils,
+  loadPayrollParams,
+  selectPack,
+} from "@payroll/engine";
 import { appendAudit } from "../audit/audit";
 import type { Db } from "../db/db";
 import { parseAed, toMoney } from "../db/money";
@@ -52,6 +57,15 @@ export async function putPayTerms(ctx: ReqCtx<PayTermsUpdate, unknown,
   const { tx, body } = ctx;
   const c = co(ctx);
   await requireEmployee(tx, c, ctx.params.id);
+  // The engine's own ceiling on a normal day, so a value it would
+  // refuse at the run is refused here, where it is entered.
+  const max = loadPayrollParams(selectPack(DEFAULT_PAYROLL_PACKS.payroll,
+    ctx.deps.now().toISOString().slice(0, 10)), undefined)
+    .maxNormalHoursPerDay.v;
+  if (BigInt(body.normalHoursPerDay) > max) {
+    throw new ApiError("VALIDATION_FAILED", "normal hours a day are " +
+      `above the rule's limit of ${max}`, { field: "normalHoursPerDay" });
+  }
   const [before] = await tx.query<TermsRow>(TERMS, [c, ctx.params.id]);
   const at = ctx.deps.now().toISOString();
   await tx.query(

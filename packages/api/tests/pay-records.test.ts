@@ -63,6 +63,10 @@ describe("pay records, policy and the computed run", () => {
       x.action === "employee.pay-terms.updated")!;
     expect(ev.data.changed).toEqual(["probationEndDate",
       "normalHoursPerDay", "shiftWorker"]);
+    // Above the engine's own ceiling on a normal day: refused here.
+    expect((await as(s.hr, "PUT", `/v1/employees/${e}/pay-terms`,
+      { probationEndDate: null, normalHoursPerDay: 9,
+        shiftWorker: false })).status).toBe(400);
     expect((await as(s.hr, "PUT", `/v1/employees/${e}/pay-terms`,
       { probationEndDate: null, normalHoursPerDay: 99,
         shiftWorker: false })).status).toBe(400);
@@ -183,6 +187,72 @@ describe("pay records, policy and the computed run", () => {
     expect(f.status, f.text).toBe(201);
     expect(f.body.total).toBe(run.body.net);
   });
+});
+
+describe("a held payee (no account on file)", () => {
+  it("is computed and held; a correction before the file puts them in " +
+    "it; after the file there is no route", async () => {
+    const ctx = await makeApp({ start: "2026-03-31T15:00:00.000Z" });
+    const s = await seedCompany(ctx, "held");
+    const owner2 = await addOwner(ctx, s);
+    const as = (u: SeedUser, method: string, path: string, body?: unknown) =>
+      call(ctx.app, u.token, s.companyId, method, path, body);
+    const h = await as(s.owner, "POST", "/v1/employees", { number: "H-1",
+      fullName: "Held", jobTitle: "Clerk", nationality: "IN",
+      workerClass: "expat-full-time", joiningDate: "2019-01-01",
+      labourPersonId: "77000000000009" });
+    await as(s.owner, "PUT", `/v1/employees/${h.body.id}/salary`,
+      { components: [{ code: "basic", label: "Basic", labelAr: null,
+        amount: "2500.00", sifBucket: "fixed" }] });
+    const run = await postRun(ctx, s.hr, s, "held-1", { period:
+      { year: 2026, month: 3 }, entries: [] });
+    expect(run.status, run.text).toBe(201);
+    expect(run.body).toMatchObject({ heldPayees: 1, heldNet: "2500.00" });
+    expect((await as(owner2, "POST",
+      `/v1/pay-runs/${run.body.id}/approve`)).status).toBe(200);
+    await as(s.owner, "PATCH", "/v1/company", { wps: WPS });
+    // The person who wrote the account may not ask for or sign off its
+    // correction (24ac): the owner writes, HR asks, the second owner signs.
+    await as(s.owner, "PUT", `/v1/employees/${h.body.id}/bank`,
+      { routingCode: "803320101", iban: "AE070331234567890123456" });
+    const ask = await as(s.hr, "POST",
+      `/v1/pay-runs/${run.body.id}/account-corrections`);
+    expect(ask.status, ask.text).toBe(201);
+    expect((await as(owner2, "POST",
+      `/v1/account-corrections/${ask.body.id}/sign-off`)).status)
+      .toBe(200);
+    const f = await as(s.hr, "POST", `/v1/pay-runs/${run.body.id}/sif`);
+    expect(f.status, f.text).toBe(201);
+    expect(f.body.total).toBe(run.body.net);
+    // Once a usable file exists the run has no route for a later account.
+    const again = await as(s.hr, "POST",
+      `/v1/pay-runs/${run.body.id}/account-corrections`);
+    expect(again.body.error.code).toBe("CORRECTION_FILE_ISSUED");
+  });
+
+  it("a file made while the payee is held leaves their net out",
+    async () => {
+      const ctx = await makeApp({ start: "2026-03-31T15:00:00.000Z" });
+      const s = await seedCompany(ctx, "held2");
+      const owner2 = await addOwner(ctx, s);
+      const as = (u: SeedUser, m: string, p: string, b?: unknown) =>
+        call(ctx.app, u.token, s.companyId, m, p, b);
+      const h = await as(s.owner, "POST", "/v1/employees", { number: "H-2",
+        fullName: "Held", jobTitle: "Clerk", nationality: "IN",
+        workerClass: "expat-full-time", joiningDate: "2019-01-01",
+        labourPersonId: "77000000000008" });
+      await as(s.owner, "PUT", `/v1/employees/${h.body.id}/salary`,
+        { components: [{ code: "basic", label: "Basic", labelAr: null,
+          amount: "2500.00", sifBucket: "fixed" }] });
+      const run = await postRun(ctx, s.hr, s, "held-2", { period:
+        { year: 2026, month: 3 }, entries: [] });
+      await as(owner2, "POST", `/v1/pay-runs/${run.body.id}/approve`);
+      await as(s.owner, "PATCH", "/v1/company", { wps: WPS });
+      const f = await as(s.hr, "POST", `/v1/pay-runs/${run.body.id}/sif`);
+      expect(f.status, f.text).toBe(201);
+      expect(Number(f.body.total) * 100).toBe(
+        Number(run.body.net) * 100 - 250000);
+    });
 });
 
 describe("driftOf", () => {

@@ -192,6 +192,9 @@ export async function loadRunInputs(tx: Db, deps: HandlerDeps,
       serviceUnpaidLeaveDays: p.lastWorkingDate !== null &&
         p.lastWorkingDate >= first && p.lastWorkingDate <= last
         ? await serviceUnpaid(tx, companyId, p, kinds) : 0,
+      unrecordedDays: timeInputs === "timesheets"
+        ? time.flagsNotDeducted.filter((f) => f.employeeId === p.id).length
+        : 0,
       missing: [...new Set(missing)] });
   }
   return { byEmployee, timeInputs };

@@ -28,7 +28,10 @@ This changes the 24ac ruling "refuse, not flag" for the missing case
 only: a missing labour id, and an account that fails the check, are
 refused as before. A held payee has a route to a file: 24ac's
 correction covers a payee with no approved account (the `blocked` rule),
-and a signed-off account puts them into the next file. The salary file pays
+and a signed-off account puts them into the next file. This holds
+only before a usable file exists: after that 24ac refuses a correction
+(`CORRECTION_FILE_ISSUED`) and the held pay is paid outside the
+product. A test pins both. Named residual. The salary file pays
 net: deductions come off the buckets in the engine's order (the same
 adapter as `payslipToSifEmployee`, tested equal).
 
@@ -38,7 +41,7 @@ adapter as `payslipToSifEmployee`, tested equal).
 |---|---|---|
 | name, worker class, joining and last working date | `employees` | cannot be missing |
 | basic and allowances (monthly) | `employees.salary_enc` (salary version) | `SALARY_MISSING` |
-| probation end date, normal hours a day, shift worker | new `employee_pay_terms` | named only if the person has sick days (probation) or overtime or rest-day work (hours, shift): `VALIDATION_FAILED` missing `payTerms` |
+| probation end date, normal hours a day, shift worker | new `employee_pay_terms` | named only if the person has sick days (probation) or overtime or rest-day work (hours, shift): `VALIDATION_FAILED` missing `payTerms.probationEndDate` or `payTerms.normalHoursPerDay` |
 | unpaid, sick and maternity days in the month | approved leave (`leave_request_dates`, kind from `leave_policies.payroll_kind`) | none: zero days is a fact. A half-day absence is a named problem (3.3), never a whole day |
 | sick days used earlier this year, maternity run before | `loadPayInputSource` (existing) | none |
 | overtime, night overtime, rest-day and holiday work | approved timesheets with overtime decisions (existing Plan 9 `buildPayInputs`) | see 3.1 |
@@ -64,8 +67,8 @@ for the month, every in-period person needs an approved one:
 `VALIDATION_FAILED` missing `timesheet` for each person without, with
 the list and count in the 422 body. A timesheet that is not approved is
 named the same way. Nothing is assumed to be zero once a month is in
-use. Decision for the advisor: is the "none exists" branch acceptable,
-or should it refuse too?
+use. Decision taken (advisor agreed): the "none exists" branch stands,
+said on the run and each payslip, and flagged in 24av for the owner.
 
 ### 3.2 Leaver settlement
 
@@ -156,8 +159,10 @@ deduction). Stated as a residual, not hidden.
 
 - Golden: the demo company's records loaded into the test database; the
   API run must give net 933,730.94, gross 938,680.94, file 908,430.94
-  with 25,300.00 held, leaver settlement 191,702.27. Differences are
-  explained, not forced.
+  with 25,300.00 held. The leaver: gratuity equals the demo's
+  (173,928.08); leave pay is 18,050.00 for 19 whole days entered
+  against the demo's 17,774.19 for 18.71 days, so the total is
+  191,978.08 against 191,702.27 (section 3.2). Explained, not forced.
 - Property tests (fast-check): sum of lines = total; net = gross -
   deductions and never below the rule; held amounts excluded from the
   file total; rounding once per line; same input twice gives equal
@@ -186,6 +191,12 @@ What the engine takes as parameters and what it hard-codes (checked in
 | rounding of overtime minutes | not in the engine (minutes are exact) | policy: added in the API, default none |
 | absence | whole days only, no minute rule | not applicable; a half day is a named problem |
 | money rounding (half up, once per line) | pack param `roundingMode` | sourced; not exposed |
+
+Not in pay today, said so rather than hidden: late and early-leave
+minutes (timesheets carry them; nothing deducts them), and scheduled
+days with no record and no leave (`flagsNotDeducted`; counted on the
+payslip's `notComputed` as "N scheduled day(s) ... not deducted", never
+deducted). A deduction rule for them is a policy decision for the owner.
 
 No engine default moved: the golden figures are unchanged with the
 default policy.

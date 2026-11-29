@@ -24,6 +24,14 @@ const demo = buildDemoCompany();
 const money = (n: bigint) => toMoney(fils(n));
 const TODAY = "2026-10-27";
 
+/** An IBAN with the right mod 97 check digits for its body. */
+function withCheckDigits(iban: string): string {
+  const body = iban.slice(4);
+  const n = BigInt(`${body}1014`.replace(/[A-Z]/g, (c) =>
+    String(c.charCodeAt(0) - 55)) + "00");
+  return `AE${String(98n - (n % 97n)).padStart(2, "0")}${body}`;
+}
+
 describe("golden (database): the API pay run on the demo company", () => {
   let ctx: Awaited<ReturnType<typeof makeApp>>;
   let owner: SeedUser;
@@ -220,11 +228,11 @@ describe("golden (database): the API pay run on the demo company", () => {
     expect((await as(hr, "POST", `/v1/pay-runs/${runId}/void`)).status)
       .toBe(200);
     const typo = demo.employees.find((e) => e.cases.includes("iban-typo"))!;
-    const fixed = demo.employees.find((e) => e.iban !== null &&
-      !e.cases.includes("iban-typo"))!;
+    // The same account body with its check digits put right (the demo's
+    // own fix is a corrected number, not another person's account).
     await inTx((tx) => saveBank(tx, ctx.deps, company, api.get(typo.id)!,
-      { routingCode: typo.routingCode, iban: fixed.iban!.value }));
-    // A second person's account must differ: use the demo's own fix.
+      { routingCode: typo.routingCode, iban: withCheckDigits(
+        typo.iban!.value) }));
     const r = await as(hr, "POST", "/v1/pay-runs", body(),
       { "idempotency-key": "oct-2" });
     expect(r.status, r.text).toBe(201);

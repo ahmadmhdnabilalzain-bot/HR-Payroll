@@ -203,9 +203,12 @@ function payslipOf(e: SnapshotEmployee, x: PayRunEntry, p: Period,
   x.unusedLeaveDays!) : null;
   const noTimesheets = (s.timeInputs ?? "none-recorded") ===
     "none-recorded" ? [NO_TIMESHEETS_NOTE] : [];
+  const unrecorded = inp.unrecordedDays > 0
+    ? [`${inp.unrecordedDays} scheduled day(s) with no record and no ` +
+      "leave: not deducted"] : [];
   return { employeeId: e.employeeId, employeeName: e.name, period: p,
     lines: m.lines, gross, net, notComputed: [...m.v.notComputed,
-      ...noTimesheets],
+      ...noTimesheets, ...unrecorded],
     settlement, trace: m.trace, reimbursements: [],
     reimbursementTotal: fils(0n), salaryNet: net,
     reimbursementNote: null, deductions: m.deductions,

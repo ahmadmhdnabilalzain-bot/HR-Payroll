@@ -80,6 +80,23 @@ async function seedPay(admin: Db, c: string, emp: string): Promise<void> {
        requested_by, requested_at, details_enc, employee_count,
        still_blocked) VALUES ($1, $2, $3, 'requested', $4, $5, 'x', 1, 0)`,
     [rowId(c, "b4"), c, run, emp, AT]);
+  await admin.query(
+    `INSERT INTO employee_pay_terms (company_id, employee_id,
+       normal_hours_per_day, shift_worker, updated_by, updated_at)
+     VALUES ($1, $2, 8, false, $2, $3)`, [c, emp, AT]);
+  await admin.query(
+    `INSERT INTO pay_deductions (id, company_id, employee_id, kind, ref,
+       amount_fils, instalment_fils, consent_on_file, status, created_by,
+       created_at) VALUES ($1, $2, $3, 'loan', 'LN-1', 100000, 10000, true,
+       'open', $3, $4)`, [rowId(c, "b5"), c, emp, AT]);
+  await admin.query(
+    `INSERT INTO pay_deduction_takes (company_id, deduction_id, pay_run_id,
+       taken_fils) VALUES ($1, $2, $3, 10000)`, [c, rowId(c, "b5"), run]);
+  await admin.query(
+    `INSERT INTO payroll_policy_versions (company_id, version,
+       overtime_min_minutes, overtime_round_minutes, overtime_rounding,
+       set_by, set_at) VALUES ($1, 1, 30, 15, 'down', $2, $3)`,
+    [c, emp, AT]);
 }
 
 async function seedTime(admin: Db, c: string, emp: string): Promise<void> {
