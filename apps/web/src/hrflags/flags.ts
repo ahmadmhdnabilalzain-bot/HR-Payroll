@@ -86,20 +86,25 @@ export function shortDaysOf(d: DemoData, s: DemoState): Map<string,
       decided: note?.decision?.status === "not-justified" };
     out.set(id, [...(out.get(id) ?? []), row]);
   };
+  // The clock's own day replaces the seeded one for that person.
+  const live = new Set<string>();
+  for (const e of s.clockEvents) {
+    if (!e.undone) live.add(shortKey(e.employeeId, e.date));
+  }
+  for (const k of live) {
+    const [id = "", date = ""] = k.split("|");
+    const v = dayView(d, s, id, date);
+    // A day still under way is not a shortfall yet.
+    if (v.phase === "done") push(id, date, v.worked);
+  }
   const t = peekTime();
   if (t !== null) {
     for (const x of t.days) {
-      if (x.state === "present") push(x.employeeId, x.date, x.workedMinutes);
+      if (x.state === "present" &&
+        !live.has(shortKey(x.employeeId, x.date))) {
+        push(x.employeeId, x.date, x.workedMinutes);
+      }
     }
-  }
-  for (const e of s.clockEvents) {
-    if (e.undone) continue;
-    const k = `c|${e.employeeId}|${e.date}`;
-    if (seen.has(k)) continue;
-    seen.add(k);
-    const v = dayView(d, s, e.employeeId, e.date);
-    // A day still under way is not a shortfall yet.
-    if (v.phase === "done") push(e.employeeId, e.date, v.worked);
   }
   for (const rows of out.values()) rows.sort((a, b) =>
     a.date.localeCompare(b.date));
