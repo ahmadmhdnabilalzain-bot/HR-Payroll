@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {
   CLEARANCE_WORD,
+  kindWord,
   mayDispatch,
   SITES,
   settingValue,
@@ -94,8 +95,8 @@ function SitePage(p: { site: Site }) {
       <Strip items={[["Cleared", n("cleared")], ["With a warning",
         n("warn")], ["Not cleared", n("blocked")]]} />
       <Block id="site-need" title="This site asks for">
-        <p className={s.muted}>{p.site.requires.map((k) =>
-          k.replace(/-/g, " ")).join(", ")}.</p>
+        <p className={s.muted}>{p.site.requires.map(kindWord)
+          .join(", ")}.</p>
       </Block>
       <Block id="site-list" title="Who may go">
         <ul className={s.list}>

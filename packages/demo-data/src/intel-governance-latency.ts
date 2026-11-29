@@ -52,16 +52,16 @@ const ROLES_OF: Record<LatencyKind, readonly LatencyRole[]> = {
   leave: ["line-manager", "hr"], expense: ["line-manager", "hr", "gm"],
   hire: ["hr", "gm"], iban: ["hr", "gm"] };
 
-/** The sample history: about 270 decided requests over 90 days. */
+/** The sample history: decided requests over 90 days (a demo sample). */
 export function sampleLatency(c: DemoCompany): LatencyRecord[] {
   const rnd = lcg(2026);
   const out: LatencyRecord[] = [];
   for (const d of c.departments) {
     const size = c.employees.filter((e) => e.departmentId === d.id).length;
     for (const kind of LATENCY_KINDS) {
-      const per = kind === "leave" ? 1.2 : kind === "expense" ? 0.9
-        : kind === "hire" ? 0.25 : 0.2;
-      const n = Math.round(size * per * (0.6 + rnd() * 0.8));
+      const base = { leave: 3, expense: 2, hire: 1.5, iban: 1 }[kind];
+      const per = { leave: 1.5, expense: 1.2, hire: 0.4, iban: 0.3 }[kind];
+      const n = Math.round((base + size * per) * (0.7 + rnd() * 0.6));
       for (let i = 0; i < n; i++) {
         const roles = ROLES_OF[kind];
         const role = roles[Math.floor(rnd() * roles.length)]!;

@@ -54,7 +54,7 @@ export const SITES: readonly Site[] = [
 
 /** Who is assigned where (the read-only roster hook's seed). */
 const ASSIGNED: Record<string, readonly string[]> = {
-  "site-a": ["emp-017", "emp-020", "emp-021", "emp-012", "emp-016"],
+  "site-a": ["emp-017", "emp-020", "emp-021", "emp-031", "emp-016"],
   "site-b": ["emp-018", "emp-029", "emp-005"],
   "site-c": ["emp-016", "emp-025", "emp-031"],
 };

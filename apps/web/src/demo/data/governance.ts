@@ -46,6 +46,7 @@ export {
   effectiveFrom,
   fraudSettings,
   IBAN_SHAPE,
+  kindWord,
   cleanIban,
   ibanValid,
   sampleIban,
