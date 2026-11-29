@@ -4329,3 +4329,24 @@ private when the owner says.
      known.
   5. The Arabic sweep for the screens outside the catalogues after the UI
      work, then un-hiding; the Arabic PDF engine is built now (24bw).
+
+## 24bz. Owner corrections: Arabic is a visible option, one connected system (2026-11-29)
+
+- Arabic is not switched off. It is an option in the top bar, next to
+  light and dark mode, that a person can press at any time. (Earlier
+  entries that say Arabic stays hidden until the end are superseded.)
+  Screens not yet translated stay English until the sweep reaches them;
+  Arabic text stays marked as checked by the advisor method, never as
+  natively reviewed (24u).
+- One system: payroll, ledger and bookkeeping are the same system, no
+  double entry. A paid payroll posts to the ledger through the client's
+  own chart of accounts (the mapping, 24bx); the client states which
+  accounts salaries are paid from.
+- Direct bank payment: NOT built (the salary file is built). When the
+  client's bank is known the owner or Claude gets the bank's file
+  template or API details and the channel is connected. A channel
+  interface with a demo channel is being built so the feature shows in
+  the demo, clearly labelled as a demo channel.
+- Competitor features: the owner wants no feature a competitor lists that
+  we lack. A 100% guarantee cannot be given from public pages: the study
+  states its coverage and is repeated before each client meeting.
