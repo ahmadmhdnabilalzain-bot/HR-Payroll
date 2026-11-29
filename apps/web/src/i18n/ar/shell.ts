@@ -89,6 +89,10 @@ export const shell: ArOf<typeof en> = {
   signInLink: "بعد تسجيل الدخول تُفتح الصفحة التي اتبعت رابطها.",
   signInMain: "أشخاص قصة العرض",
   signInOthers: "موظفون آخرون",
+  signInSeats: "موظفون لديهم مقعد",
+  signInSeatsLede: "كل واحد موظف قائم له مقعد إضافي يفتح ما تحتاجه " +
+    "وظيفته، دون الرواتب.",
+  switchSeat: "عرض تجريبي: التبديل إلى مقعد",
   signInAs: "تسجيل الدخول باسم",
   grade: "الدرجة {grade}",
   signedInAs: "تم تسجيل الدخول باسم {name}",

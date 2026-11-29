@@ -4,6 +4,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { panelOf, routeOf } from "../../nav/registry";
 import { SettingsPage, type SettingsGroup } from "../../ui/templates";
 import { setupSummary } from "./summary";
+import { seatOf } from "../../nav/seats";
 
 /**
  * Setup's first page (`#/setup`): every Setup area the role may open,
@@ -16,7 +17,7 @@ export function SetupHome() {
   const { lang } = useLocale();
   const { data, state } = useDemo();
   const c = { data, state };
-  const groups: SettingsGroup[] = panelOf(state.role, "setup")
+  const groups: SettingsGroup[] = panelOf(seatOf(state), "setup")
     .map(({ group, areas }) => ({ title: group.label[lang],
       items: areas.map((a) => {
         const r = routeOf(a, c);

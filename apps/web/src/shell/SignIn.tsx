@@ -1,8 +1,10 @@
 import { useRef } from "react";
 import { PRODUCT_NAME } from "../brand";
 import { useSignIn } from "../demo/actions";
+import { seatHolders, seatRole } from "../demo/seats";
 import { CHAIRMAN, otherStaff, personaOf, type SignedIn }
   from "../demo/sign-in";
+import { seatWords } from "../nav/seats";
 import { useDemo, type Role } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Avatar } from "../ui/Avatar";
@@ -29,12 +31,13 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
     signIn(who);
     if (who.readOnly !== true) p.onSignedIn(who.role);
   };
-  const card = (id: string, role: Role, who: SignedIn, i: number) => {
+  const card = (id: string, role: Role, who: SignedIn, i: number,
+    word?: string) => {
     const e = data.people.person(id);
     if (e === null) return null;
     return face({ id: e.id, name: e.name[lang], nameEn: e.name.en,
       job: e.role[lang], grade: t("shell.grade", { grade: String(e.grade) }),
-      role: t(ROLE_KEY[role]) }, who, i);
+      role: word ?? t(ROLE_KEY[role]) }, who, i);
   };
   const face = (f: { id: string; name: string; nameEn: string;
     job: string; grade: string | null; role: string }, who: SignedIn,
@@ -59,7 +62,8 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
       </button>
     </li>
   );
-  const staff = otherStaff(data);
+  const staff = otherStaff(data).filter((id) => !(id in seatHolders(data)));
+  const seats = Object.entries(seatHolders(data));
   return (
     <main className={s.page}>
       <div className={s.inner}>
@@ -83,12 +87,20 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
           {staff.map((id, i) => card(id, "employee",
             { role: "employee", meId: id }, ROLES.length + i))}
         </ul>
+        <h2 className={s.head}>{t("shell.signInSeats")}</h2>
+        <p className={s.lede}>{t("shell.signInSeatsLede")}</p>
+        <ul className={s.list}>
+          {seats.map(([id, grants], i) => card(id, seatRole(grants),
+            { role: seatRole(grants), meId: id, grants },
+            ROLES.length + staff.length + i, seatWords(grants, lang)))}
+        </ul>
         <h2 className={s.head}>{t("shell.signInBoard")}</h2>
         <ul className={s.list}>
           {face({ id: CHAIRMAN.word, name: CHAIRMAN.name[lang],
             nameEn: CHAIRMAN.name.en, job: CHAIRMAN.job[lang], grade: null,
             role: t("shell.readOnly") }, { role: "gm", meId: null,
-            readOnly: true }, ROLES.length + staff.length)}
+            readOnly: true, grants: ["chairman_readonly"] },
+            ROLES.length + staff.length + seats.length)}
         </ul>
       </div>
     </main>

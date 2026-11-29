@@ -13,6 +13,7 @@ import {
 } from "./model";
 import { hrefIfOpen, PresenceStatus, PRESENCE, Strip } from "./parts";
 import s from "./ops.module.css";
+import { seatOf } from "../nav/seats";
 
 const ORDER: Presence[] = ["present", "late", "absent", "leave", "remote"];
 const EXC: Record<ExceptionKind, string> = { late: "Late",
@@ -79,7 +80,7 @@ export function AttendanceToday() {
           : (
             <ul className={s.list}>
               {exc.map((x) => {
-                const href = hrefIfOpen(state.role, "time-off", ...x.page);
+                const href = hrefIfOpen(seatOf(state), "time-off", ...x.page);
                 const name = x.employeeId === null ? "A badge no one owns"
                   : who.name(x.employeeId);
                 return (

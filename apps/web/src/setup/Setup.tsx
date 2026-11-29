@@ -17,6 +17,7 @@ import { SetupStructure } from "./structure/SetupStructure";
 import { SetupHome } from "./home/SetupHome";
 import { Templates } from "./signing/Templates";
 import { WhoSigns } from "./signing/WhoSigns";
+import { seatOf } from "../nav/seats";
 
 /**
  * One Setup view for the registry. Rule screens live under
@@ -25,7 +26,7 @@ import { WhoSigns } from "./signing/WhoSigns";
  */
 export function Setup(p: ViewProps) {
   const { state } = useDemo();
-  if (p.rest.length === 0 && areasFor(state.role, "setup").length > 0) {
+  if (p.rest.length === 0 && areasFor(seatOf(state), "setup").length > 0) {
     return <SetupHome />;
   }
   const bare = p.rest.length === 0 ||
@@ -41,8 +42,8 @@ export function Setup(p: ViewProps) {
  */
 function SetupFront() {
   const { data, state } = useDemo();
-  const first = areasFor(state.role, "setup").length === 0 ? null
-    : firstRoute(state.role, "setup", { data, state });
+  const first = areasFor(seatOf(state), "setup").length === 0 ? null
+    : firstRoute(seatOf(state), "setup", { data, state });
   const to = first === null ? null
     : hrefOf(first.section, ...(first.rest ?? []));
   useEffect(() => {

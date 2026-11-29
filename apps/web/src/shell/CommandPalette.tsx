@@ -22,6 +22,7 @@ import { useModal } from "../ui/presence";
 import { commands, GROUP_ORDER, ranked, type Command, type Group }
   from "./commands";
 import s from "./CommandPalette.module.css";
+import { seatOf } from "../nav/seats";
 
 /** Opens on Cmd/Ctrl+K anywhere, and on "/" when not typing. */
 export function usePaletteHotkeys(open: () => void): void {
@@ -78,7 +79,7 @@ function Palette(p: { arabicShown: boolean; onClose(): void }) {
     arabicShown: p.arabicShown,
     toggleTheme: () => setPref(resolved === "dark" ? "light" : "dark"),
     toggleLang: () => setLang(lang === "en" ? "ar" : "en"), switchRole,
-    areas: areasFor(state.role).map((a) => ({ id: a.id,
+    areas: areasFor(seatOf(state)).map((a) => ({ id: a.id,
       label: a.label[lang], icon: WORD_ICON[a.section],
       hint: t(WORD[a.section]), keywords: `${a.label.en} ${a.label.ar} ` +
         `${a.keywords ?? ""}`, route: routeOf(a, { data, state }) })),

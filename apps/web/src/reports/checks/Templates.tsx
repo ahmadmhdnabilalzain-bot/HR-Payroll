@@ -15,6 +15,7 @@ import tp from "../../ui/templates/templates.module.css";
 import { useMakerChecker } from "../../pay/parts";
 import { useReportCrumbs } from "../fmt";
 import s from "./checks.module.css";
+import { seatOf } from "../../nav/seats";
 
 /** X12: ready report templates; each opens a report that exists. */
 export function TemplatesScreen() {
@@ -32,7 +33,7 @@ export function TemplatesScreen() {
     const area = ALL_AREAS.find((a) => a.id === areaId);
     if (area === undefined || area.status !== "live") return null;
     const r = routeOf(area, ctx);
-    if (!mayOpen(state.role, r)) return null;
+    if (!mayOpen(seatOf(state), r)) return null;
     return hrefOf(r.section, ...(r.rest ?? []),
       ...(filter === "" ? [] : [filter]));
   };

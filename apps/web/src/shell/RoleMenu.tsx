@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { useSignOut, useSwitchRole } from "../demo/actions";
+import { useSignIn, useSignOut, useSwitchRole } from "../demo/actions";
 import { hrefOf } from "../demo/route";
 import { accessChains } from "../demo/access-chain";
 import { personaOf } from "../demo/sign-in";
+import { seatOf, seatWords, type Viewer } from "../nav/seats";
+import { seatHolders, seatRole } from "../demo/seats";
 import { mayOpen } from "../nav/registry";
 import { personOf } from "../demo/derive";
 import { useDemo, type Role } from "../demo/state";
@@ -24,7 +26,7 @@ export const ROLE_KEY: Record<Role, MessageKey> = { hr: "shell.roleHr",
 
 /** The signed-in person's own pages: their profile (the directory
  * page, else "my details") and the access request, where allowed. */
-export function personLinks(role: Role, id: string): { profile: string |
+export function personLinks(role: Viewer, id: string): { profile: string |
   null; access: string | null } {
   const people = { section: "people" as const, rest: [id] };
   const mine = { section: "me" as const, rest: ["change-details"] };
@@ -48,6 +50,8 @@ export function RoleMenu() {
   const { data, state, dispatch } = useDemo();
   const switchRole = useSwitchRole();
   const signOut = useSignOut();
+  const signIn = useSignIn();
+  const held = seatHolders(data);
   const { resolved, setPref } = useTheme();
   const bell = useUnread();
   const [open, setOpen] = useState(false);
@@ -72,9 +76,11 @@ export function RoleMenu() {
     };
   }, [open]);
   const roleLabel = (r: Role): string => t(ROLE_KEY[r]);
+  const seatLabel = state.seatGrants.length > 0
+    ? seatWords(state.seatGrants, lang) : roleLabel(state.role);
   const me = data.employee(personOf(data, state.role));
   const myName = me.name[lang];
-  const links = personLinks(state.role, me.id);
+  const links = personLinks(seatOf(state), me.id);
   const toSign = accessChains(data, state).filter((r) =>
     r.chain.next?.personId === me.id).length;
   const close = (): void => setOpen(false);
@@ -93,7 +99,7 @@ export function RoleMenu() {
         <span className="visually-hidden">
           <span className={pm.phoneName}>{t("shell.signedInAs",
             { name: myName })}</span>
-          {`, ${roleLabel(state.role)}`}</span>
+          {`, ${seatLabel}`}</span>
         <Icon name="chevronDown" size={14} />
       </button>
       {menu.mounted && (
@@ -140,7 +146,7 @@ export function RoleMenu() {
             <p className={pm.me}>
               <span className={pm.meName}>{myName}</span>
               <span className={s.menuSub}>{`${me.role[lang]} · ` +
-                roleLabel(state.role)}</span>
+                seatLabel}</span>
             </p>
             {links.profile !== null && (
               <a role="menuitem" className={`${s.menuItem} ${pm.link}`}
@@ -200,6 +206,31 @@ export function RoleMenu() {
               );
             })}
           </div>
+          {Object.keys(held).length > 0 && (
+            <div role="group" aria-labelledby="switch-seat-head">
+              <p className={s.menuHead} id="switch-seat-head">
+                {t("shell.switchSeat")}</p>
+              {Object.entries(held).map(([id, grants]) => {
+                const who = data.employee(id);
+                return (
+                  <button key={id} type="button" role="menuitemradio"
+                    aria-checked={state.meId === id} className={s.menuItem}
+                    onClick={() => {
+                      setOpen(false);
+                      location.hash = hrefOf("home");
+                      signIn({ role: seatRole(grants), meId: id, grants });
+                    }}>
+                    <Avatar id={who.id} name={who.name.en} size="sm" />
+                    <span className={s.menuText}>
+                      <span>{seatWords(grants, lang)}</span>
+                      <span className={s.menuSub}>{who.name[lang]}</span>
+                    </span>
+                    {state.meId === id && <Icon name="check" size={16} />}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       )}
       <NotificationsSheet open={notes} onClose={() => setNotes(false)} />

@@ -97,7 +97,7 @@ export function useSignIn(): (who: SignedIn) => void {
   return (who) => {
     writeSignedIn(who);
     dispatch({ type: "sign-in", role: who.role, meId: who.meId,
-      readOnly: who.readOnly === true });
+      readOnly: who.readOnly === true, grants: who.grants ?? [] });
     scrollTo({ top: 0, left: 0, behavior: "instant" });
   };
 }

@@ -20,6 +20,7 @@ import {
   shiftWords,
 } from "./parts";
 import s from "./ops.module.css";
+import { seatOf } from "../nav/seats";
 
 /** Where one task opens: the company list for managers, else mine. */
 export function taskHref(role: string, id: string): string {
@@ -61,7 +62,7 @@ export function TaskDetail(p: { task: TaskView }) {
   const x = p.task;
   const me = personFor(data, state.role);
   const notes = state.taskComments.filter((c) => c.taskId === x.id);
-  const goal = linkHref(state.role, x.linkedTo);
+  const goal = linkHref(seatOf(state), x.linkedTo);
   const goalTitle = data.team.goals().find((g) =>
     g.id === x.linkedTo?.id)?.title;
   const words = linkWords(x.linkedTo) ?? (goalTitle === undefined ? null

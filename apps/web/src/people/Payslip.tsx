@@ -25,6 +25,7 @@ import p from "./page.module.css";
 import s from "./Payslip.module.css";
 import dp from "../ui/depth.module.css";
 import { useFirstReveal } from "../ui/firstReveal";
+import { seatOf } from "../nav/seats";
 
 /** Lines whose figure is worked out, not copied from the contract. */
 const DERIVED = new Set(["overtime", "rest-day", "holiday",
@@ -109,7 +110,7 @@ function Aside(q: { slip: PayslipView }) {
   // pay run where the role may open it (dc3).
   const toHref = personFor(data, state.role) === q.slip.employeeId
     ? hrefOf("me", "profile") : hrefOf("people", q.slip.employeeId);
-  const onHref = mayOpen(state.role, { section: "pay-run", rest: ["runs"] })
+  const onHref = mayOpen(seatOf(state), { section: "pay-run", rest: ["runs"] })
     ? hrefOf("pay-run", "runs") : undefined;
   const to = lastFour(x?.ibanMasked ?? null);
   const day = formatDayMonth(data.payCalendar().payday, lang);

@@ -11,6 +11,7 @@ import { hrefOf, parseHash } from "../demo/route";
 import type { DemoState } from "../demo/state";
 import { canSeePay, personFor } from "../demo/time-off";
 import { mayOpen } from "../nav/registry";
+import { seatOf } from "../nav/seats";
 
 /**
  * Messages (in-app chat) as the screens read them: the seeded chats
@@ -223,7 +224,7 @@ export function refHref(d: DemoData, s: S, r: ChatRef): string | null {
     }
   })();
   if (href === null) return null;
-  return mayOpen(s.role, parseHash(href)) ? href : null;
+  return mayOpen(seatOf(s), parseHash(href)) ? href : null;
 }
 
 /** The bell: one note per conversation with something unread. */

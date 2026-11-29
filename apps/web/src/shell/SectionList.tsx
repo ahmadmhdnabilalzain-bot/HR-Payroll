@@ -7,6 +7,7 @@ import type { Area, SectionId } from "../nav/types";
 import { Icon } from "../ui/Icon";
 import { pickGroup } from "./groupTabs";
 import s from "./SectionList.module.css";
+import { seatOf } from "../nav/seats";
 
 /** Arrow keys move between the areas of a panel or section page. */
 function onArrows(e: KeyboardEvent<HTMLElement>): void {
@@ -30,7 +31,7 @@ export function SectionList(p: { section: SectionId; variant: "panel" |
   "page"; onPick?(): void; level?: 2 | 3 }) {
   const { lang, t } = useLocale();
   const { data, state } = useDemo();
-  const groups = panelOf(state.role, p.section);
+  const groups = panelOf(seatOf(state), p.section);
   const c = { data, state };
   if (groups.length === 0) {
     return <p className={s.empty}>{t("shell.sectionEmpty")}</p>;

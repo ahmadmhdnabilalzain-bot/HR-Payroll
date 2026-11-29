@@ -1,6 +1,7 @@
 import type { Role } from "../demo/state";
 import { areasFor, routeOf } from "../nav/registry";
 import type { Area, NavCtx } from "../nav/types";
+import type { Viewer } from "../nav/seats";
 
 const keyOf = (section: string, rest: string[] = []): string =>
   [section, ...rest].join("/");
@@ -33,7 +34,7 @@ export function pickGroup(section: string, group: string): void {
  * the group opened from the panel wins, so its tabs are the ones
  * shown. A record under an area (a longer route) gets no tabs.
  */
-export function tabsAt(role: Role, c: NavCtx, section: string,
+export function tabsAt(role: Viewer, c: NavCtx, section: string,
   rest: string[], prefer: string | null = picked)
   : { at: Area; tabs: Area[] } | null {
   const all = areasFor(role);

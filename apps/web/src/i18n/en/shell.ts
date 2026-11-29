@@ -86,6 +86,10 @@ export const shell = {
   signInLink: "After you sign in, the page you followed opens.",
   signInMain: "People in the demo story",
   signInOthers: "Other staff",
+  signInSeats: "Staff with a seat",
+  signInSeatsLede: "Each is an existing employee with an extra seat: " +
+    "it opens the areas that job needs, and no pay.",
+  switchSeat: "Demo: switch to a seat",
   signInAs: "Sign in as",
   grade: "Grade {grade}",
   signedInAs: "Signed in as {name}",

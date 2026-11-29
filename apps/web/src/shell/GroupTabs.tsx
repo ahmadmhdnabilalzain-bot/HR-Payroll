@@ -9,6 +9,7 @@ import { useGlide } from "../ui/glide";
 import { Icon } from "../ui/Icon";
 import { tabsAt } from "./groupTabs";
 import s from "./GroupTabs.module.css";
+import { seatOf } from "../nav/seats";
 
 /** Pages with their own step control: the pay run's four steps. */
 const OWN_STEPS = /^pay-run\/(review|fix|approve|pay)$/;
@@ -24,7 +25,7 @@ export function useGroupTabs(route: Route)
   if (OWN_STEPS.test([route.section, ...route.rest].join("/"))) {
     return null;
   }
-  return tabsAt(state.role, { data, state }, route.section, route.rest);
+  return tabsAt(seatOf(state), { data, state }, route.section, route.rest);
 }
 
 /**
