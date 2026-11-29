@@ -222,6 +222,17 @@ export interface PolLog extends Signed {
     "template-added" | "template-removed";
 }
 
+/** Finance's check, tied to the request as it stood: any step or edit
+ * after it (`rev` moves) puts the check aside, so it never covers a
+ * request that has changed since. */
+export interface HireCheck extends Signed { rev: number }
+
+export const checkOf = (checks: Readonly<Record<string, HireCheck>>,
+  id: string, rev: number): HireCheck | undefined => {
+  const c = checks[id];
+  return c !== undefined && c.rev === rev ? c : undefined;
+};
+
 export interface HirePol {
   chain: HireChainId;
   /** The post draft names the nationality asked (off unless set). */
@@ -229,7 +240,7 @@ export interface HirePol {
   edits: Record<string, TemplateEdit>;
   custom: CustomTemplate[];
   /** Finance's check of a request, by request id. */
-  checks: Record<string, Signed>;
+  checks: Record<string, HireCheck>;
   log: PolLog[];
   seq: number;
 }

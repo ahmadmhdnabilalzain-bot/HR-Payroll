@@ -107,6 +107,22 @@ export function waitingSeat(a: LeaveAdvance): Seat | null {
   return n === null ? null : CHAINS[a.chain][n] ?? null;
 }
 
+/** The last pay month ("2027-02") an advance is recovered in. */
+export function lastMonthOf(a: Pick<LeaveAdvance, "firstMonth" |
+  "months">): string {
+  const [y = 0, m = 1] = a.firstMonth.split("-").map(Number);
+  const n = y * 12 + (m - 1) + a.months - 1;
+  return `${Math.floor(n / 12)}-${String(n % 12 + 1).padStart(2, "0")}`;
+}
+
+/** Still counts against a new request: waiting, signed off, or paid
+ * and not yet recovered in full (its last month is not past). */
+export function isOpen(a: LeaveAdvance, nextRun: string): boolean {
+  const st = stateOf(a);
+  if (st === "waiting" || st === "signed-off") return true;
+  return st === "paid" && lastMonthOf(a) >= nextRun;
+}
+
 export const blankSigns = (chain: ChainId): (Signed | null)[] =>
   CHAINS[chain].map(() => null);
 

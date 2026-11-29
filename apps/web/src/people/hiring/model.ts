@@ -19,6 +19,7 @@ import type {
 import { hrefOf } from "../../demo/route";
 import {
   chainOfExtras,
+  checkOf,
   needsFinance,
   type HireExtras,
   type HirePol,
@@ -50,6 +51,8 @@ export interface RequestNow extends HiringRequestView {
   /** The package, years and nationality asked (24cf); null for a
    * request that was seeded or raised before they existed. */
   extras: HireExtras | null;
+  /** Steps and edits so far: Finance's check is tied to it. */
+  rev: number;
 }
 
 const ROLE_WORD: Record<Role, string> = { hr: "HR manager",
@@ -159,24 +162,16 @@ export function requestsNow(d: DemoData, s: S): RequestNow[] {
       timeToFillDays: edit.timeToFillDays }), status,
     signedOffIso: signed, session: made.has(r.id), steps, edit,
     heldFrom, extras: s.hiringNew.find((x) => x.id === r.id)?.extras
-      ?? null, events: [...r.events, ...mine] };
+      ?? null, rev: steps.length + edits.length,
+    events: [...r.events, ...mine] };
   });
 }
 
-/** The Finance seat checks a request whose chain has a Finance step. */
-const financeSees = (s: Partial<Pick<S, "seatGrants" | "readOnly">>,
-  r: { extras?: HireExtras | null }): boolean =>
-  s.readOnly !== true && (s.seatGrants ?? []).includes("finance_officer") &&
-  needsFinance(chainOfExtras(r.extras ?? null));
-
-/** Who may see a request: HR and the GM all; a manager their own; the
- * Finance seat the ones whose chain asks it to check. */
-export function canSeeRequest(d: DemoData, s: Pick<S, "role"> &
-  Partial<Pick<S, "seatGrants" | "readOnly">>,
-r: Pick<HiringRequestView, "raisedById" | "hiringManagerId"> &
-  { extras?: HireExtras | null }): boolean {
+/** Who may see a request: HR and the GM all; a manager their own. The
+ * Finance seat checks from its own page (`#/hirepol/check`), not here. */
+export function canSeeRequest(d: DemoData, s: Pick<S, "role">,
+  r: Pick<HiringRequestView, "raisedById" | "hiringManagerId">): boolean {
   if (s.role === "hr" || s.role === "gm") return true;
-  if (financeSees(s, r)) return true;
   if (s.role !== "manager") return false;
   const me = personFor(d, s.role);
   return r.raisedById === me || r.hiringManagerId === me;
@@ -207,7 +202,8 @@ const ACT = (id: ActId, label: string, to: RequestStatus,
 /** True while the General manager waits for Finance's check (24cf). */
 export const financeHolds = (r: RequestNow, pol: Pick<HirePol, "checks">):
   boolean => r.status === "with-gm" &&
-  needsFinance(chainOfExtras(r.extras)) && pol.checks[r.id] === undefined;
+  needsFinance(chainOfExtras(r.extras)) &&
+  checkOf(pol.checks, r.id, r.rev) === undefined;
 
 /**
  * What the role may do with the request in its status now. `held` is

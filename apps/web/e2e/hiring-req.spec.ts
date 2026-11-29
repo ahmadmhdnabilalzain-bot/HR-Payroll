@@ -80,8 +80,8 @@ test("a manager raises a hire with a package; the post draft has the " +
   await expect(page.getByText("At least 3 years of experience"))
     .toBeVisible();
   await expect(page.getByText(/Nationality:/)).toHaveCount(0);
-  await expect(page.getByText(/12,000|8,000|housing|transport/i))
-    .toHaveCount(0);
+  await expect(page.getByRole("tabpanel")
+    .filter({ hasText: /12,000|8,000|housing|transport/i })).toHaveCount(0);
 });
 
 test("the General Manager sets the chain and the post line; HR edits a "
@@ -97,20 +97,19 @@ test("the General Manager sets the chain and the post line; HR edits a "
     .toBeVisible();
 
   // HR edits one template for this client, and can put it back.
-  const row = page.locator("summary", { hasText: /^Accountant/ });
-  await row.click();
-  const text = page.getByRole("textbox", { name: "Job description" })
-    .first();
-  await text.fill("A shorter text of the accountant job, set by the client.");
-  await page.getByRole("button", { name: "Save the template" }).first()
-    .click();
+  const item = page.locator("li").filter({ has: page.locator("summary",
+    { hasText: /^Accountant/ }) });
+  await item.locator("summary").click();
+  await item.getByRole("textbox", { name: "Job description" }).fill(
+    "A shorter text of the accountant job, set by the client.");
+  await item.getByRole("button", { name: "Save the template" }).click();
   await expect(page.locator("summary", { hasText: /Accountant \(edited\)/ }))
     .toBeVisible();
 
   // The General Manager asks Finance to check cost before sign-off.
   await asRole(page, "General manager");
   await go(page, "#/hirepol");
-  await page.getByLabel("The chain").selectOption({ index: 1 });
+  await page.getByLabel("The chain").selectOption("hr-finance-gm");
   await expect(page.getByText(/changed who signs off a request/))
     .toBeVisible();
 
@@ -126,6 +125,7 @@ test("the General Manager sets the chain and the post line; HR edits a "
   await asRole(page, "General manager");
   await go(page, "#/people/hiring/requests/hreq-new-1");
   await expect(page.getByRole("button", { name: "Sign off" })).toHaveCount(0);
+  await expect(page.getByText(/Finance checks the cost first/)).toBeVisible();
   await asRole(page, /Finance officer/);
   await go(page, "#/hirepol/check");
   await expect(h1(page)).toHaveText("Hiring requests to check");

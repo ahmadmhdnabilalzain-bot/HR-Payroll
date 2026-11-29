@@ -2,6 +2,7 @@ import { fils } from "@payroll/engine";
 import { describe, expect, it } from "vitest";
 import { auditFor } from "../../src/demo/audit-actions";
 import { buildDemoData } from "../../src/demo/data/adapter";
+import { buildPayView } from "../../src/demo/data/pay";
 import { payApprovals } from "../../src/payfx/decisions";
 import { INITIAL, reduce, type Action, type DemoState }
   from "../../src/demo/state";
@@ -11,6 +12,8 @@ import {
   capOf,
   effectsOf,
   firstMonthOf,
+  isOpen,
+  lastMonthOf,
   monthKeyOf,
   stateOf,
   whyNotPolicy,
@@ -269,8 +272,29 @@ describe("the pay effect", () => {
   it("is nothing until someone acts", () => {
     expect(fxItems(INITIAL, fx.ctx).filter((i) =>
       i.label.startsWith("Leave"))).toEqual([]);
-    expect(payApprovals(d, INITIAL)).toEqual(payApprovals(d,
-      { ...INITIAL, leaveAdv: { ...INITIAL.leaveAdv } }));
+    // A request is its own chain: no approval item, no Home decision.
+    expect(payApprovals(d, signedOff())).toEqual(payApprovals(d, INITIAL));
+    expect(waitingFor(INITIAL, hr)).toEqual([]);
+  });
+
+  it("starts from a demo where the employee has no loan to block", () => {
+    const pay = buildPayView();
+    expect(pay.loans.filter((l) => l.employeeId === emp &&
+      l.status !== "closed")).toEqual([]);
+    expect(INITIAL.payRequests.filter((r) => r.employeeId === emp))
+      .toEqual([]);
+  });
+
+  it("stops blocking a new request once the last month has passed", () => {
+    const done = signedOff();
+    const paid = go(asFin(done), { type: "la-paid", id: "LA-0001",
+      by: fin, on: ON, ref: "REF-9" });
+    const a = paid.leaveAdv.items[0]!;
+    expect(lastMonthOf(a)).toBe("2027-02");
+    expect(isOpen(a, "2027-02")).toBe(true);
+    expect(isOpen(a, "2027-03")).toBe(false);
+    expect(lastMonthOf({ firstMonth: "2026-12", months: 3 }))
+      .toBe("2027-02");
   });
 
   it("appears only once signed off, in the month the policy names", () => {
@@ -300,10 +324,19 @@ describe("the pay effect", () => {
     const run = fx.nextRun(items);
     expect(none.people).toHaveLength(0);
     const person = run.people.find((p) => p.employeeId === emp)!;
-    expect(person.baseNet).toBe(person.baseNet);
+    // The base payslip is what the engine gives with no effect at all.
+    const probe = fx.nextRun([{ id: "probe", kind: "claim",
+      employeeId: emp, label: "", amount: fils(0n), direction: "pay",
+      wage: false, months: null, principal: null, href: "" }])
+      .people[0]!;
+    expect(person.baseNet).toBe(probe.baseNet);
     expect(person.lines).toHaveLength(1);
-    // The run takes it back; the person's base pay is what it was.
-    expect(person.net <= person.baseNet).toBe(true);
+    // The run takes back what the deduction limits allow; the rest is
+    // deferred, never lost.
+    const line = person.lines[0]!;
+    expect(line.requested).toBe(fils(250_000n));
+    expect(line.amount - 0n + -line.deferred).toBeLessThanOrEqual(0n);
+    expect(person.net).toBe(fils(person.baseNet + line.amount));
     expect(run.payments).toBe(fils(0n));
   });
 });

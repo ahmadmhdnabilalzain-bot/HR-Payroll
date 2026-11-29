@@ -5,7 +5,9 @@ import { nextRequestId, type HiringDraft } from "../../src/demo/hiring-state";
 import { INITIAL, reduce, type Action, type DemoState, type Role }
   from "../../src/demo/state";
 import { personFor } from "../../src/demo/time-off";
+import { hiringTile } from "../../src/home/board/tiles";
 import { extrasOf, formOf } from "../../src/hirepol/form";
+import { toCheck } from "../../src/hirepol/work";
 import {
   NATIONALITIES,
   NATIONALITY_ANY,
@@ -231,10 +233,10 @@ describe("the client's chain", () => {
       .toBe(false);
     expect(waitsFor("with-gm", "hr-finance-gm", false)).toBe("finance");
     // Only the Finance seat checks, and only once.
-    expect(go(as("hr", s), { type: "hp-check", requestId: r.id, by: hr,
-      on: at() }).hirePol.checks).toEqual({});
-    const done = go(asFin(s), { type: "hp-check", requestId: r.id,
-      by: fin, on: at() });
+    const check = (by: string): HirePolAction => ({ type: "hp-check",
+      requestId: r.id, rev: r.rev, by, on: at() });
+    expect(go(as("hr", s), check(hr)).hirePol.checks).toEqual({});
+    const done = go(asFin(s), check(fin));
     expect(done.hirePol.checks[r.id]?.by).toBe(fin);
     expect(financeHolds(atGm, done.hirePol)).toBe(false);
     expect(actsFor(atGm, "gm", gm, false).some((a) => a.id === "signoff"))
@@ -250,21 +252,85 @@ describe("the client's chain", () => {
   it("refuses a Finance check when the chain has no Finance step", () => {
     const s = raise(as("manager"), extras());
     const r = requestsNow(d, s).find((q) => q.session)!;
-    expect(go(asFin(s), { type: "hp-check", requestId: r.id, by: fin,
-      on: at() }).hirePol.checks).toEqual({});
+    expect(go(asFin(s), { type: "hp-check", requestId: r.id, rev: r.rev,
+      by: fin, on: at() }).hirePol.checks).toEqual({});
   });
 
-  it("lets the Finance seat see only requests that ask for its check",
-    () => {
-      const r0 = requestsNow(d, raise(as("manager"), extras()))
-        .find((q) => q.session)!;
-      const r1 = requestsNow(d, raise(as("manager"),
-        extras({ chain: "hr-finance-gm" }))).find((q) => q.session)!;
-      const s = asFin(INITIAL);
-      expect(canSeeRequest(d, s, r0)).toBe(false);
-      expect(canSeeRequest(d, s, r1)).toBe(true);
-      expect(canSeeRequest(d, { ...s, readOnly: true }, r1)).toBe(false);
-    });
+  it("follows the chain the request was raised under, not the setting "
+    + "now", () => {
+    // Raised under the Finance chain; the client then goes back.
+    const s0 = go(as("gm"), chain(gm, "hr-finance-gm"));
+    const s1 = raise(s0, extras({ chain: "hr-finance-gm" }));
+    const s = go(as("gm", s1), chain(gm, "hr-gm"));
+    expect(s.hirePol.chain).toBe("hr-gm");
+    const r = requestsNow(d, s).find((q) => q.session)!;
+    const atGm = { ...r, status: "with-gm" as const };
+    // The General Manager is still held, and Finance can still check.
+    expect(financeHolds(atGm, s.hirePol)).toBe(true);
+    const done = go(asFin(s), { type: "hp-check", requestId: r.id,
+      rev: r.rev, by: fin, on: at() });
+    expect(financeHolds(atGm, done.hirePol)).toBe(false);
+    // The reverse: raised under the plain chain, never checked.
+    const plain = raise(go(as("gm"), chain(gm, "hr-finance-gm")),
+      extras({ chain: "hr-gm" }));
+    const q = requestsNow(d, plain).find((x) => x.session)!;
+    expect(go(asFin(plain), { type: "hp-check", requestId: q.id,
+      rev: q.rev, by: fin, on: at() }).hirePol.checks).toEqual({});
+  });
+
+  it("puts a check aside once the request has moved on", () => {
+    const s0 = go(as("gm"), chain(gm, "hr-finance-gm"));
+    const s = raise(s0, extras({ chain: "hr-finance-gm" }));
+    const id = nextRequestId(s0);
+    const r = requestsNow(d, s).find((q) => q.session)!;
+    const done = go(asFin(s), { type: "hp-check", requestId: id,
+      rev: r.rev, by: fin, on: at() });
+    const step = (to: "with-gm" | "changes" | "with-hr", from:
+      "with-hr" | "with-gm" | "changes"): Action => ({ type: "hiring-step",
+      step: { requestId: id, to, from, note: "", by: hr, role: "hr",
+        on: ON, req: null } });
+    let t = go(done, step("with-gm", "with-hr") as never);
+    const now = () => requestsNow(d, t).find((q) => q.id === id)!;
+    expect(financeHolds(now(), t.hirePol)).toBe(true);
+    // A check made at this point holds; a later step puts it aside.
+    t = go(asFin(t), { type: "hp-check", requestId: id, rev: now().rev,
+      by: fin, on: at() });
+    expect(financeHolds(now(), t.hirePol)).toBe(false);
+    t = go(t, step("changes", "with-gm") as never);
+    t = go(t, step("with-hr", "changes") as never);
+    t = go(t, step("with-gm", "with-hr") as never);
+    expect(financeHolds(now(), t.hirePol)).toBe(true);
+  });
+
+  it("keeps the request page for HR, the GM and the raising manager; "
+    + "the Finance seat checks on its own page", () => {
+    const r1 = requestsNow(d, raise(as("manager"),
+      extras({ chain: "hr-finance-gm" }))).find((q) => q.session)!;
+    expect(canSeeRequest(d, asFin(INITIAL), r1)).toBe(false);
+    expect(canSeeRequest(d, as("hr"), r1)).toBe(true);
+    expect(canSeeRequest(d, as("gm"), r1)).toBe(true);
+    expect(canSeeRequest(d, as("manager"), r1)).toBe(true);
+    const s = raise(go(as("gm"), chain(gm, "hr-finance-gm")),
+      extras({ chain: "hr-finance-gm" }));
+    const id = nextRequestId(INITIAL);
+    const at2 = reduce(s, { type: "hiring-step", step: { requestId: id,
+      to: "with-gm", from: "with-hr", note: "", by: hr, role: "hr", on: ON,
+      req: null } });
+    expect(toCheck(d, asFin(at2)).map((r) => r.id)).toEqual([id]);
+    expect(toCheck(d, as("hr", at2))).toEqual([]);
+  });
+
+  it("holds Home's tile for the GM while Finance has not checked", () => {
+    const s = go(as("gm"), chain(gm, "hr-finance-gm"));
+    const t = raise(s, extras({ chain: "hr-finance-gm" }));
+    const id = nextRequestId(s);
+    const at2 = reduce(t, { type: "hiring-step", step: { requestId: id,
+      to: "with-gm", from: "with-hr", note: "", by: hr, role: "hr", on: ON,
+      req: null } });
+    const tile = hiringTile({ d, s: as("gm", at2) } as never);
+    expect(tile.worst).not.toContain(requestsNow(d, at2)
+      .find((r) => r.id === id)!.title);
+  });
 
   it("gives the GM no task for a request held for Finance", () => {
     const s0 = go(as("gm"), chain(gm, "hr-finance-gm"));
@@ -275,6 +341,21 @@ describe("the client's chain", () => {
       on: ON, req: null } });
     expect(hiringTasks(d, as("gm", sent)).some((t) =>
       t.id === `hiring:signoff:${id}`)).toBe(false);
+  });
+});
+
+describe("the demo's own premises", () => {
+  it("lets the Driver starter be raised in a manager's department", () => {
+    const lib = libraryOf(d, INITIAL.hirePol);
+    const driver = lib.find((e) => e.id === "starter:driver")!;
+    const dept = d.people.person(personFor(d, "manager"))!.departmentId;
+    const role = d.hiring.roles().find((r) => r.jobKey === driver.jobKey)!;
+    expect(role).toBeDefined();
+    const base = draft(undefined);
+    const mine = { ...base, jobKey: driver.jobKey, departmentId: dept,
+      grade: role.gradeMin, jobDescription: driver.description,
+      mustHave: driver.mustHave };
+    expect(d.hiring.check(mine)).toEqual([]);
   });
 });
 

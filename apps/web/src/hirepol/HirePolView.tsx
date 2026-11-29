@@ -11,7 +11,8 @@ import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
 import { HireSettings } from "./Settings";
 import { Templates } from "./Templates";
-import { chainOfExtras, needsFinance, packageTotal } from "./model";
+import { chainOfExtras, checkOf, needsFinance, packageTotal }
+  from "./model";
 import { useHirePol } from "./useHirePol";
 
 /** The Finance seat's list: requests waiting for its check of cost. */
@@ -27,12 +28,13 @@ function Check() {
       {rows.length === 0 ? <p className={h.quiet}>{say("chk.none")}</p> : (
         <ul className={h.rows} aria-label={say("chk.title")}>
           {rows.map((r) => {
-            const done = o.pol.checks[r.id];
+            const done = checkOf(o.pol.checks, r.id, r.rev);
+            const fin = o.seat === "finance";
             return (
               <li key={r.id} className={h.row}>
                 <span className={h.rowHead}>
-                  <a href={requestHref(r.id)}>{r.title}</a>{", "}
-                  {r.departmentText}</span>
+                  {fin ? r.title : <a href={requestHref(r.id)}>{r.title}</a>}
+                  {", "}{r.departmentText}</span>
                 <span>{say("chk.people", { n: r.headcount })}{" "}
                   {r.extras !== null && <Money
                     value={fils(BigInt(packageTotal(r.extras.pkg)))}
@@ -41,13 +43,20 @@ function Check() {
                   {done !== undefined
                     ? say("terms.checked", { name: o.who(done.by),
                       date: o.day(done.on) })
-                    : o.seat === "finance" && (
+                    : fin && (
                       <button type="button" className={`${b.btn} ${b.primary}`}
                         onClick={() => {
                           o.act({ type: "hp-check", requestId: r.id,
-                            by: o.me, on: o.stamp() });
+                            rev: r.rev, by: o.me, on: o.stamp() });
                           toast.show(say("terms.done"));
                         }}>{say("terms.check")}</button>)}
+                  {done !== undefined && done.by === o.me && (
+                    <button type="button" className={`${b.btn} ${b.quiet}`}
+                      onClick={() => {
+                        o.act({ type: "hp-check-undo", requestId: r.id,
+                          by: o.me });
+                        toast.show(say("terms.undone"));
+                      }}>{say("terms.undo")}</button>)}
                 </span>
               </li>);
           })}

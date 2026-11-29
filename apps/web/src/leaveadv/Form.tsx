@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { formatMonth } from "../i18n/format";
 import { hrefOf } from "../demo/route";
 import { requestRows } from "../demo/time-off";
 import { usePay } from "../pay/load";
@@ -13,17 +14,14 @@ import {
   addDay,
   capOf,
   firstMonthOf,
+  isOpen,
   monthKeyOf,
-  stateOf,
   whyNotRequest,
-  type AdvState,
 } from "./model";
 import { idOf } from "./state";
 import { useAdv } from "./useAdv";
 import { limitLines } from "./limits";
 import s from "../otherpay/otherpay.module.css";
-
-const OPEN: readonly AdvState[] = ["waiting", "signed-off", "paid"];
 
 /**
  * Ask for a leave salary advance: the planned vacation (picked from
@@ -63,7 +61,7 @@ export function AdvForm() {
   const send = (): void => {
     const why = amt === null ? "bad-amount" : whyNotRequest(input, policy,
       { today, cap, nextRun, openLoan, openOne: state.leaveAdv.items
-        .some((x) => x.employeeId === me && OPEN.includes(stateOf(x))) });
+        .some((x) => x.employeeId === me && isOpen(x, nextRun)) });
     if (why !== null) {
       setProblem(say(`why.${why}`));
       return;
@@ -120,7 +118,7 @@ export function AdvForm() {
           <input inputMode="numeric" value={months}
             onChange={(e) => setMonths(e.target.value)} /></label>
         <p className={s.muted}>{say("form.recoverFrom",
-          { month: first })}</p>
+          { month: formatMonth(first, o.lang) })}</p>
         <label className={s.field}>{say("form.reason")}
           <textarea value={reason} maxLength={300}
             onChange={(e) => setReason(e.target.value)} /></label>

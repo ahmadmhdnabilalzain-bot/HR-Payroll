@@ -4412,6 +4412,11 @@ the salary-advance request (`pay/Loans`, kind "advance") and its recovery
   check (page `#/hirepol/check`, grant `finance_officer`); the status
   words are unchanged (`with-gm` still means "waits for the final
   sign-off"), so tiles, tasks and the audit read as before.
+  Finance's check is tied to the request as it stood: any later step or
+  edit (asked for changes, sent again, put on hold) puts it aside, so it
+  never covers a request that changed. The Finance seat works from its own
+  page, not the request page, and Home's tile and tasks for the General
+  Manager leave out a request held for Finance.
 - Post draft: the existing job post (`defaultPost`) adds the years asked
   and, only when the client turns it on, the nationality asked. It never
   carries the package. Publishing outside stays a seam (inventory 11.08).
@@ -4460,7 +4465,9 @@ this session (no browser could be started on the shared machine).
    person, which a small client may not have. Hiring: not enforced yet.
 3. Should the payment of a leave advance post to the books (an
    employee-receivable entry) the way Other payments do? Not built.
-4. Does an open loan block a leave advance? The client setting says yes by
+4. A leave advance counts as open until its last recovery month has
+   passed, then a person may ask again. Confirm, or name another rule.
+   Does an open loan block a leave advance? The client setting says yes by
    default and is changeable; the check reads the person's loans and their
    waiting requests on the form only (not re-checked by the reducer).
 5. Hiring chain: only the pay run's two chains are offered. A one-step

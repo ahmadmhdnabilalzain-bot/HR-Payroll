@@ -81,8 +81,8 @@ export function RequestRecord(p: { id: string }) {
   if (!canSeeRequest(data, state, r)) return <Outside />;
   const req = data.moves.requisitions().find((x) =>
     x.id === r.requisitionId);
-  const acts = actsFor(r, state.role, me,
-    financeHolds(r, state.hirePol));
+  const held = financeHolds(r, state.hirePol);
+  const acts = actsFor(r, state.role, me, held);
   const last = undoable(r, me);
   const staff = state.role === "hr" || state.role === "gm";
 
@@ -174,8 +174,10 @@ export function RequestRecord(p: { id: string }) {
         status={{ word: data.hiring.statusText[r.status],
           tone: PILL[r.status] }}
         stats={stats}
-        next={deciding ? `${NEXT[r.status]} ${headWords(data, state, r)}`
-          : NEXT[r.status]}
+        next={held ? "Finance checks the cost first, then the General " +
+          `manager signs off. ${headWords(data, state, r)}`
+          : deciding ? `${NEXT[r.status]} ${headWords(data, state, r)}`
+            : NEXT[r.status]}
         actions={actions}
         tabs={[
           { id: "summary", label: "Summary", render: () => (

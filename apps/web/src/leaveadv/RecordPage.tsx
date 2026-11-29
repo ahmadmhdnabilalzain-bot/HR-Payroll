@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { formatMonth } from "../i18n/format";
 import { hrefOf } from "../demo/route";
 import { whyNotSign, whyNotUndo, CHAINS } from "../payrun/flow/chain";
 import { ChainList, type ChainRow } from "../payrun/flow/ChainList";
@@ -74,7 +75,8 @@ export function AdvRecord(p: { id: string }) {
           to: o.day(x.to) })}</dd>
         <dt>{say("page.months")}</dt>
         <dd>{say("page.monthsText", { n: x.months })}</dd>
-        <dt>{say("page.first")}</dt><dd>{x.firstMonth}</dd>
+        <dt>{say("page.first")}</dt>
+        <dd>{formatMonth(x.firstMonth, o.lang)}</dd>
         <dt>{say("page.cap")}</dt>
         <dd>{x.cap > 0 ? <Amt n={x.cap} /> : say("page.capNone")}</dd>
         <dt>{say("page.reason")}</dt>
@@ -88,7 +90,8 @@ export function AdvRecord(p: { id: string }) {
         )}
       </dl>
       <p className={s.muted}>{st === "signed-off" || st === "paid"
-        ? <>{say("page.recovery", { n: x.months, month: x.firstMonth })}{" "}
+        ? <>{say("page.recovery", { n: x.months,
+          month: formatMonth(x.firstMonth, o.lang) })}{" "}
           <a href={hrefOf("pay-run")}>{say("page.pay")}</a></>
         : say("page.recoveryWait")}</p>
       <h2 className={s.h2}>{say("page.chain")}</h2>

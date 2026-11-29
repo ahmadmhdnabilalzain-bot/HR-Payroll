@@ -6,6 +6,7 @@ import {
   blankSigns,
   capOf,
   firstMonthOf,
+  isOpen,
   stateOf,
   whyNotPolicy,
   whyNotRequest,
@@ -62,7 +63,7 @@ export function reduceLeaveAdv<S extends Host>(s: S, a: LeaveAdvAction): S {
       if (i.employeeId === "" || i.employeeId !== a.by) return s;
       const cap = capOf(policy, a.basic);
       const open = items.filter((x) => x.employeeId === i.employeeId &&
-        ["waiting", "signed-off", "paid"].includes(stateOf(x)));
+        isOpen(x, a.nextRun));
       if (whyNotRequest(i, policy, { today: a.on.slice(0, 10), cap,
         openOne: open.length > 0, openLoan: a.openLoan,
         nextRun: a.nextRun }) !== null) return s;

@@ -2,13 +2,12 @@ import { fils } from "@payroll/engine";
 import { hrefOf } from "../demo/route";
 import { requestHref, type RequestNow } from "../people/hiring/model";
 import h from "../people/hiring/hiring.module.css";
-import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
-import { useToast } from "../ui/Toast";
 import {
   ALLOWANCES,
   NATIONALITIES,
   chainOfExtras,
+  checkOf,
   needsFinance,
   packageTotal,
   waitsFor,
@@ -21,7 +20,7 @@ const fil = (n: number) => fils(BigInt(n));
 export function ChainLine(p: { o: HirePolApi; r: RequestNow }) {
   const { o, r } = p;
   const chain = chainOfExtras(r.extras);
-  const check = o.pol.checks[r.id];
+  const check = checkOf(o.pol.checks, r.id, r.rev);
   if (!needsFinance(chain)) return <p>{o.say(`chain.${chain}`)}</p>;
   const wait = waitsFor(r.status, chain, check !== undefined);
   return (
@@ -34,37 +33,6 @@ export function ChainLine(p: { o: HirePolApi; r: RequestNow }) {
           : wait === "finance" ? o.say("terms.waitFinance")
             : o.say("terms.notYet")}</p>
     </>
-  );
-}
-
-/** The Finance seat's check, and taking it back. */
-function CheckBar(p: { o: HirePolApi; r: RequestNow }) {
-  const { o, r } = p;
-  const toast = useToast();
-  const check = o.pol.checks[r.id];
-  const may = o.seat === "finance" && needsFinance(chainOfExtras(r.extras));
-  if (!may) return null;
-  if (check !== undefined) {
-    return check.by !== o.me ? null : (
-      <div className={h.actions}>
-        <button type="button" className={`${b.btn} ${b.secondary}`}
-          disabled={r.status !== "with-gm"} onClick={() => {
-            o.act({ type: "hp-check-undo", requestId: r.id, by: o.me });
-            toast.show(o.say("terms.undone"));
-          }}>{o.say("terms.undo")}</button>
-      </div>);
-  }
-  return (
-    <div className={h.actions}>
-      <button type="button" className={`${b.btn} ${b.primary}`}
-        disabled={r.status !== "with-gm"} onClick={() => {
-          o.act({ type: "hp-check", requestId: r.id, by: o.me,
-            on: o.stamp() });
-          toast.show(o.say("terms.done"));
-        }}>{o.say("terms.check")}</button>
-      {r.status !== "with-gm" && (
-        <span className={h.quiet}>{o.say("terms.notYetAtGm")}</span>)}
-    </div>
   );
 }
 
@@ -98,7 +66,6 @@ export function Terms(p: { r: RequestNow }) {
       )}
       <h3>{o.say("terms.chain")}</h3>
       <ChainLine o={o} r={r} />
-      <CheckBar o={o} r={r} />
       {signed && ["hr", "gm", "manager"].includes(o.state.role) && (
         <p><a href={hrefOf("people", "recruiting", "requisitions",
           r.requisitionId ?? r.id)}>{o.say("terms.post")}</a></p>)}

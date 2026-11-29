@@ -7,9 +7,6 @@
   "#/hirepol",
   "#/hirepol/check"
  ],
- "it": [
-  "#/hirepol"
- ],
  "finance_officer": [
   "#/hirepol/check"
  ]

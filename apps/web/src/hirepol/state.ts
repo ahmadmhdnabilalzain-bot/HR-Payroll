@@ -1,8 +1,11 @@
 import { clean } from "../payrun/flow/state";
 import { seatOfSession } from "../payrun/flow/model";
 import {
+  checkOf,
+  chainOfExtras,
   isChainId,
   needsFinance,
+  type HireExtras,
   whyNotTemplate,
   type CustomTemplate,
   type HirePol,
@@ -27,7 +30,8 @@ export type HirePolAction =
   | { type: "hp-tpl-add"; title: string; baseJobKey: string;
     edit: TemplateEdit; roles: readonly string[]; by: string; on: string }
   | { type: "hp-tpl-remove"; id: string; by: string; on: string }
-  | { type: "hp-check"; requestId: string; by: string; on: string }
+  | { type: "hp-check"; requestId: string; rev: number; by: string;
+    on: string }
   | { type: "hp-check-undo"; requestId: string; by: string };
 
 export const HIREPOL_ACTIONS = ["hp-chain", "hp-nationality",
@@ -35,7 +39,8 @@ export const HIREPOL_ACTIONS = ["hp-chain", "hp-nationality",
   "hp-check", "hp-check-undo"] as const;
 
 type Host = HirePolSlice & { role: string; readOnly: boolean;
-  seatGrants: readonly string[] };
+  seatGrants: readonly string[];
+  hiringNew: readonly { id: string; extras?: HireExtras }[] };
 
 const lines = (xs: readonly string[]): string[] => xs.map((x) =>
   clean(x, 200)).filter((x) => x !== "").slice(0, 20);
@@ -100,10 +105,15 @@ export function reduceHirePol<S extends Host>(s: S, a: HirePolAction): S {
       return put(s, { custom: h.custom.filter((c) => c.id !== a.id) },
         { what: "template-removed", by: a.by, on: a.on });
     case "hp-check": {
-      if (seat !== "finance" || !needsFinance(h.chain) ||
-        h.checks[a.requestId] !== undefined || a.requestId === "") return s;
+      // The chain is the one the request was raised under, not the
+      // client's setting now.
+      const raised = s.hiringNew.find((x) => x.id === a.requestId);
+      if (seat !== "finance" || raised === undefined ||
+        !needsFinance(chainOfExtras(raised.extras ?? null)) ||
+        !Number.isInteger(a.rev) ||
+        checkOf(h.checks, a.requestId, a.rev) !== undefined) return s;
       return put(s, { checks: { ...h.checks,
-        [a.requestId]: { by: a.by, on: a.on } } });
+        [a.requestId]: { by: a.by, on: a.on, rev: a.rev } } });
     }
     case "hp-check-undo": {
       const mine = h.checks[a.requestId];
