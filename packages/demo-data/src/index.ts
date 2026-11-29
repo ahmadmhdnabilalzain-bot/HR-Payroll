@@ -85,3 +85,5 @@ export * from "./shifts-seed";
 export * from "./shifts-pay";
 export * from "./wpr-recruiting";
 export * from "./okr";
+export * from "./intel-people";
+export * from "./intel-people-seed";
