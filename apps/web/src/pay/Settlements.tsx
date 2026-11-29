@@ -31,7 +31,8 @@ import s from "./pay.module.css";
 import type { SettlementView } from "./types";
 import { signTab } from "../people/esign/Sign";
 import { useLocale } from "../i18n/LocaleProvider";
-import { DownloadPdf, type PdfCell, type PdfDoc } from "../pdf";
+import { type PdfCell, type PdfDoc } from "../pdf";
+import { DownloadDoc } from "../ui/DownloadDoc";
 import { explainSections } from "../pdf/explain";
 import { explainWords } from "../pdf/words";
 
@@ -146,7 +147,7 @@ function Statement(p: { x: SettlementView }) {
           <>
             <button type="button" className={`${b.btn} ${b.quiet}`}
               onClick={() => print()}>Print</button>
-            <DownloadPdf menu={false} label="Download statement PDF"
+            <DownloadDoc menu={false} label="Download statement PDF"
               doc={(): PdfDoc => ({ kind: "statement",
                 title: `Final settlement statement: ${x.name}`,
                 subtitle: `Last working day ${x.lastDay}. Pay by ${x.due}. ` +

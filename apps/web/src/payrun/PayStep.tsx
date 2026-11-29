@@ -8,7 +8,7 @@ import { Money } from "../ui/Money";
 import { useDemo } from "../demo/state";
 import { demoClockIso, nowMs } from "./model";
 import { FILE_DOWNLOADED } from "./RunBar";
-import { DownloadPdf } from "../pdf";
+import { DownloadDoc } from "../ui/DownloadDoc";
 import s from "./PayRun.module.css";
 
 /** When the file was downloaded in this visit (ms), if it was. */
@@ -79,8 +79,8 @@ export function PayStep() {
         <h3 id="summary-title" className={s.blockTitle}>
           {t("payrun.summaryTitle")}
         </h3>
-        <p className={s.blockSub}>
-          <DownloadPdf menu={false} label={t("payrun.summaryPdf")}
+        <div className={s.blockSub}>
+          <DownloadDoc menu={false} label={t("payrun.summaryPdf")}
             doc={() => ({ kind: "statement",
               title: `${t("payrun.fileLabel")}: ${t("payrun.summaryTitle")}`,
               subtitle: t("payrun.fileMeta", { count: f.people,
@@ -101,7 +101,7 @@ export function PayStep() {
               { heading: t("payrun.findingsTitle"),
                 paragraphs: issues.length === 0 ? [t("payrun.findingsNone")]
                   : issues.map((x) => `${x.title}. ${x.text}`) }] })} />
-        </p>
+        </div>
         <dl className={`${s.group} ${s.summary}`}>
           <div className={s.sumLine}>
             <dt>{t("payrun.sumPeople")}</dt>

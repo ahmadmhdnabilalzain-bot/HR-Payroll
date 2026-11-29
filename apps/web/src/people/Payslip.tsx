@@ -14,7 +14,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { PageHead } from "../ui/templates";
-import { DownloadPdf } from "../pdf";
+import { DownloadDoc } from "../ui/DownloadDoc";
 import { explainWords } from "../pdf/words";
 import { payslipPdf } from "./payslip-pdf";
 import { AskName, AskProvider } from "../me/ask/AskLine";
@@ -131,7 +131,7 @@ function Aside(q: { slip: PayslipView }) {
           </div>
         )}
       </dl>
-      <DownloadPdf menu={false} doc={() => payslipPdf({ slip: q.slip,
+      <DownloadDoc menu={false} doc={() => payslipPdf({ slip: q.slip,
         name: x?.name[lang] ?? "", role: x?.role[lang] ?? "",
         number: x?.number ?? "", lang, t,
         month: formatMonth(data.headline().runMonth, lang),

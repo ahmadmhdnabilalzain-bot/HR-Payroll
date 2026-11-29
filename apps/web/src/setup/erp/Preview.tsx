@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useDemo } from "../../demo/state";
+import { sheetOfCsv } from "../../lib/exportData";
 import b from "../../ui/button.module.css";
+import { DownloadData } from "../../ui/DownloadData";
 import { amountsHidden, MONEY_MASK, maskMoney } from "../../ui/mask";
 import type { SetupErpSource } from "./source";
 import s from "./erp.module.css";
@@ -69,16 +71,6 @@ export function PostingPreviewBlock(p: { src: SetupErpSource }) {
   const { posting } = p.src;
   const hide = amountsHidden(useDemo().state);
   const num = (v: string): string => hide && v !== "" ? "••••••" : v;
-  const download = (): void => {
-    const text = hide ? p.src.csvMasked : p.src.csv;
-    const url = URL.createObjectURL(new Blob([text],
-      { type: "text/csv;charset=utf-8" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = posting.fileName;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
   return (
     <Block title={`Posting preview, ${posting.period}`}
       hint={posting.note}>
@@ -92,8 +84,10 @@ export function PostingPreviewBlock(p: { src: SetupErpSource }) {
           hide ? MONEY_MASK : posting.display.debits,
           hide ? MONEY_MASK : posting.display.credits]} />
       <div className={s.actions}>
-        <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={download}>Download {posting.fileName}</button>
+        <DownloadData label={`Download ${posting.fileName}`}
+          filename={posting.fileName}
+          source={() => [sheetOfCsv("Posting preview",
+            hide ? p.src.csvMasked : p.src.csv)]} />
         <span className={s.result}>{posting.balanced
           ? "Debits and credits are equal." : "Debits and credits differ."}
         </span>

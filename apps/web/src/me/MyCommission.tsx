@@ -3,7 +3,7 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { useVariableSource } from "../pay/variable/load";
 import { statementPdf, StatementLines } from "../pay/variable/Statement";
-import { DownloadPdf } from "../pdf";
+import { DownloadDoc } from "../ui/DownloadDoc";
 import s from "../pay/pay.module.css";
 
 /**
@@ -27,7 +27,7 @@ export function MyCommission() {
         <>
           <StatementLines v={v} st={st} label="My commission statement" />
           <p className={s.note}>It joins {v.commission.paidWith}.</p>
-          <DownloadPdf menu={false} doc={() => statementPdf(v, st,
+          <DownloadDoc menu={false} doc={() => statementPdf(v, st,
             `Commission statement, ${v.commission.monthText}: ${st.name}`)} />
         </>
       ) : (

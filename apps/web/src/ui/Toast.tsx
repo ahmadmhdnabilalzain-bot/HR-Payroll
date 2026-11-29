@@ -110,6 +110,11 @@ function ToastView(p: { item: ToastItem; leaving: boolean;
   );
 }
 
+/** The toasts, or null where no provider is above (a bare test). */
+export function useOptionalToast(): Toasts | null {
+  return useContext(ToastContext);
+}
+
 export function useToast(): Toasts {
   const v = useContext(ToastContext);
   if (v === null) throw new Error("useToast outside ToastProvider");

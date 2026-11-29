@@ -516,8 +516,20 @@ with the rest when amounts are hidden or the viewer is IT.
 ```
 
 The head shows **Download PDF**, **Print** and **Share** on every
-report; the CSV stays in the "..." menu. `rowHref?(row)` makes a row's
-first cell a link to the row's item or area.
+report; **Download** (CSV and Excel, `ui/DownloadData`) sits beside
+them. `rowHref?(row)` makes a row's first cell a link to the row's
+item or area.
+
+**Data downloads (owner rule).** Wherever a table, list, report or
+statement can be downloaded as PDF it can also be downloaded as CSV
+and Excel (.xlsx), and nothing else. `DownloadData` takes a `PdfDoc`
+(one sheet per table, then a "Details" sheet of its fields; a
+letter's body is not exported) or plain sheets (`lib/exportData`),
+and applies the viewer's rule once: hidden amounts or the IT role
+make every amount "AED ••••••". `DownloadDoc` is `DownloadPdf` plus
+`DownloadData` from the same doc; `FilterList` with `pdf` and
+`ReportPage` get both for free. `lib/xlsx` writes the file (stored
+zip, inline strings, bold frozen header, AED format on amounts).
 
 - **PDF**: Download PDF is the shared generator (`src/pdf/`,
   "PDF documents" above), built from the report's own rows, total
@@ -847,8 +859,8 @@ open, GM 9, HR waiting 4).
   expiring, salary file register (the one October file; no invented
   history). CSV is made in the browser: text starting with = + - @
   (or tab or CR) gets an apostrophe, numbers stay plain numbers, with
-  a BOM and CRLF. CSV is disabled while amounts are hidden. Print
-  shows the report alone.
+  a BOM and CRLF. Excel (.xlsx) is the same rows; both are disabled
+  while amounts are hidden. Print shows the report alone.
 - **Phones:** checked with Chromium emulation of iPhone 13, 15 and 16
   Pro sizes (WebKit is not installed). Steps become a vertical list,
   tables become rows, touch targets are at least 44 px.

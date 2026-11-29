@@ -1,10 +1,11 @@
-import { downloadText } from "../../lib/download";
-import { toCsv } from "../../reports/csv";
+import { sheetOfCsv } from "../../lib/exportData";
+import type { Sheet } from "../../lib/xlsx";
 import { plural } from "../../reports/fmt";
 import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
 import { amountsHidden, maskCsvColumns, useMaskText }
   from "../../ui/mask";
+import { DownloadData } from "../../ui/DownloadData";
 import { useToast } from "../../ui/Toast";
 import { FilterList } from "../../ui/templates";
 import type { AccessData } from "./data";
@@ -41,9 +42,9 @@ export function Import(p: { d: AccessData }) {
             match: (r) => r.status === "error" }]}
         actions={(
           <>
-            <button type="button" className={`${b.btn} ${b.secondary} ${s.tap}`}
-              onClick={() => downloadText(sample.fileName, fileText,
-                "text/csv;charset=utf-8")}>Download the sample file</button>
+            <DownloadData label="Download the sample file"
+              filename={sample.fileName}
+              source={() => [sheetOfCsv("Import sample", fileText)]} />
             <button type="button" className={`${b.btn} ${b.primary} ${s.tap}`}
               onClick={() => toast.show("Nothing imported. " +
                 `${plural(sample.summary.ready, "ready row would",
@@ -88,13 +89,13 @@ export function Import(p: { d: AccessData }) {
 }
 
 interface Fact { id: string; topic: string; text: string;
-  tone: Tone; download?: { name: string; body: () => string } }
+  tone: Tone; download?: { name: string; sheets: () => Sheet[] } }
 
 /** S39: where data lives, what can be exported, what is not claimed. */
 export function Location(p: { d: AccessData }) {
   const { d } = p;
   const L = d.location;
-  const toast = useToast();
+  const { state } = useDemo();
   const facts: Fact[] = [
     { id: "demo", topic: "This site", text: L.statements[0]!.text,
       tone: "none" },
@@ -109,12 +110,15 @@ export function Location(p: { d: AccessData }) {
     { id: "export-users", topic: "People with access",
       text: `${d.users.length} users and their roles, as a spreadsheet file.`,
       tone: "ok", download: { name: "people-with-access.csv",
-        body: () => toCsv([["Name", "E-mail", "Job", "Role",
-          "Second step", "Last sign-in"], ...d.usersCsvRows]) } },
+        sheets: () => [{ name: "People with access", header: ["Name",
+          "E-mail", "Job", "Role", "Second step", "Last sign-in"],
+        rows: d.usersCsvRows }] } },
     { id: "export-sample", topic: "Import sample",
       text: `The ${d.sample.rows.length}-row file the import screen checks.`,
       tone: "ok", download: { name: d.sample.fileName,
-        body: () => d.sample.text } },
+        sheets: () => [sheetOfCsv("Import sample", amountsHidden(state)
+          ? maskCsvColumns(d.sample.text, ["Basic salary (AED)", "IBAN"])
+          : d.sample.text)] } },
     { id: "backup", topic: "Backup", text: "Not set up yet: nothing " +
       "is saved, and a reload starts the story again.", tone: "none" },
   ];
@@ -128,12 +132,8 @@ export function Location(p: { d: AccessData }) {
           <span className={s.wrap}>{f.text}</span>) },
         { key: "a", label: "", end: true, render: (f) =>
           f.download === undefined ? null : (
-            <button type="button" className={`${b.btn} ${b.secondary} ${s.tap}`}
-              onClick={() => {
-                downloadText(f.download!.name, f.download!.body(),
-                  "text/csv;charset=utf-8");
-                toast.show(`Downloaded ${f.download!.name}.`);
-              }}>Download</button>) }]}
+            <DownloadData filename={f.download.name}
+              source={f.download.sheets} />) }]}
       empty="Nothing to show." />
   );
 }

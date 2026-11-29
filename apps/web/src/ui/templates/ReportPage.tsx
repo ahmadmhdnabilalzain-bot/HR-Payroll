@@ -7,14 +7,14 @@ import { useDemo } from "../../demo/state";
 import { formatNumber } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { toCsv as csvOf, type Cell } from "../../lib/csv";
-import { downloadText } from "../../lib/download";
+import { reportSheet } from "../../lib/exportData";
 import { DownloadPdf, reportPdf, type PdfDoc } from "../../pdf";
 import { amountsHidden, maskMoney, useMaskText } from "../mask";
+import { DownloadData } from "../DownloadData";
 import { Money } from "../Money";
 import { rowClick } from "../rowClick";
 import { dur, easeOut, reduced, useEntrance, useReveal, veil }
   from "./listEnter";
-import { MoreMenu } from "./Menu";
 import { shareReport, sheetShare } from "./reportPdf";
 import b from "../button.module.css";
 import { useToast } from "../Toast";
@@ -110,9 +110,6 @@ export function ReportPage(p: {
   // Amounts written inside text cells are masked in the file too.
   const text = (r: Cell[]): Cell[] => masked ? r.map((c) =>
     typeof c === "string" ? maskMoney(c) : c) : r;
-  const download = (): void => downloadText(p.csvName,
-    toCsv(p.columns, (p.total === undefined ? p.rows
-      : [...p.rows, p.total]).map(text)), "text/csv;charset=utf-8");
   const end = (j: number): boolean => p.columns[j]?.end === true;
   // The file is built from the same rows the table draws.
   const pdfDoc = (): PdfDoc => reportPdf({ title: p.title,
@@ -187,9 +184,12 @@ export function ReportPage(p: {
                   }
                 })}>{t(sheetShare() ? "tpl.share" : "tpl.copyLink")}</button>
             </span>
-            <MoreMenu items={[{ label: t("tpl.csv"),
-              onSelect: download, disabled: hidden,
-              hint: t("tpl.hiddenCsv") }]} /></>
+            <DownloadData filename={p.csvName} blocked={hidden}
+              source={() => [reportSheet({ title: p.title,
+                period: p.period, columns: p.columns.map((c) => c.label),
+                rows: p.rows.map(text),
+                total: p.total === undefined ? undefined
+                  : text(p.total) })]} /></>
         )} />
       {p.figure !== undefined && (
         <div className={s.figure} ref={fig}>
