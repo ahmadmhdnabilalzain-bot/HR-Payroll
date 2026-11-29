@@ -114,7 +114,8 @@ export function SplitRecord(props: { id: string }) {
   const people = candidates(p, a);
   return (
     <>
-      <RecordTabs title={a.title[p.lang]} lede={a.employeeId === null
+      <RecordTabs person={a.employeeId}
+        title={a.title[p.lang]} lede={a.employeeId === null
         ? "Company" : p.nameOf(a.employeeId)}
       back={{ label: "Change sign-off", href: LIST }}
       stats={[{ label: "Status", value: WORDS[word][0] },

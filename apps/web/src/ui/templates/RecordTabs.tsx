@@ -8,6 +8,7 @@ import {
 import { reducedMotion } from "../../demo/motion";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Avatar } from "../Avatar";
+import { PersonMeta } from "../GradeChip";
 import { tokenEase, tokenMs, useGlide } from "../glide";
 import { StatusPill, type StatusTone } from "./StatusPill";
 import { PageFoot } from "./PageFoot";
@@ -69,6 +70,9 @@ export function RecordTabs(p: {
   history?: RecordEvent[];
   /** The person the record is about: their face before the title. */
   avatar?: { id: string; name: string } | undefined;
+  /** The person a request is about (no face): grade and reports-to
+   * under the title. */
+  person?: string | null | undefined;
 }) {
   const { t } = useLocale();
   const mask = useMaskText();
@@ -91,7 +95,10 @@ export function RecordTabs(p: {
         <PageHead title={p.title} lede={p.lede} back={p.back}
           crumbs={p.crumbs} badge={badge} face={p.avatar === undefined
             ? undefined : <Avatar id={p.avatar.id} name={p.avatar.name}
-              size="md" className={s.headFace} />} />
+              size="md" className={s.headFace} />}
+          meta={p.avatar !== undefined
+            ? <PersonMeta id={p.avatar.id} name={p.avatar.name} />
+            : p.person != null ? <PersonMeta id={p.person} /> : undefined} />
       </div>
       {panel && <aside className={s.aside} aria-label={t("tpl.summary")}>
         {figures.length > 0 && (

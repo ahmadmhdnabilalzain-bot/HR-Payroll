@@ -10,6 +10,7 @@ import type { FinishData } from "./finish-types";
 import type { MoreData } from "./more-types";
 import type { PoliciesData } from "./policies-types";
 import type { SigningData } from "./signing-types";
+import type { GradesData } from "./grades-types";
 import type { VerifyData } from "./verify-types";
 import type { ChecksData } from "./checks-types";
 import type { HiringData } from "./hiring-types";
@@ -197,6 +198,8 @@ export interface DemoData {
   signing: SigningData;
   /** The Home priority board (board-types.ts). */
   board: BoardData;
+  /** Grades, reporting lines, role profiles, KPIs (grades-types.ts). */
+  grades: GradesData;
 }
 
 export type IbanAttempt = { ok: true } | { ok: false; reason: Localized };

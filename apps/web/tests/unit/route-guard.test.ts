@@ -65,7 +65,10 @@ describe("the shell's route guard", () => {
       expect(mayOpen(r, at("setup/access/users"))).toBe(false);
       expect(mayOpen(r, at("reports"))).toBe(false);
       expect(mayOpen(r, at("reports/summary"))).toBe(false);
-      expect(mayOpen(r, at("people/team/org"))).toBe(false);
+      expect(mayOpen(r, at("people/team/positions"))).toBe(false);
+      // The org chart and company grades are for everyone (bb3).
+      expect(mayOpen(r, at("people/team/org"))).toBe(true);
+      expect(mayOpen(r, at("people/team/grades"))).toBe(true);
     }
     expect(mayOpen("it", at("reports/summary"))).toBe(false);
     expect(mayOpen("it", at("reports/audit"))).toBe(true);

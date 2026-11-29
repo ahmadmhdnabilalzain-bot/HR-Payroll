@@ -15,6 +15,7 @@ import { hrefOf } from "../demo/route";
 import { useRowLink } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
 import type { ReactNode } from "react";
+import { GradeChip, ReportsToLine } from "../ui/GradeChip";
 import s from "./Self.module.css";
 
 const STATE: Record<RequestRow["state"], MessageKey> = {
@@ -67,7 +68,8 @@ export function RequestList(p: { title: string; rows: RequestRow[];
                 ? hrefOf("me", "leave") : hrefOf("time-off")}>
                 <div className={s.rowMain}>
                   <span className={s.rowTitle}>
-                    {p.showName === true ? `${nameOf(r.employeeId)} · ` : ""}
+                    {p.showName === true && <>{nameOf(r.employeeId)}
+                      <GradeChip id={r.employeeId} />{" · "}</>}
                     {type?.name[lang]}
                   </span>
                   <span className={s.meta}>
@@ -77,6 +79,8 @@ export function RequestList(p: { title: string; rows: RequestRow[];
                     {" · "}
                     {t("timeoff.workingDays", dayVars(r.halves, lang))}
                   </span>
+                  {decide && <ReportsToLine id={r.employeeId}
+                    links={false} />}
                   {decide && overlap(r) !== "" && (
                     <span className={s.meta} data-overlap="">
                       {overlap(r)}</span>

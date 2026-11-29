@@ -553,3 +553,124 @@
     display: none;
   }
 }
+
+/* ---- Grade chip, "you are here", role button, filters ---- */
+
+.box {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+button.person {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.nameRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 2px;
+  min-inline-size: 0;
+}
+
+.nameRow > .name {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.you {
+  flex: none;
+  margin-inline-start: var(--space-2);
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-text);
+  color: var(--color-surface);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.person[data-me="true"],
+.person[data-focus="true"] {
+  background: var(--color-surface-2);
+  box-shadow: inset 3px 0 0 var(--color-text);
+}
+
+.person[data-path="true"] .name {
+  text-decoration: underline;
+  text-decoration-color: var(--color-divider-strong);
+  text-underline-offset: 3px;
+}
+
+.info {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .info:hover {
+    background: var(--color-surface-2);
+    color: var(--color-text);
+  }
+}
+
+.info:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.trail {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* In the cards the name, grade and "you" wrap, centred. */
+.node[data-depth="0"] > .row .nameRow,
+.level1 > .node > .row .nameRow {
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: var(--space-1);
+  max-inline-size: 100%;
+}
+
+@media (min-width: 761px) {
+  .node[data-depth="0"] > .row .box,
+  .level1 > .node > .row .box {
+    position: relative;
+  }
+
+  .node[data-depth="0"] > .row .info,
+  .level1 > .node > .row .info {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: calc(-1 * var(--space-2));
+  }
+}
+
+.level1 > .node > .row .person[data-me="true"],
+.level1 > .node > .row .person[data-focus="true"] {
+  box-shadow: inset 0 0 0 1px var(--color-text);
+}

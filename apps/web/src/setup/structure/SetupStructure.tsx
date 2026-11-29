@@ -7,6 +7,7 @@ import { Exclusions } from "./Exclusions";
 import { Holidays } from "./Holidays";
 import { Jobs } from "./Jobs";
 import { Kpis } from "./Kpis";
+import { SetupGrades } from "../../people/team/Grades";
 import { LetterRecord, LettersList } from "./Letters";
 import { SignOff } from "./SignOff";
 import { Loading, NotFound } from "./ui";
@@ -25,6 +26,7 @@ export function SetupStructure(p: ViewProps) {
     id ?? "", t);
   switch (page) {
     case "jobs": return <Jobs d={d} />;
+    case "grades": return <SetupGrades />;
     case "documents": return <Documents d={d} />;
     case "letters":
       return id === undefined ? <LettersList d={d} />

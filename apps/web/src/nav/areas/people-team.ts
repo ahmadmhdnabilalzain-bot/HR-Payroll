@@ -22,9 +22,6 @@ export const AREAS: readonly Area[] = [
   area("people.overview", "team", "Overview", "RP",
     ["team", "overview"], "P01 people overview dashboard headcount " +
       "joiners leavers"),
-  area("people.org", "team", "Org chart", "custom",
-    ["team", "org"], "P05 org organisation chart reporting line " +
-      "manager hierarchy"),
   area("people.positions", "team", "Positions", "LF",
     ["team", "positions"], "P06 seats vacancies establishment budget " +
     "headcount"),

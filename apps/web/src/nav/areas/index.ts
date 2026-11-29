@@ -16,6 +16,7 @@ import { AREAS as PEOPLE_PAPERS } from "./people-papers";
 import { AREAS as PEOPLE_SAFETY } from "./people-safety";
 import { AREAS as PEOPLE_TALENT } from "./people-talent";
 import { AREAS as PEOPLE_TEAM } from "./people-team";
+import { AREAS as PEOPLE_ORG } from "./people-org";
 import { AREAS as PRIVACY } from "./privacy";
 import { AREAS as PLANNING } from "./planning";
 import { AREAS as REPORTS } from "./reports";
@@ -41,6 +42,7 @@ import { AREAS as ASKS } from "./asks";
 export const ALL_AREAS: readonly Area[] = [
   ...CORE_AREAS,
   ...PEOPLE_TEAM,
+  ...PEOPLE_ORG,
   ...PEOPLE_MOVES,
   ...PEOPLE_PAPERS,
   ...PEOPLE_TALENT,

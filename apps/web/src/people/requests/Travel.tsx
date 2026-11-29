@@ -169,7 +169,8 @@ export function TravelRecord(props: { id: string }) {
       Reopen</button>
   ) : undefined;
   return (
-    <RecordTabs title={r.title} lede={`${p.nameOf(r.employeeId)}, ` +
+    <RecordTabs person={r.employeeId}
+      title={r.title} lede={`${p.nameOf(r.employeeId)}, ` +
       p.roleOf(r.employeeId)} back={{ label: "Travel and tickets",
       href: LIST }}
     stats={[{ label: "Status", value: word },

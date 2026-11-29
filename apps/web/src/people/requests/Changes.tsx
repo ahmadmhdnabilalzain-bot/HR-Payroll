@@ -84,7 +84,8 @@ export function ChangeRecord(props: { id: string }) {
       Reopen</button>
   ) : undefined;
   return (
-    <RecordTabs title={r.field} lede={`${p.nameOf(r.employeeId)}, ` +
+    <RecordTabs person={r.employeeId}
+      title={r.field} lede={`${p.nameOf(r.employeeId)}, ` +
       p.roleOf(r.employeeId)} back={{ label: "Profile changes",
       href: LIST }}
     stats={[{ label: "Status", value: word },

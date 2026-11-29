@@ -20,6 +20,7 @@ import { useRowLink } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
 import s from "./Side.module.css";
 import { Avatar } from "../ui/Avatar";
+import { GradeChip, ReportsToLine } from "../ui/GradeChip";
 
 const KIND: Record<ApprovalKind, MessageKey> = {
   leave: "home.kindLeave", expense: "home.kindExpense",
@@ -130,12 +131,13 @@ function ApprovalRow(p: { a: Approval }) {
       <div className={s.main}>
         <span className={s.kind}>{t(KIND[a.kind])}</span>
         <span className={s.what}>{isRun ? t("home.preparedBy",
-          { name: who }) : who}</span>
+          { name: who }) : who}<GradeChip id={a.employeeId} /></span>
         <span className={s.meta}>
           {isRun ? null : `${a.title[lang]} · `}
           {t("home.requested", { date: formatDayMonth(a.requestedOn,
             lang) })}
         </span>
+        <ReportsToLine id={a.employeeId} links={false} />
       </div>
       <div className={s.end}>
         {a.amountFils !== null && <Money value={a.amountFils} size="sm" />}
