@@ -156,6 +156,26 @@ function checkReceiptsDir(env, problems) {
   }
 }
 
+/**
+ * Same rule as packages/api/src/config.ts: in production (the image
+ * sets NODE_ENV) the proxy count is a decision, never a default; set
+ * or not, it must be a whole number from 0 to 3.
+ */
+function checkTrustProxy(env, problems) {
+  const value = env.TRUST_PROXY_HOPS;
+  if (value === undefined || value === "") {
+    if (env.NODE_ENV === "production") {
+      problems.push("TRUST_PROXY_HOPS is required in production (the " +
+        "number of reverse proxies in front of the API, 0 to 3)");
+    }
+    return;
+  }
+  const hops = Number(value);
+  if (!Number.isInteger(hops) || hops < 0 || hops > 3) {
+    problems.push("TRUST_PROXY_HOPS must be a whole number from 0 to 3");
+  }
+}
+
 function checkCompose(env, problems) {
   const seen = new Map();
   for (const name of COMPOSE_PASSWORDS) {
@@ -189,6 +209,7 @@ function checkApi(env, problems) {
   checkMasterKey(env, problems);
   checkPort(env, "PORT", problems);
   checkReceiptsDir(env, problems);
+  checkTrustProxy(env, problems);
   checkProviderSecrets(env, problems);
 }
 
@@ -201,6 +222,7 @@ function checkServe(env, problems) {
   checkMasterKey(env, problems);
   checkPort(env, "PORT", problems);
   checkReceiptsDir(env, problems);
+  checkTrustProxy(env, problems);
   checkProviderSecrets(env, problems);
 }
 

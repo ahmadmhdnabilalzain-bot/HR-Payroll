@@ -54,35 +54,79 @@ export function signupEnabledFrom(env: Record<string, string | undefined>)
 
 const KEY_MESSAGE = "PAYROLL_MASTER_KEY must be 32 bytes base64";
 
-function masterKey(text: string | undefined): Uint8Array {
+function masterKey(text: string | undefined): Uint8Array | null {
   const ok = text !== undefined && /^[A-Za-z0-9+/]+={0,2}$/.test(text);
   const key = ok ? Buffer.from(text, "base64") : Buffer.alloc(0);
-  if (key.length !== 32) throw new Error(KEY_MESSAGE);
-  return new Uint8Array(key);
+  return key.length === 32 ? new Uint8Array(key) : null;
 }
 
-/** Pure: the environment is passed in (only main.ts reads it). */
+/** Fewer distinct bytes than this is not a random key. */
+const MIN_DISTINCT_KEY_BYTES = 16;
+
+/**
+ * A deployed API runs with NODE_ENV=production (the image sets it).
+ * Exactly that value, not "anything but development": a local run
+ * with the variable unset keeps its defaults.
+ */
+export const isProduction = (env: Record<string, string | undefined>) =>
+  env.NODE_ENV === "production";
+
+/** The variable names, never a value, in one message. */
+function refuse(problems: string[]): never {
+  throw new Error(`Refusing to start: ${problems.length} problem(s) with ` +
+    `the environment:\n${problems.map((p) => `- ${p}`).join("\n")}`);
+}
+
+function trustProxyHops(env: Record<string, string | undefined>,
+  problems: string[]): number {
+  const text = env.TRUST_PROXY_HOPS;
+  if (isProduction(env) && (text === undefined || text === "")) {
+    // A wrong count shares one address key across callers, or lets a
+    // caller choose its own: it must be a decision, not a default.
+    problems.push("TRUST_PROXY_HOPS is required in production (the " +
+      "number of reverse proxies in front of the API, 0 to 3)");
+    return 0;
+  }
+  const hops = Number(text ?? "0");
+  if (!Number.isInteger(hops) || hops < 0 || hops > 3) {
+    problems.push("TRUST_PROXY_HOPS must be a whole number from 0 to 3");
+  }
+  return hops;
+}
+
+/**
+ * Pure: the environment is passed in (only main.ts reads it). Every
+ * missing or bad required variable is reported together, by name, so
+ * a deployment is fixed in one pass; nothing starts until all pass.
+ */
 export function loadConfig(env: Record<string, string | undefined>)
   : Config {
+  const problems: string[] = [];
   const key = masterKey(env.PAYROLL_MASTER_KEY);
+  if (key === null) problems.push(KEY_MESSAGE);
+  else if (isProduction(env) &&
+    new Set(key).size < MIN_DISTINCT_KEY_BYTES) {
+    problems.push("PAYROLL_MASTER_KEY is not random (too few distinct " +
+      "bytes in production)");
+  }
   const databaseUrl = env.DATABASE_URL;
   if (databaseUrl === undefined || databaseUrl === "") {
-    throw new Error("DATABASE_URL is required");
+    problems.push("DATABASE_URL is required");
   }
   const port = Number(env.PORT ?? "8787");
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
-    throw new Error("PORT must be a whole number from 1 to 65535");
+    problems.push("PORT must be a whole number from 1 to 65535");
   }
   const receiptsDir = env.RECEIPTS_DIR;
   if (receiptsDir === undefined || receiptsDir === "") {
-    throw new Error("RECEIPTS_DIR is required");
+    problems.push("RECEIPTS_DIR is required");
   }
-  const hops = Number(env.TRUST_PROXY_HOPS ?? "0");
-  if (!Number.isInteger(hops) || hops < 0 || hops > 3) {
-    throw new Error("TRUST_PROXY_HOPS must be a whole number from 0 to 3");
-  }
-  return { databaseUrl, migrateUrl: env.MIGRATE_DATABASE_URL ?? databaseUrl,
-    masterKey: key, port, receiptsDir, channels: loadChannelConfig(env),
+  const hops = trustProxyHops(env, problems);
+  if (problems.length > 0) refuse(problems);
+  return { databaseUrl: databaseUrl!,
+    migrateUrl: env.MIGRATE_DATABASE_URL ?? databaseUrl!,
+    masterKey: key!, port, receiptsDir: receiptsDir!,
+    channels: loadChannelConfig(env),
     publicApiBaseUrl: httpsUrl(env, "PUBLIC_API_BASE_URL"),
     publicAppBaseUrl: httpsUrl(env, "PUBLIC_APP_BASE_URL"),
     chromePath: env.CHROME_PATH === undefined || env.CHROME_PATH === ""

@@ -146,3 +146,21 @@ test("bad usage exits 2", () => {
   assert.equal(run(["--target", "nope"]).code, 2);
   assert.equal(run(["--bogus"]).code, 2);
 });
+
+test("production needs TRUST_PROXY_HOPS; any value is 0 to 3", () => {
+  for (const target of ["api", "migrate", "serve"]) {
+    const env = { ...goodApi(), NODE_ENV: "production" };
+    if (target === "serve") delete env.MIGRATE_DATABASE_URL;
+    assert.ok(checkEnv(env, target).some((p) =>
+      /TRUST_PROXY_HOPS is required in production/.test(p)));
+    env.TRUST_PROXY_HOPS = "1";
+    assert.deepEqual(checkEnv(env, target), []);
+    env.TRUST_PROXY_HOPS = "9";
+    assert.ok(checkEnv(env, target).some((p) =>
+      /TRUST_PROXY_HOPS must be a whole number/.test(p)));
+    // Outside production the variable stays optional.
+    delete env.NODE_ENV;
+    delete env.TRUST_PROXY_HOPS;
+    assert.deepEqual(checkEnv(env, target), []);
+  }
+});
