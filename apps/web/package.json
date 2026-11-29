@@ -18,6 +18,7 @@
     "@payroll/contract": "workspace:*",
     "@payroll/demo-data": "workspace:*",
     "@payroll/engine": "workspace:*",
+    "@payroll/glossary": "workspace:*",
     "@payroll/tenant": "workspace:*",
     "@payroll/time-client": "workspace:*",
     "@payroll/wps": "workspace:*",
