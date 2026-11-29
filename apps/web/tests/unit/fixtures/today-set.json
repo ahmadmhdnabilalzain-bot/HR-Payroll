@@ -1581,7 +1581,17 @@
    "hiring"
   ],
   [
+   "desk.courier",
+   "people",
+   "requests"
+  ],
+  [
    "desk.cover",
+   "time",
+   "leave"
+  ],
+  [
+   "desk.dates",
    "time",
    "leave"
   ],
@@ -1592,6 +1602,11 @@
   ],
   [
    "desk.my-landing",
+   "me",
+   "mine"
+  ],
+  [
+   "desk.trees",
    "me",
    "mine"
   ]

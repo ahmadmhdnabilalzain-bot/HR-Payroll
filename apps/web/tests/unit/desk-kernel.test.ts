@@ -41,7 +41,7 @@ describe("desk modules are registered like any module", () => {
       expect(m?.requires, p.id).toEqual(["desk"]);
       expect(m?.permissions, p.id).toEqual([`desk.${p.path}`]);
     }
-    expect(ideas().length).toBeGreaterThanOrEqual(1);
+    expect(ideas().length).toBeGreaterThanOrEqual(6);
   });
   it("the manifests have no dependency problem on any sector", () => {
     for (const sector of ["bank", "insurer", "sme"] as const) {

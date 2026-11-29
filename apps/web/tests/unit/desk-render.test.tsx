@@ -163,3 +163,82 @@ describe("agency placements, rendered", () => {
       .toBeTruthy();
   });
 });
+
+describe("paper letters, rendered", () => {
+  afterEach(cleanup);
+
+  it("lists the queue and takes a job one step on", async () => {
+    show(["courier"]);
+    const list = await screen.findByRole("list", { name: "Paper letters" });
+    expect(within(list).getAllByRole("button", { name: "Mark printed" })
+      .length).toBe(3);
+    fireEvent.click(within(list).getAllByRole("button",
+      { name: "Mark printed" })[0]!);
+    expect(await screen.findByText("Printed.")).toBeTruthy();
+    expect(within(list).getAllByRole("button", { name: "Mark printed" })
+      .length).toBe(2);
+    expect(within(list).getByRole("button",
+      { name: "Mark signed in ink" })).toBeTruthy();
+  });
+
+  it("is not available to the IT manager or an employee", async () => {
+    show(["courier"], "it");
+    expect(await screen.findByRole("heading", { name: "Not available" }))
+      .toBeTruthy();
+  });
+});
+
+describe("decision trees, rendered", () => {
+  afterEach(cleanup);
+
+  it("asks, answers from the company's rule, and goes back", async () => {
+    show(["trees", "leave"], "employee");
+    expect(await screen.findByRole("heading",
+      { name: "Why do you need time away?" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "I am unwell" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Yes" }));
+    const answer = await screen.findByRole("region", { name: "Answer" });
+    expect(within(answer).getByRole("heading", { name: /Sick/i }))
+      .toBeTruthy();
+    expect(within(answer).getByRole("link", { name: "Ask for this leave" })
+      .getAttribute("href")).toBe("#/me/leave");
+    fireEvent.click(screen.getByRole("button", { name: "Back" }));
+    expect(await screen.findByRole("heading",
+      { name: "Is it you who is unwell?" })).toBeTruthy();
+  });
+
+  it("opens for the IT manager too", async () => {
+    show(["trees"], "it");
+    expect(await screen.findByRole("list", { name: "Questions" }))
+      .toBeTruthy();
+  });
+});
+
+describe("check dates, rendered", () => {
+  afterEach(cleanup);
+
+  it("opens on the team's next leave and says what it sees", async () => {
+    show(["dates"], "manager");
+    expect(await screen.findByRole("heading",
+      { name: "Check dates before you ask" })).toBeTruthy();
+    const days = await screen.findByRole("list", { name: "Cover by day" });
+    expect(within(days).getAllByRole("listitem").length).toBe(5);
+    expect(within(days).getAllByText("Rafiq Hossain").length).toBe(5);
+    expect(screen.getByText(/Cover looks fine on every day/)).toBeTruthy();
+  });
+
+  it("shows an employee counts and no names", async () => {
+    show(["dates"], "employee");
+    const days = await screen.findByRole("list", { name: "Cover by day" });
+    expect(days.textContent).not.toMatch(/Rafiq/);
+    expect(days.textContent).toMatch(/2 of 3 in|3 of 3 in/);
+  });
+
+  it("says plainly when the span is wrong", async () => {
+    show(["dates"], "employee");
+    const last = await screen.findByLabelText("Last day");
+    fireEvent.change(last, { target: { value: "2026-01-01" } });
+    expect((await screen.findByRole("alert")).textContent)
+      .toMatch(/last day is before/);
+  });
+});

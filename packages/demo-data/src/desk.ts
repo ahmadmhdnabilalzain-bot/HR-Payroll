@@ -190,7 +190,7 @@ export interface TreeNode {
 
 export type TreeEnd =
   | { kind: "leave"; leaveType: string }
-  | { kind: "letter"; templateId: string }
+  | { kind: "letter"; signing: string }
   | { kind: "words"; text: string; link: "me-requests" | "policies" |
     "time-off" | "none" };
 
@@ -251,10 +251,10 @@ export const TREES: readonly Tree[] = [
       { id: "for", ask: "What is the letter for?", options: [
         { label: "To prove my job and pay to someone outside",
           next: null, end: { kind: "letter",
-            templateId: "salary-certificate" } },
+            signing: "salary-certificate" } },
         { label: "To say the company does not object to something " +
           "I plan", next: null,
-        end: { kind: "letter", templateId: "noc" } },
+        end: { kind: "letter", signing: "noc" } },
         { label: "Something else", next: null,
           end: { kind: "words", link: "me-requests",
             text: "Open your requests and look through the " +
