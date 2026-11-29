@@ -2557,3 +2557,70 @@ new words (they are the existing `wordsAr`).
   memory on the shared machine) and on a rerun 43 of their 86 tests
   passed, 12 skipped, the rest never ran. Those files import only the
   test database, not the app or the new routes.
+
+### 24ah. API test memory: pglite clones were never closed (29 Nov)
+
+Branch `worktree-agent-abdd7fc0cbfb55236`, from `b9cbe239`. Test and
+resource hygiene only; no behaviour, finance or production code changed.
+
+**Root cause (measured).** `tests/helpers/test-db.ts` `createTestDb()`
+clones a migrated pglite template. Each clone is its own WASM
+PostgreSQL. The shared case files (`ledger-cases.ts`, `posting-cases.ts`,
+and 21 other files through `createTestDb`) open one clone per test in
+`beforeEach` and nothing ever closed it; no test file has an
+`afterEach`. A probe (template, then clone and `SELECT 1`, never
+closed) showed resident memory rising by about 275 MB per clone (454 MB
+at the template, 2.7 GB after eight clones). A file with 38 tests
+therefore needs about 10 GB; the OOM killer ended the worker at 30 to
+34 tests. Not a leak in production code, and not a large fixture.
+
+**Change.** `createTestDb()` now registers `onTestFinished` to close
+the clone it hands out. A clone opened outside a test (a `beforeAll`)
+has no test to hang on to and is left open for its file, as before.
+One edit in the shared helper covers every file that uses it.
+
+**Memory, `vitest --maxWorkers=1`, peak resident of the process tree
+(sampled every 0.5 s; my guard killed the run at 5 GB).**
+- `ledger-kernel.test.ts`: before, over 4.9 GB and still rising when
+  stopped (killed by my guard); after, 1084 MB, 38 of 38 tests.
+- `posting.test.ts`: before, over 4.9 GB when stopped by the guard;
+  after, 1221 MB, 23 of 23 tests.
+
+**Residuals.** The "before" figures are lower bounds (runs were cut at
+5 GB, not run to the OOM kill). The roughly 1.1 GB floor is the
+template database plus one live clone and the Node baseline. Files that
+call `openPglite` directly (`migrate.test.ts`, `migration-1800.test.ts`,
+`tenant-migrations.test.ts`) were not changed.
+
+**Left-behind PostgreSQL clusters (coordinator finding).** A run killed
+by the OOM killer cannot stop the throwaway real-PostgreSQL cluster that
+`tests/global-pg.ts` starts; 25 such clusters (162 processes, some 6
+hours old) had piled up in `/tmp/payroll-pg-*`. Changes: (1) the global
+setup writes `owner.pid` in its cluster directory and, before starting
+a new cluster, stops (`pg_ctl -m immediate`) and removes any
+`payroll-pg-*` directory older than 30 minutes whose owner process is
+gone (a directory with no `owner.pid`, from before this change, counts
+as ownerless); a live owner is never touched. Checked with a fake stale
+directory (removed) and one owned by a live pid (kept). (2) The
+teardown retries with an immediate stop if the fast stop fails, and
+always removes the directory. (3) Each cluster starts with
+`shared_buffers=16MB` and `max_wal_size=64MB`. A connection cap below
+the default is not possible: with `max_connections=40`, 52 real-PG
+tests failed ("remaining connection slots are reserved"), because those
+files open pools per test and do not end them; it is set to 100 (the
+PostgreSQL default), which passes. That per-test pool leak is a real but
+separate residual.
+
+Cluster memory (idle cluster after six small queries, summed resident
+size over its 6 processes, which counts shared pages once per process):
+62 MB default, 55 MB with the caps. So a stray cluster is cheap; the
+162 processes were not the main cause of the kills, which were the
+pglite clones above (about 275 MB each, 38 per file). They do add up
+to roughly 1.5 GB over 25 clusters, so the sweep is still worth having.
+
+**Full API suite after both changes (`--maxWorkers=2`).** 216 of 216
+files passed, 1731 tests passed, 50 skipped (the earlier 3 failures were
+double closes in files that already close their own clones; `close()`
+is now idempotent). The three real-PG files were rerun after the cluster
+change: 100 of 100 passed. Not run: the full suite again after the
+cluster-setup edit.
