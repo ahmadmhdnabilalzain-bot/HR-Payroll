@@ -16,6 +16,7 @@ import { FLIGHT_MS as SPRING_MS, SPRING } from "../../ui/flight";
 import { Money } from "../../ui/Money";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { explainPdf } from "../../pdf/explain";
+import { explainWords } from "../../pdf/words";
 import { assembly } from "./assembly";
 import type { Fils } from "@payroll/engine";
 import type {
@@ -298,7 +299,7 @@ const FOCUSABLE = "button, [href], input, [tabindex]:not([tabindex='-1'])";
  */
 export function ExplainPanel(p: { explanation: Explanation;
   origin?: HTMLElement | null; onClose(): void }) {
-  const { t, dir } = useLocale();
+  const { t, dir, lang } = useLocale();
   // Amounts written as text follow hide-amounts (and IT sees none),
   // as every other text on screen does; <Money/> masks itself.
   const e = maskStrings(p.explanation, useMaskText());
@@ -477,10 +478,8 @@ export function ExplainPanel(p: { explanation: Explanation;
             {t("explain.scope", { scope: e.scope })}
           </p>
           <div className={s.after}>
-            <DownloadDoc menu={false} doc={() => explainPdf(e, {
-              working: t("explain.working"), inputs: t("explain.inputs"),
-              rules: t("explain.rules"), notDone: t("explain.notDone"),
-              limit: t("explain.limit"), status: (x) => t(STATUS[x]) })} />
+            <DownloadDoc menu={false} doc={() => explainPdf(e,
+              explainWords(t, lang), lang === "ar" ? lang : undefined)} />
           </div>
         </div>
       </div>

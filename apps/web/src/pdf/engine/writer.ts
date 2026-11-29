@@ -22,15 +22,34 @@ function pdfDate(iso: string): string {
   return `(D:${d}000000Z)`;
 }
 
-/** A PDF literal string for the document info (ASCII only). */
-function info(text: string): string {
+/** UTF-16BE as a PDF hex string, with its byte order mark. */
+export function utf16Hex(text: string): string {
+  let s = "feff";
+  for (let i = 0; i < text.length; i++) {
+    s += text.charCodeAt(i).toString(16).padStart(4, "0");
+  }
+  return `<${s}>`;
+}
+
+/**
+ * A PDF string for the document info. An English file keeps its
+ * literal string, ASCII only (anything else is "?"); a file with
+ * Arabic in it writes UTF-16BE hex so its title reads right.
+ */
+function info(text: string, unicode: boolean): string {
+  if (unicode) return utf16Hex(text);
   const ascii = text.replace(/[^\x20-\x7e]/g, "?")
     .replace(/([()\\])/g, "\\$1");
   return `(${ascii})`;
 }
 
+/**
+ * `fonts` is given by an Arabic file: it writes the font objects with
+ * `add` and returns their page resource entries ("/F3 9 0 R ...").
+ */
 export function writePdf(pages: readonly PageOut[], meta: {
-  title: string; subject: string; date: string }): Uint8Array {
+  title: string; subject: string; date: string },
+fonts?: (add: (body: string) => number) => string): Uint8Array {
   const objects: string[] = [];
   const add = (body: string): number => {
     objects.push(body);
@@ -40,16 +59,19 @@ export function writePdf(pages: readonly PageOut[], meta: {
   const tree = add("");
   const regular = add(FONT("Helvetica"));
   const bold = add(FONT("Helvetica-Bold"));
-  const infoObj = add(`<< /Title ${info(meta.title)} /Subject ` +
-    `${info(meta.subject)} /Producer (Demo PDF writer) /CreationDate ` +
-    `${pdfDate(meta.date)} /ModDate ${pdfDate(meta.date)} >>`);
+  const unicode = fonts !== undefined;
+  const infoObj = add(`<< /Title ${info(meta.title, unicode)} /Subject ` +
+    `${info(meta.subject, unicode)} /Producer (Demo PDF writer) ` +
+    `/CreationDate ${pdfDate(meta.date)} /ModDate ${pdfDate(meta.date)} >>`);
+  const extra = fonts === undefined ? "" : ` ${fonts(add)}`;
   const kids: number[] = [];
   for (const p of pages) {
     const stream = add(`<< /Length ${p.content.length} >>\nstream\n` +
       `${p.content}\nendstream`);
     kids.push(add(`<< /Type /Page /Parent ${tree} 0 R /MediaBox [0 0 ` +
       `${num(p.width)} ${num(p.height)}] /Resources << /Font << /F1 ` +
-      `${regular} 0 R /F2 ${bold} 0 R >> >> /Contents ${stream} 0 R >>`));
+      `${regular} 0 R /F2 ${bold} 0 R${extra} >> >> /Contents ` +
+      `${stream} 0 R >>`));
   }
   objects[catalog - 1] = `<< /Type /Catalog /Pages ${tree} 0 R >>`;
   objects[tree - 1] = `<< /Type /Pages /Kids [${kids.map((k) => `${k} 0 R`)

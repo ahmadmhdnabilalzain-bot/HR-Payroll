@@ -114,7 +114,7 @@ export function ReportPage(p: {
    * working). */
   rowHref?: ((row: number) => string | undefined) | undefined;
 }) {
-  const { t } = useLocale();
+  const { t, lang } = useLocale();
   const { state } = useDemo();
   const toast = useToast();
   const masked = amountsHidden(state);
@@ -131,7 +131,7 @@ export function ReportPage(p: {
   const pdfDoc = (): PdfDoc => reportPdf({ title: p.title,
     period: p.period, columns: p.columns, rows: p.rows, total: p.total,
     figure: figureOf(p.figure), note: p.note, foot: p.foot,
-    extra: p.pdf });
+    extra: lang === "ar" ? { ...p.pdf, lang } : p.pdf });
   const hinted = p.figure?.explanation !== undefined ||
     p.explain !== undefined;
   const note = [p.note, hinted ? t("tpl.explainHint") : undefined]

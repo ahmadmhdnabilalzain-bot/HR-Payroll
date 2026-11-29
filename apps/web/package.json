@@ -26,6 +26,8 @@
     "@payroll/time-client": "workspace:*",
     "@payroll/wps": "workspace:*",
     "@tanstack/react-query": "5.108.4",
+    "bidi-js": "1.1.0",
+    "fontkit": "3.0.0",
     "gsap": "3.15.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
