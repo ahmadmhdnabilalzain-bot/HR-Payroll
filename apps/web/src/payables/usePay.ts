@@ -24,7 +24,7 @@ export function usePay() {
     act: (a: PayablesAction): void => dispatch(a),
     /** A person's name in the page's language. */
     who: (id: string | null): string => id === null ? "" :
-      data.people.person(id)?.name[lang] ?? id,
+      data.people.person(id)?.name[lang] ?? say("who.team"),
     day: (iso: string | null): string => iso === null || iso === "" ? ""
       : formatDate(iso, lang),
   };

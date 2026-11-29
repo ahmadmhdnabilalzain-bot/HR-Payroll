@@ -216,10 +216,10 @@ export function BillPage(p: { pay: Pay; id: string; edit: boolean }) {
                 {events.lines.map((l, i) => (
                   <tr key={`${l.account}${i}`}><td>{accountLabel(
                     l.account, pay.lang)}</td>
-                  <td className={s.num}>{l.debit > 0 ? <Amt n={l.debit} />
-                    : ""}</td>
-                  <td className={s.num}>{l.credit > 0 ? <Amt n={l.credit} />
-                    : ""}</td></tr>))}
+                  <td className={s.num}>{l.debit > 0n
+                    ? <Amt n={Number(l.debit)} /> : ""}</td>
+                  <td className={s.num}>{l.credit > 0n
+                    ? <Amt n={Number(l.credit)} /> : ""}</td></tr>))}
               </tbody>
             </table>
           </div>

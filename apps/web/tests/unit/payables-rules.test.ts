@@ -4,7 +4,14 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { billTotal, billVat, billNet, workOutVat, findingsOf }
   from "../../src/payables/bills";
-import { EXPENSE_ACCOUNTS, SYSTEM_ACCOUNTS } from "../../src/payables/chart";
+import {
+  CASH_ACCOUNT,
+  EXPENSE_ACCOUNTS,
+  INPUT_VAT_HELD,
+  RELEASED_NOT_CLEARED,
+  SYSTEM_ACCOUNTS,
+  TRADE_PAYABLES,
+} from "../../src/payables/chart";
 import { linesBalance, ledgerEvents } from "../../src/payables/events";
 import {
   PAYABLES_INITIAL,
@@ -387,6 +394,11 @@ describe("the chart and the seed", () => {
       "../../../../packages/api/src/ledger/templates/accounts.json"),
     "utf8")) as { accounts: { code: string; name: string;
       nameAr: string; defaultTaxCode: string | null }[] };
+    // The four codes the events use exist in the chart, named or not.
+    for (const c of [CASH_ACCOUNT, RELEASED_NOT_CLEARED, INPUT_VAT_HELD,
+      TRADE_PAYABLES]) {
+      expect(json.accounts.some((y) => y.code === c)).toBe(true);
+    }
     for (const a of [...EXPENSE_ACCOUNTS, ...SYSTEM_ACCOUNTS]) {
       const x = json.accounts.find((y) => y.code === a.code);
       expect([a.code, x?.name, x?.nameAr]).toEqual([a.code, a.en, a.ar]);

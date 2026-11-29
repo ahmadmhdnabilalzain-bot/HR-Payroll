@@ -29,12 +29,14 @@ const NONE: Waiting = { bills: [], changes: [], batches: [] };
 export function waitingFor(s: DemoState, me: string): Waiting {
   const seat = seatOfState(s);
   if (!maySign(seat)) return NONE;
-  const w = world(s.payables);
+  // Only what was made in the demo: the seeded rows are settled, and a
+  // seat must never be told about a decision it did not make or wait for.
+  const p = s.payables;
   return {
-    bills: w.bills.filter((b) => b.state === "waiting" && b.by !== me &&
+    bills: p.bills.filter((b) => b.state === "waiting" && b.by !== me &&
       b.submittedBy !== me),
-    changes: w.changes.filter((c) => c.state === "waiting" && c.by !== me),
-    batches: w.batches.filter((b) => b.state === "waiting" && b.by !== me),
+    changes: p.changes.filter((c) => c.state === "waiting" && c.by !== me),
+    batches: p.batches.filter((b) => b.state === "waiting" && b.by !== me),
   };
 }
 
@@ -108,7 +110,9 @@ export function payablesNotes(d: DemoData, s: DemoState): NoteRow[] {
       BATCH(b.id), { title: "دفعة مدفوعات موردين بانتظار توقيعك",
         text: `${b.ref}، ${b.billIds.length} فاتورة.` }));
   }
-  for (const b of w.bills) {
+  const mineBills = world(s.payables).bills.filter((b) =>
+    s.payables.bills.some((x) => x.id === b.id));
+  for (const b of mineBills) {
     if (b.by !== me || b.decidedBy === null) continue;
     const ok = b.state === "booked" || b.state === "paid";
     if (!ok && b.state !== "declined") continue;
@@ -120,7 +124,7 @@ export function payablesNotes(d: DemoData, s: DemoState): NoteRow[] {
           "تم رفض فاتورة المورّد"),
         text: `${name(b.supplierId)}، الفاتورة ${b.number}.` }, "info"));
   }
-  for (const c of w.changes) {
+  for (const c of s.payables.changes) {
     if (c.by !== me || c.decidedBy === null || c.state === "waiting") continue;
     const ok = c.state === "signed-off";
     out.push(sessionNote(me, `pay-acct-done:${c.id}:${me}:${ok ? "y" : "n"}`,
@@ -130,7 +134,7 @@ export function payablesNotes(d: DemoData, s: DemoState): NoteRow[] {
         "تم التوقيع على بيانات حساب المورّد", "تم رفض بيانات حساب المورّد"),
       text: name(c.supplierId) }, "info"));
   }
-  for (const b of w.batches) {
+  for (const b of s.payables.batches) {
     if (b.by !== me || b.decidedBy === null) continue;
     const key = `pay-batch-done:${b.id}:${me}:${b.state}`;
     const t = b.state === "paid" ? ["Your payment batch was marked as paid",

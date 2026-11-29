@@ -1,19 +1,19 @@
-import type { GrantId } from "../nav/seats";
+import { grantsOpen, type GrantId } from "../nav/seats";
 
 /**
  * Who may work in Payables. HR and the General manager do (one enters,
- * the other signs off); so do the finance seats once the grants list
- * the areas (nav/seats.ts, the merge note in LEDGER 24ax). The IT
- * manager, a manager, an employee and the chairman's read-only board
- * see nothing here: no supplier, no bill, no amount.
+ * the other signs off). A finance seat does the moment its grant lists
+ * the Payables areas (nav/seats.ts, the merge note in LEDGER 24ax): the
+ * check asks the grants themselves, so no seat is let in to a page the
+ * route guard would turn away, and no row is sent to it. The IT manager,
+ * a manager, an employee and the chairman's read-only board see nothing
+ * here: no supplier, no bill, no amount.
  */
 export interface Seat {
   role: "hr" | "gm" | "manager" | "employee" | "it";
   grants: readonly GrantId[];
   readOnly: boolean;
 }
-
-const FINANCE: readonly GrantId[] = ["finance_officer", "accountant"];
 
 export const seatOfState = (s: { role: Seat["role"];
   seatGrants: readonly GrantId[]; readOnly: boolean }): Seat =>
@@ -22,7 +22,7 @@ export const seatOfState = (s: { role: Seat["role"];
 /** May the seat open the Payables pages and see what is in them? */
 export const mayView = (s: Seat): boolean => !s.readOnly &&
   (s.role === "hr" || s.role === "gm" ||
-    s.grants.some((g) => FINANCE.includes(g)));
+    grantsOpen(s.grants, "payables.bills"));
 
 /** May the seat enter, edit and send things for sign-off? */
 export const mayWork = (s: Seat): boolean => mayView(s);

@@ -132,6 +132,9 @@ test("a supplier bill: entered, signed off, paid, confirmed by the bank",
 
     // The account statement line confirms it.
     await go(page, "#/payables/payments/batch-1");
+    // The line is typed, as the statement shows it.
+    await page.getByLabel("Text on the line").fill("Transfer PB-0003");
+    await page.getByLabel("Amount taken out").fill("2100.00");
     await page.getByRole("button", { name: "Add the line" }).click();
     await expect(page.getByText("Your account statement carries the payment."))
       .toBeVisible();

@@ -109,6 +109,7 @@ export function BatchPage(p: { pay: Pay; id: string }) {
   const [date, setDate] = useState(pay.today);
   const [text, setText] = useState("");
   const [amt, setAmt] = useState("");
+  const [err, setErr] = useState("");
   const batch = batchOf(w, p.id);
   if (batch === undefined) {
     return <Page title={say("pay.title")}><Tabs at="payments" say={say} />
@@ -125,10 +126,13 @@ export function BatchPage(p: { pay: Pay; id: string }) {
       () => pay.act({ type: "pay-batch-undo", id: batch.id, by: pay.me }));
   };
   const add = (): void => {
-    const n = tryAmt(amt === "" ? plainAmt(batchTotal(w, batch)) : amt);
-    if (n === null || n === 0) return;
-    pay.act({ type: "pay-stmt-add", date, text: text === ""
-      ? `Transfer ${batch.ref}` : text, amount: n, by: pay.me });
+    const n = tryAmt(amt);
+    if (n === null || n === 0 || text.trim() === "") {
+      setErr(say("stm.err"));
+      return;
+    }
+    setErr("");
+    pay.act({ type: "pay-stmt-add", date, text, amount: n, by: pay.me });
     toast.show(say("stm.added"));
   };
   return (
@@ -233,12 +237,18 @@ export function BatchPage(p: { pay: Pay; id: string }) {
               <input type="date" value={date} onChange={(e) =>
                 setDate(e.target.value)} /></label>
             <label className={s.field}>{say("stm.text")}
-              <input value={text} placeholder={`Transfer ${batch.ref}`}
-                onChange={(e) => setText(e.target.value)} /></label>
+              <input value={text} onChange={(e) =>
+                setText(e.target.value)} /></label>
             <AmountInput label={say("stm.amount")} value={amt}
-              placeholder={say("stm.sameTotal")} onChange={setAmt} />
+              onChange={setAmt} />
           </div>
+          {err !== "" && <p className={s.error} role="alert">{err}</p>}
           <div className={s.actions}>
+            <button type="button" className={`${b.btn} ${b.quiet}`}
+              onClick={() => {
+                setText(`Transfer ${batch.ref}`);
+                setAmt(plainAmt(batchTotal(w, batch)));
+              }}>{say("pay.stmtShortcut")}</button>
             <button type="submit" className={`${b.btn} ${b.secondary}`}>
               {say("stm.add")}</button></div>
         </form>)}

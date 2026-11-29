@@ -18,6 +18,8 @@ import { ledgerEvents, linesBalance } from "../../src/payables/events";
 import { payablesRecords } from "../../src/payables/records";
 import { waitingFor } from "../../src/payables/work";
 import { sessionRecords } from "../../src/shell/records";
+import { withMe } from "../../src/demo/sign-in";
+import { GRANTS, type GrantId } from "../../src/nav/seats";
 import { isValidIsoDate } from "@payroll/engine";
 import type { PayablesAction } from "../../src/payables/state";
 import { world } from "../../src/payables/world";
@@ -122,8 +124,8 @@ describe("a bill travels from entry to the account statement", () => {
     expect(mine(w.s, "hr", /^pay-bill-done/).notes).toHaveLength(1);
     const ev = ledgerEvents(w.s.payables).find((e) =>
       e.kind === "bill-booked" && e.billId === "bill-1");
-    expect(ev).toMatchObject({ kind: "bill-booked", net: 200_000,
-      vat: 10_000, gross: 210_000 });
+    expect(ev).toMatchObject({ kind: "bill-booked", net: 200_000n,
+      vat: 10_000n, gross: 210_000n });
     expect(ev !== undefined && linesBalance(ev.lines)).toBe(true);
   });
 
@@ -248,4 +250,56 @@ describe("a bill from the document reader", () => {
         i.lines.map((l) => `${Math.trunc(l.net / 100)}.${String(l.net % 100)
           .padStart(2, "0")}`));
     });
+});
+
+describe("the finance seats", () => {
+  const acct = "emp-027";
+  const officer = "emp-026";
+  const seatState = (who: string, g: GrantId, s: DemoState): DemoState =>
+    ({ ...s, role: "employee", seatGrants: [g], meId: who });
+  const dd = (who: string) => withMe(d, who, false);
+  const on = d.payCalendar().asOf;
+  // HR sends a bill for a second person to sign off.
+  const sent = (): DemoState => {
+    let w: Walk = { s: INITIAL, trail: [] };
+    w = go(w, "hr", { type: "pay-bill-save", by: hr, on, bill: { id: "",
+      supplierId: "sup-s1", number: "FS-1", issueDate: on, dueDate: "",
+      lines: [{ description: "Cables", net: 10_000, vat: 500,
+        account: "6110", taxCode: "SR" }], printedTotal: null,
+      source: "hand", fromDraft: null, fileHash: null } });
+    return go(w, "hr", { type: "pay-bill-submit", id: "bill-1", by: hr,
+      dupReason: "" }).s;
+  };
+  const rows = (who: string, g: GrantId, s: DemoState) => {
+    const st = seatState(who, g, s);
+    const dm = dd(who);
+    return [...inboxNotes(dm, st), ...inboxTasks(dm, st)]
+      .filter((x) => /^pay-(bill|acct|batch)-/.test(x.id)).length +
+      sessionRecords(dm, st).length;
+  };
+
+  it("get no row, task or palette entry that leads to a page they " +
+    "cannot open, though the seeds were made by them", () => {
+    for (const [who, g] of [[acct, "accountant"], [officer,
+      "finance_officer"]] as const) {
+      expect(rows(who, g, INITIAL)).toBe(0);
+      expect(rows(who, g, sent())).toBe(0);
+    }
+  });
+
+  it("are told, and only of what waits for them, once a grant lists " +
+    "Payables", () => {
+    const g = GRANTS.find((x) => x.id === "finance_officer")!;
+    const areas = g.areas as string[];
+    areas.push("payables.bills");
+    try {
+      // No outcome note from the seeds this seat's staff made.
+      expect(rows(officer, "finance_officer", INITIAL)).toBe(0);
+      // The sent bill waits for the officer: a task, a bell note and
+      // the palette's entry for the bill.
+      expect(rows(officer, "finance_officer", sent())).toBe(3);
+    } finally {
+      areas.pop();
+    }
+  });
 });

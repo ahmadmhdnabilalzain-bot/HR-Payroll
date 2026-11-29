@@ -11,6 +11,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 // checked by the advisor method, not native reviewed.
 export const EN = {
   cancel: "Cancel",
+  "who.team": "Finance team",
   "tab.label": "Supplier payables",
   "tab.home": "Overview", "tab.suppliers": "Suppliers",
   "tab.bills": "Bills", "tab.payments": "Payments",
@@ -242,8 +243,10 @@ export const EN = {
     "made. This records it; it moves no money.",
   "pay.markPaid": "Mark as paid", "pay.markedPaid": "Batch marked as paid",
   "pay.stmtTitle": "Enter a statement line",
-  "pay.stmtNote": "Enter the line as your account statement shows it. In the " +
-    "demo you type it; the live product reads the statement.",
+  "pay.stmtNote": "Type the line as your account statement shows it: " +
+    "date, text and the amount taken out. Nothing is filled in for you.",
+  "pay.stmtShortcut": "Fill in this batch's total and reference (demo " +
+    "shortcut)",
   "pay.confirmedNote": "Your account statement carries the payment.",
   "stm.title": "Supplier statement check",
   "stm.intro": "Paid batches against your account statement lines. A line " +
@@ -269,7 +272,6 @@ export const EN = {
   "stm.amount": "Amount taken out", "stm.add": "Add the line",
   "stm.added": "Statement line added",
   "stm.err": "Enter the text and an amount as digits and a point.",
-  "stm.sameTotal": "Same as the batch total",
 } as const;
 
 export type WordKey = keyof typeof EN;
@@ -278,6 +280,7 @@ export type Say = (k: WordKey, v?: Vars) => string;
 
 export const AR: Record<WordKey, string> = {
   cancel: "إلغاء",
+  "who.team": "فريق المالية",
   "tab.label": "مدفوعات الموردين",
   "tab.home": "نظرة عامة", "tab.suppliers": "الموردون",
   "tab.bills": "الفواتير", "tab.payments": "المدفوعات",
@@ -494,8 +497,9 @@ export const AR: Record<WordKey, string> = {
     "هذا يسجّل فقط ولا ينقل أموالاً.",
   "pay.markPaid": "سجّل كمدفوعة", "pay.markedPaid": "سُجّلت الدفعة كمدفوعة",
   "pay.stmtTitle": "أدخل بند كشف البنك",
-  "pay.stmtNote": "أدخل البند كما يظهر في كشف البنك. في العرض التجريبي " +
-    "تكتبه أنت؛ والمنتج الفعلي يقرأ الكشف.",
+  "pay.stmtNote": "اكتب البند كما يظهر في كشف الحساب: التاريخ والنص " +
+    "والمبلغ المسحوب. لا يُعبَّأ لك شيء.",
+  "pay.stmtShortcut": "عبّئ إجمالي هذه الدفعة ومرجعها (اختصار تجريبي)",
   "pay.confirmedNote": "كشف البنك يحمل الدفعة.",
   "stm.title": "مطابقة بنك الموردين",
   "stm.intro": "الدفعات المدفوعة مقابل بنود كشف البنك. يؤكد البند الدفعة " +
@@ -520,7 +524,6 @@ export const AR: Record<WordKey, string> = {
   "stm.amount": "المبلغ المسحوب", "stm.add": "أضف البند",
   "stm.added": "أُضيف بند الكشف",
   "stm.err": "أدخل النص والمبلغ بأرقام ونقطة.",
-  "stm.sameTotal": "مثل إجمالي الدفعة",
 };
 
 function fill(text: string, v: Vars): string {

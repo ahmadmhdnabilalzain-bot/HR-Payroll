@@ -1,4 +1,9 @@
-import type { PostingEventInput } from "@payroll/engine";
+import {
+  ledgerFils,
+  LEDGER_ZERO,
+  type LedgerFils,
+  type PostingEventInput,
+} from "@payroll/engine";
 import { billTotal, billVat, postingEventOf } from "./bills";
 import {
   CASH_ACCOUNT,
@@ -6,7 +11,7 @@ import {
   RELEASED_NOT_CLEARED,
   TRADE_PAYABLES,
 } from "./chart";
-import type { Fils, PayablesState } from "./model";
+import type { PayablesState } from "./model";
 import {
   batchTotal,
   reconcile,
@@ -18,7 +23,10 @@ import {
  * THE INTERFACE FOR THE LEDGER MODULE. Payables posts nothing. It
  * states, as plain data derived from its own state, what has happened
  * and which journal lines that suggests. The ledger module reads
- * `ledgerEvents(state.payables)` and posts (or ignores) them; because
+ * `ledgerEvents(state.payables)` and posts (or ignores) them. Amounts
+ * are the engine's `LedgerFils` (bigint); the web state keeps whole
+ * fils in an integer, and the events convert (a safe integer always
+ * fits). Because
  * the list is derived, taking a decision back removes its event at
  * once and nothing needs un-posting by hand.
  *
@@ -41,25 +49,27 @@ import {
  */
 export interface SuggestedLine {
   account: string;
-  debit: Fils;
-  credit: Fils;
+  debit: LedgerFils;
+  credit: LedgerFils;
 }
 
 export type LedgerEvent =
   | { kind: "bill-booked"; billId: string; supplierId: string;
     supplierName: string; number: string; date: string;
-    posting: PostingEventInput; net: Fils; vat: Fils; gross: Fils;
+    posting: PostingEventInput; net: LedgerFils; vat: LedgerFils;
+    gross: LedgerFils;
     lines: SuggestedLine[] }
   | { kind: "batch-paid"; batchId: string; ref: string; date: string;
-    total: Fils; items: { billId: string; supplierId: string;
-      amount: Fils }[]; lines: SuggestedLine[] }
+    total: LedgerFils; items: { billId: string; supplierId: string;
+      amount: LedgerFils }[]; lines: SuggestedLine[] }
   | { kind: "payment-cleared"; batchId: string; ref: string; date: string;
-    total: Fils; statementLineIds: string[]; lines: SuggestedLine[] };
+    total: LedgerFils; statementLineIds: string[]; lines: SuggestedLine[] };
 
-const dr = (account: string, amount: Fils): SuggestedLine =>
-  ({ account, debit: amount, credit: 0 });
-const cr = (account: string, amount: Fils): SuggestedLine =>
-  ({ account, debit: 0, credit: amount });
+const lf = (n: number): LedgerFils => ledgerFils(BigInt(n));
+const dr = (account: string, amount: number): SuggestedLine =>
+  ({ account, debit: lf(amount), credit: LEDGER_ZERO });
+const cr = (account: string, amount: number): SuggestedLine =>
+  ({ account, debit: LEDGER_ZERO, credit: lf(amount) });
 
 export function ledgerEvents(p: PayablesState): LedgerEvent[] {
   const w = world(p);
@@ -70,14 +80,14 @@ export function ledgerEvents(p: PayablesState): LedgerEvent[] {
     const posting = postingEventOf(b, s);
     const net = b.lines.reduce((a, l) => a + l.net, 0);
     const vat = billVat(b);
-    const byAccount = new Map<string, Fils>();
+    const byAccount = new Map<string, number>();
     for (const l of b.lines) {
       byAccount.set(l.account, (byAccount.get(l.account) ?? 0) + l.net);
     }
     out.push({ kind: "bill-booked", billId: b.id, supplierId: b.supplierId,
       supplierName: s?.name ?? "", number: b.number,
-      date: b.decidedOn ?? b.issueDate, posting, net, vat,
-      gross: billTotal(b), lines: [
+      date: b.decidedOn ?? b.issueDate, posting, net: lf(net), vat: lf(vat),
+      gross: lf(billTotal(b)), lines: [
         ...[...byAccount].map(([a, n]) => dr(a, n)),
         ...(vat > 0 ? [dr(INPUT_VAT_HELD, vat)] : []),
         cr(TRADE_PAYABLES, billTotal(b))] });
@@ -87,10 +97,10 @@ export function ledgerEvents(p: PayablesState): LedgerEvent[] {
     if (bt.state !== "paid" || bt.paidOn === null) continue;
     const total = batchTotal(w, bt);
     out.push({ kind: "batch-paid", batchId: bt.id, ref: bt.ref,
-      date: bt.paidOn, total, items: bt.billIds.map((id) => {
+      date: bt.paidOn, total: lf(total), items: bt.billIds.map((id) => {
         const bill = w.bills.find((x) => x.id === id)!;
         return { billId: id, supplierId: bill.supplierId,
-          amount: billTotal(bill) };
+          amount: lf(billTotal(bill)) };
       }), lines: [dr(TRADE_PAYABLES, total),
         cr(RELEASED_NOT_CLEARED, total)] });
     const m = rec.matched.find((x) => x.batchId === bt.id);
@@ -98,7 +108,7 @@ export function ledgerEvents(p: PayablesState): LedgerEvent[] {
     const last = w.statement.filter((l) => m.lineIds.includes(l.id))
       .map((l) => l.date).sort().pop() ?? bt.paidOn;
     out.push({ kind: "payment-cleared", batchId: bt.id, ref: bt.ref,
-      date: last, total, statementLineIds: m.lineIds,
+      date: last, total: lf(total), statementLineIds: m.lineIds,
       lines: [dr(RELEASED_NOT_CLEARED, total), cr(CASH_ACCOUNT, total)] });
   }
   return out;
@@ -106,5 +116,5 @@ export function ledgerEvents(p: PayablesState): LedgerEvent[] {
 
 /** Debits and credits of an event's suggested lines. */
 export const linesBalance = (lines: readonly SuggestedLine[]): boolean =>
-  lines.reduce((a, l) => a + l.debit, 0) ===
-  lines.reduce((a, l) => a + l.credit, 0);
+  lines.reduce((a, l) => a + l.debit, 0n) ===
+  lines.reduce((a, l) => a + l.credit, 0n);
