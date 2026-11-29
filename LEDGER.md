@@ -1926,7 +1926,15 @@ its documented residual); only its store moved.
   window that started at a caller's first call.
 - Job `throttle-purge` (in `main.ts jobs`, which no scheduler calls yet)
   removes spent rows and, since nothing could before, sessions that
-  ended over a day ago.
+  ended over a day ago. The one day is a retention number nobody ruled
+  on (an expired session is already unusable and nothing reads it
+  later): for the advisor to confirm or change.
+- Migration numbers: this slice used 2015 (the throttle) and 2016
+  (tenant guards, below). 2016 was not assigned to it; renumber if
+  another slice holds 2016.
+- Test edit, the only one: `rls-catalog.test.ts` expects the global
+  list to include `throttle_counters` (title and list). No other
+  existing test was edited.
 - Test `throttle-shared.test.ts`: two apps on one database, a limit
   hit on one is a 429 on the other and after a "restart"; a pair delay
   and the signup and failure limits are shared; keys hold no email; the
@@ -1943,8 +1951,10 @@ its documented residual); only its store moved.
   the cap by a few rows (best effort, as before). Two requests that
   lock rows in opposite orders could deadlock and one would answer 500;
   every step takes its rows in one fixed order, so none was seen. Rows
-  persist until the job runs. `TRUST_PROXY_HOPS` and signup answering by
-  success are unchanged.
+  persist until the job runs. A refused 429 now costs a database
+  transaction or three where it cost nothing in memory (the limit is
+  still checked before any password hash, the expensive part).
+  `TRUST_PROXY_HOPS` and signup answering by success are unchanged.
 
 **API headers (item 6, code review 10).** Every answer, errors and 404
 included, carries `Cache-Control: no-store`, `X-Content-Type-Options:
@@ -1964,13 +1974,15 @@ attributes, `img/font/connect/media/worker/object` allow `blob:` or
 camera, microphone and location to the site itself (the clock and
 voice-note screens use them) and denies the rest, and HSTS. Checked:
 the built app served with exactly these headers, loaded in headless
-Chrome (sign-in screen, which renders): no violation except one
+Chrome: the sign-in screen, then signed in as HR, an appraisal report
+PDF downloaded, and an employee clock-in with the (fake) camera, the
+location and the photo: no violation except one
 `script-src eval` report, which is the schema library's try/catch
 probe (`Function("")`, it falls back when blocked); Chrome rejected
 `bluetooth` as an unknown Permissions-Policy feature, so it was
-removed. Not checked: any signed-in screen, the clock camera and
-location, voice notes, or a PDF opened from a blob URL in a new tab; a
-violation there is possible and is the first thing to look at on the
+removed. Not checked: voice notes, any other screen, and a PDF opened
+from a blob URL in a new tab (the Print menu was not found to drive);
+a violation there is possible and is the first thing to look at on the
 next preview. `connect-src 'self'` means a site
 that calls an API on another origin must add it. No `<meta>` CSP: the
 offline single-file build inlines its script.
@@ -2051,5 +2063,21 @@ a sector change fails without a new reviewed version.
   guard is needed when a general-ledger export exists.
 - Inbound email `Authentication-Results`: unchanged, fails safe.
 
-**Not run here.** The real-PostgreSQL integration tests (no server in
-this session), a browser load of the headers, `pnpm audit`.
+**Not run here (stated plainly).**
+- The docker build, the compose smoke test and CI itself. The compose
+  and Dockerfile edits (digest pin, env) were read, not built; the
+  compose YAML was parsed and gives the expected `NODE_IMAGE` value.
+- `tests/ledger-kernel.test.ts`: its worker is killed (SIGKILL) part
+  way in this environment, at the same place on `edab0560`, so 8 of
+  its 38 tests were not executed here, before or after. Every other API
+  test file passed (210 of 211 files, 1671 tests, 50 skipped).
+- Signed-in screens beyond the clock and one PDF download under the
+  CSP, and a PDF opened in a new tab.
+- The EXIF stripper was run on real files (a baseline JPEG, a
+  progressive JPEG and a PNG made with PIL and exiftool): pixels decode
+  identical, no GPS, make, model, comment, XMP or IPTC remains, the
+  orientation stays, and the progressive file decodes in PIL and ffmpeg.
+  No photo from a phone, and no file with an embedded second picture
+  made by a real camera, was tried. The kept orientation segment is
+  minimal (exiftool's validate warns about missing resolution tags).
+- `pnpm audit`, the web unit and e2e suites.

@@ -37,7 +37,7 @@ export interface AuthLimits {
   maxDelayMs: number;
   /** Failed sign-ins on one account in an hour that raise an alert. */
   accountAlertFailures: number;
-  /** Most rows kept per kind of counter (see `put`). */
+  /** Most rows kept per kind of counter (see `room`). */
   maxKeys: number;
 }
 
