@@ -53,7 +53,7 @@ export function SettingsPage() {
                     {on ? "Switched on" : "Switched off"}</StatusPill>
                 </div>
                 <p className={s.muted}>{m.job}</p>
-                <p><strong>Risk left:</strong> {m.residual}</p>
+                <p><strong>Risk that remains:</strong> {m.residual}</p>
                 <p className={s.muted}>Register rows proposed:{" "}
                   {m.proposedRows.join(", ")}.{gateWhy === null ? ""
                     : ` ${gateWhy}`}</p>
