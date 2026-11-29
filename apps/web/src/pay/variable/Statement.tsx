@@ -1,8 +1,9 @@
 import { Explainable } from "../../components/explain";
+import { HoldBackLines } from "../../intel/pay/holdback/HoldBackLines";
 import { Money } from "../../ui/Money";
 import { AttainmentMeter } from "./Meters";
 import { Clawback, VarList, VarRow } from "./rows";
-import type { PdfCell, PdfDoc } from "../../pdf";
+import type { PdfCell, PdfDoc, PdfSection } from "../../pdf";
 import type { CommissionStatement, VariableSource } from "./source";
 import s from "../pay.module.css";
 
@@ -51,13 +52,14 @@ export function StatementLines(p: { v: VariableSource;
         end={<Explainable explanation={v.payableOf(st)}>
           <Money value={st.net} size="sm" /></Explainable>} />
       </VarList>
+      <HoldBackLines employeeId={st.employeeId} />
     </div>
   );
 }
 
 /** The same statement as a PDF: the same lines, from the same data. */
 export function statementPdf(v: VariableSource, st: CommissionStatement,
-  title: string): PdfDoc {
+  title: string, extra: PdfSection[] = []): PdfDoc {
   return {
     kind: "statement", title, subtitle: `${st.jobText}, ${st.departmentText}`,
     sections: [{ kvs: [
@@ -72,6 +74,6 @@ export function statementPdf(v: VariableSource, st: CommissionStatement,
         : { fils: st.clawback, signed: true }],
       ["Commission to pay", { fils: st.net }]] },
     { heading: "The plan", paragraphs: [v.commission.basis,
-      v.commission.notComputed] }],
+      v.commission.notComputed] }, ...extra],
   };
 }

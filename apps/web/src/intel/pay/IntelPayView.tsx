@@ -5,6 +5,8 @@ import { NotAvailable } from "./parts";
 
 const Liability = lazy(() => import("./liability/Liability")
   .then((m) => ({ default: m.Liability })));
+const Holdback = lazy(() => import("./holdback/Holdback")
+  .then((m) => ({ default: m.Holdback })));
 const Settings = lazy(() => import("./Settings")
   .then((m) => ({ default: m.Settings })));
 
@@ -15,6 +17,7 @@ const Settings = lazy(() => import("./Settings")
  *
  *   #/intel-pay                 the hub
  *   #/intel-pay/liability       live liability ticker
+ *   #/intel-pay/holdback        commission held until clients pay
  *   #/intel-pay/settings        the settings this module adds
  */
 export function IntelPayView(p: ViewProps) {
@@ -30,6 +33,7 @@ function pageOf(page: string | undefined) {
   switch (page) {
     case undefined: return <Hub />;
     case "liability": return <Liability />;
+    case "holdback": return <Holdback />;
     case "settings": return <Settings />;
     default: return <NotAvailable />;
   }

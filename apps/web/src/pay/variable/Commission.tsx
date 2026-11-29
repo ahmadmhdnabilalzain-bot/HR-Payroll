@@ -21,6 +21,7 @@ import { NotFound, useMakerChecker } from "../parts";
 import { useVariableSource } from "./load";
 import type { CommissionStatement } from "./source";
 import { Clawback, varStyles as r } from "./rows";
+import { useHoldBackSections } from "../../intel/pay/holdback/HoldBackLines";
 import { statementPdf, StatementLines } from "./Statement";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import s from "../pay.module.css";
@@ -140,12 +141,13 @@ function Record(p: { st: CommissionStatement }) {
   const { state } = useDemo();
   const status = commissionStatus(state.commissionMonths[v.commission.month]);
   const x = p.st;
+  const hold = useHoldBackSections(x.employeeId);
   return (
     <RecordTabs title={`${x.name}, ${v.commission.monthText}`}
       lede={`${x.jobText}, ${x.departmentText}`}
       back={{ label: "Sales commission", href: LIST }}
       actions={<DownloadDoc menu={false} doc={() => statementPdf(v, x,
-        `Commission statement, ${v.commission.monthText}: ${x.name}`)} />}
+        `Commission statement, ${v.commission.monthText}: ${x.name}`, hold)} />}
       avatar={{ id: x.employeeId, name: x.name }}
       status={{ word: COMMISSION_WORD[status], tone: TONE[status] }}
       stats={[

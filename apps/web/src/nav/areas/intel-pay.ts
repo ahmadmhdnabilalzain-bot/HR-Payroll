@@ -18,6 +18,12 @@ export const AREAS: readonly Area[] = [
     route: at("liability"),
     keywords: "gratuity end of service unused leave liability ticker " +
       "forecast cash flow earmark accrual method" },
+  { id: "ip.holdback", section: "pay", group: "changes",
+    label: { en: "Commission hold-back", ar: "حجز العمولة" },
+    status: "live", archetype: "custom", roles: WITH_EMPLOYEE, noIt: true,
+    route: at("holdback"),
+    keywords: "commission hold back held until client pays release " +
+      "clawback cancelled sale statement" },
   { id: "ip.settings", section: "setup", group: "pay",
     label: { en: "Pay intelligence settings",
       ar: "إعدادات ذكاء الرواتب" },

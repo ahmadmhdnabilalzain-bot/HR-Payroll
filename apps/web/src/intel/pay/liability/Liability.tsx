@@ -95,8 +95,11 @@ function Body() {
     return (
       <ul className={s.bars}>
         {view.series.map((p) => {
-          const max = Math.max(...view.series.map((x) => Number(x.total)));
-          const w = max === 0 ? 0 : Math.round(Number(p.total) / max * 100);
+          const all = view.series.map((x) => Number(x.total));
+          const max = Math.max(...all);
+          const min = Math.min(...all);
+          const w = max === min ? 100
+            : 8 + Math.round((Number(p.total) - min) / (max - min) * 92);
           return (
             <li key={p.date} className={s.bar}>
               <span>{day(p.date)}</span>
