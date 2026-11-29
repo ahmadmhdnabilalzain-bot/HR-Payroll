@@ -101,7 +101,9 @@ const ADDED = {
     "op-decline", "op-undo", "op-paid",
     // The red flags module and the justification action (24bk).
     "hrf-paypolicy", "hrf-short-reason", "hrf-short-decide",
-    "absence-justify"],
+    "absence-justify",
+    // The Emirati records module (24bt): one reducer type, one slice.
+    "emirati"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -110,8 +112,8 @@ const ADDED = {
     "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign",
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
-    "payPolicy", "shortNotes"],
-  slices: 10,
+    "payPolicy", "shortNotes", "emirati"],
+  slices: 11,
 };
 
 /**
@@ -231,7 +233,8 @@ describe("the registry equals today's lists", () => {
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
-      .toEqual(["hiring", "asks", "recruiting", "absence", "hrflags",
+      .toEqual(["hiring", "asks", "recruiting", "absence", "emirati",
+        "hrflags",
         "ledger", "otherpay", "pay", "payables", "payrun", "people-expiry",
         "people-more", "resign"]);
   });

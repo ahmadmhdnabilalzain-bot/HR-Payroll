@@ -3,7 +3,7 @@ import type {
   WfPerson,
   WfSeed,
 } from "../../demo/data/intel-workforce-types";
-import type { PdfCell, PdfDoc } from "../../pdf/types";
+import type { PdfCell, PdfDoc, PdfSection } from "../../pdf/types";
 import { dayText } from "./dates";
 import {
   bpsText,
@@ -57,9 +57,9 @@ export function kindWordOf(kind: keyof typeof EXIT_WORDS): string {
 }
 
 export function emiratiDoc(settings: { target: string; source: string;
-  rule: string; regime: string }, before: Position | Needs,
+  rule: string; regime: string; sector?: boolean }, before: Position | Needs,
 scen: ScenarioOut | Needs | null, opts: Option[] | Needs,
-asOf: string): PdfDoc {
+asOf: string, extra: PdfSection[] = []): PdfDoc {
   const rows: PdfCell[][] = [];
   if (!isNeeds(before)) {
     rows.push(["Now", before.base, before.nationals,
@@ -76,9 +76,13 @@ asOf: string): PdfDoc {
       ["Counting rule", settings.rule], ["Regime", settings.regime],
       ["As at", dayText(asOf)]],
     sections: [
-      { paragraphs: [NOT_ADVICE, "The target is a sector target, not a " +
-        "legal quota for this company. No fine or contribution is " +
-        "computed for a bank or insurer."] },
+      { paragraphs: settings.sector === false ? [NOT_ADVICE,
+        "Indicative figures from the stated rates, each with its source " +
+        "and status. Not a notice."] : [NOT_ADVICE,
+        "The target is a sector target, not a legal quota for this " +
+        "company. No fine or contribution is computed for a company " +
+        "under a sector target."] },
+      ...extra,
       { heading: "Share against the target", table: { columns: ["View",
         "Counted", "Emirati nationals", "Share", "Posts required",
         "Gap in posts"], rows } },

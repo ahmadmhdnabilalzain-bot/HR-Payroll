@@ -1,5 +1,6 @@
 import { ResignBadge } from "../resign/Status";
 import { FlagsFor } from "../hrflags/RedFlag";
+import { EmiratiProfile } from "../emirati/ProfileBlock";
 import { detailsFor } from "../demo/people-overlay";
 import { EquipmentSection } from "../it/Equipment";
 import { AppraisalHistory } from "./appraisal/TrendChart";
@@ -162,6 +163,7 @@ export function Profile(q: { id: string; view?: string | undefined }) {
           {on("kpis") && <Kpis person={x} />}
           {on("kpis") && <AppraisalHistory personId={x.id} />}
           {on("job") && <Employment person={x} />}
+          {on("job") && <EmiratiProfile personId={x.id} />}
           {on("documents") && <Documents person={x} />}
           {on("equipment") && (
             <EquipmentSection employeeId={x.id} mine={me} />)}

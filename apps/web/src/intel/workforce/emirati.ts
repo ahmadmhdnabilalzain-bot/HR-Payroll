@@ -1,4 +1,10 @@
-import { fils, mulDiv, type Fils } from "@payroll/engine";
+import {
+  emiratiRule,
+  fils,
+  formatAed,
+  mulDiv,
+  type Fils,
+} from "@payroll/engine";
 import type {
   WfGradeStart,
   WfPerson,
@@ -84,12 +90,21 @@ export function hiresToTarget(base: number, nationals: number,
     (10000 - targetBps));
 }
 
+const aedOf = (key: string): string =>
+  formatAed(fils(BigInt(Number(emiratiRule(key).value))));
+
+/** The resolution text was read (LEDGER 24bt): the fines are those of
+ * its Article 2, and Article 6(8) sets the target on the status before
+ * a circumvention. Amounts come from the engine's rule pack. */
 export const CABINET_43 = "Under Cabinet Resolution No. 43 of 2025, " +
   "companies face financial penalties if they deliberately reduce their " +
   "employee numbers, change their workforce classification or use other " +
-  "means to avoid meeting mandatory Emiratisation targets (u.ae, " +
-  "Employing Emiratis in the private sector; the resolution text is not " +
-  "read here).";
+  "means to avoid meeting mandatory Emiratisation targets: " +
+  `${aedOf("emirati.circumvention.fine_1")} the first time, ` +
+  `${aedOf("emirati.circumvention.fine_2")} the second and ` +
+  `${aedOf("emirati.circumvention.fine_3")} the third (Article 2); the ` +
+  "target is then set on the status before the circumvention " +
+  "(Article 6(8)). The text was read; a lawyer should verify it.";
 
 export const CBUAE_6_2025 = "For banks and insurers the CBUAE's " +
   "Emiratization violations regulation (C 6/2025) names circumvention " +
@@ -194,15 +209,17 @@ export interface Contribution {
   label: string;
 }
 
-/** The MOHRE contribution as read: only under the `MOHRE_50` regime. */
+/** The stated contribution: only under the `MOHRE_50` regime, and only
+ * as an indicative figure from the stated rate. */
 export function contribution(pos: Position, s: IntelSettings,
   onDate: string): Contribution | null {
   if (s.regime !== "MOHRE_50") return null;
   const p = intelParam("mohreMonthlyContributionFils", onDate);
   return { monthly: mulDiv(fils(BigInt(p.value as number)),
     BigInt(pos.gap), 1n, "DOWN"), status: statusOf(p),
-  label: "Illustrative, MOHRE sets the figure: unfilled posts x AED " +
-    "10,000 a month, as read on u.ae" };
+  label: "Indicative, from the stated rate, not a notice: unfilled " +
+    "posts x the monthly rate stated by u.ae (single source; no " +
+    "effective date and no formula were found)" };
 }
 
 export const bpsText = (bps: number): string =>
