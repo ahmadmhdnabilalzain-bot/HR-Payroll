@@ -179,7 +179,15 @@ async function signIn(page: Page, role: R): Promise<void> {
   await expect(page.locator("main").first()).toBeVisible();
 }
 
-const WALL = /outside your view|does not exist/i;
+const WALL = /outside your view|does not exist|not found/i;
+
+/** The page's own words when it is a wall or a missing page, else null. */
+async function wallOf(page: Page): Promise<string | null> {
+  const h1 = page.getByRole("heading", { level: 1 }).first();
+  if (await h1.count() === 0) return null;
+  const text = await h1.innerText();
+  return WALL.test(text) ? text : null;
+}
 
 /**
  * Findings carried to the next round, by page (LEDGER 25): each is a
@@ -187,8 +195,6 @@ const WALL = /outside your view|does not exist/i;
  * on these pages, or anywhere, still fails.
  */
 const CARRIED: { path: string; text: RegExp; why: string }[] = [
-  { path: "#/reports/documents", text: /^table-row \| .*20(29|28)/,
-    why: "the three last expiries (2029) have no person page to open" },
   { path: "#/people/verify/intake", text: /scan-0412/,
     why: "a scan from an unknown sender has no record yet" },
   { path: "#/me/hr-requests", text: /Air ticket|Letter/,
@@ -262,6 +268,7 @@ test.describe("the surfaces the owner named", () => {
       await page.waitForTimeout(300);
       expect(await stateOf(page), "the first row did nothing")
         .not.toBe(before);
+      expect(await wallOf(page), "the first row opens a wall").toBeNull();
     });
   }
 });
@@ -327,7 +334,9 @@ test("it: tabs and buttons do something", async ({ page }) => {
       if (await el.count() === 0) continue;
       const before = await stateOf(page);
       if (!await press(page, el)) continue;
-      await page.waitForTimeout(250);
+      // A busy machine: give the answer time to land.
+      await expect.poll(() => stateOf(page), { timeout: 1500 })
+        .not.toBe(before).catch(() => undefined);
       if (await stateOf(page) === before) {
         bad.push(`${path} | "${name}" did nothing when pressed`);
       }
@@ -434,7 +443,72 @@ for (const role of ROLES) {
         if (await stateOf(page) === before) {
           failed.push(`${path}: row did nothing`);
         }
+        const wall = await wallOf(page);
+        if (wall !== null) failed.push(`${path}: row opens "${wall}"`);
       }
       expect(failed).toEqual([]);
+    });
+
+  // Every link the role is shown opens a real page, not a wall.
+  test(`${role}: every link on the role's pages opens a page`,
+    async ({ page }) => {
+      test.setTimeout(420_000);
+      await signIn(page, role);
+      const found = new Map<string, string>();
+      for (const path of pathsOf(role)) {
+        await visit(page, path);
+        const hrefs = await page.evaluate(() => [...document
+          .querySelectorAll("main a[href^='#/'],main [data-href^='#/']")]
+          .map((e) => e.getAttribute("href") ??
+            e.getAttribute("data-href") ?? ""));
+        for (const h of hrefs) if (!found.has(h)) found.set(h, path);
+      }
+      const bad: string[] = [];
+      for (const [href, from] of found) {
+        await visit(page, href);
+        const wall = await wallOf(page);
+        if (wall !== null) bad.push(`${from} -> ${href}: "${wall}"`);
+      }
+      expect(bad, `${bad.length} of ${found.size} links\n${bad.join("\n")}`)
+        .toEqual([]);
+    });
+
+  // The bell and Notices: every item is a link to a real page.
+  test(`${role}: the bell and Notices open real pages`,
+    async ({ page }) => {
+      test.setTimeout(240_000);
+      await signIn(page, role);
+      await visit(page, "#/home");
+      const bell = page.getByRole("button", { name: /^Notifications/ })
+        .first();
+      const sheet = page.getByRole("dialog", { name: "Notifications" });
+      const items = async () => {
+        await bell.click();
+        await expect(sheet).toBeVisible();
+        await expect(sheet.locator("li:not(:has(a[href]))")).toHaveCount(0);
+        return sheet.locator("li a[href]");
+      };
+      // Each item by its address (opening one may mark it read).
+      const hrefs = await (await items()).evaluateAll((els) => els
+        .map((e) => e.getAttribute("href") ?? ""));
+      expect(hrefs.length).toBeGreaterThan(0);
+      await page.keyboard.press("Escape");
+      const bad: string[] = [];
+      for (const href of new Set(hrefs)) {
+        await visit(page, "#/home");
+        const a = (await items()).and(page.locator(`[href="${href}"]`))
+          .first();
+        if (await a.count() === 0) continue;
+        await a.click();
+        await page.waitForTimeout(250);
+        const wall = await wallOf(page);
+        if (wall !== null) bad.push(`bell ${href}: "${wall}"`);
+        if (/#\/(people|home)\/?$/.test(await page.evaluate(() =>
+          location.hash))) bad.push(`bell ${href}: a front page`);
+      }
+      await visit(page, "#/home/notices");
+      await expect(page.locator("main li[data-key]:not(:has(a[href]))"))
+        .toHaveCount(0);
+      expect(bad).toEqual([]);
     });
 }

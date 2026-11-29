@@ -1,7 +1,7 @@
 import { hrefOf } from "../demo/route";
 import { dayCountVars } from "../people/words";
 import { useDemo } from "../demo/state";
-import { annualNow, personFor } from "../demo/time-off";
+import { annualNow, canSee, personFor } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { countryName } from "../people/words";
@@ -40,9 +40,11 @@ export function MyProfile() {
             { label: t("me.nationality"),
               value: countryName(x.nationality, lang) },
             { label: t("me.approver"),
-              value: approver === null ? "" : (
-                <a href={hrefOf("people", approver.id)}>
-                  {approver.name[lang]}</a>) }]} />) },
+              // A link only where the viewer may open that profile.
+              value: approver === null ? ""
+                : canSee(data, state, approver.id) ? (
+                  <a href={hrefOf("people", approver.id)}>
+                    {approver.name[lang]}</a>) : approver.name[lang] }]} />) },
         { id: "pay", label: t("me.tabPay"), render: () => (
           <>
             <KeyValues items={[{ label: t("me.iban"),

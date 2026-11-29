@@ -1075,19 +1075,35 @@ Rulings made while merging (Claude's calls, the owner can overrule):
 
 Guard: `apps/web/e2e/no-dead-clicks.spec.ts` (laptop, five roles): the
 named surfaces, Home counts and names, chart marks, IT tabs and buttons,
-and a sweep of every route a role may open. Findings before and after
-(the sweep detector frozen first): HR 58 to 0, GM 57 to 0, manager 12 to
-0, employee 11 to 0, IT 43 to 0, with the carried list below set aside;
-named surfaces 13 of 14 red to 0; Home 4 roles red to 0.
+a sweep of every route a role may open, every link the role is shown
+(must not open a wall or a missing page) and the bell and Notices.
 
-Carried (listed in `CARRIED` in the spec, each a row with no page of its
-own yet): the three last expiries on `#/reports/documents`, a scan from an
-unknown sender on `#/people/verify/intake`, travel and letter rows on
-`#/me/hr-requests`. They need the item pages.
+Findings, the final spec run on the old build (before) and the new one
+(after), sweep of pressable-looking rows and tiles per role:
+HR 42 to 0, GM 43 to 0, manager 10 to 0, employee 9 to 0, IT 37 to 0.
+Named surfaces: 13 of 14 red to 0. Home counts, names, statuses: HR 63,
+GM 42, manager 17, IT 3 to 0. Chart marks without a tooltip or link: HR
+and GM red to 0. Links that open a wall: manager 1, employee 1 (the
+approver on My profile) to 0. IT controls: 1 (the Pay calendar's
+Previous at its first month, now disabled) to 0.
+
+Three buckets. Fixed: rows, tiles, chips, names and marks now link or
+answer. Exempted with `data-static` (information with nowhere to go):
+read-only setting rows (pay groups and the like), the Teams card preview,
+the badge row with no owner. Carried (`CARRIED` in the spec): the scan
+from an unknown sender on `#/people/verify/intake`, and travel and letter
+rows on `#/me/hr-requests` (they need the item pages).
 
 Rulings: where no record page exists a row opens the nearest real page
 (leave opens the person's leave requests, a shift the planned weeks, a
 document My profile, a holiday the policies, payday the payslips, a seat
-nobody holds the vacancies). Plain facts that have nowhere to go carry
-`data-static`. The audit's IT items (Jobs, KPI Library, Auditor access
-tabs, Test connection) were already live: the tab was the selected one.
+nobody holds the vacancies). The audit's IT items (Jobs, KPI Library,
+Auditor access tabs) were the selected tab of two, and "ERP regions" are
+scroll regions, not controls; GL and Teams "Test connection" worked but
+kept the other page's result on screen (now reset per page). Found on
+the way: the documents report linked row n to the n-th document, not to
+its own person (fixed). List items keep their list role (no link role on
+an `li`); keyboard Enter and Space still act when the item has focus.
+The old `no-dead-bell`, `no-dead-home` and `no-dead-dashboards` specs
+switch role through the removed "Viewing as" menu and time out for four
+roles; the bell is now covered for all five in the new spec.

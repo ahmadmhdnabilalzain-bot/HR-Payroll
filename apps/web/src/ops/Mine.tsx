@@ -21,6 +21,7 @@ import {
 import {
   deadlineText,
   dueOf,
+  hrefIfOpen,
   ItemLink,
   PhaseStatus,
   ShiftPill,
@@ -109,6 +110,8 @@ export function MySchedule() {
   const who = useWho();
   const { state, dispatch } = useDemo();
   const [ask, setAsk] = useState<ScheduleCellRow | null>(null);
+  // Days and swaps open My calendar where the role has one.
+  const cal = hrefIfOpen(state.role, "me", "calendar") ?? undefined;
   const row = scheduleRows(t, state).find((r) => r.employeeId === who.me);
   const from = mondayOf(t.asOf);
   const weeks = t.schedule.weeks.filter((w) => w.from >= from).slice(0, 2);
@@ -155,8 +158,8 @@ export function MySchedule() {
                   </li>
                 ) : (
                   <LinkItem key={c.date} className={s.item}
-                    href={hrefOf("me", "calendar")}
-                    data-today={c.date === t.asOf}>{body}</LinkItem>
+                    href={cal} data-today={c.date === t.asOf}>{body}
+                  </LinkItem>
                 );
               })}
           </ul>
@@ -167,8 +170,7 @@ export function MySchedule() {
         {mine.length === 0 ? <p className={s.muted}>None yet.</p> : (
           <ul className={s.list}>
             {mine.map((x) => (
-              <LinkItem key={x.id} className={s.item}
-                href={hrefOf("me", "calendar")}>
+              <LinkItem key={x.id} className={s.item} href={cal}>
                 <span className={s.itemMain}>
                   <strong>{swapLine(x, who.name, dayText(x.date,
                     who.lang))}</strong>
