@@ -4,7 +4,8 @@ import {
   LATENCY_KINDS,
   LATENCY_NOTE,
 } from "../../demo/data/governance";
-import type { LatencyCell, LatencyGrid } from "../../demo/data/governance-types";
+import type { LatencyCell, LatencyGrid }
+  from "../../demo/data/governance-types";
 import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
 import { gate, viewerOf } from "./access";
