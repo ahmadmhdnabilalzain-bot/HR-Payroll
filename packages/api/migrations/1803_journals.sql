@@ -254,11 +254,34 @@ BEGIN
       'credit %, header says % lines and %', jid, s.n, s.d, s.c,
       h.line_count, h.total_debit;
   END IF;
-  IF h.reverses_id IS NOT NULL AND (SELECT o.reverses_id IS NOT NULL
-    OR o.total_debit <> h.total_debit FROM journals o
-    WHERE o.company_id = NEW.company_id AND o.id = h.reverses_id) THEN
-    RAISE EXCEPTION 'a reversal mirrors one journal that is not itself '
-      'a reversal';
+  IF h.reverses_id IS NOT NULL THEN
+    IF (SELECT o.reverses_id IS NOT NULL FROM journals o
+      WHERE o.company_id = NEW.company_id AND o.id = h.reverses_id) THEN
+      RAISE EXCEPTION 'a reversal mirrors one journal that is not itself '
+        'a reversal';
+    END IF;
+    -- Line by line: same account, dimensions, tax and source, sides
+    -- swapped, in the same order.
+    IF (SELECT count(*) FROM journal_lines r
+      JOIN journal_lines o ON o.company_id = r.company_id
+        AND o.journal_id = h.reverses_id AND o.line_no = r.line_no
+      WHERE r.company_id = NEW.company_id AND r.journal_id = jid
+        AND r.account_code = o.account_code AND r.debit = o.credit
+        AND r.credit = o.debit AND r.source_type = o.source_type
+        AND r.source_id = o.source_id
+        AND r.department_id IS NOT DISTINCT FROM o.department_id
+        AND r.employee_ref IS NOT DISTINCT FROM o.employee_ref
+        AND r.project_id IS NOT DISTINCT FROM o.project_id
+        AND r.business_line IS NOT DISTINCT FROM o.business_line
+        AND r.tax_code IS NOT DISTINCT FROM o.tax_code
+        AND r.vat_amount IS NOT DISTINCT FROM o.vat_amount
+        AND r.tax_decided_by IS NOT DISTINCT FROM o.tax_decided_by)
+      <> h.line_count
+      OR h.line_count <> (SELECT o.line_count FROM journals o
+        WHERE o.company_id = NEW.company_id AND o.id = h.reverses_id) THEN
+      RAISE EXCEPTION 'a reversal mirrors one journal that is not itself '
+        'a reversal, line by line';
+    END IF;
   END IF;
   RETURN NULL;
 END
@@ -271,6 +294,29 @@ CREATE CONSTRAINT TRIGGER journal_lines_balance
   AFTER INSERT ON journal_lines
   DEFERRABLE INITIALLY DEFERRED
   FOR EACH ROW EXECUTE FUNCTION journals_balance();
+
+-- A new counter starts at zero and a new head at the genesis hash: the
+-- app role cannot seed them at will.
+CREATE FUNCTION ledger_counters_start() RETURNS trigger
+  LANGUAGE plpgsql
+  AS $$
+BEGIN
+  IF TG_TABLE_NAME = 'journal_series' THEN
+    IF NEW.last_number <> 0 THEN
+      RAISE EXCEPTION 'a journal series starts at zero';
+    END IF;
+  ELSIF NEW.seq <> 0 OR NEW.hash <> repeat('0', 64) THEN
+    RAISE EXCEPTION 'a ledger head starts at the genesis hash';
+  END IF;
+  RETURN NEW;
+END
+$$;
+CREATE TRIGGER journal_series_start
+  BEFORE INSERT ON journal_series
+  FOR EACH ROW EXECUTE FUNCTION ledger_counters_start();
+CREATE TRIGGER ledger_heads_start
+  BEFORE INSERT ON ledger_heads
+  FOR EACH ROW EXECUTE FUNCTION ledger_counters_start();
 
 -- A series only counts up by one; a head only moves forward by one.
 CREATE FUNCTION ledger_counters_forward() RETURNS trigger
@@ -304,7 +350,7 @@ BEGIN
       f, current_schema());
   END LOOP;
   FOREACH f IN ARRAY ARRAY['journals_set_tx()',
-    'ledger_counters_forward()'] LOOP
+    'ledger_counters_forward()', 'ledger_counters_start()'] LOOP
     EXECUTE format('ALTER FUNCTION %s SET search_path = pg_catalog', f);
   END LOOP;
 END

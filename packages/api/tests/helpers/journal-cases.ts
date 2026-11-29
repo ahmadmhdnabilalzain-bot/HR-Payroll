@@ -270,6 +270,32 @@ export function journalCoreCases(open: () => Promise<DbPair>): void {
       });
   });
 
+  describe("counters", () => {
+    it("the app role cannot seed a counter or a head", async () => {
+      await expect(w.as(COMPANY_A, USER_A, (tx) => tx.query(
+        `INSERT INTO journal_series (company_id, entity_id, series,
+           last_number) VALUES ($1, $2, 'ZZ', 5)`, [COMPANY_A, a()])))
+        .rejects.toThrow(/starts at zero/);
+      await w.admin.exec("DELETE FROM ledger_heads");
+      await expect(w.as(COMPANY_A, USER_A, (tx) => tx.query(
+        `INSERT INTO ledger_heads (company_id, entity_id, seq, hash)
+         VALUES ($1, $2, 0, $3)`, [COMPANY_A, a(), "1".repeat(64)])))
+        .rejects.toThrow(/genesis/);
+      await expect(w.as(COMPANY_A, USER_A, (tx) => tx.query(
+        `INSERT INTO ledger_heads (company_id, entity_id, seq, hash)
+         VALUES ($1, $2, 3, $3)`, [COMPANY_A, a(), "0".repeat(64)])))
+        .rejects.toThrow(/genesis/);
+    });
+
+    it("the verifier flags a gap in a series' numbers", async () => {
+      await post();
+      await post();
+      await w.admin.exec("ALTER TABLE journal_series DISABLE TRIGGER USER");
+      await w.admin.exec("UPDATE journal_series SET last_number = 5");
+      expect((await verifyLedger(w.admin, COMPANY_A)).ok).toBe(false);
+    });
+  });
+
   describe("reversal", () => {
     const reverse = (id: string, at = AT) => w.as(COMPANY_A, USER_A,
       (tx) => insertReversal(tx, w.writer(COMPANY_A, USER_A, at), id,
@@ -333,6 +359,33 @@ export function journalCoreCases(open: () => Promise<DbPair>): void {
         await expect(raw(p.id, 10_000)).rejects.toThrow(/duplicate key/);
         const q = await post(simple(a(), 300n));
         await expect(raw(q.id, 299)).rejects.toThrow(/mirrors one journal/);
+      });
+
+    it("the database refuses a reversal that is not line by line",
+      async () => {
+        // Same total, different accounts: not a mirror.
+        const p = await post(simple(a(), 400n));
+        await expect(w.as(COMPANY_A, USER_A, async (tx) => {
+          const id = randomUUID();
+          await tx.query(
+            `INSERT INTO journals (id, company_id, entity_id, series,
+               number, entry_date, posting_date, period_year, period_month,
+               origin, source_type, source_id, reverses_id, created_by,
+               line_count, total_debit, tx_id, chain_seq, prev_hash, hash,
+               created_at)
+             VALUES ($1, $2, $3, 'RR', 1, '2026-03-10', '2026-03-10', 2026,
+               3, 'system', 'test-event', 'ev-1', $4, $5, 2, 400, 0, 50,
+               $6, $6, $7)`, [id, COMPANY_A, a(), p.id, USER_A,
+              "d".repeat(64), AT]);
+          await tx.query(
+            `INSERT INTO journal_lines (company_id, journal_id, entity_id,
+               line_no, account_code, debit, credit, account_class,
+               source_type, source_id) VALUES
+               ($1, $2, $3, 1, '6110', 0, 400, 'normal', 'test-event',
+                'ev-1'),
+               ($1, $2, $3, 2, '2010', 400, 0, 'normal', 'test-event',
+                'ev-1')`, [COMPANY_A, id, a()]);
+        })).rejects.toThrow(/line by line/);
       });
   });
 

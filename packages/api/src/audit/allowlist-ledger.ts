@@ -22,5 +22,9 @@ export const LEDGER_AUDIT_CHECKS: Record<string, Check> = {
   lineCount: isInt,
   journalOrigin: word(/^(system|manual)$/),
   checkedCount: isInt,
+  ledgerPeriod: word(/^[0-9]{4}-[0-9]{2}$/),
+  ledgerStatus: word(/^(open|soft-closed|closed)$/),
+  exceptionKind: word(/^(reopen|post)$/),
+  grantName: word(/^[a-z][a-z-]{1,19}$/),
   integrityOk: (v) => typeof v === "boolean",
 };

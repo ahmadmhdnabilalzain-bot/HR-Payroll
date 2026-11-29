@@ -59,6 +59,7 @@ export async function seedLedgerRows(admin: Db, c: string,
      VALUES ($1, $2, 'business-line', 'life', 'Life', 'حياة', $3, $4)`,
     [ledgerRowId(c, "e6"), c, user, AT]);
   await seedJournalRows(admin, c, user);
+  await seedControlRows(admin, c, user);
 }
 
 /**
@@ -74,10 +75,10 @@ async function seedJournalRows(admin: Db, c: string, user: string)
   await admin.transaction(async (tx) => {
     await tx.query(
       `INSERT INTO ledger_heads (company_id, entity_id, seq, hash)
-       VALUES ($1, $2, 1, $3)`, [c, e, HEX_B]);
+       VALUES ($1, $2, 0, $3)`, [c, e, HEX_0]);
     await tx.query(
-      `INSERT INTO journal_series (company_id, entity_id, series,
-         last_number) VALUES ($1, $2, 'GJ', 1)`, [c, e]);
+      `INSERT INTO journal_series (company_id, entity_id, series)
+       VALUES ($1, $2, 'GJ')`, [c, e]);
     await tx.query(
       `INSERT INTO journals (id, company_id, entity_id, series, number,
          entry_date, posting_date, period_year, period_month, origin,
@@ -96,5 +97,39 @@ async function seedJournalRows(admin: Db, c: string, user: string)
     await tx.query(
       `INSERT INTO journal_detail (company_id, journal_id, body_enc,
          digest) VALUES ($1, $2, 'v1.k.sealed', $3)`, [c, j, HEX_A]);
+    await tx.query(
+      `UPDATE journal_series SET last_number = 1 WHERE company_id = $1`,
+      [c]);
+    await tx.query(
+      `UPDATE ledger_heads SET seq = 1, hash = $2 WHERE company_id = $1`,
+      [c, HEX_B]);
   });
+}
+
+/** A period, a lock exception, a grant and a log row (1804, 1805). */
+async function seedControlRows(admin: Db, c: string, user: string)
+  : Promise<void> {
+  const e = entityOf(c);
+  const other = ledgerRowId(c, "e9");
+  await admin.query(
+    `INSERT INTO ledger_periods (company_id, entity_id, year, month,
+       status, changed_by, changed_at)
+     VALUES ($1, $2, 2026, 2, 'soft-closed', $3, $4)`, [c, e, user, AT]);
+  await admin.query(
+    `INSERT INTO lock_exceptions (id, company_id, entity_id, kind,
+       period_year, period_month, subject_ref, reason, expires_at,
+       requested_by, requested_at)
+     VALUES ($1, $2, $3, 'reopen', 2026, 2, '2026-02', 'late invoice',
+       '2026-04-01T00:00:00Z', $4, $5)`,
+    [ledgerRowId(c, "ea"), c, e, user, AT]);
+  await admin.query(
+    `INSERT INTO finance_grants (id, company_id, entity_id, user_id,
+       grant_name, expires_at, proposed_by, proposed_at)
+     VALUES ($1, $2, $3, $4, 'prepare', '2027-01-01T00:00:00Z', $5, $6)`,
+    [ledgerRowId(c, "eb"), c, e, user, other, AT]);
+  await admin.query(
+    `INSERT INTO finance_actions (id, company_id, entity_id, subject_type,
+       subject_id, action, user_id, at)
+     VALUES ($1, $2, $3, 'finance-grant', $4, 'request', $5, $6)`,
+    [ledgerRowId(c, "ec"), c, e, ledgerRowId(c, "eb"), other, AT]);
 }

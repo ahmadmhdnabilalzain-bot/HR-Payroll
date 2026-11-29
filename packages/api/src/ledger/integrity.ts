@@ -89,6 +89,17 @@ export async function verifyEntityChain(tx: Db, companyId: string,
       checked += 1;
     }
   }
+  const gaps = await tx.query(
+    `SELECT 1 FROM journal_series s WHERE s.company_id = $1
+       AND s.entity_id = $2 AND (s.last_number <>
+         (SELECT count(*) FROM journals j WHERE j.company_id = s.company_id
+            AND j.entity_id = s.entity_id AND j.series = s.series)
+       OR s.last_number <> COALESCE((SELECT max(j.number) FROM journals j
+         WHERE j.company_id = s.company_id AND j.entity_id = s.entity_id
+           AND j.series = s.series), 0))`, [companyId, entityId]);
+  if (gaps.length > 0) {
+    return { ok: false, checked, firstBadSeq: checked + 1 };
+  }
   const [head] = await tx.query<{ seq: bigint; hash: string }>(
     `SELECT seq, hash FROM ledger_heads
      WHERE company_id = $1 AND entity_id = $2`, [companyId, entityId]);
