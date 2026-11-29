@@ -260,7 +260,7 @@ function BandFigure(q: { x: ListSummary; seg: string | undefined;
     : () => q.onSeg(seg), label: `${q.x.value} ${q.x.label}: show these` });
   const body = (
     <>
-      <span className={`${s.bandValue} tabular`}>{q.x.value}</span>
+      <span className={`${s.bandValue} tabular`}>{q.x.value}</span>{" "}
       <span className={s.bandLabel}>{q.x.label}</span>
     </>
   );
