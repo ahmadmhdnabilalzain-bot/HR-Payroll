@@ -43,7 +43,8 @@ export function Equipment(p: { employeeId: string; leaving?: boolean }) {
           before the last working day.</p>)}
       <ul className={s.mine} aria-label="Equipment held">
         {held.map((a) => (
-          <li key={a.tag} className={s.mineRow}>
+          // Information: an asset has no record page of its own.
+          <li key={a.tag} className={s.mineRow} data-static="">
             <span>
               <span className={s.cardName}>{a.model.name}</span>
               <span className={s.muted}>{" "}· {a.tag}, serial{" "}

@@ -234,8 +234,9 @@ const SURFACES: { role: R; path: string; rows: string; what: string;
     rows: "main article ol li" },
   { role: "hr", path: "#/pay-run/pay", what: "payment records",
     rows: "main table tbody tr" },
-  { role: "hr", path: "#/people/growth/appraisals", what: "appraisals",
-    rows: "main li[data-key], main table tbody tr" },
+  // The cycle's Reviews tab (the appraisals page is the cycle overview).
+  { role: "hr", path: "#/people/growth/appraisals/cyc-2026-q4/reviews",
+    what: "appraisals", rows: "main ul li[class*='_row_']" },
   { role: "manager", path: "#/me/team-reviews",
     what: "appraisals", rows: "main li[data-key], main table tbody tr" },
 ];
@@ -432,7 +433,9 @@ for (const role of ROLES) {
       for (let i = 0; i < paths.length; i += stride) {
         const path = paths[i] ?? "#/home";
         await visit(page, path);
-        const rows = page.locator("main [data-rowlink]");
+        // Choosing the chosen segment again changes nothing: skip it.
+        const rows = page.locator(
+          "main [data-rowlink]:not([aria-pressed='true'])");
         const n = await rows.count();
         if (n === 0) continue;
         const before = await stateOf(page);

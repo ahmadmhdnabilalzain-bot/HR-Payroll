@@ -109,8 +109,10 @@ test("an employee opens their own paper and not a colleague's",
     await page.goto("/");
     await asRole(page, /^Employee/);
     await go(page, "#/me/documents");
-    await page.getByRole("link", { name: /Passport|visa|Emirates/i })
-      .first().click();
+    // The row itself opens My profile now; its Open link opens the paper.
+    await page.locator("main li").filter({
+      hasText: /Passport|visa|Emirates/i })
+      .getByRole("link", { name: /^Open/ }).first().click();
     await expect(page.locator("img[data-doc-page]")).toBeVisible();
     await expect(page.getByRole("button", { name: "Show number" }))
       .toBeVisible();

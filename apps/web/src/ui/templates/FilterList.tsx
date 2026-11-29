@@ -169,7 +169,7 @@ export function FilterList<T>(p: {
           {band.map((x) => (
             <BandFigure key={x.label} x={x}
               seg={p.segments?.find((g) => g.label === x.label)?.id}
-              onSeg={setSeg} />
+              chosen={seg} onSeg={setSeg} />
           ))}
         </div>
       )}
@@ -254,7 +254,8 @@ export function FilterList<T>(p: {
  * filter); a figure with no segment (the total) is static.
  */
 function BandFigure(q: { x: ListSummary; seg: string | undefined;
-  onSeg(id: string): void }) {
+  /** The segment the list shows now. */
+  chosen: string; onSeg(id: string): void }) {
   const seg = q.seg;
   const row = useRowLink({ onActivate: seg === undefined ? undefined
     : () => q.onSeg(seg), label: `${q.x.value} ${q.x.label}: show these` });
@@ -265,7 +266,7 @@ function BandFigure(q: { x: ListSummary; seg: string | undefined;
     </>
   );
   if (seg === undefined) return <div data-static="">{body}</div>;
-  return <div {...row}>{body}</div>;
+  return <div {...row} aria-pressed={q.chosen === seg}>{body}</div>;
 }
 
 /** A segment's count: on a change the new number rises in whole (never
