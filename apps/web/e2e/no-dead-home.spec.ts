@@ -116,7 +116,13 @@ async function pressEveryLink(page: Page, hrefs: string[]): Promise<void> {
     // To the middle: "in view" can still be under the sticky header
     // (Decisions, just shown, leaves the cards above it at the top).
     await el.evaluate((e) => e.scrollIntoView({ block: "center" }));
-    const box = await el.boundingBox();
+    // A link that wraps is pressed at its first line box: the middle of
+    // its bounding box can fall in the gap between two lines.
+    const box = await el.evaluate((e) => {
+      const r = e.getClientRects()[0];
+      return r === undefined ? null : { x: r.x, y: r.y, width: r.width,
+        height: r.height };
+    });
     if (box === null) { failed.push(`${href}: not on screen`); continue; }
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
     if (href.startsWith("#approvals")) {

@@ -382,7 +382,10 @@ for (const [w, h] of SIZES) {
 }
 
 test.describe("the first-load opening", () => {
-  test.use({ storageState: { cookies: [], origins: [] } });
+  // Signed in (the sign-in page has no main links), opening not seen.
+  const origin = process.env["E2E_BASE_URL"] ?? "http://localhost:4173";
+  test.use({ storageState: { cookies: [], origins: [{ origin,
+    localStorage: [{ name: "signedIn", value: "hr" }] }] } });
   for (const [w, h] of [[1366, 768], [1536, 864]] as const) {
     test(`frees the product on weak graphics ${w}x${h}`,
       async ({ page }, info) => {
