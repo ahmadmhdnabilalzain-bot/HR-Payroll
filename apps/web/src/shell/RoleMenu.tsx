@@ -141,8 +141,8 @@ export function RoleMenu() {
                 {dark ? t("shell.toLight") : t("shell.toDark")}
               </span>
             </button>
-            <DensityMenuItem className={s.menuItem} />
           </div>
+          <DensityMenuItem className={s.menuItem} />
           <div role="group" aria-label={t("shell.signedInAs",
             { name: myName })} className={pm.mine}>
             <p className={pm.me}>

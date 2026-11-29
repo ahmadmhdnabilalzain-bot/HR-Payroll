@@ -18,6 +18,8 @@ import type { PdfDoc } from "../../pdf";
 import { ApprovalForm, FilterList, type FormValues } from "../../ui/templates";
 import { useMoney } from "../fmt";
 import { usePlanningSource } from "./load";
+import { SheetToggle } from "../../grid/SheetPage";
+import { CompSheet } from "../../grid/sheets/CompSheet";
 import s from "./planning.module.css";
 
 type Row = MeritRow & { proposal: PlanProposal | null;
@@ -35,6 +37,7 @@ export function CompensationScreen() {
   const mc = useMakerChecker();
   const { signed: plus } = useMoney();
   const [open, setOpen] = useState(false);
+  const [sheet, setSheet] = useState(false);
   const done = signedOffIds(state);
   const item = (id: string): PlanItem | null => state.planBatches
     .flatMap((x) => x.items).find((i) => i.employeeId === id) ?? null;
@@ -107,6 +110,13 @@ export function CompensationScreen() {
   ) : null;
   const options = [0, 1, 2, 3].filter((n) => n === 0 ||
     canPropose.some((r) => r.allowedSteps >= n));
+  if (sheet) {
+    return <CompSheet title="Compensation planning, as a spreadsheet"
+      rows={rows.map((r) => ({ ...r, signedSteps: r.signed?.steps ?? null }))}
+      poolSteps={Object.fromEntries(m.pools.map((x) =>
+        [x.departmentId, x.poolSteps]))} stepFils={m.step}
+      back={<SheetToggle on onChange={setSheet} />} />;
+  }
   return (
     <>
       <FilterList title="Compensation planning"
@@ -162,7 +172,8 @@ export function CompensationScreen() {
             table: { columns: ["Department", "Rated people", "Pool"],
               rows: m.pools.map((x) => [x.departmentText, x.eligible,
                 { fils: x.pool }]) } }] })}
-        actions={primary} />
+        actions={<>{primary}<SheetToggle on={false}
+          onChange={setSheet} /></>} />
       <div className={s.wrap}>
         <div className={s.scroll} tabIndex={0} role="region"
           aria-label="Pools by department">

@@ -1,0 +1,62 @@
+import type { PersonRow } from "../../demo/data/run-types";
+import { useDemo } from "../../demo/state";
+import { useRunDetail } from "../../demo/useRunDetail";
+import { useLocale } from "../../i18n/LocaleProvider";
+import { amountsHidden } from "../../ui/mask";
+import { EditableGrid, type GridCol, type SaveResult } from "../EditableGrid";
+import type { Change } from "../model";
+import { DensityButton } from "../SheetPage";
+import { IBAN_KEY, ibanProblem, plainMoney, saveIbans, undoIbans }
+  from "./shared";
+
+/**
+ * The pay run's review as a spreadsheet: every person on the run, net
+ * and change against last month beside the bank account. Pay figures
+ * are the engine's and read only; the one editable column is a missing
+ * or mistyped bank account (HR), through the same check and audit line
+ * as the Fix step. Headline totals are not touched here.
+ */
+export function RunSheet() {
+  const { lang } = useLocale();
+  const { data, state, dispatch, source } = useDemo();
+  const d = useRunDetail();
+  const typos = new Set(data.badIbanIds());
+  const hr = state.role === "hr";
+  const fixable = (x: PersonRow): boolean => !x.inFile || typos.has(x.id);
+  const cols: GridCol<PersonRow>[] = [
+    { key: "name", label: "Person", min: 170, grow: 1.4,
+      text: (x) => x.name },
+    { key: "dept", label: "Department", text: (x) => x.department },
+    { key: "prev", label: "Last month net", end: true, sensitive: true,
+      text: (x) => x.prevNet === null ? "New" : plainMoney(x.prevNet, lang) },
+    { key: "net", label: "Net this month", end: true, sensitive: true,
+      text: (x) => plainMoney(x.net, lang) },
+    { key: "change", label: "Change", end: true, sensitive: true,
+      text: (x) => x.prevNet === null ? "New" : plainMoney(x.change, lang) },
+    { key: "file", label: "In the salary file",
+      text: (x) => x.inFile ? "Yes" : "Held, no bank account" },
+    { key: IBAN_KEY, label: "Bank account (IBAN)",
+      min: 220, grow: 1.4, sensitive: true,
+      text: () => "", editable: (x) => hr && fixable(x),
+      show: (x, t) => t !== "" ? t : fixable(x)
+        ? (x.inFile ? "Mistyped: type it here" : "Missing: type it here")
+        : "On file",
+      check: (x, t) => ibanProblem(source, state, lang, x.id, t) },
+  ];
+  const onSave = (changes: Change[]): SaveResult => {
+    const ids = saveIbans(dispatch, changes);
+    return { ok: true, message: `${ids.length} bank ${ids.length === 1
+      ? "account" : "accounts"} saved. The salary file is rebuilt.`,
+    undo: () => undoIbans(dispatch, ids) };
+  };
+  return (
+    <>
+      <p className="visually-hidden">
+        {d.people.length} people on this run.</p>
+      <EditableGrid label="Pay run review" rows={d.people}
+        rowId={(x) => x.id} rowName={(x) => x.name} cols={cols}
+        masked={amountsHidden(state)} readOnly={state.readOnly}
+        onSave={onSave} toolbar={<DensityButton />} />
+    </>
+  );
+}
