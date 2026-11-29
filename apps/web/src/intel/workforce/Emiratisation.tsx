@@ -110,7 +110,8 @@ export function Emiratisation() {
           <p className={s.note} data-contribution="">Indicative
             contribution: <Money value={contrib.monthly} size="sm" /> a
             month. {contrib.label}{" "}
-            <RuleFlag say={say} keys={["emirati.contribution.monthlyPerPostFils",
+            <RuleFlag say={say} keys={[
+              "emirati.contribution.monthlyPerPostFils",
               "emirati.contribution.formula"]} /></p>)}
         <div className={s.card}>
           <h2 className={s.h2}>Try a change</h2>
