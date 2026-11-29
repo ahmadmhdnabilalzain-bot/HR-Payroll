@@ -4350,3 +4350,33 @@ private when the owner says.
 - Competitor features: the owner wants no feature a competitor lists that
   we lack. A 100% guarantee cannot be given from public pages: the study
   states its coverage and is repeated before each client meeting.
+
+### 24cc. Owner rulings on the competitor-gap items (29 Nov)
+
+- End of service and leave encashment are NOT requested by the employee.
+  After a resignation or termination and the notice period, the company
+  (HR/PRO) issues a settlement document stating end-of-service pay,
+  leave encashment and all dues; the employee signs it; then the
+  cancellation proceeds. Build this as the exit step, from the UAE
+  procedure (researched and sourced first).
+- Earned wage access: no mid-month deduction unless the employee asks
+  for it. Not built as a headline feature; any version is employee
+  opt-in only and per client policy.
+- Disciplinary: warnings generated from attendance violations
+  (lateness frequency etc.) lead to warning letters held in the system.
+  Research the UAE rules on warnings and on termination routes.
+- Termination for lack of performance, and termination for reasons not
+  related to the employee (e.g. the company closing) with the
+  compensation due: research the UAE rules and program them, sourced;
+  no lawfulness claims (decisions stay "sign off / book / decline").
+- Overtime windows, holiday overtime, attendance tolerance, only
+  validated hours feeding pay, missing-hours days: all per client
+  policy; configuration, not features. Apply when the policy is given.
+- Hiring and talent management matter: a requisition with job-description
+  templates (e.g. teller); the form captures allowance breakdown (basic,
+  housing, transport...), years of experience, nationality (drop-down
+  incl. "does not matter"). Referral programme can sit on this.
+- Group health insurance and telehealth/pharmacy: not ours (PRO's job).
+- Multi-currency: later, only if a client asks.
+- Leave salary in advance: employee submits a request before a vacation
+  (like a salary advance); built as a feature, applied per client policy.
