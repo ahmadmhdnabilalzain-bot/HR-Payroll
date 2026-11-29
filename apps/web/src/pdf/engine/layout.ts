@@ -394,8 +394,8 @@ function letterBlock(c: Ctx): void {
   const right = c.left + c.width;
   c.page.textEnd({ x: right, y: c.y, text: c.generated, size: 9.5,
     face: "regular", gray: INK });
-  c.page.text({ x: c.left, y: c.y, text: `${c.words.ref} ${c.reference}`, size: 9.5,
-    face: "regular", gray: GREY });
+  c.page.text({ x: c.left, y: c.y, text: `${c.words.ref} ${c.reference}`,
+    size: 9.5, face: "regular", gray: GREY });
   c.y -= 10;
   if (d.to !== undefined && d.to.length > 0) {
     c.y -= 8;
