@@ -102,13 +102,11 @@ export async function makeApp(opts: AppOpts = {}) {
     receiptReader: opts.reader ?? nullReceiptReader,
     channels: fakes.ports,
     pdf: opts.pdf ?? textPdfRenderer(),
-<<<<<<< HEAD
     authLimits: { ...TEST_AUTH_LIMITS, ...opts.authLimits },
     trustProxyHops: opts.trustProxyHops ?? 0,
-=======
+
     // Finance grants are held per entity; the subject names it.
     grantHolders: financeGrantHolders(() => clock.now.toISOString()),
->>>>>>> worktree-agent-a483ae8cafaa6d400
   };
   const app = createApp(deps, opts.subjects === undefined ? {}
     : { subjects: opts.subjects });
