@@ -30,17 +30,49 @@ const hex4 = (n: number): string => n.toString(16).padStart(4, "0");
 /** Tabs, line breaks and the odd spaces all draw as one plain space. */
 const SPACES = /[\t\r\n -    ]/g;
 
+const INDIC = "٠١٢٣٤٥٦٧٨٩";
+
+/**
+ * Western digits as Arabic-Indic, in the figures only: a word that holds
+ * a Latin letter (an IBAN, a reference, a code) is an identifier and is
+ * left as it is. The decimal point and the thousands comma follow the
+ * digits (٫ and ٬).
+ */
+export function indicDigits(text: string): string {
+  return text.split(" ").map((w) => {
+    if (!/\d/.test(w) || /[A-Za-z]/.test(w)) return w;
+    return w.replace(/\d/g, (d) => INDIC[Number(d)]!)
+      .replace(/(?<=[٠-٩])\.(?=[٠-٩])/g, "٫")
+      .replace(/(?<=[٠-٩]),(?=[٠-٩])/g, "٬");
+  }).join(" ");
+}
+
+const TOKEN = /[A-Za-z0-9](?:[A-Za-z0-9]|[-.,:/](?=[A-Za-z0-9]))*/g;
+
+/**
+ * Every word that holds a digit (a date, an amount, a code, an IBAN)
+ * set in its own left-to-right isolate. Without it the bidi rules read
+ * "2024-01-15" after Arabic letters as three number groups and print
+ * them in the order 15-01-2024.
+ */
+export function isolateFigures(text: string): string {
+  return text.replace(TOKEN, (m) => /\d/.test(m) ? `\u2066${m}\u2069` : m);
+}
+
 export class ArabicTypo {
   private readonly cache = new Map<string, ShapedLine>();
   private readonly used = new Map<string, Used>();
 
-  constructor(readonly fonts: ArabicFonts, readonly rtl: boolean) {}
+  constructor(readonly fonts: ArabicFonts, readonly rtl: boolean,
+    readonly indic = false) {}
 
   private line(text: string, weight: Weight): ShapedLine {
     const key = `${weight}|${text}`;
     let hit = this.cache.get(key);
     if (hit === undefined) {
-      hit = shapeLine(text.replace(SPACES, " "), weight,
+      const plain = text.replace(SPACES, " ");
+      const iso = isolateFigures(plain);
+      hit = shapeLine(this.indic ? indicDigits(iso) : iso, weight,
         this.rtl ? "rtl" : "ltr", this.fonts);
       this.cache.set(key, hit);
     }

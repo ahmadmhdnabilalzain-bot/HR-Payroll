@@ -58,6 +58,9 @@ const Identity = z.strictObject({
      * data". Read from the pack alone; no screen or address switches
      * it off. */
     demoMark: z.boolean(),
+    /** Arabic files print their digits as Arabic-Indic (٠١٢) when true;
+     * Western (0123) when false or left out. English files never change. */
+    arabicIndicDigits: z.boolean().optional(),
   }),
   languages: z.strictObject({
     primary: z.literal("en"), secondary: z.literal("ar"),

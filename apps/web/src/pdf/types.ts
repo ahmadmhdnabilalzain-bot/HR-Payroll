@@ -74,4 +74,9 @@ export interface PdfDoc {
    * letter, which is then drawn left to right and never as "?".
    */
   lang?: Lang;
+  /**
+   * Digits of an Arabic file. Left out: the client's setting
+   * (LETTERHEAD.arabicIndicDigits). Western digits otherwise.
+   */
+  digits?: "western" | "arabic-indic";
 }

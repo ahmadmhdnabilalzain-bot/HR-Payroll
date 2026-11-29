@@ -591,7 +591,10 @@ export function buildPdfBytes(doc: PdfDoc, fonts?: ArabicFonts)
   : Uint8Array {
   const mode = pdfMode(doc);
   if (mode === "en") return build(doc, null);
-  typo = new ArabicTypo(fonts ?? loadedArabicFonts(), mode === "rtl");
+  const indic = mode === "rtl" && (doc.digits === undefined
+    ? LETTERHEAD.arabicIndicDigits : doc.digits === "arabic-indic");
+  typo = new ArabicTypo(fonts ?? loadedArabicFonts(), mode === "rtl",
+    indic);
   try {
     return build(doc, typo);
   } finally {

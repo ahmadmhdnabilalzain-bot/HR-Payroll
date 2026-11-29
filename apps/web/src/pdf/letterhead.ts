@@ -16,6 +16,10 @@ import { brandLogo } from "./brandAssets";
  */
 export const LETTERHEAD = {
   get name(): string { return tenantConfig().identity.name; },
+  /** Arabic files take Arabic-Indic digits (the client's setting). */
+  get arabicIndicDigits(): boolean {
+    return tenantConfig().identity.letterhead.arabicIndicDigits === true;
+  },
   /** The name in Arabic, when the tenant's pack has one, else null. */
   get nameAr(): string | null {
     const n = tenantConfig().identity.nameAr;
