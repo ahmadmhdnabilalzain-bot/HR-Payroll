@@ -4,6 +4,7 @@ import { explain } from "./explain";
 import { home } from "./home";
 import { inbox } from "./inbox";
 import { me } from "./me";
+import { payfx } from "./payfx";
 import { payrun } from "./payrun";
 import { people } from "./people";
 import { reports } from "./reports";
@@ -14,6 +15,6 @@ import { welcome } from "./welcome";
 
 /** The English catalog; the Arabic one is typed from it. */
 export const en = { common, errors, shell, home, people,
-  timeoff, explain, payrun, reports, tpl, inbox, me, welcome };
+  timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome };
 
 export type EnCatalog = typeof en;

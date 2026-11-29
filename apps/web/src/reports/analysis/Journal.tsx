@@ -1,4 +1,7 @@
+import { use, useMemo } from "react";
 import { hrefOf } from "../../demo/route";
+import { heldOutIds } from "../../payfx/hold";
+import { loadPayFx } from "../../payfx/load";
 import { useDemo } from "../../demo/state";
 import { deptHrefByName } from "../dash/itemSeam";
 import { useExtras } from "../../demo/data/payroll-extras-load";
@@ -15,7 +18,12 @@ export function Journal() {
   const x = useExtras();
   const { data, state } = useDemo();
   const { m } = useMoney();
-  const j = x.journal(state.ibans);
+  const fx = use(loadPayFx());
+  const held = useMemo(() => new Map(state.salaryHolds.filter((h) =>
+    heldOutIds(data, state).includes(h.employeeId))
+    .map((h) => [h.employeeId, h.reason])), [state, data]);
+  const j = held.size === 0 ? x.journal(state.ibans)
+    : fx.holdJournal(state.ibans, held);
   const why = x.journalExplain(j);
   const last = j.lines.length;
   const rows = [...j.lines.map((l) => [l.account, l.department,

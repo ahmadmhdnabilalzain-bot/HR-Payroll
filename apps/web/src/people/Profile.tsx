@@ -463,12 +463,25 @@ function Notes(q: { person: Person }) {
   // Expiring papers are said once, under Documents.
   const notes = openItemsOf(data, state, q.person.id)
     .filter((n) => n.fixKind !== "renew-document");
-  if (notes.length === 0) return null;
+  const hold = state.salaryHolds.find((h) =>
+    h.employeeId === q.person.id);
+  if (notes.length === 0 && hold === undefined) return null;
   const fixHref = state.role === "hr"
     ? openable(seatOf(state), "pay-run", "fix") : undefined;
   return (
     <Section id="notes-title" title={t("people.notes")}>
       <ul className={s.group}>
+        {hold !== undefined && (
+          <Go className={s.item} href={hrefOf("pay-run", "holds")}>
+            <span className={s.dot} aria-hidden="true" data-tone="danger" />
+            <span className={s.itemMain}>
+              <span className={s.itemTitle}>{t("payfx.holdFlag")}</span>
+              <span className={s.itemSub}>
+                {t("payfx.holdWhy", { reason: hold.reason })}</span>
+            </span>
+            <span className={s.itemEnd}>{t("people.stopsPay")}</span>
+          </Go>
+        )}
         {notes.map((n) => {
           const sev = severityOf(data, n);
           return (

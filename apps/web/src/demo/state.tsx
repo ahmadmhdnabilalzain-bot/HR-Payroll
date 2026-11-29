@@ -13,6 +13,7 @@ import { otherStaff, readSignedIn, withMe } from "./sign-in";
 import type { GrantId } from "../nav/seats";
 import { auditFor } from "./audit-actions";
 import { lazyRecord } from "../kernel/lazy";
+import { withHolds } from "../payfx/hold";
 import { registry } from "../kernel/registry";
 /** manager and employee: the team view and the self view; it: the IT
  * manager (access, connections, the audit chain; no company pay). */
@@ -171,9 +172,10 @@ export function DemoProvider(p: { source: DemoSource;
   children: ReactNode }) {
   const [state, rawDispatch] = useReducer(reduce, INITIAL,
     (s0) => signedInAtLoad({ ...s0 }, p.source));
-  const data = useMemo(() => withMe(p.source.at(state.ibans), state.meId,
-    state.role === "manager"), [p.source, state.ibans, state.meId,
-    state.role]);
+  const data = useMemo(() => withHolds(withMe(p.source.at(state.ibans),
+    state.meId, state.role === "manager"), { salaryHolds:
+    state.salaryHolds }), [p.source, state.ibans, state.meId,
+  state.role, state.salaryHolds]);
   const latest = useRef({ state, data });
   latest.current = { state, data };
   /** Every action that matters also adds one entry to the audit trail
