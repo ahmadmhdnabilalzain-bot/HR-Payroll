@@ -60,8 +60,9 @@ traded against price or tailoring; MINOR = noted.
   https://rulebook.centralbank.ae/en/rulebook/outsourcing-regulation-banks
 - [S10] Repo note `docs/research/2026-11-29-uae-intelligence-rules.md`
   section 15.2 (insurer outsourcing rules, read from the CBUAE rulebook
-  by an earlier agent; includes a correction of the definitions). Repo
-  secondary; not re-read at source by me unless stated below.
+  by an earlier agent). Repo secondary. I did not re-read the insurer
+  regulation at source. I did re-read the bank regulation's definitions
+  (section 7) and they correct one conclusion in this note: see G03.
 - [S11] Fintech Times, 2025-01-24, First Abu Dhabi Bank and Oracle
   Fusion Cloud HCM. T2. EXTRACT.
   https://thefintechtimes.com/first-abu-dhabi-bank-opts-for-oracle-cloud-software-to-optimise-human-resources/
@@ -83,7 +84,7 @@ is another agent's read; I cite it by file, not by its URLs.
 
 ## 1. Direct answer
 
-Yes. There is not one reason; there are about fifteen, and for a bank's
+Yes. There is not one reason; there are eighteen rows below, and for a bank's
 first-pass vendor review the competitors lead us on most of them today.
 The decisive ones are not about features. They are: (a) every
 established vendor shows independent attestation (ISO 27001, SOC 2
@@ -121,7 +122,7 @@ before bank" is Y (yes), P (partly), N (no).
 |-----|-----------------------------------|-----------|---------|-------|
 | G01 | Independent attestation           | most      | BLOCKER | P     |
 | G02 | Third-party penetration test      | 5 vendors | BLOCKER | Y     |
-| G03 | UAE hosting, stated and offered   | Keka,Zoho | STRONG  | Y     |
+| G03 | UAE hosting, stated and offered   | Keka,Zoho | STRONG* | Y     |
 | G04 | Contract paper (DPA, subproc.)    | Keka      | BLOCKER | Y     |
 | G05 | Uptime commitment, status page    | Keka,Zoho | STRONG  | P     |
 | G06 | Recovery targets, DR, backups     | Keka      | STRONG  | Y     |
@@ -138,7 +139,8 @@ before bank" is Y (yes), P (partly), N (no).
 | G17 | Privacy-law paper for the UAE     | Bayz,HONO | MINOR   | Y     |
 | G18 | Published API docs, status, SDKs  | Keka      | MINOR   | Y     |
 
-(+ means: minor for a bank's HR team, strong for the employee base.)
+(+ means: minor for a bank's HR team, strong for the employee base.
+* means: blocker if the bank reads CBUAE Art 6.1 to cover payroll.)
 
 ### G01 Independent attestation (ISO 27001, SOC 2 Type II)
 
@@ -152,12 +154,15 @@ before bank" is Y (yes), P (partly), N (no).
   ISO/IEC 27001, SOC 1, SOC 2 and GDPR certified" [S5]. Darwinbox lists
   ISO 27001, ISO 27701, SOC 1 Type 2 and SOC 2 Type 2 [S6] EXTRACT.
   gulfHR: "ISO-certified, Azure-hosted infrastructure" [S7] EXTRACT.
-  ZenHR: "ZenHR is SOC 2 compliant" [S8] EXTRACT, T3. Zoho: see
-  section 7.
-- What I could not see: no page showed the certification body, the
-  certificate number, the certificate date or the SOC 2 audit period
-  (Zoho's page does show validity dates, section 7). "Certificate not
-  sighted" for every vendor.
+  ZenHR: "ZenHR is SOC 2 compliant" [S8] EXTRACT, T3. Zoho: "ISO/IEC
+  27001 Valid Upto : 21-Aug-2028" with a certificate reference "IS
+  642819", and "Zoho is SOC 2 Type 2 compliant", audit period "December
+  to November annually" [S16], T1 marketing, EXTRACT. Zoho is the one
+  vendor whose page shows a certificate reference and validity date.
+- What I could not see: no page named the certification body or
+  showed an issue date; none showed a SOC 2 audit firm. Only Zoho gave
+  a validity date and an audit period. "Certificate not sighted" for
+  every vendor.
 - Bayzat's SOC 2 scope is stated as "security, availability, and
   confidentiality, among the five Trust Services Criteria" [S1]: three
   of five. Full reports go only "upon request and under NDA".
@@ -209,15 +214,27 @@ before bank" is Y (yes), P (partly), N (no).
     promise for every tenant.
   - Bayzat: "Your data is stored in secure, tier-1 data centers located
     as required by local regulations." [S1] No country is named.
-  - Zoho: two UAE data centres, Abu Dhabi and Dubai [S13] T2; whether
-    People and Payroll run there is not verified (section 7).
-  - Oracle: UAE regions exist (section 7); whether a given HCM tenant
-    is placed there is a contract matter, not read.
+  - Zoho: two UAE data centres, Abu Dhabi and Dubai [S13] T2, dated
+    "January 15, 2026" on the page (the opening may be earlier; I did
+    not find Zoho's own announcement). Whether People and Payroll run
+    there is not verified.
+  - Oracle: its cloud infrastructure lists "UAE East (Dubai)" and "UAE
+    Central (Abu Dhabi)" as "Live" (page updated 2026-11-04) [S17] T1,
+    EXTRACT. Whether a given HCM tenant is placed there is a contract
+    matter, not read.
+  - SAP: a 2018 trade report says SAP opened its first UAE cloud data
+    centre and lists "the SAP SuccessFactors human resources management
+    system" among solutions live on it [S18] T2, EXTRACT, 2018-08-16.
+    Current placement of SuccessFactors tenants: not verified. (A 2021
+    SAP data-centre list was opened and not used: its Dubai row could not
+    be tied to one product.)
   - HONO, Darwinbox, gulfHR, ZenHR: no region named in what I read
     ("not found"). HONO says AWS; gulfHR says Azure; Darwinbox says
     AWS; Keka says Azure and AWS [S2].
-  - Odoo Online: the Middle East and Southern Asia region lists India
-    and Saudi Arabia, not the UAE (section 7).
+  - Odoo Online: the Middle East and Southern Asia hosting region lists
+    production in "India, Saudi Arabia", not the UAE; backups in Europe
+    and Canada (privacy page, effective 2026-09-24) [S19] T1, EXTRACT.
+    A self-hosted Odoo has no such limit.
 - Ours: MISSING. No UAE host chosen (LEDGER 24an). The demo is on Render
   (static site) and Neon, which "has no UAE or Middle East region";
   "Real client deployments choose their own host and region per
@@ -226,18 +243,27 @@ before bank" is Y (yes), P (partly), N (no).
   SQL or Azure.
 - Does the CBUAE text force this? For a bank, Art 6.1 says the "Master
   System of Record, which includes all Confidential Data, is
-  continuously maintained and stored within the UAE" [S9]. The repo
-  note [S10] records that "Confidential Data" is defined as customer
-  data, so HR data is not covered by that definition, and whether an HR
-  SaaS is a "Material Business Activity" is the bank's call (Art 8.1
-  then needs a prior Central Bank non-objection if yes). I have not
-  re-read the definitions at source (see section 7). Separately, the
-  UAE PDPL restricts transfers out of the State (Arts 22 and 23, repo
-  note `2026-11-26-pdpl-primary.md`). So in-UAE hosting is probably not
-  a legal blocker for HR data under the bank rule, but it is the
-  default expectation of a bank's own policy (unverified for any named
-  bank).
-- Weight: STRONG, BLOCKER if the bank's policy says in-country only.
+  continuously maintained and stored within the UAE" [S9]. I re-read
+  the definitions at source (section 7, [S9] extract): "Confidential
+  Data" is "Account or other data relating to a Bank customer", so
+  payroll data is not Confidential Data. But "Master System of Record"
+  is "the collection of all data, including Confidential Data, required
+  to conduct all core activities of a Bank, including the provision of
+  services to clients, managing all risks, and complying with all legal
+  and regulatory requirements". Art 6.1 binds the Master System of
+  Record, not only Confidential Data. Whether a bank's payroll and
+  WPS data is part of it is arguable (payroll is needed to comply with
+  law); the bank's own classification decides. This corrects the repo
+  note [S10], which stops at "HR data is not Confidential Data". Safe
+  planning assumption: a bank may require its HR and payroll records to
+  stay in the UAE. Also relevant: whether an HR SaaS is a "Material
+  Business Activity" ("potential, if disrupted, to have a significant
+  impact on the Bank's business operations") is the bank's call; if
+  yes, Art 8.1 needs the Central Bank's prior non-objection. The PDPL
+  separately restricts transfers out of the State (Arts 22 and 23, repo
+  note `2026-11-26-pdpl-primary.md`). No named bank's policy was read.
+- Weight: STRONG; BLOCKER if the bank reads Art 6.1 to cover payroll,
+  or its own policy says in-country only.
 - Closes it: pick an in-UAE host (client-chosen), run `deploy/` there,
   test the managed-database path, write the region into the contract.
   Cost and time: unknown.
@@ -285,8 +311,9 @@ before bank" is Y (yes), P (partly), N (no).
   99.9%" [S2] and "a minimum of 99.8%" in the DPA [S3] (the two
   differ). Darwinbox: "99.99% uptime between 2017 & 2021" [S6] (a past
   period, not a promise). Zoho publishes a live status page with
-  per-service 7-day uptime: Zoho People 100%, Zoho Payroll 99.98% for
-  the week to 2026-11-28 [S15]. No public status page found for Bayzat,
+  per-service 7-day uptime; for its US data centre it shows Zoho People
+  100% and Zoho Payroll 99.98% for the week to 2026-11-28 [S15] (the
+  UAE data centre's figures were not seen). No public status page found for Bayzat,
   Keka or ZenHR in my searches ("not found", not proof of absence).
 - Ours: MISSING. No SLA, no status page. `GET /healthz` and `/readyz`
   are BUILT-TESTED (monitoring-runbook.md); error reporting is built
@@ -312,7 +339,7 @@ before bank" is Y (yes), P (partly), N (no).
   RPO and RTO: MISSING (no figures). Dumps are "written in clear on the
   host", not encrypted, not shipped off-host, not scheduled
   (security-checklist.md). Receipt files are outside the dump (full
-  code review 9.5). No multi-zone design; one compose host.
+  code review section 9, item 5). No multi-zone design; one compose host.
 - Weight: STRONG (CBUAE Art 6 and operational-resilience rules make a
   bank ask; the exact bank rule was not read).
 - Closes it: scheduled encrypted off-host backups, WAL archiving,
@@ -332,7 +359,7 @@ before bank" is Y (yes), P (partly), N (no).
   for Bayzat.
 - Ours: MISSING. One founder plus AI agents. Arabic screens exist but
   "native Arabic review is explicitly waived" (full-code-review.md
-  item 11, 24u). Ruling 24am: if a fix cannot be made, the owner is
+  item 11; LEDGER 24u). Ruling 24am: if a fix cannot be made, the owner is
   emailed; no on-call roster exists.
 - Weight: STRONG.
 - Closes it: a stated support window and response times we can meet;
@@ -343,8 +370,12 @@ before bank" is Y (yes), P (partly), N (no).
 ### G08 Company size, funding, years in business
 
 - Competitors. Keka: "$57M Series A" and "5,500+ companies running on
-  Keka" (own about page, marketing); Tracxn shows $59.2M total
-  funding and 886 staff on 2025-04-30 [S14] T3. Bayzat: "Join 4,000+
+  Keka" (own about page, marketing) but "Trusted by 10,000+
+  organizations globally" on its UAE page of 2026-09-10 [S4]: its own
+  two figures differ. Tracxn shows $59.2M total funding and 886 staff
+  on 2025-04-30 [S14] T3. The Keka UAE page shows no bank among its
+  customer logos (RVCJ, Astrotalk, Plum, Yulu, Randstad, BYD, eBay,
+  Grant Thornton, OnePlus, Cleartax, Jupiter, Xoxoday). Bayzat: "Join 4,000+
   companies" [S1]; the earlier repo file records a $25M Series C
   (2022) from a trade source (not reopened). gulfHR: "20+ Years" [S7].
   Zoho, SAP, Oracle: global listed or large private companies (not
@@ -373,8 +404,8 @@ before bank" is Y (yes), P (partly), N (no).
   [S1]; gulfHR shows Al Maha, Brass, Mars-Wrigley, Fresh Express, DMG
   Events and BASF [S7]. SAP SuccessFactors at UAE banks: I could not
   confirm from a source I trust (a partner blog said so; not used).
-  Keka, ZenHR, HONO, Darwinbox UAE financial-sector customers: not
-  found.
+  Keka (see G08), ZenHR, HONO, Darwinbox UAE financial-sector
+  customers: not found.
 - Ours: MISSING. The first client is meant to be a bank and the second
   an insurer (LEDGER 24l); no signed reference exists.
 - Weight: STRONG. Note the market reading: of the vendors I could read,
@@ -388,7 +419,7 @@ before bank" is Y (yes), P (partly), N (no).
 
 - Competitors: live multi-tenant products with thousands of customers
   (their own counts, marketing).
-- Ours: BUILT-UNVERIFIED at best. Full code review 5: "BLOCKER
+- Ours: BUILT-UNVERIFIED at best. Full code review section 5: "BLOCKER
   (confirmed): `apps/web/src/main.tsx` ... The web build has no route to
   the API." On this branch `ApiProvider` is referenced only inside
   `apps/web/src/api` and `session/SessionReminder.tsx` (grep). The
@@ -436,9 +467,9 @@ before bank" is Y (yes), P (partly), N (no).
 ### G12 Change control, people controls, key-person risk
 
 - Competitors. Keka: "static code analysis tools and human review
-  processes", "All Data Processor's employees undergo a third-party
-  background check", a DPO, role review "at least once every six
-  months", "Employee roles are reviewed" [S2][S3]. Bayzat: certified
+  processes" [S2]; "All Data Processor's employees undergo a
+  third-party background check" and "Employee roles are reviewed at
+  least once every six months" (Annexure A.4); a named DPO (A.8) [S3]. Bayzat: certified
   ISMS covers "people, and technological" controls [S1].
 - Ours. LEDGER 24am: "Fixes are made and checked by Claude and its
   agents, not by the owner"; deploy to a live client system "stays off
@@ -475,11 +506,13 @@ before bank" is Y (yes), P (partly), N (no).
 
 ### G14 Mobile apps
 
-- Competitors. Bayzat: App Store 4.6 from 35 ratings; Android 3.43 from
-  880 ratings (store pages; section 7). Keka: App Store 4.5 from 10
-  ratings; Google Play 4.3 (section 7). The App Store review text for
-  Keka shows a complaint: "the app seems to freeze / gets stuck loading
-  until it eventually times out" (search snippet).
+- Competitors. Bayzat: App Store "4.6", "35 Ratings", version 18.2.0
+  (store page, EXTRACT [S20]); Android 3.43 from 880 ratings (AppBrain,
+  SNIPPET). Keka: App Store 4.5 from 10 ratings and Google Play 4.3
+  (SNIPPETS, pages not opened; the App Store snippet includes a
+  complaint that "the app seems to freeze / gets stuck loading until it
+  eventually times out"). Ratings from so few reviews are weak
+  evidence.
 - Ours: MISSING. `apps/` holds only `web`. Mobile web behaviour has
   audits (`docs/demo/mobile-audit-a.md`, `-b.md`) but is checked only
   on the demo; clock-in selfie and push are not built as native.
@@ -497,8 +530,10 @@ before bank" is Y (yes), P (partly), N (no).
   package, a real-PostgreSQL suite, and a Docker compose smoke test.
   No SAST, no dependency audit, no secret scanning, no SBOM and no image
   scan in CI (security-checklist.md "Supply chain"). Positives: Actions
-  pinned to commit SHAs (workflow header; `scripts/pinned-actions.test
-  .mjs`), every dependency exact-pinned, and a one-off `pnpm audit
+  pinned to commit SHAs (workflow header; `scripts/hygiene.test.mjs` asserts a 40-character
+  SHA; the header names a different file that does not exist) and the
+  base image pinned by digest (same test; the security review's "by
+  tag" is stale), every dependency exact-pinned, and a one-off `pnpm audit
   --prod` that returned "No known vulnerabilities found" on 2026-11-29.
 - Weight: MINOR to STRONG (bank IT will ask for the scan reports).
 - Closes it: add CodeQL or Semgrep, `pnpm audit`, secret scanning,
@@ -510,9 +545,12 @@ before bank" is Y (yes), P (partly), N (no).
 
 - Competitors. Bayzat: salaries "are paid through Mudad, Lulu Exchange,
   SAB or bank transfer" (G2 vendor-written profile text, T3) and, per
-  the repo file, host-to-host payments. Keka: SIF files "accepted by
-  participating UAE banks" is Zoho's phrase; Keka says it "converts
-  payroll data into bank-ready WPS SIF files" [S4].
+  the repo file, host-to-host payments. Keka: "Generate salary
+  information files (SIF) and payroll reports required for WPS salary
+  transfers with built-in validations" and a FAQ line about "approved
+  banking channels" and "Central Bank of UAE requirements" [S4] (marketing).
+  None of the pages read claims a direct bank host connection other
+  than Bayzat.
 - Ours: SIF generation BUILT-TESTED (strict layout, IBAN mod 97,
   correction path). No host-to-host or bank API; no named bank
   connector.
@@ -562,7 +600,9 @@ that a bank has seen.
    every tenant table, forced for the table owner; the API role is not
    a superuser, has no BYPASSRLS, owns nothing, and the API refuses to
    start otherwise. Executed catalog check on `8a0461b`: 115 tables,
-   all but five global tables have RLS enabled and forced, 125
+   all but five global tables have RLS enabled and forced (24ae and
+   24ai have since added two more global tables, `throttle_counters`
+   and `sessions_archive`), 125
    policies, none without the company function; cross-tenant probes
    returned 403 and 404; a positive control returned 200
    (security-review.md baseline table; `rls-catalog.test.ts`; the
@@ -605,8 +645,8 @@ that a bank has seen.
    throttle, Actions SHAs).
 6. Code and data ownership. If a client holds a private repository and
    its own database, it can inspect the code, run its own scans, and
-   meets CBUAE 5.2 ("unfettered access to all of its data ... upon
-   termination") by construction. A multi-tenant vendor can only offer
+   is better placed to meet CBUAE 5.2 ("unfettered access to all of its
+   data ... upon termination"). A multi-tenant vendor can only offer
    a contract and a 30-day retrieval window (Keka [S3] cl. 11c). This
    is a design property; not tested with a bank; and it moves
    operational duties (patching, backup, TLS) to whoever hosts (G11).
@@ -614,7 +654,7 @@ that a bank has seen.
    packs, signed packs verified with ed25519 in `tenant/pack-apply.ts`).
    Built in part: the API does not read the module switches yet (G10).
    Odoo is the closest peer in "self-hostable and customisable"
-   ([section 7] Odoo hosting list), with a large partner base we lack.
+   (its hosting list is in G03, [S19]), with a large partner base we lack.
 8. Masking by role and type. Server-side money masking in the ledger
    (`view-pay-cost` grant, owner is no exception) and one serialiser
    for people data; client masking is by regex fallback and weaker
@@ -783,7 +823,79 @@ What is not closable by effort: company size, funding, years, bank
 references, a SOC 2 Type II history (G08, G09, G01). Say so to the
 bank and offer the substitutes in G08.
 
-## 6. Limits of this document
+## 6. Sources added in the top-up reads
 
-See section 7 for the sources added after the first draft and the
-list of what I could not verify.
+- [S16] Zoho "Compliance at Zoho" page. T1 marketing. EXTRACT.
+  https://www.zoho.com/compliance.html
+- [S17] Oracle public cloud regions page, "Updated Date" 2026-11-04.
+  T1. EXTRACT. https://www.oracle.com/cloud/public-cloud-regions/
+- [S18] TahawulTech, "SAP opens cloud data centre in the UAE",
+  2018-08-16. T2. EXTRACT.
+  https://www.tahawultech.com/news/sap-launches-data-centre-uae/
+- [S19] Odoo privacy policy, effective 2026-09-24. T1. EXTRACT.
+  https://www.odoo.com/privacy
+- [S20] Bayzat App Store page. T1 store listing. EXTRACT.
+  https://apps.apple.com/us/app/bayzat-the-work-life-platform/id1057593226
+- [S9b] CBUAE Outsourcing Regulation for Banks, definitions read a
+  second time with a stricter extraction prompt (the first extraction
+  put definitions under the wrong headings and was discarded).
+- Keka UAE payroll page [S4] was re-read in full as markdown; the quote
+  "Keep payroll data securely hosted within UAE infrastructure to meet
+  regional data residency and security expectations." is on the page
+  as a feature card, with the same idea in its FAQ. It is marketing and
+  contradicts nothing in the DPA (which lists the UAE as one possible
+  region), but the DPA does not promise it.
+
+## 7. What I could not verify, and limits
+
+1. Certificates. No certificate, report, audit period (except Zoho's
+   stated cycle) or certification body was seen for any vendor.
+   Everything above is the vendor's own statement.
+2. Bayzat date. The Bayzat LinkedIn post [S12] shows no date in what I
+   read. Its numeric id suggests mid-2025 but that is my inference, not
+   a shown date, and I did not use it as a fact.
+3. Snippet-only items, not opened and not load-bearing: Trustpilot
+   score for Bayzat (2.5 of 5, 11 reviews, in a search result), AppBrain
+   Android figure, Keka App Store and Play figures, Keka developer site
+   titles (REST reference, OAuth 2.0 with Keka as identity provider),
+   ZenHR home page FAQ line ("hosted in secure data centers"), Paylite
+   and Yomly pages (Yomly's page body returned nothing; its title
+   claims ISO 27001; Paylite: nothing read beyond a search excerpt),
+   Zoho Payroll UAE WPS guides.
+4. Extracts. Where marked EXTRACT the quote came from an extraction
+   tool over the page, not from my own reading of the whole page.
+   Full reads (FULL): Bayzat security page, Keka security page, Keka
+   DPA, Keka UAE payroll page, HONO security page.
+5. SAP SuccessFactors and Oracle HCM certifications, SLAs, UAE tenancy
+   placement and bank customer lists were not read from SAP or Oracle
+   trust pages. Their regions and the FAB announcement are all I have.
+6. No vendor was tested. I did not buy, trial or ask any vendor a
+   question, so everything about how a vendor behaves in a real
+   security review (what they send under NDA) is unknown.
+7. Vendor claims about banks. I found no UAE bank named as a customer
+   of Bayzat, Keka, gulfHR, HONO, Darwinbox (for UAE) or ZenHR. That
+   is "not found in what I opened", not proof of absence. A partner
+   blog said SAP SuccessFactors serves UAE banks; I did not use it.
+8. Regulation. I read the CBUAE bank outsourcing regulation by
+   extraction (Arts 4 to 9 and the definitions). I did not read the
+   CBUAE standards that accompany it, any CBUAE rule on business
+   continuity or information security, UAE information-assurance
+   standards, or any named bank's own policy. The insurer rule is cited
+   from the repo note [S10]. This is not legal advice (see
+   `docs/legal/register.md`).
+9. Costs and times. Every cost and time to close a gap is "unknown".
+   No source on audit, penetration-test, hosting or certification price
+   or duration was opened.
+10. Our side is read from files on this branch. I ran no tests and did
+    not start the stack. "BUILT-TESTED" means a named test file exists
+    on this branch and the repo's own reports say it passed. Two repo
+    documents are stale against later LEDGER entries: the security
+    review's "open" list (items 2, 3, 8 and the per-process throttle)
+    and the security checklist's "Not done" list (headers, throttle,
+    Actions pinning). I used LEDGER 24ab, 24ae and 24ai, the current
+    `ci.yml`, and file greps. I did not re-verify the pay-engine wiring
+    finding or whether `auth/login.ts` behaves as 24ae says.
+11. The deployment model (client-chosen host, possibly one private
+    repository per client) is intent, not a tested delivery process.
+12. Not in my brief and not done: pricing comparison, implementation
+    times (only a claim from the earlier repo file), product depth.
