@@ -130,7 +130,13 @@ describe("the pay run signed off posts the payroll journal", () => {
     });
 
   it("tells HR on To-do to mark the file as paid, with no amount", () => {
-    const t = ledgerTasks(d0, { ...s, role: "hr" });
+    // Only once the file's result is recorded (the pay run's own steps
+    // come first: payrun/flow, LEDGER 24bf).
+    expect(ledgerTasks(d0, { ...s, role: "hr" })).toEqual([]);
+    const done = { ...s, role: "hr" as const, runFlow: { ...s.runFlow,
+      result: { by: hr, on: "2026-10-27", lines: [], source: "typed" as
+        const } } };
+    const t = ledgerTasks(d0, done);
     expect(t.map((r) => r.id)).toEqual(["ledger:paid"]);
     expect(JSON.stringify(t)).not.toMatch(/\d{4}/);
     expect(ledgerTasks(d0, { ...s, role: "gm" })).toEqual([]);

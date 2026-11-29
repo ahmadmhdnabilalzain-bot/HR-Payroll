@@ -7,6 +7,7 @@ import {
   type RunPhase,
 } from "./derive";
 import { reducedMotion } from "./motion";
+import { runView } from "../payrun/flow/view";
 import { canMove, moveWithin } from "../ui/routeMotion";
 import { mayOpen } from "../nav/registry";
 import { hrefOf, parseHash } from "./route";
@@ -20,6 +21,8 @@ export interface RunApproval {
   /** People whose missing bank details hold the whole run back. */
   blockedBy: string[];
   canDecide: boolean;
+  /** The chain wants the Finance check first (payrun/flow, 24bf). */
+  financeWaiting: boolean;
   decide(verdict: Verdict): void;
 }
 
@@ -34,9 +37,11 @@ export function useRunApproval(): RunApproval {
   const blockedBy = approvalBlockedBy(data, state);
   const isChecker = personOf(data, state.role) === data.runPeople()
     .checkerId;
+  const financeWaiting = runView(data, state).financeWaiting;
   return { phase: runPhase(data, state), isChecker, blockedBy,
+    financeWaiting,
     canDecide: id !== null && isChecker && blockedBy.length === 0 &&
-      state.decided[id] === undefined,
+      !financeWaiting && state.decided[id] === undefined,
     decide: (verdict) => {
       if (id !== null) dispatch({ type: "decide", id, verdict });
     } };

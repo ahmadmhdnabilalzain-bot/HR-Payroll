@@ -128,8 +128,13 @@ export function reduce(s: DemoState, a: Action): DemoState {
       return { ...s, resolved: { ...s.resolved, [a.id]: a.how } };
     case "reopen": return { ...s, resolved: without(s.resolved, a.id) };
     case "decide":
+      // The final sign-off waits for the Finance check (LEDGER 24bf),
+      // from whichever screen it is sent.
+      if (a.verdict === "approve" && s.runFlow.hold === a.id) return s;
       return { ...s, decided: { ...s.decided, [a.id]: a.verdict } };
-    case "undecide": return { ...s, decided: without(s.decided, a.id) };
+    // No recall once the pay file is issued (LEDGER 24bf).
+    case "undecide": return s.runFlow.file !== null ? s
+      : { ...s, decided: without(s.decided, a.id) };
     case "focus-issue": return { ...s, focusIssue: a.id };
     case "sources": return { ...s, sourcesOpen: a.open };
     case "task-done": return s.tasksDone.includes(a.id) ? s

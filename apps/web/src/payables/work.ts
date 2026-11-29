@@ -3,7 +3,7 @@
 import type { DemoData } from "../demo/data/types";
 import { hrefOf } from "../demo/route";
 import type { DemoState } from "../demo/state";
-import { personFor } from "../demo/time-off";
+import { meOf } from "../payrun/flow/view";
 import { sessionNote, sessionTask } from "../home/inbox/session-rows";
 import type { NoteRow, TaskRow } from "../kernel/define";
 import { maySign, mayView, seatOfState } from "./access";
@@ -51,7 +51,7 @@ const BATCH = (id: string): string => hrefOf("payables", "payments", id);
 const SUPPLIER = (id: string): string => hrefOf("payables", "suppliers", id);
 
 export function payablesTasks(d: DemoData, s: DemoState): TaskRow[] {
-  const me = personFor(d, s.role);
+  const me = meOf(d, s);
   const w = world(s.payables);
   const x = waitingFor(s, me);
   const name = (supplierId: string): string =>
@@ -80,7 +80,7 @@ export function payablesTasks(d: DemoData, s: DemoState): TaskRow[] {
 const word = (v: boolean, yes: string, no: string): string => v ? yes : no;
 
 export function payablesNotes(d: DemoData, s: DemoState): NoteRow[] {
-  const me = personFor(d, s.role);
+  const me = meOf(d, s);
   if (!mayView(seatOfState(s))) return [];
   const w = world(s.payables);
   const today = d.people.asOf;

@@ -21,7 +21,9 @@ import { isPayApproval } from "../payfx/decisions";
 export function auditFor(a: Action, s: DemoState, d: DemoData):
   AuditAddition | null {
   const on = d.payCalendar().asOf;
-  const actorId = personFor(d, s.role);
+  // A seat holder (the Finance officer) acts as themselves, not as the
+  // role's persona (LEDGER 24bf).
+  const actorId = s.meId ?? personFor(d, s.role);
   const who = d.employee(actorId).name.en;
   const nameOf = (id: string): string => d.employee(id).name.en;
   const make = (action: string, area: AuditAddition["area"],

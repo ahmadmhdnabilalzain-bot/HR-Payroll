@@ -44,6 +44,9 @@ const LEDGER_AREAS = ["ledger.journals", "ledger.chart", "ledger.trial",
 const PAYABLES_AREAS = ["payables.suppliers", "payables.bills",
   "payables.payments", "payables.statement"];
 
+/** The pay run's Finance check and Other payments (24bf). */
+const FLOW_AREAS = ["pay.check", "otherpay.list"];
+
 /** The daily-work desk's second batch (append-only, own lines). */
 const DESK_BATCH_2 = [
   "desk.paste",
@@ -69,9 +72,10 @@ const ADDED = {
     "commissions.statements", "commissions.clawbacks",
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
-    ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, "me.resign"],
+    ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, "me.resign",
+    ...FLOW_AREAS],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
-    "absence", "payables"],
+    "absence", "payables", "otherpay"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence"],
   fixKinds: ["commissions", "regrole", "resign", "absence"],
@@ -89,7 +93,11 @@ const ADDED = {
     "pay-acct-decide", "pay-acct-undo", "pay-bill-save",
     "pay-bill-submit", "pay-bill-takeback", "pay-bill-decide",
     "pay-bill-undo", "pay-batch-create", "pay-batch-decide",
-    "pay-batch-undo", "pay-batch-paid", "pay-stmt-add"],
+    "pay-batch-undo", "pay-batch-paid", "pay-stmt-add",
+    // The pay run's chain and the file's life, and Other payments (24bf).
+    "rf-chain", "rf-check", "rf-check-undo", "rf-resubmit", "rf-issue",
+    "rf-submit", "rf-result", "rf-close", "op-save", "op-send", "op-sign",
+    "op-decline", "op-undo", "op-paid"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -97,8 +105,8 @@ const ADDED = {
     "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
     "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign",
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
-    "absenceSettings", "absenceSeq", "payables"],
-  slices: 7,
+    "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay"],
+  slices: 9,
 };
 
 /**
@@ -211,14 +219,16 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "ledger", "pay", "payables", "people-expiry",
+        "absence", "ledger", "otherpay", "pay", "payables", "payrun",
+        "people-expiry",
         "people-more", "people-requests", "resign", "timeoff"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
-      .toEqual(["hiring", "asks", "recruiting", "absence", "ledger", "pay",
-        "payables", "people-expiry", "people-more", "resign"]);
+      .toEqual(["hiring", "asks", "recruiting", "absence", "ledger",
+        "otherpay", "pay", "payables", "payrun", "people-expiry",
+        "people-more", "resign"]);
   });
 
   it("demo-data exports: the barrel is frozen", () => {

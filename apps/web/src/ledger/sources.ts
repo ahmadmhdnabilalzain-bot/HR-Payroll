@@ -4,11 +4,13 @@ import type { DemoData } from "../demo/data/types";
 import type { ExtrasSource } from "../demo/data/payroll-extras-types";
 import { useExtras } from "../demo/data/payroll-extras-load";
 import { useDemo, type DemoState } from "../demo/state";
-import { personFor } from "../demo/time-off";
+import { meOf } from "../payrun/flow/view";
 import { requestState, requestsOf } from "../pay/derive";
 import { usePay } from "../pay/load";
 import type { PayView } from "../pay/types";
 import { CURRENT, resolutionsOf } from "../recon/model";
+import { otherPostings } from "../otherpay/events";
+import { rejectedFils, seatOfSession } from "../payrun/flow/model";
 import { tenantConfig } from "../tenant/tenant";
 import type { Mode } from "./accounts";
 import {
@@ -68,7 +70,9 @@ export function sourcesOf(d: DemoData, s: DemoState, x: ExtrasSource,
       total: v.total, agreed: requestsOf(s, ["settlement"]).some((r) =>
         r.employeeId === v.employeeId &&
         requestState(s, r) === "agreed") })),
-    recon: reconIn(d, s), log: s.ledgerLog };
+    recon: reconIn(d, s), log: s.ledgerLog,
+    rejected: BigInt(rejectedFils(s.runFlow)),
+    others: otherPostings(s.otherPay) };
 }
 
 export interface LedgerApi {
@@ -95,9 +99,10 @@ export function useLedger(): LedgerApi {
   const pay = usePay();
   const ledger = useMemo(() => buildLedger(sourcesOf(d, s, x, pay)),
     [d, s, x, pay]);
-  const me = personFor(d, s.role);
+  const me = meOf(d, s);
   const today = d.payCalendar().asOf;
-  const canAct = (s.role === "hr" || s.role === "gm") && !s.readOnly;
+  const canAct = (s.role === "hr" || s.role === "gm" ||
+    seatOfSession(s) === "finance") && !s.readOnly;
   return { ledger, d, s, today, mode: modeOf(), me, canAct,
     canDecide: s.role === "gm" && !s.readOnly,
     log: (step) => dispatch({ type: "ledger-log", event: { ...step,

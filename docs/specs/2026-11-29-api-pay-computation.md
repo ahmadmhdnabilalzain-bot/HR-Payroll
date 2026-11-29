@@ -268,6 +268,47 @@ Not built in this task. A second payment in a month is not a payroll.
 - Open for the owner: whether it goes in a salary file or an ordinary
   transfer (24ba).
 
+### 10.1 Status after LEDGER 24bf: web demo built, API not built
+
+The web demo now follows this chain (apps/web/src/payrun/flow, the
+chain setting in Setup, the Finance check page). The API is NOT built:
+it is not small. It needs the two tables above with their migration
+and a database CHECK over the signoffs, the unbuilt correction record
+of section 7, one approvals-inbox kind per step, a `recentMfa` rule on
+the last step only, and the file lifecycle and Other payments below.
+The demo's rules are the contract for that work:
+
+- The chain is a per-company ordered list of seats; the default is
+  HR prepares, Finance checks, the General Manager signs off (sign off
+  or decline, never "approved"). A run keeps the chain it was signed
+  under. Each step is a different person from every earlier step.
+- A step is taken back only by the person who took it, only while it is
+  the latest step, and never once the salary file exists.
+- File life, one row per run in `sif_files` plus a per-line result:
+  `issued` (one file per run: a second issue is refused, names the
+  first file and is audited), `submitted` (named person, route, the
+  institution's reference), a per-person `paid` or `returned` (typed or
+  pasted list), `reconciled` (the statement match, signed off),
+  `closed` (a person who did not issue the file). The issuer is none of
+  the people who checked or signed off the run. No recall after issue.
+- One payroll per pay group per month: `unique (company_id, pay_group_id,
+  period)` over runs of kind payroll. Anything else paid is an Other
+  payment (`other_payments`: type bonus, commission, leaver settlement,
+  reimbursement, rectification; payee; amount; reason; for a
+  rectification the linked run, a reason kind and, for a returned line,
+  the line and its own amount; the same chain tables with its own
+  setting; a payment record with the institution's reference). It never
+  enters the month's payroll totals, the pay file or the run's
+  journal; it posts its own journals (accrual on the final sign-off,
+  release on payment; a returned line is cleared from salaries
+  payable, never expensed twice).
+- A returned line leaves the file's clearing journal by its amount; the
+  rectification that pays it clears the same amount, so salaries
+  payable ends at zero. The run closes only when every returned line
+  has a paid rectification.
+
+## 11. Hand-off to finance (not changed here)
+
 ## 7a. Pay correction after approval: design, not built
 
 A correction record for a paid or approved run: its own table linked to the

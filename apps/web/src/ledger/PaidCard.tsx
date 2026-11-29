@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { runPhase } from "../demo/derive";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
-import { personFor } from "../demo/time-off";
+import { meOf } from "../payrun/flow/view";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
@@ -29,7 +29,7 @@ export function LedgerPaid() {
   const toast = useToast();
   const { lang } = useLocale();
   const x = useExtras();
-  const me = personFor(d, state.role);
+  const me = meOf(d, state);
   const today = d.payCalendar().asOf;
   const paid = state.ledgerLog.find((e) => e.kind === "paid" &&
     e.run === RUN);
@@ -53,6 +53,8 @@ export function LedgerPaid() {
         <>
           <p className={s.note}>{say("paid.sub")}</p>
           {!signed ? <p className={s.note}>{say("paid.waitRun")}</p>
+            : state.runFlow.result === null
+              ? <p className={s.note}>{say("paid.waitResult")}</p>
             : mine ? (
               <div className={s.acts}>
                 <button type="button" className={`${b.btn} ${b.primary}`}

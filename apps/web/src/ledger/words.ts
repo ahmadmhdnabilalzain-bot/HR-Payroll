@@ -55,6 +55,8 @@ export const WORDS = {
     "تسوية مغادر موقَّعة"],
   "source.manual": ["Manual journal", "قيد يدوي"],
   "source.reversal": ["Reversal", "عكس قيد"],
+  "source.other-payment": ["Other payment, not a payroll",
+    "دفعة أخرى، ليست كشف رواتب"],
   // What posts next.
   "next.title": ["What posts next", "ما سيُرحَّل لاحقًا"],
   "next.sub": ["Each row is a line of the posting matrix and where it " +
@@ -372,6 +374,9 @@ export const WORDS = {
     "تعلّمه الموارد البشرية بعد رفع الملف."],
   "paid.toast": ["Marked as paid. The clearing journal is posted.",
     "تم التعليم كمدفوع. رُحِّل قيد التسوية."],
+  "paid.waitResult": ["Available once the result of the {salaryFile} is " +
+    "recorded on the Pay step.", "متاح بعد تسجيل نتيجة الملف في خطوة " +
+    "الدفع."],
   "paid.waitRun": ["Available once the General manager signs off " +
     "the pay run.", "متاح بعد توقيع المدير العام على كشف الرواتب."],
   "recon.title": ["In the ledger", "في الدفتر"],

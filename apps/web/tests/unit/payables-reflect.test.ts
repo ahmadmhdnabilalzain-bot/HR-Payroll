@@ -278,12 +278,12 @@ describe("the finance seats", () => {
       sessionRecords(dm, st).length;
   };
 
-  it("get no row, task or palette entry that leads to a page they " +
-    "cannot open, though the seeds were made by them", () => {
+  it("are told only of what waits for them, now their grants list " +
+    "Payables (24bf), and of nothing before anyone acts", () => {
     for (const [who, g] of [[acct, "accountant"], [officer,
       "finance_officer"]] as const) {
       expect(rows(who, g, INITIAL)).toBe(0);
-      expect(rows(who, g, sent())).toBe(0);
+      expect(rows(who, g, sent())).toBe(3);
     }
   });
 

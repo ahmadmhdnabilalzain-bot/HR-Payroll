@@ -10,5 +10,17 @@
   "#/payables/bills",
   "#/payables/payments",
   "#/payables/statement"
+ ],
+ "finance_officer": [
+  "#/payables/suppliers",
+  "#/payables/bills",
+  "#/payables/payments",
+  "#/payables/statement"
+ ],
+ "accountant": [
+  "#/payables/suppliers",
+  "#/payables/bills",
+  "#/payables/payments",
+  "#/payables/statement"
  ]
 }

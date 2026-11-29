@@ -64,6 +64,21 @@ export interface Sources {
   settlements: readonly SettlementIn[];
   recon: ReconIn;
   log: readonly LedgerEvent[];
+  /** Net pay the institution returned in the file's result: it stays
+   * payable, so the file's clearing journal leaves it out (24bf). */
+  rejected?: bigint;
+  /** Journals for Other payments, "Not a payroll" (otherpay/events). */
+  others?: readonly OtherPosting[];
+}
+
+/** One journal an Other payment asks for: plain lines, balanced. */
+export interface OtherPosting {
+  id: string;
+  /** ISO date of the step (signed off, or paid). */
+  date: string;
+  by: string;
+  detail: string;
+  lines: readonly { account: string; debit: bigint; credit: bigint }[];
 }
 
 export interface JLine {
@@ -77,7 +92,7 @@ export interface JLine {
 
 export type Origin = "system" | "manual" | "reversal";
 export type SourceKey = "pay-run" | "salary-file" | "stmt-match" |
-  "final-settlement" | "manual" | "reversal";
+  "final-settlement" | "manual" | "reversal" | "other-payment";
 
 export interface Journal {
   id: string;
@@ -130,7 +145,8 @@ export interface Ledger {
   exceptions: Exception[];
 }
 
-const SERIES = { manual: "MJ", reversal: "RV", file: "PF", stmt: "BM" };
+const SERIES = { manual: "MJ", reversal: "RV", file: "PF", stmt: "BM",
+  other: "OP" };
 
 const TERM_OF_DEBIT: readonly [RegExp, PostingTerm][] = [
   [/^basic salary$|^back pay/i, "earnings.basic"],
@@ -306,9 +322,11 @@ export function buildLedger(src: Sources): Ledger {
     { kind: "paid" }> => e.kind === "paid" && e.run === src.run);
   const fileId = `auto:file:${src.run}`;
   let fileJournal: Journal | null = null;
-  const netFile = runJournal === null ? LEDGER_ZERO : ledgerSum(
+  const payable = runJournal === null ? LEDGER_ZERO : ledgerSum(
     runJournal.lines.filter((l) => l.account === "2110")
       .map((l) => l.credit));
+  const held = src.rejected ?? 0n;
+  const netFile = held > 0n && held < payable ? payable - held : payable;
   if (paid !== undefined && runJournal !== null && netFile > 0n) {
     const p = dated(fileId, paid.on, "system",
       statusesOf(src.log.filter((e) => e.seq < paid.seq)));
@@ -352,6 +370,19 @@ export function buildLedger(src: Sources): Ledger {
   standing.push({ event: "stmt-match", posted: stmt === null ? 0 : 1,
     waiting: stmt !== null ? null : stmtWhy });
   standing.push({ event: "manual", posted: 0, waiting: null });
+
+  // Other payments: not a payroll, each step its own journal (24bf).
+  for (const o of src.others ?? []) {
+    const p = dated(o.id, o.date, "system", statusFor(src.log, o.id));
+    if (p === null) continue;
+    add(seal({ ...base(o.id, SERIES.other, "system", "other-payment"),
+      detail: o.detail, entryDate: o.date, postingDate: p.postingDate,
+      period: periodOf(p.postingDate), originalPeriod: p.originalPeriod,
+      postedBy: o.by, ruleId: "other-payment", ruleVersion: 1,
+      rolledUp: false, lines: o.lines.map((l, i) => lineOf(i + 1,
+        l.account, l.debit, l.credit, null)) }, count), o.id,
+    "unbalanced");
+  }
 
   // What people did in the ledger itself, in the order they did it.
   for (const e of src.log) {

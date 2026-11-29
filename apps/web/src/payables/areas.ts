@@ -1,5 +1,5 @@
 // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
-import { personFor } from "../demo/time-off";
+import { meOf } from "../payrun/flow/view";
 import type { Area, NavCtx } from "../nav/types";
 import { waitingFor } from "./work";
 
@@ -8,7 +8,7 @@ const at = (...rest: string[]) => ({ section: "payables" as const, rest });
 
 const count = (pick: "bills" | "changes" | "batches") =>
   (c: NavCtx): number | null => {
-    const n = waitingFor(c.state, personFor(c.data, c.state.role))[pick]
+    const n = waitingFor(c.state, meOf(c.data, c.state))[pick]
       .length;
     return n === 0 ? null : n;
   };

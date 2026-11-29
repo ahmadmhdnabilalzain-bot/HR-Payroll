@@ -12,5 +12,19 @@
   "#/ledger/trial",
   "#/ledger/matrix",
   "#/ledger/periods"
+ ],
+ "finance_officer": [
+  "#/ledger/journals",
+  "#/ledger/accounts",
+  "#/ledger/trial",
+  "#/ledger/matrix",
+  "#/ledger/periods"
+ ],
+ "accountant": [
+  "#/ledger/journals",
+  "#/ledger/accounts",
+  "#/ledger/trial",
+  "#/ledger/matrix",
+  "#/ledger/periods"
  ]
 }
