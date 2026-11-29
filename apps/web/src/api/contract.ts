@@ -31,6 +31,7 @@ export {
   routeById,
   SERVICE_UNPAID_LEAVE_NOT_ENTERED,
   SIF_STATEMENT,
+  SIF_STATEMENT_UNCONFIRMED,
 } from "@payroll/contract";
 export type {
   AttendanceQuery,

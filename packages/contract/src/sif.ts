@@ -1,9 +1,17 @@
 import { z } from "zod";
+import { ROUTE_NOT_CONFIRMED } from "./company";
 import { Id, Money, Timestamp } from "./primitives";
 
 /** Carried by every SIF record. Never claim more than this. */
 export const SIF_STATEMENT =
   "Layout matches two bank guides. Not confirmed by MOHRE or a bank test.";
+
+/**
+ * The statement of a file made for an `unconfirmed` route: the same
+ * file, the same bytes, and the fragment that says nothing is known.
+ */
+export const SIF_STATEMENT_UNCONFIRMED =
+  `${SIF_STATEMENT} ${ROUTE_NOT_CONFIRMED}`;
 
 export const Finding = z.object({
   code: z.string(),
@@ -24,7 +32,8 @@ export const SifFile = z.object({
   findings: z.array(Finding),
   errorCount: z.number().int().min(0),
   warningCount: z.number().int().min(0),
-  statement: z.literal(SIF_STATEMENT),
+  statement: z.union([z.literal(SIF_STATEMENT),
+    z.literal(SIF_STATEMENT_UNCONFIRMED)]),
   /**
    * Employees whose live bank details or labour id differ from the
    * approved run's. The file always uses the approved values.

@@ -1,3 +1,4 @@
+import { SIF_STATEMENT_UNCONFIRMED } from "@payroll/contract";
 import { fils } from "@payroll/engine";
 import { describe, expect, it } from "vitest";
 import { codeOf, mockApi } from "../helpers/mock";
@@ -137,4 +138,22 @@ describe("mock client: seeds", () => {
     await expect(m.api.updateCompany({ wps: { employerId: null,
       bankRoutingCode: null } })).rejects.toThrow();
   });
+
+  it("an unconfirmed route keeps the settings and the file, as the api",
+    async () => {
+      const m = mockApi({
+        seedPatch: (s) => ({ ...s, company: { ...s.company,
+          wpsRoute: "unconfirmed" } }),
+      });
+      await m.signIn("owner2@demo.test", "123456");
+      const c = await m.api.getCompany();
+      expect(c.wpsRoute).toBe("unconfirmed");
+      expect(c.wps?.employerId).not.toBeNull();
+      const [run] = await m.api.listPayRuns();
+      const file = await m.api.createSif(run?.id ?? "");
+      expect(file.statement).toBe(SIF_STATEMENT_UNCONFIRMED);
+      expect(file.fileName).toMatch(/\.SIF$/);
+      await expect(m.api.updateCompany({ wps: { employerId: null,
+        bankRoutingCode: null } })).resolves.toBeDefined();
+    });
 });

@@ -1,4 +1,8 @@
-import { toWireSifFile } from "../contract";
+import {
+  SIF_STATEMENT,
+  SIF_STATEMENT_UNCONFIRMED,
+  toWireSifFile,
+} from "../contract";
 import { param, signedIn, type Ctx, type Handler } from "./context";
 import { dubaiClock, dubaiDate } from "./dates";
 import { MockFail, notFound } from "./fail";
@@ -8,17 +12,24 @@ import { buildSif } from "./sif";
 import { newId, record, replace } from "./state";
 
 /**
- * As the api: the file calls answer only for a tenant whose route is
- * `required` (404 otherwise, no reason). The neutral salary file calls
- * have no client method yet, so the mock offers none.
+ * As the api: the file calls answer for every route but `excluded`
+ * (404 there, no reason). The neutral salary file calls have no client
+ * method yet, so the mock offers none.
  */
-function onlyRequired(c: Ctx): void {
-  if (c.s.company.wpsRoute !== "required") throw notFound("salary file");
+function onlyComputed(c: Ctx): void {
+  if (c.s.company.wpsRoute === "excluded") throw notFound("salary file");
+}
+
+/** The record's statement follows the route now, as in the api. */
+function wire(c: Ctx, file: MockSif["file"]) {
+  return toWireSifFile({ ...file, statement:
+    c.s.company.wpsRoute === "unconfirmed" ? SIF_STATEMENT_UNCONFIRMED
+      : SIF_STATEMENT });
 }
 
 /** A second call for the same run returns the stored file (Plan 3). */
 function createSif(c: Ctx, runId: string): MockSif {
-  onlyRequired(c);
+  onlyComputed(c);
   const run = findRun(c, runId);
   if (run.status !== "approved") {
     throw new MockFail("RUN_NOT_APPROVED", "sign off the run first");
@@ -40,7 +51,7 @@ function createSif(c: Ctx, runId: string): MockSif {
 }
 
 function findSif(c: Ctx, id: string): MockSif {
-  onlyRequired(c);
+  onlyComputed(c);
   const sif = c.s.sifs.find((x) => x.file.id === id);
   if (sif === undefined) throw notFound("salary file");
   return sif;
@@ -55,7 +66,7 @@ function download(c: Ctx, id: string): string {
 }
 
 export const SIF_HANDLERS = {
-  createSif: (c, r) => toWireSifFile(createSif(c, param(r)).file),
-  getSifFile: (c, r) => toWireSifFile(findSif(c, param(r)).file),
+  createSif: (c, r) => wire(c, createSif(c, param(r)).file),
+  getSifFile: (c, r) => wire(c, findSif(c, param(r)).file),
   downloadSif: (c, r) => download(c, param(r)),
 } satisfies Record<string, Handler>;

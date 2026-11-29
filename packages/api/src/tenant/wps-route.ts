@@ -1,4 +1,15 @@
-import { WPS_ROUTES, type WpsRoute } from "@payroll/engine";
+import {
+  WPS_ROUTES,
+  wpsComputed,
+  wpsConfirmed,
+  type WpsRoute,
+} from "@payroll/engine";
+import {
+  REIMBURSEMENT_NOTE_UNCONFIRMED,
+  REIMBURSEMENT_WPS_NOTE,
+  SIF_STATEMENT,
+  SIF_STATEMENT_UNCONFIRMED,
+} from "@payroll/contract";
 import type { Db } from "../db/db";
 import { ApiError } from "../http/errors";
 
@@ -23,15 +34,44 @@ export async function wpsRouteOf(tx: Db, companyId: string):
 }
 
 /**
- * The route a request needs. `NOT_FOUND` for any other, with no reason:
- * the API does not say which route a tenant has chosen or why a path is
- * missing for it.
+ * The two kinds of stored file. `sif` is the file of a route whose
+ * dates and file the engine computes (`required`, `unconfirmed`);
+ * `plain` is the neutral one of `excluded`. One function maps a route to
+ * its kind, so no handler decides it alone.
  */
-export async function requireRoute(tx: Db, companyId: string,
-  want: "required" | "not-required"): Promise<WpsRoute> {
+export type FileKind = "sif" | "plain";
+
+export const fileKindOf = (route: WpsRoute): FileKind =>
+  wpsComputed(route) ? "sif" : "plain";
+
+/**
+ * The route a request needs, by file kind. `NOT_FOUND` for the other
+ * kind, with no reason: the API does not say which route a tenant has
+ * chosen or why a path is missing for it.
+ */
+export async function requireKind(tx: Db, companyId: string,
+  want: FileKind): Promise<WpsRoute> {
   const route = await wpsRouteOf(tx, companyId);
-  if ((route === "required") !== (want === "required")) {
-    throw new ApiError("NOT_FOUND");
-  }
+  if (fileKindOf(route) !== want) throw new ApiError("NOT_FOUND");
   return route;
+}
+
+/**
+ * The statement a SIF record carries for the route. The file text is
+ * the same for both routes; only this line differs.
+ */
+export const sifStatementFor = (route: WpsRoute) => wpsConfirmed(route)
+  ? SIF_STATEMENT : SIF_STATEMENT_UNCONFIRMED;
+
+/**
+ * The reimbursement note a run or payslip shows: the stored one for
+ * `required`, the same with the not-confirmed fragment for
+ * `unconfirmed`, and none for `excluded`.
+ */
+export function reimbursementNoteFor(route: WpsRoute,
+  stored: string | null): typeof REIMBURSEMENT_WPS_NOTE |
+  typeof REIMBURSEMENT_NOTE_UNCONFIRMED | null {
+  if (stored === null || !wpsComputed(route)) return null;
+  return wpsConfirmed(route) ? REIMBURSEMENT_WPS_NOTE
+    : REIMBURSEMENT_NOTE_UNCONFIRMED;
 }

@@ -1,13 +1,20 @@
 import {
   Company,
+  REIMBURSEMENT_NOTE_UNCONFIRMED,
   REIMBURSEMENT_WPS_NOTE,
+  ROUTE_NOT_CONFIRMED as CONTRACT_FRAGMENT,
   SALARY_FILE_STATEMENT,
   SalaryFile,
   SIF_STATEMENT,
+  SIF_STATEMENT_UNCONFIRMED,
   SifFile,
   WPS_ROUTES as CONTRACT_ROUTES,
 } from "@payroll/contract";
-import { WPS_ROUTES, type WpsRoute } from "@payroll/engine";
+import {
+  ROUTE_NOT_CONFIRMED,
+  WPS_ROUTES,
+  type WpsRoute,
+} from "@payroll/engine";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { Db } from "../src/db/db";
 import { withTenant } from "../src/db/tenant";
@@ -25,16 +32,35 @@ import { postRun } from "./helpers/seed";
 /**
  * Step 10 of the tenant spec on the API: one full pay flow for each of
  * the three salary-file routes. The route changes the names, the notes
- * and the settings, never a figure. The product states no value as
- * lawful, so none of these tests says one is.
+ * and the settings, never a figure. `unconfirmed` (register SP01) keeps
+ * everything `required` has, with the not-confirmed fragment on every
+ * string that names the route's rules; only `excluded` hides it. The
+ * product states no value as lawful, so none of these tests says one is.
  */
 const AT = "2026-03-01T08:00:00.000Z";
 const SECTOR: Record<WpsRoute, string> = { required: "sme", excluded: "bank",
   unconfirmed: "insurer" };
 const WPS = { employerId: "0000000123456", bankRoutingCode: "802420101" };
 
-/** The wording a tenant without the WPS route must never be shown. */
+/** The wording an `excluded` tenant must never be shown. */
 const FORBIDDEN = /Wage Protection|\bWPS\b|\bSIF\b|MOHRE|Resolution 340/;
+
+/** Words that make a claim: none may appear outside the fragment. */
+const CLAIM = /lawful|legal|mandatory|is required|applie/i;
+
+/** Every string value inside a JSON text, keys and structure dropped. */
+function leaves(text: string): string[] {
+  const out: string[] = [];
+  const walk = (v: unknown): void => {
+    if (typeof v === "string") out.push(v);
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (v !== null && typeof v === "object") {
+      Object.values(v).forEach(walk);
+    }
+  };
+  walk(JSON.parse(text));
+  return out;
+}
 
 interface Flow {
   w: World;
@@ -44,6 +70,8 @@ interface Flow {
   slip: Record<string, unknown>;
   runs: unknown;
   sif: { status: number; text: string };
+  /** The SIF file text, downloaded (empty when the route has none). */
+  siftext: string;
   salary: { status: number; body: Record<string, unknown>; text: string };
   download: { status: number; text: string; disposition: string };
   audit: string;
@@ -75,10 +103,14 @@ async function flow(route: WpsRoute): Promise<Flow> {
     `/v1/pay-runs/${runId}/salary-file`);
   const run = (await as(w, w.s.hr, "GET", `/v1/pay-runs/${runId}`)).body;
   const runs = (await as(w, w.s.hr, "GET", "/v1/pay-runs")).body;
+  const sifId = sif.status === 201 ? (JSON.parse(sif.text) as
+    { id: string }).id : "";
+  const siftext = sifId === "" ? "" : (await as(w, w.s.hr, "GET",
+    `/v1/sif-files/${sifId}/download`)).text;
   const id = (salary.body as { id?: string }).id ?? "";
   const dl = await as(w, w.s.hr, "GET", `/v1/salary-files/${id}/download`);
   const audit = await as(w, w.s.owner, "GET", "/v1/audit-events?limit=100");
-  return { w, runId, company, run, slip, runs, put,
+  return { w, runId, company, run, slip, runs, put, siftext,
     sif: { status: sif.status, text: sif.text },
     salary: { status: salary.status, body: salary.body, text: salary.text },
     download: { status: dl.status, text: dl.text,
@@ -95,6 +127,10 @@ describe("the three salary-file routes through the API", () => {
 
   it("the three lists of route names are the same list", () => {
     expect([...CONTRACT_ROUTES]).toEqual([...WPS_ROUTES]);
+  });
+
+  it("the not-confirmed fragment is one text in engine and contract", () => {
+    expect(CONTRACT_FRAGMENT).toBe(ROUTE_NOT_CONFIRMED);
   });
 
   describe("required: everything is shown, as before", () => {
@@ -121,7 +157,71 @@ describe("the three salary-file routes through the API", () => {
     });
   });
 
-  for (const route of ["excluded", "unconfirmed"] as const) {
+  describe("unconfirmed: everything required has, framed as not confirmed",
+    () => {
+      it("shows the settings and takes a write, as required does", () => {
+        const f = flows.unconfirmed;
+        expect(f.put.status, f.put.text).toBe(200);
+        expect(f.company.body).toMatchObject({ wpsRoute: "unconfirmed",
+          wps: WPS });
+        expect(Company.safeParse(f.company.body).success).toBe(true);
+      });
+
+      it("makes the SIF file, with the framed statement and the same text",
+        () => {
+          const f = flows.unconfirmed;
+          expect(f.sif.status, f.sif.text).toBe(201);
+          const file = SifFile.parse(JSON.parse(f.sif.text));
+          expect(file.statement).toBe(SIF_STATEMENT_UNCONFIRMED);
+          expect(file.statement).not.toBe(SIF_STATEMENT);
+          expect(file.fileName).toMatch(/\.SIF$/);
+          expect(f.run["sifFileId"]).toBe(file.id);
+          expect(f.siftext).not.toBe("");
+          expect(f.siftext).toBe(flows.required.siftext);
+          expect(f.audit).toContain("sif.generated");
+          expect(f.audit).not.toContain("salary-file");
+        });
+
+      it("has no neutral salary file: those paths answer 404", () => {
+        const f = flows.unconfirmed;
+        expect(f.salary.status).toBe(404);
+        expect(f.download.status).toBe(404);
+      });
+
+      it("shows the reimbursement note, framed, on the run and slip", () => {
+        const f = flows.unconfirmed;
+        expect(f.run["reimbursementNote"])
+          .toBe(REIMBURSEMENT_NOTE_UNCONFIRMED);
+        expect(f.slip["reimbursementNote"])
+          .toBe(REIMBURSEMENT_NOTE_UNCONFIRMED);
+        expect(REIMBURSEMENT_NOTE_UNCONFIRMED)
+          .not.toBe(REIMBURSEMENT_WPS_NOTE);
+      });
+
+      it("every string that names the route carries the fragment, none " +
+        "claims it applies", () => {
+        const f = flows.unconfirmed;
+        const named = /Wage Protection|\bWPS\b|\bSIF\b|MOHRE/;
+        let seen = 0;
+        for (const [name, text] of Object.entries({
+          company: JSON.stringify(f.company.body),
+          run: JSON.stringify(f.run), runs: JSON.stringify(f.runs),
+          slip: JSON.stringify(f.slip), sif: f.sif.text })) {
+          for (const v of leaves(text)) {
+            // The file name is an identifier, not prose.
+            if (v.endsWith(".SIF") || !named.test(v)) continue;
+            seen += 1;
+            expect(v, `${name}: ${v}`).toContain(ROUTE_NOT_CONFIRMED);
+            expect(v.replaceAll(ROUTE_NOT_CONFIRMED, ""), name)
+              .not.toMatch(CLAIM);
+          }
+        }
+        // Statement and note are on the wire for run, runs, slip and sif.
+        expect(seen).toBeGreaterThanOrEqual(4);
+      });
+    });
+
+  for (const route of ["excluded"] as const) {
     describe(`${route}: no WPS wording, file or setting`, () => {
       it("returns null settings and refuses a write, not drops it", () => {
         const f = flows[route];
@@ -209,6 +309,35 @@ describe("a file belongs to the kind it was made for", () => {
       const c = await as(f.w, hr, "GET", `/v1/salary-files/${id}`);
       expect([a.status, b.status, c.status]).toEqual([404, 404, 404]);
       expect(a.text + b.text).not.toContain("Sample layout");
+    });
+});
+
+describe("a file made under required, read under unconfirmed", () => {
+  it("is the same file, its statement now says not confirmed",
+    async () => {
+      const f = flows.required;
+      const id = (JSON.parse(f.sif.text) as { id: string }).id;
+      const V = "00000000-0000-4000-8000-0000000000d8";
+      await withTenant(f.w.ctx.deps.db, { companyId: f.w.s.companyId,
+        userId: null }, async (tx) => {
+        await tx.query(
+          `INSERT INTO tenant_config_versions (id, company_id, version,
+             digest, pack, created_at)
+           VALUES ($1, $2, 1, $3, '{}', $4)`,
+          [V, f.w.s.companyId, `sha256-${"5".repeat(64)}`, AT]);
+        await tx.query("UPDATE tenant_profile SET wps_route = " +
+          "'unconfirmed' WHERE company_id = $1", [f.w.s.companyId]);
+      });
+      const hr = f.w.s.hr;
+      const got = await as(f.w, hr, "GET", `/v1/sif-files/${id}`);
+      const again = await as(f.w, hr, "POST",
+        `/v1/pay-runs/${f.runId}/sif`);
+      const neutral = await as(f.w, hr, "GET", `/v1/salary-files/${id}`);
+      expect([got.status, again.status, neutral.status])
+        .toEqual([200, 200, 404]);
+      expect(SifFile.parse(got.body).statement)
+        .toBe(SIF_STATEMENT_UNCONFIRMED);
+      expect(SifFile.parse(again.body).id).toBe(id);
     });
 });
 

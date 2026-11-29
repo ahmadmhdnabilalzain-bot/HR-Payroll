@@ -86,7 +86,7 @@ export function buildSifBatch(i: SifInput): SifBatch {
 }
 
 /**
- * The header of a sample salary file (a route that is not `required`):
+ * The header of a sample salary file (an `excluded` route):
  * the company has no employer id or payer routing code for it, so the
  * sample layout carries all zeros, never a real identifier. The
  * format of the payroll bank needs its specification (not built).

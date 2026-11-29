@@ -1119,32 +1119,54 @@ Differences from the text above, on purpose:
 - The ratchet counts words per package; it does not list files.
 
 Step 10, engine and API (built 29 Nov 2026, the salary-file route outside the
-web). One predicate decides everything: `wpsComputed(route)` in the engine is
-true only for `required`. For `excluded` and `unconfirmed` no WPS due date,
-alert date, fine figure or file obligation is computed (the WPS params are
-removed from the deadline packs, `wpsDeadlineFor` returns no deadline and
-keeps the route name), the `wps-salary` calendar entry is not made, the
-payslip not-computed list drops its WPS line, the reimbursement note that
-names the WPS file is not shown, `Company.wps` is `null` (and a write to it
-is refused, not dropped), and the WPS file paths answer 404. Those two routes
-use the neutral paths `/v1/pay-runs/{id}/salary-file` and
-`/v1/salary-files/{id}` (`/download`), which answer 404 for `required`. The
-neutral file is the sample layout with an all-zero header (the payroll bank's
-format needs its specification, 24g item 7) and carries "Sample layout. Not
-confirmed by any bank test." `required` behaves as before, with one
-addition to the company record: `wpsRoute` (beyond the brief, so a client can
-tell the three routes apart).
-The route is stored as `tenant_profile.wps_route` (migration 2013: 2011 and
-2012 stay reserved, no file), default `required`; a company with no profile
-row reads as `required`; it changes only in the same transaction as a new
-config version (the 2009 guard, widened). A stored file belongs to the kind
-it was made for; after a route change the other kind's file answers 404 and
-a new file is not made (regenerate after a route change is not built). The register row SP01 says an
-insurer is treated as in scope until evidence says otherwise, while the
-product default for the insurer is `unconfirmed` with the screens of
-`excluded`: this is the owner's decision to confirm; the build follows the
-spec and states no value as lawful. `payroll.wageDueDate` is not wired (no
-neutral due-date alert is invented).
+web; revised the same day for register SP01, see below). Two predicates in the
+engine decide everything: `wpsComputed(route)` is true for `required` and
+`unconfirmed` and false only for `excluded`; `wpsConfirmed(route)` is true only
+for `required`. The three values stay three values. For `excluded` no WPS due
+date, alert date, fine figure or file obligation is computed (the WPS params
+are removed from the deadline packs, `wpsDeadlineFor` returns no deadline and
+keeps the route name), the `wps-salary` calendar entry is not made, the payslip
+not-computed list drops its WPS line, the reimbursement note that names the WPS
+file is not shown, `Company.wps` is `null` (and a write to it is refused, not
+dropped), and the WPS file paths answer 404. `excluded` uses the neutral paths
+`/v1/pay-runs/{id}/salary-file` and `/v1/salary-files/{id}` (`/download`),
+which answer 404 for the other two routes. The neutral file is the sample
+layout with an all-zero header (the payroll bank's format needs its
+specification, 24g item 7) and carries "Sample layout. Not confirmed by any
+bank test." `required` behaves as before, with one addition to the company
+record: `wpsRoute` (beyond the brief, so a client can tell the three routes
+apart).
+
+Revision for SP01 (owner's technical call, conservative): an `unconfirmed`
+route computes and shows everything `required` does, because a missed deadline
+costs more than an extra alert, and frames every string as not confirmed. The
+packs are the packs themselves; `wpsDeadlineFor` returns the same dates with
+each trace label tagged "(not confirmed)" and a `note`; the `wps-salary`
+calendar entry is made (same uid and date, the summary ends " - not confirmed"
+and the description carries the fragment); the payslip keeps its WPS test line
+with the fragment added; `Company.wps` is returned and may be written; the
+reimbursement note on the run and the payslip is the same note with the
+fragment (`REIMBURSEMENT_NOTE_UNCONFIRMED`); the file is the SIF file on the
+SIF paths, with the same bytes as `required` and the file name `.SIF`, and
+its record carries `SIF_STATEMENT_UNCONFIRMED` (the statement is derived from
+the route when the record is read, so a file made under `required` reads with
+the framed statement after a change to `unconfirmed`). The neutral paths answer
+404 for `unconfirmed`. The fragment is one text in the engine and the contract
+(`ROUTE_NOT_CONFIRMED`, pinned by a test): "Whether the Wage
+Protection System applies to the company is not confirmed; the company
+decides." No string for this route says
+it applies or is lawful; an `excluded` setting needs the evidence the register
+asks for. The `payroll.wageDueDate` setting is not wired (no neutral due-date
+alert is invented). The Najma forbidden word `wps-salary` (8.1) no longer
+holds: that calendar entry is made for an `unconfirmed` tenant, framed as
+above. The route is stored as `tenant_profile.wps_route`
+(migration 2013: 2011 and 2012 stay reserved, no file), default `required`; a
+company with no profile row reads as `required`; it changes only in the same
+transaction as a new config version (the 2009 guard, widened). A stored file
+belongs to the kind it was made for (`.SIF` or `.txt`); after a change between
+`excluded` and another route the other kind's file answers 404 and a new file
+is not made (regenerate after a route change is not built). Headline figures
+are the same on all three routes.
 
 Not built: step 2 beyond the Zarqan pack (no Najma, Mirsal or Dana pack),
 steps 4 to 7 (seed generators, words migration, module flags), step 9 outside

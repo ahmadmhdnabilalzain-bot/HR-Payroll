@@ -1,6 +1,15 @@
-import { wpsComputed, type WpsRoute } from "../deadlines/wps-route";
+import {
+  ROUTE_NOT_CONFIRMED,
+  wpsComputed,
+  wpsConfirmed,
+  type WpsRoute,
+} from "../deadlines/wps-route";
 import { deepFreeze } from "../freeze";
 import type { WorkerClass } from "../gratuity";
+
+/** The WPS test line, so `excluded` can drop it. */
+const WPS_TEST_LINE =
+  "WPS 85% paid test (Resolution 340/2026, text unread): not checked";
 
 /** Listed on every payslip: no sourced rule or no input yet. */
 export const NOT_COMPUTED: readonly string[] = deepFreeze([
@@ -19,7 +28,7 @@ export const NOT_COMPUTED: readonly string[] = deepFreeze([
     " computed",
   "3-month limit on sanction deductions (Executive Regulation Art" +
     " 29(2)): not checked",
-  "WPS 85% paid test (Resolution 340/2026, text unread): not checked",
+  WPS_TEST_LINE,
   "other paid leave (parental, mourning, companion Art 30(4)):" +
     " treated as paid days",
   "GPSSA for government employers (Decree-Law 57/2023 Art 5(1)): the" +
@@ -36,18 +45,19 @@ export const NOT_COMPUTED: readonly string[] = deepFreeze([
 const GPSSA_NOT_APPLICABLE = "GPSSA pension contributions: not " +
   "applicable, they cover UAE nationals only (Decree-Law 57/2023 Art 1)";
 
-/** The WPS test line, so a route that is not `required` can drop it. */
-const WPS_TEST_LINE =
-  "WPS 85% paid test (Resolution 340/2026, text unread): not checked";
-
 /**
  * The list a payslip shows for a route. `required` is `NOT_COMPUTED`
- * unchanged; any other route leaves out the line that names WPS.
+ * unchanged; `unconfirmed` keeps the test line and adds the
+ * not-confirmed fragment to it; `excluded` leaves the line out.
  */
 export function notComputedFor(route: WpsRoute = "required"):
   readonly string[] {
-  return wpsComputed(route) ? NOT_COMPUTED
-    : NOT_COMPUTED.filter((l) => l !== WPS_TEST_LINE);
+  if (!wpsComputed(route)) {
+    return NOT_COMPUTED.filter((l) => l !== WPS_TEST_LINE);
+  }
+  if (wpsConfirmed(route)) return NOT_COMPUTED;
+  return NOT_COMPUTED.map((l) => l === WPS_TEST_LINE
+    ? `${l}. ${ROUTE_NOT_CONFIRMED}` : l);
 }
 
 export function notApplicableFor(c: WorkerClass): string[] {

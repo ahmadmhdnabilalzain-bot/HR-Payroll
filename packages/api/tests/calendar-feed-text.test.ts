@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { ROUTE_NOT_CONFIRMED } from "@payroll/engine";
 import { feedEvents, toIcsFeed, type FeedInput } from "../src/calendar/feed";
 
 const ME = "00000000-0000-4000-8000-0000000000e1";
@@ -42,7 +43,7 @@ describe("calendar feed text", () => {
     expect(text).toContain("DESCRIPTION:Rule status: verified. See the " +
       "app for the source.");
   });
-  it("feed_wps_by_route: wps-salary only on required", () => {
+  describe("feed_wps_by_route: the three states", () => {
     const deadlines: FeedInput["deadlines"] = [
       { id: "d1", kind: "wps-salary", dueDate: "2026-07-01",
         period: { year: 2026, month: 6 }, rule: { status: "verified" } },
@@ -50,21 +51,54 @@ describe("calendar feed text", () => {
         period: { year: 2026, month: 6 }, rule: { status: "official" } },
       { id: "d3", kind: "emiratisation-checkpoint", dueDate: "2026-06-30",
         period: null, rule: { status: "official" } }];
+    // Unfolded: a long line is folded at 75 octets (RFC 5545).
     const text = (wpsRoute: FeedInput["wpsRoute"]) => ics(input({
-      scope: "company-deadlines", deadlines, wpsRoute }));
-    // Over-hiding guard: `required` shows all three.
-    const all = text("required");
-    expect(all).toContain("SUMMARY:WPS salary payment due (2026-06)");
-    expect(all.match(/BEGIN:VEVENT/g)?.length).toBe(3);
-    // The other two routes show the other two, and no WPS word at all.
-    for (const r of ["excluded", "unconfirmed"] as const) {
-      const t = text(r);
-      expect(t.match(/BEGIN:VEVENT/g)?.length, r).toBe(2);
-      expect(t, r).toContain("SUMMARY:GPSSA contribution due (2026-06)");
-      expect(t, r).toContain("SUMMARY:Emiratisation checkpoint");
-      expect(t, r).not.toMatch(/WPS|wps-salary|Wage Protection|MOHRE/);
-      expect(t, r).not.toContain("d1@payroll");
-    }
+      scope: "company-deadlines", deadlines, wpsRoute }))
+      .replace(/\r\n /g, "");
+    const count = (t: string) => t.match(/BEGIN:VEVENT/g)?.length;
+
+    it("required: all three, as before, with no framing", () => {
+      const t = text("required");
+      expect(count(t)).toBe(3);
+      expect(t).toContain("SUMMARY:WPS salary payment due (2026-06)\r\n");
+      expect(t).toContain("DESCRIPTION:Rule status: verified. See the " +
+        "app for the source.");
+      expect(t).not.toMatch(/not confirmed/);
+    });
+
+    it("unconfirmed: all three, the date entry framed", () => {
+      const t = text("unconfirmed");
+      // Over-hiding guard: nothing is lost against `required`.
+      expect(count(t)).toBe(3);
+      expect(t).toContain("DTSTART;VALUE=DATE:20260701");
+      expect(t).toContain("UID:deadline-d1@payroll");
+      expect(t).toContain("SUMMARY:WPS salary payment due (2026-06) - " +
+        "not confirmed\r\n");
+      const desc = t.split("\r\n").find((l) =>
+        l.startsWith("DESCRIPTION:Rule status: verified"))!;
+      expect(desc.replace(/\\([;,])/g, "$1")).toBe(
+        `DESCRIPTION:Rule status: verified. ${ROUTE_NOT_CONFIRMED} ` +
+        "See the app for the source.");
+      // The other two entries are the ones `required` makes.
+      for (const needle of ["SUMMARY:GPSSA contribution due (2026-06)\r\n",
+        "SUMMARY:Emiratisation checkpoint\r\n"]) {
+        expect(t).toContain(needle);
+      }
+      // Outside the fragment it never says the route applies or is lawful.
+      const rest = t.replace(/\\([;,\\])/g, "$1")
+        .replaceAll(ROUTE_NOT_CONFIRMED, "");
+      expect(rest).not.toMatch(/lawful|is required|must |mandatory|applie/i);
+    });
+
+    it("excluded: the other two only, and no WPS word", () => {
+      const t = text("excluded");
+      expect(count(t)).toBe(2);
+      expect(t).toContain("SUMMARY:GPSSA contribution due (2026-06)");
+      expect(t).toContain("SUMMARY:Emiratisation checkpoint");
+      expect(t).not.toMatch(/WPS|wps-salary|Wage Protection|MOHRE/);
+      expect(t).not.toMatch(/not confirmed/);
+      expect(t).not.toContain("d1@payroll");
+    });
   });
   it("feed_format", () => {
     const text = ics(input({ leave: [L("l5", ME,
