@@ -25,9 +25,10 @@ export function CommissionSettings() {
   const { lang } = useLocale();
   const toast = useToast();
   const days = windowDays(state);
+  const mayEdit = !state.readOnly;
   const groups: SettingsGroup[] = [{ title: "Cancelled policies", items: [{
     key: KEY, label: "Days a cancelled policy gives commission back",
-    value: `${days} days`, editable: true,
+    value: `${days} days`, editable: mayEdit,
     help: "A policy cancelled within this many days of its start gives " +
       "its commission back. The company's own entry; the setting on " +
       `file is ${configuredWindow()} days. Type a number of days.` }] }];
@@ -55,6 +56,7 @@ export function CommissionSettings() {
     <SettingsPage title="Commission settings"
       lede={"How agent and broker commission is worked out. HR and the " +
         "General manager change it."}
-      groups={groups} log={log} onSave={onSave} />
+      groups={groups} log={log}
+      {...(mayEdit ? { onSave } : {})} />
   );
 }

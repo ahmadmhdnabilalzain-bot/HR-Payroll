@@ -23,38 +23,44 @@ const SEATS: { name: string; seat: Seat }[] = [
 ];
 /** One file per module (`core.json` for routes no area names). */
 const DIR = resolve(process.cwd(), "e2e/leak-routes.d");
-
 /**
- * The tenants whose routes are walked: the default first (its order is
- * the old order), then the others, so a module only some tenants have
- * (the insurer's) has its routes in the list. A route of a module a
- * tenant does not have answers "not on for your company" there, which
- * is itself worth walking.
+ * One file per other tenant (`najma.json`): that tenant's full list for
+ * every seat, walked by the `?tenant=` pass of the leak scan and the
+ * dead-click spec. Kept apart from `leak-routes.d`, which is the default
+ * tenant's list and feeds the golden text, so a tenant's modules never
+ * change what the golden text walks.
  */
-const TENANTS = ["zarqan", "najma", "mirsal"] as const;
+const TENANT_DIR = resolve(process.cwd(), "e2e/leak-routes.t");
+const TENANTS = ["najma", "mirsal"] as const;
 
-/** Every route a role may open: the registry's areas of each tenant,
- * plus a few record pages that no area names, kept only if the guard
- * lets in. The second part says which area gave the route (null: none
- * did). */
+/** `routesOf` for each seat while another tenant is set. */
+function routesFor(tenant: (typeof TENANTS)[number]):
+  Record<string, string[]> {
+  const resolved = resolvePack(PACKS[tenant]!);
+  if (!resolved.ok) throw new Error(JSON.stringify(resolved.problems));
+  setTenantConfig(resolved.config);
+  try {
+    return Object.fromEntries(SEATS.map((x) => [x.name,
+      routesOf(x.seat).map(([h]) => h)]));
+  } finally {
+    setTenantConfig(null);
+  }
+}
+
+/** Every route a role may open: the registry's areas, plus a few
+ * record pages that no area names, kept only if the guard lets in. The
+ * second part says which area gave the route (null: none did). */
 function routesOf(role: Seat): [string, string | null][] {
+  const data = buildDemoData();
+  const c = { data, state: { ...INITIAL, role: role.role,
+    seatGrants: role.grants } };
   const hash = (s: string, rest: string[] = []): string =>
     "#/" + [s, ...rest].join("/");
   const out: [string, string | null][] = [["#/", null]];
-  for (const tenant of TENANTS) {
-    const resolved = resolvePack(PACKS[tenant]!);
-    if (!resolved.ok) throw new Error(JSON.stringify(resolved.problems));
-    setTenantConfig(resolved.config);
-    const data = buildDemoData();
-    const c = { data, state: { ...INITIAL, role: role.role,
-      seatGrants: role.grants } };
-    for (const a of areasFor(role)) {
-      const r = routeOf(a, c);
-      if (mayOpen(role, r)) out.push([hash(r.section, r.rest), a.id]);
-    }
+  for (const a of areasFor(role)) {
+    const r = routeOf(a, c);
+    if (mayOpen(role, r)) out.push([hash(r.section, r.rest), a.id]);
   }
-  setTenantConfig(null);
-  const data = buildDemoData();
   const ids = data.employees().slice(0, 3).map((e) => e.id);
   const extra: string[] = [];
   for (const id of ids) {
@@ -138,6 +144,33 @@ describe("the route list the leak scan walks", () => {
         .sort());
     }
   });
+
+  it("each other tenant's list is up to date (same switch)", () => {
+    for (const tenant of TENANTS) {
+      const now = routesFor(tenant);
+      const file = resolve(TENANT_DIR, `${tenant}.json`);
+      if (process.env["LEAK_ROUTES_WRITE"] === "1") {
+        mkdirSync(TENANT_DIR, { recursive: true });
+        writeFileSync(file, JSON.stringify(now, null, 1) + "\n");
+      }
+      expect(JSON.parse(readFileSync(file, "utf8"))).toEqual(now);
+    }
+    expect(readdirSync(TENANT_DIR).sort())
+      .toEqual(TENANTS.map((t) => `${t}.json`).sort());
+  }, 120_000);
+
+  it("the insurer's list holds its own routes and the others' do not",
+    () => {
+      const of = (t: string): string[] => (JSON.parse(readFileSync(
+        resolve(TENANT_DIR, `${t}.json`), "utf8")) as Record<string,
+        string[]>)["hr"] ?? [];
+      expect(of("najma")).toContain("#/commissions/settings");
+      expect(of("najma")).toContain("#/regulated-roles/list");
+      expect(of("mirsal")).not.toContain("#/commissions/statements");
+      // Sales commission is the default tenant's alone.
+      expect(of("najma")).not.toContain("#/pay-run/commission");
+      expect(of("mirsal")).not.toContain("#/pay-run/commission");
+    });
 
   it("each file is a module of the registry, or core", () => {
     const ids = new Set(["core", ...registry().modules.map((m) => m.id)]);

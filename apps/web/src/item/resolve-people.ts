@@ -45,6 +45,13 @@ const PAPER_HOW = ["Start the renewal: a task goes to HR and the person " +
   "sees it on their papers.", "The person uploads the new copy.",
 "HR checks it and files it. The date then drops off this list."];
 
+/** A role record has no renewal task: the register's page is where the
+ * company enters the new reference and dates, and where it is signed
+ * off as complete as entered. */
+const ROLE_HOW = ["Open the role in the register.",
+  "HR enters the new reference and dates.",
+  "The General manager signs the record off as complete as entered."];
+
 /** A paper with an end date (visa, card, ID, passport, insurance). */
 export const expiry: Resolver = (c, id) => {
   const { d, s } = c;
@@ -55,6 +62,7 @@ export const expiry: Resolver = (c, id) => {
     : r.renewal !== null || r.renewalCase !== null ? "Renewal started"
       : gone ? "Expired" : "Open";
   const open = r.upload === null;
+  const role = r.kind === "regulated-role";
   return { type: "expiry", id, label: r.display.kind,
     title: `${r.display.kind}: ${r.holderName}`,
     what: `${r.display.kind} ${r.display.when.toLowerCase()} ` +
@@ -65,9 +73,13 @@ export const expiry: Resolver = (c, id) => {
     state: open ? "open" : "done", stateWord: state,
     personId: r.employeeId, involves: r.employeeId === null ? []
       : [r.employeeId], ownerKey: expiryKey(r.kind), ownerId: null,
-    how: PAPER_HOW, fix: { kind: "renew", row: r },
-    record: { href: hrefOf("people", "papers", "expiring", id),
-      label: "Open Documents expiring" }, pay: false,
+    how: role ? ROLE_HOW : PAPER_HOW,
+    fix: role ? { kind: "regrole", id: id.replace(/^reg-/, "") }
+      : { kind: "renew", row: r },
+    record: role ? { href: hrefOf("regulated-roles", "register"),
+      label: "Open the register" }
+      : { href: hrefOf("people", "papers", "expiring", id),
+        label: "Open Documents expiring" }, pay: false,
     facts: [{ label: gone ? "Ended" : "Ends", value: r.display.kind,
       iso: r.expiresOn }, ...(r.renewal === null ? [] : [{
       label: "Renewal started", value: `By ${nameOf(d, r.renewal.by)}`,

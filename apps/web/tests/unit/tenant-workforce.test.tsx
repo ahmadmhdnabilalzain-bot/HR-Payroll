@@ -2,6 +2,7 @@ import {
   buildDemoCompany,
   countExpiries,
   expiryFeed,
+  serializeDemo,
 } from "@payroll/demo-data";
 import { STAFF } from "@payroll/demo-data/roster-data";
 import { PACKS, resolvePack, type TenantConfig } from "@payroll/tenant";
@@ -14,9 +15,11 @@ import {
   AGENTCOM_INITIAL,
   reduceAgentCom,
 } from "../../src/commissions/state";
+import { auditFor } from "../../src/demo/audit-actions";
 import { buildDemoData, buildDemoSource } from "../../src/demo/data/adapter";
 import { DemoProvider, INITIAL, reduce } from "../../src/demo/state";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
+import { resolveItem } from "../../src/item/resolve";
 import { registry } from "../../src/kernel/registry";
 import { areasFor } from "../../src/nav/registry";
 import { PayArea } from "../../src/pay/PayArea";
@@ -274,3 +277,74 @@ describe("the register's records are in the expiry feed, insurer only",
       expect(c2.total).toBe(c.total + 2);
     });
   });
+
+describe("the bank, reached through its own pack, is the shipped bank", () => {
+  it("the company the app builds for the default tenant is unchanged", () => {
+    use("zarqan");
+    const through = serializeDemo(tenantCompany());
+    setTenantConfig(null);
+    expect(serializeDemo(buildDemoCompany())).toBe(through);
+  });
+});
+
+describe("one feed everywhere for the insurer", () => {
+  it("the holder's papers, the feed and the item page agree", () => {
+    use("najma");
+    const d = buildDemoData();
+    const feed = d.expiry.feed().map((r) => r.id);
+    expect(feed).toContain("reg-head-of-compliance");
+    // The holder (emp-024) lists the same row among their papers.
+    expect(d.people.documentsOf("emp-024").map((x) => x.id))
+      .toContain("reg-head-of-compliance");
+    const c = { d, s: { ...INITIAL, role: "hr" as const }, time: null };
+    const found = resolveItem(c, "expiry", "reg-head-of-compliance");
+    expect(found.status).toBe("ok");
+    if (found.status !== "ok") return;
+    // A role record has no renewal task: its page is the register's.
+    expect(found.model.fix).toEqual({ kind: "regrole",
+      id: "head-of-compliance" });
+    expect(found.model.how.join(" ")).not.toMatch(/uploads/);
+    use("zarqan");
+    const bank = buildDemoData();
+    expect(bank.people.documentsOf("emp-024").map((x) => x.id))
+      .not.toContain("reg-head-of-compliance");
+  });
+});
+
+describe("a save writes its Setup audit line", () => {
+  it("the commission setting and the role list", () => {
+    use("najma");
+    const d = buildDemoData();
+    const s = { ...INITIAL, role: "hr" as const };
+    const a = auditFor({ type: "agentcom-setting", edit: {
+      key: "clawbackWindowDays", value: 45, what: "set to 45",
+      by: "emp-028", role: "hr", on: "2026-10-27" } }, s, d);
+    expect([a?.action, a?.area]).toEqual([
+      "setup.commission-setting-changed", "setup"]);
+    expect(a?.summary).toContain("changed a commission setting");
+    const b = auditFor({ type: "regrole-list", edit: { kind: "add",
+      roleId: "head-of-claims", what: "x", by: "emp-028", role: "hr",
+      on: "2026-10-27" } }, s, d);
+    expect(b?.action).toBe("setup.regulated-role-list-changed");
+    expect(b?.summary).toContain("added the role Head of claims");
+  });
+});
+
+describe("a read-only seat reads the editors and cannot save", () => {
+  it("the chairman sees the settings with no Edit button", async () => {
+    use("najma");
+    localStorage.setItem("signedIn", "chairman");
+    render(<LocaleProvider><DemoProvider source={buildDemoSource()}>
+      <ToastProvider><CommissionsView rest={["settings"]} />
+      </ToastProvider></DemoProvider></LocaleProvider>);
+    await screen.findByText("Commission settings");
+    expect(screen.queryAllByRole("button", { name: /^Edit/ })).toHaveLength(0);
+    cleanup();
+    render(<LocaleProvider><DemoProvider source={buildDemoSource()}>
+      <ToastProvider><RolesView rest={["list"]} /></ToastProvider>
+    </DemoProvider></LocaleProvider>);
+    await screen.findByText("Regulated role list");
+    expect(screen.queryAllByRole("button", { name: /^Edit/ })).toHaveLength(0);
+    localStorage.removeItem("signedIn");
+  });
+});

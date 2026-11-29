@@ -25,6 +25,7 @@ export function RoleList() {
   const { lang } = useLocale();
   const toast = useToast();
   const ids = roleIds(state);
+  const mayEdit = !state.readOnly;
   const groups: SettingsGroup[] = [
     { title: "The list", items: [{ key: "list",
       label: "Roles the company keeps records for",
@@ -35,10 +36,10 @@ export function RoleList() {
         "contents." }] },
     { title: "Change the list", items: [
       { key: "add", label: "Add a role", value: "Type a name",
-        editable: true, help: "For example, Head of risk. The role " +
+        editable: mayEdit, help: "For example, Head of risk. The role " +
           "shows in the register with no record until one is entered." },
       { key: "remove", label: "Take a role off the list",
-        value: "Type a name", editable: true,
+        value: "Type a name", editable: mayEdit,
         help: "Type the role's name as the list shows it. A role with " +
           "a record on file cannot be taken off." },
     ] },
@@ -74,6 +75,7 @@ export function RoleList() {
     <SettingsPage title="Regulated role list"
       lede={"The roles the company keeps records for. HR and the " +
         "General manager change the list."}
-      groups={groups} log={log} onSave={onSave} />
+      groups={groups} log={log}
+      {...(mayEdit ? { onSave } : {})} />
   );
 }

@@ -34,7 +34,7 @@ import type { ExpiryData } from "./expiry-types";
  * the module off gets the same rows as before, so its counts do not
  * move.
  */
-function feedOf(c: DemoCompany) {
+export function feedOf(c: DemoCompany) {
   const base = expiryFeed(c);
   if (!enabled("regulated-roles")) return base;
   const ids = tenantConfig().regulated.roles.map((r) => r.id);

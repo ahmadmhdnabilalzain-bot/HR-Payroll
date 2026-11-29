@@ -4,6 +4,8 @@ import { findMoney } from "../src/ui/moneyScan";
 import { leakRoutes } from "./leak-routes";
 
 const routes = leakRoutes();
+const tenantRoutes = (tenant: string | null): ReturnType<typeof leakRoutes> =>
+  tenant === null ? routes : leakRoutes(tenant);
 
 /**
  * With "Hide amounts" on, no screen of any role may show a figure:
@@ -137,7 +139,7 @@ async function hiddenWalk(page: Page, role: Role, tenant: Tenant | null)
   await pickRole(page, role);
   const bad: string[] = [];
   const at = tenant === null ? role : `${tenant} ${role}`;
-  for (const hash of routes[role] ?? []) {
+  for (const hash of tenantRoutes(tenant)[role] ?? []) {
     if (process.env["LEAK_OUT"]) appendFileSync(
       `${process.env["LEAK_OUT"]}${tag(tenant)}.prog`,
       `${Date.now()} ${role} ${hash}\n`);
@@ -202,7 +204,7 @@ async function actionWalk(page: Page, role: Role, tenant: Tenant | null)
   await pickRole(page, role);
   const bad: string[] = [];
   const at = tenant === null ? role : `${tenant} ${role}`;
-  for (const hash of routes[role] ?? []) {
+  for (const hash of tenantRoutes(tenant)[role] ?? []) {
     await page.evaluate((h) => { location.hash = h; }, hash);
     await page.waitForTimeout(120);
     if (process.env["LEAK_OUT"]) appendFileSync(

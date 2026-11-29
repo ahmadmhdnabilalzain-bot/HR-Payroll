@@ -56,6 +56,7 @@ export const DEMO_LABELS_EN = {
   "doc.medical-insurance": "Medical insurance",
   "doc.trade-licence": "Trade licence",
   "doc.establishment-card": "Establishment card",
+  "doc.regulated-role": "Role record",
   "expiry.expired": "Expired", "expiry.expiring-30": "Expires within " +
     "30 days", "expiry.expiring-90": "Expires within 90 days",
   "expiry.valid": "Valid",

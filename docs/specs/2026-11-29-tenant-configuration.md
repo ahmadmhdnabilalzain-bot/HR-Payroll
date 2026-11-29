@@ -1180,7 +1180,9 @@ records with an end date in the one expiry feed for the insurer only
 module `sales-commission` (on for a bank, hidden for the others, its
 route answers "not on for your company"); a `?tenant=najma` and
 `?tenant=mirsal` pass in the leak scan and the dead-click specs (written,
-not run); leak routes regenerated over all three tenants.
+not run); each other tenant has its own route list in
+`apps/web/e2e/leak-routes.t` (the default list in `leak-routes.d` is
+unchanged as a set, so the golden text walks what it always walked).
 
 Not built, on purpose: the derived modules still carry the bank's
 vocabulary in prose and fixed text (step 6): the KPI library, objectives,

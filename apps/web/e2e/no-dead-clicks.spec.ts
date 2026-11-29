@@ -218,9 +218,11 @@ const CARRIED: { path: string; text: RegExp; why: string }[] = [
     why: "travel and letter rows have no record page (item pages)" },
 ];
 
-/** Every route a role may open, Home first. */
-const pathsOf = (role: R): string[] => {
-  const list = (routes as Record<string, string[]>)[role] ?? [];
+/** Every route a role may open, Home first: the default tenant's list,
+ * or, for a tenant pass, that tenant's own (e2e/leak-routes.t). */
+const pathsOf = (role: R, tenant: Tenant = null): string[] => {
+  const all = tenant === null ? routes : leakRoutes(tenant);
+  const list = (all as Record<string, string[]>)[role] ?? [];
   return ["#/home", ...list.filter((r) => r !== "#/" && r !== "#/home")];
 };
 
@@ -422,7 +424,7 @@ for (const [tenant, role] of PAIRS) {
     await signIn(page, role, tenant);
     const seen = new Set<string>();
     const dead: string[] = [];
-    for (const path of pathsOf(role)) {
+    for (const path of pathsOf(role, tenant)) {
       if (seen.has(path)) continue;
       seen.add(path);
       await visit(page, path);
@@ -445,7 +447,7 @@ for (const [tenant, role] of PAIRS) {
     async ({ page }) => {
       test.setTimeout(240_000);
       await signIn(page, role, tenant);
-      const paths = pathsOf(role);
+      const paths = pathsOf(role, tenant);
       const stride = Math.max(1, Math.floor(paths.length / 24));
       const failed: string[] = [];
       for (let i = 0; i < paths.length; i += stride) {
@@ -476,7 +478,7 @@ for (const [tenant, role] of PAIRS) {
       test.setTimeout(420_000);
       await signIn(page, role, tenant);
       const found = new Map<string, string>();
-      for (const path of pathsOf(role)) {
+      for (const path of pathsOf(role, tenant)) {
         await visit(page, path);
         const hrefs = await page.evaluate(() => [...document
           .querySelectorAll("main a[href^='#/'],main [data-href^='#/']")]

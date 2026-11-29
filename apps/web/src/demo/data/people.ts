@@ -18,10 +18,10 @@ import {
   payslipByEmployee,
   type DemoCompany,
   type DemoEmployee,
-  expiryFeed,
   expiryState,
 } from "@payroll/demo-data";
 import { people as P_EN } from "../../i18n/en/people";
+import { feedOf } from "./expiry";
 import { toExplanation } from "./people-explain";
 import type { Localized } from "./types";
 import type {
@@ -263,7 +263,7 @@ export function adaptPeople(c: DemoCompany): PeopleData {
     emiratesIdFull: (id) => c.employees.find((e) => e.id === id)
       ?.emiratesId.value ?? null,
     // bb6: the one expiry feed, so the profile lists the same papers.
-    documentsOf: (id) => expiryFeed(c).filter((d) => d.employeeId === id)
+    documentsOf: (id) => feedOf(c).filter((d) => d.employeeId === id)
       .map((d) => ({ id: d.id, employeeId: id,
         kind: label(`doc.${d.kind}`), numberMasked: d.numberMasked,
         expiresOn: d.expiresOn, daysLeft: d.daysLeft,
