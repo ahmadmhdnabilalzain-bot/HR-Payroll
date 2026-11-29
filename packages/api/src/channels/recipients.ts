@@ -92,12 +92,16 @@ async function leaveRecipients(tx: Db, c: string, e: Extract<DomainEvent,
 async function approvalRecipients(tx: Db, c: string, e: Extract<
   DomainEvent, { type: "approval.pending" | "approval.closed" }>)
   : Promise<Recipient[]> {
+  // The notice copy and link are the expense claim's; another subject
+  // type adds its own term and link before it may notify (A1a).
+  if (e.subjectType !== "expense-claim") return [];
   if (e.type === "approval.closed") {
     return to(await members(tx, c, e.claimantUserId === null ? []
       : [e.claimantUserId]), { kind: "approval-closed",
       link: { routeId: "getExpenseClaim", id: e.subjectId },
       vars: { subject: SUBJECT, outcome: `outcome.${e.outcome}` } });
   }
+  if (e.requesterEmployeeId === null) return [];
   const requester = (await employee(tx, c, e.requesterEmployeeId))
     .full_name;
   return to(await stepEligible(tx, c, e.approvalId, e.stepOrder),

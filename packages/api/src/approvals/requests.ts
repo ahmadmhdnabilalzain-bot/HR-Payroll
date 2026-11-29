@@ -1,10 +1,12 @@
-import type {
-  ApprovalTask,
-  ApprovalView,
-  ApproverSpec,
-  Role,
-  StepStatus,
-  SubjectType,
+import {
+  registrationFor,
+  type ApprovalTask,
+  type ApprovalView,
+  type ApproverSpec,
+  type FinanceGrant,
+  type Role,
+  type StepStatus,
+  type SubjectType,
 } from "@payroll/contract";
 import { daysBetween } from "@payroll/engine";
 import { appendAudit } from "../audit/audit";
@@ -17,7 +19,7 @@ import { ApiError } from "../http/errors";
 import { dubaiDate } from "../time/dubai";
 import { getChain } from "./chains";
 import { resolveChain, type ResolvedStep } from "./resolve";
-import type { SubjectHandlers } from "./subjects";
+import { noGrantHolders, type SubjectHandlers } from "./subjects";
 
 export interface RequestRow {
   id: string;
@@ -27,7 +29,7 @@ export interface RequestRow {
   current_step: number | null;
   submitted_by: string;
   claimant_user_id: string | null;
-  claimant_employee_id: string;
+  claimant_employee_id: string | null;
   created_at: string;
   /** `excluded` as a JSON list (drivers differ on uuid[] parsing). */
   excluded_list: string[];
@@ -102,6 +104,20 @@ async function insertSteps(tx: Db, companyId: string, requestId: string,
   }
 }
 
+/** The holders of every grant a chain names (one lookup per grant). */
+async function grantHoldersFor(ctx: ReqCtx, companyId: string,
+  tiers: { approver: ApproverSpec }[])
+  : Promise<Partial<Record<string, string[]>>> {
+  const resolver = ctx.deps.grantHolders ?? noGrantHolders;
+  const out: Partial<Record<string, string[]>> = {};
+  const grants = new Set<FinanceGrant>();
+  for (const t of tiers) {
+    if (t.approver.kind === "grant") grants.add(t.approver.grant);
+  }
+  for (const g of grants) out[g] = await resolver(ctx.tx, companyId, g);
+  return out;
+}
+
 /**
  * Resolves the subject's chain and opens a request: step 1 pending,
  * the rest waiting. NO_ELIGIBLE_APPROVER (422) propagates.
@@ -111,12 +127,17 @@ export async function openRequest(ctx: ReqCtx, handlers: SubjectHandlers,
   : Promise<ApprovalView> {
   const c = ctx.tenant!.companyId;
   const facts = await handlerFor(handlers, type).facts(ctx.tx, c, subjectId);
+  const reg = registrationFor(type);
+  if (reg.needsClaimant && facts.claimantEmployeeId === null) {
+    throw new Error(`${type} needs a claimant employee`);
+  }
   const chain = await getChain(ctx.tx, c, type);
   const excluded = [...new Set([submitterUserId, ...facts.claimantUserIds,
     ...facts.makerUserIds, ...(facts.claimantUserId === null ? []
       : [facts.claimantUserId])])].sort();
   const steps = resolveChain({ ...facts, submitterUserId,
-    alsoExcluded: excluded,
+    alsoExcluded: excluded, mode: reg.chainMode,
+    grantHolders: await grantHoldersFor(ctx, c, chain.tiers),
     overLimitApprover: chain.overLimitApprover,
     tiers: chain.tiers.map((t) => ({ approver: t.approver,
       minTotal: parseAed(t.minTotal) })),

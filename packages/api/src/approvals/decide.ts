@@ -1,7 +1,8 @@
-import type {
-  ApprovalDecision,
-  ApprovalView,
-  ErrorCode,
+import {
+  registrationFor,
+  type ApprovalDecision,
+  type ApprovalView,
+  type ErrorCode,
 } from "@payroll/contract";
 import { appendAudit } from "../audit/audit";
 import { emitEvent } from "../channels/events";
@@ -46,8 +47,9 @@ async function checkVisible(ctx: ReqCtx, handlers: SubjectHandlers,
  */
 async function actorVerdict(ctx: ReqCtx, r: RequestRow,
   steps: StepRow[]): Promise<Verdict> {
-  const linked = await linkedUsers(ctx.tx, ctx.tenant!.companyId,
-    r.claimant_employee_id);
+  const linked = r.claimant_employee_id === null ? []
+    : await linkedUsers(ctx.tx, ctx.tenant!.companyId,
+      r.claimant_employee_id);
   const excluded = [r.submitted_by, ...linked, ...r.excluded_list];
   if (r.claimant_user_id !== null) excluded.push(r.claimant_user_id);
   const prior = steps.filter((s) => s.status === "approved")
@@ -138,6 +140,10 @@ export async function decide(ctx: ReqCtx<ApprovalDecision>,
   const r = await loadRequest(ctx.tx, c, approvalId, true);
   const steps = await loadSteps(ctx.tx, c, r.id);
   await checkVisible(ctx, handlers, r, steps);
+  if (registrationFor(r.subject_type).mfaToDecide &&
+    ctx.session?.mfa !== true) {
+    throw new ApiError("MFA_REQUIRED");
+  }
   if (r.status !== "pending") throw new ApiError("APPROVAL_NOT_PENDING");
   if (ctx.body.stepOrder !== r.current_step) {
     throw new ApiError("APPROVAL_STEP_CHANGED");

@@ -23,8 +23,9 @@ export function registerApprovalRoutes(app: App, deps: AppDeps,
       decide(ctx, handlers, ctx.params.id, action));
   }
   register(app, deps, "listApprovalChains", async (ctx) =>
-    ({ items: await listChains(ctx.tx, ctx.tenant!.companyId) }));
+    ({ items: await listChains(ctx.tx, ctx.tenant!.companyId,
+      handlers) }));
   register(app, deps, "putApprovalChain", (ctx: ReqCtx<ApprovalChainUpdate,
     unknown, { subjectType: SubjectType }>) =>
-    putChain(ctx, ctx.params.subjectType, ctx.body));
+    putChain(ctx, ctx.params.subjectType, ctx.body, handlers));
 }
