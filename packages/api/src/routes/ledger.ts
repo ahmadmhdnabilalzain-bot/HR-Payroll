@@ -14,7 +14,8 @@ import { register, type App, type ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
 import { anchorHead } from "../ledger/anchor";
 import { guarded } from "../ledger/api-errors";
-import { verifyEntityChain } from "../ledger/integrity";
+import { recordIntegrityCheck, verifyEntityChain }
+  from "../ledger/integrity";
 import { loadDraft, postDraft, prepareDraft } from "../ledger/manual";
 import type { ManualContent } from "../ledger/entry";
 import { companyKeyOf } from "../ledger/outbox";
@@ -264,6 +265,9 @@ export function registerLedgerRoutes(app: App, deps: AppDeps,
       const p = await principalFor(ctx, ctx.query.entityId);
       assertAuditReader(p);
       const r = await verifyEntityChain(ctx.tx, p.companyId, p.entityId);
+      // Who ran the check and when goes to the audit chain (counts only).
+      await recordIntegrityCheck(ctx.tx, p.companyId, p.userId,
+        stamp(ctx).at, r);
       const [d] = await ctx.tx.query<{ n: string }>(
         `SELECT count(*)::text AS n FROM journals
          WHERE company_id = $1 AND entity_id = $2

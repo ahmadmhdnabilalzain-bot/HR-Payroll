@@ -237,6 +237,27 @@ describe("ledger routes", () => {
         .toBe(403);
     });
 
+  it("a ledger integrity check leaves an audit line, with counts only",
+    async () => {
+      const lines = () => ctx.deps.db.query<{ actor_user_id: string;
+        data: unknown }>(
+        `SELECT actor_user_id, data FROM audit_events
+         WHERE company_id = $1 AND action = 'ledger.integrity-checked'
+         ORDER BY seq`, [s.companyId]);
+      const before = (await lines()).length;
+      const i = await as(s.owner, "GET", q("/v1/ledger/integrity"));
+      expect(i.status, i.text).toBe(200);
+      const after = await lines();
+      expect(after).toHaveLength(before + 1);
+      const last = after[after.length - 1]!;
+      expect(last.actor_user_id).toBe(s.owner.userId);
+      expect(JSON.stringify(last.data)).toMatch(/"integrityOk":\s*true/);
+      // A refused reader writes nothing.
+      expect((await as(s.hr, "GET", q("/v1/ledger/integrity"))).status)
+        .toBe(403);
+      expect(await lines()).toHaveLength(before + 1);
+    });
+
   it("the journal subject keeps its step-up on the post, not the "
     + "decision", async () => {
     const { registrationFor } = await import("@payroll/contract");
