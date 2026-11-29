@@ -552,7 +552,12 @@ function History(q: { person: Person }) {
     href: hrefOf("people", x.id, "payslip") });
   }
   if (state.ibans[x.id] !== undefined && canSeePay(data, state, x.id)) {
-    ev.push({ date: asOf, text: t("people.hIban") });
+    // Bank details live on My profile (own) or with the pay run's fixes.
+    const bank = personFor(data, state.role) === x.id
+      ? openable(state.role, "me", "profile")
+      : openable(state.role, "pay-run", "fix");
+    ev.push({ date: asOf, text: t("people.hIban"),
+      ...(bank === undefined ? {} : { href: bank }) });
   }
   const own = personFor(data, state.role) === x.id;
   const leaveHref = own && state.role !== "hr" && state.role !== "gm"
@@ -567,11 +572,18 @@ function History(q: { person: Person }) {
     ...(leaveHref === undefined ? {} : { href: leaveHref }) });
   }
   if (x.probationEndsOn !== null && x.probationEndsOn <= asOf) {
-    ev.push({ date: x.probationEndsOn, text: t("people.hProbation") });
+    const href = openable(state.role, "people", "growth", "probation");
+    ev.push({ date: x.probationEndsOn, text: t("people.hProbation"),
+      ...(href === undefined ? {} : { href }) });
   }
-  if (x.leftOn !== null) ev.push({ date: x.leftOn, text: t("people.lastDay") });
+  if (x.leftOn !== null) {
+    const href = openable(state.role, "people", "moves", "leavers");
+    ev.push({ date: x.leftOn, text: t("people.lastDay"),
+      ...(href === undefined ? {} : { href }) });
+  }
+  const joined = openable(state.role, "people", "moves", "joiners");
   ev.push({ date: x.joinedOn, text: t("people.hJoined", {
-    role: x.role[lang] }) });
+    role: x.role[lang] }), ...(joined === undefined ? {} : { href: joined }) });
   ev.sort((a, c) => (a.date < c.date ? 1 : a.date > c.date ? -1 : 0));
   return (
     <section className={s.history} aria-labelledby="hist-title">

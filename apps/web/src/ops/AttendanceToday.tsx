@@ -86,7 +86,8 @@ export function AttendanceToday() {
                 const name = x.employeeId === null ? "A badge no one owns"
                   : who.name(x.employeeId);
                 return (
-                  <LinkItem key={x.id} className={s.item} href={to}>
+                  <LinkItem key={x.id} className={s.item} href={to}
+                    {...(to === undefined ? { "data-static": "" } : {})}>
                     <span className={s.itemMain}>
                       <strong>{EXC[x.kind]}: {name}</strong>
                       <span className={s.muted}>{x.detail}</span>
