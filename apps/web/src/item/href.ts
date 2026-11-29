@@ -1,4 +1,6 @@
 import { hrefOf } from "../demo/route";
+import { lazyArray } from "../kernel/lazy";
+import { registry } from "../kernel/registry";
 
 /**
  * The item page (`#/item/<type>/<id>`): one page for anything a
@@ -6,15 +8,16 @@ import { hrefOf } from "../demo/route";
  * request) that says what it is and lets them act. The one link
  * helper is `itemHref(type, id)`; React code uses <ItemLink>.
  */
-export const ITEM_TYPES = ["pay-issue", "decision", "expiry", "request",
-  "letter", "task", "notification", "gov-letter", "anomaly",
-  "hiring-request", "leave", "expense", "overtime", "document",
-  "shift-gap", "shift-warning", "shift-claim", "shift-swap", "vehicle",
-  "fine", "fleet-reminder", "rec-requisition", "rec-candidate",
-  "rec-interview", "rec-offer", "rec-reminder", "okr", "clock-alert"] as
-  const;
+/**
+ * The item kinds. A module adds its own in `module.ts`
+ * (`interface ItemKindMap { okr: true }` for the type, `itemKinds` and
+ * `resolvers` for the run-time list), so this file never lists them.
+ */
+export interface ItemKindMap {}
+export type ItemKind = keyof ItemKindMap;
 
-export type ItemKind = (typeof ITEM_TYPES)[number];
+export const ITEM_TYPES: readonly ItemKind[] = lazyArray(() =>
+  registry().itemKinds() as ItemKind[]);
 
 export function isItemKind(x: string): x is ItemKind {
   return (ITEM_TYPES as readonly string[]).includes(x);

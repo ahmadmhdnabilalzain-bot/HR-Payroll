@@ -1,22 +1,13 @@
+import type { Make as KernelMake } from "../kernel/define";
 import type { AuditAddition } from "./audit-state";
 import type { Approval, DemoData } from "./data/types";
 import { accessChains, STAGE_WORD } from "./access-chain";
 import { approvalItems } from "./approvals";
-import { appraisalAudit } from "./appraisal-audit";
-import { isAppraisalAction } from "./appraisal-state";
 import { bonusIdFor } from "./bonus-state";
-import { docAudit } from "./docs-audit";
-import { expiryAudit } from "./expiry-audit";
-import { reconAudit } from "./recon-audit";
-import { itAudit } from "../it/audit";
-import { proAudit } from "./pro-audit";
-import { fleetAudit } from "../fleet/audit";
-import { recAudit } from "../recruiting/audit";
-import { okrAudit } from "../okr/audit";
-import { clockAudit } from "./clock-audit";
 import type { SandboxDraftSpec } from "./sandbox-state";
 import type { Action, DemoState } from "./state";
 import { personFor } from "./time-off";
+import { registry } from "../kernel/registry";
 
 /**
  * The audit trail entry an action in the demo adds (or null). Pure:
@@ -37,6 +28,9 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
       summary });
   const emp = (id: string): AuditAddition["subject"] =>
     ({ kind: "employee", id, label: nameOf(id) });
+  // Modules write their own lines (kernel/define.ts `audit`).
+  const own = registry().audit().get(a.type);
+  if (own !== undefined) return own.handle(a, { s, d, make, who });
   switch (a.type) {
     case "iban": return make("pay.iban-saved", "pay",
       { ...emp(a.employeeId), type: "pay-issue" },
@@ -94,13 +88,6 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     case "signing-undo":
     case "template-save":
     case "template-undo": return askAudit(a, s, make, who, nameOf);
-    case "it-log":
-    case "it-unlog": return itAudit(a, s, d, make, who);
-    case "fleet-log":
-    case "fleet-unlog": return fleetAudit(a, s, d, make, who);
-    case "rec": return recAudit(a, s, d, make, who);
-    case "okr-log":
-    case "okr-unlog": return okrAudit(a, s, d, make, who);
     case "policy-ack":
     case "policy-unack": {
       const p = d.policies.byId(a.policyId);
@@ -234,55 +221,7 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     // A draft is the person's own until it is sent: no trail line.
     case "hiring-draft-save":
     case "hiring-draft-clear": return null;
-    case "doc": return docAudit(a.op, s, d, make, who);
-    case "expiry-renew":
-    case "expiry-unrenew":
-    case "expiry-upload":
-    case "expiry-unupload":
-    case "gov-status":
-    case "gov-assign":
-    case "gov-comment":
-    case "gov-uncomment":
-    case "gov-reply":
-    case "gov-unreply": return expiryAudit(a, s, d, make, who);
-    case "recon-load":
-    case "recon-unload":
-    case "recon-resolve":
-    case "recon-unresolve":
-    case "recon-match":
-    case "recon-unmatch":
-    case "recon-rule-add":
-    case "recon-rule-remove":
-    case "recon-ready":
-    case "recon-unready":
-    case "recon-sign":
-    case "recon-unsign": return reconAudit(a, d, make, who);
-    case "pro-share":
-    case "pro-unshare":
-    case "pro-seen":
-    case "pro-say":
-    case "pro-unsay":
-    case "pro-ask":
-    case "pro-unask":
-    case "pro-answer":
-    case "pro-unanswer":
-    case "pro-quote":
-    case "pro-unquote":
-    case "pro-decide":
-    case "pro-undecide":
-    case "pro-move":
-    case "pro-unmove":
-    case "pro-set": return proAudit(a, s, d, make, who);
-    case "sh-do": return make(a.audit.action, "time", a.audit.subject,
-      a.audit.summary.replace("{who}", who));
-    case "clock-consent":
-    case "clock-consent-withdraw":
-    case "clock-event":
-    case "clock-undo":
-    case "clock-setting":
-    case "clock-photo-view": return clockAudit(a, s, d, make, who);
-    default: return isAppraisalAction(a)
-      ? appraisalAudit(a, s, d, make, who) : null;
+    default: return null;
   }
 }
 
@@ -399,8 +338,7 @@ function hiring(a: HiringAct, s: DemoState, d: DemoData, make: Make,
   }
 }
 
-type Make = (action: string, area: AuditAddition["area"],
-  subject: AuditAddition["subject"], summary: string) => AuditAddition;
+type Make = KernelMake;
 
 /** Bonus runs: one entry per step and per undo; never an amount. */
 function bonus(a: Extract<Action, { type: `bonus-${string}` }>,

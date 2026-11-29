@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
+import { lazyArray } from "../kernel/lazy";
+import { registry } from "../kernel/registry";
 import { changeRoute } from "../ui/templates/listMotion";
 import type { Section } from "./state";
 
@@ -9,9 +11,8 @@ import type { Section } from "./state";
  * so no rewrite rule is needed. An empty hash shows Home; an unknown
  * section shows a small "This page does not exist" page.
  */
-export const SECTIONS: readonly Section[] = ["home", "pay-run", "people",
-  "time-off", "reports", "setup", "s", "me", "item", "messages", "it", "pro",
-  "doc", "fleet", "okr"];
+export const SECTIONS: readonly Section[] = lazyArray(() =>
+  registry().sections() as Section[]);
 
 export interface Route {
   section: Section;

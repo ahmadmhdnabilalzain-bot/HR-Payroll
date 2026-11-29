@@ -1,0 +1,58 @@
+import {
+  DEFAULT_TENANT,
+  PACKS,
+  resolvePack,
+  type TenantConfig,
+  type Words,
+  type WpsState,
+} from "@payroll/tenant";
+
+/**
+ * The tenant of this browser session (tenant-configuration spec 4.4).
+ * No database: the config is resolved once from the bundled pack, named
+ * by `?tenant=` (the demo bundles one: the demo bank). Screens never
+ * hold a client's name or sector word as a literal; they read it here:
+ * `words()` for the tenant words, `wps()` for the salary-file route,
+ * `enabled()` for a module. Not reactive on purpose: the tenant does not
+ * change while the page is open.
+ */
+let current: TenantConfig | null = null;
+
+/** The tenant id the address asks for; the default when unknown. */
+export function tenantIdOf(search: string): string {
+  const id = new URLSearchParams(search).get("tenant");
+  return id !== null && Object.hasOwn(PACKS, id) ? id : DEFAULT_TENANT;
+}
+
+function resolveFromUrl(): TenantConfig {
+  const search = typeof location === "undefined" ? "" : location.search;
+  const pack = PACKS[tenantIdOf(search)] ?? PACKS[DEFAULT_TENANT];
+  if (pack === undefined) throw new Error("no default tenant pack");
+  const r = resolvePack(pack);
+  if (!r.ok) throw new Error("tenant pack: " + JSON.stringify(r.problems));
+  return r.config;
+}
+
+export function tenantConfig(): TenantConfig {
+  current ??= resolveFromUrl();
+  return current;
+}
+
+/** Tests (and a future tenant switch) set the tenant; null resets it. */
+export function setTenantConfig(c: TenantConfig | null): void {
+  current = c;
+}
+
+export const words = (): Words => tenantConfig().words;
+
+/** `required`, `excluded` or `unconfirmed` (spec 2.5). */
+export const wps = (): WpsState => tenantConfig().payroll.wps;
+
+/** True only when the salary file route is the WPS one: the wording,
+ * the SIF label and the settings page show for no other value. */
+export const wpsRequired = (): boolean => wps() === "required";
+
+/** Words for `t()` and for code: the tenant's, as `{name}` variables. */
+export function wordVars(): Readonly<Record<string, string>> {
+  return words();
+}

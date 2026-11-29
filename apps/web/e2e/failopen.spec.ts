@@ -1,6 +1,8 @@
 import { appendFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
-import routes from "./leak-routes.json" with { type: "json" };
+import { leakRoutes } from "./leak-routes";
+
+const routes = leakRoutes();
 
 /**
  * Fail-open walk: with the optional browser APIs taken away (or made

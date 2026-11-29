@@ -1,6 +1,7 @@
 import { BASE } from "../layers/base";
 import { SECTORS } from "../layers/sectors";
 import { ZARQAN } from "../packs/zarqan";
+import type { Layer, TenantConfig } from "./config";
 import type { LayerInput } from "./merge";
 import { packLayer, type TenantPack } from "./pack";
 import { resolveLayers, type Resolution } from "./resolve";
@@ -36,4 +37,21 @@ export function resolvePack(pack: TenantPack): Resolution {
     return { ok: false, problems: [{ where: "extends", message: layers }] };
   }
   return resolveLayers(layers);
+}
+
+/**
+ * A config from a sector layer and a client patch, for tests and for
+ * tenants that have no pack yet. Throws when the result is not valid.
+ */
+export function resolveSector(sector: "bank" | "insurer" | "sme",
+  client: Layer = {}): TenantConfig {
+  const below = LAYERS[`sector-${sector}@1`];
+  const base = LAYERS["base@1"];
+  if (below === undefined || base === undefined) {
+    throw new Error(`no layers for ${sector}`);
+  }
+  const r = resolveLayers([base, below, { name: "client", id: "adhoc",
+    version: "1", config: client }]);
+  if (!r.ok) throw new Error(JSON.stringify(r.problems));
+  return r.config;
 }

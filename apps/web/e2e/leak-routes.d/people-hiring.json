@@ -1,0 +1,16 @@
+{
+ "hr": [
+  "#/people/hiring/budget",
+  "#/people/hiring/requests"
+ ],
+ "gm": [
+  "#/people/hiring/budget",
+  "#/people/hiring/requests"
+ ],
+ "manager": [
+  "#/people/hiring/requests"
+ ],
+ "branch_manager": [
+  "#/people/hiring/requests"
+ ]
+}

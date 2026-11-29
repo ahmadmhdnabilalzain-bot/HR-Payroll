@@ -1,6 +1,11 @@
 /**
  * Demo data barrel: pure TypeScript (safe in a browser bundle),
  * deterministic, FICTIONAL (no real bank, person or account).
+ *
+ * FROZEN: do not add a line here. A new data file is imported by its
+ * own path, `@payroll/demo-data/<file>` (a subpath export in
+ * package.json), so adding one never edits this file. The barrel test
+ * (tests/barrel-frozen.test.ts) fails if a line is added.
  */
 export * from "./types";
 export * from "./calendar";

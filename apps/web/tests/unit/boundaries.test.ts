@@ -22,8 +22,8 @@ describe("boundaries", () => {
   });
 
   it("no-other-workspace-imports", () => {
-    const ok = new RegExp("^@payroll/(engine|wps|contract|demo-data|" +
-      "tenant|time-client/clock)$");
+    const ok = new RegExp("^@payroll/(engine|wps|contract|" +
+      "demo-data(/[a-z0-9-]+)?|tenant|time-client/clock)$");
     const bad = filesImporting(/^@payroll\//).filter((f) =>
       importsOf(f).some((i) => i.startsWith("@payroll/") && !ok.test(i)));
     expect(bad).toEqual([]);
@@ -119,6 +119,7 @@ describe("boundaries", () => {
       "src/demo/data/appraisal-rules.ts",
       "src/demo/data/appraisal-types.ts",
       "src/demo/data/appraisal.ts",
+      "src/tenant/company.ts",
     ];
     expect([...filesImporting(/^@payroll\/demo-data/)].sort())
       .toEqual([...allowed].sort());

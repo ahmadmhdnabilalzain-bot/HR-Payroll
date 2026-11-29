@@ -1,5 +1,6 @@
 import { ar } from "./ar";
 import { en, type EnCatalog } from "./en";
+import { wordVars } from "../tenant/tenant";
 import type { Lang } from "./types";
 
 type Value = string | Readonly<Record<string, string>>;
@@ -52,7 +53,9 @@ export function createT(lang: Lang): T {
   return (key, vars = {}) => {
     const value = FLAT[lang][key];
     if (value === undefined) return key;
-    return fill(pick(value, lang, vars), vars);
+    // The tenant words fill `{theEmployer}`-style placeholders; a
+    // variable the caller passes wins.
+    return fill(pick(value, lang, vars), { ...wordVars(), ...vars });
   };
 }
 
