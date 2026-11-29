@@ -127,7 +127,8 @@ describe("the demo steps", () => {
   });
   it("a person can take a sent review back until the manager sends", () => {
     const id = `apr-${ANNUAL}-emp-017`;
-    const s = run(INITIAL, { type: "appr-self-reopen", reviewId: id });
+    const s = run(INITIAL, { type: "appr-self-reopen", reviewId: id,
+      form: reviewById(d, INITIAL, id)!.selfForm });
     expect(reviewById(d, s, id)?.selfSent).toBe(false);
     expect(reviewById(d, s, id)?.status).toBe("self-draft");
   });

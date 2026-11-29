@@ -16,6 +16,6 @@ export function Growth(p: ViewProps) {
     case "goals": return <Goals />;
     case "performance": return <Performance />;
     case "probation": return <Probation />;
-    default: return <Appraisals cycleId={p.rest[1]} />;
+    default: return <Appraisals cycleId={p.rest[1]} tab={p.rest[2]} />;
   }
 }

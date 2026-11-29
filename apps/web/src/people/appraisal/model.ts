@@ -14,7 +14,7 @@ import {
   type ApprStageId,
   type ApprSuggestion,
   type ApprTemplate,
-} from "@payroll/demo-data";
+} from "../../demo/data/appraisal-rules";
 import type { ApprReviewSeed } from "../../demo/data/appraisal-types";
 import type { DemoData } from "../../demo/data/types";
 import type { ApprAck, ApprMove } from "../../demo/appraisal-state";

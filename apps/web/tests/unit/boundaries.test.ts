@@ -99,6 +99,9 @@ describe("boundaries", () => {
       "src/demo/data/signing.ts",
       "src/demo/data/grades-types.ts",
       "src/demo/data/grades.ts",
+      "src/demo/data/appraisal-rules.ts",
+      "src/demo/data/appraisal-types.ts",
+      "src/demo/data/appraisal.ts",
     ];
     expect([...filesImporting(/^@payroll\/demo-data/)].sort())
       .toEqual([...allowed].sort());

@@ -7,7 +7,7 @@ import {
   type ApprFlag,
   type ApprLate,
   type ApprProposal,
-} from "@payroll/demo-data";
+} from "../../demo/data/appraisal-rules";
 import type { DemoData } from "../../demo/data/types";
 import type { DemoState } from "../../demo/state";
 import { personFor } from "../../demo/time-off";

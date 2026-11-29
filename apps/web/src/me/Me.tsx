@@ -6,6 +6,7 @@ import { MeMore, MORE_PAGES } from "./MeMore";
 import { Cover } from "../home/extra/Cover";
 import { MyExpenses } from "../home/extra/MyExpenses";
 import { MyKpis } from "../home/extra/MyKpis";
+import { MyAppraisal } from "../people/appraisal/MyAppraisal";
 import { TeamReviews } from "../home/extra/TeamReviews";
 import { MyTimeCard } from "../time/extra/MyTimeCard";
 import { ReportIncident } from "../time/finish/ReportIncident";
@@ -36,6 +37,7 @@ export function Me(p: ViewProps) {
     case "policies": return <Policies rest={p.rest.slice(1)} />;
     case "ask": return <Asks rest={p.rest.slice(1)} />;
     case "kpis": return <MyKpis />;
+    case "appraisal": return <MyAppraisal rest={p.rest.slice(1)} />;
     case "report-incident": return <ReportIncident />;
     case "team-reviews": return <TeamReviews />;
     case "schedule": return (

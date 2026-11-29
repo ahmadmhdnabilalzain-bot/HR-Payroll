@@ -4,7 +4,7 @@ import type {
   ApprManagerForm,
   ApprSelfForm,
   ApprStageId,
-} from "@payroll/demo-data";
+} from "./data/appraisal-rules";
 
 /**
  * Appraisals as people work in them during the demo: the forms, the
@@ -42,7 +42,9 @@ export interface ApprReminder {
 
 export type ApprDecision = "task" | "declined";
 export interface ApprProposalRec { key: string; decision: ApprDecision;
-  byId: string; on: string }
+  byId: string; on: string;
+  /** The task made for the sign-off, so an undo can take it back. */
+  taskId?: string }
 
 export interface AppraisalSlice {
   apprSelf: Record<string, ApprSelfEntry>;
@@ -70,11 +72,12 @@ export type AppraisalAction =
   | { type: "appr-self-save"; reviewId: string; form: ApprSelfForm }
   | { type: "appr-self-send"; reviewId: string; form: ApprSelfForm;
     on: string }
-  | { type: "appr-self-reopen"; reviewId: string }
+  | { type: "appr-self-reopen"; reviewId: string; form: ApprSelfForm }
   | { type: "appr-mgr-save"; reviewId: string; form: ApprManagerForm }
   | { type: "appr-mgr-send"; reviewId: string; form: ApprManagerForm;
     on: string }
-  | { type: "appr-mgr-reopen"; reviewId: string }
+  | { type: "appr-mgr-reopen"; reviewId: string;
+    form: ApprManagerForm }
   | { type: "appr-move"; move: ApprMove }
   | { type: "appr-move-undo"; id: string }
   | { type: "appr-lock"; cycleId: string; on: string }
@@ -118,25 +121,15 @@ export function reduceAppraisal<S extends AppraisalSlice>(s: S,
         sentOn: s.apprSelf[a.reviewId]?.sentOn ?? null } } };
     case "appr-self-send": return { ...s, apprSelf: { ...s.apprSelf,
       [a.reviewId]: { form: a.form, sentOn: a.on } } };
-    case "appr-self-reopen": {
-      const e = s.apprSelf[a.reviewId];
-      return { ...s, apprSelf: { ...s.apprSelf, [a.reviewId]: {
-        form: e?.form ?? { ratings: {}, comments: {}, achievements: "",
-          wishes: "", training: [] }, sentOn: null } } };
-    }
+    case "appr-self-reopen": return { ...s, apprSelf: {
+      ...s.apprSelf, [a.reviewId]: { form: a.form, sentOn: null } } };
     case "appr-mgr-save": return { ...s, apprMgr: { ...s.apprMgr,
       [a.reviewId]: { form: a.form,
         sentOn: s.apprMgr[a.reviewId]?.sentOn ?? null } } };
     case "appr-mgr-send": return { ...s, apprMgr: { ...s.apprMgr,
       [a.reviewId]: { form: a.form, sentOn: a.on } } };
-    case "appr-mgr-reopen": {
-      const e = s.apprMgr[a.reviewId];
-      return e === undefined ? { ...s, apprMgr: { ...s.apprMgr,
-        [a.reviewId]: { form: { ratings: {}, rating: null, comment: "",
-          notes: "" }, sentOn: null } } }
-        : { ...s, apprMgr: { ...s.apprMgr,
-          [a.reviewId]: { form: e.form, sentOn: null } } };
-    }
+    case "appr-mgr-reopen": return { ...s, apprMgr: {
+      ...s.apprMgr, [a.reviewId]: { form: a.form, sentOn: null } } };
     case "appr-move": return { ...s,
       apprMoves: [...s.apprMoves, a.move] };
     case "appr-move-undo": return { ...s,

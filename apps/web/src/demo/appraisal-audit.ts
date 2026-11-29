@@ -1,4 +1,4 @@
-import { APPR_STAGES } from "@payroll/demo-data";
+import { APPR_STAGES } from "./data/appraisal-rules";
 import type { AppraisalAction } from "./appraisal-state";
 import type { AuditAddition } from "./audit-state";
 import type { DemoData } from "./data/types";

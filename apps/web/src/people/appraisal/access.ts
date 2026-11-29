@@ -1,4 +1,4 @@
-import type { ApprStageId } from "@payroll/demo-data";
+import type { ApprStageId } from "../../demo/data/appraisal-rules";
 import type { DemoData } from "../../demo/data/types";
 import type { Role } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
