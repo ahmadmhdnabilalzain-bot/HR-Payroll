@@ -62,7 +62,12 @@ function compress(h: Uint32Array, w: Uint32Array): void {
 
 /** Hex SHA-256 of a UTF-8 string. */
 export function sha256(text: string): string {
-  const view = pad(new TextEncoder().encode(text));
+  return sha256Bytes(new TextEncoder().encode(text));
+}
+
+/** Hex SHA-256 of bytes (a file as it was handed over). */
+export function sha256Bytes(bytes: Uint8Array): string {
+  const view = pad(bytes);
   const h = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372,
     0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
   for (let off = 0; off < view.byteLength; off += 64) {

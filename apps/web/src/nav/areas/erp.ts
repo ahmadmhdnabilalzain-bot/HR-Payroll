@@ -15,8 +15,9 @@ const area = (id: string, en: string, page: string, keywords: string)
 export const AREAS: readonly Area[] = [
   area("setup.erp", "ERP connection", "erp",
     "S43 erp employee sync posting file cost centre accounts"),
-  area("setup.gl", "General ledger", "gl",
-    "S35 accounting ledger journal posting csv accounts"),
+  area("setup.gl", "Accounting", "gl",
+    "S35 accounting ledger general ledger journal posting csv accounts " +
+    "mapping client chart export"),
   area("setup.teams", "Chat messages", "teams",
     "S36 teams slack chat card decisions notify"),
 ];

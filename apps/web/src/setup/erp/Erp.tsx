@@ -9,8 +9,10 @@ import {
 import { useToast } from "../../ui/Toast";
 import { connectChoice } from "../more/state";
 import { actorOf } from "../rules/actor";
+import { Accounting } from "../../gexport/Accounting";
+import { ErpNote } from "../../gexport/ErpNote";
 import { useSetupErp } from "./load";
-import { ErpPreview, PostingPreviewBlock, TeamsPreview, TestConnection }
+import { PostingPreviewBlock, TeamsPreview, TestConnection }
   from "./Preview";
 import s from "./erp.module.css";
 
@@ -27,6 +29,16 @@ export function Erp(p: { page: string }) {
   const toast = useToast();
   const page = src.pages.find((x) => x.id === p.page);
   if (page === undefined) return null;
+  // Journal export has no live connector: plain words, no switch.
+  if (page.id === "erp") return <ErpNote />;
+  if (page.id === "gl") {
+    return (
+      <>
+        <Accounting />
+        <div className={s.rest}><PostingPreviewBlock src={src} /></div>
+      </>
+    );
+  }
   const actor = actorOf(data, state);
   const canEdit = state.role === "hr" || state.role === "it";
   const items = page.groups.flatMap((g) => g.items);
@@ -76,9 +88,7 @@ export function Erp(p: { page: string }) {
         log={log} {...(canEdit ? { onSave } : {})} />
       <div className={s.rest}>
         <TestConnection key={page.id} result={page.testResult} />
-        {page.id === "erp" && <ErpPreview src={src} />}
-        {page.id === "gl" && <PostingPreviewBlock src={src} />}
-        {page.id === "teams" && <TeamsPreview src={src} />}
+        <TeamsPreview src={src} />
       </div>
     </>
   );

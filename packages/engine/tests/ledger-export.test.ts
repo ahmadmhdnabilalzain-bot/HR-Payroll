@@ -52,7 +52,12 @@ function read(text: string): string[][] {
     } else if (c === '"') q = true;
     else if (c === ",") { row.push(cell); cell = ""; }
     else if (c === "\r") { /* CRLF */ }
-    else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (c === "\n") {
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = "";
+    }
     else cell += c;
   }
   return rows;
