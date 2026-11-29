@@ -1298,3 +1298,36 @@ protection on offboarding (checklist and access review of company systems
 the company owns, no personal-account monitoring; PDPL check).
 Not as written: reading personal email forwards or personal accounts.
 Every item needs spec, legal check and data protection note before "done".
+
+### 24i. Third list of ideas (owner, 29 Nov): rulings
+
+Build on internal data: commission hold-back until the client pays (extends
+the commission module; the CRM and invoice status come by connector, hold-back
+is a visible rule, release needs sign-off); shadow-subscription finder (card
+and payables lines against active staff and leavers, needs the finance
+ledger); approval-latency heatmap (from the audit trail; shown as process
+data, not a ranking of people); role-creep indicator (tasks and goals against
+the role profile, a prompt for HR to review, never a grade change); PPE and
+uniform lifecycle (assets with expiry, reorder tasks); referral bounty
+(inside recruiting; payout as a proposal after probation, signed off);
+emergency roll-call (in-app and push first, WhatsApp and SMS by connector,
+people report their own status, no location tracking); labour-dispute evidence
+binder (a dossier from signed warnings, attendance, WPS receipts and policy
+acknowledgements with a letterhead PDF and the audit trail; the product does
+not claim legal admissibility); multilingual safety micro-trainings (training
+module with tap confirmation before clock-in; translations need native review
+before use, like Arabic); self-updating handbook as a law-change WATCH from
+official sources that drafts suggested redlines for legal sign-off, never
+publishes by itself.
+After research or a connector: heat-index midday-break enforcement (UAE
+midday break rule and its dates to be read from MOHRE primary text; NCMS data
+by connector; the app keeps evidence of what was scheduled, and no compliance
+claim); payroll cash-flow forecast (bank balance and receivables by connector;
+the product alerts and forecasts but does not offer financing, which is a
+licensed activity); card auto-freeze (policy engine now, freeze by the card
+issuer's API); geofenced field attendance (location only at the moment of
+clock-in, with notice and consent, as the work-from-home decision says; no
+continuous GPS; vehicle GPS by connector); calendar focus protection and
+meeting costs (calendar connector; rates from grade bands).
+Order: ranked by the daily-work map (agent running); this list adds breadth,
+not priority. Every item needs spec, legal check and data note before done.
