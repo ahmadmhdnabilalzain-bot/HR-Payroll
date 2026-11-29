@@ -90,7 +90,7 @@ export function visibleRows(d: DemoData, s: DemoState): Row[] {
   const me = personFor(d, s.role);
   const ids = new Set(visibleIds(d, s));
   return rowsOf(d, s).filter((r) => s.role === "hr" || s.role === "gm" ||
-    r.employeeId === me || r.progress.current?.personId === me ||
+    r.employeeId === me || r.chain.some((c) => c.personId === me) ||
     (s.role === "manager" && ids.has(r.employeeId)));
 }
 

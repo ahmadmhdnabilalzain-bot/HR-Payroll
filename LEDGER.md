@@ -2975,12 +2975,19 @@ registered through the kernel; no data file touched).
   `tests/unit/resign-render.test.tsx` (7: the form, Edit and Reset to
   template, the confirmation, the kept text, the buttons by person).
   `e2e/resign.spec.ts` walks employee (edited letter), manager, HR,
-  exit flow, endings, profile, bell, audit and the PDF (one worker, one
-  browser, trace off). Registry and ratchet files updated by their own
+  exit flow, endings, profile, bell, audit and the PDF, and a second
+  test drives an ending HR records, the General manager's sign-off in
+  the row, and the exit flow (one worker, one browser, trace off).
+  Existing specs for the two shared screens passed on the same build
+  (`people-moves`, `sweep-wp19-more`, `exit-files`, `okr`). Registry and ratchet files updated by their own
   rules: `kernel-registry.test.ts` ADDED lists, `tenants-three.test.tsx`
   (one more tile that belongs to no tenant flag), `e2e/leak-routes.d`
   and `.t`, and the HR and General manager golden text (additions
   only: the new page and card). Known and not mine: `arabic-parity`
   fails on `payrun.joinersSub` (from 24ao), and the other tenants'
   "every link opens a page" shard for `resign` meets the same `#/doc`
-  crash that their `me` shard already meets (`?tenant=najma`).
+  crash that their `me` shard already meets (`?tenant=najma`: a
+  TypeError reading `title` in the document-reading page, no resign
+  code on that path; `#/resign` sits in the Me tab strip, which links
+  to `#/doc`). Not run: phone width, dark theme, Arabic on screen, the
+  leak scan, no-dead-bell and no-dead-home.

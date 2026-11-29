@@ -125,3 +125,32 @@ test("resignation: employee, manager, HR, exit flow, bell, audit, PDF",
     expect(text).toContain(WORDS);
     expect(text).toContain("26 November 2026");
   });
+
+test("an ending HR records: the General manager signs it off, exit flow",
+  async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "role menu is an avatar");
+    test.setTimeout(120000);
+    await page.goto("/");
+    await go(page, "#/people/moves/end");
+    await page.getByRole("button", { name: "Record a resignation" })
+      .click();
+    await page.getByLabel("Person").selectOption({ label: "Rafiq Hossain" });
+    await page.getByLabel("Last working day").fill("2026-12-31");
+    await page.getByRole("button", { name: "Send to the General manager" })
+      .click();
+    await expect(page.getByText("Waiting for Khalid Al Nuaimi").first())
+      .toBeVisible();
+    // It does not reach the exit flow until the General manager decides.
+    await go(page, "#/pay-run/more/exit");
+    await expect(page.getByRole("link", { name: /Rafiq Hossain/ }))
+      .toHaveCount(0);
+
+    await asRole(page, /^General manager/);
+    await go(page, "#/people/moves/end");
+    await page.getByRole("button", { name: "Sign off", exact: true })
+      .click();
+    await expect(page.getByText("Accepted").first()).toBeVisible();
+    await go(page, "#/pay-run/more/exit");
+    await page.getByRole("link", { name: /Rafiq Hossain/ }).first().click();
+    await expect(page.getByText("31 December 2026").first()).toBeVisible();
+  });

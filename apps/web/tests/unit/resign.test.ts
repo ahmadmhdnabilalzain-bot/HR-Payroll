@@ -67,12 +67,14 @@ describe("the notice date (the demo's own today)", () => {
   });
 
   it("says why when it cannot be worked out", () => {
-    const probation = d.workforce.seed.people.find((x) =>
-      x.probationEndDate !== null && x.probationEndDate >= TODAY);
-    if (probation !== undefined) {
-      const n = noticeFor(d, probation.id, TODAY, t);
-      expect(n).toMatchObject({ ok: false, why: "probation" });
-    }
+    // The team manager joined on 2022-07-19 and was in probation until
+    // 2023-01-18: a resignation given inside it is not the plain kind.
+    const arjun = d.workforce.seed.people.find((x) =>
+      x.id === P.managerId)!;
+    expect(arjun.probationEndDate).toBe("2023-01-18");
+    const n = noticeFor(d, P.managerId, "2022-12-01", t);
+    expect(n).toMatchObject({ ok: false, why: "probation",
+      text: t("resign.noticeProbation") });
     expect(noticeFor(d, "emp-none", TODAY, t)).toMatchObject({ ok: false,
       why: "no-record" });
   });
@@ -282,6 +284,8 @@ describe("it shows where people look", () => {
     expect(visibleRows(d, as2(sent, "employee"))).toHaveLength(1);
     expect(visibleRows(d, as2(sent, "it"))).toHaveLength(0);
     expect(visibleRows(d, as2(sent, "manager"))).toHaveLength(1);
+    // A signer keeps seeing the record after their own step is signed.
+    expect(visibleRows(d, as2(withMgr, "manager"))).toHaveLength(1);
   });
 });
 

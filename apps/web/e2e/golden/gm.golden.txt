@@ -23259,6 +23259,7 @@ f6d7eca9...24d8
 ⌘K
 ## #/resign
 , General manager
+Fatima Al Ketbi decides.
 Fictional demo data. Rules as we read them.
 Find a screen
 Home
@@ -23283,6 +23284,8 @@ Search
 Search people and actions
 Setup
 Signed in as
+You can withdraw it until someone has decided on it.
+Your last working day follows your notice period: 90 days, ending 25 January 2027.
 [aria-label] Hide amounts
 [aria-label] In this group
 [aria-label] Messages

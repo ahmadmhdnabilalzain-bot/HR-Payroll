@@ -113,12 +113,20 @@ describe("the resignation form", () => {
         .toBe("res-1|true|2026-11-26|I resign with my own words.");
     });
 
-  it("a person in the middle of the notice rules gets a plain line, not a" +
-    " blank page", async () => {
-    page("it", ["new"]);
-    // The IT manager has a record and 90 days: the form is there.
-    expect((await screen.findAllByText("90 days")).length).toBeGreaterThan(0);
-  });
+  it("the IT manager, a heads-grade person, gets the form with 90 days",
+    async () => {
+      page("it", ["new"]);
+      expect((await screen.findAllByText("90 days")).length)
+        .toBeGreaterThan(0);
+    });
+
+  it("a person without a record gets a plain line, not a blank page",
+    async () => {
+      // Another member of staff signed in as the employee.
+      page("employee", ["new"], "emp-999");
+      expect(await screen.findByText(/not on file yet|not here/))
+        .toBeTruthy();
+    });
 });
 
 /** Sends Jose's resignation at mount, and switches role on a button. */
