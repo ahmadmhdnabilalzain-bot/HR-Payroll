@@ -2,7 +2,7 @@ import { randomBytes as nodeRandomBytes, randomUUID } from "node:crypto";
 import type { GrantHolders } from "./approvals/subjects";
 import { notConfiguredPorts } from "./channels/not-configured";
 import type { ChannelPorts } from "./channels/ports";
-import { keyringFromKey, type Keyring } from "./crypto/keyring";
+import { keyringFromKeys, type Keyring } from "./crypto/keyring";
 import type { Db } from "./db/db";
 import { financeGrantHolders } from "./ledger/grant-holders";
 import { notConfiguredAccess, type AccessPort } from "./ports/access";
@@ -15,6 +15,7 @@ import { nullReceiptReader, type ReceiptReader } from "./receipts/reader";
 import { unavailableRenderer, type PdfRenderer } from "./pdf/renderer";
 import type { AuthLimits } from "./http/auth-throttle";
 import { PRODUCTION_AUTH_LIMITS } from "./http/auth-throttle";
+import { DEFAULT_MFA_RECENT_MINUTES } from "./config-ops";
 import type { BlobStore } from "./storage/blob";
 
 /** One structured log line. Never a request or response body. */
@@ -55,6 +56,11 @@ export interface AppDeps {
    * `true`: a missing value never opens it.
    */
   signupEnabled?: boolean;
+  /**
+   * How new a code check must be for a `recentMfa` route, in minutes
+   * (MFA_RECENT_MINUTES). Default 15.
+   */
+  mfaRecentMinutes?: number;
 }
 
 /** What handlers get: everything but the raw database. */
@@ -69,6 +75,9 @@ export interface SystemExtras {
   pdf?: PdfRenderer;
   trustProxyHops?: number;
   signupEnabled?: boolean;
+  mfaRecentMinutes?: number;
+  /** Older master keys, newest first: they open, never seal. */
+  previousMasterKeys?: Uint8Array[];
 }
 
 /** The real clock, ids, randomness and stdout JSON log. */
@@ -80,7 +89,8 @@ export function systemDeps(db: Db, kek: Uint8Array, blobs: BlobStore,
     now: () => new Date(),
     newId: () => randomUUID(),
     randomBytes,
-    keyring: keyringFromKey(kek, randomBytes),
+    keyring: keyringFromKeys([kek, ...(extra.previousMasterKeys ?? [])],
+      randomBytes),
     log: (line) => process.stdout.write(`${JSON.stringify(line)}\n`),
     passwordCost: PRODUCTION_PASSWORD_COST,
     calendar: notConnectedCalendar,
@@ -94,6 +104,7 @@ export function systemDeps(db: Db, kek: Uint8Array, blobs: BlobStore,
     authLimits: PRODUCTION_AUTH_LIMITS,
     trustProxyHops: extra.trustProxyHops ?? 0,
     signupEnabled: extra.signupEnabled ?? false,
+    mfaRecentMinutes: extra.mfaRecentMinutes ?? DEFAULT_MFA_RECENT_MINUTES,
 
     // A finance grant is held on an entity; the subject names it.
     grantHolders: financeGrantHolders(() => new Date().toISOString()),

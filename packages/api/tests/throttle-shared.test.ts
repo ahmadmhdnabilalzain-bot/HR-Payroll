@@ -105,7 +105,7 @@ describe("what the table holds", () => {
         .rejects.toThrow();
     });
 
-  it("the purge job removes spent rows and old sessions, only those",
+  it("the purge job clears spent counters and archives ended sessions",
     async () => {
       const ctx = await makeApp({ trustProxyHops: 1 });
       const a = await signup(ctx.app, "purged");
@@ -122,13 +122,33 @@ describe("what the table holds", () => {
       expect(await job.run(enter as never, hd)).toEqual({ counters: 0,
         sessions: 0 });
       expect(await count()).toBe(before);
-      // Two days on: every window and delay is over, and the session
-      // from signup (eight hours) ended more than a day ago.
-      ctx.clock.advance(2 * 86_400_000);
+      const live = async () => (await ctx.deps.db.query<{ n: bigint }>(
+        "SELECT count(*) AS n FROM sessions"))[0]!.n;
+      const archived = async () => (await ctx.deps.db.query<{ n: bigint }>(
+        "SELECT count(*) AS n FROM sessions_archive"))[0]!.n;
+      const sessionsBefore = await live();
+      // A day on: every window and delay is over and the session from
+      // signup (eight hours) has ended. LEDGER 24ak: it is moved to the
+      // archive, not deleted, and nothing else is lost.
+      ctx.clock.advance(86_400_000);
       const out = await job.run(enter as never, hd);
       expect(out.counters).toBe(Number(before));
       expect(out.sessions).toBeGreaterThan(0);
       expect(await count()).toBe(0n);
+      expect(await live()).toBe(sessionsBefore - BigInt(out.sessions!));
+      expect(await archived()).toBe(BigInt(out.sessions!));
+      // Archived rows keep their columns, and cannot be changed or
+      // removed even by the owner of the data.
+      const [row] = await ctx.deps.db.query<{ user_id: string;
+        mfa: boolean }>("SELECT user_id, mfa FROM sessions_archive");
+      expect(row!.user_id).toBe(a.userId);
+      await expect(ctx.deps.db.query("DELETE FROM sessions_archive"))
+        .rejects.toThrow(/never changed or removed/);
+      await expect(ctx.deps.db.query(
+        "UPDATE sessions_archive SET mfa = true")).rejects.toThrow();
+      // Running again moves nothing and loses nothing.
+      expect((await job.run(enter as never, hd)).sessions).toBe(0);
+      expect(await archived()).toBe(BigInt(out.sessions!));
     });
 });
 
@@ -144,10 +164,12 @@ describe("the signed-in limits are shared", () => {
       const { db: _db, ...hd } = ctx.deps;
       return rateLimit(tx, hd, acct.companyId, acct.userId, limit);
     });
-    await hit(a);
-    await hit(b);
-    await expect(hit(a)).rejects.toMatchObject({ code: "RATE_LIMITED" });
-    await expect(hit(b)).rejects.toMatchObject({ code: "RATE_LIMITED",
+    // rateLimit returns the refusal (24ai): the gate throws it after
+    // the count has committed.
+    expect(await hit(a)).toBeNull();
+    expect(await hit(b)).toBeNull();
+    expect(await hit(a)).toMatchObject({ code: "RATE_LIMITED" });
+    expect(await hit(b)).toMatchObject({ code: "RATE_LIMITED",
       retryAfterSeconds: expect.any(Number) });
   });
 });

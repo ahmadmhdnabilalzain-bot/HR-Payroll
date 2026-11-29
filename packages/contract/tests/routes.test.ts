@@ -12,9 +12,10 @@ function paramNames(path: string): string[] {
 }
 
 describe("ROUTES", () => {
-  it("core has 79 routes (Plan 3's 50, Plan 6's 25, 3 salary file, " +
+  it("core has 80 routes (Plan 3's 50, Plan 6's 25, 3 salary file, " +
+    "the step-up, " +
     "the route choice)", () => {
-    expect(CORE_ROUTES.length).toBe(79);
+    expect(CORE_ROUTES.length).toBe(80);
   });
   it("ids are unique", () => {
     const ids = ROUTES.map((r) => r.id);

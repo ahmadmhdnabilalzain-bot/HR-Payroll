@@ -35,7 +35,7 @@ export async function seedTenantConfigRows(admin: Db, c: string,
     `INSERT INTO tenant_pack_reviews (id, company_id, diff_digest, author,
        reviewer, decision, decided_at)
      VALUES ($1, $2, $3, $4, $5, 'approved', $6)`,
-    [rowId(c, "c2"), c, D1, user, rowId(c, "c3"), AT]);
+    [rowId(c, "c2"), c, D1, rowId(c, "c3"), user, AT]);
   await admin.query(
     `INSERT INTO tenant_onboarding_steps (company_id, step, state,
        updated_at) VALUES ($1, 'identity', 'doing', $2)`, [c, AT]);

@@ -82,6 +82,16 @@ export const MfaConfirmRequest = z.object({
 });
 export type MfaConfirmRequest = z.infer<typeof MfaConfirmRequest>;
 
+/**
+ * `POST /v1/auth/mfa/step-up`: a fresh code on the signed-in session.
+ * It makes this session an MFA session, with the time of the code, for
+ * the routes that ask for a recent one (MFA_RECENT_REQUIRED).
+ */
+export const MfaStepUpRequest = z.object({
+  code: z.string().regex(/^\d{6}$/),
+});
+export type MfaStepUpRequest = z.infer<typeof MfaStepUpRequest>;
+
 /** `PATCH /v1/users/{id}` (id is the user id): owner only, MFA. */
 export const RoleChange = z.object({ role: Role });
 export type RoleChange = z.infer<typeof RoleChange>;

@@ -2229,3 +2229,157 @@ a sector change fails without a new reviewed version.
   made by a real camera, was tried. The kept orientation segment is
   minimal (exiftool's validate warns about missing resolution tags).
 - `pnpm audit`, the web unit and e2e suites.
+
+### 24ai. What 24ae left open: guards, recent MFA, key rotation, jobs (technical rulings, 29 Nov)
+
+Branch from `b9cbe239`. Migrations 2018, 2019 and 2020 (2011, 2012,
+1813 and 1814 stay unused). Owner rule carried here, ruling 24ak: data
+is never deleted. Working state (spent throttle counters, expired SSO
+states, old rate counters) may be cleared; records (audit events,
+sessions, files) may not. Numbers below that nobody ruled on are marked.
+
+**Item 10, the tenant guards (migration 2018).**
+- Profile rows at signup: `createTenantRows` (signup transaction) writes
+  the production SME profile, version 1 (applied by the new owner, no
+  reviewer), its pointer and the four role grants. The route is NULL
+  (`wps_route` is now nullable): "not chosen" still reads as `required`
+  and the API still says `unset`, so ruling 24ab holds; the first
+  choice UPDATEs the profile (a company with no profile row still gets
+  one inserted). The migration also gives every company made after the
+  2010 backfill the same rows, with NULL route.
+- A pack that sets a client-owned key (the letterhead, `signing`,
+  `security`, `retention`, nested or dotted) needs a reviewer: a trigger
+  on `tenant_config_versions`. A route change and the backfill are not
+  client-owned keys and still need none. The SQL function and the
+  TypeScript mirror (`setsClientOwnedKey`) are tested against the same
+  table of keys.
+- A reviewer (config version) or a reviewer and the client's approver
+  (pack review) must hold a live membership in the same company: owner
+  or hr for the reviewer, owner for the client approver. The role
+  choice is mine, not a ruling. `reviewed_by` keeps its foreign key.
+- A sector change needs a version, in the same transaction, that has a
+  reviewer. The route still needs any version in the transaction.
+- The pack signature: `tenant/pack-apply.ts` verifies the digest (same
+  canonical form as `packages/tenant`, pinned by a test that builds a
+  pack with that package), requires an ed25519 signature, and checks it
+  against `PACK_SIGNING_KEYS` (key id to a 32 byte public key; parsing
+  helper `packSignersFrom`). `applyPack` writes the version and moves
+  the pointer. **Nothing routes to it and nothing reads
+  `PACK_SIGNING_KEYS` yet (the registry is not built)**; the registry
+  route must call `applyPack`. Database backstop: a version whose pack
+  has `packFormat` must carry a `signature` (presence only; SQL cannot
+  verify ed25519).
+- Still open: `applied_by` and `tenant_pack_reviews.author` have no
+  foreign key (the author may be a vendor person with no membership).
+
+**Item 11.**
+- Recent MFA (migration 2019): `sessions.mfa_at`, `RouteDef.recentMfa`,
+  error `MFA_RECENT_REQUIRED` (403), route `POST /v1/auth/mfa/step-up`
+  (a fresh code, through the same per-account delay as sign-in; a failed
+  attempt is committed). Window `MFA_RECENT_MINUTES`, default 15: **a
+  number nobody ruled on**. Marked: `approvePayRun`, `putEmployeeSalary`,
+  `putEmployeeBank`, `changeUserRole`, `inviteUser`, `updateCompany`,
+  `setWpsRoute`, `createApiKey`, `rotateApiKey`, `createWebhookEndpoint`
+  (contract test pins the set). **Not marked, left to the payrun/sif
+  owners:** the two pay-file downloads and `signOffAccountCorrection`.
+  An older session row with no code time counts as not recent. The web
+  has no step-up screen and the mock does not know the code: until one
+  exists a web user hitting it can only sign in again (error texts are
+  in `apps/web/src/i18n/{en,ar}/errors.ts`; the Arabic text is not
+  native reviewed).
+- Master key rotation: versioned keys. `PAYROLL_MASTER_KEY` is the
+  current key, `PAYROLL_MASTER_KEY_PREVIOUS` older ones, newest first.
+  New values seal with the current key; a wrapped data key or global
+  value opens with the key its id names. Field values are sealed with
+  the company data key, which is unchanged, so they open whatever id
+  they carry (the id check on those values was dropped; the tag still
+  authenticates them). Job `main.ts rotate-master-key` (not a scheduled
+  job: needs `JOBS_LIST_DATABASE_URL`) re-wraps company keys and
+  re-seals authenticator secrets with compare-and-set updates, prints
+  `pending` and `failed`, safe to repeat. Runbook section 5 has the
+  procedure. **Residuals:** `derive()` (phone fingerprints, WhatsApp
+  action links) is pinned to the oldest listed key, so that key must
+  stay listed; short-lived SSO login states are not re-sealed (they
+  expire); re-seal on read was not built; tested on pglite and a real
+  PostgreSQL, not at production size.
+- `ext_code` guard (migration 2020): CHECK on `ledger_ext_map` and
+  `gl_batch_lines`: no leading `= + - @`, their full-width forms, tab,
+  CR, LF or space, and no control character; blank allowed. `NOT VALID`:
+  new rows are checked, stored rows are not scanned (run `VALIDATE
+  CONSTRAINT` after reading them). Database only: no finance code or
+  contract schema was edited, so when a route is built a bad code will
+  be a database error (500) unless its schema uses the same pattern.
+
+**Sessions (ruling 24ak replaces the retention setting).** There is no
+retention number. `purge_throttle` (migration 2019 replaces the 2016
+function) clears spent counters and moves every ended session to
+`sessions_archive` (same columns plus `archived_at`, global, no RLS, in
+`GLOBAL_TABLES`, runtime role may only read, a trigger refuses UPDATE
+and DELETE). Test: after the job the session is in the archive, none is
+lost, a second run moves nothing. **Other paths that delete, not
+touched here and for the ruling to decide:** `sweep-files` (unclaimed
+uploads older than 24 hours), `purge-wfh` (work-from-home data past each
+company's retention) and `channel-purge` (working state: fine).
+
+**Item 4, the scheduler.** `JOBS_INTERVAL_MINUTES` (0 off; compose
+default 60) starts `jobs/scheduler.ts` in `main.ts` and `deploy/serve.ts`:
+every interval each job flagged `inProcess` runs, one round at a time, a
+failing job is logged and the rest run. Flagged: `throttle-purge` and
+`channel-purge` (repeatable deletes and moves). Delivery jobs are not
+flagged, so they still need `main.ts jobs` from cron (runbook 5.1).
+
+**Rate counts survive a rollback (coordinator item).** `rateLimit` now
+returns the refusal and the count is written by a route gate
+(`register`'s last argument), in a short transaction of its own that
+commits before the handler, after the role and MFA checks (a caller
+who may not call the route burns no count). The two letter render
+routes use it. Same limits and answers. Test: 20 failing previews count
+and the 21st is a 429. Not changed: the other `consumeRate` callers
+(API keys, WhatsApp, inbound email) count in their own transactions as
+before.
+
+**Existing tests edited, and why (no coverage dropped).**
+- `rls-catalog.test.ts`: the global list gains `sessions_archive`.
+- `tenant-guard-hardening.test.ts`: a non-user reviewer now fails on the
+  reviewer trigger first ("live owner or hr"); the foreign key stays.
+- `tenant-migrations.test.ts`: the sector-change test used an unreviewed
+  version, which 2018 refuses on purpose: it now proves the refusal and
+  then the pass with a reviewed version; the pack-review test gives its
+  stand-in people real memberships.
+- `wps-route-set.test.ts`: signup makes the profile and version 1, so
+  the first route choice is version 2 and later ones 3 (numbers, not
+  meaning); "no profile row" became "route NULL".
+- `wps-route.test.ts`: its helper inserted a profile that signup now
+  makes; it changes the profile with a reviewed version instead; two
+  version numbers moved to 91 and 92 to avoid signup's.
+- `throttle-shared.test.ts`: `rateLimit` returns the error; the purge
+  test now expects the archive instead of deletion (a day, not two).
+- `seed-rows-tenant.ts`: the seeded pack review uses a real member.
+- `contract/tests/routes*.test.ts`: core route count 79 to 80 (the
+  step-up).
+- `helpers/test-app.ts`: `makeApp` takes `mfaRecentMinutes` and defaults
+  it to ten years, because many existing tests advance the clock for
+  days between sign-in and an owner action and are not about this rule
+  (the first full run failed four tests that way: the real default of 15
+  broke them). The tests of the rule (`recent-mfa-and-jobs.test.ts`)
+  pass 15. This keeps their old meaning; it is not a relaxed check of
+  the rule itself.
+- `helpers/api-flow.ts`: the conformance and real PostgreSQL route
+  walks make one `stepUpMfa` call, since both require every route to be
+  hit. `one-place.test.ts`: `crypto/rotate.ts` and `jobs/start.ts` may
+  open a tenant, like `main.ts`.
+
+**Results.** API suite, one worker, all files except the two skipped:
+after the fixes above the four files that failed in the first full run
+(`conformance`, `one-place`, `pg.integration`, `timesheets`) were re-run
+and pass with `recent-mfa-and-jobs`; the first full run otherwise had
+213 of 217 files passing (1709 tests, 50 skipped). The suite was not
+re-run in one piece after the last edits (a shared 16 GB machine); the
+files touched since were re-run. `pnpm lines`, `lines:test`,
+`lines:ops`, `ops:test`, `typecheck` and `ops:typecheck` pass. Contract
+tests pass. The real PostgreSQL suite (non-superuser runtime role) ran
+and passes, including the new migrations.
+
+**Not run here, plainly.** `ledger-kernel.test.ts` and `posting.test.ts`
+(skipped by instruction); the docker build and compose; the web unit and
+e2e suites (only the two error-text files were edited, not run); CI.

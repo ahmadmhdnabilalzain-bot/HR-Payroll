@@ -104,6 +104,7 @@ function operationOf(r: RouteDef): Json {
       schema: schemaOrRef(r.body, "input") } } };
   }
   if (r.mfa) op["x-mfa-required"] = true;
+  if (r.recentMfa) op["x-mfa-recent"] = true;
   if (r.roles.length > 0) op["x-roles"] = [...r.roles];
   if (scope !== undefined) op["x-api-key-scope"] = scope;
   return op;

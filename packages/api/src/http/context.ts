@@ -208,8 +208,17 @@ function credentialFirst(def: RouteDef, deps: AppDeps,
  * (in the request's one transaction) membership, role, MFA,
  * validation and the handler, in that order.
  */
+/**
+ * Runs for a tenant route after the caller's role and MFA were checked
+ * and before the handler, in a short transaction of its own that
+ * commits. It returns an error to answer with (the count it wrote
+ * stays), or null to go on.
+ */
+export type Gate = (tx: Db, deps: HandlerDeps,
+  who: { companyId: string; userId: string }) => Promise<ApiError | null>;
+
 export function register(app: App, deps: AppDeps, routeId: string,
-  handler: Handler, beforeBody?: BeforeBody): void {
+  handler: Handler, beforeBody?: BeforeBody, gate?: Gate): void {
   const def = routeById(routeId);
   const path = def.path.replace(/\{([a-zA-Z]+)\}/g, ":$1");
   // Before the body limit: that middleware reads a body that has no
@@ -221,7 +230,7 @@ export function register(app: App, deps: AppDeps, routeId: string,
     c.set("routeId", def.id);
     c.set("cleanups", []);
     try {
-      return respond(c, def, await run(c, def, deps, handler));
+      return respond(c, def, await run(c, def, deps, handler, gate));
     } catch (e) {
       await runCleanups(c, deps);
       throw asError(e);
@@ -249,7 +258,7 @@ function base(c: Context<Env>, deps: AppDeps, v: Validated) {
 }
 
 async function run(c: Context<Env>, def: RouteDef, deps: AppDeps,
-  handler: Handler): Promise<unknown> {
+  handler: Handler, gate?: Gate): Promise<unknown> {
   const authz = c.req.header("authorization") ?? "";
   if (authz.startsWith("Bearer hrk_")) {
     return runWithKey(c, def, deps, handler, authz.slice(7));
@@ -270,7 +279,7 @@ async function run(c: Context<Env>, def: RouteDef, deps: AppDeps,
       async (tx) => handler({ ...base(c, deps, await validate(c, def)),
         ...auth, tenant: null, tx, enter: NO_ENTER }));
   }
-  return inTenant(c, def, deps, auth, handler);
+  return inTenant(c, def, deps, auth, handler, gate);
 }
 
 /**
@@ -284,16 +293,27 @@ async function readBodyFirst(c: Context<Env>, def: RouteDef)
 }
 
 async function inTenant(c: Context<Env>, def: RouteDef, deps: AppDeps,
-  auth: Authed, handler: Handler): Promise<unknown> {
+  auth: Authed, handler: Handler, gate?: Gate): Promise<unknown> {
   const companyId = resolveCompanyHeader(c.req.header("x-company-id"));
   await readBodyFirst(c, def);
+  if (gate !== undefined) {
+    const refusal = await withTenant(deps.db, { companyId,
+      userId: auth.user.id }, async (tx) => {
+      const tenant = await resolveTenant(tx, auth, companyId);
+      checkRole(def, tenant);
+      checkMfa(def, auth, deps.now(), deps.mfaRecentMinutes);
+      const { db: _db, ...handlerDeps } = deps;
+      return gate(tx, handlerDeps, { companyId, userId: auth.user.id });
+    });
+    if (refusal !== null) throw refusal;
+  }
   let v: Validated | null = null;
   const step = (fn: (ctx: ReqCtx) => Promise<unknown>) =>
     withTenant(deps.db, { companyId, userId: auth.user.id }, async (tx) => {
       const tenant = await resolveTenant(tx, auth, companyId);
       c.set("companyId", tenant.companyId);
       checkRole(def, tenant);
-      checkMfa(def, auth);
+      checkMfa(def, auth, deps.now(), deps.mfaRecentMinutes);
       await checkSsoEnforced(tx, companyId, tenant.role, auth.session);
       v ??= await validate(c, def);
       return fn({ ...base(c, deps, v), ...auth, tenant, tx,

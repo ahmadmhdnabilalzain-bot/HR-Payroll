@@ -20,6 +20,7 @@ export const errors: ArOf<typeof en> = {
   FORBIDDEN: "دورك لا يسمح بهذا الإجراء.",
   TENANT_FORBIDDEN: "لست عضوًا في هذه الشركة.",
   MFA_REQUIRED: "سجّل الدخول مرة أخرى برمز تطبيق المصادقة للمتابعة.",
+  MFA_RECENT_REQUIRED: "أدخل رمزًا جديدًا من تطبيق المصادقة للمتابعة.",
   MFA_ENROLMENT_REQUIRED: "أضف تطبيق مصادقة إلى حسابك أولًا.",
   SOD_VIOLATION: "لا يمكنك التوقيع على شيء أنشأته بنفسك. يجب أن " +
     "يوقّع عليه شخص آخر.",

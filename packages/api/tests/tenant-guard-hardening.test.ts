@@ -23,7 +23,9 @@ const version = (d: Db, reviewer: string | null) => d.query(
 describe("a reviewer on a config version", () => {
   it("must be a real user; none is still allowed", async () => {
     const d = await db();
-    await expect(version(d, NOBODY)).rejects.toThrow(/foreign key|violates/i);
+    // The reviewer trigger of 2018 answers first; the foreign key of
+    // 2017 stays as the second line.
+    await expect(version(d, NOBODY)).rejects.toThrow(/live owner or hr/);
     await version(d, USER_A);
   });
 

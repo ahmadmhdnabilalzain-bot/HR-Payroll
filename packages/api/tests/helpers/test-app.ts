@@ -73,6 +73,13 @@ export interface AppOpts {
   pdf?: PdfRenderer;
   /** Blob store (default: a fresh memory store). */
   blobs?: BlobStore;
+  /**
+   * How new a code check must be for a `recentMfa` route, in minutes.
+   * Tests default to ten years, because many advance the clock for hours
+   * or days between sign-in and an owner action and are not about this
+   * rule; the tests that are pass the production number (15).
+   */
+  mfaRecentMinutes?: number;
 }
 
 /** Plan 6's name for the same options. */
@@ -107,6 +114,7 @@ export async function makeApp(opts: AppOpts = {}) {
     authLimits: { ...TEST_AUTH_LIMITS, ...opts.authLimits },
     trustProxyHops: opts.trustProxyHops ?? 0,
     signupEnabled: opts.signupEnabled ?? true,
+    mfaRecentMinutes: opts.mfaRecentMinutes ?? 10 * 365 * 24 * 60,
 
     // Finance grants are held per entity; the subject names it.
     grantHolders: financeGrantHolders(() => clock.now.toISOString()),

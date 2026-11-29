@@ -2,6 +2,7 @@ import type { Role, RouteDef } from "@payroll/contract";
 import type { Db } from "../db/db";
 import { withTenant } from "../db/tenant";
 import type { AppDeps } from "../deps";
+import { DEFAULT_MFA_RECENT_MINUTES } from "../config-ops";
 import { ApiError } from "../http/errors";
 import { userById, type UserRow } from "./accounts";
 import { findSession, type Session } from "./session";
@@ -62,8 +63,18 @@ export function checkRole(def: RouteDef, tenant: Tenant): void {
   if (!def.roles.includes(tenant.role)) throw new ApiError("FORBIDDEN");
 }
 
-export function checkMfa(def: RouteDef, auth: Authed): void {
-  if (!def.mfa || auth.session.mfa) return;
-  throw new ApiError(auth.user.mfa_enrolled ? "MFA_REQUIRED"
-    : "MFA_ENROLMENT_REQUIRED");
+export function checkMfa(def: RouteDef, auth: Authed, now: Date,
+  recentMinutes: number = DEFAULT_MFA_RECENT_MINUTES): void {
+  if (!def.mfa) return;
+  if (!auth.session.mfa) {
+    throw new ApiError(auth.user.mfa_enrolled ? "MFA_REQUIRED"
+      : "MFA_ENROLMENT_REQUIRED");
+  }
+  if (!def.recentMfa) return;
+  // A session with no recorded code time (an older row) is not recent.
+  const at = auth.session.mfaAt === undefined || auth.session.mfaAt === null
+    ? NaN : Date.parse(auth.session.mfaAt);
+  if (!(now.getTime() - at <= recentMinutes * 60_000)) {
+    throw new ApiError("MFA_RECENT_REQUIRED");
+  }
 }

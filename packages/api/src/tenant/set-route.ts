@@ -1,20 +1,10 @@
-import { createHash } from "node:crypto";
 import type { WpsRoute } from "@payroll/engine";
 import { appendAudit } from "../audit/audit";
 import type { Db } from "../db/db";
 import type { HandlerDeps } from "../deps";
+import { FIRST_PROFILE, versionDigest } from "./provision";
 import { wpsRouteState } from "./wps-route";
 
-/**
- * The profile a company gets when its first route is chosen. These are
- * the values migration 2010 gives every company that existed before
- * configuration packs (the SME profile, base and sector layers at
- * version 1, a production tenant). Ruling (LEDGER 24p, 29 Nov): a
- * signed-up company has no profile row, so the first choice creates it
- * with the backfill's values and nothing else about the tenant changes.
- */
-const FIRST_PROFILE = { kind: "production", sector: "sme",
-  baseVersion: "1", sectorVersion: "1" } as const;
 
 export interface RouteChange {
   companyId: string;
@@ -33,9 +23,6 @@ export interface RouteChanged {
 const packOf = (route: WpsRoute) =>
   ({ config: { "payroll.wps": route }, source: "route-change" });
 
-const digestOf = (pack: object, parent: string | null): string =>
-  `sha256-${createHash("sha256").update(JSON.stringify({ pack, parent }))
-    .digest("hex")}`;
 
 /**
  * Sets the salary-file route. The guard of migration 2009 allows a route
@@ -70,14 +57,18 @@ export async function setWpsRoute(tx: Db, deps: HandlerDeps,
     `INSERT INTO tenant_config_versions (id, company_id, version,
        parent_id, digest, pack, applied_by, created_at)
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
-    [id, c.companyId, version, parent, digestOf(pack, parent),
+    [id, c.companyId, version, parent, versionDigest(pack, parent),
       JSON.stringify(pack), c.userId, at]);
   await tx.query(
     `INSERT INTO tenant_config_current (company_id, version_id, updated_at)
      VALUES ($1, $2, $3) ON CONFLICT (company_id)
      DO UPDATE SET version_id = $2, updated_at = $3`,
     [c.companyId, id, at]);
-  if (before.chosen) {
+  // Signup makes the profile; a company older than that may have none
+  // (migration 2018 gives those one), and then the first choice does.
+  const [profile] = await tx.query(
+    "SELECT 1 FROM tenant_profile WHERE company_id = $1", [c.companyId]);
+  if (profile !== undefined) {
     await tx.query(
       `UPDATE tenant_profile SET wps_route = $2, updated_at = $3
        WHERE company_id = $1`, [c.companyId, c.route, at]);

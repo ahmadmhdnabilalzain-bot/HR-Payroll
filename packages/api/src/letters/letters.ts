@@ -24,6 +24,7 @@ import {
   BinaryReply,
   RenderThen,
   Reply,
+  type Gate,
   type ReqCtx,
 } from "../http/context";
 import { rateLimit, type Limit } from "../http/rate-limit";
@@ -61,10 +62,9 @@ async function audit(ctx: ReqCtx, action: string, id: string | null,
 const RENDER_LIMIT: Limit = { name: "letter-render", perUser: 20,
   perCompany: 120 };
 
-function limitRenders(ctx: ReqCtx): Promise<void> {
-  return rateLimit(ctx.tx, ctx.deps, ctx.tenant!.companyId, ctx.user!.id,
-    RENDER_LIMIT);
-}
+/** The route gate of both render routes (see routes/letters.ts). */
+export const limitRenders: Gate = (tx, deps, who) =>
+  rateLimit(tx, deps, who.companyId, who.userId, RENDER_LIMIT);
 
 /**
  * POST /v1/letters/preview: watermarked, nothing stored. Rendered
@@ -72,7 +72,6 @@ function limitRenders(ctx: ReqCtx): Promise<void> {
  */
 export async function previewLetter(ctx: ReqCtx<LetterRequest>)
   : Promise<RenderThen> {
-  await limitRenders(ctx);
   const p = await prepareLetter(ctx, ctx.body, PREVIEW_WATERMARK);
   return new RenderThen(p.page, async (ctx2, bytes)
     : Promise<LetterPreview> => {
@@ -92,7 +91,6 @@ export async function previewLetter(ctx: ReqCtx<LetterRequest>)
  */
 export async function issueLetter(ctx: ReqCtx<LetterRequest>)
   : Promise<RenderThen> {
-  await limitRenders(ctx);
   const p = await prepareLetter(ctx, ctx.body, null);
   // The gate follows the text: any version holding Arabic is marked.
   if (p.version.review_status === "needs-native-review" ||

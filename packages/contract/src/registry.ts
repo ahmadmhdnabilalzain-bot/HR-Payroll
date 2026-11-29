@@ -32,6 +32,7 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...pick(user, ["User", "Membership", "LoginRequest", "LoginResponse",
     "Me", "InviteRequest", "InviteResponse", "AcceptInviteRequest",
     "MfaEnrolRequest", "MfaEnrolResponse", "MfaConfirmRequest",
+    "MfaStepUpRequest",
     "CompanyUser",
     "RoleChange"]),
   ...pick(department, ["Department", "DepartmentCreate",

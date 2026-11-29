@@ -3,8 +3,15 @@ import {
   loadChannelConfig,
   type ChannelConfig,
 } from "./config-channels";
+import {
+  KEY_MESSAGE,
+  loadOpsConfig,
+  opsProblems,
+  parseMasterKey,
+  type OpsConfig,
+} from "./config-ops";
 
-export interface Config {
+export interface Config extends OpsConfig {
   /** Runtime login role: no superuser, no BYPASSRLS, owns no table. */
   databaseUrl: string;
   /** Migration (table owner) role; defaults to databaseUrl. */
@@ -52,13 +59,7 @@ export function signupEnabledFrom(env: Record<string, string | undefined>)
   return env.NODE_ENV === "development" || env.NODE_ENV === "test";
 }
 
-const KEY_MESSAGE = "PAYROLL_MASTER_KEY must be 32 bytes base64";
-
-function masterKey(text: string | undefined): Uint8Array | null {
-  const ok = text !== undefined && /^[A-Za-z0-9+/]+={0,2}$/.test(text);
-  const key = ok ? Buffer.from(text, "base64") : Buffer.alloc(0);
-  return key.length === 32 ? new Uint8Array(key) : null;
-}
+const masterKey = parseMasterKey;
 
 type Env = Record<string, string | undefined>;
 
@@ -98,7 +99,7 @@ function problemsOf(env: Env): string[] {
   if (!Number.isInteger(hops) || hops < 0 || hops > 3) {
     problems.push("TRUST_PROXY_HOPS must be a whole number from 0 to 3");
   }
-  return problems;
+  return [...problems, ...opsProblems(env)];
 }
 
 /**
@@ -143,7 +144,8 @@ export function loadConfig(env: Env): Config {
     jobsListUrl: env.JOBS_LIST_DATABASE_URL === undefined ||
       env.JOBS_LIST_DATABASE_URL === "" ? null
       : env.JOBS_LIST_DATABASE_URL,
-    trustProxyHops: hops, signupEnabled: signupEnabledFrom(env) };
+    trustProxyHops: hops, signupEnabled: signupEnabledFrom(env),
+    ...loadOpsConfig(env) };
 }
 
 /**

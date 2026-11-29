@@ -110,6 +110,17 @@ describe("the guards (2009) and the constraints", () => {
   const U = "00000000-0000-4000-8000-0000000000e1";
   const U2 = "00000000-0000-4000-8000-0000000000e2";
 
+  /** A real user with a membership in P (2018: reviewers are members). */
+  async function member(db: Db, id: string, role: string): Promise<void> {
+    await db.query(
+      `INSERT INTO users (id, email, display_name, password_hash,
+         created_at) VALUES ($1, $2, 'U', 'x', $3)`,
+      [id, `${id.slice(-4)}@example.com`, AT]);
+    await db.query(
+      `INSERT INTO memberships (company_id, user_id, role, created_at)
+       VALUES ($1, $2, $3, $4)`, [P, id, role, AT]);
+  }
+
   async function setup(): Promise<Db> {
     const db = await createTestDb();
     await company(db, P, "production");
@@ -140,14 +151,26 @@ describe("the guards (2009) and the constraints", () => {
   it("the sector changes only with a new version in the same transaction",
     async () => {
       const db = await setup();
+      await member(db, U, "owner");
       await fails(db.query(
         "UPDATE tenant_profile SET sector = 'sme' WHERE company_id = $1",
         [P]), /only through an applied pack/);
-      await db.transaction(async (tx) => {
+      // 2018: an unreviewed version no longer carries a sector change.
+      await fails(db.transaction(async (tx) => {
         await tx.query(
           `INSERT INTO tenant_config_versions (id, company_id, version,
              parent_id, digest, pack, created_at)
            VALUES ($1, $2, 2, $3, $4, '{}', $5)`, [V2, P, V1, D, AT]);
+        await tx.query(
+          "UPDATE tenant_profile SET sector = 'sme' WHERE company_id = $1",
+          [P]);
+      }), /only through an applied pack/);
+      await db.transaction(async (tx) => {
+        await tx.query(
+          `INSERT INTO tenant_config_versions (id, company_id, version,
+             parent_id, digest, pack, reviewed_by, created_at)
+           VALUES ($1, $2, 2, $3, $4, '{}', $5, $6)`,
+          [V2, P, V1, D, U, AT]);
         await tx.query(
           "UPDATE tenant_profile SET sector = 'sme' WHERE company_id = $1",
           [P]);
@@ -186,6 +209,8 @@ describe("the guards (2009) and the constraints", () => {
   it("a reviewer is never the author, and the client approves its keys",
     async () => {
       const db = await setup();
+      await member(db, U, "owner");
+      await member(db, U2, "owner");
       const put = (author: string, reviewer: string, needs: boolean,
         client: string | null) => db.query(
         `INSERT INTO tenant_pack_reviews (id, company_id, diff_digest,
