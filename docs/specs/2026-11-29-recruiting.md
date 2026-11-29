@@ -59,10 +59,12 @@ written anywhere in the product.
 - Equality and non-discrimination: Federal Decree-Law 33 of 2021, Article
   4: discrimination on race, colour, sex, religion, national or social
   origin or disability that impairs equal opportunity in obtaining a job is
-  prohibited (READ, uaelegislation.gov.ae, 29 Nov 2026). Build effect: no
-  field for age, sex, religion, marital status, photo or health. Nationality
-  is held for HR only, for Emiratisation reporting; interviewers and the
-  hiring manager never see it, so scorecards are blind to it.
+  prohibited (EXCERPT ONLY: search excerpt of the official English text on
+  uaelegislation.gov.ae, 29 Nov 2026; the full article was not opened).
+  Build effect: no field for age, sex, religion, marital status, photo or
+  health. Nationality is held for HR only, for Emiratisation reporting;
+  interviewers and the hiring manager never see it, so scorecards are blind
+  to it.
 - Probation: DL 33/2021 Article 9: not above six months; employer's
   written notice at least 14 days before the end; once per employer
   (READ, docs/research/2026-11-26-labour-law-primary.md). The offer reads
@@ -74,19 +76,27 @@ written anywhere in the product.
   notice, place of work, reference to the contract (Article 8 of DL 33 is
   the written-contract rule: UNVERIFIED in this repo, counsel to confirm
   the exact list). The template is the bank's text, not law.
-- Emiratisation: the central bank's rulebook section 4.23 says licensed
-  persons keep UAE national employees at not less than 10 percent or one per
-  office or branch, whichever is higher, all registered with the labour
-  ministry and the pension authority (READ, rulebook.centralbank.ae, 29 Nov
-  2026; the page version number is old). A central bank release states a
-  banking-sector target of 45 percent by the end of 2026 (READ as a press
-  release, centralbank.ae; whether it binds this bank is UNVERIFIED). So
-  the target is a parameter HR sets (demo default 45 percent, labelled "the
-  bank's own target, to confirm"); the screen says it is not a legal
-  finding. No fine or penalty is shown. What the bank must hold per UAE
-  national hire: nationality, labour ministry registration, pension
-  registration, valid permit (docs/research/2026-11-25-gpssa-emiratisation-
-  nafis.md, official but snippet level, UNVERIFIED against primary text).
+- Emiratisation (banks): the central bank's regulation on administrative
+  and financial penalties for Emiratization violations (circular C 6/2025,
+  in force from 14 Oct 2025; READ in full on rulebook.centralbank.ae, 29
+  Nov 2026) says licensed institutions must submit staff data with
+  separate reporting on UAE nationals and expatriates, split into key and
+  non-key positions (Art 3), must not submit fictitious ratios, and must
+  tell the central bank if a beneficiary stops working full time (Art 2).
+  Build effect: per hire the bank holds nationality (UAE national or not),
+  a key-position flag, and for UAE nationals the labour ministry and
+  pension registration. No fine or penalty figure is copied or shown.
+  Older rulebook section 4.23 (a licensing rule, READ first page only: UAE
+  nationals at not less than 10 percent or one per office, registered with
+  the ministry and the pension authority) may be superseded; its currency
+  is UNVERIFIED. A central bank release reports a banking-sector target of
+  45 percent by end 2026 (EXCERPT ONLY, centralbank.ae PDF; whether it
+  binds this bank is UNVERIFIED). So the target is a SETTING HR owns (demo
+  default 45 percent, labelled "the bank's own target, to confirm"); the
+  requisition shows the current share beside it as a number, never a
+  status word, never a fine. This overrides, for the requisition only, the
+  standing "no target, rate or status" demo ruling in `compliance.ts`;
+  the headcount-by-nationality page is unchanged.
 - Candidate data and the personal data law: Federal Decree-Law 45 of 2021
   (READ, docs/research/2026-11-26-pdpl-primary.md): no fixed retention
   period (NOT FOUND); keep only while the purpose lasts (Art 5(7)); the
@@ -123,6 +133,8 @@ written anywhere in the product.
 - Interviewer: candidates on interviews assigned to them; name, CV name,
   role profile, scorecard; nothing else.
 - IT and employee: no candidate data (employee sees own referrals only).
+  Req-004 is an IT seat whose hiring manager is the IT head; the IT role
+  still sees nothing in recruiting (IT none wins; HR runs that pipeline).
 - Hide amounts masks every amount through `Money`. IT sees no amount.
 - Hiring items never count in HR "Waiting for a decision" (stays 4) nor in
   the seeded open task counts (HR 13, GM 9): tasks come only from steps
