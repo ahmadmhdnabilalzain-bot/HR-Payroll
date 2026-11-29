@@ -11,7 +11,7 @@ const STAFF = ["manager", "employee"] as const;
  */
 export const AREAS: readonly Area[] = [
   { id: "me.clock", section: "me", group: "mine",
-    label: { en: "Clock in and out", ar: "تسجيل الحضور والانصراف" },
+    label: { en: "My clock", ar: "بصمتي" },
     status: "live", archetype: "custom", roles: STAFF,
     route: { section: "me", rest: ["clock"] },
     keywords: "clock in out start work break finish phone photo" },

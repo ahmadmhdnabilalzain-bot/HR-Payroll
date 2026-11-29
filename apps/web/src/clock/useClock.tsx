@@ -20,11 +20,11 @@ const PAST: Record<ClockKind, string> = { in: "Clocked in",
 
 /** Wall-clock ms, ticking each second only while something may be undone. */
 function useNowMs(active: boolean): number {
-  const [now, setNow] = useState(() => Date.now());
+  const [now, setNow] = useState(() => performance.now());
   useEffect(() => {
     if (!active) return undefined;
-    setNow(Date.now());
-    const t = setInterval(() => setNow(Date.now()), 1000);
+    setNow(performance.now());
+    const t = setInterval(() => setNow(performance.now()), 1000);
     return () => clearInterval(t);
   }, [active]);
   return now;
@@ -36,7 +36,7 @@ export interface ClockActions {
   kinds: readonly ClockKind[];
   begin(kind: ClockKind): void;
   /** The last event, when it may still be taken back, and seconds left. */
-  undo: { id: string; left: number } | null;
+  undo: { id: string; seconds: number } | null;
   takeBack(): void;
   sheets: ReactNode;
 }
@@ -54,14 +54,14 @@ export function useClockActions(): ClockActions {
   const view = dayView(data, state, me, date);
   const last = state.clockEvents.find((e) => e.employeeId === me &&
     !e.undone);
-  const openUndo = last !== undefined && undoOpen(last.madeMs, Date.now(),
-    data.clock.undoSeconds);
+  const openUndo = last !== undefined && undoOpen(last.madeMs,
+    performance.now(), data.clock.undoSeconds);
   const now = useNowMs(openUndo);
   const [notice, setNotice] = useState<ClockKind | null>(null);
   const [capture, setCapture] = useState<ClockKind | null>(null);
   const record = (kind: ClockKind, x: Partial<ClockDraft>): void => {
     dispatch({ type: "clock-event", draft: { employeeId: me, date, kind,
-      minute: minuteOf(state.clockNow), madeMs: Date.now(),
+      minute: minuteOf(state.clockNow), madeMs: performance.now(),
       via: matchMedia("(max-width: 767px)").matches ? "phone" : "laptop",
       placeId: null, placeName: null, away: false, awayReason: null,
       distanceM: null, accuracyM: null, photoRef: null, gaps: [],
@@ -107,11 +107,12 @@ export function useClockActions(): ClockActions {
   );
   return { me, view, kinds: nextKinds(view.phase), begin, sheets,
     undo: last !== undefined && openUndo ? { id: last.id,
-      left: undoSecondsLeft(last.madeMs, now, data.clock.undoSeconds) }
+      seconds: undoSecondsLeft(last.madeMs, now, data.clock.undoSeconds) }
       : null,
     takeBack: () => {
       if (last === undefined) return;
-      dispatch({ type: "clock-undo", id: last.id, nowMs: Date.now() });
+      dispatch({ type: "clock-undo", id: last.id,
+        nowMs: performance.now() });
       toast.show("Taken back.");
     } };
 }

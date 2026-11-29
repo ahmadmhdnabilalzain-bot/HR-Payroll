@@ -83,7 +83,7 @@ export function ClockCard() {
           onClick={() => c.begin(k)}>{WORDS[k]}</button>))}
         {c.undo !== null && (
           <button type="button" className={`${b.btn} ${b.quiet} ${s.tall}`}
-            onClick={c.takeBack}>Undo ({c.undo.left} s)</button>)}
+            onClick={c.takeBack}>Undo ({c.undo.seconds} s)</button>)}
       </div>
       {v.overtime !== null && (
         <p className={s.note}>{v.overtime.entry.minutes} minutes after your

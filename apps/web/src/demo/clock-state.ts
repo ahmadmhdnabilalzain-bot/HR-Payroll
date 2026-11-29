@@ -25,7 +25,7 @@ export interface ClockEvent {
   kind: ClockKind;
   /** Minutes from midnight on the demo clock when it was made. */
   minute: number;
-  /** Real time it was made, for the two-minute undo only. */
+  /** Monotonic ms (performance.now) when made: for the undo only. */
   madeMs: number;
   via: "phone" | "laptop";
   /** Saved on the device, not sent yet. */
