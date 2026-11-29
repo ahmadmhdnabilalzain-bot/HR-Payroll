@@ -56,6 +56,8 @@ describe("boundaries", () => {
       "src/demo/data/governance.ts",
       "src/demo/data/fleet-types.ts",
       "src/demo/data/fleet.ts",
+      "src/demo/data/intel-ops-types.ts",
+      "src/demo/data/intel-ops.ts",
       "src/demo/data/it-types.ts",
       "src/demo/data/it.ts",
       "src/demo/data/intel-workforce-types.ts",

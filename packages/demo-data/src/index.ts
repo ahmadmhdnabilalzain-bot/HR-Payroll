@@ -89,3 +89,4 @@ export * from "./intel-workforce";
 export * from "./intel-governance";
 export * from "./intel-people";
 export * from "./intel-people-seed";
+export * from "./intel-ops";

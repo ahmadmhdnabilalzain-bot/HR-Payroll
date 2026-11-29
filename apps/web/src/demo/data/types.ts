@@ -31,6 +31,7 @@ import type { ShiftsData } from "./shifts-types";
 import type { OkrData } from "./okr-types";
 import type { WorkforceData } from "./intel-workforce-types";
 import type { GovernanceData } from "./governance-types";
+import type { IntelOpsData } from "./intel-ops-types";
 
 /**
  * What the screens read: a thin view over `@payroll/demo-data`, built
@@ -239,6 +240,8 @@ export interface DemoData {
   workforce: WorkforceData;
   /** Intelligence and governance (governance-types.ts). */
   governance: GovernanceData;
+  /** Intelligence and operations pack's own datasets. */
+  intelOps: IntelOpsData;
 }
 
 export type IbanAttempt = { ok: true } | { ok: false; reason: Localized };

@@ -50,6 +50,7 @@ import { AREAS as CLOCK } from "./clock";
 import { AREAS as INTEL_WORKFORCE } from "./intel-workforce";
 import { AREAS as INTEL } from "./intel";
 import { AREAS as INTEL_PEOPLE } from "./intel-people";
+import { AREAS as INTEL_OPS } from "./intel-ops";
 
 /**
  * Every area, from a fixed list of files: WP1's core plus one file per
@@ -107,4 +108,5 @@ export const ALL_AREAS: readonly Area[] = [
   ...INTEL_WORKFORCE,
   ...INTEL,
   ...INTEL_PEOPLE,
+  ...INTEL_OPS,
 ];

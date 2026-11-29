@@ -151,11 +151,13 @@ describe("an off module leaves no link", () => {
     expect(gate(viewerOf(d, as("hr")), "binder")).toBe("off");
   });
   it("IT and the employee have no governance link at all", () => {
-    expect(ids("it")).toEqual([]);
-    expect(ids("employee")).toEqual([]);
-    // The leaver knowledge wiki (people module) is open to managers.
-    expect(ids("manager").filter((x) => x !== "intel.knowledge"))
-      .toEqual([]);
+    // Other families (people, operations) have staff-facing areas of
+    // their own; this test is about the governance family only.
+    const other = (x: string): boolean => new RegExp("^intel\\.(fraud|"
+      + "stepup|passport|binder|latency|routing|law|gov-settings)$").test(x);
+    expect(ids("it").filter(other)).toEqual([]);
+    expect(ids("employee").filter(other)).toEqual([]);
+    expect(ids("manager").filter(other)).toEqual([]);
   });
 });
 

@@ -26,6 +26,8 @@ const BAR: Record<Role, readonly SectionId[]> = {
  */
 export function roleAllows(a: Area, who: Viewer): boolean {
   const seat = asSeat(who);
+  // A module the company has switched off leaves no area (24q rule 3).
+  if (seat.hidden?.includes(a.id) === true) return false;
   // A read-only seat (the chairman) reaches only what its grants list.
   if (seat.readOnly === true) return grantsOpen(seat.grants, a.id);
   const role = seat.role;
@@ -70,7 +72,10 @@ export function mayOpen(role: Viewer, r: AreaRoute): boolean {
     len = k.length;
     best.push(a);
   }
-  if (best.length > 0) return best.some((a) => roleAllows(a, role));
+  // A module switched off hides its areas but not its route: the page
+  // answers "not on for your company" itself (spec 2.7 rule 4).
+  const seat = { ...asSeat(role), hidden: [] as readonly string[] };
+  if (best.length > 0) return best.some((a) => roleAllows(a, seat));
   const front = UNLISTED[r.section];
   if (front === undefined) return true;
   const a = ALL_AREAS.find((x) => x.id === front);

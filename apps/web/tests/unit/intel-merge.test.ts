@@ -284,8 +284,10 @@ describe("registration", () => {
   it("IT, managers and employees reach none of it", () => {
     for (const role of ["it", "manager", "employee"] as const) {
       // intel.knowledge (the leaver wiki) is open to managers by design.
-      expect(areasFor(role).filter((a) => a.id.startsWith("intel.")
-        && a.id !== "intel.knowledge")).toEqual([]);
+      // Only the workforce family: other families have staff areas.
+      expect(areasFor(role).filter((a) => new RegExp("^intel\\.(whatif|"
+        + "org-merge|emiratisation|pay-equity|settings)").test(a.id)))
+        .toEqual([]);
     }
   });
 
@@ -294,7 +296,7 @@ describe("registration", () => {
       const], readOnly: true };
     expect(areasFor(seat).map((a) => a.id).filter((x) =>
       x.startsWith("intel."))).toEqual(["intel.org-merge-shared",
-      "intel.latency"]);
+      "intel.latency", "intel.bus-factor"]);
   });
 
   it("every area that shows a person's pay is in PERSON_PAY", () => {

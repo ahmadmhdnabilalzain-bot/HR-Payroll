@@ -297,6 +297,12 @@ import {
   type GovAction,
   type GovSlice,
 } from "../intel/governance/log";
+import {
+  OPS_INITIAL,
+  reduceOps,
+  type OpsAction,
+  type OpsSlice,
+} from "./intel-ops-state";
 
 /** manager and employee: the team view and the self view; it: the IT
  * manager (access, connections, the audit chain; no company pay). */
@@ -323,7 +329,7 @@ export interface DemoState
     PoliciesSlice, AsksSlice, TasksSlice, MessagesSlice,
     ExpirySlice, ReconSlice, ItSlice, ProSlice, AppraisalSlice, ShiftsSlice,
     DocsSlice, FleetSlice, RecSlice, OkrSlice, ClockSlice,
-    IntelSlice, GovSlice {
+    IntelSlice, GovSlice, OpsSlice {
   role: Role;
   /** Someone picked a person on the sign-in screen (demo/sign-in.ts). */
   signedIn: boolean;
@@ -408,6 +414,7 @@ export type Action =
   | OkrAction
   | IntelAction
   | GovAction
+  | OpsAction
   | ClockAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
@@ -455,6 +462,7 @@ export const INITIAL: DemoState = {
   ...OKR_INITIAL,
   ...INTEL_INITIAL,
   ...GOV_INITIAL,
+  ...OPS_INITIAL,
   ...CLOCK_INITIAL,
   tasksDone: [], notesRead: [],
 };
@@ -739,6 +747,9 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "intel": return reduceIntel(s, a);
     case "gov-log":
     case "gov-unlog": return reduceGov(s, a);
+    case "ops-log":
+    case "ops-unlog":
+    case "ops-set": return reduceOps(s, a);
     case "clock-consent":
     case "clock-consent-withdraw":
     case "clock-event":

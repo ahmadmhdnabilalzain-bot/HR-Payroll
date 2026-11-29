@@ -15,6 +15,7 @@ import { recAudit } from "../recruiting/audit";
 import { okrAudit } from "../okr/audit";
 import { intelAudit } from "../intel/workforce/audit";
 import { govAudit } from "../intel/governance/audit";
+import { opsAudit } from "../intel/ops/audit";
 import { clockAudit } from "./clock-audit";
 import type { SandboxDraftSpec } from "./sandbox-state";
 import type { Action, DemoState } from "./state";
@@ -106,6 +107,9 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     case "intel": return intelAudit(a, s, make, who);
     case "gov-log":
     case "gov-unlog": return govAudit(a, s, d, make, who);
+    case "ops-log":
+    case "ops-unlog":
+    case "ops-set": return opsAudit(a, s, d, make, who);
     case "policy-ack":
     case "policy-unack": {
       const p = d.policies.byId(a.policyId);

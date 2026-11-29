@@ -1,5 +1,7 @@
 import type { Localized } from "../demo/data/types";
+import type { OpsSlice } from "../demo/intel-ops-state";
 import type { Role } from "../demo/state";
+import { hiddenAreaIds } from "../intel/ops/module";
 
 /**
  * SEATS (LEDGER 24m, daily-work map section 3). The registry keeps five
@@ -159,9 +161,9 @@ export const GRANTS: readonly Grant[] = [
     job: "Reads the company status area by area; decides nothing here.",
     areas: ["reports.owner-brief", "reports.board-pack",
       "reports.dashboard-exec", "reports.audit", "intel.org-merge-shared",
-      "intel.latency"],
+      "intel.latency", "intel.bus-factor"],
     data: ["company status by area", "owner brief", "board pack",
-      "payroll totals"],
+      "payroll totals", "bus-factor list (roles, not people's pay)"],
     pay: "totals", assignedBy: ["gm"], hrNeedsGmSignOff: false,
     excludes: [], readOnly: true, status: "demo", baseRole: "gm" },
   { id: "agency_admin", label: label("Agency administrator",
@@ -214,6 +216,8 @@ export interface Seat {
   grants: readonly GrantId[];
   /** The chairman's board: only the areas a grant lists, no actions. */
   readOnly?: boolean;
+  /** Area ids the company's module switches hide (intel/ops/module). */
+  hidden?: readonly string[];
 }
 
 /** A role word (a bare base role) or a full seat. */
@@ -224,9 +228,11 @@ export const asSeat = (v: Viewer): Seat =>
 
 /** The seat of the signed-in state. */
 export function seatOf(s: { role: Role; seatGrants: readonly GrantId[];
-  readOnly: boolean }): Seat {
+  readOnly: boolean; ops?: OpsSlice["ops"] }): Seat {
+  const hidden = s.ops === undefined ? [] : hiddenAreaIds(s.ops.settings);
   return { role: s.role, grants: s.seatGrants,
-    ...(s.readOnly ? { readOnly: true } : {}) };
+    ...(s.readOnly ? { readOnly: true } : {}),
+    ...(hidden.length > 0 ? { hidden } : {}) };
 }
 
 /** True when one of the grants lists the area. */

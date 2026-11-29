@@ -8,6 +8,7 @@ import { CHAIRMAN } from "../demo/sign-in";
 import { useDemo } from "../demo/state";
 import { formatDayMonth } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
+import { busBoard } from "../intel/ops/summary";
 import { okrBoard } from "../okr/summary";
 import { budgetRows } from "../people/hiring/model";
 import { expiryCounts, governmentLetterCounts } from "../people/expiry/model";
@@ -90,6 +91,7 @@ function Board() {
   const goals = data.team.goals();
   const atRisk = goals.filter((g) => g.status === "at-risk").length;
   const okr = okrBoard(data, state);
+  const bus = busBoard(data, state, time);
   const docs = data.documents().filter((d) => d.daysLeft <= 30).length;
   const gm = decisionsFor(data, { ...state, role: "gm" }).length;
   const trail = reports.auditWith(state.auditAdded);
@@ -151,6 +153,9 @@ function Board() {
       <Tile i={7} label="Objectives at risk" value={okr.atRisk}
         sub={`of ${String(okr.total)} open key results (company and ` +
           "department)"} />
+      {bus !== null && <Tile i={7} label="Held by one person or none"
+        value={bus.single} sub={`of ${String(bus.total)} skills, signing ` +
+          "rights and system roles listed"} />}
       {/* Government letters: no register in the demo yet, so no tile
         * (add one here when the register lands). */}
       <Tile i={8} label="Waiting on the General manager" value={gm}
