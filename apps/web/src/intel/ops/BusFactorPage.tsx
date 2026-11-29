@@ -23,8 +23,11 @@ export function BusFactorPage() {
   const c = useOps();
   const act = useAct();
   const [kind, setKind] = useState<CapKind | "all">("all");
-  const all = visibleRisks(c, risksOf(c));
-  const rows = all.filter((r) => kind === "all" || r.kind === kind);
+  // Single-holder roles are many; they have their own tab, not "All".
+  const every = visibleRisks(c, risksOf(c));
+  const all = every.filter((r) => r.kind !== "role");
+  const rows = kind === "role" ? every.filter((r) => r.kind === "role")
+    : all.filter((r) => kind === "all" || r.kind === kind);
   const open = all.filter((r) => r.state === "open");
   const can = mayAct(c.viewer);
   return (

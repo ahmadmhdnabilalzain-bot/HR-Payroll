@@ -52,8 +52,11 @@ describe("a module that is off leaves no entry and no page", () => {
     expect(open).toContain("intel.bus-factor");
     expect(open).not.toContain("intel.ppe");
     expect(open).not.toContain("intel.housing");
-    expect(mayOpen(seat, { section: "intel", rest: ["ppe"] })).toBe(false);
-    expect(mayOpen(seat, { section: "intel", rest: ["housing"] })).toBe(false);
+    // The guard lets the route through so the page can say "not on".
+    expect(mayOpen(seat, { section: "intel", rest: ["ppe"] })).toBe(true);
+    const it = seatOf({ ...bank, role: "it" });
+    expect(mayOpen(it, { section: "intel", rest: ["contractors"] }))
+      .toBe(false);
     const sme = seatOf(withSet(bank, { sector: "sme" }));
     expect(areasFor(sme).map((a) => a.id)).toEqual(expect.arrayContaining([
       "intel.ppe", "intel.housing"]));

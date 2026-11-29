@@ -1849,3 +1849,30 @@ button on phones), `#/me/attendance` (month, hours, overtime, fixes),
 - **E2E.** `e2e/clock.spec.ts` starts Chromium with
   `--use-fake-device-for-media-stream --use-fake-ui-for-media-stream`
   and grants camera and geolocation at a set position; no real face.
+
+## Intelligence and operations pack (`#/intel`)
+
+Spec: docs/specs/2026-11-29-intel-ops.md. Legal rows: docs/legal/
+register.md L05 to L16. Demo scene: in-memory, no backend.
+
+- **Modules and switches.** Ten modules (intel/ops/module.ts), each
+  with a sector default and a register gate. `#/intel/settings` (HR):
+  sector profile (bank, insurer, field business), a demo-company tick
+  (off = a real tenant: gated modules start off), module switches. A
+  module that is off leaves no area, search result or page; its route
+  says "not on for your company". Kit and housing are off for a bank.
+- **Calendar check.** Holidays, Ramadan (the record Shifts keeps; the
+  cut is read from the rule pack) and a Friday window are the
+  company's own entries; with none, nothing warns. Sits under the task
+  deadline, the 1-on-1 date, gig dates and the roll-call drill date.
+- **Bus factor, role review, contractors, ramp.** Prompts with a basis
+  and a "Book" that makes a task; none changes a grade, pay or status.
+- **1-on-1.** Private notes are cut in the selector: only the line
+  manager reads them; not in audit text, exports or the employee view.
+- **Roll-call.** People answer for themselves; no location. "Test:
+  simulate 5 answers" is deterministic. Closing gives a PDF.
+- **Overlays.** Kit and housing dates under Documents expiring; a
+  "Kit and uniform" tab on a leaver's record (module on, items held).
+- **Not claimed.** No compliance wording. Push, WhatsApp, SMS, Slack
+  and Jira are named seams, not connected. Headline figures unchanged.
+- **Tests.** tests/unit/intel-*.test.ts(x); e2e/intel-ops.spec.ts.

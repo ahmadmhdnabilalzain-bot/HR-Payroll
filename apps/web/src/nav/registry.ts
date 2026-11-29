@@ -70,7 +70,10 @@ export function mayOpen(role: Viewer, r: AreaRoute): boolean {
     len = k.length;
     best.push(a);
   }
-  if (best.length > 0) return best.some((a) => roleAllows(a, role));
+  // A module switched off hides its areas but not its route: the page
+  // answers "not on for your company" itself (spec 2.7 rule 4).
+  const seat = { ...asSeat(role), hidden: [] as readonly string[] };
+  if (best.length > 0) return best.some((a) => roleAllows(a, seat));
   const front = UNLISTED[r.section];
   if (front === undefined) return true;
   const a = ALL_AREAS.find((x) => x.id === front);

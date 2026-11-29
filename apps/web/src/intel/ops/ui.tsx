@@ -152,15 +152,17 @@ export function ClashNotes(p: { warnings: readonly ClashWarning[];
   name: (id: string) => string }) {
   if (p.warnings.length === 0) return null;
   return (
-    <ul className={s.list} aria-label="Calendar warnings">
-      {p.warnings.map((w) => (
-        <li key={w.rule} className={s.warn} role="status">
-          <p>{w.words}</p>
-          {w.people !== undefined && (
-            <p>{w.people.map(p.name).join(", ")}</p>)}
-          <span className={s.warnSource}>{w.source}</span>
-        </li>))}
-    </ul>
+    <div role="status">
+      <ul className={s.list} aria-label="Calendar warnings">
+        {p.warnings.map((w) => (
+          <li key={w.rule} className={s.warn}>
+            <p>{w.words}</p>
+            {w.people !== undefined && (
+              <p>{w.people.map(p.name).join(", ")}</p>)}
+            <span className={s.warnSource}>{w.source}</span>
+          </li>))}
+      </ul>
+    </div>
   );
 }
 
