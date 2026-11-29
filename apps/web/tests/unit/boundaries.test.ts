@@ -41,6 +41,8 @@ describe("boundaries", () => {
       "src/demo/data/checks.ts",
       "src/demo/data/expiry-types.ts",
       "src/demo/data/expiry.ts",
+      "src/demo/data/pro-types.ts",
+      "src/demo/data/pro.ts",
       "src/demo/data/payroll-extras-types.ts",
       "src/demo/data/payroll-extras.ts",
       "src/demo/data/files-types.ts",

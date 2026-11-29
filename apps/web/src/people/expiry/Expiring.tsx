@@ -24,6 +24,7 @@ import {
 } from "./model";
 import s from "./expiry.module.css";
 import { hrefOf } from "../../demo/route";
+import { ShareWithPro, WithProLine } from "../../pro/ShareWithPro";
 
 const TONE: Record<string, StatusTone> = { expired: "stop", "30": "warn",
   "60": "neutral", "90": "neutral", later: "done" };
@@ -66,15 +67,13 @@ export function RowAction(p: { row: ExpiryView }) {
   const a = useExpiryActions();
   const r = p.row;
   if (isHr(state.role)) {
-    if (r.renewalCase !== null) {
-      return <a className={`${b.btn} ${b.quiet}`} href={hrefOf("people",
-        "papers", "visas", r.renewalCase)}>Open case</a>;
-    }
-    if (r.renewal !== null) {
-      return <span className={s.meta}>Renewal started</span>;
-    }
-    return <button type="button" className={`${b.btn} ${b.quiet}`}
-      onClick={() => a.start(r)}>Start renewal</button>;
+    const first = r.renewalCase !== null
+      ? <a className={`${b.btn} ${b.quiet}`} href={hrefOf("people",
+        "papers", "visas", r.renewalCase)}>Open case</a>
+      : r.renewal !== null ? <span className={s.meta}>Renewal started</span>
+        : <button type="button" className={`${b.btn} ${b.quiet}`}
+          onClick={() => a.start(r)}>Start renewal</button>;
+    return <span className={s.row}>{first}<ShareWithPro row={r} /></span>;
   }
   if (r.employeeId !== a.me) return null;
   if (r.upload !== null) {
@@ -130,7 +129,9 @@ export function Expiring() {
         { key: "on", label: "Ends", render: (r) => (
           <span>{dayText(r.expiresOn, lang)}<span className={s.meta}>
             {" "}· {r.display.when}</span></span>) },
-        { key: "b", label: "Status", render: (r) => <BucketPill row={r} /> },
+        { key: "b", label: "Status", render: (r) => (
+          <span><BucketPill row={r} />{isHr(state.role) &&
+            <WithProLine row={r} />}</span>) },
       ]}
       rowActions={(r) => <RowAction row={r} />}
       empty={hr ? "Nothing ends within 90 days." : "No papers with an " +

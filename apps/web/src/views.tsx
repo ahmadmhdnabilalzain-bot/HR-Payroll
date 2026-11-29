@@ -5,6 +5,7 @@ import { ItView } from "./it/ItView";
 import { ItemPage } from "./item/ItemPage";
 import { Me } from "./me/Me";
 import { Messages } from "./messages/Messages";
+import { ProPortal } from "./pro/ProPortal";
 import { PayRun } from "./payrun/PayRun";
 import { People } from "./people/People";
 import { Reports } from "./reports/Reports";
@@ -35,4 +36,5 @@ export const VIEWS: Partial<Record<Section, ComponentType<ViewProps>>> = {
   item: ItemPage,
   messages: Messages,
   it: ItView,
+  pro: ProPortal,
 };

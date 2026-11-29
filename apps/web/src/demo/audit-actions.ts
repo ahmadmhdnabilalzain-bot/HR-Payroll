@@ -6,6 +6,7 @@ import { bonusIdFor } from "./bonus-state";
 import { expiryAudit } from "./expiry-audit";
 import { reconAudit } from "./recon-audit";
 import { itAudit } from "../it/audit";
+import { proAudit } from "./pro-audit";
 import type { SandboxDraftSpec } from "./sandbox-state";
 import type { Action, DemoState } from "./state";
 import { personFor } from "./time-off";
@@ -243,6 +244,22 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     case "recon-unready":
     case "recon-sign":
     case "recon-unsign": return reconAudit(a, d, make, who);
+    case "pro-share":
+    case "pro-unshare":
+    case "pro-seen":
+    case "pro-say":
+    case "pro-unsay":
+    case "pro-ask":
+    case "pro-unask":
+    case "pro-answer":
+    case "pro-unanswer":
+    case "pro-quote":
+    case "pro-unquote":
+    case "pro-decide":
+    case "pro-undecide":
+    case "pro-move":
+    case "pro-unmove":
+    case "pro-set": return proAudit(a, s, d, make, who);
     default: return null;
   }
 }

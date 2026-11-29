@@ -1021,6 +1021,42 @@ stands in for item1's `ItemLink` (types `expiry`, `gov-letter`,
 generator lands. `GradeChip` in `Waiting.tsx` is empty until bb3's
 grade chip lands.
 
+## Share with PRO (apps/web/src/pro, demo/pro-state.ts)
+
+HR shares an expiring paper with the company's external PRO (the person
+who handles the paperwork with the authorities). Nothing is sent: the
+sheet says "Demo: no email leaves this browser".
+
+- **Routes.** `#/people/papers/pro` (cases, HR; the GM reads),
+  `#/people/papers/pro/<case>` (HR's case page), `#/setup/pro` (the
+  assigned firm), `#/pro/<token>` (the PRO's page: no sign-in, no
+  company menu, one case; opened from the sheet's "Open as the PRO
+  (demo)", and "Back to the bank (demo)" returns). Cases live in memory,
+  so a link opened in a new tab or after a reload says so and shows
+  nothing.
+- **Data.** `packages/demo-data/src/wpf-pro.ts`: three fictional firms on
+  `.example`, who handles which paper, the required documents per paper
+  (on file or missing), issue date, urgency, deadline asked, the fee
+  range used to flag a high quotation. `data.pro` is its adapter.
+- **State.** `pro-state.ts`: cases, comments, requests, answers,
+  quotations, decisions, moves. An illegal or repeated move returns the
+  same state (no audit line). Every action has an undo and an audit
+  line (`pro-audit.ts`); no line holds an amount or typed words.
+- **Package.** `pro/model.ts` `buildPackage` is an allow-list (no pay,
+  bank account or full ID number); `buildEmail` writes To, Subject and
+  body with the `#/pro/<token>` link.
+- **Automation (no money without sign-off).** Prefilled package and
+  email; PRO suggested by paper; files on record attached by
+  themselves; the HR reply to a request drafted from the data; a
+  quotation flagged when over the usual range or a likely duplicate;
+  reminders to the PRO and an escalation planned from the deadline
+  (shown, not sent). A signed-off quotation reads "Ready to pay": the
+  case page pays nothing, and a payment advance is only ever drafted.
+- **Not in "Waiting for a decision".** Cases add no approval, count or
+  headline figure. The PRO sees his own quotation unmasked; HR and the
+  GM see it masked while amounts are hidden; IT cannot open the pages.
+- **Role.** There is no PRO role in the role menu.
+
 ## Checks
 
 `pnpm --filter @payroll/web test` and `pnpm --filter @payroll/web

@@ -15,6 +15,7 @@ import type { GradesData } from "./grades-types";
 import type { MessagesData } from "./messages-types";
 import type { VerifyData } from "./verify-types";
 import type { ExpiryData } from "./expiry-types";
+import type { ProData } from "./pro-types";
 import type { ChecksData } from "./checks-types";
 import type { HiringData } from "./hiring-types";
 import type { EsignData } from "./esign-types";
@@ -190,6 +191,8 @@ export interface DemoData {
   verify: VerifyData;
   /** bb6: one expiry feed, government letters, Waiting on HR. */
   expiry: ExpiryData;
+  /** The PRO desk: directory, required documents, case steps. */
+  pro: ProData;
   /** Comp-off, grants, incident reports (finish-types.ts). */
   finish: FinishData;
   /** Electronic signing (esign-types.ts). */

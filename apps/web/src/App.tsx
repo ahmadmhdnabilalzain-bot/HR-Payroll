@@ -116,6 +116,10 @@ export function App() {
     <CommandPalette open={palette} arabicShown={arabicShown}
       onClose={() => setPalette(false)} />
   );
+  if (route.section === "pro" && route.unknown !== true) {
+    const Portal = VIEWS.pro;
+    return Portal === undefined ? null : <Portal rest={route.rest} />;
+  }
   if (!state.signedIn && !atWelcome) {
     return <SignIn onSignedIn={signedIn} />;
   }

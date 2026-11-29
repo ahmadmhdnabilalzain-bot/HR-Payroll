@@ -14,6 +14,7 @@ import { hiringNotes, hiringTasks } from "../../people/hiring/model";
 import { askNotes, askTasks } from "../../asks/model";
 import { itNotes } from "../../it/model";
 import { messageNotes } from "../../messages/model";
+import { proNotes } from "../../pro/model";
 import type { AreaRoute, NavCtx } from "../../nav/types";
 import {
   assignedInbox,
@@ -301,7 +302,7 @@ export function inboxNotes(d: DemoData, s: DemoState): InboxNote[] {
   const chats = messageNotes(d, s).map((n): InboxNote => ({ ...n,
     via: null, unread: !s.notesRead.includes(n.id) }));
   // Newest first; a sort that keeps the data's own order on a tie.
-  return [...chats, ...data, ...hiring].sort((a, b) =>
+  return [...chats, ...data, ...hiring, ...proNotes(d, s)].sort((a, b) =>
     b.createdOn.iso.localeCompare(a.createdOn.iso));
 }
 

@@ -1,0 +1,279 @@
+/* The PRO desk: HR's case pages, the share sheet and the PRO's own
+ * portal. Ink, paper and greys; type and motion from tokens. */
+.stack {
+  display: grid;
+  gap: var(--space-5);
+  max-inline-size: 760px;
+}
+
+.block {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.block h2,
+.block h3 {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.meta {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.line {
+  margin: 0;
+  font-size: var(--text-md);
+}
+
+.note {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px dashed var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: minmax(120px, 200px) 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  font-size: var(--text-base);
+}
+
+.kv dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.kv dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 32px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-2);
+  font-size: var(--text-sm);
+}
+
+.flag {
+  margin: 0;
+  padding: var(--space-3);
+  border-inline-start: 3px solid var(--color-warning);
+  background: var(--color-warning-bg);
+  font-size: var(--text-sm);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+  max-inline-size: 640px;
+}
+
+.field label,
+.field legend {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* 17 px on phones (tokens), so a phone never zooms into a field. */
+.field input,
+.field textarea,
+.field select {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-base);
+}
+
+.field textarea {
+  min-block-size: 96px;
+  resize: vertical;
+}
+
+.fees {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-3);
+}
+
+.thread {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thread li {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-control);
+}
+
+.thread li[data-from="pro"] {
+  background: var(--color-surface-2);
+}
+
+.email {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+}
+
+.email pre {
+  margin: 0;
+  font: inherit;
+  font-size: var(--text-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 32px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.steps li[data-done="true"] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.steps li[aria-current="step"] {
+  font-weight: 600;
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+/* The PRO's own page: no company navigation, one slim column. */
+.portal {
+  min-block-size: 100dvh;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.portalBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--page-pad);
+  border-block-end: 1px solid var(--color-divider);
+  background: var(--color-surface);
+}
+
+.letterhead {
+  display: grid;
+  gap: 0;
+}
+
+.letterhead strong {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.portalBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  max-inline-size: 880px;
+  margin-inline: auto;
+  padding: var(--space-6) var(--page-pad) var(--space-8);
+}
+
+.portalBody h1 {
+  margin: 0;
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.section {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+}
+
+.section h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .kv {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .kv dd {
+    margin-block-end: var(--space-2);
+  }
+}
