@@ -36,3 +36,8 @@ export const AREAS: readonly Area[] = [
     keywords: "branch reports labour cost budget overtime coverage cost " +
       "october september" },
 ];
+
+export const SHIFTS_BLURBS: Readonly<Record<string, string>> = {
+  "reports.branches": "What does each branch cost against its budget, " +
+    "and what does its cover cost?",
+};
