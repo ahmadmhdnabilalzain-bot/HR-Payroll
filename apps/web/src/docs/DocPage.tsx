@@ -137,7 +137,7 @@ function Open(p: { grant: Extract<OpenResult, { ok: true }>;
         <Viewer pages={p.grant.grant.pages} title={doc.title}
           startPage={page} tools={<MoreMenu text="Download or print"
             label="Download or print" items={items} />} />
-        <div className={s.panel}>
+        <div className={s.panel} id="doc-panel">
           <Details doc={doc} viewer={p.viewer} shown={p.shown} />
           <Replace doc={doc} viewer={p.viewer} />
           <Share doc={doc} viewer={p.viewer} />

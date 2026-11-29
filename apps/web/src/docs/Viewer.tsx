@@ -68,7 +68,7 @@ export function Viewer(p: { pages: SamplePage[]; title: string;
           Rotate</button>
         <button type="button" className={s.tool} aria-label="Previous page"
           disabled={page === 0} onClick={() => setPage(page - 1)}>
-          Back</button>
+          Previous</button>
         <span className={s.read} role="status" aria-label="Page">
           {page + 1} of {p.pages.length}</span>
         <button type="button" className={s.tool} aria-label="Next page"
@@ -76,6 +76,13 @@ export function Viewer(p: { pages: SamplePage[]; title: string;
           Next</button>
         <span className={s.grow} />
         {p.tools}
+        {full && (
+          <button type="button" className={s.tool} onClick={() => {
+            setFull(false);
+            setTimeout(() => document.getElementById("doc-panel")
+              ?.scrollIntoView({ block: "start" }), 0);
+          }}>Details</button>
+        )}
         <button type="button" className={s.tool} aria-pressed={full}
           onClick={() => setFull(!full)}>
           {full ? "Close full screen" : "Full screen"}</button>
