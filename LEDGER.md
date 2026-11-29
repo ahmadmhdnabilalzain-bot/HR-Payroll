@@ -1473,3 +1473,61 @@ screens, data or tests. Next step: a tenant-configuration spec (fields, packs,
 defaults, migration of the demo's hard-coded "Zarqan Demo Bank" and "the bank"
 strings) written before more modules land; each module agent states which
 settings it adds to the tenant configuration.
+
+### 24n. UI and interaction ideas (owner, 29 Nov): rulings
+
+Principle kept: action-first, exceptions-first, role-adaptive, fewest steps,
+and the owner's visual rules stand (ink, paper and grey; no glow, no
+confetti, no emoji labels, no gamified styling; status by words and marks,
+never by colour or ambient light alone; no compliance claims such as "100%
+compliant"). Arabic stays hidden until native review, but layouts use logical
+properties so RTL mirroring is ready.
+Stack ruling (Claude's call): keep the current web stack (Vite, React, CSS
+modules, GSAP, the shared TypeScript packages). No move to Next.js, Tailwind
+or Framer Motion: it is a rewrite with no user gain and the Next.js skills need
+16.3+. Mobile later in React Native (Expo) sharing engine, contract and
+demo-data packages; phone web stays first-class until then.
+Already in the product, extend: command palette (Cmd+K) so it RUNS actions
+("run October pay", "renew <person>'s visa", "share with PRO"); exceptions-
+first Home priority board; "Why this number" explain drawer (extend to every
+calculated figure, with links to the records); dark mode; undo toasts;
+role-specific Home (GM, chairman read-only); verification codes on letters
+(add a scannable QR to the verification page).
+Build next (web, applicable): split-screen document and extracted-data
+verification; inline spreadsheet mode for directories and pay tables with
+keyboard navigation, paste and undo; density toggle (comfortable, compact);
+as-of scrubber (headcount, pay and gratuity liability on any past date from
+the ledger and history, and forward to known dated events); "See what
+changed" on net pay with a plain breakdown; old-to-new diff view in the audit
+trail (IBAN, salary, balances, with approver); policy decision trees from the
+handbook; leave date picker with team-coverage overlay; draft branches for
+bonus pools and restructuring with sign-off before merge (extends the
+scenario sandbox); drag-to-delegate within who-signs authority; natural-
+language undo history drawer with batch rollback; auto-fix chips on
+validation errors (IBAN, dates, allowance splits); live paper preview of the
+generated letter before sending; focus-tunnel mode for pay run and
+settlements; copy-as-slide for charts; event modes (payday, audit, Ramadan) as
+layout and priority changes, not skins; smart empty states with sample
+import; document dropzone for bundles of scans with an honest reader (24
+document intelligence); paste-to-draft for offers and requests (parser shows
+what it understood); onion profiles (five daily facts first); onboarding
+progress track (plain, no gamified styling); floating context pill with
+suggested actions; prompt-to-view (a typed question builds a table or chart
+from the app's own data and shows the filters it used); print-and-courier
+queue for wet-ink letters; sunlit high-contrast theme and OLED dark;
+empathetic mode that suppresses celebratory content after bereavement,
+hospital or redundancy events; anonymous aggregate pulse with small-group
+suppression.
+Later, native or connector work (phase 2, after the real backend):
+WhatsApp, Teams and Slack action cards; camera-first mobile dock; voice mode;
+Apple and Google Wallet passes; wearables; menu-bar and lock-screen widgets;
+kiosks and NFC; browser extension; AR asset scanner; QR sticker kits; room
+tablets; haptics; multiplayer cursors and live co-editing (needs the
+websocket backend); ghost-cursor tutorials; offline-first field sync.
+Not as written: ambient colour glow for compliance (text indicator
+instead); celebration animations and gift cards; location-based presence
+rings (declared status only); "Withdraw earned wage" slider (24g ruling);
+"MOHRE-compliant language" suggestions (suggest clearer wording, never claim
+legality); sound cues by default (optional, off by default, accessibility
+first); geo-spatial live operations map (parked for field SMEs).
+Each item needs a spec line stating the manual steps it removes (24b).
