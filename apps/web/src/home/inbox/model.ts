@@ -15,6 +15,7 @@ import { askNotes, askTasks } from "../../asks/model";
 import { itNotes } from "../../it/model";
 import { appraisalNotes } from "../../people/appraisal/notices";
 import { shiftNotes } from "../../shifts/notes";
+import { fleetNotes } from "../../fleet/work";
 import { messageNotes } from "../../messages/model";
 import { proNotes } from "../../pro/model";
 import type { AreaRoute, NavCtx } from "../../nav/types";
@@ -292,7 +293,7 @@ export function inboxNotes(d: DemoData, s: DemoState): InboxNote[] {
   const held = approvalBlockedBy(d, s).length > 0;
   const hiring = [...hiringNotes(d, s), ...askNotes(d, s),
     ...itNotes(d, s), ...shiftNotes(d, s), ...assignedNotes(d, s),
-    ...swapNotes(d, s), ...appraisalNotes(d, s)]
+    ...swapNotes(d, s), ...appraisalNotes(d, s), ...fleetNotes(d, s)]
     .map((n): InboxNote => ({ ...n, via: null,
       unread: !s.notesRead.includes(n.id) }));
   const data = d.home.notifications(s.role).filter((n) => !(held &&

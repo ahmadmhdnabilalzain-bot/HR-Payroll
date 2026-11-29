@@ -17,12 +17,13 @@ export interface DocCtx { d: DemoData; s: DemoState }
 
 const FEED_KINDS: readonly DocKind[] = ["passport", "residence-visa",
   "emirates-id", "labour-card", "medical-insurance", "trade-licence",
-  "establishment-card"];
+  "establishment-card", "vehicle-registration", "vehicle-insurance"];
 
 /** Years a paper of this kind runs for (to work out its issue date). */
 const TERM: Partial<Record<DocKind, number>> = { passport: 10,
   "residence-visa": 2, "emirates-id": 2, "labour-card": 2,
-  "medical-insurance": 1, "trade-licence": 1, "establishment-card": 1 };
+  "medical-insurance": 1, "trade-licence": 1, "establishment-card": 1,
+  "vehicle-registration": 1, "vehicle-insurance": 1 };
 
 const FEEDS = new WeakMap<DemoData, ExpiryRow[]>();
 /** The expiry feed, worked out once per company state. */

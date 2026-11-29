@@ -127,7 +127,8 @@ export function Expiring() {
       rows={rows} rowKey={(r) => r.id}
       searchText={(r) => `${r.holderName} ${r.display.kind}`}
       searchPlaceholder="Search a name or a paper"
-      segments={TABS.filter((t) => hr || t.id !== "licences").map((t) =>
+      segments={TABS.filter((t) => hr || (t.id !== "licences" &&
+        t.id !== "vehicles")).map((t) =>
         ({ id: t.id, label: t.label, match: (r: ExpiryView) =>
           inTab(t.id, r) }))}
       meta={hr ? <Counts expired={c.byBucket.expired}

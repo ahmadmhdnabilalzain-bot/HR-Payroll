@@ -10,6 +10,7 @@ import { expiryAudit } from "./expiry-audit";
 import { reconAudit } from "./recon-audit";
 import { itAudit } from "../it/audit";
 import { proAudit } from "./pro-audit";
+import { fleetAudit } from "../fleet/audit";
 import type { SandboxDraftSpec } from "./sandbox-state";
 import type { Action, DemoState } from "./state";
 import { personFor } from "./time-off";
@@ -92,6 +93,8 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     case "template-undo": return askAudit(a, s, make, who, nameOf);
     case "it-log":
     case "it-unlog": return itAudit(a, s, d, make, who);
+    case "fleet-log":
+    case "fleet-unlog": return fleetAudit(a, s, d, make, who);
     case "policy-ack":
     case "policy-unack": {
       const p = d.policies.byId(a.policyId);

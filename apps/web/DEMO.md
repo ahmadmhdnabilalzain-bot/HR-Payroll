@@ -1707,3 +1707,21 @@ notice, IT file.
   /open`, schema `DocumentOpenGrant` in packages/contract). The route is
   not registered or built in the API yet. Demo only: the drawn files,
   the in-browser audit through the store, the local address.
+
+## Fleet: company cars and traffic fines (`src/fleet/`)
+
+Spec: `docs/specs/2026-11-29-fleet.md` (sources, unverified items, limits).
+Data: `packages/demo-data/src/wpg-fleet.ts` (cars, assignments, licences,
+pure rules `driverAt`, `assignRefusal`, `serviceDue`) and `wpg-fleet-lines.ts`
+(fines, tolls, costs). Slice `demo/fleet-state.ts`: one append-only
+`fleetLog` (`fleet-log` / `fleet-unlog`); every rule lives in
+`fleet/model.ts` (`world(d, s)` replays the log; a rule-breaking event is
+skipped and listed in `ignored`). Routes: `#/fleet/vehicles`, `fines`,
+`reminders`, `report`, `mine`; records are item pages (`vehicle`, `fine`,
+`fleet-reminder`; fix block `FleetFix`). Registration and insurance are
+company rows in the ONE expiry feed (kinds `vehicle-registration`,
+`vehicle-insurance`, Vehicles tab). Visibility follows the driver at the
+time, never the car; IT none. Pay by company makes a payable the GM signs
+off (nothing is paid); recovery is a proposal flagged for counsel and
+changes no pay data. Counter "Fleet" is its own (fleet areas are in
+`NOT_A_DECISION`). Not built: live fines feed, add-a-car, real photos.

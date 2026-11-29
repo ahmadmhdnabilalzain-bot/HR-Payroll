@@ -159,6 +159,8 @@ export const TABS: readonly { id: string; label: string;
   { id: "insurance", label: "Insurance", kinds: ["medical-insurance"] },
   { id: "licences", label: "Licences",
     kinds: ["trade-licence", "establishment-card"] },
+  { id: "vehicles", label: "Vehicles",
+    kinds: ["vehicle-registration", "vehicle-insurance"] },
 ];
 
 export const inTab = (tab: string, r: ExpiryRow): boolean => {

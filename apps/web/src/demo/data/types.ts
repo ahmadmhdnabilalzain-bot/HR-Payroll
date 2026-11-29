@@ -11,6 +11,7 @@ import type { MoreData } from "./more-types";
 import type { PoliciesData } from "./policies-types";
 import type { SigningData } from "./signing-types";
 import type { ItData } from "./it-types";
+import type { FleetData } from "./fleet-types";
 import type { GradesData } from "./grades-types";
 import type { MessagesData } from "./messages-types";
 import type { VerifyData } from "./verify-types";
@@ -209,6 +210,8 @@ export interface DemoData {
   signing: SigningData;
   /** IT requests: models, stock seed, team, equipment held. */
   it: ItData;
+  /** Fleet: cars, assignments, licences, fines, charges, costs. */
+  fleet: FleetData;
   /** The Home priority board (board-types.ts). */
   board: BoardData;
   /** Grades, reporting lines, role profiles, KPIs (grades-types.ts). */

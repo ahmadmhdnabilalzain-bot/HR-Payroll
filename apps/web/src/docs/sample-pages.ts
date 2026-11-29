@@ -187,6 +187,10 @@ export function drawPage(c: DrawCtx): SamplePage {
       "(fictional)", "Member");
     case "establishment-card": return card(c, "Sample Licensing " +
       "Office (fictional)", "Card");
+    case "vehicle-registration": return card(c, "Sample Licensing " +
+      "Office (fictional)", "Card");
+    case "vehicle-insurance": return card(c, "Sample Insurer " +
+      "(fictional)", "Policy");
     case "trade-licence": return form(c, "Sample Licensing Office " +
       "(fictional)", "Trade licence", [["Legal name", c.rec.holderName],
       ["Licence number", c.numberText], ["Issued",

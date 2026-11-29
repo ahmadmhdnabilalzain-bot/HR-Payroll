@@ -40,6 +40,8 @@ export const BLURB: Readonly<Record<string, string>> = {
   "reports.dashboard-hr": "What does HR need to look at today?",
   "reports.dashboard-exec": "How is this pay run, in a few numbers?",
   "it.report": "How long do IT requests take, and is the stock enough?",
+  "fleet.report": "What do the company cars and their fines cost, and " +
+    "who is driving what?",
   "reports.audit": "Who did what, and has the record been changed " +
     "since?",
 };

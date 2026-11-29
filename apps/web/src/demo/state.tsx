@@ -215,6 +215,12 @@ import {
   type ItSlice,
 } from "./it-state";
 import {
+  FLEET_INITIAL,
+  reduceFleet,
+  type FleetAction,
+  type FleetSlice,
+} from "./fleet-state";
+import {
   reduceTasks,
   TASKS_INITIAL,
   type TasksAction,
@@ -267,7 +273,7 @@ export type Role = "hr" | "gm" | "manager" | "employee" | "it";
  * "me": the employee's own pages (payslips, documents, leave...). */
 export type Section = "home" | "pay-run" | "people" | "time-off" |
   "reports" | "setup" | "s" | "me" | "item" | "messages" | "it" | "pro" |
-  "doc";
+  "doc" | "fleet";
 
 export type Verdict = "approve" | "decline";
 
@@ -283,8 +289,8 @@ export interface DemoState
     SandboxSlice, ReferralSlice, AuditorSlice, FinishSlice, EsignSlice,
     BonusSlice, CommissionSlice, ChecksSlice, HiringSlice,
     PoliciesSlice, AsksSlice, TasksSlice, MessagesSlice,
-    ExpirySlice, ReconSlice, ItSlice, ProSlice, AppraisalSlice,
-    ShiftsSlice, DocsSlice {
+    ExpirySlice, ReconSlice, ItSlice, ProSlice, AppraisalSlice, ShiftsSlice,
+    DocsSlice, FleetSlice {
   role: Role;
   /** Someone picked a person on the sign-in screen (demo/sign-in.ts). */
   signedIn: boolean;
@@ -362,6 +368,7 @@ export type Action =
   | AppraisalAction
   | ShiftsAction
   | DocAction
+  | FleetAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
   | { type: "notes-read"; ids: string[] }
@@ -403,6 +410,7 @@ export const INITIAL: DemoState = {
   ...APPRAISAL_INITIAL,
   ...SHIFTS_INITIAL,
   ...DOCS_INITIAL,
+  ...FLEET_INITIAL,
   tasksDone: [], notesRead: [],
 };
 
@@ -677,6 +685,8 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "appr-proposal-undo":
     case "appr-auto": return reduceAppraisal(s, a);
     case "sh-do": return reduceShifts(s, a);
+    case "fleet-log":
+    case "fleet-unlog": return reduceFleet(s, a);
   }
 }
 

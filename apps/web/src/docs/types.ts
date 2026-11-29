@@ -7,6 +7,7 @@
 export type DocKind =
   | "passport" | "residence-visa" | "emirates-id" | "labour-card"
   | "medical-insurance" | "trade-licence" | "establishment-card"
+  | "vehicle-registration" | "vehicle-insurance"
   | "contract" | "certificate" | "photo" | "payslip" | "letter"
   | "esign" | "gov-letter" | "policy" | "receipt" | "request-file"
   | "quotation" | "invoice" | "pro-case" | "fine-notice" | "it-file";

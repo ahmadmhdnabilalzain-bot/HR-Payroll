@@ -59,12 +59,15 @@ export const PRO_REQUEST_TYPE: Record<ExpiryKind, string> = {
   passport: "Passport renewal support",
   "medical-insurance": "Medical insurance renewal",
   "trade-licence": "Trade licence renewal",
-  "establishment-card": "Establishment card renewal" };
+  "establishment-card": "Establishment card renewal",
+  "vehicle-registration": "Vehicle registration renewal",
+  "vehicle-insurance": "Vehicle insurance renewal" };
 
 /** Years a paper runs for, to work an issue date back from its end. */
 const VALID_YEARS: Record<ExpiryKind, number> = { "residence-visa": 2,
   "labour-card": 2, "emirates-id": 2, passport: 10, "medical-insurance": 1,
-  "trade-licence": 1, "establishment-card": 1 };
+  "trade-licence": 1, "establishment-card": 1, "vehicle-registration": 1,
+  "vehicle-insurance": 1 };
 
 /** A sample issue date: the end date minus the usual validity. */
 export function issueDateOf(row: Pick<ExpiryRow, "kind" | "expiresOn">)
@@ -129,6 +132,7 @@ const FOR_PERSON: Record<ExpiryKind, readonly Need[]> = {
     need("insurance-prev", "Previous insurance card", "cover"),
     need("member-form", "Member details form", "fresh")],
   "trade-licence": [], "establishment-card": [],
+  "vehicle-registration": [], "vehicle-insurance": [],
 };
 
 /** What a company paper needs, by kind. */
@@ -142,6 +146,12 @@ const FOR_COMPANY: Record<ExpiryKind, readonly Need[]> = {
   "medical-insurance": [need("policy", "Policy schedule", "company"),
     need("census", "Member list for the new term", "fresh"),
     need("licence-copy", "Trade licence copy", "trade-licence"), LETTER],
+  "vehicle-registration": [need("mulkiya-old", "Current registration card",
+    "company"), need("vehicle-insurance", "Valid insurance certificate",
+    "company"), need("inspection", "Vehicle test certificate", "fresh"),
+  LETTER],
+  "vehicle-insurance": [need("policy", "Policy schedule", "company"),
+    need("mulkiya-copy", "Registration card copy", "company"), LETTER],
   "residence-visa": [], "labour-card": [], "emirates-id": [],
   passport: [],
 };
@@ -216,7 +226,8 @@ export const PRO_FEE_RANGE: Record<ExpiryKind, bigint> = {
   "residence-visa": 450000n, "labour-card": 280000n,
   "emirates-id": 120000n, passport: 150000n,
   "medical-insurance": 180000n, "trade-licence": 900000n,
-  "establishment-card": 300000n };
+  "establishment-card": 300000n, "vehicle-registration": 80000n,
+  "vehicle-insurance": 250000n };
 
 /** Over a quarter above the range reads as high. */
 export const isHighQuote = (kind: ExpiryKind, total: bigint): boolean =>

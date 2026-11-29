@@ -2,6 +2,7 @@ import { addDays, daysBetween } from "@payroll/engine";
 import { AS_OF } from "./calendar";
 import { displayDate, plural } from "./display";
 import type { DemoCompany, DemoEmployee } from "./types";
+import { FLEET_VEHICLES, plateText, vehicleName } from "./wpg-fleet";
 
 /**
  * bb6: ONE expiry feed. Every paper with an end date (residence visa,
@@ -18,11 +19,13 @@ import type { DemoCompany, DemoEmployee } from "./types";
  */
 
 export type ExpiryKind = "residence-visa" | "labour-card" | "emirates-id" |
-  "passport" | "medical-insurance" | "trade-licence" | "establishment-card";
+  "passport" | "medical-insurance" | "trade-licence" | "establishment-card" |
+  "vehicle-registration" | "vehicle-insurance";
 
 export const EXPIRY_KINDS: readonly ExpiryKind[] = ["residence-visa",
   "labour-card", "emirates-id", "passport", "medical-insurance",
-  "trade-licence", "establishment-card"];
+  "trade-licence", "establishment-card", "vehicle-registration",
+  "vehicle-insurance"];
 
 /** The kinds a person holds; the others belong to the company. */
 export const PERSON_KINDS: readonly ExpiryKind[] = ["residence-visa",
@@ -33,7 +36,9 @@ export const EXPIRY_KIND_WORD: Record<ExpiryKind, string> = {
   "emirates-id": "Emirates ID", passport: "Passport",
   "medical-insurance": "Medical insurance",
   "trade-licence": "Trade licence",
-  "establishment-card": "Establishment card" };
+  "establishment-card": "Establishment card",
+  "vehicle-registration": "Vehicle registration",
+  "vehicle-insurance": "Vehicle insurance" };
 
 export type ExpiryBucket = "expired" | "30" | "60" | "90" | "later";
 
@@ -183,6 +188,17 @@ export function expiryFeed(c: DemoCompany): ExpiryRow[] {
   }
   out.push(row("lic-003", "medical-insurance", null, GROUP_POLICY,
     "DEMO-GM-****08", GROUP_COVER_ENDS, null));
+  // Fleet: the Mulkiya and the insurance of every car not disposed, as
+  // company rows (no holder), so they never reach a person's papers.
+  for (const v of FLEET_VEHICLES) {
+    if (v.status === "disposed") continue;
+    const holder = `${plateText(v.plate)}, ${vehicleName(v)}`;
+    out.push(row(`veh-reg-${v.id.slice(4)}`, "vehicle-registration", null,
+      holder, `Mulkiya ****${v.plate.number.slice(-2)}`,
+      v.registrationEndsOn, null));
+    out.push(row(`veh-ins-${v.id.slice(4)}`, "vehicle-insurance", null,
+      holder, `Policy ****${v.vin.slice(-2)}`, v.insuranceEndsOn, null));
+  }
   return out.sort((a, b) => a.daysLeft - b.daysLeft ||
     a.id.localeCompare(b.id));
 }

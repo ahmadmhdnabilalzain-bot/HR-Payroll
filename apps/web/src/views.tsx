@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import type { Section } from "./demo/state";
 import { DocPage } from "./docs/DocPage";
 import { Home } from "./home/Home";
+import { FleetView } from "./fleet/FleetView";
 import { ItView } from "./it/ItView";
 import { ItemPage } from "./item/ItemPage";
 import { Me } from "./me/Me";
@@ -39,4 +40,5 @@ export const VIEWS: Partial<Record<Section, ComponentType<ViewProps>>> = {
   it: ItView,
   pro: ProPortal,
   doc: DocPage,
+  fleet: FleetView,
 };

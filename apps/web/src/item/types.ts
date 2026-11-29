@@ -25,6 +25,7 @@ export type Fix =
   | { kind: "task"; task: TaskView }
   | { kind: "shift"; item: "shift-gap" | "shift-warning" | "shift-claim" |
     "shift-swap"; id: string }
+  | { kind: "fleet"; of: "vehicle" | "fine" | "reminder"; id: string }
   | { kind: "steps" };
 
 export interface Fact {
@@ -59,6 +60,8 @@ export interface ItemModel {
   /** Steps in plain words: how to fix it. */
   how: string[];
   fix: Fix;
+  /** The title of the fix block, where "How to fix it" does not fit. */
+  fixTitle?: string;
   record: { href: string; label: string } | null;
   /** Pay items: the IT role never sees them. */
   pay: boolean;

@@ -111,7 +111,8 @@ const NOT_A_DECISION = new Set([
   "me.documents", "people.expiring", "people.incidents",
   "people.insurance", "people.iloe", "people.training", "time.punches",
   "time.plan", "pay.hold", "people.helpdesk", "requests.asks",
-  "me.messages",
+  "me.messages", "fleet.vehicles", "fleet.fines", "fleet.reminders",
+  "fleet.mine", "fleet.report",
 ]);
 
 export function isDecision(a: Area): boolean {
