@@ -30,7 +30,9 @@ export function OpenDocument(p: { kind: DocKind; subject: string;
     return (
       <a className={`${b.btn} ${b.secondary} ${p.className ?? ""}`}
         href={href} data-open-document=""
-        aria-label={`Open ${name}`}>{p.children ?? "Open"}</a>
+        aria-label={typeof (p.children ?? "Open") === "string"
+          ? `${p.children ?? "Open"} (${name})` : undefined}>
+        {p.children ?? "Open"}</a>
     );
   }
   return (

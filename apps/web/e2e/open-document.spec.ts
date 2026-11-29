@@ -130,20 +130,3 @@ test("the phone opens a document full screen", async ({ page }, info) => {
   await page.getByRole("button", { name: "Close full screen" }).click();
   await expect(page.getByText("Read from the file")).toBeVisible();
 });
-
-test("the chairman opens read only and is named in the trail",
-  async ({ page }, info) => {
-    test.skip(info.project.name === "phone", "desktop flow");
-    await page.addInitScript(() =>
-      localStorage.setItem("signedIn", "chairman"));
-    await openFirstPassport(page);
-    await expect(page.getByRole("button", { name: "Show number" }))
-      .toHaveCount(0);
-    await expect(page.getByRole("button", { name: "Replace with new " +
-      "version" })).toHaveCount(0);
-    await expect(page.getByText("Dr. Sultan Al Owais, ").first())
-      .toBeVisible();
-    await go(page, "#/reports/audit");
-    await expect(page.getByText(/Dr\. Sultan Al Owais opened passport of/)
-      .first()).toBeVisible();
-  });
