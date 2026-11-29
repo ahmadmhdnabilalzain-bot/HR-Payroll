@@ -2229,3 +2229,22 @@ a sector change fails without a new reviewed version.
   made by a real camera, was tried. The kept orientation segment is
   minimal (exiftool's validate warns about missing resolution tags).
 - `pnpm audit`, the web unit and e2e suites.
+
+## 24ak. Owner ruling: data is never deleted (2026-11-29)
+
+Owner: "data should never be deleted". This replaces the 30-day session
+retention suggestion and the one-day purge in 24ae.
+
+- Records are kept, not purged. Where a table grows without bound (login
+  sessions, audit events), the answer is archive (move to a cold table or
+  partition, still readable), never delete.
+- Login session records are kept. The purge in migration 2016 must not
+  delete them; it may move ended sessions to an archive table.
+- Throttle counters are working state that expires by design, not records
+  about people. They may still be cleared. Owner may overrule.
+- Open conflict, owner to choose: the Setup areas "How long records are
+  kept", "Records due for deletion" and "People asking to see or remove
+  their data" (privacy) assume deletion exists. Under this rule a person's
+  request to remove their data cannot be met by deleting. Options: keep
+  everything and say so; or allow removal only through the privacy request
+  path, with the advisor and a lawyer checking it first. Not decided.
