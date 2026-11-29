@@ -3,7 +3,9 @@
 .page {
   display: grid;
   gap: var(--space-4);
-  padding-block-end: var(--space-7);
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: 40px var(--page-pad) var(--space-8);
 }
 
 .via {
