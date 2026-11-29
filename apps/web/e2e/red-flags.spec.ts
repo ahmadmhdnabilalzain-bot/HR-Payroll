@@ -56,7 +56,7 @@ test("red flags: no account, an unjustified absence, the cut-off text",
     await page.getByText("Demo controls").click();
     await page.getByLabel("Demo clock").selectOption("12:00");
     await asRole(page, /^HR manager/);
-    await go(page, "#/time-off/attendance");
+    await go(page, "#/time-off/today");
     const panel = page.getByTestId("flag-panel");
     const line = panel.locator("li", { hasText: "Nimal Perera" });
     await expect(line).toContainText("Unjustified absence");
