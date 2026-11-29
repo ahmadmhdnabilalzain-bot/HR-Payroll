@@ -4298,3 +4298,12 @@ Tests and results (web, one worker, one browser, trace off; vitest 5.1.2)
   Playwright passes for the new routes (the leak route lists were
   regenerated and the unit route test passes), Safari. The new spec is in
   the `pay` shard.
+
+## 24bu. Owner ruling: the repository stays public until the UI is done (2026-11-29)
+
+Owner: HR-Payroll remains public until the UI work is finished. Until
+then: review findings that describe weaknesses are kept out of pushed
+files (reviewers write to a folder outside the repository; fix commits,
+ledger entries, test names and comments describe fixes neutrally); no
+client names, numbers or secrets are committed; the repository is made
+private when the owner says.
