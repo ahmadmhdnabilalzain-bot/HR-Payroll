@@ -1213,3 +1213,15 @@ challenge review and backing (24c) before it counts as done.
   and check-ins, alignment tree to the org chart, progress from live data where
   a KPI exists, links to appraisals (24, appraisals agent) as evidence only,
   not as an automatic rating, reminders and a quarterly review ritual.
+
+### 24f. Standing rule (owner, 29 Nov): move faster, parallel agents always
+
+Use parallel agents whenever work can be split; integration (merging, the
+gate, verification in a browser) stays serial and is done by the coordinator.
+Each agent owns new files, lists its shared-file edits, runs only its own
+preview port and never pushes. Target: no free slot while a queued item exists.
+Target of the product (owner): the company relies on the app for about 90% of
+its daily work without other apps; measured by a daily-work map (job, role,
+frequency, status none/demo scene/backed/verified), kernel rule: one inbox,
+one request-and-signing engine, one item page, one document store, one ledger,
+one audit trail, one export; modules add data and rules only.
