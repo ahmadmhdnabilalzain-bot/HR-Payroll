@@ -2778,3 +2778,68 @@ and passes, including the new migrations.
 **Not run here, plainly.** `ledger-kernel.test.ts` and `posting.test.ts`
 (skipped by instruction); the docker build and compose; the web unit and
 e2e suites (only the two error-text files were edited, not run); CI.
+
+## 24ap. Session pay effects: what a decision does to the pay run (29 Nov)
+
+Owner requirement: a client creates an entry in the demo, looks
+somewhere else, and sees it. Scope: audit ranks 2, 4 and 5
+(`docs/verification/2026-11-29-write-reflect-audit.md`). Built in
+`apps/web/src/payfx/`. Advisor checked the design before building.
+
+Rulings (Claude's calls, the owner can overrule):
+- **Which run.** Only a salary hold changes October's own figures (the
+  hold page says "October salary"). Expense claims ("repaid with the
+  next pay run"), corrections ("paid in the next run"), loans and
+  advances (first deduction next month), recovered fines and signed-off
+  bonus runs (off-cycle) land in the next run, November. They show as
+  "Agreed for the November run" on the pay run Review, the Expenses
+  list, the person's payslip page ("Next run, so far") and the payroll
+  journal view. October's headline, gross, net and file do not move.
+- **Hold is not a missing bank account.** It never feeds `heldIds()`
+  (that list stops sign-off). The hold has its own set: Home "In the
+  salary file" and "Held out", the file records and total, the Pay
+  step, the pay run people list, the Holds page, the salary file list,
+  the journal and the People list and profile flag all follow. The run
+  detail is rebuilt through `detailOf`, `buildSif` and `payrollJournal`
+  on a company with the person marked out of the file (a hold on a
+  person with no IBAN moves nothing; an IBAN later entered moves it).
+- **Maths.** Deductions (loan, advance, fine as a `violation`) go
+  through `calculatePayslip` (or the nationals' steps) on the person's
+  November input, so the Article 25 caps apply as the engine applies
+  them; what the cap leaves is shown as deferred. Payments (an
+  expense repayment, a correction, a bonus net) are added in fils after
+  the engine: the engine has no one-off payment input, and the
+  back-pay allowance prorates and enters the wage base, so it is not
+  used. A claim is not wages (gross unchanged); a correction and a bonus
+  are (gross and net rise). No VAT is invented for a session claim. The
+  next month's input is the package's own `payslipInput` (it still
+  carries LN-2041 at its October balance; noted, not corrected).
+- **Decisions reach someone.** A pay request (loan, advance, correction,
+  revision, settlement) and a sent bonus run are approval items for the
+  checker (Home decisions and the waiting count), a To-do row and a bell
+  note, all closed by the one decision already recorded (`decide`, or
+  `bonus-decide` through an id the Home buttons map). `ApprovalKind`
+  lives in `demo/data/types.ts` (not editable here), so these items use
+  kind `expense`, and `approvalHref` routes by id. IT sees none. Audit
+  lines now exist for sending, withdrawing and restoring a request, the
+  decision on it, and a fine decision (no amounts in any line).
+- **Bonus list.** Row controls: HR "Send for sign-off", GM "Sign off" or
+  "Decline", with Undo.
+- Words: `payfx` catalogue namespace, en and ar (ar flagged for native
+  review). The Expenses status words and the Holds page keep the screens'
+  existing hard-coded English.
+
+Tests: `pay-effects-golden` (headline 933,730.94 net; 938,680.94
+gross; file 908,430.94; held 25,300.00; Oct against Sep -19,669.06;
+leaver 191,702.27; HR waiting 4), `pay-effects-hold`,
+`pay-effects-next` (tables: claim X changes net by exactly X; hold Y
+moves exactly Y; deduction Z reduces net by Z within the caps; capped
+and already-capped cases; journal balanced; decisions, To-do, bell,
+audit, no figures in text), `pay-effects-render` (panel, journal,
+Hide amounts masks, Pay step file follows a hold). Kernel registry
+test lists the new audit cases and the `pay` providers.
+
+Not reflected / residual: a claim, loan or fine for a leaver is listed
+but not worked into a payslip (not on the November run); loans do not
+accumulate a balance beyond their first instalment; a hold does not
+touch Settlements; the Playwright check was not run.
