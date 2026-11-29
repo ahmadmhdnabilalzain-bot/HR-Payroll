@@ -143,9 +143,15 @@ function stamp(p: Page, cx: number, cy: number, on: string): void {
   const ink = 0.3;
   p.raw(`q ${num(c)} ${num(s)} ${num(-s)} ${num(c)} ${num(cx)} ${num(cy)} ` +
     `cm ${ink} G 1.6 w ${circle(36)} 0.6 w ${circle(31)}`);
-  const mid = (t: string, y: number, size: number, face: Face): void =>
-    p.text({ x: -widthOf(t, size, face) / 2, y, text: t, size, face,
+  // A name line wider than the inner ring (about 50 points at this
+  // height) is set smaller to fit. The shipped lines already fit and
+  // keep their size, and the two small lines are never touched.
+  const mid = (t: string, y: number, size: number, face: Face): void => {
+    const fit = size < 8 ? size
+      : Math.min(size, size * 50 / widthOf(t, size, face));
+    p.text({ x: -widthOf(t, fit, face) / 2, y, text: t, size: fit, face,
       gray: ink });
+  };
   const [top, bottom] = stampWords();
   mid(top, 11, 8, "bold");
   mid(bottom, 2, 8, "bold");

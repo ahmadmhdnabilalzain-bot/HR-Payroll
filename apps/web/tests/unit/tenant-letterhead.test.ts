@@ -142,6 +142,21 @@ describe("El Nilein's letterhead", () => {
   });
 });
 
+describe("the stamp of the other tenants", () => {
+  it("reads the tenant's own name, set small enough for the ring", () => {
+    for (const [id, top, bottom] of [["najma", "NAJMA", "DEMO INSURANCE"],
+      ["mirsal", "MIRSAL", "DEMO CONTRACTING"]] as const) {
+      use(id);
+      const out = text(DOCS["letter"]!);
+      expect(out).toContain(top);
+      expect(out).toContain(bottom);
+      expect(out).not.toContain("ZARQAN");
+      // The long line is set below 8 points; the demo bank's stays at 8.
+      expect(stream(DOCS["letter"]!)).toMatch(/\/F2 [4-7](\.\d+)? Tf/);
+    }
+  });
+});
+
 describe("the mark on the other downloads", () => {
   const sheets = [{ name: "One", title: "Title", header: ["A", "B"],
     rows: [["x", 1]] }];
