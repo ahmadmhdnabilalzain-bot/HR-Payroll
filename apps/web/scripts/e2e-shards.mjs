@@ -45,7 +45,7 @@ const quick = [
   shard("sweeps", "quick", 20, spec("sweep-people", "sweep-wp19-more")),
   shard("blank-ratchet", "quick", 30, spec("blank-pages")),
   shard("session", "quick", 10, spec("session-reminder")),
-  shard("resign", "quick", 10, spec("resign")),
+  shard("resign", "quick", 10, spec("resign", "exit-settlement")),
   shard("ledger", "quick", 15, spec("ledger")),
   shard("payables", "quick", 15, spec("payables")),
   shard("golden", "quick", 25, spec("golden-text"),
