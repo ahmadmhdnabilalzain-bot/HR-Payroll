@@ -285,6 +285,12 @@ import {
   type OkrAction,
   type OkrSlice,
 } from "./okr-state";
+import {
+  INTEL_INITIAL,
+  reduceIntel,
+  type IntelAction,
+  type IntelSlice,
+} from "./intel-state";
 
 /** manager and employee: the team view and the self view; it: the IT
  * manager (access, connections, the audit chain; no company pay). */
@@ -293,7 +299,7 @@ export type Role = "hr" | "gm" | "manager" | "employee" | "it";
  * "me": the employee's own pages (payslips, documents, leave...). */
 export type Section = "home" | "pay-run" | "people" | "time-off" |
   "reports" | "setup" | "s" | "me" | "item" | "messages" | "it" | "pro" |
-  "doc" | "fleet" | "okr";
+  "doc" | "fleet" | "okr" | "intel";
 
 export type Verdict = "approve" | "decline";
 
@@ -310,7 +316,8 @@ export interface DemoState
     BonusSlice, CommissionSlice, ChecksSlice, HiringSlice,
     PoliciesSlice, AsksSlice, TasksSlice, MessagesSlice,
     ExpirySlice, ReconSlice, ItSlice, ProSlice, AppraisalSlice, ShiftsSlice,
-    DocsSlice, FleetSlice, RecSlice, OkrSlice, ClockSlice {
+    DocsSlice, FleetSlice, RecSlice, OkrSlice, ClockSlice,
+    IntelSlice {
   role: Role;
   /** Someone picked a person on the sign-in screen (demo/sign-in.ts). */
   signedIn: boolean;
@@ -393,6 +400,7 @@ export type Action =
   | FleetAction
   | RecAction
   | OkrAction
+  | IntelAction
   | ClockAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
@@ -438,6 +446,7 @@ export const INITIAL: DemoState = {
   ...FLEET_INITIAL,
   ...REC_INITIAL,
   ...OKR_INITIAL,
+  ...INTEL_INITIAL,
   ...CLOCK_INITIAL,
   tasksDone: [], notesRead: [],
 };
@@ -719,6 +728,7 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "rec": return reduceRec(s, a);
     case "okr-log":
     case "okr-unlog": return reduceOkr(s, a);
+    case "intel": return reduceIntel(s, a);
     case "clock-consent":
     case "clock-consent-withdraw":
     case "clock-event":

@@ -5,7 +5,12 @@ import { personGrade } from "./grades";
 import { leaveDaysOf, unusedLeaveAtExit } from "./settlement";
 import type { DemoCompany, DemoEmployee, Gender } from "./types";
 import { appraisalViews, reportingLineOf } from "./wp2";
-import { departmentText, jobTitleText, managerIdFor } from "./wp3";
+import {
+  departmentText,
+  jobTitleText,
+  managerIdFor,
+  placeText,
+} from "./wp3";
 
 /**
  * Workforce intelligence, the seed (FICTIONAL). One flat record per
@@ -31,6 +36,7 @@ export interface WfPerson {
   /** "5C": the grade and sub-grade the company ladder shows. */
   gradeCode: string;
   location: string;
+  locationText: string;
   gender: Gender;
   nationality: string;
   uaeNational: boolean;
@@ -98,7 +104,8 @@ export function workforceSeed(c: DemoCompany): WfSeed {
       departmentText: departmentText(e.departmentId), jobKey: e.jobKey,
       jobTitle: jobTitleText(e.jobKey), grade: e.grade,
       gradeCode: personGrade(c, e.id)!.code, location: e.location,
-      gender: e.gender, nationality: e.nationality,
+      locationText: placeText(e.location), gender: e.gender,
+      nationality: e.nationality,
       uaeNational: e.nationality === "AE", workerClass: e.workerClass,
       joiningDate: e.joiningDate, probationEndDate: e.probationEndDate,
       basicMonthly: e.basicMonthly, monthlyWage: money(wage),

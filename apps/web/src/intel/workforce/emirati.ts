@@ -72,7 +72,8 @@ export function position(people: readonly WfPerson[], s: IntelSettings)
     s.targetBps!);
 }
 
-export const isNeeds = (x: Position | Needs): x is Needs => "ok" in x;
+export const isNeeds = <T extends object>(x: T | Needs): x is Needs =>
+  "ok" in x;
 
 /** The fewest Emirati hires that reach the target, or 0 when met. */
 export function hiresToTarget(base: number, nationals: number,
