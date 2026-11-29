@@ -23,6 +23,8 @@ type Line = string | ((c: NavCtx) => AreaSummary | string);
 export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.custom-fields": "Extra fields on a person's record",
   "setup.jobs": "Job titles and grades",
+  "intel.settings": "Which workforce intelligence modules are on, and " +
+    "their targets",
   "setup.pro": "The outside firm that handles government paperwork",
   "setup.grades": "Grades, starting levels and who reports to whom",
   "setup.documents": "Which papers each person needs",

@@ -1,6 +1,7 @@
 import type { Role, Section } from "../demo/state";
 import type { MessageKey } from "../i18n/t";
 import type { IconName } from "../ui/Icon";
+import { moduleOn } from "../intel/workforce/flags";
 import { VIEWS } from "../views";
 import { ALL_AREAS } from "./areas";
 import { GROUPS } from "./groups";
@@ -44,7 +45,7 @@ const keyOf = (r: AreaRoute): string[] => [r.section, ...(r.rest ?? [])];
  */
 const UNLISTED: Partial<Record<Section, string>> = {
   "pay-run": "pay.run", reports: "reports.all", setup: "setup.company",
-  me: "me.profile",
+  me: "me.profile", intel: "intel.whatif",
 };
 
 /**
@@ -117,6 +118,7 @@ export function routeOf(a: Area, c: NavCtx): AreaRoute {
 /** Live, allowed for the role, and its route has a view: no dead ends. */
 export function isReachable(a: Area, role: Viewer): boolean {
   if (a.status !== "live") return false;
+  if (a.module !== undefined && !moduleOn(a.module)) return false;
   if (!roleAllows(a, role)) return false;
   const section = typeof a.route === "function" ? null : a.route.section;
   return section === null || VIEWS[section] !== undefined;

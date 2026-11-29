@@ -57,6 +57,8 @@ export interface Area {
   noIt?: true;
   /** Extra words search should match (both languages welcome). */
   keywords?: string;
+  /** The tenant module whose flag shows or hides the area. */
+  module?: string;
 }
 
 export interface Group {

@@ -39,6 +39,10 @@ export const BLURB: Readonly<Record<string, string>> = {
     "is left?",
   "reports.dashboard-hr": "What does HR need to look at today?",
   "reports.dashboard-exec": "How is this pay run, in a few numbers?",
+  "intel.emiratisation": "What share of staff are Emirati nationals, and " +
+    "what would one hire or leaver change?",
+  "intel.pay-equity": "Where does pay differ for people of the same " +
+    "grade, tenure and rating?",
   "reports.okr": "Which objectives and key results are on track, and " +
     "which are not?",
   "it.report": "How long do IT requests take, and is the stock enough?",

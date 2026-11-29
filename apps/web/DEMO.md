@@ -1852,3 +1852,15 @@ button on phones), `#/me/attendance` (month, hours, overtime, fixes),
 - **E2E.** `e2e/clock.spec.ts` starts Chromium with
   `--use-fake-device-for-media-stream --use-fake-ui-for-media-stream`
   and grants camera and geolocation at a set position; no real face.
+
+## Workforce intelligence (29 Nov, demo scene)
+
+Four modules under `#/intel/...`, spec in
+docs/specs/2026-11-29-intel-workforce.md:
+what-if (`whatif`), Emiratisation optimiser (`emiratisation`), structure
+sandbox (`merge`, `merge-shared`), pay equity (`equity`), and their
+switches (`settings`). HR and the General manager only; IT sees none.
+Drafts and proposals live in the `intel` slice (demo/intel-state.ts) and
+never touch live data, approvals or "Waiting for a decision" (stays 4).
+The chairman's board renders no routes, so his totals-only view is only
+reachable once that board gains navigation (unit-tested).

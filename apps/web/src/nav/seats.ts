@@ -155,7 +155,7 @@ export const GRANTS: readonly Grant[] = [
   { id: "chairman_readonly", label: label("Chairman", "رئيس مجلس الإدارة"),
     job: "Reads the company status area by area; decides nothing here.",
     areas: ["reports.owner-brief", "reports.board-pack",
-      "reports.dashboard-exec", "reports.audit"],
+      "reports.dashboard-exec", "reports.audit", "intel.org-merge-shared"],
     data: ["company status by area", "owner brief", "board pack",
       "payroll totals"],
     pay: "totals", assignedBy: ["gm"], hrNeedsGmSignOff: false,
@@ -201,6 +201,7 @@ export const PERSON_PAY: readonly string[] = [
   "reports.dashboard-hr", "reports.ask", "reports.templates",
   "reports.anomalies", "reports.error-remedies", "reports.all",
   "time.encash", "time.liability", "setup.parallel", "setup.cover",
+  "intel.whatif", "intel.org-merge", "intel.pay-equity",
 ];
 
 /** The seat someone signs in with: base role, grants, read-only flag. */
