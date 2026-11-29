@@ -1,3 +1,5 @@
+import { seatOf } from "../nav/seats";
+import { isHr } from "../people/expiry/model";
 import { useState } from "react";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
@@ -161,7 +163,7 @@ export function CaseRecord(p: { id: string }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const c = caseById(data, state, p.id);
-  const hr = state.role === "hr";
+  const hr = isHr(seatOf(state));
   if (c === undefined || c.row === undefined) {
     return <NotFound what="case" back="PRO cases" href={caseHref()} />;
   }

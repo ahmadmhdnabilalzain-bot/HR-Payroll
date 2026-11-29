@@ -1,3 +1,5 @@
+import { seatOf } from "../../nav/seats";
+import { isHr } from "./model";
 import { useDemo } from "../../demo/state";
 import { hrefOf } from "../../demo/route";
 import { NotFound, Outside } from "../papers/Outside";
@@ -19,7 +21,7 @@ export const BB6_SCREENS: ReadonlySet<string> = new Set(["expiring",
  */
 export function Bb6Screens(p: { screen: string; id: string | undefined }) {
   const { state } = useDemo();
-  const staff = state.role !== "hr" && state.role !== "gm";
+  const staff = !isHr(seatOf(state)) && state.role !== "gm";
   if (p.screen === "expiring") {
     return p.id === undefined ? <Expiring /> : <ExpiryRecord id={p.id} />;
   }

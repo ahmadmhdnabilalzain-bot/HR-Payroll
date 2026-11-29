@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { dayCountVars } from "../people/words";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
@@ -21,7 +21,7 @@ import s from "./Self.module.css";
  * payslip one tap away, their annual leave left, and Request leave
  * inline. No company figures.
  */
-export function EmployeeHome() {
+export function EmployeeHome(p: { above?: ReactNode } = {}) {
   const { lang, t } = useLocale();
   const { data, state } = useDemo();
   const [asking, setAsking] = useState(false);
@@ -44,6 +44,7 @@ export function EmployeeHome() {
               date: formatDayMonth(cal.payday, lang) })}
         </h1>
       </header>
+      {p.above}
       <div className={s.cards}>
         <section className={s.card} aria-labelledby="self-net">
           <h2 id="self-net" className={s.label}>{t("home.selfNet")}</h2>

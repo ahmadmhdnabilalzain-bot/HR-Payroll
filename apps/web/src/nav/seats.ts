@@ -247,3 +247,22 @@ export function grantsCompatible(grants: readonly GrantId[]): boolean {
  * own)? HR and the General manager; and these seats. */
 export const SEES_ALL_PAPERS: readonly GrantId[] = ["pro_coordinator",
   "office_admin", "compliance_officer"];
+
+/** Seats that WORK the papers lists (start a renewal, share with the
+ * PRO, answer an authority); the rest of SEES_ALL_PAPERS only read. */
+export const WORKS_PAPERS: readonly GrantId[] = ["pro_coordinator",
+  "office_admin"];
+
+/** Seats that prepare the bank reconciliation (the General manager
+ * signs it off; preparer and signer are never the same person). */
+export const WORKS_RECON: readonly GrantId[] = ["finance_officer",
+  "accountant"];
+
+export const worksRecon = (grants: readonly GrantId[]): boolean =>
+  grants.some((g) => WORKS_RECON.includes(g));
+
+export const worksPapers =(grants: readonly GrantId[]): boolean =>
+  grants.some((g) => WORKS_PAPERS.includes(g));
+
+export const seesAllPapers = (grants: readonly GrantId[]): boolean =>
+  grants.some((g) => SEES_ALL_PAPERS.includes(g));

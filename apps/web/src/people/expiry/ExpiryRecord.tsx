@@ -1,3 +1,4 @@
+import { seatOf } from "../../nav/seats";
 import { hrefOf } from "../../demo/route";
 import { caseViews } from "../../pro/model";
 import { ShareWithPro, WithProLine } from "../../pro/ShareWithPro";
@@ -33,7 +34,7 @@ export function ExpiryRecord(p: { id: string }) {
   const { data, state } = useDemo();
   const { lang } = useLocale();
   const a = useExpiryActions();
-  const hr = isHr(state.role);
+  const hr = isHr(seatOf(state));
   const r = expiryFor(data, state).find((x) => x.id === p.id);
   if (r === undefined || state.role === "gm") {
     return <NotFound what="paper" back="Documents expiring" href={LIST} />;
