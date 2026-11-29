@@ -118,6 +118,6 @@ describe("mock client: seeds", () => {
         wps: { employerId: null, bankRoutingCode: null } } }),
     });
     await m.signIn("hr@demo.test");
-    expect((await m.api.getCompany()).wps.employerId).toBeNull();
+    expect((await m.api.getCompany()).wps?.employerId).toBeNull();
   });
 });

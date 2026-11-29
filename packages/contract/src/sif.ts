@@ -35,3 +35,20 @@ export type SifFile = z.infer<typeof SifFile>;
 
 /** The SIF text itself (`text/plain`). */
 export const SifText = z.string();
+
+/**
+ * Carried by every salary file of a tenant whose route is not
+ * `required`. The layout is the sample one; the format of the payroll
+ * bank is not built, so nothing here says a bank accepts the file.
+ */
+export const SALARY_FILE_STATEMENT =
+  "Sample layout. Not confirmed by any bank test.";
+
+/** A salary file under the neutral name: the SifFile with its statement. */
+export const SalaryFile = SifFile.extend({
+  statement: z.literal(SALARY_FILE_STATEMENT),
+});
+export type SalaryFile = z.infer<typeof SalaryFile>;
+
+/** The salary file text itself (`text/plain`). */
+export const SalaryText = z.string();

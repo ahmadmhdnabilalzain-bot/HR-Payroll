@@ -1,5 +1,7 @@
 import type { FeedScope, Role } from "@payroll/contract";
+import type { WpsRoute } from "@payroll/engine";
 import type { Db } from "../db/db";
+import { wpsRouteOf } from "../tenant/wps-route";
 import { inScope, viewerScope } from "../people/redact";
 import type { FeedDeadline, FeedInput } from "./feed";
 
@@ -49,16 +51,20 @@ export async function holidaysFor(_tx: Db, _c: string, _from: string,
 }
 
 export async function deadlinesFor(_tx: Db, _c: string, _from: string,
-  _to: string): Promise<FeedDeadline[]> {
+  _to: string, _route: WpsRoute): Promise<FeedDeadline[]> {
+  // When Plan 11 lands, a `wps-salary` deadline is built only when
+  // `wpsComputed(route)` (the engine's `wpsDeadlineFor`); `feedEvents`
+  // checks the same rule again, so a source cannot leak one.
   return [];
 }
 
 export async function feedInput(tx: Db, c: string, v: Viewer,
   scope: FeedScope, from: string, to: string): Promise<FeedInput> {
-  return { scope, viewerEmployeeId: v.employeeId,
+  const wpsRoute = await wpsRouteOf(tx, c);
+  return { scope, viewerEmployeeId: v.employeeId, wpsRoute,
     leave: await leaveFor(tx, c, v, scope, from, to),
     holidays: scope === "company-deadlines" ? []
       : await holidaysFor(tx, c, from, to),
     deadlines: scope === "company-deadlines"
-      ? await deadlinesFor(tx, c, from, to) : [] };
+      ? await deadlinesFor(tx, c, from, to, wpsRoute) : [] };
 }

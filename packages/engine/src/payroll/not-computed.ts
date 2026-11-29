@@ -1,3 +1,4 @@
+import { wpsComputed, type WpsRoute } from "../deadlines/wps-route";
 import { deepFreeze } from "../freeze";
 import type { WorkerClass } from "../gratuity";
 
@@ -34,6 +35,20 @@ export const NOT_COMPUTED: readonly string[] = deepFreeze([
 
 const GPSSA_NOT_APPLICABLE = "GPSSA pension contributions: not " +
   "applicable, they cover UAE nationals only (Decree-Law 57/2023 Art 1)";
+
+/** The WPS test line, so a route that is not `required` can drop it. */
+const WPS_TEST_LINE =
+  "WPS 85% paid test (Resolution 340/2026, text unread): not checked";
+
+/**
+ * The list a payslip shows for a route. `required` is `NOT_COMPUTED`
+ * unchanged; any other route leaves out the line that names WPS.
+ */
+export function notComputedFor(route: WpsRoute = "required"):
+  readonly string[] {
+  return wpsComputed(route) ? NOT_COMPUTED
+    : NOT_COMPUTED.filter((l) => l !== WPS_TEST_LINE);
+}
 
 export function notApplicableFor(c: WorkerClass): string[] {
   return c === "uae-national" ? [] : [GPSSA_NOT_APPLICABLE];

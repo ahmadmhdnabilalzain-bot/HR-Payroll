@@ -1,3 +1,4 @@
+import type { WpsRoute } from "../deadlines/wps-route";
 import type { WorkerClass } from "../gratuity";
 import type { Fils } from "../money";
 import type { GpssaRegime } from "./params";
@@ -36,7 +37,9 @@ export interface PayslipInput { year: number; month: number;
   sickDaysUsedBefore: number; maternityDaysUsedBefore: number;
   overtime: OvertimeEntry[]; restDayWork: RestDayWork[];
   encashLeaveDays: number; deductions: DeductionRequest[];
-  loans: LoanInstalment[] }
+  loans: LoanInstalment[];
+  /** The tenant's salary-file route; absent means `required`. */
+  wpsRoute?: WpsRoute }
 export type EarningKind = "basic" | AllowanceKind | "overtime" |
   "rest-day" | "holiday" | "leave-encashment";
 export type DeductionLineKind = "gpssa" | DeductionKind | "loan";

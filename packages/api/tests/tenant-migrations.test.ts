@@ -14,7 +14,7 @@ import { COMPANY_A, createTestDb, seedTwoBareCompanies } from
   "./helpers/test-db";
 
 /**
- * The tenant-configuration migrations (2001 to 2010) and their guards,
+ * The tenant-configuration migrations (2001 to 2010, 2013) and guards,
  * run on the in-memory database. The backfill is tested on a database
  * that already holds a company when 2001 to 2010 arrive.
  */
@@ -38,11 +38,12 @@ const fails = async (run: Promise<unknown>, text: RegExp): Promise<void> => {
 };
 
 describe("migration numbers", () => {
-  it("2001 to 2010 exist, 2011 and 2012 are reserved with no file", () => {
+  it("2001 to 2010 and 2013 exist, 2011 and 2012 stay reserved", () => {
     const files = readdirSync(MIGRATIONS_DIR).map(num);
     for (let n = 2001; n <= 2010; n++) expect(files, String(n))
       .toContain(n);
-    expect(files.filter((n) => n >= 2011 && n <= 2019)).toEqual([]);
+    expect(files).toContain(2013);
+    expect(files.filter((n) => n === 2011 || n === 2012)).toEqual([]);
   });
 
   it("no number is used twice", () => {
@@ -60,12 +61,13 @@ describe("the backfill (2010) on a database that has a company", () => {
         `INSERT INTO companies (id, name, dek_wrapped, created_at)
          VALUES ($1, 'Old Co', 'x', $2)`, [COMPANY_A, AT]);
       const applied = await migrate(db, MIGRATIONS_DIR);
-      expect(applied.map(num)).toEqual([2001, 2002, 2003, 2004, 2005,
-        2006, 2007, 2008, 2009, 2010]);
+      expect(applied.map(num).filter((n) => n <= 2013)).toEqual([2001,
+        2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2013]);
       const [p] = await db.query<Record<string, string>>(
         "SELECT * FROM tenant_profile WHERE company_id = $1", [COMPANY_A]);
+      // The route of a company that existed before packs is `required`.
       expect(p).toMatchObject({ kind: "production", sector: "sme",
-        base_version: "1", sector_version: "1" });
+        base_version: "1", sector_version: "1", wps_route: "required" });
       const v = await db.query<{ version: number; digest: string;
         id: string }>("SELECT id, version, digest FROM " +
         "tenant_config_versions WHERE company_id = $1", [COMPANY_A]);
@@ -241,5 +243,29 @@ describe("the guards (2009) and the constraints", () => {
       await fails(db.query(`INSERT INTO memberships (company_id, user_id,
         role, created_at) VALUES ($1, $2, 'GM!', $3)`,
       [COMPANY_A, user, AT]), /memberships_role_check/);
+    });
+
+  it("the salary-file route is a known value and moves only with a pack",
+    async () => {
+      const db = await setup();
+      const route = async () => (await db.query<{ wps_route: string }>(
+        "SELECT wps_route FROM tenant_profile WHERE company_id = $1",
+        [P]))[0]?.wps_route;
+      expect(await route()).toBe("required");
+      await fails(db.query(
+        "UPDATE tenant_profile SET wps_route = 'exempt' WHERE company_id = $1",
+        [P]), /tenant_profile_wps_route|only through an applied pack/);
+      await fails(db.query(
+        "UPDATE tenant_profile SET wps_route = 'excluded' " +
+        "WHERE company_id = $1", [P]), /only through an applied pack/);
+      await db.transaction(async (tx) => {
+        await tx.query(
+          `INSERT INTO tenant_config_versions (id, company_id, version,
+             parent_id, digest, pack, created_at)
+           VALUES ($1, $2, 2, $3, $4, '{}', $5)`, [V2, P, V1, D, AT]);
+        await tx.query("UPDATE tenant_profile SET wps_route = 'unconfirmed' " +
+          "WHERE company_id = $1", [P]);
+      });
+      expect(await route()).toBe("unconfirmed");
     });
 });

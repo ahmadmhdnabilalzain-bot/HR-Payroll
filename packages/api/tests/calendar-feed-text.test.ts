@@ -9,7 +9,8 @@ const L = (id: string, employeeId: string, typeName: string,
   typeName, start, end, status });
 
 const input = (over: Partial<FeedInput>): FeedInput => ({ scope: "my",
-  viewerEmployeeId: ME, leave: [], holidays: [], deadlines: [], ...over });
+  viewerEmployeeId: ME, leave: [], holidays: [], deadlines: [],
+  wpsRoute: "required", ...over });
 const ics = (i: FeedInput) => toIcsFeed("Payroll calendar", feedEvents(i),
   new Date("2026-03-01T08:00:00Z"));
 
@@ -40,6 +41,30 @@ describe("calendar feed text", () => {
     expect(text).toContain("SUMMARY:WPS salary payment due (2026-06)");
     expect(text).toContain("DESCRIPTION:Rule status: verified. See the " +
       "app for the source.");
+  });
+  it("feed_wps_by_route: wps-salary only on required", () => {
+    const deadlines: FeedInput["deadlines"] = [
+      { id: "d1", kind: "wps-salary", dueDate: "2026-07-01",
+        period: { year: 2026, month: 6 }, rule: { status: "verified" } },
+      { id: "d2", kind: "gpssa-contribution", dueDate: "2026-07-15",
+        period: { year: 2026, month: 6 }, rule: { status: "official" } },
+      { id: "d3", kind: "emiratisation-checkpoint", dueDate: "2026-06-30",
+        period: null, rule: { status: "official" } }];
+    const text = (wpsRoute: FeedInput["wpsRoute"]) => ics(input({
+      scope: "company-deadlines", deadlines, wpsRoute }));
+    // Over-hiding guard: `required` shows all three.
+    const all = text("required");
+    expect(all).toContain("SUMMARY:WPS salary payment due (2026-06)");
+    expect(all.match(/BEGIN:VEVENT/g)?.length).toBe(3);
+    // The other two routes show the other two, and no WPS word at all.
+    for (const r of ["excluded", "unconfirmed"] as const) {
+      const t = text(r);
+      expect(t.match(/BEGIN:VEVENT/g)?.length, r).toBe(2);
+      expect(t, r).toContain("SUMMARY:GPSSA contribution due (2026-06)");
+      expect(t, r).toContain("SUMMARY:Emiratisation checkpoint");
+      expect(t, r).not.toMatch(/WPS|wps-salary|Wage Protection|MOHRE/);
+      expect(t, r).not.toContain("d1@payroll");
+    }
   });
   it("feed_format", () => {
     const text = ics(input({ leave: [L("l5", ME,

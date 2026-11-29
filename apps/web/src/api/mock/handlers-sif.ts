@@ -7,8 +7,18 @@ import type { MockSif } from "./seed-types";
 import { buildSif } from "./sif";
 import { newId, record, replace } from "./state";
 
+/**
+ * As the api: the file calls answer only for a tenant whose route is
+ * `required` (404 otherwise, no reason). The neutral salary file calls
+ * have no client method yet, so the mock offers none.
+ */
+function onlyRequired(c: Ctx): void {
+  if (c.s.company.wpsRoute !== "required") throw notFound("salary file");
+}
+
 /** A second call for the same run returns the stored file (Plan 3). */
 function createSif(c: Ctx, runId: string): MockSif {
+  onlyRequired(c);
   const run = findRun(c, runId);
   if (run.status !== "approved") {
     throw new MockFail("RUN_NOT_APPROVED", "sign off the run first");
@@ -30,6 +40,7 @@ function createSif(c: Ctx, runId: string): MockSif {
 }
 
 function findSif(c: Ctx, id: string): MockSif {
+  onlyRequired(c);
   const sif = c.s.sifs.find((x) => x.file.id === id);
   if (sif === undefined) throw notFound("salary file");
   return sif;

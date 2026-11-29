@@ -18,7 +18,8 @@ describe("API_KEY_SCOPES (default deny)", () => {
       "getExpenseClaim"].includes(x));
     for (const id of ["putEmployeeSalary", "putEmployeeBank",
       "getEmployeeBank", "createPayRun", "approvePayRun", "generateSif",
-      "downloadSifFile", "approveLeaveRequest", "rejectLeaveRequest",
+      "generateSalaryFile", "getSalaryFile", "downloadSifFile",
+      "downloadSalaryFile", "approveLeaveRequest", "rejectLeaveRequest",
       "listAuditEvents", ...spine]) expect(ids, id).not.toContain(id);
   });
   it("uses every scope", () => {

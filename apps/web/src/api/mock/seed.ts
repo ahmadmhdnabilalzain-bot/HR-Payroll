@@ -23,6 +23,7 @@ export const COMPANY: Company = {
   id: uid(KIND.company, 1),
   name: "Sample Trading LLC (demo)",
   nameAr: "شركة نموذج التجارية ذ.م.م (تجريبي)",
+  wpsRoute: "required",
   wps: { employerId: "0000000123456", bankRoutingCode: "203320101" },
 };
 
