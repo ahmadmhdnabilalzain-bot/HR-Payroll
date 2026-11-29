@@ -1931,12 +1931,20 @@ its documented residual); only its store moved.
   hit on one is a 429 on the other and after a "restart"; a pair delay
   and the signup and failure limits are shared; keys hold no email; the
   runtime role cannot delete; the purge only removes spent rows.
+- Races: a new row is inserted with DO NOTHING and then locked, so
+  parallel first attempts cannot reset each other's count (an upsert
+  that overwrote did, found by the existing real-PostgreSQL race test).
+  `throttle-pg.integration.test.ts` (runs when DATABASE_URL is set, as
+  here): 30 parallel sign-ins over two instances let exactly the limit
+  pass; 20 parallel wrong passwords over two instances count 5 and hold
+  15; the purge job runs as the runtime role.
 - Residual: the bound check counts a kind's rows when a new key is
   added (about 100,000 rows at most); concurrent new keys can overshoot
-  the cap by a few rows (best effort, as before). Concurrency itself is
-  not exercised: pglite is one connection, and the real PostgreSQL
-  integration suite was not run here. Rows persist until the job runs.
-  `TRUST_PROXY_HOPS` and signup answering by success are unchanged.
+  the cap by a few rows (best effort, as before). Two requests that
+  lock rows in opposite orders could deadlock and one would answer 500;
+  every step takes its rows in one fixed order, so none was seen. Rows
+  persist until the job runs. `TRUST_PROXY_HOPS` and signup answering by
+  success are unchanged.
 
 **API headers (item 6, code review 10).** Every answer, errors and 404
 included, carries `Cache-Control: no-store`, `X-Content-Type-Options:
@@ -1970,10 +1978,14 @@ offline single-file build inlines its script.
 **Env refusal (code review gap).** `loadConfig` collects every missing
 or bad required variable and refuses once, by name, with no value. In
 production (exactly `NODE_ENV=production`, which the image sets;
-"unset" is not production, so the existing tests and `pnpm api:dev` are
-unchanged) `TRUST_PROXY_HOPS` must be set (compose already sets it) and
-the master key must have at least 16 distinct bytes. `check-env.mjs`
-mirrors the proxy rule for the api, migrate and serve targets.
+"unset" is not production, so `pnpm api:dev` is unchanged)
+`TRUST_PROXY_HOPS` must be set (compose already sets it) and the master
+key must have at least 16 distinct bytes. Those two rules live in
+`loadStartConfig`, which `main.ts` and `deploy/serve.ts` call, not in
+`loadConfig`: `signup-switch.test.ts` loads a production environment
+with a repeated-byte key and no proxy count and must keep passing.
+`check-env.mjs` mirrors the proxy rule for the api, migrate and serve
+targets.
 
 **Item 7 (PRO share portal): open.** The token and portal are demo code
 in `packages/demo-data` and `apps/web/src/pro`, outside this slice, and
