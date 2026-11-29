@@ -8,6 +8,7 @@ import { registerPayablesRoutes } from "./routes/payables";
 import type { App } from "./http/context";
 import { registerApprovalRoutes } from "./routes/approvals";
 import { registerLedgerRoutes } from "./routes/ledger";
+import { registerMonthEndRoutes } from "./routes/month-end";
 import { registerExpenseClaimRoutes } from "./routes/expense-claims";
 import { registerExpensePolicyRoutes } from "./routes/expense-policy";
 import { registerExpenseReportRoutes } from "./routes/expense-reports";
@@ -32,6 +33,7 @@ export function registerExpenseApp(app: App, deps: AppDeps,
   registerApprovalRoutes(app, deps, handlers);
   registerLedgerRoutes(app, deps, handlers);
   registerPayablesRoutes(app, deps, handlers);
+  registerMonthEndRoutes(app, deps);
   registerReceiptRoutes(app, deps, claimReceiptViewer);
   registerExpensePolicyRoutes(app, deps);
   registerExpenseClaimRoutes(app, deps, handlers);

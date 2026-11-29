@@ -1,0 +1,18 @@
+/**
+ * Finance slice E: month-end refusals. A refusal names a rule and
+ * never carries an amount, a number or a name.
+ */
+export const MONTH_END_ERROR_STATUS = {
+  MONTH_END_NOT_FOUND: 404,
+  SCHEDULE_NOT_FOUND: 404,
+  MONTH_END_EXISTS: 409,
+  MONTH_END_NOT_WAITING: 409,
+  SCHEDULE_NOT_WAITING: 409,
+  DRY_RUN_STALE: 409,
+  MONTH_END_POSTING_FAILED: 409,
+  MONTH_END_BLOCKED: 422,
+  MONTH_END_ENTITY_SCOPE: 422,
+  MONTH_END_LEAVE_TYPE: 422,
+  PROVISION_NEGATIVE: 422,
+  SCHEDULE_SHAPE: 422,
+} as const;

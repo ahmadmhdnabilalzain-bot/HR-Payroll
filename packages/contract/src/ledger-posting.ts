@@ -193,7 +193,28 @@ export const RULE_TERMS = ["earnings.basic", "earnings.housing-transport",
   "employer.social", "net.file", "net.held", "social.security",
   "deduction.loan", "deduction.fine", "deduction.other",
   "settlement.gratuity", "settlement.leave", "settlement.net",
-  "bill.net", "bill.vat", "bill.gross"] as const;
+  "bill.net", "bill.vat", "bill.gross",
+  // Slice E: provision releases at a settlement, the month-end
+  // movements, the payroll accrual and the expense schedules.
+  "provision.gratuity-held", "provision.leave-held",
+  "settlement.gratuity-short", "settlement.gratuity-over",
+  "settlement.leave-short", "settlement.leave-over",
+  "accrual.gratuity-up", "accrual.gratuity-down",
+  "accrual.leave-up", "accrual.leave-down",
+  "accrual.actuarial-up", "accrual.actuarial-down", "accrual.payroll",
+  "schedule.software", "schedule.medical-insurance",
+  "schedule.vehicle-insurance", "schedule.government-fees",
+  "schedule.professional-fees", "schedule.total"] as const;
+
+/**
+ * The events a rule may be proposed for: the engine's posting events
+ * less the pay-run correction, which has no proposal route yet (an api
+ * test pins both lists).
+ */
+export const RULE_EVENTS = ["pay-run", "final-settlement", "bill",
+  "bill-credit-note", "accrual-run",
+  "accrual-adjustment", "payroll-accrual", "prepayment-release",
+  "expense-accrual"] as const;
 
 /** `coded` is a bill rule line: the account comes with the bill line. */
 export const RuleLineWire = z.object({
@@ -206,8 +227,7 @@ export const RuleLineWire = z.object({
 export const RuleProposalCreate = z.object({
   entityId: Id,
   ruleId: z.string().regex(/^[a-z][a-z0-9-]{1,59}$/),
-  event: z.enum(["pay-run", "final-settlement", "bill",
-    "bill-credit-note"]),
+  event: z.enum(RULE_EVENTS),
   series: z.string().regex(SERIES_SHAPE),
   effectiveFrom: IsoDate,
   lines: z.array(RuleLineWire).min(2).max(40),
