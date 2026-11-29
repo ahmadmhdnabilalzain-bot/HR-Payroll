@@ -57,7 +57,7 @@ types none of them. Status is the pack's own.
 | Overtime premium | 25 percent; night (22:00 to 04:00) 50 percent | DL33_ART19 | official |
 | Rest day | paid weekly rest of at least one day; no more than 2 consecutive rest days worked | DL33_ART21, DL33_ART19 | official; the second is an excerpt of the official PDF, not read in full |
 | Rest day or holiday work | extra day wage plus premium or a day off | DL33_ART19, DL33_ART28 | official; pay mode is an engine convention |
-| Rest between shifts | not in the pack | none | UNVERIFIED. The check is the company's own setting (sample 11 hours), shown as "company setting", never as law. Counsel to confirm whether any rule applies. |
+| Rest between shifts | not in the pack | none | UNVERIFIED. The check is the company's own setting (sample 12 hours), shown as "company setting", never as law. Counsel to confirm whether any rule applies. |
 | Weekly cap | company can set a lower cap than 48 | company | convention |
 | Split shift pay | not in the pack | none | UNVERIFIED. Treated as one working span with an unpaid break; counsel to confirm. |
 | Night shift workers excluded from the night rate | pack flag `shiftWorkersNightExcluded` | DL33_ART19(3) | official (as read by the pack) |
