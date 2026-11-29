@@ -51,6 +51,57 @@ Rules (the owner's, non-negotiable)
 
 ---
 
+## Session history, 26 to 29 Nov 2026 (summary)
+
+Context. The owner (MubinFlow) had a meeting on Fri 27 Nov, 15:00 Dubai, with
+a small Abu Dhabi bank: the HR Manager, GM and IT Manager. The owner presents
+on an Asus Vivobook (Windows, Edge/Chrome); attendees open the link on their
+own iPhones. Laptop first, phone second.
+
+How it went
+1. Early on: score-driven polish (motion, 3D opening, craft), Render hosting
+   questions, and a request for a voice-over promo video (built, then paused).
+2. The owner pushed for speed and for many parallel agents, and asked that
+   the advisor rate motion and visuals too, not only features.
+3. A long owner verdict (27 Nov) listed 24 points: named sign-in people,
+   an HR Home priority board, schedules, in-app chat, a GM view of what each
+   person does today, Operations, org chart and grades (such as 5C), all
+   leave types, letters with fixed signing chains and templates, a
+   competitor study, official PDFs, hiring budget, item pages with history
+   and next steps, and a chairman view. Stake: "I will lose the deal."
+   Recorded in docs/design/2026-11-27-owner-verdict.md and LEDGER.md s.22.
+4. Audits of the live site found 33 to 46 percent of elements dead per role.
+   Root cause: plain rows, numbers and chips with no handler, plus a short
+   inert window after route changes (view transitions, now off) and fade
+   layers that could stall. Fixed with fail-open motion helpers and shared
+   row links.
+5. Scope ruling at 06:10 Dubai: wave 1 (and follow-ups 1b, 1c, 1d) ships
+   today; everything else is the Monday list (LEDGER.md s.23 to 23d).
+6. Wave 1 to 1d were gated and deployed manually. Final live check on 1d
+   (commit 7744898) passed: story, Home links, bell 29/29, Reports 29/29 HR
+   and 31/31 GM, click timing 10/10.
+7. Freeze at 12:00 Dubai on 27 Nov. Afterwards the owner switched accounts;
+   all work was pushed (dev branch plus claude/wip-* branches).
+
+Incidents worth knowing
+- An agent killed other agents' processes: always use unique pid/log names
+  and never kill processes you did not start.
+- A w1c agent applied the shared pdf1 git stash; it was restored, but check
+  the pdf1 branch before relying on it.
+- The item-pages agent was stopped by an API safeguard error and restarted.
+- A time misjudgement caused an early NO-GO; check the clock in Dubai time.
+- Machine load above about 40 causes false test failures: freeze heavy runs
+  during a gate.
+
+Still unverified: real Safari, the real opening film on the Vivobook
+(headless Chromium ends it early), WPS Resolution 340/2026 details,
+competitor-menu claims.
+
+Open owner decisions: sound in the demo (default none), avatar choice, and
+whether new expense claims add to "Waiting for a decision".
+
+---
+
 Read this first. Keep it current: update it in the same commit as any change
 of state. Last updated: 2026-11-26 (demo build: merges, mobile stage and coverage 3 done).
 
