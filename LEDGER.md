@@ -1877,6 +1877,14 @@ before design (24p); flagged for the next advisor check. Migration 2015
   kind and the plain kind makes a new file. It is lazy (on the next
   generate), not inside the route change, which could fail on missing
   settings.
+- Who wrote the account: the request stores the last writer of each
+  corrected account (the actor of its latest `employee.bank.updated`
+  entry; none on record for an older value). That person cannot ask for
+  the correction and cannot sign it off (`SOD_VIOLATION`, no account in the
+  answer), besides the requester not signing their own. Residual: with two
+  owners, a request by one and a write by the other leaves no one to sign,
+  so a third owner is needed; a writer on record is only as good as the
+  audit trail; no database constraint for it.
 - Web: `setWpsRoute` on the client, route map, mock handler and error
   texts (English, and Arabic marked for native review as elsewhere). No
   Setup screen: the app never mounts the API client (review item 2), so a

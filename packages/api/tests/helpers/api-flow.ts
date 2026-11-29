@@ -1,4 +1,7 @@
 import { routeById } from "@payroll/contract";
+import { appendAudit } from "../../src/audit/audit";
+import { withTenant } from "../../src/db/tenant";
+import { saveBank } from "../../src/people/employee-writes";
 import { timeFlow } from "./conformance-time";
 import { base32Decode, totpCode } from "../../src/auth/totp";
 import { channelFlow } from "./api-flow-channels";
@@ -82,6 +85,7 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
     o2.body.user.id);
   const runId = await payroll(hit, owner, owner2, e.body.token, c);
   await salaryFileFlow(ctx, hit, owner, owner2, c);
+  await correctionFlow(ctx, hit, { owner, owner2, c, emp });
   await expenseReports(hit, owner, c, runId);
   await ledgerFlow(hit, led, c, owner, owner2, runId);
   await channelFlow(ctx, hit, { owner, owner2, emp: e.body.token,
@@ -117,6 +121,46 @@ async function salaryFileFlow(ctx: Ctx, hit: Hitter, owner: string,
   const file = await hit("generateSalaryFile", owner, c, { id });
   await hit("getSalaryFile", owner, c, { id: file.body.id });
   await hit("downloadSalaryFile", owner, c, { id: file.body.id });
+}
+
+/**
+ * An account correction needs a run approved with a bad account, which
+ * approval no longer allows: the state of a run approved before the
+ * check is made here as the owner role does (bad account written direct,
+ * draft approved by SQL). Then the four routes run in order: ask, list,
+ * decline, ask again, sign off by a different owner.
+ */
+async function correctionFlow(ctx: Ctx, hit: Hitter, o: { owner: string;
+  owner2: string; c: string; emp: string }) {
+  const BAD = "AE070331234567890123465";
+  await withTenant(ctx.deps.db, { companyId: o.c, userId: null },
+    (tx) => saveBank(tx, ctx.deps, o.c, o.emp,
+      { routingCode: "803320101", iban: BAD }));
+  const run = await hit("createPayRun", o.owner, o.c, {},
+    { period: { year: 2026, month: 6 }, entries: [] },
+    { headers: { "idempotency-key": "june" } });
+  const id = run.body.id as string;
+  await withTenant(ctx.deps.db, { companyId: o.c, userId: null }, (tx) =>
+    tx.query(`UPDATE pay_runs SET status = 'approved', approved_by =
+       gen_random_uuid(), approved_at = now() WHERE id = $1`, [id]));
+  // The fix is written direct, with an audit entry that names no person
+  // (the flow's owner wrote the earlier value and could not sign it).
+  await withTenant(ctx.deps.db, { companyId: o.c, userId: null },
+    async (tx) => {
+      await saveBank(tx, ctx.deps, o.c, o.emp,
+        { routingCode: "803320101", iban: "AE070331234567890123456" });
+      await appendAudit(tx, { companyId: o.c,
+        at: ctx.deps.now().toISOString(), actorUserId: null,
+        action: "employee.bank.updated", entityType: "employee",
+        entityId: o.emp, data: { changed: ["routingCode", "iban"] } });
+    });
+  const asked = await hit("requestAccountCorrection", o.owner, o.c, { id });
+  await hit("listAccountCorrections", o.owner, o.c, { id });
+  await hit("declineAccountCorrection", o.owner2, o.c,
+    { id: asked.body.id });
+  const again = await hit("requestAccountCorrection", o.owner, o.c, { id });
+  await hit("signOffAccountCorrection", o.owner2, o.c,
+    { id: again.body.id });
 }
 
 async function people(hit: Hitter, t: string, c: string) {

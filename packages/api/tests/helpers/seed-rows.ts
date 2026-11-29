@@ -75,6 +75,11 @@ async function seedPay(admin: Db, c: string, emp: string): Promise<void> {
        text_enc, findings_enc, error_count, warning_count, created_by,
        created_at) VALUES ($1, $2, $3, 'seed.SIF', 0, 'x', 'x', 0, 0, $4,
        $5)`, [rowId(c, "b3"), c, run, emp, AT]);
+  await admin.query(
+    `INSERT INTO pay_run_corrections (id, company_id, pay_run_id, status,
+       requested_by, requested_at, details_enc, employee_count,
+       still_blocked) VALUES ($1, $2, $3, 'requested', $4, $5, 'x', 1, 0)`,
+    [rowId(c, "b4"), c, run, emp, AT]);
 }
 
 async function seedTime(admin: Db, c: string, emp: string): Promise<void> {

@@ -52,6 +52,9 @@ CREATE TABLE pay_run_corrections (
   decided_at timestamptz,
   -- Sealed with the company key: { employeeId: { routingCode, iban } }.
   details_enc text NOT NULL,
+  -- Who last wrote each corrected account, from the audit trail: that
+  -- person may neither ask for the correction nor sign it off.
+  written_by jsonb NOT NULL DEFAULT '{}',
   employee_count integer NOT NULL CHECK (employee_count > 0),
   still_blocked integer NOT NULL CHECK (still_blocked >= 0),
   UNIQUE (company_id, id),

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { appendAudit } from "../src/audit/audit";
 import { withTenant } from "../src/db/tenant";
 import { saveBank } from "../src/people/employee-writes";
+import { sealerFor } from "../src/people/employees";
 import {
   addOwner,
   march,
@@ -19,7 +20,7 @@ const GOOD3 = "AE400240043520123456701";
 /** Right shape, wrong check digits. */
 const BAD = "AE070331234567890123465";
 
-type World = Awaited<ReturnType<typeof world>>;
+type World = Awaited<ReturnType<typeof world>> & { runId: string };
 
 /** A company with a March run and the helpers the cases below share. */
 async function world(name: string) {
@@ -31,7 +32,7 @@ async function world(name: string) {
   await as(s.owner, "PATCH", "/v1/company", { wps: WPS });
   const q = <T>(sql: string, args: unknown[] = []) =>
     ctx.deps.db.query<T>(sql, [s.companyId, ...args]);
-  const putBank = (emp: string, iban: string) => as(s.owner, "PUT",
+  const putBank = (emp: string, iban: string, who = s.hr) => as(who, "PUT",
     `/v1/employees/${emp}/bank`, { routingCode: ROUTING, iban });
   const actions = async () => (await q<{ action: string }>(
     "SELECT action FROM audit_events WHERE company_id = $1 ORDER BY seq"))
@@ -42,7 +43,7 @@ async function world(name: string) {
       `/v1/pay-runs/${id}/salary-file`),
     approve: (id: string) => as(owner2, "POST",
       `/v1/pay-runs/${id}/approve`),
-    request: (id: string, who = s.hr) => as(who, "POST",
+    request: (id: string, who = s.owner) => as(who, "POST",
       `/v1/pay-runs/${id}/account-corrections`),
     signOff: (id: string, who = owner2) => as(who, "POST",
       `/v1/account-corrections/${id}/sign-off`),
@@ -72,6 +73,25 @@ async function badIbanRun(name: string) {
     entityType: "pay-run", entityId: run.body.id,
     data: { year: 2026, month: 3 } }));
   return { ...w, runId: run.body.id as string };
+}
+
+/** Stores a file as an older build did: the failed check is a warning. */
+async function storeLegacyFile(w: World): Promise<string> {
+  const id = "00000000-0000-4000-8000-0000000000f9";
+  const sealer = await withTenant(w.ctx.deps.db, { companyId:
+    w.s.companyId, userId: null }, (tx) => sealerFor(tx, w.ctx.deps,
+    w.s.companyId, "sif_files"));
+  const findings = [{ code: "IBAN_CHECKSUM", severity: "warning", line: 3,
+    field: 4, value: "(hidden)", message: "not an IBAN that passes" }];
+  await w.ctx.deps.db.query(
+    `INSERT INTO sif_files (id, company_id, pay_run_id, file_name, total,
+       text_enc, findings_enc, error_count, warning_count, created_by,
+       created_at, bank_drift)
+     VALUES ($1, $2, $3, '0000000123456260331150000.SIF', 0, $4, $5, 0, 1,
+       $6, now(), '[]')`, [id, w.s.companyId, w.runId, sealer.seal(
+      "text_enc", id, "SCR,legacy\n"), sealer.seal("findings_enc", id,
+      JSON.stringify(findings)), w.s.owner.userId]);
+  return id;
 }
 
 const noAccounts = (...texts: string[]) => {
@@ -129,7 +149,7 @@ describe("a run approved with a bad account (the older state)", () => {
       const req = await w.request(w.runId);
       expect(req.status, req.text).toBe(201);
       expect(req.body).toMatchObject({ status: "requested",
-        payRunId: w.runId, requestedBy: w.s.hr.userId, decidedBy: null,
+        payRunId: w.runId, requestedBy: w.s.owner.userId, decidedBy: null,
         employeeIds: [w.s.emp.report], stillBlockedCount: 0 });
       noAccounts(req.text);
       const again = await w.request(w.runId);
@@ -137,16 +157,13 @@ describe("a run approved with a bad account (the older state)", () => {
       // Not signed off yet: still no file.
       expect((await w.sif(w.runId)).status).toBe(422);
 
-      // HR cannot sign off. Decline, and let an owner ask: that owner
-      // cannot sign off their own request, a different owner can.
+      // HR cannot sign off. The owner who asked cannot sign off their own
+      // request either; a different owner can.
       expect((await w.signOff(req.body.id, w.s.hr)).status).toBe(403);
-      expect((await w.decline(req.body.id)).body.status).toBe("declined");
-      const mine = await w.request(w.runId, w.s.owner);
-      expect(mine.status, mine.text).toBe(201);
-      const sod = await w.signOff(mine.body.id, w.s.owner);
+      const sod = await w.signOff(req.body.id, w.s.owner);
       expect(sod.status, sod.text).toBe(403);
       expect(sod.body.error.code).toBe("SOD_VIOLATION");
-      expect((await w.signOff(mine.body.id)).status).toBe(200);
+      expect((await w.signOff(req.body.id)).status).toBe(200);
     });
 
   it("signing off leaves the run, its payslips and the total as they were",
@@ -281,12 +298,62 @@ describe("a run approved with a bad account", () => {
       const w = await badIbanRun("fixlegacy");
       await w.putBank(w.s.emp.report, GOOD2);
       // A file an older build stored with the failed check as a warning.
-      const made = await w.sif(w.runId);
-      expect(made.status).toBe(422);
+      const legacy = await storeLegacyFile(w);
+      const same = await w.sif(w.runId);
+      expect(same.status, same.text).toBe(200);
+      expect(same.body.id).toBe(legacy);
+      expect((await w.download(legacy)).status).toBe(422);
+      // Not a usable file, so a correction may be asked for.
       const req = await w.request(w.runId);
+      expect(req.status, req.text).toBe(201);
       expect((await w.signOff(req.body.id)).status).toBe(200);
-      expect((await w.sif(w.runId)).status).toBe(201);
+      const made = await w.sif(w.runId);
+      expect(made.status, made.text).toBe(201);
+      expect(made.body).toMatchObject({ supersedes: legacy,
+        supersedesWasDownloaded: false, errorCount: 0 });
+      const row = await w.q<{ supersede_reason: string }>(
+        "SELECT supersede_reason FROM sif_files WHERE company_id = $1 " +
+        "AND id = $2", [made.body.id]);
+      expect(row[0]!.supersede_reason).toBe("account-corrected");
+      const note = await w.q<{ data: Record<string, unknown> }>(
+        `SELECT data FROM audit_events WHERE company_id = $1
+         AND action = 'sif.superseded'`);
+      expect(note[0]!.data).toMatchObject({ supersedes: legacy,
+        supersedeReason: "account-corrected", wasDownloaded: false });
+      const old = await w.download(legacy);
+      expect(old.body.error.code).toBe("FILE_SUPERSEDED");
+      expect((await w.download(made.body.id)).status).toBe(200);
     });
+});
+
+describe("the one who wrote the account decides nothing on it", () => {
+  it("cannot ask for the correction", async () => {
+    const w = await badIbanRun("writerask");
+    expect((await w.putBank(w.s.emp.report, GOOD2, w.s.owner)).status)
+      .toBe(200);
+    const r = await w.request(w.runId, w.s.owner);
+    expect(r.status, r.text).toBe(403);
+    expect(r.body.error.code).toBe("SOD_VIOLATION");
+    noAccounts(r.text);
+    expect(await w.q("SELECT 1 FROM pay_run_corrections " +
+      "WHERE company_id = $1")).toHaveLength(0);
+    // Someone else can.
+    expect((await w.request(w.runId, w.s.hr)).status).toBe(201);
+  });
+
+  it("cannot sign it off", async () => {
+    const w = await badIbanRun("writersign");
+    await w.putBank(w.s.emp.report, GOOD2, w.owner2);
+    const req = await w.request(w.runId, w.s.owner);
+    expect(req.status, req.text).toBe(201);
+    const r = await w.signOff(req.body.id, w.owner2);
+    expect(r.status, r.text).toBe(403);
+    expect(r.body.error.code).toBe("SOD_VIOLATION");
+    noAccounts(r.text);
+    expect((await w.sif(w.runId)).status).toBe(422);
+    // With two owners, the one who asked and the one who wrote leave no
+    // one to sign: a third owner is needed (LEDGER 24ac, residual).
+  });
 });
 
 describe("a correction never reaches further than a blocked payee", () => {
