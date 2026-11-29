@@ -303,6 +303,12 @@ import {
   type OpsAction,
   type OpsSlice,
 } from "./intel-ops-state";
+import {
+  IP_INITIAL,
+  reduceIp,
+  type IpAction,
+  type IpSlice,
+} from "./intel-pay-state";
 
 /** manager and employee: the team view and the self view; it: the IT
  * manager (access, connections, the audit chain; no company pay). */
@@ -311,7 +317,7 @@ export type Role = "hr" | "gm" | "manager" | "employee" | "it";
  * "me": the employee's own pages (payslips, documents, leave...). */
 export type Section = "home" | "pay-run" | "people" | "time-off" |
   "reports" | "setup" | "s" | "me" | "item" | "messages" | "it" | "pro" |
-  "doc" | "fleet" | "okr" | "intel";
+  "doc" | "fleet" | "okr" | "intel" | "intel-pay";
 
 export type Verdict = "approve" | "decline";
 
@@ -329,7 +335,7 @@ export interface DemoState
     PoliciesSlice, AsksSlice, TasksSlice, MessagesSlice,
     ExpirySlice, ReconSlice, ItSlice, ProSlice, AppraisalSlice, ShiftsSlice,
     DocsSlice, FleetSlice, RecSlice, OkrSlice, ClockSlice,
-    IntelSlice, GovSlice, OpsSlice {
+    IntelSlice, GovSlice, OpsSlice, IpSlice {
   role: Role;
   /** Someone picked a person on the sign-in screen (demo/sign-in.ts). */
   signedIn: boolean;
@@ -415,6 +421,7 @@ export type Action =
   | IntelAction
   | GovAction
   | OpsAction
+  | IpAction
   | ClockAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
@@ -463,6 +470,7 @@ export const INITIAL: DemoState = {
   ...INTEL_INITIAL,
   ...GOV_INITIAL,
   ...OPS_INITIAL,
+  ...IP_INITIAL,
   ...CLOCK_INITIAL,
   tasksDone: [], notesRead: [],
 };
@@ -750,6 +758,8 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "ops-log":
     case "ops-unlog":
     case "ops-set": return reduceOps(s, a);
+    case "ip-log":
+    case "ip-unlog": return reduceIp(s, a);
     case "clock-consent":
     case "clock-consent-withdraw":
     case "clock-event":

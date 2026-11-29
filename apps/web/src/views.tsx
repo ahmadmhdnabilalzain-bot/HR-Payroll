@@ -7,6 +7,7 @@ import { IntelRouter } from "./intel/IntelRouter";
 import { ItView } from "./it/ItView";
 import { ItemPage } from "./item/ItemPage";
 import { IntelView } from "./intel/people/IntelView";
+import { IntelPayView } from "./intel/pay/IntelPayView";
 import { OkrView } from "./okr/OkrView";
 import { Me } from "./me/Me";
 import { Messages } from "./messages/Messages";
@@ -46,4 +47,5 @@ export const VIEWS: Partial<Record<Section, ComponentType<ViewProps>>> = {
   fleet: FleetView,
   okr: OkrView,
   intel: IntelRouter,
+  "intel-pay": IntelPayView,
 };

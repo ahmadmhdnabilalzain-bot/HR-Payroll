@@ -1923,3 +1923,45 @@ register.md L05 to L16. Demo scene: in-memory, no backend.
 - **Not claimed.** No compliance wording. Push, WhatsApp, SMS, Slack
   and Jira are named seams, not connected. Headline figures unchanged.
 - **Tests.** tests/unit/intel-*.test.ts(x); e2e/intel-ops.spec.ts.
+
+## Pay intelligence (eight ideas)
+
+Spec: `docs/specs/2026-11-29-intel-pay.md`. Section `#/intel-pay/<page>`,
+code in `apps/web/src/intel/pay/`, data and maths in
+`packages/demo-data/src/intel-pay*.ts`. Status: demo scene (LEDGER 24c).
+
+- **State.** One append-only log `ipLog` in the store (as OKRs); every
+  figure is worked out from the seed and the log, an undo takes the
+  entry off, and the audit line holds no amount. The module never writes
+  the pay run: net 933,730.94, gross 938,680.94, file 908,430.94 with
+  25,300.00 held, leaver settlement 191,702.27 and HR's "Waiting for a
+  decision" (4) do not move.
+- **Pages.** `liability` (ticker, forecast, earmark proposal),
+  `wps` (file check with fix proposals), `holdback`, `recurring` and
+  `finding/<id>`, `slider`, `lattice`, `dependants`, `travel`,
+  `settings`. HR and the General manager: all. Employee: own pages
+  under Me. Manager: the lattice, with no pay. Finance officer seat:
+  the ticker and the finder as totals. IT: nothing (the page refuses
+  as well as the shell).
+- **Settings added** (spec section 10): `accrualMethod` (required, no
+  default), `actuarialFigure`, `earmarkProposals` (off), `wpsApplies`
+  (demo: no, a bank), `holdBack` (off; needs plan clause and date),
+  `priceJumpBps`, `renewalLeadDays`, `perDiemDayCount`.
+- **File check wording.** With `wpsApplies` = no the page, its findings
+  and its files say "Bank file check" and use no WPS or SIF wording.
+- **Shared edits** (all additive): `demo/route.ts`, `demo/state.tsx`,
+  `demo/audit-actions.ts`, `views.tsx`, `nav/areas/index.ts`,
+  `nav/seats.ts` (two area ids on `finance_officer`),
+  `setup/home/summary.ts` (one line), `pay/variable/Statement.tsx`,
+  `pay/variable/Commission.tsx` and `me/MyCommission.tsx` (hold-back
+  lines and PDF sections), `packages/demo-data/src/index.ts`,
+  `packages/demo-data/src/wpe-expiry.ts` (dependants into the one
+  feed), `tests/unit/boundaries.test.ts` (one allowlist line),
+  `e2e/leak-routes.json` (regenerated).
+- **Not built.** Module registry `module.ts` (not on this branch); the
+  shared item page (findings have their own page); a "Business travel"
+  value in the shared attendance status; any connector (client
+  payments, bank, travel requests, receipts); a finance ledger.
+- **Tests.** `packages/demo-data/tests/intel-pay-*.test.ts` (figures tie
+  to the engine), `tests/unit/intel-pay.test.ts` (settings, access,
+  headline numbers, audit), `e2e/intel-pay.spec.ts`.

@@ -2,6 +2,7 @@ import { commissionStatus } from "../demo/commission-state";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { useVariableSource } from "../pay/variable/load";
+import { useHoldBackSections } from "../intel/pay/holdback/HoldBackLines";
 import { statementPdf, StatementLines } from "../pay/variable/Statement";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import s from "../pay/pay.module.css";
@@ -16,6 +17,7 @@ export function MyCommission() {
   const { data, state } = useDemo();
   const me = personFor(data, state.role);
   const st = v.commission.statements.find((x) => x.employeeId === me);
+  const hold = useHoldBackSections(st?.employeeId ?? "");
   if (st === undefined) return null;
   const month = state.commissionMonths[v.commission.month];
   const status = commissionStatus(month);
@@ -28,7 +30,8 @@ export function MyCommission() {
           <StatementLines v={v} st={st} label="My commission statement" />
           <p className={s.note}>It joins {v.commission.paidWith}.</p>
           <DownloadDoc menu={false} doc={() => statementPdf(v, st,
-            `Commission statement, ${v.commission.monthText}: ${st.name}`)} />
+            `Commission statement, ${v.commission.monthText}: ${st.name}`,
+            hold)} />
         </>
       ) : (
         <p className={s.muted}>Your statement for {v.commission.monthText}

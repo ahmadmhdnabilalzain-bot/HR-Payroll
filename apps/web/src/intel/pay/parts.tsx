@@ -1,0 +1,106 @@
+import type { ReactNode } from "react";
+import { hrefOf } from "../../demo/route";
+import { formatDate } from "../../i18n/format";
+import { useLocale } from "../../i18n/LocaleProvider";
+import b from "../../ui/button.module.css";
+import { useMaskText } from "../../ui/mask";
+import { PageHead } from "../../ui/templates";
+import { canOpen, type IpPage } from "./access";
+import { useIp } from "./store";
+import s from "./ip.module.css";
+
+/** `#/intel-pay/<page>/<rest...>`. */
+export const ipHref = (...rest: string[]): string =>
+  hrefOf("intel-pay", ...rest);
+
+/** Page names for the hub and the back links. */
+export const PAGE_TITLE: Record<Exclude<IpPage, "finding">, string> = {
+  liability: "Liability ticker", wps: "File check before the bank",
+  holdback: "Commission hold-back", recurring: "Recurring charges",
+  slider: "Compensation slider", lattice: "Career lattice",
+  dependants: "Dependants and allowances", travel: "Business travel",
+  settings: "Pay intelligence settings" };
+
+/** A page that does not exist, or that this person may not open. */
+export function NotAvailable() {
+  return (
+    <section className={s.page} aria-labelledby="ip-na">
+      <PageHead id="ip-na" title="Not available"
+        lede="It may have been removed, or it is not yours to open."
+        back={{ label: "Home", href: hrefOf("home") }} />
+      <p><a className={`${b.btn} ${b.secondary}`} href={hrefOf("home")}>
+        Go to Home</a></p>
+    </section>
+  );
+}
+
+/** Shows the children only to a role that may open the page. */
+export function Guard(p: { page: IpPage; children: ReactNode }) {
+  const { viewer } = useIp();
+  return canOpen(viewer, p.page) ? <>{p.children}</> : <NotAvailable />;
+}
+
+/** A row of figures: a label under each number. */
+export function Strip(p: { items: readonly { label: string;
+  value: ReactNode }[] }) {
+  return (
+    <ul className={s.strip}>
+      {p.items.map((i) => (
+        <li key={i.label} className={s.stat}>
+          <span className={`${s.statValue} tabular`}>{i.value}</span>
+          <span className={s.statLabel}>{i.label}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function Chip(p: { children: ReactNode; title?: string }) {
+  return <span className={s.chip}
+    {...(p.title === undefined ? {} : { title: p.title })}>{p.children}</span>;
+}
+
+/** A calendar day, formatted as the rest of the product does. */
+export function Day(p: { iso: string }) {
+  const { lang } = useLocale();
+  return <>{formatDate(p.iso, lang)}</>;
+}
+
+export function useDay(): (iso: string) => string {
+  const { lang } = useLocale();
+  return (iso) => formatDate(iso, lang);
+}
+
+export function Section(p: { id: string; title: string; lede?: string;
+  children: ReactNode }) {
+  return (
+    <section className={s.section} aria-labelledby={p.id}>
+      <h2 className={s.h2} id={p.id}>{p.title}</h2>
+      {p.lede === undefined ? null : <p className={s.muted}>{p.lede}</p>}
+      {p.children}
+    </section>
+  );
+}
+
+/** Buttons in the product's own vocabulary. */
+export function Btn(p: { kind?: "primary" | "secondary"; label: string;
+  onClick?: () => void; disabled?: boolean; href?: string;
+  title?: string }) {
+  const cls = `${b.btn} ${b[p.kind ?? "secondary"]}`;
+  if (p.href !== undefined) {
+    return <a className={cls} href={p.href}>{p.label}</a>;
+  }
+  return (
+    <button type="button" className={cls} disabled={p.disabled === true}
+      {...(p.onClick === undefined ? {} : { onClick: p.onClick })}
+      {...(p.title === undefined ? {} : { title: p.title })}>{p.label}
+    </button>
+  );
+}
+
+/** The limit sentence every figure of a screen rests on. */
+export function Basis(p: { children: ReactNode }) {
+  const mask = useMaskText();
+  return <p className={s.note}>{typeof p.children === "string"
+    ? mask(p.children) : p.children}</p>;
+}
