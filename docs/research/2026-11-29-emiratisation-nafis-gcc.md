@@ -20,11 +20,18 @@ with a lawyer" flag until counsel clears it. UAE only.
 2. GCC nationals are not Emiratis for counting: u.ae says they are
    "not counted towards those quota". They are treated like UAE
    nationals for MOHRE procedures and insurance coverage. Section 4.
-3. UAE-national pension has two official rate sets, both read today:
-   Law 7/1999 (5% employee, 15% employer less 2.5% government = 12.5%
-   paid by a private employer) and Decree-Law 57/2023 (11% employee,
-   15% employer, government bears 2.5% only under AED 20,000). Which
-   one binds which employee is not stated on the pages read. Section 5.
+3. UAE-national pension: both rate sets are official and the repo
+   pack already holds them as `official`. Law 7/1999: 5% employee, 15%
+   employer less 2.5 points of government support = 12.5% paid by a
+   private employer. Decree-Law 57/2023: 11% employee, 15% employer,
+   government bears 2.5 points only under AED 20,000. The "Not
+   computed" ruling therefore does not rest on the rate: it rests on
+   which fund covers the person. GPSSA (26 Aug 2024) says Emiratis in
+   Abu Dhabi, government and private, are covered by the Abu Dhabi
+   Pension Fund, not GPSSA; DL57 applies to people first employed from
+   31 Oct 2023 in the other emirates; Law 7 stays for people already
+   insured. So the employer's emirate and the person's first-employment
+   date decide the scheme. Section 5.
 4. Emiratisation (50 or more staff): 2 points a year on skilled posts,
    10% by end 2026; MOHRE collects AED 10,000 a month per missing post
    (u.ae, updated 24 Nov 2026). Nothing official was found for 2027.
@@ -37,10 +44,17 @@ with a lawyer" flag until counsel clears it. UAE only.
    Cabinet Resolution 43/2025, which it calls "not read", is now read.
    Section 6.
 
-Could not verify: nafis.gov.ae (host unreachable from this session), so
-all Nafis amounts are search snippets only; Ministerial Resolution
-279/2022 text; any 2027 target; the emirate-level pension funds. See
-section 9.
+Could not verify: nafis.gov.ae (unreachable from this session by three
+tools; allow-listing may not be enough, as two external scrapers also
+failed), so all Nafis amounts are search snippets only; Ministerial
+Resolution 279/2022 text; any 2027 target; the Abu Dhabi Pension Fund's
+own rates. See section 9.
+
+Single-source marks (the task asks for them): GCC nationals not counted
+(U2 only); AED 10,000 a month and the 10% target (U1 only; M1 gives the
+2% growth but no 10% or AED figure); the AED 6,000 counting exclusion
+(M2 only, K2 derives from it); the Law 7 salary base "gross incl. all
+allowances" (G4 only); the Abu Dhabi fund cover (G5 and U3, which agree).
 
 ## 1. Sources and tiers
 
@@ -71,6 +85,10 @@ Tier 3 = reputable secondary. Retrieval 2026-11-29.
   7 Jul 2025
 - G4; Source: GPSSA news, contribution account salary; Tier: 2; Page date: 23
   Feb 2025
+- G5; Source: GPSSA news, DL57 published (who is covered); Tier: 2; Page
+  date: 26 Aug 2024
+- U3; Source: u.ae, Pensions and social security for UAE citizens; Tier: 2;
+  Page date: upd. 14 Oct 2026
 - CB; Source: CBUAE Rulebook, C 6/2025 (read in full); Tier: 1; Page date: in
   force 14/10/2025
 - K1; Source: KPMG GMS Flash Alert 2025-138; Tier: 3; Page date: 25 Jul 2025
@@ -152,8 +170,8 @@ counting exclusions. They do not give a single list of counting tests.
   3. CB Art 4.1 (banks and insurers): fictitious nationals "will not be
      counted".
   4. U2: GCC nationals are "not counted towards those quota".
-- CORRECTION to earlier repo notes: 2026-11-25-gpssa-emiratisation-nafis
-  .md and the intelligence-rules note treat permit, WPS payment and
+- Earlier repo notes (2026-11-25-gpssa-emiratisation-nafis.md and the
+  intelligence-rules note) treat permit, WPS payment and
   pension registration as three counting tests. The primary texts read
   today state them as employer obligations (R663 Art 5), with penalties
   for breach (R663 Art 7 refers to the Labour Law and Cabinet decisions).
@@ -320,13 +338,13 @@ incentives" (no detail).
   considered as (15%) of the subscription calculation salary for
   Nationals of the GCC Countries working in the private sector in the
   State, or in accordance with the share in effect in those countries,
-  whichever is less." Dated 10 June 2024, in force the day after
-  publication (publication date not seen).
+  whichever is less." Issued 10 June 2024; the uaelegislation.gov.ae landing
+  page gives effective date 29 Jun 2024, gazette no. 778 of 28 Jun 2024.
 - Home-country rates: G1 lists, per country, employer/employee share and
   salary base (page "Last Updated 08/04/2025"; retrieved today, so later
   changes may be missing). Private sector rows, latest as printed:
-  Bahrain 14% / 7% (Jan 2025), rising 1 point a year to 17% / 7% (Jan
-  2028); Oman 11% / 7.5% on total salary (from 1 Jan 2024); Saudi
+  Bahrain 15% / 7% (from Jan 2026), rising 1 point a year to 17% / 7%
+  (Jan 2028); Oman 11% / 7.5% on total salary (from 1 Jan 2024); Saudi
   Arabia 9% / 9% on basic plus housing plus commission; Kuwait 11% / 7.5%
   (plus 2.5% employee addition, capped at KD 1,500); Qatar 14% / 7%
   (from 3 Jan 2023, basic plus social plus housing up to QR 6,000).
@@ -372,7 +390,9 @@ incentives" (no detail).
   FOUND.
 - Derived, not sourced: from Jan 2027 Bahrain's private employer share
   (16%) would exceed 15%, so on C64 the Bahraini bears the difference.
-  That is arithmetic on two sources, to be checked by counsel.
+  If the cap were 12.5% (after government support), it would already
+  bite today for Bahrain (15%) and Qatar (14%). That is arithmetic on
+  two sources, to be checked by counsel.
 - Which salary base the cap is applied to: C64 says "subscription
   calculation salary"; the GCC home-country bases differ (G1).
 - Insurance for GCC nationals under DL33 (Art 51(1) sends "nationals" to
@@ -384,16 +404,18 @@ incentives" (no detail).
 The engine refuses a GCC national in two places: `refuseGccNational`
 in `packages/engine/src/gratuity.ts` (settlement) and
 `packages/engine/src/payroll/gpssa.ts`, called from `payslip.ts` line 125
-(the whole payslip, not only pension). Message: "GCC national gratuity is
-not supported yet: no sourced rule exists for GCC nationals". The API
-turns it into a `refused` settlement (`packages/api/src/exits/
-settlement.ts`). The pack param `gpssaGccNationalContribution` is
-`UNSOURCED`. After this note the pension part is sourced; the gratuity
-part is not. Suggested split (design only, no code edited): lift the
-payslip refusal and compute the UAE employer share as
-`min(home employer share, cap)` with the employee paying the rest; keep
-the gratuity refusal for periods after registration, with a message that
-names section 4.2.
+(the whole payslip, not only pension). The gratuity message reads "GCC
+national gratuity is not supported yet: no sourced rule exists for GCC
+nationals"; the payslip refusal in `gpssa.ts` ends "supported: no
+sourced rule exists" (start of its text not seen). The API
+turns it into a `refused` settlement (
+`packages/api/src/exits/settlement.ts`). The pack param
+`gpssaGccNationalContribution` is `UNSOURCED`. After this note the pension part
+is sourced; the gratuity part is not. Suggested split (design only, no code
+edited): lift the payslip refusal and compute the UAE employer share as
+`min(home employer share, cap)` with the employee paying the rest; keep the
+gratuity refusal for periods after registration, with a message that names
+section 4.2.
 
 ## 5. UAE-national pension (GPSSA)
 
@@ -428,8 +450,8 @@ names section 4.2.
 
 - Employee share; Law 7/1999: 5%; DL57/2023: 11%
 - Employer share (gross); Law 7/1999: 15%; DL57/2023: 15%
-- Government support; Law 7/1999: 2.5% of the 15%; DL57/2023: 2.5%, only if
-  salary < AED 20,000
+- Government support; Law 7/1999: 2.5 points of the 15%; DL57/2023: 2.5 points,
+  only if salary < AED 20,000
 - Private employer pays; Law 7/1999: 12.5%; DL57/2023: 12.5% under 20,000, else
   15%
 - Salary base; Law 7/1999: gross incl. all allowances (G4); DL57/2023: "salary
@@ -442,30 +464,47 @@ The 12.5% = 15% less 2.5% reading is consistent with the pack.
 
 ### 5.3 Not sourced / still open
 
-- Which law covers which employee: G4 says "as per Federal Law No. 7 of
-  1999 and Federal Law No. 57 of 2023" without a cut-off. The 31 Oct 2023
-  split is in DL57 Art 2(2) and 38(5) per the 26 Nov note; transition
-  rules for people employed on 31 Oct 2023: NOT FOUND.
+- Which law covers which employee (now sourced, G5 read in full): DL57
+  "applies to all Emiratis employed for the first time from 31st October
+  2023 in federal, government or private sector entities located in
+  Dubai, Ajman, Ras Al Khaimah, Fujairah and Um Al Quwain, as well as for
+  private sector employees in Sharjah". Someone already insured under
+  Law 7 who joins a new employer after that date "will continue to be
+  covered by ... Law No. (7) of 1999", also pensioners and gratuity
+  recipients who return. U3 repeats it: Law 7 covers "the private sector
+  in all emirates except Abu Dhabi". Both are tier 2.
 - DL57 salary base: G4's DL57 sentence names basic, cost-of-living,
   children and housing allowances up to AED 100,000, which reads like the
   government-sector definition; for the private sector it says only "the
   salary determined in the employment contract". Whether that is basic or
   gross: still open (the earlier note's finding stands).
 - The owner's "Not computed" ruling (run-payslip.ts comment): "a separate
-  emirate-level pension fund may cover UAE nationals". Emirate-level funds
-  were not researched here. G4 and DL57 define the private employer as
-  covered by GPSSA; whether any private employer reports to an emirate
-  fund instead: NOT FOUND.
+  emirate-level pension fund may cover UAE nationals". Confirmed in
+  part: G5: "Emirati employees in Abu Dhabi who work in the government and
+  private sector are covered by the Abu Dhabi Pension Fund, while the
+  Sharjah Social Security Fund covers government employees in Sharjah."
+  U3 says the Abu Dhabi fund's 2023 law sets "26 per cent" (11% newly
+  insured, 15% employer) with a deductible-salary cap of AED 100,000,
+  and "Deduction percentages of those insured before the 2023 law ...
+  will not be affected" (the earlier rate is not stated). The Abu Dhabi
+  fund's own pages, its employer rate for earlier-insured staff and any
+  government support there: NOT FOUND (not opened). So a UAE-national
+  rule needs the field "emirate of the employing establishment" and a
+  scheme per person; Abu Dhabi establishments cannot use the GPSSA
+  pack.
 - The data-quality caution: G4 and DL57 differ on the 2.5% threshold, and
   U1 (Law 7 only) shows the figure after support (12.5%) while G4 shows
   gross (15%) plus support. Same facts, different presentation.
 - Any later Cabinet decision cancelling or amending the 2.5% support
   (DL57 Art 4(1) allows it): none found, none searched for.
 
-Verdict for the owner: the rate is now sourced from the regulator itself
-for both laws. Switching "Not computed" off is a product decision that
-also needs the cohort rule and the base question above, with a lawyer
-flag.
+Verdict for the owner: GPSSA's rates are sourced from the regulator
+itself for both laws, and the cohort rule is now sourced. The rate is
+therefore not what keeps the app at "Not computed"; the unconfirmed fund
+(Abu Dhabi Pension Fund versus GPSSA) is. For a non-Abu Dhabi private
+employer the GPSSA numbers can be shown, subject to the base question
+and a lawyer flag; for an Abu Dhabi employer only the 11% / 15% / 26%
+headline of U3 is sourced and the rest is NOT FOUND.
 
 ## 6. What the repo already has, and what is missing
 
@@ -511,8 +550,13 @@ Missing or out of date:
 9. `docs/legal/register.md` has no row for Emiratisation counting, GCC
    pension, UAE-national pension rates or Nafis duties; add rows from
    this note after review.
-10. The two earlier notes wrongly present permit, WPS and pension
-    registration as counting tests (2.3).
+10. The two earlier notes present permit, WPS and pension registration
+    as counting tests; this note found them stated as employer duties and
+    could not confirm them as count filters (MD 279/2022 unread). Treat
+    the earlier statement as unconfirmed. For "hire N more" show two
+    counts side by side: the plain count (all Emiratis meeting the wage
+    rule) and a strict count (also permit valid, WPS paid, pension
+    registered); which one MOHRE uses is not known.
 
 ## 7. Data to record, with the line that justifies it
 
@@ -550,6 +594,10 @@ Per employee:
 
 Per company:
 
+- emirate of the employing establishment (pension fund; Abu Dhabi uses its own
+  fund); Source: G5, U3
+- emirate of the employing establishment; Why: Abu Dhabi staff are under the
+  Abu Dhabi Pension Fund, others under GPSSA; Source: G5; U3
 - regulator regime: MOHRE or CBUAE (licence type); Why: different rules; Source
   line: CB scope; U1
 - head-count band and the date it was taken; Why: 50+ versus 20 to 49; Source
@@ -574,8 +622,9 @@ Per company:
 
 Shape follows `RuleParam` (value, status, source) in the engine plus the
 extra columns this task asks for. Status words: official, secondary,
-convention, unsourced. Every row carries "verify with a lawyer: yes" until
-counsel clears it; the flag is a column, not a status.
+convention, unsourced. Every parameter below also carries `lawyerVerify = true`
+until counsel clears it; the flag is stored per parameter, not repeated on each
+line.
 
 - emirati.band50.stepBps; Value: 200 a year; Source: U1, M1; Effective: to
   2026-12-31; Status: official
@@ -589,8 +638,13 @@ counsel clears it; the flag is a column, not a status.
   not found; Effective: n/a; Status: unsourced
 - emirati.band20.minHeadcount, maxHeadcount; Value: 20, 49; Source: U1, R455;
   Effective: 2024; Status: official
-- emirati.band20.targetCount; Value: 1 (2024), 2 (2025), hold (2026); Source:
+- emirati.band20.appointments; Value: at least one national appointed in
+  2024 and "another" in 2025, then maintain the total from 2026; counted as
+  increments on a baseline Emirati count taken at the start of 2024; Source:
   R455 Art 1(2); U1; Effective: 2024 to 2026; Status: official
+- emirati.band20.incrementOrAbsolute; Value: whether "another" means a second
+  person in total or one more than the baseline; Source: not found;
+  Status: unsourced (lawyer flag)
 - emirati.band20.activities; Value: 14 listed, annex ISIC list; Source: R455
   annex; Effective: 2023-07-10; Status: official
 - emirati.band20.notified; Value: typed per company; Source: R455 Art 1(3);
@@ -612,9 +666,11 @@ counsel clears it; the flag is a column, not a status.
 - emirati.contribution.formula; Value: gap x months; Source: MD 279/2022;
   Effective: n/a; Status: unsourced (convention in code)
 - emirati.circumvention.finesFils; Value: 10000000, 30000000, 50000000; Source:
-  C43 Art 2 row 9; Effective: 2025-04-17; Status: official
+  C43 Art 2 row 9; Effective: day after gazette (C43 gazette date not read);
+  Status: official
 - emirati.circumvention.baselineRule; Value: target set on pre-circumvention
-  status; Source: C43 Art 6(8); Effective: 2025-04-17; Status: official
+  status; Source: C43 Art 6(8); Effective: day after gazette (C43 gazette date
+  not read); Status: official
 - cbuae.sectorTarget.bank; Value: 4500; Source: CBUAE release 2026-04-22
   (earlier note); Effective: to 2026-12-31; Status: official
 - cbuae.sectorTarget.insurer; Value: 3000; Source: same; Effective: to
@@ -626,7 +682,7 @@ counsel clears it; the flag is a column, not a status.
 - cbuae.bindingInstrument; Value: Cabinet Res 47/5 of 2022; Source: CB intro,
   unread; Effective: n/a; Status: unsourced
 - gcc.employerShareCapBps; Value: 1500, or home share if lower; Source: C64 Art
-  2; Effective: 2024-06-11; Status: official
+  2; Effective: 2024-06-29 (landing page of C64); Status: official
 - gcc.employerShareCapNetOfSupport; Value: 15% or 12.5%; Source: not found;
   Effective: n/a; Status: unsourced
 - gcc.homeSchemes[country]; Value: rates and bases, dated rows; Source: G1;
@@ -647,17 +703,28 @@ counsel clears it; the flag is a column, not a status.
   force; Status: official
 - gpssa.dl57.base; Value: per employment contract; Source: G4; Effective: in
   force; Status: official, ambiguous
-- gpssa.cohortRule; Value: who is under which law; Source: not found; Effective:
-  n/a; Status: unsourced
+- gpssa.cohortRule; Value: DL57 for Emiratis first employed from 2023-10-31 in
+  Dubai, Ajman, RAK, Fujairah, UAQ and private-sector Sharjah; Law 7 for
+  people already insured; Abu Dhabi establishments: Abu Dhabi Pension Fund;
+  Source: G5, U3; Effective: 2023-10-31; Status: official (tier 2)
+- pension.abuDhabi.employeeBps, employerBps; Value: 1100, 1500 for newly
+  insured; earlier-insured rate not found; Source: U3; Effective: 2023 law;
+  Status: official (tier 2, summary only)
 
 "Hire N more": n = ceil((t x base - nationals x 10000) / (10000 - t)),
 with t in basis points, as `hiresToTarget` already does for the 50+ band,
 once the base (skilled posts or all staff) is confirmed. For the 20 to 49
-band: n = target count - Emirati count held, floor at 0.
+band: R455 speaks of appointments ("at least one ... in 2024 and another
+in 2025", U1: "one additional"), so record the baseline count and each
+appointment date, and compute n = appointments required for the year -
+appointments made, floor at 0. Whether this is incremental or an absolute
+count of nationals is a lawyer flag.
 
 ## 9. What could not be verified
 
-- nafis.gov.ae: unreachable from this session (DNS and tunnel errors);
+- nafis.gov.ae: unreachable from this session (DNS and tunnel errors
+  from three tools; two external scrapers also failed, so allow-listing
+  alone may not fix it);
   amounts, eligibility and employer claims are snippet-only.
 - Ministerial Resolution 279/2022 (counting, contribution mechanics): no
   working link; Cabinet Resolution 33/5 of 2023, 1/7m of 2021, 95/2022
@@ -667,9 +734,13 @@ band: n = target count - Emirati count held, floor at 0.
 - Any target for 2027 or later for the private sector.
 - DL57 and Law 7 article texts and the CBUAE 22 April 2026 release were
   not re-opened today; they come from earlier repo notes.
+- The gazette date of Cabinet Resolution 43/2025 (a search snippet showed
+  about 29 to 30 April 2025; entry into force is the day after
+  publication per Art 8; page not opened in full).
 - Cabinet Resolutions 18/2007, 72/5/2007 and 292/2015 (Arabic only, not
   read); the GCC gratuity rule after registration; emirate-level pension
   funds; whether the Arabic text differs from the English pages.
 - Whether a missed percentage carries any consequence for a bank or
   insurer under CBUAE rules, and which regime binds the bank client.
+
 
