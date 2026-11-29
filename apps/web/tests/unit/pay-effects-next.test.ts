@@ -25,7 +25,7 @@ const nameOf = (x: string): string => d.people.person(x)?.name.en ?? x;
 
 /** People paid in the next run, with no special case in their pay. */
 const payable = d.people.people().map((p) => p.id).filter((x) =>
-  fx.nextRun(fxItems({ ...INITIAL, bonusRuns: [] }, fx.ctx).concat([{
+  fx.nextRun(fxItems(INITIAL, fx.ctx).concat([{
     id: "probe", kind: "claim", employeeId: x, label: "", amount: fils(1n),
     direction: "pay", wage: false, months: null, principal: null,
     href: "" }])).people[0]?.paid === true).slice(0, 4);
@@ -180,7 +180,7 @@ describe("corrections, bonus, loans and fines in the next run", () => {
     expect(itemsOf(bank)).toEqual([]);
   });
 
-  it("a signed-off bonus run adds each person's net", () => {
+  it("a signed-off bonus run adds nothing: it is an Other payment", () => {
     const rows = fx.ctx.bonusRows.slice(0, 2);
     const run = { id: "bonus-run-1", planId: "p", label: "Q3", scope:
       "all" as const, ids: rows.map((r) => r.employeeId),
@@ -191,9 +191,10 @@ describe("corrections, bonus, loans and fines in the next run", () => {
     totals: { count: 2, gross: fils(0n), net: fils(0n) } };
     const s: DemoState = { ...INITIAL, bonusRuns: [run] };
     const n = fx.nextRun(itemsOf(s));
+    expect(itemsOf(s)).toEqual([]);
     for (const r of rows) {
       const p = n.people.find((q) => q.employeeId === r.employeeId)!;
-      expect(p.net - p.baseNet).toBe(r.net);
+      expect(p.net - p.baseNet).toBe(0n);
     }
   });
 
