@@ -1331,3 +1331,41 @@ continuous GPS; vehicle GPS by connector); calendar focus protection and
 meeting costs (calendar connector; rates from grade bands).
 Order: ranked by the daily-work map (agent running); this list adds breadth,
 not priority. Every item needs spec, legal check and data note before done.
+
+### 24j. Fourth list of ideas (owner, 29 Nov): rulings
+
+Build on internal data: client-site credential passport (a worker is cleared
+for a site only while their ID, licence, medical and safety documents are in
+date; dispatch blocked or warned from the one expiry feed); ghost-employee and
+payroll-fraud detector (duplicate IBANs, phone numbers, Emirates ID numbers
+and creation patterns across the company; payroll IBAN changes shown for
+review, a bank-relevant control); step-up approval for payroll IBAN changes
+and urgent bonus requests (maker-checker plus an out-of-band confirmation on
+the approver's own device; passkeys or WebAuthn need the real backend, so the
+demo shows the flow only); compensation slider (swap cash for leave,
+allowances or benefits with total cost-to-company shown unchanged and the
+effect on basic salary, gratuity and the contract shown first; a change is a
+proposal that needs the employee's written agreement and sign-off, since
+contract terms may not be changed one-sidedly); corporate-tax disallowed
+expense flags in the finance ledger (rulebook: fines not deductible,
+entertainment and others as read; flags, never advice); equity, phantom-share
+and profit-share visualiser (values from figures the finance team enters or
+the ledger; no valuation is invented); fines and Salik reconciler (inside the
+fleet module; recovery from pay stays a proposal, and the labour-law limits on
+wage deductions are checked first); housing and bed-space optimiser (an
+accommodation module for companies that provide housing; lease and utility
+dates in the expiry feed; municipal limits as company-entered rules);
+alumni and boomerang rehire list (consent at exit, no scraping of social
+networks; alerts from what the alumnus chose to share); absence shield
+inside the company (reassign tasks and brief the backup; support-desk
+connectors later); sales quota balancer as a proposal for the sales head with
+its basis shown (not automatic).
+Not as written: meeting transcripts scanned into performance reviews (recording
+and profiling need consent and a PDPL check; an opt-in action-item capture
+from notes people write themselves is allowed); communication-pattern
+profiling for squads and disengagement signals from peer recognition or poll
+participation (profiling; only HR-owned data and explicit survey results);
+a bot that logs in to ICP, GDRFA, MOHRE or free-zone portals (their terms and
+logins are the PRO's; the product prepares the full case package and checklist,
+the PRO files it).
+Every item needs spec, legal check and data note before done.
