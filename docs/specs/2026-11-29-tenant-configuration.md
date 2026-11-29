@@ -599,8 +599,8 @@ and stay.
 Sense E and P are the same word in the bank demo and different words for
 every other client. By this reading of the top files E is a few dozen
 occurrences and P is a few hundred; the rest of the 628 `bank` hits
-(all packages) are G, comments or the `BANKS` fixture list (`D/wpf-signing.ts` 330 to 335,
-which includes "Zarqan Demo Bank" as a letter addressee and must drop
+(all packages) are G, comments or the `BANKS` fixture list
+(`D/wpf-signing.ts` 330 to 335), which includes "Zarqan Demo Bank" as a letter addressee and must drop
 it for any tenant that is that bank).
 
 ### 5.4 Audit table: client name, locations, bank vocabulary
