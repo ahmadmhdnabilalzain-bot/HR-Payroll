@@ -25,7 +25,7 @@ export const CASH_ACCOUNT = "1010";
 export const EXPENSE_ACCOUNTS: readonly Account[] = [
   { code: "5410", en: "Visa and ID costs", ar: "تكاليف التأشيرات والهوية" },
   { code: "5430", en: "Training", ar: "التدريب" },
-  { code: "6110", en: "IT equipment expensed",
+  { code: "6110", en: "Computer equipment expensed",
     ar: "معدات تقنية المعلومات المحملة على المصروف" },
   { code: "6120", en: "Software", ar: "البرمجيات" },
   { code: "6210", en: "Fuel", ar: "الوقود" },

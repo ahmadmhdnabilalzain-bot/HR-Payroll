@@ -3,7 +3,7 @@
   "accounts": [
     {
       "code": "1010",
-      "name": "Bank",
+      "name": "Cash account",
       "nameAr": "البنك",
       "nameArReviewed": false,
       "type": "asset",
@@ -183,7 +183,7 @@
     },
     {
       "code": "1210",
-      "name": "IT equipment, cost",
+      "name": "Computer equipment, cost",
       "nameAr": "معدات تقنية المعلومات، التكلفة",
       "nameArReviewed": false,
       "type": "asset",
@@ -202,7 +202,7 @@
     },
     {
       "code": "1215",
-      "name": "IT equipment, accumulated depreciation",
+      "name": "Computer equipment, accumulated depreciation",
       "nameAr": "معدات تقنية المعلومات، مجمع الإهلاك",
       "nameArReviewed": false,
       "type": "asset",
@@ -388,7 +388,7 @@
     },
     {
       "code": "2110",
-      "name": "Salaries payable, salary file",
+      "name": "Salaries payable, pay file",
       "nameAr": "رواتب مستحقة، ملف الرواتب",
       "nameArReviewed": false,
       "type": "liability",
@@ -576,7 +576,7 @@
     },
     {
       "code": "2330",
-      "name": "VAT payable to the FTA",
+      "name": "Net VAT payable to the FTA",
       "nameAr": "ضريبة القيمة المضافة المستحقة للهيئة",
       "nameArReviewed": false,
       "type": "liability",
@@ -911,6 +911,25 @@
       "wrongSide": "show"
     },
     {
+      "code": "5330",
+      "name": "Medical, paid by staff",
+      "nameAr": "تكاليف طبية يدفعها الموظفون",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
       "code": "5410",
       "name": "Visa and ID costs",
       "nameAr": "تكاليف التأشيرات والهوية",
@@ -969,7 +988,7 @@
     },
     {
       "code": "6110",
-      "name": "IT equipment expensed",
+      "name": "Computer equipment expensed",
       "nameAr": "معدات تقنية المعلومات المحملة على المصروف",
       "nameArReviewed": false,
       "type": "expense",
@@ -1120,8 +1139,46 @@
       "wrongSide": "show"
     },
     {
+      "code": "6250",
+      "name": "Parking",
+      "nameAr": "مواقف السيارات",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6260",
+      "name": "Mileage allowance",
+      "nameAr": "بدل المسافة",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
       "code": "6310",
-      "name": "Bank charges",
+      "name": "Account charges",
       "nameAr": "الرسوم البنكية",
       "nameArReviewed": false,
       "type": "expense",
@@ -1191,6 +1248,234 @@
       ],
       "profile": null,
       "ctTag": "entertainment-partial",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6520",
+      "name": "Gifts to non-staff",
+      "nameAr": "الهدايا لغير الموظفين",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "entertainment-partial",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6530",
+      "name": "Staff welfare and events",
+      "nameAr": "رعاية الموظفين وفعالياتهم",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6540",
+      "name": "Memberships and licences",
+      "nameAr": "العضويات والتراخيص",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6550",
+      "name": "Postage and courier",
+      "nameAr": "البريد والشحن",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6610",
+      "name": "Business travel, flights",
+      "nameAr": "سفر العمل، الطيران",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6620",
+      "name": "Business travel, hotels",
+      "nameAr": "سفر العمل، الفنادق",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6630",
+      "name": "Local transport and taxis",
+      "nameAr": "النقل المحلي وسيارات الأجرة",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6640",
+      "name": "Meals and subsistence",
+      "nameAr": "الوجبات والإعاشة",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6650",
+      "name": "Per diem allowances",
+      "nameAr": "بدلات السفر اليومية",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6660",
+      "name": "Telephone and internet",
+      "nameAr": "الهاتف والإنترنت",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6670",
+      "name": "Office supplies",
+      "nameAr": "مستلزمات المكاتب",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6690",
+      "name": "Other claims, for review",
+      "nameAr": "مطالبات أخرى قيد المراجعة",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
       "defaultTaxCode": null,
       "presentation": {},
       "wrongSide": "show"
