@@ -49,6 +49,8 @@ export interface VatDocumentResult extends Proposed {
   vatImport: LedgerFils;
   /** Net plus the tax shown on the document. */
   gross: LedgerFils;
+  /** Credit or additional notes already applied to reach this state. */
+  notesApplied: number;
 }
 
 const invalid = (code: string, message: string, id: string): never => {
@@ -154,7 +156,7 @@ function assemble(lines: readonly VatLineInput[],
     groups, netTotal, vatCharged,
     vatSelfAssessed: sumOf(groups, "reverse-charge"),
     vatImport: sumOf(groups, "import"),
-    gross: ledgerAdd(netTotal, vatCharged),
+    gross: ledgerAdd(netTotal, vatCharged), notesApplied: 0,
     unverified: flagsOf(codes),
   };
 }

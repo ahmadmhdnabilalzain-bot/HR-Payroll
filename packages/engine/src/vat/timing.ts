@@ -112,8 +112,12 @@ export function issueDeadline(
     }
     deadline = addDays(input.summaryMonthEnd, monthDays);
   }
+  const codes: UnverifiedCode[] = [];
+  if (input.eInvoice) codes.push("ISSUE_DEADLINE_CONFLICT");
+  // Simplified and summary invoices rest on ER 59 from the older PDF.
+  if (input.kind !== "tax-invoice") codes.push("TEXT_VERSION_ER59_60");
   return { status: "proposed", deadline, kind: input.kind,
-    unverified: flagsOf(input.eInvoice ? ["ISSUE_DEADLINE_CONFLICT"] : []) };
+    unverified: flagsOf(codes) };
 }
 
 /** True when the deadline has passed on `asOf`. */

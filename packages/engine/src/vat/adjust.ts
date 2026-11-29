@@ -107,24 +107,25 @@ function classify(diffs: readonly LedgerFils[]): AdjustmentKind {
  * the difference is the document tax of the base minus that of the
  * corrected value, per treatment group, so a chain of notes adds to
  * the whole change exactly and a full credit negates the invoice line
- * by line. `priorNotes` counts the notes already issued on the
- * invoice; a later note starts from the value they left (portal text
- * of ER 60(1)(e)).
+ * by line. A later note starts from the value the earlier ones left,
+ * which `base.notesApplied` records, so the chain flag cannot be lost
+ * (portal text of ER 60(1)(e)).
  */
 export function adjustDocument(
   base: VatDocumentResult,
   correctedNets: Readonly<Record<string, LedgerFils>>,
   rates: VatRates,
-  priorNotes = 0,
 ): Adjustment {
   checkBase(base);
   checkIds(base, correctedNets);
-  const corrected = computeDocumentVat(base.lines.map((l) => ({
+  const fresh = computeDocumentVat(base.lines.map((l) => ({
     id: l.id, treatment: l.treatment, net: correctedNet(l, correctedNets),
   })), rates);
   const netDiff = new Map<string, LedgerFils>(base.lines.map((l, i) =>
-    [l.id, ledgerSub(corrected.lines[i]!.net, l.net)]));
+    [l.id, ledgerSub(fresh.lines[i]!.net, l.net)]));
   const kind = classify([...netDiff.values()]);
+  const corrected = { ...fresh, notesApplied: base.notesApplied +
+    (kind === "none" ? 0 : 1) };
   const vatDiff = new Map<string, LedgerFils>();
   for (const g of base.groups) {
     const after = corrected.groups.find((c) => c.treatment === g.treatment);
@@ -138,7 +139,7 @@ export function adjustDocument(
   const lines = base.lines.map((l) => ({ id: l.id, net: netDiff.get(l.id)!,
     vat: vatDiff.get(l.id)!, treatment: l.treatment }));
   const codes: UnverifiedCode[] = corrected.unverified.map((u) => u.code);
-  if (priorNotes > 0) codes.push("CREDIT_NOTE_CHAIN_TEXT_PORTAL_ONLY");
+  if (base.notesApplied > 0) codes.push("CREDIT_NOTE_CHAIN_TEXT_PORTAL_ONLY");
   return {
     status: "proposed", kind, corrected, lines,
     valueOnInvoice: base.netTotal, correctValue: corrected.netTotal,

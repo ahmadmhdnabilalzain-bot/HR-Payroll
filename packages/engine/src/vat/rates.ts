@@ -3,7 +3,6 @@ import type { RulePack, RuleStatus } from "../rules/types";
 import { VAT_PACKS } from "../rules/vat-pack";
 import { intParam, modeParam } from "../tax/params";
 import type { RoundingMode } from "../money";
-import { VAT_LEDGER_PACKS } from "./pack";
 import { flagsOf, type Unverified, type UnverifiedCode } from "./unverified";
 
 /**
@@ -40,5 +39,3 @@ export function vatRatesOn(
   const mode = modeParam(pack, "vatRounding");
   return makeRates(rate.v, mode.v, rate.rule.status, mode.rule.status);
 }
-
-export { VAT_LEDGER_PACKS };

@@ -54,7 +54,7 @@ export interface LedgerBoxFigure {
 
 export type LedgerVat201ProblemCode =
   | "EMIRATE_REQUIRED" | "INPUT_TAX_UNDECIDED" | "DECIDED_EXCEEDS_VAT"
-  | "VAT_ON_NON_STANDARD" | "TREATMENT_DIRECTION_INVALID"
+  | "DECIDED_ON_UNTAXED" | "VAT_ON_NON_STANDARD" | "TREATMENT_DIRECTION_INVALID"
   | "FTA_BOX_NOT_ENTERED";
 
 export interface LedgerVat201Problem {
@@ -112,39 +112,57 @@ class Sums {
   }
 }
 
-function checkDecided(s: Sums, l: PostedVatLine, box: string): boolean {
+/** The decided figure, kept even when it is out of range, so the
+ * problem and the figure show together; null when undecided. */
+function checkDecided(s: Sums, l: PostedVatLine, box: string):
+  LedgerFils | null {
   const d = l.decidedInputVat;
   if (d === null) {
     s.problem("INPUT_TAX_UNDECIDED", l.id, box);
-    return false;
+    return null;
   }
   const inside = l.vat >= 0n ? d >= 0n && d <= l.vat : d <= 0n && d >= l.vat;
   if (!inside) s.problem("DECIDED_EXCEEDS_VAT", l.id, box);
-  return inside;
+  return d;
+}
+
+function noVat(s: Sums, l: PostedVatLine, box: string | null): void {
+  if (l.vat !== LEDGER_ZERO) s.problem("VAT_ON_NON_STANDARD", l.id, box);
 }
 
 function placeSale(s: Sums, l: PostedVatLine): void {
   if (l.treatment === "standard") {
     if (l.emirate === null) s.problem("EMIRATE_REQUIRED", l.id, "1");
     else s.add(`1:${l.emirate}`, l.net, l.vat);
-  } else if (l.treatment === "zero") s.add("4", l.net, null);
-  else if (l.treatment === "exempt") s.add("5", l.net, null);
-  else if (l.treatment === "out-of-scope") {
+  } else if (l.treatment === "zero" || l.treatment === "exempt") {
+    const box = l.treatment === "zero" ? "4" : "5";
+    s.add(box, l.net, null);
+    noVat(s, l, box);
+  } else if (l.treatment === "out-of-scope") {
     s.excluded.push({ id: l.id, reason: "out-of-scope" });
+    noVat(s, l, null);
   } else s.problem("TREATMENT_DIRECTION_INVALID", l.id, null);
 }
 
 function placePurchase(s: Sums, l: PostedVatLine): void {
   if (l.treatment === "standard") {
-    s.add("9", l.net, checkDecided(s, l, "9") ? l.decidedInputVat : null);
+    s.add("9", l.net, checkDecided(s, l, "9"));
   } else if (l.treatment === "reverse-charge") {
     s.add("3", l.net, l.vat);
-    s.add("10", l.net, checkDecided(s, l, "10") ? l.decidedInputVat : null);
+    s.add("10", l.net, checkDecided(s, l, "10"));
   } else if (l.treatment === "import") {
     s.excluded.push({ id: l.id, reason: "import-entered-from-customs" });
+    if (l.decidedInputVat !== null && l.decidedInputVat !== LEDGER_ZERO) {
+      s.problem("DECIDED_ON_UNTAXED", l.id, null);
+    }
   } else {
     s.excluded.push({ id: l.id, reason: l.treatment === "out-of-scope"
       ? "out-of-scope" : "no-box-for-purchase" });
+    noVat(s, l, null);
+    // A decided figure left out of every box is shown, not dropped.
+    if (l.decidedInputVat !== null && l.decidedInputVat !== LEDGER_ZERO) {
+      s.problem("DECIDED_ON_UNTAXED", l.id, null);
+    }
   }
 }
 
@@ -155,9 +173,6 @@ function place(lines: readonly PostedVatLine[]): Sums {
       s.excluded.push({ id: l.id, reason: "tax-group" });
       continue;
     }
-    const plain = l.treatment === "zero" || l.treatment === "exempt" ||
-      l.treatment === "out-of-scope";
-    if (plain && l.vat !== 0n) s.problem("VAT_ON_NON_STANDARD", l.id, null);
     if (l.direction === "sale") placeSale(s, l);
     else placePurchase(s, l);
   }
@@ -209,6 +224,11 @@ const NOT_COMPUTED = [
 ];
 
 /**
+ * BOOKS MODE ONLY (spec 3.7): in sub-ledger mode the product computes
+ * no Box 9 or 10, no decided figure and no return, so this function is
+ * not called there. It mirrors `computeVat201` in the signed ledger
+ * domain; a differential test pins the two to the same boxes.
+ *
  * VAT 201 boxes from posted ledger lines, in signed fils: a credit
  * note's negative lines reverse its invoice inside the box. Standard
  * sales go to Box 1 by emirate, zero-rated to Box 4, exempt to Box 5;
@@ -252,7 +272,8 @@ function finish(i: LedgerVat201Input, s: Sums,
   const r: LedgerVat201 = {
     status: "proposed", layout: "guide-2021-v4.0",
     completeness: sound ? "complete" : "incomplete",
-    box1, boxes: { ...m, "8": box8, "11": box11 },
+    box1, boxes: { ...m, "8": sound ? box8 : { ...NULL_FIG },
+      "11": sound ? box11 : { ...NULL_FIG } },
     box12: sound ? b12 : null, box13: sound ? b13 : null,
     box14: sound ? b14 : null,
     box15: sound && b14 < 0n ? i.refundRequested : null,

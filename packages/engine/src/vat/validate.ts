@@ -94,11 +94,18 @@ class Sink {
   }
 }
 
+/** Which of a party's particulars a clause asks for. */
+interface Want { name: boolean; address: boolean; trn: boolean }
+const ALL: Want = { name: true, address: true, trn: true };
+const NONE: Want = { name: false, address: false, trn: false };
+
 function party(s: Sink, p: PartyParticulars | null, ref: string,
-  path: string, trnNeeded: boolean): void {
-  s.need(!blank(p?.name), "NAME", ref, `${path}.name`);
-  s.need(!blank(p?.address), "ADDRESS", ref, `${path}.address`);
-  if (trnNeeded) s.need(!blank(p?.trn), "TRN", ref, `${path}.trn`);
+  path: string, want: Want): void {
+  if (want.name) s.need(!blank(p?.name), "NAME", ref, `${path}.name`);
+  if (want.address) {
+    s.need(!blank(p?.address), "ADDRESS", ref, `${path}.address`);
+  }
+  if (want.trn) s.need(!blank(p?.trn), "TRN", ref, `${path}.trn`);
 }
 
 function dateOk(s: string | null): boolean {
@@ -114,9 +121,10 @@ function simplifiedRoute(s: Sink, d: TaxInvoiceDraft, limit: bigint): void {
 }
 
 function checkLines(s: Sink, d: TaxInvoiceDraft, full: boolean): void {
-  s.need(d.lines.length > 0, "LINES", "ER 59(1)(g)", "lines");
+  const ref = full ? "ER 59(1)(g)" : "ER 59(2)";
+  s.need(d.lines.length > 0, "LINES", ref, "lines");
   d.lines.forEach((l, i) => {
-    s.need(!blank(l.description), "DESCRIPTION", "ER 59(1)(g)",
+    s.need(!blank(l.description), "DESCRIPTION", ref,
       `lines[${i}].description`);
     if (!full) return;
     s.need(l.unitPrice !== null, "UNIT_PRICE", "ER 59(1)(h)",
@@ -130,7 +138,10 @@ function checkLines(s: Sink, d: TaxInvoiceDraft, full: boolean): void {
 }
 
 function checkFull(s: Sink, d: TaxInvoiceDraft): void {
-  party(s, d.recipient, "ER 59(1)(c)", "recipient", d.recipientIsRegistrant);
+  // The whole of clause (c) is conditional: "if the recipient is a
+  // registrant" (note 1.2).
+  party(s, d.recipient, "ER 59(1)(c)", "recipient",
+    d.recipientIsRegistrant ? ALL : NONE);
   s.need(!blank(d.number), "NUMBER", "ER 59(1)(d)", "number");
   if (d.supplyDateDiffers) {
     s.need(dateOk(d.supplyDate), "SUPPLY_DATE", "ER 59(1)(f)", "supplyDate");
@@ -162,7 +173,7 @@ export function checkTaxInvoice(
   s.need(d.phraseShown, "PHRASE", full ? "ER 59(1)(a)" : "ER 59(2)",
     "phraseShown");
   party(s, d.supplier, full ? "ER 59(1)(b), DL 79" : "ER 59(2), DL 79",
-    "supplier", true);
+    "supplier", ALL);
   s.need(dateOk(d.issueDate), "ISSUE_DATE", full ? "ER 59(1)(e)"
     : "ER 59(2)", "issueDate");
   checkLines(s, d, full);
@@ -178,6 +189,9 @@ export function checkTaxInvoice(
   }
   const codes: UnverifiedCode[] = ["TEXT_VERSION_ER59_60"];
   if (d.eInvoiceRequired) codes.push("EINVOICE_FIELD_LIST_NOT_APPLIED");
+  if (!full && d.recipientIsRegistrant) {
+    codes.push("CONSIDERATION_INCLUDES_TAX_NOT_STATED");
+  }
   return { status: "proposed", missing: s.missing,
     routeProblems: s.route, unverified: flagsOf(codes),
     checkedAgainst: full ? "ER 59(1), DL 79" : "ER 59(2), 59(5), DL 79" };
@@ -202,14 +216,16 @@ function valueBlock(s: Sink, d: CreditNoteDraft): void {
 export function checkCreditNote(d: CreditNoteDraft): Particulars {
   const s = new Sink();
   s.need(d.phraseShown, "PHRASE", "ER 60(1)", "phraseShown");
-  party(s, d.supplier, "ER 60(1), DL 79", "supplier", true);
-  party(s, d.recipient, "ER 60(1)", "recipient", d.recipientIsRegistrant);
+  party(s, d.supplier, "ER 60(1), DL 79", "supplier", ALL);
+  party(s, d.recipient, "ER 60(1)", "recipient",
+    { name: true, address: true, trn: d.recipientIsRegistrant });
   s.need(dateOk(d.issueDate), "ISSUE_DATE", "ER 60(1)", "issueDate");
   s.need(!blank(d.originalInvoiceNumber), "SUPPLY_IDENTIFIED", "ER 60(1)",
     "originalInvoiceNumber");
   s.need(!blank(d.explanation), "EXPLANATION", "ER 60(1)", "explanation");
   if (!d.electronic) valueBlock(s, d);
-  const codes: UnverifiedCode[] = ["TEXT_VERSION_ER59_60"];
+  const codes: UnverifiedCode[] = ["TEXT_VERSION_ER59_60",
+    "CREDIT_NOTE_RECIPIENT_PARTICULARS_AMBIGUOUS"];
   if (d.electronic) {
     codes.push("ER60_8_CLAUSES_NOT_READ", "EINVOICE_FIELD_LIST_NOT_APPLIED");
   }

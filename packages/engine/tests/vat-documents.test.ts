@@ -47,10 +47,17 @@ describe("tax invoice particulars (ER 59(1), DL 79; note 1.2)", () => {
     expect(r.missing).toEqual([{ code: "TRN", ref: "ER 59(1)(c)",
       path: "recipient.trn" }]);
   });
-  it("a non-registrant buyer needs no TRN", () => {
+  it("clause (c) is wholly conditional on a registrant recipient", () => {
+    const none = { name: null, address: null, trn: null };
     const r = checkTaxInvoice({ ...full, recipientIsRegistrant: false,
-      recipient: { ...party, trn: null } }, "2026-03-02");
+      recipient: none }, "2026-03-02");
     expect(r.missing).toEqual([]);
+    const reg = checkTaxInvoice({ ...full, recipient: none },
+      "2026-03-02");
+    expect(reg.missing.map((m) => m.path)).toEqual(["recipient.name",
+      "recipient.address", "recipient.trn"]);
+    expect(new Set(reg.missing.map((m) => m.ref)))
+      .toEqual(new Set(["ER 59(1)(c)"]));
   });
   it("lists each absent particular with its clause", () => {
     const r = checkTaxInvoice({ ...full, phraseShown: false, number: " ",
@@ -89,6 +96,17 @@ describe("simplified invoice route (ER 59(2), 59(5), 59(16))", () => {
     expect(r.missing).toEqual([]);
     expect(r.routeProblems).toEqual([]);
   });
+  it("a missing description cites ER 59(2), not 59(1)(g)", () => {
+    const r = checkTaxInvoice({ ...simple, lines: [{ ...line,
+      description: null }] }, "2026-03-02");
+    expect(r.missing).toEqual([{ code: "DESCRIPTION", ref: "ER 59(2)",
+      path: "lines[0].description" }]);
+  });
+  it("testing the gross against the limit is flagged", () => {
+    const r = checkTaxInvoice({ ...simple, recipientIsRegistrant: true },
+      "2026-03-02");
+    expect(codes(r)).toContain("CONSIDERATION_INCLUDES_TAX_NOT_STATED");
+  });
   it("golden R02: AED 10,001 to a registrant is refused", () => {
     const base = { ...simple, recipientIsRegistrant: true };
     const ok = checkTaxInvoice({ ...base, grossAed: F(1000000) },
@@ -121,6 +139,13 @@ describe("credit note particulars (ER 60(1), 60(8))", () => {
     const r = checkCreditNote({ ...cn, originalInvoiceNumber: null,
       explanation: null });
     expect(missing(r)).toEqual(["SUPPLY_IDENTIFIED", "EXPLANATION"]);
+  });
+  it("recipient: name and address always, TRN for a registrant", () => {
+    const r = checkCreditNote({ ...cn, recipientIsRegistrant: false,
+      recipient: { name: null, address: null, trn: null } });
+    expect(missing(r)).toEqual(["NAME", "ADDRESS"]);
+    expect(codes(r)).toContain(
+      "CREDIT_NOTE_RECIPIENT_PARTICULARS_AMBIGUOUS");
   });
   it("the value block must agree with itself", () => {
     const r = checkCreditNote({ ...cn, difference: F(-3999) });
@@ -171,6 +196,13 @@ describe("time of supply and issue deadlines (DL 25, 26, 67)", () => {
     expect(d.unverified).toEqual([]);
     expect(isOverdue(d.deadline, "2026-03-15")).toBe(false);
     expect(isOverdue(d.deadline, "2026-03-16")).toBe(true);
+  });
+  it("simplified and summary rest on the older ER 59 text", () => {
+    for (const kind of ["simplified", "summary"] as const) {
+      const d = issueDeadline({ kind, supplyDate: "2026-03-09",
+        summaryMonthEnd: "2026-03-31", eInvoice: false });
+      expect(codes(d)).toEqual(["TEXT_VERSION_ER59_60"]);
+    }
   });
   it("simplified: the day of supply; summary: 14 days after month end", () => {
     expect(issueDeadline({ kind: "simplified", supplyDate: "2026-03-01",

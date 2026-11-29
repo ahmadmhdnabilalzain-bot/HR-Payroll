@@ -24,6 +24,9 @@ import { flagsOf, type Proposed, type UnverifiedCode } from "./unverified";
  * - `value-of-supplies`: the later text (ER 55(7) as amended), from the
  *   first tax year commencing after that date.
  *
+ * BOOKS MODE ONLY (spec 3.7): in sub-ledger mode no ratio, share or
+ * adjustment is computed; these functions are not called there.
+ *
  * A strategy only PROPOSES a share. A named person decides the figure
  * that reaches a return; nothing here says the method is correct.
  */

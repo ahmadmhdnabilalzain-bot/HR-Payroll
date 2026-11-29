@@ -49,13 +49,17 @@ describe("credit notes and corrections (DL 62-63, ER 60)", () => {
   });
   it("the next note starts from the value the last one left", () => {
     const first = adjustDocument(invoice, { a: F(6000) }, RATES);
-    const second = adjustDocument(first.corrected, { a: F(2000) }, RATES, 1);
+    const second = adjustDocument(first.corrected, { a: F(2000) }, RATES);
     expect(second.valueOnInvoice).toBe(11000n);
     expect(second.difference).toBe(-4000n);
     expect(second.unverified.map((u) => u.code))
       .toContain("CREDIT_NOTE_CHAIN_TEXT_PORTAL_ONLY");
     expect(first.unverified.map((u) => u.code))
       .not.toContain("CREDIT_NOTE_CHAIN_TEXT_PORTAL_ONLY");
+    expect([invoice.notesApplied, first.corrected.notesApplied,
+      second.corrected.notesApplied]).toEqual([0, 1, 2]);
+    expect(adjustDocument(invoice, {}, RATES).corrected.notesApplied)
+      .toBe(0);
   });
   it("cannot credit more than the supply", () => {
     expect(() => adjustDocument(invoice, { a: F(-1) }, RATES)).toThrow(
@@ -112,7 +116,7 @@ describe("credit note properties", () => {
         doc.lines.forEach((l, i) => {
           nets[l.id] = F(l.net * BigInt(pm[i] ?? 0) / 1000n);
         });
-        return adjustDocument(doc, nets, RATES, 0);
+        return adjustDocument(doc, nets, RATES);
       };
       const n1 = step(inv, p1);
       const n2 = step(n1.corrected, p2);

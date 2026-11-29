@@ -47,6 +47,19 @@ export const UNVERIFIED = {
       "are still asked of an electronic credit note",
     ref: "note 1.2 (ER 60(8))",
   },
+  CREDIT_NOTE_RECIPIENT_PARTICULARS_AMBIGUOUS: {
+    basis: "ER 60(1) asks for the supplier's and the recipient's " +
+      "details without the registrant condition ER 59(1)(c) has; the " +
+      "recipient's name and address are asked of every credit note and " +
+      "the registration number only of a registrant",
+    ref: "note 1.2 (ER 60(1) against ER 59(1)(c))",
+  },
+  CONSIDERATION_INCLUDES_TAX_NOT_STATED: {
+    basis: "ER 59(5) tests the consideration against the simplified " +
+      "invoice limit; the note does not say whether consideration " +
+      "includes tax, so the gross amount is tested",
+    ref: "note 1.2 (ER 59(5))",
+  },
   CREDIT_NOTE_CHAIN_TEXT_PORTAL_ONLY: {
     basis: "The rule that a later credit note starts from the value " +
       "adjusted by the earlier ones is from the portal text of ER " +

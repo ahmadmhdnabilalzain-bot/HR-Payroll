@@ -56,8 +56,23 @@ const SCENARIOS: Record<UnverifiedCode, () => readonly Unverified[]> = {
     valueOnInvoice: null, correctValue: null, difference: null,
     taxOnDifference: null, explanation: "x", electronic: true })
     .unverified,
-  CREDIT_NOTE_CHAIN_TEXT_PORTAL_ONLY: () => adjustDocument(
-    computeDocumentVat(std, RATES), { a: F(50) }, RATES, 1).unverified,
+  CREDIT_NOTE_CHAIN_TEXT_PORTAL_ONLY: () => adjustDocument(adjustDocument(
+    computeDocumentVat(std, RATES), { a: F(50) }, RATES).corrected,
+  { a: F(20) }, RATES).unverified,
+  CREDIT_NOTE_RECIPIENT_PARTICULARS_AMBIGUOUS: () => checkCreditNote(
+    { phraseShown: true, supplier: party, recipient: party,
+      recipientIsRegistrant: false, issueDate: "2026-03-10",
+      originalInvoiceNumber: "1", valueOnInvoice: F(2),
+      correctValue: F(1), difference: F(-1), taxOnDifference: F(0),
+      explanation: "x", electronic: false }).unverified,
+  CONSIDERATION_INCLUDES_TAX_NOT_STATED: () => checkTaxInvoice({
+    kind: "simplified", phraseShown: true, supplier: party, recipient: null,
+    recipientIsRegistrant: true, number: null, issueDate: "2026-03-02",
+    supplyDateDiffers: false, supplyDate: null, lines: [], discountGiven:
+    false, discountShown: false, grossAed: F(1), taxAed: F(0),
+    currency: "AED", exchangeRate: null, reverseChargeApplies: false,
+    reverseChargeStatement: null, eInvoiceRequired: false }, "2026-03-02")
+    .unverified,
   ISSUE_DEADLINE_CONFLICT: () => issueDeadline({ kind: "tax-invoice",
     supplyDate: "2026-03-01", eInvoice: true }).unverified,
   DESIGNATED_ZONE_LIST_NOT_READ: () => resolveTaxCode({ code: "zero",
