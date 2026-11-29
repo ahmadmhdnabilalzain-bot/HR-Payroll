@@ -95,6 +95,11 @@ export const SOURCES: Record<string, RuleSource> = deepFreeze({
     url: "",
     note: "hypothetical change, not law",
   },
+  EXPENSE_MAP_DESIGN: {
+    url: "",
+    note: "design choice, not law: docs/research/2026-11-29-expense-" +
+      "category-account-map.md, section 5; confirm with the accountant",
+  },
 });
 
 export function sourceOf(id: string): RuleSource {
