@@ -1,0 +1,29 @@
+/*
+ * Density tokens (prefs/density.ts). Lists, grids and tables read these
+ * instead of fixed heights. Compact trims height only: type, contrast
+ * and focus rings stay as they are. On a touch screen no row, cell or
+ * button under compact goes below 44 px.
+ */
+:root {
+  --row-h: 56px;
+  --row-pad-y: 14px;
+  --grid-row-h: 40px;
+  --grid-font: 0.875rem;
+  --grid-pad-x: var(--space-3);
+}
+
+:root[data-density="compact"] {
+  --row-h: 40px;
+  --row-pad-y: 6px;
+  --grid-row-h: 24px;
+  --grid-font: 0.8125rem;
+  --grid-pad-x: var(--space-2);
+}
+
+@media (pointer: coarse) {
+  :root[data-density="compact"] {
+    --row-h: 44px;
+    --row-pad-y: 8px;
+    --grid-row-h: 44px;
+  }
+}

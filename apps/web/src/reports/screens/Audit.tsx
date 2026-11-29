@@ -6,6 +6,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { FilterList } from "../../ui/templates";
 import type { PdfDoc } from "../../pdf";
 import b from "../../ui/button.module.css";
+import { AuditChanges } from "../../auditdiff/AuditChanges";
 import { useReportsSource } from "../load";
 import type { AuditCheck, AuditView } from "../types";
 import s from "../Audit.module.css";
@@ -57,6 +58,7 @@ export function Audit() {
       ? `${r.summary} (edited)` : r.summary), subject: mask(r.subject) }))];
   const tone = check === null ? "" : check.ok ? s.ok : s.broken;
   return (
+    <>
     <FilterList<AuditView> title="Audit trail" lede={LEDE} rows={rows}
       rowKey={(r) => r.id}
       searchText={(r) => `${r.who} ${r.action} ${r.summary} ${r.subject}`}
@@ -97,5 +99,7 @@ export function Audit() {
             Check the chain</button>
         </div>
       )} />
+    <AuditChanges />
+    </>
   );
 }

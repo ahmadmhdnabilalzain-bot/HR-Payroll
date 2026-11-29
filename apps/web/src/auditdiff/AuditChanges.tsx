@@ -1,0 +1,72 @@
+import { useMemo } from "react";
+import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
+import { useReportsSource } from "../reports/load";
+import { Money } from "../ui/Money";
+import { diffsFor, mayReadDiffs, type Side } from "./model";
+import s from "./auditdiff.module.css";
+
+const View = (p: { v: Side }) => "fils" in p.v
+  ? <Money value={p.v.fils} size="sm" />
+  : <span className={s.mono}>{p.v.text}</span>;
+
+/**
+ * "What changed": the old and the new value of a bank account or a
+ * salary beside who did it and when, from the same trail. Bank
+ * accounts are masked to the last four characters; salaries mask with
+ * Hide amounts. Not shown to IT, who see no pay, or to the read-only
+ * board. Entries made before this session have no old value on file,
+ * so they are not listed.
+ */
+export function AuditChanges() {
+  const { data, state, source } = useDemo();
+  const { lang } = useLocale();
+  const src = useReportsSource();
+  const allowed = mayReadDiffs(state.role, state.readOnly);
+  const rows = useMemo(() => {
+    if (!allowed) return [];
+    const trail = src.auditWith(state.auditAdded).rows;
+    const base = source.at({});
+    const n = state.auditAdded.length;
+    return diffsFor({ data, state,
+      baseMasked: (id) => base.people.person(id)?.ibanMasked ?? null,
+      whenAdded: (i) => trail[trail.length - n + i]?.when ?? null });
+  }, [allowed, src, state, data, source]);
+  if (!allowed) return null;
+  const name = (id: string | null): string => id === null ? "Not recorded"
+    : data.people.person(id)?.name[lang] ?? id;
+  return (
+    <section className={s.wrap} aria-labelledby="diff-title">
+      <h2 id="diff-title" className={s.title}>What changed</h2>
+      <p className={s.lede}>Old and new values for bank accounts and
+        salaries changed in this session, with who did it and when. Bank
+        accounts show their last four characters only.</p>
+      {rows.length === 0 ? (
+        <p className={s.empty}>Nothing has changed yet. Save a bank
+          account or sign off an increase and it appears here.</p>
+      ) : (
+        <table className={s.table}>
+          <thead>
+            <tr>
+              <th scope="col">Person</th><th scope="col">Field</th>
+              <th scope="col">Old</th><th scope="col">New</th>
+              <th scope="col">Who</th><th scope="col">When</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.id}>
+                <th scope="row">{name(r.personId)}</th>
+                <td>{r.field}</td>
+                <td><View v={r.old} /></td>
+                <td><View v={r.now} /></td>
+                <td>{r.byWord} {name(r.by)}</td>
+                <td>{r.at ?? r.on}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
+  );
+}

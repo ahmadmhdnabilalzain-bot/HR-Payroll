@@ -1,4 +1,5 @@
 import type { Fils } from "@payroll/engine";
+import type { BreakdownLine } from "../../netchange/breakdown";
 import type { Explanation } from "../../components/explain/types";
 
 /**
@@ -39,6 +40,8 @@ export interface PersonRow {
   national: boolean;
   /** Explanation id of this person's net pay. */
   explainId: string;
+  /** What moved net against last month, from the engine's lines. */
+  breakdown: BreakdownLine[] | null;
 }
 
 /** One line of the salary file, readable. */
