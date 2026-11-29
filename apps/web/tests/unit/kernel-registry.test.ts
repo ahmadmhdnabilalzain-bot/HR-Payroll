@@ -43,6 +43,7 @@ const DESK_BATCH_2 = [
   "desk.my-week",
   "desk.access",
   "desk.vendors",
+  "desk.fuel",
 ];
 
 /**
