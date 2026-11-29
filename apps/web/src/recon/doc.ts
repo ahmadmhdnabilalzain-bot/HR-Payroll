@@ -7,6 +7,7 @@ import type {
   ReconRow,
   ResolutionKind,
 } from "../demo/data/recon-types";
+import { SalaryFile } from "../tenant/say";
 
 /**
  * The reconciliation statement as data: one builder for the PDF (on
@@ -41,7 +42,7 @@ const rowCells = (r: ReconRow, i: DocInput): Cell[] => [
   r.line === null ? "" : fils(r.line.amount),
   r.item === null ? "Not in the payroll" : r.item.name,
   r.item === null ? "" : fils(r.item.amount),
-  r.control ? "Salary file" : i.classWord[r.klass] ?? "",
+  r.control ? SalaryFile() : i.classWord[r.klass] ?? "",
 ];
 
 const HEAD = ["Date", "Bank statement", "Reference", "Amount", "Payroll",

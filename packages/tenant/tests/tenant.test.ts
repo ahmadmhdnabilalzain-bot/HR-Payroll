@@ -4,6 +4,7 @@ import { BASE } from "../layers/base";
 import { SECTOR_BANK } from "../layers/sectors";
 import {
   buildPack,
+  CLAIM_PATTERN,
   canonical,
   defineManifest,
   dependencyProblems,
@@ -509,9 +510,7 @@ describe("the client pack (El Nilein Bank, bank layer)", () => {
     const text = [...Object.values(PACKS).map((p) => p.config),
       ...Object.values(LAYERS).map((l) => l.config)]
       .flatMap((c) => strings(c as Json)).join("\n");
-    const claims = ["lawful", "compliant", "complies", "exempt",
-      "certified", "licen[cs]ed", "regulated by", "approved by",
-      "guarantee", "100 ?%", "central bank", "supervis"];
-    expect(text).not.toMatch(new RegExp(claims.join("|"), "i"));
+    // One definition, shared with the pack lint (lint.ts).
+    expect(text).not.toMatch(CLAIM_PATTERN);
   });
 });

@@ -7,6 +7,7 @@ import { candidatesFor, gigsOf, optedIn, requestsFor, sharedSkills,
   skillsOf, type Candidate, type Gig } from "./skills";
 import { Basis, ClashNotes, Page, Pill, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
+import { theEmployer } from "../../tenant/say";
 
 const STATE_WORD = { suggested: "Suggested from your records",
   confirmed: "Confirmed", edited: "Edited by you",
@@ -32,7 +33,7 @@ export function SkillsPage() {
         them for short internal projects.">
       <Mine />
       {office && <Team />}
-      <Basis>Read from: the skill matrix (years in the bank), training
+      <Basis>Read from: the skill matrix (years in {theEmployer()}), training
         done and your own goals. Nothing is taken from outside the app, and
         nothing about health, religion, nationality or union is ever
         derived. Withdraw your consent at any time and your skills leave

@@ -12,11 +12,12 @@ import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import type { CaseView } from "./model";
 import s from "./pro.module.css";
+import { theEmployer } from "../tenant/say";
 
 const ASKS: ProAskKind[] = ["missing-document", "authorisation-letter",
   "payment-advance"];
 
-/** Ask the bank for something: a typed choice, not a free email. */
+/** Ask the client for something: a typed choice, not a free email. */
 export function RequestForm(p: { c: CaseView; docs: RequiredDoc[] }) {
   const { data, dispatch } = useDemo();
   const toast = useToast();
@@ -31,7 +32,7 @@ export function RequestForm(p: { c: CaseView; docs: RequiredDoc[] }) {
     dispatch({ type: "pro-ask", ask: { caseId: p.c.case.id, kind,
       detail, who: p.c.case.pro.name, on: data.expiry.asOf } });
     setNote("");
-    toast.show("Request sent to the bank.");
+    toast.show(`Request sent to ${theEmployer()}.`);
   };
   return (
     <div className={s.stack}>
@@ -112,7 +113,7 @@ export function QuoteForm(p: { c: CaseView }) {
     setWhat("");
     setFile(null);
     toast.show(`${kind === "quotation" ? "Quotation" : "Invoice"} sent ` +
-      "to the bank.");
+      `to ${theEmployer()}.`);
   };
   return (
     <div className={s.stack}>
@@ -165,7 +166,7 @@ export function QuoteForm(p: { c: CaseView }) {
       {error !== "" && <p role="alert" className={s.flag}>{error}</p>}
       <span className={s.row}>
         <button type="button" className={`${b.btn} ${b.primary}`}
-          onClick={send}>Send to the bank</button>
+          onClick={send}>Send to {theEmployer()}</button>
       </span>
     </div>
   );

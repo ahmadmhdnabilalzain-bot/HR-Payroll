@@ -132,6 +132,9 @@ importers:
       '@payroll/monitor':
         specifier: workspace:*
         version: link:../monitor
+      '@payroll/tenant':
+        specifier: workspace:*
+        version: link:../tenant
       '@payroll/wps':
         specifier: workspace:*
         version: link:../wps

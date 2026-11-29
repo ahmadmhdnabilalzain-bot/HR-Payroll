@@ -6,6 +6,7 @@
     "demo": "tsx packages/engine/src/main.ts packages/engine/samples/settlement.json",
     "sif": "tsx packages/wps/src/main.ts generate",
     "sif:check": "tsx packages/wps/src/main.ts check",
+    "tenant": "tsx packages/tenant/src/main.ts",
     "web": "pnpm --filter @payroll/web dev",
     "web:build": "pnpm --filter @payroll/web build",
     "e2e": "pnpm --filter @payroll/web e2e",

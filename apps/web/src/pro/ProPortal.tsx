@@ -17,11 +17,12 @@ import {
 } from "./model";
 import { QuoteForm, RequestForm } from "./PortalForms";
 import s from "./pro.module.css";
+import { TheEmployer, theEmployer } from "../tenant/say";
 
 /**
  * The PRO's page (`#/pro/<token>`): the link is the access, so it opens
  * without a sign-in and shows this one case only: no company navigation
- * and no other data (no pay, ever). A slim layout under the bank's
+ * and no other data (no pay, ever). A slim layout under the client's
  * letterhead name. Content is plain (no animation gates anything).
  */
 export function ProPortal(p: ViewProps) {
@@ -46,7 +47,7 @@ export function ProPortal(p: ViewProps) {
           <span className={s.meta}>Case desk for external PROs</span>
         </span>
         <a className={`${b.btn} ${b.secondary}`} href={back}>
-          Back to the bank (demo)</a>
+          Back to {theEmployer()} (demo)</a>
       </header>
       <main className={s.portalBody}>
         {c === undefined ? <NotOpen /> : <Case c={c} />}
@@ -61,7 +62,7 @@ function NotOpen() {
       <h1>This link is not open here</h1>
       <p className={s.line}>This demo keeps cases in memory, so a link
         opened in a new tab or after a reload has nothing to show. Share
-        the paper again from the bank's side, then use "Open as the PRO
+        the paper again from {theEmployer()}'s side, then use "Open as the PRO
         (demo)".</p>
       <p className={s.meta}>This link opens only one case. No company
         data is shown here.</p>
@@ -142,7 +143,7 @@ function Case(p: { c: CaseView }) {
         <Thread c={c} as="pro" who={c.case.pro.name} readOnly={!open} />
       </section>
       <section className={s.section} aria-label="Requests">
-        <h2>Requests to the bank</h2>
+        <h2>Requests to {theEmployer()}</h2>
         {c.requests.length > 0 && (
           <ul className={s.list}>
             {c.requests.map((r) => (
@@ -173,7 +174,7 @@ function Case(p: { c: CaseView }) {
                 {" "}{formatMoney(q.total, "en")} · {q.fileName}
                 {" "}({q.fileSize})</span>
               <span className={s.chip}>{q.decision === null
-                ? "Waiting for the bank"
+                ? `Waiting for ${theEmployer()}`
                 : q.decision.outcome === "signed-off" ? "Signed off"
                   : "Declined"}</span>
               {q.decision?.outcome === "declined" &&
@@ -184,7 +185,7 @@ function Case(p: { c: CaseView }) {
           ))}
         </ul>
         {open && !asking && <QuoteForm c={c} />}
-        {open && asking && <p className={s.meta}>The bank is looking at
+        {open && asking && <p className={s.meta}>{TheEmployer()} is looking at
           your last document. You can attach another once it answers.
         </p>}
       </section>

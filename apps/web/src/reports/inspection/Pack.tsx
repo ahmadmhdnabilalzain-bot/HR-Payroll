@@ -5,6 +5,7 @@ import type { AuditData } from "./data";
 import { useLivePack } from "./live";
 import { useMaskText } from "../../ui/mask";
 import s from "./audit.module.css";
+import { SalaryFile, salaryFile } from "../../tenant/say";
 
 /**
  * One month of evidence, all on one page so it prints as one PDF. It
@@ -90,9 +91,10 @@ export function PackBody(p: { pack: InspectionPack; month: string }) {
               ))}
             </ul>)}
       </Section>
-      <Section title="Salary file register">
+      <Section title={`${SalaryFile()} register`}>
         {pack.files.length === 0
-          ? <Empty>No salary file recorded for this month.</Empty> : (
+          ? <Empty>{`No ${salaryFile()} recorded for this month.`}</Empty>
+          : (
             <ul className={s.panel}>
               {pack.files.map((f) => (
                 <li key={f.id} className={s.row}>
@@ -167,8 +169,8 @@ export function packPdf(pack: InspectionPack): PdfDoc {
             x.askedOn === "" ? x.askedBy : `${x.askedBy}, ${x.askedOn}`,
             x.decidedOn === "Not yet" ? `Waiting for ${x.decider}`
               : `${x.outcomeText} by ${x.decider}, ${x.decidedOn}`]) } }) },
-      { heading: "Salary file register", ...(pack.files.length === 0
-        ? { paragraphs: ["No salary file recorded for this month."] }
+      { heading: `${SalaryFile()} register`, ...(pack.files.length === 0
+        ? { paragraphs: [`No ${salaryFile()} recorded for this month.`] }
         : { table: { columns: ["File", "Name", "By, when"],
           rows: pack.files.map((f) => [f.what, f.name,
             `${f.who}, ${f.when}`]) } }) },

@@ -7,7 +7,7 @@ import { WhatIf } from "./WhatIf";
 
 /**
  * WP16's pay screens under `#/pay-run/gate/<screen>`: the pre-pay
- * checks (the front page), what-if, the bank advice and salary holds.
+ * checks (the front page), what-if, the advice list and salary holds.
  * PayArea's guard (HR and the General manager) runs before this.
  */
 export function Gate(p: { rest: string[] }) {

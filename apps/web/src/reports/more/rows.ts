@@ -2,6 +2,7 @@ import type { Fils } from "@payroll/engine";
 import { settlementTotal, type Figures } from "../../demo/figures";
 import type { DemoState, Verdict } from "../../demo/state";
 import type { MoreSource } from "./source";
+import { salaryFile } from "../../tenant/say";
 
 type OwnerBrief = MoreSource["brief"];
 type BriefItem = OwnerBrief["items"][number];
@@ -47,7 +48,7 @@ export function briefLive(i: BriefItem, x: BriefLiveInput): LiveRow {
     }
     case "approvals-waiting":
       if (x.verdict === "approve") return { ...same,
-        next: "Signed off. The salary file can be made." };
+        next: `Signed off. The ${salaryFile()} can be made.` };
       if (x.verdict === "decline") return { ...same,
         next: "Declined. The run goes back to be corrected." };
       return same;

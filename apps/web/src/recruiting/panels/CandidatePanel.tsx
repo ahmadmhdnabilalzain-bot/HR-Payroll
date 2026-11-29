@@ -17,6 +17,7 @@ import { CandidateOffer } from "./CandidateOffer";
 import { Scheduler } from "./Scheduler";
 import { Tabs } from "./Tabs";
 import s from "../recruiting.module.css";
+import { theEmployer } from "../../tenant/say";
 
 /**
  * A candidate on the item page: profile, interviews and scores,
@@ -94,7 +95,7 @@ function Profile(p: { c: CandView; rights: Rights }) {
         </>)}
         {rights.nationality && (<><dt>Nationality</dt><dd>
           {c.nationality}{c.uaeNational ? ", UAE national" : ""}
-          <span className={s.quiet}> (held for the bank's Emiratisation
+          <span className={s.quiet}> (held for {theEmployer()}'s Emiratisation
             reporting; only HR and the General manager see it)</span>
         </dd></>)}
         {rights.expectation && (<><dt>Pay asked</dt><dd>
@@ -258,9 +259,9 @@ function DataTab(p: { c: CandView }) {
   return (
     <div className={s.panel}>
       <dl className={s.facts}>
-        <dt>Why the bank holds it</dt><dd>{c.consentNote}</dd>
+        <dt>Why {theEmployer()} holds it</dt><dd>{c.consentNote}</dd>
         <dt>Kept until</dt><dd>{formatDate(c.keepUntilIso, lang)}
-          <span className={s.quiet}> (the bank's own retention setting;
+          <span className={s.quiet}> ({theEmployer()}'s own retention setting;
             no period is set by law)</span></dd>
         <dt>Talent pool</dt><dd>{c.poolNow ? "In the pool, with consent"
           : "Not in the pool"}</dd>

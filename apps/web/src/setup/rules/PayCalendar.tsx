@@ -4,6 +4,7 @@ import { formatDayMonth } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { MonthCalendar, type CalEvent } from "../../ui/templates";
 import { ruleOf } from "./data";
+import { SalaryFile } from "../../tenant/say";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December"];
@@ -39,7 +40,7 @@ export function PayCalendar() {
       tone: "booked" },
     { id: "approve", label: "Sign off by", on: cal.approveBy,
       tone: "booked" },
-    { id: "file", label: "Salary file sent", on: cal.sifDue,
+    { id: "file", label: `${SalaryFile()} sent`, on: cal.sifDue,
       tone: "booked" },
     { id: "pay", label: "Payday", on: cal.payday, tone: "booked" },
     { id: "due", label: "Salary due, by the rule", on: due,

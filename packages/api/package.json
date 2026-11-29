@@ -12,6 +12,7 @@
     "@payroll/contract": "workspace:*",
     "@payroll/engine": "workspace:*",
     "@payroll/monitor": "workspace:*",
+    "@payroll/tenant": "workspace:*",
     "@payroll/wps": "workspace:*",
     "dejavu-fonts-ttf": "2.37.3",
     "hono": "4.13.17",

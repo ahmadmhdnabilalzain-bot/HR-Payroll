@@ -11,6 +11,7 @@ import { dayMonth, whoIs } from "../derive";
 import { Status } from "../parts";
 import type { SalaryHold } from "./hold-state";
 import s from "./gate.module.css";
+import { salaryFile } from "../../tenant/say";
 
 const REASONS = ["Not at work and not in touch", "Waiting for documents " +
   "to be returned", "Final settlement under review", "Asked by the " +
@@ -43,7 +44,7 @@ export function Holds() {
       <FilterList title="Salary hold"
         lede={"Keep one person's October salary back while something is " +
           "sorted out. The salary is still worked out; it is marked do " +
-          "not pay on the salary file list until it is released."}
+          `not pay on the ${salaryFile()} list until it is released.`}
         rows={d.people} rowKey={(p) => p.id}
         searchText={(p) => `${p.name} ${p.department}`}
         segments={[{ id: "all", label: "Everyone", match: () => true },

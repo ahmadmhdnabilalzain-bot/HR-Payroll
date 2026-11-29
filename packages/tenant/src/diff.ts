@@ -67,6 +67,15 @@ export function summarise(changes: readonly Change[]): string[] {
       return `Module ${mod[1]}: ${c.after === true ? "switched on"
         : "switched off"}.`;
     }
+    const set = /^modules\.([^.]+)$/.exec(c.path);
+    if (set !== null && c.kind !== "changed") {
+      const on = (c.kind === "added" ? c.after : c.before) as
+        { enabled?: boolean } | undefined;
+      return c.kind === "added"
+        ? `Module ${set[1]}: set, ${on?.enabled === true ? "on" : "off"}.`
+        : `Module ${set[1]}: no longer set (it was ` +
+          `${on?.enabled === true ? "on" : "off"}).`;
+    }
     if (c.kind === "added") return `${c.path}: added ${show(c.after)}.`;
     if (c.kind === "removed") return `${c.path}: removed ${show(c.before)}.`;
     return `${c.path}: ${show(c.before)} to ${show(c.after)}.`;

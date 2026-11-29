@@ -9,7 +9,7 @@ import { offerViews } from "./offers";
  * Time to hire runs from the application to the day the offer was
  * accepted. Conversion counts people who reached a stage, so a person
  * who left after an interview still counts as having reached it. The
- * Emiratisation figures are headcount against the bank's own target
+ * Emiratisation figures are headcount against the employer's own target
  * (a setting HR owns); no status word and no fine.
  */
 

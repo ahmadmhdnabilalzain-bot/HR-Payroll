@@ -29,6 +29,7 @@ import { useFirstReveal } from "../../ui/firstReveal";
 import { plural, useMoney, useReportCrumbs } from "../fmt";
 import { useReportsSource } from "../load";
 import { execDashboardRows, hrDashboardRows } from "./dashboard-rows";
+import { salaryFile } from "../../tenant/say";
 
 /** Measure, figure, and what it tells you: last month's level, where
  * there is one, is said in the sentence (and on the tile above). */
@@ -203,7 +204,8 @@ export function DashboardExec() {
       columns={COLUMNS} rows={rows}
       csvName="executive-dashboard-2026-10.csv"
       note={"Figures are the run as it stands today, including any pay " +
-        "held out of the salary file. Sparklines run January to October; " +
+        `held out of the ${salaryFile()}. Sparklines run January to ` +
+        "October; " +
         "the dashed line is September's level. Open Variance for the " +
         "full split."} />
   );

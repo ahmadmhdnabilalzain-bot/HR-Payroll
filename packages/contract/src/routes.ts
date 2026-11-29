@@ -10,12 +10,13 @@ import { LEDGER_ROUTES } from "./routes-ledger";
 import { MONTH_END_ROUTES } from "./routes-month-end";
 import { PAYABLES_ROUTES } from "./routes-payables";
 import { PEOPLE_ROUTES } from "./routes-people";
+import { TENANT_ROUTES } from "./routes-tenant";
 import { LEAVE_ATTENDANCE_ROUTES, TIME_ROUTES } from "./routes-time";
 
 export type { Auth, Method, RouteDef } from "./route-def";
 export { CHANNEL_ROUTES } from "./routes-channels";
 export { DOCUMENT_ROUTES, HR_ROUTES, LEDGER_ROUTES, MONTH_END_ROUTES,
-  PAYABLES_ROUTES, PAY_FIX_ROUTES };
+  PAYABLES_ROUTES, PAY_FIX_ROUTES, TENANT_ROUTES };
 export { LEAVE_ATTENDANCE_ROUTES, TIME_ROUTES } from "./routes-time";
 
 /** Plan 3's and Plan 6's routes. */
@@ -39,8 +40,8 @@ export const ROUTE_GROUPS: readonly (readonly RouteDef[])[] = [
   LEDGER_ROUTES,
   PAYABLES_ROUTES,
   MONTH_END_ROUTES,
-
   PAY_FIX_ROUTES,
+  TENANT_ROUTES,
   CHANNEL_ROUTES,
 ];
 

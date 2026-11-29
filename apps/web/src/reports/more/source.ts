@@ -34,6 +34,7 @@ import {
   type Explanation,
 } from "../../components/explain/types";
 import { demoCompany } from "../../tenant/company";
+import { salaryFile } from "../../tenant/say";
 
 /**
  * The owner brief, board pack, loans report and IT dashboard (a lazy
@@ -96,8 +97,9 @@ function explains(c: DemoCompany, brief: OwnerBrief, board: BoardPack)
       { text: "Less deductions", value: money(h.deductions), less: true }],
     notComputed: ["Pension for UAE nationals is not computed."], scope });
   const held = c.payRun.payslips.filter((s) => !s.sif.included);
-  const heldX = sumExplain({ id: "more:held", title: "Held out of the " +
-    "salary file", subject: "Whole pay run", summary: "Net pay of the " +
+  const heldX = sumExplain({ id: "more:held",
+    title: `Held out of the ${salaryFile()}`, subject: "Whole pay run",
+    summary: "Net pay of the " +
     "people with no valid bank account when the brief was written. It " +
     "is held, never part-paid.", resultLabel: "Held out",
   parts: held.map((s) => ({ text: name(s.employeeId),

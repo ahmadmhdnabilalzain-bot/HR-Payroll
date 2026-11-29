@@ -6,8 +6,9 @@ import { useRowLink } from "../ui/RowLink";
 import { dayMonth } from "../pay/derive";
 import { exHref, useRecon } from "./model";
 import s from "./recon.module.css";
+import { SalaryFile } from "../tenant/say";
 
-/** One row of the two-column view: the bank's line, the payroll's. */
+/** One row of the two-column view: the statement's line, the payroll's. */
 function Line(p: { row: ReconRow; period: ReconPeriod }) {
   const { lang } = useLocale();
   const { data } = useDemo();
@@ -16,7 +17,7 @@ function Line(p: { row: ReconRow; period: ReconPeriod }) {
     : exHref(p.period, r.exceptionId) });
   const l = r.line;
   const x = r.item;
-  const word = r.control ? "Salary file" : data.recon.classWord[r.klass];
+  const word = r.control ? SalaryFile() : data.recon.classWord[r.klass];
   return (
     <tr {...(r.exceptionId === null ? {} : link)}
       className={r.exceptionId === null ? "" : link.className}>
@@ -37,7 +38,7 @@ function Line(p: { row: ReconRow; period: ReconPeriod }) {
 }
 
 /**
- * The statement against the payroll, side by side: the bank's lines
+ * The statement against the payroll, side by side: the statement's lines
  * on the left, what the payroll expected on the right, the verdict in
  * the last column. A row with an exception opens its record.
  */

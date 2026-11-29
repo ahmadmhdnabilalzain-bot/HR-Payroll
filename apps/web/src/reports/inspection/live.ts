@@ -1,6 +1,7 @@
 import { runPhase } from "../../demo/derive";
 import { useDemo } from "../../demo/state";
 import type { AuditData } from "./data";
+import { salaryFile } from "../../tenant/say";
 
 type Pack = AuditData["packs"][string];
 type Remedy = AuditData["remedies"][number];
@@ -52,7 +53,7 @@ export function useLivePack(pack: Pack, month: string): Pack {
       if (p === null) return x;
       if (fixed(p.code, p.who)) {
         return { ...x, severityText: "Fixed",
-          statusText: "IBAN entered; the pay is in the salary file" };
+          statusText: `IBAN entered; the pay is in the ${salaryFile()}` };
       }
       if (reviewed(p.code, p.who)) return { ...x, statusText: "Reviewed" };
       return signed && !STOPS.includes(p.code)
@@ -65,7 +66,7 @@ export function useLiveRemedies(rows: Remedy[]): Remedy[] {
   return rows.map((r) => {
     const p = parts(r.id);
     return p !== null && fixed(p.code, p.who)
-      ? { ...r, paidIn: "Fixed: in the October salary file", open: false,
+      ? { ...r, paidIn: `Fixed: in the October ${salaryFile()}`, open: false,
         statusText: "Fixed" } : r;
   });
 }

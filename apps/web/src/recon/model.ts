@@ -10,6 +10,7 @@ import type {
 import { resKey, type Who } from "../demo/recon-state";
 import { useDemo, type DemoState } from "../demo/state";
 import { asSeat, worksRecon, type Viewer } from "../nav/seats";
+import { payrollBank } from "../tenant/say";
 
 /** The period the pay run is on; the closed month is September. */
 export const CURRENT: ReconPeriod = "2026-10";
@@ -30,7 +31,7 @@ export function statusOf(f: { loaded: boolean; open: number;
 
 export function statusWord(s: ReconStatus, open: number): string {
   switch (s) {
-    case "waiting": return "Waiting for the bank statement";
+    case "waiting": return `Waiting for ${payrollBank()} statement`;
     case "open": return open === 1 ? "1 exception"
       : `${String(open)} exceptions`;
     case "ready": return "Ready to send for sign off";

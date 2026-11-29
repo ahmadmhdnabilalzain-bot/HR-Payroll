@@ -22,7 +22,7 @@ function whoText(x: StaffPosition): string {
 
 /**
  * P06, Positions and headcount: one row per seat. A filled seat opens
- * its person. The pay band is the bank's grade band for the seat.
+ * its person. The pay band is the company's grade band for the seat.
  */
 export function Positions() {
   const { data } = useDemo();

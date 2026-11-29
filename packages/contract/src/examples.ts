@@ -7,6 +7,7 @@ import { MONTH_END_EXAMPLES } from "./examples-month-end";
 import { PAYABLES_EXAMPLES } from "./examples-payables";
 import { PAY_EXAMPLES } from "./examples-pay";
 import { PEOPLE_EXAMPLES } from "./examples-people";
+import { TENANT_EXAMPLES } from "./examples-tenant";
 import { TIME_EXAMPLES } from "./examples-time";
 
 export {
@@ -27,4 +28,5 @@ export const EXAMPLES: Readonly<Record<string, unknown>> = {
   ...LEDGER_EXAMPLES,
   ...PAYABLES_EXAMPLES,
   ...MONTH_END_EXAMPLES,
+  ...TENANT_EXAMPLES,
 };

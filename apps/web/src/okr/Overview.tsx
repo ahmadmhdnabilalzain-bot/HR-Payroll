@@ -7,6 +7,7 @@ import { LEVEL_WORD, ObjectiveCard, okrHref } from "./parts";
 import { defaultCycle, inCycle, tally } from "./select";
 import { useOkr } from "./store";
 import s from "./okr.module.css";
+import { theEmployer } from "../tenant/say";
 
 /**
  * `#/okr` and `#/okr/cycle/<id>`: the objectives of a cycle, company
@@ -22,7 +23,8 @@ export function Overview(p: { cycleId?: string | undefined }) {
   const krs = objs.flatMap((o) => o.krs);
   const t = tally(objs, krs);
   const lede = `${cycle.label}, ${cycle.state === "open" ? "open"
-    : "closed"}. What the bank is working towards and how each team's ` +
+    : "closed"}. What ${theEmployer()} is working towards and how each ` +
+    "team's " +
     "work lines up.";
   return (
     <section className={s.page} aria-labelledby="okr-h">

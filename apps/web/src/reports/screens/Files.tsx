@@ -9,12 +9,13 @@ import { Money } from "../../ui/Money";
 import { ReportPage, type Cell } from "../../ui/templates";
 import { useReportCrumbs } from "../fmt";
 import { ReportEmpty, ReportFilter } from "../ReportFilter";
+import { payrollBank, salaryFile } from "../../tenant/say";
 
 type Show = "all" | "ready" | "waiting";
 
 /**
- * Salary file register: every salary file made for the bank, from
- * the run's own file (the same one the pay run downloads). A filter
+ * Salary file register: every salary file made for the payroll bank,
+ * from the run's own file (the same one the pay run downloads). A filter
  * by where each file stands; an empty filter says so in words.
  */
 export function Files() {
@@ -39,8 +40,8 @@ export function Files() {
     (k === "ready") === x.ready).length;
   return (
     <ReportPage crumbs={crumbs} title={t("reports.filesTitle")}
-      period={"Every salary file made for the bank: who is in it, the " +
-        "amount, the date and where it stands."}
+      period={`Every ${salaryFile()} made for ${payrollBank()}: who is in ` +
+        "it, the amount, the date and where it stands."}
       figure={{ label: "Total in the salary files",
         value: <Money value={total} tween={false} /> }}
       meta={(

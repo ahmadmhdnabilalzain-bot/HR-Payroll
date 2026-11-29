@@ -12,6 +12,7 @@ import { Basis, Btn, Chip, Guard, ipHref, Section, Strip, useDay }
 import { useIp } from "../store";
 import { buildWps, maskIban, wording, type WpsView } from "./model";
 import s from "../ip.module.css";
+import { payrollBank } from "../../../tenant/say";
 
 /**
  * `#/intel-pay/wps`: every problem the file has, in plain words, with a
@@ -42,8 +43,9 @@ function Body() {
   return (
     <section className={s.page} aria-labelledby="ip-wps">
       <PageHead id="ip-wps" title={w.title}
-        lede={`Problems in the ${w.file} before it goes to the bank, each
-          with a proposed fix you pick, then a check again.`}
+        lede={`Problems in the ${w.file} before it goes to ` +
+          `${payrollBank()}, each with a proposed fix you pick, then a ` +
+          "check again."}
         actions={<DownloadDoc filename={w.slug}
           doc={() => wpsDoc(v, w, who)} />} />
       <p className={s.note}>{settings.wpsApplies === "no"
@@ -178,9 +180,9 @@ function Notes(p: { v: WpsView; act: boolean }) {
     (type === "" || val.trim() !== "");
   return (
     <Section id="ip-wps-notes" title="Bank rule notes"
-      lede="Format notes a person entered from the bank's own guide. A note
-        with no check is a reminder and is never claimed as checked. A note
-        without a source cannot be saved.">
+      lede={"Format notes a person entered from the bank's own guide. A " +
+        "note with no check is a reminder and is never claimed as " +
+        "checked. A note without a source cannot be saved."}>
       <ul className={s.cards}>
         {p.v.profiles.filter((b) => b.notes.length > 0).map((b) => (
           <li key={b.id} className={s.card}>

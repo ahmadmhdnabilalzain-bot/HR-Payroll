@@ -6,6 +6,7 @@ import { hrefOf } from "../demo/route";
 import { requestRows as leaveRows } from "../demo/time-off";
 import type { Ctx, Fix, ItemModel, Resolver } from "./types";
 import { nameOf } from "./util";
+import { salaryFile } from "../tenant/say";
 
 /**
  * Pay-side items: a problem before sign-off, a decision, an expense
@@ -81,7 +82,7 @@ function gone(c: Ctx, id: string, code: string, emp: string): ItemModel {
   return { type: "pay-issue", id, label: "Problem before sign-off",
     title: BANK_CODES[code] ?? "Problem before sign-off",
     what: `Bank details for ${nameOf(d, emp)}.`,
-    why: "It held this person's pay out of the salary file.",
+    why: `It held this person's pay out of the ${salaryFile()}.`,
     since: { iso: d.payCalendar().cutOff, word: "Found on the pay run " +
       "cut-off" },
     state: "done", stateWord: "Fixed: bank account saved",

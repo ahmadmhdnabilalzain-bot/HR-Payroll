@@ -5,6 +5,7 @@ import { LEVEL_WORD, objHref, okrHref, StatusMark, useName } from "./parts";
 import { pctText } from "./fmt";
 import { useOkr } from "./store";
 import s from "./okr.module.css";
+import { theEmployer } from "../tenant/say";
 
 /**
  * `#/okr/tree`: the alignment tree. Company objectives at the top, the
@@ -20,9 +21,10 @@ export function Tree(p: { cycleId?: string | undefined }) {
   return (
     <section className={s.page} aria-labelledby="tree-h">
       <PageHead id="tree-h" title="Alignment tree"
-        lede="How the bank's objectives become each department's and each
-          person's. The first figure is the objective's own key results;
-          the second is what the work lined up under it adds up to."
+        lede={`How ${theEmployer()}'s objectives become each department's ` +
+          "and each person's. The first figure is the objective's own " +
+          "key results; the second is what the work lined up under it " +
+          "adds up to."}
         back={{ label: "Objectives", href: okrHref() }} />
       {p.cycleId !== undefined && <CycleBar current={p.cycleId}
         to={(id) => okrHref("tree", id)} />}

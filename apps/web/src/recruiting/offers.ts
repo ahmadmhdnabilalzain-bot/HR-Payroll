@@ -288,7 +288,7 @@ export function offerCouple(s: Pick<DemoState, "moveSteps">, id: string,
     before: s.moveSteps[key] ?? null };
 }
 
-/** The letter, as lines: the bank's template filled from the offer. */
+/** The letter, as lines: the employer's template filled from the offer. */
 export function letterLines(d: DemoData, o: OfferView): string[] {
   const money = (f: Fils): string => formatAed(fils(f));
   const prob = o.probation.endIso === null ? "" : ` The probation period ` +

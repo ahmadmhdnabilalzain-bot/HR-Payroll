@@ -13,6 +13,7 @@ import { useRec } from "../useRec";
 import { AddCandidate } from "./AddCandidate";
 import { Tabs } from "./Tabs";
 import s from "../recruiting.module.css";
+import { TheEmployer, theEmployer } from "../../tenant/say";
 
 const lines = (t: string): string[] => t.split("\n").map((x) => x.trim())
   .filter((x) => x !== "");
@@ -20,8 +21,8 @@ const lines = (t: string): string[] => t.split("\n").map((x) => x.trim())
 /**
  * A requisition: the position the budget and the hiring request made,
  * its job post (built from the role profile and the grade, edited and
- * published inside the bank by HR), the Emiratisation target, and the
- * pipeline for it. Posting outside the bank is a seam, not built.
+ * published inside the company by HR), the Emiratisation target, and
+ * the pipeline for it. Posting outside it is a seam, not built.
  */
 export function ReqPanel(p: { id: string }) {
   const rec = useRec();
@@ -114,7 +115,7 @@ function Target(p: { id: string }) {
       <dl className={s.facts}>
         <dt>UAE nationals now</dt><dd>{em.uaeNationals} of {em.headcount}
           , {percent(now)}</dd>
-        <dt>The bank's target</dt><dd>{percent(bps)}</dd>
+        <dt>{TheEmployer()}'s target</dt><dd>{percent(bps)}</dd>
         <dt>If these seats go to UAE nationals</dt><dd>{percent(after)}
           </dd>
         <dt>UAE national candidates for this seat</dt><dd>{cands.filter(
@@ -122,9 +123,9 @@ function Target(p: { id: string }) {
         </dd>
       </dl>
       <p className={s.note}>{data.recruiting.emiratisationNote} Where a
-        hire is a UAE national the bank keeps their nationality, labour
-        ministry and pension registration, and whether the post is a key
-        position, for its report to the central bank.</p>
+        hire is a UAE national {theEmployer()} keeps their nationality,
+        labour ministry and pension registration, and whether the post is
+        a key position, for its report to the central bank.</p>
       {rec.role === "hr" && (
         <form className={s.row} onSubmit={(e) => { e.preventDefault();
           save(); }}>
@@ -188,15 +189,15 @@ function Post(p: { id: string; edit: boolean }) {
           ) : (
             <button type="button" className={`${b.btn} ${b.primary}`}
               onClick={() => rec.run({ kind: "post-publish", reqKey: r.key,
-                on: true }, "Published inside the bank. Nothing was " +
-                "posted outside.")}>Publish inside the bank</button>
+                on: true }, `Published inside ${theEmployer()}. Nothing was ` +
+                "posted outside.")}>Publish inside {theEmployer()}</button>
           )}
           <button type="button" className={`${b.btn} ${b.quiet}`} disabled
-            aria-describedby="seam">Post outside the bank</button>
+            aria-describedby="seam">Post outside {theEmployer()}</button>
         </div>
       )}
       <p id="seam" className={s.quiet}>{cur.published
-        ? `Published inside the bank${cur.publishedOn === null ? ""
+        ? `Published inside ${theEmployer()}${cur.publishedOn === null ? ""
           : ` on ${formatDate(cur.publishedOn, lang)}`}. ` : "Not " +
           "published. "}Posting outside the bank (a job board or the " +
         "bank's website) is not connected: it needs a job board account " +

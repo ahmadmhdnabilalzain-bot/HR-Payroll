@@ -8,6 +8,7 @@ import type { Change } from "../model";
 import { DensityButton } from "../SheetPage";
 import { IBAN_KEY, ibanProblem, plainMoney, saveIbans, undoIbans }
   from "./shared";
+import { salaryFile } from "../../tenant/say";
 
 /**
  * The pay run's review as a spreadsheet: every person on the run, net
@@ -33,7 +34,7 @@ export function RunSheet() {
       text: (x) => plainMoney(x.net, lang) },
     { key: "change", label: "Change", end: true, sensitive: true,
       text: (x) => x.prevNet === null ? "New" : plainMoney(x.change, lang) },
-    { key: "file", label: "In the salary file",
+    { key: "file", label: `In the ${salaryFile()}`,
       text: (x) => x.inFile ? "Yes" : "Held, no bank account" },
     { key: IBAN_KEY, label: "Bank account (IBAN)",
       min: 220, grow: 1.4, sensitive: true,
@@ -46,7 +47,7 @@ export function RunSheet() {
   const onSave = (changes: Change[]): SaveResult => {
     const ids = saveIbans(dispatch, changes);
     return { ok: true, message: `${ids.length} bank ${ids.length === 1
-      ? "account" : "accounts"} saved. The salary file is rebuilt.`,
+      ? "account" : "accounts"} saved. The ${salaryFile()} is rebuilt.`,
     undo: () => undoIbans(dispatch, ids) };
   };
   return (

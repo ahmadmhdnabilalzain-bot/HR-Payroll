@@ -5,6 +5,12 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { Money } from "../../ui/Money";
 import { ReportPage } from "../../ui/templates";
 import { useCellMoney as useMoney } from "./cell-money";
+import {
+  PayrollBank,
+  payrollBank,
+  SalaryFile,
+  salaryFile,
+} from "../../tenant/say";
 
 /**
  * R12: the payment advice behind the salary file, one line per person,
@@ -28,21 +34,21 @@ export function Advice() {
   });
   const heldCount = rows.filter((r) => r[4] !== "Pay").length;
   return (
-    <ReportPage title="Salary file list"
+    <ReportPage title={`${SalaryFile()} list`}
       period={`October 2026, file ${f.fileName}, to ${f.bank}`}
-      figure={{ label: `${f.people} people in the salary file`,
+      figure={{ label: `${f.people} people in the ${salaryFile()}`,
         value: <Money value={f.total} size="lg" tween={false} /> }}
       columns={[{ label: "Person" }, { label: "Account (IBAN)" },
         { label: "Amount", end: true }, { label: "Value date" },
         { label: "Advice" }]}
       rows={rows} csvName="salary-file-list-2026-10.csv"
-      note={["Each line is the salary file's own line, so the total is " +
-        "the file's.", out.length === 0 ? "" : `${formatList(out, lang)} ` +
+      note={[`Each line is the ${salaryFile()}'s own line, so the total ` +
+        "is the file's.", out.length === 0 ? "" : `${formatList(out, lang)} ` +
         `${out.length === 1 ? "is" : "are"} not in the file: no IBAN ` +
         "that passes its check yet.", heldCount === 0 ? "" : `${heldCount} ` +
         `${heldCount === 1 ? "salary is" : "salaries are"} held by choice; ` +
-        "the file is not made again, so tell the bank before " +
-        "upload.", "The bank checks the file again on upload."]
+        `the file is not made again, so tell ${payrollBank()} before ` +
+        "upload.", `${PayrollBank()} checks the file again on upload.`]
         .filter((x) => x !== "").join(" ")} />
   );
 }

@@ -1,11 +1,12 @@
 import type { OpsEvent } from "../../demo/intel-ops-state";
 import type { Ctx } from "./source";
+import { theEmployer } from "../../tenant/say";
 
 /**
  * The skills graph (spec idea 2), opt-in. A skill is a SUGGESTION until
  * its owner confirms or types it; nothing sensitive is ever derived
  * (register L08). Sources are the app's own records: the skill matrix
- * (years in the bank), training done, and the person's own goals. No
+ * (years with the employer), training done, and the person's own goals. No
  * scraping and no profile from outside. Internal gigs are offered with
  * the person's consent: only a "Yes" puts them on one, and a "No" is
  * not shown to the poster as a reason.
@@ -41,7 +42,8 @@ function suggestions(c: Ctx, id: string): PersonSkill[] {
   const row = c.d.talent.skillMatrix().find((r) => r.employeeId === id);
   for (const x of row?.skills ?? []) {
     out.push({ key: x.skillId, name: x.name, level: x.held,
-      source: "Years in the bank (skill matrix)", state: "suggested" });
+      source: `Years in ${theEmployer()} (skill matrix)`,
+      state: "suggested" });
   }
   for (const r of c.d.talent.records({ employeeId: id })) {
     if (r.status !== "done") continue;

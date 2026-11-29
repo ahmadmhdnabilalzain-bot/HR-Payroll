@@ -10,6 +10,7 @@ import { buildView, type Scope } from "./model";
 import { audit, Ids } from "./ops";
 import type { Where } from "./route";
 import s from "./shifts.module.css";
+import { payrollBank, SalaryFile, salaryFile } from "../tenant/say";
 
 /** The one salary file, person by person, under the branch it is from. */
 export function FileSplit() {
@@ -23,10 +24,11 @@ export function FileSplit() {
   const held = rows.filter((r) => !r.inFile);
   return (
     <section className={s.section} aria-labelledby="split-h">
-      <h2 className={s.h2} id="split-h">The salary file, by branch</h2>
-      <p className={s.muted}>One file goes to the bank. Here is who is in it,
-        under the branch they belong to. The branch totals add up to the
-        file total, and the people held out add up to the held amount.</p>
+      <h2 className={s.h2} id="split-h">The {salaryFile()}, by branch</h2>
+      <p className={s.muted}>One file goes to {payrollBank()}. Here is who
+        is in it, under the branch they belong to. The branch totals add up
+        to the file total, and the people held out add up to the held
+        amount.</p>
       {d.shifts.branches.map((br) => {
         const mine = rows.filter((r) => r.branchId === br.id);
         return (
@@ -47,7 +49,7 @@ export function FileSplit() {
           </details>
         );
       })}
-      <p>Salary file total <Money value={sum(file)} size="sm"
+      <p>{SalaryFile()} total <Money value={sum(file)} size="sm"
         tween={false} />. Held out <Money value={sum(held)} size="sm"
         tween={false} />.</p>
     </section>
