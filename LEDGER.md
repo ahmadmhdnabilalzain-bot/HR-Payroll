@@ -3230,3 +3230,23 @@ exact bank name and details arrive, the system is modified accordingly.
   the setting, and the question is open until the bank's facts are known.
 - The trust and procurement list (research 2026-11-29) is a reference,
   not a work order. Items on it start only when the owner says so.
+
+## 24bd. Owner ruling: own security review, bank hosts it (2026-11-29)
+
+Owner: no penetration test through an outside company. The security
+review and penetration test are done in-house with the installed skills
+and plugins (GitHub-sourced), by Claude together with the advisor. The
+client bank hosts the product on its own server, as its own regulations
+require. The bank will share a list of requirements before final
+delivery; the owner passes it on as it is, and Claude makes sure each
+requirement is met and shows the evidence.
+
+- No outside test company is engaged, and none is assumed to be needed.
+  This is the owner's decision. The ruling does not claim the bank will
+  accept an in-house test; that is for the bank's list to say.
+- When the bank's list arrives it is kept verbatim, each line mapped to
+  how it is met, the evidence (file, test or document) and a status
+  (met, partly met, not met, not applicable), with unmet lines reported
+  as they are.
+- The in-house review is run late, on the finished build, so it covers
+  the code that ships (see reply for the plan).
