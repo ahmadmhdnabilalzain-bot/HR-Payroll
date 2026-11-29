@@ -23,6 +23,9 @@ export const ROUTES: readonly Route[] = ["portal", "email", "host",
   "exchange"];
 
 export interface FlowFile extends Signed {
+  /** The run's decision id, so only that decision is locked once the
+   * file exists (older saved states lack it: all decisions locked). */
+  run?: string;
   name: string;
   people: number;
   total: number;

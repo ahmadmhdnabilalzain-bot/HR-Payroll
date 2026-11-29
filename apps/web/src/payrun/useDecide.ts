@@ -1,6 +1,6 @@
 import { useRunApproval } from "../demo/actions";
 import { runApprovalId } from "../demo/derive";
-import { useDemo } from "../demo/state";
+import { decisionLocked, useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { useToast } from "../ui/Toast";
 import { forgetDecision, recordDecision } from "./model";
@@ -22,7 +22,7 @@ export function useDecide(): {
   const id = runApprovalId(data);
   const undo = (): void => {
     // No recall once the pay file is issued (LEDGER 24bf).
-    if (id === null || state.runFlow.file !== null) return;
+    if (id === null || decisionLocked(state, id)) return;
     forgetDecision(id);
     dispatch({ type: "undecide", id });
   };

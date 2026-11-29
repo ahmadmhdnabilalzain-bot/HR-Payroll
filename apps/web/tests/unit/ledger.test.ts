@@ -5,7 +5,8 @@ import { buildDemoSource } from "../../src/demo/data/adapter";
 import { buildExtrasSource } from "../../src/demo/data/payroll-extras";
 import { buildPayView } from "../../src/demo/data/pay";
 import { runApprovalId } from "../../src/demo/derive";
-import { INITIAL, reduce, type Action, type DemoState, type Role }
+import { decisionLocked, INITIAL, reduce, type Action, type DemoState,
+  type Role }
   from "../../src/demo/state";
 import { personFor } from "../../src/demo/time-off";
 import { inboxNotes, inboxTasks } from "../../src/home/inbox/model";
@@ -123,11 +124,55 @@ describe("the pay run signed off posts the payroll journal", () => {
     expect(String(tb.totals.debit)).toBe("93868094");
   });
 
-  it("goes when the sign-off is taken back, and so does what hangs on it",
+  it("goes when the sign-off is taken back before the file is issued",
     () => {
-      const back = run(s, paid, { type: "undecide", id: runId });
+      const back = run(s, sign, { type: "undecide", id: runId });
       expect(ledgerOf(back).journals).toEqual([]);
     });
+
+  it("stays once the file is issued: no Undo, no flip, journals kept",
+    () => {
+      const signed = run(s, sign);
+      const issuedFile = { ...signed, runFlow: { ...signed.runFlow,
+        file: { by: hr, on: "2026-10-27", run: runId, name: "f.sif",
+          people: 1, total: 1 } } };
+      const before = ledgerOf(issuedFile).journals;
+      expect(before.length).toBeGreaterThan(0);
+      expect(decisionLocked(issuedFile, runId)).toBe(true);
+      for (const a of [{ type: "undecide", id: runId },
+        { type: "decide", id: runId, verdict: "decline" }] as Action[]) {
+        const after = run(issuedFile, a);
+        expect(after.decided[runId]).toBe("approve");
+        expect(ledgerOf(after).journals).toEqual(before);
+      }
+    });
+
+  it("stays once the books mark the issued file paid", () => {
+    const signed = run(s, sign);
+    const issuedFile = { ...signed, runFlow: { ...signed.runFlow,
+      file: { by: hr, on: "2026-10-27", run: runId, name: "f.sif",
+        people: 1, total: 1 } } };
+    const back = run(issuedFile, paid, { type: "undecide", id: runId });
+    expect(back.decided[runId]).toBe("approve");
+    expect(ledgerOf(back).journals.length).toBeGreaterThan(0);
+  });
+
+  it("freezes no other decision when a paid entry stands", () => {
+    const other = run(s, paid, { type: "decide", id: "other",
+      verdict: "approve" }, { type: "undecide", id: "other" });
+    expect(other.decided.other).toBeUndefined();
+  });
+
+  it("locks only the run's own decision once the file is issued", () => {
+    const signed = run(s, sign, { type: "decide", id: "other",
+      verdict: "approve" });
+    const issuedFile = { ...signed, runFlow: { ...signed.runFlow,
+      file: { by: hr, on: "2026-10-27", run: runId, name: "f.sif",
+        people: 1, total: 1 } } };
+    expect(decisionLocked(issuedFile, "other")).toBe(false);
+    expect(run(issuedFile, { type: "undecide", id: "other" })
+      .decided.other).toBeUndefined();
+  });
 
   it("tells HR on To-do to mark the file as paid, with no amount", () => {
     // Only once the file's result is recorded (the pay run's own steps

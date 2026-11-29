@@ -110,6 +110,18 @@ function without<T>(r: Record<string, T>, key: string): Record<string, T> {
   return rest;
 }
 
+/**
+ * True when a decision may no longer change: it exists and the pay file
+ * it led to has been issued (the books can mark a file paid only after).
+ * The journals hang on the decision, so changing it would make them
+ * vanish; after issue the way back is a rectification (LEDGER 24bq).
+ */
+export function decisionLocked(s: DemoState, id: string): boolean {
+  if (s.decided[id] === undefined) return false;
+  const file = s.runFlow.file;
+  return file !== null && (file.run ?? id) === id;
+}
+
 export function reduce(s: DemoState, a: Action): DemoState {
   switch (a.type) {
     case "role":
@@ -131,9 +143,11 @@ export function reduce(s: DemoState, a: Action): DemoState {
       // The final sign-off waits for the Finance check (LEDGER 24bf),
       // from whichever screen it is sent.
       if (a.verdict === "approve" && s.runFlow.hold === a.id) return s;
+      // A sign-off is not changed once the file exists (LEDGER 24bq).
+      if (decisionLocked(s, a.id)) return s;
       return { ...s, decided: { ...s.decided, [a.id]: a.verdict } };
-    // No recall once the pay file is issued (LEDGER 24bf).
-    case "undecide": return s.runFlow.file !== null ? s
+    // No recall once the pay file is issued (LEDGER 24bf, 24bq).
+    case "undecide": return decisionLocked(s, a.id) ? s
       : { ...s, decided: without(s.decided, a.id) };
     case "focus-issue": return { ...s, focusIssue: a.id };
     case "sources": return { ...s, sourcesOpen: a.open };

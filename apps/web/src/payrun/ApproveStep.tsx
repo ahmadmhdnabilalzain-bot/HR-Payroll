@@ -1,7 +1,7 @@
 import { switchLabel } from "../demo/sign-in";
 import { useRunApproval, useSwitchRole } from "../demo/actions";
 import { isBlocking, openIssues, runApprovalId } from "../demo/derive";
-import { useDemo } from "../demo/state";
+import { decisionLocked, useDemo } from "../demo/state";
 import { useRunDetail } from "../demo/useRunDetail";
 import { formatDate, formatTime } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
@@ -54,7 +54,7 @@ export function ApproveStep(p: { go: Go }) {
   // Undo sits under the decision it takes back (the stamp, or "Sent
   // back") and in the toast; nowhere else.
   const undoBtn = a.isChecker && id !== null && verdict !== undefined &&
-    state.runFlow.file === null && (
+    !decisionLocked(state, id) && (
     <button type="button"
       className={`${b.btn} ${b.quiet} ${s.act} ${s.chainUndo}`}
       onClick={undo}>{t("payrun.undo")}</button>
