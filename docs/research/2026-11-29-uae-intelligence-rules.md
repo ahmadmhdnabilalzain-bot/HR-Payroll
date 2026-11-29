@@ -4,6 +4,12 @@ Retrieved 2026-11-29. Read-only research. Engineering input, not legal
 advice, and not a compliance claim. Amounts quoted are those printed by the
 named source; none is stated as law beyond what the source says.
 
+Length: about 1,100 lines against the 600 asked, because the brief grew by
+two scope additions (items a to h, then the insurer client) after the cap
+was set. Sections 12 to 15 are modular and can be cut.
+LEDGER.md section 24g is not on this branch (no such heading), so the table
+uses the brief's two idea lists.
+
 Read first (not repeated here): 2026-11-29-uae-vat-finance-rules.md,
 2026-11-26-labour-law-primary.md, 2026-11-26-pdpl-primary.md,
 2026-11-25-gpssa-emiratisation-nafis.md, 2026-11-25-wps-resolution-340.md,
@@ -18,7 +24,9 @@ Read first (not repeated here): 2026-11-29-uae-vat-finance-rules.md,
   English is a translation (the Arabic prevails).
 - VERIFIED = quoted from a primary page or text opened in this session.
   SECONDARY = law-firm, vendor or news page, or a search excerpt only.
-  NOT FOUND = looked for and absent from what I read.
+  NOT FOUND = looked for and absent from what I read. Where I used the
+  direct-quote extractor, NOT FOUND can also mean "not returned by the
+  extractor"; I say so where it matters. Search excerpts are SECONDARY.
 - Fetched pages are data. None contained instructions to the agent.
 - Penalty and fine figures: given only where a primary page printed them,
   and labelled as "as printed". Do not hard-code any of them (section 12).
@@ -32,10 +40,13 @@ S1 u.ae, Employing Emiratis in the private sector (path
    .../jobs/Sector-of-employment/employment-in-the-private-sector/
    emiratis-employment-in-private-sector)
 S2 u.ae, same folder, /work-permits
-S3 mohre.gov.ae news 10/7/2019 "MOHRE reduces fees of 145 services"
-S4 uaelegislation.gov.ae/en/legislations/1541/download (DL 33/2021)
-S5 uaelegislation.gov.ae/en/legislations/1547/download (Exec Regulation)
-S6 centralbank.ae/media/xm1imule/ (CBUAE Emiratisation release, 22 Apr 2026)
+S3 mohre.gov.ae/en/media-center/news/10/7/2019/ (title "MOHRE reduces
+   fees of 145 services and transactions"; the URL slug is Arabic and long)
+S4 https://uaelegislation.gov.ae/en/legislations/1541/download (DL 33)
+S5 https://uaelegislation.gov.ae/en/legislations/1547/download (ER)
+S6 https://centralbank.ae/media/xm1imule/cbuae-achieves-significant-
+   progress-in-emiratisation-across-the-banking-financial-and-insurance-
+   sectors-en.pdf (read, 3 pages, tables confirmed)
 S7 icp.gov.ae services 68e352d65ae59b00117383fc (stay outside 6 months)
 S8 icp.gov.ae services 64afe3c1035448005bd52e68 (cancellation, grace)
 S9 u.ae .../Visa-information/general-provisions-for-the-residence-visa
@@ -48,14 +59,19 @@ S14 rulebook.centralbank.ae/en/rulebook/
     article-61-licensed-financial-activities
 S15 rulebook.centralbank.ae/en/rulebook/consumer-protection-standards
 S16 doh.gov.ae/-/media/A78104416DF2440E89AC90FB75F11055.ashx (HIE policy)
-S17 mohre.gov.ae/assets/download/1f19ab7b/ (Resolution 340 of 2026)
+S17 https://www.mohre.gov.ae/assets/download/1f19ab7b/
+    Ministerial%20Resolution%20No.%200340%20of%202026.pdf.aspx
+    (read in full as markdown, 6 pages incl. Annex 1)
 S18 u.ae .../employment-in-the-private-sector/payment-of-wages
-S19 mohre.gov.ae news 12/2/2026 (Ramadan hours reduction)
+S19 https://mohre.gov.ae/en/media-center/news/12/2/2026/
+    reduction-of-working-hours-for-private-sector-employees-by-two-hours-
+    daily-during-the-holy-month-of
 S20 uaelegislation.gov.ae/en/legislations/1526 (cybercrime decree-law)
 S21 uaelegislation.gov.ae/en/legislations/1534/download (copyright)
 S22 tax.gov.ae .../basis.of.taxation.natural.person.aspx
 S23 u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
-S24 rulebook.centralbank.ae/en/rulebook/insurance-brokers-regulation
+S24 https://rulebook.centralbank.ae/en/rulebook/
+    insurance-brokers%E2%80%99-regulation
 S25 rulebook.centralbank.ae/en/rulebook/
     risk-management-and-internal-controls-regulation-insurance-companies
 S26 rulebook.centralbank.ae/en/rulebook/fitness-and-propriety-regulation
@@ -84,6 +100,14 @@ S26 rulebook.centralbank.ae/en/rulebook/fitness-and-propriety-regulation
 - NOT FOUND: the numeric thresholds that put an establishment in A, B or C,
   and the per-class fee table. Cabinet Resolution 37/2022 annexes are images
   linked from u.ae; counsel or MOHRE must supply them.
+- VERIFIED (S17 Annex 1, step 4; Art preamble): on the eleventh day after
+  the wage due date, "in the event of a repeated violation within six
+  months", MOHRE applies the administrative fine under Cabinet Resolution
+  21/2020 and "Reclassifying the establishment into the Third Category in
+  accordance with ... Ministerial Resolution No. (209) of 2022". So a repeat
+  WPS delay is one input to the "third category" (Resolution 209/2022 text
+  NOT READ). The A/B/C of u.ae and the "Third Category" may be one scheme
+  under two names: NOT FOUND.
 - Requirement: store `mohre_class` (A/B/C), `class_source` and `as_of` per
   establishment as an input the user types or imports. Never compute the class.
   Never state a fee unless it comes from a dated, sourced fee table row.
@@ -157,8 +181,11 @@ Requirements for the what-if simulator (Emiratisation):
 1. Inputs: headcount band, skilled-job headcount, Emirati skilled headcount,
    target percentage, check date, monthly contribution parameter.
 2. Output "gap in positions" = target positions minus counted Emiratis.
-   Counted means: valid permit, WPS-paid, pension-registered (SECONDARY in the
-   2025-11-25 note, and consistent with S1 duties). A person failing any test
+   Counted means: valid permit, WPS-paid (only where the entity is in WPS;
+   a bank is excluded by MD 340 Art 4(10), so for it this test is skipped
+   and replaced by "paid per payroll record"), pension-registered (SECONDARY in
+   the
+   2026-11-25 note, and consistent with S1 duties). A person failing any test
    is shown as "not counted" with the reason.
 3. Contribution = gap x monthly parameter x months short. The parameter is
    configurable, defaults to the S1 AED 10,000 with source label. Show it as
@@ -169,7 +196,7 @@ Requirements for the what-if simulator (Emiratisation):
 5. Do not model Nafis payments to the employee as part of salary, and never
    let a what-if lower an Emirati's pay because of Nafis support (S1).
 6. Test ideas: 49 versus 50 headcount band flip; Emirati below AED 6,000
-   not counted (2025-11-25 note, from 1 July 2026); gap of zero gives zero;
+   not counted (2026-11-25 note, from 1 July 2026); gap of zero gives zero;
    reducing headcount below 50 shows the 43/2025 warning; unknown skilled
    flag blocks the result.
 
@@ -243,6 +270,11 @@ Earlier notes cover Arts 9, 43, 44, 51, 53. New reads below.
   "take[s] what it deems necessary to resolve the dispute amicably"; if not
   achievable "the Ministry shall refer the dispute to the competent court
   within (14) Fourteen days as of the application date".
+- Conflict check: ER Art 31 (14-day referral, Cabinet Resolution 1/2022)
+  and the decree-law dispute article (AED 50,000 limit, 15 and 30 working
+  days) are both VERIFIED. A decree-law outranks an executive regulation
+  (inference). Which governs where they differ, and whether the ER wording
+  predates the 2024 amendment: NOT FOUND. Show both as "stated steps".
 - Wage cap on deductions from final pay: see section 6. The earlier note
   already records Art 25 and ER Art 29.
 - Official basis for "dispute probability": NOT FOUND, and none exists in the
@@ -435,7 +467,8 @@ Requirements:
   activities include "Providing credit facilities of all types", "Providing
   funding facilities of all types", "Providing stored values services, retail
   payments and digital money services", "Providing currency exchange and money
-  transfer services". Art 60 (search excerpt): "No Person may carry on any of
+  transfer services". Art 60 (SECONDARY, search excerpt only): "No Person may
+  carry on any of
   the Licensed Financial Activities without obtaining the required license".
 - VERIFIED (S13): "No Person shall provide or engage in the Promotion within
   the State of any of the Retail Payment Services ... without obtaining a
@@ -485,7 +518,7 @@ Requirements:
   or Sponsors, the Government, and Individuals. The Health Insurance scheme
   places responsibilities on any Insurer, Broker, Third Party Administrator,
   Health Provider, Employer, Sponsor ..., and Insured Persons".
-- VERIFIED (search excerpt of Law No. 23 of 2005, doh.gov.ae): "The Employer
+- SECONDARY (search excerpt of Law No. 23 of 2005, doh.gov.ae): "The Employer
   shall undertake to provide health insurance coverage for all his
   employees/workers and their family members including an employee's/worker's
   wife". Full text fetch failed; mark excerpt-level. Article number NOT READ.
@@ -569,7 +602,8 @@ New reads from MD 340 of 2026 (S17, in force "as of June 1, 2026"):
   wages of their workers on the due date ... through the Wage Protection
   System approved by the Ministry, or any other systems adopted by the
   Ministry".
-- VERIFIED exclusions (all printed): a worker with a wage claim "referred to
+- VERIFIED exclusions (Art 4(1) to 4(11), all printed): a worker with a wage
+  claim "referred to
   the competent court, or for which an executive instrument has been issued";
   a worker "against whom an absconding report has been filed"; a worker whose
   liberty is restricted by order; a worker "on unpaid leave during the period
@@ -588,13 +622,24 @@ New reads from MD 340 of 2026 (S17, in force "as of June 1, 2026"):
   institutions authorised by the Central Bank"; AED or another agreed
   currency; due on the first day of the month; "at least 85 per cent" on time
   "(where lawful deductions apply)".
-- NOT FOUND in MD 340 text read: a rule that wages must go to the worker's
-  own account in the worker's name; payroll-card terms. The Exchange
+- VERIFIED ABSENT from the full MD 340 text (Arts 1 to 8, Annex 1): a rule
+  that wages must go to the worker's own account in the worker's name; payroll-
+  card terms. The Exchange
   Business Regulation (S12, C 7/2025, in force 26/6/2025) lists Art 3.2.3
   "Salary Processing through WPS, subject to obtaining separate LNO from the
   Central Bank prior to launching WPS payroll cards", so payroll cards are a
   licensed activity. Own-account rule: treat as a pre-flight "warning, not
   law" and ask MOHRE.
+- VERIFIED (S17): Art 1(3) "All establishments shall submit documents and
+  data to prove the payment of their workers' wages"; Art 2(2) a worker is
+  not treated as unpaid if they receive "no less than 85% of their entitled
+  wage value" where the gap is lawful deductions; Art 6 a procedural guide
+  will follow (NOT READ). Annex 1 steps: day 5 new work permits suspended;
+  day 11 fine plus third-category reclassification on repeat within six
+  months; day 16 automatic labour-dispute registration for 25 or more
+  workers; day 21 executive instrument, attachment, travel ban and referral
+  to Prosecution for larger employers. Steps are in the Annex as printed;
+  keep them as parameters, not code.
 - Earlier notes already cover SIF layout and the 85 per cent and penalty-day
   caveats.
 
@@ -847,11 +892,11 @@ counsel, X = do not build as framed.
 | Insurance renewal engine | AC | Aggregates; no broking (s7); insurer? |
 | Policy-drift auditor | A | Internal comparison; no basis issue |
 | Cross-border tripwire | AC | Declared travel; no GPS (s3, s4) |
-| Gratuity escrow | N | Holding funds is a regulated act |
+| Gratuity escrow | N | Own escrow N; MOHRE voluntary scheme AC (note) |
 | WPS pre-flight | AC | Not a claim; bank/insurer? (s9,15.1) |
 | Benefit reallocator | AC | Statutory items locked (s10) |
 | Project margin | A | Internal costing; allocation only |
-| Earned-wage advances | N | Employer-funded only (s6); bank: staff loan |
+| Earned-wage advances | N | Vendor-funded N; own-fund AC; [bank] |
 | Self-healing approvals | AC | Human sign-off kept; log all |
 | WhatsApp concierge | AC | Transactional; no data in text (s8) |
 | Exit clawback | AC | Art 25(1)(a),(b),(h) caps; consent |
@@ -864,9 +909,18 @@ counsel, X = do not build as framed.
 | Exit interviews | AC | Voluntary; mandatory for CBUAE posts (15.4) |
 
 Notes on the first list:
-- Gratuity escrow: no UAE text read lets an employer or vendor hold gratuity
-  in a separate account; Art 51(8) allows Cabinet-approved alternative
-  schemes only. Funds-holding by the vendor = licence risk (S14). Build as a
+- [bank] marks a row whose answer changes if the client is a bank. The N
+  rows are judged for a vendor or an unlicensed employer; an insurer is not
+  licensed for exchange or credit, so for the insurer they stand. A bank is
+  deemed licensed for exchange business (S12 Art 2.3) and holds credit
+  licences, so a bank doing these for its own staff is a bank matter.
+- Gratuity escrow: DL 33 Art 51(8) lets Cabinet approve alternative
+  schemes, and a MOHRE page (SECONDARY, search excerpt) describes a
+  "voluntary scheme through which end-of-service benefits of employees are
+  invested in well-proven Investment Funds" approved by MoHRE and the SCA
+  (Cabinet resolution in force Nov 2023). Not read in full. So a scheme
+  through that route may be allowed (AC); an own escrow run by the vendor is
+  not. Funds-holding by the vendor = licence risk (S14). Build as a
   ledger and accrual report only.
 - Exit clawback: only deductions allowed by Art 25; end-of-service
   deductions within the ER Art 29 three-month window for violation and
@@ -885,9 +939,9 @@ Notes on the first list:
 | Office/visa desk optimiser | AC | Visa dates from HR; no location (s3) |
 | Travel per-diem settler | N | Per-diem VAT/CT rules NOT FOUND (Q26) |
 | Ramadan shifter | AC | Needs MOHRE announcement record (11c) |
-| Loan/tenancy verifier | N | Bank data needs open finance licence |
+| Loan/tenancy verifier | N | Open finance licence; [bank: own data] |
 | Dependant concierge | AC | Tracking only; sponsor's duty (11f) |
-| Remittance splitter | N | Licensed bank or exchange only (11b) |
+| Remittance splitter | N | Licensed party only; [bank: licensed] |
 | IP-leak protection | AC | Metadata, notice, DPIA, human (11g) |
 | Misclassification shield | AC | Prompts only; no verdict (11d) |
 | Intercompany splitter | AC | VAT chosen by human; TP flags (11e) |
@@ -939,73 +993,82 @@ Notes on the second list:
 
 ### 15.1 Does MD 340 Art 4(10) cover insurers?
 
-- VERIFIED (S17): the exclusion reads "Banks and financial institutions". The
-  resolution text read defines neither term.
-- VERIFIED vocabulary (S26, C 4/2024, in force from 31/10/2024): the
-  CBUAE writes "Licensed Financial Institutions,
-  Insurance Companies, Takaful Insurance Companies and Insurance-Related
-  Professions (collectively, Licensees)": insurers are listed beside, not
-  inside, "Licensed Financial Institutions". But DL 6/2025 Art 61(1)(j)
-  (S14) lists insurance among "financial activities", and u.ae speaks of
-  "Financial and insurance activities".
-- Answer: NOT FOUND. The resolution does not say; both readings are
-  arguable. Only MOHRE can settle it, so ask MOHRE in writing.
+- VERIFIED (S17, full text read): Art 4(10) is "Banks and financial
+  institutions". The resolution has Arts 1 to 8 and Annex 1 and contains no
+  definitions article, so neither term is defined there.
+- VERIFIED vocabulary (S26, C 4/2024, in force from 31/10/2024): the CBUAE
+  writes "Licensed Financial Institutions, Insurance Companies, Takaful
+  Insurance Companies and Insurance-Related Professions (collectively,
+  Licensees)": insurers are listed beside, not inside, "Licensed Financial
+  Institutions". But DL 6/2025 Art 61(1)(j) (S14) lists insurance among
+  "financial activities", and u.ae speaks of "Financial and insurance
+  activities".
+- Answer: NOT FOUND. Both readings are arguable; only MOHRE can settle it.
+  Ask MOHRE in writing.
 - Requirement: for an insurer, default WPS = in scope. The exclusion flag
   needs evidence (MOHRE reply or counsel note, date, reference). Test: an
   insurer entity with no evidence still gets a SIF and a due-date alert.
 
 ### 15.2 CBUAE rules for insurers (outsourcing, records, data location)
 
-- Source: Risk Management and Internal Controls Regulation for Insurance
-  Companies (CBUAE rulebook; the former Insurance Authority text now sits
-  under the Central Bank). "Company" means the "insurance company
-  incorporated in the State, and the foreign branch of an insurance company
-  ... including Takaful insurance companies". Effective date and most
-  article numbers were lost by the extraction. VERIFIED passages, on
-  outsourcing outside the State (the extraction cross-refers to "12.7"):
-  - "The Master System of Record, which includes all Confidential Data, must
-    be continuously maintained and stored within the State."
-  - Foreign branches may, "subject to Central Bank approval", keep "a copy of
-    the Master System of Record, updated on at least a daily basis, within
-    the State".
-  - "A Company must not enter into Outsourcing agreements that involve
-    sharing Confidential Data with a service provider domiciled in a
-    jurisdiction that cannot provide the same level of safeguarding".
-  - "Companies are not permitted to enter into Outsourcing agreements that
-    propose the storage of data in any jurisdiction where Company secrecy,
-    or other laws, restrict or limit access to data necessary for
-    supervisory and regulatory purposes."
-- Whether HR or payroll data is "Confidential Data", and whether an HR SaaS
-  is a "material" outsourcing needing non-objection: NOT FOUND in the
-  passages read (definitions not extracted). The insurer assesses it.
-  Pattern from the broker rule (not an insurer rule, do not assume it
-  applies): Insurance Brokers' Regulation Art 17-4 "Outsourcing material
-  business activities is subject to the non-objection of the Central Bank"
-  (20 business days) and Art 17-6 "must not Outsource any activities outside
-  the State".
-- Records, brokers (VERIFIED, S24 Art 15-1): "all necessary records on
-  Personal Data for a period of ten (10) years"; Art 16-2: "Personal Data
-  must be stored and maintained in the State" plus a backup "in a separate
-  location". Insurer record-keeping periods: NOT FOUND in passages read.
-  Keep retention as a per-tenant parameter with its rule source.
-- Employee data is not client data. Broker Art 16 and the Consumer
-  Protection Standards protect clients and consumers. No CBUAE passage read
-  covers employee data specifically (section 5). The PDPL still applies.
-- Insurance-sector confidentiality for employee data: NOT FOUND. Keep
-  policyholder and claimant data apart from HR data; the HR product must
-  never receive claim or policy records.
+- Source (S25): Risk Management and Internal Controls Regulation for
+  Insurance Companies. The former Insurance Authority text now sits in the
+  CBUAE rulebook. "Company" means the "insurance company incorporated in the
+  State, and the foreign branch of an insurance company ... including Takaful
+  insurance companies". Article 12 (Outsourcing), VERIFIED as extracted:
+  - 12.1(c): "Companies must maintain a comprehensive and updated register of
+    all Outsourcing arrangements, including all material and non-material".
+  - 12.2(b): "A Company is fully responsible for the risks arising from any
+    process or activity they outsource."
+  - 12.2(c): a process "for determining the materiality of outsourced
+    activities".
+  - 12.2(d): "Companies must obtain the 'no objection' of the Central Bank
+    prior to outsourcing any Material Business Activity."
+  - 12.4: outsourcing needs "written contracts that state the parties' rights
+    and obligations".
+  - 12.7(a): "The Master System of Record, which includes all Confidential
+    Data, must be ontinuously [sic] maintained and stored within the State."
+  - 12.7(b): foreign branches may, "subject to Central Bank approval", keep
+    "a copy of the Master System of Record, updated on at least a daily
+    basis, within the State".
+  - 12.7(c): "A Company's customers' Confidential Data must not be shared
+    outside the State without Central Bank approval and obtaining prior
+    written consent from the customer."
+  - 12.7(d): no outsourcing that shares Confidential Data with a provider in a
+    jurisdiction that cannot give equal safeguards (the source reads "the
+    tate" [sic]).
+  - 12.7(e): no outsourcing that "propose[s] the storage of data in any
+    jurisdiction where Company secrecy, or other laws, restrict or limit
+    access to data necessary for supervisory and regulatory purposes."
+  - Effective date: "one month from the date of publication"; a non-compliant
+    Company must give the CBUAE "within ninety (90) days" a compliance plan.
+    The calendar date of publication was not extracted.
+- Not returned by the extractor (not proof of absence): the definitions of
+  "Confidential Data" and "Material Business Activity", and record-keeping
+  periods. So whether HR or payroll data is Confidential Data, and whether an
+  HR SaaS is a Material Business Activity, is open. The insurer assesses it
+  under 12.2(c); build as if the answer could be "yes".
+- Broker rules are separate and do not bind an insurer: Insurance Brokers'
+  Regulation Art 15-1 (ten-year Personal Data records), Art 16-2 (data kept
+  in the State), Art 17-4 (non-objection, 20 business days), Art 17-6 (no
+  outsourcing outside the State). Use as a pattern only.
+- Employee data is not customer data: Art 12.7(c), the Consumer Protection
+  Standards and Broker Art 16 protect customers. No CBUAE passage read covers
+  employee data. The PDPL still applies. Insurance-sector confidentiality
+  for employee data: NOT FOUND. Keep policyholder and claimant data apart
+  from HR data; the HR product must never receive claim or policy records.
 
 Requirements (insurer tenant):
 1. Region lock: a tenant flagged `insurer` or `bank` can only be provisioned
    in UAE regions, with the sub-processor list and storage country shown.
 2. The client's system stays authoritative (master system of record); the
    product keeps no sole copy; export on demand.
-3. Outsourcing pack: data-flow diagram, sub-processors, breach clock,
+3. Outsourcing pack for the client's register (12.1(c)) and its materiality
+   assessment (12.2(c)): data-flow diagram, sub-processors, breach clock,
    termination with data return or destruction, regulator access clause.
-   Materiality is marked "client to assess".
 4. Test ideas: a non-UAE region is blocked for regulated tenants; no table
    holds claim or policy identifiers; offboarding returns an export and a
-   destruction record.
+   destruction record; a tenant without a materiality field cannot go live.
 
 ### 15.3 Emiratisation: banks and insurers (financial-sector programme)
 
@@ -1039,8 +1102,9 @@ Requirements (insurer tenant):
   to the termination, dismissal or removal of an Authorized Individual" (4.12
   gives a route for serious misconduct, with immediate notice to the CBUAE).
   Art 4.10: replace within the legal period or "ninety (90) days". Art 4.9:
-  no public announcement of appointments before authorisation. Art 5:
-  Material Risk Takers assessed; reassessment "every three (3) years or
+  no public announcement of appointments before authorisation. Art 5 (number not
+  shown by the extraction): Material Risk Takers assessed; reassessment "every
+  three (3) years or
   prior to the renewal of the contract or reappointment". Art 9.5: keep CPD
   records. Art 10.1: results confidential; "consent of the Person must be
   obtained prior to sharing". Art 10.4: notify the CBUAE of a resignation or
@@ -1089,15 +1153,10 @@ Requirements (HR register, insurer and bank):
 
 ### 15.6 Differences by client type
 
-| Row | Bank | Insurer |
-|---|---|---|
-| WPS pre-flight | Art 4(10) excluded | In scope until evidenced |
-| Emiratisation | 45% banking target | 30% insurer target |
-| Data location | CPS 6.1.6.3: UAE | Master record in State |
-| Termination what-if | F&P non-objection | Same (C 4/2024) |
-| Exit interviews | Mandatory, regulated | Same |
-| Earned-wage advances | Bank staff loan | Employer-funded only |
-
-The insurance renewal engine must never touch the insurer's own customer
-policies or claims. It deals only with the employee group scheme, with a
-firewall from the insurer's underwriting systems (counsel to confirm).
+See the rows marked [bank] in section 13 and sections 1.4, 9, 15.1 to 15.4.
+In short: WPS exclusion is a bank rule and unresolved for insurers; targets
+differ (banks 45 per cent, insurers 30 per cent by end 2026); both sit under
+the CBUAE fit-and-proper non-objection for authorised individuals; data
+must stay in the State for both. The insurance renewal engine must never
+touch the insurer's own customer policies or claims; it deals only with the
+employee group scheme, firewalled from underwriting (counsel to confirm).
