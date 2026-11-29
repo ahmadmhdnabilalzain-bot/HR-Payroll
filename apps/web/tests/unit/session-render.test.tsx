@@ -103,6 +103,9 @@ function otherTab(): FakeChannel {
 }
 
 beforeEach(() => {
+  // The demo story is kept in sessionStorage (demo/persist.ts): start
+  // each test from a clean tab.
+  try { sessionStorage.clear(); } catch { /* not available */ }
   vi.useFakeTimers();
   vi.setSystemTime(new Date("2026-11-29T08:00:00Z"));
   vi.stubGlobal("BroadcastChannel", FakeChannel);

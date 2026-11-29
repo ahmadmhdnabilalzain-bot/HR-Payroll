@@ -5,7 +5,6 @@ import { ALL_AREAS } from "../../src/nav/areas";
 import {
   complianceRows,
   daysBetweenIso,
-  letterRows,
   requestRows,
   stepBy,
   visaRows,
@@ -59,20 +58,12 @@ describe("papers decisions", () => {
       .toBe("open");
   });
 
-  it("a new request and a new letter appear first", () => {
+  it("a new request appears first", () => {
     const s1 = reduce(hr, { type: "request-new", draft: { kind: "other",
       title: "Other", employeeId: "emp-002", note: "", raisedOn:
         d.papers.asOf, by: "emp-001" } });
     expect(requestRows(d, s1)[0]!.isNew).toBe(true);
-    const s2 = reduce(s1, { type: "letter-new", draft: {
-      kind: "salary-certificate", employeeId: "emp-002", purpose: "Visa",
-      addressee: "Embassy", requestedOn: d.papers.asOf,
-      checkerId: d.people.personas().gmId, by: "emp-001" } });
-    const l = letterRows(d, s2)[0]!;
-    expect(l.isNew).toBe(true);
-    expect(l.status).toBe("pending");
-    expect(l.monthlySalary).toBe(d.papers.contractSalary("emp-002"));
-    expect(s2.nextPaper).toBe(3);
+    expect(s1.nextPaper).toBe(2);
   });
 
   it("visa steps run in order and finish the case", () => {

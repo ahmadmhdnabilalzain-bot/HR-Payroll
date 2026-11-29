@@ -4,7 +4,7 @@ import type { EnNamespace } from "../types";
 export const shell = {
   ribbon: "{product} demo: fictional data",
   ribbonHint: "Every person, number and amount here is invented. " +
-    "Nothing is saved; reloading starts again.",
+    "Your entries are kept in this browser tab only.",
   sections: "Sections",
   navHome: "Home",
   navPayRun: "Pay run",
@@ -100,6 +100,7 @@ export const shell = {
   profile: "Profile",
   signOut: "Sign out",
   switchPerson: "Demo: switch person",
+  resetStory: "Reset the demo story",
   requestRole: "Request access or a role change",
   switchTo: "Demo: switch to {name}, {role}",
   outsideBack: "Back to Home",

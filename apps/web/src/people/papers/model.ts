@@ -141,14 +141,7 @@ export function letterRows(d: DemoData, s: DemoState): LetterRow[] {
         signerId: p.current?.personId ?? p.signed.at(-1)?.by ??
           a.chain[0]?.personId ?? "" };
     });
-  const made = s.newLetters.map((l, i) => row({ id: l.id, kind: l.kind,
-    employeeId: l.employeeId, requestedOn: l.requestedOn, base: "pending",
-    purpose: l.purpose, addressee: l.addressee,
-    reference: `ZB-LTR-2026-${String(144 + i).padStart(4, "0")}`,
-    monthlySalary: l.kind === "salary-certificate"
-      ? d.papers.contractSalary(l.employeeId) : null }, true,
-    l.checkerId));
-  return [...asked, ...made,
+  return [...asked,
     ...d.papers.letters().map((l) => row(l, false, gm))];
 }
 

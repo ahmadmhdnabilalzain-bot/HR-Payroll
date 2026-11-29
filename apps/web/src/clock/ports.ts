@@ -49,10 +49,14 @@ export interface FileServicePort {
 export function memoryFileService(): FileServicePort {
   const held = new Map<string, { dataUrl: string; meta: PhotoMeta }>();
   let n = 0;
+  // The story outlives a reload (demo/persist.ts) but the photos do not:
+  // a stamp of this page load keeps an old event's ref from naming a
+  // new photo.
+  const page = Math.random().toString(36).slice(2, 8);
   return {
     put: async (dataUrl, meta) => {
       n += 1;
-      const ref = `clockphoto-${n}`;
+      const ref = `clockphoto-${page}-${n}`;
       held.set(ref, { dataUrl, meta });
       return ref;
     },

@@ -13,6 +13,7 @@ import { otherStaff, readSignedIn, withMe } from "./sign-in";
 import type { GrantId } from "../nav/seats";
 import { auditFor } from "./audit-actions";
 import { withSessionPeople } from "./people-overlay";
+import { loadStory, usePersistStory } from "./persist";
 import { lazyRecord } from "../kernel/lazy";
 import { registry } from "../kernel/registry";
 import { seedHistory } from "./history-seed";
@@ -168,12 +169,15 @@ function signedInAtLoad(s: DemoState, src: DemoSource): DemoState {
 
 const DemoContext = createContext<Demo | null>(null);
 
-/** Demo state lives in memory only: a reload starts the story again. */
+/** Demo state lives in memory and, for the tab, in sessionStorage
+ * (demo/persist.ts): a reload keeps the story; "Reset the demo story"
+ * (the role menu) or `?reset=1` starts it again. */
 export function DemoProvider(p: { source: DemoSource;
   children: ReactNode }) {
   const [state, rawDispatch] = useReducer(reduce, INITIAL,
-    (s0) => signedInAtLoad(seedHistory({ ...s0 }, p.source.at({}),
-      reduce), p.source));
+    (s0) => signedInAtLoad(loadStory(seedHistory({ ...s0 },
+      p.source.at({}), reduce)), p.source));
+  usePersistStory(state);
   const { newHires, decided, reqSteps, reqMade } = state;
   const data = useMemo(() => withMe(withSessionPeople(p.source.at(
     state.ibans), { newHires, decided, reqSteps, reqMade }), state.meId,

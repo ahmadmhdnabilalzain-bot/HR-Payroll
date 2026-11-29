@@ -119,8 +119,8 @@ export function Location(p: { d: AccessData }) {
         sheets: () => [sheetOfCsv("Import sample", amountsHidden(state)
           ? maskCsvColumns(d.sample.text, ["Basic salary (AED)", "IBAN"])
           : d.sample.text)] } },
-    { id: "backup", topic: "Backup", text: "Not set up yet: nothing " +
-      "is saved, and a reload starts the story again.", tone: "none" },
+    { id: "backup", topic: "Backup", text: "Not set up yet: entries " +
+      "stay in this browser tab only.", tone: "none" },
   ];
   return (
     <FilterList title="Data location and export"

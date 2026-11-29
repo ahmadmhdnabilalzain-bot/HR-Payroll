@@ -1,6 +1,7 @@
 /**
  * Choices on the Privacy and retention screens (WP23). They live in
- * the one demo store (demo/state.tsx), are lost on reload, and name
+ * the one demo store (demo/state.tsx), are kept for the tab only
+ * (demo/persist.ts), and name
  * who, in which role and on which demo day. Each can be undone.
  * Nothing is deleted and nothing is sent: a choice changes only what
  * the pages show.

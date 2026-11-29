@@ -11,7 +11,7 @@ export const common = {
   themeSystem: "System",
   sampleData: "Demo: fictional data",
   sampleDataHint: "Every person, number and amount here is invented. " +
-    "Nothing is saved; reloading starts again.",
+    "Your entries are kept in this browser tab only.",
   arReviewBanner: "Arabic text awaiting native review",
   loading: "Loading",
   tryAgain: "Try again",

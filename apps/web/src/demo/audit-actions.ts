@@ -3,6 +3,7 @@ import type { AuditAddition } from "./audit-state";
 import type { Approval, DemoData } from "./data/types";
 import { accessChains, STAGE_WORD } from "./access-chain";
 import { approvalItems } from "./approvals";
+import { gapAudit } from "./audit-gaps";
 import { bonusIdFor } from "./bonus-state";
 import type { SandboxDraftSpec } from "./sandbox-state";
 import type { Action, DemoState } from "./state";
@@ -65,17 +66,35 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
           "IT sign it.");
       }
       const line = a.draft.kind === "ticket" ? a.draft.values["line"] : "";
-      return line === undefined || line === "" ? null
+      const who2 = nameOf(a.draft.employeeId);
+      if (a.draft.kind === "profile") {
+        return make("people.details-change-asked", "people",
+          emp(a.draft.employeeId), `${who2} asked HR to change their ` +
+          "details.");
+      }
+      if (a.draft.kind === "travel") {
+        return make("people.air-ticket-asked", "people",
+          emp(a.draft.employeeId), `${who2} asked for an air ticket.`);
+      }
+      return line === undefined || line === ""
+        ? make("people.hr-question-asked", "people",
+          emp(a.draft.employeeId), `${who2} asked HR a question.`)
         : make("people.payslip-question-asked", "people",
-          emp(a.draft.employeeId), `${nameOf(a.draft.employeeId)} asked ` +
-          `HR about a payslip line: ${line}.`);
+          emp(a.draft.employeeId), `${who2} asked HR about a payslip ` +
+          `line: ${line}.`);
     }
     case "req-chain-step":
     case "req-chain-undo": return chainStep(a, s, d, make, who);
     case "req-new-undo": {
       const r = s.reqMade.find((x) => x.id === a.id);
       const line = r?.kind === "ticket" ? r.values["line"] : undefined;
-      return r === undefined || line === undefined ? null
+      if (r === undefined || r.kind === "access") return null;
+      return line === undefined || line === ""
+        ? make("people.request-withdrawn", "people", emp(r.employeeId),
+          `${nameOf(r.employeeId)} took back a ` +
+          `${{ profile: "request to change details", travel:
+            "request for an air ticket", ticket: "question to HR" }[
+            r.kind]}.`)
         : make("people.payslip-question-withdrawn", "people",
           emp(r.employeeId), `${nameOf(r.employeeId)} withdrew a ` +
           `payslip question: ${line}.`);
@@ -221,7 +240,7 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     // A draft is the person's own until it is sent: no trail line.
     case "hiring-draft-save":
     case "hiring-draft-clear": return null;
-    default: return null;
+    default: return gapAudit(a, { s, d, make, who });
   }
 }
 
@@ -419,6 +438,48 @@ const CODES: Record<string, [string, string, string, string]> = {
   leave: ["leave", "booked", "time off", "time"],
   expense: ["expense", "signed off", "an expense claim", "pay"] };
 
+/** Said when a decision names no item this file knows (never "leave"). */
+const OTHER: [string, string, string, string] = ["decision",
+  "signed off", "a request", "people"];
+
+const PAY_WORD: Record<string, string> = { loan: "a loan",
+  advance: "a salary advance", revision: "a salary change",
+  correction: "a pay correction", settlement: "a settlement" };
+
+/** What a request made in the demo is (its own approval id: "more-ap-N",
+ * "pay-ap-N", "fin-ap-N"), the person it is for and the words it takes. */
+function sessionItem(s: DemoState, id: string): {
+  words: [string, string, string, string]; employeeId: string | null;
+  name: string | null; label: string } | null {
+  const hire = s.newHires.find((x) => x.approvalId === id);
+  if (hire !== undefined) {
+    return { words: ["hire", "signed off", "the new employee record",
+      "people"], employeeId: null, name: hire.name,
+    label: `New employee, ${hire.name}` };
+  }
+  const fix = s.timeFixes.find((x) => x.approvalId === id);
+  if (fix !== undefined) {
+    return { words: ["correction", "booked", "a time card correction",
+      "time"], employeeId: fix.employeeId, name: null,
+    label: "Time card correction" };
+  }
+  const cover = s.covers.find((x) => x.approvalId === id);
+  if (cover !== undefined) {
+    return { words: ["cover", "signed off", "a request for cover", "time"],
+      employeeId: cover.approverId, name: null, label: "Cover" };
+  }
+  const pay = s.payRequests.find((x) => x.approvalId === id);
+  if (pay !== undefined) {
+    return { words: ["payrequest", "signed off", PAY_WORD[pay.kind] ??
+      "a pay request", "pay"], employeeId: pay.employeeId, name: null,
+    label: "Pay request" };
+  }
+  const grant = s.grants.find((x) => x.approvalId === id);
+  return grant === undefined ? null : { words: ["leavegrant",
+    "signed off", "a one-off leave grant", "time"],
+  employeeId: grant.employeeId, name: null, label: "Leave grant" };
+}
+
 function decision(a: Extract<Action, { type: "decide" | "undecide" }>,
   s: DemoState, d: DemoData, make: Make, who: string): AuditAddition {
   const hire = s.newHires.find((x) => x.approvalId === a.id);
@@ -437,20 +498,22 @@ function decision(a: Extract<Action, { type: "decide" | "undecide" }>,
   }
   const item: Approval | undefined = approvalItems(d, s)
     .find((x) => x.id === a.id);
-  const [code, yes, what, area] = CODES[item?.kind ?? "leave"]
-    ?? CODES["leave"]!;
+  const mine = sessionItem(s, a.id);
+  const [code, yes, what, area] = mine?.words ?? (item === undefined
+    ? OTHER : CODES[item.kind] ?? OTHER);
   const subject = { kind: "approval", id: a.id,
-    label: item?.title.en ?? "Decision" };
+    label: mine?.label ?? item?.title.en ?? "Decision" };
   const area2 = area as AuditAddition["area"];
   if (a.type === "undecide") {
     return make(`${code}.decision-undone`, area2, subject,
       `${who} took back the decision on ${what}.`);
   }
   const ok = a.verdict === "approve";
+  const forId = mine === null ? item?.employeeId : mine.employeeId;
+  const forName = mine?.name ?? (forId ? d.employee(forId).name.en : null);
   return make(`${code}.${ok ? "signed-off" : "declined"}`, area2, subject,
     `${who} ${ok ? yes : "declined"} ${what}` +
-    (item?.employeeId ? ` for ${d.employee(item.employeeId).name.en}.`
-      : "."));
+    (forName ? ` for ${forName}.` : "."));
 }
 
 function esign(e: Extract<Action, { type: "esign" }>["entry"],

@@ -1,36 +1,45 @@
 import { fils } from "@payroll/engine";
 import { describe, expect, it } from "vitest";
 import { buildDemoData } from "../../src/demo/data/adapter";
-import { INITIAL, reduce, type DemoState } from "../../src/demo/state";
-import { allApprovals } from "../../src/demo/time-off";
+import { INITIAL, reduce, type DemoState, type Role }
+  from "../../src/demo/state";
+import { askRows, stepsFor } from "../../src/asks/model";
 import { ALL_AREAS } from "../../src/nav/areas";
 
 const d = buildDemoData();
-const claim = { employeeId: "emp-017", kind: "Travel", date: "2026-10-20",
-  amount: fils(8550n), note: "", checkerId: "emp-016",
-  requestedOn: "2026-10-27" };
+const me = d.people.personas().employeeId;
+const sendClaim = (s: DemoState, amount: bigint): DemoState => {
+  const ch = d.signing.chain("expense", me, stepsFor(d, s, "expense"),
+    amount);
+  return reduce({ ...s, role: "employee" }, { type: "ask-new", draft: {
+    templateId: "expense-claim", name: "Expense claim", body: "",
+    letterhead: "plain", showsPay: false, type: "expense", employeeId: me,
+    choices: {}, addressee: "", chain: ch.steps, workingDays:
+      ch.workingDays, sentOn: d.signing.asOf, by: me, role: "employee",
+    claim: { kind: "Travel", date: "2026-10-20", amount: fils(amount),
+      note: "" } } });
+};
+const badge = (s: DemoState, role: Role = "employee"): number | null =>
+  ALL_AREAS.find((a) => a.id === "me.expenses")!.count?.({ data: d,
+    state: { ...s, role } } as never) ?? null;
 
 describe("WP18 store", () => {
-  it("a claim becomes one approval for its decider, and can be taken back",
-    () => {
-      const a = reduce(INITIAL, { type: "more-claim", draft: claim });
-      const ap = allApprovals(d, a).find((x) => x.kind === "expense" &&
-        x.employeeId === "emp-017");
-      expect(ap?.checkerId).toBe("emp-016");
-      expect(ap?.amountFils).toBe(fils(8550n));
-      const id = a.claims[0]!.id;
-      const b = reduce(a, { type: "more-claim-withdraw", id });
-      expect(allApprovals(d, b).some((x) => x.employeeId === "emp-017" &&
-        x.kind === "expense")).toBe(false);
-      expect(reduce(b, { type: "more-claim-restore", id }).claims[0]!
-        .withdrawn).toBe(false);
-    });
+  it("the My expenses badge counts the viewer's own claims waiting", () => {
+    expect(badge(INITIAL)).toBe(0);
+    const a = sendClaim(INITIAL, 85_50n);
+    expect(badge(a)).toBe(1);
+    const sent = a.catAsks[0]!;
+    const b = reduce(a, { type: "ask-mark", mark: { askId: sent.id,
+      order: 1, verdict: "withdrawn", by: me, name: "x", title: "",
+      role: "employee", on: d.signing.asOf, comment: null } });
+    expect(badge(b)).toBe(0);
+  });
 
-  it("ids come from the counter, so two requests never share one", () => {
-    let s: DemoState = reduce(INITIAL, { type: "more-claim",
-      draft: claim });
-    s = reduce(s, { type: "more-claim", draft: claim });
-    expect(new Set(s.claims.map((c) => c.approvalId)).size).toBe(2);
+  it("the badge is the same rows the My expenses page calls waiting", () => {
+    const s = sendClaim(sendClaim(INITIAL, 85_50n), 20_00n);
+    expect(badge(s)).toBe(askRows(s).filter((x) => x.type === "expense" &&
+      x.employeeId === me && x.progress.state === "waiting").length);
+    expect(badge(s, "manager")).toBe(0);
   });
 
   it("a cover request carries its own approval id", () => {

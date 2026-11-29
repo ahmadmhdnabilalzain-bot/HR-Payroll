@@ -20,7 +20,6 @@ export default defineModule({
         "swap-ask": true, "swap-ask-undo": true, "swap-decide": true,
         "swap-undecide": true, "task-assign": true, "task-comment": true,
         "task-mark-done": true, "task-reopen": true, "task-unassign": true,
-        "task-uncomment": true,
       },
       reduce: reduceTasks }),
   ],

@@ -61,15 +61,17 @@ switch person', or 'Sign out' to pick again."
 - **Link slow or down on the laptop:** open the offline file
   (mubinflow-demo.html, on the desktop) by double click. Same demo, no
   internet. Tell the phones to wait; they can open the link later.
-- **A screen looks wrong, blank or stuck:** reload. The story restarts at
-  step 1; the two bank details take about 30 seconds to redo. Esc closes
-  any panel.
+- **A screen looks wrong, blank or stuck:** reload. A reload keeps the
+  story of this tab; to start at step 1 again, open the person menu and
+  choose "Reset the demo story" (or add `?reset=1` to the address). The
+  two bank details take about 30 seconds to redo. Esc closes any panel.
 - **Wrong person on screen:** the round initials, top right, then "Demo:
   switch person". Pick the person the step names. A page the new person
   may not see opens their Home: that is the design.
 - **The sign-in screen shows:** someone pressed "Sign out" (or it is a
   fresh browser). Click "Fatima Al Ketbi, HR manager"; the story so far
-  is kept until a reload.
+  is kept in this tab (a reload keeps it too; "Reset the demo story"
+  clears it).
 - **Showing amounts is a problem** (screen-sharing, a visitor behind
   you): the "Hide amounts" button in the top bar masks every figure.
   Press it again to show them.
@@ -150,8 +152,10 @@ list; every number can be opened to see how it was worked out."
 - The demo's "today" is 27 October 2026, payroll week. Zarqan Demo Bank
   is invented.
 
-**If it goes wrong.** If the page is blank or half drawn, press reload. If
-the side panel does not close, press Esc or click outside it.
+**If it goes wrong.** If the page is blank or half drawn, press reload; if
+it stays blank, open the address with `?reset=1` on the end. If
+the side panel does not close, press Esc or click outside it. To start
+the story again, use "Reset the demo story" in the person menu.
 
 ## Step 2. Enter the two bank details (2:30 to 5:00)
 
@@ -191,8 +195,9 @@ bounce. It catches it before payday, not after."
 
 **If it goes wrong.** If "Save and check" says the IBAN does not check
 out, click "Fill from bank letter" again and save. If you saved the wrong
-person, click "Undo" in the message at the bottom. Worst case, reload: the
-story restarts at step 1 (about 30 seconds to catch up).
+person, click "Undo" in the message at the bottom. Worst case, choose
+"Reset the demo story" in the person menu: the story restarts at step 1
+(about 30 seconds to catch up). A plain reload keeps the story.
 
 ## Step 3. Switch to the General Manager and sign off (5:00 to 7:00)
 
@@ -329,7 +334,7 @@ Two people in the same team asked for 16 and 17 November.
 first day to 23 November. If the request does not appear for Arjun
 Menon, you are probably signed in as someone else: check "Signed in as". On a
 phone, Safari can reload a tab left in the background, which resets the
-demo; that is expected.
+demo story if it also drops the tab's memory; that is expected.
 
 **OPTIONAL extra: an employee asks for a role.** As "Employee, Jose
 Reyes", open the person menu and choose "Request access or a role
@@ -563,9 +568,11 @@ Say the first four out loud during the demo; keep the rest for questions.
 1. **Browser only, fictional data.** The demo runs in your browser.
    Zarqan Demo Bank, every person, salary, IBAN and Emirates ID is
    invented. There is no server and no database behind it.
-2. **Resets on reload.** Nothing is saved. A reload starts the story
-   again. Each phone has its own copy; phones and the laptop are not
-   connected. Safari may reload a tab left in the background.
+2. **Kept in the tab only.** Entries are kept in the browser tab, not
+   on a server: a reload keeps them, a new tab or "Reset the demo
+   story" starts clean. Each phone has its own copy; phones and the
+   laptop are not connected. Safari may reload a tab left in the
+   background, and may drop its memory of the tab.
 3. **Frankfurt only for the demo.** The demo is hosted in Frankfurt,
    which is fine for invented data only. Where a live account's
    data would live is not decided and would be agreed in writing first.

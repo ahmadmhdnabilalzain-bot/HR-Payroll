@@ -5,8 +5,8 @@ import type { ArOf } from "../types";
 
 export const shell: ArOf<typeof en> = {
   ribbon: "عرض {product} التجريبي: بيانات وهمية",
-  ribbonHint: "كل الأشخاص والأرقام والمبالغ هنا وهمية. لا يُحفظ شيء؛ " +
-    "إعادة التحميل تبدأ من جديد.",
+  ribbonHint: "كل الأشخاص والأرقام والمبالغ هنا وهمية. تبقى إدخالاتك " +
+    "في علامة تبويب المتصفح هذه فقط.",
   sections: "الأقسام",
   navHome: "الرئيسية",
   navPayRun: "دورة الرواتب",
@@ -103,6 +103,7 @@ export const shell: ArOf<typeof en> = {
   profile: "الملف الشخصي",
   signOut: "تسجيل الخروج",
   switchPerson: "عرض تجريبي: تبديل الشخص",
+  resetStory: "إعادة تعيين قصة العرض التجريبي",
   requestRole: "طلب صلاحية أو تغيير دور",
   switchTo: "عرض تجريبي: التبديل إلى {name}، {role}",
   missingTitle: "هذه الصفحة غير موجودة",

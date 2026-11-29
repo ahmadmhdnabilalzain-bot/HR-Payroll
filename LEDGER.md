@@ -2908,3 +2908,176 @@ gross 938,680.94, file 908,430.94 with 25,300.00 held; asserted in
 - Not done: held salary, fines, bonus and commission sends have no
   recipient and no note; pay requests still have no GM list of their own;
   the audit mappers belong to another agent.
+
+## 24ar. Write-and-reflect follow-up: audit gaps, dead code, keeping the story (29 Nov)
+
+From `docs/verification/2026-11-29-write-reflect-audit.md` (ranks 6 and 11
+and section 7). Owner requirement: a client enters something, looks
+somewhere else and sees it; the audit trail records what was done. Rule
+24v still holds: nothing blank, headline figures unchanged. Technical
+rulings, flagged for the next advisor check.
+
+**1. Audit gaps.** Every action type the demo can dispatch now has a
+trail line or a written reason it has none.
+- New: `apps/web/src/demo/audit-gaps.ts`, one typed handler per type
+  (`auditFor` calls it last, so a module's own `audit()` and the old
+  switch win). Covers pay (other dues, fines, pay requests, earlier-job
+  pay, issues reviewed or reopened), people (new employee sent, taken
+  back, restored; endings, transfers, checklist steps; staff paper
+  steps; help-desk replies and steps; safety marks; probation; document
+  checks; Emirates ID shown), time (time card corrections, cover, leave
+  grants, incidents, punch matches, overtime undo, the `files`
+  operations: exit interviews, signatures, encashment and correction
+  asks, uploads, kiosk clocks) and setup (access review keeps, webhook
+  resends, auditor access, privacy, data requests, retention, rule
+  change steps). Every undo writes its own line.
+- Rules each line follows: who did it and to whom; never an amount, an
+  IBAN or typed words (reasons, notes, replies); "signed off", "booked"
+  and "declined", never "approved"; the fine choice says "recover" or
+  "company pays", never the data word "bank". The trail still hides
+  nothing behind Hide amounts because no line carries one.
+- `req-new` now writes a line for a plain question to HR, an air ticket
+  and a change of details (the three the audit saw missing); the undo
+  too. Payslip questions keep their old line.
+- Wrong lines fixed. New-hire wording: `decision()` fell back to
+  "leave" for any approval it could not find, so the GM's sign-off of a
+  new employee said "booked time off". It now looks the id up in new
+  hires, time card corrections, cover, pay requests and leave grants,
+  and an unknown id gets a neutral "a request". Words: new employee,
+  pay request, cover and grant "signed off"; time card correction
+  "booked". Notice wording: "declined the clock-in notice" is now
+  "chose to clock in without the photo".
+- Clock pause and resume get lines (`clock-audit.ts`).
+- Exemptions, each with its reason, are in
+  `apps/web/src/demo/audit-coverage.ts` (`AUDIT_EXEMPT`): the trail's own
+  actions; the clock's pretend time and connection switch; the sandbox
+  pick; docread edits before a draft exists; private chats; hiring
+  drafts; personal saved filters; API key revoke and restore (the Keys
+  screen writes its own line, so a mapper would write two); the
+  auditor's page views (the room keeps its own view log); hiding the
+  Emirates ID again; and the base actions that are a persona switch,
+  sign-in, display or view state, a Home tick or a bell read mark.
+- Test: `tests/unit/audit-coverage.test.ts` lists every base action and
+  every registered slice action and fails if one is in none of: a
+  module's `audit()`, the typed legacy list, `audit-gaps.ts`, the
+  exemptions; also if a type is claimed twice, if a list names a type
+  that no longer exists, or if the legacy list drifts from
+  `auditFor`'s switch. Behaviour tests cover the browser-confirmed gaps
+  (new hire, correction, pay request, fine, question, ticket, details,
+  notice, pause, a `files` op, an undo, no amount, no "approved").
+  Honest limit: the type-level check cannot tell a handler that returns
+  null from one that writes; only the lines with a behaviour test are
+  proven to write.
+- Labels for 17 of the new codes were added to the trail's code map
+  (`reports/source.ts`); the rest read as their code, like the many
+  earlier ones.
+
+**2. Dead code and badges, decided one by one.**
+- `more-claim`, `-withdraw`, `-restore` (and the `claims` state key, the
+  claims branch of `sessionApprovals`): deleted. Nothing dispatched them;
+  expense claims go through the request catalogue (`asks`).
+- `letter-new` (and the `newLetters` key and its row builder in
+  `letterRows`): deleted; nothing dispatched it, letters are sent as
+  asks.
+- `task-uncomment`: deleted; no screen removes a task comment, and a
+  removal would break the append-only story.
+- `pro-unsay`, `pro-unask`, `pro-unquote`: deleted with their audit
+  cases. The other `pro-un*` types are dispatched by the PRO screens
+  and stay.
+- `clock-pause`, `clock-resume`: KEPT. The audit called them dead; they
+  are not. `IndicatorBar` (`clock/Bars.tsx`, mounted in `App.tsx`)
+  dispatches them from the "Pause" and "Resume" buttons of the
+  time-tracking bar. They now write a line.
+- `claimsWaiting` in `nav/areas/sweep-people.ts` (the local one; the
+  overtime badge of the same name in `time/counts.ts` is live and was
+  not touched): replaced by `expensesWaiting`, the person's own claims
+  in the same rows the My expenses page marks "waiting" (asks waiting or
+  returned, and seeded claims nobody decided). No persona has a seeded
+  claim, so every initial badge is unchanged.
+- Existing tests edited, and why: `kernel-registry.test.ts` (two clock
+  types gained a writer, listed as the audit's addition),
+  `fixtures/today-set.json` (the eight removed action types, the two
+  removed state keys, the three removed audit cases), `papers.test.ts`
+  (the letter-new half of one test), `sweep-people.test.ts` (the two
+  more-claim tests became two badge tests). No assertion was weakened;
+  what they pinned no longer exists.
+
+**3. Keeping the story across a reload (section 7).**
+- `apps/web/src/demo/persist.ts` (own file; `state.tsx` gets one import,
+  the initialiser wrap, one hook call and a corrected comment).
+  `sessionStorage`, key `mubinflow-demo-story-v<build>-<shape>`; build
+  from a new `define` in `vite.config.ts` (the build's time, "dev" under
+  vitest), shape from the state's key names, so a code change that adds
+  or drops a field drops the old copy even in dev.
+- Money is a bigint, which `JSON.stringify` refuses: bigint, Set, Map
+  and Date are tagged on write and revived on read (round trip tested
+  with a loan). All slices or none: any extra or missing key or any
+  value of another kind drops the whole copy for the start state; so do
+  corrupt text, another build, blocked or full storage.
+- Written 300 ms after the last change and at once on `pagehide` or when
+  the page is hidden (so an action followed by an instant reload is
+  kept). A reset stops all later writes, so the page that is leaving
+  cannot write the story back. Not kept: role, signedIn, meId,
+  seatGrants, readOnly, focusIssue, sourcesOpen, eidShown, and the two
+  audit switches below.
+- Reset: "Reset the demo story" in the person menu (en and ar; the Arabic
+  is in a file already marked for native review), and `?reset=1`
+  (cleared inside the loader before the read, then taken off the
+  address).
+- Audit tamper, decided: the "edit one entry" switch and the last check
+  are NOT kept. The entries are, so after a reload the chain checks
+  clean and the presenter turns the switch on again; a broken chain
+  that survives a reload would look like a fault in the product.
+- Clock photos are tab memory only (`clock/ports.ts`), so a restored
+  clock event shows "Photo taken" with nothing to open. The photo
+  references now carry a stamp of the page load, so an old event's
+  reference can never name a new photo. Uploaded file bytes
+  (`people/files/blobs.ts`) are guarded by `hasFile`; document readings
+  keep text, not bytes.
+- Words: the top bar hint now reads "Your entries are kept in this
+  browser tab only." (en and ar); the two screen lines that promised a
+  reload starts again (Data backup, governance scene) were reworded; the
+  e2e golden text files were edited by the same replacement, not
+  regenerated. `apps/web/DEMO.md` (new section "Keeping the story"), the
+  sign-in comment, the state-slice comments, and, beyond the two named
+  files, the presenters' `docs/demo/2026-11-27-owner-cheatsheet.md` and
+  `click-script.md` now say that a reload keeps the story and that
+  "Reset the demo story" or `?reset=1` starts it again. This changes how
+  a presenter recovers from a bad screen.
+- e2e: `smoke.spec.ts` gains "an entry survives a reload, and reset
+  clears it". Specs that reload: `opening`, `shifts`, `action-first`
+  and `smoke` reload before any entry exists, so their meaning is
+  unchanged.
+
+**Results.** `pnpm lines`, `pnpm typecheck`, `pnpm lines:test` (21 pass,
+tenant-words ratchet unchanged: web counts equal the baseline) pass. Web
+unit suite, one worker: 199 files, 2083 tests pass, 1 skipped (it
+began before the last two edits, a photo-ref stamp and its test, so
+`persist.test.ts`, `clock.test.ts` and `boundaries.test.ts` were run again
+after). New: `audit-coverage.test.ts` (15), `persist.test.ts` (21),
+`persist-provider.test.tsx` (2). E2E against a build of this branch on a
+free port, one spec at a time: `smoke` (13 pass, 1 phone skip, including
+the new reload and reset test), `opening` (7 pass, 7 skipped by design),
+`shifts` (10 pass). `action-first.spec.ts` could not be loaded here: its
+import of the demo data adapter reaches `import.meta.glob`, which
+Playwright's loader lacks; it fails the same way on an untouched copy
+of the base commit (d3ddfc9a). Its one reload test only checks the
+density preference, which is in `localStorage`, so it is unaffected.
+
+**Residuals.**
+- The two golden text files carry the new hint and screen lines by
+  replacement, not regeneration; the golden walk was not run.
+- E2E specs not run that act and then load the page again by address
+  in the same tab, and so now keep their entries: `expiry-papers`
+  ("employee-sees-own-papers-gm-one-line": uploads a renewal, loads `/`,
+  then signs in as the GM), `sign-in-access` and `messages` (navigation
+  only, probably fine). The trail-count specs (`audit-grows` 61,
+  `audit-room` and `reports-wp7` 58) were read: their flows add only
+  the lines they had before, but they were not run.
+- A kept story that a later code path cannot read would reload into the
+  same fault; `?reset=1` is the way out, and the cheat sheet says so.
+- The type-level audit check cannot tell a handler that returns null
+  from one that writes (see section 1).
+- The people-overlay work may also write new-hire audit lines; the two
+  must be merged so a hire writes one line, not two.
+- Photos of a restored clock event cannot be opened (tab memory only).

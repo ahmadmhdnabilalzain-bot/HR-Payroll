@@ -13,7 +13,8 @@ import type { Role } from "./state";
  * a role word for a persona ("hr", "gm", "it", "manager", "employee")
  * or a person id for one of the other staff. The e2e config seeds
  * `signedIn=hr` so every spec starts signed in as HR. Demo state (the
- * story) stays in memory: signing out keeps it, a reload starts it again.
+ * story) stays in the tab (demo/persist.ts, sessionStorage): signing out
+ * and a reload keep it; "Reset the demo story" or `?reset=1` clears it.
  */
 export const SIGNED_IN_KEY = "signedIn";
 

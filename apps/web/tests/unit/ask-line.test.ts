@@ -118,8 +118,11 @@ describe("E16 audit entries", () => {
       .toBe("people.payslip-question-withdrawn");
   });
 
-  it("leaves-other-tickets-out-of-the-trail", () => {
-    expect(auditFor({ type: "req-new", draft: draft("") }, s0, d))
-      .toBeNull();
+  it("writes-a-plain-question-to-hr-without-a-payslip-line", () => {
+    // Every action is audited (audit-coverage): a plain question to HR
+    // writes its own entry, with no payslip line in it.
+    const e = auditFor({ type: "req-new", draft: draft("") }, s0, d)!;
+    expect(e.action).toBe("people.hr-question-asked");
+    expect(e.summary).not.toContain("payslip line");
   });
 });

@@ -1,4 +1,5 @@
 // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
+import { askRows } from "../../asks/model";
 import { personFor } from "../../demo/time-off";
 import { fixesFor } from "../../people/more/session";
 import { reviewsToDo } from "../../people/appraisal/progress";
@@ -29,12 +30,18 @@ function coversWaiting(c: NavCtx): number {
     c.state.decided[x.approvalId] === undefined).length;
 }
 
-/** Expense claims waiting for the viewer's decision. */
-function claimsWaiting(c: NavCtx): number {
+/** The viewer's own expense claims still waiting: the same rows the My
+ * expenses page marks "waiting" (asks sent from the request catalogue,
+ * and the seeded claims nobody has decided). */
+function expensesWaiting(c: NavCtx): number {
   const me = personFor(c.data, c.state.role);
-  return c.state.claims.filter((x) => !x.withdrawn && x.checkerId === me &&
-    x.employeeId !== me && c.state.decided[x.approvalId] === undefined)
-    .length;
+  const sent = askRows(c.state).filter((a) => a.type === "expense" &&
+    a.employeeId === me && a.claim !== undefined &&
+    (a.progress.state === "waiting" || a.progress.state === "returned"));
+  const seeded = c.data.approvalsInbox().filter((a) =>
+    a.kind === "expense" && a.employeeId === me &&
+    c.state.decided[a.id] === undefined);
+  return sent.length + seeded.length;
 }
 
 /** Time card corrections waiting for the viewer's decision. */
@@ -67,7 +74,7 @@ export const AREAS: readonly Area[] = [
   { id: "me.expenses", section: "me", group: "mine",
     label: { en: "My expenses", ar: "مصروفاتي" }, status: "live",
     archetype: "FA", roles: STAFF, route: mine("expenses"),
-    count: claimsWaiting,
+    count: expensesWaiting,
     keywords: "E08 expense claim receipt reimburse taxi meal travel" },
   { id: "time.my-card", section: "time", group: "attendance",
     label: { en: "My time card", ar: "بطاقة دوامي" }, status: "live",

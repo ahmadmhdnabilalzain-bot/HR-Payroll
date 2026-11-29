@@ -27,23 +27,10 @@ export interface NewRequest {
   by: string;
 }
 
-export interface NewLetter {
-  id: string;
-  kind: LetterKind;
-  employeeId: string;
-  purpose: string;
-  addressee: string;
-  requestedOn: string;
-  /** Who signs it (the General manager). */
-  checkerId: string;
-  by: string;
-}
-
 export interface PapersSlice {
   /** Record id (or "visa#stage") to the latest step taken on it. */
   steps: Record<string, PaperStep>;
   newRequests: NewRequest[];
-  newLetters: NewLetter[];
   /** Counter for ids: made in the reducer, so StrictMode stays sound. */
   nextPaper: number;
 }
@@ -51,11 +38,10 @@ export interface PapersSlice {
 export type PapersAction =
   | { type: "paper-step"; id: string; step: PaperStep }
   | { type: "paper-undo"; id: string }
-  | { type: "request-new"; draft: Omit<NewRequest, "id"> }
-  | { type: "letter-new"; draft: Omit<NewLetter, "id"> };
+  | { type: "request-new"; draft: Omit<NewRequest, "id"> };
 
 export const PAPERS_INITIAL: PapersSlice = { steps: {}, newRequests: [],
-  newLetters: [], nextPaper: 1 };
+  nextPaper: 1 };
 
 export function reducePapers<S extends PapersSlice>(s: S, a: PapersAction)
   : S {
@@ -69,10 +55,6 @@ export function reducePapers<S extends PapersSlice>(s: S, a: PapersAction)
     case "request-new":
       return { ...s, newRequests: [{ ...a.draft,
         id: `rq-new-${s.nextPaper}` }, ...s.newRequests],
-      nextPaper: s.nextPaper + 1 };
-    case "letter-new":
-      return { ...s, newLetters: [{ ...a.draft,
-        id: `lt-new-${s.nextPaper}` }, ...s.newLetters],
       nextPaper: s.nextPaper + 1 };
   }
 }
