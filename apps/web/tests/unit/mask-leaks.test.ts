@@ -90,6 +90,14 @@ const doc = (): PdfDoc => ({ kind: "report", title: "Pay by person",
     total: [...table.total], money: [...table.money] } }],
 });
 
+/** The PDF writer refuses Arabic (src/pdf/arabic.ts), so its copy of the
+ * table carries the same figure in Latin digits. */
+const pdfDoc = (): PdfDoc => {
+  const d = doc();
+  d.sections[0]!.table!.rows[1]![1] = "52000";
+  return d;
+};
+
 const everything = (sheets: ReturnType<typeof sheetsFor>): string =>
   csvOfSheets(sheets) + Object.values(unzip(toXlsx(sheets))).join("\n");
 
@@ -116,14 +124,14 @@ describe("a column marked money is masked by its place, in every file", () => {
 
   it("the PDF holds none of them while hidden, and a pay cell is the mask",
     () => {
-      const text = pdfText(buildPdfBytes({ ...doc(), hideAmounts: true }))
+      const text = pdfText(buildPdfBytes({ ...pdfDoc(), hideAmounts: true }))
         .join("\n");
       for (const leak of ["52000", "850", "9500.5", "52 000", "148 000"]) {
         expect(text, leak).not.toContain(leak);
       }
       expect(text).toContain(MONEY_MASK);
       expect(text).toContain("Ada");
-      const shown = pdfText(buildPdfBytes(doc())).join("\n");
+      const shown = pdfText(buildPdfBytes(pdfDoc())).join("\n");
       expect(shown).toContain("9500.5");
     });
 
