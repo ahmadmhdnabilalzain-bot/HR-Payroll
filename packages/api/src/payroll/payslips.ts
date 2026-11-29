@@ -31,6 +31,15 @@ export function toWirePayslip(id: string, payRunId: string,
       label: r.label, amount: toMoney(r.amount), traceId: r.traceId })),
     reimbursementTotal: toMoney(p.reimbursementTotal),
     salaryNet: toMoney(p.salaryNet), reimbursementNote: p.reimbursementNote,
+    deductions: p.deductions.map((d) => ({ ref: d.ref, kind: d.kind,
+      label: d.label, amount: toMoney(d.amount), traceId: d.traceId })),
+    totalDeductions: toMoney(p.totalDeductions), unpaidDays: p.unpaidDays,
+    deferred: p.deferred.map((d) => ({ ref: d.ref, kind: d.kind,
+      requested: toMoney(d.requested), taken: toMoney(d.taken),
+      deferred: toMoney(d.deferred), reason: d.reason })),
+    flags: p.flags.map((f) => ({ code: f.code, message: f.message,
+      detail: f.detail })),
+    heldFromFile: p.held,
   };
 }
 

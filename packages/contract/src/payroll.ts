@@ -115,6 +115,20 @@ export const PayRun = z.object({
    * details or labour id changed, since the last approved run (field
    * names only). Absent from older servers.
    */
+  /**
+   * The salary net the run computed (outside reimbursements). Absent on
+   * a run made before computation: its pay is gross as entered.
+   */
+  net: Money.optional(),
+  /** People computed but left out of the file for want of an account. */
+  heldPayees: z.number().int().min(0).optional(),
+  heldNet: Money.optional(),
+  /**
+   * `none-recorded`: the company had no timesheet for the month, so no
+   * overtime or rest-day pay was read. `timesheets`: every person had
+   * an approved one.
+   */
+  timeInputs: z.enum(["none-recorded", "timesheets"]).optional(),
   changedSinceLastRun: z.array(z.object({
     employeeId: Id,
     fields: z.array(z.enum(["new", "salary", "bank", "labourPersonId"])),
@@ -166,6 +180,32 @@ export const Settlement = z.discriminatedUnion("status", [
 ]);
 export type Settlement = z.infer<typeof Settlement>;
 
+export const PayslipDeduction = z.object({
+  ref: z.string(),
+  kind: z.string(),
+  label: z.string(),
+  amount: Money,
+  traceId: z.string(),
+});
+export type PayslipDeduction = z.infer<typeof PayslipDeduction>;
+
+export const PayslipDeferred = z.object({
+  ref: z.string(),
+  kind: z.string(),
+  requested: Money,
+  taken: Money,
+  deferred: Money,
+  reason: z.enum(["kind-cap", "overall-cap"]),
+});
+export type PayslipDeferred = z.infer<typeof PayslipDeferred>;
+
+export const PayslipFlag = z.object({
+  code: z.string(),
+  message: z.string(),
+  detail: z.record(z.string(), z.string()),
+});
+export type PayslipFlag = z.infer<typeof PayslipFlag>;
+
 /** One approved expense claim: outside gross, inside net. */
 export const ReimbursementLine = z.object({
   claimId: Id,
@@ -192,5 +232,18 @@ export const Payslip = z.object({
   reimbursementTotal: Money,
   salaryNet: Money,
   reimbursementNote: ReimbursementNote.nullable(),
+  /**
+   * Computed by the engine from stored records (LEDGER 24av); absent on
+   * a payslip made before that. What came off pay after the caps.
+   */
+  deductions: z.array(PayslipDeduction).optional(),
+  totalDeductions: Money.optional(),
+  /** Unpaid days the engine counted in the month. */
+  unpaidDays: z.number().int().min(0).optional(),
+  /** Parts the caps deferred to a later month. */
+  deferred: z.array(PayslipDeferred).optional(),
+  flags: z.array(PayslipFlag).optional(),
+  /** Computed, but not in the payment file: no account on file. */
+  heldFromFile: z.literal("no-payment-account").nullable().optional(),
 });
 export type Payslip = z.infer<typeof Payslip>;

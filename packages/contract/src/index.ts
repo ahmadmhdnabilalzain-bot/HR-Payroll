@@ -11,6 +11,8 @@ export * from "./attendance";
 export * from "./trace";
 export * from "./payroll";
 export * from "./payroll-corrections";
+export * from "./payroll-records";
+export * from "./payroll-policy";
 export * from "./sif";
 export * from "./audit";
 export * from "./approval-subjects";

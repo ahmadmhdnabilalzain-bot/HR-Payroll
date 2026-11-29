@@ -65,7 +65,7 @@ describe("half-day leave", () => {
     expect(row.takenDays).toBe(0.5);
   });
 
-  it("half_day_unpaid_leave_counts_as_partial", async () => {
+  it("half_day_unpaid_leave_is_a_named_problem_not_a_whole_day", async () => {
     const id = await typeWith("Type U", null, { halfDays: true,
       payrollKind: "unpaid" }, false);
     const am = await ask(id, "2026-04-08", "am");
@@ -85,7 +85,9 @@ describe("half-day leave", () => {
     const body = await r.json() as any;
     expect(r.status).toBe(422);
     expect(body.error.code).toBe("PAY_RUN_PROBLEMS");
-    expect(JSON.stringify(body)).toContain("ENTERED_AMOUNTS_REQUIRED");
+    expect(body.error.detail.problems).toEqual([{
+      employeeId: s.emp.report, code: "VALIDATION_FAILED",
+      missing: ["halfDayAbsence"] }]);
   });
 
   it("am_and_pm_of_two_types_keep_their_own_types", async () => {

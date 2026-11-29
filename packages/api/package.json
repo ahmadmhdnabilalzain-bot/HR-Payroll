@@ -22,6 +22,7 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.5.16",
+    "@payroll/demo-data": "workspace:*",
     "@types/node": "22.20.7",
     "@types/pg": "8.23.1",
     "pdfjs-dist": "6.4.299"

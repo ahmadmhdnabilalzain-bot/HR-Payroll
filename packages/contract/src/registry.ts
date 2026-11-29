@@ -16,6 +16,8 @@ import * as leave from "./leave";
 import * as lists from "./lists";
 import * as payroll from "./payroll";
 import * as corrections from "./payroll-corrections";
+import * as records from "./payroll-records";
+import * as policy from "./payroll-policy";
 import { Health, NoContent } from "./primitives";
 import { HR_SCHEMAS } from "./registry-hr";
 import * as sif from "./sif";
@@ -48,6 +50,9 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...pick(payroll, ["PayRunEntry", "PayRunCreate", "PayRunProblem",
     "PayRun", "PayslipLine", "Settlement", "Payslip"]),
   ...pick(corrections, ["AccountCorrection", "AccountCorrectionList"]),
+  ...pick(policy, ["PayrollPolicyInput", "PayrollPolicy"]),
+  ...pick(records, ["PayTermsUpdate", "PayTerms", "PayDeductionCreate",
+    "PayDeduction", "PayDeductionList"]),
   ...pick(sif, ["Finding", "SifFile", "SifText", "SalaryFile",
     "SalaryText"]),
   ...pick(audit, ["AuditEvent", "AuditVerifyResult", "AuditEventPage"]),

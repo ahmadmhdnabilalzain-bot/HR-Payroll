@@ -1,0 +1,199 @@
+import { beforeAll, describe, expect, it } from "vitest";
+import { withTenant } from "../src/db/tenant";
+import { driftOf } from "../src/payroll/run-totals";
+import {
+  addOwner,
+  postRun,
+  seedCompany,
+  type Seeded,
+  type SeedUser,
+} from "./helpers/seed";
+import { call, makeApp } from "./helpers/test-app";
+
+const WPS = { employerId: "0000000123456", bankRoutingCode: "802420101" };
+const LOAN = (employeeId: string, ref = "LN-1") => ({ employeeId,
+  kind: "loan", ref, amount: "2000.00", instalment: "600.00",
+  consentOnFile: true });
+
+describe("pay records, policy and the computed run", () => {
+  let ctx: Awaited<ReturnType<typeof makeApp>>;
+  let s: Seeded;
+  let owner2: SeedUser;
+  const as = (u: SeedUser, method: string, path: string, body?: unknown) =>
+    call(ctx.app, u.token, s.companyId, method, path, body);
+  beforeAll(async () => {
+    ctx = await makeApp({ start: "2026-03-31T15:00:00.000Z" });
+    s = await seedCompany(ctx, "rec");
+    owner2 = await addOwner(ctx, s);
+  }, 120_000);
+
+  it("only owner and HR touch pay terms, deductions and policy", async () => {
+    const e = s.emp.report;
+    for (const u of [s.manager, s.employee]) {
+      for (const [m, p, b] of [
+        ["GET", `/v1/employees/${e}/pay-terms`, undefined],
+        ["PUT", `/v1/employees/${e}/pay-terms`, { probationEndDate: null,
+          normalHoursPerDay: 8, shiftWorker: false }],
+        ["GET", "/v1/pay-deductions", undefined],
+        ["POST", "/v1/pay-deductions", LOAN(e)],
+        ["GET", "/v1/payroll-policy", undefined],
+      ] as const) {
+        expect((await as(u, m, p, b)).status, `${m} ${p}`).toBe(403);
+      }
+    }
+    const put = await as(s.hr, "PUT", "/v1/payroll-policy", {
+      overtimeMinMinutes: 0, overtimeRoundMinutes: 1,
+      overtimeRounding: "nearest" });
+    expect(put.status, "hr may not set policy").toBe(403);
+  });
+
+  it("pay terms: written, read back, audited by field name", async () => {
+    const e = s.emp.report;
+    expect((await as(s.hr, "GET", `/v1/employees/${e}/pay-terms`)).status)
+      .toBe(404);
+    const w = await as(s.hr, "PUT", `/v1/employees/${e}/pay-terms`,
+      { probationEndDate: "2026-02-01", normalHoursPerDay: 7,
+        shiftWorker: true });
+    expect(w.status, w.text).toBe(200);
+    expect((await as(s.hr, "GET", `/v1/employees/${e}/pay-terms`)).body)
+      .toMatchObject({ employeeId: e, normalHoursPerDay: 7,
+        shiftWorker: true, probationEndDate: "2026-02-01" });
+    const a = await as(s.hr, "GET", "/v1/audit-events?limit=50");
+    const ev = (a.body.items as any[]).find((x) =>
+      x.action === "employee.pay-terms.updated")!;
+    expect(ev.data.changed).toEqual(["probationEndDate",
+      "normalHoursPerDay", "shiftWorker"]);
+    expect((await as(s.hr, "PUT", `/v1/employees/${e}/pay-terms`,
+      { probationEndDate: null, normalHoursPerDay: 99,
+        shiftWorker: false })).status).toBe(400);
+    expect((await as(s.hr, "PUT",
+      "/v1/employees/00000000-0000-4000-8000-0000000000aa/pay-terms",
+      { probationEndDate: null, normalHoursPerDay: 8,
+        shiftWorker: false })).status).toBe(404);
+  });
+
+  it("deductions: validated, unique per person, audited, cancellable",
+    async () => {
+      const e = s.emp.report2;
+      const made = await as(s.hr, "POST", "/v1/pay-deductions", LOAN(e));
+      expect(made.status, made.text).toBe(201);
+      expect(made.body).toMatchObject({ status: "open", taken: "0.00",
+        remaining: "2000.00", instalment: "600.00" });
+      const bad = [
+        { ...LOAN(e, "LN-2"), instalment: undefined },
+        { ...LOAN(e, "LN-3"), kind: "damage" },
+        LOAN(e, "gpssa"), LOAN(e, "GPSSA"), LOAN(e, "has space"),
+        LOAN(e, "x".repeat(21)),
+        { ...LOAN(e, "LN-4"), amount: "0.00" }];
+      for (const b of bad) {
+        expect((await as(s.hr, "POST", "/v1/pay-deductions", b)).status,
+          JSON.stringify(b)).toBe(400);
+      }
+      expect((await as(s.hr, "POST", "/v1/pay-deductions", LOAN(e))).status)
+        .toBe(400);
+      expect((await as(s.hr, "POST", "/v1/pay-deductions", LOAN(
+        "00000000-0000-4000-8000-0000000000aa"))).status).toBe(404);
+      const list = await as(s.hr, "GET",
+        `/v1/pay-deductions?employeeId=${e}&status=open`);
+      expect(list.body.items).toHaveLength(1);
+      const gone = await as(s.hr, "POST",
+        `/v1/pay-deductions/${made.body.id}/cancel`);
+      expect(gone.body.status).toBe("cancelled");
+      expect((await as(s.hr, "POST",
+        `/v1/pay-deductions/${made.body.id}/cancel`)).status).toBe(400);
+      const a = await as(s.hr, "GET", "/v1/audit-events?limit=50");
+      const text = JSON.stringify(a.body);
+      expect(text).toContain("pay-deduction.created");
+      expect(text).toContain("pay-deduction.cancelled");
+      expect(text).not.toContain("2000.00");
+      expect(text).not.toContain("LN-1");
+    });
+
+  it("policy: defaults, then versions, each audited", async () => {
+    expect((await as(s.owner, "GET", "/v1/payroll-policy")).body)
+      .toMatchObject({ version: 0, overtimeMinMinutes: 0,
+        overtimeRoundMinutes: 1, overtimeRounding: "nearest",
+        setBy: null });
+    const v1 = await as(s.owner, "PUT", "/v1/payroll-policy",
+      { overtimeMinMinutes: 30, overtimeRoundMinutes: 15,
+        overtimeRounding: "down" });
+    expect(v1.status, v1.text).toBe(200);
+    expect(v1.body).toMatchObject({ version: 1, overtimeMinMinutes: 30 });
+    const v2 = await as(s.owner, "PUT", "/v1/payroll-policy",
+      { overtimeMinMinutes: 30, overtimeRoundMinutes: 15,
+        overtimeRounding: "up" });
+    expect(v2.body.version).toBe(2);
+    const a = await as(s.hr, "GET", "/v1/audit-events?limit=50");
+    const evs = (a.body.items as any[]).filter((x) =>
+      x.action === "payroll-policy.updated");
+    expect(evs.map((x) => x.data.changed).sort()).toEqual(
+      [["overtimeRounding"], ["overtimeMinMinutes", "overtimeRoundMinutes",
+        "overtimeRounding"]].sort());
+    expect((await as(s.owner, "PUT", "/v1/payroll-policy",
+      { overtimeMinMinutes: 0, overtimeRoundMinutes: 0,
+        overtimeRounding: "up" })).status).toBe(400);
+  });
+
+  it("a month with some timesheets names who has none, by count",
+    async () => {
+      await withTenant(ctx.deps.db, { companyId: s.companyId,
+        userId: null }, (tx) => tx.query(`INSERT INTO timesheets (id,
+        company_id, employee_id, year, month, status, created_at) VALUES
+        ($1, $2, $3, 2027, 1, 'draft', now())`,
+      [ctx.deps.newId(), s.companyId, s.emp.report]));
+      const r = await postRun(ctx, s.hr, s, "jan-1", { period:
+        { year: 2027, month: 1 }, entries: [] });
+      expect(r.status).toBe(422);
+      expect(r.body.error.code).toBe("PAY_RUN_PROBLEMS");
+      expect(r.body.error.detail.counts).toEqual([
+        { name: "timesheet", count: "3" },
+        { name: "timesheetNotApproved", count: "1" }]);
+      expect(r.body.error.detail.problems).toHaveLength(4);
+      expect(r.text).not.toMatch(/\d+\.\d{2}/);
+    });
+
+  it("a run takes the deduction off pay, the file pays the net, " +
+    "and approval records the take", async () => {
+    const e = s.emp.report;
+    expect((await as(s.hr, "POST", "/v1/pay-deductions", LOAN(e, "LN-9")))
+      .status).toBe(201);
+    const run = await postRun(ctx, s.hr, s, "mar-1", { period:
+      { year: 2026, month: 3 }, entries: [] });
+    expect(run.status, run.text).toBe(201);
+    expect(run.body.timeInputs).toBe("none-recorded");
+    const slips = (await as(s.hr, "GET",
+      `/v1/pay-runs/${run.body.id}/payslips`)).body.items as any[];
+    const mine = slips.find((p) => p.employeeId === e)!;
+    expect(mine).toMatchObject({ gross: "3722.22", totalDeductions: "600.00",
+      salaryNet: "3122.22", net: "3122.22" });
+    expect(mine.deductions).toEqual([expect.objectContaining({
+      ref: "LN-9", kind: "loan", amount: "600.00" })]);
+    expect(mine.notComputed).toContain("no timesheets for this month: " +
+      "overtime and rest-day pay are not included");
+    const gross = Number(run.body.gross) * 100;
+    expect(Number(run.body.net) * 100).toBe(gross - 60000);
+    const ok = await as(owner2, "POST", `/v1/pay-runs/${run.body.id}/approve`);
+    expect(ok.status, ok.text).toBe(200);
+    const d = (await as(s.hr, "GET", `/v1/pay-deductions?employeeId=${e}`))
+      .body.items[0];
+    expect(d).toMatchObject({ taken: "600.00", remaining: "1400.00" });
+    expect((await as(s.owner, "PATCH", "/v1/company", { wps: WPS })).status)
+      .toBe(200);
+    const f = await as(s.hr, "POST", `/v1/pay-runs/${run.body.id}/sif`);
+    expect(f.status, f.text).toBe(201);
+    expect(f.body.total).toBe(run.body.net);
+  });
+});
+
+describe("driftOf", () => {
+  const slip = (id: string, gross: string, net: string) =>
+    ({ employeeId: id, gross, salaryNet: net }) as any;
+  const now = (id: string, gross: bigint, net: bigint) =>
+    ({ employeeId: id, gross, salaryNet: net }) as any;
+  it("is empty when the run reproduces, and names who differs", () => {
+    expect(driftOf([slip("a", "10.00", "9.00")],
+      [now("a", 1000n, 900n)])).toEqual([]);
+    expect(driftOf([slip("a", "10.00", "9.00"), slip("b", "1.00", "1.00")],
+      [now("a", 1000n, 899n), now("c", 1n, 1n)])).toEqual(["a", "b", "c"]);
+  });
+});

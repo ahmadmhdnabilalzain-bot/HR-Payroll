@@ -91,6 +91,7 @@ const ID_KIND: Record<string, Kind> = {
   listCalendarFeeds: null, getSsoSettings: null,
   listWebhookEndpoints: null, listWebhookDeliveries: null,
   listApiKeys: null,
+  getPayTerms: "employee", listPayDeductions: null, getPayrollPolicy: null,
 };
 
 /** Query strings a route needs. */
@@ -181,6 +182,11 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
       "/v1/leave-types", { name: "Type A", paid: true, annualDays: 30 }))
       .body.id;
     hr = await seedHr(ctx, s);
+    for (const t of TARGETS) {
+      await call(ctx.app, s.hr.token, s.companyId, "PUT",
+        `/v1/employees/${s.emp[t]}/pay-terms`, { probationEndDate: null,
+          normalHoursPerDay: 8, shiftWorker: false });
+    }
   });
   /** Every `{id}` to try for a route, with the record it belongs to. */
   const idsFor = (kind: Kind): [Target | null, string | null][] =>

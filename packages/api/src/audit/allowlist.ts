@@ -5,6 +5,7 @@ import { ISO_DATE, TIME_CHECKS } from "./allowlist-time";
 import { HR_CHECKS } from "./hr-allowlist";
 import { EXPENSE_AUDIT_CHECKS } from "./allowlist-expenses";
 import { LEDGER_AUDIT_CHECKS } from "./allowlist-ledger";
+import { PAY_AUDIT_CHECKS } from "./allowlist-pay";
 
 /**
  * Audit `data` is an allowlist: each key has a shape check, and any
@@ -78,6 +79,7 @@ const CHECKS: Record<string, Check> = {
   ...CHANNEL_AUDIT_CHECKS,
   ...DOCUMENT_AUDIT_CHECKS,
   ...LEDGER_AUDIT_CHECKS,
+  ...PAY_AUDIT_CHECKS,
 };
 
 export const AUDIT_KEYS = Object.keys(CHECKS);

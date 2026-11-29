@@ -4,10 +4,13 @@ import { canonicalJson, sha256Hex } from "../audit/canonical";
 import type { Db } from "../db/db";
 import type { HandlerDeps } from "../deps";
 import { claimsForNewRun, claimsOfRun } from "../expenses/run-claims";
-import { unpaidLeaveDaysIn } from "../leave/balances";
 import { listEmployees, sealerFor } from "../people/employees";
+import { wpsRouteOf } from "../tenant/wps-route";
 import { inPeriod, type RunSnapshot, type SnapshotEmployee } from "./compute";
 import { problemsError } from "./problems";
+import { loadPolicy } from "./policy-store";
+import { loadRunInputs } from "./run-load";
+import { EMPTY_INPUTS } from "./run-types";
 
 /**
  * Which approved claims a snapshot pays: for a new run, the approved
@@ -18,8 +21,10 @@ export type ClaimSource = { newRun: true } | { runId: string };
 /**
  * Everything a run's arithmetic depends on, read in the request's
  * transaction: in-period employees with their recurring components
- * (salary version), approved unpaid leave days in the month, and the
- * approved expense claims it reimburses.
+ * (salary version), the engine's inputs for each (approved leave,
+ * timesheet overtime, pay terms, deductions and loans: run-load.ts),
+ * the tenant's salary-file route, and the approved expense claims it
+ * reimburses.
  */
 export async function buildSnapshot(tx: Db, deps: HandlerDeps,
   companyId: string, body: PayRunCreate, source: ClaimSource)
@@ -47,17 +52,25 @@ export async function buildSnapshot(tx: Db, deps: HandlerDeps,
       unreadable.push({ employeeId: r.id, code: "EMPLOYEE_DATA_UNREADABLE",
         missing: [...r.unreadable] });
     }
-    e.unpaidLeaveDays = await unpaidLeaveDaysIn(tx, companyId, r.id,
-      body.period);
     employees.push(e);
   }
   if (unreadable.length > 0) throw problemsError(unreadable);
+  const loaded = await loadRunInputs(tx, deps, companyId, body.period,
+    employees.map((e) => ({ id: e.employeeId, joiningDate: e.joiningDate,
+      lastWorkingDate: e.lastWorkingDate })));
+  for (const e of employees) {
+    e.inputs = loaded.byEmployee.get(e.employeeId)!;
+    e.unpaidLeaveDays = e.inputs.absences.filter((a) =>
+      a.kind === "unpaid").length;
+  }
   const ids = employees.map((e) => e.employeeId);
   const reimbursements = "runId" in source
     ? await claimsOfRun(tx, companyId, source.runId)
     : await claimsForNewRun(tx, companyId, ids, body.excludeClaimIds ?? []);
   return { period: body.period, employees, entries: body.entries,
-    reimbursements };
+    reimbursements, timeInputs: loaded.timeInputs,
+    wpsRoute: await wpsRouteOf(tx, companyId),
+    policy: await loadPolicy(tx, companyId) };
 }
 
 /** Keyed fingerprint under the company key (`Sealer.mac`). */
@@ -90,6 +103,13 @@ export async function openSnapshot(tx: Db, deps: HandlerDeps,
     RunSnapshot;
   for (const e of s.employees) {
     for (const c of e.components) c.amount = fils(BigInt(c.amount));
+    // A snapshot sealed before computation has no inputs: read empty.
+    e.inputs = { ...EMPTY_INPUTS, ...e.inputs };
+    for (const d of e.inputs.deductions) d.amount = fils(BigInt(d.amount));
+    for (const l of e.inputs.loans) {
+      l.instalment = fils(BigInt(l.instalment));
+      l.balance = fils(BigInt(l.balance));
+    }
   }
   s.reimbursements = (s.reimbursements ?? []).map((r) => ({ ...r,
     amount: fils(BigInt(r.amount)) }));

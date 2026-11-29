@@ -22,7 +22,10 @@ export const TraceRule = z.object({
 export type TraceRule = z.infer<typeof TraceRule>;
 
 /**
- * Wire encoding of `TraceLine.result` on payslip `pay.*` lines (and on
+ * Wire encoding of `TraceLine.result` on payslip money lines (the
+ * engine's `earn.*`, `ded.*` and `pay.*` lines; its day and rate
+ * lines, such as `payroll.days`, carry a count or a fraction, and a
+ * line the engine could not compute says "not computed") and on
  * the engine's money lines, e.g. `gratuity.total`, `leave.pay`,
  * `settlement.total`; not on `service.days` or `service.years`, whose
  * results are counts): the amount in integer fils as a
