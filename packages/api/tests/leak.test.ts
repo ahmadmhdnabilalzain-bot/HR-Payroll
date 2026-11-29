@@ -93,6 +93,7 @@ const ID_KIND: Record<string, Kind> = {
   listApiKeys: null,
   getPayTerms: "employee", listPayDeductions: null, getPayrollPolicy: null,
   getPayRunChain: null,
+  getPaymentChannel: null, getPayment: "payRun",
 };
 
 /** Query strings a route needs. */
@@ -122,6 +123,8 @@ function visible(role: Role, t: Target | null, kind: Kind): boolean {
 }
 
 const NEUTRAL_FILE_IDS = new Set(["getSalaryFile", "downloadSalaryFile"]);
+/** The run was not sent: a status read answers 404 (24cb). */
+const UNSENT_IDS = new Set(["getPayment"]);
 
 function expected(r: RouteDef, role: Role, t: Target | null): number {
   if (!r.roles.includes(role)) return 403;
@@ -130,7 +133,7 @@ function expected(r: RouteDef, role: Role, t: Target | null): number {
   }
   // This company's route is `required`: the neutral salary file routes
   // answer 404 for everyone allowed (wps-route.test.ts covers the rest).
-  if (NEUTRAL_FILE_IDS.has(r.id)) return 404;
+  if (NEUTRAL_FILE_IDS.has(r.id) || UNSENT_IDS.has(r.id)) return 404;
   const kind = ID_KIND[r.id] ?? null;
   if ((t !== null || kind !== null) && !visible(role, t, kind)) return 404;
   return r.status;

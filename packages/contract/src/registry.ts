@@ -11,6 +11,7 @@ import { EXPENSE_SCHEMAS } from "./registry-expenses";
 import { LEDGER_SCHEMAS } from "./registry-ledger";
 import { MONTH_END_SCHEMAS } from "./registry-month-end";
 import { PAYABLES_SCHEMAS } from "./registry-payables";
+import { PAYMENT_SCHEMAS } from "./registry-payment";
 import { TENANT_SCHEMAS } from "./registry-tenant";
 import * as leave from "./leave";
 import * as lists from "./lists";
@@ -66,6 +67,7 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...DOCUMENT_SCHEMAS,
   ...LEDGER_SCHEMAS,
   ...PAYABLES_SCHEMAS,
+  ...PAYMENT_SCHEMAS,
   ...MONTH_END_SCHEMAS,
   ...TENANT_SCHEMAS,
 };

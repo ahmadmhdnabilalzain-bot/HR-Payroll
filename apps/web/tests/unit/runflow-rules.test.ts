@@ -32,6 +32,13 @@ import {
   type FileLine,
   type ResultLine,
 } from "../../src/payrun/flow/model";
+import {
+  DEMO_WHY,
+  demoRefOf,
+  demoResultLines,
+  demoSendFor,
+  parseRejectLines,
+} from "../../src/payrun/flow/demo";
 import type { RunFlowAction } from "../../src/payrun/flow/state";
 import { financeHolder, runView } from "../../src/payrun/flow/view";
 
@@ -455,5 +462,91 @@ describe("the books follow the file, and the file's returns", () => {
       .find((j) => j.id === "auto:file:2026-10")!;
     expect(whole.total - part.total).toBe(250_000n);
     expect(ledgerOf(paid(s2)).exceptions).toEqual([]);
+  });
+});
+
+describe("the Demo channel", () => {
+  const signed = go(asGm(go(asFin(), check())), sign);
+  const sentVia = (rule: { rejectLines: number[]; fundsShort: boolean }) => {
+    const demo = demoSendFor(LINES, rule);
+    let s = go(asHr(signed), issue());
+    s = go(asHr(s), { type: "rf-submit", by: hr, on, via: "demo",
+      ref: demoRefOf("ZDB-PAYROLL-2026-10.sif"), demo });
+    return { s, demo };
+  };
+
+  it("makes one reference per file name, with no long digit run", () => {
+    const r = demoRefOf("ZDB-PAYROLL-2026-10.sif");
+    expect(r).toMatch(/^SBX-[0-9A-F]{8}$/);
+    expect(demoRefOf("ZDB-PAYROLL-2026-10.sif")).toBe(r);
+    expect(demoRefOf("other.sif")).not.toBe(r);
+  });
+
+  it("reads typed line numbers: whole, in range, no repeats", () => {
+    expect(parseRejectLines("4, 2 2;9 x 0 -1 1.5", 4)).toEqual([2, 4]);
+    expect(parseRejectLines("", 4)).toEqual([]);
+  });
+
+  it("confirms funds by the rule and says so in the audit line", () => {
+    const { s, demo } = sentVia({ rejectLines: [], fundsShort: false });
+    expect(demo.funds).toBe("confirmed");
+    expect(s.runFlow.submit).toMatchObject({ via: "demo", demo });
+    const a = s.auditAdded.at(-1);
+    expect(a?.action).toBe("pay.file-demo-sent");
+    expect(a?.summary).toContain("Demo channel");
+    expect(a?.summary).toContain("Nothing left the system");
+  });
+
+  it("returns the listed lines and adds up to the file's total", () => {
+    const d1 = demoSendFor(LINES, { rejectLines: [2, 4],
+      fundsShort: false });
+    const lines = demoResultLines(LINES, d1);
+    expect(lines.map((l) => l.status)).toEqual(["paid", "rejected",
+      "paid", "rejected"]);
+    expect(lines[1]?.why).toBe(DEMO_WHY["demo-rule"]);
+    expect(lines.reduce((a, l) => a + l.fils, 0)).toBe(1_000_000);
+  });
+
+  it("returns every line when the demo says funds are short", () => {
+    const d1 = demoSendFor(LINES, { rejectLines: [], fundsShort: true });
+    expect(d1.funds).toBe("insufficient");
+    const lines = demoResultLines(LINES, d1);
+    expect(lines.every((l) => l.status === "rejected" &&
+      l.why === DEMO_WHY["no-funds"])).toBe(true);
+  });
+
+  it("reads its answer once, and the rest of the flow still works", () => {
+    const { s, demo } = sentVia({ rejectLines: [3], fundsShort: false });
+    const result: RunFlowAction = { type: "rf-result", by: hr, on,
+      source: "demo", lines: demoResultLines(LINES, demo) };
+    const done = go(asHr(s), result);
+    expect(done.runFlow.result?.source).toBe("demo");
+    expect(done.auditAdded.at(-1)?.summary).toContain(
+      "Demo channel's answer");
+    expect(rejectedOpen(done.runFlow, [])).toHaveLength(1);
+    expect(reduce(asHr(done), result as Action)).toEqual(asHr(done));
+  });
+
+  it("refuses a demo rule on another route, and a demo answer without one",
+    () => {
+      const demo = demoSendFor(LINES, { rejectLines: [], fundsShort: false });
+      const issued = go(asHr(signed), issue());
+      const bad = { type: "rf-submit", by: hr, on, via: "portal",
+        ref: "REF-1", demo } as RunFlowAction;
+      expect(reduce(asHr(issued), bad as Action)).toEqual(asHr(issued));
+      const noRule = { type: "rf-submit", by: hr, on, via: "demo",
+        ref: "SBX-1" } as RunFlowAction;
+      expect(reduce(asHr(issued), noRule as Action)).toEqual(asHr(issued));
+      const typed = go(asHr(issued), { type: "rf-submit", by: hr, on,
+        via: "portal", ref: "REF-1" });
+      const fake: RunFlowAction = { type: "rf-result", by: hr, on,
+        source: "demo", lines: resultLines(LINES, {}) };
+      expect(reduce(asHr(typed), fake as Action)).toEqual(asHr(typed));
+    });
+
+  it("says funds are not known for a person-typed route", () => {
+    const typed = go(asHr(go(asHr(signed), issue())), { type: "rf-submit",
+      by: hr, on, via: "portal", ref: "REF-1" });
+    expect(typed.runFlow.submit?.demo).toBeUndefined();
   });
 });

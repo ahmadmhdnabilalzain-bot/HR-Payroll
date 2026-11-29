@@ -236,4 +236,46 @@ describe("the chain setting and the file's life", () => {
       { name: "Try to issue a second file" }));
     expect(await screen.findByRole("alert")).toBeTruthy();
   });
+
+  it("walks the Demo channel: labelled, funds, per-payment status",
+    async () => {
+      const { container } = show(<LifeCard />, { ...HR, approve: true });
+      fireEvent.click(await screen.findByRole("button",
+        { name: "Issue the salary file" }, { timeout: 4000 }));
+      await screen.findByText(/is issued and is not taken back/);
+      expect(container.textContent).toContain("Not asked yet.");
+      fireEvent.change(screen.getByLabelText("Where it went"),
+        { target: { value: "demo" } });
+      expect(container.textContent).toContain("Demo channel.");
+      expect(container.textContent).toContain(
+        "nothing is sent to anyone");
+      fireEvent.change(screen.getByLabelText(
+        "Lines the demo returns (numbers, optional)"),
+      { target: { value: "1 2 3" } });
+      fireEvent.click(screen.getByRole("button",
+        { name: "Send through the Demo channel" }));
+      expect(await screen.findByText(/Confirmed by the demo rule/))
+        .toBeTruthy();
+      expect(container.textContent).toContain("Received by the demo");
+      fireEvent.click(screen.getByRole("button",
+        { name: "Read the Demo channel's status" }));
+      expect((await screen.findAllByText("Returned (demo)")).length)
+        .toBeGreaterThan(0);
+      expect(screen.getAllByText("Paid (demo)").length).toBeGreaterThan(1);
+      expect(container.textContent).not.toMatch(/bank/i);
+    }, 30_000);
+
+  it("says funds are not known for a person-typed route", async () => {
+    const { container } = show(<LifeCard />, { ...HR, approve: true });
+    fireEvent.click(await screen.findByRole("button",
+      { name: "Issue the salary file" }, { timeout: 4000 }));
+    await screen.findByText(/is issued and is not taken back/);
+    fireEvent.change(screen.getByLabelText("Reference you were given"),
+      { target: { value: "REF-9" } });
+    fireEvent.click(screen.getByRole("button",
+      { name: "Record where it went" }));
+    expect(await screen.findByText(/Not known\. Nothing here can see/))
+      .toBeTruthy();
+    expect(container.textContent).not.toContain("by the demo rule");
+  });
 });

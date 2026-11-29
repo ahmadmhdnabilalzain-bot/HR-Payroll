@@ -12,6 +12,7 @@ import {
   whyNotResult,
   whyNotSubmit,
   ROUTES,
+  type DemoSend,
   type ResultLine,
   type Route,
   type RunFlow,
@@ -36,9 +37,10 @@ export type RunFlowAction =
   | { type: "rf-resubmit"; run: string; by: string; on: string }
   | { type: "rf-issue"; run: string; by: string; on: string; name: string;
     people: number; total: number; blockers: string[] }
-  | { type: "rf-submit"; by: string; on: string; via: Route; ref: string }
+  | { type: "rf-submit"; by: string; on: string; via: Route; ref: string;
+    demo?: DemoSend }
   | { type: "rf-result"; by: string; on: string; lines: ResultLine[];
-    source: "typed" | "list" }
+    source: "typed" | "list" | "demo" }
   | { type: "rf-close"; by: string; on: string; ledgerPaid: boolean;
     reconciled: boolean; others: { type: string; state: string;
       line: number | null; rect: string | null }[] };
@@ -135,13 +137,18 @@ export function reduceRunFlow<S extends Host>(s: S, a: RunFlowAction): S {
       if (!ROUTES.includes(a.via) || whyNotSubmit(f, ref) !== null) {
         return s;
       }
-      return swap(s, { submit: { by: a.by, on: a.on, via: a.via, ref } });
+      // The Demo channel needs its rule; no other route may carry one.
+      if ((a.via === "demo") !== (a.demo !== undefined)) return s;
+      return swap(s, { submit: { by: a.by, on: a.on, via: a.via, ref,
+        ...(a.demo === undefined ? {} : { demo: a.demo }) } });
     }
     case "rf-result": {
       if (seat !== "hr") return s;
       const lines = a.lines.map((l) => ({ ...l, name: clean(l.name, 120),
         why: clean(l.why, 200) }));
       if (whyNotResult(f, lines) !== null) return s;
+      // A demo answer is read only from a send through the demo.
+      if ((a.source === "demo") !== (f.submit?.via === "demo")) return s;
       return swap(s, { result: { by: a.by, on: a.on, lines,
         source: a.source } });
     }

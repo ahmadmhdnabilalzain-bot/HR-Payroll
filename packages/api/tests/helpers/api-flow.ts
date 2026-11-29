@@ -264,5 +264,10 @@ async function payroll(hit: Hitter, owner: string, owner2: string,
   const sif = await hit("generateSif", owner, c, { id });
   await hit("getSifFile", owner, c, { id: sif.body.id });
   await hit("downloadSifFile", owner, c, { id: sif.body.id });
+  // The payment channel (24cb): the demo channel sends the file once.
+  await hit("getPaymentChannel", owner, c);
+  await hit("putPaymentChannel", owner, c, {}, { id: "sandbox" });
+  await hit("submitPayment", owner, c, { id }, {});
+  await hit("getPayment", owner, c, { id });
   return id;
 }

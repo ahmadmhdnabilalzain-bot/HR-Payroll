@@ -18,9 +18,23 @@ import {
  * Money is whole fils in a safe integer (the web state is saved as
  * JSON), checked on the way in.
  */
-export type Route = "portal" | "email" | "host" | "exchange";
+export type Route = "portal" | "email" | "host" | "exchange" | "demo";
 export const ROUTES: readonly Route[] = ["portal", "email", "host",
-  "exchange"];
+  "exchange", "demo"];
+
+/**
+ * What the Demo channel was told and answered at the send (LEDGER
+ * 24cb). The rule is stored with the send so a reload reads the same
+ * answer. Nothing was sent to any institution.
+ */
+export interface DemoSend {
+  /** File line numbers the demo returns. */
+  rejectLines: number[];
+  /** The demo says the payer's funds are short. */
+  fundsShort: boolean;
+  /** The demo's funds answer at the send. */
+  funds: "confirmed" | "insufficient";
+}
 
 export interface FlowFile extends Signed {
   name: string;
@@ -32,6 +46,8 @@ export interface FlowSubmit extends Signed {
   via: Route;
   /** The institution's own reference for the file, as typed. */
   ref: string;
+  /** Present only when `via` is the Demo channel. */
+  demo?: DemoSend;
 }
 
 export interface ResultLine {
@@ -46,7 +62,7 @@ export interface ResultLine {
 
 export interface FlowResult extends Signed {
   lines: ResultLine[];
-  source: "typed" | "list";
+  source: "typed" | "list" | "demo";
 }
 
 export interface FlowCheck extends Signed {
