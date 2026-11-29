@@ -3,11 +3,9 @@ import { bonusStatus } from "../demo/bonus-state";
 import { settlementTotal } from "../demo/figures";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
-import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { FilterList } from "../ui/templates";
-import { dayMonth } from "./derive";
 import { usePay } from "./load";
 import s from "./pay.module.css";
 import type { DeductionLine } from "./types";
@@ -51,14 +49,14 @@ type Item = { key: string; name: string; what: string; when: string;
  */
 export function OffCycle() {
   const pay = usePay();
-  const { data, state } = useDemo();
-  const { lang } = useLocale();
-  const payday = dayMonth(data.payCalendar().payday, lang);
+  const { state } = useDemo();
   const items: Item[] = [
     ...state.bonusRuns.map((r) => ({ key: r.id, name: r.label,
       what: `Bonus run, ${r.totals.count} ` +
         `${r.totals.count === 1 ? "person" : "people"}`,
-      when: bonusStatus(r) === "signed" ? `Signed off, pays ${payday}`
+      when: bonusStatus(r) === "signed" ? (state.otherPay.runsPaid?.[r.id]
+        === undefined ? "Signed off, paid as an Other payment"
+        : "Paid as an Other payment, not a payroll")
         : bonusStatus(r) === "declined" ? "Declined"
           : bonusStatus(r) === "waiting" ? "Waiting for sign-off"
             : "Draft", amount: r.totals.gross, outside: true,

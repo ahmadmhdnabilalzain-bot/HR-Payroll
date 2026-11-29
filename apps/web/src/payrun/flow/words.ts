@@ -47,6 +47,8 @@ export const EN = {
   "why.signed": "The General Manager has signed off. A check is not " +
     "changed after that.",
   "why.issued": "The {salaryFile} is issued. Nothing is taken back now.",
+  "locked.issued": "The file is issued: use a rectification.",
+  "locked.go": "Open Other payments",
   "why.same": "You prepared or signed an earlier step. A different " +
     "person checks.",
   "why.done": "The run is already checked.",
@@ -159,6 +161,8 @@ export const AR: Record<WordKey, string> = {
   "why.off": "سلسلة هذه الشركة بلا خطوة مالية.",
   "why.signed": "وقّع المدير العام. لا تتغير المراجعة بعد ذلك.",
   "why.issued": "صدر {salaryFile}. لا يُسترجع شيء الآن.",
+  "locked.issued": "صدر الملف: استعمل التصحيح.",
+  "locked.go": "افتح الدفعات الأخرى",
   "why.same": "أعددت أو وقّعت خطوة سابقة. يراجع شخص آخر.",
   "why.done": "تمت مراجعة الكشف.",
   "why.seat": "مقعد المالية وحده يراجع الكشف.",

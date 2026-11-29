@@ -8,6 +8,7 @@ import type { NoteRow, TaskRow } from "../kernel/define";
 import { meOf } from "../payrun/flow/view";
 import { mayView, seatOf } from "./access";
 import { stateOf, waitingSeat, type OtherPayment } from "./model";
+import { bonusRunRows } from "./runs";
 
 /**
  * What waits for a person, and the To-do and bell rows that follow. One
@@ -40,7 +41,15 @@ const TYPE_AR: Record<OtherPayment["type"], string> = { bonus: "مكافأة",
 export function otherTasks(d: DemoData, s: DemoState): TaskRow[] {
   const me = meOf(d, s);
   const on = d.payCalendar().asOf;
-  return waitingFor(s, me).map((p) => {
+  // A signed-off bonus run waits for its payment record, here.
+  const runs = !mayView(s) || seatOf(s) !== "hr" ? []
+    : bonusRunRows(s).filter((r) => r.paid === null).map((r) =>
+      sessionTask(me, `op-task:${r.id}:signed`,
+        `Record the payment of: bonus run (${r.id}, not a payroll)`,
+        "An Other payment. It is not part of the payroll.", on,
+        hrefOf("otherpay"), { title: `سجّل دفع: دورة مكافآت (${r.id})`,
+          text: "دفعة أخرى. ليست جزءاً من كشف الرواتب." }));
+  return [...runs, ...waitingFor(s, me).map((p) => {
     const st = stateOf(p);
     const what = st === "draft" ? "Send for sign-off"
       : st === "signed-off" ? "Record the payment of"
@@ -53,7 +62,7 @@ export function otherTasks(d: DemoData, s: DemoState): TaskRow[] {
       "An Other payment. It is not part of the payroll.", on,
       PAGE(p.id), { title: `${ar}: ${TYPE_AR[p.type]} (${p.id})`,
         text: "دفعة أخرى. ليست جزءاً من كشف الرواتب." });
-  });
+  })];
 }
 
 export function otherNotes(d: DemoData, s: DemoState): NoteRow[] {

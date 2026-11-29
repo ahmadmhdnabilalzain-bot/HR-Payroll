@@ -1,6 +1,5 @@
 import { fils, mulDiv, type Fils } from "@payroll/engine";
 import { askRows } from "../asks/model";
-import { bonusStatus } from "../demo/bonus-state";
 import { hrefOf } from "../demo/route";
 import type { DemoState } from "../demo/state";
 import type { NextRun } from "./engine";
@@ -12,7 +11,7 @@ import type { NextRun } from "./engine";
  * The engine part (payfx/engine.ts) turns them into payslips.
  */
 export type FxKind = "claim" | "correction" | "loan" | "advance" |
-  "fine" | "bonus";
+  "fine";
 
 export interface FxItem {
   id: string;
@@ -41,7 +40,7 @@ export interface FxContext {
 }
 
 type Src = Pick<DemoState, "catAsks" | "askMarks" | "payRequests" |
-  "decided" | "fineDecisions" | "bonusRuns">;
+  "decided" | "fineDecisions">;
 
 /** Every decided effect, in the order it was decided in the store. */
 export function fxItems(s: Src, c: FxContext): FxItem[] {
@@ -78,18 +77,9 @@ export function fxItems(s: Src, c: FxContext): FxItem[] {
       direction: "take", wage: false, months: null, principal: null,
       href: hrefOf("pay-run", "fines", f.id) });
   }
-  for (const run of s.bonusRuns) {
-    if (bonusStatus(run) !== "signed") continue;
-    for (const id of run.ids) {
-      const row = c.bonusRows.find((x) => x.employeeId === id);
-      if (row === undefined) continue;
-      // The bonus is paid net of any deduction (the plan's own figure).
-      out.push({ id: `${run.id}:${id}`, kind: "bonus", employeeId: id,
-        label: `Bonus: ${run.label}`, amount: fils(row.net),
-        direction: "pay", wage: true, months: null, principal: null,
-        href: hrefOf("pay-run", "bonus", run.id) });
-    }
-  }
+  // A signed-off bonus run is NOT carried here: a second payment is an
+  // Other payment, "Not a payroll" (LEDGER 24ba), listed and paid in
+  // Other payments (otherpay/runs.ts), never in the next month's wages.
   return out;
 }
 
@@ -105,7 +95,6 @@ export function nextJournal(n: NextRun, items: readonly FxItem[]) {
   const debits: { account: string; amount: Fils }[] = [
     { account: "Salary cost: Expense repayments", amount: pay("claim") },
     { account: "Salary cost: Pay corrections", amount: pay("correction") },
-    { account: "Salary cost: Bonus", amount: pay("bonus") },
     { account: "Net pay not paid out, taken from pay", amount: n.taken },
   ].filter((l) => l.amount !== 0n);
   const credits: { account: string; amount: Fils }[] = [

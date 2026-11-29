@@ -2,6 +2,7 @@ import type { PersonRow } from "../../demo/data/run-types";
 import { useDemo } from "../../demo/state";
 import { useRunDetail } from "../../demo/useRunDetail";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { IssuedNote, useFileIssued } from "../../payrun/flow/IssuedNote";
 import { amountsHidden } from "../../ui/mask";
 import { EditableGrid, type GridCol, type SaveResult } from "../EditableGrid";
 import type { Change } from "../model";
@@ -22,7 +23,10 @@ export function RunSheet() {
   const { data, state, dispatch, source } = useDemo();
   const d = useRunDetail();
   const typos = new Set(data.badIbanIds());
-  const hr = state.role === "hr";
+  const issued = useFileIssued();
+  // After the file is issued the account column is read only: a change
+  // is a rectification (LEDGER 24az).
+  const hr = state.role === "hr" && !issued;
   const fixable = (x: PersonRow): boolean => !x.inFile || typos.has(x.id);
   const cols: GridCol<PersonRow>[] = [
     { key: "name", label: "Person", min: 170, grow: 1.4,
@@ -54,6 +58,7 @@ export function RunSheet() {
     <>
       <p className="visually-hidden">
         {d.people.length} people on this run.</p>
+      {issued && state.role === "hr" && <IssuedNote />}
       <EditableGrid label="Pay run review" rows={d.people}
         rowId={(x) => x.id} rowName={(x) => x.name} cols={cols}
         masked={amountsHidden(state)} readOnly={state.readOnly}

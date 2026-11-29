@@ -47,13 +47,26 @@ export function runApprovalId(d: DemoData): string | null {
 }
 
 /**
- * Who still holds the run back: a payslip with no bank account (the
- * real API refuses the whole run) or an IBAN that fails its check
- * digits (the bank would reject it). The demo never implies a partial
- * run, so Approve stays disabled, with this reason, until it is empty.
+ * Who still holds the run back: an account number that fails its check
+ * digits (the file would be rejected). Sign-off stays disabled, with
+ * this reason, until it is empty. A person with no payment account at
+ * all does NOT hold the run (LEDGER 24bj item 2): they are held out of
+ * the file and flagged (`heldOutNoAccount`), and the run goes on.
  */
 export function approvalBlockedBy(d: DemoData, _s: DemoState)
   : string[] {
+  return [...new Set(d.badIbanIds())];
+}
+
+/** People with no payment account: out of the file, flagged, and never
+ * a reason to hold the whole run (LEDGER 24bj item 2). */
+export function heldOutNoAccount(d: DemoData): string[] {
+  return [...new Set(d.heldIds())];
+}
+
+/** Everyone whose account HR still has to fix (held out or failing the
+ * check): the Fix step's list. Only the failing ones hold the run. */
+export function accountsToFix(d: DemoData): string[] {
   return [...new Set([...d.heldIds(), ...d.badIbanIds()])];
 }
 

@@ -1,4 +1,5 @@
 import { whyNotSign, whyNotUndo } from "../payrun/flow/chain";
+import { bonusStatus, type BonusSlice } from "../demo/bonus-state";
 import { clean } from "../payrun/flow/state";
 import {
   rejectedLines,
@@ -34,11 +35,22 @@ export type OtherAction =
 export const OTHER_ACTIONS = ["op-save", "op-send", "op-sign",
   "op-decline", "op-undo", "op-paid"] as const;
 
-type Host = OtherSlice & RunFlowSlice & { role: string; readOnly: boolean;
-  seatGrants: readonly string[] };
+type Host = OtherSlice & RunFlowSlice & BonusSlice & { role: string;
+  readOnly: boolean; seatGrants: readonly string[] };
 
 const put = <S extends Host>(s: S, items: OtherPayment[], seq?: number): S =>
-  ({ ...s, otherPay: { items, seq: seq ?? s.otherPay.seq } });
+  ({ ...s, otherPay: { ...s.otherPay, items, seq: seq ?? s.otherPay.seq } });
+
+/** A signed-off bonus run is paid here, as an Other payment of type
+ * bonus: one record per run, by HR or Finance, with the reference. */
+function payRun<S extends Host>(s: S, id: string, by: string, on: string,
+  ref: string): S {
+  const run = s.bonusRuns.find((r) => r.id === id);
+  if (run === undefined || bonusStatus(run) !== "signed" ||
+    s.otherPay.runsPaid?.[id] !== undefined || ref.length < 2) return s;
+  return { ...s, otherPay: { ...s.otherPay, runsPaid:
+    { ...s.otherPay.runsPaid, [id]: { by, on, ref } } } };
+}
 
 const swap = (xs: OtherPayment[], id: string,
   f: (x: OtherPayment) => OtherPayment): OtherPayment[] =>
@@ -112,10 +124,9 @@ export function reduceOther<S extends Host>(s: S, a: OtherAction): S {
         .map((y, i) => i === last ? null : y) })));
     }
     case "op-paid": {
-      if ((seat !== "hr" && seat !== "finance") || mine === undefined) {
-        return s;
-      }
+      if (seat !== "hr" && seat !== "finance") return s;
       const ref = clean(a.ref, 80);
+      if (mine === undefined) return payRun(s, a.id, a.by, a.on, ref);
       if (stateOf(mine) !== "signed-off" || ref.length < 2) return s;
       return put(s, swap(items, a.id, (x) => ({ ...x, paid: { by: a.by,
         on: a.on, ref } })));

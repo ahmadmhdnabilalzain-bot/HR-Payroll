@@ -4,6 +4,7 @@ import { useDemo } from "../../demo/state";
 import { useRunDetail } from "../../demo/useRunDetail";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
+import { IssuedNote, useFileIssued } from "../../payrun/flow/IssuedNote";
 import { Money } from "../../ui/Money";
 import { useToast } from "../../ui/Toast";
 import { FilterList, Sheet } from "../../ui/templates";
@@ -23,6 +24,7 @@ export function Holds() {
   const { lang } = useLocale();
   const toast = useToast();
   const d = useRunDetail();
+  const issued = useFileIssued();
   const [open, setOpen] = useState(false);
   const held = new Map(state.salaryHolds.map((h) => [h.employeeId, h]));
   const release = (h: SalaryHold): void => {
@@ -41,6 +43,7 @@ export function Holds() {
   };
   return (
     <>
+      {issued && <IssuedNote />}
       <FilterList title="Salary hold"
         lede={"Keep one person's October salary back while something is " +
           "sorted out. The salary is still worked out; it leaves the " +
@@ -49,8 +52,9 @@ export function Holds() {
         searchText={(p) => `${p.name} ${p.department}`}
         segments={[{ id: "all", label: "Everyone", match: () => true },
           { id: "held", label: "Held", match: (p) => held.has(p.id) }]}
-        actions={<button type="button" className={`${b.btn} ${b.primary}`}
-          onClick={() => setOpen(true)}>Hold a salary</button>}
+        actions={issued ? undefined
+          : <button type="button" className={`${b.btn} ${b.primary}`}
+            onClick={() => setOpen(true)}>Hold a salary</button>}
         columns={[
           { key: "who", label: "Person", render: (p) => p.name },
           { key: "dept", label: "Department", render: (p) => p.department },
@@ -80,9 +84,12 @@ export function Holds() {
                     <span className={s.muted}> {h.reason}. Held by{" "}
                       {whoIs(data, h.by)}, {dayMonth(h.on, lang)}.</span>
                   </span>
-                  <button type="button" className={`${b.btn} ${b.secondary}`}
-                    aria-label={`Release ${name}'s salary`}
-                    onClick={() => release(h)}>Release</button>
+                  {!issued && (
+                    <button type="button"
+                      className={`${b.btn} ${b.secondary}`}
+                      aria-label={`Release ${name}'s salary`}
+                      onClick={() => release(h)}>Release</button>
+                  )}
                 </li>
               );
             })}

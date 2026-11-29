@@ -5,6 +5,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
 import { suggestIban } from "../autofix/iban";
 import { FixChip } from "../autofix/FixChip";
+import { IssuedNote, useFileIssued } from "./flow/IssuedNote";
 import b from "../ui/button.module.css";
 import s from "./PayRun.module.css";
 
@@ -38,6 +39,7 @@ export function RowIban(p: { employeeId: string; name: string;
   onSave(value: string): void; onCancel(): void }) {
   const { lang, t } = useLocale();
   const { source, state } = useDemo();
+  const issued = useFileIssued();
   const id = useId();
   const [value, setValue] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -58,6 +60,8 @@ export function RowIban(p: { employeeId: string; name: string;
     if (r.ok) p.onSave(clean);
     else setError(r.reason[lang]);
   };
+  // After the file is issued the account number is a rectification.
+  if (issued) return <IssuedNote />;
   return (
     <form className={s.iban} onSubmit={submit} noValidate>
       <label className="visually-hidden" htmlFor={id}>

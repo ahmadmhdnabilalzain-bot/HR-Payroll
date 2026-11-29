@@ -59,12 +59,19 @@ export interface OtherPayment {
   on: string;
 }
 
+/** The payment record of a signed-off bonus run: the run keeps its own
+ * screens and chain; it is paid here, as an Other payment of type
+ * bonus (LEDGER 24ba), by a named person with the reference given. */
+export type RunPaid = Signed & { ref: string };
+
 export interface OtherSlice {
-  otherPay: { items: OtherPayment[]; seq: number };
+  otherPay: { items: OtherPayment[]; seq: number;
+    /** Bonus run id to its payment record (absent in an older story). */
+    runsPaid?: Record<string, RunPaid> };
 }
 
 export const OTHER_INITIAL: OtherSlice = { otherPay:
-  { items: [], seq: 1 } };
+  { items: [], seq: 1, runsPaid: {} } };
 
 export const MAX_NOTE = 300;
 

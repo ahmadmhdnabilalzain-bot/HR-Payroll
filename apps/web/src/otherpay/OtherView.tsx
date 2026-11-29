@@ -1,5 +1,8 @@
+import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import type { ViewProps } from "../kernel/ui";
+import { useToast } from "../ui/Toast";
+import { bonusRunRows, type BonusRunRow } from "./runs";
 import { Amt, NotPayroll, Page, Status } from "./bits";
 import { OtherForm } from "./OtherForm";
 import { OtherPage } from "./OtherPage";
@@ -41,18 +44,64 @@ function Elsewhere(p: { o: Other }) {
   );
 }
 
+/** One signed-off bonus run, as an Other payment of type bonus. */
+function RunLine(p: { o: Other; row: BonusRunRow }) {
+  const { o, row } = p;
+  const { say, seat, me } = o;
+  const toast = useToast();
+  const [ref, setRef] = useState("");
+  const mayPay = (seat === "hr" || seat === "finance") && row.paid === null;
+  return (
+    <li className={s.row}>
+      <span className={s.rowMain}>
+        <a href={hrefOf("pay-run", "bonus", row.id)}>
+          {say("type.bonus")}: {row.label}</a>
+        {row.paid !== null && (
+          <span className={s.muted}>{say("page.paidBy", {
+            name: o.who(row.paid.by), date: o.day(row.paid.on),
+            ref: row.paid.ref })}</span>)}
+        {mayPay && (
+          <span className={s.form}>
+            <label className={s.field}>{say("page.ref")}
+              <input value={ref} maxLength={80} dir="ltr"
+                onChange={(e) => setRef(e.target.value)} /></label>
+            <button type="button" className={`${b.btn} ${b.primary}`}
+              disabled={ref.trim().length < 2} onClick={() => {
+                o.act({ type: "op-paid", id: row.id, by: me,
+                  on: o.stamp(), ref });
+                toast.show(say("toast.paid"));
+              }}>{say("act.paid")}</button>
+          </span>)}
+      </span>
+      <span className={s.rowSide}>
+        <Amt n={Number(row.net)} />
+        <Status state={row.paid === null ? "signed-off" : "paid"}
+          say={say} />
+        <NotPayroll say={say} />
+      </span>
+    </li>
+  );
+}
+
 function List(p: { o: Other }) {
   const { o } = p;
   const { say, state, seat, me } = o;
   const mine = new Set(waitingFor(state, me).map((x) => x.id));
   const items = [...state.otherPay.items].reverse();
+  const runs = bonusRunRows(state);
   return (
     <Page title={say("list.title")}>
       <p className={s.honest}>{say("list.honest")}</p>
       {seat === "hr" && (
         <p><a className={`${b.btn} ${b.primary}`}
           href={hrefOf("otherpay", "new")}>{say("act.new")}</a></p>)}
-      {items.length === 0 ? <p className={s.muted}>{say("list.none")}</p> : (
+      {runs.length > 0 && (
+        <ul className={s.rows}>
+          {runs.map((r) => <RunLine key={r.id} o={o} row={r} />)}
+        </ul>)}
+      {items.length === 0 && runs.length === 0
+        ? <p className={s.muted}>{say("list.none")}</p>
+        : items.length === 0 ? null : (
         <ul className={s.rows}>
           {items.map((x) => (
             <li key={x.id} className={s.row}>

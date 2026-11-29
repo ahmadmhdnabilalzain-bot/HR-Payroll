@@ -4,6 +4,7 @@ import type { ReconException, ReconPeriod, ResolutionKind }
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
+import { IssuedNote, useFileIssued } from "../payrun/flow/IssuedNote";
 import { RowIban } from "../payrun/RowIban";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
@@ -31,6 +32,7 @@ function Actions(p: { e: ReconException; period: ReconPeriod }) {
   const who = useWho();
   const { data, state, dispatch } = useDemo();
   const [fixing, setFixing] = useState(false);
+  const issued = useFileIssued();
   const r = useRecon(period);
   const item = data.recon.expected(period).find((x) => x.id === e.itemId);
   const emp = item?.employeeId ?? null;
@@ -61,7 +63,8 @@ function Actions(p: { e: ReconException; period: ReconPeriod }) {
   const entered = emp !== null && state.ibans[emp] !== undefined;
   return (
     <>
-      {reissue && !entered && (
+      {reissue && !entered && issued && <IssuedNote />}
+      {reissue && !entered && !issued && (
         fixing ? (
           <RowIban employeeId={emp} name={item?.name ?? ""}
             onSave={(value) => {
@@ -98,7 +101,9 @@ function Actions(p: { e: ReconException; period: ReconPeriod }) {
             onClick={() => settle(k)}>{k === "bank-charge"
               ? "Mark as a bank charge" : "Mark as not payroll"}</button>
         ))}
-      {emp !== null && e.klass !== "bank-only" && (
+      {issued && emp !== null && e.klass !== "bank-only" &&
+        !(reissue && !entered) && <IssuedNote />}
+      {!issued && emp !== null && e.klass !== "bank-only" && (
         <button type="button" className={`${b.btn} ${b.quiet}`}
           onClick={() => settle("hold", () => dispatch({
             type: "salary-hold", hold: { employeeId: emp, reason:
