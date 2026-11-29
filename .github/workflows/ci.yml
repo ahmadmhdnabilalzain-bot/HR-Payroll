@@ -50,7 +50,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [contract, engine, wps, api, web]
+        package: [contract, engine, wps, api, web, demo-data, tenant,
+          monitor, time-client]
     env:
       DATABASE_URL: ""
     steps:
@@ -87,15 +88,32 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - uses: ./.github/actions/setup
-      - name: real-PostgreSQL suite
+      # Every file that skips without PostgreSQL (the list is checked
+      # against the tests by scripts/assert-tests-ran.test.mjs).
+      - name: real-PostgreSQL suites
+        working-directory: packages/api
         run: >-
-          pnpm --filter @payroll/api exec vitest run
-          tests/pg.integration.test.ts
+          pnpm exec vitest run
+          $(node -p "require('../../scripts/pg-test-files.json').join(' ')")
           --reporter=default --reporter=json
           --outputFile.json="$RUNNER_TEMP/pg.json"
-      # The suite skips itself when DATABASE_URL is missing; a skipped
-      # run must not pass.
-      - run: node scripts/assert-tests-ran.mjs "$RUNNER_TEMP/pg.json"
+      # A suite skips itself when DATABASE_URL is missing; a skipped
+      # run must not pass, and every named file must have run.
+      - run: >-
+          node scripts/assert-tests-ran.mjs "$RUNNER_TEMP/pg.json"
+          --require-files scripts/pg-test-files.json
+
+  # The demo site is built by Render straight from the branch; a build
+  # break must show here first.
+  web-build:
+    name: web build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: ./.github/actions/setup
+      - run: pnpm web:build
+      - run: test -s apps/web/dist/index.html
 
   # Builds the image and runs the compose stack with fresh random
   # secrets: migrate job, serve-only API, smoke test, audit verify.
