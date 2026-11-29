@@ -18,6 +18,7 @@
     "@payroll/contract": "workspace:*",
     "@payroll/demo-data": "workspace:*",
     "@payroll/engine": "workspace:*",
+    "@payroll/time-client": "workspace:*",
     "@payroll/wps": "workspace:*",
     "@tanstack/react-query": "5.108.4",
     "gsap": "3.15.0",

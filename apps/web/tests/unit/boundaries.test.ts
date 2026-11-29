@@ -24,7 +24,7 @@ describe("boundaries", () => {
   it("no-other-workspace-imports", () => {
     const bad = filesImporting(/^@payroll\//).filter((f) =>
       importsOf(f).some((i) => i.startsWith("@payroll/") &&
-        !/^@payroll\/(engine|wps|contract|demo-data)$/.test(i)));
+        !/^@payroll\/(engine|wps|contract|demo-data|time-client\/clock)$/.test(i)));
     expect(bad).toEqual([]);
   });
 
