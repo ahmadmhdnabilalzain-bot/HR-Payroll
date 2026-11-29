@@ -63,10 +63,13 @@
   align-items: start;
 }
 @media (max-width: 860px) {
-  .split { grid-template-columns: minmax(0, 1fr); }
+  .split { grid-template-columns: minmax(0, 1fr); padding-block-end: var(--space-8); }
+  .pane { position: static; }
 }
 
 .pane {
+  position: sticky;
+  inset-block-start: var(--space-4);
   margin: 0;
   border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-panel);

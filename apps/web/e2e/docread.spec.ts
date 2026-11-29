@@ -1,4 +1,5 @@
 import { crc32 } from "node:zlib";
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 /** Document intelligence: attach, read, check, draft, sign off. */
@@ -160,4 +161,53 @@ test("a visa copy goes to HR only and proposes the new end date",
     await asRole(page, /Employee/);
     await go(page, "#/docread");
     await expect(page.getByText(/Proposes a new end date/)).toHaveCount(0);
+  });
+
+test("an employee's receipt fills the claim form; sending is the usual chain",
+  async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "role menu is an avatar");
+    await page.goto("/");
+    await asRole(page, /Employee/);
+    await go(page, "#/me/expenses");
+    await page.getByLabel("Try a sample").selectOption("stationery");
+    await expect(page.getByLabel("Invoice number")).toHaveValue("DR-5530");
+    await page.getByRole("button", { name: "Prepare draft" }).click();
+    await page.getByRole("button", { name: "Open the claim" }).click();
+    await expect(page.getByLabel("Amount (AED)")).toHaveValue("1771.35");
+    await page.getByLabel("What it is for").selectOption({ index: 1 });
+    await page.getByRole("button", { name: "Send claim" }).click();
+    await expect(page.getByRole("button", { name: "Open the claim" }))
+      .toHaveCount(0);
+  });
+
+test("a PRO invoice becomes a quote on the case, for HR to sign off",
+  async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "role menu is an avatar");
+    await page.goto("/#/people/papers/expiring");
+    await page.getByRole("button", { name: "Share with PRO" }).first()
+      .click();
+    const sheet = page.getByRole("dialog");
+    await sheet.getByRole("button", { name: "Send to PRO" }).click();
+    await expect(sheet.getByText(/^Shared with /)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await go(page, "#/people/papers/pro/pc-1");
+    await page.getByLabel("Try a sample").selectOption("pro-fees");
+    await expect(page.getByLabel("Invoice number")).toHaveValue("HG-26-1187");
+    await expect(page.getByLabel("PRO case")).not.toHaveValue("");
+    await page.getByRole("button", { name: "Prepare draft" }).click();
+    await expect(page.getByText(/waiting for a decision|Review the quotation/i)
+      .first()).toBeVisible();
+    await waiting(page);
+  });
+
+test("the review screen has no accessibility violations",
+  async ({ page }, info) => {
+    test.skip(info.project.name === "phone", "role menu is an avatar");
+    await page.goto("/#/docread");
+    await page.getByLabel("Try a sample").selectOption("it-monitors");
+    await expect(page.getByLabel("Invoice number")).toBeVisible();
+    await page.waitForTimeout(600);
+    const r = await new AxeBuilder({ page }).analyze();
+    expect(r.violations.map((v) => `${v.id} ${v.nodes.map((n) =>
+      n.html.slice(0, 80)).join(" | ")}`)).toEqual([]);
   });
