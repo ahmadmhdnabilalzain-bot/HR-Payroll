@@ -127,3 +127,46 @@ Scratch tests (deleted, not committed) used `signup`, `enrolOnly`, `login`, `cal
 2. Finding 2 before the API is exposed publicly.
 3. Findings 3 (lock policy), 4 and 9.
 4. Findings 5 to 8, then 10 and 11 as the tenant registry, PRO portal and finance export are built.
+
+## Fix status (findings 1 to 5) and what stays open
+
+Fixed on branch `worktree-agent-ae38eb8fed5ef1a7b` (not pushed):
+
+1. `mfa: true` on `inviteUser`, `updateCompany`, `documentSettingsPut`,
+   `letterTemplateNativeReview`, `emiratisationSettingsPut`,
+   `testWebhookEndpoint`, `redeliverWebhook`; a contract test fails when
+   an owner-only write lacks it and is not on a named list.
+2. Sign-in, signup, accept-invite and the SSO callback are limited per
+   address before any hash (`http/auth-throttle.ts`); a gate bounds
+   concurrent scrypt hashes; the email hook checks its credential before
+   the body is read.
+3. Sign-in answers 401 for unknown, wrong, delayed and SSO-only (one
+   hash each); wrong passwords are delayed per (account, address), not
+   locked; wrong codes are delayed per account in the database
+   (migration 2014), counted only after the password was right; signup
+   no longer answers 409; failures are logged by user id.
+4. The invite-spent-by-exit guard sits in `openInvite`; the SSO path also
+   checks the employee is free.
+5. The browser CSV writer matches the server writer.
+
+Open, stated plainly:
+
+- **The throttle counters are per process.** The address limits and the
+  (account, address) delays live in memory (`http/auth-throttle.ts`):
+  a restart clears them and a second API instance has its own. They
+  must move to a shared store with TTLs before the API runs as more
+  than one instance. Only the wrong-code delay is in the database.
+- **No limit on wrong passwords across addresses.** A distributed
+  guesser is slowed by the per-address limits and the scrypt cost, and
+  an alert is logged (`auth.account-under-attack`), but the account is
+  not delayed for everyone: that would let a stranger delay the real
+  user.
+- **Signup still tells new from taken by its success.** A new signup
+  returns a session and a taken email returns 400; closing that needs
+  email verification before the session.
+- **`TRUST_PROXY_HOPS`** must equal the number of proxies in front of
+  the API. At 0 behind a proxy every caller shares one address key, and
+  that key can become a "trusted network" for the code delay.
+- **A full table falls back to a shared bucket** (50 times one key's
+  limit); a flood larger than that is refused (429 for addresses, 401
+  for sign-in pairs) until entries expire.

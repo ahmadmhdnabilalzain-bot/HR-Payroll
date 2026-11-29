@@ -397,3 +397,20 @@ describe("SSO with OpenID Connect", () => {
     expect(put.status).toBe(403);
   });
 });
+
+describe("the SSO callback has the sign-in limits (security review)", () => {
+  it("is limited per address like a password sign-in", async () => {
+    const ctx = await makeApp({ authLimits: { perIpPerMinute: 5 } });
+    const a = await signup(ctx.app, "ssolim");
+    const m = await enableMfa(ctx.app, ctx.clock, a);
+    expect((await sso(ctx, "google", google("g-lim", a.email),
+      { link: m.token })).status).toBe(200);
+    ctx.clock.advance(61_000);
+    const results = [];
+    for (let i = 0; i < 6; i++) {
+      results.push((await sso(ctx, "google", google("g-lim", a.email)))
+        .status);
+    }
+    expect(results).toEqual([200, 200, 200, 200, 200, 429]);
+  });
+});

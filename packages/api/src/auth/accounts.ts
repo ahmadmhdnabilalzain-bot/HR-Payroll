@@ -15,6 +15,7 @@ export interface UserRow {
   totp_failures?: number;
   totp_delay_until?: string | null;
   totp_trusted_nets?: string[];
+  totp_trusted_failures?: number;
   /** "service" for API key users (Task 9). */
   kind?: "human" | "service";
 }

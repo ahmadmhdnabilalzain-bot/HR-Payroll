@@ -61,13 +61,14 @@ interface Pair { count: number; until: number; last: number }
 
 /**
  * One table per kind of key, each bounded. When a table is full:
- * expired entries go first, then the oldest entry that is not
- * currently refusing anyone (`hot`). Entries that are refusing a
- * caller are never evicted, so an attacker cannot reset their own
- * count by flooding. If every entry is hot, the caller is told there
- * is no room and falls back to a coarse shared bucket (windows) or
- * to the address limit alone (pairs): an unrelated new caller is
- * never refused just because the table is full.
+ * expired entries go first, then the oldest entry that holds no
+ * count inside its window (`hot` entries, those with a count or a
+ * delay, are never evicted, so a flood cannot reset anyone's count).
+ * If every entry is hot, the new key falls back to a coarse shared
+ * bucket (50 times one key's limit) that the checks read like any
+ * other limit: a few new callers pass, a flood is refused (429, or
+ * 401 for sign-in pairs), and unrelated callers recover when entries
+ * expire.
  */
 class Table<V> {
   readonly m = new Map<string, V>();
@@ -98,8 +99,10 @@ class Table<V> {
   }
 }
 
+/** A window still inside its span with a count is never evicted. */
 const windowTable = () => new Table<Window>(
-  (w, now) => now - w.start >= w.span, (w) => w.n >= w.max);
+  (w, now) => now - w.start >= w.span,
+  (w, now) => now - w.start < w.span && w.n > 0);
 
 class State {
   max = PRODUCTION_AUTH_LIMITS.maxKeys;
@@ -109,7 +112,8 @@ class State {
   readonly acct = windowTable();
   readonly pairs = new Table<Pair>(
     (p, now) => now - p.last > FAIL_WINDOW && p.until <= now,
-    (p, now) => p.until > now);
+    (p, now) => p.until > now || (p.count > 0 &&
+      now - p.last <= FAIL_WINDOW));
   readonly coarse = new Map<string, Window>();
 }
 
@@ -229,7 +233,10 @@ export function pairHeld(deps: HandlerDeps, email: string, ip: string)
   if (p === undefined || (now - p.last > FAIL_WINDOW && p.until <= now)) {
     const fresh: Pair = { count: 0, until: 0, last: now };
     if (!s.pairs.put(key, fresh, now, s.max)) {
-      if (p === undefined) return false;
+      // No room: the pair is not tracked, and every untracked pair
+      // shares one bucket (fail closed once that is used up).
+      return p === undefined && untrackedHeld(s, now,
+        l.freeAttempts * COARSE);
     }
     p = fresh;
   }
@@ -238,6 +245,16 @@ export function pairHeld(deps: HandlerDeps, email: string, ip: string)
   p.last = now;
   if (p.count >= l.freeAttempts) p.until = now + delayOf(l, p.count);
   return false;
+}
+
+/** The shared bucket for pairs a full table has no room for. */
+function untrackedHeld(s: State, now: number, max: number): boolean {
+  let w = s.coarse.get("pair");
+  if (w === undefined || now - w.start >= FAIL_WINDOW) {
+    w = { start: now, n: 0, span: FAIL_WINDOW, max };
+    s.coarse.set("pair", w);
+  }
+  return ++w.n > w.max;
 }
 
 /** The right password: forget the guesses from this address. */

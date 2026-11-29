@@ -10,6 +10,7 @@ import {
   pairCleared,
   pairHeld,
 } from "../http/auth-throttle";
+import { UNKNOWN_IP } from "../http/client-ip";
 import { ApiError } from "../http/errors";
 import { membershipsOf, toUser, userById, type UserRow } from "./accounts";
 import { hashPassword, verifyPassword } from "./password";
@@ -117,6 +118,8 @@ export const TOTP_DELAY_MAX_MS = 5 * 60_000;
 export const TOTP_DECAY_MS = 60 * 60_000;
 /** Networks remembered per account as trusted for the code delay. */
 const TRUSTED_NETS = 5;
+/** Wrong codes a trusted network may try during a delay, per hour. */
+export const TOTP_TRUSTED_CAP = 10;
 
 /** A one-way key for (account, network); the network is never stored. */
 const netKey = (userId: string, net: string) => createHash("sha256")
@@ -125,57 +128,63 @@ const netKey = (userId: string, net: string) => createHash("sha256")
 /**
  * A code check with a delay that holds from every address. The count
  * is kept in the database and only grows after the password was
- * right, so a stranger cannot start it. The attempt is counted first,
- * in one UPDATE that also refuses during a delay (the row lock makes
- * parallel attempts, here or at the SSO callback, queue and count one
- * by one); a code tried during the delay is not looked at, right or
- * wrong. Bounds: one delay is at most five minutes; a count is
- * forgotten after a quiet hour; a network that signed in with a code
- * before (the last five) is not held by the delay, so the real user
- * is not shut out by someone who has the password (that network is
- * still limited by the per-(account, address) delay in
- * auth-throttle.ts). Success resets the count and remembers the
- * network. Starting a delay is logged.
+ * right, so a stranger cannot start it. Every attempt is counted
+ * first, in one UPDATE that also refuses during a delay (the row lock
+ * makes parallel attempts, here or at the SSO callback, queue and
+ * count one by one); a code tried during the delay is not looked at,
+ * right or wrong. Bounds: one delay is at most five minutes; a count
+ * is forgotten after a quiet hour. A network that signed in with a
+ * code before (the last five; never "unknown") may pass an active
+ * delay, but its wrong codes are counted like any other and it has
+ * its own cap of ten a quiet hour, after which it waits like the
+ * rest. Success resets the counts and remembers the network. A delay
+ * start is logged.
  */
 export async function totpAttempt(tx: Db, deps: HandlerDeps, u: UserRow,
   code: string, net: string): Promise<boolean> {
   const key = netKey(u.id, net);
-  const trusted = (u.totp_trusted_nets ?? []).includes(key);
+  const trusted = net !== UNKNOWN_IP &&
+    (u.totp_trusted_nets ?? []).includes(key);
   const now = deps.now().toISOString();
-  if (!trusted) {
-    const decayed = `(totp_failed_at IS NULL OR totp_failed_at <
-      $3::timestamptz - $6::numeric * interval '1 millisecond')`;
-    const [row] = await tx.query<{ totp_failures: number }>(
-      `UPDATE users SET
-         totp_failures = CASE WHEN ${decayed} THEN 0 ELSE totp_failures
-           END + 1,
-         totp_failed_at = $3::timestamptz,
-         totp_delay_until = CASE WHEN (CASE WHEN ${decayed} THEN 0
-             ELSE totp_failures END) + 1 >= $2
+  const old = `(totp_failed_at IS NULL OR totp_failed_at <
+    $3::timestamptz - $6::numeric * interval '1 millisecond')`;
+  const failures = `(CASE WHEN ${old} THEN 0 ELSE totp_failures END)`;
+  const tfailures = `(CASE WHEN ${old} THEN 0
+    ELSE totp_trusted_failures END)`;
+  const [row] = await tx.query<{ totp_failures: number }>(
+    `UPDATE users SET
+       totp_failures = ${failures} + 1,
+       totp_trusted_failures = CASE WHEN $7::boolean THEN ${tfailures} + 1
+         ELSE ${tfailures} END,
+       totp_failed_at = $3::timestamptz,
+       totp_delay_until = GREATEST(
+         CASE WHEN totp_delay_until > $3::timestamptz
+           THEN totp_delay_until END,
+         CASE WHEN ${failures} + 1 >= $2
            THEN $3::timestamptz + LEAST($4::numeric, $5::numeric *
-             power(2, (CASE WHEN ${decayed} THEN 0 ELSE totp_failures
-               END) + 1 - $2)) * interval '1 millisecond'
-           ELSE NULL END
-       WHERE id = $1 AND (totp_delay_until IS NULL
-         OR totp_delay_until <= $3::timestamptz)
-       RETURNING totp_failures`,
-      [u.id, TOTP_FREE_FAILURES, now, TOTP_DELAY_MAX_MS,
-        TOTP_DELAY_BASE_MS, TOTP_DECAY_MS]);
-    if (row === undefined) return false;
-    if (row.totp_failures >= TOTP_FREE_FAILURES) {
-      deps.log({ event: "auth.totp-delay-started", userId: u.id,
-        failures: row.totp_failures });
-    }
+             power(2, ${failures} + 1 - $2)) * interval '1 millisecond'
+           END)
+     WHERE id = $1 AND (totp_delay_until IS NULL
+       OR totp_delay_until <= $3::timestamptz
+       OR ($7::boolean AND ${tfailures} < $8))
+     RETURNING totp_failures`,
+    [u.id, TOTP_FREE_FAILURES, now, TOTP_DELAY_MAX_MS,
+      TOTP_DELAY_BASE_MS, TOTP_DECAY_MS, trusted, TOTP_TRUSTED_CAP]);
+  if (row === undefined) return false;
+  if (row.totp_failures >= TOTP_FREE_FAILURES) {
+    deps.log({ event: "auth.totp-delay-started", userId: u.id,
+      failures: row.totp_failures });
   }
   if (!(u.mfa_enrolled && await consumeTotp(tx, deps, u, code))) {
     return false;
   }
   await tx.query(
-    `UPDATE users SET totp_failures = 0, totp_delay_until = NULL,
-       totp_failed_at = NULL,
-       totp_trusted_nets = (ARRAY[$2::text] ||
+    `UPDATE users SET totp_failures = 0, totp_trusted_failures = 0,
+       totp_delay_until = NULL, totp_failed_at = NULL,
+       totp_trusted_nets = CASE WHEN $4::boolean THEN (ARRAY[$2::text] ||
          array_remove(totp_trusted_nets, $2::text))[1:$3::int]
-     WHERE id = $1`, [u.id, key, TRUSTED_NETS]);
+         ELSE totp_trusted_nets END
+     WHERE id = $1`, [u.id, key, TRUSTED_NETS, net !== UNKNOWN_IP]);
   return true;
 }
 
