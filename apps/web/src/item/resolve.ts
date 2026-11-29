@@ -5,11 +5,15 @@ import { expiry, govLetter, hiringRequest, letter, request }
   from "./resolve-people";
 import { notification, task } from "./resolve-work";
 import type { Ctx, ItemModel, Resolver } from "./types";
+import { shiftClaim, shiftGap, shiftSwap, shiftWarning }
+  from "../shifts/resolve";
 
 const RESOLVERS: Record<ItemKind, Resolver> = {
   "pay-issue": payIssue, decision, expiry, request, letter, task,
   notification, "gov-letter": govLetter, anomaly,
   "hiring-request": hiringRequest, leave: approvalKind("leave", "leave"),
+  "shift-gap": shiftGap, "shift-warning": shiftWarning,
+  "shift-claim": shiftClaim, "shift-swap": shiftSwap,
   expense: approvalKind("expense", "expense"),
   overtime: approvalKind("overtime", "overtime"),
   // A document is a paper with an end date: the same record.

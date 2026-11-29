@@ -15,6 +15,7 @@ import { Today } from "./Today";
 import { AttendanceToday } from "../ops/AttendanceToday";
 import { Schedules } from "../ops/Schedules";
 import { Tasks, TeamToday } from "../ops/TeamToday";
+import { Shifts } from "../shifts/Shifts";
 import { loadTimeSource } from "../demo/data/time-load";
 import { W } from "./words";
 import { Loading } from "../ui/templates";
@@ -40,6 +41,7 @@ function Page(p: { rest: string[] }) {
     case "today": return <AttendanceToday />;
     case "team-today": return <TeamToday rest={p.rest} />;
     case "schedules": return <Schedules />;
+    case "shifts": return <Shifts rest={p.rest} />;
     case "tasks": return <Tasks rest={p.rest} />;
     default: return <Outside />;
   }

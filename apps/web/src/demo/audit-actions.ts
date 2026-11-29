@@ -243,6 +243,8 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     case "recon-unready":
     case "recon-sign":
     case "recon-unsign": return reconAudit(a, d, make, who);
+    case "sh-do": return make(a.audit.action, "time", a.audit.subject,
+      a.audit.summary.replace("{who}", who));
     default: return null;
   }
 }

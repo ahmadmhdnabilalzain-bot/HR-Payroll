@@ -228,6 +228,13 @@ import {
 } from "./expiry-state";
 
 import {
+  SHIFTS_INITIAL,
+  reduceShifts,
+  type ShiftsAction,
+  type ShiftsSlice,
+} from "./shifts-state";
+
+import {
   RECON_INITIAL,
   reduceRecon,
   type ReconAction,
@@ -256,7 +263,7 @@ export interface DemoState
     SandboxSlice, ReferralSlice, AuditorSlice, FinishSlice, EsignSlice,
     BonusSlice, CommissionSlice, ChecksSlice, HiringSlice,
     PoliciesSlice, AsksSlice, TasksSlice, MessagesSlice,
-    ExpirySlice, ReconSlice, ItSlice {
+    ExpirySlice, ReconSlice, ItSlice, ShiftsSlice {
   role: Role;
   /** Someone picked a person on the sign-in screen (demo/sign-in.ts). */
   signedIn: boolean;
@@ -330,6 +337,7 @@ export type Action =
   | ExpiryAction
   | ReconAction
   | ItAction
+  | ShiftsAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
   | { type: "notes-read"; ids: string[] }
@@ -367,6 +375,7 @@ export const INITIAL: DemoState = {
   ...EXPIRY_INITIAL,
   ...RECON_INITIAL,
   ...IT_INITIAL,
+  ...SHIFTS_INITIAL,
   tasksDone: [], notesRead: [],
 };
 
@@ -597,6 +606,7 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "recon-unsign": return reduceRecon(s, a);
     case "it-log":
     case "it-unlog": return reduceIt(s, a);
+    case "sh-do": return reduceShifts(s, a);
   }
 }
 

@@ -1,0 +1,217 @@
+import { useState } from "react";
+import { useDemo } from "../demo/state";
+import { personFor } from "../demo/time-off";
+import { DownloadDoc } from "../ui/DownloadDoc";
+import { Money } from "../ui/Money";
+import b from "../ui/button.module.css";
+import { StatusPill } from "../ui/templates";
+import { useShiftsAct } from "./act";
+import { payDoc } from "./docs";
+import { branchFigures } from "./figures";
+import { buildView, type Scope } from "./model";
+import { audit, doer } from "./ops";
+import { Frame } from "./parts";
+import { FileSplit, Loans } from "./PayParts";
+import type { Where } from "./route";
+import s from "./shifts.module.css";
+
+/**
+ * October's pay run, branch by branch. Every row is a piece of the one
+ * company run and the rows add up to it. The branch manager signs off
+ * their branch; HR consolidates; the salary file stays one file.
+ */
+export function BranchPay(p: { where: Where; scope: Scope }) {
+  const { data: d, state } = useDemo();
+  const v = buildView(d, state.shifts);
+  const act = useShiftsAct();
+  const f = branchFigures(d, v);
+  const sh = state.shifts;
+  const me = personFor(d, state.role);
+  const cal = d.payCalendar();
+  const [why, setWhy] = useState<Record<string, string>>({});
+  const unsigned = f.rows.filter((r) => sh.paySigned[r.id] === undefined);
+  const ready = unsigned.every((r) => (why[r.id] ?? "").trim() !== "");
+  const mayCons = state.role === "hr" && !state.readOnly;
+  const who = (id: string): string => d.shifts.people.find((x) =>
+    x.id === id)?.name ?? id;
+  const signedWords = Object.fromEntries(f.rows.map((r) => [r.id,
+    sh.paySigned[r.id] === undefined ? "Waiting" : `Signed off by ${who(
+      sh.paySigned[r.id]!.by)}`]));
+  const rows = state.role === "manager" ? f.rows.filter((r) =>
+    p.scope.branchIds.includes(r.id)) : f.rows;
+  return (
+    <Frame where={p.where} scope={p.scope} pick="none" title="Branch pay"
+      lede={"October's pay run seen branch by branch. It is the same run: " +
+        "nothing is recomputed, and the rows add up to the company " +
+        "figures. The salary file stays one file."}
+      actions={state.role === "manager" ? undefined : (
+        <DownloadDoc doc={() => payDoc(d, v, signedWords)}
+          filename="pay-run-by-branch-2026-10.pdf" />)}>
+      <section className={s.section} aria-labelledby="cal-h">
+        <h2 className={s.h2} id="cal-h">Pay calendar</h2>
+        <div className={s.scroll}><table className={s.grid}>
+          <caption className="visually-hidden">Planned pay dates and each
+            branch's sign off</caption>
+          <thead><tr><th scope="col">Step</th><th scope="col">Planned date
+          </th>{d.shifts.branches.map((x) => <th key={x.id} scope="col">
+            {x.name}</th>)}</tr></thead>
+          <tbody>
+            {[["cut", "Cut-off for changes", cal.cutOff],
+              ["branch", "Branch managers sign off", cal.asOf],
+              ["hr", "HR consolidates", cal.asOf],
+              ["gm", "General manager signs off", cal.approveBy],
+              ["file", "Salary file sent", cal.sifDue],
+              ["pay", "Payday", cal.payday]].map(([k, label, iso]) => (
+              <tr key={k}><th scope="row">{label}</th>
+                <td>{d.shifts.lib.dayWord(iso!)}</td>
+                {d.shifts.branches.map((br) => <td key={br.id}>
+                  {k === "branch" ? signedWords[br.id] : k === "hr" &&
+                    sh.consolidated !== null ? "Consolidated" : ""}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+        <p className={s.muted}>Planned dates are samples, not legal
+          deadlines. Branch managers sign off before the General manager.</p>
+      </section>
+      <section className={s.section} aria-labelledby="sum-h">
+        <h2 className={s.h2} id="sum-h">Pay run by branch</h2>
+        <div className={s.scroll} role="region" tabIndex={0}
+          aria-label="Pay run by branch, scrolls sideways"><table
+          className={s.grid}>
+          <thead><tr><th scope="col">Branch</th><th scope="col"
+            className={s.num}>People</th><th scope="col" className={s.num}>
+            Gross</th><th scope="col" className={s.num}>Overtime and
+            premiums</th><th scope="col" className={s.num}>Net</th>
+          <th scope="col">Sign off</th></tr></thead>
+          <tbody>
+            {rows.map((r) => {
+              const sg = sh.paySigned[r.id];
+              const mine = p.scope.canPlan(r.id) && state.role ===
+                "manager";
+              return (
+                <tr key={r.id}>
+                  <th scope="row">{r.name}<br /><span className={s.muted}>
+                    {r.costCentre}</span></th>
+                  <td className={s.num}>{r.pay.headcount}</td>
+                  <td className={s.num}><Money value={r.pay.gross}
+                    size="sm" tween={false} /></td>
+                  <td className={s.num}><Money value={r.pay.extra}
+                    size="sm" tween={false} /></td>
+                  <td className={s.num}><Money value={r.pay.net} size="sm"
+                    tween={false} /></td>
+                  <td>
+                    {sg !== undefined ? (
+                      <>
+                        <StatusPill tone="ok">Signed off by {who(sg.by)}
+                        </StatusPill>
+                        {sg.by === me && (
+                          <button type="button" className={`${b.btn} ` +
+                            b.quiet} onClick={() => act([{ k: "del",
+                            f: "paySigned", key: r.id }], audit(
+                            "pay.branch-sign-off-undone", "{who} took " +
+                              `back the sign off of ${r.name}.`,
+                            "branch-pay", r.id, `${r.name} pay`),
+                          "Sign off taken back.")}>Take back</button>
+                        )}
+                      </>
+                    ) : (
+                      <>
+                        <StatusPill tone="warn">Waiting for {who(
+                          d.shifts.branch(r.id).managerId)}</StatusPill>
+                        {mine && (
+                          <button type="button" className={`${b.btn} ` +
+                            b.primary} onClick={() => act([{ k: "put",
+                            f: "paySigned", key: r.id, v: doer(d,
+                              state.role, me) }], audit(
+                            "pay.branch-signed-off", "{who} signed off " +
+                              `the October pay of ${r.name}.`,
+                            "branch-pay", r.id, `${r.name} pay`),
+                          `${r.name} signed off.`)}>Sign off {r.name}
+                          </button>
+                        )}
+                      </>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+          {state.role !== "manager" && (
+            <tfoot><tr><th scope="row">Company</th><td className={s.num}>
+              {f.rows.reduce((n, r) => n + r.pay.headcount, 0)}</td>
+            <td className={s.num}><Money value={f.totals.gross} size="sm"
+              tween={false} /></td><td className={s.num}><Money
+              value={f.totals.extra} size="sm" tween={false} /></td>
+            <td className={s.num}><Money value={f.totals.net} size="sm"
+              tween={false} /></td><td /></tr></tfoot>
+          )}
+        </table></div>
+      </section>
+      {state.role !== "manager" && (
+        <section className={s.section} aria-labelledby="tie-h">
+          <h2 className={s.h2} id="tie-h">Adds up to the company figures
+          </h2>
+          <dl className={s.tie}>
+            {f.tie.map((t) => (
+              <div key={t.id} style={{ display: "contents" }}>
+                <dt>{t.label}</dt>
+                <dd>{t.id === "people" ? String(t.branches)
+                  : <Money value={t.branches} size="sm" tween={false} />}
+                </dd>
+                <dd>{t.ok ? "adds up to the company figure"
+                  : "does not add up"}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+      {mayCons && (
+        <section className={s.panel} aria-labelledby="con-h">
+          <h2 className={s.h2} id="con-h">Consolidate the branches</h2>
+          {sh.consolidated !== null ? (
+            <>
+              <p>Consolidated by {who(sh.consolidated.by)} on
+                {" "}{sh.consolidated.on}.{Object.keys(
+                  sh.consolidated.reasons).length > 0
+                  ? " It went ahead with a branch not signed off; the " +
+                    "reason is in the audit trail." : ""}</p>
+              <div className={s.row}><button type="button"
+                className={`${b.btn} ${b.quiet}`} onClick={() => act([{
+                  k: "set", f: "consolidated", v: null }], audit(
+                  "pay.branches-unconsolidated", "{who} took back the " +
+                    "consolidation of branch pay.", "branch-pay", "all",
+                  "Branch pay"), "Consolidation taken back.")}>Take back
+              </button></div>
+            </>
+          ) : (
+            <>
+              <p className={s.muted}>HR consolidates when every branch has
+                signed off. If a branch has not, say why it goes ahead; the
+                reason is kept in the audit trail.</p>
+              {unsigned.map((r) => (
+                <label key={r.id} className={s.field}>
+                  <span>{r.name} has not signed off. Why go ahead?</span>
+                  <input value={why[r.id] ?? ""} onChange={(e) => setWhy({
+                    ...why, [r.id]: e.target.value })} />
+                </label>
+              ))}
+              <div className={s.row}><button type="button"
+                className={`${b.btn} ${b.primary}`}
+                disabled={!ready || !f.tie.every((t) => t.ok)}
+                onClick={() => act([{ k: "set", f: "consolidated", v: {
+                  ...doer(d, state.role, me), reasons: Object.fromEntries(
+                    unsigned.map((r) => [r.id, why[r.id]!.trim()])) } }],
+                audit("pay.branches-consolidated", "{who} consolidated the " +
+                  "branch pay into the company run.", "branch-pay", "all",
+                "Branch pay"), "Branch pay consolidated.")}>
+                Consolidate</button></div>
+            </>
+          )}
+        </section>
+      )}
+      {state.role !== "manager" && <FileSplit />}
+      {state.role !== "manager" && <Loans where={p.where} scope={p.scope} />}
+    </Frame>
+  );
+}

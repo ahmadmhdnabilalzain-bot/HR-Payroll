@@ -22,6 +22,7 @@ import type { TalentData } from "./talent-types";
 import type { TeamData } from "./team-types";
 import type { BoardData } from "./board-types";
 import type { ReconData } from "./recon-types";
+import type { ShiftsData } from "./shifts-types";
 
 /**
  * What the screens read: a thin view over `@payroll/demo-data`, built
@@ -212,6 +213,8 @@ export interface DemoData {
   messages: MessagesData;
   /** Bank reconciliation: statements and matching. */
   recon: ReconData;
+  /** Shifts, rosters and branch pay (shifts-types.ts). */
+  shifts: ShiftsData;
 }
 
 export type IbanAttempt = { ok: true } | { ok: false; reason: Localized };

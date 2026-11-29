@@ -16,6 +16,7 @@ import { MyPayslips } from "./MyPayslips";
 import { MyProfile } from "./MyProfile";
 import { Policies } from "./policies/Policies";
 import { Asks } from "../asks/Asks";
+import { MyShifts } from "../shifts/MyShifts";
 
 /**
  * `#/me/<page>`: the viewer's own pages (WP10, map rows E02 to E07):
@@ -36,6 +37,7 @@ export function Me(p: ViewProps) {
     case "policies": return <Policies rest={p.rest.slice(1)} />;
     case "ask": return <Asks rest={p.rest.slice(1)} />;
     case "kpis": return <MyKpis />;
+    case "shifts": return <MyShifts />;
     case "report-incident": return <ReportIncident />;
     case "team-reviews": return <TeamReviews />;
     case "schedule": return (
