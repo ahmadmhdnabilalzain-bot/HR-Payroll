@@ -8,6 +8,7 @@ import { IbanForm } from "../home/IbanForm";
 import { useIbanFlight } from "../home/useIbanFlight";
 import { useSaveIban } from "../home/useSaveIban";
 import { FleetFix } from "../fleet/FleetFix";
+import { IntelFix } from "../intel/governance/ItemFix";
 import { OkrFix } from "../okr/ItemFix";
 import { DoneButton } from "../ops/TaskParts";
 import { RowAction } from "../people/expiry/Expiring";
@@ -44,6 +45,7 @@ export function FixPanel(p: { m: ItemModel }) {
     case "fleet": return <FleetFix f={f} />;
     case "rec": return <RecPanel item={f.item} id={f.id} />;
     case "okr": return <OkrFix krId={f.krId} />;
+    case "intel": return <IntelFix id={f.ref} />;
     case "steps": return null;
   }
 }

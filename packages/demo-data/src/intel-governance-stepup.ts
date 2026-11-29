@@ -63,6 +63,28 @@ export function needsStepUp(current: string | null, next: string): boolean {
 /** The shape check for a typed account (AE and 21 digits). */
 export const IBAN_SHAPE = /^AE\d{21}$/;
 
+export const cleanIban = (v: string): string =>
+  v.replace(/\s+/g, "").toUpperCase();
+
+/** Right shape and right check digits. */
+export const ibanValid = (v: string): boolean =>
+  IBAN_SHAPE.test(cleanIban(v)) && ibanChecksumOk(cleanIban(v));
+
+/**
+ * A sample account in the demo's fake range (bank digits 999, never a
+ * real bank), with correct check digits, so the demo flow can be walked
+ * without typing one. `n` picks which.
+ */
+export function sampleIban(n: number): string {
+  const body = `999${String(700000000000000 + n).padStart(16, "0")}`;
+  // Check digits: 98 minus (body followed by "AE00" as digits) mod 97.
+  const digits = `${body}101400`;
+  let rem = 0;
+  for (const ch of digits) rem = (rem * 10 + Number(ch)) % 97;
+  const check = String(98 - rem).padStart(2, "0");
+  return `AE${check}${body}`;
+}
+
 /** The same day next month (the demo's next pay date). */
 function nextMonth(iso: string): string {
   const y = Number(iso.slice(0, 4));

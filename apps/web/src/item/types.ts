@@ -28,6 +28,7 @@ export type Fix =
   | { kind: "fleet"; of: "vehicle" | "fine" | "reminder"; id: string }
   | { kind: "rec"; item: ItemKind; id: string }
   | { kind: "okr"; krId: string }
+  | { kind: "intel"; ref: string }
   | { kind: "steps" };
 
 export interface Fact {

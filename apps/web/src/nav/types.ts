@@ -57,6 +57,11 @@ export interface Area {
   noIt?: true;
   /** Extra words search should match (both languages welcome). */
   keywords?: string;
+  /**
+   * The tenant module this area belongs to (intel/governance/modules.ts).
+   * An off module leaves no link: the registry drops the area.
+   */
+  module?: string;
 }
 
 export interface Group {

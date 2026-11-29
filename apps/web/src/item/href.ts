@@ -11,7 +11,8 @@ export const ITEM_TYPES = ["pay-issue", "decision", "expiry", "request",
   "hiring-request", "leave", "expense", "overtime", "document",
   "shift-gap", "shift-warning", "shift-claim", "shift-swap", "vehicle",
   "fine", "fleet-reminder", "rec-requisition", "rec-candidate",
-  "rec-interview", "rec-offer", "rec-reminder", "okr", "clock-alert"] as
+  "rec-interview", "rec-offer", "rec-reminder", "okr", "clock-alert",
+  "gov"] as
   const;
 
 export type ItemKind = (typeof ITEM_TYPES)[number];

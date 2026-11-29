@@ -146,6 +146,10 @@ export const GOV_FLAGS: Record<TenantKind, Record<GovSector, Flags>> = {
 export const isSector = (x: string | null | undefined): x is GovSector =>
   x === "bank" || x === "insurer" || x === "sme";
 
+/** `?tenant=real` shows the defaults a real client would get. */
+export const tenantKindFrom = (search: string): TenantKind =>
+  new URLSearchParams(search).get("tenant") === "real" ? "real" : "demo";
+
 /** `?sector=sme` in the address, else the bank (the demo's company). */
 export function sectorFrom(search: string): GovSector {
   const v = new URLSearchParams(search).get("sector");
