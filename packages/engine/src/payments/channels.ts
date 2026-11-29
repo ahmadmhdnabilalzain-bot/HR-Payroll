@@ -151,8 +151,8 @@ export function sandboxChannel(s: ChannelSetting): PaymentChannel {
 }
 
 /**
- * What a host-to-host link must provide (the bank connector, built when
- * a bank is known: see LEDGER 24cb). The
+ * What a host-to-host link must provide (the connector, built when the
+ * institution is known: see LEDGER 24cb). The
  * transport is built by the API with the secret NAMED by the setting
  * resolved at call time; the value never appears in a type here.
  */

@@ -4350,3 +4350,79 @@ private when the owner says.
 - Competitor features: the owner wants no feature a competitor lists that
   we lack. A 100% guarantee cannot be given from public pages: the study
   states its coverage and is repeated before each client meeting.
+
+## 24cb. The payment channel and a clearly labelled Demo channel (29 Nov)
+
+Status word: ENGINE, API and the web demo are BUILT; direct payment to a
+real institution is NOT built. Not deployed, not pushed, no pull request.
+Rulings applied: 24az (no recall, a change is a rectification), 24bc (no
+bank, host, route or contract is assumed), 24bz (the salary file is built,
+direct payment is not; a channel interface with a demo channel shows the
+feature in the demo, labelled as a demo).
+
+What exists
+- The port (`packages/engine/src/payments`): `describe`, `prepare`,
+  `submit`, `status`, `funds`. There is no `cancel` and no credential in
+  any type; a host-to-host channel carries only the NAME of a secret.
+  Channels: file download and email (a named person moves the file and
+  types the reference), the Demo channel (`sandbox`), and host to host,
+  which refuses with `NOT_CONNECTED` until a transport is connected.
+- Statuses. A send is `recorded` (a person did it), `queued` or
+  `accepted`. Each payment is `pending`, `accepted`, `paid` or `rejected`
+  with a code reason (`demo-rule`, `no-funds`, `channel-said`), never free
+  text. A channel that cannot see the payer's side answers every line
+  `pending`; it never guesses.
+- Funds confirmation: `confirmed`, `insufficient` or `unknown`. `unknown`
+  is the honest answer of every channel that cannot see the account (file
+  download, email, host to host without a link that answers). Only the Demo
+  channel answers by a stated rule, and the answer carries `simulated`.
+- The Demo channel's rules are plain functions (`demo.ts`): every line is
+  paid, except the line numbers the setting lists (rejected, `demo-rule`);
+  with `fundsShort` the funds answer is `insufficient` and every line comes
+  back with `no-funds`. No clock, no randomness, no memory, no network. The
+  reference is made from the file hash ("SBX-" and eight characters). The
+  API's channel and the web demo call the same functions.
+- API: `GET/PUT /v1/payment-channel` (setting: kind, display name, demo
+  lines, `fundsShort`), `POST /v1/pay-runs/{id}/payment` (one send per run,
+  recent code required), `GET .../payment` (status per payment, `final`,
+  `funds`). The status is read from the stored file and the setting stored
+  at the send, so a later change of channel does not rewrite it. Audit and
+  logs carry words, counts and the file hash only: no reference, account,
+  name, amount or secret.
+- Web (`apps/web/src/payrun/flow`, the pay step): "Demo channel" is one
+  more way to send, next to portal, email, host to host and exchange house
+  (those four stay typed records of where a person sent the file). The demo
+  card says plainly that nothing is sent to anyone and no institution is
+  contacted, takes the demo's rule (lines to return, funds short), shows
+  "Funds confirmation" (not asked yet, not known, or the demo's answer
+  marked "not a check of a real account"), then a table of each payment's
+  status after "Read the Demo channel's status". The answer feeds the
+  existing result, so reconciliation, closing and the rectification of a
+  returned line work as before; its source is "demo" and the audit lines
+  say "Demo channel" and "Nothing left the system". English words carry no
+  institution word; Arabic carries the native-review mark.
+
+What is NOT built, and why
+- Direct bank payment. No bank is known (24bc, 24bz). When the bank is
+  known its file template or API details are supplied and a transport is
+  written to the `HostToHostTransport` shape (send, report, optional
+  funds), the secret kept by name. Until then host to host is not
+  choosable in the API and refuses in the engine.
+- Nothing here says a real institution behaves like the demo. The funds
+  and status rules are the demo's own.
+- A person-typed route still has no funds confirmation: it says "not
+  known" and tells the person to confirm funds before uploading.
+
+Decisions
+- Funds are computed from the manifest on read, not stored, so no
+  migration column or CHECK changed (migration 2070 is unchanged).
+- Funds short on the demo does not block the send; the demo accepts and
+  returns every line with `no-funds`, which exercises the rectification
+  path. A real channel decides its own refusal when it is connected.
+
+Checked: engine, API and web unit tests listed in the commit (engine
+`payment-channels`, API `payment-channel`, web `runflow-rules`,
+`flow-render`, `flow-words`). Not run here: the Playwright suite (no
+browser pass for the Demo channel; the existing `pay-chain` walk in the
+`pay` shard still uses the typed portal route), the golden text pages, a
+real-browser look at the new table on a phone.

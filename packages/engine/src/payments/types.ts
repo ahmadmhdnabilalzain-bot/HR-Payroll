@@ -2,7 +2,7 @@ import type { Fils } from "../money";
 
 /**
  * The payment channel port (LEDGER 24cb). A channel is how the issued
- * salary file reaches the payer: a download a named person uploads, an
+ * pay file reaches the payer: a download a named person uploads, an
  * email draft, a demo channel, or (later) a host-to-host link. This file
  * holds only types: no network, no clock, no randomness, no hashing.
  *
@@ -133,7 +133,7 @@ export interface FundsReport {
   state: FundsState;
   /** The total the answer is about. */
   total: Fils;
-  /** True: the answer comes from the demo rule, not from a bank. */
+  /** True: the answer comes from the demo rule, not from an institution. */
   simulated: boolean;
 }
 

@@ -7,8 +7,9 @@ import type { FundsReport, LineStatus, StatusReport } from "./types";
  * demo, which has no file bytes, can call them. They are
  * the whole of the demo: no clock, no randomness, no memory, no network,
  * so the web demo (which cannot await a channel) and the sandbox channel
- * give one and the same answer for one manifest. Nothing here reaches a
- * bank, and none of it is evidence that any bank behaves this way.
+ * give one and the same answer for one manifest. Nothing here reaches an
+ * institution, and none of it is evidence that any institution behaves
+ * this way.
  */
 export interface DemoRule {
   rejectLines?: readonly number[] | undefined;
