@@ -113,7 +113,9 @@ async function deadHere(page: Page): Promise<Cand[]> {
 const stateOf = (page: Page): Promise<string> => page.evaluate(() =>
   `${location.hash}|${document.querySelectorAll(
     "[role=dialog],[role=status],[role=alert],[aria-expanded=true]")
-    .length}|${document.body.innerText.length}`);
+    .length}|${document.body.innerText.length}|${[...document
+    .querySelectorAll("[aria-pressed=true],[aria-selected=true]," +
+      "[aria-current]")].map((e) => e.textContent).join(",")}`);
 
 /** The pointer-cursor elements that are not controls, one per kind. */
 const kindsOf = (page: Page): Promise<string[]> => page.evaluate(() => {
@@ -247,6 +249,128 @@ test.describe("the surfaces the owner named", () => {
     });
   }
 });
+
+/**
+ * Chart marks (HR and the GM): every drawn mark (`data-mark`) answers
+ * the pointer: a tooltip (a title on it, inside it or on its box) or a
+ * link around it. Checked on every page of the role that draws one.
+ */
+for (const role of ["hr", "gm"] as const) {
+  test(`${role}: chart marks have a tooltip or a link`, async ({ page }) => {
+    test.setTimeout(240_000);
+    await signIn(page, role);
+    const bare: string[] = [];
+    for (const path of pathsOf(role)) {
+      await visit(page, path);
+      await page.waitForTimeout(150);
+      const found = await page.evaluate(() => [...document
+        .querySelectorAll("main [data-mark]")].filter((e) =>
+        e.closest("a[href],[data-rowlink],[data-href],button,[title]") ===
+          null && e.querySelector("title") === null &&
+          e.getAttribute("title") === null).length);
+      if (found > 0) bare.push(`${path}: ${found} marks without one`);
+    }
+    expect(bare).toEqual([]);
+  });
+}
+
+/**
+ * IT: the controls the audit found dead (audit chain "Check again",
+ * the Jobs, KPI Library and Auditor access tabs, ERP regions, GL and
+ * Teams "Test connection"). On IT's Home, Setup and audit pages every
+ * tab and button is pressed once; each must change the page (a tab, a
+ * sheet, a toast, a status line, the route).
+ */
+test("it: tabs and buttons do something", async ({ page }) => {
+  test.setTimeout(300_000);
+  await signIn(page, "it");
+  // Files and the print sheet leave the page; a selected tab or filter
+  // is where the page already is.
+  const skip = new RegExp("delete|remove|revoke|reset|clear|restore|" +
+    "sign out|download|print|pdf", "i");
+  const bad: string[] = [];
+  const area = /^#\/(home|setup|reports\/(audit|it-dash))/;
+  const paths = pathsOf("it").filter((r) => area.test(r));
+  for (const path of paths) {
+    await visit(page, path);
+    await page.waitForTimeout(200);
+    const names = await page.locator("main button:visible, " +
+      "main [role=tab]:visible").evaluateAll((els) => els
+      .filter((e) => !(e as HTMLButtonElement).disabled &&
+        e.getAttribute("aria-disabled") !== "true" &&
+        e.getAttribute("aria-selected") !== "true" &&
+        e.getAttribute("aria-pressed") !== "true" &&
+        e.getAttribute("aria-current") === null &&
+        e.closest("[role=dialog]") === null)
+      .map((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim() ||
+        e.getAttribute("aria-label") || "").slice(0, 12));
+    for (const name of [...new Set(names)]) {
+      if (name === "" || skip.test(name)) continue;
+      const el = page.locator("main button:visible, main [role=tab]:visible")
+        .filter({ hasText: name }).first();
+      if (await el.count() === 0) continue;
+      const before = await stateOf(page);
+      if (!await press(page, el)) continue;
+      await page.waitForTimeout(250);
+      if (await stateOf(page) === before) {
+        bad.push(`${path} | "${name}" did nothing when pressed`);
+      }
+      await page.keyboard.press("Escape");
+      await visit(page, path);
+    }
+  }
+  expect(bad, `${bad.length} dead\n${bad.join("\n")}`).toEqual([]);
+});
+
+/**
+ * Home: every count, status, name, chip and figure (the parts of a
+ * tile, not only its title) reaches a control at its centre. The same
+ * test as no-dead-home, for all five roles.
+ */
+for (const role of ROLES) {
+  test(`${role}: Home counts, names and statuses open something`,
+    async ({ page }) => {
+      await signIn(page, role);
+      await visit(page, "#/home");
+      await page.waitForTimeout(600);
+      const dead = await page.evaluate((live) => {
+        const main = document.querySelector("main");
+        if (main === null) return [];
+        const KW = new RegExp("(^|_)(status|count|figure|who|name|face|" +
+          "kpi|days|chip|unit|worst|facts|sub|doc|when|more|value)(_|$)",
+        "i");
+        const COUNT = /^\s*\d[\d,.]*\+?\s+[A-Za-z][\w\s,.'-]{1,40}$/;
+        const cls = (e: Element): string => {
+          const c = e.className as unknown;
+          return typeof c === "string" ? c : "";
+        };
+        const out: string[] = [];
+        for (const e of main.querySelectorAll<HTMLElement>("*")) {
+          if (e.closest("h1,h2,h3,[data-static],[role=dialog],svg," +
+            "[data-ghost]") !== null) continue;
+          if (e.closest("[aria-hidden='true']") !== null &&
+            !e.hasAttribute("data-face")) continue;
+          if (e.querySelector(live) !== null) continue;
+          const text = e.innerText?.trim() ?? "";
+          const is = text !== "" && text.length < 120 && (
+            KW.test(cls(e)) || (e.children.length === 0 && COUNT.test(text))
+            || e.hasAttribute("data-face"));
+          if (!is) continue;
+          e.scrollIntoView({ block: "center" });
+          const r = e.getBoundingClientRect();
+          if (r.width < 5 || r.height < 5) continue;
+          const top = document.elementFromPoint(r.left + r.width / 2,
+            r.top + r.height / 2);
+          if (top?.closest(live) === null || top === null) {
+            out.push(`${text.replace(/\s+/g, " ").slice(0, 40)} <${
+              e.tagName.toLowerCase()}.${cls(e).split(" ")[0] ?? ""}>`);
+          }
+        }
+        return out;
+      }, LIVE);
+      expect(dead, `${dead.length} dead on Home`).toEqual([]);
+    });
+}
 
 for (const role of ROLES) {
   test(`${role}: nothing that looks pressable is dead`, async ({ page }) => {

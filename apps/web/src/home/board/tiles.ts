@@ -610,11 +610,12 @@ export function managerBoard(d: DemoData, s: DemoState): Tile[] {
 }
 
 export interface Chip { id: TileId; count: number; label: string;
-  href: string | null }
+  href: string | null; anchor?: string }
 
 /** "Needs you today": the Needs-action tiles as count chips. */
 export function needsToday(tiles: readonly Tile[]): Chip[] {
   return tiles.filter((t) => t.status === "action" && t.count > 0)
     .map((t) => ({ id: t.id, count: t.count, label: t.title,
-      href: t.href }));
+      href: t.href, ...(t.anchor === undefined ? {}
+        : { anchor: t.anchor }) }));
 }

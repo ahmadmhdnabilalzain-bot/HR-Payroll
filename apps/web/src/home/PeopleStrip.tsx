@@ -222,14 +222,15 @@ function Waiting(p: { why?: Explanation | undefined }) {
   const open = useOpen();
   const ids = [...new Set(open.map((a) => a.employeeId ?? a.makerId))];
   const names = ids.map((id) => data.employee(id).name[lang]);
+  const show = (e: MouseEvent): void => {
+    if (e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    // Decisions comes into view, is marked and takes the focus.
+    showDecisions();
+  };
   return (
     <Card href="#approvals-title" value={open.length}
-      label={t("home.cardWaiting")} why={p.why} onClick={(e) => {
-        if (e.metaKey || e.ctrlKey) return;
-        e.preventDefault();
-        // Decisions comes into view, is marked and takes the focus.
-        showDecisions();
-      }}>
+      label={t("home.cardWaiting")} why={p.why} onClick={show}>
       <span className={s.faces}>
         {ids.slice(0, FACES).map((id, i) => (
           // Each face opens that person, above the card's own link.
@@ -240,11 +241,21 @@ function Waiting(p: { why?: Explanation | undefined }) {
           </a>
         ))}
         {ids.length > FACES && (
-          <span className={s.more}>+{ids.length - FACES}</span>
+          <a className={`${s.more} ${s.above}`} href="#approvals-title"
+            onClick={show}>+{ids.length - FACES}</a>
         )}
       </span>
-      <span className={s.sub}>{names.slice(0, 2).join(", ")}
-        {names.length > 2 ? ` +${names.length - 2}` : ""}</span>
+      <span className={s.sub}>
+        {ids.slice(0, 2).map((id, i) => (
+          <span key={id}>{i > 0 ? ", " : ""}
+            <a className={s.above} href={hrefOf("people", id)}>
+              {names[i] ?? ""}</a></span>
+        ))}
+        {names.length > 2 && (
+          <>{" "}<a className={s.above} href="#approvals-title"
+            onClick={show}>+{names.length - 2}</a></>
+        )}
+      </span>
     </Card>
   );
 }

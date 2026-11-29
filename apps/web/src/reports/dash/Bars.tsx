@@ -1,7 +1,9 @@
 import type { Fils } from "@payroll/engine";
 import { useRef } from "react";
 import type { ReactNode } from "react";
-import { formatNumber } from "../../i18n/format";
+import { useDemo } from "../../demo/state";
+import { formatMoney, formatNumber } from "../../i18n/format";
+import { amountsHidden } from "../../ui/mask";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useChartMotion } from "../../ui/chartMotion";
 import { Money } from "../../ui/Money";
@@ -40,6 +42,7 @@ const size = (v: HBar["value"]): number =>
  */
 export function HBars(p: { rows: HBar[]; label: string }) {
   const { lang } = useLocale();
+  const hide = amountsHidden(useDemo().state);
   const max = p.rows.reduce((m, r) => Math.max(m, size(r.value)), 0);
   const ref = useGrow(p.rows.map((r) => `${r.key}${size(r.value)}`)
     .join());
@@ -56,7 +59,10 @@ export function HBars(p: { rows: HBar[]; label: string }) {
                   <span className={s.hbarMeta}>{r.meta}</span>
                 )}
               </span>
-              <span className={s.hbarTrack} aria-hidden="true">
+              <span className={s.hbarTrack} aria-hidden="true"
+                title={`${r.label}: ${"fils" in r.value
+                  ? (hide ? "••" : formatMoney(r.value.fils, lang))
+                  : formatNumber(r.value.n, lang)}`}>
                 <span data-mark="" data-key={r.key} data-grow="x"
                   className={s.hbarFill}
                   data-first={i === 0}
@@ -104,7 +110,8 @@ export function SplitBar(p: { slices: Slice[]; label: string;
         data-key="split" data-grow="x">
         {p.slices.map((x, i) => (
           <span key={x.label} className={`${s.splitPart} ${s.tone}`}
-            data-tone={Math.min(i, 5)}
+            title={`${x.label}: ${formatNumber(x.count, lang)}, ${pct(
+              x.count)}`} data-tone={Math.min(i, 5)}
             style={{ flexGrow: x.count }} />
         ))}
       </div>

@@ -373,6 +373,11 @@
     transform var(--dur-fast) var(--ease-out);
 }
 
+.segments button:disabled {
+  color: var(--color-text-faint);
+  cursor: default;
+}
+
 .segments button:active,
 .tabs button:active {
   transform: scale(0.98);

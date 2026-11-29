@@ -56,6 +56,8 @@ export function MonthCalendar(p: {
   rows: { id: string; label: string }[];
   events: CalEvent[];
   onMonth?(step: -1 | 1): void;
+  /** False when that month is out of range: its button is disabled. */
+  canMove?(step: -1 | 1): boolean;
   agenda?: boolean;
   /** What each tone means on this page ("Payday", "Done"). */
   legend?: Partial<Record<CalTone, string>>;
@@ -79,10 +81,12 @@ export function MonthCalendar(p: {
     <div className={s.page}>
       <PageHead title={p.title} lede={p.lede} meta={p.onMonth && (
         <div className={s.segments}>
-          <button type="button" onClick={() => p.onMonth?.(-1)}>
+          <button type="button" onClick={() => p.onMonth?.(-1)}
+            disabled={p.canMove?.(-1) === false}>
             {t("tpl.prevMonth")}</button>
           <span className={s.monthLabel}>{p.monthLabel}</span>
-          <button type="button" onClick={() => p.onMonth?.(1)}>
+          <button type="button" onClick={() => p.onMonth?.(1)}
+            disabled={p.canMove?.(1) === false}>
             {t("tpl.nextMonth")}</button>
         </div>
       )} />

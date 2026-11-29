@@ -72,7 +72,12 @@ export function IssueList() {
       {fig.signedOff ? (
         <p className={s.sub}>{t("home.signedOffNote", { month:
           formatMonthName(data.headline().runMonth, lang) })}</p>
-      ) : state.role === "gm" && <p className={s.sub}>{t("home.gmNote")}</p>}
+      ) : state.role === "gm" && (
+        <p className={s.sub}>
+          <a className={tl.link} href={hrefOf("pay-run", "fix")}>
+            {t("home.gmNote")}</a>
+        </p>
+      )}
       <div className={m.host} ref={host}>
       {open.length === 0 ? (
         <p className={s.clear}>{t("home.allClear")}</p>

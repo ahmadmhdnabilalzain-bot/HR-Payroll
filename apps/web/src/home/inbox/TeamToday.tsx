@@ -4,6 +4,7 @@ import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import type { MessageKey } from "../../i18n/t";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { LinkItem } from "../../ui/RowLink";
 import s from "./inbox.module.css";
 
 const WORD: Record<TeamTodayRow["status"], [MessageKey, string]> = {
@@ -32,7 +33,8 @@ export function TeamToday() {
           {rows.map((r) => {
             const [key, tone] = WORD[r.status];
             return (
-              <li key={r.employeeId} className={s.row}>
+              <LinkItem key={r.employeeId} className={s.row}
+                href={hrefOf("people", r.employeeId)}>
                 <div className={s.main}>
                   <a className={s.what} href={hrefOf("people", r.employeeId)}>
                     {r.name}
@@ -43,7 +45,7 @@ export function TeamToday() {
                   title={r.statusText}>
                   {r.status === "present" ? r.statusText : t(key)}
                 </span>
-              </li>
+              </LinkItem>
             );
           })}
         </ul>

@@ -178,6 +178,11 @@ a.tileHead:focus-visible {
   min-inline-size: 0;
 }
 
+.chainLink {
+  color: inherit;
+  text-decoration: none;
+}
+
 .chainText > .sub {
   max-inline-size: 60ch;
 }
