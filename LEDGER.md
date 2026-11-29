@@ -4082,3 +4082,15 @@ before the chain build (24p); flagged for the next advisor check. Migration
 - Gate (this branch, one worker): see the report in the session. Not run:
   the web screens (none changed), the e2e suite, real PostgreSQL for the
   new migration beyond the harness run.
+
+## 24bl. Owner ruling: hours below the standard (2026-11-29)
+
+- The standard working day is a client setting, default 8 working hours
+  plus a 1 hour break. Ramadan and other reductions come from the rule
+  pack (existing). Time worked below the standard is not guessed into a
+  deduction: it is flagged.
+- The flag goes to HR (beside the person's name, Attendance, Home
+  To-do) and to the employee's own dashboard, from where the employee
+  can write to HR with a reason or justification. The justification stays
+  with that day's record. What the shortfall costs in pay is a per-client
+  policy, not set here (see 24bj item 4 and 24bk).
