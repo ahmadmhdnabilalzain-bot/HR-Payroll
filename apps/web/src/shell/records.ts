@@ -4,6 +4,7 @@ import { hrefOf } from "../demo/route";
 import type { DemoState, Section } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { mayOpen } from "../nav/registry";
+import { payablesRecords } from "../payables/records";
 import { sessionRequests } from "../people/papers/session-requests";
 
 /**
@@ -77,5 +78,6 @@ export function sessionRecords(d: DemoData, s: DemoState): SessionRecord[] {
     add(f.id, `Time card correction, ${name(f.employeeId)}`, "Correction",
       "time card correction attendance fix", hrefOf("me", "timecard"));
   }
+  out.push(...payablesRecords(d, s));
   return out;
 }

@@ -1,0 +1,14 @@
+{
+ "hr": [
+  "#/payables/suppliers",
+  "#/payables/bills",
+  "#/payables/payments",
+  "#/payables/statement"
+ ],
+ "gm": [
+  "#/payables/suppliers",
+  "#/payables/bills",
+  "#/payables/payments",
+  "#/payables/statement"
+ ]
+}

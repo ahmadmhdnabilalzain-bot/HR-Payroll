@@ -113,6 +113,9 @@ export const ALLOW: readonly Allow[] = [
       "branch has none." },
   { key: "#/time-off/overtime/crew", seats: ["branch_manager"],
     why: "Crew overtime is a pay input: the demo adds none." },
+  { key: "#/payables/bills [Waiting]", seats: ["hr", "gm"],
+    why: "Supplier bills waiting for sign-off: every seeded bill is " +
+      "settled, so none waits until someone sends one on screen." },
 ];
 
 /** BLANK_NOALLOW=1 ignores the list: the ratchet must then fail (the
