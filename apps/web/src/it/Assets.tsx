@@ -30,7 +30,8 @@ export function Assets() {
         a.old && !a.returned },
       { id: "back", label: "Returned", match: (a) => a.returned },
       { id: "all", label: "All", match: () => true }]}
-      rowHref={(a) => a.askId === null ? undefined
+      rowHref={(a) => a.askId === null
+        ? hrefOf("people", a.employeeId, "equipment")
         : hrefOf("it", "requests", a.askId)}
       columns={[
         { key: "t", label: "Asset tag", render: (a) => a.tag },

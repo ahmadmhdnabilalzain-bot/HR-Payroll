@@ -6,6 +6,7 @@ import {
   warnings,
   type DemoCompany,
 } from "@payroll/demo-data";
+import { fillVisas, fillWarnings } from "@payroll/demo-data/fill-papers";
 import type { Nationalities, PapersData } from "./papers-types";
 
 /**
@@ -31,12 +32,13 @@ export function adaptPapers(c: DemoCompany): PapersData {
   const rs = staffRequests(c).map((r) => ({ id: r.id, kind: r.kind,
     title: r.title, employeeId: r.employeeId, raisedOn: r.raisedOn,
     base: r.status, assignedToId: r.assignedTo, linksTo: r.linksTo }));
-  const vs = visaCases(c).map((v) => ({ id: v.id,
+  const vs = [...visaCases(c), ...fillVisas(c)].map((v) => ({ id: v.id,
     employeeId: v.employeeId, kind: v.kind, expiresOn: v.expiresOn,
     base: v.status, feesNote: v.feesNote,
     stages: v.stages.map((s) => ({ label: s.label, date: s.date,
       done: s.done })) }));
-  const ws = warnings(c).map((w) => ({ id: w.id, employeeId: w.employeeId,
+  const ws = [...warnings(c), ...fillWarnings(c)].map((w) => ({ id: w.id,
+    employeeId: w.employeeId,
     level: w.level, reason: w.reason, base: w.status,
     issuedById: w.issuedBy, evidence: w.evidence.map((e) => e.iso),
     deductionNote: w.deductionNote }));

@@ -1,6 +1,7 @@
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
+import { feedOf } from "../docs/catalogue";
 import { isDocKind } from "../docs/kinds";
 import { OpenDocument } from "../docs/OpenDocument";
 import { useLocale } from "../i18n/LocaleProvider";
@@ -23,7 +24,12 @@ export function MyDocuments() {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const me = personFor(data, state.role);
-  const rows = data.home.documents(me);
+  // The one expiry feed (as the profile reads it): every paper the
+  // person holds, not only the few the pay-run checks carry.
+  const rows = feedOf(data).filter((r) => r.employeeId === me
+    && r.kind !== "regulated-role").map((r) => ({ id: r.id, kind: r.kind,
+    kindText: r.display.kind, number: r.numberMasked,
+    expiresOn: { display: r.display.expires }, daysLeft: r.daysLeft }));
   const task = inboxTasks(data, state).find((x) =>
     x.source.kind === "document");
   const action = task === undefined ? undefined : task.done ? (

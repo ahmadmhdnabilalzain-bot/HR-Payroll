@@ -23,7 +23,8 @@ type Role = (typeof ROLES)[number];
 const ROLE_NAME: Record<Role, RegExp> = {
   hr: /^HR manager/, gm: /^General manager/,
 };
-const DIR = join(import.meta.dirname, "golden");
+/** GOLDEN_DIR writes or reads somewhere else (to compare two builds). */
+const DIR = process.env["GOLDEN_DIR"] ?? join(import.meta.dirname, "golden");
 
 /** (document.title is left out: a page that sets none keeps the title of
  * the route before it, so it depends on the walk order, not on words.) */

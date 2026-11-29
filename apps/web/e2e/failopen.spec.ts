@@ -1,6 +1,7 @@
 import { appendFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { leakRoutes } from "./leak-routes";
+import { shardsOf } from "./shards";
 
 const routes = leakRoutes();
 
@@ -323,9 +324,17 @@ async function pickRole(page: Page, role: Role): Promise<void> {
 const focus = (hash: string): boolean =>
   /^#\/(reports(\/[a-z-]+)?)?$/.test(hash);
 
+/** One shard per section, each on a fresh page (e2e/shards.ts): a long
+ * walk on one page crashed the browser. */
+const shardsFor = (role: Role): { name: string; paths: string[] }[] =>
+  shardsOf((routes as Record<Role, string[]>)[role]
+    .filter((x) => MATCH.test(x)).slice(0, MAX_ROUTES));
+
 for (const [w, h] of SIZES) {
   for (const role of ROLES) {
-    test(`fail-open ${PROFILE} ${role} ${w}x${h}`, async ({ page }, info) => {
+   for (const sh of shardsFor(role)) {
+    test(`fail-open ${PROFILE} ${role} ${w}x${h} [${sh.name}]`,
+      async ({ page }, info) => {
       test.skip(info.project.name !== "desktop", "sizes set here");
       test.setTimeout(3_600_000);
       await page.addInitScript(stubs, PROFILE);
@@ -335,9 +344,7 @@ for (const [w, h] of SIZES) {
       if (role !== "hr") await pickRole(page, role);
       const hard: string[] = [];
       const soft: string[] = [];
-      const list = (routes as Record<Role, string[]>)[role]
-        .filter((x) => MATCH.test(x)).slice(0, MAX_ROUTES);
-      for (const hash of list) {
+      for (const hash of sh.paths) {
         await page.evaluate((x) => { location.hash = x; }, hash);
         await page.getByRole("heading", { level: 1 }).first()
           .waitFor({ timeout: 5000 }).catch(() => undefined);
@@ -383,6 +390,7 @@ for (const [w, h] of SIZES) {
       }
       expect(uniq).toEqual([]);
     });
+   }
   }
 }
 

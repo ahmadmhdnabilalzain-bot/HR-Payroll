@@ -19,8 +19,8 @@ describe("papers data", () => {
   it("reads the package's records", () => {
     expect(d.papers.requests().length).toBeGreaterThanOrEqual(5);
     expect(d.papers.letters().length).toBeGreaterThanOrEqual(4);
-    expect(d.papers.visas().length).toBe(3);
-    expect(d.papers.warnings().length).toBe(2);
+    expect(d.papers.visas().length).toBeGreaterThanOrEqual(3);
+    expect(d.papers.warnings().length).toBeGreaterThanOrEqual(2);
   });
 
   it("nationalities are headcount only", () => {

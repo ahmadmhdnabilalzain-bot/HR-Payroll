@@ -2800,3 +2800,31 @@ e2e suites (only the two error-text files were edited, not run); CI.
   file carries IBANs; whether El Nilein needs anything beyond that is to
   be asked of the bank. Nothing is built from the extras list until the
   owner approves a list.
+
+### 24w. No blank pages: measured, filled, ratcheted (29 Nov)
+
+Done as 24v set it; the note is `docs/verification/2026-11-29-blank-pages.md`.
+
+- Measured: 14 seats, 1,875 route visits and 781 chips and tabs. Before: 170
+  bare seat-route-chip cases in 58 routes. After: 107, all on the
+  allow-list (28 entries, each with a reason, `e2e/blank-allow.ts`); 63
+  fixed. The ratchet is `e2e/blank-pages.spec.ts` (fails for a new blank
+  route and for a listed route that is no longer blank).
+- There is no shared empty-state component; the probe keys on rows, charts,
+  the empty-state line and the size of the page's own words.
+- Fixed: My documents read 4 sample rows while the profile reads the one
+  expiry feed (now both read the feed); IT equipment rows without a request
+  were dead next to rows with one (they open the holder's equipment tab); a
+  profile history line with nothing to open is marked information only.
+- Filled, additively, in new demo-data files (`fill-*.ts`) and a history seed
+  (`demo/history-seed.ts`, made with the app's own actions): finished
+  requests, decided past leave, closed warnings and visa cases, 20 requests
+  in the catalogue and the IT queue (2 waiting at IT's step). Nothing is
+  pending for HR (Waiting for a decision stays 4); no pay input.
+- The demo's own today is the only clock: a unit test fails on `Date.now()`
+  or `new Date()` with no argument in the app.
+- The long browser walks (blank pages, no dead clicks, fail-open) are cut per
+  section, one fresh page each (`e2e/shards.ts`); they stopped crashing.
+- Rule for later data: a new state-made list (PRO cases, drafts, clock log)
+  may stay clear only with an allow-list entry and a reason; an unclear
+  empty page is a bug.
