@@ -107,7 +107,8 @@ const ADDED = {
     "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
     "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign",
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
-    "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay", "emirati"],
+    "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
+    "emirati"],
   slices: 10,
 };
 
