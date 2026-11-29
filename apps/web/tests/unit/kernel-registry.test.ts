@@ -111,7 +111,7 @@ const ADDED = {
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
     "payPolicy", "shortNotes"],
-  slices: 11,
+  slices: 10,
 };
 
 /**
