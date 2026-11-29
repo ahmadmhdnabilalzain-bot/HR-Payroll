@@ -6,6 +6,8 @@ import {
   channelFor,
   checkManifest,
   cleanReference,
+  demoFunds,
+  demoStatus,
   draftEmail,
   fils,
   parseChannelSetting,
@@ -104,7 +106,7 @@ describe("every channel", () => {
   it.each(CHANNEL_IDS)("%s has no cancel and no credential", (id) => {
     const ch = channelFor(set(id));
     expect(Object.keys(ch).sort()).toEqual(
-      ["describe", "prepare", "status", "submit"]);
+      ["describe", "funds", "prepare", "status", "submit"]);
     const d = ch.describe();
     expect(d.id).toBe(id);
     expect(JSON.stringify(d)).not.toMatch(/password|token|secret|AE\d/i);
@@ -219,6 +221,54 @@ describe("sandbox", () => {
         expect(paid.length + back.length).toBe(ls.length);
         expect(sumLines(paid) + sumLines(back)).toBe(p.manifest.total);
       }));
+  });
+});
+
+describe("funds confirmation", () => {
+  const l = lines(100, 200, 300);
+  const m = channelFor(set("sandbox")).prepare(file(l), run(l)).manifest;
+  it("the demo confirms by its rule and says it is simulated", async () => {
+    expect(await channelFor(set("sandbox")).funds(m)).toEqual({
+      state: "confirmed", total: m.total, simulated: true });
+    expect(demoFunds(m, {}).state).toBe("confirmed");
+  });
+  it("the demo can say funds are short: every line comes back", async () => {
+    const ch = channelFor(set("sandbox", { fundsShort: true }));
+    expect((await ch.funds(m)).state).toBe("insufficient");
+    const s = await ch.status("SBX-1", m);
+    expect(s.lines.every((x) => x.state === "rejected" &&
+      x.reason === "no-funds")).toBe(true);
+    expect(sumLines(s.lines)).toBe(m.total);
+  });
+  it("a channel that cannot see the account does not guess", async () => {
+    for (const id of ["file-download", "email-to-branch",
+      "host-to-host"] as const) {
+      const r = await channelFor(set(id)).funds(m).catch((e) => e);
+      expect(r).toEqual({ state: "unknown", total: m.total,
+        simulated: false });
+    }
+  });
+  it("a link may answer, and its answer is passed on", async () => {
+    const ch = channelFor(set("host-to-host"), {
+      send: async () => ({ reference: "H-1" }),
+      report: async () => [],
+      funds: async (x) => ({ state: "insufficient", total: x.total,
+        simulated: false }) });
+    expect((await ch.funds(m)).state).toBe("insufficient");
+  });
+  it("the demo's status function equals the channel's", async () => {
+    const rule = { rejectLines: [2], fundsShort: false };
+    const viaChannel = await channelFor(set("sandbox", rule))
+      .status("R", m);
+    expect(demoStatus("R", m, rule)).toEqual(viaChannel);
+  });
+  it("only the demo channel takes the funds rule", () => {
+    expect(parseChannelSetting({ id: "sandbox", fundsShort: true }))
+      .toMatchObject({ ok: true, setting: { fundsShort: true } });
+    expect(parseChannelSetting({ id: "file-download",
+      fundsShort: true })).toEqual({ ok: false, field: "fundsShort" });
+    expect(parseChannelSetting({ id: "sandbox", fundsShort: "yes" }))
+      .toEqual({ ok: false, field: "fundsShort" });
   });
 });
 

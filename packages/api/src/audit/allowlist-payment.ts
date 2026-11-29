@@ -20,4 +20,6 @@ export const PAYMENT_AUDIT_CHECKS: Record<string, Check> = {
   rejectedCount: isInt,
   pendingCount: isInt,
   rejectLineCount: isInt,
+  payFundsShort: (v) => typeof v === "boolean",
+  payFunds: oneOf(["unknown", "confirmed", "insufficient"]),
 };

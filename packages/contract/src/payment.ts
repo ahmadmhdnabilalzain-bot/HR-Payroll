@@ -23,6 +23,8 @@ export const PaymentChannelInput = z.object({
   /** Sandbox only: the file's line numbers the demo channel returns. */
   rejectLines: z.array(z.number().int().min(1).max(99999)).max(50)
     .optional(),
+  /** Sandbox only: the demo says the payer's funds are short. */
+  fundsShort: z.boolean().optional(),
 }).strict();
 export type PaymentChannelInput = z.infer<typeof PaymentChannelInput>;
 
@@ -32,6 +34,7 @@ export const PaymentChannelSetting = z.object({
   id: PaymentChannelChoice,
   name: z.string(),
   rejectLines: z.array(z.number().int()),
+  fundsShort: z.boolean(),
   /** True: nothing real is reached (the demo channel). */
   simulated: z.boolean(),
   /** True: a person moves the file; false: the channel does. */
@@ -55,7 +58,8 @@ export const PaymentLine = z.object({
   amount: Money,
   state: PaymentLineState,
   /** A code for a rejected line, else empty. */
-  reason: z.enum(["", "demo-rule", "channel-said"]),
+  reason: z.enum(["", "demo-rule", "channel-said",
+    "no-funds"]),
 });
 export type PaymentLine = z.infer<typeof PaymentLine>;
 
@@ -77,5 +81,11 @@ export const Payment = z.object({
   lines: z.array(PaymentLine).optional(),
   /** True when every line is paid or rejected (status read only). */
   final: z.boolean().optional(),
+  /**
+   * Funds confirmation (status read only). `unknown`: the channel
+   * cannot see the payer's account, nothing is assumed. A demo answer
+   * is marked by `simulated`.
+   */
+  funds: z.enum(["unknown", "confirmed", "insufficient"]).optional(),
 });
 export type Payment = z.infer<typeof Payment>;

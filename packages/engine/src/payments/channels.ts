@@ -1,9 +1,11 @@
+import { demoFunds, demoReference, demoStatus } from "./demo";
 import { checkManifest, preparePackage } from "./package";
 import {
   PaymentError,
   type ChannelDescription,
   type ChannelId,
   type ChannelSetting,
+  type FundsReport,
   type LineStatus,
   type PackageManifest,
   type PaymentChannel,
@@ -41,6 +43,12 @@ function pending(reference: string, m: PackageManifest): StatusReport {
       state: "pending", reason: "" })) };
 }
 
+/** A channel that cannot see the payer's account does not guess. */
+function unknownFunds(m: PackageManifest): FundsReport {
+  checkManifest(m);
+  return { state: "unknown", total: m.total, simulated: false };
+}
+
 /**
  * Today's behaviour: the file is downloaded and a named person uploads
  * it where the payer says, then records the reference they were given.
@@ -60,6 +68,7 @@ export function fileDownloadChannel(s: ChannelSetting): PaymentChannel {
         channel: "file-download", simulated: false };
     },
     status: async (ref, m) => pending(ref, m),
+    funds: async (m) => unknownFunds(m),
   };
 }
 
@@ -110,6 +119,7 @@ export function emailToBranchChannel(s: ChannelSetting): PaymentChannel {
         channel: "email-to-branch", simulated: false };
     },
     status: async (ref, m) => pending(ref, m),
+    funds: async (m) => unknownFunds(m),
   };
 }
 
@@ -122,7 +132,7 @@ export function emailToBranchChannel(s: ChannelSetting): PaymentChannel {
  * gets the same answer. Nothing leaves the process.
  */
 export function sandboxChannel(s: ChannelSetting): PaymentChannel {
-  const reject = new Set(s.rejectLines ?? []);
+  const rule = { rejectLines: s.rejectLines, fundsShort: s.fundsShort };
   const description: ChannelDescription = { ...base("sandbox", s),
     kind: "demo", simulated: true, sendsByItself: true,
     referenceTyped: false, labelKey: "send.sandbox",
@@ -132,24 +142,17 @@ export function sandboxChannel(s: ChannelSetting): PaymentChannel {
     prepare: preparePackage,
     async submit(p): Promise<SubmissionRecord> {
       checkManifest(p.manifest);
-      return { reference: `SBX-${p.manifest.fileHash.slice(0, 8)
-        .toUpperCase()}`, state: "accepted", channel: "sandbox",
-      simulated: true };
+      return { reference: demoReference(p.manifest.fileHash),
+        state: "accepted", channel: "sandbox", simulated: true };
     },
-    async status(reference, m): Promise<StatusReport> {
-      checkManifest(m);
-      return { reference, final: true, lines: m.lines.map((l):
-        LineStatus => reject.has(l.line)
-        ? { line: l.line, fils: l.fils, state: "rejected",
-          reason: "demo-rule" }
-        : { line: l.line, fils: l.fils, state: "paid", reason: "" }) };
-    },
+    status: async (reference, m) => demoStatus(reference, m, rule),
+    funds: async (m) => demoFunds(m, rule),
   };
 }
 
 /**
  * What a host-to-host link must provide (the bank connector, built when
- * a bank is known: see docs/specs/2026-11-29-bank-channel.md). The
+ * a bank is known: see LEDGER 24cb). The
  * transport is built by the API with the secret NAMED by the setting
  * resolved at call time; the value never appears in a type here.
  */
@@ -157,6 +160,8 @@ export interface HostToHostTransport {
   send(p: PaymentPackage): Promise<{ reference: string }>;
   report(reference: string, m: PackageManifest):
     Promise<readonly LineStatus[]>;
+  /** Optional: without it funds stay `unknown`, never assumed. */
+  funds?(m: PackageManifest): Promise<FundsReport>;
 }
 
 /** Without a transport the channel exists on paper and refuses. */
@@ -186,6 +191,11 @@ export function hostToHostChannel(s: ChannelSetting,
       const lines = await need().report(reference, m);
       return { reference, final: lines.length > 0 && lines.every((l) =>
         l.state === "paid" || l.state === "rejected"), lines };
+    },
+    async funds(m): Promise<FundsReport> {
+      checkManifest(m);
+      return transport?.funds === undefined ? unknownFunds(m)
+        : transport.funds(m);
     },
   };
 }

@@ -50,6 +50,13 @@ export function parseChannelSetting(raw: unknown,
     out.rejectLines = [...new Set(lines as number[])]
       .sort((a, b) => a - b);
   }
+  const short = r["fundsShort"];
+  if (short !== undefined) {
+    if (id !== "sandbox" || typeof short !== "boolean") {
+      return { ok: false, field: "fundsShort" };
+    }
+    out.fundsShort = short;
+  }
   const ref = r["secretRef"];
   if (ref !== undefined) {
     if (id !== "host-to-host" || typeof ref !== "string" ||

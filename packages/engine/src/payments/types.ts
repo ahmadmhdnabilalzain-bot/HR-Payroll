@@ -36,6 +36,8 @@ export interface ChannelSetting {
   name: string;
   /** Sandbox only: the file's line numbers the demo channel returns. */
   rejectLines?: readonly number[];
+  /** Sandbox only: the demo says the payer's funds are short. */
+  fundsShort?: boolean;
   /** Host to host only: the NAME of a secret, never its value. */
   secretRef?: string;
 }
@@ -118,7 +120,22 @@ export interface SubmitInput {
 /** The lifecycle's words, per line. */
 export type LineState = "pending" | "accepted" | "paid" | "rejected";
 
-export type ReasonCode = "" | "demo-rule" | "channel-said";
+export type ReasonCode = "" | "demo-rule" | "channel-said" | "no-funds";
+
+/**
+ * Funds confirmation: does the payer's account cover the file's total.
+ * `unknown` is the honest answer of every channel that cannot see the
+ * account (a person moves the file); nothing is assumed to be covered.
+ */
+export type FundsState = "unknown" | "confirmed" | "insufficient";
+
+export interface FundsReport {
+  state: FundsState;
+  /** The total the answer is about. */
+  total: Fils;
+  /** True: the answer comes from the demo rule, not from a bank. */
+  simulated: boolean;
+}
 
 export interface LineStatus {
   line: number;
@@ -148,6 +165,8 @@ export interface PaymentChannel {
     Promise<SubmissionRecord>;
   status(reference: string, manifest: PackageManifest):
     Promise<StatusReport>;
+  /** A function of the manifest alone, like `status`. */
+  funds(manifest: PackageManifest): Promise<FundsReport>;
 }
 
 export type PaymentErrorCode =

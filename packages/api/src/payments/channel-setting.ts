@@ -46,6 +46,7 @@ export function channelView(s: Stored): PaymentChannelSetting {
   return { configured: s.at !== null, id: s.setting.id as
     PaymentChannelSetting["id"], name: s.setting.name,
   rejectLines: [...(s.setting.rejectLines ?? [])],
+  fundsShort: s.setting.fundsShort === true,
   simulated: d.simulated, referenceTyped: d.referenceTyped, setAt: s.at };
 }
 
@@ -74,6 +75,7 @@ export async function putPaymentChannel(ctx: ReqCtx<PaymentChannelInput>):
     actorUserId: ctx.user!.id, action: "payments.channel-set",
     entityType: "payment-channel", entityId: c, data: {
       payChannel: p.setting.id,
-      rejectLineCount: (p.setting.rejectLines ?? []).length } });
+      rejectLineCount: (p.setting.rejectLines ?? []).length,
+      payFundsShort: p.setting.fundsShort === true } });
   return channelView(await readChannel(ctx.tx, c));
 }

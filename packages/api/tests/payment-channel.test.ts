@@ -50,7 +50,8 @@ describe("payment channel", () => {
     const g = await as(w, hr(), "GET", "/v1/payment-channel");
     expect(g.status).toBe(200);
     expect(g.body).toMatchObject({ configured: false, id: "file-download",
-      name: "", rejectLines: [], simulated: false, referenceTyped: true,
+      name: "", rejectLines: [], fundsShort: false, simulated: false,
+      referenceTyped: true,
       setAt: null });
   });
 
@@ -174,7 +175,8 @@ describe("payment channel", () => {
         { id: "sandbox", name: "Demo channel", rejectLines: [1] });
       expect(set.status, set.text).toBe(200);
       expect(set.body).toMatchObject({ configured: true, id: "sandbox",
-        name: "Demo channel", rejectLines: [1], simulated: true,
+        name: "Demo channel", rejectLines: [1], fundsShort: false,
+        simulated: true,
         referenceTyped: false });
       id = (await withFile("may2", { period: { year: 2026, month: 7 },
         entries: [] })).id;
@@ -205,6 +207,10 @@ describe("payment channel", () => {
         const again = await as(w, hr(), "GET", `/v1/pay-runs/${id}/payment`);
         expect(again.body.lines).toEqual(r.body.lines);
       });
+    it("confirms funds by the demo rule and marks the answer", async () => {
+      const r = await as(w, hr(), "GET", `/v1/pay-runs/${id}/payment`);
+      expect(r.body).toMatchObject({ funds: "confirmed", simulated: true });
+    });
     it("a later change of channel does not rewrite the send", async () => {
       await as(w, owner(), "PUT", "/v1/payment-channel",
         { id: "sandbox", rejectLines: [] });

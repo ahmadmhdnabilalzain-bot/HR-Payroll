@@ -169,8 +169,9 @@ export async function getPayment(ctx: IdCtx): Promise<Payment> {
   const parsed = parseChannelSetting(r.setting, [r.setting.id]);
   if (!parsed.ok) throw new Error("stored send setting is not valid");
   const channel: PaymentChannel = channelFor(parsed.setting);
-  const report = await channel.status(r.reference,
-    await manifestOf(tx, deps, c, r, run.id));
+  const manifest = await manifestOf(tx, deps, c, r, run.id);
+  const report = await channel.status(r.reference, manifest);
+  const funds = await channel.funds(manifest);
   const lines = report.lines.map((l) => ({ line: l.line,
     amount: toMoney(l.fils), state: l.state, reason: l.reason }));
   const n = (s: string) => lines.filter((l) => l.state === s).length;
@@ -179,6 +180,8 @@ export async function getPayment(ctx: IdCtx): Promise<Payment> {
     entityType: "payment", entityId: run.id, data: {
       payChannel: r.channel as ChannelSetting["id"], count: lines.length,
       paidCount: n("paid"), rejectedCount: n("rejected"),
-      pendingCount: n("pending") + n("accepted") } });
-  return { ...view(r, run.id), lines, final: report.final };
+      pendingCount: n("pending") + n("accepted"),
+      payFunds: funds.state } });
+  return { ...view(r, run.id), lines, final: report.final,
+    funds: funds.state };
 }
