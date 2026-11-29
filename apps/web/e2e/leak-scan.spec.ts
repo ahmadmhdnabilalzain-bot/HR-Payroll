@@ -4,6 +4,8 @@ import { findMoney } from "../src/ui/moneyScan";
 import { leakRoutes } from "./leak-routes";
 
 const routes = leakRoutes();
+const tenantRoutes = (tenant: string | null): ReturnType<typeof leakRoutes> =>
+  tenant === null ? routes : leakRoutes(tenant);
 
 /**
  * With "Hide amounts" on, no screen of any role may show a figure:
@@ -11,6 +13,12 @@ const routes = leakRoutes();
  * explain panel, the search palette or a toast. Walks every route
  * each role may open (e2e/leak-routes.d, kept honest by the unit test
  * tests/unit/leak-routes.test.ts) at 1440 x 900.
+ *
+ * The same walk runs once more for the insurer and the contractor
+ * (`?tenant=najma`, `?tenant=mirsal`): their own people and pay, and the
+ * routes of modules they do not have (which must answer "not on for
+ * your company", never a figure). The tenant passes use the five core
+ * seats; the bank's pass keeps all fourteen.
  */
 const ROLES = ["hr", "gm", "manager", "employee", "it", "finance_officer",
   "accountant", "pro_coordinator", "office_admin", "compliance_officer",
@@ -108,46 +116,79 @@ async function pickRole(page: Page, role: Role): Promise<void> {
   await expect(hide).toHaveAttribute("aria-pressed", "true");
 }
 
+/** The tenants the second pass walks (the bank is the default pass). */
+const TENANTS = ["najma", "mirsal"] as const;
+type Tenant = (typeof TENANTS)[number];
+const TENANT_ROLES: readonly Role[] = ["hr", "gm", "manager", "employee",
+  "it"];
+
+/** The address of the app for a tenant (the default when null). */
+const startAt = (tenant: Tenant | null): string =>
+  tenant === null ? "/" : `/?tenant=${tenant}`;
+
+/** Names the walk's output files: none for the bank, `.najma` for a
+ * tenant. */
+const tag = (tenant: Tenant | null): string =>
+  tenant === null ? "" : `.${tenant}`;
+
+async function hiddenWalk(page: Page, role: Role, tenant: Tenant | null)
+  : Promise<void> {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(startAt(tenant));
+  await page.getByRole("heading", { level: 1 }).waitFor();
+  await pickRole(page, role);
+  const bad: string[] = [];
+  const at = tenant === null ? role : `${tenant} ${role}`;
+  for (const hash of tenantRoutes(tenant)[role] ?? []) {
+    if (process.env["LEAK_OUT"]) appendFileSync(
+      `${process.env["LEAK_OUT"]}${tag(tenant)}.prog`,
+      `${Date.now()} ${role} ${hash}\n`);
+    await page.evaluate((h) => { location.hash = h; }, hash);
+    await page.waitForTimeout(120);
+    bad.push(...await leaks(page, `${at} ${hash}`));
+    await hoverCharts(page);
+    bad.push(...await leaks(page, `${at} ${hash} (hover)`));
+    bad.push(...(await openExplains(page))
+      .map((l) => `${at} ${hash} ${l}`));
+  }
+  // The search palette: every result it offers for a few queries.
+  await page.evaluate(() => { location.hash = "#/"; });
+  await page.getByRole("heading", { level: 1 }).first().waitFor();
+  for (const q of ["a", "pay", "1", "net", "aed"]) {
+    const box = page.getByRole("combobox");
+    await expect(async () => {
+      if (!(await box.isVisible())) await page.keyboard.press("Control+k");
+      await expect(box).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 10000 });
+    await box.fill(q);
+    bad.push(...await leaks(page, `${at} palette "${q}"`));
+    await page.keyboard.press("Escape");
+    await expect(box).toBeHidden();
+  }
+  const all = [...new Set(bad)];
+  const out = process.env["LEAK_OUT"];
+  if (out !== undefined) appendFileSync(`${out}${tag(tenant)}.${role}.txt`,
+    all.join("\n") + "\n");
+  expect(all).toEqual([]);
+}
+
 for (const role of ROLES) {
   test(`no amount shows while hidden: ${role}`, async ({ page }, info) => {
     test.skip(info.project.name !== "desktop", "1440 x 900 only");
     test.setTimeout(600_000);
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/");
-    await page.getByRole("heading", { level: 1 }).waitFor();
-    await pickRole(page, role);
-    const bad: string[] = [];
-    for (const hash of routes[role] ?? []) {
-      if (process.env["LEAK_OUT"]) appendFileSync(
-        `${process.env["LEAK_OUT"]}.prog`, `${Date.now()} ${role} ${hash}\n`);
-      await page.evaluate((h) => { location.hash = h; }, hash);
-      await page.waitForTimeout(120);
-      bad.push(...await leaks(page, `${role} ${hash}`));
-      await hoverCharts(page);
-      bad.push(...await leaks(page, `${role} ${hash} (hover)`));
-      bad.push(...(await openExplains(page))
-        .map((l) => `${role} ${hash} ${l}`));
-    }
-    // The search palette: every result it offers for a few queries.
-    await page.evaluate(() => { location.hash = "#/"; });
-    await page.getByRole("heading", { level: 1 }).first().waitFor();
-    for (const q of ["a", "pay", "1", "net", "aed"]) {
-      const box = page.getByRole("combobox");
-      await expect(async () => {
-        if (!(await box.isVisible())) await page.keyboard.press("Control+k");
-        await expect(box).toBeVisible({ timeout: 1000 });
-      }).toPass({ timeout: 10000 });
-      await box.fill(q);
-      bad.push(...await leaks(page, `${role} palette "${q}"`));
-      await page.keyboard.press("Escape");
-      await expect(box).toBeHidden();
-    }
-    const all = [...new Set(bad)];
-    const out = process.env["LEAK_OUT"];
-    if (out !== undefined) appendFileSync(`${out}.${role}.txt`,
-      all.join("\n") + "\n");
-    expect(all).toEqual([]);
+    await hiddenWalk(page, role, null);
   });
+}
+
+for (const tenant of TENANTS) {
+  for (const role of TENANT_ROLES) {
+    test(`no amount shows while hidden: ${tenant}, ${role}`,
+      async ({ page }, info) => {
+        test.skip(info.project.name !== "desktop", "1440 x 900 only");
+        test.setTimeout(600_000);
+        await hiddenWalk(page, role, tenant);
+      });
+  }
 }
 
 const ACT = new RegExp("^(approve|agree|decline|save|send|mark|resolve|" +
@@ -155,39 +196,57 @@ const ACT = new RegExp("^(approve|agree|decline|save|send|mark|resolve|" +
   "undo)\\b", "i");
 
 /** What a person reads after acting: the toast, the page, the labels. */
+async function actionWalk(page: Page, role: Role, tenant: Tenant | null)
+  : Promise<void> {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(startAt(tenant));
+  await page.getByRole("heading", { level: 1 }).waitFor();
+  await pickRole(page, role);
+  const bad: string[] = [];
+  const at = tenant === null ? role : `${tenant} ${role}`;
+  for (const hash of tenantRoutes(tenant)[role] ?? []) {
+    await page.evaluate((h) => { location.hash = h; }, hash);
+    await page.waitForTimeout(120);
+    if (process.env["LEAK_OUT"]) appendFileSync(
+      `${process.env["LEAK_OUT"]}${tag(tenant)}.actprog`,
+      `${Date.now()} ${hash}\n`);
+    const acts = page.locator("main button:visible").filter({
+      hasText: ACT });
+    const n = Math.min(await acts.count(), 2);
+    for (let i = 0; i < n; i++) {
+      const b = acts.nth(i);
+      const on = await b.isEnabled({ timeout: 300 })
+        .catch(() => false);
+      if (!on) continue;
+      await b.click({ timeout: 500 }).catch(() => undefined);
+      await page.waitForTimeout(150);
+      bad.push(...await leaks(page, `${at} ${hash} after action`));
+      await page.keyboard.press("Escape");
+    }
+  }
+  const all = [...new Set(bad)];
+  const out = process.env["LEAK_OUT"];
+  if (out !== undefined) appendFileSync(
+    `${out}.act${tag(tenant)}.${role}.txt`, all.join("\n") + "\n");
+  expect(all).toEqual([]);
+}
+
 for (const role of ROLES) {
   test(`no amount shows after an action while hidden: ${role}`,
     async ({ page }, info) => {
       test.skip(info.project.name !== "desktop", "1440 x 900 only");
       test.setTimeout(600_000);
-      await page.setViewportSize({ width: 1440, height: 900 });
-      await page.goto("/");
-      await page.getByRole("heading", { level: 1 }).waitFor();
-      await pickRole(page, role);
-      const bad: string[] = [];
-      for (const hash of routes[role] ?? []) {
-        await page.evaluate((h) => { location.hash = h; }, hash);
-        await page.waitForTimeout(120);
-        if (process.env["LEAK_OUT"]) appendFileSync(
-          `${process.env["LEAK_OUT"]}.actprog`, `${Date.now()} ${hash}\n`);
-        const acts = page.locator("main button:visible").filter({
-          hasText: ACT });
-        const n = Math.min(await acts.count(), 2);
-        for (let i = 0; i < n; i++) {
-          const b = acts.nth(i);
-          const on = await b.isEnabled({ timeout: 300 })
-            .catch(() => false);
-          if (!on) continue;
-          await b.click({ timeout: 500 }).catch(() => undefined);
-          await page.waitForTimeout(150);
-          bad.push(...await leaks(page, `${role} ${hash} after action`));
-          await page.keyboard.press("Escape");
-        }
-      }
-      const all = [...new Set(bad)];
-      const out = process.env["LEAK_OUT"];
-      if (out !== undefined) appendFileSync(`${out}.act.${role}.txt`,
-        all.join("\n") + "\n");
-      expect(all).toEqual([]);
+      await actionWalk(page, role, null);
     });
+}
+
+for (const tenant of TENANTS) {
+  for (const role of TENANT_ROLES) {
+    test(`no amount shows after an action while hidden: ${tenant}, ${role}`,
+      async ({ page }, info) => {
+        test.skip(info.project.name !== "desktop", "1440 x 900 only");
+        test.setTimeout(600_000);
+        await actionWalk(page, role, tenant);
+      });
+  }
 }

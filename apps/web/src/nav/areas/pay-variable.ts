@@ -3,7 +3,12 @@ import { bonusStatus } from "../../demo/bonus-state";
 import { commissionStatus } from "../../demo/commission-state";
 import type { Area, AreaRoute, NavCtx } from "../types";
 
-/** Bonus runs (R13) and sales commission statements (P66). */
+/**
+ * Bonus runs (R13) and sales commission statements (P66). The bonus
+ * runs belong to the pay-variable module; sales commission is its own
+ * module (`sales-commission`, on for the first sector), so a company
+ * without a sales commission plan never sees its pages.
+ */
 const HR_GM = ["hr", "gm"] as const;
 const pay = (...rest: string[]): AreaRoute =>
   ({ section: "pay-run", rest });
@@ -24,6 +29,9 @@ export const AREAS: readonly Area[] = [
     count: bonusWaiting,
     keywords: "R13 bonus run off cycle performance q3 extra pay " +
       "sign off" },
+];
+
+export const COMMISSION_AREAS: readonly Area[] = [
   { id: "pay.commission", section: "pay", group: "changes",
     label: { en: "Sales commission", ar: "عمولات المبيعات" },
     status: "live", archetype: "LF", roles: HR_GM, route: pay("commission"),

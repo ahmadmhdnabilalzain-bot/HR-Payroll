@@ -10,11 +10,13 @@ import { Clawbacks } from "./Clawbacks";
 import { listDoc } from "./docs";
 import { STATUS_TONE, STATUS_WORD, useMonth } from "./Month";
 import { Report } from "./Report";
+import { CommissionSettings } from "./Settings";
 import {
   AGENT_MONTH_TEXT,
   AGENT_NOT_MODELLED,
   KIND_WORD,
   statements,
+  windowDays,
   type AgentStatement,
 } from "./source";
 
@@ -37,13 +39,16 @@ export function CommissionsView(p: ViewProps) {
     case "statements": return <Statements />;
     case "clawbacks": return <Clawbacks />;
     case "report": return <Report />;
+    case "settings": return <CommissionSettings />;
     default: return <Outside />;
   }
 }
 
 function Statements() {
   const { month, status, actions, line } = useMonth();
-  const rows = statements();
+  const { state } = useDemo();
+  const days = windowDays(state);
+  const rows = statements(days);
   return (
     <FilterList title="Agent and broker commission"
       lede={`Statements for ${AGENT_MONTH_TEXT}, from the plan the ` +
@@ -71,7 +76,7 @@ function Statements() {
           x.carriedOut === 0n ? "None"
             : <Money value={x.carriedOut} size="sm" /> },
       ]}
-      pdf={(shown) => listDoc(shown, month)}
+      pdf={(shown) => listDoc(shown, month, days)}
       empty="No agent or broker is on the plan." actions={actions} />
   );
 }

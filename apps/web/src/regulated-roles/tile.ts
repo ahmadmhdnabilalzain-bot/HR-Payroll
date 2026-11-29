@@ -2,7 +2,7 @@ import type { DemoData } from "../demo/data/types";
 import type { DemoState } from "../demo/state";
 import type { Tile } from "../home/board/tiles";
 import { areaHref } from "../home/inbox/model";
-import { roleRows, roleLabel, stateNote } from "./source";
+import { roleIds, roleRows, roleLabel, stateNote } from "./source";
 
 /**
  * The Home tile of the regulated-role register: how many listed roles
@@ -11,7 +11,7 @@ import { roleRows, roleLabel, stateNote } from "./source";
  * for a decision". Only while the module is on for the tenant.
  */
 export function rolesTile(d: DemoData, s: DemoState): Tile {
-  const rows = roleRows(d.payCalendar().asOf);
+  const rows = roleRows(d.payCalendar().asOf, roleIds(s));
   const open = rows.filter((r) => r.state !== "on-file");
   const missing = open.filter((r) => r.state === "missing");
   const worst = [...missing, ...open.filter((r) => r.state === "expires")

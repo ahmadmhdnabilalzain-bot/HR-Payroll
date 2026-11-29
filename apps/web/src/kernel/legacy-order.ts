@@ -7,13 +7,17 @@
  */
 
 /** `nav/areas/index.ts` ALL_AREAS, one entry per file (the six last
- * ones arrived with the intelligence and document-reading merge). */
+ * ones arrived with the intelligence and document-reading merge).
+ * "pay-commission" is the sales commission area, split out of
+ * "pay-variable" so a module flag can hide it; it sits where the area
+ * sat, so the order is the same. */
 export const AREA_GROUPS: readonly string[] = ["core", "people-team",
   "people-org", "people-moves", "people-papers", "people-talent",
   "people-safety", "operations", "time", "pay", "payroll-extras",
-  "pay-variable", "reports", "ask", "cost", "setup-rules", "setup-access",
-  "setup-structure", "privacy", "sweep-pay", "home-me", "requests",
-  "exit-files", "planning", "sweep-people", "erp", "verify", "esign",
+  "pay-variable", "pay-commission", "reports", "ask", "cost",
+  "setup-rules", "setup-access", "setup-structure", "privacy",
+  "sweep-pay", "home-me", "requests", "exit-files", "planning",
+  "sweep-people", "erp", "verify", "esign",
   "policies", "messages", "rule-change", "sandbox", "audit-room",
   "time-finish", "checks", "hiring", "asks", "expiry", "recon", "it",
   "pro", "appraisals", "shifts", "docs", "fleet", "recruiting", "okr",

@@ -8,7 +8,8 @@ import { DownloadDoc } from "../ui/DownloadDoc";
 import { useToast } from "../ui/Toast";
 import s from "../asks/asks.module.css";
 import { roleDoc } from "./docs";
-import { holderName, roleRow, STATE_WORD, stateNote } from "./source";
+import { holderName, roleIds, roleRow, STATE_WORD, stateNote }
+  from "./source";
 
 /**
  * The item page's block for one listed role: the fact of the record,
@@ -21,7 +22,7 @@ export function RoleFix(p: { f: { id: string } }) {
   const { lang } = useLocale();
   const toast = useToast();
   const mc = useMakerChecker();
-  const r = roleRow(data.payCalendar().asOf, p.f.id);
+  const r = roleRow(data.payCalendar().asOf, roleIds(state), p.f.id);
   if (r === null) return null;
   const signed = state.regRoleSignoffs[r.roleId];
   const mayDo = state.role === "gm" && !state.readOnly;

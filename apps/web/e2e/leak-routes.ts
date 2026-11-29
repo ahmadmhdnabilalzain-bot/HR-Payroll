@@ -10,10 +10,21 @@ import { join } from "node:path";
  * the specs run in node and cannot ask the app's registry.
  */
 const DIR = join(import.meta.dirname, "leak-routes.d");
+/** The other tenants' full lists, one file each (the unit test writes
+ * them). */
+const TENANT_DIR = join(import.meta.dirname, "leak-routes.t");
 
 export type LeakRoutes = Record<string, string[]>;
 
-export function leakRoutes(): LeakRoutes {
+/**
+ * The routes to walk: the default tenant's (the golden text reads the
+ * same list), or, given a tenant id, that tenant's own list.
+ */
+export function leakRoutes(tenant: string | null = null): LeakRoutes {
+  if (tenant !== null) {
+    return JSON.parse(readFileSync(join(TENANT_DIR, `${tenant}.json`),
+      "utf8")) as LeakRoutes;
+  }
   const out: LeakRoutes = {};
   const names = readdirSync(DIR).filter((f) => f.endsWith(".json")).sort();
   // `core` first, then the modules by name; a route counts once.

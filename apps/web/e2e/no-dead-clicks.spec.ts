@@ -170,18 +170,33 @@ async function pressPointers(page: Page, path: string): Promise<string[]> {
   return bad;
 }
 
-async function signIn(page: Page, role: R): Promise<void> {
+async function signIn(page: Page, role: R,
+  tenant: Tenant = null): Promise<void> {
   await page.addInitScript((r) => {
     try {
       localStorage.setItem("signedIn", r);
       localStorage.setItem("opening", "seen");
     } catch { /* storage blocked: the spec cannot run */ }
   }, role);
-  await page.goto("/");
+  await page.goto(tenant === null ? "/" : `/?tenant=${tenant}`);
   await expect(page.locator("main").first()).toBeVisible();
 }
 
-const WALL = /outside your view|does not exist|not found/i;
+/**
+ * The bank is the default pass; the insurer and the contractor get the
+ * same sweeps (`?tenant=najma`, `?tenant=mirsal`): their own people,
+ * their own modules, and no link to a module they do not have. A page
+ * that says "not on for your company" counts as a wall: nothing the
+ * company is shown may lead there.
+ */
+type Tenant = null | "najma" | "mirsal";
+const TENANTS: readonly Tenant[] = [null, "najma", "mirsal"];
+const PAIRS = TENANTS.flatMap((tenant) => ROLES.map((role) =>
+  [tenant, role] as const));
+const who = (tenant: Tenant, role: R): string =>
+  tenant === null ? role : `${tenant}, ${role}`;
+
+const WALL = /outside your view|does not exist|not found|not on for your/i;
 
 /** The page's own words when it is a wall or a missing page, else null. */
 async function wallOf(page: Page): Promise<string | null> {
@@ -203,9 +218,11 @@ const CARRIED: { path: string; text: RegExp; why: string }[] = [
     why: "travel and letter rows have no record page (item pages)" },
 ];
 
-/** Every route a role may open, Home first. */
-const pathsOf = (role: R): string[] => {
-  const list = (routes as Record<string, string[]>)[role] ?? [];
+/** Every route a role may open, Home first: the default tenant's list,
+ * or, for a tenant pass, that tenant's own (e2e/leak-routes.t). */
+const pathsOf = (role: R, tenant: Tenant = null): string[] => {
+  const all = tenant === null ? routes : leakRoutes(tenant);
+  const list = (all as Record<string, string[]>)[role] ?? [];
   return ["#/home", ...list.filter((r) => r !== "#/" && r !== "#/home")];
 };
 
@@ -355,10 +372,10 @@ test("it: tabs and buttons do something", async ({ page }) => {
  * tile, not only its title) reaches a control at its centre. The same
  * test as no-dead-home, for all five roles.
  */
-for (const role of ROLES) {
-  test(`${role}: Home counts, names and statuses open something`,
+for (const [tenant, role] of PAIRS) {
+  test(`${who(tenant, role)}: Home counts, names and statuses open something`,
     async ({ page }) => {
-      await signIn(page, role);
+      await signIn(page, role, tenant);
       await visit(page, "#/home");
       await page.waitForTimeout(600);
       const dead = await page.evaluate((live) => {
@@ -400,13 +417,14 @@ for (const role of ROLES) {
     });
 }
 
-for (const role of ROLES) {
-  test(`${role}: nothing that looks pressable is dead`, async ({ page }) => {
+for (const [tenant, role] of PAIRS) {
+  test(`${who(tenant, role)}: nothing that looks pressable is dead`,
+    async ({ page }) => {
     test.setTimeout(420_000);
-    await signIn(page, role);
+    await signIn(page, role, tenant);
     const seen = new Set<string>();
     const dead: string[] = [];
-    for (const path of pathsOf(role)) {
+    for (const path of pathsOf(role, tenant)) {
       if (seen.has(path)) continue;
       seen.add(path);
       await visit(page, path);
@@ -425,11 +443,11 @@ for (const role of ROLES) {
     expect(dead, `${dead.length} dead\n${dead.join("\n")}`).toEqual([]);
   });
 
-  test(`${role}: a sample of row links opens something`,
+  test(`${who(tenant, role)}: a sample of row links opens something`,
     async ({ page }) => {
       test.setTimeout(240_000);
-      await signIn(page, role);
-      const paths = pathsOf(role);
+      await signIn(page, role, tenant);
+      const paths = pathsOf(role, tenant);
       const stride = Math.max(1, Math.floor(paths.length / 24));
       const failed: string[] = [];
       for (let i = 0; i < paths.length; i += stride) {
@@ -455,12 +473,12 @@ for (const role of ROLES) {
     });
 
   // Every link the role is shown opens a real page, not a wall.
-  test(`${role}: every link on the role's pages opens a page`,
+  test(`${who(tenant, role)}: every link on the role's pages opens a page`,
     async ({ page }) => {
       test.setTimeout(420_000);
-      await signIn(page, role);
+      await signIn(page, role, tenant);
       const found = new Map<string, string>();
-      for (const path of pathsOf(role)) {
+      for (const path of pathsOf(role, tenant)) {
         await visit(page, path);
         const hrefs = await page.evaluate(() => [...document
           .querySelectorAll("main a[href^='#/'],main [data-href^='#/']")]
@@ -479,10 +497,10 @@ for (const role of ROLES) {
     });
 
   // The bell and Notices: every item is a link to a real page.
-  test(`${role}: the bell and Notices open real pages`,
+  test(`${who(tenant, role)}: the bell and Notices open real pages`,
     async ({ page }) => {
       test.setTimeout(240_000);
-      await signIn(page, role);
+      await signIn(page, role, tenant);
       await visit(page, "#/home");
       const bell = page.getByRole("button", { name: /^Notifications/ })
         .first();

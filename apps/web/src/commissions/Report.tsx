@@ -1,7 +1,9 @@
 import { fils } from "@payroll/engine";
+import { useDemo } from "../demo/state";
 import { ReportPage } from "../ui/templates";
 import type { Cell } from "../ui/templates";
-import { AGENT_MONTH_TEXT, AGENT_NOT_MODELLED, statements } from "./source";
+import { AGENT_MONTH_TEXT, AGENT_NOT_MODELLED, statements, windowDays }
+  from "./source";
 
 /**
  * The month by line of business: premium collected, commission earned
@@ -12,7 +14,8 @@ const LINES = [["motor", "Motor"], ["medical", "Medical"],
   ["property", "Property"], ["travel", "Travel"]] as const;
 
 export function Report() {
-  const all = statements();
+  const { state } = useDemo();
+  const all = statements(windowDays(state));
   const rows: Cell[][] = LINES.map(([id, label]) => {
     const lines = all.flatMap((s) => s.lines.filter((l) => l.line === id));
     const back = all.flatMap((s) => s.clawbacks.filter((c) =>

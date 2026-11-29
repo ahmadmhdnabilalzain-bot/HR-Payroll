@@ -1,4 +1,4 @@
-import { DEMO_BANK } from "./company";
+import { activeWorkforce } from "./workforce";
 
 /**
  * Sample documents for the document reader: FICTIONAL suppliers,
@@ -196,7 +196,8 @@ export function invoicePdf(s: SampleInvoice): Uint8Array {
   if (s.po !== null) {
     ops.push({ x: 400, y: 124, size: 10, text: `PO: ${s.po}` });
   }
-  ops.push({ x: 50, y: 138, size: 10, text: `Bill to: ${DEMO_BANK.name}` });
+  ops.push({ x: 50, y: 138, size: 10,
+    text: `Bill to: ${activeWorkforce().identity.name}` });
   if (s.extra !== null) {
     ops.push({ x: 50, y: 152, size: 9, text: s.extra });
   }

@@ -33,9 +33,25 @@ export const agentStatus = (m: AgentMonth | undefined): AgentStatus =>
   m === undefined ? "open" : m.booked !== null ? "booked"
     : m.decision !== null ? m.decision.verdict : "waiting";
 
+/**
+ * A change to a setting of this module made in Setup (today one: the
+ * clawback window). Append-only like the rest: who, their role and the
+ * demo's date, and an undo that marks the edit undone.
+ */
+export interface AgentSettingEdit extends AgentStamp {
+  id: number;
+  key: "clawbackWindowDays";
+  value: number;
+  what: string;
+  undone: boolean;
+}
+
 export interface AgentComSlice {
   /** Month key ("2026-10") to its batch. */
   agentMonths: Record<string, AgentMonth>;
+  /** Setting changes, newest first. */
+  agentSettings: AgentSettingEdit[];
+  nextAgentSetting: number;
 }
 
 export type AgentComAction =
@@ -44,12 +60,25 @@ export type AgentComAction =
   | { type: "agentcom-decide"; month: string; decision: AgentDecision }
   | { type: "agentcom-undecide"; month: string }
   | { type: "agentcom-book"; month: string; booked: AgentStamp }
-  | { type: "agentcom-unbook"; month: string };
+  | { type: "agentcom-unbook"; month: string }
+  | { type: "agentcom-setting"; edit: Omit<AgentSettingEdit, "id" |
+    "undone"> }
+  | { type: "agentcom-setting-undo"; id: number };
 
-export const AGENTCOM_INITIAL: AgentComSlice = { agentMonths: {} };
+export const AGENTCOM_INITIAL: AgentComSlice = { agentMonths: {},
+  agentSettings: [], nextAgentSetting: 1 };
 
 export function reduceAgentCom<S extends AgentComSlice>(s: S,
   a: AgentComAction): S {
+  if (a.type === "agentcom-setting") {
+    return { ...s, nextAgentSetting: s.nextAgentSetting + 1,
+      agentSettings: [{ ...a.edit, id: s.nextAgentSetting,
+        undone: false }, ...s.agentSettings] };
+  }
+  if (a.type === "agentcom-setting-undo") {
+    return { ...s, agentSettings: s.agentSettings.map((e) =>
+      e.id === a.id ? { ...e, undone: true } : e) };
+  }
   const at = s.agentMonths[a.month];
   const put = (m: AgentMonth): S => ({ ...s,
     agentMonths: { ...s.agentMonths, [a.month]: m } });

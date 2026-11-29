@@ -1,6 +1,7 @@
 import { commissionStatus } from "../demo/commission-state";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
+import { enabled } from "../tenant/modules";
 import { useVariableSource } from "../pay/variable/load";
 import { useHoldBackSections } from "../intel/pay/holdback/HoldBackLines";
 import { statementPdf, StatementLines } from "../pay/variable/Statement";
@@ -18,7 +19,7 @@ export function MyCommission() {
   const me = personFor(data, state.role);
   const st = v.commission.statements.find((x) => x.employeeId === me);
   const hold = useHoldBackSections(st?.employeeId ?? "");
-  if (st === undefined) return null;
+  if (st === undefined || !enabled("sales-commission")) return null;
   const month = state.commissionMonths[v.commission.month];
   const status = commissionStatus(month);
   return (

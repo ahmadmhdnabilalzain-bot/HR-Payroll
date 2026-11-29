@@ -29,6 +29,7 @@ const TYPES = {
   "agentcom-prepare": true, "agentcom-unprepare": true,
   "agentcom-decide": true, "agentcom-undecide": true,
   "agentcom-book": true, "agentcom-unbook": true,
+  "agentcom-setting": true, "agentcom-setting-undo": true,
 } as const;
 
 /**

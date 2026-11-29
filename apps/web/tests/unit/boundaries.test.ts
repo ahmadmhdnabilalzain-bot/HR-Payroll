@@ -128,6 +128,7 @@ describe("boundaries", () => {
       "src/demo/data/appraisal-types.ts",
       "src/demo/data/appraisal.ts",
       "src/tenant/company.ts",
+      "src/tenant/workforce.ts",
       "src/commissions/source.ts",
       "src/regulated-roles/source.ts",
       "src/desk/data.ts",

@@ -1,6 +1,8 @@
 import { useGranted } from "../nav/useGranted";
 import { Suspense, type ReactNode } from "react";
 import { useDemo } from "../demo/state";
+import { NotOn } from "../tenant/NotOn";
+import { enabled, moduleTitle } from "../tenant/modules";
 import { canOpenPayArea } from "./derive";
 import { CorrectionRecord, Corrections } from "./Corrections";
 import { ExpenseRecord, Expenses } from "./Expenses";
@@ -54,8 +56,10 @@ function screen(area: PayAreaId, id: string | undefined,
       : <ExpenseRecord id={id} />;
     case "bonus": return id === undefined ? <BonusRuns />
       : <BonusRecord id={id} />;
-    case "commission": return id === undefined ? <CommissionStatements />
-      : <CommissionRecord id={id} />;
+    case "commission": return !enabled("sales-commission")
+      ? <NotOn title={moduleTitle("sales-commission")} />
+      : id === undefined ? <CommissionStatements />
+        : <CommissionRecord id={id} />;
     case "recon": return <Recon rest={rest} />;
     case "gate": return <Gate rest={["gate", id ?? ""]} />;
   }

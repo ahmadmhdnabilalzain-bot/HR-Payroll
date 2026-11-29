@@ -1,4 +1,5 @@
-import { buildDemoCompany, type DemoCompany } from "./data";
+import type { DemoCompany } from "./data";
+import { tenantCompany } from "../../tenant/company";
 import { useCallback, useMemo } from "react";
 import type { DemoData } from "../../demo/data/types";
 import type { IpDraftEvent, IpEvent, IpStep } from "../../demo/intel-pay-state";
@@ -8,12 +9,10 @@ import { useToast } from "../../ui/Toast";
 import { viewerOf, type IpViewer } from "./access";
 import { settingsOf, type IpSettings } from "./settings";
 
-let company: DemoCompany | null = null;
-
-/** The demo company the engine figures are worked out from (once). */
+/** The demo company the engine figures are worked out from (once
+ * per tenant). */
 export function ipCompany(): DemoCompany {
-  company ??= buildDemoCompany();
-  return company;
+  return tenantCompany();
 }
 
 export interface IpApi {

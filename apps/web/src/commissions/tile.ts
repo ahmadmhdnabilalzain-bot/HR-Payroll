@@ -2,7 +2,8 @@ import type { DemoData } from "../demo/data/types";
 import type { DemoState } from "../demo/state";
 import type { Tile } from "../home/board/tiles";
 import { areaHref } from "../home/inbox/model";
-import { AGENT_MONTH, AGENT_MONTH_TEXT, statements } from "./source";
+import { AGENT_MONTH, AGENT_MONTH_TEXT, statements, windowDays }
+  from "./source";
 import { agentStatus } from "./state";
 import { STATUS_WORD } from "./Month";
 
@@ -16,7 +17,7 @@ export function commissionTile(d: DemoData, s: DemoState): Tile {
   const status = agentStatus(s.agentMonths[AGENT_MONTH]);
   const mine = s.role === "gm" ? status === "waiting"
     : status === "open" || status === "declined" || status === "signed";
-  const left = status === "booked" ? 0 : statements().length;
+  const left = status === "booked" ? 0 : statements(windowDays(s)).length;
   return { id: "commissions", title: "Agent and broker commission",
     count: left, unit: "statements",
     status: mine ? "action" : status === "booked" ? "ok" : "watch",

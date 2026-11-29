@@ -1,6 +1,5 @@
 import {
   AS_OF,
-  buildDemoCompany,
   departmentText,
   ESG_LEAVE_DAYS,
   gradeLadder,
@@ -13,14 +12,14 @@ import {
   type RetentionInput,
 } from "./data";
 import type { DemoData } from "../../demo/data/types";
+import { tenantCompany } from "../../tenant/company";
 
 /**
  * The company behind the people and culture modules. This is the one
  * file of the folder that reads the data package (the boundary test
  * lists it), so screens and rules stay free of it.
  */
-let cached: DemoCompany | null = null;
-export const company = (): DemoCompany => (cached ??= buildDemoCompany());
+export const company = (): DemoCompany => tenantCompany();
 
 export const asOf = (): string => AS_OF;
 

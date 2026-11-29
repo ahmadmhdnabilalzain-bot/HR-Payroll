@@ -6,7 +6,6 @@ import {
   AGENT_NOT_MODELLED,
   KIND_WORD,
   totals,
-  windowDays,
   type AgentStatement,
 } from "./source";
 import { agentStatus, type AgentMonth } from "./state";
@@ -22,13 +21,13 @@ const word = (m: AgentMonth | undefined): string => ({
   signed: "Signed off", declined: "Declined",
   booked: "Booked for payment" })[agentStatus(m)];
 
-const plan: PdfSection = { heading: "The plan",
-  paragraphs: [AGENT_BASIS, `A policy cancelled within ${windowDays()} ` +
-    "days of its start gives its commission back.", AGENT_NOT_MODELLED] };
+const planOf = (days: number): PdfSection => ({ heading: "The plan",
+  paragraphs: [AGENT_BASIS, `A policy cancelled within ${days} ` +
+    "days of its start gives its commission back.", AGENT_NOT_MODELLED] });
 
 /** One payee's statement. */
 export function statementDoc(st: AgentStatement, month: AgentMonth |
-  undefined): PdfDoc {
+  undefined, days: number): PdfDoc {
   const who = `${KIND_WORD[st.payee.kind]} ${st.payee.name}`;
   const sections: PdfSection[] = [
     { heading: "By line of business", table: {
@@ -49,7 +48,7 @@ export function statementDoc(st: AgentStatement, month: AgentMonth |
       ["Recorded as owed to the payee", { fils: st.payable }],
       ["Balance carried to the next statement",
         { fils: st.carriedOut }]] },
-    plan,
+    planOf(days),
   ];
   return { kind: "statement", title: `Commission statement, ${who}`,
     subtitle: `${AGENT_MONTH_TEXT}. ${word(month)}.`,
@@ -58,8 +57,8 @@ export function statementDoc(st: AgentStatement, month: AgentMonth |
 
 /** Every payee's line for the month. */
 export function listDoc(rows: readonly AgentStatement[],
-  month: AgentMonth | undefined): PdfDoc {
-  const t = totals();
+  month: AgentMonth | undefined, days: number): PdfDoc {
+  const t = totals(days);
   return { kind: "list", landscape: true,
     title: `Agent and broker commission, ${AGENT_MONTH_TEXT}`,
     subtitle: `${tenantConfig().identity.name}. ${word(month)}.`,
@@ -74,5 +73,5 @@ export function listDoc(rows: readonly AgentStatement[],
         { fils: s.carriedOut }]),
       total: ["Total", "", { fils: t.collected },
         { fils: t.commission }, { fils: t.clawback }, "",
-        { fils: t.payable }, { fils: t.carriedOut }] } }, plan] };
+        { fils: t.payable }, { fils: t.carriedOut }] } }, planOf(days)] };
 }

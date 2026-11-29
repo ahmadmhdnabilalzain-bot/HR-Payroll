@@ -5,7 +5,7 @@ import { VarList, VarRow } from "../pay/variable/rows";
 import s from "../asks/asks.module.css";
 import { statementDoc } from "./docs";
 import { useMonth } from "./Month";
-import { AGENT_NOT_MODELLED, statementOf } from "./source";
+import { AGENT_NOT_MODELLED, statementOf, windowDays } from "./source";
 
 /**
  * The item page's block for one payee's statement: the lines, the
@@ -16,7 +16,8 @@ import { AGENT_NOT_MODELLED, statementOf } from "./source";
 export function StatementFix(p: { f: { id: string } }) {
   const { state } = useDemo();
   const { month, actions } = useMonth();
-  const st = statementOf(p.f.id);
+  const days = windowDays(state);
+  const st = statementOf(days, p.f.id);
   if (st === null) return null;
   return (
     <div className={s.stack ?? ""}>
@@ -46,7 +47,7 @@ export function StatementFix(p: { f: { id: string } }) {
       {!state.readOnly && (
         <div className={s.actions}>
           {actions}
-          <DownloadDoc menu={false} doc={() => statementDoc(st, month)} />
+          <DownloadDoc menu={false} doc={() => statementDoc(st, month, days)} />
         </div>
       )}
     </div>
