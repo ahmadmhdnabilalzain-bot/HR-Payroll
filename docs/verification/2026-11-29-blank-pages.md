@@ -126,11 +126,12 @@ New demo-data files (the barrel is untouched; imported as
   solved, 8 air tickets flown, 9 access requests done (for people who hold a
   role above Employee: the request that gave it). Merged in
   `apps/web/src/demo/data/requests.ts`.
-* `fill-leave.ts`: 40 decided leave requests (1 declined), all annual leave,
-  all in the past, none overlapping a public holiday in its count, none
-  falling on the demo's today (so "who is off" and the cover desk are as
-  they were). The persona employee keeps only a declined request, so
-  "22½ days left" stays what the Home spec pins. Merged in
+* `fill-leave.ts`: decided annual leave (1 declined), every date in 2025,
+  exactly 52 weeks before the date written, so it keeps its weekday. 2025 on
+  purpose: the 2026 balances (read in two places, the screens and the
+  liability and encashment pages) do not move, and no one is on leave on a
+  day of October's attendance. The persona employee keeps only a declined
+  request, so "22½ days left" stays what the Home spec pins. Merged in
   `apps/web/src/demo/data/people.ts`.
 * `fill-papers.ts`: 3 completed visa and ID cases, 3 closed warnings (verbal
   or written, no deduction). Merged in `apps/web/src/demo/data/papers.ts`.
@@ -169,6 +170,8 @@ visas, 2 or more warnings). The persona employee keeps "22½ days left".
   settlement 191,702.27 sit in the same untouched tests. HR "Waiting for a
   decision" is still 4 (`history-seed.test.ts` compares the waiting count of
   all five roles before and after the seed).
+* Balances: because the fill leave is dated 2025, no person's 2026 "days
+left" changed (the golden shows it).
 * No pay input: no overtime claim, bonus, expense, fine, encashment, loan or
   commission row was added. That is why the overtime, expenses, fines,
   corrections and revision lists stay thin and the encashment page stays clear.
@@ -179,8 +182,11 @@ visas, 2 or more warnings). The persona employee keeps "22½ days left".
 * British spelling, 80-character lines (`pnpm lines`), type tokens untouched
   (no CSS was added).
 * Nothing is said about El Nilein; all names are the existing fictional bank's.
-* Tenants: the fills are by roster id, the same roster for every tenant; the
-  history seed is skipped for a tenant without the asks or IT module.
+* Tenants: the insurer and the contractor have their own people under the
+  same ids (`workforce.ts`), so every fill and the history seed apply only
+  when all 15 seat ids are the bank's people (`isBankRoster`; a test builds
+  both other workforces and finds no fill), and the seed is also skipped for a
+  tenant without the asks or IT module.
 * Not touched: `packages/api`, the engine, tenant packs and seeds, Arabic.
 
 ## Ratchet
@@ -230,26 +236,24 @@ final build):
 
 * Every page's bell reads one more unread note (HR 12 to 13; GM likewise):
   600 lines (HR) and 592 (GM) carry only that.
-* 17 routes change besides the bell, the same 17 for HR and GM:
-  * `#/it/requests`: a queue with 8 requests ("For IT: 2", To fulfil, Done,
-    All, the two waiting ones with class, owner and technician); the empty
-    line is gone.
-  * `#/it/assets`: 53 records (was 51), two new tags for the monitors handed
-    over; `#/it/report`: counts of requests by kind (1 to 4 each, was 0),
-    stock moved for the monitors and the headset, and a cost line (the price of
-    the requests, shown where amounts show, masked by Hide amounts).
-  * `#/me/ask`: one request listed instead of "Nothing sent yet" (HR's own).
-  * `#/messages`: 22 request threads (was 7), one per request made.
-  * `#/people/emp-001`, `emp-002`, `emp-003` (HR's view of three profiles):
-    annual leave left 22½ to 15½, 17½ and 16½ days, with the leave taken (7, 5
-    and 6 days) and the leave line in the history.
-  * `#/people/papers/letters` (16 letters, was 4), `visas` (6, was 3),
-    `warnings` (5, was 2): the summary band shows the new counts.
-  * `#/people/requests/changes` (20 from 6), `travel` (13 from 5), `helpdesk`
-    (22 from 7), `access` (12 from 3): the new closed rows.
-  * `#/time-off` and `#/time-off/balances`: 40 leave rows and the balances
-    of the seat people.
-* No number of the run (net, gross, file, held) changed in either golden.
+* 16 routes change besides the bell (HR; GM the same):
+  * `#/it/requests`: a queue of 8 requests ("For IT: 2"; To fulfil, Done,
+    All; the empty line is gone). `#/it/assets`: 53 records (was 51), two new
+    tags for the monitors handed over. `#/it/report`: counts of requests by
+    kind (was 0), stock moved for the monitors and the headset, and a cost
+    line (the price of the requests; masked by Hide amounts).
+  * `#/me/ask`: one request listed instead of "Nothing sent yet" (HR's).
+  * `#/messages`: 22 request threads (was 7), one for each request made.
+  * `#/people/emp-001`, `emp-002`, `emp-003` (HR's view): one more leave
+    line in the history each (2025 dates). Balances are unchanged.
+  * Lists that grew: letters 16 (was 4), visas 6 (3), warnings 5 (2),
+    changes of details 20 (6), travel 13 (5), help desk 22 (7), access
+    requests 12 (3). A list of 6 or more rows drops the Summary band and one
+    of 8 or more gets a Search box (`SHORT_LIST` 5 and `SEARCH_MIN` 8 in
+    `FilterList`), so those pages lose "N Done: show these" and gain
+    "Search".
+  * `#/time-off`: the new leave rows.
+* No number of the run (net, gross, file, held) and no leave balance changed.
 
 ## E2E (real results, `--project=desktop`, one browser at a time)
 
@@ -259,9 +263,10 @@ were rerun against an untouched HEAD build to tell old failures from mine.
 * Blank pages (ratchet mode): 125 tests (seat by section, bell, profile
   groups), 125 passed; control run with the list ignored fails and names the
   route.
-* The rest of the suite (67 spec files, 340 tests; the seven that import the
-  app's registry cannot load under Playwright, at HEAD too): 336 passed, 4
-  failed, and the same 4 fail on the untouched HEAD build
+* The rest of the suite (72 spec files; `action-first` cannot load under
+  Playwright at HEAD either, because it imports the app's registry): the
+  main run covered 67 files, 336 passed and 4 failed; `messages`, `opening`,
+  `recon`, `smoke` and `w1c-misc` were run apart: 31 passed. The 4 failures are the same on the untouched HEAD build
   (`intel-governance:208`, `intel-ops:267`, `intel-people:268`,
   `talent:9`). Mine that failed first and were fixed: `asks-bb1:83`,
   `home-me:121`, `it-requests:13`, `sweep-people:53` (each assumed an empty
@@ -274,12 +279,18 @@ were rerun against an untouched HEAD build to tell old failures from mine.
   `hr [it+me]`, `it [people]` and `hr/gm [people]` pass. The insurer and
   contractor passes of that spec (`najma`, `mirsal`, about 320 more tests)
   were not run.
-* Hide-amounts scan: manager, employee, IT and finance officer pass (the
-  GM walk passed on a retry); HR and GM's action walk fail on one finding,
-  the same on HEAD: `#/desk/equity` shows 1,550 (a count of share
-  holders' units, read as money), not from this work.
-* Fail-open: see the last section of this note.
-
-## Fail-open walks
-
-(filled in at the end of the run: see below)
+* "The surfaces the owner named" (the only browser test of My documents):
+  passed, apart from `employee my calendar`, which failed once under load and
+  passed alone. `every link ... opens a page`: `hr [people 2/2]` crashes the
+  browser on HEAD too, on a specific page (not a long walk), and `gm [it+me]`
+  fails on HEAD; not investigated.
+* Hide-amounts scan, bank seats, final build: HR and GM each fail on one
+  finding, the same on HEAD and not from this work (`#/desk/equity` shows
+  1550, a count of share units, read as money). The other 12 seats pass.
+  The insurer and contractor passes did not finish: each test hung for ten
+  minutes on this memory-starved machine, so there is no tenant result.
+* Fail-open (`absent`, 428 and 1366 wide), shard by section: the first
+  attempt on a 3-minute shard crashed with other agents' processes; on the
+  final build `hr 428 [people 2/2]` and `[reports]` pass (3 and 9 minutes),
+  and earlier 8 of 8 employee, IT and manager shards passed. The full set is
+  96 shards of 2 to 9 minutes; the rest were not run.
