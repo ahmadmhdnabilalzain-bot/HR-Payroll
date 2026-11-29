@@ -175,6 +175,10 @@ function Post(p: { id: string; edit: boolean }) {
           : `Closes ${formatDate(post.closing, lang)}.`} {showBand
           ? "The pay band is for HR and is not in the post." : ""}</p>
       </div>
+      {cur.published && (
+        <p><a href={hrefOf("people", "recruiting", "referrals")}>Know
+          someone for this position? Refer them to HR</a></p>
+      )}
       {p.edit && (
         <div className={s.row}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
@@ -231,7 +235,7 @@ function Post(p: { id: string; edit: boolean }) {
               disabled={draft.title.trim() === "" ||
                 draft.duties.length === 0}>Save the post</button>
             <button type="button" className={`${b.btn} ${b.quiet}`}
-              onClick={() => setDraft(defaultPost(data, r))}>Start again
+              onClick={() => setDraft(defaultPost(data, r, state))}>Start again
               from the role profile</button>
           </div>
         </form>

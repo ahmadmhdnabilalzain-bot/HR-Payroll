@@ -5,6 +5,7 @@ import type { DemoData } from "../demo/data/types";
 import type { JobPost } from "../demo/recruiting-state";
 import { hrefOf } from "../demo/route";
 import type { DemoState } from "../demo/state";
+import { POST_WORDS, postLines } from "../hirepol/model";
 import { requestsNow, type RequestNow } from "../people/hiring/model";
 
 /**
@@ -65,12 +66,20 @@ export const reqByKey = (d: DemoData, s: DemoState, key: string)
 export const chainOfReq = (d: DemoData, r: ReqView): Chain =>
   d.signing.chain("hiring", r.request.raisedById);
 
-/** The job post built from the role profile and the request. */
-export function defaultPost(d: DemoData, r: ReqView): JobPost {
+/**
+ * The job post built from the role profile and the request: the
+ * years asked, and the nationality only when the client's setting
+ * says so, join the "what you need" lines (24cf). The package never
+ * does.
+ */
+export function defaultPost(d: DemoData, r: ReqView,
+  s?: Pick<DemoState, "hirePol">): JobPost {
   const prof = d.grades.role(r.jobKey);
+  const more = postLines(r.request.extras, s?.hirePol.showNationality ===
+    true, POST_WORDS);
   return { title: r.title, summary: prof?.purpose ?? "",
     duties: prof === null ? [] : [...prof.responsibilities],
-    mustHave: [...r.request.mustHave],
+    mustHave: [...more, ...r.request.mustHave],
     niceToHave: [...r.request.niceToHave],
     closing: d.hiring.addDays(d.hiring.asOf, 21), place: r.place };
 }
