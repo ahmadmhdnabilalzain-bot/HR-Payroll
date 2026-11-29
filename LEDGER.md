@@ -4736,3 +4736,17 @@ system, and the mapping is how our accounts meet theirs.
   regenerated; Playwright `ledger` shard, desktop (4 passed, with the new
   walk). NOT run: the other shards, the phone project, `leak-scan`
   against a build, Safari, the full unit suite in one pass.
+
+### 24ci. No hand-off to other accounting products (owner, 29 Nov)
+
+- The product is meant to keep clients inside it: bookkeeping and
+  accounting are built into this app and will keep growing as modules
+  after the demo. We do not send clients to Xero, QuickBooks or another
+  accounting product. No Xero or QuickBooks layouts, no named accounting
+  connectors on the roadmap.
+- What stays: the client's own ledger, chart of accounts and mapping
+  (24bx, 24bz), and a generic journal/ledger export (CSV/Excel) for the
+  client's auditors and for their own data, not as a route to another
+  product.
+- Consequence for the gap table: "accounting connectors" rows change from
+  LATER to DECLINE (replaced by building the accounting modules).
