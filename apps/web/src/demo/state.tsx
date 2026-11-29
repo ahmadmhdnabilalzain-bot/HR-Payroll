@@ -15,6 +15,7 @@ import { auditFor } from "./audit-actions";
 import { withSessionPeople } from "./people-overlay";
 import { loadStory, usePersistStory } from "./persist";
 import { lazyRecord } from "../kernel/lazy";
+import { withHolds } from "../payfx/hold";
 import { registry } from "../kernel/registry";
 import { seedHistory } from "./history-seed";
 /** manager and employee: the team view and the self view; it: the IT
@@ -178,11 +179,12 @@ export function DemoProvider(p: { source: DemoSource;
     (s0) => signedInAtLoad(loadStory(seedHistory({ ...s0 },
       p.source.at({}), reduce)), p.source));
   usePersistStory(state);
-  const { newHires, decided, reqSteps, reqMade } = state;
-  const data = useMemo(() => withMe(withSessionPeople(p.source.at(
-    state.ibans), { newHires, decided, reqSteps, reqMade }), state.meId,
-  state.role === "manager"), [p.source, state.ibans, state.meId,
-    state.role, newHires, decided, reqSteps, reqMade]);
+  const { newHires, decided, reqSteps, reqMade, salaryHolds } = state;
+  const data = useMemo(() => withHolds(withMe(withSessionPeople(
+    p.source.at(state.ibans), { newHires, decided, reqSteps, reqMade }),
+  state.meId, state.role === "manager"), { salaryHolds }),
+  [p.source, state.ibans, state.meId, state.role, newHires, decided,
+    reqSteps, reqMade, salaryHolds]);
   const latest = useRef({ state, data });
   latest.current = { state, data };
   /** Every action that matters also adds one entry to the audit trail

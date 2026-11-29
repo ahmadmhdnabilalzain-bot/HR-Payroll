@@ -13,6 +13,7 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { loadDemoSource } from "./demo/data/load";
 import { loadRunSource } from "./demo/data/run-load";
+import { loadPayFx } from "./payfx/load";
 import { DemoProvider } from "./demo/state";
 import { LocaleProvider } from "./i18n/LocaleProvider";
 import { SessionClockContext } from "./session/clock";
@@ -39,7 +40,8 @@ const CLOCK: Clock = {
  * (src/api) stays for the real product.
  */
 void startMonitor();
-const [source] = await Promise.all([loadDemoSource(), loadRunSource()]);
+const [source] = await Promise.all([loadDemoSource(), loadRunSource(),
+  loadPayFx()]);
 
 const root = document.getElementById("root");
 if (root !== null) {

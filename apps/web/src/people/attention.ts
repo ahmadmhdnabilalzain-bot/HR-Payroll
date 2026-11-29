@@ -1,5 +1,6 @@
 import type { DemoData, Issue } from "../demo/data/types";
 import type { DemoState } from "../demo/state";
+import { heldOutIds } from "../payfx/hold";
 
 /**
  * The one severity vocabulary (critique item 9): an issue that holds
@@ -22,9 +23,9 @@ export function openItemsOf(d: DemoData, s: Pick<DemoState, "resolved">,
 }
 
 /** People with at least one open item, for "Needs attention". */
-export function attentionIds(d: DemoData, s: Pick<DemoState, "resolved">)
-  : Set<string> {
-  return new Set(d.issues().filter((i) => i.kind === "issue" &&
+export function attentionIds(d: DemoData,
+  s: Pick<DemoState, "resolved" | "salaryHolds">): Set<string> {
+  return new Set([...d.issues().filter((i) => i.kind === "issue" &&
     i.employeeId !== null && s.resolved[i.id] === undefined)
-    .map((i) => i.employeeId ?? ""));
+    .map((i) => i.employeeId ?? ""), ...heldOutIds(d, s)]);
 }

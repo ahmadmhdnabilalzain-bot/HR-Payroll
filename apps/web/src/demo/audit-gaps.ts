@@ -39,10 +39,6 @@ const sub = (kind: string, id: string, label: string, personId?: string):
 const emp = (c: AuditCtx, id: string): AuditAddition["subject"] =>
   sub("employee", id, nm(c, id), id);
 
-const PAY_KIND: Record<string, string> = { loan: "a loan",
-  advance: "a salary advance", revision: "a salary change",
-  correction: "a pay correction", settlement: "a settlement" };
-
 const MOVE_OF = (key: string): [string, string] => {
   const [kind = "", ...rest] = key.split(":");
   const id = rest.join(":");
@@ -71,19 +67,6 @@ const GAPS = {
         `${nm(c, a.employeeId)}.`
       : `${c.who} took back a change to the other dues on the ` +
         `settlement of ${nm(c, a.employeeId)}.`),
-  "fine-decide": (a, c) => c.make("pay.fine-decided", "pay",
-    sub("fine", a.id, "Traffic fine"), a.decision.choice === "recover"
-      ? `${c.who} chose to recover a traffic fine from the person.`
-      : `${c.who} chose that the company pays a traffic fine.`),
-  "fine-undo": (a, c) => c.make("pay.fine-decision-undone", "pay",
-    sub("fine", a.id, "Traffic fine"),
-    `${c.who} took back the decision on a traffic fine.`),
-  "pay-request": (a, c) => c.make("pay.request-sent", "pay",
-    emp(c, a.draft.employeeId), `${c.who} sent ` +
-    `${PAY_KIND[a.draft.kind] ?? "a pay request"} for ` +
-    `${nm(c, a.draft.employeeId)} for a decision.`),
-  "pay-withdraw": (a, c) => payRequest(a.id, "took back", c),
-  "pay-restore": (a, c) => payRequest(a.id, "restored", c),
   "prior-add": (a, c) => c.make("pay.prior-pay-added", "pay",
     emp(c, a.draft.employeeId), `${c.who} added pay from an earlier job ` +
     `for ${nm(c, a.draft.employeeId)}.`),
@@ -370,15 +353,6 @@ function issue(id: string, verb: string, code: string, c: AuditCtx):
     ? sub("pay-issue", id, "Issue") : { ...emp(c, i.employeeId),
       type: "pay-issue" }, `${c.who} ${verb} an issue` +
     `${i?.employeeId == null ? "" : ` for ${nm(c, i.employeeId)}`}.`);
-}
-
-function payRequest(id: string, verb: string, c: AuditCtx): AuditAddition {
-  const r = c.s.payRequests.find((x) => x.id === id);
-  return c.make("pay.request-" + (verb === "restored" ? "restored"
-    : "withdrawn"), "pay", r === undefined ? sub("pay-request", id,
-    "Pay request") : emp(c, r.employeeId), `${c.who} ${verb} ` +
-    `${PAY_KIND[r?.kind ?? ""] ?? "a pay request"}` +
-    `${r === undefined ? "" : ` for ${nm(c, r.employeeId)}`}.`);
 }
 
 function prior(id: number, code: string, verb: string, c: AuditCtx):

@@ -1,4 +1,8 @@
+import { useMemo } from "react";
 import { hrefOf } from "../../demo/route";
+import { NextJournal } from "../../payfx/NextJournal";
+import { heldOutIds } from "../../payfx/hold";
+import { loadPayFx, payfxIfLoaded } from "../../payfx/load";
 import { useDemo } from "../../demo/state";
 import { deptHrefByName } from "../dash/itemSeam";
 import { useExtras } from "../../demo/data/payroll-extras-load";
@@ -15,7 +19,13 @@ export function Journal() {
   const x = useExtras();
   const { data, state } = useDemo();
   const { m } = useMoney();
-  const j = x.journal(state.ibans);
+  const fx = payfxIfLoaded();
+  if (fx === null) void loadPayFx();
+  const held = useMemo(() => new Map(state.salaryHolds.filter((h) =>
+    heldOutIds(data, state).includes(h.employeeId))
+    .map((h) => [h.employeeId, h.reason])), [state, data]);
+  const j = held.size === 0 || fx === null ? x.journal(state.ibans)
+    : fx.holdJournal(state.ibans, held);
   const why = x.journalExplain(j);
   const last = j.lines.length;
   const rows = [...j.lines.map((l) => [l.account, l.department,
@@ -23,6 +33,7 @@ export function Journal() {
       ? m(l.amount) : ""]),
   ["Total", "", m(j.debits), m(j.credits)]];
   return (
+    <>
     <ReportPage title="Payroll journal"
       period={`${j.period}, a view for the finance team`}
       figure={{ label: j.balanced ? "Debits and credits balance, " +
@@ -43,5 +54,7 @@ export function Journal() {
           ?? hrefOf("reports", "summary");
       }}
       note={j.note} />
+    <NextJournal />
+    </>
   );
 }

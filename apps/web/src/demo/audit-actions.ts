@@ -9,6 +9,7 @@ import type { SandboxDraftSpec } from "./sandbox-state";
 import type { Action, DemoState } from "./state";
 import { personFor } from "./time-off";
 import { registry } from "../kernel/registry";
+import { isPayApproval } from "../payfx/decisions";
 
 /**
  * The audit trail entry an action in the demo adds (or null). Pure:
@@ -498,6 +499,15 @@ function decision(a: Extract<Action, { type: "decide" | "undecide" }>,
   }
   const item: Approval | undefined = approvalItems(d, s)
     .find((x) => x.id === a.id);
+  if (item !== undefined && isPayApproval(item.id)) {
+    const ok = a.type === "decide" && a.verdict === "approve";
+    return make(a.type === "undecide" ? "pay.request-decision-undone"
+      : ok ? "pay.request-signed-off" : "pay.request-declined", "pay",
+    { kind: "approval", id: a.id, label: item.title.en },
+    a.type === "undecide" ? `${who} took back the decision on ` +
+      `${item.title.en}.` : `${who} ${ok ? "signed off" : "declined"} ` +
+      `${item.title.en}.`);
+  }
   const mine = sessionItem(s, a.id);
   const [code, yes, what, area] = mine?.words ?? (item === undefined
     ? OTHER : CODES[item.kind] ?? OTHER);

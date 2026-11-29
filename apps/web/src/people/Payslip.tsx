@@ -22,6 +22,7 @@ import { AskName, AskProvider } from "../me/ask/AskLine";
 import type { LineRef } from "../me/ask/line";
 import { dayText, lineLabel } from "./words";
 import p from "./page.module.css";
+import { NextSlipNote } from "../payfx/NextRun";
 import s from "./Payslip.module.css";
 import dp from "../ui/depth.module.css";
 import { LinkItem } from "../ui/RowLink";
@@ -95,6 +96,7 @@ export function Payslip(q: { id: string }) {
             <Slip slip={slip} />
             <Aside slip={slip} />
           </div>
+          <NextSlipNote employeeId={slip.employeeId} />
         </AskProvider>
       )}
       <Footnote />

@@ -20,6 +20,7 @@ import { RollMoney } from "./Roll";
 import { SeeChanged } from "../netchange/SeeChanged";
 import { SheetToggle } from "../grid/SheetPage";
 import { RunSheet } from "../grid/sheets/RunSheet";
+import { NextRunPanel } from "../payfx/NextRun";
 import s from "./PayRun.module.css";
 
 /**
@@ -158,6 +159,7 @@ export function ReviewStep() {
           </p>
         ))}
       </section>
+      <NextRunPanel />
     </section>
   );
 }

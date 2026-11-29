@@ -70,6 +70,9 @@ const ADDED = {
     "regrole-signoff", "regrole-unsign", "agentcom-setting",
     "agentcom-setting-undo", "regrole-list", "regrole-list-undo",
     "labour-log", "labour-unlog"],
+  /** Audit lines written for actions that had none (24ap). */
+  audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
+    "fine-undo"],
   stateKeys: ["agentMonths", "regRoleSignoffs", "agentSettings",
     "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour"],
   slices: 3,
@@ -176,7 +179,7 @@ describe("the registry equals today's lists", () => {
     // (24ar); the rest of that audit's lines live in audit-gaps.ts.
     const later = ["clock-pause", "clock-resume"];
     expect(extra.every((c) => c.startsWith("appr-") || later.includes(c) ||
-      ADDED.reducers.includes(c))).toBe(true);
+      ADDED.reducers.includes(c) || ADDED.audits.includes(c))).toBe(true);
   });
 
   it("inbox: same providers, same order", () => {
@@ -191,7 +194,7 @@ describe("the registry equals today's lists", () => {
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
-      .toEqual(["hiring", "asks", "recruiting", "people-expiry",
+      .toEqual(["hiring", "asks", "recruiting", "pay", "people-expiry",
         "people-more"]);
   });
 

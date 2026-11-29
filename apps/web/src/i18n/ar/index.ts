@@ -8,6 +8,7 @@ import { explain } from "./explain";
 import { home } from "./home";
 import { inbox } from "./inbox";
 import { me } from "./me";
+import { payfx } from "./payfx";
 import { payrun } from "./payrun";
 import { people } from "./people";
 import { reports } from "./reports";
@@ -17,4 +18,4 @@ import { tpl } from "./tpl";
 import { welcome } from "./welcome";
 
 export const ar: ArOf<EnCatalog> = { common, errors, shell, home,
-  people, timeoff, explain, payrun, reports, tpl, inbox, me, welcome };
+  people, timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome };

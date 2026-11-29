@@ -21,6 +21,7 @@ import {
   PageFoot,
   PageHead,
   RecordTabs,
+  RowDecision,
   type FormValues,
 } from "../../ui/templates";
 import { NotFound, useMakerChecker } from "../parts";
@@ -33,6 +34,40 @@ import s from "../pay.module.css";
 const LIST = hrefOf("pay-run", "bonus");
 const LEDE = "A bonus paid off-cycle, outside the monthly run. HR " +
   "prepares the run and the General manager signs it off.";
+
+/** Send, sign off or decline a run on its list row (24ap). */
+function RowAct(p: { r: BonusRun }) {
+  const { data, state, dispatch } = useDemo();
+  const { t } = useLocale();
+  const toast = useToast();
+  const mc = useMakerChecker();
+  const st = bonusStatus(p.r);
+  const stamp = { by: mc.makerId, role: state.role, on: mc.today };
+  if (st === "draft") {
+    return state.role !== "hr" ? null : (
+      <button type="button" className={`${b.btn} ${b.secondary}`}
+        onClick={() => {
+          dispatch({ type: "bonus-send", id: p.r.id, stamp });
+          toast.show(`Sent to ${mc.checker} to sign off`, () =>
+            dispatch({ type: "bonus-unsend", id: p.r.id }));
+        }}>{t("payfx.bonusSend")}</button>
+    );
+  }
+  const decide = (verdict: "signed" | "declined") => (): void => {
+    dispatch({ type: "bonus-decide", id: p.r.id,
+      decision: { ...stamp, verdict } });
+    toast.show(verdict === "signed" ? "Signed off" : "Declined", () =>
+      dispatch({ type: "bonus-undecide", id: p.r.id }));
+  };
+  return (
+    <RowDecision open={st === "waiting"} mine={state.role === "gm"}
+      waitingFor={data.employee(mc.checkerId).name.en}
+      yes={{ label: t("payfx.bonusSignOff"), run: decide("signed") }}
+      no={{ label: t("payfx.bonusDecline"), run: decide("declined") }}
+      undo={state.role === "gm" ? () => dispatch({ type: "bonus-undecide",
+        id: p.r.id }) : undefined} />
+  );
+}
 
 /** R13: bonus runs, newest first; HR prepares one with the form. */
 export function BonusRuns() {
@@ -71,6 +106,7 @@ export function BonusRuns() {
       <FilterList title="Bonus runs" lede={LEDE}
         rows={runs} rowKey={(r) => r.id} searchText={(r) => r.label}
         rowHref={(r) => hrefOf("pay-run", "bonus", r.id)}
+        rowActions={(r) => <RowAct r={r} />}
         segments={[
           { id: "all", label: "All", match: () => true },
           { id: "draft", label: "Draft", match: (r) =>

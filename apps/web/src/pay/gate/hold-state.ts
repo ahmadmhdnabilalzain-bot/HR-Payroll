@@ -4,8 +4,8 @@ import type { Role } from "../../demo/state";
  * Salary holds placed during the demo (WP16, R14). One slice in the
  * demo store, like papers-state.ts: each hold names who placed it,
  * their role and the demo's date; release is its undo. A hold keeps a
- * person's pay out of the bank advice; the salary file itself is not
- * rebuilt in the demo, and the screens say so.
+ * person's pay out of the salary file: the file, the totals and the
+ * held-out line follow it (payfx/hold.ts, payfx/engine.ts).
  */
 export interface SalaryHold {
   employeeId: string;
