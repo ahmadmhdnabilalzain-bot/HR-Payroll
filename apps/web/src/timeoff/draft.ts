@@ -47,6 +47,13 @@ export interface RuleCheck {
   proofAdded: boolean;
 }
 
+/** True when the rule asks for proof for these dates. */
+export function needsProof(rule: LeaveRuleView, start: string,
+  end: string, count: DayCount): boolean {
+  return rule.proof !== null && (rule.proofOverDays === 0 ||
+    (end >= start && daysOf(rule, start, end, count) > rule.proofOverDays));
+}
+
 /** The days a request takes, on its rule's basis. */
 export function daysOf(rule: LeaveRuleView, start: string, end: string,
   count: DayCount): number {
@@ -82,6 +89,16 @@ export function problemOf(type: LeaveTypeId, start: string, end: string,
   if (r.maxDays !== null && daysOf(r, start, end, count) > r.maxDays) {
     return "errMax";
   }
-  if (r.proof !== null && !check.proofAdded) return "errProof";
+  if (needsProof(r, start, end, count) && !check.proofAdded) {
+    return "errProof";
+  }
   return null;
+}
+
+/** A request's length in halves on its type's basis: calendar days
+ * for sick, maternity and bereavement leave, else the working days. */
+export function lengthHalves(rule: LeaveRuleView | undefined,
+  r: { startDate: string; endDate: string; halves: number }): number {
+  return rule?.basis === "calendar" ? calendarDays(r.startDate,
+    r.endDate) * 2 : r.halves;
 }

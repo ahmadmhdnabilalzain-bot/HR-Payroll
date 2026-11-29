@@ -158,8 +158,12 @@ export interface DemoLeaveRule {
   proof: LeaveWords | null;
   /** The (fictional) file name the demo attaches for that proof. */
   proofFile: string | null;
+  /** Proof is needed only past this many days in a row (0: always). */
+  proofOverDays: number;
   /** Days of notice asked for (company policy); 0 for none. */
   noticeDays: number;
+  /** Notice is asked only past this many days (0: always). */
+  noticeOverDays: number;
   /** Years with the company before the type can be used; 0 for any. */
   minServiceYears: number;
   /** Where the rule comes from, in plain words. */

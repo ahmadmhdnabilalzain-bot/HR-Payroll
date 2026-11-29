@@ -9,8 +9,8 @@ import b from "../ui/button.module.css";
 import { Icon } from "../ui/Icon";
 import { useToast } from "../ui/Toast";
 import { typesFor } from "./eligibility";
-import { daysOf, nextWeek, plusDays, problemOf, YEAR, yearsBetween }
-  from "./draft";
+import { daysOf, needsProof, nextWeek, plusDays, problemOf, YEAR,
+  yearsBetween } from "./draft";
 import p from "../people/page.module.css";
 import s from "./timeoff.module.css";
 
@@ -84,7 +84,9 @@ export function RequestSheet(q: { open: boolean; onClose(): void;
   const used = rule === undefined || start === "" || end === "" ||
     end < start ? 0 : daysOf(rule, start, end, count);
   const short = rule !== undefined && rule.noticeDays > 0 &&
-    start !== "" && start < plusDays(asOf, rule.noticeDays);
+    used > rule.noticeOverDays && start < plusDays(asOf, rule.noticeDays);
+  const proof = rule !== undefined && start !== "" && end !== "" &&
+    needsProof(rule, start, end, count);
   const left = bal === null ? null : bal.availableDays - count.halves / 2;
   const send = (): void => {
     if (blocked || approver === null) return;
@@ -130,6 +132,7 @@ export function RequestSheet(q: { open: boolean; onClose(): void;
             onChange={(e) => {
               setType(e.target.value as LeaveTypeId);
               setFile(null);
+              if (e.target.value === "lt-sick") setReason("reason.medical");
             }}>
             {types.map((x) => (
               <option key={x.id} value={x.id}>{x.name[lang]}</option>
@@ -194,7 +197,10 @@ export function RequestSheet(q: { open: boolean; onClose(): void;
                   { count: count.holidayDays }) : "",
                 type === "lt-annual" && left !== null ? t(
                   "timeoff.afterThis", { days: dayCountText(left, t,
-                    lang) }) : rule?.maxDays != null ? t("timeoff.afterThis",
+                    lang) }) : rule?.maxDays != null && type !== "lt-sick"
+                  // Sick days are capped a year, not a request: no
+                  // "left" figure without the year's sick days.
+                  ? t("timeoff.afterThis",
                   { days: dayCountText(rule.maxDays - used, t, lang) })
                   : ""].filter((x) => x !== "").join(" · ")}
               </p>
@@ -217,7 +223,7 @@ export function RequestSheet(q: { open: boolean; onClose(): void;
             <p className={s.countSub}>{t("timeoff.holidayNote")}</p>
           )}
         </div>
-        {rule?.proof != null && (
+        {proof && rule?.proof != null && (
           <div className={s.field}>
             <span className={s.label}>{rule.proof[lang]}</span>
             {file === null ? (

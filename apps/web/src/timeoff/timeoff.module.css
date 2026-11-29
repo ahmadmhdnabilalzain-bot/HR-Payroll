@@ -743,9 +743,14 @@
     animation-name: sheet-down;
   }
 
+  /* The form scrolls below the grabber, never under it. */
+  .sheet {
+    padding-block-start: var(--space-4);
+  }
+
   .form {
-    max-block-size: 92dvh;
-    padding: var(--space-5) var(--space-4)
+    max-block-size: calc(92dvh - var(--space-4));
+    padding: var(--space-3) var(--space-4)
       calc(var(--space-5) + env(safe-area-inset-bottom));
   }
 

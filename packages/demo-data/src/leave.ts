@@ -30,8 +30,9 @@ const LAW = (art: number): DemoLeaveRule["source"] => ({
   en: `Federal Decree-Law 33 of 2021, Article ${art}`,
   ar: `المرسوم بقانون اتحادي رقم 33 لسنة 2021، المادة ${art}` });
 const POLICY = { en: "Company policy", ar: "سياسة الشركة" };
-const none = { proof: null, proofFile: null, noticeDays: 0,
-  minServiceYears: 0, onlyFor: null, who: null };
+const none = { proof: null, proofFile: null, proofOverDays: 0,
+  noticeDays: 0, noticeOverDays: 0, minServiceYears: 0, onlyFor: null,
+  who: null };
 
 /**
  * The leave a person can ask for, with the rule behind each. Sick and
@@ -43,22 +44,24 @@ const none = { proof: null, proofFile: null, noticeDays: 0,
 export const LEAVE_TYPES: readonly DemoLeaveType[] = [
   { id: "lt-annual", labelKey: "leave.annual", paid: true,
     annualDays: 30, rule: { ...none, maxDays: null, basis: "working",
-      noticeDays: 7, source: POLICY,
+      noticeDays: 7, noticeOverDays: 3, source: POLICY,
       text: { en: "30 days a year on full pay, credited month by month. " +
-        "Ask at least 7 days ahead.",
-      ar: "30 يومًا في السنة بأجر كامل، تُضاف شهريًا. اطلبها قبل 7 " +
-        "أيام على الأقل." } } },
+        "For more than three days, ask at least a week ahead.",
+      ar: "30 يومًا في السنة بأجر كامل، تُضاف شهريًا. لأكثر من ثلاثة " +
+        "أيام، اطلبها قبل أسبوع على الأقل." } } },
   { id: "lt-sick", labelKey: "leave.sick", paid: true, annualDays: null,
     rule: { ...none, maxDays: SICK.max, basis: "calendar", source: LAW(31),
-      proof: { en: "A medical report from a licensed doctor, within 3 days",
-        ar: "تقرير طبي من طبيب مرخص خلال 3 أيام" },
-      proofFile: "medical-report.pdf",
+      proof: { en: "A medical certificate from a licensed clinic, for " +
+        "more than two days in a row",
+      ar: "شهادة طبية من عيادة مرخصة، لأكثر من يومين متتاليين" },
+      proofFile: "medical-certificate.pdf", proofOverDays: 2,
       text: { en: `Up to ${SICK.max} days a year: the first ${SICK.full} ` +
         `on full pay, the next ${SICK.half} on half pay, the rest ` +
-        "unpaid. Not paid during probation.",
+        "unpaid. Not paid during probation. Tell your manager on the " +
+        "first morning.",
       ar: `حتى ${SICK.max} يومًا في السنة: أول ${SICK.full} بأجر كامل، ` +
         `ثم ${SICK.half} بنصف الأجر، والباقي بدون أجر. لا تُدفع خلال ` +
-        "فترة التجربة." } } },
+        "فترة التجربة. أبلغ مديرك في الصباح الأول." } } },
   { id: "lt-maternity", labelKey: "leave.maternity", paid: true,
     annualDays: null, rule: { ...none, maxDays: MAT.full + MAT.half,
       basis: "calendar", source: LAW(30), onlyFor: "female",
