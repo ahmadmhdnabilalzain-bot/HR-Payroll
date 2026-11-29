@@ -8,6 +8,9 @@ import b from "../ui/button.module.css";
 import { RecordTabs, Sheet } from "../ui/templates";
 import t from "../ui/templates/templates.module.css";
 import { useToast } from "../ui/Toast";
+import { DownloadPdf, PrintPdf, type PdfDoc } from "../pdf";
+import { askRecordPdf } from "../pdf/ask";
+import { letterDocPdf } from "../pdf/letter";
 import { codeRows } from "../people/verify/model";
 import { Money } from "../ui/Money";
 import { askById, HAS_CODE, isLetter, mayView, STATE_TONE }
@@ -76,17 +79,19 @@ export function AskRecord(p: { id: string; back?: { label: string;
     undo(sheet === "returned" ? "Returned with your comment."
       : "Declined.");
   };
-  const print = (): void => {
+  const printed = (): void =>
     dispatch({ type: "ask-print", askId: a.id, by: me, on });
-    // The letter tab first, so the print window holds the letter.
-    setTab("letter");
-    setTimeout(() => globalThis.print(), 0);
-  };
   const code = pr.state === "ready"
     ? codeRows(data, state).find((c) => c.id === a.id)?.code ?? null
     : null;
   const letter = isLetter(a.type);
-  const actions = myTurn ? (
+  const letterDoc = (): PdfDoc => letterDocPdf(data, state.role, {
+    name: a.name, body: a.body, letterhead: a.letterhead,
+    showsPay: a.showsPay, employeeId: a.employeeId, choices: a.choices,
+    addressee: a.addressee, reference: a.reference,
+    on: pr.readyOn ?? a.sentOn, chain: a.chain, signed: pr.signed,
+    draft: false }, { code });
+  const turn = myTurn ? (
     <>
       <button type="button" className={`${b.btn} ${b.primary}`}
         onClick={signOff}>Sign off</button>
@@ -98,11 +103,10 @@ export function AskRecord(p: { id: string; back?: { label: string;
   ) : pr.state === "ready" && letter && (isMine || state.role === "hr" ||
     state.role === "gm") ? (
     <>
-      <button type="button" className={`${b.btn} ${b.primary}`}
-        title="Opens the print window: choose Save as PDF"
-        onClick={print}>Download</button>
-      <button type="button" className={`${b.btn} ${b.secondary}`}
-        onClick={print}>Print</button>
+      <DownloadPdf menu={false} label="Download" doc={letterDoc}
+        onRun={printed} />
+      <PrintPdf doc={letterDoc} onRun={printed}
+        className={`${b.btn} ${b.secondary}`} />
     </>
   ) : pr.state === "returned" && isMine ? (
     <button type="button" className={`${b.btn} ${b.primary}`}
@@ -113,6 +117,13 @@ export function AskRecord(p: { id: string; back?: { label: string;
       onClick={() => { mark("withdrawn", 0, null); undo("Withdrawn."); }}>
       Withdraw</button>
   ) : undefined;
+  const actions = (
+    <>
+      {turn}
+      <DownloadPdf menu={false} label="Download record PDF"
+        doc={() => askRecordPdf(data, state.role, a)} />
+    </>
+  );
   const next = pr.state === "waiting"
     ? `${a.stepText}: waiting for ${pr.current!.name}, ` +
       `${pr.current!.roleText}.` +

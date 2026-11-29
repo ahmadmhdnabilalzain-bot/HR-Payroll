@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import { chainFor, stepsFor, templatesOf } from "../../asks/model";
-import { ChainSteps, LetterView } from "../../asks/parts";
+import { ChainSteps, LetterView, type LetterDoc } from "../../asks/parts";
+import { DownloadPdf, PrintPdf } from "../../pdf";
+import { letterDocPdf } from "../../pdf/letter";
 import s from "../../asks/asks.module.css";
 import type {
   AskField,
@@ -119,6 +121,11 @@ function TemplateEdit(p: { id: string }) {
     const first = data.signing.options(f, d.signing)[0];
     if (first !== undefined) choices[f] = first;
   }
+  const preview: LetterDoc = { name: d.name === "" ? "New template"
+    : d.name, body: d.body, letterhead: d.letterhead,
+  showsPay: d.showsPay, employeeId: who, choices,
+  addressee: data.signing.addressee(choices),
+  on: data.signing.asOf, chain: chain.steps, signed: [], draft: true };
   return (
     <div className={s.page}>
       <PageHead title={isNew ? "New template" : d.name}
@@ -235,12 +242,15 @@ function TemplateEdit(p: { id: string }) {
             </select>
           </label>
           {d.group === "letters" && (
-            <LetterView doc={{ name: d.name === "" ? "New template"
-              : d.name, body: d.body, letterhead: d.letterhead,
-            showsPay: d.showsPay, employeeId: who, choices,
-            addressee: data.signing.addressee(choices),
-            on: data.signing.asOf, chain: chain.steps, signed: [],
-            draft: true }} />)}
+            <>
+              <LetterView doc={preview} />
+              <div className={s.actions}>
+                <DownloadPdf menu={false} label="Download preview PDF"
+                  doc={() => letterDocPdf(data, state.role, preview)} />
+                <PrintPdf doc={() => letterDocPdf(data, state.role,
+                  preview)} className={`${b.btn} ${b.quiet}`} />
+              </div>
+            </>)}
           <p className={s.route}>{data.signing.chainText(chain)}</p>
           <ChainSteps chain={chain.steps} current={1} />
           {chain.warnings.map((w) => (

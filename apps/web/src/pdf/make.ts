@@ -1,11 +1,34 @@
 import type { PdfDoc } from "./types";
 import { pdfName } from "./report";
+import { KEEP_URL_MS, savePdf, touchWebKit } from "./ios";
 
 /** The file as a Blob (application/pdf). */
 export async function buildPdf(doc: PdfDoc): Promise<Blob> {
   const { buildPdfBytes } = await import("./engine/layout");
   const bytes = buildPdfBytes(doc);
   return new Blob([bytes.buffer as ArrayBuffer], { type: "application/pdf" });
+}
+
+/**
+ * Print: the same file as Download, opened in a tab so the viewer's own
+ * print is one click. The tab is opened on the tap, before the file is
+ * built, so the browser allows it; on a touch WebKit device, or when
+ * tabs are refused, the file is handed over as a download instead.
+ */
+export async function printPdf(doc: PdfDoc, filename?: string)
+  : Promise<void> {
+  const name = filename ?? pdfName(doc);
+  const tab = touchWebKit() || typeof window === "undefined" ? null
+    : window.open("", "_blank");
+  const blob = await buildPdf(doc);
+  if (tab === null) {
+    await savePdf(blob, name);
+    return;
+  }
+  tab.opener = null;
+  const url = URL.createObjectURL(blob);
+  tab.location.href = url;
+  setTimeout(() => URL.revokeObjectURL(url), KEEP_URL_MS);
 }
 
 /** Builds the file and hands it to the viewer (an anchor download). */

@@ -6,6 +6,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { ALL_AREAS } from "../../nav/areas";
 import { mayOpen, routeOf } from "../../nav/registry";
 import b from "../../ui/button.module.css";
+import { DownloadPdf, type PdfDoc } from "../../pdf";
 import { useToast } from "../../ui/Toast";
 import { PageHead } from "../../ui/templates";
 import { useEntrance, useListFlip } from "../../ui/templates/listEnter";
@@ -81,6 +82,17 @@ export function TemplatesScreen() {
   return (
     <div className={tp.page} ref={page}>
       <PageHead title="Report templates" crumbs={crumbs}
+        actions={<DownloadPdf menu={false} doc={(): PdfDoc => ({
+          kind: "list", title: "Report templates",
+          subtitle: "Ready reports, with the view each is set to.",
+          sections: [{ table: { columns: ["Template", "It asks",
+            "Set to"], rows: cards.map((t) => [t.title, t.asks,
+            words(t.filter, filterOf(t.id, t.filter)) || "Everything"]),
+          align: ["start", "start", "start"] } },
+          { heading: "My views", ...(views.length === 0
+            ? { paragraphs: ["No saved views yet."] }
+            : { table: { columns: ["View", "Saved"], rows: views.map(
+              ({ v }) => [v.name, formatDate(v.on, lang)]) } }) }] })} />}
         lede={"Ready reports. Pick a template, set what you want to see, " +
           "and open it, or save the view to come back to."} />
       <ul className={s.gallery} aria-label="Templates">

@@ -8,6 +8,8 @@
 export type {
   PdfAlign, PdfCell, PdfDoc, PdfKind, PdfSection, PdfSigner, PdfTable,
 } from "./types";
-export { DownloadPdf, usePdfDoc, withViewer } from "./DownloadPdf";
+export { DownloadPdf, PrintPdf, usePdfDoc, withViewer }
+  from "./DownloadPdf";
+export { LETTERHEAD } from "./letterhead";
 export { pdfName, reportPdf } from "./report";
-export { buildPdf, downloadPdf } from "./make";
+export { buildPdf, downloadPdf, printPdf } from "./make";

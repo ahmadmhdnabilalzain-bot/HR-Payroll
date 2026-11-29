@@ -14,7 +14,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { PageHead } from "../ui/templates";
-import { DownloadPdf } from "../pdf";
+import { DownloadPdf, PrintPdf } from "../pdf";
 import { explainWords } from "../pdf/words";
 import { payslipPdf } from "./payslip-pdf";
 import { AskName, AskProvider } from "../me/ask/AskLine";
@@ -113,6 +113,13 @@ function Aside(q: { slip: PayslipView }) {
   const to = lastFour(x?.ibanMasked ?? null);
   const day = formatDayMonth(data.payCalendar().payday, lang);
   const net = useExplained(q.slip, q.slip.netTraceId, t("people.net"));
+  const slipDoc = () => payslipPdf({ slip: q.slip,
+    name: x?.name[lang] ?? "", role: x?.role[lang] ?? "",
+    number: x?.number ?? "", lang, t,
+    month: formatMonth(data.headline().runMonth, lang),
+    paidTo: q.slip.held !== null ? t("people.held") : to ??
+      t("people.ibanMissing"),
+    net: { explanation: net, words: explainWords(t) } });
   return (
     <aside className={s.aside} aria-label={t("people.slipAside")}>
       <dl className={s.asideFacts}>
@@ -131,17 +138,9 @@ function Aside(q: { slip: PayslipView }) {
           </div>
         )}
       </dl>
-      <DownloadPdf menu={false} doc={() => payslipPdf({ slip: q.slip,
-        name: x?.name[lang] ?? "", role: x?.role[lang] ?? "",
-        number: x?.number ?? "", lang, t,
-        month: formatMonth(data.headline().runMonth, lang),
-        paidTo: q.slip.held !== null ? t("people.held") : to ??
-          t("people.ibanMissing"),
-        net: { explanation: net, words: explainWords(t) } })} />
-      <button type="button" onClick={() => print()}
-        className={[b.btn, b.secondary, p.tall, s.print].join(" ")}>
-        {t("people.print")}
-      </button>
+      <DownloadPdf menu={false} doc={slipDoc} />
+      <PrintPdf doc={slipDoc} label={t("people.print")}
+        className={[b.btn, b.secondary, p.tall, s.print].join(" ")} />
       <ExplainLink explanation={net} className={s.asideLink}>
         {t("people.howNet")}
       </ExplainLink>

@@ -4,6 +4,7 @@ import { maskMoney, MONEY_MASK } from "../../ui/mask";
 import type {
   PdfAlign, PdfCell, PdfDoc, PdfKind, PdfSection, PdfSigner, PdfTable,
 } from "../types";
+import { LETTERHEAD } from "../letterhead";
 import { literal, widthOf, wrap, type Face } from "./encode";
 import { num, writePdf, type PageOut } from "./writer";
 
@@ -15,11 +16,9 @@ import { num, writePdf, type PageOut } from "./writer";
  * are known). Ink and greys only.
  */
 
-export const COMPANY = "Zarqan Demo Bank";
-export const ADDRESS = ["Head office, Corniche Road West",
-  "P.O. Box 0000, Abu Dhabi", "United Arab Emirates",
-  "A fictional company"];
-export const FOOT = "Fictional demo data";
+const COMPANY = LETTERHEAD.name;
+const ADDRESS = LETTERHEAD.address;
+const FOOT = LETTERHEAD.foot;
 
 const A4: [number, number] = [595.28, 841.89];
 const MARGIN = 56.69; // 20 mm
@@ -171,7 +170,7 @@ function letterhead(c: Ctx): void {
   logo(p, c.left, top - 30, 30);
   p.text({ x: c.left + 40, y: top - 13, text: COMPANY, size: 15,
     face: "bold", gray: INK });
-  p.text({ x: c.left + 40, y: top - 26, text: "Human resources and payroll",
+  p.text({ x: c.left + 40, y: top - 26, text: LETTERHEAD.tagline,
     size: 8, face: "regular", gray: GREY });
   ADDRESS.forEach((line, i) => p.textEnd({ x: right, y: top - 5 - i * 9.5,
     text: line, size: 7.5, face: "regular", gray: GREY }));

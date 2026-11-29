@@ -5,7 +5,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { PageHead, toCsv } from "../../ui/templates";
 import type { ViewProps } from "../../views";
-import { DownloadPdf } from "../../pdf";
+import { DownloadPdf, PrintPdf } from "../../pdf";
 import { PackBody, packPdf } from "./Pack";
 import { useLivePack } from "./live";
 import { useAuditData } from "./load";
@@ -34,8 +34,8 @@ export function Inspection(p: ViewProps) {
         actions={(
           <>
             <DownloadPdf doc={() => packPdf(live)} menu={false} />
-            <button type="button" className={`${b.btn} ${b.secondary} ${s.tap}`}
-              onClick={() => print()}>Print</button>
+            <PrintPdf doc={() => packPdf(live)}
+              className={`${b.btn} ${b.secondary} ${s.tap}`} />
             <button type="button" className={`${b.btn} ${b.secondary} ${s.tap}`}
               onClick={csv}>Register as CSV</button>
             <a className={`${b.btn} ${b.quiet} ${s.tap}`}
