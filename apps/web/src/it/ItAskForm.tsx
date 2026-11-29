@@ -1,0 +1,202 @@
+import { fils } from "@payroll/engine";
+import { useMemo, useState } from "react";
+import { stepsFor, templateById } from "../asks/model";
+import { routeText } from "../asks/Catalogue";
+import { ChainSteps, longDate } from "../asks/parts";
+import type { ItKind } from "../demo/data/it-types";
+import type { AskField } from "../demo/data/signing-types";
+import { hrefOf, navigate } from "../demo/route";
+import { useDemo } from "../demo/state";
+import { personFor } from "../demo/time-off";
+import { NotFound } from "../people/papers/Outside";
+import b from "../ui/button.module.css";
+import { Money } from "../ui/Money";
+import { PageFoot, PageHead } from "../ui/templates";
+import t from "../ui/templates/templates.module.css";
+import { useToast } from "../ui/Toast";
+import { assetsOf, heldLabel } from "./model";
+import s from "../asks/asks.module.css";
+
+const LIST = hrefOf("me", "ask");
+const NONE = "Not on my list";
+
+/**
+ * One IT request's form: drop-downs only, the employee's details come
+ * from the system. The kit you are missing is picked for you (from your
+ * grade and what you hold) and a faulty or old device is offered for
+ * replacement; you can change any choice. The chain follows the cost
+ * class of what you pick: the line manager signs above class A, IT
+ * fulfils last. Nothing is ordered until the sign-offs are done.
+ */
+export function ItAskForm(p: { templateId: string; held?: string }) {
+  const { data, state, dispatch } = useDemo();
+  const toast = useToast();
+  const me = personFor(data, state.role);
+  const tpl = templateById(data, state, p.templateId);
+  const rec = data.signing.record(me);
+  const person = data.people.person(me);
+  const mine = assetsOf(data, state, me);
+  const start = useMemo(() => {
+    const kinds = mine.map((a) => a.model.kind);
+    const sg = data.it.suggest(person?.grade ?? 3, kinds);
+    const m = data.it.modelOf(sg.modelId)!;
+    const old = mine.find((a) => a.old || a.tag === p.held);
+    const branch = person?.branch.en ?? "";
+    const site = branch.includes("Khalidiya") ? data.it.sites[1]!
+      : branch.includes("Al Ain") ? data.it.sites[2]! : data.it.sites[0]!;
+    const urgency = data.signing.options("urgency", "it-other")[0]!;
+    const need = data.it.needed();
+    const c: Partial<Record<AskField, string>> = {
+      kind: data.it.kindText[m.kind], model: m.name,
+      reason: data.signing.options("reason", tpl?.signing ?? "")[0] ?? "",
+      urgency, needed: need[1] ?? "", site,
+      held: old === undefined ? mine[0] === undefined ? NONE
+        : heldLabel(mine[0]) : heldLabel(old),
+      fault: data.signing.options("fault", "it-replace")[0] ?? "",
+      target: data.signing.options("target", "it-access")[0] ?? "",
+      rights: data.signing.options("rights", "it-access")[0] ?? "",
+      topic: data.signing.options("topic", "it-other")[0] ?? "" };
+    if (tpl?.signing === "it-software") {
+      c.model = data.it.software[0]!.name;
+    }
+    if (tpl?.signing === "it-fault") {
+      c.kind = data.signing.options("kind", "it-fault")[0] ?? "";
+    }
+    return { c, why: sg.why };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p.templateId]);
+  const [choices, setChoices] = useState(start.c);
+  const [note, setNote] = useState("");
+  if (tpl === null) {
+    return <NotFound what="request" back="Request something" href={LIST} />;
+  }
+  const kindOf = (): ItKind | undefined => data.it.kinds.find((k) =>
+    data.it.kindText[k] === choices.kind);
+  const opts = (f: AskField): string[] => {
+    if (f === "held") {
+      return mine.length === 0 ? [NONE] : mine.map(heldLabel);
+    }
+    if (f === "model" && tpl.signing === "it-equipment") {
+      const k = kindOf();
+      return k === undefined ? [] : data.it.modelsOf(k).map((x) => x.name);
+    }
+    return data.signing.options(f, tpl.signing);
+  };
+  const label = (f: AskField, o: string): string => {
+    if (f === "needed") return longDate(o);
+    if (f === "model") {
+      const m = data.it.modelNamed(o) ?? data.it.software.find((x) =>
+        x.name === o);
+      return m === undefined ? o : `${o} (${data.it.classText[
+        m.costClass]})`;
+    }
+    return o;
+  };
+  const pick = (f: AskField, v: string): void => setChoices((c) => {
+    const next = { ...c, [f]: v };
+    if (f === "kind" && tpl.signing === "it-equipment") {
+      const k = data.it.kinds.find((x) => data.it.kindText[x] === v);
+      next.model = k === undefined ? "" : data.it.modelsOf(k)[0]!.name;
+    }
+    return next;
+  });
+  const cost = data.it.costOf(choices);
+  const withCost = tpl.signing === "it-equipment" ||
+    tpl.signing === "it-software";
+  const chain = data.signing.chain(tpl.signing, me, stepsFor(data, state,
+    tpl.signing), withCost ? cost : 0n);
+  const klass = withCost && cost > 0n ? data.it.classOf(cost) : null;
+  const send = (): void => {
+    if (chain.steps.length === 0) return;
+    const out = { ...choices, ...(note.trim() === "" ? {}
+      : { note: note.trim() }) };
+    dispatch({ type: "ask-new", draft: { templateId: tpl.id,
+      name: tpl.name, body: tpl.body, letterhead: tpl.letterhead,
+      showsPay: false, type: tpl.signing, employeeId: me, choices: out,
+      addressee: "IT", chain: chain.steps, workingDays: chain.workingDays,
+      sentOn: data.signing.asOf, by: me, role: state.role } });
+    toast.show(`Sent to ${chain.steps[0]!.name}.`);
+    navigate("me", "ask", `ask-${state.nextAsk}`);
+  };
+  const facts: [string, string][] = [["Name", rec.name],
+    ["Employee number", rec.number], ["Job title", rec.jobTitle],
+    ["Grade", rec.grade], ["Site", choices.site ?? data.it.sites[0]!]];
+  return (
+    <div className={s.page}>
+      <PageHead title={tpl.name} lede={tpl.summary}
+        back={{ label: "Request something", href: LIST }} />
+      <div className={s.split}>
+        <div className={s.form}>
+          <section className={s.form} aria-labelledby="it-you">
+            <h2 id="it-you" className={s.sectionTitle}>About you</h2>
+            <p className={s.muted}>From your record. Ask HR to change
+              anything that is wrong.</p>
+            <dl className={s.facts}>
+              {facts.slice(0, 4).map(([k, v]) => (
+                <div key={k} className={s.factRow}>
+                  <dt>{k}</dt><dd>{v}</dd></div>))}
+            </dl>
+          </section>
+          <section className={s.form} aria-labelledby="it-choose">
+            <h2 id="it-choose" className={s.sectionTitle}>Choose</h2>
+            {tpl.signing === "it-equipment" && (
+              <p className={s.muted}>Picked for you: {start.why} Change
+                anything you like.</p>)}
+            {tpl.signing === "it-replace" && mine.some((a) => a.old) && (
+              <p className={s.muted}>Your {mine.find((a) => a.old)!
+                .model.name.toLowerCase()} is{" "}
+              {Math.floor(mine.find((a) => a.old)!.years)} years old, so
+              it is picked for replacement.</p>)}
+            {tpl.fields.map((f) => (
+              <label key={f} className={t.field}>
+                {data.signing.fieldText[f]}
+                <select value={choices[f] ?? ""} onChange={(e) =>
+                  pick(f, e.target.value)}>
+                  {opts(f).map((o) => (
+                    <option key={o} value={o}>{label(f, o)}</option>))}
+                </select>
+              </label>
+            ))}
+            <label className={t.field}>
+              {data.signing.fieldText["note"]}
+              <textarea value={note} rows={2} maxLength={120}
+                onChange={(e) => setNote(e.target.value)} />
+            </label>
+          </section>
+          <section className={s.form} aria-labelledby="it-route">
+            <h2 id="it-route" className={s.sectionTitle}>Who signs</h2>
+            {klass !== null && (
+              <p className={s.muted}>Cost: {data.it.classText[klass]}.
+                {(state.role === "hr" || state.role === "gm") && (
+                  <>{" "}About <Money value={fils(cost)} size="sm" />.</>)}
+                {" "}Your line manager signs above class A; IT then
+                fulfils. Nothing is ordered until the sign-offs are done.
+              </p>)}
+            <p className={s.route}>{routeText(data, chain,
+              tpl.turnaroundDays)}</p>
+            <ChainSteps chain={chain.steps} current={1} />
+            {chain.warnings.map((w) => (
+              <p key={w} className={s.warn}>{w}</p>))}
+          </section>
+          <div className={s.actions}>
+            <button type="button" className={`${b.btn} ${b.primary}`}
+              disabled={chain.steps.length === 0} onClick={send}>
+              Send to {chain.steps[0]?.name ?? "IT"}</button>
+            <a className={`${b.btn} ${b.quiet}`} href={LIST}>Cancel</a>
+          </div>
+        </div>
+        <section aria-label="Summary" className={s.form}>
+          <h2 className={s.sectionTitle}>What IT will see</h2>
+          <p>{tpl.name}: {choices.model ?? choices.target ??
+            choices.kind ?? choices.topic ?? ""}.</p>
+          <p className={s.muted}>{choices.urgency}
+            {choices.needed === undefined || choices.needed === "" ? ""
+              : `, needed by ${longDate(choices.needed)}`}
+            {choices.site === undefined ? "" : `, deliver to ${
+              choices.site}`}.</p>
+        </section>
+      </div>
+      <PageFoot />
+    </div>
+  );
+}

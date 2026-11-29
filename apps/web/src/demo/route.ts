@@ -10,7 +10,7 @@ import type { Section } from "./state";
  * section shows a small "This page does not exist" page.
  */
 export const SECTIONS: readonly Section[] = ["home", "pay-run", "people",
-  "time-off", "reports", "setup", "s", "me", "item", "messages"];
+  "time-off", "reports", "setup", "s", "me", "item", "messages", "it"];
 
 export interface Route {
   section: Section;

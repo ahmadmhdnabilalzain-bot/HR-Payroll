@@ -3,6 +3,17 @@ import { AS_OF } from "./calendar";
 import { managerIdFor, jobTitleText, shortDateText } from "./wp3";
 import type { DemoCompany, DemoEmployee } from "./types";
 import { EXPENSE_LIMIT } from "./wp9";
+import {
+  IT_FIELD_TEXT,
+  IT_ITEM_OWNERS,
+  IT_TEMPLATES,
+  IT_WHO_SIGNS,
+  itCheckSteps,
+  itConditionText,
+  itOptions,
+  type ItField,
+  type ItRequestType,
+} from "./wpg-it";
 
 /**
  * Who signs what (owner's verdict, items 10, 11 and 11b): every request
@@ -42,14 +53,14 @@ export const NO_PAY_ROLES: readonly SignRole[] = ["line-manager", "it",
 
 export type RequestTypeId = "salary-certificate" | "employment-proof" |
   "bank-letter" | "visa-letter" | "noc" | "experience" | "address-proof" |
-  "access" | "leave" | "expense" | "hiring";
+  "access" | "leave" | "expense" | "hiring" | ItRequestType;
 
 export type RequestGroup = "letters" | "access" | "time" | "money" |
-  "hiring";
+  "hiring" | "it";
 
 export const REQUEST_GROUP_TEXT: Record<RequestGroup, string> = {
   letters: "Letters", access: "Access and roles", time: "Time off",
-  money: "Money", hiring: "Hiring" };
+  money: "Money", hiring: "Hiring", it: "IT and equipment" };
 
 export interface SignStepRule {
   role: SignRole;
@@ -114,6 +125,7 @@ export const WHO_SIGNS: readonly WhoSignsRow[] = [
   { type: "hiring", label: "Hiring request", group: "hiring",
     owner: "hr", informed: ["gm"], slaDays: 4,
     verb: "sign off", steps: [st("hr", 2), st("gm", 2)] },
+  ...IT_WHO_SIGNS,
 ];
 
 /**
@@ -138,6 +150,7 @@ export const ITEM_OWNERS: readonly ItemOwner[] = [
     informed: ["line-manager"], slaDays: 3 },
   { item: "pay-run", label: "Monthly pay run", owner: "hr",
     informed: ["gm"], slaDays: 2 },
+  ...IT_ITEM_OWNERS,
 ];
 
 export const whoSignsRow = (type: RequestTypeId): WhoSignsRow => {
@@ -250,7 +263,8 @@ export function resolveChain(c: DemoCompany, type: RequestTypeId,
       delegateName: d === null ? null : nameOf(c, d),
       turnaroundDays: r.turnaroundDays, standIn,
       condition: r.onlyAbove === null || opts.amount !== undefined ? null
-        : `only above ${formatAed(r.onlyAbove)}` });
+        : itConditionText(type, r.onlyAbove) ??
+          `only above ${formatAed(r.onlyAbove)}` });
   }
   if (out.length === 0) warnings.push("Nobody can sign this request.");
   return { type, steps: out, warnings,
@@ -292,7 +306,7 @@ export function checkSteps(type: RequestTypeId,
   if (type === "expense" && steps[0]?.role !== "line-manager") {
     return "An expense claim starts with the line manager.";
   }
-  return null;
+  return itCheckSteps(type, steps);
 }
 
 /* ---------------------------------------------------------------- *
@@ -340,11 +354,12 @@ export const ACCESS_LEVELS: readonly string[] = [
 ];
 
 export type AskField = "purpose" | "embassy" | "bank" | "addressee" |
-  "system" | "level";
+  "system" | "level" | ItField;
 
 export const ASK_FIELD_TEXT: Record<AskField, string> = {
   purpose: "What it is for", embassy: "Embassy", bank: "Bank",
-  addressee: "Addressed to", system: "System", level: "Access needed" };
+  addressee: "Addressed to", system: "System", level: "Access needed",
+  ...IT_FIELD_TEXT };
 
 export const PURPOSES: Record<string, readonly string[]> = {
   "salary-certificate": ["Personal loan", "Credit card",
@@ -374,6 +389,7 @@ export function optionsFor(field: AskField, type: string): string[] {
     case "system": return [...ACCESS_SYSTEMS];
     case "level": return [...ACCESS_LEVELS];
     case "purpose": return [...(PURPOSES[type] ?? PURPOSES["noc"]!)];
+    default: return itOptions(field, type);
   }
 }
 
@@ -523,6 +539,7 @@ export const REQUEST_TEMPLATES: readonly RequestTemplate[] = [
     ["system", "level", "purpose"],
     "{employee name}, {job title}, asks for this access for: " +
     "{purpose}."),
+  ...IT_TEMPLATES,
 ];
 
 export type Segment = { kind: "text"; text: string } |

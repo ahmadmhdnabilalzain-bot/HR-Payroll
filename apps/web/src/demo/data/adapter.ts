@@ -28,6 +28,7 @@ import { adaptVerify } from "./verify";
 import { adaptExpiry } from "./expiry";
 import { adaptPolicies } from "./policies";
 import { adaptSigning } from "./signing";
+import { adaptIt } from "./it";
 import { adaptGrades } from "./grades";
 import { adaptMessages } from "./messages";
 import { adaptEsign } from "./esign";
@@ -157,6 +158,7 @@ export function adapt(c: DemoCompany): DemoData {
     hiring: adaptHiring(c, people.personas().managerId),
     policies: adaptPolicies(),
     signing: adaptSigning(c),
+    it: adaptIt(c),
     board: adaptBoard(c),
     grades: adaptGrades(c),
     messages: adaptMessages(c),

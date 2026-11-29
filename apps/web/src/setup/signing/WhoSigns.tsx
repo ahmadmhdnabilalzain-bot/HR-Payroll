@@ -24,7 +24,8 @@ const LIST = hrefOf("setup", "who-signs");
  * and hiring keep their own routing for now (the table holds them for the
  * item pages' owner and informed columns). */
 const routed = (r: { group: string }): boolean =>
-  r.group === "letters" || r.group === "access" || r.group === "money";
+  r.group === "letters" || r.group === "access" || r.group === "money" ||
+  r.group === "it";
 
 /** Holders behind a role, named (the line manager differs per person). */
 function holderText(d: ReturnType<typeof useDemo>["data"], role: SignRole,
@@ -65,7 +66,9 @@ function WhoSignsList() {
         { key: "s", label: "Signed by, in order", render: (r) =>
           stepsFor(data, state, r.type).map((x) => `${roleText[x.role]} (${
             holderText(data, x.role, sample)})${x.onlyAbove === null ? ""
-            : mask(`, only above ${formatAed(x.onlyAbove)}`)}`)
+            : r.type.startsWith("it-") ? `, only above class ${
+              x.onlyAbove >= data.it.limits.B ? "B" : "A"}`
+              : mask(`, only above ${formatAed(x.onlyAbove)}`)}`)
           .join(", then ") },
         { key: "o", label: "Owner", render: (r) => roleText[r.owner] },
         { key: "i", label: "Kept informed", render: (r) =>
@@ -140,6 +143,18 @@ function WhoSignsEdit(p: { type: RequestTypeId }) {
                   {roleText[data.signing.delegateOf[x.role]]
                     .toLowerCase()}</small>
               </label>
+              {p.type.startsWith("it-") && i < steps.length - 1 && (
+                <label className={t.field}>Signs when the cost is
+                  <select disabled={!gm} value={x.onlyAbove === null
+                    ? "none" : x.onlyAbove >= data.it.limits.B ? "B"
+                      : "A"} onChange={(e) => set(i, { onlyAbove:
+                      e.target.value === "none" ? null
+                        : data.it.limits[e.target.value as "A" | "B"] })}>
+                    <option value="none">Always</option>
+                    <option value="A">Above class A</option>
+                    <option value="B">Above class B</option>
+                  </select>
+                </label>)}
               <label className={t.field}>Days
                 <select value={String(x.turnaroundDays)} disabled={!gm}
                   onChange={(e) => set(i, { turnaroundDays:
