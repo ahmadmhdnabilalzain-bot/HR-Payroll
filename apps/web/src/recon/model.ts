@@ -8,7 +8,8 @@ import type {
   Resolution,
 } from "../demo/data/recon-types";
 import { resKey, type Who } from "../demo/recon-state";
-import { useDemo, type DemoState, type Role } from "../demo/state";
+import { useDemo, type DemoState } from "../demo/state";
+import { asSeat, worksRecon, type Viewer } from "../nav/seats";
 
 /** The period the pay run is on; the closed month is September. */
 export const CURRENT: ReconPeriod = "2026-10";
@@ -38,13 +39,20 @@ export function statusWord(s: ReconStatus, open: number): string {
   }
 }
 
-/** HR prepares; the General manager signs off. Never the chairman. */
-export const mayPrepare = (s: Pick<DemoState, "role" | "readOnly">)
-  : boolean => s.role === "hr" && !s.readOnly;
+/** HR prepares (so do the finance seats); the General manager signs
+ * off. Never the chairman. */
+export const mayPrepare = (s: Pick<DemoState, "role" | "readOnly" |
+  "seatGrants">)
+  : boolean => (s.role === "hr" || worksRecon(s.seatGrants)) &&
+    !s.readOnly;
 export const maySign = (s: Pick<DemoState, "role" | "readOnly">)
   : boolean => s.role === "gm" && !s.readOnly;
 /** IT sees no one's pay, so no reconciliation. */
-export const maySee = (role: Role): boolean => role === "hr" || role === "gm";
+export const maySee = (who: Viewer): boolean => {
+  const seat = asSeat(who);
+  return seat.role === "hr" || seat.role === "gm" ||
+    worksRecon(seat.grants);
+};
 
 /** The resolutions of one period, by exception id. */
 export function resolutionsOf(s: DemoState, p: ReconPeriod)

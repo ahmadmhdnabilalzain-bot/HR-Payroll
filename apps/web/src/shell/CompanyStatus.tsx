@@ -10,6 +10,8 @@ import { formatDayMonth } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { okrBoard } from "../okr/summary";
 import { budgetRows } from "../people/hiring/model";
+import { expiryCounts, governmentLetterCounts } from "../people/expiry/model";
+import { complianceRows } from "../people/papers/model";
 import { useReportsSource } from "../reports/load";
 import { todayRows } from "../time/Today";
 import b from "../ui/button.module.css";
@@ -92,7 +94,43 @@ function Board() {
   const gm = decisionsFor(data, { ...state, role: "gm" }).length;
   const trail = reports.auditWith(state.auditAdded);
   const chain = state.auditCheck ?? trail.verify(null);
+  const papers = expiryCounts(data);
+  const gov = governmentLetterCounts(data, state);
+  const attention = complianceRows(data, state).filter((r) =>
+    r.attention).length;
+  const heldN = data.heldIds().length;
+  const held = `${String(heldN)} ${heldN === 1 ? "person" : "people"}`;
+  const probation = data.people.people().filter((p) =>
+    p.status === "probation").length;
+  const areas: { name: string; lead: string; line: string }[] = [
+    { name: "Pay run", lead: PHASE[runPhase(data, state)],
+      line: `Payday ${formatDayMonth(cal.payday, lang)}; ` +
+        `${held} held back.` },
+    { name: "People", lead: `${String(heads.headcount)} on the payroll`,
+      line: `${String(heads.uaeNationals)} UAE nationals; ` +
+        `${String(probation)} on probation.` },
+    { name: "Time and attendance", lead: `${String(inToday)} in today`,
+      line: `${String(late)} late, ${String(absent)} absent or not ` +
+        "clocked in." },
+    { name: "Hiring", lead: `${String(openPos)} open positions`,
+      line: `${String(totals.positions)} budgeted positions.` },
+    { name: "Goals and performance", lead: `${String(atRisk)} at risk`,
+      line: `Of ${String(goals.length)} goals and KPIs.` },
+    { name: "Papers and expiries", lead: `${String(papers.total)} end ` +
+      "within 90 days or have ended",
+    line: `${String(papers.byBucket.expired)} expired; ` +
+      `${String(gov.open)} government letters open.` },
+    { name: "Compliance", lead: `${String(attention)} areas to check`,
+      line: "From the compliance board; HR owns the follow-up." },
+    { name: "Decisions", lead: `${String(gm)} open for the General ` +
+      "manager", line: "Decided by the General manager, not here." },
+    { name: "Audit and controls", lead: `${String(trail.rows.length)} ` +
+      "audit entries",
+    line: chain.ok ? "The chain checks out."
+      : `Chain broken at entry ${String(chain.brokenAt)}.` },
+  ];
   return (
+    <>
     <ul className={s.grid}>
       <Tile i={0} label="Pay run" value={PHASE[runPhase(data, state)]}
         sub={`Payday ${formatDayMonth(cal.payday, lang)}`} />
@@ -121,5 +159,18 @@ function Board() {
         sub={chain.ok ? "Entries; the chain checks out"
           : `Entries; chain broken at entry ${String(chain.brokenAt)}`} />
     </ul>
+    <h2 className={s.head}>By area</h2>
+    <p className={s.headLede}>The same figures, read area by area. Each is a
+      view: nothing here can be changed or opened from this sign-in.</p>
+    <ul className={s.grid} aria-label="Areas">
+      {areas.map((a) => (
+        <li key={a.name} className={s.area}>
+          <h3>{a.name}</h3>
+          <p className={s.lead}>{a.lead}</p>
+          <p>{a.line}</p>
+        </li>
+      ))}
+    </ul>
+    </>
   );
 }

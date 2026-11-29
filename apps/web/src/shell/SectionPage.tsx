@@ -1,3 +1,4 @@
+import { seatOf } from "../nav/seats";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { barFor, WORD } from "../nav/registry";
@@ -20,10 +21,10 @@ export function SectionPage(p: ViewProps) {
   const { t } = useLocale();
   const { state } = useDemo();
   const id = IDS.find((x) => x === p.rest[0]);
-  const words = id === undefined ? barFor(state.role).slice(4) : [id];
+  const words = id === undefined ? barFor(seatOf(state)).slice(4) : [id];
   // More shows the places the role uses most; "More areas" (`#/s/all`)
   // lists every area, grouped, as before.
-  const more = phoneMore(state.role);
+  const more = phoneMore(seatOf(state));
   if (id === undefined && p.rest[0] !== "all" && more.top.length > 0) {
     return (
       <div className={s.page}>

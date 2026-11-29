@@ -18,6 +18,8 @@ import type {
 import { hrefOf } from "../../demo/route";
 import { itemHref as itemPageHref } from "../../item/href";
 import type { DemoState, Role } from "../../demo/state";
+import { asSeat, seatOf, seesAllPapers, worksPapers, type Viewer }
+  from "../../nav/seats";
 import { personFor } from "../../demo/time-off";
 import { letterRows, requestIsOpen, requestRows } from "../papers/model";
 import { LETTER_KIND } from "../papers/words";
@@ -38,7 +40,11 @@ import {
 // Who --------------------------------------------------------------
 
 /** HR works these lists; the GM sees one line ("HR is handling: N"). */
-export const isHr = (role: Role): boolean => role === "hr";
+export const isHr = (who: Viewer): boolean =>
+  asSeat(who).role === "hr" || worksPapers(asSeat(who).grants);
+/** Reads every row (not only their own) but works none of them. */
+export const seesAll = (who: Viewer): boolean => isHr(who) ||
+  asSeat(who).role === "gm" || seesAllPapers(asSeat(who).grants);
 export const isGm = (role: Role): boolean => role === "gm";
 
 /** The HR people a letter or a renewal can be handed to. */
@@ -132,7 +138,7 @@ export function expiryFeed(d: DemoData, s: DemoState): ExpiryView[] {
 /** The rows a role may see: HR and the GM all, anyone else their own. */
 export function expiryFor(d: DemoData, s: DemoState): ExpiryView[] {
   const all = expiryFeed(d, s);
-  if (s.role === "hr" || s.role === "gm") return all;
+  if (seesAll(seatOf(s))) return all;
   const me = personFor(d, s.role);
   return all.filter((r) => r.employeeId === me);
 }

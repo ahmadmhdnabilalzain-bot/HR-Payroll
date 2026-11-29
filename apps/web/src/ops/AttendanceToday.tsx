@@ -15,6 +15,7 @@ import {
 } from "./model";
 import { hrefIfOpen, PresenceStatus, PRESENCE, Strip } from "./parts";
 import s from "./ops.module.css";
+import { seatOf } from "../nav/seats";
 
 const ORDER: Presence[] = ["present", "late", "absent", "leave", "remote",
   "not-yet"];
@@ -87,7 +88,7 @@ export function AttendanceToday() {
               {exc.map((x) => {
                 const href = x.item !== undefined
                   ? itemHref("clock-alert", x.item)
-                  : hrefIfOpen(state.role, "time-off", ...x.page);
+                  : hrefIfOpen(seatOf(state), "time-off", ...x.page);
                 const name = x.employeeId === null ? "A badge no one owns"
                   : who.name(x.employeeId);
                 return (

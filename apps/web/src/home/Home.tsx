@@ -16,6 +16,7 @@ import { ManagerHome } from "./ManagerHome";
 import { PayRunHero } from "./PayRunHero";
 import { NetTrend } from "./NetTrend";
 import { PeopleStrip } from "./PeopleStrip";
+import { SeatBoards } from "./seat/SeatBoards";
 import { Setup } from "./Setup";
 import { usePhone } from "./usePhone";
 import { WaitingList } from "./WaitingList";
@@ -45,8 +46,12 @@ export function Home(p: Partial<ViewProps>) {
     return id === undefined ? <NoticesPage /> : <NoticePage id={id} />;
   }
   if (page === "sign") return <AccessToSign />;
-  if (state.role === "employee") return <EmployeeHome />;
-  if (state.role === "manager") return <ManagerHome />;
+  if (state.role === "employee") {
+    return <EmployeeHome above={<SeatBoards />} />;
+  }
+  if (state.role === "manager") {
+    return <ManagerHome above={<SeatBoards />} />;
+  }
   if (state.role === "it") return <ItHome />;
   return (
     <div className={s.page}>

@@ -8,7 +8,9 @@ import {
   type ReactNode,
 } from "react";
 import type { DemoData, DemoSource } from "./data/types";
+import { seatHolders } from "./seats";
 import { otherStaff, readSignedIn, withMe } from "./sign-in";
+import type { GrantId } from "../nav/seats";
 import {
   CLOCK_INITIAL,
   reduceClock,
@@ -314,6 +316,8 @@ export interface DemoState
   signedIn: boolean;
   /** One of the other staff, signed in as the employee; else null. */
   meId: string | null;
+  /** Grants held on the seat (nav/seats.ts); none for the personas. */
+  seatGrants: readonly GrantId[];
   /** The chairman's read-only board (demo/sign-in.ts CHAIRMAN). */
   readOnly: boolean;
   hideAmounts: boolean;
@@ -334,7 +338,7 @@ export interface DemoState
 export type Action =
   | { type: "role"; role: Role }
   | { type: "sign-in"; role: Role; meId: string | null;
-    readOnly?: boolean }
+    readOnly?: boolean; grants?: readonly GrantId[] }
   | { type: "sign-out" }
   | { type: "toggle-amounts" }
   | { type: "iban"; employeeId: string; value: string }
@@ -396,7 +400,7 @@ export type Action =
   | { type: "notes-unread"; ids: string[] };
 
 export const INITIAL: DemoState = {
-  role: "hr", signedIn: false, meId: null, readOnly: false,
+  role: "hr", signedIn: false, meId: null, seatGrants: [], readOnly: false,
   hideAmounts: false, ibans: {},
   resolved: {}, decided: {},
   focusIssue: null, sourcesOpen: false, ...LEAVE_INITIAL, ...RULES_INITIAL,
@@ -446,10 +450,11 @@ function without<T>(r: Record<string, T>, key: string): Record<string, T> {
 export function reduce(s: DemoState, a: Action): DemoState {
   switch (a.type) {
     case "role":
-      return { ...s, role: a.role, meId: null, readOnly: false,
-        eidShown: null };
+      return { ...s, role: a.role, meId: null, seatGrants: [],
+        readOnly: false, eidShown: null };
     case "sign-in": return { ...s, role: a.role, meId: a.meId,
-      readOnly: a.readOnly === true, signedIn: true, eidShown: null };
+      seatGrants: a.grants ?? [], readOnly: a.readOnly === true,
+      signedIn: true, eidShown: null };
     case "sign-out":
       return { ...s, signedIn: false, readOnly: false, eidShown: null };
     case "toggle-amounts": return { ...s, hideAmounts: !s.hideAmounts };
@@ -741,9 +746,11 @@ export interface Demo {
 
 /** A browser that signed in before starts signed in (sign-in.ts). */
 function signedInAtLoad(s: DemoState, src: DemoSource): DemoState {
-  const who = readSignedIn(otherStaff(src.at({})));
+  const d = src.at({});
+  const who = readSignedIn(otherStaff(d), seatHolders(d));
   return who === null ? s : { ...s, role: who.role, meId: who.meId,
-    readOnly: who.readOnly === true, signedIn: true };
+    seatGrants: who.grants ?? [], readOnly: who.readOnly === true,
+    signedIn: true };
 }
 
 const DemoContext = createContext<Demo | null>(null);
@@ -753,8 +760,9 @@ export function DemoProvider(p: { source: DemoSource;
   children: ReactNode }) {
   const [state, rawDispatch] = useReducer(reduce, INITIAL,
     (s0) => signedInAtLoad(s0, p.source));
-  const data = useMemo(() => withMe(p.source.at(state.ibans), state.meId),
-    [p.source, state.ibans, state.meId]);
+  const data = useMemo(() => withMe(p.source.at(state.ibans), state.meId,
+    state.role === "manager"), [p.source, state.ibans, state.meId,
+    state.role]);
   const latest = useRef({ state, data });
   latest.current = { state, data };
   /** Every action that matters also adds one entry to the audit trail

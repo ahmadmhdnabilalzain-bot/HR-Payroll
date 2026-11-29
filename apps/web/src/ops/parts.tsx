@@ -11,6 +11,7 @@ import { dayText } from "../people/words";
 import { Status } from "../time/shared";
 import type { Presence, TaskView } from "./model";
 import s from "./ops.module.css";
+import type { Viewer } from "../nav/seats";
 
 /**
  * A link to one item (a task here). SEAM: the shared <ItemLink> from
@@ -72,14 +73,14 @@ export function ShiftPill(p: { cell: ScheduleCellRow; swap?: boolean }) {
 }
 
 /** The href when the role may open it, else null (never a dead end). */
-export function hrefIfOpen(role: DemoState["role"], section: Section,
+export function hrefIfOpen(role: Viewer, section: Section,
   ...rest: string[]): string | null {
   return mayOpen(role, { section, rest }) ? hrefOf(section, ...rest)
     : null;
 }
 
 /** Where a task's link goes: a goal's page, else nowhere. */
-export function linkHref(role: DemoState["role"], l: { type: string;
+export function linkHref(role: Viewer, l: { type: string;
   id: string } | null): string | null {
   if (l === null) return null;
   const t = l.type as TaskLinkType;

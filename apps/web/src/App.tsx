@@ -18,6 +18,7 @@ import { VIEWS } from "./views";
 import { markOpeningSeen, opensAtFirstLoad, useWelcome }
   from "./welcome/route";
 import s from "./App.module.css";
+import { seatOf } from "./nav/seats";
 
 /** The opening's chunk did not load: go straight to the product. */
 function NoOpening(p: { onDone: (() => void) | undefined }) {
@@ -86,7 +87,7 @@ export function App() {
     if (!welcome && import.meta.env.MODE !== "test") startPrefetch();
   }, [welcome]);
   /* The one route guard: a deep link the role may not open. */
-  const allowed = mayOpen(state.role, route);
+  const allowed = mayOpen(seatOf(state), route);
   const shown = route.section;
   const [palette, setPalette] = useState(false);
   const open = useCallback(() => setPalette(true), []);

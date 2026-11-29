@@ -1,3 +1,4 @@
+import { seatOf } from "../../nav/seats";
 import { useState } from "react";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
@@ -25,6 +26,7 @@ import {
   governmentLetters,
   hrHandling,
   hrPeople,
+  isHr,
   itemHref,
   type GovView,
 } from "./model";
@@ -132,7 +134,7 @@ export function GovLetterRecord(p: { id: string }) {
   const l = governmentLetters(data, state).find((x) => x.id === p.id);
   const [comment, setComment] = useState("");
   const [reply, setReply] = useState<string | null>(null);
-  if (l === undefined || state.role !== "hr") {
+  if (l === undefined || !isHr(seatOf(state))) {
     return <NotFound what="letter" back="Government letters" href={LIST} />;
   }
   const me = personFor(data, state.role);

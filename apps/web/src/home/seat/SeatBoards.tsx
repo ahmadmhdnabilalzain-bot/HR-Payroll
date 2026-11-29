@@ -1,0 +1,85 @@
+import { Suspense } from "react";
+import { hrefOf, parseHash } from "../../demo/route";
+import { useDemo } from "../../demo/state";
+import { mayOpen } from "../../nav/registry";
+import { grantOf, seatOf, type GrantId } from "../../nav/seats";
+import { useReportsSource } from "../../reports/load";
+import { Board } from "../board/Board";
+import { seatAreas, seatBoards } from "./model";
+import s from "./seat.module.css";
+
+/** The audit trail's size and whether its chain checks out. */
+function AuditLine() {
+  const { state } = useDemo();
+  const reports = useReportsSource();
+  const trail = reports.auditWith(state.auditAdded);
+  const chain = state.auditCheck ?? trail.verify(null);
+  const open = mayOpen(seatOf(state), { section: "reports",
+    rest: ["audit"] });
+  return (
+    <p className={s.line}>
+      {open ? <a href={hrefOf("reports", "audit")}>Audit trail</a>
+        : "Audit trail"}
+      {`: ${String(trail.rows.length)} entries; ` +
+        (chain.ok ? "the chain checks out"
+          : `chain broken at entry ${String(chain.brokenAt)}`)}
+    </p>
+  );
+}
+
+function Opens(p: { grant: GrantId }) {
+  const { data, state } = useDemo();
+  const g = grantOf(p.grant);
+  const areas = seatAreas(data, state, p.grant);
+  return (
+    <section className={s.opens} aria-label={`${g.label.en}: what it opens`}>
+      <h3 className={s.opensHead}>What this seat opens</h3>
+      <p className={s.meta}>{g.job}</p>
+      {areas.length === 0 ? (
+        <p className={s.meta}>No page of its own in this company yet.</p>
+      ) : (
+        <ul className={s.areas}>
+          {areas.map((a) => (
+            <li key={a.id}><a href={a.href}>{a.label}</a></li>
+          ))}
+        </ul>
+      )}
+      <p className={s.meta}>
+        {`Data: ${g.data.join(", ")}. ` +
+          (g.pay === "none" ? "No pay." : "Company totals, never one " +
+            "person's salary.")}
+      </p>
+    </section>
+  );
+}
+
+/**
+ * Above the person's own pay day and leave: one board per seat held.
+ * A tile's link that the seat cannot open is dropped (never a dead end).
+ */
+export function SeatBoards() {
+  const { data, state } = useDemo();
+  if (state.seatGrants.length === 0) return null;
+  const seat = seatOf(state);
+  const open = (h: string | null | undefined): string | null =>
+    h != null && mayOpen(seat, parseHash(h)) ? h : null;
+  return (
+    <div className={s.wrap}>
+      {seatBoards(data, state).map((b) => (
+        <div key={b.grant} className={s.seat}>
+          {b.tiles.length > 0 && (
+            <Board id={`seat-${b.grant}`} title={b.title}
+              tiles={b.tiles.map((t) => ({ ...t, href: open(t.href),
+                worstHref: open(t.worstHref) }))} />
+          )}
+          {b.tiles.length === 0 && <h2 className={s.title}>{b.title}</h2>}
+          {(b.grant === "compliance_officer" ||
+            b.grant === "auditor_readonly") && (
+            <Suspense fallback={null}><AuditLine /></Suspense>
+          )}
+          <Opens grant={b.grant} />
+        </div>
+      ))}
+    </div>
+  );
+}

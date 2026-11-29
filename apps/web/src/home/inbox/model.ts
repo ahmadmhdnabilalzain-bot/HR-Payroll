@@ -26,6 +26,7 @@ import {
   assignedNotes,
   swapNotes,
 } from "../../tasks/model";
+import { seatOf } from "../../nav/seats";
 
 /**
  * The inbox (WP10): the data's tasks and notifications with the demo's
@@ -72,7 +73,7 @@ const hrefOfRoute = (r: AreaRoute): string =>
 
 /** The area's own link when it is reachable for the role, else null. */
 export function areaHref(c: NavCtx, id: string): string | null {
-  const a = areasFor(c.state.role).find((x) => x.id === id);
+  const a = areasFor(seatOf(c.state)).find((x) => x.id === id);
   return a === undefined ? null : hrefOfRoute(routeOf(a, c));
 }
 
@@ -83,7 +84,8 @@ export function areaHref(c: NavCtx, id: string): string | null {
  */
 export function targetHref(target: string, c: NavCtx): string | null {
   const [head = "", ...rest] = target.split("/");
-  const staff = c.state.role === "manager" || c.state.role === "employee";
+  const staff = (c.state.role === "manager" ||
+    c.state.role === "employee") && c.state.seatGrants.length === 0;
   if (head === "approvals") {
     const a = approvalItems(c.data, c.state).find((x) => x.id === rest[0]);
     if (a?.kind === "pay-run") return areaHref(c, "pay.approve");
@@ -108,7 +110,7 @@ export function targetHref(target: string, c: NavCtx): string | null {
   const section = PREFIX[head];
   if (section === undefined) return null;
   const want = [section, ...rest].join("/");
-  const hit = areasFor(c.state.role).map((a) => routeOf(a, c))
+  const hit = areasFor(seatOf(c.state)).map((a) => routeOf(a, c))
     .filter((r) => want === keyOf(r) || want.startsWith(`${keyOf(r)}/`))
     .sort((a, b) => keyOf(b).length - keyOf(a).length)[0];
   return hit === undefined ? null : hrefOfRoute(hit);

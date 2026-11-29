@@ -4,6 +4,7 @@ import type { IconName } from "../ui/Icon";
 import { VIEWS } from "../views";
 import { ALL_AREAS } from "./areas";
 import { GROUPS } from "./groups";
+import { asSeat, grantsOpen, type GrantId, type Viewer } from "./seats";
 import type { Area, AreaRoute, Group, NavCtx, SectionId } from "./types";
 
 /** The bar per role (navigation map, section 1): fixed for a session. */
@@ -21,10 +22,16 @@ const BAR: Record<Role, readonly SectionId[]> = {
  * area marked `noIt` (it shows people's pay or records). People and
  * Reports areas must name "it" themselves (no company pay).
  */
-export function roleAllows(a: Area, role: Role): boolean {
+export function roleAllows(a: Area, who: Viewer): boolean {
+  const seat = asSeat(who);
+  // A read-only seat (the chairman) reaches only what its grants list.
+  if (seat.readOnly === true) return grantsOpen(seat.grants, a.id);
+  const role = seat.role;
   if (a.roles === undefined || a.roles.includes(role)) return true;
-  return role === "it" && a.section === "setup" && a.noIt !== true &&
-    a.roles.includes("hr");
+  if (role === "it" && a.section === "setup" && a.noIt !== true &&
+    a.roles.includes("hr")) return true;
+  // The seat's grants (nav/seats.ts) open areas by id.
+  return grantsOpen(seat.grants, a.id);
 }
 
 const keyOf = (r: AreaRoute): string[] => [r.section, ...(r.rest ?? [])];
@@ -48,7 +55,7 @@ const UNLISTED: Partial<Record<Section, string>> = {
  * front (`#/people`) does not match deeper paths. Per-viewer routes
  * ("my payslip") are left to the view, which checks the person.
  */
-export function mayOpen(role: Role, r: AreaRoute): boolean {
+export function mayOpen(role: Viewer, r: AreaRoute): boolean {
   const path = keyOf(r);
   let best: Area[] = [];
   let len = 0;
@@ -68,6 +75,30 @@ export function mayOpen(role: Role, r: AreaRoute): boolean {
   return a !== undefined && roleAllows(a, role);
 }
 
+/**
+ * True when one of the grants opens this path (the longest area route
+ * that starts it, as `mayOpen` finds it). Screens that check the role
+ * themselves let a grant in through this: the registry has already
+ * vetted the path, the screen only keeps its role-specific content.
+ */
+export function grantOpens(grants: readonly GrantId[], r: AreaRoute)
+  : boolean {
+  if (grants.length === 0) return false;
+  const path = keyOf(r);
+  let best: Area[] = [];
+  let len = 0;
+  for (const a of ALL_AREAS) {
+    if (a.status !== "live" || typeof a.route === "function") continue;
+    const k = keyOf(a.route);
+    if (k.length < 2 || k.length > path.length || k.length < len) continue;
+    if (!k.every((x, i) => path[i] === x)) continue;
+    if (k.length > len) best = [];
+    len = k.length;
+    best.push(a);
+  }
+  return best.some((a) => grantsOpen(grants, a.id));
+}
+
 export const WORD: Record<SectionId, MessageKey> = {
   home: "shell.navHome", people: "shell.navPeople", time: "shell.navTime",
   pay: "shell.navPay", reports: "shell.navReports", setup: "shell.navSetup",
@@ -84,14 +115,14 @@ export function routeOf(a: Area, c: NavCtx): AreaRoute {
 }
 
 /** Live, allowed for the role, and its route has a view: no dead ends. */
-export function isReachable(a: Area, role: Role): boolean {
+export function isReachable(a: Area, role: Viewer): boolean {
   if (a.status !== "live") return false;
   if (!roleAllows(a, role)) return false;
   const section = typeof a.route === "function" ? null : a.route.section;
   return section === null || VIEWS[section] !== undefined;
 }
 
-export function areasFor(role: Role, section?: SectionId): Area[] {
+export function areasFor(role: Viewer, section?: SectionId): Area[] {
   return ALL_AREAS.filter((a) => isReachable(a, role) &&
     (section === undefined || a.section === section));
 }
@@ -102,21 +133,40 @@ export interface PanelGroup {
 }
 
 /** A section's groups in map order, each with its reachable areas. */
-export function panelOf(role: Role, section: SectionId): PanelGroup[] {
+export function panelOf(role: Viewer, section: SectionId)
+  : PanelGroup[] {
   const areas = areasFor(role, section);
   return GROUPS.filter((g) => g.section === section)
     .map((group) => ({ group, areas: areas.filter((a) =>
       a.group === group.id) })).filter((x) => x.areas.length > 0);
 }
 
-/** The bar words a role sees: Home, then words with a reachable area. */
-export function barFor(role: Role): SectionId[] {
-  return BAR[role].filter((s) => s === "home" ||
-    areasFor(role, s).length > 0);
+const WORD_ORDER: readonly SectionId[] = ["home", "people", "time", "pay",
+  "reports", "setup", "requests", "me"];
+
+/**
+ * The bar words a seat sees: Home, then words with a reachable area.
+ * A grant can open areas under a word the base role's bar leaves out
+ * (a finance officer's Reports); those words join in the usual order.
+ */
+export function barFor(role: Viewer): SectionId[] {
+  const seat = asSeat(role);
+  // No grants: the base role's bar, in its own order.
+  if (seat.grants.length === 0) {
+    return BAR[seat.role].filter((s) => s === "home" ||
+      areasFor(role, s).length > 0);
+  }
+  const words = new Set<SectionId>(seat.readOnly === true ? ["home"]
+    : BAR[seat.role]);
+  if (seat.grants.length > 0) {
+    for (const a of areasFor(role)) words.add(a.section);
+  }
+  return WORD_ORDER.filter((w) => words.has(w) && (w === "home" ||
+    areasFor(role, w).length > 0));
 }
 
 /** The word's own destination: its first area (map section 1). */
-export function firstRoute(role: Role, section: SectionId, c: NavCtx)
+export function firstRoute(role: Viewer, section: SectionId, c: NavCtx)
   : AreaRoute {
   const a = areasFor(role, section)[0];
   // Setup has its own first page: every area with its state.
@@ -125,7 +175,7 @@ export function firstRoute(role: Role, section: SectionId, c: NavCtx)
 }
 
 /** Which bar word a route belongs to, for "you are here". */
-export function wordOfRoute(role: Role, r: AreaRoute, c: NavCtx)
+export function wordOfRoute(role: Viewer, r: AreaRoute, c: NavCtx)
   : SectionId | null {
   if (r.section === "home") return "home";
   // The area whose route is the longest prefix of the path (a form

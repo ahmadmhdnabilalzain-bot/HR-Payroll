@@ -1,3 +1,4 @@
+import { seatOf } from "../nav/seats";
 import type { ReconPeriod } from "../demo/data/recon-types";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
@@ -61,7 +62,7 @@ function Overview(p: { period: ReconPeriod }) {
  */
 export function Recon(p: { rest: string[] }) {
   const { state } = useDemo();
-  if (!maySee(state.role)) return <Outside />;
+  if (!maySee(seatOf(state))) return <Outside />;
   const first = p.rest[1];
   const period = parsePeriod(first) ?? CURRENT;
   const id = parsePeriod(first) === null ? first : p.rest[2];

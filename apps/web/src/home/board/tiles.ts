@@ -36,7 +36,8 @@ export type TileStatus = "action" | "watch" | "ok";
 export type TileId = "today" | "documents" | "insurance" | "government" |
   "requests" | "letters" | "reviews" | "kpis" | "hiring" | "leave" |
   "moments" | "compliance" | "decisions" | "team" | "payrun" | "budget" |
-  "my-team" | "my-requests" | "my-reviews";
+  "my-team" | "my-requests" | "my-reviews" | "recon" | "claims" |
+  "close" | "pro-cases" | "regulated" | "branch";
 
 export interface Tile {
   id: TileId;

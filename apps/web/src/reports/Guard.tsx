@@ -1,3 +1,4 @@
+import { useGranted } from "../nav/useGranted";
 import type { ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
@@ -12,7 +13,8 @@ import s from "./Reports.module.css";
 export function Guard(p: { children: ReactNode; gmOnly?: boolean;
   itOk?: boolean }) {
   const { state } = useDemo();
-  const allowed = state.role === "gm" ||
+  const granted = useGranted();
+  const allowed = granted || state.role === "gm" ||
     (state.role === "hr" && p.gmOnly !== true) ||
     (state.role === "it" && p.itOk === true);
   if (allowed) return <>{p.children}</>;

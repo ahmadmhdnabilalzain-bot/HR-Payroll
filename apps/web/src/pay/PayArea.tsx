@@ -1,3 +1,4 @@
+import { useGranted } from "../nav/useGranted";
 import { Suspense, type ReactNode } from "react";
 import { useDemo } from "../demo/state";
 import { canOpenPayArea } from "./derive";
@@ -63,9 +64,10 @@ function screen(area: PayAreaId, id: string | undefined,
 export function PayArea(p: { rest: string[] }) {
   const { state } = useDemo();
   const [area, id] = p.rest;
+  const granted = useGranted();
   if (!isPayArea(area)) return null;
   return (
-    canOpenPayArea(state.role, area) ? (
+    canOpenPayArea(state.role, area) || granted ? (
       <Suspense fallback={<Loading />}>{screen(area, id, p.rest)}</Suspense>
     ) : <Outside />
   );

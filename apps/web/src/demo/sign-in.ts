@@ -1,4 +1,6 @@
+import type { GrantId } from "../nav/seats";
 import type { DemoData } from "./data/types";
+import { seatRole } from "./seats";
 import type { Role } from "./state";
 
 /**
@@ -26,6 +28,8 @@ export interface SignedIn {
   /** The chairman: the General manager's view, read only, as one
    * board (shell/CompanyStatus.tsx). No sixth role. */
   readOnly?: boolean;
+  /** Seat grants held on top of the role (nav/seats.ts). */
+  grants?: readonly GrantId[];
 }
 
 /** A fictional chairman, not on the payroll (matches no seeded name). */
@@ -47,12 +51,22 @@ export function otherStaff(d: DemoData): string[] {
     .slice(0, 3).map((x) => x.id);
 }
 
-/** The stored word as a sign-in, or null (unknown, or none). */
+/** The stored word as a sign-in, or null (unknown, or none). `seats`
+ * maps a person id to the grants they hold (demo/seats.ts). */
 export function parseSignedIn(v: string | null,
-  staff: readonly string[]): SignedIn | null {
+  staff: readonly string[],
+  seats: Readonly<Record<string, readonly GrantId[]>> = {})
+  : SignedIn | null {
   if (v === null || v === "") return null;
-  if (v === CHAIRMAN.word) return { role: "gm", meId: null, readOnly: true };
+  if (v === CHAIRMAN.word) {
+    return { role: "gm", meId: null, readOnly: true,
+      grants: ["chairman_readonly"] };
+  }
   if (isRole(v)) return { role: v, meId: null };
+  const held = seats[v];
+  if (held !== undefined) {
+    return { role: seatRole(held), meId: v, grants: held };
+  }
   return staff.includes(v) ? { role: "employee", meId: v } : null;
 }
 
@@ -60,9 +74,11 @@ export function storedWord(s: SignedIn): string {
   return s.readOnly === true ? CHAIRMAN.word : s.meId ?? s.role;
 }
 
-export function readSignedIn(staff: readonly string[]): SignedIn | null {
+export function readSignedIn(staff: readonly string[],
+  seats: Readonly<Record<string, readonly GrantId[]>> = {})
+  : SignedIn | null {
   try {
-    return parseSignedIn(localStorage.getItem(SIGNED_IN_KEY), staff);
+    return parseSignedIn(localStorage.getItem(SIGNED_IN_KEY), staff, seats);
   } catch {
     return null;
   }
@@ -98,16 +114,22 @@ export function personaOf(d: DemoData, role: Role): string {
   }
 }
 
-export function withMe(d: DemoData, meId: string | null): DemoData {
-  if (meId === null || meId === d.people.personas().employeeId) return d;
+export function withMe(d: DemoData, meId: string | null,
+  asManager = false): DemoData {
+  if (meId === null || (meId === d.people.personas().employeeId &&
+    !asManager)) return d;
   const byMe = seen.get(d) ?? new Map<string, DemoData>();
   seen.set(d, byMe);
-  const hit = byMe.get(meId);
+  const key = asManager ? `${meId}|manager` : meId;
+  const hit = byMe.get(key);
   if (hit !== undefined) return hit;
-  const p = { ...d.people.personas(), employeeId: meId };
+  // A branch manager is the team manager of their own branch: the
+  // manager persona is them, so their team and approvals are theirs.
+  const p = { ...d.people.personas(), employeeId: meId,
+    ...(asManager ? { managerId: meId } : {}) };
   const view: DemoData = { ...d,
     people: { ...d.people, personas: () => p } };
-  byMe.set(meId, view);
+  byMe.set(key, view);
   baseOf.set(view, d);
   return view;
 }

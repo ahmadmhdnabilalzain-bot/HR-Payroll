@@ -12,6 +12,7 @@ import s from "./Reports.module.css";
 import { Footnote } from "../components/explain";
 import { AskBox } from "./ask/AskBox";
 import { canAsk } from "./ask/useAsk";
+import { seatOf } from "../nav/seats";
 
 /**
  * Reports home: every report, grouped under a sentence-case label, as
@@ -21,7 +22,7 @@ import { canAsk } from "./ask/useAsk";
 export function Catalogue(p: { autoFocusAsk?: boolean }) {
   const { lang, t } = useLocale();
   const ctx = useDemo();
-  const groups = panelOf(ctx.state.role, "reports");
+  const groups = panelOf(seatOf(ctx.state), "reports");
   // The rows rise in once per route; a row's title travels into the
   // report it opens (listMotion.ts).
   const page = useRef<HTMLDivElement>(null);

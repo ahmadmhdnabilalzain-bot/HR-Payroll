@@ -1,3 +1,4 @@
+import { useGranted } from "../../nav/useGranted";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { visibleIds } from "../../demo/time-off";
@@ -8,13 +9,15 @@ export const talentHref = (...rest: string[]): string =>
 /** Skills and surveys: HR and the General manager. */
 export function useSeesAll(): boolean {
   const { state } = useDemo();
-  return state.role === "hr" || state.role === "gm";
+  const granted = useGranted();
+  return state.role === "hr" || state.role === "gm" || granted;
 }
 
 /** Training also opens for a manager, for their own team only. */
 export function useMayTrain(): boolean {
   const { state } = useDemo();
-  return state.role === "hr" || state.role === "gm" ||
+  const granted = useGranted();
+  return granted || state.role === "hr" || state.role === "gm" ||
     state.role === "manager";
 }
 

@@ -3,6 +3,7 @@ import { useDemo } from "../../demo/state";
 import { ALL_AREAS } from "../../nav/areas";
 import { isReachable, routeOf } from "../../nav/registry";
 import type { AskContext } from "./interpret";
+import { seatOf } from "../../nav/seats";
 
 /** Ask for a report is for the two roles that read company pay. */
 export const canAsk = (role: string): boolean =>
@@ -15,7 +16,7 @@ export function useAskContext(): AskContext {
     const choices = data.checks.templateChoices();
     return {
       reports: canAsk(state.role) ? ALL_AREAS.filter((a) =>
-        a.section === "reports" && isReachable(a, state.role) &&
+        a.section === "reports" && isReachable(a, seatOf(state)) &&
         a.id !== "reports.all" && a.id !== "reports.ask").map((a) => ({
         id: a.id, label: a.label.en,
         rest: routeOf(a, { data, state }).rest ?? [] })) : [],

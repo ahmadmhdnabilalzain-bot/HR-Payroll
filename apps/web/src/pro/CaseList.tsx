@@ -1,3 +1,5 @@
+import { seatOf } from "../nav/seats";
+import { isHr } from "../people/expiry/model";
 import { useDemo } from "../demo/state";
 import { dayText } from "../people/words";
 import { FilterList, StatusPill } from "../ui/templates";
@@ -16,7 +18,7 @@ const waitsOnHr = (c: CaseView): boolean => !c.closed && (
 export function CaseList() {
   const { data, state } = useDemo();
   const rows = caseViews(data, state);
-  const hr = state.role === "hr";
+  const hr = isHr(seatOf(state));
   return (
     <FilterList title="PRO cases"
       lede={hr ? "Papers shared with the PRO, and what each is waiting " +

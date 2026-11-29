@@ -1,3 +1,4 @@
+import { useGranted } from "../nav/useGranted";
 import { Suspense } from "react";
 import { useDemo } from "../demo/state";
 import { TimeOff } from "../timeoff/TimeOff";
@@ -56,10 +57,11 @@ function Page(p: { rest: string[] }) {
 export function TimeRouter(p: ViewProps) {
   const { state } = useDemo();
   const slug = p.rest[0];
+  const granted = useGranted();
   if (slug === undefined) return <TimeOff rest={p.rest} />;
   if (slug === "more") return <More rest={p.rest} />;
   const roles = SLUG_ROLES[slug];
-  if (roles === undefined || !roles.includes(state.role)) {
+  if (roles === undefined || !(roles.includes(state.role) || granted)) {
     return <Outside />;
   }
   return (

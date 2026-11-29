@@ -1,3 +1,4 @@
+import { seatOf } from "../../nav/seats";
 import { useDemo } from "../../demo/state";
 import { isDocKind } from "../../docs/kinds";
 import { OpenDocument } from "../../docs/OpenDocument";
@@ -19,6 +20,7 @@ import {
   hrHandling,
   inTab,
   isHr,
+  seesAll,
   itemHref,
   renewalDraft,
   TABS,
@@ -80,7 +82,7 @@ export function RowAction(p: { row: ExpiryView }) {
   const { state } = useDemo();
   const a = useExpiryActions();
   const r = p.row;
-  if (isHr(state.role)) {
+  if (isHr(seatOf(state))) {
     const first = r.renewalCase !== null
       ? <a className={`${b.btn} ${b.quiet}`} href={hrefOf("people",
         "papers", "visas", r.renewalCase)}>Open case</a>
@@ -112,7 +114,7 @@ export function Expiring() {
   const { data, state } = useDemo();
   const { lang } = useLocale();
   if (state.role === "gm") return <GmLine />;
-  const hr = isHr(state.role);
+  const hr = seesAll(seatOf(state));
   const all = expiryFor(data, state);
   const rows = hr ? all.filter((r) => r.bucket !== "later") : all;
   const later = all.length - rows.length;
@@ -145,7 +147,7 @@ export function Expiring() {
           <span>{dayText(r.expiresOn, lang)}<span className={s.meta}>
             {" "}· {r.display.when}</span></span>) },
         { key: "b", label: "Status", render: (r) => (
-          <span><BucketPill row={r} />{isHr(state.role) &&
+          <span><BucketPill row={r} />{isHr(seatOf(state)) &&
             <WithProLine row={r} />}</span>) },
       ]}
       rowActions={(r) => <><OpenPaper row={r} />

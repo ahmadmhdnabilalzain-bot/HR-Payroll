@@ -45,10 +45,10 @@ import { MoreMenu, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { useRowLink } from "../ui/RowLink";
 import { mayOpen } from "../nav/registry";
-import type { Role } from "../demo/state";
+import { seatOf, type Viewer } from "../nav/seats";
 
 /** A route's href when the role may open it, else undefined. */
-function openable(role: Role, section: Parameters<typeof hrefOf>[0],
+function openable(role: Viewer, section: Parameters<typeof hrefOf>[0],
   ...rest: string[]): string | undefined {
   return mayOpen(role, { section, rest } as Parameters<typeof mayOpen>[1])
     ? hrefOf(section, ...rest) : undefined;
@@ -376,8 +376,8 @@ function Documents(q: { person: Person }) {
   const { data, state } = useDemo();
   const docs = data.people.documentsOf(q.person.id);
   const own = personFor(data, state.role) === q.person.id;
-  const docHref = own ? openable(state.role, "me", "documents")
-    : openable(state.role, "people", "papers", "visas");
+  const docHref = own ? openable(seatOf(state), "me", "documents")
+    : openable(seatOf(state), "people", "papers", "visas");
   return (
     <Section id="docs-title" title={t("people.documents")}>
       {docs.length === 0 ? (
@@ -419,7 +419,8 @@ function Leave(q: { person: Person }) {
   const unpaid = usedHalves(rows, q.person.id, "lt-unpaid");
   const own = personFor(data, state.role) === q.person.id;
   const leaveHref = own && state.role !== "hr" && state.role !== "gm"
-    ? openable(state.role, "me", "leave") : openable(state.role, "time-off");
+    ? openable(seatOf(state), "me", "leave")
+    : openable(seatOf(state), "time-off");
   return (
     <Section id="leave-title" title={t("people.timeOff")}
       end={<a className={s.link} href={hrefOf("time-off")}>
@@ -464,7 +465,7 @@ function Notes(q: { person: Person }) {
     .filter((n) => n.fixKind !== "renew-document");
   if (notes.length === 0) return null;
   const fixHref = state.role === "hr"
-    ? openable(state.role, "pay-run", "fix") : undefined;
+    ? openable(seatOf(state), "pay-run", "fix") : undefined;
   return (
     <Section id="notes-title" title={t("people.notes")}>
       <ul className={s.group}>
@@ -564,7 +565,8 @@ function History(q: { person: Person }) {
   }
   const own = personFor(data, state.role) === x.id;
   const leaveHref = own && state.role !== "hr" && state.role !== "gm"
-    ? openable(state.role, "me", "leave") : openable(state.role, "time-off");
+    ? openable(seatOf(state), "me", "leave")
+    : openable(seatOf(state), "time-off");
   for (const r of requestRows(data, state)) {
     if (r.employeeId !== x.id) continue;
     const type = types.find((y) => y.id === r.leaveTypeId)?.name[lang]

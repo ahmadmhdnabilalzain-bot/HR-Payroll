@@ -1,3 +1,4 @@
+import { seatOf } from "../nav/seats";
 import { PRODUCT_NAME } from "../brand";
 import { useEffect, useRef, useState } from "react";
 import { hrefOf, navigate, type Route } from "../demo/route";
@@ -101,14 +102,14 @@ function Words(p: { route: Route }) {
   const [open, setOpen] = useState<SectionId | null>(null);
   const btns = useRef(new Map<SectionId, HTMLButtonElement>());
   const c = { data, state };
-  const here = wordOfRoute(state.role, p.route, c);
+  const here = wordOfRoute(seatOf(state), p.route, c);
   useEffect(() => setOpen(null), [p.route, state.role]);
   return (
     <nav className={s.nav} aria-label={t("shell.sections")}>
-      {barFor(state.role).map((w) => w === "home" ||
-        areasFor(state.role, w).length === 1 ? (
+      {barFor(seatOf(state)).map((w) => w === "home" ||
+        areasFor(seatOf(state), w).length === 1 ? (
         <a key={w} className={s.navItem} href={w === "home" ? hrefOf("home")
-          : hrefOfRoute(firstRoute(state.role, w, c))}
+          : hrefOfRoute(firstRoute(seatOf(state), w, c))}
           aria-current={here === w ? "page" : undefined}>
           {t(WORD[w])}
         </a>
@@ -121,7 +122,7 @@ function Words(p: { route: Route }) {
           aria-current={here === w ? "page" : undefined}
           onClick={() => {
             if (open !== w) return setOpen(w);
-            const r = firstRoute(state.role, w, c);
+            const r = firstRoute(seatOf(state), w, c);
             setOpen(null);
             navigate(r.section, ...(r.rest ?? []));
           }}>
@@ -145,10 +146,10 @@ function Words(p: { route: Route }) {
 export function PhoneTabs(p: { route: Route }) {
   const { t } = useLocale();
   const { data, state } = useDemo();
-  const words = barFor(state.role);
+  const words = barFor(seatOf(state));
   const here = p.route.section === "s"
     ? (words.find((w) => w === p.route.rest[0]) ?? "more")
-    : wordOfRoute(state.role, p.route, { data, state });
+    : wordOfRoute(seatOf(state), p.route, { data, state });
   return (
     <nav className={s.tabs} aria-label={t("shell.sections")}
       data-vt="phone">

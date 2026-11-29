@@ -9,6 +9,7 @@ import type { Area, NavCtx, SectionId } from "../nav/types";
 import { Icon } from "../ui/Icon";
 import { pickGroup } from "./groupTabs";
 import s from "./SectionPanel.module.css";
+import { seatOf } from "../nav/seats";
 
 /** Arrow keys move between every link in the panel. */
 function onArrows(e: KeyboardEvent<HTMLElement>): void {
@@ -43,7 +44,7 @@ export function SectionPanel(p: { section: SectionId; label: string;
   const { data, state } = useDemo();
   const box = useRef<HTMLDivElement>(null);
   const c = { data, state };
-  const groups = panelOf(state.role, p.section);
+  const groups = panelOf(seatOf(state), p.section);
   const waiting = groups.flatMap((g) => g.areas)
     .filter(isDecision)
     .map((a) => ({ a, n: countOf(a, c) }))

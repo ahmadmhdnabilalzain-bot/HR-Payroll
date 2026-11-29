@@ -1,3 +1,4 @@
+import { useGranted } from "../../nav/useGranted";
 import { useDemo } from "../../demo/state";
 import type { ViewProps } from "../../views";
 import { NotFound, Outside } from "./Outside";
@@ -21,11 +22,12 @@ import { BB6_SCREENS, Bb6Screens } from "../expiry/Screens";
 export function Papers(p: ViewProps) {
   const { state } = useDemo();
   const [, screen, id] = p.rest;
+  const granted = useGranted();
   // bb6: these check the role themselves (the employee sees own papers).
   if (screen !== undefined && BB6_SCREENS.has(screen)) {
     return <Bb6Screens screen={screen} id={id} />;
   }
-  if (!canWork(state)) return <Outside />;
+  if (!canWork(state) && !granted) return <Outside />;
   switch (screen) {
     case "requests":
       return id === undefined ? <Requests /> : <RequestRecord id={id} />;

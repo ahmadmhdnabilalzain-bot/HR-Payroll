@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useDemo } from "../demo/state";
 import { personFor, requestRows, visibleIds } from "../demo/time-off";
 import { formatLongDay } from "../i18n/format";
@@ -14,7 +15,7 @@ import s from "./Self.module.css";
  * decision, then their team's booked and waiting leave from today on.
  * No company pay figures.
  */
-export function ManagerHome() {
+export function ManagerHome(p: { above?: ReactNode } = {}) {
   const { lang, t } = useLocale();
   const { data, state } = useDemo();
   const me = personFor(data, "manager");
@@ -39,6 +40,7 @@ export function ManagerHome() {
             : t("home.teamTitle", { count: n })}
         </h1>
       </header>
+      {p.above}
       <HomeBoard />
       <div className={h.grid}>
         <RequestList title={t("home.teamWaiting")} rows={waiting} showName

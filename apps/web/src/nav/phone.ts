@@ -1,5 +1,6 @@
 import type { Role } from "../demo/state";
 import { areasFor, barFor } from "./registry";
+import { asSeat, type Viewer } from "./seats";
 import type { Area } from "./types";
 
 /**
@@ -30,15 +31,16 @@ export const PHONE_MORE: Record<Role, readonly string[]> = {
 export const MORE_MAX = 10;
 
 /** Every area the More page stands for: the words the bar leaves out. */
-export function moreAreas(role: Role): Area[] {
-  const words = new Set(barFor(role).slice(4));
-  return areasFor(role).filter((a) => words.has(a.section));
+export function moreAreas(who: Viewer): Area[] {
+  const words = new Set(barFor(who).slice(4));
+  return areasFor(who).filter((a) => words.has(a.section));
 }
 
 /** The More page's rows, and how many areas wait behind "More areas". */
-export function phoneMore(role: Role): { top: Area[]; rest: number } {
-  const all = moreAreas(role);
-  const top = PHONE_MORE[role].map((id) => all.find((a) => a.id === id))
+export function phoneMore(who: Viewer): { top: Area[]; rest: number } {
+  const all = moreAreas(who);
+  const top = PHONE_MORE[asSeat(who).role]
+    .map((id) => all.find((a) => a.id === id))
     .filter((a): a is Area => a !== undefined).slice(0, MORE_MAX);
   return { top, rest: all.length - top.length };
 }

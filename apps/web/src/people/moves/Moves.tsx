@@ -1,3 +1,4 @@
+import { useGranted } from "../../nav/useGranted";
 import { Outside } from "../../shell/Outside";
 import { useDemo } from "../../demo/state";
 import type { ViewProps } from "../../views";
@@ -19,7 +20,8 @@ import { ReferralsPage } from "../referrals";
 export function Moves(p: ViewProps) {
   const { state } = useDemo();
   const [, screen, id] = p.rest;
-  if (state.role !== "hr" && state.role !== "gm") {
+  const granted = useGranted();
+  if (state.role !== "hr" && state.role !== "gm" && !granted) {
     return <Outside />;
   }
   switch (screen) {

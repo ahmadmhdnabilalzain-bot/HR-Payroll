@@ -33,7 +33,8 @@ describe("demo sign-in", () => {
 
   it("the chairman is the GM's view, read only, and on no payroll", () => {
     const c = parseSignedIn("chairman", []);
-    expect(c).toEqual({ role: "gm", meId: null, readOnly: true });
+    expect(c).toEqual({ role: "gm", meId: null, readOnly: true,
+      grants: ["chairman_readonly"] });
     expect(storedWord(c!)).toBe("chairman");
     const names = base.people.people().map((x) => x.name.en);
     expect(names).not.toContain(CHAIRMAN.name.en.replace(/^Dr\. /, ""));

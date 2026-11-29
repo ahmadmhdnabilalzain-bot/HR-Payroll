@@ -1,3 +1,4 @@
+import { seatOf } from "../nav/seats";
 import { useDemo } from "../demo/state";
 import { Icon } from "../ui/Icon";
 import { RowLink } from "../ui/RowLink";
@@ -14,7 +15,7 @@ import s from "./recon.module.css";
 export function ReconStep() {
   const { state } = useDemo();
   const r = useRecon(CURRENT);
-  if (!maySee(state.role)) return null;
+  if (!maySee(seatOf(state))) return null;
   return (
     <RowLink href={periodHref(CURRENT)} className={s.card}>
       <span className={s.cardHead}>
