@@ -1,3 +1,4 @@
+// NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
 import { defineModule } from "../../kernel/define";
 import { at, deskAreas } from "../areas";
 import { IDEA } from "./model";

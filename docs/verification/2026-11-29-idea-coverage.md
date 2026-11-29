@@ -130,7 +130,7 @@ only; no title is invented for them.
 ||||proposal)|
 |J08|Housing and bed spaces|BUILT|intel-ops housing|
 |J09|Alumni and boomerang list|BUILT|intel-people alumni (consent)|
-|J10|Absence shield|BATCH|desk.cover|
+|J10|Absence shield|BATCH|desk.cover (cover while away)|
 |J11|Sales quota balancer|NOT BUILT|connector (sales data), 24q|
 |J12|Transcripts into reviews|N/A|24j "Not as written"|
 |J13|Communication profiling|N/A|24j "Not as written"|
@@ -174,7 +174,7 @@ Extend what is in the product:
 |U04|Dark mode|BUILT|theme tokens|
 |U05|Undo toasts|BUILT|ui/Toast|
 |U06|Role-specific Home|BUILT|home (employee, manager, IT, GM)|
-|U07|QR on the letter verification|NOT BUILT|shared (people/verify); `later`|
+|U07|QR on the letter verification|NOT BUILT|shared (people/verify)|
 
 Build next (web, applicable):
 
@@ -183,11 +183,12 @@ Build next (web, applicable):
 |U08|Split-screen document check|BUILT|docread (PagePane, Review)|
 |U09|Inline spreadsheet mode|BUILT|grid (people, comp, run sheets)|
 |U10|Density toggle|BUILT|prefs/density|
-|U11|As-of scrubber|NOT BUILT|`later`; needs salary history|
+|U11|As-of scrubber|BATCH|desk.asof (headcount and engine|
+||||figures; pay at today's rates)|
 |U12|"See what changed" on net pay|BUILT|netchange|
 |U13|Old-to-new diff in audit trail|BUILT|auditdiff|
 |U14|Policy decision trees|BATCH|desk.trees|
-|U15|Leave dates with team coverage|BATCH|desk.cover (page beside the|
+|U15|Leave dates with team coverage|BATCH|desk.dates (a page beside the|
 ||||request sheet, not inside it)|
 |U16|Draft branches for bonus pools|NOT BUILT|structure drafts exist|
 ||||(intel-workforce DraftBoard);|
@@ -227,7 +228,50 @@ animations and gift cards; location-based presence rings; "Withdraw
 earned wage" slider; "MOHRE-compliant language" suggestions; sound cues
 on by default; geo-spatial live operations map. Status: N/A.
 
-## Counts (rows above, before the batch notes below)
+## Counts
 
-Of 79 rows in 24g to 24k, 3 are unnamed in the ledger. The totals are
-repeated at the end of this file once the batch is built.
+24g to 24k: 79 rows (3 of them unnamed in the ledger). 40 BUILT before
+this pass, 3 BATCH (J10, K01, K05), 22 NOT BUILT, 7 LEGAL, 7 N/A.
+24n: 34 numbered rows plus the phase 2 list and the "not as written"
+list. 15 BUILT before this pass, 5 BATCH (U11, U14, U15, U28, U31),
+14 NOT BUILT. Eight ideas were built in this pass; K05 and U28 share one
+module (the plan is the relocation timeline, and its employee page is
+the onboarding track).
+
+## The batch (built in this pass, `apps/web/src/desk/`)
+
+|Module id|Path|Ideas|Who|
+|---|---|---|---|
+|desk-landing|#/desk/landing|K05, U28|HR, GM, manager, hire|
+|desk-cover|#/desk/cover|J10|HR, GM, manager|
+|desk-agency|#/desk/agency|K01|HR, GM (amounts)|
+|desk-courier|#/desk/courier|U31|HR, GM|
+|desk-trees|#/desk/trees|U14|everyone|
+|desk-dates|#/desk/dates|U15|everyone (names: manager, HR)|
+|desk-asof|#/desk/asof|U11|HR, GM (amounts)|
+
+Every one is a demo scene (LEDGER 24c): in-memory demo state, nothing
+backed, nothing verified past the unit and render tests. Flags: each is a
+kernel module (`requires: ["desk"]`) read through `@payroll/tenant`
+`enabled()`; a tenant switches one off with
+`modules["desk-<name>"].enabled = false`, and the module then has no
+nav area, no palette entry, no item page and a route that answers "not on
+for your company". The Ledger rulings the batch follows: decisions are
+book, sign off or decline; nothing here is an approval, so "Waiting for a
+decision" and the headline figures do not move; IT sees no pay; Hide
+amounts masks every amount on screen and in the PDF, CSV and Excel files.
+
+## Not built, and why (the rest of the list)
+
+- `later`, safe but not in this batch: G09, G12, G14 guardrail rules
+  (LEGAL as written), H14, I09 (English only, translations need review),
+  J06, K02, K03 (the demo fleet has no fuel line that breaks a rule, so
+  the page would be empty), U26 (needs the request sheet's own
+  validation to send, not just fill), U30, U16 (bonus pools need finance).
+- `shared`, needs an edit to a shell, theme, home or other module's
+  screen, which a module may not make: U17, U18, U21, U22, U23, U24,
+  U27, U29, U32, U33 (and U07).
+- `finance`: H07, J05; `connector`: G17, H09, I12, I13, I15, J11, K12,
+  K13 and the phase 2 list.
+- LEGAL (no register row, advisor decision needed first): G03, G04, G05,
+  H10, H13, I11, K11.

@@ -1,3 +1,4 @@
+// NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
 import { defineModule } from "../../kernel/define";
 import { at, deskAreas } from "../areas";
 import { IDEA } from "./model";
@@ -15,7 +16,7 @@ export default defineModule({
   permissions: ["desk.trees"],
   areas: () => deskAreas(IDEA, [
     { id: "desk.trees", section: "me", group: "mine",
-      label: { en: "Which one do I need?", ar: "ما الذي أحتاجه؟" },
+      label: { en: "Leave or letter?", ar: "إجازة أم خطاب؟" },
       status: "live", archetype: "custom",
       roles: ["hr", "gm", "manager", "employee", "it"], route: at("trees"),
       keywords: "decision tree which leave which letter question " +

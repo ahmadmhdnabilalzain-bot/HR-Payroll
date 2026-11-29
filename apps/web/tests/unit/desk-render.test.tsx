@@ -242,3 +242,33 @@ describe("check dates, rendered", () => {
       .toMatch(/last day is before/);
   });
 });
+
+describe("the company on a date, rendered", () => {
+  afterEach(cleanup);
+
+  it("shows today, then moves to a past date", async () => {
+    show(["asof"]);
+    expect(await screen.findByRole("heading",
+      { name: "The company on a date" })).toBeTruthy();
+    expect(await screen.findByText(/Today: 27 October 2026/)).toBeTruthy();
+    fireEvent.change(screen.getByLabelText("Date"),
+      { target: { value: "2026-10-01" } });
+    expect(await screen.findByText(/In the past: 1 October 2026/))
+      .toBeTruthy();
+    expect(screen.getByText(/left James Whitfield/)).toBeTruthy();
+  });
+
+  it("masks every amount when amounts are hidden", async () => {
+    show(["asof"], "hr", undefined, true);
+    await screen.findByText(/Today: 27 October 2026/);
+    const strip = screen.getByText("Monthly basic pay").closest("ul")!;
+    expect(strip.textContent).not.toMatch(/\d{1,3},\d{3}\.\d{2}/);
+    expect(strip.textContent).toContain("\u2022");
+  });
+
+  it("is not available to the IT manager", async () => {
+    show(["asof"], "it");
+    expect(await screen.findByRole("heading", { name: "Not available" }))
+      .toBeTruthy();
+  });
+});

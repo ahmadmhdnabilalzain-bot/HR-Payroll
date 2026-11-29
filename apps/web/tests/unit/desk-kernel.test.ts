@@ -41,7 +41,7 @@ describe("desk modules are registered like any module", () => {
       expect(m?.requires, p.id).toEqual(["desk"]);
       expect(m?.permissions, p.id).toEqual([`desk.${p.path}`]);
     }
-    expect(ideas().length).toBeGreaterThanOrEqual(6);
+    expect(ideas().length).toBeGreaterThanOrEqual(7);
   });
   it("the manifests have no dependency problem on any sector", () => {
     for (const sector of ["bank", "insurer", "sme"] as const) {
@@ -60,15 +60,19 @@ describe("a module that is off leaves nothing behind", () => {
     }
   });
   it("switching one off removes its areas, and only its areas", () => {
-    for (const p of deskPages()) {
-      setTenantConfig(tenant("bank"));
-      const all = areaIds();
-      setTenantConfig(tenant("bank", off(p.id)));
-      const some = areaIds();
-      expect(deskOn(p.id), p.id).toBe(false);
-      const gone = all.filter((id) => !some.includes(id));
-      expect(gone.length, p.id).toBeGreaterThan(0);
-      expect(some.length, p.id).toBe(all.length - gone.length);
+    for (const sector of ["bank", "insurer", "sme"] as const) {
+      for (const p of deskPages()) {
+        setTenantConfig(tenant(sector));
+        const all = areaIds();
+        setTenantConfig(tenant(sector, off(p.id)));
+        const some = areaIds();
+        expect(deskOn(p.id), `${sector} ${p.id}`).toBe(false);
+        const gone = all.filter((id) => !some.includes(id));
+        expect(gone.length, `${sector} ${p.id}`).toBeGreaterThan(0);
+        expect(gone.every((id) => id.startsWith("desk.")), p.id).toBe(true);
+        expect(some.length, `${sector} ${p.id}`)
+          .toBe(all.length - gone.length);
+      }
     }
   });
   it("switching the host off switches every idea off", () => {

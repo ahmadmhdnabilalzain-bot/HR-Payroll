@@ -4,3 +4,12 @@
  * file reads the seeds from here. FICTIONAL, for the demo.
  */
 export * from "@payroll/demo-data/desk";
+
+/** The engine's day figures, read as of any date (intel-pay). */
+export {
+  tickerEmployedOn,
+  tickerEvents,
+  tickerOn,
+  type DemoCompany,
+  type TickerEvent,
+} from "@payroll/demo-data";
