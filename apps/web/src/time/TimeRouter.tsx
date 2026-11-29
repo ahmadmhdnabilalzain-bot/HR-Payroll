@@ -12,6 +12,9 @@ import { Register, RegisterRecord } from "./Register";
 import { Plan, Roster } from "./Roster";
 import { SLUG_ROLES } from "./routes";
 import { Today } from "./Today";
+import { AttendanceToday } from "../ops/AttendanceToday";
+import { Schedules } from "../ops/Schedules";
+import { Tasks, TeamToday } from "../ops/TeamToday";
 import { loadTimeSource } from "../demo/data/time-load";
 import { W } from "./words";
 import { Loading } from "../ui/templates";
@@ -34,6 +37,10 @@ function Page(p: { rest: string[] }) {
     case "roster": return <Roster />;
     case "plan": return <Plan />;
     case "balances": return <Balances />;
+    case "today": return <AttendanceToday />;
+    case "team-today": return <TeamToday rest={p.rest} />;
+    case "schedules": return <Schedules />;
+    case "tasks": return <Tasks rest={p.rest} />;
     default: return <Outside />;
   }
 }

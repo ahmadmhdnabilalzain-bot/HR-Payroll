@@ -64,6 +64,10 @@ export const inbox = {
   itChainNote: "Each entry's fingerprint is worked out in " +
     "this browser from the entry and the one before it.",
   teamToday: "Team today",
+  teamTodayAll: "Tasks and deadlines",
+  mySchedule: "My schedule",
+  myTasks: "My tasks",
+  todayAtWork: "Today at work",
   teamTodayEmpty: "No one reports to you.",
   teamAtWork: "At work",
   teamOnLeave: "On leave",

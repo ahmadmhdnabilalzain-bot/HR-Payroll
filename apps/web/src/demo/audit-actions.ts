@@ -93,6 +93,36 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
       `${who} ${ack ? "acknowledged" : "took back the acknowledgement of"}` +
         ` ${p?.title ?? "a policy"}.`);
     }
+    case "task-assign": return make("time.task-assigned", "time",
+      emp(a.draft.assigneeId), `${who} gave ${nameOf(a.draft.assigneeId)}` +
+      ` a task: ${a.draft.title}.`);
+    case "task-unassign":
+    case "task-mark-done":
+    case "task-reopen":
+    case "task-comment": {
+      const t = s.tasksMade.find((x) => x.id === (a.type === "task-comment"
+        ? a.taskId : a.id));
+      const what = t?.title ?? "a task";
+      const subject = { kind: "task", id: t?.id ?? "", label: what };
+      const verb = { "task-unassign": "took back", "task-mark-done":
+        "marked done", "task-reopen": "reopened", "task-comment":
+        "commented on" }[a.type];
+      return make(`time.${a.type}`, "time", subject,
+        `${who} ${verb} the task ${what}.`);
+    }
+    case "swap-ask": return make("time.swap-asked", "time",
+      emp(a.draft.fromId), `${nameOf(a.draft.fromId)} asked to ` +
+      `${a.draft.kind === "swap" ? "swap" : "be covered for"} a shift ` +
+      `with ${nameOf(a.draft.toId)}.`);
+    case "swap-ask-undo":
+    case "swap-undecide": return make(`time.${a.type}`, "time",
+      { kind: "swap", id: a.id, label: "Shift swap" },
+      `${who} took back a shift swap step.`);
+    case "swap-decide": return make(a.verdict.verdict === "accept"
+      ? "time.swap-accepted" : "time.swap-declined", "time",
+    { kind: "swap", id: a.id, label: "Shift swap" }, `${who} ` +
+      `${a.verdict.verdict === "accept" ? "accepted" : "declined"} a ` +
+      "shift swap.");
     case "rule-edit": return make("setup.rule-changed", "setup",
       { kind: "rule", id: a.edit.key, label: a.edit.what },
       `${who} changed a rule: ${a.edit.what}.`);

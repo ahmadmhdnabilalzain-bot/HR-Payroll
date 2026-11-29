@@ -621,6 +621,74 @@ are in `docs/demo/copy-audit.md`.
   employee. Past months come from the package's payroll history (net
   only); October opens the full payslip.
 
+## Shared task list, schedules and today (bb4, stable API)
+
+bb4 owns the shared task list. Other areas add tasks through it; they
+do not keep their own. In-app only: nothing is emailed.
+
+**Status (bb4, 27 Nov).** Done: the task slice, Operations word,
+Attendance today, Team today, Tasks, Schedules, My schedule, My tasks.
+Not done: Arabic for the Operations screens (English only, like Time),
+an open-shift board, a chairman role, the real `<ItemLink>` (seam
+here). Last full unit run green; e2e ops-bb4 green before the freeze.
+
+**Routes (stable; Home tiles and other areas may link to them).**
+
+| Route | Screen | Who may open it |
+| --- | --- | --- |
+| `#/time-off/schedules` | Schedules: the week grid | HR, GM, manager |
+| `#/time-off/today` | Attendance today: the board | HR, GM, manager, IT |
+| `#/time-off/team-today` | Team today: tasks and status | HR, GM, manager |
+| `#/me/schedule` | My schedule: this week and next | every role |
+| `#/me/tasks` | My tasks | every role |
+
+A manager sees their own team; HR and the GM see everyone; IT sees
+attendance only (no pay is on any of these pages).
+
+**Operations.** The bar word that was "Time" reads "Operations"; its
+routes stay `#/time-off/...`. Group "Today": Attendance today, Team
+today, Tasks, My tasks, Messages (bb5: the area `ops.messages` in
+`src/nav/areas/operations.ts` is `planned`; set it `live` with your
+route), Announcements (`#/home/notices`). "Clock-ins today" is the
+older attendance list (`#/time-off/attendance`). Group "Rosters" adds
+Schedules and My schedule.
+
+**Task links.** Every task row links through `ItemLink` (type `task`)
+in `src/ops/parts.tsx`, a seam with the same props as the shared
+`<ItemLink>` from the item1 package; swap the import when it lands.
+A task opens at `#/time-off/tasks/<id>` (managers, HR, GM) or
+`#/me/tasks/<id>` (everyone else).
+
+**Task shape** (`SharedTask`, `apps/web/src/demo/tasks-state.ts`):
+`id`, `title`, `assigneeId`, `assignerId`, `dueDate` (ISO),
+`status` (`"open"` or `"done"`; Overdue, Due today and On track are
+worked out from the date by `phaseOf` in `src/tasks/model.ts`),
+`linkedTo` (`{ type, id }` or null; type is `goal`, `project`,
+`letter`, `message`, `request` or `person`), `createdBy`, `createdOn`
+(ISO, the demo's today) and `note`.
+
+**Actions** (dispatch through `useDemo()`; each writes an audit line):
+
+- `{ type: "task-assign", draft }`: `draft` is the shape above without
+  `id` and `status`. The id is `task-new-<n>`; `nextTaskId(state)`
+  gives it before you dispatch (for a toast's undo).
+- `{ type: "task-unassign", id }`: the undo of an assign.
+- `{ type: "task-mark-done", id, by, on }` and
+  `{ type: "task-reopen", id }`. "Done" is kept in `state.tasksDone`,
+  the same list Home's Mark done writes, so it is one fact everywhere.
+- `{ type: "task-comment", taskId, byId, on, text }` and
+  `{ type: "task-uncomment", id }`.
+
+**Reading.** `state.tasksMade` (newest first), `state.taskComments`,
+`state.taskDoneBy`; `madeFor(state, personId)`, `phaseOf`,
+`dueWords` and `assignedInbox` in `src/tasks/model.ts`. A task given
+to someone in the demo shows in their Home "To do" (tone from the due
+date) and as a notification ("X gave you a task"). It is never in
+"Waiting for a decision". The seeded daily work tasks (3 to 5 per
+person, from `@payroll/demo-data` `workTasks`) show on My tasks and
+Team today only, so Home's counts at the start do not change (HR 13
+open, GM 9, HR waiting 4).
+
 ## Pay run, explain panel and reports (Claude's calls)
 
 - **Pay run:** four labelled steps at `#/pay-run/review|fix|approve|

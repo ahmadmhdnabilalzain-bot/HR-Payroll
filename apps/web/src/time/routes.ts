@@ -16,4 +16,6 @@ export const WATCH: readonly Role[] = [...TEAM, "it"];
 export const SLUG_ROLES: Record<string, readonly Role[]> = {
   attendance: WATCH, register: WATCH, against: TEAM, punches: HR_GM,
   overtime: TEAM, roster: TEAM, plan: HR_GM, balances: TEAM,
+  // Operations (bb4): stable routes, see apps/web/DEMO.md.
+  today: WATCH, "team-today": TEAM, schedules: TEAM, tasks: TEAM,
 };

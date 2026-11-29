@@ -61,7 +61,8 @@ describe("WP5 attendance against shifts (engine day sheets)", () => {
     const late = a.flatMap((r) => r.late.map((l) => [r.employeeId,
       l.date, l.minutes]));
     expect(late).toEqual([["emp-008", "2026-10-05", 38],
-      ["emp-008", "2026-10-13", 25], ["emp-008", "2026-10-21", 47]]);
+      ["emp-008", "2026-10-13", 25], ["emp-008", "2026-10-21", 47],
+      ["emp-012", "2026-10-27", 34], ["emp-025", "2026-10-27", 21]]);
     const saeed = a.find((r) => r.employeeId === "emp-008")!;
     expect(saeed.late[0]!.display).toBe("5 October, 38 minutes late");
   });

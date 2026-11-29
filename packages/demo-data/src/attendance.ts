@@ -31,7 +31,16 @@ export const LATE_ARRIVALS = [
   { employeeId: "emp-008", date: "2026-10-05", minutes: 38 },
   { employeeId: "emp-008", date: "2026-10-13", minutes: 25 },
   { employeeId: "emp-008", date: "2026-10-21", minutes: 47 },
+  // The demo's today (27 October), for the Attendance today board.
+  { employeeId: "emp-012", date: "2026-10-27", minutes: 34 },
+  { employeeId: "emp-025", date: "2026-10-27", minutes: 21 },
 ];
+
+/**
+ * Today (27 October) the archive clerk has not clocked in and has no
+ * leave booked: the board lists him as absent, a missing punch.
+ */
+export const NO_SHOW_TODAY = [{ employeeId: "emp-020", date: AS_OF }];
 
 function onLeave(e: DemoEmployee, date: string,
   reqs: DemoLeaveRequest[]): boolean {
@@ -83,9 +92,12 @@ export function buildAttendance(employees: DemoEmployee[], rng: Rng,
   // Recorded up to "today" in the demo.
   const dates = monthDates(year, month).filter((d) => isWorkingDay(d) &&
     d <= AS_OF);
+  // Every day is drawn first, so the seeded clock times stay put.
   return employees.filter((e) => employedIn(e, year, month))
     .flatMap((e) => dates.filter((d) => inWindow(e, d))
-      .map((d) => dayOf(e, d, rng, reqs)));
+      .map((d) => dayOf(e, d, rng, reqs)))
+    .filter((x) => !NO_SHOW_TODAY.some((n) =>
+      n.employeeId === x.employeeId && n.date === x.date));
 }
 
 export function buildTimesheets(days: AttendanceDay[])

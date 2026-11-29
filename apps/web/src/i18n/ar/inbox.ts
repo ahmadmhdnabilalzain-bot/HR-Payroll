@@ -74,6 +74,10 @@ export const inbox: ArOf<typeof en> = {
   itChainNote: "تُحسب بصمة كل قيد في هذا المتصفح من القيد " +
     "والقيد الذي قبله.",
   teamToday: "الفريق اليوم",
+  teamTodayAll: "المهام والمواعيد",
+  mySchedule: "جدولي",
+  myTasks: "مهامي",
+  todayAtWork: "اليوم في العمل",
   teamTodayEmpty: "لا أحد يتبعك.",
   teamAtWork: "في العمل",
   teamOnLeave: "في إجازة",

@@ -22,6 +22,8 @@ export function TeamToday() {
     <section className={s.panel} aria-labelledby="team-today">
       <header className={s.head}>
         <h2 id="team-today" className={s.title}>{t("inbox.teamToday")}</h2>
+        <a className={s.more} href={hrefOf("time-off", "team-today")}>
+          {t("inbox.teamTodayAll")}</a>
       </header>
       {rows.length === 0 ? (
         <p className={s.empty}>{t("inbox.teamTodayEmpty")}</p>

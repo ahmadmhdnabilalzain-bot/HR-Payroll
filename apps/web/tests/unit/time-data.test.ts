@@ -27,11 +27,13 @@ describe("time data", () => {
   it("today lists everyone on the payroll once", () => {
     const rows = todayRows(t, new Set(t.activeToday));
     expect(rows).toHaveLength(t.activeToday.length);
-    expect(rows.filter(needsLook)).toHaveLength(0);
+    // Today two arrived late and one has not clocked in (bb4).
+    expect(rows.filter(needsLook).map((r) => [r.id, r.kind])).toEqual([
+      ["emp-012", "late"], ["emp-020", "none"], ["emp-025", "late"]]);
   });
 
   it("late arrivals and the roster come through", () => {
-    expect(t.sheets.flatMap((s) => s.late)).toHaveLength(3);
+    expect(t.sheets.flatMap((s) => s.late)).toHaveLength(5);
     expect(t.rosterDays).toHaveLength(14);
     expect(t.unmatched).toHaveLength(2);
   });

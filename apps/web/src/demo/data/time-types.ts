@@ -95,6 +95,57 @@ export interface RosterCheck {
   dates: string[];
 }
 
+export type ScheduleKind = "day" | "late" | "night" | "off" | "leave" |
+  "holiday";
+
+export interface ScheduleCellRow {
+  date: string;
+  kind: ScheduleKind;
+  shiftId: string | null;
+  /** "08:00 to 17:00", or null when not working. */
+  hours: string | null;
+  pending: boolean;
+  holiday: string | null;
+}
+
+export interface ScheduleRowData {
+  employeeId: string;
+  departmentId: string;
+  cells: ScheduleCellRow[];
+}
+
+export interface ScheduleWeekRow {
+  /** `roster-<Monday>`: the id Planning publishes. */
+  id: string;
+  from: string;
+  to: string;
+  status: "published" | "draft";
+}
+
+export interface SwapRow {
+  id: string;
+  kind: "swap" | "cover";
+  fromId: string;
+  toId: string;
+  date: string;
+  deciderId: string;
+  status: "waiting" | "accepted";
+  reason: string;
+}
+
+export interface WorkTaskRow {
+  id: string;
+  title: string;
+  assigneeId: string;
+  assignerId: string;
+  dueDate: string;
+  status: "open" | "done";
+  linkedTo: { type: "goal" | "project"; id: string; label: string } | null;
+  createdBy: string;
+  createdOn: string;
+  note: string;
+}
+
 export interface TimeData {
   asOf: string;
   lateGraceMinutes: number;
@@ -110,6 +161,12 @@ export interface TimeData {
   rosterDays: { iso: string; status: "published" | "draft" }[];
   roster: RosterRow[];
   rosterChecks: RosterCheck[];
+  /** Staff schedules: six weeks from the demo's own Monday (bb4). */
+  schedule: { weeks: ScheduleWeekRow[]; rows: ScheduleRowData[];
+    swaps: SwapRow[]; key: { kind: ScheduleKind; label: string;
+      hours: string }[] };
+  /** Each person's work tasks, 3 to 5 (bb4). */
+  workTasks: WorkTaskRow[];
 }
 
 export interface TimeSource {

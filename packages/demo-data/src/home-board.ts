@@ -1,7 +1,7 @@
 import { addDays, daysBetween } from "@payroll/engine";
 import { AS_OF } from "./calendar";
 import { dateOf, type DisplayDate } from "./display";
-import { shifts } from "./time";
+import { shiftOn, shifts } from "./time";
 import type { DemoCompany, DemoEmployee, DayStatus } from "./types";
 
 /**
@@ -73,10 +73,11 @@ export interface ShiftToday { shiftId: string; label: string;
 export function shiftsOn(c: DemoCompany, iso: string = AS_OF)
   : ShiftToday[] {
   const staff = c.employees.filter((e) => employedOn(e, iso));
-  return shifts().filter((s) => s.id !== "sh-it-night").map((s) => ({
+  // Each person is on exactly one shift; shifts nobody works stay out.
+  return shifts().map((s) => ({
     shiftId: s.id, label: s.label, hours: s.display.hours,
-    people: staff.filter((e) => (e.location === "hq-abu-dhabi") ===
-      (s.id === "sh-hq")).length }));
+    people: staff.filter((e) => shiftOn(e, iso).id === s.id).length }))
+    .filter((s) => s.people > 0);
 }
 
 export interface LabourCard { id: string; employeeId: string;

@@ -67,6 +67,13 @@ export function EmployeeHome() {
             onClick={() => setAsking(true)}>{t("home.requestLeave")}</button>
         </section>
       </div>
+      <nav className={s.card} aria-label={t("inbox.todayAtWork")}>
+        <h2 className={s.label}>{t("inbox.todayAtWork")}</h2>
+        <a className={`${b.btn} ${b.secondary}`}
+          href={hrefOf("me", "schedule")}>{t("inbox.mySchedule")}</a>
+        <a className={`${b.btn} ${b.secondary}`}
+          href={hrefOf("me", "tasks")}>{t("inbox.myTasks")}</a>
+      </nav>
       <RequestSheet open={asking} onClose={() => setAsking(false)}
         onSent={() => undefined} from={[20, 21]} />
       <RequestList title={t("home.myRequests")} rows={mine}
