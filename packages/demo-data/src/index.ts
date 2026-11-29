@@ -61,3 +61,4 @@ export * from "./wpe-sandbox";
 export * from "./wpe-referrals";
 export * from "./wpe-hiring";
 export * from "./wpf-signing";
+export * from "./home-board";

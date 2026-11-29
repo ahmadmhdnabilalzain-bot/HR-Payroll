@@ -118,12 +118,25 @@ bank details", "In the salary file AED 908,430.94", "Held out AED
 Oct" (the four steps are Review, Fix, Sign off, Pay), "Waiting for a
 decision" with 4, and the list "Before sign-off: 2 items block sign-off ·
 6 to review". "Why this number" opens a side panel that adds the figure
-up. Further down, "To do" starts with "Sign 5 documents" (waiting for
-your signature), then the overdue visa task, then "Review the hiring
-request for Payments officer" (step 9 A, hiring).
+up. Under the pay run card, "Priorities": a row of "Needs you today"
+chips, then twelve tiles in order of urgency (overdue first, then "Needs
+action", "Watch", "OK"), each with a count, the one worst item named and
+a link to the list. On a fresh load the first six read "Needs action":
+Letters to sign 3 (an experience letter waiting 12 days), Staff
+requests 5 (an air ticket waiting 8 days), Checks and dates 7, Expiring
+documents 4 (Jose Reyes's residence visa in 12 days), Government cases
+3, Hiring 2 (Payments officer waits for you). Then Probation and
+reviews, Leave, Medical insurance, KPIs and goals ("Watch"), Today (30
+of 30 at work) and Birthdays and anniversaries ("OK"). Further down,
+"To do" starts with "Sign 5 documents" (waiting for your signature),
+then the overdue visa task, then "Review the hiring request for
+Payments officer" (step 9 A, hiring).
 
-**Say.** "Home answers one question: can October be paid, and what is my
-next step. Every number can be opened to see how it was worked out."
+**Say.** "Home answers one question first: can October be paid, and what
+is my next step. Under it, everything else HR runs in a day, worst first:
+letters, requests, documents, government cases, hiring, reviews, leave,
+insurance, KPIs, today's attendance and shifts. Every tile opens its
+list; every number can be opened to see how it was worked out."
 
 **The numbers.**
 - Net pay AED 933,730.94 to 31 people, paid on 30 Oct.
@@ -160,7 +173,8 @@ detail is missing. Pay is held until it is fixed.", "In the salary file" becomes
 and "Held out" changes from AED 25,300.00 to "None". After Juma: the
 sentence becomes "October pay is ready for sign-off" with the button "Go
 to sign-off", "31 ready", the step line reads "Step 3 of 4 · Sign off"
-with "Next: Pay, 30 Oct", and the list shows only "6 to review".
+with "Next: Pay, 30 Oct", and the list shows only "6 to review". In
+"Priorities", "Checks and dates" drops to 6 and moves down to "Watch".
 
 **Say.** "The system will not let October be signed off while one person
 cannot be paid, or while an account number has a typo the bank would
@@ -187,6 +201,12 @@ story restarts at step 1 (about 30 seconds to catch up).
 2. Click "Sign off October pay".
 
 **They see.** As the GM, Home reads "October pay waits for your sign-off".
+His "Priorities" lead with "Decisions" (3 wait for you), then Letters to
+sign, Budget and headcount, Hiring, the October pay run, KPIs and Team
+today, with one quiet line "HR is handling 15: ..." for what HR owns
+(documents, government cases, anomaly checks). Under "Before sign-off"
+each open item reads "HR is fixing: Fatima Al Ketbi, since 27 Oct." with
+a "Nudge HR" button (it only shows a message in the demo).
 After the click a stamp reads "Sign-off recorded, Khalid Al Nuaimi, 27
 October 2026 at 09:42" (the demo clock: 12 minutes after HR prepared the
 run), Home reads "October salary file is next", with

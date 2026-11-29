@@ -18,6 +18,7 @@ import {
   type DemoCompany,
   type DemoIssue,
 } from "@payroll/demo-data";
+import { adaptBoard } from "./board";
 import { adaptChecks } from "./checks";
 import { adaptFiles } from "./files";
 import { adaptHiring } from "./hiring";
@@ -149,6 +150,7 @@ export function adapt(c: DemoCompany): DemoData {
     hiring: adaptHiring(c, people.personas().managerId),
     policies: adaptPolicies(),
     signing: adaptSigning(c),
+    board: adaptBoard(c),
   };
 }
 
