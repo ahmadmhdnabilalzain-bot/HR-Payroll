@@ -23,9 +23,15 @@ not returned.
 | D | Dubai Development Authority summary of the law | secondary | https://dda.gov.ae/-/media/218BD60807934D8F888B472B2FDB78E7.pdf |
 
 Not found: a MOHRE circular or template that prescribes the wording or
-number of warning letters. Not found: any rule that sets a number of
-lateness occurrences that triggers a warning. I searched and the extractor
-returned none. That threshold is the employer's own sanction list (section 3).
+number of warning letters. Not found: a MOHRE model penalty list. Queries
+tried: four searches in total (English on the law and regulation text; an
+English and Arabic search for a model penalty regulation, "لائحة الجزاءات";
+and a read of MOHRE's Resolutions and Circulars page, which returned no
+penalty-related titles through the extractor). The one "model regulations
+for penalties and rewards" hit was a Saudi (HRSD) document, not UAE, and was
+not used. Not found: any rule that sets a number of lateness occurrences
+that triggers a warning. That threshold is the employer's own sanction list
+(section 3). NOT FOUND here can mean "not returned by the extractor".
 
 ## 2. What the law says (VERIFIED, source A unless stated)
 
@@ -58,11 +64,14 @@ order, nor that a warning must precede a deduction or suspension. The order
 above is the list order only. Whether an employer's own ladder is
 sequential is for the employer's sanction list (section 3).
 
-Wording conflict to flag: source C (u.ae) prints item c as "deduction of
-wages of not less than five days per month". Source A prints "not exceeding".
-Source D also says "no more than". The primary text governs; the u.ae line
-looks like a translation slip. Do not build from C on this point. Reported to
-the owner as an open check against the Arabic.
+Wording conflict to flag: two official English texts print item c as
+"not less than": source C (u.ae) and MOHRE's own English PDF of the law
+(search excerpt: "Deduction of not less than (5) five days per month from
+the wage", https://mohre.gov.ae/assets/download/8cd7cf08/ ... .pdf.aspx).
+The legislation portal (source A) and source D print "not exceeding" and
+"no more than". I do not call either a slip: the English versions differ and
+only the Arabic can settle it. The build is unaffected, because no deduction
+is built. Open check for the owner.
 
 ### 2.2 Controls for imposing sanctions, Executive Regulation (source B)
 
@@ -130,7 +139,9 @@ latter tied to a sanction regulation "approved by the Ministry". I did not
 find which governs, or how they combine. Marked for the owner and counsel.
 The build therefore never computes or applies a deduction (section 4).
 
-### 2.5 Suspension during an investigation (source A, Article 39 continuation)
+### 2.5 Suspension during an investigation (source A; the u.ae page,
+source C, cites this as Article 40 of the law; the extractor returned it
+under the Article 39 text, so the article number is not confirmed here)
 
 "The Employer may suspend the Worker temporarily from work for a period not
 exceeding thirty (30) days, with the aim of conducting a disciplinary
@@ -195,8 +206,8 @@ question; I make no claim.
 
 ## 5. Owner questions
 
-1. Confirm "not exceeding five days" against the Arabic (u.ae prints "not
-   less than"). Counsel to say how the 5-day and 5% limits combine.
+1. Confirm "not exceeding five days" against the Arabic (u.ae and MOHRE's
+   English PDF print "not less than"). Counsel to say how the 5-day and 5% limits combine.
 2. Does each client have a Ministry-approved penalty regulation? The build
    leaves the ladder and thresholds empty until given.
 3. Written caution (a) versus written warning (b): both exist in Article 39.
