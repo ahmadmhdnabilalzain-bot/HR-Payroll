@@ -252,6 +252,12 @@ import {
   type ReconAction,
   type ReconSlice,
 } from "./recon-state";
+import {
+  REC_INITIAL,
+  reduceRec,
+  type RecAction,
+  type RecSlice,
+} from "./recruiting-state";
 
 import {
   APPRAISAL_INITIAL,
@@ -290,7 +296,7 @@ export interface DemoState
     BonusSlice, CommissionSlice, ChecksSlice, HiringSlice,
     PoliciesSlice, AsksSlice, TasksSlice, MessagesSlice,
     ExpirySlice, ReconSlice, ItSlice, ProSlice, AppraisalSlice, ShiftsSlice,
-    DocsSlice, FleetSlice {
+    DocsSlice, FleetSlice, RecSlice {
   role: Role;
   /** Someone picked a person on the sign-in screen (demo/sign-in.ts). */
   signedIn: boolean;
@@ -369,6 +375,7 @@ export type Action =
   | ShiftsAction
   | DocAction
   | FleetAction
+  | RecAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
   | { type: "notes-read"; ids: string[] }
@@ -411,6 +418,7 @@ export const INITIAL: DemoState = {
   ...SHIFTS_INITIAL,
   ...DOCS_INITIAL,
   ...FLEET_INITIAL,
+  ...REC_INITIAL,
   tasksDone: [], notesRead: [],
 };
 
@@ -687,6 +695,7 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "sh-do": return reduceShifts(s, a);
     case "fleet-log":
     case "fleet-unlog": return reduceFleet(s, a);
+    case "rec": return reduceRec(s, a);
   }
 }
 

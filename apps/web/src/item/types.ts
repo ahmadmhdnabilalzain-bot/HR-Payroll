@@ -26,6 +26,7 @@ export type Fix =
   | { kind: "shift"; item: "shift-gap" | "shift-warning" | "shift-claim" |
     "shift-swap"; id: string }
   | { kind: "fleet"; of: "vehicle" | "fine" | "reminder"; id: string }
+  | { kind: "rec"; item: ItemKind; id: string }
   | { kind: "steps" };
 
 export interface Fact {

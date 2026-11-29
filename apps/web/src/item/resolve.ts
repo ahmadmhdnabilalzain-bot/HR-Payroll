@@ -4,6 +4,8 @@ import type { ItemKind } from "./href";
 import { anomaly, approvalKind, decision, payIssue } from "./resolve-pay";
 import { expiry, govLetter, hiringRequest, letter, request }
   from "./resolve-people";
+import { recCandidate, recInterview, recOffer, recReminder,
+  recRequisition } from "./resolve-recruiting";
 import { notification, task } from "./resolve-work";
 import type { Ctx, ItemModel, Resolver } from "./types";
 import { shiftClaim, shiftGap, shiftSwap, shiftWarning }
@@ -18,6 +20,9 @@ const RESOLVERS: Record<ItemKind, Resolver> = {
   expense: approvalKind("expense", "expense"),
   overtime: approvalKind("overtime", "overtime"),
   vehicle, fine, "fleet-reminder": reminder,
+  "rec-requisition": recRequisition, "rec-candidate": recCandidate,
+  "rec-interview": recInterview, "rec-offer": recOffer,
+  "rec-reminder": recReminder,
   // A document is a paper with an end date: the same record.
   document: (c, id) => {
     const m = expiry(c, id);

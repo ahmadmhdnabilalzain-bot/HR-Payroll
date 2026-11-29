@@ -12,6 +12,7 @@ import { canSee, personFor } from "../../demo/time-off";
 import { areasFor, mayOpen, routeOf } from "../../nav/registry";
 import { hiringNotes, hiringTasks } from "../../people/hiring/model";
 import { askNotes, askTasks } from "../../asks/model";
+import { recruitingNotes, recruitingTasks } from "../../recruiting/tasks";
 import { itNotes } from "../../it/model";
 import { appraisalNotes } from "../../people/appraisal/notices";
 import { shiftNotes } from "../../shifts/notes";
@@ -262,7 +263,8 @@ export function inboxTasks(d: DemoData, s: DemoState): InboxTask[] {
       ...itemLink(t, c, hrefOf("home", "tasks")) };
   });
   // Hiring tasks open the request itself and close when it moves on.
-  const hiring = [...hiringTasks(d, s), ...askTasks(d, s)]
+  const hiring = [...hiringTasks(d, s), ...askTasks(d, s),
+    ...recruitingTasks(d, s)]
     .map((t): InboxTask => {
     const doneHere = s.tasksDone.includes(t.id);
     return { ...t, done: doneHere, doneHere, tone: doneHere ? "done"
@@ -293,7 +295,8 @@ export function inboxNotes(d: DemoData, s: DemoState): InboxNote[] {
   const held = approvalBlockedBy(d, s).length > 0;
   const hiring = [...hiringNotes(d, s), ...askNotes(d, s),
     ...itNotes(d, s), ...shiftNotes(d, s), ...assignedNotes(d, s),
-    ...swapNotes(d, s), ...appraisalNotes(d, s), ...fleetNotes(d, s)]
+    ...swapNotes(d, s), ...appraisalNotes(d, s), ...fleetNotes(d, s),
+    ...recruitingNotes(d, s)]
     .map((n): InboxNote => ({ ...n, via: null,
       unread: !s.notesRead.includes(n.id) }));
   const data = d.home.notifications(s.role).filter((n) => !(held &&

@@ -36,6 +36,7 @@ import { adaptGrades } from "./grades";
 import { adaptMessages } from "./messages";
 import { adaptRecon } from "./recon";
 import { adaptShifts } from "./shifts";
+import { adaptRecruiting } from "./recruiting";
 import { adaptEsign } from "./esign";
 import { adaptMoves } from "./moves";
 import { adaptHome } from "./home";
@@ -167,6 +168,7 @@ export function adapt(c: DemoCompany): DemoData {
     signing: adaptSigning(c),
     it: adaptIt(c),
     fleet: adaptFleet(c),
+    recruiting: adaptRecruiting(c),
     board: adaptBoard(c),
     grades: adaptGrades(c),
     messages: adaptMessages(c),

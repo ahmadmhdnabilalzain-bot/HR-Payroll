@@ -10,6 +10,7 @@ import { useSaveIban } from "../home/useSaveIban";
 import { FleetFix } from "../fleet/FleetFix";
 import { DoneButton } from "../ops/TaskParts";
 import { RowAction } from "../people/expiry/Expiring";
+import { RecPanel } from "../recruiting/panels/RecPanel";
 import { RowDecision } from "../ui/templates/RowDecision";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
@@ -40,6 +41,7 @@ export function FixPanel(p: { m: ItemModel }) {
     </div>;
     case "shift": return <ShiftFix item={f.item} id={f.id} />;
     case "fleet": return <FleetFix f={f} />;
+    case "rec": return <RecPanel item={f.item} id={f.id} />;
     case "steps": return null;
   }
 }
