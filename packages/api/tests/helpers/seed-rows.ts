@@ -5,6 +5,7 @@ import { seedTimeRows } from "./seed-rows-time";
 import { seedHrRows } from "./seed-rows-hr";
 import { seedExpenseRows } from "./seed-rows-expenses";
 import { seedTenantConfigRows } from "./seed-rows-tenant";
+import { seedAccrualRows } from "./seed-rows-accrual";
 import { seedLedgerRows } from "./seed-rows-ledger";
 
 const AT = "2026-03-01T08:00:00.000Z";
@@ -119,6 +120,7 @@ async function seedOne(admin: Db, s: SeedCompany): Promise<void> {
   await seedDocumentRows(admin, c, rowId(c, "f1"), s.userId);
   await seedTenantConfigRows(admin, c, s.userId);
   await seedLedgerRows(admin, c, s.userId);
+  await seedAccrualRows(admin, c, s.userId);
 }
 
 /**
