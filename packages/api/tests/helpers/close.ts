@@ -14,7 +14,7 @@ export async function closeMonth(asker: Person, approver: Person,
   month: string, to: CloseTarget): Promise<string> {
   const id = await asker.as((tx, p, s) =>
     requestPeriodClose(tx, p, s, month, to, companyKey(p.companyId)));
-  await approver.as((tx, p, s) => approvePeriodClose(tx, p, s, id, companyKey(p.companyId)),
-    { mfa: true });
+  await approver.as((tx, p, s) => approvePeriodClose(tx, p, s, id,
+    companyKey(p.companyId)), { mfa: true });
   return id;
 }

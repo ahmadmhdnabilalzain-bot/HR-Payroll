@@ -205,7 +205,8 @@ export function controlCases(open: () => Promise<DbPair>): void {
       await expect(ask("closed")).rejects.toThrow(code("PERIOD_MOVE"));
       const id = await ask("soft-closed");
       const approve = (who: typeof fin, mfa: boolean) => who.as(
-        (tx, p, s) => approvePeriodClose(tx, p, s, id, companyKey(p.companyId)), { mfa });
+        (tx, p, s) => approvePeriodClose(tx, p, s, id,
+          companyKey(p.companyId)), { mfa });
       await expect(approve(fin, true)).rejects.toThrow(code("SOD_REFUSED"));
       await expect(approve(fin2, false)).rejects.toThrow(
         code("MFA_REQUIRED"));

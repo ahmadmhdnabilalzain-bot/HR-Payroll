@@ -44,8 +44,9 @@ export const PAY_EVENTS = ["pay-run", "pay-run-correction",
 /** Supplier bills and credit notes (finance slice B). */
 export const BILL_EVENTS = ["bill", "bill-credit-note"] as const;
 export const POSTING_EVENTS = [...PAY_EVENTS, ...BILL_EVENTS,
-  "salary-file-release", "statement-match", "accrual-run", "accrual-adjustment", "payroll-accrual",
-  "prepayment-release", "expense-accrual"] as const;
+  "salary-file-release", "statement-match", "accrual-run",
+  "accrual-adjustment", "payroll-accrual", "prepayment-release",
+  "expense-accrual"] as const;
 export type PostingEventType = (typeof POSTING_EVENTS)[number];
 
 export const isBillEvent = (e: PostingEventType): boolean =>
