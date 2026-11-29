@@ -2,7 +2,7 @@ import type { DocRecord, SamplePage } from "./types";
 
 /**
  * The sample file of a document, drawn at runtime as SVG: a plainly
- * FICTIONAL page in the bank's ink and paper, with a diagonal
+ * FICTIONAL page in the company's ink and paper, with a diagonal
  * "SAMPLE, fictional data" mark across every page, in the file and in
  * every copy of it. It is not a scan and not an official document:
  * no emblem, no valid machine-readable line, invented names only.

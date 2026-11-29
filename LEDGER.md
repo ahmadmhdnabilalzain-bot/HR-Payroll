@@ -1956,3 +1956,87 @@ for the next advisor check (24p).
   edit of a file that may have been applied, so it is the owner's call.
   A test (`posting-event-lists.test.ts`) now pins that, after all
   migrations, both event lists equal the engine's list.
+
+### 24ag. Tenant steps 11 to 14: read routes, pack tooling, tests, ratchet (technical rulings, 29 Nov)
+
+Scope read as the task's, not section 6 of the spec: read-only routes,
+pack tooling, the T1 to T11 test set, the ratchet. Not built (and not
+started): apply, review, rollback, export, the sandbox services, a dry-run
+route, any write route, the route sweep of spec 4.2 c, the JSON Schema
+file, a sub-profile layer file (no content invented, 24w), Arabic for the
+new words (they are the existing `wordsAr`).
+
+- Read routes (4, contract `routes-tenant.ts`, api `routes/tenant.ts`).
+  Every role reads a small view; the owner reads the whole config, the
+  version list and one stored pack. The profile row's route and the
+  company's name win over a stored pack (the stores the API already
+  trusts); no profile row reads as the first-company default, marked
+  `unset`. Three stored shapes only (`backfill`, `route-change`, `pack`);
+  any other shape, a digest mismatch, an unshipped layer version or a pack
+  that does not extend the profile's sector is a loud error, not a guess.
+  No new error codes (no catalogue text added). The API now depends on
+  `@payroll/tenant`, so `deploy/Dockerfile` copies its package, source,
+  layers and packs (not built into an image here; `ops:test` and the line
+  checks pass).
+- Module switches are served as stored, including `enabled: false`. The
+  server holds no module manifests, so it does not apply sector defaults
+  or dependency rules; that stays with the host that has them (the web
+  registry).
+- Pack tooling: `pnpm tenant list|validate|lint|diff|scaffold`. The pack
+  rules that lived only in tests are now `lintPack` (one definition, used
+  by the CLI and the tests). The lists of words that must not appear
+  (another sector's seed vocabulary, claim wording) sit in
+  `packages/tenant/layers/vocabulary.ts`, outside the audited `src`, so the
+  guard does not count against the ratchet. Scaffold: a new client starts
+  as a sandbox, nothing is invented, it writes only a new path and prints
+  the `PACKS` lines instead of editing the file.
+- T2 and T3 are a ratchet, not a green wall: `tenant-forbidden.baseline.json`
+  lists today's offenders (8 catalogue keys and 36 data fields for the
+  insurer and the contractor each, 1 data field for El Nilein, none for the
+  demo bank). A new offender fails; a cleaned one is reported. The owners
+  of the catalogues and the demo data (the Arabic and density agents) can
+  clean entries without being blocked and rewrite the baseline with
+  `TENANT_FORBIDDEN_WRITE=1`. T4 and T6 (browser) were not run.
+- Step 14 method: a literal is replaced only where it equals the demo
+  bank's word exactly, so the demo bank's text does not change; the other
+  tenants then say their own. The two senses of "bank" stay apart:
+  `theEmployer` (the client) and `payrollBank` (the bank that receives the
+  file and sends the statement). The words are read when a screen builds
+  its text (`tenant/say.ts`); a test fails if a top-level line of any
+  module calls one. Left alone on purpose: generic wording (the employee's
+  own bank account and details, "bank statement" as a noun), field names,
+  the sector enum, the Central Bank as a regulator's name, constants
+  evaluated when a module loads (navigation labels, `FIX_HOW`, `GRANTS`,
+  the Intel Pay page titles), text coupled to data in `demo-data`
+  (`Remedies`, `ItAskForm` place matching), and everything under
+  `payrun/`, `api/src/payroll/sif*`, `api/src/payables`, contract
+  `ledger-*` (other agents). Counts, in-scope files only (outside
+  `apps/web/src/demo`, `packages/demo-data`, the catalogues): 843 hits in
+  243 files before, 659 in 213 after (66 files edited: 147 fewer in
+  strings and code, 43 fewer in comments, 6 added in the new files'
+  comments). The audit by pattern for `web`: theBank 117 to 50,
+  bankPossessive 26 to 8, bank 498 to 437, salaryFile 153 to 116,
+  headOffice 2 to 1, places 6 to 5; the other packages are unchanged. The
+  baseline file was lowered for those `web.*` keys only (the `demo-data.*`
+  lines are left as they were: that package belongs to the density agent,
+  and its real counts are already a little below its baseline). The
+  `web.*` counts also include the demo folder and the catalogues, so the
+  Arabic and density agents' work lowers the same keys; a merge of the
+  baseline file needs the lower number on each line.
+- Zero is not reachable and was not faked: of the 463 `bank` hits left
+  in scope, 118 are a generic phrase ("bank details", "bank account",
+  "bank statement" and the like) and the other 345 are field names, enum
+  values (the sector), regulator names, text built when a module loads,
+  comments about the employee's own bank, or keywords. Some of the
+  load-time text still says the client's own word (the finance seat's job
+  line, the Intel Pay page titles); they need a lazy form of the seat and
+  page tables first.
+- Found, not changed: the requisition panel's `seam` paragraph
+  (`recruiting/panels/ReqPanel.tsx`) has a JSX text with literal quote and
+  plus characters inside it (`... the " + "bank's website) ...`), visible
+  on that screen. Fixing it changes the demo bank's text (and the
+  golden), so it is left for the owner; the two words in it stay counted.
+  Also: ReqPanel and the Exit page still say "the central bank" (a
+  regulator's name) for every tenant.
+- Not run: the browser specs (T4 leak scan, T6 golden, dead clicks), the
+  `*-pg.integration` suites, a Docker build.

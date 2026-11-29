@@ -1263,3 +1263,68 @@ the connection, signing and IT pages, the move to "teller" at
 yet taken from the name. The contractor seed serves every SME
 sub-profile until the hospitality and logistics seeds exist. Per-role
 `expiryOwner` and `fields` of a regulated role are not editable.
+
+### 11.3 Build status, routes, pack tooling, tests and the ratchet (29 Nov 2026)
+
+Built (the task's steps 11 to 14; the numbering of section 6 differs).
+
+Step 11, read-only routes. `GET /v1/tenant/config` (every role: name,
+sector, sub-profile, kind, route, words in both languages, module
+switches, current version), `GET /v1/tenant/config/full` (owner: the
+whole resolved config, the layer that set each value, the current
+version, the client pack id), `GET /v1/tenant/versions` and
+`GET /v1/tenant/versions/{version}` (owner: the list, and one stored
+pack as applied). The pure part is `resolveStored` in `@payroll/tenant`
+(`src/serve.ts`): profile row, stored versions and the company record
+to one config on the layers this build ships. A stored version is one
+of three shapes (`backfill`, `route-change`, `pack`); anything else, a
+digest that does not match, a layer version this build does not ship, or
+a pack that does not extend the profile's sector layer is an error, never
+a guess. The profile row's route and the company's name and Arabic name
+win over the stored pack (they are the stores the API already trusts).
+With no profile row the answer is the first-company default, marked
+`unset`, as `Company.wpsRoute` does. Security, access, integrations,
+retention and onboarding reach the owner only. The API image now carries
+the tenant package (`deploy/Dockerfile`). Not built: apply, review,
+rollback, export, the sandbox services, a dry-run route, any write.
+
+Step 12, pack tooling (`pnpm tenant <command>`, `src/cli.ts`):
+`list`, `validate <pack>`, `lint <pack> [--strict]`, `diff <a> <b>`,
+`scaffold --id --name --sector [--sub-profile] [--name-ar] [--format ts]
+[--out]`. A pack is a bundled tenant id or a JSON file. Lint is one
+definition (`src/lint.ts`) shared with the tests: schema, digest,
+secrets, layers, locks, unknown modules (against the web app's module
+files), claim wording, another client's name, another sector's seed
+vocabulary (`layers/vocabulary.ts`), the demo mark rule (24u), and
+Arabic forms (warnings). Scaffold writes only to a path that does not
+exist, invents no address, licence, telephone or colour, and starts a
+new client as a sandbox.
+
+Step 13, the test set. See the table below. T2 and T3 are a ratchet
+(`apps/web/tests/unit/tenant-forbidden.test.ts` and its baseline): a new
+offender fails, a cleaned one is reported and never blocks.
+
+- T1 (Status: counts, not a per-file list; Where:
+  `scripts/audit-tenant-words.test.mjs`)
+- T2 (Status: new, ratchet; Where: `tenant-forbidden.test.ts`)
+- T3 (Status: new, ratchet; Where: `tenant-forbidden.test.ts`)
+- T4 (Status: written, NOT RUN (browser); Where: `e2e/leak-scan.spec.ts`)
+- T5 (Status: existing; Where: `tenant-letterhead.test.ts`,
+  `tenants-three.test.tsx`)
+- T6 (Status: golden is a browser spec, NOT RUN; the headline-number half
+  runs in `tenants-three.test.tsx`)
+- T7 (Status: existing plus `serve.test.ts` and `tooling.test.ts`;
+  deferred: apply then rollback restores the digest, sandbox same pack and
+  seed same digest, because apply, rollback and the sandbox are not built)
+- T8 (Status: existing; Where: `tenant-wps.test.ts`, engine and API tests)
+- T9 (Status: existing; Where: `module-flags.test.ts`,
+  `tenants-three.test.tsx`)
+- T10 (Status: existing isolation tests plus
+  `tenant-config-routes.test.ts`; the route sweep of 4.2 c is not built)
+- T11 (Status: existing; Where: `tenant.test.ts`, `kernel-registry.test.ts`)
+
+Step 14, the ratchet. In files outside `apps/web/src/demo`,
+`packages/demo-data` and the i18n catalogues, text that names the client
+as "the bank" or says "salary file" is read from the tenant's words when
+it is shown (`apps/web/src/tenant/say.ts`; never at the top of a module,
+a test pins it). Counts are in LEDGER 24ag.

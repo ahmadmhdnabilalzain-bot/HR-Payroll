@@ -4,6 +4,7 @@ import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useRowLink } from "../../ui/RowLink";
 import s from "./dash.module.css";
+import { salaryFile } from "../../tenant/say";
 
 export type Tone = "bad" | "warn" | "good" | "wait";
 
@@ -118,7 +119,7 @@ export function useRunState(): { tone: Tone; word: string; who: string;
   const decides = `${who}, General manager, decides`;
   if (run.phase === "file") {
     return { tone: "good", word: "Signed off", who,
-      meta: `Decided by ${who}; the salary file can go` };
+      meta: `Decided by ${who}; the ${salaryFile()} can go` };
   }
   if (run.phase === "declined") {
     return { tone: "warn", word: "Sent back", who,

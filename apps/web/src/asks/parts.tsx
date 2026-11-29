@@ -12,6 +12,7 @@ import { SignStamp } from "../ui/SignStamp";
 import { Paper } from "../ui/templates";
 import { maySeePay } from "./model";
 import s from "./asks.module.css";
+import { tenantConfig, words } from "../tenant/tenant";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December"];
@@ -56,7 +57,8 @@ export function LetterView(p: { doc: LetterDoc; fresh?: string | null }) {
     ? <Money value={r.monthlySalary} tween={false} />
     : <span className={s.masked}>not shown to you</span>;
   const company = d.letterhead === "plain" ? data.companyName.en
-    : `${data.companyName.en} · Head office, Abu Dhabi`;
+    : `${data.companyName.en} · ${words().hq}, ${tenantConfig().identity
+      .emirate}`;
   const sign = d.chain.map((c) => {
     const m = d.signed.find((x) => x.order === c.order);
     return m === undefined ? (

@@ -6,7 +6,7 @@ const route = { section: "pay-run" as const, rest: ["recon"] };
 
 /**
  * Bank reconciliation: what the payroll says should have been paid,
- * against the bank statement. HR prepares, the General manager signs
+ * against the payroll bank's statement. HR prepares, the General manager signs
  * off. No count: sign off is not a decision in the approvals inbox,
  * so "Waiting for a decision" never moves.
  */

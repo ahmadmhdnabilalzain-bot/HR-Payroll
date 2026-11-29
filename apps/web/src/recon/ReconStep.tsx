@@ -9,8 +9,7 @@ import { payrollBank, salaryFile } from "../tenant/say";
 
 /**
  * The step after the salary file download: Bank reconciliation, with
- * where it stands ("Waiting for" the payroll bank's statement, "6
- * exceptions").
+ * where it stands ("Waiting for" its statement, "6 exceptions").
  * It is a pointer, not a decision: it adds nothing to "Waiting for a
  * decision".
  */

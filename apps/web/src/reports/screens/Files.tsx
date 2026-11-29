@@ -14,8 +14,8 @@ import { payrollBank, salaryFile } from "../../tenant/say";
 type Show = "all" | "ready" | "waiting";
 
 /**
- * Salary file register: every salary file made for the bank, from
- * the run's own file (the same one the pay run downloads). A filter
+ * Salary file register: every salary file made for the payroll bank,
+ * from the run's own file (the same one the pay run downloads). A filter
  * by where each file stands; an empty filter says so in words.
  */
 export function Files() {

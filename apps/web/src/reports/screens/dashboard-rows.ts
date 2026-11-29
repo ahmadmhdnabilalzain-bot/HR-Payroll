@@ -10,6 +10,7 @@ import {
 import { hours, percent, plural, share } from "../fmt";
 import type { Cell } from "../../ui/templates";
 import type { ReportsSource } from "../types";
+import { salaryFile } from "../../tenant/say";
 
 /** HR dashboard rows: people, papers and what is waiting. Pure. */
 export function hrDashboardRows(src: ReportsSource, data: DemoData,
@@ -79,7 +80,7 @@ export function execDashboardRows(src: ReportsSource, data: DemoData,
       `${hours(now.overtimeMinutes)} hours across ` +
         `${plural(now.overtimePeople, "person", "people")}; ` +
         `${money(before.overtimeAmount)} in ${before.label}`],
-    ["Held out of the salary file", { fils: fig.heldNetFils },
+    [`Held out of the ${salaryFile()}`, { fils: fig.heldNetFils },
       "Net pay with no valid bank account yet"],
     ["Waiting for your decision", String(waiting),
       "Open Home to decide"],

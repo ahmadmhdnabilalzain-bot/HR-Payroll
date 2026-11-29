@@ -4,6 +4,7 @@ import { History } from "./History";
 import { visaRows } from "./model";
 import c from "./papers.module.css";
 import { usePapers } from "./usePapers";
+import { SalaryFile } from "../../tenant/say";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December"];
@@ -26,7 +27,7 @@ export function Calendar() {
   const events: CalEvent[] = [
     ev("pay", pay.cutOff, "shift", "Cut-off"),
     ev("pay", pay.approveBy, "shift", "Sign off by"),
-    ev("pay", pay.sifDue, "shift", "Salary file due"),
+    ev("pay", pay.sifDue, "shift", `${SalaryFile()} due`),
     ev("pay", pay.payday, "shift", "Payday"),
     ...p.data.documents().map((x) => ev("docs", x.expiresOn, "waiting",
       `${x.kind[p.lang]}: ${p.nameOf(x.employeeId)}`)),
