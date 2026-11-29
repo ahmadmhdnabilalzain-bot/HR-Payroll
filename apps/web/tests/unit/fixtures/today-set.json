@@ -1574,6 +1574,46 @@
    "ip.settings",
    "setup",
    "pay"
+  ],
+  [
+   "desk.agency",
+   "people",
+   "hiring"
+  ],
+  [
+   "desk.asof",
+   "people",
+   "insight"
+  ],
+  [
+   "desk.courier",
+   "people",
+   "requests"
+  ],
+  [
+   "desk.cover",
+   "time",
+   "leave"
+  ],
+  [
+   "desk.dates",
+   "time",
+   "leave"
+  ],
+  [
+   "desk.landing",
+   "people",
+   "moves"
+  ],
+  [
+   "desk.my-landing",
+   "me",
+   "mine"
+  ],
+  [
+   "desk.trees",
+   "me",
+   "mine"
   ]
  ],
  "sections": [
@@ -1594,7 +1634,8 @@
   "okr",
   "intel",
   "intel-pay",
-  "docread"
+  "docread",
+  "desk"
  ],
  "views": [
   "docread",
@@ -1614,7 +1655,8 @@
   "reports",
   "setup",
   "s",
-  "time-off"
+  "time-off",
+  "desk"
  ],
  "itemTypes": [
   "pay-issue",
@@ -1645,7 +1687,8 @@
   "rec-reminder",
   "okr",
   "clock-alert",
-  "gov"
+  "gov",
+  "desk"
  ],
  "fixKinds": [
   "iban",
@@ -1932,7 +1975,9 @@
   "ops-set": "reduceOps",
   "ip-log": "reduceIp",
   "ip-unlog": "reduceIp",
-  "intel": "reduceIntel"
+  "intel": "reduceIntel",
+  "desk-log": "desk",
+  "desk-unlog": "desk"
  },
  "initialKeys": [
   "role",
@@ -2122,7 +2167,8 @@
   "ops",
   "ipLog",
   "nextIp",
-  "intel"
+  "intel",
+  "desk"
  ],
  "initial": {
   "role": "51121d030781edd5f69cf4b8947dd10e66a50d6b",
@@ -2312,7 +2358,8 @@
   "ops": "041c5fa451c2eb1d1a8d88b20bbd482a70a47d25",
   "ipLog": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d",
   "nextIp": "6b86b273ff34fce19d6b804eff5a3f5747ada4ea",
-  "intel": "a23d3bb8dbb5134966db8e76c354660c53e3cbce"
+  "intel": "a23d3bb8dbb5134966db8e76c354660c53e3cbce",
+  "desk": "36f5dfa41b7a21452aed680507cd5f94158465ab"
  },
  "auditCases": [
   "iban",
@@ -2459,7 +2506,9 @@
   "ip-unlog",
   "ops-log",
   "ops-set",
-  "ops-unlog"
+  "ops-unlog",
+  "desk-log",
+  "desk-unlog"
  ],
  "noteProviders": [
   "hiringNotes",

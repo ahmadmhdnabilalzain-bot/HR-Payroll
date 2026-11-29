@@ -130,6 +130,7 @@ describe("boundaries", () => {
       "src/tenant/company.ts",
       "src/commissions/source.ts",
       "src/regulated-roles/source.ts",
+      "src/desk/data.ts",
       "src/intel/pay/data.ts",
     ];
     expect([...filesImporting(/^@payroll\/demo-data/)].sort())
