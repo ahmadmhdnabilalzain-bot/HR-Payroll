@@ -1,3 +1,4 @@
+import { whyNotExtras, type HireExtras } from "../hirepol/model";
 import type { RequestStatus, Urgency } from "./data/hiring-types";
 import type { MovesSlice, MoveStep } from "./moves-state";
 import type { Role } from "./state";
@@ -29,6 +30,9 @@ export interface HiringDraft {
   niceToHave: string[];
   stages: { name: string; panel: { id: string; name: string }[] }[];
   hiringManagerId: string;
+  /** The package, years and nationality asked, and the chain (24cf).
+   * Left out of a draft saved before they existed. */
+  extras?: HireExtras;
 }
 
 interface Who { by: string; role: Role; on: string }
@@ -168,6 +172,8 @@ export function reduceHiring<S extends HiringSlice>(s: S,
     xs.some((x) => x.id === id);
   switch (a.type) {
     case "hiring-raise":
+      if (a.draft.extras !== undefined &&
+        whyNotExtras(a.draft.extras) !== null) return s;
       return { ...s, hiringNew: [...s.hiringNew, { ...a.draft, ...a.who,
         id: `hreq-new-${n}`, n: a.n }], hiringDrafts: without(
         s.hiringDrafts, a.who.by), nextHiring: n + 1 };

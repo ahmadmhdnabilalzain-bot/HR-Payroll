@@ -22,6 +22,8 @@ function Elsewhere(p: { o: Other }) {
       say("els.count", { n: state.bonusRuns.length })],
     [say("type.commission"), hrefOf("pay-run", "commission"), ""],
     [say("type.settlement"), hrefOf("pay-run", "settlements"), ""],
+    [say("type.leaveAdvance"), hrefOf("leaveadv"),
+      say("els.leaveAdv", { n: state.leaveAdv.items.length })],
   ];
   return (
     <>

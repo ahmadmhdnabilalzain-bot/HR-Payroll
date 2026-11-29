@@ -6,6 +6,7 @@ import type { DemoState } from "../../demo/state";
 import { personFor, requestRows as leaveRows } from "../../demo/time-off";
 import {
   budgetRows,
+  financeHolds,
   requestHref,
   requestsNow,
 } from "../../people/hiring/model";
@@ -345,7 +346,8 @@ export function kpisTile(c: Ctx): Tile {
 export function hiringTile(c: Ctx): Tile {
   const rows = requestsNow(c.d, c.s);
   const n = (st: string) => rows.filter((r) => r.status === st);
-  const mine = c.s.role === "gm" ? n("with-gm") : n("with-hr");
+  const mine = c.s.role === "gm" ? n("with-gm").filter((r) =>
+    !financeHolds(r, c.s.hirePol)) : n("with-hr");
   const first = mine[0];
   return { id: "hiring", title: B.hiring, count: n("open").length,
     unit: B.openPositions,

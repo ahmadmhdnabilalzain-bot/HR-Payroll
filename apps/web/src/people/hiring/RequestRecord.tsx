@@ -1,3 +1,4 @@
+import { Terms } from "../../hirepol/Terms";
 import type { Fils } from "@payroll/engine";
 import { useRef, useState, type ReactNode } from "react";
 import { Explainable } from "../../components/explain";
@@ -26,6 +27,7 @@ import { Dot } from "../moves/Dot";
 import { reqNow, STAGE_WORD, useActor, type Tone } from "../moves/view";
 import {
   actsFor,
+  financeHolds,
   budgetRows,
   canSeeRequest,
   candidatesOf,
@@ -79,7 +81,8 @@ export function RequestRecord(p: { id: string }) {
   if (!canSeeRequest(data, state, r)) return <Outside />;
   const req = data.moves.requisitions().find((x) =>
     x.id === r.requisitionId);
-  const acts = actsFor(r, state.role, me);
+  const held = financeHolds(r, state.hirePol);
+  const acts = actsFor(r, state.role, me, held);
   const last = undoable(r, me);
   const staff = state.role === "hr" || state.role === "gm";
 
@@ -171,12 +174,16 @@ export function RequestRecord(p: { id: string }) {
         status={{ word: data.hiring.statusText[r.status],
           tone: PILL[r.status] }}
         stats={stats}
-        next={deciding ? `${NEXT[r.status]} ${headWords(data, state, r)}`
-          : NEXT[r.status]}
+        next={held ? "Finance checks the cost first, then the General " +
+          `manager signs off. ${headWords(data, state, r)}`
+          : deciding ? `${NEXT[r.status]} ${headWords(data, state, r)}`
+            : NEXT[r.status]}
         actions={actions}
         tabs={[
           { id: "summary", label: "Summary", render: () => (
             <Summary r={r} band={band} staff={staff} />) },
+          { id: "terms", label: "Package", render: () => (
+            <Terms r={r} />) },
           { id: "thread", label: `Messages (${messages})`, render: () => (
             <div className={h.stack}>
               <Flip keys={r.events.map((e) => e.id)}>

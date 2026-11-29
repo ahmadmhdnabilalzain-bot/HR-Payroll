@@ -17,6 +17,13 @@ import type {
   HiringStep,
 } from "../../demo/hiring-state";
 import { hrefOf } from "../../demo/route";
+import {
+  chainOfExtras,
+  checkOf,
+  needsFinance,
+  type HireExtras,
+  type HirePol,
+} from "../../hirepol/model";
 import type { DemoState, Role } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { offerNow, reqNow, stageNow } from "../moves/view";
@@ -41,6 +48,11 @@ export interface RequestNow extends HiringRequestView {
   edit: HiringEdit | null;
   /** The status a resume goes back to. */
   heldFrom: RequestStatus | null;
+  /** The package, years and nationality asked (24cf); null for a
+   * request that was seeded or raised before they existed. */
+  extras: HireExtras | null;
+  /** Steps and edits so far: Finance's check is tied to it. */
+  rev: number;
 }
 
 const ROLE_WORD: Record<Role, string> = { hr: "HR manager",
@@ -73,7 +85,9 @@ function seedsOf(d: DemoData, s: S): HiringRequestView[] {
     const raiser = d.people.person(x.by);
     const boss = d.people.person(x.hiringManagerId);
     return { id: x.id, number: d.hiring.number(x.n), jobKey: x.jobKey,
-      title: d.hiring.jobTitle(x.jobKey), departmentId: x.departmentId,
+      title: x.extras !== undefined && x.extras.title !== ""
+        ? x.extras.title : d.hiring.jobTitle(x.jobKey),
+      departmentId: x.departmentId,
       departmentText: d.hiring.departmentText(x.departmentId),
       locationText: boss?.branch.en ?? "", budgetId: x.budgetId,
       requisitionId: null, reason: x.reason,
@@ -147,11 +161,14 @@ export function requestsNow(d: DemoData, s: S): RequestNow[] {
       niceToHave: edit.niceToHave, grade: edit.grade,
       timeToFillDays: edit.timeToFillDays }), status,
     signedOffIso: signed, session: made.has(r.id), steps, edit,
-    heldFrom, events: [...r.events, ...mine] };
+    heldFrom, extras: s.hiringNew.find((x) => x.id === r.id)?.extras
+      ?? null, rev: steps.length + edits.length,
+    events: [...r.events, ...mine] };
   });
 }
 
-/** Who may see a request: HR and the GM all; a manager their own. */
+/** Who may see a request: HR and the GM all; a manager their own. The
+ * Finance seat checks from its own page (`#/hirepol/check`), not here. */
 export function canSeeRequest(d: DemoData, s: Pick<S, "role">,
   r: Pick<HiringRequestView, "raisedById" | "hiringManagerId">): boolean {
   if (s.role === "hr" || s.role === "gm") return true;
@@ -182,8 +199,18 @@ const ACT = (id: ActId, label: string, to: RequestStatus,
   note: Act["note"], primary = false): Act =>
   ({ id, label, to, note, primary });
 
-/** What the role may do with the request in its status now. */
-export function actsFor(r: RequestNow, role: Role, me: string): Act[] {
+/** True while the General manager waits for Finance's check (24cf). */
+export const financeHolds = (r: RequestNow, pol: Pick<HirePol, "checks">):
+  boolean => r.status === "with-gm" &&
+  needsFinance(chainOfExtras(r.extras)) &&
+  checkOf(pol.checks, r.id, r.rev) === undefined;
+
+/**
+ * What the role may do with the request in its status now. `held` is
+ * `financeHolds`: the General manager's sign-off waits for Finance.
+ */
+export function actsFor(r: RequestNow, role: Role, me: string,
+  held = false): Act[] {
   const raiser = r.raisedById === me && mayRaise(role);
   const out: Act[] = [];
   const hr = role === "hr";
@@ -203,8 +230,10 @@ export function actsFor(r: RequestNow, role: Role, me: string): Act[] {
       break;
     case "with-gm":
       if (gm) {
-        out.push(ACT("signoff", "Sign off", "open", "optional", true),
-          ACT("changes", "Ask for changes", "changes", "required"),
+        if (!held) {
+          out.push(ACT("signoff", "Sign off", "open", "optional", true));
+        }
+        out.push(ACT("changes", "Ask for changes", "changes", "required"),
           ACT("decline", "Decline", "declined", "required"),
           ACT("hold", "Put on hold", "on-hold", "optional"));
       }
@@ -510,6 +539,7 @@ const task = (me: string, id: string, title: string,
 /** The role's hiring tasks: each closes when the request moves on. */
 export function hiringTasks(d: DemoData, s: S)
   : (HomeTask & { href: string })[] {
+  if (!mayRaise(s.role)) return [];
   const me = personFor(d, s.role);
   const out: (HomeTask & { href: string })[] = [];
   for (const r of visibleRequests(d, s)) {
@@ -519,7 +549,8 @@ export function hiringTasks(d: DemoData, s: S)
       out.push(task(me, `hiring:review:${r.id}`, `Review the hiring ` +
         `request for ${r.title}`, who, "approval", href));
     }
-    if (s.role === "gm" && r.status === "with-gm") {
+    if (s.role === "gm" && r.status === "with-gm" &&
+      !financeHolds(r, s.hirePol)) {
       out.push(task(me, `hiring:signoff:${r.id}`, `Sign off the ` +
         `hiring request for ${r.title}`, who, "approval", href));
     }
@@ -553,6 +584,7 @@ export function hiringTasks(d: DemoData, s: S)
 /** What the role hears about: other people's steps and messages. */
 export function hiringNotes(d: DemoData, s: S)
   : (HomeNotification & { href: string })[] {
+  if (!mayRaise(s.role)) return [];
   const me = personFor(d, s.role);
   const out: (HomeNotification & { href: string })[] = [];
   for (const r of visibleRequests(d, s)) {

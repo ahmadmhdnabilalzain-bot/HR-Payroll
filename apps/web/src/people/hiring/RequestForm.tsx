@@ -12,6 +12,12 @@ import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { PageHead } from "../../ui/templates";
 import tp from "../../ui/templates/templates.module.css";
+import { ExtrasFields } from "../../hirepol/ExtrasFields";
+import { extrasOf, formOf, rawExtras, type ExtrasForm }
+  from "../../hirepol/form";
+import { entryOfRole, libraryOf, type LibEntry }
+  from "../../hirepol/model";
+import { useWords } from "../../hirepol/words";
 import { DateField } from "../DateField";
 import { useActor } from "../moves/view";
 import { Picker } from "../Picker";
@@ -54,6 +60,9 @@ export function RequestForm(p: { budgetId: string | null }) {
   const depts = data.hiring.departments();
   const asOf = data.hiring.asOf;
   const saved = state.hiringDrafts[me];
+  const say = useWords();
+  const pol = state.hirePol;
+  const lib = libraryOf(data, pol);
   const rolesIn = (d: string) => {
     const xs = allRoles.filter((r) => r.departmentIds.includes(d));
     return xs.length > 0 ? xs : allRoles;
@@ -101,16 +110,46 @@ export function RequestForm(p: { budgetId: string | null }) {
   const [boss, setBoss] = useState(init.hiringManagerId);
   const [stages, setStages] = useState(init.stages);
   const [problems, setProblems] = useState<string[]>([]);
+  const [ex, setEx] = useState<ExtrasForm>(() => formOf(
+    saved?.extras ?? null, entryOfRole(lib, init.jobKey)));
 
   const role = allRoles.find((r) => r.jobKey === jobKey) ?? allRoles[0]!;
   const band = data.hiring.band(grade);
   const locked = budgetId !== null;
   const retemplate = (k: string, d: string): void => {
-    if (!jdOwn) setJd(data.hiring.jobDescription(k, d));
-    const c = data.hiring.criteria(k);
+    const e = entryOfRole(lib, k);
+    if (!jdOwn) {
+      setJd(e?.edited === true ? e.description
+        : data.hiring.jobDescription(k, d));
+    }
+    const c = e ?? data.hiring.criteria(k);
     setMust(c.mustHave.join("\n"));
     setNice(c.niceToHave.join("\n"));
+    if (e !== undefined) {
+      setEx((x) => ({ ...x, templateId: e.id, title: "",
+        years: String(e.yearsMin) }));
+    }
   };
+  /** A library entry picked: its text, criteria, years and, for a
+   * position the client added, its name; the grade follows its role. */
+  const pickEntry = (id: string): void => {
+    const e = lib.find((x) => x.id === id);
+    if (e === undefined) return;
+    if (!locked) {
+      setJobKey(e.jobKey);
+      setGrade(allRoles.find((r) => r.jobKey === e.jobKey)?.gradeMin ??
+        grade);
+    }
+    setJd(e.description);
+    setJdOwn(false);
+    setMust(e.mustHave.join("\n"));
+    setNice(e.niceToHave.join("\n"));
+    setEx((x) => ({ ...x, templateId: e.id, years: String(e.yearsMin),
+      title: e.kind === "role" ? "" : e.title }));
+  };
+  const offered = (): LibEntry[] => lib.filter((e) => locked
+    ? e.jobKey === jobKey : e.kind !== "role" ||
+      rolesIn(dept).some((r) => r.jobKey === e.jobKey));
   const setRole = (k: string, d = dept): void => {
     setJobKey(k);
     setGrade(allRoles.find((r) => r.jobKey === k)?.gradeMin ?? grade);
@@ -144,10 +183,13 @@ export function RequestForm(p: { budgetId: string | null }) {
     startIso: start, urgency, timeToFillDays: Number(ttf), grade,
     jobDescription: jd, mustHave: lines(must), niceToHave: lines(nice),
     stages: stages.filter((x) => x.name.trim() !== ""),
-    hiringManagerId: boss });
+    hiringManagerId: boss, extras: rawExtras(ex, pol.chain,
+      Number(band.min)) });
   const submit = (): void => {
-    const draft = draftNow();
+    const x = extrasOf(ex, pol.chain, Number(band.min));
+    const draft = { ...draftNow(), ...(x.ok ? { extras: x.extras } : {}) };
     const found = data.hiring.check(draft);
+    if (!x.ok) found.push(say(`why.${x.why}`));
     if (reason === "replacement" && replaces.trim() === "") {
       found.push("Say who the person replaces.");
     }
@@ -158,8 +200,9 @@ export function RequestForm(p: { budgetId: string | null }) {
     dispatch({ type: "hiring-raise", draft, who: { by: actor.id,
       role: actor.role, on: actor.on },
     n: data.hiring.requests().length + state.hiringNew.length + 1 });
-    toast.show(`${role.title}: sent to HR, then to the General manager ` +
-      "for sign-off", () => dispatch({ type: "hiring-raise-undo", id }));
+    toast.show(say(`form.sent.${pol.chain}`, { title: ex.title !== ""
+      ? ex.title : role.title }), () => dispatch({
+      type: "hiring-raise-undo", id }));
     location.hash = requestHref(id);
   };
   const [savedNow, setSavedNow] = useState(false);
@@ -184,9 +227,10 @@ export function RequestForm(p: { budgetId: string | null }) {
       <PageHead title="Request a hire"
         back={{ label: "Hiring requests", href: hrefOf("people", "hiring",
           "requests") }}
-        lede={"HR reviews it first, then the General manager signs off " +
-          "the budget. Every question stays on the request, not in " +
-          "email."} />
+        lede={(pol.chain === "hr-gm" ? "HR reviews it first, then the " +
+          "General manager signs off the budget." : say(
+            `form.hint.${pol.chain}`)) + " Every question stays on the " +
+          "request, not in email."} />
       {fromDraft && saved !== undefined && (
         <p className={h.draftNote}>
           <span>{`Your draft, saved ${data.hiring.dateText(saved.on)}. ` +
@@ -263,6 +307,9 @@ export function RequestForm(p: { budgetId: string | null }) {
             )}
           </section>
 
+          <ExtrasFields f={ex} lib={offered()} onChange={setEx}
+            onTemplate={pickEntry} />
+
           <section className={h.group} aria-labelledby="hf-g2">
             <h2 id="hf-g2" className={h.section}>Timing</h2>
             <div className={h.field}>
@@ -306,7 +353,9 @@ export function RequestForm(p: { budgetId: string | null }) {
               <button type="button" className={`${b.btn} ${b.secondary}`}
                 disabled={!jdOwn}
                 onClick={() => {
-                  setJd(data.hiring.jobDescription(jobKey, dept));
+                  const e = entryOfRole(lib, jobKey);
+                  setJd(e?.edited === true ? e.description
+                    : data.hiring.jobDescription(jobKey, dept));
                   setJdOwn(false);
                 }}>
                 <Icon name="undo" size={16} />
@@ -379,7 +428,7 @@ export function RequestForm(p: { budgetId: string | null }) {
             budget</strong>}</span>
           <span className={h.barHint} data-saved={savedNow}
             role="status">{savedNow ? "Draft saved. Only you can see it."
-              : "HR reviews it first, then the General manager signs off."}
+              : say(`form.hint.${pol.chain}`)}
           </span>
         </p>
         <div className={h.barActions}>

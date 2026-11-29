@@ -50,6 +50,11 @@ const FLOW_AREAS = ["pay.check", "otherpay.list"];
 /** The journal export page (24bx). */
 const GEX_AREAS = ["ledger.export"];
 
+/** The hiring requisition's settings and Finance check, and leave
+ * salary in advance (24cf). */
+const REQ_AREAS = ["setup.hire-rules", "hirepol.check",
+  "me.leave-advance", "leaveadv.list"];
+
 /** The daily-work desk's second batch (append-only, own lines). */
 const DESK_BATCH_2 = [
   "desk.paste",
@@ -77,9 +82,9 @@ const ADDED = {
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
     ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, "me.resign",
-    ...FLOW_AREAS, ...GEX_AREAS],
+    ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
-    "absence", "payables", "otherpay", "paypolicy"],
+    "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall"],
@@ -111,7 +116,13 @@ const ADDED = {
     "gex-log",
     // The settlement document of the exit flow (24cd).
     "settle-doc-issue", "settle-doc-sign", "settle-doc-refuse",
-    "settle-doc-withdraw", "settle-doc-undo"],
+    "settle-doc-withdraw", "settle-doc-undo",
+    // The hiring requisition's settings and check, and leave salary in
+    // advance (24cf).
+    "hp-chain", "hp-nationality", "hp-tpl-save", "hp-tpl-reset",
+    "hp-tpl-add", "hp-tpl-remove", "hp-check", "hp-check-undo",
+    "la-send", "la-sign", "la-decline", "la-undo", "la-withdraw",
+    "la-paid", "la-policy"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -121,8 +132,8 @@ const ADDED = {
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
-    "settleDocs", "nextSettleDoc"],
-  slices: 13,
+    "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv"],
+  slices: 15,
 };
 
 /**
@@ -235,8 +246,8 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "gexport", "hrflags", "ledger", "otherpay", "pay",
-        "payables",
+        "absence", "gexport", "hrflags", "leaveadv", "ledger", "otherpay",
+        "pay", "payables",
         "payrun", "people-expiry",
         "people-more", "people-requests", "resign", "timeoff"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
@@ -244,9 +255,9 @@ describe("the registry equals today's lists", () => {
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
       .toEqual(["hiring", "asks", "recruiting", "absence", "emirati",
-        "gexport", "hrflags",
-        "ledger", "otherpay", "pay", "payables", "payrun", "people-expiry",
-        "people-more", "resign"]);
+        "gexport", "hirepol", "hrflags", "leaveadv", "ledger", "otherpay",
+        "pay", "payables", "payrun", "people-expiry", "people-more",
+        "resign"]);
   });
 
   it("demo-data exports: the barrel is frozen", () => {

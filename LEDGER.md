@@ -4918,3 +4918,96 @@ Residuals
 - Claims repaid through the file are not matched to statement lines: 1090
   keeps their credit until a statement step exists for claims.
 - The tenant words ratchet baseline did not move.
+
+### 24cf. Hiring requisition and leave salary in advance (29 Nov)
+
+Built from the 24cc rulings. Both extend what existed; nothing was
+duplicated. Existing before this section: the hiring request and its
+form (`people/hiring`, HR then the General Manager), the job post and its
+internal publish and the referral page (`recruiting`, `people.referrals`),
+the salary-advance request (`pay/Loans`, kind "advance") and its recovery
+(`payfx`), and Other payments (`otherpay`).
+
+**A. Hiring requisition (module `hirepol`, section `#/hirepol`)**
+- The request form gains a "Package and requirements" section: a template
+  picker, the allowance breakdown (basic, housing, transport, other, whole
+  fils, Hide-amounts masks the inputs), years of experience, nationality
+  (a pick with "Does not matter" first) and the reason in words. Headcount
+  and the new or replacement reason were already there. It travels on the
+  request as `HireExtras` (`HiringDraft.extras`, optional, so a draft saved
+  before it, and every seeded request, is unchanged). An empty Basic is the
+  foot of the grade's band, so the form's earlier flow is unchanged.
+- Template library: the roster's own roles (teller, accountant, HR officer
+  and the rest, from the tenant's data, not from literals), plus a starter
+  that is not tied to a role (Driver), plus positions the client adds.
+  HR edits any entry for this client or puts it back; edits are audited
+  and held in the state (`hirePol.edits`, `hirePol.custom`).
+- Chain: a per-client setting on Setup, Who signs what: "HR, then the
+  General Manager" (the default, exactly as before) or "HR, Finance checks
+  the cost, then the General Manager". Only the General Manager changes it.
+  A request keeps the chain it was raised under (`extras.chain`). With the
+  Finance step the General Manager's Sign off waits for the Finance seat's
+  check (page `#/hirepol/check`, grant `finance_officer`); the status
+  words are unchanged (`with-gm` still means "waits for the final
+  sign-off"), so tiles, tasks and the audit read as before.
+  Finance's check is tied to the request as it stood: any later step or
+  edit (asked for changes, sent again, put on hold) puts it aside, so it
+  never covers a request that changed. The Finance seat works from its own
+  page, not the request page, and Home's tile and tasks for the General
+  Manager leave out a request held for Finance.
+- Post draft: the existing job post (`defaultPost`) adds the years asked
+  and, only when the client turns it on, the nationality asked. It never
+  carries the package. Publishing outside stays a seam (inventory 11.08).
+- Referral: the existing referral on a published position
+  (`#/people/recruiting/referrals`, no points) is linked from the job post.
+- Not extended: the API (`/v1/requisitions`).
+
+**B. Leave salary in advance (module `leaveadv`, section `#/leaveadv`)**
+- An employee asks before a planned vacation: dates (from their own leave
+  or other dates), amount, months to recover it over, a reason. The client's
+  limits are settings in the state (`leaveAdv.policy`), changed by the
+  General Manager on Setup (audited, no amount in the line): the chain
+  (HR checks, [Finance checks], General Manager signs off), the most to ask
+  for (a percent of one month's basic and/or an amount; 0 turns a limit
+  off), days of notice, most months to recover, when recovery starts (the
+  pay month of the return, or the next run), and whether an open loan or
+  advance blocks a new one. The numbers shipped are starting values only.
+  A request fixes the chain, the cap and the first month when it is sent.
+- Sign-off by seat (reusing `whyNotSign`/`whyNotUndo`); the person who
+  asked never signs their own; each step is taken back only by its taker.
+- Pay effect: once signed off it becomes a payfx effect of kind "advance"
+  ("Leave salary advance repayment"), instalments from the policy month,
+  within the engine's deduction limits (what does not fit is deferred, as
+  for a loan). The pay run itself does not pay it. The untouched demo has
+  no effect, no approval, no task, so every headline figure is unchanged.
+- The payment of the advance is recorded on its own page (HR or Finance,
+  a typed reference), labelled "Not a payroll" (24ba); Other payments lists
+  it under its own type, read only. It posts nothing to the books yet.
+- IT sees no pay (turned away); Finance sees amounts and dates, not names;
+  Hide amounts masks the page and the inputs.
+
+**Tests**: `tests/unit/hirepol.test.ts`, `tests/unit/leaveadv.test.ts`,
+the words in `flow-words.test.ts`, `kernel-registry.test.ts` ADDED lists
+(areas, sections, reducers, state keys, 11 slices). E2E: `e2e/hiring-req`
+(shard people) and `e2e/leave-advance` (shard pay), written and not run in
+this session (no browser could be started on the shared machine).
+
+**Open questions for the owner**
+1. Nationality on a hiring request: it is recorded for HR, and the post
+   draft leaves it out unless the General Manager turns it on. Whether a
+   post may name a nationality is for the client and its adviser; the
+   recruiting module already says nationality is held for Emiratisation
+   reporting only. Confirm.
+2. Who signs when HR or the General Manager is the one asking? Leave
+   advance: nobody signs their own, so HR's own request needs another HR
+   person, which a small client may not have. Hiring: not enforced yet.
+3. Should the payment of a leave advance post to the books (an
+   employee-receivable entry) the way Other payments do? Not built.
+4. A leave advance counts as open until its last recovery month has
+   passed, then a person may ask again. Confirm, or name another rule.
+   Does an open loan block a leave advance? The client setting says yes by
+   default and is changeable; the check reads the person's loans and their
+   waiting requests on the form only (not re-checked by the reducer).
+5. Hiring chain: only the pay run's two chains are offered. A one-step
+   chain (HR alone) is not built.
+6. The IT manager and the chairman's board cannot ask for an advance.

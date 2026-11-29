@@ -72,8 +72,9 @@ export const GRANTS: readonly Grant[] = [
       "intel.decisions",
       // The pay run's Finance check (totals only), the ledger, supplier
       // payables and Other payments (LEDGER 24bf).
-      "pay.check", "otherpay.list", "ledger.journals", "ledger.chart",
-      "ledger.trial", "ledger.matrix", "ledger.periods", "ledger.export",
+      "pay.check", "otherpay.list", "hirepol.check", "leaveadv.list",
+      "ledger.journals", "ledger.chart", "ledger.trial", "ledger.matrix",
+      "ledger.periods", "ledger.export",
       "payables.suppliers", "payables.bills", "payables.payments",
       "payables.statement"],
     data: ["expense claims", "bank statement and its matches",

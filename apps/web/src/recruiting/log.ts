@@ -22,7 +22,7 @@ import { defaultPost, type ReqView } from "./reqs";
  * entry that an undo took back. Pure.
  */
 
-type S = Pick<DemoState, "recLog" | "moveSteps">;
+type S = Pick<DemoState, "recLog" | "moveSteps" | "hirePol">;
 
 /** Entries still in force: not an undo, and not taken back. */
 export function liveEntries(s: Pick<DemoState, "recLog">): RecEntry[] {
@@ -223,7 +223,7 @@ export function postOf(d: DemoData, s: S, r: ReqView): { post: JobPost;
   const on = pub !== undefined && pub.op.kind === "post-publish"
     && pub.op.on;
   return { post: save !== undefined && save.op.kind === "post-save"
-    ? save.op.post : defaultPost(d, r), edited: save !== undefined,
+    ? save.op.post : defaultPost(d, r, s), edited: save !== undefined,
   published: on || (pub === undefined && r.requisition?.published === true),
   publishedOn: on && pub !== undefined ? pub.on : null };
 }

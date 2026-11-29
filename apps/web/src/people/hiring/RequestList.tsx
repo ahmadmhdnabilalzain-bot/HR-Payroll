@@ -8,6 +8,7 @@ import { Dot } from "../moves/Dot";
 import type { Tone } from "../moves/view";
 import {
   actsFor,
+  financeHolds,
   mayRaise,
   requestHref,
   timelineOf,
@@ -29,7 +30,8 @@ export function RequestList() {
   const me = personFor(data, state.role);
   const rows = [...visibleRequests(data, state)].reverse();
   const mine = (r: RequestNow): boolean =>
-    actsFor(r, state.role, me).some((a) => a.primary);
+    actsFor(r, state.role, me, financeHolds(r, state.hirePol))
+      .some((a) => a.primary);
   /** "In 21 days" to the offer target, or late, for open positions. */
   const plan = (r: RequestNow): string => {
     if (r.status !== "open") return "";

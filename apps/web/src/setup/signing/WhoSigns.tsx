@@ -13,6 +13,8 @@ import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { NotFound } from "../../people/papers/Outside";
 import b from "../../ui/button.module.css";
+import { HireSettings } from "../../hirepol/Settings";
+import { AdvPolicyPanel } from "../../leaveadv/Policy";
 import { ChainSetting } from "../../payrun/flow/ChainSetting";
 import { FilterList, PageFoot, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
@@ -81,6 +83,8 @@ function WhoSignsList() {
       ]}
       empty="No request types." />
     <ChainSetting />
+    <HireSettings />
+    <AdvPolicyPanel />
     </>
   );
 }
