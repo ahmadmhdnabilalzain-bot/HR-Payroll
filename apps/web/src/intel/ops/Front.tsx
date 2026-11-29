@@ -1,6 +1,6 @@
 import { hrefOf } from "../../demo/route";
 import { mayOpenPage } from "./access";
-import { enabled, OPS_MODULES, type OpsModuleId } from "./module";
+import { enabled, OPS_MODULES, type OpsModuleId } from "./ops-modules";
 import { Page, useOps } from "./ui";
 import s from "./ops.module.css";
 

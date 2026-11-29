@@ -6,7 +6,7 @@ import { useShiftsAct } from "../../shifts/act";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { defaultOn, enabled, OPS_MODULES, type OpsModuleId }
-  from "./module";
+  from "./ops-modules";
 import { NotAvailable, Page, useOps } from "./ui";
 import s from "./ops.module.css";
 

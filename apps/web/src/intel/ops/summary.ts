@@ -2,7 +2,7 @@ import type { DemoData } from "../../demo/data/types";
 import type { TimeData } from "../../demo/data/time-types";
 import type { DemoState } from "../../demo/state";
 import { risksOf } from "./busfactor";
-import { enabled } from "./module";
+import { enabled } from "./ops-modules";
 import { ctxOf } from "./source";
 
 /**

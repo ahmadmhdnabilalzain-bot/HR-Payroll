@@ -6,7 +6,7 @@ import type { OpsSector } from "../../src/demo/intel-ops-state";
 import { DemoProvider, INITIAL, useDemo } from "../../src/demo/state";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { IntelView } from "../../src/intel/ops/IntelView";
-import { hiddenAreaIds, OPS_MODULES } from "../../src/intel/ops/module";
+import { hiddenAreaIds, OPS_MODULES } from "../../src/intel/ops/ops-modules";
 import { ALL_AREAS } from "../../src/nav/areas";
 import { areasFor, mayOpen, roleAllows } from "../../src/nav/registry";
 import { seatOf } from "../../src/nav/seats";

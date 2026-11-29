@@ -1,6 +1,5 @@
 import {
   AS_OF,
-  buildDemoCompany,
   employerCostView,
   gratuityProvision,
   plural,
@@ -24,6 +23,7 @@ import {
 } from "../../components/explain/types";
 import { people, sumExplain, SUM_RULE } from "../../components/explain/sum";
 import { rulesOf } from "../../demo/data/run-explain";
+import { demoCompany } from "../../tenant/company";
 
 /**
  * The cost reports' data (a lazy chunk): gratuity provision per person
@@ -188,7 +188,7 @@ function costExplain(c: DemoCompany, k: EmployerCost): Explanation {
 }
 
 export function buildCostSource(): CostSource {
-  const c = buildDemoCompany();
+  const c = demoCompany();
   const gratuity = gratuityProvision(c);
   const explain: Record<string, Explanation> = {};
   for (const r of gratuity.rows) {

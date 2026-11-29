@@ -47,16 +47,16 @@ test("opens prepared: load, match, accept every proposal", async ({
 test("a rule is learned in one tap and can be taken back", async ({
   page }) => {
   await load(page);
-  await page.getByRole("link", { name: /WPS FILE PROCESSING FEE/ })
+  await page.getByRole("link", { name: /SALARY FILE PROCESSING FEE/ })
     .first().click();
   await page.getByRole("button", { name:
     /Mark as a bank charge and remember/ }).click();
   await page.getByRole("link", { name: /Bank reconciliation, October/ })
     .first().click();
-  await expect(page.getByText(/Debits that say WPS FILE PROCESSING FEE/))
+  await expect(page.getByText(/Debits that say SALARY FILE PROCESSING FEE/))
     .toBeVisible();
   await page.getByRole("button", { name: "Remove rule" }).last().click();
-  await expect(page.getByText(/Debits that say WPS FILE PROCESSING FEE/))
+  await expect(page.getByText(/Debits that say SALARY FILE PROCESSING FEE/))
     .toHaveCount(0);
 });
 

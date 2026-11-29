@@ -278,7 +278,17 @@ export interface NationalityHeadcount {
   byNationality: { nationality: string; count: number }[];
 }
 
+/**
+ * How the salary file is made and named. `wps`: the WPS file (SIF) and
+ * the statement words that go with it. `plain`: a salary payment file in
+ * a sample layout, with none of that wording (tenant configuration
+ * spec 2.5). Only words differ; the numbers are the same.
+ */
+export type SalaryRoute = "wps" | "plain";
+
 export interface DemoCompany {
+  /** The salary file route this company was built for. */
+  salaryRoute: SalaryRoute;
   seed: number;
   fake: true;
   /** A FICTIONAL Abu Dhabi bank: invented name, branches and codes. */

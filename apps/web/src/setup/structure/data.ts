@@ -2,7 +2,6 @@ import { fils, type Fils } from "@payroll/engine";
 import {
   attendanceDevices,
   AS_OF,
-  buildDemoCompany,
   checklistTemplates,
   documentTypes,
   gradeBands,
@@ -30,6 +29,7 @@ import {
   type PayrollExclusion,
   type SignOffLevel,
 } from "@payroll/demo-data";
+import { demoCompany } from "../../tenant/company";
 
 /**
  * Everything the Setup structure screens read, worked out once from
@@ -81,7 +81,7 @@ const tidy = (t: string): string => {
 };
 
 export function buildStructureData(): StructureData {
-  const c = buildDemoCompany();
+  const c = demoCompany();
   const name = new Map(c.employees.map((e) => [e.id, e.fullName]));
   const label = new Map(documentTypes(c).map((t) => [t.kind, t.label]));
   const docsSoon = c.documents

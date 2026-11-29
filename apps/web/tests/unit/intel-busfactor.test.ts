@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { decisionsFor } from "../../src/demo/approvals";
 import { risksOf, visibleRisks } from "../../src/intel/ops/busfactor";
 import { enabled, hiddenAreaIds, OPS_MODULES }
-  from "../../src/intel/ops/module";
+  from "../../src/intel/ops/ops-modules";
 import { ctx, d, log, start, withSet } from "../helpers/ops";
 
 describe("the bus-factor list", () => {

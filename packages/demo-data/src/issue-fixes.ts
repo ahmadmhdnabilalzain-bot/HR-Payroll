@@ -12,7 +12,7 @@ export const FIX: Record<string, Fix> = {
   SIF_HELD_NO_IBAN: { kind: "enter-iban", fix: { en: "Enter the IBAN " +
     "from the employee's bank letter. The pay then joins the salary " +
     "file.", ar: "أدخل رقم الآيبان من خطاب البنك ثم أعد إنشاء ملف " +
-    "حماية الأجور." } },
+    "الرواتب." } },
   IBAN_CHECKSUM: { kind: "enter-iban", fix: { en: "Ask the employee " +
     "for a bank letter and correct the IBAN before the file is sent.",
   ar: "اطلب خطاب البنك من الموظف وصحح رقم الآيبان قبل إرسال الملف." } },

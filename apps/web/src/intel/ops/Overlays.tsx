@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { hrefOf } from "../../demo/route";
 import { isOffice } from "./access";
 import { housingExpiryRows } from "./housing";
-import { enabled } from "./module";
+import { enabled } from "./ops-modules";
 import { kitExpiryRows, unreturnedFor } from "./ppe";
 import { useLiteOps } from "./ui";
 import s from "./ops.module.css";

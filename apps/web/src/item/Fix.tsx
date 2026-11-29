@@ -3,20 +3,16 @@ import { decideAction, mayDecide, undoAction, verdictOf }
   from "../demo/approvals";
 import type { GovStatus } from "../demo/data/expiry-types";
 import { useDemo, type Verdict } from "../demo/state";
+import { ui } from "../kernel/ui";
 import { personFor } from "../demo/time-off";
 import { IbanForm } from "../home/IbanForm";
 import { useIbanFlight } from "../home/useIbanFlight";
 import { useSaveIban } from "../home/useSaveIban";
-import { FleetFix } from "../fleet/FleetFix";
-import { IntelFix } from "../intel/governance/ItemFix";
-import { OkrFix } from "../okr/ItemFix";
 import { DoneButton } from "../ops/TaskParts";
 import { RowAction } from "../people/expiry/Expiring";
-import { RecPanel } from "../recruiting/panels/RecPanel";
 import { RowDecision } from "../ui/templates/RowDecision";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { ShiftFix } from "../shifts/ShiftFix";
 import type { Fix, ItemModel } from "./types";
 import { nameOf } from "./util";
 import s from "./item.module.css";
@@ -41,12 +37,9 @@ export function FixPanel(p: { m: ItemModel }) {
     case "check": return <CheckFix f={f} />;
     case "task": return <div className={s.row}><DoneButton task={f.task} />
     </div>;
-    case "shift": return <ShiftFix item={f.item} id={f.id} />;
-    case "fleet": return <FleetFix f={f} />;
-    case "rec": return <RecPanel item={f.item} id={f.id} />;
-    case "okr": return <OkrFix krId={f.krId} />;
-    case "intel": return <IntelFix id={f.ref} />;
     case "steps": return null;
+    // A module's own kind: its panel is in its `module.ui.tsx`.
+    default: return ui().fixes()[f.kind]?.(f as never) ?? null;
   }
 }
 

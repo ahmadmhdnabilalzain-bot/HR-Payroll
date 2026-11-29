@@ -1,6 +1,7 @@
 import type { DemoData } from "../../demo/data/types";
 import { formatDate } from "../../i18n/format";
 import type { Lang } from "../../i18n/types";
+import { wpsRequired } from "../../tenant/tenant";
 import { sampleHolidayText } from "../structure/data";
 import { holidayDatesLoaded, ruleOf } from "./data";
 import type { GroupSpec, ItemSpec, PageSpec } from "./RuleSettings";
@@ -174,8 +175,12 @@ export function deductionsPage(): PageSpec {
 export function wpsPage(d: DemoData): PageSpec {
   const h = d.headline();
   const held = d.heldIds().length;
+  // The due date, the late alert and the fine belong to the WPS route:
+  // for any other route they are not shown (no due date is invented).
+  const wps = wpsRequired();
   return { title: "Salary file settings",
-    lede: "The settings of the monthly salary file (the WPS file). The " +
+    lede: "The settings of the monthly salary file" +
+      `${wps ? " (the WPS file)" : ""}. The ` +
       "bank checks it again when it is uploaded.",
     groups: [
       g("Salary file",
@@ -198,11 +203,11 @@ export function wpsPage(d: DemoData): PageSpec {
         { key: "wps:routing", label: "Bank routing code",
           value: "Looked up in a bundled table",
           help: "This bank's routing code is not in that table." }),
-      g("Dates",
+      ...(wps ? [g("Dates",
         r(DL, "wpsDueDayOfNextMonth", "Salary due"),
         r(DL, "wpsLateAlertDayOfNextMonth", "Late alert from"),
         r(DL, "wpsFinePerWorkerFils", "Fine per worker"),
-        r(DL, "wpsFineCapFils", "Fine limit")),
+        r(DL, "wpsFineCapFils", "Fine limit"))] : []),
     ] };
 }
 

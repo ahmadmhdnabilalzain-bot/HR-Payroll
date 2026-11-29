@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { expiryFor, kitExpiryRows, kitItems, reorders, stockRows,
   unreturnedFor, visibleKit } from "../../src/intel/ops/ppe";
-import { enabled } from "../../src/intel/ops/module";
+import { enabled } from "../../src/intel/ops/ops-modules";
 import { ctx, log, start, withSet } from "../helpers/ops";
 
 const sme = () => withSet(start("hr"), { sector: "sme" });

@@ -1,0 +1,39 @@
+import { defineModule, slice } from "../kernel/define";
+import {
+  PAY_INITIAL,
+  type PayAction,
+  type PaySlice,
+  reducePay,
+} from "./pay-state";
+import { AREAS as PAY_AREAS } from "../nav/areas/pay";
+import { loadPay } from "./load";
+import { AREAS as PAYROLL_EXTRAS_AREAS } from "../nav/areas/payroll-extras";
+
+declare module "../demo/state" {
+  interface DemoState extends PaySlice {}
+  interface ActionMap { pay: PayAction }
+}
+
+export default defineModule({
+  id: "pay",
+  slices: () => [
+    slice<PayAction>({ id: "pay", initial: PAY_INITIAL,
+      types: {
+        "dues-set": true, "dues-undo": true, "fine-decide": true,
+        "fine-undo": true, "pay-request": true, "pay-restore": true,
+        "pay-withdraw": true,
+      },
+      reduce: reducePay }),
+  ],
+  areas: () => {
+    // The pay records load beside the entry chunk, so the panel counts
+    // that read them show once it is first opened. This used to run
+    // when nav/areas/pay.ts loaded; here it runs when the areas are
+    // first read, so a file that only needs the state does not start it.
+    void loadPay();
+    return [
+      { group: "pay", areas: PAY_AREAS },
+      { group: "payroll-extras", areas: PAYROLL_EXTRAS_AREAS },
+    ];
+  },
+});

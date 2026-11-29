@@ -1,6 +1,5 @@
 import {
   attendanceAgainstShifts,
-  buildDemoCompany,
   LATE_GRACE_MINUTES,
   overtimeClaims,
   overtimePreApprovals,
@@ -13,6 +12,7 @@ import {
   workTasks,
 } from "@payroll/demo-data";
 import type { TimeData, TimeSource } from "./time-types";
+import { demoCompany } from "../../tenant/company";
 
 const hm = (stamp: string | null): string | null =>
   stamp === null ? null : stamp.slice(11, 16);
@@ -24,7 +24,7 @@ const hm = (stamp: string | null): string | null =>
  * that import the package; it loads as its own chunk (time-load.ts).
  */
 export function buildTimeSource(): TimeSource {
-  const c = buildDemoCompany();
+  const c = demoCompany();
   const against = attendanceAgainstShifts(c);
   const plan = rosterPlan(c);
   const sc = staffSchedule(c);

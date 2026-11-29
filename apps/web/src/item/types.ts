@@ -13,23 +13,24 @@ export interface Ctx {
   time: TimeData | null;
 }
 
-/** How the person fixes it, in place. Each kind reuses an action the
- * rest of the product already has. */
-export type Fix =
-  | { kind: "iban"; issue: Issue }
-  | { kind: "tap"; issue: Issue; how: Resolution }
-  | { kind: "decide"; approval: Approval }
-  | { kind: "renew"; row: ExpiryView }
-  | { kind: "gov"; letter: GovView }
-  | { kind: "check"; id: string; personId: string }
-  | { kind: "task"; task: TaskView }
-  | { kind: "shift"; item: "shift-gap" | "shift-warning" | "shift-claim" |
-    "shift-swap"; id: string }
-  | { kind: "fleet"; of: "vehicle" | "fine" | "reminder"; id: string }
-  | { kind: "rec"; item: ItemKind; id: string }
-  | { kind: "okr"; krId: string }
-  | { kind: "intel"; ref: string }
-  | { kind: "steps" };
+/**
+ * How the person fixes it, in place. Each kind reuses an action the
+ * rest of the product already has. The kinds here are the core ones; a
+ * module adds its own in `module.ts` (`interface FixMap { okr: {...} }`)
+ * and its panel in `module.ui.tsx` (kernel/ui.ts), so this file and
+ * `Fix.tsx` never list them.
+ */
+export interface FixMap {
+  iban: { kind: "iban"; issue: Issue };
+  tap: { kind: "tap"; issue: Issue; how: Resolution };
+  decide: { kind: "decide"; approval: Approval };
+  renew: { kind: "renew"; row: ExpiryView };
+  gov: { kind: "gov"; letter: GovView };
+  check: { kind: "check"; id: string; personId: string };
+  task: { kind: "task"; task: TaskView };
+  steps: { kind: "steps" };
+}
+export type Fix = FixMap[keyof FixMap];
 
 export interface Fact {
   label: string;

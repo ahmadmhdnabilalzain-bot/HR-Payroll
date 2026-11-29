@@ -9,7 +9,6 @@ import {
   auditorStatus,
   auditorWindowProblem,
   auditorWindowText,
-  buildDemoCompany,
   errorRemedies,
   inspectionMonths,
   inspectionPack,
@@ -21,6 +20,7 @@ import {
   type InspectionMonth,
   type InspectionPack,
 } from "@payroll/demo-data";
+import { demoCompany } from "../../tenant/company";
 
 /**
  * The auditor's access, the inspection pack and the error-remedy
@@ -46,7 +46,7 @@ export interface AuditData {
 }
 
 export function buildAuditData(): AuditData {
-  const c = buildDemoCompany();
+  const c = demoCompany();
   const months = inspectionMonths(c);
   return { asOfIso: AS_OF, asOfText: reportDate(AS_OF),
     sample: auditorSample(c), maxNote: AUDITOR_MAX_NOTE, months,
