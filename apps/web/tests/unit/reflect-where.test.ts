@@ -188,7 +188,7 @@ describe("expiry renewal, appraisal progress and the clock", () => {
     const row = d.expiry.feed().find((r) => r.bucket !== "later")!;
     const s0 = as("hr");
     const s1 = run(s0, { type: "expiry-renew",
-      draft: renewalDraft(d, s0, { ...row, renewal: null, upload: null }) });
+      draft: renewalDraft(d, s0, row) });
     expect(documentsTile({ d, s: s1 }).count)
       .toBe(documentsTile({ d, s: s0 }).count);
     expect(documentsTile({ d, s: s1 }).facts.at(-1))

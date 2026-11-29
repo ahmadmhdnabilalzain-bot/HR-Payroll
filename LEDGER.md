@@ -2778,3 +2778,40 @@ and passes, including the new migrations.
 **Not run here, plainly.** `ledger-kernel.test.ts` and `posting.test.ts`
 (skipped by instruction); the docker build and compose; the web unit and
 e2e suites (only the two error-text files were edited, not run); CI.
+
+### 24aq. Where do I see it: Home, bell, My requests, palette (29 Nov)
+
+Audit ranks 3, 8, 9 and 10 (`docs/verification/2026-11-29-write-reflect-audit.md`).
+Rule kept: every new provider returns nothing until someone acts in the
+demo, so the untouched story is unchanged (HR waiting 4, net 933,730.94,
+gross 938,680.94, file 908,430.94 with 25,300.00 held; asserted in
+`tests/unit/reflect-where.test.ts`).
+
+- Staff requests: one list, `queueRows` (`people/papers/model.ts`), read by
+  the Staff requests page, the HR Home tile, the nav count and the
+  compliance row. It adds what staff asked in the demo (question, air
+  ticket, change of details; `people/papers/session-requests.ts`), each
+  opening its own page. Seeded help desk, travel and change rows stay on
+  their own pages and are not in the tile, so its count does not move.
+- My requests: `me/requests-model.ts` (letters, tickets, questions,
+  changes, access, expense claims, IT requests) feeds "My requests and
+  letters", "My requests" and the employee Home (`OtherRequests`).
+- To-do and tiles: time card corrections and new hires (To-do for the one
+  who decides), renewals started (To-do, plus "Renewals started N" on the
+  Documents tile; the count does not drop, the paper still ends), Reviews
+  due counts only reviews not yet sent, with "N ready to rate now".
+  The agreed correction has a line on the person's register page.
+- Bell (`notes` providers): timeoff, people-more, people-requests, pay,
+  people-expiry. Ids are per person and event, no "/". Rows carry an
+  optional Arabic wording (`home/inbox/lang.ts`), marked NEEDS NATIVE
+  REVIEW. Titles hold no amount; only the maker and checker are told.
+- Palette: `shell/records.ts` finds requests, claims, tasks, leave, hires,
+  corrections and staff requests made in the session, per role.
+- Rulings: HR items go to the HR seat (role), not to the record's owner
+  person, because the seat's person differs from the queue owner.
+  The manager's "team today" reads the clock overlay (Jose now shows "not
+  clocked in" until he clocks in): this moves the manager's "my-team"
+  tile from 3 to 2 at the start; no seed change was needed.
+- Not done: held salary, fines, bonus and commission sends have no
+  recipient and no note; pay requests still have no GM list of their own;
+  the audit mappers belong to another agent.
