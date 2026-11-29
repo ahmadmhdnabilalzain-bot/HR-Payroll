@@ -40,6 +40,7 @@ const DESK_BATCH_2 = [
   "desk.table",
   "desk.safety",
   "desk.my-safety",
+  "desk.my-week",
 ];
 
 /**
