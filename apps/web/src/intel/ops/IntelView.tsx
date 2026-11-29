@@ -2,6 +2,7 @@ import { Suspense, type ComponentType } from "react";
 import { Loading } from "../../ui/templates";
 import type { ViewProps } from "../../views";
 import { mayOpenPage, PAGE_MODULE } from "./access";
+import { BusFactorPage } from "./BusFactorPage";
 import { ClashPage } from "./ClashPage";
 import { Front } from "./Front";
 import { enabled, moduleOf, offReason, type OpsModuleId } from "./module";
@@ -22,6 +23,7 @@ import { NotAvailable, NotOn, useOps } from "./ui";
  */
 const PAGES: Readonly<Record<string, ComponentType<{ id?: string }>>> = {
   clash: ClashPage,
+  "bus-factor": BusFactorPage,
 };
 
 export function IntelView(p: ViewProps) {

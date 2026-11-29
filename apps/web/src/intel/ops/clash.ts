@@ -50,6 +50,11 @@ export const hmOf = (m: number): string =>
   `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60)
     .padStart(2, "0")}`;
 
+const hoursWord = (min: number): string => {
+  const h = min / 60;
+  return `${String(h)} ${h === 1 ? "hour" : "hours"}`;
+};
+
 const isFriday = (iso: string): boolean =>
   new Date(`${iso}T00:00:00Z`).getUTCDay() === 5;
 
@@ -76,7 +81,7 @@ export function checkClash(ask: ClashAsk, rules: ClashRules)
           `, and this ends at ${ask.end ?? ""}.`
         : `Ramadan hours apply: the working day ends at ${hmOf(reduced)}.`,
       source: `Ramadan dates entered by the company (${r.from} to ` +
-        `${r.to}); the cut of ${String(rules.ramadanCut / 60)} hours is ` +
+        `${r.to}); the cut of ${hoursWord(rules.ramadanCut)} is ` +
         "read from the rule pack (Cabinet Resolution 1/2022, Art 15(2))." });
     }
   }
