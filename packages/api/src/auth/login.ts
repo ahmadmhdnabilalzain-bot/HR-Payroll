@@ -103,6 +103,40 @@ export async function consumeTotp(tx: Db, deps: HandlerDeps, u: UserRow,
   return claimed.length === 1;
 }
 
+/** Wrong codes (after the right password) before a delay starts. */
+export const TOTP_FREE_FAILURES = 5;
+export const TOTP_DELAY_BASE_MS = 30_000;
+/** The longest the delay grows to: short, so it cannot become a lock. */
+export const TOTP_DELAY_MAX_MS = 5 * 60_000;
+
+/**
+ * A code check with a delay that holds from every address. The count
+ * is kept in the database and only grows after the password was
+ * right, so a stranger cannot start it; a thief who has the password
+ * can delay the real user's code sign-ins by at most five minutes, and
+ * cannot guess faster than the delay allows. A code tried during the
+ * delay is not looked at, right or wrong. Success resets the count.
+ */
+export async function totpAttempt(tx: Db, deps: HandlerDeps, u: UserRow,
+  code: string): Promise<boolean> {
+  const now = deps.now().getTime();
+  if (u.totp_delay_until != null && Date.parse(u.totp_delay_until) > now) {
+    return false;
+  }
+  if (u.mfa_enrolled && await consumeTotp(tx, deps, u, code)) {
+    await tx.query("UPDATE users SET totp_failures = 0, " +
+      "totp_delay_until = NULL WHERE id = $1", [u.id]);
+    return true;
+  }
+  const n = (u.totp_failures ?? 0) + 1;
+  const until = n < TOTP_FREE_FAILURES ? null : new Date(now + Math.min(
+    TOTP_DELAY_MAX_MS, TOTP_DELAY_BASE_MS * 2 ** (n - TOTP_FREE_FAILURES)))
+    .toISOString();
+  await tx.query("UPDATE users SET totp_failures = $2, " +
+    "totp_delay_until = $3 WHERE id = $1", [u.id, n, until]);
+  return false;
+}
+
 type Outcome =
   | { kind: "ok"; userId: string; mfa: boolean }
   | { kind: "fail"; userId: string | null };
@@ -132,8 +166,7 @@ async function check(tx: Db, deps: HandlerDeps, b: LoginRequest)
   if (!await verifyPassword(b.password, u.password_hash)) {
     return { kind: "fail", userId: u.id };
   }
-  if (b.totp !== undefined &&
-    !(u.mfa_enrolled && await consumeTotp(tx, deps, u, b.totp))) {
+  if (b.totp !== undefined && !await totpAttempt(tx, deps, u, b.totp)) {
     return { kind: "fail", userId: u.id };
   }
   await tx.query("UPDATE users SET failed_logins = 0, locked_until = NULL" +

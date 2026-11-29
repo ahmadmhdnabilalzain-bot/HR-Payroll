@@ -4,7 +4,7 @@ import type {
   SsoStartRequest,
 } from "@payroll/contract";
 import { userById } from "../auth/accounts";
-import { consumeTotp, recordFailure, signedIn } from "../auth/login";
+import { signedIn, totpAttempt } from "../auth/login";
 import { findSession } from "../auth/session";
 import type { SsoProvider } from "../channels/ports";
 import type { ReqCtx } from "../http/context";
@@ -94,13 +94,9 @@ async function session(ctx: ReqCtx<SsoCallbackRequest>, userId: string,
     if (locked || u.kind === "service") throw new ApiError("SSO_NOT_LINKED");
     let mfa = false;
     if (ctx.body.totp !== undefined) {
-      mfa = u.mfa_enrolled && await consumeTotp(tx, ctx.deps, u,
-        ctx.body.totp);
-      // Review M3: counted toward the lockout, committed before the 401.
-      if (!mfa) {
-        await recordFailure(tx, ctx.deps, u.id);
-        return null;
-      }
+      mfa = await totpAttempt(tx, ctx.deps, u, ctx.body.totp);
+      // Review M3: counted (a delay), committed before the 401.
+      if (!mfa) return null;
     }
     return signedIn(tx, ctx.deps, userId, mfa, `sso:${p}`, org);
   });

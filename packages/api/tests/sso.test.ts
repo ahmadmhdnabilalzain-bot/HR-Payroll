@@ -276,7 +276,7 @@ describe("SSO with OpenID Connect", () => {
       expect(again.body.error.code).toBe("SSO_NOT_LINKED");
     });
 
-  it("M3: wrong TOTP codes at the SSO callback lock the account",
+  it("M3: wrong TOTP codes at the SSO callback start a delay",
     async () => {
       const ctx = await makeApp();
       const a = await signup(ctx.app, "ssom3");
@@ -288,9 +288,11 @@ describe("SSO with OpenID Connect", () => {
           { totp: "000000" });
         expect(r.status).toBe(401);
       }
-      const [u] = await db(ctx, "SELECT locked_until FROM users WHERE " +
-        "id = $1", [a.userId]);
-      expect(u!.locked_until).not.toBeNull();
+      const [u] = await db(ctx, "SELECT totp_delay_until, locked_until " +
+        "FROM users WHERE id = $1", [a.userId]);
+      expect(u!.totp_delay_until).not.toBeNull();
+      // A delay, not a lock: the account itself is not locked.
+      expect(u!.locked_until).toBeNull();
     });
 
   it("M9: SSO starts are limited; expired states are purged",

@@ -56,7 +56,8 @@ export function pgConcurrencyCases(open: () => Promise<DbPair>): void {
   it("parallel accepts of one invite: one 200, the rest 410", async () => {
     const ctx = await makeApp({ db: (await open()).db });
     const a = await signup(ctx.app, "inv");
-    const inv = await call(ctx.app, a.token, a.companyId, "POST",
+    const ma = (await enableMfa(ctx.app, ctx.clock, a)).token;
+    const inv = await call(ctx.app, ma, a.companyId, "POST",
       "/v1/users/invite", { email: "new@example.com", role: "hr" });
     const body = { setupToken: inv.body.setupToken, password: PASSWORD,
       displayName: "New" };
@@ -68,12 +69,13 @@ export function pgConcurrencyCases(open: () => Promise<DbPair>): void {
   it("two owners demoting each other at once keep one owner", async () => {
     const ctx = await makeApp({ db: (await open()).db });
     const a = await signup(ctx.app, "own");
-    const inv = await call(ctx.app, a.token, a.companyId, "POST",
+    const mfaA = await enableMfa(ctx.app, ctx.clock, a);
+    const inv = await call(ctx.app, mfaA.token, a.companyId, "POST",
       "/v1/users/invite", { email: "own2@example.com", role: "owner" });
     const b = await call(ctx.app, null, null, "POST",
       "/v1/auth/accept-invite", { setupToken: inv.body.setupToken,
         password: PASSWORD, displayName: "Owner Two" });
-    const ta = (await enableMfa(ctx.app, ctx.clock, a)).token;
+    const ta = mfaA.token;
     const tb = (await enableMfa(ctx.app, ctx.clock, { token: b.body.token,
       email: "own2@example.com" })).token;
     const rs = await Promise.all([

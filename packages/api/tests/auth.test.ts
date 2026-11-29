@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { ApiErrorBody, ERROR_CODES } from "@payroll/contract";
 import {
   call,
+  enableMfa,
   enrolOnly,
   login,
   makeApp,
@@ -183,7 +184,9 @@ describe("auth", () => {
   });
 
   it("auth_role_forbidden", async () => {
-    const a = await signup(ctx.app, "acme");
+    const plain = await signup(ctx.app, "acme");
+    const a = { ...plain, token: (await enableMfa(ctx.app, ctx.clock,
+      plain)).token };
     const inv = await call(ctx.app, a.token, a.companyId, "POST",
       "/v1/users/invite", { email: "emp@example.com", role: "employee" });
     const acc = await call(ctx.app, null, null, "POST",

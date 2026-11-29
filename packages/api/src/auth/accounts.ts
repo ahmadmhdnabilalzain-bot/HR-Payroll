@@ -11,6 +11,9 @@ export interface UserRow {
   failed_logins: number;
   locked_until: string | null;
   mfa_last_step: bigint | null;
+  /** Wrong codes after the right password; see `totpAttempt`. */
+  totp_failures?: number;
+  totp_delay_until?: string | null;
   /** "service" for API key users (Task 9). */
   kind?: "human" | "service";
 }

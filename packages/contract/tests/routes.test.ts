@@ -40,8 +40,8 @@ describe("ROUTES", () => {
     expect(CORE_ROUTES.filter((x) => x.mfa).map((x) => x.id).sort())
       .toEqual(
       ["approvePayRun", "changeUserRole", "downloadSifFile",
-        "getEmployeeBank", "putApprovalChain", "putEmployeeBank",
-        "putEmployeeSalary"]);
+        "getEmployeeBank", "inviteUser", "putApprovalChain",
+        "putEmployeeBank", "putEmployeeSalary", "updateCompany"]);
   });
   it("public routes are the four plus the listed channel ids", () => {
     const ids = ROUTES.filter((r) => r.auth === "public").map((r) => r.id);

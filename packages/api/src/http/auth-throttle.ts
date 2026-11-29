@@ -31,6 +31,8 @@ export interface AuthLimits {
   maxDelayMs: number;
   /** Failed sign-ins on one account in an hour that raise an alert. */
   accountAlertFailures: number;
+  /** Most keys held in memory per table; a full table refuses new ones. */
+  maxKeys: number;
 }
 
 /** Security policy (not statutory). */
@@ -42,18 +44,25 @@ export const PRODUCTION_AUTH_LIMITS: AuthLimits = {
   baseDelayMs: 60_000,
   maxDelayMs: 15 * 60_000,
   accountAlertFailures: 20,
+  maxKeys: 100_000,
 };
 
 const MINUTE = 60_000;
 const FAIL_WINDOW = 15 * MINUTE;
 const HOUR = 60 * MINUTE;
-/** Bounds memory under a flood of distinct keys. */
-const MAX_KEYS = 50_000;
+/**
+ * Bounds memory under a flood of distinct keys. A live entry is never
+ * evicted to make room (that would hand an attacker a way to reset
+ * their own count): when the table is full of live entries a new key
+ * is refused with 429, until entries expire.
+ */
+const MAX_KEYS = 100_000;
 
 interface Window { start: number; n: number }
 interface Pair { count: number; until: number; last: number }
 
 class State {
+  max = PRODUCTION_AUTH_LIMITS.maxKeys;
   readonly windows = new Map<string, Window>();
   readonly pairs = new Map<string, Pair>();
 }
@@ -66,6 +75,7 @@ function stateOf(deps: HandlerDeps): State {
     s = new State();
     states.set(deps.keyring, s);
   }
+  s.max = limitsOf(deps).maxKeys;
   return s;
 }
 
@@ -77,26 +87,23 @@ const digest = (text: string) => createHash("sha256")
   .update(text.normalize("NFKC").trim().toLowerCase()).digest("base64url")
   .slice(0, 22);
 
-function trim<V>(m: Map<string, V>, expired: (v: V) => boolean): void {
-  if (m.size < MAX_KEYS) return;
+/** Drops expired entries; true when there is room for a new key. */
+function room<V>(m: Map<string, V>, max: number,
+  expired: (v: V) => boolean): boolean {
+  if (m.size < max) return true;
   for (const [k, v] of m) if (expired(v)) m.delete(k);
-  // Still full of live keys: drop the oldest half rather than grow.
-  if (m.size >= MAX_KEYS) {
-    let drop = Math.ceil(m.size / 2);
-    for (const k of m.keys()) {
-      if (drop-- <= 0) break;
-      m.delete(k);
-    }
-  }
+  return m.size < max;
 }
 
 /** Counts into a fixed window; seconds to wait when over `max`. */
 function windowHit(s: State, key: string, now: number, span: number,
   max: number, count = true): number | null {
-  trim(s.windows, (w) => now - w.start >= span);
   const w = s.windows.get(key);
   if (w === undefined || now - w.start >= span) {
-    if (count) s.windows.set(key, { start: now, n: 1 });
+    if (!count) return null;
+    if (w === undefined && !room(s.windows, s.max,
+      (x) => now - x.start >= HOUR)) return 60;
+    s.windows.set(key, { start: now, n: 1 });
     return null;
   }
   if (w.n >= max) return Math.max(1, Math.ceil((w.start + span - now) /
@@ -154,10 +161,12 @@ export function pairHeld(deps: HandlerDeps, email: string, ip: string)
   const s = stateOf(deps);
   const l = limitsOf(deps);
   const now = deps.now().getTime();
-  trim(s.pairs, (p) => now - p.last > FAIL_WINDOW && p.until <= now);
+  const idle = (p: Pair) => now - p.last > FAIL_WINDOW && p.until <= now;
   const key = `${digest(email)}|${ip}`;
   let p = s.pairs.get(key);
-  if (p === undefined || (now - p.last > FAIL_WINDOW && p.until <= now)) {
+  if (p === undefined || idle(p)) {
+    // Only an idle entry is ever dropped; a full table refuses.
+    if (p === undefined && !room(s.pairs, l.maxKeys, idle)) refuse(60);
     p = { count: 0, until: 0, last: now };
     s.pairs.set(key, p);
   }
@@ -185,9 +194,11 @@ export function accountFailed(deps: HandlerDeps, userId: string,
   const now = deps.now().getTime();
   const l = limitsOf(deps);
   const key = `acct:${userId}`;
-  trim(s.windows, (w) => now - w.start >= HOUR);
   let w = s.windows.get(key);
   if (w === undefined || now - w.start >= HOUR) {
+    // The alert is best effort: with no room it is skipped.
+    if (w === undefined && !room(s.windows, s.max,
+      (x) => now - x.start >= HOUR)) return;
     w = { start: now, n: 0 };
     s.windows.set(key, w);
   }
