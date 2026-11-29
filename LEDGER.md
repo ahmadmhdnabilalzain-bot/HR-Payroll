@@ -1070,3 +1070,28 @@ Rulings made while merging (Claude's calls, the owner can overrule):
   Coverage-3 rows needing an unconfirmed fund rate (pension), native Arabic
   review, direct WPS, agent actions, AI resume screening, KPI pay and earned
   wage access are not built on purpose.
+
+### 24a. Owner requests added 29 Nov (agents run in worktrees; merged serially)
+
+Running: item page shell and wiring; PDFs (Print and Download always give the
+letterhead PDF; one demo letterhead file); dead clicks and guard spec; CSV and
+Excel beside every downloadable document (own .xlsx writer); PRO share (case
+package by email with a link, PRO portal at `#/pro/<token>`: documents,
+comments, requests, quotation or invoice); bank reconciliation (Pay, matching
+against a fictional statement, exceptions, sign-off, PDF/CSV/Excel); IT
+requests (equipment and access through the request catalogue, IT queue, stock,
+assets on the employee).
+
+Queued, not started (machine has four cores; no more than about seven agents):
+- Fleet: company cars assigned to staff (plate, make, model, registration and
+  insurance expiry feeding the one expiry feed, service dates, assignee and
+  history), traffic fines linked to the car and the driver at the time (fine
+  date, authority, amount, black points, payable by company or recovered from
+  the employee as a flagged deduction proposal that is never deducted without
+  sign-off), Salik and parking charges, handover and return checklist, fines
+  inbox with reminders, report with PDF/CSV/Excel. Not law: recovery from pay
+  is a proposal for HR, counsel to confirm.
+- Bookkeeping: chart of accounts, journal entries from the pay run, expense
+  reimbursements, PRO fees and reconciliation bank charges, ledger and trial
+  balance by month, locked after sign-off, export file, PDF/CSV/Excel. Scope
+  awaiting the owner's confirmation.
