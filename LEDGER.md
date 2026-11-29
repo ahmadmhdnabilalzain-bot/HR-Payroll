@@ -1575,3 +1575,29 @@ pricing, which markets and sectors, risk appetite, what to show whom). When the
 advisor is unavailable, Claude decides the technical point, records the ruling
 and its reasons here, and flags it for the next advisor check. Counsel and
 regulator questions are neither: they go on the open-questions lists.
+
+### 24q. A general product sold to many clients (owner, 29 Nov): supersedes 24l's parking
+
+The app is a general product the owner sells to many UAE clients and
+customises per client. So: a feature that does not apply to one client (a
+bank, say) but applies to other UAE clients is BUILT, and hidden for the
+client it does not fit through tenant configuration (24m): module flags,
+sector profiles, roles and grants. It is never deleted or ignored. This
+replaces the 24l "parked" and "outside the denominator" lists: field and
+blue-collar jobs, shift and surge staffing, housing, PPE, geofenced field
+attendance, vendor SLA, facility and meeting tools, sales quota, support-desk
+shields, wage-related features and the rest return to the backlog as modules
+for the sectors that need them (hospitality, logistics, construction, retail,
+professional services, insurance, banking...).
+Still excluded, for every client: not UAE; privacy and profiling features the
+product's own decisions forbid (24l list); another party's licensed activity
+unless done through a licensed partner connector; anything the research marks
+"do not build" (24o). Those are blocked by law or principle, not by sector.
+Build rules this adds: (1) every module is feature-flagged and registered with
+the settings it adds; (2) nothing client-specific in screens, data, tests or
+wording (tenant words helper; sector defaults; WPS visibility from the
+profile); (3) navigation, Home, search, reports and the palette show only what
+the tenant enabled; (4) a module's absence must leave no dead link or empty
+tile; (5) every sector's default pack lists which modules it turns on; (6)
+demo tenants for at least three sectors (bank, insurer, one field-heavy SME)
+must render cleanly in tests.
