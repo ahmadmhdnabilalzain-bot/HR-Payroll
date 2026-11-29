@@ -42,7 +42,7 @@ export function Files() {
     <ReportPage crumbs={crumbs} title={t("reports.filesTitle")}
       period={`Every ${salaryFile()} made for ${payrollBank()}: who is in ` +
         "it, the amount, the date and where it stands."}
-      figure={{ label: "Total in the salary files",
+      figure={{ label: `Total in the ${salaryFile()}s`,
         value: <Money value={total} tween={false} /> }}
       meta={(
         <ReportFilter<Show> label="Show files" value={show} onChange={setShow}

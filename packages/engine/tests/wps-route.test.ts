@@ -27,7 +27,7 @@ import { fx } from "./payroll-fixture";
  * engine states no value as lawful; it follows the tenant's setting.
  */
 const WPS_LINE =
-  "WPS 85% paid test (Resolution 340/2026, text unread): not checked";
+  "WPS 85% paid test (Resolution 340/2026 Art 2): not checked";
 const TEXT_OF = (v: unknown) => JSON.stringify(v);
 
 describe("the route names", () => {

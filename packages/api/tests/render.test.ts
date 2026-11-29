@@ -6,14 +6,14 @@ const vars = { requester: "Sara A", subject: "subject.expense-claim" };
 describe("renderTemplate", () => {
   it("render_english", () => {
     const r = renderTemplate("approval-pending", "en", vars);
-    expect(r.subject).toBe("Approval waiting: expense claim");
-    expect(r.body).toBe("Sara A asked you to approve: expense claim. " +
+    expect(r.subject).toBe("Sign-off waiting: expense claim");
+    expect(r.body).toBe("Sara A asked you to sign off: expense claim. " +
       "Open the app to review it.");
     expect(r.languageFallback).toBe(false);
   });
   it("render_arabic_falls_back", () => {
     const r = renderTemplate("approval-pending", "ar", vars);
-    expect(r.subject).toBe("Approval waiting: expense claim");
+    expect(r.subject).toBe("Sign-off waiting: expense claim");
     expect(r.language).toBe("en");
     expect(r.languageFallback).toBe(true);
   });

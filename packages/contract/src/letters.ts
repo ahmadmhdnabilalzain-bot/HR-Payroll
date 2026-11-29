@@ -37,13 +37,30 @@ export type LetterTemplateCreate = z.infer<typeof LetterTemplateCreate>;
 export const TemplateVersionCreate = z.object({ body: TemplateBody });
 export type TemplateVersionCreate = z.infer<typeof TemplateVersionCreate>;
 
+/**
+ * What is stored when the Arabic text was checked by the advisor
+ * method (glossary, parity audit, blind back-translation, rendering
+ * check) and no native speaker read it (LEDGER 24u, 24x). It is the
+ * reviewer name on the version row, so the schema is unchanged; the
+ * API shows the state "checked-not-native", never "reviewed".
+ */
+export const ADVISOR_CHECK_LABEL =
+  "Checked by the advisor method, not natively reviewed";
+
+/**
+ * `native`: a named native reviewer read it. `advisor-method`: nobody
+ * did, and the record says so plainly (no name is taken).
+ */
 export const NativeReviewRequest = z.object({
-  reviewerName: z.string().trim().min(2).max(80),
-});
+  basis: z.enum(["native", "advisor-method"]).default("native"),
+  reviewerName: z.string().trim().min(2).max(80).optional(),
+}).refine((r) => r.basis === "advisor-method" || r.reviewerName !== undefined,
+{ path: ["reviewerName"], message: "A native review names its reviewer." });
 export type NativeReviewRequest = z.infer<typeof NativeReviewRequest>;
 
 export const NativeReview = z.object({
-  status: z.enum(["needs-native-review", "reviewed"]),
+  status: z.enum(["needs-native-review", "reviewed",
+    "checked-not-native"]),
   reviewerName: z.string().nullable(),
   reviewedAt: Timestamp.nullable(),
 });

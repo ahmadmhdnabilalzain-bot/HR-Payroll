@@ -41,7 +41,21 @@ describe("WhatsApp approvals", () => {
     const acts = (await auditActions(w.ctx, w.s)).map((a) => a.action);
     expect(acts).toContain("approval.step-approved");
     expect(acts).toContain("whatsapp.action-used");
-    expect(w.replies()).toEqual(["Approved. Thank you."]);
+    expect(w.replies()).toEqual(["Signed off. Thank you."]);
+  });
+
+  it("a tap decides by its signed code, not by the button label: " +
+    "the old label (Approve) and the new one (Sign off) both work",
+  async () => {
+    for (const [i, title] of ["Approve", "Sign off"].entries()) {
+      const w = await waWorld(`wal${i}`);
+      const id = await w.claim("40.00");
+      const [ta] = w.buttons();
+      await postHook(w.ctx, [{ id: "m1", from: M_PHONE, payload: ta!,
+        title }]);
+      expect((await approvalOf(w.ctx, w.s, id)).status).toBe("approved");
+      expect(w.replies()).toEqual(["Signed off. Thank you."]);
+    }
   });
 
   it("wa_action_once_and_spine_rules: replay, race, wrong phone",
@@ -51,7 +65,7 @@ describe("WhatsApp approvals", () => {
       const [ta] = w.buttons();
       await postHook(w.ctx, tap("m1", M_PHONE, ta!));
       await postHook(w.ctx, tap("m1", M_PHONE, ta!));
-      expect(w.replies()).toEqual(["Approved. Thank you."]);
+      expect(w.replies()).toEqual(["Signed off. Thank you."]);
       const id2 = await w.claim("41.00");
       const [tb] = w.buttons();
       await Promise.all([postHook(w.ctx, tap("r1", M_PHONE, tb!)),

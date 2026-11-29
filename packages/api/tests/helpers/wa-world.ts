@@ -23,14 +23,15 @@ export const M_PHONE = "+971500000002";
 export const E_PHONE = "+971500000005";
 
 type WaMsg = { id: string; from: string } &
-  ({ payload: string } | { text: string });
+  ({ payload: string; title?: string } | { text: string });
 
 /** A Meta-shaped webhook body and its signature header. */
 export function waBody(msgs: WaMsg[], secret = WA_APP_SECRET) {
   const messages = msgs.map((m) => ({ id: m.id,
     from: m.from.replace(/^\+/, ""), timestamp: "1",
     ...("payload" in m ? { type: "button", button: { payload: m.payload,
-      text: "Approve" } } : { type: "text", text: { body: m.text } }) }));
+      text: m.title ?? "Approve" } } :
+      { type: "text", text: { body: m.text } }) }));
   const body = JSON.stringify({ object: "whatsapp_business_account",
     entry: [{ id: "1", changes: [{ field: "messages",
       value: { messaging_product: "whatsapp", messages } }] }] });

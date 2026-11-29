@@ -33,6 +33,9 @@ const UAE = "https://u.ae/en/information-and-services/jobs/" +
 
 const official = (value: ParamValue, url: string, note: string)
   : RuleParam => ({ value, status: "official", source: { url, note } });
+/** A press release or a government summary page: not the legal text. */
+const secondary = (value: ParamValue, url: string, note: string)
+  : RuleParam => ({ value, status: "secondary", source: { url, note } });
 const convention = (value: ParamValue, note: string): RuleParam =>
   ({ value, status: "convention",
     source: { url: "docs/specs/2026-11-29-intel-workforce.md", note } });
@@ -66,17 +69,23 @@ const INTEL_PACK: RulePack = {
     // Business days are weekdays: official holidays are not applied.
     businessDayRule: convention("weekdays-only",
       "Business days are Monday to Friday; holidays not applied"),
-    // CBUAE release of 22 April 2026, as printed.
-    sectorTargetBps_bank: official(4500, CBUAE,
-      "CBUAE press release 22 April 2026: banking 45% by end of 2026; " +
-      "a sector target, not a quota for one company"),
-    sectorTargetBps_insurer: official(3000, CBUAE,
-      "CBUAE press release 22 April 2026: insurance companies 30% by " +
-      "end of 2026; a sector target, not a quota for one company"),
-    // u.ae: "AED 10,000 per month" for each unfilled post (MOHRE).
-    mohreMonthlyContributionFils: official(1000000, UAE,
-      "u.ae, Employing Emiratis in the private sector: AED 10,000 a " +
-      "month; MOHRE sets the figure"),
+    // CBUAE release of 22 April 2026, as printed. A press release is an
+    // announcement: the instrument that makes the target binding was not
+    // found (register SP04 and LB10), so this is secondary.
+    sectorTargetBps_bank: secondary(4500, CBUAE,
+      "Press release (CBUAE, 22 April 2026), not the instrument: banking " +
+      "45% by end of 2026; a sector target, not a quota for one company"),
+    sectorTargetBps_insurer: secondary(3000, CBUAE,
+      "Press release (CBUAE, 22 April 2026), not the instrument: " +
+      "insurance companies 30% by end of 2026; a sector target, not a " +
+      "quota for one company"),
+    // u.ae: "AED 10,000 per month" for each unfilled post (MOHRE). The
+    // engine's Emiratisation pack records AED 9,000 or 10,000 as
+    // unresolved, so this page is a summary, not settled text.
+    mohreMonthlyContributionFils: secondary(1000000, UAE,
+      "Government summary page (u.ae), not the resolution text: AED " +
+      "10,000 a month; the engine pack holds 9,000 or 10,000 as " +
+      "unresolved; MOHRE sets the figure"),
     // Owner rule (LEDGER 24h, 24k): no group under five shown.
     payEquityMinGroup: convention(5,
       "Small-group suppression: no group under 5 is shown"),

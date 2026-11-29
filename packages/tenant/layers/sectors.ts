@@ -50,11 +50,14 @@ export const SECTOR_INSURER: LayerInput = {
       site: "مكتب", sites: "مكاتب", fileFormat: "SIF",
     },
     payroll: { wps: "unconfirmed", wageDueDate: "unconfirmed" },
-    // The modules this sector turns on (spec 7.4, ledger 24q rule 5):
-    // the agents and brokers commission register and the regulated
-    // role register. Both are record-keeping only (register IN01, IN02).
+    // The modules of this sector (spec 7.4, ledger 24q rule 5): the
+    // agents and brokers commission register and the regulated role
+    // register. Both are record-keeping only (register IN01, IN02).
+    // Commissions is OFF here: a real tenant switches it on after it
+    // enters its own plan terms (register IN01); a sandbox pack (the
+    // insurer demo) turns it on itself.
     modules: {
-      commissions: { enabled: true, flags: {}, settings: {} },
+      commissions: { enabled: false, flags: {}, settings: {} },
       "regulated-roles": { enabled: true, flags: {}, settings: {} },
     },
     regulated: { enabled: true },

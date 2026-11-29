@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { useOptionalDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
+import type { T } from "../i18n/t";
 import b from "../ui/button.module.css";
 import { amountsHidden } from "../ui/mask";
 import { MoreMenu } from "../ui/templates/Menu";
 import { shareReport } from "../ui/templates/reportPdf";
+import { ArabicPdfError } from "./arabic";
 import { downloadPdf, printPdf } from "./make";
 import type { PdfDoc } from "./types";
 import s from "./pdf.module.css";
@@ -23,16 +25,43 @@ export function usePdfDoc(doc: PdfDoc): PdfDoc {
   return withViewer(doc, useOptionalDemo()?.state);
 }
 
+type DocSource = PdfDoc | (() => PdfDoc);
+const resolve = (d: DocSource): PdfDoc => typeof d === "function" ? d() : d;
+
+/**
+ * The one place the Arabic rule is applied to the buttons. The writer
+ * draws Latin text only (pdf/arabic.ts). In Arabic mode a screen that
+ * offers an `english` builder gets that file and a note saying so;
+ * without one the screen's own doc is tried, and a doc that holds
+ * Arabic is refused with the reason, never written with "?". Returns
+ * the note to show (empty when there is nothing to say).
+ */
+async function make(p: { doc: DocSource; english?: DocSource | undefined },
+  lang: string, t: T, run: (doc: PdfDoc) => Promise<void>)
+  : Promise<string> {
+  const inArabic = lang === "ar";
+  const src = inArabic && p.english !== undefined ? p.english : p.doc;
+  try {
+    await run(resolve(src));
+  } catch (err) {
+    if (err instanceof ArabicPdfError) return t("tpl.pdfNoArabic");
+    throw err;
+  }
+  return inArabic ? t("tpl.pdfInEnglish") : "";
+}
+
 /**
  * "Download PDF" (44 px, ink) and a small menu with Print and Share
  * link. The doc may be a function, so its rows are only gathered on
  * the click; the writer loads then too.
  */
 export function DownloadPdf(p: { doc: PdfDoc | (() => PdfDoc);
+  /** The English file to give in Arabic mode (else the doc is tried). */
+  english?: PdfDoc | (() => PdfDoc);
   filename?: string; menu?: boolean; label?: string;
   /** Runs on the tap, before the file is made (an audit entry). */
   onRun?: () => void }) {
-  const { t } = useLocale();
+  const { t, lang } = useLocale();
   const state = useOptionalDemo()?.state;
   const [busy, setBusy] = useState(false);
   const [said, setSaid] = useState("");
@@ -41,8 +70,8 @@ export function DownloadPdf(p: { doc: PdfDoc | (() => PdfDoc);
     setBusy(true);
     p.onRun?.();
     try {
-      const doc = typeof p.doc === "function" ? p.doc() : p.doc;
-      await downloadPdf(withViewer(doc, state), p.filename);
+      setSaid(await make(p, lang, t, (doc) =>
+        downloadPdf(withViewer(doc, state), p.filename)));
     } finally {
       setBusy(false);
     }
@@ -62,8 +91,8 @@ export function DownloadPdf(p: { doc: PdfDoc | (() => PdfDoc);
       {p.menu !== false && (
         <MoreMenu label={t("tpl.pdfMenu")} items={[
           { label: t("tpl.print"), onSelect: () => {
-            const doc = typeof p.doc === "function" ? p.doc() : p.doc;
-            void printPdf(withViewer(doc, state), p.filename);
+            void make(p, lang, t, (doc) =>
+              printPdf(withViewer(doc, state), p.filename)).then(setSaid);
           } },
           { label: t("tpl.share"), onSelect: () => { void share(); } }]} />
       )}
@@ -78,27 +107,32 @@ export function DownloadPdf(p: { doc: PdfDoc | (() => PdfDoc);
  * the screen. Same masking as the download.
  */
 export function PrintPdf(p: { doc: PdfDoc | (() => PdfDoc);
+  english?: PdfDoc | (() => PdfDoc);
   filename?: string; label?: string; className?: string;
   onRun?: () => void }) {
-  const { t } = useLocale();
+  const { t, lang } = useLocale();
   const state = useOptionalDemo()?.state;
   const [busy, setBusy] = useState(false);
+  const [said, setSaid] = useState("");
   const run = async (): Promise<void> => {
     if (busy) return;
     setBusy(true);
     p.onRun?.();
     try {
-      const doc = typeof p.doc === "function" ? p.doc() : p.doc;
-      await printPdf(withViewer(doc, state), p.filename);
+      setSaid(await make(p, lang, t, (doc) =>
+        printPdf(withViewer(doc, state), p.filename)));
     } finally {
       setBusy(false);
     }
   };
   return (
-    <button type="button" aria-busy={busy}
-      className={p.className ?? `${b.btn} ${b.quiet} ${s.btn}`}
-      onClick={() => { void run(); }}>
-      {p.label ?? t("tpl.print")}
-    </button>
+    <>
+      <button type="button" aria-busy={busy}
+        className={p.className ?? `${b.btn} ${b.quiet} ${s.btn}`}
+        onClick={() => { void run(); }}>
+        {p.label ?? t("tpl.print")}
+      </button>
+      {said !== "" && <span className={s.said} role="status">{said}</span>}
+    </>
   );
 }

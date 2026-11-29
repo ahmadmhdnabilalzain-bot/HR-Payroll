@@ -20,7 +20,7 @@ import { canAct, gate, viewerOf } from "./access";
 import { useGovDo } from "./actions";
 import { Block, GovPage, NotOpen, SceneNote, govHref } from "./bits";
 import { binderLog, openCase } from "./model";
-import { tenantUsesWps } from "./modules";
+import { tenantUsesWps, tenantWpsUnconfirmed } from "./modules";
 import s from "./gov.module.css";
 
 /**
@@ -127,7 +127,8 @@ function useDoc(person: string): BinderDoc {
       (r.ref.kind === "employee" && r.ref.id === person)))
     .map((r) => ({ when: r.when, who: r.who, summary: r.summary }));
   return data.governance.binder({ employeeId: person,
-    usesWps: tenantUsesWps(), acks, trail }, data.people.asOf);
+    usesWps: tenantUsesWps(),
+    wpsUnconfirmed: tenantWpsUnconfirmed(), acks, trail }, data.people.asOf);
 }
 
 function Dossier(p: { person: string; caseSeq: number }) {

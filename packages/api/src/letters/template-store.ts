@@ -1,4 +1,5 @@
 import {
+  ADVISOR_CHECK_LABEL,
   LetterKind,
   type LetterTemplate,
   type TemplateBody,
@@ -101,7 +102,9 @@ export function toVersion(v: TVersionRow, lang: Lang,
     fields: v.fields, usesSalary: v.uses_salary, createdBy: v.created_by,
     createdAt: v.created_at, publishedAt: v.published_at,
     nativeReview: lang === "en" && v.review_status === null ? null : {
-      status: v.review_status ?? "needs-native-review",
+      status: v.review_status === "reviewed" &&
+        v.reviewer_name === ADVISOR_CHECK_LABEL ? "checked-not-native"
+        : v.review_status ?? "needs-native-review",
       reviewerName: showReviewer ? v.reviewer_name : null,
       reviewedAt: v.reviewed_at } };
 }

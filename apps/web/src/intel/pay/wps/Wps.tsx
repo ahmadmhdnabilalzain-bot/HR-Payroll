@@ -50,7 +50,7 @@ function Body() {
           doc={() => wpsDoc(v, w, who)} />} />
       <p className={s.note}>{settings.wpsApplies === "no"
         ? "The wage protection system does not apply to this company, so " +
-          "this is a check of the bank file only. "
+          `this is a check of ${payrollBank()} file only. `
         : settings.wpsApplies === "unconfirmed"
           ? "Whether the wage protection system applies is not confirmed; " +
             "it is treated as applying. " : ""}
@@ -180,9 +180,9 @@ function Notes(p: { v: WpsView; act: boolean }) {
     (type === "" || val.trim() !== "");
   return (
     <Section id="ip-wps-notes" title="Bank rule notes"
-      lede={"Format notes a person entered from the bank's own guide. A " +
-        "note with no check is a reminder and is never claimed as " +
-        "checked. A note without a source cannot be saved."}>
+      lede={`Format notes a person entered from ${payrollBank()}'s own ` +
+        "guide. A note with no check is a reminder and is never claimed " +
+        "as checked. A note without a source cannot be saved."}>
       <ul className={s.cards}>
         {p.v.profiles.filter((b) => b.notes.length > 0).map((b) => (
           <li key={b.id} className={s.card}>

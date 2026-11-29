@@ -14,7 +14,9 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { PageHead } from "../ui/templates";
-import { PrintPdf } from "../pdf";
+import { PrintPdf, type PdfDoc } from "../pdf";
+import { createT } from "../i18n/t";
+import type { Lang } from "../i18n/types";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import { explainWords } from "../pdf/words";
 import { payslipPdf } from "./payslip-pdf";
@@ -118,13 +120,21 @@ function Aside(q: { slip: PayslipView }) {
   const to = lastFour(x?.ibanMasked ?? null);
   const day = formatDayMonth(data.payCalendar().payday, lang);
   const net = useExplained(q.slip, q.slip.netTraceId, t("people.net"));
-  const slipDoc = () => payslipPdf({ slip: q.slip,
-    name: x?.name[lang] ?? "", role: x?.role[lang] ?? "",
-    number: x?.number ?? "", lang, t,
-    month: formatMonth(data.headline().runMonth, lang),
-    paidTo: q.slip.held !== null ? t("people.held") : to ??
-      t("people.ibanMissing"),
-    net: { explanation: net, words: explainWords(t) } });
+  const slipDocIn = (l: Lang): PdfDoc => {
+    const tt = createT(l);
+    return payslipPdf({ slip: q.slip,
+      name: x?.name[l] ?? "", role: x?.role[l] ?? "",
+      number: x?.number ?? "", lang: l, t: tt,
+      month: formatMonth(data.headline().runMonth, l),
+      paidTo: q.slip.held !== null ? tt("people.held") : to ??
+        tt("people.ibanMissing"),
+      net: { explanation: data.people.explain(q.slip.id,
+        q.slip.netTraceId, tt("people.net"), l), words: explainWords(tt) } });
+  };
+  // The PDF writer draws Latin text only: Arabic mode gets the English
+  // file, with a note saying so (pdf/arabic.ts).
+  const slipDoc = () => slipDocIn(lang);
+  const slipEnglish = () => slipDocIn("en");
   return (
     <aside className={s.aside} aria-label={t("people.slipAside")}>
       <dl className={s.asideFacts}>
@@ -143,8 +153,8 @@ function Aside(q: { slip: PayslipView }) {
           </div>
         )}
       </dl>
-      <DownloadDoc menu={false} doc={slipDoc} />
-      <PrintPdf doc={slipDoc} label={t("people.print")}
+      <DownloadDoc menu={false} doc={slipDoc} english={slipEnglish} />
+      <PrintPdf doc={slipDoc} english={slipEnglish} label={t("people.print")}
         className={[b.btn, b.secondary, p.tall, s.print].join(" ")} />
       <ExplainLink explanation={net} className={s.asideLink}>
         {t("people.howNet")}

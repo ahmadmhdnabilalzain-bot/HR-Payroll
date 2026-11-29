@@ -20,7 +20,13 @@ export async function printPdf(doc: PdfDoc, filename?: string)
   const name = filename ?? pdfName(doc);
   const tab = touchWebKit() || typeof window === "undefined" ? null
     : window.open("", "_blank");
-  const blob = await buildPdf(doc);
+  let blob: Blob;
+  try {
+    blob = await buildPdf(doc);
+  } catch (err) {
+    tab?.close();
+    throw err;
+  }
   if (tab === null) {
     await savePdf(blob, name);
     return;

@@ -30,6 +30,7 @@ import {
   siteBoard,
   stepSettings,
   usesWps,
+  wpsUnconfirmed,
   type FraudFacts,
   type FraudPerson,
   type RouteCtx,
@@ -189,6 +190,18 @@ describe("idea 4: binder", () => {
   const input = (usesWps: boolean) => ({ employeeId: "emp-008", usesWps,
     acks: [{ title: "Leave policy", version: "3.1", on: null }],
     trail: [] });
+  it("an insurer's binder shows the section and says it is unconfirmed " +
+    "(SP01)", () => {
+    const d = buildBinder(c, { ...input(true), wpsUnconfirmed: true },
+      "2026-10-27");
+    const pay = d.sections.find((s) => s.id === "pay")!;
+    expect(pay.title).toMatch(/salary file/);
+    expect(pay.paragraphs.join(" ")).toMatch(/not confirmed/);
+    const sme = buildBinder(c, input(true), "2026-10-27")
+      .sections.find((s) => s.id === "pay")!;
+    expect(sme.paragraphs.join(" ")).not.toMatch(/not confirmed/);
+    expect(JSON.stringify(d)).not.toMatch(/excluded/i);
+  });
   it("has no salary file section without WPS and has one with it", () => {
     const bank = buildBinder(c, input(false), "2026-10-27");
     const sme = buildBinder(c, input(true), "2026-10-27");
@@ -313,12 +326,15 @@ describe("idea 7: law watch", () => {
 });
 
 describe("module registry and flags", () => {
-  it("the real defaults follow the spec", () => {
-    expect(GOV_FLAGS.real.bank.passport).toBe(false);
-    expect(GOV_FLAGS.real.insurer.passport).toBe(false);
-    expect(GOV_FLAGS.real.sme.passport).toBe(true);
-    expect(GOV_FLAGS.real.bank.binder).toBe(false);
-    expect(GOV_FLAGS.real.bank.fraud).toBe(true);
+  it("the real defaults follow the register (G01, G04, G05)", () => {
+    for (const sector of ["bank", "insurer", "sme"] as const) {
+      expect(GOV_FLAGS.real[sector].passport, sector).toBe(false);
+      expect(GOV_FLAGS.real[sector].fraud, sector).toBe(false);
+      expect(GOV_FLAGS.real[sector].binder, sector).toBe(false);
+    }
+    // The demo tenant keeps them on, as the demo needs.
+    expect(GOV_FLAGS.demo.bank.fraud).toBe(true);
+    expect(GOV_FLAGS.demo.sme.passport).toBe(true);
     for (const id of GOV_MODULE_IDS) {
       expect(GOV_FLAGS.demo.sme[id]).toBe(true);
     }
@@ -326,12 +342,47 @@ describe("module registry and flags", () => {
   it("a real tenant cannot switch the binder on without retention", () => {
     expect(mayEnable("binder", "real", {})).not.toBeNull();
     expect(mayEnable("binder", "real", { "binder.retentionDays": 365 }))
-      .toBeNull();
+      .not.toBeNull();
     expect(mayEnable("binder", "demo", {})).toBeNull();
+  });
+  it("payroll checks need a purpose record and an impact reference " +
+    "(G01)", () => {
+    const why = mayEnable("fraud", "real", {});
+    expect(why).toMatch(/purpose record/);
+    expect(mayEnable("fraud", "real", { "fraud.purposeRecorded": 1 }))
+      .toMatch(/impact assessment/);
+    expect(mayEnable("fraud", "real", { "fraud.impactRef": 4711 }))
+      .toMatch(/purpose record/);
+    expect(mayEnable("fraud", "real", { "fraud.purposeRecorded": 1,
+      "fraud.impactRef": 4711 })).toBeNull();
+    expect(mayEnable("fraud", "demo", {})).toBeNull();
+  });
+  it("the site passport is held back until the papers are entered (G04)",
+    () => {
+      expect(mayEnable("passport", "real", {})).not.toBeNull();
+      expect(mayEnable("passport", "real", { "passport.papersEntered": 1 }))
+        .toBeNull();
+      expect(mayEnable("passport", "demo", {})).toBeNull();
+    });
+  it("the binder needs retention and a purpose record (G05)", () => {
+    expect(mayEnable("binder", "real", { "binder.retentionDays": 365 }))
+      .toMatch(/purpose record/);
+    expect(mayEnable("binder", "real", { "binder.retentionDays": 365,
+      "binder.purposeRecorded": 1 })).toBeNull();
+  });
+  it("modules with no register gate are never held back", () => {
+    for (const id of ["stepup", "latency", "routing", "lawwatch"] as const) {
+      expect(mayEnable(id, "real", {}), id).toBeNull();
+    }
   });
   it("WPS follows the sector, and an override wins", () => {
     expect(usesWps("bank")).toBe(false);
     expect(usesWps("sme")).toBe(true);
+    // SP01: an insurer's route is unconfirmed, never stated as excluded.
+    expect(usesWps("insurer")).toBe(true);
+    expect(wpsUnconfirmed("insurer")).toBe(true);
+    expect(wpsUnconfirmed("sme")).toBe(false);
+    expect(wpsUnconfirmed("bank")).toBe(false);
     expect(modulesFor("demo", "bank", { fraud: false }).fraud).toBe(false);
     expect(sectorFrom("?sector=sme")).toBe("sme");
     expect(sectorFrom("?sector=x")).toBe("bank");

@@ -43,4 +43,7 @@ export const tpl = {
   noMatch: "Nothing matches. Clear the search, or pick another filter.",
   clearAll: "Clear search and filter",
   axisFrom: "Axis starts at {v}",
+  pdfInEnglish: "This document is in English.",
+  pdfNoArabic: "This document holds Arabic text, which a PDF cannot " +
+    "show yet. Switch to English to download it.",
 } satisfies EnNamespace;

@@ -9,7 +9,7 @@ import type { WorkerClass } from "../gratuity";
 
 /** The WPS test line, so `excluded` can drop it. */
 const WPS_TEST_LINE =
-  "WPS 85% paid test (Resolution 340/2026, text unread): not checked";
+  "WPS 85% paid test (Resolution 340/2026 Art 2): not checked";
 
 /** Listed on every payslip: no sourced rule or no input yet. */
 export const NOT_COMPUTED: readonly string[] = deepFreeze([

@@ -4,6 +4,7 @@ import { maskMoney, MONEY_MASK } from "../../ui/mask";
 import type {
   PdfAlign, PdfCell, PdfDoc, PdfKind, PdfSection, PdfSigner, PdfTable,
 } from "../types";
+import { assertNoArabic } from "../arabic";
 import { LETTERHEAD } from "../letterhead";
 import { literal, widthOf, wrap, type Face } from "./encode";
 import { num, writePdf, type PageOut } from "./writer";
@@ -512,6 +513,7 @@ function footers(c: Ctx): void {
 
 /** The whole file, as bytes. */
 export function buildPdfBytes(doc: PdfDoc): Uint8Array {
+  assertNoArabic(doc);
   const on = doc.generatedOn ?? AS_OF;
   const reference = doc.reference ?? referenceOf(doc.kind, doc.title, on);
   const [w, h] = doc.landscape === true ? [A4[1], A4[0]] : A4;

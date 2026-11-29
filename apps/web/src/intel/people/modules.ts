@@ -45,6 +45,9 @@ export interface IntelSettings {
   securityReviewRef: string;
   /** Retention indicators. */
   impactRef: string;
+  /** ESG report (register P08): where the emission and distance
+   * figures come from; empty until the company enters it. */
+  esgSourcesRef: string;
   /** Pulse: 5 is Friday. */
   pulseWeekday: number;
   /** Data room. */
@@ -128,7 +131,9 @@ export const MODULES: readonly ModuleDef[] = [
       "commuting estimate with its method.",
     gate: "Home area is declared by staff and used in groups only. " +
       "Distances and factors need a stated source.",
-    defaults: on(true, false), needs: () => null },
+    defaults: on(true, false),
+    needs: (s) => s.profile !== "demo" && blank(s.esgSourcesRef)
+      ? "Record the emission and distance sources first." : null },
   { id: "alumni", title: "Alumni list and boomerang alert",
     job: "People who agreed at exit to hear about openings, matched to " +
       "open roles.", gate: "Only with consent given at exit; withdrawal " +
@@ -151,7 +156,7 @@ export const INITIAL_SETTINGS: IntelSettings = {
   retentionMonths: KNOWLEDGE_RETENTION_MONTHS,
   surveyWording: SURVEY_CONSENT, surveyDays: 30,
   reviewerGrant: "compliance_officer", securityReviewRef: "",
-  impactRef: "", pulseWeekday: 5, linkHours: 72,
+  impactRef: "", esgSourcesRef: "", pulseWeekday: 5, linkHours: 72,
   alumniConsentLine: ALUMNI_CONSENT,
   accessSystems: INTEL_ACCESS_SYSTEMS,
 };

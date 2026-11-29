@@ -52,7 +52,7 @@ describe("dispatchDue", () => {
     const out = await dispatch(ctx);
     expect(out.sent).toBe(1);
     expect(ctx.fakes.outbox.email).toEqual([expect.objectContaining({
-      to: s.manager.email, subject: "Approval waiting: expense claim" })]);
+      to: s.manager.email, subject: "Sign-off waiting: expense claim" })]);
     const [e] = emailOf(await rows(ctx, s, s.manager.userId));
     expect(e).toMatchObject({ status: "sent",
       provider_message_id: "email-1" });

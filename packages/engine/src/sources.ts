@@ -39,8 +39,15 @@ const ARTICLES: Record<string, RuleSource> = {
     "Article 44 (heading and list read; body not read closely)" },
   DL33_ART45: { url: LAW_URL, note: DL33 + "Article 45 (list read)" },
   DL33_ART53: { url: LAW_URL, note: DL33 + "Article 53" },
+  DL33_ART51_3: { url: LAW_URL, note: DL33 + "Article 51(3) (part of a " +
+    "year, in proportion)" },
+  DL33_ART51_4: { url: LAW_URL, note: DL33 + "Article 51(4) (days of " +
+    "absence without pay are not counted)" },
   ER1_2022_ART15: { url: LEG + "1547", note: ER1 + "Article 15(2)" },
   ER1_2022_ART19: { url: LEG + "1547", note: ER1 + "Article 19(1)" },
+  ER1_2022_ART19_2: { url: LEG + "1547", note: ER1 + "Article 19(2) " +
+    "(the cash equivalent of leave on termination is paid on the " +
+    "basic salary)" },
   DL57_ART4: { url: LEG + "2254", note: DL57 + "Article 4(1)" },
   DL57_ART5: { url: LEG + "2254", note: DL57 + "Article 5(2)" },
   DL57_ART10: { url: LEG + "2254", note: DL57 + "Article 10(2)" },
@@ -62,11 +69,13 @@ export const SOURCES: Record<string, RuleSource> = deepFreeze({
   UAE_GOV_EOSB: {
     url: UAE_GOV_BASE + "end-of-service-benefits-for-employees-in-" +
       "the-private-sector",
-    note: "u.ae end-of-service gratuity page",
+    note: "Official summary on u.ae (a government page, not the legal " +
+      "text of the law)",
   },
   UAE_GOV_LEAVES: {
     url: UAE_GOV_BASE + "Types-of-leaves",
-    note: "u.ae types-of-leaves page",
+    note: "Official summary on u.ae (a government page, not the legal " +
+      "text of the law)",
   },
   ARABIAN_BUSINESS_EOSB: {
     url: "https://www.arabianbusiness.com/business/" +
@@ -79,8 +88,12 @@ export const SOURCES: Record<string, RuleSource> = deepFreeze({
   },
   MR340_2026_SUMMARY: {
     url: UAE_GOV_BASE + "payment-of-wages",
-    note: "Ministerial Resolution 340 of 2026 as summarised by u.ae and " +
-      "secondary sources; resolution text not read",
+    note: "Ministerial Resolution 340 of 2026. The u.ae page is a summary. " +
+      "The official Ministry text (English PDF, 6 pages) was read on 29 " +
+      "Nov 2026: Art 1(1) due on the first day of each month, Art 2 the " +
+      "85 per cent test, in force 1 June 2026 (docs/legal/2026-11-29-" +
+      "quote-verification.md rows 3.01 and 3.02). This pack still cites " +
+      "it as secondary until the status is reviewed",
   },
   RESEARCH_EMIRATISATION: {
     url: "",

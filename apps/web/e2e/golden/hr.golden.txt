@@ -8257,7 +8257,7 @@ Custom fields
 Document types
 Emiratisation
 Emiratisation and regulated roles
-Emiratisation optimiser Default for a real company: on. Targets as read (CBUAE release 22 April 2026); no fine (register L08); class and fee tables entered by a person.
+Emiratisation optimiser Default for a real company: on. Targets as read (CBUAE release 22 April 2026); the fine is a planning estimate from a secondary figure, never an amount owed (register SP04); class and fee tables entered by a person.
 FK
 Fatima Al Ketbi
 Grades and levels
@@ -26797,7 +26797,7 @@ Yes
 5 days on full pay for a husband or wife; 3 days for a parent, child, brother, sister, grandchild or grandparent. Federal Decree-Law 33 of 2021, Article 32.
 5 working days on full pay, for either parent, taken within 6 months of the birth. Federal Decree-Law 33 of 2021, Article 32.
 50%
-60 days: the first 45 on full pay, the next 15 on half pay. Up to 45 more days unpaid after an illness from the pregnancy or birth. For female employees. Federal Decree-Law 33 of 2021, Article 30.
+60 days: the first 45 on full pay, the next 15 on half pay. Up to 45 more days unpaid after an illness from the pregnancy or birth. For female employees. Federal Decree-Law 33 of 2021, Article 30. The proof asked for and the notice rule are company policy.
 90 days
 Agreed with your manager. The days are taken out of the month's pay. Company policy.
 Annual leave
@@ -26866,7 +26866,7 @@ Study leave
 Time and leave: version 2022-02-02 in force
 Unpaid leave
 Up to 45 more days of maternity leave, unpaid. From the law
-Up to 90 days a year: the first 15 on full pay, the next 30 on half pay, the rest unpaid. Not paid during probation. Tell your manager on the first morning. Federal Decree-Law 33 of 2021, Article 31.
+Up to 90 days a year: the first 15 on full pay, the next 30 on half pay, the rest unpaid. Not paid during probation. Tell your manager on the first morning. Federal Decree-Law 33 of 2021, Article 31. The proof asked for and the notice rule are company policy.
 Up to half of the annual leave may be carried to the next year. From the law
 Wage (basic plus cash allowances)
 [aria-label] Annual leave

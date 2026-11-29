@@ -30,6 +30,15 @@ const LAW = (art: number): DemoLeaveRule["source"] => ({
   en: `Federal Decree-Law 33 of 2021, Article ${art}`,
   ar: `المرسوم بقانون اتحادي رقم 33 لسنة 2021، المادة ${art}` });
 const POLICY = { en: "Company policy", ar: "سياسة الشركة" };
+/**
+ * The days and the pay are the law's; the proof asked for and the
+ * notice rule are the company's own (the law names no proof for
+ * maternity and a notice of three working days for sick leave).
+ */
+const LAW_AND_POLICY = (art: number): DemoLeaveRule["source"] => ({
+  en: `${LAW(art).en}. The proof asked for and the notice rule are ` +
+    "company policy.",
+  ar: `${LAW(art).ar}. الإثبات المطلوب وقاعدة الإشعار من سياسة الشركة.` });
 const none = { proof: null, proofFile: null, proofOverDays: 0,
   noticeDays: 0, noticeOverDays: 0, minServiceYears: 0, onlyFor: null,
   who: null };
@@ -50,7 +59,8 @@ export const LEAVE_TYPES: readonly DemoLeaveType[] = [
       ar: "30 يومًا في السنة بأجر كامل، تُضاف شهريًا. لأكثر من ثلاثة " +
         "أيام، اطلبها قبل أسبوع على الأقل." } } },
   { id: "lt-sick", labelKey: "leave.sick", paid: true, annualDays: null,
-    rule: { ...none, maxDays: SICK.max, basis: "calendar", source: LAW(31),
+    rule: { ...none, maxDays: SICK.max, basis: "calendar",
+      source: LAW_AND_POLICY(31),
       proof: { en: "A medical certificate from a licensed clinic, for " +
         "more than two days in a row",
       ar: "شهادة طبية من عيادة مرخصة، لأكثر من يومين متتاليين" },
@@ -64,7 +74,8 @@ export const LEAVE_TYPES: readonly DemoLeaveType[] = [
         "فترة التجربة. أبلغ مديرك في الصباح الأول." } } },
   { id: "lt-maternity", labelKey: "leave.maternity", paid: true,
     annualDays: null, rule: { ...none, maxDays: MAT.full + MAT.half,
-      basis: "calendar", source: LAW(30), onlyFor: "female",
+      basis: "calendar", source: LAW_AND_POLICY(30),
+      onlyFor: "female",
       who: { en: "For female employees.", ar: "للموظفات." },
       proof: { en: "A medical certificate with the expected date of birth",
         ar: "شهادة طبية بتاريخ الولادة المتوقع" },

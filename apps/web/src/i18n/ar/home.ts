@@ -29,7 +29,7 @@ export const home: ArOf<typeof en> = {
   stripHeadcount: "على كشف رواتب {month}",
   stripOnLeave: "في إجازة اليوم",
   stripDocs: "مستندات تنتهي صلاحيتها",
-  stripApprovals: "موافقات معلّقة",
+  stripApprovals: "بانتظارك",
   stripDocsSub: "خلال 30 يومًا",
   approveWaits: "التوقيع بانتظار البيانات البنكية لـ {names}: رقم " +
     "آيبان ناقص أو خاطئ. لا تُصرف دورة الرواتب جزئيًا.",
@@ -75,8 +75,8 @@ export const home: ArOf<typeof en> = {
   stepDone: "تم",
   stepNow: "الآن",
   blockersTitle: "قبل التوقيع",
-  signedOffTitle: "تم الاعتماد",
-  signedOffNote: "تم اعتماد رواتب {month}. " +
+  signedOffTitle: "تم التوقيع",
+  signedOffNote: "تم التوقيع على رواتب {month}. " +
     "ما بقي للمراجعة مدرج أدناه للدورة التالية.",
   openIssues: {
     zero: "لا بنود مفتوحة",
@@ -207,7 +207,7 @@ export const home: ArOf<typeof en> = {
   cardLeave: "في إجازة خلال 7 أيام",
   nobodyOff: "لا أحد في إجازة",
   cardDocs: "مستندات تنتهي خلال 30 يومًا",
-  cardWaiting: "بانتظار الاعتماد",
+  cardWaiting: "بانتظار قرار",
   cardLeaveNext: "التالي: {name}، من {date}",
   cardDocsNext: "ثم {name}، {date}",
 };

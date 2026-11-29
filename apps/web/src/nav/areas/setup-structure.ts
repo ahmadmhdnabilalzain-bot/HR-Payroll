@@ -31,7 +31,7 @@ export const AREAS: readonly Area[] = [
     "مكتبة المؤشرات والفترات", "RT", ["kpis"],
     "goal target appraisal review period performance"),
   area("setup.sign-off", "access", "Sign-off levels",
-    "مستويات اعتماد الطلبات", "LF", ["sign-off"],
+    "مستويات التوقيع على الطلبات", "LF", ["sign-off"],
     "who signs off request limit expense pay run level"),
   area("setup.exemptions", "pay", "Pay exclusions",
     "استثناءات الرواتب", "LF", ["exemptions"],

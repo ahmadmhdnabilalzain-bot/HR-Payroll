@@ -1,0 +1,97 @@
+{
+ "apps/web/src/api/mock/handlers-sif.ts": {
+  "salaryFile": 2
+ },
+ "apps/web/src/home/board/words.ts": {
+  "salaryFile": 1
+ },
+ "apps/web/src/home/seat/model.ts": {
+  "theBank": 1
+ },
+ "apps/web/src/intel/pay/Hub.tsx": {
+  "theBank": 1,
+  "salaryFile": 1
+ },
+ "apps/web/src/intel/pay/parts.tsx": {
+  "theBank": 1
+ },
+ "apps/web/src/intel/pay/wps/Wps.tsx": {
+  "theBank": 1
+ },
+ "apps/web/src/intel/pay/wps/model.ts": {
+  "salaryFile": 2
+ },
+ "apps/web/src/item/Fix.tsx": {
+  "theBank": 1
+ },
+ "apps/web/src/item/resolve-pay.ts": {
+  "theBank": 1,
+  "salaryFile": 2
+ },
+ "apps/web/src/me/MyHelp.tsx": {
+  "salaryFile": 1
+ },
+ "apps/web/src/nav/areas/checks.ts": {
+  "salaryFile": 1
+ },
+ "apps/web/src/nav/areas/core.ts": {
+  "salaryFile": 2
+ },
+ "apps/web/src/nav/areas/intel-pay.ts": {
+  "salaryFile": 1
+ },
+ "apps/web/src/nav/areas/payroll-extras.ts": {
+  "salaryFile": 2
+ },
+ "apps/web/src/nav/areas/recon.ts": {
+  "theBank": 1
+ },
+ "apps/web/src/nav/areas/setup-rules.ts": {
+  "salaryFile": 2
+ },
+ "apps/web/src/nav/seats.ts": {
+  "theBank": 1
+ },
+ "apps/web/src/nav/short.ts": {
+  "salaryFile": 2
+ },
+ "apps/web/src/recruiting/offers.ts": {
+  "salaryFile": 1
+ },
+ "apps/web/src/reports/ask/interpret.ts": {
+  "salaryFile": 1
+ },
+ "apps/web/src/reports/catalogue.ts": {
+  "salaryFile": 1
+ },
+ "apps/web/src/reports/dash/itemSeam.ts": {
+  "salaryFile": 1
+ },
+ "apps/web/src/reports/inspection/Remedies.tsx": {
+  "salaryFile": 3
+ },
+ "apps/web/src/reports/source.ts": {
+  "salaryFile": 2
+ },
+ "apps/web/src/setup/home/summary.ts": {
+  "salaryFile": 1
+ },
+ "apps/web/src/setup/rules/data.ts": {
+  "salaryFile": 1
+ },
+ "apps/web/src/setup/rules/pages.ts": {
+  "salaryFile": 5
+ },
+ "apps/web/src/shell/CompanyStatus.tsx": {
+  "salaryFile": 1
+ },
+ "apps/web/src/shifts/docs.ts": {
+  "salaryFile": 1
+ },
+ "packages/contract/src/examples-hr.ts": {
+  "theBank": 1
+ },
+ "packages/contract/src/payroll.ts": {
+  "salaryFile": 1
+ }
+}

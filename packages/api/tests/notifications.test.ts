@@ -51,7 +51,7 @@ describe("notifications", () => {
       const c = await submitted(ctx, s.employee, s, [meal(cats, "50.00")]);
       const m = await notices(ctx, s.manager, s);
       expect(m.map((n) => n.kind)).toEqual(["approval-pending"]);
-      expect(m[0]!.body).toContain("Person 2 asked you to approve");
+      expect(m[0]!.body).toContain("Person 2 asked you to sign off");
       const d = await deliveries(ctx, s, s.manager.userId);
       expect(d.find((x) => x.channel === "email")?.status).toBe("queued");
       expect(await notices(ctx, s.employee, s)).toEqual([]);
@@ -59,7 +59,7 @@ describe("notifications", () => {
         `/v1/approvals/${c.approval.id}/approve`, { stepOrder: 1 });
       const e = await notices(ctx, s.employee, s);
       expect(e.map((n) => n.kind)).toEqual(["approval-closed"]);
-      expect(e[0]!.title).toBe("Your expense claim was approved");
+      expect(e[0]!.title).toBe("Your expense claim was signed off");
     });
 
   it("deliveries_log_owner_hr and payload_encrypted", async () => {
@@ -168,7 +168,7 @@ describe("leave and pay-run events", () => {
       `/v1/leave-requests/${req.body.id}/approve`, {});
     const e = await notices(ctx, s.employee, s);
     expect(e[0]).toMatchObject({ kind: "leave-decided",
-      body: "Your leave from 2026-04-06 to 2026-04-07 was approved." });
+      body: "Your leave from 2026-04-06 to 2026-04-07 was booked." });
     const owner2 = await addOwner(ctx, s);
     const run = await postRun(ctx, s.hr, s, "nt-1", march);
     await call(ctx.app, owner2.token, s.companyId, "POST",

@@ -11,7 +11,6 @@ function param(
 }
 
 const LAW = "LAW_33_2021";
-const EOSB_PRESS = "ARABIAN_BUSINESS_EOSB";
 const CONVENTION = "ENGINE_CONVENTION";
 
 /** UAE end-of-service gratuity, Federal Decree-Law 33 of 2021. */
@@ -29,17 +28,22 @@ const AE_GRATUITY_2022: RulePack = {
     // The law says "two years' wage"; whether that is basic or total wage
     // is not settled in the fetched text.
     capBase: param("basic", "secondary", "X0PA_EOSB_CALC"),
-    unpaidDaysExcluded: param(true, "official", "UAE_GOV_EOSB"),
+    // Art 51(4), read in docs/research/2026-11-26-labour-law-primary.md.
+    unpaidDaysExcluded: param(true, "official", "DL33_ART51_4"),
     // Article 51: the last basic wage.
     basicWageOnly: param(true, "official", LAW),
     // UAE nationals: pension legislation, not the Labour Law gratuity.
     nationalsExcluded: param(true, "official", LAW),
-    leavePayBase: param("basic", "official", "UAE_GOV_LEAVES"),
-    dailyWageDivisor: param(30, "secondary", EOSB_PRESS),
+    // ER 19(2): the cash equivalent of leave is paid on the basic salary.
+    leavePayBase: param("basic", "official", "ER1_2022_ART19_2"),
+    // The law counts "21 days' wage" and names no divisor: dividing by 30
+    // is our working rule (a press summary uses it too), not the law.
+    dailyWageDivisor: param(30, "convention", CONVENTION),
     // Leave pay daily rate: the leaves page gives the basic-salary base
     // but no divisor, so 30 is our choice, not the gratuity source's.
     leavePayDivisor: param(30, "convention", CONVENTION),
-    partYearProRata: param(true, "secondary", EOSB_PRESS),
+    // Art 51(3): a part of a year is paid in proportion.
+    partYearProRata: param(true, "official", "DL33_ART51_3"),
     monthsPerYear: param(12, "convention", CONVENTION),
     // Denominator for the leftover days of a part year.
     yearDayCount: param(365, "convention", CONVENTION),

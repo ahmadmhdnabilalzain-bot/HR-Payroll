@@ -29,7 +29,7 @@ export const AREAS: readonly Area[] = [
     keywords: "appraisal self review rating result acknowledge " +
       "reviews to do" },
   { id: "people.calibration", section: "people", group: "growth",
-    label: { en: "Calibration and sign-off", ar: "المعايرة والمصادقة" },
+    label: { en: "Calibration and sign-off", ar: "المعايرة والتوقيع" },
     status: "live", archetype: "custom", roles: ["hr", "gm"],
     route: calibrationRoute,
     count: (c) => reviewsToDo(c.data, c.state, "cycle") +
