@@ -22,11 +22,12 @@ describe("RLS catalog", () => {
     tenant = await tenantTables(db);
   });
 
-  it("the global allowlist: three tables, SSO's two, throttle, archive",
+  it("the global allowlist: SSO's two, throttle, archive, recovery",
     () => {
       expect(GLOBAL_TABLES).toEqual(["schema_migrations", "users",
         "sessions", "sso_states", "sso_identities", "throttle_counters",
-        "sessions_archive"]);
+        "sessions_archive", "password_resets",
+        "mfa_recovery_codes"]);
     });
 
   it("every tenant table has RLS enabled, forced and a policy", async () => {

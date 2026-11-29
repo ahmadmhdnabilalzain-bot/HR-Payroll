@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { sha256Hex } from "../src/audit/canonical";
 import { withTenant } from "../src/db/tenant";
+import { SSO_STARTS_PER_MINUTE } from "../src/sso/states";
 import { exitFixtures } from "./helpers/exit-fixtures";
 import { fakeChannels } from "./helpers/fake-channels";
 import type { FakeOidc } from "./helpers/fake-oidc";
@@ -221,8 +222,10 @@ describe("SSO with OpenID Connect", () => {
         oid: "44444444-4444-4444-8444-444444444444", email: "h@acme.test" },
       { link: s.hr.token });
       expect(own.status, own.text).toBe(200);
-      expect((await call(ctx.app, own.body.token, s.companyId, "GET",
-        "/v1/employees")).status).toBe(200);
+      // The person has an authenticator, so this session is limited to
+      // the second step (it can still say who it is).
+      expect((await call(ctx.app, own.body.token, null, "GET", "/v1/me"))
+        .status).toBe(200);
       // An identity linked before enforcement, from a personal account,
       // does not satisfy it.
       await setSso(ctx, s, { jitEmployees: false, enforceSso: false });
@@ -233,7 +236,13 @@ describe("SSO with OpenID Connect", () => {
       const signIn = await sso(ctx, "google", { sub: "g-q", email:
         "me@gmail.com", email_verified: true });
       expect(signIn.status, signIn.text).toBe(200);
-      const r = await call(ctx.app, signIn.body.token, s.companyId, "GET",
+      // That sign-in has no code yet (the person has an authenticator),
+      // so it is limited to the second step first.
+      const limited = await call(ctx.app, signIn.body.token, s.companyId,
+        "GET", "/v1/employees");
+      expect(limited.body.error.code).toBe("MFA_REQUIRED");
+      // A session that did pass a code still meets the enforcement rule.
+      const r = await call(ctx.app, s.manager.token, s.companyId, "GET",
         "/v1/employees");
       expect(r.body.error.code).toBe("SSO_REQUIRED");
       // Enforcement cannot be turned on with no domain or tenant.
@@ -304,7 +313,8 @@ describe("SSO with OpenID Connect", () => {
       const exp = new Date(ctx.clock.now.getTime() + 600_000).toISOString();
       await db(ctx, `INSERT INTO sso_states (state_hash, provider, intent,
         nonce, code_verifier_enc, expires_at) SELECT 'h' || g, 'google',
-        'login', 'n', 'v', $1 FROM generate_series(1, 300) g`, [exp]);
+        'login', 'n', 'v', $1 FROM generate_series(1, $2) g`,
+      [exp, SSO_STARTS_PER_MINUTE]);
       const r = await call(ctx.app, null, null, "POST",
         "/v1/auth/sso/google/start", { intent: "login" });
       expect(r.status).toBe(429);
@@ -314,7 +324,7 @@ describe("SSO with OpenID Connect", () => {
       const { db: _d, ...deps } = ctx.deps;
       const out = await purge.run((t, fn) => withTenant(ctx.deps.db, t, fn),
         deps);
-      expect(out.states).toBe(300);
+      expect(out.states).toBe(SSO_STARTS_PER_MINUTE);
       expect((await call(ctx.app, null, null, "POST",
         "/v1/auth/sso/google/start", { intent: "login" })).status).toBe(200);
     });
