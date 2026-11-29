@@ -240,6 +240,13 @@ import {
   type ReconSlice,
 } from "./recon-state";
 
+import {
+  APPRAISAL_INITIAL,
+  reduceAppraisal,
+  type AppraisalAction,
+  type AppraisalSlice,
+} from "./appraisal-state";
+
 /** manager and employee: the team view and the self view; it: the IT
  * manager (access, connections, the audit chain; no company pay). */
 export type Role = "hr" | "gm" | "manager" | "employee" | "it";
@@ -262,7 +269,7 @@ export interface DemoState
     SandboxSlice, ReferralSlice, AuditorSlice, FinishSlice, EsignSlice,
     BonusSlice, CommissionSlice, ChecksSlice, HiringSlice,
     PoliciesSlice, AsksSlice, TasksSlice, MessagesSlice,
-    ExpirySlice, ReconSlice, ItSlice, ProSlice {
+    ExpirySlice, ReconSlice, ItSlice, ProSlice, AppraisalSlice {
   role: Role;
   /** Someone picked a person on the sign-in screen (demo/sign-in.ts). */
   signedIn: boolean;
@@ -337,6 +344,7 @@ export type Action =
   | ReconAction
   | ItAction
   | ProAction
+  | AppraisalAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
   | { type: "notes-read"; ids: string[] }
@@ -375,6 +383,7 @@ export const INITIAL: DemoState = {
   ...RECON_INITIAL,
   ...IT_INITIAL,
   ...PRO_INITIAL,
+  ...APPRAISAL_INITIAL,
   tasksDone: [], notesRead: [],
 };
 
@@ -621,6 +630,32 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "pro-move":
     case "pro-unmove":
     case "pro-set": return reducePro(s, a);
+    case "appr-self-save":
+    case "appr-self-send":
+    case "appr-self-reopen":
+    case "appr-mgr-save":
+    case "appr-mgr-send":
+    case "appr-mgr-reopen":
+    case "appr-move":
+    case "appr-move-undo":
+    case "appr-lock":
+    case "appr-unlock":
+    case "appr-signoff":
+    case "appr-signoff-undo":
+    case "appr-ack":
+    case "appr-ack-undo":
+    case "appr-note":
+    case "appr-note-undo":
+    case "appr-remind":
+    case "appr-remind-undo":
+    case "appr-stage":
+    case "appr-stage-undo":
+    case "appr-cycle-save":
+    case "appr-cycle-remove":
+    case "appr-weight":
+    case "appr-proposal":
+    case "appr-proposal-undo":
+    case "appr-auto": return reduceAppraisal(s, a);
   }
 }
 

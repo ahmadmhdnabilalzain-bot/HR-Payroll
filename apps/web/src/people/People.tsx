@@ -6,6 +6,7 @@ import type { ViewProps } from "../views";
 import { Exit } from "./exit/Exit";
 import { Files } from "./files/Files";
 import { Papers } from "./papers/Papers";
+import { Review } from "./appraisal/Review";
 import { Growth } from "./growth/Growth";
 import { Hiring } from "./hiring/Hiring";
 import { Moves } from "./moves/Moves";
@@ -34,6 +35,7 @@ export function People(p: ViewProps) {
   const [id, sub] = p.rest;
   if (id === "papers") return <Papers rest={p.rest} />;
   if (id === "team") return <Team rest={p.rest.slice(1)} />;
+  if (id === "appraisal" && sub !== undefined) return <Review id={sub} />;
   if (id === "growth") return <Growth rest={p.rest.slice(1)} />;
   if (id === "talent") return <Talent rest={p.rest.slice(1)} />;
   if (id === "safety") return <Safety rest={p.rest.slice(1)} />;

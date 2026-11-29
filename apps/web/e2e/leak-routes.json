@@ -199,6 +199,7 @@
   "#/it/report",
   "#/people/papers/pro",
   "#/setup/pro",
+  "#/people/growth/appraisals/cyc-2026-q4/calibration",
   "#/people/emp-001",
   "#/people/emp-001/payslip",
   "#/pay-run/settlements/emp-001",
@@ -209,7 +210,11 @@
   "#/people/emp-003/payslip",
   "#/pay-run/settlements/emp-003",
   "#/pay-run/fix",
-  "#/reports/inspection/room"
+  "#/reports/inspection/room",
+  "#/people/growth/appraisals/cyc-2026-q4/overview",
+  "#/people/growth/appraisals/cyc-2026-q4/outcomes",
+  "#/people/growth/appraisals/cyc-2026-q4/reports",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
  ],
  "gm": [
   "#/",
@@ -411,6 +416,7 @@
   "#/it/report",
   "#/people/papers/pro",
   "#/setup/pro",
+  "#/people/growth/appraisals/cyc-2026-q4/calibration",
   "#/people/emp-001",
   "#/people/emp-001/payslip",
   "#/pay-run/settlements/emp-001",
@@ -421,7 +427,11 @@
   "#/people/emp-003/payslip",
   "#/pay-run/settlements/emp-003",
   "#/pay-run/fix",
-  "#/reports/inspection/room"
+  "#/reports/inspection/room",
+  "#/people/growth/appraisals/cyc-2026-q4/overview",
+  "#/people/growth/appraisals/cyc-2026-q4/outcomes",
+  "#/people/growth/appraisals/cyc-2026-q4/reports",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
  ],
  "manager": [
   "#/",
@@ -469,12 +479,14 @@
   "#/people/hiring/requests",
   "#/me/ask",
   "#/people/papers/expiring",
+  "#/me/appraisal",
   "#/people/emp-001",
   "#/people/emp-001/payslip",
   "#/people/emp-002",
   "#/people/emp-002/payslip",
   "#/people/emp-003",
-  "#/people/emp-003/payslip"
+  "#/people/emp-003/payslip",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
  ],
  "employee": [
   "#/",
@@ -508,12 +520,14 @@
   "#/me/report-incident",
   "#/me/ask",
   "#/people/papers/expiring",
+  "#/me/appraisal",
   "#/people/emp-001",
   "#/people/emp-001/payslip",
   "#/people/emp-002",
   "#/people/emp-002/payslip",
   "#/people/emp-003",
-  "#/people/emp-003/payslip"
+  "#/people/emp-003/payslip",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
  ],
  "it": [
   "#/",
@@ -599,6 +613,7 @@
   "#/people/emp-002",
   "#/people/emp-002/payslip",
   "#/people/emp-003",
-  "#/people/emp-003/payslip"
+  "#/people/emp-003/payslip",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
  ]
 }

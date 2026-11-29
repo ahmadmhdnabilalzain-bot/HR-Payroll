@@ -2,6 +2,8 @@ import type { AuditAddition } from "./audit-state";
 import type { Approval, DemoData } from "./data/types";
 import { accessChains, STAGE_WORD } from "./access-chain";
 import { approvalItems } from "./approvals";
+import { appraisalAudit } from "./appraisal-audit";
+import { isAppraisalAction } from "./appraisal-state";
 import { bonusIdFor } from "./bonus-state";
 import { expiryAudit } from "./expiry-audit";
 import { reconAudit } from "./recon-audit";
@@ -260,7 +262,8 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     case "pro-move":
     case "pro-unmove":
     case "pro-set": return proAudit(a, s, d, make, who);
-    default: return null;
+    default: return isAppraisalAction(a)
+      ? appraisalAudit(a, s, d, make, who) : null;
   }
 }
 

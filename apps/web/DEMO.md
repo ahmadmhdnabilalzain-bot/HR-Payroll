@@ -1542,3 +1542,77 @@ monitor". Built on the request catalogue; no parallel machinery.
   need people data that the store's start state does not have). The
   demo clock does not advance, so an automatic reminder only shows as a
   date. Technicians other than the systems engineer are names only.
+
+## Appraisals (people/appraisal, Claude's calls)
+
+A full appraisal module: cycles, self review, manager review, calibration,
+sign-off, results, outcomes and reports. Code in `src/people/appraisal/`,
+state in `demo/appraisal-state.ts` (every key and action starts with
+`appr`), rules and seed in the data package (`appraisal.ts`,
+`appraisal-logic.ts`, `appraisal-seed.ts`; screens import them only through
+`demo/data/appraisal-rules.ts`, `appraisal-types.ts`, `appraisal.ts`).
+
+- **Routes.** HR and the GM: `#/people/growth/appraisals/<cycle>/<tab>`
+  (overview, reviews, calibration, outcomes, reports, setup; the open
+  annual cycle is the default). One review: `#/people/appraisal/<review id>`
+  (id `apr-<cycle>-<employee>`, the form wp10 already used). The person:
+  `#/me/appraisal` (their review in the open cycle). Manager: `#/me/team-
+  reviews`. Every review, reminder and bell notice opens that record page:
+  what it waits for, who owns the step, since when, remind, escalate,
+  message, add a note, and history from the audit trail beside it.
+- **Cycles.** `Annual review 2026` is wp2's cycle, unchanged: 29 people,
+  19 self reviews in, 10 to come by 13 Nov (Home says the same). Nobody is
+  finalised and the stage is Self review. Calibration and the later steps
+  are walked on a second seeded cycle, `Branches and operations review,
+  Q4 2026` (Retail, Operations, Corporate; every review in; it carries a
+  harsh manager, a soft one, a rating with no comment and one against the
+  KPIs). Closed cycles keep wp2's ratings; the bonus, merit and planning
+  data read those and never change. HR makes next year's cycle from any
+  cycle in one tap (dates a year on, draft), edits it in Setup and
+  publishes.
+- **Stages and locks** (`apprMay`, tested). Self review editable until the
+  manager has sent theirs; a manager may start once the self review is in;
+  ratings move only while calibration is open and unlocked; the lock moves
+  the cycle to sign-off; the GM signs off and shares ("Sign off and share
+  results", never "approve"); the person sees the manager's rating and
+  comment only once shared. The calendar opens stages up to calibration;
+  it never locks or shares. HR may open the next stage early.
+- **Who may read** (`access.ts`, one function behind the screen, the PDF,
+  the bell and the profile chart): the person, the whole manager chain (the
+  reporting line, not only the boss), HR and the GM. Never a peer. Calibration
+  moves and their reasons: HR and the GM only. The manager's private notes
+  never reach the person. IT sees no appraisal content, not even its own
+  (ruling: the IT manager reads their review when signed in as that person).
+  The audit trail names the step and never a rating, a comment, a note or a
+  reason.
+- **Suggested rating** (`apprSuggest`): goals against the year's pace, blended
+  with competency ratings by the grade template's weights (60/40 to grade 6,
+  50/50 above); the basis is shown in plain sentences and the manager may set
+  any rating. Comment prompts are drafted from the person's wins and at-risk
+  goals. Calibration flags: manager average 0.75 or more from everyone
+  else's (two or more people), no comment, two or more steps from the
+  suggestion.
+- **Outcomes** are proposals (grade progression, pay review with the merit
+  guideline's steps through `<Money>`, development plan, probation outcome).
+  "Make a task for sign-off" uses the shared task list (`task-assign`); pay,
+  grade, bonus and commission data are never touched.
+- **Counters.** Appraisal items use their own count, "Reviews to do"
+  (`reviewsToDo`: own self review, team reviews waiting, calibration for HR,
+  sign-off for the GM), on `me.appraisal`, `me.team-reviews` and
+  `people.calibration`. Nothing enters `approvalItems` or `decided`, so
+  "Waiting for a decision" stays 4 (tested after every appraisal action).
+  Home's "Reviews" tile reads wp2 and stays at 10 of 29 until it is fed from
+  the module (limit).
+- **Reports.** Cycle progress, rating distribution, completion by
+  department: letterhead PDF (`DownloadPdf`), CSV, and Excel through the seam
+  in `exportRows.ts` (interim SpreadsheetML `.xls`; call `registerXlsx` with
+  `lib/xlsx.ts` when it lands). The per-person "Appraisal summary" PDF is for
+  HR, the GM and the person (after sharing).
+- **Automation, manual steps before and after.** HR cycle setup 12 to 2
+  (copy last cycle, set dates, publish); self review: typing goals and
+  results from memory to review and send (goals and KPI results are
+  prefilled); manager: write a rating and a comment from scratch to one tap
+  on the suggestion and an edit of a drafted comment; calibration: scan a
+  spreadsheet for outliers to a list the app has already flagged; chasing:
+  HR writing to each late person to a one-tap reminder to the right person
+  (reminder rule on by default, with undo).

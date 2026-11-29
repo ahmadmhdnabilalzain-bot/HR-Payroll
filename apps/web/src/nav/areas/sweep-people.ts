@@ -1,5 +1,6 @@
 // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
 import { personFor } from "../../demo/time-off";
+import { reviewsToDo } from "../../people/appraisal/progress";
 import type { Area, NavCtx } from "../types";
 
 const HR_GM = ["hr", "gm"] as const;
@@ -82,5 +83,6 @@ export const AREAS: readonly Area[] = [
   { id: "me.team-reviews", section: "me", group: "mine",
     label: { en: "Team reviews", ar: "تقييمات الفريق" }, status: "live",
     archetype: "FA", roles: ["manager"], route: mine("team-reviews"),
+    count: (c) => reviewsToDo(c.data, c.state, "team"),
     keywords: "E11 team probation appraisal evaluate review rating" },
 ];

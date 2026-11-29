@@ -1,0 +1,95 @@
+import { useState } from "react";
+import type { ApprLate } from "../../demo/data/appraisal-rules";
+import { hrefOf } from "../../demo/route";
+import { useDemo } from "../../demo/state";
+import b from "../../ui/button.module.css";
+import { useToast } from "../../ui/Toast";
+import { Status, useMe, type Tone } from "../team/common";
+import t from "../team/team.module.css";
+import { STATUS_WORD, type CycleView, type ReviewStatus,
+  type ReviewView } from "./model";
+import { ratingWords } from "./pieces";
+import { ownerOf, reminderFor } from "./record";
+import { W } from "./words";
+import s from "./appraisal.module.css";
+
+const TONE: Record<ReviewStatus, Tone> = { "not-started": "plain",
+  "self-draft": "plain", "self-in": "open", "manager-draft": "open",
+  "manager-in": "warn", locked: "warn", shared: "ok",
+  acknowledged: "ok" };
+
+type Seg = "all" | "todo" | "mgr" | "cal" | "late";
+
+/** Every review of the cycle: who has it now, and a way to nudge them. */
+export function ReviewsTab(p: { c: CycleView; rows: ReviewView[];
+  late: ApprLate[] }) {
+  const { data, state, dispatch } = useDemo();
+  const toast = useToast();
+  const me = useMe();
+  const [seg, setSeg] = useState<Seg>("all");
+  const [q, setQ] = useState("");
+  const day = data.people.asOf;
+  const lateIds = new Set(p.late.flatMap((l) => l.reviewId === null ? []
+    : [l.reviewId]));
+  const match: Record<Seg, (r: ReviewView) => boolean> = {
+    all: () => true,
+    todo: (r) => r.status === "not-started" || r.status === "self-draft",
+    mgr: (r) => r.status === "self-in" || r.status === "manager-draft",
+    cal: (r) => r.status === "manager-in" || r.status === "locked",
+    late: (r) => lateIds.has(r.id) };
+  const label: Record<Seg, string> = { all: W.all, todo: W.notStarted,
+    mgr: W.waitingMgr, cal: W.withCal, late: W.late };
+  const shown = p.rows.filter((r) => match[seg](r) &&
+    `${r.name} ${r.title} ${r.managerName}`.toLowerCase()
+      .includes(q.trim().toLowerCase()));
+  const remind = (r: ReviewView): void => {
+    const o = ownerOf(data, state, r);
+    if (o.id === null) return;
+    const rec = reminderFor(state, p.c.spec.id, r.id, o.id, me.id, day);
+    dispatch({ type: "appr-remind", reminders: [rec] });
+    toast.show(`Reminder sent to ${data.people.person(o.id)?.name.en}.`,
+      () => dispatch({ type: "appr-remind-undo", ids: [rec.id] }));
+  };
+  const canNudge = (r: ReviewView): boolean => state.role === "hr" &&
+    !p.c.closed && !p.c.locked && ownerOf(data, state, r).id !== null &&
+    (r.status === "not-started" || r.status === "self-draft" ||
+      r.status === "self-in" || r.status === "manager-draft");
+  return (
+    <div className={s.block}>
+      <div className={s.actions} role="group" aria-label="Show">
+        {(Object.keys(match) as Seg[]).map((k) => (
+          <button key={k} type="button" aria-pressed={seg === k}
+            className={`${b.btn} ${seg === k ? b.primary : b.secondary}`}
+            onClick={() => setSeg(k)}>{label[k]}{" "}
+            {p.rows.filter(match[k]).length}</button>))}
+      </div>
+      <div className={s.field}>
+        <label htmlFor="rq">Search people</label>
+        <input id="rq" type="search" value={q}
+          onChange={(e) => setQ(e.target.value)} />
+      </div>
+      <ul className={s.rows}>
+        {shown.length === 0 && <li className={s.row}>{W.empty}</li>}
+        {shown.map((r) => (
+          <li key={r.id} className={s.row}>
+            <a className={s.rowMain}
+              href={hrefOf("people", "appraisal", r.id)}>
+              {r.name}
+              <small>{r.title}, {r.gradeCode}. Reviewer {r.managerName}.
+              </small>
+            </a>
+            <span className={s.rowActions}>
+              <Status tone={TONE[r.status]}>{STATUS_WORD[r.status]}</Status>
+              <span className={t.sub}>{r.finalRating === null
+                ? (r.selfSent ? "Self review in" : "Not rated yet")
+                : ratingWords(r.finalRating)}</span>
+              {canNudge(r) && (
+                <button type="button" className={`${b.btn} ${b.quiet}`}
+                  aria-label={`Remind about ${r.name}`}
+                  onClick={() => remind(r)}>Remind</button>)}
+            </span>
+          </li>))}
+      </ul>
+    </div>
+  );
+}

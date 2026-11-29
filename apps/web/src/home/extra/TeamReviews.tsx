@@ -1,11 +1,14 @@
 import { useState } from "react";
-import type { AppraisalView, ProbationEvaluationView }
-  from "../../demo/data/team-types";
+import type { ProbationEvaluationView } from "../../demo/data/team-types";
 import type { ProbationRecord } from "../../demo/team-state";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
-import { Status, type Tone } from "../../people/team/common";
+import { cycleViews, reviewViews, STATUS_WORD, type ReviewView }
+  from "../../people/appraisal/model";
+import { ratingWords } from "../../people/appraisal/pieces";
+import { reviewsToDo } from "../../people/appraisal/progress";
+import { shortDay, Status, type Tone } from "../../people/team/common";
 import s from "../../people/team/team.module.css";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
@@ -14,8 +17,8 @@ import { fill, X } from "./words";
 
 const W = X.grow;
 const SCORES = ["attendance", "quality", "teamwork", "learning"] as const;
-const TONE: Record<AppraisalView["status"], Tone> = {
-  "not-started": "plain", "self-done": "warn", finalised: "ok" };
+const TONE = (r: ReviewView): Tone => r.cycle.closed ? "ok"
+  : r.selfSent && !r.managerSent ? "warn" : "plain";
 
 /**
  * E11, Team probation and appraisal (manager): the appraisals of the
@@ -31,9 +34,11 @@ export function TeamReviews() {
   const me = personFor(data, state.role);
   const team = new Set(data.people.people().filter((p) =>
     p.approverId === me).map((p) => p.id));
-  const cycle = data.team.cycles().find((c) => c.status === "open");
-  const rows = cycle === undefined ? [] : data.team.appraisals(cycle.id)
-    .filter((a) => team.has(a.employeeId));
+  const cycle = cycleViews(data, state).find((c) =>
+    c.spec.id === "cyc-2026" && c.stage !== "draft");
+  const rows = cycle === undefined ? []
+    : reviewViews(data, state, cycle.spec.id)
+      .filter((r) => team.has(r.employeeId));
   const probation = data.team.probation().filter((x) =>
     x.status === "in-progress" && team.has(x.employeeId));
   const { gmId } = data.people.personas();
@@ -42,33 +47,34 @@ export function TeamReviews() {
   const recordOf = (x: ProbationEvaluationView): ProbationRecord | undefined =>
     state.probationRecords[x.id]?.withdrawn === true ? undefined
       : state.probationRecords[x.id];
-  const word = (a: AppraisalView): string => a.status === "finalised"
-    ? W.final : a.status === "self-done" ? W.mgrTodo : W.notStarted;
   return (
     <>
       <FilterList title={W.title}
         lede={cycle === undefined ? W.lede : `${W.lede} ${fill(W.cycle,
-          { name: cycle.name })}. ${fill(W.managerDue,
-          { date: cycle.managerDueOn.display })}.`}
-        rows={rows} rowKey={(a) => a.id}
-        searchText={(a) => `${a.employeeName} ${a.title}`}
+          { name: cycle.spec.name })}. ${fill(W.managerDue,
+          { date: shortDay(cycle.spec.dates.managerDue) })}. ` +
+          `Reviews to do: ${reviewsToDo(data, state)}.`}
+        rows={rows} rowKey={(r) => r.id}
+        searchText={(r) => `${r.name} ${r.title}`}
+        rowHref={(r) => hrefOf("people", "appraisal", r.id)}
         segments={[
           { id: "all", label: W.all, match: () => true },
-          { id: "todo", label: W.needs, match: (a) =>
-            a.status !== "finalised" },
+          { id: "todo", label: W.needs, match: (r) =>
+            r.selfSent && !r.managerSent },
         ]}
         columns={[
-          { key: "p", label: W.person, render: (a) => (
+          { key: "p", label: W.person, render: (r) => (
             <span className={s.name}>
-              <a href={hrefOf("people", a.employeeId)}>{a.employeeName}</a>
-              <span className={s.sub}>{a.title}</span>
+              <span>{r.name}</span>
+              <span className={s.sub}>{r.title}</span>
             </span>) },
-          { key: "s", label: W.appraisal, render: (a) => (
-            <Status tone={TONE[a.status]}>{word(a)}</Status>) },
-          { key: "r", label: W.ratingCol, render: (a) =>
-            a.rating === null ? (a.selfRating === null ? "-"
-              : fill(W.selfRating, { n: a.selfRating }))
-              : `${a.rating}, ${a.ratingText}` },
+          { key: "s", label: W.appraisal, render: (r) => (
+            <Status tone={TONE(r)}>{r.selfSent && !r.managerSent
+              ? W.mgrTodo : STATUS_WORD[r.status]}</Status>) },
+          { key: "r", label: W.ratingCol, render: (r) =>
+            r.managerRating !== null ? ratingWords(r.managerRating)
+              : r.suggestion.rating !== null && r.selfSent
+                ? `Suggested ${r.suggestion.rating}` : "-" },
         ]}
         empty={team.size === 0 ? W.teamEmpty : W.emptyApp} />
       <section className={s.after} aria-labelledby="grow-prob">

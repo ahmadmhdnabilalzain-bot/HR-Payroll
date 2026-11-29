@@ -13,6 +13,7 @@ import { areasFor, mayOpen, routeOf } from "../../nav/registry";
 import { hiringNotes, hiringTasks } from "../../people/hiring/model";
 import { askNotes, askTasks } from "../../asks/model";
 import { itNotes } from "../../it/model";
+import { appraisalNotes } from "../../people/appraisal/notices";
 import { messageNotes } from "../../messages/model";
 import { proNotes } from "../../pro/model";
 import type { AreaRoute, NavCtx } from "../../nav/types";
@@ -220,8 +221,7 @@ export function recordLink(x: { target: string;
     }
     if (r === "manager" && !own) return link(hrefOf("me", "team-reviews"));
     if (r === "employee" || (r === "manager" && own)) {
-      return link(hrefOf("me", "kpis"), "The self-assessment is with " +
-        "your manager: this opens your goals for the year.");
+      return link(hrefOf("me", "appraisal", id));
     }
     const page = personHref(c, own || who === null ? me : who);
     return page === null ? null : link(page, "Appraisals are run by HR: " +
@@ -290,7 +290,8 @@ export function inboxNotes(d: DemoData, s: DemoState): InboxNote[] {
   const run = runApprovalId(d);
   const held = approvalBlockedBy(d, s).length > 0;
   const hiring = [...hiringNotes(d, s), ...askNotes(d, s),
-    ...itNotes(d, s), ...assignedNotes(d, s), ...swapNotes(d, s)]
+    ...itNotes(d, s), ...assignedNotes(d, s), ...swapNotes(d, s),
+    ...appraisalNotes(d, s)]
     .map((n): InboxNote => ({ ...n, via: null,
       unread: !s.notesRead.includes(n.id) }));
   const data = d.home.notifications(s.role).filter((n) => !(held &&
@@ -328,7 +329,7 @@ function noticeHref(target: string | null, c: NavCtx): string | null {
     if (OFFICE.has(r)) return hrefOf("people", "growth", "appraisals",
       more ?? "");
     return r === "manager" ? hrefOf("me", "team-reviews")
-      : r === "employee" ? hrefOf("me", "kpis") : null;
+      : r === "employee" ? hrefOf("me", "appraisal") : null;
   }
   if (head === "people") return personHref(c, id);
   if ((target === "pay/this-month" || target === "pay/fix")

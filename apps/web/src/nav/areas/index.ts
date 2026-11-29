@@ -1,5 +1,6 @@
 import type { Area } from "../types";
 import { CORE_AREAS } from "./core";
+import { AREAS as APPRAISALS } from "./appraisals";
 import { AREAS as ASK } from "./ask";
 import { AREAS as AUDIT_ROOM } from "./audit-room";
 import { AREAS as CHECKS } from "./checks";
@@ -87,4 +88,5 @@ export const ALL_AREAS: readonly Area[] = [
   ...RECON,
   ...IT,
   ...PRO,
+  ...APPRAISALS,
 ];

@@ -1,4 +1,5 @@
 import { EquipmentSection } from "../it/Equipment";
+import { AppraisalHistory } from "./appraisal/TrendChart";
 import type { ReactNode } from "react";
 import type { Person } from "../demo/data/people-types";
 import { hrefOf, navigate } from "../demo/route";
@@ -149,6 +150,7 @@ export function Profile(q: { id: string; view?: string | undefined }) {
           {on("leave") && <Leave person={x} />}
           {on("job") && <Reporting person={x} />}
           {on("kpis") && <Kpis person={x} />}
+          {on("kpis") && <AppraisalHistory personId={x.id} />}
           {on("job") && <Employment person={x} />}
           {on("documents") && <Documents person={x} />}
           {on("equipment") && (

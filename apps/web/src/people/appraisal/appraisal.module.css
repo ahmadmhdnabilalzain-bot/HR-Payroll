@@ -1,0 +1,367 @@
+/* Appraisals: pieces the templates do not have (stage stepper, rating
+ * buttons, distribution bars, side-by-side ratings). Tokens only,
+ * logical properties, ink and grey. */
+.stack {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.block {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.blockTitle {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.cycleNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.cycleNav a {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.cycleNav a[aria-current="page"] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.steps {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: start;
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.dot {
+  inline-size: 12px;
+  block-size: 12px;
+  margin-block-start: 4px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+
+.step[data-state="done"] .dot {
+  border-color: var(--color-text);
+  background: var(--color-text);
+}
+
+.step[data-state="now"] .dot {
+  border-color: var(--color-text);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.stepName {
+  font-weight: 600;
+}
+
+.stepWho {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.stepDate {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.meter {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.meterTrack {
+  block-size: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-2);
+}
+
+.meterTrack > i {
+  display: block;
+  block-size: 100%;
+  background: var(--color-text);
+}
+
+.meterRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  list-style: none;
+}
+
+.rows > li + li {
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 56px;
+  padding: var(--space-2) var(--space-4);
+}
+
+.rowMain {
+  display: grid;
+  min-inline-size: 0;
+  line-height: 1.35;
+}
+
+.rowMain small {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* The spread: for each rating a bar for now and a mark for the target. */
+.spread {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.spreadRow {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 96px;
+  gap: var(--space-3);
+  align-items: center;
+  font-size: var(--text-sm);
+}
+
+.spreadTrack {
+  position: relative;
+  block-size: 18px;
+  border-radius: var(--radius-control);
+  background: var(--color-surface-2);
+}
+
+.spreadBar {
+  display: block;
+  block-size: 100%;
+  border-radius: var(--radius-control);
+  background: var(--color-text);
+}
+
+.spreadTarget {
+  position: absolute;
+  inset-block: -3px;
+  inline-size: 2px;
+  background: var(--color-text-muted);
+}
+
+.spreadNum {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.spreadGroups {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* A rating chosen with five buttons. */
+.rate {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+.rate button {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.rate button[aria-checked="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.rate button:disabled {
+  color: var(--color-text-faint);
+  cursor: default;
+}
+
+.rate button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.compRow {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.compHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.compAsks {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.pairCell {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.pairLabel {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.field label,
+.field .label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.field textarea,
+.field input,
+.field select {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.field textarea {
+  min-block-size: 96px;
+  resize: vertical;
+}
+
+.basis {
+  margin: 0;
+  padding-inline-start: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.suggest {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface-2);
+}
+
+.flag {
+  color: var(--color-warning);
+  font-size: var(--text-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.trend {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 420px;
+}
+
+.trend a:focus-visible circle {
+  stroke: var(--color-focus);
+  stroke-width: 3;
+}
+
+@media (max-width: 640px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .step {
+    grid-template-columns: 20px minmax(0, 1fr);
+  }
+
+  .stepDate {
+    grid-column: 2;
+  }
+}
+
+a.rowMain {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.rowMain:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
