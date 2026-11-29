@@ -11,24 +11,13 @@
  * Layouts
  * - `generic`: one row per journal line, our account codes and names.
  * - `summary`: one row per journal, with its totals.
- * - `xero`, `qbo`: the plain-CSV import files of two named systems, in
- *   the columns each vendor's own import guide names (see
- *   docs/research/2026-11-29-journal-export-import-guides.md). They need
- *   the client's account codes (Xero) or names (QuickBooks), so an
- *   unmapped account stops them. The generic layouts always work.
+ *
+ * No layout is made for another accounting product (owner ruling 24ci):
+ * accounting is built into this product. Both layouts always work.
  */
 
-export const EXPORT_LAYOUTS = ["generic", "summary", "xero", "qbo"] as const;
+export const EXPORT_LAYOUTS = ["generic", "summary"] as const;
 export type ExportLayout = (typeof EXPORT_LAYOUTS)[number];
-
-/** The layouts a target system reads: they need the client's chart. */
-export const IMPORT_READY: readonly ExportLayout[] = ["xero", "qbo"];
-
-export const isImportReady = (l: ExportLayout): boolean =>
-  IMPORT_READY.includes(l);
-
-/** The Xero guide: "you can import up to 300 lines in one template file". */
-export const XERO_LINE_LIMIT = 300;
 
 /** One written cell: text (guarded), a whole number, or an amount. */
 export type ExportCell = string | number | { fils: bigint };
@@ -82,8 +71,6 @@ export interface ExportTable {
 export type ExportFailure =
   | { ok: false; code: "EXPORT_EMPTY" }
   | { ok: false; code: "EXPORT_UNBALANCED"; journal: string }
-  | { ok: false; code: "EXPORT_UNMAPPED"; unmapped: string[] }
-  | { ok: false; code: "EXPORT_TOO_MANY_LINES"; limit: number; lines: number }
   | { ok: false; code: "EXPORT_BAD_AMOUNT"; journal: string };
 
 export interface ExportOk {
@@ -98,8 +85,7 @@ export type ExportResult = ExportOk | ExportFailure;
 export interface ExportInput {
   layout: ExportLayout;
   journals: readonly ExportJournal[];
-  map?: ClientMap | undefined;
-  /** A checksum row above the header (generic and summary only). */
+  /** A checksum row above the header. */
   checksum?: boolean | undefined;
   currency?: string | undefined;
 }
@@ -122,29 +108,11 @@ export function journalsInRange<T extends { date: string }>(
 
 // ---- layouts ----------------------------------------------------------
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug",
-  "Sep", "Oct", "Nov", "Dec"];
-
-/** "30 Oct 2026": the form Xero's guide gives outside the US. */
-export function xeroDate(iso: string): string {
-  const [y, m, d] = iso.split("-");
-  const month = MONTHS[Number(m) - 1];
-  if (y === undefined || d === undefined || month === undefined) return iso;
-  return `${Number(d)} ${month} ${y}`;
-}
-
 const GENERIC_HEADER = ["Date", "Journal id", "Source", "Memo",
   "Account code", "Account name", "Debit", "Credit", "Currency",
   "Reference"];
 const SUMMARY_HEADER = ["Date", "Journal id", "Source", "Memo", "Lines",
   "Debit", "Credit", "Currency", "Reference"];
-/** The columns Xero's import guide names. */
-export const XERO_HEADER = ["Narration", "Date", "Description",
-  "AccountCode", "TaxRate", "Amount"];
-/** The columns QuickBooks Online's import guide names. */
-export const QBO_HEADER = ["Journal No.", "Journal Date", "Account Name",
-  "Journal/Description", "Debits", "Credits"];
-
 const side = (v: bigint): ExportCell => v === 0n ? "" : { fils: v };
 
 function sums(j: ExportJournal): { debit: bigint; credit: bigint } {
@@ -157,29 +125,9 @@ function sums(j: ExportJournal): { debit: bigint; credit: bigint } {
   return { debit, credit };
 }
 
-/** The accounts a layout cannot write, by our code. */
-export function unmappedFor(layout: ExportLayout,
-  journals: readonly ExportJournal[], map: ClientMap | undefined)
-  : string[] {
-  if (!isImportReady(layout)) return [];
-  const bad = new Set<string>();
-  for (const j of journals) {
-    for (const l of j.lines) {
-      const c = map?.get(l.account);
-      const have = layout === "xero" ? c?.code : c?.name;
-      if (have === undefined || have.trim() === "") bad.add(l.account);
-    }
-  }
-  return [...bad].sort();
-}
-
 const checksumRow = (t: ExportTotals): ExportCell[] => ["Checksum",
   "records", t.records, "debits", { fils: t.debit }, "credits",
   { fils: t.credit }];
-
-/** The text of a journal's description column. */
-const describe = (j: ExportJournal): string =>
-  j.memo === "" ? j.source : j.memo;
 
 /** What a file of these journals holds, or why it cannot be made. */
 export function buildExport(input: ExportInput): ExportResult {
@@ -202,15 +150,6 @@ export function buildExport(input: ExportInput): ExportResult {
     credit += s.credit;
     lines += j.lines.length;
   }
-  const unmapped = unmappedFor(layout, journals, input.map);
-  if (unmapped.length > 0) {
-    return { ok: false, code: "EXPORT_UNMAPPED", unmapped };
-  }
-  if (layout === "xero" && lines > XERO_LINE_LIMIT) {
-    return { ok: false, code: "EXPORT_TOO_MANY_LINES",
-      limit: XERO_LINE_LIMIT, lines };
-  }
-  const map = input.map;
   const rows: ExportCell[][] = [];
   let header: string[];
   switch (layout) {
@@ -232,30 +171,10 @@ export function buildExport(input: ExportInput): ExportResult {
           { fils: s.debit }, { fils: s.credit }, currency, j.reference]);
       }
       break;
-    case "xero":
-      header = XERO_HEADER;
-      for (const j of journals) {
-        j.lines.forEach((l, i) => {
-          rows.push([i === 0 ? `${j.number} ${describe(j)}` : "",
-            i === 0 ? xeroDate(j.date) : "", describe(j),
-            map?.get(l.account)?.code ?? "", "",
-            { fils: l.debit - l.credit }]);
-        });
-      }
-      break;
-    case "qbo":
-      header = QBO_HEADER;
-      for (const j of journals) {
-        for (const l of j.lines) {
-          rows.push([j.number, j.date, map?.get(l.account)?.name ?? "",
-            describe(j), side(l.debit), side(l.credit)]);
-        }
-      }
-      break;
   }
   const totals: ExportTotals = { journals: journals.length, lines,
     records: layout === "summary" ? journals.length : lines, debit, credit };
-  const lead = input.checksum === true && !isImportReady(layout)
+  const lead = input.checksum === true
     ? [checksumRow(totals)] : [];
   return { ok: true, layout, table: { lead, header, rows }, totals };
 }
@@ -291,8 +210,7 @@ function cellText(c: ExportCell): string {
 export interface CsvOptions {
   /** A byte order mark, so Excel reads the file as UTF-8. */
   bom: boolean;
-  /** A line above everything (the demo's own mark). Never in an
-   * import-ready file: the caller leaves it out there. */
+  /** A line above everything (the demo's own mark). */
   mark?: string | null | undefined;
 }
 

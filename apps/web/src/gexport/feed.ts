@@ -7,7 +7,6 @@ import {
   type ExportJournal,
   type ExportLayout,
   type ExportTable,
-  type ClientMap,
   type ExportFailure,
   type Fils,
 } from "@payroll/engine";
@@ -82,8 +81,7 @@ export interface MadeFile {
 
 export type FileResult =
   | { ok: true; file: MadeFile; table: ExportTable }
-  | { ok: false; why: ExportFailure | { ok: false;
-    code: "EXPORT_CSV_ONLY" } };
+  | { ok: false; why: ExportFailure };
 
 /** "journals-2026-10-generic.csv", or from and to when not one month. */
 export function fileNameOf(r: FileRequest): string {
@@ -96,7 +94,7 @@ export function fileNameOf(r: FileRequest): string {
 const cellOf = (c: ExportTable["rows"][number][number]):
   Sheet["rows"][number][number] => typeof c === "object"
   // A signed amount in fils: the sheet reads it as a number, negative
-  // included (the Xero credit), exactly as the CSV does.
+  // included, exactly as the CSV does.
   ? { fils: c.fils as Fils } : c;
 
 function sheetOf(t: ExportTable): Sheet {
@@ -110,25 +108,19 @@ function sheetOf(t: ExportTable): Sheet {
 }
 
 /**
- * Makes the file for a request, from the ledger and the mapping. It
- * writes nothing anywhere: the caller hands the bytes to the person and
- * records the export. An import-ready file carries no demo line (it
- * would be a bad data row in the target system) and no checksum row.
+ * Makes the file for a request, from the ledger. It writes nothing
+ * anywhere: the caller hands the bytes to the person and records the
+ * export.
  */
-export function makeFile(l: Ledger, mode: Mode, map: ClientMap,
-  r: FileRequest): FileResult {
-  const ready = r.layout === "xero" || r.layout === "qbo";
-  if (ready && r.format === "xlsx") {
-    return { ok: false, why: { ok: false, code: "EXPORT_CSV_ONLY" } };
-  }
+export function makeFile(l: Ledger, mode: Mode, r: FileRequest): FileResult {
   const set = exportJournalsOf(l).filter((j) => j.date >= r.from &&
     j.date <= r.to);
-  const built = buildExport({ layout: r.layout, journals: set, map,
+  const built = buildExport({ layout: r.layout, journals: set,
     checksum: r.checksum });
   if (!built.ok) return { ok: false, why: built };
   const bytes = r.format === "csv"
     ? new TextEncoder().encode(writeCsv(built.table, { bom: r.bom,
-      mark: ready ? null : demoMark() }))
+      mark: demoMark() }))
     : toXlsx([sheetOf(built.table)]);
   const trial = buildTrialBalance(factsOf(mode), sumsOf(journalsFor(l,
     r.from, r.to)), true).totals;

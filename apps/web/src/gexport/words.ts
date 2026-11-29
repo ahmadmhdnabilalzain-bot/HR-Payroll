@@ -16,17 +16,13 @@ export const WORDS = {
   // The export page.
   "x.title": ["Journal export", "تصدير القيود"],
   "x.lede": ["Take a period's posted journals as a file for the " +
-    "client's own accounting system. Exporting reads the books and " +
+    "client's own records and auditors. Exporting reads the books and " +
     "changes nothing.",
-  "خذ قيود الفترة المرحَّلة في ملف لنظام المحاسبة الخاص بالعميل. " +
+  "خذ قيود الفترة المرحَّلة في ملف لسجلات العميل ومدققيه. " +
     "التصدير يقرأ الدفاتر ولا يغيّر فيها شيئًا."],
   "x.layout": ["Layout", "الصيغة"],
   "x.layout.generic": ["Generic journal lines", "بنود القيود العامة"],
   "x.layout.summary": ["Journal summary", "ملخص القيود"],
-  "x.layout.xero": ["Xero manual journals, import-ready",
-    "قيود Xero اليدوية، جاهزة للاستيراد"],
-  "x.layout.qbo": ["QuickBooks Online journal entries, import-ready",
-    "قيود QuickBooks Online، جاهزة للاستيراد"],
   "x.help.generic": ["One row for each journal line: date, journal id, " +
     "source, memo, account code and name, debit, credit, currency, " +
     "reference. It always works.",
@@ -34,22 +30,6 @@ export const WORDS = {
     "والمدين والدائن والعملة والمرجع. يعمل دائمًا."],
   "x.help.summary": ["One row for each journal, with its totals. It " +
     "always works.", "صف لكل قيد مع إجمالياته. يعمل دائمًا."],
-  "x.help.xero": ["The columns Xero's own import guide names (Narration, " +
-    "Date, Description, AccountCode, TaxRate, Amount), with the client's " +
-    "account codes. Up to {limit} lines in one file. Compare the header " +
-    "with the template your Xero gives, and verify with the client's " +
-    "accountant.",
-  "الأعمدة التي يسمّيها دليل الاستيراد الرسمي في Xero، مع رموز حسابات " +
-    "العميل. حتى {limit} سطرًا في الملف. قارن الترويسة بالقالب الذي " +
-    "يقدّمه Xero وتحقق مع محاسب العميل."],
-  "x.help.qbo": ["The columns QuickBooks Online's own import guide names " +
-    "(Journal No., Journal Date, Account Name, Journal/Description, " +
-    "Debits, Credits), with the client's account names exactly as in " +
-    "their chart. The guide gives no date format: choose it when you map " +
-    "the file. Verify with the client's accountant.",
-  "الأعمدة التي يسمّيها دليل الاستيراد الرسمي في QuickBooks Online، مع " +
-    "أسماء حسابات العميل كما في دليله تمامًا. لا يذكر الدليل صيغة " +
-    "التاريخ: اخترها عند ربط الأعمدة. تحقق مع محاسب العميل."],
   "x.from": ["From", "من"],
   "x.to": ["To", "إلى"],
   "x.format": ["File", "الملف"],
@@ -58,11 +38,6 @@ export const WORDS = {
   "x.checksum": ["Checksum row above the header: record count and the " +
     "total debits and credits",
   "صف تحقق فوق الترويسة: عدد السجلات وإجمالي المدين والدائن"],
-  "x.checksumOff": ["Not in an import-ready file: the other system would " +
-    "read it as a data row.",
-  "ليس في ملف جاهز للاستيراد: سيقرؤه النظام الآخر صف بيانات."],
-  "x.csvOnly": ["An import-ready file is CSV only.",
-    "الملف الجاهز للاستيراد بصيغة CSV فقط."],
   "x.result": ["What the file holds", "ما يحمله الملف"],
   "x.journals": ["Journals", "القيود"],
   "x.records": ["Records", "السجلات"],
@@ -84,16 +59,6 @@ export const WORDS = {
     "لا قيد مرحَّل في هذه التواريخ."],
   "x.badDates": ["The first date is after the last.",
     "التاريخ الأول بعد الأخير."],
-  "x.unmapped": ["These accounts have no client account yet: {codes}. " +
-    "Map them in Setup, Accounting. The generic layouts work without a " +
-    "mapping.",
-  "لا حساب للعميل مقابل هذه الحسابات بعد: {codes}. اربطها في الإعدادات، " +
-    "المحاسبة. الصيغتان العامتان تعملان دون ربط."],
-  "x.unmappedLink": ["Open Setup, Accounting", "افتح الإعدادات، المحاسبة"],
-  "x.tooMany": ["This file would hold {lines} lines. Xero takes up to " +
-    "{limit} in one file: choose fewer dates.",
-  "سيحمل الملف {lines} سطرًا. يقبل Xero حتى {limit} في الملف: اختر " +
-    "تواريخ أقل."],
   "x.unbalanced": ["Journal {id} does not balance, so nothing was " +
     "written.", "القيد {id} غير متوازن، فلم يُكتب شيء."],
   "x.bad": ["The file could not be made.", "تعذّر إنشاء الملف."],
@@ -120,17 +85,14 @@ export const WORDS = {
   // Setup, Accounting.
   "a.title": ["Accounting", "المحاسبة"],
   "a.lede": ["Our accounts set against the client's own chart. The " +
-    "client keeps its books elsewhere: this is what lets a journal " +
-    "file be read there. Each change needs a reason and a second " +
-    "person to sign it off.",
-  "حساباتنا مقابل دليل حسابات العميل نفسه. يمسك العميل دفاتره في مكان " +
-    "آخر: هذا ما يتيح قراءة ملف القيود هناك. كل تغيير يحتاج سببًا وشخصًا " +
+    "mapping is kept with the books for the client's records. Each " +
+    "change needs a reason and a second person to sign it off.",
+  "حساباتنا مقابل دليل حسابات العميل نفسه. يُحفظ الربط مع الدفاتر " +
+    "لسجلات العميل. كل تغيير يحتاج سببًا وشخصًا " +
     "ثانيًا يوقّعه."],
   "a.status": ["Journals touch {total} accounts; {n} have no client " +
-    "account. An import-ready export stops until all do. The generic " +
-    "layouts always work.",
-  "تمس القيود {total} حسابًا؛ {n} منها بلا حساب للعميل. يتوقف التصدير " +
-    "الجاهز للاستيراد حتى تُربط كلها. الصيغتان العامتان تعملان دائمًا."],
+    "account.",
+  "تمس القيود {total} حسابًا؛ {n} منها بلا حساب للعميل. ."],
   "a.statusAll": ["Every account that journals touch has a client " +
     "account.", "لكل حساب تمسه القيود حساب مقابل للعميل."],
   "a.map": ["Account mapping", "ربط الحسابات"],

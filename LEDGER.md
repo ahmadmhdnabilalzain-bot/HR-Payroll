@@ -4693,11 +4693,9 @@ system, and the mapping is how our accounts meet theirs.
 
 - Engine (`packages/engine/src/ledger/export.ts`): a pure formatter, in
   whole fils with two-place decimals and no floating point. Layouts:
-  generic (one row per journal line), summary (one row per journal), and
-  two plain-CSV import files whose columns follow the vendors' own import
-  guides (Xero, QuickBooks Online); those two need the client's accounts
-  and stop on an unmapped account, and Xero stops above its 300-line
-  limit. Text cells that start with = + - or @ are written as text. The
+  generic (one row per journal line) and summary (one row per journal).
+  (24cj: the Xero and QuickBooks Online import layouts built first were
+  removed after the 24ci ruling.) Text cells that start with = + - or @ are written as text. The
   file's debits and credits are summed from the same fils that are
   written. Also the client chart reader (two columns, with a dry run and
   row-level problems) and the mapping checks.
@@ -4827,3 +4825,19 @@ letter or an amount is lawful; the steps stay "sign off / book / decline".
   five-days-or-five-percent conflict for wage-deduction penalties is
   not computed; (7) the cancellation lock is a screen rule: say if a
   server-side rule is wanted.
+
+## 24cj. Xero and QuickBooks export layouts removed (29 Nov)
+
+Done under 24ci. The journal export keeps the generic and summary
+layouts, the checksum and byte order mark options, the trial-balance tie
+check, Hide amounts blocking and the export log. The Xero and
+QuickBooks Online layouts are gone from the engine
+(`packages/engine/src/ledger/export.ts`: no import-ready layouts, no
+unmapped-account or 300-line stop), the web page, both languages of the
+words, the area keywords and the tests; the Playwright walk now checks
+the per-journal summary layout ties and is logged. The account mapping
+in Setup, Accounting stays (the client's own records), but no export
+reads it. Gap table: IA-02 (named accounting connectors) is DECLINE;
+IA-03 (ERP connectors) is left LATER as it names ERPs, not accounting
+products. `packages/demo-data/tests/wpe-erp.test.ts` is untouched (it
+only forbids vendor names in WPE copy).

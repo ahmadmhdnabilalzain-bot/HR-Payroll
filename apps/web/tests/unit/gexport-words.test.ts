@@ -47,8 +47,7 @@ describe("the journal export's words", () => {
   });
 
   it("fills its holes", () => {
-    expect(say("en", "x.help.xero", { limit: 300 })).toMatch(/300 lines/);
-    expect(say("en", "x.unmapped", { codes: "2110, 5010" }))
+    expect(say("en", "x.unbalanced", { id: "MJ-0001" }))
       .not.toMatch(/\{/);
     expect(say("ar", "x.exportedOn", { date: "29 Nov" }))
       .not.toMatch(/\{/);

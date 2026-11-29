@@ -14,8 +14,8 @@ export const AREAS: readonly Area[] = [
     status: "live", archetype: "custom", roles: ["hr", "gm"], noIt: true,
     route: { section: "ledger", rest: ["export"] },
     blurb: "A period's posted journals as a file for the client's own " +
-      "accounting system.",
-    keywords: "journal export csv excel xlsx accounting system import " +
-      "xero quickbooks generic lines summary mapping checksum hash log " +
+      "records and auditors.",
+    keywords: "journal export csv excel xlsx records auditors " +
+      "generic lines summary mapping checksum hash log " +
       "exported" },
 ];

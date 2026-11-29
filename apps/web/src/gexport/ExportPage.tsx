@@ -1,7 +1,5 @@
 import {
   EXPORT_LAYOUTS,
-  XERO_LINE_LIMIT,
-  isImportReady,
   type ExportLayout,
 } from "@payroll/engine";
 import { fils } from "@payroll/engine";
@@ -35,17 +33,11 @@ const layoutWord = (k: ExportLayout): WordKey =>
   `x.layout.${k}` as WordKey;
 
 /** What stopped a file, in words. */
-function refusal(say: Say, why: { code: string; unmapped?: string[];
-  journal?: string; lines?: number; limit?: number }): string {
+function refusal(say: Say, why: { code: string; journal?: string }): string {
   switch (why.code) {
     case "EXPORT_EMPTY": return say("x.empty");
-    case "EXPORT_UNMAPPED": return say("x.unmapped",
-      { codes: (why.unmapped ?? []).join(", ") });
-    case "EXPORT_TOO_MANY_LINES": return say("x.tooMany",
-      { lines: why.lines ?? 0, limit: why.limit ?? XERO_LINE_LIMIT });
     case "EXPORT_UNBALANCED": return say("x.unbalanced",
       { id: why.journal ?? "" });
-    case "EXPORT_CSV_ONLY": return say("x.csvOnly");
     default: return say("x.bad");
   }
 }
@@ -104,18 +96,16 @@ export function ExportPage() {
   const [to, setTo] = useState(lastDay(RUN));
   const [bom, setBom] = useState(true);
   const [checksum, setChecksum] = useState(false);
-  const ready = isImportReady(layout);
   const req: FileRequest = { layout, from, to, bom, format: "csv",
-    checksum: checksum && !ready };
+    checksum };
   const dates = from <= to;
   const plan = useMemo(() => hidden || !dates ? null
-    : makeFile(api.ledger, api.mode, api.map, req),
+    : makeFile(api.ledger, api.mode, req),
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  [hidden, dates, api.ledger, api.mode, api.map, layout, from, to, bom,
+  [hidden, dates, api.ledger, api.mode, layout, from, to, bom,
     checksum]);
   const take = (f: ExportFormat): void => {
-    const r = makeFile(api.ledger, api.mode, api.map, { ...req,
-      format: f });
+    const r = makeFile(api.ledger, api.mode, { ...req, format: f });
     if (!r.ok || !r.file.tiesToTrial) return;
     const { file } = r;
     downloadBytes(file.name, file.bytes, file.type);
@@ -127,10 +117,6 @@ export function ExportPage() {
   };
   const stop = plan !== null && !plan.ok ? plan.why : null;
   const ok = plan !== null && plan.ok && plan.file.tiesToTrial;
-  const setLayoutTo = (k: ExportLayout): void => {
-    setLayout(k);
-    setBom(!isImportReady(k));
-  };
   return (
     <Page>
       <PageHead title={say("x.title")} lede={say("x.lede")} />
@@ -140,11 +126,10 @@ export function ExportPage() {
           {EXPORT_LAYOUTS.map((k) => (
             <label key={k} className={x.choice}>
               <input type="radio" name="layout" checked={layout === k}
-                onChange={() => setLayoutTo(k)} />
+                onChange={() => setLayout(k)} />
               <span className={x.choiceText}>
                 <span>{say(layoutWord(k))}</span>
-                <span className={l.note}>{say(`x.help.${k}` as WordKey,
-                  { limit: XERO_LINE_LIMIT })}</span>
+                <span className={l.note}>{say(`x.help.${k}` as WordKey)}</span>
               </span>
             </label>))}
         </fieldset>
@@ -168,14 +153,9 @@ export function ExportPage() {
           <span>{say("x.bom")}</span>
         </label>
         <label className={x.choice}>
-          <input type="checkbox" checked={checksum && !ready}
-            disabled={ready} onChange={(e) =>
-              setChecksum(e.target.checked)} />
-          <span className={x.choiceText}>
-            <span>{say("x.checksum")}</span>
-            {ready && <span className={l.note}>
-              {say("x.checksumOff")}</span>}
-          </span>
+          <input type="checkbox" checked={checksum}
+            onChange={(e) => setChecksum(e.target.checked)} />
+          <span>{say("x.checksum")}</span>
         </label>
       </section>
       <section className={l.card} aria-label={say("x.result")}>
@@ -186,9 +166,6 @@ export function ExportPage() {
             <>
               <p className={l.alert} role="alert">
                 {refusal(say, stop)}</p>
-              {stop.code === "EXPORT_UNMAPPED" && (
-                <a className={`${b.btn} ${b.secondary}`}
-                  href="#/setup/erp/gl">{say("x.unmappedLink")}</a>)}
             </>)
             : plan !== null && plan.ok ? (
               <>
@@ -212,10 +189,9 @@ export function ExportPage() {
             disabled={!ok} onClick={() => take("csv")}>
             {say("x.downloadCsv")}</button>
           <button type="button" className={`${b.btn} ${b.secondary}`}
-            disabled={!ok || ready} onClick={() => take("xlsx")}>
+            disabled={!ok} onClick={() => take("xlsx")}>
             {say("x.downloadXlsx")}</button>
         </div>
-        {ready && <p className={l.note}>{say("x.csvOnly")}</p>}
       </section>
       <Log say={say} />
       <PageFoot />

@@ -175,13 +175,13 @@ describe("the audit lines", () => {
   };
 
   it("an export's line names layout, dates, count and hash, no amount", () => {
-    const rec = { kind: "export" as const, by: hr, on, layout: "xero" as
+    const rec = { kind: "export" as const, by: hr, on, layout: "generic" as
       const, from: "2026-10-01", to: "2026-10-31", format: "csv" as const,
     file: "f.csv", journals: 1, records: 3, debit: "93373094",
     credit: "93373094", hash: "ab".repeat(32), checksum: false,
     bom: false };
     const { line } = act({ ...INITIAL }, rec);
-    expect(line?.summary).toMatch(/xero/);
+    expect(line?.summary).toMatch(/generic/);
     expect(line?.summary).toMatch(/3 records/);
     expect(line?.summary).toMatch(/abababababababab/);
     expect(line?.summary).not.toMatch(/93373094|933,730/);
