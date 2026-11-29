@@ -342,8 +342,8 @@ S 178 to 186 defines three statuses but not the matrix. Add:
 S 256 to 260 (outbox worker), S 271 to 272 (month-end accruals), S 308
 to 311 (settlement at period end) assume background execution.
 `packages/api/src/jobs/jobs.ts` runs jobs "once per `main.ts jobs` call"
-from an external scheduler; none is set up (`main.ts` line 42, Ruling 3). A worker has no tenant, so RLS
-hides every row; existing jobs use `SECURITY DEFINER` functions
+from an external scheduler; none is set up (`main.ts` line 42, Ruling 3).
+A worker has no tenant, so RLS hides every row; existing jobs use `SECURITY DEFINER` functions
 (1310, 1313). Specify the job, the definer function that lists companies
 with pending events, the per-company `withTenant` loop, idempotent retry,
 a visible "posting delayed" state, and the owner item for the scheduler.
@@ -363,8 +363,8 @@ neutral "quote Article 30 in full" prompt; still one tool and one copy, so
 a person must confirm it on the page.) So the open item looks answerable
 now. The flag `interest_cap_exempt` should default the same
 for bank and insurer, with the article cited, and I8 closes if the page
-confirms it. The wider point stands: S 623 to 626 claims the articles "read" contain nothing
-insurer-specific; they were read only in part.
+confirms it. The wider point stands: S 623 to 626 claims the articles
+"read" contain nothing insurer-specific; they were read only in part.
 
 ### F15. Overclaimed leads, against the spec's own rule (major)
 
@@ -821,6 +821,8 @@ migrations, `packages/demo-data/src/index.ts`, `tests/conformance.test.ts`,
 8. F13: add the job and enumeration design.
 9. F15: correct section 5 and Appendix E.
 10. F14, F25, F26: quick text fixes.
+11. F33: list the tenant-configuration settings and the pack path; make
+    the tenant-configuration spec a prerequisite of A0.
 
 ## 8. Wording check (rule 7)
 
