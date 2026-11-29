@@ -1755,3 +1755,9 @@ see something, never blank pages. The advisor sets how much data:
 - Sequence: one serial agent after finance A1b and the WPS follow-up
   merge; before the full e2e and before Arabic. The dead-click and
   fail-open walks are sharded per section with a fresh page.
+
+### 24w. Later sectors deferred (owner, 29 Nov)
+
+The hospitality and logistics seed profiles (and the Dana pack, and other
+sector seed generators) are deferred to later next week. Not built now.
+The bank, insurer and construction profiles stay as built.
