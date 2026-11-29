@@ -1,6 +1,7 @@
 import { hrefOf } from "../demo/route";
 import type { Fact, Resolver } from "../item/types";
-import { holderName, roleRow, STATE_WORD, stateNote } from "./source";
+import { holderName, roleIds, roleRow, STATE_WORD, stateNote }
+  from "./source";
 
 /**
  * The item page of one listed role (`#/item/regulated-role/<id>`): the
@@ -11,7 +12,7 @@ import { holderName, roleRow, STATE_WORD, stateNote } from "./source";
  * the IT manager never does. The fix is the panel (RoleFix).
  */
 export const regulatedRole: Resolver = (c, id) => {
-  const r = roleRow(c.d.payCalendar().asOf, id);
+  const r = roleRow(c.d.payCalendar().asOf, roleIds(c.s), id);
   if (r === null) return null;
   const signed = c.s.regRoleSignoffs[id];
   const facts: Fact[] = [

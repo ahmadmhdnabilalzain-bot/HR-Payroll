@@ -291,9 +291,10 @@ export interface DemoCompany {
   salaryRoute: SalaryRoute;
   seed: number;
   fake: true;
-  /** A FICTIONAL Abu Dhabi bank: invented name, branches and codes. */
+  /** A FICTIONAL company: invented name, sites and codes (the name and
+   * emirate are the tenant's own, workforce.ts). */
   company: { id: string; name: string; nameAr: string; fictional: true;
-    emirate: "Abu Dhabi"; employerId: string; bankRoutingCode: string };
+    emirate: string; employerId: string; bankRoutingCode: string };
   asOf: string;
   /** Every figure's rule scope (shown with each source). */
   rulesScope: string;

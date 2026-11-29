@@ -21,8 +21,13 @@ import { FLEET_VEHICLES, plateText, vehicleName } from "./wpg-fleet";
 
 export type ExpiryKind = "residence-visa" | "labour-card" | "emirates-id" |
   "passport" | "medical-insurance" | "trade-licence" | "establishment-card" |
-  "vehicle-registration" | "vehicle-insurance";
+  "vehicle-registration" | "vehicle-insurance" | "regulated-role";
 
+/**
+ * The kinds every company has. "regulated-role" is not in this list:
+ * a role record is a row only for a company whose register is on
+ * (expiry-roles.ts), so a company without it keeps its counts.
+ */
 export const EXPIRY_KINDS: readonly ExpiryKind[] = ["residence-visa",
   "labour-card", "emirates-id", "passport", "medical-insurance",
   "trade-licence", "establishment-card", "vehicle-registration",
@@ -39,7 +44,8 @@ export const EXPIRY_KIND_WORD: Record<ExpiryKind, string> = {
   "trade-licence": "Trade licence",
   "establishment-card": "Establishment card",
   "vehicle-registration": "Vehicle registration",
-  "vehicle-insurance": "Vehicle insurance" };
+  "vehicle-insurance": "Vehicle insurance",
+  "regulated-role": "Role record" };
 
 export type ExpiryBucket = "expired" | "30" | "60" | "90" | "later";
 
@@ -237,7 +243,7 @@ export function countExpiries(rows: readonly ExpiryRow[]): ExpiryCounts {
   for (const r of needsAction(rows)) {
     const b = r.bucket as keyof BucketCounts;
     byBucket[b] += 1;
-    byKind[r.kind][b] += 1;
+    (byKind[r.kind] ??= zero())[b] += 1;
     if (r.employeeId !== null) {
       const p = byPerson[r.employeeId] ?? zero();
       p[b] += 1;

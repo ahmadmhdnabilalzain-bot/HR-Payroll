@@ -1,4 +1,5 @@
 import type { Fils } from "@payroll/engine";
+import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
@@ -30,13 +31,15 @@ interface Row {
  */
 export function Clawbacks() {
   const { lang } = useLocale();
-  const rows: Row[] = statements().flatMap((s) => s.clawbacks.map((c) =>
+  const { state } = useDemo();
+  const days = windowDays(state);
+  const rows: Row[] = statements(days).flatMap((s) => s.clawbacks.map((c) =>
     ({ key: `${s.payee.id}:${c.ref}`, statement: s, ref: c.ref,
       line: LINE_WORD(c.line), cancelledOn: c.cancelledOn,
       days: c.daysInForce, inWindow: c.inWindow, amount: c.amount })));
   return (
     <FilterList title="Cancelled policies"
-      lede={`A policy cancelled within ${windowDays()} days of its start ` +
+      lede={`A policy cancelled within ${days} days of its start ` +
         "gives its commission back. The amount is netted against the " +
         "payee's later commission and any balance is carried forward. " +
         "It is never taken from a salary."}

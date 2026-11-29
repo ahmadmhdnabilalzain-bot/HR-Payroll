@@ -1,6 +1,7 @@
 import { activeCaseFor, assignedPro, caseHref } from "../../pro/model";
 import { approvalBlockedBy, runPhase } from "../../demo/derive";
 import { docHref } from "../../docs/href";
+import type { DocKind } from "../../docs/types";
 import { formatMonthName } from "../../i18n/format";
 import { mayOpen } from "../../nav/registry";
 import { seatOf } from "../../nav/seats";
@@ -102,13 +103,19 @@ export const runPay: ActionDef = {
 
 // -- renew a paper ----------------------------------------------------
 
-function rowsFor(c: ActionCtx, q: Query, own: string[]): ExpiryView[] {
+/** A paper a person holds: the register's role records are no document. */
+type PaperRow = ExpiryView & { kind: DocKind };
+const isPaper = (r: ExpiryView): r is PaperRow =>
+  r.kind !== "regulated-role";
+
+function rowsFor(c: ActionCtx, q: Query, own: string[]): PaperRow[] {
   const paper = paperIn(q);
   const left = leftOver(q, own);
   const who = findNamed(left, peopleNamed(c)).map((x) => x.item.id);
   if (who.length === 0 || (left.length === 0)) return [];
   return expiryFor(c.data, c.state).filter((r) => r.employeeId !== null &&
-    who.includes(r.employeeId) && (paper === null || r.kind === paper.kind));
+    who.includes(r.employeeId) && (paper === null || r.kind === paper.kind))
+    .filter(isPaper);
 }
 
 const kindName = (r: ExpiryView): string => r.display.kind.toLowerCase();

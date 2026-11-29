@@ -6,6 +6,7 @@ import {
   type Words,
   type WpsState,
 } from "@payroll/tenant";
+import { activateFor } from "./workforce";
 
 /**
  * The tenant of this browser session (tenant-configuration spec 4.4).
@@ -35,13 +36,21 @@ function resolveFromUrl(): TenantConfig {
 }
 
 export function tenantConfig(): TenantConfig {
-  current ??= resolveFromUrl();
+  if (current === null) {
+    current = resolveFromUrl();
+    activateFor(current);
+  }
   return current;
 }
 
-/** Tests (and a future tenant switch) set the tenant; null resets it. */
+/**
+ * Tests (and a future tenant switch) set the tenant; null resets it.
+ * The demo data's workforce follows the tenant (workforce.ts), and
+ * resetting restores the default.
+ */
 export function setTenantConfig(c: TenantConfig | null): void {
   current = c;
+  activateFor(c);
 }
 
 export const words = (): Words => tenantConfig().words;

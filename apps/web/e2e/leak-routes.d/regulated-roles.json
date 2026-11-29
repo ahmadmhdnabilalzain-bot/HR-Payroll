@@ -1,0 +1,12 @@
+{
+ "hr": [
+  "#/regulated-roles/register",
+  "#/regulated-roles/list",
+  "#/regulated-roles/report"
+ ],
+ "gm": [
+  "#/regulated-roles/register",
+  "#/regulated-roles/list",
+  "#/regulated-roles/report"
+ ]
+}

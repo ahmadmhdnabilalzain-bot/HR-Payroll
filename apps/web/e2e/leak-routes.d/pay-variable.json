@@ -1,10 +1,8 @@
 {
  "hr": [
-  "#/pay-run/bonus",
-  "#/pay-run/commission"
+  "#/pay-run/bonus"
  ],
  "gm": [
-  "#/pay-run/bonus",
-  "#/pay-run/commission"
+  "#/pay-run/bonus"
  ]
 }

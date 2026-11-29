@@ -40,14 +40,17 @@ const today: Today = JSON.parse(readWeb(
  */
 const ADDED = {
   areas: ["commissions.statements", "commissions.clawbacks",
-    "commissions.report", "regroles.register", "regroles.report"],
+    "commissions.report", "regroles.register", "regroles.report",
+    "commissions.settings", "regroles.list"],
   sections: ["commissions", "regulated-roles"],
   itemKinds: ["agent-statement", "regulated-role"],
   fixKinds: ["commissions", "regrole"],
   reducers: ["agentcom-prepare", "agentcom-unprepare", "agentcom-decide",
     "agentcom-undecide", "agentcom-book", "agentcom-unbook",
-    "regrole-signoff", "regrole-unsign"],
-  stateKeys: ["agentMonths", "regRoleSignoffs"],
+    "regrole-signoff", "regrole-unsign", "agentcom-setting",
+    "agentcom-setting-undo", "regrole-list", "regrole-list-undo"],
+  stateKeys: ["agentMonths", "regRoleSignoffs", "agentSettings",
+    "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit"],
   slices: 2,
 };
 

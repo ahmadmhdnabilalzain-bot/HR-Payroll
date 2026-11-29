@@ -11,6 +11,18 @@ import type { AgentComAction } from "./state";
  */
 export function agentComAudit(a: AgentComAction, c: AuditCtx)
   : AuditAddition | null {
+  if (a.type === "agentcom-setting") {
+    return c.make("setup.commission-setting-changed", "setup",
+      { kind: "commission-settings", id: a.edit.key,
+        label: "Commission settings" },
+      `${c.who} changed a commission setting: ${a.edit.what}.`);
+  }
+  if (a.type === "agentcom-setting-undo") {
+    return c.make("setup.commission-setting-undone", "setup",
+      { kind: "commission-settings", id: String(a.id),
+        label: "Commission settings" },
+      `${c.who} took back a commission setting change.`);
+  }
   const subject = { kind: "agent-commission", id: a.month,
     label: `Agent and broker commission, ${AGENT_MONTH_TEXT}` };
   const make = (code: string, text: string): AuditAddition =>

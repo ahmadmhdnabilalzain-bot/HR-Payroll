@@ -1,12 +1,14 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync }
   from "node:fs";
 import { resolve } from "node:path";
+import { PACKS, resolvePack } from "@payroll/tenant";
 import { describe, expect, it } from "vitest";
 import { buildDemoData } from "../../src/demo/data/adapter";
 import { INITIAL, type Role } from "../../src/demo/state";
 import { registry } from "../../src/kernel/registry";
 import { areasFor, mayOpen, routeOf } from "../../src/nav/registry";
 import { GRANTS, type Seat } from "../../src/nav/seats";
+import { setTenantConfig } from "../../src/tenant/tenant";
 import { findMoney } from "../../src/ui/moneyScan";
 import { MONEY_MASK, maskMoney } from "../../src/ui/mask";
 
@@ -22,20 +24,37 @@ const SEATS: { name: string; seat: Seat }[] = [
 /** One file per module (`core.json` for routes no area names). */
 const DIR = resolve(process.cwd(), "e2e/leak-routes.d");
 
-/** Every route a role may open: the registry's areas, plus a few
- * record pages that no area names, kept only if the guard lets in. The
- * second part says which area gave the route (null: none did). */
+/**
+ * The tenants whose routes are walked: the default first (its order is
+ * the old order), then the others, so a module only some tenants have
+ * (the insurer's) has its routes in the list. A route of a module a
+ * tenant does not have answers "not on for your company" there, which
+ * is itself worth walking.
+ */
+const TENANTS = ["zarqan", "najma", "mirsal"] as const;
+
+/** Every route a role may open: the registry's areas of each tenant,
+ * plus a few record pages that no area names, kept only if the guard
+ * lets in. The second part says which area gave the route (null: none
+ * did). */
 function routesOf(role: Seat): [string, string | null][] {
-  const data = buildDemoData();
-  const c = { data, state: { ...INITIAL, role: role.role,
-    seatGrants: role.grants } };
   const hash = (s: string, rest: string[] = []): string =>
     "#/" + [s, ...rest].join("/");
   const out: [string, string | null][] = [["#/", null]];
-  for (const a of areasFor(role)) {
-    const r = routeOf(a, c);
-    if (mayOpen(role, r)) out.push([hash(r.section, r.rest), a.id]);
+  for (const tenant of TENANTS) {
+    const resolved = resolvePack(PACKS[tenant]!);
+    if (!resolved.ok) throw new Error(JSON.stringify(resolved.problems));
+    setTenantConfig(resolved.config);
+    const data = buildDemoData();
+    const c = { data, state: { ...INITIAL, role: role.role,
+      seatGrants: role.grants } };
+    for (const a of areasFor(role)) {
+      const r = routeOf(a, c);
+      if (mayOpen(role, r)) out.push([hash(r.section, r.rest), a.id]);
+    }
   }
+  setTenantConfig(null);
+  const data = buildDemoData();
   const ids = data.employees().slice(0, 3).map((e) => e.id);
   const extra: string[] = [];
   for (const id of ids) {

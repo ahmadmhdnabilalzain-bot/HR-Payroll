@@ -18,9 +18,9 @@ import {
   GRADE_BASIC,
   genderOf,
   GRADE_TRANSPORT,
-  STAFF,
   type StaffSeed,
 } from "./roster-data";
+import { activeWorkforce } from "./workforce";
 import type { CaseTag, DemoDepartment, DemoEmployee } from "./types";
 
 export const PROBATION_MONTHS = 6;
@@ -65,7 +65,7 @@ function probationOf(joined: string): string | null {
 
 const emailOf = (name: string) => name.toLowerCase()
   .replace(/[^a-z ]/g, "").trim().replace(/\s+/g, ".") +
-  `@${DEMO_EMAIL_DOMAIN}`;
+  `@${activeWorkforce().emailDomain}`;
 
 function ibanOf(n: number, tag: CaseTag | undefined) {
   if (tag === "missing-iban") return null;
@@ -76,11 +76,12 @@ function employeeOf(p: StaffSeed, i: number, rng: Rng): DemoEmployee {
   const n = i + 1;
   const joined = joiningDate(rng, p.tag);
   const { basic, allowances } = pay(rng, p);
-  return { id: `emp-${pad(n, 3)}`, number: `ZB-${pad(n, 4)}`,
+  return { id: `emp-${pad(n, 3)}`,
+    number: `${activeWorkforce().numberPrefix}-${pad(n, 4)}`,
     fullName: p.name, fullNameAr: p.nameAr, email: emailOf(p.name),
     departmentId: `dept-${p.dept}`, jobKey: p.job, grade: p.grade,
     location: p.location, nationality: p.nationality,
-    gender: genderOf(p.name),
+    gender: p.gender ?? genderOf(p.name),
     workerClass: p.nationality === "AE" ? "uae-national"
       : "expat-full-time",
     joiningDate: joined,
@@ -92,7 +93,11 @@ function employeeOf(p: StaffSeed, i: number, rng: Rng): DemoEmployee {
     cases: p.tag === undefined ? [] : [p.tag] };
 }
 
-/** 31 staff in 9 departments; the seed varies pay and joining dates. */
+/**
+ * 31 staff in 9 departments; the seed varies pay and joining dates.
+ * The people are the active workforce's (workforce.ts).
+ */
 export function buildRoster(rng: Rng): DemoEmployee[] {
-  return STAFF.map((p, i) => employeeOf(p, i, rng));
+  return activeWorkforce().seed.staff.map((p, i) =>
+    employeeOf(p, i, rng));
 }

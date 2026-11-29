@@ -34,6 +34,9 @@ const PAPER_WHY: Record<string, string> = {
     "medical insurance until it is renewed.",
   "vehicle-registration": "A car with an ended registration cannot be " +
     "driven on the road, and the person holding it cannot use it.",
+  "regulated-role": "The register holds the fact that the company " +
+    "keeps a record for this role and when it ends. Whether it is " +
+    "renewed is the company's own decision.",
   "vehicle-insurance": "A car has to be insured with a licensed insurer " +
     "to be licensed or renewed; without it the car stays off the road.",
 };

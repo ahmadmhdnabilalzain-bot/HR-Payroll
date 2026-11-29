@@ -45,9 +45,9 @@ import { LETTERHEAD } from "../../src/pdf/letterhead";
 import { buildPdfBytes } from "../../src/pdf/engine/layout";
 import { paySub } from "../../src/tenant/salary";
 import { statementDoc } from "../../src/commissions/docs";
-import { statementOf, statements, totals }
+import { statementOf, statements, totals, windowDays }
   from "../../src/commissions/source";
-import { roleRows } from "../../src/regulated-roles/source";
+import { roleIds, roleRows } from "../../src/regulated-roles/source";
 import { enabled, areaOn, sectionOn, itemKindOn }
   from "../../src/tenant/modules";
 import { setTenantConfig, words } from "../../src/tenant/tenant";
@@ -58,10 +58,9 @@ import { pdfText } from "../helpers/pdf-text";
 /**
  * Three demo tenants from one codebase (tenant spec 8, T6, T9): the
  * demo bank, the demo insurer and a small contractor. Each shows its own
- * words and modules; the bank's headline numbers do not move. Najma
- * still renders the bank's roster and Mirsal too (the seed generators,
- * spec steps 4 and 5, are not built), so this test proves words,
- * modules, wording and figures, not a different workforce.
+ * words and modules; the bank's headline numbers do not move. Each
+ * tenant also has its own workforce (spec steps 4 and 5): its own
+ * people, departments, grades and pay (tenant-workforce.test.ts).
  */
 const config = (id: string): TenantConfig => {
   const r = resolvePack(PACKS[id]!);
@@ -183,17 +182,21 @@ describe("T9: a hidden module is absent everywhere, present elsewhere",
       const insurer = ids("najma");
       const own = ALL_AREAS.filter((a) => a.id.startsWith("commissions.") ||
         a.id.startsWith("regroles.")).map((a) => a.id);
-      expect(own).toHaveLength(5);
+      expect(own).toHaveLength(7);
       for (const a of own) {
         expect([a, bank.includes(a)]).toEqual([a, false]);
         expect([a, sme.includes(a)]).toEqual([a, false]);
         expect([a, insurer.includes(a)]).toEqual([a, true]);
       }
+      // Sales commission is the bank's: the others do not show it.
+      expect(bank).toContain("pay.commission");
+      expect(sme).not.toContain("pay.commission");
+      expect(insurer).not.toContain("pay.commission");
       // Everything else is shown to all three, in the same order.
       const rest = (l: string[]): string[] => l.filter((x) =>
-        !own.includes(x));
-      expect(rest(insurer)).toEqual(bank);
-      expect(sme).toEqual(bank);
+        !own.includes(x) && x !== "pay.commission");
+      expect(rest(insurer)).toEqual(rest(bank));
+      expect(rest(sme)).toEqual(rest(bank));
       // The reports list is the same filter.
       use("najma");
       const listed = panelOf("hr", "reports").flatMap((g) => g.areas)
@@ -310,7 +313,7 @@ describe("T9: a hidden module is absent everywhere, present elsewhere",
 describe("the insurer's commission statements", () => {
   it("lines, clawbacks and carried balances add up", () => {
     use("najma");
-    for (const s of statements()) {
+    for (const s of statements(60)) {
       const lines = s.lines.reduce((n, l) => n + l.commission, 0n);
       expect(s.commission).toBe(fils(lines));
       expect(s.net).toBe(fils(s.commission - s.clawback - s.carriedIn));
@@ -319,20 +322,20 @@ describe("the insurer's commission statements", () => {
       // Never both at once.
       expect(s.payable === 0n || s.carriedOut === 0n).toBe(true);
     }
-    const t = totals();
+    const t = totals(60);
     expect(t.count).toBe(7);
-    expect(statements().some((s) => s.carriedOut > 0n)).toBe(true);
+    expect(statements(60).some((s) => s.carriedOut > 0n)).toBe(true);
   });
 
   it("the window is the company's setting", () => {
     use("najma");
-    const wide = statementOf("ag-003")!;
+    const wide = statementOf(windowDays(INITIAL), "ag-003")!;
     expect(wide.clawbacks.map((c) => c.inWindow)).toEqual([true, false]);
     const c = config("najma");
     setTenantConfig({ ...c, modules: { ...c.modules, commissions: {
       enabled: true, flags: {},
       settings: { clawbackWindowDays: 30 } } } });
-    const narrow = statementOf("ag-003")!;
+    const narrow = statementOf(windowDays(INITIAL), "ag-003")!;
     expect(narrow.clawbacks.map((x) => x.inWindow)).toEqual([false, false]);
     expect(narrow.clawback).toBe(fils(0n));
     expect(wide.clawback > 0n).toBe(true);
@@ -341,8 +344,8 @@ describe("the insurer's commission statements", () => {
   it("the statement document says no tax is modelled and names the tenant",
     () => {
       use("najma");
-      const st = statementOf("br-001")!;
-      const out = pdfText(buildPdfBytes(statementDoc(st, undefined)))
+      const st = statementOf(60, "br-001")!;
+      const out = pdfText(buildPdfBytes(statementDoc(st, undefined, 60)))
         .join("\n");
       expect(out).toContain("Najma Demo Insurance");
       expect(out).toContain("not modelled");
@@ -353,7 +356,7 @@ describe("the insurer's commission statements", () => {
 describe("the regulated-role register", () => {
   it("shows the company's roles with On file, Expires or Missing", () => {
     use("najma");
-    const rows = roleRows(AS_OF);
+    const rows = roleRows(AS_OF, roleIds(INITIAL));
     expect(rows.map((r) => r.roleId)).toEqual(["chief-executive",
       "head-of-compliance", "head-of-risk", "head-of-internal-audit",
       "head-of-finance"]);
@@ -365,7 +368,7 @@ describe("the regulated-role register", () => {
 
   it("a tenant that lists no role has an empty register", () => {
     use("zarqan");
-    expect(roleRows(AS_OF)).toEqual([]);
+    expect(roleRows(AS_OF, roleIds(INITIAL))).toEqual([]);
   });
 });
 
@@ -400,18 +403,20 @@ describe("T6: the bank's headline numbers do not move", () => {
   it("unchanged after the insurer modules were used and the tenant " +
     "switched back", () => {
     use("najma");
-    statements();
-    roleRows(AS_OF);
+    statements(60);
+    roleRows(AS_OF, roleIds(INITIAL));
     use("zarqan");
     check();
   });
 
-  it("the other two tenants run the same October pay (one roster)", () => {
+  it("the other two tenants run their own October pay", () => {
+    const seen = new Set<bigint>([93373094n]);
     for (const id of ["najma", "mirsal"]) {
       use(id);
       const h = buildDemoData().headline();
-      expect([id, h.netTotalFils]).toEqual([id, 93373094n]);
-      expect([id, h.grossTotalFils]).toEqual([id, 93868094n]);
+      expect([id, h.netTotalFils > 0n]).toEqual([id, true]);
+      expect([id, seen.has(h.netTotalFils)]).toEqual([id, false]);
+      seen.add(h.netTotalFils);
     }
   });
 });
@@ -618,15 +623,16 @@ describe("the insurer's own actions never move the bank's figures", () => {
     expect(s.regRoleSignoffs["head-of-risk"]).toBeDefined();
     const d = buildDemoData();
     expect(waitingCount(d, s)).toBe(4);
-    const h = d.headline();
-    expect([h.netTotalFils, h.grossTotalFils, h.sifTotalFils,
-      h.heldNetFils]).toEqual([93373094n, 93868094n, 90843094n, 2530000n]);
+    // The insurer's own October pay: its people, not the bank's.
+    expect(d.headline().netTotalFils).not.toBe(93373094n);
     // A step taken twice, or out of order, changes nothing.
     expect(reduce(s, steps[2]!)).toBe(s);
     expect(reduce(INITIAL, { type: "agentcom-book", month: "2026-10",
       booked: { by: "x", role: "hr", on: "2026-10-29" } })).toBe(INITIAL);
-    // And the bank tenant reads the same numbers again.
+    // And the bank tenant reads its numbers, untouched by any of it.
     use("zarqan");
-    expect(buildDemoData().headline().netTotalFils).toBe(93373094n);
+    const h = buildDemoData().headline();
+    expect([h.netTotalFils, h.grossTotalFils, h.sifTotalFils,
+      h.heldNetFils]).toEqual([93373094n, 93868094n, 90843094n, 2530000n]);
   });
 });

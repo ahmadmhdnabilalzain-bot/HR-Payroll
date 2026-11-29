@@ -7,9 +7,11 @@ import { FilterList, ReportPage, StatusPill } from "../ui/templates";
 import type { StatusTone } from "../ui/templates";
 import type { ViewProps } from "../views";
 import { registerDoc } from "./docs";
+import { RoleList } from "./RoleList";
 import {
   holderName,
   retentionText,
+  roleIds,
   roleRows,
   STATE_WORD,
   stateNote,
@@ -40,13 +42,14 @@ export function RolesView(p: ViewProps) {
     case undefined: return null;
     case "register": return <Register />;
     case "report": return <RolesReport />;
+    case "list": return <RoleList />;
     default: return <Outside />;
   }
 }
 
 function Register() {
   const { data, state } = useDemo();
-  const rows = roleRows(data.payCalendar().asOf);
+  const rows = roleRows(data.payCalendar().asOf, roleIds(state));
   return (
     <FilterList title="Regulated roles"
       lede={"The roles the company lists, who holds each and whether a " +
@@ -79,8 +82,8 @@ function Register() {
 }
 
 function RolesReport() {
-  const { data } = useDemo();
-  const rows = roleRows(data.payCalendar().asOf);
+  const { data, state } = useDemo();
+  const rows = roleRows(data.payCalendar().asOf, roleIds(state));
   return (
     <ReportPage title="Regulated roles report"
       period={`As of ${data.payCalendar().asOf}`}

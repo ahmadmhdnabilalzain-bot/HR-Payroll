@@ -1,7 +1,7 @@
 import { hrefOf } from "../demo/route";
 import type { Fact, ItemModel, Resolver } from "../item/types";
-import { AGENT_MONTH, AGENT_MONTH_TEXT, KIND_WORD, statementOf }
-  from "./source";
+import { AGENT_MONTH, AGENT_MONTH_TEXT, KIND_WORD, statementOf,
+  windowDays } from "./source";
 import { agentStatus } from "./state";
 
 /**
@@ -12,7 +12,7 @@ import { agentStatus } from "./state";
  * payee is not an employee, so no manager or employee does either.
  */
 export const agentStatement: Resolver = (c, id) => {
-  const st = statementOf(id);
+  const st = statementOf(windowDays(c.s), id);
   if (st === null) return null;
   const month = c.s.agentMonths[AGENT_MONTH];
   const status = agentStatus(month);

@@ -24,7 +24,8 @@ declare module "../item/types" {
   }
 }
 
-const TYPES = { "regrole-signoff": true, "regrole-unsign": true } as const;
+const TYPES = { "regrole-signoff": true, "regrole-unsign": true,
+  "regrole-list": true, "regrole-list-undo": true } as const;
 
 /**
  * The regulated-role register (insurer module). On by default for an

@@ -82,7 +82,7 @@ for (const [name, make] of [["excluded (the bank)", bank]] as const) {
       const c = demoCompany();
       expect(c.salaryRoute).toBe("plain");
       expect(c.sif.fileName).not.toMatch(FORBIDDEN_EN);
-      expect(c.sif.total).toBe(buildDemoDataTotal());
+      expect(c.sif.total).toBe(totalOnRoute("bank", "required"));
     });
 
     it("the missing-settings error says nothing about WPS", () => {
@@ -147,7 +147,8 @@ describe("salary file route unconfirmed (the insurer)", () => {
 
   it("the salary total is the same as for the other routes", () => {
     setTenantConfig(insurer());
-    expect(demoCompany().sif.total).toBe(buildDemoDataTotal());
+    expect(demoCompany().sif.total)
+      .toBe(totalOnRoute("insurer", "required"));
   });
 });
 
@@ -175,10 +176,12 @@ describe("salary file route required (an SME)", () => {
   });
 });
 
-/** The October salary total, the same for every route. */
-function buildDemoDataTotal(): bigint {
-  setTenantConfig(sme());
+/** The October salary total of a company on another route: a route
+ * changes the file, never the people or the figures. */
+function totalOnRoute(sector: "bank" | "insurer" | "sme",
+  route: "required" | "excluded" | "unconfirmed"): bigint {
+  setTenantConfig(resolveSector(sector, { payroll: { wps: route } }));
   const total = demoCompany().sif.total;
-  setTenantConfig(bank());
+  setTenantConfig(null);
   return total;
 }

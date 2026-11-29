@@ -30,6 +30,12 @@ export const AREAS: readonly Area[] = [
     status: "live", archetype: "LF", roles: HR_GM, route: at("clawbacks"),
     keywords: "clawback cancelled policy commission given back window " +
       "agent broker" },
+  { id: "commissions.settings", section: "setup", group: "pay",
+    label: { en: "Commission settings", ar: "إعدادات العمولات" },
+    status: "live", archetype: "ST", roles: HR_GM, noIt: true,
+    route: at("settings"),
+    keywords: "commission settings clawback window days cancelled " +
+      "policy agent broker setup" },
   { id: "commissions.report", section: "reports", group: "pay",
     label: { en: "Commission report", ar: "تقرير العمولات" },
     status: "live", archetype: "RP", roles: HR_GM, route: at("report"),

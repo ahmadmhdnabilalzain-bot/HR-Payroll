@@ -7,7 +7,9 @@ import type { CaseTag, DeptCode, Gender } from "./types";
  */
 export interface StaffSeed { name: string; nameAr: string | null;
   nationality: string; birthYear: number; dept: DeptCode; job: string;
-  grade: number; location: string; tag?: CaseTag }
+  grade: number; location: string; tag?: CaseTag;
+  /** Set by a workforce whose names are not in the lists below. */
+  gender?: Gender }
 
 const s = (name: string, nameAr: string | null, nationality: string,
   birthYear: number, dept: DeptCode, job: string, grade: number,

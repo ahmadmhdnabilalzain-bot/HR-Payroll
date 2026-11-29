@@ -1152,10 +1152,43 @@ Decided (register governs over this spec, 24t): the `unconfirmed` route keeps
 the WPS file and its label (see 2.5); the Najma forbidden list no longer
 holds the WPS words (8.1).
 
-Not built: steps 4 and 5 (Najma and Mirsal still render the bank roster, the
-company name inside demo data and the bank's department names; the three-tenant
-test proves words, modules, wording and figures, not a different workforce);
-the regulated-role record is not yet a kind in the expiry feed; the leak scan
-(`e2e/leak-scan.spec.ts`) walks the default tenant only, so the insurer
-routes need a `?tenant=najma` pass; Setup has no editor for `regulated.roles`
-or the commission settings (they come from the pack).
+### 11.2 Build status, the workforce and the editors (29 Nov 2026)
+
+Built: steps 4 and 5 for the insurer and the contractor. The demo data
+takes the tenant: `@payroll/demo-data/workforce` holds one active
+workforce (process-wide, as the tenant is one choice per page), set by
+`apps/web/src/tenant/workforce.ts` where the tenant is set
+(`setTenantConfig`, first resolve; `null` restores the default).
+`buildDemoCompany` reads it, so a company and its grade tables never
+disagree. A workforce changes the company's name, Arabic name and
+emirate (from the tenant's identity), the 31 people, the grade bands and
+allowances, the email domain and employee number prefix (both derived
+from the name), and the words on the department, job and site labels.
+It keeps every key: slot `emp-001`, `dept-ops`, `it-manager`,
+`br-khalidiya` stay positions in the organisation, so the derived
+modules that look people up by those keys still resolve and every planted
+case lands on the same seat. The default workforce is the shipped demo
+company and its output is byte-identical (806 pure functions of the
+company fingerprinted before and after; headline numbers unchanged).
+
+Also built: Setup editors for `regulated.roles` (add a role, take one
+off; a role with a record on file stays) and for the clawback window
+(HR and the General manager only, stored in the demo state with an undo,
+audited, read by every screen through one selector); regulated-role
+records with an end date in the one expiry feed for the insurer only
+(kind `regulated-role`, shown "Role record"); sales commission as its own
+module `sales-commission` (on for a bank, hidden for the others, its
+route answers "not on for your company"); a `?tenant=najma` and
+`?tenant=mirsal` pass in the leak scan and the dead-click specs (written,
+not run); leak routes regenerated over all three tenants.
+
+Not built, on purpose: the derived modules still carry the bank's
+vocabulary in prose and fixed text (step 6): the KPI library, objectives,
+requisition titles and incident stories, the letter templates, training
+provider, the `zarqan-demo.test` addresses and `ZB-` references inside
+the connection, signing and IT pages, the move to "teller" at
+`br-khalidiya` in the people history. The email domain constant
+(`DEMO_EMAIL_DOMAIN`) and the `ZB-` references outside the roster are not
+yet taken from the name. The contractor seed serves every SME
+sub-profile until the hospitality and logistics seeds exist. Per-role
+`expiryOwner` and `fields` of a regulated role are not editable.

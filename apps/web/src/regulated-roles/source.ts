@@ -6,6 +6,7 @@ import {
 } from "@payroll/demo-data/insurer-roles";
 import type { DemoData } from "../demo/data/types";
 import { tenantConfig } from "../tenant/tenant";
+import type { RegRoleSlice } from "./state";
 
 /**
  * The module's data. Imported only here (the boundaries test lists this
@@ -55,22 +56,48 @@ export function roleLabel(id: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-/** The roles the company listed, each with its record, as of `today`. */
-export function roleRows(today: string): RoleRow[] {
-  return tenantConfig().regulated.roles.map((r): RoleRow => {
-    const record = ROLE_RECORDS.find((x) => x.roleId === r.id) ?? null;
+/** The id a typed role name makes ("Head of risk" is head-of-risk). */
+export const roleIdOf = (name: string): string => name.trim().toLowerCase()
+  .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+/** True when the register holds a record for the role. */
+export const hasRecord = (roleId: string): boolean =>
+  ROLE_RECORDS.some((x) => x.roleId === roleId);
+
+/**
+ * The roles on the list now: the tenant's `regulated.roles`, then the
+ * changes made in Setup that are not undone, oldest first. Every reader
+ * asks here, so the editor is never a dead control.
+ */
+export function roleIds(s: Pick<RegRoleSlice, "regRoleEdits">): string[] {
+  const ids = tenantConfig().regulated.roles.map((r) => r.id);
+  for (const e of [...s.regRoleEdits].reverse()) {
+    if (e.undone) continue;
+    const at = ids.indexOf(e.roleId);
+    if (e.kind === "add" && at < 0) ids.push(e.roleId);
+    if (e.kind === "remove" && at >= 0) ids.splice(at, 1);
+  }
+  return ids;
+}
+
+/** The roles listed (by id), each with its record, as of `today`. */
+export function roleRows(today: string, ids: readonly string[]):
+  RoleRow[] {
+  return ids.map((id): RoleRow => {
+    const record = ROLE_RECORDS.find((x) => x.roleId === id) ?? null;
     const daysLeft = record?.expiresOn == null ? null
       : days(today, record.expiresOn);
     const state: RoleState = record === null ? "missing"
       : daysLeft !== null && daysLeft <= WARN_DAYS ? "expires" : "on-file";
-    return { roleId: r.id, label: roleLabel(r.id),
-      holderId: record?.employeeId ?? ROLE_HOLDERS[r.id] ?? null,
+    return { roleId: id, label: roleLabel(id),
+      holderId: record?.employeeId ?? ROLE_HOLDERS[id] ?? null,
       record, state, daysLeft };
   });
 }
 
-export const roleRow = (today: string, id: string): RoleRow | null =>
-  roleRows(today).find((r) => r.roleId === id) ?? null;
+export const roleRow = (today: string, ids: readonly string[],
+  id: string): RoleRow | null =>
+  roleRows(today, ids).find((r) => r.roleId === id) ?? null;
 
 export const STATE_WORD: Record<RoleState, string> = {
   "on-file": "On file", expires: "Expires", missing: "Missing",

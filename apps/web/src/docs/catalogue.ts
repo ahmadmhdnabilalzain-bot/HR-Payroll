@@ -38,7 +38,8 @@ export function feedOf(d: DemoData): ExpiryRow[] {
 /** The link that opens an expiry-feed paper, or null. */
 export function docLinkOf(d: DemoData, rowId: string): string | null {
   const r = feedOf(d).find((x) => x.id === rowId);
-  return r === undefined ? null : docHref(r.kind, r.id);
+  return r === undefined || r.kind === "regulated-role" ? null
+    : docHref(r.kind, r.id);
 }
 
 /** The feed row (and so the document) of a person's paper. */
