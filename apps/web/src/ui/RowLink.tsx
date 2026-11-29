@@ -140,15 +140,27 @@ export function RowChevron(): ReactNode {
 export const rowLinkClass = css.row;
 
 /**
- * A list item that is a whole-row link or button (`li` with link
- * semantics, as the leave and shift lists lay out). Presses on its own
- * buttons and links are left to them.
+ * The whole-row props for an `li`: the same press, key and focus as
+ * `useRowLink`, but the item stays a list item (no link role and no
+ * label of its own: a role on an `li` breaks its list, and a row that
+ * holds its own links must not be a link itself).
+ */
+export function useItemLink(o: RowLinkOptions): Omit<RowLinkProps, "role"
+  | "aria-label"> {
+  const { role: _role, "aria-label": _label, ...row } = useRowLink(o);
+  return row;
+}
+
+/**
+ * A list item that is a whole-row link or button. Presses on its own
+ * buttons and links are left to them; keys act when the item itself
+ * has the focus.
  */
 export function LinkItem(p: Base & Omit<HTMLAttributes<HTMLLIElement>,
   "onClick" | "role">): ReactNode {
   const { href, onActivate, label, current, disabled, children,
     className, ...rest } = p;
-  const row = useRowLink({ href, onActivate, label, current, disabled });
+  const row = useItemLink({ href, onActivate, label, current, disabled });
   // Nowhere to go: a plain item, never a button that does nothing.
   if (href === undefined && onActivate === undefined) {
     return <li {...rest} className={className}>{children}</li>;

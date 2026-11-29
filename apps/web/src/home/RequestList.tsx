@@ -12,7 +12,7 @@ import type { MessageKey } from "../i18n/t";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { leaveHref } from "../timeoff/leaveHref";
-import { useRowLink } from "../ui/RowLink";
+import { useItemLink } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
 import type { ReactNode } from "react";
 import { GradeChip, ReportsToLine } from "../ui/GradeChip";
@@ -138,7 +138,7 @@ export function RequestList(p: { title: string; rows: RequestRow[];
  * own press.
  */
 function LinkRow(p: { href: string; children: ReactNode }) {
-  const row = useRowLink({ href: p.href });
+  const row = useItemLink({ href: p.href });
   return <li {...row} className={`${s.row} ${row.className}`}>
     {p.children}</li>;
 }

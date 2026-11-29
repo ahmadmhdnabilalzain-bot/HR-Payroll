@@ -17,7 +17,7 @@ import { dayText, daysText, rangeText, type Tone } from "../people/words";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import p from "../people/page.module.css";
-import { useRowLink } from "../ui/RowLink";
+import { useItemLink } from "../ui/RowLink";
 import { lengthHalves } from "./draft";
 import { leaveHref } from "./leaveHref";
 import s from "./timeoff.module.css";
@@ -128,7 +128,7 @@ function Row(q: { r: RequestRow; showName: boolean; mine: boolean;
       () => dispatch({ type: "restore-leave", id: r.id }));
   };
   const own = r.employeeId === q.me;
-  const row = useRowLink({ href: leaveHref(data, demo.state,
+  const row = useItemLink({ href: leaveHref(data, demo.state,
     r.employeeId) });
   return (
     <li {...row} className={`${s.request} ${row.className}`}

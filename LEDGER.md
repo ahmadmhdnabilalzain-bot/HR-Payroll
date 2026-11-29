@@ -1070,3 +1070,24 @@ Rulings made while merging (Claude's calls, the owner can overrule):
   Coverage-3 rows needing an unconfirmed fund rate (pension), native Arabic
   review, direct WPS, agent actions, AI resume screening, KPI pay and earned
   wage access are not built on purpose.
+
+## 25. Dead-click round, 29 Nov 2026 (branch worktree-agent-ac07130ff70b61c52)
+
+Guard: `apps/web/e2e/no-dead-clicks.spec.ts` (laptop, five roles): the
+named surfaces, Home counts and names, chart marks, IT tabs and buttons,
+and a sweep of every route a role may open. Findings before and after
+(the sweep detector frozen first): HR 58 to 0, GM 57 to 0, manager 12 to
+0, employee 11 to 0, IT 43 to 0, with the carried list below set aside;
+named surfaces 13 of 14 red to 0; Home 4 roles red to 0.
+
+Carried (listed in `CARRIED` in the spec, each a row with no page of its
+own yet): the three last expiries on `#/reports/documents`, a scan from an
+unknown sender on `#/people/verify/intake`, travel and letter rows on
+`#/me/hr-requests`. They need the item pages.
+
+Rulings: where no record page exists a row opens the nearest real page
+(leave opens the person's leave requests, a shift the planned weeks, a
+document My profile, a holiday the policies, payday the payslips, a seat
+nobody holds the vacancies). Plain facts that have nowhere to go carry
+`data-static`. The audit's IT items (Jobs, KPI Library, Auditor access
+tabs, Test connection) were already live: the tab was the selected one.

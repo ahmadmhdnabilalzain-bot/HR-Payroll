@@ -24,6 +24,7 @@ const W = {
   chainSub: "Every entry carries a fingerprint of the one before it, so " +
     "an entry changed after the fact shows at once.",
   notChecked: "Not checked yet",
+  checkedAgain: "Audit chain checked again.",
   open: "Open",
 };
 
@@ -169,8 +170,7 @@ export function ItHome() {
             const r = o.verifyChain(state.auditAdded, state.auditTampered);
             dispatch({ type: "audit-check", result: r });
             // Said again even when nothing changed: it did check.
-            toast.show(r.ok ? t("inbox.itChainOk", { count: r.checked })
-              : t("inbox.itChainBroken", { at: r.brokenAt ?? 0 }));
+            toast.show(W.checkedAgain);
           }}>
           {chain === null ? t("inbox.itCheck") : t("inbox.itCheckAgain")}
         </button>
