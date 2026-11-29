@@ -1,0 +1,32 @@
+import { canSee, canSeePay, personFor } from "../demo/time-off";
+import type { Ctx, ItemModel } from "./types";
+
+/** What an IT person may open: work they were given, notices and the
+ * requests and decisions they take part in. Never pay, never papers. */
+const IT_TYPES: readonly string[] = ["task", "notification", "request",
+  "decision"];
+
+/**
+ * May the viewer open this item? A hand-typed link must obey the same
+ * rules as the lists: HR and the General manager see everything, IT
+ * sees no pay and no papers, a manager sees their team, and an
+ * employee sees what is theirs.
+ */
+export function mayView(c: Ctx, m: ItemModel): boolean {
+  const { d, s } = c;
+  const me = personFor(d, s.role);
+  const mine = m.involves.includes(me) || m.ownerId === me;
+  switch (s.role) {
+    case "hr":
+    case "gm": return true;
+    case "it": return !m.pay && IT_TYPES.includes(m.type) && mine;
+    case "manager": {
+      if (mine) return true;
+      return !m.pay && m.personId !== null && canSee(d, s, m.personId);
+    }
+    case "employee": {
+      if (mine) return !m.pay || canSeePay(d, s, me);
+      return m.personId === me && (!m.pay || canSeePay(d, s, me));
+    }
+  }
+}

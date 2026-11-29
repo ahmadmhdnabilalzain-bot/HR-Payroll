@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
-import { nextTaskId } from "../demo/tasks-state";
+import { nextTaskId, type TaskLink } from "../demo/tasks-state";
 import { personFor } from "../demo/time-off";
 import { dayText } from "../people/words";
 import b from "../ui/button.module.css";
@@ -181,7 +181,10 @@ export function PersonSheet(p: { row: PersonToday | undefined;
  * In-app only: it lands in their Home "To do" and notifications.
  */
 export function AssignSheet(p: { open: boolean; onClose(): void;
-  people: string[]; assignee?: string | undefined }) {
+  people: string[]; assignee?: string | undefined;
+  /** Prefilled title, link and a callback (the item pages). */
+  title?: string | undefined; linkedTo?: TaskLink | null;
+  onGiven?(taskId: string, to: string, title: string): void }) {
   const { data, state, dispatch } = useDemo();
   const who = useWho();
   const toast = useToast();
@@ -199,7 +202,7 @@ export function AssignSheet(p: { open: boolean; onClose(): void;
   useEffect(() => {
     if (p.open) {
       setTo(p.assignee ?? choices[0] ?? "");
-      setTitle("");
+      setTitle(p.title ?? "");
       setDue(asOf);
       setGoal("");
       setNote("");
@@ -218,8 +221,10 @@ export function AssignSheet(p: { open: boolean; onClose(): void;
     const id = nextTaskId(state);
     dispatch({ type: "task-assign", draft: { title: title.trim(),
       assigneeId: to, assignerId: me, dueDate: due,
-      linkedTo: g === undefined ? null : { type: "goal", id: g.id },
+      linkedTo: g === undefined ? p.linkedTo ?? null
+        : { type: "goal", id: g.id },
       createdBy: me, createdOn: asOf, note: note.trim() } });
+    p.onGiven?.(id, to, title.trim());
     p.onClose();
     toast.show(`Task given to ${who.name(to)}. It is on their To do.`,
       () => dispatch({ type: "task-unassign", id }));

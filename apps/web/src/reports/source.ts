@@ -101,6 +101,9 @@ const ACTION: Record<string, string> = {
   "access.request-declined": "Access request declined",
   "access.request-signature-undone": "Access request step taken back",
   "access.review-sign-off-undone": "Access review sign-off taken back",
+  "item.asked": "Question sent", "item.reminded": "Reminder sent",
+  "item.escalated": "Escalated", "item.messaged": "Message sent",
+  "item.noted": "Note added", "item.assigned": "Task given",
 };
 
 const AREA: Record<string, string> = { pay: "Pay", people: "People",
@@ -154,7 +157,10 @@ function auditViews(c: DemoCompany,
     when: r.when, who: r.who, area: AREA[r.area] ?? r.area,
     action: ACTION[r.action] ?? r.action,
     summary: plainAudit(r.summary), subject: plainAudit(r.subjectLabel),
-    shortHash: r.shortHash, shortPrev: r.shortPrev }));
+    shortHash: r.shortHash, shortPrev: r.shortPrev,
+    ref: { kind: ev[i]!.subject.kind, id: ev[i]!.subject.id,
+      type: ev[i]!.subject.type ?? null,
+      personId: ev[i]!.subject.personId ?? null } }));
 }
 
 /** The chain check, with entry `tamperSeq` edited in this copy. */

@@ -7,6 +7,7 @@ import {
   checkSteps,
   checkTemplate,
   DELEGATE_OF,
+  ITEM_OWNERS,
   LETTERHEAD_TEXT,
   NO_PAY_ROLES,
   optionsFor,
@@ -28,7 +29,7 @@ import type { SigningData } from "./signing-types";
 export function adaptSigning(c: DemoCompany): SigningData {
   const records = new Map<string, ReturnType<typeof requesterRecord>>();
   return {
-    asOf: c.asOf, table: WHO_SIGNS, roles: SIGN_ROLES,
+    asOf: c.asOf, table: WHO_SIGNS, owners: ITEM_OWNERS, roles: SIGN_ROLES,
     roleText: SIGN_ROLE_TEXT, delegateOf: DELEGATE_OF,
     noPayRoles: NO_PAY_ROLES, groupText: REQUEST_GROUP_TEXT,
     fieldText: ASK_FIELD_TEXT, letterheadText: LETTERHEAD_TEXT,
