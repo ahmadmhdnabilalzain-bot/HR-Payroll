@@ -143,6 +143,27 @@ describe("ledger routes", () => {
     expect(list.text).not.toContain("321.00");
   });
 
+  it("the approver summary hides the total of a manual draft that "
+    + "touches pay, and shows a plain one", async () => {
+    const entry = (sourceId: string, debit: string) => ({ content: {
+      kind: "entry", entityId: entity, series: "GJ",
+      entryDate: "2026-03-12", sourceType: "manual-adj", sourceId,
+      lines: [{ accountCode: debit, debit: "456.00", credit: "0.00" },
+        { accountCode: "2010", debit: "0.00", credit: "456.00" }] } });
+    const pay = await as(s.hr, "POST", "/v1/ledger/journal-drafts",
+      entry("sum-pay", "5010"));
+    const plain = await as(s.hr, "POST", "/v1/ledger/journal-drafts",
+      entry("sum-plain", "6120"));
+    const inbox = await as(s.manager, "GET", "/v1/approvals/inbox");
+    const task = (id: string) => inbox.body.items.find(
+      (t: { approvalId: string }) => t.approvalId === id);
+    expect(task(pay.body.approvalId).summary.total).toBeNull();
+    expect(task(plain.body.approvalId).summary.total).not.toBeNull();
+    expect(JSON.stringify(task(pay.body.approvalId))).not.toContain("456");
+    await decide(s.manager, pay.body.approvalId);
+    await decide(s.manager, plain.body.approvalId);
+  });
+
   it("a close needs a second holder, and the move runs on approval",
     async () => {
       const r = await as(s.owner, "POST", "/v1/ledger/period-close-requests",

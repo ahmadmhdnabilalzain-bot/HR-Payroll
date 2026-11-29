@@ -154,14 +154,30 @@ export async function postDraft(tx: Db, p: Principal, s: Stamp, id: string,
   return posted;
 }
 
-/** Does this stored draft reverse a journal that carries pay? */
-export async function reversesPay(tx: Db, companyId: string,
-  d: Pick<DraftRow, "entry">): Promise<boolean> {
-  const c = d.entry as { kind?: string; journalId?: string };
-  if (c.kind !== "reversal" || c.journalId === undefined) return false;
+/**
+ * Does this stored draft carry pay: a reversal of a journal with a
+ * pay-confidential line, or an entry with a line on a pay-confidential
+ * account? Its approver then sees no total (the viewer's grant is not
+ * known when the summary is stored, so the safe side wins).
+ */
+export async function touchesPay(tx: Db, companyId: string,
+  d: Pick<DraftRow, "entry" | "entity_id">): Promise<boolean> {
+  const c = d.entry as { kind?: string; journalId?: string;
+    journal?: { lines?: { accountCode: string }[] } };
+  if (c.kind === "reversal") {
+    if (c.journalId === undefined) return false;
+    const [r] = await tx.query(
+      `SELECT 1 FROM journal_lines WHERE company_id = $1
+         AND journal_id = $2 AND account_class = 'pay-confidential'
+       LIMIT 1`, [companyId, c.journalId]);
+    return r !== undefined;
+  }
+  const codes = (c.journal?.lines ?? []).map((l) => l.accountCode);
+  if (codes.length === 0) return false;
   const [r] = await tx.query(
-    `SELECT 1 FROM journal_lines WHERE company_id = $1
-       AND journal_id = $2 AND account_class = 'pay-confidential' LIMIT 1`,
-    [companyId, c.journalId]);
+    `SELECT 1 FROM ledger_accounts WHERE company_id = $1
+       AND entity_id = $2 AND code = ANY($3::text[])
+       AND class = 'pay-confidential' LIMIT 1`,
+    [companyId, d.entity_id, codes]);
   return r !== undefined;
 }
