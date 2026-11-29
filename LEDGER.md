@@ -2263,3 +2263,36 @@ One edit in the shared helper covers every file that uses it.
 template database plus one live clone and the Node baseline. Files that
 call `openPglite` directly (`migrate.test.ts`, `migration-1800.test.ts`,
 `tenant-migrations.test.ts`) were not changed.
+
+**Left-behind PostgreSQL clusters (coordinator finding).** A run killed
+by the OOM killer cannot stop the throwaway real-PostgreSQL cluster that
+`tests/global-pg.ts` starts; 25 such clusters (162 processes, some 6
+hours old) had piled up in `/tmp/payroll-pg-*`. Changes: (1) the global
+setup writes `owner.pid` in its cluster directory and, before starting
+a new cluster, stops (`pg_ctl -m immediate`) and removes any
+`payroll-pg-*` directory older than 30 minutes whose owner process is
+gone (a directory with no `owner.pid`, from before this change, counts
+as ownerless); a live owner is never touched. Checked with a fake stale
+directory (removed) and one owned by a live pid (kept). (2) The
+teardown retries with an immediate stop if the fast stop fails, and
+always removes the directory. (3) Each cluster starts with
+`shared_buffers=16MB` and `max_wal_size=64MB`. A connection cap below
+the default is not possible: with `max_connections=40`, 52 real-PG
+tests failed ("remaining connection slots are reserved"), because those
+files open pools per test and do not end them; it is set to 100 (the
+PostgreSQL default), which passes. That per-test pool leak is a real but
+separate residual.
+
+Cluster memory (idle cluster after six small queries, summed resident
+size over its 6 processes, which counts shared pages once per process):
+62 MB default, 55 MB with the caps. So a stray cluster is cheap; the
+162 processes were not the main cause of the kills, which were the
+pglite clones above (about 275 MB each, 38 per file). They do add up
+to roughly 1.5 GB over 25 clusters, so the sweep is still worth having.
+
+**Full API suite after both changes (`--maxWorkers=2`).** 216 of 216
+files passed, 1731 tests passed, 50 skipped (the earlier 3 failures were
+double closes in files that already close their own clones; `close()`
+is now idempotent). The three real-PG files were rerun after the cluster
+change: 100 of 100 passed. Not run: the full suite again after the
+cluster-setup edit.

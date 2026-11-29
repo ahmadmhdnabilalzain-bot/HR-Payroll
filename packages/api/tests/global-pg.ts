@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
-import { chownSync, existsSync, mkdtempSync, readdirSync, rmSync } from
-  "node:fs";
+import { chownSync, existsSync, mkdtempSync, readdirSync, readFileSync,
+  rmSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -35,6 +35,48 @@ function freePort(): Promise<number> {
   });
 }
 
+const STALE_MS = 30 * 60_000;
+
+function alive(pid: number): boolean {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (e) {
+    return (e as NodeJS.ErrnoException).code === "EPERM";
+  }
+}
+
+/**
+ * A run killed by the out-of-memory killer cannot stop its cluster.
+ * Before starting a new one, stop and remove every payroll-pg-*
+ * cluster older than 30 minutes whose owning test process (the pid in
+ * `owner.pid`, absent for clusters from before this file wrote one) is
+ * gone. A live owner is never touched.
+ */
+function sweepStale(
+  run: (cmd: string, args: string[]) => Buffer, bin: string): void {
+  for (const name of readdirSync(tmpdir())) {
+    if (!name.startsWith("payroll-pg-")) continue;
+    const dir = join(tmpdir(), name);
+    try {
+      if (Date.now() - statSync(dir).mtimeMs < STALE_MS) continue;
+      const ownerFile = join(dir, "owner.pid");
+      const owner = existsSync(ownerFile)
+        ? Number(readFileSync(ownerFile, "utf8")) : 0;
+      if (owner > 0 && alive(owner)) continue;
+      try {
+        run(join(bin, "pg_ctl"),
+          ["-D", join(dir, "data"), "-m", "immediate", "stop"]);
+      } catch {
+        // Already down, or not ours to stop: remove the directory.
+      }
+      rmSync(dir, { recursive: true, force: true });
+    } catch {
+      // Another run is sweeping the same directory; leave it.
+    }
+  }
+}
+
 function runner(asRoot: boolean) {
   return (cmd: string, args: string[]) => execFileSync(
     asRoot ? "runuser" : cmd,
@@ -52,8 +94,10 @@ export default async function setup(): Promise<(() => void) | void> {
     return;
   }
   const asRoot = process.getuid?.() === 0;
-  const dir = mkdtempSync(join(tmpdir(), "payroll-pg-"));
   const run = runner(asRoot);
+  sweepStale(run, bin);
+  const dir = mkdtempSync(join(tmpdir(), "payroll-pg-"));
+  writeFileSync(join(dir, "owner.pid"), String(process.pid));
   const data = join(dir, "data");
   try {
     if (asRoot) {
@@ -66,7 +110,8 @@ export default async function setup(): Promise<(() => void) | void> {
       "--no-sync"]);
     run(join(bin, "pg_ctl"), ["-D", data, "-w", "-l", join(dir, "log"),
       "-o", `-p ${port} -k ${dir} -c listen_addresses=127.0.0.1 ` +
-        "-c fsync=off", "start"]);
+        "-c fsync=off -c max_connections=100 -c shared_buffers=16MB " +
+        "-c max_wal_size=64MB", "start"]);
     process.env.DATABASE_URL = `postgres://postgres@127.0.0.1:${port}/postgres`;
   } catch (e) {
     console.log(`real PostgreSQL tests skipped: ${(e as Error).message
@@ -77,6 +122,8 @@ export default async function setup(): Promise<(() => void) | void> {
   return () => {
     try {
       run(join(bin, "pg_ctl"), ["-D", data, "-m", "fast", "stop"]);
+    } catch {
+      run(join(bin, "pg_ctl"), ["-D", data, "-m", "immediate", "stop"]);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

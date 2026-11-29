@@ -13,12 +13,22 @@ async function migratedTemplate(): Promise<Db> {
 }
 
 /**
+ * Make `close()` safe to call twice: several files already close their
+ * clones in an `afterEach` of their own.
+ */
+function closeOnce(db: Db): Db {
+  const close = db.close.bind(db);
+  let closed: Promise<void> | null = null;
+  return Object.assign(db, { close: () => (closed ??= close()) });
+}
+
+/**
  * Close a clone when the test that opened it finishes. Each pglite
- * clone is its own WASM PostgreSQL (hundreds of MB resident), and
- * nothing closed them, so a per-test `beforeEach` open grew a worker
- * by one instance per test until the OOM killer ended it. A clone
- * opened outside a test (a `beforeAll`) has no test to hang on to and
- * stays open for its file.
+ * clone is its own WASM PostgreSQL (about 275 MB resident), and most
+ * files never closed theirs, so a per-test `beforeEach` open grew a
+ * worker by one instance per test until the OOM killer ended it. A
+ * clone opened outside a test (a `beforeAll`) has no test to hang on
+ * to and stays open for its file.
  */
 function closeWithTest(db: Db): void {
   try {
@@ -33,7 +43,7 @@ function closeWithTest(db: Db): void {
 /** A fresh pglite database with every migration applied. */
 export async function createTestDb(): Promise<Db> {
   template ??= migratedTemplate();
-  const db = await clonePglite(await template);
+  const db = closeOnce(await clonePglite(await template));
   closeWithTest(db);
   return db;
 }
