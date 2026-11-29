@@ -8,7 +8,7 @@ import { formatNumber } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { toCsv as csvOf, type Cell } from "../../lib/csv";
 import { downloadText } from "../../lib/download";
-import { DownloadPdf, reportPdf, type PdfDoc } from "../../pdf";
+import { DownloadPdf, PrintPdf, reportPdf, type PdfDoc } from "../../pdf";
 import { amountsHidden, maskMoney, useMaskText } from "../mask";
 import { Money } from "../Money";
 import { rowClick } from "../rowClick";
@@ -177,8 +177,8 @@ export function ReportPage(p: {
             <span className={s.reportActs}>
               <DownloadPdf doc={pdfDoc} menu={false}
                 filename={p.csvName.replace(/\.csv$/, ".pdf")} />
-              <button type="button" className={`${b.btn} ${b.quiet}`}
-                onClick={() => print()}>{t("tpl.print")}</button>
+              <PrintPdf doc={pdfDoc}
+                filename={p.csvName.replace(/\.csv$/, ".pdf")} />
               <button type="button" className={`${b.btn} ${b.quiet}`}
                 onClick={() => void shareReport(p.title).then((r) => {
                   if (r === "copied") toast.show(t("tpl.linkCopied"));

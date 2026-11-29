@@ -3,12 +3,26 @@ import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
 import { FilterList, PageHead } from "../../ui/templates";
-import { PackBody } from "./Pack";
+import { DownloadPdf } from "../../pdf";
+import { PackBody, packPdf } from "./Pack";
 import { RemediesList } from "./Remedies";
+import type { AuditData } from "./data";
+import { useLivePack } from "./live";
 import { useAuditData } from "./load";
 import s from "./audit.module.css";
 
 type View = { page: string; month: string };
+
+/** The month's evidence as an official PDF (the auditor's copy). */
+function PackDownload(p: { pack: AuditData["packs"][string];
+  month: string }) {
+  const live = useLivePack(p.pack, p.month);
+  return (
+    <div className={s.gate}>
+      <DownloadPdf menu={false} doc={() => packPdf(live)} />
+    </div>
+  );
+}
 
 /**
  * The auditor's view, as a preview. The demo has no auditor sign-in,
@@ -91,6 +105,7 @@ export function Room() {
                   </li>
                 ))}
               </ul>
+              <PackDownload pack={d.packs[at.month]!} month={at.month} />
               <PackBody pack={d.packs[at.month]!} month={at.month} />
             </>
           )}
@@ -99,6 +114,12 @@ export function Room() {
             <FilterList title="Audit trail"
               lede="Every action, oldest first, with its fingerprint."
               rows={d.trail} rowKey={(r) => r.id}
+              pdf={(shown) => ({ kind: "list", title: "Audit trail",
+                subtitle: `Read only. Opened by ${g.name}, ${g.firm}.`,
+                landscape: true, sections: [{ table: {
+                  columns: ["What happened", "Who", "When"],
+                  rows: shown.map((r) => [r.summary, r.who, r.when]),
+                  align: ["start", "start", "end"] } }] })}
               searchText={(r) => `${r.who} ${r.action} ${r.summary}`}
               columns={[{ key: "w", label: "What happened", render: (r) =>
                 r.summary }, { key: "u", label: "Who", render: (r) => r.who },

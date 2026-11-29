@@ -16,7 +16,9 @@ import {
   maySeePay,
   templateById,
 } from "./model";
-import { ChainSteps, LetterView } from "./parts";
+import { DownloadPdf } from "../pdf";
+import { letterDocPdf } from "../pdf/letter";
+import { ChainSteps, LetterView, type LetterDoc } from "./parts";
 import s from "./asks.module.css";
 
 const LIST = hrefOf("me", "ask");
@@ -52,6 +54,10 @@ export function AskForm(p: { templateId: string }) {
     toast.show(`Sent to ${chain.steps[0]!.name}.`);
     navigate("me", "ask", `ask-${state.nextAsk}`);
   };
+  const preview: LetterDoc = { name: tpl.name, body: tpl.body,
+    letterhead: tpl.letterhead, showsPay: tpl.showsPay,
+    employeeId: me, choices, addressee, on: data.signing.asOf,
+    chain: chain.steps, signed: [], draft: true };
   const facts: [string, string][] = [["Name", r.name],
     ["Employee number", r.number], ["Job title", r.jobTitle],
     ["Grade", r.grade], ["Joined", r.joiningDate],
@@ -107,10 +113,11 @@ export function AskForm(p: { templateId: string }) {
         </div>
         {tpl.signing !== "access" ? (
           <section aria-label="Preview">
-            <LetterView doc={{ name: tpl.name, body: tpl.body,
-              letterhead: tpl.letterhead, showsPay: tpl.showsPay,
-              employeeId: me, choices, addressee, on: data.signing.asOf,
-              chain: chain.steps, signed: [], draft: true }} />
+            <LetterView doc={preview} />
+            <div className={s.actions}>
+              <DownloadPdf menu={false} label="Download preview PDF"
+                doc={() => letterDocPdf(data, state.role, preview)} />
+            </div>
           </section>
         ) : (
           <section aria-label="Summary" className={s.form}>

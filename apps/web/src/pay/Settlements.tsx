@@ -31,7 +31,7 @@ import s from "./pay.module.css";
 import type { SettlementView } from "./types";
 import { signTab } from "../people/esign/Sign";
 import { useLocale } from "../i18n/LocaleProvider";
-import { DownloadPdf, type PdfCell, type PdfDoc } from "../pdf";
+import { DownloadPdf, PrintPdf, type PdfCell, type PdfDoc } from "../pdf";
 import { explainSections } from "../pdf/explain";
 import { explainWords } from "../pdf/words";
 
@@ -134,6 +134,24 @@ function Statement(p: { x: SettlementView }) {
       : dispatch({ type: "dues-set", employeeId: x.employeeId,
         dues: previous }));
   };
+  const statement = (): PdfDoc => ({ kind: "statement",
+    title: `Final settlement statement: ${x.name}`,
+    subtitle: `Last working day ${x.lastDay}. Pay by ${x.due}. ` +
+      "Paid on its own, outside the salary file.",
+    sections: [{ kvs: [
+      ["End-of-service gratuity", { fils: x.gratuity }],
+      [`Unused annual leave (${x.unusedLeave}, at basic salary)`,
+        { fils: x.leavePay }],
+      ...(dues === undefined ? [] : [[`Other dues: ${
+        dues.reason}`, { fils: dues.amount }] as Kv]),
+      ...x.notComputed.filter((n) => dues === undefined ||
+        !/other dues/i.test(n)).map((n): Kv => [n.charAt(0)
+        .toUpperCase() + n.slice(1), "Not worked out"]),
+      [settlementLabel(state, x.employeeId), { fils: total }]],
+    paragraphs: [dues === undefined ? SETTLEMENT_NOTE
+      : "Other dues added by HR are in the total."] },
+    ...(ex === undefined ? [] : [{ heading: "How the gratuity " +
+      "is worked out" }, ...explainSections(ex, explainWords(t))])] });
   return (
     <>
       <RecordTabs title={x.name}
@@ -144,28 +162,9 @@ function Statement(p: { x: SettlementView }) {
         tab={tab} onTab={setTab}
         actions={(
           <>
-            <button type="button" className={`${b.btn} ${b.quiet}`}
-              onClick={() => print()}>Print</button>
+            <PrintPdf doc={statement} />
             <DownloadPdf menu={false} label="Download statement PDF"
-              doc={(): PdfDoc => ({ kind: "statement",
-                title: `Final settlement statement: ${x.name}`,
-                subtitle: `Last working day ${x.lastDay}. Pay by ${x.due}. ` +
-                  "Paid on its own, outside the salary file.",
-                sections: [{ kvs: [
-                  ["End-of-service gratuity", { fils: x.gratuity }],
-                  [`Unused annual leave (${x.unusedLeave}, at basic salary)`,
-                    { fils: x.leavePay }],
-                  ...(dues === undefined ? [] : [[`Other dues: ${
-                    dues.reason}`, { fils: dues.amount }] as Kv]),
-                  ...x.notComputed.filter((n) => dues === undefined ||
-                    !/other dues/i.test(n)).map((n): Kv => [n.charAt(0)
-                    .toUpperCase() + n.slice(1), "Not worked out"]),
-                  [settlementLabel(state, x.employeeId), { fils: total }]],
-                paragraphs: [dues === undefined ? SETTLEMENT_NOTE
-                  : "Other dues added by HR are in the total."] },
-                ...(ex === undefined ? [] : [{ heading: "How the gratuity " +
-                  "is worked out" }, ...explainSections(ex,
-                  explainWords(t))])] })} />
+              doc={statement} />
             {isHr && sent === undefined && (
               <button type="button" className={`${b.btn} ${b.secondary}`}
                 onClick={() => setDuesOpen(true)}>

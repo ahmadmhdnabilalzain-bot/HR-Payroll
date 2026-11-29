@@ -343,9 +343,13 @@ usePdfDoc(doc: PdfDoc): PdfDoc   // hideAmounts OR the viewer's rule
    inspection pack, payslip, every "why this number", letters, verification,
    e-sign, salary file, settlement, bonus, commission, hiring budget and org
    chart.
-3. Monday: anomaly checks and the error-remedy record (git stash on pdf1),
-   templates, Ask and the auditor's view. bb1's `LetterDoc` still needs
-   mapping to `PdfDoc`.
+3. Done (29 Nov): anomaly checks, error-remedy sheets, letters from the
+   request catalogue (`pdf/letter.ts`, `LetterDoc` to `PdfDoc`), request
+   records (`pdf/ask.ts`), template previews, report templates and the
+   auditor's view. One letterhead lives in `pdf/letterhead.ts`.
+   **Print and Download are the same PDF**: use `<PrintPdf>` (opens the
+   file in a tab); never call `print()` on a screen (a unit test fails
+   if a component outside `src/pdf/` does).
 4. e2e: pdf.spec and fix4 pass. explain-figures (exec dashboard), leak-scan
    for the GM on dashboard-exec, and an exit-files axe timeout still fail.
    They look like d3e's dashboard changes or load, but none of the three has

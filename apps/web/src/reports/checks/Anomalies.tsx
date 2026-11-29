@@ -8,6 +8,7 @@ import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useMaskText } from "../../ui/mask";
 import { Money } from "../../ui/Money";
+import { anomalyPdf } from "../../pdf/checks";
 import { useToast } from "../../ui/Toast";
 import { FilterList, RowDecision } from "../../ui/templates";
 import s from "./checks.module.css";
@@ -62,6 +63,11 @@ export function AnomaliesScreen() {
           "rules with sample thresholds. Each finding is a question for " +
           "a person; marking it changes no pay."}
         rows={rows} rowKey={(r) => r.id}
+        pdf={(shown) => anomalyPdf(report, shown.map((r) => ({
+          finding: r, status: statusOf(r), markedText: r.note === null
+            ? null : `${r.name}: marked ${r.note.mark === "reviewed"
+              ? "reviewed" : "as expected"} by ${who(r.note.by)} on ${
+              formatDate(r.note.on, lang)}.` })))}
         searchText={(r) => `${r.name} ${r.departmentText} ${r.ruleLabel} ` +
           r.what}
         rowHref={(r) => hrefOf("people", r.employeeId)}

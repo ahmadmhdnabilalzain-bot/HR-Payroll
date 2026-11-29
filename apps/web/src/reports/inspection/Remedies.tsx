@@ -5,6 +5,7 @@ import { useAuditData } from "./load";
 import type { AuditData } from "./data";
 import { useLiveRemedies } from "./live";
 import { useMaskText } from "../../ui/mask";
+import { remediesPdf } from "../../pdf/checks";
 
 type Row = AuditData["remedies"][number];
 
@@ -18,6 +19,7 @@ export function RemediesList(p: { d: AuditData }) {
       lede={`Each payroll error, who found it, how it is put right and ` +
         `which run pays it. ${mask(d.remedyNote)}`}
       rows={rows} rowKey={(r) => r.id}
+      pdf={(shown) => remediesPdf(shown, d.remedyNote)}
       searchText={(r) => `${r.personName} ${r.what} ${r.foundBy} ${r.source}`}
       segments={[{ id: "all", label: "All", match: () => true },
         { id: "fixed", label: "Corrections", match: (r) =>

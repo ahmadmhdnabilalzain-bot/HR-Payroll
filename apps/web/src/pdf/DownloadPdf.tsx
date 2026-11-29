@@ -5,7 +5,7 @@ import b from "../ui/button.module.css";
 import { amountsHidden } from "../ui/mask";
 import { MoreMenu } from "../ui/templates/Menu";
 import { shareReport } from "../ui/templates/reportPdf";
-import { downloadPdf } from "./make";
+import { downloadPdf, printPdf } from "./make";
 import type { PdfDoc } from "./types";
 import s from "./pdf.module.css";
 
@@ -29,7 +29,9 @@ export function usePdfDoc(doc: PdfDoc): PdfDoc {
  * the click; the writer loads then too.
  */
 export function DownloadPdf(p: { doc: PdfDoc | (() => PdfDoc);
-  filename?: string; menu?: boolean; label?: string }) {
+  filename?: string; menu?: boolean; label?: string;
+  /** Runs on the tap, before the file is made (an audit entry). */
+  onRun?: () => void }) {
   const { t } = useLocale();
   const state = useOptionalDemo()?.state;
   const [busy, setBusy] = useState(false);
@@ -37,6 +39,7 @@ export function DownloadPdf(p: { doc: PdfDoc | (() => PdfDoc);
   const run = async (): Promise<void> => {
     if (busy) return;
     setBusy(true);
+    p.onRun?.();
     try {
       const doc = typeof p.doc === "function" ? p.doc() : p.doc;
       await downloadPdf(withViewer(doc, state), p.filename);
@@ -58,10 +61,44 @@ export function DownloadPdf(p: { doc: PdfDoc | (() => PdfDoc);
       </button>
       {p.menu !== false && (
         <MoreMenu label={t("tpl.pdfMenu")} items={[
-          { label: t("tpl.print"), onSelect: () => print() },
+          { label: t("tpl.print"), onSelect: () => {
+            const doc = typeof p.doc === "function" ? p.doc() : p.doc;
+            void printPdf(withViewer(doc, state), p.filename);
+          } },
           { label: t("tpl.share"), onSelect: () => { void share(); } }]} />
       )}
       {said !== "" && <span className={s.said} role="status">{said}</span>}
     </span>
+  );
+}
+
+/**
+ * "Print": the same official PDF as the download, opened in a tab so
+ * the viewer's print is one click. Never the browser's print sheet of
+ * the screen. Same masking as the download.
+ */
+export function PrintPdf(p: { doc: PdfDoc | (() => PdfDoc);
+  filename?: string; label?: string; className?: string;
+  onRun?: () => void }) {
+  const { t } = useLocale();
+  const state = useOptionalDemo()?.state;
+  const [busy, setBusy] = useState(false);
+  const run = async (): Promise<void> => {
+    if (busy) return;
+    setBusy(true);
+    p.onRun?.();
+    try {
+      const doc = typeof p.doc === "function" ? p.doc() : p.doc;
+      await printPdf(withViewer(doc, state), p.filename);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <button type="button" aria-busy={busy}
+      className={p.className ?? `${b.btn} ${b.quiet} ${s.btn}`}
+      onClick={() => { void run(); }}>
+      {p.label ?? t("tpl.print")}
+    </button>
   );
 }
