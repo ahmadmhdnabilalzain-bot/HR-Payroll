@@ -4353,3 +4353,10 @@ system, and the mapping is how our accounts meet theirs.
   Playwright: `ledger-export.spec.ts` in the `ledger` shard.
 - Later, per client (24by): named connectors once a client names its
   system; direct bank payment per bank.
+- Verified 29 Nov: `pnpm lines`, `pnpm typecheck`, `pnpm lines:test` (27);
+  engine `ledger-export` (19); 21 web unit files (250 tests: registry,
+  gexport rules and words, i18n, Arabic parity and audit, boundaries,
+  audit coverage, masks, routes, seats, setup); `leak-routes` lists
+  regenerated; Playwright `ledger` shard, desktop (4 passed, with the new
+  walk). NOT run: the other shards, the phone project, `leak-scan`
+  against a build, Safari, the full unit suite in one pass.
