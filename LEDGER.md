@@ -1691,3 +1691,42 @@ an `li`); keyboard Enter and Space still act when the item has focus.
 The old `no-dead-bell`, `no-dead-home` and `no-dead-dashboards` specs
 switch role through the removed "Viewing as" menu and time out for four
 roles; the bell is now covered for all five in the new spec.
+
+### 24u. First client named; theme, Arabic and letterhead rulings (owner, 29 Nov)
+
+The first client is El Nilein Bank (public site nileinuae.com). Rulings:
+
+- **Theme stays ours.** No brand colour in the app screens. How a client
+  version is made later is open; the rule is one codebase with a client
+  pack per tenant (24m), never a code copy. Theme becomes a pack setting
+  when the owner asks for it.
+- **Letterhead only.** The client's logo and letterhead are used on the
+  PDF and downloads (so a demo print shows their paper), never on the app
+  screens. Use only details from their public site; invent no licence
+  number or address. Every PDF carrying their logo shows a visible "Demo,
+  sample data" mark. Add El Nilein as a new pack on the bank layer;
+  Zarqan is not renamed (goldens and headline tests depend on it).
+  Logo bytes are not committed until the repository is confirmed private.
+- **Arabic is to be built and unhidden.** This supersedes "Arabic stays
+  hidden until native review". No human reviewer: the owner trusts the
+  build, and the residual risk is owner-accepted (as 24t). Arabic is never
+  labelled "reviewed". The advisor set the method: glossary from official
+  Arabic texts with sources (sign off / book / decline fixed there);
+  mechanical tests (key and placeholder parity, no English leaking, the
+  forbidden-wording scans extended to Arabic); blind back-translation by a
+  fresh agent; RTL checks in a real browser with bidi isolation of
+  amounts, IBANs and dates and one numeral convention; PDFs stay English
+  until Arabic shaping and embedding is proven in the letterhead code;
+  letter templates are not auto-marked reviewed. Sequence: green English
+  baseline first (full e2e on a quiet machine), then the glossary and
+  parity audit, then translations after the seed, ideas and WPS branches
+  merge, then the language switch.
+- **GitHub tools allowed.** The owner permits installing helpful GitHub
+  tools (free, no sign-in); each is checked first: repo exists, updated in
+  six months, licence, contents read.
+- **Extras for the bank demo** (salary cards, salary transfer, anything
+  quick from their site): Claude proposes a list after the test pass; the
+  owner approves or declines. Build none before.
+- **Plan:** merge running agents, test scenarios end to end, then the UI
+  pass, then a full advisor review and its fixes. Target about five to six
+  hours.
