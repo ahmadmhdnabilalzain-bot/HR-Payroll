@@ -12,6 +12,7 @@
 - "title only" = the help-centre article title is visible but the article body was not opened. Titles prove a documented capability exists; they do not show depth.
 - "not found" = looked for it on the pages read; nothing seen. It is not proof the vendor lacks it.
 - No feature in this document comes from a search snippet alone. Where a search snippet pointed me to a page, I scraped the page. (Snippet-only items: none listed.)
+- Verification pass: key sentences (Keka UAE page, Bayzat payroll page, ZenHR UAE page, Lulu help articles, Paylite WPS page, Keka payroll-processing section) were re-pulled with the extractor in verbatim mode or as raw markdown and match the quotes given. Not yet re-pulled verbatim: Bayzat hr-software bank sentence, Bayzat payroll-processing MOL sentence, ZenHR DoPay line, Paylite home-page "EIF" line, Yomly payroll quotes.
 - Page content from the web was treated as data. No page tried to instruct the agent.
 
 URL keys are given at the top of each vendor section. A key like `[B-pay]` expands to the URL in that list.
@@ -22,17 +23,17 @@ Feature counts below are the number of bullet lines in each vendor's section (a 
 
 | Vendor | Feature bullets | Main source depth |
 |---|---|---|
-| Bayzat | 101 positive (108 bullets incl. not-found notes) | 33 product pages, 17 help-centre index pages (titles) |
-| ZenHR | 66 positive (73 bullets incl. not-found notes) | 7 module pages, UAE page, AI page, marketplace page |
-| Paylite | 50 positive (57 bullets incl. not-found notes) | 10 pages (home, 6 platform pages, UAE hr-software page, 2 blog pages) |
+| Bayzat | 104 positive (111 bullets incl. not-found notes) | 33 product pages, 17 help-centre index pages, 8 help articles read (Lulu x5, payment solution, MyPay, 2025 release list) |
+| ZenHR | 75 positive (81 bullets incl. not-found notes) | 7 module pages, UAE page, AI page, marketplace page, release-notes blog, help-centre home |
+| Paylite | 54 positive (61 bullets incl. not-found notes) | 12 pages (home, 6 platform pages, UAE hr-software page, WPS page, GP integration, 2 blog pages) |
 | Yomly | 41 positive (49 bullets incl. not-found notes) | 9 product pages, help-centre Help and Release-notes indexes |
-| Keka | 66 positive (69 bullets incl. not-found notes) | UAE pages, global pages, help-centre section indexes |
+| Keka | 66 positive (70 bullets incl. not-found notes) | UAE pages, global pages, help-centre section indexes |
 | GulfHR | 26 positive (33 bullets incl. not-found notes) | single-page marketing site, plus 2 thin review-site listings |
 
 Features that stand out as possibly absent from a typical UAE HR/payroll product (to check against MubinFlow's list, not yet checked):
 
-1. Payment rails from payroll: Bayzat "Bayzat Payment Solution" (AED global account, top-up, whitelisting) with Lulu Exchange, Transfermate and SAB payroll processing articles; ZenHR marketplace "DoPay" (pay into accounts and cards, including people without a bank account, with earned-wage access); Paylite "multi-bank payroll transfers"; Bayzat cross-border "host-to-host direct payments".
-2. Corporate cards (Bayzat): virtual and physical Mastercard with limits and recovery of out-of-policy spend through payroll.
+1. Salary payment rails from payroll (the closest match to "pay salaries directly from payroll, connected to the bank"): Bayzat payroll through Lulu Exchange (read in full): wire/cash/cheque funding, an MPN reference, "Confirm Funds Released", payment status on a Transactions page, same-day release before 12:00, payout as cash, direct bank account or a FAB "MyPay card" salary card. Also Bayzat Transfermate global payroll (titles) and Bayzat Payment Solution (vendor payments, two global AED and USD accounts). ZenHR marketplace "DoPay" (pay into accounts and cards, including people without a bank account, with earned-wage access). Paylite "multi-bank payroll transfers" but file-based only. Keka and Yomly: files only (Yomly's managed service "manages salary transfers").
+2. Corporate cards (Bayzat): virtual and physical Mastercard with limits and recovery of out-of-policy spend through payroll. Digital signage for office screens (ZenHR "ZenTV", title only). Microsoft GP posting of salary and provisions (Paylite).
 3. Emiratisation reporting and visa/permit expiry (Keka UAE page): "reports live Emiratization ratios to MOHRE against your quota targets."
 4. DEWS (DIFC) contributions and GCC social insurance (Keka help centre, title only).
 5. Messaging-channel self-service (Paylite "WhatsApp ESS").
@@ -49,7 +50,7 @@ Features that stand out as possibly absent from a typical UAE HR/payroll product
 Retrieved 2026-11-29. Real depth, wide product (HR, payroll, finance, insurance, AI).
 
 URL keys (all Tier 1 unless noted):
-`[B-home]` https://www.bayzat.com/ , `[B-feat]` /features , `[B-pay]` /payroll , `[B-pp]` /payroll-processing , `[B-hr]` /hr-software , `[B-rec]` /employee-records , `[B-leave]` /time-off , `[B-att]` /attendance , `[B-shift]` /shift-scheduler , `[B-onb]` /onboarding-offboarding , `[B-ess]` /employee-self-service , `[B-ats]` /applicant-tracking-system , `[B-perf]` /performance-management , `[B-surv]` /employee-survey , `[B-exp]` /work-expenses , `[B-ap]` /accounts-payable , `[B-card]` /corporate-cards , `[B-xb]` /cross-border-payments , `[B-ben]` /employee-benefits , `[B-ins]` /health-insurance , `[B-wf]` /workflows , `[B-int]` /integrations , `[B-ai-a]` /ai-assistant , `[B-ai-r]` /ai-reporting , `[B-ai-k]` /ai-knowledge-hub , `[B-tick]` /employee-ticketing , `[B-task]` /task-manager , `[B-apps]` /bayzat-apps , `[B-lms]` /learning-management-system-software , `[B-org]` /organization-chart-software , `[B-ls]` /leave-salary-report-software , `[B-tax]` /payroll-tax-calculator-software (all on https://www.bayzat.com). Help centre `[B-help]` = https://bayzathelp.zendesk.com/hc/en-gb (category and section index pages; titles only).
+`[B-home]` https://www.bayzat.com/ , `[B-feat]` /features , `[B-pay]` /payroll , `[B-pp]` /payroll-processing , `[B-hr]` /hr-software , `[B-rec]` /employee-records , `[B-leave]` /time-off , `[B-att]` /attendance , `[B-shift]` /shift-scheduler , `[B-onb]` /onboarding-offboarding , `[B-ess]` /employee-self-service , `[B-ats]` /applicant-tracking-system , `[B-perf]` /performance-management , `[B-surv]` /employee-survey , `[B-exp]` /work-expenses , `[B-ap]` /accounts-payable , `[B-card]` /corporate-cards , `[B-xb]` /cross-border-payments , `[B-ben]` /employee-benefits , `[B-ins]` /health-insurance , `[B-wf]` /workflows , `[B-int]` /integrations , `[B-ai-a]` /ai-assistant , `[B-ai-r]` /ai-reporting , `[B-ai-k]` /ai-knowledge-hub , `[B-tick]` /employee-ticketing , `[B-task]` /task-manager , `[B-apps]` /bayzat-apps , `[B-lms]` /learning-management-system-software , `[B-org]` /organization-chart-software , `[B-ls]` /leave-salary-report-software , `[B-tax]` /payroll-tax-calculator-software (all on https://www.bayzat.com). Help centre `[B-help]` = https://bayzathelp.zendesk.com/hc/en-gb (category and section index pages; titles only unless a key below says the article was read). Read in full: `[B-lulu]` = .../sections/14244069610897-Payroll-Processing-with-Lulu-Exchange (index) ; `[B-lulu-wire]` = .../articles/14244450802193-Payroll-Processing-via-Wire-Transfers ; `[B-lulu-faq]` = .../articles/14244508224657-Lulu-Payroll-Processing-FAQs ; `[B-mypay]` = .../articles/14244563639825-MyPay-Card ; `[B-pay-sol]` = .../articles/26245559240081-Bayzat-payment-solution ; `[B-rel25]` = .../articles/33671021000465-Feature-release-2025 (all under https://bayzathelp.zendesk.com/hc/en-gb).
 
 ### Core HR and employee records
 - Digital employee records with centralized secure storage, role-based access, MFA. `[B-rec]`
@@ -102,7 +103,8 @@ URL keys (all Tier 1 unless noted):
 - Over 100 payroll templates plus SIF files. `[B-pay]`
 - Loans: "Employees can easily apply for personal loans directly through Bayzat. Eligibility, requests, and approvals are fully digital, with disbursements and repayments automatically managed through payroll." `[B-pay]`
 - Overtime computed from attendance and synced to payroll. `[B-pay]`
-- Gratuity per UAE law. Quote: "Bayzat calculates gratuity according to UAE Labour Law: 21 days of basic salary per year for the first 5 years, then 30 days per year after." `[B-pay]`
+- Gratuity per UAE law (re-verified verbatim). Quote: "Bayzat calculates gratuity according to UAE Labour Law: 21 days of basic salary per year for the first 5 years, then 30 days per year after." `[B-pay]`
+- Final settlement report: "The final settlement report shows the complete breakdown, ensuring transparency with departing employees and compliance with MOHRE audits." Expat allowances "in their home currency if needed"; "unlimited pay items" (allowances, deductions, overtime, bonuses, reimbursements). `[B-pay]`
 - Final settlement. Quote: "When an employee leaves, Bayzat generates a final settlement automatically—base gratuity, accrued leave payout, outstanding bonuses, and loan deductions." `[B-pay]`
 - Approved work expenses added to salary or paid ahead of the cycle. `[B-pay]`
 - Multi-entity / cost-centre handling; cost distribution across the chart of accounts. `[B-pay]`
@@ -117,12 +119,17 @@ URL keys (all Tier 1 unless noted):
 - SIF generation. Quote: "Once you complete payroll, Bayzat generates a compliant SIF (Salary Information File) in the exact format required by MOHRE and the Central Bank." `[B-pay]`
 - MOL-number check. Quote: "Ensure WPS compliance by verifying MOL numbers in real time. Convert your payroll tables to SIF files and pay employee salaries with a single click." `[B-pp]`
 - Bank connectivity. Quote: "Bayzat connects with banks across the UAE and GCC for direct salary transfers and WPS file submissions." `[B-hr]`
-- Exchange house payroll: Lulu Exchange ("Payroll Processing with Lulu Exchange", "Lulu Payroll Processing for Onshore Trade License", "Lulu Payroll Processing for Free Zone Authorities"). `[B-int]` (name) and `[B-help]` payroll category (titles only)
-- Transfermate global payroll processing; employee "paid via" Transfermate. `[B-int]` `[B-help]` (titles only)
-- Bayzat Payment Solution: whitelisting your bank account, top-up AED Global Bank account, FAQs. `[B-help]` payroll section (titles only)
+- Exchange-house payroll through Lulu Exchange (article bodies read). Bayzat help section "Payroll Processing with Lulu Exchange" has articles: Documentation for Lulu payroll processing; Upload trade license for payroll processing; Payroll Processing via Cash Deposit; via Check Deposit; via Wire Transfers; Lulu Payroll Processing FAQs; MyPay Card. `[B-lulu]`
+  - Wire flow quote: "Make the wire transfer of funds for the total amount to be paid. An MPN number (reference ID) will be generated and visible on the platform." Then: "click on Confirm Funds Released", enter the Transaction ID from the bank statement as proof of payment. `[B-lulu-wire]`
+  - Payment status quote: "You can view your payment status on the Transactions page and you will be notified when salaries are processed." Cut-off: "Salaries will be released the same day if funds appear in Lulu bank account before 12:00 pm." `[B-lulu-wire]`
+  - Three payout channels quote: "Cash payout" (employee collects at a Lulu branch with Emirates ID), "Direct bank account", and "MyPay card (issued by First Abu Dhabi Bank)". `[B-lulu-faq]` This covers exchange houses, salary cards and payment status tracking in one product.
+  - Registers employees "without labor card details"; one transaction can pay several trade licences if registered as a group; onshore and free-zone variants. `[B-lulu-faq]`
+  - Pricing detail (free for 12 months for new Lulu customers, then capped at AED 5 per employee) is in the article; recorded here only as evidence the flow is a commercial partner product, not a pricing claim.
+- Transfermate global payroll: help section "Transfermate" ("Global payroll processing via Transfermate"); help article "Updating employee 'paid via' as Transfermate". `[B-help]` payroll category (titles only)
+- Bayzat Payment Solution (read). The article describes it as accounts-payable payments, enabled by Transfermate. Quote: "This solution allows you to process payments directly from the platform." Key features as listed: pay vendor invoices from the platform, automated tracking and approval workflows, "Multi-Factor Authentication", "minimal flat fees and better exchange rates", "rapid settlement". Quote: "Once onboarded, Bayzat configures two Global accounts (AED and USD)." Related articles (titles): Whitelisting your Bank account; Top-up AED Global Bank account; payment solution FAQs (body not extracted). `[B-pay-sol]` Correction to an earlier draft: this is vendor payments, not salary transfers by itself.
 - Saudi Awwal Bank (SAB) and Mudad (KSA) payroll sections. `[B-help]` (titles only)
-- Host-to-host direct payments and multi-currency accounts. Quote: "Secure, Host-to-Host Direct Payments" (heading). `[B-xb]`
-- Payment status tracking and reconciliation of salary payments: not found. (The AP page says payment reconciliation phrases are absent; accounting sync mentions "payroll journal entries, reconciliation, and reporting".) `[B-ap]` `[B-pay]`
+- Host-to-host direct payments and multi-currency accounts. Heading quote: "Secure, Host-to-Host Direct Payments". `[B-xb]` (heading only; the page says payroll and vendor payments, mechanics not described)
+- Salary payment status tracking and fund confirmation exist for the Lulu route (above). For bank WPS file submission, payment status and reconciliation: not stated. Payroll accounting sync mentions "payroll journal entries, reconciliation, and reporting" (accounting side). `[B-pay]`
 
 ### Expenses and travel
 - Expense claims with auto-read receipts, customizable approvals, payroll integration. `[B-exp]`
@@ -182,7 +189,8 @@ URL keys (all Tier 1 unless noted):
 - Visa and permit expiry reminders (see records). `[B-hr]`
 - Notice-period enforcement and contracts "that align with Ministry of Labour requirements". `[B-hr]`
 - Visa Application Tracker app (name only). `[B-apps]`
-- Emiratisation: not found. GPSSA: not found. PRO services: not found.
+- PRO services: release-list item "Bayzat PRO & HR Management services" (April 2025; name only, no description read). `[B-rel25]`
+- Emiratisation: not found. GPSSA: not found.
 
 ### Accounting and ERP integrations
 - Xero, QuickBooks, Tally. `[B-int]`
@@ -202,6 +210,7 @@ URL keys (all Tier 1 unless noted):
 
 ### Other
 - Studio apps marketplace list: Learning Management, Leave Salary Report, Probation Form, Violation Management, Events, Organization Chart, Timesheet Billing, Multi-Country Tax Calculators, Workflow Configurator, Client Onboarding, Visa Application Tracker, "Build your own". `[B-apps]`
+- 2025 feature release list (article read, items are names only): January Custom Roles; March Attendance Regularization, AI Reports, Employee Structures; April "Bayzat PRO & HR Management services"; June Leave Encashment; July AI Dashboards; August Custom Employee Tickets; October Facial recognition. `[B-rel25]`
 - Bayzat Partnerships (help category, title only). `[B-help]`
 - Pages not opened: `/bayzat-studio`, `/security`, `/timesheet-billing-software`, `/employee-events-software`, `/individual-health-insurance`, `/car-insurance`, most help articles (bodies).
 
@@ -211,7 +220,7 @@ URL keys (all Tier 1 unless noted):
 
 Retrieved 2026-11-29. Has an explicit UAE page.
 
-URL keys (Tier 1, https://www.zenhr.com): `[Z-home]` /en , `[Z-pay]` /en/modules/payroll , `[Z-att]` /en/modules/attendance-and-time-tracking , `[Z-ess]` /en/modules/employee-self-service , `[Z-emp]` /en/modules/employee-management , `[Z-perf]` /en/modules/performance-and-evaluation , `[Z-rep]` /en/modules/reporting-and-analytics , `[Z-ats]` /en/modules/applicant-tracking-system , `[Z-uae]` /en/hr-software-uae , `[Z-ai]` /en/ai-hr-software , `[Z-mkt]` /en/marketplace-integration .
+URL keys (Tier 1, https://www.zenhr.com unless noted; `[Z-rn]` = https://blog.zenhr.com/en/new-zenhr-features-security-updates-for-2026 (Tier 1 release-note blog); `[Z-rn2]` = https://blog.zenhr.com/en/tag/whats-new-in-zenhr ; `[Z-help]` = https://help.zenhr.com/en/support/home): `[Z-home]` /en , `[Z-pay]` /en/modules/payroll , `[Z-att]` /en/modules/attendance-and-time-tracking , `[Z-ess]` /en/modules/employee-self-service , `[Z-emp]` /en/modules/employee-management , `[Z-perf]` /en/modules/performance-and-evaluation , `[Z-rep]` /en/modules/reporting-and-analytics , `[Z-ats]` /en/modules/applicant-tracking-system , `[Z-uae]` /en/hr-software-uae , `[Z-ai]` /en/ai-hr-software , `[Z-mkt]` /en/marketplace-integration .
 
 ### Core HR and employee records
 - Centralized HR database with lifecycle tracking; custom fields; organizational hierarchy/structure. `[Z-uae]` `[Z-emp]`
@@ -226,6 +235,7 @@ URL keys (Tier 1, https://www.zenhr.com): `[Z-home]` /en , `[Z-pay]` /en/modules
 ### Documents, e-signature and letters
 - HR letter templates with e-signatures and full history. Quote: "HR letters & templates with e-signatures and full history." `[Z-emp]`
 - HR letters and document center in self-service. `[Z-ess]`
+- Release note (1 July 2026): employees request HR letters from "My Requests" on web and mobile, with approval flow (search snippet quoted this; blog post read, title and heading level only). `[Z-rn]`
 
 ### Onboarding and offboarding
 - Customizable new-hire onboarding with tracking and reminders; HR task management and checklists. `[Z-emp]`
@@ -312,6 +322,8 @@ URL keys (Tier 1, https://www.zenhr.com): `[Z-home]` /en , `[Z-pay]` /en/modules
 - "Fully compliant with MOHRE and UAE WPS"; WPS reports "in the format required by MOHRE". `[Z-uae]`
 - Saudization compliance tracking (via Claude connector description). `[Z-mkt]`
 - GOSI (KSA) native; Muqeem. `[Z-mkt]`
+- Gratuity by contract type. Quote: "Accurate end-of-service (gratuity) calculations based on contract type, tenure, and reason for termination." `[Z-uae]`
+- Workweeks and currencies. Quote: "Support for multiple workweeks, holidays, and currencies across free-zone and mainland companies." `[Z-uae]`
 - Emiratisation, GPSSA, labour card, PRO: not found on the UAE page.
 
 ### Accounting and ERP integrations
@@ -319,6 +331,7 @@ URL keys (Tier 1, https://www.zenhr.com): `[Z-home]` /en , `[Z-pay]` /en/modules
 
 ### Security and admin (roles, SSO, audit)
 - User roles and permissions; activity audit trail (timesheet notes); enterprise security. `[Z-emp]` `[Z-ai]`
+- Two-factor authentication recommended; SOC 2 Type II renewal (release-note items, names only). `[Z-rn]`
 - SSO: not found.
 
 ### AI features
@@ -330,7 +343,11 @@ URL keys (Tier 1, https://www.zenhr.com): `[Z-home]` /en , `[Z-pay]` /en/modules
 
 ### Other
 - Ejari (KSA tenancy) integration; Slack integration. `[Z-mkt]`
-- Not opened: ZenHR help centre or release notes (none found), 3 Alexandria use-case pages, `/en/mobile`.
+- ZenTV: "Manage Your Office Screens Directly From ZenHR" (blog post 21 September 2026; title only, post body not opened). This is digital signage and the only item of its kind in this set. `[Z-rn2]`
+- ZenHR x Foodics integration (blog post 6 October 2024; title only). `[Z-rn2]`
+- Release notes (blog post "New ZenHR Features & Security Updates for 2026", items dated 1 July 2026): HR Letters enhancements; Business Travel Management enhancements; Asset Management Permissions; Competency-Based Assessments; Account Security and SOC 2 renewal; two-factor authentication recommended. Item names only. `[Z-rn]`
+- Help centre exists (Freshdesk, https://help.zenhr.com/en/support/home): folders ZenHR, ZenATS, Labor Laws; popular articles: Other Financial Integration; How To Use ZenHR As An Employee - Web; How to Assign User Roles; How To Generate HR Letters?. Titles only. `[Z-help]`
+- Not opened: `/en/mobile`, ZenHR pricing, case studies, FAQs page, help-centre article bodies.
 
 ---
 
@@ -338,7 +355,7 @@ URL keys (Tier 1, https://www.zenhr.com): `[Z-home]` /en , `[Z-pay]` /en/modules
 
 Retrieved 2026-11-29. `paylite.ae` did not resolve (DNS failure); the real site is paylitehr.com.
 
-URL keys (Tier 1, https://www.paylitehr.com): `[P-home]` / , `[P-hr]` /hr-software.html , `[P-pay]` /platform/payroll-hub/ , `[P-core]` /platform/core-hr/ , `[P-ta]` /platform/time-attendance/ , `[P-ess]` /platform/employee-portal/ , `[P-tal]` /platform/talent-management/ , `[P-hire]` /platform/workforce-planning-hiring/ . Tier 3 (blog on vendor site): `[P-let]` /best-hr-letter-management-system/ , `[P-lv]` /best-leave-management-software/ . `/wps.html` was opened but listed no features.
+URL keys (Tier 1, https://www.paylitehr.com): `[P-home]` / , `[P-hr]` /hr-software.html , `[P-pay]` /platform/payroll-hub/ , `[P-core]` /platform/core-hr/ , `[P-ta]` /platform/time-attendance/ , `[P-ess]` /platform/employee-portal/ , `[P-tal]` /platform/talent-management/ , `[P-hire]` /platform/workforce-planning-hiring/ . Tier 3 (blog on vendor site): `[P-let]` /best-hr-letter-management-system/ , `[P-lv]` /best-leave-management-software/ . `[P-wps]` = https://www.paylitehr.com/wps.html (re-read as raw markdown; an earlier extraction wrongly returned no features). GP integration page = https://www.paylitehr.com/gp-integration.html.
 
 ### Core HR and employee records
 - Central employee database; transfers and contracts; salary progression; configurable HR workflows. `[P-hr]`
@@ -380,13 +397,15 @@ URL keys (Tier 1, https://www.paylitehr.com): `[P-home]` / , `[P-hr]` /hr-softwa
 - AI-powered salary reconciliation; payroll anomaly identification. `[P-pay]` `[P-hr]` vendor claim
 - Benefits management; data-driven insights for financial planning. `[P-pay]`
 - Multi-country payroll: UAE, KSA, Qatar (SIF), Kuwait (bank-integrated), Oman (PASI), Bahrain (GOSI), Egypt, Jordan (SSC), Lebanon (NSSF). `[P-home]`
-- Off-cycle, multi-currency: not found.
+- Multi-entity: stated on `/wps.html` ("multi-company, multi-branch, and multi-country payroll"). Off-cycle, multi-currency: not found.
 
 ### UAE payments and WPS (SIF generation, bank connectivity, direct payment from payroll, exchange houses, salary cards, payment status tracking, reconciliation)
 - Quote: "Automated WPS, SIF, and EIF file generation." `[P-home]` (EIF is a file type we have not seen elsewhere in this set.)
 - Quote: "Supports multi-bank payroll transfers." `[P-home]`
 - Quote: "Paylite automatically generates WPS-compliant payroll files, eliminating manual data entry." `[P-pay]`
-- Bank connectivity beyond files, exchange houses, salary cards, status tracking: not found. ("20+ out-of-the-box integrations (ERP, banking, ...)" is a generic claim.) `[P-hr]`
+- Bank connectivity: file-based only. `/wps.html` (read raw) quote: "Paylite HRMS generates WPS-compliant bank transfer files that can be used with approved banking systems for salary processing and employee payments." and "generating bank-compliant salary transfer files after payroll completion". `https://www.paylitehr.com/wps.html`
+- Exchange houses, salary cards, status tracking: not found. ("20+ out-of-the-box integrations (ERP, banking, ...)" is a generic claim.) `[P-hr]`
+- `/wps.html` FAQ also states: multi-company, multi-branch, multi-country payroll; bilingual Arabic and English payslips and reports; calculations for overtime, allowances, deductions, commissions, bonuses, leave salary and end-of-service. (This answers the multi-entity item below.)
 
 ### Expenses and travel
 - Reimbursement requests; air ticket requests; "Expense" referenced only as reimbursement. `[P-ess]` `[P-core]`
@@ -441,7 +460,9 @@ URL keys (Tier 1, https://www.paylitehr.com): `[P-home]` / , `[P-hr]` /hr-softwa
 
 ### Other
 - Multi-country support with per-country compliance (see payroll). `[P-home]`
-- Not opened: 4 additional blog pages, privacy page, any release notes (none found).
+- Microsoft GP integration (read): posting of salary, indemnity and air ticket accruals; data sets listed: regular payroll journal, leave provisions, gratuity provisions, air ticket provisions, cost-centre records, earnings and deductions breakup, advance and loan details, reimbursement details, end-of-service benefits, provisions reversal; real-time API or manual export/import. `https://www.paylitehr.com/gp-integration.html`
+- Snippet-only (page not opened): a free Nitaqat (Saudization) calculator tool at https://www.paylitehr.com/nitaqat-calculator.html. KSA tool, listed for completeness.
+- Help centre or release notes: searched site-wide (two searches), none found; only blog posts and the pages above were returned. Other blog posts were not opened.
 
 ---
 
@@ -454,11 +475,11 @@ URL keys (Tier 1): `[Y-home]` https://yomly.com/ , `[Y-pay]` /payroll-software/ 
 ### Core HR and employee records
 - Employee database; secure document and data management; compensation management; employee engagement (module name). `[Y-hr]`
 - Customizable workflows; multilingual interface. `[Y-hr]`
-- Custom data container linked to an employee profile; bulk edits; Employee Contacts report; employment anniversary notifications. `[Y-help]` (titles only)
+- Custom data container linked to an employee profile; Employee Contacts report; employment anniversary notifications; portal logo setting. `[Y-help]` (titles only)
 - Audience groups (assign employees to groups; limit letter types to audiences). `[Y-help]` (titles only)
 
 ### Org chart and positions
-- Organisation management: teams, sub-organisation units, addresses; organizational hierarchy mentioned in feature list; assigning line managers. `[Y-help]` (titles only)
+- Organisation management: teams, sub-organisation units, addresses feature. `[Y-help]` (titles only)
 
 ### Documents, e-signature and letters
 - Letter and document requests; default letter-template tags; limit letter request types to audiences; letter request on mobile (May 2026 release). `[Y-hr]` `[Y-help]` `[Y-rn]` (titles)
@@ -598,7 +619,8 @@ URL keys (Tier 1, https://www.keka.com unless noted): `[K-ae]` /ae , `[K-aepay]`
 - Quote: "Generate salary information files (SIF) and payroll reports required for WPS salary transfers with built-in validations." `[K-aepay]`
 - Quote: "Keka generates WPS-ready payroll files so you can submit salary payments to banks in the required format without manual preparation or corrections." `[K-pp]`
 - Quote: "validating employee salary data against WPS requirements ... reducing rejection risk." `[K-aepay]`
-- Bank connectivity, exchange houses, direct payment, status tracking: not found.
+- Raw section "Disburse and close the cycle" (read directly): "Complete payroll with employee payouts, document distribution, and audit-ready records generated automatically. Access payroll registers, salary summaries, variance reports, and reconciliation reports whenever needed." Direct bank payment from Keka is not stated; the WPS sentence is file-based. `[K-pp]`
+- Reconciliation reports: present (quote above). Bank connectivity, exchange houses, payment status tracking: not found.
 
 ### Expenses and travel
 - Travel and business expenses, mileage and field expenses, reimbursements, advances and settlements, category spend locks, policy-breach detection, receipt scanning, bulk mobile approvals, pay-cycle sync, multi-entity travel claim routing, expense insights. `[K-exp]`
@@ -606,7 +628,7 @@ URL keys (Tier 1, https://www.keka.com unless noted): `[K-ae]` /ae , `[K-aepay]`
 
 ### Benefits, insurance and allowances
 - Allowance and perk management (help section titles). `[K-help]`
-- Benefits administration page is US-oriented (medical, dental, 401(k)); not applicable. `[K-gp]`
+- Benefits administration page is US-oriented (medical, dental, 401(k)); not applicable. `https://www.keka.com/payroll-benefits` (served as /us/payroll-benefits)
 - DIFC DEWS contributions in help: "Managing DEWS Contributions in Keka (DIFC Free Zone)". `[K-helpAE]` (title only)
 - GCC social insurance contribution articles ("Understanding Social Insurance Contributions for GCC Countries", "Key Changes for Oman and Saudi Arabia"). `[K-helpAE]` (titles only)
 
@@ -761,14 +783,14 @@ URL keys: `[G-home]` https://www.gulfhr.com/ (Tier 1). Tier 2 listings: `[G-zh]`
 ## Pages and tools that did not work
 
 - `www.paylite.ae`: DNS failure. Real domain `paylitehr.com` used.
-- `WebFetch` (all hosts) and `curl` through the session proxy failed (host not allowed). Firecrawl worked for all other fetches.
+- `WebFetch` failed for www.bayzat.com (host not resolvable from this session; no other host was tried with it) and `curl` to bayzat.com failed through the session proxy. Firecrawl worked for all other fetches. The session's network allowlist blocks both.
 - Not opened (low value or not found): Bayzat `/bayzat-studio`, `/security`, `/timesheet-billing-software`, `/employee-events-software`, individual and motor insurance pages, `/small-businesses` and other segment pages; Bayzat help-centre article bodies (only category and section index pages read); ZenHR `/en/mobile`, `/en/zenhr-pricing`, case studies; GulfHR's three PDFs; Keka PSA module pages, `/360-degree-review-software`, `/okr-software`, `/skills-management-software`, `/talent-sourcing`, `/screening-interviews`, `/payroll-compliance`, `/managed-services`, `/payroll-analytics`, Keka help article bodies and Keka release-notes section; Yomly help article bodies and release-notes bodies; Paylite blog pages beyond two; Yomly FAQs in `help.yomly.com` (sections only, no articles).
 - Keka "Feature updates" help section returned no article titles to the extractor.
 - Review sites (G2, Capterra, Software Advice) were not used for features; the only Tier 2 sources are two thin GulfHR listings.
 
 ## Anything unusual
 
-1. Bayzat is the only vendor in this set with a payment product alongside payroll: AED Global Account, top-up and whitelisting articles, Lulu Exchange and Transfermate integrations, host-to-host payments. This is the closest match to "pay salaries directly from payroll, connected to the bank". Depth of the actual payment flow (status tracking, reconciliation) was not visible.
+1. Bayzat is the only vendor in this set with a salary payment product alongside payroll: Lulu Exchange payroll (cash, bank account or FAB MyPay salary card, with a payment status page and a funds-confirmation step), Transfermate (global payroll and vendor payments) and AED/USD global accounts. It is a partner flow (customer wires funds to Lulu, then confirms), not a direct bank API from Bayzat; bank WPS submission is a separate file path.
 2. Paylite names a third file type: "WPS, SIF, and EIF". Not seen elsewhere.
 3. Keka's UAE edition claims live Emiratization ratio reporting to MOHRE, plus Emirates ID, visa, work permit and labour card expiry tracking. The earlier competitor analysis (2026-11-25) noted that no vendor showed Emiratisation evidence; this is a vendor claim on a Tier 1 page, one sentence, no screenshots or help article.
 4. Keka help centre has UAE-specific articles (DEWS for DIFC, GCC social insurance, sick leave and annual leave advance payments, multi-year air ticket claims). Titles only.
@@ -781,12 +803,12 @@ URL keys: `[G-home]` https://www.gulfhr.com/ (Tier 1). Tier 2 listings: `[G-zh]`
 
 | Vendor | Bullets in taxonomy sections | Of which positive features | Of which "not found" notes |
 |---|---|---|---|
-| Keka | 69 | 66 | 3 |
-| Bayzat | 108 | 101 | 7 |
-| ZenHR | 73 | 66 | 7 |
+| Keka | 70 | 66 | 4 |
+| Bayzat | 111 | 104 | 7 |
+| ZenHR | 81 | 75 | 6 |
 | GulfHR | 33 | 26 | 7 |
-| Paylite | 57 | 50 | 7 |
+| Paylite | 61 | 54 | 7 |
 | Yomly | 49 | 41 | 8 |
 
-A bullet often bundles several capabilities (for example a list of leave types), so the counts understate individual capabilities. Bayzat (101), ZenHR (66) and Keka (66) reach the 60 to 200 range the brief expected; Paylite (50) and Yomly (41) fall a little short because their public pages are thin and their detail sits in help articles whose bodies were not opened; GulfHR has the thinnest public material by far.
+A bullet often bundles several capabilities (for example a list of leave types), so the counts understate individual capabilities. Bayzat (104), ZenHR (75) and Keka (66) reach the 60 to 200 range the brief expected; Paylite (54) and Yomly (41) fall a little short because their public pages are thin and their detail sits in help articles whose bodies were not opened; GulfHR has the thinnest public material by far.
 
