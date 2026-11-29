@@ -30,6 +30,9 @@ export interface Do {
   log(f: Fields, said: string): void;
   /** Make a task (a person's "Book") and log the step that links it. */
   book(t: TaskDraftIn, f: Fields, said: string): string;
+  /** Several tasks at once, one toast, one undo for all of them. */
+  bookMany(list: readonly { t: TaskDraftIn; f: Fields }[], said: string)
+    : void;
 }
 
 /**
@@ -66,6 +69,23 @@ export function useDo(): Do {
         dispatch({ type: "task-unassign", id: taskId });
       });
       return taskId;
+    },
+    bookMany: (list, said) => {
+      const from = state.desk.next;
+      const ids = list.map((_x, i) =>
+        `task-new-${String(state.nextTask + i)}`);
+      list.forEach((x, i) => {
+        dispatch({ type: "task-assign", draft: { title: x.t.title,
+          assigneeId: x.t.assigneeId, assignerId: c.viewer.me,
+          dueDate: x.t.dueDate, linkedTo: null, createdBy: c.viewer.me,
+          createdOn: c.asOf, note: x.t.note } });
+        dispatch({ type: "desk-log", entry: draft(x.f,
+          { taskId: ids[i]! }) });
+      });
+      toast.show(said, () => list.forEach((_x, i) => {
+        dispatch({ type: "desk-unlog", seq: from + i });
+        dispatch({ type: "task-unassign", id: ids[i]! });
+      }));
     },
   };
 }

@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { buildDemoSource } from "../../src/demo/data/adapter";
 import { DeskRouter } from "../../src/desk/DeskRouter";
-import { DemoProvider, useDemo, type Role } from "../../src/demo/state";
+import { DemoProvider, INITIAL, useDemo, type Role }
+  from "../../src/demo/state";
+import { requestRows } from "../../src/demo/time-off";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { ItemPage } from "../../src/item/ItemPage";
 import { ToastProvider } from "../../src/ui/Toast";
@@ -12,25 +14,29 @@ import { ToastProvider } from "../../src/ui/Toast";
 const source = buildDemoSource();
 
 function As(p: { role: Role; meId?: string; hide?: boolean;
-  children: React.ReactNode }) {
+  approve?: string; children: React.ReactNode }) {
   const { dispatch } = useDemo();
   const [ready, setReady] = useState(false);
   useEffect(() => {
     dispatch({ type: "sign-in", role: p.role, meId: p.meId ?? null,
       seatGrants: [], readOnly: false } as never);
     if (p.hide === true) dispatch({ type: "toggle-amounts" });
+    if (p.approve !== undefined) {
+      dispatch({ type: "decide", id: p.approve, verdict: "approve" });
+    }
     setReady(true);
-  }, [dispatch, p.role, p.meId, p.hide]);
+  }, [dispatch, p.role, p.meId, p.hide, p.approve]);
   return ready ? <>{p.children}</> : null;
 }
 
 export const show = (rest: string[], role: Role = "hr", meId?: string,
-  hide = false) => render(
+  hide = false, approve?: string) => render(
   <LocaleProvider>
     <DemoProvider source={source}>
       <ToastProvider>
         <As role={role} {...(meId === undefined ? {} : { meId })}
-          hide={hide}><DeskRouter rest={rest} /></As>
+          hide={hide} {...(approve === undefined ? {} : { approve })}>
+          <DeskRouter rest={rest} /></As>
       </ToastProvider>
     </DemoProvider>
   </LocaleProvider>);
@@ -76,5 +82,84 @@ describe("first weeks, rendered", () => {
     </DemoProvider></LocaleProvider>);
     expect((await screen.findAllByText("First weeks: Kavya Iyer")).length)
       .toBeGreaterThan(0);
+  });
+});
+
+describe("cover while away, rendered", () => {
+  afterEach(cleanup);
+  const d = source.at({});
+  const approval = requestRows(d, INITIAL).find((r) =>
+    r.employeeId === "emp-018" && r.state === "waiting")!.approvalId!;
+
+  it("shows leave that is waiting and waits to book", async () => {
+    show(["cover"]);
+    expect(await screen.findByRole("heading", { name: "Cover while away" }))
+      .toBeTruthy();
+    expect(await screen.findByText("Leave waiting for a decision"))
+      .toBeTruthy();
+    expect(screen.queryByRole("button", { name: /Book cover/ })).toBeNull();
+    expect(screen.getByText(/once the leave is decided/)).toBeTruthy();
+  });
+
+  it("books the cover once the leave is booked, as tasks", async () => {
+    show(["cover"], "hr", undefined, false, approval);
+    expect(await screen.findByText("Leave booked")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button",
+      { name: "Book cover for 4 tasks" }));
+    expect(await screen.findByText("Cover booked for 4 tasks."))
+      .toBeTruthy();
+    expect(screen.queryByRole("button", { name: /Book cover/ })).toBeNull();
+    expect(within(screen.getByRole("table")).getAllByText("Cover booked")
+      .length).toBe(4);
+  });
+
+  it("answers an employee with a page that is not available", async () => {
+    show(["cover"], "employee");
+    expect(await screen.findByRole("heading", { name: "Not available" }))
+      .toBeTruthy();
+  });
+});
+
+describe("agency placements, rendered", () => {
+  afterEach(cleanup);
+
+  it("lists placements with the guarantee and the fee", async () => {
+    show(["agency"]);
+    const list = await screen.findByRole("list", { name: "Placements" });
+    expect(within(list).getByText("Rana Haddad")).toBeTruthy();
+    expect(within(list).getByText("Left inside the guarantee"))
+      .toBeTruthy();
+    expect(list.textContent).toMatch(/6,240\.00/);
+  });
+
+  it("masks the fees when amounts are hidden", async () => {
+    show(["agency"], "hr", undefined, true);
+    const list = await screen.findByRole("list", { name: "Placements" });
+    expect(list.textContent).not.toMatch(/6,240|18,000|21,600/);
+    expect(list.textContent).toContain("\u2022");
+  });
+
+  it("holds, books the follow-up and records the outcome", async () => {
+    show(["agency"]);
+    await screen.findByRole("list", { name: "Placements" });
+    fireEvent.click(screen.getByRole("button", { name: "Hold the fee" }));
+    expect(await screen.findByText("Fee held, as a proposal.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button",
+      { name: "Book the follow-up" }));
+    expect(await screen.findByText("Follow-up booked as a task."))
+      .toBeTruthy();
+    fireEvent.click(await screen.findByRole("button",
+      { name: "Credit note received" }));
+    expect(await screen.findByText("Credit note recorded.")).toBeTruthy();
+  });
+
+  it("is not available to the IT manager or a line manager", async () => {
+    show(["agency"], "it");
+    expect(await screen.findByRole("heading", { name: "Not available" }))
+      .toBeTruthy();
+    cleanup();
+    show(["agency"], "manager");
+    expect(await screen.findByRole("heading", { name: "Not available" }))
+      .toBeTruthy();
   });
 });

@@ -52,8 +52,19 @@ export interface DeskCtx {
   tasks: readonly TaskView[];
   /** Booked leave, every span. */
   leave: readonly Leave[];
+  /** Leave asked for and not yet decided. */
+  waiting: readonly Leave[];
   name(id: string): string;
   person(id: string): Person | undefined;
+}
+
+function leaveOf(d: DemoData, s: DemoState)
+  : { leave: Leave[]; waiting: Leave[] } {
+  const rows = requestRows(d, s);
+  const of = (state: string): Leave[] => rows.filter((r) =>
+    r.state === state).map((r) => ({ employeeId: r.employeeId,
+    startDate: r.startDate, endDate: r.endDate }));
+  return { leave: of("booked"), waiting: of("waiting") };
 }
 
 export function ctxOf(d: DemoData, s: DemoState, t: TimeData | null)
@@ -63,9 +74,7 @@ export function ctxOf(d: DemoData, s: DemoState, t: TimeData | null)
   return { d, s, asOf: d.people.asOf, viewer: viewerOf(d, s),
     staff: all.filter((p) => p.status !== "left"), everyone: all,
     tasks: t === null ? [] : tasksOf(t, s),
-    leave: requestRows(d, s).filter((r) => r.state === "booked")
-      .map((r) => ({ employeeId: r.employeeId, startDate: r.startDate,
-        endDate: r.endDate })),
+    ...leaveOf(d, s),
     name: (id) => byId.get(id)?.name.en ?? id,
     person: (id) => byId.get(id) };
 }
