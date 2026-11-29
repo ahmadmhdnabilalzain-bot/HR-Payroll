@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { DropBar } from "../docread/DropDocument";
 import { useDemo } from "../demo/state";
 import { StatusPill, FilterList } from "../ui/templates";
 import { mayOpen, viewerOf } from "./access";
@@ -36,6 +37,8 @@ export function DocFinder() {
   const rows = all.filter((d) => mayOpen(viewer, d));
   const hidden = all.length - rows.length;
   return (
+    <>
+    <DropBar target="employee-doc" />
     <FilterList title="Documents"
       lede={`Every document you may open.${hidden === 0 ? ""
         : ` ${hidden} more exist and are not shown to you.`}`}
@@ -63,5 +66,6 @@ export function DocFinder() {
       rowActions={(d) => <OpenDocument kind={d.kind} subject={d.subject}
         variant="button">Open</OpenDocument>}
       empty="No documents to show." />
+    </>
   );
 }

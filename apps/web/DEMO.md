@@ -1965,3 +1965,22 @@ code in `apps/web/src/intel/pay/`, data and maths in
 - **Tests.** `packages/demo-data/tests/intel-pay-*.test.ts` (figures tie
   to the engine), `tests/unit/intel-pay.test.ts` (settings, access,
   headline numbers, audit), `e2e/intel-pay.spec.ts`.
+
+## Document intelligence (Documents read)
+
+- **What it is.** Drop a document (a PDF, a zip of PDFs, a paste, a photo)
+  on Expenses (My expenses), a PRO case, an IT request, Fleet fines,
+  Documents, or People, Documents read. The reader fills a DRAFT; a
+  second person signs it off. Spec: docs/specs/2026-11-29-document-
+  intelligence.md. Status: demo scene.
+- **Honest limit.** The demo reader parses the text layer of PDFs (plain
+  and Flate streams) and says so on screen. Pictures, scans, encrypted
+  files and fonts with no text map answer "I could not read this file:
+  enter the details". It never reads by file name.
+- **Samples.** "Try a sample" feeds real PDF bytes made by
+  `packages/demo-data/src/docread-samples.ts` through the same path as a
+  drop: six invoices (one duplicate, one with a wrong total), a fine
+  notice and a visa copy made from the seeded fine and expiry row.
+- **Counters.** None of this is an approval; "Waiting for a decision"
+  stays 4. The area has its own count.
+- **E2E.** `e2e/docread.spec.ts` (port 4332 with E2E_BASE_URL).

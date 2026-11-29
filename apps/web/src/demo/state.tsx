@@ -280,6 +280,12 @@ import {
   type DocsSlice,
 } from "../docs/docs-state";
 import {
+  DOCREAD_INITIAL,
+  reduceDocread,
+  type DocreadAction,
+  type DocreadSlice,
+} from "../docread/docread-state";
+import {
   OKR_INITIAL,
   reduceOkr,
   type OkrAction,
@@ -317,7 +323,7 @@ export type Role = "hr" | "gm" | "manager" | "employee" | "it";
  * "me": the employee's own pages (payslips, documents, leave...). */
 export type Section = "home" | "pay-run" | "people" | "time-off" |
   "reports" | "setup" | "s" | "me" | "item" | "messages" | "it" | "pro" |
-  "doc" | "fleet" | "okr" | "intel" | "intel-pay";
+  "doc" | "fleet" | "okr" | "intel" | "intel-pay" | "docread";
 
 export type Verdict = "approve" | "decline";
 
@@ -335,7 +341,7 @@ export interface DemoState
     PoliciesSlice, AsksSlice, TasksSlice, MessagesSlice,
     ExpirySlice, ReconSlice, ItSlice, ProSlice, AppraisalSlice, ShiftsSlice,
     DocsSlice, FleetSlice, RecSlice, OkrSlice, ClockSlice,
-    IntelSlice, GovSlice, OpsSlice, IpSlice {
+    IntelSlice, GovSlice, OpsSlice, IpSlice, DocreadSlice {
   role: Role;
   /** Someone picked a person on the sign-in screen (demo/sign-in.ts). */
   signedIn: boolean;
@@ -422,6 +428,7 @@ export type Action =
   | GovAction
   | OpsAction
   | IpAction
+  | DocreadAction
   | ClockAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
@@ -471,6 +478,7 @@ export const INITIAL: DemoState = {
   ...GOV_INITIAL,
   ...OPS_INITIAL,
   ...IP_INITIAL,
+  ...DOCREAD_INITIAL,
   ...CLOCK_INITIAL,
   tasksDone: [], notesRead: [],
 };
@@ -760,6 +768,16 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "ops-set": return reduceOps(s, a);
     case "ip-log":
     case "ip-unlog": return reduceIp(s, a);
+    case "docread-add":
+    case "docread-edit":
+    case "docread-target":
+    case "docread-reason":
+    case "docread-prepare":
+    case "docread-unprepare":
+    case "docread-handover":
+    case "docread-decide":
+    case "docread-undecide":
+    case "docread-remove": return reduceDocread(s, a);
     case "clock-consent":
     case "clock-consent-withdraw":
     case "clock-event":

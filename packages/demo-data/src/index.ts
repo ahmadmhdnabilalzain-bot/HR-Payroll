@@ -69,6 +69,7 @@ export * from "./wpf-signing";
 export * from "./wpg-it";
 export * from "./wpg-fleet";
 export * from "./wpg-fleet-lines";
+export * from "./docread-samples";
 export * from "./home-board";
 export * from "./work-today";
 export * from "./wpe-messages";

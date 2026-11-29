@@ -12,6 +12,7 @@ import { itAudit } from "../it/audit";
 import { proAudit } from "./pro-audit";
 import { fleetAudit } from "../fleet/audit";
 import { recAudit } from "../recruiting/audit";
+import { docreadAudit } from "../docread/audit";
 import { okrAudit } from "../okr/audit";
 import { intelAudit } from "../intel/workforce/audit";
 import { govAudit } from "../intel/governance/audit";
@@ -113,6 +114,13 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     case "ops-set": return opsAudit(a, s, d, make, who);
     case "ip-log":
     case "ip-unlog": return ipAudit(a, s, d, make, who);
+    case "docread-add":
+    case "docread-prepare":
+    case "docread-unprepare":
+    case "docread-handover":
+    case "docread-decide":
+    case "docread-undecide":
+    case "docread-remove": return docreadAudit(a, s, make, who);
     case "policy-ack":
     case "policy-unack": {
       const p = d.policies.byId(a.policyId);

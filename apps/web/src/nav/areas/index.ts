@@ -45,6 +45,7 @@ import { AREAS as SHIFTS } from "./shifts";
 import { AREAS as DOCS } from "./docs";
 import { AREAS as FLEET } from "./fleet";
 import { AREAS as RECRUITING } from "./recruiting";
+import { AREAS as DOCREAD } from "./docread";
 import { AREAS as OKR } from "./okr";
 import { AREAS as CLOCK } from "./clock";
 import { AREAS as INTEL_WORKFORCE } from "./intel-workforce";
@@ -105,6 +106,7 @@ export const ALL_AREAS: readonly Area[] = [
   ...FLEET,
   ...RECRUITING,
   ...OKR,
+  ...DOCREAD,
   ...CLOCK,
   ...INTEL_WORKFORCE,
   ...INTEL,

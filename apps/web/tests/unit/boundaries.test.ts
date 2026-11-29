@@ -42,6 +42,7 @@ describe("boundaries", () => {
       "src/demo/data/checks.ts",
       "src/demo/data/clock-types.ts",
       "src/demo/data/clock.ts",
+      "src/demo/data/docread-samples.ts",
       "src/demo/data/expiry-types.ts",
       "src/demo/data/expiry.ts",
       "src/demo/data/pro-types.ts",
