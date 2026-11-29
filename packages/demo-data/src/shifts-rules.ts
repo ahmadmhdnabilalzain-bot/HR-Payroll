@@ -20,7 +20,7 @@ import {
   type TraceLine,
   type TraceRule,
 } from "@payroll/engine";
-import { isWorkingDay } from "./calendar";
+import { isWorkingDay, weekday } from "./calendar";
 import { displayDate } from "./display";
 import { payslipInput } from "./pay-inputs";
 import { payslipWithoutPension } from "./pension";
@@ -75,7 +75,7 @@ export function ruleRef(r: TraceRule | null): RuleRef | null {
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 /** "Thu 12 November". */
 export const dayWord = (iso: string): string =>
-  `${DAYS[new Date(`${iso}T00:00:00Z`).getUTCDay()]} ${displayDate(iso)}`;
+  `${DAYS[weekday(iso)]} ${displayDate(iso)}`;
 
 const span = (d: string[]): string => d.length < 2 ? dayWord(d[0] ?? "")
   : `${dayWord(d[0]!)} to ${dayWord(d[d.length - 1]!)}`;

@@ -194,7 +194,10 @@ describe("rule checks in plain words with their source", () => {
   });
 
   it("no-text-claims-compliance-or-approval", () => {
-    const all = rows.flatMap((r) => checkPerson(people.find((x) =>
+    const edited = buildShiftRoster(input({ edits: {
+      "emp-008|2026-11-03": { shiftId: "S-DAY-X2", src: "edit" },
+      "emp-007|2026-11-14": { shiftId: "S-SAT", src: "edit" } } }));
+    const all = edited.flatMap((r) => checkPerson(people.find((x) =>
       x.id === r.employeeId)!, r.cells, away, s));
     expect(all.length).toBeGreaterThan(0);
     for (const w of all) {
