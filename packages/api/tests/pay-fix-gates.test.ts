@@ -213,7 +213,13 @@ describe("the month, the entity, the one-offs and HR's notice", () => {
     expect(JSON.stringify(await note(s.hr))).not.toContain("Held Person");
     expect(await note(s.employee)).toHaveLength(0);
     expect(await note(s.manager)).toHaveLength(0);
-    await as(s.hr, "POST", `/v1/pay-runs/${sep.body.id}/void`);
+    // Held people stop the file, not the sign-off; HR hears again then.
+    expect(sep.body.attention).toContainEqual({ code: "HELD_PAYEES",
+      level: "stop", count: 1 });
+    const signed = await as(owner2, "POST",
+      `/v1/pay-runs/${sep.body.id}/sign-off`);
+    expect(signed.status, signed.text).toBe(200);
+    expect(await note(s.hr)).toHaveLength(2);
   }, 240_000);
 });
 

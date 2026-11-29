@@ -414,10 +414,6 @@ function refuseOpenItems(stored: RunSnapshot,
 }
 
 /**
- * The same refusal from what the run stored when it was made: every
- * signer of the chain meets it, not only the last one.
- */
-/**
  * The second person sees the typed one-offs listed on the run's attention
  * list; an audit line records that they were shown (LEDGER 24bo, F9).
  */
@@ -431,6 +427,10 @@ export async function auditOneOffsSeen(tx: Db, companyId: string,
     entityId: r.id, data: { oneOffs: typed.count } });
 }
 
+/**
+ * The same refusal from what the run stored when it was made: every
+ * signer of the chain meets it, not only the last one.
+ */
 export function refuseStoredStops(a: readonly RunAttention[]): void {
   const n = (code: RunAttention["code"]) =>
     a.find((x) => x.code === code)?.count ?? 0;

@@ -298,7 +298,21 @@ export const errors = {
   CORRECTION_NOTHING_TO_FIX: "There is nothing to correct: no one on this " +
     "run is blocked and has a new valid account.",
   CORRECTION_FILE_ISSUED: "A usable file exists for this run, so its " +
-    "accounts cannot be corrected.",
+    "accounts cannot be corrected. The run is not recalled: a change now " +
+    "is a rectification, or an adjustment in next month's payroll.",
+  RUN_PEOPLE_NOT_COMPUTED: "Some people on this run could not be " +
+    "computed. Void the draft, fix their inputs and make the run again.",
+  RUN_ABSENCE_UNDECIDED: "Some absence days have no decision yet. Decide " +
+    "each one, then void the draft and make the run again.",
+  LEDGER_ENTITY_REQUIRED: "Pay posts to one active ledger entity, and " +
+    "this company has several. Leave one active, then sign off again.",
+  FILE_HELD_PAYEES: "Some people have no payment account, so no file is " +
+    "made. Resolve their accounts first, or change the no-account policy.",
+  FILE_SECOND_PERSON_REQUIRED: "A second person, not the one who " +
+    "prepared the run, must make this file.",
+  RUN_PERIOD_FUTURE: "A month after the current month cannot be paid yet.",
+  RUN_PERIOD_OUT_OF_ORDER: "A later month is already signed off. Confirm " +
+    "that you mean an earlier month to make this run.",
   CORRECTION_PENDING: "A correction for this run is waiting for a " +
     "second person.",
   CORRECTION_INPUTS_CHANGED: "The stored account changed after this " +

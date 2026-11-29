@@ -89,8 +89,9 @@ export type PayRunProblem = z.infer<typeof PayRunProblem>;
 
 /**
  * Something a run shows its signers (LEDGER 24bo). `stop`: the run is
- * not signed off while it stands (people held out of the file, people
- * who cannot be computed, absence days nobody has decided). `review`:
+ * not signed off while it stands (people who cannot be computed,
+ * absence days nobody has decided), except `HELD_PAYEES`, which stops
+ * the salary file (policy `hold`), not the sign-off. `review`:
  * listed for the second person (typed one-offs, a run nothing was
  * posted for). A count and a code; `amount` only for the typed total.
  */
