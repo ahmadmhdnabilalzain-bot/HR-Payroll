@@ -187,6 +187,31 @@ describe("the three salary-file routes through the API", () => {
     });
 });
 
+describe("a file belongs to the kind it was made for", () => {
+  it("after the route changes the other kind's file answers 404",
+    async () => {
+      const f = flows.excluded;
+      const id = f.salary.body["id"] as string;
+      const V = "00000000-0000-4000-8000-0000000000d9";
+      await withTenant(f.w.ctx.deps.db, { companyId: f.w.s.companyId,
+        userId: null }, async (tx) => {
+        await tx.query(
+          `INSERT INTO tenant_config_versions (id, company_id, version,
+             digest, pack, created_at)
+           VALUES ($1, $2, 1, $3, '{}', $4)`,
+          [V, f.w.s.companyId, `sha256-${"4".repeat(64)}`, AT]);
+        await tx.query("UPDATE tenant_profile SET wps_route = 'required' " +
+          "WHERE company_id = $1", [f.w.s.companyId]);
+      });
+      const hr = f.w.s.hr;
+      const a = await as(f.w, hr, "POST", `/v1/pay-runs/${f.runId}/sif`);
+      const b = await as(f.w, hr, "GET", `/v1/sif-files/${id}`);
+      const c = await as(f.w, hr, "GET", `/v1/salary-files/${id}`);
+      expect([a.status, b.status, c.status]).toEqual([404, 404, 404]);
+      expect(a.text + b.text).not.toContain("Sample layout");
+    });
+});
+
 describe("how the route is read", () => {
   const fake = (rows: unknown[]): Db => ({ query: async () => rows }) as
     unknown as Db;

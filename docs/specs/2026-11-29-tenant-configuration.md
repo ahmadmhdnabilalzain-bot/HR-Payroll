@@ -1126,11 +1126,15 @@ use the neutral paths `/v1/pay-runs/{id}/salary-file` and
 `/v1/salary-files/{id}` (`/download`), which answer 404 for `required`. The
 neutral file is the sample layout with an all-zero header (the payroll bank's
 format needs its specification, 24g item 7) and carries "Sample layout. Not
-confirmed by any bank test." `required` is unchanged byte for byte.
+confirmed by any bank test." `required` behaves as before, with one
+addition to the company record: `wpsRoute` (beyond the brief, so a client can
+tell the three routes apart).
 The route is stored as `tenant_profile.wps_route` (migration 2013: 2011 and
 2012 stay reserved, no file), default `required`; a company with no profile
 row reads as `required`; it changes only in the same transaction as a new
-config version (the 2009 guard, widened). The register row SP01 says an
+config version (the 2009 guard, widened). A stored file belongs to the kind
+it was made for; after a route change the other kind's file answers 404 and
+a new file is not made (regenerate after a route change is not built). The register row SP01 says an
 insurer is treated as in scope until evidence says otherwise, while the
 product default for the insurer is `unconfirmed` with the screens of
 `excluded`: this is the owner's decision to confirm; the build follows the

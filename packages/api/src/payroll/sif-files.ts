@@ -52,6 +52,20 @@ const KIND = {
 const plainName = (n: string): string => n.replace(/\.SIF$/, ".txt");
 
 /**
+ * A stored file belongs to the kind it was made for, which its name
+ * shows. After a route change the other kind's file is not this kind's
+ * file: it is never relabelled and never returned (404). Making a new
+ * file for the run after a change is not built (one file per run).
+ */
+const kindOfRow = (r: SifRow): FileKind =>
+  r.file_name.endsWith(".txt") ? "plain" : "sif";
+
+function sameKind(r: SifRow, kind: FileKind): SifRow {
+  if (kindOfRow(r) !== kind) throw new ApiError("NOT_FOUND");
+  return r;
+}
+
+/**
  * A finding's value quotes the file (an IBAN, a labour id, an amount);
  * the metadata route needs no MFA, so such values are hidden there.
  */
@@ -87,13 +101,16 @@ export async function loadSif(tx: Db, companyId: string, id: string) {
   return r;
 }
 
-function generate(batch: Parameters<typeof generateSif>[0]) {
+function generate(batch: Parameters<typeof generateSif>[0],
+  kind: FileKind) {
   try {
     return generateSif(batch);
   } catch (e) {
     if (!(e instanceof EngineError)) throw e;
-    throw new ApiError("SIF_GENERATION_FAILED", undefined,
-      { engineCode: e.code });
+    // The plain route has no SIF in its wording, so its refusal does
+    // not use the SIF code either.
+    throw new ApiError(kind === "plain" ? "ENGINE_REFUSED"
+      : "SIF_GENERATION_FAILED", undefined, { engineCode: e.code });
   }
 }
 
@@ -101,7 +118,7 @@ async function store(ctx: ReqCtx, runId: string, at: Date, kind: FileKind) {
   const { tx, deps } = ctx;
   const c = ctx.tenant!.companyId;
   const out = generate(await loadSifBatch(tx, deps, c, runId, at,
-    kind === "plain"));
+    kind === "plain"), kind);
   const fileName = kind === "plain" ? plainName(out.fileName)
     : out.fileName;
   const findings = validateSif(out.text, defaultLayout, dubaiDate(at));
@@ -135,7 +152,7 @@ async function generateFile(ctx: IdCtx, kind: FileKind): Promise<Reply> {
   if (run.status !== "approved") throw new ApiError("RUN_NOT_APPROVED");
   const prior = await byRun(ctx.tx, c, run.id);
   if (prior !== null) return new Reply(200, await toFile(ctx.tx, ctx,
-    prior, kind));
+    sameKind(prior, kind), kind));
   const id = await store(ctx, run.id, ctx.deps.now(), kind);
   return new Reply(201, await toFile(ctx.tx, ctx,
     await loadSif(ctx.tx, c, id), kind));
@@ -144,8 +161,8 @@ async function generateFile(ctx: IdCtx, kind: FileKind): Promise<Reply> {
 async function getFile(ctx: IdCtx, kind: FileKind) {
   const c = ctx.tenant!.companyId;
   await requireRoute(ctx.tx, c, KIND[kind].route);
-  return toFile(ctx.tx, ctx, await loadSif(ctx.tx, c, ctx.params.id),
-    kind);
+  return toFile(ctx.tx, ctx, sameKind(await loadSif(ctx.tx, c,
+    ctx.params.id), kind), kind);
 }
 
 /** The file text (MFA route); every download is audited. */
@@ -153,7 +170,7 @@ async function downloadFile(ctx: IdCtx, kind: FileKind):
   Promise<FileReply> {
   const c = ctx.tenant!.companyId;
   await requireRoute(ctx.tx, c, KIND[kind].route);
-  const r = await loadSif(ctx.tx, c, ctx.params.id);
+  const r = sameKind(await loadSif(ctx.tx, c, ctx.params.id), kind);
   const s = await sealerFor(ctx.tx, ctx.deps, c, "sif_files");
   await appendAudit(ctx.tx, { companyId: c,
     at: ctx.deps.now().toISOString(), actorUserId: ctx.user!.id,
