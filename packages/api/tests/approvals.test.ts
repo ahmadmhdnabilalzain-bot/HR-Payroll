@@ -186,8 +186,10 @@ describe("approval chains (owner with MFA)", () => {
       expectedVersion: 0 };
     const listed = await call(ctx.app, s.hr.token, s.companyId, "GET",
       "/v1/approval-chains");
-    expect(listed.body.items).toEqual([{ subjectType: "expense-claim",
-      version: 0, tiers: [manager], overLimitApprover: "owner" }]);
+    const expense = listed.body.items.filter((c: {
+      subjectType: string }) => c.subjectType === "expense-claim");
+    expect(expense).toEqual([{ subjectType: "expense-claim", version: 0,
+      tiers: [manager], overLimitApprover: "owner" }]);
     expect((await put(s.hr.token, body)).body.error.code).toBe("FORBIDDEN");
     const plain = await login(ctx.app, s.owner.email, PASSWORD);
     expect((await put(plain.body.token, body)).body.error.code)

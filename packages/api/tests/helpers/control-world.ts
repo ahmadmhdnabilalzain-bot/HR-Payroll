@@ -46,18 +46,25 @@ export async function openControlWorld(open: () => Promise<DbPair>)
     await w.admin.query(
       `INSERT INTO memberships (company_id, user_id, role, created_at)
        VALUES ($1, $2, $3, $4)`, [COMPANY_A, id, role, AT]);
+    if (kind === "service") {
+      await w.admin.query(
+        `INSERT INTO finance_posting_workers (company_id, user_id, set_by,
+           set_at) VALUES ($1, $2, $3, $4)`, [COMPANY_A, id, USER_A, AT]);
+    }
     return make(id);
   };
   const give = async (p: Person, ...grants: FinanceGrant[]) => {
     for (const g of grants) {
+      const id = randomUUID();
       await w.admin.query(
         `INSERT INTO finance_grants (id, company_id, entity_id, user_id,
-           grant_name, status, expires_at, proposed_by, proposed_at,
-           decided_by, decided_at, step_up_checked)
-         VALUES ($1, $2, $3, $4, $5, 'active', '2027-01-01T00:00:00Z',
-           $6, $7, $8, $7, true)`,
-        [randomUUID(), COMPANY_A, entityId, p.id, g, randomUUID(), AT,
-          randomUUID()]);
+           grant_name, expires_at, proposed_by, proposed_at)
+         VALUES ($1, $2, $3, $4, $5, '2027-01-01T00:00:00Z', $6, $7)`,
+        [id, COMPANY_A, entityId, p.id, g, randomUUID(), AT]);
+      await w.admin.query(
+        `UPDATE finance_grants SET status = 'active', decided_by = $2,
+           decided_at = $3, step_up_checked = true WHERE id = $1`,
+        [id, randomUUID(), AT]);
     }
   };
   return { ...w, entityId, owner: make(USER_A), person, give };

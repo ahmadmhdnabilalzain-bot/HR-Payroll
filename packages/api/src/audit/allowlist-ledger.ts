@@ -27,4 +27,10 @@ export const LEDGER_AUDIT_CHECKS: Record<string, Check> = {
   exceptionKind: word(/^(reopen|post)$/),
   grantName: word(/^[a-z][a-z-]{1,19}$/),
   integrityOk: (v) => typeof v === "boolean",
+  // Slice A1b: the posting stream and the daily head anchor.
+  postedCount: isInt,
+  exceptionCount: isInt,
+  ledgerHeadSeq: isInt,
+  ledgerHeadHash: word(/^[0-9a-f]{64}$/),
+  ledgerAnchorDate: word(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/),
 };

@@ -4,6 +4,7 @@ import { notConfiguredPorts } from "./channels/not-configured";
 import type { ChannelPorts } from "./channels/ports";
 import { keyringFromKey, type Keyring } from "./crypto/keyring";
 import type { Db } from "./db/db";
+import { financeGrantHolders } from "./ledger/grant-holders";
 import { notConfiguredAccess, type AccessPort } from "./ports/access";
 import { notConnectedCalendar, type CalendarPort } from "./ports/calendar";
 import {
@@ -74,5 +75,7 @@ export function systemDeps(db: Db, kek: Uint8Array, blobs: BlobStore,
     channels: extra.channels ?? notConfiguredPorts({
       publicApiBaseUrl: null, publicAppBaseUrl: null }),
     pdf: extra.pdf ?? unavailableRenderer(),
+    // A finance grant is held on an entity; the subject names it.
+    grantHolders: financeGrantHolders(() => new Date().toISOString()),
   };
 }

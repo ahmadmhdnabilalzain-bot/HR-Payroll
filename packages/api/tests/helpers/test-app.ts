@@ -5,6 +5,7 @@ import { base32Decode, totpCode } from "../../src/auth/totp";
 import { keyringFromKey } from "../../src/crypto/keyring";
 import type { SubjectHandler } from "../../src/approvals/subjects";
 import type { Db } from "../../src/db/db";
+import { financeGrantHolders } from "../../src/ledger/grant-holders";
 import type { AppDeps } from "../../src/deps";
 import {
   notConfiguredAccess,
@@ -85,6 +86,8 @@ export async function makeApp(opts: AppOpts = {}) {
     receiptReader: opts.reader ?? nullReceiptReader,
     channels: fakes.ports,
     pdf: opts.pdf ?? textPdfRenderer(),
+    // Finance grants are held per entity; the subject names it.
+    grantHolders: financeGrantHolders(() => clock.now.toISOString()),
   };
   const app = createApp(deps, opts.subjects === undefined ? {}
     : { subjects: opts.subjects });

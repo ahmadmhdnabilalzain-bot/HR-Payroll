@@ -60,6 +60,8 @@ export async function seedLedgerRows(admin: Db, c: string,
     [ledgerRowId(c, "e6"), c, user, AT]);
   await seedJournalRows(admin, c, user);
   await seedControlRows(admin, c, user);
+  await seedPostingRows(admin, c, user);
+  await seedBatchRows(admin, c, user);
 }
 
 /**
@@ -112,6 +114,15 @@ async function seedControlRows(admin: Db, c: string, user: string)
   const e = entityOf(c);
   const other = ledgerRowId(c, "e9");
   await admin.query(
+    `INSERT INTO period_close_requests (id, company_id, entity_id,
+       period_year, period_month, target, requested_by, requested_at)
+     VALUES ($1, $2, $3, 2026, 2, 'soft-closed', $4, $5)`,
+    [ledgerRowId(c, "fc"), c, e, user, AT]);
+  await admin.query(
+    `UPDATE period_close_requests SET status = 'approved',
+       decided_by = $2, decided_at = $3, step_up_checked = true
+     WHERE id = $1`, [ledgerRowId(c, "fc"), other, AT]);
+  await admin.query(
     `INSERT INTO ledger_periods (company_id, entity_id, year, month,
        status, changed_by, changed_at)
      VALUES ($1, $2, 2026, 2, 'soft-closed', $3, $4)`, [c, e, user, AT]);
@@ -132,4 +143,93 @@ async function seedControlRows(admin: Db, c: string, user: string)
        subject_id, action, user_id, at)
      VALUES ($1, $2, $3, 'finance-grant', $4, 'request', $5, $6)`,
     [ledgerRowId(c, "ec"), c, e, ledgerRowId(c, "eb"), other, AT]);
+}
+
+/** The rules, outbox, pinned worker, drafts and close request (1806). */
+async function seedPostingRows(admin: Db, c: string, user: string)
+  : Promise<void> {
+  const e = entityOf(c);
+  const worker = ledgerRowId(c, "f5");
+  const event = ledgerRowId(c, "f6");
+  const other = ledgerRowId(c, "e9");
+  await admin.query(
+    `INSERT INTO users (id, email, display_name, password_hash, kind,
+       created_at) VALUES ($1, $2, 'Posting worker', 'x', 'service', $3)`,
+    [worker, `worker-${c.slice(-1)}@example.com`, AT]);
+  await admin.query(
+    `INSERT INTO memberships (company_id, user_id, role, created_at)
+     VALUES ($1, $2, 'hr', $3)`, [c, worker, AT]);
+  await admin.query(
+    `INSERT INTO finance_posting_workers (company_id, user_id, set_by,
+       set_at) VALUES ($1, $2, $3, $4)`, [c, worker, user, AT]);
+  await admin.query(
+    `INSERT INTO posting_rule_versions (company_id, entity_id, rule_id,
+       version, event, definition, definition_hash, effective_from,
+       builtin, status, proposed_by, proposed_at)
+     VALUES ($1, $2, 'pay-run', 1, 'pay-run', '{}', $3, '2000-01-01',
+       true, 'active', $4, $5)`, [c, e, HEX_A, user, AT]);
+  await admin.query(
+    `INSERT INTO posting_events (id, company_id, entity_id, source_type,
+       source_id, revision, event, entry_date, payload_enc, prepared_by,
+       signed_off_by, created_at)
+     VALUES ($1, $2, $3, 'pay-run', $4, 1, 'pay-run', '2026-01-31',
+       'v1.k.sealed', $5, $6, $7)`,
+    [event, c, e, ledgerRowId(c, "b1"), other, user, AT]);
+  await admin.query(
+    `INSERT INTO posting_journals (company_id, event_id, journal_id,
+       rule_id, rule_version, posted_by, posted_at)
+     VALUES ($1, $2, $3, 'pay-run', 1, $4, $5)`,
+    [c, event, journalOf(c), worker, AT]);
+  await admin.query(
+    `INSERT INTO posting_exceptions (id, company_id, entity_id, event_id,
+       code, detail, created_at)
+     VALUES ($1, $2, $3, $4, 'ACCOUNT_NOT_OPEN', 'seed', $5)`,
+    [ledgerRowId(c, "f7"), c, e, event, AT]);
+  await admin.query(
+    `INSERT INTO payroll_postings (id, company_id, entity_id, pay_run_id,
+       kind, revision, event_id, journal_id, posted_at)
+     VALUES ($1, $2, $3, $4, 'pay-run', 1, $5, $6, $7)`,
+    [ledgerRowId(c, "f8"), c, e, ledgerRowId(c, "b1"), event,
+      journalOf(c), AT]);
+  await admin.query(
+    `INSERT INTO journal_drafts (id, company_id, entity_id, entry,
+       entry_hash, total_debit, prepared_by, prepared_at)
+     VALUES ($1, $2, $3, '{}', $4, 100, $5, $6)`,
+    [ledgerRowId(c, "f9"), c, e, HEX_B, user, AT]);
+  await admin.query(
+    `INSERT INTO period_close_requests (id, company_id, entity_id,
+       period_year, period_month, target, requested_by, requested_at)
+     VALUES ($1, $2, $3, 2026, 4, 'soft-closed', $4, $5)`,
+    [ledgerRowId(c, "fa"), c, e, user, AT]);
+}
+
+/** One GL batch of the seeded journal, and an anchor (1807). */
+async function seedBatchRows(admin: Db, c: string, user: string)
+  : Promise<void> {
+  const e = entityOf(c);
+  const batch = ledgerRowId(c, "fb");
+  await admin.transaction(async (tx) => {
+    await tx.query(
+      `INSERT INTO gl_batches (id, company_id, entity_id, target, period,
+         line_count, total_debit, unmapped_count, hash, created_by,
+         created_at)
+       VALUES ($1, $2, $3, 'client-gl', '2026-03', 2, 10000, 2, $4, $5,
+         $6)`, [batch, c, e, HEX_A, user, AT]);
+    await tx.query(
+      `INSERT INTO gl_batch_journals (company_id, batch_id, journal_id,
+         line_count) VALUES ($1, $2, $3, 2)`, [c, batch, journalOf(c)]);
+    await tx.query(
+      `INSERT INTO gl_batch_lines (company_id, batch_id, line_no,
+         journal_id, journal_line_no, account_code, account_class,
+         ext_code, debit, credit, narrative, source_ref) VALUES
+         ($1, $2, 1, $3, 1, '6410', 'normal', '', 10000, 0, 'seed',
+           'seed:seed-1'),
+         ($1, $2, 2, $3, 2, '1090', 'normal', '', 0, 10000, 'seed',
+           'seed:seed-1')`, [c, batch, journalOf(c)]);
+  });
+  await admin.query(
+    `INSERT INTO ledger_anchors (company_id, entity_id, anchor_date,
+       chain_seq, head_hash, audit_seq, audit_hash, created_by,
+       created_at) VALUES ($1, $2, '2026-03-02', 1, $3, 1, $4, $5, $6)`,
+    [c, e, HEX_B, HEX_0, user, AT]);
 }

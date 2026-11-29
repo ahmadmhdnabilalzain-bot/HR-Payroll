@@ -5,6 +5,7 @@ import { channelFlow } from "./api-flow-channels";
 import { documentFlow } from "./api-flow-documents";
 import { expenseReports, expensesFlow } from "./conformance-expenses";
 import { hrFlow } from "./conformance-hr";
+import { ledgerFlow, ledgerSetup } from "./conformance-ledger";
 import { salaryOf } from "./seed";
 import { call, makeApp, PASSWORD, type Res } from "./test-app";
 
@@ -77,8 +78,11 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
   await attendance(hit, owner, e.body.token, c);
   await documentFlow(hit, { owner, emp: e.body.token, c, id: emp });
   await expensesFlow(hit, owner, e.body.token, c);
+  const led = await ledgerSetup(ctx.deps.db, c, su.body.user.id,
+    o2.body.user.id);
   const runId = await payroll(hit, owner, owner2, e.body.token, c);
   await expenseReports(hit, owner, c, runId);
+  await ledgerFlow(hit, led, c, owner, owner2, runId);
   await channelFlow(ctx, hit, { owner, owner2, emp: e.body.token,
     empId: emp, company: c });
   await timeFlow({ hit, owner, emp: e.body.token, c, empId: emp });

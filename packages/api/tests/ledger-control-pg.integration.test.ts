@@ -1,6 +1,9 @@
 import { afterAll, afterEach, describe, expect, it } from "vitest";
 import { postSystemJournal } from "../src/ledger/entry";
-import { closePeriod } from "../src/ledger/periods";
+import {
+  approvePeriodClose,
+  requestPeriodClose,
+} from "../src/ledger/period-close";
 import { openControlWorld } from "./helpers/control-world";
 import { simple } from "./helpers/journal-world";
 import { controlCases } from "./helpers/control-cases";
@@ -23,13 +26,17 @@ describe.skipIf(!ADMIN_URL)("finance controls on real PostgreSQL", () => {
         const w = await openControlWorld(() => freshPgPair(4));
         const svc = await w.person("worker", "hr", "service");
         const fin = await w.person("fin");
+        const fin2 = await w.person("fin2");
         await w.give(fin, "close-period");
+        await w.give(fin2, "close-period");
+        const req = await fin.as((tx, p, s) =>
+          requestPeriodClose(tx, p, s, "2026-03", "soft-closed"));
         const body = simple(w.entityId);
         let release: () => void = () => undefined;
         const gate = new Promise<void>((r) => { release = r; });
         let closeDone = false;
-        const closing = fin.as(async (tx, p, s) => {
-          await closePeriod(tx, p, s, "2026-03", "soft-closed");
+        const closing = fin2.as(async (tx, p, s) => {
+          await approvePeriodClose(tx, p, s, req);
           closeDone = true;
           await gate;
         }, { mfa: true });

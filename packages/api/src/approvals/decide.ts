@@ -62,7 +62,8 @@ async function actorVerdict(ctx: ReqCtx, r: RequestRow,
   if (verdict !== "ok") return verdict;
   const step = steps.find((s) => s.step_order === r.current_step)!;
   return holdsStepRole(ctx, step.approver) &&
-    await holdsStepGrant(ctx, step.approver) ? "ok" : "NOT_AN_APPROVER";
+    await holdsStepGrant(ctx, step.approver, { type: r.subject_type,
+      id: r.subject_id }) ? "ok" : "NOT_AN_APPROVER";
 }
 
 async function checkActor(ctx: ReqCtx, r: RequestRow, steps: StepRow[])

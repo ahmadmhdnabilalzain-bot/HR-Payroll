@@ -16,7 +16,7 @@ export interface Principal {
   mfa: boolean;
   grants: ReadonlySet<FinanceGrant>;
   isOwner: boolean;
-  /** A service user (`users.kind = 'service'`): the posting worker. */
+  /** The company's pinned posting worker (`finance_posting_workers`). */
   isService: boolean;
 }
 
@@ -32,9 +32,11 @@ export interface PrincipalInput {
 
 export async function loadPrincipal(tx: Db, i: PrincipalInput)
   : Promise<Principal> {
-  const [who] = await tx.query<{ role: string | null; kind: string }>(
-    `SELECT u.kind, (SELECT m.role FROM memberships m
-       WHERE m.company_id = $1 AND m.user_id = u.id) AS role
+  const [who] = await tx.query<{ role: string | null; pinned: boolean }>(
+    `SELECT (SELECT m.role FROM memberships m
+       WHERE m.company_id = $1 AND m.user_id = u.id) AS role,
+       EXISTS (SELECT 1 FROM finance_posting_workers w
+         WHERE w.company_id = $1 AND w.user_id = u.id) AS pinned
      FROM users u WHERE u.id = $2`, [i.companyId, i.userId]);
   const rows = await tx.query<{ grant_name: FinanceGrant }>(
     `SELECT grant_name FROM finance_grants
@@ -44,8 +46,9 @@ export async function loadPrincipal(tx: Db, i: PrincipalInput)
   return { companyId: i.companyId, entityId: i.entityId, userId: i.userId,
     mfa: i.mfa, grants: new Set(rows.map((r) => r.grant_name)),
     isOwner: who?.role === "owner",
-    // The posting worker is a service user of this company.
-    isService: who?.kind === "service" && who.role !== null };
+    // Only the company's pinned posting worker (1806), never another
+    // service user: an API key's user is not the worker.
+    isService: who?.pinned === true };
 }
 
 /** The principal must hold the grant on this entity now. */
@@ -66,6 +69,15 @@ export function assertStepUp(p: Principal): void {
   if (!p.mfa) {
     throw new CodedError("MFA_REQUIRED",
       "This needs a step-up (MFA) session");
+  }
+}
+
+/** Reads of the whole ledger and its anchors: audit-read, or an owner. */
+export function assertAuditReader(p: Principal): void {
+  if (!p.isOwner && !p.grants.has("audit-read")) {
+    throw new CodedError("GRANT_REQUIRED",
+      "This needs the audit-read grant on this entity",
+      { grant: "audit-read" });
   }
 }
 

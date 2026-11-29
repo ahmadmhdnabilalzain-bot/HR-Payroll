@@ -19,7 +19,11 @@ import { ApiError } from "../http/errors";
 import { dubaiDate } from "../time/dubai";
 import { getChain } from "./chains";
 import { resolveChain, type ResolvedStep } from "./resolve";
-import { noGrantHolders, type SubjectHandlers } from "./subjects";
+import {
+  noGrantHolders,
+  type SubjectHandlers,
+  type SubjectRef,
+} from "./subjects";
 
 export interface RequestRow {
   id: string;
@@ -106,7 +110,7 @@ async function insertSteps(tx: Db, companyId: string, requestId: string,
 
 /** The holders of every grant a chain names (one lookup per grant). */
 async function grantHoldersFor(ctx: ReqCtx, companyId: string,
-  tiers: { approver: ApproverSpec }[])
+  tiers: { approver: ApproverSpec }[], subject: SubjectRef)
   : Promise<Partial<Record<string, string[]>>> {
   const resolver = ctx.deps.grantHolders ?? noGrantHolders;
   const out: Partial<Record<string, string[]>> = {};
@@ -114,7 +118,9 @@ async function grantHoldersFor(ctx: ReqCtx, companyId: string,
   for (const t of tiers) {
     if (t.approver.kind === "grant") grants.add(t.approver.grant);
   }
-  for (const g of grants) out[g] = await resolver(ctx.tx, companyId, g);
+  for (const g of grants) {
+    out[g] = await resolver(ctx.tx, companyId, g, subject);
+  }
   return out;
 }
 
@@ -137,7 +143,8 @@ export async function openRequest(ctx: ReqCtx, handlers: SubjectHandlers,
       : [facts.claimantUserId])])].sort();
   const steps = resolveChain({ ...facts, submitterUserId,
     alsoExcluded: excluded, mode: reg.chainMode,
-    grantHolders: await grantHoldersFor(ctx, c, chain.tiers),
+    grantHolders: await grantHoldersFor(ctx, c, chain.tiers,
+      { type, id: subjectId }),
     overLimitApprover: chain.overLimitApprover,
     tiers: chain.tiers.map((t) => ({ approver: t.approver,
       minTotal: parseAed(t.minTotal) })),
@@ -194,11 +201,11 @@ export const holdsStepRole = (ctx: ReqCtx, a: ApproverSpec) =>
  * A grant step needs the grant now (revoked or expired after submit
  * loses the step, as a demoted role does). Other steps: always true.
  */
-export async function holdsStepGrant(ctx: ReqCtx, a: ApproverSpec)
-  : Promise<boolean> {
+export async function holdsStepGrant(ctx: ReqCtx, a: ApproverSpec,
+  subject: SubjectRef): Promise<boolean> {
   if (a.kind !== "grant") return true;
   const holders = await (ctx.deps.grantHolders ?? noGrantHolders)(
-    ctx.tx, ctx.tenant!.companyId, a.grant);
+    ctx.tx, ctx.tenant!.companyId, a.grant, subject);
   return holders.includes(ctx.user!.id);
 }
 
@@ -222,7 +229,8 @@ export async function inbox(ctx: ReqCtx, handlers: SubjectHandlers)
   const mine = [];
   for (const x of rows) {
     if (holdsStepRole(ctx, x.approver) && !x.excluded_list.includes(me) &&
-      await holdsStepGrant(ctx, x.approver)) mine.push(x);
+      await holdsStepGrant(ctx, x.approver,
+        { type: x.subject_type, id: x.subject_id })) mine.push(x);
   }
   for (const r of mine) {
     const facts = await handlerFor(handlers, r.subject_type)

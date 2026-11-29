@@ -10,7 +10,7 @@ import type { Db } from "../db/db";
 import { logAction } from "./actions";
 import type { Stamp } from "./grants";
 import { lockHead } from "./journal-post";
-import { assertGrant, assertStepUp, type Principal } from "./principal";
+import type { Principal } from "./principal";
 
 const KEY = /^\d{4}-(0[1-9]|1[0-2])$/;
 
@@ -54,15 +54,15 @@ export async function statusOf(tx: Db, companyId: string, entityId: string,
 }
 
 /**
- * Closes a month one step: open to soft-closed, soft-closed to closed
- * (final). Needs the close-period grant and a step-up session. Going
- * back from soft-closed is a reopen, which needs a signed-off lock
- * exception (`signOffLockException`), not this function.
+ * Moves a month one step: open to soft-closed, soft-closed to closed
+ * (final). Only `period-close.ts` calls this, from an approved request
+ * made by one person and approved by another in a step-up session; the
+ * database refuses any other move. Going back from soft-closed is a
+ * reopen: a signed-off lock exception, not this function.
  */
-export async function closePeriod(tx: Db, p: Principal, s: Stamp,
-  key: string, to: "soft-closed" | "closed"): Promise<void> {
-  assertGrant(p, "close-period");
-  assertStepUp(p);
+export async function applyPeriodMove(tx: Db, p: Principal, s: Stamp,
+  key: string, to: "soft-closed" | "closed", requestId: string)
+  : Promise<void> {
   const { year, month } = parsePeriod(key);
   await lockHead(tx, p.companyId, p.entityId);
   const from = await statusOf(tx, p.companyId, p.entityId, key);
@@ -70,13 +70,14 @@ export async function closePeriod(tx: Db, p: Principal, s: Stamp,
     throw new CodedError("PERIOD_MOVE",
       `A ${from} period cannot become ${to}`, { period: key });
   }
-  if (from === "open") {
+  const [row] = await tx.query(
+    `SELECT 1 FROM ledger_periods WHERE company_id = $1
+       AND entity_id = $2 AND year = $3 AND month = $4`,
+    [p.companyId, p.entityId, year, month]);
+  if (row === undefined) {
     await tx.query(
       `INSERT INTO ledger_periods (company_id, entity_id, year, month,
-         status, changed_by, changed_at) VALUES ($1, $2, $3, $4, $5, $6, $7)
-       ON CONFLICT (company_id, entity_id, year, month) DO UPDATE
-       SET status = EXCLUDED.status, changed_by = EXCLUDED.changed_by,
-         changed_at = EXCLUDED.changed_at`,
+         status, changed_by, changed_at) VALUES ($1, $2, $3, $4, $5, $6, $7)`,
       [p.companyId, p.entityId, year, month, to, p.userId, s.at]);
   } else {
     await tx.query(
@@ -86,8 +87,8 @@ export async function closePeriod(tx: Db, p: Principal, s: Stamp,
       [p.companyId, p.entityId, year, month, to, p.userId, s.at]);
   }
   await logAction(tx, { companyId: p.companyId, entityId: p.entityId,
-    subjectType: "period-close", subjectId: `${p.entityId}:${key}:${to}`,
-    action: "close", userId: p.userId, at: s.at, newId: s.newId });
+    subjectType: "period-close", subjectId: requestId, action: "close",
+    userId: p.userId, at: s.at, newId: s.newId });
   await appendAudit(tx, { companyId: p.companyId, at: s.at,
     actorUserId: p.userId, action: "ledger.period-changed",
     entityType: "ledger-entity", entityId: p.entityId,
