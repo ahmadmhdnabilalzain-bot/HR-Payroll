@@ -56,6 +56,8 @@ export const people = {
   emiratesId: "Emirates ID",
   eidShow: "Show",
   eidHide: "Hide",
+  addEmployee: "Add employee",
+  eidNotYet: "Not on file yet",
   eidNote: "Shown to HR and written to the audit trail. It hides again " +
     "when you leave.",
   iban: "IBAN",

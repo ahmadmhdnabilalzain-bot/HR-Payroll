@@ -7,7 +7,9 @@ import {
 } from "../components/explain";
 import type { PersonRow } from "../demo/data/run-types";
 import { Count } from "../ui/Count";
+import { joinersOf } from "../demo/people-overlay";
 import { useDemo } from "../demo/state";
+import { formatDate } from "../i18n/format";
 import { useRunDetail } from "../demo/useRunDetail";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Icon } from "../ui/Icon";
@@ -28,7 +30,9 @@ import s from "./PayRun.module.css";
 export function ReviewStep() {
   const { lang, t } = useLocale();
   const d = useRunDetail();
-  const typos = new Set(useDemo().data.badIbanIds());
+  const { data, state } = useDemo();
+  const typos = new Set(data.badIbanIds());
+  const joiners = joinersOf(data, state);
   const [all, setAll] = useState(false);
   const [sheet, setSheet] = useState(false);
   const listId = useId();
@@ -125,6 +129,26 @@ export function ReviewStep() {
             </button>
           </li>
         </ul>}
+        {joiners.length > 0 && (
+          <section aria-labelledby="joiners-title" className={s.block}>
+            <h3 id="joiners-title" className={s.blockTitle}>
+              {t("payrun.joinersTitle")}</h3>
+            <p className={s.blockSub}>{t("payrun.joinersSub")}</p>
+            <ul className={s.group}>
+              {joiners.map((j) => (
+                <li key={j.id} className={`${s.row} ${s.faceRow}`}>
+                  <Avatar id={j.id} name={j.name} />
+                  <span className={s.rowMain}>
+                    <span className={s.name}>{j.name}</span>
+                    <span className={s.reason}>
+                      {j.jobTitle}, {j.department}</span>
+                  </span>
+                  <span className={s.rowChangeCol}>
+                    {t("payrun.joinerStarts",
+                      { date: formatDate(j.startOn, lang) })}</span>
+                </li>))}
+            </ul>
+          </section>)}
         {d.settlements.map((x) => (
           <p key={x.personId} className={s.settlement}>
             {t("payrun.settlement", { name: x.name })}{" "}

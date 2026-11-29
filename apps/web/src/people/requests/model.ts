@@ -54,7 +54,9 @@ export function changeRows(d: DemoData, s: DemoState): ChangeRow[] {
     base: ChangeStatus): ChangeRow => {
     const step = stepOf(s, r.id);
     const status = (step?.status ?? base) as ChangeStatus;
-    return { ...r, status, step, waiting: waitOf(status === "done" ||
+    // Updated in this session: the record now holds the new value.
+    const current = step?.status === "done" ? r.proposed : r.current;
+    return { ...r, current, status, step, waiting: waitOf(status === "done" ||
       status === "declined", r.raisedOn, asOf) };
   };
   const made = madeOf(s, "profile").map((m) => {

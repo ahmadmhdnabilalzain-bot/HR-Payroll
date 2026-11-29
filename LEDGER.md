@@ -2828,3 +2828,46 @@ Done as 24v set it; the note is `docs/verification/2026-11-29-blank-pages.md`.
 - Rule for later data: a new state-made list (PRO cases, drafts, clock log)
   may stay clear only with an allow-list entry and a reason; an unclear
   empty page is a bug.
+
+## 24ao. Write and reflect: new hires and profile changes (2026-11-29)
+
+Audit ranks 1 and 7 (`docs/verification/2026-11-29-write-reflect-audit.md`).
+
+- One derived overlay, `apps/web/src/demo/people-overlay.ts`, called in
+  `DemoProvider` inside `withMe`. Nothing is stored: a joiner is a hire
+  not taken back whose sign-off is "approve"; a detail is updated while
+  the profile request's step is "done". Take back, Undo and Reopen
+  undo it everywhere. With nothing to overlay the input object is
+  returned (asserted).
+- Reflected: People list and profile (status "Joining", the start date,
+  staff number, who decides), the org chart under that person, the
+  employee pickers, the manager's team, People overview "upcoming
+  joiners", the headcount report (Joined and Now, with "starts <date>"
+  in the note), the pay run Review step ("Joining next run", name, job,
+  start date, no amount), and the profile Employment list (details
+  updated by a change request; a name change shows in People, chart and
+  pickers). "On file now" on the request page shows the new value.
+- Not changed, on purpose: `headline()`, `departments()`, the run's
+  31 people, net, gross, file, held. The "headcount rises by one" is the
+  staff-side count (people list, chart, headcount report); the pay run's
+  31 is the people paid this run. Both are named in the test.
+- Audit: the GM's sign-off of a hire now reads "signed off the new
+  employee record for <name>" (one branch in `audit-actions.ts`
+  `decision`); "Update the record" writes one line from `Changes.tsx`.
+  Other gaps in the audit report stay with the audit owner.
+- People has an "Add employee" button for HR.
+- Residuals: the form has no gender field, so a joiner is treated as
+  male for the leave rule; no Arabic name or role for a joiner (English
+  shown in both); a start date must be after the demo's today (the form
+  shows the error); Emirates ID and IBAN show "not on file yet"; the
+  joiner has no payslip, leave balance or documents; pickers that skip
+  status "joining" (leave for, corrections, cover) leave them out on
+  purpose; the palette finds them through the people list but this was
+  not driven; Home tiles, bell and department tiles are unchanged.
+- Words: en and ar added (people.addEmployee, people.eidNotYet,
+  payrun.joinersTitle, joinersSub, joinerStarts); Arabic is marked
+  "needs native review" like its file.
+- Tests: `tests/unit/session-people.test.ts` (headline story unchanged,
+  hire adds one, pay run lists it, undo removes it, audit wording,
+  profile detail and name change). One browser pass drove hire, sign
+  off, People, profile, org chart, pay run, headcount and time off.

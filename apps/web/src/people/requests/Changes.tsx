@@ -1,3 +1,4 @@
+import { detailAudit } from "../../demo/people-overlay";
 import { hrefOf } from "../../demo/route";
 import b from "../../ui/button.module.css";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
@@ -61,8 +62,13 @@ export function ChangeRecord(props: { id: string }) {
       href={LIST} />;
   }
   const [word] = CHANGE_STATUS[r.status];
-  const set = (status: string, msg: string): void =>
+  const set = (status: string, msg: string): void => {
     p.record(r.id, status, msg, r.step);
+    if (status !== "done") return;
+    p.dispatch({ type: "audit-append", entry: detailAudit(p.data,
+      { id: p.me, name: p.data.employee(p.me).name.en }, r.employeeId,
+      r.field, r.id) });
+  };
   const needsProof = r.proof !== "None needed" && r.status === "open";
   const actions = changeIsOpen(r) ? (
     <>

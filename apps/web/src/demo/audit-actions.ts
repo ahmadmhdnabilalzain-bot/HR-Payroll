@@ -421,6 +421,20 @@ const CODES: Record<string, [string, string, string, string]> = {
 
 function decision(a: Extract<Action, { type: "decide" | "undecide" }>,
   s: DemoState, d: DemoData, make: Make, who: string): AuditAddition {
+  const hire = s.newHires.find((x) => x.approvalId === a.id);
+  if (hire !== undefined) {
+    const subject = { kind: "approval", id: a.id,
+      label: `New employee: ${hire.name}` };
+    if (a.type === "undecide") {
+      return make("people.hire-decision-undone", "people", subject,
+        `${who} took back the decision on the new employee ` +
+        `${hire.name}.`);
+    }
+    const ok = a.verdict === "approve";
+    return make(`people.hire-${ok ? "signed-off" : "declined"}`, "people",
+      subject, `${who} ${ok ? "signed off" : "declined"} the new ` +
+      `employee record for ${hire.name}.`);
+  }
   const item: Approval | undefined = approvalItems(d, s)
     .find((x) => x.id === a.id);
   const [code, yes, what, area] = CODES[item?.kind ?? "leave"]

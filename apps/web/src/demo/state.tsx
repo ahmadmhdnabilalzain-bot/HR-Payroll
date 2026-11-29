@@ -12,6 +12,7 @@ import { seatHolders } from "./seats";
 import { otherStaff, readSignedIn, withMe } from "./sign-in";
 import type { GrantId } from "../nav/seats";
 import { auditFor } from "./audit-actions";
+import { withSessionPeople } from "./people-overlay";
 import { lazyRecord } from "../kernel/lazy";
 import { registry } from "../kernel/registry";
 import { seedHistory } from "./history-seed";
@@ -173,9 +174,11 @@ export function DemoProvider(p: { source: DemoSource;
   const [state, rawDispatch] = useReducer(reduce, INITIAL,
     (s0) => signedInAtLoad(seedHistory({ ...s0 }, p.source.at({}),
       reduce), p.source));
-  const data = useMemo(() => withMe(p.source.at(state.ibans), state.meId,
-    state.role === "manager"), [p.source, state.ibans, state.meId,
-    state.role]);
+  const { newHires, decided, reqSteps, reqMade } = state;
+  const data = useMemo(() => withMe(withSessionPeople(p.source.at(
+    state.ibans), { newHires, decided, reqSteps, reqMade }), state.meId,
+  state.role === "manager"), [p.source, state.ibans, state.meId,
+    state.role, newHires, decided, reqSteps, reqMade]);
   const latest = useRef({ state, data });
   latest.current = { state, data };
   /** Every action that matters also adds one entry to the audit trail
