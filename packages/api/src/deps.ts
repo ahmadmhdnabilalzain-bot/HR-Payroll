@@ -15,6 +15,10 @@ import { nullReceiptReader, type ReceiptReader } from "./receipts/reader";
 import { unavailableRenderer, type PdfRenderer } from "./pdf/renderer";
 import type { AuthLimits } from "./http/auth-throttle";
 import { PRODUCTION_AUTH_LIMITS } from "./http/auth-throttle";
+import {
+  PRODUCTION_REQUEST_LIMITS,
+  type RequestLimits,
+} from "./http/request-limits";
 import { DEFAULT_MFA_RECENT_MINUTES } from "./config-ops";
 import type { BlobStore } from "./storage/blob";
 
@@ -46,6 +50,8 @@ export interface AppDeps {
   grantHolders?: GrantHolders;
   /** Sign-in throttling (default: the production limits). */
   authLimits?: AuthLimits;
+  /** Per-user and per-company request limits (default: production). */
+  requestLimits?: RequestLimits;
   /**
    * Trusted reverse proxies in front of the API (TRUST_PROXY_HOPS):
    * how X-Forwarded-For is read. 0 ignores the header.
@@ -102,6 +108,7 @@ export function systemDeps(db: Db, kek: Uint8Array, blobs: BlobStore,
       publicApiBaseUrl: null, publicAppBaseUrl: null }),
     pdf: extra.pdf ?? unavailableRenderer(),
     authLimits: PRODUCTION_AUTH_LIMITS,
+    requestLimits: PRODUCTION_REQUEST_LIMITS,
     trustProxyHops: extra.trustProxyHops ?? 0,
     signupEnabled: extra.signupEnabled ?? false,
     mfaRecentMinutes: extra.mfaRecentMinutes ?? DEFAULT_MFA_RECENT_MINUTES,

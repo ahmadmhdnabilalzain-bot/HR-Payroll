@@ -87,6 +87,30 @@ describe("API keys", () => {
     expect(created.text).not.toContain(SENTINELS.report.labour);
   });
 
+  it("a write key cannot change identity or access fields (LEDGER 24br)",
+    async () => {
+      const ctx = await makeApp();
+      const s = await seedCompany(ctx, "akp");
+      const write = await newKey(ctx, s, ["employees:write"]);
+      const url = `/v1/employees/${s.emp.report}`;
+      for (const body of [{ lastWorkingDate: "2026-12-31" },
+        { labourPersonId: "12345678901234" },
+        { emiratesIdNumber: "784199000000999" },
+        { managerId: s.emp.report }, { email: "swap@example.test" }]) {
+        const r = await asKey(ctx, write.secret, s.companyId, "PATCH", url,
+          body);
+        expect(r.status, JSON.stringify(body)).toBe(403);
+        expect(r.body.error?.code ?? r.body.code).toBe(
+          "KEY_FIELD_NOT_ALLOWED");
+      }
+      const owner = await call(ctx.app, s.owner.token, s.companyId, "GET",
+        url);
+      expect(owner.text).not.toContain("swap@example.test");
+      const ok = await asKey(ctx, write.secret, s.companyId, "PATCH", url,
+        { jobTitle: "Lead" });
+      expect(ok.status, ok.text).toBe(200);
+    });
+
   it("apikey_cannot_escape (Review Focus 3)", async () => {
     const ctx = await makeApp();
     const s = await seedCompany(ctx, "akc");

@@ -201,13 +201,13 @@ const SSO: readonly RouteDef[] = [
     path: "/v1/sso-settings", response: SsoSettings }),
   ten(OWNER, { id: "putSsoSettings", method: "PUT",
     path: "/v1/sso-settings", body: SsoSettingsUpdate,
-    response: SsoSettings, mfa: true }),
+    response: SsoSettings, mfa: true, recentMfa: true }),
   ten(OWNER, { id: "addSsoDomain", method: "POST",
     path: "/v1/sso-settings/domains", body: SsoDomainRequest,
-    response: SsoSettings, mfa: true }),
+    response: SsoSettings, mfa: true, recentMfa: true }),
   ten(OWNER, { id: "verifySsoDomain", method: "POST",
     path: "/v1/sso-settings/domains/verify", body: SsoDomainRequest,
-    response: SsoSettings, mfa: true }),
+    response: SsoSettings, mfa: true, recentMfa: true }),
 ];
 
 /** Task 8: outbound signed webhooks. */
@@ -220,11 +220,11 @@ const WEBHOOKS: readonly RouteDef[] = [
     status: 201 }),
   ten(OWNER, { id: "updateWebhookEndpoint", method: "PATCH",
     path: "/v1/webhook-endpoints/{id}", ...one, body: WebhookEndpointUpdate,
-    response: WebhookEndpoint, mfa: true }),
+    response: WebhookEndpoint, mfa: true, recentMfa: true }),
   ten(OWNER, { id: "rotateWebhookSecret", method: "POST",
     path: "/v1/webhook-endpoints/{id}/rotate-secret", ...one,
     body: WebhookSecretRotate, response: WebhookEndpointCreated,
-    mfa: true }),
+    mfa: true, recentMfa: true }),
   ten(OWNER, { id: "testWebhookEndpoint", method: "POST",
     path: "/v1/webhook-endpoints/{id}/test", ...one,
     response: WebhookDelivery, status: 201, mfa: true }),
@@ -233,7 +233,7 @@ const WEBHOOKS: readonly RouteDef[] = [
     response: WebhookDeliveryList }),
   ten(OWNER, { id: "redeliverWebhook", method: "POST",
     path: "/v1/webhook-deliveries/{id}/redeliver", ...one,
-    response: WebhookDelivery, status: 201, mfa: true }),
+    response: WebhookDelivery, status: 201, mfa: true, recentMfa: true }),
 ];
 
 /** Task 9: API keys (owner with MFA for every change). */
@@ -245,7 +245,7 @@ const API_KEYS: readonly RouteDef[] = [
     recentMfa: true, status: 201 }),
   ten(OWNER, { id: "updateApiKey", method: "PATCH",
     path: "/v1/api-keys/{id}", ...one, body: ApiKeyUpdate,
-    response: ApiKey, mfa: true }),
+    response: ApiKey, mfa: true, recentMfa: true }),
   ten(OWNER, { id: "rotateApiKey", method: "POST",
     path: "/v1/api-keys/{id}/rotate", ...one, body: ApiKeyRotate,
     response: ApiKeyCreated, mfa: true, recentMfa: true }),

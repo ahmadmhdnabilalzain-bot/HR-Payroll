@@ -39,7 +39,10 @@ async function startFor(ctx: ReqCtx, p: SsoProvider,
 }
 
 /** POST /v1/auth/sso/{provider}/start (public). */
-export function ssoStart(ctx: ReqCtx<SsoStartRequest, unknown, P>) {
+export async function ssoStart(ctx: ReqCtx<SsoStartRequest, unknown, P>) {
+  // Per address first (before any state row is written); the service
+  // wide count in `createState` is only a safety valve behind it.
+  await gateIp(ctx.enter, ctx.deps, ctx.clientIp, "sso-start");
   const b = ctx.body;
   if (b.intent === "invite" && !/^[0-9a-f-]{36}\.[A-Za-z0-9_-]{16,200}$/
     .test(b.inviteToken ?? "")) throw new ApiError("INVITE_INVALID");
@@ -81,9 +84,13 @@ async function bearerUser(ctx: ReqCtx): Promise<string | null> {
   const m = /^Bearer ([A-Za-z0-9_-]{16,200})$/.exec(
     ctx.rawHeader?.("authorization") ?? "");
   if (m === null) return null;
-  const s = await ctx.enter(NO_TENANT, (tx) => findSession(tx, m[1]!,
-    ctx.deps.now()));
-  return s?.userId ?? null;
+  return ctx.enter(NO_TENANT, async (tx) => {
+    const s = await findSession(tx, m[1]!, ctx.deps.now());
+    if (s === null) return null;
+    // A limited session (second step not done) links nothing.
+    const u = await userById(tx, s.userId);
+    return u === null || (u.mfa_enrolled && !s.mfa) ? null : s.userId;
+  });
 }
 
 async function session(ctx: ReqCtx<SsoCallbackRequest>, userId: string,

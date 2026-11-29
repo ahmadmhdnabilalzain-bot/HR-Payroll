@@ -21,7 +21,7 @@ export const PAY_RECORD_ROUTES: readonly RouteDef[] = [
     path: "/v1/payroll-policy", response: PayrollPolicy }),
   ten(OWNER, { id: "putPayrollPolicy", method: "PUT",
     path: "/v1/payroll-policy", body: PayrollPolicyInput,
-    response: PayrollPolicy, mfa: true }),
+    response: PayrollPolicy, mfa: true, recentMfa: true }),
   ten(PAYROLL, { id: "getPayTerms", method: "GET",
     path: "/v1/employees/{id}/pay-terms", ...one, response: PayTerms }),
   ten(PAYROLL, { id: "putPayTerms", method: "PUT",

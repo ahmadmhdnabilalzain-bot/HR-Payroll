@@ -47,10 +47,10 @@ export const EXIT_HOOK_ROUTES: readonly RouteDef[] = [
     response: Exit }),
   ten(PAYROLL, { id: "revokeExitAccess", method: "POST",
     path: "/v1/exits/{id}/revoke-access", ...one, body: RevokeRequest,
-    response: AccessResult, mfa: true }),
+    response: AccessResult, mfa: true, recentMfa: true }),
   ten(PAYROLL, { id: "closeExit", method: "POST",
     path: "/v1/exits/{id}/close", ...one, response: Exit }),
   ten(OWNER, { id: "linkUserEmployee", method: "PATCH",
     path: "/v1/users/{id}/employee", ...one, body: UserEmployeeLink,
-    response: CompanyUser, mfa: true }),
+    response: CompanyUser, mfa: true, recentMfa: true }),
 ];

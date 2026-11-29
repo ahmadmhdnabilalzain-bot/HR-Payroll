@@ -1,6 +1,7 @@
 import { parseLedgerMoney, formatLedgerMoney, ledgerFils } from
   "@payroll/engine";
 import type { ReqCtx } from "../http/context";
+import { stepUpOf } from "../auth/step-up";
 import { ApiError } from "../http/errors";
 import type { Db } from "../db/db";
 import { CodedError } from "../coded-error";
@@ -20,7 +21,7 @@ export async function principalOn(ctx: ReqCtx, entityId: string)
     [co(ctx), entityId]);
   if (e === undefined) throw new ApiError("NOT_FOUND");
   return loadPrincipal(ctx.tx, { companyId: co(ctx), entityId,
-    userId: ctx.user!.id, mfa: ctx.session?.mfa === true,
+    userId: ctx.user!.id, ...stepUpOf(ctx),
     now: ctx.deps.now().toISOString() });
 }
 

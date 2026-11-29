@@ -3,6 +3,7 @@ import { fils } from "@payroll/engine";
 import type { SubjectHandler } from "../approvals/subjects";
 import type { Db } from "../db/db";
 import { toMoney } from "../db/money";
+import { stepUpOf } from "../auth/step-up";
 import { ApiError } from "../http/errors";
 import { subjectEntity } from "./grant-holders";
 import { asApi } from "./api-errors";
@@ -19,7 +20,7 @@ import type { ReqCtx } from "../http/context";
 async function principalOf(ctx: ReqCtx, entityId: string)
   : Promise<Principal> {
   return loadPrincipal(ctx.tx, { companyId: ctx.tenant!.companyId,
-    entityId, userId: ctx.user!.id, mfa: ctx.session?.mfa === true,
+    entityId, userId: ctx.user!.id, ...stepUpOf(ctx),
     now: ctx.deps.now().toISOString() });
 }
 

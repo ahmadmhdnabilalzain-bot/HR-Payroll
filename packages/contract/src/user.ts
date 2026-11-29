@@ -92,6 +92,50 @@ export const MfaStepUpRequest = z.object({
 });
 export type MfaStepUpRequest = z.infer<typeof MfaStepUpRequest>;
 
+/** `POST /v1/auth/password`: change it, knowing the current one. */
+export const PasswordChange = z.object({
+  currentPassword: z.string().min(1).max(200),
+  newPassword: z.string().min(12).max(200),
+});
+export type PasswordChange = z.infer<typeof PasswordChange>;
+
+/**
+ * `POST /v1/auth/sessions/revoke-all` and `POST /v1/auth/mfa/recovery-
+ * codes`: a sensitive account step that asks for the password again.
+ */
+export const PasswordConfirm = z.object({
+  password: z.string().min(1).max(200),
+});
+export type PasswordConfirm = z.infer<typeof PasswordConfirm>;
+
+/** `POST /v1/auth/password-reset`: always answered the same way. */
+export const PasswordResetRequest = z.object({ email: Email });
+export type PasswordResetRequest = z.infer<typeof PasswordResetRequest>;
+
+/** `POST /v1/auth/password-reset/confirm`: the emailed token. */
+export const PasswordResetConfirm = z.object({
+  token: z.string().min(16).max(200),
+  newPassword: z.string().min(12).max(200),
+});
+export type PasswordResetConfirm = z.infer<typeof PasswordResetConfirm>;
+
+/** One-time codes for the second step, shown once (eight of them). */
+export const RecoveryCodes = z.object({
+  codes: z.array(z.string().min(8).max(20)).length(8),
+});
+export type RecoveryCodes = z.infer<typeof RecoveryCodes>;
+
+/**
+ * `POST /v1/auth/mfa/recover`: lost the authenticator. The password
+ * and one unused recovery code take the second step off the account;
+ * it must be set up again.
+ */
+export const MfaRecoverRequest = z.object({
+  password: z.string().min(1).max(200),
+  recoveryCode: z.string().min(8).max(24),
+});
+export type MfaRecoverRequest = z.infer<typeof MfaRecoverRequest>;
+
 /** `PATCH /v1/users/{id}` (id is the user id): owner only, MFA. */
 export const RoleChange = z.object({ role: Role });
 export type RoleChange = z.infer<typeof RoleChange>;

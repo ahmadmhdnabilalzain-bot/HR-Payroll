@@ -220,7 +220,13 @@ function refuse(wait: number): never {
 const own = <T>(enter: Enter, fn: (tx: Db) => Promise<T>) =>
   enter({ companyId: null, userId: null }, fn);
 
-export type Gate = "auth" | "signup";
+/**
+ * "sso-start" has its own counter, so a person who starts an SSO
+ * sign-in is not counted twice against the password sign-in count.
+ * "reset" (password reset requests) is also capped per hour, with the
+ * signup number.
+ */
+export type Gate = "auth" | "signup" | "sso-start" | "reset";
 
 /**
  * The cheap check that runs before any password hash. Counts the
@@ -237,7 +243,9 @@ export async function gateIp(enter: Enter, deps: HandlerDeps, ip: string,
     ?? await windowHit(tx, deps, "ip-fail", ip, ip, now, FAIL_WINDOW,
       l.perIpFailures, false)
     ?? (gate === "signup" ? await windowHit(tx, deps, "ip-signup", ip, ip,
-      now, HOUR, l.signupPerIpPerHour) : null));
+      now, HOUR, l.signupPerIpPerHour) : null)
+    ?? (gate === "reset" ? await windowHit(tx, deps, "ip-signup", ip,
+      `reset:${ip}`, now, HOUR, l.signupPerIpPerHour) : null));
   if (over !== null) {
     deps.log({ event: "auth.ip-throttled", gate, ip });
     refuse(over);

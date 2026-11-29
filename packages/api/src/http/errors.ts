@@ -38,6 +38,11 @@ const MESSAGES: Partial<Record<ErrorCode, string>> = {
   MFA_REQUIRED: "Sign in with your authenticator code first",
   MFA_RECENT_REQUIRED: "Enter a new authenticator code to continue",
   MFA_ENROLMENT_REQUIRED: "Set up an authenticator app first",
+  KEY_FIELD_NOT_ALLOWED: "An integration key cannot change this field",
+  MFA_RESET_NOT_ALLOWED: "The second step of this account cannot be reset " +
+    "here",
+  PASSWORD_REJECTED: "Choose a different password",
+  RESET_TOKEN_INVALID: "This reset link is not valid or has expired",
   NOT_FOUND: "Not found",
   INTERNAL: "Something went wrong",
   ENGINE_REFUSED: "The payroll engine refused this input",

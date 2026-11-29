@@ -5,11 +5,20 @@ const BOM = "﻿";
 
 describe("toCsv", () => {
   it("csv_neutralises_formulas (Review Focus 4)", () => {
-    const out = toCsv(null, ["a"], [["=1+1"], ["+971"], ["-5"],
+    const out = toCsv(null, ["a"], [["=1+1"], ["+971"], ["-5x"],
       ["@SUM(A1)"], ["\tx"], ["\rx"], ["safe"]]);
-    expect(out).toBe(`${BOM}a\r\n'=1+1\r\n'+971\r\n'-5\r\n'@SUM(A1)\r\n` +
+    expect(out).toBe(`${BOM}a\r\n'=1+1\r\n'+971\r\n'-5x\r\n'@SUM(A1)\r\n` +
       `'\tx\r\n"'\rx"\r\nsafe\r\n`);
   });
+  it("a real negative amount stays a number; text and formulas do not",
+    () => {
+      const out = toCsv(null, ["h"], [["-5"], ["-1234.50"], ["-0.01"],
+        ["-1,234,567.89"], ["+5"], ["-"], ["-1+1"], ["-1,23"], ["-5 "],
+        ["- 5"], ["-1e5"], ["-A1"], ["-1234.50.1"], ["=-5"]]);
+      expect(out).toBe(`${BOM}h\r\n-5\r\n-1234.50\r\n-0.01\r\n` +
+        `"-1,234,567.89"\r\n'+5\r\n'-\r\n'-1+1\r\n"'-1,23"\r\n'-5 \r\n` +
+        `'- 5\r\n'-1e5\r\n'-A1\r\n'-1234.50.1\r\n'=-5\r\n`);
+    });
   it("csv_quotes", () => {
     const out = toCsv("Statement, with comma", ["x", "y"],
       [["a,b", 'say "hi"'], ["line\nbreak", "plain"]]);

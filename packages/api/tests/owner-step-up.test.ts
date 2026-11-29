@@ -17,21 +17,26 @@ import {
 async function world() {
   const ctx = await makeApp();
   const a = await signup(ctx.app, "stepup");
-  await enrolOnly(ctx.app, ctx.clock, a.token);
+  const code = await enrolOnly(ctx.app, ctx.clock, a.token);
   // The password alone: a session with no code.
   const weak = await login(ctx.app, a.email, PASSWORD);
   expect(weak.status).toBe(200);
-  return { ctx, a, weak: weak.body.token as string };
+  return { ctx, a, code, weak: weak.body.token as string };
 }
 
 describe("owner-only writes need a code", () => {
   it("a password-only session cannot invite an owner", async () => {
-    const { ctx, a, weak } = await world();
+    const { ctx, a, code, weak } = await world();
     const r = await call(ctx.app, weak, a.companyId, "POST",
       "/v1/users/invite", { email: "plant@example.com", role: "owner" });
     expect(r.status, r.text).toBe(403);
     expect(r.body.error.code).toBe("MFA_REQUIRED");
-    const rows = await call(ctx.app, weak, a.companyId, "GET", "/v1/users");
+    // Nothing was planted: the owner (with a code) still sees one user.
+    ctx.clock.advance(60_000);
+    const strong = await login(ctx.app, a.email, PASSWORD, code());
+    expect(strong.status, strong.text).toBe(200);
+    const rows = await call(ctx.app, strong.body.token, a.companyId, "GET",
+      "/v1/users");
     expect(rows.body.items).toHaveLength(1);
   });
 

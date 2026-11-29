@@ -12,10 +12,10 @@ function paramNames(path: string): string[] {
 }
 
 describe("ROUTES", () => {
-  it("core has 80 routes (Plan 3's 50, Plan 6's 25, 3 salary file, " +
-    "the step-up, " +
-    "the route choice)", () => {
-    expect(CORE_ROUTES.length).toBe(80);
+  it("core has 87 routes (Plan 3's 50, Plan 6's 25, 3 salary file, " +
+    "the step-up, the route choice, and the seven account recovery " +
+    "routes of 24br)", () => {
+    expect(CORE_ROUTES.length).toBe(87);
   });
   it("ids are unique", () => {
     const ids = ROUTES.map((r) => r.id);
@@ -44,12 +44,13 @@ describe("ROUTES", () => {
       ["approvePayRun", "changeUserRole", "downloadSalaryFile",
         "downloadSifFile", "getEmployeeBank", "inviteUser",
         "putApprovalChain", "putEmployeeBank", "putEmployeeSalary",
-        "setWpsRoute", "updateCompany"]);
+        "resetUserMfa", "setWpsRoute", "updateCompany"]);
   });
   it("public routes are the four plus the listed channel ids", () => {
     const ids = ROUTES.filter((r) => r.auth === "public").map((r) => r.id);
-    expect(ids.sort()).toEqual(["acceptInvite", "health", "login",
-      "signup", ...PUBLIC_CHANNEL_IDS].sort());
+    expect(ids.sort()).toEqual(["acceptInvite", "confirmPasswordReset",
+      "health", "login", "requestPasswordReset", "signup",
+      ...PUBLIC_CHANNEL_IDS].sort());
     const pub = ROUTES.filter((r) => r.auth === "public" &&
       !PUBLIC_CHANNEL_IDS.includes(r.id))
       .map((r) => `${r.method} ${r.path}`).sort();
@@ -57,6 +58,8 @@ describe("ROUTES", () => {
       "GET /v1/health",
       "POST /v1/auth/accept-invite",
       "POST /v1/auth/login",
+      "POST /v1/auth/password-reset",
+      "POST /v1/auth/password-reset/confirm",
       "POST /v1/signup",
     ]);
   });
@@ -75,11 +78,11 @@ describe("ROUTES", () => {
       else expect(r.roles, r.id).toEqual([]);
     }
   });
-  it("owner-only routes are the seven", () => {
+  it("owner-only routes are the eight", () => {
     const owner = CORE_ROUTES.filter((r) => r.roles.length === 1)
       .map((r) => r.id).sort();
     expect(owner).toEqual(["approvePayRun", "changeUserRole", "inviteUser",
-      "listUsers", "putApprovalChain", "setWpsRoute",
+      "listUsers", "putApprovalChain", "resetUserMfa", "setWpsRoute",
       "updateCompany"]);
   });
   it("only the two salary file downloads are text/plain", () => {

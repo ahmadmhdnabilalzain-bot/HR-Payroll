@@ -12,6 +12,7 @@ import { register, type App, type ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
 import {
   checkEmployeeRefs,
+  checkKeyMayWrite,
   checkSalary,
   insertEmployee,
   bankIsUnchanged,
@@ -64,6 +65,7 @@ async function create(ctx: ReqCtx<EmployeeCreate>) {
 }
 
 async function update(ctx: IdCtx<EmployeeUpdate>) {
+  checkKeyMayWrite(ctx.body, ctx.tenant!.apiScopes);
   const row = await visible(ctx);
   const changed = Object.keys(ctx.body).filter((k) =>
     ctx.body[k as keyof EmployeeUpdate] !== undefined).sort();

@@ -8,6 +8,7 @@ import { logRequest } from "./http/log";
 import { reportServerError } from "@payroll/monitor/node";
 import { securityHeaders } from "./http/security-headers";
 import { registerAuthRoutes } from "./routes/auth";
+import { registerRecoveryRoutes } from "./routes/auth-recovery";
 import { registerCompanyRoutes } from "./routes/company";
 import { registerTenantRoutes } from "./routes/tenant";
 import { registerDepartmentRoutes } from "./routes/departments";
@@ -77,6 +78,7 @@ export function createApp(deps: AppDeps, opts: ExpenseAppOpts = {}): App {
     return c.json(r.body, 404);
   });
   registerAuthRoutes(app, deps);
+  registerRecoveryRoutes(app, deps);
   registerCompanyRoutes(app, deps);
   registerTenantRoutes(app, deps);
   registerUserRoutes(app, deps);

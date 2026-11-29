@@ -22,7 +22,7 @@ export const PAY_FIX_ROUTES: readonly RouteDef[] = [
     response: AccountCorrectionList }),
   ten(OWNER, { id: "signOffAccountCorrection", method: "POST",
     path: "/v1/account-corrections/{id}/sign-off", ...one,
-    response: AccountCorrection, mfa: true }),
+    response: AccountCorrection, mfa: true, recentMfa: true }),
   ten(OWNER, { id: "declineAccountCorrection", method: "POST",
     path: "/v1/account-corrections/{id}/decline", ...one,
     response: AccountCorrection, mfa: true }),

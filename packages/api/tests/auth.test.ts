@@ -113,7 +113,8 @@ describe("auth", () => {
     expect(me0.body.session.mfa).toBe(false);
     const again = await call(ctx.app, a.token, null, "POST",
       "/v1/auth/mfa/enrol", { password: PASSWORD });
-    expectError(again, 409, "MFA_ALREADY_ENROLLED");
+    // A password-only session is limited until the second step is done.
+    expectError(again, 403, "MFA_REQUIRED");
     ctx.clock.advance(60_000);
     const plain = await login(ctx.app, a.email, PASSWORD);
     expect(plain.status).toBe(200);
