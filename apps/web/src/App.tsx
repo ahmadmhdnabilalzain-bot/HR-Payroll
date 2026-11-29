@@ -1,7 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState,
   type ComponentType } from "react";
 import { documentTitle } from "./brand";
-import { showArabic } from "./demo/flags";
 import { navigate, useRoute } from "./demo/route";
 import { useDemo, type Role } from "./demo/state";
 import { useLocale } from "./i18n/LocaleProvider";
@@ -58,7 +57,7 @@ const CompanyStatus = lazy(() => import("./shell/CompanyStatus"));
 
 /** The demo shell: ribbon, slim top bar, one section, the palette. */
 export function App() {
-  const { lang, t, setLang } = useLocale();
+  const { lang, t } = useLocale();
   const { data, state } = useDemo();
   const route = useRoute();
   const atWelcome = useWelcome();
@@ -96,10 +95,6 @@ export function App() {
   const open = useCallback(() => setPalette(true), []);
   usePaletteHotkeys(open);
   const View = VIEWS[shown] ?? VIEWS.home ?? (() => null);
-  const arabicShown = showArabic(data.arReviewed, location.search);
-  useEffect(() => {
-    if (!arabicShown && lang === "ar") setLang("en");
-  }, [arabicShown, lang, setLang]);
   /* The tab names the page: Home, else the page's own heading. */
   const main = useRef<HTMLElement>(null);
   const atHome = route.section === "home" && route.unknown !== true;
@@ -122,7 +117,7 @@ export function App() {
   const phoneClock = !(route.section === "me" && route.rest[0] === "clock")
     && !(route.section === "home" && state.role === "employee");
   const paletteEl = (
-    <CommandPalette open={palette} arabicShown={arabicShown}
+    <CommandPalette open={palette}
       onClose={() => setPalette(false)} />
   );
   if (route.section === "pro" && route.unknown !== true) {
@@ -162,11 +157,6 @@ export function App() {
         <LongSessionNotice />
         <main className={`${s.main} ${phoneClock ? clockCss.padded : ""}`}
           ref={main}>
-          {lang === "ar" && (
-            <p className={s.banner} role="note">
-              {t("common.arReviewBanner")}
-            </p>
-          )}
           <RouteBoundary resetKey={`${shown}/${route.rest.join("/")}`}>
             {route.unknown === true ? <Outside key="missing" missing /> : <>
               {allowed && <GroupTabs route={route} />}

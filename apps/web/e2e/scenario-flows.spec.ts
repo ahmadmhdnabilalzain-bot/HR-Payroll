@@ -129,10 +129,9 @@ test("Hide amounts masks the headline figures and shows them again",
 
 test("Arabic: the page turns right to left and still says the month",
   async ({ page }) => {
-    await page.goto("/?ar=1");
+    await page.goto("/");
     await page.getByRole("button", { name: "العربية" }).click();
     await expect(page.locator("html[lang=ar][dir=rtl]")).toHaveCount(1);
-    await expect(page.getByRole("note")).toBeVisible();
     for (const hash of ["#/home", "#/pay-run/review", "#/people",
       "#/reports", "#/time-off"]) {
       await go(page, hash);

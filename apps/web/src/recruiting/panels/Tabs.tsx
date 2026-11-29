@@ -12,8 +12,12 @@ export function Tabs(p: { label: string; tabs: readonly TabSpec[];
   const shown = ids.includes(now) ? now : ids[0] ?? "";
   const key = (e: KeyboardEvent<HTMLButtonElement>): void => {
     const i = ids.indexOf(shown);
-    const to = e.key === "ArrowRight" ? ids[(i + 1) % ids.length]
-      : e.key === "ArrowLeft" ? ids[(i - 1 + ids.length) % ids.length]
+    // Right to left, the arrows point the other way.
+    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+    const next = rtl ? "ArrowLeft" : "ArrowRight";
+    const back = rtl ? "ArrowRight" : "ArrowLeft";
+    const to = e.key === next ? ids[(i + 1) % ids.length]
+      : e.key === back ? ids[(i - 1 + ids.length) % ids.length]
         : undefined;
     if (to === undefined) return;
     e.preventDefault();

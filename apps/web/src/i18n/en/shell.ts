@@ -122,4 +122,6 @@ export const shell = {
   sinceNotice: "You have been signed in since {time}. Sign out when " +
     "you leave.",
   sinceDismiss: "Dismiss",
+  toArabic: "Switch to Arabic (right to left)",
+  toEnglish: "Switch to English (left to right)",
 } satisfies EnNamespace;

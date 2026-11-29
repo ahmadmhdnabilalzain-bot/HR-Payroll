@@ -1,9 +1,8 @@
 import { seatOf } from "../nav/seats";
 import { PRODUCT_NAME } from "../brand";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { hrefOf, navigate, type Route } from "../demo/route";
 import { useDemo } from "../demo/state";
-import { showArabic } from "../demo/flags";
 import { useLocale } from "../i18n/LocaleProvider";
 import { useTheme } from "../theme/ThemeProvider";
 import {
@@ -55,7 +54,6 @@ export function Ribbon() {
 
 export function TopBar(p: { route: Route; onSearch(): void }) {
   const { lang, t } = useLocale();
-  const { data } = useDemo();
   return (
     <header className={s.bar} data-vt="bar">
       <Ribbon />
@@ -80,7 +78,7 @@ export function TopBar(p: { route: Route; onSearch(): void }) {
             <AmountsToggle />
             <ThemeToggle />
           </span>
-          {showArabic(data.arReviewed, location.search) && <LangToggle />}
+          <LangToggle />
           <RoleMenu />
         </div>
       </div>
@@ -204,18 +202,25 @@ function ThemeToggle() {
   );
 }
 
+/**
+ * The language switch, beside the theme switch: it shows the name of
+ * the language it switches to, in that language's own script. The
+ * review status of the Arabic text is said here and nowhere else.
+ */
 function LangToggle() {
   const { lang, t, setLang } = useLocale();
   const next = lang === "en" ? "ar" : "en";
+  const shown = next === "ar" ? t("common.arabic") : t("common.english");
+  const help = useId();
   return (
     <button type="button" className={s.langBtn} lang={next}
-      title={t("common.language")}
+      aria-label={`${shown} - ${next === "ar" ? t("shell.toArabic")
+        : t("shell.toEnglish")}`}
+      aria-describedby={help} title={t("common.arReviewBanner")}
       onClick={() => setLang(next)}>
-      <span className={s.langLong}>
-        {next === "ar" ? t("common.arabic") : t("common.english")}
-      </span>
-      <span className={s.langShort} aria-hidden="true">
-        {next === "ar" ? "ع" : "EN"}
+      <span>{shown}</span>
+      <span id={help} className="visually-hidden" lang={lang}>
+        {t("common.arReviewBanner")}
       </span>
     </button>
   );

@@ -345,3 +345,9 @@
     min-inline-size: 100%;
   }
 }
+
+/* The marker bar sits on the start edge: it moves to the right in RTL. */
+[dir="rtl"] .mine,
+[dir="rtl"] .step[data-mine="true"] {
+  box-shadow: inset -3px 0 0 var(--color-text);
+}

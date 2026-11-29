@@ -674,3 +674,8 @@ button.person {
 .level1 > .node > .row .person[data-focus="true"] {
   box-shadow: inset 0 0 0 1px var(--color-text);
 }
+
+[dir="rtl"] .person[data-me="true"],
+[dir="rtl"] .person[data-focus="true"] {
+  box-shadow: inset -3px 0 0 var(--color-text);
+}

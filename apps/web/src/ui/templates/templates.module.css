@@ -481,6 +481,11 @@ a.row[aria-current="true"] {
   box-shadow: inset 2px 0 0 var(--color-text);
 }
 
+/* The marker bar is on the start edge: the right in RTL. */
+[dir="rtl"] a.row[aria-current="true"] {
+  box-shadow: inset -2px 0 0 var(--color-text);
+}
+
 a.row:focus-visible {
   outline: 2px solid var(--color-focus, var(--color-text));
   outline-offset: -2px;

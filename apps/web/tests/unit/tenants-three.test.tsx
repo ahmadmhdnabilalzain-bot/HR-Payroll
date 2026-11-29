@@ -553,7 +553,7 @@ describe("the command palette", () => {
     const data = buildDemoData();
     const t = createT("en");
     return commands({ data, state, dispatch: () => undefined, t,
-      lang: "en", arabicShown: false, toggleTheme: () => undefined,
+      lang: "en", toggleTheme: () => undefined,
       toggleLang: () => undefined, switchRole: () => undefined,
       areas: areasFor({ role, grants: [] }).map((a) => ({ id: a.id,
         label: a.label.en, icon: WORD_ICON[a.section],

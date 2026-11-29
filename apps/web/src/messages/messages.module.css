@@ -621,6 +621,10 @@ a.ref {
   transition: transform var(--dur-slow, 320ms) var(--ease-out);
 }
 
+[dir="rtl"] .option::before {
+  transform-origin: right;
+}
+
 .option[aria-pressed="true"] {
   box-shadow: inset 0 0 0 2px var(--color-text);
   font-weight: 600;

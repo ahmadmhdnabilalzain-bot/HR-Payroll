@@ -20,8 +20,12 @@ pnpm --filter @payroll/web build:offline
 - Hash routing (`#/section/rest`): every visit loads `index.html`, so
   a static host needs no rewrite rule, and the offline file works on
   `file://`.
-- `?ar=1` shows the Arabic switch; `?ar=0` hides it. By default Arabic
-  follows `DEMO_AR_REVIEWED` from the data package (false today).
+- Arabic is always available: the top bar's language button
+  (`العربية` / `English`) switches the whole app, right to left, and the
+  choice is kept in this browser. The review status is said once, in
+  that button's tooltip: the text is checked by an automated method and
+  not reviewed by a native speaker. (`?ar=1` and `DEMO_AR_REVIEWED` no
+  longer hide anything.)
 
 ## Look and shell (ink and grey)
 

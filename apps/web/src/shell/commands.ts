@@ -36,7 +36,6 @@ export interface Env {
   dispatch(a: Action): void;
   t: T;
   lang: Lang;
-  arabicShown: boolean;
   toggleTheme(): void;
   toggleLang(): void;
   switchRole(role: Role): void;
@@ -150,11 +149,9 @@ function actions(e: Env): Command[] {
       keywords: "opening welcome intro story replay",
       run: () => { location.hash = WELCOME_HASH; } });
   }
-  if (e.arabicShown) {
-    list.push({ id: "lang", group: "actions", label: e.t("shell.actLang"),
-      hint: "", icon: "chevronEnd", keywords: "arabic english language",
-      run: e.toggleLang });
-  }
+  list.push({ id: "lang", group: "actions", label: e.t("shell.actLang"),
+    hint: "", icon: "chevronEnd", keywords: "arabic english language",
+    run: e.toggleLang });
   return [...doFirst(e, company), ...list];
 }
 

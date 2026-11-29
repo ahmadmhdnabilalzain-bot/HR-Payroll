@@ -3,6 +3,7 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState,
   type KeyboardEvent, type RefObject } from "react";
 import type { OrgChartNode } from "../../demo/data/team-types";
 import { useDemo } from "../../demo/state";
+import { trailArrow } from "../../i18n/arrow";
 import b from "../../ui/button.module.css";
 import { Icon } from "../../ui/Icon";
 import { PageHead } from "../../ui/templates";
@@ -121,6 +122,8 @@ export function OrgChart(q0: { focus?: string | undefined }) {
     const at = rows.indexOf(here);
     const id = here.dataset.person ?? "";
     const node = all.get(id)?.node;
+    // Right to left, "open" is the left arrow and "up a level" the right.
+    const rtl = getComputedStyle(here).direction === "rtl";
     const go = (el: HTMLElement | undefined): void => {
       if (el === undefined) return;
       e.preventDefault();
@@ -130,12 +133,12 @@ export function OrgChart(q0: { focus?: string | undefined }) {
     else if (e.key === "ArrowUp") go(rows[at - 1]);
     else if (e.key === "Home") go(rows[0]);
     else if (e.key === "End") go(rows.at(-1));
-    else if (e.key === "ArrowRight" && node !== undefined &&
-      node.children.length > 0) {
+    else if (e.key === (rtl ? "ArrowLeft" : "ArrowRight") &&
+      node !== undefined && node.children.length > 0) {
       e.preventDefault();
       if (!isOpen(id)) toggle(id, true);
       else go(rows[at + 1]);
-    } else if (e.key === "ArrowLeft") {
+    } else if (e.key === (rtl ? "ArrowRight" : "ArrowLeft")) {
       if (node !== undefined && node.children.length > 0 && isOpen(id) &&
         keep === null) {
         e.preventDefault();
@@ -200,7 +203,8 @@ export function OrgChart(q0: { focus?: string | undefined }) {
         <p className={s.trail} data-trail="">
           {fill(G.org.path, { path: [...pathOf(focus)].reverse()
             .map((id) => all.get(id)!.node.name)
-            .concat(all.get(focus)!.node.name).join(" → ") })}
+            .concat(all.get(focus)!.node.name)
+            .join(` ${trailArrow()} `) })}
         </p>
       )}
       {keep !== null && matches === 0 ? (

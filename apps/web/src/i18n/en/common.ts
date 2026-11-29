@@ -12,7 +12,8 @@ export const common = {
   sampleData: "Demo: fictional data",
   sampleDataHint: "Every person, number and amount here is invented. " +
     "Your entries are kept in this browser tab only.",
-  arReviewBanner: "Arabic text awaiting native review",
+  arReviewBanner: "Arabic text is checked by an automated method and " +
+    "has not been reviewed by a native speaker",
   loading: "Loading",
   tryAgain: "Try again",
   reference: "Reference: {requestId}",

@@ -26,6 +26,10 @@
     color: var(--color-text);
     transform: translateX(2px);
   }
+
+  [dir="rtl"] .row:hover .chevron {
+    transform: scaleX(-1) translateX(2px);
+  }
 }
 
 .row:active:not([aria-disabled="true"]) {
@@ -45,6 +49,11 @@
     color var(--dur-fast) ease;
 }
 
+/* The chevron points the reading way: mirrored in RTL. */
+[dir="rtl"] .chevron {
+  transform: scaleX(-1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .row,
   .chevron {
@@ -53,5 +62,9 @@
 
   .row:hover .chevron {
     transform: none;
+  }
+
+  [dir="rtl"] .row:hover .chevron {
+    transform: scaleX(-1);
   }
 }

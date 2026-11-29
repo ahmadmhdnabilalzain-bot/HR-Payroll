@@ -12,20 +12,25 @@ test("loads-in-english", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
-test("arabic-hidden-until-reviewed", async ({ page }) => {
+/* 24ca: Arabic is no longer hidden. The language button is always in
+ * the bar, says the review status once (its tooltip), and switches the
+ * whole page right to left and back. */
+test("arabic-is-always-offered", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("button", { name: "العربية" }))
-    .toHaveCount(0);
+  const toggle = page.getByRole("button", { name: "العربية" });
+  await expect(toggle).toBeVisible();
+  await expect(toggle).toHaveAttribute("title", /not been reviewed by a/);
+  await expect(page.getByRole("note")).toHaveCount(0);
 });
 
-test("switches-to-arabic", async ({ page }) => {
-  await page.goto("/?ar=1");
+test("switches-to-arabic and back", async ({ page }) => {
+  await page.goto("/");
   await page.getByRole("button", { name: "العربية" }).click();
   await expect(page.locator("html[lang=ar][dir=rtl]")).toHaveCount(1);
-  await expect(page.getByRole("note")).toBeVisible();
   await page.reload();
   await expect(page.locator("html[lang=ar][dir=rtl]")).toHaveCount(1);
-  await expect(page.getByRole("note")).toBeVisible();
+  await page.getByRole("button", { name: "English" }).click();
+  await expect(page.locator("html[lang=en][dir=ltr]")).toHaveCount(1);
 });
 
 test("an entry survives a reload, and reset clears it", async (

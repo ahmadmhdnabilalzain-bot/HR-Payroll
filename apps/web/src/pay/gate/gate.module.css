@@ -320,3 +320,8 @@
 .listRow + .listRow {
   border-block-start: 1px solid var(--color-divider);
 }
+
+/* The arrow between before and after points the reading way. */
+[dir="rtl"] .arrow {
+  transform: scaleX(-1);
+}
