@@ -17,6 +17,7 @@ import {
   type DemoCompany,
   type DemoIssue,
 } from "@payroll/demo-data";
+import { adaptAppraisal } from "./appraisal";
 import { adaptBoard } from "./board";
 import { adaptChecks } from "./checks";
 import { adaptFiles } from "./files";
@@ -160,6 +161,7 @@ export function adapt(c: DemoCompany): DemoData {
     board: adaptBoard(c),
     grades: adaptGrades(c),
     messages: adaptMessages(c),
+    appraisal: adaptAppraisal(c),
   };
 }
 
