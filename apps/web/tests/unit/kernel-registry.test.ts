@@ -33,6 +33,10 @@ interface Today {
 const today: Today = JSON.parse(readWeb(
   "tests/unit/fixtures/today-set.json"));
 
+/** The labour module (site crews, papers, trades). */
+const LABOUR_AREAS = ["labour.crews", "labour.papers", "labour.trades",
+  "labour.report"];
+
 /** The daily-work desk's second batch (append-only, own lines). */
 const DESK_BATCH_2 = [
   "desk.paste",
@@ -56,17 +60,19 @@ const DESK_BATCH_2 = [
 const ADDED = {
   areas: ["commissions.statements", "commissions.clawbacks",
     "commissions.report", "regroles.register", "regroles.report",
-    "commissions.settings", "regroles.list", ...DESK_BATCH_2],
-  sections: ["commissions", "regulated-roles"],
-  itemKinds: ["agent-statement", "regulated-role"],
+    "commissions.settings", "regroles.list", ...DESK_BATCH_2,
+    ...LABOUR_AREAS],
+  sections: ["commissions", "regulated-roles", "labour"],
+  itemKinds: ["agent-statement", "regulated-role", "labour"],
   fixKinds: ["commissions", "regrole"],
   reducers: ["agentcom-prepare", "agentcom-unprepare", "agentcom-decide",
     "agentcom-undecide", "agentcom-book", "agentcom-unbook",
     "regrole-signoff", "regrole-unsign", "agentcom-setting",
-    "agentcom-setting-undo", "regrole-list", "regrole-list-undo"],
+    "agentcom-setting-undo", "regrole-list", "regrole-list-undo",
+    "labour-log", "labour-unlog"],
   stateKeys: ["agentMonths", "regRoleSignoffs", "agentSettings",
-    "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit"],
-  slices: 2,
+    "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour"],
+  slices: 3,
 };
 
 /**

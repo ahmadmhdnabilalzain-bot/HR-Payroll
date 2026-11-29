@@ -194,7 +194,8 @@ describe("T9: a hidden module is absent everywhere, present elsewhere",
       expect(insurer).not.toContain("pay.commission");
       // Everything else is shown to all three, in the same order.
       const rest = (l: string[]): string[] => l.filter((x) =>
-        !own.includes(x) && x !== "pay.commission");
+        !own.includes(x) && x !== "pay.commission" &&
+        !x.startsWith("labour."));
       expect(rest(insurer)).toEqual(rest(bank));
       expect(rest(sme)).toEqual(rest(bank));
       // The reports list is the same filter.
