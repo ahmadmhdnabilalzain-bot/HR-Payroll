@@ -33,6 +33,7 @@ export * from "./openapi-json";
 export * from "./lists";
 export * from "./files";
 export * from "./documents";
+export * from "./document-open";
 export * from "./library";
 export * from "./merge-fields";
 export * from "./letters";
