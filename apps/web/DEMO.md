@@ -1506,3 +1506,26 @@ monitor". Built on the request catalogue; no parallel machinery.
   need people data that the store's start state does not have). The
   demo clock does not advance, so an automatic reminder only shows as a
   date. Technicians other than the systems engineer are names only.
+
+
+## Shifts and branch pay (`src/shifts/`, slice `demo/shifts-state.ts`)
+
+Spec: `docs/specs/2026-11-29-shifts-branches.md`. Status: demo scene.
+- Routes: `#/time-off/shifts[/<tab>[/<branch>[/<monday>]]]` with tabs
+  roster, coverage, open, patterns, pay, reports (HR, GM, branch manager;
+  IT and employees are outside). `#/me/shifts` is the person's own page.
+- Item types added to the shared item page: `shift-gap`, `shift-warning`,
+  `shift-claim`, `shift-swap` (resolvers in `shifts/resolve.ts`, fix in
+  `shifts/ShiftFix.tsx`). Audit lines are filed under the item id.
+- One action, `sh-do`, carries a list of small ops and an audit text;
+  `invertOps` makes the exact undo (toast). Counter ids come from `nextN`.
+- Logic is pure in `packages/demo-data/src/shifts-*.ts` and reaches the app
+  only through `demo/data/shifts.ts` (`d.shifts.lib`). No engine change:
+  `checkRoster`, `computeDaySheet`, `calculatePayslip` are used as they are.
+- Branch pay is a breakdown of the one run; `tieOut` lines are shown and
+  tested. Branch manager signs off (Khalidiya is seeded as signed); HR
+  consolidates, or records why a branch went ahead unsigned.
+- Rest between shifts (sample 12 hours) and split-shift pay are not in the
+  rule pack: shown as company setting, unverified, counsel to confirm.
+- Not decisions in the approvals inbox: "Waiting for a decision" is
+  unchanged.

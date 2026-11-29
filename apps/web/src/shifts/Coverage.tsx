@@ -45,7 +45,7 @@ function RoleGrid(p: { role: RoleKey; branchId: string; week: string[];
                     : "ok";
                 return (
                   <td key={x}><span className={s.cov}
-                    data-state={c.status}>{c.have} of {c.min}, {word}
+                    data-state={c.status}>{c.have}, min {c.min}, {word}
                   </span></td>
                 );
               })}

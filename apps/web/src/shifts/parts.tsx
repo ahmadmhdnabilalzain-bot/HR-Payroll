@@ -12,6 +12,7 @@ import {
   type Tab,
   type Where,
 } from "./route";
+import tpl from "../ui/templates/templates.module.css";
 import s from "./shifts.module.css";
 
 /** "2 to 8 November 2026". */
@@ -31,7 +32,7 @@ export function Frame(p: { where: Where; scope: Scope; title: string;
   const tabs = TABS.filter(([id]) => id !== "pay" || p.scope.sawCost ||
     p.scope.role === "manager");
   return (
-    <section className={s.page} aria-labelledby="shifts-h">
+    <section className={`${tpl.page} ${s.page}`} aria-labelledby="shifts-h">
       <PageHead id="shifts-h" title={p.title} lede={p.lede}
         actions={p.actions} />
       <nav aria-label="Shifts"><ul className={s.tabs}>

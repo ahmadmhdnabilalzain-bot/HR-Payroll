@@ -11,6 +11,7 @@ import { buildView, cellFor, claimCheck, isPublished, swapCheck }
   from "./model";
 import { audit, Ids } from "./ops";
 import { CellFace, weekText } from "./parts";
+import tpl from "../ui/templates/templates.module.css";
 import s from "./shifts.module.css";
 
 /**
@@ -54,7 +55,7 @@ export function MyShifts() {
     setMate("");
   };
   return (
-    <section className={s.page} aria-labelledby="mys-h">
+    <section className={`${tpl.page} ${s.page}`} aria-labelledby="mys-h">
       <PageHead id="mys-h" title="My shifts" lede={"Your published roster, " +
         "the days you cannot work, open shifts you can take and swaps. " +
         "Rule checks run before anything is sent."} />

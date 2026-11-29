@@ -251,7 +251,8 @@ function suggestOne(c: Ctx, g: Gap, p: Person, shiftId: string,
     : mode === "same-branch" ? "Same branch, free to change shift"
       : mode === "rest-day" ? "Not rostered that day: rest-day work"
         : "Stays two hours longer: overtime");
-  if (cur.kind === "shift" && cur.shiftId !== null) {
+  if (cur.kind === "shift" && cur.shiftId !== null &&
+    cur.shiftId !== shiftId) {
     why.push(`Moves from ${shiftDef(cur.shiftId).label.toLowerCase()} ` +
       `to ${shiftDef(shiftId).label.toLowerCase()}`);
   }

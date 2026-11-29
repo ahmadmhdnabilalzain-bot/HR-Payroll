@@ -45,7 +45,7 @@ export const SHIFTS: readonly ShiftDef[] = [
   mk("S-EARLY", "Early", "early", [[420, 960]], 60),
   mk("S-LATE", "Late", "late", [[660, 1200]], 60),
   mk("S-SPLIT", "Split", "split", [[480, 720], [960, 1200]], 240),
-  mk("S-NIGHT", "Night", "night", [[1320, 1800]], 30),
+  mk("S-NIGHT", "Night", "night", [[1320, 1800]], 60),
   mk("S-DAY-X2", "Day plus 2 hours", "extra", [[480, 1140]], 60),
   mk("S-SAT", "Saturday counter", "saturday", [[480, 780]], 0),
 ];
