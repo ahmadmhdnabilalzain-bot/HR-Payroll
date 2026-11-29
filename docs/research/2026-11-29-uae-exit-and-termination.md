@@ -255,6 +255,40 @@ fitness, before he has completed the leaves legally entitled to him".
    demo's order "settlement document signed, then cancellation" is the
    owner's ruling 24cc, not a statutory ordering found in the text.
 
+## 5. Addendum: MOHRE pages, unemployment insurance, Savings Scheme
+
+Added 2026-11-29 after a second pass.
+
+- MOHRE "Dear Worker - Know Your Rights" (tier 2, page modified 2026-11-27):
+  https://mohre.gov.ae/en/guidance-and-awareness-portal-new/employee-companies/dear-worker-know-your-rights
+  It repeats the Art 51 gratuity text ("The employer may deduct from the end
+  of service benefits any amounts payable under the law or a judgment") and
+  says a worker in a disputed case must "Submit a request to the Ministry to
+  cancel the original work permit within 14 days from the issuance of the
+  final judgment". It has no signed-receipt step.
+- MOHRE Work Bundle (page modified 2026-11-29):
+  https://mohre.gov.ae/en/guidance-and-awareness-portal-new/work-bundle
+  "Employee Work Permit Cancellation: This service allows employers to cancel
+  work permits for employees who are no longer needed." The page lists no
+  document or acknowledgement requirement. The MOHRE service page for
+  cancellation itself was not opened, so "no signed acknowledgement required
+  for cancellation" stays NOT FOUND, not "confirmed absent". The
+  settlement-then-cancellation order is the owner's ruling (24cc).
+- Unemployment insurance (ILOE), MOHRE news, 13 Dec 2023:
+  https://mohre.gov.ae/en/media-center/news/13/12/2023/fines-to-be-imposed-on-workers-who-fail-to-comply-with-the-unemployment-insurance-scheme
+  and https://www.iloe.ae/ . "The compensation is paid for a maximum of three
+  months from the date of unemployment for each claim, provided the employee
+  in question was not terminated for disciplinary reasons, and has not
+  voluntarily resigned." The insurer pays it, not the employer; claim rules
+  are the insurer's. The demo lists it as information only, "Not computed".
+- Savings Scheme (UAE-E): for enrolled employees "the employer must cease to
+  apply the traditional end-of-service gratuity system for those employees,
+  and must calculate and settle any gratuity accrued prior to enrolment". For
+  an enrolled person the Art 51 figure is therefore not the whole answer:
+  "Not computed" until the client says who is enrolled.
+- Accommodation: Know Your Rights lists a worker duty to leave employer
+  accommodation within 30 days of the end of service (information only).
+
 ## Not found (do not guess)
 
 - Any article requiring a signed settlement or acknowledgement by the worker.
