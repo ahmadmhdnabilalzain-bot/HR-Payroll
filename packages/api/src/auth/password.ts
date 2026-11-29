@@ -1,10 +1,47 @@
 import { scrypt, timingSafeEqual, type ScryptOptions } from "node:crypto";
+import { ApiError } from "../http/errors";
 
 const R = 8;
 const P = 1;
 const KEY_LEN = 32;
 
+/**
+ * At most `max` hashes run at once (each holds 64 MiB at the
+ * production cost and shares Node's thread pool with file and DNS
+ * work); up to `queue` more wait; beyond that 429, so a flood of
+ * sign-ins cannot exhaust memory or starve the rest of the API.
+ */
+export function scryptGate(max: number, queue: number) {
+  let running = 0;
+  const waiting: (() => void)[] = [];
+  return async function slot<T>(run: () => Promise<T>): Promise<T> {
+    if (running >= max) {
+      if (waiting.length >= queue) {
+        const e = new ApiError("RATE_LIMITED");
+        e.retryAfterSeconds = 1;
+        throw e;
+      }
+      await new Promise<void>((resolve) => waiting.push(resolve));
+    } else {
+      running++;
+    }
+    try {
+      return await run();
+    } finally {
+      const next = waiting.shift();
+      if (next === undefined) running--;
+      else next();
+    }
+  };
+}
+
+const slot = scryptGate(4, 64);
+
 function derive(pw: string, salt: Buffer, N: number): Promise<Buffer> {
+  return slot(() => deriveNow(pw, salt, N));
+}
+
+function deriveNow(pw: string, salt: Buffer, N: number): Promise<Buffer> {
   const opts: ScryptOptions = { N, r: R, p: P, maxmem: 256 * N * R };
   return new Promise((resolve, reject) => {
     scrypt(pw.normalize("NFKC"), salt, KEY_LEN, opts, (err, key) =>

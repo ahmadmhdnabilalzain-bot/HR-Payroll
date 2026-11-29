@@ -26,6 +26,11 @@ export interface Config {
    * (payroll_backup), for jobs that visit every tenant.
    */
   jobsListUrl: string | null;
+  /**
+   * TRUST_PROXY_HOPS: reverse proxies in front of the API (0 to 3).
+   * Sets how the caller's address is read for sign-in throttling.
+   */
+  trustProxyHops: number;
 }
 
 const KEY_MESSAGE = "PAYROLL_MASTER_KEY must be 32 bytes base64";
@@ -53,6 +58,10 @@ export function loadConfig(env: Record<string, string | undefined>)
   if (receiptsDir === undefined || receiptsDir === "") {
     throw new Error("RECEIPTS_DIR is required");
   }
+  const hops = Number(env.TRUST_PROXY_HOPS ?? "0");
+  if (!Number.isInteger(hops) || hops < 0 || hops > 3) {
+    throw new Error("TRUST_PROXY_HOPS must be a whole number from 0 to 3");
+  }
   return { databaseUrl, migrateUrl: env.MIGRATE_DATABASE_URL ?? databaseUrl,
     masterKey: key, port, receiptsDir, channels: loadChannelConfig(env),
     publicApiBaseUrl: httpsUrl(env, "PUBLIC_API_BASE_URL"),
@@ -62,5 +71,6 @@ export function loadConfig(env: Record<string, string | undefined>)
     chromeNoSandbox: env.CHROME_NO_SANDBOX === "1",
     jobsListUrl: env.JOBS_LIST_DATABASE_URL === undefined ||
       env.JOBS_LIST_DATABASE_URL === "" ? null
-      : env.JOBS_LIST_DATABASE_URL };
+      : env.JOBS_LIST_DATABASE_URL,
+    trustProxyHops: hops };
 }

@@ -129,7 +129,7 @@ const WA_HOOK: readonly RouteDef[] = [
     path: "/v1/hooks/whatsapp", query: WhatsAppHookQuery,
     response: HookChallenge, contentType: "text/plain" }),
   pub({ id: "whatsAppHook", method: "POST", path: "/v1/hooks/whatsapp",
-    response: HookAck, rawBody: true }),
+    response: HookAck, rawBody: true, bodyLimit: 256 * 1024 }),
 ];
 
 const one = { params: IdParams };

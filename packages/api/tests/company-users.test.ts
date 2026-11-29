@@ -87,18 +87,21 @@ describe("company and users", () => {
     expect(ok.body.memberships.length).toBe(2);
   });
 
-  it("accept-invite password guesses count toward lockout", async () => {
-    const b = await signup(ctx.app, "beta");
-    const token = await invite(ctx, a, b.email, "employee");
-    for (let i = 0; i < 5; i++) {
-      const r = await accept(ctx, token, "not the password!");
-      expect(r.body.error.code).toBe("INVALID_CREDENTIALS");
-    }
-    const locked = await accept(ctx, token);
-    expect(locked.status).toBe(423);
-    expect(locked.body.error.code).toBe("ACCOUNT_LOCKED");
-    expect((await login(ctx.app, b.email, PASSWORD)).status).toBe(423);
-  });
+  it("accept-invite password guesses are delayed, never a lock-out",
+    async () => {
+      const b = await signup(ctx.app, "beta");
+      const token = await invite(ctx, a, b.email, "employee");
+      for (let i = 0; i < 5; i++) {
+        const r = await accept(ctx, token, "not the password!");
+        expect(r.body.error.code).toBe("INVALID_CREDENTIALS");
+      }
+      const held = await accept(ctx, token);
+      expect(held.status).toBe(401);
+      expect(held.body.error.code).toBe("INVALID_CREDENTIALS");
+      expect((await login(ctx.app, b.email, PASSWORD)).status).toBe(401);
+      ctx.clock.advance(61_000);
+      expect((await accept(ctx, token)).status).toBe(200);
+    });
 
   it("the owner changes a role with MFA; the last owner stays", async () => {
     const hr = await accept(ctx, await invite(ctx, a, "hr@example.com",

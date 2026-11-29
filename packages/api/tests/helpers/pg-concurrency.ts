@@ -29,15 +29,17 @@ const statuses = (rs: { status: number }[]) =>
 
 /** Races that pglite cannot show (it runs one transaction at a time). */
 export function pgConcurrencyCases(open: () => Promise<DbPair>): void {
-  it("20 parallel wrong passwords: 5 counted, then locked", async () => {
+  it("20 parallel wrong passwords: 5 checked, 15 delayed", async () => {
     const ctx = await makeApp({ db: (await open()).db });
     const a = await signup(ctx.app, "race");
     const rs = await Promise.all(Array.from({ length: 20 }, () =>
       login(ctx.app, a.email, "wrong password!!")));
     const s = statuses(rs);
-    expect(s.filter((x) => x === 401).length).toBe(5);
-    expect(s.filter((x) => x === 423).length).toBe(15);
-    expect((await login(ctx.app, a.email, PASSWORD)).status).toBe(423);
+    // One answer for all of them, and the delay holds the other 15.
+    expect(s.filter((x) => x === 401).length).toBe(20);
+    expect(ctx.logs.filter((l) => l.event === "auth.login-held").length)
+      .toBe(15);
+    expect((await login(ctx.app, a.email, PASSWORD)).status).toBe(401);
   });
 
   it("one TOTP code sent twice at once signs in once", async () => {

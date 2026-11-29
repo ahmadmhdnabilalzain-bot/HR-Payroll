@@ -2,13 +2,24 @@ import type { LoginRequest, LoginResponse, Me } from "@payroll/contract";
 import type { Db } from "../db/db";
 import type { HandlerDeps } from "../deps";
 import type { Enter } from "../http/context";
+import {
+  accountFailed,
+  gateIp,
+  ipFailed,
+  pairCleared,
+  pairHeld,
+} from "../http/auth-throttle";
 import { ApiError } from "../http/errors";
 import { membershipsOf, toUser, userById, type UserRow } from "./accounts";
 import { hashPassword, verifyPassword } from "./password";
 import { createSession } from "./session";
 import { base32Decode, totpStep } from "./totp";
 
-/** Security policy (not statutory): 5 failures lock for 15 minutes. */
+/**
+ * Security policy (not statutory): 5 wrong passwords on a signed-in
+ * check (MFA set-up) lock that check for 15 minutes. Sign-in itself
+ * is throttled per (account, address) in http/auth-throttle.ts.
+ */
 export const MAX_FAILED_LOGINS = 5;
 export const LOCK_MS = 15 * 60 * 1000;
 
@@ -94,23 +105,36 @@ export async function consumeTotp(tx: Db, deps: HandlerDeps, u: UserRow,
 
 type Outcome =
   | { kind: "ok"; userId: string; mfa: boolean }
-  | { kind: "fail" }
-  | { kind: "locked" };
+  | { kind: "fail"; userId: string | null };
 
+/** Where a sign-in came from, for throttling and security events. */
+export interface Net {
+  ip: string;
+  requestId: string;
+}
+
+/**
+ * The password and code check. Every way to fail (no such account, a
+ * service account, an SSO-only account with no password, a wrong
+ * password, a wrong code) burns one hash at the same cost and returns
+ * the same outcome, so neither the answer nor its timing says which.
+ * The database lock is not used here: it belongs to the signed-in
+ * checks (`passwordCheck`), because anyone can type a wrong password.
+ */
 async function check(tx: Db, deps: HandlerDeps, b: LoginRequest)
   : Promise<Outcome> {
   const u = await lockUser(tx, { email: b.email });
   // API key service users never sign in with a password.
-  if (u === null || u.kind === "service") {
+  if (u === null || u.kind === "service" || u.password_hash === null) {
     await verifyPassword(b.password, await dummyHash(deps));
-    return { kind: "fail" };
+    return { kind: "fail", userId: null };
   }
-  const pw = await passwordCheck(tx, deps, u, b.password);
-  if (pw !== "ok") return { kind: pw };
+  if (!await verifyPassword(b.password, u.password_hash)) {
+    return { kind: "fail", userId: u.id };
+  }
   if (b.totp !== undefined &&
     !(u.mfa_enrolled && await consumeTotp(tx, deps, u, b.totp))) {
-    await recordFailure(tx, deps, u.id);
-    return { kind: "fail" };
+    return { kind: "fail", userId: u.id };
   }
   await tx.query("UPDATE users SET failed_logins = 0, locked_until = NULL" +
     " WHERE id = $1", [u.id]);
@@ -123,16 +147,33 @@ export function credentialError(outcome: "fail" | "locked"): ApiError {
 }
 
 /**
- * Every sign-in password check goes through here. The failure counter
- * commits before the error is thrown, so the lockout holds even
- * though the response is 401.
+ * Every sign-in password check goes through here. In order: the
+ * address limit (429, before any hashing), the (account, address)
+ * delay (answered like a wrong password, after burning one hash so
+ * the time matches), then the check. One answer, 401
+ * INVALID_CREDENTIALS, for unknown, wrong and delayed. Failures are
+ * logged as security events by user id, never with the email.
  */
 export async function verifyCredentials(enter: Enter, deps: HandlerDeps,
-  b: LoginRequest): Promise<{ userId: string; mfa: boolean }> {
+  b: LoginRequest, net: Net): Promise<{ userId: string; mfa: boolean }> {
+  gateIp(deps, net.ip, "auth");
+  if (pairHeld(deps, b.email, net.ip)) {
+    await verifyPassword(b.password, await dummyHash(deps));
+    deps.log({ requestId: net.requestId, event: "auth.login-held",
+      ip: net.ip });
+    throw credentialError("fail");
+  }
   const out = await enter({ companyId: null, userId: null },
     (tx) => check(tx, deps, b));
-  if (out.kind !== "ok") throw credentialError(out.kind);
-  return out;
+  if (out.kind === "ok") {
+    pairCleared(deps, b.email, net.ip);
+    return out;
+  }
+  ipFailed(deps, net.ip);
+  deps.log({ requestId: net.requestId, event: "auth.login-failed",
+    userId: out.userId, ip: net.ip });
+  if (out.userId !== null) accountFailed(deps, out.userId, net.requestId);
+  throw credentialError("fail");
 }
 
 /** Session, user and memberships. `tx` must have app.user_id set. */
@@ -146,8 +187,8 @@ export async function signedIn(tx: Db, deps: HandlerDeps, userId: string,
 }
 
 export async function login(enter: Enter, deps: HandlerDeps,
-  b: LoginRequest): Promise<LoginResponse> {
-  const out = await verifyCredentials(enter, deps, b);
+  b: LoginRequest, net: Net): Promise<LoginResponse> {
+  const out = await verifyCredentials(enter, deps, b, net);
   return enter({ companyId: null, userId: out.userId },
     (tx) => signedIn(tx, deps, out.userId, out.mfa));
 }

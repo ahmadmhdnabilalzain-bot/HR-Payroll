@@ -9,6 +9,7 @@ import { insertMembership, insertUser, userByEmail } from
   "../auth/accounts";
 import { signedIn, verifyCredentials } from "../auth/login";
 import { hashPassword } from "../auth/password";
+import { gateIp } from "../http/auth-throttle";
 import { newSecret, tokenHash } from "../auth/session";
 import type { Db } from "../db/db";
 import { UUID } from "../db/tenant";
@@ -194,7 +195,8 @@ async function verifiedExisting(ctx: ReqCtx<AcceptInviteRequest>,
     (tx) => userByEmail(tx, email));
   if (existing === null) return null;
   const ok = await verifyCredentials(enter, deps, { email,
-    password: ctx.body.password });
+    password: ctx.body.password }, { ip: ctx.clientIp,
+    requestId: ctx.requestId });
   return ok.userId;
 }
 
@@ -202,6 +204,7 @@ async function acceptInvite(ctx: ReqCtx<AcceptInviteRequest>) {
   const raw = ctx.body.setupToken.split(".")[0] ?? "";
   if (!UUID.test(raw)) throw new ApiError("INVITE_INVALID");
   const { deps } = ctx;
+  gateIp(deps, ctx.clientIp, "auth");
   const companyId = raw.toLowerCase();
   const verifiedId = await verifiedExisting(ctx, companyId);
   const userId = await ctx.enter({ companyId, userId: null },
