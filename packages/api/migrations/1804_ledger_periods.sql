@@ -121,9 +121,13 @@ CREATE TRIGGER lock_exceptions_move
   BEFORE UPDATE ON lock_exceptions
   FOR EACH ROW EXECUTE FUNCTION lock_exceptions_move();
 
--- A journal lands in a closed month only under a signed-off post
--- exception for that month; in a soft-closed month, only as a manual
--- entry or under one. (Who may post manually is the service's check.)
+-- A journal lands in a closed month only under ONE signed-off post
+-- exception that names it and is marked used by it, in the same
+-- transaction; in a soft-closed month, only as a manual entry or under
+-- one. Checked at commit (the exception is marked used after the
+-- journal exists). The exception must name this journal's source or the
+-- journal it reverses, and must not have expired when the journal was
+-- written. Who may post manually is the service's check.
 CREATE FUNCTION journals_period_guard() RETURNS trigger
   LANGUAGE plpgsql
   AS $$
@@ -134,24 +138,29 @@ BEGIN
     WHERE company_id = NEW.company_id AND entity_id = NEW.entity_id
       AND year = NEW.period_year AND month = NEW.period_month;
   IF st IS NULL OR st = 'open' THEN
-    RETURN NEW;
+    RETURN NULL;
   END IF;
   IF st = 'soft-closed' AND NEW.origin = 'manual' THEN
-    RETURN NEW;
+    RETURN NULL;
   END IF;
   IF EXISTS (SELECT 1 FROM lock_exceptions x
     WHERE x.company_id = NEW.company_id AND x.entity_id = NEW.entity_id
-      AND x.kind = 'post' AND x.status = 'signed-off'
+      AND x.kind = 'post' AND x.status = 'used'
+      AND x.used_journal_id = NEW.id
       AND x.period_year = NEW.period_year
-      AND x.period_month = NEW.period_month) THEN
-    RETURN NEW;
+      AND x.period_month = NEW.period_month
+      AND x.expires_at > NEW.created_at
+      AND (x.subject_ref = NEW.source_type || ':' || NEW.source_id
+        OR x.subject_ref = NEW.reverses_id::text)) THEN
+    RETURN NULL;
   END IF;
   RAISE EXCEPTION 'the period % % is % for this posting', NEW.period_year,
     NEW.period_month, st;
 END
 $$;
-CREATE TRIGGER journals_period_guard
-  BEFORE INSERT ON journals
+CREATE CONSTRAINT TRIGGER journals_period_guard
+  AFTER INSERT ON journals
+  DEFERRABLE INITIALLY DEFERRED
   FOR EACH ROW EXECUTE FUNCTION journals_period_guard();
 
 DO $$

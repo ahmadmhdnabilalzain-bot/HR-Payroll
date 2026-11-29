@@ -200,18 +200,27 @@ export function matrixCases(open: () => Promise<DbPair>): void {
   });
 
   describe("the database guard behind the service", () => {
-    const raw = (month: number, origin: string) => w.owner.as((tx) =>
-      tx.query(
+    const raw = (month: number, origin: string) => w.owner.as(async (tx) => {
+      const id = `00000000-0000-4000-8000-0000000e00${month}0`;
+      await tx.query(
         `INSERT INTO journals (id, company_id, entity_id, series, number,
            entry_date, posting_date, period_year, period_month, origin,
            source_type, source_id, created_by, prepared_by, signed_off_by,
            line_count, total_debit, tx_id, chain_seq, prev_hash, hash,
            created_at)
-         VALUES (gen_random_uuid(), $1, $2, 'RW', 1, $3, $3, 2026, $4, $5,
+         VALUES ($11, $1, $2, 'RW', 1, $3, $3, 2026, $4, $5,
            'raw', 'raw-1', $6, $7, $8, 2, 5, 0, 77, $9, $9, $10)`,
         [COMPANY_A, w.entityId, `2026-0${month}-10`, month, origin,
           w.owner.id, origin === "manual" ? maker.id : null,
-          origin === "manual" ? checker.id : null, "9".repeat(64), AT]));
+          origin === "manual" ? checker.id : null, "9".repeat(64), AT, id]);
+      await tx.query(
+        `INSERT INTO journal_lines (company_id, journal_id, entity_id,
+           line_no, account_code, debit, credit, account_class,
+           source_type, source_id) VALUES
+           ($1, $2, $3, 1, '6120', 5, 0, 'normal', 'raw', 'r'),
+           ($1, $2, $3, 2, '2010', 0, 5, 'normal', 'raw', 'r')`,
+        [COMPANY_A, id, w.entityId]);
+    });
     it("refuses a raw insert into a closed or soft-closed month",
       async () => {
         await lockMonth("2026-03", "closed");
@@ -219,6 +228,100 @@ export function matrixCases(open: () => Promise<DbPair>): void {
         await expect(raw(3, "manual")).rejects.toThrow(/is closed/);
         await expect(raw(4, "system")).rejects.toThrow(/is soft-closed/);
       });
+  });
+
+  describe("a post exception binds to one journal", () => {
+    const signed = async (ref: string, expiresAt = LATER) => {
+      const id = await poster.as((tx, p, s) => requestLockException(tx, p, s,
+        { kind: "post", period: "2026-03", subjectRef: ref,
+          reason: "adjustment", expiresAt }));
+      await fin.as((tx, p, s) => signOffLockException(tx, p, s, id),
+        { mfa: true });
+      return id;
+    };
+    /** Raw journal in March; optionally marks an exception used by it. */
+    const rawJournal = (o: { ref: string; seq: number; createdAt?: string;
+      use?: string | null; source?: string }) => w.owner.as(async (tx) => {
+      const id = "00000000-0000-4000-8000-0000000f" +
+        String(o.seq).padStart(4, "0");
+      await tx.query(
+        `INSERT INTO journals (id, company_id, entity_id, series, number,
+           entry_date, posting_date, period_year, period_month, origin,
+           source_type, source_id, created_by, line_count, total_debit,
+           tx_id, chain_seq, prev_hash, hash, created_at)
+         VALUES ($1, $2, $3, 'RX', $4, '2026-03-10', '2026-03-10', 2026, 3,
+           'system', 'test-event', $5, $6, 2, 5, 0, $4, $7, $7, $8)`,
+        [id, COMPANY_A, w.entityId, o.seq, o.source ?? "x", w.owner.id,
+          "8".repeat(64), o.createdAt ?? AT]);
+      await tx.query(
+        `INSERT INTO journal_lines (company_id, journal_id, entity_id,
+           line_no, account_code, debit, credit, account_class,
+           source_type, source_id) VALUES
+           ($1, $2, $3, 1, '6120', 5, 0, 'normal', 'raw', 'r'),
+           ($1, $2, $3, 2, '2010', 0, 5, 'normal', 'raw', 'r')`,
+        [COMPANY_A, id, w.entityId]);
+      if (o.use !== undefined && o.use !== null) {
+        await tx.query(
+          `UPDATE lock_exceptions SET status = 'used',
+             used_journal_id = $3, used_at = $4
+           WHERE company_id = $1 AND id = $2`,
+          [COMPANY_A, o.use, id, AT]);
+      }
+    });
+
+    it("an unrelated or unused signed-off exception unlocks nothing",
+      async () => {
+        await lockMonth("2026-03", "closed");
+        const ex = await signed("test-event:m-1");
+        await expect(rawJournal({ ref: "m-1", seq: 1, source: "m-1" }))
+          .rejects.toThrow(/is closed/);
+        await expect(rawJournal({ ref: "m-1", seq: 2, source: "other",
+          use: ex })).rejects.toThrow(/is closed/);
+      });
+
+    it("the exception that names the journal and is used by it does",
+      async () => {
+        await lockMonth("2026-03", "closed");
+        const ex = await signed("test-event:m-1");
+        await rawJournal({ ref: "m-1", seq: 3, source: "m-1", use: ex });
+        const [x] = await w.admin.query<{ status: string }>(
+          "SELECT status FROM lock_exceptions");
+        expect(x!.status).toBe("used");
+      });
+
+    it("cannot be used twice, by another journal or again",
+      async () => {
+        await lockMonth("2026-03", "closed");
+        const ex = await signed("test-event:m-1");
+        await rawJournal({ ref: "m-1", seq: 4, source: "m-1", use: ex });
+        await expect(rawJournal({ ref: "m-1", seq: 5, source: "m-1",
+          use: ex })).rejects.toThrow(/cannot move from used/);
+        await expect(rawJournal({ ref: "m-1", seq: 6, source: "m-1" }))
+          .rejects.toThrow(/is closed/);
+      });
+
+    it("an expired exception does not count", async () => {
+      await lockMonth("2026-03", "closed");
+      const ex = await signed("test-event:m-1");
+      await expect(rawJournal({ ref: "m-1", seq: 7, source: "m-1",
+        createdAt: "2026-07-01T00:00:00.000Z", use: ex }))
+        .rejects.toThrow(/is closed/);
+    });
+
+    it("a system reversal under an exception spends it", async () => {
+      const id = await system("2026-03-15").then((j) => j.id);
+      await lockMonth("2026-03", "closed");
+      const ex = await signed(id);
+      const r = await svc.as((tx, p, s) => reverseSystemJournal(tx, p, s,
+        id));
+      expect((await dates())[1]).toEqual({ posting_date: "2026-03-15",
+        original_period: null });
+      const [x] = await w.admin.query<{ status: string;
+        used_journal_id: string }>(
+        "SELECT status, used_journal_id FROM lock_exceptions WHERE id = $1",
+        [ex]);
+      expect(x).toEqual({ status: "used", used_journal_id: r.id });
+    });
   });
 
   describe("the three steps of a manual journal", () => {

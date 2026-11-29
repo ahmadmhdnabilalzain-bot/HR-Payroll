@@ -127,7 +127,7 @@ export function controlCases(open: () => Promise<DbPair>): void {
     const raw = (user: string, action: string, hash: string | null,
       subject = "s-1") => w.owner.as((tx) => tx.query(
       `INSERT INTO finance_actions (id, company_id, entity_id,
-         subject_type, subject_id, action, user_id, content_hash, at)
+         subject_type, subject_id, action, user_id, bound_hash, at)
        VALUES (gen_random_uuid(), $1, $2, 'manual-journal', $3, $4, $5,
          $6, $7)`, [COMPANY_A, w.entityId, subject, action, user, hash,
         AT]));

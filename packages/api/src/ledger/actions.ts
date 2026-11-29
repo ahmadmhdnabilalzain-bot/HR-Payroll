@@ -19,14 +19,14 @@ export interface ActionIn {
 interface Prior {
   action: string;
   user_id: string;
-  content_hash: string | null;
+  bound_hash: string | null;
 }
 
 /** Everything done so far on one subject, oldest first. */
 export async function actionsOn(tx: Db, companyId: string,
   subjectType: string, subjectId: string): Promise<Prior[]> {
   return tx.query<Prior>(
-    `SELECT action, user_id, content_hash FROM finance_actions
+    `SELECT action, user_id, bound_hash FROM finance_actions
      WHERE company_id = $1 AND subject_type = $2 AND subject_id = $3
      ORDER BY at, id`, [companyId, subjectType, subjectId]);
 }
@@ -52,7 +52,7 @@ function refuse(a: ActionIn, prior: readonly Prior[]): void {
   }
   if (a.action === "sign-off" && !prior.some((p) =>
     (p.action === "prepare" || p.action === "request")
-    && p.content_hash === (a.contentHash ?? null))) {
+    && p.bound_hash === (a.contentHash ?? null))) {
     throw new CodedError("NOTHING_TO_SIGN_OFF",
       "Nothing prepared matches what is being signed off");
   }
@@ -63,7 +63,7 @@ export async function logAction(tx: Db, a: ActionIn): Promise<void> {
   refuse(a, await actionsOn(tx, a.companyId, a.subjectType, a.subjectId));
   await tx.query(
     `INSERT INTO finance_actions (id, company_id, entity_id, subject_type,
-       subject_id, action, user_id, content_hash, at)
+       subject_id, action, user_id, bound_hash, at)
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
     [a.newId(), a.companyId, a.entityId, a.subjectType, a.subjectId,
       a.action, a.userId, a.contentHash ?? null, a.at]);

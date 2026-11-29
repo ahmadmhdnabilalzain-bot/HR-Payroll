@@ -124,7 +124,7 @@ export async function declineGrant(tx: Db, p: Principal, s: Stamp,
   await audit(tx, p, s, "ledger.grant-declined", g);
 }
 
-/** Takes a grant away (or withdraws a proposal). One owner may; it only narrows. */
+/** Takes a grant away or withdraws a proposal; one owner may (it narrows). */
 export async function revokeGrant(tx: Db, p: Principal, s: Stamp,
   id: string): Promise<void> {
   assertOwner(p);

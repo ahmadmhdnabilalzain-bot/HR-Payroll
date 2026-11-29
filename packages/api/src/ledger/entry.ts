@@ -83,8 +83,13 @@ export async function postSystemJournal(tx: Db, p: Principal, s: Stamp,
     throw new CodedError("ENTITY_MISMATCH", "Wrong entity for this principal");
   }
   const at = await place(tx, p, s, "system", j.entryDate, "-");
-  return insertJournal(tx, writer(p, s, key), { ...j, origin: "system",
-    postingDate: at.postingDate, originalPeriod: at.originalPeriod });
+  const posted = await insertJournal(tx, writer(p, s, key), { ...j,
+    origin: "system", postingDate: at.postingDate,
+    originalPeriod: at.originalPeriod });
+  if (at.exceptionId !== null) {
+    await useException(tx, p, s, at.exceptionId, posted.id);
+  }
+  return posted;
 }
 
 /** A posting worker's reversal of one of its own journals. */
@@ -100,9 +105,13 @@ export async function reverseSystemJournal(tx: Db, p: Principal, s: Stamp,
   }
   const at = await place(tx, p, s, "reversal", header.posting_date,
     journalId);
-  return insertReversal(tx, writer(p, s), journalId, { origin: "system",
-    postingDate: at.postingDate, originalPeriod: at.originalPeriod,
-    memo: memo ?? null });
+  const posted = await insertReversal(tx, writer(p, s), journalId,
+    { origin: "system", postingDate: at.postingDate,
+      originalPeriod: at.originalPeriod, memo: memo ?? null });
+  if (at.exceptionId !== null) {
+    await useException(tx, p, s, at.exceptionId, posted.id);
+  }
+  return posted;
 }
 
 /** Step one of a journal written by hand: a person prepares it. */
@@ -146,9 +155,9 @@ export async function postManual(tx: Db, p: Principal, s: Stamp,
   const hash = contentHash(c);
   const done = await actionsOn(tx, p.companyId, SUBJECT, ticket);
   const maker = done.find((a) => a.action === "prepare"
-    && a.content_hash === hash);
+    && a.bound_hash === hash);
   const signer = done.find((a) => a.action === "sign-off"
-    && a.content_hash === hash);
+    && a.bound_hash === hash);
   if (maker === undefined || signer === undefined) {
     throw new CodedError("NOT_SIGNED_OFF",
       "This was not prepared and signed off in this form");

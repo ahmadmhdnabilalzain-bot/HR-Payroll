@@ -79,8 +79,8 @@ CREATE TABLE finance_actions (
     'decline', 'post', 'close', 'revoke')),
   user_id uuid NOT NULL,
   -- What was prepared or signed off, so a sign-off binds to its content.
-  content_hash text CHECK (content_hash IS NULL
-    OR content_hash ~ '^[0-9a-f]{64}$'),
+  bound_hash text CHECK (bound_hash IS NULL
+    OR bound_hash ~ '^[0-9a-f]{64}$'),
   at timestamptz NOT NULL,
   FOREIGN KEY (company_id, entity_id)
     REFERENCES ledger_entities (company_id, id)
@@ -112,7 +112,7 @@ BEGIN
         AND p.subject_type = NEW.subject_type
         AND p.subject_id = NEW.subject_id
         AND p.action IN ('prepare', 'request')
-        AND p.content_hash IS NOT DISTINCT FROM NEW.content_hash) THEN
+        AND p.bound_hash IS NOT DISTINCT FROM NEW.bound_hash) THEN
       RAISE EXCEPTION 'nothing prepared matches what is being signed off';
     END IF;
   ELSIF NEW.action IN ('prepare', 'request') AND EXISTS (
