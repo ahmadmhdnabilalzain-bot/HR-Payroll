@@ -10,6 +10,12 @@ import {
 import type { DemoData, DemoSource } from "./data/types";
 import { otherStaff, readSignedIn, withMe } from "./sign-in";
 import {
+  CLOCK_INITIAL,
+  reduceClock,
+  type ClockAction,
+  type ClockSlice,
+} from "./clock-state";
+import {
   reduceTime,
   TIME_INITIAL,
   type TimeAction,
@@ -262,7 +268,7 @@ export interface DemoState
     SandboxSlice, ReferralSlice, AuditorSlice, FinishSlice, EsignSlice,
     BonusSlice, CommissionSlice, ChecksSlice, HiringSlice,
     PoliciesSlice, AsksSlice, TasksSlice, MessagesSlice,
-    ExpirySlice, ReconSlice, ItSlice, ProSlice {
+    ExpirySlice, ReconSlice, ItSlice, ProSlice, ClockSlice {
   role: Role;
   /** Someone picked a person on the sign-in screen (demo/sign-in.ts). */
   signedIn: boolean;
@@ -337,6 +343,7 @@ export type Action =
   | ReconAction
   | ItAction
   | ProAction
+  | ClockAction
   | { type: "task-done"; id: string }
   | { type: "task-undone"; id: string }
   | { type: "notes-read"; ids: string[] }
@@ -375,6 +382,7 @@ export const INITIAL: DemoState = {
   ...RECON_INITIAL,
   ...IT_INITIAL,
   ...PRO_INITIAL,
+  ...CLOCK_INITIAL,
   tasksDone: [], notesRead: [],
 };
 
@@ -621,6 +629,16 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "pro-move":
     case "pro-unmove":
     case "pro-set": return reducePro(s, a);
+    case "clock-consent":
+    case "clock-consent-withdraw":
+    case "clock-event":
+    case "clock-undo":
+    case "clock-pause":
+    case "clock-resume":
+    case "clock-online":
+    case "clock-now":
+    case "clock-setting":
+    case "clock-photo-view": return reduceClock(s, a);
   }
 }
 

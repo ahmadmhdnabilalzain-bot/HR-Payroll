@@ -4,12 +4,13 @@ import { anomaly, approvalKind, decision, payIssue } from "./resolve-pay";
 import { expiry, govLetter, hiringRequest, letter, request }
   from "./resolve-people";
 import { notification, task } from "./resolve-work";
+import { clockAlert } from "../clock/item";
 import type { Ctx, ItemModel, Resolver } from "./types";
 
 const RESOLVERS: Record<ItemKind, Resolver> = {
   "pay-issue": payIssue, decision, expiry, request, letter, task,
   notification, "gov-letter": govLetter, anomaly,
-  "hiring-request": hiringRequest, leave: approvalKind("leave", "leave"),
+  "clock-alert": clockAlert, "hiring-request": hiringRequest, leave: approvalKind("leave", "leave"),
   expense: approvalKind("expense", "expense"),
   overtime: approvalKind("overtime", "overtime"),
   // A document is a paper with an end date: the same record.

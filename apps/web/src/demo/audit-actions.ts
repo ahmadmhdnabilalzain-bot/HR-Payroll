@@ -7,6 +7,7 @@ import { expiryAudit } from "./expiry-audit";
 import { reconAudit } from "./recon-audit";
 import { itAudit } from "../it/audit";
 import { proAudit } from "./pro-audit";
+import { clockAudit } from "./clock-audit";
 import type { SandboxDraftSpec } from "./sandbox-state";
 import type { Action, DemoState } from "./state";
 import { personFor } from "./time-off";
@@ -260,6 +261,12 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     case "pro-move":
     case "pro-unmove":
     case "pro-set": return proAudit(a, s, d, make, who);
+    case "clock-consent":
+    case "clock-consent-withdraw":
+    case "clock-event":
+    case "clock-undo":
+    case "clock-setting":
+    case "clock-photo-view": return clockAudit(a, s, d, make, who);
     default: return null;
   }
 }

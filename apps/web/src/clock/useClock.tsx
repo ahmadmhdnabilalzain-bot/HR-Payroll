@@ -1,0 +1,116 @@
+import { useEffect, useState, type ReactNode } from "react";
+import {
+  nextKinds,
+  undoOpen,
+  undoSecondsLeft,
+  type ClockKind,
+} from "@payroll/time-client/clock";
+import { minuteOf, type ClockDraft } from "../demo/clock-state";
+import { useDemo } from "../demo/state";
+import { useToast } from "../ui/Toast";
+import { captureRules, dayView, meOf, todayOf, type DayView } from "./model";
+import { CaptureSheet, NoticeSheet } from "./Sheets";
+
+export const WORDS: Record<ClockKind, string> = { in: "Clock in",
+  out: "Clock out", "break-start": "Start break", "break-end": "End break" };
+
+const PAST: Record<ClockKind, string> = { in: "Clocked in",
+  out: "Clocked out", "break-start": "Break started",
+  "break-end": "Break ended" };
+
+/** Wall-clock ms, ticking each second only while something may be undone. */
+function useNowMs(active: boolean): number {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!active) return undefined;
+    setNow(Date.now());
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [active]);
+  return now;
+}
+
+export interface ClockActions {
+  me: string;
+  view: DayView;
+  kinds: readonly ClockKind[];
+  begin(kind: ClockKind): void;
+  /** The last event, when it may still be taken back, and seconds left. */
+  undo: { id: string; left: number } | null;
+  takeBack(): void;
+  sheets: ReactNode;
+}
+
+/**
+ * Everything the card and the phone button share: the day, the next
+ * allowed events, the notice at first use, the capture sheet and the
+ * two-minute undo. One path, so both places behave the same.
+ */
+export function useClockActions(): ClockActions {
+  const { data, state, dispatch } = useDemo();
+  const toast = useToast();
+  const me = meOf(data, state);
+  const date = todayOf(data);
+  const view = dayView(data, state, me, date);
+  const last = state.clockEvents.find((e) => e.employeeId === me &&
+    !e.undone);
+  const openUndo = last !== undefined && undoOpen(last.madeMs, Date.now(),
+    data.clock.undoSeconds);
+  const now = useNowMs(openUndo);
+  const [notice, setNotice] = useState<ClockKind | null>(null);
+  const [capture, setCapture] = useState<ClockKind | null>(null);
+  const record = (kind: ClockKind, x: Partial<ClockDraft>): void => {
+    dispatch({ type: "clock-event", draft: { employeeId: me, date, kind,
+      minute: minuteOf(state.clockNow), madeMs: Date.now(),
+      via: matchMedia("(max-width: 767px)").matches ? "phone" : "laptop",
+      placeId: null, placeName: null, away: false, awayReason: null,
+      distanceM: null, accuracyM: null, photoRef: null, gaps: [],
+      gapReason: null, ...x } });
+    toast.show(`${PAST[kind]}, ${state.clockNow}.`);
+  };
+  const go = (kind: ClockKind): void => {
+    const r = captureRules(state, me);
+    if (r.photo(kind) || r.place(kind)) setCapture(kind);
+    else {
+      // A wanted photo with no agreement is flagged for HR, not blocked.
+      const wanted = state.clockSetting.mode !== "off" &&
+        (kind === "in" || kind === "out") && !r.agreed;
+      record(kind, wanted ? { gaps: ["not-agreed"],
+        gapReason: "not-agreed" } : {});
+    }
+  };
+  const begin = (kind: ClockKind): void => {
+    if (state.clockConsent[me] === undefined) setNotice(kind);
+    else go(kind);
+  };
+  const sheets = (
+    <>
+      {notice !== null && (
+        <NoticeSheet open employeeId={me} onClose={() => setNotice(null)}
+          onDone={() => { const k = notice; setNotice(null); go(k); }} />)}
+      {capture !== null && (
+        <CaptureSheet kind={capture} employeeId={me}
+          onClose={() => setCapture(null)}
+          onRecord={(t) => {
+            const g = t.captured.geo;
+            record(capture, { photoRef: t.captured.photoRef,
+              placeId: g.kind === "at" ? g.place.id : null,
+              placeName: g.kind === "at" ? g.place.name : null,
+              away: g.kind === "away", awayReason: t.awayReason,
+              distanceM: g.kind === "unknown" ? null : g.distanceM,
+              accuracyM: t.captured.accuracyM, gaps: t.captured.gaps,
+              gapReason: t.gapReason });
+            setCapture(null);
+          }} />)}
+    </>
+  );
+  return { me, view, kinds: nextKinds(view.phase), begin, sheets,
+    undo: last !== undefined && openUndo ? { id: last.id,
+      left: undoSecondsLeft(last.madeMs, now, data.clock.undoSeconds) }
+      : null,
+    takeBack: () => {
+      if (last === undefined) return;
+      dispatch({ type: "clock-undo", id: last.id, nowMs: Date.now() });
+      toast.show("Taken back.");
+    } };
+}

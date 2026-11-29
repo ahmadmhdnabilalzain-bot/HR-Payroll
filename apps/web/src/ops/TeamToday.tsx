@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useClockOverlay } from "../clock/overlay";
 import { waitingList } from "../demo/approvals";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
@@ -60,7 +61,8 @@ export function TeamToday(p: { rest: string[] }) {
   const who = useWho();
   const { data, state } = useDemo();
   const [assign, setAssign] = useState<{ to?: string } | null>(null);
-  const all = teamToday(t, state, who.visible);
+  const clock = useClockOverlay();
+  const all = teamToday(t, state, who.visible, clock.live);
   const d = useDepts(all.map((r) => r.id));
   const rows = all.filter((r) => d.keep(r.id));
   const back = hrefOf("time-off", "team-today");

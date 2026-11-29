@@ -18,6 +18,7 @@ import { Tasks, TeamToday } from "../ops/TeamToday";
 import { loadTimeSource } from "../demo/data/time-load";
 import { W } from "./words";
 import { Loading } from "../ui/templates";
+import { ClockLog } from "../clock/ClockLog";
 
 // Start loading the Time data at app start; it is its own chunk.
 void loadTimeSource();
@@ -40,6 +41,7 @@ function Page(p: { rest: string[] }) {
     case "today": return <AttendanceToday />;
     case "team-today": return <TeamToday rest={p.rest} />;
     case "schedules": return <Schedules />;
+    case "clock-log": return <ClockLog />;
     case "tasks": return <Tasks rest={p.rest} />;
     default: return <Outside />;
   }

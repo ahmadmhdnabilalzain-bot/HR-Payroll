@@ -54,6 +54,22 @@ export function workedMinutes(events: readonly TimedEvent[], now: number)
   return since === null ? worked : worked + Math.max(0, now - since);
 }
 
+/** The closed spans worked, for the engine's day sheet; an open span
+ * (still working) is left out and the sheet is told the record is open. */
+export function spansOf(events: readonly TimedEvent[])
+  : { start: number; end: number }[] {
+  const out: { start: number; end: number }[] = [];
+  let since: number | null = null;
+  for (const e of events) {
+    if (e.kind === "in" || e.kind === "break-end") since = e.minute;
+    else if (since !== null && e.minute > since) {
+      out.push({ start: since, end: e.minute });
+      since = null;
+    } else since = null;
+  }
+  return out;
+}
+
 /** Minutes spent on breaks so far; an open break counts to `now`. */
 export function breakMinutes(events: readonly TimedEvent[], now: number)
   : number {

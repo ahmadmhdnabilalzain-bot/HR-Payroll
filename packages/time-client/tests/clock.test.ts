@@ -11,6 +11,7 @@ import {
   mayTakePhoto,
   needsFlag,
   photoLabel,
+  spansOf,
   wantsLocation,
   wantsPhoto,
   mayReadLocation,
@@ -58,6 +59,11 @@ describe("minutes", () => {
   it("subtracts the break", () => {
     expect(workedMinutes(day, 1100)).toBe(240 + 270);
     expect(breakMinutes(day, 1100)).toBe(60);
+  });
+  it("lists the closed spans for the day sheet", () => {
+    expect(spansOf(day)).toEqual([{ start: 480, end: 720 },
+      { start: 780, end: 1050 }]);
+    expect(spansOf(day.slice(0, 1))).toEqual([]);
   });
   it("counts an open day and an open break up to now", () => {
     expect(workedMinutes(day.slice(0, 1), 500)).toBe(20);

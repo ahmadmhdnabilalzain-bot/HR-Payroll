@@ -40,6 +40,7 @@ import { AREAS as EXPIRY } from "./expiry";
 import { AREAS as RECON } from "./recon";
 import { AREAS as IT } from "./it";
 import { AREAS as PRO } from "./pro";
+import { AREAS as CLOCK } from "./clock";
 
 /**
  * Every area, from a fixed list of files: WP1's core plus one file per
@@ -87,4 +88,5 @@ export const ALL_AREAS: readonly Area[] = [
   ...RECON,
   ...IT,
   ...PRO,
+  ...CLOCK,
 ];

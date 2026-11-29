@@ -37,7 +37,7 @@ export function PhaseStatus(p: { phase: TaskPhase }) {
 export const PRESENCE: Record<Presence, [string, Tone]> = {
   present: ["In", "ok"], late: ["Late", "warn"],
   absent: ["Absent", "danger"], leave: ["On leave", "neutral"],
-  remote: ["Remote", "ok"] };
+  remote: ["Remote", "ok"], "not-yet": ["Not in yet", "neutral"] };
 
 export function PresenceStatus(p: { presence: Presence }) {
   const [w, tone] = PRESENCE[p.presence];
