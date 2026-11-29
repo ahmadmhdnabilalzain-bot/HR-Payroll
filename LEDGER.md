@@ -3174,3 +3174,24 @@ Rulings recorded (technical, no owner decision needed):
 - Findings left for the owner of each area (not hidden): see the
   results section of the plan (Najma `#/doc` blanks the app; intel
   specs drifted; dead tiles on Governance pulse and routing).
+
+## 24az. Owner rulings: payroll approval chain, no recall, inputs drive pay (2026-11-29)
+
+- Chain for a pay run: HR prepares, Finance checks, the General Manager
+  gives the final sign-off (decision words stay sign off / decline, never
+  "approved"). Today the demo has two steps (HR manager prepares, the GM
+  signs off) and no Finance step: a Finance step is to be added, and the
+  chain is a per-client setting (Setup "Who signs off what"), so a client
+  with another chain can change it.
+- No recall once the salary file is issued. Before issue, the run can be
+  taken back to draft. After issue, a change is a rectification: a new
+  correction, never an edit of the issued run.
+- Payroll is calculated from inputs, not from a salary figure alone:
+  overtime, absence and unpaid leave, loans, deductions, joiners and
+  leavers all enter the calculation ("otherwise it is a calculator").
+  Company policy sets thresholds and rounding, for example ignoring
+  overtime under half an hour; the engine and the API must read such
+  rules from per-client settings, versioned and audited, with
+  sensible defaults, and report missing inputs by name.
+- Open question to the owner, explained in plain words: whether a second,
+  separate payment for the same month is ever needed (see reply).
