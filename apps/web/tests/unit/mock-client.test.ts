@@ -118,6 +118,23 @@ describe("mock client: seeds", () => {
         wps: { employerId: null, bankRoutingCode: null } } }),
     });
     await m.signIn("hr@demo.test");
-    expect((await m.api.getCompany()).wps.employerId).toBeNull();
+    expect((await m.api.getCompany()).wps?.employerId).toBeNull();
+  });
+
+  it("a company on another salary-file route: as the api", async () => {
+    const m = mockApi({
+      seedPatch: (s) => ({ ...s, company: { ...s.company,
+        wpsRoute: "excluded", wps: null } }),
+    });
+    await m.signIn("hr@demo.test");
+    const c = await m.api.getCompany();
+    expect(c).toMatchObject({ wpsRoute: "excluded", wps: null });
+    // The WPS file calls answer 404, and a write to the settings is
+    // refused rather than dropped.
+    await expect(m.api.getSifFile("none")).rejects.toThrow();
+    await expect(m.api.createSif("none")).rejects.toThrow();
+    await m.signIn("owner@demo.test");
+    await expect(m.api.updateCompany({ wps: { employerId: null,
+      bankRoutingCode: null } })).rejects.toThrow();
   });
 });

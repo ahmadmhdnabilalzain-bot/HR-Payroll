@@ -85,18 +85,33 @@ export function buildSifBatch(i: SifInput): SifBatch {
       i.snapshot.get(p.employeeId)!, i.period)) };
 }
 
-/** Reads what buildSifBatch needs, in the request's transaction. */
+/**
+ * The header of a sample salary file (a route that is not `required`):
+ * the company has no employer id or payer routing code for it, so the
+ * sample layout carries all zeros, never a real identifier. The
+ * format of the payroll bank needs its specification (not built).
+ */
+export const SAMPLE_EMPLOYER_ID = "0000000000000";
+export const SAMPLE_ROUTING_CODE = "000000000";
+
+/**
+ * Reads what buildSifBatch needs, in the request's transaction. With
+ * `sample`, the company's WPS columns are not read at all.
+ */
 export async function loadSifBatch(tx: Db, deps: HandlerDeps,
-  companyId: string, runId: string, at: Date): Promise<SifBatch> {
+  companyId: string, runId: string, at: Date, sample = false):
+  Promise<SifBatch> {
   const run = await loadRun(tx, companyId, runId);
-  const [c] = await tx.query<{ wps_employer_id: string | null;
-    wps_bank_routing: string | null }>(
+  const [c] = sample ? [undefined] : await tx.query<{
+    wps_employer_id: string | null; wps_bank_routing: string | null }>(
     "SELECT wps_employer_id, wps_bank_routing FROM companies WHERE id = $1",
     [companyId]);
   const snap = await openSnapshot(tx, deps, companyId, run.id,
     run.snapshot_enc);
-  return buildSifBatch({ employerId: c?.wps_employer_id ?? null,
-    bankRoutingCode: c?.wps_bank_routing ?? null,
+  return buildSifBatch({
+    employerId: sample ? SAMPLE_EMPLOYER_ID : c?.wps_employer_id ?? null,
+    bankRoutingCode: sample ? SAMPLE_ROUTING_CODE
+      : c?.wps_bank_routing ?? null,
     period: { year: run.year, month: run.month },
     payslips: await payslipsOfRun(tx, deps, companyId, run.id),
     snapshot: new Map(snap.employees.map((e) => [e.employeeId, e])), at });

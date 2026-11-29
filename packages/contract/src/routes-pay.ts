@@ -14,7 +14,7 @@ import {
   ten,
   type RouteDef,
 } from "./route-def";
-import { SifFile, SifText } from "./sif";
+import { SalaryFile, SalaryText, SifFile, SifText } from "./sif";
 
 const one = { params: IdParams };
 
@@ -51,6 +51,16 @@ const SIF_AND_AUDIT: readonly RouteDef[] = [
   ten(PAYROLL, { id: "downloadSifFile", method: "GET",
     path: "/v1/sif-files/{id}/download", ...one, response: SifText,
     contentType: "text/plain", mfa: true }),
+  // The same file under the neutral name, for a tenant whose route is
+  // not `required` (the SIF names above answer 404 for that tenant).
+  ten(PAYROLL, { id: "generateSalaryFile", method: "POST",
+    path: "/v1/pay-runs/{id}/salary-file", ...one, response: SalaryFile,
+    status: 201 }),
+  ten(PAYROLL, { id: "getSalaryFile", method: "GET",
+    path: "/v1/salary-files/{id}", ...one, response: SalaryFile }),
+  ten(PAYROLL, { id: "downloadSalaryFile", method: "GET",
+    path: "/v1/salary-files/{id}/download", ...one,
+    response: SalaryText, contentType: "text/plain", mfa: true }),
   ten(PAYROLL, { id: "listAuditEvents", method: "GET",
     path: "/v1/audit-events", query: AuditEventQuery,
     response: AuditEventPage }),

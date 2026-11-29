@@ -1,9 +1,11 @@
 import type { Company, CompanyUpdate } from "@payroll/contract";
+import type { WpsRoute } from "@payroll/engine";
 import { appendAudit } from "../audit/audit";
 import type { Db } from "../db/db";
 import type { AppDeps } from "../deps";
 import { register, type App, type ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
+import { wpsRouteOf } from "../tenant/wps-route";
 
 interface CompanyRow {
   id: string;
@@ -13,10 +15,17 @@ interface CompanyRow {
   wps_bank_routing: string | null;
 }
 
-function toCompany(r: CompanyRow): Company {
-  return { id: r.id, name: r.name, nameAr: r.name_ar,
-    wps: { employerId: r.wps_employer_id,
-      bankRoutingCode: r.wps_bank_routing } };
+/**
+ * The employer id and routing code exist only on the `required` route.
+ * Any other route returns `null`, whatever the columns hold: the
+ * settings are not shown, and a route that is not `required` never
+ * reads them.
+ */
+function toCompany(r: CompanyRow, route: WpsRoute): Company {
+  return { id: r.id, name: r.name, nameAr: r.name_ar, wpsRoute: route,
+    wps: route !== "required" ? null
+      : { employerId: r.wps_employer_id,
+        bankRoutingCode: r.wps_bank_routing } };
 }
 
 export async function loadCompany(tx: Db, id: string): Promise<CompanyRow> {
@@ -42,11 +51,18 @@ function merged(r: CompanyRow, b: CompanyUpdate): CompanyRow {
 async function updateCompany(ctx: ReqCtx<CompanyUpdate>) {
   const { deps, tenant, body } = ctx;
   const companyId = tenant!.companyId;
+  const tx = ctx.tx;
+  const route = await wpsRouteOf(tx, companyId);
+  // A write is refused, never dropped: the caller must not believe that
+  // settings were saved for a route that has none.
+  if (body.wps !== undefined && route !== "required") {
+    throw new ApiError("VALIDATION_FAILED", "these settings are not " +
+      "available for this tenant's salary-file route", { field: "wps" });
+  }
   const changed = Object.keys(body).filter((k) =>
     body[k as keyof CompanyUpdate] !== undefined).sort();
-  const tx = ctx.tx;
   const next = merged(await loadCompany(tx, companyId), body);
-  if (changed.length === 0) return toCompany(next);
+  if (changed.length === 0) return toCompany(next, route);
   await tx.query(
     `UPDATE companies SET name = $2, name_ar = $3, wps_employer_id = $4,
      wps_bank_routing = $5 WHERE id = $1`, [companyId, next.name,
@@ -54,11 +70,14 @@ async function updateCompany(ctx: ReqCtx<CompanyUpdate>) {
   await appendAudit(tx, { companyId, at: deps.now().toISOString(),
     actorUserId: ctx.user!.id, action: "company.updated",
     entityType: "company", entityId: companyId, data: { changed } });
-  return toCompany(next);
+  return toCompany(next, route);
 }
 
 export function registerCompanyRoutes(app: App, deps: AppDeps): void {
-  register(app, deps, "getCompany", async (ctx) =>
-    toCompany(await loadCompany(ctx.tx, ctx.tenant!.companyId)));
+  register(app, deps, "getCompany", async (ctx) => {
+    const id = ctx.tenant!.companyId;
+    return toCompany(await loadCompany(ctx.tx, id),
+      await wpsRouteOf(ctx.tx, id));
+  });
   register(app, deps, "updateCompany", updateCompany);
 }

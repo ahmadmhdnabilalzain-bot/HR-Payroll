@@ -20,7 +20,9 @@ const FIELD = /^[a-zA-Z][a-zA-Z0-9.]{0,63}$/;
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/;
-const SIF_NAME = /^\d{25}\.SIF$/;
+// The salary file of a route that is not `required` has the same name
+// with a plain extension.
+const SIF_NAME = /^\d{25}\.(SIF|txt)$/;
 
 const isInt = (v: unknown) => Number.isSafeInteger(v);
 const matches = (re: RegExp): Check => (v) =>

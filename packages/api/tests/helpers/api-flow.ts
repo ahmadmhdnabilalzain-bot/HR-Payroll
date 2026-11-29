@@ -1,6 +1,7 @@
 import { routeById } from "@payroll/contract";
 import { timeFlow } from "./conformance-time";
 import { base32Decode, totpCode } from "../../src/auth/totp";
+import { withTenant } from "../../src/db/tenant";
 import { channelFlow } from "./api-flow-channels";
 import { documentFlow } from "./api-flow-documents";
 import { expenseReports, expensesFlow } from "./conformance-expenses";
@@ -78,6 +79,7 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
   await documentFlow(hit, { owner, emp: e.body.token, c, id: emp });
   await expensesFlow(hit, owner, e.body.token, c);
   const runId = await payroll(hit, owner, owner2, e.body.token, c);
+  await salaryFileFlow(ctx, hit, owner, owner2, c);
   await expenseReports(hit, owner, c, runId);
   await channelFlow(ctx, hit, { owner, owner2, emp: e.body.token,
     empId: emp, company: c });
@@ -89,6 +91,29 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
   await hit("verifyAuditChain", owner, c);
   await hit("logout", owner, null);
   await hit("getMe", owner, null);
+}
+
+/**
+ * The neutral salary file routes answer only for a route that is not
+ * `required`, so the company takes the `excluded` route here (a profile
+ * row, written as the app role) and one more run is filed, while the
+ * flow has one employee with pay and bank details.
+ */
+async function salaryFileFlow(ctx: Ctx, hit: Hitter, owner: string,
+  owner2: string, c: string) {
+  await withTenant(ctx.deps.db, { companyId: c, userId: null }, (tx) =>
+    tx.query(`INSERT INTO tenant_profile (company_id, kind, sector,
+        base_version, sector_version, created_at, updated_at, wps_route)
+      VALUES ($1, 'production', 'bank', '1', '1', $2, $2, 'excluded')`,
+    [c, ctx.clock.now.toISOString()]));
+  const run = await hit("createPayRun", owner, c, {},
+    { period: { year: 2026, month: 5 }, entries: [] },
+    { headers: { "idempotency-key": "may" } });
+  const id = run.body.id as string;
+  await hit("approvePayRun", owner2, c, { id });
+  const file = await hit("generateSalaryFile", owner, c, { id });
+  await hit("getSalaryFile", owner, c, { id: file.body.id });
+  await hit("downloadSalaryFile", owner, c, { id: file.body.id });
 }
 
 async function people(hit: Hitter, t: string, c: string) {

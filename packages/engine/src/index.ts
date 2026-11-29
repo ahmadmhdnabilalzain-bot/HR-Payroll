@@ -18,6 +18,7 @@ export * from "./rules/emiratisation-pack";
 export * from "./rules/deadlines-pack";
 export * from "./deadlines/dates";
 export * from "./deadlines/late";
+export * from "./deadlines/wps-route";
 export * from "./rules/time-pack";
 export * from "./payroll/params";
 export * from "./payroll/types";

@@ -1,6 +1,6 @@
 import { IDS, SALARY_SENTINEL } from "./examples-people";
 import { NOT_COMPUTED_PAY } from "./payroll";
-import { SIF_STATEMENT } from "./sif";
+import { SALARY_FILE_STATEMENT, SIF_STATEMENT } from "./sif";
 
 const period = { year: 2026, month: 3 };
 const notComputed = [...NOT_COMPUTED_PAY];
@@ -78,6 +78,12 @@ const sifFile = {
   statement: SIF_STATEMENT,
 };
 
+const salaryFile = {
+  ...sifFile,
+  fileName: "0000000123456260401000000.txt",
+  statement: SALARY_FILE_STATEMENT,
+};
+
 const auditEvent = {
   id: IDS.audit,
   seq: 1,
@@ -99,6 +105,8 @@ export const PAY_EXAMPLES: Record<string, unknown> = {
   PayRunList: { items: [payRun] },
   SifFile: sifFile,
   SifText: "SCR,...\n",
+  SalaryFile: salaryFile,
+  SalaryText: "SCR,...\n",
   AuditEventPage: { items: [auditEvent], nextBefore: null },
   AuditVerifyResult: { ok: true, checked: 1, firstBadSeq: null },
 };

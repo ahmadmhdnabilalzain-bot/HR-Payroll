@@ -1118,6 +1118,34 @@ Differences from the text above, on purpose:
   map (the English words are not valid inside Arabic text).
 - The ratchet counts words per package; it does not list files.
 
+Step 10, engine and API (built 29 Nov 2026, the salary-file route outside the
+web). One predicate decides everything: `wpsComputed(route)` in the engine is
+true only for `required`. For `excluded` and `unconfirmed` no WPS due date,
+alert date, fine figure or file obligation is computed (the WPS params are
+removed from the deadline packs, `wpsDeadlineFor` returns no deadline and
+keeps the route name), the `wps-salary` calendar entry is not made, the
+payslip not-computed list drops its WPS line, the reimbursement note that
+names the WPS file is not shown, `Company.wps` is `null` (and a write to it
+is refused, not dropped), and the WPS file paths answer 404. Those two routes
+use the neutral paths `/v1/pay-runs/{id}/salary-file` and
+`/v1/salary-files/{id}` (`/download`), which answer 404 for `required`. The
+neutral file is the sample layout with an all-zero header (the payroll bank's
+format needs its specification, 24g item 7) and carries "Sample layout. Not
+confirmed by any bank test." `required` behaves as before, with one
+addition to the company record: `wpsRoute` (beyond the brief, so a client can
+tell the three routes apart).
+The route is stored as `tenant_profile.wps_route` (migration 2013: 2011 and
+2012 stay reserved, no file), default `required`; a company with no profile
+row reads as `required`; it changes only in the same transaction as a new
+config version (the 2009 guard, widened). A stored file belongs to the kind
+it was made for; after a route change the other kind's file answers 404 and
+a new file is not made (regenerate after a route change is not built). The register row SP01 says an
+insurer is treated as in scope until evidence says otherwise, while the
+product default for the insurer is `unconfirmed` with the screens of
+`excluded`: this is the owner's decision to confirm; the build follows the
+spec and states no value as lawful. `payroll.wageDueDate` is not wired (no
+neutral due-date alert is invented).
+
 Not built: step 2 beyond the Zarqan pack (no Najma, Mirsal or Dana pack),
 steps 4 to 7 (seed generators, words migration, module flags), step 9 outside
 the web (engine, API, `Company.wps` nullable), step 12 (apply, rollback,
@@ -1159,3 +1187,10 @@ the regulated-role record is not yet a kind in the expiry feed; the leak scan
 (`e2e/leak-scan.spec.ts`) walks the default tenant only, so the insurer
 routes need a `?tenant=najma` pass; Setup has no editor for `regulated.roles`
 or the commission settings (they come from the pack).
+
+steps 4 to 7 (seed generators, words migration, module flags), step 12 (apply,
+rollback, review, sandbox services, and the write of `wps_route` by an applied
+pack), the route sweep of 4.2 c, the JSON Schema file, a web client method
+for the neutral salary file paths, the expense payouts report note and CSV
+header (they still carry the reimbursement note), and the `sifFileId` field
+name on a pay run.
