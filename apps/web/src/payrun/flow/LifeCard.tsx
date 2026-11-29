@@ -18,6 +18,8 @@ import {
 } from "./model";
 import { closeCtx } from "./close";
 import { CloseCard } from "./CloseCard";
+import { DemoLines, DemoRead, DemoSendForm, FundsLine }
+  from "./DemoChannel";
 import { useRunFlow } from "./useRunFlow";
 import type { WordKey } from "./words";
 import { fils } from "@payroll/engine";
@@ -125,6 +127,7 @@ export function LifeCard() {
         </div>
       )}
 
+      <FundsLine />
       {life === "issued" && hr && (
         <div className={s.lifeForm}>
           <label className={s.field}>{say("sub.via")}
@@ -133,19 +136,25 @@ export function LifeCard() {
               {ROUTES.map((r) => (
                 <option key={r} value={r}>{say(`via.${r}`)}</option>))}
             </select></label>
-          <label className={s.field}>{say("sub.ref")}
-            <input value={ref} maxLength={80} dir="ltr"
-              onChange={(e) => setRef(e.target.value)} /></label>
-          <button type="button" className={`${b.btn} ${b.primary}`}
-            disabled={ref.trim().length < 2} onClick={() => {
-              act({ type: "rf-submit", by: v.me, on: api.stamp(), via,
-                ref });
-              toast.show(say("toast.submitted"));
-            }}>{say("act.submit")}</button>
+          {via === "demo" ? <DemoSendForm known={known} /> : (<>
+            <label className={s.field}>{say("sub.ref")}
+              <input value={ref} maxLength={80} dir="ltr"
+                onChange={(e) => setRef(e.target.value)} /></label>
+            <button type="button" className={`${b.btn} ${b.primary}`}
+              disabled={ref.trim().length < 2} onClick={() => {
+                act({ type: "rf-submit", by: v.me, on: api.stamp(), via,
+                  ref });
+                toast.show(say("toast.submitted"));
+              }}>{say("act.submit")}</button></>)}
         </div>
       )}
 
-      {life === "submitted" && hr && (
+      {life === "submitted" && hr && f.submit?.via === "demo" && (
+        <DemoRead known={known} />)}
+      {f.result?.source === "demo" && (
+        <DemoLines lines={f.result.lines} known={known} />)}
+
+      {life === "submitted" && hr && f.submit?.via !== "demo" && (
         <div className={s.lifeForm}>
           <h4 className={s.blockTitle}>{say("res.title")}</h4>
           <p>{say("res.sub")}</p>

@@ -91,6 +91,33 @@ export const EN = {
   "life.refused": "Refused: the file {file} already exists for this run.",
   "life.open": "{n} returned lines are not paid yet.",
   "life.rectify": "Pay them as a rectification",
+  "via.demo": "Demo channel",
+  "demo.badge": "Demo channel.",
+  "demo.sub": "This is a demonstration: nothing is sent to anyone and " +
+    "no institution is contacted. A real channel is connected later, " +
+    "from the institution's own file template or connection details.",
+  "demo.rejectLabel": "Lines the demo returns (numbers, optional)",
+  "demo.shortLabel": "Demo rule: say the funds are short",
+  "demo.send": "Send through the Demo channel",
+  "demo.sent": "Sent through the Demo channel. Reference {ref}, made by " +
+    "the demo. The payments are not paid yet.",
+  "demo.read": "Read the Demo channel's status",
+  "funds.title": "Funds confirmation",
+  "funds.none": "Not asked yet.",
+  "funds.unknown": "Not known. Nothing here can see the payer's " +
+    "account: confirm the funds yourself before the file is uploaded.",
+  "funds.confirmed": "Confirmed by the demo rule. This is not a check " +
+    "of a real account.",
+  "funds.insufficient": "Short, by the demo rule. This is not a check " +
+    "of a real account.",
+  "status.title": "Status of each payment (Demo channel)",
+  "status.line": "Line", "status.name": "Name", "status.amount": "Amount",
+  "status.state": "Status", "status.reason": "Reason",
+  "line.waiting": "Received by the demo, not paid yet",
+  "line.paid": "Paid (demo)", "line.returned": "Returned (demo)",
+  "toast.demoSent": "Sent through the Demo channel. Nothing left the " +
+    "system.",
+  "toast.demoRead": "Demo status read.",
   "via.portal": "Portal", "via.email": "Email",
   "via.host": "Host to host", "via.exchange": "Exchange house",
   "sub.via": "Where it went", "sub.ref": "Reference you were given",
@@ -199,6 +226,30 @@ export const AR: Record<WordKey, string> = {
   "life.refused": "رُفض: الملف {file} موجود لهذا الكشف.",
   "life.open": "{n} أسطر مُعادة لم تُدفع بعد.",
   "life.rectify": "ادفعها كتصحيح",
+  "via.demo": "القناة التجريبية",
+  "demo.badge": "القناة التجريبية.",
+  "demo.sub": "هذا عرض تجريبي: لا يُرسل شيء إلى أحد ولا يُتصل بأي جهة. " +
+    "تُربط القناة الحقيقية لاحقاً من نموذج ملف الجهة أو بيانات اتصالها.",
+  "demo.rejectLabel": "الأسطر التي تعيدها القناة التجريبية (أرقام، اختياري)",
+  "demo.shortLabel": "قاعدة تجريبية: اعتبر الرصيد غير كافٍ",
+  "demo.send": "أرسل عبر القناة التجريبية",
+  "demo.sent": "أُرسل عبر القناة التجريبية. المرجع {ref} من صنع العرض. " +
+    "الدفعات لم تُدفع بعد.",
+  "demo.read": "اقرأ حالة القناة التجريبية",
+  "funds.title": "تأكيد الرصيد",
+  "funds.none": "لم يُطلب بعد.",
+  "funds.unknown": "غير معروف. لا يرى النظام حساب الدافع هنا: تأكد من " +
+    "الرصيد بنفسك قبل رفع الملف.",
+  "funds.confirmed": "مؤكد بالقاعدة التجريبية. هذا ليس فحصاً لحساب حقيقي.",
+  "funds.insufficient": "غير كافٍ بالقاعدة التجريبية. هذا ليس فحصاً " +
+    "لحساب حقيقي.",
+  "status.title": "حالة كل دفعة (القناة التجريبية)",
+  "status.line": "السطر", "status.name": "الاسم", "status.amount": "المبلغ",
+  "status.state": "الحالة", "status.reason": "السبب",
+  "line.waiting": "استلمها العرض، لم تُدفع بعد",
+  "line.paid": "مدفوع (تجريبي)", "line.returned": "مُعاد (تجريبي)",
+  "toast.demoSent": "أُرسل عبر القناة التجريبية. لم يخرج شيء من النظام.",
+  "toast.demoRead": "قُرئت حالة القناة التجريبية.",
   "via.portal": "البوابة", "via.email": "البريد",
   "via.host": "ربط مباشر", "via.exchange": "شركة صرافة",
   "sub.via": "أين أُرسل", "sub.ref": "المرجع الذي أُعطيته",

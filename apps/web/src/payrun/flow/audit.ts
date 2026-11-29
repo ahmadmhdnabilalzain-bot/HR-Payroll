@@ -42,12 +42,17 @@ export function runFlowAudit(a: RunFlowAction, c: AuditCtx):
       : make("pay.file-issued", "pay", run,
         `${who} issued the ${file}. It is not taken back; a change ` +
         "after this is a rectification.");
-    case "rf-submit": return make("pay.file-submitted", "pay", run,
-      `${who} recorded where the ${file} went (${a.via}).`);
+    case "rf-submit": return a.via === "demo"
+      ? make("pay.file-demo-sent", "pay", run, `${who} sent the ${file} ` +
+        "through the Demo channel. Nothing left the system; the funds " +
+        `answer was ${a.demo?.funds ?? "not given"} by the demo rule.`)
+      : make("pay.file-submitted", "pay", run,
+        `${who} recorded where the ${file} went (${a.via}).`);
     case "rf-result": {
       const bad = a.lines.filter((l) => l.status === "rejected").length;
-      return make("pay.file-result", "pay", run, `${who} recorded the ` +
-        `result of the ${file}: ${a.lines.length - bad} paid, ${bad} ` +
+      return make("pay.file-result", "pay", run, `${who} ${a.source ===
+        "demo" ? "read the Demo channel's answer for" : "recorded the " +
+        "result of"} the ${file}: ${a.lines.length - bad} paid, ${bad} ` +
         "returned.");
     }
     case "rf-close": return make("pay.run-closed", "pay", run,

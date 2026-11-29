@@ -1,13 +1,10 @@
-import { checkManifest } from "./package";
-import type {
-  FundsReport,
-  LineStatus,
-  PackageManifest,
-  StatusReport,
-} from "./types";
+import { checkSums, type Sums } from "./package";
+import type { FundsReport, LineStatus, StatusReport } from "./types";
 
 /**
- * The demo channel's rules as plain functions (LEDGER 24cb). They are
+ * The demo channel's rules as plain functions (LEDGER 24cb). They need
+ * only the count, total and numbered lines (no file hash), so the web
+ * demo, which has no file bytes, can call them. They are
  * the whole of the demo: no clock, no randomness, no memory, no network,
  * so the web demo (which cannot await a channel) and the sandbox channel
  * give one and the same answer for one manifest. Nothing here reaches a
@@ -19,8 +16,8 @@ export interface DemoRule {
 }
 
 /** Funds confirmation by the demo rule. */
-export function demoFunds(m: PackageManifest, rule: DemoRule): FundsReport {
-  checkManifest(m);
+export function demoFunds(m: Sums, rule: DemoRule): FundsReport {
+  checkSums(m);
   return { state: rule.fundsShort === true ? "insufficient" : "confirmed",
     total: m.total, simulated: true };
 }
@@ -30,9 +27,9 @@ export function demoFunds(m: PackageManifest, rule: DemoRule): FundsReport {
  * listed line numbers (rejected, `demo-rule`); when funds are short
  * every line is rejected with `no-funds`.
  */
-export function demoLines(m: PackageManifest, rule: DemoRule):
+export function demoLines(m: Sums, rule: DemoRule):
   readonly LineStatus[] {
-  checkManifest(m);
+  checkSums(m);
   const reject = new Set(rule.rejectLines ?? []);
   const short = rule.fundsShort === true;
   return m.lines.map((l): LineStatus => short
@@ -43,7 +40,7 @@ export function demoLines(m: PackageManifest, rule: DemoRule):
       : { line: l.line, fils: l.fils, state: "paid", reason: "" });
 }
 
-export function demoStatus(reference: string, m: PackageManifest,
+export function demoStatus(reference: string, m: Sums,
   rule: DemoRule): StatusReport {
   return { reference, final: true, lines: demoLines(m, rule) };
 }

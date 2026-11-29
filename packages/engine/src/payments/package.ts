@@ -46,12 +46,23 @@ export function preparePackage(file: PayFile, run: PayRunRef):
   return { text: file.text, manifest };
 }
 
-/** A manifest read back from storage must still add up. */
-export function checkManifest(m: PackageManifest): void {
+/** What the sums need: the count, the total and the numbered lines. */
+export type Sums = Pick<PackageManifest, "count" | "total" | "lines">;
+
+/** The lines are numbered 1 to n and add up to the count and total. */
+export function checkSums(m: Sums): void {
   checkLines(m.lines);
-  if (!HEX64.test(m.fileHash) || m.count !== m.lines.length ||
-    sumLines(m.lines) !== m.total) {
+  if (m.count !== m.lines.length || sumLines(m.lines) !== m.total) {
     throw new PaymentError("BAD_MANIFEST",
       "The stored manifest does not add up");
   }
+}
+
+/** A manifest read back from storage must still add up. */
+export function checkManifest(m: PackageManifest): void {
+  if (!HEX64.test(m.fileHash)) {
+    throw new PaymentError("BAD_MANIFEST",
+      "The stored manifest does not add up");
+  }
+  checkSums(m);
 }
