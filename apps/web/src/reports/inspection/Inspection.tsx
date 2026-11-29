@@ -5,7 +5,9 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { PageHead, toCsv } from "../../ui/templates";
 import type { ViewProps } from "../../views";
-import { PackBody } from "./Pack";
+import { DownloadPdf } from "../../pdf";
+import { PackBody, packPdf } from "./Pack";
+import { useLivePack } from "./live";
 import { useAuditData } from "./load";
 import s from "./audit.module.css";
 
@@ -16,6 +18,7 @@ export function Inspection(p: ViewProps) {
   const key = d.months.find((m) => m.key === p.rest[1])?.key ??
     d.months.at(-1)!.key;
   const pack = d.packs[key]!;
+  const live = useLivePack(pack, key);
   const csv = (): void => downloadText(`payroll-register-${key}.csv`,
     toCsv([{ label: "Employee no" }, { label: "Person" },
       { label: "Gross (AED)" }, { label: "Net (AED)" }],
@@ -30,8 +33,9 @@ export function Inspection(p: ViewProps) {
           is not an authority filing."
         actions={(
           <>
-            <button type="button" className={`${b.btn} ${b.primary} ${s.tap}`}
-              onClick={() => print()}>Print or PDF</button>
+            <DownloadPdf doc={() => packPdf(live)} menu={false} />
+            <button type="button" className={`${b.btn} ${b.secondary} ${s.tap}`}
+              onClick={() => print()}>Print</button>
             <button type="button" className={`${b.btn} ${b.secondary} ${s.tap}`}
               onClick={csv}>Register as CSV</button>
             <a className={`${b.btn} ${b.quiet} ${s.tap}`}

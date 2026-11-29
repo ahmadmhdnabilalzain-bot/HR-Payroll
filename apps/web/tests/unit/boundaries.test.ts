@@ -53,6 +53,7 @@ describe("boundaries", () => {
       "src/demo/data/run-explain.ts",
       "src/demo/data/run-figures.ts",
       "src/demo/data/time.ts",
+      "src/pdf/engine/layout.ts",
       "src/reports/source.ts",
       "src/reports/source-explain.ts",
       "src/reports/cost/source.ts",

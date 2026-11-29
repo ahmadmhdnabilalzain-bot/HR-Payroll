@@ -249,6 +249,109 @@ notice, bell item, To do, Waiting, expiry or list row:
   bank and payment records, appraisal record, Help step rows, the
   minimal card, employment and document records, e2e guard spec.
 
+## PDF documents (stable API, `src/pdf/`)
+
+Every document the demo shows can be saved as a real PDF file
+(`application/pdf`, made in the browser as a Blob; nothing is sent
+anywhere). One generator, no outside library: the writer and its
+Helvetica metrics load in their own chunk on the first click (the
+offline single file inlines it). Latin text only (Arabic is hidden).
+
+```ts
+import { DownloadPdf, usePdfDoc, type PdfDoc } from "../pdf";
+
+type PdfCell = Cell; // string | number | { fils; signed? } (lib/csv)
+interface PdfTable {
+  columns: string[];
+  rows: PdfCell[][];
+  /** Per column; numbers and amounts default to "end". */
+  align?: ("start" | "end")[];
+  /** Bold under a rule (a report's total row). */
+  total?: PdfCell[];
+}
+interface PdfSection {
+  heading?: string;
+  paragraphs?: string[];
+  table?: PdfTable;
+  kvs?: [string, PdfCell][];
+}
+interface PdfSigner {
+  name: string; role: string;
+  /** ISO date ("2026-10-27") or display text. */
+  signedOn: string;
+  /** Draw the company stamp beside the signature. */
+  stamp?: boolean;
+}
+interface PdfDoc {
+  kind: "report" | "letter" | "payslip" | "statement" | "list";
+  title: string;
+  subtitle?: string;
+  /** "RPT-2026-1027-001"; worked out from kind and title if left out. */
+  reference?: string;
+  meta?: [string, PdfCell][];
+  sections: PdfSection[];
+  signers?: PdfSigner[];
+  /** A4 landscape for wide tables (default portrait). */
+  landscape?: boolean;
+  /** Masks every amount inside the file as "AED ••••••". */
+  hideAmounts?: boolean;
+  /** The letter's own code (letterCodeOf(letterId, employeeId)) so
+   * it resolves on the verification page; worked out otherwise. */
+  verification?: string;
+  /** Or the letter it is: the file works out the same code. */
+  verifyOf?: { letterId: string; employeeId: string };
+  /** Letters: the addressee block under the letterhead. */
+  to?: string[];
+  /** ISO; default the demo clock (2026-10-27). */
+  generatedOn?: string;
+}
+
+buildPdf(doc: PdfDoc): Promise<Blob>        // lazy chunk
+downloadPdf(doc: PdfDoc, filename?: string): Promise<void>
+usePdfDoc(doc: PdfDoc): PdfDoc   // hideAmounts OR the viewer's rule
+<DownloadPdf doc={doc | () => doc} filename? />
+```
+
+- Every file carries the letterhead (Zarqan Demo Bank, a fictional
+  address, the vector mark, a thin rule), the title and reference,
+  "Generated 27 October 2026" (the demo clock), "Page n of N",
+  "Fictional demo data" and a verification code in the letters'
+  scheme (`letterCodeOf`, "VL-XXXX-XXXX"), on A4 with 20 mm margins.
+  Tables run over pages with the header row repeated; amounts are
+  right aligned in tabular digits with the true minus (U+2212).
+- **Hidden amounts and the IT role apply inside the file.** Always go
+  through `<DownloadPdf>` or `usePdfDoc` (they OR in
+  `amountsHidden(state)`, never override it to false); call
+  `buildPdf` directly only in tests. Money cells become
+  "AED ••••••" and every string is run through `maskMoney`.
+- **Figures come from the screen's own model** (the rows a report
+  draws, the payslip lines), never typed into the doc.
+- `ReportPage` builds its PDF from its own columns, rows, total and
+  figure (a `pdf` prop adds sections or sets `landscape`); every
+  report on the template gets "Download PDF" in its head.
+- Letters (bb1's template editor): pass `kind: "letter"`, `to`,
+  the body as `paragraphs`, `signers` (with `stamp: true` for the
+  company stamp) and `verifyOf: { letterId, employeeId }` (or the
+  `verification` code itself), so the printed code resolves on the
+  verification page. `letterPdf` in `people/papers/letter-pdf.ts`
+  is the reference letter builder.
+
+**Status (pdf1, 27 Nov 2026).**
+1. Done: the generator, `DownloadPdf` and `usePdfDoc`, with unit tests
+   (bytes, pages, summary figures, masking, IT, same bytes each time).
+2. Done: every ReportPage report, plus audit, gratuity, comp plan,
+   inspection pack, payslip, every "why this number", letters, verification,
+   e-sign, salary file, settlement, bonus, commission, hiring budget and org
+   chart.
+3. Monday: anomaly checks and the error-remedy record (git stash on pdf1),
+   templates, Ask and the auditor's view. bb1's `LetterDoc` still needs
+   mapping to `PdfDoc`.
+4. e2e: pdf.spec and fix4 pass. explain-figures (exec dashboard), leak-scan
+   for the GM on dashboard-exec, and an exit-files axe timeout still fail.
+   They look like d3e's dashboard changes or load, but none of the three has
+   been checked against a clean d3e build yet.
+5. No full gate run after the last commit (machine freeze).
+
 ## For builders of area packages (WP2 to WP10)
 
 The shell follows `docs/design/2026-11-26-navigation-map.md`. Each
@@ -416,12 +519,11 @@ The head shows **Download PDF**, **Print** and **Share** on every
 report; the CSV stays in the "..." menu. `rowHref?(row)` makes a row's
 first cell a link to the row's item or area.
 
-- **PDF seam** (`ui/templates/reportPdf.ts`): the PDF generator
-  (`src/pdf/`, built separately) calls `registerReportPdf(fn)` once
-  it loads; `fn` gets `{ title, period, fileName, element }`. Until
-  one is registered, Download PDF opens the print sheet on the report
-  alone (Save as PDF there gives the same pages). Nothing else
-  changes when the generator lands.
+- **PDF**: Download PDF is the shared generator (`src/pdf/`,
+  "PDF documents" above), built from the report's own rows, total
+  and figure, so every report gets a real file. The older seam in
+  `ui/templates/reportPdf.ts` (`registerReportPdf`, print-sheet
+  fallback) is kept for any caller; ReportPage no longer needs it.
 - **Share**: the system share sheet where there is one (Safari),
   else the link is copied with a toast.
 - **Item links** (`reports/dash/itemSeam.ts`): `itemHref(type, id)`

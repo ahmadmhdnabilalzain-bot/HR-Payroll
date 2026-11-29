@@ -158,6 +158,7 @@ export const payrun = {
   ready: "Ready to upload to {bank}. Not confirmed by MOHRE or a bank " +
     "test.",
   download: "Download salary file",
+  summaryPdf: "Download summary PDF",
   summaryTitle: "The file in brief",
   sumPeople: "People in the file",
   sumAmount: "Total",

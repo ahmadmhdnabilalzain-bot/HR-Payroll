@@ -4,6 +4,7 @@ import { useMaskText } from "../../ui/mask";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { FilterList } from "../../ui/templates";
+import type { PdfDoc } from "../../pdf";
 import b from "../../ui/button.module.css";
 import { useReportsSource } from "../load";
 import type { AuditCheck, AuditView } from "../types";
@@ -71,6 +72,13 @@ export function Audit() {
         { key: "area", label: "Area", render: (r) => r.area },
         { key: "hash", label: "Fingerprint", end: true, render: (r) => (
           <span className={s.hash}>{r.shortHash}</span>) }]}
+      pdf={(shown): PdfDoc => ({ kind: "list", title: "Audit trail",
+        subtitle: LEDE, landscape: true,
+        meta: [["Chain", statusText(check, tampered)],
+          ["Entries", shown.length]],
+        sections: [{ table: { columns: ["What happened", "Detail", "Who",
+          "When", "Area", "Fingerprint"], rows: shown.map((r) => [r.action,
+          r.summary, r.who, r.when, r.area, r.shortHash]) } }] })}
       empty="No entries match. Clear the search or pick All."
       meta={(
         <div className={s.chain}>

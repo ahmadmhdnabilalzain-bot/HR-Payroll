@@ -8,6 +8,7 @@ import { History, type HistoryItem } from "../papers/History";
 import { NotFound } from "../papers/Outside";
 import { Stack, Status } from "../papers/Status";
 import { personFor } from "../../demo/time-off";
+import { DownloadPdf, type PdfDoc } from "../../pdf";
 import { codeRows, whenOf, type CodeRow } from "./model";
 import v from "./verify.module.css";
 import { STATUS_TONE, V } from "./words";
@@ -45,6 +46,11 @@ export function Codes() {
             tone={STATUS_TONE[l.status]} />) },
       ]}
       empty={V.codesEmpty}
+      pdf={(shown): PdfDoc => ({ kind: "list", title: V.codesTitle,
+        subtitle: V.codesLede, sections: [{ table: { columns: [V.letter,
+          "Person", V.code, V.issued, V.status], rows: shown.map((l) => [
+          l.display.kind, nameOf(l.employeeId), l.code,
+          whenOf(l.issuedOn.iso, lang), l.display.status]) } }] })}
       actions={(
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("people", "verify", "check")}>{V.checkOpen}</a>
@@ -79,13 +85,25 @@ export function CodeRecord(props: { id: string }) {
       dispatch({ type: "verify-withdraw", id: l.id, who: prev }));
   };
   // A sample withdrawal (no step) has nothing to restore.
-  const actions = l.status === "valid" ? (
-    <button type="button" className={`${b.btn} ${b.primary}`}
-      onClick={withdraw}>{V.withdraw}</button>
-  ) : l.step !== null ? (
-    <button type="button" className={`${b.btn} ${b.secondary}`}
-      onClick={restore}>{V.restore}</button>
-  ) : undefined;
+  const pdf = (): PdfDoc => ({ kind: "statement",
+    title: `${l.display.kind}: ${l.status === "valid" ? V.validTitle
+      : V.withdrawnTitle}`, subtitle: `${nameOf(l.employeeId)}, ` +
+      roleOf(l.employeeId), verification: l.code,
+    sections: [{ kvs: [[V.code, l.code], [V.status, l.display.status],
+      [V.issued, whenOf(l.issuedOn.iso, lang)], ["Issued by", l.issuedBy]],
+    paragraphs: [l.statement, V.previewHelp] }] });
+  const actions = (
+    <>
+      {l.status === "valid" ? (
+        <button type="button" className={`${b.btn} ${b.secondary}`}
+          onClick={withdraw}>{V.withdraw}</button>
+      ) : l.step !== null ? (
+        <button type="button" className={`${b.btn} ${b.secondary}`}
+          onClick={restore}>{V.restore}</button>
+      ) : null}
+      <DownloadPdf doc={pdf} menu={false} />
+    </>
+  );
   return (
     <RecordTabs title={l.display.kind} back={{ label: V.back, href: LIST }}
       lede={`${nameOf(l.employeeId)}, ${roleOf(l.employeeId)}`}

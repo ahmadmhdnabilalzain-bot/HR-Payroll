@@ -21,7 +21,8 @@ import { NotFound, useMakerChecker } from "../parts";
 import { useVariableSource } from "./load";
 import type { CommissionStatement } from "./source";
 import { Clawback, varStyles as r } from "./rows";
-import { StatementLines } from "./Statement";
+import { statementPdf, StatementLines } from "./Statement";
+import { DownloadPdf } from "../../pdf";
 import s from "../pay.module.css";
 
 const LIST = hrefOf("pay-run", "commission");
@@ -143,6 +144,8 @@ function Record(p: { st: CommissionStatement }) {
     <RecordTabs title={`${x.name}, ${v.commission.monthText}`}
       lede={`${x.jobText}, ${x.departmentText}`}
       back={{ label: "Sales commission", href: LIST }}
+      actions={<DownloadPdf menu={false} doc={() => statementPdf(v, x,
+        `Commission statement, ${v.commission.monthText}: ${x.name}`)} />}
       avatar={{ id: x.employeeId, name: x.name }}
       status={{ word: COMMISSION_WORD[status], tone: TONE[status] }}
       stats={[

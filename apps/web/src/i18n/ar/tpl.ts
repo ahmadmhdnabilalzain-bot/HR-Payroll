@@ -18,6 +18,8 @@ export const tpl: ArOf<typeof en> = {
   who: "من",
   csv: "تنزيل CSV",
   pdf: "تنزيل PDF",
+  pdfMaking: "جارٍ إعداد ملف PDF",
+  pdfMenu: "طباعة أو مشاركة",
   share: "مشاركة",
   copyLink: "نسخ الرابط",
   linkCopied: "تم نسخ الرابط",

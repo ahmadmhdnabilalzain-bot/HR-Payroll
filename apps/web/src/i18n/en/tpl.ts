@@ -16,6 +16,8 @@ export const tpl = {
   who: "Who",
   csv: "Download CSV",
   pdf: "Download PDF",
+  pdfMaking: "Making the PDF",
+  pdfMenu: "Print or share",
   share: "Share",
   copyLink: "Copy link",
   linkCopied: "Link copied",

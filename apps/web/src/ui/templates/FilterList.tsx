@@ -8,6 +8,7 @@ import { PageFoot } from "./PageFoot";
 import { lastRecord, saveView, savedView } from "./listMotion";
 import { useEntrance, useListFlip, useSwapIn } from "./listEnter";
 import { maskNode, useMaskText } from "../mask";
+import { DownloadPdf, type PdfDoc } from "../../pdf";
 import { PageHead, type Crumb } from "./PageHead";
 import s from "./templates.module.css";
 import m from "./motion.module.css";
@@ -111,6 +112,9 @@ export function FilterList<T>(p: {
   actions?: ReactNode;
   /** A line under the lede (a figure, a status, page controls). */
   meta?: ReactNode;
+  /** The list as a PDF, from the rows in view (search and filter
+   * applied): "Download PDF" joins the head. */
+  pdf?(rows: T[]): PdfDoc;
 }) {
   const { t } = useLocale();
   useBarHeight();
@@ -154,7 +158,9 @@ export function FilterList<T>(p: {
   useListFlip(host, shown.map(p.rowKey));
   return (
     <div className={s.page}>
-      <PageHead title={p.title} lede={p.lede} actions={p.actions}
+      <PageHead title={p.title} lede={p.lede} actions={p.pdf === undefined
+        ? p.actions : <>{p.actions}<DownloadPdf
+          doc={() => p.pdf!(shown)} /></>}
         back={p.back} crumbs={p.crumbs} meta={p.meta} />
       {band.length > 0 && (
         <dl className={s.band} aria-label={t("tpl.summary")}>

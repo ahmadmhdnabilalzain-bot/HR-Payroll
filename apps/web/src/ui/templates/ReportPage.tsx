@@ -1,4 +1,6 @@
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import type { Fils } from "@payroll/engine";
+import { isValidElement, useLayoutEffect, useRef, type ReactNode }
+  from "react";
 import { Explainable } from "../../components/explain/Explain";
 import type { Explanation } from "../../components/explain/types";
 import { useDemo } from "../../demo/state";
@@ -6,13 +8,14 @@ import { formatNumber } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { toCsv as csvOf, type Cell } from "../../lib/csv";
 import { downloadText } from "../../lib/download";
+import { DownloadPdf, reportPdf, type PdfDoc } from "../../pdf";
 import { amountsHidden, maskMoney, useMaskText } from "../mask";
 import { Money } from "../Money";
 import { rowClick } from "../rowClick";
 import { dur, easeOut, reduced, useEntrance, useReveal, veil }
   from "./listEnter";
 import { MoreMenu } from "./Menu";
-import { downloadReportPdf, shareReport, sheetShare } from "./reportPdf";
+import { shareReport, sheetShare } from "./reportPdf";
 import b from "../button.module.css";
 import { useToast } from "../Toast";
 import { PageFoot } from "./PageFoot";
@@ -91,6 +94,8 @@ export function ReportPage(p: {
   id?: string;
   /** One more action before the menu (e.g. run a check). */
   actions?: ReactNode;
+  /** More for the PDF (sections after the table, landscape, kind). */
+  pdf?: Partial<PdfDoc>;
   /** Where a row opens: its first cell becomes the link, and a press
    * anywhere else on the row opens it too (its figures keep their own
    * working). */
@@ -109,6 +114,11 @@ export function ReportPage(p: {
     toCsv(p.columns, (p.total === undefined ? p.rows
       : [...p.rows, p.total]).map(text)), "text/csv;charset=utf-8");
   const end = (j: number): boolean => p.columns[j]?.end === true;
+  // The file is built from the same rows the table draws.
+  const pdfDoc = (): PdfDoc => reportPdf({ title: p.title,
+    period: p.period, columns: p.columns, rows: p.rows, total: p.total,
+    figure: figureOf(p.figure), note: p.note, foot: p.foot,
+    extra: p.pdf });
   const hinted = p.figure?.explanation !== undefined ||
     p.explain !== undefined;
   const note = [p.note, hinted ? t("tpl.explainHint") : undefined]
@@ -165,11 +175,8 @@ export function ReportPage(p: {
         lede={p.period} meta={p.meta} crumbs={p.crumbs} actions={(
           <>{p.actions}
             <span className={s.reportActs}>
-              <button type="button" className={`${b.btn} ${b.secondary}`}
-                onClick={() => void downloadReportPdf({ title: p.title,
-                  period: p.period, element: page.current,
-                  fileName: p.csvName.replace(/\.csv$/, "") })}>
-                {t("tpl.pdf")}</button>
+              <DownloadPdf doc={pdfDoc} menu={false}
+                filename={p.csvName.replace(/\.csv$/, ".pdf")} />
               <button type="button" className={`${b.btn} ${b.quiet}`}
                 onClick={() => print()}>{t("tpl.print")}</button>
               <button type="button" className={`${b.btn} ${b.quiet}`}
@@ -247,6 +254,23 @@ export function ReportPage(p: {
       <PageFoot extra={p.foot} />
     </article>
   );
+}
+
+/** The figure as a cell for the PDF: text, a number, or the amount
+ * a <Money value> shows; anything else is left out, never guessed. */
+function figureOf(f: { label: string; value: ReactNode } | undefined)
+  : { label: string; value: Cell } | undefined {
+  if (f === undefined) return undefined;
+  const v = f.value;
+  if (typeof v === "string" || typeof v === "number") {
+    return { label: f.label, value: v };
+  }
+  if (isValidElement<{ value?: unknown; signed?: boolean }>(v) &&
+    typeof v.props.value === "bigint") {
+    return { label: f.label, value: { fils: v.props.value as Fils,
+      signed: v.props.signed === true } };
+  }
+  return undefined;
 }
 
 /** A cell with a working behind it is its own trigger. */

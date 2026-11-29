@@ -14,7 +14,7 @@ test("unknown-route-says-so-and-links-home", async ({ page }) => {
 test("letter-prints-alone-on-a-light-a4-page", async ({ page }) => {
   await page.goto("/#/people/papers/letters/lt-1");
   await expect(page.getByText(/^ZB-LTR-2026-\d{4}$/).first()).toBeVisible();
-  await expect(page.getByRole("button", { name: "Save as PDF" }))
+  await expect(page.getByRole("button", { name: "Download PDF" }))
     .toBeVisible();
   await page.emulateMedia({ media: "print", colorScheme: "dark" });
   const hidden = await page.evaluate(() => {
