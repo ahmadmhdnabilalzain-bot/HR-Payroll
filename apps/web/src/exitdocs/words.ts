@@ -1,0 +1,51 @@
+import type { DueStatus, ExitRoute } from "@payroll/engine";
+import { hasMessage, type MessageKey, type T } from "../i18n/t";
+import type { SettleLine } from "./state";
+
+/** "allowance-due" to "AllowanceDue". */
+const camel = (id: string): string => id.split("-").map((p) =>
+  p.charAt(0).toUpperCase() + p.slice(1)).join("");
+
+type Kind = "line" | "hint" | "step" | "route" | "basis";
+
+/** The message key for an engine code, or null when none exists. */
+function keyOf(kind: Kind, id: string): MessageKey | null {
+  const key = `exitdoc.${kind}${camel(id)}`;
+  return hasMessage(key) ? key : null;
+}
+
+const word = (t: T, kind: Kind, id: string): string => {
+  const k = keyOf(kind, id);
+  return k === null ? "" : t(k);
+};
+
+export const routeWord = (t: T, r: ExitRoute): string =>
+  word(t, "route", r);
+export const basisWord = (t: T, r: ExitRoute): string =>
+  word(t, "basis", r);
+export const stepWord = (t: T, id: string): string => word(t, "step", id);
+
+/** A line's label: HR's own words for other dues, else the catalogue. */
+export function lineWord(t: T, l: Pick<SettleLine, "id" | "text">):
+  string {
+  const base = word(t, "line", l.id);
+  return l.id === "dues" && l.text !== "" ? `${base}: ${l.text}` : base;
+}
+
+export const hintWord = (t: T, id: string): string => word(t, "hint", id);
+
+export function statusWord(t: T, s: DueStatus | "note"): string {
+  switch (s) {
+    case "computed": return t("exitdoc.stComputed");
+    case "needs-hr": return t("exitdoc.stNeedsHr");
+    case "not-computed": return t("exitdoc.stNotComputed");
+    case "note": return t("exitdoc.stNote");
+  }
+}
+
+/** The ids the engine can return, for the catalogue test. */
+export const LINE_IDS = ["gratuity", "leave", "dues", "notice-wage",
+  "allowance-due", "allowance-owed", "allowance-deduction",
+  "allowance-closure", "allowance-unknown", "gratuity-effect",
+  "ilo-insurance", "redundancy-pay", "savings-scheme", "deductions",
+  "other-dues"] as const;
