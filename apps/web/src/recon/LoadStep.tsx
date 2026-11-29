@@ -43,8 +43,7 @@ export function LoadStep(p: { period: ReconPeriod }) {
         </div>
         <p className={s.note}><span className={s.mono}>{r.loaded.file}
         </span>: {formatNumber(r.statement.lines.length, lang)} lines
-        found, loaded by {data.employee(r.loaded.by).name.en}.
-        {" "}{data.recon.note}</p>
+        found, loaded by {data.employee(r.loaded.by).name.en}.</p>
       </section>
     );
   }

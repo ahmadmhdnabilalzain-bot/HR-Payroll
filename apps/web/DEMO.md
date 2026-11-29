@@ -1393,3 +1393,24 @@ Owner's verdict items 1(b), 10, 11 and 11b. Nobody picks who signs.
   decision" (it used to, through the old single decider). Setup, Who signs
   what lists the expense row (edits are checked: it starts with the line
   manager).
+
+## Bank reconciliation (Pay > Bank reconciliation, `src/recon/`)
+
+HR and the General manager only (`canOpenPayArea`: IT is outside).
+Route `#/pay-run/recon[/<month>[/<exception id>]]`; areas `pay.recon`
+and `reports.recon` (no count: it never feeds "Waiting for a
+decision"). Data: `packages/demo-data/src/recon.ts` (the expected
+payments from the payslips, salary file, signed-off expense claims and
+the leaver settlement; a demo statement built from the same company,
+so it always ties to the file, also after an IBAN is typed) and
+`recon-match.ts` (the pure engine: classes Matched, Matched with
+difference, bank side only, payroll side only, Duplicate, Returned;
+totals expected, bank, difference, explained, unexplained; each
+exception carries a proposed one-tap fix and a drafted bank message).
+Slice `demo/recon-state.ts` (`recon-*` actions, audit in
+`demo/recon-audit.ts`): load, resolve (also in bulk), hand match,
+learned rules (visible, removable; one is seeded from September), send
+for sign off (HR), sign off (GM). A signed-off month is locked: the
+reducer returns the same state. Hide amounts masks the page and the
+PDF; the CSV is disabled while hidden. Not built: Excel (seam:
+`ReconDownloads.tsx`, swap for `DownloadData`), a live bank feed.
