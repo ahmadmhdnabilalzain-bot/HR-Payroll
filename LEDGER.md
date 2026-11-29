@@ -4589,3 +4589,15 @@ Checked: engine, API and web unit tests listed in the commit (engine
 browser pass for the Demo channel; the existing `pay-chain` walk in the
 `pay` shard still uses the typed portal route), the golden text pages, a
 real-browser look at the new table on a phone.
+
+### 24cg. Attendance wording and policy-dependent items (owner, 29 Nov)
+
+- Attendance verb: use "Log" for attendance (e.g. "Log attendance",
+  "Logged at"), not "check in / check out". "Sign in / out" stays login
+  only. Replace the 24bj "Check in / out" wording; the Arabic strings
+  follow the same split.
+- Extra hours, unjustified absence, no payment account, half day and
+  unjustified shortfall: for now they appear as notifications and flags
+  only. They do NOT change payroll, because no client policy is known.
+  They stay built and configurable, so that when a client asks or shares
+  its policy they can be switched on without new build work.
