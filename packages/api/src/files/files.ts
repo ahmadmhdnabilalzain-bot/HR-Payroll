@@ -18,6 +18,7 @@ import {
 import { sniffContentType } from "../receipts/sniff";
 import { nameForType, safeFileName } from "./names";
 import { checkFileQuota } from "./quota";
+import { stripMetadata } from "./strip-metadata";
 
 /** What file storage needs from a request. */
 export type FileCtx = Pick<ReqCtx, "tx" | "deps" | "tenant" | "user" |
@@ -75,9 +76,12 @@ export function decodeUpload(text: string): Uint8Array {
  * then stores the encrypted bytes under `<companyId>/files/<fileId>`.
  */
 export async function storeFile(ctx: FileCtx, name: string,
-  bytes: Uint8Array): Promise<FileRef> {
-  const mime = sniffContentType(bytes);
+  upload: Uint8Array): Promise<FileRef> {
+  const mime = sniffContentType(upload);
   if (mime === null) throw new ApiError("FILE_TYPE_NOT_ALLOWED");
+  // Photo metadata (GPS, device, time) is not stored; the size and
+  // hash below describe the bytes that are.
+  const bytes = stripMetadata(upload);
   const c = ctx.tenant!.companyId;
   const id = ctx.deps.newId();
   const key = `${c}/files/${id}`;

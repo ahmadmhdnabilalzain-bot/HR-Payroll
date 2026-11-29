@@ -10,6 +10,7 @@ import { appendAudit } from "../audit/audit";
 import { CodedError } from "../coded-error";
 import { BinaryReply, type ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
+import { stripMetadata } from "../files/strip-metadata";
 import { loadEmployee, sealerFor } from "../people/employees";
 import {
   decodedLength,
@@ -119,11 +120,15 @@ export async function uploadReceipt(ctx: ReqCtx<ReceiptUpload>)
  * for `employeeId` (upload, email-in review).
  */
 export async function storeReceiptBytes(ctx: ReqCtx, employeeId: string,
-  fileName: string, bytes: Uint8Array): Promise<Receipt> {
+  fileName: string, upload: Uint8Array): Promise<Receipt> {
   const c = ctx.tenant!.companyId;
-  if (bytes.length > RECEIPT_MAX_BYTES) throw new ApiError("RECEIPT_TOO_LARGE");
-  const type = sniffContentType(bytes);
+  if (upload.length > RECEIPT_MAX_BYTES) {
+    throw new ApiError("RECEIPT_TOO_LARGE");
+  }
+  const type = sniffContentType(upload);
   if (type === null) throw new ApiError("RECEIPT_TYPE_NOT_ALLOWED");
+  // Photo metadata (GPS, device, time) is not stored or read.
+  const bytes = stripMetadata(upload);
   await checkQuota(ctx);
   const id = ctx.deps.newId();
   const key = `${c}/receipts/${id}`;

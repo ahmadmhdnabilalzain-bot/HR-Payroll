@@ -5,6 +5,7 @@ import { channelSealer, type ChannelSealer } from "../channels/crypto";
 import { emitEvent } from "../channels/events";
 import type { EventCtx } from "../channels/notify";
 import type { InboundAttachment, InboundEmail } from "../channels/ports";
+import { stripMetadata } from "../files/strip-metadata";
 import { sniffContentType } from "../receipts/sniff";
 
 /** At most this many attachments are kept per message. */
@@ -42,13 +43,16 @@ async function storeAttachment(c: EventCtx, s: ChannelSealer,
   onFailure: OnFailure): Promise<boolean> {
   const id = c.deps.newId();
   const skip = skipOf(a, idx);
+  // Kept attachments are stored without photo metadata; size and hash
+  // describe the stored bytes.
+  const bytes = skip === null ? stripMetadata(a.bytes) : a.bytes;
   const name = a.name.replace(/[\u0000-\u001f\u007f/\\]/g, "")
     .slice(0, 255) || "attachment";
   let key: string | null = null;
   if (skip === null) {
     key = `${c.companyId}/inbound/${id}`;
     const cipher = s.seal("inbound", "content", id,
-      Buffer.from(a.bytes).toString("base64"));
+      Buffer.from(bytes).toString("base64"));
     const k = key;
     onFailure(() => c.deps.blobs.delete(k));
     await c.deps.blobs.put(key, new TextEncoder().encode(cipher));
@@ -58,8 +62,8 @@ async function storeAttachment(c: EventCtx, s: ChannelSealer,
        file_name, content_type, size, sha256, blob_key, status, skip)
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
     [id, c.companyId, itemId, idx, name, skip === null
-      ? sniffContentType(a.bytes) : null, a.bytes.length,
-    skip === null ? createHash("sha256").update(a.bytes).digest("hex")
+      ? sniffContentType(a.bytes) : null, bytes.length,
+    skip === null ? createHash("sha256").update(bytes).digest("hex")
       : null, key, skip === null ? "kept" : "skipped", skip]);
   return skip === null;
 }
