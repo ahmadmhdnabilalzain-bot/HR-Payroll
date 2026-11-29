@@ -10,6 +10,9 @@ import { requestRows } from "../../src/demo/time-off";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { ItemPage } from "../../src/item/ItemPage";
 import { ToastProvider } from "../../src/ui/Toast";
+import { useFreshStory } from "../helpers/story";
+
+useFreshStory();
 
 const source = buildDemoSource();
 

@@ -8,6 +8,9 @@ import { LedgerView } from "../../src/ledger/LedgerView";
 import { ToastProvider } from "../../src/ui/Toast";
 import { findMoney } from "../../src/ui/moneyScan";
 import { As, source } from "../helpers/show";
+import { useFreshStory } from "../helpers/story";
+
+useFreshStory();
 
 /**
  * The ledger's pages, rendered: the run signed off makes a journal,
@@ -34,9 +37,6 @@ const show = (rest: string[], o: { role?: "hr" | "gm" | "it" | "employee";
     </DemoProvider>
   </LocaleProvider>); });
 
-// The demo story is kept in sessionStorage (demo/persist.ts): each test
-// starts from a clean tab.
-beforeEach(() => { try { sessionStorage.clear(); } catch { /* none */ } });
 afterEach(cleanup);
 
 describe("the ledger pages", () => {

@@ -14,6 +14,9 @@ import { expiryFeed } from "../../src/people/expiry/model";
 import { ThemeProvider } from "../../src/theme/ThemeProvider";
 import { findMoney } from "../../src/ui/moneyScan";
 import { ToastProvider } from "../../src/ui/Toast";
+import { useFreshStory } from "../helpers/story";
+
+useFreshStory();
 
 let source: Awaited<ReturnType<typeof loadDemoSource>>;
 beforeAll(async () => {

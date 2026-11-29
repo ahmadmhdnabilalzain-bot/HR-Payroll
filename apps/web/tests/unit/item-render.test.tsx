@@ -6,6 +6,9 @@ import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { loadReportsSource } from "../../src/reports/load";
 import { ItemPage } from "../../src/item/ItemPage";
 import { ToastProvider } from "../../src/ui/Toast";
+import { useFreshStory } from "../helpers/story";
+
+useFreshStory();
 
 const source = buildDemoSource();
 const d = source.at({});

@@ -7,6 +7,9 @@ import { PayablesView } from "../../src/payables/PayablesView";
 import { ToastProvider } from "../../src/ui/Toast";
 import { findMoney } from "../../src/ui/moneyScan";
 import { As, source } from "../helpers/show";
+import { useFreshStory } from "../helpers/story";
+
+useFreshStory();
 
 /**
  * Every Payables page, rendered. With Hide amounts on, no figure reads

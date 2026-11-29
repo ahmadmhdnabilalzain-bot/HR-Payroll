@@ -6,10 +6,12 @@ import type { DeskDraft } from "../../src/desk/log";
 import { DemoProvider, useDemo, type Role } from "../../src/demo/state";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { ToastProvider } from "../../src/ui/Toast";
+import { useFreshStory } from "./story";
 
 /** A desk page is a lazy chunk: on a busy machine the first wait can run
  * past the one second the library allows, so waits get five. */
 configure({ asyncUtilTimeout: 5000 });
+useFreshStory();
 
 export const source = buildDemoSource();
 

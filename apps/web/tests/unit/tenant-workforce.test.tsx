@@ -28,6 +28,9 @@ import { roleIds } from "../../src/regulated-roles/source";
 import { tenantCompany } from "../../src/tenant/company";
 import { setTenantConfig } from "../../src/tenant/tenant";
 import { ToastProvider } from "../../src/ui/Toast";
+import { useFreshStory } from "../helpers/story";
+
+useFreshStory();
 
 /**
  * Steps 4 and 5 on the web side, and the insurer's Setup editors: the

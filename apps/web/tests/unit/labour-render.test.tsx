@@ -10,6 +10,9 @@ import { setTenantConfig } from "../../src/tenant/tenant";
 import { ToastProvider } from "../../src/ui/Toast";
 import { VIEWS } from "../../src/views";
 import { As } from "../helpers/show";
+import { useFreshStory } from "../helpers/story";
+
+useFreshStory();
 
 /** A labour route for a seat, on the demo contractor's own people. */
 function show(rest: string[], role: Role = "hr"): void {

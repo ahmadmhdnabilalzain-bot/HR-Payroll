@@ -11,6 +11,9 @@ import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { createT } from "../../src/i18n/t";
 import { downloadText } from "../../src/lib/download";
 import { DownloadAction } from "../../src/payrun/RunBar";
+import { useFreshStory } from "../helpers/story";
+
+useFreshStory();
 
 vi.mock("../../src/lib/download", () => ({ downloadText: vi.fn(),
   downloadBytes: vi.fn() }));

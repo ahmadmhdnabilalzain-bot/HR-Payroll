@@ -42,57 +42,71 @@ export const LEGACY_AUDITED = {
  * writes its own line like the action it takes back.
  */
 export const AUDIT_EXEMPT: Readonly<Record<string, string>> = {
-  "role": "The demo's persona switch, not a sign-in: no password and " +
-    "no session exist to record. Every later line names who acted.",
-  "sign-in": "The demo's sign-in screen picks a person; there is no " +
-    "password or session to record.",
-  "sign-out": "The demo's sign-out clears the pick; nothing is kept.",
-  "toggle-amounts": "A display choice (Hide amounts); no record " +
-    "changes.",
-  "focus-issue": "View state: which row to scroll to.",
-  "sources": "View state: whether the sources panel is open.",
-  "task-done": "A Home to-do ticked off; the action behind it (the " +
-    "sign-off, the document) writes its own line.",
-  "task-undone": "A Home to-do ticked back on; the action behind it " +
-    "writes its own line.",
-  "notes-read": "The bell's read marks belong to one person; they " +
-    "change no record.",
-  "notes-unread": "The bell's read marks belong to one person; they " +
-    "change no record.",
-  "audit-append": "The trail's own action: a line about writing a " +
-    "line would never end.",
-  "audit-check": "Checking the chain changes nothing; the result is " +
-    "shown on the trail page.",
-  "audit-tamper": "The demo of editing one entry; it is switched on " +
-    "to show the check failing, and is kept out of the trail itself.",
-  "clock-now": "A demo control: the clock's pretend time of day, not " +
-    "a record.",
-  "clock-online": "A demo control: whether the device has a " +
-    "connection; the clock events it holds back write their own lines.",
-  "sandbox-pick": "Picks a draft to test in the sandbox; saving or " +
-    "discarding it writes a line.",
+  "role": "The demo's persona switch (demo/state.tsx), not a sign-in: " +
+    "no password and no session exist to record. Every later line " +
+    "names who acted.",
+  "sign-in": "The demo's sign-in screen (demo/state.tsx) picks a " +
+    "person; there is no password or session to record.",
+  "sign-out": "The demo's sign-out (demo/state.tsx) clears the pick; " +
+    "nothing is kept.",
+  "toggle-amounts": "A display choice, Hide amounts (demo/state.tsx); " +
+    "no record changes.",
+  "focus-issue": "View state in demo/state.tsx: which row to scroll to.",
+  "sources": "View state in demo/state.tsx: whether the sources panel " +
+    "is open.",
+  "task-done": "A Home to-do ticked off (home/inbox/TaskList.tsx); the " +
+    "action behind it (the sign-off, the document) writes its own line.",
+  "task-undone": "A Home to-do ticked back on " +
+    "(home/inbox/TaskList.tsx); the action behind it writes its own " +
+    "line.",
+  "notes-read": "The bell's read marks (home/inbox/Notifications.tsx) " +
+    "belong to one person; they change no record.",
+  "notes-unread": "The bell's read marks (home/inbox/Notifications.tsx) " +
+    "belong to one person; they change no record.",
+  "audit-append": "The trail's own action (audit/module.ts): a line " +
+    "about writing a line would never end.",
+  "audit-check": "Checking the chain (demo/audit-state.ts) changes " +
+    "nothing; the result is shown on the trail page.",
+  "audit-tamper": "The demo of editing one entry (demo/audit-state.ts); " +
+    "it is switched on to show the check failing, and is kept out of " +
+    "the trail itself.",
+  "clock-now": "A demo control in clock/ClockCard.tsx: the clock's " +
+    "pretend time of day, not a record.",
+  "clock-online": "A demo control in clock/ClockCard.tsx: whether the " +
+    "device has a connection; the clock events it holds back write " +
+    "their own lines (demo/clock-state.ts).",
+  "sandbox-pick": "Picks a draft to test in the sandbox " +
+    "(demo/sandbox-state.ts); saving or discarding it writes a line.",
   "docread-edit": "A correction to a reading before it becomes a " +
-    "draft; the line is written when the draft is prepared and when " +
-    "it is signed off.",
-  "docread-target": "Where a reading goes, before it becomes a " +
-    "draft; the line is written when the draft is prepared.",
-  "docread-reason": "A note on a reading before it becomes a draft; " +
-    "the line is written when the draft is prepared.",
-  "chat-start": "Private chats leave nothing in the trail, not even " +
-    "who wrote to whom (privacy by design).",
-  "chat-read": "Reading a chat is private and changes no record.",
-  "chat-vote": "A vote in a chat is private and changes no record.",
-  "hiring-draft-save": "A draft is the person's own until it is sent.",
-  "hiring-draft-clear": "A draft is the person's own until it is sent.",
-  "view-save": "A personal filter on the checks page, kept by one " +
-    "person; nothing else reads it.",
-  "view-remove": "Removes a personal filter; nothing else reads it.",
+    "draft (docread/docread-state.ts); the line is written when the " +
+    "draft is prepared and when it is signed off.",
+  "docread-target": "Where a reading goes, before it becomes a draft " +
+    "(docread/docread-state.ts); the line is written when the draft is " +
+    "prepared.",
+  "docread-reason": "A note on a reading before it becomes a draft " +
+    "(docread/docread-state.ts); the line is written when the draft is " +
+    "prepared.",
+  "chat-start": "Private chats (demo/messages-state.ts) leave nothing " +
+    "in the trail, not even who wrote to whom (privacy by design).",
+  "chat-read": "Reading a chat (demo/messages-state.ts) is private and " +
+    "changes no record.",
+  "chat-vote": "A vote in a chat (demo/messages-state.ts) is private " +
+    "and changes no record.",
+  "hiring-draft-save": "A draft (demo/hiring-state.ts) is the person's " +
+    "own until it is sent.",
+  "hiring-draft-clear": "A draft (demo/hiring-state.ts) is the " +
+    "person's own until it is sent.",
+  "view-save": "A personal filter on the checks page " +
+    "(demo/checks-state.ts), kept by one person; nothing else reads it.",
+  "view-remove": "Removes a personal filter (demo/checks-state.ts); " +
+    "nothing else reads it.",
   "key-revoke": "The Keys screen writes this line itself, with the " +
     "key name, where it dispatches (setup/access/Connections.tsx).",
   "key-restore": "The Keys screen writes this line itself, with the " +
     "key name, where it dispatches (setup/access/Connections.tsx).",
-  "auditor-view": "The inspection room keeps its own view log, which " +
-    "HR reads; a trail line per page would bury the real entries.",
-  "eid-hide": "Hiding the number again shows nothing; showing it is " +
-    "the line.",
+  "auditor-view": "The inspection room (setup/auditor/state.ts) keeps " +
+    "its own view log, which HR reads; a trail line per page would " +
+    "bury the real entries.",
+  "eid-hide": "Hiding the number again (demo/eid-state.ts) shows " +
+    "nothing; showing it is the line.",
 };

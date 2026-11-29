@@ -10,6 +10,9 @@ import { noticeFor } from "../../src/resign/notice";
 import { ResignView } from "../../src/resign/ResignView";
 import { ToastProvider } from "../../src/ui/Toast";
 import { As, source } from "../helpers/show";
+import { useFreshStory } from "../helpers/story";
+
+useFreshStory();
 
 /**
  * The form and the record, rendered: the prepared letter with the last

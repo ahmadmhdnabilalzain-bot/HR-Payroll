@@ -13,6 +13,9 @@ import { NextJournal } from "../../src/payfx/NextJournal";
 import { NextRunPanel } from "../../src/payfx/NextRun";
 import { PayStep } from "../../src/payrun/PayStep";
 import { ToastProvider } from "../../src/ui/Toast";
+import { useFreshStory } from "../helpers/story";
+
+useFreshStory();
 
 configure({ asyncUtilTimeout: 8000 });
 afterEach(cleanup);

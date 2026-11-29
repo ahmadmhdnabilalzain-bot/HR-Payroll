@@ -15,6 +15,7 @@ import { setTenantConfig } from "../../src/tenant/tenant";
 import { CLOCK } from "../helpers/session-clock";
 import { As, source } from "../helpers/show";
 import { withSession } from "../helpers/session-tenant";
+import { freshStory } from "../helpers/story";
 
 /**
  * The reminder, rendered: the dialog's attributes, its focus, Escape,
@@ -103,9 +104,7 @@ function otherTab(): FakeChannel {
 }
 
 beforeEach(() => {
-  // The demo story is kept in sessionStorage (demo/persist.ts): start
-  // each test from a clean tab.
-  try { sessionStorage.clear(); } catch { /* not available */ }
+  freshStory();
   vi.useFakeTimers();
   vi.setSystemTime(new Date("2026-11-29T08:00:00Z"));
   vi.stubGlobal("BroadcastChannel", FakeChannel);
