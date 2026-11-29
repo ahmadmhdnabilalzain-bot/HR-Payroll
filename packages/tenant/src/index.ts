@@ -7,4 +7,5 @@ export * from "./diff";
 export * from "./registry";
 export * from "./dry-run";
 export * from "./tenants";
+export * from "./serve";
 export { canonical, sha256 } from "./sha256";

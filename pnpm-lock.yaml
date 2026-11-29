@@ -126,6 +126,9 @@ importers:
       '@payroll/engine':
         specifier: workspace:*
         version: link:../engine
+      '@payroll/tenant':
+        specifier: workspace:*
+        version: link:../tenant
       '@payroll/wps':
         specifier: workspace:*
         version: link:../wps

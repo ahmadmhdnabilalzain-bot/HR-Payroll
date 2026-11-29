@@ -23,6 +23,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY packages/api/package.json packages/api/
 COPY packages/contract/package.json packages/contract/
 COPY packages/engine/package.json packages/engine/
+COPY packages/tenant/package.json packages/tenant/
 COPY packages/wps/package.json packages/wps/
 COPY apps/web/package.json apps/web/
 # The root (tsx) and the API with its workspace dependencies only; the
@@ -45,6 +46,9 @@ COPY packages/api/migrations packages/api/migrations
 COPY packages/api/tsconfig.json packages/api/
 COPY packages/contract/src packages/contract/src
 COPY packages/engine/src packages/engine/src
+COPY packages/tenant/src packages/tenant/src
+COPY packages/tenant/layers packages/tenant/layers
+COPY packages/tenant/packs packages/tenant/packs
 COPY packages/wps/src packages/wps/src
 COPY deploy/check-env.mjs deploy/serve.ts deploy/verify-audit-chain.ts \
   deploy/

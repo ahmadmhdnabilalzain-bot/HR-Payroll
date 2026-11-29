@@ -6,6 +6,7 @@ import { defaultBodyLimit } from "./http/body-limit";
 import { logRequest } from "./http/log";
 import { registerAuthRoutes } from "./routes/auth";
 import { registerCompanyRoutes } from "./routes/company";
+import { registerTenantRoutes } from "./routes/tenant";
 import { registerDepartmentRoutes } from "./routes/departments";
 import { registerEmployeeRoutes } from "./routes/employees";
 import { registerLeaveRoutes } from "./routes/leave";
@@ -68,6 +69,7 @@ export function createApp(deps: AppDeps, opts: ExpenseAppOpts = {}): App {
   });
   registerAuthRoutes(app, deps);
   registerCompanyRoutes(app, deps);
+  registerTenantRoutes(app, deps);
   registerUserRoutes(app, deps);
   registerEmployeeRoutes(app, deps);
   registerDepartmentRoutes(app, deps);
