@@ -8,6 +8,12 @@ export const ledgerRowId = (c: string, slot: string) =>
 
 /** The seeded entity of a company. */
 export const entityOf = (c: string) => ledgerRowId(c, "e5");
+/** The seeded journal of a company (slice A1a). */
+export const journalOf = (c: string) => ledgerRowId(c, "e7");
+
+const HEX_A = "a".repeat(64);
+const HEX_B = "b".repeat(64);
+const HEX_0 = "0".repeat(64);
 
 /**
  * One row in every finance A0 tenant table for company `c` (admin
@@ -52,4 +58,43 @@ export async function seedLedgerRows(admin: Db, c: string,
        name_ar, created_by, created_at)
      VALUES ($1, $2, 'business-line', 'life', 'Life', 'حياة', $3, $4)`,
     [ledgerRowId(c, "e6"), c, user, AT]);
+  await seedJournalRows(admin, c, user);
+}
+
+/**
+ * One balanced journal with its lines, sealed detail, series counter
+ * and chain head, in one transaction (the seal and the balance check
+ * fire for the admin handle too). The hashes are fixed, so the chain
+ * does not verify; the integrity tests post their own.
+ */
+async function seedJournalRows(admin: Db, c: string, user: string)
+  : Promise<void> {
+  const e = entityOf(c);
+  const j = journalOf(c);
+  await admin.transaction(async (tx) => {
+    await tx.query(
+      `INSERT INTO ledger_heads (company_id, entity_id, seq, hash)
+       VALUES ($1, $2, 1, $3)`, [c, e, HEX_B]);
+    await tx.query(
+      `INSERT INTO journal_series (company_id, entity_id, series,
+         last_number) VALUES ($1, $2, 'GJ', 1)`, [c, e]);
+    await tx.query(
+      `INSERT INTO journals (id, company_id, entity_id, series, number,
+         entry_date, posting_date, period_year, period_month, origin,
+         source_type, source_id, created_by, line_count, total_debit,
+         tx_id, detail_digest, chain_seq, prev_hash, hash, created_at)
+       VALUES ($1, $2, $3, 'GJ', 1, '2026-03-02', '2026-03-02', 2026, 3,
+         'system', 'seed', 'seed-1', $4, 2, 10000, 0, $5, 1, $6, $7, $8)`,
+      [j, c, e, user, HEX_A, HEX_0, HEX_B, AT]);
+    await tx.query(
+      `INSERT INTO journal_lines (company_id, journal_id, entity_id,
+         line_no, account_code, debit, credit, account_class, source_type,
+         source_id) VALUES
+         ($1, $2, $3, 1, '6410', 10000, 0, 'normal', 'seed', 'seed-1'),
+         ($1, $2, $3, 2, '1090', 0, 10000, 'normal', 'seed', 'seed-1')`,
+      [c, j, e]);
+    await tx.query(
+      `INSERT INTO journal_detail (company_id, journal_id, body_enc,
+         digest) VALUES ($1, $2, 'v1.k.sealed', $3)`, [c, j, HEX_A]);
+  });
 }
