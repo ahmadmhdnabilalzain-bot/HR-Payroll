@@ -4310,7 +4310,7 @@ shows its source tier and its status, and carries the lawyer flag until
 counsel clears it.
 
 Built
-- Engine: rule pack `ae-emiratisation` (2026-11-29), 50 rules, each with
+- Engine: rule pack `ae-emiratisation` (2026-11-29), 67 rules, each with
   status (official, single-source, convention, unsourced), source tier,
   dates it holds, and the lawyer flag. The target is open-ended on
   purpose: after 2026 there is no figure and the code says so. Pure
