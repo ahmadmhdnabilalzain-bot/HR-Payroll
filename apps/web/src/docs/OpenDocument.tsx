@@ -49,8 +49,8 @@ export function OpenItemDocument(p: { type: string; id: string }) {
   const kind: string | undefined = row?.kind ?? (p.type === "gov-letter"
     ? "gov-letter" : p.type === "letter" ? "letter" : undefined);
   if (kind === undefined || !isDocKind(kind)) return null;
-  return <OpenDocument kind={kind} subject={p.id} field="expiry"
-    variant="button">Open the document</OpenDocument>;
+  return <p><OpenDocument kind={kind} subject={p.id} field="expiry"
+    variant="button">Open the document</OpenDocument></p>;
 }
 
 /** Open a person's paper by who holds it and what it is (screens that

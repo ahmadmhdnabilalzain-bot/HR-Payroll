@@ -46,6 +46,8 @@ test("hr-opens-a-passport-with-the-sample-mark", async ({ page }, info) => {
   await expect(page.getByRole("img", { name: /Sample page, fictional/ }))
     .toBeVisible();
   await expect(page.getByText("Read from the file")).toBeVisible();
+  // HR (and the GM) see who has opened it; the open is theirs.
+  await expect(page.getByText("Opened by", { exact: true })).toBeVisible();
   const n = page.locator("[data-doc-number]");
   await expect(n).toContainText("*");
   await page.getByRole("button", { name: "Show number" }).click();
@@ -112,6 +114,8 @@ test("an employee opens their own paper and not a colleague's",
     await expect(page.locator("img[data-doc-page]")).toBeVisible();
     await expect(page.getByRole("button", { name: "Show number" }))
       .toBeVisible();
+    await expect(page.getByText("Opened by", { exact: true }))
+      .toHaveCount(0);
     await go(page, "#/doc");
     await expect(page.getByText(/more exist and are not shown to you/))
       .toBeVisible();

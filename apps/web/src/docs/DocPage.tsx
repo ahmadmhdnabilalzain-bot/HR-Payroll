@@ -135,7 +135,7 @@ function Open(p: { grant: Extract<OpenResult, { ok: true }>;
             : "Valid"}</StatusPill>} />
       <div className={s.page}>
         <Viewer pages={p.grant.grant.pages} title={doc.title}
-          startPage={page} tools={<MoreMenu text="Download or print"
+          startPage={page} tools={<MoreMenu text="Download"
             label="Download or print" items={items} />} />
         <div className={s.panel} id="doc-panel">
           <Details doc={doc} viewer={p.viewer} shown={p.shown} />

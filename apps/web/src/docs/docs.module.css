@@ -45,7 +45,7 @@
   justify-content: center;
   min-inline-size: 44px;
   min-block-size: 44px;
-  padding-inline: var(--space-3);
+  padding-inline: var(--space-2);
   border: 1px solid transparent;
   border-radius: var(--radius-control);
   background: transparent;
@@ -223,7 +223,8 @@
 }
 
 @media (max-width: 640px) {
-  .tool { min-inline-size: 44px; padding-inline: var(--space-2); }
+  .bar { flex-wrap: nowrap; overflow-x: auto; }
+  .tool { flex: none; }
   .canvas { padding: var(--space-2); }
 }
 
