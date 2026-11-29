@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useGoesIntoText } from "../../hrflags/GoesInto";
 import { fils, type Fils } from "@payroll/engine";
 import { DropBar } from "../../docread/DropDocument";
 import { askHref, askRows, chainFor, claimRouteText, stepsFor }
@@ -44,6 +45,7 @@ export function MyExpenses() {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const mask = useMaskText();
+  const goes = useGoesIntoText();
   const [open, setOpen] = useState(false);
   const me = personFor(data, state.role);
   const myName = data.people.person(me)?.name.en ?? "";
@@ -115,7 +117,7 @@ export function MyExpenses() {
         empty={W.empty} />
       {open && (
         <ApprovalForm open title={W.form} maker={myName}
-          checker="" route={mask(routeText)}
+          checker="" route={`${mask(routeText)} ${goes}`}
           submitLabel={W.submit} onClose={() => setOpen(false)}
           fields={[
             { key: "kind", label: W.kind, kind: "select", required: true,
@@ -156,7 +158,8 @@ export function MyExpenses() {
               dispatch({ type: "docread-handover", draftId: pending.id,
                 ref: null });
             }
-            toast.show(fill(W.sent, { name: sent.steps[0]!.name }));
+            toast.show(`${fill(W.sent, { name: sent.steps[0]!.name })} ` +
+              goes);
             return null;
           }} />)}
     </>

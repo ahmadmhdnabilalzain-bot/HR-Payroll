@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useGoesIntoText } from "../../hrflags/GoesInto";
 import { Explainable } from "../../components/explain";
 import {
   bonusIdFor,
@@ -41,6 +42,7 @@ function RowAct(p: { r: BonusRun }) {
   const { t } = useLocale();
   const toast = useToast();
   const mc = useMakerChecker();
+  const goes = useGoesIntoText();
   const st = bonusStatus(p.r);
   const stamp = { by: mc.makerId, role: state.role, on: mc.today };
   if (st === "draft") {
@@ -48,7 +50,7 @@ function RowAct(p: { r: BonusRun }) {
       <button type="button" className={`${b.btn} ${b.secondary}`}
         onClick={() => {
           dispatch({ type: "bonus-send", id: p.r.id, stamp });
-          toast.show(`Sent to ${mc.checker} to sign off`, () =>
+          toast.show(`Sent to ${mc.checker} to sign off. ${goes}`, () =>
             dispatch({ type: "bonus-unsend", id: p.r.id }));
         }}>{t("payfx.bonusSend")}</button>
     );

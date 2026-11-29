@@ -1,4 +1,5 @@
 import { switchLabel } from "../demo/sign-in";
+import { GoesIntoLine } from "../hrflags/GoesInto";
 import type { ReactNode } from "react";
 import { useSwitchRole } from "../demo/actions";
 import { personOf } from "../demo/derive";
@@ -111,6 +112,7 @@ export function RequestPanel(p: { r: PayRequest; what: string }) {
           </div>
         </li>
       </ol>
+      <GoesIntoLine />
       {st === "waiting" && isChecker && (
         <div className={s.decide}>
           <p>You decide this request. It can be undone for a few

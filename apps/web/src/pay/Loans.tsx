@@ -1,4 +1,5 @@
 import type { Fils } from "@payroll/engine";
+import { useGoesIntoText } from "../hrflags/GoesInto";
 import { useState } from "react";
 import { Explainable } from "../components/explain";
 import { hrefOf } from "../demo/route";
@@ -58,6 +59,7 @@ export function Loans() {
   const pay = usePay();
   const toast = useToast();
   const mc = useMakerChecker();
+  const goes = useGoesIntoText();
   const [open, setOpen] = useState(false);
   const reqs = requestsOf(state, ["loan", "advance"]).filter((r) =>
     requestState(state, r) !== "withdrawn");
@@ -87,7 +89,8 @@ export function Loans() {
       requestedOn: mc.today, makerId: mc.makerId,
       checkerId: mc.checkerId } });
     const id = `pay-new-${state.nextPay}`;
-    toast.show(`Sent to ${data.employee(mc.checkerId).name.en} to decide`,
+    toast.show(`Sent to ${data.employee(mc.checkerId).name.en} to decide. ` +
+      goes,
       () => dispatch({ type: "pay-withdraw", id }));
     return null;
   };
