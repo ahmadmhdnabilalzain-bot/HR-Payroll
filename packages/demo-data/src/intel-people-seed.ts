@@ -6,6 +6,7 @@ import type {
   Factor,
   RegulatedClass,
 } from "./intel-people";
+import { jobLabel, placeShort, salaryFile } from "./workforce";
 
 /**
  * FICTIONAL seed for the people and culture intelligence modules
@@ -173,7 +174,11 @@ export const SURVEY_GROUP_OF_DEPT: Readonly<Record<string, string>> = {
 };
 
 export const DECISIONS_SEED: readonly Decision[] = [
-  { id: "dc-001", type: "hire", title: "Hire two tellers for the Al Ain branch",
+  { id: "dc-001", type: "hire",
+    get title() {
+      return `Hire two ${jobLabel("teller").toLowerCase()}s for the ` +
+        placeShort("br-al-ain");
+    },
     expected: "Queue wait at the branch under 8 minutes at peak.",
     measure: "Median peak queue wait, branch report", reviewOn: "2026-09-30",
     recordedOn: "2026-03-15", recordedByRole: "HR manager", result: "met",
@@ -344,9 +349,11 @@ export const ROOM_SEED: readonly RoomDocSeed[] = [
     title: "Headcount and payroll evidence, October",
     enteredBy: "HR manager", enteredOn: "2026-10-27",
     fileName: "headcount-payroll-october.pdf", pages: 2,
-    summary: ["Headcount on the run and employed today",
-      "Net, gross and the salary file, from the pay run",
-      "Prepared from the same figures as the pay run screens"] },
+    get summary() {
+      return ["Headcount on the run and employed today",
+        `Net, gross and the ${salaryFile()}, from the pay run`,
+        "Prepared from the same figures as the pay run screens"];
+    } },
   { id: "rd-005", section: "People and pay",
     title: "End-of-service liability, as at the demo day",
     enteredBy: "Finance officer", enteredOn: "2026-10-27",

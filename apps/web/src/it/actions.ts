@@ -10,6 +10,7 @@ import {
   STATUS_TEXT,
   type ItRow,
 } from "./model";
+import { codePrefix } from "../tenant/workforce";
 
 /**
  * Every step a person takes on an IT request, as one call each, with
@@ -88,7 +89,8 @@ export function useItActions() {
         extra++;
       }
       const held = r.choices.held;
-      if (r.type === "it-replace" && held?.startsWith("ZB-") === true) {
+      if (r.type === "it-replace" &&
+        held?.startsWith(`${codePrefix()}-`) === true) {
         dispatch({ type: "it-log", event: { kind: "return",
           tag: held.split(" ")[0]!, askId: r.id, ...base } });
         extra++;

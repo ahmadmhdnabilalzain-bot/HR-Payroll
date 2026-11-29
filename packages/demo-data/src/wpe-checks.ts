@@ -21,6 +21,7 @@ import { jobCatalogue } from "./wpd-structure";
 import { departmentText, shortDateText } from "./wp3";
 import { payrollHistory, reportMonth } from "./wp7";
 import { workforcePlan } from "./wpe-planning";
+import { SalaryFile, salaryFile } from "./workforce";
 
 /**
  * WPE checks: rule-based anomaly checks on the October run against
@@ -516,9 +517,12 @@ export const REPORT_TEMPLATES: readonly ReportTemplate[] = [
   { id: "leave-liability", title: "Leave liability",
     asks: "What is owed for unused leave days?",
     areaId: "time.liability", filter: "none", filterLabel: "" },
-  { id: "wps-check", title: "Salary file check",
-    asks: "What went in the salary file, and what was held back?",
-    areaId: "reports.files", filter: "none", filterLabel: "" },
+  { id: "wps-check", areaId: "reports.files", filter: "none",
+    filterLabel: "",
+    get title() { return `${SalaryFile()} check`; },
+    get asks() {
+      return `What went in the ${salaryFile()}, and what was held back?`;
+    } },
 ];
 
 export interface TemplateChoices {

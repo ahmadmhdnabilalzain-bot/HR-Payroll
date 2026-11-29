@@ -16,6 +16,7 @@ import { HISTORY_SICK, pastMonthSlips, type PastPayslip } from "./pay";
 import { BACK_PAY_RAISE } from "./roster";
 import { employeeById } from "./selectors";
 import type { DemoCompany, DemoEmployee } from "./types";
+import { payrollBank, SalaryFile } from "./workforce";
 
 /* ---------------------------------------------------------------- *
  * Display dates: "27 Oct 2026" (the older displayDate drops the year)
@@ -270,8 +271,8 @@ function payRunDrafts(c: DemoCompany): Draft[] {
           `${reportMonth(m.month)}: ${figures}` },
       { at: at(nextWorkingDay(signed), "10:05"), actorId: "emp-028",
         action: "wps.file-sent", area: "pay", subject,
-        summary: `Salary file for ${reportMonth(m.month)} marked as ` +
-          `sent to the bank` });
+        summary: `${SalaryFile()} for ${reportMonth(m.month)} marked as ` +
+          `sent to ${payrollBank()}` });
   }
   const oct = c.payRun;
   const ap = c.approvals.find((a) => a.kind === "pay-run")!;
@@ -286,7 +287,7 @@ function payRunDrafts(c: DemoCompany): Draft[] {
       action: "wps.file-created", area: "pay",
       subject: { kind: "sif", id: c.sif.fileName,
         label: c.sif.fileName },
-      summary: `Salary file ${c.sif.fileName} created with ` +
+      summary: `${SalaryFile()} ${c.sif.fileName} created with ` +
         `${c.sif.recordCount} records and ${c.sif.findings.length} ` +
         `findings to review` },
     { at: at(AS_OF, "09:42"), actorId: ap.makerEmployeeId,

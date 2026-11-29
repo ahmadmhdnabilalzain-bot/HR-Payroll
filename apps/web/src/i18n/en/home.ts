@@ -13,10 +13,10 @@ export const home = {
   primaryIban: "Enter bank details",
   primaryApprove: "Sign off {month} pay",
   primaryOpenRun: "Go to sign-off",
-  primaryOpenPay: "Open the salary file",
+  primaryOpenPay: "Open the {salaryFile}",
   whyNumber: "Why this number",
-  allInFile: "everyone in the salary file",
-  heldOut: "held out of the salary file",
+  allInFile: "everyone in the {salaryFile}",
+  heldOut: "held out of the {salaryFile}",
   makeUp: "October against September",
   vsLast: "vs {month}",
   stripHeadcount: "On the {month} payroll",
@@ -37,7 +37,7 @@ export const home = {
   gross: "Gross pay",
   deductions: "Deductions",
   net: "Net pay",
-  inSif: "In the salary file",
+  inSif: "In the {salaryFile}",
   held: "Held: bank details",
   routingNote: "The bank's routing code is not in the code list, so this " +
     "line is a note, not a problem.",
@@ -53,7 +53,7 @@ export const home = {
   stepInputs: "Inputs close",
   stepBank: "Bank details",
   stepApprove: "Sign off",
-  stepSif: "Salary file",
+  stepSif: "{SalaryFile}",
   stepPay: "Payday",
   stepDone: "Done",
   stepNow: "Now",
@@ -74,11 +74,11 @@ export const home = {
   allClear: "Nothing open. Every item has a decision.",
   gmNote: "HR makes the fixes; you see what is open and why.",
   tHeld: "{name}: bank details missing",
-  sHeld: "Net pay of {amount} is held out of the salary file until an " +
+  sHeld: "Net pay of {amount} is held out of the {salaryFile} until an " +
     "IBAN is entered.",
   tChecksum: "{name}: IBAN does not check out",
-  sChecksum: "The IBAN on file fails its check digits, so the bank would " +
-    "return the payment.",
+  sChecksum: "The IBAN on file fails its check digits, so " +
+    "{payrollBank} would return the payment.",
   tOvertime: "{name}: overtime above the daily limit",
   sOvertime: "More than two extra hours were worked on some days. Every " +
     "minute is still paid.",
@@ -104,7 +104,7 @@ export const home = {
   markReviewed: "Mark reviewed",
   startRenewal: "Start renewal",
   undo: "Undo",
-  doneIban: "{name}: IBAN saved. Salary file checked again: {count} " +
+  doneIban: "{name}: IBAN saved. {SalaryFile} checked again: {count} " +
     "people, {amount}.",
   doneReviewed: "Marked reviewed: {name}",
   doneRenewal: "Renewal started: {name}",
@@ -166,7 +166,7 @@ export const home = {
   readyBar: "{ready} ready",
   heldBar: { one: "{count} needs bank details",
     other: "{count} need bank details" },
-  inFile: "In the salary file",
+  inFile: "In the {salaryFile}",
   heldOutLabel: "Held out",
   heldNone: "None",
   cardNationals: "UAE nationals of {total} active",

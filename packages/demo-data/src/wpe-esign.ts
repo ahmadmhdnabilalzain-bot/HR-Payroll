@@ -3,7 +3,6 @@ import { AS_OF } from "./calendar";
 import { dateOf, type DisplayDate } from "./display";
 import { salaryRevisions, loans, finalSettlements } from "./pay";
 import { letters, warnings } from "./papers";
-import { DEMO_EMAIL_DOMAIN } from "./roster";
 import type { DemoCompany, DemoEmployee } from "./types";
 import { probationEvaluationViews } from "./wp2";
 import { jobTitleText, movesDataOf, offerViews, requisitionViews,
@@ -11,6 +10,7 @@ import { jobTitleText, movesDataOf, offerViews, requisitionViews,
 import { askSeeds } from "./wpe-exit-files";
 import { exitFlows } from "./wpe-exit";
 import { policies } from "./wpe-safety";
+import { emailDomain, payrollBank } from "./workforce";
 
 /**
  * D5 electronic signing across the demo. FICTIONAL sample data. Each
@@ -192,7 +192,7 @@ export const esignText = (d: Pick<EsignDoc, "lines">): string =>
 /** "first.last@zarqan-demo.test": a .test address, never a real one. */
 export const esignEmail = (name: string): string =>
   `${name.toLowerCase().replace(/[^a-z ]/g, "").trim()
-    .replace(/ +/g, ".")}@${DEMO_EMAIL_DOMAIN}`;
+    .replace(/ +/g, ".")}@${emailDomain()}`;
 
 const styleOf = (key: string): SignStyle =>
   SIGN_STYLES[fnv(key, 7) % SIGN_STYLES.length]!;
@@ -474,7 +474,8 @@ const privacyLines = (c: DemoCompany, name: string,
   on: DisplayDate): string[] => [...head(c, "Data privacy notice",
   "DPN-2026", on), `To: ${name}`,
 "We keep your contact, identity, pay and attendance records to run " +
-  "payroll and HR.", "We share them only with the bank that pays your " +
+  "payroll and HR.", `We share them only with ${payrollBank()} that pays ` +
+    `your ` +
   "salary and with the authorities that ask for them.",
 "You can ask to see or correct them at any time through HR.",
 "I have read this notice."];

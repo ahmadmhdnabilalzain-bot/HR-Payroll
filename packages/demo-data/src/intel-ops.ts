@@ -3,6 +3,7 @@ import { AS_OF } from "./calendar";
 import { timeParamsOn } from "./shifts-core";
 import type { DemoCompany } from "./types";
 import { ACCESS_ROLES, accessUsers } from "./wp9";
+import { jobLabel, placeArea, placeLabel } from "./workforce";
 
 /**
  * Data the intelligence and operations pack owns (docs/specs/
@@ -40,9 +41,9 @@ export const opsRamadanCut = (date: string): number =>
 
 export interface OpsSite { id: string; name: string }
 export const OPS_SITES: readonly OpsSite[] = [
-  { id: "hq-abu-dhabi", name: "Head office, Abu Dhabi" },
-  { id: "br-khalidiya", name: "Khalidiya branch, Abu Dhabi" },
-  { id: "br-al-ain", name: "Al Ain branch" },
+  { id: "hq-abu-dhabi", get name() { return placeLabel(this.id); } },
+  { id: "br-khalidiya", get name() { return placeLabel(this.id); } },
+  { id: "br-al-ain", get name() { return placeLabel(this.id); } },
 ];
 
 /* --------------------------- access holders ---------------------- */
@@ -184,11 +185,13 @@ const beds = (unit: string, rooms: number, per: number): OpsBed[] =>
     room: `Room ${String(Math.floor(i / per) + 1)}` }));
 
 export const OPS_UNITS: readonly OpsUnit[] = [
-  { id: "un-1", name: "Staff flat A, Khalidiya", siteId: "br-khalidiya",
+  { id: "un-1", siteId: "br-khalidiya",
+    get name() { return `Staff flat A, ${placeArea("br-khalidiya")}`; },
     beds: beds("un-1", 2, 2), leaseEndsOn: "2027-02-14",
     utilityDueOn: "2026-11-30", utilityKind: "Water and electricity",
     monthlyLease: fils(950000n) },
-  { id: "un-2", name: "Staff flat B, Al Ain", siteId: "br-al-ain",
+  { id: "un-2", siteId: "br-al-ain",
+    get name() { return `Staff flat B, ${placeArea("br-al-ain")}`; },
     beds: beds("un-2", 3, 2), leaseEndsOn: "2026-12-20",
     utilityDueOn: "2026-12-05", utilityKind: "Water and electricity",
     monthlyLease: fils(780000n) },
@@ -205,8 +208,11 @@ export interface OpsIncoming { id: string; name: string; siteId: string;
 export const OPS_INCOMING: readonly OpsIncoming[] = [
   { id: "in-1", name: "Faisal Chaudhry", siteId: "hq-abu-dhabi",
     startsOn: "2026-11-16" },
-  { id: "in-2", name: "A new teller (Al Ain)", siteId: "br-al-ain",
-    startsOn: "2026-12-01" },
+  { id: "in-2", siteId: "br-al-ain", startsOn: "2026-12-01",
+    get name() {
+      return `A new ${jobLabel("teller").toLowerCase()} ` +
+        `(${placeArea("br-al-ain")})`;
+    } },
 ];
 
 /* ------------------------------ contractors ---------------------- */

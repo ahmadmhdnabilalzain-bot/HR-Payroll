@@ -2,6 +2,7 @@ import { addDays, daysBetween } from "@payroll/engine";
 import { AS_OF } from "./calendar";
 import type { DemoCompany } from "./types";
 import { goalViews } from "./wp2";
+import { payrollBank, theEmployer } from "./workforce";
 
 /**
  * Objectives and key results (OKRs), FICTIONAL and deterministic: five
@@ -176,11 +177,12 @@ const FY = "fy-2026";
 const Q3 = "q3-2026";
 const Q4 = "q4-2026";
 
-const COMPANY: Ob[] = [
+const COMPANY = (): Ob[] => [
   { id: "ob-co-service", cycle: FY, level: "company", owner: "emp-001",
     dept: "dept-exec", theme: "service", with: ["emp-003", "emp-004"],
     title: "Serve every customer faster and better",
-    why: "Customers judge the bank by how quickly a question is answered.",
+    why: `Customers judge ${theEmployer()} by how quickly a question is ` +
+      `answered.`,
     krs: [
       { id: "kr-co-service-1", goal: "goal-retail-1", weight: 40,
         title: "Customer queries solved the same day" },
@@ -251,7 +253,8 @@ const COMPANY: Ob[] = [
 ];
 
 /** [short id, department, parent company objective, title, why, KPIs]. */
-const DEPTS: [string, string, string, string, string, string[]][] = [
+const DEPTS = (): [string, string, string, string, string, string[]][] =>
+  [
   ["exec", "dept-exec", "risk", "Report clearly to the board and the " +
     "regulator", "Complete, on-time reports are the base of trust.",
   ["goal-exec-1", "goal-exec-2"]],
@@ -262,7 +265,7 @@ const DEPTS: [string, string, string, string, string, string[]][] = [
     "on time", "New clients stay when the first month goes smoothly.",
   ["goal-corp-1", "goal-corp-2", "goal-corp-3"]],
   ["ops", "dept-ops", "efficient", "Pay on time and settle fast",
-    "Late or wrong payments cost customers and the bank.",
+    `Late or wrong payments cost customers and ${theEmployer()}.`,
   ["goal-ops-1", "goal-ops-2", "goal-ops-3"]],
   ["credit", "dept-credit", "risk", "Review credit quickly and carefully",
     "Speed and care in credit decisions protect the loan book.",
@@ -283,7 +286,7 @@ const DEPTS: [string, string, string, string, string, string[]][] = [
 
 /** The yearly department objectives, key results linked to goals. */
 function deptObjectives(c: DemoCompany): Ob[] {
-  return DEPTS.map(([short, dept, parent, title, why, goals]) => ({
+  return DEPTS().map(([short, dept, parent, title, why, goals]) => ({
     id: `ob-dept-${short}`, cycle: FY, level: "department" as const,
     owner: DEPARTMENT_HEADS[dept]!, dept, parent: `ob-co-${parent}`,
     weight: 1, theme: "efficiency" as const, title, why,
@@ -443,8 +446,9 @@ const CLOSED: Ob[] = [
         title: "Training modules finished" }] },
 ];
 
-const INITIATIVES: [string, string, string, string, string, boolean][] = [
-  ["kr-q4-ops-2", "Ask the bank for the three oldest unmatched lines",
+const INITIATIVES = (): [string, string, string, string, string, boolean][] =>
+  [
+  ["kr-q4-ops-2", `Ask ${payrollBank()} for the three oldest unmatched lines`,
     "emp-017", "2026-10-30", "", false],
   ["kr-q4-ops-2", "Agree matching rules for card settlements", "emp-018",
     "2026-11-06", "", false],
@@ -492,7 +496,7 @@ function checkInsOf(k: Kr, cur: number, o: Ob, cy: OkrCycle,
 }
 
 export function okrSeed(c: DemoCompany): OkrSeed {
-  const obs = [...COMPANY, ...deptObjectives(c), ...YEARLY_PERSONAL,
+  const obs = [...COMPANY(), ...deptObjectives(c), ...YEARLY_PERSONAL,
     ...QUARTER, ...CLOSED];
   const goals = goalViews(c);
   const cycleOf = (id: string): OkrCycle => CYCLES.find((x) =>
@@ -528,7 +532,7 @@ export function okrSeed(c: DemoCompany): OkrSeed {
       }
     }
   }
-  const initiatives: OkrInitiative[] = INITIATIVES.map((x, i) => ({
+  const initiatives: OkrInitiative[] = INITIATIVES().map((x, i) => ({
     id: `ini-${i + 1}`, krId: x[0], title: x[1], ownerId: x[2],
     dueDate: x[3], done: x[5] }));
   return { asOf: AS_OF, cycles: CYCLES, objectives, keyResults, checkIns,

@@ -17,6 +17,7 @@ import {
 } from "./wpg-it";
 import { FLEET_ITEM_OWNERS } from "./wpg-fleet";
 import { GOV_ITEM_OWNERS } from "./intel-governance-owners";
+import { DEMO_BANK, activeWorkforce, jobLabel } from "./workforce";
 
 /**
  * Who signs what (owner's verdict, items 10, 11 and 11b): every request
@@ -41,7 +42,7 @@ export const SIGN_ROLES: readonly SignRole[] = ["line-manager", "hr",
 
 export const SIGN_ROLE_TEXT: Record<SignRole, string> = {
   hr: "HR manager", "hr-officer": "HR officer", gm: "General manager",
-  deputy: "Head of corporate banking (deputy)",
+  get deputy() { return `${jobLabel("head-of-corporate")} (deputy)`; },
   "line-manager": "Line manager", it: "IT manager",
   "it-officer": "Systems engineer" };
 
@@ -334,8 +335,9 @@ export const EMBASSIES: readonly string[] = [
 ];
 
 /** Banks for bank letters: invented names only. */
-export const BANKS: readonly string[] = [
-  "Zarqan Demo Bank",
+export const BANKS = (): readonly string[] => [
+  activeWorkforce().seed.id === "default" ? DEMO_BANK.name
+    : "Marina Demo Bank",
   "Al Waha Demo Bank",
   "Sahil Demo Bank",
   "Qasr Demo Bank",
@@ -390,7 +392,7 @@ export const PURPOSES: Record<string, readonly string[]> = {
 export function optionsFor(field: AskField, type: string): string[] {
   switch (field) {
     case "embassy": return [...EMBASSIES];
-    case "bank": return [...BANKS];
+    case "bank": return [...BANKS()];
     case "addressee": return [...ADDRESSEES];
     case "system": return [...ACCESS_SYSTEMS];
     case "level": return [...ACCESS_LEVELS];

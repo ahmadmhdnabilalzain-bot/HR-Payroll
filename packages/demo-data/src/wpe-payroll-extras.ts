@@ -18,6 +18,7 @@ import { BASIC_STEP, GRADE_BASIC } from "./roster-data";
 import type { DemoCompany, DemoEmployee, DemoPayslip } from "./types";
 import { placeText } from "./wp3";
 import { auditEvents, payrollHistory, reportDate, reportMonth } from "./wp7";
+import { hqWord, salaryFile } from "./workforce";
 
 /**
  * WPE payroll extras (wave 3, WP16). FICTIONAL. Every amount comes
@@ -189,8 +190,8 @@ export function payrollJournal(c: DemoCompany): PayrollJournal {
   const credit = (account: string, a: bigint): JournalLine => ({
     side: "credit", account, department: "Whole company", amount: fils(a),
     display: formatAed(fils(a)) });
-  const credits = [credit("Net pay to the salary file", inFile),
-    ...(held === 0n ? [] : [credit("Net pay held out of the salary file",
+  const credits = [credit(`Net pay to the ${salaryFile()}`, inFile),
+    ...(held === 0n ? [] : [credit(`Net pay held out of the ${salaryFile()}`,
       held)]),
     ...[...ded].filter(([, a]) => a !== 0n).map(([k, a]) => credit(
       `Taken from pay: ${label.get(k) ?? "Other deductions"}`, a))];
@@ -797,7 +798,7 @@ export function customFields(): CustomField[] {
     f("cf-language", "Languages spoken", "Several choices",
       ["Profile", "Branch staffing"], false, "Helps plan branch cover."),
     f("cf-parking", "Parking bay", "Text", ["Profile"], false,
-      "Head office only."),
+      `${hqWord()} only.`),
   ];
 }
 

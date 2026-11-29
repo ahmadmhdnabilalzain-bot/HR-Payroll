@@ -7,6 +7,7 @@ import { hrefOf } from "../demo/route";
 import type { DemoState, Role } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { askRows, type AskRow } from "../asks/model";
+import { codePrefix } from "../tenant/workforce";
 
 /**
  * IT requests, pure: what state a request is in, who it waits for,
@@ -75,7 +76,7 @@ const isItRole = (r: string): boolean => r === "it" || r === "it-officer";
 
 /** The held asset a replace request names ("ZB-LAP-1003 · Nimbus..."). */
 const tagOf = (held: string | undefined): string | null =>
-  held === undefined || !held.startsWith("ZB-") ? null
+  held === undefined || !held.startsWith(`${codePrefix()}-`) ? null
     : held.split(" ")[0]!;
 
 export function modelFor(d: DemoData, s: S, a: AskRow): ItModel | undefined {
@@ -250,9 +251,9 @@ export function nextDevice(d: DemoData, s: S, modelId: string)
   const m = d.it.modelOf(modelId)!;
   const code = d.it.kindCode[m.kind];
   const all = assetsAll(d, s).filter((a) => a.tag.startsWith(
-    `ZB-${code}-`));
+    `${codePrefix()}-${code}-`));
   const n = Math.max(1999, ...all.map((a) => Number(a.tag.slice(-4)))) + 1;
-  return { tag: `ZB-${code}-${String(n).padStart(4, "0")}`,
+  return { tag: `${codePrefix()}-${code}-${String(n).padStart(4, "0")}`,
     serial: `ZS-${modelId.toUpperCase()}-${200000 + n * 7}` };
 }
 

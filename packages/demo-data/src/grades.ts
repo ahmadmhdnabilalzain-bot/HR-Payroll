@@ -6,6 +6,7 @@ import { goalViews, reportingLineOf, type GoalView } from "./wp2";
 import { departmentText, jobTitleText, managerIdFor } from "./wp3";
 import { jobCatalogue } from "./wpd-structure";
 import { kpiLibrary } from "./wpd-templates";
+import { deptLabel, jobLabel, theEmployer } from "./workforce";
 
 /**
  * The company grade ladder, FICTIONAL. Ten grades (the roster's own
@@ -26,9 +27,10 @@ export type SubGrade = "A" | "B" | "C";
 export const SUB_GRADES: readonly SubGrade[] = ["A", "B", "C"];
 const STEPS_PER_SUB = 3;
 
-const LEVELS: Record<number, [string, string]> = {
-  1: ["Entry", "First roles in the bank: learning the work under close " +
-    "guidance."],
+/** A function: some words name the client, read when shown. */
+const LEVELS = (): Record<number, [string, string]> => ({
+  1: ["Entry", `First roles in ${theEmployer()}: learning the work ` +
+    "under close guidance."],
   2: ["Associate", "Routine work done without help, checked by a " +
     "senior colleague."],
   3: ["Officer", "A full role owned day to day, from the first contact " +
@@ -37,7 +39,7 @@ const LEVELS: Record<number, [string, string]> = {
     "handling the exceptions."],
   5: ["Specialist", "Expert work in one field: analysis, advice and " +
     "reviews that others rely on."],
-  6: ["Senior specialist", "Leads a field for the bank and signs off " +
+  6: ["Senior specialist", `Leads a field for ${theEmployer()} and signs off ` +
     "the specialists' work."],
   7: ["Manager", "Runs a team, a branch or a client book and answers " +
     "for its results."],
@@ -45,8 +47,9 @@ const LEVELS: Record<number, [string, string]> = {
     "done."],
   9: ["Head of division", "Leads a business line and sits on the " +
     "management committee."],
-  10: ["Executive", "Runs the bank day to day and reports to the board."],
-};
+  10: ["Executive", `Runs ${theEmployer()} day to day and reports to ` +
+    "the board."],
+});
 
 export interface SubGradeView {
   code: string;
@@ -110,7 +113,7 @@ const subOf = (step: number): SubGrade =>
   SUB_GRADES[Math.min(2, Math.max(0, Math.floor(step / STEPS_PER_SUB)))]!;
 
 export const levelNameOf = (grade: number): string =>
-  LEVELS[grade]?.[0] ?? `Grade ${grade}`;
+  LEVELS()[grade]?.[0] ?? `Grade ${grade}`;
 
 /** One person's grade, or null for an id that is not on the roster. */
 export function personGrade(c: DemoCompany, employeeId: string)
@@ -152,7 +155,7 @@ export function gradeLadder(c: DemoCompany): GradeLevel[] {
       });
       const jobs = [...new Set(people.map((e) => jobTitleText(e.jobKey)))]
         .sort();
-      const [levelName, summary] = LEVELS[grade]!;
+      const [levelName, summary] = LEVELS()[grade]!;
       return { grade, code: `G${grade}`, levelName, summary,
         basicMin: money(floor), basicMax: money(top), subGrades,
         headcount: people.length, jobs,
@@ -228,8 +231,8 @@ export function reportsTo(c: DemoCompany, employeeId: string)
  * Role profiles: purpose, responsibilities, KPIs
  * ---------------------------------------------------------------- */
 
-const ROLES: Record<string, [string, string[]]> = {
-  "general-manager": ["Runs the bank day to day and answers to the " +
+const ROLES = (): Record<string, [string, string[]]> => ({
+  "general-manager": [`Runs ${theEmployer()} day to day and answers to the ` +
     "board for its results.", ["Sets the yearly plan and budget",
     "Chairs the management committee",
     "Signs off pay runs and senior hires"]],
@@ -244,13 +247,14 @@ const ROLES: Record<string, [string, string[]]> = {
   "customer-service-officer": ["Helps customers at the branch with " +
     "accounts, cards and questions.", ["Opens accounts and updates " +
     "customer details", "Solves queries the same day where possible",
-    "Passes complaints to the branch manager"]],
+    `Passes complaints to the ${jobLabel("branch-manager")
+      .toLowerCase()}`]],
   teller: ["Serves customers at the counter with cash and payments.",
     ["Handles deposits, withdrawals and transfers",
       "Balances the till at the end of the day",
       "Spots and reports unusual transactions"]],
-  "head-of-corporate": ["Leads corporate banking: the client book, the " +
-    "team and its growth.", ["Sets the corporate client plan",
+  "head-of-corporate": [`Leads ${deptLabel("corp").toLowerCase()}: the ` +
+    "client book, the team and its growth.", ["Sets the corporate client plan",
     "Leads the relationship managers",
     "Takes large credit cases to the committee"]],
   "relationship-manager": ["Looks after a book of corporate clients " +
@@ -265,7 +269,7 @@ const ROLES: Record<string, [string, string[]]> = {
     "archive for the whole bank.", ["Leads the operations team",
     "Makes sure payments leave before the cut-off",
     "Clears reconciliation breaks"]],
-  "payments-officer": ["Sends the bank's and its clients' payments " +
+  "payments-officer": [`Sends ${theEmployer()}'s and its clients' payments ` +
     "correctly and on time.", ["Checks and releases payment " +
     "instructions", "Investigates rejected payments",
     "Keeps the payment log up to date"]],
@@ -273,20 +277,20 @@ const ROLES: Record<string, [string, string[]]> = {
     ["Matches entries in the reconciliations",
       "Processes account maintenance",
       "Prepares the daily operations report"]],
-  "archive-clerk": ["Files and finds the bank's records.",
+  "archive-clerk": [`Files and finds ${theEmployer()}'s records.`,
     ["Files signed documents the same day",
       "Answers archive requests within a day",
       "Keeps the archive register in order"]],
-  "credit-risk-manager": ["Heads credit risk: how the bank judges and " +
-    "watches its lending.", ["Leads the credit analysts",
+  "credit-risk-manager": [`Heads credit risk: how ${theEmployer()} ` +
+    "judges and watches its lending.", ["Leads the credit analysts",
     "Reviews the watch list each month",
     "Reports credit risk to the committee"]],
   "credit-analyst": ["Studies credit applications and writes the " +
     "recommendation.", ["Reviews financial statements",
     "Writes credit papers within five days",
     "Monitors accounts on the watch list"]],
-  "compliance-officer": ["Heads compliance: the bank's rules on money " +
-    "laundering and conduct.", ["Leads the AML analysts",
+  "compliance-officer": [`Heads compliance: ${theEmployer()}'s rules ` +
+    "on money laundering and conduct.", ["Leads the AML analysts",
     "Files regulatory returns on time",
     "Trains staff on the AML rules"]],
   "aml-analyst": ["Reviews alerts and unusual activity on accounts.",
@@ -297,7 +301,7 @@ const ROLES: Record<string, [string, string[]]> = {
     "month-end.", ["Closes the month within five working days",
     "Prepares the budget with each department",
     "Explains budget variances"]],
-  accountant: ["Keeps the books and pays the bank's suppliers.",
+  accountant: [`Keeps the books and pays ${theEmployer()}'s suppliers.`,
     ["Posts journals and accruals",
       "Pays supplier invoices on time",
       "Prepares the month-end schedules"]],
@@ -313,11 +317,11 @@ const ROLES: Record<string, [string, string[]]> = {
     ["Keeps the core systems available",
       "Approves access requests",
       "Makes sure security patches go on in time"]],
-  "systems-engineer": ["Builds and keeps the bank's systems running.",
+  "systems-engineer": [`Builds and keeps ${theEmployer()}'s systems running.`,
     ["Applies patches and upgrades",
       "Closes access requests within two days",
       "Monitors the core systems"]],
-};
+});
 
 export interface RoleProfile {
   jobKey: string;
@@ -342,7 +346,7 @@ export function roleProfile(c: DemoCompany, jobKey: string)
   const j = jobCatalogue(c).find((x) => x.jobKey === jobKey);
   if (j === undefined) return null;
   const dept = j.departmentIds[0]!;
-  const [purpose, responsibilities] = ROLES[jobKey] ??
+  const [purpose, responsibilities] = ROLES()[jobKey] ??
     [`${j.title} in ${departmentText(dept)}.`, []];
   const first = c.employees.find((e) => e.id === j.holderIds[0])!;
   const boss = managerIdFor(c.employees, first);

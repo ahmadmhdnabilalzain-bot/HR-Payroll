@@ -9,6 +9,7 @@ import type { Person, PatternAssignment, RoleKey } from "./shifts-core";
 import type { CoverageRule } from "./shifts-cover";
 import type { DemoCompany, DemoEmployee } from "./types";
 import { holidays } from "./wpd-templates";
+import { hqWord, jobLabel, placeShort } from "./workforce";
 
 /** The roster's first Monday, and how many weeks it covers. */
 export const ROSTER_FROM = "2026-11-02";
@@ -28,15 +29,18 @@ export interface BranchDef {
 }
 
 export const BRANCHES: readonly BranchDef[] = [
-  { id: "hq", name: "Head office", costCentre: "BR-100",
+  { id: "hq", costCentre: "BR-100",
     location: "hq-abu-dhabi", managerId: "emp-016",
-    managerRole: "Operations manager" },
-  { id: "kha", name: "Khalidiya branch", costCentre: "BR-210",
+    get name() { return placeShort(this.location); },
+    get managerRole() { return jobLabel("operations-manager"); } },
+  { id: "kha", costCentre: "BR-210",
     location: "br-khalidiya", managerId: "emp-003",
-    managerRole: "Branch manager" },
-  { id: "aln", name: "Al Ain branch", costCentre: "BR-220",
+    get name() { return placeShort(this.location); },
+    get managerRole() { return jobLabel("branch-manager"); } },
+  { id: "aln", costCentre: "BR-220",
     location: "br-al-ain", managerId: "emp-004",
-    managerRole: "Branch manager" },
+    get name() { return placeShort(this.location); },
+    get managerRole() { return jobLabel("branch-manager"); } },
 ];
 
 export const branchDef = (id: string): BranchDef => {
@@ -48,8 +52,10 @@ export const branchDef = (id: string): BranchDef => {
 export const branchOfLocation = (loc: string): string =>
   BRANCHES.find((b) => b.location === loc)?.id ?? "hq";
 
-export const ROLE_WORD: Record<RoleKey, string> = { manager: "Branch manager",
-  service: "Customer service", teller: "Teller", payments: "Payments desk",
+export const ROLE_WORD: Record<RoleKey, string> = {
+  get manager() { return jobLabel("branch-manager"); },
+  service: "Customer service",
+  get teller() { return jobLabel("teller"); }, payments: "Payments desk",
   ops: "Operations", "ops-lead": "Operations lead", office: "Office" };
 
 /** Job to the role it fills and the roles it is trained to cover. */
@@ -78,13 +84,18 @@ export const employeeMap = (c: DemoCompany):
 const WD = [0, 1, 2, 3, 4];
 const DAY: [number, number] = [480, 1020];
 
-const rule = (branchId: string, role: RoleKey, label: string,
-  from: number, to: number, min: number, max: number): CoverageRule =>
-  ({ id: `${branchId}-${role}-${String(from)}`, branchId, role, label,
-    days: WD, from, to, min, max });
+const rule = (branchId: string, role: RoleKey, label: string | (() => string),
+  from: number, to: number, min: number, max: number): CoverageRule => {
+  const r = { id: `${branchId}-${role}-${String(from)}`, branchId, role,
+    days: WD, from, to, min, max };
+  return typeof label === "string" ? { ...r, label }
+    : Object.defineProperty(r, "label", { enumerable: true, get: label }) as
+      CoverageRule;
+};
 
 const branchRules = (b: string): CoverageRule[] => [
-  rule(b, "manager", "Branch manager", DAY[0], DAY[1], 1, 1),
+  rule(b, "manager", () => jobLabel("branch-manager"), DAY[0], DAY[1], 1,
+    1),
   rule(b, "service", "Customer service", DAY[0], DAY[1], 1, 1),
   rule(b, "teller", "Counter, opening", 480, 660, 1, 1),
   rule(b, "teller", "Counter, busy hours", 660, 900, 2, 2),
@@ -128,7 +139,7 @@ export const SEED_AWAY: readonly { employeeId: string; date: string;
   { employeeId: "emp-008", date: "2026-11-12", note: "Dentist, morning" },
   { employeeId: "emp-017", date: "2026-11-12", note: "Family event" },
   { employeeId: "emp-003", date: "2026-11-16",
-    note: "Training at head office" },
+    get note() { return `Training at ${hqWord().toLowerCase()}`; } },
   { employeeId: "emp-010", date: "2026-11-19", note: "Child's school day" },
 ];
 
@@ -198,7 +209,10 @@ export interface LoanSeed {
 export const SEED_LOANS: readonly LoanSeed[] = [
   { id: "ln-1", employeeId: "emp-018", fromBranch: "hq", toBranch: "aln",
     from: "2026-10-12", to: "2026-10-16",
-    note: "Covered the counter while a teller was on a course." },
+    get note() {
+      return `Covered the counter while a ${jobLabel("teller")
+        .toLowerCase()} was on a course.`;
+    } },
 ];
 
 /** Sample public holidays (names), looked up once. */

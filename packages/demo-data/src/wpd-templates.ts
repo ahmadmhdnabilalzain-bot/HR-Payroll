@@ -6,7 +6,7 @@ import { letters, type LetterKind } from "./papers";
 import { AL_AIN, HQ, KHALIDIYA } from "./roster-data";
 import { punches, unmatchedPunches } from "./time";
 import type { DemoCompany, DemoEmployee } from "./types";
-import { activeWorkforce, DEMO_BANK } from "./workforce";
+import { activeWorkforce, DEMO_BANK, hqWord, placeShort } from "./workforce";
 import {
   appraisalCycleViews,
   goalViews,
@@ -47,14 +47,14 @@ export interface LetterTemplate {
 
 const BODIES: Record<LetterKind, string> = {
   "salary-certificate": "To {addressee}. This letter confirms that " +
-    "{name} ({number}) works at Zarqan Demo Bank as {job}, " +
+    `{name} ({number}) works at ${DEMO_BANK.name} as {job}, ` +
     "joined {joined}. Monthly salary: {salary}. Issued at the " +
     "employee's request for {purpose}.",
-  noc: "To {addressee}. Zarqan Demo Bank has no objection " +
+  noc: `To {addressee}. ${DEMO_BANK.name} has no objection ` +
     "to {name}, {job}, applying for {purpose}. This letter does not " +
     "commit the company to anything else.",
-  experience: "To {addressee}. {name} ({number}) worked at Zarqan Demo " +
-    "Bank as {job}, joined {joined}. Issued for {purpose}.",
+  experience: "To {addressee}. {name} ({number}) worked at " +
+    `${DEMO_BANK.name} as {job}, joined {joined}. Issued for {purpose}.`,
 };
 
 /** The body with the tenant's own name where the shipped text names
@@ -228,11 +228,14 @@ export interface AttendanceDevice {
 
 const DEVICE_DEFS: readonly { id: string; label: string;
   kind: "reader" | "phone"; locations: string[]; feeds: string[] }[] = [
-  { id: "dev-hq", label: "Head office reader", kind: "reader",
-    locations: [HQ], feeds: ["Head office reader"] },
+  { id: "dev-hq", kind: "reader", locations: [HQ],
+    get label() { return `${hqWord()} reader`; },
+    get feeds() { return [`${hqWord()} reader`]; } },
   { id: "dev-branch", label: "Branch reader", kind: "reader",
     locations: [KHALIDIYA, AL_AIN],
-    feeds: ["Branch reader", "Al Ain branch reader"] },
+    get feeds() {
+      return ["Branch reader", `${placeShort(AL_AIN)} reader`];
+    } },
   { id: "dev-phone", label: "Phone, inside the office area",
     kind: "phone", locations: [HQ, KHALIDIYA, AL_AIN],
     feeds: ["Phone, inside the office area"] },

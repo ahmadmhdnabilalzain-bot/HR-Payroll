@@ -105,5 +105,7 @@ export const INSURER: WorkforceSeed = {
     "job.credit-analyst": "Actuarial analyst",
     "job.aml-analyst": "Fraud analyst",
   },
+  terms: { coreSystem: "a policy administration system",
+    coreUpgrade: "Policy system upgrade" },
   placeHq: true,
 };

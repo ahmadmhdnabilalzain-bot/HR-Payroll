@@ -38,7 +38,7 @@ export function adaptRecon(c: DemoCompany): ReconData {
     reconcile: (p, run) => reconcile({ ...run, expected: expected(p),
       statement: statement(p) }),
     canSignOff, classWord: CLASS_WORD, resolutionWord: RESOLUTION_WORD,
-    toleranceRules: TOLERANCE_RULES, maskIban, text: aedText,
-    note: RECON_NOTE,
+    toleranceRules: TOLERANCE_RULES(), maskIban, text: aedText,
+    note: RECON_NOTE(),
   };
 }

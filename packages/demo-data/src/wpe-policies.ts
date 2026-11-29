@@ -1,5 +1,6 @@
 import { addDays } from "@payroll/engine";
 import { AS_OF } from "./calendar";
+import { salaryFile } from "./workforce";
 
 /**
  * WPE policy library (H15). FICTIONAL company policies, written for the
@@ -152,21 +153,22 @@ const SEEDS: readonly PolicySeed[] = [
   { id: "eos", title: "End of service policy", owner: "HR manager",
     version: "1.5", daysAgo: 85,
     summary: "How the final settlement is worked out and when it is paid.",
-    sections: [
+    get sections(): Seed[] {
+      return [
       ["1.1", "What the settlement holds", "The final settlement is " +
         "worked out when you leave. It holds the pay to the last day, " +
         "unused annual leave, and end of service gratuity where it is due.",
       "As we read it, gratuity follows the Labour Law. The working is " +
         "shown on the settlement screen, line by line."],
       ["1.2", "Timing", "HR prepares the settlement after the last " +
-        "working day, and it is paid with the salary file or in a " +
+        `working day, and it is paid with the ${salaryFile()} or in a ` +
         "separate file, as HR tells you."],
       ["2.1", "Deductions", "Only what you owe the company, such as an " +
         "unreturned item or an advance, may be taken off, and each line " +
         "is shown to you before payment."],
       ["2.2", "Exit steps", "Before the last day: return company items, " +
         "hand over, and finish the exit interview with HR."],
-    ] },
+    ]; } },
   { id: "conduct", title: "Dress and conduct policy", owner: "HR manager",
     version: "2.1", daysAgo: 200,
     summary: "How we dress, behave and speak up.",

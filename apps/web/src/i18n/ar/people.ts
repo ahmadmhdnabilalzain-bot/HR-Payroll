@@ -82,7 +82,7 @@ export const people: ArOf<typeof en> = {
   pastSlipLede: "ما دُفع عن الشهر. تظهر كل بنود الراتب في قسيمة الشهر "
     + "الحالي.",
   pastSlipPaid: "مدفوع",
-  held: "محجوز خارج ملف الرواتب",
+  held: "محجوز خارج {salaryFile}",
   pensionNote: "المعاش",
   documents: "الوثائق",
   noDocuments: "لا توجد وثائق لها تاريخ انتهاء مسجل.",

@@ -20,10 +20,10 @@ export const home: ArOf<typeof en> = {
   primaryIban: "إدخال البيانات البنكية",
   primaryApprove: "التوقيع على رواتب {month}",
   primaryOpenRun: "الانتقال إلى التوقيع",
-  primaryOpenPay: "فتح ملف الرواتب",
+  primaryOpenPay: "فتح {salaryFile}",
   whyNumber: "لماذا هذا الرقم",
-  allInFile: "الجميع في ملف الرواتب",
-  heldOut: "محجوز خارج ملف الرواتب",
+  allInFile: "الجميع في {salaryFile}",
+  heldOut: "محجوز خارج {salaryFile}",
   makeUp: "أكتوبر مقارنة بسبتمبر",
   vsLast: "مقارنة بـ{month}",
   stripHeadcount: "على كشف رواتب {month}",
@@ -54,7 +54,7 @@ export const home: ArOf<typeof en> = {
   gross: "إجمالي الرواتب",
   deductions: "الخصومات",
   net: "صافي الرواتب",
-  inSif: "في ملف الرواتب",
+  inSif: "في {salaryFile}",
   held: "محجوز (لا يوجد آيبان)",
   routingNote: "رمز التوجيه للبنك التجريبي وهمي، لذلك لا يجده فحص الملف " +
     "في جدوله.",
@@ -70,7 +70,7 @@ export const home: ArOf<typeof en> = {
   stepInputs: "إغلاق المدخلات",
   stepBank: "البيانات البنكية",
   stepApprove: "التوقيع",
-  stepSif: "ملف الرواتب",
+  stepSif: "{SalaryFile}",
   stepPay: "يوم الصرف",
   stepDone: "تم",
   stepNow: "الآن",
@@ -95,10 +95,10 @@ export const home: ArOf<typeof en> = {
   allClear: "لا شيء مفتوح. لكل بند قرار.",
   gmNote: "تتولى الموارد البشرية التصحيح؛ وترى أنت ما هو مفتوح وسببه.",
   tHeld: "{name}: البيانات البنكية ناقصة",
-  sHeld: "صافي الراتب {amount} محجوز خارج ملف الرواتب حتى يُدخل رقم " +
+  sHeld: "صافي الراتب {amount} محجوز خارج {salaryFile} حتى يُدخل رقم " +
     "الآيبان.",
   tChecksum: "{name}: رقم الآيبان غير صحيح",
-  sChecksum: "رقم الآيبان المسجل لا يجتاز خانات التحقق، فسيعيد البنك " +
+  sChecksum: "رقم الآيبان المسجل لا يجتاز خانات التحقق، فسيعيد {payrollBank} " +
     "الدفعة.",
   tOvertime: "{name}: عمل إضافي فوق الحد اليومي",
   sOvertime: "تجاوز العمل الإضافي ساعتين في بعض الأيام. وكل دقيقة مدفوعة.",
@@ -124,7 +124,7 @@ export const home: ArOf<typeof en> = {
   markReviewed: "تأكيد المراجعة",
   startRenewal: "بدء التجديد",
   undo: "تراجع",
-  doneIban: "{name}: حُفظ رقم الآيبان. أُعيد فحص ملف الرواتب: {count} " +
+  doneIban: "{name}: حُفظ رقم الآيبان. أُعيد فحص {SalaryFile}: {count} " +
     "موظفًا، {amount}.",
   doneReviewed: "تمت المراجعة: {name}",
   doneRenewal: "بدأ التجديد: {name}",
@@ -199,7 +199,7 @@ export const home: ArOf<typeof en> = {
     ...all("{count} يحتاجون بيانات بنكية"),
     one: "موظف واحد يحتاج بيانات بنكية",
   },
-  inFile: "في ملف الرواتب",
+  inFile: "في {salaryFile}",
   heldOutLabel: "محجوز",
   heldNone: "لا شيء",
   cardNationals: "مواطنون من أصل {total}",

@@ -1,4 +1,5 @@
 import { addDays, daysBetween } from "@payroll/engine";
+import { theEmployer } from "./workforce";
 
 /**
  * Appraisals: the rating scale, the templates by grade, the stages of a
@@ -252,8 +253,12 @@ export const APPR_TEMPLATES: readonly ApprTemplate[] = [
     competencies: [RESULTS(30),
       C("direction", "Sets direction", "Does the department know where " +
         "it is going and why?", 20), PEOPLE(20), RISK(15),
-      C("represents", "Represents the bank", "Is the bank well served in " +
-        "meetings with clients and partners?", 15)] },
+      { id: "represents", weight: 15,
+        get title() { return `Represents ${theEmployer()}`; },
+        get asks() {
+          return `Is ${theEmployer()} well served in meetings with ` +
+            "clients and partners?";
+        } }] },
 ];
 
 /** The template for a grade (1 to 10). */

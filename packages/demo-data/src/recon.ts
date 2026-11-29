@@ -2,7 +2,12 @@ import { fils, formatAed, type Fils } from "@payroll/engine";
 import { displayDate } from "./display";
 import { pastMonthSlips } from "./pay";
 import type { DemoCompany, DemoEmployee, SalaryRoute } from "./types";
-import { activeWorkforce } from "./workforce";
+import {
+  activeWorkforce,
+  codeInitials,
+  SalaryFile,
+  salaryFile,
+} from "./workforce";
 
 /**
  * Bank reconciliation data (FICTIONAL, deterministic): what the
@@ -143,10 +148,10 @@ export function expectedItems(c: DemoCompany, period: ReconPeriod)
   });
   const total = salary.reduce((n, x) => n + x.amount, 0n);
   const control: ExpectedItem = { id: "exp:file", kind: "salary-file",
-    employeeId: null, name: "Salary file", iban: null,
+    employeeId: null, name: `${SalaryFile()}`, iban: null,
     ourRef: FILE_REF[c.salaryRoute][period], amount: fils(total),
     due: "2026-10-29",
-    source: "Salary file total" };
+    source: `${SalaryFile()} total` };
   if (period === "2026-09") {
     return [{ ...control, due: "2026-09-28" }, ...salary];
   }
@@ -180,8 +185,8 @@ function line(d: Partial<Draft> & Pick<Draft, "date" | "reference" |
 }
 
 const refOf = (date: string, tag: string, n: number): string =>
-  `ZDB${date.slice(2, 4)}${date.slice(5, 7)}${date.slice(8, 10)}${tag}` +
-  pad(n, 4);
+  `${codeInitials()}${date.slice(2, 4)}${date.slice(5, 7)}` +
+  `${date.slice(8, 10)}${tag}${pad(n, 4)}`;
 
 /** The statements, as the bank sends them. */
 export function buildStatement(c: DemoCompany, period: ReconPeriod)
@@ -261,8 +266,9 @@ export function buildStatement(c: DemoCompany, period: ReconPeriod)
     return { ...d, id: `${period}:L${pad(i + 1, 3)}`, balance: fils(bal) };
   });
   const count = lines.length;
-  return { period, fileName: oct ? "ZDB-PAYROLL-2026-10.csv"
-    : "ZDB-PAYROLL-2026-09.csv", sizeKb: 8 + Math.round(count / 4),
+  return { period, fileName: oct ? `${codeInitials()}-PAYROLL-2026-10.csv`
+    : `${codeInitials()}-PAYROLL-2026-09.csv`,
+  sizeKb: 8 + Math.round(count / 4),
   account: `Payroll account, ${activeWorkforce().identity.name}`,
   from: oct ? "2026-10-01" : "2026-09-01", to: last,
   opening: fils(opening), closing: fils(bal), lines, pending };
@@ -285,5 +291,6 @@ export function statementFiles(c: DemoCompany): StatementFile[] {
 }
 
 /** Demo statement lines are never read as someone's pay. */
-export const RECON_NOTE = "Demo statement: no live bank feed. The lines " +
-  "were made for this walk-through and tie to the salary file.";
+export const RECON_NOTE = (): string => "Demo statement: no live bank " +
+  "feed. The lines were made for this walk-through and tie to the " +
+  `${salaryFile()}.`;

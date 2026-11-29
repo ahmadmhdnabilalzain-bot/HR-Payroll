@@ -25,6 +25,7 @@ import {
   vacancyViews,
   type MoneyText,
 } from "./wp3";
+import { jobLabel } from "./workforce";
 
 /**
  * WP2: team and growth. FICTIONAL org chart, positions, appraisals,
@@ -494,7 +495,8 @@ function probationGoals(es: readonly DemoEmployee[]): GoalView[] {
       dueOn: shortDateOf(due) };
   };
   return [mk(1, "Finish the branch induction", 1, addDays(j, 4), true),
-    mk(2, "Pass the teller system test", 0, addDays(j, 30), false)];
+    mk(2, `Pass the ${jobLabel("teller").toLowerCase()} system test`, 0,
+      addDays(j, 30), false)];
 }
 
 function probationOf(c: DemoCompany): ProbationEvaluationView[] {

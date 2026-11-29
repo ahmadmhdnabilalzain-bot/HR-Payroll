@@ -54,7 +54,7 @@ export const payrun = {
   colName: "Name",
   colNet: "Net pay",
   colChange: "Against {month}",
-  colFile: "Salary file",
+  colFile: "{SalaryFile}",
   inFile: "In the file",
   held: "Held: bank details",
   newThisMonth: "New this month",
@@ -81,7 +81,7 @@ export const payrun = {
   kindConfirm: "Confirm",
   kindFixed: "Done",
   fixedTitle: "Fixed",
-  fixedIban: "IBAN entered for {name}. The salary file was checked " +
+  fixedIban: "IBAN entered for {name}. The {salaryFile} was checked " +
     "again and the pay joins it.",
   stopsHead: "Stops pay",
   checkHead: "To check",
@@ -93,8 +93,8 @@ export const payrun = {
   ibanCount: { one: "{count} of 23 characters",
     other: "{count} of 23 characters" },
   ibanOk: "Complete, and the check digits add up",
-  nothingToFix: "Nothing stops the salary file now.",
-  fileNow: "Salary file now",
+  nothingToFix: "Nothing stops the {salaryFile} now.",
+  fileNow: "{SalaryFile} now",
   fileLine: { one: "{count} person", other: "{count} people" },
   heldNow: "held out",
   noneHeld: "nobody held out",
@@ -114,7 +114,7 @@ export const payrun = {
   notYet: "Not decided yet",
   payAfter: "Pay opens once {name} signs off the run.",
   payHeld: "Pay held until sign-off",
-  payReleased: "Pay released to the salary file",
+  payReleased: "Pay released to the {salaryFile}",
   approveTitle: "Sign off the pay run",
   approveSub: "One person prepares the run and another signs it off.",
   prepared: "Prepared",
@@ -124,7 +124,7 @@ export const payrun = {
   whatYouApprove: "What the sign-off covers",
   netTo: { one: "Net pay to {count} person",
     other: "Net pay to {count} people" },
-  fileTo: "Salary file, {count} people",
+  fileTo: "{SalaryFile}, {count} people",
   approveBtn: "Sign off pay run",
   declineBtn: "Send back",
   undo: "Undo",
@@ -150,16 +150,16 @@ export const payrun = {
   allChecked: "Every check is marked reviewed.",
 
   payTitle: "Pay",
-  paySub: "The salary file to upload to {payrollBank}.",
-  /** For a tenant whose salary file route is WPS (payroll.wps). */
-  paySubWps: "The salary file to upload to {payrollBank} under the Wage " +
+  paySub: "The {salaryFile} to upload to {payrollBank}.",
+  /** For a tenant whose {salaryFile} route is WPS (payroll.wps). */
+  paySubWps: "The {salaryFile} to upload to {payrollBank} under the Wage " +
     "Protection System.",
   /** Said after the plain line when the route is not confirmed. */
   routeNote: "Whether the Wage Protection System applies to " +
     "{theEmployer} is not confirmed; {theEmployer} decides.",
-  fileLabel: "Salary file",
+  fileLabel: "{SalaryFile}",
   fileMeta: "{count} people · {bank} · dated {date}",
-  downloaded: "Downloaded at {time}. Upload it to {bank}; the bank " +
+  downloaded: "Downloaded at {time}. Upload it to {bank}; {payrollBank} " +
     "checks it again on upload.",
   fileHeadline: "Salary file for {count} people, {amount}, to {bank}, " +
     "dated {date}",
@@ -167,7 +167,7 @@ export const payrun = {
   ready: "Ready to upload to {bank}. Not confirmed by a bank test.",
   readyWps: "Ready to upload to {bank}. Not confirmed by MOHRE or a bank " +
     "test.",
-  download: "Download salary file",
+  download: "Download {salaryFile}",
   summaryPdf: "Download summary PDF",
   summaryTitle: "The file in brief",
   sumPeople: "People in the file",
@@ -182,7 +182,7 @@ export const payrun = {
   nobody: "Nobody",
   findingsTitle: "What the file check found",
   findingsSub: "The layout and every account are checked here before " +
-    "the file leaves. The bank checks it again when it is uploaded.",
+    "the file leaves. {ThePayrollBank} checks it again when it is uploaded.",
   findingsNone: "No problems found in the file.",
   line: "Line {n}",
   note: "Note",
@@ -194,6 +194,6 @@ export const payrun = {
   colFixed: "Fixed pay",
   colVariable: "Variable pay",
   colTotal: "Total",
-  showText: "Show the file as the bank receives it",
+  showText: "Show the file as {payrollBank} receives it",
 
 } satisfies EnNamespace;

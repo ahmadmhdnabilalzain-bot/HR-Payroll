@@ -3,12 +3,12 @@ export const welcome = {
   label: "The opening",
   skip: "Skip",
   s1Title: "Payroll, made clear.",
-  s1Body: "One month of pay, from the first figure to the bank file.",
+  s1Body: "One month of pay, from the first figure to {payrollBank} file.",
   s2Title: "Every number explained.",
   s2Body: "Open any figure on a payslip and see the working behind it.",
   s3Title: "Problems found before they cost you.",
   s3Body: "Missing and mistyped bank details are caught before the " +
-    "salary file leaves.",
+    "{salaryFile} leaves.",
   s4Title: "One screen for every decision.",
   s4Body: "Pay runs, leave and expenses wait in one place, each for " +
     "the right person.",
@@ -23,7 +23,7 @@ export const welcome = {
   fixed: "Bank details entered",
   ibanEnding: "IBAN ending {last}",
   checksOut: "Checks out",
-  fileTotal: "Salary file total",
+  fileTotal: "{SalaryFile} total",
   heldIn: "{amount} held, now in the file",
   signedOff: "Signed off by {name}",
   signed: "Signed off",

@@ -7,6 +7,7 @@ import type {
   SignStepRule,
   WhoSignsRow,
 } from "./wpf-signing";
+import { codePrefix, landmark, placeLabel, placeShort } from "./workforce";
 
 /**
  * IT requests (owner's request: "if staff request something like a new
@@ -122,12 +123,15 @@ export function costOfChoices(c: Partial<Record<string, string>>): Fils {
  * Drop-down lists
  * ---------------------------------------------------------------- */
 
-export const IT_SITES: readonly string[] = ["Head office, Abu Dhabi",
-  "Khalidiya branch", "Al Ain branch"];
+/** A function: the sites are named in the tenant's words. */
+export const IT_SITES = (): readonly string[] => [
+  placeLabel("hq-abu-dhabi"), placeShort("br-khalidiya"),
+  placeShort("br-al-ain")];
 
 export const SITE_OF_LOCATION: Record<string, string> = {
-  "hq-abu-dhabi": IT_SITES[0]!, "br-khalidiya": IT_SITES[1]!,
-  "br-al-ain": IT_SITES[2]! };
+  get "hq-abu-dhabi"() { return IT_SITES()[0]!; },
+  get "br-khalidiya"() { return IT_SITES()[1]!; },
+  get "br-al-ain"() { return IT_SITES()[2]!; } };
 
 export const IT_URGENCY: readonly string[] = ["Normal, within two weeks",
   "Low, within a month", "High, this week", "Urgent, today or tomorrow"];
@@ -158,9 +162,12 @@ export const IT_TARGETS: readonly string[] = ["Shared folder: Finance",
 export const IT_RIGHTS: readonly string[] = ["Read only",
   "Read and edit", "Owner of the folder"];
 
-export const IT_PLACES: readonly string[] = ["Printer, head office " +
-  "floor 2", "Printer, Khalidiya branch", "Printer, Al Ain branch",
-  "Meeting room Marina", "Meeting room Corniche", "Meeting room Yas"];
+export const IT_PLACES = (): readonly string[] => [
+  "Printer, head office floor 2",
+  `Printer, ${placeShort("br-khalidiya")}`,
+  `Printer, ${placeShort("br-al-ain")}`,
+  "Meeting room Marina", `Meeting room ${landmark()}`,
+  "Meeting room Yas"];
 
 export const IT_TOPICS: readonly string[] = ["Account or password",
   "Network or wifi", "Phone line", "Something else"];
@@ -173,14 +180,14 @@ export const neededOptions = (asOf: string = AS_OF): string[] =>
 export function itOptions(field: ItField, type: string): string[] {
   const t = type as ItRequestType;
   switch (field) {
-    case "kind": return type === "it-fault" ? [...IT_PLACES]
+    case "kind": return type === "it-fault" ? [...IT_PLACES()]
       : IT_KINDS.map((k) => IT_KIND_TEXT[k]);
     case "model": return type === "it-software"
       ? IT_SOFTWARE.map((x) => x.name) : IT_MODELS.map((x) => x.name);
     case "reason": return [...(REASONS[t] ?? REASONS["it-other"])];
     case "urgency": return [...IT_URGENCY];
     case "needed": return neededOptions();
-    case "site": return [...IT_SITES];
+    case "site": return [...IT_SITES()];
     case "fault": return [...IT_FAULTS];
     case "held": return [];
     case "target": return [...IT_TARGETS];
@@ -326,8 +333,8 @@ export function seedAssets(c: DemoCompany): ItAsset[] {
   staff.forEach((e, i) => {
     const on = (kind: ItKind, id: string, n: number, since: string)
       : void => {
-      out.push({ tag: `ZB-${KIND_CODE[kind]}-${String(1000 + n).padStart(
-        4, "0")}`, serial: `ZS-${id.toUpperCase()}-${100000 +
+      out.push({ tag: `${codePrefix()}-${KIND_CODE[kind]}-${String(
+        1000 + n).padStart(4, "0")}`, serial: `ZS-${id.toUpperCase()}-${100000 +
         ((n * 7919) % 899999)}`, modelId: id, employeeId: e.id, since });
     };
     on("laptop", e.grade >= 7 ? "lap-16" : "lap-14", i * 3, old(e));

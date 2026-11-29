@@ -24,6 +24,7 @@ import {
   type Explanation,
 } from "../../components/explain/types";
 import { rulePlain } from "./run-rules";
+import { SalaryFile, salaryFile } from "../../tenant/say";
 
 /**
  * Every explanation the demo offers, from the engine's own trace: the
@@ -170,7 +171,7 @@ function gratuity(c: DemoCompany, e: DemoEmployee): Explanation | null {
       "worked out here."] : []),
     ...(nc.includes("other dues") ? ["Other dues, such as a ticket " +
       "home or a bonus in the contract, are not worked out here."] : []),
-    "Paid outside the October pay run and the salary file.",
+    `Paid outside the October pay run and the ${salaryFile()}.`,
   ] };
 }
 
@@ -296,7 +297,7 @@ function person(c: DemoCompany, e: DemoEmployee, s: DemoPayslip)
   }
   steps.push({ text: "Net pay", value: money(p.net) });
   if (!s.sif.included) {
-    steps.push({ text: "Held out of the salary file until the bank " +
+    steps.push({ text: `Held out of the ${salaryFile()} until the bank ` +
       "details are entered." });
   }
   const days = line(s, "payroll.days");
@@ -339,12 +340,12 @@ function runNet(c: DemoCompany): Explanation {
         op: "add" },
       { text: "Less deductions", value: money(t.deductions), op: "less" },
       { text: "Net pay", value: money(t.net), op: "total" },
-      { text: `In the salary file (${n - held} people)`,
+      { text: `In the ${salaryFile()} (${n - held} people)`,
         value: money(c.sif.total), op: "add" },
       { text: held === 0 ? "Held out: nobody" : `Held out, no IBAN ` +
         `(${plural(held, "person", "people")})`, value: money(t.heldNet),
       op: "add" },
-      { text: "Salary file and held pay together", value: money(t.net),
+      { text: `${SalaryFile()} and held pay together`, value: money(t.net),
         op: "total" },
     ],
     notComputed: [PENSION_NOT_COMPUTED.en] };

@@ -37,7 +37,7 @@ export function adaptRecruiting(c: DemoCompany): RecruitingData {
       return comps.get(k)!;
     },
     emiratisation: () => recEmiratisation(c),
-    emiratisationNote: REC_EMIRATISATION_NOTE,
+    emiratisationNote: REC_EMIRATISATION_NOTE(),
     stageRules: REC_STAGES, scale: REC_SCALE,
     declineReasons: REC_DECLINE_REASONS,
     shortlistReasons: REC_SHORTLIST_REASONS, holdReasons: REC_HOLD_REASONS,

@@ -28,6 +28,7 @@ import { displayDate, duration } from "./display";
 import { NIGHT_OVERTIME, OVERTIME, payslipInput } from "./pay-inputs";
 import { payslipWithoutPension } from "./pension";
 import type { AttendanceDay, DemoCompany, DemoEmployee } from "./types";
+import { hqWord, placeShort } from "./workforce";
 
 const hhmm = (m: number) => `${String(Math.floor(m / 60) % 24)
   .padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
@@ -46,7 +47,7 @@ const shift = (id: string, label: string, start: number, end: number,
 
 /** Shift templates of the fictional bank (sample hours). */
 export function shifts(): ShiftTemplate[] {
-  return [shift("sh-hq", "Head office day", 480, 1020, 60),
+  return [shift("sh-hq", `${hqWord()} day`, 480, 1020, 60),
     shift("sh-branch", "Branch day", 480, 1020, 60),
     shift("sh-it-night", "IT upgrade window", 1320, 1440, 0),
     shift("sh-late", "Late", 660, 1200, 60),
@@ -213,7 +214,7 @@ export function punches(c: DemoCompany): Punch[] {
     const e = c.employees.find((x) => x.id === d.employeeId)!;
     const source = e.jobKey === "relationship-manager"
       ? "Phone, inside the office area" : e.location === "hq-abu-dhabi"
-        ? "Head office reader" : "Branch reader";
+        ? `${hqWord()} reader` : "Branch reader";
     return { employeeId: e.id, name: e.fullName, date: d.date,
       in: hhmm(minutesOf(d.clockIn!)), out: hhmm(minutesOf(d.clockOut!)),
       source };
@@ -230,9 +231,9 @@ export function unmatchedPunches(_c: DemoCompany): UnmatchedPunch[] {
     time: string, reason: string): UnmatchedPunch => ({ id, badge,
     reader, date, time, reason, status: "to-match",
     display: { when: `${displayDate(date)}, ${time}` } });
-  return [u("pu-1", "DEMO-BADGE-0042", "Al Ain branch reader",
+  return [u("pu-1", "DEMO-BADGE-0042", `${placeShort("br-al-ain")} reader`,
     "2026-10-27", "07:58", "This badge is not assigned to anyone."),
-  u("pu-2", "DEMO-BADGE-0020", "Head office reader", "2026-10-26",
+  u("pu-2", "DEMO-BADGE-0020", `${hqWord()} reader`, "2026-10-26",
     "17:04", "An out punch with no in punch that day.")];
 }
 

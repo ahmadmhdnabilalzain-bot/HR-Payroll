@@ -92,7 +92,7 @@ function Body() {
           </div>) : null}
       </Section>
       <Notes v={v} act={act} />
-      <Basis>{BANK_DECIDES} The bank-code table held here is partial and
+      <Basis>{BANK_DECIDES()} The bank-code table held here is partial and
         old.</Basis>
     </section>
   );
@@ -253,5 +253,5 @@ function wpsDoc(v: WpsView, w: ReturnType<typeof wording>,
         columns: ["Person", "Line", "Problem"],
         rows: v.after.findings.map((f) => [who(f.line), f.line,
           plainFinding(f)]) } },
-      { heading: "Basis", paragraphs: [BANK_DECIDES] }] };
+      { heading: "Basis", paragraphs: [BANK_DECIDES()] }] };
 }

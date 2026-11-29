@@ -11,6 +11,7 @@ import {
 import { payslipWithoutPension } from "./pension";
 import { departmentText } from "./wp3";
 import type { DemoCompany, DemoPayslip } from "./types";
+import { salaryFile } from "./workforce";
 
 /**
  * WPE pay-structure sandbox: a draft change to how people are paid,
@@ -46,8 +47,8 @@ export const NEW_ALLOWANCE_LABEL = "Transport top-up";
 const PACK_DAY_BPS = 2500;
 const PACK_NIGHT_BPS = 5000;
 
-export const SANDBOX_NOT_SAVED = "A sandbox: nothing here changes the " +
-  "October run, a payslip or the salary file.";
+export const SANDBOX_NOT_SAVED = (): string => "A sandbox: nothing here " +
+  `changes the October run, a payslip or the ${salaryFile()}.`;
 
 export const EMPLOYER_NOTE = "Employer cost is gross pay plus the " +
   "employer amounts the payroll computed. Employer pension for UAE " +

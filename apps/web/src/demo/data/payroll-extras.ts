@@ -22,6 +22,7 @@ import { withIbans } from "./adapter";
 import { deptOf } from "./run-detail";
 import type { ExtrasSource } from "./payroll-extras-types";
 import { demoCompany } from "../../tenant/company";
+import { salaryFile } from "../../tenant/say";
 
 /**
  * WP16's half of the demo data: the package's payroll extras over the
@@ -41,7 +42,7 @@ function journalExplain(j: PayrollJournal, scope: string)
     scope });
   return { debits: side("debit", "Debits", "The salary cost of each pay " +
     "element by department, added up. Together they are gross pay."),
-  credits: side("credit", "Credits", "Net pay to the salary file, net " +
+  credits: side("credit", "Credits", `Net pay to the ${salaryFile()}, net ` +
     "pay held out of it and each deduction, added up. Together they " +
     "are gross pay too, so the two sides balance.") };
 }

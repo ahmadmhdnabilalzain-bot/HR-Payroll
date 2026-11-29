@@ -10,6 +10,7 @@ import {
 } from "./display";
 import { FIX, GENERIC, type Bilingual, type FixKind } from "./issue-fixes";
 import type { DemoCompany, DemoPayslip } from "./types";
+import { payrollBank, PayrollBank, SalaryFile, salaryFile } from "./workforce";
 
 export type { Bilingual, FixKind } from "./issue-fixes";
 
@@ -155,18 +156,18 @@ function sifFindings(c: DemoCompany): DemoIssue[] {
     if (f.code === "ROUTING_UNKNOWN") {
       return issue({ ...at, code: f.code, kind: "note",
         severity: "info", title: "Bank code not listed",
-        en: "The bank's routing code is not in the code list, so " +
+        en: `${PayrollBank()}'s routing code is not in the code list, so ` +
           "this line is a note, not a problem." });
     }
     if (f.code === "IBAN_CHECKSUM" && employeeId !== null) {
       return issue({ ...at, code: f.code,
         title: "Bank account number has a typo",
         en: `${possessive(nameOf(c, employeeId))} IBAN does not add up: ` +
-          "one digit is probably mistyped, so the bank would return " +
+          `one digit is probably mistyped, so ${payrollBank()} would return ` +
           "this payment." });
     }
-    return issue({ ...at, code: f.code, title: "Salary file check",
-      en: `The salary file check found a problem: ${f.message}.` });
+    return issue({ ...at, code: f.code, title: `${SalaryFile()} check`,
+      en: `The ${salaryFile()} check found a problem: ${f.message}.` });
   });
 }
 
@@ -177,7 +178,7 @@ function held(c: DemoCompany): DemoIssue[] {
       title: "Bank details missing",
       en: `${nameOf(c, s.employeeId)} has no bank account number on ` +
         `file, so the October pay of ${formatAed(s.payslip.net)} is ` +
-        "held out of the salary file." })]);
+        `held out of the ${salaryFile()}.` })]);
 }
 
 /** [title form, in-sentence form] of each document kind. */

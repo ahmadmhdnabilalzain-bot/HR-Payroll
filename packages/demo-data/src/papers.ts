@@ -8,13 +8,14 @@ import { AS_OF } from "./calendar";
 import { dateOf, displayDate, plural, type DisplayDate } from "./display";
 import type { FakeIdentifier } from "./fake-ids";
 import type { DemoCompany, DemoEmployee } from "./types";
+import { codePrefix, employerNoun } from "./workforce";
 
 const nameOf = (c: DemoCompany, id: string) =>
   c.employees.find((e) => e.id === id)?.fullName ?? id;
 const ref = (prefix: string, n: number): FakeIdentifier => ({
-  value: `ZB-${prefix}-2026-${String(n).padStart(4, "0")}`,
-  masked: `ZB-${prefix}-2026-****`, fake: true,
-  note: "Fake: a reference of the fictional bank" });
+  value: `${codePrefix()}-${prefix}-2026-${String(n).padStart(4, "0")}`,
+  masked: `${codePrefix()}-${prefix}-2026-****`, fake: true,
+  note: `Fake: a reference of the fictional ${employerNoun()}` });
 
 /** Basic plus allowances as in the contract (a sum, not a payslip). */
 const contractSalary = (e: DemoEmployee): Fils => fils(e.basicMonthly +

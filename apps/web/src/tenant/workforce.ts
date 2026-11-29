@@ -1,6 +1,10 @@
 import type { TenantConfig } from "@payroll/tenant";
 import {
   activateWorkforce,
+  codeInitials,
+  codePrefix,
+  DEMO_BANK,
+  type DemoWords,
   type WorkforceId,
 } from "@payroll/demo-data/workforce";
 
@@ -15,14 +19,27 @@ import {
  */
 export function workforceOf(c: TenantConfig): WorkforceId {
   const sector = c.sector.profile;
-  return sector === "insurer" ? "insurer"
-    : sector === "sme" ? "construction" : "default";
+  if (sector === "insurer") return "insurer";
+  if (sector === "sme") return "construction";
+  // The shipped company is the data package's own; a second bank has
+  // the same people on sites named by position.
+  return c.identity.name === "" || c.identity.name === DEMO_BANK.name
+    ? "default" : "bank";
+}
+
+/** The tenant words the demo text reads (spec 2.3). */
+function demoWordsOf(c: TenantConfig): DemoWords {
+  const w = c.words;
+  return { theEmployer: w.theEmployer, TheEmployer: w.TheEmployer,
+    payrollBank: w.payrollBank, ThePayrollBank: w.ThePayrollBank,
+    salaryFile: w.salaryFile, SalaryFile: w.SalaryFile, hq: w.hq };
 }
 
 /**
  * Make the tenant's workforce the data package's active one. An
- * identity with no name (a bare sector layer, as tests build) leaves
- * the shipped demo identity in place. `null` restores the default.
+ * identity with no name (a bare sector layer, as tests build) keeps
+ * the shipped demo identity and takes the tenant's words. `null`
+ * restores the default.
  */
 export function activateFor(c: TenantConfig | null): void {
   if (c === null) {
@@ -30,7 +47,14 @@ export function activateFor(c: TenantConfig | null): void {
     return;
   }
   const i = c.identity;
-  activateWorkforce(workforceOf(c), i.name === "" ? undefined
+  const words = demoWordsOf(c);
+  activateWorkforce(workforceOf(c), i.name === ""
+    ? { name: DEMO_BANK.name, nameAr: DEMO_BANK.nameAr,
+      emirate: DEMO_BANK.emirate, hq: words.hq, words }
     : { name: i.name, nameAr: i.nameAr ?? i.name, emirate: i.emirate,
-      hq: c.words.hq });
+      hq: words.hq, words });
 }
+
+/** The prefix of staff numbers and references ("ZB"), taken from the
+ * tenant's name by the data package; read when shown. */
+export { codeInitials, codePrefix };

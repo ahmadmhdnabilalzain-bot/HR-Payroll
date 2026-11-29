@@ -39,7 +39,7 @@ export const errors: ArOf<typeof en> = {
     "مسير الرواتب من جديد.",
   RUN_EXISTS_FOR_PERIOD: "يوجد مسير رواتب لهذا الشهر بالفعل.",
   RUN_NOT_DRAFT: "لم يعد مسير الرواتب هذا مسودة.",
-  RUN_NOT_APPROVED: "وقّع على مسير الرواتب قبل إعداد ملف الرواتب.",
+  RUN_NOT_APPROVED: "وقّع على مسير الرواتب قبل إعداد {salaryFile}.",
   INVITE_USED: "استُخدمت هذه الدعوة بالفعل.",
   INVITE_EXPIRED: "انتهت صلاحية هذه الدعوة. اطلب دعوة جديدة.",
   BASIC_COMPONENT_REQUIRED: "يلزم وجود مكوّن الراتب الأساسي.",
@@ -58,7 +58,7 @@ export const errors: ArOf<typeof en> = {
   COMPANY_SALARY_FILE_SETTINGS_MISSING: "أضف رقم صاحب العمل ورمز توجيه " +
     "البنك أولًا.",
   EMPLOYEE_BANK_MISSING: "بعض الموظفين بلا بيانات بنكية.",
-  SIF_GENERATION_FAILED: "تعذر إعداد ملف الرواتب.",
+  SIF_GENERATION_FAILED: "تعذر إعداد {salaryFile}.",
   ENGINE_REFUSED: "هذه الحالة غير مشمولة بعد، لذلك لم يُحسب شيء.",
   ACCOUNT_LOCKED: "قُفل هذا الحساب بعد محاولات كثيرة. حاول لاحقًا.",
   INTERNAL: "واجه الخادم مشكلة. حاول مرة أخرى.",

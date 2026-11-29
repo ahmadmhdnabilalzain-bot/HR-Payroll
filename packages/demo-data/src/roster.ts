@@ -20,13 +20,14 @@ import {
   GRADE_TRANSPORT,
   type StaffSeed,
 } from "./roster-data";
-import { activeWorkforce } from "./workforce";
+import { activeWorkforce, DEMO_BANK, emailDomainOf } from "./workforce";
 import type { CaseTag, DemoDepartment, DemoEmployee } from "./types";
 
 export const PROBATION_MONTHS = 6;
 /** The back-pay case's raise: AED 1,000 basic from 1 September. */
 export const BACK_PAY_RAISE = 100000n;
-export const DEMO_EMAIL_DOMAIN = "zarqan-demo.test";
+/** The shipped company's host; texts read `emailDomain()`. */
+export const DEMO_EMAIL_DOMAIN = emailDomainOf(DEMO_BANK.name);
 
 export const DEPARTMENTS: readonly DemoDepartment[] = DEPT_CODES.map(
   (code) => ({ id: `dept-${code}`, code, labelKey: `dept.${code}` }));

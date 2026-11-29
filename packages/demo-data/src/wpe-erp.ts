@@ -2,9 +2,9 @@ import { fils, formatAed, type Fils } from "@payroll/engine";
 import { displayDate } from "./display";
 import { demoLabel, isDemoLabelKey } from "./labels";
 import { payElements } from "./pay";
-import { DEMO_EMAIL_DOMAIN } from "./roster";
 import type { DemoCompany } from "./types";
 import { payrollJournal } from "./wpe-payroll-extras";
+import { codeInitials, emailDomain, salaryFile } from "./workforce";
 
 /**
  * WPE ERP, general ledger and Teams connections (S43, S35, S36).
@@ -69,8 +69,8 @@ export const CHART_OF_ACCOUNTS: readonly GlAccount[] = [
   { code: "5030", name: "Other allowances", kind: "expense" },
   { code: "5040", name: "Overtime", kind: "expense" },
   { code: "5090", name: "Other pay costs", kind: "expense" },
-  { code: "2110", name: "Salaries payable (salary file)",
-    kind: "liability" },
+  { code: "2110", kind: "liability",
+    get name() { return `Salaries payable (${salaryFile()})`; } },
   { code: "2115", name: "Salaries payable (held)", kind: "liability" },
   { code: "2120", name: "Staff loans receivable", kind: "liability" },
   { code: "2125", name: "Staff fines recovered", kind: "liability" },
@@ -79,7 +79,7 @@ export const CHART_OF_ACCOUNTS: readonly GlAccount[] = [
 
 // Letters in it: a bare number of four digits reads as an amount to the
 // hidden-amounts scan.
-const COMPANY_CODE = "ZDB1";
+const companyCode = (): string => `${codeInitials()}1`;
 const OFFICE_CENTRE = { code: "CC-000", name: "Whole company" };
 
 const ELEMENT_ACCOUNT: Record<string, string> = {
@@ -109,8 +109,8 @@ export function accountMapping(): MappingRow[] {
       mapRow(`Salary cost: ${e.label}`, "pay element",
         ELEMENT_ACCOUNT[e.code] ?? "5090")),
     mapRow("Salary cost: Other earnings", "pay element", "5090"),
-    mapRow("Net pay to the salary file", "net pay", "2110"),
-    mapRow("Net pay held out of the salary file", "net pay", "2115"),
+    mapRow(`Net pay to the ${salaryFile()}`, "net pay", "2110"),
+    mapRow(`Net pay held out of the ${salaryFile()}`, "net pay", "2115"),
     ...payElements().filter((e) => e.type === "deduction").map((e) =>
       mapRow(`Taken from pay: ${e.label}`, "deduction",
         ELEMENT_ACCOUNT[e.code] ?? "2190")),
@@ -187,7 +187,7 @@ export function postingPreview(c: DemoCompany): PostingPreview {
     const code = m?.code ?? "";
     return { line: i + 1, account: code, accountName: m?.account ?? "",
       costCentre: cc.code, debit, credit,
-      cells: [String(i + 1), COMPANY_CODE, date, code, m?.account ?? "",
+      cells: [String(i + 1), companyCode(), date, code, m?.account ?? "",
         cc.code, debit === 0n ? "" : plain(debit),
         credit === 0n ? "" : plain(credit), `${j.period} pay: ` +
         `${l.account}, ${l.department}`] };
@@ -285,11 +285,11 @@ function erp(c: DemoCompany): ErpPage {
           "Off until your own ERP is connected.", ON_OFF),
         item("erp:endpoint", "Endpoint",
           "Sample .test address",
-          `https://erp.${DEMO_EMAIL_DOMAIN}/api/v1. ` +
+          `https://erp.${emailDomain()}/api/v1. ` +
           "A sample address on a .test domain. It does not exist."),
         item("erp:token", "Access token", mask("c41f"),
           "Shown masked. A real token is shown once, when it is made."),
-        item("erp:company", "Company code", COMPANY_CODE,
+        item("erp:company", "Company code", companyCode(),
           "Goes on every line of the posting file."),
       ] },
       { title: "What would be sent", items: [
@@ -318,7 +318,7 @@ function gl(c: DemoCompany): ErpPage {
           "Off until your own accounting system is connected.", ON_OFF),
         item("gl:endpoint", "Endpoint",
           "Sample .test address",
-          `https://ledger.${DEMO_EMAIL_DOMAIN}/journals. ` +
+          `https://ledger.${emailDomain()}/journals. ` +
           "A sample address on a .test domain. It does not exist."),
         item("gl:token", "Access token", mask("9a2e"),
           "Shown masked."),
@@ -349,7 +349,7 @@ function teams(c: DemoCompany): ErpPage {
           "Off until your own chat channel is connected.", ON_OFF),
         item("teams:endpoint", "Channel address",
           "Sample .test address",
-          `https://teams.${DEMO_EMAIL_DOMAIN}/hooks/hr-decisions. ` +
+          `https://teams.${emailDomain()}/hooks/hr-decisions. ` +
           "A sample address on a .test domain. It does not exist."),
         item("teams:token", "Secret", mask("5d07"), "Shown masked."),
       ] },

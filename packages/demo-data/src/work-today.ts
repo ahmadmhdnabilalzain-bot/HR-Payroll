@@ -14,6 +14,7 @@ import type { DemoCompany, DemoEmployee } from "./types";
 import { goalViews } from "./wp2";
 import { managerIdFor } from "./wp3";
 import { holidays } from "./wpd-templates";
+import { placeShort, salaryFile, term } from "./workforce";
 
 export const SCHEDULE_WEEKS = 6;
 /** Weeks from this Monday are drafts (as the roster plan has them). */
@@ -172,8 +173,8 @@ export interface WorkTask {
 /** Projects the tasks belong to (FICTIONAL). */
 export const PROJECTS: Record<string, string> = {
   "prj-month-end": "October month-end close",
-  "prj-core-upgrade": "Core banking upgrade",
-  "prj-branch-refit": "Al Ain branch refit",
+  get "prj-core-upgrade"() { return term("coreUpgrade"); },
+  get "prj-branch-refit"() { return `${placeShort("br-al-ain")} refit`; },
   "prj-onboarding": "Corporate onboarding review",
 };
 
@@ -222,16 +223,20 @@ const BY_JOB: Record<string, T[]> = {
     ["Update the onboarding tracker", 1],
     ["Draft the client welcome letters", 1],
     ["Check signed mandates", 3]],
-  "operations-manager": [["Approve the salary file release", "prj-month-end"],
-    ["Review reconciliation breaks", 2],
-    ["Sign off payment exceptions", 1],
-    ["Plan the month-end late shift", "prj-month-end"],
-    ["Check the archive request backlog", 3]],
-  "payments-officer": [["Reconcile yesterday's settlements", 2],
-    ["Release outgoing payments before cut-off", 1],
-    ["Clear the payment exception queue", 1],
-    ["Match returned transfers", 2],
-    ["Prepare the salary file checks", "prj-month-end"]],
+  get "operations-manager"(): T[] {
+    return [[`Approve the ${salaryFile()} release`, "prj-month-end"],
+      ["Review reconciliation breaks", 2],
+      ["Sign off payment exceptions", 1],
+      ["Plan the month-end late shift", "prj-month-end"],
+      ["Check the archive request backlog", 3]];
+  },
+  get "payments-officer"(): T[] {
+    return [["Reconcile yesterday's settlements", 2],
+      ["Release outgoing payments before cut-off", 1],
+      ["Clear the payment exception queue", 1],
+      ["Match returned transfers", 2],
+      [`Prepare the ${salaryFile()} checks`, "prj-month-end"]];
+  },
   "operations-officer": [["Process standing order changes", 1],
     ["Check the nostro statement", 2],
     ["Update the operations checklist", null],

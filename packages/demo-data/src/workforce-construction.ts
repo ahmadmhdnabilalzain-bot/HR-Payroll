@@ -109,5 +109,7 @@ export const CONSTRUCTION: WorkforceSeed = {
     "job.compliance-officer": "Safety officer",
     "job.aml-analyst": "Quality inspector",
   },
+  terms: { coreSystem: "a project management system",
+    coreUpgrade: "Project system upgrade" },
   placeHq: true,
 };

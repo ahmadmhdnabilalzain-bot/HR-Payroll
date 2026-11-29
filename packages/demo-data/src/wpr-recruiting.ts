@@ -14,6 +14,7 @@ import {
   movesDataOf,
   type CandidateStage,
 } from "./wp3";
+import { theEmployer } from "./workforce";
 
 /**
  * WPR recruiting seed: what the deeper recruiting module reads beside
@@ -349,9 +350,9 @@ export function recEmiratisation(c: DemoCompany): RecEmiratisation {
     active.filter((e) => e.nationality === "AE").length };
 }
 
-export const REC_EMIRATISATION_NOTE = "The target is the bank's own " +
-  "setting, to confirm with the bank. It is not a legal finding, and no " +
-  "fine is worked out here.";
+export const REC_EMIRATISATION_NOTE = (): string => "The target is " +
+  `${theEmployer()}'s own setting, to confirm with ${theEmployer()}. It ` +
+  "is not a legal finding, and no fine is worked out here.";
 
 export interface RecProbation { endIso: string | null;
   noticeDeadlineIso: string | null }

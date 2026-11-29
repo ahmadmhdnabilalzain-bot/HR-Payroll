@@ -7,6 +7,7 @@ import {
   type ExpectedItem,
   type StatementLine,
 } from "./recon";
+import { PayrollBank, payrollBank, salaryFile } from "./workforce";
 
 /**
  * The matching engine: pure, no clock. It pairs statement lines with
@@ -22,7 +23,7 @@ export type LineClass = "matched" | "difference" | "bank-only" |
 
 export const CLASS_WORD: Record<LineClass, string> = {
   matched: "Matched", difference: "Matched with difference",
-  "bank-only": "On the bank side only",
+  get "bank-only"() { return `On ${payrollBank()} side only`; },
   "payroll-only": "On the payroll side only", duplicate: "Duplicate",
   returned: "Returned" };
 
@@ -35,7 +36,8 @@ export const RESOLUTION_WORD: Record<ResolutionKind, string> = {
   "bank-fee": "Accepted as a bank fee",
   "ignore-duplicate": "Repeat line ignored",
   carry: "Carried to the next statement",
-  raised: "Raised with the bank", reissue: "Re-issue in the next file",
+  get raised() { return `Raised with ${payrollBank()}`; },
+  reissue: "Re-issue in the next file",
   hold: "Pay held", manual: "Matched by hand" };
 
 export interface Resolution {
@@ -128,8 +130,9 @@ export interface ReconInput {
   rules: readonly LearnedRule[];
 }
 
-/** The matching rules, in plain words (shown beside the figures). */
-export const TOLERANCE_RULES: readonly string[] = [
+/** The matching rules, in plain words (shown beside the figures). A
+ * function: one rule names the bank, so it is read when it is shown. */
+export const TOLERANCE_RULES = (): readonly string[] => [
   "A line matches a payment when its reference or its account agrees.",
   "The amount must agree to the fils; up to AED 0.05 is rounding and " +
     "counts as a match.",
@@ -137,7 +140,7 @@ export const TOLERANCE_RULES: readonly string[] = [
     "difference and needs a look (a bank fee is usually under AED 25.00).",
   "The same bank reference twice is a duplicate; it is never counted " +
     "twice.",
-  "A credit the bank gives back is returned: the person was not paid.",
+  `A credit ${payrollBank()} gives back is returned: the person was not paid.`,
 ];
 
 export const ROUNDING = 5n;
@@ -180,7 +183,7 @@ function draftFor(k: LineClass, l: StatementLine | null,
     case "duplicate": return `Hello, the statement lists reference ${ref} ` +
       "twice. Please confirm the amount was applied once.";
     case "payroll-only": return `Hello, a credit${who} to ${acct}, ` +
-      "sent in our salary file, is not on the statement. Please confirm " +
+      `sent in our ${salaryFile()}, is not on the statement. Please confirm ` +
       "its status and value date.";
     default: return `Hello, the statement shows a debit on ` +
       `${day(l?.date ?? "")} (reference ${ref}): ${l?.narrative ?? ""}. ` +
@@ -193,12 +196,13 @@ function proposalFor(k: LineClass, l: StatementLine | null,
   switch (k) {
     case "returned": return { kind: "reissue", learn: null,
       label: "Re-issue to a corrected account",
-      reason: "The bank gave the credit back because the account is " +
+      reason: `${PayrollBank()} gave the credit back because the account is ` +
         "closed. Enter the new account, then re-issue in the next file." };
     case "difference": return { kind: "raised", learn: null,
-      label: "Ask the bank for the difference",
+      label: `Ask ${payrollBank()} for the difference`,
       reason: "The credit arrived short by a small amount, which is " +
-        "usually a transfer charge. The message to the bank is ready." };
+        `usually a transfer charge. The message to ${payrollBank()} is ` +
+          `ready.` };
     case "duplicate": return { kind: "ignore-duplicate", learn: null,
       label: "Ignore the repeat line",
       reason: "The same bank reference and amount appear twice. Only the " +
@@ -206,7 +210,7 @@ function proposalFor(k: LineClass, l: StatementLine | null,
     case "payroll-only": return { kind: "carry", learn: null,
       label: "Carry to the next statement",
       reason: note ?? "The credit is not on this statement. Check it on " +
-        "the next one, or raise it with the bank." };
+        `the next one, or raise it with ${payrollBank()}.` };
     default: {
       const text = l?.narrative ?? "";
       const fee = /FEE|CHARGE/.test(text);
@@ -287,7 +291,7 @@ export function reconcile(inp: ReconInput): ReconResult {
       const id = add({ id: `x:bank:${l.id}`, klass: "bank-only",
         lineIds: [l.id], itemId: null, since: l.date, difference: diff,
         title: l.narrative,
-        why: "The bank shows a payment the payroll did not expect." },
+        why: `${PayrollBank()} shows a payment the payroll did not expect.` },
       l, null);
       rows.push({ key: l.id, line: l, item: null, klass: "bank-only",
         exceptionId: id, difference: diff, control: false });
@@ -299,7 +303,7 @@ export function reconcile(inp: ReconInput): ReconResult {
       const id = add({ id: `x:ret:${l.id}`, klass: "returned",
         lineIds: [l.id, back.id], itemId: item.id, since: back.date,
         difference: item.amount, title: `${item.name}: credit returned`,
-        why: `The bank gave the credit back on ${day(back.date)}: ` +
+        why: `${PayrollBank()} gave the credit back on ${day(back.date)}: ` +
           "account closed. The person has not been paid." }, l, item);
       rows.push({ key: l.id, line: l, item, klass: "returned",
         exceptionId: id, difference: item.amount, control: false });
@@ -318,7 +322,7 @@ export function reconcile(inp: ReconInput): ReconResult {
     const id = add({ id: `x:diff:${l.id}`, klass: "difference",
       lineIds: [l.id], itemId: item.id, since: l.date, difference: d,
       title: `${item.name}: amount differs`,
-      why: `The bank credited ${aedText(out(l))} against ` +
+      why: `${PayrollBank()} credited ${aedText(out(l))} against ` +
         `${aedText(item.amount)} in the file.` }, l, item);
     rows.push({ key: l.id, line: l, item, klass: "difference",
       exceptionId: id, difference: d, control: false });

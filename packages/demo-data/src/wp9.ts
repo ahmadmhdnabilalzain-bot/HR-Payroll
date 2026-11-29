@@ -5,6 +5,7 @@ import { DEMO_LABELS, isDemoLabelKey } from "./labels";
 import { employeeById } from "./selectors";
 import type { DemoCompany, DemoEmployee } from "./types";
 import { ACCESS_FACTS, auditEvents, reportDate } from "./wp7";
+import { codePrefix, emailDomain, salaryFile } from "./workforce";
 
 const stamp = (iso: string): string =>
   `${reportDate(iso)}, ${iso.slice(11, 16)}`;
@@ -31,8 +32,8 @@ export const ACCESS_PERMISSIONS: readonly AccessPermission[] = [
   { id: "pay.prepare", label: "Prepare pay runs",
     area: "Pay" },
   { id: "pay.approve", label: "Sign off pay", area: "Pay" },
-  { id: "pay.export-sif", label: "Send salary file",
-    area: "Pay" },
+  { id: "pay.export-sif", area: "Pay",
+    get label() { return `Send ${salaryFile()}`; } },
   { id: "reports.view", label: "See reports", area: "Reports" },
   { id: "audit.view", label: "Read the audit trail", area: "Reports" },
   { id: "access.manage", label: "Manage users",
@@ -65,8 +66,10 @@ export const ACCESS_ROLES: readonly AccessRole[] = [
     permissions: [...SELF, "people.view", "people.edit",
       "reports.view"] },
   { id: "hr-manager", label: "HR manager", admin: true,
-    description: "Prepares the pay run and the salary file; cannot " +
-      "sign it off.", permissions: [...SELF, "people.view", "people.edit",
+    get description() {
+      return `Prepares the pay run and the ${salaryFile()}; cannot ` +
+        "sign it off.";
+    }, permissions: [...SELF, "people.view", "people.edit",
       "people.salary-view", "leave.approve", "pay.view", "pay.prepare",
       "pay.export-sif", "reports.view", "data.import"] },
   { id: "finance-manager", label: "Finance manager", admin: true,
@@ -278,8 +281,9 @@ const SOD_LABEL: Record<string, string> = {
   "salary-pay": "No one sees salaries and signs off the run, apart from " +
     "the General manager", "access-pay": "No one both manages access and " +
     "signs off the run, apart from the General manager",
-  "file-approve": "No one both sends the salary file and signs off " +
-    "the run" };
+  get "file-approve"() {
+    return `No one both sends the ${salaryFile()} and signs off the run`;
+  } };
 
 /** Checks the demo's own users; an empty `breaches` means it holds. */
 export function segregationChecks(c: DemoCompany): SegregationCheck[] {
@@ -388,10 +392,10 @@ export interface AccessWebhook {
 
 const HOOKS: Record<string, { url: string; events: string[];
   tail: string }> = {
-  "hook-001": { url: "https://hooks.finance.zarqan-demo.test/payroll",
-    events: ["payrun.signed-off"], tail: "5e2b" },
-  "hook-002": { url: "https://servicedesk.zarqan-demo.test/starters",
-    events: ["employee.created"], tail: "d84c" },
+  "hook-001": { events: ["payrun.signed-off"], tail: "5e2b",
+    get url() { return `https://hooks.finance.${emailDomain()}/payroll`; } },
+  "hook-002": { events: ["employee.created"], tail: "d84c",
+    get url() { return `https://servicedesk.${emailDomain()}/starters`; } },
 };
 
 export function accessWebhooks(c: DemoCompany): AccessWebhook[] {
@@ -483,7 +487,7 @@ function exported(c: DemoCompany, e: DemoEmployee): Record<string, string> {
     leaving: e.leavingDate === null || e.cases.includes("leaver") ? ""
       : dmy(e.leavingDate), nationality: e.nationality,
     basic: aed(old), iban: e.iban?.value ?? "" };
-  if (e.id === "emp-019") v.number = "ZB-0018";
+  if (e.id === "emp-019") v.number = `${codePrefix()}-0018`;
   if (e.id === "emp-021") v.department = "Risk";
   if (e.id === "emp-025") v.email = e.email.replace(/\.test$/, "");
   return v;
@@ -535,7 +539,7 @@ function checkRow(c: DemoCompany, e: DemoEmployee,
   }
   if (v.iban === "") {
     out.push(problem("warning", "iban", "No IBAN in the file, so this " +
-      "person's salary will be held out of the salary file.",
+      `person's salary will be held out of the ${salaryFile()}.`,
     "Add the IBAN from the employee's bank letter."));
   } else if (!ibanChecksumOk(v.iban!)) {
     out.push(problem("error", "iban", `The IBAN ending ` +

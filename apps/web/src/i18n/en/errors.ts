@@ -39,8 +39,8 @@ export const errors = {
     "details. Start the pay run again.",
   RUN_EXISTS_FOR_PERIOD: "A pay run already exists for this month.",
   RUN_NOT_DRAFT: "This pay run is no longer a draft.",
-  RUN_NOT_APPROVED: "Sign off the pay run before preparing its salary " +
-    "file.",
+  RUN_NOT_APPROVED: "Sign off the pay run before preparing its " +
+    "{salaryFile}.",
   INVITE_USED: "This invite was already used.",
   INVITE_EXPIRED: "This invite has expired. Ask for a new one.",
   BASIC_COMPONENT_REQUIRED: "A basic salary component is required.",
@@ -59,7 +59,7 @@ export const errors = {
   COMPANY_SALARY_FILE_SETTINGS_MISSING: "Add the company's employer id " +
     "and bank routing code first.",
   EMPLOYEE_BANK_MISSING: "Some employees have no bank details.",
-  SIF_GENERATION_FAILED: "The salary file could not be prepared.",
+  SIF_GENERATION_FAILED: "The {salaryFile} could not be prepared.",
   ENGINE_REFUSED: "This case is not modelled yet, so nothing was " +
     "calculated.",
   ACCOUNT_LOCKED: "This account is locked after too many attempts. Try " +
