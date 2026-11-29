@@ -124,7 +124,7 @@ function Aside(q: { slip: PayslipView }) {
     month: formatMonth(data.headline().runMonth, lang),
     paidTo: q.slip.held !== null ? t("people.held") : to ??
       t("people.ibanMissing"),
-    net: { explanation: net, words: explainWords(t) } });
+    net: { explanation: net, words: explainWords(t, lang) } });
   return (
     <aside className={s.aside} aria-label={t("people.slipAside")}>
       <dl className={s.asideFacts}>

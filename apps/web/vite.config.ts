@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
@@ -11,6 +12,12 @@ const PURE_PACKAGES = /[\\/]packages[\\/](engine|wps|contract)[\\/]/;
 
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    /* The Arabic PDF fonts (src/pdf/engine/arabic/fontData.ts). */
+    alias: { "plex-files": fileURLToPath(new URL(
+      "./node_modules/@fontsource/ibm-plex-sans-arabic/files",
+      import.meta.url)) },
+  },
   /* Names this build, so a story kept in a tab by an older build is
    * dropped, not read by new code (src/demo/persist.ts). */
   define: { __BUILD_ID__: JSON.stringify(Date.now().toString(36)) },

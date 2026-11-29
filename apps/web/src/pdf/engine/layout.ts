@@ -5,7 +5,16 @@ import type {
   PdfAlign, PdfCell, PdfDoc, PdfKind, PdfSection, PdfSigner, PdfTable,
 } from "../types";
 import { LETTERHEAD } from "../letterhead";
-import { literal, widthOf, wrap, type Face } from "./encode";
+import type { Lang } from "../../i18n/types";
+import { writeFonts } from "./arabic/embed";
+import type { ArabicFonts } from "./arabic/fonts";
+import { loadedArabicFonts } from "./arabic/registry";
+import { ArabicTypo } from "./arabic/typo";
+import {
+  literal, widthOf as latinWidth, wrap as latinWrap, type Face,
+} from "./encode";
+import { pdfMode } from "./mode";
+import { WORDS, type FileWords } from "./words";
 import { num, writePdf, type PageOut } from "./writer";
 
 /**
@@ -23,9 +32,19 @@ const INK = 0.08;
 const GREY = 0.42;
 const RULE = 0.8;
 
-const KIND_WORD: Record<PdfKind, string> = { report: "Report",
-  letter: "Letter", payslip: "Payslip", statement: "Statement",
-  list: "List" };
+/**
+ * The Arabic typesetter of the file being built, or null: the English
+ * writer, untouched. Set for the length of one `buildPdfBytes` call.
+ */
+let typo: ArabicTypo | null = null;
+
+const widthOf = (t: string, size: number, face: Face): number =>
+  typo === null ? latinWidth(t, size, face) : typo.width(t, size, face);
+
+const wrap = (t: string, size: number, face: Face, max: number)
+  : string[] => typo === null ? latinWrap(t, size, face, max)
+  : typo.wrap(t, size, face, max);
+
 const PREFIX: Record<PdfKind, string> = { report: "RPT", letter: "LTR",
   payslip: "PSL", statement: "STM", list: "LST" };
 
@@ -47,12 +66,12 @@ export function referenceOf(kind: PdfKind, title: string, on: string)
 }
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
-const dateText = (s: string): string =>
-  ISO.test(s) ? formatDate(s, "en") : s;
+const dateText = (s: string, lang: Lang): string =>
+  ISO.test(s) ? formatDate(s, lang) : s;
 
 /** One cell as the file prints it, masked when amounts are hidden. */
-export function cellText(c: PdfCell, hide: boolean, money = false)
-  : string {
+export function cellText(c: PdfCell, hide: boolean, money = false,
+  lang: Lang = "en"): string {
   const blank = c === "" || c === "-";
   // A pay column is masked by where it is, not by what it reads as.
   if (hide && money && !blank) return MONEY_MASK;
@@ -62,8 +81,8 @@ export function cellText(c: PdfCell, hide: boolean, money = false)
     return hide ? maskMoney(c) : c;
   }
   if (hide) return MONEY_MASK;
-  return c.signed === true ? formatSignedMoney(c.fils, "en")
-    : formatMoney(c.fils, "en");
+  return c.signed === true ? formatSignedMoney(c.fils, lang)
+    : formatMoney(c.fils, lang);
 }
 
 interface Run {
@@ -78,32 +97,61 @@ const colour = (rgb: readonly [number, number, number]): string =>
 
 class Page {
   ops: string[] = [];
-  constructor(readonly w: number, readonly h: number) {}
+  /** Drawing in a turned frame (the stamp): no mirroring inside. */
+  local = false;
+  constructor(readonly w: number, readonly h: number,
+    readonly rtl = false) {}
+  /** x on the page: mirrored across it on a right-to-left page. */
+  private mx(x: number): number {
+    return this.rtl && !this.local ? this.w - x : x;
+  }
+  /** Left edge of a box that runs from x to x + width as designed. */
+  boxX(x: number, width: number): number {
+    return this.rtl && !this.local ? this.w - x - width : x;
+  }
+  private fill(r: Run): string {
+    return r.rgb === undefined ? `${num(r.gray)} g`
+      : `${colour(r.rgb)} rg`;
+  }
+  /** Text starting at x (on a right-to-left page, ending there). */
   text(r: Run): void {
     if (r.text === "") return;
-    const fill = r.rgb === undefined ? `${num(r.gray)} g`
-      : `${colour(r.rgb)} rg`;
+    if (typo !== null) {
+      const flip = this.rtl && !this.local;
+      this.ops.push(typo.show({ text: r.text, size: r.size, weight: r.face,
+        fill: this.fill(r), x: this.mx(r.x), y: r.y,
+        edge: flip ? "right" : "left" }));
+      return;
+    }
     this.ops.push(`BT /${r.face === "bold" ? "F2" : "F1"} ${num(r.size)} ` +
-      `Tf ${fill} 1 0 0 1 ${num(r.x)} ${num(r.y)} Tm ` +
+      `Tf ${this.fill(r)} 1 0 0 1 ${num(r.x)} ${num(r.y)} Tm ` +
       `${literal(r.text)} Tj ET`);
   }
-  /** Text ending at x. */
+  /** Text ending at x (on a right-to-left page, starting there). */
   textEnd(r: Run): void {
+    if (typo !== null) {
+      if (r.text === "") return;
+      const flip = this.rtl && !this.local;
+      this.ops.push(typo.show({ text: r.text, size: r.size, weight: r.face,
+        fill: this.fill(r), x: this.mx(r.x), y: r.y,
+        edge: flip ? "left" : "right" }));
+      return;
+    }
     this.text({ ...r, x: r.x - widthOf(r.text, r.size, r.face) });
   }
   line(x1: number, y1: number, x2: number, y2: number, w: number,
     gray: number): void {
-    this.ops.push(`${num(gray)} G ${num(w)} w ${num(x1)} ${num(y1)} m ` +
-      `${num(x2)} ${num(y2)} l S`);
+    this.ops.push(`${num(gray)} G ${num(w)} w ${num(this.mx(x1))} ` +
+      `${num(y1)} m ${num(this.mx(x2))} ${num(y2)} l S`);
   }
   lineRgb(x1: number, y1: number, x2: number, y2: number, w: number,
     rgb: readonly [number, number, number]): void {
-    this.ops.push(`${colour(rgb)} RG ${num(w)} w ${num(x1)} ${num(y1)} m ` +
-      `${num(x2)} ${num(y2)} l S`);
+    this.ops.push(`${colour(rgb)} RG ${num(w)} w ${num(this.mx(x1))} ` +
+      `${num(y1)} m ${num(this.mx(x2))} ${num(y2)} l S`);
   }
   rect(x: number, y: number, w: number, h: number, gray: number): void {
-    this.ops.push(`${num(gray)} g ${num(x)} ${num(y)} ${num(w)} ` +
-      `${num(h)} re f`);
+    this.ops.push(`${num(gray)} g ${num(this.boxX(x, w))} ${num(y)} ` +
+      `${num(w)} ${num(h)} re f`);
   }
   raw(op: string): void {
     this.ops.push(op);
@@ -113,10 +161,12 @@ class Page {
 /** The mark: an ink tile with a paper "Z" cut through it. */
 function logo(p: Page, x: number, y: number, s: number): void {
   p.rect(x, y, s, s, INK);
+  // The "Z" is drawn, never flipped: it follows the tile's own corner.
+  const lx = p.boxX(x, s);
   const i = s * 0.24;
-  p.raw(`1 G ${num(s * 0.11)} w 0 J 0 j ${num(x + i)} ${num(y + s - i)} m ` +
-    `${num(x + s - i)} ${num(y + s - i)} l ${num(x + i)} ${num(y + i)} l ` +
-    `${num(x + s - i)} ${num(y + i)} l S`);
+  p.raw(`1 G ${num(s * 0.11)} w 0 J 0 j ${num(lx + i)} ${num(y + s - i)} m ` +
+    `${num(lx + s - i)} ${num(y + s - i)} l ${num(lx + i)} ${num(y + i)} l ` +
+    `${num(lx + s - i)} ${num(y + i)} l S`);
 }
 
 /**
@@ -134,7 +184,13 @@ function stampWords(): [string, string] {
 }
 
 /** A round company stamp, turned a little, in a soft ink. */
-function stamp(p: Page, cx: number, cy: number, on: string): void {
+function stamp(p: Page, cx: number, cy: number, on: string,
+  hr: string): void {
+  // On a right-to-left page the stamp sits at the mirrored place and is
+  // drawn in its own turned frame, so its words are not flipped.
+  const at = p.boxX(cx, 0);
+  const flipped = p.local;
+  p.local = true;
   const a = (-9 * Math.PI) / 180;
   const c = Math.cos(a);
   const s = Math.sin(a);
@@ -145,7 +201,7 @@ function stamp(p: Page, cx: number, cy: number, on: string): void {
     `${num(-r)} ${num(-r * k)} ${num(-r * k)} ${num(-r)} 0 ${num(-r)} c ` +
     `${num(r * k)} ${num(-r)} ${num(r)} ${num(-r * k)} ${num(r)} 0 c S`;
   const ink = 0.3;
-  p.raw(`q ${num(c)} ${num(s)} ${num(-s)} ${num(c)} ${num(cx)} ${num(cy)} ` +
+  p.raw(`q ${num(c)} ${num(s)} ${num(-s)} ${num(c)} ${num(at)} ${num(cy)} ` +
     `cm ${ink} G 1.6 w ${circle(36)} 0.6 w ${circle(31)}`);
   // A name line wider than the inner ring (about 50 points at this
   // height) is set smaller to fit. The shipped lines already fit and
@@ -160,9 +216,10 @@ function stamp(p: Page, cx: number, cy: number, on: string): void {
   mid(top, 11, 8, "bold");
   mid(bottom, 2, 8, "bold");
   p.line(-22, -3, 22, -3, 0.5, ink);
-  mid("HUMAN RESOURCES", -11, 5, "bold");
+  mid(hr, -11, 5, "bold");
   mid(on.toUpperCase(), -19, 4.6, "regular");
   p.raw("Q");
+  p.local = flipped;
 }
 
 /** A short pen line, the same for the same name. */
@@ -178,7 +235,9 @@ function signature(p: Page, x: number, y: number, name: string): void {
       `${num(y - up * 0.6)} ${num(at + dx)} ${num(y + (i % 2) * 3)} c`);
     at += dx;
   }
-  p.raw(`${INK} G 1.1 w 1 J 1 j ${pts.join(" ")} S 0 J 0 j`);
+  const pen = `${INK} G 1.1 w 1 J 1 j ${pts.join(" ")} S 0 J 0 j`;
+  // Mirrored as a drawing on a right-to-left page (it has no text).
+  p.raw(p.rtl && !p.local ? `q -1 0 0 1 ${num(p.w)} 0 cm ${pen} Q` : pen);
 }
 
 interface Ctx {
@@ -189,6 +248,11 @@ interface Ctx {
   generated: string;
   pages: Page[];
   page: Page;
+  /** The page is mirrored and text reads right to left. */
+  rtl: boolean;
+  /** The language of the file's own words and dates. */
+  lang: Lang;
+  words: FileWords;
   y: number;
   left: number;
   width: number;
@@ -201,10 +265,14 @@ const s = (c: Ctx, t: string): string => c.hide ? maskMoney(t) : t;
 function demoMarkLine(c: Ctx, y: number, size: number): void {
   const m = LETTERHEAD.demoMark;
   if (m !== null) {
-    c.page.textEnd({ x: c.left + c.width, y, text: m, size, face: "bold",
-      gray: INK });
+    c.page.textEnd({ x: c.left + c.width, y, text: c.words.demoLead + m,
+      size, face: "bold", gray: INK });
   }
 }
+
+/** The name on the paper: in Arabic, the Arabic name when there is one. */
+const nameOf = (c: Ctx): string => c.rtl
+  ? LETTERHEAD.nameAr ?? LETTERHEAD.name : LETTERHEAD.name;
 
 function letterhead(c: Ctx): void {
   const p = c.page;
@@ -213,14 +281,14 @@ function letterhead(c: Ctx): void {
   const brand = LETTERHEAD.brand;
   if (brand === null) {
     logo(p, c.left, top - 30, 30);
-    p.text({ x: c.left + 40, y: top - 13, text: LETTERHEAD.name, size: 15,
+    p.text({ x: c.left + 40, y: top - 13, text: nameOf(c), size: 15,
       face: "bold", gray: INK });
     p.text({ x: c.left + 40, y: top - 26, text: LETTERHEAD.tagline,
       size: 8, face: "regular", gray: GREY });
   } else {
     // The name as a wordmark in the brand colour (the logo slot is
     // empty, or its image cannot be drawn yet: see brandAssets.ts).
-    p.text({ x: c.left, y: top - 14, text: LETTERHEAD.name, size: 17,
+    p.text({ x: c.left, y: top - 14, text: nameOf(c), size: 17,
       face: "bold", gray: INK, rgb: brand });
     p.text({ x: c.left, y: top - 27, text: LETTERHEAD.tagline,
       size: 8, face: "regular", gray: GREY });
@@ -242,10 +310,10 @@ function runningHead(c: Ctx): void {
   const brand = LETTERHEAD.brand;
   if (brand === null) {
     logo(p, c.left, top - 12, 12);
-    p.text({ x: c.left + 18, y: top - 9, text: LETTERHEAD.name, size: 9,
+    p.text({ x: c.left + 18, y: top - 9, text: nameOf(c), size: 9,
       face: "bold", gray: INK });
   } else {
-    p.text({ x: c.left, y: top - 9, text: LETTERHEAD.name, size: 9,
+    p.text({ x: c.left, y: top - 9, text: nameOf(c), size: 9,
       face: "bold", gray: INK, rgb: brand });
   }
   p.textEnd({ x: right, y: top - 9, text: s(c, c.doc.title), size: 8,
@@ -257,7 +325,7 @@ function runningHead(c: Ctx): void {
 
 function newPage(c: Ctx): void {
   const [w, h] = c.doc.landscape === true ? [A4[1], A4[0]] : A4;
-  c.page = new Page(w, h);
+  c.page = new Page(w, h, c.rtl);
   c.pages.push(c.page);
   if (c.pages.length === 1) letterhead(c);
   else runningHead(c);
@@ -302,7 +370,7 @@ function facts(c: Ctx, items: [string, string][]): void {
 
 function titleBlock(c: Ctx): void {
   const d = c.doc;
-  c.page.text({ x: c.left, y: c.y, text: KIND_WORD[d.kind].toUpperCase(),
+  c.page.text({ x: c.left, y: c.y, text: c.words.kind[d.kind].toUpperCase(),
     size: 7.5, face: "bold", gray: GREY });
   c.y -= 6;
   para(c, d.title, { size: 18, face: "bold", lead: 23 });
@@ -311,10 +379,10 @@ function titleBlock(c: Ctx): void {
     para(c, d.subtitle, { size: 10, gray: GREY, lead: 14 });
   }
   c.y -= 10;
-  const meta: [string, string][] = [["Reference", c.reference],
-    ["Generated", c.generated], ["Verification code", c.code],
+  const meta: [string, string][] = [[c.words.reference, c.reference],
+    [c.words.generated, c.generated], [c.words.verification, c.code],
     ...(d.meta ?? []).map(([l, v]): [string, string] =>
-      [s(c, l), cellText(v, c.hide)])];
+      [s(c, l), cellText(v, c.hide, false, c.lang)])];
   facts(c, meta);
   c.y -= 4;
   c.page.line(c.left, c.y, c.left + c.width, c.y, 0.5, RULE);
@@ -326,7 +394,7 @@ function letterBlock(c: Ctx): void {
   const right = c.left + c.width;
   c.page.textEnd({ x: right, y: c.y, text: c.generated, size: 9.5,
     face: "regular", gray: INK });
-  c.page.text({ x: c.left, y: c.y, text: `Ref. ${c.reference}`, size: 9.5,
+  c.page.text({ x: c.left, y: c.y, text: `${c.words.ref} ${c.reference}`, size: 9.5,
     face: "regular", gray: GREY });
   c.y -= 10;
   if (d.to !== undefined && d.to.length > 0) {
@@ -335,7 +403,8 @@ function letterBlock(c: Ctx): void {
       : "regular" }));
   }
   for (const [label, v] of d.meta ?? []) {
-    para(c, `${label}: ${cellText(v, c.hide)}`, { gray: GREY });
+    para(c, `${label}: ${cellText(v, c.hide, false, c.lang)}`,
+      { gray: GREY });
   }
   c.y -= 14;
   para(c, d.title, { size: 12.5, face: "bold", lead: 17 });
@@ -355,7 +424,7 @@ function heading(c: Ctx, text: string): void {
 function kvs(c: Ctx, items: [string, PdfCell][]): void {
   const right = c.left + c.width;
   for (const [label, v] of items) {
-    const value = cellText(v, c.hide);
+    const value = cellText(v, c.hide, false, c.lang);
     const vw = Math.min(widthOf(value, 9.5, "regular"), c.width * 0.55);
     const lines = wrap(s(c, label), 9.5, "regular", c.width - vw - 16);
     const h = lines.length * 13 + 7;
@@ -405,7 +474,8 @@ function table(c: Ctx, t: PdfTable): void {
     (all.some((r) => r[j] !== undefined && isFigure(r[j]!)) ? "end"
       : "start"));
   const texts = all.map((r) => t.columns.map((_, j) =>
-    cellText(r[j] ?? "", c.hide, t.money?.includes(j) === true)));
+    cellText(r[j] ?? "", c.hide, t.money?.includes(j) === true,
+      c.lang)));
   const ws = widths(t, align, texts, c.width);
   const pad = 6;
   const draw = (cells: string[], size: number, face: Face)
@@ -479,15 +549,17 @@ function signers(c: Ctx, list: PdfSigner[]): void {
     const top = c.y;
     list.slice(i, i + 2).forEach((sg, j) => {
       const x = c.left + j * colW;
-      const on = dateText(sg.signedOn);
-      if (sg.stamp === true) stamp(c.page, x + colW - 58, top - 40, on);
+      const on = dateText(sg.signedOn, c.lang);
+      if (sg.stamp === true) {
+        stamp(c.page, x + colW - 58, top - 40, on, c.words.hr);
+      }
       signature(c.page, x + 4, top - 44, sg.name);
       c.page.line(x, top - 56, x + colW * 0.55, top - 56, 0.6, GREY);
       c.page.text({ x, y: top - 69, text: sg.name, size: 10, face: "bold",
         gray: INK });
       c.page.text({ x, y: top - 81, text: sg.role, size: 8.5,
         face: "regular", gray: GREY });
-      c.page.text({ x, y: top - 92, text: `Signed ${on}`, size: 8,
+      c.page.text({ x, y: top - 92, text: `${c.words.signed} ${on}`, size: 8,
         face: "regular", gray: GREY });
     });
     c.y = top - 100;
@@ -502,25 +574,44 @@ function footers(c: Ctx): void {
     p.line(c.left, MARGIN + 2, right, MARGIN + 2, 0.5, RULE);
     p.text({ x: c.left, y, text: LETTERHEAD.foot, size: 7.5, face: "bold",
       gray: GREY });
-    const mid = `${c.reference}  ·  Verification code ${c.code}`;
+    const mid = `${c.reference}  ·  ${c.words.verification} ${c.code}`;
     p.text({ x: c.left + (c.width - widthOf(mid, 7.5, "regular")) / 2, y,
       text: mid, size: 7.5, face: "regular", gray: GREY });
-    p.textEnd({ x: right, y, text: `Page ${i + 1} of ${total}`, size: 7.5,
+    p.textEnd({ x: right, y, text: c.words.page(i + 1, total), size: 7.5,
       face: "regular", gray: GREY });
   });
 }
 
-/** The whole file, as bytes. */
-export function buildPdfBytes(doc: PdfDoc): Uint8Array {
+/**
+ * The whole file, as bytes. An Arabic file (or one with an Arabic
+ * letter in it) needs the fonts loaded first: `buildPdf` in make.ts
+ * does that, and a test passes them in.
+ */
+export function buildPdfBytes(doc: PdfDoc, fonts?: ArabicFonts)
+  : Uint8Array {
+  const mode = pdfMode(doc);
+  if (mode === "en") return build(doc, null);
+  typo = new ArabicTypo(fonts ?? loadedArabicFonts(), mode === "rtl");
+  try {
+    return build(doc, typo);
+  } finally {
+    typo = null;
+  }
+}
+
+function build(doc: PdfDoc, arabic: ArabicTypo | null): Uint8Array {
+  const rtl = doc.lang === "ar" && arabic !== null;
+  const lang: Lang = rtl ? "ar" : "en";
   const on = doc.generatedOn ?? AS_OF;
   const reference = doc.reference ?? referenceOf(doc.kind, doc.title, on);
   const [w, h] = doc.landscape === true ? [A4[1], A4[0]] : A4;
-  const page = new Page(w, h);
+  const page = new Page(w, h, rtl);
   const c: Ctx = { doc, hide: doc.hideAmounts === true, reference,
     code: doc.verification ?? (doc.verifyOf === undefined
       ? letterCodeOf(reference, doc.kind)
       : letterCodeOf(doc.verifyOf.letterId, doc.verifyOf.employeeId)),
-    generated: formatDate(on, "en"), pages: [page], page, y: 0,
+    generated: formatDate(on, lang), pages: [page], page, rtl, lang,
+    words: WORDS[lang], y: 0,
     left: MARGIN, width: w - MARGIN * 2, bottom: MARGIN + 18 };
   letterhead(c);
   if (doc.kind === "letter") letterBlock(c);
@@ -532,6 +623,8 @@ export function buildPdfBytes(doc: PdfDoc): Uint8Array {
   footers(c);
   const pages: PageOut[] = c.pages.map((p) => ({ width: p.w, height: p.h,
     content: p.ops.join("\n") }));
-  return writePdf(pages, { title: c.hide ? maskMoney(doc.title)
-    : doc.title, subject: `${KIND_WORD[doc.kind]} ${reference}`, date: on });
+  const meta = { title: c.hide ? maskMoney(doc.title) : doc.title,
+    subject: `${c.words.kind[doc.kind]} ${reference}`, date: on };
+  return writePdf(pages, meta, arabic === null ? undefined
+    : (add) => writeFonts(arabic.usedFonts(), add));
 }

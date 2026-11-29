@@ -5,6 +5,13 @@ import { KEEP_URL_MS, savePdf, touchWebKit } from "./ios";
 /** The file as a Blob (application/pdf). */
 export async function buildPdf(doc: PdfDoc): Promise<Blob> {
   const { buildPdfBytes } = await import("./engine/layout");
+  const { pdfMode } = await import("./engine/mode");
+  // An Arabic file needs its fonts first (their own lazy chunk, with
+  // the font parser; an English file never loads either).
+  if (pdfMode(doc) !== "en") {
+    const { ensureArabicFonts } = await import("./engine/arabic/fonts");
+    await ensureArabicFonts();
+  }
   const bytes = buildPdfBytes(doc);
   return new Blob([bytes.buffer as ArrayBuffer], { type: "application/pdf" });
 }

@@ -16,6 +16,11 @@ import { brandLogo } from "./brandAssets";
  */
 export const LETTERHEAD = {
   get name(): string { return tenantConfig().identity.name; },
+  /** The name in Arabic, when the tenant's pack has one, else null. */
+  get nameAr(): string | null {
+    const n = tenantConfig().identity.nameAr;
+    return n === null || n === "" ? null : n;
+  },
   get tagline(): string {
     return tenantConfig().identity.letterhead.tagline;
   },

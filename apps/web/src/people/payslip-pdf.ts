@@ -9,6 +9,19 @@ import { dayText, lineLabel } from "./words";
 type Kv = [string, PdfCell];
 
 /**
+ * The three heading labels the catalogue has no keys for.
+ * NEEDS NATIVE REVIEW: the Arabic is authored by Claude, checked by the
+ * advisor method, not native reviewed.
+ */
+const LABELS: Record<Lang, { number: string; period: string;
+  unpaid: string }> = {
+  en: { number: "Employee no", period: "Pay period",
+    unpaid: "Unpaid days" },
+  ar: { number: "رقم الموظف", period: "فترة الراتب",
+    unpaid: "أيام بدون أجر" },
+};
+
+/**
  * The payslip as a PDF: the same lines, totals and net the page draws
  * (PayslipView), and the net pay working under it.
  */
@@ -51,9 +64,11 @@ export function payslipPdf(p: {
     kind: "payslip",
     title: t("people.payslipTitle", { month: p.month }),
     subtitle: `${p.name}, ${p.role}`,
-    meta: [["Employee no", p.number], ["Pay period", t("people.period", {
-      from: dayText(slip.payStart, lang), to: dayText(slip.payEnd, lang) })],
-    ...(slip.unpaidDays > 0 ? [["Unpaid days", slip.unpaidDays] as Kv]
+    ...(lang === "ar" ? { lang } : {}),
+    meta: [[LABELS[lang].number, p.number],
+      [LABELS[lang].period, t("people.period", {
+        from: dayText(slip.payStart, lang), to: dayText(slip.payEnd, lang) })],
+    ...(slip.unpaidDays > 0 ? [[LABELS[lang].unpaid, slip.unpaidDays] as Kv]
       : [])],
     sections,
   };

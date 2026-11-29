@@ -1,3 +1,4 @@
+import type { Lang } from "../i18n/types";
 import type { Cell } from "../lib/csv";
 
 /**
@@ -66,4 +67,11 @@ export interface PdfDoc {
   to?: string[];
   /** ISO; default the demo clock (2026-10-27). */
   generatedOn?: string;
+  /**
+   * "ar": the file is Arabic, the page mirrored and text read right to
+   * left (the document's own strings must already be Arabic). Left out
+   * or "en": the English writer, unless a string holds an Arabic
+   * letter, which is then drawn left to right and never as "?".
+   */
+  lang?: Lang;
 }
