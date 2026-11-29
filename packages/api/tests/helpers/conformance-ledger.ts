@@ -8,6 +8,7 @@ import { BILL_RULE_DEFS, BUILTIN_RULES } from "@payroll/engine";
 import { withTenant } from "../../src/db/tenant";
 import type { Db } from "../../src/db/db";
 import { applyFinanceSettings } from "../../src/ledger/module";
+import { monthEndFlow } from "./conformance-month-end";
 import { reportsFlow } from "./conformance-ledger-reports";
 import type { Res } from "./test-app";
 
@@ -101,6 +102,7 @@ export async function ledgerFlow(hit: Hitter, w: LedgerWorld, c: string,
   await hit("getLedgerIntegrity", owner, c, {}, undefined, { query: q });
   await payablesFlow(hit, w, c, owner, owner2);
   await reportsFlow(hit, w.entity, c, owner);
+  await monthEndFlow(hit, w.entity, c, owner, owner2);
 }
 
 const XML = `<Invoice><ID>FLOW-1</ID><IssueDate>2026-11-03</IssueDate>

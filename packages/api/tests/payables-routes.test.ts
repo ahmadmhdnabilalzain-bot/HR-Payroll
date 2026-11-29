@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import {
+  billReadingFrom,
   FINANCE_DEFAULTS,
   type FinanceGrant,
   type FinanceSettings,
@@ -587,5 +588,46 @@ describe("payables routes", () => {
       .rejects.toThrow(/cannot move/);
     await expect(ctx.deps.db.query("DELETE FROM bills WHERE id = $1",
       [b.id])).rejects.toThrow();
+  });
+
+  it("the document reader's result, mapped, lands as a draft bill and "
+    + "nothing more", async () => {
+    const f = (key: string, value: string) => ({ key, value,
+      confidence: "check" as const, source: "text-layer" as const,
+      region: { page: 1 } });
+    const mapped = billReadingFrom({ ok: true, docClass: "invoice",
+      fields: [f("trn", TRN), f("number", "MAP-1"),
+        f("issueDate", "2026-11-06"), f("currency", "AED"),
+        f("subtotal", "1,500.00"), f("vat", "75.00"),
+        f("total", "AED 1,575.00"), f("plate", "A 1234")],
+      lines: [{ description: "Support", qty: "3", unit: "500.00",
+        amount: "1,500.00" }] }, { entityId: entity, readerId: "demo",
+      readerKind: "demo", fileId: null, sha256: "a".repeat(64) });
+    if (!mapped.ok) throw new Error("mapper refused");
+    expect(mapped.notes).toEqual([{ code: "KEY_NOT_ON_A_BILL",
+      key: "plate" }]);
+    const before = await ctx.deps.db.query<{ n: string }>(
+      `SELECT (SELECT count(*) FROM approval_requests
+                WHERE subject_type = 'bill')
+         + (SELECT count(*) FROM journals) AS n`);
+    const r = await as(s.hr, "POST", "/v1/payables/bills/from-reading",
+      mapped.body);
+    expect(r.status, r.text).toBe(201);
+    expect(r.body).toMatchObject({ status: "draft", source: "reading",
+      approvalId: null, journalId: null, number: "MAP-1",
+      stated: { net: "1500.00", vat: "75.00", gross: "1575.00" } });
+    expect(r.body.facts.unread ?? []).toEqual([]);
+    expect(r.body.lines[0]).toMatchObject({ net: "1500.00",
+      vat: "0.00", taxCode: "UND", treatment: "undetermined" });
+    const after = await ctx.deps.db.query<{ n: string }>(
+      `SELECT (SELECT count(*) FROM approval_requests
+                WHERE subject_type = 'bill')
+         + (SELECT count(*) FROM journals) AS n`);
+    expect(after[0]!.n).toBe(before[0]!.n);
+    const [read] = await ctx.deps.db.query<{ fields: { fields: Record<
+      string, { mark?: string; confidence: number }> } }>(
+      "SELECT fields FROM document_reads WHERE id = $1", [r.body.readId]);
+    expect(read!.fields.fields.number).toMatchObject({ mark: "check",
+      confidence: 0.5 });
   });
 });

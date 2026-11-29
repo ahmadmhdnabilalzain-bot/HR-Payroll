@@ -162,7 +162,12 @@ export type ReadingFieldKey = (typeof READING_FIELD_KEYS)[number];
 /** A reader's output: untrusted text, checked again on arrival. */
 export const ReadingField = z.object({
   value: z.string().max(500).regex(SAFE_TEXT),
+  /**
+   * 1 only for a transcription from an electronic invoice; a reader's
+   * mark is an ordinal rank here and is also carried as `mark`.
+   */
   confidence: z.number().min(0).max(1),
+  mark: z.enum(["sure", "check", "unsure"]).optional(),
   source: z.enum(["xml", "text-layer", "ocr", "manual"]),
   page: z.number().int().min(1).max(500).nullable().optional(),
 });

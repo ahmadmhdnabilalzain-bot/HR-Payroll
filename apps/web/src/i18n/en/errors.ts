@@ -268,4 +268,24 @@ export const errors = {
     "hand.",
   READING_SUPPLIER_UNKNOWN: "The supplier on this document is not on " +
     "your list yet.",
+  MONTH_END_NOT_FOUND: "That month end was not found.",
+  SCHEDULE_NOT_FOUND: "That schedule was not found.",
+  MONTH_END_EXISTS: "This month already has a month end. Decline it " +
+    "before preparing another.",
+  MONTH_END_NOT_WAITING: "This month end is not waiting for a decision.",
+  SCHEDULE_NOT_WAITING: "This schedule is not waiting for a decision.",
+  DRY_RUN_STALE: "The figures changed since this month end was " +
+    "prepared. Decline it and prepare it again.",
+  MONTH_END_POSTING_FAILED: "A month-end journal could not be booked. " +
+    "Nothing was booked.",
+  MONTH_END_BLOCKED: "Something must be fixed before this month end can " +
+    "go on.",
+  MONTH_END_ENTITY_SCOPE: "The month end runs only when the company has " +
+    "one active entity.",
+  MONTH_END_LEAVE_TYPE: "More than one leave type is marked as annual " +
+    "leave. Keep one.",
+  PROVISION_NEGATIVE: "A provision balance is below zero, so the month " +
+    "end stops.",
+  SCHEDULE_SHAPE: "Check the schedule: it needs a class, an amount above " +
+    "zero, a start month and one to 120 months.",
 } satisfies EnNamespace;

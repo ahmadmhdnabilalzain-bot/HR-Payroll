@@ -2,6 +2,7 @@ import {
   API_KEY_SCOPES,
   DOCUMENT_ROUTES,
   LEDGER_ROUTES,
+  MONTH_END_ROUTES,
   PAYABLES_ROUTES,
   ROUTES,
   type RouteDef,
@@ -136,7 +137,7 @@ function expected(r: RouteDef, role: Role, t: Target | null): number {
  * ledger routes theirs (ledger-routes.test.ts: grants, not roles).
  */
 const DOC_IDS = new Set([...DOCUMENT_ROUTES, ...LEDGER_ROUTES,
-  ...PAYABLES_ROUTES].map((r) => r.id));
+  ...PAYABLES_ROUTES, ...MONTH_END_ROUTES].map((r) => r.id));
 const getRoutes = ROUTES.filter((r) => r.method === "GET" &&
   r.auth === "tenant" && !DOC_IDS.has(r.id));
 
