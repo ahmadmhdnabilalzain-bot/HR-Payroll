@@ -4364,7 +4364,9 @@ Tests
   figure; Hide amounts), and `kernel-registry` with the module added to
   its ADDED lists (reducer `emirati`, state key `emirati`, slice 10, the
   To-do provider after `absence`).
-- Playwright: `emirati.spec.ts` added to the `intel` shard.
+- Playwright: `emirati.spec.ts` (2 tests) in the `intel` shard, desktop:
+  passes. The rest of the shard, the phone project and the golden text
+  were not re-run.
 
 Owner decisions open
 1. Which target binds a bank or insurer beyond the CBUAE sector figure,
