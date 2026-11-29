@@ -50,5 +50,5 @@ export default defineModule({
   audit: () => [audit<RegRoleAction>(TYPES, (a, c) =>
     regRoleAudit(a, c))],
   tiles: () => [{ id: "regulated", boards: ["hr", "gm"],
-    provide: (d) => rolesTile(d) }],
+    provide: (d, s) => rolesTile(d, s) }],
 });

@@ -43,7 +43,7 @@ export const ROLE_RECORDS: readonly RoleRecord[] = [
 /** SAMPLE holders for the roles that have no record yet, so the
  * register can name who is waiting on one. */
 export const ROLE_HOLDERS: Readonly<Record<string, string>> = {
-  "head-of-internal-audit": "emp-025",
+  "head-of-internal-audit": "emp-017",
 };
 
 export const ROLES_BASIS = "The company lists the roles and enters each " +

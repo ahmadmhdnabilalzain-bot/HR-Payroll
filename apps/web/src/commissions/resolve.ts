@@ -1,4 +1,3 @@
-import { formatAed } from "@payroll/engine";
 import { hrefOf } from "../demo/route";
 import type { Fact, ItemModel, Resolver } from "../item/types";
 import { AGENT_MONTH, AGENT_MONTH_TEXT, KIND_WORD, statementOf }
@@ -25,10 +24,11 @@ export const agentStatement: Resolver = (c, id) => {
       value: `${x.ref}, ${x.inWindow ? "inside" : "outside"} the window`,
       iso: x.cancelledOn })),
   ];
-  const owed = st.payable > 0n ? `${formatAed(st.payable)} is recorded ` +
-    "as owed." : "Nothing is recorded as owed this month.";
-  const carried = st.carriedOut > 0n ? ` ${formatAed(st.carriedOut)} is ` +
-    "carried to the next statement." : "";
+  const owed = st.payable > 0n ? "Something is recorded as owed; the " +
+    "amounts are in the lines below." : "Nothing is recorded as owed " +
+    "this month.";
+  const carried = st.carriedOut > 0n ? " A balance is carried to the " +
+    "next statement." : "";
   return { type: "agent-statement", id, label: "Commission statement",
     title: `${KIND_WORD[st.payee.kind]} ${st.payee.name}, ` +
       AGENT_MONTH_TEXT,

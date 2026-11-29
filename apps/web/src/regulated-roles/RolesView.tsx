@@ -9,6 +9,7 @@ import type { ViewProps } from "../views";
 import { registerDoc } from "./docs";
 import {
   holderName,
+  retentionText,
   roleRows,
   STATE_WORD,
   stateNote,
@@ -52,6 +53,7 @@ function Register() {
         "record is on file. The company enters the roles and the " +
         "records; this page holds the fact of a record, never its " +
         "contents. A sign-off means the record is complete as entered."}
+      meta={<span>Retention of these records: {retentionText()}.</span>}
       rows={rows} rowKey={(r) => r.roleId} summary={[]}
       searchText={(r) => `${r.label} ${holderName(data, r)}`}
       rowHref={(r) => itemHref("regulated-role", r.roleId)}

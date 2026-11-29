@@ -596,13 +596,13 @@ export function hrHandling(d: DemoData, s: DemoState): HrHandling {
 /** The company today, for the GM and a read-only status view. */
 function companyTiles(c: Ctx): Tile[] {
   return byPriority([teamTile(c), payrunTile(c), budgetTile(c),
-    kpisTile(c), hiringTile(c), lettersTile(c), ...moduleTiles(c, "gm")]);
+    kpisTile(c), hiringTile(c), lettersTile(c)]);
 }
 
 /** General manager: decisions first, then the company today. */
 export function gmBoard(d: DemoData, s: DemoState): Tile[] {
   const c = { d, s };
-  return [decisionsTile(c), ...companyTiles(c)];
+  return [decisionsTile(c), ...companyTiles(c), ...moduleTiles(c, "gm")];
 }
 
 /**

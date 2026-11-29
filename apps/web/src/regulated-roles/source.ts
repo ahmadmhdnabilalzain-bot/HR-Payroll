@@ -18,6 +18,14 @@ import { tenantConfig } from "../tenant/tenant";
  */
 export { ROLES_BASIS };
 
+/** The retention period the company set for these records, or "not
+ * set" (register G05: no default is assumed). */
+export function retentionText(): string {
+  const c = tenantConfig().retention.classes.find((x) =>
+    x.id === "regulated-roles");
+  return c?.years == null ? "not set" : `${c.years} years`;
+}
+
 /** Days ahead of an end date from which a record shows "Expires". */
 export const WARN_DAYS = 60;
 

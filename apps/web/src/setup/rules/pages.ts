@@ -1,7 +1,8 @@
 import type { DemoData } from "../../demo/data/types";
 import { formatDate } from "../../i18n/format";
 import type { Lang } from "../../i18n/types";
-import { wps as wpsRoute, wpsShown } from "../../tenant/tenant";
+import { words, wps as wpsRoute, wpsShown }
+  from "../../tenant/tenant";
 import { sampleHolidayText } from "../structure/data";
 import { holidayDatesLoaded, ruleOf } from "./data";
 import type { GroupSpec, ItemSpec, PageSpec } from "./RuleSettings";
@@ -206,12 +207,14 @@ export function wpsPage(d: DemoData): PageSpec {
       ...(wpsRoute() === "unconfirmed" ? [g("Salary file route",
         { key: "wps:route", label: "Status", value: "Not confirmed",
           help: "Whether the Wage Protection route applies to " +
-            `${d.companyName.en} is not confirmed. The company decides. ` +
-            "Keep the ministry's reply, its date and its reference with " +
-            "the company records before switching the route off." },
+            `${words().theEmployer} is not confirmed. ` +
+            `${words().TheEmployer} decides. Keep the ministry's reply, ` +
+            "its date and its reference with the company records before " +
+            "switching the route off." },
         { key: "wps:evidence", label: "Evidence reference",
           value: "Not entered",
-          help: "Register row SP01. No claim is made either way." })]
+          help: "Shown for information: the reference is kept with " +
+            "the company records." })]
         : []),
       ...(wps ? [g("Dates",
         r(DL, "wpsDueDayOfNextMonth", "Salary due"),

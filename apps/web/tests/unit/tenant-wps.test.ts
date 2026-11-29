@@ -128,6 +128,12 @@ describe("salary file route unconfirmed (the insurer)", () => {
       const route = page.groups.find((g) => g.title === "Salary file route");
       expect(route?.items.map((r) => r.value))
         .toEqual(["Not confirmed", "Not entered"]);
+      // The insurer's own word, never the demo data's bank name, and no
+      // internal reference on a client's screen.
+      const text = JSON.stringify(route);
+      expect(text).toContain("applies to the insurer is not confirmed");
+      expect(text).toContain("The insurer decides");
+      expect(text).not.toMatch(/Zarqan|SP01|[Cc]ounsel/);
     });
 
   it("claims neither route lawful, in the words or the page", () => {

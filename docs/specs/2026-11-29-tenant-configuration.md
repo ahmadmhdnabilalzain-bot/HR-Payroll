@@ -1146,7 +1146,7 @@ broker statements, cancelled policies that give commission back, a report;
 register IN01) and `regulated-roles` (register of listed roles with the fact
 of a record, sign-off as complete as entered, a report; register IN02). Each
 adds one state slice, one item kind, one section, a Home tile and its own
-audit lines; settings: `commissions.clawbackWindowDays`, `carryForward`.
+audit lines; one setting, `commissions.clawbackWindowDays`.
 
 Decided (register governs over this spec, 24t): the `unconfirmed` route keeps
 the WPS file and its label (see 2.5); the Najma forbidden list no longer

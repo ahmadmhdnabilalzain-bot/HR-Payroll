@@ -42,7 +42,7 @@ export const NAJMA: TenantPack = buildPack({
     wordsAr: { employer: "نجمة للتأمين التجريبية" },
     modules: {
       commissions: { enabled: true, flags: {},
-        settings: { clawbackWindowDays: 60, carryForward: true } },
+        settings: { clawbackWindowDays: 60 } },
     },
     regulated: {
       roles: { $add: [

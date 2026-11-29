@@ -36,7 +36,7 @@ const TYPES = {
  * insurer (`sectors`), hidden for every other sector. It records what a
  * company owes its intermediaries under the plan it entered; it pays
  * nothing, states no rule of any regulator and models no tax (register
- * IN01, IP01, IP04). The setting: the number of days after a policy's
+ * IN01, IP01, IP04). The one setting: the number of days after a policy's
  * start within which a cancellation gives its commission back.
  */
 export default defineModule({
@@ -44,8 +44,8 @@ export default defineModule({
   title: "Agent and broker commission",
   sectors: ["insurer"],
   settings: z.object({ clawbackWindowDays: z.number().int().positive()
-    .optional(), carryForward: z.boolean().optional() }),
-  defaults: { insurer: { clawbackWindowDays: 60, carryForward: true } },
+    .optional() }),
+  defaults: { insurer: { clawbackWindowDays: 60 } },
   sections: ["commissions"],
   itemKinds: ["agent-statement"],
   slices: () => [

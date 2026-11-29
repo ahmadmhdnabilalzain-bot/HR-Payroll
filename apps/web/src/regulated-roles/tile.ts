@@ -1,6 +1,7 @@
-import { hrefOf } from "../demo/route";
 import type { DemoData } from "../demo/data/types";
+import type { DemoState } from "../demo/state";
 import type { Tile } from "../home/board/tiles";
+import { areaHref } from "../home/inbox/model";
 import { roleRows, roleLabel, stateNote } from "./source";
 
 /**
@@ -9,7 +10,7 @@ import { roleRows, roleLabel, stateNote } from "./source";
  * (the role, not the person). Its own count; never part of "Waiting
  * for a decision". Only while the module is on for the tenant.
  */
-export function rolesTile(d: DemoData): Tile {
+export function rolesTile(d: DemoData, s: DemoState): Tile {
   const rows = roleRows(d.payCalendar().asOf);
   const open = rows.filter((r) => r.state !== "on-file");
   const missing = open.filter((r) => r.state === "missing");
@@ -23,7 +24,7 @@ export function rolesTile(d: DemoData): Tile {
       : `${roleLabel(worst.roleId)}: ${stateNote(worst).toLowerCase()}`,
     facts: [`${missing.length} missing`, `${open.length - missing.length} ` +
       "ending soon"],
-    href: hrefOf("regulated-roles", "register"),
+    href: areaHref({ data: d, state: s }, "regroles.register"),
     link: "Open the register",
     due: worst?.daysLeft ?? null };
 }

@@ -13,21 +13,34 @@ import {
   type TenantConfig,
 } from "@payroll/tenant";
 import { cleanup, render, screen } from "@testing-library/react";
+import { useEffect, type ComponentType, type ReactElement } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { waitingCount } from "../../src/demo/approvals";
 import {
   buildDemoData,
   buildDemoSource,
 } from "../../src/demo/data/adapter";
-import { DemoProvider, INITIAL, type Role } from "../../src/demo/state";
-import { gmBoard, hrBoard } from "../../src/home/board/tiles";
+import {
+  DemoProvider,
+  INITIAL,
+  reduce,
+  useDemo,
+  type Action,
+  type DemoState,
+  type Role,
+} from "../../src/demo/state";
+import { personFor } from "../../src/demo/time-off";
+import { companyBoard, gmBoard, hrBoard } from "../../src/home/board/tiles";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { createT } from "../../src/i18n/t";
 import { ItemPage } from "../../src/item/ItemPage";
 import { resolveItem } from "../../src/item/resolve";
 import { registry } from "../../src/kernel/registry";
 import { ALL_AREAS } from "../../src/nav/areas";
-import { areasFor, panelOf } from "../../src/nav/registry";
+import { areasFor, panelOf, routeOf, WORD, WORD_ICON }
+  from "../../src/nav/registry";
+import { commands } from "../../src/shell/commands";
+import { findMoney } from "../../src/ui/moneyScan";
 import { LETTERHEAD } from "../../src/pdf/letterhead";
 import { buildPdfBytes } from "../../src/pdf/engine/layout";
 import { paySub } from "../../src/tenant/salary";
@@ -39,7 +52,7 @@ import { enabled, areaOn, sectionOn, itemKindOn }
   from "../../src/tenant/modules";
 import { setTenantConfig, words } from "../../src/tenant/tenant";
 import { ToastProvider } from "../../src/ui/Toast";
-import { VIEWS } from "../../src/views";
+import { VIEWS, type ViewProps } from "../../src/views";
 import { pdfText } from "../helpers/pdf-text";
 
 /**
@@ -438,3 +451,182 @@ describe("the new modules say nothing a person could take as a legal claim",
       expect(found.map((f) => f.slice(here.length))).toEqual([]);
     });
   });
+
+describe("access, as the register says", () => {
+  const ctx = (role: Role) => ({ d: buildDemoData(),
+    s: { ...INITIAL, role }, time: null });
+  const status = (role: Role, kind: "agent-statement" | "regulated-role",
+    id: string): string => resolveItem(ctx(role), kind, id).status;
+
+  it("a commission statement is HR's and the General manager's only", () => {
+    use("najma");
+    for (const [role, want] of [["hr", "ok"], ["gm", "ok"],
+      ["manager", "denied"], ["employee", "denied"], ["it", "denied"]] as
+      const) {
+      expect([role, status(role, "agent-statement", "ag-001")])
+        .toEqual([role, want]);
+    }
+  });
+
+  it("a role record: HR, the GM and its holder; nobody else", () => {
+    use("najma");
+    const d = buildDemoData();
+    const holder = (id: string): string => {
+      const m = resolveItem(ctx("hr"), "regulated-role", id);
+      if (m.status !== "ok") throw new Error("no record page");
+      expect(m.model.personId).toBeNull();
+      expect(m.model.pay).toBe(false);
+      return m.model.involves[0] ?? "";
+    };
+    // The employee seat holds the internal audit role in the demo.
+    expect(holder("head-of-internal-audit"))
+      .toBe(personFor(d, "employee"));
+    expect(status("employee", "regulated-role", "head-of-internal-audit"))
+      .toBe("ok");
+    for (const role of ["employee", "manager", "it"] as const) {
+      expect([role, status(role, "regulated-role", "head-of-risk")])
+        .toEqual([role, "denied"]);
+    }
+    expect(status("manager", "regulated-role", "head-of-internal-audit"))
+      .toBe("denied");
+    expect(status("it", "regulated-role", "head-of-internal-audit"))
+      .toBe("denied");
+    for (const role of ["hr", "gm"] as const) {
+      expect(status(role, "regulated-role", "head-of-risk")).toBe("ok");
+    }
+  });
+});
+
+describe("the Company status board (the read-only seat)", () => {
+  it("never gets the insurer's tiles, whatever the tenant", () => {
+    const d = buildDemoData();
+    const gm = { ...INITIAL, role: "gm" as const };
+    for (const id of TENANTS) {
+      use(id);
+      expect(companyBoard(d, gm).map((t) => t.id)).not.toContain("regulated");
+      expect(companyBoard(d, gm).map((t) => t.id))
+        .not.toContain("commissions");
+    }
+  });
+
+  it("the tiles link where the viewer can open", () => {
+    const d = buildDemoData();
+    use("najma");
+    for (const role of ["hr", "gm"] as const) {
+      const s = { ...INITIAL, role };
+      const board = role === "hr" ? hrBoard(d, s) : gmBoard(d, s);
+      for (const id of ["commissions", "regulated"]) {
+        expect([role, id, board.find((t) => t.id === id)?.href])
+          .toEqual([role, id, expect.stringMatching(
+            /^#\/(commissions|regulated-roles)\//)]);
+      }
+    }
+  });
+});
+
+describe("the command palette", () => {
+  const goIds = (role: Role): string[] => {
+    const state = { ...INITIAL, role, signedIn: true };
+    const data = buildDemoData();
+    const t = createT("en");
+    return commands({ data, state, dispatch: () => undefined, t,
+      lang: "en", arabicShown: false, toggleTheme: () => undefined,
+      toggleLang: () => undefined, switchRole: () => undefined,
+      areas: areasFor({ role, grants: [] }).map((a) => ({ id: a.id,
+        label: a.label.en, icon: WORD_ICON[a.section],
+        hint: t(WORD[a.section]), keywords: a.keywords ?? "",
+        route: routeOf(a, { data, state }) })),
+      peopleShown: true, payRunShown: true, timeOffShown: true,
+      run: { canDecide: false } as never, month: "October" })
+      .map((c) => c.id).filter((i) => i.startsWith("go:"));
+  };
+
+  it("offers the insurer's pages only to the insurer", () => {
+    use("zarqan");
+    expect(goIds("hr").filter((i) => /commissions|regroles/.test(i)))
+      .toEqual([]);
+    use("najma");
+    expect(goIds("hr")).toEqual(expect.arrayContaining([
+      "go:commissions.statements", "go:commissions.clawbacks",
+      "go:regroles.register"]));
+    expect(goIds("employee").filter((i) => /commissions|regroles/.test(i)))
+      .toEqual([]);
+  });
+});
+
+describe("the insurer's screens with amounts hidden", () => {
+  function Hide() {
+    const { dispatch } = useDemo();
+    useEffect(() => { dispatch({ type: "toggle-amounts" }); }, [dispatch]);
+    return null;
+  }
+  const view = (section: string, rest: string[]) => {
+    const V = VIEWS[section as never] as ComponentType<ViewProps>;
+    return <V rest={rest} />;
+  };
+  const screens: [string, () => ReactElement][] = [
+    ["list", () => view("commissions", ["statements"])],
+    ["clawbacks", () => view("commissions", ["clawbacks"])],
+    ["report", () => view("commissions", ["report"])],
+    ["statement", () => <ItemPage rest={["agent-statement", "ag-003"]} />],
+    ["roles", () => view("regulated-roles", ["register"])],
+  ];
+
+  it("control: with amounts shown the list does hold figures", async () => {
+    use("najma");
+    const { container } = render(<LocaleProvider>
+      <DemoProvider source={buildDemoSource()}><ToastProvider>
+        {view("commissions", ["statements"])}</ToastProvider>
+      </DemoProvider></LocaleProvider>);
+    await screen.findAllByRole("heading");
+    expect(findMoney(container.textContent ?? "").length).toBeGreaterThan(0);
+  });
+
+  for (const [name, el] of screens) {
+    it(`${name}: no figure in text or attributes`, async () => {
+      use("najma");
+      const { container } = render(<LocaleProvider>
+        <DemoProvider source={buildDemoSource()}><ToastProvider>
+          <Hide />{el()}</ToastProvider></DemoProvider></LocaleProvider>);
+      await screen.findAllByRole("heading");
+      await new Promise((r) => setTimeout(r, 50));
+      const seen = [container.textContent ?? "",
+        ...[...container.querySelectorAll("*")].flatMap((n) =>
+          ["aria-label", "title"].map((a) => n.getAttribute(a) ?? ""))];
+      expect(seen.flatMap((t) => findMoney(t))).toEqual([]);
+    });
+  }
+});
+
+describe("the insurer's own actions never move the bank's figures", () => {
+  it("reduce real steps, then read the headline and the waiting count", () => {
+    use("najma");
+    const steps: Action[] = [
+      { type: "agentcom-prepare", month: "2026-10",
+        prepared: { by: "emp-028", role: "hr", on: "2026-10-27" } },
+      { type: "agentcom-decide", month: "2026-10",
+        decision: { by: "emp-001", role: "gm", on: "2026-10-28",
+          verdict: "signed" } },
+      { type: "agentcom-book", month: "2026-10",
+        booked: { by: "emp-028", role: "hr", on: "2026-10-29" } },
+      { type: "regrole-signoff", roleId: "head-of-risk",
+        signoff: { by: "emp-001", role: "gm", on: "2026-10-28" } },
+    ];
+    let s: DemoState = { ...INITIAL, role: "hr" };
+    for (const a of steps) s = reduce(s, a);
+    expect(s.agentMonths["2026-10"]?.booked).not.toBeNull();
+    expect(s.regRoleSignoffs["head-of-risk"]).toBeDefined();
+    const d = buildDemoData();
+    expect(waitingCount(d, s)).toBe(4);
+    const h = d.headline();
+    expect([h.netTotalFils, h.grossTotalFils, h.sifTotalFils,
+      h.heldNetFils]).toEqual([93373094n, 93868094n, 90843094n, 2530000n]);
+    // A step taken twice, or out of order, changes nothing.
+    expect(reduce(s, steps[2]!)).toBe(s);
+    expect(reduce(INITIAL, { type: "agentcom-book", month: "2026-10",
+      booked: { by: "x", role: "hr", on: "2026-10-29" } })).toBe(INITIAL);
+    // And the bank tenant reads the same numbers again.
+    use("zarqan");
+    expect(buildDemoData().headline().netTotalFils).toBe(93373094n);
+  });
+});
