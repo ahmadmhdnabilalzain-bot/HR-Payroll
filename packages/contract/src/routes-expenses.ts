@@ -62,7 +62,8 @@ const APPROVALS: readonly RouteDef[] = [
     path: "/v1/approval-chains", response: ApprovalChainList }),
   ten(OWNER, { id: "putApprovalChain", method: "PUT",
     path: "/v1/approval-chains/{subjectType}", params: SubjectTypeParams,
-    body: ApprovalChainUpdate, response: ApprovalChain, mfa: true }),
+    body: ApprovalChainUpdate, response: ApprovalChain,
+    mfa: true, recentMfa: true }),
 ];
 
 const RECEIPTS: readonly RouteDef[] = [

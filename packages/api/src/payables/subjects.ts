@@ -4,6 +4,7 @@ import type { SubjectHandler } from "../approvals/subjects";
 import type { Db } from "../db/db";
 import { toMoney } from "../db/money";
 import type { ReqCtx } from "../http/context";
+import { stepUpOf } from "../auth/step-up";
 import { ApiError } from "../http/errors";
 import { asApi } from "../ledger/api-errors";
 import { subjectEntity } from "../ledger/grant-holders";
@@ -16,7 +17,7 @@ import { decideBankChange, loadChange, loadSupplier } from "./suppliers";
 async function principalOf(ctx: ReqCtx, entityId: string)
   : Promise<Principal> {
   return loadPrincipal(ctx.tx, { companyId: ctx.tenant!.companyId,
-    entityId, userId: ctx.user!.id, mfa: ctx.session?.mfa === true,
+    entityId, userId: ctx.user!.id, ...stepUpOf(ctx),
     now: ctx.deps.now().toISOString() });
 }
 

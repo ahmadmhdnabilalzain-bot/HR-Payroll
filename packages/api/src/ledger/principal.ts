@@ -14,6 +14,8 @@ export interface Principal {
   entityId: string;
   userId: string;
   mfa: boolean;
+  /** The session passed a code check, but not recently enough. */
+  mfaStale?: boolean;
   grants: ReadonlySet<FinanceGrant>;
   isOwner: boolean;
   /** The company's pinned posting worker (`finance_posting_workers`). */
@@ -26,6 +28,8 @@ export interface PrincipalInput {
   userId: string;
   /** Does this session carry a step-up (MFA) check? */
   mfa: boolean;
+  /** The session passed a code check, but not recently enough. */
+  mfaStale?: boolean;
   /** The application clock, ISO 8601. */
   now: string;
 }
@@ -44,7 +48,8 @@ export async function loadPrincipal(tx: Db, i: PrincipalInput)
        AND status = 'active' AND expires_at > $4`,
     [i.companyId, i.entityId, i.userId, i.now]);
   return { companyId: i.companyId, entityId: i.entityId, userId: i.userId,
-    mfa: i.mfa, grants: new Set(rows.map((r) => r.grant_name)),
+    mfa: i.mfa, mfaStale: i.mfaStale === true,
+    grants: new Set(rows.map((r) => r.grant_name)),
     isOwner: who?.role === "owner",
     // Only the company's pinned posting worker (1806), never another
     // service user: an API key's user is not the worker.
@@ -66,6 +71,10 @@ export function assertGrant(p: Principal, grant: FinanceGrant): void {
  * its MFA_REQUIRED response.
  */
 export function assertStepUp(p: Principal): void {
+  if (!p.mfa && p.mfaStale === true) {
+    throw new CodedError("MFA_RECENT_REQUIRED",
+      "This needs a recent authenticator code");
+  }
   if (!p.mfa) {
     throw new CodedError("MFA_REQUIRED",
       "This needs a step-up (MFA) session");

@@ -8,6 +8,7 @@ import { appendAudit } from "../audit/audit";
 import { emitEvent } from "../channels/events";
 import { eventCtx } from "../channels/notify";
 import type { ReqCtx } from "../http/context";
+import { stepUpOf } from "../auth/step-up";
 import { ApiError } from "../http/errors";
 import {
   handlerFor,
@@ -144,9 +145,12 @@ export async function decide(ctx: ReqCtx<ApprovalDecision>,
   const r = await loadRequest(ctx.tx, c, approvalId, true);
   const steps = await loadSteps(ctx.tx, c, r.id);
   await checkVisible(ctx, handlers, r, steps);
-  if (registrationFor(r.subject_type).mfaToDecide &&
-    ctx.session?.mfa !== true) {
-    throw new ApiError("MFA_REQUIRED");
+  if (registrationFor(r.subject_type).mfaToDecide) {
+    const step = stepUpOf(ctx);
+    if (!step.mfa) {
+      throw new ApiError(step.mfaStale ? "MFA_RECENT_REQUIRED"
+        : "MFA_REQUIRED");
+    }
   }
   if (r.status !== "pending") throw new ApiError("APPROVAL_NOT_PENDING");
   if (ctx.body.stepOrder !== r.current_step) {

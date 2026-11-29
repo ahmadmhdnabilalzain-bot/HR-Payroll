@@ -19,11 +19,12 @@ export interface StateRow {
 }
 
 /**
- * SSO starts per minute across the service (review M9; a product
- * default: the public start route has no caller identity, so a
- * per-address limit belongs in the gateway).
+ * SSO starts per minute across the service: a high safety valve (a
+ * product default nobody ruled on). The limit that binds one caller is
+ * per address (`gateIp`, gate "sso-start"), so one address can no
+ * longer use the whole valve up and switch SSO off for everyone.
  */
-export const SSO_STARTS_PER_MINUTE = 300;
+export const SSO_STARTS_PER_MINUTE = 1000;
 
 async function startsLastMinute(tx: Db, now: Date): Promise<number> {
   // A state expires STATE_MS after it was made.

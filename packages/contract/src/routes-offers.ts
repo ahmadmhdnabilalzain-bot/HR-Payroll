@@ -21,7 +21,7 @@ export const OFFER_ROUTES: readonly RouteDef[] = [
     ...one, response: Offer }),
   ten(OWNER, { id: "decideOffer", method: "POST",
     path: "/v1/offers/{id}/decision", ...one, body: Decision,
-    response: Offer, mfa: true }),
+    response: Offer, mfa: true, recentMfa: true }),
   ten(PAYROLL, { id: "recordOfferResponse", method: "POST",
     path: "/v1/offers/{id}/response", ...one, body: OfferResponse,
     response: Offer }),

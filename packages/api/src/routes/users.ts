@@ -9,6 +9,7 @@ import { insertMembership, insertUser, userByEmail } from
   "../auth/accounts";
 import { signedIn, verifyCredentials } from "../auth/login";
 import { hashPassword } from "../auth/password";
+import { assertPasswordAllowed } from "../auth/password-policy";
 import { gateIp } from "../http/auth-throttle";
 import { newSecret, tokenHash } from "../auth/session";
 import type { Db } from "../db/db";
@@ -129,6 +130,8 @@ async function userFor(tx: Db, ctx: ReqCtx<AcceptInviteRequest>,
     if (existing.id !== verifiedId) throw new ApiError("INVALID_CREDENTIALS");
     return existing.id;
   }
+  assertPasswordAllowed(body.password, { email,
+    displayName: body.displayName });
   const id = deps.newId();
   await insertUser(tx, { id, email, displayName: body.displayName,
     passwordHash: await hashPassword(body.password, deps.passwordCost,

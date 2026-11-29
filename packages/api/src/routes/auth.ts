@@ -20,6 +20,7 @@ import {
   totpAttempt,
 } from "../auth/login";
 import { hashPassword } from "../auth/password";
+import { assertPasswordAllowed } from "../auth/password-policy";
 import { gateIp } from "../http/auth-throttle";
 import {
   expireSession,
@@ -77,6 +78,8 @@ async function signup(ctx: ReqCtx<SignupRequest>) {
   // with no reason, as if the route were not there.
   if (deps.signupEnabled !== true) throw new ApiError("NOT_FOUND");
   await gateIp(ctx.enter, deps, ctx.clientIp, "signup");
+  assertPasswordAllowed(ctx.body.password, { email: ctx.body.email,
+    displayName: ctx.body.displayName });
   const ids = { companyId: deps.newId(), userId: deps.newId() };
   const hash = await hashPassword(ctx.body.password, deps.passwordCost,
     deps.randomBytes(16));

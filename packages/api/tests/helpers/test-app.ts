@@ -7,6 +7,7 @@ import type { SubjectHandler } from "../../src/approvals/subjects";
 import type { Db } from "../../src/db/db";
 import { financeGrantHolders } from "../../src/ledger/grant-holders";
 import type { AppDeps } from "../../src/deps";
+import type { RequestLimits } from "../../src/http/request-limits";
 import {
   notConfiguredAccess,
   type AccessPort,
@@ -51,7 +52,16 @@ export const TEST_AUTH_LIMITS: AuthLimits = { ...PRODUCTION_AUTH_LIMITS,
   perIpPerMinute: 1_000_000, perIpFailures: 1_000_000,
   signupPerIpPerHour: 1_000_000 };
 
+/** The production classes, with limits no suite reaches. */
+export const TEST_REQUEST_LIMITS: RequestLimits = {
+  read: { name: "req-read", perUser: 1e9, perCompany: 1e9 },
+  write: { name: "req-write", perUser: 1e9, perCompany: 1e9 },
+  heavy: { name: "req-heavy", perUser: 1e9, perCompany: 1e9 },
+};
+
 export interface AppOpts {
+  /** Per-user and per-company request limits (default: unreachable). */
+  requestLimits?: Partial<RequestLimits>;
   /** Sign-in throttling (default: no address limits). */
   authLimits?: Partial<AuthLimits>;
   /** Trusted proxies: read X-Forwarded-For (default 0: ignored). */
@@ -112,6 +122,7 @@ export async function makeApp(opts: AppOpts = {}) {
     channels: fakes.ports,
     pdf: opts.pdf ?? textPdfRenderer(),
     authLimits: { ...TEST_AUTH_LIMITS, ...opts.authLimits },
+    requestLimits: { ...TEST_REQUEST_LIMITS, ...opts.requestLimits },
     trustProxyHops: opts.trustProxyHops ?? 0,
     signupEnabled: opts.signupEnabled ?? true,
     mfaRecentMinutes: opts.mfaRecentMinutes ?? 10 * 365 * 24 * 60,

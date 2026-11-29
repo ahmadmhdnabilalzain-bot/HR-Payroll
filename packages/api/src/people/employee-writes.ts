@@ -25,6 +25,28 @@ const COLUMN: Record<keyof EmployeeCreate, [string, boolean]> = {
   emiratesIdNumber: ["emirates_id_enc", true],
 };
 
+/**
+ * Fields an integration key may not change on an existing person: they
+ * decide who the person is to the authorities (ids), who manages them,
+ * which address they sign in with, and whether they have left. A
+ * signed-in person changes them (LEDGER 24br).
+ */
+export const KEY_PROTECTED_FIELDS: readonly (keyof EmployeeCreate)[] = [
+  "lastWorkingDate", "labourPersonId", "emiratesIdNumber", "managerId",
+  "email",
+];
+
+/** Refuses a key caller's update that names a protected field. */
+export function checkKeyMayWrite(e: EmployeeWrite,
+  apiScopes: readonly string[] | undefined): void {
+  if (apiScopes === undefined) return;
+  const named = KEY_PROTECTED_FIELDS.filter((k) => e[k] !== undefined);
+  if (named.length > 0) {
+    throw new ApiError("KEY_FIELD_NOT_ALLOWED", undefined,
+      { fields: named.map(String) });
+  }
+}
+
 async function exists(tx: Db, table: string, companyId: string,
   id: string): Promise<boolean> {
   const rows = await tx.query(

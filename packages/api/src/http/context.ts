@@ -4,6 +4,7 @@ import {
   authenticate,
   checkMfa,
   checkRole,
+  checkSecondStep,
   resolveTenant,
   type Authed,
   type Tenant,
@@ -16,6 +17,8 @@ import { checkSsoEnforced } from "../sso/settings";
 import { contentDisposition, nameForType } from "../files/names";
 import type { LetterPage } from "../pdf/renderer";
 import { routeBodyLimit } from "./body-limit";
+import { rateLimit } from "./rate-limit";
+import { limitClassOf, requestLimitsOf } from "./request-limits";
 import { clientIpOf } from "./client-ip";
 import { ApiError, asError } from "./errors";
 import { validate, type Validated } from "./validate";
@@ -273,6 +276,7 @@ async function run(c: Context<Env>, def: RouteDef, deps: AppDeps,
   }
   const auth = await authenticate(deps, c.req.header("authorization"));
   c.set("userId", auth.user.id);
+  checkSecondStep(def, auth);
   if (def.auth === "user") {
     await readBodyFirst(c, def);
     return withTenant(deps.db, { companyId: null, userId: auth.user.id },
@@ -296,17 +300,24 @@ async function inTenant(c: Context<Env>, def: RouteDef, deps: AppDeps,
   auth: Authed, handler: Handler, gate?: Gate): Promise<unknown> {
   const companyId = resolveCompanyHeader(c.req.header("x-company-id"));
   await readBodyFirst(c, def);
-  if (gate !== undefined) {
-    const refusal = await withTenant(deps.db, { companyId,
-      userId: auth.user.id }, async (tx) => {
-      const tenant = await resolveTenant(tx, auth, companyId);
-      checkRole(def, tenant);
-      checkMfa(def, auth, deps.now(), deps.mfaRecentMinutes);
-      const { db: _db, ...handlerDeps } = deps;
-      return gate(tx, handlerDeps, { companyId, userId: auth.user.id });
-    });
-    if (refusal !== null) throw refusal;
-  }
+  // The default request limit, then the route's own gate if it has
+  // one. Membership and role are checked first, so a stranger's
+  // company id never has a count written under it. Its own short
+  // transaction commits whatever the request does next.
+  const refusal = await withTenant(deps.db, { companyId,
+    userId: auth.user.id }, async (tx) => {
+    const tenant = await resolveTenant(tx, auth, companyId);
+    checkRole(def, tenant);
+    checkMfa(def, auth, deps.now(), deps.mfaRecentMinutes);
+    const { db: _db, ...handlerDeps } = deps;
+    const who = { companyId, userId: auth.user.id };
+    const cls = limitClassOf(def, c.req.query("format") === "csv");
+    const over = await rateLimit(tx, handlerDeps, companyId, auth.user.id,
+      requestLimitsOf(handlerDeps)[cls]);
+    if (over !== null || gate === undefined) return over;
+    return gate(tx, handlerDeps, who);
+  });
+  if (refusal !== null) throw refusal;
   let v: Validated | null = null;
   const step = (fn: (ctx: ReqCtx) => Promise<unknown>) =>
     withTenant(deps.db, { companyId, userId: auth.user.id }, async (tx) => {

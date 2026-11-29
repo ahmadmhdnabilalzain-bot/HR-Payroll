@@ -50,7 +50,7 @@ const SIF_AND_AUDIT: readonly RouteDef[] = [
     path: "/v1/sif-files/{id}", ...one, response: SifFile }),
   ten(PAYROLL, { id: "downloadSifFile", method: "GET",
     path: "/v1/sif-files/{id}/download", ...one, response: SifText,
-    contentType: "text/plain", mfa: true }),
+    contentType: "text/plain", mfa: true, recentMfa: true }),
   // The same file under the neutral name, for a tenant whose route is
   // `excluded` (the names above answer 404 for that tenant).
   ten(PAYROLL, { id: "generateSalaryFile", method: "POST",
@@ -60,7 +60,8 @@ const SIF_AND_AUDIT: readonly RouteDef[] = [
     path: "/v1/salary-files/{id}", ...one, response: SalaryFile }),
   ten(PAYROLL, { id: "downloadSalaryFile", method: "GET",
     path: "/v1/salary-files/{id}/download", ...one,
-    response: SalaryText, contentType: "text/plain", mfa: true }),
+    response: SalaryText, contentType: "text/plain", mfa: true,
+    recentMfa: true }),
   ten(PAYROLL, { id: "listAuditEvents", method: "GET",
     path: "/v1/audit-events", query: AuditEventQuery,
     response: AuditEventPage }),

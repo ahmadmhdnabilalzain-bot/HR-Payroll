@@ -24,6 +24,15 @@ export const errors = {
     "first.",
   SOD_VIOLATION: "You cannot sign off something you created. Another " +
     "person must sign it off.",
+  MFA_RESET_NOT_ALLOWED: "The authenticator for this account cannot be " +
+    "reset here. The person can use a recovery code instead.",
+  PASSWORD_REJECTED: "Choose a different password. It must be at least " +
+    "12 characters, not a common password, and not based on your name " +
+    "or email.",
+  RESET_TOKEN_INVALID: "This reset link is not valid or has expired. " +
+    "Ask for a new one.",
+  KEY_FIELD_NOT_ALLOWED: "An integration key cannot change this field. A " +
+    "person must change it.",
   NOT_FOUND: "This item was not found. It may have been removed.",
   EMAIL_TAKEN: "This email already has an account.",
   ALREADY_MEMBER: "This person is already a member of the company.",

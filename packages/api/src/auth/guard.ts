@@ -59,6 +59,34 @@ export async function resolveTenant(
   return { companyId, role: m.role, employeeId: m.employee_id };
 }
 
+/**
+ * A signed-in person who has an authenticator set up but has not
+ * passed a code check on this session (a password-only sign-in, or an
+ * SSO or invite sign-in without a code). Such a session is limited: it
+ * may only reach the routes in `PENDING_SECOND_STEP_ROUTES`. The rule
+ * is server-side and the same for every way a session is made.
+ */
+export function secondStepPending(auth: Authed): boolean {
+  return auth.user.mfa_enrolled === true && !auth.session.mfa;
+}
+
+/**
+ * The signed-in (non-company) routes a limited session may call: end
+ * the session, read who it is, and complete the second step. Every
+ * company route, and every other signed-in route, is refused until the
+ * second step is done.
+ */
+export const PENDING_SECOND_STEP_ROUTES: ReadonlySet<string> = new Set([
+  "logout", "getMe", "stepUpMfa", "recoverMfa",
+]);
+
+/** Refuses a limited session on a route that is not on the list. */
+export function checkSecondStep(def: RouteDef, auth: Authed): void {
+  if (!secondStepPending(auth)) return;
+  if (def.auth === "user" && PENDING_SECOND_STEP_ROUTES.has(def.id)) return;
+  throw new ApiError("MFA_REQUIRED");
+}
+
 export function checkRole(def: RouteDef, tenant: Tenant): void {
   if (!def.roles.includes(tenant.role)) throw new ApiError("FORBIDDEN");
 }
@@ -72,6 +100,20 @@ export function checkMfa(def: RouteDef, auth: Authed, now: Date,
   }
   if (!def.recentMfa) return;
   checkRecentMfa(auth, now, recentMinutes);
+}
+
+/**
+ * True when the session passed a code check no more than
+ * `recentMinutes` ago. For handlers that decide for themselves whether
+ * a step needs a fresh code (the finance step-ups, approval decisions).
+ */
+export function hasRecentMfa(session: { mfa: boolean;
+  mfaAt?: string | null } | null, now: Date,
+recentMinutes: number = DEFAULT_MFA_RECENT_MINUTES): boolean {
+  if (session === null || !session.mfa) return false;
+  const at = session.mfaAt === undefined || session.mfaAt === null
+    ? NaN : Date.parse(session.mfaAt);
+  return now.getTime() - at <= recentMinutes * 60_000;
 }
 
 /**

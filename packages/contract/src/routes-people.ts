@@ -38,7 +38,7 @@ export const PEOPLE_ROUTES: readonly RouteDef[] = [
     response: EmployeeView, mfa: true, recentMfa: true }),
   ten(PAYROLL, { id: "getEmployeeBank", method: "GET",
     path: "/v1/employees/{id}/bank", ...one, response: BankDetails,
-    mfa: true }),
+    mfa: true, recentMfa: true }),
   ten(ALL_ROLES, { id: "listDepartments", method: "GET",
     path: "/v1/departments", response: DepartmentList }),
   ten(PAYROLL, { id: "createDepartment", method: "POST",
