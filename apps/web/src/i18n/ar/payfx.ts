@@ -18,8 +18,7 @@ export const payfx: ArOf<typeof en> = {
   nextNetAfter: "صافي الراتب في {month} مع هذه البنود",
   nextPaid: "مدفوع إضافةً",
   nextTaken: "مخصوم من الراتب",
-  nextDeferred: "{amount} يؤجَّل إلى شهر لاحق: حدود الخصم تسمح بجزء فقط " +
-    "الآن.",
+  nextDeferred: "حدود الخصم تسمح بجزء فقط الآن. المؤجَّل إلى شهر لاحق:",
   nextNotPaid: "غير مدفوع في دورة {month}: غادر قبلها. يُسوّى مع " +
     "التسوية النهائية.",
   nextSlipTitle: "الدورة القادمة حتى الآن",
@@ -36,6 +35,8 @@ export const payfx: ArOf<typeof en> = {
   kindAdvance: "سلفة على الراتب",
   kindCorrection: "تصحيح راتب",
   kindBonus: "دورة مكافأة",
+  kindRevision: "مراجعة الراتب",
+  kindSettlement: "التسوية النهائية",
   bonusSend: "إرسال للتوقيع",
   bonusSignOff: "توقيع",
   bonusDecline: "رفض",

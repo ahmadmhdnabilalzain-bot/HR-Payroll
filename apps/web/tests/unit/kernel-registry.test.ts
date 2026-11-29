@@ -70,6 +70,9 @@ const ADDED = {
     "regrole-signoff", "regrole-unsign", "agentcom-setting",
     "agentcom-setting-undo", "regrole-list", "regrole-list-undo",
     "labour-log", "labour-unlog"],
+  /** Audit lines written for actions that had none (24ap). */
+  audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
+    "fine-undo"],
   stateKeys: ["agentMonths", "regRoleSignoffs", "agentSettings",
     "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour"],
   slices: 3,
@@ -173,19 +176,20 @@ describe("the registry equals today's lists", () => {
     // old fallback (`appr-` prefix) sent to it; they write nothing.
     const extra = [...all].filter((c) => !today.auditCases.includes(c));
     expect(extra.every((c) => c.startsWith("appr-") ||
-      ADDED.reducers.includes(c))).toBe(true);
+      ADDED.reducers.includes(c) || ADDED.audits.includes(c)))
+      .toBe(true);
   });
 
   it("inbox: same providers, same order", () => {
     const r = registry();
     expect(r.notes().filter((n) => n.place === "main").map((n) => n.id))
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
-        "tasks-swap", "appraisal", "fleet", "recruiting", "okr"]);
+        "tasks-swap", "appraisal", "fleet", "recruiting", "okr", "pay"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
-      .toEqual(["hiring", "asks", "recruiting"]);
+      .toEqual(["hiring", "asks", "recruiting", "pay"]);
   });
 
   it("demo-data exports: the barrel is frozen", () => {

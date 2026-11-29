@@ -1,3 +1,4 @@
+import { fils } from "@payroll/engine";
 import { adHocSubject } from "../docs/href";
 import { OpenDocument } from "../docs/OpenDocument";
 import { switchLabel } from "../demo/sign-in";
@@ -17,6 +18,7 @@ import {
   RecordTabs,
   RowDecision,
 } from "../ui/templates";
+import { askHref, askRows, type AskRow } from "../asks/model";
 import { dayMonth, whoIs } from "./derive";
 import { usePay } from "./load";
 import { NotFound, Status, type Tone } from "./parts";
@@ -69,27 +71,53 @@ function ClaimActions(p: { x: ExpenseView }) {
   );
 }
 
+type Row = ExpenseView & { ask: AskRow | null };
+
+/** A claim sent in this session, as a row of the list (24ap). */
+function sessionRow(a: AskRow, name: string): Row {
+  return { id: a.id, employeeId: a.employeeId, name,
+    title: a.claim?.kind ?? a.name, date: a.claim?.date ?? a.sentOn,
+    amount: a.claim?.amount ?? fils(0n), vat: fils(0n),
+    receipt: "", settled: true, ask: a };
+}
+
+function RowStatus(p: { x: Row }) {
+  const a = p.x.ask;
+  if (a === null) return <ClaimStatus x={p.x} />;
+  const st = a.progress.state;
+  return <Status tone={st === "ready" ? "done" : st === "waiting"
+    ? "check" : "neutral"}>{st === "ready"
+      ? "Signed off, repaid with the next pay run" : a.statusText}</Status>;
+}
+
 /** R23: expense claims (earlier ones keep their one decision on Home). */
 export function Expenses() {
   const pay = usePay();
+  const { data, state } = useDemo();
+  const sent: Row[] = askRows(state).filter((a) => a.type === "expense" &&
+    a.claim !== undefined && a.progress.state !== "withdrawn")
+    .map((a) => sessionRow(a, data.employee(a.employeeId).name.en));
+  const rows: Row[] = [...sent, ...pay.expenses.map((x) =>
+    ({ ...x, ask: null }))];
   return (
     <FilterList title="Expense claims"
       lede={"Claims with their receipts. New claims go to the line " +
         "manager, then HR, then the General manager above the limit (see " +
         "Setup, Who signs what); each step shows in the signer's To do. " +
         "An agreed claim is repaid with the next pay run."}
-      rows={pay.expenses} rowKey={(x) => x.id}
+      rows={rows} rowKey={(x) => x.id}
       searchText={(x) => `${x.name} ${x.title}`}
-      rowHref={(x) => hrefOf("pay-run", "expenses", x.id)}
+      rowHref={(x) => x.ask === null ? hrefOf("pay-run", "expenses", x.id)
+        : askHref(data, state, x.ask)}
       avatar={(x) => ({ id: x.employeeId, name: x.name })}
-      rowActions={(x) => <ClaimActions x={x} />}
+      rowActions={(x) => x.ask === null ? <ClaimActions x={x} /> : null}
       columns={[
         { key: "who", label: "Person", render: (x) => x.name },
         { key: "what", label: "Claim", render: (x) => x.title },
         { key: "on", label: "Date", render: (x) => x.date },
         { key: "amt", label: "Amount", end: true, render: (x) =>
           <Money value={x.amount} size="sm" /> },
-        { key: "st", label: "Status", render: (x) => <ClaimStatus x={x} /> },
+        { key: "st", label: "Status", render: (x) => <RowStatus x={x} /> },
       ]}
       empty="No expense claims. A claim appears here once it is sent." />
   );

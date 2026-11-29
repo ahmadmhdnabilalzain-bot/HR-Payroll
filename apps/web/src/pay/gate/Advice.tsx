@@ -45,9 +45,11 @@ export function Advice() {
       note={[`Each line is the ${salaryFile()}'s own line, so the total ` +
         "is the file's.", out.length === 0 ? "" : `${formatList(out, lang)} ` +
         `${out.length === 1 ? "is" : "are"} not in the file: no IBAN ` +
-        "that passes its check yet.", heldCount === 0 ? "" : `${formatList(onHold, lang)} ` +
+        "that passes its check yet.",
+      heldCount === 0 ? "" : `${formatList(onHold, lang)} ` +
         `${heldCount === 1 ? "is" : "are"} on hold by choice and not in ` +
-        `the ${salaryFile()}; release the hold to pay.`, `${PayrollBank()} checks the file again on upload.`]
+        `the ${salaryFile()}; release the hold to pay.`,
+      `${PayrollBank()} checks the file again on upload.`]
         .filter((x) => x !== "").join(" ")} />
   );
 }

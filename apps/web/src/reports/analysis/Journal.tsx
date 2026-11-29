@@ -1,5 +1,6 @@
 import { use, useMemo } from "react";
 import { hrefOf } from "../../demo/route";
+import { NextJournal } from "../../payfx/NextJournal";
 import { heldOutIds } from "../../payfx/hold";
 import { loadPayFx } from "../../payfx/load";
 import { useDemo } from "../../demo/state";
@@ -31,6 +32,7 @@ export function Journal() {
       ? m(l.amount) : ""]),
   ["Total", "", m(j.debits), m(j.credits)]];
   return (
+    <>
     <ReportPage title="Payroll journal"
       period={`${j.period}, a view for the finance team`}
       figure={{ label: j.balanced ? "Debits and credits balance, " +
@@ -51,5 +53,7 @@ export function Journal() {
           ?? hrefOf("reports", "summary");
       }}
       note={j.note} />
+    <NextJournal />
+    </>
   );
 }

@@ -16,8 +16,8 @@ export const payfx = {
   nextNetAfter: "Net pay in {month}, with these",
   nextPaid: "Paid on top",
   nextTaken: "Taken from pay",
-  nextDeferred: "{amount} waits for a later month: the deduction limits " +
-    "allow only part of it now.",
+  nextDeferred: "The deduction limits allow only part of it now. Waiting " +
+    "for a later month:",
   nextNotPaid: "Not paid in the {month} run: left before it. Settle it " +
     "with the final settlement.",
   nextSlipTitle: "Next run, so far",
@@ -34,6 +34,8 @@ export const payfx = {
   kindAdvance: "Salary advance",
   kindCorrection: "Pay correction",
   kindBonus: "Bonus run",
+  kindRevision: "Salary revision",
+  kindSettlement: "Final settlement",
   bonusSend: "Send for sign-off",
   bonusSignOff: "Sign off",
   bonusDecline: "Decline",

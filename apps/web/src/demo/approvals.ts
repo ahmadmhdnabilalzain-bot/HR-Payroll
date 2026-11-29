@@ -4,6 +4,14 @@ import { hrefOf } from "./route";
 import type { Action, DemoState, Role, Verdict } from "./state";
 import { accessApprovals } from "./access-chain";
 import { allApprovals, personFor } from "./time-off";
+import {
+  BONUS_AP,
+  bonusDecideAction,
+  bonusVerdict,
+  isPayApproval,
+  payApprovalHref,
+  payApprovals,
+} from "../payfx/decisions";
 
 /**
  * The one approvals source. Every surface that lists or counts what
@@ -14,7 +22,7 @@ import { allApprovals, personFor } from "./time-off";
  */
 export function approvalItems(d: DemoData, s: DemoState): Approval[] {
   return [...allApprovals(d, s), ...d.crewApprovals(),
-    ...accessApprovals(d, s)];
+    ...accessApprovals(d, s), ...payApprovals(d, s)];
 }
 
 /** The decision recorded for an item, from the store it lives in. */
@@ -22,6 +30,7 @@ export function verdictOf(s: DemoState, a: Approval): Verdict | undefined {
   // An access step is open until it is signed; the next step is a new
   // item for the next signer (access-chain.ts).
   if (a.kind === "access") return undefined;
+  if (a.id.startsWith(BONUS_AP)) return bonusVerdict(s, a.id);
   if (a.kind === "overtime") {
     const t = s.timeDecided[a.id];
     return t === undefined ? undefined
@@ -39,6 +48,9 @@ export function mayDecide(d: DemoData, role: Role, a: Approval): boolean {
 /** The store action that records a decision (and the one to undo). */
 export function decideAction(d: DemoData, role: Role, a: Approval,
   verdict: Verdict): Action {
+  if (a.id.startsWith(BONUS_AP)) {
+    return bonusDecideAction(d, role, a.id, verdict);
+  }
   if (a.kind === "access") {
     return { type: "req-chain-step", id: a.id, step: { status: verdict ===
       "approve" ? "signed" : "declined", by: personFor(d, role), role,
@@ -50,6 +62,9 @@ export function decideAction(d: DemoData, role: Role, a: Approval,
 }
 
 export function undoAction(a: Approval): Action {
+  if (a.id.startsWith(BONUS_AP)) {
+    return { type: "bonus-undecide", id: a.id.slice(BONUS_AP.length) };
+  }
   if (a.kind === "access") return { type: "req-chain-undo", id: a.id };
   return a.kind === "overtime" ? { type: "time-undo", id: a.id }
     : { type: "undecide", id: a.id };
@@ -106,6 +121,7 @@ export const waitingCount = (d: DemoData, s: DemoState): number =>
  */
 export function approvalHref(a: Pick<Approval, "id" | "kind" |
   "subjectId">): string {
+  if (isPayApproval(a.id)) return payApprovalHref(a.subjectId);
   switch (a.kind) {
     case "pay-run": return hrefOf("pay-run", "approve");
     case "leave": return hrefOf("time-off");

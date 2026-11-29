@@ -187,6 +187,15 @@ export function nextRunOf(c: DemoCompany, items: readonly FxItem[])
     const e = c.employees.find((x) => x.id === id)!;
     const mine = items.filter((i) => i.employeeId === id);
     const paid = employedIn(e, when.year, when.month);
+    if (!paid) {
+      // Not on the next run (a leaver): the engine refuses a payslip
+      // for a month after the last day, so nothing is worked out.
+      const z = fils(0n);
+      return { employeeId: id, baseGross: z, baseNet: z, gross: z,
+        deductions: z, net: z, paid, lines: mine.map((i): NextLine => ({
+          itemId: i.id, kind: i.kind, label: i.label, amount: i.amount,
+          requested: i.amount, deferred: z })) };
+    }
     const input = payslipInput(e, when);
     const before = slipOf(e, input);
     const asked: DeductionRequest[] = mine.filter((i) =>
@@ -228,27 +237,4 @@ export function nextRunOf(c: DemoCompany, items: readonly FxItem[])
       l.amount > 0n).map((l) => l.amount)),
     taken: sum(paying.flatMap((p) => p.lines).filter((l) =>
       l.amount < 0n).map((l) => -l.amount)) };
-}
-
-/** The next run's journal view: both sides, always equal. */
-export function nextJournal(n: NextRun, items: readonly FxItem[]) {
-  const paying = new Set(n.people.filter((p) => p.paid)
-    .map((p) => p.employeeId));
-  const pay = (k: FxItem["kind"]): Fils => sum(items.filter((i) =>
-    i.kind === k && paying.has(i.employeeId)).map((i) => i.amount));
-  const debits: { account: string; amount: Fils }[] = [
-    { account: "Salary cost: Expense repayments", amount: pay("claim") },
-    { account: "Salary cost: Pay corrections", amount: pay("correction") },
-    { account: "Salary cost: Bonus", amount: pay("bonus") },
-    { account: "Net pay not paid out, taken from pay", amount: n.taken },
-  ].filter((l) => l.amount !== 0n);
-  const credits: { account: string; amount: Fils }[] = [
-    { account: "Net pay to the salary file", amount: n.payments },
-    { account: "Taken from pay: loans, advances and fines",
-      amount: n.taken },
-  ].filter((l) => l.amount !== 0n);
-  const dr = sum(debits.map((l) => l.amount));
-  const cr = sum(credits.map((l) => l.amount));
-  return { month: n.month, debits, credits, total: dr,
-    balanced: dr === cr };
 }

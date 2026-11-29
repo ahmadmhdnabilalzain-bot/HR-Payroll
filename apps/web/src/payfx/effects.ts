@@ -3,6 +3,7 @@ import { askRows } from "../asks/model";
 import { bonusStatus } from "../demo/bonus-state";
 import { hrefOf } from "../demo/route";
 import type { DemoState } from "../demo/state";
+import type { NextRun } from "./engine";
 
 /**
  * What the people at the desk have decided in this session that the
@@ -90,4 +91,30 @@ export function fxItems(s: Src, c: FxContext): FxItem[] {
     }
   }
   return out;
+}
+
+const sum = (xs: readonly bigint[]): Fils =>
+  fils(xs.reduce((n, x) => n + x, 0n));
+
+/** The next run's journal view: both sides, always equal. */
+export function nextJournal(n: NextRun, items: readonly FxItem[]) {
+  const paying = new Set(n.people.filter((p) => p.paid)
+    .map((p) => p.employeeId));
+  const pay = (k: FxItem["kind"]): Fils => sum(items.filter((i) =>
+    i.kind === k && paying.has(i.employeeId)).map((i) => i.amount));
+  const debits: { account: string; amount: Fils }[] = [
+    { account: "Salary cost: Expense repayments", amount: pay("claim") },
+    { account: "Salary cost: Pay corrections", amount: pay("correction") },
+    { account: "Salary cost: Bonus", amount: pay("bonus") },
+    { account: "Net pay not paid out, taken from pay", amount: n.taken },
+  ].filter((l) => l.amount !== 0n);
+  const credits: { account: string; amount: Fils }[] = [
+    { account: "Net pay to the salary file", amount: n.payments },
+    { account: "Taken from pay: loans, advances and fines",
+      amount: n.taken },
+  ].filter((l) => l.amount !== 0n);
+  const dr = sum(debits.map((l) => l.amount));
+  const cr = sum(credits.map((l) => l.amount));
+  return { month: n.month, debits, credits, total: dr,
+    balanced: dr === cr };
 }
