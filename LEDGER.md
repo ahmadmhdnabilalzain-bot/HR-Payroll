@@ -1408,3 +1408,47 @@ data is sensitive under PDPL; the employer sees only aggregate, opt-in
 programme results, never individual trends, and never for pay or employment
 decisions); a model that decides which teams are "biased" from outcomes.
 Every item needs spec, legal check and data note before done.
+
+### 24l. Applicability test, not-applicable list, second client (29 Nov)
+
+Second client (owner): an INSURANCE COMPANY. Scope ruling: the handover's
+"Insurance is out of scope" means the product sells and administers no
+insurance; an insurer as the employer is in scope. Sector becomes a company
+profile (bank, insurer, SME) driving wording, modules and rule-packs in one
+codebase; "the bank" in screens must come from the profile, not be hard-coded.
+Research asked: whether Resolution 340's WPS exclusion covers insurers; which
+Central Bank outsourcing and record rules apply to insurers; sector
+Emiratisation targets for banks and insurers; VAT on life versus general
+insurance and the apportionment that follows; corporate tax for insurers.
+Priorities raised for both clients: commission clawback, fraud controls (ghost
+employee, step-up approval, evidence binder), data room, role and licence
+register in the expiry feed (regulated roles), training and acknowledgement
+register. The renewal-quote idea is reduced to a renewal date and a census
+export: an insurer client would be the counterparty.
+Applicability test (an idea is in only if it passes all five): UAE; inside the
+24f denominator (running the company, not its line of business or its
+facilities); useful to a bank or an insurer; not another party's licensed
+activity; consistent with the product's privacy decisions. Field and
+blue-collar ideas are PARKED for later SME clients, not deleted.
+Not applicable now (advisor reviewed, owner can overrule): not UAE (cross-border
+tax tripwire, foreign time-zone and holiday clash); profiling and privacy
+(personal-account monitoring, communication-pattern squads, quiet-quitting
+signals, transcript scanning, LinkedIn matching, wearables); another party's
+licensed activity (insurer quotes, automatic escrow transfers, automatic wage
+withdrawals, loan and tenancy applications, remittance, invoice financing);
+outside the denominator (sales quotas and territories, support-desk SLA
+shield, surge dispatch, smart building and energy, lone-worker door alerts,
+meeting cost and focus protection, duplicate-work radar, thirty-nine other
+facility and field items as listed in 24g to 24k).
+Rulings changed: final settlement is NOT held on clearance (the engine counts
+14 days from the last working date; show clearance beside it and warn; check
+the labour-law text); a rerouted approval stays inside the who-signs
+authority and never lands on the maker; the career lattice projects gratuity
+from the engine only, no savings or investment growth rates (financial
+promotion risk); cross-entity work needs the work-permit rule checked first.
+Known contradiction: WPS wording in bank screens (reconciliation "WPS file
+fee", evidence binder and certificates) conflicts with Resolution 340
+excluding banks; put WPS behind the sector profile before showing the bank.
+Law statements in 24g to 24k are PROVISIONAL until the intelligence-rules note
+is read. Backlog table of all ideas (id, verdict, segment, legal gate,
+depends on) to be written from the daily-work map.
