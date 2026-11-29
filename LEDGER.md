@@ -2248,3 +2248,20 @@ retention suggestion and the one-day purge in 24ae.
   request to remove their data cannot be met by deleting. Options: keep
   everything and say so; or allow removal only through the privacy request
   path, with the advisor and a lawyer checking it first. Not decided.
+
+## 24am. Owner ruling: no pull request review by the owner (2026-11-29)
+
+Owner: "I'm not gonna review any pull request ... I'm not the expert in
+IT." Fixes are made and checked by Claude and its agents, not by the owner.
+
+- When monitoring raises an error, a fix session on the affected client
+  repo reproduces, fixes, runs that client's tests, and has an independent
+  reviewer agent and the advisor check the change.
+- If it cannot fix the error, it changes nothing and emails the owner a
+  plain-language summary. The owner then opens a session and asks for the
+  fix.
+- Deployment to a live client system is NOT covered by this ruling. It
+  stays off until the owner explicitly authorises a written deploy policy.
+  Proposed conditions: tests pass, independent check passes, rollback
+  available, never for pay computation or file generation changes.
+- Earlier rule stands: no deploy and no pull request unless the owner says.
