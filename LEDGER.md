@@ -4307,3 +4307,25 @@ files (reviewers write to a folder outside the repository; fix commits,
 ledger entries, test names and comments describe fixes neutrally); no
 client names, numbers or secrets are committed; the repository is made
 private when the owner says.
+
+## 24by. Owner direction: what counts as a feature gap, and the later list (2026-11-29)
+
+- The competitor question is about FEATURES: a capability a competitor's
+  own pages say its software does (for example paying salaries from
+  payroll with a connection to the bank, or intercompany chat) that ours
+  does not. Not counted: being a web demo, the mobile app, attendance
+  devices (both come later), size, price, certifications. Method: a
+  vendor feature list per competitor with sources, our feature inventory
+  from the code, and a join with every gap named.
+- Later, per client or after the demo, recorded so they are not lost:
+  1. Named accounting connectors (Xero, QuickBooks, Zoho Books, Tally,
+     SAP, Oracle, Odoo, Dynamics) when a client names its system; a
+     journal export with an account mapping is built now (24bx).
+  2. Direct payment from payroll over the client bank's own channel
+     (host-to-host), per bank, once the bank is known; the salary file
+     stays the standard route.
+  3. The mobile app (100% later, as the owner said).
+  4. Attendance device integration per client, once their system is
+     known.
+  5. The Arabic sweep for the screens outside the catalogues after the UI
+     work, then un-hiding; the Arabic PDF engine is built now (24bw).
