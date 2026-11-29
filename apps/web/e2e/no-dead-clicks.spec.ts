@@ -184,13 +184,15 @@ async function signIn(page: Page, role: R,
 
 /**
  * The bank is the default pass; the insurer and the contractor get the
- * same sweeps (`?tenant=najma`, `?tenant=mirsal`): their own people,
+ * same sweeps (`?tenant=najma`, `?tenant=mirsal`,
+ * `?tenant=elnilein`): their own people,
  * their own modules, and no link to a module they do not have. A page
  * that says "not on for your company" counts as a wall: nothing the
  * company is shown may lead there.
  */
-type Tenant = null | "najma" | "mirsal";
-const TENANTS: readonly Tenant[] = [null, "najma", "mirsal"];
+type Tenant = null | "najma" | "mirsal" | "elnilein";
+const TENANTS: readonly Tenant[] = [null, "najma", "mirsal",
+  "elnilein"];
 const PAIRS = TENANTS.flatMap((tenant) => ROLES.map((role) =>
   [tenant, role] as const));
 const who = (tenant: Tenant, role: R): string =>

@@ -1,4 +1,5 @@
 import type { Fils } from "@payroll/engine";
+import { demoMark } from "../tenant/demoMark";
 
 /**
  * A cell: text (guarded), a whole number, or an amount in fils (with
@@ -41,9 +42,15 @@ export function cellText(c: Cell): string {
   return filsDecimal(c.fils);
 }
 
-/** RFC 4180 lines (CRLF), with a byte order mark so Excel reads UTF-8. */
+/**
+ * RFC 4180 lines (CRLF), with a byte order mark so Excel reads UTF-8.
+ * A demo tenant's file opens with one line, "Demo, sample data"
+ * (owner ruling 24u); every CSV we make comes through here.
+ */
 export function toCsv(rows: readonly (readonly Cell[])[]): string {
-  const lines = rows.map((r) => r.map(cellText).join(","));
+  const mark = demoMark();
+  const all = mark === null ? rows : [[mark], ...rows];
+  const lines = all.map((r) => r.map(cellText).join(","));
   return BOM + lines.join("\r\n") + "\r\n";
 }
 

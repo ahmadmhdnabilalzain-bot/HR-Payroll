@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { buildDemoCompany, DEMO_BANK } from "../src/company";
 import { issuesOf } from "../src/issues";
+import { buildStatement } from "../src/recon";
+import { letterTemplates } from "../src/wpd-templates";
 import { DEMO_LABELS_EN } from "../src/labels-en";
 import { BASIC_STEP, GRADE_BASIC, STAFF } from "../src/roster-data";
 import {
@@ -152,5 +154,30 @@ describe.each(OTHERS)("the %s workforce", (id) => {
       typeof v === "bigint" ? v.toString() : v);
     expect(text).not.toMatch(
       /Zarqan|zarqan|Khalid Al Nuaimi|Fatima Al Ketbi/);
+  });
+});
+
+describe("a client on the shipped roster (the bank layer's seed)", () => {
+  const CLIENT: WorkforceIdentity = { name: "El Nilein Bank",
+    nameAr: "بنك النيلين", emirate: "Abu Dhabi", hq: "Head office" };
+  const bodies = (): string => letterTemplates(buildDemoCompany())
+    .map((t) => t.body).join("\n");
+
+  it("the demo bank's statement account and letter texts are as " +
+    "shipped", () => {
+    const c = buildDemoCompany();
+    expect(buildStatement(c, "2026-10").account)
+      .toBe("Payroll account, Zarqan Demo Bank");
+    expect(bodies()).toContain("works at Zarqan Demo Bank as {job}");
+  });
+
+  it("the statement account and the letter texts name the client, " +
+    "not the demo bank", () => {
+    activateWorkforce("default", CLIENT);
+    const c = buildDemoCompany();
+    expect(buildStatement(c, "2026-10").account)
+      .toBe("Payroll account, El Nilein Bank");
+    expect(bodies()).toContain("works at El Nilein Bank as {job}");
+    expect(bodies()).not.toMatch(/Zarqan/);
   });
 });

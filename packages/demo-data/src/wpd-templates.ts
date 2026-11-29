@@ -6,6 +6,7 @@ import { letters, type LetterKind } from "./papers";
 import { AL_AIN, HQ, KHALIDIYA } from "./roster-data";
 import { punches, unmatchedPunches } from "./time";
 import type { DemoCompany, DemoEmployee } from "./types";
+import { activeWorkforce, DEMO_BANK } from "./workforce";
 import {
   appraisalCycleViews,
   goalViews,
@@ -56,6 +57,11 @@ const BODIES: Record<LetterKind, string> = {
     "Bank as {job}, joined {joined}. Issued for {purpose}.",
 };
 
+/** The body with the tenant's own name where the shipped text names
+ * the demo company (the demo company's own text is unchanged). */
+const bodyOf = (kind: LetterKind): string => BODIES[kind]
+  .replaceAll(DEMO_BANK.name, activeWorkforce().identity.name);
+
 const FIELD_RE = /\{([a-z]+)\}/g;
 
 /** One template per letter kind; names are the ones the letters show. */
@@ -67,8 +73,8 @@ export function letterTemplates(c: DemoCompany): LetterTemplate[] {
     const issued = mine.filter((l) => l.status === "issued").length;
     const waiting = mine.filter((l) => l.status !== "issued").length;
     return { id: `lttpl-${kind}`, kind, name: mine[0]!.display.kind,
-      body: BODIES[kind],
-      fields: [...new Set([...BODIES[kind].matchAll(FIELD_RE)]
+      body: bodyOf(kind),
+      fields: [...new Set([...bodyOf(kind).matchAll(FIELD_RE)]
         .map((m) => m[1]!))],
       signedBy: `${hr.fullName}, ${jobTitleText(hr.jobKey)}`, issued,
       waiting, display: { usage: `${issued} issued, ${waiting} waiting` } };

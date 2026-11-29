@@ -1,5 +1,6 @@
 import { toCsv, type Cell, cellText } from "../../lib/csv";
 import { downloadText } from "../../lib/download";
+import { demoMark } from "../../tenant/demoMark";
 
 /**
  * The seam for CSV and Excel files of a report's rows. CSV is the
@@ -47,7 +48,9 @@ export function spreadsheetXml(rows: readonly (readonly Cell[])[],
       : cellText(c).replace(/^"|"$/g, "");
     return `<Cell><Data ss:Type="String">${esc(text)}</Data></Cell>`;
   };
-  const body = rows.map((r) => `<Row>${r.map(cell).join("")}</Row>`)
+  const mark = demoMark();
+  const all = mark === null ? rows : [[mark], ...rows];
+  const body = all.map((r) => `<Row>${r.map(cell).join("")}</Row>`)
     .join("");
   return '<?xml version="1.0"?>' +
     '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" ' +

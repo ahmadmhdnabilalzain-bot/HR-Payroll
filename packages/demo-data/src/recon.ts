@@ -2,6 +2,7 @@ import { fils, formatAed, type Fils } from "@payroll/engine";
 import { displayDate } from "./display";
 import { pastMonthSlips } from "./pay";
 import type { DemoCompany, DemoEmployee, SalaryRoute } from "./types";
+import { activeWorkforce } from "./workforce";
 
 /**
  * Bank reconciliation data (FICTIONAL, deterministic): what the
@@ -262,9 +263,9 @@ export function buildStatement(c: DemoCompany, period: ReconPeriod)
   const count = lines.length;
   return { period, fileName: oct ? "ZDB-PAYROLL-2026-10.csv"
     : "ZDB-PAYROLL-2026-09.csv", sizeKb: 8 + Math.round(count / 4),
-  account: "Payroll account, Zarqan Demo Bank", from: oct ? "2026-10-01"
-    : "2026-09-01", to: last, opening: fils(opening), closing: fils(bal),
-  lines, pending };
+  account: `Payroll account, ${activeWorkforce().identity.name}`,
+  from: oct ? "2026-10-01" : "2026-09-01", to: last,
+  opening: fils(opening), closing: fils(bal), lines, pending };
 }
 
 /** The demo statement files the import step offers, by name. */
