@@ -249,7 +249,8 @@ Source codes (all under `docs/research/`, file prefix
 - SA§7.n and SB§4.n = item n of the short list in `screenshots-a.md` section
   7 and `screenshots-b.md` section 4 (section-level only).
 - CT-x = `2026-11-29-competitor-catalogue-chatgpt-owner-supplied.md`, with
-  section letter or number (secondary, unverified).
+  section letter or number (secondary, unverified). That file is on
+  origin, branch `claude/affectionate-carson-0qoxdu`, not in this worktree.
 
 Our status: HAVE (demo and server), HAVE-DEMO, HAVE-API (server only, no
 screen), PARTLY, NOT BUILT, EXTRA (we have it, competitors do not list
