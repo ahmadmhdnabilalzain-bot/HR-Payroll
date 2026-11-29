@@ -30,6 +30,7 @@ import type { AppraisalData } from "./appraisal-types";
 import type { ShiftsData } from "./shifts-types";
 import type { OkrData } from "./okr-types";
 import type { WorkforceData } from "./intel-workforce-types";
+import type { GovernanceData } from "./governance-types";
 
 /**
  * What the screens read: a thin view over `@payroll/demo-data`, built
@@ -236,6 +237,8 @@ export interface DemoData {
   okr: OkrData;
   /** Workforce intelligence: people seed, leave accrual. */
   workforce: WorkforceData;
+  /** Intelligence and governance (governance-types.ts). */
+  governance: GovernanceData;
 }
 
 export type IbanAttempt = { ok: true } | { ok: false; reason: Localized };

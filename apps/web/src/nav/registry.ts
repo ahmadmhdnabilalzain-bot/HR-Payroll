@@ -1,7 +1,7 @@
 import type { Role, Section } from "../demo/state";
 import type { MessageKey } from "../i18n/t";
 import type { IconName } from "../ui/Icon";
-import { moduleOn } from "../intel/workforce/flags";
+import { moduleOn } from "../intel/modules";
 import { VIEWS } from "../views";
 import { ALL_AREAS } from "./areas";
 import { GROUPS } from "./groups";

@@ -3,7 +3,7 @@ import type { Section } from "./demo/state";
 import { DocPage } from "./docs/DocPage";
 import { Home } from "./home/Home";
 import { FleetView } from "./fleet/FleetView";
-import { IntelView } from "./intel/workforce/IntelView";
+import { IntelRouter } from "./intel/IntelRouter";
 import { ItView } from "./it/ItView";
 import { ItemPage } from "./item/ItemPage";
 import { OkrView } from "./okr/OkrView";
@@ -44,5 +44,5 @@ export const VIEWS: Partial<Record<Section, ComponentType<ViewProps>>> = {
   doc: DocPage,
   fleet: FleetView,
   okr: OkrView,
-  intel: IntelView,
+  intel: IntelRouter,
 };

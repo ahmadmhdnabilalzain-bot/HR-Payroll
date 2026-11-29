@@ -86,3 +86,4 @@ export * from "./shifts-pay";
 export * from "./wpr-recruiting";
 export * from "./okr";
 export * from "./intel-workforce";
+export * from "./intel-governance";

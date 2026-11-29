@@ -292,7 +292,8 @@ describe("registration", () => {
     const seat = { role: "gm" as const, grants: ["chairman_readonly" as
       const], readOnly: true };
     expect(areasFor(seat).map((a) => a.id).filter((x) =>
-      x.startsWith("intel."))).toEqual(["intel.org-merge-shared"]);
+      x.startsWith("intel."))).toEqual(["intel.org-merge-shared",
+      "intel.latency"]);
   });
 
   it("every area that shows a person's pay is in PERSON_PAY", () => {

@@ -35,6 +35,7 @@ import { adaptIt } from "./it";
 import { adaptFleet } from "./fleet";
 import { adaptGrades } from "./grades";
 import { adaptMessages } from "./messages";
+import { adaptGovernance } from "./governance";
 import { adaptOkr } from "./okr";
 import { adaptWorkforce } from "./intel-workforce";
 import { adaptRecon } from "./recon";
@@ -181,6 +182,7 @@ export function adapt(c: DemoCompany): DemoData {
     shifts: adaptShifts(c),
     okr: adaptOkr(c),
     workforce: adaptWorkforce(c),
+    governance: adaptGovernance(c),
   };
 }
 
