@@ -61,6 +61,7 @@ function Actions(p: { e: ReconException; period: ReconPeriod }) {
   const rule = ruleOf(e, who);
   const reissue = e.proposal.kind === "reissue" && emp !== null;
   const entered = emp !== null && state.ibans[emp] !== undefined;
+  const holdable = emp !== null && e.klass !== "bank-only";
   return (
     <>
       {reissue && !entered && issued && <IssuedNote />}
@@ -101,9 +102,9 @@ function Actions(p: { e: ReconException; period: ReconPeriod }) {
             onClick={() => settle(k)}>{k === "bank-charge"
               ? "Mark as a bank charge" : "Mark as not payroll"}</button>
         ))}
-      {issued && emp !== null && e.klass !== "bank-only" &&
+      {issued && holdable &&
         !(reissue && !entered) && <IssuedNote />}
-      {!issued && emp !== null && e.klass !== "bank-only" && (
+      {!issued && holdable && (
         <button type="button" className={`${b.btn} ${b.quiet}`}
           onClick={() => settle("hold", () => dispatch({
             type: "salary-hold", hold: { employeeId: emp, reason:
