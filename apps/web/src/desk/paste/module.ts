@@ -1,7 +1,7 @@
 // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
 import { defineModule } from "../../kernel/define";
 import { at, deskAreas } from "../areas";
-import { IDEA } from "./model";
+import { IDEA } from "./id";
 
 /**
  * Write a leave request in words (paste-to-draft, LEDGER 24n). On for

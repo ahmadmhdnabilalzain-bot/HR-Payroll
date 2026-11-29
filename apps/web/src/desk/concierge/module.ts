@@ -1,7 +1,7 @@
 // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
 import { defineModule } from "../../kernel/define";
 import { at, deskAreas } from "../areas";
-import { IDEA } from "./model";
+import { IDEA } from "./id";
 
 /**
  * The in-app concierge (LEDGER 24g idea 12, first form: no outside

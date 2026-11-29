@@ -24,7 +24,7 @@ const ideas = (): string[] => deskPages().map((p) => p.id);
 /** Pages that open for any working seat, the IT manager included: they
  * show the person's own records, no one else's and no pay. Every other
  * page names people or pay and is closed to IT. Append only. */
-const OPEN_TO_IT = ["trees", "dates", "paste", "concierge"];
+const OPEN_TO_IT = ["trees", "dates", "paste", "concierge", "safety"];
 /** Pages a read-only seat may open (none shows people or pay). */
 const OPEN_TO_READ_ONLY = ["trees", "dates"];
 

@@ -2,7 +2,9 @@ import type { Person } from "../../demo/data/people-types";
 import { isOffice, type DeskCtx, type Viewer } from "../ctx";
 import { wordsOf } from "../concierge/model";
 
-export const IDEA = "desk-table";
+import { IDEA } from "./id";
+
+export { IDEA };
 
 /** The staff list with names and dates, no pay: HR and the General
  * manager, as for the People list. */

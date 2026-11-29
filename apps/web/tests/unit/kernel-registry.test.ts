@@ -38,6 +38,8 @@ const DESK_BATCH_2 = [
   "desk.paste",
   "desk.concierge",
   "desk.table",
+  "desk.safety",
+  "desk.my-safety",
 ];
 
 /**

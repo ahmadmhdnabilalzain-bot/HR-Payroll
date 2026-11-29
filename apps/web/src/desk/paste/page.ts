@@ -1,6 +1,7 @@
 import { lazy } from "react";
 import { definePage } from "../define";
-import { IDEA, mayOpen } from "./model";
+import { IDEA } from "./id";
+import { mayOpen } from "./model";
 
 /**
  * Paste-to-draft for leave requests (LEDGER 24n). It records nothing in
@@ -11,7 +12,7 @@ export default definePage({
   id: IDEA,
   path: "paste",
   title: "Write a leave request",
-  mayOpen,
+  mayOpen: (v) => mayOpen(v),
   verbs: {},
   View: lazy(() => import("./Paste").then((m) => ({ default:
     m.Paste }))),

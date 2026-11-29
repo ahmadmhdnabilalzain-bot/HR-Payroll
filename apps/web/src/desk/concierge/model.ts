@@ -1,6 +1,8 @@
 import type { Viewer } from "../ctx";
 
-export const IDEA = "desk-concierge";
+import { IDEA } from "./id";
+
+export { IDEA };
 
 /** Everyone who is signed in with a working seat may ask. */
 export const mayOpen = (v: Viewer): boolean => !v.readOnly;

@@ -12,7 +12,9 @@ import {
 } from "../../timeoff/draft";
 import type { Viewer } from "../ctx";
 
-export const IDEA = "desk-paste";
+import { IDEA } from "./id";
+
+export { IDEA };
 
 /** Anyone who can ask for their own leave; a read-only seat cannot. */
 export const mayOpen = (v: Viewer): boolean => !v.readOnly;
