@@ -150,10 +150,9 @@ export const payrun = {
   /** For a tenant whose salary file route is WPS (payroll.wps). */
   paySubWps: "The salary file to upload to {payrollBank} under the Wage " +
     "Protection System.",
-  /** Route not confirmed (payroll.wps = unconfirmed, register SP01). */
-  paySubUnconfirmed: "The salary file to upload to {payrollBank}. Whether " +
-    "the Wage Protection System applies to {theEmployer} is not " +
-    "confirmed; {theEmployer} decides.",
+  /** Said after the plain line when the route is not confirmed. */
+  routeNote: "Whether the Wage Protection System applies to " +
+    "{theEmployer} is not confirmed; {theEmployer} decides.",
   fileLabel: "Salary file",
   fileMeta: "{count} people · {bank} · dated {date}",
   downloaded: "Downloaded at {time}. Upload it to {bank}; the bank " +
@@ -164,9 +163,6 @@ export const payrun = {
   ready: "Ready to upload to {bank}. Not confirmed by a bank test.",
   readyWps: "Ready to upload to {bank}. Not confirmed by MOHRE or a bank " +
     "test.",
-  readyUnconfirmed: "Ready to upload to {bank}. Not confirmed by MOHRE or " +
-    "a bank test. Whether the Wage Protection route applies to " +
-    "{theEmployer} is not confirmed.",
   download: "Download salary file",
   summaryPdf: "Download summary PDF",
   summaryTitle: "The file in brief",

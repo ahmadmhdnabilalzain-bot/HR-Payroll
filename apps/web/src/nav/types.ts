@@ -62,6 +62,10 @@ export interface Area {
   flag?: string;
   /** Extra words search should match (both languages welcome). */
   keywords?: string;
+  /** The one-line question a report answers, for the Reports home. A
+   * module that adds a report sets it here so the shared catalogue
+   * (reports/catalogue.ts) is never edited. */
+  blurb?: string;
   /**
    * The tenant module whose flag shows or hides the area
    * (intel/modules.ts). An off module leaves no link.

@@ -59,7 +59,8 @@ export function Catalogue(p: { autoFocusAsk?: boolean }) {
                     <span className={s.itemText} data-row-main="">
                       <span className={s.itemTitle}>{a.label[lang]}</span>
                       <span className={s.itemBlurb}
-                        title={BLURB[a.id]}>{BLURB[a.id]}</span>
+                        title={BLURB[a.id] ?? a.blurb}>
+                        {BLURB[a.id] ?? a.blurb}</span>
                     </span>
                     <Icon name="chevronEnd" size={20} />
                   </a>

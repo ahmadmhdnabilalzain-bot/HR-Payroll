@@ -36,7 +36,7 @@ afterEach(() => setTenantConfig(null));
 
 /** Catalogue keys that exist only for the `required` route. */
 const REQUIRED_ONLY = new Set(["payrun.paySubWps", "payrun.readyWps",
-  "payrun.paySubUnconfirmed", "payrun.readyUnconfirmed",
+  "payrun.routeNote",
   "errors.COMPANY_WPS_SETTINGS_MISSING"]);
 
 describe("the demo bank is the default tenant", () => {

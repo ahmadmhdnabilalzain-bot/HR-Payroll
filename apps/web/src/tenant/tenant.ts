@@ -50,7 +50,7 @@ export const wordsAr = (): Words => tenantConfig().wordsAr;
 /** `required`, `excluded` or `unconfirmed` (spec 2.5). */
 export const wps = (): WpsState => tenantConfig().payroll.wps;
 
-/** True only when the route is confirmed WPS (`required`). */
+/** True only when the route is confirmed (`required`). */
 export const wpsRequired = (): boolean => wps() === "required";
 
 /** True unless the route is `excluded`. An `unconfirmed` tenant keeps
