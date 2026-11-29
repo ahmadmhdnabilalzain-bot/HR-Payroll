@@ -11,7 +11,6 @@ import {
   writeCsv,
   type AccountFact,
   type AccountSums,
-  type ClientMap,
   type ExportJournal,
   type ExportLayout,
 } from "../src";
@@ -20,9 +19,6 @@ const CODES = ["1090", "1095", "2110", "5010", "5020", "5090"];
 const NAMES: Record<string, string> = { "1090": "Released", "1095":
   "Control", "2110": "Salaries payable", "5010": "Salaries", "5020":
   "Housing", "5090": "Other pay" };
-const MAP: ClientMap = new Map(CODES.map((c) => [c,
-  { code: `C${c}`, name: `Client ${NAMES[c]}` }]));
-
 const FACTS: AccountFact[] = CODES.map((code) => ({ code,
   name: NAMES[code]!, nameAr: "", type: code.startsWith("5") ? "expense"
     : code.startsWith("2") ? "liability" : "asset", accountClass: "normal",

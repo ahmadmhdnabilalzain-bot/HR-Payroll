@@ -86,7 +86,7 @@ vendor with a low count is thin evidence, not a thin product.
 | 1 | Native mobile app (MB-01) | 13 | NOT BUILT | LATER. Ruling: mobile app later. Trigger: pay run on real data and a client asks. |
 | 2 | Custom report builder with scheduling and sharing (AN-02, AN-03) | 9 | PARTLY | BUILD NOW (no ruling). Clients build their own reports. |
 | 3 | Multi-entity payroll and legal entities (PR-22, CH-06) | 9 | NOT BUILT | LATER. Trigger: first client with more than one legal entity (no ruling). |
-| 4 | Journal export layout and named accounting connectors (IA-01, IA-02, IA-03) | 6 | PARTLY, NOT BUILT | Layout: BUILD NOW. Connectors: LATER (ruling), trigger: first client's ledger named. |
+| 4 | Journal export layout and named accounting connectors (IA-01, IA-02, IA-03) | 6 | PARTLY, NOT BUILT | Layout: BUILD NOW (generic and summary only; no Xero or QuickBooks layouts). Named accounting connectors: DECLINE (owner ruling 24ci: accounting is built into the product). ERP connectors (IA-03) stay LATER. |
 | 5 | Direct bank payment, status tracking, exchange houses (BP-01 to BP-03) | 3 | NOT BUILT, PARTLY | Interface and demo channel are in build (24bz). Real channel LATER, trigger: client's bank known and template or API details obtained. |
 | 6 | Leave salary in advance (LV-08) | 3 | NOT BUILT | BUILD NOW (24cc). |
 | 7 | Exit settlement document and termination routes (GS-03, GS-04, GS-05) | 3 | PARTLY | BUILD NOW (24cc), researched and sourced first, no lawfulness claim. |
@@ -109,7 +109,7 @@ engine (PR-08), salary revision route (PR-09), bulk import commit
 | Ruling | How the table applies it |
 |---|---|
 | No direct bank payment now; interface and demo channel only; real channel per bank later | BP-01 to BP-03: LATER with the trigger; interface and demo channel noted as in build |
-| Named accounting connectors later | IA-02, IA-03: LATER |
+| Named accounting connectors | IA-02: DECLINE (24ci); IA-03 (ERP): LATER |
 | Mobile app later | MB-01, MB-02: LATER |
 | Attendance devices per client | TA-03, TA-04: ANSWER and LATER |
 | No staff data erasure | SC-08: DECLINE |
@@ -204,7 +204,7 @@ line 487). Our answer today:
 | Employee mobile application | No native app; phone layouts only | MB-01 |
 | Expense claim with receipt, reimbursement via approval | Yes | EX-01 |
 | Payroll journals with GL mapping | Yes, through the client's chart | PR-30 |
-| ERP or accounting integration | No named connector yet | IA-02, IA-03 |
+| ERP or accounting integration | No named connector; accounting connectors declined (24ci) | IA-02, IA-03 |
 | API, webhooks, data export | Yes | IA-05 |
 | Role permissions at module and field level | Roles and grants yes; field level partly | SC-01 |
 | Full audit log of salary changes | Yes, hash-chained | SC-04 |
@@ -446,8 +446,8 @@ Recommendation: BUILD NOW; LATER (the Note gives the trigger); ANSWER
 | AI-07 | AI app builder, no-code studio | BZ DB | FA208,F2:44 | NOT BUILT | none | DECLINE | Vendor feature; no ruling |
 | AI-08 | Voice note capture | none (ours) | none | EXTRA | inv 22.05 | — |  |
 | IA-01 | Journal export in configurable layout (client-gl) | BZ ZN YM ZO KK OD | FA198,FA267,FA503,FB165 | PARTLY | inv 20.05 settings and preview; GL batch target client-gl in packages/api/src/ledger/gl-batch.ts | BUILD NOW | Generic export first (advantage-product G4) |
-| IA-02 | Named accounting connectors (Zoho Books, QuickBooks, Xero, Tally, Wafeq, NetSuite) | BZ ZN KK ZO GH | FA196,FA330,FA676,FB165 | NOT BUILT | inv 20.08 | LATER | Ruling: named connectors later; trigger: first client's ledger system named |
-| IA-03 | ERP connectors (SAP, Oracle, Dynamics, Odoo) | BZ ZN GH PL | FA197,FA330,FA452,FA769 | NOT BUILT | inv 20.05 (searched by name: none) | LATER | Same trigger as above |
+| IA-02 | Named accounting connectors (Zoho Books, QuickBooks, Xero, Tally, Wafeq, NetSuite) | BZ ZN KK ZO GH | FA196,FA330,FA676,FB165 | NOT BUILT | inv 20.08 | DECLINE | owner ruling 24ci: accounting is built into the product |
+| IA-03 | ERP connectors (SAP, Oracle, Dynamics, Odoo) | BZ ZN GH PL | FA197,FA330,FA452,FA769 | NOT BUILT | inv 20.05 (searched by name: none) | LATER | Trigger: first client's ERP named; accounting products are declined (24ci) |
 | IA-04 | Native accounting inside the HR product | OD | FB513 | EXTRA | inv 20.01-20.06, 24bz: one system, no double entry | — | Ours is ahead |
 | IA-05 | Open API and webhooks | DB GH KK BZ HN | F2:257,FA678,FA770,CT-O | HAVE | inv 21.06, 24.13 | — |  |
 | IA-06 | Teams, Slack, WhatsApp surfaces | ZN KK DB HN ZO PL | FA307,FA653,F2:218,FA431 | PARTLY | inv 15.05 settings; WhatsApp opt-in built; Teams and Slack are settings only | LATER | Trigger: client channel named |
