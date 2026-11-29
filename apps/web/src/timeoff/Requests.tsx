@@ -17,7 +17,9 @@ import { dayText, daysText, rangeText, type Tone } from "../people/words";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import p from "../people/page.module.css";
+import { useItemLink } from "../ui/RowLink";
 import { lengthHalves } from "./draft";
+import { leaveHref } from "./leaveHref";
 import s from "./timeoff.module.css";
 
 const TYPE: Record<LeaveTypeId, MessageKey> = {
@@ -126,9 +128,11 @@ function Row(q: { r: RequestRow; showName: boolean; mine: boolean;
       () => dispatch({ type: "restore-leave", id: r.id }));
   };
   const own = r.employeeId === q.me;
+  const row = useItemLink({ href: leaveHref(data, demo.state,
+    r.employeeId) });
   return (
-    <li className={s.request} data-fresh={q.fresh}
-      data-state={r.state}>
+    <li {...row} className={`${s.request} ${row.className}`}
+      data-fresh={q.fresh} data-state={r.state}>
       <div className={s.reqMain}>
         {q.showName && (
           <span>

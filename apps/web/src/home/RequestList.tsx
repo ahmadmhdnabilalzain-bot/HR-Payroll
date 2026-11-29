@@ -11,8 +11,8 @@ import { formatDayMonth, formatList } from "../i18n/format";
 import type { MessageKey } from "../i18n/t";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
-import { hrefOf } from "../demo/route";
-import { useRowLink } from "../ui/RowLink";
+import { leaveHref } from "../timeoff/leaveHref";
+import { useItemLink } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
 import type { ReactNode } from "react";
 import { GradeChip, ReportsToLine } from "../ui/GradeChip";
@@ -70,8 +70,8 @@ export function RequestList(p: { title: string; rows: RequestRow[];
               () => dispatch({ type: "undecide", id: r.approvalId ?? "" }));
             };
             return (
-              <LinkRow key={r.id} href={r.employeeId === me
-                ? hrefOf("me", "leave") : hrefOf("time-off")}>
+              <LinkRow key={r.id} href={leaveHref(data, state,
+                r.employeeId)}>
                 <div className={s.rowMain}>
                   <span className={s.rowTitle}>
                     {p.showName === true && <>{nameOf(r.employeeId)}
@@ -138,7 +138,7 @@ export function RequestList(p: { title: string; rows: RequestRow[];
  * own press.
  */
 function LinkRow(p: { href: string; children: ReactNode }) {
-  const row = useRowLink({ href: p.href });
+  const row = useItemLink({ href: p.href });
   return <li {...row} className={`${s.row} ${row.className}`}>
     {p.children}</li>;
 }

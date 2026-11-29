@@ -1,4 +1,5 @@
 import { seatOf } from "../nav/seats";
+import { DropBar } from "../docread/DropDocument";
 import { isHr } from "../people/expiry/model";
 import { useState } from "react";
 import { useDemo } from "../demo/state";
@@ -184,6 +185,9 @@ export function CaseRecord(p: { id: string }) {
   const waiting = c.quotes.filter((q) => q.decision === null).length +
     c.requests.filter((r) => r.answer === null).length;
   return (
+    <>
+    <DropBar target="pro-quote" subject={c.case.id}
+      label="Attach the PRO quotation or invoice" />
     <RecordTabs title={`${pkg.requestType}`} lede={`${pkg.holder}, ` +
       `${c.case.ref}`}
     back={{ label: "PRO cases", href: caseHref() }}
@@ -252,5 +256,6 @@ export function CaseRecord(p: { id: string }) {
           <p className={s.note}>{data.pro.note}</p>
         </section>) },
     ]} />
+    </>
   );
 }

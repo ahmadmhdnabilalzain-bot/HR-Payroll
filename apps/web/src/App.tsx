@@ -14,6 +14,7 @@ import { SignIn } from "./shell/SignIn";
 import { PhoneTabs, TopBar } from "./shell/TopBar";
 import { mayOpen } from "./nav/registry";
 import { startPrefetch } from "./demo/prefetch";
+import { isOutside } from "./intel/people/parts";
 import { VIEWS } from "./views";
 import { markOpeningSeen, opensAtFirstLoad, useWelcome }
   from "./welcome/route";
@@ -125,6 +126,12 @@ export function App() {
   if (route.section === "pro" && route.unknown !== true) {
     const Portal = VIEWS.pro;
     return Portal === undefined ? null : <Portal rest={route.rest} />;
+  }
+  // The concerns page, the leaver's survey and a data room link open
+  // outside the shell (src/intel/people/parts.tsx): no sign-in, no bar.
+  if (route.section === "intel" && isOutside(route.rest)) {
+    const Page = VIEWS.intel;
+    return Page === undefined ? null : <Page rest={route.rest} />;
   }
   if (!state.signedIn && !atWelcome) {
     return <SignIn onSignedIn={signedIn} />;

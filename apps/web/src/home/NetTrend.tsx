@@ -119,7 +119,8 @@ export function NetTrend() {
         </ol>
         <div className={s.months} aria-hidden="true">
           {runs.map((r) => (
-            <span key={r.id}>{r.label.slice(0, 3)}</span>
+            <a key={r.id} href={hrefOf("reports", "variance", r.id)}
+              tabIndex={-1}>{r.label.slice(0, 3)}</a>
           ))}
         </div>
       </figure>

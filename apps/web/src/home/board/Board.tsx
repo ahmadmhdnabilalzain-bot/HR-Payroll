@@ -55,12 +55,14 @@ function Chips(p: { chips: Chip[] }) {
         <ul className={s.chipList}>
           {p.chips.map((c) => (
             <li key={c.id}>
-              {c.href === null ? (
+              {c.href === null && c.anchor === undefined ? (
                 <span className={s.chip}>
                   <b>{c.count}</b> {c.label}
                 </span>
               ) : (
-                <a className={s.chip} href={c.href}>
+                <a className={s.chip} href={c.href ?? "#/home"}
+                  onClick={c.anchor === undefined ? undefined
+                    : toAnchor(c.anchor)}>
                   <b>{c.count}</b> {c.label}
                 </a>
               )}

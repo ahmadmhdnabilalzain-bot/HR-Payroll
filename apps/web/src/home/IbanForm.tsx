@@ -1,6 +1,8 @@
 import { useId, useState, type FormEvent } from "react";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
+import { suggestIban } from "../autofix/iban";
+import { FixChip } from "../autofix/FixChip";
 import b from "../ui/button.module.css";
 import s from "./IssueList.module.css";
 
@@ -53,6 +55,10 @@ export function IbanForm(p: { employeeId: string; name: string;
           role={error === null ? undefined : "alert"}>
           {error ?? t("home.ibanHelp")}
         </p>
+        <FixChip fix={suggestIban(value)} onFix={(x) => {
+          setValue(x);
+          setError(null);
+        }} />
         <div className={s.formLinks}>
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => {

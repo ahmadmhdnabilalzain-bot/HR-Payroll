@@ -132,7 +132,6 @@ Held out
 Held: bank details
 Hiring
 Home
-Home · MubinFlow
 How this is worked out: Department cost
 How this is worked out: Documents expiring soon
 How this is worked out: Net pay, whole run
@@ -408,7 +407,6 @@ KPIs this year
 KS
 Karim Saade
 Khalid Al Nuaimi
-Khalid Al Nuaimi · MubinFlow
 LK
 Leave
 Leave requests
@@ -547,7 +545,6 @@ Net pay by month
 Not computed
 October 2026
 October 2026 payslip
-October 2026 payslip · MubinFlow
 Operations
 Paid on
 Paid to
@@ -593,7 +590,6 @@ KN
 Khalid Al Nuaimi
 MubinFlow demo: fictional data
 No such settlement
-No such settlement · MubinFlow
 Operations
 Pay
 People
@@ -715,7 +711,6 @@ Residence visa
 Role description
 SH
 Sara Haddad
-Sara Haddad · MubinFlow
 Search
 Search people and actions
 See in the org chart
@@ -802,7 +797,6 @@ Net pay by month
 No deductions this month.
 October 2026
 October 2026 payslip
-October 2026 payslip · MubinFlow
 Operations
 Paid on
 Paid to
@@ -846,7 +840,6 @@ KN
 Khalid Al Nuaimi
 MubinFlow demo: fictional data
 No such settlement
-No such settlement · MubinFlow
 Operations
 Pay
 People
@@ -949,7 +942,6 @@ MS
 Manager
 Maria Santos
 Mariam Al Suwaidi
-Mariam Al Suwaidi · MubinFlow
 Mid-year review 2026
 MubinFlow demo: fictional data
 Nationality
@@ -1069,7 +1061,6 @@ Net pay by month
 Not computed
 October 2026
 October 2026 payslip
-October 2026 payslip · MubinFlow
 Operations
 Paid on
 Paid to
@@ -1115,7 +1106,6 @@ KN
 Khalid Al Nuaimi
 MubinFlow demo: fictional data
 No such settlement
-No such settlement · MubinFlow
 Operations
 Pay
 People
@@ -1174,7 +1164,6 @@ Loan deduction capped · Ayesha Siddiqui
 Majid Al Ketbi's Emirates ID expires on 21 November, in 25 days.
 MubinFlow demo: fictional data
 October 2026 pay run
-October 2026 pay run · MubinFlow
 Operations
 Overtime above the daily limit · Jose Reyes
 Pay
@@ -1219,7 +1208,6 @@ held out
 , General manager
 /
 Auditor's view
-Auditor's view · MubinFlow
 Home
 Inspection pack
 KN
@@ -1262,7 +1250,6 @@ Signed in as
 Annual review 2025
 Annual review 2026
 Branches and operations review, Q4 2026
-Branches and operations review, Q4 2026 · MubinFlow
 Calibration
 Calibration HR. HR compares ratings across teams, checks the flagged ones and moves a rating only with a reason.
 Done, 14 Oct 2026
@@ -1345,7 +1332,6 @@ Annual review 2026
 Arjun Menon, 7C
 Ayesha Siddiqui, 2A
 Branches and operations review, Q4 2026
-Branches and operations review, Q4 2026 · MubinFlow
 Calibration
 Decline
 Development plan, 2
@@ -1475,7 +1461,6 @@ The guideline gives 3 steps at 5, up to the top of the grade's band.
 Annual review 2025
 Annual review 2026
 Branches and operations review, Q4 2026
-Branches and operations review, Q4 2026 · MubinFlow
 CSV
 Calibration
 Completion by department, Branches and operations review, Q4 2026
@@ -1561,7 +1546,6 @@ Add a note
 Appraisal summary (PDF)
 Ayesha Siddiqui
 Ayesha Siddiqui, Branches and operations review, Q4 2026
-Ayesha Siddiqui, Branches and operations review, Q4 2026 · MubinFlow
 Blend: 60% goals and 40% competencies gives 3.5, rounded to 4 (Exceeds expectations).
 Branches and operations review, Q4 2026 opened.
 Calibration is with Fatima Al Ketbi, due 4 Nov 2026.
@@ -1675,10 +1659,10 @@ Policy answers
 Printer or meeting-room problem
 Proof of address
 Proof of employment
+Raise a concern
 Replace faulty equipment
 Reports
 Request something
-Request something · MubinFlow
 Salary certificate
 Search
 Search people and actions
@@ -1777,7 +1761,6 @@ Software or licence
 Users
 Visa or embassy letter
 Who signs what
-Who signs what · MubinFlow
 [aria-label] Hide amounts
 [aria-label] In this group
 [aria-label] Messages
@@ -1839,7 +1822,6 @@ Published
 Replace faulty equipment
 Reports
 Request templates
-Request templates · MubinFlow
 Salary certificate
 Search
 Search people and actions
@@ -1872,7 +1854,6 @@ Visa or embassy letter
 , General manager
 Attendance corrections
 Clock-in log
-Clock-in log · MubinFlow
 Home
 KN
 Khalid Al Nuaimi
@@ -1908,6 +1889,69 @@ Work from home
 [title] Search people and actions
 [title] Switch to dark theme
 ⌘K
+## #/docread
+, General manager
+Attach a document and I read it into a draft. A person other than the one who attached it signs the draft off. Nothing here changes pay.
+Choose a file
+Choose a sample
+Demo reader: reads the sample documents and text PDFs; the live product uses a document-AI service.
+Dependants
+Document intake
+Document is for
+Document library
+Documents
+Documents read
+Drafts (0)
+Drag a PDF or a zip of PDFs here, paste one, or choose a file. I read it and fill in a draft. Nothing is sent until a person signs it off.
+Drop a document
+Duplicate of the monitor invoice
+Expiring
+Expiry list
+Fine notice
+Garage repair: brakes
+Government letters
+Home
+IT supplier: four monitors
+Invoice with a wrong total
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+No drafts yet. A draft appears here once you prepare one from a reading.
+Operations
+PRO cases
+PRO fee invoice: visa renewals
+Pay
+People
+Reports
+Residence visa copy
+Search
+Search people and actions
+Setup
+Signed in as
+Stationery supplier
+Take a photo
+Try a sample
+Visas
+[aria-label] Choose files to read
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[aria-label] Take a photo of a document
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+a PRO quotation
+a fine
+a supplier invoice draft
+an IT request cost
+⌘K
 ## #/doc
 , General manager
 1 December 2027
@@ -1916,12 +1960,17 @@ Work from home
 1 October 2027
 10 January 2027
 10 January 2028
+10 March 2028
 10 May 2028
 10 November 2027
 11 December 2026
+11 December 2027
+11 November 2027
+111
 12 August 2028
 12 June 2027
 12 March 2029
+12 September 2027
 13 April 2028
 13 December 2026
 13 July 2028
@@ -1960,20 +2009,25 @@ Work from home
 21 October 2027
 21 September 2027
 22 March 2029
+22 September 2027
 23 April 2028
+23 August 2027
 23 January 2027
 23 January 2028
 23 July 2028
 24
 24 December 2027
 24 February 2027
+24 June 2027
 24 March 2028
 25 August 2027
+25 May 2027
 25 October 2028
 25 September 2028
 26 December 2026
 26 February 2028
 26 June 2028
+26 March 2027
 26 May 2027
 27 November 2027
 28 August 2027
@@ -1990,8 +2044,8 @@ Work from home
 30 November 2026
 31 December 2026
 31 January 2027
-317
-317 of 317
+333
+333 of 333
 4 December 2027
 4 July 2027
 4 September 2027
@@ -2001,6 +2055,7 @@ Work from home
 5 October 2028
 6 July 2028
 6 June 2028
+6 March 2027
 6 May 2027
 6 October 2026
 7 December 2026
@@ -2016,7 +2071,6 @@ Work from home
 9 July 2027
 9 May 2027
 93
-95
 Abu Dhabi 12 48213, Nimbus Aura
 Abu Dhabi 12 61794, Nimbus Aura
 Abu Dhabi 12 70388, Vista Terra
@@ -2063,6 +2117,14 @@ CT-ZB-0031
 Code of conduct
 Company
 Confidentiality agreement
+DEMO-D-****01
+DEMO-D-****02
+DEMO-D-****03
+DEMO-D-****04
+DEMO-D-****05
+DEMO-D-****06
+DEMO-D-****07
+DEMO-D-****08
 DEMO-EC-****42
 DEMO-GM-****08
 DEMO-HI-2026-0263
@@ -2108,11 +2170,20 @@ Daniel Okafor
 Data privacy notice
 Data privacy notice, 2026 edition
 Degree certificate
+Dependant of Arjun Menon (daughter)
+Dependant of Arjun Menon (son)
+Dependant of Arjun Menon (spouse)
+Dependant of Karim Saade (son)
+Dependant of Karim Saade (spouse)
+Dependant of Lina Khoury (spouse)
+Dependant of Omar Farouk (daughter)
+Dependant of Omar Farouk (spouse)
+Dependants
 Document
 Document intake
 Document library
 Documents
-Documents · MubinFlow
+Documents read
 Dress and conduct policy
 Emily Carter
 Emirates ID
@@ -2327,7 +2398,6 @@ Arjun Menon
 Attendance today
 Car
 Company cars
-Company cars · MubinFlow
 Disposed
 Download
 Download PDF
@@ -2395,36 +2465,51 @@ Traffic fines
 All
 Announcements
 Attendance today
+Choose a file
+Choose a sample
 Company cars
+Demo reader: reads the sample documents and text PDFs; the live product uses a document-AI service.
 Download
 Download PDF
+Drag a PDF or a zip of PDFs here, paste one, or choose a file. I read it and fill in a draft. Nothing is sent until a person signs it off.
+Drop a document
+Duplicate of the monitor invoice
 Equipment records
 Fictional demo data. Rules as we read them.
+Fine notice
 Fines the company is asked to pay, and recovery proposals, waiting for your sign-off.
 Fleet reminders
 Fleet: 0
+Garage repair: brakes
 Home
 IT requests
 IT stock
+IT supplier: four monitors
+Invoice with a wrong total
 KN
 Khalid Al Nuaimi
 MubinFlow demo: fictional data
 My tasks
 No fines to show.
 Operations
+PRO fee invoice: visa renewals
 Pay
 People
 Reports
+Residence visa copy
 Search
 Search people and actions
 Settled
 Setup
 Signed in as
+Stationery supplier
+Take a photo
 Tasks
 Team today
 To sign off
 Traffic fines
-Traffic fines · MubinFlow
+Try a sample
+[aria-label] Choose files to read
 [aria-label] Download as
 [aria-label] Filter
 [aria-label] Hide amounts
@@ -2435,6 +2520,7 @@ Traffic fines · MubinFlow
 [aria-label] Print or share
 [aria-label] Sections
 [aria-label] Switch to dark theme
+[aria-label] Take a photo of a document
 [placeholder] Search
 [title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
 [title] Hide amounts
@@ -2482,7 +2568,6 @@ Early-payment window: fine ADP-26-0042096
 Equipment records
 Fictional demo data. Rules as we read them.
 Fleet reminders
-Fleet reminders · MubinFlow
 Home
 IT requests
 IT stock
@@ -2638,11 +2723,11 @@ Decide who pays the fine 4 2
 Download
 Download PDF
 Driver Fuel Tolls Parking Fines paid Fines open Total
+Emiratisation optimiser
 Error-remedy record
 Fictional demo data. Rules as we read them.
 Find who drove at the time of a fine 5 0
 Fleet report
-Fleet report · MubinFlow
 From the driver at the time of each line. It is cost to the company, not a deduction.
 Hamdan Al Dhaheri
 Hand a car over 4 2
@@ -2660,6 +2745,7 @@ MubinFlow demo: fictional data
 Nimal Perera
 Operations
 Pay
+Pay equity
 People
 Rafiq Hossain
 Rashid Al Falasi
@@ -2691,6 +2777,3485 @@ Traffic fines report
 [title] Search people and actions
 [title] Switch to dark theme
 ⌘K
+## #/intel/fraud
+, General manager
+0
+2 people list the number ending 0111.
+2 people share an account ending 0020.
+5
+A bank account changed shortly before pay day
+Aisha Al Marri · PC-d66b
+Case binder
+Changed on 26 October, 4 days before pay day (the window is 14).
+Check first
+Check soon
+Demo scene: sample data. Nothing here is filed, sent or kept after you reload.
+Each line says what to check, not what happened. There are often ordinary reasons. Nothing here changes pay.
+Family members can share a phone: this may be fine.
+Home
+Joined 5 October, 22 days ago.
+KN
+Kavya Iyer · PC-ff68
+Khalid Al Nuaimi
+Last activity 21 August, 67 days ago (the limit is 45).
+Majid Al Ketbi · PC-2a71
+MubinFlow demo: fictional data
+Needs checking
+Nimal Perera and Youssef Adel · PC-0623
+Nimal Perera joined 28 January 2024.
+No approved leave covers the gap.
+No residence, labour card or ID papers are on file.
+Omar Farouk and Majid Al Ketbi · PC-6a31
+Operations
+Paid in this run with no papers on file
+Paid with no recent activity
+Pay
+Payroll checks
+People
+Ranked by what to check first
+Recorded by one person; no second sign-off is on file.
+Records in this month's pay that need a person's look. Each line says what to check and why. Nothing here changes pay.
+Reports
+Search
+Search people and actions
+Settled
+Setup
+Signed in as
+Two people are paid to one account
+Two people list the same phone
+Worth a look
+Youssef Adel joined 16 November 2023.
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/binder
+, General manager
+A contested exit or settlement
+A disciplinary process is open
+A dispute is expected
+A labour dispute has been filed
+A line on the case
+A review asked for the records
+Aisha Al Marri
+Arjun Menon
+Ayesha Siddiqui
+Case binder
+Choose a person
+Choose a reason
+Demo scene: sample data. Nothing here is filed, sent or kept after you reload.
+Emily Carter
+Fatima Al Ketbi
+Grace Wanjiru
+Hamdan Al Dhaheri
+Hessa Al Mheiri
+Home
+James Whitfield
+Jose Reyes
+Juma Al Zaabi
+KN
+Karim Saade
+Kavya Iyer
+Khalid Al Nuaimi
+Latifa Al Hammadi
+Lina Khoury
+Majid Al Ketbi
+Maria Santos
+Mariam Al Suwaidi
+Moza Al Kaabi
+MubinFlow demo: fictional data
+Nimal Perera
+Noora Al Shamsi
+Omar Farouk
+One person's records for a case, in one file with a contents page, a code and an access log. It opens for a case with a reason, never for browsing.
+Open a case
+Open the case
+Operations
+Pay
+Payroll checks
+People
+Priya Nair
+Rafiq Hossain
+Rashid Al Falasi
+Reason
+Reports
+Saeed Al Mazrouei
+Sara Haddad
+Search
+Search people and actions
+Setup
+Shamma Al Zaabi
+Signed in as
+The person's records stay closed until a reason is recorded. The reason and who opened the case are written to the access log.
+Vikram Rao
+Who is the case about
+Youssef Adel
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open a case
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/step-up
+, General manager
+/
+0
+A message or email asked for it
+A new salary account or an urgent payment needs a second person and a code on that person's own phone. Asking for it by phone, message or video is never enough.
+A phone call or voice note asked for it
+A video call asked for it
+A voice, video or message request is not an approval, however urgent or familiar it sounds. The person named must approve it here, on their own seat and their own device.
+Aisha Al Marri
+Arjun Menon
+Ask for a step-up approval
+Ayesha Siddiqui
+Bonus or off-cycle payment
+Change of salary account
+Choose a person
+Closed
+Demo scene: sample data. Nothing here is filed, sent or kept after you reload.
+Emily Carter
+Fatima Al Ketbi
+Fill a sample account
+Governance
+Grace Wanjiru
+Hamdan Al Dhaheri
+Hessa Al Mheiri
+Home
+How did this reach you
+I am raising it myself, here
+James Whitfield
+Jose Reyes
+Juma Al Zaabi
+KN
+Karim Saade
+Kavya Iyer
+Khalid Al Nuaimi
+Latifa Al Hammadi
+Lina Khoury
+Majid Al Ketbi
+Maria Santos
+Mariam Al Suwaidi
+Moza Al Kaabi
+MubinFlow demo: fictional data
+New account number (IBAN)
+Nimal Perera
+No requests yet.
+Noora Al Shamsi
+Omar Farouk
+Open
+Operations
+Pay
+People
+Priya Nair
+Rafiq Hossain
+Raise the request
+Rashid Al Falasi
+Reason
+Reports
+Requests
+Saeed Al Mazrouei
+Sara Haddad
+Search
+Search people and actions
+Setup
+Shamma Al Zaabi
+Signed in as
+Step-up approval
+Vikram Rao
+What is it
+Who is it for
+Youssef Adel
+[aria-label] Hide amounts
+[aria-label] Location
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] New step-up request
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/latency
+, General manager
+174
+5
+All Not shown Not shown Not shown Not shown 17.1 h (174)
+Approval routing
+Approval speed
+By approver role
+By department
+Compliance 9.9 h (6) Fewer than 5 Fewer than 5 Fewer than 5 Not shown
+Corporate banking 12.5 h (12) 24.7 h (11) Fewer than 5 Fewer than 5 Not shown
+Credit and risk 8.8 h (7) 27 h (7) Fewer than 5 Fewer than 5 Not shown
+Demo scene: sample data. Nothing here is filed, sent or kept after you reload.
+Department Leave Expenses Hiring Account changes All kinds
+Executive office Fewer than 5 27.7 h (6) Fewer than 5 Fewer than 5 Not shown
+Finance 8 h (6) 37 h (5) Fewer than 5 Fewer than 5 Not shown
+From the audit trail
+Governance settings
+Home
+Hours from the request to the decision, the middle value. It shows where work waits. It is process data: no person is named, ranked or compared.
+Hours to decide, by requester's department
+Human resources 10.3 h (8) 10.1 h (5) Fewer than 5 Fewer than 5 Not shown
+Information technology 8.4 h (5) Fewer than 5 Fewer than 5 Fewer than 5 Not shown
+KN
+Khalid Al Nuaimi
+Law watch
+Median hours from request to decision
+MubinFlow demo: fictional data
+Operations
+Operations 9.8 h (10) 21.3 h (7) Fewer than 5 Fewer than 5 Not shown
+Pay
+People
+Reports
+Requests counted
+Retail and branches 6 h (13) 32 h (12) 72.5 h (6) Fewer than 5 Not shown
+Search
+Search people and actions
+Setup
+Signed in as
+Smallest group shown
+The records beyond the trail are a sample history for this demo, marked as such. Change the smallest group in the governance settings.
+Where approvals wait, by department and by kind of request. This is about the process, not about people.
+[aria-label] Group by
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Fewer than 5 requests
+[title] Hidden: it would give away a group smaller than the minimum
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/routing
+, General manager
+0
+5
+5 approvals wait in the product; none needs a stand-in today. The demo checks them and never moves them.
+6
+Access or a role change
+Approval routing
+Approval speed
+Arjun Menon has not acted within the service time. No one can stand in yet.
+Bank letter
+Confirm the proposal
+Demo scene: sample data. Nothing here is filed, sent or kept after you reload.
+Expense claim
+Fatima Al Ketbi can act. Nothing to do.
+Fatima Al Ketbi has not acted within the service time. No one can stand in yet.
+Governance settings
+HR manager already signs another step of this request, so using them would merge two required levels.
+Home
+KN
+Khalid Al Nuaimi
+Khalid Al Nuaimi is on leave. No one can stand in yet.
+Law watch
+Line manager is on leave; the table names HR manager.
+MubinFlow demo: fictional data
+Need a person's decision
+Needs a stand-in
+Needs the owner
+Nobody holds the head of corporate banking (deputy) seat in this company. Name a holder in the signing table.
+Nobody holds the systems engineer seat in this company. Name a holder in the signing table.
+On track
+Open who signs what
+Operations
+Pay
+People
+Rashid Al Falasi is on leave. Route to Fatima Al Ketbi (HR manager).
+Reports
+Rerouted
+Route to Fatima Al Ketbi
+Salary certificate
+Sample queue
+Sample steps
+Search
+Search people and actions
+Setup
+Signed in as
+Signs: HR manager then General manager. Waiting on General manager for 9 hours.
+Signs: HR manager then General manager. Waiting on HR manager for 6 hours.
+Signs: HR manager. Waiting on HR manager for 30 hours.
+Signs: Line manager then HR manager then IT manager. Waiting on IT manager for 40 hours.
+Signs: Line manager then HR manager. Waiting on Line manager for 31 hours.
+Signs: Line manager. Waiting on Line manager for 12 hours.
+The live approvals
+The only stand-in is the person who asked, and nobody signs their own request.
+The rule: A step goes to the stand-in the signing table names for that role. Never the person who asked. Never a role that already signs another step of the same request. Never someone on leave or gone. If nobody qualifies, the owner is asked to name one in the table. A step is late after 24 hours (set in the governance settings).
+Time off
+Vikram Rao has not acted within the service time. No one can stand in yet.
+Visa letter
+When someone who must sign is away, has left or is late, the step goes to the stand-in the signing table names. A person still signs every step.
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/law
+, General manager
+0
+6
+Add a change note
+Approval routing
+Approval speed
+CBUAE rulebook (regulations and standards)
+Central Bank rulebook
+Check now
+Choose a policy
+Date it was published
+Demo scene: sample data. Nothing here is filed, sent or kept after you reload.
+Draft the redline
+Drafts
+Dress and conduct policy
+End of service policy
+Executive Regulation of the labour law
+Expenses policy
+Federal Decree-Law 33/2021 (labour relations)
+Federal Tax Authority
+Governance settings
+Hiring policy
+Home
+KN
+Khalid Al Nuaimi
+Law watch
+Leave policy
+Link to the official page
+MOHRE
+Ministerial Resolution 340 of 2026 (wage protection)
+MubinFlow demo: fictional data
+News and announcements (working hours, notices)
+No drafts yet.
+Not checked by hand in this session.
+Notice period policy
+Official sources for the handbook, and suggested changes to the written policies when one of them moves. A person reads the source, a person writes the words, a second person signs off.
+Operations
+Overtime policy
+Pay
+People
+Policy
+Probation policy
+Reports
+Search
+Search people and actions
+Setup
+Signed in as
+Sources
+Suggested changes
+Tax guidance for natural persons and businesses
+The source's own words (paste them)
+This is a suggestion for a person to judge. It is not published, it does not change the stored policy, and it is not a legal opinion. The demo reads no website: a browser page must not, and reading sources is a backend job.
+Title of the change
+Tracked sources
+UAE legislation portal
+Waiting for sign-off
+[aria-label] Add a change note
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+https://mohre.gov.ae/en/media-center/news/ (only part of the address is known: complete it before you rely on it) · research note S19, read 29 November 2026
+https://rulebook.centralbank.ae/en/rulebook/ (only part of the address is known: complete it before you rely on it) · research note S11 to S15, S24 to S26, read 29 November 2026
+https://tax.gov.ae/ (only part of the address is known: complete it before you rely on it) · research note S22, read 29 November 2026
+https://uaelegislation.gov.ae/en/legislations/1541 · research note S4, read 29 November 2026
+https://uaelegislation.gov.ae/en/legislations/1547 · research note S5, read 29 November 2026
+https://www.mohre.gov.ae/assets/download/1f19ab7b/Ministerial%20Res... · research note S17, read 29 November 2026
+⌘K
+## #/intel/governance-settings
+, General manager
+A cell with fewer requests is hidden. The research note suggests 10 for managers; they do not see this page. Unit: requests. Allowed 2 to 50. Now 5; starts at 5.
+A change confirmed this close applies from the next run. Unit: days. Allowed 0 to 14. Now 3; starts at 3.
+A changed account inside this window before pay day needs checking. Unit: days. Allowed 1 to 60. Now 14; starts at 14.
+A late step goes to the next delegate inside the signing table. Unit: hours. Allowed 4 to 168. Now 24; starts at 24.
+A new joiner is someone who joined within
+A second person and a second device for money that moves.
+A step is late after
+Account change counts as close to the pay date within
+An account change takes effect after this wait. Unit: hours. Allowed 0 to 168. Now 24; starts at 24.
+Apply a reroute without a person
+Approval routing
+Approval speed
+Case binder
+Clears a worker for a client site while papers are in date.
+Close to a pay run means within
+Compiles one person's records for a case into one file.
+Cooling-off after the confirmation
+Demo scene: sample data. Nothing here is filed, sent or kept after you reload.
+Demo tenant, bank sector. The company decides its own legal settings and remains the controller of its data. Nothing on these pages says that a use is lawful. To see another tenant, add ?sector=insurer, ?sector=sme or ?tenant=real to the address.
+Finds payroll records that need a person's look.
+Governance settings
+Home
+KN
+Keep a compiled binder for
+Khalid Al Nuaimi
+Law watch
+Modules
+MubinFlow demo: fictional data
+New joiners with no papers on file are listed. Unit: days. Allowed 14 to 120. Now 60; starts at 60.
+No attendance, sign-in or approved leave for this long. Unit: days. Allowed 14 to 180. Now 45; starts at 45.
+Numbers
+Off
+Off: each reroute is a proposal a person confirms. Allowed 0 to 1. Now 0; starts at 0.
+On
+Operations
+Paid with no activity for
+Pay
+Payroll checks
+People
+Register rows proposed: G01, G02.
+Register rows proposed: G01.
+Register rows proposed: G03.
+Register rows proposed: G04.
+Register rows proposed: G05.
+Register rows proposed: G06.
+Register rows proposed: G07.
+Reports
+Required (above 0) before a real tenant switches the binder on. The client decides the period. Unit: days. Allowed 0 to 3650. Now 0; starts at 0.
+Risk that remains: A reading aid. It fetches nothing in the demo and publishes nothing, ever.
+Risk that remains: Analyses employee data. A person reviews every finding; nothing happens to anyone automatically.
+Risk that remains: Holds papers' end dates. Built for site-based work; hidden where it does not fit.
+Risk that remains: Keeps every required level; a person always signs.
+Risk that remains: Process data. Small groups are hidden; no person is named or ranked.
+Risk that remains: Pulls one person's records together. Needs a purpose, a reason per case and a retention period. Makes no claim about admissibility.
+Risk that remains: The demo code is simulated. Real strength needs passkeys and the backend.
+Routes a stalled step to the next delegate in the table.
+Save
+Search
+Search people and actions
+Setup
+Shows where approvals wait, by department and kind.
+Signed in as
+Site passport
+Smallest group shown
+Step-up approval
+Switched off
+Switched on
+The modules this company has, what each one adds, and the numbers behind them.
+The worker is still cleared, with a warning. Unit: days. Allowed 7 to 90. Now 30; starts at 30.
+Tracks official sources and drafts suggested policy changes.
+Warn when a paper ends within (module off)
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/bus-factor
+, General manager
+0
+1-on-1 brief
+12
+5
+7
+All
+Approvals
+Book the plan
+Bus-factor
+Calendar check
+Contractor signals
+Decision log
+Decline
+Held by Fatima Al Ketbi, Grace Wanjiru. 2 people meet the level the grade needs (skill matrix).
+Held by Fatima Al Ketbi. 11 request types name this signer; held by 1, with 1 in the delegate role.
+Held by Fatima Al Ketbi. The access list gives this admin role to 1 person.
+Held by Grace Wanjiru. The access list gives this admin role to 1 person.
+Held by Juma Al Zaabi, Arjun Menon. 2 open tasks, all assigned to the people listed.
+Held by Karim Saade. The access list gives this admin role to 1 person.
+Held by Khalid Al Nuaimi. 5 request types name this signer; held by 1, with 0 in the delegate role.
+Held by Khalid Al Nuaimi. The access list gives this admin role to 1 person.
+Held by Omar Farouk, Latifa Al Hammadi. 2 people meet the level the grade needs (skill matrix).
+Held by Vikram Rao. 1 person meets the level the grade needs (skill matrix).
+Held by Vikram Rao. 7 request types name this signer; held by 1, with 1 in the delegate role.
+Held by Vikram Rao. The access list gives this admin role to 1 person.
+Home
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+New-hire progress
+One person
+One person or none
+Operations
+Pay
+People
+Plans booked
+Project: October month-end close
+Projects
+Proposed: Cross-train on Project: October month-end close: shadow Juma Al Zaabi, for Nimal Perera, due 2026-11-26.
+Proposed: Cross-train on Signs as General manager: shadow Khalid Al Nuaimi, for Sara Haddad, due 2026-11-26.
+Proposed: Cross-train on Signs as HR manager: shadow Fatima Al Ketbi, for Ayesha Siddiqui, due 2026-11-26.
+Proposed: Cross-train on Signs as IT manager: shadow Vikram Rao, for Ayesha Siddiqui, due 2026-11-26.
+Proposed: Cross-train on Skill: Client relationships: shadow Omar Farouk, for Rashid Al Falasi, due 2026-11-26.
+Proposed: Cross-train on Skill: People records and pay: shadow Fatima Al Ketbi, for Ayesha Siddiqui, due 2026-11-26.
+Proposed: Cross-train on Skill: Systems administration: shadow Vikram Rao, for Emily Carter, due 2026-11-26.
+Proposed: Cross-train on System role: Finance manager: shadow Karim Saade, for Juma Al Zaabi, due 2026-11-26.
+Proposed: Cross-train on System role: General manager: shadow Khalid Al Nuaimi, for Sara Haddad, due 2026-11-26.
+Proposed: Cross-train on System role: HR manager: shadow Fatima Al Ketbi, for Grace Wanjiru, due 2026-11-26.
+Proposed: Cross-train on System role: HR officer: shadow Grace Wanjiru, for Fatima Al Ketbi, due 2026-11-26.
+Proposed: Cross-train on System role: IT administrator: shadow Vikram Rao, for Emily Carter, due 2026-11-26.
+Read from: role profiles, the who-signs table and its delegates, the access list, the skill matrix and open tasks. Anyone on booked leave today does not count as covering. No message or document content is read, and no person is scored.
+Reports
+Role review prompts
+Roles
+Roll-call
+Search
+Search people and actions
+Setup
+Signed in as
+Signs as General manager
+Signs as HR manager
+Signs as IT manager
+Skill: Client relationships
+Skill: People records and pay
+Skill: Systems administration
+Skills
+Skills and gigs
+System rights
+System role: Finance manager
+System role: General manager
+System role: HR manager
+System role: HR officer
+System role: IT administrator
+Two people
+Waiting for a plan
+Weekly pulse
+Who alone holds a skill, an approval or a system right, so you can train a second person before it matters. The list is about the capability, not about anyone's worth.
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Show
+[aria-label] Single points of failure
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/skills
+, General manager
+1-on-1 brief
+A short project that needs a few days of someone's time. The list shows only people who opted in, whose confirmed skills fit and who are free in the window.
+Add a skill of your own
+Add skill
+Anti-money-laundering checks
+Bus-factor
+Calendar check
+Cash and counter control
+Client relationships
+Confirm
+Contractor signals
+Credit analysis
+Customer data protection
+Customer service
+Days of work
+Decision log
+From
+Home
+Internal gigs
+KN
+Khalid Al Nuaimi
+Leading a team
+Let managers and HR use my confirmed skills to suggest me for short internal projects
+Level 1
+Level 2
+Level 2 of 4. Your goal: Management reports on time.
+Level 2 of 4. Your goal: Regulator queries answered in 5 days.
+Level 3
+Level 4
+Level 4 of 4. Years in the bank (skill matrix).
+Level of Customer data protection
+Level of Leading a team
+Level of Management reporting
+Level of Management reports on time
+Level of Regulator queries answered in 5 days
+Management reporting
+Management reports on time
+MubinFlow demo: fictional data
+New-hire progress
+No gigs posted.
+No one who has opted in has confirmed this skill. 30 of 30 have not opted in.
+Operations
+Pay
+Payments handling
+People
+People records and pay
+Post the gig
+Project
+Read from: the skill matrix (years in the bank), training done and your own goals. Nothing is taken from outside the app, and nothing about health, religion, nationality or union is ever derived. Withdraw your consent at any time and your skills leave every match.
+Reconciliation
+Regulator queries answered in 5 days
+Remove
+Reports
+Role review prompts
+Roll-call
+Search
+Search people and actions
+Setup
+Signed in as
+Skill
+Skills and gigs
+Skills come from your own records as suggestions. You confirm, change or remove each one, and you choose whether others can use them for short internal projects.
+Skills it needs
+Suggested from your records
+Systems administration
+To
+Weekly pulse
+Who has a skill
+Your skills
+[aria-label] Gigs
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] People with this skill
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[aria-label] Your skills
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/ramp
+, General manager
+1-on-1 brief
+Bus-factor
+Calendar check
+Contractor signals
+Decision log
+First goal set Not yet (day 22). Past hires: median day 11.5, from 4 hires.
+First goal set Reached (the date was not recorded). Not enough past hires to compare (2 so far).
+First task done Not yet (day 22). Past hires: median day 3, from 4 hires.
+First task done Not yet (day 326). Not enough past hires to compare (2 so far).
+Five tasks done Not yet (day 22). Past hires: median day 17.5, from 4 hires.
+Five tasks done Not yet (day 326). Not enough past hires to compare (2 so far).
+Home
+How a new hire's first weeks compare with how past hires in the same department went. It shows where they are, not how good they are.
+Joiner checklist complete Not yet (day 22). Past hires: median day 23.5, from 4 hires.
+Joiner checklist complete Not yet (day 326). Not enough past hires to compare (2 so far).
+KN
+Kavya Iyer
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+New-hire progress
+Operations
+Pay
+People
+Rafiq Hossain
+Read from: tasks done, goals set, training done and the joiner checklist in this app, and the onboarding records of past hires in the same department. A median needs at least three past hires. No attendance, location or message data is used.
+Reports
+Role review prompts
+Roll-call
+Search
+Search people and actions
+Setup
+Signed in as
+Skills and gigs
+Started 2025-12-05, day 326
+Started 2026-10-05, day 22
+Training done Not yet (day 22). Past hires: median day 19.5, from 4 hires.
+Training done Not yet (day 326). Not enough past hires to compare (2 so far).
+Weekly pulse
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] New hires
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/one-on-one
+, General manager
+1-on-1
+1-on-1 brief
+2026-09-29
+2026-10-06
+Actions agreed
+Add a topic to the agenda
+Add topic
+Agenda (shared)
+Arjun Menon
+Arjun Menon with Jose Reyes
+Arjun Menon with Rafiq Hossain
+Bus-factor
+Calendar check
+Contractor signals
+Decision log
+Fatima Al Ketbi
+HR sees that a meeting took place, never what was said.
+Hamdan Al Dhaheri
+Hessa Al Mheiri
+Home
+KN
+Karim Saade
+Khalid Al Nuaimi
+Lina Khoury
+Mariam Al Suwaidi
+Meetings held
+MubinFlow demo: fictional data
+New-hire progress
+No date set
+No date set.
+None yet.
+Nothing on the agenda yet.
+Operations
+Pay
+People
+Prepare for a one-to-one from the records already in the app, and keep one agenda both of you can see.
+Prepare the brief
+Rashid Al Falasi
+Read from: goals and key results, tasks, leave, recognition notes and last meeting's open questions in this app. The brief and the manager's private notes are the manager's alone: the person sees the shared agenda, the date and the actions agreed. Nothing is read from Slack or Jira, and nothing is recorded.
+Reports
+Role review prompts
+Roll-call
+Sara Haddad
+Search
+Search people and actions
+Setup
+Signed in as
+Skills and gigs
+Vikram Rao
+Weekly pulse
+With your manager
+Your manager has not set a date yet.
+Your team
+[aria-label] Actions agreed
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Shared agenda
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/role-creep
+, General manager
+0 of 3 tasks outside the profile
+0 of 4 tasks outside the profile
+0 of 5 tasks outside the profile
+1
+1 of 3 tasks outside the profile
+1 of 4 tasks outside the profile
+1 of 5 tasks outside the profile
+1-on-1 brief
+2 items, 40%
+2 of 5 tasks do not match the profile:
+30
+40% outside the profile
+5 tasks due between 2026-08-28 and 2026-11-26 matched against 3 responsibilities, the purpose and the KPIs of the Operations manager profile, by shared words. It is a prompt to look, not a finding.
+Aisha Al Marri, Relationship manager
+Approve the salary file release, due 2026-10-24
+Arjun Menon
+Ayesha Siddiqui, Teller
+Below the threshold
+Book a review
+Bus-factor
+Calendar check
+Contractor signals
+Decision log
+Decline
+Emily Carter, Systems engineer
+Fatima Al Ketbi, HR manager
+Grace Wanjiru, HR officer
+Hamdan Al Dhaheri, Branch manager
+Hessa Al Mheiri, Compliance officer
+Home
+Jose Reyes, Payments officer
+Juma Al Zaabi, Accountant
+KN
+Karim Saade, Finance manager
+Kavya Iyer, Teller
+Khalid Al Nuaimi
+Khalid Al Nuaimi, General manager
+Latifa Al Hammadi, Relationship officer
+Lina Khoury, Credit and risk manager
+Majid Al Ketbi, Credit analyst
+Maria Santos, Customer service officer
+Mariam Al Suwaidi, Branch manager
+Moza Al Kaabi, Teller
+MubinFlow demo: fictional data
+New-hire progress
+Nimal Perera, Archive clerk
+Noora Al Shamsi, Customer service officer
+Omar Farouk, Relationship manager
+Operations
+Operations manager. Grade 7 (Grades 7A to 7C).
+Pay
+People
+People checked
+Plan the month-end late shift, due 2026-10-31
+Priya Nair, Credit analyst
+Prompt at
+Prompts to look at
+Rafiq Hossain, Payments officer
+Rashid Al Falasi, Head of corporate banking
+Read from: tasks given in the last 60 days and the next 30, and each person's role profile (responsibilities, purpose and KPIs). A task matches by shared words. Nothing is written to a grade, and the people checked are told nothing by this page.
+Reason, if you decline
+Reports
+Role review prompts
+Roll-call
+Saeed Al Mazrouei, Teller
+Sara Haddad, Executive assistant
+Search
+Search people and actions
+Setup
+Shamma Al Zaabi, Operations officer
+Shown so the numbers can be checked. None of these is a prompt.
+Signed in as
+Skills and gigs
+Vikram Rao, IT manager
+Weekly pulse
+When the work a person was given no longer matches their role profile, here is a prompt to look at the role or the grade. It never changes either.
+Youssef Adel, AML analyst
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Role review prompts
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/contractors
+, General manager
+0
+0 of 5 signals
+1,800.00
+1-on-1 brief
+12,500.00
+18,000.00
+2
+2 of 5 signals
+2,000.00
+2026-05
+2026-06
+2026-07
+2026-08
+2026-09
+2026-10
+3 of 5 signals
+3,000.00
+3,400.00
+4
+4,200.00
+5 of 5 signals
+5,100.00
+6,500.00
+A company email address was issued. The company's own mailbox is in use.
+A long engagement. 19 months since 2025-03-01; the company's threshold is 12.
+A long engagement. 23 months since 2024-11-01; the company's threshold is 12.
+A long engagement. 44 months since 2023-02-01; the company's threshold is 12.
+AED
+AED 1,800.00
+AED 12,500.00
+AED 18,000.00
+AED 2,000.00
+AED 3,000.00
+AED 3,400.00
+AED 4,200.00
+AED 5,100.00
+AED 6,500.00
+An exclusivity clause is on file. The contract asks the contractor to work for this company only.
+Branch fit-out supervisor. Since 2024-11-01 (23 months).
+Brand designer. Since 2026-06-01 (4 months).
+Bus-factor
+Calendar check
+Contractor signals
+Contractors
+Daniel Okoye
+Decision log
+Decline
+Fixed hours are recorded. Set working hours are on the contractor's record.
+Home
+Invoices of Daniel Okoye
+Invoices of Layla Haddad
+Invoices of Mona Qasim
+Invoices of Tomas Novak
+KN
+Khalid Al Nuaimi
+Layla Haddad
+Mona Qasim
+Month Invoice
+MubinFlow demo: fictional data
+New-hire progress
+No signals found.
+Operations
+Pay
+People
+Prompt for review
+Read from: the contractor records, invoices and clauses the company holds. Whether an arrangement is employment is a legal question this page does not answer; the UAE rules for it are marked "not found, needs reading" in the legal register (L15). Contractors are kept apart from the payroll roster and from headcount.
+Reason, if you decline
+Reporting developer. Since 2023-02-01 (44 months).
+Reports
+Reviews booked
+Role review prompts
+Roll-call
+Search
+Search people and actions
+Setup
+Signed in as
+Signs in a contractor's arrangement that HR and legal may want to look at. These are facts from your own records, shown with where each came from. They are not a finding.
+Skills and gigs
+The same invoice every month. 6 invoices in a row for the same amount.
+Tomas Novak
+Translator. Since 2025-03-01 (19 months).
+Weekly pulse
+With 3 or more signals
+[aria-label] Contractors
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/clash
+, General manager
+1-on-1 brief
+2
+Aisha Al Marri
+Arjun Menon
+Ayesha Siddiqui
+Before you set a meeting, a shift or a deadline, see whether it meets a public holiday, Ramadan hours, the Friday prayer window or booked leave.
+Bus-factor
+Calendar check
+Contractor signals
+Date
+Deadline
+Decision log
+Drill
+Emily Carter
+Ends
+Fatima Al Ketbi
+Friday prayer window
+Grace Wanjiru
+Hamdan Al Dhaheri
+Hessa Al Mheiri
+Holiday dates entered
+Home
+Jose Reyes
+Juma Al Zaabi
+KN
+Karim Saade
+Kavya Iyer
+Khalid Al Nuaimi
+Meeting
+MubinFlow demo: fictional data
+New-hire progress
+Operations
+Pay
+People
+People involved
+Pick a date to check it.
+Ramadan dates
+Read from: the holiday dates, Ramadan dates and prayer window your company entered in Setup, and booked leave in Time off. No foreign calendar and no profile of anyone is used.
+Reports
+Role review prompts
+Roll-call
+Search
+Search people and actions
+Setup
+Shift
+Signed in as
+Skills and gigs
+Starts
+Try a date
+Weekly pulse
+What is it
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+none
+not set
+⌘K
+## #/intel/housing
+, General manager
+/
+HR switches modules on in Setup.
+Home
+Housing and bed-space is not on for your company
+It is off for the bank profile.
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+Operations
+Pay
+People
+Reports
+Search
+Search people and actions
+Setup
+Signed in as
+[aria-label] Hide amounts
+[aria-label] Location
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/ppe
+, General manager
+/
+HR switches modules on in Setup.
+Home
+It is off for the bank profile.
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+Operations
+PPE and uniform is not on for your company
+Pay
+People
+Reports
+Search
+Search people and actions
+Setup
+Signed in as
+[aria-label] Hide amounts
+[aria-label] Location
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/roll-call
+, General manager
+1-on-1 brief
+Al Ain branch
+Bus-factor
+Calendar check
+Check a drill date first
+Contractor signals
+Decision log
+Each answer is the person's own. People with no answer are listed, not located. Push messages, WhatsApp and SMS are named seams and are not connected: today the prompt is in the app only. This page records answers; it does not tell anyone what to do in an emergency.
+Everyone
+Head office, Abu Dhabi
+Home
+KN
+Khalid Al Nuaimi
+Khalidiya branch, Abu Dhabi
+MubinFlow demo: fictional data
+New-hire progress
+No roll-call has been started.
+Operations
+Pay
+People
+Reports
+Role review prompts
+Roll-call
+Search
+Search people and actions
+Setup
+Signed in as
+Skills and gigs
+Start a roll-call
+Start for 30 people
+Weekly pulse
+Who
+Who is safe and who needs help, answered by each person for themselves. Nothing here tracks where anyone is.
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Roll-calls
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel-pay/liability
+, General manager
+0.00
+1,793,441.10
+108,305.14
+108,567.26
+11,060.48
+11,437.50
+11,812.50
+115,617.64
+12,562.50
+12,750.00
+15 January 2027
+15,372.98
+15,375.00
+16 December 2026
+16 November 2026
+17 March 2027
+18 February 2027
+2,250,566.10
+2,251,194.53
+2,251,822.94
+2,252,451.37
+2,303,871.46
+20 March 2027
+20,437.50
+20,625.00
+21,187.50
+21,750.00
+22.5
+27 January 2027
+27 October 2026
+27 October 2026 to the end of the month. Tomorrow's figure moves by the amount below.
+27,000.00
+27,187.50
+27,456.78
+27,750.00
+28 February 2027
+28 January 2027
+28 October 2026
+28,312.50
+29 October 2026
+3,937.50
+30
+30 October 2026
+31 October 2026
+31,469.32
+359,401.37
+36,562.50
+381,151.37
+39,269.28
+4 April 2027
+4,312.50
+4,799.32
+4,875.00
+403,765.41
+42,906.82
+430,952.91
+44,633.15
+446,742.81
+457,125.00
+475,055.31
+49,687.50
+5 December 2026
+5,812.50
+57,383.15
+58,926.03
+6 December 2026
+6 January 2027
+6,000.00
+6,187.50
+64,926.03
+66,465.75
+67,765.75
+7,312.50
+7,500.00
+72,465.75
+75,832.53
+85,020.03
+86,817.26
+9 March 2027
+9,187.50
+9,562.50
+9,674.32
+95,515.75
+AED
+AED 0.00
+AED 1,793,441.10
+AED 108,305.14
+AED 108,567.26
+AED 11,060.48
+AED 11,437.50
+AED 11,812.50
+AED 115,617.64
+AED 12,562.50
+AED 12,750.00
+AED 15,372.98
+AED 15,375.00
+AED 2,250,566.10
+AED 2,251,194.53
+AED 2,251,822.94
+AED 2,252,451.37
+AED 2,303,871.46
+AED 20,437.50
+AED 20,625.00
+AED 21,187.50
+AED 21,750.00
+AED 27,000.00
+AED 27,187.50
+AED 27,456.78
+AED 27,750.00
+AED 28,312.50
+AED 3,937.50
+AED 31,469.32
+AED 359,401.37
+AED 36,562.50
+AED 381,151.37
+AED 39,269.28
+AED 4,312.50
+AED 4,799.32
+AED 4,875.00
+AED 403,765.41
+AED 42,906.82
+AED 430,952.91
+AED 44,633.15
+AED 446,742.81
+AED 457,125.00
+AED 475,055.31
+AED 49,687.50
+AED 5,812.50
+AED 57,383.15
+AED 58,926.03
+AED 6,000.00
+AED 6,187.50
+AED 64,926.03
+AED 66,465.75
+AED 67,765.75
+AED 7,312.50
+AED 7,500.00
+AED 72,465.75
+AED 75,832.53
+AED 85,020.03
+AED 86,817.26
+AED 9,187.50
+AED 9,562.50
+AED 9,674.32
+AED 95,515.75
+Accrual method
+Accrue from joining
+Actuarial figure supplied
+Aisha Al Marri Not applicable (UAE national) 22.5
+Arjun Menon
+Ayesha Siddiqui
+Blocked until a method is chosen.
+By person
+Choose a method
+Computed entitlement: the labour-law formula run by the engine on the last basic wage, as if the person left on the day. Not an accounting provision until a method is chosen, and not a statement of what the law requires of the company.
+Dated events
+Day rate of the gratuity
+Day rate of unused leave
+Days in a year
+Download
+Download PDF
+Each line is the engine's figure for that person today.
+Earmark (a proposal)
+Earmark proposals are off. They are an optional setting; turn them on in the settings if the company wants to record proposals.
+Emily Carter
+End of service
+End of service: secondary source
+Entered by HR. The forecast takes each person off the ticker after their last day and pays the settlement.
+Fatima Al Ketbi Not applicable (UAE national) 22.5
+Forecast assumptions: Basic pay stays as it is today: no review, no promotion. Nobody leaves except the planned leavers entered by HR. Leave already approved counts as taken; no further leave is assumed. Leave left at a year end carries to the next year in full: the company's carry-over limit is not set here. Unpaid leave is counted as 0 days, as in the gratuity provision report.
+Grace Wanjiru
+Grace Wanjiru: 8 years of service
+Gratuity provision
+Hamdan Al Dhaheri Not applicable (UAE national) 22.5
+Hessa Al Mheiri Not applicable (UAE national) 22.5
+Home
+Jose Reyes
+Jose Reyes: 10 years of service
+Jose Reyes: Contract not renewed by agreement
+Jose Reyes: planned last working day (Contract not renewed by agreement)
+Juma Al Zaabi Not applicable (UAE national) 22.5
+KN
+Karim Saade
+Kavya Iyer Not yet eligible 0
+Kavya Iyer completes probation (no change to the gratuity: it counts from the first full year)
+Khalid Al Nuaimi
+Khalid Al Nuaimi Not applicable (UAE national) 22.5
+Last day counted
+Latifa Al Hammadi Not applicable (UAE national) 22.5
+Liability by person
+Liability ticker
+Lina Khoury
+Lina Khoury: 3 years of service
+Loans
+Majid Al Ketbi Not applicable (UAE national) 22.5
+Maria Santos
+Maria Santos: 9 years of service
+Mariam Al Suwaidi Not applicable (UAE national) 22.5
+Method
+Month by month, next 12 months
+Moza Al Kaabi Not applicable (UAE national) 22.5
+MubinFlow demo: fictional data
+Nimal Perera
+Nimal Perera: 3 years of service
+Nimal Perera: Resignation handed in, notice running
+Nimal Perera: planned last working day (Resignation handed in, notice running)
+No accrual method has been chosen. The forecast and the earmark wait for it: pick one in the box above (or in the settings). Today's figure is the computed entitlement only.
+No method chosen
+Noora Al Shamsi Not applicable (UAE national) 22.5
+Omar Farouk
+Omar Farouk: 14 years of service
+Omar Farouk: Retirement planned, agreed with the General manager
+Open the settings
+Operations
+Part of a year
+Pay
+People
+People counted
+People leaving
+Person End of service Leave days Leave value Total
+Planned leavers
+Priya Nair
+Priya Nair: 4 years of service
+Rafiq Hossain Not yet eligible 22.5
+Rafiq Hossain completes one year: the gratuity starts to count
+Rashid Al Falasi Not applicable (UAE national) 22.5
+Reports
+Required: none chosen
+Saeed Al Mazrouei Not applicable (UAE national) 22.5
+Sara Haddad
+Sara Haddad: 13 years of service
+Search
+Search people and actions
+Set method
+Setting money aside for this liability is a proposal. It needs sign-off and a bank connector, and this product never holds or moves money: an escrow of its own would need a licence. The approved alternative scheme under Article 51(8) is a seam, not built; it was not read in full.
+Settlements
+Setup
+Shamma Al Zaabi Not applicable (UAE national) 22.5
+Signed in as
+Statutory entitlement
+The liability at each month end, how it moves, and the cash that would leave for planned leavers (their settlement is due within 14 days of the last working day).
+Ticking by the day
+Total owed today
+Unused leave
+Unused leave: convention
+Vikram Rao
+Vikram Rao: 13 years of service
+What the company would owe for end of service and unused leave if each person left on 27 October 2026, from the engine.
+What the figures rest on
+Your auditor decides which method the accounts use.
+Youssef Adel
+Youssef Adel: 3 years of service
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Print or share
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] From the rule pack
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+convention
+last day 15 January 2027
+last day 28 February 2027
+last day 30 June 2027
+secondary
+⌘K
+## #/intel-pay/wps
+, General manager
+0
+2
+61
+AE** **** **** **** ***0027
+AE** **** **** **** ***0072
+Ask the bank for the routing code that matches this person's account.
+Bank file check
+Bank reconciliation
+Bank rule notes
+Bonus runs
+Branch pay
+Check again
+Check this text
+Checks before pay
+Download
+Download PDF
+Dubai Islamic Bank
+File check
+Fix list
+Fixed in this copy
+Format notes a person entered from the bank's own guide. A note with no check is a reminder and is never claimed as checked. A note without a source cannot be saved.
+Home
+Juma Al Zaabi, line 51
+KN
+Khalid Al Nuaimi
+Khalid Al Nuaimi, line 1
+Left
+Lines in the file
+Load the sample with faults
+MubinFlow demo: fictional data
+Nothing changes until you pick a fix. A fix edits the copy below, never the pay run.
+Now: AE** **** **** **** ***0072
+Now: Routing code ending 0001
+Off-cycle
+Open the pay run's fix step
+Operations
+Or paste file text to check
+Past runs
+Pay
+Pay run
+People
+Problems found
+Problems in the bank file before it goes to the bank, each with a proposed fix you pick, then a check again.
+Recurring charges
+Reports
+Salary file
+Salary file list
+Sample reminder: ask the bank for its current file guide before each year end. Source: Demo sample, not a bank document. Entered by Grace Wanjiru on 12 October 2026. Reminder only.
+Search
+Search people and actions
+Setup
+Sign-off
+Signed in as
+The IBAN does not add up: one digit is probably wrong.
+The bank decides what it accepts. Rules here are notes you entered with their source; the product ships none of its own and does not claim the file will be accepted. The bank-code table held here is partial and old.
+The wage protection system does not apply to this company, so this is a check of the bank file only. Change this in the settings.
+This month's file, as the pay run builds it.
+This routing code is not in the bank table held here (the table is partial and old).
+Use this fix
+What is being checked
+What-if
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Print or share
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel-pay/recurring
+, General manager
+0
+15.00
+150.00
+2,200.00
+300.00
+350.00
+4,175.00
+48
+560.00
+600.00
+7
+A new charge
+AED
+AED 15.00
+AED 150.00
+AED 2,200.00
+AED 300.00
+AED 350.00
+AED 4,175.00
+AED 560.00
+AED 600.00
+At stake each month
+Bank fee
+Bank reconciliation
+Billed after the car came back
+Billed for someone who left
+Billed in 2026-10 with no holder.
+Billed twice
+Billed twice in 2026-10.
+Bonus runs
+Branch pay
+Checks before pay
+Data analysis licence: price up 20%
+Design tool licence: two seats for Vikram Rao
+Dismissed
+Document editor licence: James Whitfield left on 2026-10-15
+Download
+Download PDF
+File check
+Findings are prompts, not decisions: nothing is cancelled and no supplier is contacted. Licence seats and the PRO retainer are lines entered from supplier invoices (the demo seeds them); fuel-card and bank-fee lines come from the fleet and reconciliation data. There is no finance ledger yet.
+Fuel card
+Fuel card FC-****-0856: billed on 2026-10-28, after the car came back on 2026-10-19
+Home
+IT licence
+It was not on last month's statement.
+KN
+Khalid Al Nuaimi
+Licences, retainers, cards and fees that may no longer be right. Each finding has next steps you can turn into tasks.
+Lines looked at
+Monthly PRO retainer: price up 20%
+MubinFlow demo: fictional data
+No one holds the car now.
+Nobody holds it
+Off-cycle
+Open findings
+Operations
+PRO retainer
+Past runs
+Pay
+Pay run
+People
+Price went up
+Recurring charges
+Remote meeting licence: nobody holds the seat
+Reports
+Salary file
+Salary file list
+Search
+Search people and actions
+Setup
+Show dismissed too
+Sign-off
+Signed in as
+The seat was billed on 2026-10-20, after the last working day.
+Up from the month before, billed on 1 line(s).
+Up from the month before, billed on 2 line(s).
+What-if
+Wps file processing fee: new this month
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Print or share
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+a month.
+⌘K
+## #/intel-pay/holdback
+, General manager
+0.00
+10,455.00
+105,000.00
+117,900.00
+133,200.00
+137,550.00
+141,600.00
+177,600.00
+212,400.00
+283,200.00
+38,400.00
+390.00
+4,185.00
+42,000.00
+44,400.00
+5,040.00
+57,600.00
+63,000.00
+70,800.00
+840.00
+88,800.00
+96,000.00
+A share of each salesperson's commission is held until the client's payment is recorded, then released on sign-off.
+A wage that is due cannot be held back. Hold-back applies only where the written commission plan says commission is earned when the client pays. Recovery of a clawback from later pay stays inside the Article 25 caps (20 percent for overpayments, 50 percent in all).
+AED
+AED 0.00
+AED 10,455.00
+AED 105,000.00
+AED 117,900.00
+AED 133,200.00
+AED 137,550.00
+AED 141,600.00
+AED 177,600.00
+AED 212,400.00
+AED 283,200.00
+AED 38,400.00
+AED 390.00
+AED 4,185.00
+AED 42,000.00
+AED 44,400.00
+AED 5,040.00
+AED 57,600.00
+AED 63,000.00
+AED 70,800.00
+AED 840.00
+AED 88,800.00
+AED 96,000.00
+Aisha Al Marri
+Al Waha Trading INV-2026-4100
+Al Waha Trading INV-2026-4122
+Business travel
+Client Invoice Sale State Next step
+Commission hold-back
+Commission to pay
+Compensation slider
+Corrections
+Deductions
+Download
+Download PDF
+Expenses
+Falcon Hospitality INV-2026-4121
+Fines
+Gulf Dunes Contracting INV-2026-4103
+Gulf Dunes Contracting INV-2026-4110
+Gulf Dunes Contracting INV-2026-4132
+Held
+Held until clients pay
+Home
+Jose Reyes
+KN
+Khaleej Packaging INV-2026-4120
+Khaleej Packaging INV-2026-4142
+Khalid Al Nuaimi
+Latifa Al Hammadi
+Marina Foods INV-2026-4102
+Marina Foods INV-2026-4131
+MubinFlow demo: fictional data
+Najm Retail Group INV-2026-4111
+Najm Retail Group INV-2026-4133
+Najm Retail Group INV-2026-4140
+No hold-back rule is on, so every commission statement is paid as it is today. A rule needs the plan clause and the date people accepted it: set it in the settings.
+Not held
+Not held Rule off
+Oasis Medical INV-2026-4112
+Oasis Medical INV-2026-4141
+Omar Farouk
+Operations
+Pay
+Pay before joining
+Pay-structure sandbox
+Payable now
+People
+Rafiq Hossain
+Ready to release
+Released
+Reports
+Revisions
+Rule off
+Sahara Logistics INV-2026-4101
+Sahara Logistics INV-2026-4130
+Salary hold
+Sales commission
+Sales lines of Aisha Al Marri
+Sales lines of Jose Reyes
+Sales lines of Latifa Al Hammadi
+Sales lines of Omar Farouk
+Sales lines of Rafiq Hossain
+Search
+Search people and actions
+Setup
+Signed in as
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Print or share
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+client paid 21 October 2026
+due 15 November 2026
+due 21 October 2026
+due 22 October 2026
+due 23 October 2026
+⌘K
+## #/intel-pay/slider
+, General manager
+14,600.00
+29,000.00
+43,600.00
+A proposal changes nothing until the employee has agreed and the General manager has signed it off.
+AED
+AED 14,600.00
+AED 29,000.00
+AED 43,600.00
+Aisha Al Marri
+Arjun Menon
+Ayesha Siddiqui
+Basic first, then allowances
+Basic salary a month
+Business travel
+Cash allowances a month
+Cash allowances first, then basic
+Commission hold-back
+Compensation slider
+Corrections
+Cost to the company, cash
+Deductions
+Demo sample, set by the company. VAT treatment: not modelled.
+Education stipend: 0 step of AED 500 a month
+Emily Carter
+Expenses
+Extra leave days above the contract: 0 day a year
+Family medical cover, higher tier: 0 tier above the basic policy
+Fatima Al Ketbi
+Fines
+Grace Wanjiru
+Hamdan Al Dhaheri
+Hessa Al Mheiri
+Home
+Jose Reyes
+Juma Al Zaabi
+KN
+Karim Saade
+Kavya Iyer
+Khalid Al Nuaimi
+Latifa Al Hammadi
+Lina Khoury
+Locked: not offered
+Majid Al Ketbi
+Maria Santos
+Mariam Al Suwaidi
+Move a slider to see the consequences.
+Moza Al Kaabi
+MubinFlow demo: fictional data
+Nimal Perera
+No proposal yet.
+Noora Al Shamsi
+Omar Farouk
+Operations
+Parking and fuel allowance in kind: 0 step of AED 200 a month
+Pay
+Pay before joining
+Pay-structure sandbox
+People
+Person
+Priya Nair
+Proposals
+Rafiq Hossain
+Rashid Al Falasi
+Reports
+Revisions
+Saeed Al Mazrouei
+Salary hold
+Sales commission
+Sara Haddad
+Search
+Search people and actions
+Setup
+Shamma Al Zaabi
+Signed in as
+Take the cash from
+The rule pack has no rule that limits how pay is split between basic and allowances; the GPSSA base question is not settled in the text read. The rules shown are the ones that choose which base a payment uses. Converting a statutory benefit to leave or cash was not found in the labour texts read, so statutory items are locked. VAT on staff goods and services is not modelled; the catalogue has a field for a person to fill. A proposal is not a contract change: it needs the employee's written agreement and sign-off, and the pay run never reads it.
+Trade
+Trade cash for something else with the total cost to the company held the same. The consequences are shown before anything can be proposed.
+Valued at the person's own day rate (basic pay / 30). VAT treatment: not modelled.
+Vikram Rao
+What changes (read this first)
+Worked out by the engine from the numbers you set above.
+Youssef Adel
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel-pay/travel
+, General manager
+. Rate source: Demo sample, not a published or company rate.
+1,750.00
+2,800.00
+3 day(s) at
+300.00
+350.00
+4 day(s) at
+5 day(s) at
+700.00
+900.00
+AED
+AED 1,750.00
+AED 2,800.00
+AED 300.00
+AED 350.00
+AED 700.00
+AED 900.00
+Attendance shows "Business travel" on: 1 December 2026, 2 December 2026, 3 December 2026, 4 December 2026.
+Attendance shows "Business travel" on: 16 November 2026, 17 November 2026, 18 November 2026, 19 November 2026.
+Attendance shows "Business travel" on: 3 November 2026, 4 November 2026, 5 November 2026.
+Attendance shows "Business travel" on: 9 November 2026, 10 November 2026, 11 November 2026, 12 November 2026, 13 November 2026.
+Business travel
+Commission hold-back
+Compensation slider
+Corrections
+Credit committee visit. 3 November 2026 to 5 November 2026, approved on 21 October 2026 by Khalid Al Nuaimi.
+Deductions
+Destination
+Download
+Download PDF
+Expenses
+Fines
+Home
+KN
+Khalid Al Nuaimi
+London:
+London: Hessa Al Mheiri
+MubinFlow demo: fictional data
+Mumbai:
+Mumbai: Arjun Menon
+Muscat:
+Muscat: Lina Khoury
+Needs a rate
+No per-diem rate is entered for Singapore. Enter a rate with its source.
+Operations
+Pay
+Pay before joining
+Pay-structure sandbox
+People
+Per-diem from the company's own rate table for approved trips, the days marked as business travel and an expense draft.
+Per-diem rates
+Rate a day (AED)
+Ready to settle
+Regulator meeting. 16 November 2026 to 19 November 2026, approved on 23 October 2026 by Khalid Al Nuaimi.
+Reports
+Revisions
+Salary hold
+Sales commission
+Save the rate
+Search
+Search people and actions
+Settle into an expense draft
+Setup
+Signed in as
+Singapore: Vikram Rao
+Source (the policy and its date)
+Systems conference. 1 December 2026 to 4 December 2026, approved on 26 October 2026 by Khalid Al Nuaimi.
+The company's own table. A rate without a source cannot be saved, and the product holds no rates of its own.
+VAT and corporate-tax treatment of per diems is not modelled: no rule was found in the research. Nothing here says a per diem is tax-free or deductible. The trips are seeded for the demo; in the product they come from approved travel requests.
+Vendor review. 9 November 2026 to 13 November 2026, approved on 22 October 2026 by Khalid Al Nuaimi.
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Print or share
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+a day =
+a day. Source: Demo sample, not a published or company rate. Entered 1 October 2026.
+⌘K
+## #/intel-pay/dependants
+, General manager
+. Summer flights, 1 ticket
+. Term 1 fees, invoice on file
+10 July 2026
+18,000.00
+2 September 2026
+2,300.00
+2,500.00
+3 of 4 left
+9,000.00
+AED
+AED 18,000.00
+AED 2,300.00
+AED 2,500.00
+AED 9,000.00
+Air ticket:
+Air tickets
+Allowances
+Allowed
+Anita spouse 31 January 2027 24 June 2027
+Arjun Menon
+Blocker
+Claims this year
+Contractual, not statutory. A claim over what is left is refused with the number left.
+Dependant Visa ends Emirates ID ends Renewal starts
+Dependants
+Dependants and allowances
+Document intake
+Document library
+Documents
+Documents read
+Download
+Download PDF
+Expiring
+Expiry list
+Family visas and Emirates IDs, and the school and air-ticket allowances, with the balance left. Renewals start 60 days before an expiry.
+Government letters
+Home
+ID: 10 January 2028 (in 440 days)
+ID: 12 October 2027 (in 350 days)
+ID: 25 April 2027 (in 180 days)
+James Whitfield
+James Whitfield leaves on 2026-10-15. 1 dependant visa(s) are still valid and must be cancelled when the sponsor's is.
+KN
+Karim Saade
+Khalid Al Nuaimi
+Left
+Lina Khoury
+Meera daughter 6 March 2027 10 March 2028
+MubinFlow demo: fictional data
+Omar Farouk
+Operations
+PRO cases
+Pay
+People
+Register
+Reports
+Rohan son 31 January 2027 11 December 2027
+School fees, Meera
+School fees, Rohan
+School fees:
+Search
+Search people and actions
+Setup
+Signed in as
+Sponsor
+Sponsor rules as read: a spouse, unmarried daughters, sons under 25 and children with special needs; a minimum salary of AED 4,000, or AED 3,000 with housing; a 6-month grace period after a visa ends; and a cancelled sponsor visa needs the dependants' visas cancelled. School and ticket allowances are contractual, not statutory. Terms from the contract: Contract 7.3: school fees up to AED 18,000 a child a year; 4 air tickets a year, up to AED 2,500 each.
+The dates are also in the expiring papers list: open it.
+Up to
+Visa: 2 December 2026 (in 36 days)
+Visa: 5 January 2027 (in 70 days)
+Visas
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Print or share
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+each
+⌘K
+## #/intel-pay/lattice
+, General manager
+10 years 19 April 2028 Not applicable Not applicable: a UAE national's end of service is under the pension law.
+10B
+10C
+5 years 19 April 2023 Not applicable Not applicable: a UAE national's end of service is under the pension law.
+66,500.00
+A promotion is not promised: the next grades are a map of what the company's own roles ask for.
+A promotion is not promised: this is a map of what the company's own roles ask for.
+AED
+AED 66,500.00
+After On At the current basic Note
+Aisha Al Marri
+An estimate from the labour-law gratuity formula, run by the engine on the last basic salary.
+Any person's next two grades and what the roles there ask for.
+Appraisals
+Arjun Menon
+Ayesha Siddiqui
+Band starts at
+Calibration and sign-off
+Career lattice
+Compensation planning
+Departments
+Download
+Download PDF
+Emily Carter
+End-of-service estimate
+Engagement surveys
+Estimate
+Fatima Al Ketbi
+From the labour-law formula, run by the engine.
+Goals
+Grace Wanjiru
+Grade 10C
+Hamdan Al Dhaheri
+Hessa Al Mheiri
+Home
+It assumes the person stays with the company to the date shown and takes no unpaid leave.
+Jose Reyes
+Juma Al Zaabi
+KN
+Karim Saade
+Kavya Iyer
+Khalid Al Nuaimi
+Latifa Al Hammadi
+Lina Khoury
+Majid Al Ketbi
+Maria Santos
+Mariam Al Suwaidi
+Moza Al Kaabi
+MubinFlow demo: fictional data
+Next: Executive (a step in the same level)
+Nimal Perera
+Noora Al Shamsi
+Now: Executive
+Omar Farouk
+Operations
+Pay
+People
+Person
+Priya Nair
+Rafiq Hossain
+Rashid Al Falasi
+Reports
+Saeed Al Mazrouei
+Sara Haddad
+Search
+Search people and actions
+Setup
+Shamma Al Zaabi
+Signed in as
+Skills
+The same level as now: no new skills are asked, only more time and results in the role.
+Training and learning
+Vikram Rao
+Workforce planning
+Youssef Adel
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Print or share
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel-pay/settings
+, General manager
+A wage that is due cannot be held back. This is only for a commission plan whose written terms say commission is earned when the client pays. It cannot be turned on without the clause and the date the people on the plan accepted it. Off by default.
+Accepted on
+Accrual method (required)
+Accrue from joining
+Actuarial figure supplied
+Allow earmark proposals on the liability ticker
+Applies
+Banks are excluded under Ministerial Resolution 340 of 2026, Art 4(10) (read in the English and the Arabic text). Whether an insurer is covered was not found, so an insurer starts at "not confirmed" and is treated as in scope until a person records the evidence.
+Changes
+Commission hold-back
+Current: none chosen.
+Deductions
+Dependants' renewal starts this many days early
+Does not apply
+Does the wage protection system apply?
+Each calendar day away
+Earmark proposals
+End of service
+Evidence (who confirmed it, and where)
+Home
+KN
+Khalid Al Nuaimi
+Method
+MubinFlow demo: fictional data
+Newest last. Take one back and the earlier value returns.
+Nights away
+No change yet: the settings are the starting ones.
+None chosen
+Not confirmed
+Off by default. A proposal moves no money and needs sign-off and a bank connector; an escrow run by this product would need a licence, so it is not offered.
+Operations
+Other settings
+Pay
+Pay calendar
+Pay elements
+Pay exclusions
+Pay groups
+Pay intelligence settings
+People
+Per-diem days count
+Plan clause (reference and wording)
+Price jump flagged above (percent)
+Reports
+Rule change preview
+Salary file settings
+Save
+Search
+Search people and actions
+Setup
+Share held (%)
+Signed in as
+Statutory entitlement
+The choices this module adds to the company's configuration. The company decides its own legal settings and remains the controller of its data.
+Turn hold-back on
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/exit
+, General manager
+1
+10
+2
+A what-if. It shows the steps, adds no leaver and changes no pay.
+Aisha Al Marri Relationship manager
+Aisha Al Marri, Not regulated
+Arjun Menon Operations manager
+Arjun Menon, Material risk taker
+Authorised individual
+Ayesha Siddiqui Teller
+Ayesha Siddiqui, Not regulated
+Choose a person
+Emily Carter Systems engineer
+Emily Carter, Not regulated
+End employment
+Endings in hand
+Entered by HR from the Central Bank's list of authorised positions. Which positions beyond the Board and Senior Management count was not found in the text read, so it is never worked out here.
+Exit follow-up survey
+Exit interviews
+Fatima Al Ketbi HR manager
+Fatima Al Ketbi, Authorised individual
+Grace Wanjiru HR officer
+Grace Wanjiru, Not regulated
+Hamdan Al Dhaheri Branch manager
+Hamdan Al Dhaheri, Material risk taker
+Hessa Al Mheiri Compliance officer
+Hessa Al Mheiri, Authorised individual
+Home
+James Whitfield Material risk taker Resignation 15 Oct 2026 0 of 2 done 6 open items.
+Joiners
+Jose Reyes Payments officer
+Jose Reyes, Not regulated
+Juma Al Zaabi Accountant
+Juma Al Zaabi, Not regulated
+KN
+Karim Saade Finance manager
+Karim Saade, Authorised individual
+Kavya Iyer Teller
+Kavya Iyer, Not regulated
+Khalid Al Nuaimi
+Khalid Al Nuaimi General manager
+Khalid Al Nuaimi, Authorised individual
+Labour-law what-if
+Latifa Al Hammadi Relationship officer
+Latifa Al Hammadi, Not regulated
+Leaver knowledge
+Leavers
+Lina Khoury Credit and risk manager
+Lina Khoury, Authorised individual
+Majid Al Ketbi Credit analyst
+Majid Al Ketbi, Not regulated
+Maria Santos Customer service officer
+Maria Santos, Not regulated
+Mariam Al Suwaidi Branch manager
+Mariam Al Suwaidi, Material risk taker
+Material risk taker
+Moza Al Kaabi Teller
+Moza Al Kaabi, Not regulated
+MubinFlow demo: fictional data
+New employee
+Nimal Perera Archive clerk
+Nimal Perera, Not regulated
+Noora Al Shamsi Customer service officer
+Noora Al Shamsi, Not regulated
+Not regulated
+Omar Farouk Relationship manager
+Omar Farouk, Not regulated
+Operations
+Pay
+People
+Person
+Person Regulated as Ending Last day Steps Clearance
+Person Role Regulated as
+Plan an ending
+Planned last working day
+Priya Nair Credit analyst
+Priya Nair, Not regulated
+Probation
+Rafiq Hossain Payments officer
+Rafiq Hossain, Not regulated
+Rashid Al Falasi Head of corporate banking
+Rashid Al Falasi, Authorised individual
+Regulated exits
+Regulated people
+Reports
+Saeed Al Mazrouei Teller
+Saeed Al Mazrouei, Not regulated
+Sara Haddad Executive assistant
+Sara Haddad, Not regulated
+Search
+Search people and actions
+Send to sign
+Setup
+Shamma Al Zaabi Operations officer
+Shamma Al Zaabi, Not regulated
+Show the steps
+Signed in as
+Signing links
+Signing profiles
+Steps open or overdue
+Steps the Central Bank text asks for when a regulated person leaves, with what is still open beside the settlement date. As we read the text; HR decides who is regulated.
+The company ends it
+The company ends the employment, or the person resigns
+The person resigns
+Transfers
+Vikram Rao IT manager
+Vikram Rao, Not regulated
+Who is regulated
+Youssef Adel AML analyst
+Youssef Adel, Not regulated
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Regulated as, Aisha Al Marri
+[aria-label] Regulated as, Arjun Menon
+[aria-label] Regulated as, Ayesha Siddiqui
+[aria-label] Regulated as, Emily Carter
+[aria-label] Regulated as, Fatima Al Ketbi
+[aria-label] Regulated as, Grace Wanjiru
+[aria-label] Regulated as, Hamdan Al Dhaheri
+[aria-label] Regulated as, Hessa Al Mheiri
+[aria-label] Regulated as, Jose Reyes
+[aria-label] Regulated as, Juma Al Zaabi
+[aria-label] Regulated as, Karim Saade
+[aria-label] Regulated as, Kavya Iyer
+[aria-label] Regulated as, Khalid Al Nuaimi
+[aria-label] Regulated as, Latifa Al Hammadi
+[aria-label] Regulated as, Lina Khoury
+[aria-label] Regulated as, Majid Al Ketbi
+[aria-label] Regulated as, Maria Santos
+[aria-label] Regulated as, Mariam Al Suwaidi
+[aria-label] Regulated as, Moza Al Kaabi
+[aria-label] Regulated as, Nimal Perera
+[aria-label] Regulated as, Noora Al Shamsi
+[aria-label] Regulated as, Omar Farouk
+[aria-label] Regulated as, Priya Nair
+[aria-label] Regulated as, Rafiq Hossain
+[aria-label] Regulated as, Rashid Al Falasi
+[aria-label] Regulated as, Saeed Al Mazrouei
+[aria-label] Regulated as, Sara Haddad
+[aria-label] Regulated as, Shamma Al Zaabi
+[aria-label] Regulated as, Vikram Rao
+[aria-label] Regulated as, Youssef Adel
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/knowledge
+, General manager
+11 May 2026
+18 Dec 2025
+2 Mar 2026
+3 of your entries.
+Annual reviews start in January. Ask credit risk for the updated limits first, then book the client meeting. Three clients need the review pack in Arabic. The review checklist is in the document system under Corporate banking.
+Branch cash order calendar
+Cash orders go in on Tuesday and Thursday before noon. Eid weeks need an extra order three days earlier. The armoured transport slot cannot be moved after confirmation.
+Corporate client reviews: annual cycle
+End employment
+Exit follow-up survey
+Exit interviews
+Former branch operations lead
+Former operations officer
+Former relationship officer
+Home
+Joiners
+KN
+Kept until 31 Dec 2029.
+Khalid Al Nuaimi
+Labour-law what-if
+Leaver knowledge
+Leavers
+Month-end card settlement checks
+MubinFlow demo: fictional data
+New employee
+Operations
+Pay
+People
+Probation
+Regulated exits
+Reports
+Run the settlement report after 18:00 on the last working day. Match the batch count against the card scheme file before posting. Two merchants always report late; ring them the next morning. Files are in the shared drive under Operations, then Card settlement.
+Search
+Search people and actions
+Search the wiki
+Send to sign
+Setup
+Signed in as
+Signing links
+Signing profiles
+Transfers
+Voice note: handover-corporate-reviews.webm (2.1 MB)
+What people wrote or said before leaving, kept by the company for the people who take over. No passwords or keys are kept.
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/survey
+, General manager
+0
+2 of 26
+26
+3 of 26
+4 of 26
+6 of 26
+9 of 26
+Answers by group
+Answers so far
+Asked of each leaver on or before the last day. The wording is the leaver's to read.
+By group
+Career growth
+Consent at exit
+Consents given
+Corporate and credit 7 Pay and benefits
+End employment
+Exit follow-up survey
+Exit interviews
+Group Answers Most common reason
+Home
+I agree that the company keeps my name, my last role and my contact details to tell me about future openings. The company does not look me up elsewhere. I can withdraw by asking HR.
+James Whitfield
+Joiners
+KN
+Khalid Al Nuaimi
+Labour-law what-if
+Leave both unticked to record a no.
+Leaver knowledge
+Leavers
+Moving away
+MubinFlow demo: fictional data
+My manager
+New employee
+Operations
+Operations and technology Not shown Fewer than 5
+Pay
+Pay and benefits
+People
+Probation
+Record the leaver's answers
+Regulated exits
+Reports
+Retail and branches 10 Career growth
+Search
+Search people and actions
+Send to sign
+Setup
+Signed in as
+Signing links
+Signing profiles
+Something else
+Support functions Not shown Held back so a small group cannot be worked out
+Surveys waiting
+Thirty days after my last day, send me a short, anonymous survey about why I left. My answers are counted with others and are never shown with my name. I can say no, and I can stop at any question.
+Thirty days after the last day, with the leaver's consent given at exit. HR sees groups, never a single answer.
+Transfers
+Why people left
+Work-life balance
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/decisions
+, General manager
+1
+1-on-1 brief
+4
+7
+Backfill a relationship manager role
+Budget
+Budget 2 1 0 0 1 0
+Budget. Expected: Digital sign-up above 60 percent of customers by year end. Measure: Digital sign-up share, monthly. Review on 31 Dec 2026.
+Budget. Expected: Overtime hours down a quarter with no rise in errors. Measure: Overtime hours; posting errors. Review on 30 Sep 2026.
+Bus-factor
+By decision type
+Calendar check
+Contractor signals
+Decision log
+Decisions
+Download
+Download PDF
+Hire
+Hire 3 2 1 1 0 0
+Hire two tellers for the Al Ain branch
+Hire. Expected: Overdue reviews under 5 within 90 days of joining. Measure: Open review count, compliance report. Review on 15 Nov 2026.
+Hire. Expected: Queue wait at the branch under 8 minutes at peak. Measure: Median peak queue wait, branch report. Review on 30 Sep 2026.
+Hire. Expected: Role filled in 60 days with no client attrition. Measure: Days to fill; clients lost in the period. Review on 31 Aug 2026.
+Home
+How it will be measured
+It can be reviewed from 15 Nov 2026.
+It can be reviewed from 31 Dec 2026.
+KN
+Khalid Al Nuaimi
+Learned: Filled in 82 days; one client moved. Start the search at notice, not at the last day.
+Learned: Hours fell but errors rose; the cut was reversed in two teams.
+Learned: Took over three portfolios by month 5.
+Learned: Wait fell to 7 minutes; the second hire was needed.
+Learning by type
+Met
+MubinFlow demo: fictional data
+New-hire progress
+Not a ranking
+Not met
+Not yet due
+Open a compliance analyst position
+Operations
+Overtime budget cut in operations
+Partly met
+Pay
+People
+Promote a credit analyst to senior analyst
+Promote a team leader in operations
+Promotion
+Promotion 2 1 1 0 0 1
+Promotion. Expected: Takes over two portfolios within 6 months. Measure: Portfolios held, manager's note. Review on 30 Jun 2026.
+Promotion. Expected: Team error rate falls by a fifth in 6 months. Measure: Posting error rate, operations report. Review on 15 Oct 2026.
+Record a decision
+Record it
+Record the review
+Reports
+Result
+Review on
+Review overdue
+Reviewed
+Role review prompts
+Roll-call
+Search
+Search people and actions
+Setup
+Signed in as
+Skills and gigs
+The decision
+This table has no names and no scores. A small number of decisions says little; read the sentences below it.
+Training budget raised for the digital programme
+Type
+Type Decisions Reviewed Met Partly met Not met Overdue
+Weekly pulse
+What each big decision should achieve, checked after its review date. Learning by type of decision, not a score for anyone.
+What should it achieve
+What was learned
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Print or share
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/pulse
+, General manager
+0
+1
+1-on-1 brief
+12 Oct 2026
+19 Oct 2026
+2
+3
+4
+6 answers.
+8 answers.
+A group needs at least 5 answers to be shown. No company total is shown beside the groups, so a hidden group cannot be worked out from it.
+Bus-factor
+Calendar check
+Contractor signals
+Decision log
+Demo: ask as if today were Friday
+Fewer than 5 answers: not shown.
+Fine
+Good
+Hard
+Head office
+Heavy
+Home
+How was your week?
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+New-hire progress
+One tap on Fridays. Answers are anonymous and shown only for groups of five or more. There is no view of one person.
+Operations
+Operations and technology
+Pay
+People
+Reports
+Results by group
+Retail and branches
+Role review prompts
+Roll-call
+Search
+Search people and actions
+Setup
+Signed in as
+Skills and gigs
+The pulse opens on Friday (30 Oct 2026). It is optional.
+Very good
+Week of
+Weekly pulse
+Why some groups are hidden
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/concerns
+, General manager
+0
+Calendar
+Case About Opened Status With
+Cases
+Checks
+Closed
+Concern cases
+Concerns
+Demo: anonymity is not implemented in this build
+Emiratisation
+Health insurance
+Home
+ILOE insurance
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+New
+No cases.
+Open
+Operations
+Pay
+Pension
+People
+Policies
+Raised by anyone through the concerns page. HR and the independent reviewer answer here; the reporter is never shown.
+Reports
+Safety incidents
+Search
+Search people and actions
+Setup
+Signed in as
+They use the page Raise a concern, outside this app. It asks nothing about them.
+Warnings
+Where reporters go
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/room
+, General manager
+0
+1 hour
+1,793,441.10
+24 hours
+7
+A line about it
+AED
+AED 1,793,441.10
+Add to the room
+Anti-bribery policy
+As if each person left on 27 Oct 2026, with basic salary as in the October pay run. Unpaid leave is counted as 0 days. Labour Law gratuity only: leave pay, notice pay and other dues are not in it.
+Code of conduct
+Contracts
+Cost and budget
+Data room
+Demo day: 27 Oct 2026.
+Demo: expires at once
+Demo: move the day on by 3 days
+Documents
+Documents for an investor, an auditor or the board, shared by a link that expires. Every open is logged and every page says who it was shared with.
+Download
+Download PDF
+End-of-service liability, as at 27 Oct 2026
+End-of-service liability, as at the demo day
+Enter a document
+Entered by finance or HR as records. The product computes no grant or vesting figure. The end-of-service liability below is the payroll engine's own.
+File name
+Finance officer, 14 Aug 2026, lease-head-office.pdf
+Finance officer, 2 Sep 2026, msa-payments-platform.pdf
+Finance officer, 20 Sep 2026, lti-grants-vesting.pdf
+Finance officer, 27 Oct 2026, gratuity-liability.pdf
+Grants and vesting
+Gratuity liability
+HR manager, 1 Jul 2026, anti-bribery-policy.pdf
+HR manager, 1 Jul 2026, code-of-conduct.pdf
+HR manager, 27 Oct 2026, headcount-payroll-october.pdf
+Headcount and payroll evidence, October
+Home
+KN
+Khalid Al Nuaimi
+Lasts
+Links
+Links in use
+Long-term incentive: grant and vesting record
+Make a link
+Make the link
+Master services agreement, payments platform
+MubinFlow demo: fictional data
+No links yet.
+Nothing opened yet.
+Office lease, head office
+Open
+Opens logged
+Operations
+Pay
+Payroll forecast
+Payroll journal
+People
+People and pay
+Policies
+Reports
+Search
+Search people and actions
+Section
+Setup
+Signed in as
+The company's usual lifetime (72 hours)
+Title
+Who it is for
+Who opened what
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Print or share
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/esg
+, General manager
+30
+30.688
+46.7%
+93.5%
+About 30.688 tonnes CO2e a year for 30 people (0 have no declared area or distance).
+Al Ain city centre
+Al Jimi
+Al Khalidiya
+Al Raha
+Al Reem Island
+Average basic pay of women as a percentage of men's, inside each grade band; basic pay only; a band shows only when it has at least 5 women and 5 men. Left out of the company figure: Grades 8 to 10.
+Board report
+Commuting days = 260 working days less remote days (a year) less leave and holiday days (a company entry).
+Commuting estimate
+Commuting, tonnes CO2e a year
+Company, bands shown 93.5%
+Company-wide counts only. Any breakdown with fewer than 5 people is not shown.
+Distances
+Distances and the factor are entered by the company with their sources; none is built into the product.
+Documents
+Download
+Download PDF
+Emiratisation and diversity
+Emission factor (kg CO2e per km, Car)
+Entries and their sources
+Executive
+Factor: 0.2 kg CO2e per km (Car). Source: Demo entry (fictional). Replace with the company's own source before use.
+Gender pay parity by grade band
+Grade band Women's average basic pay, as a percentage of men's
+Grades 1 to 4 97.4%
+Grades 5 to 7 88.8%
+Grades 8 to 10 Not shown: Fewer than 5 women or men
+HR dashboard
+Headcount
+Home
+Home area km one way Source Used
+Home areas are declared by staff and used here in groups only. Every distance and the factor need a stated source; without one they are not used.
+IT dashboard
+KN
+Khalid Al Nuaimi
+Khalifa City
+Leave
+Men 14
+Mohammed bin Zayed City
+MubinFlow demo: fictional data
+Musaffah
+Nationalities 11
+Nationality
+OKR report
+Operations
+Owner brief
+Pay
+Pay parity by grade band
+Pay parity, Emiratisation and diversity counts and a commuting estimate, with the method shown. For the company's own reporting.
+Pay parity, bands shown
+People
+People 30
+People counted
+Per person: distance for the declared home area (one way, km) x 2 x commuting days x emission factor per km.
+Prepared by the company from its own records. It has not been reviewed by an assurer.
+Reports
+Saadiyat Island
+Safety incidents report
+Save the factor
+Search
+Search people and actions
+Setup
+Signed in as
+Source of the factor
+Status
+UAE nationals
+UAE nationals 14 (46.7%)
+Women 16
+Workforce ESG report
+Workforce report for ESG reporting
+Yas Island
+Yes
+Zakhir
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] Method
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Print or share
+[aria-label] Sections
+[aria-label] Source, Al Ain city centre
+[aria-label] Source, Al Jimi
+[aria-label] Source, Al Khalidiya
+[aria-label] Source, Al Raha
+[aria-label] Source, Al Reem Island
+[aria-label] Source, Khalifa City
+[aria-label] Source, Mohammed bin Zayed City
+[aria-label] Source, Musaffah
+[aria-label] Source, Saadiyat Island
+[aria-label] Source, Yas Island
+[aria-label] Source, Zakhir
+[aria-label] Switch to dark theme
+[aria-label] km one way, Al Ain city centre
+[aria-label] km one way, Al Jimi
+[aria-label] km one way, Al Khalidiya
+[aria-label] km one way, Al Raha
+[aria-label] km one way, Al Reem Island
+[aria-label] km one way, Khalifa City
+[aria-label] km one way, Mohammed bin Zayed City
+[aria-label] km one way, Musaffah
+[aria-label] km one way, Saadiyat Island
+[aria-label] km one way, Yas Island
+[aria-label] km one way, Zakhir
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/culture-settings
+, General manager
+A permissioned index of documents with expiring links and an access log.
+A separate service where anyone can raise a concern and talk to HR and an independent reviewer.
+A short anonymous survey 30 days after the last day, with the leaver's consent.
+Alumni list and boomerang alert
+Anonymous concerns channel
+Anonymous weekly pulse
+As we read Fit and Proper Regulation C 4/2024 Art 4.11, 10.4 and 10.5. HR enters who is regulated. Not a statement that any exit is lawful.
+Auditor
+Bank
+Company
+Company decisions only. No ranking of people.
+Compare old payroll
+Compliance officer
+Consent is recorded at exit. HR sees groups of five or more only.
+Culture modules
+Data location
+Data requests
+Data room link lifetime (hours)
+Decision post-mortem log
+Defaults of a company type
+Demo tenant
+ESG workforce report
+Each module is switched on or off for this company. Where a module carries a legal risk it is off by default for a real company, with the risk beside the switch.
+Expected outcomes recorded with big decisions and checked later, by decision type.
+Finance enters documents. Links expire. Every open is logged.
+Follow-up exit survey
+Help
+Home
+Home area is declared by staff and used in groups only. Distances and factors need a stated source.
+Impact assessment reference (retention indicators)
+Import
+Independent reviewer for concerns
+Insurer
+Investor and board data room
+KN
+Khalid Al Nuaimi
+Knowledge capture at exit
+Knowledge kept for (months)
+MubinFlow demo: fictional data
+Needs a consent line and a retention period. No passwords or keys are collected.
+No individual view exists. Optional for staff.
+No primary text was read on this. Real anonymity needs the backend and a security review. Off for real tenants until the review is recorded.
+Now: Demo tenant
+On
+One tap on Fridays; results for groups of five or more.
+Only with consent given at exit; withdrawal removes the entry.
+Operations
+Pay
+Pay parity, Emiratisation and diversity counts, and a commuting estimate with its method.
+People
+People and culture modules
+People who agreed at exit to hear about openings, matched to open roles.
+Personal data kept
+Privacy and retention
+Prompts for a conversation, from HR-owned data, with the basis shown. No score.
+Questions the leaver answers in writing or by voice, kept in a searchable company wiki.
+Regulated roles in the exit flow
+Reports
+Retention indicators
+Retention run
+Search
+Search people and actions
+Security review reference (concerns channel)
+Settings these modules add
+Setup
+Signed in as
+Small or medium company
+Smallest group any result may show (never under 5)
+Steps the Central Bank text asks for when an authorised individual leaves, shown beside the settlement date.
+The company decides its own legal settings and stays the controller of its data. Nothing here says the product, or your use of it, is lawful.
+This is profiling (PDPL Art 1). Off for real tenants. Needs an impact assessment reference. Never automated action.
+Your decision
+[aria-label] Alumni list and boomerang alert: on
+[aria-label] Anonymous concerns channel: on
+[aria-label] Anonymous weekly pulse: on
+[aria-label] Decision post-mortem log: on
+[aria-label] ESG workforce report: on
+[aria-label] Follow-up exit survey: on
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Investor and board data room: on
+[aria-label] Knowledge capture at exit: on
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Regulated roles in the exit flow: on
+[aria-label] Retention indicators: on
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/report
+Bribery
+Check a case
+Choose one
+Demo keys: WB-DEMO-HARA-0001 or WB-DEMO-FRAU-0002.
+Demo: anonymity is not implemented in this build
+Fraud
+Harassment
+Leave out anything that would name you if you want to stay unknown.
+Open my case
+Raise a concern
+Raise a concern, or check one you raised
+Safety
+Send
+Something else
+What happened
+What is it about
+You do not have to give your name. This page does not ask who you are. The HR team and an independent reviewer can answer you here.
+Your key
+Zarqan Demo Bank
+## #/intel/whatif
+, General manager
+109,106.51
+117,881.51
+2
+27 whole days, rounded down Our convention
+5
+7,325.00
+8
+8,775.00
+A deduction from final pay (optional)
+A route under Art 54, not a forecast of any result
+AED
+AED 109,106.51
+AED 117,881.51
+AED 7,325.00
+AED 8,775.00
+Aisha Al Marri, 7A
+Arjun Menon, 7C
+Art 53: 14 days from the end of the contract (our reading of the trigger: the last working date)
+Ayesha Siddiqui, 2A
+Check it
+Claim value if disputed, AED (default: what is owed)
+Computed total
+Court-ordered debt (Art 25(1)(g))
+Deduction for a violation (Art 25(1)(f))
+Deduction for damage (Art 25(1)(h))
+Deductions from final pay only within 3 months of the date due, unless agreed (Executive Regulation Art 29) Executive Regulation (Cabinet Resolution 1 of 2022), Article 29
+Dismissal without notice (Art 44)
+Download
+Download PDF
+Emily Carter, 5B
+Emiratisation
+End employment
+End-of-service gratuity
+Exit follow-up survey
+Exit interviews
+Fatima Al Ketbi, 8A
+Figure Amount Result Rule status
+Figures
+Final dues due by 10 Dec 2026
+Final dues paid by 10 Dec 2026 (Art 53) Federal Decree-Law 33 of 2021, Article 53
+Grace Wanjiru, 4B
+Gratuity of the Labour Law Our convention
+Gratuity plus leave pay
+Hamdan Al Dhaheri, 7A
+Hessa Al Mheiri, 6A
+Home
+How it ends
+Items missing
+Joiners
+Jose Reyes, 3A
+Juma Al Zaabi, 4C
+KN
+Karim Saade, 8C
+Kavya Iyer, 1A
+Khalid Al Nuaimi
+Khalid Al Nuaimi, 10B
+Labour-law what-if
+Last working date 26 Nov 2026 Our convention
+Latifa Al Hammadi, 5C
+Leaver knowledge
+Leavers
+Leaves out notice pay, deductions and other dues
+Lina Khoury, 8B
+Majid Al Ketbi, 5C
+Maria Santos, 3A
+Mariam Al Suwaidi, 7B
+Missing
+Moza Al Kaabi, 1B
+MubinFlow demo: fictional data
+New employee
+Nimal Perera, 1B
+No month's deductions may pass this share of the wage.
+Noora Al Shamsi, 3C
+Note
+Notice given in writing, 30 days in the contract (30 to 90 allowed) Federal Decree-Law 33 of 2021, Article 43(1)-(5)
+Notice given on
+Notice is not worked: show pay in lieu
+Notice period 30 days Official text
+Official text
+Omar Farouk, 7C
+One unpaid working day a week to look for work during notice (Art 43(5)) Federal Decree-Law 33 of 2021, Article 43(1)-(5)
+Operations
+Other deduction (overall cap only)
+Our convention
+Overall deduction cap, one month
+Pay
+Pay equity
+Pay or hours change
+People
+Person
+Pick a person and a change. See the exact end-of-service, notice, caps and dates from the engine, and what the rules need that is still missing. Nothing here changes anything.
+Planning figures from the rules as read, each with its rule's status. Not legal advice, no forecast of any outcome.
+Priya Nair, 5C
+Probation
+Rafiq Hossain, 3A
+Rashid Al Falasi, 9B
+Reason for ending the contract recorded in writing Federal Decree-Law 33 of 2021, Article 43(1)-(5)
+Recovery of an overpayment (Art 25(1)(b))
+Referred to the court after the amicable step (claim above AED 50,000)
+Regulated exits
+Reports
+Required
+Resignation by the worker
+Route if the dues are disputed
+Rules checked
+Rules checklist
+Saeed Al Mazrouei, 2C
+Sara Haddad, 3C
+Search
+Search people and actions
+Send to sign
+Setup
+Shamma Al Zaabi, 3C
+Shared drafts
+Shorter notice agreed, days (optional)
+Show the most a court could award if a dismissal was for a proven serious complaint
+Signed in as
+Signing links
+Signing profiles
+Termination by the employer, with notice
+The CBUAE has been notified
+The change
+The contract ends
+The exit interview is booked
+The reason is recorded in writing
+The written investigation is on file
+Transfers
+Unused leave pay
+Vikram Rao, 8A
+What changes
+What is already done
+What-if
+Worker leaves without notice (Art 45)
+Written agreement is on file
+Written notice is prepared
+Youssef Adel, 5A
+[aria-label] Amount in AED
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Kind of deduction
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Print or share
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[aria-label] The change
+[aria-label] Workforce intelligence
+[placeholder] 30
+[placeholder] AED
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+of the wage
+⌘K
+## #/intel/merge-shared
+, General manager
+A draft, not a decision: the live organisation is unchanged.
+Company grades
+Cost centres
+Emiratisation
+Everyone
+Group staff
+Home
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+Nothing has been shared with you.
+Operations
+Org chart
+Overview
+Pay
+Pay equity
+People
+Positions
+Read-only. HR owns the draft and can change or take it back.
+Reports
+Search
+Search people and actions
+Setup
+Shared drafts
+Shared structure drafts
+Signed in as
+What-if
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[aria-label] Workforce intelligence
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/emiratisation
+, General manager
+0
+1
+14
+30
+45.0%
+46.7%
+48.4%
+A role stops counting as skilled
+AML analyst, Youssef Adel
+Accountant, Juma Al Zaabi
+Aisha Al Marri (Emirati)
+All reports
+Analysis builder
+Anomaly checks
+Arjun Menon
+Ask for reports
+Audit trail
+Ayesha Siddiqui
+Branch manager, Hamdan Al Dhaheri
+Branch manager, Mariam Al Suwaidi
+Compliance officer, Hessa Al Mheiri
+Counted
+Counting rule: All staff. Target source: CBUAE release of 22 April 2026: banking 45% by end of 2026 (a sector target, not a quota for one company)
+Credit analyst, Majid Al Ketbi
+Credit analyst, Priya Nair
+Credit and risk manager, Lina Khoury
+Customer service officer, Maria Santos
+Customer service officer, Noora Al Shamsi
+Download
+Download PDF
+Emily Carter
+Emirati nationals
+Emiratisation
+Emiratisation optimiser
+Error-remedy record
+Executive assistant, Sara Haddad
+Fatima Al Ketbi (Emirati)
+Finance manager, Karim Saade
+Fleet report
+Gap after
+Gap in posts
+General manager, Khalid Al Nuaimi
+Grace Wanjiru
+HR manager, Fatima Al Ketbi
+HR officer, Grace Wanjiru
+Hamdan Al Dhaheri (Emirati)
+Head of corporate banking, Rashid Al Falasi
+Headcount change
+Hessa Al Mheiri (Emirati)
+Hires
+Hires are Emirati nationals
+Home
+IT manager, Vikram Rao
+IT requests report
+Inspection pack
+Jose Reyes
+Juma Al Zaabi (Emirati)
+KN
+Karim Saade
+Kavya Iyer
+Khalid Al Nuaimi
+Khalid Al Nuaimi (Emirati)
+Latifa Al Hammadi (Emirati)
+Lina Khoury
+Majid Al Ketbi (Emirati)
+Maria Santos
+Mariam Al Suwaidi (Emirati)
+Moza Al Kaabi (Emirati)
+MubinFlow demo: fictional data
+Nimal Perera
+No one
+No role
+Noora Al Shamsi (Emirati)
+Omar Farouk
+Operations
+Operations manager, Arjun Menon
+Operations officer, Shamma Al Zaabi
+Options to reach the target
+Pay
+Pay equity
+Payments officer, Jose Reyes
+Payments officer, Rafiq Hossain
+People
+Planning figures from the rules as read, each with its rule's status. Not legal advice, no forecast of any outcome. The target is a sector target, not a legal quota for this company.
+Priya Nair
+Rafiq Hossain
+Rashid Al Falasi (Emirati)
+Relationship manager, Aisha Al Marri
+Relationship manager, Omar Farouk
+Relationship officer, Latifa Al Hammadi
+Report templates
+Reports
+Saeed Al Mazrouei (Emirati)
+Sara Haddad
+Search
+Search people and actions
+Setup
+Shamma Al Zaabi (Emirati)
+Share
+Share after
+Shared drafts
+Sign-off report
+Signed in as
+Someone leaves
+Systems engineer, Emily Carter
+Target
+The Emirati share against your target, the gap in posts and what one hire or one departure changes. It never suggests counting fewer people.
+The target is met, so there is nothing to propose. Only options that add Emirati posts are ever listed.
+Try a change
+Vikram Rao
+What-if
+Work-permit class and fee tables were not found in the text read, so no fee is included. Enter one with its source in the settings to include it.
+Youssef Adel
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Print or share
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[aria-label] Workforce intelligence
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+⌘K
+## #/intel/equity
++0.2 points +0.5 points −0.3 points
++2.7 points +3.0 pointsWorth a look −0.2 points
++3.7 points +2.8 pointsWorth a look +0.8 points
+, General manager
+1
+29
+3
+3 to 6 years against all other tenure
+4
+6,458.85
+A least-squares fit of position in the band on tenure and the latest rating, plus a marker for the group, gives the gap that is left when two people of equal tenure and rating are compared: the unexplained gap. The rest of the raw gap is explained by tenure and rating.
+AED
+AED 6,458.85
+Action
+All reports
+Analysis builder
+Anomaly checks
+Ask for reports
+Audit trail
+Comparison Raw gap Unexplained gap Explained Cost to close, a month
+Comparisons
+Comparisons shown
+Context, not a verdict: pay structures for UAE nationals differ (for example the employer's pension contribution is paid under separate rules), so a gap here is a question to ask, not a finding.
+Download
+Download PDF
+Each comparison puts one group against the rest. The raw gap is the difference between the two groups' average positions in the band.
+Emiratisation
+Emiratisation optimiser
+Error-remedy record
+Fleet report
+Gender
+Hidden (small group)
+Hidden: a group has fewer than 5 people.
+Home
+How this is worked out
+IT requests report
+Inspection pack
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+Nationality. Context only.
+No group under 5 people is shown: both sides of a comparison need five or more, or the whole row is hidden.
+Nothing is flagged for any person and nothing changes in pay. The cost to close a gap is a proposal for the General manager to sign off or decline.
+Operations
+Pay
+Pay equity
+Pay is basic pay as a share of the middle of the person's grade band, so a person on a higher grade is not compared with a lower one.
+People
+People analysed
+Report templates
+Reports
+Search
+Search people and actions
+Setup
+Shared drafts
+Sign-off report
+Signed in as
+Tenure: 3 to 6 years
+Tenure: over 6 years
+Tenure: under 3 years
+UAE nationals against other nationalities
+What-if
+Where pay differs for people of the same grade, tenure and rating, before appraisals close. Aggregates only: no one is named and nothing in pay changes.
+Women against men
+Worth a look
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Print or share
+[aria-label] Sections
+[aria-label] Switch to dark theme
+[aria-label] Workforce intelligence
+[title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Search people and actions
+[title] Switch to dark theme
+over 6 years against all other tenure
+under 3 years against all other tenure
+−4.3 points −4.6 pointsWorth a look +0.3 points
+⌘K
 ## #/it/requests
 , General manager
 Announcements
@@ -2704,7 +6269,6 @@ Fleet reminders
 For IT: 0
 Home
 IT requests
-IT requests · MubinFlow
 IT stock
 KN
 Khalid Al Nuaimi
@@ -2802,7 +6366,6 @@ Headset
 Home
 IT requests
 IT stock
-IT stock · MubinFlow
 In stock
 Item
 KN
@@ -2888,7 +6451,6 @@ Company cars
 Due for replacement
 Emily Carter
 Equipment records
-Equipment records · MubinFlow
 Every device with its asset tag and serial, and who holds it.
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
@@ -3090,6 +6652,7 @@ Delivered
 Done for you
 Download CSV
 Download PDF
+Emiratisation optimiser
 Employee confirms the picked item and sends
 Employee emails IT with what they need
 Employee emails their manager for a yes
@@ -3104,7 +6667,6 @@ IT orders, only when the shelf is empty
 IT raises a purchase request
 IT replies asking for the model and the site
 IT requests report
-IT requests report · MubinFlow
 IT tells the employee it is ready
 IT types the device into the asset sheet
 Inspection pack
@@ -3127,6 +6689,7 @@ Operations
 Ordered
 Other IT request 0 0 0 0 none yet 3 working days
 Pay
+Pay equity
 People
 Picks the likely item and model from grade and what you hold
 Port 12 docking station 4 0 3 Enough
@@ -3201,8 +6764,8 @@ Overtime policy
 Pay
 People
 Policy answers
-Policy answers · MubinFlow
 Probation policy
+Raise a concern
 Reports
 Request something
 Search
@@ -3240,7 +6803,6 @@ Home
 KN
 Khalid Al Nuaimi
 Messages
-Messages · MubinFlow
 MubinFlow demo: fictional data
 New message
 Operations
@@ -3408,7 +6970,6 @@ PN
 Pay
 Payments officer
 People
-People · MubinFlow
 Positions
 Priya Nair
 RF
@@ -3429,7 +6990,9 @@ Search
 Search people and actions
 Setup
 Shamma Al Zaabi
+Shared structure drafts
 Signed in as
+Spreadsheet view
 Status
 Systems engineer
 Teller
@@ -3510,11 +7073,12 @@ ZB-0031
 ⌘K
 ## #/people/papers/expiring
 , General manager
+Dependants
 Document intake
 Document library
 Documents
 Documents expiring
-Documents expiring · MubinFlow
+Documents read
 Expiring
 Expiry list
 Fictional demo data. Rules as we read them.
@@ -3660,7 +7224,6 @@ Setup
 Sick leave
 Signed in as
 Time off
-Time off · MubinFlow
 Travel
 Unpaid leave
 Vikram Rao
@@ -3786,7 +7349,6 @@ New this month
 No change
 OF
 October 2026 pay run
-October 2026 pay run · MubinFlow
 October net
 Omar Farouk
 Only the people whose pay moved or is held, and why.
@@ -3803,10 +7365,12 @@ Reports
 Review
 Search
 Search people and actions
+See what changed
 Setup
 Show all 31 people
 Sign off
 Signed in as
+Spreadsheet view
 Step 1 of 4: Review, Done
 Step 2 of 4: Fix, 2 stop pay
 Step 3 of 4: Sign off, Waiting
@@ -3829,6 +7393,12 @@ What this month pays
 [title] Notifications, 13 unread
 [title] Search people and actions
 [title] Switch to dark theme
+for Ayesha Siddiqui
+for James Whitfield
+for Jose Reyes
+for Maria Santos
+for Omar Farouk
+for Vikram Rao
 less than September
 more than September
 –
@@ -3861,7 +7431,6 @@ MubinFlow demo: fictional data
 Net pay to 31 people
 Not decided yet
 October 2026 pay run
-October 2026 pay run · MubinFlow
 One person prepares the run and another signs it off.
 Operations
 Pay
@@ -4142,7 +7711,6 @@ Needs a fix
 Next
 Next: bank reconciliation
 October 2026 pay run
-October 2026 pay run · MubinFlow
 Operations
 Pay
 Pays on 30 Oct
@@ -4235,7 +7803,6 @@ Overtime cost
 Pay
 Pay elements report
 Payroll summary
-Payroll summary · MubinFlow
 Payroll trend
 People
 People in the salary file 30 – –
@@ -4309,7 +7876,6 @@ Compliance
 Copy link
 Corporate banking
 Cost by department
-Cost by department · MubinFlow
 Cost is monthly gross pay from this run. Figures with a dotted line open how they are worked out.
 Credit and risk
 Department People Gross cost Share
@@ -4395,7 +7961,6 @@ Print
 Ready to upload 0
 Reports
 Salary file register
-Salary file register · MubinFlow
 Search
 Search people and actions
 Setup
@@ -4441,7 +8006,6 @@ HR dashboard
 Headcount
 Headcount by nationality
 Headcount by nationality only, as of 27 October 2026. Not confirmed yet. Figures with a dotted line open how they are worked out.
-Headcount by nationality · MubinFlow
 Home
 How many people of each nationality work here.
 How this is worked out: Headcount by nationality
@@ -4474,6 +8038,7 @@ Sri Lanka
 Total
 United Arab Emirates
 United Kingdom
+Workforce ESG report
 [aria-label] Download as
 [aria-label] Hide amounts
 [aria-label] In this group
@@ -4491,7 +8056,7 @@ United Kingdom
 ⌘K
 ## #/reports/documents
 , General manager
-111 rows.
+127 rows.
 Abu Dhabi 12 48213, Nimbus Aura Vehicle insurance 2 October 2027 340 Later
 Abu Dhabi 12 48213, Nimbus Aura Vehicle registration 2 October 2027 340 Later
 Abu Dhabi 12 61794, Nimbus Aura Vehicle insurance 5 April 2027 160 Later
@@ -4508,9 +8073,14 @@ Abu Dhabi 9 15927, Zephyr Compact Vehicle insurance 24 February 2027 120 Later
 Abu Dhabi 9 15927, Zephyr Compact Vehicle registration 15 October 2026 -12 Expired
 Aisha Al Marri Emirates ID 7 January 2029 803 Later
 Aisha Al Marri Passport 20 March 2027 144 Later
+Arjun Menon Emirates ID 10 March 2028 500 Later
+Arjun Menon Emirates ID 11 December 2027 410 Later
+Arjun Menon Emirates ID 24 June 2027 240 Later
 Arjun Menon Emirates ID 30 March 2027 154 Later
 Arjun Menon Labour card 17 January 2029 813 Later
 Arjun Menon Passport 9 July 2027 255 Later
+Arjun Menon Residence visa 31 January 2027 96 Later
+Arjun Menon Residence visa 6 March 2027 130 Later
 Arjun Menon Residence visa 8 October 2028 712 Later
 Ayesha Siddiqui Emirates ID 18 January 2027 83 Within 90 days
 Ayesha Siddiqui Labour card 19 February 2028 480 Later
@@ -4520,7 +8090,6 @@ Board report
 Copy link
 Documents
 Documents expiring
-Documents expiring · MubinFlow
 Download
 Download PDF
 Emily Carter Emirates ID 5 October 2028 709 Later
@@ -4553,10 +8122,13 @@ Jose Reyes Residence visa 8 November 2026 12 Within 30 days
 Juma Al Zaabi Emirates ID 10 May 2028 561 Later
 Juma Al Zaabi Passport 19 August 2028 662 Later
 KN
+Karim Saade Emirates ID 11 November 2027 380 Later
 Karim Saade Emirates ID 18 December 2026 52 Within 60 days
+Karim Saade Emirates ID 26 March 2027 150 Later
 Karim Saade Labour card 24 December 2027 423 Later
 Karim Saade Passport 13 July 2028 625 Later
 Karim Saade Residence visa 14 September 2027 322 Later
+Karim Saade Residence visa 26 March 2027 150 Later
 Kavya Iyer Emirates ID 12 August 2028 655 Later
 Kavya Iyer Labour card 3 May 2028 554 Later
 Kavya Iyer Passport 21 November 2028 756 Later
@@ -4568,8 +8140,10 @@ Latifa Al Hammadi Emirates ID 22 March 2029 877 Later
 Latifa Al Hammadi Passport 2 June 2027 218 Later
 Leave
 Lina Khoury Emirates ID 1 October 2027 339 Later
+Lina Khoury Emirates ID 12 September 2027 320 Later
 Lina Khoury Labour card 14 November 2026 18 Within 30 days
 Lina Khoury Passport 10 January 2028 440 Later
+Lina Khoury Residence visa 12 September 2027 320 Later
 Lina Khoury Residence visa 14 November 2026 18 Within 30 days
 Majid Al Ketbi Emirates ID 21 November 2026 25 Within 30 days
 Majid Al Ketbi Passport 16 February 2028 477 Later
@@ -4591,9 +8165,12 @@ Noora Al Shamsi Emirates ID 23 April 2028 544 Later
 Noora Al Shamsi Passport 2 August 2028 645 Later
 OKR report
 Omar Farouk Emirates ID 1 December 2028 766 Later
+Omar Farouk Emirates ID 22 September 2027 330 Later
+Omar Farouk Emirates ID 23 August 2027 300 Later
 Omar Farouk Labour card 13 December 2026 47 Within 60 days
 Omar Farouk Passport 12 March 2029 867 Later
 Omar Farouk Residence visa 13 May 2028 564 Later
+Omar Farouk Residence visa 25 May 2027 210 Later
 Operations
 Owner brief
 Pay
@@ -4630,6 +8207,7 @@ Vikram Rao Emirates ID 29 August 2028 672 Later
 Vikram Rao Labour card 20 May 2028 571 Later
 Vikram Rao Passport 8 December 2028 773 Later
 Vikram Rao Residence visa 9 February 2028 470 Later
+Workforce ESG report
 Youssef Adel Emirates ID 26 February 2028 487 Later
 Youssef Adel Labour card 17 November 2027 386 Later
 Youssef Adel Passport 6 June 2028 588 Later
@@ -4656,6 +8234,9 @@ Zarqan Demo Bank Trade licence 30 November 2026 34 Within 60 days
 2
 2 of 2
 A record of what a new joiner was paid at the employer before, from their own papers. It helps compare an offer with earlier pay. It does not change pay, probation or gratuity.
+Business travel
+Commission hold-back
+Compensation slider
 Corrections
 Deductions
 Earlier pay
@@ -4677,7 +8258,6 @@ Pay-structure sandbox
 People
 Person
 Prior-employment pay
-Prior-employment pay · MubinFlow
 Rafiq Hossain, joined 5 Dec 2025
 Reports
 Revisions
@@ -4719,6 +8299,7 @@ James Whitfield
 KN
 Khalid Al Nuaimi
 Last day
+Liability ticker
 Loans
 MubinFlow demo: fictional data
 One flow from resignation to the final payment, with the dates and checks that matter.
@@ -4726,7 +8307,6 @@ Operations
 Pay
 People
 People leaving
-People leaving · MubinFlow
 Person
 Reports
 Search
@@ -4818,7 +8398,6 @@ October net pay
 October pay run
 Operations
 Owner brief
-Owner brief · MubinFlow
 Pay
 Pay: Gratuity and leave pay so far James Whitfield: final settlement, paid outside the run. Notice pay and other dues are added by HR. Paid on its own, not in the salary file. AED 191,702.27
 Pay: Held out of the salary file Pay with no valid bank account is held, never part-paid. Enter the bank account to release it. AED 25,300.00
@@ -4842,6 +8421,7 @@ Time off: Leave requests waiting Asked for and not yet decided. Decide them in T
 Week of 27 Oct 2026
 What changed
 Worked out on 27 Oct 2026 from the records. Figures that change as you work (sign-off, problems) follow the screen. Pension for UAE nationals: Not computed. Figures with a dotted line open how they are worked out.
+Workforce ESG report
 [aria-label] Download as
 [aria-label] Hide amounts
 [aria-label] In this group
@@ -4880,7 +8460,6 @@ An estimate, not a booked amount
 At risk
 Before sign-off
 Board report
-Board report · MubinFlow
 Copy link
 Cost: Gross plus employer cost we can work out Partial: 14 UAE nationals have no employer pension figure. AED 938,680.94
 Documents
@@ -4947,6 +8526,7 @@ Search people and actions
 Setup
 Signed in as
 What changed
+Workforce ESG report
 [aria-label] Download as
 [aria-label] Hide amounts
 [aria-label] In this group
@@ -4993,7 +8573,6 @@ Khalid Al Nuaimi
 Loan LN-1880 Repaid AED 4,500.00 AED 1,500.00 AED 0.00
 Loan LN-2041 Active AED 24,000.00 AED 6,000.00 AED 19,050.00
 Loans report
-Loans report · MubinFlow
 MubinFlow demo: fictional data
 Operations
 Overtime cost
@@ -5051,7 +8630,6 @@ HR dashboard
 Headcount
 Home
 IT dashboard
-IT dashboard · MubinFlow
 KN
 Khalid Al Nuaimi
 Leave
@@ -5071,6 +8649,7 @@ Search people and actions
 Setup
 Signed in as
 Worked out from the access data on these pages. Nothing here says a security standard is met.
+Workforce ESG report
 [aria-label] Download as
 [aria-label] Hide amounts
 [aria-label] In this group
@@ -5095,7 +8674,6 @@ Calendar feeds
 Changes
 Chat messages
 Decisions by message
-Decisions by message · MubinFlow
 ERP connection
 Email in
 Every answer is recorded
@@ -5165,7 +8743,6 @@ Always
 Anyone with the address can read it, so keep it secret. Turn a feed off to stop it, then on again for a new address.
 Built on
 Calendar feeds
-Calendar feeds · MubinFlow
 Changes
 Chat messages
 Counts are as of the date above.
@@ -5233,7 +8810,6 @@ Decisions by message
 ERP connection
 Email in
 Email in to records
-Email in to records · MubinFlow
 End of employment
 Fictional demo data. Rules as we read them.
 General ledger
@@ -5298,6 +8874,7 @@ All
 Bank details, Emirates ID and visa papers are collected before the first pay run.
 Credit analyst, Credit and risk
 End employment
+Exit follow-up survey
 Exit interviews
 Faisal Chaudhry
 Fictional demo data. Rules as we read them.
@@ -5307,10 +8884,11 @@ Joiner checklist
 Joiners
 KN
 Khalid Al Nuaimi
+Labour-law what-if
+Leaver knowledge
 Leavers
 MubinFlow demo: fictional data
 New employee
-New employee · MubinFlow
 Open the signing link
 Operations
 Pay
@@ -5318,6 +8896,7 @@ People
 People who accepted an offer, and anyone you add by hand. HR makes the record and the General manager signs it off.
 Person
 Probation
+Regulated exits
 Reports
 Search
 Search people and actions
@@ -5363,7 +8942,6 @@ Auditor access
 Change sign-off
 Cover
 Decision cover
-Decision cover · MubinFlow
 Duties
 Expense claims over AED 1,000.00, the pay run and pay changes
 Fatima Al Ketbi
@@ -5483,7 +9061,6 @@ Khalid Al Nuaimi
 More
 MubinFlow demo: fictional data
 My time card
-My time card · MubinFlow
 No corrections asked.
 Operations
 Pay
@@ -5639,7 +9216,6 @@ New savings accounts opened
 OKR dashboard
 Objectives
 Objectives and key results
-Objectives and key results · MubinFlow
 Off track
 On track
 Onboard the fourth-quarter pipeline clients
@@ -5804,7 +9380,6 @@ Month-end closes within 5 working days
 Move more customers to digital banking
 MubinFlow demo: fictional data
 My OKRs
-My OKRs · MubinFlow
 Net promoter score
 New customer deposits this year
 New savings accounts opened
@@ -5916,7 +9491,6 @@ Budget variances explained
 Build a skilled team with more Emiratis in it. Khalid Al Nuaimi, checked in 11 days ago
 Build a skilled team with more Emiratis in it. Khalid Al Nuaimi, updated by itself
 Check-ins
-Check-ins · MubinFlow
 Clear the October reconciliation breaks. Arjun Menon, checked in 21 days ago
 Close the books on time. Karim Saade, updated by itself
 Cost to income ratio
@@ -6016,7 +9590,6 @@ Compliance
 Corporate banking
 Credit and risk
 Department objectives
-Department objectives · MubinFlow
 Each department's objectives are open to all staff of the bank: it is how everyone sees what the others are working on.
 Executive office
 Finance
@@ -6074,7 +9647,6 @@ Signed in as
 ## #/okr/tree
 , General manager
 Alignment tree
-Alignment tree · MubinFlow
 At risk
 Build a skilled team with more Emiratis in it
 Check-ins
@@ -6277,7 +9849,6 @@ MubinFlow demo: fictional data
 My OKRs
 New savings accounts opened
 OKR dashboard
-OKR dashboard · MubinFlow
 Objective Owner Own key results Aligned work State
 Objectives
 Off track
@@ -6426,7 +9997,6 @@ Pipeline clients fully onboarded
 Quarterly review
 Reports
 Review: Q4 2026
-Review: Q4 2026 · MubinFlow
 Save the review
 Save the review first.
 Search
@@ -6519,7 +10089,6 @@ Move the app logs to the new monitoring screen Services sending logs to the new 
 MubinFlow demo: fictional data
 Nationality
 OKR report
-OKR report · MubinFlow
 Objective Key result Owner Now Target Progress State
 Objectives
 On track
@@ -6549,6 +10118,7 @@ Serve every customer faster and better Net promoter score Khalid Al Nuaimi 52 55
 Serve every customer faster and better New customer deposits this year Khalid Al Nuaimi AED 215,000,000 AED 250,000,000 86%
 Setup
 Signed in as
+Workforce ESG report
 Year 2026
 [aria-label] Cycles
 [aria-label] Download as
@@ -6604,7 +10174,6 @@ All teams
 Announcements
 Arjun Menon
 Attendance today
-Attendance today · MubinFlow
 Ayesha Siddiqui
 By team
 Company cars
@@ -6887,7 +10456,6 @@ Signed in as
 Status
 Tasks
 Team today
-Team today · MubinFlow
 Today: No one. Tomorrow: No one.
 Traffic fines
 VR
@@ -7101,7 +10669,6 @@ Signed in as
 Status
 Task
 Tasks
-Tasks · MubinFlow
 Team today
 Test the core upgrade rehearsal
 Today, 27 October
@@ -7161,7 +10728,6 @@ Mark done
 More
 MubinFlow demo: fictional data
 My tasks
-My tasks · MubinFlow
 On track
 Open
 Operations
@@ -7224,7 +10790,6 @@ Fleet reminders
 For
 Head office, Abu Dhabi only
 Home
-Home · MubinFlow
 IT requests
 IT stock
 James Whitfield leaves the bank on 15 Oct 2026 after 7 years. Thank you for your work.
@@ -7361,7 +10926,6 @@ Rosters
 Saeed Al Mazrouei
 Sara Haddad
 Schedules
-Schedules · MubinFlow
 Search
 Search people and actions
 Setup
@@ -7425,7 +10989,6 @@ Minimum on shift
 More
 MubinFlow demo: fictional data
 My schedule
-My schedule · MubinFlow
 My swap requests
 Next week, 2 – 8 November
 None yet.
@@ -7470,6 +11033,9 @@ This week, 26 October – 1 November
 ## #/pay-run/more/sandbox
 , General manager
 Add transport top-up for everyone
+Business travel
+Commission hold-back
+Compensation slider
 Corrections
 Deductions
 Draft plans
@@ -7485,7 +11051,6 @@ Overtime uplift: day 30%, night 60%
 Pay
 Pay before joining
 Pay-structure sandbox
-Pay-structure sandbox · MubinFlow
 People
 Pick a change to start. October is worked out again in the sandbox; the real run never moves.
 Raise housing allowance 5% for grade G4
@@ -7589,7 +11154,6 @@ Recruiting reports
 Reem Al Blooshi
 Referral bonus
 Referrals and agencies
-Referrals and agencies · MubinFlow
 Relationship manager
 Reports
 Search
@@ -7622,10 +11186,10 @@ Type
 A bonus paid off-cycle, outside the monthly run. HR prepares the run and the General manager signs it off.
 Bank reconciliation
 Bonus runs
-Bonus runs · MubinFlow
 Branch pay
 Checks before pay
 Fictional demo data. Rules as we read them.
+File check
 Home
 How the bonus is worked out
 KN
@@ -7638,6 +11202,7 @@ Past runs
 Pay
 Pay run
 People
+Recurring charges
 Reports
 Salary file
 Salary file list
@@ -7702,8 +11267,11 @@ AM
 Adjustment
 Aisha Al Marri
 Attainment
+Business travel
 Clawback
 Commission
+Commission hold-back
+Compensation slider
 Corrections
 Deductions
 Expenses
@@ -7740,7 +11308,6 @@ Reports
 Revisions
 Salary hold
 Sales commission
-Sales commission · MubinFlow
 Search
 Search people and actions
 Setup
@@ -7810,6 +11377,7 @@ Branch pay
 Checks before pay
 Each month as paid, worked out the same way. Open a month to see who changed and why, and every payslip.
 Fictional demo data. Rules as we read them.
+File check
 First month shown
 Gross
 Home
@@ -7832,8 +11400,8 @@ Past runs
 Pay
 Pay run
 Pay runs
-Pay runs · MubinFlow
 People
+Recurring charges
 Reports
 Salary file
 Salary file list
@@ -7887,6 +11455,7 @@ Checks before pay
 Correction to July 2026
 Correction to September 2026
 Fictional demo data. Rules as we read them.
+File check
 Final settlement
 Home
 In the November 2026 run
@@ -7899,7 +11468,6 @@ Nimal Perera
 November 2026 run
 Off-cycle
 Off-cycle payments
-Off-cycle payments · MubinFlow
 Operations
 Outside the run
 Past runs
@@ -7910,6 +11478,7 @@ People
 Person
 Rafiq Hossain
 Recovered from November
+Recurring charges
 Reports
 Salary advance ADV-1007
 Salary file
@@ -7951,6 +11520,9 @@ AED
 AED 128.91
 AED 558.07
 All
+Business travel
+Commission hold-back
+Compensation slider
 Corrections
 Deductions
 Expenses
@@ -7969,7 +11541,6 @@ Owed
 Pay
 Pay before joining
 Pay corrections
-Pay corrections · MubinFlow
 Pay-structure sandbox
 Pays in November
 People
@@ -8021,7 +11592,10 @@ AED 20,500.00
 AED 29,000.00
 All
 Back pay
+Business travel
 Changes to basic salary. When one is entered after its date, the months already paid on the old basic are owed as back pay in the next run.
+Commission hold-back
+Compensation slider
 Corrections
 Deductions
 Expenses
@@ -8049,7 +11623,6 @@ Revise a salary
 Revisions
 Salary hold
 Salary revisions
-Salary revisions · MubinFlow
 Sales commission
 Search
 Search people and actions
@@ -8092,15 +11665,17 @@ AED 425.00
 AM
 Aisha Al Marri
 Amount
+Business travel
 Claim
 Claims with their receipts. New claims go to the line manager, then HR, then the General manager above the limit (see Setup, Who signs what); each step shows in the signer's To do. An agreed claim is repaid with the next pay run.
 Client lunch
+Commission hold-back
+Compensation slider
 Corrections
 Date
 Decline
 Deductions
 Expense claims
-Expense claims · MubinFlow
 Expenses
 Fictional demo data. Rules as we read them.
 Fines
@@ -8168,7 +11743,10 @@ AM
 Aisha Al Marri
 All
 Amount
+Business travel
+Commission hold-back
 Company pays
+Compensation slider
 Corrections
 Date
 Deductions
@@ -8204,7 +11782,6 @@ Speeding, company car
 Status
 To decide
 Traffic fines
-Traffic fines · MubinFlow
 [aria-label] Filter
 [aria-label] Hide amounts
 [aria-label] In this group
@@ -8240,11 +11817,13 @@ Amount
 Arjun Menon
 August 2026
 Ayesha Siddiqui
+Business travel
+Commission hold-back
+Compensation slider
 Corrections
 Deduction
 Deductions
 Deductions ledger
-Deductions ledger · MubinFlow
 Every amount taken from pay in the runs paid since June, and in the October 2026 run being prepared. Today these are loan repayments; fines are not recovered from pay.
 Expenses
 Fictional demo data. Rules as we read them.
@@ -8330,11 +11909,11 @@ Instalment
 KN
 Khalid Al Nuaimi
 Kind
+Liability ticker
 Loan LN-1880
 Loan LN-2041
 Loans
 Loans and advances
-Loans and advances · MubinFlow
 MubinFlow demo: fictional data
 New loan
 Operations
@@ -8391,7 +11970,6 @@ AED
 AED 191,702.27
 Fictional demo data. Rules as we read them.
 Final settlements
-Final settlements · MubinFlow
 Grade
 Gratuity and leave pay so far
 Gratuity and unused leave for people leaving, worked out here; notice pay and other dues are added by HR on the settlement. A settlement is paid on its own, outside the pay run and the salary file.
@@ -8403,6 +11981,7 @@ James Whitfield
 KN
 Khalid Al Nuaimi
 Last day
+Liability ticker
 Loans
 MubinFlow demo: fictional data
 Notice pay and other dues are added by HR.
@@ -8475,7 +12054,7 @@ Pay calendar
 Pay elements
 Pay exclusions
 Pay groups
-Pay groups · MubinFlow
+Pay intelligence settings
 Payday
 People
 Reports
@@ -8536,9 +12115,9 @@ Owed minus paid, from two runs
 Pay
 Pay calendar
 Pay elements
-Pay elements · MubinFlow
 Pay exclusions
 Pay groups
+Pay intelligence settings
 People
 Phone allowance
 Reports
@@ -8584,8 +12163,8 @@ Branch pay
 Changes over the usual limit
 Check
 Checks before pay
-Checks before pay · MubinFlow
 Fictional demo data. Rules as we read them.
+File check
 Home
 KN
 Khalid Al Nuaimi
@@ -8603,6 +12182,7 @@ Pay matches each contract
 Pay run
 People
 Priya Nair and Juma Al Zaabi: IBAN missing or mistyped.
+Recurring charges
 Reports
 Result
 Salary file
@@ -8663,6 +12243,7 @@ Deductions
 Emily Carter, Information technology
 Fatima Al Ketbi, Human resources
 Fictional demo data. Rules as we read them.
+File check
 Grace Wanjiru, Human resources
 Gross pay
 Hamdan Al Dhaheri, Retail and branches
@@ -8704,6 +12285,7 @@ Person
 Priya Nair, Credit and risk
 Rafiq Hossain, Operations
 Rashid Al Falasi, Corporate banking
+Recurring charges
 Reports
 Saeed Al Mazrouei, Retail and branches
 Salary file
@@ -8718,7 +12300,6 @@ Signed in as
 Two hours a day on October working days, daytime
 Vikram Rao, Information technology
 What-if
-What-if · MubinFlow
 With the change
 Work it out
 Worked out by the same calculation as the pay run, on the same rules.
@@ -8760,6 +12341,7 @@ Each line is the salary file's own line, so the total is the file's. Priya Nair 
 Emily Carter AE53 9990 0000 0000 0000 031 AED 23,550.00 27 October 2026 Pay
 Fatima Al Ketbi AE37 9990 0000 0000 0000 028 AED 53,900.00 27 October 2026 Pay
 Fictional demo data. Rules as we read them.
+File check
 Grace Wanjiru AE10 9990 0000 0000 0000 029 AED 18,350.00 27 October 2026 Pay
 Hamdan Al Dhaheri AE06 9990 0000 0000 0000 004 AED 41,500.00 27 October 2026 Pay
 Hessa Al Mheiri AE48 9990 0000 0000 0000 024 AED 30,700.00 27 October 2026 Pay
@@ -8793,11 +12375,11 @@ Person Account (IBAN) Amount Value date Advice
 Print
 Rafiq Hossain AE16 9990 0000 0000 0000 018 AED 12,550.00 27 October 2026 Pay
 Rashid Al Falasi AE11 9990 0000 0000 0000 011 AED 72,250.00 27 October 2026 Pay
+Recurring charges
 Reports
 Saeed Al Mazrouei AE92 9990 0000 0000 0000 008 AED 11,650.00 27 October 2026 Pay
 Salary file
 Salary file list
-Salary file list · MubinFlow
 Sara Haddad AE60 9990 0000 0000 0000 002 AED 14,650.00 27 October 2026 Pay
 Search
 Search people and actions
@@ -8888,6 +12470,9 @@ AED 97,250.00
 Aisha Al Marri
 Arjun Menon
 Ayesha Siddiqui
+Business travel
+Commission hold-back
+Compensation slider
 Compliance
 Corporate banking
 Corrections
@@ -8943,7 +12528,6 @@ Retail and branches
 Revisions
 Saeed Al Mazrouei
 Salary hold
-Salary hold · MubinFlow
 Sales commission
 Sara Haddad
 Search
@@ -9012,7 +12596,6 @@ Overtime
 Overtime cost
 Pay
 Pay elements report
-Pay elements report · MubinFlow
 Payroll summary
 Payroll trend
 People
@@ -9049,6 +12632,7 @@ AED
 AED 938,680.94
 Copy link
 Cost and budget
+Data room
 Debits and credits balance, exactly
 Download
 Download PDF
@@ -9068,7 +12652,6 @@ Operations
 Pay
 Payroll forecast
 Payroll journal
-Payroll journal · MubinFlow
 People
 Print
 Reports
@@ -9145,7 +12728,6 @@ AED 953,441.67
 Add up
 All reports
 Analysis builder
-Analysis builder · MubinFlow
 Anomaly checks
 Apr 2026
 Ask for reports
@@ -9155,6 +12737,7 @@ Copy link
 Department
 Download
 Download PDF
+Emiratisation optimiser
 Error-remedy record
 Feb 2026
 Fictional demo data. Rules as we read them.
@@ -9183,6 +12766,7 @@ Oct 2026
 Operations
 Overtime
 Pay
+Pay equity
 Pay runs January to October 2026, each person's payslip from the payroll. Nothing here is saved; choose again to build another table.
 Payroll history
 Payslips
@@ -9226,6 +12810,7 @@ Copy link
 Download
 Download PDF
 Emily Carter, annual leave 2 Nov 2026 to 4 Nov 2026 Leave Emily Carter 23 Oct 2026, 16:40 Vikram Rao 26 Oct 2026, 15:10 Declined 3 days
+Emiratisation optimiser
 Error-remedy record
 Fictional demo data. Rules as we read them.
 Fleet report
@@ -9244,6 +12829,7 @@ Noora Al Shamsi, annual leave 21 Dec 2026 to 31 Dec 2026 Leave Noora Al Shamsi 2
 Omar Farouk Salary change Not asked in the system – Khalid Al Nuaimi 26 Aug 2026, 10:15 Signed off –
 Operations
 Pay
+Pay equity
 Pay run Apr 2026 Pay run Fatima Al Ketbi 23 Apr 2026, 16:10 Khalid Al Nuaimi 24 Apr 2026, 11:20 Signed off 1 day
 Pay run Aug 2026 Pay run Fatima Al Ketbi 25 Aug 2026, 16:10 Khalid Al Nuaimi 26 Aug 2026, 11:20 Signed off 1 day
 Pay run Feb 2026 Pay run Fatima Al Ketbi 25 Feb 2026, 16:10 Khalid Al Nuaimi 26 Feb 2026, 11:20 Signed off 1 day
@@ -9265,7 +12851,6 @@ Search
 Search people and actions
 Setup
 Sign-off report
-Sign-off report · MubinFlow
 Signed in as
 Waiting for a decision
 [aria-label] Download as
@@ -9292,6 +12877,7 @@ Ayesha Siddiqui AED 4,950.00 AED 3,900.00 +AED 1,050.00 Differs The old system t
 Company
 Compare old payroll
 Copy link
+Culture modules
 Data location
 Data requests
 Download
@@ -9316,7 +12902,6 @@ Omar Farouk AED 44,600.00 AED 42,600.00 +AED 2,000.00 Differs The old system sti
 Operations
 Our run against your current system. 12 people in the file: 6 match exactly, 6 differ, 6 of them with a likely cause.
 Parallel run: October
-Parallel run: October · MubinFlow
 Pay
 People
 Person Ours Old system Difference Result Likely cause
@@ -9359,7 +12944,6 @@ Checklist templates
 Choice from a list. Optional. For the finance team's own mapping.
 Cost centre code
 Custom fields
-Custom fields · MubinFlow
 Document types
 Emergency contact
 Extra employee fields
@@ -9451,11 +13035,11 @@ Appraisals
 Arjun Menon
 Ayesha Siddiqui
 Branches and operations review, Q4 2026
-Branches and operations review, Q4 2026 · MubinFlow
 By department
 By grade band
 Calibration
 Calibration and sign-off
+Career lattice
 Compensation planning
 Corporate banking, Khalid Al Nuaimi. Suggested 3.
 Corporate banking, Rashid Al Falasi. Suggested 3.
@@ -9597,6 +13181,7 @@ Emily Carter
 End employment
 Everyone registered for e-signing. A person is registered on the day they join, or when their offer is accepted.
 Executive assistant
+Exit follow-up survey
 Exit interviews
 Faisal Chaudhry
 Fatima Al Ketbi
@@ -9618,7 +13203,9 @@ KN
 Karim Saade
 Kavya Iyer
 Khalid Al Nuaimi
+Labour-law what-if
 Latifa Al Hammadi
+Leaver knowledge
 Leavers
 Lina Khoury
 Majid Al Ketbi
@@ -9646,6 +13233,7 @@ Registered
 Registered at joining
 Registered when the offer was accepted
 Registered when the system started
+Regulated exits
 Relationship manager
 Relationship officer
 Reports
@@ -9661,7 +13249,6 @@ Signature style
 Signed in as
 Signing links
 Signing profiles
-Signing profiles · MubinFlow
 Slanted script
 Systems engineer
 Teller
@@ -9722,6 +13309,7 @@ youssef.adel@zarqan-demo.test
 3
 Daniel Okafor
 End employment
+Exit follow-up survey
 Exit interviews
 Faisal Chaudhry
 Fictional demo data. Rules as we read them.
@@ -9731,6 +13319,8 @@ Joiners
 KN
 Kavya Iyer
 Khalid Al Nuaimi
+Labour-law what-if
+Leaver knowledge
 Leavers
 MubinFlow demo: fictional data
 New employee
@@ -9741,6 +13331,7 @@ Pay
 People
 Person
 Probation
+Regulated exits
 Reports
 Search
 Search people and actions
@@ -9748,7 +13339,6 @@ Send to sign
 Setup
 Signed in as
 Signing links
-Signing links · MubinFlow
 Signing pack: 1 of 7 signed
 Signing pack: 5 of 7 signed
 Signing profiles
@@ -9773,13 +13363,15 @@ Transfers
 ## #/people/esign/link
 , General manager
 A signing link
-A signing link · MubinFlow
 End employment
+Exit follow-up survey
 Exit interviews
 Home
 Joiners
 KN
 Khalid Al Nuaimi
+Labour-law what-if
+Leaver knowledge
 Leavers
 MubinFlow demo: fictional data
 New employee
@@ -9788,6 +13380,7 @@ Operations
 Pay
 People
 Probation
+Regulated exits
 Reports
 Search
 Search people and actions
@@ -9818,8 +13411,8 @@ Transfers
 A short talk with each person who is leaving: why, and what would have kept them.
 All
 End employment
+Exit follow-up survey
 Exit interviews
-Exit interviews · MubinFlow
 Fictional demo data. Rules as we read them.
 From 1 interview held. One leaver in this sample.
 Held
@@ -9830,6 +13423,8 @@ James Whitfield
 Joiners
 KN
 Khalid Al Nuaimi
+Labour-law what-if
+Leaver knowledge
 Leavers
 Main reason
 Moving abroad
@@ -9841,6 +13436,7 @@ People
 Person
 Probation
 Reasons for leaving
+Regulated exits
 Relationship manager
 Reports
 Search
@@ -9887,7 +13483,6 @@ Awaiting signature
 Check a letter
 Declined
 E-signatures
-E-signatures · MubinFlow
 Every paper that needs a signature, who signs it and in which order.
 Experience letter
 Fictional demo data. Rules as we read them.
@@ -9948,10 +13543,11 @@ Your turn
 AML analyst
 Compliance officer
 Credit analyst
+Dependants
 Document intake
 Document library
 Documents
-Documents · MubinFlow
+Documents read
 Emirates ID
 Expiring
 Expiry list
@@ -10022,7 +13618,6 @@ Home
 KN
 Khalid Al Nuaimi
 Leave encashment
-Leave encashment · MubinFlow
 Leave grants
 Leave liability
 Moza Al Kaabi
@@ -10108,7 +13703,6 @@ Leave encashment
 Leave grants
 Leave liability
 Leave liability and tickets
-Leave liability and tickets · MubinFlow
 Lina Khoury
 Majid Al Ketbi
 Maria Santos
@@ -10189,7 +13783,6 @@ Absent, unpaid. No punches
 Action
 All
 Attendance corrections
-Attendance corrections · MubinFlow
 Clock-in log
 Fictional demo data. Rules as we read them.
 Home
@@ -10267,7 +13860,6 @@ Pay
 People
 Person
 Phone clock-in
-Phone clock-in · MubinFlow
 Punches
 Radius: 150 m
 Register
@@ -10354,7 +13946,6 @@ Signed in as
 Today
 Vikram Rao IT manager 4 4 Within the limit
 Work from home
-Work from home · MubinFlow
 Youssef Adel AML analyst 4 2 Over by 2
 [aria-label] Download as
 [aria-label] Hide amounts
@@ -10434,7 +14025,6 @@ Majid Al Ketbi
 Maria Santos
 Mariam Al Suwaidi
 Minimum on shift
-Minimum on shift · MubinFlow
 Moza Al Kaabi
 MubinFlow demo: fictional data
 My schedule
@@ -10491,14 +14081,15 @@ Youssef Adel
 ⌘K
 ## #/people/papers/gov-letters
 , General manager
+Dependants
 Document intake
 Document library
 Documents
+Documents read
 Expiring
 Expiry list
 Fictional demo data. Rules as we read them.
 Government letters
-Government letters · MubinFlow
 HR is handling: 27
 Home
 KN
@@ -10555,7 +14146,6 @@ Staff requests
 Travel and tickets
 Verifiable letters
 Waiting on HR
-Waiting on HR · MubinFlow
 [aria-label] Hide amounts
 [aria-label] In this group
 [aria-label] Messages
@@ -10623,7 +14213,6 @@ First year
 First-year budget
 Hamdan Al Dhaheri
 Hiring budget
-Hiring budget · MubinFlow
 Hiring requests
 Home
 How the budget is worked out
@@ -10718,7 +14307,6 @@ HR-REQ-2026-0006
 Hessa Al Mheiri
 Hiring budget
 Hiring requests
-Hiring requests · MubinFlow
 Home
 In review
 Information technology
@@ -10801,7 +14389,6 @@ Offers
 On hold
 Open
 Open positions
-Open positions · MubinFlow
 Openings
 Operations
 Pay
@@ -10858,7 +14445,6 @@ Anika Rao
 Applied
 Candidate
 Candidates
-Candidates · MubinFlow
 Collect the panel's feedback
 Credit analyst
 Daniel Okafor
@@ -10977,7 +14563,6 @@ OL-2026-0004
 OL-2026-0005
 Offer letters, from draft to the candidate's answer.
 Offers
-Offers · MubinFlow
 Open positions
 Operations
 Out
@@ -11033,7 +14618,6 @@ AED 17,000.00
 AED 27,000.00
 AED 29,000.00
 Advertised jobs
-Advertised jobs · MubinFlow
 Basic pay band
 Candidates
 Corporate banking
@@ -11099,17 +14683,19 @@ Checklist
 Credit analyst
 End employment
 Everything to have ready before and on the first day.
+Exit follow-up survey
 Exit interviews
 Faisal Chaudhry
 Fictional demo data. Rules as we read them.
 Home
 Joiner checklists
-Joiner checklists · MubinFlow
 Joiners
 Joins
 KN
 Kavya Iyer
 Khalid Al Nuaimi
+Labour-law what-if
+Leaver knowledge
 Leavers
 MubinFlow demo: fictional data
 New employee
@@ -11118,6 +14704,7 @@ Pay
 People
 Person
 Probation
+Regulated exits
 Reports
 Role
 Search
@@ -11160,6 +14747,7 @@ AED 191,702.27
 All
 Checklist
 End employment
+Exit follow-up survey
 Exit interviews
 Fictional demo data. Rules as we read them.
 Gratuity and leave pay so far
@@ -11168,9 +14756,10 @@ James Whitfield
 Joiners
 KN
 Khalid Al Nuaimi
+Labour-law what-if
 Last working day
 Leaver checklists
-Leaver checklists · MubinFlow
+Leaver knowledge
 Leavers
 MubinFlow demo: fictional data
 New employee
@@ -11179,6 +14768,7 @@ Pay
 People
 Person
 Probation
+Regulated exits
 Relationship manager
 Reports
 Role
@@ -11225,6 +14815,7 @@ Credit analyst, Head office, Abu Dhabi
 Customer service officer, Al Ain branch
 Done
 End employment
+Exit follow-up survey
 Exit interviews
 Faisal Chaudhry
 Fictional demo data. Rules as we read them.
@@ -11232,6 +14823,8 @@ Home
 Joiners
 KN
 Khalid Al Nuaimi
+Labour-law what-if
+Leaver knowledge
 Leavers
 Moves to
 MubinFlow demo: fictional data
@@ -11248,6 +14841,7 @@ Probation
 Re-join
 Re-joins
 Record a transfer
+Regulated exits
 Reports
 Saeed Al Mazrouei
 Search
@@ -11264,7 +14858,6 @@ Teller, Al Ain branch
 Transfer
 Transfers
 Transfers and re-joins
-Transfers and re-joins · MubinFlow
 Type
 [aria-label] Filter
 [aria-label] Hide amounts
@@ -11290,7 +14883,7 @@ Type
 1
 15 October
 End employment
-End employment · MubinFlow
+Exit follow-up survey
 Exit interviews
 Fictional demo data. Rules as we read them.
 Home
@@ -11299,7 +14892,9 @@ James Whitfield
 Joiners
 KN
 Khalid Al Nuaimi
+Labour-law what-if
 Last working day
+Leaver knowledge
 Leavers
 MubinFlow demo: fictional data
 New employee
@@ -11310,6 +14905,7 @@ People
 Person
 Probation
 Record a resignation
+Regulated exits
 Reports
 Resignations on record, and one more to record.
 Search
@@ -11402,7 +14998,6 @@ Search people and actions
 Setup
 Signed in as
 Staff requests
-Staff requests · MubinFlow
 Start
 Status
 To do
@@ -11470,7 +15065,6 @@ KN
 Khalid Al Nuaimi
 Letter
 Letters
-Letters · MubinFlow
 MubinFlow demo: fictional data
 No-objection letter
 Open the request catalogue
@@ -11528,9 +15122,11 @@ Waiting on HR
 8 November
 All
 Case
+Dependants
 Document intake
 Document library
 Documents
+Documents read
 Done
 Emirates ID biometrics
 Emirates ID renewal
@@ -11564,7 +15160,6 @@ Status
 To start
 Visas
 Visas and government cases
-Visas and government cases · MubinFlow
 [aria-label] Done: show these
 [aria-label] Filter
 [aria-label] Hide amounts
@@ -11592,6 +15187,7 @@ Visas and government cases · MubinFlow
 All
 Calendar
 Checks
+Concerns
 Disciplinary records. They record what happened; no deduction or penalty is worked out here.
 Draft
 Drafts
@@ -11621,7 +15217,6 @@ Signed in as
 Status
 Warning
 Warnings
-Warnings · MubinFlow
 [aria-label] Drafts: show these
 [aria-label] Filter
 [aria-label] Hide amounts
@@ -11657,8 +15252,8 @@ Bank details
 Calendar
 Check
 Checklist and due dates
-Checklist and due dates · MubinFlow
 Checks
+Concerns
 Documents expiring
 Emiratisation
 Fictional demo data. Rules as we read them.
@@ -11753,11 +15348,11 @@ Calendar
 Case steps
 Checks
 Coming up
+Concerns
 Cut-off
 Documents expire
 Done
 Due dates calendar
-Due dates calendar · MubinFlow
 Emirates ID biometrics: Jose Reyes
 Emirates ID biometrics: Kavya Iyer
 Emiratisation
@@ -11842,12 +15437,12 @@ Who
 Bangladesh
 Calendar
 Checks
+Concerns
 Copy link
 Download
 Download PDF
 Egypt
 Emiratisation
-Emiratisation · MubinFlow
 Fictional demo data. Rules as we read them.
 Headcount as of 27 October 2026
 Health insurance
@@ -11909,6 +15504,7 @@ Branch manager
 Calendar
 Checks
 Compliance officer
+Concerns
 Credit analyst
 Customer service officer
 Emiratisation
@@ -11939,7 +15535,6 @@ Others
 Pay
 Pension
 Pension for UAE nationals employed in Abu Dhabi may fall under the Abu Dhabi pension fund rather than the federal fund; the rate must be confirmed with the fund before payroll. Nothing is worked out or sent to a fund from this page.
-Pension · MubinFlow
 People
 Person
 Policies
@@ -12017,7 +15612,6 @@ Operations
 Pay
 People
 Profile change requests
-Profile change requests · MubinFlow
 Profile changes
 Raised
 Reports
@@ -12089,7 +15683,6 @@ Ticket entitlements
 Ticket requests from staff, and the trips booked. Open one to book it.
 To book
 Travel and air tickets
-Travel and air tickets · MubinFlow
 Travel and tickets
 Traveller
 Trip
@@ -12129,7 +15722,6 @@ Check a letter
 E-signatures
 Fictional demo data. Rules as we read them.
 HR help desk
-HR help desk · MubinFlow
 High
 Home
 I cannot open my documents page
@@ -12198,7 +15790,6 @@ tk-1047, Lina Khoury
 5 days
 6A
 Access requests
-Access requests · MubinFlow
 Access review
 All
 Auditor access
@@ -12311,7 +15902,6 @@ Sign-in
 Sign-off levels
 Sign-off rules
 Sign-off splits and resets
-Sign-off splits and resets · MubinFlow
 Signed in as
 Status
 Taxi and parking, client visits
@@ -12358,7 +15948,6 @@ Give comp-off days and leave grants
 HR may ask for a document before updating your record.
 HR reads it and records what was done. You see where it stands.
 Help
-Help · MubinFlow
 Home
 How leave days are counted
 Import
@@ -12477,6 +16066,7 @@ Card
 Card waiting
 Checks
 Compliance officer, Head office, Abu Dhabi
+Concerns
 Cover ended
 Cover ended 15 Oct 2026
 Cover expired
@@ -12499,7 +16089,6 @@ HR officer, Head office, Abu Dhabi
 Hamdan Al Dhaheri
 Head of corporate banking, Head office, Abu Dhabi
 Health insurance
-Health insurance · MubinFlow
 Hessa Al Mheiri
 Home
 ILOE insurance
@@ -12623,6 +16212,7 @@ Calendar
 Chair with a broken arm rest
 Checks
 Closed
+Concerns
 Emiratisation
 Fictional demo data. Rules as we read them.
 Fire drill walk-through: stairwell door
@@ -12651,7 +16241,6 @@ Policies
 Reports
 Saeed Al Mazrouei
 Safety incidents
-Safety incidents · MubinFlow
 Search
 Search people and actions
 Setup
@@ -12695,6 +16284,7 @@ Branch manager
 Calendar
 Checks
 Compliance officer
+Concerns
 Credit analyst
 Credit and risk manager
 Customer service officer
@@ -12716,7 +16306,6 @@ Health insurance
 Hessa Al Mheiri
 Home
 ILOE insurance
-ILOE insurance · MubinFlow
 ILOE is the unemployment insurance scheme. Nothing here is sent to any authority. Subscribed or due follows the joining date, until subscriptions are loaded. No fees are shown. A few groups are exempt (for example people under 18 and domestic workers). Nobody at the company falls in one of them.
 IT manager
 Joined 5 Oct 2026; to be subscribed
@@ -12809,6 +16398,7 @@ All
 Calendar
 Checks
 Code of conduct
+Concerns
 Customer data protection policy
 Emiratisation
 Expenses and travel policy
@@ -12832,7 +16422,6 @@ Pay
 Pension
 People
 Policies
-Policies · MubinFlow
 Policy
 Read
 Reports
@@ -12906,7 +16495,6 @@ Reports
 Reports sent by staff are counted from the day they are sent. Severity is the word given when the incident was logged. Open means action is still to be taken or the incident is not yet closed. Nothing here is sent to any authority.
 Safety incidents logged each month from July to October 2026, by how serious they were, and how many are still open.
 Safety incidents report
-Safety incidents report · MubinFlow
 Search
 Search people and actions
 September 2026
@@ -12914,6 +16502,7 @@ Setup
 Signed in as
 With high severity 0
 With open incidents 1
+Workforce ESG report
 [aria-label] Download as
 [aria-label] Hide amounts
 [aria-label] In this group
@@ -12958,6 +16547,7 @@ Branch manager
 By person
 By skill
 Calibration and sign-off
+Career lattice
 Compensation planning
 Compliance officer
 Credit analyst
@@ -13026,7 +16616,6 @@ Shamma Al Zaabi
 Signed in as
 Skills
 Skills tracked
-Skills · MubinFlow
 Systems engineer
 Teller
 Training and learning
@@ -13069,6 +16658,7 @@ Anti-money-laundering refresher
 Appraisals
 Bank induction
 Calibration and sign-off
+Career lattice
 Compensation planning
 Course
 Courses, who has completed them and the sessions booked.
@@ -13102,7 +16692,6 @@ Signed in as
 Skills
 Status
 Training and learning
-Training and learning · MubinFlow
 Workforce planning
 [aria-label] Filter
 [aria-label] Hide amounts
@@ -13130,12 +16719,12 @@ Workforce planning
 Answers
 Appraisals
 Calibration and sign-off
+Career lattice
 Closed
 Compensation planning
 December pulse survey
 Departments
 Engagement surveys
-Engagement surveys · MubinFlow
 Fictional demo data. Rules as we read them.
 Goals
 Home
@@ -13212,7 +16801,6 @@ Overview
 Pay
 People
 People overview
-People overview · MubinFlow
 People working today
 Positions
 Reports
@@ -13220,6 +16808,7 @@ Search
 Search people and actions
 Seats waiting to be filled
 Setup
+Shared structure drafts
 Signed in as
 This month
 [aria-label] Hide amounts
@@ -13353,7 +16942,6 @@ Payments officer
 People
 Positions
 Positions and seats
-Positions and seats · MubinFlow
 Priya Nair
 Rafiq Hossain
 Rashid Al Falasi
@@ -13369,6 +16957,7 @@ Search people and actions
 Seat
 Setup
 Shamma Al Zaabi
+Shared structure drafts
 Signed in as
 Status
 Systems engineer
@@ -13437,10 +17026,10 @@ Reports
 Search
 Search people and actions
 Setup
+Shared structure drafts
 Signed in as
 Sites
 Staff across sites
-Staff across sites · MubinFlow
 Where people work today, by department. As of 27 Oct 2026.
 [aria-label] 2
 [aria-label] 3
@@ -13503,7 +17092,6 @@ Company grades
 Compliance
 Corporate banking
 Cost centres
-Cost centres · MubinFlow
 Credit and risk
 Department
 Everyone
@@ -13531,6 +17119,7 @@ Retail and branches
 Search
 Search people and actions
 Setup
+Shared structure drafts
 Signed in as
 [aria-label] Cost centres
 [aria-label] Hide amounts
@@ -13563,12 +17152,12 @@ Signed in as
 9 of 29
 Annual review 2025
 Annual review 2026
-Annual review 2026 · MubinFlow
 Appraisals
 Branches and operations review, Q4 2026
 Calibration
 Calibration HR. HR compares ratings across teams, checks the flagged ones and moves a rating only with a reason.
 Calibration and sign-off
+Career lattice
 Compensation planning
 Departments
 Each person reviews their own year; goals and KPI results are already filled in.
@@ -13678,6 +17267,7 @@ Archive requests answered in a day
 At risk
 Budget variances explained
 Calibration and sign-off
+Career lattice
 Client reviews held on schedule
 Compensation planning
 Compliance
@@ -13698,7 +17288,6 @@ Finance
 Goal
 Goals
 Goals and KPIs
-Goals and KPIs · MubinFlow
 Home
 Human resources
 Individual
@@ -13790,6 +17379,7 @@ Yearly goals for each department and each person. Status compares progress with 
 4.50 out of 5 1 done, 4 on track, 2 at risk
 Appraisals
 Calibration and sign-off
+Career lattice
 Compensation planning
 Compliance
 Copy link
@@ -13797,7 +17387,6 @@ Corporate banking
 Credit and risk
 Department Average rating Goals
 Department performance
-Department performance · MubinFlow
 Departments
 Download
 Download PDF
@@ -13855,6 +17444,7 @@ Confirmed
 Decide by 21 Mar 2027
 Decision
 End employment
+Exit follow-up survey
 Exit interviews
 Fictional demo data. Rules as we read them.
 Home
@@ -13864,6 +17454,8 @@ Joiners
 KN
 Kavya Iyer
 Khalid Al Nuaimi
+Labour-law what-if
+Leaver knowledge
 Leavers
 MubinFlow demo: fictional data
 New employee
@@ -13874,7 +17466,7 @@ People
 Person
 Probation
 Probation evaluations
-Probation evaluations · MubinFlow
+Regulated exits
 Reports
 Search
 Search people and actions
@@ -13982,7 +17574,6 @@ Operations
 Operations manager
 Org chart
 Organisation chart
-Organisation chart · MubinFlow
 Overview
 Pay
 People
@@ -13996,6 +17587,7 @@ Sara Haddad
 Search
 Search people and actions
 Setup
+Shared structure drafts
 Signed in as
 VR
 Vikram Rao
@@ -14218,7 +17810,6 @@ Archive clerk · Operations
 Basic pay band:
 Branch manager · Retail and branches
 Company grades
-Company grades · MubinFlow
 Company guidelines
 Compliance officer · Compliance
 Cost centres
@@ -14295,6 +17886,7 @@ Runs the bank day to day and reports to the board.
 Search
 Search people and actions
 Setup
+Shared structure drafts
 Signed in as
 Starting grades
 Starts at 10A, Executive
@@ -14524,7 +18116,6 @@ Grade 7, Manager
 Grade 8, Senior manager
 Grade 9, Head of division
 Grades and levels
-Grades and levels · MubinFlow
 HR manager · Human resources
 HR officer · Human resources
 Head of corporate banking · Corporate banking
@@ -14649,7 +18240,6 @@ VL-NS6N-8DPX
 VL-YS73-WVY2
 Valid
 Verifiable letters
-Verifiable letters · MubinFlow
 Waiting on HR
 Withdrawn
 [aria-label] Download as
@@ -14677,7 +18267,6 @@ Withdrawn
 , General manager
 Check
 Check a letter
-Check a letter · MubinFlow
 E-signatures
 Enter the code printed on the letter. Anyone can use this page. It shows no pay figures.
 For example VL-7K2M-QX4R.
@@ -14733,11 +18322,12 @@ All
 Certificate, Jose Reyes
 Certificate, Lina Khoury
 Degree certificate.pdf
+Dependants
 Document
 Document intake
-Document intake · MubinFlow
 Document library
 Documents
+Documents read
 Email
 Every document that came in: how, who took it, and which record it was filed to. A scanned document you drop here stays in this browser tab only. Nothing is sent anywhere, the text of a scan is not read, and a reload clears it.
 Expiring
@@ -14804,12 +18394,18 @@ unknown.sender@zarqan-demo.test
 1 October 2027
 10 January 2027
 10 January 2028
+10 March 2028
 10 May 2028
 10 November 2027
+11 December 2027
+11 November 2027
+113
+113 of 113
 12 August 2028
 12 January 2027
 12 June 2027
 12 March 2029
+12 September 2027
 13 April 2028
 13 December
 13 July 2028
@@ -14847,16 +18443,21 @@ unknown.sender@zarqan-demo.test
 21 October 2027
 21 September 2027
 22 March 2029
+22 September 2027
 23 April 2028
+23 August 2027
 23 January 2028
 23 July 2028
 24 December 2027
+24 June 2027
 24 March 2028
 25 August 2027
+25 May 2027
 25 October 2028
 25 September 2028
 26 February 2028
 26 June 2028
+26 March 2027
 26 May 2027
 27 November 2027
 28 August 2027
@@ -14872,6 +18473,7 @@ unknown.sender@zarqan-demo.test
 30 April 2028
 30 January 2028
 30 March 2027
+31 January 2027
 31 March 2027
 4 December 2027
 4 September 2027
@@ -14879,6 +18481,7 @@ unknown.sender@zarqan-demo.test
 5 October 2028
 6 July 2028
 6 June 2028
+6 March 2027
 6 May 2027
 6 October
 7 December
@@ -14891,17 +18494,16 @@ unknown.sender@zarqan-demo.test
 9 February 2028
 9 July 2027
 9 May 2027
-97
-97 of 97
 Aisha Al Marri
 All
 Arjun Menon
 Ayesha Siddiqui
+Dependants
 Document expiry list
-Document expiry list · MubinFlow
 Document intake
 Document library
 Documents
+Documents read
 Emily Carter
 Emirates ID (masked)
 Every dated paper on file, including scans taken in here. Soonest first.
@@ -14982,9 +18584,11 @@ Youssef Adel
 ⌘K
 ## #/people/papers/pro
 , General manager
+Dependants
 Document intake
 Document library
 Documents
+Documents read
 Expiring
 Expiry list
 Fictional demo data. Rules as we read them.
@@ -14996,7 +18600,6 @@ MubinFlow demo: fictional data
 Nothing is with the PRO. Open Documents expiring and choose Share with PRO.
 Operations
 PRO cases
-PRO cases · MubinFlow
 Papers HR shared with the PRO. HR is handling them.
 Pay
 People
@@ -15050,7 +18653,6 @@ MubinFlow demo: fictional data
 No PRO
 Operations
 PRO
-PRO · MubinFlow
 Pay
 People
 Phone
@@ -15082,12 +18684,12 @@ cases@gulfgate-docs.example
 16 KB, 31 lines found
 17 KB, 37 lines found
 Bank reconciliation
-Bank reconciliation · MubinFlow
 Bonus runs
 Branch pay
 Checks before pay
 Debits that say ACCOUNT MAINTENANCE FEE are bank charges
 Fictional demo data. Rules as we read them.
+File check
 HR loads the statement.
 Home
 How lines are matched
@@ -15104,6 +18706,7 @@ Pay
 Pay run
 People
 Pick the statement file the bank sent. This demo has no live bank feed: the files below are demo files, and nothing is uploaded.
+Recurring charges
 Reports
 Rules it has learned
 Salary file
@@ -15172,7 +18775,6 @@ Pipeline board
 Recruiting
 Recruiting offers
 Recruiting reports
-Recruiting · MubinFlow
 Referrals
 Referrals and agencies
 Relationship manager, Corporate banking
@@ -15254,7 +18856,6 @@ People
 Peter Lindqvist
 Pipeline
 Pipeline board
-Pipeline · MubinFlow
 Priya Nair
 Recruiter (HR), target 3 days
 Recruiter (HR), target 7 days
@@ -15321,7 +18922,6 @@ Hiring requests
 Home
 Interview with the hiring manager
 Interviews
-Interviews · MubinFlow
 KN
 Khalid Al Nuaimi
 Layla Barakat
@@ -15397,7 +18997,6 @@ MubinFlow demo: fictional data
 OL-2026-0005
 Offers
 Offers from the template, with who signs and the answer.
-Offers · MubinFlow
 Open positions
 Operations
 Out
@@ -15482,7 +19081,6 @@ Pipeline board
 Recruiting
 Recruiting offers
 Recruiting reports
-Recruiting reports · MubinFlow
 Referral 3 2 0 0
 Referrals and agencies
 Reports
@@ -15545,7 +19143,6 @@ Person Referred by Where it stands Date
 Position
 Recruiting
 Refer a candidate
-Refer a candidate · MubinFlow
 Refer someone
 Referrals
 Relationship manager, Corporate banking
@@ -15579,8 +19176,9 @@ All reports
 Analysis and trail
 Analysis builder
 Anomaly checks
+Approval routing
+Approval speed
 Ask for a report
-Ask for a report · MubinFlow
 Ask for reports
 Audit trail
 Bank reconciliation statement
@@ -15588,21 +19186,26 @@ Board report
 Branch reports
 Cost and budget
 Cost by department
+Data room
 Did the bank pay what the payroll said, and what is left to explain?
 Document expiry
+Emiratisation optimiser
 Employer cost
 Error-remedy record
 Executive dashboard
 Fictional demo data. Rules as we read them.
 Finance links
 Fleet report
+Governance settings
 Gratuity liability
 Group payroll, headcount, leave or overtime your own way.
 HR dashboard
+Has a law or rule behind a policy changed?
 Headcount and turnover
 Home
 How does October's pay read as debits and credits for the finance team?
 How does pay compare with the budget, by department and month?
+How does the workforce look for the company's own sustainability reporting?
 How has pay moved from January to October?
 How is this pay run, in a few numbers?
 How long do IT requests take, and is the stock enough?
@@ -15615,6 +19218,7 @@ Inspection pack
 Is access, the connections and the audit chain in order?
 KN
 Khalid Al Nuaimi
+Law watch
 Leave and absence
 Loans report
 MubinFlow demo: fictional data
@@ -15625,6 +19229,7 @@ Overtime cost
 Owner brief
 Pay
 Pay elements report
+Pay equity
 Pay reports
 Payroll forecast
 Payroll journal
@@ -15632,6 +19237,7 @@ Payroll summary
 Payroll trend
 People
 People and dashboards
+Process and rules
 Ready reports to open, with the view you saved.
 Report templates
 Reports
@@ -15656,8 +19262,14 @@ What does overtime cost each month, and who earned it?
 What evidence can we hand an inspector for a month?
 What is this month's pay, and how does it compare with last month?
 What needs the owner this week, in one page?
+What share of staff are Emirati nationals, and what would one hire or leaver change?
 What will November and December cost, against the plan?
+Where do approvals wait, by department and kind?
+Where does pay differ for people of the same grade, tenure and rating?
+Which approval steps are stalled, and who stands in?
 Which department costs the most?
+Which documents can an investor or the board open, until when, and who has opened them?
+Which governance modules are on, and with what numbers?
 Which lines on this run look different from last month, by plain rules?
 Which objectives and key results are on track, and which are not?
 Which payroll errors were found, and how were they put right?
@@ -15669,6 +19281,7 @@ Who joined and who left, and how fast do people leave?
 Who signed off what, and when, and what still waits?
 Whose visa, Emirates ID or passport expires next?
 Why did gross pay change, and who or what caused it?
+Workforce ESG report
 [aria-label] Examples
 [aria-label] Hide amounts
 [aria-label] In this group
@@ -15682,9 +19295,11 @@ Why did gross pay change, and who or what caused it?
 [title] Did the bank pay what the payroll said, and what is left to explain?
 [title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
 [title] Group payroll, headcount, leave or overtime your own way.
+[title] Has a law or rule behind a policy changed?
 [title] Hide amounts
 [title] How does October's pay read as debits and credits for the finance team?
 [title] How does pay compare with the budget, by department and month?
+[title] How does the workforce look for the company's own sustainability reporting?
 [title] How has pay moved from January to October?
 [title] How is this pay run, in a few numbers?
 [title] How long do IT requests take, and is the stock enough?
@@ -15707,8 +19322,14 @@ Why did gross pay change, and who or what caused it?
 [title] What evidence can we hand an inspector for a month?
 [title] What is this month's pay, and how does it compare with last month?
 [title] What needs the owner this week, in one page?
+[title] What share of staff are Emirati nationals, and what would one hire or leaver change?
 [title] What will November and December cost, against the plan?
+[title] Where do approvals wait, by department and kind?
+[title] Where does pay differ for people of the same grade, tenure and rating?
+[title] Which approval steps are stalled, and who stands in?
 [title] Which department costs the most?
+[title] Which documents can an investor or the board open, until when, and who has opened them?
+[title] Which governance modules are on, and with what numbers?
 [title] Which lines on this run look different from last month, by plain rules?
 [title] Which objectives and key results are on track, and which are not?
 [title] Which payroll errors were found, and how were they put right?
@@ -15756,7 +19377,6 @@ All
 All reports
 Analysis builder
 Anomaly checks
-Anomaly checks · MubinFlow
 Ask for reports
 Asked to change bank details on 26 Oct 2026.
 Audit trail
@@ -15771,6 +19391,7 @@ Check It asks Sample threshold Found
 Download
 Download PDF
 Dropped off the run Was someone paid last month who is not on this run? Any person not in this month's run Nothing found
+Emiratisation optimiser
 Error-remedy record
 Expected
 Fictional demo data. Rules as we read them.
@@ -15798,6 +19419,7 @@ Overtime pay
 Paid for the first time. Joined 5 Oct 2026.
 Pay
 Pay change, no revision Did basic pay change with no salary revision on record? Basic differs from last month, no revision recorded Nothing found
+Pay equity
 People
 Person
 Priya Nair
@@ -15856,6 +19478,7 @@ Corporate banking
 Cost centre
 Credit and risk
 Download PDF
+Emiratisation optimiser
 Error-remedy record
 Executive office
 Feb 2026
@@ -15883,11 +19506,11 @@ Oct 2026
 Open
 Operations
 Pay
+Pay equity
 Payroll summary
 People
 Ready reports. Pick a template, set what you want to see, and open it, or save the view to come back to.
 Report templates
-Report templates · MubinFlow
 Reports
 Retail and branches
 Salary file check
@@ -15989,7 +19612,6 @@ Fictional demo data. Rules as we read them.
 Finance
 Grace Wanjiru
 Gratuity provision
-Gratuity provision · MubinFlow
 Hamdan Al Dhaheri
 Hessa Al Mheiri
 Home
@@ -16035,6 +19657,7 @@ Karim Saade
 Kavya Iyer
 Khalid Al Nuaimi
 Latifa Al Hammadi
+Liability ticker
 Lina Khoury
 Loans
 Majid Al Ketbi
@@ -16113,6 +19736,7 @@ Copy link
 Corporate banking
 Cost and budget
 Credit and risk
+Data room
 Department People counted Not counted Provision
 Download
 Download PDF
@@ -16120,7 +19744,6 @@ Executive office
 Fictional demo data. Rules as we read them.
 Finance
 Gratuity liability
-Gratuity liability · MubinFlow
 Home
 How this is worked out: Company gratuity provision
 How this is worked out: Gratuity liability
@@ -16173,7 +19796,6 @@ Download
 Download PDF
 Emily Carter Information technology AED 23,550.00 Nothing computed AED 23,550.00
 Employer cost
-Employer cost · MubinFlow
 Employer pension contribution: not computed until the pension fund is confirmed. This total is partial: 14 UAE nationals have no employer pension figure, and ILOE, insurance and other employer costs are not computed. Figures with a dotted line open how they are worked out.
 Fatima Al Ketbi Human resources AED 53,900.00 Not computed Gross only
 Fictional demo data. Rules as we read them.
@@ -16252,7 +19874,6 @@ Access requests
 Access review
 Add or remove people's access
 Auditor access
-Auditor access · MubinFlow
 Can open
 Cannot
 Change any record or setting
@@ -16411,6 +20032,7 @@ Download PDF
 Download register
 Emily Carter
 Emirates ID expires soon
+Emiratisation optimiser
 Error-remedy record
 Evidence for one month: payroll register, sign-offs, salary file, exceptions, the audit chain check and policy versions. It is not an authority filing.
 Exceptions, with their reasons
@@ -16430,7 +20052,6 @@ Hessa Al Mheiri
 Home
 IT requests report
 Inspection pack
-Inspection pack · MubinFlow
 Inspection pack, Oct 2026
 James Whitfield
 James Whitfield's gratuity and unused leave pay are worked out. Notice pay and any deductions still need to be added by hand.
@@ -16477,6 +20098,7 @@ Omar Farouk
 Operations
 Overtime above the daily limit
 Pay
+Pay equity
 Pay run: Pay run Oct 2026
 Payroll register
 Payroll register, Inspection pack, Oct 2026
@@ -16609,9 +20231,9 @@ Corrections
 Download
 Download PDF
 Each payroll error, who found it, how it is put right and which run pays it. Who found each error and when are written by hand; the audit trail does not record them. The amounts are worked out by the payroll.
+Emiratisation optimiser
 Enter the IBAN from the employee's bank letter. The pay then joins the salary file.
 Error-remedy record
-Error-remedy record · MubinFlow
 Fatima Al Ketbi, HR manager, 14 Oct 2026
 Fatima Al Ketbi, HR manager, 5 Oct 2026
 Fictional demo data. Rules as we read them.
@@ -16641,6 +20263,7 @@ Omar Farouk, September 2026. The raise from 1 September was entered on 5 October
 Open in October
 Operations
 Pay
+Pay equity
 Pays in
 People
 Priya Nair, October 2026. Priya Nair has no bank account number on file, so the October pay of AED 25,300.00 is held out of the salary file.
@@ -16749,8 +20372,8 @@ Ayesha Siddiqui
 Basic now
 Calibration and sign-off
 Can propose
+Career lattice
 Compensation planning
-Compensation planning · MubinFlow
 Compliance 2 AED 500.00 AED 0.00 AED 500.00
 Corporate banking 4 AED 1,000.00 AED 0.00 AED 1,000.00
 Credit and risk 3 AED 750.00 AED 0.00 AED 750.00
@@ -16816,6 +20439,7 @@ Setup
 Shamma Al Zaabi
 Signed in as
 Skills
+Spreadsheet view
 Status
 The guideline gives no increase at this rating
 Training and learning
@@ -16855,6 +20479,7 @@ AED
 AED 11,805,600.00
 Appraisals
 Calibration and sign-off
+Career lattice
 Compensation planning
 Compliance 2 2 0 0 2 2 None AED 642,600.00 (estimate) None yet
 Copy link
@@ -16893,7 +20518,6 @@ The 2027 payroll budget is an estimate: twelve months of gross pay for each seat
 Training and learning
 Whole company 33 30 3 1 30 31 2 AED 11,805,600.00 (estimate) None yet
 Workforce planning
-Workforce planning · MubinFlow
 [aria-label] Download as
 [aria-label] Hide amounts
 [aria-label] In this group
@@ -16923,9 +20547,9 @@ Copy link
 Corporate banking
 Corporate banking AED 2,686,200.00 AED 2,238,500.00 AED 2,218,358.07 AED 20,141.93 under AED 2,582,258.07 (estimate) AED 103,941.93 under
 Cost and budget
-Cost and budget · MubinFlow
 Credit and risk
 Credit and risk AED 1,270,800.00 AED 1,059,000.00 AED 1,059,000.00 On budget AED 1,304,550.00 (estimate) AED 33,750.00 over
+Data room
 Department Budget, year Budget to October Actual to October Over or under Year end Year end against budget
 Download
 Download PDF
@@ -16984,6 +20608,7 @@ Apr 2026 Actual, paid AED 951,900.00 AED 951,900.00 On budget –
 Aug 2026 Actual, paid AED 951,900.00 AED 953,441.67 AED 1,541.67 over –
 Copy link
 Cost and budget
+Data room
 Dec 2026 Estimate AED 951,900.00 AED 940,900.00 AED 11,000.00 under Accepted offers start +AED 11,250.00 (Faisal Chaudhry from 16 Nov 2026)
 Download
 Download PDF
@@ -17006,7 +20631,6 @@ Oct 2026 Actual, waiting for sign-off AED 951,900.00 AED 938,680.94 AED 13,219.0
 Operations
 Pay
 Payroll forecast
-Payroll forecast · MubinFlow
 Payroll journal
 People
 Plan against actual, 2026
@@ -17039,6 +20663,8 @@ All reports
 Analysis and trail
 Analysis builder
 Anomaly checks
+Approval routing
+Approval speed
 Ask for a report
 Ask for reports
 Audit trail
@@ -17047,22 +20673,27 @@ Board report
 Branch reports
 Cost and budget
 Cost by department
+Data room
 Did the bank pay what the payroll said, and what is left to explain?
 Document expiry
 Each report comes straight from this month's data. Download it as a spreadsheet or print it.
+Emiratisation optimiser
 Employer cost
 Error-remedy record
 Executive dashboard
 Fictional demo data. Rules as we read them.
 Finance links
 Fleet report
+Governance settings
 Gratuity liability
 Group payroll, headcount, leave or overtime your own way.
 HR dashboard
+Has a law or rule behind a policy changed?
 Headcount and turnover
 Home
 How does October's pay read as debits and credits for the finance team?
 How does pay compare with the budget, by department and month?
+How does the workforce look for the company's own sustainability reporting?
 How has pay moved from January to October?
 How is this pay run, in a few numbers?
 How long do IT requests take, and is the stock enough?
@@ -17075,6 +20706,7 @@ Inspection pack
 Is access, the connections and the audit chain in order?
 KN
 Khalid Al Nuaimi
+Law watch
 Leave and absence
 Loans report
 MubinFlow demo: fictional data
@@ -17085,6 +20717,7 @@ Overtime cost
 Owner brief
 Pay
 Pay elements report
+Pay equity
 Pay reports
 Payroll forecast
 Payroll journal
@@ -17092,11 +20725,11 @@ Payroll summary
 Payroll trend
 People
 People and dashboards
+Process and rules
 Ready reports to open, with the view you saved.
 Report templates
 Reports
 Reports are found by matching your words to the list below. Nothing is written for you.
-Reports · MubinFlow
 Safety incidents report
 Salary file register
 Search
@@ -17116,8 +20749,14 @@ What does overtime cost each month, and who earned it?
 What evidence can we hand an inspector for a month?
 What is this month's pay, and how does it compare with last month?
 What needs the owner this week, in one page?
+What share of staff are Emirati nationals, and what would one hire or leaver change?
 What will November and December cost, against the plan?
+Where do approvals wait, by department and kind?
+Where does pay differ for people of the same grade, tenure and rating?
+Which approval steps are stalled, and who stands in?
 Which department costs the most?
+Which documents can an investor or the board open, until when, and who has opened them?
+Which governance modules are on, and with what numbers?
 Which lines on this run look different from last month, by plain rules?
 Which objectives and key results are on track, and which are not?
 Which payroll errors were found, and how were they put right?
@@ -17129,6 +20768,7 @@ Who joined and who left, and how fast do people leave?
 Who signed off what, and when, and what still waits?
 Whose visa, Emirates ID or passport expires next?
 Why did gross pay change, and who or what caused it?
+Workforce ESG report
 [aria-label] Examples
 [aria-label] Hide amounts
 [aria-label] In this group
@@ -17142,9 +20782,11 @@ Why did gross pay change, and who or what caused it?
 [title] Did the bank pay what the payroll said, and what is left to explain?
 [title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
 [title] Group payroll, headcount, leave or overtime your own way.
+[title] Has a law or rule behind a policy changed?
 [title] Hide amounts
 [title] How does October's pay read as debits and credits for the finance team?
 [title] How does pay compare with the budget, by department and month?
+[title] How does the workforce look for the company's own sustainability reporting?
 [title] How has pay moved from January to October?
 [title] How is this pay run, in a few numbers?
 [title] How long do IT requests take, and is the stock enough?
@@ -17167,8 +20809,14 @@ Why did gross pay change, and who or what caused it?
 [title] What evidence can we hand an inspector for a month?
 [title] What is this month's pay, and how does it compare with last month?
 [title] What needs the owner this week, in one page?
+[title] What share of staff are Emirati nationals, and what would one hire or leaver change?
 [title] What will November and December cost, against the plan?
+[title] Where do approvals wait, by department and kind?
+[title] Where does pay differ for people of the same grade, tenure and rating?
+[title] Which approval steps are stalled, and who stands in?
 [title] Which department costs the most?
+[title] Which documents can an investor or the board open, until when, and who has opened them?
+[title] Which governance modules are on, and with what numbers?
 [title] Which lines on this run look different from last month, by plain rules?
 [title] Which objectives and key results are on track, and which are not?
 [title] Which payroll errors were found, and how were they put right?
@@ -17297,7 +20945,6 @@ Pay
 Pay elements report
 Payroll summary
 Payroll trend
-Payroll trend · MubinFlow
 People
 Print
 Reports
@@ -17404,7 +21051,6 @@ Unpaid leave
 Unpaid leave Maria Santos
 Variance
 Variance against last month
-Variance against last month · MubinFlow
 [aria-label] Download as
 [aria-label] Earlier month
 [aria-label] Gross pay, Sep 2026 to Oct 2026, by cause
@@ -17499,7 +21145,6 @@ Oct 2026: Jose Reyes 6 hours (AED 250.00); Vikram Rao 2.5 hours (AED 566.41). Ov
 Operations
 Overtime cost
 Overtime cost by month
-Overtime cost · MubinFlow
 Overtime paid this year
 Pay
 Pay elements report
@@ -17554,7 +21199,6 @@ Finance 2 0 0 2 None
 HR dashboard
 Headcount
 Headcount and turnover
-Headcount and turnover · MubinFlow
 Home
 How this is worked out: People on the payroll
 How this is worked out: Turnover this year
@@ -17582,6 +21226,7 @@ Search people and actions
 Setup
 Signed in as
 Turnover this year
+Workforce ESG report
 [aria-label] Download as
 [aria-label] Hide amounts
 [aria-label] In this group
@@ -17622,7 +21267,6 @@ Kavya Iyer Retail and branches 0 – 1 – –
 Khalid Al Nuaimi
 Leave
 Leave and absence
-Leave and absence · MubinFlow
 Maria Santos Retail and branches 22½ – – 3 –
 MubinFlow demo: fictional data
 Nationality
@@ -17642,6 +21286,7 @@ Search
 Search people and actions
 Setup
 Signed in as
+Workforce ESG report
 Youssef Adel Compliance 22½ – 2 – –
 [aria-label] Download as
 [aria-label] Hide amounts
@@ -17700,7 +21345,6 @@ Executive office
 Fictional demo data. Rules as we read them.
 Finance
 HR dashboard
-HR dashboard · MubinFlow
 Headcount
 Home
 How this is worked out: Open items that stop pay
@@ -17768,6 +21412,7 @@ Unpaid leave in Oct 2026 3 days Working days taken in the run month; 1 sick day 
 Visas and Emirates IDs to renew; 3 already expired
 Waiting for a decision 2
 What stops pay holds the whole run; checks do not
+Workforce ESG report
 [aria-label] Before sign-off, item by item
 [aria-label] Download as
 [aria-label] Egypt, 2 people, 7%
@@ -17785,12 +21430,26 @@ What stops pay holds the whole run; checks do not
 [aria-label] Sections
 [aria-label] Switch to dark theme
 [aria-label] United Arab Emirates, 14 people, 47%
+[title] Compliance: 2
+[title] Corporate banking: 4
+[title] Credit and risk: 3
+[title] Egypt: 2, 7%
 [title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Executive office: 2
+[title] Finance: 2
 [title] Hide amounts
+[title] Human resources: 2
+[title] India: 4, 13%
+[title] Information technology: 2
+[title] Lebanon: 2, 7%
 [title] Messages
 [title] Notifications, 13 unread
+[title] Operations: 5
+[title] Other: 8, 27%
+[title] Retail and branches: 8
 [title] Search people and actions
 [title] Switch to dark theme
+[title] United Arab Emirates: 14, 47%
 stop pay
 ⌘K
 ## #/reports/dashboard-exec
@@ -17867,7 +21526,6 @@ Download
 Download PDF
 Executive
 Executive dashboard
-Executive dashboard · MubinFlow
 Executive office
 Feb
 Fictional demo data. Rules as we read them.
@@ -17943,6 +21601,7 @@ Signed in as
 Stops pay
 To check
 Waiting for your decision 2
+Workforce ESG report
 [aria-label] Before sign-off, item by item
 [aria-label] Change in gross pay against the month before, February to October; October to sign off
 [aria-label] Cost per head by department
@@ -17964,10 +21623,19 @@ Waiting for your decision 2
 [aria-label] Variance, May
 [aria-label] Variance, Oct
 [aria-label] Variance, Sep
+[title] Compliance: AED 26,775.00
+[title] Corporate banking: AED 40,741.61
+[title] Credit and risk: AED 35,300.00
 [title] Every person, number and amount here is invented. Nothing is saved; reloading starts again.
+[title] Executive office: AED 55,950.00
+[title] Finance: AED 37,700.00
 [title] Hide amounts
+[title] Human resources: AED 36,125.00
+[title] Information technology: AED 39,183.21
 [title] Messages
 [title] Notifications, 13 unread
+[title] Operations: AED 18,450.00
+[title] Retail and branches: AED 18,169.56
 [title] Search people and actions
 [title] Switch to dark theme
 against Sep
@@ -18103,7 +21771,6 @@ Anomaly checks
 Area
 Ask for reports
 Audit trail
-Audit trail · MubinFlow
 Check the chain
 Download
 Download PDF
@@ -18111,6 +21778,7 @@ Each action is written down as an entry linked to the one before it by a fingerp
 Edit one entry
 Emily Carter asked for annual leave 2 Nov 2026 to 4 Nov 2026
 Emily Carter, Systems engineer
+Emiratisation optimiser
 Employee added
 Error-remedy record
 Expense sent
@@ -18161,9 +21829,12 @@ MubinFlow demo: fictional data
 Noora Al Shamsi asked for annual leave 21 Dec 2026 to 31 Dec 2026
 Noora Al Shamsi, Customer service officer
 Not checked yet
+Nothing has changed yet. Save a bank account or sign off an increase and it appears here.
+Old and new values for bank accounts and salaries changed in this session, with who did it and when. Bank accounts show their last four characters only.
 Omar Farouk's basic salary raised by AED 1,000.00 from 1 Sep 2026, entered late; back pay of AED 1,000.00 is in the October run
 Operations
 Pay
+Pay equity
 Pay run for Apr 2026 sent to Khalid Al Nuaimi for sign-off: net AED 951,900.00, 30 people
 Pay run for Aug 2026 sent to Khalid Al Nuaimi for sign-off: net AED 951,941.67, 30 people
 Pay run for Feb 2026 sent to Khalid Al Nuaimi for sign-off: net AED 951,192.86, 30 people
@@ -18219,6 +21890,7 @@ Vikram Rao, IT manager
 Webhook "New starter, to the IT service desk" created
 Webhook "Pay run signed off, to the finance system" created
 Webhook created
+What changed
 What happened
 When
 Who
@@ -18330,7 +22002,6 @@ Sign-off rules
 Signed in as
 Users
 Users and roles
-Users and roles · MubinFlow
 Vikram Rao
 Who signs what
 [aria-label] Filter
@@ -18396,7 +22067,6 @@ Required
 Retired role, no one holds it now (kept for the record).
 Role
 Roles
-Roles · MubinFlow
 Runs access and connections.
 Search
 Search people and actions
@@ -18503,7 +22173,6 @@ Their team
 Time
 Users
 Who can do what
-Who can do what · MubinFlow
 Who signs what
 [aria-label] Filter
 [aria-label] Hide amounts
@@ -18557,7 +22226,6 @@ Sign-in
 Sign-off levels
 Sign-off rules
 Sign-off rules and limits
-Sign-off rules and limits · MubinFlow
 Signed in as
 The General manager decides, also for a manager's own claim.
 The General manager signs off before HR enters it.
@@ -18596,7 +22264,6 @@ Checks
 Decision cover
 Duties
 Duties kept apart
-Duties kept apart · MubinFlow
 Fictional demo data. Rules as we read them.
 Holds
 Home
@@ -18678,7 +22345,6 @@ Second sign-in step: required for admin roles since 2 Feb 2026; on for 9 of 12 u
 Setup
 Sign-in
 Sign-in and second step
-Sign-in and second step · MubinFlow
 Sign-off levels
 Sign-off rules
 Signed in as
@@ -18721,7 +22387,6 @@ Who signs what
 27 Oct 2026, 10:55
 Access requests
 Access review
-Access review · MubinFlow
 Arjun Menon
 Auditor access
 Auditor, read only
@@ -18799,7 +22464,6 @@ Who signs what
 27 Oct 2026, 02:00
 30
 API keys
-API keys · MubinFlow
 Active
 All
 Calendar feeds
@@ -18890,7 +22554,6 @@ Setup
 Signed in as
 Webhooks
 Webhooks tell other systems when something happens here.
-Webhooks · MubinFlow
 Working
 [aria-label] Hide amounts
 [aria-label] In this group
@@ -18924,8 +22587,8 @@ Check: No IBAN in the file, so this person's salary will be held out of the sala
 Check: The basic salary in the file is AED 1,000.00 lower than in the October pay run, which has the raise from 1 Sep 2026. Keep the pay run's figure unless the file is newer.
 Company
 Compare old payroll
+Culture modules
 Data import
-Data import · MubinFlow
 Data location
 Data requests
 Department
@@ -19025,9 +22688,9 @@ A live account
 Backup
 Company
 Compare old payroll
+Culture modules
 Data location
 Data location and export
-Data location and export · MubinFlow
 Data requests
 Download
 Fictional demo data. Rules as we read them.
@@ -19099,7 +22762,6 @@ Decisions by message
 Department Cost centre
 Departments to cost centres
 ERP connection
-ERP connection · MubinFlow
 Email in
 Employee sync
 Endpoint
@@ -19250,7 +22912,6 @@ Endpoint
 Fictional demo data. Rules as we read them.
 General ledger
 General ledger sync
-General ledger · MubinFlow
 Home
 Journal lines
 KN
@@ -19310,7 +22971,6 @@ Cards it would send
 Changes
 Channel address
 Chat messages
-Chat messages · MubinFlow
 Connection
 Decide later
 Decisions by message
@@ -19384,6 +23044,7 @@ Company
 Compare old payroll
 Contracts, visa and permit papers, letters. Sample, to confirm with counsel. Type a number of months.
 Counted from the day the request is logged. Sample, to confirm with counsel. Type a number of days.
+Culture modules
 Data location
 Data requests
 Days to answer a request
@@ -19407,7 +23068,6 @@ Pay and bank
 People
 Personal data kept
 Privacy and retention
-Privacy and retention · MubinFlow
 Reports
 Requests from staff
 Retention run
@@ -19450,6 +23110,7 @@ Clock-in times, leave taken, overtime.
 Company
 Compare old payroll
 Contracts, visa and permit papers, letters.
+Culture modules
 Data location
 Data requests
 Documents
@@ -19471,7 +23132,6 @@ Pay
 Pay and bank
 People
 Personal data kept
-Personal data kept · MubinFlow
 Privacy and retention
 Reports
 Retention run
@@ -19519,9 +23179,9 @@ Access
 Company
 Compare old payroll
 Correction
+Culture modules
 Data location
 Data requests
-Data requests · MubinFlow
 Due
 Due in 21 days
 Due in 24 days
@@ -19581,6 +23241,7 @@ Status
 All
 Company
 Compare old payroll
+Culture modules
 Data location
 Data requests
 Documents
@@ -19609,7 +23270,6 @@ Privacy and retention
 Reports
 Result
 Retention run
-Retention run · MubinFlow
 Search
 Search people and actions
 Setup
@@ -19682,6 +23342,7 @@ Pay calendar
 Pay elements
 Pay exclusions
 Pay groups
+Pay intelligence settings
 People
 Person Department Overtime in October Before After Difference
 Planned change to overtime pay from the November 2026 run (hypothetical, for demonstration)
@@ -19689,7 +23350,6 @@ Print
 Raised
 Reports
 Rule change preview
-Rule change preview · MubinFlow
 Rules
 Rules and sources
 Salary file settings
@@ -19871,7 +23531,6 @@ Rule
 Rule set
 Rules
 Rules and sources
-Rules and sources · MubinFlow
 Salary file dates
 Search
 Search people and actions
@@ -19965,7 +23624,6 @@ Khalid Al Nuaimi
 Leave
 Leave paid in cash during service is paid on the wage earned. From the law
 Leave policies
-Leave policies · MubinFlow
 Leave types
 Leave types, and the rules behind them. You can read these; the HR manager changes them.
 Leave year
@@ -20100,7 +23758,6 @@ Work on a rest day
 Work on a rest day earns a day's wage plus at least 50% of the day's basic wage. From the law
 Working hours
 Working hours and overtime
-Working hours and overtime · MubinFlow
 Yes
 [aria-label] Changes
 [aria-label] Hide amounts
@@ -20136,7 +23793,6 @@ Holiday calendar
 Holiday dates
 Holidays
 Holidays and Ramadan hours
-Holidays and Ramadan hours · MubinFlow
 Home
 Hours
 In Ramadan the working day is two hours shorter. From the law
@@ -20211,7 +23867,6 @@ Each line is rounded once, to the fils; totals add the rounded lines. Our workin
 End of service
 End-of-service gratuity: version 2022-02-02 in force
 End-of-service rules
-End-of-service rules · MubinFlow
 Fictional demo data. Rules as we read them.
 Final settlement
 First five years
@@ -20245,6 +23900,7 @@ Pay calendar
 Pay elements
 Pay exclusions
 Pay groups
+Pay intelligence settings
 People
 Probation is at most six months. From the law
 Probation, at most
@@ -20308,7 +23964,6 @@ Damage
 Deductions
 Deductions come off in a set order; a loan comes last. Our working rule
 Deductions rules
-Deductions rules · MubinFlow
 End of service
 Fictional demo data. Rules as we read them.
 Home
@@ -20328,6 +23983,7 @@ Pay calendar
 Pay elements
 Pay exclusions
 Pay groups
+Pay intelligence settings
 Pension, court debt, overpayment, violation, damage, scheme, loan
 People
 Recovering an overpayment
@@ -20412,10 +24068,10 @@ October 2026
 Operations
 Pay
 Pay calendar
-Pay calendar · MubinFlow
 Pay elements
 Pay exclusions
 Pay groups
+Pay intelligence settings
 Pay run date
 Payday, 30 Oct
 People
@@ -20485,13 +24141,13 @@ Pay elements
 Pay exclusions
 Pay for someone with no bank account stays out of the file until an IBAN is entered.
 Pay groups
+Pay intelligence settings
 People
 People in this month's file
 Reports
 Rule change preview
 Salary file
 Salary file settings
-Salary file settings · MubinFlow
 Salary file, one per pay run
 Search
 Search people and actions
@@ -20525,8 +24181,8 @@ Based on UAE mainland rules, as we read them
 Changes
 Company
 Company details
-Company details · MubinFlow
 Compare old payroll
+Culture modules
 Data location
 Data requests
 Departments
@@ -20658,7 +24314,6 @@ Information technology. Grade 5, 1 person
 Information technology. Grade 8, 1 person
 Jobs
 Jobs and grades
-Jobs and grades · MubinFlow
 KN
 KPI library
 Khalid Al Nuaimi
@@ -20716,7 +24371,6 @@ Checklist templates
 Custom fields
 Document types
 Document types and reminders
-Document types and reminders · MubinFlow
 Emirates ID
 Employment contract
 Ends 21 November 2026
@@ -20790,7 +24444,6 @@ KPI library
 Khalid Al Nuaimi
 Letter
 Letter templates
-Letter templates · MubinFlow
 MubinFlow demo: fictional data
 No-objection letter
 Operations
@@ -20833,7 +24486,6 @@ Used
 Before the first day checklist
 Checklist
 Checklist templates
-Checklist templates · MubinFlow
 Custom fields
 Document types
 Fictional demo data. Rules as we read them.
@@ -20924,7 +24576,6 @@ Joiner checklists done within 30 days
 KN
 KPI library
 KPI library and periods
-KPI library and periods · MubinFlow
 Khalid Al Nuaimi
 Letter templates
 Library
@@ -21022,7 +24673,6 @@ Search people and actions
 Setup
 Sign-in
 Sign-off levels
-Sign-off levels · MubinFlow
 Sign-off rules
 Signed in as
 Signed off by
@@ -21091,8 +24741,8 @@ Pay
 Pay calendar
 Pay elements
 Pay exclusions
-Pay exclusions · MubinFlow
 Pay groups
+Pay intelligence settings
 Pension
 Pension for UAE nationals employed in Abu Dhabi may fall under the Abu Dhabi pension fund rather than the federal fund; the rate must be confirmed with the fund before payroll. Not included in this figure.
 People
@@ -21144,7 +24794,6 @@ Why
 All
 Attendance devices
 Attendance devices and feeds
-Attendance devices and feeds · MubinFlow
 Branch reader
 Device
 Fictional demo data. Rules as we read them.
@@ -21274,7 +24923,6 @@ Previous
 Prophet's Birthday
 Public holiday
 Public holidays
-Public holidays · MubinFlow
 Reports
 Rules
 S
@@ -21377,7 +25025,6 @@ Setup
 Shamma Al Zaabi
 Shifts
 Shifts and branches
-Shifts · MubinFlow
 Signed in as
 The rule pack and the company settings find nothing to say about this week.
 Vikram Rao
@@ -21456,7 +25103,6 @@ More
 MubinFlow demo: fictional data
 My schedule
 My shifts
-My shifts · MubinFlow
 Nimal Perera
 None right now.
 Not published yet
@@ -21555,7 +25201,6 @@ Branch Own people Lent out Lent in Labour cost
 Branch People Gross Overtime and premiums Net Sign off
 Branch managers sign off Tue 27 October Waiting Signed off by Mariam Al Suwaidi Waiting
 Branch pay
-Branch pay · MubinFlow
 Checks before pay
 Company 31
 Coverage
@@ -21563,6 +25208,7 @@ Cut-off for changes Thu 22 October
 Deductions
 Download
 Download PDF
+File check
 General manager signs off Wed 28 October
 Gross pay
 HR consolidates Tue 27 October
@@ -21595,6 +25241,7 @@ People
 Planned dates are samples, not legal deadlines. Branch managers sign off before the General manager.
 Planned pay dates and each branch's sign off
 Rafiq Hossain: Head office to Al Ain branch, 2026-10-12 to 2026-10-16, 5 working days in October. Covered the counter while a teller was on a course.
+Recurring charges
 Reports
 Roster
 Salary file
@@ -21686,7 +25333,6 @@ Branch Rule hours Short Over Covered Planned extra pay
 Branch September October Change
 Branch pay
 Branch reports
-Branch reports · MubinFlow
 Cost by department
 Coverage
 Coverage against cost
@@ -21763,7 +25409,6 @@ Variance
 All
 Balances
 Comp-off days
-Comp-off days · MubinFlow
 Days off earned by working a public holiday, how many are left to take and when they run out.
 Days to take
 Earliest expiry
@@ -21838,7 +25483,6 @@ KN
 Khalid Al Nuaimi
 Leave encashment
 Leave grants
-Leave grants · MubinFlow
 Leave liability
 MubinFlow demo: fictional data
 Omar Farouk
@@ -21912,7 +25556,6 @@ Kavya Iyer
 Khalid Al Nuaimi
 Latifa Al Hammadi
 Leave balances
-Leave balances · MubinFlow
 Leave encashment
 Leave grants
 Leave liability
@@ -22006,7 +25649,6 @@ Aisha Al Marri
 Arjun Menon
 Attendance corrections
 Attendance today
-Attendance today · MubinFlow
 Ayesha Siddiqui
 Branch reader
 Clock-in log
@@ -22111,7 +25753,6 @@ Aisha Al Marri
 Arjun Menon
 Attendance corrections
 Attendance register
-Attendance register · MubinFlow
 Ayesha Siddiqui
 Clock-in log
 Days in
@@ -22201,7 +25842,6 @@ Attendance corrections
 Badge
 Clock-in log
 Clock-ins to match
-Clock-ins to match · MubinFlow
 DEMO-BADGE-0020
 DEMO-BADGE-0042
 Fictional demo data. Rules as we read them.
@@ -22348,7 +25988,6 @@ Shamma Al Zaabi H
 Shifts
 Shifts and branches
 Shifts and rosters
-Shifts and rosters · MubinFlow
 Signed in as
 T
 Vikram Rao H
@@ -22412,7 +26051,6 @@ Publish week
 Published
 Reports
 Roster planning
-Roster planning · MubinFlow
 Rosters
 Schedules
 Search
@@ -22444,7 +26082,6 @@ Week
 Aisha Al Marri 19 – – None None
 Arjun Menon 19 – – None None
 Attendance against shifts
-Attendance against shifts · MubinFlow
 Ayesha Siddiqui 19 – – None None
 Copy link
 Download
@@ -22548,7 +26185,6 @@ Khalid Al Nuaimi
 MubinFlow demo: fictional data
 Operations
 Overtime to decide
-Overtime to decide · MubinFlow
 Paid in October
 Pay
 People
@@ -22597,7 +26233,6 @@ Arjun Menon
 Asked by
 Crew
 Crew overtime
-Crew overtime · MubinFlow
 Day
 Decline
 Estimate

@@ -1,4 +1,6 @@
 import { fils } from "@payroll/engine";
+import { CostNote } from "../docread/CostNote";
+import { DropBar } from "../docread/DropDocument";
 import { useState } from "react";
 import { mayView } from "../asks/model";
 import { ChainSteps, longDate } from "../asks/parts";
@@ -138,6 +140,9 @@ export function ItRecord(p: { id: string; back?: { label: string;
     ["Note", r.choices.note ?? ""]];
   return (
     <>
+      <DropBar target="it-cost" subject={r.id}
+        label="Attach the supplier invoice" />
+      <CostNote askId={r.id} />
       <RecordTabs title={r.name} back={back}
         lede={`${who?.name.en ?? ""}, ${who?.role.en ?? ""}${
           r.model === undefined ? "" : `. ${r.model.name}`}`}

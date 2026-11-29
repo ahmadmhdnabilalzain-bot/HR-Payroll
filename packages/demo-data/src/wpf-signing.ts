@@ -16,6 +16,7 @@ import {
   type ItRequestType,
 } from "./wpg-it";
 import { FLEET_ITEM_OWNERS } from "./wpg-fleet";
+import { GOV_ITEM_OWNERS } from "./intel-governance-owners";
 
 /**
  * Who signs what (owner's verdict, items 10, 11 and 11b): every request
@@ -155,6 +156,7 @@ export const ITEM_OWNERS: readonly ItemOwner[] = [
   ...IT_ITEM_OWNERS,
   ...FLEET_ITEM_OWNERS,
   ...OKR_ITEM_OWNERS,
+  ...GOV_ITEM_OWNERS,
 ];
 
 export const whoSignsRow = (type: RequestTypeId): WhoSignsRow => {

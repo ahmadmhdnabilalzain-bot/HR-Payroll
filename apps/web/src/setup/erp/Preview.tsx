@@ -104,7 +104,8 @@ export function TeamsPreview(p: { src: SetupErpSource }) {
     <Block title="Cards it would send"
       hint="One card for each request waiting. Shown here, not sent.">
       {p.src.cards.map((c) => (
-        <article key={c.id} className={s.card} aria-label={c.title}>
+        <article key={c.id} className={s.card} aria-label={c.title}
+          data-static="">
           <strong>{m(c.title)}</strong>
           {c.amount !== null && <span>{m(c.amount)}</span>}
           <small>{m(c.detail)}</small>

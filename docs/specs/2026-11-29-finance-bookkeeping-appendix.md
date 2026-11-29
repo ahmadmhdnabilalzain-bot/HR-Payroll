@@ -307,7 +307,9 @@ Slice in brackets. Plan and tenant-configuration numbers are in D2.
 | --- | --- |
 | 1800 | A0: approval spine generalised (spec 3.11); no tables |
 | 1801 | A0: ledger_entities, ledger_accounts, ledger_ext_map, |
-| | ledger_settings, ledger_dimension_values (business line) |
+| | ledger_dimension_values (business line). No `ledger_settings` |
+| | table: settings live in tenant configuration's module store |
+| | (see "A0 as built", spec section 6) |
 | 1802 | A0: tax_codes (typed, with `undetermined`, `import`) |
 | 1803 | A1a: journal_series, journals, journal_lines, journal_detail, |
 | | journal_drafts, journal_files, ledger_heads, triggers, seal |
@@ -384,7 +386,8 @@ this branch only). Adopted as built, not superseded:
 Plan 16 (plan text only, no branch). Amended, then built inside finance
 slice B; tables keep Plan 16's names and numbers:
 - 1601 `finance_settings`, `suppliers` (bank details sealed): kept. Finance
-  settings are `ledger_settings` (1801), a different table.
+  keeps no settings table of its own (A0 as built, spec section 6): its
+  settings are the module fragment in tenant configuration's store.
 - 1602 purchasing (`purchase_orders`, `po_lines`, `goods_receipts`,
   `goods_receipt_lines`, `finance_sequences`): kept; needed for "matched to
   PO and receipt" (spec 3.15).

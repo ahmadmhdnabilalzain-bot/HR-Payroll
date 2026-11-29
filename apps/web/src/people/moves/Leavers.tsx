@@ -5,7 +5,12 @@ import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { Money } from "../../ui/Money";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
+import { useKitTab } from "../../intel/ops/Overlays";
 import { Equipment } from "../../it/Equipment";
+import {
+  intelDueValue,
+  intelLeaverTabs,
+} from "../../intel/people/leaverTabs";
 import { assetsOf } from "../../it/model";
 import { Checklist } from "./Checklist";
 import { Dot } from "./Dot";
@@ -59,6 +64,7 @@ function LeaverList() {
 
 function LeaverRecord(p: { id: string }) {
   const { data, state } = useDemo();
+  const kit = useKitTab(p.id);
   const l = data.moves.leavers().find((x) => x.employeeId === p.id);
   if (l === undefined) return <Missing what="leaver" />;
   const rows = itemsNow(l.id, l.items, state);
@@ -70,7 +76,8 @@ function LeaverRecord(p: { id: string }) {
         href: hrefOf("people", "moves", "leavers") }}
       stats={[{ label: "Last working day", value: l.lastWorkingDay.display },
         { label: "Checklist", value: `${x.done} of ${x.of}` },
-        { label: "Settlement due by", value: l.settlement.dueOn.display }]}
+        { label: "Settlement due by", value: intelDueValue(l.employeeId,
+          l.settlement.dueOn.display) }]}
       tabs={[
         { id: "checklist", label: "Checklist", render: () => (
           <Checklist listId={l.id} items={l.items} subject={l.personName} />
@@ -78,6 +85,7 @@ function LeaverRecord(p: { id: string }) {
         { id: "equipment", label: `Equipment (${assetsOf(data, state,
           l.employeeId).length})`, render: () => (
           <Equipment employeeId={l.employeeId} leaving />) },
+        ...(kit === null ? [] : [kit]),
         { id: "settlement", label: "Final settlement", render: () => (
           <Settlement leaver={l} />
         ) },
@@ -86,6 +94,7 @@ function LeaverRecord(p: { id: string }) {
             <KeyValues items={[{ label: "Last working day",
               value: l.lastWorkingDay.display }]} />
           ) : <EndingDetails end={end} />
-        ) }]} />
+        ) },
+        ...intelLeaverTabs(l.employeeId)]} />
   );
 }

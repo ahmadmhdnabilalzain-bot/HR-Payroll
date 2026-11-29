@@ -97,6 +97,8 @@ export const errors = {
   RECEIPT_TYPE_NOT_ALLOWED: "Receipts must be JPEG, PNG or PDF files.",
   NO_ELIGIBLE_APPROVER: "Nobody else can sign this off. Add another " +
     "owner, HR user or person who signs off first.",
+  CHAIN_LOCKED: "This sign-off chain is fixed and cannot be changed " +
+    "here.",
   CHAIN_INVALID: "The sign-off chain is not valid. Check the tiers and " +
     "people who sign off.",
   RECEIPT_TYPE_MISMATCH: "The file type does not match its contents.",

@@ -13,6 +13,7 @@ import { Recruiting } from "../recruiting/Recruiting";
 import { Moves } from "./moves/Moves";
 import { Requests } from "./requests/Requests";
 import { More } from "./more/More";
+import { PastPayslip } from "./PastPayslip";
 import { Payslip } from "./Payslip";
 import { PeopleList } from "./PeopleList";
 import { Profile } from "./Profile";
@@ -33,7 +34,7 @@ import s from "./page.module.css";
 export function People(p: ViewProps) {
   const { data, state } = useDemo();
   const me = personFor(data, state.role);
-  const [id, sub] = p.rest;
+  const [id, sub, month] = p.rest;
   if (id === "papers") return <Papers rest={p.rest} />;
   if (id === "team") return <Team rest={p.rest.slice(1)} />;
   if (id === "appraisal" && sub !== undefined) return <Review id={sub} />;
@@ -58,6 +59,9 @@ export function People(p: ViewProps) {
     return <Outside text="notFound" />;
   }
   if (!canSee(data, state, who)) return <Outside text="notVisible" />;
+  if (sub === "payslip" && month !== undefined) {
+    return <PastPayslip id={who} month={month} />;
+  }
   return sub === "payslip" ? <Payslip id={who} />
     : <Profile id={who} view={sub} />;
 }

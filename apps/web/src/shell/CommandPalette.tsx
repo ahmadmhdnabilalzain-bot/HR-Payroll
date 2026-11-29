@@ -21,6 +21,10 @@ import { Icon } from "../ui/Icon";
 import { useModal } from "../ui/presence";
 import { commands, GROUP_ORDER, ranked, type Command, type Group }
   from "./commands";
+import { DensityApply } from "../prefs/useDensity";
+import { ActionHost } from "./actions/ActionHost";
+import { usePaletteActions } from "./actions/usePaletteActions";
+import a from "./actions/actions.module.css";
 import s from "./CommandPalette.module.css";
 import { seatOf } from "../nav/seats";
 
@@ -47,12 +51,17 @@ export function CommandPalette(p: { open: boolean; arabicShown: boolean;
   const ref = useRef<HTMLDialogElement>(null);
   const shown = useModal(ref, p.open);
   return (
-    <dialog ref={ref} className={s.dialog} onClose={p.onClose}
-      onClick={(e) => {
-        if (e.target === ref.current) p.onClose();
-      }}>
-      {shown && <Palette arabicShown={p.arabicShown} onClose={p.onClose} />}
-    </dialog>
+    <>
+      <dialog ref={ref} className={s.dialog} onClose={p.onClose}
+        onClick={(e) => {
+          if (e.target === ref.current) p.onClose();
+        }}>
+        {shown && <Palette arabicShown={p.arabicShown}
+          onClose={p.onClose} />}
+      </dialog>
+      <ActionHost />
+      <DensityApply />
+    </>
   );
 }
 
@@ -101,7 +110,8 @@ function Palette(p: { arabicShown: boolean; onClose(): void }) {
       ? "" : `, ${asked.filterText}`}`,
     hint: t("shell.askHint"), keywords: "",
     run: () => navigate("reports", ...asked.rest) }];
-  const shown = [...askCommand, ...ranked(all, query)];
+  const act = usePaletteActions(query);
+  const shown = [...act.commands, ...askCommand, ...ranked(all, query)];
   const pick = (c: Command | undefined): void => {
     if (c === undefined) return;
     p.onClose();
@@ -140,6 +150,16 @@ function Palette(p: { arabicShown: boolean; onClose(): void }) {
         {shown.length === 0 && (
           <p className={s.empty}>{t("shell.paletteEmpty")}</p>
         )}
+        {shown.length === 0 && act.suggest(query).length > 0 && (
+          <div className={a.suggest}>
+            {act.suggest(query).map((x) => (
+              <button key={x} type="button" onClick={() => {
+                setQuery(x);
+                setAt(0);
+              }}>{x}</button>
+            ))}
+          </div>
+        )}
         {GROUP_ORDER.map((g) => {
           const items = shown.filter((c) => c.group === g);
           if (items.length === 0) return null;
@@ -166,6 +186,10 @@ function Palette(p: { arabicShown: boolean; onClose(): void }) {
           );
         })}
       </div>
+      {shown[at]?.detail !== undefined && (
+        <p className={a.detail} id={`${listId}-detail`}>
+          {shown[at]?.detail}</p>
+      )}
       <div className={s.foot} aria-hidden="true">
         <span><kbd>↑</kbd><kbd>↓</kbd>{t("shell.keyMove")}</span>
         <span><kbd>↵</kbd>{t("shell.keyOpen")}</span>

@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 /** The request catalogue: no typing, no choosing who signs. */
 async function asRole(page: Page, name: RegExp): Promise<void> {
-  await page.getByRole("button", { name: /Viewing as/ }).click();
+  await page.getByRole("button", { name: /Signed in as/ }).click();
   await page.getByRole("menuitemradio", { name }).click();
 }
 
@@ -48,7 +48,7 @@ test("salary certificate: employee asks, HR then the GM sign off",
       .first().click();
     await page.getByRole("button", { name: "Sign off", exact: true })
       .click();
-    await expect(page.getByRole("button", { name: "Download PDF" }))
+    await expect(page.getByRole("button", { name: "Download", exact: true }))
       .toBeVisible();
 
     await asRole(page, /^Employee/);

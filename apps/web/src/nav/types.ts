@@ -55,8 +55,18 @@ export interface Area {
    * what the screen refuses (the screen's own guard says the same).
    */
   noIt?: true;
+  /**
+   * The module (tenant flag) this area belongs to. While the module is
+   * off in this tenant the area is neither reachable nor listed.
+   */
+  flag?: string;
   /** Extra words search should match (both languages welcome). */
   keywords?: string;
+  /**
+   * The tenant module whose flag shows or hides the area
+   * (intel/modules.ts). An off module leaves no link.
+   */
+  module?: string;
 }
 
 export interface Group {

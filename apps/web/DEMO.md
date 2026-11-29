@@ -245,9 +245,12 @@ notice, bell item, To do, Waiting, expiry or list row:
   (RowLink); payslip "Paid to" and "Paid on" (HR/GM: past runs) link.
 - Done: names in Team probation and appraisal and the approver on My
   profile open #/people/<id>. RowLink cherry-picked from dc1.
-- Not done (Monday): past-month payslip page and My payslips rows,
-  bank and payment records, appraisal record, Help step rows, the
-  minimal card, employment and document records, e2e guard spec.
+- Done (dead-click round): past-month payslip page (`#/people/<id>/
+  payslip/<month>`), My payslips rows, payment records, appraisal rows,
+  Help steps, `LinkItem` / `useItemLink` for list items (no link role
+  on an `li`), and the guard `e2e/no-dead-clicks.spec.ts`.
+- Not done: the minimal card, employment and document records (the
+  item pages).
 
 ## PDF documents (stable API, `src/pdf/`)
 
@@ -1849,3 +1852,135 @@ button on phones), `#/me/attendance` (month, hours, overtime, fixes),
 - **E2E.** `e2e/clock.spec.ts` starts Chromium with
   `--use-fake-device-for-media-stream --use-fake-ui-for-media-stream`
   and grants camera and geolocation at a set position; no real face.
+
+## Workforce intelligence (29 Nov, demo scene)
+
+Four modules under `#/intel/...`, spec in
+docs/specs/2026-11-29-intel-workforce.md:
+what-if (`whatif`), Emiratisation optimiser (`emiratisation`), structure
+sandbox (`merge`, `merge-shared`), pay equity (`equity`), and their
+switches (`settings`). HR and the General manager only; IT sees none.
+Drafts and proposals live in the `intel` slice (demo/intel-state.ts) and
+never touch live data, approvals or "Waiting for a decision" (stays 4).
+The chairman's board renders no routes, so his totals-only view is only
+reachable once that board gains navigation (unit-tested).
+
+## People and culture intelligence (`src/intel/people/`; spec in docs/specs)
+
+Ten modules, each a switch in Setup, "Culture modules"
+(`#/intel/settings`); a module that is off leaves no area, link or search
+hit (`Area.flag`, nav/registry.ts). Rules and seeds are in
+`packages/demo-data/src/intel-people*.ts`; the slice is `state.ts` (its own
+store, outside the demo reducer, so anonymous actions never reach the audit
+trail). Nothing here says anything is compliant or lawful; the company
+decides its own legal settings. Claude's calls:
+- **Regulated exits** (Leavers > Exit steps; `#/intel/exit`): the Central
+  Bank steps as we read Art 4.11, 10.4 (five business days from receiving
+  the notice) and 10.5. HR flags who is regulated. The leaver is a
+  resignation, so Art 4.11 shows "Not needed". A planned termination is a
+  what-if in the slice: it adds no leaver and no settlement. Clearance sits
+  beside the settlement date and warns; it never holds the settlement.
+- **Knowledge at exit**: a guard refuses text that looks like a credential;
+  voice is recorded in the browser after consent, only name and size kept.
+- **Follow-up survey, pulse**: answers carry a group and a value only; a
+  group under five is hidden, and one more is held back when a total is
+  shown. The pulse opens on Fridays; "Demo: ask as if today were Friday".
+- **Concerns** (`#/intel/report`, outside the shell; HR and the reviewer
+  seat at `#/intel/concerns`): own store and port, key-only access, no
+  audit, banner "Demo: anonymity is not implemented in this build".
+- **Data room**: links expire on the demo's own day ("move the day on");
+  every open is logged; pages are watermarked and open in the docs viewer.
+- **ESG**: parity by grade band, hidden under five; the commuting estimate
+  needs a factor and distances with sources (demo entries are labelled
+  fictional).
+- **Retention prompts**: indicators with their basis, no score; off for
+  real tenants (profiling).
+Demo keys for the seeded concerns are on the check page.
+
+## Intelligence and operations pack (`#/intel`)
+
+Spec: docs/specs/2026-11-29-intel-ops.md. Legal rows: docs/legal/
+register.md L05 to L16. Demo scene: in-memory, no backend.
+
+- **Modules and switches.** Ten modules (intel/ops/module.ts), each
+  with a sector default and a register gate. `#/intel/settings` (HR):
+  sector profile (bank, insurer, field business), a demo-company tick
+  (off = a real tenant: gated modules start off), module switches. A
+  module that is off leaves no area, search result or page; its route
+  says "not on for your company". Kit and housing are off for a bank.
+- **Calendar check.** Holidays, Ramadan (the record Shifts keeps; the
+  cut is read from the rule pack) and a Friday window are the
+  company's own entries; with none, nothing warns. Sits under the task
+  deadline, the 1-on-1 date, gig dates and the roll-call drill date.
+- **Bus factor, role review, contractors, ramp.** Prompts with a basis
+  and a "Book" that makes a task; none changes a grade, pay or status.
+- **1-on-1.** Private notes are cut in the selector: only the line
+  manager reads them; not in audit text, exports or the employee view.
+- **Roll-call.** People answer for themselves; no location. "Test:
+  simulate 5 answers" is deterministic. Closing gives a PDF.
+- **Overlays.** Kit and housing dates under Documents expiring; a
+  "Kit and uniform" tab on a leaver's record (module on, items held).
+- **Not claimed.** No compliance wording. Push, WhatsApp, SMS, Slack
+  and Jira are named seams, not connected. Headline figures unchanged.
+- **Tests.** tests/unit/intel-*.test.ts(x); e2e/intel-ops.spec.ts.
+
+## Pay intelligence (eight ideas)
+
+Spec: `docs/specs/2026-11-29-intel-pay.md`. Section `#/intel-pay/<page>`,
+code in `apps/web/src/intel/pay/`, data and maths in
+`packages/demo-data/src/intel-pay*.ts`. Status: demo scene (LEDGER 24c).
+
+- **State.** One append-only log `ipLog` in the store (as OKRs); every
+  figure is worked out from the seed and the log, an undo takes the
+  entry off, and the audit line holds no amount. The module never writes
+  the pay run: net 933,730.94, gross 938,680.94, file 908,430.94 with
+  25,300.00 held, leaver settlement 191,702.27 and HR's "Waiting for a
+  decision" (4) do not move.
+- **Pages.** `liability` (ticker, forecast, earmark proposal),
+  `wps` (file check with fix proposals), `holdback`, `recurring` and
+  `finding/<id>`, `slider`, `lattice`, `dependants`, `travel`,
+  `settings`. HR and the General manager: all. Employee: own pages
+  under Me. Manager: the lattice, with no pay. Finance officer seat:
+  the ticker and the finder as totals. IT: nothing (the page refuses
+  as well as the shell).
+- **Settings added** (spec section 10): `accrualMethod` (required, no
+  default), `actuarialFigure`, `earmarkProposals` (off), `wpsApplies`
+  (demo: no, a bank), `holdBack` (off; needs plan clause and date),
+  `priceJumpBps`, `renewalLeadDays`, `perDiemDayCount`.
+- **File check wording.** With `wpsApplies` = no the page, its findings
+  and its files say "Bank file check" and use no WPS or SIF wording.
+- **Shared edits** (all additive): `demo/route.ts`, `demo/state.tsx`,
+  `demo/audit-actions.ts`, `views.tsx`, `nav/areas/index.ts`,
+  `nav/seats.ts` (two area ids on `finance_officer`),
+  `setup/home/summary.ts` (one line), `pay/variable/Statement.tsx`,
+  `pay/variable/Commission.tsx` and `me/MyCommission.tsx` (hold-back
+  lines and PDF sections), `packages/demo-data/src/index.ts`,
+  `packages/demo-data/src/wpe-expiry.ts` (dependants into the one
+  feed), `tests/unit/boundaries.test.ts` (one allowlist line),
+  `e2e/leak-routes.json` (regenerated).
+- **Not built.** Module registry `module.ts` (not on this branch); the
+  shared item page (findings have their own page); a "Business travel"
+  value in the shared attendance status; any connector (client
+  payments, bank, travel requests, receipts); a finance ledger.
+- **Tests.** `packages/demo-data/tests/intel-pay-*.test.ts` (figures tie
+  to the engine), `tests/unit/intel-pay.test.ts` (settings, access,
+  headline numbers, audit), `e2e/intel-pay.spec.ts`.
+
+## Document intelligence (Documents read)
+
+- **What it is.** Drop a document (a PDF, a zip of PDFs, a paste, a photo)
+  on Expenses (My expenses), a PRO case, an IT request, Fleet fines,
+  Documents, or People, Documents read. The reader fills a DRAFT; a
+  second person signs it off. Spec: docs/specs/2026-11-29-document-
+  intelligence.md. Status: demo scene.
+- **Honest limit.** The demo reader parses the text layer of PDFs (plain
+  and Flate streams) and says so on screen. Pictures, scans, encrypted
+  files and fonts with no text map answer "I could not read this file:
+  enter the details". It never reads by file name.
+- **Samples.** "Try a sample" feeds real PDF bytes made by
+  `packages/demo-data/src/docread-samples.ts` through the same path as a
+  drop: six invoices (one duplicate, one with a wrong total), a fine
+  notice and a visa copy made from the seeded fine and expiry row.
+- **Counters.** None of this is an approval; "Waiting for a decision"
+  stays 4. The area has its own count.
+- **E2E.** `e2e/docread.spec.ts` (port 4332 with E2E_BASE_URL).

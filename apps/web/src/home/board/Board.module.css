@@ -160,6 +160,30 @@
   font-weight: 600;
 }
 
+/* The title's link covers the whole tile: its count, status and facts
+ * open the same list. The worst item's link and "more" sit above it. */
+.name a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-panel);
+}
+
+.name a:focus-visible {
+  outline: none;
+}
+
+.name a:focus-visible::after {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.worst a,
+.more {
+  position: relative;
+  z-index: 1;
+}
+
 .name a {
   display: inline-flex;
   align-items: center;

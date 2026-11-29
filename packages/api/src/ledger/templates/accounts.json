@@ -1,0 +1,1290 @@
+{
+  "format": 1,
+  "accounts": [
+    {
+      "code": "1010",
+      "name": "Bank",
+      "nameAr": "البنك",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "1090",
+      "name": "Payments released, not yet cleared",
+      "nameAr": "مدفوعات صدرت ولم تتم تسويتها",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "credit",
+      "contra": true,
+      "class": "clearing",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {
+        "sub-ledger": {
+          "kind": "own-line"
+        },
+        "books": {
+          "kind": "net-against",
+          "code": "1010"
+        }
+      },
+      "wrongSide": "block-close"
+    },
+    {
+      "code": "1095",
+      "name": "Settlement control, client GL",
+      "nameAr": "حساب رقابة التسوية في دفتر العميل",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "credit",
+      "contra": true,
+      "class": "clearing",
+      "modes": [
+        "sub-ledger"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {
+        "sub-ledger": {
+          "kind": "own-line"
+        }
+      },
+      "wrongSide": "show"
+    },
+    {
+      "code": "1110",
+      "name": "Staff loans and advances",
+      "nameAr": "قروض وسلف الموظفين",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "pay-confidential",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "1120",
+      "name": "Prepayments",
+      "nameAr": "مصروفات مدفوعة مقدماً",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "1130",
+      "name": "Fines and charges to recover from staff",
+      "nameAr": "غرامات ورسوم مستحقة على الموظفين",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "pay-confidential",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "1140",
+      "name": "Commissions to recover",
+      "nameAr": "عمولات مستحقة الاسترداد",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger"
+      ],
+      "profile": "insurer",
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "1150",
+      "name": "Intercompany receivable",
+      "nameAr": "ذمم مدينة بين الشركات",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "1160",
+      "name": "Disposal proceeds receivable",
+      "nameAr": "متحصلات استبعاد الأصول المستحقة",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "1210",
+      "name": "IT equipment, cost",
+      "nameAr": "معدات تقنية المعلومات، التكلفة",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "1215",
+      "name": "IT equipment, accumulated depreciation",
+      "nameAr": "معدات تقنية المعلومات، مجمع الإهلاك",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "credit",
+      "contra": true,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {
+        "sub-ledger": {
+          "kind": "net-against",
+          "code": "1210"
+        },
+        "books": {
+          "kind": "net-against",
+          "code": "1210"
+        }
+      },
+      "wrongSide": "show"
+    },
+    {
+      "code": "1220",
+      "name": "Vehicles, cost",
+      "nameAr": "المركبات، التكلفة",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "1225",
+      "name": "Vehicles, accumulated depreciation",
+      "nameAr": "المركبات، مجمع الإهلاك",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "credit",
+      "contra": true,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {
+        "sub-ledger": {
+          "kind": "net-against",
+          "code": "1220"
+        },
+        "books": {
+          "kind": "net-against",
+          "code": "1220"
+        }
+      },
+      "wrongSide": "show"
+    },
+    {
+      "code": "1310",
+      "name": "Trade receivables",
+      "nameAr": "ذمم العملاء المدينة",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "1410",
+      "name": "Input VAT, decided",
+      "nameAr": "ضريبة المدخلات، تم تحديدها",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "tax",
+      "modes": [
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "1415",
+      "name": "Input VAT, held pending",
+      "nameAr": "ضريبة المدخلات، قيد الانتظار",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "tax",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "1420",
+      "name": "Reverse-charge input",
+      "nameAr": "مدخلات الاحتساب العكسي",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "tax",
+      "modes": [
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "2010",
+      "name": "Trade payables",
+      "nameAr": "ذمم الموردين الدائنة",
+      "nameArReviewed": false,
+      "type": "liability",
+      "normalSide": "credit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "2020",
+      "name": "Accrued expenses",
+      "nameAr": "مصروفات مستحقة",
+      "nameArReviewed": false,
+      "type": "liability",
+      "normalSide": "credit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "2110",
+      "name": "Salaries payable, salary file",
+      "nameAr": "رواتب مستحقة، ملف الرواتب",
+      "nameArReviewed": false,
+      "type": "liability",
+      "normalSide": "credit",
+      "contra": false,
+      "class": "pay-confidential",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "2115",
+      "name": "Net pay held",
+      "nameAr": "صافي الرواتب المحتجز",
+      "nameArReviewed": false,
+      "type": "liability",
+      "normalSide": "credit",
+      "contra": false,
+      "class": "pay-confidential",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "2130",
+      "name": "Reimbursements payable",
+      "nameAr": "تعويضات المصروفات المستحقة",
+      "nameArReviewed": false,
+      "type": "liability",
+      "normalSide": "credit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "2140",
+      "name": "Social security payable",
+      "nameAr": "اشتراكات التأمينات المستحقة",
+      "nameArReviewed": false,
+      "type": "liability",
+      "normalSide": "credit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "2150",
+      "name": "Other deductions payable",
+      "nameAr": "استقطاعات أخرى مستحقة",
+      "nameArReviewed": false,
+      "type": "liability",
+      "normalSide": "credit",
+      "contra": false,
+      "class": "pay-confidential",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "2210",
+      "name": "Gratuity provision",
+      "nameAr": "مخصص مكافأة نهاية الخدمة",
+      "nameArReviewed": false,
+      "type": "liability",
+      "normalSide": "credit",
+      "contra": false,
+      "class": "pay-confidential",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "2220",
+      "name": "Leave provision",
+      "nameAr": "مخصص الإجازات",
+      "nameArReviewed": false,
+      "type": "liability",
+      "normalSide": "credit",
+      "contra": false,
+      "class": "pay-confidential",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "2230",
+      "name": "Air-ticket provision",
+      "nameAr": "مخصص تذاكر السفر",
+      "nameArReviewed": false,
+      "type": "liability",
+      "normalSide": "credit",
+      "contra": false,
+      "class": "pay-confidential",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "2310",
+      "name": "Output VAT",
+      "nameAr": "ضريبة المخرجات",
+      "nameArReviewed": false,
+      "type": "liability",
+      "normalSide": "credit",
+      "contra": false,
+      "class": "tax",
+      "modes": [
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "2320",
+      "name": "Reverse-charge output VAT",
+      "nameAr": "مخرجات الاحتساب العكسي",
+      "nameArReviewed": false,
+      "type": "liability",
+      "normalSide": "credit",
+      "contra": false,
+      "class": "tax",
+      "modes": [
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "2330",
+      "name": "VAT payable to the FTA",
+      "nameAr": "ضريبة القيمة المضافة المستحقة للهيئة",
+      "nameArReviewed": false,
+      "type": "liability",
+      "normalSide": "credit",
+      "contra": false,
+      "class": "tax",
+      "modes": [
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "2410",
+      "name": "Intercompany payable",
+      "nameAr": "ذمم دائنة بين الشركات",
+      "nameArReviewed": false,
+      "type": "liability",
+      "normalSide": "credit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "2610",
+      "name": "Commissions payable",
+      "nameAr": "عمولات مستحقة الدفع",
+      "nameArReviewed": false,
+      "type": "liability",
+      "normalSide": "credit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger"
+      ],
+      "profile": "insurer",
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "3010",
+      "name": "Owner's capital",
+      "nameAr": "رأس مال المالك",
+      "nameArReviewed": false,
+      "type": "equity",
+      "normalSide": "credit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "3020",
+      "name": "Retained earnings",
+      "nameAr": "الأرباح المحتجزة",
+      "nameArReviewed": false,
+      "type": "equity",
+      "normalSide": "credit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "4010",
+      "name": "Sales",
+      "nameAr": "المبيعات",
+      "nameArReviewed": false,
+      "type": "income",
+      "normalSide": "credit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "4020",
+      "name": "Other income",
+      "nameAr": "إيرادات أخرى",
+      "nameArReviewed": false,
+      "type": "income",
+      "normalSide": "credit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "4910",
+      "name": "Gain on disposal of assets",
+      "nameAr": "أرباح استبعاد الأصول",
+      "nameArReviewed": false,
+      "type": "income",
+      "normalSide": "credit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "5010",
+      "name": "Salaries",
+      "nameAr": "الرواتب",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "pay-confidential",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "5020",
+      "name": "Housing and transport",
+      "nameAr": "بدلات السكن والنقل",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "pay-confidential",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "5030",
+      "name": "Other allowances",
+      "nameAr": "بدلات أخرى",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "pay-confidential",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "5040",
+      "name": "Overtime",
+      "nameAr": "العمل الإضافي",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "pay-confidential",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "5090",
+      "name": "Other pay",
+      "nameAr": "أجور أخرى",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "pay-confidential",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "5110",
+      "name": "Employer social security",
+      "nameAr": "اشتراكات التأمينات الاجتماعية على صاحب العمل",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "pay-confidential",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "5210",
+      "name": "Gratuity",
+      "nameAr": "مكافأة نهاية الخدمة",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "pay-confidential",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "5220",
+      "name": "Leave",
+      "nameAr": "الإجازات",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "pay-confidential",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "5230",
+      "name": "Air tickets",
+      "nameAr": "تذاكر السفر",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "pay-confidential",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "5310",
+      "name": "Medical insurance",
+      "nameAr": "التأمين الطبي",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "5410",
+      "name": "Visa and ID costs",
+      "nameAr": "تكاليف التأشيرات والهوية",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "5420",
+      "name": "Recruitment",
+      "nameAr": "الاستقطاب والتوظيف",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "5430",
+      "name": "Training",
+      "nameAr": "التدريب",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6110",
+      "name": "IT equipment expensed",
+      "nameAr": "معدات تقنية المعلومات المحملة على المصروف",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6120",
+      "name": "Software",
+      "nameAr": "البرمجيات",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6130",
+      "name": "Depreciation",
+      "nameAr": "الإهلاك",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "capital",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6140",
+      "name": "Loss on disposal of assets",
+      "nameAr": "خسائر استبعاد الأصول",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "capital",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6210",
+      "name": "Fuel",
+      "nameAr": "الوقود",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6220",
+      "name": "Salik and tolls",
+      "nameAr": "سالك ورسوم الطرق",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6230",
+      "name": "Traffic fines (non-deductible)",
+      "nameAr": "المخالفات المرورية (غير قابلة للخصم)",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "non-deductible-fine",
+      "defaultTaxCode": "OOS",
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6240",
+      "name": "Vehicle insurance",
+      "nameAr": "تأمين المركبات",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6310",
+      "name": "Bank charges",
+      "nameAr": "الرسوم البنكية",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6410",
+      "name": "Government and PRO fees",
+      "nameAr": "الرسوم الحكومية ورسوم المعقّب",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": "UND",
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6420",
+      "name": "Professional and agent fees",
+      "nameAr": "الأتعاب المهنية وأتعاب الوكلاء",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6510",
+      "name": "Entertainment (non-staff)",
+      "nameAr": "الضيافة (لغير الموظفين)",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "entertainment-partial",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6710",
+      "name": "Commission expense",
+      "nameAr": "مصروف العمولات",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger"
+      ],
+      "profile": "insurer",
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6720",
+      "name": "Broker fees",
+      "nameAr": "أتعاب الوسطاء",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger"
+      ],
+      "profile": "insurer",
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6730",
+      "name": "Commission clawbacks",
+      "nameAr": "استردادات العمولات",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger"
+      ],
+      "profile": "insurer",
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6990",
+      "name": "Exchange differences",
+      "nameAr": "فروقات أسعار الصرف",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "8010",
+      "name": "Corporate tax expense",
+      "nameAr": "مصروف ضريبة الشركات",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "not-applicable",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    }
+  ]
+}

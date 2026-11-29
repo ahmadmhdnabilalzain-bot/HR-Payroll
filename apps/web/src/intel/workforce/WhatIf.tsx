@@ -1,0 +1,255 @@
+import { fils, formatAed, type ExitKind, type Fils } from "@payroll/engine";
+import { useId, useMemo, useState } from "react";
+import { ExplainLink } from "../../components/explain";
+import { useDemo } from "../../demo/state";
+import b from "../../ui/button.module.css";
+import { DownloadDoc } from "../../ui/DownloadDoc";
+import { Money } from "../../ui/Money";
+import { useMaskText } from "../../ui/mask";
+import { PageHead } from "../../ui/templates";
+import { isOffice } from "./access";
+import { whatIfDoc } from "./docs";
+import { explainFigure } from "./explain";
+import { Closed, StateMark, StatusMark, Strip, BASIS } from "./parts";
+import { Nav } from "./Nav";
+import {
+  DEDUCTION_WORDS,
+  defaultKind,
+  EXIT_WORDS,
+  kindsFor,
+  NO_EVIDENCE,
+  simulateContract,
+  simulateEnd,
+  type DeductionKind,
+  type Evidence,
+} from "./whatif";
+import { useIntel } from "./useIntel";
+import s from "./intel.module.css";
+
+/** Pounds-and-pence text to fils, or null when it is not an amount. */
+export function fromAed(text: string): Fils | null {
+  const m = /^\s*(\d+)(?:\.(\d{1,2}))?\s*$/.exec(text.replace(/,/g, ""));
+  return m === null ? null
+    : fils(BigInt(m[1]!) * 100n + BigInt((m[2] ?? "").padEnd(2, "0")));
+}
+
+const EVIDENCE_WORDS: [keyof Evidence, string][] = [
+  ["writtenNotice", "Written notice is prepared"],
+  ["agreementWritten", "Written agreement is on file"],
+  ["reasonRecorded", "The reason is recorded in writing"],
+  ["investigationRecorded", "The written investigation is on file"],
+  ["cbuaeNotified", "The CBUAE has been notified"],
+  ["exitInterviewBooked", "The exit interview is booked"],
+];
+
+/**
+ * `#/intel/whatif`: before a contract change, a change of hours or a
+ * termination, the exact consequences from the engine and the rules
+ * checklist. A forecast of any outcome is never given.
+ */
+export function WhatIf() {
+  const { state } = useDemo();
+  const { seed, asOf, ctx, who } = useIntel();
+  const mask = useMaskText();
+  const id = useId();
+  const [personId, setPersonId] = useState(seed.people.find((p) =>
+    !p.uaeNational && p.grade <= 4)?.id ?? seed.people[0]!.id);
+  const person = seed.people.find((p) => p.id === personId)!;
+  const [mode, setMode] = useState<"end" | "contract">("end");
+  const [kind, setKind] = useState<ExitKind | null>(null);
+  const [given, setGiven] = useState(asOf);
+  const [agreed, setAgreed] = useState("");
+  const [lieu, setLieu] = useState(false);
+  const [complaint, setComplaint] = useState(false);
+  const [dedKind, setDedKind] = useState<DeductionKind>("overpayment");
+  const [dedAmount, setDedAmount] = useState("");
+  const [deds, setDeds] = useState<{ kind: DeductionKind; amount: Fils }[]>(
+    []);
+  const [claim, setClaim] = useState("");
+  const [ev, setEv] = useState<Evidence>(NO_EVIDENCE);
+  const [newBasic, setNewBasic] = useState("");
+  const [hours, setHours] = useState("8");
+  const [days, setDays] = useState("5");
+  const kinds = kindsFor(person, given);
+  const chosen: ExitKind = kind !== null && kinds.includes(kind) ? kind
+    : defaultKind(person, given);
+  const out = useMemo(() => mode === "end"
+    ? simulateEnd(person, { kind: chosen, noticeGivenDate: given,
+      agreedNoticeDays: agreed.trim() === "" ? null : Number(agreed),
+      payInLieu: lieu, deductions: deds, claimOverride: fromAed(claim),
+      complaintScenario: complaint, evidence: ev }, ctx)
+    : simulateContract(person, { newBasic: fromAed(newBasic),
+      hoursPerDay: Number(hours) || null, daysPerWeek: Number(days) || null,
+      evidence: ev }, ctx),
+  [mode, person, chosen, given, agreed, lieu, deds, claim, complaint, ev,
+    newBasic, hours, days, ctx]);
+  if (!state.intel.flags["intel.whatif"]) return <Closed off />;
+  if (!isOffice(who)) return <Closed off={false} />;
+  const kindWord = EXIT_WORDS[chosen];
+  const addDed = (): void => {
+    const a = fromAed(dedAmount);
+    if (a === null || a === 0n) return;
+    setDeds([...deds, { kind: dedKind, amount: a }]);
+    setDedAmount("");
+  };
+  const flip = (k: keyof Evidence, v: boolean): void =>
+    setEv({ ...ev, [k]: v });
+  const regulated = out.checklist.some((c) => c.regulated);
+  return (
+    <section className={s.page} aria-labelledby="wi-h">
+      <PageHead id="wi-h" title="Labour-law what-if"
+        lede={"Pick a person and a change. See the exact end-of-service, " +
+          "notice, caps and dates from the engine, and what the rules " +
+          "need that is still missing. Nothing here changes anything."}
+        actions={<DownloadDoc filename={`what-if-${person.number}`}
+          doc={() => whatIfDoc(person, out, mode === "end" ? kindWord
+            : "Change of pay or hours", asOf)} />} />
+      <Nav current="whatif" />
+      <p className={s.note}>{BASIS}</p>
+      <div className={s.split}>
+        <form className={`${s.card} ${s.form}`} aria-label="The change"
+          onSubmit={(e) => e.preventDefault()}>
+          <h2 className={s.cardTitle}>The change</h2>
+          <label className={s.field} htmlFor={`${id}-p`}><span>Person</span>
+            <select id={`${id}-p`} className={s.input} value={personId}
+              onChange={(e) => { setPersonId(e.target.value);
+                setKind(null); }}>
+              {seed.people.map((p) => <option key={p.id} value={p.id}>
+                {p.name}, {p.gradeCode}</option>)}
+            </select></label>
+          <label className={s.field} htmlFor={`${id}-m`}><span>What
+            changes</span>
+            <select id={`${id}-m`} className={s.input} value={mode}
+              onChange={(e) => setMode(e.target.value as "end" | "contract")}>
+              <option value="end">The contract ends</option>
+              <option value="contract">Pay or hours change</option>
+            </select></label>
+          {mode === "end" ? (<>
+            <label className={s.field} htmlFor={`${id}-k`}><span>How it
+              ends</span>
+              <select id={`${id}-k`} className={s.input} value={chosen}
+                onChange={(e) => setKind(e.target.value as ExitKind)}>
+                {kinds.map((k) => <option key={k} value={k}>
+                  {EXIT_WORDS[k]}</option>)}
+              </select></label>
+            <label className={s.field} htmlFor={`${id}-g`}><span>Notice
+              given on</span>
+              <input id={`${id}-g`} className={s.input} type="date"
+                value={given} onChange={(e) => e.target.value !== "" &&
+                  setGiven(e.target.value)} /></label>
+            {(chosen === "resignation" || chosen === "termination") && (
+              <label className={s.field} htmlFor={`${id}-a`}><span>Shorter
+                notice agreed, days (optional)</span>
+                <input id={`${id}-a`} className={s.input} inputMode="numeric"
+                  value={agreed} onChange={(e) => setAgreed(e.target.value)}
+                  placeholder={String(person.contractNoticeDays)} /></label>)}
+            <label className={s.check}><input type="checkbox" checked={lieu}
+              onChange={(e) => setLieu(e.target.checked)} />Notice is not
+              worked: show pay in lieu</label>
+            <label className={s.check}><input type="checkbox"
+              checked={complaint} onChange={(e) =>
+                setComplaint(e.target.checked)} />Show the most a court
+              could award if a dismissal was for a proven serious
+              complaint</label>
+            <fieldset className={s.form}>
+              <legend className={s.muted}>A deduction from final pay
+                (optional)</legend>
+              <div className={s.row}>
+                <select aria-label="Kind of deduction" className={s.input}
+                  value={dedKind} onChange={(e) =>
+                    setDedKind(e.target.value as DeductionKind)}>
+                  {(Object.keys(DEDUCTION_WORDS) as DeductionKind[]).map(
+                    (k) => <option key={k} value={k}>
+                      {DEDUCTION_WORDS[k]}</option>)}
+                </select>
+                <input aria-label="Amount in AED" className={s.input}
+                  inputMode="decimal" placeholder="AED" value={dedAmount}
+                  onChange={(e) => setDedAmount(e.target.value)} />
+                <button type="button" className={`${b.btn} ${b.secondary}`}
+                  disabled={fromAed(dedAmount) === null}
+                  onClick={addDed}>Check it</button>
+                {deds.length > 0 && <button type="button"
+                  className={`${b.btn} ${b.secondary}`}
+                  onClick={() => setDeds([])}>Clear</button>}
+              </div>
+            </fieldset>
+            <label className={s.field} htmlFor={`${id}-c`}><span>Claim value
+              if disputed, AED (default: what is owed)</span>
+              <input id={`${id}-c`} className={s.input} inputMode="decimal"
+                value={claim} onChange={(e) => setClaim(e.target.value)}
+              /></label>
+          </>) : (<>
+            <label className={s.field} htmlFor={`${id}-b`}><span>New basic
+              pay, AED a month (now {mask(formatAed(person.basicMonthly))})
+            </span>
+              <input id={`${id}-b`} className={s.input} inputMode="decimal"
+                value={newBasic} onChange={(e) => setNewBasic(e.target.value)}
+              /></label>
+            <div className={s.row}>
+              <label className={s.field}><span>Hours a day</span>
+                <input className={s.input} inputMode="decimal" value={hours}
+                  onChange={(e) => setHours(e.target.value)} /></label>
+              <label className={s.field}><span>Days a week</span>
+                <input className={s.input} inputMode="numeric" value={days}
+                  onChange={(e) => setDays(e.target.value)} /></label>
+            </div>
+          </>)}
+          <fieldset className={s.form}>
+            <legend className={s.muted}>What is already done</legend>
+            {EVIDENCE_WORDS.filter(([k]) => mode === "end" ||
+              k === "agreementWritten").map(([k, w]) => (
+              <label key={k} className={s.check}><input type="checkbox"
+                checked={ev[k] as boolean}
+                onChange={(e) => flip(k, e.target.checked)} />{w}</label>))}
+            {regulated && mode === "end" && (
+              <label className={s.field}><span>CBUAE non-objection
+                reference</span>
+                <input className={s.input} value={ev.nonObjectionRef}
+                  onChange={(e) => setEv({ ...ev,
+                    nonObjectionRef: e.target.value })} /></label>)}
+          </fieldset>
+        </form>
+        <div className={s.section}>
+          <Strip items={[["Items missing", out.missing],
+            ["Rules checked", out.checklist.length],
+            ["Figures", out.figures.length]]} />
+          {out.reasons.map((r) => <p key={r} className={s.warn}>{r}</p>)}
+          {!out.canConfirmDate && (
+            <p className={s.warn}>The end date cannot be confirmed until the
+              CBUAE non-objection reference is entered.</p>)}
+          <div className={s.tableWrap}>
+            <table className={s.table}>
+              <caption className="visually-hidden">Figures</caption>
+              <thead><tr><th scope="col">Figure</th>
+                <th scope="col" className={s.num}>Amount</th>
+                <th scope="col">Result</th><th scope="col">Rule status</th>
+              </tr></thead>
+              <tbody>
+                {out.figures.map((f) => (
+                  <tr key={f.id}>
+                    <td><ExplainLink explanation={explainFigure(f, person,
+                      asOf)}>{f.label}</ExplainLink></td>
+                    <td className={s.num}>{f.money === null ? ""
+                      : <Money value={f.money} size="sm" />}</td>
+                    <td>{mask(f.text)}{f.note !== null && <p
+                      className={s.muted}>{mask(f.note)}</p>}</td>
+                    <td><StatusMark status={f.status} /></td>
+                  </tr>))}
+              </tbody>
+            </table>
+          </div>
+          <h2 className={s.h2}>Rules checklist</h2>
+          <ul className={s.list}>
+            {out.checklist.map((c) => (
+              <li key={c.id} className={s.item}>
+                <span>{c.text}<span className={s.muted}> {c.citation}</span>
+                </span>
+                <span className={s.row}><StateMark state={c.state} />
+                  <StatusMark status={c.status} /></span>
+              </li>))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}

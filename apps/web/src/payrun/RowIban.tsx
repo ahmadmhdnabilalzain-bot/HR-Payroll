@@ -3,6 +3,8 @@ import { useDemo } from "../demo/state";
 import { groupIban } from "../home/IbanForm";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
+import { suggestIban } from "../autofix/iban";
+import { FixChip } from "../autofix/FixChip";
 import b from "../ui/button.module.css";
 import s from "./PayRun.module.css";
 
@@ -89,6 +91,10 @@ export function RowIban(p: { employeeId: string; name: string;
         aria-live={error === null ? "polite" : undefined}>
         {live}
       </p>
+      <FixChip fix={suggestIban(value)} onFix={(t) => {
+        setValue(t);
+        setError(null);
+      }} />
     </form>
   );
 }

@@ -1,6 +1,8 @@
 import type { Role, Section } from "../demo/state";
 import type { MessageKey } from "../i18n/t";
 import type { IconName } from "../ui/Icon";
+import { moduleOn } from "../intel/modules";
+import { moduleOnById } from "../intel/people/flag";
 import { VIEWS } from "../views";
 import { ALL_AREAS } from "./areas";
 import { GROUPS } from "./groups";
@@ -24,6 +26,8 @@ const BAR: Record<Role, readonly SectionId[]> = {
  */
 export function roleAllows(a: Area, who: Viewer): boolean {
   const seat = asSeat(who);
+  // A module the company has switched off leaves no area (24q rule 3).
+  if (seat.hidden?.includes(a.id) === true) return false;
   // A read-only seat (the chairman) reaches only what its grants list.
   if (seat.readOnly === true) return grantsOpen(seat.grants, a.id);
   const role = seat.role;
@@ -44,7 +48,7 @@ const keyOf = (r: AreaRoute): string[] => [r.section, ...(r.rest ?? [])];
  */
 const UNLISTED: Partial<Record<Section, string>> = {
   "pay-run": "pay.run", reports: "reports.all", setup: "setup.company",
-  me: "me.profile",
+  me: "me.profile", intel: "intel.whatif",
 };
 
 /**
@@ -68,7 +72,10 @@ export function mayOpen(role: Viewer, r: AreaRoute): boolean {
     len = k.length;
     best.push(a);
   }
-  if (best.length > 0) return best.some((a) => roleAllows(a, role));
+  // A module switched off hides its areas but not its route: the page
+  // answers "not on for your company" itself (spec 2.7 rule 4).
+  const seat = { ...asSeat(role), hidden: [] as readonly string[] };
+  if (best.length > 0) return best.some((a) => roleAllows(a, seat));
   const front = UNLISTED[r.section];
   if (front === undefined) return true;
   const a = ALL_AREAS.find((x) => x.id === front);
@@ -117,6 +124,8 @@ export function routeOf(a: Area, c: NavCtx): AreaRoute {
 /** Live, allowed for the role, and its route has a view: no dead ends. */
 export function isReachable(a: Area, role: Viewer): boolean {
   if (a.status !== "live") return false;
+  if (a.module !== undefined && !moduleOn(a.module)) return false;
+  if (a.flag !== undefined && !moduleOnById(a.flag)) return false;
   if (!roleAllows(a, role)) return false;
   const section = typeof a.route === "function" ? null : a.route.section;
   return section === null || VIEWS[section] !== undefined;

@@ -1,0 +1,246 @@
+/*
+ * The spreadsheet view. Ink, paper and grey only: the selection is an
+ * ink outline, a changed cell a heavy ink edge, a cell that cannot be
+ * saved a dashed rule and a "!" with the reason in words below. Row
+ * height follows the density token (prefs/density.css), 44 px on touch.
+ */
+.wrap {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.help {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  max-inline-size: 80ch;
+}
+
+.grid {
+  overflow-x: auto;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-panel, 12px);
+  background: var(--color-surface);
+  font-size: var(--grid-font, var(--text-xs));
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--tracks);
+  align-items: stretch;
+  min-inline-size: var(--min-w);
+  min-block-size: var(--grid-row-h, 40px);
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.row:last-child {
+  border-block-end: 0;
+}
+
+.head {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  min-block-size: 32px;
+  background: var(--color-surface-secondary);
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.th,
+.num,
+.cell {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  padding-inline: var(--grid-pad-x, 12px);
+}
+
+.num {
+  justify-content: flex-end;
+  color: var(--color-text-faint);
+  font-size: var(--text-2xs);
+  background: var(--color-surface-secondary);
+  border-inline-end: 1px solid var(--color-divider);
+}
+
+.th[data-end],
+.cell[data-end] {
+  justify-content: flex-end;
+  text-align: end;
+}
+
+.cell {
+  position: relative;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-inline-end: 1px solid var(--color-divider);
+  outline: none;
+  cursor: cell;
+}
+
+.cell[data-ro] {
+  color: var(--color-text);
+  cursor: default;
+}
+
+.cell[data-selected] {
+  background: var(--color-accent-soft);
+}
+
+.cell[data-focus] {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+  background: var(--color-surface);
+}
+
+/* A changed cell: a full ink ring and semibold type, not colour. */
+.cell[data-changed] {
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.cell[data-bad] {
+  text-decoration: underline dashed;
+  text-underline-offset: 3px;
+  box-shadow: inset 0 0 0 1px var(--color-danger);
+}
+
+.mark {
+  margin-inline-start: var(--space-2);
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
+.input {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+}
+
+.empty {
+  margin: 0;
+  padding: var(--space-5);
+  color: var(--color-text-muted);
+}
+
+.note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.problems {
+  padding: var(--space-4);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-panel, 12px);
+  background: var(--color-surface);
+}
+
+.problems ul {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.problems li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.problemsTitle {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-md);
+}
+
+.fixRow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chip {
+  min-block-size: 44px;
+  padding-inline: var(--space-4);
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: var(--color-accent-soft);
+}
+
+.why {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.bar {
+  position: sticky;
+  inset-block-end: var(--space-3);
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius-panel, 12px);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-pop);
+}
+
+.barText {
+  font-weight: 600;
+}
+
+.barActions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (pointer: coarse) {
+  .cell,
+  .th {
+    min-block-size: 44px;
+  }
+}
+
+.page {
+  display: grid;
+  gap: var(--space-5);
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: 40px var(--page-pad) var(--space-8);
+}

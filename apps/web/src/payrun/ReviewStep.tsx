@@ -15,6 +15,9 @@ import { Money } from "../ui/Money";
 import { Avatar } from "../ui/Avatar";
 import { ChangeNote, CountChange, monthName, SignedMoney } from "./Change";
 import { RollMoney } from "./Roll";
+import { SeeChanged } from "../netchange/SeeChanged";
+import { SheetToggle } from "../grid/SheetPage";
+import { RunSheet } from "../grid/sheets/RunSheet";
 import s from "./PayRun.module.css";
 
 /**
@@ -27,6 +30,7 @@ export function ReviewStep() {
   const d = useRunDetail();
   const typos = new Set(useDemo().data.badIbanIds());
   const [all, setAll] = useState(false);
+  const [sheet, setSheet] = useState(false);
   const listId = useId();
   const pm = d.prevMonth;
   const month = monthName(pm, lang);
@@ -92,7 +96,9 @@ export function ReviewStep() {
           {t("payrun.changedTitle", { month })}
         </h3>
         <p className={s.blockSub}>{t("payrun.changedSub")}</p>
-        <ul className={`${s.group} ${s.changes}`} id={listId}>
+        <SheetToggle on={sheet} onChange={setSheet} />
+        {sheet ? <RunSheet />
+          : <ul className={`${s.group} ${s.changes}`} id={listId}>
           <li className={s.changesHead} aria-hidden="true">
             <span />
             <span>{t("payrun.colPerson")}</span>
@@ -118,7 +124,7 @@ export function ReviewStep() {
                 : t("payrun.showAll", { count: d.people.length })}
             </button>
           </li>
-        </ul>
+        </ul>}
         {d.settlements.map((x) => (
           <p key={x.personId} className={s.settlement}>
             {t("payrun.settlement", { name: x.name })}{" "}
@@ -155,6 +161,7 @@ function PersonLine(p: { p: PersonRow; i: number; typo: boolean;
             {flag}
           </span>
         )}
+        <SeeChanged row={r} month={p.month} />
       </span>
       <span className={s.rowChangeCol}>
         {r.prevNet === null

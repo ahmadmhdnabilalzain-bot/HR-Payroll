@@ -255,8 +255,8 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
   gap: var(--space-1) var(--space-4);
-  min-block-size: 56px;
-  padding: 14px var(--space-4);
+  min-block-size: var(--row-h, 56px);
+  padding: var(--row-pad-y, 14px) var(--space-4);
   animation: row-in var(--dur-slow) var(--ease-out) both;
   animation-delay: calc(min(var(--i, 0), 8) * 28ms);
 }
@@ -1399,4 +1399,15 @@
 .chainItem > .chainUndo {
   grid-column: 2;
   margin-block-start: calc(var(--space-3) * -1);
+}
+
+/* A payment record opens the person it pays (PayStep). */
+.linkRow {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .linkRow:hover > * {
+    background: var(--color-surface-secondary);
+  }
 }

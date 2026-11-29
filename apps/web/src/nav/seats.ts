@@ -1,5 +1,7 @@
 import type { Localized } from "../demo/data/types";
+import type { OpsSlice } from "../demo/intel-ops-state";
 import type { Role } from "../demo/state";
+import { hiddenAreaIds } from "../intel/ops/ops-modules";
 
 /**
  * SEATS (LEDGER 24m, daily-work map section 3). The registry keeps five
@@ -63,9 +65,11 @@ export const GRANTS: readonly Grant[] = [
       "watches cost against budget.",
     areas: ["pay.expenses", "pay.recon", "reports.recon", "pay.fines",
       "pay.loans", "pay.gratuity-provision", "reports.gratuity-liability",
+      "ip.liability", "ip.recurring",
       "reports.journal", "reports.cost-budget", "reports.forecast",
       "reports.loans", "people.centres", "setup.gl", "setup.erp",
-      "reports.audit", "it.assets"],
+      "reports.audit", "it.assets", "intel.fraud", "intel.room",
+      "intel.decisions"],
     data: ["expense claims", "bank statement and its matches",
       "ledger journal and export", "cost against budget and forecast",
       "loans, fines and charges owed by staff", "provision totals",
@@ -116,7 +120,8 @@ export const GRANTS: readonly Grant[] = [
       "people.calendar", "people.emiratisation", "people.policies",
       "people.training", "people.incidents",
       "reports.audit", "reports.inspection", "reports.safety-incidents",
-      "reports.headcount", "reports.nationality", "reports.documents"],
+      "reports.headcount", "reports.nationality", "reports.documents",
+      "intel.exit", "intel.concerns"],
     data: ["expiry feed", "regulated-role register (stub)",
       "policy acknowledgement", "incidents", "audit trail",
       "inspection pack", "headcount by nationality"],
@@ -131,7 +136,8 @@ export const GRANTS: readonly Grant[] = [
     baseRole: "employee" },
   { id: "recruiter", label: label("Recruiter", "مسؤول التوظيف"),
     job: "Works vacancies, candidates and referrals; no offer pay.",
-    areas: ["people.board", "people.vacancies", "people.referrals"],
+    areas: ["people.board", "people.vacancies", "people.referrals",
+      "intel.alumni"],
     data: ["vacancies", "candidates and interview scores", "referrals"],
     pay: "none", assignedBy: ["gm", "hr"], hrNeedsGmSignOff: true,
     excludes: [], readOnly: false, status: "demo", baseRole: "employee" },
@@ -146,7 +152,7 @@ export const GRANTS: readonly Grant[] = [
     baseRole: "manager" },
   { id: "auditor_readonly", label: label("Auditor", "المدقق"),
     job: "Reads the audit trail and the inspection pack; changes nothing.",
-    areas: ["reports.audit", "reports.inspection"],
+    areas: ["reports.audit", "reports.inspection", "intel.concerns"],
     data: ["audit trail", "inspection pack (payroll totals)"],
     pay: "totals", assignedBy: ["gm"], hrNeedsGmSignOff: true,
     excludes: ["finance_officer", "accountant", "pro_coordinator",
@@ -155,9 +161,10 @@ export const GRANTS: readonly Grant[] = [
   { id: "chairman_readonly", label: label("Chairman", "رئيس مجلس الإدارة"),
     job: "Reads the company status area by area; decides nothing here.",
     areas: ["reports.owner-brief", "reports.board-pack",
-      "reports.dashboard-exec", "reports.audit"],
+      "reports.dashboard-exec", "reports.audit", "intel.org-merge-shared",
+      "intel.latency", "intel.bus-factor"],
     data: ["company status by area", "owner brief", "board pack",
-      "payroll totals"],
+      "payroll totals", "bus-factor list (roles, not people's pay)"],
     pay: "totals", assignedBy: ["gm"], hrNeedsGmSignOff: false,
     excludes: [], readOnly: true, status: "demo", baseRole: "gm" },
   { id: "agency_admin", label: label("Agency administrator",
@@ -201,6 +208,7 @@ export const PERSON_PAY: readonly string[] = [
   "reports.dashboard-hr", "reports.ask", "reports.templates",
   "reports.anomalies", "reports.error-remedies", "reports.all",
   "time.encash", "time.liability", "setup.parallel", "setup.cover",
+  "intel.whatif", "intel.org-merge", "intel.pay-equity",
 ];
 
 /** The seat someone signs in with: base role, grants, read-only flag. */
@@ -209,6 +217,8 @@ export interface Seat {
   grants: readonly GrantId[];
   /** The chairman's board: only the areas a grant lists, no actions. */
   readOnly?: boolean;
+  /** Area ids the company's module switches hide (intel/ops/module). */
+  hidden?: readonly string[];
 }
 
 /** A role word (a bare base role) or a full seat. */
@@ -219,9 +229,11 @@ export const asSeat = (v: Viewer): Seat =>
 
 /** The seat of the signed-in state. */
 export function seatOf(s: { role: Role; seatGrants: readonly GrantId[];
-  readOnly: boolean }): Seat {
+  readOnly: boolean; ops?: OpsSlice["ops"] }): Seat {
+  const hidden = s.ops === undefined ? [] : hiddenAreaIds(s.ops.settings);
   return { role: s.role, grants: s.seatGrants,
-    ...(s.readOnly ? { readOnly: true } : {}) };
+    ...(s.readOnly ? { readOnly: true } : {}),
+    ...(hidden.length > 0 ? { hidden } : {}) };
 }
 
 /** True when one of the grants lists the area. */

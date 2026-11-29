@@ -8,6 +8,8 @@ import { FilterList, StatusPill, type StatusTone } from "../ui/templates";
 import { attentionIds } from "./attention";
 import { filterPeople, shortBranch } from "./filter";
 import { Picker } from "./Picker";
+import { SheetToggle } from "../grid/SheetPage";
+import { PeopleSheet } from "../grid/sheets/PeopleSheet";
 import { statusLong, statusTone, statusWord, type Tone } from "./words";
 import s from "./PeopleList.module.css";
 
@@ -28,12 +30,17 @@ export function PeopleList(p: { dept?: string | undefined } = {}) {
   const { lang, t } = useLocale();
   const { data, state } = useDemo();
   const [dept, setDept] = useState<string | null>(p.dept ?? null);
+  const [sheet, setSheet] = useState(false);
   const mine = useMemo(() => {
     const ids = new Set(visibleIds(data, state));
     return data.people.people().filter((x) => ids.has(x.id));
   }, [data, state]);
   const needs = attentionIds(data, state);
   const rows = filterPeople(mine, "", dept);
+  if (sheet) {
+    return <PeopleSheet rows={rows}
+      back={<SheetToggle on onChange={setSheet} />} />;
+  }
   const team = state.role === "manager";
   const depts = data.people.departments().filter((d) =>
     mine.some((x) => x.departmentId === d.id));
@@ -48,6 +55,7 @@ export function PeopleList(p: { dept?: string | undefined } = {}) {
   return (
     <FilterList<Person>
       title={team ? t("people.titleTeam") : t("people.title")}
+      actions={<SheetToggle on={false} onChange={setSheet} />}
       rows={rows} rowKey={(x) => x.id}
       searchText={(x) => `${x.name[lang]} ${x.name.en} ${x.role[lang]} ` +
         `${x.number}`}

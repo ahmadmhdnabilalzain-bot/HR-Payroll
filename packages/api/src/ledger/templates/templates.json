@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "templates": [
+    {
+      "id": "bank",
+      "title": "Bank",
+      "modes": [
+        "sub-ledger"
+      ],
+      "profiles": []
+    },
+    {
+      "id": "insurer",
+      "title": "Insurer",
+      "modes": [
+        "sub-ledger"
+      ],
+      "profiles": [
+        "insurer"
+      ]
+    },
+    {
+      "id": "sme",
+      "title": "SME books",
+      "modes": [
+        "books"
+      ],
+      "profiles": []
+    }
+  ]
+}

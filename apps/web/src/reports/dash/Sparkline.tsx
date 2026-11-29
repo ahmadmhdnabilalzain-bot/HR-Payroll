@@ -75,7 +75,9 @@ export function ZeroBars(p: { series: number[] }) {
         return (
           <rect key={i} x={(w + gap) * i} y={H - h} width={w} height={h}
             rx={1} className={s.sparkBar} data-now={i === n - 1}
-            data-mark="" data-key={`m${i}`} data-grow="y" />
+            data-mark="" data-key={`m${i}`} data-grow="y">
+            <title>{String(v)}</title>
+          </rect>
         );
       })}
     </svg>

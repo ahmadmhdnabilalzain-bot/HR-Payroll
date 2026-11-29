@@ -25,9 +25,11 @@ const ROLE_NAME: Record<Role, RegExp> = {
 };
 const DIR = join(import.meta.dirname, "golden");
 
+/** (document.title is left out: a page that sets none keeps the title of
+ * the route before it, so it depends on the walk order, not on words.) */
 async function visibleText(page: Page): Promise<string[]> {
   return page.evaluate(() => {
-    const out: string[] = [document.title, document.body.innerText];
+    const out: string[] = [document.body.innerText];
     const attrs = ["aria-label", "title", "alt", "placeholder"];
     for (const el of document.querySelectorAll("*")) {
       for (const a of attrs) {

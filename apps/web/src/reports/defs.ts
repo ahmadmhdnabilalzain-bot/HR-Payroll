@@ -119,7 +119,7 @@ function documents(e: Env): Table {
   const status = (days: number): string => days < 0
     ? e.t("reports.expired") : days <= 30 ? e.t("reports.within30")
       : days <= 90 ? e.t("reports.within90") : e.t("reports.valid");
-  const docs = e.data.documents();
+  const feed = e.data.expiry.feed();
   return {
     columns: [{ label: e.t("reports.colEmployee"), end: false },
       { label: e.t("reports.colDocument"), end: false },
@@ -127,7 +127,7 @@ function documents(e: Env): Table {
       { label: e.t("reports.colDaysLeft"), end: true },
       { label: e.t("reports.colStatus"), end: false }],
     // bb6: the one expiry feed, the company's licences included.
-    rows: e.data.expiry.feed().map((x) => [
+    rows: feed.map((x) => [
       x.employeeId === null ? x.holderName
         : e.data.employee(x.employeeId).name[e.lang],
       e.lang === "en" ? x.display.kind
@@ -136,8 +136,11 @@ function documents(e: Env): Table {
       formatDate(x.expiresOn, e.lang), x.daysLeft, e.lang === "en"
         ? x.display.bucket : status(x.daysLeft)]),
     note: e.t("reports.docNote"),
-    rowHref: (r) => docs[r] === undefined ? undefined
-      : hrefOf("people", docs[r].employeeId),
+    // The row's own person (the feed's order, not the documents'); a
+    // company licence has none and opens the expiring papers.
+    rowHref: (r) => feed[r] === undefined ? undefined
+      : feed[r].employeeId === null ? hrefOf("people", "papers", "expiring")
+        : hrefOf("people", feed[r].employeeId),
   };
 }
 

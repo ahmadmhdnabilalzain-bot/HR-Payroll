@@ -16,7 +16,7 @@ async function switchTo(page: Page, name: RegExp): Promise<void> {
 }
 
 test("employee-asks-for-access-three-people-sign", async ({ page }) => {
-  await page.goto("/#/people/team/org");
+  await page.goto("/#/people/moves/requisitions");
   await expect(h1(page)).toHaveText("Sign in to Zarqan Demo Bank");
   await expect(page.getByText("Demo sign-in: no password needed."))
     .toBeVisible();

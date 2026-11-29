@@ -117,7 +117,11 @@ export function TrendChart(p: { bars: TrendBar[]; label: string;
               <g key={b.key}>
                 <rect data-mark="" data-key={b.key} x={x} y={y(0) - bh}
                   width={bar}
-                  height={bh} rx={4} className={cls} />
+                  height={bh} rx={4} className={cls}>
+                  <title>{`${b.label}${b.mark === undefined ? ""
+                    : `, ${b.mark.toLowerCase()}`}: ${hide ? HIDDEN
+                    : `AED ${compact(b.value)}`}`}</title>
+                </rect>
                 {b.mark !== undefined && (!narrow || b.focus === true) && (
                   <text data-label="" x={x + bar / 2} y={y(v) - 10}
                     textAnchor="middle" className={b.focus === true

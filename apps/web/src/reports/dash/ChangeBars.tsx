@@ -70,7 +70,11 @@ export function ChangeBars(p: { months: MonthRow[]; label: string;
                   data-origin={neg ? "50% 0%" : "50% 100%"}
                   x={x} y={neg ? zero : zero - h} width={bar}
                   height={h} rx={3}
-                  className={focus ? s.barInk : s.barLight} />
+                  className={focus ? s.barInk : s.barLight}>
+                  <title>{`${r.label}: ${hide ? HIDDEN
+                    : `AED ${signedCompact(r.change).replace("-", MINUS)}`}`}
+                  </title>
+                </rect>
                 {(focus || slot >= 56) && (
                   <text data-label="" x={x + bar / 2}
                     y={neg ? zero + h + 14 : zero - h - 6}

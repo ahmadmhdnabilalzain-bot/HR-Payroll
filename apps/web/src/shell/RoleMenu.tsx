@@ -15,6 +15,7 @@ import { useTheme } from "../theme/ThemeProvider";
 import { Avatar } from "../ui/Avatar";
 import { Icon } from "../ui/Icon";
 import { usePresence } from "../ui/presence";
+import { DensityMenuItem } from "../prefs/useDensity";
 import pm from "./PersonMenu.module.css";
 import s from "./TopBar.module.css";
 
@@ -141,6 +142,7 @@ export function RoleMenu() {
               </span>
             </button>
           </div>
+          <DensityMenuItem className={s.menuItem} />
           <div role="group" aria-label={t("shell.signedInAs",
             { name: myName })} className={pm.mine}>
             <p className={pm.me}>

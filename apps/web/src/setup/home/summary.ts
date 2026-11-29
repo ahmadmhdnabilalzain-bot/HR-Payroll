@@ -23,6 +23,8 @@ type Line = string | ((c: NavCtx) => AreaSummary | string);
 export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.custom-fields": "Extra fields on a person's record",
   "setup.jobs": "Job titles and grades",
+  "intel.settings": "Which workforce intelligence modules are on, and " +
+    "their targets",
   "setup.pro": "The outside firm that handles government paperwork",
   "setup.grades": "Grades, starting levels and who reports to whom",
   "setup.documents": "Which papers each person needs",
@@ -42,6 +44,7 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
     ? { text: "Pension fund to confirm", tone: "warn" }
     : "Allowances, deductions and how each is paid",
   "setup.eos": "Gratuity and final settlement",
+  "ip.settings": "Accrual method, hold-back and the pay intelligence choices",
   "setup.deductions": "Caps on what pay can be reduced by",
   "setup.calendar": (c) => `Payday ${formatDayMonth(
     c.data.payCalendar().payday, "en")}`,
@@ -80,6 +83,8 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.calendar-feeds": "Leave and holidays in a calendar app",
   "setup.email-in": "Papers sent by email land on the record",
   "setup.erp": "People kept in step with the finance system",
+  "intel.culture-settings": "Which people and culture modules are on, " +
+    "and their gates",
   "setup.gl": "The payroll journal for the ledger",
   "setup.teams": "Decision messages in Teams",
   "setup.parallel": "Old payroll against this one, line by line",
@@ -91,6 +96,7 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.privacy-requests": "People asking to see or remove their data",
   "setup.privacy-run": "Records due for deletion",
   "setup.help": "Guides, and who to ask",
+  "intel.ops-settings": "Switches for the insight tools, and your own dates",
 };
 
 /** The area's line: its waiting count first, else what it holds. */

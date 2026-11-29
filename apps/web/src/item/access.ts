@@ -16,6 +16,9 @@ export function mayView(c: Ctx, m: ItemModel): boolean {
   const { d, s } = c;
   // A key result's resolver already applied the OKR visibility rule.
   if (m.type === "okr") return true;
+  // A governance resolver applies the seat rule itself (a subject of a
+  // check must not open it, so `involves` cannot decide here).
+  if (m.type === "gov") return true;
   const me = personFor(d, s.role);
   const mine = m.involves.includes(me) || m.ownerId === me;
   switch (s.role) {

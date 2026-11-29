@@ -29,6 +29,8 @@ export function PayCalendar() {
   const run = data.headline().runMonth;
   const [month, setMonth] = useState(run);
   const cal = data.payCalendar();
+  // The run month and the one after it (the salary falls due then).
+  const inRange = (ym: string): boolean => ym >= run && ym <= shift(run, 1);
   const dueDay = Number(ruleOf("ae-deadlines", "wpsDueDayOfNextMonth").raw);
   const due = `${shift(run, 1)}-${String(dueDay).padStart(2, "0")}`;
   const steps: { id: string; label: string; on: string;
@@ -53,9 +55,10 @@ export function PayCalendar() {
       events={steps.map((x) => ({ rowId: x.id, start: x.on, end: x.on,
         tone: x.tone, label: `${x.label}, ${formatDayMonth(x.on, lang)}` }))}
       legend={{ booked: "Pay run date", waiting: "Due, by the rule" }}
+      canMove={(step) => inRange(shift(month, step))}
       onMonth={(step) => {
         const next = shift(month, step);
-        if (next >= run && next <= shift(run, 1)) setMonth(next);
+        if (inRange(next)) setMonth(next);
       }} />
   );
 }

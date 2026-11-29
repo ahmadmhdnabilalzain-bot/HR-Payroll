@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../button.module.css";
 import { Icon } from "../Icon";
+import { LinkItem } from "../RowLink";
 import { PageFoot } from "./PageFoot";
 import { maskNode, useMaskText } from "../mask";
 import { PageHead } from "./PageHead";
@@ -66,7 +67,14 @@ export function SettingsPage(p: {
           <h2 className={s.blockTitle}>{g.title}</h2>
           <ul className={s.grouped}>
             {g.items.map((x) => (
-              <li key={x.key} className={`${s.groupedRow} ${s.setRow}`}>
+              <LinkItem key={x.key} className={`${s.groupedRow} ${s.setRow}`}
+                {...(x.editable === true && p.onSave !== undefined
+                  ? { onActivate: () => {
+                    setEdit(x);
+                    setValue(x.value);
+                    setError(null);
+                  } } : { href: x.href, ...(x.href === undefined
+                    ? { "data-static": "" } : {}) })}>
                 <span className={s.rowText}>
                   <span>{maskNode(mask, x.label)}</span>
                   {x.list !== undefined && x.list.length > 0 && (
@@ -97,7 +105,7 @@ export function SettingsPage(p: {
                       <Icon name="chevronEnd" size={16} /></a>
                   ) : null}
                 </span>
-              </li>
+              </LinkItem>
             ))}
           </ul>
         </section>

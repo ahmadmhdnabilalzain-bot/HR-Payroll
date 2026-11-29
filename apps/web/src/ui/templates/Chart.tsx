@@ -93,7 +93,10 @@ export function BarChart(p: { data: BarDatum[]; label: string;
                 <rect data-mark="" data-key={d.label} x={x}
                   y={top + plot - bh} width={bar}
                   height={bh} rx={4}
-                  className={d.focus === true ? s.markInk : s.markGrey} />
+                  className={d.focus === true ? s.markInk : s.markGrey}>
+                  <title>{`${d.label}: ${hide ? "••"
+                    : `AED ${compact(d.value)}`}`}</title>
+                </rect>
                 {!hide && (
                   <text data-label="" x={x + bar / 2}
                     y={top + plot - bh - 8} textAnchor="middle"
@@ -246,7 +249,11 @@ export function Waterfall(p: { steps: WaterfallStep[]; label: string }) {
                   height={row - 12} rx={3}
                   data-origin={down ? "100% 50%" : "0% 50%"}
                   className={total ? s.markInk : down ? s.markHollow
-                    : s.markGrey} />
+                    : s.markGrey}>
+                  <title>{`${st.label}: ${hide ? "••" : `AED ${
+                    total ? compact(st.value) : (st.value < 0n ? ""
+                      : "+") + compact(st.value)}`}`}</title>
+                </rect>
                 {total && (
                   <path data-label=""
                     d={`M${a + 7} ${yy + row - 4} l6 -${row - 8} ` +

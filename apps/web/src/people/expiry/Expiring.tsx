@@ -1,3 +1,4 @@
+import { OpsRenewals } from "../../intel/ops/Overlays";
 import { seatOf } from "../../nav/seats";
 import { useDemo } from "../../demo/state";
 import { isDocKind } from "../../docs/kinds";
@@ -120,6 +121,7 @@ export function Expiring() {
   const later = all.length - rows.length;
   const c = expiryCounts(data);
   return (
+    <>
     <FilterList title={hr ? "Documents expiring" : "My papers"}
       lede={hr ? "Visas, labour cards, Emirates IDs, passports, medical " +
         "insurance and the company's licences that have ended or end " +
@@ -154,6 +156,8 @@ export function Expiring() {
         <RowAction row={r} /></>}
       empty={hr ? "Nothing ends within 90 days." : "No papers with an " +
         "end date on file."} />
+    <OpsRenewals />
+    </>
   );
 }
 

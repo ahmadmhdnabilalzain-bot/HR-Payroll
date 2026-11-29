@@ -37,7 +37,7 @@ export function MyPayslips() {
       <FilterList title={t("me.payslipsTitle")} lede={t("me.payslipsLede")}
         rows={rows} rowKey={(x) => x.month}
         rowHref={(x) => x.current ? hrefOf("people", me, "payslip")
-          : undefined}
+          : hrefOf("people", me, "payslip", x.month)}
         columns={[
           { key: "m", label: t("me.colMonth"),
             render: (x) => formatMonth(x.month, lang) },

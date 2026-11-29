@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import * as demoData from "@payroll/demo-data";
+import { canonical, sha256 } from "@payroll/tenant";
 import { defineModule, slice } from "../../src/kernel/define";
 import { buildRegistry, registry } from "../../src/kernel/registry";
 import { buildUi, ui } from "../../src/kernel/ui";
@@ -23,7 +24,9 @@ interface Today {
   fixKinds: string[];
   reducers: Record<string, string>;
   initialKeys: string[];
-  initial: Record<string, unknown>;
+  /** Per state key: the first 40 hex digits of the sha256 of its start
+   * value (a long text would not fit a line). */
+  initial: Record<string, string>;
   auditCases: string[];
   demoDataExports: string[];
 }
@@ -62,7 +65,7 @@ describe("the registry equals today's lists", () => {
     }
     expect([...kinds].sort()).toEqual([...today.fixKinds].sort());
     const panels = Object.keys(ui().fixes()).sort();
-    expect(panels).toEqual(["fleet", "okr", "rec", "shift"]);
+    expect(panels).toEqual(["fleet", "intel", "okr", "rec", "shift"]);
   });
 
   it("reducers: every action type has the same reducer grouping", () => {
@@ -78,13 +81,17 @@ describe("the registry equals today's lists", () => {
     };
     expect(group([...reg.reducers].map(([t, s]) => [t, s.id])))
       .toEqual(group(Object.entries(today.reducers)));
-    expect(reg.list).toHaveLength(45);
+    expect(reg.list).toHaveLength(50);
   });
 
   it("the start state is the same", () => {
     expect(Object.keys(INITIAL).sort()).toEqual([...today.initialKeys]
       .sort());
-    expect(JSON.parse(JSON.stringify(INITIAL))).toEqual(today.initial);
+    const now = JSON.parse(JSON.stringify(INITIAL)) as Record<string,
+      unknown>;
+    const hashes = Object.fromEntries(Object.entries(now).map(([k, v]) =>
+      [k, sha256(canonical(v)).slice(0, 40)]));
+    expect(hashes).toEqual(today.initial);
   });
 
   it("audit: every case still has a writer, none has two", () => {
