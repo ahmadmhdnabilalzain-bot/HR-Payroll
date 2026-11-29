@@ -4,6 +4,7 @@ import { accessChains, STAGE_WORD } from "./access-chain";
 import { approvalItems } from "./approvals";
 import { bonusIdFor } from "./bonus-state";
 import { expiryAudit } from "./expiry-audit";
+import { reconAudit } from "./recon-audit";
 import type { SandboxDraftSpec } from "./sandbox-state";
 import type { Action, DemoState } from "./state";
 import { personFor } from "./time-off";
@@ -227,6 +228,18 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     case "gov-uncomment":
     case "gov-reply":
     case "gov-unreply": return expiryAudit(a, s, d, make, who);
+    case "recon-load":
+    case "recon-unload":
+    case "recon-resolve":
+    case "recon-unresolve":
+    case "recon-match":
+    case "recon-unmatch":
+    case "recon-rule-add":
+    case "recon-rule-remove":
+    case "recon-ready":
+    case "recon-unready":
+    case "recon-sign":
+    case "recon-unsign": return reconAudit(a, d, make, who);
     default: return null;
   }
 }

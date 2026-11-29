@@ -4,6 +4,7 @@ import { canOpenPayArea } from "./derive";
 import { CorrectionRecord, Corrections } from "./Corrections";
 import { ExpenseRecord, Expenses } from "./Expenses";
 import { FineRecord, Fines } from "./Fines";
+import { Recon } from "../recon/Recon";
 import { Gate } from "./gate/Gate";
 import { BonusRecord, BonusRuns } from "./variable/Bonus";
 import { CommissionRecord, CommissionStatements } from "./variable/Commission";
@@ -23,7 +24,8 @@ import { SettlementRecord, Settlements } from "./Settlements";
  */
 export const PAY_AREAS = ["loans", "revisions", "corrections",
   "settlements", "runs", "fines", "groups", "elements", "deductions",
-  "off-cycle", "expenses", "more", "gate", "bonus", "commission"] as const;
+  "off-cycle", "expenses", "more", "gate", "bonus", "commission",
+  "recon"] as const;
 export type PayAreaId = (typeof PAY_AREAS)[number];
 
 export const isPayArea = (x: string | undefined): x is PayAreaId =>
@@ -53,6 +55,7 @@ function screen(area: PayAreaId, id: string | undefined,
       : <BonusRecord id={id} />;
     case "commission": return id === undefined ? <CommissionStatements />
       : <CommissionRecord id={id} />;
+    case "recon": return <Recon rest={rest} />;
     case "gate": return <Gate rest={["gate", id ?? ""]} />;
   }
 }

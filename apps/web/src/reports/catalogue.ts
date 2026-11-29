@@ -6,6 +6,7 @@ import { MORE_BLURBS } from "./more";
 import { PLANNING_BLURBS } from "./planning";
 import { ANALYSIS_BLURBS } from "./analysis";
 import { ASK_BLURBS } from "./ask/blurbs";
+import { RECON_BLURBS } from "../nav/areas/recon";
 
 /** What each report answers, by area id: the home page's one line. */
 export const BLURB: Readonly<Record<string, string>> = {
@@ -17,6 +18,7 @@ export const BLURB: Readonly<Record<string, string>> = {
   ...INSPECTION_BLURBS,
   ...ANALYSIS_BLURBS,
   ...ASK_BLURBS,
+  ...RECON_BLURBS,
   "reports.summary": "What is this month's pay, and how does it compare " +
     "with last month?",
   "reports.departments": "Which department costs the most?",
