@@ -1,0 +1,282 @@
+# UAE exit, settlement and termination routes (primary sources)
+
+Retrieved 2026-11-29. Purpose: ground the exit settlement document and the
+termination routes (24cc, 24cd). Engineering reading of public text, not
+legal advice. Nothing here says that any step, letter or amount is lawful or
+compliant; the demo only computes and records, and decisions stay "sign off /
+book / decline".
+
+## Sources and how they were read
+
+| Tag | Source | Tier | Read |
+|---|---|---|---|
+| DL | Federal Decree-Law 33/2021, English text, https://uaelegislation.gov.ae/en/legislations/1541/download | primary | Arts 9, 39-53 re-read in full on 2026-11-29 |
+| ER | Cabinet Resolution 1/2022, English text, https://uaelegislation.gov.ae/en/legislations/1547/download | primary | Arts 8-9, 22-30 re-read in full on 2026-11-29 |
+| UAE-T | https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/terminating-employment-contracts (page says updated 12 Aug 2026) | government portal (MOHRE-sourced), secondary | full page |
+| UAE-E | https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/end-of-service-benefits-for-employees-in-the-private-sector (updated 15 Oct 2026) | government portal, secondary | full page |
+| UAE-D | https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/disciplinary-rules (updated 15 Oct 2026) | government portal, secondary | full page |
+
+The earlier extracts in `2026-11-26-labour-law-primary.md` agree with what is
+quoted here. Quotes are of the official English translation. A search of the
+MOHRE site for a prescribed "final settlement" form returned only the law
+texts and the Know Your Rights page; no MOHRE-prescribed settlement form was
+opened (see "Not found").
+
+## 1. Who pays what at the end of the contract
+
+DL Art 53 (title "Payment of Worker's Entitlement at the End of the
+Contract"): "The Employer shall pay the Worker, within fourteen (14) days as
+of the date of the end of the contract, his wages and all other entitlements
+stipulated in this Decree by law and the resolutions issued in
+implementation thereof, the contract or the Establishment's Articles of
+Association."
+
+UAE-E: "Employers must pay all outstanding wages, other entitlements and
+gratuity within 14 days of the termination of the contract." (corroborates
+DL Art 53, tier 2 citing tier 1.)
+
+Reading for the product: the law places the duty on the employer. Nothing in
+DL or ER says the employee must request the gratuity or the leave cash-out.
+This matches owner ruling 24cc (the company issues the settlement). The
+employee's signature on a settlement document is not required by any article
+read: **a signed-acknowledgement requirement is NOT FOUND in DL, ER or the
+three portal pages.** It is a company-process step the owner asked for.
+
+### Components of the dues (each with its source)
+
+| Component | Rule | Source |
+|---|---|---|
+| Wages up to the end date | "his wages and all other entitlements" | DL 53 |
+| Notice-period wage | "the Worker shall be entitled to his full wage for that period according to the last wage received" | DL 43(2) |
+| Warning allowance (notice not served) | "The party who does not abide by the warning period must pay the other party a compensation called a warning allowance ... equal to the Worker's wage for the entire warning period or the remaining part of it." | DL 43(3) |
+| Unused annual leave | "entitled to receive wages for the days of the entitled rest days if he leaves the work before using it, regardless of their duration" (leave pay); end-of-service cash value "in accordance with his basic salary" | DL 29(9); ER 19(2) (read 2026-11-26) |
+| Gratuity (expatriate) | "The wage of twenty-one (21) days for each year of the first five years of service. The wage of thirty (30) days for each year in excess of that." Needs one or more years of continuous service; parts of a year pro rata; unpaid-absence days excluded; basic wage; "does not exceed two years' wage" | DL 51(2)-(6) |
+| Gratuity (UAE national) | "in accordance with the legislation regulating pensions and social security" | DL 51(1) |
+| Deductions | "The Employer may deduct from the end-of-service gratuity any amounts that are due by law or by a judgment, in accordance with the conditions and procedures specified by the Executive Regulation" | DL 51(7) |
+
+ER Art 29(1) lists what may be deducted from end-of-service pay: (a) loans or
+amounts paid in excess of entitlement; (b) repayment of pension and insurance
+contribution deductions; (c) violations "subject to the list of penalties
+applicable at the establishment and approved by the Ministry"; (d) court
+judgment debts; (e) repair of damage caused by the worker's mistake or breach
+of instructions. ER Art 29(2): the violation/damage deductions apply
+"provided that a period of (3) three months has not lapsed on the amounts
+owed starting from the date they became due - unless otherwise is agreed."
+
+The gratuity article has no reduction by reason for leaving ("resign" does
+not occur in the DL text read). So the engine rule (basic / 30 x exact days,
+21 then 30 days per year, cap two years) is the same for every route below.
+Engine settlement 191,702.27 is untouched by this research.
+
+## 2. Warnings and the steps before termination (disciplinary)
+
+DL Art 39(1) sanctions the employer or his representative may impose, as
+printed: "a. Written caution. b. Written warning. c. Deduction from the wage
+not exceeding the wages of five (5) days per month. d. Suspension from work
+for a period not exceeding fourteen (14) days, and nonpayment of wages for
+the days of suspension. e. Deprivation of the periodic raise for a period not
+exceeding one year ... f. Deprivation from promotion ... not exceeding two
+years. g. Dismissal from service while preserving the Worker's right to
+end-of-service gratuity." Art 39(2): the ER sets the conditions and the
+grievance mechanism.
+
+DL Art 41: "No disciplinary sanction may be imposed on the Worker for an act
+committed outside the workplace unless it is related to work." and "It is
+not permissible to impose more than one disciplinary sanction for a single
+violation".
+
+ER Art 24 (read in full) gives the procedure:
+
+- 24(1): the penalty must be "in proportion with the severity and gravity of
+  the committed violation", by seven criteria (privacy of data, health and
+  safety, financial impact, reputation, abuse of powers, the proportion of
+  violations of various kinds, a criminal or moral aspect).
+- 24(2): "The employer shall set a list of sanctions that identifies every
+  penalty".
+- 24(3): "None of the penalties ... may be imposed on the worker unless he
+  has been notified, in writing, of what is attributed to him; and his
+  statements that must be heard and defense realized shall be documented in a
+  report deposited in his personal file and the penalty shall be appended at
+  the end of the report. The worker shall be notified, in writing, of the
+  type and value of the penalties imposed on him, and the reasons for
+  imposing them and the penalty he shall bear in the event of recidivism."
+- 24(4): "The worker shall not be accused of a disciplinary violation that
+  has been discovered for more than (30) thirty days, and a disciplinary
+  penalty may not be imposed against the worker if more than (60) days
+  lapsed from the date of completing the investigation and establishing the
+  violation against the worker."
+- 24(5): grievance before the establishment's management against any penalty;
+  the worker "shall not be harmed for filing his grievance" and is told the
+  outcome.
+- 24(6): an employer with 50 or more workers publicises the complaint and
+  grievance rules.
+
+Suspension, DL Art 40(1): up to thirty days for a disciplinary investigation
+"with a suspension of half the wage"; if the investigation ends "with being
+reserved, finding no violation, or giving the Worker a warning sanction, the
+wage suspended ... shall be paid to him." Art 40(2): suspension on a criminal
+accusation, wage suspended, returned with full pay if released or acquitted
+for a non-felony.
+
+### Attendance violations leading to warnings (24cc)
+
+No article read ties a number of late arrivals to a warning. DL Art 44(8) is
+the only attendance ground for dismissal: "absent from work without a
+legitimate reason or an excuse acceptable to the Employer for more than
+twenty (20) non-consecutive days, or more than seven (7) consecutive days."
+Lateness thresholds (how many lates make a warning) are therefore **a
+company policy, not found in the law**: they belong in the client's list of
+sanctions (ER 24(2)) as configuration.
+
+### Discrepancy: deduction penalty size
+
+DL Art 39(1)(c) (above) says "wages of five (5) days per month"; DL Art
+25(1)(f) (read 2026-11-26) says violations deductions "shall not exceed five
+percent (5%) of the wage". UAE-D says "not less than five days per month",
+which contradicts the DL text ("not exceeding"); the portal appears to
+mis-state it. The demo does not compute a wage-deduction penalty; it records
+the sanction type only.
+
+## 3. Termination routes
+
+### 3a. Lack of performance
+
+**There is no article headed "poor performance" or "incompetence" in the DL
+or ER read.** The words "performance" and "efficiency" occur only in
+definitions and policy aims (a search of both texts on 2026-11-29). The two
+routes the law does give are:
+
+1. Termination with notice for "any legitimate reason", DL Art 43(1): "Either
+   party to the employment contract may terminate the contract for any
+   legitimate reason, provided that the other party is notified in writing,
+   and commits to work within the warning period agreed upon in the
+   contract, provided that the period is not less than thirty (30) days, and
+   not more than ninety (90) days." (also Art 42(3)). Wage for the period:
+   Art 43(2). If the employer ends it without serving the period: warning
+   allowance Art 43(3), "even if the failure to warn does not result in harm
+   to the other party". The worker may be absent one unpaid working day a
+   week to job-hunt, Art 43(5).
+2. Dismissal without notice for failure of duties, DL Art 44(4): "If the
+   Worker fails to perform his basic duties according to the employment
+   contract and continues to breach them despite conducting a written
+   investigation with him for this reason and warning him twice of dismissal
+   in case of repetition." The chapeau of Art 44: "after conducting a written
+   investigation with him, and the decision to dismiss shall be in writing and
+   reasoned, and the Employer or his representative shall hand it to the
+   Worker". UAE-T restates it: "fails to perform his basic duties under the
+   employment contract and continues to do so despite warning him twice of
+   dismissal".
+
+Probation, DL Art 9(1): the employer "may terminate the Worker's service
+during this period after notifying the Worker in writing at least fourteen
+(14) days prior"; Art 9(5): a party that does not observe Art 9 pays
+"compensation equal to the Worker's wage for the notice period or the
+remaining period of the notice period." Sick leave is not paid in probation
+(Art 31(2), read 2026-11-26). Gratuity needs one year of service so none falls
+due inside probation (Art 51(2)).
+
+Dues by route (performance):
+
+| Route | Notice wage / allowance | Gratuity | Leave cash-out | Source |
+|---|---|---|---|---|
+| With notice (43) | notice wage if worked; warning allowance if employer waives the period | yes if 1+ year | yes | DL 43, 51, 29(9), ER 19(2) |
+| Art 44(4) without notice | none stated | not removed by the text (Art 39(1)(g) preserves it for a sanction dismissal; Art 44 states no loss) | yes | DL 44, 39(1)(g), 51 |
+| Probation (Art 9) | 14 days' written notice, else compensation of the notice wage | none (under 1 year) | yes (Art 29(3), 29(9)) | DL 9, 29, 51 |
+
+Whether the gratuity is kept after an Art 44 dismissal: DL 44 does not say it
+is forfeited, and Art 51 has no exception. **Not found as an explicit rule;
+the engine keeps the gratuity and flags the case as "Needs HR decision"
+rather than asserting an answer.**
+
+### 3b. Reasons not related to the employee (closure, bankruptcy, economic)
+
+DL Art 42 ends the contract in these cases: "7. The Establishment is closed
+permanently, in accordance with the legislation in force in the State." and
+"8. The bankruptcy or insolvency of the Employer or any economic or
+exceptional reasons that prevent the continuation of the business, in
+accordance with the conditions, controls and procedures specified by the
+Executive Regulation and the legislation in force in the State."
+
+ER Art 25(1): the contract is terminated on "a. Issuance of a court judgment
+declaring the employer's bankruptcy or insolvency ... b. Issuance of a
+decision from the concerned authorities stating the employer's inability to
+resume his activity for exceptional economic reasons beyond his control."
+ER Art 25(2): the Ministry "may, based on its sole discretion, cancel the
+worker's employment permit pursuant to the court judgment declaring the
+employer's bankruptcy".
+
+Compensation due on this route, by the text:
+
+- Gratuity: DL Art 51 applies (no exception). Computed by the engine.
+- Final wages, leave cash-out: DL Art 53, 29(9).
+- Notice wage or warning allowance on closure or insolvency: **NOT FOUND.**
+  Neither Art 42(7)-(8) nor ER Art 25 says whether the Art 43 notice
+  period or allowance applies when the contract ends by closure or
+  insolvency. Treated as "Needs HR decision" (the demo shows the Art 43
+  amount as information only, not as a due).
+- A fixed "redundancy" or "retrenchment" compensation formula: **NOT FOUND**
+  in DL, ER or UAE-T. The law has no separate redundancy payment.
+- Consultation, selection criteria and notice to MOHRE for a business
+  reduction short of closure: NOT FOUND in DL or ER read. A termination for
+  business reasons while the establishment stays open is, by the text, an
+  Art 43 termination "for any legitimate reason" with notice.
+- Transfer afterwards: ER Art 27(1)(b) lets the worker move to another
+  employer when the contract ends under Art 42; UAE-T adds "The employer
+  terminates the contract without any fault on the part of the worker."
+- Unlawful termination is separate (Art 47): only for dismissal because of a
+  serious complaint or a proven case against the employer; court-set
+  compensation "must not exceed the wage of the Worker for a period of three
+  (3) months, calculated according to the last wage received", and does not
+  "prejudice the right ... to the warning allowance and the end-of-service
+  gratuity" (47(3)). The demo never computes Art 47 compensation: it is a
+  court figure.
+
+### 3c. Other Art 42 ends (listed so the picker is complete)
+
+Mutual written agreement (42(1)); contract expiry (42(2)); resignation or
+either party's request with notice (42(3)); death of employer (42(4)) or
+worker or total permanent disability (42(5)); final imprisonment of 3 months
+or more (42(6)); work permit not renewable beyond the employer's control
+(42(9)). Dismissal without notice grounds are Art 44(1)-(10) (quoted in part
+above). Worker leaving without notice: Art 45. Medical unfitness: Art 46,
+"The Employer may not terminate the Worker's service for lack of health
+fitness, before he has completed the leaves legally entitled to him".
+
+## 4. Procedure and ordering for the exit flow
+
+1. Notice or termination decision in writing (43(1) or 44) and, for Art 44,
+   a written investigation and a written reasoned decision handed to the
+   worker.
+2. The contract "shall remain effective for the duration of the warning
+   period" (43(2)); the worker works it if asked.
+3. Employer pays within 14 days of the contract end date (53).
+4. Work permit cancellation and the new-permit position follow (ER 27, UAE-T).
+   The cancellation transaction itself (MOHRE/ICP) is a PRO action; the
+   demo's order "settlement document signed, then cancellation" is the
+   owner's ruling 24cc, not a statutory ordering found in the text.
+
+## Not found (do not guess)
+
+- Any article requiring a signed settlement or acknowledgement by the worker.
+- A MOHRE-prescribed settlement form or its layout.
+- Notice pay, warning allowance or any compensation on closure or insolvency.
+- A statutory "redundancy" formula; a performance-termination article; a
+  lateness-to-warning ladder.
+- Whether gratuity is lost after an Art 44 dismissal (text silent; not lost
+  by Art 51).
+- Cabinet or MOHRE circulars issued under ER Art 24(2) (the approved list of
+  penalties).
+- The wage-deduction penalty conflict (5 days vs 5 percent) is unresolved.
+
+## What the demo may compute
+
+| Item | Rule used | Status |
+|---|---|---|
+| Gratuity | engine, DL 51 | computed (unchanged) |
+| Leave cash-out | engine, basic / 30 x days | computed (unchanged) |
+| Notice wage, warning allowance | last wage x notice days / month basis, DL 43 | computed, only where the route states it |
+| Probation compensation | DL 9(5) | computed as notice-period wage |
+| Closure or insolvency notice compensation | not found | "Needs HR decision" |
+| Art 44 gratuity effect | text silent | "Needs HR decision" |
+| Art 47 compensation | court-set | "Not computed" |
+| UAE-national gratuity | pension law | "Not computed" |
