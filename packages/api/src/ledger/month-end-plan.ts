@@ -307,14 +307,20 @@ const fmt = (f: bigint) => `${f < 0n ? "-" : ""}${(f < 0n ? -f : f) /
  */
 export function viewOf(plan: Plan, p: Principal): PlanView {
   const see = p.grants.has("view-pay-cost");
-  const pay = plan.items.some((i) => i.pay);
-  const masked = !see && pay;
+  // Provision, actuarial and payroll items are pay by kind, whatever
+  // their lines say; balances are provision data on their own.
+  const payKind = (i: PlanItem) => i.pay || i.kind === "provision" ||
+    i.kind === "actuarial" || i.kind === "payroll";
+  const masked = !see && (plan.items.some(payKind) ||
+    plan.opening.gratuity !== 0n || plan.opening.leave !== 0n ||
+    plan.closingTotal.gratuity !== 0n || plan.closingTotal.leave !== 0n ||
+    plan.adjustmentClosing !== 0n);
   return { period: plan.period, method: plan.method, hash: plan.hash,
     masked, blocked: plan.blocked, flags: plan.flags,
     skipped: plan.skipped, reversals: plan.reversals.length,
     sources: plan.sources,
     items: plan.items.map((i) => {
-      const hidden = !see && i.pay;
+      const hidden = !see && payKind(i);
       return { kind: i.kind, ruleId: i.rule?.id ?? null,
         ruleVersion: i.rule?.version ?? null, issues: i.issues,
         total: hidden ? null : fmt(i.total),
@@ -322,9 +328,9 @@ export function viewOf(plan: Plan, p: Principal): PlanView {
           debit: hidden ? null : fmt(l.debit),
           credit: hidden ? null : fmt(l.credit) })) };
     }),
-    opening: masked ? null : { gratuity: fmt(plan.opening.gratuity),
+    opening: !see ? null : { gratuity: fmt(plan.opening.gratuity),
       leave: fmt(plan.opening.leave) },
-    closing: masked ? null : { gratuity: fmt(plan.closingTotal.gratuity),
+    closing: !see ? null : { gratuity: fmt(plan.closingTotal.gratuity),
       leave: fmt(plan.closingTotal.leave) } };
 }
 

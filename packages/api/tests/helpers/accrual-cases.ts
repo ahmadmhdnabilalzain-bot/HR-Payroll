@@ -70,7 +70,9 @@ const slip = (ref: string, gratuity: string, leave: string, total: string)
   outcome: "paid", gratuity, leavePay: leave, total } } as unknown as
   Payslip);
 
-export function accrualCases(open: () => Promise<DbPair>): void {
+export function accrualCases(open: () => Promise<DbPair>,
+  part: 1 | 2): void {
+  const suite = (n: 1 | 2) => (part === n ? describe : describe.skip);
   let w: ControlWorld;
   let maker: Person;
   let checker: Person;
@@ -139,7 +141,7 @@ export function accrualCases(open: () => Promise<DbPair>): void {
     await w.give(plain, "prepare");
   });
 
-  describe("blocked until it is set up", () => {
+  suite(1)("blocked until it is set up", () => {
     it("names the missing rule and the missing method", async () => {
       const err = await prepare(input("2026-03")).catch((e: unknown) => e);
       expect(err).toMatchObject({ code: "MONTH_END_BLOCKED" });
@@ -172,7 +174,7 @@ export function accrualCases(open: () => Promise<DbPair>): void {
     });
   });
 
-  describe("the provision movement", () => {
+  suite(1)("the provision movement", () => {
     beforeEach(async () => {
       await rules();
       await method("statutory-entitlement");
@@ -316,7 +318,7 @@ export function accrualCases(open: () => Promise<DbPair>): void {
     });
   });
 
-  describe("the actuarial method", () => {
+  suite(1)("the actuarial method", () => {
     it("books the auditor's difference as its own journal", async () => {
       await rules();
       await method("actuarial-supplied");
@@ -337,7 +339,7 @@ export function accrualCases(open: () => Promise<DbPair>): void {
     });
   });
 
-  describe("payroll accrual and its reversal", () => {
+  suite(2)("payroll accrual and its reversal", () => {
     beforeEach(async () => {
       await rules();
       await method("statutory-entitlement");
@@ -392,7 +394,7 @@ export function accrualCases(open: () => Promise<DbPair>): void {
     });
   });
 
-  describe("prepaid and accrued expense schedules", () => {
+  suite(2)("prepaid and accrued expense schedules", () => {
     const sched = (o: Partial<Parameters<typeof prepareSchedule>[3]> = {}) =>
       maker.as((tx, p, s) => prepareSchedule(tx, p, s, { kind: "prepaid",
         klass: "software", amount: 1000_00n, startPeriod: "2026-03",
@@ -450,7 +452,7 @@ export function accrualCases(open: () => Promise<DbPair>): void {
       });
   });
 
-  describe("the settlement clears the provision", () => {
+  suite(2)("the settlement clears the provision", () => {
     const settle = async (slips: Payslip[], sourceId = randomUUID()) => {
       await w.admin.query(
         `INSERT INTO pay_runs (id, company_id, year, month, status,
