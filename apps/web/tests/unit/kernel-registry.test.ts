@@ -45,6 +45,7 @@ const DESK_BATCH_2 = [
   "desk.vendors",
   "desk.fuel",
   "desk.equity",
+  "desk.bonus",
 ];
 
 /**
