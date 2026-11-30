@@ -61,6 +61,9 @@ const NOT_MONEY: readonly RegExp[] = [
   // are on social reach (a count of people), not money.
   /Example: social reach below 8,000|Social reach is below 8,000/g,
   /مثال: الوصول الاجتماعي أقل من 8,000/g,
+  // #/intel/pension: an open question names the law's AED 20,000
+  // threshold. It is a statutory limit, not a figure of ours.
+  /the AED 20,000 threshold/g, /وحد 20,000 درهم/g,
 ];
 
 /** A bare four-digit number that is plainly a year. */
