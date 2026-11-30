@@ -12,16 +12,19 @@ export const FAST_FRAMES = 3960;
 const OPEN = 735;
 type Region = [number, number, number, number];
 const E = { out: Easing.out(Easing.cubic), io: Easing.inOut(Easing.cubic), snap: Easing.bezier(0.16, 1, 0.3, 1), in: Easing.in(Easing.cubic) };
-const p = (t: number, t0: number, d: number, e: keyof typeof E = "snap") => E[e](interpolate(t, [t0, t0 + d], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
-const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+export const p = (t: number, t0: number, d: number, e: keyof typeof E = "snap") => E[e](interpolate(t, [t0, t0 + d], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+export const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const useT = () => useCurrentFrame() / F30;
 const W = 1920, H = 1080;
+export const VoCtx = React.createContext<any>(vo);
+export const DirCtx = React.createContext<string>("f30");
+const wordIn = (v: any, line: string, w: string) => { const l = v.lines.find((x: any) => x.id === line); const k = l.words.find((x: any) => x.w.toLowerCase().startsWith(w)); return k ? k.s : l.words[0].s; };
 const wordAt = (line: string, w: string) => { const l = (vo as any).lines.find((x: any) => x.id === line); const k = l.words.find((x: any) => x.w.toLowerCase().startsWith(w)); return k ? k.s : l.words[0].s; };
 
 /* ---------------------------------------------------------------- footage, full bleed, always moving */
-const Shot: React.FC<{ file: string; from?: number; len: number; z0?: number; z1?: number; ox?: number; oy?: number; dark?: number; whip?: -1 | 0 | 1; children?: React.ReactNode }> =
+export const Shot: React.FC<{ file: string; from?: number; len: number; z0?: number; z1?: number; ox?: number; oy?: number; dark?: number; whip?: -1 | 0 | 1; children?: React.ReactNode }> =
   ({ file, from = 0, len, z0 = 1.04, z1 = 1.12, ox = 50, oy = 50, dark = 0.25, whip = 1, children }) => {
-    const f = useCurrentFrame();
+    const f = useCurrentFrame(), dir = React.useContext(DirCtx);
     const k = f / len;
     const inn = whip ? 1 - p(f, 0, 5, "out") : 0;          // 5-frame whip in
     const out = whip ? p(f, len - 4, 4, "in") : 0;         // 4-frame whip out
@@ -30,21 +33,21 @@ const Shot: React.FC<{ file: string; from?: number; len: number; z0?: number; z1
     return (
       <AbsoluteFill style={{ backgroundColor: C.deep, overflow: "hidden" }}>
         <AbsoluteFill style={{ transform: `translateX(${dx}px) scale(${lerp(z0, z1, k) + (inn + out) * 0.06})`, transformOrigin: `${ox}% ${oy}%`, filter: blur > 0.5 ? `url(#whip${Math.round(blur / 6)})` : undefined }}>
-          <OffthreadVideo src={staticFile(`f30/${file}.mp4`)} startFrom={from} muted style={{ width: W, height: H, objectFit: "cover", filter: "contrast(1.08) saturate(0.88) brightness(0.9)" }} />
+          <OffthreadVideo src={staticFile(`${dir}/${file}.mp4`)} startFrom={from} muted style={{ width: W, height: H, objectFit: "cover", filter: "contrast(1.08) saturate(0.88) brightness(0.9)" }} />
         </AbsoluteFill>
         <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(11,15,20,${dark}) 0%, rgba(11,15,20,${dark * 0.4}) 40%, rgba(11,15,20,${dark + 0.3}) 100%)` }} />
         {children}
       </AbsoluteFill>
     );
   };
-const WhipDefs: React.FC = () => (
+export const WhipDefs: React.FC = () => (
   <svg width="0" height="0" style={{ position: "absolute" }}>
     {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((n) => <filter key={n} id={`whip${n}`} x="-20%" width="140%"><feGaussianBlur stdDeviation={`${n * 6} 0`} /></filter>)}
   </svg>
 );
 
 /* ---------------------------------------------------------------- kinetic type */
-const Slam: React.FC<{ text: string; at: number; size?: number; y?: number; x?: number; align?: "left" | "center"; sub?: string }> = ({ text, at, size = 210, y = 400, x = 130, align = "left", sub }) => {
+export const Slam: React.FC<{ text: string; at: number; size?: number; y?: number; x?: number; align?: "left" | "center"; sub?: string }> = ({ text, at, size = 210, y = 400, x = 130, align = "left", sub }) => {
   const t = useT();
   const k = p(t, at, 0.2), live = t >= at ? 1 : 0;
   return (
@@ -54,9 +57,9 @@ const Slam: React.FC<{ text: string; at: number; size?: number; y?: number; x?: 
     </div>
   );
 };
-const Words: React.FC<{ line: string; size?: number; y: number; x?: number; hot?: string; center?: boolean; t0?: number }> = ({ line, size = 120, y, x = 130, hot, center, t0 = 0 }) => {
+export const Words: React.FC<{ line: string; size?: number; y: number; x?: number; hot?: string; center?: boolean; t0?: number }> = ({ line, size = 120, y, x = 130, hot, center, t0 = 0 }) => {
   const t = useT() + t0;
-  const l = (vo as any).lines.find((q: any) => q.id === line);
+  const l = React.useContext(VoCtx).lines.find((q: any) => q.id === line);
   return (
     <div style={{ position: "absolute", left: center ? 0 : x, width: center ? W : 1500, top: y, textAlign: center ? "center" : "left", fontFamily: FONT, fontSize: size, fontWeight: 600, letterSpacing: -size * 0.03, lineHeight: 1.04, color: C.paper, textShadow: "0 8px 60px rgba(0,0,0,0.6)" }}>
       {l.words.map((w: any, i: number) => {
@@ -80,7 +83,7 @@ const m3d = (w: number, h: number, q: number[][]) => {   // homography (0,0)(w,0
   const h8 = b.map((v, i) => v / A[i][i]);
   return `matrix3d(${h8[0]},${h8[3]},0,${h8[6]},${h8[1]},${h8[4]},0,${h8[7]},0,0,1,0,${h8[2]},${h8[5]},0,1)`;
 };
-const Insert: React.FC<{ trk: { quads: number[][][] }; from: number; src: string; region: Region; k?: number }> = ({ trk, from, src, region, k = 1.5 }) => {
+export const Insert: React.FC<{ trk: { quads: number[][][] }; from: number; src: string; region: Region; k?: number }> = ({ trk, from, src, region, k = 1.5 }) => {
   const f = useCurrentFrame();
   const q = trk.quads[Math.min(trk.quads.length - 1, from + f)].map(([x, y]) => [x * k, y * k]);
   const w = 800, h = (w * region[3]) / region[2];
@@ -89,14 +92,15 @@ const Insert: React.FC<{ trk: { quads: number[][][] }; from: number; src: string
 
 /* ---------------------------------------------------------------- labels that leave the screen and scatter into the room */
 const CHIPS: [string, string, number, number][] = [["Hours", "hours", 980, 250], ["Leave", "leave", 1380, 420], ["Visas", "visas", 760, 560], ["Bank details", "bank", 1240, 700], ["Loans", "loans", 520, 330], ["Sign-offs", "sign", 1500, 190]];
-const Chips: React.FC<{ t0: number; ox: number; oy: number }> = ({ t0, ox, oy }) => {
+export const Chips: React.FC<{ t0: number; ox: number; oy: number; line?: string; farAt?: number; goneAt?: number }> = ({ t0, ox, oy, line = "o5_0", farAt = 10.1, goneAt = 10.9 }) => {
   const t = useT() + t0;                                    // film time
-  const gone = p(t, 10.9, 0.5, "in");
+  const v = React.useContext(VoCtx);
+  const gone = p(t, goneAt, 0.5, "in");
   return (
     <>
       {CHIPS.map(([label, w, x, y], i) => {
-        const at = wordAt("o5_0", w), k = p(t, at - 0.05, 0.45), drift = t - at;
-        const far = p(t, 10.1, 0.9, "io");                  // "each in a different place": they pull apart
+        const at = wordIn(v, line, w), k = p(t, at - 0.05, 0.6), drift = t - at;
+        const far = p(t, farAt, 0.9, "io");                  // "each in a different place": they pull apart
         const cx = lerp(ox, x, k) + Math.sin(drift * 0.9 + i) * 10 + (x - 960) * 0.28 * far, cy = lerp(oy, y, k) + Math.cos(drift * 0.7 + i * 2) * 8 + (y - 480) * 0.3 * far;
         return (
           <div key={label} style={{ position: "absolute", left: cx, top: cy, transform: `translate(-50%,-50%) scale(${lerp(0.25, 1, k) + drift * 0.01}) rotate(${(i % 2 ? 1 : -1) * (2.5 - k * 2.5) + Math.sin(drift + i) * 0.6}deg)`, opacity: (t >= at - 0.05 ? k : 0) * (1 - gone), filter: `blur(${(1 - k) * 8 + gone * 10}px)`, fontFamily: FONT, fontSize: 54, fontWeight: 600, letterSpacing: -1.2, color: C.ink, background: "rgba(244,246,248,0.94)", borderRadius: 16, padding: "14px 30px", boxShadow: "0 24px 70px rgba(0,0,0,0.5)", whiteSpace: "nowrap" }}>{label}</div>
@@ -107,7 +111,7 @@ const Chips: React.FC<{ t0: number; ox: number; oy: number }> = ({ t0, ox, oy })
 };
 
 /* ---------------------------------------------------------------- the figure */
-const Counter: React.FC = () => {
+export const Counter: React.FC<{ line?: string; t0?: number }> = ({ line = "o7_0", t0 = 14.0 }) => {
   const t = useT();
   const k = p(t, 0.05, 0.75, "out"), v = 933730.94 * k;
   const s = v.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), [a, b] = s.split(".");
@@ -122,7 +126,7 @@ const Counter: React.FC = () => {
         <span style={{ fontSize: 300, fontWeight: 500, letterSpacing: -10 }}>{a}</span><span style={{ fontSize: 120, fontWeight: 500, color: C.g3 }}>.{b}</span>
       </div>
       <div style={{ position: "absolute", left: W / 2 - 620 * lock, width: 1240 * lock, top: 700, height: 6, borderRadius: 3, background: C.warm }} />
-      <Words line="o7_0" y={770} size={96} center hot="this" t0={14.0} />
+      <Words line={line} y={770} size={96} center hot="this" t0={t0} />
       <Grain />
     </AbsoluteFill>
   );
@@ -134,19 +138,20 @@ const FLY: [string, string, Region][] = [
   ["Suppliers", "w8-payables", [216, 96, 1224, 765]], ["Pipeline", "w8-crm-pipeline", [216, 96, 1224, 765]], ["Reports", "w8-rep-builder", [216, 96, 1224, 765]], ["Assistant", "w8-assist", [216, 96, 1224, 765]],
 ];
 const STOPS = [17.25, 17.8, 18.32, 18.86, 19.42, 19.98, 20.56, 21.2];   // film time the camera reaches each plane
-const Fly: React.FC<{ t0: number }> = ({ t0 }) => {
+export const Fly: React.FC<{ t0: number; list?: [string, string, Region][]; stops?: number[]; gridAt?: number; arAt?: number }> = ({ t0, list = FLY, stops = STOPS, gridAt = 21.75, arAt }) => {
+  const FLY_ = list, STOPS_ = stops;
   const t = useT() + t0;
   const D = 1700, P = 1150;
   let cam = -1400;                                           // camera depth
-  for (let i = 0; i < STOPS.length; i++) { const a = i ? STOPS[i - 1] : t0, z0 = i ? (i - 1) * D - 240 : -1400; if (t >= a) cam = lerp(z0, i * D - 240, p(t, a, STOPS[i] - a, "io")); }
+  for (let i = 0; i < STOPS_.length; i++) { const a = i ? STOPS_[i - 1] : t0, z0 = i ? (i - 1) * D - 240 : -1400; if (t >= a) cam = lerp(z0, i * D - 240, p(t, a, STOPS_[i] - a, "io")); }
   cam += (t - t0) * 9;                                      // never at rest
-  const grid = p(t, 21.75, 0.7, "snap"), gout = p(t, 21.6, 0.3, "in");
+  const grid = p(t, gridAt, 0.7, "snap"), gout = p(t, gridAt - 0.15, 0.3, "in");
   return (
     <AbsoluteFill style={{ backgroundColor: C.ink, overflow: "hidden" }}>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 65% at 50% 40%, rgba(201,204,209,0.13) 0%, rgba(201,204,209,0) 72%)", transform: `scale(${1 + (t - t0) * 0.02})` }} />
       {[...Array(9)].map((_, i) => { const d = ((i * 600 - cam * 0.5) % 5400 + 5400) % 5400, s = P / (P + d); return <div key={i} style={{ position: "absolute", left: W / 2 - 1500 * s, width: 3000 * s, top: H / 2 + 520 * s, height: 1.5, background: C.hair, opacity: 0.9 * (1 - gout) * Math.min(1, d / 300) }} />; })}
-      {FLY.map(([label, src, region], i) => i).reverse().map((i) => {
-        const [label, src, region] = FLY[i];
+      {FLY_.map((_, i) => i).reverse().map((i) => {
+        const [label, src, region] = FLY_[i];
         const d = i * D - cam; if (d < -105 || d > 7000) return null;
         const s = P / (P + d), side = i % 2 ? 1 : -1, pw = 1320, ph = (pw * region[3]) / region[2];
         const near = Math.max(0, Math.min(1, (150 - d) / 250)), far = Math.min(1, d / 4200), lab = Math.max(0, Math.min(1, (1500 - d) / 500));
@@ -158,9 +163,9 @@ const Fly: React.FC<{ t0: number }> = ({ t0 }) => {
         );
       })}
       {/* the wall: all eight at once */}
-      {grid > 0 ? FLY.map(([label, src, region], i) => {
-        const k = p(t, 21.75 + i * 0.04, 0.6, "snap"), col = i % 4, row = Math.floor(i / 4), pw = 400, ph = (pw * region[3]) / region[2];
-        const x = 130 + col * 420, y = 150 + row * 290, z = 1 + (t - 21.75) * 0.014;
+      {grid > 0 ? FLY_.map(([label, src, region], i) => {
+        const k = p(t, gridAt + i * 0.04, 0.6, "snap"), col = i % 4, row = Math.floor(i / 4), pw = 400, ph = (pw * region[3]) / region[2];
+        const x = 130 + col * 420, y = 150 + row * 290, z = 1 + (t - gridAt) * 0.014;
         return (
           <div key={label} style={{ position: "absolute", left: x, top: y, width: pw, opacity: k, transform: `translateY(${(1 - k) * 120}px) scale(${lerp(1.5, 1, k) * z}) rotateX(${(1 - k) * 25}deg)`, filter: `blur(${(1 - k) * 12}px)`, transformOrigin: "50% 50%" }}>
             <div style={{ width: pw, height: ph, borderRadius: 12, backgroundColor: "#fff", ...cropStyle(src, region, pw), boxShadow: "0 30px 80px rgba(0,0,0,0.55)" }} />
@@ -168,8 +173,8 @@ const Fly: React.FC<{ t0: number }> = ({ t0 }) => {
           </div>
         );
       }) : null}
-      <div style={{ position: "absolute", left: 0, right: 0, top: 800, opacity: grid }}><Words line="o9_2" y={0} size={110} center hot="explained" t0={t0} /></div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 56, textAlign: "center", fontFamily: FONT, fontSize: 34, fontWeight: 500, color: C.g3, letterSpacing: 1, opacity: p(t, wordAt("o9_1", "in") - 0.05, 0.25) * (1 - p(t, 21.6, 0.25, "in")), transform: `translateY(${(1 - p(t, wordAt("o9_1", "in"), 0.3)) * -14}px)` }}>العربية · English</div>
+      {gridAt < 900 ? <div style={{ position: "absolute", left: 0, right: 0, top: 800, opacity: grid }}><Words line="o9_2" y={0} size={110} center hot="explained" t0={t0} /></div> : null}
+      {(() => { const ar = arAt ?? wordAt("o9_1", "in"); return <div style={{ position: "absolute", left: 0, right: 0, top: 56, textAlign: "center", fontFamily: FONT, fontSize: 40, fontWeight: 500, color: C.g3, letterSpacing: 1, opacity: p(t, ar - 0.05, 0.4) * (1 - gout) }}>العربية · English</div>; })()}
       <div style={{ position: "absolute", right: 110, bottom: 40, fontFamily: FONT, fontSize: 22, color: C.g7 }}>Sample data · Zarqan Demo Bank</div>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 78% 78% at 50% 50%, rgba(0,0,0,0) 58%, rgba(4,6,9,0.5) 100%)" }} />
       <Grain />
@@ -181,10 +186,10 @@ const Fly: React.FC<{ t0: number }> = ({ t0 }) => {
 /* ---------------------------------------------------------------- a real screen as a plane in depth: on ink, or in the room over footage */
 type PS = { src: string; region?: Region; kicker?: string; head: string[]; bg?: string; bgFrom?: number; side?: 1 | -1; later?: { src: string; at: number; region?: Region }; mark?: Region; len: number };
 const DEF: Region = [232, 150, 1000, 625];
-const PlaneShot: React.FC<PS> = ({ src, region = DEF, kicker, head, bg, bgFrom = 0, side = 1, later, mark, len }) => {
-  const f = useCurrentFrame(), t = f / F30;
+export const PlaneShot: React.FC<PS> = ({ src, region = DEF, kicker, head, bg, bgFrom = 0, side = 1, later, mark, len }) => {
+  const f = useCurrentFrame(), t = f / F30, dir = React.useContext(DirCtx);
   const swap = later && t >= later.at, s2 = swap ? later!.src : src, r = swap && later!.region ? later!.region : region;
-  const ent = p(t, 0, 0.42), k = t / (len / F30);
+  const ent = p(t, 0.1, 0.6, "io"), k = t / (len / F30);
   const pw = 1060, ph = Math.min(700, (pw * r[3]) / r[2]), w2 = (ph * r[2]) / r[3] < pw ? (ph * r[2]) / r[3] : pw;
   const cx = side > 0 ? W - 110 - w2 / 2 : 110 + w2 / 2, cy = H / 2 + 6;
   const ry = -side * (lerp(34, 11, ent) - k * 5), blur = (1 - ent) * 26;
@@ -193,7 +198,7 @@ const PlaneShot: React.FC<PS> = ({ src, region = DEF, kicker, head, bg, bgFrom =
     <AbsoluteFill style={{ backgroundColor: C.ink, overflow: "hidden" }}>
       {bg ? (<>
         <AbsoluteFill style={{ transform: `scale(${1.1 + k * 0.07})`, transformOrigin: side > 0 ? "25% 45%" : "75% 45%" }}>
-          <OffthreadVideo src={staticFile(`f30/${bg}.mp4`)} startFrom={bgFrom} muted style={{ width: W, height: H, objectFit: "cover", filter: "contrast(1.06) saturate(0.85) brightness(0.72)" }} />
+          <OffthreadVideo src={staticFile(`${dir}/${bg}.mp4`)} startFrom={bgFrom} muted style={{ width: W, height: H, objectFit: "cover", filter: "contrast(1.06) saturate(0.85) brightness(0.72)" }} />
         </AbsoluteFill>
         <AbsoluteFill style={{ background: `linear-gradient(${side > 0 ? 90 : 270}deg, rgba(11,15,20,0.78) 0%, rgba(11,15,20,0.35) 55%, rgba(11,15,20,0.55) 100%)` }} />
       </>) : (<>
@@ -219,7 +224,7 @@ const PlaneShot: React.FC<PS> = ({ src, region = DEF, kicker, head, bg, bgFrom =
     </AbsoluteFill>
   );
 };
-const Num: React.FC<{ value: number; kicker: string; sub?: string }> = ({ value, kicker, sub }) => {
+export const Num: React.FC<{ value: number; kicker: string; sub?: string }> = ({ value, kicker, sub }) => {
   const t = useT(), k = p(t, 0.03, 0.6, "out"), lock = p(t, 0.65, 0.25);
   const [a, b] = (value * k).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).split(".");
   return (

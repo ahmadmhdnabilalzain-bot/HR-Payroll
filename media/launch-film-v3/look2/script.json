@@ -1,0 +1,78 @@
+{
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "fps": 30,
+ "total": 44.0,
+ "speed": 0.92,
+ "scenes": [
+  {
+   "id": "k",
+   "name": "k",
+   "start": 0,
+   "end": 44,
+   "lead": 0.25,
+   "lines": [
+    {
+     "id": "k0",
+     "text": "Every month, your organisation makes a promise to its people."
+    },
+    {
+     "id": "k1",
+     "text": "Every name. Every figure. Checked before it is sent.",
+     "gap": 0.2
+    },
+    {
+     "id": "k2",
+     "text": "Behind that promise sit hours, leave, visas, bank details, loans and sign-offs,",
+     "gap": 0.2
+    },
+    {
+     "id": "k3",
+     "text": "each held in a different place.",
+     "gap": 0.2
+    },
+    {
+     "id": "k4",
+     "text": "And one question takes days to answer:",
+     "gap": 0.2
+    },
+    {
+     "id": "k5",
+     "text": "why is it this number?",
+     "gap": 0.2
+    },
+    {
+     "id": "k6",
+     "text": "MubinFlow answers it.",
+     "say": "Moo-been Flow answers it.",
+     "gap": 0.2
+    },
+    {
+     "id": "k7",
+     "text": "One platform for your people, your payroll, your finance and your controls,",
+     "gap": 0.2
+    },
+    {
+     "id": "k8",
+     "text": "in Arabic and English.",
+     "gap": 0.2
+    },
+    {
+     "id": "k9",
+     "text": "One record for every employee.",
+     "gap": 0.2
+    },
+    {
+     "id": "k10",
+     "text": "Contracts, documents and visas in one place, flagged before they expire.",
+     "gap": 0.2
+    },
+    {
+     "id": "k11",
+     "text": "Hiring runs stage by stage, against a signed-off budget.",
+     "gap": 0.2
+    }
+   ]
+  }
+ ]
+}
