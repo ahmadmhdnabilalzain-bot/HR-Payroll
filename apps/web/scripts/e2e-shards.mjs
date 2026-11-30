@@ -54,6 +54,9 @@ const quick = [
   shard("ledger", "quick", 15, spec("ledger", "ledger-export")),
   shard("payables", "quick", 15, spec("payables", "red-flags")),
   shard("warnings", "quick", 15, spec("warnings")),
+  shard("security-platform", "quick", 25, spec("second-step",
+    "photo-privacy", "residency", "config-versions", "notify-email",
+    "notify-cards", "security-review")),
   shard("golden", "quick", 25, spec("golden-text"),
     { project: "desktop" }),
   // The phone matrix's known-answer checks and a smoke walk; the whole

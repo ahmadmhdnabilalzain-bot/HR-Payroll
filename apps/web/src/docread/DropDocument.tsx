@@ -1,3 +1,4 @@
+import { stripPhoto } from "../photo-privacy/strip";
 import { useEffect, useId, useRef, useState } from "react";
 import b from "../ui/button.module.css";
 import s from "./docread.module.css";
@@ -8,8 +9,9 @@ import { useDocread } from "./useDocread";
 async function fromFiles(files: Iterable<File>): Promise<Incoming[]> {
   const out: Incoming[] = [];
   for (const f of files) {
+    const kept = await stripPhoto(f); // location data never enters
     out.push({ name: f.name, mime: f.type,
-      bytes: new Uint8Array(await f.arrayBuffer()) });
+      bytes: new Uint8Array(await kept.arrayBuffer()) });
   }
   return out;
 }

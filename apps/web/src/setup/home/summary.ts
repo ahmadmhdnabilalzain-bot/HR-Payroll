@@ -98,6 +98,13 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.privacy-register": "Which personal data is kept, and why",
   "setup.privacy-requests": "People asking to see or remove their data",
   "setup.privacy-run": "Records due for deletion",
+  "setup.second-step": "Which actions ask for a second check",
+  "setup.photo-privacy": "Pictures are stored without their location",
+  "setup.residency": "Where the company says its data is kept",
+  "setup.config-versions": "Versions of the company's settings",
+  "setup.chat-cards": "Decision cards for the client's chat tool",
+  "setup.notify-email": "E-mail notices and the demo mailbox",
+  "setup.security-review": "In-house security review, not a certificate",
   "setup.help": "Guides, and who to ask",
   "intel.ops-settings": "Switches for the insight tools, and your own dates",
 };

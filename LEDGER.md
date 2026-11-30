@@ -6012,3 +6012,21 @@ days, with several accounts).
 - All of them: modules default OFF in the sample company; they merge
   tonight only if gated by 21:30 Dubai, otherwise they ship in the next
   deploy.
+
+## 24dn. Security and platform built (task 24, 30 Nov 2026)
+- Built by build-security-platform; details in
+  docs/verification/security-platform-2026-11-30.md.
+- SEC-005 second-step check (demo test code, company policy setting OFF),
+  SEC-014 client-side photo stripping, SEC-015 and SEC-016 isolation and
+  key tests, SEC-017 production refusals and hardening table, SEC-019
+  residency statement, SEC-020 in-house review and requirement mapping,
+  PLT-006 configuration versions and developer guide, PLT-007 e-mail
+  channel (Demo mailbox), PLT-012 Teams and Slack cards (demo webhook),
+  PLT-015 backup and restore test.
+- No certification, compliance or acceptance claim anywhere: the review is
+  in-house and independent testing is only planned. Items that need a
+  deployment (keys, hosting, edge limits, off-site backups) are documented
+  in docs/ops, not claimed.
+- Per ruling 24dm the pages are on in the master; only company policy
+  settings (second step, e-mail notices, chat cards) default OFF so the
+  pay run flow, goldens and headline figures do not move.
