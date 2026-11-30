@@ -44,3 +44,23 @@ Optional vertical takes that would look better than a crop but are not required:
 
 Save as `<Id>_take1.mp4`, `<Id>_take2.mp4` in `media/footage/higgsfield/` on the film branch, with their prompts
 and job numbers added to `manifest.json`. The cut list picks them up by id.
+
+## Screen shots (added 30 Nov, evening): shots that can carry the real product
+
+The owner asked for the product to be seen inside the scenes. The real screen is composited in afterwards, so
+each shot needs a device whose screen faces the camera, is bright and completely blank, and barely moves.
+Use the same style block and the same "manager" reference character as above. Add to every prompt:
+"locked-off camera on a tripod, no camera movement, the screen is a plain evenly lit pale grey rectangle with
+no content, no text, no logo, no reflections, all four corners of the screen visible and unobstructed".
+Six seconds each, 16:9, two takes. Trial ends 3 Dec 14:50 UTC.
+
+| ID | Prompt |
+|---|---|
+| S01 | Over the shoulder of the manager seated at a desk in a Gulf high-rise office at dusk, a large desktop monitor fills the right half of the frame facing the camera, his shoulder and head soft in the left foreground, city lights beyond the glass |
+| S02 | A slim laptop open on a dark wooden desk, seen straight on at screen height, the screen fills the centre of the frame, a coffee cup and a pen beside it, a hand rests on the trackpad and moves once, morning light, Gulf skyline soft behind |
+| S03 | A meeting room in a Gulf office, a large wall-mounted display seen square-on, four colleagues at the table in the foreground with their backs or profiles to the camera, one points at the display, daylight |
+| S04 | A hand holds a phone upright facing the camera at chest height, the phone screen fills the middle third of the frame, soft office background, the thumb moves once near the bottom edge, evening light |
+| S05 | A tablet lying flat on a boardroom table seen from directly above, two pairs of hands either side, one finger taps the tablet once, papers and a glass of water at the edges, cool daylight |
+| S06 | The manager standing at a window with a tablet held in both hands, three-quarter view from behind so the tablet screen faces the camera, city at first light beyond |
+| S07 | Two colleagues at a desk, one seated and one leaning in, both looking at a desktop monitor that faces the camera at the right of frame, the seated one points at it, daytime office |
+| S08 | A finance desk with two monitors side by side facing the camera, a woman in a blazer seated in profile at the left edge reading them, late afternoon light |
