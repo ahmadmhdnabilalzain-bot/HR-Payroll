@@ -111,7 +111,8 @@ export function Breaches(p: { mine: boolean }) {
                     { who: c.name, what: c.label.split(",")[0] ?? c.label,
                       date: c.date })}</a>
                   <Money value={c.amount} size="sm" />
-                  <span>{say("br.count", { count: mine.length })}</span>
+                  <span>{say(mine.length === 1 ? "br.count1" : "br.count",
+                    { count: mine.length })}</span>
                 </div>
                 {mine.map((f) => <Row key={f.key} f={f} own={p.mine} />)}
               </li>);

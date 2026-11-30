@@ -94,7 +94,8 @@ export function Setup() {
             onChange={(e) => setOn(e.target.checked)} />
           <span><strong>{say("set.on")}</strong></span>
         </label>
-        <p className={s.muted}>{say("set.onHelp")}</p>
+        <p className={s.muted}>{say(now.rules.length > 0 ? "set.onHelpSet"
+          : "set.onHelp")}</p>
         <h2>{say("set.rules")}</h2>
         {rows.map((r, i) => (
           <fieldset key={i} className={s.rule}>
@@ -156,7 +157,8 @@ export function Setup() {
           ? <p className={s.muted}>{say("set.noVersion")}</p> : (
             <ul className={s.hist}>
               {[...state.expPolicy].reverse().map((v) => (
-                <li key={v.version}>{say("set.version", { n: v.version,
+                <li key={v.version}>{say(v.rules.length === 1
+                  ? "set.version1" : "set.version", { n: v.version,
                   on: v.on, state: say(v.enabled ? "set.stateOn"
                     : "set.stateOff"), count: v.rules.length })}</li>))}
             </ul>)}

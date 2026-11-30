@@ -100,4 +100,16 @@ describe("the expense policy screens", () => {
       name: "Expenses by person, category and cost centre" })).toBeTruthy());
     expect(screen.getByLabelText("Month")).toBeTruthy();
   });
+  it("words a single limit and a single breach in the singular", async () => {
+    show(["setup"], "hr", [ON]);
+    await waitFor(() => expect(document.body.textContent).toContain(
+      "1 limit"));
+    expect(document.body.textContent).not.toContain("1 limits");
+    expect(document.body.textContent).not.toContain("no limits set until");
+    cleanup();
+    show(["breaches"], "hr", [ON]);
+    await waitFor(() => expect(screen.getAllByText("Over the item limit")
+      .length).toBeGreaterThan(0));
+    expect(document.body.textContent).not.toMatch(/\b1 breaches/);
+  });
 });
