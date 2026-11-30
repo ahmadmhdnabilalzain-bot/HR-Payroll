@@ -69,8 +69,8 @@ export const shell = {
   groupTabs: "In this group",
   phoneTools: "Notifications and display",
   outsideTitle: "This page is outside your view.",
-  outsideHelp: "It is for someone else. Use Demo: switch person in the " +
-    "menu at the top, or go back to your Home.",
+  outsideHelp: "It is for someone else. Ask the person it is for to " +
+    "share what you need, or go back to your Home.",
   outsideFor: "This page is for {who}",
   outsideForHelp: "Your sign-in does not include it. If you need it for " +
     "your work, ask for access: your line manager, HR and IT each " +

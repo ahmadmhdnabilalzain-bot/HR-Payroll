@@ -13,6 +13,7 @@ export const EN = {
   "p.off": "Compute pension is off, so no pension is worked out and no " +
     "figure is shown. HR or the general manager can turn it on in Pay " +
     "settings.",
+  "off.open": "Open Pay settings",
   "p.figure": "Employer pays",
   "p.person": "Person",
   "p.site": "Site and emirate",
@@ -94,6 +95,7 @@ export const AR: Record<WordKey, string> = {
   "p.blurb": "ما المستحق للهيئة عن المواطنين، كما نفهمه؟",
   "p.off": "احتساب المعاش متوقف، فلا يُحسب معاش ولا تظهر أرقام. يمكن " +
     "للموارد البشرية أو المدير العام تشغيله من إعدادات الرواتب.",
+  "off.open": "افتح إعدادات الرواتب",
   "p.figure": "يدفع صاحب العمل",
   "p.person": "الشخص",
   "p.site": "الموقع والإمارة",
