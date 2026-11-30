@@ -93,11 +93,11 @@ sup{font-size:var(--t12);line-height:0;color:var(--ink-3);vertical-align:2px;mar
 .shot .tag{position:absolute;left:8px;top:8px;background:var(--ink);color:#fff;font-size:var(--t12);padding:2px 8px;border-radius:2px;letter-spacing:.02em}
 .side{display:grid;grid-template-columns:245px 1fr;column-gap:20px;align-items:start}
 .side .shot{width:100%}
-.mods{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;row-gap:26px}
+.mods{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;row-gap:14px}
 .mods div{border-top:1.5px solid var(--ink);padding-top:7px}
 .mods h2{font-size:var(--t17);margin-bottom:4px;letter-spacing:-.01em}
 .mods ul{margin:0;padding:0 0 0 16px;color:var(--ink-2)}
-.mods li{margin:0 0 5px}
+.mods li{margin:0 0 3px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);column-gap:18px;row-gap:9px}
 .grid3 div{border-top:1px solid var(--line-strong);padding-top:5px}
 .grid3 h3{font-size:var(--t13);margin-bottom:1px}

@@ -3,7 +3,7 @@ const path = require('path');
 const { chromium } = require('/opt/node-tools/node_modules/playwright');
 const D = __dirname;
 const jobs = [['why', 'MubinFlow-Why-MubinFlow.pdf'], ['compare', 'MubinFlow-Comparison.pdf'], ['features', 'MubinFlow-Features.pdf'],
-  ['tech', 'MubinFlow-Technical-Brief.pdf'], ['reasons', 'MubinFlow-25-Reasons.pdf'], ['wycd', 'MubinFlow-What-You-Can-Do.pdf']];
+  ['tech', 'MubinFlow-Technical-Brief.pdf'], ['reasons', 'MubinFlow-30-Reasons.pdf'], ['wycd', 'MubinFlow-What-You-Can-Do.pdf']];
 const only = process.argv[2];
 (async () => {
   const b = await chromium.launch();
