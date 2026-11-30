@@ -87,11 +87,11 @@ function screens() {
 const BY_MODULE = [
   ["Performance", /^(people-appraisal|okr)$/],
   ["Hiring", /^(people-hiring|recruiting|hirepol)$/],
-  ["Documents and PRO", new RegExp("^(pro|docs|docread|exitdocs|people-esign|esign|gexport|" +
-    "people-exit|exit-files)$")],
+  ["Documents and PRO", new RegExp("^(pro|docs|docread|exitdocs|people-esign|esign|" +
+    "gexport|people-exit|exit-files)$")],
   ["Finance", /^(ledger|payables|recon|reports-cost|cost)$/],
-  ["Time and attendance", new RegExp("^(time|time-finish|shifts|clock|absence|leaveadv|" +
-    "planning|reports-planning)$")],
+  ["Time and attendance", new RegExp("^(time|time-finish|shifts|clock|absence|" +
+    "leaveadv|planning|reports-planning)$")],
   ["Assets and IT", /^(it|fleet)$/],
   ["Security", /^(setup-access|setup-privacy|privacy|desk-access)$/],
   ["Setup", /^(setup-structure|setup-rules|setup-erp|setup-rule-change)$/],
