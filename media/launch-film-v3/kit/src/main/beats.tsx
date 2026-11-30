@@ -260,10 +260,15 @@ export const Chain: React.FC<{ len: number; frames: number }> = ({ len, frames }
   const { H, tall, t } = useL();
   return (
     <Seq3D file="c.mp4" frames={frames} len={len} zoom={1.04} tallZoom={1.45}>
-      <div style={{ position: "absolute", left: 0, right: 0, top: tall ? H * 0.68 : 800, display: "flex", justifyContent: "center", alignItems: "center", gap: 16, fontFamily: FONT, fontSize: tall ? 56 : 52, fontWeight: 500, color: C.paper, opacity: pr(t, len - 2.2, 0.5), transform: `translateY(${(1 - pr(t, len - 2.2, 0.5, "soft")) * 16}px)` }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: tall ? H * 0.9 : 900, display: "flex", justifyContent: "center", alignItems: "center", gap: 16, fontFamily: FONT, fontSize: tall ? 56 : 52, fontWeight: 500, color: C.paper, opacity: pr(t, len - 2.2, 0.5), transform: `translateY(${(1 - pr(t, len - 2.2, 0.5, "soft")) * 16}px)` }}>
         <span style={{ width: 16, height: 16, borderRadius: 8, background: "#7fbf9c" }} />Chain checked
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: tall ? H * 0.2 : 130, textAlign: "center", fontFamily: FONT, fontSize: tall ? 78 : 84, fontWeight: 500, letterSpacing: -2.1, color: C.paper, opacity: pr(t, 0.3, 0.6) }}>Every change leaves a trail.</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: tall ? H * 0.74 : 735, display: "flex", flexDirection: "column", alignItems: "center", gap: tall ? 16 : 10, fontFamily: FONT, fontSize: tall ? 34 : 30, color: C.paper }}>
+        {[["Bank account corrected", "HR officer"], ["Pay run signed off", "General manager"], ["Salary file released", "Finance manager"]].map(([what, who], i) => (
+          <div key={what} style={{ opacity: pr(t, 0.9 + i * 0.55, 0.4) * 0.92, display: "flex", gap: 18 }}><span style={{ opacity: 0.55, fontVariantNumeric: "tabular-nums" }}>27 Oct 2026</span><span>{what}</span><span style={{ opacity: 0.55 }}>{who}</span></div>
+        ))}
+      </div>
       <SampleTag />
     </Seq3D>
   );

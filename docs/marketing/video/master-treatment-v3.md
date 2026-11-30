@@ -373,3 +373,31 @@ one version to judge and not two:
 - Reels: reel 2 is the corporate relationship pipeline (stages as the product names them: New, Contacted,
   Meeting, Application, Under review); reel 4 opens its proof on Payroll checks; reel 6 shows the report builder
   and the assistant, with the sentence that each answer names the rule it followed.
+
+## Independent review of the first assembled cut, and what was changed (30 Nov 2026)
+
+A fresh reviewer watched cut v1 frame by frame against the house standard and the limits. Fixed in cut v2:
+
+| Finding | Change |
+|---|---|
+| The answer card's third reason was cut by the card edge, and the three reasons shown do not add up to the headline | The whole list is now inside the card, and the line under the headline says "The largest changes, each with its reason." The screen itself is the product's; see the open point below |
+| On-screen text said pay "arrives on 30 Oct" (phone) and "pays on 30 Oct" (salary file card) | The phone moment is replaced by footage of the city at dusk; the film-only card now reads "payday 30 Oct" |
+| A second and a half of complete silence at 2:04 | The music now carries through under the sign-off |
+| The audit chain's links were blank while the voice said "who did what, and when" | Three lines appear under the chain: what was done, by which role, on which date |
+
+Still open, in order of weight:
+
+1. **One manager.** The manager is a different man from shot to shot. The retake prompts are in
+   `footage-retakes.md`; the story does not hold until they are generated with one reference character. The
+   passport crest, the garbled wall calendar and the suited "employee" at payday are in the same list.
+2. **The product's own "why this number" list does not reconcile.** Three reasons total 21,304.83 against a
+   headline of 19,669.06; the remaining 1,635.77 is not shown. This is the product screen, not the film: a line
+   "Other changes" on that screen would close it. Passed to the controller.
+3. **The employee phone screen in the product says "Your October pay arrives on 30 Oct."** Outside the film's
+   limits, so the film no longer shows it; the wording is a product decision. Passed to the controller.
+4. **What a bank's board will still miss:** who the bank is in this story (an employer using it, or a channel
+   for its clients), the size of the sample (31 people), where data is held and who can see what, and pension
+   deductions. The first two need a decision from the owner, not an edit.
+5. **Craft:** 0:35 to 0:55 has no footage and eight seconds without voice; footage is 720p and letterboxed
+   beside full-frame graphics; small print on tilted cards is hard to read; the wordmark resolves twice at
+   the end. To be handled in the next cut together with the retakes.

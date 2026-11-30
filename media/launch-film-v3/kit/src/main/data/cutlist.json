@@ -466,8 +466,8 @@
      "shot": "F31b",
      "take": 1,
      "file": "F31b_take1.mp4",
-     "tin": 2.0,
-     "tout": 4.5
+     "tin": 1.5,
+     "tout": 4.0
     }
    ],
    "voice": [
@@ -478,9 +478,17 @@
    "n": 31,
    "start": 172,
    "len": 3,
-   "tag": "PP",
-   "picture": "The same figure on a phone, in a hand",
-   "clips": [],
+   "tag": "F",
+   "picture": "The city at dusk; the lights come on",
+   "clips": [
+    {
+     "shot": "F31b",
+     "take": 1,
+     "file": "F31b_take1.mp4",
+     "tin": 4.0,
+     "tout": 7.0
+    }
+   ],
    "voice": []
   },
   {

@@ -253,6 +253,7 @@ def build_music():
     b.add(108.0, pad(CH["Dm"][1], 5.8, 500, a=1.2, r=1.2, bass=38), gain=0.7, send=0.25)
     b.add(112.8, pad(CH["Bb"][1], 5.8, 500, a=1.2, r=1.2, bass=34), gain=0.7, send=0.25)
     b.add(117.6, pad(CH["Gm"][1], 3.4, 450, a=1.2, r=2.0, bass=43), gain=0.55, send=0.25)
+    b.add(119.8, pad([41, 48, 53, 57], 7.0, 700, a=1.6, r=1.6, bass=29), gain=0.7, send=0.3)
     b.add(125.7, pad([41, 48, 53, 57, 60, 67], 5.9, 1000, a=0.7, r=1.4, bass=29), gain=1.15, send=0.3)
     b.add(130.6, pad(CH["C"][1], 4.4, 600, a=1.2, r=2.2, bass=36), gain=0.75, send=0.25)
     # 8. fuller strings
@@ -351,8 +352,8 @@ def build_music():
 
     # master automation (after reverb, so stops are real stops)
     tt = np.arange(N) / SR
-    pts = [(0, 1), (35.0, 1), (37.0, 0.45), (38.6, 0.0), (41.0, 0.0), (41.05, 1), (119.4, 1), (120.2, 0.4),
-           (124.0, 0.4), (125.4, 1), (134.2, 1), (135.2, 0.75), (183.0, 1), (186.5, 0.0), (187, 0.0)]
+    pts = [(0, 1), (35.0, 1), (37.0, 0.45), (38.6, 0.0), (41.0, 0.0), (41.05, 1), (119.4, 1), (120.2, 0.7),
+           (124.0, 0.7), (125.4, 1), (134.2, 1), (135.2, 0.75), (183.0, 1), (186.5, 0.0), (187, 0.0)]
     m = np.interp(tt, [p[0] for p in pts], [p[1] for p in pts])
     mix *= m[:, None]
     mix = fshape(mix, band(22, 0))  # remove any DC / subsonics

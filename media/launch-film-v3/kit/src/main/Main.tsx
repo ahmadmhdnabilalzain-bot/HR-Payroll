@@ -34,7 +34,7 @@ const Sig: React.FC = () => {
 const Answer: React.FC = () => {
   const { t } = useL();
   return (
-    <Card3D src="home" region={[880, 296, 540, 330]} kicker="The question, answered" lines={["Why it is", "this number."]} sub="Lower than last month, and here is why." wideW={900}>
+    <Card3D src="home" region={[880, 296, 540, 356]} kicker="The question, answered" lines={["Why it is", "this number."]} sub="Lower than last month. The largest changes, each with its reason." wideW={900}>
       {(m) => { const a = m(896, 470), b = m(1300, 506); return <div style={{ position: "absolute", left: a.x, top: b.y - 2, width: (b.x - a.x) * pr(t, 2.2, 0.7, "io"), height: 5, borderRadius: 3, background: C.warm }} />; }}
     </Card3D>
   );
@@ -65,7 +65,6 @@ export const beatEl = (b: Beat, v: Vo): React.ReactNode => {
     case 26: return <Card3D src="v-explain-gratuity-s4" region={[846, 762, 574, 120]} kicker="Every figure" lines={["Shows its working."]} sub="The rule, what went in, and where the rule comes from." wideW={900} />;
     case 28: return <Card3D src="L10-journal-pr" region={[240, 160, 600, 300]} kicker="Payroll, signed off" lines={["Your books", "follow."]} sub="Posted by itself, the moment it is signed off." wideW={900} />;
     case 29: return <Chain len={L * FPS} frames={F3.c} />;
-    case 31: return <Phone len={L} />;
     case 32: return <Seq3D file="d.mp4" frames={F3.d} len={L * FPS} tallZoom={1.76} />;
     case 33: return <Wordmark end len={L} />;
     default: return <Footage clips={clipsOf(b)} />;

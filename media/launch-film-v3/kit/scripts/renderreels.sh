@@ -18,5 +18,5 @@ for id in $1; do
   done < <(node -e "require('./src/main/data/reels.json').find(r=>r.id==='$id').beats.forEach((b,i)=>console.log(i,Math.round(b.start*24),Math.round((b.start+b.len)*24)-1))")
   [ $bad = 1 ] && continue
   $R $id "$T/sound.wav" $O >/dev/null 2>"$T/err.txt" || { echo "FAILED $id sound: $(tail -c 300 $T/err.txt)"; continue; }
-  ffmpeg -v error -y -f concat -safe 0 -i "$T/list.txt" -i "$T/sound.wav" -map 0:v -map 1:a -c:v copy -af "loudnorm=I=-16:TP=-1.5:LRA=11" -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart "$OUT/MubinFlow_${id}_${g}_9x16_$V.mp4" && echo "ok $id"
+  ffmpeg -v error -y -f concat -safe 0 -i "$T/list.txt" -i "$T/sound.wav" -map 0:v -map 1:a -c:v libx264 -preset medium -crf 22 -pix_fmt yuv420p -af "loudnorm=I=-16:TP=-1.5:LRA=11" -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart "$OUT/MubinFlow_${id}_${g}_9x16_$V.mp4" && echo "ok $id"
 done
