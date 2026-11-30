@@ -1,5 +1,6 @@
 import { useId, useState, type FormEvent } from "react";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { Button } from "../Button";
 import b from "../button.module.css";
 import { Sheet } from "./Sheet";
 import s from "./templates.module.css";
@@ -22,7 +23,9 @@ export type FormValues = Record<string, string>;
  * FA, form with approval: a side sheet whose submit sends the request
  * to the approvals inbox with the maker and checker named. `onSubmit`
  * returns an error sentence, or null when the request was recorded
- * (the builder dispatches its own store action there).
+ * (the builder dispatches its own store action there); it may return
+ * a promise, and while that is pending the button shows its working
+ * word ("Sending...") and does nothing.
  */
 export function ApprovalForm(p: {
   open: boolean;
@@ -33,7 +36,7 @@ export function ApprovalForm(p: {
   /** Replaces the "Prepared by, decides" line (a chain of steps). */
   route?: string;
   submitLabel: string;
-  onSubmit(values: FormValues): string | null;
+  onSubmit(values: FormValues): string | null | Promise<string | null>;
   onClose(): void;
 }) {
   const { t } = useLocale();
@@ -41,6 +44,7 @@ export function ApprovalForm(p: {
   const [values, setValues] = useState<FormValues>(() =>
     Object.fromEntries(p.fields.map((f) => [f.key, f.initial ?? ""])));
   const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
   const submit = (e: FormEvent): void => {
     e.preventDefault();
     const missing = p.fields.find((f) => f.required === true &&
@@ -49,9 +53,18 @@ export function ApprovalForm(p: {
       setError(t("tpl.required", { field: missing.label }));
       return;
     }
-    const err = p.onSubmit(values);
-    if (err === null) p.onClose();
-    else setError(err);
+    const done = (err: string | null): void => {
+      setSaving(false);
+      if (err === null) p.onClose();
+      else setError(err);
+    };
+    const out = p.onSubmit(values);
+    if (typeof out === "string" || out === null) {
+      done(out);
+      return;
+    }
+    setSaving(true);
+    void out.then(done, () => done(t("tpl.saveFailed")));
   };
   const set = (k: string, v: string): void => {
     setValues({ ...values, [k]: v });
@@ -87,8 +100,9 @@ export function ApprovalForm(p: {
         </p>
         {error !== null && <p className={s.error} role="alert">{error}</p>}
         <div className={s.formActions}>
-          <button type="submit" className={`${b.btn} ${b.primary}`}
-            aria-describedby={`${id}-route`}>{p.submitLabel}</button>
+          <Button type="submit" variant="primary" loading={saving}
+            working={`${t("tpl.saving")}…`}
+            aria-describedby={`${id}-route`}>{p.submitLabel}</Button>
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={p.onClose}>{t("tpl.cancel")}</button>
         </div>

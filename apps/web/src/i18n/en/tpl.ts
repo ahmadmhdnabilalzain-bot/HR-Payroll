@@ -44,6 +44,8 @@ export const tpl = {
     "see all {n}.",
   noMatchTitle: "Nothing matches",
   clearAll: "Clear all filters",
+  saving: "Saving",
+  saveFailed: "The request was not saved. Nothing was changed. Try again.",
   firstUse: "First use",
   noResults: "No results",
   emptyTitle: "Nothing here yet",

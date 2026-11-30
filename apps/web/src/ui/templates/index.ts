@@ -26,7 +26,7 @@ export { PageFoot } from "./PageFoot";
 export { Loading } from "./Loading";
 export { RowDecision } from "./RowDecision";
 export type { RowChoice } from "./RowDecision";
-export { Paper, PaperLine } from "./Paper";
+export { Paper, PaperDesk, PaperLine } from "./Paper";
 export { CellView, ReportPage, toCsv } from "./ReportPage";
 export type { Cell, ReportColumn } from "./ReportPage";
 export { SettingsPage } from "./SettingsPage";

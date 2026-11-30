@@ -23,7 +23,7 @@
 .quote {
   margin: 0;
   padding: var(--space-4);
-  border-inline-start: 3px solid var(--color-text);
+  border: var(--hw, 1px) solid var(--color-border);
   background: var(--color-surface);
   border-radius: var(--radius-control);
   line-height: 1.55;

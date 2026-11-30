@@ -30,7 +30,10 @@ function inlineStyles(src: Element, dst: Element): void {
   for (const p of PROPS) el.style.setProperty(p, cs.getPropertyValue(p));
   const a = [...src.children];
   const b = [...dst.children];
-  a.forEach((c, i) => { const d = b[i]; if (d !== undefined) inlineStyles(c, d); });
+  a.forEach((c, i) => {
+    const d = b[i];
+    if (d !== undefined) inlineStyles(c, d);
+  });
 }
 
 /** The chart's SVG, standalone, styles inlined. */

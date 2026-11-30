@@ -45,6 +45,8 @@ export const tpl: ArOf<typeof en> = {
     "كل {n}.",
   noMatchTitle: "لا نتائج مطابقة",
   clearAll: "مسح كل المرشحات",
+  saving: "جارٍ الحفظ",
+  saveFailed: "لم يُحفظ الطلب. لم يتغير شيء. حاول مرة أخرى.",
   firstUse: "أول استخدام",
   noResults: "لا نتائج",
   emptyTitle: "لا شيء هنا بعد",

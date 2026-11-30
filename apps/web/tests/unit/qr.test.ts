@@ -12,7 +12,7 @@ import fixtures from "./qr-fixtures.json";
 describe("qr encoder", () => {
   for (const f of fixtures) {
     it(`matches the reference for v${f.version}, mask ${f.mask}`, () => {
-      const rows = qrModules(f.text, f.mask)
+      const rows = qrModules(f.parts.join(""), f.mask)
         .map((r) => r.map((c) => c ? "1" : "0").join(""));
       expect(rows).toEqual(f.rows);
     });

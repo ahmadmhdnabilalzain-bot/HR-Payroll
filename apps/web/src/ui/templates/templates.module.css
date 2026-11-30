@@ -1455,7 +1455,13 @@ a.row:focus-visible {
   padding: 56px;
   border: 1px solid var(--color-hairline);
   border-radius: 4px;
-  background: var(--color-surface);
+  /* A sheet of paper in every theme: its own ink and grey. */
+  --color-text: var(--color-cine-ink);
+  --color-text-muted: var(--color-cine-grey-700);
+  --color-text-faint: var(--color-cine-grey-700);
+  --color-hairline: var(--color-cine-grey-200);
+  --color-divider-strong: var(--color-cine-grey-300);
+  background: var(--color-cine-card);
   box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 6%,
       transparent),
     0 12px 32px color-mix(in srgb, var(--color-shadow) 8%, transparent);

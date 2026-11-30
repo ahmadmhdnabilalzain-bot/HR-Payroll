@@ -82,7 +82,8 @@
 
 .sign {
   padding: var(--space-3) var(--space-4);
-  border-inline-start: 3px solid var(--color-border);
+  border: var(--hw, 1px) solid var(--color-border);
+  border-radius: var(--radius-control);
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }

@@ -239,7 +239,7 @@
   padding: var(--space-4);
   border-radius: var(--radius-panel);
   background: var(--color-surface);
-  box-shadow: inset 3px 0 0 var(--color-text);
+  box-shadow: inset 0 0 0 var(--hw, 1px) var(--color-border);
 }
 
 .big {
@@ -266,7 +266,7 @@
 }
 
 .step[data-mine="true"] {
-  box-shadow: inset 3px 0 0 var(--color-text);
+  box-shadow: inset 0 0 0 var(--hw, 1px) var(--color-border);
 }
 
 .code {
