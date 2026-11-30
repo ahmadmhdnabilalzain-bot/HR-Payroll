@@ -1,5 +1,6 @@
 import type { DueStatus, ExitRoute } from "@payroll/engine";
-import { hasMessage, type MessageKey, type T } from "../i18n/t";
+import { createT, hasMessage, type MessageKey, type T } from "../i18n/t";
+import { difcHint, difcLine } from "../settle-difc/words";
 import { carriesText } from "./model";
 import type { SettleLine } from "./state";
 
@@ -17,7 +18,10 @@ function keyOf(kind: Kind, id: string): MessageKey | null {
 
 const word = (t: T, kind: Kind, id: string): string => {
   const k = keyOf(kind, id);
-  return k === null ? "" : t(k);
+  if (k !== null) return t(k);
+  const ar = t("exitdoc.tab") === createT("ar")("exitdoc.tab");
+  return kind === "line" ? difcLine(id, ar ? "ar" : "en")
+    : kind === "hint" ? difcHint(id, ar ? "ar" : "en") : "";
 };
 
 export const routeWord = (t: T, r: ExitRoute): string =>

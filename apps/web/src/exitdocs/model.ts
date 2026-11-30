@@ -53,6 +53,8 @@ export interface DocInputs {
   settlement: SettlementFigures;
   dues: OtherDues | undefined;
   choices?: DocChoices;
+  /** DIFC employer: lines replacing the gratuity (settle-difc). */
+  difc?: SettleLine[];
 }
 
 export interface Built {
@@ -110,9 +112,11 @@ const owed = (i: Pick<DocInputs, "route" | "noticeDays">): number =>
 
 export function buildDoc(i: DocInputs): Built {
   const c = i.choices ?? CHOICES_DEFAULT;
+  const difc = i.difc ?? [];
   const lines: SettleLine[] = [
-    { ...money("gratuity", "gratuity", i.settlement.gratuity),
-      basis: "DL Art 51" },
+    ...(difc.some((l) => l.id === "difc-gratuity") ? difc : [
+      { ...money("gratuity", "gratuity", i.settlement.gratuity),
+        basis: "DL Art 51" }, ...difc]),
     { ...money("leave", "leave", i.settlement.leavePay),
       basis: "DL Art 29(9), ER Art 19(2)" },
   ];
