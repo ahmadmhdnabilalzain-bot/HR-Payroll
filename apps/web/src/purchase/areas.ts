@@ -55,6 +55,7 @@ export const AREAS: readonly Area[] = [
   { id: "purchase.settings", section: "setup", group: "data",
     label: { en: "Purchase settings", ar: "إعدادات المشتريات" },
     status: "live", archetype: "custom", roles: ["hr", "gm"],
-    route: at("settings"),
+    // Amounts (tolerances, route tiers): not the IT manager's.
+    noIt: true, route: at("settings"),
     keywords: "purchase tolerances sign off route amount cost centre" },
 ];

@@ -28,9 +28,6 @@
   "#/purchase/commitments",
   "#/purchase/performance"
  ],
- "it": [
-  "#/purchase/settings"
- ],
  "branch_manager": [
   "#/purchase/requisitions",
   "#/purchase/rfq",

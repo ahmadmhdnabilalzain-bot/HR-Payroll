@@ -223,7 +223,10 @@ export function AwardForm(p: { pur: Pur; r: Rfq; c: QuoteComparison }) {
   const { say } = pur;
   const toast = useToast();
   const ok = c.quotes.filter((q) => q.complete && !q.expired);
-  const [pick, setPick] = useState(c.recommendedId ?? "");
+  // Untouched, the pick follows the recommendation: a quote recorded
+  // after the form first showed can change which one that is.
+  const [picked, setPick] = useState<string | null>(null);
+  const pick = picked ?? c.recommendedId ?? "";
   const [reason, setReason] = useState("");
   const [msg, setMsg] = useState("");
   if (ok.length === 0) return <p className={s.muted}>{say("rfq.aCannot")}</p>;

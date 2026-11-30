@@ -43,7 +43,8 @@ export const commitCells = (c: RepCtx, r: CommitRow): Cell[] => [
 export function commitTotal(c: RepCtx, rows: readonly CommitRow[])
   : Cell[] {
   const s = sumOf(rows);
-  return [c.say("rep.total"), c.say("rep.nOrders", { n: rows.length }),
+  return [c.say("rep.total"), rows.length === 1
+    ? c.say("rep.oneOrder") : c.say("rep.nOrders", { n: rows.length }),
     "", ...FIGURES.map((f) => m(s[f])), "",
     c.say("rep.nLate", { n: rows.filter((r) => r.overdue).length })];
 }
