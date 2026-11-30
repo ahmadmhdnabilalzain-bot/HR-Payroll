@@ -11,6 +11,8 @@ import { dubaiDate, dubaiTime } from "../time/dubai";
 import { accountOf, withCorrections } from "./payee-account";
 import { signedOffAccounts } from "./account-corrections";
 import type { SnapshotEmployee } from "./compute";
+import { applyFileAdjustments, fileAdjustments } from
+  "./pay-correction-file";
 import { loadRun } from "./pay-runs";
 import { payslipsOfRun } from "./payslips";
 import { openSnapshot } from "./snapshot";
@@ -157,7 +159,9 @@ export async function loadSifBatch(tx: Db, deps: HandlerDeps,
     bankRoutingCode: sample ? SAMPLE_ROUTING_CODE
       : c?.wps_bank_routing ?? null,
     period: { year: run.year, month: run.month },
-    payslips: await payslipsOfRun(tx, deps, companyId, run.id),
+    payslips: applyFileAdjustments(
+      await payslipsOfRun(tx, deps, companyId, run.id),
+      await fileAdjustments(tx, deps, companyId, run.id)),
     snapshot: new Map(effective.map((e) => [e.employeeId, e])), at });
 }
 

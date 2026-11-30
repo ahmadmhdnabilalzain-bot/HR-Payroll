@@ -202,6 +202,16 @@ async function correctionFlow(ctx: Ctx, hit: Hitter, o: { owner: string;
   const again = await hit("requestAccountCorrection", o.owner, o.c, { id });
   await hit("signOffAccountCorrection", o.owner2, o.c,
     { id: again.body.id });
+  const pc = { reason: "Conformance", lines: [{ employeeId: o.emp,
+    kind: "other", direction: "owed-back", amount: "1.00" }] };
+  const c1 = await hit("createPayCorrection", o.owner, o.c, { id }, pc);
+  await hit("listPayCorrections", o.owner, o.c, { id });
+  await hit("getPayCorrection", o.owner, o.c, { id: c1.body.id });
+  await hit("voidPayCorrection", o.owner, o.c, { id: c1.body.id });
+  const c2 = await hit("createPayCorrection", o.owner, o.c, { id }, pc);
+  await hit("declinePayCorrection", o.owner2, o.c, { id: c2.body.id });
+  const c3 = await hit("createPayCorrection", o.owner, o.c, { id }, pc);
+  await hit("signOffPayCorrection", o.owner2, o.c, { id: c3.body.id });
 }
 
 async function people(hit: Hitter, t: string, c: string) {
