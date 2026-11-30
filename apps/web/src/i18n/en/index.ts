@@ -29,6 +29,7 @@ import { resign } from "./resign";
 import { ersick } from "./ersick";
 import { hirecost } from "./hirecost";
 import { parttime } from "./parttime";
+import { labourrules } from "./labourrules";
 import { shell } from "./shell";
 import { timeoff } from "./timeoff";
 import { tpl } from "./tpl";
@@ -74,6 +75,6 @@ export const en = { absence, billing, common, errors, shell, home, people,
   swPeopleRest, swRecruiting, swSetup, swPay, swReports, swDesk, swShifts,
   swFleetIt, swOkrOps, swProMeDocs, swRecon, swMisc, swW2A, swW2B, swW2C,
   swW2D, swW2E, swW2F, swW2G, swW3A, midmonth, dedbasis, runkey, selpay,
-  serverparity, ersick, hirecost, parttime };
+  serverparity, ersick, hirecost, parttime, labourrules };
 
 export type EnCatalog = typeof en;

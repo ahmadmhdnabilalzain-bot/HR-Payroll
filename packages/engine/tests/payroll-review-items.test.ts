@@ -158,6 +158,14 @@ describe("sickMisconductCheck", () => {
     expect(r.sourceIds).toEqual(["DL33_ART31_4"]);
     expect(r.sources[0]).toEqual(SICK_MISCONDUCT_SOURCES["DL33_ART31_4"]);
   });
+  it("safety instructions: notes the worker's confirmed awareness", () => {
+    const r = sickMisconductCheck({ days: ["2026-06-02"],
+      reason: "safety-instructions" });
+    expect(r.notes.join(" ")).toContain("confirmed awareness");
+    expect(sickMisconductCheck({ days: ["2026-06-02"],
+      reason: "alcohol-or-drugs", authorityReportOnFile: true })
+      .notes.join(" ")).not.toContain("awareness");
+  });
   it("accepts a report on file and no days", () => {
     const r = sickMisconductCheck({ days: [], reason: "alcohol-or-drugs",
       authorityReportOnFile: true });

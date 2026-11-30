@@ -62,6 +62,18 @@ export const labourrules = {
     "permit's end date on file, moved by the number of days in the rule.",
   exHire2: "The day counts are those of the MOHRE service pages, as we " +
     "read them. They are a service condition, not a statute article.",
+  // The entry date (the 60-day rule runs from entry or change of status).
+  entryLabel: "Entry date (into the country, or change of status)",
+  entrySave: "Save entry date",
+  entryClear: "Use the joining date again",
+  entryStandIn: "Joining date used until the entry date is entered " +
+    "({date}).",
+  entryEntered: "Counted from the entry date HR entered: {date}.",
+  entryBad: "Enter a real date that is not after today.",
+  toastEntry: "Entry date saved. The reminder date is worked out again.",
+  toastEntryCleared: "Back to the joining date for this reminder.",
+  noticePack: "No rule pack for dates before 2022-02-02: nothing is " +
+    "computed for this date.",
   ncTitle: "Not computed",
   ncLede: "These steps have no confirmed number of days in the " +
     "sources we read, so no date is shown.",
@@ -183,7 +195,7 @@ export const labourrules = {
     "Protection System in Setup. The test below is for reference only.",
   wpsLoading: "Reading the pay run.",
   wpsDue: "Wages due (net pay of this run), AED",
-  wpsPaid: "Transferred (the salary file), AED",
+  wpsPaid: "Transferred (the {salaryFile}), AED",
   wpsHeld: "Held out of the file",
   wpsDate: "Wage due date",
   wpsHiddenInput: "Amounts are hidden.",
@@ -274,4 +286,4 @@ export const labourrules = {
     "subscription duty on the employer; the insured worker subscribes",
   whyGccGratuityAmount: "no formula: the date a person entered the " +
     "extension system and the earlier-service rules are not given",
-} as const;
+};

@@ -103,6 +103,9 @@ export interface SickCase {
   authorityReport: boolean;
   /** The medical report is held. */
   medicalReport: boolean;
+  /** The worker's awareness of the safety instruction is confirmed
+   * (ER Art 20; needed for a safety-instructions ground). */
+  awareness?: boolean;
   finding: SickFinding | null;
 }
 
@@ -114,6 +117,7 @@ export interface SickDraft {
   days: string[];
   authorityReport: boolean;
   medicalReport: boolean;
+  awareness?: boolean;
   bookedOn: string;
   bookedBy: string;
 }
@@ -179,7 +183,7 @@ export type WarnAction =
     on: string; by: string }
   | { type: "warn-sick-open"; draft: SickDraft }
   | { type: "warn-sick-evidence"; id: string; authorityReport: boolean;
-    medicalReport: boolean; on: string; by: string }
+    medicalReport: boolean; awareness?: boolean; on: string; by: string }
   | { type: "warn-sick-decide"; id: string; unpaid: boolean;
     days: string[]; note: string; on: string; by: string };
 
@@ -199,17 +203,22 @@ const overlaps = (cases: readonly WarnCase[], d: CaseDraft): boolean =>
 
 /** A sick-leave case already holds one of these days for the person
  * (a declined or taken-back one does not count). */
-const sickOverlaps = (cases: readonly WarnCase[], d: SickDraft): boolean =>
+export const sickOverlaps = (cases: readonly WarnCase[],
+  d: SickDraft): boolean =>
   cases.some((c) => c.sick !== undefined && c.employeeId === d.employeeId &&
     c.status !== "revoked" && c.evidence.some((e) => d.days.includes(e)));
 
 /** The decision is allowed: a statement is held, and for an unpaid
- * finding on alcohol or drugs the authority report is held too. */
+ * finding the ground's evidence is held too (the authority report for
+ * alcohol or drugs; the worker's awareness for safety instructions). */
 export function sickMayDecide(c: WarnCase, unpaid: boolean): boolean {
   if (c.sick === undefined || c.status !== "booked" ||
     c.statement === null) return false;
-  return !(unpaid && c.sick.ground === "alcohol-drugs" &&
-    !c.sick.authorityReport);
+  if (!unpaid) return true;
+  // Alcohol or drugs: the authority's report. Safety instructions:
+  // the worker's confirmed awareness of the instruction (ER Art 20).
+  if (c.sick.ground === "alcohol-drugs") return c.sick.authorityReport;
+  return c.sick.awareness === true;
 }
 
 function change(s: WarnSlice, id: string,
@@ -288,7 +297,8 @@ export function reduceWarn<S extends WarnSlice>(s: S, a: WarnAction): S {
         events: [{ kind: "booked", on: d.bookedOn, by: d.bookedBy }],
         sick: { ground: d.ground, source: d.source,
           authorityReport: d.authorityReport,
-          medicalReport: d.medicalReport, finding: null } };
+          medicalReport: d.medicalReport,
+          awareness: d.awareness === true, finding: null } };
       return { ...s, warnSeq: s.warnSeq + 1,
         warnCases: [c, ...s.warnCases] };
     }
@@ -296,7 +306,8 @@ export function reduceWarn<S extends WarnSlice>(s: S, a: WarnAction): S {
       return change(s, a.id, (c) => c.sick === undefined ||
         c.status !== "booked" || c.sick.finding !== null ? null
         : { ...c, sick: { ...c.sick, authorityReport: a.authorityReport,
-          medicalReport: a.medicalReport },
+          medicalReport: a.medicalReport,
+          awareness: a.awareness ?? c.sick.awareness === true },
         events: add(c, "evidence", a.on, a.by) }) as S;
     case "warn-sick-decide":
       return change(s, a.id, (c) => {

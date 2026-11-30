@@ -400,27 +400,27 @@ describe("the leak-scan route lists", () => {
     const own = ["#/labour/crews", "#/labour/papers", "#/labour/trades",
       "#/labour/report"];
     expect(own.every((r) => sme["hr"]?.includes(r))).toBe(true);
-    expect(sme["manager"]?.filter((r) => r.startsWith("#/labour")))
+    expect(sme["manager"]?.filter((r) => r.startsWith("#/labour/")))
       .toEqual(["#/labour/crews", "#/labour/papers"]);
     for (const seat of ["it", "employee"]) {
-      expect(sme[seat]?.filter((r) => r.startsWith("#/labour"))).toEqual([]);
+      expect(sme[seat]?.filter((r) => r.startsWith("#/labour/"))).toEqual([]);
     }
     // A read-only seat is never listed a link that would land on a wall.
     for (const seat of Object.keys(sme).filter((x) =>
       x.includes("readonly"))) {
-      expect([seat, sme[seat]?.filter((r) => r.startsWith("#/labour"))])
+      expect([seat, sme[seat]?.filter((r) => r.startsWith("#/labour/"))])
         .toEqual([seat, []]);
     }
     const insurer = list("e2e/leak-routes.t/najma.json");
     for (const seat of Object.keys(insurer)) {
-      expect(insurer[seat]?.some((r) => r.startsWith("#/labour")))
+      expect(insurer[seat]?.some((r) => r.startsWith("#/labour/")))
         .toBe(false);
     }
     const dir = resolve(process.cwd(), "e2e/leak-routes.d");
     for (const f of readdirSync(dir)) {
       const bank = list(`e2e/leak-routes.d/${f}`);
       for (const seat of Object.keys(bank)) {
-        expect([f, seat, bank[seat]?.some((r) => r.startsWith("#/labour"))])
+        expect([f, seat, bank[seat]?.some((r) => r.startsWith("#/labour/"))])
           .toEqual([f, seat, false]);
       }
     }

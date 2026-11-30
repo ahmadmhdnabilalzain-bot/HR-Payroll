@@ -151,7 +151,9 @@ export function PersonPage(p: { id: string }) {
                   end: o.day(x.end), months: x.months })}{", "}
                 {x.passed ? say("probEnded") : say("probRunning")}</p>))}
             <p className={s.line}>
-              {chk.flags.length === 0 ? say("flagNone")
+              {chk.notChecked ? <span className={s.flag}>
+                {say("flagNoPack")}</span> : null}
+              {chk.flags.length === 0 && !chk.notChecked ? say("flagNone")
                 : chk.flags.map((f) => <span key={f} className={s.flag}>
                   {f === "second" ? say("flagSecond") : say("flagOver")}
                 </span>)}

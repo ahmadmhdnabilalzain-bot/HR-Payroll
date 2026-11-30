@@ -10,7 +10,8 @@ import { useToast } from "../ui/Toast";
 import { mayAct } from "./model";
 import { caseOnSource, GROUNDS, sickSources, sourceByKey } from "./sick";
 import { sickT } from "./sickWords";
-import { referenceOf, type SickGround } from "./state";
+import { referenceOf, sickOverlaps, type SickGround }
+  from "./state";
 import k from "./sick.module.css";
 import s from "./warnings.module.css";
 
@@ -91,6 +92,8 @@ export function SickRaise(p: { source: string }) {
   const [ground, setGround] = useState<SickGround>("alcohol-drugs");
   const [authority, setAuthority] = useState(false);
   const [medical, setMedical] = useState(false);
+  const [aware, setAware] = useState(false);
+  const [refused, setRefused] = useState(false);
   const src = sourceByKey(data, state, p.source);
   const back = { label: say("title"), href: hrefOf("warnings", "sick") };
   const hr = state.role === "hr" || state.role === "gm";
@@ -147,6 +150,11 @@ export function SickRaise(p: { source: string }) {
           {say("chk_authority")}</label>
         <p className={k.hint}>{ground === "alcohol-drugs"
           ? say("required") : say("optional")}</p>
+        {ground === "safety-breach" && (
+          <label className={k.opt}>
+            <input type="checkbox" checked={aware}
+              onChange={(e) => setAware(e.target.checked)} />
+            {say("chk_awareness")}</label>)}
         <p className={k.opt}>{say("chk_statement")}{": "}
           {say("heldNo")}</p>
         <label className={k.opt}>
@@ -154,13 +162,24 @@ export function SickRaise(p: { source: string }) {
             onChange={(e) => setMedical(e.target.checked)} />
           {say("chk_medical")}</label>
       </fieldset>
+      {refused ? <p className={s.note} role="alert"
+        data-testid="sick-overlap">{say("raiseOverlap")}</p> : null}
       <div className={s.row}>
         <button type="button" className={`${b.btn} ${b.primary}`}
           onClick={() => {
-            dispatch({ type: "warn-sick-open", draft: {
+            const draft = {
               employeeId: src.employeeId, ground, source: p.source,
               days: src.days, authorityReport: authority,
-              medicalReport: medical, bookedOn: on, bookedBy: me } });
+              medicalReport: medical, awareness: ground === "safety-breach"
+                && aware, bookedOn: on, bookedBy: me };
+            // The reducer refuses a day another case already holds:
+            // say so here, and neither toast nor leave the page.
+            if (sickOverlaps(state.warnCases, draft)) {
+              setRefused(true);
+              return;
+            }
+            setRefused(false);
+            dispatch({ type: "warn-sick-open", draft });
             toast.show(say("toastOpened"));
             location.hash = hrefOf("warnings",
               `warn-${state.warnSeq}`);

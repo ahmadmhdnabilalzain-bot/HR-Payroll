@@ -5,7 +5,7 @@ import { EMPLOYMENT_PACKS } from "../rules/employment-pack";
 import { selectPack } from "../rules/select";
 import { TraceBuilder } from "../trace";
 import type { Traced } from "../trace-types";
-import { labourPack } from "./common";
+import { packOrNotComputed } from "./common";
 
 /** A probation the person already had with the same employer. */
 export interface PriorProbation {
@@ -30,6 +30,10 @@ export interface ProbationOnceResult {
   /** Art 9(2): a probation that was passed counts within the service. */
   priorCountsTowardService: number;
   wording: string;
+  /** False when no rule pack covers the start date (before 2022-02-02):
+   * no flag is raised and `reason` says why. */
+  computed: boolean;
+  reason: string | null;
 }
 
 const WORDING = "As we read it, DL 33 Art 9(2): a worker may not be " +
@@ -59,10 +63,20 @@ export function checkProbationOnce(
   input: ProbationOnceInput,
 ): Traced<ProbationOnceResult> {
   check(input);
-  const once = boolParam(labourPack(input.proposedStartDate),
-    "probationOncePerEmployer", undefined);
-  const counts = boolParam(labourPack(input.proposedStartDate),
-    "probationCountsTowardService", undefined);
+  const pack = packOrNotComputed(input.proposedStartDate);
+  if ("computed" in pack) {
+    const t = new TraceBuilder();
+    t.add({ id: "labour.probation.once", label: "Probation once check",
+      formula: "flag when the same employer already had a probation",
+      inputs: { proposedStartDate: input.proposedStartDate },
+      result: "not computed", rules: [] });
+    return { value: { flags: [], priorCountsTowardService: 0,
+      wording: WORDING, computed: false, reason: pack.reason },
+    trace: t.lines() };
+  }
+  const once = boolParam(pack, "probationOncePerEmployer", undefined);
+  const counts = boolParam(pack, "probationCountsTowardService",
+    undefined);
   const max = intParam(selectPack(EMPLOYMENT_PACKS,
     input.proposedStartDate), "empProbationMaxMonths", undefined, 0);
   const flags: ProbationOnceFlag[] = [];
@@ -81,5 +95,5 @@ export function checkProbationOnce(
     result: flags.length === 0 ? "no flag" : flags.join(", "),
     rules: [once.rule, counts.rule, max.rule] });
   return { value: { flags, priorCountsTowardService: passed,
-    wording: WORDING }, trace: t.lines() };
+    wording: WORDING, computed: true, reason: null }, trace: t.lines() };
 }

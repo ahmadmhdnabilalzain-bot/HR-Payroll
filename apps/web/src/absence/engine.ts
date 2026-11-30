@@ -41,8 +41,9 @@ export interface AbsenceFx {
   month: number;
   people: ReadonlyMap<string, BasePerson>;
   /** The person's payslip with these extra absences, deduplicated by
-   * date; `sickBefore` and `maternityBefore` are the days used earlier
-   * in the leave year. */
+   * date (an extra unpaid day turns a sick day of the run's payslip
+   * on that date unpaid); `sickBefore` and `maternityBefore` are the
+   * days used earlier in the leave year. */
   withAbsences(employeeId: string, extra: readonly Absence[],
     sickBefore: number, maternityBefore: number): BasePerson | null;
 }
@@ -89,9 +90,15 @@ export function buildAbsenceFx(): AbsenceFx {
       const hit = cache.get(key);
       if (hit !== undefined) return hit;
       const have = new Set(base.input.absences.map((a) => a.date));
+      // A base sick day the case page found unpaid (misconduct) turns
+      // unpaid; any other date already in the run's payslip stays.
+      const flip = new Set(extra.filter((a) => a.kind === "unpaid")
+        .map((a) => a.date));
       const input: PayslipInput = { ...base.input,
-        absences: [...base.input.absences,
-          ...extra.filter((a) => !have.has(a.date))],
+        absences: [...base.input.absences.map((a) =>
+          a.kind === "sick" && flip.has(a.date)
+            ? { date: a.date, kind: "unpaid" as const } : a),
+        ...extra.filter((a) => !have.has(a.date))],
         sickDaysUsedBefore: sickBefore,
         maternityDaysUsedBefore: maternityBefore };
       const out = { ...build(base.national, input), employeeId: id };
