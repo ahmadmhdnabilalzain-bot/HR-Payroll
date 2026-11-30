@@ -121,8 +121,9 @@ test("hours can be logged, and taken back until the month is signed",
     await expect(page.getByRole("status").filter({ hasText:
       "Hours taken back." })).toBeVisible();
     // September is signed off: no more hours go into it.
-    await page.getByLabel("Person").selectOption("emp-022");
-    await page.getByLabel("Date").fill("2026-09-10");
+    await page.getByRole("combobox", { name: "Person" })
+      .selectOption("emp-022");
+    await page.getByLabel("Date", { exact: true }).fill("2026-09-10");
     await page.getByRole("button", { name: "Log hours" }).click();
     await expect(page.getByRole("status").filter({ hasText:
       /timesheet is signed off; hours cannot be added/ })).toBeVisible();
