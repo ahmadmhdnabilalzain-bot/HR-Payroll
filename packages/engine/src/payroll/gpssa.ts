@@ -152,7 +152,9 @@ export function computeGpssa(input: PayslipInput, w: PayWindow,
 
 const GCC_KEY = "gpssaGccNationalContribution";
 const GCC_MESSAGE = "GCC national pension contributions are not " +
-  "supported: no sourced rule exists";
+  "supported: the GPSSA page says the employer pays contributions " +
+  "under the worker's home-country scheme via GPSSA. No amount is " +
+  "computed here";
 
 /** As in the gratuity: GCC nationals are always refused. */
 export function refuseGccNational(pack: RulePack, ov: Overrides): never {

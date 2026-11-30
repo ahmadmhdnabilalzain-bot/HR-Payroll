@@ -64,8 +64,10 @@ function validateInput(input: GratuityInput): void {
 }
 
 const GCC_KEY = "gccNationalGratuity";
-const GCC_MESSAGE = "GCC national gratuity is not supported yet: no " +
-  "sourced rule exists for GCC nationals";
+const GCC_MESSAGE = "GCC national gratuity is not supported: the GPSSA " +
+  "page says GCC nationals are covered by their home-country scheme " +
+  "via GPSSA, with a gratuity only for service before registration. " +
+  "No amount is computed; enter earlier service by hand";
 
 /**
  * No sourced rule exists, and an override value alone cannot say how to

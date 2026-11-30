@@ -10,6 +10,7 @@ import { percent } from "../analytics";
 import { candViews, isClosed, postOf, settingOf } from "../log";
 import { chainOfReq, defaultPost, reqByKey } from "../reqs";
 import { useRec } from "../useRec";
+import { EmirCard } from "../../hirecost/EmirCard";
 import { AddCandidate } from "./AddCandidate";
 import { Tabs } from "./Tabs";
 import s from "../recruiting.module.css";
@@ -147,6 +148,7 @@ function Target(p: { id: string }) {
               "swRecruiting.repSaveTarget")}</button>
         </form>
       )}
+      <EmirCard r={r} />
     </div>
   );
 }

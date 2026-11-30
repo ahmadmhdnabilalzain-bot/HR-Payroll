@@ -7,6 +7,8 @@ import type { EventCtx } from "../channels/notify";
 import type { InboundAttachment, InboundEmail } from "../channels/ports";
 import { stripMetadata } from "../files/strip-metadata";
 import { sniffContentType } from "../receipts/sniff";
+import { dubaiDate } from "../time/dubai";
+import { classifyResignation } from "./resignation-classifier";
 
 /** At most this many attachments are kept per message. */
 const MAX_ATTACHMENTS = 10;
@@ -75,6 +77,14 @@ export async function keepItem(c: EventCtx, e: InboundEmail,
   const id = c.deps.newId();
   const s = await channelSealer(c.tx, c.deps, c.companyId);
   const seal = (col: string, v: string) => s.seal("inbound_items", col, id, v);
+  // Only a mail whose sender is a known employee and whose auth passed
+  // is read for a resignation; anyone else stays an ordinary item.
+  const read = employeeId !== null && !unverified
+    ? classifyResignation(e) : null;
+  const resignation = read !== null && read.isResignation ? {
+    matchedPhrases: read.matchedPhrases,
+    statedLastWorkingDay: read.lastWorkingDay,
+    suggestedNoticeGivenDate: dubaiDate(c.deps.now()) } : undefined;
   await c.tx.query(
     `INSERT INTO inbound_items (id, company_id, status, received_at,
        message_id, from_enc, matched_employee_id, content_enc, auth)
@@ -83,7 +93,8 @@ export async function keepItem(c: EventCtx, e: InboundEmail,
       createHash("sha256").update(e.messageId).digest("hex"),
       seal("from", e.from.toLowerCase()), employeeId,
       seal("content", JSON.stringify({ subject: e.subject.slice(0, 200),
-        text: e.text.slice(0, 1000) })), JSON.stringify(authOf(e))]);
+        text: e.text.slice(0, 1000), resignation })),
+      JSON.stringify(authOf(e))]);
   let kept = 0;
   for (const [i, a] of e.attachments.entries()) {
     if (await storeAttachment(c, s, id, a, i, onFailure)) kept += 1;
@@ -93,6 +104,14 @@ export async function keepItem(c: EventCtx, e: InboundEmail,
   await c.tx.query("UPDATE inbound_items SET flags = $3 WHERE " +
     "company_id = $1 AND id = $2", [c.companyId, id, `{${flags.join(",")}}`]);
   await emitEvent(c, { type: "inbound.received", itemId: id });
+  if (resignation !== undefined) {
+    await channelAudit(c.tx, { companyId: c.companyId,
+      at: c.deps.now().toISOString(), actorUserId: null,
+      action: "inbound.resignation-classified", entityType: "inbound-item",
+      entityId: id, data: { employeeId: employeeId!,
+        ...(resignation.statedLastWorkingDay === null ? {}
+          : { statedLastWorkingDay: resignation.statedLastWorkingDay }) } });
+  }
   await channelAudit(c.tx, { companyId: c.companyId,
     at: c.deps.now().toISOString(), actorUserId: null,
     action: "inbound.received", entityType: "inbound-item", entityId: id,

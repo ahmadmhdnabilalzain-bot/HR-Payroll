@@ -29,7 +29,10 @@ export const CHANNEL_AUDIT_CHECKS: Record<string, Check> = {
   keptCount: isInt,
   receiptCount: isInt,
   flags: listOf(["SENDER_UNVERIFIED", "ATTACHMENT_SKIPPED"]),
-  as: oneOf(["receipt", "claim-draft"]),
+  as: oneOf(["receipt", "claim-draft", "resignation-request"]),
+  exitId: (v) => typeof v === "string" && UUID_RE.test(v),
+  statedLastWorkingDay: (v) => v === null ||
+    (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)),
   dismissReason: oneOf(["spam", "duplicate", "not-relevant", "other"]),
   scope: oneOf(["my", "team", "company-deadlines"]),
   provider: oneOf(["google", "microsoft"]),
