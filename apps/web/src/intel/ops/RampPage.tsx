@@ -24,7 +24,8 @@ export function RampPage() {
   return (
     <Page id="intel-ramp" title="New-hire progress"
       state={{ word: rows.length === 0 ? "No new hires"
-        : `${String(rows.length)} new ${rows.length === 1 ? "hire" : "hires"}` }}
+        : `${String(rows.length)} new ${rows.length === 1 ? "hire" : "hires"}`
+      }}
       lede="How a new hire's first weeks compare with how past hires in the
         same department went. It shows where they are, not how good they
         are.">

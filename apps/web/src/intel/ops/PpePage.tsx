@@ -81,7 +81,9 @@ export function PpePage() {
         <h2 className={s.h2} id="ppe-held">Issued</h2>
         <ul className={s.list} aria-label="Issued kit">
           {mine.map((i) => <Item key={i.id} i={i} can={can && office} />)}
-          {mine.length === 0 && <li><Empty compact title="Nothing issued" /></li>}
+          {mine.length === 0 && (
+            <li><Empty compact title="Nothing issued" /></li>
+          )}
         </ul>
       </section>
       {office && <Stock rows={stock} />}

@@ -257,7 +257,8 @@ export const EN = {
   "stm.intro": "Paid batches against your account statement lines. A line " +
     "confirms a batch when its amount is the batch total and its text " +
     "carries the batch reference.",
-  "stm.honest": "A payment is never matched from an amount alone, and a line is " +
+  "stm.honest": "A payment is never matched from an amount alone, and " +
+    "a line is " +
     "used once. The payroll reconciliation is separate.",
   "stm.matched": "Confirmed by the statement",
   "stm.noneMatched": "No paid batch is confirmed yet.",

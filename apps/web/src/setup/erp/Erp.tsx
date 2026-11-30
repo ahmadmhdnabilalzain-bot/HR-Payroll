@@ -85,7 +85,8 @@ export function Erp(p: { page: string }) {
   return (
     <>
       <SettingsPage title={page.title} lede={lede} groups={groups}
-        state={{ word: t("tpl.stateNotConnected") }} log={log} {...(canEdit ? { onSave } : {})} />
+        state={{ word: t("tpl.stateNotConnected") }} log={log}
+        {...(canEdit ? { onSave } : {})} />
       <div className={s.rest}>
         <TestConnection key={page.id} result={page.testResult} />
         <TeamsPreview src={src} />

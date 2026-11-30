@@ -93,7 +93,8 @@ export function PackBody(p: { pack: InspectionPack; month: string }) {
               {pack.signOffs.map((x) => (
                 <li key={x.id} className={s.row}>
                   <span className={s.main}>
-                    <span>{x.kindText}: <WithMoney text={mask(x.subject)} /></span>
+                    <span>{x.kindText}:{" "}
+                      <WithMoney text={mask(x.subject)} /></span>
                     <small className={s.sub}>Asked by {x.askedBy}
                       {x.askedOn === "" ? "" : `, ${x.askedOn}`}</small>
                   </span>
