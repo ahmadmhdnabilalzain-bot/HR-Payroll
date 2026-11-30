@@ -6069,3 +6069,19 @@ days, with several accounts).
   erp-digest-purchase-inventory.md, erp-digest-finance-wiring.md. Build
   sessions use them as reference, never as a spec: the contract (section 6)
   and the owner rulings win where they differ.
+
+## 24dp. Built: talent extras, task 22 (30 Nov 2026)
+- Branch claude/build-talent-extras. HIR-012 interviews and skill
+  assessments (meeting link per slot in the client's own tool, scorecards,
+  question sets with auto score, results on the candidate, a port for the
+  recruiting panel); HIR-013 background checks (case record, consent first,
+  document checklist, labelled 'Demo provider', General manager signs off a
+  hold); PER-023 succession and talent pools (HR and GM only); PER-024 pay
+  proposals (rating table, budget pool, sign-off chain, ends as a proposal
+  HR books; never changes pay). Own folders apps/web/src/talentx/*.
+- Per owner ruling 24dm all four are ON in the master. A small switch page
+  (#/talent-extras) can turn one off for a client copy; it is a convenience,
+  not packaging, and can be deleted with the folder.
+- Golden text changed by added nav labels only (no figure, no removed
+  line). Verification and the registrations to remove:
+  docs/verification/talent-extras-2026-11-30.md.

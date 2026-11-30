@@ -78,6 +78,7 @@ test("HR builds a set, gives it out, enters answers and sees the score",
     await page.getByLabel("Question 1").fill("Pick the first");
     await page.getByLabel("Option 1").first().fill("First");
     await page.getByLabel("Option 2").first().fill("Second");
+    await page.getByLabel("Option 3").first().fill("Third");
     await page.getByRole("checkbox", { name: "Correct" }).first().check();
     await page.getByRole("button", { name: "Save the set" }).click();
     const made = page.locator("[data-set]").filter({ hasText: "Quick check" });
