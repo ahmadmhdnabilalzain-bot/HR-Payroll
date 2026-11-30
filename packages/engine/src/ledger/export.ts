@@ -108,10 +108,10 @@ export function journalsInRange<T extends { date: string }>(
 
 // ---- layouts ----------------------------------------------------------
 
-const GENERIC_HEADER = ["Date", "Journal id", "Source", "Memo",
+const GENERIC_HEADER = ["Posting date", "Journal id", "Source", "Memo",
   "Account code", "Account name", "Debit", "Credit", "Currency",
   "Reference"];
-const SUMMARY_HEADER = ["Date", "Journal id", "Source", "Memo", "Lines",
+const SUMMARY_HEADER = ["Posting date", "Journal id", "Source", "Memo", "Lines",
   "Debit", "Credit", "Currency", "Reference"];
 const side = (v: bigint): ExportCell => v === 0n ? "" : { fils: v };
 

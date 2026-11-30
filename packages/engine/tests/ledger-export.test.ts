@@ -87,7 +87,7 @@ describe("the layouts", () => {
   it("generic: one row per line, the columns the owner named", () => {
     const r = buildExport({ layout: "generic", journals: SAMPLE });
     if (!r.ok) throw new Error(r.code);
-    expect(r.table.header).toEqual(["Date", "Journal id", "Source",
+    expect(r.table.header).toEqual(["Posting date", "Journal id", "Source",
       "Memo", "Account code", "Account name", "Debit", "Credit",
       "Currency", "Reference"]);
     expect(r.table.rows).toHaveLength(5);
@@ -145,7 +145,7 @@ describe("the written file", () => {
     expect(bom).toContain("\"Demo, sample data\"\r\n");
     const plain = writeCsv(r.table, { bom: false });
     expect(plain.charCodeAt(0)).not.toBe(0xfeff);
-    expect(plain.startsWith("Date,")).toBe(true);
+    expect(plain.startsWith("Posting date,")).toBe(true);
   });
 
   it("the checksum row is optional, and it matches", () => {
