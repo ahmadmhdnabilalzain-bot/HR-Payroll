@@ -5911,3 +5911,19 @@ days, with several accounts).
   film render or render agent is started with model fable.
 - The existing 3:15 launch-film v3 (media/launch-film-v3) becomes the
   "full tour" cut; the 90-second master follows the strategy.
+
+### 24di. Owner rulings: Blender and After Effects 3D; always install what is needed (30 Nov 2026)
+- The video pipeline adds Blender and After Effects 3D. Blender 5.2.5 LTS
+  is installed on the build machine as the headless Python module (`pip
+  install bpy==5.2.5`, plus the system libraries libegl1, libgl1,
+  mesa); a test frame rendered. No GPU and 4 shared CPUs, so Blender is used
+  for the short 3D segments only (PNG sequences with alpha), composited
+  in Remotion. After Effects is Windows and Mac only and cannot run on the
+  build machine; it is the optional finishing path on the owner's or an
+  editor's computer, fed by an "AE handoff package".
+- STANDING RULE (owner): in every session, check whether a skill or plugin
+  is needed for the job and install it (from GitHub or any other route
+  needed) before starting; do not work without it. Installed on 30 Nov:
+  shader-skills, 3dviz-pro-max, open-3d-skills (plugins); marketplace
+  mcp-for-blender added. The setup script is .claude-setup/claude-setup.sh
+  (packs: core, coding, security, design, motion, 3d, media, tools...).
