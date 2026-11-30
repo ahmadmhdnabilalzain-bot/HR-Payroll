@@ -423,7 +423,7 @@ export function reducePro<S extends ProSlice & PayablesSlice>(s: S,
       return h === undefined || !open(s, p.caseId) ||
         s.proPayments[p.caseId] !== undefined || bill?.state !== "paid" ||
         !isValidIsoDate(p.on) ||
-        (cheque ? p.chequeNo.trim() === "" || p.chequeFile === null
+        (cheque ? p.chequeNo.trim().length < 4 || p.chequeFile === null
           : p.chequeNo !== "" || p.chequeFile !== null) ? s
         : { ...s, nextPro: next, proPayments: { ...s.proPayments,
           [p.caseId]: { ...p, chequeNo: p.chequeNo.trim(),

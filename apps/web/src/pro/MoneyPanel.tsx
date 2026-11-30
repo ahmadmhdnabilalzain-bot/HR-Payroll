@@ -64,7 +64,7 @@ export function FinancePanel(p: { c: CaseView }) {
   const name = (id: string): string => data.employee(id).name[lang];
   const q = mo.accepted;
   const fin = q === null ? undefined : state.proFinance[q.id];
-  const may = mayView(seatOfState(state));
+  const may = mayView(seatOfState(state)) && state.role !== "hr";
   const decide = (outcome: "signed-off" | "declined"): void => {
     if (q === null) return;
     dispatch({ type: "pro-fin-decide", decision: { quoteId: q.id, outcome,
@@ -132,14 +132,15 @@ function PayForm(p: { c: CaseView }) {
   const [err, setErr] = useState("");
   const cheque = method === "cheque";
   const save = (): void => {
-    if (cheque && (no.trim() === "" || file === null)) {
+    if (cheque && (no.trim().length < 4 || file === null)) {
       setErr(say("pay.err.cheque"));
       return;
     }
     setErr("");
     dispatch({ type: "pro-pay", payment: { caseId: p.c.case.id, method,
       chequeNo: cheque ? no.trim() : "", chequeFile: cheque ? file : null,
-      by: meOf(data, state), role: state.role, on: data.expiry.asOf } });
+      by: meOf(data, state), role: state.role,
+      on: p.c.money.payable?.batch?.paidOn ?? data.expiry.asOf } });
     toast.show(say("pay.recorded"), () => dispatch({ type: "pro-unpay",
       caseId: p.c.case.id }));
   };

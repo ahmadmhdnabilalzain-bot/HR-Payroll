@@ -2,6 +2,7 @@ import { fils, type Fils } from "@payroll/engine";
 import type { Explanation } from "../components/explain/types";
 import type { DemoData } from "../demo/data/types";
 import type { ProQuote } from "../demo/pro-state";
+import { PRODUCT_NAME } from "../brand";
 
 /**
  * The explain-why working for the PRO money figures (LEDGER 24df): the
@@ -52,7 +53,7 @@ const T = {
 
 const rule = (text: string): Explanation["rules"][number] =>
   ({ text, status: "convention", statusLabel: null,
-    citation: "MubinFlow, PRO case" });
+    citation: `${PRODUCT_NAME.en}, PRO case` });
 
 /** The quotation total: the fees added, nothing else. */
 export function quoteExplanation(d: DemoData, q: ProQuote, ref: string,

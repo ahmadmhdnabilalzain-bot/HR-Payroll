@@ -32,4 +32,4 @@ hand-off, payment and a signed-off invoice.
 Legacy PRO strings (case page, portal) are still English only; new
 strings have Arabic. Arabic is awaiting native review. The explain text
 in `proExplain.ts` is a local table. The sample payment account is
-fictional ('Zarqan Demo Bank').
+fictional ('Sample Commercial A').

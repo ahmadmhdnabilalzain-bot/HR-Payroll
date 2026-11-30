@@ -59,7 +59,7 @@ export function handoffOf(d: DemoData, s: DemoState, c: CaseView)
     actions.push({ type: "pay-supplier-add", by: me, on,
       fields: { name: c.case.pro.name, nameAr: "", trn: "", address: "" },
       acct: { acct: { iban: sampleIban(40 + s.payables.next.supplier),
-        bankName: "Zarqan Demo Bank" },
+        bankName: "Sample Commercial A" },
       reason: `Payment account of the PRO firm, for ${c.case.ref}` } });
   }
   const input: BillInput = { id: "", supplierId, number: c.case.ref,

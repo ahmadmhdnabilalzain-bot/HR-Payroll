@@ -92,7 +92,8 @@ export const EN = {
   "pay.bank.matched": "On the account statement on {day}.",
   "pay.bank.openCheck": "Open Statement check",
   "pay.bank.cheque": "A cheque matches by its number and the amount.",
-  "pay.err.cheque": "Enter the cheque number and attach its copy.",
+  "pay.err.cheque": "Enter the cheque number (4 or more characters) " +
+    "and attach its copy.",
   // The invoice and its match.
   "inv.title": "Invoice",
   "inv.link": "Second link, for the invoice",
@@ -231,7 +232,7 @@ export const AR: Record<WordKey, string> = {
   "pay.state": "الحالة في المدفوعات",
   "pay.acct.none": "لا يوجد حساب دفع للشركة بعد. أضفه في المدفوعات.",
   "pay.acct.waiting": "حساب الدفع للشركة بانتظار توقيع شخص ثانٍ.",
-  "pay.acct.ready": "حساب الدفع للشركة معتمد للاستخدام.",
+  "pay.acct.ready": "حساب الدفع للشركة سارٍ ومعمول به.",
   "pay.batch": "دفعة المدفوعات {ref}", "pay.openBatch": "افتح الدفعة",
   "pay.noBatch": "ليست في دفعة مدفوعات بعد.",
   "pay.how": "طريقة الدفع", "pay.transfer": "تحويل مصرفي",
@@ -250,7 +251,7 @@ export const AR: Record<WordKey, string> = {
   "pay.bank.matched": "ظهر في كشف الحساب بتاريخ {day}.",
   "pay.bank.openCheck": "افتح فحص الكشف",
   "pay.bank.cheque": "يُطابَق الشيك برقمه وبالمبلغ.",
-  "pay.err.cheque": "أدخل رقم الشيك وأرفق نسخته.",
+  "pay.err.cheque": "أدخل رقم الشيك (4 أحرف أو أكثر) وأرفق نسخته.",
   "inv.title": "الفاتورة",
   "inv.link": "الرابط الثاني للفاتورة",
   "inv.linkNote": "يشارك مندوب المعاملات الفاتورة هنا بعد إنجاز العمل. " +
