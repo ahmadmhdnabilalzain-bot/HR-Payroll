@@ -36,6 +36,8 @@ export * from "./payroll/gpssa";
 export * from "./payroll/deductions";
 export * from "./payroll/not-computed";
 export * from "./payroll/payslip";
+export * from "./payroll/misconduct-sick";
+export * from "./payroll/review-flags";
 export * from "./payroll/run-payslip";
 export * from "./payroll/preview";
 export * from "./payroll/elements";
