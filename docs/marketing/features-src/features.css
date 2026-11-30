@@ -1,4 +1,4 @@
-:root{--bg:#faf9f6;--tone:#f1efe9;--line:#dcd9d0;--line-strong:#85817a;--ink:#15140f;--ink-2:#46443c;--ink-3:#66635a}
+:root{--bg:#ffffff;--tone:#f1efe9;--line:#dcd9d0;--line-strong:#85817a;--ink:#15140f;--ink-2:#46443c;--ink-3:#66635a}
 @page{size:A4;margin:12mm 14mm 15mm 14mm}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:8.5pt;line-height:1.4;
@@ -23,3 +23,6 @@ h2{font-size:9.6pt;font-weight:600;letter-spacing:-.005em;margin:0 0 .6mm;paddin
 .f{margin:0 0 2.5mm;break-inside:avoid;color:var(--ink-2)}
 .f b{color:var(--ink);font-weight:600}
 .tag{display:inline-block;font-size:6pt;letter-spacing:.05em;text-transform:uppercase;font-weight:600;color:var(--ink-2);border:1px solid var(--line-strong);border-radius:2px;padding:0 1mm;margin:0 .6mm;vertical-align:.1mm;line-height:1.35;white-space:nowrap}
+
+h1,h2{text-wrap:balance}
+.f,.blurb,.lede{text-wrap:pretty}
