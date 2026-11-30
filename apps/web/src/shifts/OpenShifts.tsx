@@ -3,6 +3,7 @@ import type { DemoData } from "../demo/data/types";
 import { item } from "../demo/shifts-state";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
+import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import { Money } from "../ui/Money";
 import b from "../ui/button.module.css";
@@ -24,6 +25,7 @@ import {
   signOffClaimOps,
   signOffSwapOps,
 } from "./ops-decide";
+import { ChangeAsk, ChangeList } from "./ChangeUi";
 import { Frame } from "./parts";
 import type { Where } from "./route";
 import s from "./shifts.module.css";
@@ -199,6 +201,7 @@ function NewOpen(p: { where: Where }) {
 
 export function OpenShifts(p: { where: Where; scope: Scope }) {
   const { data: d, state } = useDemo();
+  const { t } = useLocale();
   const v = buildView(d, state.shifts);
   const sc = scopeOf(d, state);
   const opens = v.opens.filter((o) => o.branchId === p.where.branchId);
@@ -222,6 +225,14 @@ export function OpenShifts(p: { where: Where; scope: Scope }) {
         {swaps.length === 0 ? <p className={s.muted}>No swap requests.</p>
           : <ul className={s.list}>{swaps.map((w) => (
             <SwapCard key={w.id} w={w} scope={sc} />))}</ul>}
+      </section>
+      <section className={s.section} aria-labelledby="chg-h">
+        <h2 className={s.h2} id="chg-h">{t("rot.chgTitle")}</h2>
+        <p className={s.muted}>{t("rot.chgLede")}</p>
+        <ChangeList branchId={p.where.branchId} />
+        {sc.canPlan(p.where.branchId) && <ChangeAsk key={p.where.branchId}
+          people={d.shifts.people.filter((x) => x.branchId ===
+            p.where.branchId)} />}
       </section>
     </Frame>
   );
