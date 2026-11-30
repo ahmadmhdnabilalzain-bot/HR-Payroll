@@ -13,10 +13,12 @@
   "tests/pg-channels.integration.test.ts",
   "tests/pg-plan6.integration.test.ts",
   "tests/pg-plan7.integration.test.ts",
+  "tests/pg-pool-leak.integration.test.ts",
   "tests/pg.integration.test.ts",
   "tests/posting-pg.integration.test.ts",
   "tests/purge-bounds.integration.test.ts",
   "tests/r-minor-guards.test.ts",
   "tests/r6-pg.integration.test.ts",
-  "tests/throttle-pg.integration.test.ts"
+  "tests/throttle-pg.integration.test.ts",
+  "tests/throttle-purge-job-pg.integration.test.ts"
 ]
