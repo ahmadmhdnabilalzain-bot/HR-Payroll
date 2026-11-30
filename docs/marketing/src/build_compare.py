@@ -230,13 +230,13 @@ def main():
 </section>
 
 <section class="page" id="p2">
-  {top(f"MubinFlow has, they do not &middot; rows {len(R.LEAD) + 1} to {n2}")}
+  {top(f"Where MubinFlow differs &middot; rows {len(R.LEAD) + 1} to {n2}")}
   {t2}
   {foot(2)}
 </section>
 
 <section class="page" id="p3">
-  {top(f"MubinFlow has, they do not &middot; rows {n2 + 1} to {n3}")}
+  {top(f"Where MubinFlow differs &middot; rows {n2 + 1} to {n3}")}
   {t3}
   <h2 class="sec h3b">When the client says&hellip;</h2>
   <div class="obj">{says}</div>
