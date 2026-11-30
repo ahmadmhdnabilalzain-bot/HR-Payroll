@@ -74,7 +74,7 @@ export const GRANTS: readonly Grant[] = [
       // payables and Other payments (LEDGER 24bf).
       "pay.check", "otherpay.list", "hirepol.check", "leaveadv.list",
       "ledger.journals", "ledger.chart", "ledger.trial", "ledger.matrix",
-      "ledger.periods", "ledger.export",
+      "ledger.periods", "ledger.export", "accountant.workspace",
       "payables.suppliers", "payables.bills", "payables.payments",
       "payables.statement"],
     data: ["expense claims", "bank statement and its matches",
