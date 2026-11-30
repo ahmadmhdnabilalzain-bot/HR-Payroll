@@ -59,7 +59,7 @@ node scripts/remove-module.mjs sales,inventory --check
 | payroll | pay runs, payslips, salary files | hr |
 | finance | ledger, payables, reconciliation, ERP connect | none (core) |
 | sales | CRM and sales invoicing, one group | finance |
-| inventory | stock and its movements | none |
+| inventory | stock and its movements | Finance (stock imports the ledger) |
 | procurement | purchase orders, receipts, bills handoff | finance (payables) |
 
 Finance is core: nothing in the other groups is imported back by it,
