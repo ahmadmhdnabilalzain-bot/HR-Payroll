@@ -17,7 +17,9 @@ export function Verify(p: ViewProps) {
   const { state } = useDemo();
   const [screen, id] = p.rest;
   const granted = useGranted();
-  if (screen === "check") return <Check />;
+  if (screen === "check") {
+    return <Check {...(id === undefined ? {} : { code: id })} />;
+  }
   if (state.role !== "hr" && state.role !== "gm" && !granted) {
     return <Outside />;
   }
