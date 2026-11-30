@@ -98,3 +98,17 @@ plus build pair 1; then pairs, two at a time. Gate B findings to fix
 first: employee bell dead list items; Decisions heading focus after
 #/home/decisions; session-reminder spec timing after the 10 minute idle
 change.
+
+
+## NEW PLAN (owner, 30 Nov, later): one deploy after everything merges
+From 19:21 Dubai: build sessions run TWO AT A TIME in sequence (pairs 1 to
+7 above). After each pair: merge into claude/affectionate-carson-0qoxdu,
+fix shared-file conflicts, run lines, typecheck, unit tests and the
+shards the pair touched, then start the next pair. When all are merged:
+full release gate (gate sessions A, B, C and the full quick group), then
+ONE deploy to Render so the live link has everything combined. The old
+deadline (deploy by 11 pm to 12 am) is dropped. Whatever is still pending
+afterwards is built later (the owner or his other account). The film stays
+on hold until the owner says 'film go'. Merging build branches into the
+working branch is now allowed (the earlier freeze applied only to tonight's
+planned early deploy).
