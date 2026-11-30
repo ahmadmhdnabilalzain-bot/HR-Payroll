@@ -8,7 +8,7 @@ import { expect, test, type Page } from "@playwright/test";
  * With Group view off Messages is as it always was.
  */
 const roleAs = async (page: Page, name: string): Promise<void> => {
-  await page.locator("button[aria-haspopup=menu]").click();
+  await page.getByRole("button", { name: /Signed in as/ }).click();
   await page.getByRole("menuitemradio", { name }).click();
 };
 const GULF = "Zarqan Gulf Services LLC";
@@ -38,8 +38,7 @@ test("group view off: Messages has no group people", async ({ page }) => {
     .toBeVisible();
 });
 
-test("HR chats across entities; IT cannot start one", async ({ page },
-  info) => {
+test("HR chats across entities; IT cannot start one", async ({ page }) => {
   test.setTimeout(120_000);
   await page.goto("/");
   await groupOn(page);
@@ -77,9 +76,7 @@ test("HR chats across entities; IT cannot start one", async ({ page },
     .toBeVisible();
   await expect(page.getByRole("log").getByText(/^(Delivered|Sent)$/))
     .toBeVisible();
-  if (info.project.name === "phone") {
-    await page.getByRole("link", { name: "Messages" }).first().click();
-  }
+  await page.goto("/#/messages");
   await expect(page.getByRole("list", { name: "Conversations" })
     .getByText(GULF)).toBeVisible();
 

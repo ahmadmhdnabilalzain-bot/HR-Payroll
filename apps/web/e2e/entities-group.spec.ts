@@ -127,8 +127,7 @@ test("profile: save the calendar and letterhead", async ({ page }) => {
     .toContainText("Pune new centre");
   await page.getByRole("button", { name: "Save profile" }).click();
   await expect(page.getByText("Saved.")).toBeVisible();
-  await expect(page.getByText("Read-only view").or(
-    page.getByText("Nothing is made or sent"))).toBeVisible();
+  await expect(page.getByText("Nothing is made or sent")).toBeVisible();
   await go(page, "#/entities/profile/e-gulf");
   await go(page, "#/entities/profile/e-india");
   await expect(page.getByLabel("Pay day")).toHaveValue("25");

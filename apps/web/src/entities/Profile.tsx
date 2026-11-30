@@ -52,7 +52,7 @@ export function Profile(p: { id?: string | undefined }) {
       </dl>
       <Centres e={e} />
       <SalaryCard id={id} />
-      <ProfileForm key={`${id}:${state.entities.edits.length}`} e={e} />
+      <ProfileForm key={id} e={e} />
     </section>
   );
 }
