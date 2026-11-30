@@ -144,3 +144,97 @@ connected"; nobody is "paid" by the product; no authority is named; no price; no
 3. Captures for the remaining features; voice; the rest of the film.
 4. A cold viewer briefed as a busy bank owner marks where they would stop watching; each mark is fixed.
 5. The reels are redone only after the owner accepts this style.
+
+---
+
+# Directions received after the first look (30 Nov, 19:45 to 20:16 UTC), and how they are applied
+
+The owner saw the fast opening: **content fine; cuts now too quick; glitches when screens pass quickly. It must
+be smooth and realistic. Pick the middle, and vary the effects.** These directions replace sections 2, 3 and 6
+above where they differ.
+
+## A. Rules that now apply to every video
+
+| Subject | Rule | Check |
+|---|---|---|
+| Pace | Average shot 3.0 to 3.8 s. A shot carrying a screen holds its readable state at least 1.2 s after the move settles | Counted from the cut list |
+| Transitions | 12 to 20 frames, eased. Never a 4 to 6 frame snap onto a screen | Cut list names the transition and its length |
+| Variety | A palette of twelve transitions (section C). None used more than twice in a film; never the same type or direction twice running | Cut list column |
+| Glitches | Screens composited at 1080p or above; no popping or texture swap during a move | Frame-difference spike detector, `mpdecimate`, and a contact sheet of the frames around every cut |
+| Frame rate | 30. Footage is conformed from 24 with optical-flow interpolation at normal speed. It is **not** sped up (withdrawn: it changes how people move) | `ffprobe`; `mpdecimate` under 3 % |
+| Voice | Continuous from the first second to the last. No gap longer than 0.5 s without voice; no music-only beat. 140 to 150 words a minute | Script check on the word timings |
+| Footage | Matches the line being spoken: a payroll line over a payroll office, a contract line over a signing, with that module's screen in the scene. No generic scenery | Beat sheet column "footage subject" |
+| Copy | To `copy-standard.md`, with a cold copy review before render | Review record |
+| Opening words | No "Paid", no "On time". The slammed words become: Every month, a promise. Every name. Every figure. Before it is sent. | |
+| Data | No empty or thin screen. Captures only from routes marked scene-ready in `docs/sales/06-scene-ready-modules.md` (Deal Kit) | Capture log |
+| Motion | Per-object motion blur on fast moves; real in-app motion where it exists (drawers opening, counters, the sign-off chain stepping) | |
+| Music | The same theme, re-cut so cuts land on its beats | |
+| End | Every video ends on the new logo reveal (section F) | |
+
+## B. The main film is the bank's film, and covers every module a bank would use
+
+Length may grow to 3:00. One block per module, each with its main features on real screens, and the
+footage subject that goes with the line.
+
+| Block | Features to show | Footage subject | Screens |
+|---|---|---|---|
+| People and time | Records, contracts and documents, attendance and device punches, work from home, leave, overtime | A branch floor at opening time; a badge at a reader | Ready except attendance and work from home (to capture) |
+| Payroll | The run and the figure, what is missing, payroll checks, why this number, cash-flow cover, two-person sign-off, salary file, loans, payslips | The payroll office before payday; two people at one screen | Ready |
+| Leaving and discipline | Exit settlement, labour-rule reminders, warnings, leaver access review | A handover across a desk | Warnings waits for demo data |
+| Government and PRO | PRO transactions, the share portal, Emiratisation plan | Passport and papers on a desk (retake without a crest) | To capture; the optimiser page names a regulator, so only its plan figures are shown, as a label |
+| Hiring and talent | Requisition, pipeline, interview, offer, onboarding, objectives, learning, performance | An interview across a table | Ready |
+| Finance | Journals, trial balance, month-end, VAT workings, bank reconciliation, expense claims, payables, entities, audit trail | A finance desk with two monitors | Reconciliation, expense claims and entities wait for demo data |
+| Procurement | Requisition, sign-off chain by amount, order, receipt, three-way match | A delivery signed for at a branch | Waits for the purchase demo data |
+| Clients | Relationship pipeline, forecast, quotation and sign-off | A relationship manager with a client | Ready |
+| Customer service | Complaints and requests, SLA timers, escalation, internal service desk | A service desk, a headset | From `claude/build-helpdesk` once in the release line |
+| Contracts | Register, renewals and notice reminders, sign-off | A contract being signed | From `claude/build-contracts-pos` once in the release line |
+| Insight | Executive dashboard, variance, report builder, intelligence desk, assistant with "Rules used" | A boardroom, a wall display | Ready |
+| Control | Access by role, masked amounts, audit chain, Arabic and English | A door reader; a screen switching language | Ready |
+
+Footage that exists covers about half of these subjects. The rest is added to the single retake list in
+`footage-retakes.md` (section "Subjects by module").
+
+## C. Transition palette
+
+1 match cut on shape (paper to screen, monitor to plane) · 2 match cut on colour or light · 3 object-led wipe (a
+person or a door crosses frame) · 4 push through the screen into the next scene · 5 rack-focus dissolve · 6
+parallax slide (four directions) · 7 light sweep · 8 glass refraction · 9 scale-through · 10 split screen · 11
+number-to-number morph · 12 camera whip with motion blur · 13 masked reveal following a hand. Each cut in the
+cut list names one. Morph shots that the compositor cannot make convincingly are candidates for Higgsfield.
+
+## D. The six reels are general purpose (not bank-framed)
+
+For the company's Instagram, later Facebook and LinkedIn. 9:16, 60 s, 12 to 18 features each, same rules as
+section A. They may show stock, warehouse, point of sale, subscriptions, manufacturing, marketing, helpdesk and
+contracts where built and filled. Lists below are the starting lists to verify against the scene-ready file.
+
+| Reel | Features |
+|---|---|
+| 1 HR and Payroll | People records · attendance and device punches · work from home · leave and balances · overtime · payroll run and the pay answer · salary file · payroll checks · Emiratisation plan · PRO transactions and share portal · contracts and documents · exit settlement · warnings · loans and advances · payslips · entities |
+| 2 CRM and Sales | Leads · pipeline · forecast · quotations and sign-off · sales invoicing · follow-up reminders · customer timeline · targets · customer service: complaints and requests, SLA timers, escalation, satisfaction, internal service desk |
+| 3 Purchase and Inventory | Requisitions · sign-off chain · orders · receipts · three-way match · supplier bills · ageing · assets · stock locations, transfers, reorder · contracts: register, renewals and notice reminders, sign-off |
+| 4 Finance and Bookkeeping | Journals · trial balance · periods and month-end · VAT · bank reconciliation · expense claims to ledger · payables · entities · audit trail |
+| 5 Hiring and Talent | Requisitions · job posts · candidates · interviews · offers · onboarding · probation · learning · performance cycles · KPI |
+| 6 Insights and Reports | Dashboards · report builder · intelligence desk · ask your data · "Rules used" · access and masking · security |
+
+The first 20 to 30 s of reel 1 is sent early. Each reel has a caption in English and Arabic and five hashtags
+in `docs/marketing/video/posts/`.
+
+## E. New video: the platform overview
+
+60 to 90 s, 16:9 and 9:16. Opening line as the owner wrote it (see `copy-standard.md` section 4 for the note
+and the alternative). Then every scene-ready module in turn: the module's name as the headline, three to five
+short feature lines under it, its real screen behind. Fast and rhythmic; features are named, not explained.
+
+## F. Logo reveal
+
+A reusable sting of 4 to 6 s that ends every video, and a 1.5 s bug. 3D with real light and depth, ink, paper
+and grey with the one warm accent, sound designed to the frame (impact, rise, resolve), English and Arabic,
+16:9 and 9:16. Spelling from `src/brand.ts`. Three directions are shown as stills in `logo-reveal.md`, one is
+chosen with a critique, then rendered.
+
+## G. Order of work
+
+1. `copy-standard.md` (done) and the logo directions.
+2. Main film for the bank: a 30 to 45 s section in the new rhythm first, sent as soon as it passes the checks.
+3. Platform overview. 4. The six reels. Captures of thin screens wait for the scene-ready file.
