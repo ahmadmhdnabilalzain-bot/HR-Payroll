@@ -23,6 +23,7 @@ import {
 import { ReturnedLines } from "./ReturnedLines";
 import { Rules } from "./Rules";
 import { Summary } from "./Summary";
+import { Tie } from "./Tie";
 import { TwoColumn } from "./TwoColumn";
 import s from "./recon.module.css";
 
@@ -58,6 +59,7 @@ function Overview(p: { period: ReconPeriod }) {
           : <ReconDownloads period={p.period} />} />
       <Periods period={p.period} />
       <Summary period={p.period} />
+      <Tie period={p.period} />
       {p.period === CURRENT && <ReconLedger />}
       <LoadStep period={p.period} />
       <Exceptions period={p.period} />

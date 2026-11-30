@@ -9,21 +9,19 @@ const item = (page: Page) =>
 const go = (page: Page, hash: string) =>
   page.evaluate((h) => { location.hash = h; }, hash);
 
-test("give access, share, comment, extend and revoke", async ({
+test("the seeded accountant: share, comment, extend and revoke", async ({
   page }, info) => {
   test.skip(info.project.name === "phone", "role menu is an avatar");
   await page.goto("/");
   await go(page, "#/accountant");
   await expect(page.getByRole("heading", { level: 1,
     name: "Accountant workspace" })).toBeVisible();
-  await page.getByRole("button", { name: "Give access" }).click();
-  await page.getByRole("button", { name: "Fill from letter" }).click();
-  await page.getByLabel("Access ends").fill("");
-  await page.getByRole("button", { name: "Give access" }).last().click();
-  await expect(page.getByRole("alert")).toContainText("must end on a date");
-  await page.getByRole("button", { name: "Fill from letter" }).click();
-  await page.getByRole("button", { name: "Give access" }).last().click();
+  // The demo opens with access given on 1 October (G10 seed): one
+  // report shared, its one question answered and resolved.
   await expect(page.getByText("Active").first()).toBeVisible();
+  await expect(page.getByText("No accountant")).toHaveCount(0);
+  await expect(page.getByRole("list", { name: "Shared items" })
+    .getByRole("listitem")).toHaveCount(1);
 
   // The finance side shares a closed period and a journal.
   await page.getByRole("button", { name: "Share an item" }).click();
@@ -39,14 +37,15 @@ test("give access, share, comment, extend and revoke", async ({
   await item(page).selectOption({ index: 2 });
   await page.getByRole("button", { name: "Share", exact: true }).click();
   const shared = page.getByRole("list", { name: "Shared items" });
-  await expect(shared.getByRole("listitem")).toHaveCount(2);
+  await expect(shared.getByRole("listitem")).toHaveCount(3);
 
   // The accountant opens an item and comments; opens are logged.
   await page.getByRole("link", { name: "Open the accountant's view" })
     .click();
   await expect(page.getByText(/Read only, with comments/)).toBeVisible();
+  // The newest item: the seeded one's thread is already resolved.
   await page.getByRole("list", { name: "Shared items" })
-    .getByRole("button").first().click();
+    .getByRole("button").last().click();
   await expect(page.getByText(/Read only. You can comment/)).toBeVisible();
   await page.getByLabel("Your comment").fill("Please explain the total.");
   await page.getByRole("button", { name: "Add comment" }).click();
@@ -59,7 +58,7 @@ test("give access, share, comment, extend and revoke", async ({
   await go(page, "#/accountant");
   await expect(page.getByText("1 open").first()).toBeVisible();
   await page.getByRole("list", { name: "Shared items" })
-    .getByRole("link").first().click();
+    .getByRole("link").last().click();
   await page.getByLabel("Your reply").fill("It is the sum of the lines.");
   await page.getByRole("button", { name: "Reply" }).click();
   await page.getByRole("button", { name: "Mark resolved" }).click();
@@ -67,6 +66,7 @@ test("give access, share, comment, extend and revoke", async ({
   await go(page, "#/accountant");
   await page.getByRole("tab", { name: "View log" }).click();
   await expect(page.getByText("View 1").first()).toBeVisible();
+  await expect(page.getByText("View 2").first()).toBeVisible();
 
   // Extend, then revoke now: the accountant sees nothing.
   await page.getByRole("button", { name: "Extend" }).click();

@@ -56,8 +56,10 @@ describe("the Demo feed over the reconciliation's statement", () => {
 });
 
 describe("the feed log", () => {
-  it("starts empty and is added to, never changed", () => {
-    expect(FEED_INITIAL.bankFeed).toEqual({ pulls: [], refs: {} });
+  it("stores no read at the start (the seed is shown, not stored), and " +
+    "is added to, never changed", () => {
+    expect(FEED_INITIAL.bankFeed).toEqual({ pulls: [], refs: {},
+      seed: { period: "2026-09", by: "emp-028", on: "2026-09-30" } });
     const a = reduceFeed(INITIAL, act(["R1", "R2"], pull({ received: 2 })));
     expect(a.bankFeed.pulls).toHaveLength(1);
     expect(a.bankFeed.pulls[0]).toMatchObject({ seq: 1, added: 2 });

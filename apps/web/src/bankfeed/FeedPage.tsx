@@ -8,8 +8,13 @@ import b from "../ui/button.module.css";
 import { Drawer } from "../ui/Drawer";
 import { PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
-import { FEED_PERIOD, type FeedFigures, type FeedKey, type FeedPull }
-  from "./model";
+import {
+  FEED_PERIOD,
+  type BankFeedState,
+  type FeedFigures,
+  type FeedKey,
+  type FeedPull,
+} from "./model";
 import { useFeed } from "./useFeed";
 import { useSay, type Say, type WordKey } from "./words";
 import l from "../ledger/ledger.module.css";
@@ -85,11 +90,11 @@ function FeedCard(p: { f: FeedFigures; account: string;
   );
 }
 
-function Log() {
-  const { state, data } = useDemo();
+function Log(p: { log: BankFeedState }) {
+  const { data } = useDemo();
   const say = useSay();
   const { lang } = useLocale();
-  const rows = [...state.bankFeed.pulls].reverse();
+  const rows = [...p.log.pulls].reverse();
   return (
     <section className={l.card} aria-label={say("log")} data-static="">
       <h2 className={l.h2}>{say("log")}</h2>
@@ -151,7 +156,7 @@ export function FeedPage() {
         canRead={api.canRead}
         onRead={() => read("live")}
         onExplain={(fig) => setOpen({ feed: "live", fig })} />
-      <Log />
+      <Log log={api.log} />
       <p className={l.note}>{say("recon.note")}</p>
       <a className={s.link} href={periodHref(FEED_PERIOD)}>
         {say("open.recon")}</a>
