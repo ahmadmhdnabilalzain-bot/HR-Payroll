@@ -65,7 +65,7 @@ exactly what it was.
 - Months closed before the demo began have no close date, so lock breaches
   are not tested for them.
 - Arabic is Claude-authored, marked for native review.
-- blank-pages and no-dead-clicks walks: see the final note in LEDGER 24dm.
+- blank-pages: books routes pass; two empty-by-design lists (recurring, accountant payables) are in e2e/blank-allow.ts. The 50 other failures there (e.g. #/absence/person/emp-017) are on the base branch, not this task. no-dead-clicks not run.
 - Master-feature status notes: FIN-006, FIN-007, FIN-008, FIN-009, FIN-024,
   FIN-025: built (demo, browser store); backend arithmetic in the engine; the
   existing API ledger (integrity, month-end, manual) is reused, no new
