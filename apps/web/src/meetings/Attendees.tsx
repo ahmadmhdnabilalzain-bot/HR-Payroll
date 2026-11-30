@@ -5,8 +5,8 @@ import type { Meeting } from "./model";
 import s from "./page.module.css";
 import type { Page } from "./usePage";
 
-/** The invitee table: reply, proposed time and note. The organiser
- * (or HR) may move the meeting to a proposed time. */
+/** The invitee table: reply, proposed time and note. Only the
+ * organiser may move the meeting to a proposed time (HR may not). */
 export function Attendees(p: { o: Page; m: Meeting }) {
   const { o, m } = p;
   const { say } = o;

@@ -17,7 +17,8 @@ import { MEETINGS_INITIAL } from "../../src/meetings/model";
 const DAY: Work = { parts: [{ start: 480, end: 1020 }] };
 const facts = (o: Partial<Facts> = {}): Facts => ({
   meetings: MEETINGS_INITIAL.meetings.items,
-  holiday: () => null, onLeave: () => false, roster: () => null, ...o });
+  holiday: () => null, onLeave: () => false, roster: () => null,
+  canSee: () => true, ...o });
 
 describe("statusOf", () => {
   it("is free when nothing is in the way", () => {
@@ -99,5 +100,18 @@ describe("strip and findFree", () => {
     const f = facts({ holiday: (d) => d < "2026-11-09" ? "Break" : null });
     expect(findFree(f, ["emp-005"], "2026-10-27", 30)[0]?.date)
       .toBe("2026-11-09");
+  });
+});
+
+describe("busy title privacy", () => {
+  it("names the meeting only to someone who may read it", () => {
+    const seen = statusOf(facts(), "emp-017", "2026-10-27", "09:15", 30);
+    expect(seen.title).toBe("Weekly team stand-up");
+    const hidden = statusOf(facts({ canSee: () => false }), "emp-017",
+      "2026-10-27", "09:15", 30);
+    expect(hidden).toEqual({ kind: "busy" });
+    const none = statusOf(facts({ canSee: undefined }), "emp-017",
+      "2026-10-27", "09:15", 30);
+    expect(none).toEqual({ kind: "busy" });
   });
 });

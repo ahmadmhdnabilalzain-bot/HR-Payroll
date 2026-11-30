@@ -29,6 +29,9 @@ export interface Facts {
   holiday(day: string): string | null;
   onLeave(personId: string, day: string): boolean;
   roster(personId: string, day: string): Work;
+  /** May the viewer read this meeting? Only then is its title shown;
+   * without it a busy hour is a plain "Busy". */
+  canSee?(m: Meeting): boolean;
 }
 
 const WORKING: readonly Kind[] = ["free", "busy", "offShift"];
@@ -75,7 +78,8 @@ export function statusOf(f: Facts, id: string, day: string, time: string,
     attendees(m).includes(id) && overlaps(m.time, m.durationMin, time,
     durationMin));
   return hit === undefined ? { kind: "free" }
-    : { kind: "busy", title: hit.title };
+    : f.canSee?.(hit) === true ? { kind: "busy", title: hit.title }
+      : { kind: "busy" };
 }
 
 /** The hourly cells of a person's day, from DAY_FROM to DAY_TO. */

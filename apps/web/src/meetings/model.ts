@@ -194,14 +194,26 @@ export function overlaps(aTime: string, aMin: number, bTime: string,
   return a < b + bMin && b < a + aMin;
 }
 
+/** Why a day and start time are refused for a meeting of that length:
+ * "date" (not a day, or before today), "time" (outside the day's hours
+ * or an end past midnight), or null. */
+export function whyNotSlot(date: string, time: string, durationMin: number,
+  today: string): "date" | "time" | null {
+  if (!isIsoDay(date) || date < today) return "date";
+  const at = minutesOf(time);
+  if (at === null || time < DAY_FROM || time > DAY_TO ||
+    at + durationMin > 24 * 60) return "time";
+  return null;
+}
+
 /** Why a meeting input is refused (a stable code), or null. */
 export function whyNotMeeting(i: MeetingInput, today: string): string | null {
   const title = i.title.trim();
   if (title.length < 3 || title.length > MAX_TITLE) return "title";
   if (i.agenda.length > MAX_AGENDA) return "agenda";
-  if (!isIsoDay(i.date) || i.date < today) return "date";
-  const at = minutesOf(i.time);
-  if (at === null || i.time < DAY_FROM || i.time > DAY_TO) return "time";
+  const slot = DURATIONS.includes(i.durationMin)
+    ? whyNotSlot(i.date, i.time, i.durationMin, today) : null;
+  if (slot !== null) return slot;
   if (!DURATIONS.includes(i.durationMin)) return "duration";
   if (!REMINDERS.includes(i.remindMin)) return "reminder";
   if (!REPEATS.includes(i.repeat)) return "repeat";

@@ -14,7 +14,9 @@ import { useState } from "react";
 
 /** The words for a status ("Busy: Payroll cut-off review"). */
 export const statusWords = (say: Say, st: Status): string =>
-  say(`form.st.${st.kind}`, { title: st.title ?? "", name: st.name ?? "" });
+  st.kind === "busy" && st.title === undefined ? say("form.st.busyPlain")
+    : say(`form.st.${st.kind}`,
+      { title: st.title ?? "", name: st.name ?? "" });
 
 /** A plain warning for each person who is not working the picked day. */
 export function Warnings(p: { say: Say; facts: Facts; ids: string[];

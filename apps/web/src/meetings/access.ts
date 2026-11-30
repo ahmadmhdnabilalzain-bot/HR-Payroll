@@ -1,6 +1,8 @@
 import type { DemoData } from "../demo/data/types";
 import type { DemoState } from "../demo/state";
 import { personFor } from "../demo/time-off";
+import { ctxOf } from "../intel/ops/source";
+import { mayBrief } from "../intel/ops/oneone";
 import { isIn, type Meeting } from "./model";
 
 /**
@@ -26,3 +28,8 @@ export const mayRead = (s: Session, me: string, m: Meeting): boolean =>
 /** The organiser and HR work the notes, minutes and cancellation. */
 export const mayWork = (s: Session, me: string, m: Meeting): boolean =>
   !s.readOnly && (m.organiserId === me || s.role === "hr");
+
+/** May this viewer open the one-to-one brief of that person? The rule
+ * is the brief's own (their line manager), so no link leads to a wall. */
+export const mayOpenBrief = (d: DemoData, s: DemoState,
+  personId: string): boolean => mayBrief(ctxOf(d, s, null), personId);

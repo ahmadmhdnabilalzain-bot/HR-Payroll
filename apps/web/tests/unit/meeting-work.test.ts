@@ -44,7 +44,7 @@ describe("meeting notes and tasks", () => {
   });
   it("an answered invite stops the invite and the to-do", () => {
     const s = as(reduceMeetings(made, { type: "meeting-reply", id,
-      personId: emp, reply: "accepted", proposal: null, note: "",
+      personId: emp, by: emp, reply: "accepted", proposal: null, note: "",
       on: `${asOf}T09:00` }), "employee");
     expect(meetingTasks(d, s)).toEqual([]);
     expect(meetingNotes(d, s).some((n) => n.id.startsWith("mt-inv")))
@@ -52,7 +52,7 @@ describe("meeting notes and tasks", () => {
   });
   it("the organiser hears each reply", () => {
     const s = reduceMeetings(made, { type: "meeting-reply", id,
-      personId: emp, reply: "declined", proposal: null, note: "",
+      personId: emp, by: emp, reply: "declined", proposal: null, note: "",
       on: `${asOf}T09:00` });
     const n = meetingNotes(d, as(s, "manager"))
       .filter((x) => x.id.startsWith("mt-rep"));

@@ -2,6 +2,7 @@ import {
   MAX_NOTES,
   idOf,
   whyNotMeeting,
+  whyNotSlot,
   type Meeting,
   type MeetingInput,
   type MeetingsSlice,
@@ -19,10 +20,11 @@ import {
  */
 export type MeetingAction =
   | { type: "meeting-create"; input: MeetingInput; by: string; on: string }
-  | { type: "meeting-reply"; id: string; personId: string;
+  | { type: "meeting-reply"; id: string; personId: string; by: string;
     reply: Exclude<Reply, "pending">; proposal: Proposal | null;
     note: string; on: string }
-  | { type: "meeting-reply-undo"; id: string; personId: string }
+  | { type: "meeting-reply-undo"; id: string; personId: string;
+    by: string }
   | { type: "meeting-take-time"; id: string; personId: string;
     by: string; on: string }
   | { type: "meeting-cancel"; id: string; by: string; on: string }
@@ -82,14 +84,17 @@ export function reduceMeetings<S extends Host>(s: S, a: MeetingAction): S {
   switch (a.type) {
     case "meeting-reply": {
       const who = m.invitees.find((x) => x.personId === a.personId);
-      if (who === undefined) return s;
-      if (a.reply === "proposed" && a.proposal === null) return s;
+      if (who === undefined || a.by !== a.personId) return s;
+      if (a.reply === "proposed" && (a.proposal === null ||
+        whyNotSlot(a.proposal.date, a.proposal.time, m.durationMin,
+          a.on.slice(0, 10)) !== null)) return s;
       return put(s, swap(items, a.id, (x) => ({ ...x,
         invitees: x.invitees.map((i) => i.personId !== a.personId ? i
           : { ...i, reply: a.reply, on: a.on, note: clean(a.note, 300),
             proposal: a.reply === "proposed" ? a.proposal : null }) })));
     }
     case "meeting-reply-undo":
+      if (a.by !== a.personId) return s;
       return put(s, swap(items, a.id, (x) => ({ ...x,
         invitees: x.invitees.map((i) => i.personId !== a.personId ? i
           : { ...i, reply: "pending", on: null, proposal: null,
@@ -98,6 +103,8 @@ export function reduceMeetings<S extends Host>(s: S, a: MeetingAction): S {
       const who = m.invitees.find((x) => x.personId === a.personId);
       if (who?.proposal == null || a.by !== m.organiserId) return s;
       const to = who.proposal;
+      if (whyNotSlot(to.date, to.time, m.durationMin,
+        a.on.slice(0, 10)) !== null) return s;
       return put(s, swap(items, a.id, (x) => ({ ...x, date: to.date,
         time: to.time, invitees: x.invitees.map((i) =>
           i.personId === a.personId ? { ...i, reply: "accepted",

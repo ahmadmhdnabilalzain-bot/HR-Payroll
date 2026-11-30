@@ -79,8 +79,9 @@ export function MeetingPage(p: { id: string }) {
         {m.agenda === "" ? <p className={s.muted}>{say("page.noAgenda")}</p>
           : <p className={s.agenda}>{m.agenda}</p>}
       </Part>
-      {oneOne && <p><a href={hrefOf("intel", "one-on-one", other)}>
-        {say("page.brief")}</a></p>}
+      {oneOne && o.mayBrief(other) && (
+        <p><a href={hrefOf("intel", "one-on-one", other)}>
+          {say("page.brief")}</a></p>)}
       <Part id="mt-who" title={say("core.invitees")}>
         <Attendees o={o} m={m} />
       </Part>

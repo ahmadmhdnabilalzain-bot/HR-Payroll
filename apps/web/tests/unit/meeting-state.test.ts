@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { meetingsWeek } from "../../src/desk/week/model";
 import { meetingAudit } from "../../src/meetings/audit";
+import { feedEntries } from "../../src/meetings/feed";
 import {
   MEETINGS_INITIAL,
   idOf,
@@ -64,14 +66,14 @@ describe("replies and time", () => {
   const reply = (s: Host, who: string, reply: "accepted" | "declined" |
     "proposed", proposal = null as { date: string; time: string } | null):
     Host => reduceMeetings(s, { type: "meeting-reply", id: NEW,
-    personId: who, reply, proposal, note: "ok", on: ON });
+    personId: who, by: who, reply, proposal, note: "ok", on: ON });
   it("accepts, declines and takes the reply back", () => {
     let s = reply(made(), "emp-017", "accepted");
     expect(find(s, NEW).invitees[0]?.reply).toBe("accepted");
     s = reply(s, "emp-017", "declined");
     expect(find(s, NEW).invitees[0]?.reply).toBe("declined");
     s = reduceMeetings(s, { type: "meeting-reply-undo", id: NEW,
-      personId: "emp-017" });
+      personId: "emp-017", by: "emp-017" });
     expect(find(s, NEW).invitees[0]?.reply).toBe("pending");
   });
   it("needs a proposal to propose, and only an invitee replies", () => {
@@ -92,6 +94,39 @@ describe("replies and time", () => {
   });
 });
 
+describe("replies are the invitee's own", () => {
+  const s0 = create(host());
+  it("refuses a reply or an undo made by someone else", () => {
+    expect(reduceMeetings(s0, { type: "meeting-reply", id: NEW,
+      personId: "emp-017", by: "emp-016", reply: "declined",
+      proposal: null, note: "", on: ON })).toBe(s0);
+    const s = reduceMeetings(s0, { type: "meeting-reply", id: NEW,
+      personId: "emp-017", by: "emp-017", reply: "accepted",
+      proposal: null, note: "", on: ON });
+    expect(reduceMeetings(s, { type: "meeting-reply-undo", id: NEW,
+      personId: "emp-017", by: "emp-001" })).toBe(s);
+  });
+  const propose = (date: string, time: string, on = ON): Host =>
+    reduceMeetings(s0, { type: "meeting-reply", id: NEW,
+      personId: "emp-017", by: "emp-017", reply: "proposed",
+      proposal: { date, time }, note: "", on });
+  it("refuses a proposal in the past, out of hours or past midnight",
+    () => {
+      expect(propose("2026-10-26", "10:00")).toBe(s0);
+      expect(propose("2026-10-30", "06:30")).toBe(s0);
+      expect(propose("2026-10-30", "19:30")).toBe(s0);
+      expect(propose("2026-10-30", "xx")).toBe(s0);
+      expect(propose("2026-10-30", "15:00")).not.toBe(s0);
+      expect(propose("2026-10-27", "15:00")).not.toBe(s0);
+    });
+  it("will not move the meeting to a proposal that is now past", () => {
+    const s = propose("2026-10-28", "15:00");
+    const late = "2026-10-29T09:00";
+    expect(reduceMeetings(s, { type: "meeting-take-time", id: NEW,
+      personId: "emp-017", by: "emp-016", on: late })).toBe(s);
+  });
+});
+
 describe("cancel, minutes and tasks", () => {
   const made = (): Host => create(host());
   const cancel = (s: Host, by: string): Host => reduceMeetings(s,
@@ -107,8 +142,8 @@ describe("cancel, minutes and tasks", () => {
   it("a cancelled meeting takes no more changes", () => {
     const s = cancel(made(), "emp-016");
     expect(reduceMeetings(s, { type: "meeting-reply", id: NEW,
-      personId: "emp-017", reply: "accepted", proposal: null, note: "",
-      on: ON })).toBe(s);
+      personId: "emp-017", by: "emp-017", reply: "accepted",
+      proposal: null, note: "", on: ON })).toBe(s);
   });
   it("saves minutes, then edits, accepts, skips and undoes a task", () => {
     const run = (s: Host, a: MeetingAction): Host => reduceMeetings(s, a);
@@ -181,5 +216,23 @@ describe("audit and determinism", () => {
   });
   it("the same actions give the same state", () => {
     expect(create(host())).toEqual(create(host()));
+  });
+});
+
+describe("calendar and week leave out a declined meeting", () => {
+  it("keeps the organiser, drops an invitee who declined", () => {
+    const m = find(create(host()), NEW);
+    const items = [{ ...m, invitees: m.invitees.map((i) =>
+      i.personId === "emp-017" ? { ...i, reply: "declined" as const }
+        : i) }];
+    const month = m.date.slice(0, 7);
+    const at = (me: string) => feedEntries(items, me, month, "en").length;
+    expect(at("emp-016")).toBe(1);
+    expect(at("emp-017")).toBe(0);
+    expect(at("emp-018")).toBe(1);
+    const monday = "2026-10-26";
+    const wk = (me: string) => meetingsWeek(items, me, monday).days.length;
+    expect(wk("emp-016")).toBe(1);
+    expect(wk("emp-017")).toBe(0);
   });
 });

@@ -2,7 +2,7 @@ import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { meOf, stampNow } from "../payrun/flow/view";
-import { mayRead, mayWork } from "./access";
+import { mayOpenBrief, mayRead, mayWork } from "./access";
 import type { Meeting } from "./model";
 import type { MeetingAction } from "./state";
 import { useWords } from "./words";
@@ -22,6 +22,7 @@ export function usePage() {
     day: (iso: string): string => formatDate(iso.slice(0, 10), lang),
     mayRead: (m: Meeting): boolean => mayRead(state, me, m),
     mayWork: (m: Meeting): boolean => mayWork(state, me, m),
+    mayBrief: (id: string): boolean => mayOpenBrief(data, state, id),
   };
 }
 

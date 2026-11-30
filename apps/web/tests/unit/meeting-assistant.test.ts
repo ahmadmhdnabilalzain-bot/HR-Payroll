@@ -98,6 +98,12 @@ describe("rule due-date", () => {
     expect(due("due 3rd Nov 2027")).toBe("2027-11-03");
     expect(due("by Nov 3")).toBe("2026-11-03");
   });
+  it("a day without a year that has passed means next year", () => {
+    expect(due("by 3 Oct")).toBe("2027-10-03");
+    expect(due("by Oct 3")).toBe("2027-10-03");
+    expect(due("by 27 Oct")).toBe("2026-10-27");
+    expect(due("by 3 Oct 2026")).toBe("2026-10-03");
+  });
   it("reads weekdays strictly after today", () => {
     expect(due("by Sunday")).toBe("2026-11-01");
     expect(due("on next Sunday")).toBe("2026-11-01");
@@ -115,9 +121,9 @@ describe("rule due-date", () => {
       today: "2026-10-31", people });
     expect(r.tasks[0]!.due).toBe("2026-11-06");
   });
-  it("keeps a past date as written", () => {
+  it("keeps a past date as written when it has a year", () => {
     expect(due("by 2026-10-01")).toBe("2026-10-01");
-    expect(due("by 3 Jan")).toBe("2026-01-03");
+    expect(due("by 3 Jan")).toBe("2027-01-03");
   });
   it("leaves due null with no date or no real date", () => {
     expect(due("")).toBeNull();

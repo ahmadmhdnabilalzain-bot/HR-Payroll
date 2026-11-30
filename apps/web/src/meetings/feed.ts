@@ -1,5 +1,5 @@
 import { hrefOf } from "../demo/route";
-import { meetingsOn, type Meeting } from "./model";
+import { attendees, meetingsOn, type Meeting } from "./model";
 import { sayIn } from "./words";
 
 export interface FeedEntry { day: string; label: string; href: string }
@@ -13,7 +13,8 @@ export function feedEntries(items: readonly Meeting[], me: string,
     `${month}-${String(i + 1).padStart(2, "0")}`)
     .filter((d) => !Number.isNaN(Date.parse(d)) &&
       d.slice(0, 7) === month);
-  return days.flatMap((day) => meetingsOn(items, me, day).map((m) => ({
+  return days.flatMap((day) => meetingsOn(items, me, day)
+    .filter((m) => attendees(m).includes(me)).map((m) => ({
     day, href: hrefOf("meetings", m.id),
     label: `${say("today.feed", { title: m.title })}, ${m.time}` })));
 }

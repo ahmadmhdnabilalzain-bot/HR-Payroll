@@ -5,7 +5,7 @@ import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { meOf, stampNow } from "../payrun/flow/view";
 import { buildView } from "../shifts/model";
-import { maySchedule, seesAll } from "./access";
+import { maySchedule, mayOpenBrief, mayRead, seesAll } from "./access";
 import type { Facts } from "./availability";
 import { useWords } from "./words";
 
@@ -22,6 +22,7 @@ export function useMeetings() {
       r.state === "booked" || r.state === "waiting");
     return {
       meetings: state.meetings.items,
+      canSee: (m) => mayRead(state, me, m),
       holiday: (day) => data.people.holidayOn(day),
       onLeave: (id, day) => leave.some((r) => r.employeeId === id &&
         r.startDate <= day && day <= r.endDate),
@@ -33,11 +34,12 @@ export function useMeetings() {
           ? hours.get(c.shiftId) ?? [] : [] };
       },
     };
-  }, [data, state]);
+  }, [data, state, me]);
   return {
     data, state, dispatch, lang, say, me, facts,
     all: seesAll(state),
     may: maySchedule(state),
+    mayBrief: (id: string): boolean => mayOpenBrief(data, state, id),
     stamp: (): string => stampNow(data),
     /** A person's name in the page's language. */
     person: (id: string): string => data.people.person(id)?.name[lang] ??

@@ -64,14 +64,21 @@ function relative(rel: string, today: string): string {
   return addDays(today, 1);
 }
 
+/** A day written without a year: this year, or next if already past. */
+function noYear(year: number, m: number, d: number,
+  today: string): string | null {
+  const iso = makeDay(year, m, d);
+  return iso !== null && iso < today ? makeDay(year + 1, m, d) : iso;
+}
+
 function resolve(g: Record<string, string | undefined>,
   today: string): string | null {
   const year = Number(today.slice(0, 4));
   if (g.iso) return makeDay(Number(g.iso.slice(0, 4)),
     Number(g.iso.slice(5, 7)), Number(g.iso.slice(8, 10)));
-  if (g.m) return makeDay(g.y ? Number(g.y) : year, monthNo(g.m),
-    Number(g.d));
-  if (g.m2) return makeDay(year, monthNo(g.m2), Number(g.d2));
+  if (g.m) return g.y ? makeDay(Number(g.y), monthNo(g.m), Number(g.d))
+    : noYear(year, monthNo(g.m), Number(g.d), today);
+  if (g.m2) return noYear(year, monthNo(g.m2), Number(g.d2), today);
   if (g.rel) return relative(g.rel, today);
   const w = g.wd!.toLowerCase();
   const n = w in AR_DAYS ? AR_DAYS[w]! : EN_DAYS.indexOf(w);

@@ -43,7 +43,7 @@ export function MeetingForm(p: { withId?: string | undefined;
   if (!o.may) return <Outside />;
   const set = (x: Partial<MeetingInput>): void => setV({ ...v, ...x });
   const one = v.inviteeIds.length === 1;
-  const input = { ...v, oneOne: v.oneOne && one };
+  const input = { ...v, link: v.link.trim(), oneOne: v.oneOne && one };
   const send = (): void => {
     const why = whyNotMeeting(input, today);
     if (why !== null) {
@@ -76,8 +76,9 @@ export function MeetingForm(p: { withId?: string | undefined;
                 onChange={(e) => set({ oneOne: e.target.checked })} />
               {say("form.f.oneOne")}</label>
             <p className={s.muted}>{say("form.oneOneHint")}{" "}
-              <a href={briefHref(v.inviteeIds[0] ?? "")}>
-                {say("form.brief")}</a></p>
+              {o.mayBrief(v.inviteeIds[0] ?? "") && (
+                <a href={briefHref(v.inviteeIds[0] ?? "")}>
+                  {say("form.brief")}</a>)}</p>
           </div>)}
         <SlotPicker say={say} today={today} value={v}
           onChange={(x) => set(x)} />

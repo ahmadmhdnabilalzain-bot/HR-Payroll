@@ -1,7 +1,7 @@
 import { useState } from "react";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { isIsoDay, minutesOf, type Meeting } from "./model";
+import { minutesOf, whyNotSlot, type Meeting } from "./model";
 import { Part, Pill } from "./pageParts";
 import s from "./page.module.css";
 import type { Page } from "./usePage";
@@ -18,10 +18,9 @@ export function ReplyPanel(p: { o: Page; m: Meeting }) {
   const [time, setTime] = useState(m.time);
   const [note, setNote] = useState("");
   if (mine === undefined || m.cancelled !== null) return null;
-  const badDate = !isIsoDay(date) || date < o.today;
-  const badTime = minutesOf(time) === null;
+  const refusal = whyNotSlot(date, time, m.durationMin, o.today);
   const send = (reply: "accepted" | "declined" | "proposed"): void => {
-    o.act({ type: "meeting-reply", id: m.id, personId: o.me, reply,
+    o.act({ type: "meeting-reply", id: m.id, personId: o.me, by: o.me, reply,
       proposal: reply === "proposed" ? { date, time } : null,
       note: reply === "accepted" ? "" : note, on: o.stamp() });
     toast.show(say(`reply.toast.${reply}`));
@@ -44,7 +43,7 @@ export function ReplyPanel(p: { o: Page; m: Meeting }) {
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => {
               o.act({ type: "meeting-reply-undo", id: m.id,
-                personId: o.me });
+                personId: o.me, by: o.me });
               toast.show(say("reply.toast.undone"));
             }}>{say("reply.undo")}</button>)}
       </div>
@@ -61,11 +60,13 @@ export function ReplyPanel(p: { o: Page; m: Meeting }) {
           <label className={s.field}>{say("reply.note")}
             <input value={note} maxLength={300}
               onChange={(e) => setNote(e.target.value)} /></label>
-          {badDate && <p className={s.error}>{say("reply.badDate")}</p>}
-          {badTime && <p className={s.error}>{say("reply.badTime")}</p>}
+          {refusal !== null && <p className={s.error} role="alert">
+            {say(refusal === "date" ? "reply.badDate"
+              : minutesOf(time) === null ? "reply.badTime"
+                : "reply.badHours")}</p>}
           <div className={s.actions}>
             <button type="button" className={`${b.btn} ${b.primary}`}
-              disabled={badDate || badTime}
+              disabled={refusal !== null}
               onClick={() => send("proposed")}>{say("reply.send")}</button>
           </div>
         </div>)}

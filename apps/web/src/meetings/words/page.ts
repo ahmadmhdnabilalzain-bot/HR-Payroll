@@ -36,6 +36,8 @@ export const EN: Record<string, string> = {
   "reply.send": "Send the proposed time",
   "reply.badDate": "Choose a date that is not in the past.",
   "reply.badTime": "Choose a time, such as 10:00.",
+  "reply.badHours": "Choose a start between 07:00 and 19:00 that ends " +
+    "before midnight.",
   "reply.toast.accepted": "Accepted. The organiser can see your reply.",
   "reply.toast.declined": "Declined. The organiser can see your reply.",
   "reply.toast.proposed": "Your proposed time was sent to the organiser.",
@@ -118,6 +120,7 @@ export const AR: Record<string, string> = {
   "reply.send": "أرسل الوقت المقترح",
   "reply.badDate": "اختر تاريخاً ليس في الماضي.",
   "reply.badTime": "اختر وقتاً مثل 10:00.",
+  "reply.badHours": "اختر بداية بين 07:00 و19:00 تنتهي قبل منتصف الليل.",
   "reply.toast.accepted": "تم القبول. يرى المنظّم ردّك.",
   "reply.toast.declined": "تم الرفض. يرى المنظّم ردّك.",
   "reply.toast.proposed": "أُرسل الوقت المقترح إلى المنظّم.",
