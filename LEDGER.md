@@ -5927,3 +5927,7 @@ days, with several accounts).
   shader-skills, 3dviz-pro-max, open-3d-skills (plugins); marketplace
   mcp-for-blender added. The setup script is .claude-setup/claude-setup.sh
   (packs: core, coding, security, design, motion, 3d, media, tools...).
+
+## 24dj. UI home built (30 Nov 2026)
+Today board for every role, People on the ledger list, row motion, four
+themes with a contrast check. See docs/verification/ui-home-2026-11-30.md.

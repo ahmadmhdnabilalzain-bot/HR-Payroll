@@ -7,6 +7,7 @@
 1 person, payment account
 12 within 60 days
 14
+18 documents expiring, 3 government cases, 7 anomaly checks
 19,669.06
 2
 2 bank details are missing. Pay is held until they are fixed.
@@ -14,6 +15,7 @@
 22,141.93
 25,300.00
 27 Oct
+28
 28 Oct
 29 at work today
 29 ready
@@ -43,6 +45,7 @@ AED 951,941.67
 AED 953,400.00
 AS
 All 7 priorities
+All 8
 All pages
 All priorities and the rest of Home
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
@@ -54,24 +57,33 @@ Ayesha Siddiqui
 Bank account number has a typo
 Bank details missing
 Check
-Coming up
 Crew overtime for 3 people, 3 November
+D
 Decide
 Documents expiring, 30 days
 Done
-Emirates ID expires soon
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fatima Al Ketbi, Corporate banking
 File
 Fix
 Fix 2
 Fold the rail
+From staff records and the October pay run, as of 27 Oct
+From the October pay run checks, checked 27 Oct
+From the October pay run, as of 27 Oct
+From the decisions inbox, as of 27 Oct
+From the pay calendar, leave and documents, as of 27 Oct
+HR is handling
 Held out
 Held pay
 Hessa Al Mheiri, Compliance
 Hide amounts
 Home
+How this is worked out: Documents expiring, 30 days
+How this is worked out: HR is handling
+How this is worked out: Held out of the salary file
 How this is worked out: Net pay, whole run
+How this is worked out: People paid this month
 In the salary file
 Inbox
 JW
@@ -92,7 +104,6 @@ Later
 Left
 Loan deduction
 Loan deduction capped
-Majid Al Ketbi
 MubinFlow demo: fictional data
 Net pay excludes pension for the 14 UAE nationals; to be set up once the fund is confirmed
 Net pay to 31 people
@@ -108,13 +119,12 @@ Overtime above the daily limit
 Paid
 Pay
 Pay day
+Pay day mode
 People
 People on payroll
 Priya Nair
 Rashid Al Falasi, 27 Oct
 Reports
-Requests open
-Residence visa expires soon
 Review
 Search people and actions
 Sep
@@ -132,8 +142,10 @@ Step 2 of 5
 Taxi and parking, client visits
 This pay stays held until the accounts are fixed.
 Today
+Today's digest
 Tuesday, 27 October · Zarqan Demo Bank
 Waiting for a decision
+What stops pay comes first.
 Why this number
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -189,6 +201,7 @@ Why this number
 [title] Open another page
 [title] Search people and actions
 down
+in 3 days
 net against September
 pays on 30 Oct
 up
@@ -12722,16 +12735,47 @@ Threads on your items
 العربية
 ⌘K
 ## #/people
+, Associate
+, Entry
+, Executive
 , General manager
-/
+, Head of division
+, Manager
+, Officer
+, Senior manager
+, Senior officer
+, Senior specialist
+, Specialist
+0
+1
+10B
 14
 14 Apr 2023
+1A
+1B
 2
 22½ days
+2A
+2C
 31
+3A
+3C
 4
 41,150.00
+4B
+4C
+5A
+5B
+5C
+6A
 7
+7A
+7B
+7C
+8A
+8B
+8C
+9B
 ?
 AED
 AED 41,150.00
@@ -12739,7 +12783,7 @@ AM
 AS
 Active
 Aisha Al Marri
-All 31
+All
 All pages
 Annual leave
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
@@ -12748,6 +12792,8 @@ Ask a question about your records
 Ask, search or run a command
 Ayesha Siddiqui
 Branch
+Comfortable
+Compact
 Company grades
 Compliance
 Corporate banking
@@ -12766,7 +12812,9 @@ Finance
 Fold the rail
 GW
 Grace Wanjiru
+Grade
 Group staff
+H opens the history of this record.
 HD
 HM
 Hamdan Al Dhaheri
@@ -12782,7 +12830,7 @@ JW
 JZ
 James Whitfield
 Joined
-Joining 0
+Joining
 Jose Reyes
 Juma Al Zaabi
 KI
@@ -12794,7 +12842,7 @@ Khalid Al Nuaimi
 LH
 LK
 Latifa Al Hammadi
-Leavers 1
+Leavers
 Lina Khoury
 MK
 MS
@@ -12805,13 +12853,14 @@ Moza Al Kaabi
 MubinFlow demo: fictional data
 NP
 NS
-Needs action 7
+Needs action
 Needs attention
 Next pay
 Nimal Perera
 Noora Al Shamsi
 OF
 Omar Farouk
+Open
 Open full record
 Operations
 Org chart
@@ -12819,7 +12868,6 @@ Overview
 PN
 Pay
 People
-People31
 Positions
 Priya Nair
 RF
@@ -12850,6 +12898,7 @@ Youssef Adel
 ZB-0013
 [aria-label] 14 waiting
 [aria-label] 2 waiting
+[aria-label] 31 people
 [aria-label] 31 waiting
 [aria-label] 4 waiting
 [aria-label] 7 waiting
@@ -12864,7 +12913,6 @@ ZB-0013
 [aria-label] History of this record
 [aria-label] In this group
 [aria-label] Loading
-[aria-label] Location
 [aria-label] Messages
 [aria-label] MubinFlow
 [aria-label] Name, role or staff number
@@ -12873,6 +12921,7 @@ ZB-0013
 [aria-label] Open pages
 [aria-label] People
 [aria-label] Record
+[aria-label] Row density
 [aria-label] Saved views
 [aria-label] Sections
 [aria-label] العربية - Switch to Arabic (right to left)
@@ -12887,13 +12936,35 @@ ZB-0013
 [title] Display and language
 [title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Fold the rail
+[title] Grade 10B, Executive
+[title] Grade 1A, Entry
+[title] Grade 1B, Entry
+[title] Grade 2A, Associate
+[title] Grade 2C, Associate
+[title] Grade 3A, Officer
+[title] Grade 3C, Officer
+[title] Grade 4B, Senior officer
+[title] Grade 4C, Senior officer
+[title] Grade 5A, Specialist
+[title] Grade 5B, Specialist
+[title] Grade 5C, Specialist
+[title] Grade 6A, Senior specialist
+[title] Grade 7A, Manager
+[title] Grade 7B, Manager
+[title] Grade 7C, Manager
+[title] Grade 8A, Senior manager
+[title] Grade 8B, Senior manager
+[title] Grade 8C, Senior manager
+[title] Grade 9B, Head of division
 [title] Hide amounts
+[title] History of this record
 [title] Messages
 [title] Notifications, 14 unread
 [title] Open another page
 [title] Search people and actions
 aisha.al.marri@zarqan-demo.test
 العربية
+↵
 ⌘K
 ## #/people/papers/expiring
 , General manager
