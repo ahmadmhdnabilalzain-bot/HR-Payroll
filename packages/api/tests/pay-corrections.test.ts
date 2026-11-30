@@ -24,6 +24,7 @@ import { call, makeApp } from "./helpers/test-app";
 type Ctx = Awaited<ReturnType<typeof makeApp>>;
 const WPS = { employerId: "0000000123456", bankRoutingCode: "802420101" };
 const GHOST = "00000000-0000-4000-8000-0000000000ee";
+const ENTITY = "00000000-0000-4000-8000-00000000ee01";
 const month = (m: number) => ({ period: { year: 2027, month: m },
   entries: [] });
 
@@ -136,6 +137,10 @@ describe("pay corrections", () => {
     expect(code(await sign(id, s.hr))).toBe("SOD_VIOLATION");
     expect(code(await sign(id, hr2))).toBe("FORBIDDEN");
     expect(code(await sign(id, s.manager))).toBe("FORBIDDEN");
+    await sql(`INSERT INTO ledger_entities (id, company_id, code, name,
+        mode, fiscal_year_start_month, created_by, created_at)
+      VALUES ($1, $2, 'E1', 'Entity', 'books', 1, $3, now())`,
+    [ENTITY, s.companyId, s.owner.userId]);
     const done = await sign(id);
     expect(done.status, done.text).toBe(200);
     expect(done.body).toMatchObject({ status: "signed-off", next: null,
@@ -149,12 +154,19 @@ describe("pay corrections", () => {
         reference: expect.stringMatching(/^PC[0-9a-f]{12}$/) }]
       .sort((a, b) => a.employeeId < b.employeeId ? -1 : 1));
     // The deduction is carried: an open record for the next run.
-    const ded = await sql<{ kind: string; amount_fils: string;
-      status: string }>(`SELECT kind, amount_fils::text, status
+    // Sealed at rest: the database row holds no clear amount.
+    const ded = await sql<{ kind: string; amount_fils: string | null;
+      has_enc: boolean; status: string; id: string }>(`SELECT kind,
+      amount_fils::text, amount_enc IS NOT NULL AS has_enc, status, id
       FROM pay_deductions WHERE company_id = $1 AND employee_id = $2`,
     [s.companyId, s.emp.report2]);
-    expect(ded).toEqual([{ kind: "overpayment", amount_fils: "5000",
-      status: "open" }]);
+    expect(ded).toEqual([{ kind: "overpayment", amount_fils: null,
+      has_enc: true, status: "open", id: ded[0]!.id }]);
+    // Owed back to the company: its origination is queued once.
+    const ev = await sql<{ event: string }>(`SELECT event FROM
+      posting_events WHERE source_type = 'pay-deduction'
+        AND source_id = $1`, [ded[0]!.id]);
+    expect(ev).toEqual([{ event: "staff-origination" }]);
     // The run and payslips did not move.
     expect((await as(s.hr, "GET", `/v1/pay-runs/${run}`)).body)
       .toEqual(runBefore);

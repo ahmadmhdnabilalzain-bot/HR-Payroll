@@ -102,11 +102,19 @@ describe("staff origination is queued when a deduction is created", () => {
       expect(has("origination.fine", "7550")).toBe(true);
     });
 
-  it("a court debt, an overpayment or a scheme queues nothing",
+  it("an overpayment owed back is originated like an advance",
+    async () => {
+      const before = (await events()).length;
+      const r = await make("overpayment", "OP-1", "100.00");
+      expect(r.status, r.text).toBe(201);
+      expect(await events()).toHaveLength(before + 1);
+    });
+
+  it("a court debt or a scheme queues nothing",
     async () => {
       const before = (await events()).length;
       for (const [kind, ref] of [["court-debt", "CD-1"],
-        ["overpayment", "OP-1"], ["scheme", "SC-1"]] as const) {
+        ["scheme", "SC-1"]] as const) {
         const r = await make(kind, ref, "100.00");
         expect(r.status, r.text).toBe(201);
       }

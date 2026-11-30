@@ -95,6 +95,33 @@ describe("staff origination rule", () => {
       expect(books1110).toBe(9_000_00n);
     });
 
+  it("the receivable nets to the balance including an overpayment",
+    () => {
+      const loan = 12_000_00n;
+      const over = 300_00n;
+      const post = (kind: "loan" | "advance", n: bigint) => {
+        const r = evaluateRule(books, originationEvent(kind,
+          ledgerFils(n)));
+        expect(r.ok).toBe(true);
+        return r.ok ? net(r.lines, "1110") : 0n;
+      };
+      // An overpayment is originated as an advance; the run takes the
+      // loan instalment and the overpayment through deduction.loan.
+      let books1110 = post("loan", loan) + post("advance", over);
+      const taken = 1_000_00n + over;
+      const run = evaluateRule(PAY, { event: "pay-run", groups: [
+        { department: "d1", headcount: 1, terms: {
+          "earnings.basic": 5_000_00n } },
+        { department: null, headcount: 1, terms: {
+          "net.file": 5_000_00n - taken, "deduction.loan": taken } }] });
+      expect(run.ok).toBe(true);
+      if (!run.ok) return;
+      books1110 += net(run.lines, "1110");
+      expect(books1110).toBe(loan + over - taken);
+      expect(books1110).toBe(receivableLeft(loan + over, taken));
+      expect(books1110 >= 0n).toBe(true);
+    });
+
   it("receivableLeft never goes below zero", () => {
     expect(receivableLeft(100n, 100n)).toBe(0n);
     expect(receivableLeft(100n, 140n)).toBe(0n);

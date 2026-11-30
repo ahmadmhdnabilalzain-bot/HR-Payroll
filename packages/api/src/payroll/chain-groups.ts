@@ -23,10 +23,12 @@ async function groupView(tx: Db, companyId: string, group: string)
   : Promise<PayGroupChain> {
   const [r] = await tx.query<VersionRow>(GROUP_LATEST, [companyId, group]);
   if (r === undefined) {
-    return { ...(await chainView(tx, companyId)), group, inherited: true };
+    return { ...(await chainView(tx, companyId)), group, inherited: true,
+      appliesToRuns: false };
   }
   return { configured: true, version: r.version, steps: r.steps,
-    setBy: r.set_by, setAt: r.set_at, group, inherited: false };
+    setBy: r.set_by, setAt: r.set_at, group, inherited: false,
+    appliesToRuns: false };
 }
 
 export const getPayGroupChain = (ctx: ReqCtx<unknown, unknown,

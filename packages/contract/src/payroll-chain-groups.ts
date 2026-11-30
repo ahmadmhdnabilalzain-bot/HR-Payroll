@@ -20,6 +20,11 @@ export const PayGroupChain = PayRunChain.extend({
   group: PayGroupKey,
   /** True: the group has no chain; these are the company's steps. */
   inherited: z.boolean(),
+  /**
+   * False today: runs carry no pay group, so no run follows a group's
+   * chain; the company chain signs every run.
+   */
+  appliesToRuns: z.boolean(),
 }).strict();
 export type PayGroupChain = z.infer<typeof PayGroupChain>;
 
