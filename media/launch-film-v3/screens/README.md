@@ -63,7 +63,7 @@ about (a crop about 500 to 800 px wide of the 1440 px page, shown 1720 px wide).
 
 Company **Zarqan Demo Bank** (fictional). Entities: `Zarqan Demo Bank PJSC` (AED) and
 `Zarqan Demo Services Ltd, DIFC` (USD). People (from the demo): Fatima Al Ketbi (HR manager),
-Khalid Al Nuaimi (General manager), Karim Saade (Finance officer), Grace Wanjiru (HR), Arjun Menon
+Khalid Al Nuaimi (General manager), Karim Saade (Finance manager), Grace Wanjiru (HR), Arjun Menon
 (Operations), Rafiq Hossain (Operations), Noora Al Shamsi (Retail and branches, UAE national),
 Emily Carter (Information technology, DIFC entity), Aisha Al Marri (Corporate banking). The PRO is
 "Hamdan Saeed, PRO" with no company name. The pay run is October: net pay AED 933,730.94 to 31 people.

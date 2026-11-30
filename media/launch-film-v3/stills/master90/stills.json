@@ -329,7 +329,7 @@
   "scene": 5,
   "slug": "sent-over-the-banks-channel",
   "kind": "ui",
-  "frame": 1192,
+  "frame": 1168,
   "start": 47.958333333333336,
   "len": 2.375,
   "say": "And where your bank's channel is connected,",
@@ -389,15 +389,27 @@
   "scene": 6,
   "slug": "pension-rule-source",
   "kind": "ui",
-  "frame": 1467,
+  "frame": 1438,
   "start": 58.916666666666664,
-  "len": 3.0833333333333335,
-  "say": "worked from the rules, and shown.",
+  "len": 1.4166666666666667,
+  "say": "worked from the rules, and",
   "copy": "Not just the number. The working behind it."
  },
  {
-  "name": "34-07-posts-to-the-ledger.png",
+  "name": "34-06-dews-rule-source.png",
   "nn": 34,
+  "scene": 6,
+  "slug": "dews-rule-source",
+  "kind": "ui",
+  "frame": 1477,
+  "start": 60.333333333333336,
+  "len": 1.6666666666666667,
+  "say": "shown.",
+  "copy": "Not just the number. The working behind it."
+ },
+ {
+  "name": "35-07-posts-to-the-ledger.png",
+  "nn": 35,
   "scene": 7,
   "slug": "posts-to-the-ledger",
   "kind": "ui",
@@ -408,8 +420,8 @@
   "copy": "Your payroll posts to your books."
  },
  {
-  "name": "35-07-journal-posted.png",
-  "nn": 35,
+  "name": "36-07-journal-posted.png",
+  "nn": 36,
   "scene": 7,
   "slug": "journal-posted",
   "kind": "ui",
@@ -420,8 +432,8 @@
   "copy": "Your payroll posts to your books."
  },
  {
-  "name": "36-07-bank-lines-matched.png",
-  "nn": 36,
+  "name": "37-07-bank-lines-matched.png",
+  "nn": 37,
   "scene": 7,
   "slug": "bank-lines-matched",
   "kind": "ui",
@@ -432,44 +444,56 @@
   "copy": "Your payroll posts to your books."
  },
  {
-  "name": "37-07-vat-pack-prepared.png",
-  "nn": 37,
+  "name": "38-07-receipt-scanned-vat-held.png",
+  "nn": 38,
+  "scene": 7,
+  "slug": "receipt-scanned-vat-held",
+  "kind": "ui",
+  "frame": 1607,
+  "start": 66.04166666666667,
+  "len": 1.2916666666666667,
+  "say": "VAT and",
+  "copy": "Your payroll posts to your books."
+ },
+ {
+  "name": "39-07-vat-pack-prepared.png",
+  "nn": 39,
   "scene": 7,
   "slug": "vat-pack-prepared",
   "kind": "ui",
-  "frame": 1612,
-  "start": 66.04166666666667,
-  "len": 1.5416666666666667,
-  "say": "VAT and",
-  "copy": ""
+  "frame": 1633,
+  "start": 67.33333333333333,
+  "len": 1,
+  "say": "tax packs are",
+  "copy": "Your payroll posts to your books."
  },
  {
-  "name": "38-07-e-invoicing-readiness.png",
-  "nn": 38,
+  "name": "40-07-e-invoicing-readiness.png",
+  "nn": 40,
   "scene": 7,
   "slug": "e-invoicing-readiness",
   "kind": "ui",
-  "frame": 1641,
-  "start": 67.58333333333333,
+  "frame": 1659,
+  "start": 68.33333333333333,
   "len": 1.125,
-  "say": "tax packs are prepared,",
-  "copy": ""
+  "say": "prepared, beside your",
+  "copy": "Your payroll posts to your books."
  },
  {
-  "name": "39-07-beside-your-people.png",
-  "nn": 39,
+  "name": "41-07-beside-your-people.png",
+  "nn": 41,
   "scene": 7,
   "slug": "beside-your-people",
   "kind": "ui",
-  "frame": 1706,
-  "start": 68.70833333333333,
-  "len": 3.2916666666666665,
-  "say": "beside your people.",
-  "copy": ""
+  "frame": 1711,
+  "start": 69.45833333333333,
+  "len": 2.5416666666666665,
+  "say": "people.",
+  "copy": "Your payroll posts to your books."
  },
  {
-  "name": "40-08-people-grow.png",
-  "nn": 40,
+  "name": "42-08-people-grow.png",
+  "nn": 42,
   "scene": 8,
   "slug": "people-grow",
   "kind": "multi",
@@ -480,8 +504,8 @@
   "copy": ""
  },
  {
-  "name": "41-08-reports-on-schedule.png",
-  "nn": 41,
+  "name": "43-08-reports-on-schedule.png",
+  "nn": 43,
   "scene": 8,
   "slug": "reports-on-schedule",
   "kind": "multi",
@@ -492,8 +516,8 @@
   "copy": ""
  },
  {
-  "name": "42-08-audit-chain.png",
-  "nn": 42,
+  "name": "44-08-audit-chain.png",
+  "nn": 44,
   "scene": 8,
   "slug": "audit-chain",
   "kind": "3d",
@@ -504,8 +528,8 @@
   "copy": "Every action has a history."
  },
  {
-  "name": "43-08-chain-checked.png",
-  "nn": 43,
+  "name": "45-08-chain-checked.png",
+  "nn": 45,
   "scene": 8,
   "slug": "chain-checked",
   "kind": "ui",
@@ -516,8 +540,8 @@
   "copy": "Every action has a history."
  },
  {
-  "name": "44-08-app-icon.png",
-  "nn": 44,
+  "name": "46-08-app-icon.png",
+  "nn": 46,
   "scene": 8,
   "slug": "app-icon",
   "kind": "pin",
@@ -528,8 +552,8 @@
   "copy": ""
  },
  {
-  "name": "45-08-app-goes-with-you.png",
-  "nn": 45,
+  "name": "47-08-app-goes-with-you.png",
+  "nn": 47,
   "scene": 8,
   "slug": "app-goes-with-you",
   "kind": "pin",
@@ -540,8 +564,8 @@
   "copy": ""
  },
  {
-  "name": "46-09-lines-converge.png",
-  "nn": 46,
+  "name": "48-09-lines-converge.png",
+  "nn": 48,
   "scene": 9,
   "slug": "lines-converge",
   "kind": "3d",
@@ -552,8 +576,8 @@
   "copy": ""
  },
  {
-  "name": "47-09-wordmark-forms.png",
-  "nn": 47,
+  "name": "49-09-wordmark-forms.png",
+  "nn": 49,
   "scene": 9,
   "slug": "wordmark-forms",
   "kind": "3d",
@@ -564,8 +588,8 @@
   "copy": ""
  },
  {
-  "name": "48-09-end-card.png",
-  "nn": 48,
+  "name": "50-09-end-card.png",
+  "nn": 50,
   "scene": 9,
   "slug": "end-card",
   "kind": "end",
