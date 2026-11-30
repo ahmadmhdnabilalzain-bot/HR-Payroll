@@ -3,7 +3,10 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { changeCharge, share } from "@payroll/engine";
 import { reduce, INITIAL, type Action, type DemoState, type Role }
   from "../../src/demo/state";
-import { SEED_BILL_COUNT } from "../../src/subscriptions/seed";
+import { SEED_BILL_COUNT, SUBS_INITIAL } from "../../src/subscriptions/seed";
+
+const NEXT_N = SUBS_INITIAL.contracts.length + 1;
+const NEW_ID = `sub-${NEXT_N}`;
 import type { SubsAction } from "../../src/subscriptions/state";
 import { salesPort, setSalesPort } from "../../src/subscriptions/ports";
 import { nextPeriod, dueOn } from "../../src/subscriptions/world";
@@ -34,7 +37,7 @@ describe("contracts and billing runs", () => {
   it("adds a contract on a plan with the term's end date", () => {
     const s = add(start());
     const c = last(s);
-    expect(c.ref).toBe("SUB-0012");
+    expect(c.ref).toBe(`SUB-${String(NEXT_N).padStart(4, "0")}`);
     expect(c.endDate).toBe("2027-10-01");
     expect(c.price).toBe(180_000);
     expect(c.opening).toBe(false);
@@ -161,11 +164,11 @@ describe("pause, resume and cancel", () => {
   });
 
   it("renew extends the end; cancelled cannot renew", () => {
-    const s = go(add(start()), { type: "subs-renew", id: "sub-12",
+    const s = go(add(start()), { type: "subs-renew", id: NEW_ID,
       termMonths: 6, ...base });
     expect(last(s).endDate).toBe("2028-04-01");
     expect(last(s).renewals).toBe(1);
-    expect(go(s, { type: "subs-renew", id: "sub-12", termMonths: 0,
+    expect(go(s, { type: "subs-renew", id: NEW_ID, termMonths: 0,
       ...base })).toBe(s);
     expect(go(start(), { type: "subs-renew", id: "sub-5", termMonths: 6,
       ...base })).toEqual(start());

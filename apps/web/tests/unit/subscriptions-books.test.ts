@@ -15,6 +15,9 @@ import { setSalesPort } from "../../src/subscriptions/ports";
 import { dueReminders } from "../../src/subscriptions/work";
 import { adapter } from "../../src/wiring/subscriptions-sales.adapter";
 
+import { SUBS_INITIAL } from "../../src/subscriptions/seed";
+
+const NEW_ID = `sub-${SUBS_INITIAL.contracts.length + 1}`;
 const d = buildDemoData();
 const hr = personFor(d, "hr");
 const gm = personFor(d, "gm");
@@ -71,7 +74,7 @@ describe("the default story does not move", () => {
     expect(dueReminders(start(), DAY)).toEqual([]);
     const s = add(start(), "tpl-gym-gold-m", "2025-11-16");
     const rows = dueReminders(s, DAY);
-    expect(rows.map((c) => c.id)).toEqual(["sub-12"]);
+    expect(rows.map((c) => c.id)).toEqual([NEW_ID]);
     expect(dueReminders({ ...s, role: "employee" }, DAY)).toEqual([]);
   });
 });
@@ -120,10 +123,10 @@ describe("sales invoicing ON: draft invoices", () => {
     s = go(s, { type: "subs-plan-add", ...base, f: { name: "Tiny",
       nameAr: "x", cycle: "monthly", price: 10_000, termMonths: 12,
       taxCode: "SR" } });
-    s = go(s, { type: "subs-change", id: "sub-12", toPlanId: "plan-1",
+    s = go(s, { type: "subs-change", id: NEW_ID, toPlanId: "plan-1",
       date: "2026-10-05", ...base });
     s = go(s, { type: "subs-bill-run", through: "2026-11-01", ...base });
-    const mineBills = s.subs.bills.filter((x) => x.contractId === "sub-12");
+    const mineBills = s.subs.bills.filter((x) => x.contractId === NEW_ID);
     for (const x of mineBills) {
       expect(x.invoiceId === null).toBe(x.net <= 0);
     }

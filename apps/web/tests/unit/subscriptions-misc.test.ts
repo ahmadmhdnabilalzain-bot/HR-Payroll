@@ -51,25 +51,29 @@ const mk = (c: Partial<Contract> & { id: string }): Contract =>
 describe("MRR, ARR and churn", () => {
   it("the seeded book, by hand, in whole fils", () => {
     const t = insight(seed, DAY);
-    // live (8): gold 180,000/month, business 2,400,000/year, fleet
-    // 1,850,000/year, cleaning 4,500,000/quarter, medical 3,200,000/
-    // quarter, maintenance 850,000/month, gold annual 1,800,000/year,
-    // enterprise 7,200,000/year. Paused and cancelled are out.
-    expect(t.live).toBe(8);
+    // By hand from each seeded active contract's plan: annual is the
+    // price times 12 over the cycle's months; each month rounds once.
+    const months = { monthly: 1, quarterly: 3, annual: 12 } as const;
+    const live = seed.contracts.filter((c) => c.state === "active");
+    const annual = (c: Contract) => c.price * 12 / months[c.cycle];
+    expect(t.live).toBe(live.length);
     expect(t.paused).toBe(1);
-    expect(t.arr).toBe(2_160_000 + 2_400_000 + 1_850_000 + 18_000_000 +
-      12_800_000 + 10_200_000 + 1_800_000 + 7_200_000);
-    expect(t.arr).toBe(56_410_000);
-    expect(t.mrr).toBe(180_000 + 200_000 + 154_167 + 1_500_000 +
-      1_066_667 + 850_000 + 150_000 + 600_000);
-    expect(t.mrr).toBe(4_700_834);
-    expect(t.lines.map((l) => l.ref)).toEqual(["SUB-0001", "SUB-0002",
-      "SUB-0003", "SUB-0004", "SUB-0007", "SUB-0008", "SUB-0009",
-      "SUB-0010"]);
-    // Began before 27 Oct 2025: SUB-0010 and SUB-0011; SUB-0011 left.
-    expect(t.atStart).toBe(2);
-    expect(t.lostInYear).toBe(1);
-    expect(t.churn).toBe(5_000);
+    expect(t.arr).toBe(live.reduce((a, c) => a + annual(c), 0));
+    expect(t.mrr).toBe(live.reduce((a, c) =>
+      a + Math.floor((2 * annual(c) + 12) / 24), 0));
+    // Pinned figures for the 17 seeded contracts.
+    expect(t.live).toBe(14);
+    expect(t.arr).toBe(99_430_000);
+    expect(t.mrr).toBe(8_285_834);
+    // Began before 27 Oct 2025 and still counted a year ago.
+    const began = seed.contracts.filter((c) => c.start < "2025-10-27" &&
+      (c.cancel === null || c.cancel.date > "2025-10-27"));
+    const lost = began.filter((c) => c.cancel !== null);
+    expect(t.atStart).toBe(began.length);
+    expect(t.lostInYear).toBe(lost.length);
+    expect(t.churn).toBe(Math.floor((2 * lost.length * 10_000 +
+      began.length) / (2 * began.length)));
+    expect(t.churn).toBe(1_250);
   });
 
   it("churn: lost in the year over those who began before it", () => {
