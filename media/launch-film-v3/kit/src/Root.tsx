@@ -3,6 +3,7 @@ import { Composition, continueRender, delayRender, staticFile } from "remotion";
 import { Fast, FAST_FRAMES } from "./fast/Fast";
 import { Look2, LOOK2_FRAMES } from "./fast/Look2";
 import { LogoDir } from "./logo/Dirs";
+import { Sting, STING, BUG } from "./logo/Sting";
 import { loadFont } from "@remotion/fonts";
 import { KitReel, REEL_FRAMES } from "./KitReel";
 import { GroundTest, MaskUpTest, TypeModes } from "./Tests";
@@ -26,6 +27,12 @@ Promise.all(
 export const Root: React.FC = () => (
   <>
     {(["A", "B", "C"] as const).map((d) => <Composition key={d} id={`Logo${d}`} component={LogoDir} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{ dir: d }} />)}
+    <Composition id="StingEnWide" component={Sting} durationInFrames={STING} fps={30} width={1920} height={1080} defaultProps={{ lang: "en", bug: false, cta: false, audio: true }} />
+    <Composition id="StingEnTall" component={Sting} durationInFrames={STING} fps={30} width={1080} height={1920} defaultProps={{ lang: "en", bug: false, cta: false, audio: true }} />
+    <Composition id="StingArWide" component={Sting} durationInFrames={STING} fps={30} width={1920} height={1080} defaultProps={{ lang: "ar", bug: false, cta: false, audio: true }} />
+    <Composition id="StingArTall" component={Sting} durationInFrames={STING} fps={30} width={1080} height={1920} defaultProps={{ lang: "ar", bug: false, cta: false, audio: true }} />
+    <Composition id="StingBugWide" component={Sting} durationInFrames={BUG} fps={30} width={1920} height={1080} defaultProps={{ lang: "en", bug: true, cta: false, audio: true }} />
+    <Composition id="StingBugTall" component={Sting} durationInFrames={BUG} fps={30} width={1080} height={1920} defaultProps={{ lang: "en", bug: true, cta: false, audio: true }} />
     <Composition id="Look2" component={Look2} durationInFrames={LOOK2_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ audio: true }} />
     <Composition id="Fast" component={Fast} durationInFrames={FAST_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ audio: true }} />
     <Composition id="MainWide" component={Main} durationInFrames={MAIN_FRAMES} fps={24} width={1920} height={1080} defaultProps={{ audio: true }} />
