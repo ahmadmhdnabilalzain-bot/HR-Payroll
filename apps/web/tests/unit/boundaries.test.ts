@@ -141,6 +141,10 @@ describe("boundaries", () => {
       "src/desk/data.ts",
       "src/intel/pay/data.ts",
       "src/labour/data.ts",
+      "src/payfx/dedbasis.ts",
+      "src/payfx/midmonth.ts",
+      "src/payfx/selpay-file.ts",
+      "src/payrun/serverResult.ts",
     ];
     expect([...filesImporting(/^@payroll\/demo-data/)].sort())
       .toEqual([...allowed].sort());

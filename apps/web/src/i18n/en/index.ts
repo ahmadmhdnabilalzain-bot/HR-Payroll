@@ -1,5 +1,10 @@
 import { absence } from "./absence";
 import { attpay } from "./attpay";
+import { dedbasis } from "./dedbasis";
+import { midmonth } from "./midmonth";
+import { runkey } from "./runkey";
+import { selpay } from "./selpay";
+import { serverparity } from "./serverparity";
 import { common } from "./common";
 import { errors } from "./errors";
 import { exitdoc } from "./exitdoc";
@@ -26,6 +31,6 @@ import { welcome } from "./welcome";
 export const en = { absence, common, errors, shell, home, people,
   timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome,
   resign, flags, exitdoc, warnings, kit, nav,
-  attpay, resume };
+  attpay, resume, midmonth, dedbasis, runkey, selpay, serverparity };
 
 export type EnCatalog = typeof en;

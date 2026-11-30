@@ -98,11 +98,15 @@ const ADDED = {
     "pay.bulk-settle", "pay.resettle", "pay.salary-history",
     "pay.bank-records",
     // Attendance in pay and back from long leave (payroll depth D).
-    "setup.attendance-pay", "time.duty-resumption"],
+    "setup.attendance-pay", "time.duty-resumption",
+    // Payroll depth 2 (task 25).
+    "setup.mid-month-change", "setup.deduction-basis", "pay.start-run",
+    "pay.selective-payments"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
     "warnings", "exitdoc", "payelements", "gratacc", "loanask", "bulkexit",
-    "payhist", "attpay", "resume"],
+    "payhist", "attpay", "resume", "midmonth", "dedbasis", "runkey",
+    "selpay"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -161,7 +165,12 @@ const ADDED = {
     "bx-run-sign", "bx-run-decline", "bx-run-paid", "bx-run-undo",
     "ph-store", "ph-unstore", "ph-swift",
     // Attendance in pay and back from long leave (payroll depth D).
-    "attpay-policy", "resume-confirm", "resume-undo", "resume-policy"],
+    "attpay-policy", "resume-confirm", "resume-undo", "resume-policy",
+    // Payroll depth 2 (task 25).
+    "midmonth-policy", "midmonth-add", "midmonth-signoff",
+    "dedbasis-policy", "runkey-create", "runkey-void",
+    "runkey-sign-off", "selpay-split", "selpay-signoff",
+    "selpay-release", "selpay-undo", "selpay-policy"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -175,8 +184,10 @@ const ADDED = {
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
     "payElements", "gratAcc", "loanAsk", "bulkExit", "payHist",
     // Payroll depth D.
-    "attPay", "resumes", "resumePolicy"],
-  slices: 23,
+    "attPay", "resumes", "resumePolicy",
+    // Payroll depth 2.
+    "midPolicy", "midChanges", "dedBasis", "runKey", "selPay"],
+  slices: 27,
 };
 
 /**

@@ -27,7 +27,10 @@ const quick = [
   shard("pay", "quick", 20, spec("payrun", "pay", "payroll-extras",
     "money-roll", "recon", "variable-pay", "expense-chain", "cost-wp12",
     "pdf", "sandbox-ledger", "rule-change", "checks-wp", "pay-chain",
-    "leave-advance", "pay-elements", "payroll-depth-b")),
+    "leave-advance", "pay-elements", "payroll-depth-b",
+    // Payroll depth 2 (task 25).
+    "mid-month-change", "deduction-basis", "repeat-safe-run",
+    "server-parity", "selective-payments")),
   shard("people", "quick", 25, spec("people-moves", "team", "papers",
     "expiry-papers", "exit-files", "esign-d5", "hiring", "recruiting",
     "talent", "hiring-req", "appraisals", "org-grades-bb3", "okr",

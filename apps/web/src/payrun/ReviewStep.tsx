@@ -23,6 +23,8 @@ import { RunSheet } from "../grid/sheets/RunSheet";
 import { NotPaidInFull } from "../absence/PayImpact";
 import { FlagPanel } from "../hrflags/Panel";
 import { NextRunPanel } from "../payfx/NextRun";
+import { ServerCheck } from "./ServerCheck";
+import { SplitRunNote } from "../selpay/RunNote";
 import s from "./PayRun.module.css";
 
 /**
@@ -165,6 +167,8 @@ export function ReviewStep() {
       </section>
       <NotPaidInFull />
       <NextRunPanel />
+      <ServerCheck />
+      <SplitRunNote />
     </section>
   );
 }
