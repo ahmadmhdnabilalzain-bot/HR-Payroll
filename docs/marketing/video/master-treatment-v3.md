@@ -72,7 +72,7 @@ thirty days and the promise was the same. Keeping it was calmer. The lines conve
 
 The arc in one line: *a promise, a doubt, a calm way to keep it, and the proof.*
 
-## (b) Beat sheet, 3:30
+## (b) Beat sheet, 3:34
 
 Tags: **F** footage (a clip drops in; a labelled slate stands in until it is licensed). **DM** designed
 motion (line system, type, numbers, 3D). **PP** product proof (one large, close, art-directed moment of the
@@ -97,8 +97,8 @@ real interface, in the spatial style of section 4.2; never a full page).
 | 15 | 1:41 | 12 s | DM | One line, five stations lighting in turn: Expires soon. Sent. Price agreed. Paid. Invoice. Two small stamps land at "agreed" | The whole PRO journey as one designed move, not five screens. Large type, one word per station. |
 | 16 | 1:53 | 5 s | PP | The closed case: the amount, two names with dates, the word Closed | Macro in depth; the stamps are the same seal as beat 21, smaller (section 4.4). |
 | 17 | 1:58 | 5 s | F | A wall calendar or a desk clock; a finance colleague looks up | One clip; the music gathers here. |
-| 18 | 2:03 | 8 s | DM | The figure fills the frame; its digits roll into place: AED 933,730.94 | Look frame 2. Section 4.3: digit by digit, decimals aligned, no spinning. |
-| 19 | 2:11 | 4 s | PP | Two things are missing: a bank account not on file, a number typed wrong. One is corrected | Macro: two lines and one field. |
+| 18 | 2:03 | 6 s | DM | The figure fills the frame; its digits roll into place: AED 933,730.94 | Look frame 2. Section 4.3: digit by digit, decimals aligned, no spinning. |
+| 19 | 2:09 | 6 s | PP | Two things are missing: a bank account not on file, a number typed wrong. One is corrected | Macro: two lines and one field. |
 | 20 | 2:15 | 4 s | DM | A gap in the line closes; the line runs clean to the payday mark | The low impact of section 5 lands here. |
 | 21 | 2:19 | 6 s | PP | The signature draws; the seal settles. A second name appears beside it | Look frame 3. Section 4.4, the brand moment of the film. |
 | 22 | 2:25 | 7 s | DM | The pay file travels along the line and out of frame; on-screen line: *Where your bank's channel is connected* | The line carries 31 small lights, one per person. |
@@ -113,10 +113,17 @@ real interface, in the spatial style of section 4.2; never a full page).
 | 31 | 3:14 | 5 s | F | Evening. The laptop closes; the manager walks out into the city | One or two clips; the dawn skyline of beat 01, now at dusk, if the same location exists. |
 | 32 | 3:19 | 3 s | PP | The same figure on a phone, in a hand | Phone in depth (Blender 3D-B). English, then the Arabic layout for one second. |
 | 33 | 3:22 | 4 s | DM (3D) | The lines converge and form the wordmark | Anchor: stills 48 and 49 (Blender 3D-D). |
-| 34 | 3:26 | 4 s | DM | End card: MubinFlow. Everything in its place. Everything in flow. Then the descriptor and "Talk to us" | Anchor: still 50, with the brand line. Look frame 4. |
+| 34 | 3:26 | 8 s | DM | End card: MubinFlow. Everything in its place. Everything in flow. Then the descriptor and "Talk to us" | Anchor: still 50, with the brand line. Look frame 4. |
 
-**Shares of the running time.** Footage 66 s (31 %). Designed motion 109 s (52 %). Product proof 35 s
-(17 %, against the owner's limit of about a quarter), in nine moments, none longer than 6 s and none a full page.
+**Shares of the running time** (214 s). Footage 66 s (31 %). Designed motion 111 s (52 %). Product proof
+37 s (17 %, against the owner's limit of about a quarter), in nine moments, none longer than 6 s and none a
+full page.
+
+**Timed to the voice (30 Nov).** The working voice has been generated and every line placed: beat 18 gave two
+seconds to beat 19 (the "what is missing" lines need them) and the end card holds eight seconds so the music
+can close. The cut list with each source clip, its take and its in and out points, and the start time of every
+voice line, is `media/launch-film-v3/main210/CUTLIST.md`; the voice stem is
+`media/launch-film-v3/main210/vo_am_fenrir_working.m4a`.
 
 ## (c) Voiceover
 

@@ -15,9 +15,10 @@ import pyloudnorm as pyln
 from kokoro_onnx import Kokoro
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-OUT = os.path.join(os.environ.get("FILM_OUT", "/tmp/claude-0/media"), "master90", "vo"); os.makedirs(OUT, exist_ok=True)
+NAME = sys.argv[1] if len(sys.argv) > 1 else "master90"   # python3 -I scripts/tts90.py main210  -> the 3:30 main film
+OUT = os.path.join(os.environ.get("FILM_OUT", "/tmp/claude-0/media"), NAME, "vo"); os.makedirs(OUT, exist_ok=True)
 SR = 24000
-cfg = json.load(open(os.path.join(ROOT, "master90", "script.json")))
+cfg = json.load(open(os.path.join(ROOT, NAME, "script.json")))
 k = Kokoro("/tmp/claude-0/media/tts-models/kokoro-v1.0.onnx", "/tmp/claude-0/media/tts-models/voices-v1.0.bin")
 try:
     from faster_whisper import WhisperModel
@@ -88,9 +89,9 @@ if peak > 0.89: full *= 0.89 / peak
 sf.write(os.path.join(OUT, "vo_full.wav"), full, SR)
 doc = {"voice": cfg["voice"], "fps": cfg["fps"], "total": cfg["total"], "totalFrames": int(round(cfg["total"] * cfg["fps"])),
        "scenes": [{"id": s["id"], "name": s["name"], "start": s["start"], "end": s["end"]} for s in cfg["scenes"]], "lines": lines}
-json.dump(doc, open(os.path.join(ROOT, "master90", "vo.json"), "w"), indent=1)
-dst = os.path.join(ROOT, "kit", "src", "master90"); os.makedirs(dst, exist_ok=True)
-shutil.copy(os.path.join(ROOT, "master90", "vo.json"), os.path.join(dst, "vo.json"))
+json.dump(doc, open(os.path.join(ROOT, NAME, "vo.json"), "w"), indent=1)
+dst = os.path.join(ROOT, "kit", "src", NAME); os.makedirs(dst, exist_ok=True)
+shutil.copy(os.path.join(ROOT, NAME, "vo.json"), os.path.join(dst, "vo.json"))
 n = sum(len(l["text"].split()) for l in lines)
 print("words", n, "| lines aligned by whisper", aligned, "of", len(lines), "| LUFS in", round(loud, 1))
 if bad: print("OVERRUN OR TIGHT:", bad); sys.exit(1)

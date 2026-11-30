@@ -1,0 +1,354 @@
+{
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "fps": 24,
+ "total": 214.0,
+ "speed": 0.92,
+ "scenes": [
+  {
+   "id": "b01",
+   "name": "The promise",
+   "start": 0,
+   "end": 20,
+   "lead": 2.6,
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Every month, a company makes a promise to its people."
+    },
+    {
+     "id": "a2",
+     "text": "You will be paid. In full. On time.",
+     "gap": 1.6
+    }
+   ]
+  },
+  {
+   "id": "b04",
+   "name": "A thousand small things",
+   "start": 20,
+   "end": 29,
+   "lead": 0.5,
+   "lines": [
+    {
+     "id": "a3",
+     "text": "Keeping that promise takes a thousand small things."
+    },
+    {
+     "id": "a4",
+     "text": "Hours. Leave. Visas. Bank details.",
+     "gap": 0.5
+    }
+   ]
+  },
+  {
+   "id": "b05",
+   "name": "One figure",
+   "start": 29,
+   "end": 38,
+   "lead": 0.6,
+   "lines": [
+    {
+     "id": "a5",
+     "text": "Each one lives somewhere different."
+    },
+    {
+     "id": "a6",
+     "text": "And at the end, it all comes down to one figure.",
+     "gap": 0.6
+    }
+   ]
+  },
+  {
+   "id": "b06",
+   "name": "The question",
+   "start": 38,
+   "end": 46,
+   "lead": 0.5,
+   "lines": [
+    {
+     "id": "a7",
+     "text": "And someone has to ask: why is it this number?"
+    }
+   ]
+  },
+  {
+   "id": "b08",
+   "name": "MubinFlow",
+   "start": 58,
+   "end": 69,
+   "lead": 0.8,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "This is MubinFlow.",
+     "say": "This is Moo-been Flow.",
+     "spd": 0.88
+    },
+    {
+     "id": "b2",
+     "text": "Your people, their time, their pay and your books, in one place.",
+     "gap": 1.2
+    },
+    {
+     "id": "b3",
+     "text": "Designed for UAE businesses.",
+     "say": "Designed for U A E businesses.",
+     "gap": 0.4
+    }
+   ]
+  },
+  {
+   "id": "b10",
+   "name": "People",
+   "start": 69,
+   "end": 83,
+   "lead": 0.8,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "It starts with people."
+    },
+    {
+     "id": "c2",
+     "text": "One record for each person, and everyone looking at the same picture.",
+     "gap": 0.8
+    }
+   ]
+  },
+  {
+   "id": "b12",
+   "name": "Meetings",
+   "start": 83,
+   "end": 95,
+   "lead": 0.6,
+   "lines": [
+    {
+     "id": "c3",
+     "text": "Hold a meeting, and what was agreed becomes work, with a name and a day on it."
+    }
+   ]
+  },
+  {
+   "id": "b14",
+   "name": "A visa",
+   "start": 95,
+   "end": 101,
+   "lead": 1.2,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "A visa is about to expire."
+    }
+   ]
+  },
+  {
+   "id": "b15",
+   "name": "The PRO",
+   "start": 101,
+   "end": 113,
+   "lead": 0.6,
+   "lines": [
+    {
+     "id": "d2",
+     "text": "One press sends it to your PRO.",
+     "say": "One press sends it to your P R O."
+    },
+    {
+     "id": "d3",
+     "text": "The price, your yes, the payment and the invoice stay together.",
+     "gap": 0.9
+    }
+   ]
+  },
+  {
+   "id": "b16",
+   "name": "Nothing to chase",
+   "start": 113,
+   "end": 118,
+   "lead": 0.4,
+   "lines": [
+    {
+     "id": "d4",
+     "text": "Nothing to chase. Nothing lost in a phone."
+    }
+   ]
+  },
+  {
+   "id": "b17",
+   "name": "Payday",
+   "start": 118,
+   "end": 131,
+   "lead": 3.2,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Then comes payday.",
+     "spd": 0.88
+    }
+   ]
+  },
+  {
+   "id": "b19",
+   "name": "What is missing",
+   "start": 129.0,
+   "end": 139,
+   "lead": 0.2,
+   "lines": [
+    {
+     "id": "e2",
+     "text": "Before anyone signs, MubinFlow finds what is missing.",
+     "say": "Before anyone signs, Moo-been Flow finds what is missing."
+    },
+    {
+     "id": "e3",
+     "text": "A bank account not on file. A number typed wrong.",
+     "gap": 0.35
+    },
+    {
+     "id": "e4",
+     "text": "Fixed in a minute, not after payday.",
+     "gap": 0.35
+    }
+   ]
+  },
+  {
+   "id": "b21",
+   "name": "Two people",
+   "start": 139,
+   "end": 145,
+   "lead": 0.4,
+   "lines": [
+    {
+     "id": "e5",
+     "text": "One person signs off. A different person releases. No one pays alone."
+    }
+   ]
+  },
+  {
+   "id": "b22",
+   "name": "Out over the channel",
+   "start": 145,
+   "end": 155,
+   "lead": 1.0,
+   "lines": [
+    {
+     "id": "e6",
+     "text": "And where your bank's channel is connected, the salaries go out over it."
+    }
+   ]
+  },
+  {
+   "id": "b24",
+   "name": "The day you promised",
+   "start": 155,
+   "end": 162,
+   "lead": 2.6,
+   "lines": [
+    {
+     "id": "e7",
+     "text": "On the day you promised.",
+     "spd": 0.88
+    }
+   ]
+  },
+  {
+   "id": "b25",
+   "name": "Why",
+   "start": 162,
+   "end": 171,
+   "lead": 0.8,
+   "lines": [
+    {
+     "id": "f1",
+     "text": "And when someone asks why, an employee, an auditor, the board, the answer is already there."
+    }
+   ]
+  },
+  {
+   "id": "b26",
+   "name": "The working",
+   "start": 171,
+   "end": 180,
+   "lead": 0.5,
+   "lines": [
+    {
+     "id": "f2",
+     "text": "Every figure shows its working: the rule, what went in, and where the rule comes from."
+    }
+   ]
+  },
+  {
+   "id": "b28",
+   "name": "The books",
+   "start": 180,
+   "end": 189,
+   "lead": 0.6,
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Payroll flows into your books."
+    },
+    {
+     "id": "g2",
+     "text": "Bank lines are matched for you. Tax packs are prepared.",
+     "gap": 0.6
+    }
+   ]
+  },
+  {
+   "id": "b30",
+   "name": "The trail",
+   "start": 189,
+   "end": 194,
+   "lead": 0.2,
+   "lines": [
+    {
+     "id": "g3",
+     "text": "And every change leaves a trail, so you always know who did what, and when."
+    }
+   ]
+  },
+  {
+   "id": "b31",
+   "name": "Desk and hand",
+   "start": 194,
+   "end": 202,
+   "lead": 1.6,
+   "lines": [
+    {
+     "id": "h1",
+     "text": "In English and Arabic. At your desk, and in your hand."
+    }
+   ]
+  },
+  {
+   "id": "b33",
+   "name": "The promise kept",
+   "start": 202,
+   "end": 206,
+   "lead": 0.2,
+   "lines": [
+    {
+     "id": "i1",
+     "text": "The promise has not changed. Keeping it has."
+    }
+   ]
+  },
+  {
+   "id": "b34",
+   "name": "End",
+   "start": 206,
+   "end": 214.0,
+   "lead": 0.4,
+   "lines": [
+    {
+     "id": "i2",
+     "text": "MubinFlow. Everything in its place. Everything in flow.",
+     "say": "Moo-been Flow. Everything in its place. Everything in flow.",
+     "spd": 0.9
+    }
+   ]
+  }
+ ]
+}
