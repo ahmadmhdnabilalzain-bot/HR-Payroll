@@ -83,6 +83,9 @@ describe("mcp protocol", () => {
       { name: "delete_everything", arguments: {} }));
     expect(r.error ?? r.result.isError).toBeTruthy();
     if (r.result) expect(r.result.isError).toBe(true);
+    const c = await server.callTool("delete_everything", {});
+    expect(c.refused).toBe(true);
+    expect(c.data).toBeNull();
   });
 
   it("audits exactly one record per tools/call, with no content", async () => {
@@ -100,9 +103,14 @@ describe("mcp protocol", () => {
     expect(audit[0]!.seat).toBe("hr");
     expect(["ok", "refused", "error"]).toContain(audit[0]!.outcome);
     expect(JSON.stringify(audit)).not.toContain(NEEDLE);
+    // A name that is no tool is a -32602 before any tool: not audited.
     await server.handle(rpc(11, "tools/call",
       { name: "nope", arguments: { query: NEEDLE } }));
+    expect(audit).toHaveLength(1);
+    // Straight through callTool it is a refusal and is audited.
+    await server.callTool("nope", { query: NEEDLE });
     expect(audit).toHaveLength(2);
+    expect(audit[1]!.outcome).toBe("refused");
     expect(JSON.stringify(audit)).not.toContain(NEEDLE);
     const keys = Object.keys(audit[0]!).sort();
     expect(keys).toEqual(["masked", "on", "outcome", "seat", "tool"]);

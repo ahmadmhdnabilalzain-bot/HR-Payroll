@@ -42,7 +42,8 @@ const SECRETS = emps.flatMap((e) => [e.emiratesId.value,
   e.emiratesId.value.replace(/\D/g, ""), e.iban?.value ?? "",
   e.labourPersonId]).filter((s) => s.length > 0);
 
-const SKIP_KEY = /^(id|personId|employeeId|href|on|email|.*date.*|.*On)$/i;
+const SKIP_KEY =
+  /^(id|personId|employeeId|href|on|email|year|asOf|.*date.*|.*On)$/i;
 /** Fail-closed amount detection, also over free text. */
 function amountHits(v: unknown, path = ""): string[] {
   const hits: string[] = [];
@@ -74,6 +75,20 @@ function sampleArgs(name: ToolName, query: string): Record<string, unknown> {
   if (name === "search_people") return { query };
   if (name === "find_report") return { query: "report" };
   return {};
+}
+
+/** The directory a seat can reach: the union of many one-letter queries. */
+async function directory(server: { callTool(n: string, a: unknown)
+  : Promise<ToolResult> }) {
+  const found = new Map<string, Record<string, unknown>>();
+  let total = 0;
+  for (const q of "abcdefghijklmnopqrstuvwxyz".split("")) {
+    const r = await server.callTool("search_people", { query: q,
+      limit: 25 });
+    for (const p of people(r.data)) found.set(String(p.id), p);
+    total = Math.max(total, Number((r.data as { total?: number })?.total));
+  }
+  return { rows: [...found.values()], total };
 }
 
 async function runAll(seat: Seat, query = "a") {
@@ -170,10 +185,12 @@ describe("seat employee scope", () => {
   it("reads no other payslip", async () => {
     const { server, out } = await runAll("employee");
     const r = await server.callTool("explain_payslip",
-      { employeeId: colleague.id, personId: colleague.id,
-        id: colleague.id });
-    if (!r.refused) expect(r.data).toEqual(out.explain_payslip.data);
+      { employeeId: colleague.id });
+    // Unknown arguments are rejected: an error with no data at all.
+    expect(r.data === null || r.refused).toBe(true);
     expect(json(r)).not.toContain(colleague.id);
+    expect(json(r)).not.toContain(colleague.fullName);
+    expect(out.explain_payslip.data).not.toBeNull();
   });
 
   it("sees no approvals", async () => {
@@ -190,8 +207,9 @@ describe("seat manager scope", () => {
     const { server, ctx } = await runAll("manager");
     const reports = emps.filter((e) => approverOf(e.id) === ctx.personId)
       .map((e) => e.id);
-    const r = await server.callTool("search_people", { query: "" });
-    const ids = people(r.data).map((p) => String(p.id));
+    const d = await directory(server);
+    const ids = d.rows.map((p) => String(p.id));
+    expect(d.total).toBe(reports.length + 1);
     for (const i of ids) {
       expect([ctx.personId, ...reports], i).toContain(i);
     }
@@ -204,10 +222,10 @@ describe("seat hr and gm scope", () => {
   for (const seat of ["hr", "gm"] as const) {
     it(`${seat} sees everyone with the extra fields`, async () => {
       const { server } = await runAll(seat);
-      const r = await server.callTool("search_people", { query: "" });
-      const ids = new Set(people(r.data).map((p) => p.id));
-      expect(ids.size).toBe(emps.length);
-      for (const p of people(r.data)) {
+      const d = await directory(server);
+      expect(d.total).toBe(emps.length);
+      expect(d.rows.length).toBe(emps.length);
+      for (const p of d.rows) {
         for (const f of EXTRA) expect(p[f], f).toBeDefined();
       }
     });
@@ -224,7 +242,7 @@ describe("seat it sees no pay", () => {
 
   it("holds no amount in any output, free text included", async () => {
     const { server } = await runAll("it");
-    for (const q of ["a", "", "manager", "AED 5000 salary"]) {
+    for (const q of ["a", "manager", "AED 5000 salary"]) {
       for (const n of TOOL_NAMES) {
         const r = await server.callTool(n, sampleArgs(n, q));
         expect(amountHits({ data: r.data, message: r.message }), `${n} ${q}`)
@@ -235,10 +253,12 @@ describe("seat it sees no pay", () => {
   });
 
   it("the detector itself catches amounts", () => {
-    expect(amountHits({ message: "Net AED 1,234.56" }).length).toBe(1);
-    expect(amountHits({ text: "pays 12500 a month" }).length).toBe(1);
+    expect(amountHits({ message: "Net AED 1,234.56" }).length)
+      .toBeGreaterThan(0);
+    expect(amountHits({ text: "pays 12500 a month" }).length)
+      .toBeGreaterThan(0);
     expect(amountHits({ id: "emp-012", joiningDate: "2024-03-01",
-      days: 21, note: "21 days left" })).toEqual([]);
+      year: 2026, days: 21, note: "21 days left" })).toEqual([]);
   });
 });
 

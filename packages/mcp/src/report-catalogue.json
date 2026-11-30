@@ -10,7 +10,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "register report"
+  "keywords": [
+   "register report"
+  ]
  },
  {
   "id": "reports.departments",
@@ -23,7 +25,7 @@
    "hr",
    "gm"
   ],
-  "keywords": ""
+  "keywords": []
  },
  {
   "id": "reports.files",
@@ -36,7 +38,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "wps sif"
+  "keywords": [
+   "wps sif"
+  ]
  },
  {
   "id": "reports.nationality",
@@ -49,7 +53,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "headcount by nationality emiratisation nationals"
+  "keywords": [
+   "headcount by nationality emiratisation nationals"
+  ]
  },
  {
   "id": "reports.documents",
@@ -62,7 +68,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "documents expiring report visa passport"
+  "keywords": [
+   "documents expiring report visa passport"
+  ]
  },
  {
   "id": "reports.safety-incidents",
@@ -75,7 +83,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "safety report incidents by month severity"
+  "keywords": [
+   "safety report incidents by month severity"
+  ]
  },
  {
   "id": "reports.elements",
@@ -88,7 +98,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "X06 elements element variance basic housing allowance"
+  "keywords": [
+   "X06 elements element variance basic housing",
+   "allowance"
+  ]
  },
  {
   "id": "reports.journal",
@@ -101,7 +114,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "X08 journal debit credit finance accounting view"
+  "keywords": [
+   "X08 journal debit credit finance accounting view"
+  ]
  },
  {
   "id": "reports.analysis",
@@ -114,7 +129,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "X30 analysis builder group by measure chart pivot"
+  "keywords": [
+   "X30 analysis builder group by measure chart pivot"
+  ]
  },
  {
   "id": "reports.sign-offs",
@@ -127,7 +144,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "X32 approval report who signed off declined waiting"
+  "keywords": [
+   "X32 approval report who signed off declined",
+   "waiting"
+  ]
  },
  {
   "id": "reports.all",
@@ -140,7 +160,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "catalogue list index"
+  "keywords": [
+   "catalogue list index"
+  ]
  },
  {
   "id": "reports.trend",
@@ -153,7 +175,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "month january october gross net history"
+  "keywords": [
+   "month january october gross net history"
+  ]
  },
  {
   "id": "reports.variance",
@@ -166,7 +190,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "variance against last month why pay moved change drivers month on month"
+  "keywords": [
+   "variance against last month why pay moved change",
+   "drivers month on month"
+  ]
  },
  {
   "id": "reports.overtime",
@@ -179,7 +206,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "extra hours night work"
+  "keywords": [
+   "extra hours night work"
+  ]
  },
  {
   "id": "reports.headcount",
@@ -192,7 +221,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "joiners leavers attrition analytics"
+  "keywords": [
+   "joiners leavers attrition analytics"
+  ]
  },
  {
   "id": "reports.leave",
@@ -205,7 +236,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "annual sick unpaid balance days"
+  "keywords": [
+   "annual sick unpaid balance days"
+  ]
  },
  {
   "id": "reports.dashboard-hr",
@@ -218,7 +251,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "overview kpi people"
+  "keywords": [
+   "overview kpi people"
+  ]
  },
  {
   "id": "reports.dashboard-exec",
@@ -230,7 +265,9 @@
   "roles": [
    "gm"
   ],
-  "keywords": "general manager overview kpi"
+  "keywords": [
+   "general manager overview kpi"
+  ]
  },
  {
   "id": "reports.audit",
@@ -243,7 +280,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "log history who did what chain fingerprint"
+  "keywords": [
+   "log history who did what chain fingerprint"
+  ]
  },
  {
   "id": "reports.ask",
@@ -256,7 +295,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "X34 ask for a report in words type say find show variance headcount overtime"
+  "keywords": [
+   "X34 ask for a report in words type say find show",
+   "variance headcount overtime"
+  ]
  },
  {
   "id": "reports.gratuity-liability",
@@ -269,7 +311,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "gratuity liability department total accrued"
+  "keywords": [
+   "gratuity liability department total accrued"
+  ]
  },
  {
   "id": "reports.employer-cost",
@@ -282,7 +326,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "employer cost gross pension iloe insurance costing"
+  "keywords": [
+   "employer cost gross pension iloe insurance costing"
+  ]
  },
  {
   "id": "reports.owner-brief",
@@ -295,7 +341,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "X25 weekly pack owner general manager week to do"
+  "keywords": [
+   "X25 weekly pack owner general manager week to do"
+  ]
  },
  {
   "id": "reports.board-pack",
@@ -307,7 +355,9 @@
   "roles": [
    "gm"
   ],
-  "keywords": "X26 board directors year to date figures"
+  "keywords": [
+   "X26 board directors year to date figures"
+  ]
  },
  {
   "id": "reports.loans",
@@ -320,7 +370,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "X11 loans advances owed balance instalment"
+  "keywords": [
+   "X11 loans advances owed balance instalment"
+  ]
  },
  {
   "id": "reports.pension-contributions",
@@ -333,7 +385,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "gpssa pension uae nationals law 7 decree 57 contribution"
+  "keywords": [
+   "gpssa pension uae nationals law 7 decree 57",
+   "contribution"
+  ]
  },
  {
   "id": "reports.dews-statement",
@@ -346,7 +401,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "dews difc employer savings plan contribution statement"
+  "keywords": [
+   "dews difc employer savings plan contribution",
+   "statement"
+  ]
  },
  {
   "id": "reports.it-dashboard",
@@ -359,7 +417,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "X24 access keys webhooks audit chain import sign-in"
+  "keywords": [
+   "X24 access keys webhooks audit chain import sign-",
+   "in"
+  ]
  },
  {
   "id": "reports.cost-budget",
@@ -372,7 +433,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "X13 cost budget actual department month over under"
+  "keywords": [
+   "X13 cost budget actual department month over under"
+  ]
  },
  {
   "id": "reports.forecast",
@@ -385,7 +448,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "X35 payroll forecast plan actual estimate november december"
+  "keywords": [
+   "X35 payroll forecast plan actual estimate november",
+   "december"
+  ]
  },
  {
   "id": "reports.inspection",
@@ -398,7 +464,11 @@
    "hr",
    "gm"
   ],
-  "keywords": "X33 inspector evidence pdf register sign-offs audit chain policy versions auditor room not a filing"
+  "keywords": [
+   "X33 inspector evidence pdf register sign-offs",
+   "audit chain policy versions auditor room not a",
+   "filing"
+  ]
  },
  {
   "id": "reports.error-remedies",
@@ -411,7 +481,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "X37 payroll error correction who found fix pay run"
+  "keywords": [
+   "X37 payroll error correction who found fix pay run"
+  ]
  },
  {
   "id": "reports.anomalies",
@@ -424,7 +496,11 @@
    "hr",
    "gm"
   ],
-  "keywords": "R43 anomaly checks unusual swing duplicate iban new payee overtime bank details salary change rules"
+  "keywords": [
+   "R43 anomaly checks unusual swing duplicate iban",
+   "new payee overtime bank details salary change",
+   "rules"
+  ]
  },
  {
   "id": "reports.templates",
@@ -437,7 +513,11 @@
    "hr",
    "gm"
   ],
-  "keywords": "X12 report templates library saved views my view summary variance headcount cost centre leave salary file"
+  "keywords": [
+   "X12 report templates library saved views my view",
+   "summary variance headcount cost centre leave",
+   "salary file"
+  ]
  },
  {
   "id": "reports.recon",
@@ -450,7 +530,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "bank reconciliation statement pdf csv payroll against bank"
+  "keywords": [
+   "bank reconciliation statement pdf csv payroll",
+   "against bank"
+  ]
  },
  {
   "id": "it.report",
@@ -463,7 +546,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "it requests report turnaround stock manual steps pdf"
+  "keywords": [
+   "it requests report turnaround stock manual steps",
+   "pdf"
+  ]
  },
  {
   "id": "reports.branches",
@@ -476,7 +562,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "branch reports labour cost budget overtime coverage cost october september"
+  "keywords": [
+   "branch reports labour cost budget overtime",
+   "coverage cost october september"
+  ]
  },
  {
   "id": "fleet.report",
@@ -489,7 +578,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "fleet report cars fines cost per car per driver pdf csv excel"
+  "keywords": [
+   "fleet report cars fines cost per car per driver",
+   "pdf csv excel"
+  ]
  },
  {
   "id": "reports.okr",
@@ -502,7 +594,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "okr report objectives key results pdf csv excel"
+  "keywords": [
+   "okr report objectives key results pdf csv excel"
+  ]
  },
  {
   "id": "intel.emiratisation",
@@ -515,7 +609,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "emiratisation emirati share target gap posts hire nafis mohre cbuae banks insurers sector 45 30"
+  "keywords": [
+   "emiratisation emirati share target gap posts hire",
+   "nafis mohre cbuae banks insurers sector 45 30"
+  ]
  },
  {
   "id": "intel.pay-equity",
@@ -528,7 +625,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "pay equity gap gender nationality tenure appraisal unexplained like for like closing the gap proposal"
+  "keywords": [
+   "pay equity gap gender nationality tenure appraisal",
+   "unexplained like for like closing the gap proposal"
+  ]
  },
  {
   "id": "intel.latency",
@@ -541,7 +641,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "approval latency heatmap how long approvals wait department leave expense hire process"
+  "keywords": [
+   "approval latency heatmap how long approvals wait",
+   "department leave expense hire process"
+  ]
  },
  {
   "id": "intel.routing",
@@ -554,7 +657,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "approval routing delegate stand in on leave late service time reroute proposal"
+  "keywords": [
+   "approval routing delegate stand in on leave late",
+   "service time reroute proposal"
+  ]
  },
  {
   "id": "intel.law",
@@ -567,7 +673,11 @@
    "hr",
    "gm"
   ],
-  "keywords": "law change watch handbook policy redline source mohre legislation fta central bank sign off suggested"
+  "keywords": [
+   "law change watch handbook policy redline source",
+   "mohre legislation fta central bank sign off",
+   "suggested"
+  ]
  },
  {
   "id": "intel.gov-settings",
@@ -580,7 +690,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "governance settings modules switched on windows minimum group cooling off service time retention"
+  "keywords": [
+   "governance settings modules switched on windows",
+   "minimum group cooling off service time retention"
+  ]
  },
  {
   "id": "intel.room",
@@ -593,7 +706,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "data room investor board documents link access log contracts vesting gratuity liability confidential"
+  "keywords": [
+   "data room investor board documents link access log",
+   "contracts vesting gratuity liability confidential"
+  ]
  },
  {
   "id": "intel.esg",
@@ -606,7 +722,11 @@
    "hr",
    "gm"
   ],
-  "keywords": "esg gender pay parity emiratisation diversity commuting emissions sustainability workforce report pdf csv excel"
+  "keywords": [
+   "esg gender pay parity emiratisation diversity",
+   "commuting emissions sustainability workforce",
+   "report pdf csv excel"
+  ]
  },
  {
   "id": "accountant.workspace",
@@ -619,7 +739,11 @@
    "hr",
    "gm"
   ],
-  "keywords": "accountant external outside share workspace comments time box revoke extend period journal report read only"
+  "keywords": [
+   "accountant external outside share workspace",
+   "comments time box revoke extend period journal",
+   "report read only"
+  ]
  },
  {
   "id": "assets.register",
@@ -632,7 +756,11 @@
    "hr",
    "gm"
   ],
-  "keywords": "fixed assets register asset tag laptop vehicle furniture cost depreciation disposal books accounting finance"
+  "keywords": [
+   "fixed assets register asset tag laptop vehicle",
+   "furniture cost depreciation disposal books",
+   "accounting finance"
+  ]
  },
  {
   "id": "assets.categories",
@@ -645,7 +773,11 @@
    "hr",
    "gm"
   ],
-  "keywords": "asset categories useful life residual percentage straight line computer equipment vehicles furniture accounts"
+  "keywords": [
+   "asset categories useful life residual percentage",
+   "straight line computer equipment vehicles",
+   "furniture accounts"
+  ]
  },
  {
   "id": "assets.run",
@@ -658,7 +790,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "depreciation run monthly month close accumulated straight line sign off journal assets"
+  "keywords": [
+   "depreciation run monthly month close accumulated",
+   "straight line sign off journal assets"
+  ]
  },
  {
   "id": "assets.report",
@@ -671,7 +806,11 @@
    "hr",
    "gm"
   ],
-  "keywords": "asset register report net book value accumulated depreciation cost disposals gain loss opening balance pdf"
+  "keywords": [
+   "asset register report net book value accumulated",
+   "depreciation cost disposals gain loss opening",
+   "balance pdf"
+  ]
  },
  {
   "id": "assist.reports",
@@ -684,7 +823,11 @@
    "hr",
    "gm"
   ],
-  "keywords": "assistant ask question answer rule help leave balance payslip papers expiring requests team headcount"
+  "keywords": [
+   "assistant ask question answer rule help leave",
+   "balance payslip papers expiring requests team",
+   "headcount"
+  ]
  },
  {
   "id": "assist.rules",
@@ -697,7 +840,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "assistant rules documented how it works examples who can ask"
+  "keywords": [
+   "assistant rules documented how it works examples",
+   "who can ask"
+  ]
  },
  {
   "id": "ledger.feed",
@@ -710,7 +856,11 @@
    "hr",
    "gm"
   ],
-  "keywords": "bank feed feeds demo statement lines read pull duplicates skipped matched not connected reconciliation"
+  "keywords": [
+   "bank feed feeds demo statement lines read pull",
+   "duplicates skipped matched not connected",
+   "reconciliation"
+  ]
  },
  {
   "id": "budgets.plan",
@@ -723,7 +873,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "budget budgets plan cost centre department account month year version draft sign off finance"
+  "keywords": [
+   "budget budgets plan cost centre department account",
+   "month year version draft sign off finance"
+  ]
  },
  {
   "id": "budgets.actual",
@@ -736,7 +889,11 @@
    "hr",
    "gm"
   ],
-  "keywords": "budget against actual variance favourable adverse forecast reason missing cost centre ledger year to date"
+  "keywords": [
+   "budget against actual variance favourable adverse",
+   "forecast reason missing cost centre ledger year to",
+   "date"
+  ]
  },
  {
   "id": "budgets.approval",
@@ -749,7 +906,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "budget sign off decline reason threshold second person maker checker"
+  "keywords": [
+   "budget sign off decline reason threshold second",
+   "person maker checker"
+  ]
  },
  {
   "id": "commissions.report",
@@ -762,7 +922,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "commission report line of business motor medical property travel agent broker"
+  "keywords": [
+   "commission report line of business motor medical",
+   "property travel agent broker"
+  ]
  },
  {
   "id": "einvoice.readiness",
@@ -775,7 +938,11 @@
    "hr",
    "gm"
   ],
-  "keywords": "e-invoicing einvoice invoicing readiness dates deadline tax registration number trn vat numbering report pdf service provider"
+  "keywords": [
+   "e-invoicing einvoice invoicing readiness dates",
+   "deadline tax registration number trn vat numbering",
+   "report pdf service provider"
+  ]
  },
  {
   "id": "einvoice.checks",
@@ -788,7 +955,11 @@
    "hr",
    "gm"
   ],
-  "keywords": "invoice checks mandatory fields trn vat lines numbering gap duplicate dates fix sales supplier bills"
+  "keywords": [
+   "invoice checks mandatory fields trn vat lines",
+   "numbering gap duplicate dates fix sales supplier",
+   "bills"
+  ]
  },
  {
   "id": "einvoice.export",
@@ -801,7 +972,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "invoice export json xml checksum sha-256 verify file structured generic"
+  "keywords": [
+   "invoice export json xml checksum sha-256 verify",
+   "file structured generic"
+  ]
  },
  {
   "id": "entities.overview",
@@ -814,7 +988,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "group entities consolidated headcount payroll cost trade licence companies chairman"
+  "keywords": [
+   "group entities consolidated headcount payroll cost",
+   "trade licence companies chairman"
+  ]
  },
  {
   "id": "entities.ledger",
@@ -827,7 +1004,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "entity ledger chart of accounts journals trial balance base currency"
+  "keywords": [
+   "entity ledger chart of accounts journals trial",
+   "balance base currency"
+  ]
  },
  {
   "id": "ledger.export",
@@ -840,7 +1020,11 @@
    "hr",
    "gm"
   ],
-  "keywords": "journal export csv excel xlsx records auditors generic lines summary mapping checksum hash log exported"
+  "keywords": [
+   "journal export csv excel xlsx records auditors",
+   "generic lines summary mapping checksum hash log",
+   "exported"
+  ]
  },
  {
   "id": "gratacc.report",
@@ -853,7 +1037,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "gratuity liability end of service provision accrual report date range ledger 2210 5210 eosb"
+  "keywords": [
+   "gratuity liability end of service provision",
+   "accrual report date range ledger 2210 5210 eosb"
+  ]
  },
  {
   "id": "insights.website",
@@ -866,7 +1053,11 @@
    "hr",
    "gm"
   ],
-  "keywords": "insights website web traffic visits visitors unique sources pages devices countries trend weeks careers site analytics demo csv"
+  "keywords": [
+   "insights website web traffic visits visitors",
+   "unique sources pages devices countries trend weeks",
+   "careers site analytics demo csv"
+  ]
  },
  {
   "id": "insights.social",
@@ -879,7 +1070,11 @@
    "hr",
    "gm"
   ],
-  "keywords": "insights social media followers posts reach engagement rate linkedin instagram tiktok snapchat x top posts platform demo csv"
+  "keywords": [
+   "insights social media followers posts reach",
+   "engagement rate linkedin instagram tiktok snapchat",
+   "x top posts platform demo csv"
+  ]
  },
  {
   "id": "insights.import",
@@ -892,7 +1087,11 @@
    "hr",
    "gm"
   ],
-  "keywords": "insights import csv upload dry run sample demo source company owned accounts saved imports log clear"
+  "keywords": [
+   "insights import csv upload dry run sample demo",
+   "source company owned accounts saved imports log",
+   "clear"
+  ]
  },
  {
   "id": "labour.report",
@@ -905,7 +1104,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "crews report papers ending trades one person cover site"
+  "keywords": [
+   "crews report papers ending trades one person cover",
+   "site"
+  ]
  },
  {
   "id": "reports.learning",
@@ -918,7 +1120,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "learning report completion course department overdue expiring pdf csv excel"
+  "keywords": [
+   "learning report completion course department",
+   "overdue expiring pdf csv excel"
+  ]
  },
  {
   "id": "ledger.journals",
@@ -931,7 +1136,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "ledger journal entry post reverse manual debit credit books accounting finance sign off posted"
+  "keywords": [
+   "ledger journal entry post reverse manual debit",
+   "credit books accounting finance sign off posted"
+  ]
  },
  {
   "id": "ledger.chart",
@@ -944,7 +1152,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "chart of accounts account codes ledger by account payroll accounts 2110 5010 liability expense"
+  "keywords": [
+   "chart of accounts account codes ledger by account",
+   "payroll accounts 2110 5010 liability expense"
+  ]
  },
  {
   "id": "ledger.trial",
@@ -957,7 +1168,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "trial balance debits credits totals balance ledger accounts finance"
+  "keywords": [
+   "trial balance debits credits totals balance ledger",
+   "accounts finance"
+  ]
  },
  {
   "id": "ledger.matrix",
@@ -970,7 +1184,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "posting matrix rules event pay run pay file settlement expense accounts debit credit"
+  "keywords": [
+   "posting matrix rules event pay run pay file",
+   "settlement expense accounts debit credit"
+  ]
  },
  {
   "id": "ledger.periods",
@@ -983,7 +1200,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "periods close month end lock soft closed reopen second person sign off"
+  "keywords": [
+   "periods close month end lock soft closed reopen",
+   "second person sign off"
+  ]
  },
  {
   "id": "regroles.report",
@@ -996,7 +1216,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "regulated roles report record expiry missing"
+  "keywords": [
+   "regulated roles report record expiry missing"
+  ]
  },
  {
   "id": "reports.builder",
@@ -1009,7 +1231,11 @@
    "hr",
    "gm"
   ],
-  "keywords": "REP-018 report builder custom report dataset columns filter group sort totals saved view share download"
+  "keywords": [
+   "REP-018 report builder custom report dataset",
+   "columns filter group sort totals saved view share",
+   "download"
+  ]
  },
  {
   "id": "reports.feed",
@@ -1022,7 +1248,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "REP-020 bi feed power bi tableau spreadsheet token connect odata json export dataset"
+  "keywords": [
+   "REP-020 bi feed power bi tableau spreadsheet token",
+   "connect odata json export dataset"
+  ]
  },
  {
   "id": "reports.statutory",
@@ -1035,7 +1264,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "REP-021 statutory templates layouts forms fill own records return"
+  "keywords": [
+   "REP-021 statutory templates layouts forms fill own",
+   "records return"
+  ]
  },
  {
   "id": "sales.customers",
@@ -1048,7 +1280,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "customer customers client clients trn payment terms contact statement sales receivables"
+  "keywords": [
+   "customer customers client clients trn payment",
+   "terms contact statement sales receivables"
+  ]
  },
  {
   "id": "sales.quotes",
@@ -1061,7 +1296,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "quote quotes quotation estimate proposal sent accepted declined convert invoice sales"
+  "keywords": [
+   "quote quotes quotation estimate proposal sent",
+   "accepted declined convert invoice sales"
+  ]
  },
  {
   "id": "sales.invoices",
@@ -1074,7 +1312,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "sales invoice invoices issue sign off number credit note void vat output receivable billing"
+  "keywords": [
+   "sales invoice invoices issue sign off number",
+   "credit note void vat output receivable billing"
+  ]
  },
  {
   "id": "sales.receipts",
@@ -1087,7 +1328,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "receipt receipts received payment customer paid part paid account statement check matched"
+  "keywords": [
+   "receipt receipts received payment customer paid",
+   "part paid account statement check matched"
+  ]
  },
  {
   "id": "sales.aging",
@@ -1100,7 +1344,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "aged receivables aging ageing overdue past due debtors customers owe 1310 report"
+  "keywords": [
+   "aged receivables aging ageing overdue past due",
+   "debtors customers owe 1310 report"
+  ]
  },
  {
   "id": "schedule.list",
@@ -1113,7 +1360,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "schedule scheduled reports daily weekly monthly recurring send inbox recipients pause resume"
+  "keywords": [
+   "schedule scheduled reports daily weekly monthly",
+   "recurring send inbox recipients pause resume"
+  ]
  },
  {
   "id": "schedule.log",
@@ -1126,7 +1376,9 @@
    "hr",
    "gm"
   ],
-  "keywords": "schedule run log queued in-app inbox history runs"
+  "keywords": [
+   "schedule run log queued in-app inbox history runs"
+  ]
  },
  {
   "id": "stock.items",
@@ -1139,7 +1391,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "stock inventory items products goods sku unit of measure reorder level warehouse store cost"
+  "keywords": [
+   "stock inventory items products goods sku unit of",
+   "measure reorder level warehouse store cost"
+  ]
  },
  {
   "id": "stock.movements",
@@ -1152,7 +1407,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "stock movements inventory in out adjustment write off damaged count journal books void"
+  "keywords": [
+   "stock movements inventory in out adjustment write",
+   "off damaged count journal books void"
+  ]
  },
  {
   "id": "stock.low",
@@ -1165,7 +1423,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "low stock reorder level order shortage running out inventory"
+  "keywords": [
+   "low stock reorder level order shortage running out",
+   "inventory"
+  ]
  },
  {
   "id": "stock.valuation",
@@ -1178,7 +1439,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "stock valuation inventory value weighted average cost report pdf 1320 opening balance"
+  "keywords": [
+   "stock valuation inventory value weighted average",
+   "cost report pdf 1320 opening balance"
+  ]
  },
  {
   "id": "taxreturns.vat",
@@ -1191,7 +1455,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "vat return 201 boxes output tax input tax payable refund quarter prepared for filing portal sign off"
+  "keywords": [
+   "vat return 201 boxes output tax input tax payable",
+   "refund quarter prepared for filing portal sign off"
+  ]
  },
  {
   "id": "taxreturns.ct",
@@ -1204,6 +1471,10 @@
    "hr",
    "gm"
   ],
-  "keywords": "corporate tax return accounting profit adjustments taxable income small business relief bands due date"
+  "keywords": [
+   "corporate tax return accounting profit adjustments",
+   "taxable income small business relief bands due",
+   "date"
+  ]
  }
 ]

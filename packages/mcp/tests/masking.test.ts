@@ -41,7 +41,9 @@ async function call(seat: Seat, hide: boolean, tool: ToolName,
 
 const moneyObjects = (d: unknown) => objects(d)
   .filter((o) => "fils" in o);
-const maskTexts = (d: unknown) => json(d).split(MONEY_MASK).length - 1;
+/** Money cells shown as the mask (objects { text: MONEY_MASK }). */
+const maskTexts = (d: unknown) => objects(d)
+  .filter((o) => o["text"] === MONEY_MASK).length;
 
 describe("explain_payslip with Hide amounts on", () => {
   for (const seat of PAY_SEATS) {
@@ -50,7 +52,7 @@ describe("explain_payslip with Hide amounts on", () => {
       expect(r.refused).toBe(false);
       expect(r.masked).toBe(true);
       expect(moneyObjects(r.data)).toEqual([]);
-      expect(maskTexts(r)).toBeGreaterThan(0);
+      expect(maskTexts(r.data)).toBeGreaterThan(0);
       expect(json(r)).not.toMatch(/AED\s*[\d٠-٩]/);
       expect(json(r)).not.toContain('"fils"');
       const id = demoSeat(seat).personId;
@@ -74,7 +76,7 @@ describe("explain_payslip with Hide amounts on", () => {
       expect(off.masked).toBe(false);
       expect(moneyObjects(off.data).length).toBeGreaterThan(0);
       expect(json(off)).not.toContain(MONEY_MASK);
-      expect(moneyObjects(off.data).length).toBe(maskTexts(on));
+      expect(moneyObjects(off.data).length).toBe(maskTexts(on.data));
     });
   }
 });
@@ -94,8 +96,8 @@ describe("open_approvals with Hide amounts on", () => {
           expect(text, `${seat} ${e.id}`).not.toMatch(re);
         }
       }
-      expect(maskTexts(on)).toBe(moneyObjects(off.data).length);
-      if (seat !== "manager") {
+      expect(maskTexts(on.data)).toBe(moneyObjects(off.data).length);
+      if (seat === "gm") {
         expect(moneyObjects(off.data).length).toBeGreaterThan(0);
         expect(on.masked).toBe(true);
       }

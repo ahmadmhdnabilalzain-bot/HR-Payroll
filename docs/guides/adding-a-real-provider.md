@@ -28,7 +28,8 @@ import type { AiProvider } from "@payroll/ai";
 export const myProvider: AiProvider = {
   info: {
     id: "my-provider",
-    label: { en: "Demo model", ar: "النموذج التجريبي" }, // see step 8
+    // The label wording is the owner's call: see step 8.
+    label: { en: "Demo model", ar: "النموذج التجريبي" },
     kind: "external",
     calls: "network",
   },

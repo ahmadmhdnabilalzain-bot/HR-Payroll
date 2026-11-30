@@ -29,7 +29,7 @@ export const findReport: ToolDef = {
       .map((r, i) => {
         const label = words(r.label.en);
         const idw = words(r.id);
-        const kw = words(r.keywords ?? "");
+        const kw = words((r.keywords ?? []).join(" "));
         let score = 0;
         for (const w of qw) {
           if (label.includes(w)) score += 3;

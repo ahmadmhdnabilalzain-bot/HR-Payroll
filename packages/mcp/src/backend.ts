@@ -59,7 +59,8 @@ export interface ReportEntry {
   label: { en: string; ar: string };
   route: string;
   roles: Seat[];
-  keywords?: string;
+  /** Extra words, in short pieces (the file keeps lines short). */
+  keywords?: string[];
 }
 
 export interface McpBackend {

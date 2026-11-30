@@ -34,8 +34,10 @@ desktop MCP client -> stdio -> @payroll/mcp (one seat per process)
 ```
 
 - It uses the same seat rules and the same amount masking as the web.
-- It does not call the guard pipeline or a provider. It takes only
-  types and the `Seat` list from `@payroll/ai`.
+- It does not call the guard pipeline or a provider. From `@payroll/ai`
+  it reuses the `Seat` list, `redactIdentifiers`, `maskAmountsText` and
+  `MONEY_MASK`, so both sides mask the same way. It also reads
+  `@payroll/demo-data` and `@payroll/engine`.
 - The web never imports `@payroll/mcp`.
 
 ## Data flow for one question
@@ -104,6 +106,9 @@ implement `AiProvider`, register it, set `providerId` per client.
 ## Where things are
 
 - Contract: `packages/ai/src/types.ts`, `packages/mcp/src/contract.ts`.
+- Tests: `packages/ai/tests`, `packages/mcp/tests`,
+  `apps/web/tests/unit/assist-ai-*.test.ts`,
+  `apps/web/e2e/assist-ai.spec.ts`.
 - Guard pieces and the MCP server: see `packages/ai/README.md` and
   `packages/mcp/README.md` for the file lists.
 - Web side: `apps/web/src/assist/ai/contract.ts` (`AskAssistant`).

@@ -4,7 +4,7 @@ import type { McpBackend } from "./backend";
 import { INTERNAL_ERROR, INVALID_PARAMS, INVALID_REQUEST,
   METHOD_NOT_FOUND, asRequest, isRecord, rpcError, rpcResult,
   type JsonRpcResponse } from "./jsonrpc";
-import { NOT_ALLOWED, mayCall, sanitise, text } from "./policy";
+import { IT_NO_PAY, NOT_ALLOWED, mayCall, sanitise, text } from "./policy";
 import { explainPayslip } from "./tools/explain_payslip";
 import { findReport } from "./tools/find_report";
 import { leaveBalance } from "./tools/leave_balance";
@@ -58,7 +58,9 @@ export function createMcpServer(opts: McpServerOptions): McpServer {
     : Promise<ToolResult> {
     if (!isTool(name) || !mayCall(ctx, name)) {
       audit(name, "refused", false);
-      return { refused: true, message: NOT_ALLOWED, data: null,
+      const noPay = name === "explain_payslip" && ctx.seat === "it";
+      return { refused: true, data: null,
+        message: noPay ? `${NOT_ALLOWED} ${IT_NO_PAY}` : NOT_ALLOWED,
         masked: false };
     }
     try {
