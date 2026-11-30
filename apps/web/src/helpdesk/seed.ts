@@ -188,7 +188,7 @@ export const SEED_TICKETS: readonly Ticket[] = [
     routedBy: "word:fee|word:urgent" }),
   ticket({ n: 16, subject: "Request: letter confirming our account",
     body: "Please send a letter confirming that our company holds an " +
-      "account with the bank, for a tender.", queueId: "q-s1",
+      "account with us, for a tender.", queueId: "q-s1",
     at: at(D0, 8, 30), status: "open", priority: "normal",
     assignee: "emp-013", channel: "web", requesterName: "Yousef Demo",
     requesterEmail: "yousef@falcon-crest.example", customerRef: "cont-s4",

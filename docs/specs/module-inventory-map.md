@@ -242,6 +242,7 @@ duplicate with groups deleted by `scripts/remove-module.mjs`
 | Id | Folder | Requires | Sectors | Sections | Kinds | Slice |
 |---|---|---|---|---|---|---|
 | `crm` | crm | - | all | same | - | yes |
+| `helpdesk` | helpdesk | - | all | same | - | yes |
 | `sales` | sales | - | all | same | - | yes |
 | `purchase` | purchase | `payables` | all | same | - | yes |
 | `stock` | stock | - | all | same | - | yes |
