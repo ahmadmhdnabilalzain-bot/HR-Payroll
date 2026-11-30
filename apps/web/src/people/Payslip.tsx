@@ -30,6 +30,9 @@ import dp from "../ui/depth.module.css";
 import { LinkItem } from "../ui/RowLink";
 import { useFirstReveal } from "../ui/firstReveal";
 import { seatOf } from "../nav/seats";
+import { pensionFoot, PensionSlip } from "../pension/SlipLines";
+import { usePensionRow } from "../pension/use";
+import { useWords as usePensionWords } from "../pension/words";
 
 /** Lines whose figure is worked out, not copied from the contract. */
 const DERIVED = new Set(["overtime", "rest-day", "holiday",
@@ -279,6 +282,11 @@ function Slip(q: { slip: PayslipView }) {
   const deductions = slip.lines.filter((l) => l.group === "deduction");
   // The header and the net figure tip up into place, once per load.
   const first = useFirstReveal("payslip-head");
+  // Pension and DEWS on top of the run: null while both settings are
+  // off, so the payslip is exactly the run's.
+  const pr = usePensionRow(slip.employeeId);
+  const foot = pensionFoot(pr, usePensionWords(), lang);
+  const computed = pr?.pension.status === "computed";
   return (
     <article className={s.slip} aria-label={t("people.payslipTitle",
       { month: formatMonth(data.headline().runMonth, lang) })}>
@@ -318,7 +326,7 @@ function Slip(q: { slip: PayslipView }) {
           {deductions.map((l) => (
             <Line key={l.traceId} slip={slip} line={l} />
           ))}
-          {slip.pension !== null && (
+          {slip.pension !== null && !computed && (
             <Pension slip={slip} traceId={slip.pension.traceId} />
           )}
           <Total slip={slip} traceId={slip.deductionsTraceId}
@@ -330,9 +338,11 @@ function Slip(q: { slip: PayslipView }) {
         <Total slip={slip} traceId={slip.netTraceId}
           label={t("people.net")} value={slip.netFils} kind="net" strong />
       </dl>
+      <PensionSlip row={pr} />
       {(slip.pension !== null || slip.held !== null) && (
         <footer className={s.foot}>
-          {slip.pension !== null && <p>{slip.pension.text[lang]}</p>}
+          {slip.pension !== null && <p>{foot ?? slip.pension.text[lang]}
+          </p>}
           {slip.held !== null && <p>{t("people.held")}. {slip.held}</p>}
         </footer>
       )}
