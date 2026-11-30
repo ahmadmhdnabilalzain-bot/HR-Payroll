@@ -11,7 +11,7 @@ export const otherPayErrors = {
   OTHER_PAY_RUN_NOT_APPROVED: "A rectification names a pay run that " +
     "has been signed off.",
   OTHER_PAY_RUN_NOT_ISSUED: "A returned line needs the run's issued " +
-    "salary file.",
+    "{salaryFile}.",
   OTHER_PAY_LINE_TAKEN: "A rectification for that returned line " +
     "exists already.",
   OTHER_PAY_LINE_AMOUNT: "A returned line is paid for its own amount.",

@@ -10,7 +10,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 // native reviewed.
 export const EN = {
   "pl.title": "Supplier payments",
-  "pl.lede": "Payment batches paid in Payables. Link one to the bank " +
+  "pl.lede": "Payment batches paid in Payables. Link one to a bank " +
     "line that carries its amount. Nothing is linked for you, and the " +
     "payroll figures do not change.",
   "pl.none": "No payment batch has been paid in Payables yet.",

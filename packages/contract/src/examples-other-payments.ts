@@ -34,8 +34,8 @@ export const OTHER_PAY_EXAMPLES: Record<string, unknown> = {
     rectification: { payRunId: RUN, kind: "rejected-line",
       returnedLine: 3 } },
   OtherPayDeclineInput: { reason: "Not within the bonus policy" },
-  OtherPayPaymentInput: { reference: "ZDB-0001234" },
-  OtherPayStatementInput: { reference: "ZDB-0001234", date: "2026-12-02",
+  OtherPayPaymentInput: { reference: "STMT-0001234" },
+  OtherPayStatementInput: { reference: "STMT-0001234", date: "2026-12-02",
     amount: "2500.00", direction: "debit" },
   OtherPayChainInput: { steps: chain.steps },
 };

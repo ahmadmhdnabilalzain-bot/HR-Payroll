@@ -2,15 +2,15 @@
 import type { Area } from "../types";
 
 /**
- * Setup: the salary file route (the web side of the company's
+ * Setup: the WPS route (the web side of the company's
  * wps-route setting). HR and the General manager only; the IT manager
  * does not inherit it.
  */
 export const AREAS: readonly Area[] = [
   { id: "setup.wps-route", section: "setup", group: "pay",
-    label: { en: "Salary file route", ar: "مسار ملف الرواتب" },
+    label: { en: "WPS route", ar: "مسار نظام حماية الأجور" },
     status: "live", archetype: "ST", roles: ["hr", "gm"], noIt: true,
     route: { section: "setup", rest: ["wps-route"] },
-    keywords: "wps salary file route required excluded not confirmed " +
-      "sif bank file evidence" },
+    keywords: "wps route required excluded not confirmed sif bank " +
+      "evidence" },
 ];

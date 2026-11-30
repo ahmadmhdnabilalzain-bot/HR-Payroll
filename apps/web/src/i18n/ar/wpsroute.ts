@@ -4,24 +4,24 @@ import type { wpsroute as en } from "../en/wpsroute";
 import type { ArOf } from "../types";
 
 export const wpsroute: ArOf<typeof en> = {
-  title: "مسار ملف الرواتب",
-  lede: "هل يُنشأ ملف رواتب شهري مع كل دورة رواتب. تقرر شركتك المسار " +
+  title: "مسار {SalaryFile}",
+  lede: "هل يُنشأ {salaryFile} شهري مع كل دورة رواتب. تقرر شركتك المسار " +
     "المطبق وتحتفظ بالدليل عليه مع سجلات الشركة.",
   current: "المسار الحالي",
-  required: "ملف الرواتب مطلوب",
-  excluded: "لا ملف رواتب",
+  required: "{SalaryFile} مطلوب",
+  excluded: "لا {salaryFile}",
   unconfirmed: "لم يتم التأكد بعد",
-  requiredHelp: "يُنشأ ملف رواتب مع كل دورة رواتب، ويظهر موعد استحقاقه " +
+  requiredHelp: "يُنشأ {salaryFile} مع كل دورة رواتب، ويظهر موعد استحقاقه " +
     "وتنبيه التأخر.",
-  excludedHelp: "لا يُنشأ ملف رواتب ولا تظهر مواعيده. اختر هذا فقط " +
+  excludedHelp: "لا يُنشأ {salaryFile} ولا تظهر مواعيده. اختر هذا فقط " +
     "بدليل مكتوب محفوظ مع سجلات الشركة.",
-  unconfirmedHelp: "يبقى ملف الرواتب يُنشأ مع ملاحظة بأنه لم يتم " +
+  unconfirmedHelp: "يبقى {salaryFile} يُنشأ مع ملاحظة بأنه لم يتم " +
     "التأكد من المسار.",
   choose: "اختر المسار",
   save: "حفظ المسار",
   same: "هذا هو المسار الحالي بالفعل.",
-  saved: "حُفظ مسار ملف الرواتب: {route}.",
-  undone: "أُعيد مسار ملف الرواتب: {route}.",
+  saved: "حُفظ مسار {SalaryFile}: {route}.",
+  undone: "أُعيد مسار {SalaryFile}: {route}.",
   reissue: "الملف الذي أُنشئ لدورة سابقة يحل محله الملف التالي الذي " +
     "يُنشأ لها.",
   notYours: "الموارد البشرية والمدير العام فقط يغيّران المسار.",
@@ -29,10 +29,10 @@ export const wpsroute: ArOf<typeof en> = {
   logNone: "لا تغيير بعد. المسار هو إعداد الشركة الابتدائي.",
   logLine: "غيّر {who} المسار من {from} إلى {to} في {date}.",
   why: "لماذا هذا المسار",
-  xTitle: "مسار ملف الرواتب",
+  xTitle: "مسار {SalaryFile}",
   xSubject: "الشركة كلها",
   xSummary: "المسار الذي اختارته الشركة يحدد هل تُنشئ كل دورة رواتب " +
-    "ملف رواتب.",
+    "{salaryFile}.",
   xResult: "المسار",
   xChosen: "المسار المختار",
   xFrom: "الإعدادات",

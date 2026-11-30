@@ -99,6 +99,10 @@ function show(role: Role) {
     </LocaleProvider>);
 }
 
+const said = (k: keyof typeof en.wpsroute): string =>
+  en.wpsroute[k].replace("{SalaryFile}", "Salary file")
+    .replace("{salaryFile}", "salary file");
+
 describe("the screen", () => {
   it("shows the route, saves a change and logs it", async () => {
     show("hr");
@@ -109,12 +113,12 @@ describe("the screen", () => {
     const was = tenantRoute();
     const to = was === "required" ? "unconfirmed" : "required";
     fireEvent.click(screen.getByRole("radio",
-      { name: new RegExp(`^${en.wpsroute[to]}`) }));
+      { name: new RegExp(`^${said(to)}`) }));
     expect((save as HTMLButtonElement).disabled).toBe(false);
     fireEvent.click(save);
     expect(screen.getByTestId("chosen").textContent).toBe(to);
     expect(screen.getByText(new RegExp(
-      `changed the route from ${en.wpsroute[was]} to ${en.wpsroute[to]}`)))
+      `changed the route from ${said(was)} to ${said(to)}`)))
       .toBeTruthy();
   });
 
