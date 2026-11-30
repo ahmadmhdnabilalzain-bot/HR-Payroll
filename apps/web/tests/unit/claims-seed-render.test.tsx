@@ -86,7 +86,9 @@ describe("claims to the ledger", () => {
     expect(within(before).getByRole("link", { name: "EXB-0001" })
       .getAttribute("href")).toBe(hrefOf("ledger", "journals",
       "before:claim:clm-s1"));
-    expect(screen.getByText(/Nothing is posted yet/)).toBeTruthy();
+    // The demo's own list holds the demo opening journals only (G2).
+    expect(screen.getAllByText("Demo opening journals").length)
+      .toBeGreaterThan(0);
     cleanup();
     await show(["journals", "before:claim:clm-s1"]);
     expect(await screen.findByText("Posted before the demo, not in its " +

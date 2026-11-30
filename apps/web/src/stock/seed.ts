@@ -13,9 +13,9 @@ import { EMPTY, apply, outValue } from "./rules";
  * store with 31 items in four categories, three warehouses with bins,
  * and a month of history (opening counts, deliveries, issues, a damaged
  * item, one finished transfer and one still in transit). They are
- * history from before the ledger's window, so they post NOTHING (the
- * valuation shows their value, labelled "opening balance, not in the
- * books yet"). The whole stock, in transit included, is AED 12,120.00,
+ * history from before the ledger's window: they post once as the demo
+ * opening journal (postings.ts, `stockOpening`, G2). The whole stock, in
+ * transit included, is AED 12,120.00,
  * as it has always been. Three items are low: one on hand, one on hand
  * and one because a hold keeps units back (seedState.ts). All
  * fictional.

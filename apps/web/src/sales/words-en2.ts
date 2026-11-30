@@ -26,7 +26,8 @@ export const EN2 = {
   "inv.bookedCredited": "Booked, then reversed by its credit note, each " +
     "as its own journal.",
   "inv.opening": "Opening history from before the ledger's window: it is " +
-    "listed here and in the aged receivables, and posts no journal.",
+    "listed here and in the aged receivables, and is in the books as a " +
+    "demo opening journal.",
   "inv.reasonLabel": "Reason",
   "inv.send": "Send for sign-off", "inv.discard": "Set the draft aside",
   "inv.sent": "Sent for sign-off.",

@@ -199,13 +199,22 @@ describe("the seed posts nothing", () => {
       purchase: PURCHASE_EMPTY }, "S"));
   });
 
-  it("the ledger is the same as with an empty purchase slice", () => {
+  it("the ledger differs from an empty purchase slice only by the demo "
+    + "opening accrual of the seeded receipts (G2)", () => {
     const x = buildExtrasSource();
     const pv = buildPayView();
     const ledgerOf = (s: DemoState) =>
       buildLedger(sourcesOf(src.at(s.ibans), s, x, pv));
-    expect(ledgerOf(INITIAL)).toEqual(ledgerOf({ ...INITIAL,
-      purchase: PURCHASE_EMPTY }));
+    const seeded = ledgerOf(INITIAL).journals;
+    const empty = ledgerOf({ ...INITIAL, purchase: PURCHASE_EMPTY })
+      .journals;
+    const strip = (js: typeof seeded) => js.filter((j) =>
+      !j.id.startsWith("open:purchase:")).map((j) => ({ ...j,
+      number: "" }));
+    expect(strip(seeded)).toEqual(strip(empty));
+    expect(seeded.filter((j) => j.id.startsWith("open:purchase:"))
+      .map((j) => [j.id, j.total])).toEqual([
+      ["open:purchase:grni:po-s2", 204_000n]]);
   });
 
   it("a new receipt after the seed posts a balanced journal once", () => {

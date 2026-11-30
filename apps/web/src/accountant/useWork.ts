@@ -25,6 +25,11 @@ export interface Work {
   date(iso: string): string;
   grant: Grant | null;
   status: Status;
+  /** A stamp's person, role and day in the reader's words (a seeded
+   * stamp holds an employee id, a role key and an ISO day). */
+  who(by: string): string;
+  roleWord(role: string): string;
+  day(on: string): string;
   /** May give, extend, revoke, share, reply. */
   manage: boolean;
   /** Who is acting, and the stamp for every change. */
@@ -42,7 +47,11 @@ export function useWork(): Work {
   const name = data.employee(personFor(data, state.role)).name.en;
   const role = t(ROLE_KEY[state.role]);
   const date = (iso: string): string => formatDate(iso, lang);
+  const isRole = (r: string): r is Role => r in ROLE_KEY;
   return { say, today, date, grant: state.acctGrant, name,
+    who: (by) => /^emp-\d+$/.test(by) ? data.employee(by).name[lang] : by,
+    roleWord: (r) => isRole(r) ? t(ROLE_KEY[r]) : r,
+    day: (on) => /^\d{4}-\d{2}-\d{2}$/.test(on) ? date(on) : on,
     status: statusOf(state.acctGrant, state.acctRevoked, today),
     manage: maySee(state),
     stamp: () => ({ by: name, role, on: date(today) }) };

@@ -3,8 +3,9 @@ import type { Asset, CatId } from "./model";
 /**
  * The register before anyone acts in the demo: four assets bought
  * before the ledger's window (all names and numbers fictional). They are
- * history: they post nothing, and each carries an opening balance, its
- * accumulated depreciation as at 30 September 2026, worked out by the
+ * history: they post no live journal (they come in once as the demo
+ * opening, postings.ts `assetsOpening`), and each carries an opening
+ * balance, its accumulated depreciation as at 30 September 2026, by the
  * same straight-line rule (a test holds that). From October the monthly
  * run charges them like any other asset. The seed is code, not state,
  * so the start state stays plain data.

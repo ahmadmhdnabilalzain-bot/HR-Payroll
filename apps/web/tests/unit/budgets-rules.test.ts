@@ -109,7 +109,8 @@ describe("totals and the forecast", () => {
     }));
   });
 
-  it("the forecast is actual to date plus budget for the rest", () => {
+  it("the forecast is the budget before the books, the actual since, "
+    + "and the budget for the rest", () => {
     fc.assert(fc.property(
       fc.array(fc.integer({ min: 0, max: 1e7 }), { minLength: 12,
         maxLength: 12 }),
@@ -117,13 +118,32 @@ describe("totals and the forecast", () => {
         maxLength: 12 }), fc.integer({ min: 0, max: 11 }),
       (b, a, m) => {
         const f = figOf(false, b, a, m);
-        return f.forecast === forecastOf(b, a, m) &&
-          f.forecast === a.slice(0, m + 1).reduce((x, n) => x + n, 0) +
-            b.slice(m + 1).reduce((x, n) => x + n, 0) &&
+        const sum = (r: number[], i: number, j: number): number =>
+          r.slice(i, j).reduce((x, n) => x + n, 0);
+        const from = a.slice(0, m + 1).findIndex((n) => n !== 0);
+        if (from === -1) {
+          // No actual yet (G5): no variance, the forecast is the budget.
+          return f.reading === "none" && f.varYtd === 0 &&
+            f.varMtd === 0 && f.bpsYtd === null &&
+            f.forecast === sum(b, 0, 12);
+        }
+        return f.from === from &&
+          f.forecast === sum(b, 0, from) + forecastOf(b, a, m) &&
+          f.forecast === sum(b, 0, from) + sum(a, 0, m + 1) +
+            sum(b, m + 1, 12) &&
+          f.budgetYtd === sum(b, from, m + 1) &&
           f.varYtd === f.budgetYtd - f.actualYtd &&
           f.varMtd === (b[m] ?? 0) - (a[m] ?? 0);
       }));
   });
+
+  it("a line with no actual reads 'none', not a favourable variance",
+    () => {
+      const f = figOf(false, row(1_200_000), row(0), 9);
+      expect(f).toMatchObject({ reading: "none", varYtd: 0, bpsYtd: null,
+        actualYtd: 0, from: null });
+      expect(f.budgetYtd).toBe(1_000_000);
+    });
 
   it("when the year is over the forecast is the actual", () => {
     const a = row(1_200_000);

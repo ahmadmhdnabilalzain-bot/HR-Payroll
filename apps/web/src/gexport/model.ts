@@ -123,9 +123,10 @@ export function mapOf(log: readonly GexEvent[]): ClientMap {
 }
 
 /** Our codes, all of them: a mapping may name any account in the chart
- * the ledger keeps. */
+ * the ledger keeps, except a demo-only one (the demo opening's equity
+ * line, 3090: it is on no client's chart). */
 export const OUR_CODES: ReadonlySet<string> = new Set(
-  ACCOUNTS.map((a) => a.code));
+  ACCOUNTS.filter((a) => a.demo !== true).map((a) => a.code));
 
 /** The codes of the accounts journals can touch, in code order. */
 export const OUR_LIST: readonly string[] = [...OUR_CODES].sort();

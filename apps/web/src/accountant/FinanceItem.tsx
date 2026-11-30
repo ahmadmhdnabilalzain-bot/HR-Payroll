@@ -10,7 +10,8 @@ import s from "./accountant.module.css";
  * with the thread, where the finance officer replies and resolves. */
 export function FinanceItem(p: { id: string }) {
   const { state } = useDemo();
-  const say = useWork().say;
+  const w = useWork();
+  const say = w.say;
   const x = state.acctShares.find((h) => h.id === p.id);
   const back = (
     <a className={`${b.btn} ${b.secondary} ${s.tap}`}
@@ -26,8 +27,8 @@ export function FinanceItem(p: { id: string }) {
   return (
     <div className={s.page}>
       <div className={s.acts}>{back}</div>
-      <p className={s.note}>{say("sh.by", { name: x.stamp.by,
-        date: x.stamp.on })}{x.note === "" ? "" : `. ${x.note}`}</p>
+      <p className={s.note}>{say("sh.by", { name: w.who(x.stamp.by),
+        date: w.day(x.stamp.on) })}{x.note === "" ? "" : `. ${x.note}`}</p>
       <ItemBody share={x} />
       <Thread shareId={x.id} side="finance" />
     </div>

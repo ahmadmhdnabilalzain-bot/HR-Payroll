@@ -14,6 +14,8 @@ import {
 } from "@payroll/engine";
 import type { PayablesState, TaxCode } from "../payables/model";
 import { supplierOf, world } from "../payables/world";
+import type { DemoState } from "../demo/state";
+import { salesTaxDocs } from "../ledger/books";
 import {
   keyOf,
   PORTAL_BOXES,
@@ -24,11 +26,12 @@ import {
   type PortalEntry,
   type TaxState,
 } from "./model";
-import { salesIn, type Sale } from "./sales";
-
 /**
  * The VAT return's workings, worked out: the period's sales from the
- * sales register and its booked supplier bills from payables, put
+ * Sales module's issued invoices and credit notes (G6: Box 1 is the
+ * standard-rated net of the invoices on screen, and its VAT the output
+ * VAT the books hold in 2310 for the period) and its booked supplier
+ * bills from payables (1415 for the period), put
  * through the engine's computeVat201 with the input tax each purchase
  * claims (a person's decision, never the product's) and boxes 2, 6
  * and 7 as entered from the authority's portal. Pure: a test feeds it
@@ -37,9 +40,10 @@ import { salesIn, type Sale } from "./sales";
 export interface VatDoc {
   id: string;
   direction: "sale" | "purchase";
-  /** Sale kind word key, or the supplier and bill number. */
+  /** The customer and invoice or credit note number, or the supplier
+   * and bill number. */
   what: string;
-  /** Sale or bill id, for a link. */
+  /** Invoice or bill id, for a link. */
   ref: string;
   date: string;
   credit: boolean;
@@ -66,10 +70,32 @@ const TREATMENT: Record<TaxCode, VatTreatment | "undecided"> = {
   UND: "undecided",
 };
 
-const saleDoc = (x: Sale): VatDoc => ({ id: x.id, direction: "sale",
-  what: x.what, ref: x.id, date: x.date, credit: x.kind === "credit-note",
-  treatment: x.treatment, emirate: x.emirate, net: x.net, vat: x.vat,
-  claim: null });
+/**
+ * Where the company's standard-rated supplies are reported in Box 1: its
+ * own emirate (the demo company is in Abu Dhabi). The product does not
+ * decide a supply's place per customer; a person would change this.
+ */
+export const SELLER_EMIRATE: Emirate = "AZ";
+
+const SALE_TREATMENT: Record<string, VatTreatment> = { SR: "standard",
+  ZR: "zero-rated", EX: "exempt", OOS: "out-of-scope" };
+
+/** The sales host: the slice the Sales module keeps (read through the
+ * ledger's posting hook, never named here). */
+export type SalesHost = Pick<DemoState, "sales">;
+
+/** The period's issued invoices and credit notes from Sales, one
+ * document per tax code with the VAT Sales worked out for each line:
+ * the same documents the Sales screens list. */
+export function saleDocs(s: SalesHost, period: VatPeriod): VatDoc[] {
+  return salesTaxDocs(s, period.start, period.end).map((r): VatDoc => {
+    const treatment = SALE_TREATMENT[r.code] ?? "out-of-scope";
+    return { id: r.id, direction: "sale", what: r.label,
+      ref: r.invoiceId, date: r.date, credit: r.credit, treatment,
+      emirate: treatment === "standard" ? SELLER_EMIRATE : null,
+      net: r.net, vat: r.vat, claim: null };
+  });
+}
 
 /** Booked and paid bills dated in the period, one document a line. */
 export function purchaseDocs(p: PayablesState, t: TaxState,
@@ -89,9 +115,8 @@ export function purchaseDocs(p: PayablesState, t: TaxState,
 
 /** Every document of the period, sales first. */
 export function docsOf(p: PayablesState, t: TaxState,
-  period: VatPeriod): VatDoc[] {
-  return [...salesIn(period.start, period.end).map(saleDoc),
-    ...purchaseDocs(p, t, period)];
+  period: VatPeriod, sales: SalesHost): VatDoc[] {
+  return [...saleDocs(sales, period), ...purchaseDocs(p, t, period)];
 }
 
 const claimedOf = (d: VatDoc): bigint | null => d.claim === null ? null
@@ -128,10 +153,10 @@ export function portalOf(t: TaxState, start: string)
 }
 
 /** The whole VAT return for the period before `asOf`. */
-export function vatView(p: PayablesState, t: TaxState, asOf: string)
-  : VatView {
+export function vatView(p: PayablesState, t: TaxState, asOf: string,
+  sales: SalesHost): VatView {
   const period = vatPeriodOf(asOf);
-  const docs = docsOf(p, t, period);
+  const docs = docsOf(p, t, period, sales);
   const portal = portalOf(t, period.start);
   const r = computeVat201({ periodStart: period.start,
     periodEnd: period.end, documents: docs.map(engineDoc),

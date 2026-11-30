@@ -1,8 +1,8 @@
 import { useEffect, useMemo } from "react";
 import { useLedger } from "../ledger/sources";
 import { actualsOf } from "./actuals";
-import { lineKey, linesOf, missingOf, needsReason, type Line }
-  from "./report";
+import { askedLines, lineKey, linesOf, missingOf, neededKeys,
+  type Line } from "./report";
 import { noteMissing } from "./missing";
 import type { Bud } from "./useBud";
 import { inForce, type BudgetView } from "./world";
@@ -13,6 +13,9 @@ export interface ReportData {
   lines: Line[];
   /** Lines over the threshold with no reason for this month. */
   missing: Line[];
+  /** "cost centre|account" of every line over the threshold (a reason
+   * given or not), on what was posted in the demo. */
+  needing: string[];
   period: string;
 }
 
@@ -30,13 +33,21 @@ export function useReport(bud: Bud): ReportData {
     [api.ledger.journals, year, centres]);
   const lines = useMemo(() => linesOf(v?.cells ?? {}, act, payOk),
     [v, act, payOk]);
+  // Reasons are asked for what was posted in the demo, not for the
+  // sample company's seeded history (the demo opening journals, G2).
+  const asked = useMemo(() => askedLines(v?.cells ?? {},
+    api.ledger.journals, year, centres, payOk),
+  [v, api.ledger.journals, year, centres, payOk]);
   const s = state.budgets;
-  const missing = useMemo(() => missingOf(lines, year, month, s.settings,
-    s.reasons), [lines, year, month, s.settings, s.reasons]);
-  const needing = useMemo(() => lines.filter((l) => needsReason(l, month,
-    s.settings)).map(lineKey), [lines, month, s.settings]);
+  const missing = useMemo(() => {
+    const keys = new Set(missingOf(asked, year, month, s.settings,
+      s.reasons).map(lineKey));
+    return lines.filter((l) => keys.has(lineKey(l)));
+  }, [lines, asked, year, month, s.settings, s.reasons]);
+  const needing = useMemo(() => neededKeys(asked, month, s.settings),
+    [asked, month, s.settings]);
   useEffect(() => {
     noteMissing(s, monthOf(bud.data), payOk, needing);
   }, [s, bud.data, payOk, needing]);
-  return { v, lines, missing, period: monthOf(bud.data) };
+  return { v, lines, missing, needing, period: monthOf(bud.data) };
 }

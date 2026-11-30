@@ -1,4 +1,5 @@
 import type { ReturnedLine } from "@payroll/demo-data/run-seed";
+import type { ExpectedTie } from "@payroll/demo-data/recon-tie";
 import type {
   BankStatement,
   ExpectedItem,
@@ -25,6 +26,7 @@ export type {
   BankStatement,
   ReturnedLine,
   ExpectedItem,
+  ExpectedTie,
   LearnedRule,
   LineClass,
   Proposal,
@@ -46,6 +48,8 @@ export interface ReconData {
   files(): StatementFile[];
   statement(p: ReconPeriod): BankStatement;
   expected(p: ReconPeriod): ExpectedItem[];
+  /** What "Payroll expected" is made of, part by part, from the run. */
+  tie(p: ReconPeriod): ExpectedTie;
   /** The sample list of lines the bank gave back (run-seed.ts). */
   returned(p: ReconPeriod): ReturnedLine[];
   /** Matches one period; `run` holds the choices made so far. */

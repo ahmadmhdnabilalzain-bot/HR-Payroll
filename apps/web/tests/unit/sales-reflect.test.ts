@@ -11,7 +11,7 @@ import { inboxNotes, inboxTasks } from "../../src/home/inbox/model";
 import { accountLines, buildLedger, trialOf } from "../../src/ledger/derive";
 import { accountsFor, type Mode } from "../../src/ledger/accounts";
 import { ALL_AREAS } from "../../src/nav/areas";
-import { salesPostings } from "../../src/sales/postings";
+import { salesOpening, salesPostings } from "../../src/sales/postings";
 import type { SalesAction } from "../../src/sales/state";
 import { totalsOf } from "../../src/sales/vat";
 import { waitingFor } from "../../src/sales/work";
@@ -41,7 +41,7 @@ const src = (s: DemoState, mode: Mode) => ({ today: DAY, mode,
   run: "2026-10", runSigned: false, payLines: null,
   headcounts: new Map<string, number>(), settlements: [], claims: [],
   recon: { loaded: false, signed: false, file: null }, log: s.ledgerLog,
-  books: salesPostings(s, mode) });
+  books: salesPostings(s, mode), opening: salesOpening(s.sales, mode) });
 
 
 const inv = (customerId = "cust-s1", price = 100_000): SalesAction =>
@@ -125,7 +125,8 @@ describe("a sales walk reaches the ledger", () => {
   });
 
   it("posts once however often rebuilt; the trial balance balances; " +
-    "1310 equals what the report says is owed (new rows)", () => {
+    "1310 equals what the report says is owed, the seeded rows in the "
+    + "demo opening", () => {
     for (const mode of ["B", "S"] as const) {
       const a = buildLedger(src(w.s, mode));
       const b = buildLedger(src(w.s, mode));
@@ -143,9 +144,12 @@ describe("a sales walk reaches the ledger", () => {
     }
     const l = buildLedger(src(w.s, "B"));
     const books = accountLines(l.journals, "1310").at(-1)?.running ?? 0n;
-    const owed = world(w.s.sales).invoices.filter((i) =>
-      !i.id.startsWith("inv-s")).reduce((a, i) => a + i.owed, 0);
+    const owed = world(w.s.sales).invoices.reduce((a, i) => a + i.owed, 0);
     expect(books).toBe(BigInt(owed));
+    // Of which the seeded open invoices: the aged receivables at the start.
+    const seeded = world(w.s.sales).invoices.filter((i) =>
+      i.id.startsWith("inv-s")).reduce((a, i) => a + i.owed, 0);
+    expect(seeded).toBe(3_237_500);
   });
 
   it("a receipt on a seeded open invoice books that invoice first", () => {

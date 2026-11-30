@@ -18,7 +18,7 @@ export function reduceFeed<S extends FeedSlice>(s: S, a: FeedAction): S {
     : [];
   const pull: FeedPull = { ...a.pull, seq: f.pulls.length + 1,
     added: fresh.length };
-  return { ...s, bankFeed: { pulls: [...f.pulls, pull],
+  return { ...s, bankFeed: { ...f, pulls: [...f.pulls, pull],
     refs: fresh.length === 0 ? f.refs : { ...f.refs,
       [a.pull.period]: [...held, ...fresh] } } };
 }

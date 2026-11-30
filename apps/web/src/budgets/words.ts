@@ -21,7 +21,7 @@ export const EN = {
   "bs.signed-off": "Signed off", "bs.superseded": "Superseded",
   "bs.declined": "Declined",
   "rd.favourable": "Favourable", "rd.adverse": "Adverse",
-  "rd.level": "On budget",
+  "rd.level": "On budget", "rd.none": "No actuals yet",
   "rs.given": "Given", "rs.waiting": "Waiting for sign-off",
   "rs.declined": "Declined",
   "kind.expense": "expense", "kind.income": "income",
@@ -115,10 +115,12 @@ export const EN = {
     "income it is the actual minus the budget (earned more than " +
     "planned). A negative variance is adverse. The percentage is the " +
     "variance over the budget.",
-  "act.forecastRule": "Full-year forecast = the actual from January to " +
-    "this month plus the budget for the months still to come. Actuals " +
-    "are what the ledger holds: expense is debit minus credit, income " +
-    "is credit minus debit.",
+  "act.forecastRule": "Budget to date counts from the first month the " +
+    "books hold an actual for the line; a line with none reads No " +
+    "actuals yet and is left out of the variance. Full-year forecast = " +
+    "the budget before that month, the actual since, and the budget for " +
+    "the months still to come. Actuals are what the ledger holds: " +
+    "expense is debit minus credit, income is credit minus debit.",
   "col.cc": "Cost centre", "col.account": "Account",
   "col.budget": "Budget to date", "col.actual": "Actual to date",
   "col.var": "Variance to date", "col.pct": "Variance %",
@@ -178,13 +180,19 @@ export const EN = {
   "ex.varYtd": "Variance to date", "ex.varMtd": "Variance this month",
   "ex.forecast": "Full-year forecast", "ex.budgetLeft": "Budget for the " +
     "months still to come",
+  "ex.budgetBefore": "Budget for the months before the books hold an " +
+    "actual",
+  "ex.ruleFrom": "Budget to date is the sum of the months from the first " +
+    "month the books hold an actual for the line to this month, in whole " +
+    "fils.",
   "ex.ruleActual": "The actual is what the ledger's journals hold for " +
     "this line: expense is debit minus credit, income is credit minus " +
     "debit.",
   "ex.ruleVar": "Variance is favourable when positive: budget minus " +
     "actual for an expense, actual minus budget for income.",
-  "ex.ruleForecast": "The forecast is the actual so far plus the budget " +
-    "for the months still to come.",
+  "ex.ruleForecast": "The forecast is the budget before the books hold " +
+    "an actual, the actual since, and the budget for the months still " +
+    "to come.",
 } as const;
 
 export type WordKey = keyof typeof EN;

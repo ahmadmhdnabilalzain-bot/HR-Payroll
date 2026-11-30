@@ -48,6 +48,19 @@ export const SEED_RECHARGES: readonly Recharge[] = [
   "2026-10-26"),
 ];
 
+/** The seeded memos in Arabic. A recharge's memo is one string (the
+ * words its author typed); the seed is ours, so the list shows it in
+ * the page's language. */
+const SEED_MEMO_AR: Readonly<Record<string, string>> = {
+  "IC-S001": "خدمات الموارد البشرية والمالية المشتركة، أكتوبر",
+  "IC-S002": "دعم المنصة لمكتب الرياض، أكتوبر",
+};
+
+/** A recharge's memo in the page's language (seeded rows only). */
+export const memoIn = (r: Pick<Recharge, "id" | "memo">,
+  lang: "en" | "ar"): string =>
+  lang === "ar" ? SEED_MEMO_AR[r.id] ?? r.memo : r.memo;
+
 /** Every seeded row's id. */
 export const SEEDED_ENTITIES: ReadonlySet<string> =
   new Set(SEED_RECHARGES.map((r) => r.id));

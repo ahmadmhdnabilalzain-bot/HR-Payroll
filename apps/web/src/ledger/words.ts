@@ -69,6 +69,26 @@ export const WORDS = {
   "source.purchase": ["Goods received, not yet billed",
     "بضاعة مستلمة لم تُفوتر بعد"],
   "source.pos": ["Till shift takings", "مقبوضات وردية الصندوق"],
+  "source.opening": ["Demo opening", "افتتاحي تجريبي"],
+  // The demo opening journals (opening.ts).
+  "opening.title": ["Demo opening journals", "قيود الافتتاح التجريبية"],
+  "opening.lede": ["The sample company's history from before the " +
+    "ledger's window, posted as journals (series OB) so the books tie to " +
+    "each list: sales invoices, supplier bills, the stock count and the " +
+    "fixed assets. Demo data, invented for this demo.",
+  "تاريخ الشركة النموذجية قبل نافذة الأستاذ، مرحَّل كقيود (السلسلة OB) " +
+    "لتتطابق الدفاتر مع كل قائمة: فواتير المبيعات وفواتير الموردين وجرد " +
+    "المخزون والأصول الثابتة. بيانات تجريبية مختلَقة لهذا العرض."],
+  "opening.row": ["{n} journals", "{n} قيود"],
+  "opening.sales": ["Sales invoices, credit note and receipts",
+    "فواتير المبيعات وإشعار الدائن والإيصالات"],
+  "opening.supplier": ["Supplier bills and the paid proposal",
+    "فواتير الموردين ومقترح الدفع المدفوع"],
+  "opening.purchase": ["Goods received, not yet billed",
+    "بضاعة مستلمة لم تُفوتر بعد"],
+  "opening.stock": ["Opening stock count", "جرد المخزون الافتتاحي"],
+  "opening.assets": ["Fixed assets brought forward",
+    "الأصول الثابتة المرحَّلة من قبل"],
   // What posts next.
   "next.title": ["What posts next", "ما سيُرحَّل لاحقًا"],
   "next.sub": ["Each row is a line of the posting matrix and where it " +

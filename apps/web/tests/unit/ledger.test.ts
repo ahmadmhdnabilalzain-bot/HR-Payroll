@@ -17,6 +17,7 @@ import { matrixOf } from "../../src/ledger/matrix";
 import { payLinesOf, sourcesOf } from "../../src/ledger/sources";
 import { ledgerNotes, ledgerTasks } from "../../src/ledger/notes";
 import { waitingJournals, type LedgerDraftEvent } from "../../src/ledger/state";
+import { withoutOpening } from "./ledger-only";
 
 const src = buildDemoSource();
 const x = buildExtrasSource();
@@ -36,8 +37,12 @@ function run(s: DemoState, ...as: Action[]): DemoState {
       entry: e });
   }, s);
 }
-const ledgerOf = (s: DemoState): Ledger =>
+/** The payroll journals of a ledger: the demo opening (G2) left out
+ * (ledger-only.ts); the first test holds that the opening is there. */
+const payOnly = withoutOpening;
+const fullOf = (s: DemoState): Ledger =>
   buildLedger(sourcesOf(src.at(s.ibans), s, x, pay));
+const ledgerOf = (s: DemoState): Ledger => payOnly(fullOf(s));
 const step = (by: string, e: Record<string, unknown>): Action =>
   ({ type: "ledger-log", event: { ...e, by, on: "2026-10-27" } as
     LedgerDraftEvent });
@@ -64,9 +69,13 @@ describe("the untouched story does not move", () => {
     expect(String(h.grossTotalFils)).toBe("93868094");
     expect(String(h.sifTotalFils)).toBe("90843094");
     expect(String(h.heldNetFils)).toBe("2530000");
+    // Only the demo opening journals: no payroll journal before sign-off.
+    const full = fullOf(s);
+    expect(full.journals.length).toBe(19);
+    expect(full.journals.every((j) => j.source === "opening")).toBe(true);
     const l = ledgerOf(s);
     expect(l.journals).toEqual([]);
-    expect(l.exceptions).toEqual([]);
+    expect(full.exceptions).toEqual([]);
     expect(s.ledgerLog).toEqual([]);
   });
 
@@ -253,7 +262,8 @@ describe("the salary file marked as paid, and the statement", () => {
   });
 
   it("uses account 1010 where the tenant keeps books itself", () => {
-    const l = buildLedger({ ...sourcesOf(d0, s1, x, pay), mode: "B" });
+    const l = payOnly(buildLedger({ ...sourcesOf(d0, s1, x, pay),
+      mode: "B" }));
     // The match needs the statement; with it the cash side is 1010.
     const l2 = buildLedger({ ...sourcesOf(d0, run(s1, load), x, pay),
       mode: "B" });

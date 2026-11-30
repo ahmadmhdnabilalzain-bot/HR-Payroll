@@ -2,6 +2,7 @@ import { useDemo } from "../demo/state";
 import { useRecon } from "../recon/model";
 import type { ReconPeriod } from "../demo/data/recon-types";
 import { refsOf } from "./model";
+import { feedLog } from "./useFeed";
 import { useSay } from "./words";
 import s from "./bankfeed.module.css";
 
@@ -12,9 +13,9 @@ import s from "./bankfeed.module.css";
  */
 export function useFromFeed(period: ReconPeriod):
   (reference: string) => boolean {
-  const { state } = useDemo();
+  const { data, state } = useDemo();
   const r = useRecon(period);
-  const held = refsOf(state.bankFeed, period);
+  const held = refsOf(feedLog(data, state), period);
   const by = r.loaded?.via === "demo-feed";
   return (reference) => by && held.has(reference);
 }

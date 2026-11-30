@@ -46,7 +46,9 @@ export function bpsOf(variance: number, budget: Fils): number | null {
   return Number((BigInt(variance) * 10000n) / BigInt(budget));
 }
 
-export type Reading = "favourable" | "adverse" | "level";
+/** "none": the books hold no actual for the line yet (G5): no variance
+ * is shown or counted, rather than a 100 per cent favourable one. */
+export type Reading = "favourable" | "adverse" | "level" | "none";
 export const readingOf = (variance: number): Reading =>
   variance > 0 ? "favourable" : variance < 0 ? "adverse" : "level";
 

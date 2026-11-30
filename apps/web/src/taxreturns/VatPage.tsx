@@ -111,8 +111,9 @@ function Notes(p: { t: Tax; v: VatView }) {
 export function VatPage(p: { t: Tax }) {
   const { t } = p;
   const { say, state } = t;
+  const sales = state.sales;
   const v = useMemo(() => vatView(state.payables, state.taxReturns,
-    t.asOf), [state.payables, state.taxReturns, t.asOf]);
+    t.asOf, { sales }), [state.payables, state.taxReturns, t.asOf, sales]);
   const period = say("period", { from: t.day(v.period.start),
     to: t.day(v.period.end) });
   const sign = signOf(state.taxReturns, v.key);
