@@ -10,7 +10,7 @@ deployment). Nothing here is a compliance or certification claim: DONE means
 
 How it was built: five readers checked each item against the repository
 (paths, tests, commands verified to exist); an independent reviewer then
-re-checked a sample (see Review notes). No test in this list was newly
+re-checked about 35 items (see Review notes). No test in this list was newly
 proven beyond what the evidence line says.
 
 ## Cheap automated checks added with this document
@@ -144,7 +144,7 @@ proven beyond what the evidence line says.
 
 ### 9. Pagination and indexes for common queries
 - Browser demo deploy: N/A.
-- Real pilot deployment: PARTLY. Ledger journals/exceptions are paged; 32 migrations create indexes; no query-plan evidence.
+- Real pilot deployment: PARTLY. Ledger journals/exceptions are paged; 49 of 121 migration files create indexes; no query-plan evidence.
 - Evidence: tests/ledger-pages.test.ts (cursor, limit, full page not truncated), `grep -l "CREATE INDEX" packages/api/migrations/*.sql`.
 - Next step (API/DB): find unbounded list routes; EXPLAIN top queries on seeded data.
 
@@ -207,10 +207,10 @@ proven beyond what the evidence line says.
 ## Security
 
 ### 19. Remove exposed private keys and rotate compromised secrets
-- Browser demo deploy: PARTLY, no key material is tracked (only .env.example files; one PEM-header string is a test fixture in apps/web/tests/unit/intel-people-rules.test.ts) but no secret scan runs in CI yet.
+- Browser demo deploy: PARTLY, no key material is tracked (only .env.example files; one PEM-header string is a test fixture in apps/web/tests/unit/intel-people-rules.test.ts) but CI job 'web build' runs `pnpm secrets:bundle`, which scans only the built bundle; no repo or history secret scan runs.
 - Real pilot deployment: PARTLY, master key rotation tool exists, but there is no secret scan, history scan or incident drill.
 - Evidence: `git ls-files` shows only .env.example files; .gitignore excludes env files; packages/api/src/crypto/rotate.ts, scripts/ops/rotate-master-key.sh, packages/api/tests/master-key-rotation.test.ts; docs/ops/master-key-kms.md.
-- Next step: wire scripts/bundle-secret-scan.mjs into CI and run a full-history secret scan (lead/CI, security).
+- Next step: add a full-history secret scan (gitleaks or similar) to CI; the bundle scan is already wired (lead/CI, security).
 
 ### 20. Parameterised SQL
 - Browser demo deploy: N/A, the demo has no database.
@@ -253,7 +253,7 @@ proven beyond what the evidence line says.
 ### 26. Request limits and quotas
 - Browser demo deploy: N/A, the demo is static (render.yaml) and has no server to limit.
 - Real pilot deployment: PARTLY, DB-backed per-user/per-company limits, 1 MiB body cap and upload quota exist; numbers are unreviewed product defaults.
-- Evidence: packages/api/src/http/request-limits.ts (read 600/write 120/heavy 20 per user-min), rate-limit.ts, body-limit.ts, auth-throttle.ts, files/quota.ts (50/user, 1000/company per day); tests rate-survives-failure.test.ts, auth-throttle*.test.ts, throttle-pg.integration.test.ts (not re-run here).
+- Evidence: packages/api/src/http/request-limits.ts (read 600/write 120/heavy 20 per user-min), rate-limit.ts, body-limit.ts, auth-throttle.ts (src/http/), files/quota.ts (50/user, 1000/company per day); tests rate-survives-failure.test.ts, auth-throttle*.test.ts, throttle-pg.integration.test.ts (not re-run here).
 - Next step + owner area: owner/ops sets real numbers (request-limits.ts comment says "nobody has set these"); run the tests in CI.
 
 ### 27. Spending alerts and cutoffs
@@ -270,7 +270,7 @@ proven beyond what the evidence line says.
 
 ### 29. Validate prices, discounts and paid access server-side
 - Browser demo deploy: N/A, no billing; owner rule "no prices", nothing is charged.
-- Real pilot deployment: N/A until a billing feature exists; status NOT DONE for that future feature.
+- Real pilot deployment: N/A (no billing feature exists). If one is built, this item starts NOT DONE.
 - Evidence: grep for stripe/checkout/subscription/billing in packages/api/src finds only salary payments (payments/, payroll/sif*.ts), CRM quotes and PRO fees, not a payment processor.
 - Next step + owner area: owner decision first; no work now.
 
@@ -282,13 +282,13 @@ proven beyond what the evidence line says.
 
 ### 31. Duplicate, delayed, out-of-order payment events
 - Browser demo deploy: N/A, no payment events.
-- Real pilot deployment: N/A until billing exists; NOT DONE for that future feature.
+- Real pilot deployment: N/A (no billing feature exists). If one is built, this item starts NOT DONE.
 - Evidence: no payment-event consumer in packages/api/src. Outbound webhooks carry a stable event id (evt_...) for consumer de-duplication (webhooks/deliver.ts); that is not payment handling.
 - Next step + owner area: design idempotency keys when billing is scoped.
 
 ### 32. Failed renewals, cancellations, refunds, access changes
 - Browser demo deploy: N/A, no subscriptions or renewals.
-- Real pilot deployment: N/A until billing exists.
+- Real pilot deployment: N/A (no billing feature exists). If one is built, this item starts NOT DONE.
 - Evidence: no subscription or refund code found (grep subscription/refund). Access changes for staff (roles, API keys) are separate: apikeys/keys.ts, tests/apikeys.test.ts.
 - Next step + owner area: owner: confirm pilot contracts are invoiced off-product.
 
@@ -385,7 +385,7 @@ proven beyond what the evidence line says.
 ### 47. HTTPS, cookies, security headers
 - Browser demo deploy: PARTLY, headers (HSTS, CSP, Referrer-Policy, nosniff, Permissions-Policy) are in config and CSP-checked; live HTTPS unverified.
 - Real pilot deployment: PARTLY, API sets headers; auth looks bearer-token based, no Set-Cookie found.
-- Evidence: apps/web/scripts/csp-check.mjs; packages/api/src/http/security-headers.ts and tests/security-headers.test.ts; docs/ops/server-hardening.md.
+- Evidence: apps/web/scripts/csp-check.mjs; scripts/headers-check.mjs and .test.mjs (run in CI job 'web build' as `pnpm headers:check`; render.yaml and render.live.yaml headers identical); packages/api/src/http/security-headers.ts and tests/security-headers.test.ts; docs/ops/server-hardening.md.
 - Next step: run csp-check and header scan against live URL once one exists (ops).
 
 ### 48. Protect scheduled jobs, recover failed background work
@@ -406,3 +406,20 @@ proven beyond what the evidence line says.
 - Evidence: packages/api/tests/migrate-upgrade.integration.test.ts, migrate-runner.integration.test.ts; deploy/restore-test.sh, backup.sh; docs/ops/runbook.md section 9; monitoring-runbook.md section 10 (policy pending owner).
 - Next step: scripted deploy-N then N-1 rehearsal on compose with a restored dump (ops).
 
+
+## Review notes
+
+An independent reviewer (no access to the author's conclusions) opened the
+evidence paths of about 35 items across all eight sections and ran the two
+new check tests (8 pass). Corrections made: the dangling reference, one
+wrong path (auth-throttle is under src/http/), a wrong migration count (49
+of 121 files create indexes), item 19's contradiction with the bundle scan
+now being in CI, and the wording of N/A for items 29 to 32. Not re-checked
+by the reviewer: the claims about current failing web, engine and script
+suites (see docs/verification/hardening-2026-11-30.md for those, which were
+run here). Also noted: item 20 rests on a negative search only (no code or
+CI rule bans interpolated SQL); item 5 (inputs kept after a failed submit)
+has no dedicated test that was found, so it stays NOT DONE; no item is
+marked DONE because none has both an artefact and a recorded CI run: item
+24 (the CI audit job) becomes DONE once a CI run is cited, and item 47
+needs live HTTPS verification on a real deployment.
