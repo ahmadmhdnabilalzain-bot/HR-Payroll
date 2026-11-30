@@ -131,7 +131,28 @@ link a deal and a supplier, renew; decline with a reason, reopen, end;
 setup and library. No console errors, headings present, no dead clicks.
 Desktop and phone.
 
-See the end of this file for the counts of the final run.
+### Counts of the final run
+
+- Contracts unit tests: 8 files, 135 tests, all passing
+  (`npx vitest run tests/unit/contracts`).
+- With the registry, module-state, boundary, leak-routes, wiring,
+  setup-home and tenant-inline tests: 19 files, 217 tests, all passing.
+- Whole unit suite (524 files, 6413 tests, run before the last small
+  edits): the only failures were `crm-removal` (the base branch's
+  `packages/api/tests/wfh-settings.test.ts` names "crm_contacts"),
+  three `ui-conformance` ratchet tests (the committed audit is stale
+  for 188 routes of other modules and `payrun/RunBar.tsx`),
+  `group-tabs` (a 5 s timeout while the machine was loaded; it passes
+  with `--testTimeout=60000`), and three of this module's own that were
+  then fixed (a Setup home line, a client name in code, a key list). None
+  of the remaining failures comes from this module.
+- `pnpm lines`, `pnpm -r typecheck` and `pnpm e2e:shard verify` pass.
+- E2E `contracts.spec.ts`: 7 tests, passing on desktop and on phone
+  (14 runs), no console errors.
+- The no-dead-clicks and blank-page walks, run for the shards that hold
+  the contracts section: HR and General manager pass for every contracts
+  route; the manager shard fails only on `#/billing` tiles, `#/billing/
+  drafts` and `#/calsync/mine`, which are not this module's.
 
 ## Decisions taken
 
@@ -181,5 +202,12 @@ See the end of this file for the counts of the final run.
   `crm-removal.test.ts` ("are exactly the listed files") on the base
   branch; it is not from this module.
 - The golden text files (`e2e/golden/hr` and `gm`) walk every route in
-  `leak-routes.d`, so they need regenerating for the five new routes
-  (see the counts section for whether this was done on this branch).
+  `leak-routes.d`, so they gain the five contracts routes and a Setup
+  home line. They were NOT rewritten on this branch: the committed files
+  are already behind the base branch (other modules' routes, "Suggested
+  next steps" and so on), so the controller should regenerate them once
+  after all merges (`GOLDEN_WRITE=1`). A fresh HR run on this branch was
+  compared route by route: every figure is unchanged (net 933,730.94 and
+  the others, "4 waiting for you" on Home), the Home route differs only
+  by other modules' words ("All 9" to "All 8", "Payroll check"), and the
+  untouched demo adds no contracts note or task (unit-tested).
