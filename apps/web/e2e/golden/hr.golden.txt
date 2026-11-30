@@ -2195,6 +2195,93 @@ Youssef Adel
 [title] Search people and actions
 العربية
 ⌘K
+## #/accountant
+, HR manager
+0
+29
+3
+7
+Accountant workspace
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Chart of accounts
+Cost and budget
+Data room
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Fold the rail
+Give access
+Gratuity liability
+Hide amounts
+Home
+Inbox
+Journal export
+Journals
+MubinFlow demo: fictional data
+No accountant
+Not set
+Nothing is shared yet. Share a closed period, a journal or a report.
+Open comments
+Operations
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Reports
+Search people and actions
+Setup
+Share closed periods, journals and reports with an outside accountant for a set time. The accountant reads and comments; nothing can be changed.
+Shared items
+Signed in as
+Skip to the page
+Time box
+Trial balance
+View log
+Window ends
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Next
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Summary
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
 ## #/me/ask
 , HR manager
 29
@@ -2427,6 +2514,7 @@ Who signs it off
 Who signs off a hiring request
 Who signs off a payment run
 Who signs what
+Workflow builder
 [aria-label] 29 waiting
 [aria-label] 3 waiting
 [aria-label] 7 waiting
@@ -2559,6 +2647,78 @@ Workforce intelligence
 [aria-label] Sections
 [aria-label] العربية - Switch to Arabic (right to left)
 [placeholder] Search
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/benchmarks
+, HR manager
+29
+3
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Bands
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fold the rail
+Hide amounts
+Home
+Import a survey
+Import your own survey to see bands
+Inbox
+Load the sample file
+MubinFlow demo: fictional data
+Operations
+Paste a file with grade, job family, minimum, midpoint, maximum, a source label and a survey date. No figure appears until you do.
+Pay
+Pay bands from your own survey, by grade and job family. Nothing here is market data unless you import it.
+Pay benchmarks
+Pay gaps
+People
+Reports
+Sample data for the demo, not market data
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Step-up approval
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Pay benchmarks pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
 [title] All pages
 [title] All pages in Operations
 [title] All pages in Pay
@@ -2821,6 +2981,7 @@ Home
 Inbox
 Inside the guarantee
 Interviews
+Job postings
 Kavya Iyer
 Left inside it
 Left inside the guarantee
@@ -2832,6 +2993,7 @@ Pay
 People
 Pipeline board
 Placements
+Pool and alumni
 Rana Haddad
 Read from: the fees ledger (who was hired through an agency and the fee), the staff list (start and leaving dates) and the guarantee days the company entered from each agreement. A proposal only; the agreement's own words decide.
 Recruiting
@@ -3205,6 +3367,8 @@ Home
 In the queue
 Inbox
 Late
+Letter batches
+Letter library
 Letters
 Letters that go out as signed originals: from ready to delivered, one step at a time, with a run sheet for whoever carries them.
 Mark printed
@@ -5643,6 +5807,7 @@ Traffic fines report
 29
 3
 7
+Accountant workspace
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
@@ -6271,7 +6436,6 @@ Youssef Adel
 ⌘K
 ## #/intel/step-up
 , HR manager
-/
 0
 29
 3
@@ -6299,7 +6463,6 @@ FK
 Fatima Al Ketbi
 Fill a sample account
 Fold the rail
-Governance
 Grace Wanjiru
 Hamdan Al Dhaheri
 Hessa Al Mheiri
@@ -6329,6 +6492,7 @@ Omar Farouk
 Open
 Operations
 Pay
+Pay benchmarks
 People
 Priya Nair
 Rafiq Hossain
@@ -6360,8 +6524,8 @@ Youssef Adel
 [aria-label] All pages in Setup
 [aria-label] Display and language
 [aria-label] Hide amounts
+[aria-label] In this group
 [aria-label] Loading
-[aria-label] Location
 [aria-label] Messages
 [aria-label] MubinFlow
 [aria-label] New step-up request
@@ -9798,6 +9962,7 @@ Hiring requests
 Home
 Inbox
 Interviews
+Job postings
 Jonas Becker Systems engineer 31 Jan 2026 Given 20 Jan 2026 Withdrawn
 Last role was Credit analyst, the same job as this opening.
 Last role was Relationship manager, the same job as this opening.
@@ -9817,6 +9982,7 @@ Pay
 People
 People who left and agreed to hear about openings. Nobody is listed without consent given at exit.
 Pipeline board
+Pool and alumni
 Rania Khoury
 Rania Khoury Relationship officer 31 Aug 2025 Given 20 Aug 2025 Withdrawn
 Recruiting
@@ -10407,6 +10573,7 @@ open Reviewer
 A line about it
 AED
 AED 1,793,441.10
+Accountant workspace
 Add to the room
 All pages
 Anti-bribery policy
@@ -12292,6 +12459,7 @@ Your settlement document
 29
 3
 7
+Accountant workspace
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
@@ -12455,6 +12623,7 @@ What posts next
 6990 Exchange differences Expense Dr Normal – Currency gains and losses.
 7
 Account Type Normal side Class Payroll account Holds
+Accountant workspace
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
@@ -12540,6 +12709,7 @@ Trial balance
 AED
 AED 0.00
 Account Debit Credit Balance Side
+Accountant workspace
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
@@ -12623,6 +12793,7 @@ Trial balance
 3
 7
 A claim posts to the account its category names on the Expense accounts screen in Setup. The VAT shown on the receipt is held in the pending VAT account until a person decides; when none is entered, none is posted. A claim is repaid with the salary file, outside the file.
+Accountant workspace
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
@@ -12746,6 +12917,7 @@ Which event posts which accounts. The demo makes its journals from this table, s
 3
 7
 A month is open, soft-closed or closed. Moving one needs a reason and a second person to sign it off. A closed month stays closed; a late event posts to the next open month, tagged with the month it belongs to.
+Accountant workspace
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask to soft-close
@@ -12942,6 +13114,216 @@ Which ledger account each kind of expense claim posts to. These are starting cho
 [aria-label] Changes so far
 [aria-label] Display and language
 [aria-label] Expense accounts
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/mailmerge
+, HR manager
+29
+3
+7
+A first-day welcome with manager and branch.
+A plain first written warning to complete by hand.
+A short confirmation of the job, signed by HR.
+All
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Bank letter
+Certificate
+Change of job title
+Check a letter
+Confirms a new title and reporting line.
+Confirms employment and monthly salary (HR and General manager).
+Contract change
+Copy as a merge template
+E-signatures
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Experience certificate
+Experience letter
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Fold the rail
+Follows the rule: Bank letter
+Follows the rule: Experience letter
+Follows the rule: Hiring request
+Follows the rule: No-objection letter
+Follows the rule: Proof of address
+Follows the rule: Proof of employment
+Follows the rule: Salary certificate
+Follows the rule: Visa or embassy letter
+For a bank: your job, joining date and salary.
+For an embassy, with your passport and job.
+From the request templates
+General
+General manager
+HR help desk
+HR manager
+Hide amounts
+Home
+Inbox
+Letter batches
+Letter library
+Letter library and mail merge
+Letters
+Letters staff can ask for. Copy one to merge it for many people.
+Library samples
+MubinFlow demo: fictional data
+New blank template
+No-objection letter
+Offer
+Offer of employment
+Onboarding
+Operations
+Paper letters
+Pay
+Pay change notice
+People
+Profile changes
+Proof of address
+Proof of employment
+Reports
+Role and dates, signed by HR.
+Role, start date and manager for a new joiner.
+Salary certificate
+Sample wording, check with your lawyer.
+Search people and actions
+Setup
+Shows the new monthly salary (HR and General manager).
+Signed by
+Signed in as
+Skip to the page
+Staff requests
+Start from sample wording, fill each letter from the people records, and make one letter for each person you choose. Who signs comes from the Who signs table: you never pick it for a person.
+That you work here, with your job and joining date.
+The company has no objection, for the purpose you pick.
+Travel and tickets
+Use this sample
+Verifiable letters
+Visa or embassy letter
+Waiting on HR
+Warning
+Welcome letter
+Written warning
+You have no templates yet. Use a sample to start.
+Your job and how long you have worked here.
+Your monthly salary and job, for a bank or landlord.
+Your name and Emirates ID with the company address.
+Your templates
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Category
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Search templates
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[placeholder] Search templates
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/mailmerge/batches
+, HR manager
+29
+3
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Check a letter
+E-signatures
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Fold the rail
+HR help desk
+Hide amounts
+Home
+Inbox
+Letter batches
+Letter library
+Letters
+MubinFlow demo: fictional data
+No batch yet.
+Operations
+Paper letters
+Pay
+People
+Profile changes
+Recent batches
+Reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Staff requests
+Travel and tickets
+Verifiable letters
+Waiting on HR
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
 [aria-label] Hide amounts
 [aria-label] In this group
 [aria-label] Loading
@@ -15953,6 +16335,7 @@ Users
 Vikram Rao
 Who decides leave and claims while the person who decides is away. HR or the General manager signs off every cover, so no one covers for themself.
 Who signs what
+Workflow builder
 [aria-label] 29 waiting
 [aria-label] 3 waiting
 [aria-label] 7 waiting
@@ -18669,6 +19052,7 @@ How this is worked out: Outstanding
 If hired on time, payable from 1 March 2027
 Inbox
 Interviews
+Job postings
 Layla Barakat
 Mark payable
 Marked payable
@@ -18688,6 +19072,7 @@ Payments officer
 People
 Person
 Pipeline board
+Pool and alumni
 Rafiq Hossain
 Rashid Al Falasi
 Recruiting
@@ -20268,6 +20653,7 @@ Variance
 A view of the month's pay for the finance team, worked out from the October run totals. It is not an accounting entry: nothing is posted, and account codes are for your accountant to map. Employer costs are not in it. Figures with a dotted line open how they are worked out.
 AED
 AED 938,680.94
+Accountant workspace
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
@@ -22018,6 +22404,8 @@ Hide amounts
 Home
 Inbox
 Leave encashment form
+Letter batches
+Letter library
 Letters
 Moza Al Kaabi
 MubinFlow demo: fictional data
@@ -23201,6 +23589,8 @@ JR
 Jose Reyes · Change: Mobile number
 Jose Reyes · What is the overtime line on my payslip?
 LK
+Letter batches
+Letter library
 Letter request
 Letters
 Lina Khoury · Change: Home address
@@ -23358,6 +23748,7 @@ In hiring
 Inbox
 Information technology
 Interviews
+Job postings
 Left
 Lina Khoury
 MubinFlow demo: fictional data
@@ -23369,6 +23760,7 @@ Owner
 Pay
 People
 Pipeline board
+Pool and alumni
 Position
 Positions the General manager has budgeted, by department, and what is spent against each.
 Rashid Al Falasi
@@ -23479,6 +23871,7 @@ In review
 Inbox
 Information technology
 Interviews
+Job postings
 MubinFlow demo: fictional data
 Offers
 On hold
@@ -23489,6 +23882,7 @@ Payments officer
 People
 Pipeline board
 Plan
+Pool and alumni
 Raised by
 Recruiting
 Recruiting offers
@@ -23586,6 +23980,7 @@ Home
 Inbox
 Information technology
 Interviews
+Job postings
 MubinFlow demo: fictional data
 Offers
 On hold
@@ -23597,6 +23992,7 @@ Pay
 People
 Pipeline board
 Place
+Pool and alumni
 Recruiting
 Recruiting offers
 Recruiting reports
@@ -23697,6 +24093,7 @@ Inbox
 Interview
 Interview on 29 Oct 2026
 Interviews
+Job postings
 Joins on 16 Nov 2026
 Layla Barakat
 Move to Interview
@@ -23714,6 +24111,7 @@ Pay
 People
 Peter Lindqvist
 Pipeline board
+Pool and alumni
 Recruiting
 Recruiting offers
 Recruiting reports
@@ -23822,6 +24220,7 @@ Hiring requests
 Home
 Inbox
 Interviews
+Job postings
 Kavya Iyer
 Letter
 Mona Elsayed
@@ -23840,6 +24239,7 @@ Out
 Pay
 People
 Pipeline board
+Pool and alumni
 Recruiting
 Recruiting offers
 Recruiting reports
@@ -23939,6 +24339,7 @@ Home
 In this list
 Inbox
 Interviews
+Job postings
 MubinFlow demo: fictional data
 Offers
 Open positions
@@ -23947,6 +24348,7 @@ Pay
 People
 Pipeline board
 Place
+Pool and alumni
 Recruiting
 Recruiting offers
 Recruiting reports
@@ -24453,6 +24855,8 @@ Home
 In progress
 Inbox
 LK
+Letter batches
+Letter library
 Letters
 Lina Khoury
 Mark done
@@ -24575,6 +24979,8 @@ Issued
 JW
 James Whitfield
 Letter
+Letter batches
+Letter library
 Letters
 MubinFlow demo: fictional data
 No-objection letter
@@ -25342,6 +25748,8 @@ Home address
 Inbox
 Jose Reyes
 Khalifa City, Abu Dhabi
+Letter batches
+Letter library
 Letters
 Lina Khoury
 Marital status
@@ -25442,6 +25850,8 @@ Hide amounts
 Home
 Inbox
 Jose Reyes
+Letter batches
+Letter library
 Letters
 Maria Santos
 MubinFlow demo: fictional data
@@ -25538,6 +25948,8 @@ High
 Home
 I cannot open my documents page
 Inbox
+Letter batches
+Letter library
 Letters
 MubinFlow demo: fictional data
 Needs a reply
@@ -25683,6 +26095,7 @@ To do
 Users
 Waiting
 Who signs what
+Workflow builder
 [aria-label] 29 waiting
 [aria-label] 3 waiting
 [aria-label] 7 waiting
@@ -25789,6 +26202,7 @@ Users
 Waiting
 Waiting for sign-off
 Who signs what
+Workflow builder
 [aria-label] 29 waiting
 [aria-label] 3 waiting
 [aria-label] 4 Waiting: show these
@@ -28800,6 +29214,8 @@ Inbox
 Issued
 Kavya Iyer
 Letter
+Letter batches
+Letter library
 Letters
 Maria Santos
 MubinFlow demo: fictional data
@@ -28895,7 +29311,9 @@ Hide amounts
 Home
 Inbox
 It looks up letters issued from here only. It shows who issued the letter, when and for whom, and never a pay figure. It is not a check by any authority and carries no legal weight.
+Letter batches
 Letter code
+Letter library
 Letters
 MubinFlow demo: fictional data
 Operations
@@ -29292,6 +29710,207 @@ Youssef Adel
 [title] Search people and actions
 العربية
 ⌘K
+## #/people/recruiting/postings
+, HR manager
+29
+3
+7
+Advertised jobs
+Agency placements
+All pages
+Alumni
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Boards
+Candidates
+Corporate banking
+Credit analyst
+Credit and risk
+Demo board
+Demo board. Demonstration board. Simulated: nothing leaves the demo.
+Draft Not posted yet. Post
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fold the rail
+Hide amounts
+Hiring budget
+Hiring requests
+Home
+How a posting is built: the board takes the requisition's job post (title, summary, duties, what you need, closing date). The Demo board refuses a post with no title, a summary under 20 characters, no duties, no closing date or a closing date that has passed.
+Inbox
+Interviews
+Job postings
+MubinFlow demo: fictional data
+Offers
+Open positions
+Operations
+Pay
+People
+Pipeline board
+Pool and alumni
+Positions HR marked as published also show on the career page, which anyone can open without signing in. Open the career page
+Post an open requisition to a job board, close it and post it again. Boards here are simulated: nothing is sent outside the demo.
+Postings by requisition and board
+Recruiting
+Recruiting offers
+Recruiting reports
+Referrals and agencies
+Relationship manager
+Reports
+Requisition Board Status Detail Action
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Post Credit analyst to the Demo board
+[aria-label] Post Relationship manager to the Demo board
+[aria-label] Postings by requisition and board
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/people/recruiting/pool-match
+, HR manager
+29
+3
+7
+A person scores up to 100 against the requisition: 40 for the same job, 15 for each skill the two jobs share (at most 3), 15 for the same department. Skills come from a fixed table by job, shown in the explanation. Only the last role is read: no pay, age or nationality.
+Advertised jobs
+Agency placements
+All pages
+Alumni
+Alumni matches
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Candidates
+Credit analyst, Credit and risk
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Explain
+FK
+Fatima Al Ketbi
+Fold the rail
+For an open requisition, people from the talent pool and alumni who share its skills or department. It is a suggestion for HR to act on, not a ranking of people.
+Hide amounts
+Hiring budget
+Hiring requests
+Home
+Inbox
+Interviews
+Invite to apply
+Job postings
+Mona Elsayed Credit analyst 15 of 100 Skills: credit
+MubinFlow demo: fictional data
+Offers
+Omar Haddad Credit analyst 15 of 100 Skills: credit
+Open positions
+Open requisition
+Operations
+Pay
+People
+Person Last role Score Why Action
+Pipeline board
+Pool and alumni
+Pool and alumni match
+Rania Khoury Relationship officer 45 of 100 Skills: client relationships, sales. Same department
+Recruiting
+Recruiting offers
+Recruiting reports
+Referrals and agencies
+Relationship manager, Corporate banking
+Reports
+Sana Qureshi Credit analyst 15 of 100 Skills: credit
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Talent pool
+Talent pool matches
+Tariq Mansoor Relationship manager 100 of 100 Same job. Skills: client relationships, sales, credit. Same department
+The match rule
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Alumni matches
+[aria-label] Display and language
+[aria-label] Explain the score for Mona Elsayed
+[aria-label] Explain the score for Omar Haddad
+[aria-label] Explain the score for Rania Khoury
+[aria-label] Explain the score for Sana Qureshi
+[aria-label] Explain the score for Tariq Mansoor
+[aria-label] Hide amounts
+[aria-label] How scored
+[aria-label] In this group
+[aria-label] Invite Mona Elsayed to apply for Relationship manager
+[aria-label] Invite Omar Haddad to apply for Relationship manager
+[aria-label] Invite Rania Khoury to apply for Relationship manager
+[aria-label] Invite Sana Qureshi to apply for Relationship manager
+[aria-label] Invite Tariq Mansoor to apply for Relationship manager
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Talent pool matches
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
 ## #/people/papers/pro
 , HR manager
 29
@@ -29572,6 +30191,7 @@ Inbox
 Interview slots and links
 Interviews
 Interviews booked
+Job postings
 MubinFlow demo: fictional data
 New applicant: Omar Haddad
 New applicant: Tess Alvarez
@@ -29583,6 +30203,7 @@ Operations
 Pay
 People
 Pipeline board
+Pool and alumni
 Rank candidates
 Read a CV
 Recruiting
@@ -29694,6 +30315,7 @@ Ibrahim Yusuf
 Inbox
 Interview
 Interviews
+Job postings
 Kavya Iyer
 Layla Barakat
 Mona Elsayed
@@ -29714,6 +30336,7 @@ People
 Peter Lindqvist
 Pipeline
 Pipeline board
+Pool and alumni
 Priya Nair
 Recruiter (HR), target 3 days
 Recruiter (HR), target 7 days
@@ -29817,6 +30440,7 @@ Home
 Inbox
 Interview with the hiring manager
 Interviews
+Job postings
 Layla Barakat
 MubinFlow demo: fictional data
 Offers
@@ -29826,6 +30450,7 @@ Panel
 Pay
 People
 Pipeline board
+Pool and alumni
 Rashid Al Falasi, Grace Wanjiru, Arjun Menon
 Recruiting
 Recruiting offers
@@ -29920,6 +30545,7 @@ Hiring requests
 Home
 Inbox
 Interviews
+Job postings
 Letter
 Monthly pay
 MubinFlow demo: fictional data
@@ -29932,6 +30558,7 @@ Out
 Pay
 People
 Pipeline board
+Pool and alumni
 Recruiting
 Recruiting offers
 Recruiting reports
@@ -30033,6 +30660,7 @@ Interview 2 9 0
 Interview 9 75%
 Interviews
 Job portal 9 4 2 1
+Job postings
 Keep a candidate's data, months after the last step
 Keep in the talent pool, months
 MubinFlow demo: fictional data
@@ -30046,6 +30674,7 @@ Operations
 Pay
 People
 Pipeline board
+Pool and alumni
 Recruiting
 Recruiting offers
 Recruiting reports
@@ -30206,6 +30835,7 @@ Why they fit
 3
 7
 A period's posted journals as a file for the client's own records and auditors.
+Accountant workspace
 All pages
 All reports
 Analysis and trail
@@ -30281,6 +30911,7 @@ Payroll trend
 People
 People and dashboards
 Periods and close
+Periods, journals and reports shared with an outside accountant for a set time, with comments.
 Posting matrix
 Process and rules
 Ready reports to open, with the view you saved.
@@ -30382,6 +31013,7 @@ Workforce ESG report
 [title] Notifications, 13 unread
 [title] Open another page
 [title] Open, soft-closed and closed months, and who signs a close.
+[title] Periods, journals and reports shared with an outside accountant for a set time, with comments.
 [title] Ready reports to open, with the view you saved.
 [title] Search people and actions
 [title] The accounts the books use, payroll accounts marked.
@@ -30908,6 +31540,7 @@ Youssef Adel
 7
 AED
 AED 1,793,441.10
+Accountant workspace
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 As if each person left on 27 Oct 2026, with basic salary as in the October pay run. Unpaid leave is counted as 0 days. Labour Law gratuity only: leave pay, notice pay and other dues are not in it. James Whitfield has left; the gratuity is in the final settlement and not in this total. Figures with a dotted line open how they are worked out.
@@ -31174,6 +31807,7 @@ Skip to the page
 Users
 View log
 Who signs what
+Workflow builder
 [aria-label] 29 waiting
 [aria-label] 3 waiting
 [aria-label] 7 waiting
@@ -31963,6 +32597,7 @@ Workforce planning
 9,509,429.79
 AED
 AED 9,509,429.79
+Accountant workspace
 Actual pay, January to October
 All departments
 All pages
@@ -32068,6 +32703,7 @@ Whole company AED 11,422,800.00 AED 9,519,000.00 AED 9,509,429.79 AED 9,570.21 u
 7
 AED
 AED 11,379,979.79
+Accountant workspace
 All pages
 Apr 2026 Actual, paid AED 951,900.00 AED 951,900.00 On budget –
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
@@ -32164,6 +32800,7 @@ Year end, estimate (AED 42,820.21 under against the plan)
 3
 7
 A period's posted journals as a file for the client's own records and auditors.
+Accountant workspace
 All pages
 All reports
 Analysis and trail
@@ -32240,6 +32877,7 @@ Payroll trend
 People
 People and dashboards
 Periods and close
+Periods, journals and reports shared with an outside accountant for a set time, with comments.
 Posting matrix
 Process and rules
 Ready reports to open, with the view you saved.
@@ -32340,6 +32978,7 @@ Workforce ESG report
 [title] Notifications, 13 unread
 [title] Open another page
 [title] Open, soft-closed and closed months, and who signs a close.
+[title] Periods, journals and reports shared with an outside accountant for a set time, with comments.
 [title] Ready reports to open, with the view you saved.
 [title] Search people and actions
 [title] The accounts the books use, payroll accounts marked.
@@ -33797,6 +34436,7 @@ Users
 Users and roles
 Vikram Rao
 Who signs what
+Workflow builder
 [aria-label] 29 waiting
 [aria-label] 3 waiting
 [aria-label] 7 waiting
@@ -33909,6 +34549,7 @@ Skip to the page
 Users
 What each role can do, and who holds it. A role is a set of actions; people can hold more than one.
 Who signs what
+Workflow builder
 [aria-label] 29 waiting
 [aria-label] 3 waiting
 [aria-label] 7 waiting
@@ -34033,6 +34674,7 @@ Time
 Users
 Who can do what
 Who signs what
+Workflow builder
 [aria-label] 29 waiting
 [aria-label] 3 waiting
 [aria-label] 7 waiting
@@ -34128,6 +34770,7 @@ Users
 Who decides
 Who decides each kind of request. The person who prepares something never decides it too.
 Who signs what
+Workflow builder
 [aria-label] 29 waiting
 [aria-label] 3 waiting
 [aria-label] 7 waiting
@@ -34219,6 +34862,7 @@ Signed in as
 Skip to the page
 Users
 Who signs what
+Workflow builder
 [aria-label] 29 waiting
 [aria-label] 3 waiting
 [aria-label] 7 waiting
@@ -34310,6 +34954,7 @@ Skip to the page
 Users
 Users without it
 Who signs what
+Workflow builder
 [aria-label] 29 waiting
 [aria-label] 3 waiting
 [aria-label] 7 waiting
@@ -34430,6 +35075,7 @@ Skip to the page
 Users
 Vikram Rao
 Who signs what
+Workflow builder
 [aria-label] 29 waiting
 [aria-label] 3 waiting
 [aria-label] 7 waiting
@@ -37545,6 +38191,7 @@ Up to
 Users
 Who signs off each kind of request. The person who prepares something never signs it off too.
 Who signs what
+Workflow builder
 [aria-label] 29 waiting
 [aria-label] 3 waiting
 [aria-label] 7 waiting
@@ -40062,5 +40709,87 @@ Work from home
 absence without a justification
 hours below the standard day
 late arrival
+العربية
+⌘K
+## #/workflow
+, HR manager
+29
+3
+7
+Access requests
+Access review
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Auditor access
+Build the sign-off route of a request type: who signs off, in which order, when a step applies, when it escalates and who is told. A type keeps its fixed chain until you switch its custom route on.
+Change sign-off
+Decision cover
+Duties
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expense claim
+FK
+Fatima Al Ketbi
+Fixed chain (no route built)
+Fold the rail
+Hide amounts
+Home
+Inbox
+MubinFlow demo: fictional data
+Operations
+Pay
+People
+Permissions
+Reports
+Roles
+Search people and actions
+Setup
+Sign-in
+Sign-off levels
+Sign-off rules
+Signed in as
+Skip to the page
+Steps: 0
+Types that can follow a custom route today: Expense claim. Every other type follows its fixed chain.
+Users
+Who signs what
+Workflow builder
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Open the route for Expense claim
+[aria-label] Request type
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
 العربية
 ⌘K
