@@ -20,8 +20,8 @@ export function ForecastScreen() {
     const meta = b.months[i]!;
     return [x.label, x.kind === "estimate" ? "Estimate"
       : meta.paid ? "Actual, paid" : "Actual, waiting for sign-off",
-    m(x.budget), m(x.amount), overUnder(x.difference as Fils, m),
-    changes(i)];
+    { fils: x.budget }, { fils: x.amount },
+    overUnder(x.difference as Fils, m), changes(i)];
   });
   const end = (b.total.yearEnd - b.total.budgetYear) as Fils;
   return (

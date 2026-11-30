@@ -2,9 +2,10 @@ import { useRef } from "react";
 import { useFlip } from "../../demo/motion";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
-import { FilterList, PageHead } from "../../ui/templates";
+import { Empty, FilterList, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { Outside } from "../team/common";
+import { useUi } from "../../time/uiWords";
 import { packCount, waitingFor, type EsignRow } from "./model";
 import { PaperRow, type PaperKind } from "./PaperRow";
 import { useEsign, useSigner, type Signer } from "./Sign";
@@ -98,10 +99,12 @@ function Links() {
 }
 
 function LinkHelp() {
+  const ui = useUi();
   return (
     <div className={`${t.page} ${s.page}`}>
       <PageHead title="A signing link" lede={"Open the link HR passed on " +
-        "to you. It shows the papers waiting for your signature."} />
+        "to you. It shows the papers waiting for your signature."}
+      state={{ word: ui("st.link"), tone: "warning" }} />
     </div>
   );
 }
@@ -124,6 +127,7 @@ function LinkPage(p: { k: string }) {
  */
 export function ToSign(p: { signer: Signer; title: string; lede: string }) {
   const { rows } = useEsign();
+  const ui = useUi();
   const mine = rows.filter((r) => r.doc.signers.some((x) =>
     x.personId === p.signer.by));
   const waiting = waitingFor(mine, p.signer.by);
@@ -150,12 +154,15 @@ export function ToSign(p: { signer: Signer; title: string; lede: string }) {
       </section>);
   return (
     <div className={`${t.page} ${s.signPage}`} ref={page}>
-      <PageHead title={p.title} lede={p.lede} />
+      <PageHead title={p.title} lede={p.lede}
+        state={waiting.length > 0
+          ? { word: ui("st.toSign", { n: waiting.length }), tone: "warning" }
+          : { word: ui("st.upToDate"), tone: "success" }} />
       {waiting.length === 0 ? (
         <section className={s.section} aria-labelledby="ts-wait">
           <h2 id="ts-wait" className={s.sectionTitle} data-flip="h-wait">
             {E.waitingYou(0)}</h2>
-          <p className={s.note}>{E.nothing}</p>
+          <Empty compact title={E.nothing} />
         </section>
       ) : list("ts-wait", E.waitingYou(waiting.length), "h-wait", waiting,
         "mine")}

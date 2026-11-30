@@ -38,7 +38,8 @@ export function CostBudgetScreen(p: ViewProps) {
   const note = b.basis + " " + b.forecastNote;
   if (one !== undefined) {
     const rows = one.months.map((x) => [x.label,
-      x.kind === "actual" ? "Actual" : "Estimate", m(x.budget), m(x.amount),
+      x.kind === "actual" ? "Actual" : "Estimate", { fils: x.budget },
+      { fils: x.amount },
       overUnder(x.difference as Fils, m)]);
     return (
         <ReportPage title={`Cost and budget: ${one.departmentText}`}
@@ -57,9 +58,9 @@ export function CostBudgetScreen(p: ViewProps) {
   const rows = [...b.rows, b.total].map((r) => {
     const toDate = (r.actualToDate - r.budgetToDate) as Fils;
     const end = (r.yearEnd - r.budgetYear) as Fils;
-    return [r.departmentText, m(r.budgetYear), m(r.budgetToDate),
-      m(r.actualToDate), overUnder(toDate, m),
-      m(r.yearEnd) + " (estimate)", overUnder(end, m)];
+    return [r.departmentText, { fils: r.budgetYear },
+      { fils: r.budgetToDate }, { fils: r.actualToDate },
+      overUnder(toDate, m), { fils: r.yearEnd }, overUnder(end, m)];
   });
   return (
       <ReportPage title="Cost and budget" period="2026, by department"
@@ -72,7 +73,7 @@ export function CostBudgetScreen(p: ViewProps) {
           { label: "Budget to October", end: true },
           { label: "Actual to October", end: true },
           { label: "Over or under", end: true },
-          { label: "Year end", end: true },
+          { label: "Year end (estimate)", end: true },
           { label: "Year end against budget", end: true }]}
         rows={rows} note={note} csvName="cost-budget-2026.csv" />
   );

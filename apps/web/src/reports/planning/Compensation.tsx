@@ -200,12 +200,11 @@ export function CompensationScreen() {
                 <tr key={p.departmentId}>
                   <th scope="row">{p.departmentText}</th>
                   <td data-end="true">{p.eligible}</td>
-                  <td data-end="true">{money(p.pool)}</td>
-                  <td data-end="true">
-                    {money(stepFils(m.step, used))}</td>
-                  <td data-end="true">
-                    {money(stepFils(m.step, p.poolSteps - used))}
-                  </td>
+                  <td data-end="true"><Money value={p.pool} size="sm" /></td>
+                  <td data-end="true"><Money size="sm"
+                    value={stepFils(m.step, used)} /></td>
+                  <td data-end="true"><Money size="sm"
+                    value={stepFils(m.step, p.poolSteps - used)} /></td>
                 </tr>
               );
             })}
