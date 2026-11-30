@@ -17,6 +17,8 @@ export * from "./einvoice-scope";
 export * from "./accrual";
 export * from "./accrual-schedules";
 export * from "./accrual-rules";
+export * from "./gratuity-accrual";
+export * from "./gratuity-liability";
 
 export * from "./report-types";
 export * from "./report-rows";

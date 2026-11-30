@@ -159,9 +159,12 @@ X(UAE, "Other UAE pension schemes and GCC nationals' social security", "Contribu
   "C", ["packages/engine/src/payroll/gpssa.ts"], "LEDGER 24bt; GAP UC-03, UC-04", "UC-04", "GCC national gratuity is refused by name in the engine until a source exists.")
 X(UAE, "Pro-rated social-security contributions by days worked", "Employer and employee contributions follow days worked.",
   "C", [], "LEDGER 24da row 31; Zoho Z03 (20 Mar 2025)", ("ND", "ND", "D"))
-X(ATT, "Duty resumption after long leave", "A return-to-work step after extended leave.", "C", [], "LEDGER 24cv seed 15", ("ND", "D", "ND"))
+X(ATT, "Duty resumption after long leave", "A return-to-work step after extended leave.", "D",
+  ["apps/web/src/resume", "apps/web/e2e/attendance-pay.spec.ts"], "LEDGER 24cv seed 15; docs/verification/payroll-depth-d-2026-11-30.md", ("ND", "D", "ND"),
+  "Web demo: expected return date, HR records the return, 'Not back' flag, audit. Long leave threshold is a company setting (default 14 days).")
 X(ATT, "Pay penalty for early leaving as company policy", "A short or early day can carry a pay effect when the company sets the policy.",
-  "C", ["apps/web/src/hrflags"], "LEDGER 24cv seed 16", ("D", "D", "ND"), "Today a flag only.")
+  "D", ["apps/web/src/attpay", "packages/engine/src/payroll/attendance-pay.ts"], "LEDGER 24cv seed 16; docs/verification/payroll-depth-d-2026-11-30.md", ("D", "D", "ND"),
+  "Off by default (flag only, ruling 24ch). On: minutes short priced through the engine, Article 25 caps applied.")
 X(PAY, "Pay benchmarks and pay-gap checks against market data", "Compare pay with market bands and check gaps.",
   "C", ["apps/web/src/pay/sandbox"], "LEDGER 24cv seed 17", ("ND", "D", "ND"), "Today: slider and drafts, no market data.")
 X(PLATFORM, "Free-form workflow builder", "Build approval and request workflows without a developer.",

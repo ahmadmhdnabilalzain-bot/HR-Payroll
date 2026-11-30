@@ -5928,6 +5928,15 @@ days, with several accounts).
   mcp-for-blender added. The setup script is .claude-setup/claude-setup.sh
   (packs: core, coding, security, design, motion, 3d, media, tools...).
 
+### 24dk. Built: payroll depth, items 1 to 8 (30 Nov 2026)
+- Built on claude/build-payroll-depth: gratuity accrual and liability
+  report, loan self-request, recurring/unit/formula pay elements,
+  pro-rated contribution lines (Not computed until sourced), attendance
+  in pay and cut-off day, return from leave, bulk final settlement and
+  resettlement run, salary history import and SWIFT on bank records.
+- Defaults unchanged (flag only, ledger posting off). No compliance
+  claim. See docs/verification/payroll-depth-2026-11-30.md.
+
 ### 24dj. Controller decisions, 30 Nov 2026 evening (new controller session)
 - Owner lifted the pair rule for the new account (no usage limit): all
   14 build sessions and the film session were started together at about

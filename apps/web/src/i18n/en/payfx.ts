@@ -21,6 +21,10 @@ export const payfx = {
   nextNotPaid: "Not paid in the {month} run: left before it. Settle it " +
     "with the final settlement.",
   nextSlipTitle: "Next run, so far",
+  thisTitle: "Kept in the {month} run by the cut-off day",
+  thisLede: "Made on or before the cut-off day while the {month} " +
+    "payroll is not closed. The {month} run is worked out again with " +
+    "these before it closes.",
   nextSlipNet: "Net pay in {month}",
   nextSlipOpen: "Open the pay run",
   journalTitle: "Agreed for the {month} run",

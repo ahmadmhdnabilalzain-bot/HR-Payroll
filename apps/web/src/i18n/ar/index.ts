@@ -3,6 +3,7 @@
 import type { EnCatalog } from "../en";
 import type { ArOf } from "../types";
 import { absence } from "./absence";
+import { attpay } from "./attpay";
 import { common } from "./common";
 import { errors } from "./errors";
 import { exitdoc } from "./exitdoc";
@@ -17,6 +18,7 @@ import { payfx } from "./payfx";
 import { payrun } from "./payrun";
 import { people } from "./people";
 import { reports } from "./reports";
+import { resume } from "./resume";
 import { resign } from "./resign";
 import { shell } from "./shell";
 import { timeoff } from "./timeoff";
@@ -26,4 +28,5 @@ import { welcome } from "./welcome";
 
 export const ar: ArOf<EnCatalog> = { absence, common, errors, shell, home,
   people, timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome,
-  resign, flags, exitdoc, warnings, kit, nav };
+  resign, flags, exitdoc, warnings, kit, nav,
+  attpay, resume };

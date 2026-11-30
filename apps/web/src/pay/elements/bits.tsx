@@ -1,0 +1,23 @@
+import type { ReactNode } from "react";
+import { Explainable } from "../../components/explain/Explain";
+import type { Explanation } from "../../components/explain/types";
+import { Money } from "../../ui/Money";
+import type { Fils } from "@payroll/engine";
+import s from "./elements.module.css";
+
+export function Page(p: { title: string; children: ReactNode }) {
+  return (
+    <div className={s.wrap}>
+      <h1 className={s.h1}>{p.title}</h1>
+      {p.children}
+    </div>
+  );
+}
+
+/** An amount, through <Money/> so Hide amounts masks it, and the
+ * figure itself opens its working when one is given. */
+export function Amt(p: { value: Fils; x?: Explanation | undefined }) {
+  const m = <Money value={p.value} size="sm" tween={false} />;
+  return p.x === undefined ? m
+    : <Explainable explanation={p.x}>{m}</Explainable>;
+}
