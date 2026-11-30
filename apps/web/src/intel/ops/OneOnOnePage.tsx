@@ -6,6 +6,7 @@ import { checkClash } from "./clash";
 import { briefFor, heldList, managerOf, mayBrief, privateNotes, sharedView }
   from "./oneone";
 import { addDaysIso, clashRulesOf, type Ctx } from "./source";
+import { Empty } from "../../ui/templates";
 import { Basis, ClashNotes, NotAvailable, Page, Pill, useAct, useOps }
   from "./ui";
 import s from "./ops.module.css";
@@ -26,6 +27,9 @@ export function OneOnOnePage(p: { id?: string }) {
   const office = c.viewer.role === "hr" || c.viewer.role === "gm";
   return (
     <Page id="intel-oo" title="1-on-1"
+      state={{ word: reports.length > 0
+        ? `${String(reports.length)} in your team`
+        : mine !== null ? "With your manager" : "Nothing to prepare" }}
       lede="Prepare for a one-to-one from the records already in the app, and
         keep one agenda both of you can see.">
       {reports.length > 0 && (
@@ -39,7 +43,7 @@ export function OneOnOnePage(p: { id?: string }) {
                   <div className={s.cardHead}>
                     <h3 className={s.cardTitle}>{r.name.en}</h3>
                     <span className={s.meta}>{v.date === null
-                      ? "No date set" : `Next: ${v.date}${v.time === null
+                      ? "Date to be set" : `Next: ${v.date}${v.time === null
                         ? "" : ` at ${v.time}`}`}</span>
                   </div>
                   <a className={`${b.btn} ${b.secondary}`}
@@ -82,13 +86,11 @@ function Held() {
 
 function Mine(p: { managerId: string }) {
   const c = useOps();
-  const v = sharedView(c, p.managerId, c.viewer.me);
   return (
     <section className={s.section} aria-labelledby="oo-mine">
       <h2 className={s.h2} id="oo-mine">With your manager</h2>
       <Shared c={c} managerId={p.managerId} employeeId={c.viewer.me} />
-      {v.date === null && <p className={s.muted}>Your manager has not set a
-        date yet.</p>}
+
     </section>
   );
 }
@@ -106,9 +108,10 @@ function Shared(p: { c: Ctx; managerId: string; employeeId: string }) {
   };
   return (
     <div className={s.section}>
-      <p>{v.date === null ? "No date set." : `Next one-to-one: ${v.date}` +
-        `${v.time === null ? "" : ` at ${v.time}`}, ${p.c.name(
-          p.managerId)} and ${p.c.name(p.employeeId)}.`}</p>
+      {v.date === null ? <Empty compact title="No date set" /> : (
+        <p>{`Next one-to-one: ${v.date}` +
+          `${v.time === null ? "" : ` at ${v.time}`}, ${p.c.name(
+            p.managerId)} and ${p.c.name(p.employeeId)}.`}</p>)}
       <h3 className={s.groupTitle}>Agenda (shared)</h3>
       <ul className={s.list} aria-label="Shared agenda">
         {v.carried.map((q) => (

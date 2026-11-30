@@ -3,6 +3,7 @@ import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { useReportsSource } from "../reports/load";
 import { Money } from "../ui/Money";
+import { Empty } from "../ui/templates";
 import { diffsFor, mayReadDiffs, type Side } from "./model";
 import s from "./auditdiff.module.css";
 
@@ -42,8 +43,9 @@ export function AuditChanges() {
         salaries changed in this session, with who did it and when. Bank
         accounts show their last four characters only.</p>
       {rows.length === 0 ? (
-        <p className={s.empty}>Nothing has changed yet. Save a bank
-          account or sign off an increase and it appears here.</p>
+        <Empty compact title="Nothing has changed yet"
+          why="Save a bank account or sign off an increase and it appears
+            here." />
       ) : (
         <table className={s.table}>
           <thead>

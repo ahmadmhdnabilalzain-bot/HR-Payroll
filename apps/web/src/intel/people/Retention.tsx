@@ -1,7 +1,7 @@
 import { RETENTION_RULES_VERSION, retentionIndicators, type Indicator,
   type RetentionInput } from "./data";
 import b from "../../ui/button.module.css";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import { canRetention } from "./access";
 import { css as s, dayText, Mark, NotAvailable, Notice } from "./parts";
 import { retentionInputs } from "./source";
@@ -45,6 +45,9 @@ export function RetentionPage() {
     <section className={s.page} aria-labelledby="rt-h">
       <PageHead id="rt-h" title={hr ? "Retention prompts"
         : "Team conversations"}
+        state={rows.length === 0 ? { word: "Nothing to raise",
+          tone: "success" } : { word: `${String(rows.length)} to look at`,
+          tone: "warning" }}
         lede={"Signs from HR records that may be worth a conversation. " +
           "Each shows what it was worked out from. Nothing is decided " +
           "by this page."}
@@ -55,7 +58,7 @@ export function RetentionPage() {
         to anyone. A person can ask HR what is held about them.</Notice>
       <p className={s.muted}>Rules {RETENTION_RULES_VERSION}. {hr
         ? "You see everyone." : "You see your direct reports only."}</p>
-      {rows.length === 0 ? <p className={s.muted}>Nothing to raise.</p> : (
+      {rows.length === 0 ? <Empty compact title="Nothing to raise" /> : (
         <ul className={s.list}>
           {rows.map((r) => <Person key={r.input.employeeId} i={i} r={r}
             hr={hr} />)}
