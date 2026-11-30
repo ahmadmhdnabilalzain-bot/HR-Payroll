@@ -13,6 +13,7 @@ import { wordVars } from "../../tenant/tenant";
 export const EN = {
   "who.nobody": "No one holds the Finance seat",
   when: "{date} at {time}",
+  "link.item": "History, owner and next step",
   "chain.label": "Who signs off the pay run",
   "chain.hr-finance-gm": "HR prepares, Finance checks, the General " +
     "Manager signs off",
@@ -163,6 +164,7 @@ export type Say = (k: WordKey, v?: Vars) => string;
 export const AR: Record<WordKey, string> = {
   "who.nobody": "لا أحد يشغل مقعد المالية",
   when: "{date} الساعة {time}",
+  "link.item": "السجل والمسؤول والخطوة التالية",
   "chain.label": "من يوقّع كشف الرواتب",
   "chain.hr-finance-gm": "الموارد البشرية تُعدّ، والمالية تراجع، والمدير " +
     "العام يوقّع",

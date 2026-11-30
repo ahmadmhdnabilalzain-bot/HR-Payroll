@@ -4,11 +4,12 @@ import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { AmountInput, Amt, crumb, Method, Page, Tabs, WhyLine }
   from "./Bits";
-import { ADJUST_REASONS, IN_SOURCES, OUT_REASONS, type AdjustReason,
-  type InSource, type OutReason } from "./model";
+import { ADJUST_REASONS, DEFAULT_LOC, IN_SOURCES, OUT_REASONS,
+  type AdjustReason, type InSource, type OutReason } from "./model";
+import { placeLabel } from "./places";
 import { planMove, type MoveAction } from "./plan";
 import { avgCost } from "./rules";
-import { positionOf } from "./world";
+import { freeQty, positionOf } from "./world";
 import type { Stock } from "./useStock";
 import { tryAmt, tryQty } from "./util";
 import s from "./stock.module.css";
@@ -19,17 +20,20 @@ type Kind = (typeof KINDS)[number];
 
 interface Fields { itemId: string; date: string; qty: string; cost: string;
   source: InSource; outWhy: OutReason; adjWhy: AdjustReason; ref: string;
-  note: string }
+  note: string; locId: string }
 
 /** The action the fields describe (a bad number becomes 0, which the
  * rules refuse in words). */
-function actionOf(kind: Kind, f: Fields, st: Stock): MoveAction {
-  const at = { itemId: f.itemId, date: f.date, by: st.me, on: st.today };
+function actionOf(kind: Kind, f: Fields, st: Stock, resId?: string):
+  MoveAction {
+  const at = { itemId: f.itemId, date: f.date, by: st.me, on: st.today,
+    locId: f.locId };
   const qty = tryQty(f.qty) ?? 0;
   if (kind === "in") return { type: "stk-in", ...at, qty, unitCost:
     tryAmt(f.cost) ?? 0, source: f.source, ref: f.ref };
   if (kind === "out") return { type: "stk-out", ...at, qty,
-    reason: f.outWhy, ref: f.ref };
+    reason: f.outWhy, ref: f.ref,
+    ...(resId === undefined ? {} : { resId }) };
   return { type: "stk-adjust", ...at, qty, reason: f.adjWhy, note: f.note,
     unitCost: f.adjWhy === "count-up" && f.cost.trim() !== ""
       ? tryAmt(f.cost) ?? 0 : null };
@@ -37,18 +41,25 @@ function actionOf(kind: Kind, f: Fields, st: Stock): MoveAction {
 
 /** `#/stock/movements/new[/<item>[/<kind>]]`: record stock in, out or
  * an adjustment. Every refusal is said in words before the button. */
-export function MoveForm(p: { st: Stock; itemId?: string; kind?: string }) {
+export function MoveForm(p: { st: Stock; itemId?: string; kind?: string;
+  resId?: string }) {
   const { st } = p;
   const { say, w } = st;
   const toast = useToast();
-  const [kind, setKind] = useState<Kind>(KINDS.find((k) => k === p.kind)
-    ?? "in");
-  const [f, setF] = useState<Fields>({ itemId: p.itemId ?? w.items[0]?.id ??
-    "", date: st.today, qty: "", cost: "", source: "supplier",
-  outWhy: "sale", adjWhy: "count-down", ref: "", note: "" });
+  const held = p.resId === undefined ? undefined
+    : w.res.find((r) => r.id === p.resId && r.status === "held");
+  const [kind, setKind] = useState<Kind>(held !== undefined ? "out"
+    : KINDS.find((k) => k === p.kind) ?? "in");
+  const [f, setF] = useState<Fields>({ itemId: held?.itemId ?? p.itemId ??
+    w.items[0]?.id ?? "", date: st.today, qty: held === undefined ? ""
+    : String(held.qty), cost: "", source: "supplier", outWhy: "sale",
+  adjWhy: "count-down", ref: held?.ref ?? "", note: "",
+  locId: held?.locId ?? DEFAULT_LOC });
   const item = w.items.find((i) => i.id === f.itemId);
-  const pos = positionOf(w, f.itemId);
-  const act = actionOf(kind, f, st);
+  const pos = positionOf(w, f.itemId, "9999-12-31", f.locId);
+  const useRes = held !== undefined && kind === "out" &&
+    held.itemId === f.itemId && held.locId === f.locId;
+  const act = actionOf(kind, f, st, useRes ? held.id : undefined);
   const plan = planMove(st.state.stock, st.state.ledgerLog, act);
   const touched = f.qty !== "" || f.ref !== "" || f.note !== "";
   const set = (patch: Partial<Fields>): void => setF({ ...f, ...patch });
@@ -80,8 +91,17 @@ export function MoveForm(p: { st: Stock; itemId?: string; kind?: string }) {
             {w.items.map((i) => <option key={i.id} value={i.id}>
               {i.code} {st.nameOf(i)}</option>)}
           </select></label>
+        <label className={s.field}>{say("loc.formLoc")}
+          <select value={f.locId} onChange={(e) =>
+            set({ locId: e.target.value })}>
+            {w.places.map((x) => <option key={x.id} value={x.id}>
+              {placeLabel(x, st.lang)}</option>)}
+          </select></label>
         <p className={s.muted}>{say("form.onHand", { n: st.num(pos.qty),
-          unit })}</p>
+          unit })}{" "}{say("loc.formFree", { n: st.num(freeQty(w, f.itemId,
+          st.today, f.locId)), unit })}</p>
+        {useRes && <p className={s.note}>{say("loc.formRes", { ref:
+          held.ref, n: st.num(held.qty) })}</p>}
         <label className={s.field}>{say("form.date")}
           <input type="date" value={f.date} max={st.today} dir="ltr"
             onChange={(e) => set({ date: e.target.value })} /></label>

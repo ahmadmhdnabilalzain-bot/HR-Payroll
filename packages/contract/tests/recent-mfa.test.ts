@@ -18,6 +18,7 @@ const RECENT = ["addSsoDomain", "approvePayRun", "bookMonthEnd",
   "redeliverWebhook", "repostPostingSource", "resetUserMfa",
   "revokeExitAccess",
   "rotateApiKey", "rotateWebhookSecret", "setAccrualMethod",
+  "setBiAllowList",
   "setWpsRoute", "signOffAccountCorrection", "signOffMonthEnd",
   "signOffPostingRule", "submitPayment", "updateApiKey", "updateCompany",
   "updateWebhookEndpoint", "verifySsoDomain"];

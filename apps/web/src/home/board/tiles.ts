@@ -31,6 +31,7 @@ import { signOffTasks } from "../waiting";
 import { renewalsStarted } from "../../people/expiry/session";
 import { areaHref } from "../inbox/model";
 import { teamTodayRows } from "../inbox/team-today";
+import { quietMoments } from "../../ux/people/support";
 import { B, fill, plural } from "./words";
 
 /**
@@ -403,8 +404,8 @@ export function leaveTile(c: Ctx): Tile {
 // People moments ---------------------------------------------------------
 
 export function momentsTile(c: Ctx): Tile {
-  const week = c.d.board.moments();
-  const next = c.d.board.nextAnniversary();
+  const { week, next, note } = quietMoments(c.d, c.s,
+    c.d.board.moments(), c.d.board.nextAnniversary());
   const first = week[0];
   return { id: "moments", title: B.moments, count: week.length,
     unit: B.thisWeek, status: "ok",
@@ -416,7 +417,7 @@ export function momentsTile(c: Ctx): Tile {
       { name: m.name, what: B.momentKind[m.kind], date: day(m.on.iso) })),
     ...(next === null ? [] : [fill(B.nextAnniversary, { name: next.name,
       years: plural(next.years ?? 0, "year", "years"),
-      date: day(next.on.iso) })])],
+      date: day(next.on.iso) })]), ...note],
     href: link(c, "people.everyone"), link: B.openPeople, due: null };
 }
 

@@ -604,3 +604,8 @@ into a new volume; plan it as its own change.
   (about 570 MB). A compile or bundle step would shrink it.
 - No rate limiting, WAF, email verification, KMS, key rotation or
   external pen test: see `docs/ops/security-checklist.md`.
+
+## 11. Script index
+
+Runnable, dry-run-by-default scripts for monitoring and key rotation
+are in `scripts/ops/`; see `docs/ops/ops-scripts.md`.

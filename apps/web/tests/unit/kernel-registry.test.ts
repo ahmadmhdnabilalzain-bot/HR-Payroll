@@ -7,6 +7,7 @@ import * as legacy from "../../src/kernel/legacy-order";
 import { buildUi, ui } from "../../src/kernel/ui";
 import { INITIAL } from "../../src/demo/state";
 import { SECTIONS } from "../../src/demo/route";
+import { PURCHASE_TYPES } from "../../src/purchase/state";
 import { ITEM_TYPES } from "../../src/item/href";
 import { ALL_AREAS } from "../../src/nav/areas";
 import { VIEWS } from "../../src/views";
@@ -47,7 +48,9 @@ const PAYABLES_AREAS = ["payables.suppliers", "payables.bills",
 
 /** Stock: items, movements, low stock, valuation (Reports, Finance). */
 const STOCK_AREAS = ["stock.items", "stock.movements", "stock.low",
-  "stock.valuation"];
+  "stock.valuation", "stock.locations", "stock.transfers",
+  "stock.reservations", "stock.counts", "stock.receipts", "stock.byplace",
+  "stock.variances"];
 
 /** Budgets: plan, against actual, sign-off (Reports, Finance). */
 const BUDGETS_AREAS = ["budgets.plan", "budgets.actual",
@@ -73,12 +76,27 @@ const ENTITY_AREAS = ["entities.overview", "entities.profile",
   "entities.rates", "entities.pay", "entities.ledger", "entities.moves",
   "entities.recharges", "setup.group-view"];
 
+/** The books of a small company (24dm). */
+const BOOKS_AREAS = ["books.statements", "books.close", "books.recurring",
+  "books.import", "books.payables", "books.integrity"];
+
+/** Purchase (task 17, LEDGER 24dl): off for the sample company. */
+const PURCHASE_AREAS = ["purchase.requisitions", "purchase.rfq",
+  "purchase.orders", "purchase.receipts", "purchase.bills",
+  "purchase.commitments", "purchase.performance", "purchase.settings"];
+
 /** The pay run's Finance check and Other payments (24bf). */
 const FLOW_AREAS = ["pay.check", "otherpay.list"];
 
 /** Website and social media insights (24dc). */
 const INSIGHTS_AREAS = ["insights.website", "insights.social",
-  "insights.import"];
+  "insights.import",
+  // The deeper phases (24dp): analysis, saved views, schedules, alerts,
+  // seat permissions and the privacy page.
+  "insights.acquisition", "insights.campaigns", "insights.funnel",
+  "insights.content", "insights.compare", "insights.saved",
+  "insights.schedules", "insights.alerts", "insights.access",
+  "insights.privacy"];
 
 /** The journal export page (24bx). */
 const GEX_AREAS = ["ledger.export"];
@@ -119,7 +137,10 @@ const DESK_BATCH_2 = [
  * last" below: frozen legacy order first, everything else after it by id.
  */
 const ADDED = {
-  areas: ["time.absences", "time.leave-balances", "me.absence",
+  areas: ["people.part-time", "people.probation-check",
+    "people.hire-cost", "people.hire-emirati",
+    "reports.hire-cost", "setup.candidate-retention",
+    "time.absences", "time.leave-balances", "me.absence",
     "setup.pay-policy", "reports.pension-contributions",
     "reports.dews-statement",
     "commissions.statements", "commissions.clawbacks",
@@ -129,7 +150,9 @@ const ADDED = {
     ...BUDGETS_AREAS, ...ASSETS_AREAS, ...SALES_AREAS, ...EINV_AREAS,
     ...FEED_AREAS,
     "me.resign",
-    ...FLOW_AREAS, ...GEX_AREAS, ...CONN_AREAS, ...INSIGHTS_AREAS,
+    ...PURCHASE_AREAS,
+    ...FLOW_AREAS, ...GEX_AREAS, ...BOOKS_AREAS, ...CONN_AREAS,
+    ...INSIGHTS_AREAS,
     ...REQ_AREAS, ...MSG_AREAS, ...MON_AREAS, "time.warnings",
     "me.warnings",
     // The leaver's own settlement page (24cl).
@@ -186,9 +209,25 @@ const ADDED = {
     "reports.builder", "reports.feed", "reports.statutory",
     // Payroll depth 2 (task 25).
     "setup.mid-month-change", "setup.deduction-basis", "pay.start-run",
-    "pay.selective-payments"],
+    "pay.selective-payments",
+    "airticket.mine", "airticket.register", "airticket.claims",
+    "airticket.setup", "setup.calsync", "me.calsync", "setup.day-rules",
+    "time.days-from-hours", "exppolicy.setup", "exppolicy.breaches",
+    "exppolicy.reports", "exppolicy.mine", "time.partleave",
+    "time.partleave-signoff", "time.partleave-book", "setup.partleave",
+    "time.staffing", "setup.staffing",
+    // People core (24dl task 19).
+    "people.suspension", "setup.suspension", "me.suspension",
+    "me.net-news", "me.net-pages", "me.net-directory",
+    "people.net-manage", "people.docgaps", "me.docgaps",
+    "people.terms", "setup.pterms", "setup.pterms-categories",
+    "reports.pterms-category", "me.pterms", "setup.data-import",
+    "time.tempstaff",
+    // People care (empathetic mode, delegation board).
+    "uxpeople.care"],
   sections: [
-    "commissions", "regulated-roles", "labour", "ledger", "resign",
+    "parttime", "hirecost", "commissions", "regulated-roles", "labour",
+    "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
     "warnings", "exitdoc", "payelements", "gratacc", "loanask", "bulkexit",
     "payhist", "attpay", "resume", "compoff", "wfh-agent", "devices",
@@ -198,16 +237,23 @@ const ADDED = {
     "workflow", "accountant", "mailmerge", "learning", "engage", "schedule",
     "assist", "review360", "midmonth", "dedbasis", "runkey", "selpay",
     "second-step", "photo-privacy", "residency", "config-versions",
-    "notify-cards", "notify-email", "security-review", "crm"],
+    "notify-cards", "notify-email", "security-review", "crm", "books",
+    "airticket", "calsync", "dayrules", "exppolicy", "partleave", "staffing",
+    "purchase", "suspension", "intranet", "docgaps", "pterms", "dimport",
+    "tempstaff", "uxpeople"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
-    "absence", "shortfall", "warning", "learning"],
+    "absence", "shortfall", "warning", "learning", "suspension",
+    "tempsheet", "run-step", "other-payment"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
-    "warning", "learning"],
-  reducers: ["agentcom-prepare", "agentcom-unprepare", "agentcom-decide",
+    "warning", "learning", "suspension",
+    "tempsheet"],
+  reducers: ["pt", "hc",
+    "agentcom-prepare", "agentcom-unprepare", "agentcom-decide",
     "agentcom-undecide", "agentcom-book", "agentcom-unbook",
     "regrole-signoff", "regrole-unsign", "agentcom-setting",
     "agentcom-setting-undo", "regrole-list", "regrole-list-undo",
-    "labour-log", "labour-unlog", "ledger-log", "resign-new", "resign-mark",
+    "labour-log", "labour-unlog", "ledger-log", "books-log", "resign-new",
+    "resign-mark",
     "resign-unmark",
     // The absence module (24bb).
     "absence-record", "absence-void", "absence-proof", "absence-keep-open",
@@ -226,6 +272,11 @@ const ADDED = {
     // The stock module: items and movements.
     "stk-item-add", "stk-item-edit", "stk-in", "stk-out", "stk-adjust",
     "stk-void",
+    // Stock depth: places, transfers, holds, counts and reorder requests.
+    "stk-place-add", "stk-place-edit", "stk-xfer-send", "stk-xfer-receive",
+    "stk-xfer-cancel", "stk-res-add", "stk-res-release",
+    "stk-count-start", "stk-count-line", "stk-count-close",
+    "stk-count-cancel", "stk-req-raise", "stk-req-close",
     // The fixed assets module.
     "fa-asset-add", "fa-asset-edit", "fa-run-prepare", "fa-run-withdraw",
     "fa-run-decide", "fa-dispose", "fa-cat-ask", "fa-cat-decide",
@@ -250,7 +301,8 @@ const ADDED = {
     // The named connectors' log (24cv).
     "conn-log",
     // The insights log (24dc).
-    "insights-log",
+    "insights-log", "insights-sched", "insights-views", "insights-rules",
+    "insights-seats",
     // The settlement document of the exit flow (24cd).
     "settle-doc-issue", "settle-doc-sign", "settle-doc-refuse",
     "settle-doc-withdraw", "settle-doc-undo",
@@ -263,7 +315,8 @@ const ADDED = {
     // Warnings from attendance (24ce).
     "warn-book", "warn-decline", "warn-statement", "warn-letter",
     "warn-issue", "warn-grieve", "warn-answer", "warn-revoke",
-    "warn-settings",
+    "warn-settings", "warn-sick-open", "warn-sick-evidence",
+    "warn-sick-decide",
     // The settlement settings and a person's contract notice (24cl).
     "exit-policy-set", "exit-notice-set",
     // Security and platform (task 24).
@@ -328,7 +381,7 @@ const ADDED = {
     "learn-log", "learn-unlog", "engage-survey", "engage-answer",
     "engage-kudo", "engage-hide", "engage-unhide", "sched-add",
     "sched-pause", "sched-resume", "sched-delete", "sched-run",
-    "assist-log", "r360-log", "r360-unlog",
+    "assist-log", "assist-ai-settings", "r360-log", "r360-unlog",
     // The report builder (REP-018).
     "rb-set", "rb-view-save", "rb-view-remove", "rb-view-share",
     "rb-token-add", "rb-token-revoke", "rb-export",
@@ -346,11 +399,40 @@ const ADDED = {
     "crm-quote-submit", "crm-quote-decide", "crm-quote-takeback",
     "crm-quote-send", "crm-quote-answer", "crm-quote-revise",
     "crm-quote-convert", "crm-nudge-send", "crm-renewal-start",
-    "crm-renewal-close"],
+    "crm-renewal-close",
+    "at-settings", "at-entitle", "at-claim", "at-claim-sign",
+    "at-claim-decline", "at-claim-book", "at-link", "cal-settings",
+    "cal-connect", "cal-disconnect", "cal-sync", "cal-demo-change",
+    "dyr-policy", "exp-policy-save", "exp-policy-exception", "pl-settings",
+    "pl-raise", "pl-signoff", "pl-book", "pl-decline", "pl-withdraw",
+    "stf-save",
+    // The purchase module (task 17).
+    ...PURCHASE_TYPES,
+    // People core (24dl task 19).
+    "susp-open", "susp-signoff", "susp-decline", "susp-takeback",
+    "susp-lift", "susp-review", "susp-policy", "net-news-save",
+    "net-news-publish", "net-news-unpublish", "net-news-read",
+    "net-page-save", "net-page-restore", "net-phone", "dg-starter",
+    "dg-rule-add", "dg-rule-edit", "dg-rule-active", "dg-remind",
+    "dg-waive", "dg-unwaive", "pt-policy-save", "pt-terms-propose",
+    "pt-terms-signoff", "pt-terms-decline", "pt-terms-takeback",
+    "pt-cat-save", "pt-cat-assign", "pt-cat-undo", "di-dryrun",
+    "di-commit", "di-rollback", "di-rollback-sign", "di-rollback-cancel",
+    "di-settings", "tmp-agency-add", "tmp-agency-check",
+    "tmp-agency-status", "tmp-worker-add", "tmp-worker-rate",
+    "tmp-worker-active", "tmp-place", "tmp-unplace", "tmp-copy-week",
+    "tmp-sheet-enter", "tmp-sheet-sign", "tmp-sheet-decline",
+    "tmp-sheet-reopen", "tmp-invoice-total", "tmp-invoice-handoff",
+    "tmp-invoice-take-back",
+    // UX residuals: shell modes, people ideas, flow samples, notice edits.
+    "ux-pill", "ux-delegate", "ux-undelegate", "ux-empathy-set",
+    "ux-care-add", "ux-care-undo", "flow-sample-load",
+    "flow-sample-remove", "resign-change", "resign-change-undo"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
-  stateKeys: ["agentMonths", "regRoleSignoffs", "agentSettings",
+  stateKeys: ["partTime", "hireCost", "agentMonths", "regRoleSignoffs",
+    "agentSettings",
     "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
     "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign",
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
@@ -359,7 +441,8 @@ const ADDED = {
     "otherPay", "sales",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "connLog", "nextConn",
-    "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
+    "booksLog", "nextBooks", "settleDocs", "nextSettleDoc", "hirePol",
+    "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
     "secondStepConfig", "secondStepLog", "secondStepChanges",
     "secondStepClock", "nextSecondStep", "photoLog", "residency",
@@ -374,7 +457,9 @@ const ADDED = {
     "proFinance", "proHandoffs", "proPayments", "proRenewed",
     "meetings",
     "bankFeed", "bankChan", "taxReturns", "einvoice",
-    "insLog", "insNext", "msgLog", "nextMsg", "removalLog",
+    "insLog", "insNext", "insSched", "insSchedNext", "insViews",
+    "insViewsNext", "insRules", "insRulesNext", "insSeats", "insSeatsNext",
+    "msgLog", "nextMsg", "removalLog",
     "nextRemoval", "monLog", "nextMon",
     "pension",
     "entities",
@@ -383,11 +468,20 @@ const ADDED = {
     "acctComments", "acctResolved", "acctViews", "nextAcct",
     "mmTemplates", "mmBatches", "mmSeq",
     "learnLog", "nextLearn", "engage", "schedAdded", "schedMarks",
-    "schedRuns", "schedSeq", "assistLog", "nextAssist", "r360Log",
+    "schedRuns", "schedSeq", "assistLog", "aiSettings", "nextAssist", "r360Log",
     "nextR360",
     "rbuilder",
-    "midPolicy", "midChanges", "dedBasis", "runKey", "selPay", "crm"],
-  slices: 64,
+    "midPolicy", "midChanges", "dedBasis", "runKey", "selPay", "crm",
+    "atSettings", "atEntitlements", "atClaims", "atNext", "calsync",
+    "dayrulesPolicy", "expPolicy", "expExceptions", "partSettings",
+    "partRequests", "staffingVersions", "purchase",
+    "suspCases", "suspPolicy", "suspSeq", "dgRules", "dgReminders",
+    "dgWaivers", "dgSeq", "netNews", "netPages", "netHidePhone",
+    "netSeq", "ptPolicy", "ptChanges", "ptCategories", "ptAssign",
+    "diBatches", "diSeq", "diRuns", "diRunSeq", "diSettings",
+    "tmpAgencies", "tmpWorkers", "tmpPlaces", "tmpSheets", "tmpInvoices",
+    "resignChanges", "uxPeople", "uxShell", "uxflow"],
+  slices: 87,
 };
 
 /**
@@ -475,7 +569,7 @@ describe("the registry equals today's lists", () => {
     const panels = Object.keys(ui().fixes()).sort();
     expect(panels).toEqual(["absence", "commissions", "fleet", "intel",
       "learning", "okr", "rec", "regrole", "resign", "shift", "shortfall",
-      "warning"]);
+      "suspension", "tempsheet", "warning"]);
   });
 
   it("reducers: every action type has the same reducer grouping", () => {
@@ -534,20 +628,23 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "assets", "budgets", "crm", "devices", "gexport", "hrflags",
-        "learning", "leaveadv", "ledger", "loanask", "meetings", "monitor",
-        "otherpay", "pay", "payables", "payrun", "people-expiry",
-        "people-more", "people-requests", "resign", "sales", "schedule",
-        "stock", "timeoff", "warnings", "workflow"]);
+        "absence", "assets", "budgets", "crm", "dataimport", "devices",
+        "docgaps", "gexport", "hrflags", "insights-alerts", "learning",
+        "leaveadv", "ledger",
+        "loanask", "meetings", "monitor", "otherpay", "pay", "payables",
+        "payrun", "people-expiry", "people-more", "people-requests",
+        "peopleterms", "purchase", "resign", "sales", "schedule", "stock",
+        "suspension", "tempstaff", "timeoff", "warnings", "workflow"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
       .toEqual(["hiring", "asks", "recruiting", "absence", "assets", "budgets",
-        "crm", "emirati",
+        "crm", "dataimport", "docgaps", "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
         "loanask", "meetings", "otherpay", "pay", "payables", "payrun",
-        "people-expiry", "people-more", "resign", "sales", "stock",
+        "people-expiry", "people-more", "peopleterms", "purchase", "resign",
+        "sales", "stock", "suspension", "tempstaff",
         "warnings"]);
   });
 

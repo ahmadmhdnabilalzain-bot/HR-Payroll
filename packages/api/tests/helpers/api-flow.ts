@@ -10,9 +10,11 @@ import { setCrmModule } from "./crm-world";
 import { documentFlow } from "./api-flow-documents";
 import { expenseReports, expensesFlow } from "./conformance-expenses";
 import { hrFlow } from "./conformance-hr";
+import { messagingFlow } from "./conformance-messaging";
 import { monitorFlow } from "./conformance-monitor";
 import { recoveryFlow } from "./conformance-recovery";
 import { tenantFlow } from "./conformance-tenant";
+import { purchaseFlow } from "./conformance-purchase";
 import { ledgerFlow, ledgerSetup } from "./conformance-ledger";
 import { seedAttendance } from "./seed-attendance";
 import { salaryOf } from "./seed";
@@ -105,6 +107,7 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
   await chainFlow(hit, owner, owner2, c);
 
   await tenantFlow(hit, owner, e.body.token, c);
+  await purchaseFlow(hit, e.body.token, c);
   await expenseReports(hit, owner, c, runId);
   await ledgerFlow(hit, led, c, owner, owner2, runId);
   await channelFlow(ctx, hit, { owner, owner2, emp: e.body.token,
@@ -116,6 +119,7 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
   await monitorFlow(ctx, hit, { owner, c });
   await setCrmModule(ctx, c, su.body.user.id, true);
   await crmFlow(hit, owner, owner2, o2.body.user.id, c);
+  await messagingFlow(ctx, hit, { owner, c });
   await hit("listAuditEvents", owner, c, {}, undefined,
     { query: "?limit=10" });
   await hit("verifyAuditChain", owner, c);

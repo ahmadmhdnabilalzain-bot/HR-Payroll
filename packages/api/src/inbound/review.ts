@@ -1,17 +1,21 @@
 import type {
+  ExitCreate,
   ExpenseClaimCreate,
   InboundAccept,
   InboundDismiss,
   InboundItem,
+  InboundOpenResignation,
 } from "@payroll/contract";
 import { channelAudit } from "../channels/audit";
 import { channelSealer } from "../channels/crypto";
+import { createExit } from "../exits/exits";
 import { createClaim } from "../expenses/claims";
 import { BinaryReply, type ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
 import { storeReceiptBytes } from "../receipts/receipts";
 import {
   attachmentsOf,
+  isResignationMail,
   itemView,
   lockItem,
   type AttachmentRow,
@@ -29,9 +33,11 @@ async function keptBytes(ctx: ReqCtx, a: AttachmentRow): Promise<Uint8Array> {
 }
 
 async function decideItem(ctx: IdCtx, as: string, receiptIds: string[],
-  claimId: string | null, status: "accepted" | "dismissed") {
+  claimId: string | null, status: "accepted" | "dismissed",
+  exitId: string | null = null) {
   const at = ctx.deps.now().toISOString();
-  const decision = { by: ctx.user!.id, at, as, receiptIds, claimId };
+  const decision = { by: ctx.user!.id, at, as, receiptIds, claimId,
+    exitId };
   await ctx.tx.query(
     `UPDATE inbound_items SET status = $3, decided_by = $4, decided_at = $5,
        decision = $6 WHERE company_id = $1 AND id = $2`,
@@ -60,6 +66,10 @@ export async function acceptItem(ctx: IdCtx<InboundAccept>)
   : Promise<InboundItem> {
   const b = ctx.body;
   const item = await pending(ctx);
+  if (await isResignationMail(ctx, item)) {
+    throw new ApiError("VALIDATION_FAILED", "A resignation mail is " +
+      "opened as a resignation request, not filed as a receipt");
+  }
   await employeeExists(ctx, b.employeeId);
   const atts = await attachmentsOf(ctx.tx, ctx.tenant!.companyId, item.id);
   const chosen = b.attachmentIndexes.map((i) => atts.find((a) =>
@@ -86,9 +96,39 @@ export async function acceptItem(ctx: IdCtx<InboundAccept>)
 export async function dismissItem(ctx: IdCtx<InboundDismiss>)
   : Promise<InboundItem> {
   const item = await pending(ctx);
+  const resignation = await isResignationMail(ctx, item);
   await decideItem(ctx, "dismissed", [], null, "dismissed");
-  await auditItem(ctx, "inbound.dismissed",
-    { dismissReason: ctx.body.reason });
+  await auditItem(ctx, resignation ? "inbound.resignation-declined"
+    : "inbound.dismissed", { dismissReason: ctx.body.reason });
+  return itemView(ctx, await lockItem(ctx.tx, ctx.tenant!.companyId,
+    item.id));
+}
+
+/**
+ * HR opens a resignation mail as a resignation request through the
+ * same server path the app uses (createExit: engine notice, one open
+ * exit each, owner or hr). HR books the notice date; the mail never
+ * starts notice by itself.
+ */
+export async function openResignation(ctx: IdCtx<InboundOpenResignation>)
+  : Promise<InboundItem> {
+  const item = await pending(ctx);
+  const employeeId = item.matched_employee_id;
+  if (employeeId === null || !(await isResignationMail(ctx, item))) {
+    throw new ApiError("VALIDATION_FAILED",
+      "This item is not a resignation mail from a known employee");
+  }
+  const body: ExitCreate = { employeeId, kind: "resignation",
+    noticeGivenDate: ctx.body.noticeGivenDate,
+    ...(ctx.body.agreedNoticeDays === undefined ? {}
+      : { agreedNoticeDays: ctx.body.agreedNoticeDays }),
+    reason: "Opened by HR from a mail received. The employee confirms " +
+      "it in the app, or HR records it." };
+  const exit = await createExit({ ...ctx, body } as ReqCtx<ExitCreate>);
+  await decideItem(ctx, "resignation-request", [], null, "accepted",
+    exit.id);
+  await auditItem(ctx, "inbound.resignation-opened", { exitId: exit.id,
+    employeeId });
   return itemView(ctx, await lockItem(ctx.tx, ctx.tenant!.companyId,
     item.id));
 }

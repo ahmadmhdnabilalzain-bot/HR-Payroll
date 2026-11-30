@@ -11,6 +11,8 @@ export interface Ctx {
   d: DemoData;
   s: DemoState;
   time: TimeData | null;
+  /** The page's language, for resolvers that carry Arabic (absent: en). */
+  lang?: "en" | "ar";
 }
 
 /**
@@ -61,6 +63,10 @@ export interface ItemModel {
   /** The responsibility table row, and who acts on it now. */
   ownerKey: string | null;
   ownerId: string | null;
+  /** The role word of whoever acts now, where the table's row for
+   * `ownerKey` is not that role (the Finance seat, the General
+   * Manager): the Owner block shows it in place of the row's role. */
+  ownerLabel?: string;
   /** Steps in plain words: how to fix it. */
   how: string[];
   fix: Fix;

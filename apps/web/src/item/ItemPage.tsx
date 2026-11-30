@@ -55,9 +55,9 @@ function Gone(p: { why: string }) {
 function Body(p: { type: ItemKind; id: string;
   time: ReturnType<typeof useTimeData> | null }) {
   const { data, state, dispatch } = useDemo();
-  const { t } = useLocale();
-  const found = resolveItem({ d: data, s: state, time: p.time }, p.type,
-    p.id);
+  const { t, lang } = useLocale();
+  const found = resolveItem({ d: data, s: state, time: p.time, lang },
+    p.type, p.id);
   const noteId = found.status === "ok" ? found.model.noteId : undefined;
   const unread = noteId !== undefined && !state.notesRead.includes(noteId);
   useEffect(() => {
@@ -151,7 +151,10 @@ function Owner({ m }: { m: ItemModel }) {
   const roles = data.signing.roleText;
   const owner = ownerOfItem(data, m);
   const me = personFor(data, state.role);
-  const stake = stakeOf(spec, state.role, owner, me);
+  const stake = m.ownerLabel === undefined
+    ? stakeOf(spec, state.role, owner, me)
+    : owner !== null && owner === me ? "acts" : "other";
+  const actor = m.ownerLabel ?? roles[spec.owner];
   const informed = spec.informed.map((r) => roles[r]).join(", ");
   const handling = state.role === "gm" && spec.owner === "hr"
     ? hrHandling(data, state) : null;
@@ -159,8 +162,8 @@ function Owner({ m }: { m: ItemModel }) {
     <Block id="owner" title={t("swMisc.itemOwner")}>
       <p>{stake === "acts" ? t("swMisc.itemYours")
         : stake === "informed" ? t("swMisc.itemHandling",
-          { role: roles[spec.owner] })
-          : t("swMisc.itemOwns", { role: roles[spec.owner] })}
+          { role: actor })
+          : t("swMisc.itemOwns", { role: actor })}
       {handling !== null && ` ${t("swMisc.itemHrHandling",
         { what: handling })}`}</p>
       <table className={s.table}>
@@ -170,7 +173,7 @@ function Owner({ m }: { m: ItemModel }) {
           <th scope="col">{t("swMisc.itemColPart")}</th>
           <th scope="col">{t("swMisc.itemColPerson")}</th></tr></thead>
         <tbody>
-          <tr><th scope="row">{roles[spec.owner]}</th>
+          <tr><th scope="row">{actor}</th>
             <td>{t("swMisc.itemActs")}</td>
             <td>{owner === null ? "" : `${nameOf(data, owner)}, ` +
               jobOf(data, owner)}</td></tr>

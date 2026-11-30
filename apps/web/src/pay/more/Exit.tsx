@@ -3,6 +3,9 @@ import { settlementLabel, settlementTotal } from "../../demo/figures";
 import { hrefOf } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { sessionExits } from "../../resign/exits";
+import { LeaverTab, settlementHref } from "../../resign/Leaving";
+import { useLife } from "../../resign/life-words";
+import { acceptedRows } from "../../resign/model";
 import { useDemo } from "../../demo/state";
 import { itemsNow } from "../../people/moves/view";
 import { Checklist } from "../../people/moves/Checklist";
@@ -108,7 +111,10 @@ function Flow(p: { flow: Flow }) {
   const l = data.moves.leavers().find((x) => x.employeeId === f.employeeId);
   const [tab, setTab] = useState("steps");
   const onRecord = l !== undefined;
+  const mine = onRecord ? undefined : acceptedRows(data, state)
+    .find((x) => x.employeeId === f.employeeId);
   const { t } = useLocale();
+  const life = useLife();
   const dz = useDifc(f.employeeId);
   return (
     <RecordTabs title={f.name} lede={`${f.jobText}. ${f.noticeText}.`}
@@ -119,7 +125,11 @@ function Flow(p: { flow: Flow }) {
           href={hrefOf("pay-run", "settlements", f.employeeId)}>
           {t("swPay.exitOpenSettlement")}
         </a>
-      ) : undefined}
+      ) : mine === undefined ? undefined : (
+        <a className={`${b.btn} ${b.primary}`} href={settlementHref(mine)}>
+          {life.openSettlement}
+        </a>
+      )}
       stats={[
         { label: t("swPay.setLastDay"), value: f.lastDay },
         { label: t("swPay.setPayBy"), value: f.payBy },
@@ -131,7 +141,9 @@ function Flow(p: { flow: Flow }) {
       ]}
       tabs={[
         { id: "steps", label: t("swPay.revSteps"), render: () => l === undefined
-          ? <p className={s.muted}>{t("resign.noSteps")}</p>
+          ? mine === undefined
+            ? <p className={s.muted}>{t("resign.noSteps")}</p>
+            : <LeaverTab row={mine} />
           : <Checklist listId={l.id} items={l.items} subject={f.name} /> },
         { id: "flags", label: t("swPay.exitToCheck"),
           render: () => <><Flags flow={f} />

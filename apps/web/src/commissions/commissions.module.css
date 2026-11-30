@@ -1,0 +1,9 @@
+/* The "Not a payroll" label, the same pill as Other payments. */
+.tag {
+  display: inline-block;
+  padding: 2px var(--space-3);
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}

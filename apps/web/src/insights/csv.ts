@@ -1,4 +1,5 @@
-import { parseCsv } from "../lib/csv";
+import { cellText, parseCsv, rawCsv } from "../lib/csv";
+import { say, wordOf } from "./words";
 import { MAX_ROWS, PLATFORMS, TRAFFIC_SOURCES, type AccountType,
   type DataKind, type Platform, type SocRow, type TrafficSource,
   type WebRow } from "./model";
@@ -22,14 +23,31 @@ export interface Parsed<R> {
   total: number;
   /** What an optional account_type column said, if it was there. */
   accountType: AccountType | null;
+  /** Lines that are fine (the rows kept in skip mode). */
+  accepted: number;
+  /** Data lines with at least one problem. */
+  rejected: number;
+  /** The whole file is refused (a header, size, person or personal
+   * account problem), whatever the mode. */
+  refusedFile: boolean;
 }
+
+/** `skipRejected`: keep the good lines and list the rest as problems.
+ * The default is strict: a file with any problem imports nothing. A
+ * refused file (see `refusedFile`) imports nothing in either mode. */
+export interface ReadOptions { skipRejected?: boolean }
+
+/** A file over this many characters is refused before it is parsed. */
+export const MAX_CHARS = 1_000_000;
 
 export const LAYOUTS: Record<DataKind, { required: readonly string[];
   optional: readonly string[] }> = {
   website: { required: ["date", "source", "page", "visits",
-    "unique_visitors"], optional: ["device", "country", "account_type"] },
+    "unique_visitors"], optional: ["device", "country", "campaign",
+    "conversions", "account_type"] },
   social: { required: ["date", "platform", "posts", "reach",
     "engagements"], optional: ["followers", "post", "spend_aed",
+    "campaign", "likes", "comments", "shares", "saves", "clicks", "hour",
     "account_type"] },
 };
 
@@ -38,6 +56,8 @@ const PERSON = new Set(["user", "user_id", "visitor_id", "person",
   "email", "ip", "ip_address", "cookie", "cookie_id", "device_id",
   "session_id", "username", "handle", "profile", "full_name", "phone",
   "employee", "employee_id", "name"]);
+/** Header names that would identify a person (refused). */
+export const PERSON_COLUMNS: readonly string[] = [...PERSON];
 const PERSONAL_TYPE = /personal|private|individual|profile|person\b/;
 const FORMULA = /^[=+\-@\t\r]/;
 
@@ -89,21 +109,33 @@ function head(rows: string[][], kind: DataKind): { cols: string[];
     accountType: null };
 }
 
-function reader<R>(text: string, kind: DataKind,
+function reader<R>(textIn: string, kind: DataKind, opt: ReadOptions,
+  dupKey: (c: Cells) => string,
   line: (c: Cells, row: number, bad: (code: string, column?: string) =>
     void) => R | null): Parsed<R> {
-  const all = parseCsv(text).filter((r) => r.some((c) => c.trim() !== ""));
-  const h = head(all, kind);
-  if (Array.isArray(h)) {
-    return { rows: [], problems: h, total: 0, accountType: null };
+  const refused = (p: Problem[]): Parsed<R> => ({ rows: [], problems: p,
+    total: 0, accountType: null, accepted: 0, rejected: 0,
+    refusedFile: true });
+  if (textIn.length > MAX_CHARS) {
+    return refused([{ row: 1, code: "INS_FILE_TOO_BIG" }]);
   }
+  const all = parseCsv(textIn).filter((r) => r.some((c) => c.trim() !== ""));
+  const h = head(all, kind);
+  if (Array.isArray(h)) return refused(h);
   const data = all.slice(1);
   const problems: Problem[] = [];
   const rows: R[] = [];
+  const seen = new Set<string>();
+  const badRows = new Set<number>();
   let accountType: AccountType | null = null;
-  if (data.length === 0) problems.push({ row: 1, code: "INS_NO_ROWS" });
+  let whole = false;
+  if (data.length === 0) {
+    problems.push({ row: 1, code: "INS_NO_ROWS" });
+    whole = true;
+  }
   if (data.length > MAX_ROWS) {
     problems.push({ row: 1, code: "INS_TOO_MANY_ROWS" });
+    whole = true;
   }
   data.slice(0, MAX_ROWS).forEach((cells, i) => {
     const row = i + 2;
@@ -113,16 +145,29 @@ function reader<R>(text: string, kind: DataKind,
       const t = c["account_type"].toLowerCase();
       if (PERSONAL_TYPE.test(t)) {
         accountType = "personal";
+        whole = true;
+        badRows.add(row);
         problems.push({ row, code: "INS_PERSONAL_ACCOUNT",
           column: "account_type" });
       } else accountType ??= "company";
     }
     const before = problems.length;
-    const r = line(c, row, (code, column) => problems.push(
-      { row, code, ...(column === undefined ? {} : { column }) }));
-    if (r !== null && problems.length === before) rows.push(r);
+    const bad = (code: string, column?: string): void => {
+      problems.push({ row, code, ...(column === undefined ? {}
+        : { column }) });
+    };
+    const r = line(c, row, bad);
+    if (r !== null && problems.length === before) {
+      const key = dupKey(c);
+      if (seen.has(key)) bad("INS_DUPLICATE_ROW");
+      else seen.add(key);
+    }
+    if (problems.length > before) badRows.add(row);
+    else if (r !== null) rows.push(r);
   });
-  return { rows, problems, total: data.length, accountType };
+  const kept = opt.skipRejected === true && whole ? [] : rows;
+  return { rows: kept, problems, total: data.length, accountType,
+    accepted: kept.length, rejected: badRows.size, refusedFile: whole };
 }
 
 const count = (c: Cells, k: string, bad: (code: string, col?: string) =>
@@ -140,9 +185,15 @@ const text = (c: Cells, k: string, bad: (code: string, col?: string) =>
   return v;
 };
 
-/** Website layout: date,source,page,visits,unique_visitors[,device,country]. */
-export function parseWebsite(textIn: string): Parsed<WebRow> {
-  return reader<WebRow>(textIn, "website", (c, _row, bad) => {
+const lc = (v: string | undefined): string => (v ?? "").toLowerCase();
+
+/** Website layout: date,source,page,visits,unique_visitors[,device,
+ * country,campaign,conversions]. */
+export function parseWebsite(textIn: string, opt: ReadOptions = {})
+  : Parsed<WebRow> {
+  const dup = (c: Cells): string => ["date", "source", "page", "device",
+    "country"].map((k) => lc(c[k])).join("|");
+  return reader<WebRow>(textIn, "website", opt, dup, (c, _row, bad) => {
     if (!real(c["date"] ?? "")) bad("INS_BAD_DATE", "date");
     const source = (c["source"] ?? "").toLowerCase();
     if (!(TRAFFIC_SOURCES as readonly string[]).includes(source)) {
@@ -151,16 +202,32 @@ export function parseWebsite(textIn: string): Parsed<WebRow> {
     const visits = count(c, "visits", bad);
     const unique = count(c, "unique_visitors", bad);
     if (unique > visits) bad("INS_UNIQUE_ABOVE_VISITS", "unique_visitors");
-    return { date: c["date"] ?? "", source: source as TrafficSource,
-      page: text(c, "page", bad, 120), visits, unique,
-      device: text(c, "device", bad, 20).toLowerCase(),
+    const row: WebRow = { date: c["date"] ?? "",
+      source: source as TrafficSource, page: text(c, "page", bad, 120),
+      visits, unique, device: text(c, "device", bad, 20).toLowerCase(),
       country: text(c, "country", bad, 40) };
+    if (c["campaign"] !== undefined) {
+      row.campaign = text(c, "campaign", bad, 60);
+    }
+    if (c["conversions"] !== undefined) {
+      row.conversions = (c["conversions"] === "") ? 0
+        : count(c, "conversions", bad);
+    }
+    return row;
   });
 }
 
-/** Social layout: date,platform,posts,reach,engagements[,followers,...]. */
-export function parseSocial(textIn: string): Parsed<SocRow> {
-  return reader<SocRow>(textIn, "social", (c, _row, bad) => {
+/** The optional split of engagements (whole numbers; their sum may not
+ * be above engagements). */
+const SPLIT = ["likes", "comments", "shares", "saves", "clicks"] as const;
+
+/** Social layout: date,platform,posts,reach,engagements[,followers,
+ * post,spend_aed,campaign,likes,comments,shares,saves,clicks,hour]. */
+export function parseSocial(textIn: string, opt: ReadOptions = {})
+  : Parsed<SocRow> {
+  const dup = (c: Cells): string => ["date", "platform", "post"]
+    .map((k) => lc(c[k])).join("|");
+  return reader<SocRow>(textIn, "social", opt, dup, (c, _row, bad) => {
     if (!real(c["date"] ?? "")) bad("INS_BAD_DATE", "date");
     const platform = (c["platform"] ?? "").toLowerCase();
     if (!(PLATFORMS as readonly string[]).includes(platform)) {
@@ -179,23 +246,80 @@ export function parseSocial(textIn: string): Parsed<SocRow> {
       spendFils = filsOf(c["spend_aed"] ?? "");
       if (spendFils === null) bad("INS_BAD_NUMBER", "spend_aed");
     }
-    return { date: c["date"] ?? "", platform: platform as Platform,
-      followers, posts, reach, engagements,
-      post: text(c, "post", bad, 120), spendFils };
+    const row: SocRow = { date: c["date"] ?? "",
+      platform: platform as Platform, followers, posts, reach,
+      engagements, post: text(c, "post", bad, 120), spendFils };
+    if (c["campaign"] !== undefined) {
+      row.campaign = text(c, "campaign", bad, 60);
+    }
+    const split = SPLIT.filter((k) => (c[k] ?? "") !== "");
+    if (split.length > 0) {
+      let sum = 0;
+      for (const k of split) {
+        const n = count(c, k, bad);
+        sum += n;
+        row[k] = n;
+      }
+      if (sum > engagements) bad("INS_SPLIT_ABOVE_ENGAGEMENTS", split[0]);
+    }
+    if ((c["hour"] ?? "") !== "") {
+      const h = whole(c["hour"] ?? "");
+      if (h === null || h > 23) bad("INS_BAD_HOUR", "hour");
+      else row.hour = h;
+    }
+    return row;
   });
+}
+
+const BOM = String.fromCharCode(0xfeff);
+const LINE_CUT = 120;
+
+/**
+ * The rejection report: one CSV line per problem (row, column, code,
+ * the reason in English, and the original line cut to 120 characters).
+ * Every cell goes through the shared writer, so a cell that starts with
+ * = + - @ or a tab gets an apostrophe in front and a spreadsheet cannot
+ * run it. CRLF lines, a byte order mark so Excel reads UTF-8. Pure.
+ */
+export function rejectionCsv(problems: readonly Problem[],
+  sourceText: string): string {
+  const lines: string[] = [];
+  if (sourceText.length <= MAX_CHARS) {
+    const recs = parseCsv(sourceText).filter((r) =>
+      r.some((c) => c.trim() !== ""));
+    for (const r of recs) lines.push(rawCsv([r], ""));
+  }
+  const reason = (p: Problem): string => {
+    const k = wordOf("e.", p.code);
+    return k === null ? p.code : say("en", k, { column: p.column ?? "" });
+  };
+  const out: string[][] = [["row", "column", "code", "reason", "line"]];
+  for (const p of problems) {
+    out.push([String(p.row), p.column ?? "", p.code, reason(p),
+      (lines[p.row - 1] ?? "").slice(0, LINE_CUT)]);
+  }
+  return BOM + out.map((r) => r.map(cellText).join(",")).join("\r\n") +
+    "\r\n";
 }
 
 /** A one-week sample for each layout, for the download on the page. */
 export const SAMPLE: Record<DataKind, string> = {
-  website: ["date,source,page,visits,unique_visitors,device,country",
-    "2026-11-02,search,/careers,120,96,mobile,AE",
-    "2026-11-02,direct,/,80,64,desktop,AE",
-    "2026-11-03,social,/careers/hr-officer,45,40,mobile,AE",
-    "2026-11-04,email,/careers,30,26,desktop,SA",
-    "2026-11-05,referral,/about,22,19,desktop,AE"].join("\r\n") + "\r\n",
-  social: ["date,platform,posts,reach,engagements,followers,post,spend_aed",
-    "2026-11-02,linkedin,1,5200,260,4100,We are hiring in Dubai,0",
-    "2026-11-03,instagram,1,3100,186,2300,Meet the finance team,150.00",
-    "2026-11-04,x,2,1800,54,980,,0",
-    "2026-11-05,linkedin,0,2200,66,4125,,0"].join("\r\n") + "\r\n",
+  website: ["date,source,page,visits,unique_visitors,device,country," +
+    "campaign,conversions",
+    "2026-11-02,search,/careers,120,96,mobile,AE,search-ads-careers,6",
+    "2026-11-02,direct,/,80,64,desktop,AE,,0",
+    "2026-11-03,social,/careers/hr-officer,45,40,mobile,AE," +
+      "linkedin-hiring,3",
+    "2026-11-04,email,/careers,30,26,desktop,SA,careers-newsletter,2",
+    "2026-11-05,referral,/about,22,19,desktop,AE,,0"].join("\r\n") +
+    "\r\n",
+  social: ["date,platform,posts,reach,engagements,followers,post," +
+    "spend_aed,campaign,likes,comments,shares,saves,clicks,hour",
+    "2026-11-02,linkedin,1,5200,260,4100,We are hiring in Dubai,0," +
+      "linkedin-hiring,150,30,40,10,30,9",
+    "2026-11-03,instagram,1,3100,186,2300,Meet the finance team,150.00," +
+      "culture-week,120,20,16,20,10,18",
+    "2026-11-04,x,2,1800,54,980,,0,,,,,,,",
+    "2026-11-05,linkedin,0,2200,66,4125,,0,,,,,,,"].join("\r\n") +
+    "\r\n",
 };

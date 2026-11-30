@@ -6,7 +6,7 @@ import type { Target } from "./types";
  * SAP Business One: journal entry upload (a record key per journal, a
  * line number from 0, yearmonthday dates, both amount columns on every
  * line) and its business partner master (a card code, type S or C). A
- * mapper only: not certified or endorsed.
+ * mapper only: no endorsement is implied.
  */
 const HEAD = ["RecordKey", "LineNum", "ReferenceDate", "DueDate", "TaxDate",
   "Memo", "AccountCode", "Debit", "Credit", "LineMemo", "Reference1"];

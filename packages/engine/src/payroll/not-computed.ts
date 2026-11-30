@@ -14,7 +14,8 @@ const WPS_TEST_LINE =
 /** Listed on every payslip: no sourced rule or no input yet. */
 export const NOT_COMPUTED: readonly string[] = deepFreeze([
   "personal income tax: n/a (no rule in the rule packs)",
-  "ILOE unemployment insurance: not computed (no primary source read)",
+  "ILOE unemployment insurance: not computed. The 2023 MOHRE notice " +
+    "gives AED 5 or 10 a month plus VAT; who pays is not confirmed",
   "end-of-service gratuity, notice pay and exit leave pay: see" +
     " calculateSettlement",
   "bonuses, commissions and benefits in kind: no input",
@@ -29,8 +30,9 @@ export const NOT_COMPUTED: readonly string[] = deepFreeze([
   "3-month limit on sanction deductions (Executive Regulation Art" +
     " 29(2)): not checked",
   WPS_TEST_LINE,
-  "other paid leave (parental, mourning, companion Art 30(4)):" +
-    " treated as paid days",
+  "other paid leave (parental, mourning): treated as paid days;" +
+    " sick-child leave (Art 30(4)) is stepped 30 full, 30 unpaid, not" +
+    " checked to follow maternity leave",
   "GPSSA for government employers (Decree-Law 57/2023 Art 5(1)): the" +
     " private sector is assumed",
   "a mid-month salary change: one basic and one set of allowances per" +

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRunApproval } from "../demo/actions";
 import type { Approval, ApprovalKind } from "../demo/data/types";
 import {
@@ -20,8 +20,10 @@ import { Money } from "../ui/Money";
 import { useRowLink } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
 import s from "./Side.module.css";
+import { waitingRows } from "./waiting";
 import { Avatar } from "../ui/Avatar";
 import { GradeChip, ReportsToLine } from "../ui/GradeChip";
+import { SignOffSheet } from "../ux/flow/SignOffSheet";
 
 const KIND: Record<ApprovalKind, MessageKey> = {
   leave: "home.kindLeave", expense: "home.kindExpense",
@@ -124,6 +126,7 @@ function ApprovalRow(p: { a: Approval }) {
   const ce = data.employee(a.checkerId);
   const checker = `${ce.name[lang]}, ${ce.role[lang]}`;
   const blocked = isRun && !run.canDecide;
+  const [confirming, setConfirming] = useState(false);
   const decide = (verdict: Verdict) => (): void => {
     if (isRun) run.decide(verdict);
     else dispatch(decideAction(data, state.role, a, verdict));
@@ -135,6 +138,7 @@ function ApprovalRow(p: { a: Approval }) {
       data.employee(id).name[lang]), lang) }) : undefined;
   // The whole row opens its record; Sign off and Decline keep theirs.
   const link = useRowLink({ href: itemHref("decision", a.id) });
+  const waiting = waitingRows(data, state).total;
   return (
     <li data-flip={a.id} id={`approval-${a.id}`}>
       <div {...link}
@@ -163,7 +167,8 @@ function ApprovalRow(p: { a: Approval }) {
               {t("home.decline")}
             </button>
             <button type="button" className={`${b.btn} ${b.primary}`}
-              disabled={blocked} title={why} onClick={decide("approve")}>
+              disabled={blocked} title={why}
+              onClick={() => setConfirming(true)}>
               {t("home.approve")}
             </button>
           </div>
@@ -176,6 +181,15 @@ function ApprovalRow(p: { a: Approval }) {
       {mine && why !== undefined && run.blockedBy.length === 0 &&
         <p className={s.why}>{why}</p>}
       </div>
+      {mine && (
+        <SignOffSheet open={confirming} a={a} count={waiting}
+          what={`${t(KIND[a.kind])} · ${who}`}
+          onClose={() => setConfirming(false)}
+          onConfirm={() => {
+            setConfirming(false);
+            decide("approve")();
+          }} />
+      )}
     </li>
   );
 }

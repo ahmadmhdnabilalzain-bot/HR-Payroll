@@ -7,6 +7,7 @@ import { emirateName, EMIRATE_CODES, gccName } from "./data";
 import { Fig, RuleFlag } from "./Fig";
 import { emirateOf, sitesOf } from "./model";
 import { useEmirati } from "./useEmirati";
+import { GccRecords } from "../pension/GccRecords";
 import { PensionRecords } from "../pension/PensionRecords";
 import { pensionSettingsOf } from "../pension/state";
 import { useWords as usePensionWords } from "../pension/words";
@@ -133,6 +134,7 @@ function National() {
         </table>
       </div>
       <PensionRecords />
+      <GccRecords />
       <h3 className={s.cardTitle}>{e.say("up.needs")}</h3>
       <ul className={s.list}>
         {NEEDS.map((k, i) => (

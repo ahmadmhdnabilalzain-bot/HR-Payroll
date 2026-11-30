@@ -32,6 +32,9 @@ export const RULE = "stock-movement";
 
 type Lines = readonly [string, string];
 
+/** A transfer moves value between places inside 1320: no journal. */
+const isInternal = (m: Movement): boolean => m.xfer !== null;
+
 /** The accounts a movement debits and credits, in that order. */
 export function sidesOf(m: Movement, orig?: Movement): Lines {
   if (m.kind === "void" && orig !== undefined) {
@@ -51,7 +54,7 @@ export function stockPostings(s: DemoState, _mode: Mode): BooksPosting[] {
   const w = world(s.stock);
   const out: BooksPosting[] = [];
   for (const m of s.stock.moves) {
-    if (m.value === 0) continue;
+    if (m.value === 0 || isInternal(m)) continue;
     const [debit, credit] = sidesOf(m, m.voids === null ? undefined
       : moveOf(w, m.voids));
     const code = itemOf(w, m.itemId)?.code ?? m.itemId;
@@ -60,6 +63,18 @@ export function stockPostings(s: DemoState, _mode: Mode): BooksPosting[] {
       detail: `${WORDS[m.kind]}: ${code}`, source: "stock", ruleId: RULE,
       lines: [{ account: debit, debit: v, credit: 0n },
         { account: credit, debit: 0n, credit: v }] });
+  }
+  // A transfer received short: the units that never arrived are written
+  // off, once, on the day it was received. Nothing posts for the
+  // dispatch or for the units that did arrive.
+  for (const x of s.stock.xfers) {
+    if (x.status !== "received" || x.shortValue === 0) continue;
+    const v = BigInt(x.shortValue);
+    const code = itemOf(w, x.itemId)?.code ?? x.itemId;
+    out.push({ id: `auto:stock:xfer:${x.id}`, date: x.closed, by: x.by,
+      detail: `Stock lost in transit: ${code}`, source: "stock",
+      ruleId: RULE, lines: [{ account: WRITTEN_OFF, debit: v, credit: 0n },
+        { account: INVENTORY, debit: 0n, credit: v }] });
   }
   return out;
 }

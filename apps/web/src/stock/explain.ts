@@ -1,7 +1,7 @@
 import type { Fils } from "@payroll/engine";
 import type { Explanation, ExplainRule, ExplainStep }
   from "../components/explain";
-import type { Item, Movement } from "./model";
+import type { Item, Movement, Transfer } from "./model";
 import { avgCost } from "./rules";
 import type { Say } from "./words";
 
@@ -89,4 +89,98 @@ export function totalExplanation(say: Say, rows: readonly { item: Item;
     say("x.company"), say("x.totalSummary")),
   result: { label: say("x.stockTotal"), value: money(total) },
   inputs: [], steps };
+}
+
+const place = (item: Item, label: string): string =>
+  `${item.code} ${item.name}, ${label}`;
+
+/** Units of one item at one place: that place's movements, in order. */
+export function placeQtyExplanation(say: Say, item: Item,
+  placeLabel: string, moves: readonly Movement[]): Explanation {
+  const e = qtyExplanation(say, item, moves);
+  return { ...e, id: `stock-qty:${item.id}:${placeLabel}`,
+    subject: place(item, placeLabel) };
+}
+
+/** Value of one item at one place: each stored movement value. */
+export function placeValueExplanation(say: Say, item: Item,
+  placeLabel: string, moves: readonly Movement[]): Explanation {
+  const e = valueExplanation(say, item, moves);
+  return { ...e, id: `stock-value:${item.id}:${placeLabel}`,
+    subject: place(item, placeLabel) };
+}
+
+/** Average cost of one item at one place (not across places). */
+export function placeAvgExplanation(say: Say, item: Item,
+  placeLabel: string, moves: readonly Movement[]): Explanation {
+  const e = avgExplanation(say, item, moves);
+  return { ...e, id: `stock-avg:${item.id}:${placeLabel}`,
+    subject: place(item, placeLabel) };
+}
+
+/** Stock in transit: each transfer's value, the one it left with. */
+export function transitExplanation(say: Say,
+  transfers: readonly Transfer[]): Explanation {
+  const total = transfers.reduce((n, x) => n + x.value, 0);
+  const steps: ExplainStep[] = [...transfers.map((x): ExplainStep => ({
+    text: say("rep.xferStep", { id: x.id.toUpperCase(), day: x.date,
+      n: x.qty }), op: "add", value: money(x.value) })),
+  { text: say("rep.inTransit"), op: "total", value: money(total) }];
+  return { ...base(`stock-transit:${transfers.map((x) => x.id).join(",")}`,
+    say, say("rep.transitTitle"), say("rep.inTransit"),
+    say("rep.transitSummary")),
+  result: { label: say("rep.inTransit"), value: money(total) },
+  inputs: [], steps };
+}
+
+/** A figure that is the sum of lines (places, items, transfers): each
+ * line's stored value, added up. Names and counts only in the text. */
+export function sumValueExplanation(say: Say, id: string, subject: string,
+  lines: readonly { label: string; value: number }[]): Explanation {
+  const total = lines.reduce((n, l) => n + l.value, 0);
+  const steps: ExplainStep[] = [...lines.map((l): ExplainStep => ({
+    text: l.label, op: "add", value: money(l.value) })),
+  { text: say("x.stockTotal"), op: "total", value: money(total) }];
+  return { ...base(id, say, say("x.valueTitle"), subject,
+    say("rep.sumSummary")),
+  result: { label: say("x.stockTotal"), value: money(total) },
+  inputs: [], steps };
+}
+
+/** Units that are the sum of lines, added up. */
+export function sumUnitsExplanation(say: Say, id: string, subject: string,
+  lines: readonly { label: string; n: number }[]): Explanation {
+  const total = lines.reduce((n, l) => n + l.n, 0);
+  const steps: ExplainStep[] = [...lines.map((l): ExplainStep => ({
+    text: l.label, op: "add", value: count(l.n,
+      say("x.units", { n: l.n })) })),
+  { text: say("x.onHand"), op: "total", value: count(total,
+    say("x.units", { n: total })) }];
+  return { ...base(id, say, say("x.qtyTitle"), subject,
+    say("rep.unitsSummary")),
+  result: { label: say("x.onHand"), value: count(total,
+    say("x.units", { n: total })) },
+  inputs: [], steps };
+}
+
+/** A count line's variance value: counted less what was frozen, at the
+ * item's cost, as the close recorded it. NOT counted less what the
+ * system holds now (movements since the freeze are not a variance). */
+export function varianceExplanation(say: Say, item: Item, countId: string,
+  line: { snap: number; counted: number; since: number; variance: number;
+    value: number }): Explanation {
+  const u = (n: number) => count(n, say("x.units", { n }));
+  return { ...base(`stock-variance:${countId}:${item.id}`, say,
+    say("rep.varTitle"), `${item.code} ${item.name}`,
+    say("rep.varSummary")), notComputed: [say("rep.varNot")],
+  result: { label: say("rep.varValue"), value: money(line.value) },
+  inputs: [{ label: say("rep.varFrozen"), value: u(line.snap),
+    from: countId.toUpperCase() },
+  { label: say("rep.varCounted"), value: u(line.counted),
+    from: countId.toUpperCase() },
+  { label: say("rep.varSince"), value: u(line.since),
+    from: say("x.fromMoves") },
+  { label: say("rep.varUnits"), value: u(line.variance),
+    from: say("rep.varDiff") }],
+  steps: [{ text: say("rep.varStep"), value: money(line.value) }] };
 }

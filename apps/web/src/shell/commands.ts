@@ -14,6 +14,7 @@ import type { Lang } from "../i18n/types";
 import type { IconName } from "../ui/Icon";
 import { sessionRecords } from "./records";
 import { WELCOME_HASH } from "../welcome/route";
+import { uxShellCommands } from "../ux/shell/commands";
 
 export type Group = "go" | "actions" | "people" | "answer" | "recent";
 
@@ -227,7 +228,8 @@ export function commands(e: Env): Command[] {
     id: r.id, group: "go", label: r.label, hint: r.hint, icon: "file",
     keywords: r.keywords, href: r.href,
     run: () => { location.hash = r.href; } }));
-  const all = [...actions(e), ...people(e), ...made];
+  const all = [...actions(e), ...uxShellCommands(e), ...people(e),
+    ...made];
   return GROUP_ORDER.flatMap((g) => all.filter((c) => c.group === g));
 }
 

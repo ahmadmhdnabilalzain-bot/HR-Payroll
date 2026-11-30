@@ -3,6 +3,7 @@ import type { Fact, ItemModel, Resolver } from "../item/types";
 import { AGENT_MONTH, AGENT_MONTH_TEXT, KIND_WORD, statementOf,
   windowDays } from "./source";
 import { agentStatus } from "./state";
+import { sayIn } from "./words";
 
 /**
  * The item page of one payee's statement (`#/item/agent-statement/<id>`).
@@ -37,7 +38,7 @@ export const agentStatement: Resolver = (c, id) => {
     why: "A statement is the company's record of what it owes a payee " +
       "under the written plan. A cancelled policy gives its commission " +
       "back against later commission, never against a salary. Nothing is " +
-      "paid from this page.",
+      "paid from this page. " + sayIn(c.lang ?? "en")("not.line"),
     since: { iso: `${AGENT_MONTH}-01`, word: "For the month of" },
     state: done ? "done" : "open",
     stateWord: ({ open: "Not prepared", waiting: "Waiting for sign-off",

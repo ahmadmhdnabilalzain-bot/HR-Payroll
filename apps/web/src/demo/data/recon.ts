@@ -1,3 +1,4 @@
+import { sampleReturnedLines } from "@payroll/demo-data/run-seed";
 import {
   aedText,
   buildStatement,
@@ -35,6 +36,7 @@ export function adaptRecon(c: DemoCompany): ReconData {
     label: (p) => PERIOD_LABEL[p],
     files: () => statementFiles(c),
     statement, expected,
+    returned: (p) => sampleReturnedLines(c, p),
     reconcile: (p, run) => reconcile({ ...run, expected: expected(p),
       statement: statement(p) }),
     canSignOff, classWord: CLASS_WORD, resolutionWord: RESOLUTION_WORD,
