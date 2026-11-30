@@ -77,15 +77,9 @@
    "empty": null,
    "buttons": true,
    "numerals": true,
-   "sidetab": false
+   "sidetab": true
   },
-  "detail": {
-   "sidetab": [
-    "p \"Always shares updates.\"",
-    "p \"Clear in a handover.\"",
-    "p \"Easy to ask for help.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -103,19 +97,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
-   "buttons": false,
+   "empty": true,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing recorded yet.\""
-   ],
-   "buttons": [
-    "one-word primary \"Save\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -157,15 +144,11 @@
    "rows": true,
    "flat": true,
    "empty": null,
-   "buttons": false,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "buttons": [
-    "one-word primary \"Ask\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -252,17 +235,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No booked leave in the calendar yet.\"",
-    "\"No busy time has come in yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2261,16 +2239,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No part-day request yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2838,16 +2812,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing is shared yet. Share a closed pe\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2865,16 +2835,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing waits for you.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2915,16 +2881,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No version saved yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3131,17 +3093,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No draft records yet.\"",
-    "\"No tax rate is set up for this company, \""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3422,18 +3379,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No version saved yet: calendar sync is o\"",
-    "\"No Out of office entry to change yet: sy\"",
-    "\"No sync has run yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3474,16 +3425,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No version saved yet: the starting value\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3524,18 +3471,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No version saved yet: every deduction ke\"",
-    "\"No one has this kind of deduction in the\"",
-    "\"No one has this kind of deduction in the\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4018,16 +3959,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No batch has been committed yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4045,18 +3982,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No rules yet, so nothing is flagged. Def\"",
-    "\"Nothing is missing for this filter.\"",
-    "\"No requirement is waived.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4120,19 +4051,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
-   "buttons": false,
+   "empty": true,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing has been exported yet.\""
-   ],
-   "buttons": [
-    "one-word primary \"Verify\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4151,15 +4075,11 @@
    "rows": true,
    "flat": true,
    "empty": null,
-   "buttons": false,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "buttons": [
-    "one-word primary \"Publish\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4384,16 +4304,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No claim breaks the policy.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4434,16 +4350,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No version saved yet. No limits are set.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4461,16 +4373,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No driver on record\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4580,16 +4488,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No hourly cost set: interview time canno\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4630,16 +4534,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing to show yet: no cost has been re\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4657,18 +4557,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No retention period set: choose one\"",
-    "\"No retention period set: choose one . No\"",
-    "\"No decision recorded yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4736,16 +4630,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nobody has changed anything yet. Every s\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4763,18 +4653,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No alert rules yet. Add one below, or ad\"",
-    "\"No rule is crossing in the last complete\"",
-    "\"No rule crossed in an earlier week.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4792,16 +4676,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No data yet. Import a CSV file or use th\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4819,16 +4699,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No data yet. Import a CSV file or use th\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4846,16 +4722,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No data yet. Import a CSV file or use th\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4873,16 +4745,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No data yet. Import a CSV file or use th\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4900,16 +4768,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No data yet. Import a CSV file or use th\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4927,16 +4791,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing has been imported or taken yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4954,17 +4814,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No account is connected.\"",
-    "\"Nothing to clear.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4982,17 +4837,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No views are saved yet. Use Save this vi\"",
-    "\"Nobody has shared a view yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5010,17 +4860,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing is due.\"",
-    "\"No schedule has been changed and nothing\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5136,15 +4981,11 @@
    "rows": true,
    "flat": true,
    "empty": true,
-   "buttons": false,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "buttons": [
-    "one-word primary \"Save\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5869,16 +5710,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No news written yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6057,16 +5894,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No number is shown for these, because th\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6222,16 +6055,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing has been read yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6341,16 +6170,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"You have no templates yet. Use a sample \""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6368,16 +6193,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No batch yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6395,17 +6216,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No message has been sent.\"",
-    "\"Nobody has started.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6423,19 +6239,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
-   "buttons": false,
+   "empty": true,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nobody has turned notices on yet. Each p\""
-   ],
-   "buttons": [
-    "one-word primary \"Save\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6453,17 +6262,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No version saved yet: a change is a flag\"",
-    "\"No salary change is dated inside this mo\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6481,16 +6285,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing posted yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6508,16 +6308,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing has been sent yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6633,16 +6429,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing waits to be booked.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6660,16 +6452,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No version saved yet. The company defaul\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6687,16 +6475,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing waits for your sign off.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6714,16 +6498,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No full-time week set: previews cannot b\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6741,16 +6521,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"None recorded here yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7649,35 +7425,19 @@
   "module": "nav",
   "area": "People",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
    "primary": true,
-   "title": false,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
-   "buttons": false,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no breadcrumb links"
-   ],
-   "state": [
-    "no state word"
-   ],
-   "title": [
-    "17px"
-   ],
-   "buttons": [
-    "raw button \"Ask a question about your records?\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -9213,16 +8973,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No version saved yet: these are the star\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -9263,18 +9019,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No category yet\"",
-    "\"No category yet\"",
-    "\"No category yet\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -9631,17 +9381,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No filters: every row is used.\"",
-    "\"No saved views yet. Save the report you \""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -9884,17 +9629,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No vendor connector is claimed: any tool\"",
-    "\"No token yet. Add one for each client.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -10466,17 +10206,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing here claims any provider's locat\"",
-    "\"No changes yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -10522,16 +10257,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No run started from this page yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -10710,20 +10441,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
-   "buttons": false,
+   "empty": true,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No code has been asked for yet.\"",
-    "\"Nothing has been changed yet.\""
-   ],
-   "buttons": [
-    "one-word primary \"Save\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -10764,18 +10487,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No version saved yet: one person sets a \"",
-    "\"No pay is split. Choose a person above t\"",
-    "\"Nothing is carried yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -11960,16 +11677,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No day in October 2026 is below a minimu\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -11987,17 +11700,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No minimum yet.\"",
-    "\"Nothing saved yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -12268,18 +11976,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing here yet.\"",
-    "\"Nothing here yet.\"",
-    "\"Nothing here yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -12320,16 +12022,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No adjustment is entered.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -12370,16 +12068,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No agency is registered yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -13074,16 +12768,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No one has decided yet. Each person agre\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {

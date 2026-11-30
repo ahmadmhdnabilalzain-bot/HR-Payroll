@@ -5,7 +5,7 @@ import { leaveIds, personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import { mayRecord, recordDraft } from "./actions";
 import { BalanceTable } from "./Balances";
 import { BradfordCard } from "./BradfordCard";
@@ -25,8 +25,9 @@ export function RecordList(p: { records: readonly AbsenceRecord[] }) {
   const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const me = personFor(data, state.role);
-  if (p.records.length === 0) return <p className={s.quiet}>
-    {t("absence.recordsNone")}</p>;
+  if (p.records.length === 0) {
+    return <Empty compact title={t("absence.recordsNone")} />;
+  }
   return (
     <ul className={s.list}>
       {p.records.map((r) => {
@@ -95,7 +96,8 @@ function RecordForm(p: { employeeId: string }) {
       <p className={s.quiet} role="status">
         {t("absence.daysTaken", { count: days })}</p>
       <button type="submit" disabled={bad}
-        className={`${b.btn} ${b.primary}`}>{t("absence.save")}</button>
+        className={`${b.btn} ${b.primary}`}>
+        {t("absence.saveRecord")}</button>
     </form>
   );
 }
