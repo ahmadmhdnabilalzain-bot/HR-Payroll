@@ -45,7 +45,9 @@ export function PhotoPrivacy(_p: ViewProps) {
   const gps = state.photoLog.filter((l) => l.gpsFound).length;
   return (
     <>
-      <PageHead title={say("title")} lede={say("lede")} />
+      <div className={s.head}>
+        <PageHead title={say("title")} lede={say("lede")} />
+      </div>
       <div className={s.page}>
         {/* Information plus a file picker: no page behind the tile. */}
         <section className={s.card} aria-label={say("pick")} data-static="">
