@@ -289,7 +289,7 @@ NEW-19 | Record tabs | Open records stay as tabs, so several people or runs can 
 1.20+23.02+22.03 | Command surface | A command box that finds screens, people and actions from a few words, with an answer preview. | A | path:apps/web/src/shell/CommandPalette.tsx
 NEW-20 | Phone everyday jobs | A phone home of the everyday jobs for each person, with a phone navigation bar. | A | path:apps/web/src/ui/EverydayTiles.tsx
 23.03+N17 | Arabic and English | Right-to-left layout in Arabic, with a language switch in the top bar. | A
-N18 | Arabic PDF output | Payslips, reports and figure explanations as right-to-left PDFs with embedded Arabic fonts. | A
+N18 | Arabic PDF output | Payslips and reports as right-to-left Arabic PDFs with embedded Arabic fonts; figure explanations follow the layout, with English steps. | A
 23.04+NEW-21 | Paper, Ink, Sunlit and OLED themes | Four themes, with the device choosing between Paper and Ink until one is picked; screens adapt to phones. | A | path:apps/web/src/theme/ThemeSwitch.tsx
 NEW-22 | Comfortable and compact density | Table and list rows in a comfortable or a compact height, kept per person. | A | path:apps/web/src/prefs/DensitySwitch.tsx
 23.05 | Welcome film | A short animated opening story, shown as a still on phones and with reduced motion. | A | path:apps/web/src/welcome/Welcome.tsx

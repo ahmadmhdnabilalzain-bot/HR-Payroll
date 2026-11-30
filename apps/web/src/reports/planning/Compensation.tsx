@@ -16,6 +16,7 @@ import { Money } from "../../ui/Money";
 import { useToast } from "../../ui/Toast";
 import type { PdfDoc } from "../../pdf";
 import { ApprovalForm, FilterList, type FormValues } from "../../ui/templates";
+import { useMaskText } from "../../ui/mask";
 import { useMoney } from "../fmt";
 import { usePlanningSource } from "./load";
 import { SheetToggle } from "../../grid/SheetPage";
@@ -36,6 +37,7 @@ export function CompensationScreen() {
   const toast = useToast();
   const mc = useMakerChecker();
   const { signed: plus, m: money } = useMoney();
+  const maskText = useMaskText();
   const [open, setOpen] = useState(false);
   const [sheet, setSheet] = useState(false);
   const done = signedOffIds(state);
@@ -168,7 +170,7 @@ export function CompensationScreen() {
               r.display.guideline, n === 0 ? "None"
                 : { fils: stepFils(m.step, n) }, statusOf(r)];
           }), align: ["start", "start", "end", "start", "end", "start"] } },
-          { heading: "Pools by department", paragraphs: [m.basis],
+          { heading: "Pools by department", paragraphs: [maskText(m.basis)],
             table: { columns: ["Department", "Rated people", "Pool"],
               rows: m.pools.map((x) => [x.departmentText, x.eligible,
                 { fils: x.pool }]) } }] })}
@@ -210,7 +212,7 @@ export function CompensationScreen() {
           </tbody>
         </table>
         </div>
-        <p className={s.basis}>{m.basis}</p>
+        <p className={s.basis}>{maskText(m.basis)}</p>
         {m.left.map((l) => (
           <p key={l.name} className={s.basis}>
             {l.name} is not in the plan: {l.reason.toLowerCase()}.</p>

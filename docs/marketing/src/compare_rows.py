@@ -221,8 +221,8 @@ TABLE = [
         "Regulated-roles register: the roles a company lists, each with a record reference, an end date and a sign-off that the record is complete (an insurer-profile option; switched off in the bank demonstration).",
         (ND, "Has document expiry reminders and company licence records.", [2]), (ND, "Has a compliance course library with renewals.", [19]),
         ["apps/web/src/regulated-roles"], [], dict(bz="1.6, 1.9", kk="Section 11", gap="LD-02")),
-    row("arpdf", 7, "Arabic reports", "Arabic reports and figure explanations", "Reports and the working behind each figure as right-to-left PDFs. Arabic wording awaits native review.",
-        "Reports and the explanation of each figure can be drawn as right-to-left Arabic PDFs (our Arabic wording awaits native review).",
+    row("arpdf", 7, "Arabic reports", "Arabic report PDFs", "Reports as right-to-left Arabic PDFs; figure steps stay English. Wording awaits native review.",
+        "Payslips and reports are drawn as right-to-left Arabic PDFs; the working behind a figure follows the layout with its steps still in English (our Arabic wording awaits native review).",
         (P, "Documents Arabic payslips and an Arabic leave-salary PDF.", [1, 9]), (ND, "Arabic output is not documented on its UAE or mobile pages. G2 lists Arabic as supported; the Android app lists none.", [14, 22, 28]),
         ["apps/web/src/pdf/make.ts", "apps/web/src/pdf/engine/mode.ts"], [], dict(bz="5.11, 11.3, 14.2", kk="23.6", gap="AR-02")),
 ]
@@ -262,12 +262,8 @@ BEHIND = [
       "Shown as Not computed on the payslip, with the reason.", "The payslip shows pension as Not computed. Quote no figure."),
     B("DEWS for DIFC", "Keka: help article on DEWS contributions. Bayzat: its blog.", [26, 10],
       "Not in the product today.", "Ask whether the client is in DIFC."),
-    B("Annual-leave advance", "Keka: GCC help article. Bayzat: leave-salary policy and report.", [26, 11],
-      "Leave salary advances are asked for, signed off in a chain and recovered in instalments; no leave-salary policy report.", "Show the leave advance page."),
     B("Duty resumption after long leave", "Keka: GCC help article.", [26],
       "Not in the product today.", "Ask how the client records a return to work."),
-    B("Air tickets", "Bayzat: requests and policies. Keka: entitlements, multi-year claims, bookings.", [1, 11, 15, 26],
-      "Ticket entitlements, staff requests and booking records are in the product; no live airline booking.", "Show the ticket entitlements and requests."),
     B("Pay penalty for early leaving", "Keka: early-leaving penalisation and penalisation policies. Bayzat: attendance penalties.", [26, 3],
       "A short day is flagged to HR with no pay effect.", "The company decides the pay effect."),
     B("Pay benchmarks", "Keka: pay bands, benchmarks and pay-gap checks; the client imports its own survey data.", [17],
@@ -275,9 +271,9 @@ BEHIND = [
     B("Workflow builder", "Bayzat Studio workflows.", [7],
       "Configurable sign-off levels; no free-form builder.", "Show the sign-off levels."),
     B("AI assistants", "Bayzat assistants. Keka Copilot and an MCP server.", [8, 19],
-      "Rule-based finders and a stand-in document reader; no AI assistant.", "Our finders are rule-based and say so."),
+      "Rule-based finders and a sample-document reader; no AI assistant.", "Our finders are rule-based and say so."),
     B("Receipt scanning", "Both scan receipts.", [4, 17],
-      "Reads sample documents and text PDFs; the live product uses a document-AI service.", "Show the document reader."),
+      "The demonstration reads sample documents and text PDFs.", "Show the document reader."),
     B("Scheduled reports", "Bayzat delivers scheduled reports. Keka says reports land in the inbox.", [11, 19],
       "Analysis builder and saved views; no scheduling.", "Run the report in the meeting."),
 ]
@@ -313,7 +309,7 @@ DROPPED = [
 
 # how one piece of evidence was graded for both vendors (printed in the evidence map)
 GRADE_NOTES = [
-    ("Period close with a ledger lock (close, table row 17)", "Both vendors document a payroll close and neither documents what the row names: a period close signed off by a second person, with closed months locked in the ledger. Bayzat: help article \"Close payroll when unpaid total is AED 0.00\" (inventory 16.13) and the tax-calculator app that \"blocks closed cycles\" (inventory 11.2), a lock on tax adjustments to a payroll cycle, not on a ledger. Keka: the payroll page's \"Disburse and close the cycle\" (Keka inventory section 6, notes line 622), no lock found. Both cells are therefore Not documented, each naming its payroll close. Bayzat was Partial before 30 Nov evening; after the screen check the row no longer names a checklist, and that grade gave one vendor credit for a payroll-cycle lock the other's payroll close is no less."),
+    ("Period close with a ledger lock (close, table row 17)", "Both vendors document a payroll close and neither documents what the row names: a period close signed off by a second person, with closed months locked in the ledger. Bayzat: help article \"Close payroll when unpaid total is AED 0.00\" (inventory 16.13) and the tax-calculator app that \"blocks closed cycles\" (inventory 11.2), a lock on tax adjustments to a payroll cycle, not on a ledger. Keka: the payroll page's \"Disburse and close the cycle\" (Keka inventory section 6, notes line 622), no lock found. Both cells are therefore Not documented, each naming its payroll close. Bayzat was Partial in the first draft; that gave Bayzat credit for a payroll-cycle lock that Keka's payroll close matches in kind, so both are now Not documented."),
     ("WPS route recorded per company (wps, lead 4)", "Gap row WP-06 lists Bayzat from the owner-supplied catalogue (CT-G), whose Bayzat entry says only \"WPS support (confirm the exact file, bank and submission workflow)\". Re-read on 30 Nov: Bayzat's own pages (the /payroll entry in the inventory; the Lulu Exchange integration page, \"Setup and status are handled with the Bayzat team\"; the UAE labour-law guide, which lists \"left off the WPS file without an approved exclusion\" as a violation trigger and says the rules list 11 exclusions) describe the law and a payment channel, not a setting where a company records its route as required, excluded or unconfirmed, and no alert on a late salary file. The Bayzat inventory (5.2, 5.15, 9.9, 14.4, 19.9) agrees. Cell stays Not documented. Keka: inventory 1.1 and 1.2 are SIF generation and WPS salary checks, no route setting."),
 ]
 
