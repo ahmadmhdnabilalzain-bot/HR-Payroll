@@ -1,0 +1,38 @@
+{
+  "name": "@payroll/mobile",
+  "version": "0.0.0",
+  "private": true,
+  "main": "index.tsx",
+  "scripts": {
+    "start": "expo start",
+    "web": "expo start --web",
+    "export:web": "expo export --platform web",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run && node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@expo-google-fonts/montserrat": "^0.4.2",
+    "@expo/metro-runtime": "~58.0.17",
+    "@payroll/contract": "workspace:*",
+    "@payroll/demo-data": "workspace:*",
+    "@payroll/engine": "workspace:*",
+    "@payroll/time-client": "workspace:*",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "expo": "58.1.0",
+    "expo-constants": "~58.0.16",
+    "expo-font": "~58.0.12",
+    "expo-linking": "~58.0.17",
+    "expo-local-authentication": "~58.0.3",
+    "expo-notifications": "~58.1.10",
+    "expo-status-bar": "~58.0.5",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-web": "^0.21.4"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3"
+  }
+}

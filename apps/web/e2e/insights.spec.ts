@@ -34,8 +34,7 @@ test("demo source, dry run, personal account refused, import, IT out",
     await go(page, "#/insights/website");
     await expect(page.getByText(/Demo data: fictional figures/).first())
       .toBeVisible();
-    await page.getByRole("button", { name: /How this is worked out: Visits/ }).first()
-      .click();
+    await page.getByRole("button", { name: /worked out: Visits/ }).click();
     await expect(page.getByRole("dialog")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.getByRole("button", { name: "Download report" })
