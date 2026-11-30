@@ -48,7 +48,7 @@ NEW-4 | Spreadsheet-style grids | Editable grids for people, pay-run and compens
 3.03+19.06 | Document expiry list | Papers that expire soon, per person and per company, including labour card, Emirates ID and passport dates. | A
 3.04 | Letters from templates | Salary letters, employment letters and similar documents issued from templates. | A
 3.05 | Letters with a check code | Each letter carries a code and a QR code, and a check page confirms that the letter was issued. | A | path:apps/web/src/ui/QrCode.tsx
-3.06 | Letter template editor | Template wording with a preview. | A
+3.06 | Letter template editor | Template wording with a preview, used for the letters HR issues. | A
 3.07 | Paper letters by courier | Tracks printed letters sent by courier. | A
 3.08 | On-screen signing | Signing profiles and links for signing on a phone with a typed name; it records who agreed and when. | A
 3.09 | Signing rules | Who signs each kind of document, and the request templates behind it. | A
@@ -125,7 +125,7 @@ N9 | Warnings from attendance | Rules for lateness, unjustified absence and shor
 7.01+16.06 | Monthly pay run | Calculates, reviews and signs off the month; steps and signers are configurable and nobody signs twice. | A
 NEW-13 | Pay-run step tracker | A header across the pay run that shows where the month stands and the one next step. | A | path:apps/web/src/ui/Spine.tsx
 7.02 | Payslips | Employee and HR views of each payslip, downloadable as PDF, with the not-computed list printed on it. | A
-7.03 | Past runs | The history of every run. | A
+7.03 | Past runs | Every earlier pay run, listed by month. | A
 7.04 | Corrections after sign-off | Corrections to an account after a run is signed off, signed by the owner with a second check. | A
 7.05 | Salary revisions | A raise and its arrears, recorded for sign-off. | A
 7.06 | Bonus runs | Bonus amounts that a person enters and others sign off. | A
@@ -160,7 +160,7 @@ N11 | Cut-off day | A company setting for which month's payroll an expense, corr
 8.04+19.07 | WPS route setting | Per company: required, excluded or not yet confirmed, with late-file fines tracked. | A
 8.05 | Record where the file went | Records the route used and the bank's result lines. | A
 8.09 | Payment status | Status per employee, from pasted results or the demonstration channel. | A
-N12 | Payment channel interface | One interface for sending a file, with a clearly labelled Demo channel. | A
+N12 | Payment channel interface | One interface that payment channels plug into, with a clearly labelled Demo channel. | A
 8.10+20.07 | Bank reconciliation | Imports a statement, matches it and signs it off, with preparer and signer kept different. | A
 8.11 | Supplier payments | Batches of supplier payments. | A
 8.12 | Other payments | Payouts outside payroll, with draft, send, sign and pay steps. | A
@@ -172,7 +172,7 @@ N12 | Payment channel interface | One interface for sending a file, with a clear
 9.03 | Expense reports | Summary, VAT register, ageing, unpaid and payouts. | A
 9.07 | Receipt capture | Receipts attached to claims. | A
 9.04 | Decisions inbox | One inbox of pending decisions, with configurable chains. | A
-9.05 | Business travel and tickets | Travel requests and tickets. | A
+9.05 | Business travel and tickets | Travel requests and tickets for business trips. | A
 9.06 | Fuel card fills | Records of fuel card use. | A
 N13 | Expense category map | Maps each expense category to a ledger account, tax code and receipt rule, with a fallback account. | A
 10.01 | Health insurance cover | Cover per person, with cards marked as issued. | A
@@ -205,7 +205,7 @@ N14 | Requisition templates | Hiring-request templates with allowance breakdown,
 13.01 | Training records | Records and counts per course. | A
 14.02 | Weekly pulse | A short weekly question to staff. | A
 14.03 | Concerns line | A route for staff to raise a concern. | A
-22.05 | Voice notes | Voice notes recorded after consent, kept with their name, size and length. | A | path:apps/web/src/intel/people/VoiceNote.tsx
+22.05 | Voice notes | Voice notes recorded after consent, listed with their name, size and length. | A | path:apps/web/src/intel/people/VoiceNote.tsx
 14.01 | Engagement survey results | Closed survey results, shown with a minimum group size. | A
 14.04 | Workforce ESG report | A workforce report with diversity and pay parity measures. | A
 14.07 | Anniversaries on Home | The next work anniversary, shown on Home. | A
@@ -213,7 +213,7 @@ N9 | Warnings case record | A caution or warning case with the person's written 
 
 ## comms | Communication, requests and tasks | The conversations and requests around HR work, kept as records.
 15.01 | Messages | Direct threads with votes and read marks. | A
-15.03 | Announcements | Company announcements. | A
+15.03 | Announcements | Company announcements, with one area for managers and one for staff. | A
 15.04 | Notifications | In-app and email notifications with preferences, fallback and quiet hours. | A
 15.06 | Email in | A forwarded email that becomes an item. | A
 15.05+24.14 | Decisions by message | Sign-off from a messaging app or email by opt-in, with settings and a change log. | A
@@ -226,8 +226,8 @@ N9 | Warnings case record | A caution or warning case with the person's written 
 NEW-16 | Help cards | Short help cards with a step-by-step walkthrough for common jobs. | A | path:apps/web/src/me/Walkthrough.tsx
 
 ## assets | Assets and IT | Equipment, stock and access, with IT seeing no pay.
-17.01 | IT requests | Requests to IT. | A
-17.02 | IT stock | Stock held by IT. | A
+17.01 | IT requests | Requests raised to IT, with a report of what is open. | A
+17.02 | IT stock | Stock held by IT, tracked apart from equipment assigned to people. | A
 17.03 | Equipment records | Assets assigned to people. | A
 17.04+6.16 | Company cars and fines | Cars, their fines, charges and reminders; fines can feed pay deductions. | A
 17.05+21.07 | Access review | Who can open what, with a periodic review. | A
@@ -242,13 +242,13 @@ NEW-16 | Help cards | Short help cards with a step-by-step walkthrough for commo
 18.04 | People reports | Headcount, turnover, nationalities, leave, absence and overtime cost. | A
 18.05 | Dashboards and board report | HR and executive dashboards, an owner brief and a board report. | A
 18.06 | Analysis builder | Fields picked and grouped over a fixed set of data. | A
-18.07 | Report templates and saved views | Views saved for reuse. | A
+18.07 | Report templates and saved views | Report views saved as templates and reused. | A
 18.08+22.06 | Anomaly checks | Rule checks for unusual payroll entries. | A
 18.09 | Error remedy and inspection pack | How an error was fixed, and a pack built for an inspector. | A
 18.10+22.02 | Report finder | A phrase table that opens the matching report. | A
 18.11 | CSV and PDF export | Exports, masked when amounts are hidden or the role is IT. | A
 18.12 | Ledger reports | Trial balance, general ledger, profit and loss, balance sheet, cash and close checklist. | A
-18.13 | Audit trail report | The audit trail as a report. | A
+18.13 | Audit trail report | The audit trail as a report, with its hash-chain verify check. | A
 18.14+18.15 | Liability and reconciliation reports | Gratuity, loan and reconciliation reports, and live liability figures. | A
 18.16 | Decision log and sign-off speed | How decisions were made and how quickly. | A
 18.17 | Data room | A shared place for evidence and documents for reviewers. | A
@@ -261,7 +261,7 @@ NEW-17 | Chart tools | Charts with a crosshair, dashed unpaid values and copy as
 N15 | Emiratisation and Nafis rules | A rule pack with status and source tier on every rule, Emirati records, and a Nafis enrolment and change list. | A
 19.03 | Visas and residence papers | Papers and renewal dates. | A
 19.04 | PRO cases | Cases, quotes and sharing with the PRO. | A
-19.10 | Safety incidents | Incidents and reports. | A
+19.10 | Safety incidents | Incidents reported by staff and listed in a safety-incident report. | A
 19.11 | Labour-law what-if and law watch | A rule change tried on a copy, and changes in law tracked against the company's policy text. | A
 19.12 | Site passport and case binder | A client site's credentials and case papers kept together, for the sectors that need it. | A
 19.15 | Contractor signals | Flags signs that a contractor may be working like an employee. | A
@@ -280,13 +280,13 @@ N16 | Journal export with account mapping | Journals exported as a generic or su
 21.01 | Users, invites and roles | Invitations and role assignment. | A
 21.02+24.04 | Seats | Named seats such as finance officer, PRO coordinator and auditor; none opens one person's pay, and some cannot be combined. | A
 21.03 | Sign-in and single sign-on | Sign-in options, including an OIDC flow on the server. | A
-21.04 | Second-step check | A second check for sensitive routes, by phone code. | A
+21.04 | Second-step check | A second check for sensitive routes, confirmed with a code. | A
 21.05+24.08 | Audit trail | An append-only, hash-chained trail with a verify check and a tamper demonstration. | A
-21.06 | API keys and webhooks | Keys and webhook endpoints. | A
+21.06 | API keys and webhooks | Keys and webhook endpoints for connecting other systems, with webhook deliveries. | A
 21.08 | Auditor access | Time-boxed, read-only access. | A
 21.11+24.10 | Rule packs and sources | Each rule value with its source and status, and a preview of a change before it applies. | A
 21.14 | Long-session reminder | A reminder before a session runs long. | A
-24.07 | Undo | Every action can be undone, and the undo is logged. | A
+24.07 | Undo | Actions can be undone, and each undo is logged. | A
 21.09 | Data location setting | A page where the company states where its data should live; it records a stated choice. | A
 21.12 | Configuration versions | Versioned company configuration and signed packs. | A
 24.13 | Developer guide and OpenAPI | A developer guide and OpenAPI description served by the API. | A
@@ -305,14 +305,13 @@ NEW-22 | Comfortable and compact density | Table and list rows in a comfortable 
 24.05+NEW-24 | Sector configurations | Switches modules, wording and rule values for a sector such as bank, insurer or contractor; a switched-off module keeps its data. | A | path:apps/web/src/tenant/modules.ts
 
 ## handover | Available at handover | On the build list for delivery at handover; not yet shown in the demonstration.
-H-1 | Report builder | Clients build their own reports, with scheduling, sharing and delivery by email. | H
-H-2 | Data import | Loads employee data from a file, with rollback and opening balances from a previous payroll. | H
-H-3 | Salary revisions | Records a revision with its effective month and arrears. | H
-H-4 | Mid-month salary change | Pro-rates one month's pay across an old and a new salary. | H
-H-5 | Bonus input to the pay engine | Takes bonus amounts as an input to the pay calculation. | H
-H-6 | Deduction basis | Records the basis for each deduction when it is applied. | H
-H-7 | Bank salary file layouts | Salary file layouts for each client's bank, once that bank is known. | H
-H-8 | Salary file reconciliation | Matches salary file results and rejected records against what was sent. | H
-H-9 | Air tickets | Tracks air ticket entitlement and the claims made against it. | H
-H-10 | Suspension | Suspension as a state in the employee lifecycle. | H
-H-11 | Pension contribution rules | Contribution rules for UAE nationals, added once a primary source has been read and signed off. | H
+H-AN-02 | Report builder | Lets clients build their own reports, with scheduling, sharing and scheduled delivery by email. | H
+H-CH-03 | Data import | Loads employee data from a file, with rollback and opening balances from a previous payroll. | H
+H-PR-10 | Mid-month salary change | Pro-rates one month's pay across an old and a new salary. | H
+H-PR-26 | Deduction basis | Records the basis for each deduction when it is applied. | H
+H-CH-08 | Suspension | Suspension as a recorded state in the employee lifecycle. | H
+H-WP-02 | Bank salary file layouts | Salary file layouts for each client's bank, once that bank is known. | H
+H-WP-07 | Salary file reconciliation | Matches salary file results and rejected records against what was sent. | H
+H-LA-05 | Air tickets | Air ticket entitlement and the claims made against it. | H
+H-UC-02 | Pension contribution rules | Contribution rules for UAE nationals, added once a primary source has been read and signed off. | H
+H-AD-05 | Hospitality and logistics profiles | Starting profiles for hospitality and logistics companies. | H
