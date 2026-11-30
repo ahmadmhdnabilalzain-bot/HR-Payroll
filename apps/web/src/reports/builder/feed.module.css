@@ -1,0 +1,161 @@
+/* Link to BI tools: ink, paper and grey only; 13/15/17/22 px. */
+.panel {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+  padding: var(--space-5);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+}
+
+.h {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.rules {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  font-size: var(--text-md);
+}
+
+.note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+}
+
+.scroll {
+  overflow-x: auto;
+  max-inline-size: 100%;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-md);
+}
+
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-4);
+  border-block-end: 1px solid var(--color-divider);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.table th {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+  font-size: var(--text-md);
+}
+
+.input,
+.select {
+  min-block-size: 44px;
+  min-inline-size: 0;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-md);
+}
+
+.checks {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 44px;
+  font-size: var(--text-md);
+}
+
+.check input {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.btn {
+  min-block-size: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-md);
+  cursor: pointer;
+}
+
+.btn:disabled {
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.input:focus-visible,
+.select:focus-visible,
+.btn:focus-visible,
+.code:focus-visible,
+.scroll:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.secret {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius-panel);
+}
+
+.tag {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.code {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  max-block-size: 260px;
+  overflow: auto;
+  direction: ltr;
+  text-align: start;
+  white-space: pre;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-panel);
+  font-size: var(--text-sm);
+}

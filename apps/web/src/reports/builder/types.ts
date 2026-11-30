@@ -156,5 +156,5 @@ export type BuilderAction =
   | { type: "rb-export"; what: string; format: "csv" | "pdf" | "json";
     by: string; role: Role; on: string };
 
-export const BUILDER_INITIAL: BuilderSlice = { rbuilder: { on: false,
+export const BUILDER_INITIAL: BuilderSlice = { rbuilder: { on: true,
   views: [], tokens: [], log: [], next: 1 } };

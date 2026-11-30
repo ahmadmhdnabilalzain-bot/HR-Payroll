@@ -2,6 +2,8 @@ import type { Localized } from "../demo/data/types";
 import type { OpsSlice } from "../demo/intel-ops-state";
 import type { Role } from "../demo/state";
 import { hiddenAreaIds } from "../intel/ops/ops-modules";
+import { builderHiddenIds } from "../reports/builder/gate-on";
+import type { BuilderSlice } from "../reports/builder/types";
 
 /**
  * SEATS (LEDGER 24m, daily-work map section 3). The registry keeps five
@@ -239,8 +241,10 @@ export const asSeat = (v: Viewer): Seat =>
 
 /** The seat of the signed-in state. */
 export function seatOf(s: { role: Role; seatGrants: readonly GrantId[];
-  readOnly: boolean; ops?: OpsSlice["ops"] }): Seat {
-  const hidden = s.ops === undefined ? [] : hiddenAreaIds(s.ops.settings);
+  readOnly: boolean; ops?: OpsSlice["ops"];
+  rbuilder?: BuilderSlice["rbuilder"] }): Seat {
+  const hidden = [...(s.ops === undefined ? []
+    : hiddenAreaIds(s.ops.settings)), ...builderHiddenIds(s)];
   return { role: s.role, grants: s.seatGrants,
     ...(s.readOnly ? { readOnly: true } : {}),
     ...(hidden.length > 0 ? { hidden } : {}) };
