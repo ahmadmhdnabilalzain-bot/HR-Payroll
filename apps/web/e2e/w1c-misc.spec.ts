@@ -94,7 +94,7 @@ test("the-thin-report-pages-say-what-they-are", async ({ page }) => {
   await page.getByRole("button", { name: /Ready to upload/ }).click();
   await expect(page.getByText(/No file is ready to upload yet/))
     .toBeVisible();
-  await page.getByRole("button", { name: /^All/ }).click();
+  await page.getByRole("button", { name: /^All \d/ }).click();
   await expect(page.getByText("All 1 shown")).toBeVisible();
   await page.goto("/#/reports/safety-incidents");
   await expect(page.getByText(/Safety incidents logged each month/))
@@ -117,7 +117,7 @@ test("the-new-pages-pass-axe-and-hide-amounts", async ({ page },
   await page.goto("/#/reports/files");
   await page.getByRole("button", { name: /Ready to upload/ }).click();
   await clean(page);
-  await page.getByRole("button", { name: /^All/ }).click();
+  await page.getByRole("button", { name: /^All \d/ }).click();
   await expect(page.getByText(/AED [\d,]+\.\d\d/).first()).toBeVisible();
   test.skip(info.project.name !== "desktop", "Hide amounts: top bar");
   await page.getByRole("button", { name: /Hide amounts/ }).first().click();
@@ -138,9 +138,9 @@ test.describe("opening", () => {
       await r.continue();
     });
     await page.goto("/?film=1");
-    await expect(page.getByRole("button", { name: "Skip" }))
+    await expect(page.getByRole("button", { name: "Skip", exact: true }))
       .toBeVisible({ timeout: 1000 });
-    await page.getByRole("button", { name: "Skip" }).click();
+    await page.getByRole("button", { name: "Skip", exact: true }).click();
     await expect(page).toHaveTitle(home);
     await expect(page.getByRole("heading", { level: 1 }).first())
       .toBeVisible();

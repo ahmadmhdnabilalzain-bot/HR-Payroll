@@ -35,7 +35,7 @@ test("the GM decides crew overtime and the expense from Home",
     await page.goto("/");
     await asRole(page, "General manager");
     const list = page.locator("section", { has: page.getByRole("heading",
-      { name: "Decisions" }) });
+      { name: /Waiting for a decision/ }) });
     await expect(list.getByText("Crew overtime").first()).toBeVisible();
     await expect(list.getByText(/Waiting for Arjun Menon/)).toHaveCount(0);
   });

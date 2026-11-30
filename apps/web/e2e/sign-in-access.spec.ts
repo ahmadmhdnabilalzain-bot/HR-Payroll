@@ -39,13 +39,19 @@ test("employee-asks-for-access-three-people-sign", async ({ page }) => {
   await expect(h1(page)).toHaveText("Access requests to sign");
   await page.getByRole("button", { name: "Sign", exact: true }).click();
   /* HR's step is a decision on HR's Home, like any other; once signed,
-   * HR's Home lists it as waiting for Vikram Rao. */
+   * HR's Home still lists it, now as Open (it waits for IT). */
   await switchTo(page, /HR manager/);
   await page.goto("/#/home");
-  const row = page.locator("li", { hasText: "Access or role change" });
-  await row.getByRole("button", { name: "Sign off" }).click();
-  await expect(row.getByText(/Waiting for Vikram Rao, IT manager/))
-    .toBeVisible();
+  await page.locator("li", { hasText: "HR signs (step 2" })
+    .getByRole("link").first().click();
+  await page.getByRole("link", { name: "Open the record" }).click();
+  await expect(h1(page)).toHaveText("Access requests to sign");
+  await page.getByRole("button", { name: "Sign", exact: true }).click();
+  await page.goto("/#/home");
+  const row = page.locator("li", { hasText: "IT signs (step 3" });
+  await expect(row.getByText("Open", { exact: true })).toBeVisible();
+  await expect(page.locator("li", { hasText: "HR signs (step 2" }))
+    .toHaveCount(0);
   await switchTo(page, /IT manager/);
   await page.goto("/#/home/sign");
   await page.getByRole("button", { name: "Sign", exact: true }).click();
