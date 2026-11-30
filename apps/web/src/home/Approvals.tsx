@@ -75,6 +75,15 @@ export const DECISIONS_HREF = hrefOf("home", "decisions");
 
 let unflash: ReturnType<typeof setTimeout> | undefined;
 
+/** Focus an element, trying again on the next frames while the page
+ * is still settling (a route change can leave it unfocusable for a
+ * moment, and a focus that never lands leaves the keys behind). */
+function focusSoon(el: HTMLElement, tries: number): void {
+  el.focus({ preventScroll: true });
+  if (document.activeElement === el || tries <= 0) return;
+  requestAnimationFrame(() => focusSoon(el, tries - 1));
+}
+
 /**
  * Bring Decisions into view, outline it for a second (no movement, so
  * the same with reduced motion) and give its title the focus, so the
@@ -84,11 +93,14 @@ export function showDecisions(): void {
   const to = document.getElementById("approvals-title");
   if (to === null) return;
   const panel = to.closest("section");
+  // A collapsed group cannot take focus or be scrolled to: open it.
+  const group = to.closest("details");
+  if (group !== null) group.open = true;
   const smooth = !reducedMotion();
   (panel ?? to).scrollIntoView({ block: "start",
     behavior: smooth ? "smooth" : "auto" });
   to.tabIndex = -1;
-  to.focus({ preventScroll: true });
+  focusSoon(to, 30);
   if (panel === null) return;
   // The mark stays a second after the page comes to rest.
   const later = (): void => {
