@@ -53,6 +53,19 @@
   letter-spacing: -0.01em;
 }
 
+/* xl: the figure of a KPI tile, 28 (AED and fils 15). */
+.xl {
+  font-size: var(--text-3xl);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.xl .cur,
+.xl .frac {
+  font-size: var(--text-md);
+}
+
 .lg {
   font-size: var(--text-xl);
   font-weight: 500;

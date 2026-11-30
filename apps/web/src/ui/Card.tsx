@@ -27,7 +27,7 @@ export function Card(p: { variant?: Variant; heading?: string;
  * `<Money>` or text), one fact line. With `href` the whole tile is
  * the link, so there is no underlined title and no dead click.
  */
-export function Tile(p: { label: string; figure: ReactNode;
+export function Tile(p: { label: ReactNode; figure: ReactNode;
   fact?: ReactNode; href?: string }) {
   const body = (
     <>

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { forecast, renewalDates } from "@payroll/engine/crm";
 import type { CrmOpportunity } from "../api/contract";
 import { Explainable } from "../components/explain";
@@ -172,8 +172,11 @@ function Board(p: { crm: Crm; opps: CrmOpportunity[]; mover:
   const { say, tpl } = crm;
   const f = forecast(opps.map((o) => ({ id: o.id, stage: o.stage,
     value: o.value })), tpl.stages);
+  const open = Math.min(6, Math.max(1,
+    tpl.stages.filter((x) => x.kind === "open").length));
   return (
-    <div className={s.board}>
+    <div className={s.board}
+      style={{ "--open": open } as CSSProperties}>
       {tpl.stages.map((st) => {
         const here = opps.filter((o) => o.stage === st.id);
         const row = f.byStage.find((x) => x.stage === st.id);
@@ -375,11 +378,11 @@ export function PipelineView(p: { crm: Crm; mode?: "board" | "list";
         </nav>
         <dl className={s.totals} aria-label={say("pipe.totals")}>
           <div><dt>{say("pipe.openValue")}</dt>
-            <dd><Amt n={f.openValue} /></dd></div>
+            <dd><Amt n={f.openValue} size="lg" /></dd></div>
           <div><dt>{say("pipe.weighted")}</dt>
             <dd><Explainable explanation={forecastExplain(crm, openOpps,
               "crm-forecast:board", say("pipe.ex.board"))}>
-              <Amt n={f.weighted} /></Explainable></dd></div>
+              <Amt n={f.weighted} size="lg" /></Explainable></dd></div>
         </dl>
         {mover.ui}
         {list ? <ListView crm={crm} opps={opps} mover={mover} />
