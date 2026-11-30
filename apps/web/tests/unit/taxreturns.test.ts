@@ -17,7 +17,6 @@ import {
   stageOf,
   vatPeriodOf,
 } from "../../src/taxreturns/model";
-import { SALES } from "../../src/taxreturns/sales";
 import type { TaxAction } from "../../src/taxreturns/state";
 import { vatView } from "../../src/taxreturns/vat";
 import { sayIn } from "../../src/taxreturns/words";
@@ -52,7 +51,7 @@ const act = (by: string, a: Bare): Action =>
 const go = (s: DemoState, by: string, a: Bare): DemoState =>
   reduce(s, act(by, a));
 
-const vat = (s: DemoState) => vatView(s.payables, s.taxReturns, AS_OF);
+const vat = (s: DemoState) => vatView(s.payables, s.taxReturns, AS_OF, s);
 
 /** HR settles the VAT workings: claims both bills, no portal boxes. */
 function settled(): DemoState {
@@ -95,12 +94,14 @@ describe("the VAT return", () => {
     const v = vat(settled());
     const r = v.result;
     expect(r.status).toBe("complete");
-    const outVat = SALES.filter((x) => x.date >= "2026-07-01" &&
-      x.date <= "2026-09-30").reduce((n, x) => n + (x.kind ===
-      "credit-note" ? -x.vat : x.vat), 0);
+    // Output VAT is the VAT on the Sales module's invoices of the
+    // quarter, less their credit notes (G6): the documents on screen.
+    const outVat = v.docs.filter((x) => x.direction === "sale")
+      .reduce((n, x) => n + (x.credit ? -x.vat : x.vat), 0);
     expect(r.box12).toBe(BigInt(outVat));
+    expect(r.box12).toBe(250_000n);
     expect(r.box13).toBe(25_000n);
-    expect(r.box14).toBe(27_447_000n);
+    expect(r.box14).toBe(225_000n);
     expect(r.box14).toBe(r.box12! - r.box13!);
     // Boxes 2, 6 and 7 are as entered, never computed.
     expect(r.boxes["2"]).toEqual({ amount: 0n, vat: 0n, adjustment: null });

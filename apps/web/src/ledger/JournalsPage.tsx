@@ -9,7 +9,7 @@ import { ReportPage, type Cell } from "../ui/templates";
 import { DraftActions } from "./Decide";
 import { sourceWord, stateWord } from "./bits";
 import { beforeJournals } from "./claims-ledger";
-import type { Journal } from "./derive";
+import { OPENING_PARTS, type Journal, type OpeningPart } from "./derive";
 import { useLedger, type LedgerApi } from "./sources";
 import { waitingJournals } from "./state";
 import { useSay, type Say, type WordKey } from "./words";
@@ -71,6 +71,7 @@ function Panels(p: { api: LedgerApi; say: Say }) {
           ))}
         </ul>
       </section>
+      <Opening api={api} say={say} />
       <Before api={api} say={say} />
       {api.ledger.exceptions.length > 0 && (
         <section className={s.card} aria-label={say("exceptions.title")}>
@@ -84,6 +85,40 @@ function Panels(p: { api: LedgerApi; say: Say }) {
         </section>
       )}
     </>
+  );
+}
+
+/** Where each part of the demo opening ties: its own list. */
+const OPENING_HREF: Record<OpeningPart, string> = {
+  sales: hrefOf("sales", "aging"), supplier: hrefOf("payables", "bills"),
+  purchase: hrefOf("purchase", "commitments"),
+  stock: hrefOf("stock", "valuation"), assets: hrefOf("assets", "register"),
+};
+
+/** The demo opening journals, said plainly: what they are, per part. */
+function Opening(p: { api: LedgerApi; say: Say }) {
+  const { lang } = useLocale();
+  const { api, say } = p;
+  const mine = api.ledger.journals.filter((j) => j.source === "opening");
+  if (mine.length === 0) return null;
+  const partOf = (id: string): string => id.split(":")[1] ?? "";
+  return (
+    <section className={s.card} aria-label={say("opening.title")}>
+      <h2 className={s.h2}>{say("opening.title")}</h2>
+      <p className={s.note}>{say("opening.lede")}</p>
+      <ul className={s.list}>
+        {OPENING_PARTS.map((part) => {
+          const n = mine.filter((j) => partOf(j.id) === part).length;
+          return n === 0 ? null : (
+            <li key={part} className={s.item}>
+              <a className={s.link} href={OPENING_HREF[part]}>
+                {say(`opening.${part}`)}</a>
+              <span className={s.note}>{say("opening.row",
+                { n: formatNumber(n, lang) })}</span>
+            </li>);
+        })}
+      </ul>
+    </section>
   );
 }
 

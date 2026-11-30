@@ -155,3 +155,46 @@ export function postingsBalance(list: readonly PurchasePosting[]): bigint {
   for (const j of list) for (const l of j.lines) n += l.debit - l.credit;
   return n;
 }
+
+/**
+ * The DEMO OPENING journal of the seeded receipts (ledger/books.ts,
+ * G2): what `purchasePostingsWith` leaves out. Per seeded order, the
+ * goods its seeded receipts brought in, less what its seeded bills
+ * cleared once Payables booked them, at the order price: Dr the line's
+ * account, Cr 2020. PO-0001's receipt is cleared by its booked bill
+ * (bill-s4) and nets to nothing; PO-0002's six docking stations are
+ * received and not billed (2,040.00), the Commitments page's
+ * "received, not billed". Stable ids; nothing is stored.
+ */
+export function purchaseOpening(s: Pick<DemoState, "purchase" |
+  "payables">, _mode: Mode): PurchasePosting[] {
+  const p: PurchaseState = s.purchase;
+  const w = world(s.payables);
+  const out: PurchasePosting[] = [];
+  for (const o of p.orders) {
+    const recs = p.receipts.filter((r) => SEEDED.has(r.id) &&
+      r.orderId === o.id);
+    if (recs.length === 0) continue;
+    const bills = p.invoices.filter((i) => SEEDED.has(i.id) &&
+      i.orderId === o.id && i.state === "handed-off" &&
+      i.billId !== null && ["booked", "paid"].includes(
+        w.bills.find((b) => b.id === i.billId)?.state ?? ""));
+    const g = new Map<string, number>();
+    for (const l of o.lines) {
+      const got = recs.reduce((n, r) => n + r.lines.filter((x) =>
+        x.orderLineId === l.id).reduce((m, x) => m + x.qtyMilli, 0), 0);
+      const billed = Math.min(got, bills.reduce((n, i) => n + i.lines
+        .filter((x) => x.orderLineId === l.id)
+        .reduce((m, x) => m + Math.max(0, x.qtyMilli), 0), 0));
+      add(g, l.account, step(billed, got, l.unitFils));
+    }
+    const lines = linesOf(g, true);
+    if (lines.length === 0) continue;
+    const last = recs.map((r) => r.date).sort().pop()!;
+    out.push({ id: `open:purchase:grni:${o.id}`, date: last,
+      by: recs[recs.length - 1]!.by,
+      detail: `${o.number}: goods received not billed`,
+      ruleId: RULE_GRNI, lines });
+  }
+  return out;
+}

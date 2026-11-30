@@ -56,14 +56,17 @@ const ledgerOf = (s: DemoState): Ledger =>
   buildLedger(sourcesOf(src.at(s.ibans), s, x, pay));
 
 describe("the untouched story does not move", () => {
-  it("keeps the headline figures, HR's count and an empty ledger", () => {
+  it("keeps the headline figures, HR's count and no pay journal", () => {
     const h = d.headline();
     expect(waitingCount(d, as("hr"))).toBe(4);
     expect(String(h.netTotalFils)).toBe("93373094");
     expect(String(h.grossTotalFils)).toBe("93868094");
     expect(String(h.sifTotalFils)).toBe("90843094");
     expect(String(h.heldNetFils)).toBe("2530000");
-    expect(ledgerOf(as("hr")).journals).toEqual([]);
+    // The books hold the demo opening journals only (G2): no payroll.
+    const l = ledgerOf(as("hr"));
+    expect(l.journals.length).toBeGreaterThan(0);
+    expect(l.journals.every((j) => j.source === "opening")).toBe(true);
   });
 
   it("adds no row, task, count or note before anyone acts", () => {

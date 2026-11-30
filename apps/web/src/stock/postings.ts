@@ -1,6 +1,6 @@
 import type { DemoState } from "../demo/state";
-import type { Mode } from "../ledger/accounts";
-import type { BooksPosting } from "../ledger/derive";
+import { OPENING_EQUITY, type Mode } from "../ledger/accounts";
+import type { BooksPosting, OpeningPosting } from "../ledger/derive";
 import {
   ACCRUED,
   COGS,
@@ -8,6 +8,7 @@ import {
   WRITTEN_OFF,
   type Movement,
 } from "./model";
+import { SEED_MOVES } from "./seed";
 import { itemOf, moveOf, world } from "./world";
 
 /**
@@ -26,7 +27,8 @@ import { itemOf, moveOf, world } from "./world";
  *   on the void's date. The original stays.
  *
  * The seeded opening counts are history from before the ledger's
- * window and post nothing. A movement worth nothing posts nothing.
+ * window: they are not live journals, they post as the DEMO OPENING
+ * (`stockOpening`, G2). A movement worth nothing posts nothing.
  */
 export const RULE = "stock-movement";
 
@@ -77,4 +79,24 @@ export function stockPostings(s: DemoState, _mode: Mode): BooksPosting[] {
         { account: INVENTORY, debit: 0n, credit: v }] });
   }
   return out;
+}
+
+/**
+ * The DEMO OPENING journal of the seeded stock (ledger/books.ts, G2):
+ * the opening counts' stored values, Dr 1320 Inventory, Cr 3090 Opening
+ * balances (nothing is owed for stock held before the window), one line
+ * per item, on the day of the count. With the live movements, 1320 holds
+ * the stock valuation's total, to the fil.
+ */
+export function stockOpening(_s: DemoState, _mode: Mode): OpeningPosting[] {
+  const moves = SEED_MOVES.filter((m) => m.value > 0);
+  if (moves.length === 0) return [];
+  const total = moves.reduce((n, m) => n + BigInt(m.value), 0n);
+  const first = moves[0]!;
+  return [{ id: "open:stock:count", date: first.date, by: first.by,
+    detail: `Opening stock count, ${String(moves.length)} items`,
+    part: "stock", ruleId: RULE,
+    lines: [...moves.map((m) => ({ account: INVENTORY,
+      debit: BigInt(m.value), credit: 0n })),
+    { account: OPENING_EQUITY, debit: 0n, credit: total }] }];
 }

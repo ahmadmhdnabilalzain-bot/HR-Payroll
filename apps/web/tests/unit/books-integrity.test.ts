@@ -41,14 +41,17 @@ const ledger = buildLedger(sourcesOf(src.at(withMore.ibans), withMore, x,
   pay));
 
 describe("the integrity check on the live ledger", () => {
-  it("passes the untouched demo ledger (no journal, no finding)", () => {
-    const s = { ...INITIAL, role: "hr" } as DemoState;
-    const l = buildLedger(sourcesOf(src.at(s.ibans), s, x, pay));
-    const r = runIntegrity(l.journals, s.ledgerLog, "S");
-    expect(r.ok).toBe(true);
-    expect(r.checked).toBe(0);
-    expect(r.checks.every((c) => c.pass)).toBe(true);
-  });
+  it("passes the untouched demo ledger: the demo opening, no finding",
+    () => {
+      const s = { ...INITIAL, role: "hr" } as DemoState;
+      const l = buildLedger(sourcesOf(src.at(s.ibans), s, x, pay));
+      const r = runIntegrity(l.journals, s.ledgerLog, "S");
+      expect(r.ok).toBe(true);
+      // The 19 demo opening journals (G2), and no payroll journal yet.
+      expect(r.checked).toBe(19);
+      expect(l.journals.every((j) => j.source === "opening")).toBe(true);
+      expect(r.checks.every((c) => c.pass)).toBe(true);
+    });
 
   it("passes the demo ledger with the pay run and file posted", () => {
     expect(ledger.journals.length).toBeGreaterThan(0);

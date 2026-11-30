@@ -66,7 +66,8 @@ export const BASE_EN = {
     "journal each one posted to the books.",
   "mv.inNote": "Stock in is booked as goods received: debit Inventory, " +
     "credit Accrued expenses. The supplier bill is matched to it later. " +
-    "Opening counts from before the books posted nothing.",
+    "Opening counts from before the books are in them as one demo " +
+    "opening journal.",
   "mv.add": "Record a movement", "mv.back": "Back to movements",
   "mv.filter": "Filter movements", "mv.none": "No movements yet.",
   "mv.when": "{day}, {id}", "mv.journal": "Journal {n}",
@@ -127,16 +128,16 @@ export const BASE_EN = {
   "val.avg": "Average cost", "val.value": "Value",
   "val.total": "Value of stock",
   "val.bridge": "From this report to the books",
-  "val.opening": "Less opening balance, not in the books yet",
-  "val.openingWord": "opening balance, not in the books yet",
+  "val.opening": "Of which the opening count, a demo opening journal",
+  "val.openingWord": "opening count, a demo opening journal",
   "val.inBooks": "Stock the books should hold",
   "val.balance": "Balance of 1320 Inventory in the books",
   "val.agrees": "The two agree.",
   "val.differs": "The two differ: a movement may be waiting to be placed " +
     "in an open month.",
   "val.note": "Stock is shown at cost. The seeded opening items are " +
-    "history from before the books: their value is in this report and " +
-    "is the whole difference to the 1320 balance ({opening}).",
+    "history from before the ledger's window: their value is in this " +
+    "report and in the 1320 balance ({opening}).",
   "x.scope": "Stock at cost, weighted average",
   "x.ruleAvg": "Stock is valued at weighted average cost: the average " +
     "is recalculated on every stock in, and stock out leaves at it.",

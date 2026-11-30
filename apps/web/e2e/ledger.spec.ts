@@ -28,9 +28,12 @@ async function toggleAmounts(page: Page, phone: boolean): Promise<void> {
 
 test("sign off, mark the file paid, see the journals and the match",
   async ({ page }) => {
-    // Before anyone acts: nothing is posted, and the page says what waits.
+    // Before anyone acts: only the demo opening journals (G2), and the
+    // page says what waits.
     await page.goto("/#/ledger/journals");
-    await expect(page.getByText(/Nothing is posted yet/)).toBeVisible();
+    await expect(page.getByRole("region", { name: "Demo opening journals" }))
+      .toBeVisible();
+    await expect(page.getByText("PR-0001")).toHaveCount(0);
     await expect(page.getByText(/Waits for the General manager/).first())
       .toBeVisible();
 

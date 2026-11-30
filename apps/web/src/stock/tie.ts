@@ -54,9 +54,11 @@ export interface Tie {
   total: number;
   places: number;
   transit: number;
-  /** The seeded opening balance: history, not in the books. */
+  /** Of the total, the seeded opening count: history from before the
+   * window, in the books as a demo opening journal (G2). */
   opening: number;
-  /** What the books should hold: total less the opening balance. */
+  /** What the books should hold: the whole total (the opening count is
+   * in the books too). */
   inBooks: number;
   /** The 1320 balance in the ledger. */
   books: number;
@@ -69,7 +71,7 @@ export function bookTie(w: World, asOf: string, ledger1320: number): Tie {
     .reduce((n, r) => n + r.value, 0);
   const transit = transitAsOf(w, asOf).reduce((n, x) => n + x.value, 0);
   const total = places + transit;
-  const inBooks = total - OPENING_VALUE;
+  const inBooks = total;
   return { total, places, transit, opening: OPENING_VALUE, inBooks,
     books: ledger1320, agrees: inBooks === ledger1320 };
 }

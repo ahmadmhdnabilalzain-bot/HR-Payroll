@@ -17,7 +17,7 @@ import { OPENING_VALUE, SEED_MOVES } from "../../src/stock/seed";
 import { reduceStock, type StockAction } from "../../src/stock/state";
 import { bookTie, valueLines, varianceSums }
   from "../../src/stock/tie";
-import { stockPostings } from "../../src/stock/postings";
+import { stockOpening, stockPostings } from "../../src/stock/postings";
 import { positionOf, totalValue, valuation, valuationByPlace, world }
   from "../../src/stock/world";
 import { AR_REP, EN_REP } from "../../src/stock/wordsRep";
@@ -55,7 +55,7 @@ const ledgerBooks = (s: StockState): number => {
     runSigned: false, payLines: null, headcounts: new Map<string,
     number>(), settlements: [], claims: [], recon: { loaded: false,
       signed: false, file: null }, log: st.ledgerLog,
-  books: stockPostings(st, "B") });
+  books: stockPostings(st, "B"), opening: stockOpening(st, "B") });
   return Number(accountLines(l.journals, "1320").at(-1)?.running ?? 0n);
 };
 
@@ -102,9 +102,10 @@ describe("the seeds", () => {
     expect(totalValue(valuation(w, DAY))).toBe(OPENING_VALUE);
     expect(SEED_MOVES.reduce((n, m) => n + m.dir * m.value, 0))
       .toBe(OPENING_VALUE);
-    const t = bookTie(w, DAY, 0);
+    // The opening count is in the books as the demo opening (G2).
+    const t = bookTie(w, DAY, OPENING_VALUE);
     expect(t).toMatchObject({ total: OPENING_VALUE, transit: 0,
-      inBooks: 0, agrees: true });
+      opening: OPENING_VALUE, inBooks: OPENING_VALUE, agrees: true });
   });
 });
 
@@ -247,9 +248,10 @@ describe("the bridge agrees with account 1320", () => {
     expect(t.agrees).toBe(true);
     expect(t.inBooks).toBe(books);
     expect(t.opening).toBe(OPENING_VALUE);
-    // 30,000 in, 3,000 lost in transit, 3,000 sold, 1,500 counted short,
-    // 1,500 counted over at the destination.
-    expect(books).toBe(24_000);
+    // The opening count (the demo opening, G2), then 30,000 in, 3,000
+    // lost in transit, 3,000 sold, 1,500 counted short, 1,500 counted
+    // over at the destination.
+    expect(books).toBe(OPENING_VALUE + 24_000);
     expect(bookTie(world(s), DAY, books + 1).agrees).toBe(false);
   });
 });

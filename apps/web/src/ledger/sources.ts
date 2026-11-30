@@ -12,12 +12,12 @@ import { CURRENT, resolutionsOf } from "../recon/model";
 import { otherPostings } from "../otherpay/events";
 import { bulkExitPostings } from "../bulkexit/events";
 import { leaveAdvPostings } from "../leaveadv/events";
-import { rejectedFils, seatOfSession } from "../payrun/flow/model";
+import { rejectedFils } from "../payrun/flow/model";
 import { tenantConfig } from "../tenant/tenant";
 import type { Mode } from "./accounts";
 import type { OtherPosting } from "./derive";
 import { claimsOf } from "./claims";
-import { booksPostings } from "./books";
+import { booksPostings, openingPostings } from "./books";
 import { supplierPostings } from "./supplier";
 import { gratuityPostingsOf } from "../gratacc/ledger";
 import { chequeRefs } from "../pro/money";
@@ -28,10 +28,11 @@ import {
   type ReconIn,
   type Sources,
 } from "./derive";
-import type {
-  LedgerDraftEvent,
-  LedgerStep,
-  PayLineIn,
+import {
+  mayActInLedger,
+  type LedgerDraftEvent,
+  type LedgerStep,
+  type PayLineIn,
 } from "./state";
 
 /** The pay month the demo is running. */
@@ -100,6 +101,7 @@ export function sourcesOf(d: DemoData, s: DemoState, x: ExtrasSource,
     supplier: [...supplierPostings(s.payables, modeOf(), chequeRefs(s)),
       ...HOOKS.flatMap((h) => h(s, modeOf()))],
     books: booksPostings(s, modeOf()),
+    opening: openingPostings(s, modeOf(), chequeRefs(s)),
     ...gratuityPostingsOf(d, s, run !== null &&
       s.decided[run] === "approve") };
 }
@@ -130,8 +132,7 @@ export function useLedger(): LedgerApi {
     [d, s, x, pay]);
   const me = meOf(d, s);
   const today = d.payCalendar().asOf;
-  const canAct = (s.role === "hr" || s.role === "gm" ||
-    seatOfSession(s) === "finance") && !s.readOnly;
+  const canAct = mayActInLedger(s);
   return { ledger, d, s, today, mode: modeOf(), me, canAct,
     canDecide: s.role === "gm" && !s.readOnly,
     log: (step) => dispatch({ type: "ledger-log", event: { ...step,

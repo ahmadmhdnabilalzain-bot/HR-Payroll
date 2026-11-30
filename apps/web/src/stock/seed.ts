@@ -4,8 +4,8 @@ import { DEFAULT_LOC, type Item, type Movement, type Place, type PlaceKind,
 /**
  * The stock room before anyone acts in the demo: five items, each with
  * an opening count. They are history from before the ledger's window, so
- * they post NOTHING (the valuation shows their value, labelled "opening
- * balance, not in the books yet"). None is at its reorder level, so the
+ * they are no live journal: they post once as the demo opening journal
+ * (postings.ts, `stockOpening`). None is at its reorder level, so the
  * untouched demo has no low-stock row, note or count. All fictional.
  *
  * The seed is code, not state, so the start state stays plain data.
@@ -60,6 +60,6 @@ export const SEED_MOVES: readonly Movement[] = [
   open(5, "item-s5", 35, 2_400),
 ];
 
-/** Their value: what valuation holds that the books do not (yet). */
+/** Their value: the demo opening journal's Dr 1320 (stockOpening). */
 export const OPENING_VALUE: number = SEED_MOVES.reduce((n, m) =>
   n + m.value, 0);

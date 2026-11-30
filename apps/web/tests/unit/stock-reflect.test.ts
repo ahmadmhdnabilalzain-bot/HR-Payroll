@@ -12,7 +12,7 @@ import { accountLines, buildLedger, trialOf } from "../../src/ledger/derive";
 import { accountsFor, type Mode } from "../../src/ledger/accounts";
 import { ALL_AREAS } from "../../src/nav/areas";
 import { STOCK_INITIAL, type StockState } from "../../src/stock/model";
-import { stockPostings } from "../../src/stock/postings";
+import { stockOpening, stockPostings } from "../../src/stock/postings";
 import { OPENING_VALUE } from "../../src/stock/seed";
 import type { StockAction } from "../../src/stock/state";
 import { totalValue, valuation, world } from "../../src/stock/world";
@@ -40,7 +40,7 @@ const src = (s: DemoState, mode: Mode) => ({ today: DAY, mode,
   run: "2026-10", runSigned: false, payLines: null,
   headcounts: new Map<string, number>(), settlements: [], claims: [],
   recon: { loaded: false, signed: false, file: null }, log: s.ledgerLog,
-  books: stockPostings(s, mode) });
+  books: stockPostings(s, mode), opening: stockOpening(s, mode) });
 
 const item = (code: string, reorder = 5): StockAction => ({ type:
   "stk-item-add", fields: { code, name: `Walk ${code}`, nameAr: "",
@@ -79,9 +79,13 @@ describe("the untouched story does not move", () => {
     expect(() => JSON.stringify(INITIAL.stock)).not.toThrow();
   });
 
-  it("the books hold no stock until someone moves some", () => {
+  it("no live stock journal until someone moves some; the opening "
+    + "count is the demo opening", () => {
     const l = buildLedger(src(INITIAL, "B"));
     expect(l.journals.filter((j) => j.source === "stock")).toEqual([]);
+    expect(l.journals.map((j) => j.id)).toEqual(["open:stock:count"]);
+    expect(accountLines(l.journals, "1320").at(-1)?.running)
+      .toBe(BigInt(OPENING_VALUE));
   });
 });
 
@@ -145,9 +149,10 @@ describe("a stock walk reaches the ledger", () => {
     const books = accountLines(l.journals, "1320").at(-1)?.running ?? 0n;
     const rows = valuation(world(w.s.stock), DAY);
     const mine = rows.find((r) => r.item.code === "WLK-1")!;
-    expect(BigInt(mine.value)).toBe(books);
-    // Seeded opening stock is the whole of the difference.
-    expect(BigInt(totalValue(rows) - OPENING_VALUE)).toBe(books);
+    // The seeded opening stock is in the books too (the demo opening),
+    // so the new item is the balance less the opening count.
+    expect(BigInt(mine.value)).toBe(books - BigInt(OPENING_VALUE));
+    expect(BigInt(totalValue(rows))).toBe(books);
   });
 
   it("selling seeded stock lowers the books by the same as the report",
@@ -157,7 +162,7 @@ describe("a stock walk reaches the ledger", () => {
       const l = buildLedger(src(v.s, "B"));
       const books = accountLines(l.journals, "1320").at(-1)?.running ?? 0n;
       const rows = valuation(world(v.s.stock), DAY);
-      expect(BigInt(totalValue(rows) - OPENING_VALUE)).toBe(books);
+      expect(BigInt(totalValue(rows))).toBe(books);
     });
 
   it("taking back removes nothing: it posts its own reversing journal",

@@ -140,6 +140,7 @@ export const AR: Readonly<Record<string, string>> = {
   "in.register": "سجل المبيعات",
   "from.register": "سجل المبيعات",
   "from.bills": "فواتير الموردين (الذمم الدائنة)",
+  "from.invoices": "فواتير المبيعات وإشعارات الدائن (المبيعات)",
   "from.ledger": "دفتر الأستاذ التجريبي",
   "from.period": "الفترة الضريبية",
   "scope.vat": "ضريبة القيمة المضافة في الدولة، كما تحفظها حزمة " +

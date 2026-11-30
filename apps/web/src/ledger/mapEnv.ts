@@ -1,7 +1,8 @@
 import { useDemo, type DemoState } from "../demo/state";
 import type { DemoData } from "../demo/data/types";
 import { personFor } from "../demo/time-off";
-import type { LedgerDraftEvent, LedgerStep } from "./state";
+import { mayActInLedger, type LedgerDraftEvent, type LedgerStep }
+  from "./state";
 
 /**
  * What the Expense accounts screen needs from the demo: who is
@@ -13,7 +14,7 @@ export interface MapEnv {
   s: DemoState;
   me: string;
   today: string;
-  /** HR or the General manager, not read only: may ask for a change. */
+  /** A seat of the ledger (mayActInLedger): may book or ask a change. */
   canAct: boolean;
   /** The General manager decides what another person asked. */
   canDecide: boolean;
@@ -25,7 +26,7 @@ export function useMapEnv(): MapEnv {
   const me = personFor(d, s.role);
   const today = d.payCalendar().asOf;
   return { d, s, me, today,
-    canAct: (s.role === "hr" || s.role === "gm") && !s.readOnly,
+    canAct: mayActInLedger(s),
     canDecide: s.role === "gm" && !s.readOnly,
     log: (step) => dispatch({ type: "ledger-log", event: { ...step,
       by: me, on: today } as LedgerDraftEvent }) };

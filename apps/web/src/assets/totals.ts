@@ -33,7 +33,8 @@ export function totalsOf(w: World): { cats: Record<CatId, Total>;
   return { cats, all: CAT_IDS.reduce((t, c) => plus(t, cats[c]), ZERO) };
 }
 
-/** What the ledger holds for a category's accounts: the register less
- * the brought-forward part (which the ledger never saw). */
+/** What the ledger holds for a category's accounts: the whole register.
+ * The brought-forward part is in the books as the demo opening journals
+ * (postings.ts, `assetsOpening`, G2); it stays shown apart. */
 export const inLedger = (t: Total): { cost: Fils; acc: Fils } =>
-  ({ cost: t.cost - t.openCost, acc: t.acc - t.openAcc });
+  ({ cost: t.cost, acc: t.acc });

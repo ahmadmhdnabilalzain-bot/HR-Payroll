@@ -41,6 +41,7 @@ import {
 } from "../../src/payrun/flow/demo";
 import type { RunFlowAction } from "../../src/payrun/flow/state";
 import { financeHolder, runView } from "../../src/payrun/flow/view";
+import { onlyOpening, withoutOpening } from "./ledger-only";
 
 const src = buildDemoSource();
 const x = buildExtrasSource();
@@ -236,13 +237,14 @@ describe("the final sign-off waits for Finance, from any screen", () => {
     expect(tried.decided[run]).toBeUndefined();
     expect(tried.auditAdded).toHaveLength(open.auditAdded.length);
     const l = buildLedger(sourcesOf(src.at(tried.ibans), tried, x, pay));
-    expect(l.journals).toEqual([]);
+    // The demo opening journals only (G2): no payroll journal.
+    expect(onlyOpening(l)).toBe(true);
     // Finance checks again: the sign-off goes through and posts.
     const again = go(asGm(go(asFin(open), check())), sign);
     expect(again.decided[run]).toBe("approve");
     expect(again.runFlow.hold).toBeNull();
-    expect(buildLedger(sourcesOf(src.at(again.ibans), again, x, pay))
-      .journals.map((j) => j.number)).toEqual(["PR-0001"]);
+    expect(withoutOpening(buildLedger(sourcesOf(src.at(again.ibans), again,
+      x, pay))).journals.map((j) => j.number)).toEqual(["PR-0001"]);
   });
 
   it("is held by a send-back until HR sends again and Finance checks", () => {

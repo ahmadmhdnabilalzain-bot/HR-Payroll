@@ -65,8 +65,10 @@ describe("Stock pages", () => {
       const { container } = await show(["valuation"], "hr", false);
       await screen.findByRole("heading", { level: 1 }, { timeout: 60_000 });
       expect(container.textContent).toContain("12,120.00");
-      expect(container.textContent).toContain("opening balance, not in " +
-        "the books yet");
+      // The opening count is in the books as the demo opening (G2).
+      expect(container.textContent).toContain("opening count, a demo " +
+        "opening journal");
+      expect(container.textContent).toContain("The two agree.");
     });
 
   for (const role of ["it", "manager", "employee"] as const) {

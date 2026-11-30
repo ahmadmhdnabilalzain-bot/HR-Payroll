@@ -85,6 +85,9 @@ export interface Sources {
   /** Journals of the books modules: sales, stock, fixed assets
    * (ledger/books.ts). One journal per event, posted once. */
   books?: readonly BooksPosting[];
+  /** The demo opening journals (ledger/books.ts): the sample
+   * company's seeded history, so the books are never empty. */
+  opening?: readonly OpeningPosting[];
 }
 
 /** An accrual journal: plain lines that keep their department. */
@@ -102,6 +105,25 @@ export interface BooksPosting extends OtherPosting {
 
 /** The same shape: plain lines, balanced, with the step's date. */
 export type SupplierPosting = OtherPosting;
+
+/** The part of the sample company an opening journal brings in. */
+export type OpeningPart = "sales" | "supplier" | "stock" | "assets" |
+  "purchase";
+
+/** The parts the opening brings in, in the order they are listed. */
+export const OPENING_PARTS: readonly OpeningPart[] = ["sales", "supplier",
+  "purchase", "stock", "assets"];
+
+/**
+ * A DEMO OPENING journal (ledger/books.ts, G2): the sample company's
+ * history from before the ledger's window, brought into the books so the
+ * sub-ledgers tie to them. Posted at its own date, never moved by the
+ * period locks (it is history), and labelled "Demo opening" everywhere.
+ */
+export interface OpeningPosting extends OtherPosting {
+  part: OpeningPart;
+  ruleId: string;
+}
 
 /** One journal an Other payment asks for: plain lines, balanced. */
 export interface OtherPosting {
@@ -126,7 +148,7 @@ export type Origin = "system" | "manual" | "reversal";
 export type SourceKey = "pay-run" | "salary-file" | "stmt-match" |
   "final-settlement" | "expense-claim" | "expense-paid" | "manual" |
   "reversal" | "other-payment" | "supplier" | "gratuity-accrual" |
-  "sales" | "stock" | "assets" | "purchase" | "pos";
+  "sales" | "stock" | "assets" | "purchase" | "pos" | "opening";
 
 export interface Journal {
   id: string;
@@ -184,7 +206,7 @@ export interface Ledger {
 
 const SERIES = { manual: "MJ", reversal: "RV", file: "PF", stmt: "BM",
   other: "OP", supplier: "AP", gratuity: "GA", sales: "SI", stock: "IM",
-  assets: "FA", purchase: "GR", pos: "PS" };
+  assets: "FA", purchase: "GR", pos: "PS", opening: "OB" };
 
 const TERM_OF_DEBIT: readonly [RegExp, PostingTerm][] = [
   [/^basic salary$|^back pay/i, "earnings.basic"],
@@ -303,6 +325,24 @@ export function buildLedger(src: Sources): Ledger {
     return p;
   };
 
+  // The demo opening: the sample company's history before the window,
+  // oldest first (a stable sort: one day keeps the modules' order, so a
+  // bill is booked before it is paid). History is posted at its own date
+  // (closed months included: it was booked before they closed), so no
+  // lock moves it.
+  const opening = [...src.opening ?? []].sort((a, b) =>
+    a.date.localeCompare(b.date));
+  for (const o of opening) {
+    add(seal({ ...base(o.id, SERIES.opening, "system", "opening"),
+      detail: o.detail, entryDate: o.date, postingDate: o.date,
+      period: periodOf(o.date), originalPeriod: null, postedBy: o.by,
+      ruleId: o.ruleId, ruleVersion: 1, rolledUp: false,
+      lines: o.lines.map((l, i) => lineOf(i + 1, l.account, l.debit,
+        l.credit, null)) }, count), o.id, "unbalanced");
+  }
+  standing.push({ event: "opening", posted: journals.length,
+    waiting: null });
+
   // The pay run, once the General manager has signed it off.
   const runId = `auto:pay-run:${src.run}`;
   let runJournal: Journal | null = null;
@@ -360,7 +400,11 @@ export function buildLedger(src: Sources): Ledger {
   const open = (a: string): boolean => accountsFor(src.mode)
     .some((x) => x.code === a);
   const claimJournals = new Map<string, Journal>();
-  for (const c of src.claims) {
+  // Numbered in the order the claims reached the ledger, so a posted
+  // claim keeps its number when a later one is added (claims.ts).
+  const end = Number.MAX_SAFE_INTEGER;
+  for (const c of [...src.claims].sort((a, b) =>
+    (a.bookedAt ?? end) - (b.bookedAt ?? end))) {
     const id = `auto:claim:${c.id}`;
     const post = expenseClaimPosting([{ category: c.category,
       net: c.gross - c.vat, vat: c.vat }], src.today,
@@ -547,8 +591,10 @@ export function buildLedger(src: Sources): Ledger {
     }
     if (e.kind === "reverse") {
       const of = journals.find((j) => j.id === e.of);
-      // One reversal per journal, and a reversal is never reversed.
+      // One reversal per journal, and a reversal is never reversed; the
+      // demo opening is seeded history, never reversed by hand.
       if (of === undefined || of.origin === "reversal" ||
+        of.source === "opening" ||
         journals.some((j) => j.reverses === of.id)) continue;
       const at = dated(`rev:${e.seq}`, of.postingDate, "reversal",
         status);

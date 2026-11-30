@@ -5,6 +5,7 @@ import { Working } from "./c-Working";
 import type { C } from "./c-use";
 import { ForeignMoney } from "./ForeignMoney";
 import { entityNow } from "./pay";
+import { memoIn } from "./seed";
 import type { GJournal, Recharge } from "./types";
 import s from "./moves.module.css";
 
@@ -49,7 +50,7 @@ export function RechargeList(p: { c: C }) {
                 <span aria-hidden="true">{"→"}</span>
                 <EntityChip id={r.to} c={c} />
               </div>
-              <span>{r.memo}</span>
+              <span>{memoIn(r, c.lang)}</span>
               <span>{say("c.r.agreed")}:{" "}
                 <ForeignMoney minor={r.amount} ccy={r.ccy} /></span>
               <div className={s.pair}>

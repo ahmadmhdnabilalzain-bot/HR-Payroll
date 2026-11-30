@@ -149,6 +149,7 @@ export const EN: Readonly<Record<string, string>> = {
   "in.register": "Sales register",
   "from.register": "Sales register",
   "from.bills": "Supplier bills (payables)",
+  "from.invoices": "Sales invoices and credit notes (Sales)",
   "from.ledger": "The demo ledger",
   "from.period": "The tax period",
   "scope.vat": "UAE VAT, as the rule pack ae-vat holds it",

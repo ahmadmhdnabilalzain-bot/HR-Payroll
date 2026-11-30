@@ -64,7 +64,8 @@ test("claims to the ledger: posted, waiting, declined, three accounts",
       .toBeVisible();
     await expect(before.getByRole("link", { name: "EPB-0001" }))
       .toBeVisible();
-    await expect(page.getByText(/Nothing is posted yet/)).toBeVisible();
+    await expect(page.getByRole("region", { name: "Demo opening journals" }))
+      .toBeVisible();
     await before.getByRole("link", { name: "EPB-0001" }).click();
     await expect(page.getByRole("heading", { level: 1,
       name: /EPB-0001/ })).toBeVisible();

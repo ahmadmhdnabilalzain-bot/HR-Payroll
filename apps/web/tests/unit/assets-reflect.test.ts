@@ -9,7 +9,8 @@ import { personFor } from "../../src/demo/time-off";
 import { inboxNotes, inboxTasks } from "../../src/home/inbox/model";
 import { ALL_AREAS } from "../../src/nav/areas";
 import { buildLedger, trialOf } from "../../src/ledger/derive";
-import { assetPostings, postingsOf } from "../../src/assets/postings";
+import { assetPostings, assetsOpening, postingsOf }
+  from "../../src/assets/postings";
 import { ASSETS_INITIAL, type AssetInput } from "../../src/assets/model";
 import type { AssetsAction } from "../../src/assets/state";
 import { totalsOf, inLedger } from "../../src/assets/totals";
@@ -43,7 +44,7 @@ const src = (s: DemoState, mode: "B" | "S", log = s.ledgerLog) => ({
   today: DAY, mode, run: "2026-10", runSigned: false, payLines: null,
   headcounts: new Map<string, number>(), settlements: [], claims: [],
   recon: { loaded: false, signed: false, file: null }, log,
-  books: assetPostings(s, mode) });
+  books: assetPostings(s, mode), opening: assetsOpening(s, mode) });
 
 const walk = (): Walk => {
   let w: Walk = { s: INITIAL, trail: [] };
@@ -111,8 +112,8 @@ describe("the register in the ledger", () => {
       credit: 0n }, { account: "2020", debit: 0n, credit: 500_000n }]);
   });
 
-  it("the register equals the trial balance for 1210 to 1235, the "
-    + "brought-forward part apart", () => {
+  it("the whole register equals the trial balance for 1210 to 1235, "
+    + "the brought-forward part in the demo opening", () => {
     const { s } = walk();
     const tb = trialOf(buildLedger(src(s, "B")).journals, "B", true);
     const bal = (code: string): bigint => {
@@ -128,6 +129,7 @@ describe("the register in the ledger", () => {
       expect(bal(acc)).toBe(-BigInt(l.acc));
     }
     expect(t.all.openAcc).toBeGreaterThan(0);
+    expect(inLedger(t.all)).toEqual({ cost: t.all.cost, acc: t.all.acc });
   });
 
   it("a disposal posts one balanced journal with its gain or loss", () => {
@@ -151,7 +153,11 @@ describe("the register in the ledger", () => {
     expect(trialOf(l.journals, "S", true).balanced).toBe(true);
     const tb = trialOf(l.journals, "S", true);
     const row = (c: string) => tb.rows.find((x) => x.accountCode === c);
-    expect(row("1210")?.closing ?? 0n).toBe(0n);
+    // FA-0001 left 1210; the brought-forward computers (the demo
+    // opening, G2) stay, as the register holds them.
+    const held = totalsOf(world(loss.s.assets)).cats.computer.cost;
+    expect(row("1210")?.closing ?? 0n).toBe(BigInt(held));
+    expect(held).toBe(2_625_500);
   });
 
   it("takes the run's journal away with its take-back, and honours a "

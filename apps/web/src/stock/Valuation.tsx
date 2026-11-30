@@ -37,7 +37,7 @@ export function ValuationPage(p: { st: Stock }) {
   const date = st.day(st.today);
   const bridge: [string, number][] = [[say("rep.places"), tie.places],
     [say("rep.transit"), tie.transit], [say("val.total"), tie.total],
-    [say("val.opening"), -tie.opening],
+    [say("val.opening"), tie.opening],
     [say("val.inBooks"), tie.inBooks], [say("val.balance"), tie.books]];
   const totalExplain = () => sumValueExplanation(say, "stock-total",
     say("x.company"), lines.map((l) => ({ label: `${l.item.code} ${

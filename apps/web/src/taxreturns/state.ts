@@ -1,4 +1,5 @@
 import type { PayablesSlice } from "../payables/model";
+import type { SalesHost } from "./vat";
 import { seatOfSession } from "../payrun/flow/model";
 import { whyNotDecline, whyNotStep, whyNotUndo, lastStep } from "./chain";
 import { ctReadyFor } from "./ct";
@@ -55,7 +56,8 @@ export const TAX_ACTIONS = ["tax-claim", "tax-portal", "tax-adj-add",
   "tax-adj-remove", "tax-sbr", "tax-step", "tax-undo", "tax-decline",
   "tax-pdf"] as const;
 
-type Host = TaxSlice & PayablesSlice & { role: string; readOnly: boolean;
+type Host = TaxSlice & PayablesSlice & SalesHost & { role: string;
+  readOnly: boolean;
   seatGrants: readonly string[] };
 
 const put = <S extends Host>(s: S, t: Partial<TaxState>): S =>
@@ -72,7 +74,8 @@ const mayWork = (s: Host): boolean => {
 };
 
 function readyOf(s: Host, ret: RetKind, asOf: string): boolean {
-  return ret === "vat" ? vatReady(vatView(s.payables, s.taxReturns, asOf))
+  return ret === "vat" ? vatReady(vatView(s.payables, s.taxReturns, asOf,
+    s))
     : ctReadyFor(s.taxReturns, asOf);
 }
 

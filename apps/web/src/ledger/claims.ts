@@ -33,6 +33,10 @@ export interface ClaimIn {
   /** The VAT shown on the receipt, in fils; 0 when none was entered. */
   vat: bigint;
   href: string;
+  /** When it reached the ledger, on the audit trail's clock (one line
+   * per step, append only): a claim signed off or booked later sorts
+   * after, so its journal number never moves when another is added. */
+  bookedAt?: number;
 }
 
 const LABEL_CATEGORY: Readonly<Record<string, string>> = {
@@ -60,6 +64,19 @@ export function categoryName(code: string, lang: "en" | "ar"):
   return d === undefined ? null : lang === "ar" ? d.ar : d.en;
 }
 
+/** The trail's position of the last line about a subject, or the end
+ * of the trail when it has none (a state built without the trail). */
+function clockOf(s: DemoState, kind: string, id: string,
+  action?: string): number {
+  const a = s.auditAdded ?? [];
+  for (let i = a.length - 1; i >= 0; i -= 1) {
+    const x = a[i]!;
+    if (x.subject.kind === kind && x.subject.id === id &&
+      (action === undefined || x.action === action)) return i;
+  }
+  return a.length;
+}
+
 const clean = (gross: bigint, vat: bigint): bigint =>
   vat < 0n || vat > gross ? 0n : vat;
 
@@ -80,7 +97,8 @@ export function claimsOf(d: DemoData, s: DemoState,
       name: d.employee(a.employeeId).name.en, label: a.title.en,
       category: categoryOfLabel(a.title.en), gross,
       vat: seed === undefined ? 0n : clean(gross, seed.vat),
-      href: hrefOf("pay-run", "expenses", a.subjectId ?? "") });
+      href: hrefOf("pay-run", "expenses", a.subjectId ?? ""),
+      bookedAt: clockOf(s, "approval", a.id) });
   }
   for (const a of askRows(s)) {
     if (a.type !== "expense" || a.claim === undefined ||
@@ -89,18 +107,22 @@ export function claimsOf(d: DemoData, s: DemoState,
     out.push({ id: a.id, employeeId: a.employeeId,
       name: d.employee(a.employeeId).name.en, label: a.claim.kind,
       category: categoryOfLabel(a.claim.kind), gross,
-      vat: clean(gross, a.claim.vat ?? 0n), href: askHref(d, s, a) });
+      vat: clean(gross, a.claim.vat ?? 0n), href: askHref(d, s, a),
+      bookedAt: clockOf(s, "request", a.id) });
   }
   // A seeded claim signed off before the demo posts once it is booked.
   for (const c of SEED_CLAIMS) {
-    if (!s.ledgerLog.some((e) => e.kind === "claim-book" &&
-      e.claim === c.id)) continue;
+    const e = s.ledgerLog.find((x) => x.kind === "claim-book" &&
+      x.claim === c.id);
+    if (e === undefined) continue;
     const gross = c.claim.amount;
     out.push({ id: seedClaimId(c.id), employeeId: c.employeeId,
       name: d.employee(c.employeeId).name.en, label: c.claim.kind,
       category: categoryOfLabel(c.claim.kind), gross,
       vat: clean(gross, c.claim.vat ?? 0n),
-      href: hrefOf("ledger", "expense-map") });
+      href: hrefOf("ledger", "expense-map"),
+      bookedAt: clockOf(s, "ledger", String(e.seq),
+        "pay.ledger-claim-booked") });
   }
   return out.filter((c) => c.gross > 0n);
 }

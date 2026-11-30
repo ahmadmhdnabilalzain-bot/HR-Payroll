@@ -14,7 +14,8 @@ import type { DemoState } from "../demo/state";
 import { accountsFor, type Mode } from "./accounts";
 import { categoryOfLabel, claimsOf } from "./claims";
 import { SEED_CLAIMS, seedClaimId, type SeedClaim } from "./claims-seed";
-import type { Journal, JLine } from "./derive";
+import { buildLedger, type Journal, type JLine, type Ledger }
+  from "./derive";
 import { overridesFor } from "./mapLog";
 
 /**
@@ -74,11 +75,14 @@ export function beforeJournals(d: DemoData, mode: Mode): Journal[] {
   return out;
 }
 
-export type ClaimRowState = "before" | "posted" | "waiting" | "declined";
+export type ClaimRowState = "before" | "posted" | "unposted" | "waiting" |
+  "declined";
 
 export interface ClaimRow {
   id: string;
   reference: string;
+  /** Whose claim it is (the screen names them in its language). */
+  employeeId: string;
   name: string;
   label: string;
   /** The map's category code. */
@@ -95,12 +99,36 @@ export interface ClaimRow {
   decidedBy: string | null;
   decidedOn: string | null;
   reason: string;
+  /** The reason in Arabic, for a seeded claim; empty otherwise. */
+  reasonAr: string;
 }
 
-/** Every claim that reaches the ledger, or is on its way, or was not. */
-export function claimRows(d: DemoData, s: DemoState, today: string)
-  : ClaimRow[] {
+/**
+ * The claim journals as the ledger builds them, from the claims and the
+ * ledger's log alone (whether a claim journal is made reads nothing
+ * else: its rule, the map and the months open). The Expense accounts
+ * screen reads it without the pay chunks, so it never suspends.
+ */
+export function claimLedger(d: DemoData, s: DemoState, today: string,
+  mode: Mode): Pick<Ledger, "byId"> {
+  return buildLedger({ today, mode, run: "", runSigned: false,
+    payLines: null, headcounts: new Map(), settlements: [],
+    claims: claimsOf(d, s, null), log: s.ledgerLog,
+    recon: { loaded: false, signed: false, file: null } });
+}
+
+/**
+ * Every claim that reaches the ledger, or is on its way, or was not.
+ * A booked or signed-off claim reads as posted only when `ledger` holds
+ * its journal: with no open month the ledger makes none (derive.ts).
+ */
+export function claimRows(d: DemoData, s: DemoState, today: string,
+  ledger: Pick<Ledger, "byId">): ClaimRow[] {
   const log = s.ledgerLog;
+  const made = (id: string): string | null => {
+    const j = `auto:claim:${id}`;
+    return ledger.byId.has(j) ? j : null;
+  };
   const booked = (id: string): boolean => log.some((e) =>
     e.kind === "claim-book" && e.claim === id);
   const seeds = SEED_CLAIMS.map((c): ClaimRow => {
@@ -110,22 +138,26 @@ export function claimRows(d: DemoData, s: DemoState, today: string)
     const account = resolveExpenseMap(category, c.state === "posted"
       ? c.decidedOn : today, c.state === "posted" ? {}
       : overridesFor(log, done ? ledgerId : null)).account;
-    return { id: c.id, reference: c.reference,
+    const journal = done ? made(ledgerId) : null;
+    return { id: c.id, reference: c.reference, employeeId: c.employeeId,
       name: d.employee(c.employeeId).name.en, label: c.claim.kind,
       category, account, gross: c.claim.amount,
-      state: done ? "posted" : c.state === "posted" ? "before" : c.state,
-      journalId: c.state === "posted" ? `before:claim:${c.id}`
-        : done ? `auto:claim:${ledgerId}` : null,
+      state: done ? journal === null ? "unposted" : "posted"
+        : c.state === "posted" ? "before" : c.state,
+      journalId: c.state === "posted" ? `before:claim:${c.id}` : journal,
       bookable: c.state === "waiting" && !done ? c.id : null,
-      decidedBy: c.decidedBy, decidedOn: c.decidedOn, reason: c.reason };
+      decidedBy: c.decidedBy, decidedOn: c.decidedOn, reason: c.reason,
+      reasonAr: c.reasonAr };
   });
   const seeded = new Set(SEED_CLAIMS.map((c) => seedClaimId(c.id)));
   const session = claimsOf(d, s, null).filter((c) => !seeded.has(c.id))
-    .map((c): ClaimRow => ({ id: c.id, reference: c.id, name: c.name,
+    .map((c): ClaimRow => ({ id: c.id, reference: c.id,
+      employeeId: c.employeeId, name: c.name,
       label: c.label, category: c.category,
       account: resolveExpenseMap(c.category, today,
         overridesFor(log, c.id)).account, gross: c.gross,
-      state: "posted", journalId: `auto:claim:${c.id}`, bookable: null,
-      decidedBy: null, decidedOn: null, reason: "" }));
+      state: made(c.id) === null ? "unposted" : "posted",
+      journalId: made(c.id), bookable: null,
+      decidedBy: null, decidedOn: null, reason: "", reasonAr: "" }));
   return [...seeds, ...session];
 }

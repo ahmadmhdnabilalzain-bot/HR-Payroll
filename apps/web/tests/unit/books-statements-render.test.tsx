@@ -43,11 +43,16 @@ const show = (rest: string[],
 afterEach(cleanup);
 
 describe("the statements pages", () => {
-  it("says nothing is posted before the first journal", async () => {
-    await show([]);
-    expect(await screen.findByText(/Nothing is posted yet/, {}, LONG))
-      .toBeTruthy();
-  });
+  it("draws the trial balance from the demo opening before sign-off",
+    async () => {
+      await show([]);
+      // The demo opening journals (G2): never "Nothing is posted yet".
+      await waitFor(() => expect(screen.getAllByText(
+        /prepared from the ledger/i).length).toBeGreaterThan(0), LONG);
+      expect(screen.queryByText(/Nothing is posted yet/)).toBeNull();
+      expect(screen.getAllByText(/1310 Trade receivables/).length)
+        .toBeGreaterThan(0);
+    });
 
   it("draws each statement once the pay run is signed off", async () => {
     for (const tab of ["trial", "income", "balance", "cash"]) {

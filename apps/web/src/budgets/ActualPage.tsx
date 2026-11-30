@@ -103,6 +103,7 @@ export function ActualPage(p: { bud: Bud; cc?: string | undefined }) {
   const ex = centreRows(bud, r, false).total;
   const inc = centreRows(bud, r, true).total;
   const net = (ex.fig.varYtd) + inc.fig.varYtd;
+  const none = ex.fig.reading === "none" && inc.fig.reading === "none";
   const month = bud.month;
   const note = [say("act.convention"), say("act.forecastRule"),
     bud.payOk ? "" : say("plan.noPay")].filter((x) => x !== "").join(" ");
@@ -116,8 +117,9 @@ export function ActualPage(p: { bud: Bud; cc?: string | undefined }) {
         : say("act.drill", { name: bud.ccName(drill) })}
       period={say("act.period", { date: bud.day(bud.today), year: r.v.year,
         version: r.v.version })}
-      figure={{ label: say("act.figure"), value: <Money tween={false}
-        size="lg" signed value={fils(BigInt(net))} />,
+      figure={{ label: say("act.figure"), value: none
+        ? <span>{say("rd.none")}</span> : <Money tween={false}
+          size="lg" signed value={fils(BigInt(net))} />,
       explanation: working({ id: "bud:act:net", title: say("act.figure"),
         subject: say("act.company"), summary: say("ex.actSummary"),
         result: say("act.figure"), parts: [
