@@ -1,7 +1,8 @@
 /**
- * The four talent extras (LEDGER 24dm) are OFF by default for every
- * company. The navigation registry has no state in hand (its functions
- * take only a role), so the switch slice writes the current switches
+ * The four talent extras (LEDGER 24dm) are ON in the master; a client
+ * copy may switch one off. The navigation registry has no state in
+ * hand (its functions take only a role), so the switch slice writes
+ * the current switches
  * here whenever they change, and `talentAreaOn` reads them. Writing the
  * same value twice is harmless, so a reducer that runs twice does no
  * harm (the same pattern as intel/workforce/flags.ts).
@@ -13,8 +14,11 @@ export const TALENT_IDS: readonly TalentId[] = ["assess", "verify",
 
 export type TalentOn = Record<TalentId, boolean>;
 
-export const TALENT_OFF: TalentOn = { assess: false, verify: false,
-  succession: false, payprop: false };
+/** Owner ruling 24dm: the master has everything ON; a client copy
+ * deletes what was not bought. Kept as a constant so the gate stays
+ * testable. */
+export const TALENT_OFF: TalentOn = { assess: true, verify: true,
+  succession: true, payprop: true };
 
 let current: TalentOn = { ...TALENT_OFF };
 

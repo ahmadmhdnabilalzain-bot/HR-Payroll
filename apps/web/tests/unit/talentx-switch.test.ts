@@ -14,6 +14,9 @@ import {
 } from "../../src/talentx/switch/state";
 import { FEATURE, W } from "../../src/talentx/switch/words";
 
+const off0: TalentSwitchSlice = { ...TALENT_SWITCH_INITIAL,
+  talentOn: { assess: false, verify: false, succession: false,
+    payprop: false } };
 const on = (s: TalentSwitchSlice, feature: (typeof TALENT_IDS)[number],
   role: "hr" | "gm" | "manager" = "hr") =>
   reduceTalentSwitch(s, { type: "talent-switch", feature, on: true,
@@ -22,12 +25,18 @@ const on = (s: TalentSwitchSlice, feature: (typeof TALENT_IDS)[number],
 afterEach(() => resetTalent());
 
 describe("talent extras switches", () => {
-  it("are all off by default", () => {
+  it("are all on by default (owner ruling 24dm)", () => {
     expect(TALENT_SWITCH_INITIAL.talentOn).toEqual(TALENT_OFF);
     for (const id of TALENT_IDS) {
-      expect(talentAreaOn(`${id}.anything`)).toBe(false);
-      expect(talentOn(id)).toBe(false);
+      expect(talentAreaOn(`${id}.anything`)).toBe(true);
+      expect(talentOn(id)).toBe(true);
     }
+  });
+
+  it("hide the areas of a feature switched off", () => {
+    mirrorTalent({ ...TALENT_OFF, assess: false });
+    expect(talentAreaOn("assess.interviews")).toBe(false);
+    expect(talentAreaOn("verify.cases")).toBe(true);
   });
 
   it("never hide an area that is not a talent feature's", () => {
@@ -37,7 +46,7 @@ describe("talent extras switches", () => {
   });
 
   it("turn one feature on and leave the others off", () => {
-    const s = on(TALENT_SWITCH_INITIAL, "succession");
+    const s = on(off0, "succession");
     expect(s.talentOn.succession).toBe(true);
     expect(talentAreaOn("succession.map")).toBe(true);
     expect(talentAreaOn("assess.interviews")).toBe(false);
@@ -46,19 +55,19 @@ describe("talent extras switches", () => {
   });
 
   it("refuse anyone but HR and the General manager", () => {
-    const s = on(TALENT_SWITCH_INITIAL, "assess", "manager");
-    expect(s).toBe(TALENT_SWITCH_INITIAL);
-    expect(on(TALENT_SWITCH_INITIAL, "assess", "gm").talentOn.assess)
+    const s = on(off0, "assess", "manager");
+    expect(s).toBe(off0);
+    expect(on(off0, "assess", "gm").talentOn.assess)
       .toBe(true);
   });
 
   it("refuse a no-op so no audit line is written", () => {
-    const s = on(TALENT_SWITCH_INITIAL, "verify");
+    const s = on(off0, "verify");
     expect(on(s, "verify")).toBe(s);
   });
 
   it("undo restores the switch and marks the entry", () => {
-    const s = on(TALENT_SWITCH_INITIAL, "payprop");
+    const s = on(off0, "payprop");
     const id = s.talentLog[0]?.id ?? 0;
     const u = reduceTalentSwitch(s, { type: "talent-switch-undo", id });
     expect(u.talentOn.payprop).toBe(false);
@@ -69,8 +78,8 @@ describe("talent extras switches", () => {
   });
 
   it("mirror follows a hydrated state", () => {
-    mirrorTalent({ ...TALENT_OFF, verify: true });
-    expect(talentAreaOn("verify.cases")).toBe(true);
+    mirrorTalent({ ...TALENT_OFF, verify: false });
+    expect(talentAreaOn("verify.cases")).toBe(false);
   });
 
   it("has Arabic for every word and feature", () => {
