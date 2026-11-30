@@ -46,7 +46,7 @@
 }
 
 .table td {
-  min-block-size: 48px;
+  block-size: 48px;
 }
 
 .table [data-end="true"] {
@@ -67,12 +67,6 @@
 .row a {
   color: inherit;
   text-decoration: none;
-}
-
-.row a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
 }
 
 .table td:first-child,

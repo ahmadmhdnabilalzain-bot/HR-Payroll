@@ -164,7 +164,7 @@ export function TrendChart(p: { bars: TrendBar[]; label: string;
           {p.bars.map((b) => (
             <li key={b.key}>
               <a className={s.barLink} href={p.hrefOf?.(b.key, b.label)}
-                aria-label={`Variance, ${b.label}`} />
+                aria-label={t("swReports.dbVarianceOf", { month: b.label })} />
             </li>
           ))}
         </ul>

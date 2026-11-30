@@ -183,10 +183,12 @@ html:not([data-motion="on"]) *::after {
   animation-name: none !important;
 }
 
+/* The boot skeleton and the failure notice keep their long timers
+ * (#boot-*), or they would both fire in the first frame. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *:not(#boot-fallback):not(#boot-skeleton),
+  *:not(#boot-fallback):not(#boot-skeleton)::before,
+  *:not(#boot-fallback):not(#boot-skeleton)::after {
     animation-duration: 0.01ms !important;
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;

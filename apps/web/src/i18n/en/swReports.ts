@@ -552,6 +552,7 @@ export const swReports = {
     "Sparklines run January to October; the dashed line is " +
     "September's level.",
   dbTrend: "Gross pay, month on month",
+  dbVarianceOf: "Variance, {month}",
   dbChangeLabel: "Gross pay by month, February to October; October {run}",
   dbCost: "Cost per head by department",
   dbCostNote: "Gross pay over people, {month}; highest first",
