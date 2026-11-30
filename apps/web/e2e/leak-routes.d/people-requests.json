@@ -96,5 +96,19 @@
   "#/me/help",
   "#/me/hr-requests",
   "#/me/access-request"
+ ],
+ "sales_manager": [
+  "#/me/change-details",
+  "#/me/calendar",
+  "#/me/help",
+  "#/me/hr-requests",
+  "#/me/access-request"
+ ],
+ "sales_rep": [
+  "#/me/change-details",
+  "#/me/calendar",
+  "#/me/help",
+  "#/me/hr-requests",
+  "#/me/access-request"
  ]
 }

@@ -97,6 +97,7 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
     "and their gates",
   "setup.gl": "The payroll journal for the ledger",
   "ledger.expense-map": "Which account each kind of expense is booked to",
+  "setup.crm-templates": "The sales pipeline: stages, fields and rules",
   "setup.hire-rules": "Job templates and who signs a hiring request",
   "setup.workflows": "Custom sign-off routes, off until switched on",
   "setup.teams": "Decision messages in Teams",

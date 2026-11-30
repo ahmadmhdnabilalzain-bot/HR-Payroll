@@ -147,5 +147,19 @@
   "#/me/expenses",
   "#/me/timecard",
   "#/me/kpis"
+ ],
+ "sales_manager": [
+  "#/time-off",
+  "#/people/emp-017/payslip",
+  "#/me/expenses",
+  "#/me/timecard",
+  "#/me/kpis"
+ ],
+ "sales_rep": [
+  "#/time-off",
+  "#/people/emp-017/payslip",
+  "#/me/expenses",
+  "#/me/timecard",
+  "#/me/kpis"
  ]
 }

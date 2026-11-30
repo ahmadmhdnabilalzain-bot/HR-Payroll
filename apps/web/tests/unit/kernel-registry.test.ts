@@ -138,6 +138,10 @@ const ADDED = {
     "setup.second-step", "setup.photo-privacy", "setup.residency",
     "setup.config-versions", "setup.chat-cards", "setup.notify-email",
     "me.notify-email", "me.demo-mailbox", "setup.security-review",
+    // CRM and sales (24dk).
+    "crm.overview", "crm.leads", "crm.contacts", "crm.pipeline",
+    "crm.activities", "crm.quotes", "crm.renewals", "crm.nudges",
+    "crm.reports", "setup.crm-templates",
     // Recurring and unit pay, contributions by days worked (24da).
     "payelements.list", "payelements.contributions",
     // Gratuity liability and its accrual posting (24da rows 24, 25).
@@ -194,7 +198,7 @@ const ADDED = {
     "workflow", "accountant", "mailmerge", "learning", "engage", "schedule",
     "assist", "review360", "midmonth", "dedbasis", "runkey", "selpay",
     "second-step", "photo-privacy", "residency", "config-versions",
-    "notify-cards", "notify-email", "security-review"],
+    "notify-cards", "notify-email", "security-review", "crm"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning", "learning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -332,7 +336,17 @@ const ADDED = {
     "midmonth-policy", "midmonth-add", "midmonth-signoff",
     "dedbasis-policy", "runkey-create", "runkey-void",
     "runkey-sign-off", "selpay-split", "selpay-signoff",
-    "selpay-release", "selpay-undo", "selpay-policy"],
+    "selpay-release", "selpay-undo", "selpay-policy",
+    // The CRM module (24dk).
+    "crm-template-set", "crm-template-edit", "crm-template-add",
+    "crm-company-save", "crm-contact-save", "crm-lead-save",
+    "crm-lead-state", "crm-lead-convert", "crm-opp-save", "crm-opp-move",
+    "crm-activity-add", "crm-activity-done", "crm-activity-reopen",
+    "crm-attach", "crm-detach", "crm-note", "crm-quote-save",
+    "crm-quote-submit", "crm-quote-decide", "crm-quote-takeback",
+    "crm-quote-send", "crm-quote-answer", "crm-quote-revise",
+    "crm-quote-convert", "crm-nudge-send", "crm-renewal-start",
+    "crm-renewal-close"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -372,8 +386,8 @@ const ADDED = {
     "schedRuns", "schedSeq", "assistLog", "nextAssist", "r360Log",
     "nextR360",
     "rbuilder",
-    "midPolicy", "midChanges", "dedBasis", "runKey", "selPay"],
-  slices: 59,
+    "midPolicy", "midChanges", "dedBasis", "runKey", "selPay", "crm"],
+  slices: 60,
 };
 
 /**
@@ -520,7 +534,7 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "assets", "budgets", "devices", "gexport", "hrflags",
+        "absence", "assets", "budgets", "crm", "devices", "gexport", "hrflags",
         "learning", "leaveadv", "ledger", "loanask", "meetings", "monitor",
         "otherpay", "pay", "payables", "payrun", "people-expiry",
         "people-more", "people-requests", "resign", "sales", "schedule",
@@ -530,7 +544,7 @@ describe("the registry equals today's lists", () => {
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
       .toEqual(["hiring", "asks", "recruiting", "absence", "assets", "budgets",
-        "emirati",
+        "crm", "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
         "loanask", "meetings", "otherpay", "pay", "payables", "payrun",
         "people-expiry", "people-more", "resign", "sales", "stock",

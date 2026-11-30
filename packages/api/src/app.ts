@@ -32,6 +32,7 @@ import {
 import { handlerMap } from "./approvals/subjects";
 import { registerChannelApp } from "./channel-app";
 import { registerDocumentApp } from "./document-app";
+import { registerCrmRoutes } from "./routes/crm";
 
 function internalLine(err: unknown): Record<string, unknown> {
   const e = err as { name?: unknown; code?: unknown };
@@ -98,6 +99,7 @@ export function createApp(deps: AppDeps, opts: ExpenseAppOpts = {}): App {
   registerExpenseApp(app, deps, opts);
   registerDocumentApp(app, deps);
   registerBiRoutes(app, deps);
+  registerCrmRoutes(app, deps);
   registerChannelApp(app, deps,
     handlerMap(opts.subjects ?? DEFAULT_SUBJECTS));
   return app;

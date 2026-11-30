@@ -49,5 +49,11 @@
  ],
  "auditor_readonly": [
   "#/me/shifts"
+ ],
+ "sales_manager": [
+  "#/me/shifts"
+ ],
+ "sales_rep": [
+  "#/me/shifts"
  ]
 }

@@ -40,5 +40,11 @@
  ],
  "auditor_readonly": [
   "#/desk/paste"
+ ],
+ "sales_manager": [
+  "#/desk/paste"
+ ],
+ "sales_rep": [
+  "#/desk/paste"
  ]
 }
