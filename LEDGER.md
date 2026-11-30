@@ -6252,3 +6252,10 @@ docs/verification/reports-builder-2026-11-30.md.
   page. Company-owned accounts only, no live platform call, no partnership
   claim. Master repo: everything on; headline figures untouched. Details:
   docs/verification/insights-deep-2026-11-30.md.
+- Entry rework (owner spec): Social media insights and Website insights are
+  press-a-module hubs: platform cards with one 'Connect your account'
+  button, a consent screen, a labelled Demo connection (sample data, no live
+  call) behind a provider interface for real OAuth later, a main dashboard
+  with plain readings and explain drawers, a page per platform; the CSV import
+  is the small 'Add data by file' alternative. The future Marketing module is
+  not part of this.

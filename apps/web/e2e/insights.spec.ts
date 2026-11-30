@@ -25,16 +25,17 @@ test("demo source, dry run, personal account refused, import, IT out",
 
     await go(page, "#/insights/website");
     await expect(h1(page)).toHaveText("Website insights");
-    await expect(page.getByText(/No data yet/)).toBeVisible();
+    await expect(page.getByRole("link",
+      { name: "Connect your website" })).toBeVisible();
 
     await go(page, "#/insights/import");
-    await expect(h1(page)).toHaveText("Import insights data");
+    await expect(h1(page)).toHaveText("Add data by file");
     await page.getByRole("button", { name: "Use demo data for Website" })
       .click();
     await go(page, "#/insights/website");
     await expect(page.getByText(/Demo data: fictional figures/).first())
       .toBeVisible();
-    await page.getByRole("button", { name: /worked out: Visits/ }).click();
+    await page.getByRole("button", { name: /worked out/ }).first().click();
     await expect(page.getByRole("dialog")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.getByRole("button", { name: "Download report" })

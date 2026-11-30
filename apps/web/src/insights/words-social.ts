@@ -5,7 +5,7 @@ export const WORDS_SOCIAL = {
   "sh.lede": ["Connect the company's own accounts and see, in plain " +
     "words, how each one is doing.",
   "اربط حسابات الشركة نفسها وتعرّف بكلمات بسيطة على أداء كل حساب."],
-  "sh.status.on": ["Connected", "متصل"],
+  "sh.status.connected": ["Connected", "متصل"],
   "sh.status.file": ["Data from a file", "بيانات من ملف"],
   "sh.status.off": ["Not connected", "غير متصل"],
   "sh.demoConn": ["Demo connection", "اتصال تجريبي"],
