@@ -39,6 +39,7 @@
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
+  max-inline-size: 100%;
   text-decoration: none;
   cursor: pointer;
   touch-action: manipulation;
@@ -231,6 +232,9 @@
 /* ---- segmented / toggle group ------------------------------------- */
 .seg {
   display: inline-flex;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
   align-items: stretch;
   gap: 2px;
   padding: 2px;
@@ -431,5 +435,13 @@
 
   .segItem {
     min-block-size: var(--btn-m, 44px);
+  }
+}
+
+/* A long label wraps on a phone instead of widening the page. */
+@media (max-width: 560px) {
+  .btn {
+    white-space: normal;
+    text-align: center;
   }
 }

@@ -2,6 +2,7 @@
    are told in words and in borders (solid, dashed), never by colour. */
 .page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
 }
 

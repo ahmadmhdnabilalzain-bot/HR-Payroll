@@ -3,6 +3,7 @@
  * status word, a progress bar). Tokens only; logical properties. */
 .page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
   max-inline-size: var(--container);
   margin-inline: auto;
@@ -11,6 +12,7 @@
 
 .after {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   max-inline-size: var(--container);
   margin-inline: auto;

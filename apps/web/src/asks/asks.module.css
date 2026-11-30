@@ -1,6 +1,7 @@
 /* The request catalogue: only what the shared templates do not give. */
 .page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   padding-block-end: var(--space-6);
 }
@@ -284,6 +285,16 @@
   inline-size: 100%;
   border-collapse: collapse;
   font-size: var(--text-sm);
+}
+
+/* On a phone or tablet a wide table scrolls inside its own box. */
+@media (max-width: 900px) {
+  .table {
+    display: block;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
 }
 
 .table th,

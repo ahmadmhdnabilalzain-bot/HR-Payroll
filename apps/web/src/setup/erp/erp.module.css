@@ -1,6 +1,7 @@
 /* Setup ERP, ledger and Teams: previews below the settings. */
 .rest {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
   max-inline-size: var(--container);
   margin-inline: auto;

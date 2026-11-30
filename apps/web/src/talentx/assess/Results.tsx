@@ -21,6 +21,7 @@ export function Results() {
     <div className={t.page}>
       <PageHead title={say("res.title")} lede={say("res.lede")} />
       {rows.length === 0 ? <p className={s.muted}>{say("res.empty")}</p> : (
+        <div className={s.tableScroll}>
         <table className={s.table}>
           <thead><tr>
             <th scope="col">{say("res.cand")}</th>
@@ -49,7 +50,8 @@ export function Results() {
                 </tr>);
             })}
           </tbody>
-        </table>)}
+        </table>
+        </div>)}
     </div>
   );
 }
