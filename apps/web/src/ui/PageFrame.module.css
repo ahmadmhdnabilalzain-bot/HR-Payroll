@@ -1,0 +1,8 @@
+.frame {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+  max-inline-size: var(--page-max, 1136px);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
