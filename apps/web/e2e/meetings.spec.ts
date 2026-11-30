@@ -148,9 +148,11 @@ test("schedule, invite, propose another time, move; notes, assistant, "
   await page.getByLabel("Paste or dictate notes").fill(NOTES);
   await page.getByRole("button", { name: "Run the Meeting assistant" })
     .click();
-  await expect(main(page).getByText("keep the Thursday cover plan"))
+  await expect(main(page).getByRole("listitem")
+    .filter({ hasText: /^Keep the Thursday cover plan\.$/ }))
     .toBeVisible();
-  await expect(main(page).getByText("who covers the weekend?").first())
+  await expect(main(page).getByRole("listitem")
+    .filter({ hasText: /^Who covers the weekend\?$/i }))
     .toBeVisible();
   await expect(main(page).getByText("Proposed tasks")).toBeVisible();
   // Nothing is a task until accepted; the rules are open to read.
@@ -163,8 +165,8 @@ test("schedule, invite, propose another time, move; notes, assistant, "
   await rules.locator("summary").click();
 
   // Edit a proposed task, then accept it.
-  const rows = page.locator("li").filter({ has: page.getByLabel("Task") });
-  const first = rows.filter({ hasText: /roster/i }).first();
+  const first = page.locator("li").filter({ has:
+    page.locator("input[value='Send the roster']") });
   await expect(first).toBeVisible();
   const title = first.getByLabel("Task");
   await title.fill("Send the weekend roster");
@@ -201,8 +203,12 @@ test("schedule, invite, propose another time, move; notes, assistant, "
     .toBeVisible();
   await expect(main(page).getByText(/saved notes for the meeting MT-0001/)
     .first()).toBeVisible();
-  await expect(main(page).getByText(/accepted a proposed task from the meeting MT-0001/).first()).toBeVisible();
-  await expect(main(page).getByText(/took back a decision on a proposed task from/).first()).toBeVisible();
+  await expect(main(page)
+    .getByText(/accepted a proposed task from the meeting MT-0001/)
+    .first()).toBeVisible();
+  await expect(main(page)
+    .getByText(/took back a decision on a proposed task from/)
+    .first()).toBeVisible();
   // Private notes never reach the trail.
   await expect(main(page).getByText("who covers the weekend")).toHaveCount(0);
 });
