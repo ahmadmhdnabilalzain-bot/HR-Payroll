@@ -46,6 +46,7 @@ const quick = [
   shard("reports", "quick", 20, spec("reports-wp7", "dashboards-d3",
     "data-display",
     "explain-figures", "verify-wp27", "sweep-wp19-reports")),
+  shard("ui-conformance", "quick", 20, spec("ui-conformance")),
   shard("setup", "quick", 15, spec("setup-access", "setup-erp",
     "setup-rules", "setup-structure")),
   shard("sweeps", "quick", 20, spec("sweep-people", "sweep-wp19-more")),

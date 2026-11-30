@@ -40,8 +40,12 @@ export function Agency(p: { rest: string[] }) {
     co.employees.find((e) => e.id === id)?.basicMonthly ?? null);
   const [key] = p.rest;
   const list = key === undefined ? all : all.filter((x) => x.key === key);
+  const left = all.filter((x) => x.state === "left-inside").length;
   return (
     <Page id="agency" title="Agency placements"
+      state={left > 0 ? { word: `${String(left)} left inside`,
+        tone: "warning" } : { word: all.length === 0 ? "No placements"
+        : "Within guarantee" }}
       lede="Each hire from a recruitment agency, the guarantee in the
         agreement, and what happens if the person leaves inside it."
       {...(key === undefined ? {} : { back: { label: "Agency placements",

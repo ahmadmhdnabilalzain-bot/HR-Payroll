@@ -1,7 +1,10 @@
 import { useState } from "react";
 import b from "../ui/button.module.css";
 import { MONEY_MASK } from "../ui/mask";
+import { Empty, PageHead } from "../ui/templates";
+import tpl from "../ui/templates/templates.module.css";
 import { useToast } from "../ui/Toast";
+import { useUi } from "../time/uiWords";
 import { canOpen, canSignOff, targetsFor } from "./access";
 import { CLASS_WORD, TARGET_WORD } from "./checks";
 import type { Draft, Reading } from "./docread-state";
@@ -38,6 +41,7 @@ export function List(p: { bundle?: string }) {
   const dr = useDocread();
   const { state, data, me, seat, canSee, dispatch } = dr;
   const toast = useToast();
+  const ui = useUi();
   const allowed = targetsFor(seat);
   const [target, setTarget] = useState<Target>(allowed[0] ?? "payable");
   const readings = state.readings.filter((r) => r.status !== "removed" &&
@@ -67,11 +71,13 @@ export function List(p: { bundle?: string }) {
       });
   };
   return (
-    <div className={s.wrap}>
-      <h1 className={s.h1}>Documents read</h1>
-      <p className={s.muted}>Attach a document and I read it into a draft.
-        A person other than the one who attached it signs the draft off.
-        Nothing here changes pay.</p>
+    <div className={tpl.page}>
+      <PageHead title="Documents read"
+        lede={"Attach a document and I read it into a draft. A person " +
+          "other than the one who attached it signs the draft off. " +
+          "Nothing here changes pay."}
+        state={drafts.length === 0 ? { word: ui("st.noDrafts") }
+          : { word: ui("st.drafts", { n: drafts.length }) }} />
       {allowed.length > 0 && (
         <>
           <div className={s.fieldRow}>
@@ -93,8 +99,8 @@ export function List(p: { bundle?: string }) {
           </ul>
         </>)}
       <h2 className={s.h2}>Drafts ({drafts.length})</h2>
-      {drafts.length === 0 && <p className={s.muted}>No drafts yet. A
-        draft appears here once you prepare one from a reading.</p>}
+      {drafts.length === 0 && <Empty compact title="No drafts yet"
+        why="A draft appears here once you prepare one from a reading." />}
       <ul className={s.rows}>
         {drafts.map((d) => {
           const mine = d.by === me;

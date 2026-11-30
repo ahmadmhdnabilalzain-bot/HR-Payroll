@@ -56,6 +56,9 @@ export function Settings() {
   return (
     <section className={s.page} aria-labelledby="st-h">
       <PageHead id="st-h" title="Workforce intelligence settings"
+        state={{ word: `${String(WORKFORCE_MODULES.filter((m) =>
+          intel.flags[m.id]).length)} of ${String(
+          WORKFORCE_MODULES.length)} on` }}
         lede={"Switch the modules on or off for your company and enter the " +
           "figures they need, each with its source. A module that is off " +
           "disappears from the menus and search; its data stays."}

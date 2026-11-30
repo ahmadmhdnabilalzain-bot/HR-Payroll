@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import type { PdfDoc } from "../../pdf";
+import { fils } from "@payroll/engine";
 import { Money } from "../../ui/Money";
+import { Empty as Nothing } from "../../ui/templates";
 import type { AuditData } from "./data";
 import { useLivePack } from "./live";
 import { useMaskText } from "../../ui/mask";
@@ -22,8 +24,20 @@ function Section(p: { title: string; children: ReactNode }) {
 }
 
 const Empty = (p: { children: string }) => (
-  <p className={s.empty}>{p.children}</p>
+  <Nothing compact title={p.children} />
 );
+
+const AMOUNT = /(AED\s?\d{1,3}(?:,\d{3})*\.\d{2})/;
+
+/** A masked sentence with each "AED 1,180.00" drawn through Money, so
+ * it is tabular and (when hidden, the text is already masked). */
+function WithMoney(p: { text: string }) {
+  return (
+    <>{p.text.split(AMOUNT).map((part, i) => i % 2 === 0 ? part : (
+      <Money key={i} size="sm" tween={false} value={fils(BigInt(
+        part.replace(/\D/g, "")))} />))}</>
+  );
+}
 
 type InspectionPack = AuditData["packs"][string];
 
@@ -79,7 +93,8 @@ export function PackBody(p: { pack: InspectionPack; month: string }) {
               {pack.signOffs.map((x) => (
                 <li key={x.id} className={s.row}>
                   <span className={s.main}>
-                    <span>{x.kindText}: {mask(x.subject)}</span>
+                    <span>{x.kindText}:{" "}
+                      <WithMoney text={mask(x.subject)} /></span>
                     <small className={s.sub}>Asked by {x.askedBy}
                       {x.askedOn === "" ? "" : `, ${x.askedOn}`}</small>
                   </span>

@@ -5,6 +5,7 @@ import { checkClash } from "./clash";
 import { clashRulesOf, addDaysIso } from "./source";
 import { candidatesFor, gigsOf, optedIn, requestsFor, sharedSkills,
   skillsOf, type Candidate, type Gig } from "./skills";
+import { Empty } from "../../ui/templates";
 import { Basis, ClashNotes, Page, Pill, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
 import { theEmployer } from "../../tenant/say";
@@ -26,8 +27,12 @@ export function SkillsPage() {
   const c = useOps();
   const office = c.viewer.role === "hr" || c.viewer.role === "gm" ||
     c.viewer.role === "manager";
+  const confirmed = skillsOf(c, c.viewer.me)
+    .filter((r) => r.state !== "suggested").length;
   return (
     <Page id="intel-skills" title={office ? "Skills and gigs" : "My skills"}
+      state={{ word: `${String(confirmed)} confirmed`,
+        tone: confirmed > 0 ? "success" : "neutral" }}
       lede="Skills come from your own records as suggestions. You confirm,
         change or remove each one, and you choose whether others can use
         them for short internal projects.">
@@ -158,9 +163,9 @@ function Team() {
                 {" "}them.</p>
             </li>))}
           {holders.every((h) => h.got === undefined) && (
-            <li className={s.muted}>No one who has opted in has confirmed
-              this skill. {holders.filter((h) => !h.opted).length} of{" "}
-              {holders.length} have not opted in.</li>)}
+            <li><Empty compact title="No one has confirmed this skill"
+              why={`${String(holders.filter((h) => !h.opted).length)} of ` +
+                `${String(holders.length)} have not opted in.`} /></li>)}
         </ul>
       </section>
       <Gigs />
@@ -230,7 +235,7 @@ function Gigs() {
         </div>)}
       <ul className={s.list} aria-label="Gigs">
         {gigs.map((g) => <GigCard key={g.id} g={g} can={can} />)}
-        {gigs.length === 0 && <li className={s.muted}>No gigs posted.</li>}
+        {gigs.length === 0 && <li><Empty compact title="No gigs posted" /></li>}
       </ul>
     </section>
   );
@@ -267,7 +272,7 @@ function GigCard(p: { g: Gig; can: boolean }) {
             </span>
           </li>))}
         {cands.length === 0 && (
-          <li className={s.muted}>No one who opted in fits yet.</li>)}
+          <li><Empty compact title="No one who opted in fits yet" /></li>)}
       </ul>
     </li>
   );

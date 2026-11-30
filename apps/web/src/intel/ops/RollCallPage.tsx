@@ -7,6 +7,7 @@ import { ALL_SITES, closureDoc, membersOf, nextEscalation, rollCalls,
   simulate, visibleMembers, waitingFor, type Member, type RollCall }
   from "./rollcall";
 import { clashRulesOf } from "./source";
+import { Empty } from "../../ui/templates";
 import { Basis, ClashNotes, Page, Pill, Strip, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
 
@@ -22,6 +23,9 @@ export function RollCallPage() {
   const mine = waitingFor(c, c.viewer.me);
   return (
     <Page id="intel-rc" title="Roll-call"
+      state={all.some((r) => !r.closed)
+        ? { word: `${String(all.filter((r) => !r.closed).length)} open`,
+          tone: "warning" } : { word: "None open" }}
       lede="Who is safe and who needs help, answered by each person for
         themselves. Nothing here tracks where anyone is.">
       {mine.map((r) => <Ask key={r.id} r={r} />)}
@@ -29,7 +33,9 @@ export function RollCallPage() {
       <ul className={s.list} aria-label="Roll-calls">
         {all.map((r) => <Card key={r.id} r={r} />)}
         {all.length === 0 && (
-          <li className={s.muted}>No roll-call has been started.</li>)}
+          <li><Empty compact title="No roll-call has been started"
+            why="Start one when everyone needs to say they are safe." />
+          </li>)}
       </ul>
       <Basis>Each answer is the person's own. People with no answer are
         listed, not located. Push messages, WhatsApp and SMS are named seams

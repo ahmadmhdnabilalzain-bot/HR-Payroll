@@ -1,7 +1,7 @@
 import { FRAUD_NOTE, FRAUD_TIER_WORD } from "../../demo/data/governance";
 import { useDemo } from "../../demo/state";
 import { itemHref } from "../../item/href";
-import { StatusPill } from "../../ui/templates";
+import { Empty, StatusPill } from "../../ui/templates";
 import { gate, viewerOf } from "./access";
 import { Block, GovPage, NotOpen, SceneNote, Strip, govHref } from "./bits";
 import { findingRows, namedIn } from "./model";
@@ -24,6 +24,8 @@ export function FraudPage() {
   const name = (id: string): string => data.employee(id).name.en;
   return (
     <GovPage id="fraud-h" title="Payroll checks"
+      state={open.length > 0 ? { word: `${String(open.length)} to check`,
+        tone: "warning" } : { word: "All settled", tone: "success" }}
       lede="Records in this month's pay that need a person's look. Each
         line says what to check and why. Nothing here changes pay."
       back={{ label: "Governance", href: govHref() }}>
@@ -31,8 +33,8 @@ export function FraudPage() {
         ["Settled", rows.length - open.length]]} />
       <p className={s.note}>{FRAUD_NOTE}</p>
       <Block id="fraud-list" title="Ranked by what to check first">
-        {rows.length === 0 ? <p className={s.muted}>Nothing needs
-          checking.</p> : (
+        {rows.length === 0 ? <Empty compact title="Nothing needs checking"
+          why="Records that need a look will be listed here." /> : (
           <ul className={s.list}>
             {rows.map(({ f, done }) => (
               <li key={f.id} className={s.card}>

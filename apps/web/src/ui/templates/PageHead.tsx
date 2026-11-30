@@ -3,6 +3,7 @@ import { useRoute } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useGroupTabs } from "../../shell/GroupTabs";
 import { useMaskText } from "../mask";
+import { StateWord, type HeaderState } from "./StateWord";
 import s from "./templates.module.css";
 
 export interface Crumb {
@@ -25,6 +26,8 @@ export function PageHead(p: { title: string; lede?: string | undefined;
   crumbs?: Crumb[] | undefined;
   /** Beside the title: a status pill. */
   badge?: ReactNode;
+  /** Beside the title: one state word with its mark (24cq). */
+  state?: HeaderState | undefined;
   /** Before the title: the person's face (a record about someone). */
   face?: ReactNode;
   meta?: ReactNode;
@@ -34,7 +37,7 @@ export function PageHead(p: { title: string; lede?: string | undefined;
   const mask = useMaskText();
   const trail = p.crumbs ?? (p.back === undefined ? [] : [p.back]);
   return (
-    <header className={s.head} data-tabs={underTabs}>
+    <header className={s.head} data-tabs={underTabs} data-d="head">
       {underTabs ? null : trail.length === 0
         ? <div className={s.crumbs} aria-hidden="true" /> : (
           <nav className={s.crumbs} aria-label={t("shell.breadcrumb")}>
@@ -53,7 +56,9 @@ export function PageHead(p: { title: string; lede?: string | undefined;
         <div className={s.titleWrap}>
           {p.face}
           <h1 className={s.title} id={p.id}>{p.title}</h1>
-          {p.badge}
+          {p.badge !== undefined && p.badge !== null && p.badge !== false
+            ? <span data-d="state">{p.badge}</span>
+            : <StateWord state={p.state ?? { word: t("tpl.stateOpen") }} />}
         </div>
         {p.actions !== undefined && p.actions !== null &&
           p.actions !== false && (

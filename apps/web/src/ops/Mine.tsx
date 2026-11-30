@@ -120,6 +120,9 @@ export function MySchedule() {
   return (
     <div className={tpl.page}>
       <PageHead title="My schedule"
+        state={row === undefined || weeks[0] === undefined
+          ? { word: "No schedule" } : weekPublished(weeks[0], state)
+            ? { word: "Published", tone: "success" } : { word: "Draft" }}
         lede={`${who.name(who.me)}. This week and next. Tap a working ` +
           "day to ask for a swap."} />
       {row === undefined ? <p className={s.muted}>No schedule for you yet.
@@ -150,7 +153,7 @@ export function MySchedule() {
                 // A day that cannot be swapped opens My calendar.
                 return can ? (
                   <li key={c.date} data-today={c.date === t.asOf}>
-                    <button type="button"
+                    <button type="button" data-row="day"
                       className={`${s.item} ${s.itemBtn}`}
                       aria-label={`${dayText(c.date, who.lang)}, ` +
                         `${shiftWords(c)}. Ask for a swap`}

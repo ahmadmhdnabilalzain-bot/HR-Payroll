@@ -7,7 +7,7 @@ import {
 } from "./data";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import { canDecisions, canRecordDecision } from "./access";
 import { decisionsDoc } from "./docs";
 import { css as s, dayText, Mark, NotAvailable, Notice, Strip } from "./parts";
@@ -36,9 +36,13 @@ export function DecisionsPage() {
   const ds = i.is.decisions;
   const agg = aggregateDecisions(ds, i.today);
   const write = canRecordDecision(i.viewer);
+  const overdue = agg.reduce((n, a) => n + a.overdue, 0);
   return (
     <section className={s.page} aria-labelledby="dc-h">
       <PageHead id="dc-h" title="Decision log"
+        state={overdue > 0
+          ? { word: `${String(overdue)} overdue`, tone: "warning" }
+          : { word: "Up to date", tone: "success" }}
         lede={"What each big decision should achieve, checked after its " +
           "review date. Learning by type of decision, not a score for " +
           "anyone."}
@@ -47,7 +51,7 @@ export function DecisionsPage() {
           filename="decision-log" />} />
       <Strip items={[["Decisions", ds.length],
         ["Reviewed", ds.filter((d) => d.result !== null).length],
-        ["Review overdue", agg.reduce((n, a) => n + a.overdue, 0)]]} />
+        ["Review overdue", overdue]]} />
       <div className={s.section}>
         <h2 className={s.h2}>Learning by type</h2>
         <div className={s.tableWrap}>

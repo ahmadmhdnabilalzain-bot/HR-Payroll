@@ -35,7 +35,8 @@ export function Dashboard() {
   });
   return (
     <section className={s.page} aria-labelledby="dash-h">
-      <PageHead id="dash-h" title="OKR dashboard"
+      <PageHead id="dash-h"
+        state={{ word: `As at ${shortDay(view.asOf)}` }} title="OKR dashboard"
         lede={`Where ${theEmployer()} stands against its objectives, as at ${
           shortDay(view.asOf)}. Read from the check-ins and the live data; ` +
           "nothing is typed here."} />

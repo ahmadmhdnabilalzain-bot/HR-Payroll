@@ -1,10 +1,13 @@
 import { useEffect, useState, type ReactElement } from "react";
 import { hrefOf } from "../demo/route";
+import { buttonClass } from "../ui/Button";
+import { PageHead } from "../ui/templates";
+import tpl from "../ui/templates/templates.module.css";
 import { useDemo } from "../demo/state";
 import type { ViewProps } from "../views";
 import { ConversationList } from "./ConversationList";
 import { ItemThreads } from "./ItemThreads";
-import { convFor, directWith } from "./model";
+import { convFor, directWith, totalUnread } from "./model";
 import { NewMessage } from "./NewMessage";
 import { Thread } from "./Thread";
 import m from "./messages.module.css";
@@ -41,7 +44,17 @@ export function Messages(p: ViewProps) {
   })();
   const active = head === "to"
     ? directWith(data, state, arg)?.id ?? null : head;
+  const unread = totalUnread(data, state);
   return (
+    <div className={tpl.page}>
+      <PageHead title="Messages"
+        back={{ label: "Home", href: "#/" }}
+        state={unread > 0 ? { word: `${String(unread)} unread`,
+          tone: "warning" } : { word: "All read", tone: "success" }}
+        actions={(
+          <a className={buttonClass("primary")}
+            href={hrefOf("messages", "new")}>New message</a>
+        )} />
     <div className={m.page} data-chat-pane={pane === null ? "closed"
       : "open"}>
       <div className={m.listPane} hidden={phone && pane !== null}>
@@ -52,6 +65,7 @@ export function Messages(p: ViewProps) {
         {pane ?? <Empty />}
       </section>
     </div>
+    </div>
   );
 }
 
@@ -61,8 +75,8 @@ function Empty() {
       <p className={m.emptyTitle}>Pick a conversation</p>
       <p className={m.muted}>Or start one: talk to anyone here instead of
         sending an email.</p>
-      <a className={m.linkBtn} href={hrefOf("messages", "new")}>
-        New message</a>
+      <a className={buttonClass("secondary")}
+        href={hrefOf("messages", "new")}>New message</a>
     </div>
   );
 }

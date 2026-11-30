@@ -32,6 +32,8 @@ export function SettingsPage() {
   const stored = storedSettings(state);
   return (
     <GovPage id="gset-h" title="Governance settings"
+      state={{ word: `${String(GOV_MODULES.filter((m) => moduleOn(m.id))
+        .length)} of ${String(GOV_MODULES.length)} on` }}
       lede="The modules this company has, what each one adds, and the
         numbers behind them."
       back={{ label: "Governance", href: govHref() }}>

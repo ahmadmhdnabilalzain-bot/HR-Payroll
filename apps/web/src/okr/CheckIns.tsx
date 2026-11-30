@@ -21,7 +21,10 @@ export function CheckIns() {
   const asOf = d.people.asOf;
   return (
     <section className={s.page} aria-labelledby="ci-h">
-      <PageHead id="ci-h" title="Check-ins"
+      <PageHead id="ci-h"
+        state={{ word:
+          due.length > 0 ? `${due.length} due` : "Up to date" }}
+        title="Check-ins"
         lede={`A check-in takes a minute: the new number, how confident you
           are, a line. Due means seven days or more since the last one
           (as at ${asOf}).`}

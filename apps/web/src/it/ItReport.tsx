@@ -37,6 +37,8 @@ export function ItReport() {
   return (
     <div className={`${s.page} ${s.frame}`}>
       <PageHead title="IT requests report"
+        state={{ word: `${rows.length} ${rows.length === 1 ? "request"
+          : "requests"}` }}
         back={{ label: "IT requests", href: hrefOf("it") }}
         lede={"By type and status, how long delivery takes against its " +
           "target, the stock, and how many manual steps the flow saves."}

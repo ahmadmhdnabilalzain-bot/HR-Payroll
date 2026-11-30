@@ -349,11 +349,8 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-radius: 12px;
-  background: var(--color-surface);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 4%,
-      transparent),
-    0 8px 24px color-mix(in srgb, var(--color-shadow) 6%, transparent);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-panel);
 }
 
 .paper {

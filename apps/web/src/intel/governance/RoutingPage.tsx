@@ -36,6 +36,8 @@ export function RoutingPage() {
     r.applied === null && r.confirmed === null).length;
   return (
     <GovPage id="route-h" title="Approval routing"
+      state={todo > 0 ? { word: `${String(todo)} need a person`,
+        tone: "warning" } : { word: "All routed", tone: "success" }}
       lede="When someone who must sign is away, has left or is late, the
         step goes to the stand-in the signing table names. A person still
         signs every step."

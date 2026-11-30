@@ -6,7 +6,7 @@ import { Panel } from "../dash/Panel";
 import { TrendChart } from "../dash/TrendChart";
 import s from "../dash/dash.module.css";
 import { useRunWord } from "./Dashboards";
-import { changeText, plural, useMoney, useReportCrumbs } from "../fmt";
+import { percent, plural, useReportCrumbs } from "../fmt";
 import { useReportsSource } from "../load";
 
 /**
@@ -17,7 +17,6 @@ import { useReportsSource } from "../load";
 export function Trend() {
   const src = useReportsSource();
   const crumbs = useReportCrumbs();
-  const { signed } = useMoney();
   const last = src.months.at(-1)!;
   const prev = src.months.at(-2)!;
   const runWord = useRunWord();
@@ -27,7 +26,9 @@ export function Trend() {
     return [x.label, x.paid ? "Paid" : "Waiting for sign-off",
       plural(x.headcount, "person", "people"), { fils: x.gross },
       { fils: x.net }, before === undefined || diff === null
-        ? "First month shown" : changeText(diff, before.gross, signed)];
+        ? "First month shown" : { fils: fils(diff), signed: true },
+      before === undefined || diff === null || diff === 0n ? ""
+        : percent(diff, before.gross)];
   });
   const total = fils(src.months.reduce((n, x) => n + x.gross, 0n));
   const net = fils(src.months.reduce((n, x) => n + x.net, 0n));
@@ -48,8 +49,10 @@ export function Trend() {
       chart={(
         <div className={s.board}>
           <p className={s.lift}>
-            {changeText(last.gross - prev.gross, prev.gross, signed)}
-            {` against ${prev.label}`}</p>
+            <Money value={fils(last.gross - prev.gross)} size="sm" signed
+              tween={false} />
+            {` ${percent(last.gross - prev.gross, prev.gross)} against ` +
+              prev.label}</p>
           <Panel id="trend-chart" title="Gross pay by month"
             note={`${src.months[0]!.label.slice(0, 3)} to ${last.label}, ` +
               "from zero"}>
@@ -62,10 +65,11 @@ export function Trend() {
       columns={[{ label: "Month" }, { label: "State" },
         { label: "People paid" }, { label: "Gross", end: true },
         { label: "Net", end: true },
-        { label: "Gross against the month before", end: true }]}
+        { label: "Gross against the month before", end: true },
+        { label: "Change", end: true }]}
       rows={rows}
       total={[`${src.months.length} months`, "", "", { fils: total },
-        { fils: net }, ""]}
+        { fils: net }, "", ""]}
       csvName="payroll-trend-2026-01-to-10.csv"
       note={"January to September are worked out again from today's " +
         "pay and joining dates, so they show what the same rules give, " +

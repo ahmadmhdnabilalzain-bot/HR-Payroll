@@ -79,8 +79,10 @@ export function MonthCalendar(p: {
     p.rows.find((r) => r.id === id)?.label ?? "";
   return (
     <div className={s.page}>
-      <PageHead title={p.title} lede={p.lede} meta={p.onMonth && (
-        <div className={s.segments}>
+      <PageHead title={p.title} lede={p.lede}
+        state={{ word: p.monthLabel }} meta={p.onMonth && (
+        <div className={s.segments} role="group"
+          aria-label={p.monthLabel}>
           <button type="button" onClick={() => p.onMonth?.(-1)}
             disabled={p.canMove?.(-1) === false}>
             {t("tpl.prevMonth")}</button>

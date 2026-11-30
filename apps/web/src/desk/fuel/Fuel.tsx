@@ -34,6 +34,11 @@ export function Fuel(p: { rest: string[] }) {
     : c.name(who);
   return (
     <Page id="fuel" title="Fuel card fills"
+      state={!fleetOn() ? { word: "Fleet off" }
+        : list.some((x) => x.state === "to-look-at")
+          ? { word: `${String(list.filter((x) => x.state === "to-look-at")
+            .length)} to look at`, tone: "warning" }
+          : { word: "Nothing to look at", tone: "success" }}
       lede="The month's fills, and the few worth a question."
       {...(id === undefined ? {} : { back: { label: "Fuel card fills",
         href: hrefOf("desk", "fuel") } })}
@@ -85,7 +90,7 @@ function Card(p: { x: Fill; day(iso: string): string }) {
             : "Driver asked"}</Pill>
       </div>
       <p className={s.meta}>{x.driverId === null
-        ? "No driver on record" : `Held by ${c.name(x.driverId)}`}. Fill{" "}
+        ? "Driver: none on record" : `Held by ${c.name(x.driverId)}`}. Fill{" "}
       <Money value={x.amount} size="sm" />.</p>
       <ul>{x.reasons.map((r) => <li key={r}>{REASON_WORD[r]}</li>)}</ul>
       {x.state === "to-look-at" && (

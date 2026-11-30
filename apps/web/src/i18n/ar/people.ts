@@ -194,4 +194,6 @@ export const people: ArOf<typeof en> = {
   wsOpenShort: "افتح",
   wsCount: "عدد الموظفين: {count}",
   wsHistoryHint: "يفتح سجل هذا الملف.",
+  slipHeld: "محجوزة",
+  slipIssued: "صادرة",
 };

@@ -93,7 +93,8 @@ export function RecordTabs(p: {
     <div className={`${s.page} ${s.record}`} data-side={side}>
       <div className={s.recordHead} data-record-head="">
         <PageHead title={p.title} lede={p.lede} back={p.back}
-          crumbs={p.crumbs} badge={badge} face={p.avatar === undefined
+          crumbs={p.crumbs} badge={badge}
+          state={{ word: t("tpl.stateOpen") }} face={p.avatar === undefined
             ? undefined : <Avatar id={p.avatar.id} name={p.avatar.name}
               size="md" className={s.headFace} />}
           meta={p.avatar !== undefined

@@ -11,10 +11,8 @@
 .page {
   display: grid;
   grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
-  max-inline-size: var(--container, 1280px);
-  margin-inline: auto;
-  block-size: calc(100dvh - 83px);
-  border-inline: 1px solid var(--color-hairline);
+  block-size: max(520px, calc(100dvh - 300px));
+  border: 1px solid var(--color-hairline);
   background: var(--color-surface);
 }
 
@@ -41,22 +39,8 @@
   padding: var(--space-5) var(--space-3) var(--space-5);
 }
 
-.listHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-inline: var(--space-2);
-}
 
-.title {
-  margin: 0;
-  font-size: var(--text-title);
-  line-height: var(--text-title-lh);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
 
-.newBtn,
 .iconBtn {
   display: inline-grid;
   place-items: center;
@@ -70,19 +54,13 @@
     transform var(--dur-fast) var(--ease-out);
 }
 
-.newBtn {
-  background: var(--color-surface);
-  box-shadow: inset 0 0 0 1px var(--color-hairline);
-}
 
 @media (hover: hover) {
-  .newBtn:hover,
   .iconBtn:hover {
     background: var(--color-surface-2);
   }
 }
 
-.newBtn:active,
 .iconBtn:active {
   transform: scale(0.96);
 }
@@ -153,7 +131,7 @@
 
 .row[aria-current="page"] {
   background: var(--color-surface);
-  box-shadow: inset 0 0 0 1px var(--color-hairline);
+  border: 1px solid var(--color-hairline);
 }
 
 .glyph {
@@ -310,7 +288,7 @@
   padding: 1px 8px;
   border-radius: var(--radius-pill);
   background: var(--color-grey-100);
-  box-shadow: inset 0 0 0 1px var(--color-hairline);
+  border: 1px solid var(--color-hairline);
   font-size: var(--text-2xs);
   font-weight: 500;
   color: var(--color-text-muted);
@@ -490,7 +468,7 @@
   padding-inline: 10px;
   border-radius: var(--radius-control);
   background: var(--color-surface);
-  box-shadow: inset 0 0 0 1px var(--color-hairline);
+  border: 1px solid var(--color-hairline);
   color: var(--color-text);
   font-size: var(--text-sm);
   text-decoration: none;
@@ -542,11 +520,11 @@ a.ref {
   padding: var(--space-4);
   border-radius: var(--radius-panel);
   background: var(--color-surface);
-  box-shadow: inset 0 0 0 1px var(--color-hairline);
+  border: 1px solid var(--color-hairline);
 }
 
 .announce[data-pinned="true"] {
-  box-shadow: inset 0 0 0 1px var(--color-divider-strong);
+  border: 1px solid var(--color-divider-strong);
 }
 
 .announceHead,
@@ -712,7 +690,7 @@ a.ref {
   align-items: center;
   gap: var(--space-2);
   padding-inline-start: var(--space-3);
-  border-inline-start: 2px solid var(--color-text);
+  border-inline-start: 1px solid var(--color-text);
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }

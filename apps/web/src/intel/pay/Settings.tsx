@@ -2,7 +2,7 @@ import { ACCRUAL_METHODS } from "./data";
 import { useState } from "react";
 import type { AccrualMethod, DayCount, WpsApplies }
   from "../../demo/intel-pay-state";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import { canAct } from "./access";
 import { Basis, Btn, Chip, Guard, ipHref, Section, useDay } from "./parts";
 import { METHOD_WORD } from "./settings";
@@ -31,6 +31,10 @@ function Body() {
   return (
     <section className={s.page} aria-labelledby="ip-set">
       <PageHead id="ip-set" title="Pay intelligence settings"
+        state={set.accrualMethod === null
+          ? { word: "Method needed", tone: "warning" }
+          : changes.length === 0 ? { word: "Starting values" }
+            : { word: `${String(changes.length)} changed` }}
         lede="The choices this module adds to the company's configuration.
           The company decides its own legal settings and remains the
           controller of its data."
@@ -64,8 +68,8 @@ function Body() {
       </Section>
       <Section id="ip-set-log" title="Changes"
         lede="Newest last. Take one back and the earlier value returns.">
-        {changes.length === 0 ? <p className={s.muted}>No change yet: the
-          settings are the starting ones.</p> : (
+        {changes.length === 0 ? <Empty compact title="No change yet"
+          why="The settings are the starting ones." /> : (
           <ul className={s.list}>
             {changes.map((e) => (
               <li key={e.seq} className={s.item}>
@@ -122,7 +126,7 @@ function Wps(p: { act: boolean }) {
           <input id="ip-s-ev" className={s.input} value={ev}
             disabled={!p.act} onChange={(e) => setEv(e.target.value)} />
         </div>
-        <Btn kind="primary" label="Save" disabled={!p.act ||
+        <Btn kind="primary" label="Save the choice" disabled={!p.act ||
           ev.trim() === ""} onClick={() => ip.step({ kind: "setting",
           change: { key: "wpsApplies", value: val, evidence: ev.trim() } },
         "Saved")} />

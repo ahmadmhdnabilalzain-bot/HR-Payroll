@@ -33,6 +33,7 @@ export function EsgPage() {
   return (
     <section className={s.page} aria-labelledby="es-h">
       <PageHead id="es-h" title="Workforce report for ESG reporting"
+        state={{ word: "Not assured" }}
         lede={"Pay parity, Emiratisation and diversity counts and a " +
           "commuting estimate, with the method shown. For the company's " +
           "own reporting."}

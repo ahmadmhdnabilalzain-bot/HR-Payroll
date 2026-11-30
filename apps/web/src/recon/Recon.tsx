@@ -11,7 +11,14 @@ import { ExceptionPage } from "./ExceptionPage";
 import { Exceptions } from "./Exceptions";
 import { ReconDownloads } from "./ReconDownloads";
 import { LoadStep } from "./LoadStep";
-import { CURRENT, maySee, parsePeriod, periodHref, useRecon } from "./model";
+import {
+  CURRENT,
+  maySee,
+  parsePeriod,
+  periodHref,
+  statusWord,
+  useRecon,
+} from "./model";
 import { Rules } from "./Rules";
 import { Summary } from "./Summary";
 import { TwoColumn } from "./TwoColumn";
@@ -41,6 +48,9 @@ function Overview(p: { period: ReconPeriod }) {
           `bank statement for ${r.label}. Nothing posts or pays without ` +
           "sign off."}
         crumbs={[{ label: "Pay", href: hrefOf("s", "pay") }]}
+        state={{ word: statusWord(r.status, r.result.counts.open),
+          tone: r.status === "open" ? "warning"
+            : r.status === "signed" ? "success" : "neutral" }}
         meta={r.loaded === null ? undefined : `Statement ${formatDate(
           r.statement.to, lang)}`}
         actions={r.loaded === null ? undefined

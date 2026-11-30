@@ -2,7 +2,7 @@ import { PageHead } from "../ui/templates";
 import { CycleBar } from "./bits";
 import type { Obj } from "./model";
 import { LEVEL_WORD, objHref, okrHref, StatusMark, useName } from "./parts";
-import { pctText } from "./fmt";
+import { pctText, shortDay } from "./fmt";
 import { useOkr } from "./store";
 import s from "./okr.module.css";
 import { theEmployer } from "../tenant/say";
@@ -20,7 +20,8 @@ export function Tree(p: { cycleId?: string | undefined }) {
       view.kids(o.id).length > 0));
   return (
     <section className={s.page} aria-labelledby="tree-h">
-      <PageHead id="tree-h" title="Alignment tree"
+      <PageHead id="tree-h"
+        state={{ word: `As at ${shortDay(view.asOf)}` }} title="Alignment tree"
         lede={`How ${theEmployer()}'s objectives become each department's ` +
           "and each person's. The first figure is the objective's own " +
           "key results; the second is what the work lined up under it " +

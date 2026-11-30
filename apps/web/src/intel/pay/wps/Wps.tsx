@@ -5,7 +5,7 @@ import { hrefOf } from "../../../demo/route";
 import type { PdfDoc } from "../../../pdf/types";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { useMaskText } from "../../../ui/mask";
-import { PageHead } from "../../../ui/templates";
+import { Empty, PageHead } from "../../../ui/templates";
 import { canAct } from "../access";
 import { Basis, Btn, Chip, Guard, ipHref, Section, Strip, useDay }
   from "../parts";
@@ -43,6 +43,10 @@ function Body() {
   return (
     <section className={s.page} aria-labelledby="ip-wps">
       <PageHead id="ip-wps" title={w.title}
+        state={v.after.findings.length === 0
+          ? { word: "Clean", tone: "success" }
+          : { word: `${String(v.after.findings.length)} to fix`,
+            tone: "warning" }}
         lede={`Problems in the ${w.file} before it goes to ` +
           `${payrollBank()}, each with a proposed fix you pick, then a ` +
           "check again."}
@@ -66,8 +70,8 @@ function Body() {
       <Section id="ip-wps-fix" title="Fix list"
         lede="Nothing changes until you pick a fix. A fix edits the copy
           below, never the pay run.">
-        {open.length === 0 ? <p className={s.note}>Nothing to fix: the
-          check finds no problem in this copy.</p> : (
+        {open.length === 0 ? <Empty compact title="Nothing to fix"
+          why="The check finds no problem in this copy." /> : (
           <ul className={s.cards}>
             {open.map((p) => <Fix key={p.id} p={p} who={who(p.line)}
               act={act} />)}

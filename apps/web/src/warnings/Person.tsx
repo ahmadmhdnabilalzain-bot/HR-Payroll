@@ -19,7 +19,8 @@ export function PersonWarnings(p: { employeeId: string }) {
   const me = personFor(data, state.role);
   const hrView = state.role === "hr" || state.role === "gm";
   const back = hrView ? { label: t("warnings.title"),
-    href: hrefOf("warnings") } : undefined;
+    href: hrefOf("warnings") }
+    : { label: t("home.crumbHome"), href: "#/" };
   const may = person !== null && state.role !== "it" &&
     (hrView || me === p.employeeId);
   if (!may) {

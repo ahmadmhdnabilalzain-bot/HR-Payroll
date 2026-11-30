@@ -1,4 +1,5 @@
 import { hiresOf, visibleHires, type Milestone } from "./ramp";
+import { Empty } from "../../ui/templates";
 import { Basis, Page, useOps } from "./ui";
 import s from "./ops.module.css";
 
@@ -22,6 +23,9 @@ export function RampPage() {
   const rows = visibleHires(c, hiresOf(c));
   return (
     <Page id="intel-ramp" title="New-hire progress"
+      state={{ word: rows.length === 0 ? "No new hires"
+        : `${String(rows.length)} new ${rows.length === 1 ? "hire" : "hires"}`
+      }}
       lede="How a new hire's first weeks compare with how past hires in the
         same department went. It shows where they are, not how good they
         are.">
@@ -42,8 +46,8 @@ export function RampPage() {
             </ul>
           </li>))}
         {rows.length === 0 && (
-          <li className={s.muted}>No new hires in the last year are yours
-            to see.</li>)}
+          <li><Empty compact title="No new hires to show"
+            why="No new hires in the last year are yours to see." /></li>)}
       </ul>
       <Basis>Read from: tasks done, goals set, training done and the joiner
         checklist in this app, and the onboarding records of past hires in

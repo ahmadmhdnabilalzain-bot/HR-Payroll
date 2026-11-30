@@ -94,7 +94,7 @@ export const M = {
   cover: { title: "Minimum on shift", lede: "November: leave on the " +
     "calendar, and what it costs to cover a team that falls short.",
     check: "Try a leave", person: "Person", from: "First day",
-    to: "Last day", go: "Check", result: "Result", day: "Day",
+    to: "Last day", go: "Check cover", result: "Result", day: "Day",
     team: "Team", onShift: "On shift", minimum: "Minimum", cost: "Cover cost",
     total: "Estimated overtime to cover", none: "No team falls short.",
     needDates: "Choose the first and the last day.",

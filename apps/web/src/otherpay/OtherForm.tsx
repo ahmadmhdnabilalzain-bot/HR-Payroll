@@ -80,7 +80,8 @@ export function OtherForm(p: { o: Other; id: string }) {
     navigate("otherpay");
   };
   return (
-    <Page title={p.id === "" ? say("form.new") : say("form.edit")}>
+    <Page title={p.id === "" ? say("form.new") : say("form.edit")}
+      up={say("list.title")}>
       <p><NotPayroll say={say} /></p>
       <p className={s.honest}>{say("list.honest")}</p>
       <div className={s.form}>

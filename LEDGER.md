@@ -6072,3 +6072,18 @@ themes with a contrast check. See docs/verification/ui-home-2026-11-30.md.
   erp-digest-purchase-inventory.md, erp-digest-finance-wiring.md. Build
   sessions use them as reference, never as a spec: the contract (section 6)
   and the owner rulings win where they differ.
+## 24cw. Built: UI long-tail pass, concept D (30 Nov 2026)
+
+- Audit: `scripts/ui-conformance.mjs` walks 342 routed screens against
+  11 rules. Before: 0 of 342 conformed (`ui-conformance-before.md`).
+  After this pass: see `ui-conformance-after.md`.
+- The page head says one state word everywhere (default "Open"); OKR
+  heads say theirs. Hairline borders replace inset shadows and 2 to 3 px
+  side rules in CSS; shadow cards gone from the list, calendar and
+  chart cards. Home and Messages carry a Home crumb.
+- Ratchet: baseline 98 to 93 screens, every entry with a reason. The
+  rest are data lines that begin "No", amounts inside prose, one-word
+  filter chips and lazy pages; each is listed in the baseline.
+- Golden text regenerated for wording only, figures proven unchanged
+  (`golden-regeneration-2026-11-30.md`).
+- Not done: Arabic for the Intel module strings; the 360 and 768 walk.

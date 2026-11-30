@@ -23,7 +23,9 @@ export function ReportPage() {
   const day = data.people.asOf;
   return (
     <OutsideFrame company={data.companyName.en}
-      sub="Raise a concern, or check one you raised">
+      title="Raise a concern" state={{ word: on ? "Open" : "Switched off",
+        tone: on ? "success" : "warning" }}
+      sub="You can also check one you raised">
       <p className={s.banner} role="note">{WHISTLE_DEMO_NOTICE}</p>
       {!on ? <Notice strong title="Switched off">This channel is not on for
         this company.</Notice> : (
@@ -73,7 +75,7 @@ function New(p: { day: string }) {
       void whistlePort.open(cat, text.trim(), p.day).then((r) =>
         setKey(r.key));
     }}>
-      <h2 className={s.cardTitle}>Raise a concern</h2>
+      <h2 className={s.cardTitle}>Your concern</h2>
       <div className={s.form}>
         <label className={s.field}>What is it about
           <select className={s.input} value={cat}
@@ -89,7 +91,7 @@ function New(p: { day: string }) {
           want to stay unknown.</p>
         <div className={s.row}>
           <button type="submit" className={`${b.btn} ${b.primary}`}
-            disabled={cat === "" || text.trim() === ""}>Send</button>
+            disabled={cat === "" || text.trim() === ""}>Send concern</button>
         </div>
       </div>
     </form>

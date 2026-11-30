@@ -374,8 +374,7 @@
 .segment input:checked + span {
   background: var(--color-surface);
   color: var(--color-text);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 12%,
-    transparent);
+  border: 1px solid var(--color-divider);
 }
 
 .segment input:focus-visible + span {
@@ -440,7 +439,7 @@
   display: grid;
   gap: var(--space-1);
   padding-inline-start: var(--space-3);
-  border-inline-start: 2px solid var(--color-divider-strong);
+  border-inline-start: 1px solid var(--color-divider-strong);
   font-size: var(--text-md);
 }
 

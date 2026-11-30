@@ -2,7 +2,7 @@ import { useState } from "react";
 import { WHISTLE_CATEGORIES, WHISTLE_DEMO_NOTICE } from "./data";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import { canSeeCase, speakerOf } from "./access";
 import { concernDoc } from "./docs";
 import { css as s, dayText, ihref, Mark, NotAvailable, Notice, Strip }
@@ -43,9 +43,14 @@ export function ConcernsPage(p: { id?: string | undefined }) {
   if (speakerOf(i.viewer, grant) === null && mine.length === 0) {
     return <NotAvailable />;
   }
+  const nNew = mine.filter((c) => c.status === "new").length;
+  const nOpen = mine.filter((c) => c.status === "open").length;
   return (
     <section className={s.page} aria-labelledby="cn-h">
       <PageHead id="cn-h" title="Concerns"
+        state={nNew > 0 ? { word: `${String(nNew)} new`, tone: "warning" }
+          : nOpen > 0 ? { word: `${String(nOpen)} open` }
+            : { word: "All closed", tone: "success" }}
         lede={"Raised by anyone through the concerns page. HR and the " +
           "independent reviewer answer here; the reporter is never shown."}
         back={{ label: "People", href: "#/s/people" }} />
@@ -75,7 +80,8 @@ export function ConcernsPage(p: { id?: string | undefined }) {
           </tbody>
         </table>
       </div>
-      {mine.length === 0 && <p className={s.muted}>No cases.</p>}
+      {mine.length === 0 && <Empty compact title="No cases"
+        why="A case shows here once someone raises a concern." />}
       <Notice title="Where reporters go">They use the page
         {" "}<a className={s.link} href={ihref("report")}>Raise a concern
         </a>, outside this app. It asks nothing about them.</Notice>

@@ -182,4 +182,6 @@ export const people = {
   wsOpenShort: "Open",
   wsCount: "{count} people",
   wsHistoryHint: "opens the history of this record.",
+  slipHeld: "Held",
+  slipIssued: "Issued",
 } satisfies EnNamespace;

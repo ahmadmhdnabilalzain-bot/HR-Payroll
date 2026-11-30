@@ -400,6 +400,9 @@ export const WORDS = {
   "exceptions.row": ["{id}: the month is locked or no month is open",
     "{id}: الشهر مقفل أو لا شهر مفتوح"],
   "none": ["None", "لا شيء"],
+  "state.waiting": ["{n} waiting for sign-off", "{n} بانتظار التوقيع"],
+  "state.upToDate": ["Up to date", "محدَّث"],
+  "m.state": ["{n} posting rules", "{n} من قواعد الترحيل"],
   ...MAP_WORDS,
 } as const satisfies Record<string, Pair>;
 

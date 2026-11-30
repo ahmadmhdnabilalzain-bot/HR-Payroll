@@ -25,7 +25,7 @@ export function ItDashboardScreen() {
       figure={{ label: "Checks to look at",
         value: checks === 0 ? "None" : String(checks) }}
       actions={(
-        <button type="button" className={`${b.btn} ${b.primary}`}
+        <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={() => dispatch({ type: "audit-check",
             result: trail.verify(state.auditTampered ? TAMPER_AT
             : null) })}>
