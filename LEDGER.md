@@ -5927,3 +5927,16 @@ days, with several accounts).
   shader-skills, 3dviz-pro-max, open-3d-skills (plugins); marketplace
   mcp-for-blender added. The setup script is .claude-setup/claude-setup.sh
   (packs: core, coding, security, design, motion, 3d, media, tools...).
+
+### 24dj. Built: hiring and workflow batch (30 Nov 2026)
+Branch claude/build-hiring-workflow. Built and unit-tested: CV reader
+and criteria ranking, interview slots with a video-link field, job
+board registry with a Demo board, public career page `#/careers`, pool
+and alumni match, custom workflow builder (expense claims wired, off by
+default), pay benchmarks (CSV bands, compa-ratio, pay-gap check, HR and
+GM only, masked with Hide amounts), time-boxed accountant workspace,
+mail merge with a template library. New e2e specs pass alone on
+desktop and phone where they apply. Golden text regenerated: new
+accountant and benchmarks pages join the walk; headline figures
+unchanged. Remains: native Arabic review of all new strings; other
+request types to wire into the workflow builder.
