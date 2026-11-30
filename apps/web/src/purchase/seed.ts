@@ -1,3 +1,4 @@
+import { SEED_RFQS } from "./seed-rfq";
 import type {
   Invoice,
   Order,
@@ -29,6 +30,8 @@ import type {
  *   entered: PI-0002 matches (4 at the order price), PI-0003 does not
  *   (2 at a higher price, beyond the default tolerance).
  * - PO-0003, Desert Rose: waiting for the department head.
+ * - RFQ-0001 (awarded, PO-0002 stands on it) and RFQ-0002 (open): see
+ *   seed-rfq.ts.
  *
  * Like Payables' seed, this is history from before the ledger's window:
  * `purchasePostings` skips every seeded receipt and bill (`SEEDED`), so
@@ -69,8 +72,9 @@ const line = (id: string, description: string, units: number,
   qtyMilli: units * 1000, unitFils, taxCode: "SR", account, itemId: null });
 
 const order = (o: Pick<Order, "id" | "number" | "supplierId" | "reqId" |
-  "lines" | "state" | "route" | "signs" | "on" | "sentOn">,
-  deliveryDate: string): Order => ({ ...o, version: 1, rfqId: null,
+  "lines" | "state" | "route" | "signs" | "on" | "sentOn"> &
+  { rfqId?: string },
+  deliveryDate: string): Order => ({ rfqId: null, ...o, version: 1,
   costCentre: CENTRE, terms: { payDays: 30, deliveryDate,
     deliverTo: "Head office, operations floor", notes: "" },
   versions: [], by: BUYER, submittedBy: BUYER, closedOn: null,
@@ -85,8 +89,9 @@ export const SEED_ORDERS: readonly Order[] = [
       sign("gm", GM, "2026-09-23")],
     on: "2026-09-21", sentOn: "2026-09-24" }, "2026-10-01"),
   order({ id: "po-s2", number: "PO-0002", supplierId: "sup-s1",
-    reqId: "req-s1", lines: [line("ln-s5", "Laptop docking station", 10,
-      34_000, "6110")], state: "sent", route: ["department-head"],
+    reqId: "req-s1", rfqId: "rfq-s1", lines: [line("ln-s5",
+      "Laptop docking station", 10, 34_000, "6110")], state: "sent",
+    route: ["department-head"],
     signs: [sign("department-head", HEAD, "2026-10-07")],
     on: "2026-10-06", sentOn: "2026-10-08" }, "2026-11-05"),
   order({ id: "po-s3", number: "PO-0003", supplierId: "sup-s3",
@@ -131,9 +136,10 @@ export const SEED_INVOICES: readonly Invoice[] = [
 
 /** Every seeded row's id: these post nothing and wait on no one. */
 export const SEEDED: ReadonlySet<string> = new Set([
-  ...SEED_REQS, ...SEED_ORDERS, ...SEED_RECEIPTS, ...SEED_INVOICES,
+  ...SEED_REQS, ...SEED_RFQS, ...SEED_ORDERS, ...SEED_RECEIPTS,
+  ...SEED_INVOICES,
 ].map((x) => x.id));
 
 /** The counters after the seed: what the next row made is numbered. */
-export const SEED_NEXT = { req: 3, rfq: 1, order: 4, receipt: 3,
-  invoice: 4, line: 8 } as const;
+export const SEED_NEXT = { req: 3, rfq: 3, order: 4, receipt: 3,
+  invoice: 4, line: 10 } as const;

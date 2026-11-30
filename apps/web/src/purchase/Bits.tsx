@@ -72,7 +72,8 @@ export function Status(p: { state: string; word: string }) {
 
 export const crumb = (pur: Pur, key: WordKey, rest: string[]): ReactNode => (
   <p className={s.muted}>
-    <a href={hrefOf("purchase", ...rest)}>{pur.say(key)}</a>
+    <a className={pc.tap} href={hrefOf("purchase", ...rest)}>
+      {pur.say(key)}</a>
   </p>
 );
 

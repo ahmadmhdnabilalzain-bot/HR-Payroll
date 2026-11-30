@@ -17,6 +17,7 @@ import { floorOf, makerOf, touched, type OrderInput, type PoLineInput }
 import { stockPort } from "./ports";
 import type { Pur } from "./usePur";
 import type { WordKey } from "./words";
+import pc from "./purchase.module.css";
 import s from "../payables/payables.module.css";
 
 interface LineText { key: string; id: string; description: string;
@@ -165,8 +166,9 @@ function Form(p: { pur: Pur; base: Order | undefined;
             </select></label>
         </div>
         {lockSup ? <p className={s.muted}>{say("po.form.lockedSupplier")}</p>
-          : <p className={s.muted}><a href={hrefOf("payables", "suppliers",
-            "new")}>{say("po.form.addSupplier")}</a></p>}
+          : <p className={s.muted}><a className={pc.tap}
+            href={hrefOf("payables", "suppliers", "new")}>
+            {say("po.form.addSupplier")}</a></p>}
         <h2 className={s.h2}>{say("po.form.lines")}</h2>
         {lines.map((l, i) => {
           const min = floor[l.id] ?? 0;

@@ -9,6 +9,7 @@ import { Commitments, Performance } from "./Reports";
 import { RfqForm, RfqList, RfqPage } from "./Rfqs";
 import { SettingsPage } from "./SettingsPage";
 import { usePur } from "./usePur";
+import bt from "../ui/button.module.css";
 import s from "../payables/payables.module.css";
 
 /**
@@ -23,7 +24,9 @@ export function PurchaseView(p: ViewProps) {
   const [a, b, c, d] = p.rest;
   if (!pur.allowed) {
     return <Page title={pur.say("na.title")}>
-      <p className={s.muted}>{pur.say("na.body")}</p></Page>;
+      <p className={s.muted}>{pur.say("na.body")}</p>
+      <p><a className={`${bt.btn} ${bt.quiet}`} href="#/home">
+        {pur.say("na.home")}</a></p></Page>;
   }
   if (a === "requisitions") {
     if (b === "new") return <ReqForm pur={pur} id="" />;

@@ -14,8 +14,10 @@ import { matchOf, orderAmounts, rollAll, rollOf } from
 import {
   DEFAULT_ROUTES, PURCHASE_EMPTY, PURCHASE_INITIAL, type PurchaseState,
 } from "../../src/purchase/model";
+import { comparisonOf, rfqOrdered } from "../../src/purchase/rfq-reduce";
 import { postingsBalance, purchasePostings } from
   "../../src/purchase/postings";
+import { SEED_RFQS } from "../../src/purchase/seed-rfq";
 import {
   SEED_INVOICES, SEED_NEXT, SEED_ORDERS, SEED_RECEIPTS, SEED_REQS, SEEDED,
 } from "../../src/purchase/seed";
@@ -41,29 +43,31 @@ describe("the purchase seed", () => {
   it("is the start state, plain data that round-trips as JSON", () => {
     expect(INITIAL.purchase).toBe(P);
     expect(JSON.parse(JSON.stringify(P))).toEqual(P);
-    expect(P.rfqs).toEqual([]);
+    expect(P.rfqs).toEqual([...SEED_RFQS]);
     expect(P.settings).toEqual(PURCHASE_EMPTY.settings);
-    expect(P.next).toEqual({ req: 3, rfq: 1, order: 4, receipt: 3,
-      invoice: 4, line: 8 });
+    expect(P.next).toEqual({ req: 3, rfq: 3, order: 4, receipt: 3,
+      invoice: 4, line: 10 });
     expect(P.next).toEqual(SEED_NEXT);
   });
 
   it("has unique ids and numbers, and counters after them", () => {
-    const rows = [...P.requisitions, ...P.orders, ...P.receipts,
+    const rows = [...P.requisitions, ...P.rfqs, ...P.orders, ...P.receipts,
       ...P.invoices];
     const ids = rows.map((x) => x.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect([...SEEDED].sort()).toEqual([...ids].sort());
     expect(ids.every((x) => /-s\d+$/.test(x))).toBe(true);
     const lines = [...P.requisitions.flatMap((r) => r.lines),
+      ...P.rfqs.flatMap((r) => r.lines),
       ...P.orders.flatMap((o) => o.lines)].map((l) => l.id);
-    expect(lines).toEqual(["ln-s1", "ln-s2", "ln-s3", "ln-s4", "ln-s5",
-      "ln-s6", "ln-s7"]);
+    expect([...lines].sort()).toEqual(["ln-s1", "ln-s2", "ln-s3", "ln-s4",
+      "ln-s5", "ln-s6", "ln-s7", "ln-s8", "ln-s9"]);
     const nums = rows.map((x) => x.number);
     expect(new Set(nums).size).toBe(nums.length);
     const top = (xs: { number: string }[]) =>
       Math.max(...xs.map((x) => Number(x.number.slice(-4))));
     expect(top(P.requisitions)).toBe(P.next.req - 1);
+    expect(top(P.rfqs)).toBe(P.next.rfq - 1);
     expect(top(P.orders)).toBe(P.next.order - 1);
     expect(top(P.receipts)).toBe(P.next.receipt - 1);
     expect(top(P.invoices)).toBe(P.next.invoice - 1);
@@ -136,6 +140,22 @@ describe("the purchase seed", () => {
     expect([Number(a.net), Number(a.vat)]).toEqual([1_200_000, 60_000]);
     expect(pay.bills.find((x) => x.id === "bill-s4")!.state)
       .toBe("booked");
+  });
+
+  it("RFQ-0001 awarded the cheapest quote, which PO-0002 stands on", () => {
+    const r = P.rfqs.find((x) => x.id === "rfq-s1")!;
+    const cmp = comparisonOf(r, AS_OF);
+    expect(r.state).toBe("awarded");
+    expect(r.quotes.map((q) => q.supplierId)).toEqual(r.supplierIds);
+    expect(cmp.recommendedId).toBe(r.awardedTo);
+    const o = ord("po-s2");
+    expect([o.rfqId, o.supplierId, o.reqId]).toEqual(["rfq-s1",
+      r.awardedTo, r.reqId]);
+    const q = r.quotes.find((x) => x.supplierId === r.awardedTo)!;
+    expect(q.prices[r.lines[0]!.id]).toBe(o.lines[0]!.unitFils);
+    expect(rfqOrdered(P, r.id)).toBe(true);
+    expect(P.rfqs.find((x) => x.id === "rfq-s2")!.state).toBe("open");
+    expect(rfqOrdered(P, "rfq-s2")).toBe(false);
   });
 
   it("rolls up received, billed, accrued and open as expected", () => {

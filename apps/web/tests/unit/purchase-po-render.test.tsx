@@ -15,7 +15,7 @@ import { source } from "../helpers/show";
  * Arabic: an order sent in its second version, a draft, and a signed-
  * off requisition to start from. The demo's seed (purchase/seed.ts)
  * holds PO-0001..3 and REQ-0001..2, so the rows made here are PO-0004,
- * PO-0005 and REQ-0003 (order lines from pol-8). Each page has a
+ * PO-0005 and REQ-0003 (order lines from pol-10). Each page has a
  * heading and something to read; with Hide amounts on no figure reads
  * as an amount.
  */
@@ -40,7 +40,7 @@ const SEED: [Role, PurchaseAction][] = [
   ["hr", { type: "pur-po-revise", id: "po-4", reason: "Price change",
     by: ME, on: DAY }],
   ["hr", { type: "pur-po-save", order: order({ id: "po-4", lines: [
-    { id: "pol-8", description: "Laptop", qtyMilli: 3000,
+    { id: "pol-10", description: "Laptop", qtyMilli: 3000,
       unitFils: 145_000, taxCode: "SR", account: "6110", itemId: null }] }),
   by: ME, on: DAY }],
   ...send,

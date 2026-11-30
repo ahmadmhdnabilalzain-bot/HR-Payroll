@@ -25,6 +25,7 @@ const EN_COMMON = {
   "na.title": "Not available",
   "na.body": "Purchase is for HR, the General manager, department heads " +
     "and the finance seats. Your seat does not open it.",
+  "na.home": "Back to Home",
   "act.signOff": "Sign off", "act.decline": "Decline",
   "act.takeBack": "Take back", "act.takeBackDecision":
     "Take back my decision",
@@ -41,6 +42,7 @@ const AR_COMMON: Record<keyof typeof EN_COMMON, string> = {
   "na.title": "غير متاح",
   "na.body": "المشتريات للموارد البشرية والمدير العام ورؤساء الأقسام " +
     "ومقاعد المالية. مقعدك لا يفتحها.",
+  "na.home": "العودة إلى الرئيسية",
   "act.signOff": "وقّع", "act.decline": "ارفض",
   "act.takeBack": "استرجع", "act.takeBackDecision": "استرجع قراري",
 };

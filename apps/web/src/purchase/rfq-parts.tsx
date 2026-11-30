@@ -9,6 +9,7 @@ import { compareExplain } from "./explain-req";
 import type { LineInput } from "./lines-req";
 import type { Fils, Rfq } from "./model";
 import type { Pur } from "./usePur";
+import pc from "./purchase.module.css";
 import s from "../payables/payables.module.css";
 
 /**
@@ -42,7 +43,8 @@ export function SupplierPick(p: { pur: Pur; value: string[];
             <span>{x.name}</span><span />
           </label>);
       })}
-      <p className={s.muted}><a href={hrefOf("payables", "suppliers", "new")}>
+      <p className={s.muted}><a className={pc.tap}
+        href={hrefOf("payables", "suppliers", "new")}>
         {say("rfq.addSupplier")}</a></p>
     </fieldset>
   );
