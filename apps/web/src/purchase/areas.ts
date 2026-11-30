@@ -6,7 +6,8 @@ import { waitingCount } from "./work";
 const ROLES = ["hr", "gm", "manager"] as const;
 const at = (...rest: string[]) => ({ section: "purchase" as const, rest });
 const count = (c: NavCtx): number | null => {
-  const n = waitingCount(c.state, meOf(c.data, c.state));
+  const n = waitingCount(c.state, meOf(c.data, c.state),
+    c.data.payCalendar().asOf);
   return n === 0 ? null : n;
 };
 

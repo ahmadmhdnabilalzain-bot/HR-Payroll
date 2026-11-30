@@ -74,8 +74,9 @@ export function waitingFor(s: DemoState, me: string,
   };
 }
 
-export const waitingCount = (s: DemoState, me: string): number => {
-  const x = waitingFor(s, me);
+export const waitingCount = (s: DemoState, me: string,
+  today?: string): number => {
+  const x = waitingFor(s, me, today);
   return x.reqs.length + x.orders.length + x.due.length + x.bills.length;
 };
 

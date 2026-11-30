@@ -31,7 +31,7 @@ export function Performance(p: { pur: Pur }) {
     } catch {
       return null;
     }
-  }, [c.p, c.pay, c.today, c.lang]); // eslint-disable-line
+  }, [c.p, c.pay, c.today, c.lang]);
   const title = c.say("rep.perf.title");
   if (base === null) {
     return <Page title={title}><Tabs at="performance" say={c.say} />

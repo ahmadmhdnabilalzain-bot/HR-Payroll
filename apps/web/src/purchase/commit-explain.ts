@@ -53,9 +53,10 @@ function base(c: RepCtx, f: Figure, id: string, subject: string,
       fils: money(value) } },
     inputs,
     rules: [{ text: c.say(K(f, "rule")), status: "convention",
-      statusLabel: null, citation: null }],
-    steps: [...steps, { text: c.say("rep.x.total"), op: "total",
-      value: { kind: "money", fils: money(value) } }],
+      statusLabel: null, citation: c.say("rep.x.cite") }],
+    steps: steps.length === 0 ? [{ text: c.say("rep.x.nothing") }]
+      : [...steps, { text: c.say("rep.x.total"), op: "total",
+        value: { kind: "money", fils: money(value) } }],
     notComputed: [c.say("rep.x.net")],
     scope: c.say("rep.x.scope", { date: c.day(c.today) }),
   };

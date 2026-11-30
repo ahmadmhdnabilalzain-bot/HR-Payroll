@@ -29,8 +29,8 @@ export function Commitments(p: { pur: Pur }) {
     } catch {
       return null;
     }
-    // The slice, Payables and the day are all the builders read.
-  }, [c.p, c.pay, c.today, c.lang]); // eslint-disable-line
+    // The slice, Payables, the day and the language: all it reads.
+  }, [c.p, c.pay, c.today, c.lang]);
   if (built === null) {
     return <Page title={c.say("rep.commit.title")}>
       <Tabs at="commitments" say={c.say} />

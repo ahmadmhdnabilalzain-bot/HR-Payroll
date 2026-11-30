@@ -66,6 +66,8 @@ export const EN_REP = {
   "rep.noOrderNone": "Every signed-off requisition has an order.",
   "rep.x.all": "All orders shown",
   "rep.x.total": "Total",
+  "rep.x.nothing": "Nothing is counted here yet.",
+  "rep.x.cite": "Our own working, from the purchase records here",
   "rep.x.net": "VAT is not part of these figures: they are net, at the " +
     "order's own prices.",
   "rep.x.scope": "Purchase records as of {date}",
@@ -104,7 +106,7 @@ export const EN_REP = {
     "A date the supplier did not control still counts as a date here.",
   "rep.px.orders": "Orders",
   "rep.px.ordersRule": "Every order raised for this supplier, drafts " +
-    "aside.",
+    "and cancelled orders aside.",
   "rep.px.onTime": "Delivered by the promised date",
   "rep.px.onTimeRule": "For each order with goods in (or past its " +
     "promised date with nothing in), the day it was all in (or the " +
@@ -248,6 +250,8 @@ export const AR_REP: Record<keyof typeof EN_REP, string> = {
   "rep.noOrderNone": "لكل طلب شراء موقَّع أمر.",
   "rep.x.all": "كل الأوامر المعروضة",
   "rep.x.total": "الإجمالي",
+  "rep.x.nothing": "لا شيء محسوب هنا بعد.",
+  "rep.x.cite": "حسابنا نحن، من سجلات المشتريات هنا",
   "rep.x.net": "ضريبة القيمة المضافة ليست من هذه الأرقام: هي صافية " +
     "بأسعار الأمر نفسه.",
   "rep.x.scope": "سجلات المشتريات حتى {date}",
@@ -283,7 +287,8 @@ export const AR_REP: Record<keyof typeof EN_REP, string> = {
   "rep.perf.honest": "محسوب من سجلات هذا العرض التجريبي فقط. التاريخ " +
     "الذي لم يتحكم فيه المورّد يُحسب هنا تاريخًا أيضًا.",
   "rep.px.orders": "الأوامر",
-  "rep.px.ordersRule": "كل أمر صدر لهذا المورّد، عدا المسودات.",
+  "rep.px.ordersRule": "كل أمر صدر لهذا المورّد، عدا المسودات والأوامر " +
+    "الملغاة.",
   "rep.px.onTime": "سُلّم بحلول الموعد",
   "rep.px.onTimeRule": "لكل أمر وصلت بضائعه (أو تجاوز موعده دون وصول " +
     "شيء)، يوم اكتمال الوصول (أو آخر إيصال) مقابل الموعد. في الموعد " +

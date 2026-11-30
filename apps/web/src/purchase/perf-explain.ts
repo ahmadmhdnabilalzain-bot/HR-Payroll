@@ -45,13 +45,16 @@ function steps(c: RepCtx, r: PerfRow, f: PerfFigure): ExplainStep[] {
       op: "add", value: money_(f === "spend" ? x.billed : x.diff) }));
     const total = r.prices.reduce((a, x) =>
       a + (f === "spend" ? x.billed : x.diff), 0);
-    return [...lines, { text: c.say("rep.x.total"), op: "total",
-      value: money_(total) }];
+    return lines.length === 0 ? [] : [...lines, { text: c.say("rep.x.total"),
+      op: "total", value: money_(total) }];
   }
   const list = f === "open" ? r.open : r.orders;
   return list.map((o) => ({ text: c.say("rep.px.orderLine", {
     number: o.number, date: c.day(o.terms.deliveryDate) }) }));
 }
+
+const orNothing = (c: RepCtx, xs: ExplainStep[]): ExplainStep[] =>
+  xs.length === 0 ? [{ text: c.say("rep.x.nothing") }] : xs;
 
 function result(c: RepCtx, r: PerfRow, f: PerfFigure)
   : Explanation["result"]["value"] {
@@ -80,8 +83,8 @@ export function explainPerf(c: RepCtx, r: PerfRow, f: PerfFigure)
       kind: "text", text: c.day(o.terms.deliveryDate) },
     from: c.say("rep.x.fromOrder") })),
     rules: [{ text: c.say(R[f]), status: "convention", statusLabel: null,
-      citation: null }],
-    steps: steps(c, r, f),
+      citation: c.say("rep.x.cite") }],
+    steps: orNothing(c, steps(c, r, f)),
     notComputed: [c.say("rep.px.neutral")],
     scope: c.say("rep.x.scope", { date: c.day(c.today) }),
   };

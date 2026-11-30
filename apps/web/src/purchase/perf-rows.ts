@@ -112,7 +112,8 @@ export const deliveryIn = (c: RepCtx, d: DeliveryRow): DeliveryIn =>
 export const priceIn = (x: PriceRow): PriceIn => ({ orderUnit: x.orderUnit,
   billedUnit: x.billedUnit, billedMilli: x.billedMilli });
 
-/** One row per supplier with an order (drafts aside), sorted. */
+/** One row per supplier with an order (drafts and cancelled orders
+ * aside), sorted. */
 export function perfRows(c: RepCtx, sort: PerfSort = "name"): PerfRow[] {
   const sups = c.pay?.suppliers ?? [];
   const known = new Set(sups.map((x) => x.id));
@@ -120,7 +121,7 @@ export function perfRows(c: RepCtx, sort: PerfSort = "name"): PerfRow[] {
   const rows: PerfRow[] = [];
   for (const id of ids) {
     const orders = c.p.orders.filter((o) => o.supplierId === id &&
-      o.state !== "draft");
+      o.state !== "draft" && o.state !== "cancelled");
     if (orders.length === 0) continue;
     const deliveries = deliveriesOf(c, orders);
     const prices = pricesOf(c, orders);
