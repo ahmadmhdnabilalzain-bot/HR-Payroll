@@ -44,26 +44,46 @@ export function notMeasured(want, st) {
   return null;
 }
 
+/** A touch tap that gives up fast; says what covered the target. */
+async function tap(loc) {
+  try {
+    await loc.tap({ timeout: 2500 });
+    return { ok: true, note: "" };
+  } catch (e) {
+    const m = /<[^\n]*> intercepts pointer events/.exec(e.message);
+    return { ok: false, note: m === null ? "tap failed"
+      : `tap blocked: ${m[0].slice(0, 110)}` };
+  }
+}
+
+const dialog = (page) => page.locator("[role=dialog]").first()
+  .waitFor({ timeout: 2000 }).catch(() => undefined);
+
+/** Opens the palette or the person menu the way a finger would. */
 async function open(page, how) {
   if (how === "palette") {
     const btn = page.getByRole("button", { name: /search/i }).first();
+    let note = "";
     if (await btn.isVisible().catch(() => false)) {
-      await btn.tap().catch(() => btn.click());
-      await page.locator("[role=dialog]").first()
-        .waitFor({ timeout: 2000 }).catch(() => undefined);
-      return "touch";
+      const t = await tap(btn);
+      note = t.note;
+      if (t.ok) {
+        await dialog(page);
+        return { how: "touch", note };
+      }
     }
     await page.keyboard.press("Control+k");
-    await page.locator("[role=dialog]").first()
-      .waitFor({ timeout: 2000 }).catch(() => undefined);
-    return "keyboard";
+    await dialog(page);
+    return { how: "keyboard", note };
   }
   const who = page.getByRole("button", { name: /Signed in as/ }).first();
-  if (!(await who.isVisible().catch(() => false))) return "none";
-  await who.tap().catch(() => who.click());
+  if (!(await who.isVisible().catch(() => false))) {
+    return { how: "none", note: "" };
+  }
+  const t = await tap(who);
   await page.getByRole("menuitemradio").first()
     .waitFor({ timeout: 2000 }).catch(() => undefined);
-  return "touch";
+  return { how: t.ok ? "touch" : "blocked", note: t.note };
 }
 
 async function walkRole(ctx, ctxInfo, role, base, shots, log, only) {
@@ -89,14 +109,15 @@ async function walkRole(ctx, ctxInfo, role, base, shots, log, only) {
     await page.locator("main h1, h1, [role=alert]").first()
       .waitFor({ timeout: 6000 }).catch(() => undefined);
     await settle(page);
-    let opened = "";
+    let opened = { how: "", note: "" };
     if (route.how !== undefined) opened = await open(page, route.how);
     if (route.how !== undefined) await settle(page);
     const m = await page.evaluate(probe, { ...LIMITS,
       covered: route.how === undefined });
     const skip = notMeasured(hash, m.state);
     const rec = { device: device.name, orientation, lang, role,
-      route: route.id, hash, opened, errors: [...errors],
+      route: route.id, hash, opened: opened.how, openNote: opened.note,
+      errors: [...errors],
       status: skip === null ? "ok" : "n/a", reason: skip, m };
     const dir = join(shots, configName(device, orientation, lang));
     mkdirSync(dir, { recursive: true });
