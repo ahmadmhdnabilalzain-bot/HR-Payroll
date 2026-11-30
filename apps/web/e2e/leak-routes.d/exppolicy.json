@@ -37,5 +37,11 @@
  ],
  "auditor_readonly": [
   "#/exppolicy/mine"
+ ],
+ "sales_manager": [
+  "#/exppolicy/mine"
+ ],
+ "sales_rep": [
+  "#/exppolicy/mine"
  ]
 }

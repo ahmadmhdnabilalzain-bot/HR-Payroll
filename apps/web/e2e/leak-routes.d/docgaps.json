@@ -39,5 +39,11 @@
  ],
  "auditor_readonly": [
   "#/docgaps/mine"
+ ],
+ "sales_manager": [
+  "#/docgaps/mine"
+ ],
+ "sales_rep": [
+  "#/docgaps/mine"
  ]
 }

@@ -43,5 +43,11 @@
  ],
  "auditor_readonly": [
   "#/pterms/person/emp-017"
+ ],
+ "sales_manager": [
+  "#/pterms/person/emp-017"
+ ],
+ "sales_rep": [
+  "#/pterms/person/emp-017"
  ]
 }

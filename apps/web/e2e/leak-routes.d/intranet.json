@@ -70,5 +70,15 @@
   "#/intranet",
   "#/intranet/pages",
   "#/intranet/directory"
+ ],
+ "sales_manager": [
+  "#/intranet",
+  "#/intranet/pages",
+  "#/intranet/directory"
+ ],
+ "sales_rep": [
+  "#/intranet",
+  "#/intranet/pages",
+  "#/intranet/directory"
  ]
 }

@@ -44,5 +44,11 @@
  ],
  "auditor_readonly": [
   "#/partleave/mine"
+ ],
+ "sales_manager": [
+  "#/partleave/mine"
+ ],
+ "sales_rep": [
+  "#/partleave/mine"
  ]
 }

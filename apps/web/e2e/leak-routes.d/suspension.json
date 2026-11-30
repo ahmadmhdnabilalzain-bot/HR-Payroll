@@ -39,5 +39,11 @@
  ],
  "auditor_readonly": [
   "#/suspension/person/emp-017"
+ ],
+ "sales_manager": [
+  "#/suspension/person/emp-017"
+ ],
+ "sales_rep": [
+  "#/suspension/person/emp-017"
  ]
 }

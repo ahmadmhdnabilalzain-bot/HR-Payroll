@@ -47,5 +47,11 @@
  ],
  "auditor_readonly": [
   "#/airticket/my"
+ ],
+ "sales_manager": [
+  "#/airticket/my"
+ ],
+ "sales_rep": [
+  "#/airticket/my"
  ]
 }

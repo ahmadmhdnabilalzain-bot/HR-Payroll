@@ -142,7 +142,8 @@ const ADDED = {
     ...FEED_AREAS,
     "me.resign",
     ...PURCHASE_AREAS,
-    ...FLOW_AREAS, ...GEX_AREAS, ...BOOKS_AREAS, ...CONN_AREAS, ...INSIGHTS_AREAS,
+    ...FLOW_AREAS, ...GEX_AREAS, ...BOOKS_AREAS, ...CONN_AREAS,
+    ...INSIGHTS_AREAS,
     ...REQ_AREAS, ...MSG_AREAS, ...MON_AREAS, "time.warnings",
     "me.warnings",
     // The leaver's own settlement page (24cl).
@@ -457,7 +458,7 @@ const ADDED = {
     "netSeq", "ptPolicy", "ptChanges", "ptCategories", "ptAssign",
     "diBatches", "diSeq", "diRuns", "diRunSeq", "diSettings",
     "tmpAgencies", "tmpWorkers", "tmpPlaces", "tmpSheets", "tmpInvoices"],
-  slices: 77,
+  slices: 78,
 };
 
 /**

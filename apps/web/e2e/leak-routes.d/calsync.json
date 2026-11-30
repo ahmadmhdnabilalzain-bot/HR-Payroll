@@ -39,5 +39,11 @@
  ],
  "auditor_readonly": [
   "#/calsync/mine"
+ ],
+ "sales_manager": [
+  "#/calsync/mine"
+ ],
+ "sales_rep": [
+  "#/calsync/mine"
  ]
 }
