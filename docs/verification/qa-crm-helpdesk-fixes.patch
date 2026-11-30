@@ -1,0 +1,47 @@
+diff --git a/apps/web/src/helpdesk/seed.ts b/apps/web/src/helpdesk/seed.ts
+index 23397fd5..2f7ffac8 100644
+--- a/apps/web/src/helpdesk/seed.ts
++++ b/apps/web/src/helpdesk/seed.ts
+@@ -200,6 +200,11 @@ export const SEED_TICKETS: readonly Ticket[] = [
+     status: "open", priority: "normal", assignee: "emp-017",
+     employeeId: "emp-014", category: "Access", requesterName: "Khalid Demo",
+     firstResponseAt: at(D1, 12, 0), routedBy: "word:access|default" }),
++  ticket({ n: 18, subject: "Second monitor for my desk", kind: "staff",
++    channel: "staff", body: "Please fit a second monitor at my desk in " +
++      "Payments.", queueId: "q-s3", at: at(D0, 9, 0), status: "new",
++    priority: "low", employeeId: "emp-017", category: "Hardware",
++    requesterName: "Jose Demo", routedBy: "word:monitor|default" }),
+ ];
+ 
+ const message = (t: number, kind: MessageKind, by: string, when: number,
+diff --git a/apps/web/tests/unit/helpdesk-tickets-render.test.tsx b/apps/web/tests/unit/helpdesk-tickets-render.test.tsx
+index f8248f6b..9ef88194 100644
+--- a/apps/web/tests/unit/helpdesk-tickets-render.test.tsx
++++ b/apps/web/tests/unit/helpdesk-tickets-render.test.tsx
+@@ -89,7 +89,7 @@ describe("the ticket list", () => {
+       const { container } = show("hr", "en", (d) => <TicketList desk={d} />);
+       await screen.findByRole("heading", { level: 1, name: "Tickets" });
+       const got = refs(container);
+-      expect(got.length).toBe(17);
++      expect(got.length).toBe(18);
+       expect(got).toEqual(sortTickets(last!, last!.w.tickets)
+         .map((t) => t.ref));
+       expect(last!.clocks(sortTickets(last!, last!.w.tickets)[0]!).badge)
+@@ -107,7 +107,7 @@ describe("the ticket list", () => {
+       await screen.findByRole("heading", { level: 1 });
+       fireEvent.click(btn("IT help"));
+       expect(refs(container).sort()).toEqual(["HD-0009", "HD-0010",
+-        "HD-0013", "HD-0017"]);
++        "HD-0013", "HD-0017", "HD-0018"]);
+       fireEvent.click(btn("All"));
+       fireEvent.change(screen.getByLabelText(/^Status/),
+         { target: { value: "closed" } });
+@@ -147,7 +147,7 @@ describe("the ticket list", () => {
+     const { container } = show("it", "en", (d) => <TicketList desk={d} />);
+     await screen.findByRole("heading", { level: 1 });
+     const got = refs(container);
+-    expect(got.length).toBe(6);
++    expect(got.length).toBe(7);
+     expect(got.includes("HD-0001")).toBe(false);
+     expect(screen.queryByRole("button", { name: "Customer service" }))
+       .toBeNull();
