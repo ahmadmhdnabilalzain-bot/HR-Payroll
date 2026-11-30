@@ -190,7 +190,7 @@ test("an employee's receipt fills the claim form; sending is the usual chain",
     await waiting(page);
   });
 
-test("a PRO invoice becomes a quote on the case, for HR to sign off",
+test("a PRO invoice waits for both acceptances before it is a quote",
   async ({ page }, info) => {
     test.skip(info.project.name === "phone", "role menu is an avatar");
     await page.goto("/#/people/papers/expiring");
@@ -203,11 +203,10 @@ test("a PRO invoice becomes a quote on the case, for HR to sign off",
     await go(page, "#/people/papers/pro/pc-1");
     await page.getByLabel("Try a sample").selectOption("pro-fees");
     await expect(page.getByLabel("Invoice number")).toHaveValue("HG-26-1187");
-    await expect(page.getByLabel("PRO case")).not.toHaveValue("");
+    await page.getByLabel("PRO case").selectOption("pc-1");
     await page.getByRole("button", { name: "Prepare draft" }).click();
-    await expect(page.getByText(/waiting for a decision|Review the quotation/i)
-      .first()).toBeVisible();
-    await waiting(page);
+    await expect(page.getByText(/An invoice comes after both acceptances/))
+      .toBeVisible();
   });
 
 test("the review screen has no accessibility violations",

@@ -29,8 +29,9 @@ function Seed(p: { role: Role; hide: boolean; children(token: string,
   id: string): ReactNode }) {
   const { data, state, dispatch } = useDemo();
   const row = expiryFeed(data, state).find((r) =>
-    r.kind === "residence-visa" && r.bucket !== "later")!;
-  const c = state.proCases[0];
+    r.kind === "residence-visa" && r.bucket !== "later" &&
+    !state.proCases.some((x) => x.rowId === r.id))!;
+  const c = state.proCases.find((x) => x.id === "pc-1");
   useEffect(() => {
     dispatch({ type: "role", role: "hr" });
     const seq = 1;

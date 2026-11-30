@@ -129,7 +129,8 @@ test("the share can be undone from the sheet", async ({ page }) => {
   await expect(sheet.getByRole("button", { name: "Send to PRO" }))
     .toBeVisible();
   await page.goto("/#/people/papers/pro");
-  await expect(page.getByText(/Nothing is with the PRO/)).toBeVisible();
+  await expect(page.getByText("PRO-2026-0001")).toHaveCount(0);
+  await expect(page.getByText("PRO-2026-0101").first()).toBeVisible();
 });
 
 test.describe("the link without a sign-in", () => {
