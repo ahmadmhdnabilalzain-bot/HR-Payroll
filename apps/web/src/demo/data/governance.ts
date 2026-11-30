@@ -69,6 +69,7 @@ export {
   suggestSections,
   tenantKindFrom,
   usesWps,
+  wpsUnconfirmed,
 } from "@payroll/demo-data";
 
 /** Governance data. Imported by adapter.ts; the screens take the rules

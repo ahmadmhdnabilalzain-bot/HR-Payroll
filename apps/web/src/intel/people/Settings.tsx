@@ -81,6 +81,7 @@ function Fields(p: { st: IntelSettings }) {
   const { st } = p;
   const [ref, setRef] = useState(st.securityReviewRef);
   const [imp, setImp] = useState(st.impactRef);
+  const [esg, setEsg] = useState(st.esgSourcesRef);
   return (
     <div className={s.card}>
       <h2 className={s.cardTitle}>Settings these modules add</h2>
@@ -117,6 +118,13 @@ function Fields(p: { st: IntelSettings }) {
             onChange={(e) => setImp(e.target.value)}
             onBlur={() => i.do({ type: "setting",
               patch: { impactRef: imp } })} /></label>
+        {st.profile !== "demo" && (
+          <label className={s.field}>Emission and distance sources (ESG
+            report)
+            <input className={s.input} value={esg}
+              onChange={(e) => setEsg(e.target.value)}
+              onBlur={() => i.do({ type: "setting",
+                patch: { esgSourcesRef: esg } })} /></label>)}
         <label className={s.field}>Data room link lifetime (hours)
           <input className={s.input} type="number" min={1}
             value={st.linkHours} onChange={(e) => i.do({ type: "setting",

@@ -54,7 +54,7 @@ const LEAVE: Record<string, RuleParam> = {
   leaveUnpaidNeedsEmployer: param(true, o, "DL33_ART33"),
   // 34: no wage for absence after leave "without a legitimate
   // reason". Unauthorised absence otherwise is unpaid by convention.
-  leaveUnauthorisedUnpaid: param(true, c, "DL33_ART34"),
+  leaveUnauthorisedUnpaid: param(true, c, "ENGINE_CONVENTION"),
 };
 
 /** Hajj leave: not found in the Decree-Law text; company policy only. */

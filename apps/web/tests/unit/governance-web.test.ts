@@ -143,8 +143,9 @@ describe("an off module leaves no link", () => {
     setTenantForTests("demo", "sme");
     expect(ids("hr")).toContain("intel.passport");
   });
-  it("a real bank has neither passport nor binder", () => {
+  it("a real bank has no passport, binder or payroll checks (G01)", () => {
     setTenantForTests("real", "bank");
+    expect(ids("hr")).not.toContain("intel.fraud");
     expect(ids("hr")).not.toContain("intel.passport");
     expect(ids("hr")).not.toContain("intel.binder");
     expect(ids("hr")).toContain("intel.stepup");

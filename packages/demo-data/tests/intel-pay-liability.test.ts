@@ -131,7 +131,8 @@ describe("liability ticker ties to the engine", () => {
   });
 
   it("source status is read from the pack", () => {
-    expect(tickerFigureStatus("gratuity")).toBe("secondary");
+    // The day rate is our working rule now (convention), the weakest.
+    expect(tickerFigureStatus("gratuity")).toBe("convention");
     expect(tickerFigureStatus("leave")).toBe("convention");
     expect(tickerSourceStatuses().find((s) => s.key === "leavePayDivisor")!
       .status).toBe("convention");

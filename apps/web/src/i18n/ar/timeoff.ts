@@ -111,5 +111,5 @@ export const timeoff: ArOf<typeof en> = {
   errMax: "{type} لا تتجاوز {days} في المرة الواحدة.",
   errService: "{type} متاحة بعد {years} سنوات في الشركة.",
   errProof: "أضف الملف أولًا: {proof}.",
-  shortNotice: "أقل من {days} أيام إشعار: قد يوافق مديرك عليها رغم ذلك.",
+  shortNotice: "أقل من {days} أيام إشعار: قد يحجزها مديرك رغم ذلك.",
 };

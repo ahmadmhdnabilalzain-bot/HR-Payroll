@@ -44,7 +44,7 @@ export const DEMO_LABELS_AR: Record<DemoLabelKey, string> = {
   "reason.family": "زيارة عائلية", "reason.rest": "راحة",
   "reason.travel": "سفر", "reason.medical": "موعد طبي",
   "reason.personal": "شؤون شخصية",
-  "status.approved": "معتمد", "status.pending": "قيد الانتظار",
+  "status.approved": "تم التوقيع", "status.pending": "قيد الانتظار",
   "status.rejected": "مرفوض",
   "status.awaiting-approval": "بانتظار التوقيع",
   "case.probation": "موظف جديد تحت التجربة",

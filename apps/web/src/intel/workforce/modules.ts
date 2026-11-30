@@ -41,8 +41,9 @@ export const WORKFORCE_MODULES: readonly ModuleDef[] = [
       "intel.emiratisation.permitFee"],
     defaults: { demo: true, real: true },
     profiles: ["bank", "insurer", "sme"], areas: ["intel.emiratisation"],
-    gate: "Targets as read (CBUAE release 22 April 2026); no fine " +
-      "(register L08); class and fee tables entered by a person.",
+    gate: "Targets as read (CBUAE release 22 April 2026); the fine is a " +
+      "planning estimate from a secondary figure, never an amount owed " +
+      "(register SP04); class and fee tables entered by a person.",
     risk: "A sector target is not a quota for one company; the counting " +
       "rule is the client's to confirm." },
   { id: "intel.org-merge", title: "Structure sandbox",

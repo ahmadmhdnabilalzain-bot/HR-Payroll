@@ -5,7 +5,7 @@ import { employeeById, payslipByEmployee } from "./selectors";
 import type { DemoCompany } from "./types";
 import { departmentText, jobTitleText } from "./wp3";
 import { sha256Hex } from "./wp7";
-import { SalaryFile, salaryFile } from "./workforce";
+import { SalaryFile, salaryFile, theEmployer } from "./workforce";
 
 /**
  * Idea 4 (spec 4): the evidence binder. Pure: the web side gathers what
@@ -43,6 +43,8 @@ export interface BinderInput {
   employeeId: string;
   /** Whether this tenant uses WPS (never for a bank). */
   usesWps: boolean;
+  /** The route is not confirmed (an insurer, register SP01). */
+  wpsUnconfirmed?: boolean;
   acks: readonly { title: string; version: string;
     on: string | null }[];
   trail: readonly { when: string; who: string; summary: string }[];
@@ -104,8 +106,12 @@ export function buildBinder(c: DemoCompany, input: BinderInput,
     ["Net pay", formatAed(slip.payslip.net)]];
   sections.push({ id: "pay", pay: true,
     title: input.usesWps ? `Payslip and ${salaryFile()} entry` : "Payslip",
-    paragraphs: slip === null ? ["No payslip is on file for this month."]
-      : [], ...(rows.length === 0 ? {} : { table: { columns: ["Line",
+    paragraphs: [...(slip === null
+      ? ["No payslip is on file for this month."] : []),
+    ...(input.usesWps && input.wpsUnconfirmed === true
+      ? [`Whether the ${salaryFile()} route applies to ` +
+        `${theEmployer()} is not confirmed; ${theEmployer()} decides.`]
+      : [])], ...(rows.length === 0 ? {} : { table: { columns: ["Line",
       "Amount"], rows: [...rows, ...(input.usesWps && slip !== null ? [
         [`${SalaryFile()}`, slip.sif.included ? "Included in the file"
           : `Held: ${slip.sif.reason}`],

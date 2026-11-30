@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { approvalOf, M_PHONE, postHook, waWorld } from "./helpers/wa-world";
 
-const PROMPT = "Reply with the reason for rejecting (3 to 500 characters) " +
+const PROMPT = "Reply with the reason for declining (3 to 500 characters) " +
   "within 10 minutes, or open the app.";
 const text = (id: string, body: string) =>
   [{ id, from: M_PHONE, text: body }];
@@ -22,7 +22,7 @@ describe("reject from WhatsApp needs a typed reason", () => {
     expect(v.steps[0]).toMatchObject({ note: "missing receipt",
       decidedBy: w.s.manager.userId });
     expect(w.replies().at(-1)).toBe(
-      "Rejected. Your reason was saved with the decision.");
+      "Declined. Your reason was saved with the decision.");
   });
 
   it("reject_window_expires", async () => {

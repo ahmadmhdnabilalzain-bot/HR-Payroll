@@ -34,6 +34,9 @@ const UAE = "https://u.ae/en/information-and-services/jobs/" +
 
 const official = (value: ParamValue, url: string, note: string)
   : RuleParam => ({ value, status: "official", source: { url, note } });
+/** A press release or a government summary page: not the legal text. */
+const secondary = (value: ParamValue, url: string, note: string)
+  : RuleParam => ({ value, status: "secondary", source: { url, note } });
 const convention = (value: ParamValue, note: string): RuleParam =>
   ({ value, status: "convention",
     source: { url: "docs/specs/2026-11-29-intel-workforce.md", note } });

@@ -101,8 +101,9 @@ export function tickerFigureStatus(kind: "gratuity" | "leave"): Sourced {
   const s = tickerSourceStatuses();
   const of = (k: string): string => s.find((x) => x.key === k)!.status;
   if (kind === "leave") return of("leavePayDivisor") as Sourced;
-  return (of("dailyWageDivisor") === "secondary" ||
-    of("partYearProRata") === "secondary") ? "secondary" : "official";
+  const used = [of("dailyWageDivisor"), of("partYearProRata")];
+  if (used.includes("convention")) return "convention";
+  return used.includes("secondary") ? "secondary" : "official";
 }
 
 const year = (iso: string): number => parseIsoDate(iso).y;

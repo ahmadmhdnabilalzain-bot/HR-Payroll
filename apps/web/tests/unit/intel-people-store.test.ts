@@ -160,6 +160,20 @@ describe("the slice's rules", () => {
     expect(s.settings.flags.whistle).toBe(true);
   });
 
+  it("a real tenant cannot switch on the ESG report until the sources " +
+    "are entered (P08)", () => {
+    let s = run(initialState(), { type: "profile", profile: "sme" });
+    expect(s.settings.flags.esg).toBe(false);
+    expect(refusalFor("esg", s.settings)).toMatch(/emission and distance/);
+    s = run(s, { type: "flag", id: "esg", on: true });
+    expect(s.settings.flags.esg).toBe(false);
+    s = run(s, { type: "setting", patch: { esgSourcesRef: "ESG-1" } },
+      { type: "flag", id: "esg", on: true });
+    expect(s.settings.flags.esg).toBe(true);
+    // The demo tenant is never held back.
+    expect(refusalFor("esg", initialState().settings)).toBeNull();
+  });
+
   it("knowledge cannot be switched on without consent line and retention",
     () => {
       let s = run(initialState(), { type: "profile", profile: "bank" },

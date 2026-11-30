@@ -8,27 +8,30 @@ import { z } from "zod";
 export const CHANNEL_APPROVABLE_SUBJECTS = ["expense-claim"] as const;
 
 /**
- * Body as `approval-pending`, with quick-reply buttons "Approve" and
- * "Reject". The Arabic template is a draft (NEEDS NATIVE REVIEW) and
- * unused while unreviewed.
+ * Body as `approval-pending`, with quick-reply buttons "Sign off" and
+ * "Decline" (the labels are set on the Meta template; the buttons
+ * carry signed codes `a` and `r`, which stay as they are so a message
+ * already sent still works). The Arabic template is a draft (NEEDS
+ * NATIVE REVIEW) and unused while unreviewed.
  */
 export const WHATSAPP_ACTION_TEMPLATE = "approval_pending_actions_v1";
 
 /** Replies to the approver. Arabic: drafts, NEEDS NATIVE REVIEW. */
 export const REPLY_TEXTS = {
-  approved: { en: "Approved. Thank you.", ar: "تمت الموافقة. شكرًا لك." },
-  reasonPrompt: { en: "Reply with the reason for rejecting (3 to 500 " +
+  // Keys are stored codes; the words are sign off and decline.
+  approved: { en: "Signed off. Thank you.", ar: "تم التوقيع. شكرًا لك." },
+  reasonPrompt: { en: "Reply with the reason for declining (3 to 500 " +
     "characters) within 10 minutes, or open the app.",
   ar: "أرسل سبب الرفض (من 3 إلى 500 حرف) خلال 10 دقائق، أو افتح التطبيق." },
-  rejected: { en: "Rejected. Your reason was saved with the decision.",
+  rejected: { en: "Declined. Your reason was saved with the decision.",
     ar: "تم الرفض. حُفظ السبب مع القرار." },
   stale: { en: "This request has changed or was already decided. Open " +
     "the app to see it.",
   ar: "تغيّر هذا الطلب أو تم البت فيه. افتح التطبيق لرؤيته." },
   refused: { en: "This decision cannot be made from WhatsApp. Open the " +
     "app.", ar: "لا يمكن اتخاذ هذا القرار عبر واتساب. افتح التطبيق." },
-  ambiguous: { en: "More than one rejection was waiting for a reason, " +
-    "so none was recorded. Tap Reject again on the request you mean.",
+  ambiguous: { en: "More than one decline was waiting for a reason, " +
+    "so none was recorded. Tap Decline again on the request you mean.",
   ar: "كان أكثر من رفض بانتظار السبب، فلم يُسجَّل أي منها. اضغط رفض مجددًا " +
     "على الطلب المقصود." },
   stopped: { en: "You will get no more WhatsApp messages from this " +

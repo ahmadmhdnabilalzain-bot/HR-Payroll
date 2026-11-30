@@ -119,7 +119,7 @@ export const payrun: ArOf<typeof en> = {
   approval: "التوقيع",
   preparedWhen: "{date} الساعة {time}",
   recordedWhen: "{date} الساعة {time}",
-  whatYouApprove: "ما الذي يُعتمد",
+  whatYouApprove: "ما الذي يشمله التوقيع",
   netTo: n("صافي الرواتب لـ {count} موظف"),
   fileTo: "{SalaryFile}، {count} موظف",
   approveBtn: "التوقيع على الرواتب",
@@ -153,8 +153,9 @@ export const payrun: ArOf<typeof en> = {
   fileHeadline: "ملف رواتب لـ {count} موظف، {amount}، إلى {bank}، " +
     "بتاريخ {date}",
   draft: "مسودة: يصبح الملف نهائيًا بعد توقيع المدير العام.",
-  ready: "جاهز للرفع إلى {bank}.",
-  readyWps: "جاهز للرفع إلى {bank}.",
+  ready: "جاهز للرفع إلى {bank}. لم يتم تأكيده باختبار لدى البنك.",
+  readyWps: "جاهز للرفع إلى {bank}. لم يتم تأكيده من وزارة الموارد " +
+    "البشرية والتوطين أو باختبار لدى البنك.",
   download: "تنزيل {salaryFile}",
   summaryPdf: "تنزيل الملخص بصيغة PDF",
   summaryTitle: "الملف باختصار",

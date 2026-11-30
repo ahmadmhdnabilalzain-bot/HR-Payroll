@@ -159,7 +159,7 @@ export const errors: ArOf<typeof en> = {
   SCORECARD_EXISTS: "أرسلت بطاقة تقييم لهذا من قبل.",
   APPLICATION_NOT_AT_OFFER: "انقل الطلب إلى مرحلة العرض أولاً.",
   OFFER_EXISTS: "لهذا الطلب عرض قائم.",
-  OFFER_NOT_APPROVED: "لم يُعتمد العرض بعد.",
+  OFFER_NOT_APPROVED: "لم يتم التوقيع على العرض بعد.",
   OFFER_EXPIRED: "انتهت صلاحية العرض قبل تاريخ الرد.",
   OFFER_NOT_WITHDRAWABLE: "لم يعد ممكناً سحب هذا العرض.",
   OFFER_NOT_ACCEPTED: "لا يتحول إلى تعيين إلا العرض المقبول.",

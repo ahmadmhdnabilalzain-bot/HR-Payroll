@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { BASE } from "../layers/base";
-import { SECTOR_BANK } from "../layers/sectors";
+import { SECTOR_BANK, SECTOR_INSURER } from "../layers/sectors";
 import {
   buildPack,
   CLAIM_PATTERN,
@@ -400,6 +400,14 @@ describe("the demo packs (insurer and small company)", () => {
       expect(c.regulated.roles.length).toBeGreaterThan(0);
       expect(JSON.stringify(c)).not.toMatch(/Zarqan|the bank\b/i);
     });
+
+  it("a real insurer starts with commissions off (register IN01); the " +
+    "regulated-role register stays on (IN02)", () => {
+    const m = SECTOR_INSURER.config.modules as Record<string,
+      { enabled: boolean }>;
+    expect(m["commissions"]?.enabled).toBe(false);
+    expect(m["regulated-roles"]?.enabled).toBe(true);
+  });
 
   it("the small company: the route is required, no insurer module", () => {
     const c = cfg("mirsal");

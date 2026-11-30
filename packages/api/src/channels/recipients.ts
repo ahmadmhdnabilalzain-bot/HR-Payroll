@@ -79,7 +79,8 @@ async function leaveRecipients(tx: Db, c: string, e: Extract<DomainEvent,
   const link = { routeId: "listLeaveRequests", id: null };
   if (e.type === "leave.decided") {
     return to(await ofEmployee(tx, c, e.employeeId), { kind: "leave-decided",
-      vars: { start: e.start, end: e.end, outcome: `outcome.${e.outcome}` },
+      vars: { start: e.start, end: e.end, outcome: e.outcome === "approved"
+        ? "outcome.booked" : `outcome.${e.outcome}` },
       link });
   }
   const mgr = emp.manager_id === null ? []

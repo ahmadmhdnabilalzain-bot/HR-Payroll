@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from "vitest";
+import { ADVISOR_CHECK_LABEL } from "@payroll/contract";
 import { seedCompany, type Seeded, type SeedUser } from "./helpers/seed";
 import { call, makeApp } from "./helpers/test-app";
 
@@ -86,6 +87,29 @@ describe("letter templates", () => {
     const p = await req(s.hr, "POST",
       `/v1/letter-templates/${ar.id}/versions/${d.id}/publish`);
     expect(p.body.current.nativeReview.status).toBe("needs-native-review");
+  });
+
+  it("an Arabic version checked by the advisor method is never called " +
+    "reviewed, and the gate opens (LEDGER 24u, 24x)", async () => {
+    const ar = (await req(s.hr, "POST", "/v1/letter-templates", {
+      kind: "noc", name: "Arabic NOC", lang: "ar",
+      body: { title: "خطاب", paragraphs: ["لا مانع."] } })).body;
+    const v = ar.versions[0].id;
+    const url = `/v1/letter-templates/${ar.id}/versions/${v}/native-review`;
+    // A native review without a name is refused.
+    expect((await req(s.owner, "POST", url, {})).status).toBe(400);
+    const ok = await req(s.owner, "POST", url, { basis: "advisor-method" });
+    expect(ok.status, ok.text).toBe(200);
+    expect(ok.body.versions[0].nativeReview).toMatchObject({
+      status: "checked-not-native",
+      reviewerName: ADVISOR_CHECK_LABEL });
+    expect(JSON.stringify(ok.body.versions[0].nativeReview))
+      .not.toMatch(/"status":"reviewed"/);
+    const rows = await ctx.deps.db.query<{ action: string }>(
+      "SELECT action FROM audit_events WHERE company_id = $1 " +
+      "AND action LIKE 'letter.template.%'", [s.companyId]);
+    expect(rows.map((r) => r.action))
+      .toContain("letter.template.checked-not-native");
   });
 
   it("managers read templates and fields, never create", async () => {

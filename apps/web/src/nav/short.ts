@@ -8,7 +8,7 @@ import type { Area } from "./types";
  * Search and page titles keep the full label. Areas not listed show
  * their label as is.
  */
-const SHORT: Record<string, { en: string; ar: string }> = {
+export const SHORT: Record<string, { en: string; ar: string }> = {
   "people.everyone": { en: "Everyone", ar: "الجميع" },
   "people.overview": { en: "Overview", ar: "نظرة عامة" },
   "people.org": { en: "Org chart", ar: "الهيكل التنظيمي" },
@@ -77,7 +77,7 @@ const SHORT: Record<string, { en: string; ar: string }> = {
   "setup.company": { en: "Company", ar: "الشركة" },
   "setup.users": { en: "Users", ar: "المستخدمون" },
   "setup.who": { en: "Permissions", ar: "الصلاحيات" },
-  "setup.rules": { en: "Sign-off rules", ar: "قواعد الاعتماد" },
+  "setup.rules": { en: "Sign-off rules", ar: "قواعد التوقيع" },
   "setup.separation": { en: "Duties", ar: "فصل المهام" },
   "setup.signin": { en: "Sign-in", ar: "الدخول" },
   "setup.review": { en: "Access review", ar: "مراجعة الصلاحيات" },

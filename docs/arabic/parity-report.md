@@ -6,7 +6,7 @@ catalogues are untouched. The committed baseline
 (apps/web/tests/unit/fixtures/arabic-parity.baseline.json) holds
 these gaps; the test fails on any new one.
 
-English messages: 1096. Open gaps: 8.
+English messages: 1463. Open gaps: 0.
 Accepted by an allowance: 3.
 
 ## Counts
@@ -20,7 +20,7 @@ Accepted by an allowance: 3.
 | placeholder: {placeholders} differ between English and Arabic | 0 |
 | english-only: Arabic message that is still English | 0 |
 | english-mixed: Latin words inside Arabic text, not on the list | 0 |
-| ar-approved: Arabic approval wording (sign off, book, decline) | 8 |
+| ar-approved: Arabic approval wording (sign off, book, decline) | 0 |
 | ar-compliant: Arabic compliance wording | 0 |
 | ar-lawful: Arabic lawfulness wording | 0 |
 | ar-law-requires: Arabic 'the law requires' wording | 0 |
@@ -35,19 +35,6 @@ Accepted by an allowance: 3.
 | en-guaranteed: English list on the English catalogue (mirror check) | 0 |
 | en-wps: English WPS wording outside the WPS-only messages | 0 |
 
-## ar-approved
-
-Arabic approval wording (sign off, book, decline)
-
-- `errors.OFFER_NOT_APPROVED`: يعتمد
-- `home.cardWaiting`: الاعتماد
-- `home.signedOffNote`: اعتماد
-- `home.signedOffTitle`: الاعتماد
-- `home.stripApprovals`: موافقات
-- `payrun.whatYouApprove`: يعتمد
-- `people.requestsGoTo`: يوافق
-- `timeoff.shortNotice`: يوافق
-
 ## Accepted by allowance
 
 - ar-approved `errors.CONSENT_REQUIRED`
@@ -59,11 +46,12 @@ Arabic approval wording (sign off, book, decline)
 
 ## Arabic outside the catalogue (not covered by the checks)
 
-101 source files hold Arabic outside `i18n/ar`. The
+132 source files hold Arabic outside `i18n/ar`. The
 key, placeholder and English-leak checks do not see them. The
 forbidden-wording lists were run over each whole file (informational,
 not in the baseline). By folder:
 
+- apps/web/src/absence: 2
 - apps/web/src/api/mock: 3
 - apps/web/src/commissions: 1
 - apps/web/src/demo: 1
@@ -86,36 +74,43 @@ not in the baseline). By folder:
 - apps/web/src/desk/week: 1
 - apps/web/src/docread: 3
 - apps/web/src/i18n/en: 1
+- apps/web/src/labour: 1
+- apps/web/src/ledger: 4
 - apps/web/src/nav: 3
 - apps/web/src/nav/areas: 50
+- apps/web/src/otherpay: 3
+- apps/web/src/pay: 1
+- apps/web/src/payables: 5
+- apps/web/src/payrun: 1
+- apps/web/src/payrun/flow: 2
+- apps/web/src/people/expiry: 1
+- apps/web/src/people/more: 1
+- apps/web/src/people/requests: 1
 - apps/web/src/regulated-roles: 1
+- apps/web/src/resign: 1
 - apps/web/src/shell: 1
+- apps/web/src/timeoff: 1
+- apps/web/src/ui: 1
 - packages/api/src/letters: 5
 - packages/api/src/pdf: 1
-- packages/contract/src: 5
+- packages/contract/src: 7
 - packages/demo-data/src: 6
 - packages/engine/src/explain: 3
+- packages/engine/src/ledger: 2
+- packages/monitor/src: 1
+- packages/tenant/src: 1
 
 Files with forbidden wording inside:
 
+- `apps/web/src/ledger/words.ts`
+  - approved: بموافقة | تعتمدها
 - `apps/web/src/nav/areas/intel-ops.ts`
   - approved: الاعتماد
-- `apps/web/src/nav/areas/intel.ts`
-  - approved: موافقة | الموافقات
-- `apps/web/src/nav/areas/setup-structure.ts`
-  - approved: اعتماد
-- `apps/web/src/nav/groups.ts`
-  - approved: والموافقات
-- `apps/web/src/nav/short.ts`
-  - approved: الاعتماد
-- `packages/contract/src/templates.ts`
-  - approved: الموافقة | موافقة
-- `packages/contract/src/whatsapp-actions.ts`
-  - approved: الموافقة
+- `apps/web/src/payables/words.ts`
+  - approved: معتمد
 - `packages/contract/src/whatsapp.ts`
   - approved: اوافق | الموافقة
 - `packages/demo-data/src/labels-ar.ts`
-  - approved: معتمد
   - compliant: الامتثال | امتثال
 - `packages/engine/src/explain/payroll-catalog.ts`
   - lawful: القانوني

@@ -9,9 +9,12 @@ import { listOf } from "./primitives";
  */
 export const TEMPLATE_TERMS = {
   "subject.expense-claim": { en: "expense claim", ar: "مطالبة مصروفات" },
-  "outcome.approved": { en: "approved", ar: "تمت الموافقة عليها" },
-  "outcome.rejected": { en: "rejected", ar: "تم رفضها" },
+  // The keys are stored codes (queued messages carry them): the words
+  // are ours, sign off / book / decline (glossary, LEDGER 24bs).
+  "outcome.approved": { en: "signed off", ar: "تم التوقيع عليها" },
+  "outcome.rejected": { en: "declined", ar: "تم رفضها" },
   "outcome.returned": { en: "returned for changes", ar: "أعيدت للتعديل" },
+  "outcome.booked": { en: "booked", ar: "تم حجزها" },
   "provider.google": { en: "Google", ar: "Google" },
   "provider.microsoft": { en: "Microsoft", ar: "Microsoft" },
 } as const satisfies Record<string, { en: string; ar: string }>;
@@ -38,11 +41,11 @@ const term = (prefix: string) => ({ kind: "term", prefix }) as const;
 export const TEMPLATES: Record<NotificationKind, Template> = {
   "approval-pending": {
     vars: { requester: TEXT, subject: term("subject.") },
-    en: { subject: "Approval waiting: {subject}",
-      body: "{requester} asked you to approve: {subject}. Open the app " +
+    en: { subject: "Sign-off waiting: {subject}",
+      body: "{requester} asked you to sign off: {subject}. Open the app " +
         "to review it." },
-    ar: { subject: "موافقة بانتظارك: {subject}",
-      body: "طلب منك {requester} الموافقة على: {subject}. افتح التطبيق " +
+    ar: { subject: "توقيع بانتظارك: {subject}",
+      body: "طلب منك {requester} التوقيع على: {subject}. افتح التطبيق " +
         "لمراجعتها." },
     arReviewed: false, whatsappTemplate: "approval_pending_v1" },
   "approval-closed": {

@@ -1,8 +1,9 @@
-import type {
-  LetterTemplate,
-  LetterTemplateCreate,
-  NativeReviewRequest,
-  TemplateVersionCreate,
+import {
+  ADVISOR_CHECK_LABEL,
+  type LetterTemplate,
+  type LetterTemplateCreate,
+  type NativeReviewRequest,
+  type TemplateVersionCreate,
 } from "@payroll/contract";
 import { appendAudit, type AuditData } from "../audit/audit";
 import { Reply, type ReqCtx } from "../http/context";
@@ -96,9 +97,13 @@ export async function publishVersion(ctx: ReqCtx<unknown, unknown, TV>)
 }
 
 /**
- * Records a native reviewer for one Arabic version (owner only), once:
- * a later call keeps the first record. The name stays on the version
- * row; the audit row carries only ids.
+ * Records how one Arabic version was checked (owner only), once: a
+ * later call keeps the first record. `native` stores the named
+ * reviewer. `advisor-method` stores the plain label (ADVISOR_CHECK_LABEL)
+ * and takes no name: nobody read it natively, and the record never says
+ * "reviewed" (LEDGER 24u, 24x). Either way the gate opens, because the
+ * check was made and written down. The name stays on the version row;
+ * the audit row carries only ids.
  */
 export async function nativeReview(ctx: ReqCtx<NativeReviewRequest,
   unknown, TV>): Promise<LetterTemplate> {
@@ -111,10 +116,12 @@ export async function nativeReview(ctx: ReqCtx<NativeReviewRequest,
        reviewer_name = $3, reviewed_at = $4
      WHERE company_id = $1 AND id = $2
        AND review_status IS DISTINCT FROM 'reviewed'`,
-    [ctx.tenant!.companyId, v.id, ctx.body.reviewerName,
-      ctx.deps.now().toISOString()]);
-  await audit(ctx, "letter.template.reviewed", t.id, { templateId: t.id,
-    version: v.version });
+    [ctx.tenant!.companyId, v.id, ctx.body.basis === "advisor-method"
+      ? ADVISOR_CHECK_LABEL : ctx.body.reviewerName,
+    ctx.deps.now().toISOString()]);
+  await audit(ctx, ctx.body.basis === "advisor-method"
+    ? "letter.template.checked-not-native" : "letter.template.reviewed",
+  t.id, { templateId: t.id, version: v.version });
   return templateView(ctx, t, true);
 }
 

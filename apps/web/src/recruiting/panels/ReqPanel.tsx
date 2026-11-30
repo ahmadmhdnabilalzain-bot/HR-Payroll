@@ -203,9 +203,9 @@ function Post(p: { id: string; edit: boolean }) {
       <p id="seam" className={s.quiet}>{cur.published
         ? `Published inside ${theEmployer()}${cur.publishedOn === null ? ""
           : ` on ${formatDate(cur.publishedOn, lang)}`}. ` : "Not " +
-          "published. "}Posting outside the bank (a job board or the " +
-        "bank's website) is not connected: it needs a job board account " +
-        "and a person to confirm the wording.</p>
+          "published. "}{`Posting outside ${theEmployer()} (a job board or ` +
+        `${theEmployer()}'s website) is not connected: it needs a job ` +
+        "board account and a person to confirm the wording."}</p>
       {p.edit && open && (
         <form className={s.group} onSubmit={(e) => { e.preventDefault();
           save(); }}>

@@ -27,6 +27,8 @@ export interface GovSetting {
   max: number;
   /** One line shown beside the setting. */
   note: string;
+  /** A gate a real tenant fills in; the demo tenant is not shown it. */
+  realOnly?: boolean;
 }
 
 export const GOV_SETTINGS: readonly GovSetting[] = [
@@ -67,6 +69,28 @@ export const GOV_SETTINGS: readonly GovSetting[] = [
   { key: "routing.autoApply", module: "routing", unit: "on or off",
     label: "Apply a reroute without a person", default: 0, min: 0,
     max: 1, note: "Off: each reroute is a proposal a person confirms." },
+  // Gates (register G01, G04, G05): a real tenant enters these first.
+  { key: "fraud.purposeRecorded", module: "fraud",
+    realOnly: true, unit: "on or off",
+    label: "A purpose record is entered for payroll checks", default: 0,
+    min: 0, max: 1, note: "The record holds the lawful basis, the " +
+      "retention and who may see findings. Kept in the company's own " +
+      "register." },
+  { key: "fraud.impactRef", module: "fraud",
+    realOnly: true, unit: "reference number",
+    label: "Impact assessment reference for payroll checks", default: 0,
+    min: 0, max: 99999999, note: "0 means none. Enter the reference of " +
+      "the company's own assessment; this page does not hold it." },
+  { key: "passport.papersEntered", module: "passport",
+    realOnly: true, unit: "on or off",
+    label: "The papers this company's own rules require are entered",
+    default: 0, min: 0, max: 1, note: "The company lists them itself; " +
+      "nothing here says a paper is required." },
+  { key: "binder.purposeRecorded", module: "binder",
+    realOnly: true, unit: "on or off",
+    label: "A purpose record is entered for the case binder", default: 0,
+    min: 0, max: 1, note: "Needed, with a retention period, before a " +
+      "real tenant switches the binder on." },
 ];
 
 export const settingOf = (key: string): GovSetting | undefined =>
@@ -136,9 +160,12 @@ const f = (fraud: boolean, stepup: boolean, passport: boolean,
 
 /** Spec 0.1: what each kind of tenant gets, per sector. */
 export const GOV_FLAGS: Record<TenantKind, Record<GovSector, Flags>> = {
-  real: { bank: f(true, true, false, false),
-    insurer: f(true, true, false, false),
-    sme: f(true, false, true, false) },
+  // Register G01 and G04: payroll checks and the site passport are off
+  // for every real tenant until the gates in `mayEnable` are met. The
+  // spec's "on by sector" is not followed (the register governs).
+  real: { bank: f(false, true, false, false),
+    insurer: f(false, true, false, false),
+    sme: f(false, false, false, false) },
   demo: { bank: f(true, true, false, true),
     insurer: f(true, true, false, true), sme: f(true, true, true, true) },
 };
@@ -164,22 +191,52 @@ export function modulesFor(kind: TenantKind, sector: GovSector,
 
 /**
  * WPS sits behind the profile (tenant spec 2.2, LEDGER 24l): a bank is
- * excluded by text; an insurer is unconfirmed (treated as excluded
- * here); an SME is required. "Used" is what the binder shows.
+ * excluded by text; an insurer is unconfirmed (the owner ruled the
+ * route a setting, register SP01: the text is silent on insurers, so no
+ * exclusion is stated); an SME is required. "Used" is what the binder
+ * shows: the pay file section unless the route is excluded, with a plain
+ * line while it is unconfirmed.
  */
 export const WPS_MODE: Record<GovSector, "required" | "excluded" |
   "unconfirmed"> = { bank: "excluded", insurer: "unconfirmed",
   sme: "required" };
 
 export const usesWps = (sector: GovSector): boolean =>
-  WPS_MODE[sector] === "required";
+  WPS_MODE[sector] !== "excluded";
 
-/** Can a real tenant switch the module on? The binder needs retention. */
+/** The route is not confirmed for this sector (the binder says so). */
+export const wpsUnconfirmed = (sector: GovSector): boolean =>
+  WPS_MODE[sector] === "unconfirmed";
+
+/**
+ * Can a real tenant switch the module on? Register G01: payroll checks
+ * need a purpose record and an impact-assessment reference. G04: the
+ * site passport needs the company's own list of papers. G05: the binder
+ * needs a purpose record and a retention period. The demo tenant is
+ * never held back.
+ */
 export function mayEnable(id: GovModuleId, kind: TenantKind,
   stored: Readonly<Record<string, number>>): string | null {
-  if (id === "binder" && kind === "real" &&
-    settingValue("binder.retentionDays", stored) <= 0) {
-    return "Set how long a compiled binder is kept first.";
+  if (kind !== "real") return null;
+  const has = (key: string): boolean => settingValue(key, stored) > 0;
+  if (id === "fraud") {
+    if (!has("fraud.purposeRecorded")) {
+      return "Enter the purpose record for payroll checks first.";
+    }
+    if (!has("fraud.impactRef")) {
+      return "Enter the impact assessment reference first.";
+    }
+  }
+  if (id === "passport" && !has("passport.papersEntered")) {
+    return "Enter the papers this company's own rules require first.";
+  }
+  if (id === "binder") {
+    if (!has("binder.retentionDays")) {
+      return "Set how long a compiled binder is kept first.";
+    }
+    if (!has("binder.purposeRecorded")) {
+      return "Enter the purpose record for the case binder first.";
+    }
   }
   return null;
 }

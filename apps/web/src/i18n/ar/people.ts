@@ -70,7 +70,7 @@ export const people: ArOf<typeof en> = {
     "يُخفى عند مغادرة الصفحة.",
   iban: "رقم الآيبان",
   ibanMissing: "غير مسجل",
-  requestsGoTo: "يوافق على الإجازات",
+  requestsGoTo: "يقرر في الإجازات",
   pay: "الراتب",
   netFor: "صافي راتب {month}",
   gross: "إجمالي الراتب",

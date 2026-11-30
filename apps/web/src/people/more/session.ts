@@ -92,7 +92,7 @@ export function moreNotes(d: DemoData, s: DemoState): NoteRow[] {
         word(v, "Your time card correction was agreed",
           "Your time card correction was declined"),
         `${shortDate(f.date)}, by ${nameOf(d, f.checkerId)}.`, CARD,
-        { title: word(v, "تمت الموافقة على تصحيح بطاقة الدوام",
+        { title: word(v, "تم قبول تصحيح بطاقة الدوام",
           "تم رفض تصحيح بطاقة الدوام"),
         text: `${shortDate(f.date)}، من ${nameOf(d, f.checkerId)}.` },
         "info"));

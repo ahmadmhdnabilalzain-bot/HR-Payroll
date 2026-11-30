@@ -3,6 +3,7 @@ import {
   sectorFrom,
   tenantKindFrom,
   usesWps,
+  wpsUnconfirmed,
 } from "../../demo/data/governance";
 import type { GovModuleId, GovSector, TenantKind }
   from "../../demo/data/governance-types";
@@ -41,6 +42,10 @@ export const tenantNow = (): Tenant => tenant;
 
 /** The binder's WPS section follows the tenant's sector (spec 4). */
 export const tenantUsesWps = (): boolean => usesWps(tenant.sector);
+
+/** An insurer's route is not confirmed: the binder says so (SP01). */
+export const tenantWpsUnconfirmed = (): boolean =>
+  wpsUnconfirmed(tenant.sector);
 
 /** Tests (and nothing else) choose the tenant. */
 export function setTenantForTests(kind: TenantKind, sector: GovSector)

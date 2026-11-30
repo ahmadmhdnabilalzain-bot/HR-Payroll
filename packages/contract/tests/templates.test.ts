@@ -3,9 +3,12 @@ import {
   NotificationPrefs,
   PREF_DEFAULTS,
   QuietHours,
+  REPLY_TEXTS,
   TEMPLATE_TERMS,
   TEMPLATES,
 } from "../src/index";
+import { FORBIDDEN_AR, FORBIDDEN_EN, foldArabic, matchesOf }
+  from "../../glossary/src/forbidden";
 
 const holes = (s: string) =>
   [...s.matchAll(/\{([a-zA-Z]+)\}/g)].map((m) => m[1]).sort();
@@ -42,6 +45,67 @@ describe("TEMPLATES", () => {
       expect(digits, kind).toEqual(kind === "channel-verify-code"
         ? ["10"] : []);
     }
+  });
+});
+
+/** Every message text a person can receive, with a label for it. */
+function allCopy(): [string, string, "en" | "ar"][] {
+  const out: [string, string, "en" | "ar"][] = [];
+  for (const [kind, t] of Object.entries(TEMPLATES)) {
+    for (const l of ["en", "ar"] as const) {
+      out.push([`${kind}.${l}.subject`, t[l].subject, l]);
+      out.push([`${kind}.${l}.body`, t[l].body, l]);
+    }
+  }
+  for (const [k, t] of Object.entries(TEMPLATE_TERMS)) {
+    for (const l of ["en", "ar"] as const) out.push([k, t[l], l]);
+  }
+  for (const [k, t] of Object.entries(REPLY_TEXTS)) {
+    for (const l of ["en", "ar"] as const) out.push([k, t[l], l]);
+  }
+  return out;
+}
+
+describe("message wording (LEDGER 24bs)", () => {
+  it("scans a real set of texts", () => {
+    expect(allCopy().length).toBeGreaterThan(60);
+  });
+  it("no text says approve, approval, reject, certified or legal", () => {
+    // The glossary lists catch approve*; reject* is added here (the
+    // verb is decline). The Arabic list covers موافقة and اعتماد.
+    for (const [label, text, lang] of allCopy()) {
+      const groups = lang === "ar" ? FORBIDDEN_AR : FORBIDDEN_EN;
+      const t = lang === "ar" ? foldArabic(text) : text;
+      for (const g of groups) {
+        if (g.wpsRouteOnly === true) continue;
+        expect(matchesOf(g, t), `${label}: ${g.id}`).toEqual([]);
+      }
+      if (lang === "en") {
+        expect(/\b(approv\w*|reject\w*)\b/i.test(text), label)
+          .toBe(false);
+      }
+    }
+  });
+  it("the scan catches planted words", () => {
+    const en = FORBIDDEN_EN.find((g) => g.id === "approved")!;
+    const ar = FORBIDDEN_AR.find((g) => g.id === "approved")!;
+    expect(matchesOf(en, "Approval waiting approved").length).toBe(1);
+    expect(matchesOf(ar, foldArabic("تمت الموافقة")).length).toBe(1);
+  });
+  it("sign off, decline and book are the words used", () => {
+    expect(TEMPLATES["approval-pending"].en.subject)
+      .toBe("Sign-off waiting: {subject}");
+    expect(TEMPLATE_TERMS["outcome.approved"].en).toBe("signed off");
+    expect(TEMPLATE_TERMS["outcome.rejected"].en).toBe("declined");
+    expect(TEMPLATE_TERMS["outcome.booked"].en).toBe("booked");
+  });
+  it("stored codes are unchanged, so queued messages still render", () => {
+    expect(Object.keys(TEMPLATE_TERMS)).toEqual(expect.arrayContaining([
+      "outcome.approved", "outcome.rejected", "outcome.returned",
+      "subject.expense-claim"]));
+    expect(Object.keys(REPLY_TEXTS).sort()).toEqual(["ambiguous",
+      "approved", "reasonPrompt", "refused", "rejected", "stale",
+      "stopped"]);
   });
 });
 

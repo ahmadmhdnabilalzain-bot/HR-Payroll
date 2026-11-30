@@ -63,7 +63,8 @@ export function SettingsPage() {
       </Block>
       <Block id="gset-values" title="Numbers">
         <ul className={s.list}>
-          {GOV_SETTINGS.map((x) => <Setting key={x.key} x={x}
+          {GOV_SETTINGS.filter((x) => x.realOnly !== true ||
+            t.kind === "real").map((x) => <Setting key={x.key} x={x}
             now={settingValue(x.key, stored)} may={canAct(v, "settings")}
             on={moduleOn(x.module as GovModuleId)} />)}
         </ul>
