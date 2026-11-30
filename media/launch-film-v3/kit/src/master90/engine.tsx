@@ -448,7 +448,7 @@ const Body: React.FC<{ sp: Span; prev?: Span }> = ({ sp, prev }) => {
       {s.k === "pin" ? <PinBody s={s} len={sp.len} /> : null}
       {s.k === "mark" ? <MarkBody s={s} /> : null}
       {s.k === "end" ? <EndBody /> : null}
-      {s.copy ? <Copy text={s.copy} keep={s.copyKeep} /> : null}
+      {s.copy ? <Copy text={s.copy} keep={s.copyKeep} {...(s.k === "pin" ? { y: 22, size: 46 } : {})} /> : null}
       {s.tag ? <RefTag text={s.tag} state={s.tagState} /> : null}
       {station >= 0 ? <Ribbon index={station} first={firstOfScene} /> : null}
       {product || (s.k === "3d" && s.seq === "c") ? <SampleTag /> : null}
