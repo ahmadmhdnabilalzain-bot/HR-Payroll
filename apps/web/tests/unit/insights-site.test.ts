@@ -76,8 +76,8 @@ describe("siteOf", () => {
   it("compares the last 28 days with the 28 before", () => {
     const c = siteOf(demo);
     const win = windowsOf(demo)!;
-    expect(win.cur).toEqual({ from: "2026-10-26", to: "2026-11-22" });
-    expect(win.prev).toEqual({ from: "2026-09-28", to: "2026-10-25" });
+    expect(win.cur).toEqual({ from: "2026-09-28", to: "2026-10-25" });
+    expect(win.prev).toEqual({ from: "2026-08-31", to: "2026-09-27" });
     const sum = (a: string, z: string): number => demo.filter((r) =>
       r.date >= a && r.date <= z).reduce((n, r) => n + r.visits, 0);
     expect(c.trend.visits).toBeCloseTo(

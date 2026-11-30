@@ -4,12 +4,14 @@ import { contractProblems } from "../../src/components/explain/types";
 import { buildDemoSource } from "../../src/demo/data/adapter";
 import { INITIAL, type DemoState, type Role } from "../../src/demo/state";
 import { addDays, completeWeeks, evaluate, evaluateAll, explainAlert,
-  figureOf, watchText } from "../../src/insights/alerts-calc";
+  figureOf, isCurrent, watchText } from "../../src/insights/alerts-calc";
+import { loadSocial, loadWebsite } from "../../src/insights/data";
 import { alertNotes } from "../../src/insights/alerts-notes";
 import { AREAS_RULES } from "../../src/insights/areas-rules";
-import type { InsEvent, SocRow, WebRow } from "../../src/insights/model";
-import { MAX_RULES, reduceRules, rulesOf, whyNot, WHYS, type Rule,
-  type RuleDraft, type RuleFields } from "../../src/insights/rules";
+import { INS_INITIAL, type InsEvent, type SocRow, type WebRow }
+  from "../../src/insights/model";
+import { MAX_RULES, RULES_INITIAL, reduceRules, rulesOf, whyNot, WHYS,
+  type Rule, type RuleDraft, type RuleFields } from "../../src/insights/rules";
 import { rulesAudit } from "../../src/insights/rules-audit";
 import { can } from "../../src/insights/seats";
 import { WORDS, say, type WordKey } from "../../src/insights/words";
@@ -148,8 +150,10 @@ const hr = { role: "hr" as Role, readOnly: false };
 const draft = (over: Partial<RuleFields> = {}): RuleDraft =>
   ({ kind: "add", ...base, ...over });
 const ev = (e: RuleDraft) => ({ ...e, by: "p", on: AS_OF });
+/** An explicit empty start: no seeded log, rules or views. */
 const st = (role: Role, over: Partial<DemoState> = {}): DemoState =>
-  ({ ...INITIAL, role, readOnly: false, ...over });
+  ({ ...INITIAL, role, readOnly: false, insLog: [], insNext: 1,
+    insRules: [], insRulesNext: 1, ...over });
 const run = (s: DemoState, e: RuleDraft): DemoState =>
   reduceRules(s, { type: "insights-rules", event: ev(e) }) as DemoState;
 
@@ -364,5 +368,31 @@ describe("words, area and explain", () => {
     expect(watchText(r, "en", true)).toMatch(/is below$/);
     const k: WordKey = "al.why";
     expect(say("en", k)).toBe("Why this alert fired");
+  });
+});
+
+describe("the seeded default rules", () => {
+  const seeded = (role: Role): DemoState =>
+    ({ ...INITIAL, role, readOnly: false, ...INS_INITIAL,
+      ...RULES_INITIAL });
+  it("are two rules for the HR and GM seats", () => {
+    const rs = rulesOf(RULES_INITIAL.insRules);
+    expect(rs).toHaveLength(2);
+    expect(RULES_INITIAL.insRulesNext).toBe(3);
+    expect(rs.every((r) => r.enabled && r.by === "demo-setup")).toBe(true);
+    expect(rs.map((r) => r.notify)).toEqual([["hr", "gm"], ["hr", "gm"]]);
+  });
+  it("cross nothing on the demo day, so the inbox gains no row", () => {
+    expect(AS_OF).toBe("2026-10-27");
+    const rs = rulesOf(RULES_INITIAL.insRules);
+    const web = loadWebsite(INS_INITIAL.insLog)?.rows ?? [];
+    const soc = loadSocial(INS_INITIAL.insLog)?.rows ?? [];
+    expect(web.length + soc.length).toBeGreaterThan(0);
+    const ev = evaluateAll(rs, web, soc);
+    expect(ev.fired.filter((f) => isCurrent(f, rs.find((r) =>
+      r.seq === f.ruleSeq)!, ev))).toEqual([]);
+    for (const role of ["hr", "gm"] as Role[]) {
+      expect(alertNotes(d, seeded(role))).toEqual([]);
+    }
   });
 });

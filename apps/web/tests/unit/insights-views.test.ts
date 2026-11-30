@@ -13,6 +13,7 @@ import { MAX_VIEWS, PERIODS, VIEWS_INITIAL, VIEW_PAGES, VIEW_WHYS,
   type ViewsSlice } from "../../src/insights/views";
 import { pdfText } from "../helpers/pdf-text";
 
+const EMPTY: ViewsSlice = { insViews: [], insViewsNext: 1 };
 const run = (s: ViewsSlice, by: string, e: ViewDraft): ViewsSlice =>
   reduceViews(s, { type: "insights-views",
     event: { ...e, by, on: "2026-11-02" } } as ViewsAction);
@@ -22,7 +23,7 @@ const save = (name: string, params = {}): ViewDraft =>
 describe("saved views: the reducer's guards", () => {
   it("saves, and refuses a name that is empty, long, unsafe or taken",
     () => {
-      let s = run(VIEWS_INITIAL, "a", save("  Careers  "));
+      let s = run(EMPTY, "a", save("  Careers  "));
       expect(viewsOf(s.insViews).map((v) => v.name)).toEqual(["Careers"]);
       for (const bad of ["", "   ", "x".repeat(61), "=SUM(A1)", "+1",
         "-1", "@x", ",x", "a\u0007b"]) {
@@ -38,7 +39,7 @@ describe("saved views: the reducer's guards", () => {
     });
 
   it("refuses an unknown page and a 26th view", () => {
-    let s = VIEWS_INITIAL;
+    let s = EMPTY;
     expect(whyNot(s.insViews, { kind: "save", name: "n", page: "home",
       params: {}, by: "a" })).toBe("INS_VIEW_PAGE_UNKNOWN");
     for (let i = 0; i < MAX_VIEWS; i++) s = run(s, "a", save(`v${i}`));
@@ -50,7 +51,7 @@ describe("saved views: the reducer's guards", () => {
   });
 
   it("lets only the owner rename and share; GM may delete any", () => {
-    let s = run(VIEWS_INITIAL, "a", save("Mine"));
+    let s = run(EMPTY, "a", save("Mine"));
     s = run(s, "a", save("Other"));
     const ref = 1;
     expect(run(s, "b", { kind: "rename", ref, name: "Hijack" })).toBe(s);
@@ -74,14 +75,14 @@ describe("saved views: the reducer's guards", () => {
   });
 
   it("only ever adds to the log, with a running number", () => {
-    let s = run(VIEWS_INITIAL, "a", save("One"));
+    let s = run(EMPTY, "a", save("One"));
     s = run(s, "a", { kind: "share", ref: 1 });
     expect(s.insViews.map((e) => e.seq)).toEqual([1, 2]);
     expect(s.insViewsNext).toBe(3);
   });
 
   it("shows mine plus the shared ones", () => {
-    let s = run(VIEWS_INITIAL, "a", save("A private"));
+    let s = run(EMPTY, "a", save("A private"));
     s = run(s, "a", save("A shared"));
     s = run(s, "a", { kind: "share", ref: 2 });
     s = run(s, "b", save("B private"));
@@ -112,7 +113,7 @@ describe("saved views: the settings travel in the route", () => {
   });
 
   it("stores only safe params and builds the route rest", () => {
-    const s = run(VIEWS_INITIAL, "a", { kind: "save", name: "n",
+    const s = run(EMPTY, "a", { kind: "save", name: "n",
       page: "analysis/funnel", params: { pd: "4w", bad: "a b" } });
     const v = viewsOf(s.insViews)[0]!;
     expect(v.params).toEqual({ pd: "4w" });
@@ -190,7 +191,7 @@ describe("saved views: words and areas", () => {
 });
 
 describe("saved views: the list as a PDF on the letterhead", () => {
-  let s = run(VIEWS_INITIAL, "a", save("Careers last 4 weeks",
+  let s = run(EMPTY, "a", save("Careers last 4 weeks",
     { pd: "4w" }));
   s = run(s, "a", { kind: "share", ref: 1 });
   const views = viewsOf(s.insViews);
@@ -212,5 +213,20 @@ describe("saved views: the list as a PDF on the letterhead", () => {
   it("says so when there is nothing to list", () => {
     const doc = listDoc([], { lang: "en", who });
     expect(doc.sections[0]?.paragraphs?.[0]).toBe(say("en", "v.none"));
+  });
+});
+
+describe("saved views: the seeded default", () => {
+  const seeded = viewsOf(VIEWS_INITIAL.insViews);
+  it("is three shared views that each open a known page", () => {
+    expect(seeded).toHaveLength(3);
+    expect(seeded.every((v) => v.shared)).toBe(true);
+    for (const v of seeded) {
+      expect(VIEW_PAGES.map(String)).toContain(v.page);
+    }
+    expect(VIEWS_INITIAL.insViewsNext).toBe(7);
+  });
+  it("shows to anyone as shared views", () => {
+    expect(visibleTo(seeded, "someone-else")).toHaveLength(3);
   });
 });
