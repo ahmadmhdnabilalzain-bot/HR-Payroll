@@ -92,7 +92,12 @@ export const billing = {
   logBad: "Choose a day up to today and between 0.25 and 12 hours.",
   mineTitle: "My project hours",
   mineLede: "The hours you logged on client projects, by month.",
-  mineNone: "You have no project hours this month.",
+  mineNone: "Your project hours for the month appear here",
+  mineNoneWhy: "Hours you log against a client project add up on this " +
+    "page, and a person sees hours only, never what the client is charged.",
+  mineNoneS1: "Log the time you spent on a project below.",
+  mineNoneS2: "Mark it billable or not billable.",
+  mineNoneS3: "It then shows here, grouped by project.",
   mineTotal: "{billable} h billable, {internal} h not billable",
   draftsTitle: "Draft invoice records",
   draftsLede: "One record for each project and month, built from " +
@@ -101,7 +106,13 @@ export const billing = {
   readyTitle: "Ready to draft",
   readyNone: "No project has counted, priced hours without a draft " +
     "record this month.",
-  draftsNone: "No draft records yet.",
+  draftsNone: "Draft records appear here once one is made",
+  draftsNoneWhy: "A draft record is a month of a project's hours, priced " +
+    "for finance to look at. Making one only marks it; nothing is posted " +
+    "or invoiced.",
+  draftsNoneS1: "A person who may bill picks a project that is ready.",
+  draftsNoneS2: "They make the draft record for the month.",
+  draftsNoneS3: "It is listed here, and can be handed to finance.",
   draftsListTitle: "Records",
   statusDraft: "Draft",
   statusHanded: "Handed to finance",
@@ -114,7 +125,7 @@ export const billing = {
   withdrawnLine: "Withdrawn by {name} on {date}.",
   madeLine: "Made by {name} on {date}.",
   totalLabel: "Total",
-  taxNote: "No tax rate is set up for this company, so no tax is added.",
+  taxNote: "This company has no tax rate set up, so no tax is added.",
   recordLines: "{n} lines",
   readOnly: "You can read this list. HR and the General manager hand " +
     "records to finance.",

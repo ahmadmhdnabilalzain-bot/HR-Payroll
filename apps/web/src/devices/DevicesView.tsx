@@ -1,6 +1,6 @@
 import { useDemo } from "../demo/state";
-import { useLocale } from "../i18n/LocaleProvider";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Outside } from "../shell/Outside";
+import { PageFoot } from "../ui/templates";
 import type { ViewProps } from "../views";
 import { DeviceForm } from "./DeviceForm";
 import { ImportPunches } from "./Import";
@@ -22,14 +22,12 @@ import s from "./devices.module.css";
  * the employee reach none of it.
  */
 export function DevicesView(p: ViewProps) {
-  const { t } = useLocale();
   const { state } = useDemo();
   const [page, code] = p.rest;
   if (!mayOpen(state.role)) {
     return (
       <section className={`${s.page} ${s.frame}`}>
-        <PageHead title={t("devices.title")} />
-        <p className={s.muted} role="status">{t("devices.outside")}</p>
+        <Outside />
         <PageFoot />
       </section>
     );

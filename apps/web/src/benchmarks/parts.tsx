@@ -3,6 +3,7 @@ import { hrefOf } from "../demo/route";
 import { amountsHidden } from "../ui/mask";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
+import { Guide } from "../ui/templates";
 import { parseSurvey } from "./csv";
 import { SAMPLE_CSV } from "./sample";
 import { useBenchmarks, type BmApi } from "./useBenchmarks";
@@ -77,13 +78,13 @@ export function NoSurvey(p: { o: BmApi }) {
   const { o } = p;
   return (
     <div className={s.empty}>
-      <h2 className={s.h2}>{o.say("empty.title")}</h2>
-      <p className={s.muted}>{o.say("empty.body")}</p>
-      <span className={s.row}>
-        {o.imports && <a className={`${b.btn} ${b.primary}`}
-          href={href("import")}>{o.say("empty.import")}</a>}
-        <SampleButton o={o} />
-      </span>
+      <Guide title={o.say("empty.title")} why={o.say("empty.body")}
+        steps={[o.say("empty.s1"), o.say("empty.s2"), o.say("empty.s3")]}
+        action={<span className={s.row}>
+          {o.imports && <a className={`${b.btn} ${b.primary}`}
+            href={href("import")}>{o.say("empty.import")}</a>}
+          <SampleButton o={o} />
+        </span>} />
     </div>
   );
 }

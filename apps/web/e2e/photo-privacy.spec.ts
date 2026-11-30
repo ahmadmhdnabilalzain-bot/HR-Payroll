@@ -22,7 +22,8 @@ test("photo-privacy-flow", async ({ page }) => {
   await page.goto("/#/photo-privacy");
   await expect(page.getByRole("heading", { level: 1,
     name: "Photo privacy" })).toBeVisible();
-  await expect(page.getByText("No picture tried yet.")).toBeVisible();
+  await expect(page.getByText(
+    "The result shows here once a picture is tried")).toBeVisible();
   await page.locator("#pp-file").setInputFiles({ name: "walk.jpg",
     mimeType: "image/jpeg", buffer: jpegWithGps() });
   await expect(page.getByText("Location found: yes, removed."))

@@ -5,6 +5,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
+import { Outside } from "../shell/Outside";
 import { PageHead } from "../ui/templates";
 import { staffingSettingOf, type MinimumRow } from "./state";
 import { say } from "./words";
@@ -25,11 +26,7 @@ export function StaffingSetup() {
   const [on, setOn] = useState(now.enabled);
   const [rows, setRows] = useState<MinimumRow[]>(now.minimums);
   if (state.role !== "hr" && state.role !== "gm") {
-    return (
-      <div className={s.frame}>
-        <PageHead title={say(lang, "setTitle")} />
-        <p className={s.muted}>{say(lang, "outside")}</p>
-      </div>);
+    return <Outside />;
   }
   const may = !state.readOnly;
   const depts = data.people.departments();

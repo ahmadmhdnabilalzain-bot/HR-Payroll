@@ -36,7 +36,7 @@ test("erp-ledger-teams-say-nothing-is-connected", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1,
     name: "ERP connection" })).toBeVisible();
   // Journal export has no live connector: plain words, no switch.
-  await expect(page.getByText(/No live connector is switched on/))
+  await expect(page.getByText(/no live connector is switched on/))
     .toBeVisible();
   await expect(page.getByRole("link", { name: "Open Journal export" }))
     .toHaveAttribute("href", "#/ledger/export");

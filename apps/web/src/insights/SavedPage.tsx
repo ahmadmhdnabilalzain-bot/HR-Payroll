@@ -5,7 +5,7 @@ import { DownloadPdf } from "../pdf";
 import type { PdfDoc } from "../pdf/types";
 import { useOptionalToast } from "../ui/Toast";
 import b from "../ui/button.module.css";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Guide, PageFoot, PageHead } from "../ui/templates";
 import { useViews, type ViewsApi } from "./SaveViewBar";
 import { listDoc, pageTitle, restOf, settingsText, viewDoc,
   type SavedView, type ViewWhy } from "./views";
@@ -113,7 +113,11 @@ export function SavedPage() {
     empty: WordKey) => (
     <section className={l["card"]} aria-label={say(title)}>
       <h2 className={l["h2"]}>{say(title)}</h2>
-      {items.length === 0 ? <p className={l["note"]}>{say(empty)}</p> : (
+      {items.length === 0 ? (
+        <Guide title={say(empty)} why={say(empty === "v.none"
+          ? "v.noneWhy" : "v.noneSharedWhy")}
+          {...(empty === "v.none" ? { steps: [say("v.noneS1"),
+            say("v.noneS2"), say("v.noneS3")] } : {})} />) : (
         <div className={s["scroll"]} role="region" tabIndex={0}
           aria-label={say(title)}>
           <table className={l["table"]}>

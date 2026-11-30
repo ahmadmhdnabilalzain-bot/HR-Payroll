@@ -73,8 +73,21 @@ export const WORDS = {
   "br.mineTitle": ["My claim checks", "فحوصات مطالباتي"],
   "br.mineLede": ["How your own claims stand against the expense policy.",
     "موقف مطالباتك من سياسة المصروفات."],
-  "br.none": ["No claim breaks the policy.",
-    "لا توجد مطالبة تخالف السياسة."],
+  "br.none": ["Every claim checked sits within the policy.",
+    "كل مطالبة مفحوصة ضمن السياسة."],
+  "br.gTitle": ["The breach list fills when a claim goes past the policy",
+    "تمتلئ قائمة المخالفات عند تجاوز مطالبة للسياسة"],
+  "br.gMine": ["The checks on your claims fill when you send a claim",
+    "تمتلئ فحوصات مطالباتك عند إرسالك مطالبة"],
+  "br.gWhy": ["Each claim is read against the expense policy in force, " +
+    "and none has gone past it so far.",
+    "تُقرأ كل مطالبة وفق سياسة المصروفات السارية، ولم تتجاوزها أي مطالبة " +
+      "حتى الآن."],
+  "br.gS1": ["A claim is sent in.", "تُرسل مطالبة."],
+  "br.gS2": ["It is checked against each limit in the policy.",
+    "تُفحص وفق كل حد في السياسة."],
+  "br.gS3": ["A claim that goes past a limit is listed here with its " +
+    "reason.", "تُدرج هنا المطالبة التي تتجاوز حدًا مع سببها."],
   "br.claim": ["{who}: {what}, {date}", "{who}: {what}، {date}"],
   "br.why": ["Why", "لماذا"],
   "br.signOff": ["Sign off exception", "وقّع الاستثناء"],

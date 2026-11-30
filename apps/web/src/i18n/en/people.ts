@@ -178,6 +178,16 @@ export const people = {
   wsAsk: "Ask about {name}",
   wsNoHistory: "History with values is not shown for this role.",
   wsNoChanges: "Nothing has changed on this record yet.",
+  wsGt: "Changes to this record are listed here as they are made",
+  wsGw:
+    "Each line shows the old value, the new value, who made the change and " +
+    "when.",
+  wsS1: "Someone edits a field on the record.",
+  wsS2: "A line is added with the old and the new value.",
+  wsS3: "The line stays here as the record of the change.",
+  wsHideT: "History with values is kept from this seat",
+  wsHideW:
+    "Pay and bank values are shown only to the seats that may read them.",
   wsNotRecorded: "no one recorded",
   wsOpenShort: "Open",
   wsCount: "{count} people",

@@ -2,7 +2,7 @@ import { Explainable } from "../components/explain/Explain";
 import { hrefOf } from "../demo/route";
 import { formatDate, formatNumber } from "../i18n/format";
 import b from "../ui/button.module.css";
-import { PageHead } from "../ui/templates";
+import { Guide, PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import { Actions } from "./Actions";
 import { useFmt } from "./bits";
@@ -40,7 +40,10 @@ export function List() {
           </>)} />
       <p className={s.note}>{say("list.clock", { date: formatDate(
         data.people.asOf, f.lang) })}</p>
-      {rows.length === 0 ? <p className={s.note}>{say("list.none")}</p> : (
+      {rows.length === 0 ? (
+        <Guide title={say("list.none")} why={say("list.noneWhy")}
+          steps={[say("list.noneS1"), say("list.noneS2"),
+            say("list.noneS3")]} />) : (
         <div className={tp.tableScroll} role="region" tabIndex={0}
           aria-label={say("list.title")}>
           <table className={tp.table}>

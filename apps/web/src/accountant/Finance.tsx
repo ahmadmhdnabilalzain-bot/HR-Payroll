@@ -3,7 +3,7 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { Status, type Tone } from "../setup/access/ui";
 import b from "../ui/button.module.css";
-import { KeyValues, RecordTabs } from "../ui/templates";
+import { Guide, KeyValues, RecordTabs } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { useItemLabel } from "./ItemBody";
 import { openCount, type Status as Win } from "./model";
@@ -72,8 +72,10 @@ export function Finance() {
         { label: say("openCount"), value: open }]}
         actions={actions}
         tabs={[{ id: "shared", label: say("tab.shared"), render: () =>
-          shares.length === 0 ? <p className={s.note}>{say("sh.empty")}</p>
-            : (
+          shares.length === 0 ? (
+            <Guide title={say("sh.empty")} why={say("sh.emptyWhy")}
+              steps={[say("sh.emptyS1"), say("sh.emptyS2"),
+                say("sh.emptyS3")]} />) : (
               <ul className={s.list} aria-label={say("tab.shared")}>
                 {shares.map((x) => (
                   <li key={x.id} className={s.item}>
@@ -100,7 +102,10 @@ export function Finance() {
                   </li>))}
               </ul>) },
         { id: "time", label: say("tab.time"), render: () => g === null
-          ? <p className={s.note}>{say("tb.empty")}</p> : (
+          ? (
+            <Guide title={say("tb.empty")} why={say("tb.emptyWhy")}
+              steps={[say("tb.emptyS1"), say("tb.emptyS2"),
+                say("tb.emptyS3")]} />) : (
             <div className={s.card}>
               <KeyValues items={[{ label: say("tb.person"),
                 value: `${g.name}, ${g.firm}` },
@@ -121,7 +126,10 @@ export function Finance() {
             </div>) },
         { id: "log", label: say("tab.log"), render: () => (
           state.acctViews.length === 0
-            ? <p className={s.note}>{say("lg.empty")}</p> : (
+            ? (
+              <Guide title={say("lg.empty")} why={say("lg.emptyWhy")}
+                steps={[say("lg.emptyS1"), say("lg.emptyS2"),
+                  say("lg.emptyS3")]} />) : (
               <ul className={s.list} aria-label={say("tab.log")}>
                 {[...state.acctViews].reverse().map((x) => (
                   <li key={x.id} className={s.item}>

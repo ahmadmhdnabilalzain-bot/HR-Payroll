@@ -1,5 +1,6 @@
 import { hrefOf } from "../demo/route";
 import { formatNumber } from "../i18n/format";
+import { Guide } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import { useFmt } from "./bits";
 import { areaTitle } from "./derive";
@@ -15,7 +16,10 @@ export function RunTable(p: { runs: readonly RunEntry[] }) {
   const f = useFmt();
   const { say, lang } = f;
   if (p.runs.length === 0) {
-    return <p className={s.note}>{say("log.none")}</p>;
+    return (
+      <Guide title={say("log.none")} why={say("log.noneWhy")}
+        steps={[say("log.noneS1"), say("log.noneS2"), say("log.noneS3")]}
+        way={{ label: say("detail.back"), href: hrefOf("schedule") }} />);
   }
   return (
     <div className={tp.tableScroll} role="region" tabIndex={0}

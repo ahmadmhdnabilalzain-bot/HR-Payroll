@@ -5,7 +5,7 @@ import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { Empty, PageFoot, PageHead } from "../ui/templates";
+import { Guide, PageFoot, PageHead } from "../ui/templates";
 import { waitingExplanation } from "./explain";
 import { counts, mayAct, splitAwaiting } from "./model";
 import { DeclineSheet, PickSheet } from "./Sheets";
@@ -68,11 +68,16 @@ export function MatchPunches() {
           <Explainable explanation={waitingExplanation(c, t)}>
             {String(c.awaiting)}</Explainable>
           {act ? "" : ` ${t("devices.readOnly")}`}</p>} />
+      {auto.length + pick.length + decided.length === 0 && (
+        <Guide title={t("devices.matchGTitle")}
+          why={t("devices.matchGWhy")}
+          steps={[t("devices.matchGS1"), t("devices.matchGS2"),
+            t("devices.matchGS3")]} />)}
       <div className={s.block}>
         <h2 className={s.h2}>{t("devices.autoTitle")}</h2>
-        {auto.length === 0 ? <Empty compact
-          title={t(c.awaiting === 0 ? "devices.noneWaiting"
-            : "devices.noneUnmatched")} /> : (
+        {auto.length === 0 ? <p className={s.muted}>
+          {t(c.awaiting === 0 ? "devices.noneWaiting"
+            : "devices.noneUnmatched")}</p> : (
           <>
             <ul className={s.list} data-testid="dev-auto">
               {auto.map((x) => <Line key={x.p.id} x={x.p}
@@ -86,8 +91,8 @@ export function MatchPunches() {
       </div>
       <div className={s.block}>
         <h2 className={s.h2}>{t("devices.unmatchedTitle")}</h2>
-        {pick.length === 0 ? <Empty compact
-          title={t("devices.noneUnmatched")} /> : (
+        {pick.length === 0 ? <p className={s.muted}>
+          {t("devices.noneUnmatched")}</p> : (
           <ul className={s.list} data-testid="dev-unmatched">
             {pick.map((x) => <Line key={x.p.id} x={x.p}
               end={reasonWord(x.o.reason, x.o.candidates.length, t)}
@@ -100,8 +105,8 @@ export function MatchPunches() {
       </div>
       <div className={s.block}>
         <h2 className={s.h2}>{t("devices.decidedTitle")}</h2>
-        {decided.length === 0 ? <Empty compact
-          title={t("devices.noneDecided")} /> : (
+        {decided.length === 0 ? <p className={s.muted}>
+          {t("devices.noneDecided")}</p> : (
           <ul className={s.list} data-testid="dev-decided">
             {decided.map((x) => <Line key={x.id} x={x}
               end={x.state === "declined"

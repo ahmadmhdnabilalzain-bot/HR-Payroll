@@ -91,7 +91,7 @@ export const WORDS = {
   filterCat: p("Category", "الفئة"),
   contingent: p("Contingent", "عمالة طارئة"),
   waiting: p("Waiting for sign-off", "بانتظار الموافقة"),
-  noCat: p("No category yet", "لا فئة بعد"),
+  noCat: p("Not in a category yet", "ليس في فئة بعد"),
   probUntil: p("Probation to {date}", "فترة التجربة حتى {date}"),
   noProb: p("No probation", "بلا فترة تجربة"),
   hoursDay: p("{n} h a day", "{n} ساعات يوميًا"),
@@ -212,7 +212,8 @@ export const WORDS = {
   catLine: p("{cat}: from {date}, recorded {on} by {name}{state}",
     "{cat}: من {date}، سُجلت في {on} بواسطة {name}{state}"),
   takenSuffix: p(" (taken back)", " (مسحوبة)"),
-  noAssign: p("No category has been recorded.", "لم تُسجل فئة."),
+  noAssign: p("Category changes are listed here as they are recorded.",
+    "تُدرج هنا تغييرات الفئة حين تُسجّل."),
   /* report */
   reportTitle: p("Employees by category", "الموظفون حسب الفئة"),
   reportLede: p("Counts of people on the roster today. The figures are " +

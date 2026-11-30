@@ -22,7 +22,7 @@ export const runkey = {
   absorbed: "Repeats absorbed so far: {n}",
   void: "Void this draft",
   voided: "Voided. {month} is free for a new run.",
-  none: "No run started from this page yet.",
+  none: "Runs started from this page are listed here.",
   listHead: "Runs started here",
 } as const satisfies EnNamespace;
 

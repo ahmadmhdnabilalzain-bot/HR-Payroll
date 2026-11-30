@@ -113,15 +113,15 @@ describe("the pages", () => {
     });
   it("the IT role is shut out, on every route", async () => {
     page("it", []);
-    expect(await screen.findByText("This page is not open to your role."))
+    expect((await screen.findAllByText(/^This page is (for|outside)/))[0])
       .toBeTruthy();
     cleanup();
     page("it", ["susp-1"]);
-    expect(await screen.findByText("This page is not open to your role."))
+    expect((await screen.findAllByText(/^This page is (for|outside)/))[0])
       .toBeTruthy();
     cleanup();
     page("it", ["settings"]);
-    expect(await screen.findByText("This page is not open to your role."))
+    expect((await screen.findAllByText(/^This page is (for|outside)/))[0])
       .toBeTruthy();
   });
   it("the policy page starts at no change and saves a version",

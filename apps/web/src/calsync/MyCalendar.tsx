@@ -2,7 +2,7 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
-import { PageHead } from "../ui/templates";
+import { Guide, PageHead } from "../ui/templates";
 import { settingOf } from "./state";
 import { leaveOf, syncedPeople } from "./sync";
 import { useCalWords } from "./words";
@@ -38,6 +38,9 @@ export function MyCalendar() {
       <PageHead title={w("mine.title")} lede={w("mine.lede")} />
       <p className={s.privacy}>{w("mine.privacy")}</p>
       {!synced && <p className={s.muted}>{w("mine.notShared")}</p>}
+      {out.length === 0 && inn.length === 0 && (
+        <Guide title={w("mine.gTitle")} why={w("mine.gWhy")}
+          steps={[w("mine.gS1"), w("mine.gS2"), w("mine.gS3")]} />)}
       <section className={s.form} aria-labelledby="mine-out">
         <h2 id="mine-out" className={s.title}>{w("mine.out")}</h2>
         {out.length === 0 ? <p className={s.muted}>{w("mine.noOut")}</p>

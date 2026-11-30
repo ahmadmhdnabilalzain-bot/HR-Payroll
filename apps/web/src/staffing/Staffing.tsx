@@ -6,6 +6,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Drawer } from "../ui/Drawer";
 import { useRowLink } from "../ui/RowLink";
+import { Outside } from "../shell/Outside";
 import { PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
 import { mayReadStaffing, scopeOf, shiftMonth, staffingFlagsFor }
@@ -90,11 +91,7 @@ function StaffingScreen() {
   const [ym, setYm] = useState(data.people.asOf.slice(0, 7));
   const [open, setOpen] = useState<StaffingFlag | null>(null);
   if (!mayReadStaffing(state.role)) {
-    return (
-      <div className={s.frame}>
-        <PageHead title={say(lang, "title")} />
-        <p className={s.muted}>{say(lang, "outside")}</p>
-      </div>);
+    return <Outside />;
   }
   const on = staffingSettingOf(state).enabled;
   const mayEdit = state.role === "hr" || state.role === "gm";

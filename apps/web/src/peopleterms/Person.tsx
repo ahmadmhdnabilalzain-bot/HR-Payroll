@@ -183,7 +183,7 @@ function Category(p: { employeeId: string }) {
   return (
     <div className={s.block} data-testid="pt-category">
       <h2 className={s.h2}>{w("assignTitle")}</h2>
-      {cur === undefined ? <Empty compact title={w("noCat")} /> : (
+      {cur === undefined ? <p className={s.muted}>{w("noCat")}</p> : (
         <p>{cur[lang]}{" "}
           {cur.contingent === true && (
             <span className={s.mark}>{w("contingent")}</span>)}</p>)}
@@ -218,7 +218,7 @@ function Category(p: { employeeId: string }) {
               toast.show(w("undoneCat"));
             }}>{w("undoCat")}</button>
         </div>)}
-      {lines.length === 0 ? <Empty compact title={w("noAssign")} /> : (
+      {lines.length === 0 ? <p className={s.muted}>{w("noAssign")}</p> : (
         <ul className={s.history} data-testid="pt-cat-history">
           {lines.map((a) => (
             <li key={a.id}>{w("catLine", {

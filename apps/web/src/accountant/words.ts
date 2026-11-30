@@ -22,7 +22,7 @@ export const WORDS = {
   "يدير هذه المساحة مسؤول المالية والموارد البشرية والمدير العام فقط؛ " +
     "يمكنك قراءتها هنا."],
   "status": ["Status", "الحالة"],
-  "st.none": ["No accountant", "لا محاسب"],
+  "st.none": ["Access not given", "الوصول غير ممنوح"],
   "st.upcoming": ["Starts {date}", "تبدأ في {date}"],
   "st.active": ["Active", "فعّالة"],
   "st.ended": ["Ended", "انتهت"],
@@ -76,9 +76,17 @@ export const WORDS = {
   "tb.windowText": ["{from} to {to}", "من {from} إلى {to}"],
   "tb.givenBy": ["Given by", "منحها"],
   "tb.changes": ["Changes", "التغييرات"],
-  "tb.empty": ["No accountant has access. Give access for a named " +
-    "person and an end date.", "لا يملك أي محاسب حق الوصول. امنح الوصول " +
-    "لشخص مسمّى مع تاريخ انتهاء."],
+  "tb.empty": ["The time box starts when access is given",
+    "تبدأ المدة حين يُمنح الوصول"],
+  "tb.emptyWhy": ["Access for an outside accountant is always for a " +
+    "named person and for a set time, and it ends on its own.",
+  "الوصول للمحاسب الخارجي دائمًا لشخص مسمّى ولمدة محددة، وينتهي من " +
+    "تلقاء نفسه."],
+  "tb.emptyS1": ["Choose Give access above.", "اختر منح الوصول أعلاه."],
+  "tb.emptyS2": ["Enter the person's name, firm, email and end date.",
+    "أدخل اسم الشخص وشركته وبريده وتاريخ الانتهاء."],
+  "tb.emptyS3": ["The window, and every change to it, shows here.",
+    "تظهر المدة وكل تغيير عليها هنا."],
   "ch.given": ["Access given", "مُنح الوصول"],
   "ch.extended": ["Extended to {date}", "تم التمديد إلى {date}"],
   "ch.revoked": ["Revoked now", "أُنهي الآن"],
@@ -109,9 +117,18 @@ export const WORDS = {
   "col.source": ["Source", "المصدر"],
   "col.amount": ["Amount", "المبلغ"],
   "col.total": ["Total", "الإجمالي"],
-  "sh.empty": ["Nothing is shared yet. Share a closed period, a " +
-    "journal or a report.", "لم تتم مشاركة أي شيء بعد. شارك فترة مقفلة " +
-    "أو قيدًا أو تقريرًا."],
+  "sh.empty": ["Shared items appear here once something is shared",
+    "تظهر العناصر المشاركة هنا حين تتم مشاركة أول عنصر"],
+  "sh.emptyWhy": ["The outside accountant sees only what is shared with " +
+    "them: a closed period, a journal or a report.",
+  "لا يرى المحاسب الخارجي إلا ما شُورك معه: فترة مقفلة أو قيدًا أو " +
+    "تقريرًا."],
+  "sh.emptyS1": ["Give access to a named accountant with an end date.",
+    "امنح الوصول لمحاسب مسمّى مع تاريخ انتهاء."],
+  "sh.emptyS2": ["Choose a closed period, a journal or a report.",
+    "اختر فترة مقفلة أو قيدًا أو تقريرًا."],
+  "sh.emptyS3": ["Share it, and it is listed here with its comments.",
+    "شاركه فيُدرج هنا مع تعليقاته."],
   "sh.withdrawn": ["Taken back", "تم سحبه"],
   "sh.takeBack": ["Take back", "سحب"],
   "sh.by": ["Shared by {name} on {date}", "شاركه {name} في {date}"],
@@ -154,9 +171,17 @@ export const WORDS = {
   "r.nothing": ["Nothing has been shared yet.",
     "لم تتم مشاركة أي شيء بعد."],
   "r.close": ["Back to the list", "العودة إلى القائمة"],
-  "lg.empty": ["No views yet. Open the accountant's view and each item " +
-    "opened is logged here.", "لا اطلاع بعد. افتح عرض المحاسب وسيُسجَّل " +
-    "هنا كل عنصر يُفتح."],
+  "lg.empty": ["The view log fills when an item is opened",
+    "يمتلئ سجل الاطلاع حين يُفتح أول عنصر"],
+  "lg.emptyWhy": ["Each time the accountant opens a shared item, it is " +
+    "logged with who opened it and when.",
+  "كلما فتح المحاسب عنصرًا مشاركًا سُجِّل مع من فتحه ومتى."],
+  "lg.emptyS1": ["Share an item with the accountant.",
+    "شارك عنصرًا مع المحاسب."],
+  "lg.emptyS2": ["Open the accountant's own view to see what they see.",
+    "افتح عرض المحاسب لترى ما يراه."],
+  "lg.emptyS3": ["Each item opened is logged here.",
+    "يُسجَّل هنا كل عنصر يُفتح."],
   "lg.line": ["View {n}, {on}", "الاطلاع {n}، {on}"],
   "lg.by": ["Opened by {by}", "فتحه {by}"],
   "i.gone": ["This item can no longer be found.",

@@ -122,6 +122,13 @@ export const exitdoc = {
   myLede: "Read the lines, then sign with your name. Signing says you " +
     "have read them. It does not say you have been paid.",
   myNone: "No settlement document has been issued for you.",
+  myGt: "Your settlement document appears here once HR issues it",
+  myGw:
+    "It is made when your leaving is recorded, and you read it here before " +
+    "you sign.",
+  myS1: "HR records your leaving.",
+  myS2: "HR issues your settlement document.",
+  myS3: "You read the lines and sign with your name.",
   myHonest: "Only you and HR can open this document. Hide amounts masks " +
     "the figures on this page.",
   taskTitle: "Read and sign your settlement document",

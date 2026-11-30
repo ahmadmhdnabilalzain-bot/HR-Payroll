@@ -12,8 +12,13 @@ export const EN_PO = {
   "po.new": "New order",
   "po.onlyBuyer": "Only the purchasing officer starts, changes and " +
     "sends orders.",
-  "po.none": "No purchase orders yet. Start one here, or from a " +
-    "signed-off requisition or an awarded quote.",
+  "po.none": "Orders appear here once the first one is started",
+  "po.noneWhy": "A purchase order is what is sent to a supplier once " +
+    "the buying is agreed.",
+  "po.noneS1": "Start one here, or from a signed-off requisition.",
+  "po.noneS2": "Or start one from an awarded quote.",
+  "po.noneS3": "Sign it off, then send it to the supplier.",
+  "po.noneWay": "See requisitions",
   "po.noMatch": "No order matches these filters.",
   "po.filterState": "State", "po.filterSupplier": "Supplier",
   "po.filterReceiving": "Receiving", "po.search": "Search",
@@ -261,8 +266,13 @@ export const AR_PO: Record<keyof typeof EN_PO, string> = {
     "المورد.",
   "po.new": "أمر جديد",
   "po.onlyBuyer": "مسؤول المشتريات وحده يبدأ الأوامر ويغيّرها ويرسلها.",
-  "po.none": "لا توجد أوامر شراء بعد. ابدأ أمرًا هنا، أو من طلب شراء " +
-    "موقَّع أو من عرض سعر تمت ترسيته.",
+  "po.none": "تظهر الأوامر هنا حين يبدأ أول أمر",
+  "po.noneWhy": "أمر الشراء هو ما يُرسل إلى المورد حين يتفق الطرفان على " +
+    "الشراء.",
+  "po.noneS1": "ابدأ أمرًا هنا، أو من طلب شراء موقَّع.",
+  "po.noneS2": "أو ابدأ أمرًا من عرض سعر تمت ترسيته.",
+  "po.noneS3": "وقّعه ثم أرسله إلى المورد.",
+  "po.noneWay": "عرض طلبات الشراء",
   "po.noMatch": "لا يوجد أمر يطابق هذه التصفية.",
   "po.filterState": "الحالة", "po.filterSupplier": "المورد",
   "po.filterReceiving": "الاستلام", "po.search": "بحث",

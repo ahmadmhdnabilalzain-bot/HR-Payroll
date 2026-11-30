@@ -6,7 +6,7 @@ import { Explainable } from "../components/explain/Explain";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Guide, PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { explainCount } from "./explain";
 import { countByKind, listed, readGaps } from "./gaps";
@@ -119,8 +119,9 @@ export function Missing() {
               onClick={() => remind(rows)}>{say("remindAll")}</button>
           </div>)}
         {rows.length === 0 ? (
-          <p className={s.muted} data-testid="dg-none">
-            {say("listNone")}</p>
+          <div data-testid="dg-none">
+            <Guide title={say("gT")} why={say("gW")}
+          steps={[say("g1"), say("g2"), say("g3")]} /></div>
         ) : (
           <ul className={s.list} data-testid="dg-list">
             {rows.map((g) => {

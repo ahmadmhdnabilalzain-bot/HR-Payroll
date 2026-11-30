@@ -315,9 +315,19 @@ export const WORDS = {
   "t.ok": ["Debits equal credits, exactly", "المدين يساوي الدائن تمامًا"],
   "t.bad": ["Debits and credits do not balance",
     "المدين والدائن غير متوازنين"],
-  "t.none": ["Nothing is posted yet, so there is nothing to add up. " +
-    "Sign off the pay run and the accounts fill in.",
-  "لم يُرحَّل شيء بعد. وقّع كشف الرواتب لتمتلئ الحسابات."],
+  "t.none": ["The trial balance fills when the first journal posts",
+    "يمتلئ ميزان المراجعة عند ترحيل أول قيد"],
+  "t.noneWhy": ["Until a journal posts there are no debits or credits to " +
+    "add up, so the two columns have nothing to compare.",
+  "إلى أن يُرحَّل قيد لا يوجد مدين ولا دائن للجمع، فلا شيء في العمودين " +
+    "للمقارنة."],
+  "t.noneS1": ["The pay run is signed off by the General manager.",
+    "يوقّع المدير العام كشف الرواتب."],
+  "t.noneS2": ["The pay run posts its journal to the accounts.",
+    "يُرحِّل كشف الرواتب قيده إلى الحسابات."],
+  "t.noneS3": ["Every account then shows here with its debits and " +
+    "credits.", "ثم يظهر كل حساب هنا مع مدينه ودائنه."],
+  "t.noneWay": ["Open the journals", "افتح القيود"],
   "t.note": ["Built by the engine's trial balance over every posted " +
     "journal. A balance on the wrong side of its account is shown, " +
     "never hidden.", "مبني بميزان المراجعة في المحرك على كل القيود " +

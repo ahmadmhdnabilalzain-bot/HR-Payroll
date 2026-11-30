@@ -3,7 +3,7 @@ import { hrefOf } from "../demo/route";
 import type { ViewProps } from "../kernel/ui";
 import { requestHref, requestsNow } from "../people/hiring/model";
 import { Outside } from "../shell/Outside";
-import { PageHead } from "../ui/templates";
+import { Guide, PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import h from "../people/hiring/hiring.module.css";
 import b from "../ui/button.module.css";
@@ -25,7 +25,11 @@ function Check() {
   return (
     <div className={tp.page}>
       <PageHead title={say("chk.title")} lede={say("chk.lede")} />
-      {rows.length === 0 ? <p className={h.quiet}>{say("chk.none")}</p> : (
+      {rows.length === 0 ? (
+        <Guide title={say("chk.gt")} why={say("chk.gw")}
+          steps={[say("chk.g1"), say("chk.g2"), say("chk.g3")]}
+          way={{ label: say("chk.setup"), href: hrefOf("hirepol") }} />
+      ) : (
         <ul className={h.rows} aria-label={say("chk.title")}>
           {rows.map((r) => {
             const done = checkOf(o.pol.checks, r.id, r.rev);
@@ -62,7 +66,8 @@ function Check() {
           })}
         </ul>
       )}
-      <p><a href={hrefOf("hirepol")}>{say("chk.setup")}</a></p>
+      {rows.length > 0 && (
+        <p><a href={hrefOf("hirepol")}>{say("chk.setup")}</a></p>)}
     </div>
   );
 }

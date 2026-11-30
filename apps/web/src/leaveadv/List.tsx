@@ -1,5 +1,6 @@
 import { hrefOf } from "../demo/route";
 import { Outside } from "../shell/Outside";
+import { Guide } from "../ui/templates";
 import b from "../ui/button.module.css";
 import { Amt, NotPayroll, Page, Status } from "./bits";
 import { AdvPolicyPanel } from "./Policy";
@@ -27,7 +28,10 @@ export function AdvList() {
       {o.ask && <p><a className={`${b.btn} ${b.primary}`}
         href={hrefOf("leaveadv", "new")}>{say("page.ask")}</a></p>}
       <h2 className={s.h2}>{say(work ? "list.all" : "list.mine")}</h2>
-      {items.length === 0 ? <p className={s.muted}>{say("page.none")}</p> : (
+      {items.length === 0 ? (
+        <Guide title={say("g.t")} why={say("g.w")}
+          steps={[say("g.1"), say("g.2"), say("g.3")]} />
+      ) : (
         <ul className={s.rows} aria-label={say("page.title")}>
           {items.map((x) => {
             const st = stateOf(x);

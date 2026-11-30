@@ -3,7 +3,7 @@ import { hrefOf, navigate } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
-import { StatusPill, type StatusTone } from "../ui/templates";
+import { Guide, StatusPill, type StatusTone } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { EVERYONE, type Audience } from "./audience";
 import { Frame } from "./IntranetView";
@@ -49,7 +49,8 @@ export function Manage() {
       {!canWrite(state.role) && <p className={s.note}>
         {say("readOnly")}</p>}
       {items.length === 0 ? (
-        <p className={s.muted}>{say("manageNone")}</p>
+        <Guide title={say("manageNone")} why={say("manageWhy")}
+          steps={[say("manageS1"), say("manageS2"), say("manageS3")]} />
       ) : (
         <ul className={s.list} data-testid="net-manage">
           {items.map((n) => {
