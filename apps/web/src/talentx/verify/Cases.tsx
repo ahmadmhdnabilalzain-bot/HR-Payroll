@@ -2,11 +2,13 @@ import { useState } from "react";
 import { hrefOf } from "../../demo/route";
 import { Button } from "../../ui/Button";
 import { Drawer, useDrawerParam } from "../../ui/Drawer";
-import { PageHead, StatusPill, type StatusTone } from "../../ui/templates";
+import { Guide, PageHead, StatusPill, type StatusTone }
+  from "../../ui/templates";
 import tp from "../../ui/templates/templates.module.css";
 import { isCleared, PROVIDER_LABEL, STATUS_IDS, statusOf, type StatusId }
   from "./model";
 import { useVerify, type V } from "./view";
+import { Outside } from "../../shell/Outside";
 import s from "./verify.module.css";
 
 export const TONE: Record<StatusId, StatusTone> = { open: "neutral",
@@ -20,7 +22,11 @@ function Chips({ v }: { v: V }) {
   return (
     <div className={tp.page}>
       <PageHead title={say("chip.title")} lede={say("chip.lede")} />
-      {mine.length === 0 ? <p className={s.muted}>{say("chip.none")}</p> : (
+      {mine.length === 0 ? <Guide title={say("chip.guideTitle")}
+        why={say("chip.guideWhy")}
+        steps={[say("chip.s1"), say("chip.s2"), say("chip.s3")]}
+        way={{ label: say("chip.way"),
+          href: hrefOf("people", "recruiting") }} /> : (
         <ul className={s.list} aria-label={say("chip.title")}>
           {mine.map((c) => {
             const k = v.fold.cases.find((x) => x.candidateId === c.id &&
@@ -91,7 +97,7 @@ export function Cases() {
   const [filter, setFilter] = useState<StatusId | "all">("all");
   const [why, setWhy] = useDrawerParam("counts");
   if (v.rights.chip) return <Chips v={v} />;
-  if (!v.rights.read) return <p className={s.muted}>{say("na")}</p>;
+  if (!v.rights.read) return <Outside />;
   const count = (id: StatusId): number => fold.cases.filter((c) =>
     statusOf(c) === id).length;
   const rows = fold.cases.filter((c) => filter === "all" ||

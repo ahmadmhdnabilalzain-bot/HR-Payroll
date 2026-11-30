@@ -29,6 +29,18 @@ export const WORDS = {
     "فقط دون أي تفاصيل."],
   "chip.none": ["No candidate on your requisitions.",
     "لا مرشحين على طلباتك."],
+  "chip.guideTitle": ["Status appears when a candidate joins your " +
+    "requisition", "تظهر الحالة عند انضمام مرشح إلى طلبك"],
+  "chip.guideWhy": ["Each candidate on your own requisitions gets one " +
+    "word here once HR opens a check.", "يحصل كل مرشح على طلباتك على كلمة " +
+    "واحدة هنا عندما تفتح الموارد البشرية فحصاً."],
+  "chip.s1": ["A candidate is placed on one of your requisitions.",
+    "يوضع مرشح على أحد طلباتك."],
+  "chip.s2": ["HR opens a background check for that candidate.",
+    "تفتح الموارد البشرية فحص خلفية لذلك المرشح."],
+  "chip.s3": ["The word shows here: cleared or not cleared.",
+    "تظهر الكلمة هنا: مستوفاة أو غير مستوفاة."],
+  "chip.way": ["Open recruiting", "فتح التوظيف"],
   "chip.cleared": ["Verification status: cleared",
     "حالة التحقق: مستوفاة"],
   "chip.not": ["Verification status: not cleared",

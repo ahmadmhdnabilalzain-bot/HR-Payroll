@@ -1,4 +1,4 @@
-import { PageHead } from "../ui/templates";
+import { Guide, PageHead } from "../ui/templates";
 import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
 import { RowLink } from "../ui/RowLink";
@@ -76,7 +76,12 @@ export function MeetingsList() {
           data-new-meeting
           href={hrefOf("meetings", "new")}>{say("list.new")}</a> : undefined} />
       {!o.may && <p className={s.muted}>{say("list.readOnly")}</p>}
-      {seen.length === 0 && <p className={s.muted}>{say("list.none")}</p>}
+      {seen.length === 0 && (
+        <Guide title={say("list.none")} why={say("list.noneWhy")}
+          steps={[say("list.noneS1"), say("list.noneS2"),
+            say("list.noneS3")]}
+          way={o.may ? { label: say("list.new"),
+            href: hrefOf("meetings", "new") } : undefined} />)}
       <Group o={o} id="mt-today" title={say("list.today")} items={todays} />
       <Group o={o} id="mt-up" title={say("list.upcoming")} items={rest} />
       <Group o={o} id="mt-past" title={say("list.past")}

@@ -114,7 +114,8 @@ export function PeopleWorkspace() {
         </header>
         <div role="tablist" aria-label={t("people.wsViews")}
           className={s.views}>
-          {VIEWS.map((v) => (
+          {VIEWS.filter((v) => v === "all" || v === view || n(v) > 0)
+            .map((v) => (
             <button key={v} type="button" role="tab"
               aria-selected={view === v} className={s.view}
               onClick={() => setView(v)}>

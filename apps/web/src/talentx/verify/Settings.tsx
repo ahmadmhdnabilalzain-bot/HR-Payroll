@@ -5,6 +5,7 @@ import tp from "../../ui/templates/templates.module.css";
 import { PROVIDER_LABEL } from "./model";
 import { eventsOf, undoable, useVerify } from "./view";
 import { SETTINGS_CASE } from "./state";
+import { Outside } from "../../shell/Outside";
 import s from "./verify.module.css";
 
 /** `#/talent-verify/settings`: check types, retention, provider. */
@@ -14,7 +15,7 @@ export function VerifySettings() {
   const [months, setMonths] = useState(String(
     fold.settings.retentionMonths));
   const [name, setName] = useState("");
-  if (!v.rights.read) return <p className={s.muted}>{say("na")}</p>;
+  if (!v.rights.read) return <Outside />;
   const n = Number(months);
   const validMonths = Number.isInteger(n) && n >= 1 && n <= 120;
   const undo = undoable(v.state, SETTINGS_CASE, v.state.role);

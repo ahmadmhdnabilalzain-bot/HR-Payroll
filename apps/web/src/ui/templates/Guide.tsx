@@ -14,7 +14,7 @@ export function Guide(p: { title: string; why: string;
   /** What fills the page, in order; two to four short lines. */
   steps?: readonly string[];
   /** The way back or on: one link. */
-  way?: { label: string; href: string };
+  way?: { label: string; href: string } | undefined;
   /** An optional main action beside the way. */
   action?: ReactNode }) {
   const { t } = useLocale();

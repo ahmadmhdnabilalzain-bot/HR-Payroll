@@ -8,6 +8,7 @@ import { CRITERIA, RATINGS, validLink, type Slot } from "./model";
 import { MeetingLink, seqOf, useAssess, whenText } from "./parts";
 import { slotRows, visible } from "./results";
 import { refusal } from "./state";
+import { GuideEmpty } from "./GuideEmpty";
 import s from "./assess.module.css";
 
 /** `#/talent-assess/interviews`: every slot the seat may see. */
@@ -22,7 +23,7 @@ export function Interviews() {
     <div className={t.page}>
       <PageHead title={say("int.title")} lede={say("int.lede")} />
       {hr && <AddSlot />}
-      {rows.length === 0 ? <p className={s.muted}>{say("int.empty")}</p> : (
+      {rows.length === 0 ? <GuideEmpty a="int" /> : (
         <ul className={s.list} aria-label={say("int.title")}>
           {rows.map((slot) => <SlotCard key={slot.id} slot={slot} />)}
         </ul>
