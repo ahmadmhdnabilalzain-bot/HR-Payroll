@@ -237,9 +237,9 @@ export const WORDS = {
   "x.empty": ["No invoice matches, so there is nothing to export.",
     "لا فاتورة مطابقة، فلا شيء للتصدير."],
   "x.schema": ["The file's layout", "تخطيط الملف"],
-  "x.schemaLede": ["MubinFlow's own neutral layout, version 1.0. It is " +
+  "x.schemaLede": ["This product's own neutral layout, version 1.0. It is " +
     "not the layout of any authority or provider.",
-  "تخطيط MubinFlow الخاص المحايد، الإصدار 1.0. وليس تخطيط أي جهة رسمية " +
+  "تخطيط المنتج الخاص المحايد، الإصدار 1.0. وليس تخطيط أي جهة رسمية " +
     "أو مزوّد."],
   "x.verify": ["Verify a file", "تحقق من ملف"],
   "x.verifyLede": ["Choose a file and give the checksum it should have. " +

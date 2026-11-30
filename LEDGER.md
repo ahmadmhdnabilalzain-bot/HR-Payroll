@@ -5927,3 +5927,14 @@ days, with several accounts).
   shader-skills, 3dviz-pro-max, open-3d-skills (plugins); marketplace
   mcp-for-blender added. The setup script is .claude-setup/claude-setup.sh
   (packs: core, coding, security, design, motion, 3d, media, tools...).
+
+### 24dk. Built: finance-b (tax returns, e-invoicing, feeds, bank channel) (30 Nov 2026)
+Built on `claude/build-finance-b`: VAT and corporate tax return workings
+"prepared for filing" with a three-step sign-off, explain drawer per
+figure and a letterhead PDF (`taxreturns`); e-invoicing readiness checks,
+report and generic export with checksum (`einvoice`); Demo bank feed into
+the reconciliation with a status page (`bankfeed`); payment over a bank
+channel with 3 fictional layouts and result matching (`bankchan`). No
+claim of filing, acceptance or an accredited provider anywhere. Notes:
+`docs/verification/{tax-returns,bank-channel,bank-feeds,
+einvoice-readiness}-2026-11-30.md`.

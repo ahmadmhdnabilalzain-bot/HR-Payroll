@@ -53,7 +53,8 @@ function fake(lang: "en" | "ar"): Tax {
     day: (x: string) => x.slice(0, 10) } as unknown as Tax;
 }
 
-const text = (x: unknown): string => JSON.stringify(x);
+const text = (x: unknown): string => JSON.stringify(x, (_k, v) =>
+  typeof v === "bigint" ? v.toString() : v);
 
 describe("the prepared return as a PDF", () => {
   it("VAT: prepared for filing, the note, the boxes, both languages", () => {

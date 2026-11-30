@@ -4,7 +4,7 @@ import { CHECK_IDS, type Doc, type ExportScope, type Finding } from "./model";
 
 /**
  * The generic structured export of the checked invoices, in JSON and
- * XML. The schema is MubinFlow's own and neutral: it is NOT the format
+ * XML. The schema is this product's own and neutral: it is NOT the format
  * of any authority, service provider or software, and a file in it is
  * not an e-invoice. No accredited service provider is appointed or
  * connected, and nothing is sent to or accepted by any authority.
