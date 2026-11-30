@@ -25,6 +25,7 @@ export const GROUPS: readonly Group[] = [
   g("time", "attendance", "Attendance", "الحضور"),
   g("time", "rosters", "Rosters", "المناوبات"),
   g("time", "overtime", "Overtime", "العمل الإضافي"),
+  g("time", "billing", "Project billing", "فوترة المشاريع"),
   g("pay", "month", "This month", "هذا الشهر"),
   g("pay", "changes", "Changes", "التغييرات"),
   g("pay", "owed", "Owed and leaving", "المستحقات والمغادرة"),

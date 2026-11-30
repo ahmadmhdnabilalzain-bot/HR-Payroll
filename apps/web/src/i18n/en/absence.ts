@@ -176,4 +176,47 @@ export const absence = {
   evPerson: "Person",
   evRequest: "Request",
   evHold: "Salary hold",
+  // The Bradford score (24dj): off until HR switches it on.
+  bfTitle: "Bradford score",
+  bfLede: "A flag for a conversation: the spells of unplanned absence, " +
+    "squared, times the days absent, over the last 52 weeks. It changes " +
+    "no pay and no record.",
+  bfOff: "The Bradford score is switched off, so no score is shown " +
+    "anywhere. HR can switch it on below.",
+  bfSetTitle: "Setting",
+  bfSwitch: "Show the Bradford score",
+  bfBands: "Trigger bands: the scores from which each band applies, " +
+    "separated by commas",
+  bfBandsBad: "Enter whole numbers above zero, for example " +
+    "51, 125, 201, 401.",
+  bfSaved: "Saved.",
+  bfOverTitle: "People over a band",
+  bfOverLede: "A list for HR to act on by talking to the person. " +
+    "Nothing here changes pay.",
+  bfNone: "Nobody is over the first band.",
+  bfPerson: "Person",
+  bfSpells: "Spells",
+  bfDays: "Days",
+  bfScore: "Score",
+  bfBand: "Band",
+  bfBandWord: "Band {n}",
+  bfBelow: "Below the first band",
+  bfWhy: "How it is worked out",
+  bfWhyFor: "How it is worked out: {name}",
+  bfDrawer: "Bradford score: {name}",
+  bfFormula: "S x S x D = {s} x {s} x {d} = {score}",
+  bfRule: "S is the number of spells of absence and D the total days " +
+    "absent, over the 52 weeks from {from} to {to}. Only sick leave and " +
+    "unauthorised absence count; planned leave never does. Days are " +
+    "working days, Monday to Friday, each counted once. Absence with " +
+    "only a weekend between is one spell.",
+  bfSpellsTitle: "Spells in these 52 weeks",
+  bfSpell: "{from} to {to}: {n} working days ({kinds})",
+  bfNoSpells: "No spell in these 52 weeks, so the score is 0.",
+  bfNoPay: "No pay effect: this is a flag for HR to talk to the person.",
+  bfBandsLine: "Bands start at {list}.",
+  bfPersonLine: "{score} ({band})",
+  bfBack: "Back to absences",
+  bfOpen: "Open the person",
+  bfClose: "Close",
 } satisfies EnNamespace;

@@ -1,11 +1,13 @@
 {
  "hr": [
   "#/absence",
-  "#/absence/balances"
+  "#/absence/balances",
+  "#/absence/bradford"
  ],
  "gm": [
   "#/absence",
-  "#/absence/balances"
+  "#/absence/balances",
+  "#/absence/bradford"
  ],
  "manager": [
   "#/absence",

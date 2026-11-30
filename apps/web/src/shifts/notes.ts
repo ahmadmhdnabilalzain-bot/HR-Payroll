@@ -51,5 +51,19 @@ export function shiftNotes(d: DemoData, s: DemoState): Note[] {
         itemHref("shift-swap", w.id), "action"));
     }
   }
+  const hr = d.people.personas().hrId;
+  for (const c of v.changes) {
+    const br = d.shifts.people.find((x) => x.id === c.employeeId)?.branchId;
+    const boss = d.shifts.branches.find((x) => x.id === br)?.managerId;
+    const free = (who: string | undefined): who is string => who !==
+      undefined && c.by !== who && c.employeeId !== who;
+    const target = free(boss) ? boss : hr;
+    if (c.decided === null && target === me && free(me)) {
+      out.push(make(me, `shn:change:${c.id}`, "A shift change to sign off",
+        `${d.shifts.people.find((x) => x.id === c.employeeId)?.name ?? ""}, ${
+          d.shifts.lib.dayWord(c.date)}.`, on, itemHref("shift-swap",
+          c.id), "action"));
+    }
+  }
   return out;
 }

@@ -98,11 +98,21 @@ const ADDED = {
     "pay.bulk-settle", "pay.resettle", "pay.salary-history",
     "pay.bank-records",
     // Attendance in pay and back from long leave (payroll depth D).
-    "setup.attendance-pay", "time.duty-resumption"],
-  sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
+    "setup.attendance-pay", "time.duty-resumption",
+    // Comp-off ledger and the Bradford score (time extras, slice a).
+    "time.bradford", "time.comp-off-ledger", "me.comp-off",
+    // The work-from-home desktop agent (slice c, 30 Nov).
+    "me.wfh-agent", "time.wfh-agent",
+    // Attendance devices (IT's panel only).
+    "time.devices", "time.device-punches",
+    // Project billing (build-time-extras, slice e).
+    "time.billing", "time.billing-drafts", "me.project-hours"],
+  sections: [
+    "commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
     "warnings", "exitdoc", "payelements", "gratacc", "loanask", "bulkexit",
-    "payhist", "attpay", "resume"],
+    "payhist", "attpay", "resume", "compoff", "wfh-agent", "devices",
+    "billing"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -161,7 +171,19 @@ const ADDED = {
     "bx-run-sign", "bx-run-decline", "bx-run-paid", "bx-run-undo",
     "ph-store", "ph-unstore", "ph-swift",
     // Attendance in pay and back from long leave (payroll depth D).
-    "attpay-policy", "resume-confirm", "resume-undo", "resume-policy"],
+    "attpay-policy", "resume-confirm", "resume-undo", "resume-policy",
+    // Comp-off (time extras, slice a).
+    "co-work", "co-ask", "co-sign", "co-decline", "co-undo", "co-withdraw",
+    "co-rule",
+    "wfha-consent", "wfha-withdraw", "wfha-start", "wfha-send",
+    "wfha-pause", "wfha-resume", "wfha-stop", "wfha-history",
+    "wfha-retention",
+    // Attendance devices: registry, import, match.
+    "dev-add", "dev-edit", "dev-status", "dev-import", "dev-match",
+    "dev-decline", "dev-reopen",
+    // Project billing (slice e).
+    "bill-log", "bill-unlog", "bill-sign", "bill-unsign", "bill-draft",
+    "bill-hand", "bill-withdraw"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -175,8 +197,12 @@ const ADDED = {
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
     "payElements", "gratAcc", "loanAsk", "bulkExit", "payHist",
     // Payroll depth D.
-    "attPay", "resumes", "resumePolicy"],
-  slices: 23,
+    "attPay", "resumes", "resumePolicy",
+    // Time extras.
+    "compOff", "wfhAgent",
+    "punchDevices", "devicePunches", "deviceSeq",
+    "billLogs", "billSigned", "billDrafts", "billSeq"],
+  slices: 26,
 };
 
 /**
@@ -322,8 +348,8 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "gexport", "hrflags", "leaveadv", "ledger", "loanask",
-        "otherpay", "pay", "payables",
+        "absence", "devices", "gexport", "hrflags", "leaveadv", "ledger",
+        "loanask", "otherpay", "pay", "payables",
         "payrun", "people-expiry",
         "people-more", "people-requests", "resign", "timeoff", "warnings"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
