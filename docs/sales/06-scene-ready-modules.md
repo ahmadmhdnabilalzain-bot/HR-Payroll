@@ -12,20 +12,20 @@ A scene may never show: (1) an empty screen; (2) a zero total that should not be
 
 ## Counts
 
-**114 modules judged: 14 scene-ready (yes), 84 partly, 16 not (no).** The unit is a product module: the 108 `apps/web/src/*/module.ts` folders of wave 8, plus the 6 release-candidate-2 modules. (The kernel registry lists 191 entries; 83 of them are sub-areas folded under their parent, for example the `desk-*`, `people-*`, `intel-*`, `talentx-*` and `setup-*` entries. Their screens are covered under the parent.)
+**114 modules judged: 11 scene-ready (yes), 87 partly, 16 not (no).** The unit is a product module: the 108 `apps/web/src/*/module.ts` folders of wave 8, plus the 6 release-candidate-2 modules. (The kernel registry lists 191 entries; 83 of them are sub-areas folded under their parent, for example the `desk-*`, `people-*`, `intel-*`, `talentx-*` and `setup-*` entries. Their screens are covered under the parent.)
 
 | Group | Modules | Yes | Partly | No |
 |---|---|---|---|---|
-| HR and Payroll | 45 | 2 | 34 | 9 |
+| HR and Payroll | 45 | 1 | 35 | 9 |
 | CRM and Sales | 5 | 0 | 5 | 0 |
 | Purchase and Inventory | 3 | 0 | 3 | 0 |
 | Finance and Bookkeeping | 14 | 0 | 13 | 1 |
-| Hiring and Talent | 8 | 2 | 6 | 0 |
+| Hiring and Talent | 8 | 1 | 7 | 0 |
 | Insights and Reports | 5 | 1 | 4 | 0 |
-| other | 34 | 9 | 19 | 6 |
-| **Total** | **114** | **14** | **84** | **16** |
+| other | 34 | 8 | 20 | 6 |
+| **Total** | **114** | **11** | **87** | **16** |
 
-The "other" group holds platform and shell modules (34 entries, including the 6 RC2 modules that did not fit the six groups: helpdesk, contracts are "other"; subscriptions is placed in Finance and Bookkeeping, manufacturing in Purchase and Inventory, marketing and pos in CRM and Sales).
+The "other" group holds the platform, shell and vertical modules (34 entries) and two RC2 modules (helpdesk, contracts). The other four RC2 modules sit in the six groups: subscriptions in Finance and Bookkeeping, manufacturing in Purchase and Inventory, marketing and pos in CRM and Sales.
 ## Film these first (clean today)
 
 From the audits and from the deal-kit script (`01-demo-script-20min.md`), the safest scenes, in the order that fills the screens:
@@ -66,7 +66,7 @@ Checked on 30 Nov 2026 by opening each screen again on the new build (and by re-
 
 | Rank | Problem | Where | Rule |
 |---|---|---|---|
-| 1 | After the story the October sign-off still reads as outstanding in places: `#/time-off/tasks` "Sign off the October pay run ... 1 day overdue"; `#/reports/trend`, `#/reports/forecast`, `#/reports/board-pack` say "waiting for sign-off" beside "signed off"; `#/home/tasks` "Was due 19 Oct 2026, 8 days ago". | HR, reports | 3, 4 |
+| 1 | The October sign-off reads as outstanding in places (the overdue task also shows on a fresh load, before any story): `#/time-off/tasks` "Sign off the October pay run ... 1 day overdue"; `#/reports/trend`, `#/reports/forecast`, `#/reports/board-pack` say "waiting for sign-off" beside "signed off"; `#/home/tasks` "Was due 19 Oct 2026, 8 days ago". | HR, reports | 3, 4 |
 | 2 | Counts that disagree between screens: attendance today "28 of 30 in" (Jose Reyes "Not in yet") against "29 of 30 in" ("In 08:03"); comp-off "None to take" against 1.5 to take; documents expiring "9 within 30 days" against 8, 4 / 6 / 12 expired on four screens; OKR 59 key results and 15 at risk against 31 and 6; Recruiting 10 candidates against "8 in process", vacancy counts 4 and 4 against 5 and 3, and Layla Barakat's interview on 29 Oct against 2 Nov. | HR, Hiring, reports | 4 |
 | 3 | Dates after the demo day shown as done or current: Insights data to 22 Nov; Configuration versions "5 (Current) 2 November 2026"; Law watch and Desk midday "read on 29 and 30 November 2026"; Entities pay date 28 Oct against Home 30 Oct. | Insights, platform, finance | 3 |
 | 4 | Past-due items: Sales invoices due 24 and 29 Sep; Fleet reminders; Desk "ip-leak" 16 steps "Past due"; Recruiting scorecard "due 26 October"; Documents "Expired ... Start renewal"; Government letters "Overdue by 3 days". | Sales, fleet, desk, hiring, HR | 3 |
@@ -88,7 +88,8 @@ Checked on 30 Nov 2026 by opening each screen again on the new build (and by re-
 - Modules that are feeders with no screen of their own (nav, item, shell) are judged from the nearest filmable screen.
 - RC2 modules are judged as shipped on their own branch; they are not in wave 8.
 - Findings use the screen text as read; where two agents' counts disagree with the sheet in `05-demo-gaps.md` the newer reading is shown.
-- Advisor: no advisor tool is available in this session; an independent reviewer was run instead (see the report to the controller).
+- Advisor: no advisor tool is available in this session; an independent reviewer was run instead. It moved three modules from yes to partly (gratacc: AED 0.00 rows and "Posting to the ledger: Off"; postings and messages: need a prep action or show an empty "Pick a conversation" pane), which is why the totals read 11 / 87 / 16.
+- Several "no" modules still have one filmable screen (for example the absence entitlements table, the other-pay explainer). "No" means no screen that passes the rule across the module's main routes; the one screen is listed if it passes.
 
 
 ## HR and Payroll
@@ -96,7 +97,7 @@ Checked on 30 Nov 2026 by opening each screen again on the new build (and by re-
 | Module | Name | Main routes | Scene-ready | State |
 |---|---|---|---|---|
 | dayrules | Day and overtime rules | `#/dayrules`, `#/dayrules/days` | **yes** | fresh |
-| gratacc | Gratuity by date | `#/gratacc` | **yes** | fresh |
+| gratacc | Gratuity by date | `#/gratacc` | **partly** | fresh |
 | airticket | Air tickets | `#/airticket/my`, `#/airticket/register`, `#/airticket/claims` ... | **partly** | fresh |
 | bankchan | Bank channel | `#/bankchan` | **partly** | prep |
 | benchmarks | Pay benchmarks | `#/benchmarks`, `#/benchmarks/people`, `#/benchmarks/gaps` | **partly** | prep |
@@ -153,7 +154,7 @@ _Good as a settings plus read-only screen; choose Maria Santos on the days page.
 - **Days from hours, October** (`#/dayrules/days`, fresh): Month 2026-10, 19 working days '8h of 8h Full day'; at a glance 'Full day 19 day(s)'
 - **Days from hours with an absence (Maria Santos)** (`#/dayrules/days`, prep): pick Maria Santos in Person: 'Full day 16 day(s), Absence 3 day(s)'
 
-### Gratuity by date (`gratacc`): yes, fresh
+### Gratuity by date (`gratacc`): partly, fresh
 _Filmable fresh or story; film the top block and the first non-zero rows, scroll past the UAE-national zero rows._
 
 **Screens that break the rule:**
@@ -745,11 +746,11 @@ _prep: open a shift at #/pos/till (type 5 in the AED 100 box, click Open the shi
 - `#/pos/setup`: Discount limit table (Manager, HR manager, General manager) shows blank cells in the page text; check visually before filming. Overview after a sale says '1 receipts today'.
 
 **Best features to film:**
-- **Till basket and card payment** (`#/pos/till`, prep): After opening a shift (count 5 x AED 100 float) and adding Printer toner, black AED 420.00 + Wireless mouse AED 45.00: Subtotal AED 465.00, VAT AED 23.25, Total AED 488.25; pay with 'Card for the full amount' (Demo terminal).
+- **Till basket and card payment** (`#/pos/till`, prep): After opening a shift (count 5 x AED 100 float) and adding Printer toner, black + Wireless mouse: Subtotal AED 465.00, VAT AED 23.25, Total AED 488.25; pay with 'Card for the full amount' (Demo terminal).
 - **Demo receipt** (`#/pos/till`, prep): 'Sale T1-0006 is complete.' Receipt T1-0006, cashier Fatima Al Ketbi, date 27 October 2026, VAT breakdown SR net AED 465.00 / VAT AED 23.25, 'Accepted by the demo terminal, DEMO-0004', Download receipt PDF.
 - **Overview takings after a sale** (`#/pos`, prep): Today's sales AED 488.25, shift SH-T1-0002 'Open since 27 October 2026'.
 - **Receipt list** (`#/pos/sales`, fresh): T1-0005 AED 104.25, T1-0004 AED 280.09, T1-0003 AED 99.98, T1-0002 AED 660.45, T1-0001 AED 67.73 (cashier Juma Al Zaabi, 28 Sept); after prep T1-0006 AED 488.25 dated 27 October 2026 on top.
-- **Price list with stock link** (`#/pos/products`, fresh): Full catalogue with SKU and barcode (Printer toner, black TON-K1 AED 420.00, A4 copy paper PAP-A4 AED 110.00, Wireless mouse AED 45.00 ...), SR/ZR VAT codes, 'Takes from stock item'.
+- **Price list with stock link** (`#/pos/products`, fresh): Full catalogue with SKU and barcode (Printer toner, black TON-K1, A4 copy paper PAP-A4, Wireless mouse ...), SR/ZR VAT codes, 'Takes from stock item'.
 - **Return against a receipt** (`#/pos/returns`, fresh): 'Returns made': RF-T1-0001 of T1-0002, 28 September 2026, AED 441.00; find a receipt by number or barcode (needs open shift to refund).
 - **VAT rule source** (`#/pos/setup`, fresh): VAT 5% with rule pack ae-vat, FTA VAT Returns User Guide V4.0, read only.
 
@@ -1039,7 +1040,7 @@ _Own data, not tied to demo customers; cut the 'Due to bill'/'Next cycle' lines 
 - **Recurring revenue headline** (`#/subscriptions`, fresh): Monthly recurring revenue AED 20,341.67 (ties: 1,800 + 2,000 + 1,541.67 + 15,000), Annual recurring revenue AED 244,100.00, Live contracts 4, Paused contracts 1, Renewals note '1 contract(s) end inside the reminder window'. Film only the KPI row, cut before the 'Due to bill' box.
 - **Contract list with status filter** (`#/subscriptions/contracts`, fresh): Six contracts SUB-0001..0006 (Gold membership monthly AED 1,800.00, Business plan annual 24,000.00, Fleet motor policy annual 18,500.00, Cleaning quarterly 45,000.00, Silver membership 950.00 Cancelled, Team plan 2,400.00 Paused) with All/Active/Paused/Cancelled/Ended tabs. Hide the 'Next cycle' lines.
 - **Renewals with days left** (`#/subscriptions/renewals`, fresh): 'As at 27 October 2026': SUB-0005 Blue Dune Cafe 1 Nov 2026, 5 days, Cancelled; SUB-0003 Sandstone Foods LLC 15 Nov 2026, 19 days, Active, 'Reminder'; SUB-0004 66 days; SUB-0001 125; SUB-0006 217; SUB-0002 445. Day counts tie to the demo day. Renew button page: 'Active Term ends 15 November 2026 (19 days left)'.
-- **Industry plan templates** (`#/subscriptions/plans`, fresh): Four templates (Facilities contracts, Gym and club membership, Insurance policy renewals, Software service) each with plans and net prices, e.g. Security cover annual AED 96,000.00, Enterprise plan annual 72,000.00, tax code SR.
+- **Industry plan templates** (`#/subscriptions/plans`, fresh): Four templates (Facilities contracts, Gym and club membership, Insurance policy renewals, Software service) each with plans and net amounts per cycle (read them off the screen).
 - **Customer statements and one customer's statement** (`#/subscriptions/statements`, fresh): Billed/Received/Owed per customer, all ties (Corniche 141,750.00; Desert Rose 13,230.00 = 7 x 1,890.00; Falcon 25,200.00; Oasis 10,080.00; Sandstone 19,425.00; Blue Dune 8,977.50). Per-customer page has a Total row. Owed is 0.00 fresh.
 - **Run billing makes draft invoices** (`#/subscriptions/billing`, prep): Click 'Run billing' on 'Cycles due on 27 October 2026': SUB-0001 net 1,800.00 VAT 90.00 total 1,890.00 and SUB-0004 net 45,000.00 VAT 2,250.00 total 47,250.00; Sales invoices then lists two 'Draft (no number yet)' dated 27 October 2026, due 26 November 2026 for those totals.
 - **Sign-off then statements show what is owed** (`#/subscriptions/statements`, prep): After Run billing, HR 'Send for sign-off' and General manager 'Sign off and issue' on both drafts: INV-0005 and INV-0006 Issued; Corniche billed 189,000.00 / received 141,750.00 / owed 47,250.00; Desert Rose billed 15,120.00 / received 13,230.00 / owed 1,890.00; contract SUB-0001 Next cycle moves to 1 November 2026.
@@ -1076,7 +1077,7 @@ _Nothing filmable with filled data without a multi-step prep; skip for the reel.
 | Module | Name | Main routes | Scene-ready | State |
 |---|---|---|---|---|
 | learning | Learning (courses, paths, expiring trainings) with skills, training, succession and talent extras | `#/learning`, `#/learning/catalogue`, `#/learning/paths` ... | **yes** | fresh |
-| postings | Job postings and career page | `#/careers`, `#/people/recruiting/postings`, `#/people/recruiting/pool-match` | **yes** | prep |
+| postings | Job postings and career page | `#/careers`, `#/people/recruiting/postings`, `#/people/recruiting/pool-match` | **partly** | prep |
 | engage | Engagement (surveys, recognition wall) | `#/engage/surveys`, `#/engage/builder`, `#/engage/wall` ... | **partly** | fresh |
 | hirecost | Hiring costs (cost of hire, Emiratisation plan, candidate data retention) with the hiring budget | `#/hirecost`, `#/hirecost/emirati`, `#/hirecost/report` ... | **partly** | fresh |
 | hirepol | Hiring setup and checks | `#/hirepol`, `#/hirepol/check` | **partly** | fresh |
@@ -1104,7 +1105,7 @@ _Figures tie across the learning screens. Prefer /learning, /learning/reports an
 - **Succession report** (`#/talent-succession/report`, fresh): 'As of 27 October 2026': Finance manager High risk Thin score 4; Branch manager Medium Thin 3; Head of corporate banking High Strong 12; Total ready now 1, 1-2 years 2, 3+ years 2, emergency 1, score 19.
 - **Training courses and next sessions** (`#/people/talent/training`, fresh): 5 courses: Fire safety briefing '0 completed, 22 booked', 'Session 4 Nov 2026 at 10:00'; Leading a team '10 booked', 'Session 24 Nov 2026 at 09:30'; Customer data protection '29 completed'.
 
-### Job postings and career page (`postings`): yes, prep
+### Job postings and career page (`postings`): partly, prep
 _Careers page works fresh; the posting walk needs two button clicks (prep). Note the candidate-count mismatch: vacancies says 4 and 4, the pipeline says 5 (Relationship manager) and 3 (Credit analyst)._
 
 **Screens that break the rule:**
@@ -1351,7 +1352,7 @@ _Fresh state is clean for the pay reports; run the standard story first only if 
 | helpdesk (RC2 branch) | Customer service and helpdesk | `#/helpdesk`, `#/helpdesk/tickets`, `#/helpdesk/tickets/tk-s15` ... | **yes** | fresh |
 | item | Item page (one page for any clickable item) | `#/item/pay-issue/<id>`, `#/people/emp-017` | **yes** | fresh |
 | meetings | Meetings | `#/meetings` | **yes** | fresh |
-| messages | Messages (chat on Home) | `#/messages`, `#/home/messages` | **yes** | prep |
+| messages | Messages (chat on Home) | `#/messages`, `#/home/messages` | **partly** | prep |
 | nav | Navigation (rail, index sheet, areas) | `#/home` | **yes** | fresh |
 | security-review | Security review (requirement mapping) | `#/security-review` | **yes** | fresh |
 | shell | App shell (frame, rail, person menu) | `#/home` | **yes** | fresh |
@@ -1441,7 +1442,7 @@ _Small but clean._
 - **Meetings on Home and calendar** (`#/home`, fresh): Manager Home 'Today's meetings' Join; #/me/calendar lists the same meetings and 'Payday 30 October'
 - **Calendar focus link** (`#/desk/focus`, fresh): '4 Meetings in the next 14 days', '135 Focus minutes cut', 'AED 1,045.00 Estimated meeting cost' (512.50 + 532.50)
 
-### Messages (chat on Home) (`messages`): yes, prep
+### Messages (chat on Home) (`messages`): partly, prep
 _The right pane starts as 'Pick a conversation'; click the October pay run thread first. '13 open tasks' ties to Tasks 'Open 13' (HR)._
 
 **Best features to film:**
