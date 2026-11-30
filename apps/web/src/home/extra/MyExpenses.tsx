@@ -16,6 +16,7 @@ import { useMaskText } from "../../ui/mask";
 import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList } from "../../ui/templates";
 import { fill, X } from "./words";
+import { customRoute, customRouteText } from "../../workflow/asks-hook";
 
 const W = X.claim;
 
@@ -83,7 +84,10 @@ export function MyExpenses() {
     d.state === "draft" && d.by === me);
   const pv = pending?.values ?? {};
   const chain = chainFor(data, state, "expense", me);
-  const routeText = claimRouteText(chain);
+  // A custom route (Setup, Workflow builder) replaces the fixed chain
+  // only while it is switched on; otherwise nothing here changes.
+  const routeText = customRouteText(data, state, "expense", me) ??
+    claimRouteText(chain);
   return (
     <>
       <DropBar target="expense" />
@@ -155,8 +159,11 @@ export function MyExpenses() {
               amount, note: (v["note"] ?? "").trim() };
             const err = data.more.checkClaim(input);
             if (err !== null) return err;
-            const sent = data.signing.chain("expense", me,
-              stepsFor(data, state, "expense"), amount);
+            const custom = customRoute(data, state, "expense", me, amount);
+            const sent = custom === null ? data.signing.chain("expense", me,
+              stepsFor(data, state, "expense"), amount)
+              : { steps: custom.chain, workingDays: custom.workingDays,
+                warnings: custom.route.warnings };
             if (sent.steps.length === 0) return sent.warnings[0] ?? W.noRoute;
             dispatch({ type: "ask-new", draft: { templateId: "expense-claim",
               name: "Expense claim", body: "", letterhead: "plain",
@@ -166,7 +173,8 @@ export function MyExpenses() {
               by: me, role: state.role, claim: { kind: input.kind,
                 date: input.date, amount: fils(amount),
                 note: input.note,
-                ...(vat > 0n ? { vat: fils(vat) } : {}) } } });
+                ...(vat > 0n ? { vat: fils(vat) } : {}) },
+              ...(custom === null ? {} : { wf: custom.route }) } });
             if (pending !== undefined) {
               dispatch({ type: "docread-handover", draftId: pending.id,
                 ref: null });

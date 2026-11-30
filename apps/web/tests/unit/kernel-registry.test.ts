@@ -91,10 +91,12 @@ const ADDED = {
     // Pay benchmarks: the client's own survey bands.
     "benchmarks.bands",
     // Job postings and the pool match (postings module).
-    "people.rec-postings", "people.rec-pool-match"],
+    "people.rec-postings", "people.rec-pool-match",
+    // The workflow builder (24cv, gap 18).
+    "setup.workflows"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc", "benchmarks", "careers"],
+    "warnings", "exitdoc", "benchmarks", "careers", "workflow"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -143,7 +145,9 @@ const ADDED = {
     // Pay benchmarks: import (replace or append) and clear.
     "bm-import", "bm-clear",
     // Job postings, the career page and the pool match.
-    "postings"],
+    "postings",
+    // The workflow builder (24cv, gap 18).
+    "wf-save", "wf-switch"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -156,7 +160,8 @@ const ADDED = {
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
     "benchmarks",
-    "postLog", "nextPost"],
+    "postLog", "nextPost",
+    "wfChains", "wfLog", "nextWf"],
   slices: 17,
 };
 
@@ -306,7 +311,8 @@ describe("the registry equals today's lists", () => {
         "absence", "gexport", "hrflags", "leaveadv", "ledger", "otherpay",
         "pay", "payables",
         "payrun", "people-expiry",
-        "people-more", "people-requests", "resign", "timeoff", "warnings"]);
+        "people-more", "people-requests", "resign", "timeoff", "warnings",
+        "workflow"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
