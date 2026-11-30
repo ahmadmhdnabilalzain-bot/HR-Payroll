@@ -93,10 +93,14 @@ const ADDED = {
     // Gratuity liability and its accrual posting (24da rows 24, 25).
     "gratacc.report",
     // Loans asked for from the portal (24da row 30).
-    "me.loan-ask", "loanask.list"],
+    "me.loan-ask", "loanask.list",
+    // Bulk settlements, resettlement, salary history, SWIFT (24da).
+    "pay.bulk-settle", "pay.resettle", "pay.salary-history",
+    "pay.bank-records"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc", "payelements", "gratacc", "loanask"],
+    "warnings", "exitdoc", "payelements", "gratacc", "loanask", "bulkexit",
+    "payhist"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -148,7 +152,12 @@ const ADDED = {
     "ga-setting",
     // Loans asked for from the portal (24da row 30).
     "lr-send", "lr-sign", "lr-decline", "lr-undo", "lr-withdraw",
-    "lr-paid", "lr-policy"],
+    "lr-paid", "lr-policy",
+    // Bulk settlements and resettlement runs, salary history and SWIFT
+    // codes (24da rows 26, 27 and 37).
+    "bx-book", "bx-unbook", "bx-pay", "bx-pay-undo", "bx-run",
+    "bx-run-sign", "bx-run-decline", "bx-run-paid", "bx-run-undo",
+    "ph-store", "ph-unstore", "ph-swift"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -160,8 +169,8 @@ const ADDED = {
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
-    "payElements", "gratAcc", "loanAsk"],
-  slices: 19,
+    "payElements", "gratAcc", "loanAsk", "bulkExit", "payHist"],
+  slices: 20,
 };
 
 /**

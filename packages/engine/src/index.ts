@@ -74,3 +74,4 @@ export * from "./payments";
 export * from "./sources-emiratisation";
 export * from "./rules/emiratisation-rules";
 export * from "./emiratisation/rules-calc";
+export * from "./bulk";
