@@ -87,10 +87,12 @@ const ADDED = {
     ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS, "time.warnings",
     "me.warnings",
     // The leaver's own settlement page (24cl).
-    "me.settlement-doc"],
+    "me.settlement-doc",
+    // Meetings and the Meeting assistant (24dd).
+    "ops.meetings"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc"],
+    "warnings", "exitdoc", "meetings"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -135,7 +137,12 @@ const ADDED = {
     "warn-issue", "warn-grieve", "warn-answer", "warn-revoke",
     "warn-settings",
     // The settlement settings and a person's contract notice (24cl).
-    "exit-policy-set", "exit-notice-set"],
+    "exit-policy-set", "exit-notice-set",
+    // Meetings (24dd).
+    "meeting-create", "meeting-reply", "meeting-reply-undo",
+    "meeting-take-time", "meeting-cancel", "meeting-minutes",
+    "meeting-task-edit", "meeting-task-accept", "meeting-task-skip",
+    "meeting-task-undo"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -146,8 +153,9 @@ const ADDED = {
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
-    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides"],
-  slices: 16,
+    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
+    "meetings"],
+  slices: 17,
 };
 
 /**
@@ -293,7 +301,7 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "gexport", "hrflags", "leaveadv", "ledger", "otherpay",
+        "absence", "gexport", "hrflags", "leaveadv", "ledger", "meetings", "otherpay",
         "pay", "payables",
         "payrun", "people-expiry",
         "people-more", "people-requests", "resign", "timeoff", "warnings"]);
@@ -303,7 +311,7 @@ describe("the registry equals today's lists", () => {
     expect(r.tasks().map((t) => t.id))
       .toEqual(["hiring", "asks", "recruiting", "absence", "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
-        "otherpay", "pay", "payables", "payrun", "people-expiry",
+        "meetings", "otherpay", "pay", "payables", "payrun", "people-expiry",
         "people-more", "resign", "warnings"]);
   });
 
