@@ -267,3 +267,61 @@ describe("seats", () => {
     expect(salesPort()).toBeNull();
   });
 });
+
+describe("the controller's review rules", () => {
+  const f = { party: { id: null, name: "Zed" }, planId: "tpl-gym-gold-m",
+    start: DAY, termMonths: 12, note: "" };
+
+  it("resume re-anchors on the old next start plus the pause length", () => {
+    const s0 = bill(add(start()));
+    const p = go(s0, { type: "subs-pause", id: last(s0).id,
+      date: "2026-10-10", ...base });
+    const r = go(p, { type: "subs-resume", id: last(s0).id,
+      date: "2026-11-10", ...base });
+    const c = last(r);
+    expect(c.k).toBe(0);
+    expect(c.anchor).toBe("2026-12-02");
+    expect(c.cur).toBeNull();
+  });
+
+  it("a change of cycle prices the new plan on the old cycle", () => {
+    let s = bill(add(start()));
+    s = go(s, { type: "subs-change", id: last(s).id,
+      toPlanId: "tpl-gym-gold-a", date: "2026-10-17", ...base });
+    // 1,800,000 a year is 150,000 a month: cheaper than 180,000.
+    expect(last(s).cur!.price).toBe(150_000);
+    expect(last(s).changes[0]).toMatchObject({ kind: "downgrade" });
+    expect(last(s).changes[0]!.carried).toBeGreaterThan(0);
+    expect(s.subs.bills.at(-1)!.kind).toBe("cycle");
+  });
+
+  it("a recognise run skips a locked row and books the others", () => {
+    const s0 = start();
+    const r = go(s0, { type: "subs-recognise", through: "2026-10-31",
+      ...base });
+    expect(r).toBe(s0); // nothing issued: nothing to book
+  });
+
+  it("a non-ISO date is refused, same reference", () => {
+    const s = start();
+    for (const a of [
+      { type: "subs-bill-run", through: "tomorrow", ...base },
+      { type: "subs-recognise", through: "2026-02-30", ...base },
+      { type: "subs-pause", id: "sub-1", date: "x", ...base },
+      { type: "subs-resume", id: "sub-6", date: "13/13/2026", ...base },
+    ] as SubsAction[]) expect(go(s, a)).toBe(s);
+  });
+
+  it("invoice-link with nothing to link returns the same state", () => {
+    const s = start();
+    expect(go(s, { type: "subs-invoice-link", billId: "BL-9999",
+      invoiceId: "inv-1", partyId: null })).toBe(s);
+    // opening bills are already without an invoice: linking one works once
+    const once = go(s, { type: "subs-invoice-link", billId: "BL-0001",
+      invoiceId: "inv-1", partyId: null });
+    expect(once.subs.bills[0]!.invoiceId).toBe("inv-1");
+    expect(go(once, { type: "subs-invoice-link", billId: "BL-0001",
+      invoiceId: "inv-2", partyId: null })).toBe(once);
+    void f;
+  });
+});

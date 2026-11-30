@@ -653,7 +653,8 @@ describe("the registry equals today's lists", () => {
         "loanask", "meetings", "monitor", "otherpay", "pay", "payables",
         "payrun", "people-expiry", "people-more", "people-requests",
         "peopleterms", "purchase", "resign", "sales", "schedule", "stock",
-        "subscriptions", "suspension", "tempstaff", "timeoff", "warnings", "workflow"]);
+        "subscriptions", "suspension", "tempstaff", "timeoff", "warnings",
+        "workflow"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
