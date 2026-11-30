@@ -5981,3 +5981,53 @@ days, with several accounts).
 - Recommendation recorded for the owner: one codebase with a pack per
   client (packages/tenant) instead of a repository copy per client, because
   every later fix would otherwise be ported to each copy. Owner decides.
+
+### 24dl. Owner direction: editions, and the remaining ledger items (30 Nov 2026)
+- EDITIONS: the product is rented like Zoho and Odoo. 'MubinFlow One' is
+  everything; the others are product groups (HR, Finance, Sales, Inventory,
+  Procurement). A group is a set of modules that cannot run without each
+  other: CRM and sales invoicing are ONE group ('Sales'). Editions are data
+  in the client's pack; the registry derives module switches from the group
+  list; `requires` and ports make sure what remains works; finance stays
+  wired whatever is removed (24dk). Names are working names held as data;
+  the product name only via brand.ts; no prices anywhere in the product.
+  Written in docs/specs/2026-11-30-commercial-modules-contract.md section
+  5; built by build-modularity (task 18).
+- Everything still pending in the ledger was checked row by row (the
+  MASTER-FEATURES rows COMMITTED, AT HANDOVER, OPEN). Rows not covered by
+  tasks 1 to 18 became tasks 19 to 24 in docs/BUILD-BRIEFS.md: people core,
+  leave and expense policy, finance core (statements, close, integrity,
+  books of a small company), talent extras (assessments, background checks,
+  succession, performance-linked pay), report builder and BI link, and
+  security and platform backend. PAY-031, PAY-032, PAY-033, PAY-038 and
+  PAY-049 (mid-month change, deduction basis, repeat-safe run creation,
+  server pay run from stored records, selective payments) touch the same
+  files as build-payroll-depth, so they are task 25, started when that
+  branch is merged. UAE-015 (other UAE pension schemes and GCC social
+  security) is added to build-pension-dews as a primary-sources-only
+  follow-up. Not built, by earlier rulings: wellbeing challenges (PER-025),
+  giving campaigns (PAY-048), salary cards (WPS-014), MOHRE filing
+  (UAE-017), native store apps, push beyond the demo and the phone device
+  matrix (PLT-016 to 018), independent certification (PLT-019).
+- All of them: modules default OFF in the sample company; they merge
+  tonight only if gated by 21:30 Dubai, otherwise they ship in the next
+  deploy.
+
+### 24dm. Owner ruling: master repo, no packs; clients by duplicate and delete (30 Nov 2026)
+- The tenant, pack and edition idea does NOT apply. This repository is the
+  MASTER with every feature built and on. For each client the owner
+  DUPLICATES the repository and removes, adjusts and customises per request.
+  Supersedes: 24dk "one codebase with a pack per client" recommendation,
+  24dl editions as data and module switches, contract rule 8 and sections 3
+  to 5, "default OFF" for the commercial modules (tasks 16 to 24).
+- What stays: one-way dependency, masters on the finance side, ports with a
+  fallback, postings through the hook, industry as data templates (these are
+  what make deletion safe), the product groups as a table of what is sold
+  and deleted together (CRM with sales is one group), no prices.
+- New: a REMOVAL KIT (scripts/remove-module.mjs and docs/ops/
+  new-client-fork.md) proven by a test on a temporary copy for each group and
+  for all optional groups removed (task 18, redirected). Company policy
+  settings of earlier rulings stay. packages/tenant is left alone; stripping
+  it is a separate later job.
+- The new modules are visible in the master; goldens and headline figures
+  are protected by own pages, no seeded postings, and figure proof.
