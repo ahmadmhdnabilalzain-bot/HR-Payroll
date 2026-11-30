@@ -50,6 +50,7 @@ export const WORDS = {
     "البيانات الوصفية؛ وتُنسخ بيانات الصورة دون تغيير. الفرق هو ما أُزيل."],
   "removedBytes": ["Removed: {n} bytes.", "المُزال: {n} بايت."],
   "log": ["Pictures tried", "الصور المجرَّبة"],
+  "logTable": ["Table of pictures tried", "جدول الصور المجرَّبة"],
   "logLede": ["A count only: no file name and no picture is kept.",
     "عدّ فقط: لا يُحفظ اسم ملف ولا صورة."],
   "logTotal": ["{n} tried, {gps} with a location removed",

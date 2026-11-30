@@ -88,7 +88,7 @@ export function PhotoPrivacy(_p: ViewProps) {
             gps })}</p>
           {state.photoLog.length > 0 && (
             <div className={s.scroll} role="region" tabIndex={0}
-              aria-label={say("log")}>
+              aria-label={say("logTable")}>
               <table className={s.table}>
                 <thead><tr>
                   <th scope="col">{say("colNo")}</th>
