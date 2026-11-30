@@ -87,7 +87,10 @@ export function Payslip(q: { id: string }) {
           ...(state.role === "employee" ? []
             : [{ label: t("people.back"), href: hrefOf("people") }]),
           { label: x.name[lang], href: hrefOf("people", q.id) },
-        ]} />
+        ]}
+        {...(allowed && slip !== null ? { state: slip.held !== null
+          ? { word: t("people.slipHeld"), tone: "warning" as const }
+          : { word: t("people.slipIssued") } } : {})} />
       {!allowed ? (
         <p className={p.empty}>{t("people.payslipPrivate")}</p>
       ) : slip === null ? (

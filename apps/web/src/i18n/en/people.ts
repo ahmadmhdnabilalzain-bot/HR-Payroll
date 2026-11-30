@@ -179,4 +179,6 @@ export const people = {
   wsNoHistory: "History with values is not shown for this role.",
   wsNoChanges: "Nothing has changed on this record yet.",
   wsNotRecorded: "no one recorded",
+  slipHeld: "Held",
+  slipIssued: "Issued",
 } satisfies EnNamespace;
