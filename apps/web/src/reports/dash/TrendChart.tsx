@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { useDemo } from "../../demo/state";
 import { useChartMotion } from "../../ui/chartMotion";
 import { compact } from "../../ui/templates";
-import { CopySlide, HiddenChart, useCrosshair }
+import { axisTicks, CopySlide, HiddenChart, useCrosshair }
   from "../../ui/templates/ChartKit";
 import k from "../../ui/templates/ChartKit.module.css";
 import { useLocale } from "../../i18n/LocaleProvider";
@@ -25,20 +25,7 @@ export function useBoxWidth(ref: RefObject<HTMLElement | null>): number {
   return w;
 }
 
-/** 1, 2, 2.5 or 5 times a power of ten, so the ticks read cleanly. */
-export function niceStep(raw: number): number {
-  if (raw <= 0) return 1;
-  const p = 10 ** Math.floor(Math.log10(raw));
-  const m = raw / p;
-  return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
-}
-
-/** Zero-based axis ticks covering the largest value, in four steps. */
-export function axisTicks(max: number): number[] {
-  const step = niceStep(max / 4);
-  const n = Math.max(1, Math.ceil(max / step));
-  return Array.from({ length: n + 1 }, (_, i) => i * step);
-}
+export { axisTicks, niceStep } from "../../ui/templates/ChartKit";
 
 const GUTTER = 52;
 const slotOf = (w: number, n: number): number =>

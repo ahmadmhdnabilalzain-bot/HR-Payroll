@@ -1,5 +1,5 @@
-import { useCallback, useState, type PointerEvent, type RefObject }
-  from "react";
+import { useCallback, useLayoutEffect, useState, type PointerEvent,
+  type RefObject } from "react";
 import { PRODUCT_NAME } from "../../brand";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { copyChart } from "../chartExport";
@@ -76,4 +76,62 @@ export function useCrosshair(slot: (x: number) => number) {
   }, [slot]);
   return { at, setAt, handlers: { onPointerMove: move,
     onPointerLeave: () => setAt(-1) } };
+}
+
+/**
+ * The element's content width (padding left out), kept up to date:
+ * every chart is drawn at this many pixels, one unit to the pixel, so
+ * its text is the size the type scale says on every screen.
+ */
+export function useContentWidth(ref: RefObject<HTMLElement | null>):
+  number {
+  const [w, setW] = useState(0);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (el === null) return undefined;
+    const inner = (): number => {
+      const cs = getComputedStyle(el);
+      return el.clientWidth - (parseFloat(cs.paddingLeft) || 0) -
+        (parseFloat(cs.paddingRight) || 0);
+    };
+    setW(inner());
+    if (typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(() => setW(inner()));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref]);
+  return w;
+}
+
+/**
+ * A count or an amount in short form: "820", "2.1k", "12k", "1.2m".
+ * Under 10k it keeps one decimal, so bars of 1.9k and 2.8k do not both
+ * read "2k"; a trailing ".0" is dropped.
+ */
+export function compactNumber(n: number): string {
+  const a = Math.abs(n);
+  const sign = n < 0 ? "\u2212" : "";
+  const one = (v: number): string => String(Math.round(v * 10) / 10);
+  if (a >= 999500) {
+    const m = a / 1e6;
+    return `${sign}${m >= 10 ? Math.round(m) : one(m)}m`;
+  }
+  if (a >= 9950) return `${sign}${Math.round(a / 1e3)}k`;
+  if (a >= 1e3) return `${sign}${one(a / 1e3)}k`;
+  return `${sign}${Math.round(a)}`;
+}
+
+/** 1, 2, 2.5 or 5 times a power of ten, so the ticks read cleanly. */
+export function niceStep(raw: number): number {
+  if (raw <= 0) return 1;
+  const p = 10 ** Math.floor(Math.log10(raw));
+  const m = raw / p;
+  return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
+}
+
+/** Zero-based axis ticks covering the largest value, in four steps. */
+export function axisTicks(max: number): number[] {
+  const step = niceStep(max / 4);
+  const n = Math.max(1, Math.ceil(max / step));
+  return Array.from({ length: n + 1 }, (_, i) => i * step);
 }

@@ -1,11 +1,12 @@
 import type { Fils } from "@payroll/engine";
-import { useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { useRef } from "react";
 import { useDemo } from "../../demo/state";
 import { motion, useChartMotion } from "../chartMotion";
 import { formatMoney, formatSignedMoney, MINUS }
   from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
-import { CopySlide, HiddenChart } from "./ChartKit";
+import { compactNumber, CopySlide, HiddenChart, useContentWidth }
+  from "./ChartKit";
 import s from "./templates.module.css";
 import { safeAnimate } from "../safeAnimate";
 
@@ -18,34 +19,9 @@ import { safeAnimate } from "../safeAnimate";
 
 const HIDDEN = "••";
 
-/** "953k", "1.2m", "−22k": an axis or bar label. */
+/** "953k", "2.1k", "1.2m", "\u221222k": an axis or bar label. */
 export function compact(f: Fils | bigint): string {
-  const n = Number(f) / 100;
-  const a = Math.abs(n);
-  const sign = n < 0 ? MINUS : "";
-  if (a >= 1e6) return `${sign}${(a / 1e6).toFixed(a >= 1e7 ? 0 : 1)}m`;
-  if (a >= 1e3) return `${sign}${Math.round(a / 1e3)}k`;
-  return `${sign}${Math.round(a)}`;
-}
-
-/** The element's width, kept up to date. */
-function useWidth(ref: RefObject<HTMLElement | null>): number {
-  const [w, setW] = useState(0);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (el === null) return undefined;
-    // The content box: the figure's padding is not ours to draw in.
-    const inner = (): number => {
-      const cs = getComputedStyle(el);
-      return el.clientWidth - parseFloat(cs.paddingLeft) -
-        parseFloat(cs.paddingRight);
-    };
-    setW(inner());
-    const ro = new ResizeObserver(() => setW(inner()));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [ref]);
-  return w;
+  return compactNumber(Number(f) / 100);
 }
 
 export interface BarDatum {
@@ -64,7 +40,7 @@ export function BarChart(p: { data: BarDatum[]; label: string;
   const { state } = useDemo();
   const box = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
-  const w = useWidth(box);
+  const w = useContentWidth(box);
   const h = p.height ?? 240;
   const top = 24;
   const bottom = 28;
@@ -188,7 +164,7 @@ export function Waterfall(p: { steps: WaterfallStep[]; label: string }) {
   const { state } = useDemo();
   const box = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
-  const w = useWidth(box);
+  const w = useContentWidth(box);
   const row = 36;
   const gap = 8;
   const h = p.steps.length * (row + gap) + 28;
