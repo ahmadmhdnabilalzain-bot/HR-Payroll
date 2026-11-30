@@ -54,6 +54,7 @@ const quick = [
   shard("ledger", "quick", 15, spec("ledger", "ledger-export", "bank-feed")),
   shard("payables", "quick", 15, spec("payables", "red-flags",
     "bank-channel")),
+  shard("einvoice", "quick", 15, spec("einvoice-readiness")),
   shard("warnings", "quick", 15, spec("warnings")),
   shard("golden", "quick", 25, spec("golden-text"),
     { project: "desktop" }),
