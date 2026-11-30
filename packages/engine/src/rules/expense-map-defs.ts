@@ -105,7 +105,7 @@ export const EXPENSE_MAP_DEFS: readonly ExpenseMapDef[] = deepFreeze([
   r("small-it", "Small IT equipment", "معدات تقنية صغيرة", "6110",
     "Capitalise or expense is the accountant's call (1210 or 6110)",
     { route: "ap-first" }),
-  r("other", "Other approved expense", "مصروفات أخرى معتمدة", "6690",
+  r("other", "Other signed-off expense", "مصروفات أخرى موقّع عليها", "6690",
     "Held for review; also where a company's own category falls"),
 ]);
 

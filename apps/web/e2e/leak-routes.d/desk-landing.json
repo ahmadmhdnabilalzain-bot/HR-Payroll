@@ -43,5 +43,11 @@
  ],
  "sales_rep": [
   "#/desk/landing"
+ ],
+ "service_manager": [
+  "#/desk/landing"
+ ],
+ "service_agent": [
+  "#/desk/landing"
  ]
 }

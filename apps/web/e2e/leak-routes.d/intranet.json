@@ -80,5 +80,15 @@
   "#/intranet",
   "#/intranet/pages",
   "#/intranet/directory"
+ ],
+ "service_manager": [
+  "#/intranet",
+  "#/intranet/pages",
+  "#/intranet/directory"
+ ],
+ "service_agent": [
+  "#/intranet",
+  "#/intranet/pages",
+  "#/intranet/directory"
  ]
 }

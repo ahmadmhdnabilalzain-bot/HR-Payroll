@@ -22,15 +22,25 @@ afterEach(() => {
 
 describe("settings", () => {
   it("defaults to 10 minutes, 60 seconds and 8 hours, on", () => {
-    use("zarqan");
+    withSession(null);
     expect(sessionSettings("")).toEqual({ enabled: true,
       idleMs: 10 * MIN, countdownMs: 60_000, longSessionMs: 8 * 60 * MIN });
   });
 
-  it("the El Nilein pack sets ten minutes and nothing else", () => {
+  it("is off for every demo tenant, so a talk is never cut short", () => {
+    for (const id of Object.keys(PACKS)) {
+      use(id);
+      expect(sessionSettings("").enabled).toBe(false);
+    }
+  });
+
+  it("the test-only query still switches a demo tenant's on", () => {
     use("elnilein");
-    expect(sessionSettings("")).toEqual({ enabled: true,
-      idleMs: 10 * MIN, countdownMs: 60_000, longSessionMs: 8 * 60 * MIN });
+    expect(sessionSettings("?sessionIdleSeconds=3")).toMatchObject({
+      enabled: true, idleMs: 3000, countdownMs: 60_000 });
+    use("zarqan");
+    expect(sessionSettings("?sessionCountdownSeconds=6")).toMatchObject({
+      enabled: true, idleMs: 10 * MIN, countdownMs: 6000 });
   });
 
   it("a pack can set all three", () => {
@@ -62,7 +72,7 @@ describe("settings", () => {
   });
 
   it("a query can shorten the waits and never lengthen them", () => {
-    use("zarqan");
+    withSession(null);
     expect(sessionSettings("?sessionIdleSeconds=3" +
       "&sessionCountdownSeconds=6")).toMatchObject({ idleMs: 3000,
       countdownMs: 6000 });
@@ -184,6 +194,16 @@ describe("the sign-in time", () => {
     const at = Date.parse("2026-11-29T04:05:00Z");
     expect(clockTime(at, "en")).toBe("08:05");
     expect(clockTime(at, "ar")).toBe("08:05");
+  });
+
+  it("drops a mark from an earlier day and starts again", () => {
+    const DAY = 24 * 60 * MIN;
+    expect(ensureSince(1000)).toBe(1000);
+    expect(ensureSince(1000 + DAY)).toBe(1000);
+    expect(ensureSince(1001 + DAY)).toBe(1001 + DAY);
+    expect(readSince()).toBe(1001 + DAY);
+    expect(ensureSince(1001 + DAY + 60 * MIN, 30 * MIN))
+      .toBe(1001 + DAY + 60 * MIN);
   });
 
   it("lives for the page when storage is blocked", () => {

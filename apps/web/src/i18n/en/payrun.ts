@@ -3,7 +3,7 @@ import type { EnNamespace } from "../types";
 /** The Pay run section: Review, Fix, Approve, Pay. */
 export const payrun = {
   title: "{month} pay run",
-  sub: "Pays on {date}",
+  sub: "Planned pay date {date}",
   steps: "Pay run steps",
   stepOf: "Step {n} of 4",
   review: "Review",
@@ -134,6 +134,7 @@ export const payrun = {
   stepNav: "Previous and next step",
   ibanTypo: "In the file: IBAN typo",
   goFix: "Go to Fix",
+  seePrepared: "See what was prepared",
   onlyGm: "Only {name}, the General manager, can sign off this run.",
   openChecks: { one: "{count} check is not marked reviewed yet.",
     other: "{count} checks are not marked reviewed yet." },

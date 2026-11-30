@@ -25,7 +25,17 @@ export const WORDS = {
     "يمكنهم تجربة صورة."],
   "notPicture": ["That file is not a JPEG or PNG, so it is left as it " +
     "is.", "هذا الملف ليس JPEG أو PNG، لذلك يُترك كما هو."],
-  "none": ["No picture tried yet.", "لم تُجرَّب صورة بعد."],
+  "none": ["The result shows here once a picture is tried",
+    "تظهر النتيجة هنا عند تجربة صورة"],
+  "noneWhy": ["Pick a picture on your own device and what it held is " +
+    "listed, with a note that it is gone.",
+    "اختر صورة من جهازك فيُعرض ما كانت تحمله مع ملاحظة بأنه أُزيل."],
+  "noneS1": ["Pick a JPEG or PNG on your own device.",
+    "اختر صورة JPEG أو PNG من جهازك."],
+  "noneS2": ["Its place, camera and time are removed there.",
+    "يُزال منها المكان والكاميرا والوقت هناك."],
+  "noneS3": ["Only a count is logged: no name, no picture.",
+    "يُسجَّل العدد فقط: لا اسم ولا صورة."],
   "result": ["What was found", "ما وُجد"],
   "camera": ["Camera details found", "بيانات الكاميرا"],
   "time": ["Time taken found", "وقت الالتقاط"],

@@ -5,7 +5,8 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { PageHead } from "../ui/templates";
+import { Outside } from "../shell/Outside";
+import { Empty, PageHead } from "../ui/templates";
 import { staffingSettingOf, type MinimumRow } from "./state";
 import { say } from "./words";
 import s from "./staffing.module.css";
@@ -25,11 +26,7 @@ export function StaffingSetup() {
   const [on, setOn] = useState(now.enabled);
   const [rows, setRows] = useState<MinimumRow[]>(now.minimums);
   if (state.role !== "hr" && state.role !== "gm") {
-    return (
-      <div className={s.frame}>
-        <PageHead title={say(lang, "setTitle")} />
-        <p className={s.muted}>{say(lang, "outside")}</p>
-      </div>);
+    return <Outside />;
   }
   const may = !state.readOnly;
   const depts = data.people.departments();
@@ -54,8 +51,7 @@ export function StaffingSetup() {
           <span className={s.muted}>{say(lang, "switchHelp")}</span>
         </label>
         <div className={s.rows}>
-          {rows.length === 0 && <p className={s.muted}>
-            {say(lang, "rowsNone")}</p>}
+          {rows.length === 0 && <Empty compact title={say(lang, "rowsNone")} />}
           {rows.map((r, i) => (
             <div key={`${r.departmentId}|${r.roleKey ?? ""}|${i}`}
               className={s.rowEdit} data-testid="staffing-row">

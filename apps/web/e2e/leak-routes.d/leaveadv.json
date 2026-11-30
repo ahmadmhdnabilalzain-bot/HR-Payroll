@@ -43,5 +43,11 @@
  ],
  "sales_rep": [
   "#/leaveadv"
+ ],
+ "service_manager": [
+  "#/leaveadv"
+ ],
+ "service_agent": [
+  "#/leaveadv"
  ]
 }

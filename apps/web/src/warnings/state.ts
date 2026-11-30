@@ -1,3 +1,5 @@
+import { SEED_CASES, SEED_NEXT } from "./seed";
+
 /**
  * Warnings from attendance (LEDGER 24ce). Three kinds of rule, one
  * ladder of two rungs, and the cases HR books. A rule only suggests: HR
@@ -187,8 +189,14 @@ export type WarnAction =
   | { type: "warn-sick-decide"; id: string; unpaid: boolean;
     days: string[]; note: string; on: string; by: string };
 
-export const WARN_INITIAL: WarnSlice = { warnCases: [],
+/** No case at all: the slice before the demo's seed (tests start here
+ * to walk a flow from nothing). */
+export const WARN_EMPTY: WarnSlice = { warnCases: [],
   warnSettings: DEFAULT_SETTINGS, warnSeq: 1 };
+
+/** The start state: the seeded history (seed.ts), every rule off. */
+export const WARN_INITIAL: WarnSlice = { warnCases: [...SEED_CASES],
+  warnSettings: DEFAULT_SETTINGS, warnSeq: SEED_NEXT };
 
 export const referenceOf = (on: string, n: number): string =>
   `WRN-${on.slice(0, 4)}-${String(n).padStart(4, "0")}`;

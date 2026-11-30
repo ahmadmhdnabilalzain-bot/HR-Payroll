@@ -72,6 +72,6 @@ export const govItem: Resolver = (c, id) => {
       "After a sign-off, the confirmation on the checker's own device.",
       "An account change then waits out its cooling-off."],
     fix: { kind: "intel", ref: id },
-    record: { href: govHref("step-up"), label: "Open step-up approvals" },
+    record: { href: govHref("step-up"), label: "Open step-up sign-offs" },
     pay: true, facts: [] };
 };

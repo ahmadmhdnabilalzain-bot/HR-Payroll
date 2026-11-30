@@ -264,7 +264,7 @@ function ChartImport(p: { api: GexApi; say: Say }) {
   const rows = useMemo(() => dry === null ? [] : dry.problems, [dry]);
   if (!api.canAsk) {
     return (
-      <section className={l.card} aria-label={say("a.chart")}>
+      <section className={l.card} aria-label={say("a.chart")} data-static="">
         <h2 className={l.h2}>{say("a.chart")}</h2>
         {api.chart.length === 0 ? <Empty compact title={say("a.chartNone")} />
           : <p className={l.note}>{say("a.chartHave",
@@ -273,7 +273,7 @@ function ChartImport(p: { api: GexApi; say: Say }) {
     );
   }
   return (
-    <section className={l.card} aria-label={say("a.chart")}>
+    <section className={l.card} aria-label={say("a.chart")} data-static="">
       <h2 className={l.h2}>{say("a.chart")}</h2>
       <p className={l.note}>{say("a.chartLede")}</p>
       {api.chart.length === 0 ? <Empty compact title={say("a.chartNone")} />
@@ -335,8 +335,9 @@ function History(p: { api: GexApi; say: Say }) {
   const { lang } = useLocale();
   const done = api.gex.flatMap((e) => e.kind === "decide" ? [e] : [])
     .reverse();
+  // A log of decisions and an empty chart: information only.
   return (
-    <section className={l.card} aria-label={say("a.history")}>
+    <section className={l.card} aria-label={say("a.history")} data-static="">
       <h2 className={l.h2}>{say("a.history")}</h2>
       {done.length === 0 ? <Empty compact title={say("a.noHistory")} />
         : (

@@ -14,12 +14,11 @@ const TYPES = Object.fromEntries(CONN_ACTIONS.map((t) => [t, true])) as
 
 /**
  * Named connectors (LEDGER 24cv, which supersedes 24ci and 24cj for
- * named connectors). Eight mappers: Xero, QuickBooks, Zoho Books, Tally,
- * SAP, Oracle, Odoo and Dynamics. Each writes the journals in the
- * target's own import layout, with its own account mapping, and checks
- * a supplier or customer file in that layout. They are NOT partner
- * certifications and call no system: the vendor's name is a plain label
- * and the layout is modelled on the product's published import format.
+ * named connectors). Eight demo adapters: four accounting packages and
+ * four ERP systems, named only by category. Each writes the journals in
+ * a generic import layout, with its own account mapping, and checks a
+ * supplier or customer file in that layout. They call no system and
+ * name no vendor.
  */
 export default defineModule({
   id: "connectors",

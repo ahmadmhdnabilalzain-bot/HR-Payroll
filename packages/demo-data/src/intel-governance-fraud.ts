@@ -240,7 +240,7 @@ export function fraudFindings(facts: FraudFacts,
         out.push(make("dormant-paid", "Paid with no recent activity",
           [p.id], [`Last activity ${day(p.lastActivityOn)}, ${idle} days ` +
             `ago (the limit is ${s.dormantDays}).`,
-          "No approved leave covers the gap."],
+          "No booked leave covers the gap."],
         `Activity from the ${p.activitySource}.`));
       }
     }

@@ -51,5 +51,11 @@
  ],
  "sales_rep": [
   "#/absence/person/emp-017"
+ ],
+ "service_manager": [
+  "#/absence/person/emp-017"
+ ],
+ "service_agent": [
+  "#/absence/person/emp-017"
  ]
 }

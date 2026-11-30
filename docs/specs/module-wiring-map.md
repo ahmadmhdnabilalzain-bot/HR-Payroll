@@ -13,6 +13,7 @@ imports an adapter.
 
 | Pair | Port (owner file) | Real adapter | Effects (action types) | Fallback (port off) |
 |---|---|---|---|---|
+| helpdesk to CRM | `helpdesk/ports.ts` CustomerPort | `crm-helpdesk.adapter.ts` | a ticket can name the CRM contact by e-mail address or name (advice only; no CRM record is changed) | the typed name is kept, no lookup |
 | crm to sales | `crm/ports.ts` SalesPort | `crm-sales.adapter.ts` (+ -port, -effect, -link) | `crm-quote-convert`: sales customer + invoice DRAFT, ids written back to the quote and CRM account | CRM keeps its own customer and draft |
 | purchase to stock | `purchase/ports.ts` StockPort (`provideStock`) | `purchase-stock.adapter.ts` (+ -items, -moves, -reorder, -effects) | `pur-gr-receive`/`pur-gr-undo`: `stk-in` / `stk-void` by receipt ref; stock out/adjust/void: one draft requisition per low item | receipt only, accrual to the line's own account, no requisition |
 | purchase to payables | `purchase/ports.ts` PayablesPort | `purchase-payables.adapter.ts` | `pur-inv-handoff`: refused whole when the supplier is not in Payables | order closes at receipt, no bill |

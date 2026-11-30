@@ -1,6 +1,7 @@
 import { fils } from "@payroll/engine";
 import { reducedMotion } from "../demo/motion";
 import { useDemo } from "../demo/state";
+import { amountsHidden } from "../ui/mask";
 import { formatMoney } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { fly } from "../ui/flight";
@@ -50,7 +51,7 @@ export function useIbanFlight(): (o: { from: Element | null;
     const from = o.from?.getBoundingClientRect();
     const to = fileTotal();
     if (delta <= 0n || from === undefined || to === null ||
-      state.hideAmounts || !inView(to)) return later();
+      amountsHidden(state) || !inView(to)) return later();
     const chip = document.createElement("span");
     chip.className = s.flyer ?? "";
     chip.textContent = `+${formatMoney(fils(delta), lang)}`;

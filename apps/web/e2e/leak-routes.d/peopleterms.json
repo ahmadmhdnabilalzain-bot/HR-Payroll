@@ -49,5 +49,11 @@
  ],
  "sales_rep": [
   "#/pterms/person/emp-017"
+ ],
+ "service_manager": [
+  "#/pterms/person/emp-017"
+ ],
+ "service_agent": [
+  "#/pterms/person/emp-017"
  ]
 }

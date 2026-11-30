@@ -1,0 +1,101 @@
+{
+ "hr": [
+  "#/helpdesk",
+  "#/helpdesk/tickets",
+  "#/helpdesk/intake",
+  "#/helpdesk/articles",
+  "#/helpdesk/visits",
+  "#/helpdesk/reports",
+  "#/helpdesk/my",
+  "#/helpdesk/setup"
+ ],
+ "gm": [
+  "#/helpdesk",
+  "#/helpdesk/tickets",
+  "#/helpdesk/intake",
+  "#/helpdesk/articles",
+  "#/helpdesk/visits",
+  "#/helpdesk/reports",
+  "#/helpdesk/my",
+  "#/helpdesk/setup"
+ ],
+ "manager": [
+  "#/helpdesk/articles",
+  "#/helpdesk/my"
+ ],
+ "employee": [
+  "#/helpdesk/articles",
+  "#/helpdesk/my"
+ ],
+ "it": [
+  "#/helpdesk",
+  "#/helpdesk/tickets",
+  "#/helpdesk/intake",
+  "#/helpdesk/articles",
+  "#/helpdesk/visits",
+  "#/helpdesk/reports",
+  "#/helpdesk/my"
+ ],
+ "finance_officer": [
+  "#/helpdesk/articles",
+  "#/helpdesk/my"
+ ],
+ "accountant": [
+  "#/helpdesk/articles",
+  "#/helpdesk/my"
+ ],
+ "pro_coordinator": [
+  "#/helpdesk/articles",
+  "#/helpdesk/my"
+ ],
+ "office_admin": [
+  "#/helpdesk/articles",
+  "#/helpdesk/my"
+ ],
+ "compliance_officer": [
+  "#/helpdesk/articles",
+  "#/helpdesk/my"
+ ],
+ "fleet_manager": [
+  "#/helpdesk/articles",
+  "#/helpdesk/my"
+ ],
+ "recruiter": [
+  "#/helpdesk/articles",
+  "#/helpdesk/my"
+ ],
+ "branch_manager": [
+  "#/helpdesk/articles",
+  "#/helpdesk/my"
+ ],
+ "auditor_readonly": [
+  "#/helpdesk/articles",
+  "#/helpdesk/my"
+ ],
+ "sales_manager": [
+  "#/helpdesk/articles",
+  "#/helpdesk/my"
+ ],
+ "sales_rep": [
+  "#/helpdesk/articles",
+  "#/helpdesk/my"
+ ],
+ "service_manager": [
+  "#/helpdesk",
+  "#/helpdesk/tickets",
+  "#/helpdesk/intake",
+  "#/helpdesk/articles",
+  "#/helpdesk/visits",
+  "#/helpdesk/reports",
+  "#/helpdesk/my"
+ ],
+ "service_agent": [
+  "#/helpdesk",
+  "#/helpdesk/tickets",
+  "#/helpdesk/intake",
+  "#/helpdesk/articles",
+  "#/helpdesk/visits",
+  "#/helpdesk/reports",
+  "#/helpdesk/my"
+ ]
+}

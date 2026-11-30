@@ -38,7 +38,7 @@ function go(w: Walk, a: StockAction): Walk {
 const start = (): Walk => ({ s: INITIAL, trail: [], said: [] });
 const item = (code: string, reorder: number, max = 0): StockAction => ({
   type: "stk-item-add", fields: { code, name: `Walk ${code}`, nameAr: "",
-    unit: "each", reorder, max, note: "" }, by: hr, on: DAY });
+    unit: "each", cat: "office", reorder, max, note: "" }, by: hr, on: DAY });
 const inn = (id: string, qty: number, unitCost: number): StockAction =>
   ({ type: "stk-in", itemId: id, qty, unitCost, source: "supplier",
     ref: "Acme Supplies", date: DAY, by: hr, on: DAY });
@@ -54,7 +54,11 @@ const rcv = (id: string, qty: number, over: Record<string, unknown> = {}):
   source: "purchase", ref: "PO-0001", date: DAY, by: hr, on: DAY,
   po: { id: "po-1", line: "l-1", no: "PO-0001" }, ...over }) as StockAction;
 const host = (w: Walk) => as("hr", w.s);
-const low = (w: Walk) => lowList(host(w), world(w.s.stock), DAY);
+const all = (w: Walk) => lowList(host(w), world(w.s.stock), DAY);
+// The seed has low rows of its own: these tests look at their own item.
+const low = (w: Walk) => all(w).filter((r) => r.row.item.code === "RO-1");
+const codes = (l: { row: ValueRow }[]): string[] =>
+  l.map((r) => r.row.item.code);
 
 beforeEach(() => setPurchasePort(NO_PURCHASE));
 afterEach(() => setPurchasePort(NO_PURCHASE));
@@ -62,7 +66,8 @@ afterEach(() => setPurchasePort(NO_PURCHASE));
 describe("reorder quantity", () => {
   const row = (reorder: number, max: number, qty: number): ValueRow => ({
     item: { id: "x", code: "X", name: "X", nameAr: "", unit: "each",
-      reorder, max, note: "", by: "", on: "" }, qty, avg: 0, value: 0 });
+      cat: "office", reorder, max, note: "", by: "", on: "" }, qty,
+    avg: 0, value: 0 });
   it("orders up to the max, or twice the level, less free and coming",
     () => {
       expect(reorderQty(row(10, 50, 8), 8, 0)).toBe(42);
@@ -73,14 +78,25 @@ describe("reorder quantity", () => {
 });
 
 describe("the low list", () => {
-  it("is empty in the untouched demo, with the fallback and a port",
+  it("lists the three low seed rows, with the fallback and a port",
     () => {
       const w = start();
-      expect(low(w)).toEqual([]);
-      expect(lowItems(INITIAL, DAY)).toEqual([]);
+      const want = ["TON-K1", "HND-SP", "NTB-A5"];
+      const ids = ["item-s2", "item-s20", "item-s8"];
+      const same = (l: { row: ValueRow }[]): void => {
+        expect(codes(l).sort()).toEqual([...want].sort());
+        expect(l.map((r) => r.row.item.id).sort()).toEqual([...ids].sort());
+      };
+      same(all(w));
+      expect(lowItems(INITIAL, DAY)).toHaveLength(3);
+      // NTB-A5 is low only because a hold of 8 keeps units back.
+      expect(all(w).find((r) => r.row.item.code === "NTB-A5"))
+        .toMatchObject({ held: 8 });
       setPurchasePort(fake([]));
-      expect(low(w)).toEqual([]);
-      expect(lowItems(INITIAL, DAY)).toEqual([]);
+      same(all(w));
+      expect(lowItems(INITIAL, DAY)).toHaveLength(3);
+      setPurchasePort(fake([line({ itemCode: "TON-K1", qty: 20 })]));
+      expect(codes(all(w)).sort()).toEqual(["HND-SP", "NTB-A5"]);
     });
 
   it("uses free stock: units held for someone do not count", () => {
@@ -93,7 +109,7 @@ describe("the low list", () => {
     const [r] = low(w);
     expect(r).toMatchObject({ held: 3, free: 12, incoming: 0,
       requested: 0, suggest: 14 });
-    expect(lowItems(w.s, DAY).map((x) => x.item.code)).toEqual(["RO-1"]);
+    expect(lowItems(w.s, DAY).map((x) => x.item.code)).toContain("RO-1");
   });
 
   it("counts incoming units from the port, less what is received", () => {

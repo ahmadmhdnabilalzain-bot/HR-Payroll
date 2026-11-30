@@ -211,9 +211,9 @@ export const WORDS = {
     "تم رفض تغيير ربط حساباتك"],
   // The page that says no connector is on.
   "e.title": ["ERP connection", "الربط مع نظام المحاسبة"],
-  "e.notice": ["No live connector is switched on. Journal export is " +
-    "available. Connectors are added per client when they name their " +
-    "system.",
+  "e.notice": ["For now, no live connector is switched on. Journal " +
+    "export is available. Connectors are added per client when they " +
+    "name their system.",
   "لا موصّل مباشر مفعَّل. تصدير القيود متاح. تُضاف الموصّلات لكل عميل " +
     "عندما يسمّي نظامه."],
   "e.state": ["Not connected", "غير متصل"],

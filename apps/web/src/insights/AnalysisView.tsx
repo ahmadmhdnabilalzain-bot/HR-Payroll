@@ -249,7 +249,8 @@ function Funnel(p: Panel) {
             <tr key={x.id}>
               <td>{nm(x.id)}</td>
               {N(why(`ss:${x.id}`), x.count === null
-                ? say("a.notComputed") : changeText(x.count, lang))}
+                ? say("a.notComputed") : x.id === "gain"
+                  ? changeText(x.count, lang) : countText(x.count, lang))}
               {x.id === "reach" ? <td className={s["num"]} /> : (
                 N(why(`sr:${x.id}`), pctText(x.stepRate, lang)))}
               {x.id === "reach" ? <td className={s["num"]} /> : (

@@ -5,7 +5,7 @@ import { leaveIds, personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import { mayRecord, recordDraft } from "./actions";
 import { BalanceTable } from "./Balances";
 import { BradfordCard } from "./BradfordCard";
@@ -14,6 +14,7 @@ import { Justify } from "./Justify";
 import { ProofLine } from "./Proof";
 import { KIND_WORD, spanDays } from "./rules";
 import type { AbsenceKind, AbsenceRecord } from "./state";
+import { Outside } from "../shell/Outside";
 import s from "./absence.module.css";
 
 const KINDS: readonly AbsenceKind[] = ["sick", "maternity", "parental",
@@ -25,8 +26,9 @@ export function RecordList(p: { records: readonly AbsenceRecord[] }) {
   const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const me = personFor(data, state.role);
-  if (p.records.length === 0) return <p className={s.quiet}>
-    {t("absence.recordsNone")}</p>;
+  if (p.records.length === 0) {
+    return <Empty compact title={t("absence.recordsNone")} />;
+  }
   return (
     <ul className={s.list}>
       {p.records.map((r) => {
@@ -95,7 +97,8 @@ function RecordForm(p: { employeeId: string }) {
       <p className={s.quiet} role="status">
         {t("absence.daysTaken", { count: days })}</p>
       <button type="submit" disabled={bad}
-        className={`${b.btn} ${b.primary}`}>{t("absence.save")}</button>
+        className={`${b.btn} ${b.primary}`}>
+        {t("absence.saveRecord")}</button>
     </form>
   );
 }
@@ -109,11 +112,7 @@ export function PersonAbsence(p: { employeeId: string }) {
   const me = personFor(data, state.role);
   const may = leaveIds(data, state).includes(p.employeeId) &&
     state.role !== "it";
-  if (person === null || !may) return (
-    <div className={s.page}>
-      <PageHead title={t("absence.title")}
-        lede={t("absence.outside")} />
-    </div>);
+  if (person === null || !may) return <Outside />;
   const records = state.absences.filter((r) =>
     r.employeeId === p.employeeId);
   return (

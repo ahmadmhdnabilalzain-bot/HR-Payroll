@@ -24,7 +24,7 @@ test("part-time: the week, one person's hours, a preview with no " +
   "apply button, the explain drawer", async ({ page }) => {
   await page.goto("/");
   const people = await firstPeople(page, 15);
-  await expect(page.getByText(/No full-time week set/)).toBeVisible();
+  await expect(page.getByText(/Full-time week not set/)).toBeVisible();
   await expect(page.locator("[data-people] tbody tr").first())
     .toContainText("Full-time (no hours set)");
   await page.getByLabel("Full-time week, hours").fill("0");

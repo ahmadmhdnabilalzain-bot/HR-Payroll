@@ -2,6 +2,7 @@ import { BI_EXAMPLES } from "./examples-bi";
 import { WARNING_EXAMPLES } from "./examples-warnings";
 import { CHANNEL_EXAMPLES } from "./examples-channels";
 import { CRM_EXAMPLES } from "./examples-crm";
+import { HELPDESK_EXAMPLES } from "./examples-helpdesk";
 import { DOCUMENT_EXAMPLES } from "./examples-documents";
 import { HR_EXAMPLES } from "./examples-hr";
 import { EXPENSE_EXAMPLES } from "./examples-expenses";
@@ -56,5 +57,6 @@ export const EXAMPLES: Readonly<Record<string, unknown>> = {
   ...EXIT_POLICY_EXAMPLES,
   ...PRO_EXAMPLES,
   ...CRM_EXAMPLES,
+  ...HELPDESK_EXAMPLES,
   ...PURCHASE_EXAMPLES,
 };

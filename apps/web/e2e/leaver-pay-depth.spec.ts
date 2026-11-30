@@ -32,8 +32,7 @@ test("a hold reaches Settlements; held pay and fines go to a named " +
   await expect(page.getByTestId("settlement-held")).toHaveCount(0);
   await go(page, "#/pay-run/gm");
   await expect(h1(page)).toHaveText("For the General manager");
-  await expect(page.getByTestId("gm-requests-none")).toBeVisible();
-  await expect(page.getByTestId("gm-notes-none")).toBeVisible();
+  await expect(page.getByTestId("gm-none")).toBeVisible();
 
   // HR holds the leaver's pay.
   await go(page, "#/pay-run/gate/holds");

@@ -17,6 +17,7 @@ import {
   RecordTabs,
   type FormValues,
 } from "../ui/templates";
+import { formatDate } from "../i18n/format";
 import { dayMonth, filsOfInput, requestsOf, requestState } from "./derive";
 import { usePay } from "./load";
 import {
@@ -30,7 +31,7 @@ import {
 } from "./parts";
 import type { PayRequest } from "./pay-state";
 import s from "./pay.module.css";
-import type { LoanStatus, LoanView } from "./types";
+import type { LoanStatus, LoanView, ScheduleLine } from "./types";
 import { signTab } from "../people/esign/Sign";
 
 const LIST = hrefOf("pay-run", "loans");
@@ -39,6 +40,10 @@ const KIND: Record<"loan" | "advance", MessageKey> = {
 };
 const TONE: Record<LoanStatus, Tone> = { active: "neutral",
   closed: "done", starts: "neutral" };
+const SCHEDULE_WORD: Record<ScheduleLine["state"], MessageKey> = {
+  taken: "swPay.loanSchedTaken", "this-run": "swPay.loanSchedThisRun",
+  later: "swPay.loanSchedLater",
+};
 const statusWord = (t: T, l: LoanView): string => l.status === "active"
   ? t("swPay.loanRepaying") : l.status === "closed" ? t("swPay.loanRepaid")
     : t("swPay.loanStartsIn", { month: l.firstDeduction });
@@ -155,7 +160,7 @@ export function Loans() {
               options: [{ value: "loan", label: t(KIND.loan) },
                 { value: "advance", label: t(KIND.advance) }] },
             { key: "amount", label: t("swPay.loanAmountAed"), kind: "text",
-              required: true, help: t("swPay.loanAmountHelp") },
+              required: true, money: true, help: t("swPay.loanAmountHelp") },
             { key: "months", label: t("swPay.loanMonthsToRepay"),
               kind: "number",
               required: true, initial: "3",
@@ -188,7 +193,7 @@ export function LoanRecord(p: { id: string }) {
 
 function LoanPage(p: { loan: LoanView }) {
   const l = p.loan;
-  const { t } = useLocale();
+  const { t, lang } = useLocale();
   const detail = useRunDetail();
   const pay = usePay();
   const ex = l.explainId === null ? undefined : detail.explain[l.explainId];
@@ -236,6 +241,28 @@ function LoanPage(p: { loan: LoanView }) {
               ))}
             </ul>
           ) },
+        { id: "schedule", label: t("swPay.loanSchedule"), render: () => (
+          <div className={s.stack}>
+            {l.schedule.length === 0 ? (
+              <p className={s.muted}>{t("swPay.loanSchedNone")}</p>
+            ) : (
+              <ul className={s.list} aria-label={t("swPay.loanSchedule")}>
+                {l.schedule.map((r) => (
+                  <li key={r.on} className={s.row}>
+                    <span className={s.rowText}>
+                      <span>{formatDate(r.on, lang)}</span>
+                      <small>{t(SCHEDULE_WORD[r.state])}</small>
+                    </span>
+                    <span className={s.rowEnd}>
+                      <Money value={r.amount} size="sm" />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className={s.note}>{t("swPay.loanSchedNote")}</p>
+          </div>
+        ) },
         { id: "terms", label: t("swPay.loanTerms"), render: () => (
           <div className={s.stack}>
             <KeyValues items={[

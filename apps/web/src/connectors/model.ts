@@ -19,22 +19,27 @@ import { OUR_CODES } from "../gexport/model";
  */
 export interface ConnectorInfo {
   id: ConnectorId;
-  /** The product's name as a plain label. */
+  /** A generic category label (a demo adapter, not a vendor). */
   name: string;
   /** The layout of the journal file, in one short phrase. */
   layout: string;
 }
 
 export const CONNECTORS: readonly ConnectorInfo[] = [
-  { id: "xero", name: "Xero", layout: "Manual journal, signed amount" },
-  { id: "quickbooks", name: "QuickBooks",
+  { id: "xero", name: "Accounting package A",
+    layout: "Manual journal, signed amount" },
+  { id: "quickbooks", name: "Accounting package B",
     layout: "Journal entries, debit and credit" },
-  { id: "zoho", name: "Zoho Books", layout: "Manual journal lines" },
-  { id: "tally", name: "Tally", layout: "Journal voucher, Dr or Cr" },
-  { id: "sap", name: "SAP", layout: "Journal entry upload" },
-  { id: "oracle", name: "Oracle", layout: "General ledger journal import" },
-  { id: "odoo", name: "Odoo", layout: "Journal entry with items" },
-  { id: "dynamics", name: "Dynamics", layout: "General journal lines" },
+  { id: "zoho", name: "Accounting package C",
+    layout: "Manual journal lines" },
+  { id: "tally", name: "Accounting package D",
+    layout: "Journal voucher, Dr or Cr" },
+  { id: "sap", name: "ERP system A", layout: "Journal entry upload" },
+  { id: "oracle", name: "ERP system B",
+    layout: "General ledger journal import" },
+  { id: "odoo", name: "ERP system C", layout: "Journal entry with items" },
+  { id: "dynamics", name: "ERP system D",
+    layout: "General journal lines" },
 ];
 
 export const infoOf = (id: string): ConnectorInfo | undefined =>

@@ -24,7 +24,8 @@ export const AREAS: readonly Area[] = [
       "project period withdraw" },
   { id: "me.project-hours", section: "me", group: "mine",
     label: { en: "My project hours", ar: "ساعات مشاريعي" },
-    status: "live", archetype: "custom", roles: ["employee"],
+    status: "live", archetype: "custom",
+    roles: ["employee", "hr", "gm", "manager"],
     route: { section: "billing", rest: ["mine"] },
     keywords: "my project hours timesheet client billable log hours" },
 ];

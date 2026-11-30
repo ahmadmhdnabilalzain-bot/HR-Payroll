@@ -4,17 +4,18 @@ import { CasePage } from "./CasePage";
 import { Cases } from "./Cases";
 import { VerifySettings } from "./Settings";
 import { TalentGate } from "../switch/Gate";
+import { Outside } from "../../shell/Outside";
 import s from "./verify.module.css";
 
 function Body({ rest }: { rest: string[] }) {
   const v = useVerify();
   const [page, id] = rest;
   if (!v.rights.read && !v.rights.chip) {
-    return <p className={s.muted}>{v.say("na")}</p>;
+    return <Outside />;
   }
   switch (page) {
     case "case": return v.rights.read ? <CasePage key={id}
-      id={id ?? ""} /> : <p className={s.muted}>{v.say("na")}</p>;
+      id={id ?? ""} /> : <Outside />;
     case "settings": return <VerifySettings />;
     default: return <Cases />;
   }

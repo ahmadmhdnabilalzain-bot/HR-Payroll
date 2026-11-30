@@ -1,0 +1,69 @@
+/* Setup page: sections, anchors and the small form controls. */
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.toc a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.section {
+  display: grid;
+  gap: var(--space-3);
+  scroll-margin-block-start: var(--space-5);
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
+  margin-inline-end: var(--space-3);
+  font-size: var(--text-sm);
+}
+.check input {
+  inline-size: 20px;
+  block-size: 20px;
+}
+.group {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-control);
+  font-size: var(--text-sm);
+}
+.group legend {
+  padding-inline: var(--space-1);
+  font-weight: 600;
+}
+.problems {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius-control);
+  font-size: var(--text-sm);
+}
+.problems ul {
+  margin: var(--space-1) 0 0;
+  padding-inline-start: var(--space-5);
+}
+.targets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-3);
+}
+.cell {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}

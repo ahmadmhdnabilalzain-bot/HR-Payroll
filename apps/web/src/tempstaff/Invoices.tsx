@@ -4,7 +4,7 @@ import { Explainable } from "../components/explain";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
-import { StatusPill } from "../ui/templates";
+import { Empty, StatusPill } from "../ui/templates";
 import { addDays, mondayOf } from "./dates";
 import { useTemp } from "./ctx";
 import { diffExplain, expectedExplain } from "./explain";
@@ -54,7 +54,7 @@ export function Invoices() {
     <div className={s.block}>
       <p className={s.note}>{tx("invoiceRule")}</p>
       {state.tmpAgencies.length === 0 ? (
-        <p className={s.muted}>{tx("noAgency")}</p>
+        <Empty compact title={tx("noAgency")} />
       ) : (<>
         <div className={s.form}>
           <Pick id="iv-agency" label={tx("agency")} value={agencyId}

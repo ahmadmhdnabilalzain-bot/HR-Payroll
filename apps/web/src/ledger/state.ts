@@ -5,6 +5,7 @@ import {
   type LedgerFils,
 } from "@payroll/engine";
 import { accountOf } from "./accounts";
+import { SEED_WAITING } from "./claims-seed";
 import {
   whyNotMapAsk,
   whyNotMapDecide,
@@ -91,6 +92,9 @@ export type LedgerEvent = Base & (
     note: string }
   /** A reversal of a posted journal, by its id. */
   | { kind: "reverse"; of: string; reason: string }
+  /** A seeded claim, signed off before the demo, booked to the ledger
+   * (claims-seed.ts): its claim journal posts from this step. */
+  | { kind: "claim-book"; claim: string }
   | PeriodStep | MapStep);
 
 type Drop<E> = E extends LedgerEvent ? Omit<E, "seq"> : never;
@@ -198,6 +202,10 @@ export function whyNot(log: readonly LedgerEvent[],
         return "already-reversed";
       }
       return e.reason.trim().length < 3 ? "need-reason" : null;
+    case "claim-book":
+      return !SEED_WAITING.has(e.claim) || log.some((x) =>
+        x.kind === "claim-book" && x.claim === e.claim)
+        ? "not-waiting" : null;
     case "period-ask": return whyNotAsk(log, e.period, e.to,
       e.reason);
     case "period-decide": return whyNotDecide(log, e.by, e.of,

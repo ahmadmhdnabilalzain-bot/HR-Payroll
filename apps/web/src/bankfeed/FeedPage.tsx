@@ -6,7 +6,7 @@ import { Page } from "../ledger/bits";
 import { periodHref } from "../recon/model";
 import b from "../ui/button.module.css";
 import { Drawer } from "../ui/Drawer";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { FEED_PERIOD, type FeedFigures, type FeedKey, type FeedPull }
   from "./model";
@@ -91,9 +91,9 @@ function Log() {
   const { lang } = useLocale();
   const rows = [...state.bankFeed.pulls].reverse();
   return (
-    <section className={l.card} aria-label={say("log")}>
+    <section className={l.card} aria-label={say("log")} data-static="">
       <h2 className={l.h2}>{say("log")}</h2>
-      {rows.length === 0 ? <p className={l.note}>{say("log.none")}</p> : (
+      {rows.length === 0 ? <Empty compact title={say("log.none")} /> : (
         <div className={s.scroll} role="region" tabIndex={0}
           aria-label={say("log")}>
           <table className={l.table}>

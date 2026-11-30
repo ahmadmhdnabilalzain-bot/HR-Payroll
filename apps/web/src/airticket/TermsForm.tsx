@@ -1,3 +1,5 @@
+import { useDemo } from "../demo/state";
+import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import { useW } from "./words";
 import type { TermsDraft } from "./draft";
 import s from "./airticket.module.css";
@@ -6,6 +8,7 @@ import s from "./airticket.module.css";
 export function TermsForm(p: { value: TermsDraft; disabled: boolean;
   onChange: (v: TermsDraft) => void; prefix: string }) {
   const w = useW();
+  const hidden = amountsHidden(useDemo().state);
   const v = p.value;
   const set = (o: Partial<TermsDraft>): void => p.onChange({ ...v, ...o });
   const id = (k: string): string => `${p.prefix}-${k}`;
@@ -17,7 +20,8 @@ export function TermsForm(p: { value: TermsDraft; disabled: boolean;
           onChange={(e) => set({ route: e.target.value })} /></label>
       <label className={s.field} htmlFor={id("allow")}>{w("allowance")}
         <input id={id("allow")} type="text" inputMode="decimal"
-          value={v.allowance} disabled={p.disabled}
+          value={hidden ? MONEY_MASK : v.allowance} disabled={p.disabled}
+          readOnly={hidden} dir="ltr"
           onChange={(e) => set({ allowance: e.target.value })} /></label>
       <label className={s.field} htmlFor={id("every")}>{w("every")}
         <input id={id("every")} type="text" inputMode="numeric"

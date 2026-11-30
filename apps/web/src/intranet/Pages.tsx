@@ -3,7 +3,7 @@ import { hrefOf, navigate } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
-import { Empty } from "../ui/templates";
+import { Guide } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { EVERYONE } from "./audience";
 import { Frame } from "./IntranetView";
@@ -35,7 +35,8 @@ export function PageList() {
       ) : undefined}>
       {groups.length === 0 ? (
         <div data-testid="net-pages-none">
-          <Empty compact title={say("pagesNone")} /></div>
+          <Guide title={say("pagesNone")} why={say("pagesWhy")}
+            steps={[say("pagesS1"), say("pagesS2"), say("pagesS3")]} /></div>
       ) : groups.map((g) => (
         <div key={g.name} className={s.block} data-testid="net-menu">
           <h2 className={s.h2}>{g.name}</h2>

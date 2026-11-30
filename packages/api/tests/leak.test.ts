@@ -3,6 +3,7 @@ import {
   BI_ROUTES,
   CRM_ROUTES,
   DOCUMENT_ROUTES,
+  HELPDESK_ROUTES,
   LEDGER_ROUTES,
   MONTH_END_ROUTES,
   PAYABLES_ROUTES,
@@ -170,7 +171,7 @@ function expected(r: RouteDef, role: Role, t: Target | null): number {
 const DOC_IDS = new Set([...DOCUMENT_ROUTES, ...LEDGER_ROUTES,
   ...PAYABLES_ROUTES, ...MONTH_END_ROUTES, ...TENANT_ROUTES,
   ...PRO_ROUTES, ...WARNING_ROUTES, ...BI_ROUTES, ...TIME_DEVICE_ROUTES,
-  ...CRM_ROUTES]
+  ...CRM_ROUTES, ...HELPDESK_ROUTES]
   .map((r) => r.id));
 const getRoutes = ROUTES.filter((r) => r.method === "GET" &&
   r.auth === "tenant" && !DOC_IDS.has(r.id));

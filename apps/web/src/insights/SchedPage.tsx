@@ -3,7 +3,7 @@ import { useDemo } from "../demo/state";
 import { formatDate, formatNumber } from "../i18n/format";
 import { meOf } from "../signoff/helpers";
 import b from "../ui/button.module.css";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { activeOf, DEMO_OWNER, type DataKind, type InsDraft }
   from "./model";
@@ -70,9 +70,10 @@ export function SchedPage() {
     const run: SchedDraft = { kind: "run", data: k, from: plan.from,
       through: plan.through, rows: n };
     if (whyNot(log, run) !== null) return { why: whyWord("SC_BAD_THROUGH") };
+    const refused = api.add(imp);
+    if (refused !== null) return { why: say(`why.${refused}` as WordKey) };
     dispatch({ type: "insights-sched", event: { ...run, by: me,
       on: today } });
-    api.add(imp);
     return { n };
   };
   const runNow = (k: DataKind): void => {
@@ -184,10 +185,10 @@ export function SchedPage() {
         {note !== null && (
           <p className={l["note"]} role="status">{note}</p>)}
       </section>
-      <section className={l["card"]} aria-label={say("sc.histH")}>
+      <section className={l["card"]} aria-label={say("sc.histH")}
+        data-static="">
         <h2 className={l["h2"]}>{say("sc.histH")}</h2>
-        {log.length === 0 ? <p className={l["note"]}>
-          {say("sc.histNone")}</p> : (
+        {log.length === 0 ? <Empty compact title={say("sc.histNone")} /> : (
           <div className={c["scroll"]} role="region" tabIndex={0}
             aria-label={say("sc.histH")}>
             <table className={l["table"]}>

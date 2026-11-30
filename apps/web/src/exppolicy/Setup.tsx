@@ -5,6 +5,7 @@ import { personFor } from "../demo/time-off";
 import { parseAmountInput } from "../i18n/amount-input";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { AmountInput } from "../ui/AmountInput";
 import { useToast } from "../ui/Toast";
 import { PageHead } from "../ui/templates";
 import { categoryChoices, categoryLabel, mayOffice } from "./model";
@@ -111,21 +112,18 @@ export function Setup() {
                 {grades.map((g) => <option key={g} value={g}>
                   {say("set.gradeN", { n: g })}</option>)}
               </select></label>
-            <label className={s.field}>{say("set.perItem")}
-              <input inputMode="decimal" value={r.perItem}
-                placeholder={say("set.noLimit")} disabled={!may}
-                onChange={(e) => set(i, { perItem: e.target.value })} />
-            </label>
-            <label className={s.field}>{say("set.monthly")}
-              <input inputMode="decimal" value={r.monthly}
-                placeholder={say("set.noLimit")} disabled={!may}
-                onChange={(e) => set(i, { monthly: e.target.value })} />
-            </label>
-            <label className={s.field}>{say("set.receipt")}
-              <input inputMode="decimal" value={r.receipt}
-                placeholder={say("set.noLimit")} disabled={!may}
-                onChange={(e) => set(i, { receipt: e.target.value })} />
-            </label>
+            <AmountInput className={s.field} label={say("set.perItem")}
+              value={r.perItem} placeholder={say("set.noLimit")}
+              disabled={!may}
+              onChange={(v) => set(i, { perItem: v })} />
+            <AmountInput className={s.field} label={say("set.monthly")}
+              value={r.monthly} placeholder={say("set.noLimit")}
+              disabled={!may}
+              onChange={(v) => set(i, { monthly: v })} />
+            <AmountInput className={s.field} label={say("set.receipt")}
+              value={r.receipt} placeholder={say("set.noLimit")}
+              disabled={!may}
+              onChange={(v) => set(i, { receipt: v })} />
             <label className={s.field}>{say("set.over")}
               <select value={r.over} disabled={!may}
                 onChange={(e) => set(i,

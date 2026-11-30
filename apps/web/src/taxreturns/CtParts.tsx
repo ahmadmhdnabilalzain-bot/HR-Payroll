@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AmountInput, tryAmt } from "../ui/AmountInput";
 import b from "../ui/button.module.css";
+import { Empty } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import s from "../ui/payform.module.css";
 import type { CtView } from "./ct";
@@ -26,7 +27,7 @@ export function AdjForm(p: { t: Tax; v: CtView; edit: boolean }) {
     <section aria-labelledby="ct-adj" className={s.form}>
       <h2 id="ct-adj" className={s.h2}>{say("adj.title")}</h2>
       <p className={s.muted}>{say("adj.lede")}</p>
-      {v.adjs.length === 0 ? <p className={s.note}>{say("adj.none")}</p>
+      {v.adjs.length === 0 ? <Empty compact title={say("adj.none")} />
         : <ul className={s.rows}>{v.adjs.map((a) => (
           <li key={a.id} className={s.row}>
             <div className={s.rowMain}><strong>{a.label}</strong>

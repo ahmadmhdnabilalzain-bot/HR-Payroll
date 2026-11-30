@@ -1,0 +1,148 @@
+import { useState } from "react";
+import { Explainable } from "../components/explain";
+import b from "../ui/button.module.css";
+import { span } from "./bits";
+import { PRIORITIES, type Priority, type SlaPolicy } from "./model";
+import { targetExplain } from "./setup-explain";
+import { Btn, Pick, Problems, Text } from "./setup-ui";
+import type { Desk } from "./useDesk";
+import type { WordKey } from "./words";
+import s from "./helpdesk.module.css";
+import c from "./setup.module.css";
+
+type Draft = Record<Priority, { first: string; resolve: string }>;
+
+const whole = (t: string): number => /^\d{1,6}$/.test(t.trim())
+  ? Number(t) : -1;
+const prName = (desk: Desk, p: Priority): string =>
+  desk.say(`core.pr.${p}` as WordKey);
+
+function Editor(p: { desk: Desk; pol: SlaPolicy; done: () => void }) {
+  const { desk, pol } = p;
+  const { say } = desk;
+  const [nameEn, setNameEn] = useState(pol.name.en);
+  const [nameAr, setNameAr] = useState(pol.name.ar);
+  const [cal, setCal] = useState(pol.calendar);
+  const [d, setD] = useState<Draft>(() => Object.fromEntries(
+    PRIORITIES.map((x) => [x, { first: String(pol.targets[x].firstMin),
+      resolve: String(pol.targets[x].resolveMin) }])) as Draft);
+  const lines: string[] = nameEn.trim() === "" ? [say("set.err.pname")]
+    : [];
+  for (const x of PRIORITIES) {
+    const f = whole(d[x].first), r = whole(d[x].resolve);
+    if (f < 1 || r < 1 || f > 86400 || r > 86400) {
+      lines.push(say("set.err.num", { priority: prName(desk, x) }));
+    } else if (r < f) {
+      lines.push(say("set.err.order", { priority: prName(desk, x) }));
+    }
+  }
+  const patch = (x: Priority, k: "first" | "resolve", v: string): void =>
+    setD({ ...d, [x]: { ...d[x], [k]: v } });
+  const save = (): void => {
+    const targets = Object.fromEntries(PRIORITIES.map((x) => [x,
+      { firstMin: whole(d[x].first), resolveMin: whole(d[x].resolve) }])) as
+      SlaPolicy["targets"];
+    desk.act({ type: "hd-policy-save", by: desk.me, at: desk.now,
+      policy: { id: pol.id, name: { en: nameEn, ar: nameAr },
+        calendar: cal, targets } });
+    p.done();
+  };
+  return (
+    <div className={s.panel}>
+      <div className={s.grid2}>
+        <Text label={say("set.p.nameEn")} value={nameEn} dir="ltr"
+          onChange={setNameEn} />
+        <Text label={say("set.p.nameAr")} value={nameAr} dir="rtl"
+          onChange={setNameAr} />
+        <Pick label={say("set.p.cal")} value={cal}
+          options={[["business", say("set.cal.business")],
+            ["always", say("set.cal.always")]]}
+          onChange={(v) => setCal(v as SlaPolicy["calendar"])} />
+      </div>
+      <div className={c.targets}>
+        {PRIORITIES.map((x) => <div key={x} className={s.grid2}>
+          <Text label={say("set.p.firstIn", { priority: prName(desk, x) })}
+            value={d[x].first} dir="ltr" numeric
+            onChange={(v) => patch(x, "first", v)} />
+          <Text label={say("set.p.resolveIn",
+            { priority: prName(desk, x) })} value={d[x].resolve} dir="ltr"
+          numeric onChange={(v) => patch(x, "resolve", v)} />
+        </div>)}
+      </div>
+      <Problems title={say("set.problems")} lines={lines} />
+      <div className={s.actions}>
+        <Btn primary disabled={lines.length > 0} onClick={save}>
+          {say("set.p.save")}</Btn>
+        <Btn onClick={p.done}>{say("set.cancel")}</Btn>
+      </div>
+    </div>
+  );
+}
+
+function Policy(p: { desk: Desk; pol: SlaPolicy; edit: () => void }) {
+  const { desk, pol } = p;
+  const { say } = desk;
+  return (
+    <div className={s.panel}>
+      <div className={s.head}>
+        <h3 className={s.h2}>{pol.name[desk.lang]}</h3>
+        <button type="button" className={`${b.btn} ${b.secondary}`}
+          aria-label={say("set.p.editFor", { name: pol.name[desk.lang] })}
+          onClick={p.edit}>{say("set.edit")}</button>
+      </div>
+      <p className={s.muted}>{say("set.p.calLine", { cal: say(
+        pol.calendar === "always" ? "set.cal.always"
+          : "set.cal.business") })}</p>
+      <div className={s.scroll}>
+        <table className={s.table}>
+          <thead><tr>
+            <th scope="col">{say("set.p.priority")}</th>
+            <th scope="col">{say("set.p.first")}</th>
+            <th scope="col">{say("set.p.resolve")}</th>
+          </tr></thead>
+          <tbody>
+            {PRIORITIES.map((x) => <tr key={x}>
+              <th scope="row">{prName(desk, x)}</th>
+              {(["first", "resolve"] as const).map((k) => <td key={k}>
+                <Explainable explanation={targetExplain(desk, pol, x, k)}>
+                  <span className={c.cell}>{span(desk, k === "first"
+                    ? pol.targets[x].firstMin
+                    : pol.targets[x].resolveMin)}</span>
+                </Explainable></td>)}
+            </tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+const BLANK: SlaPolicy = { id: "", name: { en: "", ar: "" },
+  calendar: "business", targets: {
+    low: { firstMin: 480, resolveMin: 2400 },
+    normal: { firstMin: 240, resolveMin: 960 },
+    high: { firstMin: 120, resolveMin: 480 },
+    urgent: { firstMin: 60, resolveMin: 240 } } };
+
+/** SLA policies: targets per priority, edit and add. */
+export function SetupPolicies(p: { desk: Desk }) {
+  const { desk } = p;
+  const { say } = desk;
+  const [edit, setEdit] = useState<SlaPolicy | null>(null);
+  return (
+    <section className={c.section} id="policies" aria-labelledby="set-p">
+      <h2 className={s.h2} id="set-p">{say("set.p")}</h2>
+      <p className={s.muted}>{say("set.p.intro")}</p>
+      {desk.w.policies.map((x) => edit?.id === x.id && x.id !== ""
+        ? <Editor key={x.id} desk={desk} pol={edit}
+          done={() => setEdit(null)} />
+        : <Policy key={x.id} desk={desk} pol={x}
+          edit={() => setEdit(x)} />)}
+      {edit !== null && edit.id === "" ? <Editor desk={desk} pol={edit}
+        done={() => setEdit(null)} />
+        : <div className={s.actions}>
+          <Btn onClick={() => setEdit(BLANK)}>{say("set.p.add")}</Btn>
+        </div>}
+    </section>
+  );
+}

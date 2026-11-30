@@ -160,7 +160,8 @@ export function PeriodsPage() {
           : { word: say("state.upToDate"), tone: "success" }}
         crumbs={[{ label: say("journals.title"),
           href: hrefOf("ledger", "journals") }]} />
-      <section className={s.card} aria-label={say("p.period")}>
+      <section className={s.card} aria-label={say("p.period")}
+        data-static="">
         <h2 className={s.h2}>{say("p.period")}</h2>
         <ul className={s.list}>
           {LISTED_PERIODS.map((p) => (
@@ -168,7 +169,8 @@ export function PeriodsPage() {
         </ul>
         {!api.canAct && <p className={s.note}>{say("p.readOnly")}</p>}
       </section>
-      <section className={s.card} aria-label={say("p.history")}>
+      <section className={s.card} aria-label={say("p.history")}
+        data-static="">
         <h2 className={s.h2}>{say("p.history")}</h2>
         {done.length === 0 ? <Empty compact title={say("p.noHistory")} />
           : (

@@ -4,7 +4,7 @@ import { personFor } from "../demo/time-off";
 import { Explainable } from "../components/explain/Explain";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Guide, PageFoot, PageHead } from "../ui/templates";
 import { explainCount } from "./explain";
 import { readGaps } from "./gaps";
 import { ownGaps } from "./model";
@@ -31,8 +31,9 @@ export function Mine() {
         <Explainable explanation={ex}><strong>{mine.length}</strong>
         </Explainable></p>
       {mine.length === 0 ? (
-        <p className={s.muted} data-testid="dg-mine-none">
-          {say("mineNone")}</p>
+        <div data-testid="dg-mine-none">
+          <Guide title={say("gT")} why={say("gW")}
+          steps={[say("g1"), say("g2"), say("g3")]} /></div>
       ) : (
         <ul className={s.list} data-testid="dg-mine">
           {mine.map((g) => (

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { auditFor } from "../../src/demo/audit-actions";
 import { buildDemoSource } from "../../src/demo/data/adapter";
-import { INITIAL, reduce, type Action, type DemoState }
+import { INITIAL as START, reduce, type Action, type DemoState }
   from "../../src/demo/state";
 import { ersick as ar } from "../../src/i18n/ar/ersick";
 import { ersick as en } from "../../src/i18n/en/ersick";
@@ -13,14 +13,17 @@ import { caseOnSource, checklistOf, sickSources, unpaidSickByMisconduct }
   from "../../src/warnings/sick";
 import { sickT } from "../../src/warnings/sickWords";
 import { stepFor } from "../../src/warnings/suggest";
-import { DEFAULT_SETTINGS, sickMayDecide, type SickDraft, type WarnAction }
-  from "../../src/warnings/state";
+import { DEFAULT_SETTINGS, sickMayDecide, WARN_EMPTY, type SickDraft,
+  type WarnAction } from "../../src/warnings/state";
 
 const d = buildDemoSource().at({});
 const TODAY = d.people.asOf;
 const HR = d.people.personas().hrId;
 const EMP = d.people.personas().employeeId;
 const DAYS = ["2026-10-05", "2026-10-06", "2026-10-07"];
+/** The flows below walk from no case at all (the seeded history is in
+ * warnings-seed.test.ts). */
+const INITIAL: DemoState = { ...START, ...WARN_EMPTY };
 
 const send = (s: DemoState, a: WarnAction): DemoState =>
   reduce(s, a as unknown as Action);
@@ -47,10 +50,11 @@ const sign = (s: DemoState): DemoState => send(s, { type: "warn-issue",
   id: s.warnCases[0]!.id, on: TODAY, by: HR });
 
 describe("a fresh demo has no sick-leave case", () => {
-  it("starts empty: no case, task, note or pay effect", () => {
-    expect(INITIAL.warnCases).toEqual([]);
-    expect(warnTasks(d, role(INITIAL, "hr"))).toEqual([]);
-    expect(unpaidSickByMisconduct(INITIAL, EMP, "2026-10")).toEqual([]);
+  it("starts with no sick case, task, note or pay effect", () => {
+    expect(START.warnCases.filter((c) => c.sick !== undefined))
+      .toEqual([]);
+    expect(warnTasks(d, role(START, "hr"))).toEqual([]);
+    expect(unpaidSickByMisconduct(START, EMP, "2026-10")).toEqual([]);
   });
 });
 

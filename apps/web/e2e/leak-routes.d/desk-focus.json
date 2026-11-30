@@ -43,5 +43,11 @@
  ],
  "sales_rep": [
   "#/desk/focus"
+ ],
+ "service_manager": [
+  "#/desk/focus"
+ ],
+ "service_agent": [
+  "#/desk/focus"
  ]
 }

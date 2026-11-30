@@ -32,10 +32,10 @@ describe("the connectors' words", () => {
 
   it("says, in both languages, what the layouts are and are not", () => {
     const [en, ar] = WORDS["c.notice"];
-    expect(en.toLowerCase()).toContain("import layout modelled on the " +
-      "product's published import format; not certified or endorsed by " +
-      "the vendor");
-    expect(ar).toMatch(/غير معتمدة/);
+    expect(en.toLowerCase()).toContain("demo adapter: the file layout " +
+      "is a generic stand-in, not any vendor's own format");
+    expect(ar).toMatch(/محوّل تجريبي/);
+    expect(WORDS["c.demoTag"]).toEqual(["Demo adapter", "محوّل تجريبي"]);
   });
 
   it("makes no claim of certification, partnership or integration", () => {

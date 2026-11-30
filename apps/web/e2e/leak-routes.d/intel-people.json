@@ -100,5 +100,15 @@
   "#/intel/pulse",
   "#/intel/knowledge",
   "#/intel/report"
+ ],
+ "service_manager": [
+  "#/intel/pulse",
+  "#/intel/knowledge",
+  "#/intel/report"
+ ],
+ "service_agent": [
+  "#/intel/pulse",
+  "#/intel/knowledge",
+  "#/intel/report"
  ]
 }

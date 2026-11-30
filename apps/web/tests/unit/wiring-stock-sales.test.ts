@@ -16,7 +16,7 @@ const d = buildDemoData();
 const hr = personFor(d, "hr");
 const gm = personFor(d, "gm");
 const DAY = d.payCalendar().asOf;
-const PAP = "item-s1";
+const PAP = "item-s12";
 
 const as = (role: Role, s: DemoState): DemoState => ({ ...s, role });
 const run = (s: DemoState, role: Role, a: SalesAction | Action):
@@ -47,40 +47,40 @@ afterEach(() => { adapter.uninstall(); adapter.install(); });
 describe("ON: sign-off issues stock", () => {
   it("issues once at average cost; undo restores", () => {
     const before = value(INITIAL);
-    let s = invoice(INITIAL, 1, "PAP-A4 paper", 4);
+    let s = invoice(INITIAL, 1, "MRK-WB markers", 4);
     const inv = salesWorld(s.sales).invoices.find((i) => i.id === "inv-1")!;
     const outs = s.stock.moves.filter((m) => m.kind === "out");
     expect(outs).toHaveLength(1);
     expect(outs[0]).toMatchObject({ qty: 4, ref: inv.number,
-      reason: "sale", value: 34_000 });
-    expect(before - value(s)).toBe(34_000);
-    expect(onHand(s)).toBe(56);
+      reason: "sale", value: 6_400 });
+    expect(before - value(s)).toBe(6_400);
+    expect(onHand(s)).toBe(10);
     // a repeat of the same sign-off step is refused by sales: still one
     s = run(s, "gm", { type: "sal-inv-decide", id: "inv-1", verdict:
       "sign-off", by: gm, on: DAY, reason: "" });
     expect(s.stock.moves.filter((m) => m.kind === "out")).toHaveLength(1);
     s = run(s, "gm", { type: "sal-inv-undo", id: "inv-1", by: gm });
     expect(value(s)).toBe(before);
-    expect(onHand(s)).toBe(60);
+    expect(onHand(s)).toBe(14);
     expect(s.stock.moves.filter((m) => m.kind === "void")).toHaveLength(1);
   });
   it("void takes it back; undoing the void issues it again", () => {
     const before = value(INITIAL);
-    let s = invoice(INITIAL, 1, "PAP-A4", 3);
+    let s = invoice(INITIAL, 1, "MRK-WB", 3);
     s = run(s, "hr", { type: "sal-inv-void", id: "inv-1", reason: "Wrong",
       date: DAY, by: hr, on: DAY });
     expect(value(s)).toBe(before);
     s = run(s, "hr", { type: "sal-void-undo", id: "inv-1", by: hr });
-    expect(before - value(s)).toBe(25_500);
+    expect(before - value(s)).toBe(4_800);
     expect(cannotIssueStock(s)).toEqual([]);
   });
   it("refuses negative stock: invoice stands, listed, no throw", () => {
-    const s = invoice(INITIAL, 1, "PAP-A4", 61);
+    const s = invoice(INITIAL, 1, "MRK-WB", 15);
     const inv = salesWorld(s.sales).invoices.find((i) => i.id === "inv-1")!;
     expect(inv.state).toBe("issued");
     expect(s.stock.moves).toEqual([]);
     expect(cannotIssueStock(s)).toEqual([{ invoiceId: "inv-1",
-      number: inv.number, itemId: PAP, code: "PAP-A4", qty: 61 }]);
+      number: inv.number, itemId: PAP, code: "MRK-WB", qty: 15 }]);
   });
   it("leaves non-stock lines alone", () => {
     const s = invoice(INITIAL, 1, "Consulting work", 2);
@@ -91,7 +91,7 @@ describe("ON: sign-off issues stock", () => {
 
 describe("ON: postings", () => {
   it("are separate, balanced, with unique ids", () => {
-    const s = invoice(invoice(INITIAL, 1, "PAP-A4", 4), 2, "TON-K1", 2);
+    const s = invoice(invoice(INITIAL, 1, "MRK-WB", 4), 2, "TON-K1", 2);
     for (const mode of ["B", "S"] as const) {
       const ps = booksPostings(s, mode);
       const ids = ps.map((p) => p.id);
@@ -116,7 +116,7 @@ describe("ON: postings", () => {
 describe("OFF: after uninstall", () => {
   it("moves no stock, leaves sales unchanged", () => {
     adapter.uninstall();
-    const s = invoice(INITIAL, 1, "PAP-A4", 4);
+    const s = invoice(INITIAL, 1, "MRK-WB", 4);
     expect(s.stock.moves).toEqual([]);
     const inv = salesWorld(s.sales).invoices.find((i) => i.id === "inv-1")!;
     expect(inv.state).toBe("issued");

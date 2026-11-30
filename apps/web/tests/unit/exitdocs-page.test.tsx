@@ -10,6 +10,7 @@ import { DemoProvider, useDemo, type Action, type Role }
 import { personFor } from "../../src/demo/time-off";
 import { buildDoc } from "../../src/exitdocs/model";
 import { MyDocView } from "../../src/exitdocs/MyDoc";
+import { SEED_DOC_ID } from "../../src/exitdocs/seed";
 import { CHOICES_DEFAULT } from "../../src/exitdocs/state";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { loadPay } from "../../src/pay/load";
@@ -47,6 +48,10 @@ function Steps(p: { role: Role; meId: string | null; hide?: boolean;
     if (once.current) return;
     once.current = true;
     dispatch({ type: "sign-in", role: "hr", meId: null });
+    // The story's seeded document is signed: HR takes the signature
+    // back and withdraws it, so a new one waits for the leaver.
+    dispatch({ type: "settle-doc-undo", id: SEED_DOC_ID });
+    dispatch({ type: "settle-doc-withdraw", id: SEED_DOC_ID });
     dispatch(ISSUE);
     dispatch({ type: "sign-in", role: p.role, meId: p.meId,
       seatGrants: [], readOnly: p.readOnly === true } as never);
@@ -114,7 +119,7 @@ describe("the leaver's own settlement page", () => {
   it("another employee finds no document, and no one's figures", async () => {
     show({ role: "employee", meId: other });
     await screen.findByText(
-      "No settlement document has been issued for you.");
+      "Your settlement document appears here once HR issues it");
     expect(document.body.textContent).not.toMatch(/191,702|173,928/);
     expect(screen.queryByRole("button", { name: "Sign" })).toBeNull();
   });
@@ -124,7 +129,7 @@ describe("the leaver's own settlement page", () => {
       for (const role of ["manager", "gm", "hr"] as const) {
         const view = show({ role, meId: null });
         await screen.findByText(
-          "No settlement document has been issued for you.");
+          "Your settlement document appears here once HR issues it");
         expect(document.body.textContent).not.toMatch(/191,702/);
         view.unmount();
       }

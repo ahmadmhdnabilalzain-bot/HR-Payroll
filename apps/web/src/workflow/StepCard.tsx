@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { parseAmountInput } from "../i18n/amount-input";
 import b from "../ui/button.module.css";
+import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import type { Condition, StepDef } from "./types";
 import { useWorkflow } from "./useWorkflow";
 import { NotifyList } from "./NotifyList";
@@ -72,6 +73,7 @@ function CondFields(p: { step: StepDef; base: string; amount: string;
   onDept(id: string): void }) {
   const o = useWorkflow();
   const { say } = o;
+  const hidden = amountsHidden(o.state);
   const c = p.step.condition;
   const k = kindOf(c);
   return (
@@ -89,7 +91,8 @@ function CondFields(p: { step: StepDef; base: string; amount: string;
       {(k === "ge" || k === "lt") && (
         <label className={w.field}>
           <span>{say("cond.amount")}</span>
-          <input inputMode="decimal" value={p.amount}
+          <input inputMode="decimal" dir="ltr" readOnly={hidden}
+            value={hidden ? MONEY_MASK : p.amount}
             onChange={(e) => p.onAmount(e.target.value)} />
         </label>)}
       {k === "dept" && (

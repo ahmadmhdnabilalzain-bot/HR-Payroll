@@ -1,13 +1,11 @@
 import { useDemo } from "../demo/state";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Outside } from "../shell/Outside";
 import type { ViewProps } from "../views";
 import { Mine } from "./Mine";
 import { Missing } from "./Missing";
 import { RulesPage } from "./RulesPage";
 import { Team } from "./Team";
 import { viewOf } from "./model";
-import { useSay } from "./words";
-import s from "./docgaps.module.css";
 
 /**
  * `#/docgaps`: missing mandatory documents.
@@ -18,27 +16,15 @@ import s from "./docgaps.module.css";
  * The IT role reaches none of them.
  */
 export function DocGapsView(p: ViewProps) {
-  const say = useSay();
   const { state } = useDemo();
   const v = viewOf(state);
   const [page] = p.rest;
   if (v === "none") {
-    return (
-      <section className={`${s.page} ${s.frame}`}>
-        <PageHead title={say("title")} />
-        <p className={s.note} role="status">{say("outside")}</p>
-        <PageFoot />
-      </section>
-    );
+    return <Outside />;
   }
   if (page === "mine") return <Mine />;
   if (page === "rules") {
-    return v === "all" ? <RulesPage /> : (
-      <section className={`${s.page} ${s.frame}`}>
-        <PageHead title={say("title")} />
-        <p className={s.note} role="status">{say("outside")}</p>
-        <PageFoot />
-      </section>);
+    return v === "all" ? <RulesPage /> : <Outside />;
   }
   if (v === "all") return <Missing />;
   return v === "team" ? <Team /> : <Mine />;

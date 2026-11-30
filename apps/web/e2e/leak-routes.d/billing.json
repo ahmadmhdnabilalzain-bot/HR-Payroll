@@ -1,15 +1,18 @@
 {
  "hr": [
   "#/billing",
-  "#/billing/drafts"
+  "#/billing/drafts",
+  "#/billing/mine"
  ],
  "gm": [
   "#/billing",
-  "#/billing/drafts"
+  "#/billing/drafts",
+  "#/billing/mine"
  ],
  "manager": [
   "#/billing",
-  "#/billing/drafts"
+  "#/billing/drafts",
+  "#/billing/mine"
  ],
  "employee": [
   "#/billing/mine"
@@ -37,7 +40,8 @@
  ],
  "branch_manager": [
   "#/billing",
-  "#/billing/drafts"
+  "#/billing/drafts",
+  "#/billing/mine"
  ],
  "auditor_readonly": [
   "#/billing/mine"
@@ -46,6 +50,12 @@
   "#/billing/mine"
  ],
  "sales_rep": [
+  "#/billing/mine"
+ ],
+ "service_manager": [
+  "#/billing/mine"
+ ],
+ "service_agent": [
   "#/billing/mine"
  ]
 }

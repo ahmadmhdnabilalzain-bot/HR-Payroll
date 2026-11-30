@@ -4,6 +4,7 @@ import type { DemoData } from "../demo/data/types";
 import { hrefOf } from "../demo/route";
 import type { DemoState } from "../demo/state";
 import type { ExpenseView } from "../pay/types";
+import { SEED_CLAIMS, seedClaimId } from "./claims-seed";
 
 /**
  * Expense claims as the ledger sees them (LEDGER 24bn): one row for
@@ -18,7 +19,8 @@ import type { ExpenseView } from "../pay/types";
  * finding, until the client chooses an account for it on the map.
  */
 export interface ClaimIn {
-  /** `claim:<approval id>` for a seeded claim, the ask's id otherwise. */
+  /** `claim:<approval id>` for a seeded claim, `seed:<id>` for one of
+   * claims-seed.ts once booked, the ask's id otherwise. */
   id: string;
   employeeId: string;
   name: string;
@@ -88,6 +90,17 @@ export function claimsOf(d: DemoData, s: DemoState,
       name: d.employee(a.employeeId).name.en, label: a.claim.kind,
       category: categoryOfLabel(a.claim.kind), gross,
       vat: clean(gross, a.claim.vat ?? 0n), href: askHref(d, s, a) });
+  }
+  // A seeded claim signed off before the demo posts once it is booked.
+  for (const c of SEED_CLAIMS) {
+    if (!s.ledgerLog.some((e) => e.kind === "claim-book" &&
+      e.claim === c.id)) continue;
+    const gross = c.claim.amount;
+    out.push({ id: seedClaimId(c.id), employeeId: c.employeeId,
+      name: d.employee(c.employeeId).name.en, label: c.claim.kind,
+      category: categoryOfLabel(c.claim.kind), gross,
+      vat: clean(gross, c.claim.vat ?? 0n),
+      href: hrefOf("ledger", "expense-map") });
   }
   return out.filter((c) => c.gross > 0n);
 }

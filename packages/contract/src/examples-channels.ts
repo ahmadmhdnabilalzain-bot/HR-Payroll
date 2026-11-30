@@ -26,8 +26,8 @@ const settings: ChannelSettings = { ...CHANNEL_DEFAULTS, version: 1,
   providers, note: CHANNEL_DEFAULTS_NOTE };
 
 const notice: Notification = { id: ID, kind: "approval-pending",
-  title: "Approval waiting: expense claim",
-  body: "Sara A asked you to approve: expense claim. Open the app to " +
+  title: "Sign-off waiting: expense claim",
+  body: "Sara A asked you to sign off: expense claim. Open the app to " +
     "review it.", link: { routeId: "approvalInbox", id: null },
   createdAt: AT, readAt: null,
   deliveries: [{ channel: "email", status: "sent" }] };

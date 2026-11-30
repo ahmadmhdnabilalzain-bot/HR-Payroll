@@ -38,6 +38,7 @@ const STICKY: Readonly<Record<string, string>> = {
   listWfhLocations: "a read of office places",
   putChannelSettings: "notification settings",
   putInboundSettings: "inbound mail settings",
+  putPayLeaverSettings: "leaver pay defaults; owner-only, still MFA-gated",
   putAlertRules: "who is told about errors; no pay or access effect",
   revokeApiKey: "protective: it only removes access",
   rotateInboundAddress: "changes where mail goes, reveals nothing",

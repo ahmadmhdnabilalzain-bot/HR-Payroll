@@ -1,3 +1,4 @@
+import { SEED_STATE } from "./seedState";
 /**
  * Stock in the demo: items, and the movements that change what is on
  * hand. Plain data and pure functions, so the rules are tested without
@@ -37,6 +38,17 @@ export const UNITS = [
 export type UnitId = (typeof UNITS)[number]["id"];
 export const UNIT_IDS: readonly string[] = UNITS.map((u) => u.id);
 
+/** The four groups the company keeps its stock in. */
+export const CATS = [
+  { id: "office", en: "Office supplies", ar: "مستلزمات مكتبية" },
+  { id: "it", en: "IT and electronics", ar: "تقنية المعلومات والإلكترونيات" },
+  { id: "cleaning", en: "Cleaning and facilities",
+    ar: "التنظيف والمرافق" },
+  { id: "safety", en: "Safety and site", ar: "السلامة والموقع" },
+] as const;
+export type CatId = (typeof CATS)[number]["id"];
+export const CAT_IDS: readonly string[] = CATS.map((c) => c.id);
+
 export interface Item {
   id: string;
   /** Unique, capitals, no spaces inside: "PAP-A4". */
@@ -44,6 +56,8 @@ export interface Item {
   name: string;
   nameAr: string;
   unit: UnitId;
+  /** The group it is kept in (CATS). */
+  cat: CatId;
   /** At or below this many, the item is low. 0: no level set. */
   reorder: number;
   /** Order up to this many (free stock plus incoming). 0: none set, the
@@ -55,7 +69,7 @@ export interface Item {
 }
 
 export type ItemFields = Pick<Item, "code" | "name" | "nameAr" | "unit" |
-  "reorder" | "max" | "note">;
+  "cat" | "reorder" | "max" | "note">;
 
 /** in: stock received. out: stock leaving. adjust: a count or a loss.
  * void: a counter-movement that takes another one back. xout and xin:
@@ -244,8 +258,11 @@ export interface StockSlice {
   stock: StockState;
 }
 
-export const STOCK_INITIAL: StockState = { items: [], edits: {},
-  moves: [], places: [], xfers: [], res: [], counts: [], reqs: [],
+export const STOCK_INITIAL: StockState = SEED_STATE;
+
+/** A state with none of the demo's own rows (tests start from it). */
+export const STOCK_BLANK: StockState = { items: [], edits: {}, moves: [],
+  places: [], xfers: [], res: [], counts: [], reqs: [],
   next: { item: 1, move: 1, place: 1, xfer: 1, res: 1, count: 1, req: 1 } };
 
 /** The seeded rows with the ones made in the demo, in order. */

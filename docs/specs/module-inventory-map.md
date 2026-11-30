@@ -242,9 +242,12 @@ duplicate with groups deleted by `scripts/remove-module.mjs`
 | Id | Folder | Requires | Sectors | Sections | Kinds | Slice |
 |---|---|---|---|---|---|---|
 | `crm` | crm | - | all | same | - | yes |
+| `helpdesk` | helpdesk | - | all | same | - | yes |
 | `sales` | sales | - | all | same | - | yes |
 | `purchase` | purchase | `payables` | all | same | - | yes |
 | `stock` | stock | - | all | same | - | yes |
+| `contracts` | contracts | - | all | same | - | yes |
+| `pos` | pos | - | all | same | - | yes |
 | `assets` | assets | - | all | same | - | yes |
 | `budgets` | budgets | - | all | same | - | yes |
 
@@ -293,8 +296,9 @@ only in a `ports.ts`. What the code really does, in prose:
   code; `nav/areas/fleet.ts` holds fleet code; `shell/CompanyStatus.tsx`
   reads `okr`. The list can only shrink.
 - Commercial ids. Core imports a commercial folder in two places only:
-  `ledger/books.ts` imports `sales/postings`, `stock/postings` and
-  `assets/postings` (the posting hook, allowed by the boundary test),
+  `ledger/books.ts` imports `sales/postings`, `stock/postings`,
+  `pos/postings` and `assets/postings` (the posting hook, allowed by
+  the boundary test),
   and `shell/records.ts` imports `sales/records` for the palette. Of the
   six, `purchase` reads `payables` (its hard need) and every one reads
   the ledger or `payrun` for shared helpers. `crm`, `purchase` and

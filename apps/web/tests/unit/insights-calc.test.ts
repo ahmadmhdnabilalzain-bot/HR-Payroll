@@ -13,7 +13,8 @@ import { contractProblems } from "../../src/components/explain/types";
 import { PLATFORMS, TRAFFIC_SOURCES, activeOf, whyNot,
   type InsDraft, type InsEvent, type SocRow, type WebRow }
   from "../../src/insights/model";
-import { INS_INITIAL, reduceIns } from "../../src/insights/state";
+import { reduceIns } from "../../src/insights/state";
+import type { InsSlice } from "../../src/insights/model";
 import { mayAct, maySee } from "../../src/insights/data";
 
 const web = fc.record({
@@ -233,7 +234,7 @@ describe("the log", () => {
       .toBe("INS_NOTHING_TO_CLEAR");
     expect(whyNot([], { kind: "report", data: "social",
       format: "pdf" })).toBe("INS_NO_DATA");
-    let s = INS_INITIAL;
+    let s: InsSlice = { insLog: [], insNext: 1 };
     const a = { type: "insights-log" as const };
     s = reduceIns(s, { ...a, event: { ...imp(), by: "e", on: "d" } });
     expect(activeOf(s.insLog, "website")?.seq).toBe(1);

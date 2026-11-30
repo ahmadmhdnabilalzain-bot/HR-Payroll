@@ -6807,3 +6807,37 @@ tests; e-invoicing readiness storage; server PRO share portal; API notice
 wording. Deduction cap stays asked for (conflicting texts); no figure
 moved. Details, decisions and open items:
 docs/verification/api-people-ledger-2026-11-30.md.
+
+### 24dq (addendum). Stock demo fill (30 Nov 2026)
+The default demo has 31 items in four groups, three warehouses with
+bins, a month of history, one transfer received and one in transit, a
+hold, a half-done count and three low items, all posting nothing; the
+total stays AED 12,120.00 (in transit included). The stock side of the
+purchase port is installed by wiring. Golden text not regenerated here
+(figure proof in docs/verification/inventory-depth-2026-11-30.md).
+### 24dy. Built: contracts and point of sale (30 Nov 2026)
+Branch claude/build-contracts-pos. Contract lifecycle module (register of
+five kinds, reminders a month before expiry and before notice, clause
+library and templates as data, internal sign-off chain labelled as not an
+electronic signature, obligations, links to CRM deals, purchase orders,
+suppliers and documents through ports, expiry dashboard; posts nothing)
+and point of sale module (till, barcode, discounts by role, VAT from the
+existing tax rule, cash and Demo-terminal card split, receipts, shifts with
+cash count and variance, returns, offline queue label, stock through a port
+with fallback; one journal per shift close). The first client is a bank, so
+contracts come first and point of sale is a removable retail module.
+Details: docs/verification/contracts-pos-2026-11-30.md.
+- Filled default (owner order, Deal Kit G8): Insights opens with Demo
+  connections, weekly schedules, three shared saved views and two example
+  alert rules already in place, data dated up to 25 Oct 2026 (before the demo
+  day), labelled demo; goldens changed for the Insights routes only.
+### 24ec. Built: customer service and helpdesk (gap 4, 30 Nov 2026)
+Branch claude/build-helpdesk. Module `helpdesk`: tickets from e-mail in,
+web form and manual entry (Demo channels), queues and assignment, SLA
+clocks (first response, resolution) with warnings, escalation chain and
+canned replies, internal notes, help articles suggested on a new ticket,
+satisfaction after closing, hand-off to a task or a site visit, reports
+(backlog, SLA met, first response, satisfaction, workload), and the staff
+variant 'My requests' on the same engine. Grants service_manager and
+service_agent; customer e-mail masked for read-only seats. Details,
+decisions and what remains: docs/verification/helpdesk-2026-11-30.md.

@@ -1,9 +1,11 @@
+import { useMemo } from "react";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { meOf, stampNow } from "../signoff/helpers";
 import { accessOf } from "./access";
 import { GROUP_EMPLOYEES, entityOf } from "./data";
+import { withSeed } from "./seed";
 import { useWords } from "./words";
 
 /** Everything the Moves and Recharges screens read, in one place. */
@@ -12,9 +14,11 @@ export function useC() {
   const { lang } = useLocale();
   const say = useWords();
   const acc = accessOf(state);
+  // The seeded recharges (seed.ts) ahead of the session's.
+  const e = useMemo(() => withSeed(state.entities), [state.entities]);
   return {
     data, state, dispatch, lang, say,
-    e: state.entities,
+    e,
     office: acc.office,
     money: acc.money,
     /** The demo's today. */

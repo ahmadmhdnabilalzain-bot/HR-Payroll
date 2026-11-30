@@ -409,6 +409,13 @@ describe("the long-session notice", () => {
     expect(screen.queryByRole("status")).toBeNull();
   });
 
+  it("starts again when the mark is from an earlier day", () => {
+    since(30 * 60 * MIN);
+    notice();
+    expect(screen.queryByRole("status")).toBeNull();
+    expect(localStorage.getItem(SINCE_KEY)).toBe(String(Date.now()));
+  });
+
   it("starts the clock now when there is no mark", () => {
     notice();
     expect(screen.queryByRole("status")).toBeNull();

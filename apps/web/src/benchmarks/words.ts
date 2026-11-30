@@ -22,6 +22,9 @@ export const EN = {
     "maximum, a source label and a survey date. No figure appears until " +
     "you do.",
   "empty.import": "Import a survey",
+  "empty.s1": "Paste your own survey, one grade and job family per line.",
+  "empty.s2": "Check the paste: every fault is listed with its line.",
+  "empty.s3": "Save it, and the bands, people and pay gaps fill in.",
   "sample.load": "Load the sample file",
   "sample.label": "Sample data for the demo, not market data",
   "sample.note": "It is only here to show how the pages work. Clear it, " +
@@ -176,6 +179,9 @@ export const AR: Record<keyof typeof EN, string> = {
     "الأدنى والمنتصف والحد الأقصى ووسم المصدر وتاريخ المسح. لا يظهر " +
     "أي رقم قبل ذلك.",
   "empty.import": "استيراد مسح",
+  "empty.s1": "الصقوا مسحكم، سطراً لكل درجة وعائلة وظيفية.",
+  "empty.s2": "افحصوا اللصق: يُذكر كل خطأ مع سطره.",
+  "empty.s3": "احفظوه فتمتلئ النطاقات والأشخاص وفروق الأجور.",
   "sample.load": "حمّل الملف التجريبي",
   "sample.label": "بيانات تجريبية للعرض، وليست بيانات سوق",
   "sample.note": "هي هنا فقط لتبيّن عمل الصفحات. امسحوها أو استبدلوها " +

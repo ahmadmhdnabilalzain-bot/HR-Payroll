@@ -1,4 +1,5 @@
 import { useDemo } from "../../demo/state";
+import { amountsHidden } from "../../ui/mask";
 import { useExtras } from "../../demo/data/payroll-extras-load";
 import type { SignOffRow } from "../../demo/data/payroll-extras-types";
 import { formatDate } from "../../i18n/format";
@@ -37,7 +38,7 @@ export function SignOffs() {
         { label: t("swReports.soColDecided") },
         { label: t("swReports.soColOutcome") },
         { label: t("swReports.soColTook") }]}
-      rows={rows.map((r) => [state.hideAmounts ? r.subject.replace(
+      rows={rows.map((r) => [amountsHidden(state) ? r.subject.replace(
         /AED [\d,.]+/g, "AED ••••••") : r.subject, r.kindText, r.askedBy,
         r.askedOn, r.outcome === "waiting"
           ? t("swReports.soWaitingFor", { decider: r.decider })

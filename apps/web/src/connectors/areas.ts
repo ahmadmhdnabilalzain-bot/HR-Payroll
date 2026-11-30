@@ -11,10 +11,10 @@ export const AREAS: readonly Area[] = [
     label: { en: "Named connectors", ar: "الموصّلات المسماة" },
     status: "live", archetype: "custom", roles: ["hr", "gm"], noIt: true,
     route: { section: "setup", rest: ["connectors"] },
-    blurb: "Journal files in the layout of eight accounting and " +
-      "business systems, and supplier and customer file checks.",
-    keywords: "connectors named integrations xero quickbooks zoho books " +
-      "tally sap oracle odoo dynamics business central journal export " +
-      "import supplier customer chart of accounts mapping demo run " +
-      "error log erp accounting layout" },
+    blurb: "Demo adapters: journal files in the layout of eight generic " +
+      "accounting packages and ERP systems, and supplier and customer " +
+      "file checks.",
+    keywords: "connectors named integrations demo adapter accounting " +
+      "package erp system journal export import supplier customer chart " +
+      "of accounts mapping demo run error log layout" },
 ];

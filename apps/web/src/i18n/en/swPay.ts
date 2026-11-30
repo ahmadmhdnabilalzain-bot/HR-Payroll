@@ -77,6 +77,14 @@ export const swPay = {
     "Net pay for the month is worked out again by the same " +
     "calculation; nothing is typed by hand.",
   corrLedeSent: "Correction to {month}, sent {date}",
+  corrSegEarlier: "Decided earlier",
+  corrPaidIn: "Paid in {month}",
+  corrStatPaid: "Paid",
+  corrStatAsked: "Asked for",
+  corrDecidedOn: "Decided on",
+  corrEarlierNote:
+    "Shown for the record. This was decided before this month's run; " +
+    "the amount is in no run total on this page.",
   // ---- Expenses.tsx ----
   expTitle: "Expense claims",
   expNoun: "claim",
@@ -202,6 +210,15 @@ export const swPay = {
     "No deductions yet. The first is in {month} 2026, in that month's " +
     "pay run.",
   loanBalanceAfter: "Balance after:",
+  loanSchedule: "Schedule",
+  loanSchedNone: "No instalments.",
+  loanSchedTaken: "Taken",
+  loanSchedThisRun: "In this run",
+  loanSchedLater: "To come",
+  loanSchedNote:
+    "Each date is the day pay goes out. An instalment still to come is " +
+    "checked against the deduction limits in its own run, so it may be " +
+    "smaller.",
   loanTerms: "Terms",
   loanReference: "Reference",
   loanReqSent: "{what} request, sent {date}",
@@ -241,6 +258,12 @@ export const swPay = {
     "No comparison: this is the first month shown. Open July to see " +
     "changes against June.",
   runPayslipsN: { one: "Payslips ({count})", other: "Payslips ({count})" },
+  runLedePrepared: { one: "Prepared for {date}, {count} people",
+    other: "Prepared for {date}, {count} people" },
+  runReview: "Review and sign off this run",
+  runSlipHeld: "Held",
+  runSlipLeft: "Left",
+  runSlipJoined: "Joined",
   runPayslips: "Payslips",
   // ---- Revisions.tsx ----
   revEnterBasic: "Enter the new monthly basic in dirhams, for example 9500.",
@@ -564,7 +587,7 @@ export const swPay = {
   bonToastDeclined: "Declined. HR can prepare it again",
   bonRemove: "Remove this draft",
   bonPdfTitle: "Bonus run: {label}",
-  bonPdfSub: "{status}. Paid on {date}.",
+  bonPdfSub: "{status}. Planned pay date {date}.",
   bonGross: "Gross bonus",
   bonNet: "Net bonus",
   bonPeopleRun: "People in the run",
@@ -578,7 +601,8 @@ export const swPay = {
   bonNextDraft: "HR has not sent this run yet.",
   bonNextWaitGm: "Check the figures, then sign off or decline.",
   bonNextWait: "Waiting for {who} to sign it off.",
-  bonNextSigned: "Signed off. It is in Other payments and is paid on {date}.",
+  bonNextSigned:
+    "Signed off. It is in Other payments. Planned pay date {date}.",
   bonNextDeclined: "Declined. HR can prepare a new run.",
   bonHistPrepared: "Prepared by {name}",
   bonHistSent: "Sent for sign-off by {name}",
@@ -592,8 +616,8 @@ export const swPay = {
     "No deductions are taken from this bonus, so each person is paid " +
     "the full amount.",
   bonRecLede: {
-    one: "An off-cycle bonus for {count} person, paid on {date}",
-    other: "An off-cycle bonus for {count} people, paid on {date}",
+    one: "An off-cycle bonus for {count} person, planned pay date {date}",
+    other: "An off-cycle bonus for {count} people, planned pay date {date}",
   },
   bonToPay: "Bonus to pay",
   bonNoDed: "No deductions",

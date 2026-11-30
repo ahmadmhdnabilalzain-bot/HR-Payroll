@@ -59,6 +59,8 @@ const CENTRAL: Record<string, string> = {
   // A memo keyed by the data and the log it read.
   "src/wiring/purchase-stock-items.ts": "stock item ids seen, a grow-only " +
     "set the purchase port reads (advice, never a posting)",
+  "src/wiring/crm-helpdesk.adapter.ts": "the last CRM state its effect " +
+    "saw, read by the helpdesk customer lookup port (advice only)",
   "src/wiring/stock-sales.adapter.ts": "the last state seen, read by the " +
     "CRM stock advice port only",
 };

@@ -53,5 +53,11 @@
  ],
  "sales_rep": [
   "#/fleet/mine"
+ ],
+ "service_manager": [
+  "#/fleet/mine"
+ ],
+ "service_agent": [
+  "#/fleet/mine"
  ]
 }

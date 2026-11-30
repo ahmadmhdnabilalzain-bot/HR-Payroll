@@ -1,13 +1,11 @@
 import { PageHead } from "../ui/templates";
 import { fils } from "@payroll/engine";
 import type { ReactNode } from "react";
-import { useDemo } from "../demo/state";
 import { parseAmountInput } from "../i18n/amount-input";
-import { isFils } from "../payrun/flow/model";
-import { amountsHidden, MONEY_MASK } from "../ui/mask";
+import { isFils } from "../signoff/helpers";
+import { AmountInput as SharedAmountInput } from "../ui/AmountInput";
 import { Money } from "../ui/Money";
 import s from "../ui/payform.module.css";
-import { AmountInput, tryAmt } from "../ui/AmountInput";
 import type { AdvState } from "./model";
 import type { Say } from "./words";
 
@@ -16,7 +14,21 @@ export function Amt(p: { n: number }) {
   return <Money value={fils(BigInt(p.n))} size="sm" />;
 }
 
-export { AmountInput, tryAmt };
+/** An amount typed in dirhams, in whole fils; null when it is not one. */
+export function tryAmt(text: string): number | null {
+  try {
+    const n = Number(parseAmountInput(text));
+    return isFils(n) ? n : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The shared amount field (ui/AmountInput), in this screen's look. */
+export function AmountInput(p: { label: string; value: string;
+  onChange: (v: string) => void }) {
+  return <SharedAmountInput {...p} className={s.field} />;
+}
 
 export function Page(p: { title: string; children: ReactNode }) {
   return (

@@ -10,6 +10,7 @@ import b from "../ui/button.module.css";
 import { PageFoot, PageHead } from "../ui/templates";
 import { Page, useAcct } from "./bits";
 import { categoryName, claimCategories } from "./claims";
+import { ClaimsToLedger } from "./ClaimsToLedger";
 import { MapChangeForm } from "./MapChangeForm";
 import { useMapEnv, type MapEnv } from "./mapEnv";
 import { FALLBACK } from "./mapForm";
@@ -127,6 +128,7 @@ export function ExpenseMapPage() {
         </table>
         {!env.canAct && <p className={s.note}>{say("em.readOnly")}</p>}
       </section>
+      <ClaimsToLedger env={env} />
       <section className={s.card} aria-label={say("em.fallback.title")}>
         <h2 className={s.h2}>{say("em.fallback.title")}</h2>
         <p className={s.note}>{say("em.fallback.text")}</p>
@@ -141,7 +143,8 @@ export function ExpenseMapPage() {
           </li>
         </ul>
       </section>
-      <section className={s.card} aria-label={say("em.unmapped.title")}>
+      <section className={s.card} aria-label={say("em.unmapped.title")}
+        data-static="">
         <h2 className={s.h2}>{say("em.unmapped.title")}</h2>
         {own.length === 0 ? (
           <p className={s.note}>{say("em.unmapped.none")}</p>

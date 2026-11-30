@@ -25,7 +25,10 @@ export function Rules() {
     <div className={s.page}>
       <PageHead title={say("r.title")} lede={say("r.lede")}
         back={{ label: say("r.back"), href: hrefOf("assist", "ask") }} />
-      <section aria-labelledby="rules-switch" className={s.card}>
+      {/* Read-only for a role that cannot switch it: information only. */}
+      <section aria-labelledby="rules-switch" className={s.card}
+        data-static={state.role === "hr" || state.role === "gm" ?
+          undefined : ""}>
         <h2 id="rules-switch" className={s.h}>{say("ai.sw.head")}</h2>
         {state.role === "hr" || state.role === "gm" ? (
           <div className={s.switchRow}>
@@ -47,7 +50,10 @@ export function Rules() {
         {RULES.map((r) => {
           const mine = mayAsk(r, state.role);
           return (
-            <li key={r.id} className={s.ruleItem} data-mine={mine}>
+            // A rule the viewer may not ask has nothing to open: reference
+            // text only. The ones they may ask link to the Assistant.
+            <li key={r.id} className={s.ruleItem} data-mine={mine}
+              data-static={mine ? undefined : ""}>
               <h2 className={s.h}><span className={s.id}>{r.id}</span>{" "}
                 {mine ? say("r.mine") : say("r.notMine")}</h2>
               <p>{r.text[i]}</p>

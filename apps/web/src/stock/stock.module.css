@@ -374,3 +374,24 @@
 .locRow[data-depth="3"] {
   margin-inline-start: calc(var(--space-5) * 3);
 }
+
+/* Item categories (Items.tsx): filter chips. Appended. */
+.catChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.catChip {
+  min-block-size: 44px;
+  padding-inline: var(--space-4);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.catChip[aria-pressed="true"] {
+  background: var(--color-text);
+  color: var(--color-bg);
+}

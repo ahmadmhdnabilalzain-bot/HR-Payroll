@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { openPg } from "../src/db/pg";
-import { ADMIN_URL, freshPgPair } from "./helpers/pg-env";
+import { ADMIN_URL, appName, freshPgPair } from "./helpers/pg-env";
 
 /**
  * Guard: the pools a case opens through pg-env are closed when the
@@ -12,9 +12,11 @@ const CASES = 8;
 const seen: number[] = [];
 
 /**
- * Count the test roles' backends. A closed pool's backend leaves
- * pg_stat_activity a moment after the client ends, so poll until the
- * count stops falling (a real leak never falls).
+ * Count this worker's test-role backends (other test files share the
+ * server and roles, so application_name tells them apart). A closed
+ * pool's backend leaves pg_stat_activity a moment after the client
+ * ends, so poll until the count stops falling (a real leak never
+ * falls).
  */
 async function live(): Promise<number> {
   let last = await sample();
@@ -32,7 +34,8 @@ async function sample(): Promise<number> {
   try {
     const [r] = await probe.query<{ n: number }>(
       `SELECT count(*)::int AS n FROM pg_stat_activity
-       WHERE usename = ANY($1) AND pid <> pg_backend_pid()`, [ROLES]);
+       WHERE usename = ANY($1) AND application_name = $2
+         AND pid <> pg_backend_pid()`, [ROLES, appName()]);
     return r!.n;
   } finally {
     await probe.close();

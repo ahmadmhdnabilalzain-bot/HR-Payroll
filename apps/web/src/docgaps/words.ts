@@ -15,8 +15,8 @@ export const EN = {
   rulesLink: "Rules",
   mineLink: "My missing documents",
   outside: "This page is not open to your role.",
-  noRules: "No rules yet, so nothing is flagged. Define the rules, or " +
-    "start from the suggested list and edit it.",
+  noRules: "Rules are not defined yet, so nothing is flagged. Define " +
+    "them, or start from the suggested list and edit it.",
   summaryTitle: "By rule",
   ruleLine: "{kind}, {who}",
   scopeAll: "everyone",
@@ -91,6 +91,12 @@ export const EN = {
   mineLede: "Documents the company asks you to hold and does not yet " +
     "have on your file. Send them to HR.",
   mineNone: "Nothing is missing on your file.",
+  gT: "Missing documents are listed here when a company rule finds one",
+  gW: "The company's own rules say which documents each person holds. " +
+    "Nothing is listed until HR has defined them.",
+  g1: "HR defines which documents each person holds.",
+  g2: "A document that is not on file is listed here.",
+  g3: "Once it is on file, it leaves this list.",
   mineWaived: "Waived for you: {kind}",
   noteTitle: "A document is missing from your file",
   noteBody: "HR asks for your {kind}. Open your list to see what is " +
@@ -210,6 +216,12 @@ export const AR: Record<DgKey, string | Pl> = {
   mineLede: "مستندات تطلبها الشركة منك وليست بعد في ملفك. أرسلها إلى " +
     "الموارد البشرية.",
   mineNone: "لا شيء ناقص في ملفك.",
+  gT: "تُدرج هنا المستندات الناقصة حين تجد قاعدة في الشركة نقصًا",
+  gW: "قواعد الشركة نفسها تحدد المستندات التي يحملها كل شخص. ولا يُدرج " +
+    "شيء قبل أن تحددها الموارد البشرية.",
+  g1: "تحدد الموارد البشرية المستندات التي يحملها كل شخص.",
+  g2: "يُدرج هنا المستند غير الموجود في الملف.",
+  g3: "متى وُجد في الملف يغادر هذه القائمة.",
   mineWaived: "معفى لك: {kind}",
   noteTitle: "مستند ناقص من ملفك",
   noteBody: "تطلب الموارد البشرية {kind}. افتح قائمتك لترى الناقص.",

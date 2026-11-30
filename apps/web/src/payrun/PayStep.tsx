@@ -247,7 +247,7 @@ export function PayStep() {
         </table>
         <details className={s.raw}>
           <summary>{t("payrun.showText")}</summary>
-          <pre className={s.pre} dir="ltr">{state.hideAmounts
+          <pre className={s.pre} dir="ltr">{amountsHidden(state)
             ? t("shell.amountsHidden") : f.text}</pre>
         </details>
       </section>

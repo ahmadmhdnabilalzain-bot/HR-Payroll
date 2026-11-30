@@ -114,6 +114,7 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.gl": "The payroll journal for the ledger",
   "ledger.expense-map": "Which account each kind of expense is booked to",
   "setup.crm-templates": "The sales pipeline: stages, fields and rules",
+  "setup.helpdesk": "Service desk queues, service limits and canned replies",
   "setup.hire-rules": "Job templates and who signs a hiring request",
   "setup.workflows": "Custom sign-off routes, off until switched on",
   "talentsw.setup": "Switch the talent extras on or off",
@@ -137,6 +138,7 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.security-review": "In-house security review, not a certificate",
   "setup.help": "Guides, and who to ask",
   "purchase.settings": "Purchase tolerances and sign-off routes",
+  "contracts.setup": "How early contracts remind, and who owns a new one",
   "intel.ops-settings": "Switches for the insight tools, and your own dates",
 };
 

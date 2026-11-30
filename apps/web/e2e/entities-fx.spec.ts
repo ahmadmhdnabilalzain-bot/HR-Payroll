@@ -88,7 +88,8 @@ test("rates, October pay, payslip, ledger, void, mask, IT",
       .toBeVisible();
     await expect(page.getByText("Salaries payable").first())
       .toBeVisible();
-    await go(page, "#/entities/ledger/e-gulf");
+    // The Indian entity has no seeded recharge (entities/seed.ts).
+    await go(page, "#/entities/ledger/e-india");
     await expect(page.getByText("Nothing is posted for this entity"))
       .toBeVisible();
     await page.getByRole("link", { name: /Open Group pay/ }).click();

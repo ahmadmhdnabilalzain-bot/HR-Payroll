@@ -10,6 +10,7 @@ import { addMonths, allReceived, allResults, explainStatus,
   PROVIDER_LABEL, standing, statusOf, typeOf, type VerifyCase, type DocRow }
   from "./model";
 import { eventsOf, undoable, useVerify, type V } from "./view";
+import { Outside } from "../../shell/Outside";
 import s from "./verify.module.css";
 
 const STEPS = ["requested", "received", "checked"] as const;
@@ -148,7 +149,7 @@ export function CasePage({ id }: { id: string }) {
   const { say } = v;
   const [why, setWhy] = useDrawerParam("why");
   const c = v.fold.cases.find((x) => x.id === id);
-  if (!v.rights.read) return <p className={s.muted}>{say("na")}</p>;
+  if (!v.rights.read) return <Outside />;
   if (c === undefined) {
     return (
       <div className={tp.page}>

@@ -67,7 +67,8 @@ export function OffCycle() {
       when: t("swPay.ledPayBy", { date: x.due }),
       amount: settlementTotal(x.total, state, x.employeeId), outside: true,
       href: hrefOf("pay-run", "settlements", x.employeeId) })),
-    ...pay.loans.filter((l) => l.kind === "advance").map((l) => ({
+    ...pay.loans.filter((l) => l.kind === "advance" &&
+      l.status !== "closed").map((l) => ({
       key: l.ref, name: l.name, what: t("swPay.ledAdvance", { ref: l.ref }),
       when: t("swPay.ledRecovered", { month: l.firstDeduction }),
       amount: l.principal, outside: true,

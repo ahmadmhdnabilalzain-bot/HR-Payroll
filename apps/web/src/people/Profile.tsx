@@ -7,6 +7,7 @@ import { detailsFor } from "../demo/people-overlay";
 import { EquipmentSection } from "../it/Equipment";
 import { RecognitionSection } from "../engage/ProfileRecognition";
 import { AppraisalHistory } from "./appraisal/TrendChart";
+import { HistoryList } from "./PeopleHistory";
 import { docLinkOf } from "../docs/catalogue";
 import type { ReactNode } from "react";
 import type { Person } from "../demo/data/people-types";
@@ -175,6 +176,7 @@ export function Profile(q: { id: string; view?: string | undefined }) {
             <EquipmentSection employeeId={x.id} mine={me} />)}
           {view === "requests" && <PersonRequests person={x} />}
           {view === "timeline" && <History person={x} />}
+          {view === "timeline" && <HistoryList personId={x.id} />}
         </div>
         {all && (
           <div className={s.side}>

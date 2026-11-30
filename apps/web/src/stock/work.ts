@@ -8,6 +8,7 @@ import type { NoteRow, TaskRow } from "../kernel/define";
 import { meOf } from "../signoff/helpers";
 import { mayView, seatOfState } from "./access";
 import { lowList, type LowRow } from "./reorder";
+import { SEED_ITEMS } from "./seed";
 import { world, type ValueRow } from "./world";
 
 /**
@@ -15,9 +16,11 @@ import { world, type ValueRow } from "./world";
  * read by the navigation count, the To-do and the bell, so the three
  * agree. It is this module's own number: a low item is something to
  * reorder, never a decision in the approvals inbox, so "Waiting for a
- * decision" does not move. The seeded items are all above their level,
- * so the untouched demo has no row here. Titles and links hold the
- * item's name and counts, never a cost or a value.
+ * decision" does not move. Three seeded items are low from the start:
+ * they show on the Low page and in the navigation count, but they raise
+ * no To-do or bell row until someone moves the item, so Home's counts
+ * are as they were. Titles and links hold the item's name and counts,
+ * never a cost or a value.
  */
 export function lowItems(s: DemoState, asOf: string): ValueRow[] {
   return lowOf(s, asOf).map((r) => r.row);
@@ -30,13 +33,20 @@ function lowOf(s: DemoState, asOf: string): LowRow[] {
   return lowList(s, world(s.stock), asOf);
 }
 
+/** A low item the story has not touched yet (seeded, no movement made)
+ * stays off Home's To-do and bell. */
+const quiet = (s: DemoState, itemId: string): boolean =>
+  SEED_ITEMS.some((i) => i.id === itemId) &&
+  !s.stock.moves.some((m) => m.itemId === itemId);
+
 const LOW = (): string => hrefOf("stock", "low");
 const IN = (id: string): string => hrefOf("stock", "movements", "new", id);
 
 export function stockTasks(d: DemoData, s: DemoState): TaskRow[] {
   const me = meOf(d, s);
   const today = d.payCalendar().asOf;
-  return lowOf(s, today).map(({ row: r, suggest }) => sessionTask(me,
+  return lowOf(s, today).filter((x) => !quiet(s, x.row.item.id))
+    .map(({ row: r, suggest }) => sessionTask(me,
     `stk-low-task:${r.item.id}:${me}`, `Reorder: ${r.item.name}`,
     `${r.qty} on hand, reorder level ${r.item.reorder}. Suggested order: ` +
     `${suggest}.`, today, IN(r.item.id), {
@@ -49,7 +59,8 @@ export function stockTasks(d: DemoData, s: DemoState): TaskRow[] {
 export function stockNotes(d: DemoData, s: DemoState): NoteRow[] {
   const me = meOf(d, s);
   const today = d.payCalendar().asOf;
-  return lowItems(s, today).map((r) => sessionNote(me,
+  return lowItems(s, today).filter((r) => !quiet(s, r.item.id))
+    .map((r) => sessionNote(me,
     `stk-low-note:${r.item.id}:${me}`, today, "Stock is low",
     `${r.item.name}: ${r.qty} on hand, reorder level ${r.item.reorder}. ` +
     "Open Low stock.", LOW(), { title: "المخزون منخفض",

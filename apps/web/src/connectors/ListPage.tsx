@@ -38,7 +38,9 @@ export function ListPage() {
                 <RowLink href={`#/setup/connectors/${c.id}`}
                   className={s.item}
                   label={say("c.open", { name: c.name })}>
-                  <span className={`${s.cell} ${s.name}`}>{c.name}</span>
+                  <span className={`${s.cell} ${s.name}`}>{c.name}
+                    <span className={s.demoTag}>{say("c.demoTag")}</span>
+                  </span>
                   <span className={s.cell}>{say("c.dir.both")}</span>
                   <span className={s.cell}>{own === 0 ? say("c.map.none")
                     : say("c.map.own", { n: own })}</span>

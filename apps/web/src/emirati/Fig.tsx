@@ -7,6 +7,7 @@ import {
   type EmiratiStatus,
 } from "@payroll/engine";
 import type { ReactNode } from "react";
+import { useMaskText } from "../ui/mask";
 import s from "../intel/workforce/intel.module.css";
 import type { Say, WordKey } from "./words";
 
@@ -91,6 +92,7 @@ function datesText(r: EmiratiRule, say: Say): string {
 /** The rules a screen used, with value, status, dates and source. */
 export function RulesTable(p: { keys: readonly string[]; say: Say }) {
   const rules = p.keys.map((k) => emiratiRule(k));
+  const mask = useMaskText();
   return (
     <details>
       <summary className={s.muted}>{p.say("rules.title")}</summary>
@@ -106,7 +108,7 @@ export function RulesTable(p: { keys: readonly string[]; say: Say }) {
             {rules.map((r) => (
               <tr key={r.key}>
                 <td>{r.key}</td>
-                <td>{valueText(r, p.say)}</td>
+                <td>{mask(valueText(r, p.say))}</td>
                 <td><RuleFlag keys={[r.key]} say={p.say} /></td>
                 <td>{datesText(r, p.say)}</td>
                 <td>{r.note}{" "}{r.sourceIds.length === 0 ? "" :

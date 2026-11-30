@@ -69,12 +69,17 @@ function routesOf(role: Seat): [string, string | null][] {
   }
   extra.push(hash("pay-run", ["fix"]),
     hash("reports", ["inspection", "room"]));
+  // A tab of the workforce module, not an area of its own (GCC pension).
+  extra.push(hash("intel", ["pension"]));
   // Appraisals: the cycle's tabs and a review record (outcomes show pay).
   for (const tab of ["overview", "calibration", "outcomes", "reports"]) {
     extra.push(hash("people", ["growth", "appraisals", "cyc-2026-q4",
       tab]));
   }
   extra.push(hash("people", ["appraisal", "apr-cyc-2026-q4-emp-007"]));
+  // The PRO's shared page: a link, no seat. Its figures must honour
+  // Hide amounts too (src/pro/ProPortal.tsx), so the scan walks it.
+  extra.push(hash("pro", [data.pro.token("pro-sample-row", 1)]));
   out.push(...extra.map((h): [string, string | null] => [h, null]));
   const seen = new Set<string>();
   return out.filter(([h]) => {

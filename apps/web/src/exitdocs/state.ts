@@ -1,5 +1,6 @@
 import {
   DEFAULT_DAILY_DIVISOR,
+  fils,
   noticeDaysAllowed,
   PROBATION_NOTICE_DAYS,
   type DueStatus,
@@ -101,6 +102,37 @@ export interface SettleDoc {
   withdrawn: boolean;
 }
 
+/** A line as plain data: the amount in fils as a decimal string. */
+export type PlainLine = Omit<SettleLine, "amount"> & { amount: string | null };
+
+/**
+ * A document as plain data, amounts as decimal strings of fils: the form
+ * the story's start holds (exitdocs/seed.ts), so the start state stays
+ * JSON. The figures in it were worked out, never typed; `docOf` reads it
+ * back as a document.
+ */
+export type PlainDoc = Omit<SettleDoc, "lines" | "total"> & {
+  lines: PlainLine[];
+  total: string;
+};
+
+/** A document as the state keeps it. */
+export type StoredDoc = SettleDoc | PlainDoc;
+
+/** The plain form of a document (amounts as strings). */
+export function plainDoc(d: SettleDoc): PlainDoc {
+  return { ...d, total: d.total.toString(), lines: d.lines.map((l) =>
+    ({ ...l, amount: l.amount === null ? null : l.amount.toString() })) };
+}
+
+/** A stored document as a document: plain amounts become fils. */
+export function docOf(d: StoredDoc): SettleDoc {
+  if (typeof d.total !== "string") return d as SettleDoc;
+  const p = d as PlainDoc;
+  return { ...p, total: fils(BigInt(p.total)), lines: p.lines.map((l) =>
+    ({ ...l, amount: l.amount === null ? null : fils(BigInt(l.amount)) })) };
+}
+
 /**
  * The company's settings for settlement documents (owner 24ck). The
  * notice default is a per-client setting, not a constant: a person's
@@ -123,7 +155,7 @@ export const DIVISOR_MIN = 28;
 export const DIVISOR_MAX = 31;
 
 export interface ExitDocSlice {
-  settleDocs: SettleDoc[];
+  settleDocs: StoredDoc[];
   /** Counter for ids: made in the reducer (StrictMode safe). */
   nextSettleDoc: number;
   exitPolicy: ExitPolicy;
@@ -192,11 +224,12 @@ export const referenceOf = (issuedOn: string, n: number): string =>
 /** The live document for a person: the newest not withdrawn. */
 export function liveDoc(s: Pick<DemoState, "settleDocs">,
   employeeId: string): SettleDoc | null {
-  return [...s.settleDocs].reverse().find((d) =>
-    d.employeeId === employeeId && !d.withdrawn) ?? null;
+  const d = [...s.settleDocs].reverse().find((x) =>
+    x.employeeId === employeeId && !x.withdrawn);
+  return d === undefined ? null : docOf(d);
 }
 
-const open = (d: SettleDoc): boolean => d.sign === null && !d.withdrawn;
+const open = (d: StoredDoc): boolean => d.sign === null && !d.withdrawn;
 
 /**
  * Is the signed-in session the person themselves? The reducer cannot
@@ -214,8 +247,9 @@ function isPerson(s: Pick<DemoState, "role" | "meId" | "readOnly">,
 
 export function reduceExitDoc(s: DemoState, a: ExitDocAction): DemoState {
   const n = s.nextSettleDoc;
-  const edit = (id: string, f: (d: SettleDoc) => SettleDoc): DemoState =>
-    ({ ...s, settleDocs: s.settleDocs.map((d) => d.id === id ? f(d) : d) });
+  const edit = (id: string, patch: Partial<Pick<SettleDoc, "sign" |
+    "refusal" | "withdrawn">>): DemoState => ({ ...s, settleDocs:
+    s.settleDocs.map((d) => d.id === id ? { ...d, ...patch } : d) });
   const doc = s.settleDocs.find((d) => d.id === ("id" in a ? a.id : ""));
   switch (a.type) {
     case "settle-doc-issue":
@@ -234,15 +268,15 @@ export function reduceExitDoc(s: DemoState, a: ExitDocAction): DemoState {
         a.sign.by === doc.employeeId && isPerson(s, doc.employeeId);
       const recorded = a.sign.method === "recorded" && hrWorks(s);
       return !own && !recorded ? s
-        : edit(doc.id, (d) => ({ ...d, sign: a.sign, refusal: null }));
+        : edit(doc.id, { sign: a.sign, refusal: null });
     }
     case "settle-doc-refuse":
       return doc === undefined || !open(doc) || !hrWorks(s) ? s
-        : edit(doc.id, (d) => ({ ...d, refusal: a.refusal }));
+        : edit(doc.id, { refusal: a.refusal });
     case "settle-doc-withdraw":
       // A signed document is on record: it is taken back (undo) first.
       return doc === undefined || doc.sign !== null || doc.withdrawn ||
-        !hrWorks(s) ? s : edit(doc.id, (d) => ({ ...d, withdrawn: true }));
+        !hrWorks(s) ? s : edit(doc.id, { withdrawn: true });
     case "settle-doc-undo": {
       // Takes back the last step: a signature, else a refusal, else the
       // issue itself (the document is withdrawn). The person may take
@@ -251,9 +285,8 @@ export function reduceExitDoc(s: DemoState, a: ExitDocAction): DemoState {
       const own = doc.sign?.method === "typed" &&
         isPerson(s, doc.employeeId);
       if (!hrWorks(s) && !own) return s;
-      return edit(doc.id, (d) => d.sign !== null ? { ...d, sign: null }
-        : d.refusal !== null ? { ...d, refusal: null }
-          : { ...d, withdrawn: true });
+      return edit(doc.id, doc.sign !== null ? { sign: null }
+        : doc.refusal !== null ? { refusal: null } : { withdrawn: true });
     }
     case "exit-policy-set":
       return hrWorks(s) ? { ...s, exitPolicy:

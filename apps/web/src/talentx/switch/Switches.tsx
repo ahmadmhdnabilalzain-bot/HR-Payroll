@@ -3,7 +3,7 @@ import { personFor } from "../../demo/time-off";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Button } from "../../ui/Button";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { TALENT_IDS } from "./mirror";
 import { FEATURE, pick, W } from "./words";
@@ -52,7 +52,7 @@ export function Switches() {
       <section aria-labelledby="tx-log">
         <h2 id="tx-log" className={s.h2}>{pick(W.log, lang)}</h2>
         {state.talentLog.length === 0 ? (
-          <p className={s.muted}>{pick(W.none, lang)}</p>
+          <Empty compact title={pick(W.none, lang)} />
         ) : (
           <ul className={s.log}>
             {state.talentLog.map((e) => (

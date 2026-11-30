@@ -8,6 +8,7 @@ import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { Money } from "../../ui/Money";
+import { amountsHidden, MONEY_MASK } from "../../ui/mask";
 import { addDaysIso, useDeskLite } from "../ctx";
 import { deskItemId } from "../define";
 import { BONUS_POOL } from "../data";
@@ -79,6 +80,7 @@ function Form() {
   const [rule, setRule] = useState<Rule>("equal");
   const [probation, setProbation] = useState(true);
   const [pool, setPool] = useState(String(BONUS_POOL.amount / 100));
+  const hidden = amountsHidden(state);
   const aed = Number(pool);
   const bad = name.trim() === "" ? t("swDesk.bonusErrName")
     : !(aed > 0 && aed <= 100_000_000) ? t("swDesk.bonusErrPool") : null;
@@ -103,7 +105,9 @@ function Form() {
               <option key={r} value={r}>{RULE_WORD[r]}</option>))}
           </select></label>
         <label className={s.field}>{t("swDesk.bonusFieldPool")}
-          <input className={s.input} type="number" min={1} value={pool}
+          <input className={s.input} min={1} dir="ltr"
+            type={hidden ? "text" : "number"} inputMode="decimal"
+            value={hidden ? MONEY_MASK : pool} readOnly={hidden}
             onChange={(e) => setPool(e.target.value)} /></label>
       </div>
       <label className={s.check}>

@@ -10,8 +10,10 @@ import { useState } from "react";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
+import { amountsHidden, MONEY_MASK } from "../../ui/mask";
 import { Money } from "../../ui/Money";
 import { Empty } from "../../ui/templates";
+import { useDemo } from "../../demo/state";
 import { useBooks } from "../api";
 import { Alert, DecideBar, Fig, Foreign, Pill, useSend, Working }
   from "./Bits";
@@ -27,6 +29,7 @@ function Pay(p: { bill: FxBillView; n: number }) {
   const { api } = useBooks();
   const say = useSay();
   const send = useSend();
+  const hidden = amountsHidden(useDemo().state);
   const room = fxRoom(p.bill);
   const [open, setOpen] = useState(false);
   const [amt, setAmt] = useState(plainMinor(room));
@@ -63,7 +66,8 @@ function Pay(p: { bill: FxBillView; n: number }) {
         <label htmlFor={`pa-${p.bill.id}`}>{say("pay.amount",
           { cur: p.bill.currency })}</label>
         <input id={`pa-${p.bill.id}`} inputMode="decimal" dir="ltr"
-          className={`${s.input} ${s.num}`} value={amt}
+          className={`${s.input} ${s.num}`}
+          value={hidden ? MONEY_MASK : amt} readOnly={hidden}
           onChange={(e) => setAmt(e.target.value)} />
       </div>
       <div className={s.field}>
@@ -151,7 +155,8 @@ export function FxTab() {
   return (
     <>
       {api.canAct && api.s.role !== "it" && <FxForm />}
-      <section className={s.card} aria-label={say("list.title")}>
+      <section className={s.card} aria-label={say("list.title")}
+        {...(w.fx.length === 0 ? { "data-static": "" } : {})}>
         <h2 className={s.h2}>{say("list.title")}</h2>
         {w.fx.length === 0 ? <Empty compact title={say("list.none")} /> : (
           <ul className={s.list}>

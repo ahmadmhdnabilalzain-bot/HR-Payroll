@@ -10,7 +10,8 @@ import { hubOf, platformOf, type Hub, type PlatformHub } from "./calc-hub";
 import { hourText, socialHubDoc, splitCell } from "./docs-social-hub";
 import { explainHub } from "./explain-hub";
 import { pct } from "./explain";
-import { connectedOf, type Platform } from "./model";
+import { liveConnections } from "./data";
+import type { Platform } from "./model";
 import { Cell, Kpi, ReportButtons, SourceLine } from "./parts";
 import { platformReading, readingEntries } from "./readings";
 import { useInsights, type InsightsApi } from "./useInsights";
@@ -185,7 +186,7 @@ export function SocialHub() {
   const api = useInsights();
   const { say, lang, soc, canAct, log } = api;
   const hub = useMemo(() => hubOf(soc?.rows ?? []), [soc]);
-  const on = connectedOf(log, "social");
+  const on = liveConnections(log, "social");
   const num = (n: number): string => formatNumber(n, lang);
   const any = !hub.empty && soc !== null;
   const why = (id: string) => soc === null ? undefined

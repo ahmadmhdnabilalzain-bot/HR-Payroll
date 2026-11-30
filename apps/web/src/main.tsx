@@ -37,6 +37,24 @@ const CLOCK: Clock = {
   },
 };
 
+/**
+ * A tab left open across a redeploy asks for chunks that are gone:
+ * reload once to get the new build. A flag with a time stops a loop
+ * when the chunk is missing for another reason (10 s window).
+ */
+window.addEventListener("vite:preloadError", () => {
+  const KEY = "preloadReloadAt";
+  try {
+    const last = Number(sessionStorage.getItem(KEY));
+    if (Number.isFinite(last) && Date.now() - last < 10_000) return;
+    sessionStorage.setItem(KEY, String(Date.now()));
+  } catch {
+    // Blocked storage: no flag to keep, so no reload (never a loop).
+    return;
+  }
+  location.reload();
+});
+
 /*
  * The client demo runs entirely in the browser: fictional data from
  * `@payroll/demo-data`, no network calls, nothing sent; a tab keeps

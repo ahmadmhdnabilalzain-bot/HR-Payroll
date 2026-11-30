@@ -1,6 +1,7 @@
 import type { Fils } from "@payroll/engine";
 import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { useDemo } from "../../demo/state";
+import { amountsHidden } from "../mask";
 import { motion, useChartMotion } from "../chartMotion";
 import { formatMoney, formatSignedMoney, MINUS }
   from "../../i18n/format";
@@ -77,7 +78,7 @@ export function BarChart(p: { data: BarDatum[]; label: string;
     : Number((v * 10000n) / max) / 10000 * plot;
   useChartMotion(svg, p.data.map((d) => `${d.label}${d.value}`).join(),
     w > 0);
-  const hide = state.hideAmounts;
+  const hide = amountsHidden(state);
   if (hide) {
     return (
       <figure className={s.chart} ref={box}><HiddenChart height={h} /></figure>
@@ -219,7 +220,7 @@ export function Waterfall(p: { steps: WaterfallStep[]; label: string }) {
   const x0 = x(BigInt(min));
   const xS = x(spans[0]?.to ?? 0n);
   const xE = x(spans.at(-1)?.to ?? 0n);
-  const hide = state.hideAmounts;
+  const hide = amountsHidden(state);
   // Hide amounts: the bars' lengths are figures too, so nothing is drawn.
   if (hide) {
     return (

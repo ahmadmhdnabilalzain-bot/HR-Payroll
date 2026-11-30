@@ -3,7 +3,7 @@ import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { meOf } from "../signoff/helpers";
 import b from "../ui/button.module.css";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { CAPS, FIXED, SEATS, explainSeat, matrixFor, seatWhyNot,
   type Cap, type SeatsDraft } from "./seats";
@@ -111,10 +111,11 @@ export function AccessPage() {
         <p className={l["note"]}>{say("se.depNote")}</p>
         <p className={l["note"]}>{say("se.roNote")}</p>
       </section>
-      <section className={l["card"]} aria-label={say("se.log.h")}>
+      <section className={l["card"]} aria-label={say("se.log.h")}
+        data-static="">
         <h2 className={l["h2"]}>{say("se.log.h")}</h2>
         {state.insSeats.length === 0 ? (
-          <p className={l["note"]}>{say("se.log.none")}</p>) : (
+          <Empty compact title={say("se.log.none")} />) : (
           <div className={x["wrap"]} role="region" tabIndex={0}
             aria-label={say("se.log.h")}>
             <table className={l["table"]}>

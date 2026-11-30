@@ -4,7 +4,7 @@ import { contractProblems } from "../../src/components/explain/types";
 import { AREAS_SCHED } from "../../src/insights/areas-sched";
 import { loadSocial, loadWebsite } from "../../src/insights/data";
 import { demoWebsite } from "../../src/insights/demoData";
-import { DEMO_OWNER, INS_INITIAL, type InsDraft, type InsEvent }
+import { DEMO_OWNER, type InsDraft, type InsEvent }
   from "../../src/insights/model";
 import { CADENCES, DEMO_END, DEMO_FIRST, SCHED_ACTIONS, SCHED_INITIAL,
   cadenceOf, dueOn, lastRunOf, nextDueOn, nextThrough, plannedRun,
@@ -35,24 +35,25 @@ function run(s: SchedSlice & { insLog: InsEvent[]; insNext: number },
   return reduceIns(a, { type: "insights-log",
     event: { ...imp, by: "e1", on } });
 }
-const START = { ...SCHED_INITIAL, ...INS_INITIAL };
+const NO_SCHED: SchedSlice = { insSched: [], insSchedNext: 1 };
+const START = { ...NO_SCHED, insLog: [] as InsEvent[], insNext: 1 };
 
 describe("nextThrough", () => {
-  it("goes 18 Oct, then a week at a time, capped at 22 Nov", () => {
+  it("goes 20 Sep, then a week at a time, capped at 25 Oct", () => {
     const seq: string[] = [];
     let p: string | null = null;
     for (let i = 0; i < 7; i++) {
       p = nextThrough(p);
       seq.push(p);
     }
-    expect(seq).toEqual(["2026-10-18", "2026-10-25", "2026-11-01",
-      "2026-11-08", "2026-11-15", "2026-11-22", "2026-11-22"]);
+    expect(seq).toEqual(["2026-09-20", "2026-09-27", "2026-10-04",
+      "2026-10-11", "2026-10-18", "2026-10-25", "2026-10-25"]);
     expect(new Date(DEMO_FIRST).getUTCDay()).toBe(0);
-    expect(DEMO_END).toBe("2026-11-22");
+    expect(DEMO_END).toBe("2026-10-25");
   });
   it("is never past the end and never goes back", () => {
     fc.assert(fc.property(fc.integer({ min: 0, max: 60 }), (d) => {
-      const prev = new Date(Date.UTC(2026, 9, 1 + d)).toISOString()
+      const prev = new Date(Date.UTC(2026, 8, 1 + d)).toISOString()
         .slice(0, 10);
       const n = nextThrough(prev);
       expect(n <= DEMO_END).toBe(true);
@@ -94,7 +95,7 @@ describe("dueOn and nextDueOn", () => {
 
 describe("the schedule reducer", () => {
   it("records a cadence change and refuses a repeat", () => {
-    const a = reduceSched(SCHED_INITIAL, ev({ kind: "set-cadence",
+    const a = reduceSched(NO_SCHED, ev({ kind: "set-cadence",
       data: "website", cadence: "weekly" }));
     expect(cadenceOf(a.insSched, "website")).toBe("weekly");
     expect(cadenceOf(a.insSched, "social")).toBe("off");
@@ -107,7 +108,7 @@ describe("the schedule reducer", () => {
     const bad: SchedDraft = { kind: "run", data: "website", from: null,
       through: "2026-11-01", rows: 1 };
     expect(whyNot([], bad)).toBe("SC_BAD_THROUGH");
-    expect(reduceSched(SCHED_INITIAL, ev(bad))).toBe(SCHED_INITIAL);
+    expect(reduceSched(NO_SCHED, ev(bad))).toBe(NO_SCHED);
   });
   it("refuses a run when already loaded through the demo end", () => {
     const done: SchedDraft = { kind: "run", data: "website",
@@ -120,19 +121,19 @@ describe("the schedule reducer", () => {
 describe("a full run", () => {
   it("writes through-limited demo rows, one more week each time", () => {
     let s = run(START, "website");
-    expect(plannedRun(s.insLog, "website").through).toBe("2026-10-25");
+    expect(plannedRun(s.insLog, "website").through).toBe("2026-09-27");
     const w1 = loadWebsite(s.insLog)!;
     expect(w1.origin).toBe("demo");
-    expect(w1.rows.every((r) => r.date <= "2026-10-18")).toBe(true);
+    expect(w1.rows.every((r) => r.date <= "2026-09-20")).toBe(true);
     expect(w1.rows.length).toBe(demoWebsite()
-      .filter((r) => r.date <= "2026-10-18").length);
-    expect(lastRunOf(s.insSched, "website")?.through).toBe("2026-10-18");
+      .filter((r) => r.date <= "2026-09-20").length);
+    expect(lastRunOf(s.insSched, "website")?.through).toBe("2026-09-20");
     expect(loadSocial(s.insLog)).toBeNull();
     s = run(s, "website");
     const w2 = loadWebsite(s.insLog)!;
     expect(w2.rows.length).toBeGreaterThan(w1.rows.length);
     expect(Math.max(...w2.rows.map((r) => r.date === "" ? 0
-      : Date.parse(r.date)))).toBe(Date.parse("2026-10-25"));
+      : Date.parse(r.date)))).toBe(Date.parse("2026-09-27"));
     expect(s.insSched.length).toBe(2);
   });
   it("stops at the end and then says it is up to date", () => {
@@ -167,7 +168,7 @@ describe("sources and explanations", () => {
       "demo-social"]);
     for (const x of SOURCES) {
       expect(x.demo).toBe(true);
-      expect(x.deliver("2026-10-18").every((r) => r.date <= "2026-10-18"))
+      expect(x.deliver("2026-09-20").every((r) => r.date <= "2026-09-20"))
         .toBe(true);
     }
   });
@@ -176,9 +177,9 @@ describe("sources and explanations", () => {
     const w = loadWebsite(s.insLog)!;
     for (const lang of ["en", "ar"] as const) {
       expect(contractProblems(explainRows("website", w.rows,
-        "2026-10-18", lang))).toEqual([]);
+        "2026-09-20", lang))).toEqual([]);
       expect(contractProblems(explainThrough("website", s.insSched,
-        "2026-10-18", lang))).toEqual([]);
+        "2026-09-20", lang))).toEqual([]);
       expect(contractProblems(explainThrough("social", [], null, lang)))
         .toEqual([]);
     }
@@ -211,5 +212,14 @@ describe("the schedule words and area", () => {
     expect(a.noIt).toBe(true);
     expect(a.route).toEqual({ section: "insights", rest: ["schedules"] });
     expect(a.label.en).toBe("Scheduled imports");
+  });
+});
+
+describe("the seeded schedule", () => {
+  it("is weekly for both kinds of data", () => {
+    expect(cadenceOf(SCHED_INITIAL.insSched, "website")).toBe("weekly");
+    expect(cadenceOf(SCHED_INITIAL.insSched, "social")).toBe("weekly");
+    expect(SCHED_INITIAL.insSched).toHaveLength(2);
+    expect(SCHED_INITIAL.insSchedNext).toBe(3);
   });
 });

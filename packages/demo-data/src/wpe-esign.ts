@@ -351,8 +351,9 @@ function revisionDocs(c: DemoCompany): EsignDoc[] {
 function loanDocs(c: DemoCompany): EsignDoc[] {
   const gm = gmOf(c);
   return loans(c).map((l) => {
-    const on = dateOf(l.status === "closed" ? "2026-05-20" : l.kind ===
-      "advance" ? "2026-10-26" : "2026-09-22");
+    const usual = l.status === "closed" ? "2026-05-20" : l.kind ===
+      "advance" ? "2026-10-26" : "2026-09-22";
+    const on = dateOf(l.agreed ?? usual);
     const word = l.kind === "loan" ? "Loan" : "Salary advance";
     const done = l.status !== "approved";
     return doc({ id: `loan:${l.ref}`, kind: "loan-agreement",

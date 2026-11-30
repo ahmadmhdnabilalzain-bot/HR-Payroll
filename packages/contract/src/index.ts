@@ -106,3 +106,5 @@ export * from "./examples";
 export * from "./crm";
 export * from "./crm-templates";
 export * from "./crm-api";
+export * from "./helpdesk";
+export * from "./helpdesk-api";

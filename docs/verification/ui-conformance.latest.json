@@ -77,15 +77,9 @@
    "empty": null,
    "buttons": true,
    "numerals": true,
-   "sidetab": false
+   "sidetab": true
   },
-  "detail": {
-   "sidetab": [
-    "p \"Always shares updates.\"",
-    "p \"Clear in a handover.\"",
-    "p \"Easy to ask for help.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -103,19 +97,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
-   "buttons": false,
+   "empty": true,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing recorded yet.\""
-   ],
-   "buttons": [
-    "one-word primary \"Save\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -133,16 +120,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No air ticket entitlement is set for thi\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -161,15 +144,11 @@
    "rows": true,
    "flat": true,
    "empty": null,
-   "buttons": false,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "buttons": [
-    "one-word primary \"Ask\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -204,7 +183,7 @@
   "area": "Other",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -215,11 +194,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -231,22 +206,18 @@
   "area": "Other",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -264,20 +235,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
-   "sidetab": false
+   "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No booked leave in the calendar yet.\"",
-    "\"No busy time has come in yet.\""
-   ],
-   "sidetab": [
-    "p \"The leave type and the reason are never \""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -295,16 +258,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing waits for your sign-off.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -315,11 +274,11 @@
   "module": "crm",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -327,23 +286,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -354,38 +297,19 @@
   "module": "crm",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "empty": [
-    "\"No due date\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -396,11 +320,11 @@
   "module": "crm",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -408,23 +332,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -435,11 +343,11 @@
   "module": "crm",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -447,23 +355,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -474,38 +366,19 @@
   "module": "crm",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "empty": [
-    "\"No message has been logged yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -516,11 +389,11 @@
   "module": "crm",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -528,23 +401,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -555,11 +412,11 @@
   "module": "crm",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -567,23 +424,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -594,11 +435,11 @@
   "module": "crm",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -606,23 +447,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -633,11 +458,11 @@
   "module": "crm",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -645,23 +470,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -672,38 +481,19 @@
   "module": "crm",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "empty": [
-    "\"No record is waiting for a stage.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -904,17 +694,13 @@
    "primary": true,
    "title": true,
    "rows": true,
-   "flat": false,
+   "flat": true,
    "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "flat": [
-    "shadow on a \"Which leave fits?Answer two or three que\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -932,16 +718,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No minutes saved yet\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -976,7 +758,7 @@
   "area": "Other",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -987,11 +769,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -1032,19 +810,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
-   "buttons": false,
+   "empty": null,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No cash value: leave out amounts, prices\""
-   ],
-   "buttons": [
-    "one-word primary \"Teamwork\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -1086,15 +857,11 @@
    "rows": true,
    "flat": true,
    "empty": null,
-   "buttons": false,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "buttons": [
-    "one-word primary \"All\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -1129,7 +896,7 @@
   "area": "Other",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -1140,11 +907,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -1156,7 +919,7 @@
   "area": "Assets and IT",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -1167,11 +930,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -1516,16 +1275,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No news is addressed to you now.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -1566,16 +1321,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No page is addressed to you yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -1616,16 +1367,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing is waiting for your manager or H\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -1714,7 +1461,7 @@
   "area": "Operations",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -1725,11 +1472,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -1741,7 +1484,7 @@
   "area": "Performance",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -1752,11 +1495,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -1791,7 +1530,7 @@
   "area": "Time and attendance",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -1802,11 +1541,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -1818,7 +1553,7 @@
   "area": "Operations",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -1829,11 +1564,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -1845,7 +1576,7 @@
   "area": "Operations",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -1856,11 +1587,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -1872,7 +1599,7 @@
   "area": "Time and attendance",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -1883,11 +1610,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -1899,7 +1622,7 @@
   "area": "Me",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -1910,11 +1633,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -1926,7 +1645,7 @@
   "area": "Me",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -1937,11 +1656,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -1976,7 +1691,7 @@
   "area": "Operations",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -1987,11 +1702,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2003,7 +1714,7 @@
   "area": "Me",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -2014,11 +1725,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2030,7 +1737,7 @@
   "area": "Me",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -2041,11 +1748,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2057,7 +1760,7 @@
   "area": "Me",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -2068,11 +1771,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2107,7 +1806,7 @@
   "area": "Me",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -2118,11 +1817,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2134,7 +1829,7 @@
   "area": "Time and attendance",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -2145,11 +1840,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2161,7 +1852,7 @@
   "area": "Me",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -2172,11 +1863,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2243,7 +1930,7 @@
   "area": "Documents and PRO",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -2254,11 +1941,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2319,38 +2002,19 @@
   "module": "meetings",
   "area": "Me",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
-   "flat": false,
+   "flat": true,
    "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "flat": [
-    "shadow on a \"Weekly team stand-up27 October 2026, 09:\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2414,16 +2078,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No mail has arrived.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2579,19 +2239,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
-   "sidetab": false
+   "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No part-day request yet.\""
-   ],
-   "sidetab": [
-    "div \"4h off this day (0.5 of a standard day o\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2797,7 +2450,7 @@
   "area": "People",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -2809,9 +2462,6 @@
    "sidetab": true
   },
   "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ],
    "flat": [
     "shadow on div \"KNKhalid Al Nuaimi Grade 10B, ExecutiveG\"",
     "shadow on li \"RFRashid Al Falasi Grade 9B, Head of div\"",
@@ -2862,16 +2512,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No picture tried yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2889,18 +2535,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No category yet\"",
-    "\"No category has been recorded.\"",
-    "\"No one matches.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2945,16 +2585,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No suspension on this file.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2979,7 +2615,6 @@
   },
   "detail": {
    "flat": [
-    "shadow on a \"Unpaid leave0 days this yearNot paid: th\"",
     "shadow on ul \"Noora Al Shamsi Grade 3C, OfficerReports\""
    ],
    "empty": [
@@ -3029,16 +2664,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No warnings on this file.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3050,7 +2681,7 @@
   "area": "Other",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -3061,11 +2692,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3114,8 +2741,7 @@
   "detail": {
    "empty": [
     "\"Nobody is unexplained today. The check r\"",
-    "\"No proof is awaited.\"",
-    "\"Nothing recorded yet.\""
+    "\"No proof is awaited.\""
    ]
   },
   "threw": null
@@ -3185,16 +2811,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing is shared yet. Share a closed pe\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3212,16 +2834,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing waits for you.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3262,16 +2880,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No version saved yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3282,38 +2896,19 @@
   "module": "assets",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "empty": [
-    "\"No change yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3324,38 +2919,19 @@
   "module": "assets",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
-   "buttons": false,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "buttons": [
-    "one-word primary \"All\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3373,16 +2949,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No asset has been disposed of.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3393,38 +2965,19 @@
   "module": "assets",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "empty": [
-    "\"No run yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3463,11 +3016,11 @@
   "module": "bankchan",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -3475,23 +3028,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3555,17 +3092,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No draft records yet.\"",
-    "\"No tax rate is set up for this company, \""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3599,11 +3131,11 @@
   "module": "books",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -3611,23 +3143,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3645,17 +3161,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing to report: the books agree with \"",
-    "\"No run recorded yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3673,20 +3184,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
-   "buttons": false,
+   "empty": true,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No foreign-currency bill has been entere\"",
-    "\"No payment has been recorded on a foreig\""
-   ],
-   "buttons": [
-    "raw button \"Foreign-currency bills\" +2"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3704,17 +3207,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing is due.\"",
-    "\"No recurring journal yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3751,23 +3249,16 @@
    "head": true,
    "crumbs": true,
    "state": true,
-   "primary": false,
+   "primary": true,
    "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
-   "buttons": false,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "primary": [
-    "2 primary"
-   ],
-   "buttons": [
-    "one-word primary \"Expenses\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3778,39 +3269,19 @@
   "module": "budgets",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "empty": [
-    "\"No budget waits for your sign-off.\"",
-    "\"No reason waits for your sign-off.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3821,38 +3292,19 @@
   "module": "budgets",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
-   "buttons": false,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "buttons": [
-    "one-word primary \"All\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3926,21 +3378,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
-   "sidetab": false
+   "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No version saved yet: calendar sync is o\"",
-    "\"No Out of office entry to change yet: sy\"",
-    "\"No sync has run yet.\""
-   ],
-   "sidetab": [
-    "p \"What is shared. Only Out of office busy \""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3949,6 +3392,121 @@
   "seat": "hr",
   "rank": 0,
   "module": "config-versions",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/contracts",
+  "hash": "#/contracts",
+  "seat": "hr",
+  "rank": 0,
+  "module": "contracts",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/contracts/library",
+  "hash": "#/contracts/library",
+  "seat": "hr",
+  "rank": 0,
+  "module": "contracts",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/contracts/obligations",
+  "hash": "#/contracts/obligations",
+  "seat": "hr",
+  "rank": 0,
+  "module": "contracts",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/contracts/register",
+  "hash": "#/contracts/register",
+  "seat": "hr",
+  "rank": 0,
+  "module": "contracts",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/contracts/setup",
+  "hash": "#/contracts/setup",
+  "seat": "hr",
+  "rank": 0,
+  "module": "contracts",
   "area": "Other",
   "checks": {
    "head": true,
@@ -3981,19 +3539,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
-   "sidetab": false
+   "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No version saved yet: the starting value\""
-   ],
-   "sidetab": [
-    "p \"These are the client's rules, set here. \""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4014,13 +3565,9 @@
    "empty": null,
    "buttons": true,
    "numerals": true,
-   "sidetab": false
+   "sidetab": true
   },
-  "detail": {
-   "sidetab": [
-    "p \"These are the client's rules, set here. \""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4038,21 +3585,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
-   "sidetab": false
+   "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No version saved yet: every deduction ke\"",
-    "\"No one has this kind of deduction in the\"",
-    "\"No one has this kind of deduction in the\""
-   ],
-   "sidetab": [
-    "p \"These figures show what the policy above\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4535,16 +4073,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No batch has been committed yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4562,18 +4096,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No rules yet, so nothing is flagged. Def\"",
-    "\"Nothing is missing for this filter.\"",
-    "\"No requirement is waived.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4637,19 +4165,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
-   "buttons": false,
+   "empty": true,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing has been exported yet.\""
-   ],
-   "buttons": [
-    "one-word primary \"Verify\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4668,15 +4189,11 @@
    "rows": true,
    "flat": true,
    "empty": null,
-   "buttons": false,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "buttons": [
-    "one-word primary \"Publish\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4710,11 +4227,11 @@
   "module": "entities",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -4722,23 +4239,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4749,11 +4250,11 @@
   "module": "entities",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -4761,23 +4262,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4788,11 +4273,11 @@
   "module": "entities",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -4800,23 +4285,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4827,11 +4296,11 @@
   "module": "entities",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -4839,23 +4308,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4866,11 +4319,11 @@
   "module": "entities",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -4878,23 +4331,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4905,11 +4342,11 @@
   "module": "entities",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -4917,23 +4354,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4944,11 +4365,11 @@
   "module": "entities",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -4956,23 +4377,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4983,11 +4388,11 @@
   "module": "entities",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -4995,23 +4400,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5029,16 +4418,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No claim breaks the policy.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5052,7 +4437,7 @@
    "head": true,
    "crumbs": true,
    "state": true,
-   "primary": false,
+   "primary": true,
    "title": true,
    "rows": true,
    "flat": true,
@@ -5061,11 +4446,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "primary": [
-    "2 primary"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5083,16 +4464,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No version saved yet. No limits are set.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5110,16 +4487,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No driver on record\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5229,16 +4602,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No hourly cost set: interview time canno\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5279,16 +4648,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing to show yet: no cost has been re\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5306,18 +4671,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No retention period set: choose one\"",
-    "\"No retention period set: choose one . No\"",
-    "\"No decision recorded yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5385,16 +4744,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nobody has changed anything yet. Every s\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5412,18 +4767,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No alert rules yet. Add one below, or ad\"",
-    "\"No rule is crossing in the last complete\"",
-    "\"No rule crossed in an earlier week.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5441,16 +4790,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No data yet. Import a CSV file or use th\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5468,16 +4813,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No data yet. Import a CSV file or use th\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5495,16 +4836,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No data yet. Import a CSV file or use th\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5522,16 +4859,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No data yet. Import a CSV file or use th\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5549,16 +4882,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No data yet. Import a CSV file or use th\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5576,16 +4905,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing has been imported or taken yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5603,17 +4928,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No account is connected.\"",
-    "\"Nothing to clear.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5631,17 +4951,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No views are saved yet. Use Save this vi\"",
-    "\"Nobody has shared a view yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5659,17 +4974,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing is due.\"",
-    "\"No schedule has been changed and nothing\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5785,15 +5095,11 @@
    "rows": true,
    "flat": true,
    "empty": true,
-   "buttons": false,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "buttons": [
-    "one-word primary \"Save\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6518,16 +5824,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No news written yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6706,16 +6008,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No number is shown for these, because th\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6871,19 +6169,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
-   "buttons": false,
+   "empty": true,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing has been read yet.\""
-   ],
-   "buttons": [
-    "raw button \"Explain: Last read, Demo feed\" +9"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6993,16 +6284,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"You have no templates yet. Use a sample \""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7020,16 +6307,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No batch yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7047,17 +6330,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No message has been sent.\"",
-    "\"Nobody has started.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7075,19 +6353,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
-   "buttons": false,
+   "empty": true,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nobody has turned notices on yet. Each p\""
-   ],
-   "buttons": [
-    "one-word primary \"Save\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7105,17 +6376,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No version saved yet: a change is a flag\"",
-    "\"No salary change is dated inside this mo\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7133,16 +6399,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing posted yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7160,16 +6422,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing has been sent yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7285,16 +6543,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing waits to be booked.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7312,16 +6566,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No version saved yet. The company defaul\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7339,16 +6589,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing waits for your sign off.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7366,16 +6612,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No full-time week set: previews cannot b\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7393,16 +6635,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"None recorded here yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7759,6 +6997,29 @@
   "threw": null
  },
  {
+  "key": "#/pay-run/gm",
+  "hash": "#/pay-run/gm",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
   "key": "#/pay-run/groups",
   "hash": "#/pay-run/groups",
   "seat": "hr",
@@ -7997,6 +7258,29 @@
    "rows": true,
    "flat": true,
    "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/run-corrections",
+  "hash": "#/pay-run/run-corrections",
+  "seat": "hr",
+  "rank": 0,
+  "module": "payrun",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -8301,35 +7585,19 @@
   "module": "nav",
   "area": "People",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
    "primary": true,
-   "title": false,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
-   "buttons": false,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no breadcrumb links"
-   ],
-   "state": [
-    "no state word"
-   ],
-   "title": [
-    "17px"
-   ],
-   "buttons": [
-    "raw button \"Ask a question about your records?\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8519,16 +7787,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No placements yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8540,7 +7804,7 @@
   "area": "People",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -8551,11 +7815,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8567,7 +7827,7 @@
   "area": "People",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -8579,9 +7839,6 @@
    "sidetab": true
   },
   "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ],
    "flat": [
     "shadow on span \"\""
    ],
@@ -8600,7 +7857,7 @@
   "area": "People",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -8611,11 +7868,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -9866,6 +9119,167 @@
   "threw": null
  },
  {
+  "key": "#/pos",
+  "hash": "#/pos",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pos",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pos/products",
+  "hash": "#/pos/products",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pos",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pos/returns",
+  "hash": "#/pos/returns",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pos",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pos/sales",
+  "hash": "#/pos/sales",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pos",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pos/setup",
+  "hash": "#/pos/setup",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pos",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pos/shifts",
+  "hash": "#/pos/shifts",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pos",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pos/till",
+  "hash": "#/pos/till",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pos",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
   "key": "#/pterms",
   "hash": "#/pterms",
   "seat": "hr",
@@ -9880,16 +9294,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No version saved yet: these are the star\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -9930,18 +9340,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No category yet\"",
-    "\"No category yet\"",
-    "\"No category yet\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -9975,42 +9379,19 @@
   "module": "purchase",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
-   "buttons": false,
+   "empty": null,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "empty": [
-    "\"No order has goods waiting for a bill.\"",
-    "\"No supplier's bill has been entered yet.\""
-   ],
-   "buttons": [
-    "one-word primary \"All\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -10028,16 +9409,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No totals to show for these filters.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -10048,38 +9425,19 @@
   "module": "purchase",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "empty": [
-    "\"No purchase orders yet. Start one here, \""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -10090,38 +9448,19 @@
   "module": "purchase",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "empty": [
-    "\"No supplier has an order yet. Suppliers \""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -10132,39 +9471,19 @@
   "module": "purchase",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "empty": [
-    "\"No signed-off or sent order is waiting f\"",
-    "\"No goods have been received yet. Receipt\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -10175,41 +9494,19 @@
   "module": "purchase",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
-   "buttons": false,
+   "empty": null,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "empty": [
-    "\"No requisition yet. Raise one to start a\""
-   ],
-   "buttons": [
-    "one-word primary \"All\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -10220,41 +9517,19 @@
   "module": "purchase",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
-   "buttons": false,
+   "empty": true,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "empty": [
-    "\"No request for quotes yet.\""
-   ],
-   "buttons": [
-    "one-word primary \"All\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -10265,11 +9540,11 @@
   "module": "purchase",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -10277,23 +9552,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -10443,20 +9702,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
-   "buttons": false,
+   "empty": true,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No filters: every row is used.\"",
-    "\"No saved views yet. Save the report you \""
-   ],
-   "buttons": [
-    "raw button \"Move Staff number up\" +11"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -10699,17 +9950,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No vendor connector is claimed: any tool\"",
-    "\"No token yet. Add one for each client.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -11132,38 +10378,19 @@
   "module": "reports-builder",
   "area": "Reports",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
-   "buttons": false,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "buttons": [
-    "raw button \"Why these rows\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -11300,17 +10527,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing here claims any provider's locat\"",
-    "\"No changes yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -11356,16 +10578,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No run started from this page yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -11399,38 +10617,19 @@
   "module": "sales",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "empty": [
-    "\"No TRN given\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -11441,38 +10640,19 @@
   "module": "sales",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
-   "buttons": false,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "buttons": [
-    "one-word primary \"All\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -11483,11 +10663,11 @@
   "module": "sales",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -11495,23 +10675,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -11522,11 +10686,11 @@
   "module": "sales",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -11534,23 +10698,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -11614,20 +10762,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
-   "buttons": false,
+   "empty": true,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No code has been asked for yet.\"",
-    "\"Nothing has been changed yet.\""
-   ],
-   "buttons": [
-    "one-word primary \"Save\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -11668,21 +10808,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
-   "sidetab": false
+   "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No version saved yet: one person sets a \"",
-    "\"No pay is split. Choose a person above t\"",
-    "\"Nothing is carried yet.\""
-   ],
-   "sidetab": [
-    "p \"The file pays only the part now for peop\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -12853,6 +11984,29 @@
   "threw": null
  },
  {
+  "key": "#/setup/wps-route",
+  "hash": "#/setup/wps-route",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-wps-route",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
   "key": "#/staffing",
   "hash": "#/staffing",
   "seat": "hr",
@@ -12867,16 +12021,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No day in October 2026 is below a minimu\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -12894,17 +12044,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No minimum yet.\"",
-    "\"Nothing saved yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -12938,38 +12083,19 @@
   "module": "stock",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "empty": [
-    "\"No counts yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -12980,11 +12106,11 @@
   "module": "stock",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -12992,23 +12118,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -13019,11 +12129,11 @@
   "module": "stock",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -13031,23 +12141,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -13058,39 +12152,19 @@
   "module": "stock",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "empty": [
-    "\"Nothing is low.\"",
-    "\"No reorder requests.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -13101,38 +12175,19 @@
   "module": "stock",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
-   "buttons": false,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "buttons": [
-    "one-word primary \"All\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -13143,11 +12198,11 @@
   "module": "stock",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -13155,23 +12210,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -13182,42 +12221,19 @@
   "module": "stock",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
-   "buttons": false,
+   "empty": true,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "empty": [
-    "\"Nothing is held at the moment.\"",
-    "\"No reservations to show here.\""
-   ],
-   "buttons": [
-    "one-word primary \"Held\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -13228,38 +12244,19 @@
   "module": "stock",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "empty": [
-    "\"No transfers to show.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -13323,18 +12320,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing here yet.\"",
-    "\"Nothing here yet.\"",
-    "\"Nothing here yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -13361,6 +12352,282 @@
   "threw": null
  },
  {
+  "key": "#/talent-assess/interviews",
+  "hash": "#/talent-assess/interviews",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-assess",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/talent-assess/results",
+  "hash": "#/talent-assess/results",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-assess",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/talent-assess/sets",
+  "hash": "#/talent-assess/sets",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-assess",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/talent-extras",
+  "hash": "#/talent-extras",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-switch",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/talent-payprop/proposals",
+  "hash": "#/talent-payprop/proposals",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-payprop",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/talent-payprop/report",
+  "hash": "#/talent-payprop/report",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-payprop",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/talent-payprop/table",
+  "hash": "#/talent-payprop/table",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-payprop",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/talent-succession/map",
+  "hash": "#/talent-succession/map",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-succession",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/talent-succession/pools",
+  "hash": "#/talent-succession/pools",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-succession",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/talent-succession/report",
+  "hash": "#/talent-succession/report",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-succession",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/talent-verify",
+  "hash": "#/talent-verify",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-verify",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/talent-verify/settings",
+  "hash": "#/talent-verify/settings",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-verify",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
   "key": "#/taxreturns/ct",
   "hash": "#/taxreturns/ct",
   "seat": "hr",
@@ -13368,38 +12635,19 @@
   "module": "taxreturns",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
-   "empty": [
-    "\"No adjustment is entered.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -13410,11 +12658,11 @@
   "module": "taxreturns",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -13422,23 +12670,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -13456,16 +12688,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No agency is registered yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -14160,16 +13388,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No one has decided yet. Each person agre\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -14210,16 +13434,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No placements yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -14314,18 +13534,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No punch is waiting. Import punches or r\"",
-    "\"No unmatched punch.\"",
-    "\"Nothing decided yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -14344,15 +13558,11 @@
    "rows": true,
    "flat": true,
    "empty": null,
-   "buttons": false,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "buttons": [
-    "one-word primary \"Errors\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -14394,15 +13604,11 @@
    "rows": true,
    "flat": true,
    "empty": null,
-   "buttons": false,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "buttons": [
-    "one-word primary \"Uptime\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {

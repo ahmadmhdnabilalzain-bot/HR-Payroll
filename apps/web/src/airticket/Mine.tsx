@@ -6,9 +6,10 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { parseAmountInput } from "../i18n/amount-input";
 import b from "../ui/button.module.css";
+import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
-import { Empty, PageHead } from "../ui/templates";
+import { Guide, PageHead } from "../ui/templates";
 import { travelRows } from "../people/requests/model";
 import { accruedExplain, availableExplain } from "./explain";
 import { atPositionOf, atVisible } from "./logic";
@@ -55,7 +56,9 @@ function Body(p: { id: string; own: boolean; title: string }) {
     return (
       <div className={s.frame}>
         <PageHead title={p.title} lede={lede} />
-        <Empty compact title={w("notCovered")} />
+        <Guide title={w("notCovered")} why={w("notCoveredWhy")}
+          steps={[w("notCoveredS1"), w("notCoveredS2"),
+            w("notCoveredS3")]} />
       </div>
     );
   }
@@ -133,6 +136,7 @@ function ClaimForm(p: { id: string; available: bigint }) {
   const w = useW();
   const toast = useToast();
   const { data, state, dispatch } = useDemo();
+  const hidden = amountsHidden(state);
   const [date, setDate] = useState("");
   const [route, setRoute] = useState("");
   const [amount, setAmount] = useState("");
@@ -171,7 +175,8 @@ function ClaimForm(p: { id: string; available: bigint }) {
         <input type="text" value={route}
           onChange={(e) => setRoute(e.target.value)} /></label>
       <label className={s.field}>{w("claimAmount")}
-        <input type="text" inputMode="decimal" value={amount}
+        <input type="text" inputMode="decimal" readOnly={hidden}
+          value={hidden ? MONEY_MASK : amount}
           onChange={(e) => setAmount(e.target.value)} /></label>
       <label className={s.field}>{w("claimFile")}
         <input type="text" value={file}

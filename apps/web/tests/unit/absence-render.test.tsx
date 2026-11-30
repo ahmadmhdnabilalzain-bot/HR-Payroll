@@ -87,7 +87,7 @@ describe("the Absences page", () => {
   it("IT sees nothing; a manager sees no unexplained list", async () => {
     show(<Absences rest={[]} />, { role: "it" });
     await waitFor(() => expect(document.body.textContent)
-      .toContain("You cannot open this page."));
+      .toContain("This page is for HR"));
     cleanup();
     show(<Absences rest={[]} />, { role: "manager" });
     await waitFor(() => expect(document.body.textContent)

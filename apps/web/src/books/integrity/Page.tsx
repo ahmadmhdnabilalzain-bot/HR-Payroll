@@ -108,7 +108,8 @@ function Body() {
               {say("schedule.next", { date: date(due.nextDue) })}</p>}
             <p className={s.note}>{say("schedule.demo")}</p>
           </section>
-          <section className={s.card} aria-label={say("history.title")}>
+          <section className={s.card} aria-label={say("history.title")}
+            data-static="">
             <h2 className={s.h2}>{say("history.title")}</h2>
             {runs.length === 0
               ? <Empty compact title={say("history.none")} /> : (
@@ -147,7 +148,8 @@ function Findings(p: { r: ReturnType<typeof runIntegrity>;
   links: readonly Link[]; say: Say; num: (id: string) => string }) {
   const { r, links, say, num } = p;
   return (
-    <section className={s.card} aria-label={say("findings.title")}>
+    <section className={s.card} aria-label={say("findings.title")}
+      {...(r.findings.length === 0 ? { "data-static": "" } : {})}>
       <h2 className={s.h2}>{say("findings.title")}</h2>
       {r.findings.length === 0
         ? <Empty compact title={say("findings.none")} /> : (

@@ -6,7 +6,8 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Drawer } from "../ui/Drawer";
 import { useRowLink } from "../ui/RowLink";
-import { PageHead } from "../ui/templates";
+import { Outside } from "../shell/Outside";
+import { Empty, PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
 import { mayReadStaffing, scopeOf, shiftMonth, staffingFlagsFor }
   from "./calc";
@@ -90,11 +91,7 @@ function StaffingScreen() {
   const [ym, setYm] = useState(data.people.asOf.slice(0, 7));
   const [open, setOpen] = useState<StaffingFlag | null>(null);
   if (!mayReadStaffing(state.role)) {
-    return (
-      <div className={s.frame}>
-        <PageHead title={say(lang, "title")} />
-        <p className={s.muted}>{say(lang, "outside")}</p>
-      </div>);
+    return <Outside />;
   }
   const on = staffingSettingOf(state).enabled;
   const mayEdit = state.role === "hr" || state.role === "gm";
@@ -124,9 +121,12 @@ function StaffingScreen() {
           onClick={() => setYm(shiftMonth(ym, 1))}>
           {say(lang, "next")}</button>
       </div>
-      <h2 className={s.sub} data-testid="staffing-count">
-        {flags.length === 0 ? say(lang, "none", { month })
-          : say(lang, "count", { count: flags.length, month })}</h2>
+      {flags.length === 0 ? (
+        <div data-testid="staffing-count">
+          <Empty compact title={say(lang, "none", { month })} /></div>
+      ) : (
+        <h2 className={s.sub} data-testid="staffing-count">
+          {say(lang, "count", { count: flags.length, month })}</h2>)}
       <ul className={s.list}>
         {flags.map((f) => <Day key={key(f)} flag={f}
           onOpen={() => setOpen(f)} />)}

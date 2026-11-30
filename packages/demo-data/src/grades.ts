@@ -315,7 +315,7 @@ const ROLES = (): Record<string, [string, string[]]> => ({
       "Answers staff questions on the HR help desk"]],
   "it-manager": ["Heads IT: the systems, access and security.",
     ["Keeps the core systems available",
-      "Approves access requests",
+      "Signs off access requests",
       "Makes sure security patches go on in time"]],
   "systems-engineer": [`Builds and keeps ${theEmployer()}'s systems running.`,
     ["Applies patches and upgrades",

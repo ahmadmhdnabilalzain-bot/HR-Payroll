@@ -65,5 +65,13 @@
  "sales_rep": [
   "#/people/esign/link",
   "#/me/sign"
+ ],
+ "service_manager": [
+  "#/people/esign/link",
+  "#/me/sign"
+ ],
+ "service_agent": [
+  "#/people/esign/link",
+  "#/me/sign"
  ]
 }

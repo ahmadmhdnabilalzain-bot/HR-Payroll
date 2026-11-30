@@ -43,5 +43,11 @@
  ],
  "sales_rep": [
   "#/me/appraisal"
+ ],
+ "service_manager": [
+  "#/me/appraisal"
+ ],
+ "service_agent": [
+  "#/me/appraisal"
  ]
 }

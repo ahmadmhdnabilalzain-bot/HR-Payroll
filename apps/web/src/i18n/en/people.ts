@@ -71,8 +71,8 @@ export const people = {
   payPrivate: "Pay is shown to the person, HR and the general manager.",
   noPayslip: "No payslip for {month}.",
   pastSlipTitle: "Payslip for {month}",
-  pastSlipLede: "What was paid for the month. Every line of the pay is "
-    + "shown on the payslip for the current month.",
+  pastSlipLede: "As paid for the month: every earning and deduction, and "
+    + "how each was worked out.",
   pastSlipPaid: "Paid",
   held: "Held out of the {salaryFile}",
   pensionNote: "Pension",
@@ -107,7 +107,7 @@ export const people = {
   emailCopied: "Email address copied: {email}",
   slipAside: "Payment",
   paidTo: "Paid to",
-  paidOn: "Paid on",
+  paidOn: "Pay date",
   howNet: "How net pay is worked out",
   next: "Next",
   nextFix: "Open Fix",
@@ -178,6 +178,16 @@ export const people = {
   wsAsk: "Ask about {name}",
   wsNoHistory: "History with values is not shown for this role.",
   wsNoChanges: "Nothing has changed on this record yet.",
+  wsGt: "Changes to this record are listed here as they are made",
+  wsGw:
+    "Each line shows the old value, the new value, who made the change and " +
+    "when.",
+  wsS1: "Someone edits a field on the record.",
+  wsS2: "A line is added with the old and the new value.",
+  wsS3: "The line stays here as the record of the change.",
+  wsHideT: "History with values is kept from this seat",
+  wsHideW:
+    "Pay and bank values are shown only to the seats that may read them.",
   wsNotRecorded: "no one recorded",
   wsOpenShort: "Open",
   wsCount: "{count} people",

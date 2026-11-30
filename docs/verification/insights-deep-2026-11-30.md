@@ -29,6 +29,25 @@ The entry is now a module you press, in plain words:
   optional columns likes, comments, shares, saves, clicks, hour). The earlier
   detailed dashboards stay at `social/detail` and `website/detail`.
 
+## Filled default demo (owner order: no screen is empty; Deal Kit gap G8)
+- Insights now opens FILLED: the Demo connections are already on (website,
+  Instagram, LinkedIn, Facebook, X; TikTok, Snapchat and YouTube stay
+  unconnected so the connect step can be shown), weekly schedules, three
+  shared saved views and two example alert rules; the log says 'Demo
+  setup' (not a person). All of it is labelled demo; no real account, no
+  credential, no live call.
+- The sample data runs Monday 31 August to Sunday 25 October 2026, before
+  the demo day (27 October); sample CSV files carry October dates.
+- The seeded alert rules do not cross at the demo day, so the inbox gains no
+  row. A CSV import in force wins over a Demo connection (never blended).
+- Goldens: only the `#/insights` sections of the HR and GM files changed
+  (proved by comparing section by section; headline figure counts unchanged).
+  Other golden sections drift on wave 8 itself and were left alone.
+- Known failures on the merged tree that are not from this work: the three
+  ui-conformance ratchet tests, `crm-removal` (a stray CRM mention in
+  packages/engine/tests/purity.test.ts) and `contracts-ports` 'finds orders
+  by number'. Remaining: seeded rule and view names are English only.
+
 ## What was built (apps/web/src/insights)
 
 | Part | Routes (`#/insights/...`) | Files |

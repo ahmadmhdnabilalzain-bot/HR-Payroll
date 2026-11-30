@@ -110,7 +110,7 @@ const OWN: Record<EmployeeExpenseCase, ConditionDef[]> = {
     c("business-purposes-only",
       "The allocated space is used solely for business purposes"),
     c("documented-parking-policy", "A documented internal policy sets " +
-      "when parking is reimbursed and how it is approved", true),
+      "when parking is reimbursed and how it is signed off", true),
     c("receipt-date-time-amount-tax",
       "Proof is kept, such as a receipt with date, time, fee and tax"),
   ],

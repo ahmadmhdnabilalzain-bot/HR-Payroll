@@ -45,5 +45,11 @@
  ],
  "sales_rep": [
   "#/people/papers/expiring"
+ ],
+ "service_manager": [
+  "#/people/papers/expiring"
+ ],
+ "service_agent": [
+  "#/people/papers/expiring"
  ]
 }

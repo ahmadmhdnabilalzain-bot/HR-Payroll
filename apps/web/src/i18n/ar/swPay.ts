@@ -79,6 +79,14 @@ export const swPay: ArOf<typeof en> = {
     "يُحتسب صافي راتب الشهر من جديد بالحساب نفسه، ولا يُدخل شيء " +
     "يدويًا.",
   corrLedeSent: "تصحيح لشهر {month}، أُرسل {date}",
+  corrSegEarlier: "قرارات سابقة",
+  corrPaidIn: "دُفع في {month}",
+  corrStatPaid: "المدفوع",
+  corrStatAsked: "المطلوب",
+  corrDecidedOn: "تاريخ القرار",
+  corrEarlierNote:
+    "للاطلاع فقط. صدر القرار قبل دورة هذا الشهر، والمبلغ ليس في أي " +
+    "إجمالي دورة في هذه الصفحة.",
   // ---- Expenses.tsx ----
   expTitle: "مطالبات المصروفات",
   expNoun: "المطالبة",
@@ -214,6 +222,14 @@ export const swPay: ArOf<typeof en> = {
     "لا خصومات بعد. أول خصم في {month} 2026، ضمن دورة رواتب ذلك " +
     "الشهر.",
   loanBalanceAfter: "الرصيد بعد الخصم:",
+  loanSchedule: "الجدول",
+  loanSchedNone: "لا أقساط.",
+  loanSchedTaken: "خُصم",
+  loanSchedThisRun: "في هذه الدورة",
+  loanSchedLater: "قادم",
+  loanSchedNote:
+    "كل تاريخ هو يوم صرف الرواتب. يُفحص القسط القادم بحدود الخصم في " +
+    "دورته، فقد يكون أصغر.",
   loanTerms: "الشروط",
   loanReference: "المرجع",
   loanReqSent: "طلب {what}، أُرسل {date}",
@@ -266,6 +282,18 @@ export const swPay: ArOf<typeof en> = {
     many: "قسائم الراتب ({count})",
     other: "قسائم الراتب ({count})",
   },
+  runLedePrepared: {
+    zero: "جاهزة لـ {date}، لا موظفين",
+    one: "جاهزة لـ {date}، موظف واحد",
+    two: "جاهزة لـ {date}، موظفان",
+    few: "جاهزة لـ {date}، {count} موظفين",
+    many: "جاهزة لـ {date}، {count} موظفًا",
+    other: "جاهزة لـ {date}، {count} موظف",
+  },
+  runReview: "راجع هذه الدورة ووقّع عليها",
+  runSlipHeld: "محجوزة",
+  runSlipLeft: "غادر",
+  runSlipJoined: "انضمّ",
   runPayslips: "قسائم الراتب",
   // ---- Revisions.tsx ----
   revEnterBasic: "أدخل الأجر الأساسي الشهري الجديد بالدرهم، مثل 9500.",
@@ -607,7 +635,7 @@ export const swPay: ArOf<typeof en> = {
   bonToastDeclined: "تم الرفض. يمكن للموارد البشرية إعدادها من جديد",
   bonRemove: "إزالة هذه المسودة",
   bonPdfTitle: "دورة مكافآت: {label}",
-  bonPdfSub: "{status}. تُدفع في {date}.",
+  bonPdfSub: "{status}. تاريخ الدفع المخطط {date}.",
   bonGross: "إجمالي المكافأة",
   bonNet: "صافي المكافأة",
   bonPeopleRun: "الموظفون في الدورة",
@@ -621,7 +649,8 @@ export const swPay: ArOf<typeof en> = {
   bonNextDraft: "لم ترسل الموارد البشرية هذه الدورة بعد.",
   bonNextWaitGm: "راجع الأرقام، ثم وقّع أو ارفض.",
   bonNextWait: "بانتظار توقيع {who}.",
-  bonNextSigned: "تم التوقيع. هي ضمن المدفوعات الأخرى وتُدفع في {date}.",
+  bonNextSigned:
+    "تم التوقيع. هي ضمن المدفوعات الأخرى. تاريخ الدفع المخطط {date}.",
   bonNextDeclined: "تم الرفض. يمكن للموارد البشرية إعداد دورة جديدة.",
   bonHistPrepared: "أعدّها {name}",
   bonHistSent: "أرسلها للتوقيع {name}",
@@ -634,12 +663,12 @@ export const swPay: ArOf<typeof en> = {
   bonNoDeductions:
     "لا تُخصم أي مبالغ من هذه المكافأة، فيُدفع لكل موظف المبلغ كاملًا.",
   bonRecLede: {
-    zero: "مكافأة خارج الدورة، لا موظفين، تُدفع في {date}",
-    one: "مكافأة خارج الدورة لموظف واحد، تُدفع في {date}",
-    two: "مكافأة خارج الدورة لموظفين اثنين، تُدفع في {date}",
-    few: "مكافأة خارج الدورة لـ {count} موظفين، تُدفع في {date}",
-    many: "مكافأة خارج الدورة لـ {count} موظفًا، تُدفع في {date}",
-    other: "مكافأة خارج الدورة لـ {count} موظف، تُدفع في {date}",
+    zero: "مكافأة خارج الدورة، لا موظفين، تاريخ الدفع المخطط {date}",
+    one: "مكافأة خارج الدورة لموظف واحد، تاريخ الدفع المخطط {date}",
+    two: "مكافأة خارج الدورة لموظفين اثنين، تاريخ الدفع المخطط {date}",
+    few: "مكافأة خارج الدورة لـ {count} موظفين، تاريخ الدفع المخطط {date}",
+    many: "مكافأة خارج الدورة لـ {count} موظفًا، تاريخ الدفع المخطط {date}",
+    other: "مكافأة خارج الدورة لـ {count} موظف، تاريخ الدفع المخطط {date}",
   },
   bonToPay: "المكافأة المستحقة للدفع",
   bonNoDed: "بدون خصومات",

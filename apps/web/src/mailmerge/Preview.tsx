@@ -6,7 +6,7 @@ import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Paper } from "../ui/templates";
 import t0 from "../ui/templates/templates.module.css";
-import { MONEY_MASK } from "../ui/mask";
+import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import { paragraphsOf, render, type Part } from "./engine";
 import { FIELDS, knownKeys, PAY_KEYS, valuesFor } from "./fields";
 import type { MergeTemplate } from "./state";
@@ -39,7 +39,7 @@ export function Preview(p: { tpl: MergeTemplate }) {
   const tpl = p.tpl;
   const out = useMemo(() => {
     const v = valuesFor(data, state.role, who, tpl.lang) ?? {};
-    const vals = state.hideAmounts ? { ...v, ...Object.fromEntries(
+    const vals = amountsHidden(state) ? { ...v, ...Object.fromEntries(
       PAY_KEYS.map((k) => [k, v[k] === null ? null : MONEY_MASK])) } : v;
     const opts = { known: knownKeys(state.role) };
     return { body: render(tpl.body, vals, opts),
@@ -68,7 +68,7 @@ export function Preview(p: { tpl: MergeTemplate }) {
         {unk.length > 0 && <p className={s.warn} data-preview="unknown">
           {t("mailmerge.previewUnknown", { keys: unk.join(", ") })}</p>}
       </div>
-      {state.hideAmounts && <p className={s.muted}>
+      {amountsHidden(state) && <p className={s.muted}>
         {t("mailmerge.hideNote")}</p>}
       <Paper label={t("mailmerge.previewTitle")} title={tpl.name}
         company={data.companyName[tpl.lang]}

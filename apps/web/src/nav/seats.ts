@@ -32,7 +32,7 @@ export type GrantId =
   | "compliance_officer" | "fleet_manager" | "recruiter"
   | "branch_manager" | "auditor_readonly" | "chairman_readonly"
   | "agency_admin" | "claims_underwriting_staff"
-  | "sales_manager" | "sales_rep";
+  | "sales_manager" | "sales_rep" | "service_manager" | "service_agent";
 
 export type GrantPay = "none" | "totals";
 
@@ -207,7 +207,7 @@ export const GRANTS: readonly Grant[] = [
     pay: "totals", assignedBy: ["gm"], hrNeedsGmSignOff: true,
     excludes: ["finance_officer", "accountant", "pro_coordinator",
       "office_admin", "fleet_manager", "branch_manager", "sales_manager",
-      "sales_rep"],
+      "sales_rep", "service_manager", "service_agent"],
     readOnly: true, status: "demo", baseRole: "employee" },
   { id: "chairman_readonly", label: label("Chairman", "رئيس مجلس الإدارة"),
     job: "Reads the company status area by area; decides nothing here.",
@@ -238,6 +238,29 @@ export const GRANTS: readonly Grant[] = [
       "crm.reports"],
     data: ["leads, contacts and companies", "opportunities",
       "quotations (own, for sign-off)", "renewals and follow-ups"],
+    pay: "none", assignedBy: ["gm", "hr"], hrNeedsGmSignOff: true,
+    excludes: ["auditor_readonly"], readOnly: false, status: "demo",
+    baseRole: "employee" },
+  { id: "service_manager", label: label("Service desk manager",
+    "مدير مكتب الخدمة"),
+    job: "Runs the service desk: queues, service limits, help articles, " +
+      "escalations and the service reports.",
+    areas: ["helpdesk.overview", "helpdesk.tickets", "helpdesk.intake",
+      "helpdesk.articles", "helpdesk.visits", "helpdesk.reports",
+      "helpdesk.my"],
+    data: ["customer tickets and staff requests", "queues and service " +
+      "limits", "help articles and canned replies", "satisfaction answers"],
+    pay: "none", assignedBy: ["gm", "hr"], hrNeedsGmSignOff: true,
+    excludes: ["auditor_readonly"], readOnly: false, status: "demo",
+    baseRole: "employee" },
+  { id: "service_agent", label: label("Service desk agent",
+    "موظف مكتب الخدمة"),
+    job: "Answers tickets in the queues they work: replies, notes, " +
+      "hand-offs and site visits; does not change queues or limits.",
+    areas: ["helpdesk.overview", "helpdesk.tickets", "helpdesk.intake",
+      "helpdesk.articles", "helpdesk.visits", "helpdesk.reports",
+      "helpdesk.my"],
+    data: ["customer tickets and staff requests", "help articles"],
     pay: "none", assignedBy: ["gm", "hr"], hrNeedsGmSignOff: true,
     excludes: ["auditor_readonly"], readOnly: false, status: "demo",
     baseRole: "employee" },

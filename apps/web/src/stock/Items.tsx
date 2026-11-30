@@ -4,7 +4,8 @@ import b from "../ui/button.module.css";
 import { LinkItem } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
 import { Amt, crumb, Method, Page, Tabs, WhyLine } from "./Bits";
-import { UNITS, type ItemFields, type UnitId } from "./model";
+import { CATS, UNITS, type CatId, type ItemFields, type UnitId }
+  from "./model";
 import { itemFieldsOk, type Why } from "./plan";
 import { lowList } from "./reorder";
 import { valuation } from "./world";
@@ -16,12 +17,19 @@ export function ItemList(p: { st: Stock }) {
   const { st } = p;
   const { say, w } = st;
   const [q, setQ] = useState("");
+  const [cat, setCat] = useState<CatId | "">("");
+  const catName = (id: string): string => {
+    const c = CATS.find((x) => x.id === id);
+    return c === undefined ? id : st.lang === "ar" ? c.ar : c.en;
+  };
   const lowIds = new Set(lowList(st.state, w, st.today)
     .map((r) => r.row.item.id));
-  const rows = valuation(w, st.today).filter((r) => {
+  const all = valuation(w, st.today);
+  const rows = all.filter((r) => {
     const t = q.trim().toLowerCase();
-    return t === "" || `${r.item.code} ${r.item.name} ${r.item.nameAr}`
-      .toLowerCase().includes(t);
+    return (cat === "" || r.item.cat === cat) && (t === "" ||
+      `${r.item.code} ${r.item.name} ${r.item.nameAr}`
+        .toLowerCase().includes(t));
   });
   return (
     <Page title={say("items.title")}>
@@ -34,6 +42,17 @@ export function ItemList(p: { st: Stock }) {
       </div>}
       <label className={s.field}>{say("items.search")}
         <input value={q} onChange={(e) => setQ(e.target.value)} /></label>
+      <div role="group" aria-label={say("items.catFilter")}
+        className={s.catChips}>
+        {([["", say("items.catAll"), all.length],
+          ...CATS.map((c) => [c.id, catName(c.id), all.filter((r) =>
+            r.item.cat === c.id).length] as const)] as const)
+          .map(([id, name, n]) => (
+            <button key={id} type="button" aria-pressed={cat === id}
+              className={s.catChip}
+              onClick={() => setCat(id as CatId | "")}>
+              {say("items.catChip", { name, n: st.num(n) })}</button>))}
+      </div>
       {rows.length === 0 && <p className={s.muted}>{say("items.none")}</p>}
       <ul className={s.rows}>
         {rows.map((r) => {
@@ -44,6 +63,7 @@ export function ItemList(p: { st: Stock }) {
               <div className={s.rowMain}>
                 <a href={href}><strong>{r.item.code}</strong></a>
                 <span>{st.nameOf(r.item)}</span>
+                <span className={s.muted}>{catName(r.item.cat)}</span>
                 <span className={s.muted}>{say("items.onHand", {
                   n: st.num(r.qty), unit: st.unitOf(r.item.unit) })}</span>
               </div>
@@ -59,7 +79,7 @@ export function ItemList(p: { st: Stock }) {
 }
 
 const blank = (): ItemFields => ({ code: "", name: "", nameAr: "",
-  unit: "each", reorder: 0, max: 0, note: "" });
+  unit: "each", cat: "office", reorder: 0, max: 0, note: "" });
 
 /** `#/stock/items/new` and `#/stock/items/<id>/edit`. */
 export function ItemForm(p: { st: Stock; id: string }) {
@@ -69,7 +89,7 @@ export function ItemForm(p: { st: Stock; id: string }) {
   const was = w.items.find((i) => i.id === p.id);
   const [f, setF] = useState<ItemFields>(was === undefined ? blank()
     : { code: was.code, name: was.name, nameAr: was.nameAr, unit: was.unit,
-      reorder: was.reorder, max: was.max, note: was.note });
+      cat: was.cat, reorder: was.reorder, max: was.max, note: was.note });
   const [level, setLevel] = useState(String(f.reorder));
   const lv = /^\d{1,7}$/.test(level.trim()) ? Number(level) : -1;
   const [top, setTop] = useState(String(f.max));
@@ -121,6 +141,12 @@ export function ItemForm(p: { st: Stock; id: string }) {
             setF({ ...f, unit: e.target.value as UnitId })}>
             {UNITS.map((u) => <option key={u.id} value={u.id}>
               {st.unitOf(u.id)}</option>)}
+          </select></label>
+        <label className={s.field}>{say("items.cat")}
+          <select value={f.cat} onChange={(e) =>
+            setF({ ...f, cat: e.target.value as CatId })}>
+            {CATS.map((c) => <option key={c.id} value={c.id}>
+              {st.lang === "ar" ? c.ar : c.en}</option>)}
           </select></label>
         {locked && <p className={s.muted}>{say("items.unitLocked")}</p>}
         <label className={s.field}>{say("items.reorder")}

@@ -31,7 +31,7 @@ export const EN = {
   "save": "Save settings",
   "saved": "Calendar sync settings saved.",
   "version": "Version {n}, saved on {on}.",
-  "noVersion": "No version saved yet: calendar sync is off.",
+  "noVersion": "Not saved yet: calendar sync is off.",
   "privacy.title": "What is shared",
   "privacy.body": "Only Out of office busy time: the days, and nothing " +
     "else. The leave type and the reason are never sent, and the title " +
@@ -84,8 +84,15 @@ export const EN = {
     "came in. Only Out of office and busy are shared.",
   "mine.out": "Leave going out",
   "mine.in": "Busy time coming in",
-  "mine.noOut": "No booked leave in the calendar yet.",
-  "mine.noIn": "No busy time has come in yet.",
+  "mine.noOut": "Booked leave appears here once it is in the calendar.",
+  "mine.noIn": "Busy time appears here once it comes in.",
+  "mine.gTitle": "My calendar fills when leave is booked or busy time " +
+    "comes in",
+  "mine.gWhy": "Nothing has gone out or come in yet, so there is " +
+    "nothing to show for you here.",
+  "mine.gS1": "Book leave and it goes out as Out of office.",
+  "mine.gS2": "Busy time from your own calendar comes in as Busy.",
+  "mine.gS3": "Only Out of office and Busy are ever shared.",
   "mine.outLabel": "Out of office",
   "mine.busyLabel": "Busy",
   "mine.notShared": "Your calendar is not connected, or sync has not " +
@@ -119,7 +126,7 @@ export const AR: Record<WordKey, string> = {
   "save": "احفظ الإعدادات",
   "saved": "حُفظت إعدادات مزامنة التقويم.",
   "version": "الإصدار {n}، حُفظ في {on}.",
-  "noVersion": "لم يُحفظ أي إصدار بعد: المزامنة متوقفة.",
+  "noVersion": "غير محفوظ بعد: المزامنة متوقفة.",
   "privacy.title": "ما الذي يُشارَك",
   "privacy.body": "وقت «خارج المكتب» المشغول فقط: الأيام ولا شيء غيرها. " +
     "لا يُرسل نوع الإجازة ولا سببها أبدًا، ولا يُقرأ عنوان الحدث أو " +
@@ -169,8 +176,13 @@ export const AR: Record<WordKey, string> = {
     "يُشارَك «خارج المكتب» و«مشغول» فقط.",
   "mine.out": "إجازات خارجة",
   "mine.in": "وقت مشغول داخل",
-  "mine.noOut": "لا توجد إجازة محجوزة في التقويم بعد.",
-  "mine.noIn": "لم يدخل أي وقت مشغول بعد.",
+  "mine.noOut": "تظهر الإجازة المحجوزة هنا متى دخلت التقويم.",
+  "mine.noIn": "يظهر الوقت المشغول هنا متى دخل.",
+  "mine.gTitle": "يمتلئ تقويمي عند حجز إجازة أو دخول وقت مشغول",
+  "mine.gWhy": "لم يخرج شيء ولم يدخل شيء بعد، فلا شيء لعرضه لك هنا.",
+  "mine.gS1": "احجز إجازة فتخرج بوصفها «خارج المكتب».",
+  "mine.gS2": "الوقت المشغول من تقويمك يدخل بوصفه «مشغول».",
+  "mine.gS3": "لا يُشارَك إلا «خارج المكتب» و«مشغول».",
   "mine.outLabel": "خارج المكتب",
   "mine.busyLabel": "مشغول",
   "mine.notShared": "تقويمك غير متصل، أو لم تُجرَ المزامنة بعد.",

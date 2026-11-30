@@ -6,6 +6,7 @@ import { csvOfSheets, sheetsFor } from "../lib/exportData";
 import { DownloadPdf, pdfName } from "../pdf";
 import type { PdfDoc } from "../pdf/types";
 import b from "../ui/button.module.css";
+import { Empty } from "../ui/templates";
 import { hrefOf } from "../demo/route";
 import type { Loaded } from "./data";
 import type { DataKind } from "./model";
@@ -60,12 +61,10 @@ export function NoData(p: { api: InsightsApi }) {
   const { say } = p.api;
   return (
     <section className={l["card"]}>
-      <p className={l["note"]}>{say("r.none")}</p>
-      <div className={l["acts"]}>
+      <Empty compact title={say("r.none")} action={(
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("insights", "import")}>
-          {say("r.goImport")}</a>
-      </div>
+          {say("r.goImport")}</a>)} />
     </section>
   );
 }

@@ -24,7 +24,8 @@ const RULES: readonly [string, RegExp][] = [
     `(?:[.\\u066b]${D}+)?${UNITS}`, "g")],
   // Not a rating ("4.50 out of 5") or a multiplier ("1.25x").
   ["decimal-2", new RegExp(`(?<![\\d.,])${D}{3,}\\.${D}{2}` +
-    `(?![\\d%.]|x\\b|\\s*(?:out of|of 5|stars?|days?|hours?|h\\b))`, "g")],
+    `(?![\\d%.]|x\\b|\\s*(?:out of|of 5|stars?|days?|hours?|h\\b)|` +
+    `\\s+of\\s+${D}+(?:\\.${D}+)?\\s*h\\b)`, "g")],
   // Not part of a grouped code (IBAN, card, reference: "9990 0000"),
   // nor a ledger code ("2110 Salaries payable").
   ["bare-1000", new RegExp("(?<![\\w.,#/:*-]|\u2022 |ending |" +
@@ -34,11 +35,40 @@ const RULES: readonly [string, RegExp][] = [
     `[ \\t](?:h|hrs?|hours?|minutes?|mins?|days?|units?)\\b)`, "g")],
 ];
 
+/**
+ * Fixed wording that carries a number which is plainly not an amount of
+ * money, one phrase each, with the reason. Matched whole and blanked
+ * before the rules run, so nothing broader is let through.
+ */
+const NOT_MONEY: readonly RegExp[] = [
+  // #/crm/templates: the bank products template's fixed salary-band
+  // labels (setup choices), not one person's pay.
+  /Under AED 10,000|AED 10,000 to 25,000|Over AED 25,000/g,
+  /أقل من 10,000 درهم|من 10,000 إلى 25,000 درهم|أكثر من 25,000 درهم/g,
+  // #/dayrules: the worked example gives a time window in minutes of
+  // the day ("1020 to 1140").
+  /Overtime window \d{3,4} to \d{3,4}/g,
+  // #/reports/feed: the row limits of the feed help text and address.
+  /at most \d+ rows/g, /\blimit=\d+/g,
+  // #/insights/import: the size limit of a file, in characters.
+  /over 1,000,000 characters/g,
+  // #/dayrules: the worked example counts minutes and basis points.
+  /\d+ min at \d+ basis points|total: \d+ basis-point minutes/g,
+  // #/desk/cashflow: the hint on how to type an amount, with an example
+  // that is not data.
+  /such as 250000 or 250000\.50|مثل 250000 أو 250000\.50/g,
+  // #/insights/alerts: the example rule, and the saved rule made from it,
+  // are on social reach (a count of people), not money.
+  /Example: social reach below 8,000|Social reach is below 8,000/g,
+  /مثال: الوصول الاجتماعي أقل من 8,000/g,
+];
+
 /** A bare four-digit number that is plainly a year. */
 const YEAR = /^(?:19|20)\d\d$/;
 
 /** The unmasked figures in `text`, as [rule, match] pairs. */
-export function findMoney(text: string): [string, string][] {
+export function findMoney(raw: string): [string, string][] {
+  const text = NOT_MONEY.reduce((t, re) => t.replace(re, " "), raw);
   const out: [string, string][] = [];
   for (const [rule, re] of RULES) {
     for (const m of text.matchAll(re)) {

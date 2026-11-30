@@ -6,6 +6,8 @@
  * person's private account, or holding any per-person column, is refused.
  * No scraping, no tracking code, no live call. Pure: no clock, no screen.
  */
+import { SEED_ACCOUNT, SEED_BY, SEED_ON } from "./seed-const";
+
 export type DataKind = "website" | "social";
 
 export const TRAFFIC_SOURCES =
@@ -87,7 +89,16 @@ export type InsEvent = InsDraft & { seq: number; by: string; on: string };
 export type InsImport = Extract<InsEvent, { kind: "import" }>;
 
 export interface InsSlice { insLog: InsEvent[]; insNext: number }
-export const INS_INITIAL: InsSlice = { insLog: [], insNext: 1 };
+export const INS_INITIAL: InsSlice = {
+  insLog: [
+    ...(["website"] as const).map((p, i): InsEvent => ({ kind: "connect",
+      data: "website", platform: p, account: SEED_ACCOUNT, seq: i + 1,
+      by: SEED_BY, on: SEED_ON })),
+    ...(["instagram", "linkedin", "facebook", "x"] as const).map(
+      (p, i): InsEvent => ({ kind: "connect", data: "social",
+        platform: p, account: SEED_ACCOUNT, seq: i + 2, by: SEED_BY,
+        on: SEED_ON }))],
+  insNext: 6 };
 
 /** The demo source's owner: fictional, said on every screen it feeds. */
 /** The accounts connected for a kind (a Demo connection each), in the
@@ -144,8 +155,8 @@ export function whyNot(log: readonly InsEvent[], e: InsDraft): Why | null {
     }
     case "connect": {
       const ok = e.data === "website" ? e.platform === "website"
-        : e.platform !== "website" && (PLATFORMS as readonly string[])
-          .includes(e.platform);
+        : e.platform !== "website" && e.platform !== "other" &&
+          (PLATFORMS as readonly string[]).includes(e.platform);
       if (!ok || e.account.trim() === "" || e.account.length > MAX_OWNER) {
         return "INS_BAD_CONNECT";
       }

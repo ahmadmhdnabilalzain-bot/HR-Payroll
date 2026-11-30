@@ -105,5 +105,19 @@
   "#/intel-pay/lattice",
   "#/intel-pay/dependants",
   "#/intel-pay/travel"
+ ],
+ "service_manager": [
+  "#/intel-pay/holdback",
+  "#/intel-pay/slider",
+  "#/intel-pay/lattice",
+  "#/intel-pay/dependants",
+  "#/intel-pay/travel"
+ ],
+ "service_agent": [
+  "#/intel-pay/holdback",
+  "#/intel-pay/slider",
+  "#/intel-pay/lattice",
+  "#/intel-pay/dependants",
+  "#/intel-pay/travel"
  ]
 }

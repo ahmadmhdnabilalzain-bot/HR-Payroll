@@ -12,6 +12,7 @@ export const absence = {
   personLede: "Balances, records and proof.",
   open: "Open",
   save: "Save",
+  saveRecord: "Save this record",
   saved: "Recorded for {name}.",
   savedSick: "Recorded as sick leave for {name}. Proof awaited.",
   keptOpen: "{name}'s absence is kept open.",
@@ -41,6 +42,13 @@ export const absence = {
   daysTaken: { one: "Takes {count} day.", other: "Takes {count} days." },
   recordsTitle: "Leave records",
   recordsNone: "Nothing recorded yet.",
+  gT: "The absence list fills when an absence is recorded",
+  gW:
+    "Each record shows who was away, the dates and whether proof has come " +
+    "in.",
+  g1: "HR records an absence on a person's file.",
+  g2: "The person adds proof to their own record.",
+  g3: "The record stays here with its proof state.",
   recordNew: "Record leave or an absence",
   takeBack: "Take back",
   takenBack: "Taken back. It stays in the history.",

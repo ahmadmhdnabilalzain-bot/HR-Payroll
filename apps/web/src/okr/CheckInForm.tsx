@@ -1,7 +1,9 @@
 import { useId, useState } from "react";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { OkrConfidence } from "../demo/data/okr-types";
+import { useDemo } from "../demo/state";
 import b from "../ui/button.module.css";
+import { amountsHidden, MONEY_MASK, useMaskText } from "../ui/mask";
 import { useOkrDo } from "./actions";
 import { fmtValue } from "./fmt";
 import type { Kr } from "./model";
@@ -23,6 +25,8 @@ const suggest = (k: Kr): OkrConfidence => k.status === "at-risk"
 export function CheckInForm(p: { k: Kr; onSaved?: () => void }) {
   const { t } = useLocale();
   const run = useOkrDo();
+  const mask = useMaskText();
+  const hide = amountsHidden(useDemo().state) && p.k.unit === "money";
   const id = useId();
   const k = p.k;
   const [value, setValue] = useState(String(k.current));
@@ -45,10 +49,12 @@ export function CheckInForm(p: { k: Kr; onSaved?: () => void }) {
         <p className={s.muted}>{t("swOkrOps.okrCiLive")}</p>
       ) : (
         <label className={s.field} htmlFor={`${id}-v`}>
-          <span>{t("swOkrOps.okrCiWhere", { from: fmtValue(k.unit, k.start),
-            to: fmtValue(k.unit, k.target) })}</span>
+          <span>{t("swOkrOps.okrCiWhere", {
+            from: mask(fmtValue(k.unit, k.start)),
+            to: mask(fmtValue(k.unit, k.target)) })}</span>
           <input id={`${id}-v`} className={s.input} inputMode="decimal"
-            value={value} onChange={(e) => setValue(e.target.value)}
+            dir="ltr" readOnly={hide} value={hide ? MONEY_MASK : value}
+            onChange={(e) => setValue(e.target.value)}
             aria-invalid={bad} />
         </label>
       )}

@@ -4,7 +4,7 @@ import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Drawer } from "../ui/Drawer";
-import { Empty, PageHead } from "../ui/templates";
+import { Guide, PageHead } from "../ui/templates";
 import type { ViewProps } from "../kernel/ui";
 import { readBytes, reportOf, stripPhotoBytes, type PhotoReport }
   from "./strip";
@@ -45,9 +45,12 @@ export function PhotoPrivacy(_p: ViewProps) {
   const gps = state.photoLog.filter((l) => l.gpsFound).length;
   return (
     <>
-      <PageHead title={say("title")} lede={say("lede")} />
+      <div className={s.head}>
+        <PageHead title={say("title")} lede={say("lede")} />
+      </div>
       <div className={s.page}>
-        <section className={s.card} aria-label={say("pick")}>
+        {/* Information plus a file picker: no page behind the tile. */}
+        <section className={s.card} aria-label={say("pick")} data-static="">
           <p className={s.note}>{say("alwaysOn")}</p>
           {canTry ? (
             <div className={s.pick}>
@@ -64,7 +67,8 @@ export function PhotoPrivacy(_p: ViewProps) {
           <div role="status" aria-live="polite">
             {notPicture && <p className={s.note}>{say("notPicture")}</p>}
             {rep === null && !notPicture && (
-              <Empty compact title={say("none")} />)}
+              <Guide title={say("none")} why={say("noneWhy")}
+                steps={[say("noneS1"), say("noneS2"), say("noneS3")]} />)}
             {rep !== null && (
               <div className={s.facts}>
                 <p className={s.big}>{rep.gpsFound ? say("gpsGone")
@@ -81,7 +85,8 @@ export function PhotoPrivacy(_p: ViewProps) {
               </div>)}
           </div>
         </section>
-        <section className={s.card} aria-label={say("log")}>
+        {/* A count log: read-only information, nothing to open. */}
+        <section className={s.card} aria-label={say("log")} data-static="">
           <h2 className={s.h2}>{say("log")}</h2>
           <p className={s.note}>{say("logLede")}</p>
           <p className={s.note}>{say("logTotal", { n: state.photoLog.length,

@@ -33,6 +33,9 @@ export function ledgerAudit(a: LedgerAction, s: DemoState, make: Make,
     case "reverse": return line("journal-reversed", "Journal",
       "reversed a posted journal with a reason; the reversal is a new " +
         "journal and the first one stays.");
+    case "claim-book": return line("claim-booked", "Expense claim",
+      "booked a signed-off expense claim to the ledger; its claim " +
+        "journal is posted.");
     case "period-ask": return line("period-asked", "Period",
       `asked to move ${e.period} to ${e.to}; it waits for a second ` +
         "person.");

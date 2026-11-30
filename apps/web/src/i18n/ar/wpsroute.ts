@@ -9,11 +9,11 @@ export const wpsroute: ArOf<typeof en> = {
     "المطبق وتحتفظ بالدليل عليه مع سجلات الشركة.",
   current: "المسار الحالي",
   required: "{SalaryFile} مطلوب",
-  excluded: "لا {salaryFile}",
+  excluded: "{SalaryFile} لا يُنشأ",
   unconfirmed: "لم يتم التأكد بعد",
   requiredHelp: "يُنشأ {salaryFile} مع كل دورة رواتب، ويظهر موعد استحقاقه " +
     "وتنبيه التأخر.",
-  excludedHelp: "لا يُنشأ {salaryFile} ولا تظهر مواعيده. اختر هذا فقط " +
+  excludedHelp: "{salaryFile} لا يُنشأ ولا تظهر مواعيده. اختر هذا فقط " +
     "بدليل مكتوب محفوظ مع سجلات الشركة.",
   unconfirmedHelp: "يبقى {salaryFile} يُنشأ مع ملاحظة بأنه لم يتم " +
     "التأكد من المسار.",

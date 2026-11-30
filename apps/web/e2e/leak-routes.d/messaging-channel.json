@@ -50,5 +50,11 @@
  ],
  "sales_rep": [
   "#/messaging"
+ ],
+ "service_manager": [
+  "#/messaging"
+ ],
+ "service_agent": [
+  "#/messaging"
  ]
 }

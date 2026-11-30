@@ -155,8 +155,14 @@ const REGISTRATIONS_TO_REMOVE: Record<string, string> = {
   "apps/web/tests/unit/boundaries.test.ts": "allows @payroll/engine/crm",
   "apps/web/tests/unit/helpers/optional-ids.ts": "id list the boundary " +
     "test scans; a missing folder is skipped, so harmless to leave",
+  "apps/web/src/ui/moneyScan.ts": "a comment names the crm templates " +
+    "route; harmless to leave",
   "apps/web/tests/unit/module-boundary.test.ts": "fixtures and the " +
     "known-exception list name crm; harmless to leave",
+  "apps/web/tests/unit/helpdesk-boundary.test.ts": "the helpdesk's own " +
+    "boundary test names the crm folder it must never import",
+  "apps/web/tests/unit/module-state.test.ts": "the helpdesk's crm adapter " +
+    "is a reviewed module-level state",
   "apps/web/tests/unit/kernel-registry.test.ts": "the inbox note and " +
     "task id lists name crm (its areas, action types and state keys " +
     "live in src/crm/kernel.expect.ts and go with the folder)",
@@ -174,6 +180,8 @@ const REGISTRATIONS_TO_REMOVE: Record<string, string> = {
   "packages/contract/src/registry.ts": "adds the crm routes to the table",
   "packages/contract/src/routes.ts": "adds the crm route paths",
   "packages/engine/package.json": "the ./crm export",
+  "packages/engine/tests/purity.test.ts": "lists the crm engine files " +
+    "and the ./crm entry point map",
 };
 /* Also removed with the module, but with no "crm" in the text:
  * apps/web/src/nav/groups.ts holds the group "sales" (only crm areas

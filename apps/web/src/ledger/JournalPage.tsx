@@ -11,6 +11,7 @@ import { KeyValues, PageFoot, PageHead, ReportPage }
 import { cell, Page, sourceWord, stateWord, useAcct, WhyLine }
   from "./bits";
 import { DraftActions } from "./Decide";
+import { beforeJournals } from "./claims-ledger";
 import { useLedger, type LedgerApi } from "./sources";
 import { whyNot } from "./state";
 import { useSay, type Say, type WordKey } from "./words";
@@ -59,8 +60,9 @@ function Reverse(p: { j: Journal; api: LedgerApi; say: Say }) {
   );
 }
 
-function Posted(p: { j: Journal; api: LedgerApi }) {
+function Posted(p: { j: Journal; api: LedgerApi; before?: boolean }) {
   const { j, api } = p;
+  const before = p.before === true;
   const say = useSay();
   const acct = useAcct();
   const { lang } = useLocale();
@@ -72,7 +74,8 @@ function Posted(p: { j: Journal; api: LedgerApi }) {
     <a className={s.link} href={hrefOf("ledger", "journals", id)}>
       {numberOf(id)}</a>);
   const facts = [
-    { label: say("j.status"), value: stateWord(j, say, numberOf) },
+    { label: say("j.status"), value: before ? say("before.state")
+      : stateWord(j, say, numberOf) },
     { label: say("j.source"), value: say(sourceWord(j.source)) },
     { label: say("j.entry"), value: formatDate(j.entryDate, lang) },
     { label: say("j.posting"), value: j.originalPeriod === null
@@ -106,7 +109,7 @@ function Posted(p: { j: Journal; api: LedgerApi }) {
       chart={(
         <section className={s.card} aria-label={say("j.status")}>
           <KeyValues items={facts} />
-          <Reverse j={j} api={api} say={say} />
+          {!before && <Reverse j={j} api={api} say={say} />}
         </section>)}
       columns={[{ label: say("col.account") },
         { label: say("col.department") },
@@ -115,12 +118,13 @@ function Posted(p: { j: Journal; api: LedgerApi }) {
       rows={rows}
       total={[say("col.total"), "", { fils: fils(j.total) },
         { fils: fils(j.total) }]}
-      rowHref={(r) => {
+      rowHref={before ? undefined : (r) => {
         const l = j.lines[r];
         return l === undefined ? undefined
           : hrefOf("ledger", "accounts", l.account);
       }}
-      note={j.rolledUp ? say("j.rolled") : say("j.lede")}
+      note={before ? say("before.lede") : j.rolledUp ? say("j.rolled")
+        : say("j.lede")}
       csvName={`journal-${j.number}.csv`} />
   );
 }
@@ -170,6 +174,8 @@ export function JournalPage(p: { id: string }) {
   const say = useSay();
   const j = api.ledger.byId.get(p.id);
   if (j !== undefined) return <Posted j={j} api={api} />;
+  const old = beforeJournals(api.d, api.mode).find((x) => x.id === p.id);
+  if (old !== undefined) return <Posted j={old} api={api} before />;
   const seq = /^man:(\d+)$/.exec(p.id)?.[1];
   if (seq !== undefined &&
     api.s.ledgerLog.some((e) => e.kind === "j-prepare" &&

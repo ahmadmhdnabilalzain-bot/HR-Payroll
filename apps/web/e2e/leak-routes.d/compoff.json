@@ -43,5 +43,11 @@
  ],
  "sales_rep": [
   "#/compoff"
+ ],
+ "service_manager": [
+  "#/compoff"
+ ],
+ "service_agent": [
+  "#/compoff"
  ]
 }

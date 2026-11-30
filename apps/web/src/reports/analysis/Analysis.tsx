@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useDemo } from "../../demo/state";
+import { amountsHidden } from "../../ui/mask";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useExtras } from "../../demo/data/payroll-extras-load";
 import { ReportPage } from "../../ui/templates";
@@ -22,7 +23,7 @@ export function AnalysisBuilder() {
   const dim = ds.dims.find((d) => d.id === dimId) ?? ds.dims[0]!;
   const measure = ds.measures.find((d) => d.id === mId) ?? ds.measures[0]!;
   const r = x.analyse(ds.id, dim.id, measure.id);
-  const hide = state.hideAmounts && measure.kind === "money";
+  const hide = amountsHidden(state) && measure.kind === "money";
   const most = r.rows.reduce((n, y) => y.value > n ? y.value : n, 0n);
   const pick = (id: string): void => {
     const next = x.datasets.find((d) => d.id === id) ?? x.datasets[0]!;

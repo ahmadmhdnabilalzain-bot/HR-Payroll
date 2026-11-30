@@ -88,7 +88,7 @@ export function PriorEmployment() {
           { key: "to", label: t("swPay.priorTo"), kind: "date",
             required: true },
           { key: "pay", label: t("swPay.priorLastPay"), kind: "number",
-            required: true, help: t("swPay.priorPayHelp") },
+            required: true, money: true, help: t("swPay.priorPayHelp") },
           { key: "evidence", label: t("swPay.priorSource"), kind: "select",
             options: evidence.map((e) => ({ value: e.value,
               label: e.label })), initial: evidence[0]?.value ?? "" },

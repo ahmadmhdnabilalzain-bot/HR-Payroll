@@ -1,3 +1,4 @@
+import { SEED_BY, SEED_ON } from "./seed-const";
 import { formatDate } from "../i18n/format";
 import type { Lang } from "../i18n/types";
 import type { PdfDoc } from "../pdf/types";
@@ -36,7 +37,20 @@ export type ViewDraft =
 export type ViewEvent = ViewDraft & { seq: number; by: string; on: string };
 
 export interface ViewsSlice { insViews: ViewEvent[]; insViewsNext: number }
-export const VIEWS_INITIAL: ViewsSlice = { insViews: [], insViewsNext: 1 };
+const SEED_VIEWS: readonly [string, string, Params][] = [
+  ["Website, last four weeks", "website", { pd: "4w" }],
+  ["Where visitors come from", "analysis/acquisition", { pd: "4w" }],
+  ["Social, last four weeks against the four before",
+    "analysis/compare", { pd: "4w" }]];
+/** Three saved views, shared, set up for the demo. */
+export const VIEWS_INITIAL: ViewsSlice = {
+  insViews: [
+    ...SEED_VIEWS.map(([name, page, params], i): ViewEvent => ({
+      kind: "save", name, page, params, seq: i + 1, by: SEED_BY,
+      on: SEED_ON })),
+    ...SEED_VIEWS.map((_v, i): ViewEvent => ({ kind: "share",
+      ref: i + 1, seq: i + 4, by: SEED_BY, on: SEED_ON }))],
+  insViewsNext: 7 };
 
 export type ViewsAction = { type: "insights-views";
   event: ViewDraft & { by: string; on: string } };

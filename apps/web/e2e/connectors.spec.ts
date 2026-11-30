@@ -9,8 +9,9 @@ import { findMoney } from "../src/ui/moneyScan";
  * with faults (the error log lists the rows), and opens the explain
  * drawer. The IT manager is outside. Hide amounts stops the file (desktop).
  */
-const NAMES = ["Xero", "QuickBooks", "Zoho Books", "Tally", "SAP", "Oracle",
-  "Odoo", "Dynamics"];
+const NAMES = ["Accounting package A", "Accounting package B",
+  "Accounting package C", "Accounting package D", "ERP system A",
+  "ERP system B", "ERP system C", "ERP system D"];
 
 async function asRole(page: Page, name: string): Promise<void> {
   await page.getByRole("button", { name: /Signed in as/ }).click();
@@ -23,7 +24,7 @@ test("eight connectors: map, demo run, supplier check, logs, explain",
     await page.goto("/#/setup/connectors");
     await expect(page.getByRole("heading", { level: 1,
       name: "Named connectors" })).toBeVisible();
-    await expect(page.getByText(/not certified or endorsed by the vendor/i)
+    await expect(page.getByText(/Demo adapter: the file layout is a generic/)
       .first()).toBeVisible();
     for (const n of NAMES) {
       await expect(page.getByRole("link", { name: `Open ${n}` }))
@@ -32,9 +33,9 @@ test("eight connectors: map, demo run, supplier check, logs, explain",
     await expect(page.getByRole("link", { name: /^Open / }))
       .toHaveCount(8);
 
-    await page.getByRole("link", { name: "Open Xero" }).click();
+    await page.getByRole("link", { name: "Open Accounting package A" }).click();
     await expect(page.getByRole("heading", { level: 1,
-      name: "Xero connector" })).toBeVisible();
+      name: "Accounting package A connector" })).toBeVisible();
 
     // The mapping: one account of this connector's own.
     await page.getByLabel("Code for 5010").fill("6100");
@@ -75,9 +76,9 @@ test("eight connectors: map, demo run, supplier check, logs, explain",
 
     // The registry now shows the run.
     await page.goto("/#/setup/connectors");
-    await expect(page.getByRole("link", { name: "Open Xero" }))
+    await expect(page.getByRole("link", { name: "Open Accounting package A" }))
       .toContainText("Own rows: 1");
-    await expect(page.getByRole("link", { name: "Open Xero" }))
+    await expect(page.getByRole("link", { name: "Open Accounting package A" }))
       .toContainText("Last run had problems");
 
     // Hide amounts: no file with amounts, no figure on the page.

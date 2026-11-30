@@ -5,7 +5,7 @@ import { formatDate } from "../i18n/format";
 import { meOf } from "../signoff/helpers";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { evaluateAll, explainAlert, isCurrent, thresholdIsMoney,
   valueText, watchText, type Evaluation, type Fired } from "./alerts-calc";
@@ -197,8 +197,7 @@ export function AlertsPage() {
       {!canEdit && <p className={l["note"]}>{say("al.readOnly")}</p>}
       <section className={l["card"]} aria-label={say("al.rules")}>
         <h2 className={l["h2"]}>{say("al.rules")}</h2>
-        {rules.length === 0 ? <p className={l["note"]}>
-          {say("al.none")}</p> : (
+        {rules.length === 0 ? <Empty compact title={say("al.none")} /> : (
           <div className={s["scroll"]} role="region" tabIndex={0}
             aria-label={say("al.rules")}>
             <table className={l["table"]}>
@@ -341,17 +340,19 @@ export function AlertsPage() {
         </section>)}
       {canEdit === false && refused !== null && (
         <p className={l["alert"]} role="alert">{refused}</p>)}
-      <section className={l["card"]} aria-label={say("al.now.h")}>
+      <section className={l["card"]} aria-label={say("al.now.h")}
+        data-static="">
         <h2 className={l["h2"]}>{say("al.now.h")}</h2>
-        {now.length === 0 ? <p className={l["note"]}>{say("al.now.none")}</p>
+        {now.length === 0 ? <Empty compact title={say("al.now.none")} />
           : crossings(now)}
         {skipped.length > 0 && <p className={l["note"]}>
           {say("al.notComputed", { names: skipped.join(", ") })}</p>}
       </section>
-      <section className={l["card"]} aria-label={say("al.hist.h")}>
+      <section className={l["card"]} aria-label={say("al.hist.h")}
+        data-static="">
         <h2 className={l["h2"]}>{say("al.hist.h")}</h2>
-        {history.length === 0 ? <p className={l["note"]}>
-          {say("al.hist.none")}</p> : crossings(history)}
+        {history.length === 0 ? <Empty compact title={say("al.hist.none")} />
+          : crossings(history)}
       </section>
       <PageFoot />
     </div>

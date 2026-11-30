@@ -5,6 +5,7 @@ import { personFor } from "../demo/time-off";
 import { parseAmountInput } from "../i18n/amount-input";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
+import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import { Drawer, useDrawerParam } from "../ui/Drawer";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
@@ -42,6 +43,7 @@ export function PolicyPage() {
     acc: v.accountsPolicy, from: today });
   const [errs, setErrs] = useState<PolicyError[]>([]);
   const pay = payPolicyOf(state);
+  const hide = amountsHidden(state);
   const who = (id: string): string => data.people.person(id)?.name[lang]
     ?? id;
   const edit: PolicyEdit = { overtimeMinMinutes: Number(form.min),
@@ -111,7 +113,8 @@ export function PolicyPage() {
             <label className={s.label} htmlFor="pt-cap">{w("capInput")}
             </label>
             <input id="pt-cap" className={s.input} inputMode="decimal"
-              value={form.cap} onChange={(e) => setForm({ ...form,
+              value={hide ? MONEY_MASK : form.cap} readOnly={hide}
+              onChange={(e) => setForm({ ...form,
                 cap: e.target.value })} />
           </div>
           {num("pt-days", "deduct", "days")}

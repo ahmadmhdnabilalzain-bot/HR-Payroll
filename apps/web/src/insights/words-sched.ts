@@ -41,7 +41,7 @@ export const WORDS_SCHED = {
   "sc.run": ["Run now", "شغّل الآن"],
   "sc.runKind": ["Run now: {kind}", "شغّل الآن: {kind}"],
   "sc.runAll": ["Run all that are due", "شغّل كل المستحق"],
-  "sc.nonDue": ["Nothing is due.", "لا شيء مستحق."],
+  "sc.nonDue": ["Due now: none.", "لا شيء مستحق."],
   "sc.ran": ["Loaded the {kind} demo source through {date}: {n} rows.",
     "تم تحميل المصدر التجريبي لـ {kind} حتى {date}: {n} صفًا."],
   "sc.ranAll": ["{n} runs done.", "تم تنفيذ {n} عمليات تشغيل."],
@@ -75,9 +75,9 @@ export const WORDS_SCHED = {
   "sc.x.rows.from": ["Demo source rows up to {date}",
     "صفوف المصدر التجريبي حتى {date}"],
   "sc.x.rows.rule": ["Each run loads the Demo source one more week. The " +
-    "first run reaches 18 October 2026 and the last 22 November 2026.",
+    "first run reaches 20 September 2026 and the last 25 October 2026.",
   "كل تشغيل يحمّل أسبوعًا إضافيًا من المصدر التجريبي. يصل التشغيل الأول " +
-    "إلى 18 أكتوبر 2026 والأخير إلى 22 نوفمبر 2026."],
+    "إلى 20 سبتمبر 2026 والأخير إلى 25 أكتوبر 2026."],
   "sc.x.rows.not": ["Rows the Demo source has not delivered yet.",
     "صفوف لم يسلّمها المصدر التجريبي بعد."],
   "sc.x.through.title": ["Loaded through, {kind}",

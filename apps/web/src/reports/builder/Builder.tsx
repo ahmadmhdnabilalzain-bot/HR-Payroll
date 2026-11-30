@@ -7,6 +7,7 @@ import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { DownloadPdf } from "../../pdf/DownloadPdf";
 import { DownloadData } from "../../ui/DownloadData";
+import { MONEY_MASK } from "../../ui/mask";
 import { Money } from "../../ui/Money";
 import { PageHead } from "../../ui/templates";
 import b from "../../ui/button.module.css";
@@ -233,7 +234,11 @@ function Inner(p: {
         <fieldset className={s.group}>
           <legend className={s.h}>{w("filters")}</legend>
           {def.filters.length === 0 && <p>{w("filterNone")}</p>}
-          {def.filters.map((f, i) => (
+          {def.filters.map((f, i) => {
+            const cm = cols.find((c) => c.id === f.col);
+            const mk = hide && cm !== undefined &&
+              (cm.kind === "money" || cm.pay === true);
+            return (
             <div key={i} className={s.filter}>
               <select value={f.col} className={s.field}
                 aria-label={w("filterColumn", { n: i + 1 })}
@@ -249,13 +254,13 @@ function Inner(p: {
                 {OPS.map(([o, k]) => (
                   <option key={o} value={o}>{w(k)}</option>))}
               </select>
-              <input type="text" value={f.value} dir="auto"
-                className={s.field}
+              <input type="text" value={mk ? MONEY_MASK : f.value}
+                readOnly={mk} dir="auto" className={s.field}
                 aria-label={w("filterValue", { n: i + 1 })}
                 onChange={(e) => setFilter(i, { value: e.target.value })} />
               {f.op === "between" && (
-                <input type="text" value={f.to ?? ""} dir="auto"
-                  className={s.field}
+                <input type="text" value={mk ? MONEY_MASK : f.to ?? ""}
+                  readOnly={mk} dir="auto" className={s.field}
                   aria-label={w("filterTo", { n: i + 1 })}
                   onChange={(e) => setFilter(i, { to: e.target.value })} />
               )}
@@ -265,7 +270,8 @@ function Inner(p: {
                 onClick={() => set({ filters: def.filters
                   .filter((_, k) => k !== i) })}>×</button>
             </div>
-          ))}
+            );
+          })}
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => set({ filters: [...def.filters,
               { col: cols[0]?.id ?? "", op: "eq", value: "" }] })}>

@@ -21,7 +21,7 @@ import { areasFor, routeOf, WORD, WORD_ICON } from "../nav/registry";
 import { ago } from "../nav/IndexSheet";
 import { useNavPrefs } from "../nav/navPrefs";
 import { Icon } from "../ui/Icon";
-import { useMaskText } from "../ui/mask";
+import { amountsHidden, useMaskText } from "../ui/mask";
 import { Money } from "../ui/Money";
 import { useModal } from "../ui/presence";
 import { commands, ranked, type Command, type Group } from "./commands";
@@ -312,7 +312,7 @@ function Preview(p: { c: Command; detail: string | undefined; id: string;
         <p className={s.previewFigure}><Money value={c.figure} size="lg" />
         </p>
       )}
-      {c.figure !== undefined && state.hideAmounts && (
+      {c.figure !== undefined && amountsHidden(state) && (
         <p className={s.previewNote}>{t("nav.cmdPreviewHidden")}</p>
       )}
       {p.detail !== undefined && (

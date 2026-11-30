@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { useDemo } from "../../demo/state";
+import { amountsHidden } from "../../ui/mask";
 import { MINUS } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useChartMotion } from "../../ui/chartMotion";
@@ -32,7 +33,7 @@ export function ChangeBars(p: { months: MonthRow[]; label: string;
   const box = useRef<HTMLDivElement>(null);
   const w = useBoxWidth(box);
   const svg = useRef<SVGSVGElement>(null);
-  const hide = state.hideAmounts;
+  const hide = amountsHidden(state);
   const rows = p.months.slice(1).map((m, i) => ({ key: m.month,
     label: m.label.slice(0, 3),
     change: m.gross - p.months[i]!.gross }));

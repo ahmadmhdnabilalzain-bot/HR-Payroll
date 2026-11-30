@@ -74,6 +74,15 @@ export const payfx = {
   gmRequestsNone: "No pay request waits for a decision.",
   gmNotices: "Notes sent to the General manager",
   gmNoticesNone: "No note has been sent.",
+  gmGuideTitle: "This list fills when a pay request is sent for a decision",
+  gmGuideWhy: "Pay requests and notes for the General manager gather " +
+    "here. Nothing is waiting for them at the moment.",
+  gmGuide1: "The pay desk raises a request, such as a correction, a " +
+    "revision or a bonus run.",
+  gmGuide2: "The request is sent to the General manager for a decision.",
+  gmGuide3: "It shows here until it is decided, with any note sent " +
+    "alongside it.",
+  gmGuideWay: "Back to the pay run",
   gmNavTitle: "General manager list",
   settleHold: "Pay on hold",
   settleHoldNote: "{reason}. Held by {who}, {date}. Nothing is paid " +

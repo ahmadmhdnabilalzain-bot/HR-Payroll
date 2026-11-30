@@ -195,17 +195,18 @@ const BASE = {
   "i.row": ["Row {row}", "الصف {row}"],
   "i.imported": ["Imported {n} rows from {owner}.",
     "تم استيراد {n} صفًا من {owner}."],
+  "i.seedBy": ["Demo setup", "إعداد تجريبي"],
   "i.demoUsed": ["Demo data is on for {kind}.",
     "البيانات التجريبية مفعّلة لـ {kind}."],
   "i.cleared": ["Cleared the {kind} figures.", "تم مسح أرقام {kind}."],
   "i.clear": ["Clear {kind} data", "امسح بيانات {kind}"],
   "i.layouts": ["The two layouts", "الصيغتان"],
   "i.layoutText": ["The first row names the columns, in any order. One " +
-    "line is one day. Dates are 2026-11-02. Numbers are whole. A file " +
+    "line is one day. Dates are 2026-10-19. Numbers are whole. A file " +
     "with any problem imports nothing, unless you choose to skip the " +
     "rows with problems. A file over 1,000,000 characters is refused.",
   "يسمّي الصف الأول الأعمدة بأي " +
-    "ترتيب. السطر الواحد يوم واحد. التواريخ بصيغة 2026-11-02. الأرقام " +
+    "ترتيب. السطر الواحد يوم واحد. التواريخ بصيغة 2026-10-19. الأرقام " +
     "صحيحة. أي ملف فيه مشكلة لا يُستورد منه شيء، إلا إذا اخترت تجاوز " +
     "الصفوف التي فيها مشكلة. يُرفض الملف الذي يزيد على مليون حرف."],
   "i.required": ["Needed columns", "الأعمدة المطلوبة"],
@@ -275,8 +276,8 @@ const BASE = {
   "e.INS_PERSONAL_ACCOUNT": ["The file is marked as a person's private " +
     "account. Only company-owned accounts are accepted.",
   "الملف موسوم كحساب خاص بشخص. تُقبل حسابات الشركة فقط."],
-  "e.INS_BAD_DATE": ["The date is not a real day (use 2026-11-02)",
-    "التاريخ ليس يومًا حقيقيًا (استخدم 2026-11-02)"],
+  "e.INS_BAD_DATE": ["The date is not a real day (use 2026-10-19)",
+    "التاريخ ليس يومًا حقيقيًا (استخدم 2026-10-19)"],
   "e.INS_BAD_NUMBER": ["{column} is not a whole number or amount",
     "{column} ليس عددًا صحيحًا أو مبلغًا"],
   "e.INS_BAD_SOURCE": ["The source is not one we know",

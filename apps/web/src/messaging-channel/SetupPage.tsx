@@ -11,7 +11,7 @@ import { hrefOf } from "../demo/route";
 import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { Page } from "../ui/Page";
 import { noticeOn, optedIn, type MsgStep } from "./model";
 import { RUN } from "../demo/run";
@@ -104,7 +104,7 @@ export function SetupPage() {
       <section className={l.card} aria-label={say("s.sample")}>
         <h2 className={l.h2}>{say("s.sample")}</h2>
         <p className={l.note}>{say("s.sampleHelp")}</p>
-        {people.length === 0 ? <p className={l.note}>{say("s.nobody")}</p>
+        {people.length === 0 ? <Empty compact title={say("s.nobody")} />
           : (
             <>
               <div className={x.row}>
