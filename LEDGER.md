@@ -6013,7 +6013,26 @@ days, with several accounts).
   tonight only if gated by 21:30 Dubai, otherwise they ship in the next
   deploy.
 
-### 24dm. Built: people extras (30 Nov 2026)
+### 24dm. Owner ruling: master repo, no packs; clients by duplicate and delete (30 Nov 2026)
+- The tenant, pack and edition idea does NOT apply. This repository is the
+  MASTER with every feature built and on. For each client the owner
+  DUPLICATES the repository and removes, adjusts and customises per request.
+  Supersedes: 24dk "one codebase with a pack per client" recommendation,
+  24dl editions as data and module switches, contract rule 8 and sections 3
+  to 5, "default OFF" for the commercial modules (tasks 16 to 24).
+- What stays: one-way dependency, masters on the finance side, ports with a
+  fallback, postings through the hook, industry as data templates (these are
+  what make deletion safe), the product groups as a table of what is sold
+  and deleted together (CRM with sales is one group), no prices.
+- New: a REMOVAL KIT (scripts/remove-module.mjs and docs/ops/
+  new-client-fork.md) proven by a test on a temporary copy for each group and
+  for all optional groups removed (task 18, redirected). Company policy
+  settings of earlier rulings stay. packages/tenant is left alone; stripping
+  it is a separate later job.
+- The new modules are visible in the master; goldens and headline figures
+  are protected by own pages, no seeded postings, and figure proof.
+
+### 24dn. Built: people extras (30 Nov 2026)
 Five modules on branch claude/build-people-extras: Learning (LMS),
 Engagement (survey builder, kudos wall), 360 feedback with nine-box,
 Scheduled reports, and the rule-based Assistant with receipt scanning.
