@@ -90,7 +90,8 @@ describe("editing", () => {
   });
   it("refuses others, deleted messages and late edits", () => {
     expect(canEditMessage(m, "x", now, P)).toBe(false);
-    expect(canEditMessage({ ...m, deletedAtMs: now }, "me", now, P)).toBe(false);
+    expect(canEditMessage({ ...m, deletedAtMs: now }, "me", now, P))
+      .toBe(false);
     expect(canEditMessage(m, "me", Date.parse("2026-12-02T00:00:00Z"), P))
       .toBe(false);
   });
