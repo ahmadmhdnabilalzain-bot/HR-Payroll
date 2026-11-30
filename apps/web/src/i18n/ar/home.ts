@@ -16,6 +16,7 @@ export const home: ArOf<typeof en> = {
   statusApprove: "رواتب {month} جاهزة للتوقيع",
   statusApproveYou: "رواتب {month} بانتظار توقيعك",
   statusFile: "ملف رواتب {month} هو التالي",
+  statusPaid: "عُلِّمت رواتب {month} كمدفوعة",
   statusDeclined: "أُعيدت رواتب {month} إلى الموارد البشرية",
   primaryIban: "إدخال البيانات البنكية",
   primaryApprove: "التوقيع على رواتب {month}",

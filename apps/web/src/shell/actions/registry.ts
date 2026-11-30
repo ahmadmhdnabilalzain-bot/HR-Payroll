@@ -41,8 +41,12 @@ export function offersFor(ctx: ActionCtx, text: string): Offer[] {
  */
 export function nearest(ctx: ActionCtx, text: string, max = 3): string[] {
   const typed = words(text);
+  /* The examples name a placeholder person; say one who is on this
+   * tenant's payroll instead. */
+  const first = ctx.data.employees()[0]?.name[ctx.lang]?.split(" ")[0];
   const all = registeredActions().filter((d) => d.can(ctx))
-    .flatMap((d) => d.examples);
+    .flatMap((d) => d.examples)
+    .map((e) => first === undefined ? e : e.replace("Ahmad", first));
   const scored = all.map((e) => ({ e, v: typed.reduce((n, w) =>
     n + bestFit(w, words(e)), 0) }));
   const best = scored.filter((x) => x.v > 0)

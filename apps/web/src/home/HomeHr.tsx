@@ -39,7 +39,8 @@ export function HomeHr() {
   const { data, state } = useDemo();
   const phone = usePhone();
   const steps = usePaySpine();
-  const at = steps.findIndex((x) => x.state === "now") + 1;
+  const now = steps.findIndex((x) => x.state === "now");
+  const at = now < 0 ? steps.length : now + 1;
   const [all, setAll] = useState(false);
   const rest = useRef<HTMLDetailsElement>(null);
   const waiting = waitingCount(data, state);

@@ -12,6 +12,7 @@ import {
   formatTime,
 } from "../i18n/format";
 import { useRunDetail } from "../demo/useRunDetail";
+import { CURRENT } from "../recon/model";
 import { useLocale } from "../i18n/LocaleProvider";
 import { useLayoutEffect, useRef, useState } from "react";
 import b from "../ui/button.module.css";
@@ -31,7 +32,10 @@ export function StatusSentence() {
   const month = formatMonthName(h.runMonth, lang);
   const checker = data.employee(data.runPeople().checkerId).name[lang]
     .replace(/ /g, "\u00a0");
-  const sentence = run.phase === "file" ? t("home.statusFile", { month })
+  const paid = useDemo().state.ledgerLog.some((e) => e.kind === "paid" &&
+    e.run === CURRENT);
+  const sentence = run.phase === "file"
+    ? t(paid ? "home.statusPaid" : "home.statusFile", { month })
     : run.phase === "declined" ? t("home.statusDeclined", { month })
     : run.phase === "approve"
       ? (run.isChecker ? t("home.statusApproveYou", { month })

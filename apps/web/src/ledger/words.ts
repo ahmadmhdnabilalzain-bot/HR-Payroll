@@ -68,7 +68,7 @@ export const WORDS = {
     "the pay run", "بانتظار توقيع المدير العام على كشف الرواتب"],
   "wait.file-unpaid": ["Waits for HR to mark the {salaryFile} as paid",
     "بانتظار أن يعلّم الموارد البشرية الملف كمدفوع"],
-  "wait.no-statement": ["Waits for the {payrollBank} statement to be " +
+  "wait.no-statement": ["Waits for {payrollBank} statement to be " +
     "loaded in the reconciliation",
   "بانتظار تحميل كشف حساب {payrollBank} في المطابقة"],
   "wait.file-differs": ["The statement and the journal differ: settle " +
@@ -381,7 +381,7 @@ export const WORDS = {
   "recon.notPaid": ["The {salaryFile} is not marked as paid yet. Mark " +
     "it on the Pay step.", "لم يُعلَّم الملف كمدفوع بعد. علّمه في " +
     "خطوة الصرف."],
-  "recon.waiting": ["Marked as paid on {date}. Waiting for the " +
+  "recon.waiting": ["Marked as paid on {date}. Waiting for " +
     "{payrollBank} statement.", "عُلِّم كمدفوع في {date}. بانتظار كشف " +
     "حساب {payrollBank}."],
   "recon.matched": ["The statement matched the {salaryFile}: the " +
