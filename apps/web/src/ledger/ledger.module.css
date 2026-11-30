@@ -61,6 +61,18 @@
   padding-block: var(--space-3);
 }
 
+.item > :not(:first-child) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+@media (max-width: 560px) {
+  .item {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
 .item + .item {
   border-block-start: 1px solid var(--color-divider);
 }

@@ -2,7 +2,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  white-space: nowrap;
+  max-inline-size: 100%;
+  min-inline-size: 0;
 }
 
 .dot {
