@@ -48,6 +48,10 @@ const PAYABLES_AREAS = ["payables.suppliers", "payables.bills",
 /** The pay run's Finance check and Other payments (24bf). */
 const FLOW_AREAS = ["pay.check", "otherpay.list"];
 
+/** Website and social media insights (24dc). */
+const INSIGHTS_AREAS = ["insights.website", "insights.social",
+  "insights.import"];
+
 /** The journal export page (24bx). */
 const GEX_AREAS = ["ledger.export"];
 
@@ -84,13 +88,13 @@ const ADDED = {
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
     ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, "me.resign",
-    ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS, "time.warnings",
+    ...FLOW_AREAS, ...GEX_AREAS, ...INSIGHTS_AREAS, ...REQ_AREAS, "time.warnings",
     "me.warnings",
     // The leaver's own settlement page (24cl).
     "me.settlement-doc"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc"],
+    "warnings", "exitdoc", "insights"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -119,8 +123,8 @@ const ADDED = {
     "absence-justify",
     // The Emirati records module (24bt): one reducer type, one slice.
     "emirati",
-    // The journal export log (24bx).
-    "gex-log",
+    // The journal export log (24bx), the insights log (24dc).
+    "gex-log", "insights-log",
     // The settlement document of the exit flow (24cd).
     "settle-doc-issue", "settle-doc-sign", "settle-doc-refuse",
     "settle-doc-withdraw", "settle-doc-undo",
@@ -146,8 +150,9 @@ const ADDED = {
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
-    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides"],
-  slices: 16,
+    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
+    "insLog", "insNext"],
+  slices: 17,
 };
 
 /**

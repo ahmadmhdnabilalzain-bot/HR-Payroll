@@ -1,0 +1,118 @@
+import { fils } from "@payroll/engine";
+import { useMemo } from "react";
+import { formatDayMonth, formatNumber } from "../i18n/format";
+import { Money } from "../ui/Money";
+import { PageFoot, PageHead } from "../ui/templates";
+import { Bars } from "./Bars";
+import { calcSocial } from "./calc";
+import { socialDoc } from "./docs";
+import { explainSocial, pct } from "./explain";
+import { Cell, Kpi, NoData, ReportButtons, SourceLine } from "./parts";
+import { useInsights } from "./useInsights";
+import type { WordKey } from "./words";
+import s from "./insights.module.css";
+import l from "../ledger/ledger.module.css";
+
+/** `#/insights/social`: followers, posts, reach and engagement of the
+ * company's own accounts, each platform and the top posts. */
+export function SocialPage() {
+  const api = useInsights();
+  const { say, lang, soc } = api;
+  const c = useMemo(() => calcSocial(soc?.rows ?? []), [soc]);
+  const sourceText = soc === null ? "" : soc.origin === "demo"
+    ? say("r.src.demo") : say("r.src.csv", { label: soc.label });
+  const why = (id: string) => soc === null ? undefined
+    : explainSocial(id, soc.rows, { source: sourceText, lang });
+  const num = (n: number): string => formatNumber(n, lang);
+  const plat = (k: string): string => say(`p.${k}` as WordKey);
+  const signed = (n: number): string =>
+    `${n > 0 ? "+" : n < 0 ? "−" : ""}${num(Math.abs(n))}`;
+  return (
+    <div className={l["page"]}>
+      <PageHead title={say("t.social")} lede={say("l.social")}
+        actions={soc === null ? undefined : <ReportButtons api={api}
+          data="social" doc={() => socialDoc(c, { lang,
+            source: sourceText, owner: soc.owner,
+            demo: soc.origin === "demo" })} />} />
+      <SourceLine api={api} data={soc} from={c.from} to={c.to} />
+      {soc === null ? <NoData api={api} /> : (
+        <>
+          <div className={s["kpis"]}>
+            <Kpi label={say("f.followers")} value={num(c.followers)}
+              why={why("followers")} />
+            {c.followerChange !== null && (
+              <Kpi label={say("f.followerChange")} why={why("followerChange")}
+                value={signed(c.followerChange)} />)}
+            <Kpi label={say("f.posts")} value={num(c.posts)}
+              why={why("posts")} />
+            <Kpi label={say("f.reach")} value={num(c.reach)}
+              why={why("reach")} />
+            <Kpi label={say("f.engagements")} value={num(c.engagements)}
+              why={why("engagements")} />
+            <Kpi label={say("f.rate")} value={pct(c.rate, lang)}
+              why={why("rate")} />
+            {c.spendFils > 0 && (
+              <Kpi label={say("f.spend")} why={why("spend")}
+                value={<Money value={fils(BigInt(c.spendFils))}
+                  tween={false} />} />)}
+          </div>
+          <Bars label={say("f.reachTrend")} valueHead={say("f.reach")}
+            dateHead={say("f.date")}
+            points={c.weeks.map((w, i) => ({ key: w.start,
+              label: formatDayMonth(w.start, lang), value: w.reach,
+              focus: i === c.weeks.length - 1 }))} />
+          <section className={l["card"]} aria-label={say("f.platforms")}>
+            <h2 className={l["h2"]}>{say("f.platforms")}</h2>
+            <div className={s["scroll"]} role="region" tabIndex={0}
+              aria-label={say("f.platforms")}>
+              <table className={l["table"]}>
+                <thead><tr><th scope="col">{say("f.platform")}</th>
+                  {(["f.followers", "f.posts", "f.reach", "f.engagements",
+                    "f.rate"] as const).map((k) => (
+                    <th key={k} scope="col" className={s["num"]}>
+                      {say(k)}</th>))}
+                </tr></thead>
+                <tbody>{c.platforms.map((p) => (
+                  <tr key={p.platform}><td>{plat(p.platform)}</td>
+                    <td className={s["num"]}>{p.followers === null ? ""
+                      : num(p.followers)}</td>
+                    <td className={s["num"]}>{num(p.posts)}</td>
+                    <td className={s["num"]}>{num(p.reach)}</td>
+                    <td className={s["num"]}>{num(p.engagements)}</td>
+                    <td className={s["num"]}>
+                      <Cell why={why(`rate:${p.platform}`)}>
+                        {pct(p.rate, lang)}</Cell></td></tr>))}</tbody>
+              </table>
+            </div>
+          </section>
+          <section className={l["card"]} aria-label={say("f.topPosts")}>
+            <h2 className={l["h2"]}>{say("f.topPosts")}</h2>
+            {c.topPosts.length === 0
+              ? <p className={l["note"]}>{say("f.noPosts")}</p> : (
+                <div className={s["scroll"]} role="region" tabIndex={0}
+                  aria-label={say("f.topPosts")}>
+                  <table className={l["table"]}>
+                    <thead><tr><th scope="col">{say("f.post")}</th>
+                      <th scope="col">{say("f.platform")}</th>
+                      <th scope="col">{say("f.date")}</th>
+                      <th scope="col" className={s["num"]}>
+                        {say("f.engagements")}</th>
+                      <th scope="col" className={s["num"]}>
+                        {say("f.rate")}</th></tr></thead>
+                    <tbody>{c.topPosts.map((p, i) => (
+                      <tr key={`${p.date}-${p.platform}-${p.post}`}>
+                        <td>{p.post}</td><td>{plat(p.platform)}</td>
+                        <td>{p.date}</td>
+                        <td className={s["num"]}>{num(p.engagements)}</td>
+                        <td className={s["num"]}>
+                          <Cell why={why(`post:${i}`)}>
+                            {pct(p.rate, lang)}</Cell></td></tr>))}
+                    </tbody>
+                  </table>
+                </div>)}
+          </section>
+        </>)}
+      <PageFoot />
+    </div>
+  );
+}

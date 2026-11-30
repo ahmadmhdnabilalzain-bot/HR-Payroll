@@ -33,6 +33,7 @@ export const GROUPS: readonly Group[] = [
   g("reports", "people", "People and dashboards", "الموظفون ولوحات المتابعة"),
   g("reports", "finance", "Finance links", "روابط المالية"),
   g("reports", "analysis", "Analysis and trail", "التحليل والسجل"),
+  g("reports", "insights", "Insights", "الرؤى"),
   g("reports", "process", "Process and rules", "العمليات والقواعد"),
   g("setup", "people", "People rules", "قواعد الموظفين"),
   g("setup", "time", "Time rules", "قواعد الوقت"),
