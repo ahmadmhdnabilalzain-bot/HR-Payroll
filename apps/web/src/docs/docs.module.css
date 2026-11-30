@@ -228,5 +228,5 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .tool { transition: background-color var(--dur-fast) ease; }
+  .tool { transition: background-color var(--motion-hover) var(--ease-out); }
 }

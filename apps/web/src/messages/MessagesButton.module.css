@@ -19,7 +19,7 @@
   border: 2px solid var(--color-bg);
   border-radius: 50%;
   background: var(--color-accent);
-  animation: badge var(--dur-base, 200ms) var(--ease-out) both;
+  animation: badge var(--motion-move, 200ms) var(--ease-out) both;
 }
 
 @keyframes badge {

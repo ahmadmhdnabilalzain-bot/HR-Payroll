@@ -118,7 +118,7 @@ export function ApproveAction(p: { go: Go; acked?: boolean }) {
   // exit short.
   const after = (then: () => void): void => {
     setAsk(false);
-    setTimeout(then, reducedMotion() ? 0 : dur("--dur-base"));
+    setTimeout(then, reducedMotion() ? 0 : dur("--motion-move"));
   };
   return (
     <>

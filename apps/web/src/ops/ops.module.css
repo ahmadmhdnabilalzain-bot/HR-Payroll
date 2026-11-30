@@ -381,7 +381,7 @@
   .dayView {
     display: grid;
     gap: var(--space-3);
-    animation: dayIn var(--dur-base) var(--ease-out);
+    animation: dayIn var(--motion-move) var(--ease-out);
   }
 
   .weekView {

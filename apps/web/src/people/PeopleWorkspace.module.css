@@ -76,7 +76,7 @@
   font: inherit;
   font-size: var(--text-sm);
   cursor: pointer;
-  transition: color var(--dur-hover, 120ms) var(--ease-ledger, ease-out);
+  transition: color var(--motion-hover, 120ms) var(--ease-out, ease-out);
 }
 
 .viewCount {

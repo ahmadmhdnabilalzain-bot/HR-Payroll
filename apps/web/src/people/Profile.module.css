@@ -221,7 +221,7 @@ div.page {
   font-size: var(--text-md);
   font-weight: 500;
   text-decoration: none;
-  transition: background-color var(--dur-fast) ease;
+  transition: background-color var(--motion-hover) var(--ease-out);
 }
 
 @media (hover: hover) {

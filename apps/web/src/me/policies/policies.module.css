@@ -82,7 +82,7 @@
   background: var(--color-surface);
   scroll-margin-block-start: calc(var(--space-6) * 2);
   outline: 2px solid transparent;
-  transition: outline-color var(--dur-base, 200ms) var(--ease-out);
+  transition: outline-color var(--motion-move, 200ms) var(--ease-out);
 }
 
 .section[data-cited="true"] {
@@ -161,7 +161,7 @@
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-control);
   color: var(--color-text-muted);
-  transition: background var(--dur-base, 200ms) var(--ease-out);
+  transition: background var(--motion-move, 200ms) var(--ease-out);
 }
 
 .tourSteps li[aria-current="step"] {
@@ -181,7 +181,7 @@
   display: block;
   block-size: 100%;
   background: var(--color-text);
-  transition: inline-size var(--dur-base, 200ms) var(--ease-out);
+  transition: inline-size var(--motion-move, 200ms) var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
