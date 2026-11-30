@@ -18,6 +18,7 @@ export function askContextOf(data: DemoData, state: DemoState): AskContext {
       a.section === "reports" && isReachable(a, seatOf(state)) &&
       a.id !== "reports.all" && a.id !== "reports.ask").map((a) => ({
       id: a.id, label: a.label.en,
+      section: routeOf(a, { data, state }).section,
       rest: routeOf(a, { data, state }).rest ?? [] })) : [],
     months: choices.months, departments: choices.departments,
     runMonth: data.headline().runMonth };

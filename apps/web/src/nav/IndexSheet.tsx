@@ -6,12 +6,13 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { Glyph } from "../shell/glyphs";
 import { useModal } from "../ui/presence";
 import { closeIndex, openIndex, useIndexOpen } from "./indexStore";
-import { indexGroups, indexSections } from "./indexModel";
+import { bizDef, isBiz } from "./biz";
+import { indexGroups, indexPills } from "./indexModel";
 import { useNavPrefs } from "./navPrefs";
 import { areasFor, routeOf, WORD } from "./registry";
 import { seatOf } from "./seats";
 import { shortOf } from "./short";
-import type { Area, SectionId } from "./types";
+import type { Area, IndexId } from "./types";
 import s from "./IndexSheet.module.css";
 
 /**
@@ -46,7 +47,7 @@ export function IndexSheet() {
   );
 }
 
-function Sheet(p: { section: SectionId }) {
+function Sheet(p: { section: IndexId }) {
   const { lang, t } = useLocale();
   const { data, state } = useDemo();
   const nav = useNavPrefs();
@@ -66,11 +67,11 @@ function Sheet(p: { section: SectionId }) {
     return () => cancelAnimationFrame(id);
   }, [typing]);
   const groups = useMemo(() => indexGroups(seat, p.section, c, lang,
-    t("shell.groupMore"), query), [seat, p.section, data, state, lang, t,
+    t("shell.groupMore"), query, t), [seat, p.section, data, state, lang, t,
     query]);
-  const sections = indexSections(seat);
+  const sections = indexPills(seat);
   const all = areasFor(seat);
-  const label = t(WORD[p.section]);
+  const label = nameOf(p.section, t);
   const pages = groups.reduce((n, g) => n + g.rows.length, 0);
   const waiting = groups.flatMap((g) => g.rows).reduce((n, r) =>
     n + (r.count ?? 0), 0);
@@ -146,7 +147,7 @@ function Sheet(p: { section: SectionId }) {
               onClick={() => {
                 setQuery("");
                 openIndex(w);
-              }}>{t(WORD[w])}</button>
+              }}>{nameOf(w, t)}</button>
           ))}
         </nav>
         {groups.length === 0 ? (
@@ -210,6 +211,9 @@ function Sheet(p: { section: SectionId }) {
     </div>
   );
 }
+
+const nameOf = (id: IndexId, t: ReturnType<typeof useLocale>["t"])
+  : string => isBiz(id) ? t(bizDef(id).label) : t(WORD[id]);
 
 interface Item {
   key: string;

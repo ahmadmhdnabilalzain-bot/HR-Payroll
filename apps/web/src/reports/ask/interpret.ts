@@ -8,13 +8,18 @@
  * reports is shown instead.
  */
 
+import type { Section } from "../../demo/state";
+
 /** A report the person may open, as the registry lists it. */
 export interface ReportTarget {
   /** The registry area id, e.g. "reports.variance". */
   id: string;
   label: string;
-  /** The route after "#/reports", e.g. ["variance"]. */
+  /** The route after the section, e.g. ["variance"]. */
   rest: readonly string[];
+  /** The route's section: "reports" for most, "ledger", "stock" ... for
+   * a page that has its own (the answer opens that page, not a list). */
+  section?: Section;
 }
 
 export interface AskContext {
@@ -27,6 +32,8 @@ export interface AskContext {
 
 export type Answer =
   | { kind: "match"; target: ReportTarget; rest: readonly string[];
+    /** The route section to open: the page's own, else "reports". */
+    section: Section;
     /** "September 2026", "Engineering", or "" when no filter. */
     filterText: string;
     /** Said under the result when the words asked for more than the
@@ -142,22 +149,24 @@ export function interpret(query: string, c: AskContext): Answer {
   }
   if (best === null) return { kind: "none" };
   const target = best.t;
+  const section = target.section ?? "reports";
   const kind = FILTER[target.id];
   if (kind === "month") {
     const m = monthIn(words, c);
     const label = c.months.find((x) => x.value === m)?.label ?? "";
-    return { kind: "match", target, filterText: label, note: "",
+    return { kind: "match", target, filterText: label, note: "", section,
       rest: m === null ? target.rest : [...target.rest, m] };
   }
   if (kind === "department") {
     const d = departmentIn(words, c);
     const label = c.departments.find((x) => x.value === d)?.label ?? "";
-    return { kind: "match", target, filterText: label, note: "",
+    return { kind: "match", target, filterText: label, note: "", section,
       rest: d === null ? target.rest : [...target.rest, d] };
   }
   const m = monthIn(words, c);
   const asked = m !== null || departmentIn(words, c) !== null;
   return { kind: "match", target, filterText: "", rest: target.rest,
+    section,
     note: asked ? `${target.label} has no filter for that, so it is ` +
       "shown whole." : "" };
 }

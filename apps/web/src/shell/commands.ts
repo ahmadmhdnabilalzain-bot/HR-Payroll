@@ -14,6 +14,7 @@ import type { Lang } from "../i18n/types";
 import type { IconName } from "../ui/Icon";
 import { sessionRecords } from "./records";
 import { WELCOME_HASH } from "../welcome/route";
+import { bizOfId } from "../nav/biz";
 import { uxShellCommands } from "../ux/shell/commands";
 
 export type Group = "go" | "actions" | "people" | "answer" | "recent";
@@ -240,24 +241,64 @@ export function matches(c: Command, query: string): boolean {
     .every((w) => hay.includes(w));
 }
 
+const fold = (x: string): string => x.toLowerCase()
+  .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+
+/**
+ * How a page's title fits the whole phrase typed (not word by word):
+ * the title IS the phrase (100), starts with it (60: "bank
+ * reconciliation" for "Bank reconciliation statement"), ends with it
+ * (30), or one word at either end (40) or holds it (20). Only the
+ * "go" rows count: an action's label is a sentence, not a page name.
+ */
+export function phraseTier(c: Command, query: string): number {
+  const q = fold(query);
+  if (q === "" || c.group !== "go") return 0;
+  const l = fold(c.label);
+  if (l === q) return 100;
+  // One word is as good at either end ("pipeline": Sales pipeline and
+  // Pipeline board tie, and the business page wins the tie).
+  const one = !q.includes(" ");
+  if (l.startsWith(`${q} `)) return one ? 40 : 60;
+  if (l.endsWith(` ${q}`)) return one ? 40 : 30;
+  return l.includes(` ${q} `) ? 20 : 0;
+}
+
 /**
  * How well a command fits a query: a word in the label beats a word
  * only in the keywords, and a label that starts with it beats both
- * ("bonus" puts Bonus runs above Extra pay run).
+ * ("bonus" puts Bonus runs above Extra pay run). A page titled as the
+ * whole phrase beats all of those ("trial balance" opens Trial
+ * balance, "vat return" opens VAT return).
  */
 export function score(c: Command, query: string): number {
   const label = c.label.toLowerCase();
-  return query.toLowerCase().split(/\s+/).filter(Boolean).reduce(
-    (sum, w) => sum + (label.startsWith(w) ? 4
-      : label.split(/\s+/).some((x) => x.startsWith(w)) ? 3
-        : label.includes(w) ? 2 : 0), 0);
+  return phraseTier(c, query) + query.toLowerCase().split(/\s+/)
+    .filter(Boolean).reduce(
+      (sum, w) => sum + (label.startsWith(w) ? 4
+        : label.split(/\s+/).some((x) => x.startsWith(w)) ? 3
+          : label.includes(w) ? 2 : 0), 0);
 }
+
+/** True when the words are a page's title (or start or end it): the
+ * pages then come before any answer, so Return opens that page. */
+export function namesPage(all: readonly Command[], query: string): boolean {
+  return all.some((c) => phraseTier(c, query) >= 30 && matches(c, query));
+}
+
+/** On a tie of title fit, the business pages (nav/biz.ts) come first:
+ * "pipeline" is the Sales pipeline before the Hiring pipeline. */
+const bizFirst = (c: Command): number =>
+  c.id.startsWith("go:") && bizOfId(c.id.slice(3)) !== null ? 0 : 1;
 
 /** The matches, best first inside each group; ties keep their order. */
 export function ranked(all: Command[], query: string): Command[] {
   const hits = all.filter((c) => matches(c, query));
   if (query.trim() === "") return hits;
   return GROUP_ORDER.flatMap((g) => hits.filter((c) => c.group === g)
-    .map((c, i) => ({ c, i, v: score(c, query) }))
-    .sort((a, b) => b.v - a.v || a.i - b.i).map((x) => x.c));
+    .map((c, i) => ({ c, i, v: score(c, query),
+      tier: phraseTier(c, query) }))
+    .sort((a, b) => b.tier - a.tier ||
+      (a.tier > 0 ? bizFirst(a.c) - bizFirst(b.c) : 0) ||
+      b.v - a.v || a.i - b.i).map((x) => x.c));
 }

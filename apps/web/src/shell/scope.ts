@@ -29,9 +29,14 @@ const GROUPS: Readonly<Record<Scope, readonly Group[]>> = {
 
 /** Display order: the answer first when there are words to answer; with
  * nothing typed, the pages just opened come first. */
-export function groupsFor(scope: Scope, text: string, offers = false)
-  : readonly Group[] {
+export function groupsFor(scope: Scope, text: string, offers = false,
+  names = false): readonly Group[] {
   const g = GROUPS[scope];
+  // Words that are a page's title ("trial balance"): the page first, so
+  // Return opens it; the answer, which may be a wider report, follows.
+  if (scope === "all" && names && text.trim() !== "") {
+    return ["go", "answer", "actions", "people", "recent"];
+  }
   // Words that name an action ("renew Aisha's visa") put the action's
   // offer first: Enter runs what was typed, the answer follows it.
   if (scope === "all" && offers && text.trim() !== "") {

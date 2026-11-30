@@ -5,7 +5,8 @@ import { hrefOf, type Route } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { barFor, wordOfRoute } from "../nav/registry";
-import { phoneSlots, railFor, railOf } from "../nav/rail";
+import { isBizEntry, phoneSlots, railFor, railOf } from "../nav/rail";
+import { bizOfRoute } from "../nav/biz";
 import { openIndex } from "../nav/indexStore";
 import { NotificationsButton } from "../home/inbox/Notifications";
 import { MessagesButton } from "../messages/MessagesButton";
@@ -84,6 +85,7 @@ export function PhoneTabs(p: { route: Route }) {
   const entries = railFor(seat);
   const slots = phoneSlots(entries);
   const word = wordOfRoute(seat, p.route, { data, state });
+  const biz = bizOfRoute(seat, p.route, { data, state });
   const at = railOf(entries, word, p.route);
   const here = slots.some((e) => e.id === at) ? at : "more";
   return (
@@ -100,10 +102,11 @@ export function PhoneTabs(p: { route: Route }) {
       ))}
       <button type="button" className={s.tab} aria-haspopup="dialog"
         aria-current={here === "more" ? "page" : undefined}
-        onClick={() => openIndex(word !== null && word !== "home" ? word
+        onClick={() => openIndex(biz ?? (word !== null && word !== "home"
+          ? word
           : (entries.find((e) => !slots.includes(e) && e.id !== "home" &&
-            e.id !== "inbox")?.section ??
-            barFor(seat).find((w) => w !== "home") ?? "people"))}>
+            e.id !== "inbox" && !isBizEntry(e))?.section ??
+            barFor(seat).find((w) => w !== "home") ?? "people")))}>
         <Icon name="more" size={22} />
         <span>{t("shell.navMore")}</span>
       </button>

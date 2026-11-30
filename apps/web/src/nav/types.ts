@@ -10,6 +10,15 @@ import type { DemoState, Role, Section } from "../demo/state";
 export type SectionId = "home" | "people" | "time" | "pay" | "reports" |
   "setup" | "requests" | "me";
 
+/**
+ * The business areas Finance, Sales, Purchase and Stock (nav/biz.ts):
+ * views over pages that live inside Pay and Reports, not bar words.
+ */
+export type BizId = "finance" | "sales" | "purchase" | "stock";
+
+/** What an index sheet ("All pages") can be opened on. */
+export type IndexId = SectionId | BizId;
+
 /** The screen templates (map section 4); "custom" is a bespoke view. */
 export type Archetype = "LF" | "RT" | "FA" | "CA" | "RP" | "ST" | "SF" |
   "custom";

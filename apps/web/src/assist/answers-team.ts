@@ -96,5 +96,5 @@ export function reportFinder(c: Ctx, query: string): Answer {
     lines: [text(say(c.lang, "ans.finder", { report: a.target.label,
       filter }))],
     records: [{ label: a.target.label,
-      href: hrefOf("reports", ...a.rest) }] };
+      href: hrefOf(a.section, ...a.rest) }] };
 }
