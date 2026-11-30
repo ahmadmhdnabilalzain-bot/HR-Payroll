@@ -84,7 +84,7 @@ export const EN: Record<string, string> = {
     "and the SWIFT code of their bank. A SWIFT code is checked for its " +
     "form: 8 or 11 letters and digits, the country matching the " +
     "account's. The form being right does not mean the code exists; " +
-    "only the bank can say that. The salary file does not use the code.",
+    "only your bank can say that. The code is not used in any pay file.",
   "bank.sum": "{n} people: {set} with a SWIFT code, {none} without, " +
     "{bad} to look at.",
   "bank.none": "Not set", "bank.noIban": "No account on record",
@@ -103,7 +103,7 @@ export const EN: Record<string, string> = {
   "bank.notFound": "There is no such person.",
   "sw.empty": "Enter the code.",
   "sw.length": "A SWIFT code has 8 or 11 letters and digits.",
-  "sw.bank": "The first four must be letters (the bank).",
+  "sw.bank": "The first four must be letters (your bank).",
   "sw.country": "The fifth and sixth must be letters (the country).",
   "sw.location": "The seventh and eighth must be letters or digits.",
   "sw.branch": "The last three must be letters or digits (the branch).",

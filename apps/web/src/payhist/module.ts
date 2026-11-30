@@ -28,8 +28,8 @@ const AREAS: readonly Area[] = [
     keywords: "salary history import past revisions basic csv file " +
       "previous pay changes" },
   { id: "pay.bank-records", section: "pay", group: "imports",
-    label: { en: "Bank records and SWIFT codes",
-      ar: "السجلات البنكية ورموز سويفت" },
+    label: { en: "SWIFT bank records",
+      ar: "السجلات البنكية وسويفت" },
     status: "live", archetype: "custom", roles: ["hr", "gm"], noIt: true,
     route: { section: "payhist", rest: ["banks"] },
     keywords: "swift bic code bank record iban account bank details" },

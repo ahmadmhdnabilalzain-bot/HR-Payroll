@@ -22,7 +22,7 @@ const TYPES: Record<ResumeAction["type"], true> = {
  * story's counts are unchanged. */
 const AREAS: readonly Area[] = [
   { id: "time.duty-resumption", section: "time", group: "leave",
-    label: { en: "Back from long leave", ar: "العودة من إجازة طويلة" },
+    label: { en: "Return from leave", ar: "العودة من إجازة طويلة" },
     status: "live", archetype: "custom", roles: ["hr", "gm"], noIt: true,
     route: { section: "resume" },
     keywords: "duty resumption return to work back from leave long " +

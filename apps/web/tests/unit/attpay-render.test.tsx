@@ -70,7 +70,7 @@ const show = (ui: React.ReactNode, role: Role = "hr",
     </DemoProvider>
   </LocaleProvider>);
 
-const page = <AttendancePay section={"attpay" as never} rest={[]} />;
+const page = <AttendancePay rest={[]} />;
 
 describe("Attendance in pay", () => {
   it("default: both flags only, a short day has no pay effect",
@@ -122,7 +122,7 @@ describe("Attendance in pay", () => {
 });
 
 describe("Back from long leave", () => {
-  const resume = <BackFromLeave section={"resume" as never} rest={[]} />;
+  const resume = <BackFromLeave rest={[]} />;
   it("default: no one listed", async () => {
     show(resume);
     await waitFor(() => expect(document.body.textContent)

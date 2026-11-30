@@ -8,14 +8,14 @@ import type { Area } from "../../nav/types";
  */
 export const AREAS: readonly Area[] = [
   { id: "payelements.list", section: "pay", group: "recurring",
-    label: { en: "Recurring and unit pay", ar: "الأجر الدوري وبالوحدة" },
+    label: { en: "Recurring pay", ar: "الأجر الدوري" },
     status: "live", archetype: "custom", roles: ["hr", "gm"], noIt: true,
     route: { section: "payelements", rest: [] },
     keywords: "pay elements recurring quarterly half yearly yearly " +
       "biennial unit rate per unit basic from gross air ticket travel " +
       "allowance formula earning" },
   { id: "payelements.contributions", section: "pay", group: "recurring",
-    label: { en: "Contributions by days worked",
+    label: { en: "Days-worked contributions",
       ar: "الاشتراكات حسب أيام العمل" },
     status: "live", archetype: "custom", roles: ["hr", "gm"], noIt: true,
     route: { section: "payelements", rest: ["contributions"] },
