@@ -9,7 +9,9 @@ import { OtherPage } from "./OtherPage";
 import { stateOf, waitingSeat } from "./model";
 import { useOther, type Other } from "./useOther";
 import { waitingFor } from "./work";
+import { buttonClass } from "../ui/Button";
 import b from "../ui/button.module.css";
+import { Empty } from "../ui/templates";
 import s from "./otherpay.module.css";
 
 /**
@@ -92,17 +94,19 @@ function List(p: { o: Other }) {
   const items = [...state.otherPay.items].reverse();
   const runs = bonusRunRows(state);
   return (
-    <Page title={say("list.title")}>
+    <Page title={say("list.title")} state={mine.size > 0
+      ? { word: say("list.state", { n: mine.size }), tone: "warning" }
+      : { word: say("list.clear") }}
+      actions={seat === "hr" ? (
+        <a className={buttonClass("primary")}
+          href={hrefOf("otherpay", "new")}>{say("act.new")}</a>) : undefined}>
       <p className={s.honest}>{say("list.honest")}</p>
-      {seat === "hr" && (
-        <p><a className={`${b.btn} ${b.primary}`}
-          href={hrefOf("otherpay", "new")}>{say("act.new")}</a></p>)}
       {runs.length > 0 && (
         <ul className={s.rows}>
           {runs.map((r) => <RunLine key={r.id} o={o} row={r} />)}
         </ul>)}
       {items.length === 0 && runs.length === 0
-        ? <p className={s.muted}>{say("list.none")}</p>
+        ? <Empty title={say("list.none")} />
         : items.length === 0 ? null : (
         <ul className={s.rows}>
           {items.map((x) => (

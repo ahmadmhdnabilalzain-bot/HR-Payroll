@@ -2,7 +2,7 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { itemHref } from "../item/href";
 import { Money } from "../ui/Money";
-import { PageFoot, PageHead, StatusPill } from "../ui/templates";
+import { Empty, PageFoot, PageHead, StatusPill } from "../ui/templates";
 import { useWorld } from "./actions";
 import { FINE_TEXT } from "./model";
 import { visibleCharges, visibleFines } from "./see";
@@ -27,6 +27,9 @@ export function Mine() {
   return (
     <div className={`${s.page} ${s.frame}`}>
       <PageHead title="My car and fines"
+        state={fines.length === 0 ? { word: "No fines" }
+          : { word: `${fines.length} ${fines.length === 1 ? "fine"
+            : "fines"}`, tone: "warning" }}
         lede={car === null ? "You do not hold a company car now."
           : "Your company car, its handover and the fines and charges " +
             "that fell while you held it."} />
@@ -39,7 +42,9 @@ export function Mine() {
         </section>)}
       <section className={s.form} aria-labelledby="mine-fines">
         <h2 id="mine-fines" className={s.sectionTitle}>My fines</h2>
-        {fines.length === 0 ? <p className={s.muted}>No traffic fines.</p> : (
+        {fines.length === 0 ? (
+          <Empty compact title="No traffic fines"
+            why="None fell while you held a company car." />) : (
           <ul className={s.mine}>
             {fines.map((f) => (
               <li key={f.id} className={s.mineRow}>
