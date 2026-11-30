@@ -8,6 +8,7 @@ import { dayCountText, dayVars, rangeText } from "../people/words";
 import b from "../ui/button.module.css";
 import { Icon } from "../ui/Icon";
 import { useToast } from "../ui/Toast";
+import { LeavePicker } from "../ux/flow/LeavePicker";
 import { typesFor } from "./eligibility";
 import { daysOf, needsProof, nextWeek, plusDays, problemOf, YEAR,
   yearsBetween } from "./draft";
@@ -178,6 +179,10 @@ export function RequestSheet(q: { open: boolean; onClose(): void;
               onChange={(e) => setEnd(e.target.value)} />
           </div>
         </div>
+        <LeavePicker start={start} end={end} onChange={(a, z) => {
+          setStart(a);
+          setEnd(z);
+        }} />
         <div id={ids.sum} className={s.summary} aria-live="polite"
           data-problem={problem !== null}>
           {problem === null ? (

@@ -20,7 +20,7 @@ const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 
 async function demoBoth(page: Page): Promise<void> {
   await go(page, "#/insights/import");
-  await expect(h1(page)).toHaveText("Import insights data");
+  await expect(h1(page)).toHaveText("Add data by file");
   await page.getByRole("button", { name: "Use demo data for Website" })
     .click();
   await page.getByRole("button", { name: /^Use demo data for Social/ })
@@ -217,3 +217,112 @@ test("seats, privacy, IT turned away, hide amounts", async ({ page }, info) => {
       .first()).toBeVisible();
   }
 });
+
+test("the hubs: connect, dashboards, disconnect, outside",
+  async ({ page }, info) => {
+    test.setTimeout(120_000);
+    await page.goto("/");
+    await go(page, "#/insights/social");
+    await expect(h1(page)).toHaveText("Social media insights");
+    const cards = page.getByRole("list", { name: "Platforms" })
+      .getByRole("listitem");
+    await expect(cards).toHaveCount(7);
+    await expect(page.getByText("Not connected")).toHaveCount(7);
+    await expect(page.getByRole("link", { name: /^Connect your account/ }))
+      .toHaveCount(7);
+    for (let i = 0; i < 7; i++) {
+      await expect(cards.nth(i).locator("a.primary, a[class*=primary]"))
+        .toHaveCount(1);
+    }
+
+    // Connect Instagram through the consent screen.
+    for (const name of ["Instagram", "LinkedIn"]) {
+      await go(page, "#/insights/social");
+      const lnk = page.getByRole("link",
+        { name: `Connect your account: ${name}` });
+      // Demo figures may already cover a later platform; the consent
+      // screen is still reached by its route.
+      if (await lnk.count() > 0) await lnk.click();
+      else await go(page, `#/insights/social/connect/${name.toLowerCase()}`);
+      await expect(h1(page)).toHaveText(`Connect ${name}`);
+      await expect(page.getByText("What we read")).toBeVisible();
+      await expect(page.getByText("What we never read")).toBeVisible();
+      await expect(page.getByText("Demo connection").first())
+        .toBeVisible();
+      await page.getByRole("button", { name: "Connect", exact: true })
+        .click();
+      await expect(h1(page)).toHaveText(name);
+    }
+
+    // Back on the hub: the main dashboard.
+    await go(page, "#/insights/social");
+    await expect(page.getByText("Most active platform").first())
+      .toBeVisible();
+    await expect(page.getByText("Most engaged platform").first())
+      .toBeVisible();
+    await expect(page.getByRole("region", { name: "Engagements by kind" })
+      .first()).toBeVisible();
+    await expect(page.getByText("Best-performing post").first())
+      .toBeVisible();
+    await expect(page.getByText("Best time to post").first())
+      .toBeVisible();
+    const reads = page.getByRole("region", { name: "In plain words" });
+    await expect(reads.first()).toBeVisible();
+    await reads.first().getByRole("button", { name: /worked out/ })
+      .first().click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await explain(page);
+
+    // Hide amounts masks the spend where it shows (desktop only).
+    if (info.project.name === "desktop") {
+      const main = page.locator("main");
+      if (/AED\s*\d/.test(await main.innerText())) {
+        await page.getByRole("button", { name: /Hide amounts/ }).click();
+        await expect(main).not.toContainText(/AED\s*\d/);
+        await page.getByRole("button", { name: /Show amounts/ }).click();
+      }
+    }
+
+    // Disconnect one platform, with its confirm.
+    await page.getByRole("button", { name: "Disconnect" }).first()
+      .click();
+    await page.getByRole("button", { name: "Confirm disconnect" })
+      .click();
+    await expect(page.getByRole("link",
+      { name: "Connect your account: Instagram" })).toBeVisible();
+
+    // The website module.
+    await go(page, "#/insights/website");
+    await expect(h1(page)).toHaveText("Website insights");
+    await expect(page.getByRole("link", { name: "Connect your website" }))
+      .toHaveCount(1);
+    await page.getByRole("link", { name: "Connect your website" })
+      .click();
+    await expect(h1(page)).toHaveText("Connect your website");
+    await page.getByRole("button", { name: "Connect", exact: true })
+      .click();
+    await expect(h1(page)).toHaveText("Website insights");
+    for (const n of ["Where visits came from", "Top pages",
+      "Applications", "In plain words"]) {
+      await expect(page.getByRole("region", { name: n }).first())
+        .toBeVisible();
+    }
+    await explain(page);
+
+    // The file link reaches the import page.
+    await page.getByRole("link", { name: "Add data by file" }).first()
+      .click();
+    await expect(h1(page)).toHaveText("Add data by file");
+
+    // Outside: the IT manager, and a Team manager without a grant.
+    await asRole(page, /^IT manager/);
+    await go(page, "#/insights/social");
+    await expect(page.getByText(/This page is (outside your view|for )/)
+      .first()).toBeVisible();
+    await asRole(page, /Team manager/);
+    await go(page, "#/insights/social");
+    await expect(page.getByText(/This page is (outside your view|for )/)
+      .first()).toBeVisible();
+  });

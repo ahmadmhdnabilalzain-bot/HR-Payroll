@@ -1,4 +1,4 @@
-import { words } from "./tenant";
+import { tenantConfig, words } from "./tenant";
 
 /**
  * The tenant words a screen says most often, as functions: short to
@@ -18,3 +18,22 @@ export const payrollBank = (): string => words().payrollBank;
 export const PayrollBank = (): string => words().ThePayrollBank;
 export const salaryFile = (): string => words().salaryFile;
 export const SalaryFile = (): string => words().SalaryFile;
+
+/**
+ * The authority a regulated client reports to. A bank or an insurer
+ * names the Central Bank; any other client sees the neutral word, so a
+ * company that is not a bank is never told to report to one.
+ */
+export const regulator = (): string =>
+  tenantConfig().sector.profile === "sme" ? "the regulator"
+    : "the Central Bank";
+export const Regulator = (): string => {
+  const r = regulator();
+  return r.charAt(0).toUpperCase() + r.slice(1);
+};
+
+/** The same word for a screen in `lang` (Arabic keeps its own words). */
+export const regulatorIn = (lang: "en" | "ar"): string =>
+  lang === "en" ? regulator()
+    : tenantConfig().sector.profile === "sme" ? "الجهة المنظِّمة"
+      : "المصرف المركزي";

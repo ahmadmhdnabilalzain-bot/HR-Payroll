@@ -173,8 +173,12 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "notes-unread": return { ...s,
       notesRead: s.notesRead.filter((x) => !a.ids.includes(x)) };
     default: {
-      const slice = registry().slices().reducers.get(a.type);
-      return slice === undefined ? s : slice.reduce(s, a);
+      const reg = registry();
+      const slice = reg.slices().reducers.get(a.type);
+      if (slice === undefined) return s;
+      // Cross-module steps (task 27): none unless a wiring module is in.
+      return reg.effectsFor(a.type).reduce((n, e) => e.run(s, n, a),
+        slice.reduce(s, a));
     }
   }
 }
@@ -212,14 +216,16 @@ export function DemoProvider(p: { source: DemoSource;
       p.source.at({}), reduce)), p.source));
   usePersistStory(state);
   mirrorTalent(state.talentOn);
-  const { newHires, decided, reqSteps, reqMade, salaryHolds, selPay } =
-    state;
+  const { newHires, decided, reqSteps, reqMade, salaryHolds, selPay,
+    resignations, resignMarks, resignChanges, newEndings } = state;
   const data = useMemo(() => withSplits(withHolds(withMe(
     withSessionPeople(p.source.at(state.ibans),
-      { newHires, decided, reqSteps, reqMade }),
+      { newHires, decided, reqSteps, reqMade, resignations, resignMarks,
+        resignChanges, newEndings }),
     state.meId, state.role === "manager"), { salaryHolds }), { selPay }),
   [p.source, state.ibans, state.meId, state.role, newHires, decided,
-    reqSteps, reqMade, salaryHolds, selPay]);
+    reqSteps, reqMade, salaryHolds, selPay, resignations, resignMarks,
+    resignChanges, newEndings]);
   const latest = useRef({ state, data });
   latest.current = { state, data };
   /** Every action that matters also adds one entry to the audit trail

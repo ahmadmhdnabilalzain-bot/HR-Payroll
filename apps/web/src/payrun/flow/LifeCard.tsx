@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { hrefOf } from "../../demo/route";
+import { itemHref } from "../../item/href";
 import { useRunDetail } from "../../demo/useRunDetail";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
@@ -62,9 +63,12 @@ export function LifeCard() {
   const refused = f.refused.at(-1);
   const open = rejectedOpen(f, others);
   const row = (key: string, st: "done" | "now" | "later", head: string,
-    body: string) => (
+    body: string, step?: string) => (
     <li key={key} className={s.lifeRow} data-state={st}>
       <strong>{head}</strong><span>{body}</span>
+      {step !== undefined && (
+        <a className={s.inlineLink} href={itemHref("run-step", step)}>
+          {say("link.item")}</a>)}
     </li>);
   return (
     <section className={s.block} aria-labelledby="life-title">
@@ -74,26 +78,26 @@ export function LifeCard() {
         {row("issued", f.file !== null ? "done" : "now", say("life.issued"),
           f.file === null ? say("life.notIssued")
             : say("life.issuedBy", { name: who(f.file.by),
-              when: when(f.file.on), file: f.file.name }))}
+              when: when(f.file.on), file: f.file.name }), "file")}
         {row("sub", f.submit !== null ? "done" : life === "issued"
           ? "now" : "later", say("life.submitted"), f.submit === null
           ? say("life.notYet") : say("life.submittedBy", {
             name: who(f.submit.by), when: when(f.submit.on),
-            via: say(`via.${f.submit.via}`) }))}
+            via: say(`via.${f.submit.via}`) }), "sent")}
         {row("res", f.result !== null ? "done" : life === "submitted"
           ? "now" : "later", say("life.result"), f.result === null
           ? say("life.notYet") : say("life.resultBy", { name:
             who(f.result.by), when: when(f.result.on), paid:
             f.result.lines.filter((l) => l.status === "paid").length,
           back: f.result.lines.filter((l) => l.status === "rejected")
-            .length }))}
+            .length }), "result")}
         {row("rec", reconciled ? "done" : "later", say("life.reconciled"),
           reconciled ? say("life.reconciledYes")
             : say("life.reconciledNo"))}
         {row("close", f.close !== null ? "done" : "later",
           say("life.closed"), f.close === null ? say("life.notYet")
             : say("life.closedBy", { name: who(f.close.by),
-              when: when(f.close.on) }))}
+              when: when(f.close.on) }), "close")}
       </ol>
       {reconciled === false && f.result !== null && (
         <a className={s.inlineLink} href={hrefOf("pay-run", "recon")}>

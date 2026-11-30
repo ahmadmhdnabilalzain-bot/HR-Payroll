@@ -29,9 +29,14 @@ export function resignAudit(a: ResignAction, s: DemoState, d: DemoData,
       `${r.name} sent a resignation. The last working day is ` +
       `${dayLong(a.draft.lastDay)}.`);
   }
+  if (a.type === "resign-change") return changeAudit(a, s, d, make, who);
   const target = a.type === "resign-mark" ? a.mark.target : a.target;
   const r = rowsOf(d, s).find((x) => x.id === target);
   if (r === undefined) return null;
+  if (a.type === "resign-change-undo") {
+    return make("people.resignation-notice-undone", "people", subject(r),
+      `${who} took back the agreed change to the notice of ${r.name}.`);
+  }
   if (a.type === "resign-unmark") {
     return make("people.resignation-step-undone", "people", subject(r),
       `${who} took back the last step on the resignation of ${r.name}.`);
@@ -49,4 +54,21 @@ export function resignAudit(a: ResignAction, s: DemoState, d: DemoData,
       : make("people.resignation-signed-off", "people", subject(r),
         `${who} signed off the resignation of ${r.name}.`);
   }
+}
+
+/** An agreed shorter notice or a new notice start, with who agreed. */
+function changeAudit(a: Extract<ResignAction, { type: "resign-change" }>,
+  s: DemoState, d: DemoData, make: Make, who: string):
+  AuditAddition | null {
+  const r = rowsOf(d, s).find((x) => x.id === a.change.target);
+  if (r === undefined) return null;
+  const nm = (id: string) => d.people.person(id)?.name.en ?? id;
+  const kind = a.change.kind === "shorter" ? "a shorter notice"
+    : "a new day for notice to start";
+  return make("people.resignation-notice-changed", "people",
+    { kind: "resignation", id: r.id, type: "resign",
+      label: `Resignation, ${r.name}`, personId: r.employeeId },
+    `${who} recorded ${kind} for ${r.name}: notice from ` +
+    `${dayLong(a.change.noticeFrom)}, last working day ` +
+    `${dayLong(a.change.lastDay)}. Agreed by ${nm(a.change.agreedBy)}.`);
 }

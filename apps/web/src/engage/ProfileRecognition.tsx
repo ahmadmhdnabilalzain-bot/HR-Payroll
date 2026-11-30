@@ -1,6 +1,8 @@
 import { hrefOf } from "../demo/route";
 import { formatDate } from "../i18n/format";
+import { Empty } from "../ui/templates";
 import { useEngage } from "./useEngage";
+import { quietKudos } from "../ux/people/model";
 import { receivedBy, visibleKudos } from "./wall";
 import s from "./engage.module.css";
 
@@ -13,12 +15,13 @@ const SHOWN = 5;
  */
 export function RecognitionSection(p: { personId: string }) {
   const { view, s: state, say, lang, nameOf } = useEngage();
-  const mine = receivedBy(visibleKudos(view.kudos, state, false), p.personId);
+  const mine = receivedBy(quietKudos(state.uxPeople, view.today,
+    visibleKudos(view.kudos, state, false)), p.personId);
   return (
     <section className={s.section} aria-labelledby="eg-prof"
       data-profile-recognition="">
       <h2 id="eg-prof" className={s.h2}>{say("pf.title")}</h2>
-      {mine.length === 0 ? <p className={s.muted}>{say("pf.none")}</p> : (
+      {mine.length === 0 ? <Empty compact title={say("pf.none")} /> : (
         <ul className={s.list} aria-label={say("pf.title")}>
           {mine.slice(0, SHOWN).map((k) => (
             <li key={k.id} className={s.kudo} data-static="">

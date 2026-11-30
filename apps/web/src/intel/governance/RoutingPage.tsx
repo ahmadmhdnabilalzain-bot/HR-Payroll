@@ -12,6 +12,7 @@ import { StatusPill } from "../../ui/templates";
 import { awayToday } from "../../okr/store";
 import { canAct, gate, viewerOf } from "./access";
 import { useGovDo } from "./actions";
+import { DelegateBoard } from "../../ux/people/DelegateBoard";
 import { Block, GovPage, NotOpen, SceneNote, Strip, govHref } from "./bits";
 import { routeRows, settingNow, type RouteRow } from "./model";
 import s from "./gov.module.css";
@@ -59,6 +60,7 @@ export function RoutingPage() {
             may={canAct(v, "routing")} />)}
         </ul>
       </Block>
+      <DelegateBoard />
       <SceneNote />
     </GovPage>
   );

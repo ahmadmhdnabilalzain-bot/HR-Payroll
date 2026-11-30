@@ -227,7 +227,9 @@ const ADDED = {
     "talentsw.setup", "assess.interviews", "assess.sets", "assess.results",
     "payprop.proposals", "payprop.table", "payprop.report",
     "succession.map", "succession.pools", "succession.report",
-    "verify.cases", "verify.settings"],
+    "verify.cases", "verify.settings",
+    // People care (empathetic mode, delegation board).
+    "uxpeople.care"],
   sections: [
     "parttime", "hirecost", "commissions", "regulated-roles", "labour",
     "ledger", "resign",
@@ -244,10 +246,11 @@ const ADDED = {
     "airticket", "calsync", "dayrules", "exppolicy", "partleave", "staffing",
     "purchase", "suspension", "intranet", "docgaps", "pterms", "dimport",
     "tempstaff", "talent-extras", "talent-assess", "talent-payprop",
-    "talent-succession", "talent-verify"],
+    "talent-succession", "talent-verify",
+    "uxpeople"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning", "learning", "suspension",
-    "tempsheet"],
+    "tempsheet", "run-step", "other-payment"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
     "warning", "learning", "suspension",
     "tempsheet"],
@@ -438,7 +441,11 @@ const ADDED = {
     "succ-do", "succ-undo", "verify-close", "verify-consent",
     "verify-decide", "verify-doc", "verify-open", "verify-result",
     "verify-retention", "verify-send", "verify-signoff", "verify-start",
-    "verify-type-add", "verify-type-on", "verify-undo"],
+    "verify-type-add", "verify-type-on", "verify-undo",
+    // UX residuals: shell modes, people ideas, flow samples, notice edits.
+    "ux-pill", "ux-delegate", "ux-undelegate", "ux-empathy-set",
+    "ux-care-add", "ux-care-undo", "flow-sample-load",
+    "flow-sample-remove", "resign-change", "resign-change-undo"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -494,8 +501,9 @@ const ADDED = {
     // The talent extras (24dm).
     "talentOn", "talentLog", "nextTalentEdit", "assessLog", "nextAssess",
     "nextPp", "nextSucc", "ppPools", "ppProposals", "ppTable", "succEvents",
-    "verifyLog", "verifyNext"],
-  slices: 89,
+    "verifyLog", "verifyNext",
+    "resignChanges", "uxPeople", "uxShell", "uxflow"],
+  slices: 92,
 };
 
 /**

@@ -4,6 +4,7 @@ import type { DemoData } from "../demo/data/types";
 import type { Role } from "../demo/state";
 import { formatDate, formatMoney } from "../i18n/format";
 import type { Lang } from "../i18n/types";
+import { requestBodyAr, requestNameAr } from "./letterAr";
 import type { PdfDoc, PdfSigner } from "./types";
 
 /**
@@ -43,7 +44,14 @@ export function letterDocPdf(data: DemoData, role: Role, d: LetterDoc,
   const pay = maySeePay(data, role, d.employeeId);
   const salary = !d.showsPay ? "" : pay ? formatMoney(r.monthlySalary, lang)
     : w.hidden;
-  const paragraphs = data.signing.paragraphs(d.body).map((para) =>
+  // Arabic: the catalogue template's own Arabic text, when the body is
+  // a catalogue template as shipped; an edited template stays as written.
+  const tpl = lang !== "ar" ? undefined : data.signing.templates
+    .find((x) => x.body === d.body);
+  const body = tpl === undefined ? d.body : requestBodyAr(tpl) ?? d.body;
+  const title = tpl === undefined ? d.name
+    : requestNameAr(tpl.id) ?? d.name;
+  const paragraphs = data.signing.paragraphs(body).map((para) =>
     para.map((seg) => seg.kind === "text" ? seg.text
       : seg.key === "salary" ? salary : values[seg.key]).join(""));
   const done = !d.draft && d.chain.length > 0 &&
@@ -56,7 +64,7 @@ export function letterDocPdf(data: DemoData, role: Role, d: LetterDoc,
     w.waiting} ${c.name}, ${c.title}.`);
   return {
     kind: "letter",
-    title: d.name,
+    title,
     ...(d.draft ? { subtitle: w.draft } : {}),
     ...(lang === "ar" ? { lang } : {}),
     ...(d.reference === undefined ? {}

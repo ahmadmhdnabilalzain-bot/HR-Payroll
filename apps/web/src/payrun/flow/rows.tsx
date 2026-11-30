@@ -1,5 +1,6 @@
 import { whyNotUndo } from "./chain";
 import type { ChainRow } from "./ChainList";
+import { itemHref } from "../../item/href";
 import { issued } from "./model";
 import type { RunFlowApi } from "./useRunFlow";
 import b from "../../ui/button.module.css";
@@ -26,7 +27,9 @@ export function financeRow(api: RunFlowApi, withActions: boolean)
   if (v.chain !== "hr-finance-gm") return null;
   const c = v.check;
   const common = { key: "finance", who: c === null ? who(v.holder)
-    : who(c.by), role: c === null ? role(v.holder) : role(c.by) };
+    : who(c.by), role: c === null ? role(v.holder) : role(c.by),
+  item: { href: itemHref("run-step", "finance"),
+    label: say("link.item") } };
   if (c === null) {
     return { ...common, label: say("row.waitFinance"),
       when: say("row.notYet"), state: "now" };
@@ -66,13 +69,16 @@ export function runRows(api: RunFlowApi): ChainRow[] {
   const final = v.signs[v.signs.length - 1] ?? null;
   const rows: ChainRow[] = [{ key: "prepared", label: say("row.prepared"),
     who: who(v.maker), role: role(v.maker), when: prepared === null ||
-      prepared === undefined ? "" : when(prepared.on), state: "done" }];
+      prepared === undefined ? "" : when(prepared.on), state: "done",
+    item: { href: itemHref("run-step", "prepared"),
+      label: say("link.item") } }];
   const f = financeRow(api, true);
   if (f !== null) rows.push(f);
   rows.push({ key: "final", label: final !== null
     ? say("row.signed") : say("row.waitFinal"), who: who(v.checker),
   role: role(v.checker), when: final !== null ? when(final.on)
     : say("row.notYet"), state: final !== null ? "done"
-    : v.financeWaiting ? "later" : "now" });
+    : v.financeWaiting ? "later" : "now",
+  item: { href: itemHref("run-step", "final"), label: say("link.item") } });
   return rows;
 }

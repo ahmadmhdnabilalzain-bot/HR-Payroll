@@ -27,6 +27,8 @@ test("salary certificate: employee asks, HR then the GM sign off",
     await expect(page.locator("main input[type=text], main textarea"))
       .toHaveCount(0);
     await page.getByLabel("What it is for").selectOption("Personal loan");
+    await page.getByLabel("I have read the letter as it will be sent")
+      .check();
     await page.getByRole("button", { name: "Send to Fatima Al Ketbi" })
       .click();
     await expect(page.getByText("Step 1 of 2").first()).toBeVisible();
