@@ -57,11 +57,20 @@ def manifest_tags():
     return tags
 
 
+def inventory_locations():
+    out = {}
+    for line in open(os.path.join(ROOT, "docs/verification/2026-11-29-feature-inventory.md"), encoding="utf-8"):
+        c = [x.strip() for x in line.split("|")]
+        if len(c) > 4 and re.match(r"^\d+\.\d+$", c[1]):
+            out[c[1]] = c[3]
+    return out
+
+
 def find_line(g, rx):
     import glob
     for path in sorted(glob.glob(os.path.join(ROOT, g))):
         for i, ln in enumerate(open(path, encoding="utf-8", errors="ignore"), 1):
-            if re.search(rx, ln):
+            if re.search(rx, ln) and not ln.lstrip().startswith(("import ", "from ")):
                 return f"{os.path.relpath(path, ROOT)}:{i}"
     return None
 
@@ -85,6 +94,16 @@ def check(rows):
         if "thing" not in r:
             bad.append((r["key"], "no thing label"))
     tags = manifest_tags()
+    inv = inventory_locations()
+    for r in rows:
+        if r["handover"] or not r["code"]:
+            continue
+        text = " ".join(inv.get(m, "") for k in R.MID.get(r["key"], []) for m in k.split("+"))
+        if not text.strip():
+            continue
+        dirs = {os.path.basename(os.path.dirname(c)) if "." in os.path.basename(c) else os.path.basename(c) for c in r["code"]}
+        if not any(d and d in text for d in dirs):
+            print("PATH CHECK: screen path not named by the inventory entry:", r["key"], sorted(dirs), "inventory:", text[:110])
     for r in rows:
         mids = R.MID.get(r["key"])
         if mids is None:
@@ -205,7 +224,7 @@ def evidence_map(rows, counts, found):
              "Both inventories are partial reads (tool extraction of public pages; help-centre article bodies and the logged-in products not read).",
              "No competitor price appears on the sheet (public figures conflict).",
              "Manifest review: all 262 entries of `docs/marketing/features-src/manifest.txt` were read. Where the specific mechanism is undocumented by a vendor it is a row; the rest are features both vendors document in kind (last line of the dropped list).",
-             "Words searched in the vendor evidence files for every row: " + ", ".join(k.strip() for k in open(os.path.join(SRC, "vendor-keywords.txt"), encoding="utf-8") if k.strip()) + ". Counts and snippets are in `vendor-search-results.md` (regenerate with `python3 -B docs/marketing/src/search_vendors.py`). Hits are named in the cells; no hit means Not documented.", "",
+             "Words searched in the vendor evidence files for the restored and added rows (the lead and older rows were read from the inventories row by row): " + ", ".join(k.strip() for k in open(os.path.join(SRC, "vendor-keywords.txt"), encoding="utf-8") if k.strip()) + ". Counts and snippets are in `vendor-search-results.md` (regenerate with `python3 -B docs/marketing/src/search_vendors.py`). Hits are named in the cells; no hit means Not documented.", "",
              f"Counts: {counts['total']} rows where MubinFlow differs in our favour = {counts['demo']} shown in the product demonstration + {counts['handover']} available at handover; {counts['behind']} rows where they are ahead. Their rows are whole modules or single features; ours are single mechanisms, so the counts are not a score.", "",
              "| # | Row | Our status | Bayzat | Keka | Inventory refs | Gap row | Manifest id (tag) | Screen paths | Server or engine paths | Tests found | Mechanism found at |",
              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
