@@ -2,6 +2,7 @@
  * greys; type sizes from tokens; every target at least 44 px. */
 .page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   max-inline-size: var(--container);
   margin-inline: auto;
@@ -151,6 +152,7 @@
 
 .body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
   max-inline-size: 760px;
   margin-inline: auto;

@@ -9,7 +9,8 @@
 
 .masked { color: var(--color-text-muted); }
 
-.page { display: grid; gap: 16px; }
+.page { display: grid;
+  grid-template-columns: minmax(0, 1fr); gap: 16px; }
 
 .table { width: 100%; border-collapse: collapse; }
 

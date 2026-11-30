@@ -1,6 +1,7 @@
 .page {
   --page-gap: var(--space-5);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--page-gap);
   max-inline-size: var(--container);
   margin-inline: auto;

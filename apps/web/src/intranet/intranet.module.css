@@ -1,6 +1,7 @@
 /* Intranet (COM-012): ink, paper and grey only. Type and space tokens. */
 .page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   padding-block-end: var(--space-6);
 }

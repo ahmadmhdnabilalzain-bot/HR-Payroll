@@ -59,6 +59,21 @@ button {
   cursor: pointer;
 }
 
+/* A checkbox or radio is never stretched to its column (a module's
+ * `.field input { inline-size: 100% }` reaches it): 44 px at most. */
+html input[type="checkbox"],
+html input[type="radio"] {
+  max-inline-size: 44px;
+}
+
+/* A field never makes its page wider than the screen: a select with a
+ * long option, or an input with a set width, shrinks to its column.
+ * Zero specificity, so a module may still set a narrower width. */
+:where(input, select, textarea) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
 /* No browser-blue link anywhere: a bare link is ink, underlined, and
  * stays ink visited and hovered. Zero specificity, so any class wins. */
 :where(a),
