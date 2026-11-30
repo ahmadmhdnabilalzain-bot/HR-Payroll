@@ -84,6 +84,7 @@ export const Wordmark: React.FC<{ end?: boolean; len: number; group?: string }> 
         <>
           <div style={{ position: "absolute", left: 60, right: 60, top: ly + 54, textAlign: "center", fontFamily: FONT, fontSize: tall ? 44 : 46, color: C.paper, letterSpacing: -0.5, lineHeight: 1.25, opacity: pr(t, 0.9, 0.7) }}>Everything in its place.{tall ? <br /> : " "}Everything in flow.</div>
           <div style={{ position: "absolute", left: 60, right: 60, top: ly + (tall ? 190 : 134), textAlign: "center", fontFamily: FONT, fontSize: tall ? 30 : 28, color: C.g5, opacity: pr(t, 1.6, 0.7) }}>HR, payroll and finance, designed for UAE businesses.</div>
+          <div style={{ position: "absolute", left: 60, right: 60, top: ly + (tall ? 300 : 230), textAlign: "center", fontFamily: FONT, fontSize: tall ? 40 : 36, fontWeight: 500, color: C.paper, opacity: pr(t, 2.4, 0.7), transform: `translateY(${(1 - pr(t, 2.4, 0.7, "soft")) * 14}px)` }}>Book a meeting with us.</div>
           {group ? <div style={{ position: "absolute", left: 60, right: 60, top: cy - w * 0.085 - (tall ? 150 : 120), textAlign: "center", fontFamily: FONT, fontSize: tall ? 40 : 36, letterSpacing: 4, textTransform: "uppercase", color: C.warm, fontWeight: 500, opacity: pr(t, 0.5, 0.6) }}>{group}</div> : null}
         </>
       ) : null}
