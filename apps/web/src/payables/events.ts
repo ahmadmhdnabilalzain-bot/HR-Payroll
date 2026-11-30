@@ -74,7 +74,8 @@ const cr = (account: string, amount: number): SuggestedLine =>
   ({ account, debit: LEDGER_ZERO, credit: lf(amount) });
 
 export function ledgerEvents(p: PayablesState,
-  cash: string = CASH_ACCOUNT): LedgerEvent[] {
+  cash: string = CASH_ACCOUNT,
+  extraRefs: Readonly<Record<string, string>> = {}): LedgerEvent[] {
   const w = world(p);
   const out: LedgerEvent[] = [];
   for (const b of w.bills) {
@@ -95,7 +96,7 @@ export function ledgerEvents(p: PayablesState,
         ...(vat > 0 ? [dr(INPUT_VAT_HELD, vat)] : []),
         cr(TRADE_PAYABLES, billTotal(b))] });
   }
-  const rec = reconcile(w);
+  const rec = reconcile(w, extraRefs);
   for (const bt of w.batches) {
     if (bt.state !== "paid" || bt.paidOn === null) continue;
     const total = batchTotal(w, bt);

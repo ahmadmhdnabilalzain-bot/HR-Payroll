@@ -17,6 +17,7 @@ import type { Mode } from "./accounts";
 import { claimsOf } from "./claims";
 import { supplierPostings } from "./supplier";
 import { gratuityPostingsOf } from "../gratacc/ledger";
+import { chequeRefs } from "../pro/money";
 import {
   buildLedger,
   postedSystemIds,
@@ -79,7 +80,7 @@ export function sourcesOf(d: DemoData, s: DemoState, x: ExtrasSource,
     rejected: BigInt(rejectedFils(s.runFlow)),
     others: [...otherPostings(s.otherPay),
       ...bulkExitPostings(s.bulkExit)],
-    supplier: supplierPostings(s.payables, modeOf()),
+    supplier: supplierPostings(s.payables, modeOf(), chequeRefs(s)),
     ...gratuityPostingsOf(d, s, run !== null &&
       s.decided[run] === "approve") };
 }

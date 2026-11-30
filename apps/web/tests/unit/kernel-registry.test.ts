@@ -183,7 +183,10 @@ const ADDED = {
     "dev-decline", "dev-reopen",
     // Project billing (slice e).
     "bill-log", "bill-unlog", "bill-sign", "bill-unsign", "bill-draft",
-    "bill-hand", "bill-withdraw"],
+    "bill-hand", "bill-withdraw",
+    "pro-fin-decide",
+    "pro-fin-undecide", "pro-handoff", "pro-pay", "pro-unpay",
+    "pro-unhandoff"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -201,7 +204,8 @@ const ADDED = {
     // Time extras.
     "compOff", "wfhAgent",
     "punchDevices", "devicePunches", "deviceSeq",
-    "billLogs", "billSigned", "billDrafts", "billSeq"],
+    "billLogs", "billSigned", "billDrafts", "billSeq",
+    "proFinance", "proHandoffs", "proPayments", "proRenewed"],
   slices: 26,
 };
 
