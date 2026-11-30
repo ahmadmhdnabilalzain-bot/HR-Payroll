@@ -91,7 +91,7 @@ describe("evaluating expressions", () => {
     { kind: "group", match: "ANY", items: [
       { kind: "list", field: "party", op: "in", values: ["supplier:s9"] },
       { kind: "list", field: "itemGroup", op: "notIn",
-        values: ["Scaffold tubes"] }] }] });
+        values: ["Steel fittings"] }] }] });
   const met = (f: ExprFacts) => expr !== null && nodeMet(expr, f);
 
   it("is met when every ALL item and one ANY item holds, ends inclusive",
@@ -105,7 +105,7 @@ describe("evaluating expressions", () => {
     () => {
       expect(met(facts({ amount: fils(5_000_001n) }))).toBe(false);
       expect(met(facts({ docDate: "2026-09-30" }))).toBe(false);
-      expect(met(facts({ lists: { itemGroup: ["Scaffold tubes"] } })))
+      expect(met(facts({ lists: { itemGroup: ["Steel fittings"] } })))
         .toBe(false);
       expect(met(facts({ docDate: null }))).toBe(false);
     });

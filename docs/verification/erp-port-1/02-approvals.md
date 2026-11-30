@@ -85,7 +85,7 @@ The hook, two small edits in existing files:
 and `requests.ts` (one import, and `const rich = await richSteps(...)` passed
 to `resolveChain`). Default OFF.
 
-Migration (new, needed): `packages/api/migrations/2097_approval_flow.sql`
+Migration (new, needed): `packages/api/migrations/2098_approval_flow.sql`
 creates `approval_flow_policy_versions` (insert-only, versioned; no row
 means off), `approval_flow_rule_sets` (insert-only per subject type) and
 `approval_delegations`, with RLS enabled, forced and a tenant policy, grants
@@ -127,7 +127,7 @@ At HEAD two migrations share the number 2094
 `migrate()` refuses with `MIGRATION_NUMBER` and every API test that opens a
 database fails. To run the API tests I moved one file aside for a few
 seconds and put it back; the tree is unchanged. One of the two needs
-renumbering (2097 is now taken by this item).
+renumbering (2098 is now taken by this item).
 
 ## Not done
 

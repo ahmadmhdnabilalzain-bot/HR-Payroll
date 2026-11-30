@@ -6734,3 +6734,16 @@ tests; e-invoicing readiness storage; server PRO share portal; API notice
 wording. Deduction cap stays asked for (conflicting texts); no figure
 moved. Details, decisions and open items:
 docs/verification/api-people-ledger-2026-11-30.md.
+
+### 24ey. Built: ERP port 1 (task 38, branch claude/build-erp-port-1)
+Ten items from the owner's earlier ERP ported as engines with adapters:
+import checks, richer approval chains (policy, off), Arabic amount words,
+analysis (group, pivot, chart) under the report builder, pay formulas with
+retro pay (policy, off), identity claims and SCIM helpers, duties-apart
+and access-review rules (read-only panel), staff loan schedule, fine
+deduction planning (cap unsourced), journal testing, signing seal, DNS
+guard for webhooks, job lease, chat rules, leave tiers, vacancy seats,
+phone-clock checks, generic device push parser. Headline figures
+unchanged; no compliance claim. import/erp deleted. Open: screens for most
+items, SAML/OIDC libraries (licences listed), a lease table. Details:
+docs/verification/erp-port-1-2026-11-30.md.
