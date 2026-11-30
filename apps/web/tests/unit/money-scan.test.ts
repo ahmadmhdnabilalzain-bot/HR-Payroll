@@ -39,4 +39,25 @@ describe("moneyScan", () => {
     expect(findMoney("Pay 5000 AED").length).toBeGreaterThan(0);
     expect(findMoney("Pay 5,000 AED \u2022").length).toBe(1);
   });
+
+  it("lets the named non-money wording through, and only that", () => {
+    // Hours against a budget, characters, rows, basis points, minutes.
+    expect(findMoney("Active 329.67 of 160 h, over budget")).toEqual([]);
+    expect(findMoney("A file over 1,000,000 characters is refused"))
+      .toEqual([]);
+    expect(findMoney("at most 5000 rows")).toEqual([]);
+    expect(findMoney("60 min at 12500 basis points")).toEqual([]);
+    expect(findMoney("5550000 basis-point minutes")).toEqual([]);
+    expect(findMoney("Overtime window 1020 to 1140: 60 min")).toEqual([]);
+    expect(findMoney("/feed/people?format=csv&limit=1000")).toEqual([]);
+    expect(findMoney("Under AED 10,000")).toEqual([]);
+    expect(findMoney("such as 250000 or 250000.50")).toEqual([]);
+    expect(findMoney("Example: social reach below 8,000")).toEqual([]);
+    // The same shapes with a figure of pay are still found.
+    expect(findMoney("Net 329.67 of salary").length).toBeGreaterThan(0);
+    expect(findMoney("Pay 12500 basis").length).toBeGreaterThan(0);
+    expect(findMoney("Salary AED 10,000 this month").length)
+      .toBeGreaterThan(0);
+    expect(findMoney("Bonus 250000 paid").length).toBeGreaterThan(0);
+  });
 });
