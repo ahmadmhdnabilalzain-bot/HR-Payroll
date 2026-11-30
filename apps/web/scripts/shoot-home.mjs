@@ -12,8 +12,9 @@ import { join } from "node:path";
 
 const argv = process.argv.slice(2);
 const out = argv.find((a) => !a.startsWith("--")) ?? "shots";
-const opt = (k, d) => (argv.find((a) => a.startsWith(`--${k}=`)) ?? `--${k}=${d}`)
-  .split("=")[1].split(",");
+const opt = (k, d) =>
+  (argv.find((a) => a.startsWith(`--${k}=`)) ?? `--${k}=${d}`)
+    .split("=")[1].split(",");
 const roles = opt("roles", "hr,gm,manager,employee,it,chairman");
 const themes = opt("themes", "light,dark");
 const views = opt("views", "home");
@@ -24,7 +25,9 @@ const SIZE = {
   phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2,
     isMobile: true, hasTouch: true },
 };
-const HASH = { home: "#/home", people: "#/people", decisions: "#/home/decisions" };
+const HASH = {
+  home: "#/home", people: "#/people", decisions: "#/home/decisions",
+};
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ args: ["--disable-dev-shm-usage"] });
 for (const size of sizes) {
@@ -44,7 +47,8 @@ for (const size of sizes) {
         await page.waitForTimeout(900);
         const file = join(out, `${view}-${role}-${size}-${theme}.png`);
         await page.screenshot({ path: file, fullPage: true });
-        const h = await page.evaluate(() => document.documentElement.scrollHeight);
+        const h = await page.evaluate(
+          () => document.documentElement.scrollHeight);
         console.log(file, h);
         await page.close();
       }

@@ -241,7 +241,7 @@ export const home = {
   srcIt: "access, connection and import logs",
   srcAudit: "the audit chain",
   digestTitle: "Today's digest",
-  digestIssued: "The salary file went to the bank",
+  digestIssued: "The pay instructions were issued",
   digestPaid: "Pay was marked paid",
   digestLeave: "{name}: leave starts",
   digestMyLeave: "Your leave starts",
