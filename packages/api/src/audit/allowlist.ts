@@ -7,6 +7,7 @@ import { EXPENSE_AUDIT_CHECKS } from "./allowlist-expenses";
 import { LEDGER_AUDIT_CHECKS } from "./allowlist-ledger";
 import { OTHER_PAY_AUDIT_CHECKS } from "./allowlist-other-pay";
 import { PAY_AUDIT_CHECKS } from "./allowlist-pay";
+import { FILE_LIFE_AUDIT_CHECKS } from "./allowlist-file-life";
 import { PAYMENT_AUDIT_CHECKS } from "./allowlist-payment";
 
 /**
@@ -84,6 +85,7 @@ const CHECKS: Record<string, Check> = {
   ...PAY_AUDIT_CHECKS,
   ...PAYMENT_AUDIT_CHECKS,
   ...OTHER_PAY_AUDIT_CHECKS,
+  ...FILE_LIFE_AUDIT_CHECKS,
 };
 
 export const AUDIT_KEYS = Object.keys(CHECKS);

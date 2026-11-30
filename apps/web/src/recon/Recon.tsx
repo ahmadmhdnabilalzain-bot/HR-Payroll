@@ -11,6 +11,7 @@ import { ExceptionPage } from "./ExceptionPage";
 import { Exceptions } from "./Exceptions";
 import { ReconDownloads } from "./ReconDownloads";
 import { LoadStep } from "./LoadStep";
+import { PayablesLink } from "./PayablesLink";
 import {
   CURRENT,
   maySee,
@@ -60,6 +61,7 @@ function Overview(p: { period: ReconPeriod }) {
       {p.period === CURRENT && <ReconLedger />}
       <LoadStep period={p.period} />
       <Exceptions period={p.period} />
+      <PayablesLink period={p.period} />
       <TwoColumn period={p.period} />
       <Rules period={p.period} />
       <PageFoot />

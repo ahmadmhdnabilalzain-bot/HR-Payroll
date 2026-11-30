@@ -19,6 +19,11 @@ import { ApiError } from "../http/errors";
 import { sealerFor } from "../people/employees";
 import { amountOpener, sealAmounts, type OpenAmounts }
   from "./deduction-seal";
+import {
+  originationKindOf,
+  queueOrigination,
+} from "../ledger/staff-origination";
+import { dubaiDate } from "../time/dubai";
 
 /**
  * The stored records a pay run computes from beyond salary, leave and
@@ -176,6 +181,15 @@ export async function createPayDeduction(ctx: ReqCtx<PayDeductionCreate>)
     action: "pay-deduction.created", entityType: "pay-deduction",
     entityId: id, data: { employeeId: body.employeeId, kind: body.kind,
       consentOnFile: body.consentOnFile } });
+  // A loan paid out or a charge booked debits what staff owe (the run
+  // credits it as it takes instalments); queued in this transaction.
+  const origin = originationKindOf(body.kind);
+  if (origin !== null) {
+    await queueOrigination(tx, ctx.deps, c, { kind: origin,
+      sourceType: "pay-deduction", sourceId: id,
+      amount: parseAed(body.amount), date: dubaiDate(new Date(at)),
+      by: ctx.user!.id }, at);
+  }
   return dedView(await loadDeduction(tx, c, id),
     await amountOpener(tx, ctx.deps, c));
 }

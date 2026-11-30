@@ -34,6 +34,9 @@ export const POSTING_TERMS = [
   // Other payments (LEDGER 24ba): owed in accrued expenses, or in
   // reimbursements payable; never salaries payable.
   "other.owed", "other.reimbursement",
+  // What a person owes the company, at origination (staff-origination).
+  "origination.loan", "origination.advance", "origination.fine",
+  "origination.cash",
 ] as const;
 export type PostingTerm = (typeof POSTING_TERMS)[number];
 
@@ -49,7 +52,7 @@ export const BILL_EVENTS = ["bill", "bill-credit-note"] as const;
 export const POSTING_EVENTS = [...PAY_EVENTS, ...BILL_EVENTS,
   "salary-file-release", "statement-match", "accrual-run",
   "accrual-adjustment", "payroll-accrual", "prepayment-release",
-  "expense-accrual"] as const;
+  "expense-accrual", "staff-origination"] as const;
 export type PostingEventType = (typeof POSTING_EVENTS)[number];
 
 export const isBillEvent = (e: PostingEventType): boolean =>
@@ -61,7 +64,8 @@ export const isBillEvent = (e: PostingEventType): boolean =>
  * pay (Appendix A names 2140 and 2130 as run totals). Nothing else.
  */
 export const OPEN_RUN_TOTAL_TERMS: readonly PostingTerm[] = [
-  "social.security", "release.cleared", "release.cash"];
+  "social.security", "release.cleared", "release.cash",
+  "origination.cash"];
 
 /** A term that carries no pay: the dry run does not class its account. */
 export const isPayTerm = (t: PostingTerm): boolean =>

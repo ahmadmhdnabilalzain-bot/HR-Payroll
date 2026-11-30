@@ -6,6 +6,7 @@ import { timeFlow } from "./conformance-time";
 import { base32Decode, totpCode } from "../../src/auth/totp";
 import { channelFlow } from "./api-flow-channels";
 import { documentFlow } from "./api-flow-documents";
+import { fileLifeFlow } from "./api-flow-file-life";
 import { expenseReports, expensesFlow } from "./conformance-expenses";
 import { hrFlow } from "./conformance-hr";
 import { monitorFlow } from "./conformance-monitor";
@@ -327,5 +328,6 @@ async function payroll(hit: Hitter, owner: string, owner2: string,
   await hit("putPaymentChannel", owner, c, {}, { id: "sandbox" });
   await hit("submitPayment", owner, c, { id }, {});
   await hit("getPayment", owner, c, { id });
+  await fileLifeFlow(hit, owner, owner2, c, id);
   return id;
 }
