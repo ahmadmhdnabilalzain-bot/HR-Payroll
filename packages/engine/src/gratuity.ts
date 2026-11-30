@@ -146,12 +146,18 @@ function notEligible(
   const min = p.minServiceYears.v;
   const reason = `not eligible: ${years} completed years is below ` +
     `the minimum of ${min} (Decree-Law 33 of 2021, Article 51)`;
+  // The end-date and 29 February conventions also decide where the
+  // one-year boundary falls, so the line names them.
+  const endDateRule = p.endDateInclusive.v
+    ? "last-day-counted" : "last-day-not-counted";
   t.add({
     id: "gratuity.total", label: "Gratuity (not eligible)",
     formula: "0 when completedYears < minServiceYears",
     inputs: { outcome: "not-eligible", reason,
-      completedYears: String(years), minServiceYears: String(min) },
-    result: "0", rules: [p.minServiceYears.rule],
+      completedYears: String(years), minServiceYears: String(min),
+      endDateRule, leapDayRule: p.leapDayAnniversary.v },
+    result: "0", rules: [p.minServiceYears.rule, p.endDateInclusive.rule,
+      p.leapDayAnniversary.rule],
   });
   return zeroResult(s, "not-eligible", reason);
 }
@@ -171,13 +177,31 @@ function expatResult(
     completedYears: s.completedYears, leftoverDays: s.leftoverDays };
 }
 
+/** selectPack, with a message that says what is not modelled. */
+function selectGratuityPack(
+  packs: readonly RulePack[],
+  lastWorkingDate: string,
+): RulePack {
+  try {
+    return selectPack(packs, lastWorkingDate);
+  } catch (e) {
+    if (!(e instanceof EngineError) || e.code !== "NO_PACK_FOR_DATE") throw e;
+    const first = packs.map((p) => p.effectiveFrom).sort()[0];
+    if (first === undefined || lastWorkingDate >= first) throw e;
+    throw new EngineError("NO_PACK_FOR_DATE",
+      `no rule pack is effective on ${lastWorkingDate}: leavers before ` +
+      `${first} are not modelled`,
+      { onDate: lastWorkingDate, earliest: first });
+  }
+}
+
 export function calculateGratuity(
   input: GratuityInput,
   packs: readonly RulePack[],
   overrides?: Record<string, ParamValue>,
 ): Traced<GratuityResult> {
   validateInput(input);
-  const pack = selectPack(packs, input.lastWorkingDate);
+  const pack = selectGratuityPack(packs, input.lastWorkingDate);
   if (input.workerClass === "gcc-national") {
     refuseGccNational(pack, overrides);
   }

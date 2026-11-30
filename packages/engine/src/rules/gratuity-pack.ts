@@ -33,7 +33,9 @@ const AE_GRATUITY_2022: RulePack = {
     // Article 51: the last basic wage.
     basicWageOnly: param(true, "official", LAW),
     // UAE nationals: pension legislation, not the Labour Law gratuity.
-    nationalsExcluded: param(true, "official", LAW),
+    // The u.ae end-of-service page states the rule (a government summary,
+    // not the legal text; see the note on UAE_GOV_EOSB).
+    nationalsExcluded: param(true, "official", "UAE_GOV_EOSB"),
     // ER 19(2): the cash equivalent of leave is paid on the basic salary.
     leavePayBase: param("basic", "official", "ER1_2022_ART19_2"),
     // The law counts "21 days' wage" and names no divisor: dividing by 30

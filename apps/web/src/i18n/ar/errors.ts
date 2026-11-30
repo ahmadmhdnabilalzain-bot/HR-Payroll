@@ -224,6 +224,8 @@ export const errors: ArOf<typeof en> = {
   TEMPLATE_NOT_PUBLISHED: "لا يوجد إصدار منشور لهذا القالب بعد.",
   FILE_TOO_LARGE: "حجم الملف أكبر من 10 ميغابايت.",
   FILE_TYPE_NOT_ALLOWED: "يمكن رفع ملفات PDF وPNG وJPEG فقط.",
+  FILE_REJECTED_SCAN: "تم رفض هذا الملف ولم يُحفظ.",
+  FILE_SCAN_UNAVAILABLE: "تعذّر فحص الملف. حاول مرة أخرى لاحقاً.",
   MALFORMED_PLACEHOLDER: "أحد الحقول في القالب مكتوب بشكل غير صحيح.",
   UNKNOWN_MERGE_FIELD: "يستخدم القالب حقلاً غير موجود.",
   MERGE_VALUE_MISSING: "بعض البيانات التي تحتاجها الرسالة ناقصة.",

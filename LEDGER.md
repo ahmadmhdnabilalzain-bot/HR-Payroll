@@ -6410,3 +6410,11 @@ Arabic parity. Computed: Oman, Bahrain (with fixed allowance). Not
 computed: Saudi, Kuwait, Qatar (reasons shown). Unconfirmed and unused: the
 0.1% late penalty, Qatar's start date, KD and QR conversions. Details:
 docs/verification/pension-gcc-2026-11-30.md.
+## 24dq. Built: hardening (task 37)
+Master key source with a TEST ONLY KMS adapter (not wired), upload scan hook
+with a TEST ONLY scanner (fails closed), ext_code 400 and migration 2094,
+inbound-email rate count surviving rollback, real-PG pool leak fixed and
+guarded, scheduler proof for throttle-purge, CI audit/CodeQL/code gate/browser
+smoke and the postgres image pinned by digest, engine hygiene notes, ops
+scripts (dry run by default). No certification or product claim. Details and
+the list of failures that predate it: docs/verification/hardening-2026-11-30.md.

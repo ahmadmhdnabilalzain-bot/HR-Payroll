@@ -239,6 +239,9 @@ export const errors = {
   TEMPLATE_NOT_PUBLISHED: "This template has no published version yet.",
   FILE_TOO_LARGE: "The file is larger than 10 MB.",
   FILE_TYPE_NOT_ALLOWED: "Only PDF, PNG and JPEG files can be uploaded.",
+  FILE_REJECTED_SCAN: "This file was refused and was not stored.",
+  FILE_SCAN_UNAVAILABLE: "The file could not be checked. Try again " +
+    "later.",
   MALFORMED_PLACEHOLDER: "A placeholder in the template is not written " +
     "correctly.",
   UNKNOWN_MERGE_FIELD: "The template uses a field that does not exist.",
