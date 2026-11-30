@@ -25,6 +25,7 @@ import { PageHead, type Crumb } from "./PageHead";
 import "./motion.module.css";
 import s from "./templates.module.css";
 import { safeAnimate } from "../safeAnimate";
+import { ScheduleLink } from "../../schedule/ScheduleLink";
 
 export type { Cell } from "../../lib/csv";
 
@@ -187,6 +188,7 @@ export function ReportPage(p: {
       <PageHead id={p.id ?? "report-title"} title={p.title}
         lede={p.period} meta={p.meta} crumbs={p.crumbs} actions={(
           <>{p.actions}
+            <ScheduleLink />
             <span className={s.reportActs}>
               <DownloadPdf doc={pdfDoc} menu={false}
                 filename={p.csvName.replace(/\.csv$/, ".pdf")} />
