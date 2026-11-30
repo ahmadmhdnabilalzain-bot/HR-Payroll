@@ -5796,6 +5796,7 @@ Arjun Menon
 Ask for reports
 Ask, search or run a command
 Audit trail
+BI feed
 Before: 24 manual steps for these six jobs. After: 5. The count is a demo assumption from a spreadsheet and messages process, not a measurement.
 Car Fuel Service and repair Tolls and parking Fines paid Fines open Total
 Company cars report
@@ -5836,6 +5837,7 @@ Pay equity
 People
 Rafiq Hossain
 Rashid Al Falasi
+Report builder
 Report templates
 Reports
 Reports to download
@@ -5844,6 +5846,7 @@ Setup
 Sign-off report
 Signed in as
 Skip to the page
+Statutory layouts
 Tell the driver 2 0
 The cars, the fines and what each car and each driver costs. A fine counts as a cost once the General manager has signed off the payment.
 Track registration, insurance and service dates 3 0
@@ -11290,6 +11293,7 @@ Ask for reports
 Ask, search or run a command
 Audit trail
 Ayesha Siddiqui
+BI feed
 Branch manager, Hamdan Al Dhaheri
 Branch manager, Mariam Al Suwaidi
 Compliance officer, Hessa Al Mheiri
@@ -11379,6 +11383,7 @@ Regime for banks: unconfirmed for this sector
 Relationship manager, Aisha Al Marri
 Relationship manager, Omar Farouk
 Relationship officer, Latifa Al Hammadi
+Report builder
 Report templates
 Reports
 Rules used and their sources
@@ -11398,6 +11403,7 @@ Skilled posts 25
 Skip to the page
 Someone leaves
 Staff data return: separate figures for UAE nationals and others, with key positions in detail (CBUAE C 6/2025, Art 3). -
+Statutory layouts
 Systems engineer, Emily Carter
 Target for banks to be confirmed with the client.
 The Emirati share against your target, the gap in posts and what one hire or one departure changes. It never suggests counting fewer people.
@@ -11484,6 +11490,7 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask for reports
 Ask, search or run a command
 Audit trail
+BI feed
 Comparison Raw gap Unexplained gap Explained Cost to close, a month
 Comparisons
 Comparisons shown
@@ -11521,6 +11528,7 @@ Pay equity
 Pay is basic pay as a share of the middle of the person's grade band, so a person on a higher grade is not compared with a lower one.
 People
 People analysed
+Report builder
 Report templates
 Reports
 Search people and actions
@@ -11529,6 +11537,7 @@ Shared drafts
 Sign-off report
 Signed in as
 Skip to the page
+Statutory layouts
 Tenure: 3 to 6 years
 Tenure: over 6 years
 Tenure: under 3 years
@@ -12125,6 +12134,7 @@ Aria noise-cancelling headset 4 0 3 Enough
 Ask for reports
 Ask, search or run a command
 Audit trail
+BI feed
 Before
 Before: 9 manual steps. After: 4. The system does 8 things for you; 1 automatic records so far in this session.
 By status
@@ -12187,6 +12197,7 @@ Ready to collect
 Ready to order
 Reminds the signer after their time is up
 Replace faulty equipment 0 0 0 0 none yet 3 working days
+Report builder
 Report templates
 Reports
 Request Requests Open Delivered Declined Turnaround Target
@@ -12199,6 +12210,7 @@ Sign-off report
 Signed in as
 Skip to the page
 Software or licence 1 1 0 0 none yet 4 working days
+Statutory layouts
 Stock
 Takes a replaced device back
 Takes stock off the shelf and raises a low-stock note
@@ -21036,6 +21048,7 @@ Ask for reports
 Ask, search or run a command
 Audit trail
 Aug 2026
+BI feed
 Copy link
 Department
 Download
@@ -21079,6 +21092,7 @@ Payroll history
 Payslips
 People
 Print
+Report builder
 Report templates
 Reports
 Search people and actions
@@ -21087,6 +21101,7 @@ Setup
 Sign-off report
 Signed in as
 Skip to the page
+Statutory layouts
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
@@ -21146,6 +21161,7 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask for reports
 Ask, search or run a command
 Audit trail
+BI feed
 Copy link
 Download
 Download PDF
@@ -21189,6 +21205,7 @@ Print
 Rafiq Hossain, annual leave 16 Nov 2026 to 20 Nov 2026 Leave Rafiq Hossain 27 Oct 2026, 10:05 Waiting for Arjun Menon – Waiting –
 Rashid Al Falasi, AED 1,180.00 Expense claim Rashid Al Falasi 27 Oct 2026, 10:50 Waiting for Khalid Al Nuaimi – Waiting –
 Read from the audit trail. The person who asks never decides their own item. Sign-offs here are internal decisions, not a decision by any authority.
+Report builder
 Report templates
 Reports
 Search people and actions
@@ -21196,6 +21213,7 @@ Setup
 Sign-off report
 Signed in as
 Skip to the page
+Statutory layouts
 Waiting for a decision
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -31007,9 +31025,11 @@ Ask for a report
 Ask for reports
 Ask, search or run a command
 Audit trail
+BI feed
 Bank reconciliation statement
 Board report
 Branch reports
+Build your own report from any data source, save it, share it and download it.
 Chart of accounts
 Cost and budget
 Cost by department
@@ -31054,6 +31074,7 @@ Journals
 KN
 Khalid Al Nuaimi
 Law watch
+Layouts you fill from your own records, named by what they show.
 Leave and absence
 Loans report
 MubinFlow demo: fictional data
@@ -31077,6 +31098,7 @@ Periods and close
 Posting matrix
 Process and rules
 Ready reports to open, with the view you saved.
+Report builder
 Report templates
 Reports
 Reports are found by matching your words to the list below. Nothing is written for you.
@@ -31089,6 +31111,7 @@ Show report
 Sign-off report
 Signed in as
 Skip to the page
+Statutory layouts
 The accounts the books use, payroll accounts marked.
 Trial balance
 Variance
@@ -31109,6 +31132,7 @@ What will November and December cost, against the plan?
 Where do approvals wait, by department and kind?
 Where does pay differ for people of the same grade, tenure and rating?
 Which approval steps are stalled, and who stands in?
+Which data a BI tool or spreadsheet can read, and how to connect, with a demo feed.
 Which department costs the most?
 Which documents can an investor or the board open, until when, and who has opened them?
 Which event posts to which accounts.
@@ -31158,6 +31182,7 @@ Workforce ESG report
 [title] All pages in Reports
 [title] All pages in Setup
 [title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Build your own report from any data source, save it, share it and download it.
 [title] Did the bank pay what the payroll said, and what is left to explain?
 [title] Display and language
 [title] Every account with its debits and credits, which balance.
@@ -31176,6 +31201,7 @@ Workforce ESG report
 [title] How many safety incidents were logged each month, and how serious were they?
 [title] How much gratuity is the company carrying, by department?
 [title] Is access, the connections and the audit chain in order?
+[title] Layouts you fill from your own records, named by what they show.
 [title] Messages
 [title] Notifications, 14 unread
 [title] Open another page
@@ -31200,6 +31226,7 @@ Workforce ESG report
 [title] Where do approvals wait, by department and kind?
 [title] Where does pay differ for people of the same grade, tenure and rating?
 [title] Which approval steps are stalled, and who stands in?
+[title] Which data a BI tool or spreadsheet can read, and how to connect, with a demo feed.
 [title] Which department costs the most?
 [title] Which documents can an investor or the board open, until when, and who has opened them?
 [title] Which event posts to which accounts.
@@ -31219,6 +31246,480 @@ budget for executive office
 headcount by department
 overtime this month
 variance for september
+العربية
+⌘K
+## #/reports/builder
+, General manager
+14
+2
+31
+31 rows
+4
+7
+Add a filter
+All pages
+All reports
+Analysis builder
+Annual leave balances
+Anomaly checks
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask for reports
+Ask, search or run a command
+Audit trail
+BI feed
+Basic salary
+Build your own report from a data source, then save, share and download it.
+Columns
+Data source
+Department
+Document expiries
+Down
+Download
+Download PDF
+Emiratisation optimiser
+Error-remedy record
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Filters
+Fleet report
+Fold the rail
+From: The staff list and the latest payslip of each person.
+Grade
+Gross pay
+Group by
+Headcount and cost by department
+Hide amounts
+Home
+How these rows are worked out
+IT requests report
+Inbox
+Inspection pack
+Joined on
+Joiners and leavers
+KN
+Khalid Al Nuaimi
+Leave taken and requested
+MubinFlow demo: fictional data
+Name
+Name of this view
+Nationality
+No filters: every row is used.
+No grouping (a plain list)
+No saved views yet. Save the report you built and it waits here.
+Operations
+Overtime
+Pay
+Pay equity
+Payroll lines, latest run
+People
+Report builder
+Report templates
+Reports
+Result
+Save as view
+Saved views
+Search people and actions
+Setup
+Show a totals row
+Sign-off report
+Signed in as
+Skip to the page
+Sort by
+Source order
+Staff number
+Staff number Name Department Grade Nationality Joined on
+Status
+Statutory layouts
+Up
+ZB-0001 Khalid Al Nuaimi Executive office 10 AE 2018-04-19
+ZB-0002 Sara Haddad Executive office 3 JO 2014-03-20
+ZB-0003 Mariam Al Suwaidi Retail and branches 7 AE 2016-01-02
+ZB-0004 Hamdan Al Dhaheri Retail and branches 7 AE 2017-02-06
+ZB-0005 Maria Santos Retail and branches 3 PH 2017-12-16
+ZB-0006 Noora Al Shamsi Retail and branches 3 AE 2014-04-22
+ZB-0007 Ayesha Siddiqui Retail and branches 2 PK 2025-10-08
+ZB-0008 Saeed Al Mazrouei Retail and branches 2 AE 2017-04-19
+ZB-0009 Kavya Iyer Retail and branches 1 IN 2026-10-05
+ZB-0010 Moza Al Kaabi Retail and branches 1 AE 2016-10-21
+ZB-0011 Rashid Al Falasi Corporate banking 9 AE 2025-09-18
+ZB-0012 Omar Farouk Corporate banking 7 EG 2012-12-06
+ZB-0013 Aisha Al Marri Corporate banking 7 AE 2023-04-14
+ZB-0014 James Whitfield Corporate banking 7 GB 2019-03-10
+ZB-0015 Latifa Al Hammadi Corporate banking 5 AE 2020-06-15
+ZB-0016 Arjun Menon Operations 7 IN 2022-07-19
+ZB-0017 Jose Reyes Operations 3 PH 2017-01-06
+ZB-0018 Rafiq Hossain Operations 3 BD 2025-12-05
+ZB-0019 Shamma Al Zaabi Operations 3 AE 2018-08-09
+ZB-0020 Nimal Perera Operations 1 LK 2024-01-28
+ZB-0021 Lina Khoury Credit and risk 8 LB 2024-03-17
+ZB-0022 Majid Al Ketbi Credit and risk 5 AE 2012-11-25
+ZB-0023 Priya Nair Credit and risk 5 IN 2023-01-27
+ZB-0024 Hessa Al Mheiri Compliance 6 AE 2018-06-01
+ZB-0025 Youssef Adel Compliance 5 EG 2023-11-16
+ZB-0026 Karim Saade Finance 8 LB 2013-06-28
+ZB-0027 Juma Al Zaabi Finance 4 AE 2015-04-20
+ZB-0028 Fatima Al Ketbi Human resources 8 AE 2014-08-27
+ZB-0029 Grace Wanjiru Human resources 4 KE 2019-02-18
+ZB-0030 Vikram Rao Information technology 8 IN 2014-03-09
+ZB-0031 Emily Carter Information technology 5 GB 2024-05-02
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Build the report
+[aria-label] Data source
+[aria-label] Display and language
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] Move Department down
+[aria-label] Move Department up
+[aria-label] Move Grade down
+[aria-label] Move Grade up
+[aria-label] Move Joined on down
+[aria-label] Move Joined on up
+[aria-label] Move Name down
+[aria-label] Move Name up
+[aria-label] Move Nationality down
+[aria-label] Move Nationality up
+[aria-label] Move Staff number down
+[aria-label] Move Staff number up
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Print or share
+[aria-label] Report result
+[aria-label] Result
+[aria-label] Saved views
+[aria-label] Sections
+[aria-label] Show Basic salary
+[aria-label] Show Department
+[aria-label] Show Grade
+[aria-label] Show Gross pay
+[aria-label] Show Joined on
+[aria-label] Show Name
+[aria-label] Show Nationality
+[aria-label] Show Staff number
+[aria-label] Show Status
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Print or share
+[title] Search people and actions
+العربية
+⌘K
+## #/reports/feed
+"https://<your-host>/v1/bi/feed/people?format=csv&limit=1000"
+, General manager
+-H "X-Company-Id: <company-id>"
+14
+2
+31
+31 rows in the dataset
+4
+7
+A column that holds one person's pay is never in a feed, unless the token was made by HR or the General manager and carries the separate pay scope.
+Add token
+All pages
+All reports
+Analysis builder
+Annual leave balances
+Annual leave balances leave-balances Employee, Department, Accrued days, Taken days, Waiting days, Days left -
+Anomaly checks
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask for reports
+Ask, search or run a command
+Audit trail
+BI feed
+CSV
+Client name
+Dataset Id in the address Columns in a feed Pay columns left out
+Dataset to preview
+Datasets this token may read
+Datasets you may read
+Demo feed
+Document expiries
+Document expiries document-expiries Holder, Department, Document, Expires on, Days left, Bucket -
+Download CSV
+Download JSON
+Each token has its own limit of requests a minute; a page holds at most 5000 rows and you ask for the next with the cursor.
+Emiratisation optimiser
+Error-remedy record
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fleet report
+Fold the rail
+For example, a BI workspace or a spreadsheet.
+Headcount and cost by department
+Headcount and cost by department department-cost Department, People, Gross cost -
+Hide amounts
+Home
+How the feed works
+How the row count and masking work
+IT requests report
+Inbox
+Inspection pack
+It is read only: a client can read, never change.
+JSON
+Joiners and leavers
+Joiners and leavers headcount-movements Employee, Department, Movement, Date, Grade -
+KN
+Khalid Al Nuaimi
+Leave taken and requested
+Leave taken and requested leave Employee, Department, Leave type, From, To, Days, Status -
+Let a BI tool or a spreadsheet read your data, read only, with a token of its own.
+Link to BI tools
+MubinFlow demo: fictional data
+Name the client and tick at least one dataset.
+No token yet. Add one for each client.
+No vendor connector is claimed: any tool that reads CSV or JSON over HTTPS with a bearer header can use it.
+One token per client, and each token lists the datasets it may read. Any other dataset is refused.
+Operations
+Overtime
+Overtime overtime Employee, Department, Working days, Days present, Overtime hours, Night overtime hours, Late arrivals Overtime claimed
+Pay
+Pay columns are not in the feed: Basic salary, Gross pay.
+Pay equity
+Payroll lines, latest run
+Payroll lines, latest run payroll-lines Employee, Department, Pay month, Held from the file Basic salary, Housing, Transport, Overtime, Other earnings, Gross pay, Deductions, Net pay
+People
+People people Staff number, Name, Department, Grade, Nationality, Joined on, Status Basic salary, Gross pay
+Read it from a tool
+Replace the host, the company id and the token with your own.
+Report builder
+Report templates
+Reports
+Search people and actions
+Setup
+Sign-off report
+Signed in as
+Skip to the page
+Statutory layouts
+Text that a spreadsheet would read as a formula is written with a leading apostrophe, so it stays text.
+The IT seat never reads pay, and its tokens are refused.
+Tokens
+What the endpoint would return for your seat, from the demo's own data. The first 8 rows are shown.
+ZB-0004,Hamdan Al Dhaheri,Retail and branches,7,AE,2017-02-06,active
+ZB-0007,Ayesha Siddiqui,Retail and branches,2,PK,2025-10-08,active
+ZB-0013,Aisha Al Marri,Corporate banking,7,AE,2023-04-14,active
+ZB-0016,Arjun Menon,Operations,7,IN,2022-07-19,active
+ZB-0024,Hessa Al Mheiri,Compliance,6,AE,2018-06-01,active
+ZB-0028,Fatima Al Ketbi,Human resources,8,AE,2014-08-27,active
+ZB-0029,Grace Wanjiru,Human resources,4,KE,2019-02-18,active
+ZB-0031,Emily Carter,Information technology,5,GB,2024-05-02,active
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Allow Annual leave balances
+[aria-label] Allow Document expiries
+[aria-label] Allow Headcount and cost by department
+[aria-label] Allow Joiners and leavers
+[aria-label] Allow Leave taken and requested
+[aria-label] Allow Overtime
+[aria-label] Allow Payroll lines, latest run
+[aria-label] Allow People
+[aria-label] CSV preview
+[aria-label] Datasets you may read
+[aria-label] Demo feed
+[aria-label] Display and language
+[aria-label] Format
+[aria-label] Hide amounts
+[aria-label] How the feed works
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Tokens
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+curl -H "Authorization: Bearer <token>"
+number,name,department,grade,nationality,joined,status
+العربية
+⌘K
+## #/reports/statutory
+, General manager
+14
+2
+31
+4
+7
+All pages
+All reports
+Analysis builder
+Anomaly checks
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+As at 2026-10-27
+Ask for reports
+Ask, search or run a command
+Audit trail
+BI feed
+Documents expiring in the next 90 days
+Download
+Download PDF
+Emirati and non-Emirati headcount table
+Emiratisation optimiser
+Employee register
+Employee register with nationality, job and joining date
+End-of-service settlement register
+Error-remedy record
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fleet report
+Fold the rail
+Headcount by nationality and department
+Hide amounts
+Home
+IT requests report
+Inbox
+Inspection pack
+Joiners and leavers in a period
+KN
+Khalid Al Nuaimi
+Leave balances and liability register
+Monthly salary payments by bank
+MubinFlow demo: fictional data
+One row per person: number, name, nationality, department, grade, joining date.
+Operations
+Pay
+Pay equity
+People
+Prepared by
+Prepared from your records. Check the layout against the form your authority issues before you submit anything. This layout is not issued, endorsed or accepted by any authority.
+Preview: 31 rows
+Report builder
+Report templates
+Reports
+Reviewed by
+Save as a report view
+Search people and actions
+Setup
+Sign-off report
+Signed in as
+Skip to the page
+Staff number Name Nationality Department Grade Joined on
+Statutory layouts
+Tables filled from your own records and named by what they show. Pick one, set the period, then download it.
+The staff list has no job title: department and grade are shown in its place.
+What is missing
+Why these rows
+ZB-0001 Khalid Al Nuaimi AE Executive office 10 2018-04-19
+ZB-0002 Sara Haddad JO Executive office 3 2014-03-20
+ZB-0003 Mariam Al Suwaidi AE Retail and branches 7 2016-01-02
+ZB-0004 Hamdan Al Dhaheri AE Retail and branches 7 2017-02-06
+ZB-0005 Maria Santos PH Retail and branches 3 2017-12-16
+ZB-0006 Noora Al Shamsi AE Retail and branches 3 2014-04-22
+ZB-0007 Ayesha Siddiqui PK Retail and branches 2 2025-10-08
+ZB-0008 Saeed Al Mazrouei AE Retail and branches 2 2017-04-19
+ZB-0009 Kavya Iyer IN Retail and branches 1 2026-10-05
+ZB-0010 Moza Al Kaabi AE Retail and branches 1 2016-10-21
+ZB-0011 Rashid Al Falasi AE Corporate banking 9 2025-09-18
+ZB-0012 Omar Farouk EG Corporate banking 7 2012-12-06
+ZB-0013 Aisha Al Marri AE Corporate banking 7 2023-04-14
+ZB-0014 James Whitfield GB Corporate banking 7 2019-03-10
+ZB-0015 Latifa Al Hammadi AE Corporate banking 5 2020-06-15
+ZB-0016 Arjun Menon IN Operations 7 2022-07-19
+ZB-0017 Jose Reyes PH Operations 3 2017-01-06
+ZB-0018 Rafiq Hossain BD Operations 3 2025-12-05
+ZB-0019 Shamma Al Zaabi AE Operations 3 2018-08-09
+ZB-0020 Nimal Perera LK Operations 1 2024-01-28
+ZB-0021 Lina Khoury LB Credit and risk 8 2024-03-17
+ZB-0022 Majid Al Ketbi AE Credit and risk 5 2012-11-25
+ZB-0023 Priya Nair IN Credit and risk 5 2023-01-27
+ZB-0024 Hessa Al Mheiri AE Compliance 6 2018-06-01
+ZB-0025 Youssef Adel EG Compliance 5 2023-11-16
+ZB-0026 Karim Saade LB Finance 8 2013-06-28
+ZB-0027 Juma Al Zaabi AE Finance 4 2015-04-20
+ZB-0028 Fatima Al Ketbi AE Human resources 8 2014-08-27
+ZB-0029 Grace Wanjiru KE Human resources 4 2019-02-18
+ZB-0030 Vikram Rao IN Information technology 8 2014-03-09
+ZB-0031 Emily Carter GB Information technology 5 2024-05-02
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Layouts
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Print or share
+[aria-label] Sections
+[aria-label] Why these rows
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Print or share
+[title] Search people and actions
 العربية
 ⌘K
 ## #/reports/anomalies
@@ -31263,6 +31764,7 @@ Ask, search or run a command
 Asked to change bank details on 26 Oct 2026.
 Audit trail
 Ayesha Siddiqui
+BI feed
 Bank details changed
 Bank details changed Were someone's bank details changed or asked for recently? In the last 30 days 1
 Big net pay change
@@ -31309,6 +31811,7 @@ Pay equity
 People
 Person
 Priya Nair
+Report builder
 Report templates
 Reports
 Reviewed
@@ -31320,6 +31823,7 @@ Sign-off report
 Signed in as
 Skip to the page
 Status
+Statutory layouts
 The rules, with their sample thresholds
 These are plain rules with sample thresholds, run on the same figures as the pay run. They do not learn and do not predict; each one is a question for a person. Marking a finding reviewed or expected is a note in the audit trail, not a change to pay.
 To check
@@ -31393,6 +31897,7 @@ Ask for reports
 Ask, search or run a command
 Audit trail
 Aug 2026
+BI feed
 Compliance
 Corporate banking
 Cost centre
@@ -31434,6 +31939,7 @@ Pay equity
 Payroll summary
 People
 Ready reports. Pick a template, set what you want to see, and open it, or save the view to come back to.
+Report builder
 Report templates
 Reports
 Retail and branches
@@ -31445,6 +31951,7 @@ Setup
 Sign-off report
 Signed in as
 Skip to the page
+Statutory layouts
 Variance
 What does this month's run come to, against last month?
 What is owed for unused leave days?
@@ -32134,6 +32641,7 @@ Auditor's view
 Aug 2026
 Ayesha Siddiqui
 Ayesha Siddiqui's loan instalment is AED 6,000.00, but only AED 4,950.00 can be deducted this month. Deductions are kept to half of the wage. The remaining AED 1,050.00 moves to next month.
+BI feed
 Bank account number has a typo
 Bank details missing
 Chain checked: all 58 entries fit. 17 of them are from Oct 2026.
@@ -32230,6 +32738,7 @@ Priya Nair
 Priya Nair has no bank account number on file, so the October pay of AED 25,300.00 is held out of the salary file.
 Rafiq Hossain
 Rashid Al Falasi
+Report builder
 Report templates
 Reports
 Residence visa expires soon
@@ -32251,6 +32760,7 @@ Signed off by Rashid Al Falasi, 16 Oct 2026, 09:40
 Skip to the page
 Staff handbook
 Status
+Statutory layouts
 Stops pay. Open: fix before the run is signed off
 This pack is evidence your company can hand to an inspector. It is not a filing with any authority, and nothing in it has been sent to one.
 Version 1.4, from 1 Jul 2026
@@ -32378,6 +32888,7 @@ Ask the employee for a bank letter and correct the IBAN before the file is sent.
 Ask, search or run a command
 Audit trail
 Ayesha Siddiqui, October 2026. Ayesha Siddiqui's loan instalment is AED 6,000.00, but only AED 4,950.00 can be deducted this month. Deductions are kept to half of the wage. The remaining AED 1,050.00 moves to next month.
+BI feed
 Back pay on the basic salary is added to the October run.
 Confirm the overtime was agreed and recorded.
 Corrections
@@ -32425,6 +32936,7 @@ Pays in
 People
 Priya Nair, October 2026. Priya Nair has no bank account number on file, so the October pay of AED 25,300.00 is held out of the salary file.
 Rafiq Hossain, September 2026. Three hours of overtime on 17 September were signed off but not paid.
+Report builder
 Report templates
 Reports
 Search
@@ -32434,6 +32946,7 @@ Sign-off report
 Signed in as
 Skip to the page
 Start the renewal with the PRO now, before the expiry date.
+Statutory layouts
 The fix
 The month is worked out again with the record put right; the difference is added to a later run.
 The salary file check, by the system, 27 Oct 2026
@@ -33026,9 +33539,11 @@ Ask for a report
 Ask for reports
 Ask, search or run a command
 Audit trail
+BI feed
 Bank reconciliation statement
 Board report
 Branch reports
+Build your own report from any data source, save it, share it and download it.
 Chart of accounts
 Cost and budget
 Cost by department
@@ -33074,6 +33589,7 @@ Journals
 KN
 Khalid Al Nuaimi
 Law watch
+Layouts you fill from your own records, named by what they show.
 Leave and absence
 Loans report
 MubinFlow demo: fictional data
@@ -33097,6 +33613,7 @@ Periods and close
 Posting matrix
 Process and rules
 Ready reports to open, with the view you saved.
+Report builder
 Report templates
 Reports
 Reports are found by matching your words to the list below. Nothing is written for you.
@@ -33108,6 +33625,7 @@ Show report
 Sign-off report
 Signed in as
 Skip to the page
+Statutory layouts
 The accounts the books use, payroll accounts marked.
 Trial balance
 Variance
@@ -33128,6 +33646,7 @@ What will November and December cost, against the plan?
 Where do approvals wait, by department and kind?
 Where does pay differ for people of the same grade, tenure and rating?
 Which approval steps are stalled, and who stands in?
+Which data a BI tool or spreadsheet can read, and how to connect, with a demo feed.
 Which department costs the most?
 Which documents can an investor or the board open, until when, and who has opened them?
 Which event posts to which accounts.
@@ -33177,6 +33696,7 @@ Workforce ESG report
 [title] All pages in Reports
 [title] All pages in Setup
 [title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Build your own report from any data source, save it, share it and download it.
 [title] Did the bank pay what the payroll said, and what is left to explain?
 [title] Display and language
 [title] Every account with its debits and credits, which balance.
@@ -33195,6 +33715,7 @@ Workforce ESG report
 [title] How many safety incidents were logged each month, and how serious were they?
 [title] How much gratuity is the company carrying, by department?
 [title] Is access, the connections and the audit chain in order?
+[title] Layouts you fill from your own records, named by what they show.
 [title] Messages
 [title] Notifications, 14 unread
 [title] Open another page
@@ -33219,6 +33740,7 @@ Workforce ESG report
 [title] Where do approvals wait, by department and kind?
 [title] Where does pay differ for people of the same grade, tenure and rating?
 [title] Which approval steps are stalled, and who stands in?
+[title] Which data a BI tool or spreadsheet can read, and how to connect, with a demo feed.
 [title] Which department costs the most?
 [title] Which documents can an investor or the board open, until when, and who has opened them?
 [title] Which event posts to which accounts.
@@ -34454,6 +34976,7 @@ Area
 Ask for reports
 Ask, search or run a command
 Audit trail
+BI feed
 Check the chain
 Download
 Download PDF
@@ -34543,6 +35066,7 @@ Rashid Al Falasi signed off Aisha Al Marri's claim of AED 425.00
 Rashid Al Falasi signed off James Whitfield's annual leave 6 Apr 2026 to 10 Apr 2026
 Rashid Al Falasi submitted an expense claim of AED 1,180.00
 Rashid Al Falasi, Head of corporate banking
+Report builder
 Report templates
 Reports
 Resignation recorded
@@ -34569,6 +35093,7 @@ Setup
 Sign-off report
 Signed in as
 Skip to the page
+Statutory layouts
 System
 Time off
 Two-step sign-in required

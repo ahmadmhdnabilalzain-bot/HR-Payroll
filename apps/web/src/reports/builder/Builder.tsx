@@ -383,15 +383,13 @@ function Inner(p: {
         <p className={s.source}>{w("fromLine",
           { source: ds.source[lang] })}</p>
       </section>
-      <section className={s.panel} aria-label={w("viewsHead")}>
-        <ViewsPanel def={def} dataset={ds}
-          onLoad={(d) => {
-            const next = datasetById(d.dataset);
-            if (next === undefined) return;
-            p.pick(d.dataset);
-            p.setDef(d);
-          }} />
-      </section>
+      <ViewsPanel def={def} dataset={ds}
+        onLoad={(d) => {
+          const next = datasetById(d.dataset);
+          if (next === undefined) return;
+          p.pick(d.dataset);
+          p.setDef(d);
+        }} />
     </div>
   );
 }

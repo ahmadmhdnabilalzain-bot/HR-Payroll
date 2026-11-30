@@ -6069,3 +6069,12 @@ days, with several accounts).
   erp-digest-purchase-inventory.md, erp-digest-finance-wiring.md. Build
   sessions use them as reference, never as a spec: the contract (section 6)
   and the owner rulings win where they differ.
+
+## 24dn. Built: report builder, BI feed, statutory layouts (task 23)
+Branch claude/build-reports-builder. REP-018, REP-020, REP-021 built and
+ON in the master (ruling 24dm): `#/reports/builder`, `#/reports/feed`,
+`#/reports/statutory`. Dataset registry is an array other folders extend with
+`report-datasets.ts`; masking holds per seat (IT sees no pay, Hide amounts
+masks screens, CSV, Excel, PDF and feeds). Goldens: lines added only,
+headline figures unchanged. Details and the list of registrations to remove:
+docs/verification/reports-builder-2026-11-30.md.
