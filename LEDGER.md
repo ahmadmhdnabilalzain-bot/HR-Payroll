@@ -5927,3 +5927,16 @@ days, with several accounts).
   shader-skills, 3dviz-pro-max, open-3d-skills (plugins); marketplace
   mcp-for-blender added. The setup script is .claude-setup/claude-setup.sh
   (packs: core, coding, security, design, motion, 3d, media, tools...).
+
+### 24dt. Built: time extras (30 Nov 2026)
+Branch claude/build-time-extras. Detail: docs/verification/
+time-extras-2026-11-30.md. Built: (1) comp-off ledger and Bradford score;
+(2) shift rotation templates and shift change requests with sign-off;
+(3) work-from-home agent page and Demo agent (consent, indicator, pause,
+retention, evidence per day); (4) attendance device registry, punch import,
+match page and three fictional adapters plus a Demo device, with the
+contract and API import, list, match and decline routes; (5) project and
+timesheet billing with draft handoff records only. Limits: the API match
+sets the person but writes no attendance row (the attendance source column
+allows only self and hr); device pages are for IT and by link or the HR
+bell row, so the golden walk is unchanged; no real vendor is claimed.
