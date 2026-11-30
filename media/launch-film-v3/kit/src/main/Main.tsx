@@ -60,7 +60,7 @@ export const beatEl = (b: Beat, v: Vo): React.ReactNode => {
     case 23: return <Card3D src="v-payrun-sent-s2" region={[355, 306, 590, 200]} kicker="The salary file" lines={["Sent over the", "bank’s channel."]} sub="Where the bank’s channel is connected." wideW={900} />;
     case 25: return <Breakdown len={L} />;
     case 26: return <Card3D src="v-explain-gratuity-s4" region={[846, 762, 574, 120]} kicker="Every figure" lines={["Shows its working."]} sub="The rule, what went in, and where the rule comes from." wideW={900} />;
-    case 28: return <Books len={L} />;
+    case 28: return <Card3D src="L10-journal-pr" region={[240, 160, 600, 300]} kicker="Payroll, signed off" lines={["Your books", "follow."]} sub="Posted by itself, the moment it is signed off." wideW={900} />;
     case 29: return <Chain len={L * FPS} frames={F3.c} />;
     case 31: return <Phone len={L} />;
     case 32: return <Seq3D file="d.mp4" frames={F3.d} len={L * FPS} tallZoom={1.76} />;

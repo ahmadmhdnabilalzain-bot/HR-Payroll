@@ -108,15 +108,15 @@ interface, in the spatial style of section 4.2; never a full page).
 | 25 | 2:21 | 8 s | DM | One figure, a gratuity, comes apart in space into its parts and reassembles | Section 4.5, type in depth. |
 | 26 | 2:29 | 4 s | PP | The rule in one sentence, the words As we read it, and where the rule comes from | Macro: the rule box only. |
 | 27 | 2:33 | 4 s | F | The manager answers a colleague across a table | Human to human. |
-| 28 | 2:37 | 5 s | DM | The pay card drops into the books; lines meet their matches; one is left for a person to decide | Designed in depth. |
+| 28 | 2:37 | 5 s | PP | The pay run's journal, posted to the books: AED 938,680.94 | Macro of the real journal page. |
 | 29 | 2:42 | 5 s | DM (3D) | The chain: each change a link; Chain checked | Anchor: the audit chain (Blender 3D-C). |
 | 30 | 2:47 | 5 s | F | Evening. The manager picks up a jacket and leaves; the city at dusk |  |
 | 31 | 2:52 | 3 s | PP | The same figure on a phone, in a hand | Phone in depth (Blender 3D-B). No voice. |
 | 32 | 2:55 | 4 s | DM (3D) | The lines converge and form the wordmark | Anchor: stills 48 and 49 (Blender 3D-D). |
 | 33 | 2:59 | 8 s | DM | End card: MubinFlow. Everything in its place. Everything in flow. The descriptor. A place for the call to action | Anchor: still 50. Held for the music to close. |
 
-**Shares of the running time** (187 s). Footage 62 s (33 %). Designed motion 91 s (49 %). Product proof
-34 s (18 %, against the owner's limit of about a quarter), in eight moments, none longer than 7 s and none a
+**Shares of the running time** (187 s). Footage 62 s (33 %). Designed motion 86 s (46 %). Product proof
+39 s (21 %, inside the owner's 20 to 30 %), in nine moments, none longer than 7 s and none a
 full page.
 
 **Timed to the voice (30 Nov).** The working voice has been generated and every line placed in its beat with

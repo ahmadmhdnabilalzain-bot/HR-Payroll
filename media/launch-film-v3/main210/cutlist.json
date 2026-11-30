@@ -3,8 +3,8 @@
  "total": 187,
  "shares": {
   "F": 62,
-  "DM": 91,
-  "PP": 34
+  "DM": 86,
+  "PP": 39
  },
  "beats": [
   {
@@ -430,8 +430,8 @@
    "n": 28,
    "start": 157,
    "len": 5,
-   "tag": "DM",
-   "picture": "The pay card drops into the books; lines meet their matches; one is left for a person to decide",
+   "tag": "PP",
+   "picture": "The pay run's journal, posted to the books (AED 938,680.94)",
    "clips": [],
    "voice": [
     "g1"
