@@ -20,3 +20,7 @@ export type BooksEvent = BooksBase & (CloseEvent | EinvoiceEvent |
 type Bare<E> = E extends BooksEvent ? Omit<E, keyof BooksBase> : never;
 /** An event as a screen makes it: who and when are filled in. */
 export type BooksStep = Bare<BooksEvent>;
+
+/** An event as the reducer takes it: who and when named, no seq yet. */
+export type BooksDraftEvent = BooksEvent extends infer E
+  ? E extends BooksEvent ? Omit<E, "seq"> : never : never;
