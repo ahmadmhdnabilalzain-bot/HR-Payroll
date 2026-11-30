@@ -6241,3 +6241,14 @@ docs/verification/reports-builder-2026-11-30.md.
   scans, no-dead and blank walks, fail-open walks, the Render-like CSP check,
   golden text with figure proof, headline figures) runs once on the final tree
   before the deploy is even proposed to the owner.
+
+### 24dq. Built: deeper website and social insights (task 31, 30 Nov 2026)
+- Five analysis pages (visitor sources, campaigns, hiring funnel, pages and
+  posts, compare two periods) with explain drawers; a CSV import with a
+  rejection report and an optional skip-the-bad-rows mode; a source registry
+  with scheduled imports from a labelled Demo source (nothing runs by itself);
+  saved views and report PDFs on the letterhead; alert rules to the in-app
+  inbox only; a per-seat permission matrix (GM edits; IT never) and a privacy
+  page. Company-owned accounts only, no live platform call, no partnership
+  claim. Master repo: everything on; headline figures untouched. Details:
+  docs/verification/insights-deep-2026-11-30.md.
