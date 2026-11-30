@@ -22,8 +22,8 @@ const shard = (name, group, timeoutMin, files, more = {}) =>
 const quick = [
   shard("core", "quick", 20, spec("smoke", "opening", "sign-in-access",
     "seats", "home-me", "w1c-misc", "messages", "safety", "privacy",
-    "messaging-channel", "fix1-consistency", "fix4", "action-first", "session-reminder",
-    "arabic-rtl")),
+    "messaging-channel", "privacy-removal", "fix1-consistency", "fix4",
+    "action-first", "session-reminder", "arabic-rtl")),
   shard("pay", "quick", 20, spec("payrun", "pay", "payroll-extras",
     "money-roll", "recon", "variable-pay", "expense-chain", "cost-wp12",
     "pdf", "sandbox-ledger", "rule-change", "checks-wp", "pay-chain",

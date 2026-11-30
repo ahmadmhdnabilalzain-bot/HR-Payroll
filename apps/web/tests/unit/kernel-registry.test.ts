@@ -152,7 +152,9 @@ const ADDED = {
     // The settlement settings and a person's contract notice (24cl).
     "exit-policy-set", "exit-notice-set",
     // The messaging channel's log (24cw).
-    "msg-log"],
+    "msg-log",
+    // Removal on request, a client policy setting (24dc).
+    "removal"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -165,7 +167,8 @@ const ADDED = {
     "connLog", "nextConn",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
-    "insLog", "insNext", "msgLog", "nextMsg"],
+    "insLog", "insNext", "msgLog", "nextMsg", "removalLog",
+    "nextRemoval"],
   slices: 17,
 };
 
