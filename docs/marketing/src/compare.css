@@ -1,0 +1,45 @@
+/* Sales sheet layout: A4, three pages, tight rows, 7.5pt minimum. */
+.page{padding:10mm 12mm 8mm}
+.top{margin-bottom:3mm;padding-bottom:2mm}
+h1{font-size:17pt;margin:0 0 1.5mm;max-width:none}
+.lede{font-size:8.6pt;line-height:1.35;margin:0 0 2mm;max-width:none}
+.legend{font-size:7.5pt;line-height:1.35;padding:1.5mm 0;margin:0 0 2.5mm}
+h3{font-size:7.8pt;margin:0 0 1.5mm}
+.h3b{margin-top:2.5mm}
+.m{display:inline-block;width:2.2mm;height:2.2mm;border-radius:50%;border:1px solid var(--ink);vertical-align:-.3mm;box-sizing:border-box}
+.m.b{background:var(--ink)}
+.m.d{background:transparent}
+.leads{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm}
+.lead{display:grid;grid-template-columns:5mm 1fr;column-gap:1.5mm;padding:1.4mm 0;border-top:1px solid var(--line);break-inside:avoid}
+.ln{font-size:11pt;font-weight:300;color:var(--ink-3);line-height:1}
+.lead p{margin:0}
+.say{font-size:8.1pt;line-height:1.28;font-weight:400}
+.say b{font-weight:600}
+.why{font-size:7.5pt;line-height:1.3;color:var(--ink-2);margin-top:.6mm!important}
+.vs{display:flex;flex-direction:column;gap:.2mm;margin-top:.8mm!important;font-size:7.5pt;line-height:1.28;color:var(--ink-3)}
+.vs b{color:var(--ink-2);font-weight:600}
+.nd{color:var(--ink);font-weight:600}
+.pa{color:var(--warning,#8a5300);font-weight:600}
+.ye{color:var(--ink);font-weight:600}
+.nt{color:var(--ink-3)}
+.obj{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm;font-size:7.6pt;line-height:1.3}
+.obj div{padding:1.4mm 0;border-top:1px solid var(--line);color:var(--ink-2)}
+.obj b{color:var(--ink);font-weight:600}
+table{font-size:7.5pt;margin-top:0}
+th{font-size:7.5pt;padding:1mm 1.5mm 1mm 0}
+td{padding:.75mm 1.5mm .75mm 0;line-height:1.24}
+td:first-child{width:auto;font-weight:400}
+col.c1{width:96mm}col.c2{width:45mm}col.c3{width:45mm}
+tr.g td{background:var(--tone);font-weight:600;font-size:7.5pt;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);padding:.8mm 1.5mm}
+.rn{display:inline-block;width:5mm;color:var(--ink-3);font-weight:400}
+.wy{color:var(--ink-3)}
+td .m{margin-left:.5mm}
+.box{border:1px solid var(--ink);padding:2mm 3mm;margin:2.5mm 0 0;font-size:7.5pt;line-height:1.3}
+.box h3{margin-bottom:1mm;color:var(--ink)}
+.box ul{margin:0;padding:0 0 0 3mm}
+.box li{margin:0 0 .5mm}
+.src{columns:2;column-gap:6mm;font-size:7.5pt;line-height:1.28;margin:0;padding:0;list-style:none}
+.src li{break-inside:avoid;margin:0 0 .5mm;padding-left:4mm;text-indent:-4mm}
+.note{font-size:7.5pt;line-height:1.3;color:var(--ink-3);margin:1.5mm 0 0}
+.foot{font-size:7.5pt;padding-top:1.5mm}
+sup{font-size:6.2pt}
