@@ -92,7 +92,7 @@ for r in man:
     wnote = ""
     if st == "W":
         spec = DM.WIRED[key]
-        ok, basis = W.check(spec[0], ["apps/web/src", "packages/demo-data/src"], spec[1], spec[2])
+        ok, basis = W.check(spec[0], spec[1], spec[2], spec[3])
         if ok:
             wnote = "Wired basis: " + basis + "."
         else:
@@ -112,9 +112,11 @@ for r in man:
             if a in areas and areas[a] not in ev:
                 ev.append(areas[a])
     ev = [p for i, p in enumerate(ev) if p not in ev[:i]]
-    ev = ev[:4]
+    ev = sorted(ev, key=lambda p: (not p.startswith("apps/web/src/") or p.startswith("apps/web/src/nav/"), 0))[:4]
     if st in ("D", "W", "H") and not ev:
         errors.append("%s: no evidence found for %s" % (key, r["name"]))
+    if st in ("D", "W") and not any(p.startswith("apps/web/src/") and not p.startswith("apps/web/src/api") for p in ev):
+        errors.append("%s: BUILT row without a web screen path: %s" % (key, r["name"]))
     check_paths(ev, key)
     # server note
     states = {v["state"] for v in ivs}
@@ -134,15 +136,22 @@ for r in man:
         src.append("comparison sheet row '%s'" % spec[4:] if spec.startswith("cmp:") else "gap table " + spec)
     if r["tag"] == "H":
         src.append("catalogue 'Available at handover'")
+    cv = list(cov_from(DM.COV.get(key if key in DM.COV else mid)))
+    for who, val in DM.COVPATCH.get(key if key in DM.COVPATCH else mid, {}).items():
+        cv["bkz".index(who)] = val
+    basis = "searched" if isinstance(spec, str) and spec.startswith("cmp:") else ("gap" if spec else "none")
+    if DM.COVPATCH.get(key if key in DM.COVPATCH else mid) and basis == "none":
+        basis = "sheet"
     rows.append(dict(mod=mod, feature=r["name"], outcome=r["sent"], status=status, evidence="; ".join(ev) if ev else "none found",
-                     source="; ".join(src), cov=cov_from(spec), note=" ".join(note), cmp=spec[4:] if isinstance(spec, str) and spec.startswith("cmp:") else ""))
+                     source="; ".join(src), cov=tuple(cv), note=" ".join(note), basis=basis,
+                     cmp=spec[4:] if isinstance(spec, str) and spec.startswith("cmp:") else ""))
 
 for x in DX.ROWS:
     st = x["status"]
     wnote = ""
     if st == "W":
         sp = x["wired"]
-        ok, basis = W.check(sp[0], ["apps/web/src", "packages/demo-data/src"], sp[1], sp[2])
+        ok, basis = W.check(sp[0], sp[1], sp[2], sp[3])
         if ok:
             wnote = "Wired basis: " + basis + "."
         else:
@@ -153,12 +162,18 @@ for x in DX.ROWS:
     note = (x["note"] + " " + wnote).strip()
     if st in ("D", "W", "H") and not ev:
         errors.append("no evidence for extra row " + x["feature"])
+    if st == "D" and not any(p.startswith("apps/web/src/") for p in ev):
+        errors.append("BUILT-DEMO extra row without a web screen path: " + x["feature"])
     spec = x["cov"]
+    if st == "C" and "standing rule" in x["source"]:
+        note = (note + " Added under the 24cv standing rule from the gap table; it is not one of ledger rows 1 to 41.").strip()
     rows.append(dict(mod=x["mod"], feature=x["feature"], outcome=x["outcome"], status=LABEL[st],
                      evidence="; ".join(ev) if ev else ("none: ruling only" if st in ("C", "L", "X", "T", "Q") else "none found"),
                      source=x["source"] + ("; gap table " + spec if isinstance(spec, str) and not spec.startswith("cmp:") else
                                            "; comparison sheet row '%s'" % spec[4:] if isinstance(spec, str) else ""),
-                     cov=cov_from(spec), note=note, cmp=spec[4:] if isinstance(spec, str) and spec.startswith("cmp:") else ""))
+                     cov=cov_from(spec), note=note, basis=("searched" if isinstance(spec, str) and spec.startswith("cmp:") else
+                                                           "gap" if isinstance(spec, str) else "ruling" if spec else "none"),
+                     cmp=spec[4:] if isinstance(spec, str) and spec.startswith("cmp:") else ""))
 
 if errors:
     print("BUILD STOPPED:\n" + "\n".join(errors))
@@ -200,9 +215,15 @@ for idx, name in enumerate(["Bayzat", "Keka", "Zoho"]):
         p = position(r, idx)
         if p:
             t[p] += 1
+            if r["basis"] == "searched":
+                t[p + "_s"] += 1
     tally[name] = (t, mapped)
 
-diff = [r for r in rows if r["cmp"] and r["status"] in HAVE and all(c == "ND" for c in r["cov"])]
+diff, _seen = [], set()
+for r in rows:
+    if r["cmp"] and r["cmp"] not in _seen and r["status"] in HAVE and all(c == "ND" for c in r["cov"]):
+        diff.append(r)
+        _seen.add(r["cmp"])
 diff_committed = [r for r in rows if r["cmp"] and r["status"] in PROMISED and all(c == "ND" for c in r["cov"])]
 unmapped = sum(1 for r in rows if r["cov"] == ("U", "U", "U"))
 open_q = [r for r in rows if r["status"] == "OPEN QUESTION"]
@@ -285,6 +306,9 @@ for k in STATUS_ORDER:
     A("| %s | %d |" % (k, by_status[k]))
 A("| **Total** | **%d** |" % len(rows))
 A("")
+std = sum(1 for r in rows if "Added under the 24cv standing rule" in r["note"])
+A("%d of the COMMITTED rows were added under the 24cv standing rule from the gap table and are not among ledger rows 1 to 41 (each says so in its Note); the owner has not named them one by one." % std)
+A("")
 A("### Rows per module and status")
 A("")
 A("| Module | " + " | ".join(["Demo", "Wired", "At handover", "Committed", "Later", "Excluded", "Cert.", "Open"]) + " | Total |")
@@ -302,10 +326,12 @@ A("- **Behind**: our row is only COMMITTED FOR HANDOVER or COMING LATER and the 
 A("- Not counted: rows where our row is promised and the competitor does not document it; EXCLUDED, CERTIFICATION LATER and OPEN QUESTION rows; rows whose coverage was not mapped.")
 A("- 'Not documented in the pages we read' never means the competitor lacks the feature.")
 A("")
-A("| Competitor | Ahead | Level | Behind | Rows with coverage mapped (of %d) |" % len(rows))
-A("|---|---|---|---|---|")
+A("| Competitor | Ahead | of which on keyword-searched rows | Level | Behind | Rows with coverage mapped (of %d) |" % len(rows))
+A("|---|---|---|---|---|---|")
 for n, (t, mp) in tally.items():
-    A("| %s | %d | %d | %d | %d |" % (n, t["ahead"], t["level"], t["behind"], mp))
+    A("| %s | %d | %d | %d | %d | %d |" % (n, t["ahead"], t["ahead_s"], t["level"], t["behind"], mp))
+A("")
+A("Read the 'ahead' column with care: only the keyword-searched rows (the 46 rows of the comparison sheet) show a competitor as 'not documented' after a targeted search. On the other rows 'not documented' means the vendor was not listed in the 29 Nov gap table, a weaker basis; where the comparison sheet's dropped-rows list or the Zoho research says a vendor documents the mechanism, the cell was corrected to documented or partial.")
 A("")
 A("Coverage sources: the 46 rows of the comparison sheet (Bayzat and Keka cells from `compare_rows.py`, searched by keyword in the vendor inventories; Zoho cells from `zoho-research.md`), and the gap table's vendor codes for the rows it covers (a vendor named there is 'documented'). %d rows are in neither; they show 'not mapped (not searched)' and are left out of every tally. The gap table dates from 29 Nov; its 'documented' means a vendor listed the feature, not that its mechanism matches ours." % unmapped)
 A("")

@@ -38,7 +38,7 @@ COV = {
  "1.17": "CH-14", "1.19": "cmp:asof", "1.21+19.09": "cmp:regulated", "1.18": "CH-03", "NEW-1": "cmp:entryfix",
  "NEW-2": "SC-04", "NEW-3": "SC-04",
  "2.01": "CH-14", "2.02": "CH-14", "2.03": "CH-05", "2.04": "cmp:sandbox", "2.05": "LD-03", "2.06": "CH-16",
- "2.07": "cmp:bus", "2.08": "cmp:bus", "24.16": "OB-03",
+ "2.07": "cmp:bus", "24.16": "OB-03",
  "3.01": "DL-06", "3.02": "DL-01", "3.03+19.06": "DL-01", "3.04": "DL-03", "3.05": "cmp:lcode", "3.06": "DL-04",
  "3.07": "cmp:courier", "3.08": "DL-05", "3.12+19.13": "DL-06", "3.13+21.10+19.14": "cmp:privacy",
  "3.10+22.04": "EX-03",
@@ -56,7 +56,7 @@ COV = {
  "7.20": "PR-21", "7.21": "PR-21", "NEW-14": "cmp:netchange", "24.01": "cmp:why", "24.02": "cmp:notcomp",
  "24.03": "SC-07",
  "8.01": "WP-01", "8.02": "WP-03", "8.03": "WP-01", "8.04+19.07": "cmp:wps", "8.05": "BP-02", "8.09": "BP-02",
- "8.10+20.07": "cmp:bankmatch", "8.11": "BP-06", "8.13": "cmp:supp",
+ "8.10+20.07": "cmp:bankmatch", "8.11": "BP-06", 
  "9.01": "EX-01", "9.07": "EX-03", "9.04": "AD-02", "9.05": "EX-04", "9.06": "EX-07", "10.01": "BN-03",
  "10.03": "BN-01", "10.05": "cmp:house", "10.06": "BN-06", "10.07": "BN-08",
  "11.01": "RC-01", "N14": "RC-02", "11.02": "RC-03", "11.03": "RC-04", "11.04": "RC-05", "11.06": "RC-10",
@@ -72,7 +72,7 @@ COV = {
  "18.13": "SC-04", "18.14+18.15": "GS-07", "18.16": "cmp:declog", "21.13+24.06": "cmp:hide",
  "19.01": "UC-01", "19.02": "cmp:emi", "N15": "UC-01", "19.03": "UC-06", "19.04": "cmp:pro", "19.10": "cmp:safety",
  "19.11": "cmp:law", "19.15": "cmp:contr",
- "20.01": "cmp:ledger", "20.06": "PR-30", "20.03": "EX-08", "N16": "IA-01", "20.05": "IA-01",
+ "20.01": "cmp:ledger", "20.06": "PR-30", "20.03": "cmp:supp", "N16": "IA-01", "20.05": "IA-01",
  "21.01": "SC-01", "21.02+24.04": "cmp:seats", "21.03": "SC-02", "21.04": "SC-03", "21.05+24.08": "cmp:audit",
  "21.06": "IA-05", "21.08": "cmp:auditor", "21.09": "SC-05",
  "23.03+N17": "AR-01", "N18": "cmp:arpdf", "24.05+NEW-24": "cmp:cfg",
@@ -87,7 +87,7 @@ STATUS = {
     "8.04+19.07": "H", "N7": "H", "N11": "H", "N9": "H", "1.21+19.09": "H", "10.05": "H", "10.06": "H", "17.07": "H",
     "19.12": "H", "7.07": "H", "24.05+NEW-24": "H", "N8": "H",
     # server or engine only, no screen on the demonstration build
-    "1.04+1.06": "C", "24.12": "C",
+    "1.04+1.06": "C", "24.12": "C", "21.04": "C",
     # engine-driven screens: kept only when wired.py confirms the basis
     "7.02": "W", "7.12": "W", "7.13": "W", "7.11": "W", "24.01": "W", "24.02": "W", "8.01": "W", "8.03": "W",
     "N3": "W", "N4": "W", "19.01": "W", "19.02": "W", "N15": "W", "20.01": "W", "18.12": "W", "N13": "W",
@@ -96,32 +96,36 @@ STATUS = {
 
 # wiring checks: id -> (engine symbols imported by a screen or by demo-data, test package, test keywords)
 WIRED = {
-    "7.02": (["calculatePayslip"], "engine", ["calculatePayslip"]),
-    "7.12": (["calculateGratuity"], "engine", ["calculateGratuity"]),
-    "7.13": (["calculateSettlement"], "engine", ["calculateSettlement"]),
-    "7.11": (["computeDaySheet"], "engine", ["computeDaySheet"]),
-    "6.11": (["computeDaySheet"], "engine", ["computeDaySheet"]),
-    "24.01": (["explainTrace"], "engine", ["explainTrace"]),
-    "24.02": (["notApplicableFor", "NOT_COMPUTED"], "engine", ["NOT_COMPUTED", "notComputedFor"]),
-    "8.01": (["generateSif"], "wps", ["generateSif"]),
-    "8.03": (["validateSif"], "wps", ["validateSif"]),
-    "N3": (["routeDues"], "engine", ["routeDues"]),
-    "N4": (["noticeServed"], "engine", ["noticeServed"]),
-    "19.01": (["evalLarge", "evalMid", "gccShare"], "engine", ["evalLarge", "evalMid"]),
-    "19.02": (["evalLarge", "evalMid", "bandShift"], "engine", ["evalLarge", "evalMid", "bandShift"]),
-    "N15": (["evalLarge", "evalMid", "EMIRATI_RULES"], "engine", ["evalLarge", "EMIRATI_RULES"]),
-    "20.01": (["buildTrialBalance"], "engine", ["buildTrialBalance"]),
-    "18.12": (["buildTrialBalance"], "engine", ["buildTrialBalance"]),
-    "N13": (["resolveExpenseMap"], "engine", ["resolveExpenseMap"]),
-    "N16": (["buildExport"], "engine", ["buildExport"]),
-    "N12": (["demoLines", "demoFunds"], "engine", ["demoLines", "demoFunds"]),
-    "1.08+12.09": (["calculateProbation"], "engine", ["calculateProbation"]),
-    "5.03": (["leaveBalance"], "engine", ["leaveBalance"]),
-    "20.03": (["checkBill", "findDuplicates"], "engine", ["checkBill", "findDuplicates"]),
+    # id: (engine symbols, the screen or demo-data file that must import one of them, test package, test keywords)
+    "7.02": (["calculatePayslip"], ["packages/demo-data/src/payroll.ts"], "engine", ["calculatePayslip"]),
+    "7.12": (["calculateGratuity"], ["packages/demo-data/src/intel-pay-liability.ts"], "engine", ["calculateGratuity"]),
+    "7.13": (["calculateSettlement"], ["packages/demo-data/src/settlement.ts"], "engine", ["calculateSettlement"]),
+    "7.11": (["calculatePayslip"], ["packages/demo-data/src/payroll.ts"], "engine", ["overtime"]),
+    "6.11": (["computeDaySheet"], ["packages/demo-data/src/time.ts"], "engine", ["computeDaySheet"]),
+    "24.01": (["explainTrace"], ["packages/demo-data/src/explain.ts"], "engine", ["explainTrace"]),
+    "24.02": (["notApplicableFor", "NOT_COMPUTED"], ["packages/demo-data/src/pension.ts"], "engine", ["NOT_COMPUTED", "notComputedFor"]),
+    "8.01": (["generateSif"], ["packages/demo-data/src/sif.ts"], "wps", ["generateSif"]),
+    "8.03": (["validateSif"], ["packages/demo-data/src/sif.ts"], "wps", ["validateSif"]),
+    "N3": (["routeDues"], ["apps/web/src/exitdocs"], "engine", ["routeDues"]),
+    "N4": (["noticeServed"], ["apps/web/src/exitdocs"], "engine", ["noticeServed"]),
+    "19.01": (["evalLarge", "evalMid", "gccShare"], ["apps/web/src/emirati"], "engine", ["evalLarge", "evalMid"]),
+    "19.02": (["evalLarge", "evalMid", "bandShift"], ["apps/web/src/emirati"], "engine", ["evalLarge", "evalMid", "bandShift"]),
+    "N15": (["EMIRATI_RULES", "evalLarge"], ["apps/web/src/emirati"], "engine", ["evalLarge", "EMIRATI_RULES"]),
+    "20.01": (["buildTrialBalance"], ["apps/web/src/ledger"], "engine", ["buildTrialBalance"]),
+    "18.12": (["buildTrialBalance"], ["apps/web/src/ledger"], "engine", ["buildTrialBalance"]),
+    "N13": (["resolveExpenseMap"], ["apps/web/src/ledger"], "engine", ["resolveExpenseMap"]),
+    "N16": (["buildExport"], ["apps/web/src/gexport"], "engine", ["buildExport"]),
+    "N12": (["demoLines", "demoFunds"], ["apps/web/src/payrun"], "engine", ["demoLines", "demoFunds"]),
+    "1.08+12.09": (["calculateProbation"], ["packages/demo-data/src/wp2.ts"], "engine", ["calculateProbation"]),
+    "5.03": (["leaveBalance"], ["apps/web/src/absence"], "engine", ["leaveBalance"]),
+    "20.03": (["checkBill", "findDuplicates"], ["apps/web/src/payables"], "engine", ["checkBill", "findDuplicates"]),
 }
 
 # extra evidence paths (verified by the build) for rows whose inventory entry names only nav areas
 EVID = {
+    "24.02": ["apps/web/src/people/Payslip.tsx", "packages/engine/src/payroll/not-computed.ts"],
+    "9.07": ["apps/web/src/pay/Expenses.tsx", "packages/api/src/receipts"],
+    "15.04": ["apps/web/src/home"], "18.12": ["apps/web/src/ledger/TrialPage.tsx"],
     "1.21+19.09": ["apps/web/src/regulated-roles"], "24.16": ["apps/web/src/desk"], "N9b": ["apps/web/src/warnings"],
     "1.11": ["apps/web/src/nav/areas/core.ts"], "3.09": ["apps/web/src/nav/areas/asks.ts"],
     "3.14": ["apps/web/src/nav/areas/esign.ts"], "4.06": ["apps/web/src/resign"],
@@ -144,10 +148,10 @@ EVID = {
     "17.01": ["apps/web/src/it"], "17.02": ["apps/web/src/it"], "17.03": ["apps/web/src/it"],
     "17.04+6.16": ["apps/web/src/fleet"], "17.07": ["apps/web/src/labour"], "17.08": ["apps/web/src/it"],
     "18.13": ["apps/web/src/audit"], "19.04": ["apps/web/src/pro"], "N15": ["apps/web/src/emirati",
-    "packages/engine/src/emiratisation"], "20.03": ["apps/web/src/payables", "packages/api/src/payables"],
+    "packages/engine/src/emiratisation"], "20.03": ["apps/web/src/payables", "packages/api/src/payables"], "20.01": ["apps/web/src/ledger/TrialPage.tsx", "packages/api/src/ledger"],
     "N16": ["apps/web/src/gexport", "packages/engine/src/ledger/export.ts"], "21.14": ["apps/web/src/session"],
     "23.01": ["apps/web/src/home"], "23.03+N17": ["apps/web/src/i18n/ar", "apps/web/src/shell/TopBar.tsx"],
-    "N18": ["apps/web/src/pdf"], "N12": ["packages/engine/src/payments"], "8.03": ["packages/wps"],
+    "N18": ["apps/web/src/pdf"], "N12": ["apps/web/src/payrun/flow", "packages/engine/src/payments"], "8.03": ["packages/wps"],
     "H-TA-15": ["packages/time-client/src/desktop-agent.ts", "packages/api/src/wfh"],
     "H-LE-04": ["packages/engine/src/ledger/einvoice-in.ts"], "H-LE-02": ["packages/api/src/ledger/month-end.ts",
     "packages/engine/src/ledger/accrual.ts"], "H-TS-01": ["packages/api/src/time"], "H-LE-05": ["packages/api/src/ledger/anchor.ts",
@@ -177,7 +181,7 @@ SRC = {
     "6.12+24.15": "LEDGER S3 L71, S1 L36", "H-TA-15": "LEDGER S3, P9 T11; held-until-built TA-15",
     "H-UC-02": "LEDGER 24cx, 24bt; GAP UC-02", "H-PR-26": "held-until-built PR-26", "H-CH-08": "held-until-built CH-08",
     "H-AD-05": "LEDGER 24w", "H-LE-04": "LEDGER 24aa, 24ad", "H-LE-02": "LEDGER 24ad", "H-NT-04": "LEDGER S3",
-    "H-SE-01": "LEDGER 24ag; plan 13", "H-AN-02": "GAP AN-02; 24cv seed 21", "H-CH-03": "GAP CH-03; plan 17 T3",
+    "H-SE-01": "LEDGER 24ag; plan 13", "H-AN-02": "GAP AN-02; LEDGER 24cv seed 21 (scheduled delivery by email)", "H-CH-03": "GAP CH-03; plan 17 T3",
     "H-WP-02": "GAP WP-02; 24da row 23", "H-WP-07": "GAP WP-07", "H-LE-03": "LEDGER 24d; 24db", "H-EX-02": "plan 6",
     "H-TS-01": "plan 9 T6", "H-PR-10": "GAP PR-10", "H-PR-27": "plan 5", "H-LE-05": "LEDGER 24ae",
 }
@@ -187,7 +191,7 @@ NOTE = {
     "7.14": "A second payment in a month (bonus, commission, leaver settlement, reimbursement, rectification) is labelled Not a payroll, has its own chain and journal, and never mixes into payroll totals; a returned line is rectified by a linked payment, not by editing the run (24ba, 24bf). Catalogue 8.12 describes the same feature.",
     "20.06": "A paid run posts one journal; marking the file paid and matching the statement post the clearing steps (24aw). The server clearing steps are ready but nothing calls them yet (24bq).",
     "2.05": "With a gratuity projection for staff (intel.pay.lattice, 24k).",
-    "21.04": "Money actions need a second factor entered in the last 15 minutes on the server (24ai); the demonstration shows the flow only.",
+    "21.04": "Server routes only: 45 routes check the second step; no screen on the demonstration shows it (screen-verification.md). Money actions need a second factor entered in the last 15 minutes on the server (24ai); the demonstration shows the flow only.",
     "11.03": "Interviews are stored locally; the calendar port is built and defaults to not connected (S3).",
     "1.04+1.06": "Server routes for terms, pay terms and payroll policy exist and are tested; the demonstration has no edit screen beyond profile-change requests.",
     "24.12": "Server route GET /v1/time/flags exists and is tested; no demonstration screen.",
@@ -251,3 +255,26 @@ NOTE = {
     "20.01": "Journals, chart, posting matrix, trial balance, periods and close. Profit and loss and balance sheet have no screen (see H-LE-03).",
     "N16": "Journal export ties to the trial balance and is logged with a checksum.",
 }
+
+
+# competitor cells corrected from the comparison sheet's DROPPED list (compare_rows.py) and zoho-research 4c:
+# the vendor documents the same mechanism in kind (D) or a subset (P)
+COVPATCH = {
+    "7.20": {"k": "D"}, "7.21": {"k": "D"}, "2.05": {"k": "D"},
+    "N11": {"b": "P", "k": "P"}, "7.14": {"b": "P", "k": "D"},
+    "18.14+18.15": {"k": "D"}, "10.07": {"k": "D"},
+    "4.09": {"b": "D"}, "14.03": {"b": "P", "k": "P"},
+    "16.04+16.05": {"b": "D", "k": "D"}, "15.05+24.14": {"b": "P"}, "9.04": {"b": "D", "k": "D"}, "6.11": {"k": "D"},
+    "N6": {"b": "P", "k": "P"}, "N8": {"b": "P", "k": "P"}, "N10": {"b": "P", "k": "P"},
+    "18.05": {"b": "P", "k": "P"}, "N14": {"b": "P", "k": "P"},
+    "H-CH-03": {"k": "D"}, "NEW-6": {"b": "P", "k": "P"}, "NEW-8": {"b": "P", "k": "P"},
+    "7.17": {"k": "D"}, "4.11": {"k": "D"}, "4.08": {"b": "P"}, "10.06": {"b": "P"}, "5.12": {"k": "P"},
+    "23.03+N17": {"b": "D", "k": "P", "z": "D"},
+    "1.10": {"b": "D"}, "5.05": {"b": "D"}, "5.07": {"k": "D"}, "6.05": {"k": "D"},
+    "24.07": {"b": "U", "k": "U", "z": "U"}, "21.14": {"b": "U", "k": "U", "z": "U"},
+    "NEW-18": {"b": "U", "k": "U", "z": "U"}, "NEW-19": {"b": "U", "k": "U", "z": "U"},
+}
+
+EVID.update({k: v + EVID.get(k, []) for k, v in {'1.11': ['apps/web/src/setup/migration/Fields.tsx'], '3.09': ['apps/web/src/setup/signing'], '3.14': ['apps/web/src/people/esign'], '3.10+22.04': ['apps/web/src/docread'], '4.11': ['apps/web/src/pay/more/Prior.tsx'], '5.03': ['apps/web/src/time/Balances.tsx', 'apps/web/src/absence/Balances.tsx'], '6.07': ['apps/web/src/shifts'], '6.11': ['apps/web/src/time/Overtime.tsx'], '7.04': ['apps/web/src/pay/Corrections.tsx'], '7.09': ['apps/web/src/pay'], '7.11': ['apps/web/src/people/Payslip.tsx'], '7.13': ['apps/web/src/pay/Settlements.tsx'], '8.01': ['apps/web/src/payrun'], '8.02': ['apps/web/src/payrun'], '8.13': ['apps/web/src/payables/BankCheck.tsx'], '9.01': ['apps/web/src/pay/Expenses.tsx'], '10.03': ['apps/web/src/pay'], '19.03': [], '20.06': ['apps/web/src/ledger/JournalPage.tsx'], '21.05+24.08': ['apps/web/src/audit']}.items()})
+
+EVID["8.03"] = ["apps/web/src/payrun"] + EVID.get("8.03", [])

@@ -34,7 +34,7 @@ X(PAY, "Pay effects: next-run view and next journal", "See what a decision does 
   "D", ["apps/web/src/payfx"], "LEDGER 24n, 24ap", None,
   "Claims, corrections, loans, advances, fines and bonuses land in the next run; the cut-off day setting is not read here (see N11).")
 X(PAY, "Compare against the old payroll (parallel run)", "A measured match of this system's pay against the current payroll before switching.",
-  "D", ["apps/web/src/setup/migration/Parallel.tsx"], "Plan 17 T4; plan inventory C row 100", "CH-04",
+  "D", ["apps/web/src/setup/migration/Parallel.tsx"], "Plan 17 T4; plan inventory C row 100", ("ND", "D", "D"),
   "A report on sample data; opening balances and history import are the data-import build.")
 X(PAY, "Recurring pay items with a visible rule and undo", "Standing pay items are scheduled and can be undone.",
   "D", ["apps/web/src/intel/pay/recurring"], "LEDGER 24b, 24ab", None)
@@ -46,6 +46,9 @@ X(PAY, "Server pay run computed from stored records", "Pay follows leave, timesh
 X(PAY, "Pay run reads attendance (approved timesheets)", "Time worked becomes pay lines without retyping.",
   "C", ["packages/api/src/payroll/run-load-inputs.ts", "packages/api/src/time"], "LEDGER 24bj item 5, 24bk, 24cy; plan 9 T6", None,
   "The server reads approved timesheets (pay-inputs.test.ts, pay-records.test.ts). The demonstration pay run does not read check-in records. Completed for handover (24cy).")
+X(PAY, "Cut-off day reaches the pay engine", "An entry made after the client's cut-off day joins next month's pay, in the pay-effects lists and the engine.",
+  "C", ["apps/web/src/hrflags/cutoff.ts", "packages/api/src/payroll/cutoff.ts", "apps/web/src/payfx"], "LEDGER 24bk residual, 24cy", None,
+  "The setting (N11) and its sentence exist; payfx is not re-routed by it and no test names cutoffDay or inputsAsOf. Completed for handover (24cy).")
 X(PAY, "Unjustified-absence pay effect behind a client policy switch", "Pay changes for an unjustified absence only when the client's policy says so.",
   "H", ["packages/api/src/payroll/absence-decisions.ts", "apps/web/src/hrflags"], "LEDGER 24bj, 24ch", None,
   "The switch (payroll.payUnjustifiedAbsence) starts off; the payslip never carries the reason.")
@@ -64,7 +67,7 @@ X(LEAVE, "Meeting link from an absence, in the client's own tool", "Start a call
 X(LEAVE, "Not-paid-in-full list before release", "HR sees who will not be paid in full, and why, before the run is released.",
   "D", ["apps/web/src/payrun"], "LEDGER 24bb", None)
 X(LEAVE, "Overtime windows, holiday and night premium, tolerance, grace and breaks", "Client overtime and attendance rules applied once the client gives its policy.",
-  "H", ["packages/engine/src/time"], "LEDGER 24cc; GAP TA-09, TA-10, TA-12", "TA-09",
+  "H", ["apps/web/src/setup/structure", "packages/engine/src/time"], "LEDGER 24cc; GAP TA-09, TA-10, TA-12", "TA-09",
   "Engine day-sheet exists; values are configuration set at onboarding.")
 X(EXP, "VAT on a claim held until decided", "The VAT shown on a receipt waits in a pending VAT account until a person decides the code.",
   "D", ["apps/web/src/ledger/ClaimAccount.tsx", "apps/web/src/pay/Expenses.tsx"], "LEDGER 24bn; comparison sheet", "cmp:vat")
@@ -81,8 +84,8 @@ X(COMM, "My requests: every request and its state", "An employee sees letters, t
 X(HIRE, "Job post draft from a requisition", "A post is drafted with the years asked; a referral page links to it.",
   "D", ["apps/web/src/recruiting", "apps/web/src/hirepol"], "LEDGER 24cf", "RC-06", "Publishing outside is the job-board build.")
 X(UAE, "Deadline calendar with late alerts", "Everything due, and when it goes late, in one calendar with an ICS feed.",
-  "W", ["packages/engine/src/deadlines", "apps/web/src/nav/areas/people-papers.ts"], "Plan 11 F3; inventory C row 165", None,
-  wired=(["DEADLINE_PACKS"], "engine", ["DEADLINE_PACKS"]))
+  "D", ["apps/web/src/people/papers/Calendar.tsx", "packages/engine/src/deadlines"], "Plan 11 F3; inventory C row 165", None,
+  "Dates come from the engine deadline rule packs; the calendar screen itself does not import the engine, so not marked wired.")
 X(FIN, "Manual journals with reversal", "HR prepares, the General Manager signs, and a reversal carries its reason.",
   "D", ["apps/web/src/ledger/NewJournal.tsx"], "LEDGER 24aw", None)
 X(FIN, "Period close signed by a second person", "A closed month stays closed; late postings go to the next open month.",
@@ -129,7 +132,7 @@ X(PERF, "Succession planning and talent pools", "See who can step into a role.",
   "Bus-factor and career lattice exist but are not this.")
 X(PERF, "Performance-linked pay proposals", "Appraisal outcomes become bonus or increment proposals into pay inputs.",
   "C", [], "LEDGER 24cv standing rule; plan 10 T6; GAP PF-06", "PF-06")
-X(PERF, "Wellbeing and fitness challenges", "Wellbeing programmes inside the product.", "C", [], "LEDGER 24cv standing rule; GAP SE-08", "SE-08")
+X(PERF, "Wellbeing and fitness challenges", "Wellbeing programmes inside the product.", "Q", [], "LEDGER 24cv standing rule, 24cw; GAP SE-08", "SE-08", "Bayzat documents it. Sits next to the excluded wellness perks (24cc); owner to say whether it is in or out.")
 X(FIN, "Project billing and timesheet billing", "Bill clients from time and expenses.",
   "C", [], "LEDGER 24cv seed 7; plan 16 F5, F7; GAP EX-09, TA-14", ("D", "D", "P"))
 X(EXP, "Insurance brokerage, insurance cards, corporate cards and global accounts", "Excluded: the client deals with its PRO for insurance; cover per person stays recorded as built.",
@@ -168,8 +171,6 @@ X(PLATFORM, "AI assistant, Copilot-style help and an MCP server", "Ask questions
 X(EXP, "Receipt scanning (OCR)", "Fields are read from a scanned receipt as a suggestion a person confirms.",
   "C", ["packages/api/src/receipts", "apps/web/src/docread"], "LEDGER 24cv seed 20; 24a; GAP EX-03", ("D", "D", "D"),
   "Today a seam and a sample-document reader. A real OCR service needs an account and a data-protection check.")
-X(REP, "Scheduled report delivery by email", "Reports land in the inbox on a schedule.",
-  "C", ["apps/web/src/reports"], "LEDGER 24cv seed 21; GAP AN-03", ("D", "D", "P"), "Zoho documents custom schedulers; scheduled report delivery itself was not read.")
 X(COMM, "Intercompany chat", "Messages across legal entities.",
   "C", ["apps/web/src/messages"], "LEDGER 24cv row 22, 24cx", None, "Extends Messages across entities; depends on the multi-entity build.")
 X(FIN, "Gratuity accrual posted to the ledger after each approved pay run", "The end-of-service provision books itself.",
@@ -256,8 +257,6 @@ X(PLATFORM, "Live error monitoring", "Errors reach the team without pay or perso
   "C", ["packages/monitor", "packages/api/src/start-server.ts", "apps/web/src/monitor/init.ts"], "LEDGER 24al, 24cy", None,
   "Settled: the package is built and tested (packages/monitor/tests) and is started by the API server and the web app; the backend (a Sentry-compatible server, GlitchTip preferred in the UAE) and uptime routes are completed at handover (24cy). Nothing is sent to a real server yet.")
 X(PLATFORM, "Container deploy kit with backups and a restore test", "Run the server in a container with key management.", "H", ["deploy"], "docs/ops/ops-kit-report.md", None)
-X(PLATFORM, "Phone layouts in the browser", "Everyday jobs on a phone from the browser.", "D", ["apps/web/src/ui/EverydayTiles.tsx"], "Catalogue NEW-20; LEDGER 24ct", None,
-  "Browser only until the native apps arrive.")
 X(PLATFORM, "Native iOS and Android apps on the App Store and Google Play", "Install MubinFlow from the stores.", "L", [], "LEDGER 24cz; 24cv seed 1; GAP MB-01",
   ("D", "D", "D"), "Sales wording: coming. No date, no store ratings, never available now.")
 X(PLATFORM, "Push notifications and mobile payslips in the app", "Alerts and payslips on the phone.", "L", [], "LEDGER 24cz; GAP MB-02", "MB-02",
