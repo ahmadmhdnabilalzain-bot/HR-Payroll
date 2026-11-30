@@ -14,7 +14,8 @@ const fold = (x: string): string => x.toLowerCase()
   .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 /** The "go" rows the palette builds from the registry (commands.ts). */
-function goRows(role: Role, lang: "en" | "ar" = "en"): { rows: Command[]; hrefs: Map<string, string> } {
+function goRows(role: Role, lang: "en" | "ar" = "en"):
+  { rows: Command[]; hrefs: Map<string, string> } {
   const state = { ...INITIAL, role };
   const hrefs = new Map<string, string>();
   const rows = areasFor(role).map((a): Command => {

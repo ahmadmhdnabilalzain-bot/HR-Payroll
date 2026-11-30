@@ -142,6 +142,13 @@ const REGISTRATIONS_TO_REMOVE: Record<string, string> = {
     "shipped templates from @payroll/contract",
   "apps/web/src/nav/seats.ts": "seat grants sales_manager and " +
     "sales_rep, and crm area ids on the finance read grants",
+  "apps/web/src/nav/biz.ts": "the Sales business lists the crm route " +
+    "section as one group; without the module the group is empty and " +
+    "the rest of Sales stays",
+  "apps/web/tests/unit/search-pages.test.ts": "names the Sales pipeline " +
+    "page; the kit drops that line with the module",
+  "apps/web/tests/unit/shell-nav.test.ts": "expects crm pages under " +
+    "Sales; the kit drops those lines with the module",
   "apps/web/src/setup/home/summary.ts": "the Setup home line for " +
     "setup.crm-templates",
   "apps/web/src/i18n/en/errors.ts": "CRM_* error texts (English)",
