@@ -57,3 +57,23 @@ sales, purchase or CRM; both reach others only through their own
 Arabic needs native review in both modules; no backend (browser demo
 store only); point of sale is one till; contracts have no e-signature by
 design (internal sign-off record only).
+
+## Update after merging integration-wave8 (b1f678a4)
+- Registries moved to per-module files; both modules follow the new
+  pattern: `kernel.expect.ts`, `state.reviewed.ts` in each folder,
+  `e2e/shards.d/contracts.json` and `pos.json`, two `q(...)` shard lines.
+- Contracts runs without point of sale and the reverse: neither imports
+  the other (boundary tests). Contracts is demo-ready on its own: the
+  seeded register holds a supplier contract, a lease, a service agreement
+  (auto-renew, renewal and notice dates), one ending within a month of the
+  demo date with its reminder shown on the contract page and the
+  dashboard, and one in internal sign-off. Seeded reminders do not enter
+  the bell or To do (decision kept, so "Waiting for a decision 4" holds).
+- Point of sale separates cleanly (one line in ledger/books.ts, the
+  source label in ledger derive and words, two chart accounts). It is NOT
+  yet a group in scripts/remove-module.mjs; adding one is a later job.
+- Golden text regenerated on the merged tree; headline figure counts in
+  it equal those of wave8's own file.
+- Unit run: 6,681 pass, 6 fail, none from these modules: crm-removal
+  (wfh-settings, from the base), i18n ar-files-flagged (src/i18n/ar/index.ts
+  from the base), ui-conformance x3 (stale baseline).
