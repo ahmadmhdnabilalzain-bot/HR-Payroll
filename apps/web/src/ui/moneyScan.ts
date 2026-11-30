@@ -8,7 +8,8 @@ const AR = "\\u0660-\\u0669\\u06f0-\\u06f9";
 const D = `[\\d${AR}]`;
 
 /** A count of share units ("1,550 units"): plainly not an amount. */
-const UNITS = `(?![,\\u066c]${D}|[ \\t]units?(?![a-z]))`;
+const UNITS = `(?![,\\u066c]${D}|` +
+  `[ \\t](?:units?|rows?|characters?)(?![a-z]))`;
 
 const RULES: readonly [string, RegExp][] = [
   ["aed", new RegExp(`(?:AED|\\u062f\\.\\u0625|\\u062f\\u0631\\u0647\\u0645)` +
@@ -24,14 +25,17 @@ const RULES: readonly [string, RegExp][] = [
     `(?:[.\\u066b]${D}+)?${UNITS}`, "g")],
   // Not a rating ("4.50 out of 5") or a multiplier ("1.25x").
   ["decimal-2", new RegExp(`(?<![\\d.,])${D}{3,}\\.${D}{2}` +
-    `(?![\\d%.]|x\\b|\\s*(?:out of|of 5|stars?|days?|hours?|h\\b))`, "g")],
+    `(?![\\d%.]|x\\b|\\s*(?:out of|of 5|stars?|days?|hours?|h\\b|` +
+    `of \\d+ h\\b))`, "g")],
   // Not part of a grouped code (IBAN, card, reference: "9990 0000"),
   // nor a ledger code ("2110 Salaries payable").
-  ["bare-1000", new RegExp("(?<![\\w.,#/:*-]|\u2022 |ending |" +
+  ["bare-1000", new RegExp("(?<![\\w.,#/:*=-]|\u2022 |ending |" +
     `[\\da-f]{4}[ \\t]|${D} )${D}{4,}` +
     // Nor a count of hours, minutes or days ("1026 h"): plainly time.
     `(?![\\w.,:/-]|%|[ \\t][\\da-f]{4}\\b|[ \\t][A-Z][a-z]|` +
-    `[ \\t](?:h|hrs?|hours?|minutes?|mins?|days?|units?)\\b)`, "g")],
+    `[ \\t](?:h|hrs?|hours?|minutes?|mins?|days?|units?|basis|rows?|` +
+    `characters?)\\b|` +
+    `[ \\t]to[ \\t]${D}{3,4}[ \\t]*[:.])`, "g")],
 ];
 
 /** A bare four-digit number that is plainly a year. */

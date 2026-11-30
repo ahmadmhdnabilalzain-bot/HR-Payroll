@@ -39,4 +39,11 @@ describe("moneyScan", () => {
     expect(findMoney("Pay 5000 AED").length).toBeGreaterThan(0);
     expect(findMoney("Pay 5,000 AED \u2022").length).toBe(1);
   });
+
+  it("does not read hours, clock minutes or basis points as money", () => {
+    expect(findMoney("329.67 of 160 h, over budget")).toEqual([]);
+    expect(findMoney("Overtime window 1020 to 1140: 60 min")).toEqual([]);
+    expect(findMoney("at 12500 basis points")).toEqual([]);
+    expect(findMoney("Pay 329.67 of 160 dirhams").length).toBeGreaterThan(0);
+  });
 });
