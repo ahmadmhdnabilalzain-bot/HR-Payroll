@@ -1,3 +1,4 @@
+import { PageHead } from "../ui/templates";
 import { HistoryTable, Amt } from "./Import";
 import { historyOf } from "./model";
 import type { Hist } from "./useHist";
@@ -10,7 +11,7 @@ export function PersonPage(p: { o: Hist; id: string }) {
   if (e === undefined) {
     return (
       <div className={s.wrap}>
-        <h1 className={s.h1}>{o.say("person.notFound")}</h1>
+        <PageHead title={o.say("person.notFound")} />
         <p><a href="#/payhist">{o.say("person.back")}</a></p>
       </div>
     );
@@ -18,8 +19,7 @@ export function PersonPage(p: { o: Hist; id: string }) {
   const rows = historyOf(o.state.payHist, p.id);
   return (
     <div className={s.wrap}>
-      <h1 className={s.h1}>{o.say("person.title", { name: o.name(p.id) })}
-      </h1>
+      <PageHead title={o.say("person.title", { name: o.name(p.id) })} />
       <p className={s.actions}>{o.say("person.sub")}
         <Amt n={e.basicMonthly} /></p>
       {rows.length === 0 ? <p className={s.muted}>{o.say("person.none")}</p>
