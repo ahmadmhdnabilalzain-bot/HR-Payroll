@@ -104,6 +104,11 @@ function bandOf<T>(rows: T[], segs: ListSegment<T>[] | undefined,
   return out.length > 0 ? out : [{ label: total, value: rows.length }];
 }
 
+/** A generated band needs two or more figures to say anything. */
+export function bandShown(band: ListSummary[]): boolean {
+  return band.length >= 2;
+}
+
 /**
  * LF, list with filters (navigation map, section 4): a search box, a
  * segmented filter with counts (it scrolls sideways past four), sticky
@@ -182,6 +187,11 @@ export function FilterList<T>(p: {
     (p.searchText?.(r) ?? "").toLowerCase().includes(w)));
   const band = p.rows.length > 0 && p.rows.length <= SHORT_LIST
     ? p.summary ?? bandOf(p.rows, p.segments, t("tpl.inList")) : [];
+  // One tile is no band: the count is already in the header badge.
+  const showBand = p.summary !== undefined ? band.length > 0
+    : bandShown(band);
+  // The lone total stays for screen readers (and the page's words).
+  const quietBand = !showBand && band.length > 0;
   const many = chips.length > 4;
   const segRow = useRef<HTMLDivElement>(null);
   useGlide(segRow, "seg");
@@ -201,7 +211,7 @@ export function FilterList<T>(p: {
           doc={() => p.pdf!(shown)} /><DownloadData
           source={() => p.pdf!(shown)} /></>}
         back={p.back} crumbs={p.crumbs} meta={p.meta} />
-      {band.length > 0 && (
+      {showBand && (
         <div className={s.band} role="group" aria-label={t("tpl.summary")}>
           {band.map((x) => (
             <BandFigure key={x.label} x={x}
@@ -209,6 +219,10 @@ export function FilterList<T>(p: {
               chosen={seg} onSeg={setSeg} />
           ))}
         </div>
+      )}
+      {quietBand && (
+        <p className="visually-hidden">
+          {band.map((x) => `${x.value} ${x.label}`).join(", ")}</p>
       )}
       {(searching || chipRow || (p.rows.length > 0 &&
         p.filters !== undefined)) && (

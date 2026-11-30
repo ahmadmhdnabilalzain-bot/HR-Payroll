@@ -68,7 +68,10 @@ export function PeopleRows(p: {
                 <span className={s.name}>
                   <span className={s.nameText}>{x.name[lang]}</span>
                   <GradeChip id={x.id} /></span>
-                <span className={s.dept}>{x.department[lang]}</span>
+                <span className={s.dept}>{x.department[lang]}
+                  {/* Touch and phones: the state under the name. */}
+                  <span className={s.stateLine} aria-hidden="true">
+                    {word}</span></span>
               </span>
               <span className="visually-hidden">{word}</span>
             </button>

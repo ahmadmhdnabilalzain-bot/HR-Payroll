@@ -156,7 +156,7 @@ export function StatusAction(p: { onIban?(issue: Issue): void }) {
       )}
       {run.isChecker && (run.phase === "file" ||
         run.phase === "declined") && (
-        <a className={`${b.btn} ${b.secondary} ${b.large}`}
+        <a className={`${b.btn} ${b.primary} ${b.large}`}
           href={hrefOf("pay-run", run.phase === "file" ? "pay"
             : "approve")}>
           {run.phase === "file" ? t("home.primaryOpenPay")

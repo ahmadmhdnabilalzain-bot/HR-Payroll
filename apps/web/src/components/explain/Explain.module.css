@@ -83,7 +83,7 @@
   --drawer-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --close-ms: 200ms;
   --close-ease: cubic-bezier(0.4, 0, 1, 1);
-  --steps-ms: 280ms;
+  --steps-ms: 200ms;
   --after-steps: 260ms;
   position: fixed;
   inset: var(--banner, 0px) 0 0;

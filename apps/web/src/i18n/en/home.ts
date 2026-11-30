@@ -3,9 +3,10 @@ import type { EnNamespace } from "../types";
 /** Scene 1: what needs a decision today. */
 export const home = {
   dateLine: "{date} · {company}",
-  statusBank: { one: "1 bank detail is missing. Pay is held until it is " +
-      "fixed.", other: "{count} bank details are missing. Pay is held " +
-      "until they are fixed." },
+  statusBank: { one: "1 bank account number needs fixing. Check it " +
+      "before sign-off.",
+    other: "{count} bank details are missing. Pay is held until they " +
+      "are fixed." },
   statusApprove: "{month} pay is ready for sign-off",
   statusApproveYou: "{month} pay waits for your sign-off",
   statusFile: "{month} salary file is next",

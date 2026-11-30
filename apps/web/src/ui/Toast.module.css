@@ -79,7 +79,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  min-block-size: 32px;
+  min-block-size: 44px;
+  min-inline-size: 44px;
   padding-inline: var(--space-3);
   border: 0;
   border-radius: var(--radius-control);
@@ -102,13 +103,5 @@
 @media (max-width: 760px) {
   .region {
     inset-block-end: calc(76px + env(safe-area-inset-bottom));
-  }
-}
-
-/* Touch screens: the Undo target is at least 44 by 44 px. */
-@media (pointer: coarse) {
-  .undo {
-    min-block-size: 44px;
-    min-inline-size: 44px;
   }
 }

@@ -6,6 +6,7 @@ import { formatDayMonth, formatMonthName } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
 import { usePaySpine } from "../home/PaySpine";
+import { paySub } from "../tenant/salary";
 import { Spine } from "../ui/Spine";
 import { PageHeader } from "../ui/templates/PageHeader";
 import type { StepId } from "./model";
@@ -50,6 +51,7 @@ export function RunHead(p: { step: StepId; go: Go }) {
       title={t(TITLE[p.step], { month })}
       state={{ word, tone: a.blockedBy.length > 0 ? "warning" : "neutral" }}
       actions={<Primary step={p.step} go={p.go} />} />
+      {p.step === "pay" && <p className={s.lede}>{paySub(t)}</p>}
       <Spine steps={steps.map((x) => ({ ...x,
         href: x.id === "review" && p.step === "fix"
           ? hrefOf("pay-run", "fix") : x.href }))}

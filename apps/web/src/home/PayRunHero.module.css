@@ -436,3 +436,10 @@
 .heroStamp {
   margin-block: -12px 2px;
 }
+
+/* Phones: the stamp wraps under the figure; 12 px of air above it. */
+@media (max-width: 760px) {
+  .heroStamp {
+    margin-block-start: var(--space-3);
+  }
+}

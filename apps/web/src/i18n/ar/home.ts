@@ -11,7 +11,7 @@ export const home: ArOf<typeof en> = {
   dateLine: "{date} · {company}",
   statusBank: {
     ...all("{count} بيانات بنكية ناقصة. الرواتب موقوفة حتى تُصحَّح"),
-    one: "بيان بنكي واحد ناقص. الرواتب موقوفة حتى يُصحَّح",
+    one: "رقم حساب بنكي واحد يحتاج إلى تصحيح. راجعه قبل التوقيع",
   },
   statusApprove: "رواتب {month} جاهزة للتوقيع",
   statusApproveYou: "رواتب {month} بانتظار توقيعك",

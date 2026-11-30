@@ -21,16 +21,16 @@ export interface Assembly {
 /** The first line starts as the figure settles into the header (it
  * lands at 420 ms on the shared spring, most of the way by 360). */
 export const STEPS_FROM = 360;
-/** Desktop stagger between lines (80 to 120 ms by design). */
-export const STEP_GAP = 96;
+/** Desktop stagger between lines (48 ms, HRP-13). */
+export const STEP_GAP = 48;
 /** Phone: lighter, a shorter stagger. */
-export const STEP_GAP_PHONE = 56;
+export const STEP_GAP_PHONE = 40;
 /** One line's entrance (the amount's slide and the rule drawing). */
-export const STEP_MS = 280;
+export const STEP_MS = 200;
 /** The beat between the last addend landing and its total. */
 export const TOTAL_BEAT = 40;
 /** However long the working, the last line starts by this. */
-const SPAN = 1100;
+const SPAN = 500;
 
 export function assembly(steps: readonly ExplainStep[], phone = false)
   : Assembly {
