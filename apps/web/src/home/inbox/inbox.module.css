@@ -237,7 +237,11 @@ a.noteTitle {
   display: inline-flex;
   align-items: center;
   min-block-size: 44px;
-  margin-block: -12px;
+  /* The padding grows the target; the margin takes it back, so a title
+   * that wraps to two lines never runs into the line under it. */
+  padding-block: 10px;
+  margin-block: -10px;
+  box-sizing: border-box;
 }
 
 @media (hover: hover) {
@@ -252,7 +256,9 @@ a.noteTitle:active {
 
 .sheetFoot {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  gap: var(--space-3);
   padding-block-start: var(--space-4);
 }
 

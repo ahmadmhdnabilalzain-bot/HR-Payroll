@@ -3,6 +3,7 @@ import { reportProblems, scrubReport } from "@payroll/monitor";
 import { describe, expect, it } from "vitest";
 import {
   MON_INITIAL,
+  monNotes,
   rulesOf,
   seedChecks,
   seedReports,
@@ -15,6 +16,17 @@ import { reduceMon, whyNot } from "../../src/monitor/state";
 import { WORDS } from "../../src/monitor/words";
 
 const AS_OF = "2026-03-01";
+
+describe("the IT manager's bell rows", () => {
+  it("carry a civil date, so the item page can read them", () => {
+    const v = viewOf([], AS_OF);
+    const rows = monNotes("emp-it", v.fired);
+    expect(rows.length).toBeGreaterThan(0);
+    for (const r of rows) {
+      expect(r.createdOn.iso).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+  });
+});
 
 describe("the monitoring demo source", () => {
   it("groups the seeded reports by fingerprint", () => {

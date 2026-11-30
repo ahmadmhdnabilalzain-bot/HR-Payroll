@@ -29,6 +29,12 @@ describe("amounts in text are masked like <Money/>", () => {
     expect(maskMoney(t)).toBe(t);
   });
 
+  it("leaves the year of a review cycle alone", () => {
+    const t = "Annual review 2026, due 13 Nov 2026.";
+    expect(maskMoney(t)).toBe(t);
+    expect(maskMoney("Annual review 2026 pay 5000")).toContain("•");
+  });
+
   it("the IT manager never reads amounts", () => {
     expect(amountsHidden({ hideAmounts: false, role: "it" })).toBe(true);
     expect(amountsHidden({ hideAmounts: false, role: "hr" })).toBe(false);
