@@ -3,6 +3,15 @@
 .frame {
   display: grid;
   gap: var(--space-4);
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: var(--space-5) var(--page-pad) var(--space-8);
+}
+
+@media (max-width: 600px) {
+  .frame {
+    padding-inline: var(--space-4);
+  }
 }
 
 .form {
