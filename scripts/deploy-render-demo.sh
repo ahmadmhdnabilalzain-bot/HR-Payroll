@@ -5,7 +5,7 @@
 # service whose name starts with "hr-payroll-" (LEDGER section 14).
 set -euo pipefail
 
-: "${RENDER_API_KEY:?RENDER_API_KEY secret is not set}"
+: "${RENDER_API_KEY:?no Render API key found: add a repository secret named RENDER_API_KEY}"
 SERVICE_ID="${RENDER_SERVICE_ID:-srv-dc3urhajnfac73avp20g}"
 BRANCH="${DEPLOY_BRANCH:?DEPLOY_BRANCH is required}"
 API="https://api.render.com/v1"
