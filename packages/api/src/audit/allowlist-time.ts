@@ -26,4 +26,6 @@ export const TIME_CHECKS: Record<string, Check> = {
   locations: isInt,
   pauses: isInt,
   erased: (v) => typeof v === "boolean",
+  // Attendance device punches: how many repeats an import skipped.
+  duplicateCount: isInt,
 };

@@ -1,0 +1,60 @@
+import { hrefOf } from "../demo/route";
+import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
+import b from "../ui/button.module.css";
+import { FilterList } from "../ui/templates";
+import { counts, lastSeen, mayAct } from "./model";
+import type { DeviceRec } from "./state";
+import { atText, formatName, kindWord } from "./words";
+import s from "./devices.module.css";
+
+/** `#/devices`: the registered readers, each a link to its record. */
+export function Registry() {
+  const { t } = useLocale();
+  const { state } = useDemo();
+  const act = mayAct(state.role);
+  const waiting = counts(state.devicePunches).awaiting;
+  const last = (d: DeviceRec): string => {
+    const at = lastSeen(d.code, state.devicePunches);
+    return at === null ? t("devices.never") : atText(at);
+  };
+  return (
+    <FilterList<DeviceRec> title={t("devices.title")}
+      lede={t("devices.lede")}
+      meta={<p className={s.muted}>{t("devices.fictional")}
+        {act ? "" : ` ${t("devices.readOnly")}`}</p>}
+      actions={(
+        <span className={s.row}>
+          {act && <a className={`${b.btn} ${b.primary}`}
+            href={hrefOf("devices", "new")}>{t("devices.register")}</a>}
+          {act && <a className={`${b.btn} ${b.secondary}`}
+            href={hrefOf("devices", "import")}>
+            {t("devices.importPunches")}</a>}
+          <a className={`${b.btn} ${b.secondary}`}
+            href={hrefOf("devices", "match")}>
+            {t("devices.toMatch", { n: waiting })}</a>
+        </span>)}
+      rows={state.punchDevices} rowKey={(d) => d.code}
+      searchText={(d) => `${d.code} ${d.site} ${formatName(d.adapterId)}`}
+      rowHref={(d) => hrefOf("devices", "device", d.code)}
+      segments={[
+        { id: "all", label: t("devices.segAll"), match: () => true },
+        { id: "active", label: t("devices.segActive"),
+          match: (d) => d.status === "active" },
+        { id: "off", label: t("devices.segDisabled"),
+          match: (d) => d.status === "disabled" },
+      ]}
+      columns={[
+        { key: "c", label: t("devices.colCode"), render: (d) => d.code },
+        { key: "s", label: t("devices.colSite"), render: (d) => d.site },
+        { key: "k", label: t("devices.colType"),
+          render: (d) => kindWord(d.kind, t) },
+        { key: "f", label: t("devices.colFormat"),
+          render: (d) => formatName(d.adapterId) },
+        { key: "t", label: t("devices.colStatus"), render: (d) =>
+          t(d.status === "active" ? "devices.active" : "devices.disabled") },
+        { key: "l", label: t("devices.colLast"), end: true, render: last },
+      ]}
+      empty={t("devices.empty")} />
+  );
+}
