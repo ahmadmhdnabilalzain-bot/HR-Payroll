@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { Money } from "../ui/Money";
+import { Status as Mark, type Tone } from "../ui/Status";
+import type { HeaderState } from "../ui/templates/StateWord";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import s from "../payables/payables.module.css";
 import pc from "./purchase.module.css";
@@ -33,11 +35,12 @@ export function AmountInput(p: { label: string; value: string;
 /** The shared D head (title at 28, breadcrumb, one state word) over
  * the page; `actions` holds at most one filled button. */
 export function Page(p: { title: string; children?: ReactNode;
-  lede?: string; actions?: ReactNode; crumbs?: Crumb[] }) {
+  lede?: string; actions?: ReactNode; crumbs?: Crumb[];
+  state?: HeaderState }) {
   return (
     <div className={s.wrap}>
       <PageHead title={p.title} lede={p.lede} actions={p.actions}
-        crumbs={p.crumbs} />
+        crumbs={p.crumbs} state={p.state} />
       {p.children}
     </div>
   );
@@ -66,9 +69,24 @@ export function Tabs(p: { at: string; say: Say }) {
   );
 }
 
+const TONE: Record<string, Tone> = { booked: "done", "signed-off": "done",
+  sent: "done", paid: "done", received: "done", waiting: "check",
+  declined: "bad", failed: "bad" };
+
+/** A state as a dot and a word (the shared mark), never colour alone. */
 export function Status(p: { state: string; word: string }) {
-  return <span className={s.status} data-state={p.state}>{p.word}</span>;
+  return <Mark tone={TONE[p.state] ?? "neutral"}>{p.word}</Mark>;
 }
+
+/** The page head's state word for a purchase state. */
+export const headState = (state: string, word: string): HeaderState => ({
+  word, tone: state === "declined" ? "danger" : state === "waiting"
+    ? "warning" : TONE[state] === "done" ? "success" : "neutral" });
+
+/** The trail "Purchase / <list>" above a document or form page. */
+export const trail = (pur: Pur, key: WordKey, rest: string[]): Crumb[] => [
+  { label: pur.say("tab.label"), href: hrefOf("purchase") },
+  { label: pur.say(key), href: hrefOf("purchase", ...rest) }];
 
 export const crumb = (pur: Pur, key: WordKey, rest: string[]): ReactNode => (
   <p className={s.muted}>

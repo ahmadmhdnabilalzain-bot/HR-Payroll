@@ -230,8 +230,10 @@
 .table th {
   font-weight: 600;
 }
-.num {
+.num,
+.table .num {
   text-align: end;
+  font-variant-numeric: tabular-nums;
 }
 .scroll {
   overflow-x: auto;

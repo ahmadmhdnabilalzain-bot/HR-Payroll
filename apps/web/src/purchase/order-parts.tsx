@@ -2,6 +2,8 @@ import { useState } from "react";
 import b from "../ui/button.module.css";
 import { accountLabel } from "../payables/chart";
 import { Amt } from "./Bits";
+import { Facts } from "./doc";
+import { DataTable, type Column } from "../ui/DataTable";
 import { lineNet } from "./derive";
 import type { Order, OrderLine, OrderTerms } from "./model";
 import { diffOf, type DiffItem } from "./order-diff";
@@ -47,26 +49,19 @@ export function RouteView(p: { pur: Pur; o: Order }) {
 export function LinesTable(p: { pur: Pur; lines: readonly OrderLine[] }) {
   const { pur } = p;
   const { say } = pur;
-  return (
-    <div className={s.scroll}>
-      <table className={s.table}>
-        <thead><tr><th>{say("po.col.line")}</th>
-          <th>{say("po.col.account")}</th><th>{say("po.col.tax")}</th>
-          <th className={s.num}>{say("po.col.qty")}</th>
-          <th className={s.num}>{say("po.col.unit")}</th>
-          <th className={s.num}>{say("po.col.net")}</th></tr></thead>
-        <tbody>
-          {p.lines.map((l) => (
-            <tr key={l.id}><td>{l.description}</td>
-              <td>{accountLabel(l.account, pur.lang)}</td>
-              <td>{l.taxCode}</td>
-              <td className={s.num}>{qtyText(l.qtyMilli)}</td>
-              <td className={s.num}><Amt n={l.unitFils} /></td>
-              <td className={s.num}><Amt n={lineNet(l)} /></td></tr>))}
-        </tbody>
-      </table>
-    </div>
-  );
+  const cols: Column<OrderLine>[] = [
+    { key: "l", head: say("po.col.line"), cell: (l) => l.description },
+    { key: "a", head: say("po.col.account"),
+      cell: (l) => accountLabel(l.account, pur.lang) },
+    { key: "x", head: say("po.col.tax"), cell: (l) => l.taxCode },
+    { key: "q", head: say("po.col.qty"), end: true,
+      cell: (l) => qtyText(l.qtyMilli) },
+    { key: "u", head: say("po.col.unit"), end: true,
+      cell: (l) => <Amt n={l.unitFils} /> },
+    { key: "n", head: say("po.col.net"), end: true,
+      cell: (l) => <Amt n={lineNet(l)} /> }];
+  return <DataTable caption={say("po.form.lines")} columns={cols}
+    rows={[...p.lines]} rowKey={(l) => l.id} />;
 }
 
 const TERM_KEY = { payDays: "po.term.payDays", deliveryDate:
@@ -83,17 +78,11 @@ function diffWord(pur: Pur, d: DiffItem): string {
 export function TermsView(p: { pur: Pur; terms: OrderTerms }) {
   const { pur, terms } = p;
   const { say } = pur;
-  return (
-    <ul className={s.where}>
-      <li><strong>{say("po.term.payDays")}</strong>
-        {say("po.payDaysText", { n: terms.payDays })}</li>
-      <li><strong>{say("po.term.deliveryDate")}</strong>
-        {pur.day(terms.deliveryDate) || "-"}</li>
-      <li><strong>{say("po.term.deliverTo")}</strong>
-        {terms.deliverTo || "-"}</li>
-      <li><strong>{say("po.term.notes")}</strong>{terms.notes || "-"}</li>
-    </ul>
-  );
+  return <Facts items={[
+    [say("po.term.payDays"), say("po.payDaysText", { n: terms.payDays })],
+    [say("po.term.deliveryDate"), pur.day(terms.deliveryDate) || "-"],
+    [say("po.term.deliverTo"), terms.deliverTo || "-"],
+    [say("po.term.notes"), terms.notes || "-"]]} />;
 }
 
 /** Every earlier version: why it changed, a plain summary of what

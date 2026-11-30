@@ -1,0 +1,99 @@
+/* The purchase document sheet: facts grid, totals, list status. */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4) var(--space-5);
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.facts dd {
+  margin: 0;
+  font-size: var(--text-md);
+  overflow-wrap: anywhere;
+}
+
+.totals {
+  display: grid;
+  gap: var(--space-2);
+  justify-self: end;
+  min-inline-size: min(100%, 320px);
+  margin: 0;
+}
+
+.totals div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  align-items: baseline;
+}
+
+.totals dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.totals dd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.totals div[data-strong] {
+  padding-block-start: var(--space-2);
+  border-block-start: 2px solid var(--color-text);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.totals div[data-strong] dt {
+  color: var(--color-text);
+  font-size: 17px;
+}
+
+.head {
+  margin: var(--space-3) 0 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-control);
+  font-size: var(--text-md);
+}
+
+.result[data-bad] {
+  border-color: var(--color-text);
+  border-width: 2px;
+  font-weight: 600;
+}
+
+.sub {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.diff {
+  font-weight: 600;
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}

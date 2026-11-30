@@ -16,10 +16,13 @@ import s from "./templates.module.css";
 export function Paper(p: { company: string; title: string;
   label: string; reference?: string | undefined;
   date?: string | undefined; sign?: ReactNode;
-  stamp?: string | undefined; children: ReactNode }) {
+  stamp?: string | undefined;
+  /** A working document: full width, tables fit, no letter height. */
+  doc?: boolean | undefined; children: ReactNode }) {
   const tagline = LETTERHEAD.tagline;
   return (
-    <article className={s["paper"]} aria-label={p.label}>
+    <article className={s["paper"]} aria-label={p.label}
+      data-doc={p.doc === true || undefined}>
       <header className={s["letterhead"]}>
         <span className={s["lhName"]}>
           {p.company}
