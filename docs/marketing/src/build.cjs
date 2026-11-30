@@ -1,5 +1,5 @@
 // Build: flock /tmp/claude-0/media.lock nice -n 19 node docs/marketing/src/build.cjs
-// Renders page.html to ../MubinFlow-vs-Bayzat-Keka.pdf (A4) and checks no page overflows.
+// Renders page.html to ../MubinFlow-Comparison-Evidence.pdf (A4) and checks no page overflows.
 const path = require('path');
 const { chromium } = require('/opt/node-tools/node_modules/playwright');
 const D = __dirname;
@@ -20,6 +20,6 @@ const D = __dirname;
   console.log(JSON.stringify(over));
   const bad = over.filter((o) => o.scroll > o.client || o.footBottom > o.pageBottom - 30);
   if (bad.length) { console.error('OVERFLOW', JSON.stringify(bad)); process.exitCode = 1; }
-  await pg.pdf({ path: path.join(D, '..', 'MubinFlow-vs-Bayzat-Keka.pdf'), format: 'A4', printBackground: true, preferCSSPageSize: true });
+  await pg.pdf({ path: path.join(D, '..', 'MubinFlow-Comparison-Evidence.pdf'), format: 'A4', printBackground: true, preferCSSPageSize: true });
   await b.close();
 })();

@@ -211,9 +211,10 @@ def behind_table(rows):
 
 
 def evidence_map(rows, counts, found):
-    lines = ["# Evidence map for MubinFlow-vs-Bayzat-Keka.pdf (rebuilt 30 Nov 2026)", "",
+    lines = ["# Evidence map for MubinFlow-Comparison-Evidence.pdf (rebuilt 30 Nov 2026)", "",
              "Rebuild: `bash docs/marketing/src/make-compare.sh`. Rows, vendor cells, source numbers and code paths are in `compare_rows.py`;",
-             "`build_compare.py` stops if a named path is missing and writes this file.", "",
+             "`build_compare.py` stops if a named path is missing and writes this file.",
+             "The three sales sheets (Why-MubinFlow, Comparison, Features) have their own claim table: `docs/marketing/sales-src/evidence-sales.md`.", "",
              "Rule applied: only differences. A row stays if the specific thing named is not documented by the vendor (the cell says what the vendor does document nearby), or only a genuine subset is (Partial, named). Rows where both vendors document the same thing as we do are dropped (list below).",
              "Status words: Not documented = nothing found in the public pages read for that specific thing; Partial = the vendor documents a subset of it, named in the cell. Neither means the vendor lacks the feature.", "",
              "Vendor evidence: `docs/research/2026-11-30-bayzat-feature-inventory.md` (bz = row number; about 230 distinct features) and `docs/research/2026-11-30-keka-feature-inventory.md` (kk = row, S-id or 23.x for the help-centre, API and review findings added 30 Nov; about 200 distinct features), with `2026-11-30-keka-api-and-reviews.md` and the help-centre raw file. Those feature counts are deliberately not on the sheet.",

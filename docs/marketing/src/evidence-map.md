@@ -1,7 +1,8 @@
-# Evidence map for MubinFlow-vs-Bayzat-Keka.pdf (rebuilt 30 Nov 2026)
+# Evidence map for MubinFlow-Comparison-Evidence.pdf (rebuilt 30 Nov 2026)
 
 Rebuild: `bash docs/marketing/src/make-compare.sh`. Rows, vendor cells, source numbers and code paths are in `compare_rows.py`;
 `build_compare.py` stops if a named path is missing and writes this file.
+The three sales sheets (Why-MubinFlow, Comparison, Features) have their own claim table: `docs/marketing/sales-src/evidence-sales.md`.
 
 Rule applied: only differences. A row stays if the specific thing named is not documented by the vendor (the cell says what the vendor does document nearby), or only a genuine subset is (Partial, named). Rows where both vendors document the same thing as we do are dropped (list below).
 Status words: Not documented = nothing found in the public pages read for that specific thing; Partial = the vendor documents a subset of it, named in the cell. Neither means the vendor lacks the feature.

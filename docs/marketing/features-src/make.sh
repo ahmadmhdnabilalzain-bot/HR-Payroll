@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build docs/marketing/MubinFlow-Features.pdf from docs/marketing/features-src/manifest.txt.
+# Build docs/marketing/MubinFlow-Feature-Catalogue.pdf from docs/marketing/features-src/manifest.txt.
 # Run from the repository root. Passes repeat until the contents page numbers are stable.
 set -euo pipefail
 D=docs/marketing/features-src
@@ -13,6 +13,6 @@ for pass in 1 2 3; do
   echo "$out"
   echo "$out" | grep -q STABLE && break
 done
-cp "$B/features.pdf" docs/marketing/MubinFlow-Features.pdf
-cp "$B/features.pdf" /tmp/claude-0/media/MubinFlow-Features.pdf
-echo "written docs/marketing/MubinFlow-Features.pdf"
+cp "$B/features.pdf" docs/marketing/MubinFlow-Feature-Catalogue.pdf
+cp "$B/features.pdf" /tmp/claude-0/media/MubinFlow-Feature-Catalogue.pdf
+echo "written docs/marketing/MubinFlow-Feature-Catalogue.pdf"

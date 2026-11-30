@@ -1,0 +1,403 @@
+"""Build the three sales sheets (HTML) into sales-src/build/.
+
+Run from the repository root:  python3 docs/marketing/sales-src/build_sales.py
+Then:  bash docs/marketing/sales-src/make.sh   (renders the PDFs and checks the pages)
+
+Every claim here is taken from docs/marketing/src/evidence-map.md, screen-verification.md and
+features-src/manifest.txt. Vendor cells reuse compare_rows.py (status and printed source numbers).
+"""
+import html
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "src"))
+sys.dont_write_bytecode = True
+import compare_rows as R  # noqa: E402
+
+OUT = os.path.join(HERE, "build")
+os.makedirs(OUT, exist_ok=True)
+SRC = {old: i + 1 for i, (old, _) in enumerate(R.SOURCES)}
+SRC_TEXT = {SRC[o]: t for o, t in R.SOURCES}
+CELLS = {r["key"]: r for r in R.LEAD + R.TABLE}
+DATE = "30 November 2026"
+BANNED = [r"\bapproved?\b", r"complian", r"certified", r"\bkeka\b.*\bdoes not\b", r"\bprice\b"]
+
+
+def H(s):
+    return html.escape(s, quote=False)
+
+
+def page(title, body):
+    return (f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>{H(title)}</title>'
+            f'<link rel="stylesheet" href="../sales.css"></head><body>{body}</body></html>')
+
+
+def top(label):
+    return f'<div class="top"><img src="../wordmark-ink.svg" alt="MubinFlow"><span>{H(label)}</span></div>'
+
+
+def foot(left, right):
+    return f'<div class="foot"><span>{H(left)}</span><span>{H(right)}</span></div>'
+
+
+NOTE = ("Sample data: Zarqan Demo Bank is fictional. Rule values show their source and status; "
+        "nothing here states that any rule or figure meets a legal or regulatory requirement.")
+
+# ------------------------------------------------------------------ Why MubinFlow (2 pages)
+PAINS = [
+    ("Pay errors surface after the file has gone.",
+     "Problems stop the file, not follow it.",
+     "Anyone with no valid payment account is held out of the file, with the reason. Each person's net pay "
+     "change since last month is listed. Entry fixes propose a corrected IBAN, name or date.",
+     "Run checks · file check before pay · WPS route per company · net pay change breakdown"),
+    ("The auditor asks: prove it.",
+     "Hand over a test, not a promise.",
+     "Check the audit trail and see whether any entry was changed. Give the auditor a read-only seat that "
+     "ends on a date.",
+     "Hash-chained audit trail with a verify check · time-boxed auditor seat"),
+    ("The GM signs a number he cannot trace.",
+     "Sign knowing what is in it.",
+     "Click any figure for its rule, inputs and source. What the engine did not calculate, such as a UAE "
+     "national's pension, is marked Not computed. Whoever prepared a run cannot sign it.",
+     "Explain every figure · Not-computed marks · nobody signs twice"),
+    ("Visas and papers lapse unnoticed.",
+     "Renewals in a list, each with an owner.",
+     "Labour card, Emirates ID, passport and visa dates are listed by date, per person and per company, "
+     "beside PRO cases. Each item page names who owns the next step.",
+     "Document expiry list · visas and residence papers · item pages with an owner"),
+    ("HR chases by email and phone.",
+     "One inbox, with the route set.",
+     "Requests and decisions land in one inbox. Each kind of letter follows the signing chain set for it, "
+     "and the record shows who signed and when.",
+     "Decisions inbox · sign-off chains · letters with fixed signing rules"),
+]
+
+
+def why():
+    rows = "".join(
+        f'<div class="pr"><div class="pain">{H(p)}</div><div class="out"><h3>{H(o)}</h3><p>{H(d)}</p></div>'
+        f'<div class="how">{H(m)}</div></div>' for p, o, d, m in PAINS)
+    p1 = f'''<section class="page" id="p1">{top("Why MubinFlow")}
+<p class="kick">Payroll and HR for UAE mainland banks and mid-size companies</p>
+<h1>Payroll you can prove.</h1>
+<p class="sub"><b>Figures explained.</b> Actions recorded. Nobody signs blind.</p>
+<p class="lead">For HR, finance, the GM, IT and the auditor: five problems you know, and what MubinFlow does about each.
+Everything here is built and can be shown.</p>
+<div class="pains"><div class="ph hd"><span>Today</span><span>With MubinFlow</span><span>Built in</span></div>{rows}</div>
+<div class="also">
+<div><h3>The books are inside</h3><p>A signed-off pay run posts its journal once to the ledger. Journals, trial balance, periods and close are in the product.</p></div>
+<div><h3>One switch hides pay</h3><p>Hide amounts masks money on screens and PDFs and holds it out of exports. The IT seat has no page that shows pay.</p></div>
+<div><h3>Set up for your sector</h3><p>Bank, insurer or construction profiles switch on the modules and wording for that sector.</p></div>
+</div>
+{foot(NOTE, "Page 1 of 2")}</section>'''
+    steps = [
+        ("3", "Click a figure", "Open a payslip, click a worked-out figure, then find a UAE national's pension.",
+         "Rule, inputs, source status. Pension reads Not computed, with the reason.", "Nothing is hidden or guessed."),
+        ("3", "Review the month", "Open the October pay run review.",
+         "Two people held out of the file for no valid account; a reason for each change since September.", "Errors stop before the file."),
+        ("4", "Sign off", "Open the sign-off screen as HR, the preparer; then sign off as the GM.",
+         "The preparer cannot sign. The chain shows who prepared, checked and is waiting.", "Nobody signs twice."),
+        ("3", "Open the ledger", "Open the trial balance after sign-off.",
+         "The run's journal, posted once, and periods with a close another person signs.", "The books are inside."),
+        ("3", "Test the audit trail", "Check the chain, edit one entry, check again.",
+         "Every entry fits; after the edit, the break is named by entry number.", "Changes are detectable."),
+        ("4", "Hide the money", "Switch on Hide amounts; open a payslip PDF; sign in as IT, then the auditor.",
+         "Amounts masked. IT sees no pay. The auditor's seat is read-only and ends on a date.", "Pay stays private."),
+    ]
+    srows = "".join(
+        f'<div class="st"><div class="n">{i}</div><div><h3>{H(t)} <span class="g">· {m} min</span></h3><p>{H(do)}</p>'
+        f'<p class="g">See: {H(see)}</p></div><div class="proves"><span class="hd">Proves</span>{H(pr)}</div></div>'
+        for i, (m, t, do, see, pr) in enumerate(steps, 1))
+    p2 = f'''<section class="page" id="p2">{top("Why MubinFlow")}
+<p class="kick">Ask for this at the first meeting</p>
+<h1 class="m">Your 20-minute proof.</h1>
+<p class="lead">Six steps on sample data, one claim each. If one fails, you have learned something.</p>
+<div class="steps">{srows}</div>
+<div class="two">
+<div><p class="hd">Who it is for</p><ul>
+<li><b>HR manager.</b> Pay run, letters and exits, no chasing.</li>
+<li><b>Finance head.</b> Ledger, reconciliation, a second-signed close.</li>
+<li><b>General manager.</b> A sign-off screen that shows what is signed.</li>
+<li><b>IT manager.</b> Seats and access review; no pay on IT screens.</li>
+<li><b>Auditor.</b> A read-only seat and the working behind each figure.</li></ul></div>
+<div><p class="hd">Set up for your sector</p><ul>
+<li><b>Three profiles:</b> bank, insurer, construction.</li>
+<li><b>Each sets</b> modules, wording and rule values offered.</li>
+<li><b>Construction</b> adds site crews, trades and crew papers.</li>
+<li><b>Insurer</b> adds regulated roles and commission pages.</li>
+<li><b>You confirm</b> each rule value; changes preview first.</li></ul></div>
+</div>
+<div class="contact"><div><h2>Book the 20 minutes</h2><p class="g" style="margin:0">Tell us the date and who should be in the room.</p></div>
+<div class="f"><div><b>Contact</b>Name</div><div><b>Phone</b>+971 ·· ··· ····</div><div><b>Email</b>name@company.ae</div></div></div>
+{foot(NOTE, "Page 2 of 2")}</section>'''
+    return page("MubinFlow: why MubinFlow", p1 + p2)
+
+
+# ------------------------------------------------------------------ Comparison (2 pages)
+MARK = {"M": ("b", "shown in the demonstration"), "D": ("h", "documented by the vendor"), "N": ("n", "not documented in the pages we read")}
+
+
+def vcell(key, who):
+    r = CELLS[key]
+    st, _, srcs = r["b" if who == "b" else "k"]
+    return st, sorted(SRC[x] for x in srcs)
+
+
+ROWS = [  # (group or None, key for cells, label, override status per vendor)
+    ("Control and audit", None, None, None),
+    (None, "why", "Click any figure: see the rule, the inputs and the source", None),
+    (None, "audit", "An audit trail you can test, with a verify check", None),
+    (None, "nosigner", "Nobody signs a pay run twice, enforced on the server", None),
+    (None, "auditor", "A read-only auditor seat that expires", None),
+    (None, "hide", "One switch hides pay; IT sees none", None),
+    (None, "bankmatch", "Bank statement match, preparer and signer differ", None),
+    ("Books, UAE rules and sectors", None, None, None),
+    (None, "ledger", "A general ledger inside the product, not an export", None),
+    (None, "wps", "WPS route recorded per company, with late alerts", None),
+    (None, "notcomp", "A payslip says what it did not calculate", None),
+    (None, "emi", "Emiratisation: what one hire changes, before you hire", None),
+    (None, "cfg", "Set up per sector: bank, insurer, construction", None),
+    ("Where we are level", None, None, None),
+    (None, "wps", "WPS salary file generated and checked", ("D", "D")),
+]
+
+
+def mark(st, srcs):
+    cls = {"M": "b", "D": "h", "N": "n"}[st]
+    s = "".join(f"<sup>{n}</sup>" for n in [", ".join(map(str, srcs))]) if srcs else ""
+    return f'<span class="s {cls}"></span>{s}'
+
+
+def compare_table():
+    out = []
+    used = set()
+    for grp, key, label, ov in ROWS:
+        if grp:
+            out.append(f'<tr class="grp"><td colspan="4">{H(grp)}</td></tr>')
+            continue
+        cells = []
+        for who in ("b", "k"):
+            st, srcs = vcell(key, who)
+            if key == "wps" and ov:
+                st = "D"
+            elif st == "P":
+                st = "D"
+            else:
+                st = "N" if st == "ND" else st
+            used.update(srcs)
+            cells.append(mark(st, srcs))
+        out.append(f'<tr><td>{H(label)}</td><td class="c us">{mark("M", [])}</td><td class="c">{cells[0]}</td><td class="c">{cells[1]}</td></tr>')
+    return "".join(out), used
+
+
+AHEAD = [
+    ("A native mobile app",
+     "Bayzat documents iOS and Android apps, Keka an Android app [12, 21].",
+     "Screens adapt to a phone browser; no native app.",
+     "Approvers use a phone browser. Need a store app? Tell us first."),
+    ("Paying the bank directly",
+     "Bayzat names exchange-house routes [10]; Keka a SIF file [14].",
+     "We make and check the file; a person records the reply.",
+     "The last step stays with your bank, with the file checked first."),
+    ("AI assistants",
+     "Bayzat documents assistants [8]; Keka a Copilot [18].",
+     "Rule-based finders; no AI assistant today.",
+     "Pay figures follow stated rules you can open."),
+    ("Applicant-tracking depth",
+     "Both document AI CV ranking and video interviews [9, 19].",
+     "Requisitions to a signed-off offer.",
+     "Recruiting at volume? Keep a dedicated sourcing tool."),
+    ("Several entities and currencies",
+     "Keka documents a payroll per trade licence [13]; Bayzat 130+ currencies [1].",
+     "One legal entity and one currency per account.",
+     "Built for one employer paying in dirhams. Groups should ask first."),
+    ("UAE-national pension",
+     "Keka documents GPSSA contributions [14].",
+     "Shown as Not computed, with the reason.",
+     "We mark the gap instead of guessing."),
+]
+
+
+def compare():
+    rows, used = compare_table()
+    ahead = "".join(
+        f'<div><h3>{H(t)}</h3><p><b>They:</b> {H(a)}</p><p><b>Us:</b> {H(u)}</p><p><b>We say:</b> {H(s)}</p></div>'
+        for t, a, u, s in AHEAD)
+    p1 = f'''<section class="page" id="c1">{top("Comparison · MubinFlow, Bayzat, Keka")}
+<p class="kick">Side by side, on what a bank audits</p>
+<h1 class="m">Ahead where banks audit. Honest where not.</h1>
+<table><thead><tr><th>What a bank can test</th><th class="us">MubinFlow</th><th>Bayzat</th><th>Keka</th></tr></thead><tbody>{rows}</tbody></table>
+<div class="legend"><span><i class="s b"></i> shown in the demonstration</span><span><i class="s h"></i> documented by the vendor</span>
+<span><i class="s n"></i> not documented in the pages we read</span></div>
+<p class="cap" style="margin:4px 0 0">An empty mark does not mean the vendor lacks the feature. Keka's half mark on signing is its India page. Numbers are sources, overleaf; retrieved {DATE}.</p>
+<h2 style="margin-top:14px;font-size:17px">Where they are ahead, and what we say</h2>
+<div class="ahead">{ahead}</div>
+{foot("Sample data: Zarqan Demo Bank is fictional. Detailed matrix: MubinFlow-Comparison-Evidence.pdf.", "Front")}</section>'''
+    qs = [
+        ("Show me how an auditor tests that the audit trail was not changed.",
+         "Check the chain; edit one entry and check again, and the break is named by entry. The page says it detects a change and is not a legal proof."),
+        ("Can the person who prepared a pay run also sign it off? Where is that enforced?",
+         "No. The preparer cannot sign; the rule is enforced on the server, not only on screen. Who signs each step is set per company."),
+        ("Pick any payslip figure. Show the rule, the inputs and where the rule came from. What if it cannot be calculated?",
+         "Click the figure for rule, inputs and a source status, with a PDF. A UAE national's pension reads Not computed, with the reason."),
+        ("Before the salary file leaves, what stops a wrong account or an unconfirmed WPS route?",
+         "A run check holds out anyone with no valid account; the file is checked on account numbers, routing and totals; the WPS route is recorded per company, with due date and late alert."),
+        ("Can I give my external auditor access that expires, with the papers in one place?",
+         "A read-only seat with an end date and an evidence room. The page lists what the seat can and cannot open."),
+        ("Who in IT can see salaries? Can I hide amounts on screens, PDFs and exports?",
+         "The IT seat has no page that shows pay. One Hide amounts switch masks money on screens and PDFs and holds it out of exports."),
+        ("Where does payroll land in my books, and can I lock a closed month?",
+         "A signed-off run posts its journal once. A closed month is locked in the ledger, and a second person signs the close."),
+        ("How do you record personal data held and requests from individuals?",
+         "A register of personal data held, individuals' requests with decisions, a retention run and privacy settings."),
+    ]
+    qrows = "".join(f'<div class="q"><div class="n">{i}</div><div><h3>{H(q)}</h3></div><div class="a"><p>{H(a)}</p></div></div>'
+                    for i, (q, a) in enumerate(qs, 1))
+    switch = [
+        ("Check your file first.", "The import check reads a sample file row by row and lists the problems."),
+        ("Start from a sector profile.", "Then confirm each rule value, and preview a rule change before it applies."),
+        ("Try it on a copy.", "A what-if runs on a copy of a pay run and changes nothing."),
+        ("Post to your own accounts.", "Journals export with your own account codes."),
+        ("Connect on your terms.", "API keys and webhooks are set up in Setup."),
+        ("Agree the plan with us.", "Data migration and timing are agreed per client."),
+    ]
+    sw = "".join(f"<p><b>{H(a)}</b> {H(b)}</p>" for a, b in switch)
+    srcs = " · ".join(f"<b>{n}</b> {H(SRC_TEXT[n])}" for n in sorted(used | {12, 21, 10, 8, 19, 9, 18, 13, 14, 1}))
+    p2 = f'''<section class="page" id="c2">{top("Comparison · questions to ask any vendor")}
+<p class="kick">Back page</p>
+<h1 class="m">Eight questions to ask any vendor, us included.</h1>
+<p class="lead" style="margin-bottom:8px">Ask for the answer on a screen, not a slide. Here is what MubinFlow shows.</p>
+<div class="qs">{qrows}</div>
+<div class="strip"><h2 style="font-size:17px;margin:0">Switching is smaller than you think</h2><div class="l">{sw}</div></div>
+<p class="hd" style="margin:10px 0 0">Vendor sources, public pages, retrieved {DATE}</p>
+<p class="srcs">{srcs}</p>
+{foot("Sample data: Zarqan Demo Bank is fictional. No prices are compared.", "Back")}</section>'''
+    return page("MubinFlow: comparison", p1 + p2)
+
+
+# ------------------------------------------------------------------ Features (4 pages)
+def shot(img, tag="Sample data", pos=""):
+    return f'<div class="shot"><img src="../../img/{img}" alt="Product screen on sample data"><span class="tag" style="{pos}">{tag}</span></div>'
+
+
+def manifest_modules():
+    mods = []
+    for raw in open(os.path.join(HERE, "..", "features-src", "manifest.txt"), errors="ignore").read().splitlines():
+        if raw.startswith("## "):
+            f = [x.strip() for x in raw[3:].split("|")]
+            mods.append(f)
+    return mods
+
+
+def handover_names():
+    names, on = [], False
+    for raw in open(os.path.join(HERE, "..", "features-src", "manifest.txt"), errors="ignore").read().splitlines():
+        if raw.startswith("## handover"):
+            on = True
+        elif on and raw.strip() and not raw.startswith("#"):
+            names.append(raw.split("|")[1].strip())
+    return names
+
+
+OUTCOMES = [
+    ("Pay the right people the right amount", [
+        "A monthly run with steps and signers set per company",
+        "Payslips as PDFs, with anything not computed marked",
+        "Corrections after sign-off: one asks, another decides, the difference is paid next run",
+        "Gratuity and final settlement from the contract, the service and the rule pack"]),
+    ("Send a salary file that is already checked", [
+        "The WPS salary file, and a bank file in another layout",
+        "A check on account numbers, routing and totals before the file is used",
+        "The route recorded per company, with due date and late alert",
+        "A record of where the file went, with the bank's result lines"]),
+    ("Close the month with the books already in", [
+        "Journals, trial balance, periods and close inside the product",
+        "Bank statement import and match, signed by someone other than the preparer",
+        "Supplier bills with bank-change verification and a statement check",
+        "Journal export with your own account codes"]),
+    ("Show control to the people who ask", [
+        "A hash-chained audit trail with a verify check",
+        "A read-only auditor seat that ends on a date",
+        "A page of duties kept apart, and a second-step code check on sensitive routes",
+        "One switch that hides amounts on screens, PDFs and exports"]),
+    ("Know your people and your papers", [
+        "Expiry lists for labour card, Emirates ID, passport and visa dates",
+        "PRO cases and a register of government letters",
+        "Emiratisation: what one hire or one departure changes",
+        "A register of personal data held, with individuals' requests"]),
+    ("Run joining, leaving and daily requests", [
+        "Onboarding and exit checklists, a settlement document signed in the app",
+        "Leave, attendance and shifts, with the hours that become pay inputs",
+        "One decisions inbox, with sign-off chains",
+        "Letters from templates with a check code; payslips and reports in Arabic PDFs"]),
+]
+
+
+def features():
+    cover_top = top("Features")
+    p1 = f'''<section class="page">{cover_top}
+<p class="kick">What MubinFlow does for you</p>
+<h1 class="m">Run the month so that it can be defended.</h1>
+<p class="lead">Four things a reader can see in a demonstration. Every screen below is the product on sample data.</p>
+<div class="hero side"><div><h2>See why every figure is what it is</h2>
+<p class="t" style="font-size:15px">Click a figure on a payslip and see the rule, the inputs and where the rule came from. Export it as a PDF for the file.</p></div>{shot("explain.jpg")}</div>
+<div class="hero"><h2>Catch the error before the file exists</h2>
+<p class="t">The review holds out anyone who cannot be paid, says why, and lists what moved since last month. Hide amounts keeps the money off the screen.</p>{shot("hide.jpg", "Sample data · Hide amounts on")}</div>
+{foot(NOTE, "Page 1 of 4")}</section>'''
+    p2 = f'''<section class="page">{cover_top}
+<div class="hero side"><div><h2>Make sign-off a decision, not a gamble</h2>
+<p class="t" style="font-size:15px">The sign-off screen shows what is being signed, the checks, and who prepared, who checked and who is waiting. The preparer cannot sign, and the server enforces it.</p></div>{shot("approve.jpg", pos="left:auto;right:8px")}</div>
+<div class="hero" style="margin-top:22px"><h2>Give the auditor a test</h2>
+<p class="t">Every action is a linked entry. Check the chain; edit one entry to see the break named by number. The page says the check detects a change and is not a legal proof.</p>{shot("audit-broken.jpg", "Sample data · after one entry was edited")}</div>
+<div class="two" style="margin-top:6px"><div><p class="hd">Also in the demonstration</p><ul>
+<li><b>The ledger.</b> A signed-off run posts its journal once.</li>
+<li><b>Not computed.</b> Gaps are marked, never guessed.</li>
+<li><b>Entry fixes.</b> A corrected IBAN, name or date is proposed beside the field; nothing changes until someone accepts.</li></ul></div>
+<div><p class="hd">&nbsp;</p><ul>
+<li><b>Auditor seat.</b> Read-only, ends on a date.</li>
+<li><b>IT seat.</b> No page that shows pay.</li>
+<li><b>Sector setup.</b> Bank, insurer or construction profile.</li></ul></div></div>
+{foot(NOTE, "Page 2 of 4")}</section>'''
+    INTRO = ["The monthly run, with the working visible.", "A file that is checked before it leaves.",
+             "Payroll posts to the ledger; a second person signs the close.", "Answers ready for the auditor, the GM and IT.",
+             "Papers, renewals and UAE workforce records together.", "From offer to settlement, and the requests between."]
+    oc = "".join(f'<div><h2>{H(t)}</h2><p class="g" style="margin-bottom:6px">{H(INTRO[i])}</p><ul>{"".join(f"<li>{H(x)}</li>" for x in items)}</ul></div>'
+                 for i, (t, items) in enumerate(OUTCOMES))
+    p3 = f'''<section class="page">{cover_top}
+<p class="kick">Modules by outcome</p>
+<h1 class="m">What you get, in the order you feel it.</h1>
+<p class="lead">Six outcomes, each made of features that are built and shown on the demonstration.</p>
+<div class="mods">{oc}</div>
+<div class="also" style="margin-top:28px">
+<div><h3>Arabic and English</h3><p>Payslips and reports download as right-to-left Arabic PDFs.</p></div>
+<div><h3>Phone and desktop</h3><p>Screens adapt to a phone browser. Four display themes.</p></div>
+<div><h3>Set up for your sector</h3><p>Bank, insurer or construction profiles change modules, wording and rule values offered.</p></div></div>
+{foot(NOTE, "Page 3 of 4")}</section>'''
+    mods = [m for m in manifest_modules() if m[0] != "handover"]
+    grid = "".join(f"<div><h3>{H(m[1])}</h3><p>{H(m[2])}</p></div>" for m in mods)
+    p4 = f'''<section class="page">{cover_top}
+<p class="kick">Every module</p>
+<h1 class="m">The whole product at a glance.</h1>
+<div class="grid3" style="margin-top:12px">{grid}</div>
+<p class="hd" style="margin-top:16px">Available at handover, not yet shown in the demonstration</p>
+<p class="cap" style="font-size:12px;color:var(--ink-2)">Some items on the build list are for delivery at handover and are not shown in the demonstration. They are named in MubinFlow-Feature-Catalogue.pdf, which also lists every feature that is built.</p>
+<div class="contact"><div><h2>See it on the demonstration</h2><p class="g" style="margin:0">Ask for the 20-minute proof.</p></div>
+<div class="f"><div><b>Contact</b>Name</div><div><b>Phone</b>+971 ·· ··· ····</div><div><b>Email</b>name@company.ae</div></div></div>
+{foot(NOTE, "Page 4 of 4")}</section>'''
+    return page("MubinFlow: features", p1 + p2 + p3 + p4)
+
+
+def check_words(name, text):
+    plain = re.sub(r"<[^>]+>", " ", text)
+    for b in BANNED:
+        for m in re.finditer(b, plain, re.I):
+            print("BANNED", name, plain[max(0, m.start() - 40):m.end() + 40].replace("\n", " "))
+
+
+for name, fn in (("why", why), ("compare", compare), ("features", features)):
+    t = fn()
+    check_words(name, t)
+    open(os.path.join(OUT, name + ".html"), "w").write(t)
+print("built")

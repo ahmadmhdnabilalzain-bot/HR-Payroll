@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build docs/marketing/MubinFlow-vs-Bayzat-Keka.pdf (5 pages). Run from the repository root.
+# Build docs/marketing/MubinFlow-Comparison-Evidence.pdf (5 pages). Run from the repository root.
 # Rows live in compare_rows.py; build_compare.py checks every code path exists, then writes page.html.
 set -euo pipefail
 python3 docs/marketing/src/build_compare.py

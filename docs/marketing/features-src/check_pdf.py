@@ -14,7 +14,7 @@ import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-pdf = sys.argv[1] if len(sys.argv) > 1 else "docs/marketing/MubinFlow-Features.pdf"
+pdf = sys.argv[1] if len(sys.argv) > 1 else "docs/marketing/MubinFlow-Feature-Catalogue.pdf"
 
 
 def norm(s):

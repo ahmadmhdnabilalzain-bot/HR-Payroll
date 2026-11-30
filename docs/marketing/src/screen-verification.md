@@ -1,4 +1,4 @@
-# Screen verification for MubinFlow-vs-Bayzat-Keka.pdf (30 Nov 2026)
+# Screen verification for MubinFlow-Comparison-Evidence.pdf (30 Nov 2026)
 
 Every row of the comparison sheet (the lead ten and the 36 table rows) was opened on a production build of the web demo
 (`pnpm --filter @payroll/web build`, `vite preview` on port 4447, headless Chromium through Playwright, 1440 px wide).

@@ -1,4 +1,4 @@
-# Feature manifest for MubinFlow-Features.pdf.
+# Feature manifest for MubinFlow-Feature-Catalogue.pdf.
 # Module line:   ## key | Title | one-line blurb
 # Feature line:  IDS | Name | one sentence | TAG | evidence (new rows only: path:...)
 # IDS: old feature-list ids joined with + (a merged entry), or NEW-n for features

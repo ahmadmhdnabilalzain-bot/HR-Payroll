@@ -1,4 +1,4 @@
-"""Rows for MubinFlow-vs-Bayzat-Keka.pdf: one source of truth for the page, the counts and the evidence map.
+"""Rows for MubinFlow-Comparison-Evidence.pdf: one source of truth for the page, the counts and the evidence map.
 
 Rebuilt 30 Nov 2026 under the owner's rule: only differences. A row stays when the salesman can name the specific
 mechanism a vendor does not document; the vendor cell then names it (state-first) and says what the vendor does have.
