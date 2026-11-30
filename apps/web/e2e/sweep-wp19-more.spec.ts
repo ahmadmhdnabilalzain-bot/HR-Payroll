@@ -23,7 +23,7 @@ test("exit-flow-steps-flags-and-settlement", async ({ page }) => {
   await page.getByRole("tab", { name: "To check" }).click();
   await expect(page.getByRole("list", { name: "Legal and pay flags" }))
     .not.toContainText("Final settlement paid");
-  await page.getByRole("tab", { name: "Settlement" }).click();
+  await page.getByRole("tab", { name: "Settlement", exact: true }).click();
   await expect(page.getByRole("tabpanel", { name: "Settlement" })
     .getByText("Gratuity and leave pay so far")).toBeVisible();
   const bad = await new AxeBuilder({ page }).analyze();

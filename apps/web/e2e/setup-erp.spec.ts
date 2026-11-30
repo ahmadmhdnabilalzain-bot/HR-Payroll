@@ -35,18 +35,13 @@ test("erp-ledger-teams-say-nothing-is-connected", async ({ page }) => {
   await page.evaluate(() => { location.hash = "#/setup/erp/erp"; });
   await expect(page.getByRole("heading", { level: 1,
     name: "ERP connection" })).toBeVisible();
-  await expect(page.getByText(/Nothing is connected\./))
+  // Journal export has no live connector: plain words, no switch.
+  await expect(page.getByText(/No live connector is switched on/))
     .toBeVisible();
-  await expect(page.getByRole("region", { name: "Employee sync preview" }))
-    .toContainText("Cost centre");
-  await page.getByRole("button", { name: "Test connection" }).click();
-  await expect(page.getByText(/Not connected\. No request/)).toContainText(
-    "Not connected");
-  await page.getByRole("button", { name: "Edit" }).first().click();
-  await page.getByRole("textbox").fill("on");
-  await page.getByRole("button", { name: "Save" }).click();
-  await expect(page.getByText(/ERP connection set to On/).first())
-    .toBeVisible();
+  await expect(page.getByRole("link", { name: "Open Journal export" }))
+    .toHaveAttribute("href", "#/ledger/export");
+  await expect(page.getByRole("button", { name: "Test connection" }))
+    .toHaveCount(0);
   await shot(page, "erp");
   await settled(page);
   const bad = await new AxeBuilder({ page }).analyze();
@@ -54,7 +49,7 @@ test("erp-ledger-teams-say-nothing-is-connected", async ({ page }) => {
 
   await page.evaluate(() => { location.hash = "#/setup/erp/gl"; });
   await expect(page.getByRole("heading", { level: 1,
-    name: "General ledger" })).toBeVisible();
+    name: "Accounting" })).toBeVisible();
   await expect(page.getByRole("region", { name: "Posting preview" }))
     .toContainText("Total");
   const dl = page.waitForEvent("download");
