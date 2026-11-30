@@ -106,49 +106,47 @@ export const compareQuotes = (lines: readonly RfqLineIn[],
   quotes: readonly QuoteIn[], asOf: string): QuoteComparison => {
   const day = isoDate("asOf", asOf);
   for (const l of lines) nat(`qtyMilli ${l.id}`, l.qtyMilli);
-  const expired = quotes.map((q) => {
+  const seen = quotes.map((q) => {
     nat(`leadDays ${q.supplierId}`, q.leadDays);
-    return isoDate(`validUntil ${q.supplierId}`, q.validUntil) < day;
+    const expired = isoDate(`validUntil ${q.supplierId}`, q.validUntil)
+      < day;
+    const prices = new Map(lines.map((l) => [l.id, priceOf(q, l.id)]));
+    return { q, expired, prices };
   });
-  const prices = quotes.map((q) => lines.map((l) => priceOf(q, l.id)));
   // Lowest valid price per line, and the supplier that takes the line.
-  const low = lines.map((_, li) => {
-    let min: number | null = null;
-    quotes.forEach((_q, qi) => {
-      const p = prices[qi][li];
-      if (!expired[qi] && p !== null && (min === null || p < min)) min = p;
-    });
-    return min;
-  });
+  const low = new Map<string, number | null>();
   const bestByLine: Record<string, string | null> = {};
-  lines.forEach((l, li) => {
+  for (const l of lines) {
+    let min: number | null = null;
     let pick: QuoteIn | null = null;
-    quotes.forEach((q, qi) => {
-      if (expired[qi] || low[li] === null || prices[qi][li] !== low[li]) {
-        return;
-      }
-      if (pick === null || q.leadDays < pick.leadDays
-        || (q.leadDays === pick.leadDays && q.supplierId < pick.supplierId)) {
+    for (const { q, expired, prices } of seen) {
+      const p = prices.get(l.id) ?? null;
+      if (expired || p === null) continue;
+      if (min === null || p < min || (p === min && pick !== null
+        && (q.leadDays < pick.leadDays || (q.leadDays === pick.leadDays
+          && q.supplierId < pick.supplierId)))) {
+        min = p;
         pick = q;
       }
-    });
-    bestByLine[l.id] = pick === null ? null : (pick as QuoteIn).supplierId;
-  });
-  const out: QuoteOut[] = quotes.map((q, qi) => {
+    }
+    low.set(l.id, min);
+    bestByLine[l.id] = pick === null ? null : pick.supplierId;
+  }
+  const out: QuoteOut[] = seen.map(({ q, expired, prices }) => {
     let total = 0n;
-    const qLines = lines.map((l, li) => {
-      const unit = prices[qi][li];
+    const qLines = lines.map((l) => {
+      const unit = prices.get(l.id) ?? null;
       const net = unit === null ? null : purchaseNet(l.qtyMilli, unit);
       if (net !== null) total += B(net);
       return {
         lineId: l.id, unitFils: unit, net,
-        best: !expired[qi] && unit !== null && unit === low[li],
+        best: !expired && unit !== null && unit === low.get(l.id),
       };
     });
     return {
       supplierId: q.supplierId, lines: qLines,
       complete: qLines.every((x) => x.unitFils !== null),
-      expired: expired[qi], netTotal: safe("netTotal", total),
+      expired, netTotal: safe("netTotal", total),
       leadDays: q.leadDays, rank: null, savingFils: 0,
     };
   });
@@ -156,15 +154,14 @@ export const compareQuotes = (lines: readonly RfqLineIn[],
     a.netTotal - b.netTotal || a.leadDays - b.leadDays
     || (a.supplierId < b.supplierId ? -1 : a.supplierId > b.supplierId
       ? 1 : 0));
-  const dearest = ranked.length === 0 ? 0
-    : Math.max(...ranked.map((q) => q.netTotal));
+  const dearest = ranked.reduce((m, q) => Math.max(m, q.netTotal), 0);
   ranked.forEach((q, i) => {
     q.rank = i + 1;
     q.savingFils = dearest - q.netTotal;
   });
   return {
     quotes: out,
-    recommendedId: ranked.length === 0 ? null : ranked[0].supplierId,
+    recommendedId: ranked[0]?.supplierId ?? null,
     bestByLine,
   };
 };
