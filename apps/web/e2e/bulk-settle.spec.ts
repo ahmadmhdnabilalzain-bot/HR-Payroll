@@ -81,14 +81,14 @@ test("book a bulk file, part-pay, resettle, sign off, pay",
     // HR records it paid.
     await asRole(page, /^HR manager/);
     await go(page, "#/bulkexit/resettle/RS-0001");
-    await page.getByLabel("The reference the bank gave").fill("WIRE-9");
+    await page.getByLabel("The payment reference your bank gave").fill("WIRE-9");
     await page.getByRole("button", { name: "Record as paid" }).click();
     await expect(page.getByText(/reference WIRE-9/)).toBeVisible();
 
     // The IT manager is turned away.
     await asRole(page, /^IT manager/);
     await go(page, "#/bulkexit/resettle/RS-0001");
-    await expect(h1(page)).toHaveText("Not available");
+    await expect(h1(page)).toHaveText("This page is for HR");
   });
 
 test("import salary history and set a SWIFT code", async ({ page }, info) => {
