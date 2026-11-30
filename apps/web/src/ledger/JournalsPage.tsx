@@ -3,10 +3,12 @@ import { hrefOf } from "../demo/route";
 import { formatDate, formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Status } from "../pay/parts";
+import { Money } from "../ui/Money";
 import { buttonClass } from "../ui/Button";
 import { ReportPage, type Cell } from "../ui/templates";
 import { DraftActions } from "./Decide";
 import { sourceWord, stateWord } from "./bits";
+import { beforeJournals } from "./claims-ledger";
 import type { Journal } from "./derive";
 import { useLedger, type LedgerApi } from "./sources";
 import { waitingJournals } from "./state";
@@ -69,6 +71,7 @@ function Panels(p: { api: LedgerApi; say: Say }) {
           ))}
         </ul>
       </section>
+      <Before api={api} say={say} />
       {api.ledger.exceptions.length > 0 && (
         <section className={s.card} aria-label={say("exceptions.title")}>
           <h2 className={s.h2}>{say("exceptions.title")}</h2>
@@ -81,6 +84,34 @@ function Panels(p: { api: LedgerApi; say: Say }) {
         </section>
       )}
     </>
+  );
+}
+
+/** Journals from before the demo's ledger: listed, never totalled. */
+function Before(p: { api: LedgerApi; say: Say }) {
+  const { lang } = useLocale();
+  const { api, say } = p;
+  const rows = beforeJournals(api.d, api.mode);
+  if (rows.length === 0) return null;
+  return (
+    <section className={s.card} aria-label={say("before.title")}>
+      <h2 className={s.h2}>{say("before.title")}</h2>
+      <p className={s.note}>{say("before.lede")}</p>
+      <ul className={s.list}>
+        {rows.map((j) => (
+          <li key={j.id} className={s.item}>
+            <span className={s.itemMain}>
+              <a className={s.link} href={hrefOf("ledger", "journals",
+                j.id)}>{j.number}</a>
+              <span className={s.note}>{say(sourceWord(j.source))}
+                {", "}{j.detail}{", "}{formatDate(j.postingDate, lang)}
+              </span>
+            </span>
+            <Money value={fils(j.total)} size="sm" />
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

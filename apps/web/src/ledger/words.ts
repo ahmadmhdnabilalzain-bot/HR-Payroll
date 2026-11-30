@@ -5,6 +5,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { wordVars } from "../tenant/tenant";
 import type { Why } from "./periods";
 import { MAP_WORDS } from "./words-map";
+import { CLAIM_WORDS } from "./words-claims";
 
 /**
  * The ledger's words, English and Arabic together. The shared i18n
@@ -410,6 +411,7 @@ export const WORDS = {
   "state.upToDate": ["Up to date", "محدَّث"],
   "m.state": ["{n} posting rules", "{n} من قواعد الترحيل"],
   ...MAP_WORDS,
+  ...CLAIM_WORDS,
 } as const satisfies Record<string, Pair>;
 
 export type WordKey = keyof typeof WORDS;
