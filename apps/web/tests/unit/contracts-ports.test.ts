@@ -14,6 +14,9 @@ import { adapter as suppliers }
 import { ADAPTERS } from "../../src/wiring/module";
 
 const host: PortHost = { d: buildDemoData(), s: INITIAL };
+/** A store with no orders (the demo now seeds some into INITIAL). */
+const noOrders: PortHost = { d: host.d, s: { ...INITIAL, purchase: {
+  ...INITIAL.purchase, orders: [] } } };
 const withOrder: PortHost = { d: host.d, s: { ...INITIAL, purchase: {
   ...INITIAL.purchase, orders: [{ id: "po-1", number: "PO-0001" } as never,
     { id: "po-2", number: "PO-0002" } as never] } } };
@@ -52,7 +55,7 @@ describe("purchase port on", () => {
   it("finds orders by number", () => {
     purchase.install();
     expect(purchasePort().present).toBe(true);
-    expect(purchasePort().search(host, "")).toEqual([]);
+    expect(purchasePort().search(noOrders, "")).toEqual([]);
     expect(purchasePort().search(withOrder, "0002"))
       .toEqual([{ id: "po-2", label: "PO-0002" }]);
     expect(purchasePort().label(withOrder, "po-1")).toBe("PO-0001");
