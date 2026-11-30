@@ -54,6 +54,7 @@ test("an Other payment links to its item page and back", async ({ page }) => {
   await page.getByLabel(/^Amount/).fill("1500.00");
   await page.getByLabel(/^Why it is paid/).fill("Delivery bonus");
   await page.getByRole("button", { name: "Save the draft" }).click();
+  await page.getByRole("link", { name: /OP-0001: Bonus/ }).click();
   await expect(page).toHaveURL(/#\/otherpay\/OP-0001/);
   await page.getByRole("link", { name: "History, owner and next step" })
     .click();

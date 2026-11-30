@@ -15,6 +15,7 @@ import { mayBillOn, toBill } from "./receipt-derive";
 import { acctLabel } from "./receipt-explain";
 import { qtyOf, qtyText } from "./receipt-qty";
 import type { Pur } from "./usePur";
+import { Empty } from "../ui/templates";
 import g from "./purchase-gr.module.css";
 import s from "../payables/payables.module.css";
 
@@ -110,16 +111,15 @@ export function MatchList(p: { pur: Pur }) {
       <Tabs at="bills" say={say} />
       <p className={s.muted}>{say("inv.intro")}</p>
       <h2 className={s.h2}>{say("inv.ready")}</h2>
-      {ready.length === 0 && <p className={s.muted}>{say("inv.noneReady")}
-      </p>}
+      {ready.length === 0 && <Empty compact title={say("inv.noneReady")} />}
       <ul className={s.rows}>
         {ready.map((o) => <ToBillRow key={o.id} pur={pur} o={o} />)}
       </ul>
       <h2 className={s.h2}>{say("inv.all")}</h2>
-      <div className={s.actions} role="group" aria-label={say("inv.filter")}>
+      <div className={b.seg} role="group" aria-label={say("inv.filter")}>
         {FILTERS.map((f) => (
           <button key={f} type="button" aria-pressed={filter === f}
-            className={`${b.btn} ${filter === f ? b.primary : b.quiet}`}
+            className={b.segItem}
             onClick={() => setFilter(f)}>{say(`inv.f.${f}`)}</button>))}
       </div>
       <div className={g.filters}>
@@ -127,10 +127,9 @@ export function MatchList(p: { pur: Pur }) {
           <input type="search" value={q}
             onChange={(e) => setQ(e.target.value)} /></label>
       </div>
-      {pur.p.invoices.length === 0 && <p className={s.muted}>
-        {say("inv.none")}</p>}
+      {pur.p.invoices.length === 0 && <Empty compact title={say("inv.none")} />}
       {pur.p.invoices.length > 0 && rows.length === 0 && (
-        <p className={s.muted}>{say("gr.noMatch")}</p>)}
+        <Empty compact title={say("gr.noMatch")} />)}
       <ul className={s.rows}>
         {rows.map((i) => <InvoiceRow key={i.id} pur={pur} i={i} />)}
       </ul>

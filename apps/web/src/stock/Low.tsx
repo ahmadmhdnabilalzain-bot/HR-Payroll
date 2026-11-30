@@ -12,6 +12,7 @@ import { lowList, raiseOk, type LowRow } from "./reorder";
 import type { StockAction } from "./state";
 import type { Stock } from "./useStock";
 import type { Say } from "./words";
+import { Empty } from "../ui/templates";
 import s from "./stock.module.css";
 
 const count = (n: number, say: Say) => ({ kind: "count" as const, n,
@@ -90,7 +91,7 @@ export function LowPage(p: { st: Stock }) {
       <p className={s.muted}>{say("reo.intro")}</p>
       <p className={s.honest}>{say(port.present ? "reo.viaPurchase"
         : "reo.noPurchase")}</p>
-      {rows.length === 0 && <p className={s.muted}>{say("low.none")}</p>}
+      {rows.length === 0 && <Empty compact title={say("low.none")} />}
       {rows.length > 0 && <div className={s.actions}>
         <DownloadPdf doc={doc} menu={false} label={say("reo.pdf")}
           filename={`stock-low-${st.today}.pdf`} /></div>}
@@ -146,7 +147,7 @@ export function LowPage(p: { st: Stock }) {
         })}
       </ul>
       <h2 className={s.h2}>{say("reo.reqs")}</h2>
-      {reqs.length === 0 && <p className={s.muted}>{say("reo.reqNone")}</p>}
+      {reqs.length === 0 && <Empty compact title={say("reo.reqNone")} />}
       <ul className={s.rows}>
         {reqs.map((q) => (
           <li key={q.id} className={`${s.row} ${s.reoReq}`}>

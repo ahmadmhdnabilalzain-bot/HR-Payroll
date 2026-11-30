@@ -266,3 +266,7 @@ export const exitdoc = {
   pdfDraftNote: "Issued from the settlement as it stood on the date " +
     "above.",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { exitdoc: typeof exitdoc }
+}

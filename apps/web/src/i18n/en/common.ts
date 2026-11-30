@@ -20,3 +20,7 @@ export const common = {
   employees: { one: "{count} employee", other: "{count} employees" },
   days: { one: "{count} day", other: "{count} days" },
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { common: typeof common }
+}

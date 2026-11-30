@@ -138,3 +138,7 @@ export const resign: ArOf<typeof en> = {
   pdfDate: "التاريخ",
   pdfEmployee: "الموظف",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { resign: typeof resign }
+}

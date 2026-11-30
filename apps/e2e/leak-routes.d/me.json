@@ -1,0 +1,93 @@
+{
+ "manager": [
+  "#/me/payslips",
+  "#/me/documents",
+  "#/me/leave",
+  "#/me/profile",
+  "#/me/requests"
+ ],
+ "employee": [
+  "#/me/payslips",
+  "#/me/documents",
+  "#/me/leave",
+  "#/me/profile",
+  "#/me/requests"
+ ],
+ "finance_officer": [
+  "#/me/payslips",
+  "#/me/documents",
+  "#/me/leave",
+  "#/me/profile",
+  "#/me/requests"
+ ],
+ "accountant": [
+  "#/me/payslips",
+  "#/me/documents",
+  "#/me/leave",
+  "#/me/profile",
+  "#/me/requests"
+ ],
+ "pro_coordinator": [
+  "#/me/payslips",
+  "#/me/documents",
+  "#/me/leave",
+  "#/me/profile",
+  "#/me/requests"
+ ],
+ "office_admin": [
+  "#/me/payslips",
+  "#/me/documents",
+  "#/me/leave",
+  "#/me/profile",
+  "#/me/requests"
+ ],
+ "compliance_officer": [
+  "#/me/payslips",
+  "#/me/documents",
+  "#/me/leave",
+  "#/me/profile",
+  "#/me/requests"
+ ],
+ "fleet_manager": [
+  "#/me/payslips",
+  "#/me/documents",
+  "#/me/leave",
+  "#/me/profile",
+  "#/me/requests"
+ ],
+ "recruiter": [
+  "#/me/payslips",
+  "#/me/documents",
+  "#/me/leave",
+  "#/me/profile",
+  "#/me/requests"
+ ],
+ "branch_manager": [
+  "#/me/payslips",
+  "#/me/documents",
+  "#/me/leave",
+  "#/me/profile",
+  "#/me/requests"
+ ],
+ "auditor_readonly": [
+  "#/me/payslips",
+  "#/me/documents",
+  "#/me/leave",
+  "#/me/profile",
+  "#/me/requests"
+ ],
+ "sales_manager": [
+  "#/me/payslips",
+  "#/me/documents",
+  "#/me/leave",
+  "#/me/profile",
+  "#/me/requests"
+ ],
+ "sales_rep": [
+  "#/me/payslips",
+  "#/me/documents",
+  "#/me/leave",
+  "#/me/profile",
+  "#/me/requests"
+ ]
+}

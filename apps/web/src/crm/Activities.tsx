@@ -3,7 +3,7 @@ import { isoValid } from "@payroll/engine/crm";
 import type { CrmActivity, CrmRecordKind } from "../api/contract";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { Page } from "./bits";
+import { Empty, Page } from "./bits";
 import { crmHref } from "./pipe-util";
 import type { Crm } from "./useCrm";
 import s from "./crm-pipeline.module.css";
@@ -183,7 +183,7 @@ export function ActivityList(p: { crm: Crm }) {
         </div>
         <p className={s.muted} role="status">{say("act.count",
           { n: rows.length })}</p>
-        {rows.length === 0 && <p className={s.muted}>{say("act.none")}</p>}
+        {rows.length === 0 && <Empty text={say("act.none")} />}
         <ul className={s.rows}>
           {rows.map((a) => {
             const isLate = overdue(a, crm.today);
@@ -197,7 +197,7 @@ export function ActivityList(p: { crm: Crm }) {
                   </span>
                   <span>{a.doneOn !== null ? say("act.doneOn",
                     { date: crm.day(a.doneOn) }) : a.due === null
-                    ? say("act.noDue") : say("act.due",
+                    ? <bdi>{say("act.noDue")}</bdi> : say("act.due",
                       { date: crm.day(a.due) })}
                   {isLate && <> <span className={s.tag}>
                     {say("act.overdueTag")}</span></>}

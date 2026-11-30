@@ -247,3 +247,7 @@ export const exitdoc: ArOf<typeof en> = {
   pdfTotal: "مجموع البنود المحسوبة",
   pdfDraftNote: "صدرت من التسوية كما كانت في التاريخ أعلاه.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { exitdoc: typeof exitdoc }
+}

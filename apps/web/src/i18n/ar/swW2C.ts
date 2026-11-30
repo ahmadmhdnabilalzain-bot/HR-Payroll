@@ -41,3 +41,7 @@ export const swW2C: ArOf<typeof en> = {
   opsFromMeeting: "من اجتماع",
   opsNoSchedule: "لا جدول",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swW2C: typeof swW2C }
+}

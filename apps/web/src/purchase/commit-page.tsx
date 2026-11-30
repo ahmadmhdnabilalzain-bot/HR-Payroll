@@ -15,6 +15,7 @@ import {
 } from "./commit-table";
 import { ctxOf, money, type RepCtx } from "./report-ctx";
 import type { Pur } from "./usePur";
+import { Empty } from "../ui/templates";
 import r from "./purchase-rep.module.css";
 import s from "../payables/payables.module.css";
 
@@ -118,7 +119,7 @@ function Groups(p: { c: RepCtx; by: GroupBy; setBy: (b: GroupBy) => void;
           </select></label>
       </div>
       {p.groups.length === 0
-        ? <p className={s.muted}>{c.say("rep.groupsNone")}</p>
+        ? <Empty compact title={c.say("rep.groupsNone")} />
         : <div className={s.scroll}><table className={s.table}>
           <thead><tr>
             <th>{c.say(p.by === "supplier" ? "rep.col.supplier"

@@ -15,6 +15,7 @@ import { acctLabel, receiptExplain, receivedLines, receivedValue } from
 import { qtyOf, qtyText } from "./receipt-qty";
 import { stockIntents } from "./stock-intents";
 import type { Pur } from "./usePur";
+import { Empty } from "../ui/templates";
 import g from "./purchase-gr.module.css";
 import s from "../payables/payables.module.css";
 
@@ -93,8 +94,7 @@ export function ReceiptList(p: { pur: Pur }) {
       <p className={s.muted}>{say(pur.pay === null ? "gr.introOff"
         : "gr.intro")}</p>
       <h2 className={s.h2}>{say("gr.waiting")}</h2>
-      {waiting.length === 0 && <p className={s.muted}>
-        {say("gr.noneWaiting")}</p>}
+      {waiting.length === 0 && <Empty compact title={say("gr.noneWaiting")} />}
       <ul className={s.rows}>
         {waiting.map((o) => <WaitingRow key={o.id} pur={pur} o={o} />)}
       </ul>
@@ -116,10 +116,9 @@ export function ReceiptList(p: { pur: Pur }) {
           <input type="search" value={q}
             onChange={(e) => setQ(e.target.value)} /></label>
       </div>
-      {pur.p.receipts.length === 0 && <p className={s.muted}>
-        {say("gr.none")}</p>}
+      {pur.p.receipts.length === 0 && <Empty compact title={say("gr.none")} />}
       {pur.p.receipts.length > 0 && rows.length === 0 && (
-        <p className={s.muted}>{say("gr.noMatch")}</p>)}
+        <Empty compact title={say("gr.noMatch")} />)}
       <ul className={s.rows}>
         {rows.map((r) => <ReceiptRow key={r.id} pur={pur} r={r} />)}
       </ul>

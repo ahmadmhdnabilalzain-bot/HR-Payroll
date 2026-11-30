@@ -1,9 +1,9 @@
 import { Suspense } from "react";
-import { hrefOf, navigate } from "../../demo/route";
+import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { maySee } from "../../ledger/LedgerView";
 import { Outside } from "../../shell/Outside";
-import { TabsBar } from "../../ui/TabsBar";
+import { buttonClass } from "../../ui/Button";
 import { Loading, PageHead } from "../../ui/templates";
 import { CreditTab } from "./CreditTab";
 import { FilesTab } from "./FilesTab";
@@ -24,11 +24,13 @@ export function PayxPage(p: { rest: string[] }) {
     <div className={s.page}>
       <PageHead title={say("title")} lede={say("lede")}
         crumbs={[{ label: say("crumb"), href: hrefOf("books") }]} />
-      <TabsBar label={say("tabs")} activeId={tab}
-        items={TABS.map((id) => ({ id, label: say(`tab.${id}`) }))}
-        closeLabel={(t) => t}
-        onSelect={(id) => navigate("books", "payables",
-          ...(id === "fx" ? [] : [id]))} />
+      <nav aria-label={say("tabs")} className={s.acts}>
+        {TABS.map((id) => (
+          <a key={id} className={buttonClass(id === tab ? "primary"
+            : "quiet")} aria-current={id === tab ? "page" : undefined}
+            href={hrefOf("books", "payables", ...(id === "fx" ? [] : [id]))}>
+            {say(`tab.${id}`)}</a>))}
+      </nav>
       <Suspense fallback={<Loading label={say("loading")} page />}>
         {tab === "fx" ? <FxTab /> : tab === "credit" ? <CreditTab />
           : <FilesTab />}

@@ -4,8 +4,8 @@ import { sessionTask } from "../home/inbox/session-rows";
 import type { TaskRow } from "../kernel/define";
 import { hrefOf } from "../demo/route";
 import { requestsNow, type RequestNow } from "../people/hiring/model";
-import { seatOfSession } from "../payrun/flow/model";
-import { meOf } from "../payrun/flow/view";
+import { seatOfSession } from "../signoff/helpers";
+import { meOf } from "../signoff/helpers";
 import { chainOfExtras, checkOf, needsFinance } from "./model";
 import { sayIn } from "./words";
 

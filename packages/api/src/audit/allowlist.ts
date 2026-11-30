@@ -5,7 +5,9 @@ import { ISO_DATE, TIME_CHECKS } from "./allowlist-time";
 import { HR_CHECKS } from "./hr-allowlist";
 import { EXPENSE_AUDIT_CHECKS } from "./allowlist-expenses";
 import { LEDGER_AUDIT_CHECKS } from "./allowlist-ledger";
+import { OTHER_PAY_AUDIT_CHECKS } from "./allowlist-other-pay";
 import { PAY_AUDIT_CHECKS } from "./allowlist-pay";
+import { FILE_LIFE_AUDIT_CHECKS } from "./allowlist-file-life";
 import { PAYMENT_AUDIT_CHECKS } from "./allowlist-payment";
 import { WARNING_AUDIT_CHECKS } from "./allowlist-warnings";
 import { EXIT_POLICY_AUDIT_CHECKS } from "./allowlist-exit-policy";
@@ -86,6 +88,8 @@ const CHECKS: Record<string, Check> = {
   ...LEDGER_AUDIT_CHECKS,
   ...PAY_AUDIT_CHECKS,
   ...PAYMENT_AUDIT_CHECKS,
+  ...OTHER_PAY_AUDIT_CHECKS,
+  ...FILE_LIFE_AUDIT_CHECKS,
   ...WARNING_AUDIT_CHECKS,
   ...EXIT_POLICY_AUDIT_CHECKS,
   ...PRO_AUDIT_CHECKS,

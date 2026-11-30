@@ -1,0 +1,16 @@
+{
+ "hr": [
+  "#/reports/gratuity-provision",
+  "#/reports/gratuity-liability",
+  "#/reports/employer-cost"
+ ],
+ "gm": [
+  "#/reports/gratuity-provision",
+  "#/reports/gratuity-liability",
+  "#/reports/employer-cost"
+ ],
+ "finance_officer": [
+  "#/reports/gratuity-provision",
+  "#/reports/gratuity-liability"
+ ]
+}

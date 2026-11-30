@@ -13,6 +13,7 @@ import { perfRows, sortPerf, type PerfRow, type PerfSort } from
 import { perfColumns, perfDoc } from "./perf-table";
 import { ctxOf, money, qtyText, type RepCtx } from "./report-ctx";
 import type { Pur } from "./usePur";
+import { Empty } from "../ui/templates";
 import r from "./purchase-rep.module.css";
 import s from "../payables/payables.module.css";
 
@@ -60,7 +61,7 @@ export function Performance(p: { pur: Pur }) {
         <DownloadData source={doc} filename={c.say("rep.perf.file")} />
       </div>
       {rows.length === 0
-        ? <p className={s.note}>{c.say("rep.perf.empty")}</p>
+        ? <Empty compact title={c.say("rep.perf.empty")} />
         : <div className={s.scroll}><table className={s.table}>
           <thead><tr>{cols.map((x) => <th key={x.label}
             className={x.end === true ? s.num : undefined}>{x.label}</th>)}

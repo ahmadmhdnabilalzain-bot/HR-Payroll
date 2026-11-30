@@ -74,3 +74,7 @@ export const inbox = {
   teamAway: "Away",
   teamNoRecord: "No record",
 };
+
+declare module "../types" {
+  interface EnCatalogParts { inbox: typeof inbox }
+}

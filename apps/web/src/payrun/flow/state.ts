@@ -5,6 +5,7 @@ import {
   type ChainId,
   type Signs,
 } from "./chain";
+import { clean } from "../../signoff/helpers";
 import {
   issued,
   whyNotClose,
@@ -51,10 +52,6 @@ export const RUNFLOW_TYPES = ["rf-chain", "rf-check", "rf-check-undo",
 type Host = RunFlowSlice & { role: string; readOnly: boolean;
   seatGrants: readonly string[]; decided: Record<string, string> };
 
-/* eslint-disable no-control-regex */
-const CLEAN = /[\u0000-\u001f\u007f‪-‮⁦-⁩]/g;
-export const clean = (t: string, max: number): string =>
-  t.replace(CLEAN, " ").trim().slice(0, max);
 
 const swap = <S extends Host>(s: S, f: Partial<RunFlow>): S =>
   ({ ...s, runFlow: { ...s.runFlow, ...f } });
@@ -160,3 +157,5 @@ export function reduceRunFlow<S extends Host>(s: S, a: RunFlowAction): S {
     }
   }
 }
+
+export { clean };

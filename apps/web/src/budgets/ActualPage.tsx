@@ -131,12 +131,12 @@ export function ActualPage(p: { bud: Bud; cc?: string | undefined }) {
           <Tabs at="actual" say={say} />
           {drill !== undefined ? <a href={hrefOf("budgets", "actual")}>
             {say("act.back")}</a> : (
-            <div className={s.seg} role="group"
+            <div className={b.seg} role="group"
               aria-label={say("act.kind")}>
               {[false, true].map((k) => (
                 <button key={String(k)} type="button" aria-pressed={
-                  income === k} className={`${b.btn} ${income === k
-                  ? b.primary : b.quiet}`} onClick={() => setIncome(k)}>
+                  income === k} className={b.segItem}
+                  onClick={() => setIncome(k)}>
                   {say(k ? "act.incomeWord" : "act.expenses")}</button>))}
             </div>)}
         </>)}

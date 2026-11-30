@@ -1,0 +1,47 @@
+{
+ "hr": [
+  "#/desk/remit"
+ ],
+ "gm": [
+  "#/desk/remit"
+ ],
+ "manager": [
+  "#/desk/remit"
+ ],
+ "employee": [
+  "#/desk/remit"
+ ],
+ "finance_officer": [
+  "#/desk/remit"
+ ],
+ "accountant": [
+  "#/desk/remit"
+ ],
+ "pro_coordinator": [
+  "#/desk/remit"
+ ],
+ "office_admin": [
+  "#/desk/remit"
+ ],
+ "compliance_officer": [
+  "#/desk/remit"
+ ],
+ "fleet_manager": [
+  "#/desk/remit"
+ ],
+ "recruiter": [
+  "#/desk/remit"
+ ],
+ "branch_manager": [
+  "#/desk/remit"
+ ],
+ "auditor_readonly": [
+  "#/desk/remit"
+ ],
+ "sales_manager": [
+  "#/desk/remit"
+ ],
+ "sales_rep": [
+  "#/desk/remit"
+ ]
+}

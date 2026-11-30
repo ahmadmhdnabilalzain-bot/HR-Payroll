@@ -12,3 +12,7 @@ export const swW2G = {
   rsFirstAtt: "First attendance after it",
   rsWeekend: "Weekend days are skipped",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swW2G: typeof swW2G }
+}

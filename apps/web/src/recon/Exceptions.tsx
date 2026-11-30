@@ -8,7 +8,7 @@ import { Money } from "../ui/Money";
 import { RowChevron } from "../ui/RowLink";
 import { useRowLink } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
-import { Status } from "../pay/parts";
+import { Status } from "../ui/Status";
 import { dayMonth } from "../pay/derive";
 import {
   acceptProposal,

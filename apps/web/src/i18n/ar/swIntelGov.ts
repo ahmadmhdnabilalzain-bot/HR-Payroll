@@ -542,3 +542,7 @@ export const swIntelGov: ArOf<typeof en> = {
   wiColStatus: "حالة القاعدة",
   wiChecklist: "قائمة مراجعة القواعد",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swIntelGov: typeof swIntelGov }
+}

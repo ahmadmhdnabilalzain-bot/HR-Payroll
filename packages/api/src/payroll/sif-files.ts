@@ -22,6 +22,7 @@ import {
 } from "../tenant/wps-route";
 import { dubaiDate } from "../time/dubai";
 import { signedOffAccounts } from "./account-corrections";
+import { fileAdjustments } from "./pay-correction-file";
 import { withCorrections } from "./payee-account";
 import { loadRun, type RunRow } from "./pay-runs";
 import { loadPolicy } from "./policy-store";
@@ -181,7 +182,8 @@ function refuseErrors(kind: FileKind, findings: readonly Finding[]): never {
 }
 
 /** Why a new file replaces the run's current one (see `reissueReason`). */
-type Reissue = { prior: SifRow; reason: "route-changed" | "account-corrected" };
+type Reissue = { prior: SifRow; reason: NonNullable<
+  SifRow["supersede_reason"]> };
 
 type Gate = Awaited<ReturnType<typeof gateHeld>>;
 
@@ -206,16 +208,17 @@ async function store(ctx: ReqCtx, runId: string, at: Date, kind: FileKind,
     `INSERT INTO sif_files (id, company_id, pay_run_id, file_name, total,
        text_enc, findings_enc, error_count, warning_count, created_by,
        created_at, bank_drift, supersedes, supersede_reason,
-       supersedes_downloaded, corrections_applied)
+       supersedes_downloaded, corrections_applied, pay_corrections_applied)
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14,
-       $15, $16)`,
+       $15, $16, $17)`,
     [id, c, runId, fileName, out.total.toString(),
       s.seal("text_enc", id, out.text), s.seal("findings_enc", id,
         JSON.stringify(findings)), errors, findings.length - errors,
       ctx.user!.id, at.toISOString(),
       JSON.stringify(await bankDrift(tx, deps, c, runId)),
       re?.prior.id ?? null, re?.reason ?? null, replaced,
-      (await signedOffAccounts(tx, deps, c, runId)).count]);
+      (await signedOffAccounts(tx, deps, c, runId)).count,
+      (await fileAdjustments(tx, deps, c, runId)).count]);
   await appendAudit(tx, { companyId: c, at: at.toISOString(),
     actorUserId: ctx.user!.id, action: `${KIND[kind].audit}.generated`,
     entityType: KIND[kind].entity, entityId: id, data: { fileName,
@@ -245,10 +248,13 @@ type IdCtx = ReqCtx<unknown, unknown, { id: string }>;
  * file made before the latest signed-off correction is out of date.
  */
 export function reissueReason(prior: Pick<SifRow, "file_name" |
-  "corrections_applied">, kind: FileKind, signedOff: number):
+  "corrections_applied"> & { pay_corrections_applied?: number },
+kind: FileKind, signedOff: number, payFile = 0):
   Reissue["reason"] | null {
   if (kindOfRow(prior) !== kind) return "route-changed";
-  return prior.corrections_applied < signedOff ? "account-corrected" : null;
+  if (prior.corrections_applied < signedOff) return "account-corrected";
+  return (prior.pay_corrections_applied ?? 0) < payFile ? "pay-corrected"
+    : null;
 }
 
 /**
@@ -271,7 +277,8 @@ async function generateFile(ctx: IdCtx, kind: FileKind): Promise<Reply> {
   if (run.status !== "approved") throw new ApiError("RUN_NOT_APPROVED");
   const prior = await currentFile(ctx.tx, c, run.id);
   const reason = prior === null ? null : reissueReason(prior, kind,
-    (await signedOffAccounts(ctx.tx, ctx.deps, c, run.id)).count);
+    (await signedOffAccounts(ctx.tx, ctx.deps, c, run.id)).count,
+    (await fileAdjustments(ctx.tx, ctx.deps, c, run.id)).count);
   if (prior !== null && reason === null) {
     return new Reply(200, await toFile(ctx.tx, ctx, sameKind(prior, kind),
       kind, route));

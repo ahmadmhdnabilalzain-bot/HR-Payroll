@@ -10,8 +10,7 @@
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color var(--d-hover, 120ms) var(--ease),
-    box-shadow var(--d-hover, 120ms) var(--ease);
+  transition: background-color var(--d-hover, 120ms) var(--ease);
 }
 
 .row[aria-disabled="true"] {
@@ -23,8 +22,24 @@
    * row (ui/Row.tsx) draws its own reveal instead. */
   .row:hover:not([aria-disabled="true"], [data-ledger]) {
     background-color: var(--color-surface-secondary);
-    box-shadow: inset 0 var(--hw, 1px) 0 var(--color-divider-strong),
-      inset 0 calc(-1 * var(--hw, 1px)) 0 var(--color-divider-strong);
+  }
+
+  .row:hover:not([aria-disabled="true"], [data-ledger])::before,
+  .row:hover:not([aria-disabled="true"], [data-ledger])::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    block-size: var(--hw, 1px);
+    background: var(--color-divider-strong);
+    pointer-events: none;
+  }
+
+  .row:hover:not([aria-disabled="true"], [data-ledger])::before {
+    inset-block-start: 0;
+  }
+
+  .row:hover:not([aria-disabled="true"], [data-ledger])::after {
+    inset-block-end: 0;
   }
 
   .row:hover .chevron {

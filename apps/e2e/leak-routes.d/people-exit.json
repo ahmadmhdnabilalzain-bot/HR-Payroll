@@ -1,0 +1,71 @@
+{
+ "hr": [
+  "#/people/exit",
+  "#/people/files/signatures",
+  "#/people/files/documents",
+  "#/time-off/more/leave-for",
+  "#/time-off/more/encash",
+  "#/time-off/more/liability",
+  "#/time-off/more/corrections",
+  "#/time-off/more/phone",
+  "#/time-off/more/wfh",
+  "#/time-off/more/kiosk",
+  "#/time-off/more/cover"
+ ],
+ "gm": [
+  "#/people/exit",
+  "#/people/files/signatures",
+  "#/people/files/documents",
+  "#/time-off/more/encash",
+  "#/time-off/more/liability",
+  "#/time-off/more/corrections",
+  "#/time-off/more/phone",
+  "#/time-off/more/wfh",
+  "#/time-off/more/cover"
+ ],
+ "employee": [
+  "#/time-off/more/encash"
+ ],
+ "it": [
+  "#/people/files/signatures",
+  "#/people/files/documents",
+  "#/time-off/more/phone",
+  "#/time-off/more/wfh",
+  "#/time-off/more/kiosk"
+ ],
+ "finance_officer": [
+  "#/time-off/more/encash"
+ ],
+ "accountant": [
+  "#/time-off/more/encash"
+ ],
+ "pro_coordinator": [
+  "#/people/files/documents",
+  "#/time-off/more/encash"
+ ],
+ "office_admin": [
+  "#/people/files/documents",
+  "#/time-off/more/encash"
+ ],
+ "compliance_officer": [
+  "#/time-off/more/encash"
+ ],
+ "fleet_manager": [
+  "#/time-off/more/encash"
+ ],
+ "recruiter": [
+  "#/time-off/more/encash"
+ ],
+ "branch_manager": [
+  "#/time-off/more/corrections"
+ ],
+ "auditor_readonly": [
+  "#/time-off/more/encash"
+ ],
+ "sales_manager": [
+  "#/time-off/more/encash"
+ ],
+ "sales_rep": [
+  "#/time-off/more/encash"
+ ]
+}

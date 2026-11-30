@@ -10,6 +10,7 @@ import type { Settings } from "./model";
 import type { Bud } from "./useBud";
 import { plainAmt, tryAmt } from "./util";
 import { waitingFor } from "./work";
+import { Empty } from "../ui/templates";
 import s from "./budgets.module.css";
 
 function Rules(p: { bud: Bud }) {
@@ -77,8 +78,7 @@ export function ApprovalPage(p: { bud: Bud }) {
       <Tabs at="approval" say={say} />
       <p className={s.muted}>{say("apr.intro")}</p>
       <h2 className={s.h2}>{say("apr.budgets")}</h2>
-      {x.budgets.length === 0 && <p className={s.muted}>
-        {say("apr.none")}</p>}
+      {x.budgets.length === 0 && <Empty compact title={say("apr.none")} />}
       <ul className={s.rows}>
         {x.budgets.map((v) => {
           const href = hrefOf("budgets", "plan", v.id);
@@ -100,8 +100,7 @@ export function ApprovalPage(p: { bud: Bud }) {
       {mineWaiting.length > 0 && <p className={s.muted}>
         {say("apr.mine", { n: mineWaiting.length })}</p>}
       <h2 className={s.h2}>{say("apr.reasons")}</h2>
-      {x.reasons.length === 0 && <p className={s.muted}>
-        {say("apr.noReasons")}</p>}
+      {x.reasons.length === 0 && <Empty compact title={say("apr.noReasons")} />}
       <ul className={s.rows}>
         {x.reasons.map((r) => (
           <li key={r.id} className={s.row}>

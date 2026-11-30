@@ -4,6 +4,7 @@ import { Explainable, type Explanation } from "../components/explain";
 import { hrefOf } from "../demo/route";
 import { DownloadPdf, type PdfDoc } from "../pdf";
 import { Money } from "../ui/Money";
+import { PageHead } from "../ui/templates";
 import s from "../otherpay/otherpay.module.css";
 import type { RetKind } from "./model";
 import type { Tax } from "./useTax";
@@ -11,7 +12,8 @@ import type { Say } from "./words";
 
 /** A page of the tax returns: the two tabs, then the content. */
 export function Page(p: { say: Say; on: RetKind; title: string;
-  children: ReactNode }) {
+  /** The one state word in the head (the return's stage). */
+  state?: string; children: ReactNode }) {
   return (
     <div className={s.wrap}>
       <nav aria-label={p.say("tabs.label")}>
@@ -24,7 +26,8 @@ export function Page(p: { say: Say; on: RetKind; title: string;
             </li>))}
         </ul>
       </nav>
-      <h1 className={s.h1}>{p.title}</h1>
+      <PageHead title={p.title}
+        state={p.state === undefined ? undefined : { word: p.state }} />
       {p.children}
     </div>
   );

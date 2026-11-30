@@ -79,3 +79,7 @@ export const nav = {
   undoTitle: "What you can undo",
   undoDo: "Undo: {what}",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { nav: typeof nav }
+}

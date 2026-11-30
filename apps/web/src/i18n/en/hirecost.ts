@@ -230,3 +230,7 @@ export const hirecost = {
   linksTitle: "Cost of hire and data retention",
   noAccess: "Only HR and the General manager open this page.",
 };
+
+declare module "../types" {
+  interface EnCatalogParts { hirecost: typeof hirecost }
+}

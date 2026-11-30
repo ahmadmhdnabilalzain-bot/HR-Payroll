@@ -736,3 +736,7 @@ export const swSetup = {
   cnLede: "{notice} {lede}",
   cnReadOnly: " You can read these; HR and IT change them.",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swSetup: typeof swSetup }
+}

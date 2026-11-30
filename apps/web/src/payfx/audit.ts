@@ -31,6 +31,19 @@ export function payAudit(a: Action, c: AuditCtx): AuditAddition | null {
         `a pay request${r === undefined ? "" : ` for ${name(
           r.employeeId)}`}.`);
     }
+    case "pay-notice-send":
+      return c.make("pay.notice-sent", "pay", { kind: "approval",
+        id: `pay-note-${c.s.nextPay}`, label: a.notice.subject },
+      `${c.who} told ${name(a.notice.recipientId)} about a ` +
+        `${a.notice.kind.replace("-", " ")} line (${a.notice.subject}), ` +
+        "with a note.");
+    case "pay-notice-undo": {
+      const n = c.s.payNotices.find((x) => x.id === a.id);
+      return c.make("pay.notice-withdrawn", "pay", { kind: "approval",
+        id: a.id, label: n?.subject ?? "Pay notice" },
+      `${c.who} took back a pay notice${n === undefined ? "" :
+        ` to ${name(n.recipientId)}`}.`);
+    }
     case "fine-decide":
       return c.make("pay.fine-decided", "pay", { kind: "fine", id: a.id,
         label: "Traffic fine" }, a.decision.choice === "recover"

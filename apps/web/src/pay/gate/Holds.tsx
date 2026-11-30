@@ -13,6 +13,8 @@ import { dayMonth, whoIs } from "../derive";
 import { Status } from "../parts";
 import type { SalaryHold } from "./hold-state";
 import s from "./gate.module.css";
+import { hrefOf } from "../../demo/route";
+import { SendNotice } from "../notice/SendNotice";
 
 /** The reason is stored in English; it is shown through its message. */
 const REASONS: { value: string; key: MessageKey }[] = [
@@ -103,6 +105,8 @@ export function Holds() {
                       {t("swPay.holdBySentence", { who: whoIs(data, h.by),
                         date: dayMonth(h.on, lang) })}</span>
                   </span>
+                  <SendNotice kind="held-salary" subject={name}
+                    href={hrefOf("pay-run", "gate", "holds")} />
                   {!issued && (
                     <button type="button"
                       className={`${b.btn} ${b.secondary}`}

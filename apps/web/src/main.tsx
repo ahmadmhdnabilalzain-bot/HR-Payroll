@@ -11,6 +11,8 @@ import "./theme/base.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
+import { ApiProvider } from "./api/ApiProvider";
+import { bootApi } from "./api/boot";
 import { loadDemoSource } from "./demo/data/load";
 import { loadRunSource } from "./demo/data/run-load";
 import { loadPayFx } from "./payfx/load";
@@ -43,6 +45,13 @@ const CLOCK: Clock = {
  */
 void startMonitor();
 
+/** Mock unless VITE_API_MODE says `http` (or `live`); see api/boot.ts. */
+const API = bootApi({
+  env: import.meta.env as Record<string, string | undefined>,
+  search: location.search,
+  clock: () => new Date(Date.now()).toISOString(),
+});
+
 const root = document.getElementById("root");
 try {
   const [source] = await Promise.all([loadDemoSource(), loadRunSource(),
@@ -57,10 +66,12 @@ try {
             <ThemeProvider>
               <DemoProvider source={source}>
                 <ToastProvider>
-                  <SessionClockContext.Provider value={CLOCK}>
-                    <App />
-                    <SessionReminder />
-                  </SessionClockContext.Provider>
+                  <ApiProvider api={API}>
+                    <SessionClockContext.Provider value={CLOCK}>
+                      <App />
+                      <SessionReminder />
+                    </SessionClockContext.Provider>
+                  </ApiProvider>
                 </ToastProvider>
               </DemoProvider>
             </ThemeProvider>

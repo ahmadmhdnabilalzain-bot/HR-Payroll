@@ -44,4 +44,45 @@ export const payfx: ArOf<typeof en> = {
   bonusSignOff: "توقيع",
   bonusDecline: "رفض",
   bonusWaitingFor: "بانتظار {name}",
+  noticeHeld: "راتب موقوف",
+  noticeFine: "مخالفة مرورية",
+  noticeBonus: "دورة مكافآت",
+  noticeCommission: "عمولة",
+  noticeTask: "{what}: {name}",
+  noticeNote: "{what} لـ {name}: ملاحظة بانتظارك",
+  noticeSend: "إبلاغ شخص",
+  noticeTitle: "إبلاغ شخص بهذا البند",
+  noticeTo: "إرسال إلى",
+  noticeChoose: "اختر شخصًا",
+  noticeNoteLabel: "ملاحظة",
+  noticeNoteHelp: "اكتب ما تحتاجه منه. تصل إلى جرسه وقائمة مهامه مع هذا " +
+    "البند.",
+  noticeSubmit: "إرسال",
+  noticeNeedPerson: "اختر من تُرسل إليه.",
+  noticeNeedNote: "اكتب ملاحظة.",
+  noticeSent: "أُرسلت إلى {name}. وهي في جرسه وقائمة مهامه.",
+  noticeUndo: "سحب",
+  noticeListTitle: "بنود الرواتب المرسلة إلى أشخاص",
+  noticeListNone: "لم يُرسل شيء بعد. اختر إبلاغ شخص على راتب موقوف أو " +
+    "مخالفة أو دورة مكافآت أو كشف عمولة.",
+  noticeFrom: "من {name}، {date}",
+  noticeOpen: "فتح",
+  gmTitle: "للمدير العام",
+  gmLede: "طلبات الرواتب والبنود التي تنتظر المدير العام: طلبات للتوقيع " +
+    "ودورات مكافآت وملاحظات أُرسلت من مكتب الرواتب.",
+  gmRequests: "بانتظار قرار",
+  gmRequestsNone: "لا طلب راتب بانتظار قرار.",
+  gmNotices: "ملاحظات أُرسلت إلى المدير العام",
+  gmNoticesNone: "لم تُرسل ملاحظة.",
+  gmNavTitle: "قائمة المدير العام",
+  settleHold: "الدفع موقوف",
+  settleHoldNote: "{reason}. أوقفه {who}، {date}. لا يُدفع شيء حتى يُرفع " +
+    "الإيقاف.",
+  settleFxHead: "المطالبات والقروض والمخالفات",
+  settleFxNet: "التسوية بعد المطالبات والقروض والمخالفات",
+  settleFxOwed: "المتبقي بعد التسوية ولا يُسترد هنا:",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { payfx: typeof payfx }
+}

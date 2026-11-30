@@ -1,4 +1,4 @@
-import type { WirePayRunCreate } from "../contract";
+import type { WirePayCorrection, WirePayRunCreate } from "../contract";
 import type { MockOptions } from "./options";
 import { nextEvent, type AuditInput } from "./audit";
 import { buildSeed } from "./seed";
@@ -9,6 +9,8 @@ export interface MockState extends MockSeed {
   idempotency: Map<string, { hash: string; runId: string }>;
   /** Each run's entries, to recompute its input hash at approval. */
   runEntries: Map<string, WirePayRunCreate["entries"]>;
+  /** Pay corrections, as the server's view of them (api/groups). */
+  payCorrections: WirePayCorrection[];
   /** Users who started MFA enrolment. */
   pendingMfa: Set<string>;
   counter: number;
@@ -23,6 +25,7 @@ export function createState(o: MockOptions): MockState {
     users: s.users.map((u) => ({ ...u })),
     idempotency: new Map(),
     runEntries: new Map(),
+    payCorrections: [],
     pendingMfa: new Set(),
     counter: 100000,
   };

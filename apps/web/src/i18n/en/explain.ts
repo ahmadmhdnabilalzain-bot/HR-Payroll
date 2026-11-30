@@ -17,3 +17,7 @@ export const explain = {
   scope: "{scope}.",
   how: "How this is worked out",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { explain: typeof explain }
+}

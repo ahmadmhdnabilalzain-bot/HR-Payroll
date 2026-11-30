@@ -1,0 +1,21 @@
+{
+ "hr": [
+  "#/people/talent/skills",
+  "#/people/talent/training",
+  "#/people/talent/surveys"
+ ],
+ "gm": [
+  "#/people/talent/skills",
+  "#/people/talent/training",
+  "#/people/talent/surveys"
+ ],
+ "manager": [
+  "#/people/talent/training"
+ ],
+ "compliance_officer": [
+  "#/people/talent/training"
+ ],
+ "branch_manager": [
+  "#/people/talent/training"
+ ]
+}

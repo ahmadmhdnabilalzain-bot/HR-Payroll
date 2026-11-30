@@ -4,7 +4,7 @@ import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Drawer } from "../ui/Drawer";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import type { ViewProps } from "../kernel/ui";
 import { readBytes, reportOf, stripPhotoBytes, type PhotoReport }
   from "./strip";
@@ -64,7 +64,7 @@ export function PhotoPrivacy(_p: ViewProps) {
           <div role="status" aria-live="polite">
             {notPicture && <p className={s.note}>{say("notPicture")}</p>}
             {rep === null && !notPicture && (
-              <p className={s.note}>{say("none")}</p>)}
+              <Empty compact title={say("none")} />)}
             {rep !== null && (
               <div className={s.facts}>
                 <p className={s.big}>{rep.gpsFound ? say("gpsGone")

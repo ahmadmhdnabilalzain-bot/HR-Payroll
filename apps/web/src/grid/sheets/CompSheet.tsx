@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Fils } from "@payroll/engine";
 import type { MeritRow } from "../../reports/planning/source";
-import { useMakerChecker } from "../../pay/parts";
+import { useMakerChecker } from "../../demo/makerChecker";
 import type { PlanProposal } from "../../demo/planning-state";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";

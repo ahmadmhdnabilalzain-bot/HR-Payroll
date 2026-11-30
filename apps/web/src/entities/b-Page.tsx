@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useLocale } from "../i18n/LocaleProvider";
+import { PageHead } from "../ui/templates";
 import { ENTITIES } from "./data";
 import s from "./fx.module.css";
 
@@ -7,7 +8,7 @@ import s from "./fx.module.css";
 export function Page(p: { title: string; children: ReactNode }) {
   return (
     <div className={s.wrap}>
-      <h1 className={s.h1}>{p.title}</h1>
+      <PageHead title={p.title} />
       {p.children}
     </div>
   );

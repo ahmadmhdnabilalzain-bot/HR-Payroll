@@ -37,3 +37,7 @@ export const swW2E = {
   wpsNothingTitle: "Nothing to fix",
   wpsNothingWhy: "The check finds no problem in this copy.",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swW2E: typeof swW2E }
+}

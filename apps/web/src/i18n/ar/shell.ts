@@ -134,3 +134,7 @@ export const shell: ArOf<typeof en> = {
   toArabic: "التبديل إلى العربية (من اليمين إلى اليسار)",
   toEnglish: "التبديل إلى الإنجليزية (من اليسار إلى اليمين)",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { shell: typeof shell }
+}

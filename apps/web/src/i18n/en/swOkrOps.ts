@@ -440,3 +440,7 @@ export const swOkrOps = {
     "person's To do on Home.",
   opsTasksEmpty: "No tasks here. Pick another filter or clear the search.",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swOkrOps: typeof swOkrOps }
+}
