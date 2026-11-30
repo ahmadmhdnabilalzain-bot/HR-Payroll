@@ -1,4 +1,5 @@
-import { fils, parseAed, type Fils } from "@payroll/engine";
+import { fils, type Fils } from "@payroll/engine";
+import { parseAmountInput } from "../../i18n/amount-input";
 import type { DeskCtx, Viewer } from "../ctx";
 import { entriesOf, type DeskEntry, type DeskSlice } from "../log";
 import { IDEA } from "./id";
@@ -140,7 +141,7 @@ export function check(c: DeskCtx, s: DeskSlice,
     if (!/^\d{1,9}(\.\d{1,2})?$/.test(t)) {
       return { ok: false, error: "value" };
     }
-    value = Number(parseAed(t));
+    value = Number(parseAmountInput(t));
     if (value < 1) return { ok: false, error: "value" };
   }
   const mine = splitsOf(c, s);

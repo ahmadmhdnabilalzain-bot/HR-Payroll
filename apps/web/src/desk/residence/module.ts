@@ -16,7 +16,7 @@ export default defineModule({
   permissions: ["desk.residence"],
   areas: () => deskAreas(IDEA, [
     { id: "desk.residence", section: "people", group: "checks",
-      label: { en: "Days outside the UAE",
+      label: { en: "Time abroad",
         ar: "أيام الإقامة خارج الدولة" },
       status: "live", archetype: "custom", roles: ["hr", "gm"],
       route: at("residence"),

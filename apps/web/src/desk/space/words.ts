@@ -81,7 +81,7 @@ export const EN: Record<string, string> = {
   "st.src.sample": "sample in this demo",
   "st.cost": "Cost of one desk each month (AED)",
   "st.costNow": "Desk cost set:",
-  "st.costNone": "No desk cost is set, so no saving in money is shown.",
+  "st.costNone": "Without a desk cost, no saving in money is shown.",
   "st.costSet": "Set desk cost",
   "st.costErr": "Enter an amount such as 1500 or 1500.50.",
   "st.costSaid": "Desk cost set.",

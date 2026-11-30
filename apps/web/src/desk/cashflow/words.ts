@@ -9,7 +9,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 // NEEDS NATIVE REVIEW: the Arabic is authored by Claude.
 export const EN: Record<string, string> = {
   "title": "Payroll cash-flow forecast",
-  "lede": "Whether the bank balance and the receipts you expect cover " +
+  "lede": "Whether the account balance and the receipts you expect cover " +
     "the next pay dates.",
   "stateOk": "Cover looks sufficient",
   "stateShort": "{n} to look at",
@@ -43,8 +43,8 @@ export const EN: Record<string, string> = {
   "why": "Why this figure",
   "whyFor": "Why this figure: {what}",
   "whyTitle": "Why this figure",
-  "basis": "Read from: the company's pay calendar and the salary file " +
-    "amount of the current run, the bank balance, and the sales " +
+  "basis": "Read from: the company's pay calendar and the payroll file " +
+    "amount of the current run, the account balance, and the sales " +
     "invoices not yet paid. Later pay dates assume the same file " +
     "amount as the current run: nothing is forecast about pay that has " +
     "not been prepared. A receipt is assumed on its due day. Rent, " +
@@ -59,9 +59,9 @@ export const EN: Record<string, string> = {
   "doc.col.cover": "Cover after the file",
   "doc.col.state": "State",
   "doc.about": "About this forecast",
-  "ex.balance": "The bank balance",
+  "ex.balance": "The account balance",
   "ex.margin": "The alert margin",
-  "ex.balRead": "Balance on the bank statement, read on {date}",
+  "ex.balRead": "Balance on the account statement, read on {date}",
   "ex.balRule": "The balance is read through the balance port. This is a " +
     "demo adapter: it reads the last line of the sample bank statement " +
     "on or before today.",
@@ -71,7 +71,7 @@ export const EN: Record<string, string> = {
   "ex.marginRule": "The margin is a setting by your company, not a " +
     "rule of law. The page says cover is short when cover after the " +
     "file is below it.",
-  "ex.needFile": "The salary file amount of the current run",
+  "ex.needFile": "The payroll file amount of the current run",
   "ex.needAssumed": "The same file amount as the current run, assumed " +
     "for this later date",
   "ex.needRule": "The file amount is what the pay run pays to bank " +
@@ -85,7 +85,7 @@ export const EN: Record<string, string> = {
     "own payment history is not read.",
   "ex.balStart": "Bank balance",
   "ex.recThrough": "Plus expected receipts up to this date",
-  "ex.filesBefore": "Less the salary files of earlier pay dates",
+  "ex.filesBefore": "Less the payroll files of earlier pay dates",
   "ex.beforeTotal": "Cash before this file",
   "ex.beforeRule": "Before the file = balance + receipts up to the date " +
     "- earlier files.",

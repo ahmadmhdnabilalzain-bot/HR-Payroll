@@ -15,7 +15,7 @@ export const EN: Record<string, string> = {
   "scope": "This records your own instruction, for you to give to your " +
     "own partner. Your salary is paid in full, as it is today, by the " +
     "normal payroll file. Nothing here changes how salary is paid or " +
-    "the salary file, and nothing here moves money.",
+    "the payroll file, and nothing here moves money.",
   "counsel": "Counsel must check the labour-law and WPS position before " +
     "any live partner is connected.",
   "privacy": "Your instructions are private to you. HR and the General " +
@@ -52,7 +52,7 @@ export const EN: Record<string, string> = {
   "sample": "Sample: the rate and the fee come from the demo adapter. " +
     "They are not market data and not a quote.",
   "demoRef": "Demo reference {ref}. Nothing was sent to anyone.",
-  "noNet": "Your salary is not in this month's salary file, so a " +
+  "noNet": "Your salary is not in this month's payroll file, so a " +
     "percentage has no amount to work on yet.",
   "countsTitle": "Use across the company",
   "countPeople": "People using it",

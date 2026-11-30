@@ -15,7 +15,7 @@ export default defineModule({
   permissions: ["desk.cashflow"],
   areas: () => deskAreas(IDEA, [
     { id: "desk.cashflow", section: "pay", group: "month",
-      label: { en: "Cash cover for pay dates",
+      label: { en: "Payroll cash cover",
         ar: "تغطية السيولة لتواريخ الرواتب" },
       status: "live", archetype: "custom", roles: ["hr", "gm"],
       route: at("cashflow"),

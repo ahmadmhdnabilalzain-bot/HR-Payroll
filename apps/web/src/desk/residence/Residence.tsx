@@ -138,7 +138,7 @@ function AlertsWhy(p: { pic: Picture; c: DeskCtx;
       say("r.x.a1"),
       say("r.x.a2", { steps: p.pic.setting.steps.join(", ") }),
       ...list.map((r) => say("r.x.aline", { who: p.c.name(r.personId),
-        left: Math.max(r.left, 0), word: levelWord(say, r) })),
+        "left": Math.max(r.left, 0), word: levelWord(say, r) })),
       say("r.x.atotal", { n: list.length })]} />;
 }
 
@@ -149,7 +149,7 @@ function OverWhy(p: { pic: Picture; c: DeskCtx }) {
     lede={say("r.x.over.lede")} basis={say("r.x.basis")} lines={[
       say("r.x.l1", { limit: p.pic.setting.limit }),
       ...list.map((r) => `${p.c.name(r.personId)}: ` + say("r.x.l3",
-        { limit: p.pic.setting.limit, away: r.away, left: r.left })),
+        { limit: p.pic.setting.limit, away: r.away, "left": r.left })),
       say("r.x.atotal", { n: list.length })]} />;
 }
 

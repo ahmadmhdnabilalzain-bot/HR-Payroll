@@ -1,4 +1,5 @@
-import { fils, parseAed, type Fils } from "@payroll/engine";
+import { fils, type Fils } from "@payroll/engine";
+import { parseAmountInput } from "../../i18n/amount-input";
 import { isOffice, type DeskCtx, type Viewer } from "../ctx";
 import { lastEntry, type DeskSlice } from "../log";
 import { IDEA } from "./id";
@@ -51,7 +52,7 @@ export function marginOf(s: DeskSlice): Fils | null {
 export function parseMargin(text: string): Fils | null {
   const t = text.trim().replace(/,/g, "");
   if (!/^\d{1,12}(\.\d{1,2})?$/.test(t)) return null;
-  return parseAed(t);
+  try { return parseAmountInput(t); } catch { return null; }
 }
 
 export interface Run {

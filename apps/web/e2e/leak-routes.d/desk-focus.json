@@ -1,0 +1,41 @@
+{
+ "hr": [
+  "#/desk/focus"
+ ],
+ "gm": [
+  "#/desk/focus"
+ ],
+ "manager": [
+  "#/desk/focus"
+ ],
+ "employee": [
+  "#/desk/focus"
+ ],
+ "finance_officer": [
+  "#/desk/focus"
+ ],
+ "accountant": [
+  "#/desk/focus"
+ ],
+ "pro_coordinator": [
+  "#/desk/focus"
+ ],
+ "office_admin": [
+  "#/desk/focus"
+ ],
+ "compliance_officer": [
+  "#/desk/focus"
+ ],
+ "fleet_manager": [
+  "#/desk/focus"
+ ],
+ "recruiter": [
+  "#/desk/focus"
+ ],
+ "branch_manager": [
+  "#/desk/focus"
+ ],
+ "auditor_readonly": [
+  "#/desk/focus"
+ ]
+}

@@ -50,7 +50,12 @@ const quick = [
   shard("intel", "quick", 25, spec("intel-governance-seats",
     "intel-governance", "intel-ops", "intel-pay", "intel-people",
     "intel-workforce", "emirati", "insights", "pension-dews",
-    "pay-benchmarks")),
+    "pay-benchmarks",
+    // The intelligence ideas of task 35 (30 Nov): desk modules.
+    "desk-midday", "desk-residence", "desk-cashflow", "desk-remit",
+    "desk-focus", "desk-space", "desk-quota", "desk-hiroi",
+    "desk-dupwork", "desk-building", "desk-ctflags", "desk-policygap",
+    "desk-ipleak")),
   shard("reports", "quick", 20, spec("reports-wp7", "dashboards-d3",
     "data-display",
     "explain-figures", "verify-wp27", "sweep-wp19-reports",

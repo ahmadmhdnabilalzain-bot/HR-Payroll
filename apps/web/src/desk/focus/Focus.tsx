@@ -98,12 +98,12 @@ function Card(p: { x: Proposal; say: Say; day(iso: string): string }) {
     end: e.end });
   const teams = [...new Set(x.cuts.map((k) => c.person(k.personId)
     ?.department[lang] ?? ""))].sort().join(", ");
-  const ask = (): void => act.book({
+  const ask = (): void => { act.book({
     title: say("p.taskTitle", { date: p.day(e.date), start: e.start }),
     assigneeId: e.organiserId, dueDate: c.asOf,
     note: say("p.taskNote", { date: p.day(e.date), start: e.start,
       end: e.end, n: x.cuts.length, min: x.minutes }) },
-  { idea: IDEA, kind: "focus-ask", ref: e.ref }, say("p.saidAsk"));
+  { idea: IDEA, kind: "focus-ask", ref: e.ref }, say("p.saidAsk")); };
   return (
     <li className={s.card}>
       <div className={s.cardHead}>

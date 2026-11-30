@@ -1,5 +1,5 @@
 import { hrefOf } from "../../demo/route";
-import type { DemoState } from "../../demo/state";
+import type { DemoState, Section } from "../../demo/state";
 import { requestRows } from "../../demo/time-off";
 import { payDates } from "../../absence/rules";
 import { CHAINS, type ChainId } from "../../payrun/flow/chain";
@@ -219,7 +219,7 @@ function chain(s: DemoState): Gap {
   const now = s.leaveAdv.policy.chain;
   const nowLoan = s.loanAsk.policy.chain;
   const mk = (a: { id: string; chain: ChainId;
-    signs: readonly unknown[] }, cur: ChainId, path: string)
+    signs: readonly unknown[] }, cur: ChainId, path: Section)
     : Item => ({ ref: a.id, href: hrefOf(path, a.id),
     key: "chain.calc", differs: a.chain !== cur,
     vars: { ref: a.id, then: CHAINS[a.chain].length,
