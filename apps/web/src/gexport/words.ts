@@ -57,6 +57,9 @@ export const WORDS = {
   "المبالغ مخفية، فلا يمكن إنشاء ملف يحمل مبالغ. أظهر المبالغ للتصدير."],
   "x.empty": ["No journal is posted in these dates.",
     "لا قيد مرحَّل في هذه التواريخ."],
+  "x.st.ready": ["Ready to export", "جاهز للتصدير"],
+  "x.st.stop": ["Cannot export", "تعذّر التصدير"],
+  "x.st.hidden": ["Amounts hidden", "المبالغ مخفية"],
   "x.badDates": ["The first date is after the last.",
     "التاريخ الأول بعد الأخير."],
   "x.unbalanced": ["Journal {id} does not balance, so nothing was " +

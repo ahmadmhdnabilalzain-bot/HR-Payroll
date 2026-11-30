@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useDemo } from "../demo/state";
-import b from "../ui/button.module.css";
+import { Button } from "../ui/Button";
+import { useUi } from "../time/uiWords";
 import { PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { Outside } from "../shell/Outside";
@@ -18,6 +19,7 @@ import s from "./pro.module.css";
 export function SetupPro() {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
+  const ui = useUi();
   const now = assignedPro(data, state);
   const [pick, setPick] = useState(now?.id ?? "none");
   const [contact, setContact] = useState<string | null>(null);
@@ -47,7 +49,9 @@ export function SetupPro() {
       <PageHead title="PRO"
         lede={"The outside firm that handles visas, cards, licences " +
           "and cover with the authorities. HR shares a paper with it " +
-          "from Documents expiring."} />
+          "from Documents expiring."}
+        state={now === null ? { word: ui("st.notSet"), tone: "warning" }
+          : { word: ui("st.set"), tone: "success" }} />
       <div className={s.stack}>
         <Facts items={now === null ? [["Assigned PRO", "None"]]
           : [["Assigned PRO", now.name], ["Contact", now.contactName],
@@ -81,12 +85,12 @@ export function SetupPro() {
         )}
         {edit ? (
           <span className={s.row}>
-            <button type="button" className={`${b.btn} ${b.primary}`}
-              onClick={save}>Save</button>
-            <button type="button" className={`${b.btn} ${b.quiet}`}
+            <Button variant="primary" onClick={save}>
+              {ui("pro.save")}</Button>
+            <Button variant="quiet"
               onClick={() => { set(null); setPick(data.pro.defaultId);
                 setContact(null); setEmail(null); }}>
-              Reset to the default</button>
+              Reset to the default</Button>
           </span>
         ) : (
           <p className={s.meta}>HR sets the PRO. You can read it here.</p>

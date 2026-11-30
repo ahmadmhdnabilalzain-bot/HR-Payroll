@@ -10,10 +10,10 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { downloadBytes } from "../lib/download";
 import { Page } from "../ledger/bits";
 import { RUN } from "../ledger/sources";
-import b from "../ui/button.module.css";
+import { Button } from "../ui/Button";
 import { Money } from "../ui/Money";
 import { amountsHidden } from "../ui/mask";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { makeFile, type FileRequest } from "./feed";
 import type { ExportFormat } from "./model";
@@ -51,7 +51,7 @@ function Log(p: { say: Say }) {
     <section className={l.card} aria-label={p.say("x.log")}>
       <h2 className={l.h2}>{p.say("x.log")}</h2>
       <p className={l.note}>{p.say("x.logLede")}</p>
-      {rows.length === 0 ? <p className={l.note}>{p.say("x.logNone")}</p>
+      {rows.length === 0 ? <Empty compact title={p.say("x.logNone")} />
         : (
           <div className={x.scroll} role="region" tabIndex={0}
             aria-label={p.say("x.log")}>
@@ -119,7 +119,10 @@ export function ExportPage() {
   const ok = plan !== null && plan.ok && plan.file.tiesToTrial;
   return (
     <Page>
-      <PageHead title={say("x.title")} lede={say("x.lede")} />
+      <PageHead title={say("x.title")} lede={say("x.lede")}
+        state={hidden ? { word: say("x.st.hidden"), tone: "warning" }
+          : ok ? { word: say("x.st.ready"), tone: "success" }
+            : { word: say("x.st.stop"), tone: "warning" }} />
       <section className={l.card} aria-label={say("x.layout")}>
         <fieldset className={x.fieldset}>
           <legend className={l.h2}>{say("x.layout")}</legend>
@@ -164,8 +167,10 @@ export function ExportPage() {
           {say("x.hidden")}</p>
           : stop !== null ? (
             <>
-              <p className={l.alert} role="alert">
-                {refusal(say, stop)}</p>
+              {stop.code === "EXPORT_EMPTY"
+                ? <Empty compact title={say("x.empty")} />
+                : <p className={l.alert} role="alert">
+                  {refusal(say, stop)}</p>}
             </>)
             : plan !== null && plan.ok ? (
               <>
@@ -185,12 +190,10 @@ export function ExportPage() {
                   ? "x.ties" : "x.tiesNot")}</p>
               </>) : null}
         <div className={l.acts}>
-          <button type="button" className={`${b.btn} ${b.primary}`}
-            disabled={!ok} onClick={() => take("csv")}>
-            {say("x.downloadCsv")}</button>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
-            disabled={!ok} onClick={() => take("xlsx")}>
-            {say("x.downloadXlsx")}</button>
+          <Button variant="primary" disabled={!ok}
+            onClick={() => take("csv")}>{say("x.downloadCsv")}</Button>
+          <Button disabled={!ok} onClick={() => take("xlsx")}>
+            {say("x.downloadXlsx")}</Button>
         </div>
       </section>
       <Log say={say} />
