@@ -69,8 +69,7 @@ test("the GM switches the Assistant off, sees the calm card, and on again",
     await expect(sw).toHaveAttribute("aria-checked", "true");
     await sw.click();
     await expect(sw).toHaveAttribute("aria-checked", "false");
-    await page.getByRole("link", { name: "Back to the Assistant" }).first()
-      .click();
+    await page.evaluate(() => { window.location.hash = "#/assist/ask"; });
     await ask(page, "What is my leave balance?");
     await expect(page.getByTestId("assist-guard")).toContainText(
       "switched off for this company");

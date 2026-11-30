@@ -33,7 +33,7 @@ test("an employee asks in words and sees the rule, records and why",
     await expect(rec).toHaveAttribute("href", "#/me/leave");
     await page.getByRole("button", { name: "Rules used" }).click();
     const dlg = page.getByRole("dialog");
-    await expect(dlg).toContainText("The rule that matched");
+    await expect(dlg).toContainText("Documented rule matched");
     await expect(dlg).toContainText("How it was worked out");
     await dlg.getByRole("button").first().click();
     await rec.click();

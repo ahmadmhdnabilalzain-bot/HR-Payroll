@@ -143,7 +143,8 @@ function Explain(p: { open: boolean; onClose(): void;
             <li>{say(g.switchOn ? "ai.g.on" : "ai.g.off")}</li>
             <li>{say("ai.g.removed", { count: g.redactionTotal })}</li>
             <li>{say(g.masked ? "ai.g.maskedYes" : "ai.g.maskedNo")}</li>
-            {g.payBlocked && <li>{say("ai.g.pay")}</li>}
+            {(g.payBlocked || (r.path.kind === "denied" &&
+              r.path.why === "pay-it")) && <li>{say("ai.g.pay")}</li>}
           </ul>
           {r.steps.length > 0 && (<>
             <h3 className={s.h}>{say("d.steps")}</h3>
