@@ -6768,3 +6768,18 @@ tests; e-invoicing readiness storage; server PRO share portal; API notice
 wording. Deduction cap stays asked for (conflicting texts); no figure
 moved. Details, decisions and open items:
 docs/verification/api-people-ledger-2026-11-30.md.
+
+### 24dr. Built: Manufacturing (gap 1, branch claude/build-manufacturing)
+Module `apps/web/src/manufacturing`, ON in the master (24dm). Parts, multi-level
+versioned bills of materials with alternatives, routings and work centres,
+production orders (draft, released, in progress, done) with reservation,
+issue, receipt, scrap, rework and a subcontracting step, standard against
+actual costing posted through the ledger books hook (WIP 1330, finished goods
+1340, variances 5530, absorbed 5540; one journal per event, series MF), MRP,
+capacity load with a simple finite schedule, an OEE tile. Demo workshop is a
+fictional entity inside the module; seeds post nothing, headline figures
+unmoved. Stock and Purchase are reached only through `ports.ts` with
+fallbacks (adapters in wiring/). Own-store decision, access (HR and General
+manager only) and the not-built list:
+docs/verification/manufacturing-2026-11-30.md. No ERP clone was present, so
+the maths was written from scratch.
