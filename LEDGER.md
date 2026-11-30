@@ -5832,3 +5832,46 @@ phone call." No claim that MubinFlow files with MOHRE or any authority.
 Also: WEBSITE INSIGHTS: COMMITTED for handover (owner, 30 Nov).
 MOHRE/PRO filing and salary cards: not built and not promised; the client's
 PRO and bank do these.
+
+### 24df. The PRO transaction from A to Z: committed for handover (owner, 30 Nov 2026)
+Owner direction. Every PRO request is a small project with its own
+REFERENCE (for example PRO-0001), and the whole transaction is traced on
+that reference. Steps, in financial terms:
+1. REQUEST (a requisition / request for quotation). HR, or whoever checks
+   documents, sees a paper about to expire (labour card, insurance, visa,
+   Emirates ID, passport, licence) and presses "Send to PRO". Date raised
+   and who raised it are recorded. The PRO's email is already on file;
+   the PRO gets a link to that case only (no salary, bank account or full
+   ID number).
+2. QUOTATION (the PRO's reply). The PRO adds the quotation (amount, a PDF
+   if wanted), comments, and the TIME THE WORK WILL TAKE (a promised
+   duration or date). Date quoted is recorded; HR is notified.
+3. ACCEPTANCE (like a light letter of intent, not a contract). HR accepts
+   the quotation; FINANCE accepts the payment as quoted. Both sign-offs are
+   recorded with date and person. The deadline the PRO promised is linked
+   to the case and drives reminders.
+4. PAYMENT. The accepted quotation reaches the finance module as a payable
+   against the PRO case reference (ready to pay). Finance records HOW it
+   was paid: bank transfer, which then appears in the bank reconciliation
+   and matches there; or cheque, which whoever handles the account
+   attaches (copy of the cheque). Date paid and method are recorded.
+5. WORK AND INVOICE. The PRO comes back through a second link (same case
+   reference) and shares the INVOICE once the task is done; the invoice
+   is matched to the quotation and the payment (duplicate or different
+   total is flagged). Date invoiced is recorded.
+6. CLOSE. HR confirms the paper is renewed (the new expiry date is
+   recorded on the person's papers) and the case closes with the full
+   history: date raised, quoted, accepted, paid, invoiced, closed, and
+   every comment.
+Code check 30 Nov (apps/web/src/pro, demo layer): steps 1, 2 (quotation
+and comments), HR's decision, a timeline, reminders and a case PDF are
+BUILT. NOT YET: the PRO's promised duration as data; the hand-off to
+Finance (the screen says "Ready to pay. Finance books the payment; nothing
+is paid from this page", nothing is linked: PENDING BUILD); Finance's own
+acceptance; payment method and the bank-reconciliation match or attached
+cheque; the second link and invoice step tied to payment; the case
+reference and the full dated history across steps; closing with the new
+expiry date. All are COMMITTED FOR HANDOVER and are told to the client
+today as "ready at handover" (the demo shows steps 1 to 3 only).
+Sales wording: "A PRO request is traced from the day HR raises it to the day
+the PRO is paid and invoices, on one reference."
