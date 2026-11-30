@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { hrefOf } from "../demo/route";
 import { useLocale } from "../i18n/LocaleProvider";
 import { useDemo } from "../demo/state";
+import { payStage } from "./payStage";
 import { usePay } from "../pay/load";
 import { amountsHidden } from "../ui/mask";
 import type { PastRunView } from "../pay/types";
@@ -63,7 +64,8 @@ export function NetTrend() {
   const fig = useRef<HTMLElement>(null);
   // Each point opens its own month's variance; a point pointed at or
   // focused shows its figure; the last two months always show theirs.
-  const pts = pointsOf(runs, amountsHidden(useDemo().state));
+  const { state } = useDemo();
+  const pts = pointsOf(runs, amountsHidden(state));
   const paid = runs.filter((r) => r.paid).length;
   const last = runs.at(-1);
   const first = runs[0];
@@ -88,7 +90,8 @@ export function NetTrend() {
             to: last.label.split(" ")[0] ?? "" })}
         </h2>
         <a className={`${s.note} ${tl.link}`}
-          href={hrefOf("pay-run", "review")}>{t("home.trendNote")}</a>
+          href={hrefOf("pay-run", "review")}>{t(payStage(state) === "paid"
+            ? "home.trendPaidNote" : "home.trendNote")}</a>
       </div>
       <figure className={s.figure} ref={fig}>
         <svg className={s.chart} viewBox={`0 0 ${W} ${H}`}

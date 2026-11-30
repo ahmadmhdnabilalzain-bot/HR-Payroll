@@ -175,7 +175,8 @@ export function PeriodsPage() {
                 return a === undefined || a.kind !== "period-ask" ? null : (
                   <li key={e.seq} className={s.item}>
                     <span className={s.itemMain}>
-                      <span className={s.link}>{a.period} {a.to}</span>
+                      <span className={s.link}>{monthName(a.period, lang)}:{" "}
+                        {say(`status.${a.to}` as WordKey)}</span>
                       <span className={s.note}>{say("p.asked", {
                         name: api.d.employee(a.by).name.en,
                         reason: a.reason })}</span>

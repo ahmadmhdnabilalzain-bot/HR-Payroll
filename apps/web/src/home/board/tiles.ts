@@ -25,6 +25,8 @@ import { formatMoney, formatMonthName } from "../../i18n/format";
 import { hrefOf } from "../../demo/route";
 import { registry } from "../../kernel/registry";
 import { enabled } from "../../tenant/modules";
+import { salaryFile } from "../../tenant/say";
+import { payStage } from "../payStage";
 import { renewalsStarted } from "../../people/expiry/session";
 import { areaHref } from "../inbox/model";
 import { teamTodayRows } from "../inbox/team-today";
@@ -494,7 +496,9 @@ export function payrunTile(c: Ctx): Tile {
       : fig.signedOff ? "ok" : "watch",
     worst: hrFixing ? fill(B.hrFixing, { names: held.map((id) =>
       nameOf(c.d, id)).join(", "), date: day(cal.asOf) })
-      : B.phase[fig.phase] ?? "",
+      : fig.phase === "file" && payStage(c.s) !== "signed"
+        ? `Signed off: the ${salaryFile()} is ${payStage(c.s)}`
+        : B.phase[fig.phase] ?? "",
     facts: [fill(B.stopPay, { blocking: fig.blocking,
       review: fig.toReview }), fill(B.paysLine, { date: day(cal.payday),
       when: daysWord(toPay) })],

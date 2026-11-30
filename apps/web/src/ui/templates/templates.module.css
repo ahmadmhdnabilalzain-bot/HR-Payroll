@@ -2011,3 +2011,10 @@ a.row:focus-visible {
     font-size: 16px;
   }
 }
+
+/* A phone page is one column that never grows past the screen. */
+@media (max-width: 720px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

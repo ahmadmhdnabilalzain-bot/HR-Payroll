@@ -4,6 +4,7 @@ import { decisionTime, nowMs, recordDecision } from "../payrun/model";
 import { hrefOf } from "../demo/route";
 import type { Issue } from "../demo/data/types";
 import { useDemo } from "../demo/state";
+import { payStage } from "./payStage";
 import {
   formatDayMonth,
   formatList,
@@ -12,7 +13,6 @@ import {
   formatTime,
 } from "../i18n/format";
 import { useRunDetail } from "../demo/useRunDetail";
-import { CURRENT } from "../recon/model";
 import { useLocale } from "../i18n/LocaleProvider";
 import { useLayoutEffect, useRef, useState } from "react";
 import b from "../ui/button.module.css";
@@ -26,16 +26,17 @@ import tl from "./TextLink.module.css";
  */
 export function StatusSentence() {
   const { lang, t } = useLocale();
-  const { data } = useDemo();
+  const { data, state } = useDemo();
   const run = useRunApproval();
   const h = data.headline();
   const month = formatMonthName(h.runMonth, lang);
   const checker = data.employee(data.runPeople().checkerId).name[lang]
     .replace(/ /g, "\u00a0");
-  const paid = useDemo().state.ledgerLog.some((e) => e.kind === "paid" &&
-    e.run === CURRENT);
+  const stage = payStage(state);
   const sentence = run.phase === "file"
-    ? t(paid ? "home.statusPaid" : "home.statusFile", { month })
+    ? t(stage === "paid" ? "home.statusPaid"
+      : stage === "issued" ? "home.statusIssued" : "home.statusFile",
+    { month })
     : run.phase === "declined" ? t("home.statusDeclined", { month })
     : run.phase === "approve"
       ? (run.isChecker ? t("home.statusApproveYou", { month })

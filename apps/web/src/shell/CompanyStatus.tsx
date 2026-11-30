@@ -4,6 +4,8 @@ import { useSignOut } from "../demo/actions";
 import { decisionsFor } from "../demo/approvals";
 import { loadTimeSource, peekTime } from "../demo/data/time-load";
 import { runPhase, type RunPhase } from "../demo/derive";
+import { payStage, type PayStage } from "../home/payStage";
+import { salaryFile } from "../tenant/say";
 import { CHAIRMAN } from "../demo/sign-in";
 import { useDemo } from "../demo/state";
 import { formatDayMonth } from "../i18n/format";
@@ -30,6 +32,13 @@ const PHASE: Record<RunPhase, string> = {
   file: "Signed off; the salary file is next",
   declined: "Sent back to HR by the General manager",
 };
+
+/** The run's line: once signed off, where the salary file stands. */
+const phaseText = (phase: RunPhase, stage: PayStage): string =>
+  phase !== "file" ? PHASE[phase]
+    : stage === "paid" ? `Signed off; the ${salaryFile()} is paid`
+      : stage === "issued" ? `Signed off; the ${salaryFile()} is issued`
+        : PHASE.file;
 
 function Tile(p: { label: string; value: ReactNode; sub: string;
   i: number }) {
@@ -105,11 +114,12 @@ function Board() {
   const attention = complianceRows(data, state).filter((r) =>
     r.attention).length;
   const heldN = data.heldIds().length;
+  const runLine = phaseText(runPhase(data, state), payStage(state));
   const held = `${String(heldN)} ${heldN === 1 ? "person" : "people"}`;
   const probation = data.people.people().filter((p) =>
     p.status === "probation").length;
   const areas: { name: string; lead: string; line: string }[] = [
-    { name: "Pay run", lead: PHASE[runPhase(data, state)],
+    { name: "Pay run", lead: runLine,
       line: `Payday ${formatDayMonth(cal.payday, lang)}; ` +
         `${held} held back.` },
     { name: "People", lead: `${String(heads.headcount)} on the payroll`,
@@ -138,7 +148,7 @@ function Board() {
   return (
     <>
     <ul className={s.grid}>
-      <Tile i={0} label="Pay run" value={PHASE[runPhase(data, state)]}
+      <Tile i={0} label="Pay run" value={runLine}
         sub={`Payday ${formatDayMonth(cal.payday, lang)}`} />
       <Tile i={1} label="Headcount" value={heads.headcount}
         sub={`${String(heads.uaeNationals)} UAE nationals`} />

@@ -2,6 +2,7 @@
 
 .page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
   max-inline-size: var(--container);
   margin-inline: auto;
@@ -177,6 +178,12 @@
   font-weight: 600;
 }
 
+/* A row's own name keeps its note on a line below it, not run on. */
+.table th .note {
+  display: block;
+  font-weight: 400;
+}
+
 .stack {
   display: grid;
   gap: var(--space-1);
@@ -186,6 +193,16 @@
 }
 
 @media (max-width: 720px) {
+  /* A wide table scrolls inside its card, not the whole page. */
+  .card {
+    min-inline-size: 0;
+  }
+
+  .table {
+    display: block;
+    overflow-x: auto;
+  }
+
   .lineRow {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }

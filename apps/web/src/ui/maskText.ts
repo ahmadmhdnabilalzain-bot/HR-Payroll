@@ -110,7 +110,9 @@ function plainIsPay(digits: string, before: string, after: string)
   // range ("8000-12000") starts with a digit and is not one.
   const chunk = (/\S*$/.exec(before)?.[0] ?? "") + digits +
     (/^\S*/.exec(after)?.[0] ?? "");
-  if (/-$/.test(before) && /^\p{L}/u.test(chunk)) return false;
+  if (/-$/.test(before) && /^[(\["'\u2018\u201c]*\p{L}/u.test(chunk)) {
+    return false;
+  }
   // The tail of a time or a date ("12:30", "27/10/2026").
   if (digits.length <= 4 && /(?<!\p{Nd})\p{Nd}{1,2}[:/]$/u.test(before)) {
     return false;

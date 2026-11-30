@@ -3,6 +3,7 @@ import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { Amt, crumb, Page, Status, Tabs } from "./Bits";
+import { whereOf } from "./where";
 import { BillForm } from "./BillForm";
 import { maySign, mayWork } from "./access";
 import { blocking, billNet, billTotal, billVat, duplicatesOf, findingsOf }
@@ -128,7 +129,8 @@ export function BillPage(p: { pay: Pay; id: string; edit: boolean }) {
         found.length > 0 && (
         <ul className={s.checks}>
           {found.map((x) => <li key={`${x.code}${x.path}`}>
-            {say(`f.${x.code}` as never)} ({x.path})</li>)}
+            {say(`f.${x.code}` as never)}{whereOf(x.path, say) !== "" &&
+              ` (${whereOf(x.path, say)})`}</li>)}
         </ul>)}
       {canSend && (
         <div className={s.form}>
