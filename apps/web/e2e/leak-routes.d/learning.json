@@ -24,27 +24,43 @@
   "#/learning/reports"
  ],
  "employee": [
+  "#/learning/catalogue",
+  "#/learning/paths",
   "#/learning/mine"
  ],
  "finance_officer": [
+  "#/learning/catalogue",
+  "#/learning/paths",
   "#/learning/mine"
  ],
  "accountant": [
+  "#/learning/catalogue",
+  "#/learning/paths",
   "#/learning/mine"
  ],
  "pro_coordinator": [
+  "#/learning/catalogue",
+  "#/learning/paths",
   "#/learning/mine"
  ],
  "office_admin": [
+  "#/learning/catalogue",
+  "#/learning/paths",
   "#/learning/mine"
  ],
  "compliance_officer": [
+  "#/learning/catalogue",
+  "#/learning/paths",
   "#/learning/mine"
  ],
  "fleet_manager": [
+  "#/learning/catalogue",
+  "#/learning/paths",
   "#/learning/mine"
  ],
  "recruiter": [
+  "#/learning/catalogue",
+  "#/learning/paths",
   "#/learning/mine"
  ],
  "branch_manager": [
@@ -56,6 +72,8 @@
   "#/learning/reports"
  ],
  "auditor_readonly": [
+  "#/learning/catalogue",
+  "#/learning/paths",
   "#/learning/mine"
  ]
 }

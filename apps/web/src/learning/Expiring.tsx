@@ -98,7 +98,8 @@ export function ExpiringPage() {
             onClick={() => setWin(w)}>
             {t("learning.withinDays", { days: w })}</button>))}
       </div>
-      <Section id="le-list" title={t("learning.expiringTitle")}>
+      <Section id="le-list"
+        title={t("learning.expiringListTitle")}>
         {list.length === 0 ? <p className={s.muted}>
           {t("learning.expiringNone")}</p> : (
           <ul className={s.list} data-testid="expiring-list">

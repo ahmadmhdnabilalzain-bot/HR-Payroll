@@ -112,6 +112,7 @@ export const learning: ArOf<typeof en> = {
     few: "انتهت منذ {count} أيام" },
   remind: "إرسال تذكير",
   remindFor: "إرسال تذكير إلى {name}",
+  expiringListTitle: "التدريبات الإلزامية التي تنتهي",
   nudgeQueued: "وُضع تذكير في {day}",
   assignAgain: "إسناد من جديد",
   teamTitle: "فريقك",

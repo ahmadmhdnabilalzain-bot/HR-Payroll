@@ -11,13 +11,14 @@ async function openAs(page: Page, who: string, hash: string,
     localStorage.setItem("signedIn", w as string);
     if (p !== null) localStorage.setItem("prefs", JSON.stringify(p));
   }, [who, prefs ?? null]);
+  await page.goto("about:blank");
   await page.goto(`/${hash}`);
   await expect(page.locator("main h1").first()).toBeVisible();
 }
 
-const ask = async (page: Page, q: string): Promise<void> => {
-  await page.getByLabel("Ask a question").fill(q);
-  await page.getByRole("button", { name: "Ask", exact: true }).click();
+const ask = async (page: Page, q: string, ar = false): Promise<void> => {
+  await page.getByLabel(ar ? "اطرح سؤالا" : "Ask a question").fill(q);
+  await page.locator("form button[type=submit]").first().click();
 };
 
 test("an employee asks in words and sees the rule, records and why",
@@ -28,7 +29,7 @@ test("an employee asks in words and sees the rule, records and why",
     await expect(page.getByTestId("assist-rule")).toContainText(
       "Rule own.leave-balance:");
     await expect(page.getByText(/Annual leave:/)).toBeVisible();
-    const rec = page.getByRole("link", { name: "My leave" });
+    const rec = page.locator("a[data-rowlink]", { hasText: "My leave" });
     await expect(rec).toHaveAttribute("href", "#/me/leave");
     await page.getByRole("button", { name: "Why this answer" }).click();
     const dlg = page.getByRole("dialog");
@@ -115,7 +116,7 @@ test("the Assistant answers in Arabic, with Arabic words",
     await openAs(page, "employee", "#/assist/ask", { lang: "ar",
       theme: "light" });
     await expect(page.locator("html[lang=ar]")).toHaveCount(1);
-    await ask(page, "ما هو رصيد إجازاتي؟");
+    await ask(page, "ما هو رصيد إجازاتي؟", true);
     await expect(page.getByTestId("assist-rule")).toContainText(
       "own.leave-balance");
   });
@@ -199,9 +200,7 @@ test("a photo is refused plainly, and nothing waits for HR",
     await page.getByRole("button", { name: "Save as a draft claim" })
       .click();
     await expect(page).toHaveURL(/#\/me\/expenses$/);
-    await page.evaluate(() => localStorage.setItem("signedIn", "hr"));
-    await page.reload();
-    await page.evaluate(() => { location.hash = "#/reports/dashboard-hr"; });
+    await openAs(page, "hr", "#/reports/dashboard-hr");
     await expect(page.locator("main tbody tr", { hasText:
       "Waiting for a decision" })).toContainText("4");
   });

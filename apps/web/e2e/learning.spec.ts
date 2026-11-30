@@ -57,7 +57,8 @@ test("HR: overview, a figure's working, catalogue, assign, report",
 
     // Assign a course to one person and see it on their page.
     await go(page, "#/learning/assign/c-lead");
-    await page.getByLabel("Person").selectOption({ label: "Jose Reyes" });
+    await page.getByLabel("Person", { exact: true })
+      .selectOption({ label: "Jose Reyes" });
     await expect(page.getByTestId("assign-preview")).toContainText(
       "New assignments: 1");
     await page.getByRole("button", { name: "Assign", exact: true }).click();
@@ -108,9 +109,10 @@ test("HR: confirm and decline, a reminder, and the count stays four",
 
     // Expiring trainings: windows, then a reminder that is queued once.
     await go(page, "#/learning/expiring");
-    await page.getByRole("button", { name: "Within 90 days" }).click();
+    await page.getByRole("button",
+      { name: "Within 90 days", exact: true }).click();
     await expect(page.getByTestId("expiring-list")).toBeVisible();
-    await page.getByRole("button", { name: /Send a reminder to/ }).first()
+    await page.getByRole("button", { name: /Send reminder to/ }).first()
       .click();
     await expect(page.getByText(/queued to the in-app inbox/).first())
       .toBeVisible();
@@ -118,7 +120,7 @@ test("HR: confirm and decline, a reminder, and the count stays four",
     await noSideways(page);
 
     // Everything above is in the audit trail.
-    await go(page, "#/s/audit");
+    await go(page, "#/reports/audit");
     await expect(page.getByText(/confirmed a completion of/).first())
       .toBeVisible();
 
@@ -134,7 +136,8 @@ test("an employee completes with proof, the manager confirms",
     await page.goto("/");
     // HR assigns a scored course to Jose Reyes, whose manager is Arjun.
     await go(page, "#/learning/assign/c-credit");
-    await page.getByLabel("Person").selectOption({ label: "Jose Reyes" });
+    await page.getByLabel("Person", { exact: true })
+      .selectOption({ label: "Jose Reyes" });
     await page.getByRole("button", { name: "Assign", exact: true }).click();
     await asRole(page, /Employee/);
     await go(page, "#/learning/mine");
