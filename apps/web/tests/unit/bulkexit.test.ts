@@ -23,6 +23,11 @@ import { INITIAL, reduce, type Action, type DemoState }
   from "../../src/demo/state";
 import { personFor } from "../../src/demo/time-off";
 import { tenantCompany } from "../../src/tenant/company";
+import { bulkExitPostings } from "../../src/bulkexit/events";
+import { buildExtrasSource } from "../../src/demo/data/payroll-extras";
+import { buildPayView } from "../../src/demo/data/pay";
+import { buildLedger } from "../../src/ledger/derive";
+import { sourcesOf } from "../../src/ledger/sources";
 import { findMoney } from "../../src/ui/moneyScan";
 
 const src = buildDemoSource();
@@ -185,6 +190,37 @@ describe("resettlement run", () => {
       x.from === "settlement");
     expect(seeded.map((x) => x.due)).toEqual([19170227]);
   });
+});
+
+describe("the books", () => {
+  it("posts the batch, the payment at exit and the paid run, balanced",
+    () => {
+      let s = bookSample();
+      const l = leaversOf(c, s).find((x) => x.from === "BS-0001")!;
+      s = go(s, { type: "bx-pay", employeeId: l.employeeId, amount: 1000,
+        ref: "TX-77", by: hr, on });
+      s = go(s, { type: "bx-run", lines: [{ employeeId: l.employeeId,
+        amount: Number(lineBalance(s, l).value.balance) }], by: hr, on });
+      s = go(as("gm", s), { type: "bx-run-sign", id: "RS-0001", by: gm,
+        on });
+      s = go(as("hr", s), { type: "bx-run-paid", id: "RS-0001", by: hr,
+        on, ref: "WIRE-9" });
+      const posts = bulkExitPostings(s.bulkExit);
+      expect(posts.map((p) => p.id)).toEqual(["auto:bulk:BS-0001:booked",
+        "auto:bulk:XP-0001:paid", "auto:bulk:RS-0001:paid"]);
+      for (const p of posts) {
+        const dr = p.lines.reduce((n, x) => n + x.debit, 0n);
+        const cr = p.lines.reduce((n, x) => n + x.credit, 0n);
+        expect(dr).toBe(cr);
+      }
+      const led = buildLedger(sourcesOf(src.at({}), s, buildExtrasSource(),
+        buildPayView()));
+      expect(led.exceptions).toEqual([]);
+      expect(led.journals.filter((j) => j.detail.includes("BS-0001")))
+        .toHaveLength(1);
+      // Nothing booked: nothing posted, the default story unchanged.
+      expect(bulkExitPostings(INITIAL.bulkExit)).toEqual([]);
+    });
 });
 
 describe("who sees it and its words", () => {

@@ -53,6 +53,7 @@ const quick = [
   shard("session", "quick", 10, spec("session-reminder")),
   shard("resign", "quick", 15, spec("resign", "exit-settlement",
     "exit-sign")),
+  shard("bulk", "quick", 15, spec("bulk-settle")),
   shard("ledger", "quick", 15, spec("ledger", "ledger-export")),
   shard("payables", "quick", 15, spec("payables", "red-flags")),
   shard("warnings", "quick", 15, spec("warnings")),

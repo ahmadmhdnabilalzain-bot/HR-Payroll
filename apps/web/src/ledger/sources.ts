@@ -10,6 +10,7 @@ import { usePay } from "../pay/load";
 import type { PayView } from "../pay/types";
 import { CURRENT, resolutionsOf } from "../recon/model";
 import { otherPostings } from "../otherpay/events";
+import { bulkExitPostings } from "../bulkexit/events";
 import { rejectedFils, seatOfSession } from "../payrun/flow/model";
 import { tenantConfig } from "../tenant/tenant";
 import type { Mode } from "./accounts";
@@ -76,7 +77,8 @@ export function sourcesOf(d: DemoData, s: DemoState, x: ExtrasSource,
     claims: claimsOf(d, s, pay.expenses),
     recon: reconIn(d, s), log: s.ledgerLog,
     rejected: BigInt(rejectedFils(s.runFlow)),
-    others: otherPostings(s.otherPay),
+    others: [...otherPostings(s.otherPay),
+      ...bulkExitPostings(s.bulkExit)],
     supplier: supplierPostings(s.payables, modeOf()),
     ...gratuityPostingsOf(d, s, run !== null &&
       s.decided[run] === "approve") };
