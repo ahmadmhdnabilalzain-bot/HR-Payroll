@@ -176,7 +176,7 @@ test("warnings: the employee's own case, statement, grievance, answer",
     await expect(page.getByTestId("warn-grievance")).toContainText(
       "I rang the next morning.");
     await asRole(page, /^HR manager/);
-    await go(page, "#/");
+    await go(page, "#/home/tasks");
     await expect(page.getByRole("link", { name:
       /Answer the grievance on WRN-2026-0001/ }).first()).toBeVisible();
     await go(page, "#/warnings/warn-1");
