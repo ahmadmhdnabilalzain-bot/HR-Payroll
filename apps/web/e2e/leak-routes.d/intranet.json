@@ -1,0 +1,74 @@
+{
+ "hr": [
+  "#/intranet",
+  "#/intranet/pages",
+  "#/intranet/directory",
+  "#/intranet/manage"
+ ],
+ "gm": [
+  "#/intranet",
+  "#/intranet/pages",
+  "#/intranet/directory",
+  "#/intranet/manage"
+ ],
+ "manager": [
+  "#/intranet",
+  "#/intranet/pages",
+  "#/intranet/directory"
+ ],
+ "employee": [
+  "#/intranet",
+  "#/intranet/pages",
+  "#/intranet/directory"
+ ],
+ "it": [
+  "#/intranet",
+  "#/intranet/pages",
+  "#/intranet/directory"
+ ],
+ "finance_officer": [
+  "#/intranet",
+  "#/intranet/pages",
+  "#/intranet/directory"
+ ],
+ "accountant": [
+  "#/intranet",
+  "#/intranet/pages",
+  "#/intranet/directory"
+ ],
+ "pro_coordinator": [
+  "#/intranet",
+  "#/intranet/pages",
+  "#/intranet/directory"
+ ],
+ "office_admin": [
+  "#/intranet",
+  "#/intranet/pages",
+  "#/intranet/directory"
+ ],
+ "compliance_officer": [
+  "#/intranet",
+  "#/intranet/pages",
+  "#/intranet/directory"
+ ],
+ "fleet_manager": [
+  "#/intranet",
+  "#/intranet/pages",
+  "#/intranet/directory"
+ ],
+ "recruiter": [
+  "#/intranet",
+  "#/intranet/pages",
+  "#/intranet/directory"
+ ],
+ "branch_manager": [
+  "#/intranet",
+  "#/intranet/pages",
+  "#/intranet/directory"
+ ],
+ "auditor_readonly": [
+  "#/intranet",
+  "#/intranet/pages",
+  "#/intranet/directory"
+ ]
+}

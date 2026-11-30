@@ -203,7 +203,14 @@ const ADDED = {
     "time.days-from-hours", "exppolicy.setup", "exppolicy.breaches",
     "exppolicy.reports", "exppolicy.mine", "time.partleave",
     "time.partleave-signoff", "time.partleave-book", "setup.partleave",
-    "time.staffing", "setup.staffing"],
+    "time.staffing", "setup.staffing",
+    // People core (24dl task 19).
+    "people.suspension", "setup.suspension", "me.suspension",
+    "me.net-news", "me.net-pages", "me.net-directory",
+    "people.net-manage", "people.docgaps", "me.docgaps",
+    "people.terms", "setup.pterms", "setup.pterms-categories",
+    "reports.pterms-category", "me.pterms", "setup.data-import",
+    "time.tempstaff"],
   sections: [
     "commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
@@ -215,12 +222,16 @@ const ADDED = {
     "workflow", "accountant", "mailmerge", "learning", "engage", "schedule",
     "assist", "review360", "midmonth", "dedbasis", "runkey", "selpay",
     "second-step", "photo-privacy", "residency", "config-versions",
-    "notify-cards", "notify-email", "security-review", "crm", "books", "airticket", "calsync",
-    "dayrules", "exppolicy", "partleave", "staffing", "purchase"],
+    "notify-cards", "notify-email", "security-review", "crm", "books",
+    "airticket", "calsync", "dayrules", "exppolicy", "partleave", "staffing",
+    "purchase", "suspension", "intranet", "docgaps", "pterms", "dimport",
+    "tempstaff"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
-    "absence", "shortfall", "warning", "learning"],
+    "absence", "shortfall", "warning", "learning", "suspension",
+    "tempsheet"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
-    "warning", "learning"],
+    "warning", "learning", "suspension",
+    "tempsheet"],
   reducers: ["agentcom-prepare", "agentcom-unprepare", "agentcom-decide",
     "agentcom-undecide", "agentcom-book", "agentcom-unbook",
     "regrole-signoff", "regrole-unsign", "agentcom-setting",
@@ -373,7 +384,23 @@ const ADDED = {
     "pl-raise", "pl-signoff", "pl-book", "pl-decline", "pl-withdraw",
     "stf-save",
     // The purchase module (task 17).
-    ...PURCHASE_TYPES],
+    ...PURCHASE_TYPES,
+    // People core (24dl task 19).
+    "susp-open", "susp-signoff", "susp-decline", "susp-takeback",
+    "susp-lift", "susp-review", "susp-policy", "net-news-save",
+    "net-news-publish", "net-news-unpublish", "net-news-read",
+    "net-page-save", "net-page-restore", "net-phone", "dg-starter",
+    "dg-rule-add", "dg-rule-edit", "dg-rule-active", "dg-remind",
+    "dg-waive", "dg-unwaive", "pt-policy-save", "pt-terms-propose",
+    "pt-terms-signoff", "pt-terms-decline", "pt-terms-takeback",
+    "pt-cat-save", "pt-cat-assign", "pt-cat-undo", "di-dryrun",
+    "di-commit", "di-rollback", "di-rollback-sign", "di-rollback-cancel",
+    "di-settings", "tmp-agency-add", "tmp-agency-check",
+    "tmp-agency-status", "tmp-worker-add", "tmp-worker-rate",
+    "tmp-worker-active", "tmp-place", "tmp-unplace", "tmp-copy-week",
+    "tmp-sheet-enter", "tmp-sheet-sign", "tmp-sheet-decline",
+    "tmp-sheet-reopen", "tmp-invoice-total", "tmp-invoice-handoff",
+    "tmp-invoice-take-back"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -417,8 +444,13 @@ const ADDED = {
     "midPolicy", "midChanges", "dedBasis", "runKey", "selPay", "crm",
     "atSettings", "atEntitlements", "atClaims", "atNext", "calsync",
     "dayrulesPolicy", "expPolicy", "expExceptions", "partSettings",
-    "partRequests", "staffingVersions", "purchase"],
-  slices: 71,
+    "partRequests", "staffingVersions", "purchase",
+    "suspCases", "suspPolicy", "suspSeq", "dgRules", "dgReminders",
+    "dgWaivers", "dgSeq", "netNews", "netPages", "netHidePhone",
+    "netSeq", "ptPolicy", "ptChanges", "ptCategories", "ptAssign",
+    "diBatches", "diSeq", "diRuns", "diRunSeq", "diSettings",
+    "tmpAgencies", "tmpWorkers", "tmpPlaces", "tmpSheets", "tmpInvoices"],
+  slices: 77,
 };
 
 /**
@@ -506,7 +538,7 @@ describe("the registry equals today's lists", () => {
     const panels = Object.keys(ui().fixes()).sort();
     expect(panels).toEqual(["absence", "commissions", "fleet", "intel",
       "learning", "okr", "rec", "regrole", "resign", "shift", "shortfall",
-      "warning"]);
+      "suspension", "tempsheet", "warning"]);
   });
 
   it("reducers: every action type has the same reducer grouping", () => {
@@ -565,20 +597,22 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "assets", "budgets", "crm", "devices", "gexport", "hrflags",
-        "learning", "leaveadv", "ledger", "loanask", "meetings", "monitor",
-        "otherpay", "pay", "payables", "payrun", "people-expiry",
-        "people-more", "people-requests", "purchase", "resign", "sales", "schedule",
-        "stock", "timeoff", "warnings", "workflow"]);
+        "absence", "assets", "budgets", "crm", "dataimport", "devices",
+        "docgaps", "gexport", "hrflags", "learning", "leaveadv", "ledger",
+        "loanask", "meetings", "monitor", "otherpay", "pay", "payables",
+        "payrun", "people-expiry", "people-more", "people-requests",
+        "peopleterms", "purchase", "resign", "sales", "schedule", "stock",
+        "suspension", "tempstaff", "timeoff", "warnings", "workflow"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
       .toEqual(["hiring", "asks", "recruiting", "absence", "assets", "budgets",
-        "crm", "emirati",
+        "crm", "dataimport", "docgaps", "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
         "loanask", "meetings", "otherpay", "pay", "payables", "payrun",
-        "people-expiry", "people-more", "purchase", "resign", "sales", "stock",
+        "people-expiry", "people-more", "peopleterms", "purchase", "resign",
+        "sales", "stock", "suspension", "tempstaff",
         "warnings"]);
   });
 

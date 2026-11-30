@@ -81,6 +81,8 @@ const quick = [
   shard("security-platform", "quick", 25, spec("second-step",
     "photo-privacy", "residency", "config-versions", "notify-email",
     "notify-cards", "security-review")),
+  shard("people-core", "quick", 25, spec("peopleterms", "dataimport",
+    "suspension", "tempstaff", "docgaps", "intranet")),
   shard("golden", "quick", 25, spec("golden-text"),
     { project: "desktop" }),
   // The phone matrix's known-answer checks and a smoke walk; the whole
