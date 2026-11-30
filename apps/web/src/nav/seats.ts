@@ -79,7 +79,7 @@ export const GRANTS: readonly Grant[] = [
       "entities.rates", "entities.ledger", "entities.recharges",
       "loanask.list",
       "ledger.journals", "ledger.chart", "ledger.trial", "ledger.matrix",
-      "ledger.periods", "ledger.export",
+      "ledger.periods", "ledger.export", "accountant.workspace",
       "payables.suppliers", "payables.bills", "payables.payments",
       "payables.statement",
       "stock.items", "stock.movements", "stock.low", "stock.valuation",

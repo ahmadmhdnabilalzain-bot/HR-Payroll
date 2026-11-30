@@ -13,11 +13,13 @@ import { flags } from "./flags";
 import { home } from "./home";
 import { inbox } from "./inbox";
 import { kit } from "./kit";
+import { mailmerge } from "./mailmerge";
 import { me } from "./me";
 import { nav } from "./nav";
 import { payfx } from "./payfx";
 import { payrun } from "./payrun";
 import { people } from "./people";
+import { postings } from "./postings";
 import { reports } from "./reports";
 import { resume } from "./resume";
 import { rot } from "./rot";
@@ -33,4 +35,4 @@ import { devices } from "./devices";
 export const ar: ArOf<EnCatalog> = { absence, billing, common, errors, shell,
   home, people, timeoff, explain, payrun, payfx, reports, tpl, inbox, me,
   welcome, resign, flags, exitdoc, warnings, kit, nav, rot,
-  wfh, devices, attpay, resume };
+  wfh, devices, attpay, resume, postings, mailmerge };

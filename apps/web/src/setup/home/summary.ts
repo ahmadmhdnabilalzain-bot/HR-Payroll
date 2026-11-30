@@ -96,6 +96,7 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.gl": "The payroll journal for the ledger",
   "ledger.expense-map": "Which account each kind of expense is booked to",
   "setup.hire-rules": "Job templates and who signs a hiring request",
+  "setup.workflows": "Custom sign-off routes, off until switched on",
   "setup.teams": "Decision messages in Teams",
   "setup.parallel": "Old payroll against this one, line by line",
   "setup.company": "Name, licence and addresses",

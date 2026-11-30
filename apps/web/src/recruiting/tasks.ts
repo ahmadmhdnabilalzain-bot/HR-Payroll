@@ -6,6 +6,7 @@ import { personFor } from "../demo/time-off";
 import { itemHref } from "../item/href";
 import { candViews, intViews, liveEntries, nameOf, remId, reminders }
   from "./log";
+import { bookedNotes } from "./meetingNotes";
 import { offerViews } from "./offers";
 
 /**
@@ -64,7 +65,7 @@ export function recruitingTasks(d: DemoData, s: DemoState): Row[] {
 export function recruitingNotes(d: DemoData, s: DemoState)
   : (HomeNotification & { href: string })[] {
   const me = personFor(d, s.role);
-  return liveEntries(s).flatMap((e) => {
+  return [...liveEntries(s).flatMap((e) => {
     if (e.op.kind !== "remind" || e.op.toId !== me || e.by === me) {
       return [];
     }
@@ -76,7 +77,7 @@ export function recruitingNotes(d: DemoData, s: DemoState)
       "reminder", body: "Your scorecard is due on an interview.",
     read: false, source: { kind: "hiring", id: e.op.interviewId },
     target: href, href }];
-  });
+  }), ...bookedNotes(d, s, me)];
 }
 
 /**

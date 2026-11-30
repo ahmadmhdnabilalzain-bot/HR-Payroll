@@ -155,7 +155,11 @@ const ADDED = {
     "time.billing", "time.billing-drafts", "me.project-hours",
     "ops.meetings",
     // The bank channel page and the tax returns (finance-b).
-    "bankchan.page", "taxreturns.vat", "taxreturns.ct"],
+    "bankchan.page", "taxreturns.vat", "taxreturns.ct",
+    // Pay benchmarks, postings, workflow, accountant, mail merge (hiring).
+    "benchmarks.bands", "people.rec-postings", "people.rec-pool-match",
+    "setup.workflows", "accountant.workspace", "people.letter-library",
+    "people.letter-batches"],
   sections: [
     "commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
@@ -163,7 +167,8 @@ const ADDED = {
     "payhist", "attpay", "resume", "compoff", "wfh-agent", "devices",
     "billing", "meetings", "assets", "stock", "budgets", "sales",
     "bankchan", "taxreturns", "einvoice",
-    "insights", "messaging", "monitor", "entities"],
+    "insights", "messaging", "monitor", "entities", "benchmarks", "careers",
+    "workflow", "accountant", "mailmerge"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -275,7 +280,14 @@ const ADDED = {
     // Multi-entity and multi-currency (24cx).
     "ent-view", "ent-active", "ent-rate-add", "ent-rate-void",
     "ent-profile-save", "ent-move", "ent-pay-set", "ent-pay-post",
-    "ent-recharge"],
+    "ent-recharge",
+    // Pay benchmarks, postings, workflow, accountant, mail merge (hiring).
+    "bm-import", "bm-clear", "postings", "wf-save", "wf-switch",
+    "acct-grant", "acct-ungrant", "acct-extend", "acct-extend-undo",
+    "acct-revoke", "acct-reinstate", "acct-share", "acct-unshare",
+    "acct-withdraw", "acct-rewind", "acct-comment", "acct-uncomment",
+    "acct-resolve", "acct-reopen", "acct-view", "mm-template-save",
+    "mm-batch"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -303,8 +315,12 @@ const ADDED = {
     "insLog", "insNext", "msgLog", "nextMsg", "removalLog",
     "nextRemoval", "monLog", "nextMon",
     "pension",
-    "entities"],
-  slices: 43,
+    "entities",
+    "benchmarks", "postLog", "nextPost", "wfChains", "wfLog", "nextWf",
+    "acctGrant", "acctRevoked", "acctChanges", "acctShares",
+    "acctComments", "acctResolved", "acctViews", "nextAcct",
+    "mmTemplates", "mmBatches", "mmSeq"],
+  slices: 48,
 };
 
 /**
@@ -456,7 +472,7 @@ describe("the registry equals today's lists", () => {
         "payrun", "people-expiry",
         "people-more", "people-requests", "resign", "sales", "stock",
         "timeoff",
-        "warnings"]);
+        "warnings", "workflow"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);

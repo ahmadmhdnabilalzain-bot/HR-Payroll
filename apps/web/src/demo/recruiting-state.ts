@@ -32,6 +32,16 @@ export interface JobPost {
   place: string;
 }
 
+/** How a requisition's ranking weighs each criterion (sum 100), and
+ * the years that count as full marks. */
+export interface RankWeights {
+  skills: number;
+  years: number;
+  education: number;
+  interview: number;
+  targetYears: number;
+}
+
 export type RecSetting = "emiratisationTargetBps" | "keepMonths" |
   "poolMonths";
 
@@ -52,7 +62,18 @@ export type RecOp =
   | { kind: "stage"; candId: string; from: string; to: string;
     reason: string; couple: Couple }
   | { kind: "interview-book"; candId: string; stageName: string;
-    iso: string; time: string; panelIds: string[] }
+    iso: string; time: string; panelIds: string[];
+    /** A video-meeting link typed by a person (https only); the full
+     * meeting scheduler is another module's, this is its seam. */
+    meetingLink?: string | undefined;
+    /** Tell the panel in the app (the slots screen does). */
+    notify?: boolean | undefined }
+  | { kind: "interview-link"; interviewId: string; link: string;
+    before: string }
+  | { kind: "cv-fields"; candId: string; years: number;
+    skills: string[]; education: string }
+  | { kind: "rank-weights"; reqKey: string; weights: RankWeights;
+    before: RankWeights }
   | { kind: "interview-move"; interviewId: string; iso: string;
     time: string; fromIso: string; fromTime: string }
   | { kind: "interview-cancel"; interviewId: string }

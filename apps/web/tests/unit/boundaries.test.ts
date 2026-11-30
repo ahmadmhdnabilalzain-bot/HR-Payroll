@@ -149,6 +149,7 @@ describe("boundaries", () => {
       "src/pension/state.ts",
       // DIFC leaver settlement lines, the same subpath.
       "src/settle-difc/model.ts",
+      "src/workflow/asks-hook.ts",
     ];
     expect([...filesImporting(/^@payroll\/demo-data/)].sort())
       .toEqual([...allowed].sort());

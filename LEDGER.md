@@ -6012,6 +6012,18 @@ DEWS for expatriates, both behind company settings that are OFF by
 default; payslip lines, reports, settlement interplay. Every value is
 quoted in docs/research/2026-11-30-pension-dews-sources.md; unconfirmed
 items stay Not computed. See docs/verification/pension-dews-2026-11-30.md.
+### 24hw. Built: hiring and workflow batch (30 Nov 2026)
+Branch claude/build-hiring-workflow. Built and unit-tested: CV reader
+and criteria ranking, interview slots with a video-link field, job
+board registry with a Demo board, public career page `#/careers`, pool
+and alumni match, custom workflow builder (expense claims wired, off by
+default), pay benchmarks (CSV bands, compa-ratio, pay-gap check, HR and
+GM only, masked with Hide amounts), time-boxed accountant workspace,
+mail merge with a template library. New e2e specs pass alone on
+desktop and phone where they apply. Golden text regenerated: new
+accountant and benchmarks pages join the walk; headline figures
+unchanged. Remains: native Arabic review of all new strings; other
+request types to wire into the workflow builder.
 ### 24dj. Controller decisions, 30 Nov 2026 evening (new controller session)
 - Owner lifted the pair rule for the new account (no usage limit): all
   14 build sessions and the film session were started together at about
