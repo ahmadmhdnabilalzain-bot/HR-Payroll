@@ -47,7 +47,8 @@ export function SupplierList(p: { pay: Pay }) {
                 <span className={s.muted}>{x.trn === "" ? say("sup.noTrn")
                   : `${say("sup.trn")} ${fmtTrn(x.trn)}`}</span>
                 <span className={s.muted}>{hintOf(pay, x.id)}</span>
-                <span className={s.muted}>{bills.length === 1 ? say("sup.billCount1")
+                <span className={s.muted}>
+                  {bills.length === 1 ? say("sup.billCount1")
                   : say("sup.billCount", { n: bills.length })}</span>
               </div>
               <Status state={wait ? "waiting" : "booked"}

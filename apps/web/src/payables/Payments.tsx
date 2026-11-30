@@ -83,8 +83,10 @@ export function BatchList(p: { pay: Pay; pre?: string }) {
             <div className={s.rowMain}>
               <a href={hrefOf("payables", "payments", x.id)}>
                 <strong>{x.ref}</strong></a>
-              <span className={s.muted}>{x.billIds.length === 1 ? say("pay.count1")
-                : say("pay.count", { n: x.billIds.length })}, {pay.who(x.by)}, {pay.day(x.on)}
+              <span className={s.muted}>
+                {x.billIds.length === 1 ? say("pay.count1")
+                  : say("pay.count", { n: x.billIds.length })},
+                {" "}{pay.who(x.by)}, {pay.day(x.on)}
               </span>
               {x.state === "paid" && <span className={s.muted}>
                 {confirmedBatch(rec, x.id) ? say("pay.confirmed")

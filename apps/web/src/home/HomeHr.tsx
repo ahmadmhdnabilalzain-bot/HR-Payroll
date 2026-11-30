@@ -66,7 +66,8 @@ export function HomeHr() {
             {t("home.spineTitle", { month })}
           </h2>
           <span className={s.muted}>
-            {t("home.spineStep", { n: formatNumber(at === 0 ? steps.length : at, lang),
+            {t("home.spineStep", {
+              n: formatNumber(at === 0 ? steps.length : at, lang),
               count: formatNumber(steps.length, lang) })}
           </span>
         </div>
