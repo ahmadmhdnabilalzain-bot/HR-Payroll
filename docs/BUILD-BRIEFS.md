@@ -472,3 +472,134 @@ Because other builds are not merged yet, write the matrix over the modules
 that exist on the integration head plus stubs for crm, purchase, sales,
 stock, assets, budgets declared through manifests, and make the test list
 new module ids from a single array so it extends when they merge.
+
+## REMAINING LEDGER ITEMS (LEDGER 24dl): tasks 19 to 24
+Found by checking every COMMITTED, AT HANDOVER and OPEN row of
+docs/marketing/inventory/MASTER-FEATURES.md against tasks 1 to 18. Same rule
+set as COMMERCIAL MODULES: obey the SHARED HEADER and
+docs/specs/2026-11-30-commercial-modules-contract.md (one-way dependency,
+ports with a fallback, features behind settings OFF by default so goldens
+and headline numbers do not move, new files in your own folders, do not
+edit other sessions' folders). Row ids below are the MASTER-FEATURES ids:
+update their status note in your verification doc, not in the master file.
+
+### 19. build-people-core (branch claude/build-people-core)
+PEO-004 employee terms and pay terms held per person and company; PEO-024
+data import from a file with dry run, rollback and opening balances from a
+previous payroll; PEO-025 suspension as a lifecycle state (pay effect
+by policy); PEO-028 employee categories including contingent staff; ATT-026
+temp-worker staffing; DOC-022 missing mandatory documents per employee
+(list, reminder, per grade or role rules); UAE-012 hospitality and logistics
+sector profiles as configuration data (extend the sector configurations,
+WRK-011); COM-012 company news, intranet pages and a directory (extend
+Messages and announcements; pages editable by HR, per audience).
+
+### 20. build-leave-policy (branch claude/build-leave-policy)
+LEA-014 half-day and absence policy (standard day, break, half-day length,
+pay per unjustified day, days classified from hours); LEA-015 staffing
+flags (leave and roster minimums, computed in the engine/api, not only the
+browser); LEA-019 overtime windows, holiday and night premium, tolerance,
+grace and breaks as a client policy (the rules come from the client; no
+rule is claimed to be the law unless sourced in the rule pack); LEA-020
+hourly and half-day leave requests; LEA-021 two-way calendar sync with
+Google and Outlook as a CONNECTOR with a labelled 'Demo calendar' only (no
+live call, no claim); EXP-011 expense policy and reports (limits per
+category and grade, receipts required over an amount, policy breaches
+flagged, reports by person, category and cost centre); EXP-017 air ticket
+entitlement, allowance and claims (entitlement per contract, accrual, claim
+against the allowance, the existing air-ticket requests link to it).
+
+### 21. build-finance-core (branch claude/build-finance-core)
+The books of a small company, on top of the existing ledger, in NEW folders
+(apps/web/src/ledger/close, statements, integrity; packages/api ledger):
+FIN-006 ledger statements (account and supplier/customer statements,
+period, PDF on the letterhead); FIN-008 ledger integrity check (balance of
+every journal, gaps in series, orphan postings, period lock breaches; a
+report and a scheduled check); FIN-009 month-end close (checklist with
+owners, locks the period, opening balances roll, sign-off chain, reopen with
+reason); FIN-024 manual journals with sign-off, recurring journals,
+financial statements (trial balance, income statement, balance sheet, cash
+flow as 'prepared from the ledger'), comparatives; FIN-007 e-invoice
+import (read a structured supplier invoice file into a payables bill
+draft with checks; no accredited provider claim); FIN-025 supplier payables
+extras (foreign currency with the rate and working shown, credit notes,
+payment batch files per bank layout when finance-b's layout registry
+exists: build against an interface). Do not edit ledger/books.ts or
+ledger/derive.ts: Finance A owns them until it merges; extend through new
+files and ports. Trial balance must balance; period locks hold.
+
+### 22. build-talent-extras (branch claude/build-talent-extras)
+HIR-012 video interviews and skill assessments (interview link field per
+slot in the client's own tool, scorecards, assessment as a question set
+with auto-score, results on the candidate; no in-app video, owner ruling
+24bh); HIR-013 background verification as a case record with a labelled
+'Demo provider' and document checklist; PER-023 succession planning and
+talent pools (critical roles, successors with readiness, bench strength,
+reports; HR and GM only, masked with Hide amounts where pay appears);
+PER-024 performance-linked pay proposals (from appraisal ratings and
+calibration to a proposed revision per person, budget pool, sign-off chain,
+ending as a salary revision proposal that HR books; never changes pay by
+itself).
+
+### 23. build-reports-builder (branch claude/build-reports-builder)
+REP-018 report builder (choose a data source from a registry of existing
+report datasets, columns, filters, grouping, totals, save as a named view,
+share by seat, export CSV/PDF; masking and seat rules apply to every
+column); REP-020 link to BI tools (a documented read-only export endpoint
+contract in packages/contract and api with a token per client, CSV and JSON
+feeds of chosen datasets; a 'Demo feed' page; no vendor connector claimed);
+REP-021 statutory report templates (layouts the client fills from their own
+data, named by what they show, never claiming an authority accepts them);
+REP-019 gratuity liability report is owned by build-payroll-depth, do not
+duplicate it.
+
+### 24. build-security-platform (branch claude/build-security-platform)
+Backend and platform items: SEC-005 second-step check (re-confirm identity
+before a sensitive action: pay run sign-off, bank detail change; demo uses
+a labelled test code); SEC-014 photo upload stripped of location data
+(client-side before storage, with a test); SEC-015 multi-tenant isolation
+with row-level security (policies, a test that proves one tenant cannot
+read another's rows), SEC-016 per-company encryption keys with master-key
+rotation, SEC-017 server hardening (headers, shared rate limits, refusal of
+unsafe settings): wire what exists, document what is deployment-only;
+SEC-019 data residency setting and hosting notes (UAE or client's own
+server; claim nothing about a provider); SEC-020 in-house security review
+and a mapping of common bank requirements to what the product does, with
+evidence links (never a certification claim); PLT-006 configuration
+versions and the developer guide (versioned pack config, diff, rollback,
+docs/ops guide); PLT-007 e-mail notifications (a channel on the messaging
+interface with a labelled 'Demo mailbox', templates en/ar, per-person
+preferences, delivery log); PLT-012 Teams and Slack action cards (cards
+with sign off / decline buttons through the same interface, labelled demo
+webhook); PLT-015 container deploy kit with backups and a restore test
+(verify docs/deploy, make the restore test run). Coordinate with
+build-platform (task 10) by using the messaging-channel interface it
+defines: if it is not merged yet, define your channel against the same
+interface name and note it.
+
+
+## RULING 24dm OVERRIDES (read before tasks 16 to 24)
+This repo is the MASTER: every module is built and ON; no packs, editions or
+module switches; no 'default OFF' for tasks 16 to 24 (company policy
+settings of earlier tasks stay). New pages and nav areas; seeds post nothing
+to the default story; headline figures and goldens stay (wording-only golden
+changes with figure proof). Task 18 is now the REMOVAL KIT: scripts/
+remove-module.mjs, the proof on a temporary copy per group, the import
+boundary test, the wiring map and docs/ops/new-client-fork.md. See LEDGER
+24dm and docs/specs/2026-11-30-commercial-modules-contract.md section 6.
+
+### 25. build-payroll-depth-2 (branch claude/build-payroll-depth-2)
+Started after build-payroll-depth was merged (LEDGER 24dl). PAY-031
+mid-month salary change (pro-rated by days, both rates shown, effective
+date, explain drawer); PAY-032 deduction basis (what a deduction is taken
+from: basic, gross, net; per deduction type, company policy); PAY-033
+repeat-safe pay-run creation (the same run cannot be created twice; a
+request key; a clear message; test the double click and the retry);
+PAY-038 server pay run computed from stored records (packages/api computes
+the run from stored records and the web demo reads the same result; a test
+proves both give the same figures for the sample company); PAY-049
+selective payments (pay some now, the rest later: a held and release flow
+per person on the run and in the salary file, audit entries). Headline
+figures must not change (net 933,730.94 etc.); new behaviour lives behind
+the company policy that selects it, with the default story untouched.
+Existing pay-shard e2e must keep passing: run `pay` and `golden` shards.

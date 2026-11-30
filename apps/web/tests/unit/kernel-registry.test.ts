@@ -91,10 +91,22 @@ const ADDED = {
     // CRM and sales (24dk).
     "crm.overview", "crm.leads", "crm.contacts", "crm.pipeline",
     "crm.activities", "crm.quotes", "crm.renewals", "crm.nudges",
-    "crm.reports", "setup.crm-templates",],
+    "crm.reports", "setup.crm-templates",
+    // Recurring and unit pay, contributions by days worked (24da).
+    "payelements.list", "payelements.contributions",
+    // Gratuity liability and its accrual posting (24da rows 24, 25).
+    "gratacc.report",
+    // Loans asked for from the portal (24da row 30).
+    "me.loan-ask", "loanask.list",
+    // Bulk settlements, resettlement, salary history, SWIFT (24da).
+    "pay.bulk-settle", "pay.resettle", "pay.salary-history",
+    "pay.bank-records",
+    // Attendance in pay and back from long leave (payroll depth D).
+    "setup.attendance-pay", "time.duty-resumption"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc", "crm"],
+    "warnings", "exitdoc", "payelements", "gratacc", "loanask", "bulkexit",
+    "payhist", "attpay", "resume", "crm"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -140,6 +152,20 @@ const ADDED = {
     "warn-settings",
     // The settlement settings and a person's contract notice (24cl).
     "exit-policy-set", "exit-notice-set",
+    // Recurring and unit pay elements and their switches (24da).
+    "pel-create", "pel-change", "pel-end", "pel-setting",
+    // Gratuity accrual posting setting (24da row 24).
+    "ga-setting",
+    // Loans asked for from the portal (24da row 30).
+    "lr-send", "lr-sign", "lr-decline", "lr-undo", "lr-withdraw",
+    "lr-paid", "lr-policy",
+    // Bulk settlements and resettlement runs, salary history and SWIFT
+    // codes (24da rows 26, 27 and 37).
+    "bx-book", "bx-unbook", "bx-pay", "bx-pay-undo", "bx-run",
+    "bx-run-sign", "bx-run-decline", "bx-run-paid", "bx-run-undo",
+    "ph-store", "ph-unstore", "ph-swift",
+    // Attendance in pay and back from long leave (payroll depth D).
+    "attpay-policy", "resume-confirm", "resume-undo", "resume-policy",
     // The CRM module (24dk).
     "crm-template-set", "crm-template-edit", "crm-template-add",
     "crm-company-save", "crm-contact-save", "crm-lead-save",
@@ -149,7 +175,7 @@ const ADDED = {
     "crm-quote-submit", "crm-quote-decide", "crm-quote-takeback",
     "crm-quote-send", "crm-quote-answer", "crm-quote-revise",
     "crm-quote-convert", "crm-nudge-send", "crm-renewal-start",
-    "crm-renewal-close",],
+    "crm-renewal-close"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -160,8 +186,11 @@ const ADDED = {
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
-    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides", "crm"],
-  slices: 17,
+    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
+    "payElements", "gratAcc", "loanAsk", "bulkExit", "payHist",
+    // Payroll depth D.
+    "attPay", "resumes", "resumePolicy", "crm"],
+  slices: 24,
 };
 
 /**
@@ -308,8 +337,7 @@ describe("the registry equals today's lists", () => {
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
         "absence", "crm", "gexport", "hrflags", "leaveadv", "ledger",
-        "otherpay",
-        "pay", "payables",
+        "loanask", "otherpay", "pay", "payables",
         "payrun", "people-expiry",
         "people-more", "people-requests", "resign", "timeoff", "warnings"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
@@ -318,7 +346,7 @@ describe("the registry equals today's lists", () => {
     expect(r.tasks().map((t) => t.id))
       .toEqual(["hiring", "asks", "recruiting", "absence", "crm", "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
-        "otherpay", "pay", "payables", "payrun", "people-expiry",
+        "loanask", "otherpay", "pay", "payables", "payrun", "people-expiry",
         "people-more", "resign", "warnings"]);
   });
 
