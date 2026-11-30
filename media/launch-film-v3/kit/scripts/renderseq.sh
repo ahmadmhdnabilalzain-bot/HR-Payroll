@@ -8,7 +8,7 @@ npx remotion render src/index.ts $COMP "$T/frames" --sequence --image-format=jpe
 npx remotion render src/index.ts $COMP "$T/sound.wav" $O >/dev/null 2>>"$T/err.txt" || { echo "sound failed"; exit 1; }
 PAT=$(ls "$T/frames" | head -1 | sed -E 's/[0-9]+(\.[a-z]+)$/%0'"$(ls "$T/frames" | head -1 | grep -oE '[0-9]+\.' | tr -d . | wc -c | xargs -I{} expr {} - 1)"'d\1/')
 enc() { ffmpeg -v error -y -framerate 30 -i "$T/frames/$PAT" -c:v libx264 -preset fast -crf 14 -pix_fmt yuv420p "$T/pic.mp4"; }
-for pass in 1 2 3 4; do
+for pass in 1 2 3 4 5 6; do
   enc; python3 ../scripts/audit_video.py "$T/pic.mp4" "$T/audit" > "$T/audit.txt"; head -1 "$T/audit.txt"
   BAD=$(grep -oE "^  frame [0-9]+" "$T/audit.txt" | awk '{print $2}'); [ -z "$BAD" ] && break
   for f in $BAD; do
