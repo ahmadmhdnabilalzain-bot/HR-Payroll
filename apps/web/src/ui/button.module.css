@@ -67,7 +67,7 @@
 
 /* Pressed: settles to its place and dips a hair, faster than the lift. */
 .btn:active:not(:disabled, [aria-disabled="true"]) {
-  transform: translateY(0) scale(0.985);
+  transform: translateY(1px) scale(0.992);
   transition-duration: var(--d-press, 80ms);
 }
 
@@ -107,7 +107,8 @@
 
 .primary:disabled,
 .primary[aria-disabled="true"]:not([aria-busy="true"]) {
-  background: var(--color-disabled-bg);
+  border: var(--hw, 1px) dashed var(--color-divider-strong);
+  background: transparent;
   color: var(--color-disabled-text);
 }
 
@@ -423,6 +424,6 @@
   }
 
   .segItem {
-    min-block-size: 40px;
+    min-block-size: var(--btn-m, 44px);
   }
 }

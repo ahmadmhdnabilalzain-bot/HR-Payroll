@@ -149,18 +149,10 @@
   color: var(--color-text-muted);
 }
 
-/* The mask is one width for every amount (it says nothing of the
- * figure's size), set at the end of its box so a column of masked
- * amounts still lines up on the right, as the figures would. */
+/* The mask is the same six dots for every amount, so it says nothing
+ * of the figure's size and its width never changes. */
 .masked > span:last-child {
-  display: inline-block;
-  inline-size: 7.5ch;
   letter-spacing: 0.12em;
-  text-align: end;
-}
-
-.hero.masked > span:last-child {
-  inline-size: 6ch;
 }
 
 @media (max-width: 560px) {
