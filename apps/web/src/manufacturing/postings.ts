@@ -51,15 +51,17 @@ export function manufacturingPostings(s: DemoState, _mode: Mode)
   const m = s.mfg;
   const out: BooksPosting[] = [];
   const no = (id: string): string => orderOf(m, id)?.number ?? id;
+  // An order with history before the books window posts nothing at all.
+  const seedOrder = (id: string): boolean => orderOf(m, id)?.seed === true;
   for (const i of m.issues) {
-    if (i.seed) continue;
+    if (i.seed || seedOrder(i.orderId)) continue;
     const kind = partOf(m, i.partId)?.kind ?? "raw";
     out.push(...one(`iss:${i.id}`, i.date, i.by,
       `Material to ${no(i.orderId)}`,
       [WIP, kind === "raw" ? RAW : FINISHED], i.value));
   }
   for (const l of m.opLogs) {
-    if (l.seed) continue;
+    if (l.seed || seedOrder(l.orderId)) continue;
     const word = l.kind === "rework" ? "Rework" : "Operation";
     out.push(...one(`op:${l.id}`, l.date, l.by,
       `${word} on ${no(l.orderId)}`, [WIP, ABSORBED],
@@ -68,7 +70,7 @@ export function manufacturingPostings(s: DemoState, _mode: Mode)
       `Subcontract fee on ${no(l.orderId)}`, [WIP, ACCRUED], l.fee));
   }
   for (const r of m.receipts) {
-    if (r.seed) continue;
+    if (r.seed || seedOrder(r.orderId)) continue;
     out.push(...one(`rcv:${r.id}`, r.date, r.by,
       `Finished goods from ${no(r.orderId)}`, [FINISHED, WIP], r.value));
   }

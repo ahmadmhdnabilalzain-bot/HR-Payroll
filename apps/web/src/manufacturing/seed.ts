@@ -5,11 +5,8 @@ import {
   type Centre,
   type Demand,
   type MfgState,
-  type OeeLog,
   type OpenBuy,
-  type Receipt,
   type Op,
-  type Order,
   type Part,
   type PartKind,
   type Routing,
@@ -54,13 +51,17 @@ export const SEED_PARTS: readonly Part[] = [
   part(6, "PAD-FT", "Felt foot pad set", "طقم وسادات لباد", "set", "raw",
     600, 7, 20, 0, 30, "Al Noor Fixings (demo)"),
   part(7, "TOP-OAK", "Desk top, oak, finished", "سطح مكتب بلوط مُشطّب",
-    "each", "sub", 0, 3, 5, 0, 4, ""),
+    "each", "sub", 0, 3, 5, 0, 9, ""),
   part(8, "LEG-SET", "Leg set, coated", "طقم أرجل مطلي", "set", "sub",
-    0, 4, 5, 0, 6, ""),
+    0, 4, 5, 0, 11, ""),
   part(9, "DSK-140", "Desk, oak, 140 cm", "مكتب بلوط ١٤٠ سم", "each",
     "finished", 0, 2, 5, 0, 3, ""),
   part(10, "SHL-80", "Shelf unit, 80 cm", "وحدة رفوف ٨٠ سم", "each",
     "finished", 0, 2, 5, 0, 2, ""),
+  part(11, "HNG-SS", "Hinge set, steel", "طقم مفصلات فولاذية", "set", "raw",
+    1800, 10, 20, 5, 50, "Emirates Metal Works (demo)"),
+  part(12, "CAB-2D", "Wall cabinet, two doors", "خزانة حائط بابان", "each",
+    "finished", 0, 3, 4, 0, 1, ""),
 ];
 
 const centre = (n: number, code: string, name: string, nameAr: string,
@@ -92,6 +93,10 @@ export const SEED_BOMS: readonly Bom[] = [
     line(9, "part-s4", 2)], "Top, legs and two screw packs."),
   bom(4, "part-s10", [line(10, "part-s1", 4, 500), line(11, "part-s4", 8),
     line(12, "part-s5", 1)], "Four oak boards, screws, varnish."),
+  bom(5, "part-s12", [line(13, "part-s1", 3, 500, "board"),
+    line(14, "part-s2", 3, 500, "board"), line(15, "part-s11", 2),
+    line(16, "part-s4", 4), line(17, "part-s5", 1)],
+  "Oak or ash body, two hinge sets, screws, varnish."),
 ];
 
 const op = (seq: number, wcId: string, name: string, setup: number,
@@ -112,6 +117,10 @@ export const SEED_ROUTINGS: readonly Routing[] = [
   routing(4, "part-s10", "Shelf unit", [
     op(10, "wc-s2", "Assemble shelf", 10, 20),
     op(20, "wc-s3", "Varnish", 10, 10)]),
+  routing(5, "part-s12", "Wall cabinet", [
+    op(10, "wc-s1", "Cut panels", 15, 14),
+    op(20, "wc-s2", "Assemble and hang doors", 10, 30),
+    op(30, "wc-s3", "Varnish", 10, 12)]),
 ];
 
 const demand = (n: number, partId: string, qty: number, date: string,
@@ -122,6 +131,7 @@ export const SEED_DEMAND: readonly Demand[] = [
   demand(1, "part-s9", 12, "2026-12-10", "Customer order, demo"),
   demand(2, "part-s9", 20, "2026-12-28", "Forecast, demo"),
   demand(3, "part-s10", 8, "2026-12-16", "Customer order, demo"),
+  demand(4, "part-s12", 10, "2026-12-05", "Customer order, demo"),
 ];
 
 export const SEED_BUYS: readonly OpenBuy[] = [
@@ -129,50 +139,10 @@ export const SEED_BUYS: readonly OpenBuy[] = [
     ref: "PO-DEMO-1" },
 ];
 
-const order = (n: number, partId: string, qty: number, due: string,
-  state: Order["state"], extra: Partial<Order> = {}): Order => ({
-  id: `mo-s${n}`, number: `MO-${String(n).padStart(4, "0")}`, partId, qty,
-  bomId: "", routingId: "", state, start: "", due, choose: {},
-  reserved: [], std: { material: 0, labour: 0, overhead: 0,
-    subcontract: 0 }, ops: [], source: "manual", plannedId: "", note: "",
-  releasedOn: "", closed: null, seed: false, by: MAKER, on: OPENED,
-  ...extra });
-
-/** One finished order from before the module (history, posts nothing),
- * and two drafts a person can release. */
-export const SEED_ORDERS: readonly Order[] = [
-  order(1, "part-s9", 5, "2026-10-14", "done", { bomId: "bom-s3",
-    routingId: "rt-s3", start: "2026-10-12", releasedOn: "2026-10-12",
-    seed: true, note: "Built before the module; for the history.",
-    std: { material: 30000, labour: 1700, overhead: 1300,
-      subcontract: 0 }, ops: [{ seq: 10, state: "done", minutes: 150,
-      sentOn: "", backOn: "" }], closed: { date: "2026-10-14", by: MAKER,
-      total: 1850, materialUsage: 800, conversion: 1050,
-      subcontract: 0 } }),
-  order(2, "part-s9", 10, "2026-11-20", "draft", { start: "2026-11-16" }),
-  order(3, "part-s10", 6, "2026-11-25", "draft", { start: "2026-11-23" }),
-];
-
-export const SEED_RECEIPTS: readonly Receipt[] = [
-  { id: "rcv-s1", orderId: "mo-s1", qty: 5, date: "2026-10-14",
-    value: 165000, seed: true, by: MAKER },
-];
-
-export const SEED_OEE: readonly OeeLog[] = [
-  { id: "oee-s1", wcId: "wc-s1", date: "2026-10-20", plannedMin: 480,
-    downMin: 40, idealMinPerUnit: 5, units: 70, good: 68, by: MAKER },
-  { id: "oee-s2", wcId: "wc-s2", date: "2026-10-20", plannedMin: 480,
-    downMin: 60, idealMinPerUnit: 25, units: 14, good: 14, by: MAKER },
-  { id: "oee-s3", wcId: "wc-s3", date: "2026-10-20", plannedMin: 480,
-    downMin: 30, idealMinPerUnit: 15, units: 26, good: 25, by: MAKER },
-];
-
-export const MFG_SEEDED: MfgState = { ...MFG_EMPTY,
+export const MFG_BASE: MfgState = { ...MFG_EMPTY,
   parts: [...SEED_PARTS], centres: [...SEED_CENTRES],
   boms: [...SEED_BOMS], routings: [...SEED_ROUTINGS],
-  orders: [...SEED_ORDERS], receipts: [...SEED_RECEIPTS],
-  demand: [...SEED_DEMAND],
-  openBuys: [...SEED_BUYS], oee: [...SEED_OEE],
-  next: { part: 11, centre: 4, bom: 5, routing: 5, order: 4, issue: 1,
-    receipt: 2, scrap: 1, oplog: 1, demand: 4, run: 1, planned: 1,
-    req: 1, oee: 4, line: 13 } };
+  demand: [...SEED_DEMAND], openBuys: [...SEED_BUYS],
+  next: { part: 13, centre: 4, bom: 6, routing: 6, order: 1, issue: 1,
+    receipt: 1, scrap: 1, oplog: 1, demand: 5, run: 1, planned: 1,
+    req: 1, oee: 1, line: 18 } };

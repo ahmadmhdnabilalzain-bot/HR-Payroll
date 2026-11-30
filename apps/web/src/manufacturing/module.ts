@@ -2,7 +2,7 @@ import { audit, defineModule, slice } from "../kernel/define";
 import { AREAS } from "./areas";
 import { mfgAudit } from "./audit";
 import type { MfgSlice } from "./model";
-import { MFG_SEEDED } from "./seed";
+import { MFG_SEEDED } from "./seed-live";
 import { MFG_TYPES, reduceMfg, type MfgAction } from "./state";
 import { mfgNotes, mfgTasks } from "./work";
 

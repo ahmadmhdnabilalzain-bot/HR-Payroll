@@ -188,7 +188,7 @@ describe("The happy path through the reducers", () => {
       qty: 8, ...at });
     expect(wip(s)).toBeGreaterThan(0n);
     s = go(s, { type: "mfg-undo", kind: "issue",
-      id: s.mfg.issues[0]!.id, by: BY });
+      id: s.mfg.issues.find((i) => !i.seed)!.id, by: BY });
     expect(wip(s)).toBe(0n);
   });
 });

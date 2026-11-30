@@ -11,7 +11,7 @@ import { buildLedger, trialOf } from "../../src/ledger/derive";
 import { accountsFor, type Mode } from "../../src/ledger/accounts";
 import { booksPostings } from "../../src/ledger/books";
 import { ALL_AREAS } from "../../src/nav/areas";
-import { MFG_SEEDED } from "../../src/manufacturing/seed";
+import { MFG_SEEDED } from "../../src/manufacturing/seed-live";
 import { manufacturingPostings } from "../../src/manufacturing/postings";
 import { NO_PURCHASE, NO_STOCK, purchasePort, setPurchasePort,
   setStockPort, stockPort } from "../../src/manufacturing/ports";
@@ -76,11 +76,11 @@ describe("the demo workshop", () => {
     }
   });
 
-  it("holds ten parts, four bills, a subcontract step and three " +
+  it("holds twelve parts, five bills, a subcontract step and three " +
     "work centres, all made up", () => {
     const m = INITIAL.mfg;
-    expect(m.parts).toHaveLength(10);
-    expect(m.boms).toHaveLength(4);
+    expect(m.parts).toHaveLength(12);
+    expect(m.boms).toHaveLength(5);
     expect(m.centres).toHaveLength(3);
     expect(m.routings.flatMap((r) => r.ops)
       .filter((o) => o.supplier !== "")).toHaveLength(1);
@@ -113,7 +113,7 @@ describe("seat and access", () => {
     for (const role of ["it", "manager", "employee"] as const) {
       const w = go(start(), { type: "mfg-demand-add", partId: "part-s9",
         qty: 3, date: "2026-12-01", source: "", by: hr, on: DAY }, role);
-      expect(w.s.mfg.demand).toHaveLength(3);
+      expect(w.s.mfg.demand).toHaveLength(4);
     }
     const ro = reduce({ ...as("hr"), readOnly: true }, { type:
       "mfg-mo-release", id: "mo-s2", choose: {}, date: DAY, by: hr } as
@@ -160,9 +160,9 @@ describe("a production order", () => {
     let w = release(start());
     w = go(w, { type: "mfg-mo-add", partId: "part-s9", qty: 5,
       start: DAY, due: "2026-12-30", note: "", by: hr, on: DAY });
-    w = release(w, "mo-4");
+    w = release(w, "mo-8");
     // Only 4 desk tops are in the store and 10 are held already.
-    const issue = go(w, { type: "mfg-issue", id: "mo-4",
+    const issue = go(w, { type: "mfg-issue", id: "mo-8",
       partId: "part-s7", qty: 4, date: DAY, by: hr });
     expect(same(issue, w)).toBe(true);
   });
@@ -172,30 +172,30 @@ describe("a production order", () => {
     let w = start();
     w = go(w, { type: "mfg-mo-add", partId: "part-s8", qty: 5,
       start: DAY, due: "2026-11-30", note: "", by: hr, on: DAY });
-    w = release(w, "mo-4");
-    w = issueAll(w, "mo-4");
-    w = go(w, { type: "mfg-op-done", id: "mo-4", seq: 10, minutes: 40,
+    w = release(w, "mo-8");
+    w = issueAll(w, "mo-8");
+    w = go(w, { type: "mfg-op-done", id: "mo-8", seq: 10, minutes: 40,
       date: DAY, by: hr });
     // The next step is the supplier's: no minutes at a centre.
-    expect(same(go(w, { type: "mfg-op-done", id: "mo-4", seq: 20,
+    expect(same(go(w, { type: "mfg-op-done", id: "mo-8", seq: 20,
       minutes: 10, date: DAY, by: hr }), w)).toBe(true);
-    w = go(w, { type: "mfg-op-send", id: "mo-4", seq: 20, date: DAY,
+    w = go(w, { type: "mfg-op-send", id: "mo-8", seq: 20, date: DAY,
       by: hr });
-    w = go(w, { type: "mfg-op-back", id: "mo-4", seq: 20, fee: 7600,
+    w = go(w, { type: "mfg-op-back", id: "mo-8", seq: 20, fee: 7600,
       date: DAY, by: hr });
-    w = go(w, { type: "mfg-op-done", id: "mo-4", seq: 30, minutes: 28,
+    w = go(w, { type: "mfg-op-done", id: "mo-8", seq: 30, minutes: 28,
       date: DAY, by: hr });
-    w = go(w, { type: "mfg-scrap", id: "mo-4", qty: 1, reason: "Dropped",
+    w = go(w, { type: "mfg-scrap", id: "mo-8", qty: 1, reason: "Dropped",
       date: DAY, by: hr });
-    w = go(w, { type: "mfg-receive", id: "mo-4", qty: 4, date: DAY,
+    w = go(w, { type: "mfg-receive", id: "mo-8", qty: 4, date: DAY,
       by: hr });
-    expect(goodQty(w.s.mfg, "mo-4")).toBe(4);
-    w = go(w, { type: "mfg-mo-close", id: "mo-4", date: DAY, by: hr });
-    const o = w.s.mfg.orders.find((x) => x.id === "mo-4")!;
+    expect(goodQty(w.s.mfg, "mo-8")).toBe(4);
+    w = go(w, { type: "mfg-mo-close", id: "mo-8", date: DAY, by: hr });
+    const o = w.s.mfg.orders.find((x) => x.id === "mo-8")!;
     expect(o.state).toBe("done");
     expect(o.closed!.total).toBe(o.closed!.materialUsage +
       o.closed!.conversion + o.closed!.subcontract);
-    const act = actualOf(w.s.mfg, "mo-4");
+    const act = actualOf(w.s.mfg, "mo-8");
     expect(o.closed!.total).toBe(total4(act) - 4 * total4(o.std));
     const posts = manufacturingPostings(w.s, "B");
     const bal = new Map<string, bigint>();
@@ -226,7 +226,7 @@ describe("a production order", () => {
         date: DAY, by: hr });
     }
     expect(manufacturingPostings(w.s, "B")).toHaveLength(3);
-    const first = w.s.mfg.issues[0]!.id;
+    const first = w.s.mfg.issues.find((i) => !i.seed)!.id;
     w = go(w, { type: "mfg-undo", kind: "issue", id: first, by: hr });
     expect(manufacturingPostings(w.s, "B")).toHaveLength(2);
     expect(w.trail.at(-1)).toBe("pay.mfg-step-undone");
@@ -248,7 +248,7 @@ describe("a production order", () => {
     const w = go(start(), { type: "mfg-bom-save", partId: "part-s7",
       lines: [{ partId: "part-s9", qty: 1, scrapBp: 0, altGroup: "" }],
       note: "", by: hr, on: DAY });
-    expect(w.s.mfg.boms).toHaveLength(4);
+    expect(w.s.mfg.boms).toHaveLength(5);
   });
 
   it("a new bill version is a draft until activated, then the old " +
@@ -288,7 +288,7 @@ describe("the material plan and its ports", () => {
     let w = go(start(), { type: "mfg-demand-add", partId: "part-s9",
       qty: 200, date: "2026-12-20", source: "Test", by: hr, on: DAY });
     w = go(w, { type: "mfg-mrp-run", date: DAY, horizon: 90, by: hr });
-    expect(w.s.mfg.runs).toHaveLength(1);
+    expect(w.s.mfg.runs).toHaveLength(2);
     const make = w.s.mfg.planned.find((p) => p.kind === "make")!;
     w = go(w, { type: "mfg-plan-make", id: make.id, by: hr, on: DAY });
     expect(w.s.mfg.orders.at(-1)!.source).toBe("mrp");
@@ -345,7 +345,7 @@ describe("reviewer findings", () => {
     let w = iss(rel(), 10);
     w = go(w, { type: "mfg-return", id: "mo-s2", partId: "part-s4",
       qty: 4, date: DAY, by: hr });
-    const first = w.s.mfg.issues[0]!.id;
+    const first = w.s.mfg.issues.find((i) => !i.seed)!.id;
     const bad = go(w, { type: "mfg-undo", kind: "issue", id: first,
       by: hr });
     expect(same(bad, w)).toBe(true);
@@ -385,12 +385,54 @@ describe("reviewer findings", () => {
     let w = start();
     w = go(w, { type: "mfg-mo-add", partId: "part-s8", qty: 5,
       start: DAY, due: "2026-11-30", note: "", by: hr, on: DAY });
-    w = release(w, "mo-4");
-    w = issueAll(w, "mo-4");
-    const early = go(w, { type: "mfg-mo-close", id: "mo-4",
+    w = release(w, "mo-8");
+    w = issueAll(w, "mo-8");
+    const early = go(w, { type: "mfg-mo-close", id: "mo-8",
       date: "2026-10-01", by: hr });
-    expect(early.s.mfg.orders.find((o) => o.id === "mo-4")!.state)
+    expect(early.s.mfg.orders.find((o) => o.id === "mo-8")!.state)
       .not.toBe("done");
+  });
+});
+
+describe("the filled demo", () => {
+  const m = INITIAL.mfg;
+  it("has orders in every state, held material and a partial issue",
+    () => {
+      const states = new Set(m.orders.map((o) => o.state));
+      for (const st of ["draft", "released", "inprogress", "done"]) {
+        expect(states.has(st as never)).toBe(true);
+      }
+      expect(m.parts.filter((p) => p.kind === "finished")).toHaveLength(3);
+      expect(reservedQty(m, "part-s1")).toBeGreaterThan(0);
+      const o7 = m.orders.find((o) => o.id === "mo-s7")!;
+      const need = o7.reserved.find((r) => r.partId === "part-s1")!.qty;
+      expect(m.issues.filter((i) => i.orderId === "mo-s7" &&
+        i.partId === "part-s1").reduce((n, i) => n + i.qty, 0))
+        .toBeLessThan(need);
+      expect(m.scraps.some((x) => x.kind === "scrap")).toBe(true);
+      expect(m.scraps.some((x) => x.kind === "rework")).toBe(true);
+    });
+  it("has closed orders with a real variance, a plan, shifts, and no " +
+    "dates after the demo day in its history", () => {
+    const closed = m.orders.filter((o) => o.closed !== null);
+    expect(closed).toHaveLength(2);
+    expect(closed.some((o) => o.closed!.total > 0)).toBe(true);
+    expect(m.planned.filter((p) => p.state === "open").length)
+      .toBeGreaterThan(0);
+    expect(m.runs).toHaveLength(1);
+    expect(m.oee.length).toBeGreaterThanOrEqual(24);
+    for (const x of [...m.issues, ...m.receipts, ...m.opLogs, ...m.scraps,
+      ...m.oee]) expect(x.date <= DAY).toBe(true);
+    expect(m.orders.some((o) => o.ops.some((p) => p.state === "sent")))
+      .toBe(true);
+  });
+  it("posts nothing, even for a new step on an order with history", () => {
+    expect(manufacturingPostings(INITIAL, "B")).toEqual([]);
+    let w = start();
+    w = go(w, { type: "mfg-issue", id: "mo-s7", partId: "part-s1",
+      qty: 2, date: DAY, by: hr });
+    expect(w.s.mfg.issues.length).toBe(INITIAL.mfg.issues.length + 1);
+    expect(manufacturingPostings(w.s, "B")).toEqual([]);
   });
 });
 
