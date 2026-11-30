@@ -28,9 +28,6 @@ const FIRST: OtherInput = { type: "bonus", payee: "", amount: 0,
  * amount is that line's own and cannot be changed), or an error found
  * in a paid run.
  */
-const newId = (seq: number): string =>
-  `OP-${String(seq).padStart(4, "0")}`;
-
 export function OtherForm(p: { o: Other; id: string }) {
   const { o } = p;
   const { say, state, data, lang } = o;
@@ -80,7 +77,7 @@ export function OtherForm(p: { o: Other; id: string }) {
     }
     o.act({ type: "op-save", id: p.id, input, by: o.me, on: o.stamp() });
     toast.show(say("toast.saved"));
-    navigate("otherpay", p.id === "" ? newId(state.otherPay.seq) : p.id);
+    navigate("otherpay");
   };
   return (
     <Page title={p.id === "" ? say("form.new") : say("form.edit")}
