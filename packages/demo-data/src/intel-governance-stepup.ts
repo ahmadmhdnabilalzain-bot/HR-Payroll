@@ -28,7 +28,7 @@ export const STEP_CHANNELS: readonly { id: StepChannel; label: string }[] =
 
 export const outsideApp = (c: StepChannel): boolean => c !== "in-app";
 
-export const OUTSIDE_NOTE = "A voice, video or message request is not an " +
+export const OUTSIDE_NOTE = "A voice, video or message request is not a " +
   "sign-off, however urgent or familiar it sounds. The person named must " +
   "sign it off here, on their own seat and their own device.";
 
