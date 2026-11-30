@@ -41,6 +41,9 @@ export const attpay = {
   deferred: "Above the Article 25 limit, waits for a later month:",
   sumBefore: "Net pay of these people, before",
   sumAfter: "Net pay of these people, with attendance",
+  runNote: "Attendance in the {month} run, by this company's policy: " +
+    "{n} people, change in net pay",
+  runOpen: "See the days",
   outside: "Only HR and the General manager read this page.",
   readOnly: "The General manager reads this page; HR changes the policy.",
 } satisfies EnNamespace;

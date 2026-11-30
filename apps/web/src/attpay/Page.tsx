@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { fils, type ExtraHoursRule, type ShortDayRule }
   from "@payroll/engine";
 import { Explainable } from "../components/explain";
@@ -9,14 +9,13 @@ import { payPolicyOf } from "../hrflags/state";
 import { formatDayMonth } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { AttRun } from "../payfx/attendance";
+import { useAttRun } from "./useAttRun";
 import { attendanceExplain } from "../payfx/attendance-explain";
-import { loadPayFx, payfxIfLoaded } from "../payfx/load";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
 import { PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
-import { attendanceDaysOf } from "./collect";
 import { attPolicyOf, GRACE_MAX } from "./state";
 import s from "./attpay.module.css";
 
@@ -25,20 +24,6 @@ const hm = (m: number): string => {
   const r = m % 60;
   return m === 0 ? "0" : r === 0 ? `${h}h` : `${h}h ${r}m`;
 };
-
-/** The run month's attendance effect, from the engine chunk. */
-function useAttRun(): AttRun | null {
-  const fx = payfxIfLoaded();
-  if (fx === null) void loadPayFx();
-  const { data, state } = useDemo();
-  const policy = attPolicyOf(state);
-  const cutoff = payPolicyOf(state).cutoffDay;
-  return useMemo(() => fx === null ? null
-    : fx.attendance(attendanceDaysOf(data, state), policy, cutoff),
-  [fx, data, state.clockEvents, state.shortNotes, state.absences,
-    state.requests, state.decided, state.shifts, state.absencePolicy,
-    policy.shortDay, policy.graceMinutes, policy.extraHours, cutoff]);
-}
 
 /**
  * `#/attpay`: the early-leaving and extra-hours policies (gap 16; owner

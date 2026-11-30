@@ -7,6 +7,7 @@ import { fxItems, type FxItem } from "./effects";
 import type { NextPerson, NextRun, PayFx } from "./engine";
 import { loadPayFx, payfxIfLoaded } from "./load";
 import { routeCtxOf, routeFx } from "./route";
+import { AttendanceRunNote } from "../attpay/RunNote";
 import s from "./payfx.module.css";
 
 /**
@@ -72,6 +73,7 @@ export function NextRunPanel() {
   const { next, now } = useNextRun();
   return (
     <>
+    <AttendanceRunNote />
     {now.people.length > 0 && <ThisRunPanel now={now} />}
     <section aria-labelledby="next-run-title" className={s.block}
       data-testid="next-run">
