@@ -19,8 +19,10 @@ const OFF = [] as const;
 /**
  * Manifest stubs, for the modules not merged yet (and for pack tools
  * that run without the web app). `requires` lists HARD needs only
- * (contract rule 9): crm needs nothing; sales, stock, assets and
- * budgets need the ledger; purchase needs payables.
+ * (contract rule 9): crm needs nothing as a module (the Sales group
+ * rents it with sales); sales, assets and budgets need the ledger;
+ * purchase needs payables; stock needs nothing (section 5: Inventory
+ * works alone, journals only with Finance).
  */
 export const COMMERCIAL_STUBS: readonly ModuleManifest[] = [
   defineManifest({ id: "crm", title: "CRM and sales pipeline",
@@ -29,8 +31,7 @@ export const COMMERCIAL_STUBS: readonly ModuleManifest[] = [
     requires: ["ledger"], sectors: OFF }),
   defineManifest({ id: "purchase", title: "Purchasing",
     requires: ["payables"], sectors: OFF }),
-  defineManifest({ id: "stock", title: "Stock",
-    requires: ["ledger"], sectors: OFF }),
+  defineManifest({ id: "stock", title: "Stock", sectors: OFF }),
   defineManifest({ id: "assets", title: "Fixed assets",
     requires: ["ledger"], sectors: OFF }),
   defineManifest({ id: "budgets", title: "Budgets",
