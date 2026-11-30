@@ -109,6 +109,8 @@ export function buildReport({ records, statics, sameAs, chosen, minutes }) {
   for (const r of records.filter((x) => x.route === "palette")) {
     palette[r.opened] = (palette[r.opened] ?? 0) + 1;
   }
+  const blocked = [...new Set(records.filter((r) => r.openNote)
+    .map((r) => `${configOf(r)} ${r.role} ${r.route}: ${r.openNote}`))];
   const media = records[0]?.m.media ?? null;
   const hoverNone = [...new Set(records.map((r) =>
     `${r.device}:${String(r.m.media.hoverNone)}`))];
@@ -116,7 +118,7 @@ export function buildReport({ records, statics, sameAs, chosen, minutes }) {
     worst: top, statics: { viewportFit: statics.viewportFit,
       hoverReveals: statics.hover.reveals.length,
       mouseHandlers: statics.hover.handlers.length },
-    bars: [...bars.values()], palette, media, hoverNone,
+    bars: [...bars.values()], palette, blocked, media, hoverNone,
     notMeasured: notMeasuredList(records),
     records: records.map((r) => ({ device: r.device,
       orientation: r.orientation, lang: r.lang, role: r.role,
@@ -157,6 +159,8 @@ function markdown(j, statics, rows, top) {
   top.forEach((e, i) => L.push(`${i + 1}. [${e.check}] ${e.sel} on ` +
     `${e.route}: ${e.hits} hits, ${e.devices} configs, seats ` +
     `${e.roles.join("/")}${e.detail ? `, ${e.detail}` : ""}`));
+  L.push("", "## Taps that were blocked or fell back to the keyboard", "");
+  for (const b of j.blocked) L.push(`- ${b}`);
   L.push("", "## Fixed bottom bars and the safe-area inset", "");
   for (const b of j.bars) {
     L.push(`- ${b.ok ? "PASS" : "FAIL"} ${b.sel} (seen ${b.seen}x)`);
