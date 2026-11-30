@@ -37,6 +37,7 @@ export const hirecost = {
   hourlySaved: "Hourly cost saved.",
   hourlyCleared: "Hourly cost cleared.",
   hourlyNone: "No hourly cost set: interview time cannot be costed yet.",
+  hourlyHidden: "Amounts are hidden. Show amounts to type a rate.",
   hourlyBad: "Enter an amount above zero.",
   hourlyNow: "Hourly cost now: {amount}.",
   kindAgency: "Agency fee",

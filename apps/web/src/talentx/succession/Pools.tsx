@@ -1,0 +1,122 @@
+import { useState } from "react";
+import { Button } from "../../ui/Button";
+import { PageHead } from "../../ui/templates";
+import t from "../../ui/templates/templates.module.css";
+import { Field, href, Steps } from "./parts";
+import { useSucc } from "./use";
+import s from "./succession.module.css";
+
+/** `#/talent-succession/pools`: the named pools and a form for a new. */
+export function Pools() {
+  const o = useSucc();
+  const { say, view } = o;
+  const [name, setName] = useState("");
+  const [purpose, setPurpose] = useState("");
+  return (
+    <div className={`${t.page} ${s.page}`}>
+      <PageHead title={say("poolsTitle")} lede={say("poolsLede")} />
+      {view.pools.length === 0 ? <p className={s.muted}>{say("noPools")}</p>
+        : (
+          <ul className={s.list} aria-label={say("poolsTitle")}>
+            {view.pools.map((x) => (
+              <li key={x.id} className={s.row}>
+                <span className={s.text}>
+                  <a className={`${s.link} ${s.head}`}
+                    href={href("pool", x.id)}>{x.name}</a>
+                  <span className={s.muted}>{x.purpose}</span>
+                </span>
+                <span>{say("members", { n: view.members.filter((m) =>
+                  m.poolId === x.id).length })}</span>
+              </li>))}
+          </ul>)}
+      {o.edit && (
+        <section className={s.form} aria-labelledby="sx-newpool">
+          <h2 id="sx-newpool" className={s.h2}>{say("newPool")}</h2>
+          <Field label={say("poolName")} value={name} onChange={setName} />
+          <Field label={say("poolPurpose")} value={purpose}
+            onChange={setPurpose} />
+          <Button variant="primary" onClick={() => {
+            if (name.trim() === "") return o.tell(say("needReason"));
+            if (o.act({ kind: "pool", name, purpose: purpose.trim() },
+              say("poolMade"))) { setName(""); setPurpose(""); }
+          }}>{say("createPool")}</Button>
+        </section>)}
+      <Steps o={o} />
+    </div>
+  );
+}
+
+/** `#/talent-succession/pool/<id>`: members, add, remove with reason. */
+export function PoolPage(p: { id: string }) {
+  const o = useSucc();
+  const { say, view } = o;
+  const pool = view.pools.find((x) => x.id === p.id);
+  const [cand, setCand] = useState("");
+  const [why, setWhy] = useState("");
+  const [drop, setDrop] = useState<Record<string, string>>({});
+  const back = { label: say("poolsBack"), href: href("pools") };
+  if (pool === undefined) {
+    return (
+      <div className={`${t.page} ${s.page}`}>
+        <PageHead title={say("poolsTitle")} back={back}
+          lede={say("noPools")} />
+        <Steps o={o} />
+      </div>);
+  }
+  const mem = view.members.filter((m) => m.poolId === p.id);
+  const inPool = new Set(mem.map((m) => m.personId));
+  const rest = o.people.filter((x) => !inPool.has(x.id));
+  const pick = cand === "" ? rest[0]?.id ?? "" : cand;
+  return (
+    <div className={`${t.page} ${s.page}`}>
+      <PageHead title={pool.name} lede={pool.purpose} back={back} />
+      {mem.length === 0 ? <p className={s.muted}>{say("noMembers")}</p> : (
+        <ul className={s.list}>
+          {mem.map((m) => (
+            <li key={m.personId} className={s.row}>
+              <span className={s.text}>
+                <a className={`${s.link} ${s.head}`}
+                  href={href("person", m.personId)}>{o.name(m.personId)}</a>
+                <span className={s.muted}>{say("grade", {
+                  code: o.grade(m.personId) })}, {m.reason}</span>
+                <span className={s.muted}>{say("addedBy", { name: o.name(
+                  m.stamp.by), date: o.day(m.stamp.on) })}</span>
+              </span>
+              {o.edit && (
+                <span className={s.inline}>
+                  <Field label={say("removeWhy")}
+                    value={drop[m.personId] ?? ""}
+                    onChange={(v) => setDrop({ ...drop,
+                      [m.personId]: v })} />
+                  <Button variant="quiet" onClick={() => {
+                    const r = (drop[m.personId] ?? "").trim();
+                    if (r === "") return o.tell(say("needReason"));
+                    o.act({ kind: "drop", poolId: p.id,
+                      personId: m.personId, reason: r }, say("removed"));
+                  }}>{say("remove")}</Button>
+                </span>)}
+            </li>))}
+        </ul>)}
+      {o.edit && (<>
+        <section className={s.form} aria-labelledby="sx-addm">
+          <h2 id="sx-addm" className={s.h2}>{say("addMember")}</h2>
+          <Field label={say("person")} value={pick} onChange={setCand}
+            options={rest.map((x) => [x.id, o.name(x.id)] as
+              [string, string])} />
+          <Field label={say("reasonAny")} value={why} onChange={setWhy} />
+          <Button variant="primary" onClick={() => {
+            if (pick === "") return;
+            if (why.trim() === "") return o.tell(say("needReason"));
+            if (o.act({ kind: "add", poolId: p.id, personId: pick,
+              reason: why.trim() }, say("added"))) {
+              setWhy(""); setCand("");
+            }
+          }}>{say("addBtn")}</Button>
+        </section>
+        <Button variant="quiet" onClick={() => o.act({ kind: "pool-close",
+          poolId: p.id }, say("poolClosed"))}>{say("closePool")}</Button>
+      </>)}
+      <Steps o={o} />
+    </div>
+  );
+}

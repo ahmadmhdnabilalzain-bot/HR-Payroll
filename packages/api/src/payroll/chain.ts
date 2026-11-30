@@ -31,7 +31,7 @@ import {
 export const getPayRunChain = (ctx: ReqCtx): Promise<PayRunChain> =>
   view(ctx.tx, ctx.tenant!.companyId);
 
-const refuse = (message: string, field: string): ApiError =>
+export const refuse = (message: string, field: string): ApiError =>
   new ApiError("VALIDATION_FAILED", message, { field });
 
 /**
@@ -40,7 +40,7 @@ const refuse = (message: string, field: string): ApiError =>
  * step could never be signed, so it is refused here, not left to stall
  * a run.
  */
-async function assertFinanceReachable(ctx: ReqCtx, companyId: string)
+export async function assertFinanceReachable(ctx: ReqCtx, companyId: string)
   : Promise<void> {
   const entity = await payrollEntity(ctx.tx, companyId);
   if (entity === null) {
@@ -83,7 +83,8 @@ export async function putPayRunChain(ctx: ReqCtx<PayRunChainInput>)
 }
 
 /** Whether this caller may sign the step, by the step's own rule. */
-async function mayCarry(ctx: ReqCtx, who: ChainStep["who"]): Promise<boolean> {
+export async function mayCarry(ctx: ReqCtx, who: ChainStep["who"])
+  : Promise<boolean> {
   const role = ctx.tenant!.role;
   if (who === "owner") return role === "owner";
   if (role !== "owner" && role !== "hr") return false;

@@ -31,6 +31,12 @@ export const POSTING_TERMS = [
   // The pay file's clearing steps (LEDGER 24bq): what was owed, what
   // was released and not yet cleared, and the cash side.
   "release.owed", "release.cleared", "release.cash",
+  // Other payments (LEDGER 24ba): owed in accrued expenses, or in
+  // reimbursements payable; never salaries payable.
+  "other.owed", "other.reimbursement",
+  // What a person owes the company, at origination (staff-origination).
+  "origination.loan", "origination.advance", "origination.fine",
+  "origination.cash",
 ] as const;
 export type PostingTerm = (typeof POSTING_TERMS)[number];
 
@@ -40,25 +46,31 @@ export const BILL_TERMS: readonly PostingTerm[] = ["bill.net", "bill.vat",
 
 /** Events that carry pay: their lines stay on pay-confidential accounts. */
 export const PAY_EVENTS = ["pay-run", "pay-run-correction",
-  "final-settlement"] as const;
+  "final-settlement", "other-payment", "other-payment-release"] as const;
 /** Supplier bills and credit notes (finance slice B). */
 export const BILL_EVENTS = ["bill", "bill-credit-note"] as const;
 export const POSTING_EVENTS = [...PAY_EVENTS, ...BILL_EVENTS,
   "salary-file-release", "statement-match", "accrual-run",
   "accrual-adjustment", "payroll-accrual", "prepayment-release",
-  "expense-accrual"] as const;
+  "expense-accrual", "staff-origination",
+  // The API ledger's expense claim events (LEDGER 24bn, expense-events.ts).
+  "expense-claim", "expense-claim-void", "expense-paid"] as const;
 export type PostingEventType = (typeof POSTING_EVENTS)[number];
 
+/** Bill-shaped events read bill terms: supplier bills and expense claims. */
 export const isBillEvent = (e: PostingEventType): boolean =>
-  (BILL_EVENTS as readonly string[]).includes(e);
+  (BILL_EVENTS as readonly string[]).includes(e) ||
+  e === "expense-claim" || e === "expense-paid";
 
 /**
  * Pay terms that may reach an account outside the pay-confidential
  * class: the social security payable is a run total, not a person's
- * pay (Appendix A names 2140 and 2130 as run totals). Nothing else.
+ * pay (Appendix A names 2140 and 2130 as run totals), and an Other
+ * payment's owed or reimbursement credit (2020, 2130). Nothing else.
  */
 export const OPEN_RUN_TOTAL_TERMS: readonly PostingTerm[] = [
-  "social.security", "release.cleared", "release.cash"];
+  "social.security", "release.cleared", "release.cash",
+  "origination.cash", "other.owed", "other.reimbursement"];
 
 /** A term that carries no pay: the dry run does not class its account. */
 export const isPayTerm = (t: PostingTerm): boolean =>

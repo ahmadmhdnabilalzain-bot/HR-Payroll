@@ -9,7 +9,7 @@ import b from "../../ui/button.module.css";
 import { RowLink } from "../../ui/RowLink";
 import { Outside } from "../../shell/Outside";
 import { useToast } from "../../ui/Toast";
-import { Loading, ReportPage, type Cell } from "../../ui/templates";
+import { Empty, Loading, ReportPage, type Cell } from "../../ui/templates";
 import { useBooks } from "../api";
 import { checkExplain, figureExplain } from "./explain";
 import { countsOf, dueOf, runIntegrity, runsOf } from "./model";
@@ -81,9 +81,9 @@ function Body() {
             <p className={s.note}>{say("lede")}</p>
             <p className={s.note}>{say("checked", {
               n: formatNumber(r.checked, lang) })}</p>
-            <p className={s.note}>{runs[0] === undefined ? say("ran.none")
-              : say("ran.last", { date: date(runs[0].on),
-                result: result(runs[0].ok, runs[0].findings) })}</p>
+            {runs[0] === undefined ? <Empty compact title={say("ran.none")} />
+              : <p className={s.note}>{say("ran.last", { date: date(runs[0].on),
+                result: result(runs[0].ok, runs[0].findings) })}</p>}
             <div className={s.acts}>
               <button type="button" className={`${b.btn} ${b.primary}`}
                 disabled={!mayAct} onClick={run}>{say("run")}</button>
@@ -110,8 +110,8 @@ function Body() {
           </section>
           <section className={s.card} aria-label={say("history.title")}>
             <h2 className={s.h2}>{say("history.title")}</h2>
-            {runs.length === 0 ? <p className={s.note}>
-              {say("history.none")}</p> : (
+            {runs.length === 0
+              ? <Empty compact title={say("history.none")} /> : (
               <ul className={s.list}>
                 {runs.map((x) => (
                   <li key={x.seq} className={s.item}>
@@ -149,8 +149,8 @@ function Findings(p: { r: ReturnType<typeof runIntegrity>;
   return (
     <section className={s.card} aria-label={say("findings.title")}>
       <h2 className={s.h2}>{say("findings.title")}</h2>
-      {r.findings.length === 0 ? <p className={s.note}>
-        {say("findings.none")}</p> : (
+      {r.findings.length === 0
+        ? <Empty compact title={say("findings.none")} /> : (
         <ul className={s.list}>
           {links.map((x) => {
             const what = say("finding.row", { check: say(checkWord(

@@ -4,9 +4,15 @@ import { CRM_ERROR_STATUS } from "./errors-crm";
 import { LEDGER_ERROR_STATUS } from "./errors-ledger";
 import { MESSAGING_PRIVACY_ERROR_STATUS } from "./errors-messaging";
 import { MONITOR_ERROR_STATUS } from "./errors-monitor";
+import { WARNING_ERROR_STATUS } from "./errors-warnings";
+import { EXIT_POLICY_ERROR_STATUS } from "./errors-exit-policy";
+import { PRO_ERROR_STATUS } from "./errors-pro";
 import { MONTH_END_ERROR_STATUS } from "./errors-month-end";
 import { PAYABLES_ERROR_STATUS } from "./errors-payables";
 import { PAY_FIX_ERROR_STATUS } from "./errors-pay-fix";
+import { OTHER_PAY_ERROR_STATUS } from "./errors-other-pay";
+import { PAY_CORRECTION_ERROR_STATUS } from "./errors-pay-correction";
+import { FILE_LIFE_ERROR_STATUS } from "./errors-file-life";
 import { PAYMENT_ERROR_STATUS } from "./errors-payment";
 import { TIME_ERROR_STATUS } from "./errors-time";
 import { HR_ERROR_STATUS } from "./errors-hr";
@@ -144,8 +150,14 @@ export const ERROR_STATUS = {
   ...MONTH_END_ERROR_STATUS,
 
   ...PAY_FIX_ERROR_STATUS,
+  ...PAY_CORRECTION_ERROR_STATUS,
   ...PAYMENT_ERROR_STATUS,
+  ...OTHER_PAY_ERROR_STATUS,
+  ...FILE_LIFE_ERROR_STATUS,
   ...MONITOR_ERROR_STATUS,
+  ...WARNING_ERROR_STATUS,
+  ...EXIT_POLICY_ERROR_STATUS,
+  ...PRO_ERROR_STATUS,
   ...CRM_ERROR_STATUS,
   ...MESSAGING_PRIVACY_ERROR_STATUS,
 } as const;

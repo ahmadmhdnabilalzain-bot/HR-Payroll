@@ -17,7 +17,7 @@ import { Status } from "../../ui/Status";
 import { Outside } from "../../shell/Outside";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
-import { Loading, PageFoot, PageHead } from "../../ui/templates";
+import { Empty, Loading, PageFoot, PageHead } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
 import { useBooks, type BooksApi } from "../api";
 import { NewRecurring } from "./NewRecurring";
@@ -135,11 +135,12 @@ function List() {
               disabled={due.length === 0} onClick={run}>
               {say("runDue")}</button>)}
         </div>
-        <p className={s.note} role="status">{due.length === 0
-          ? say("nothingDue") : say("dueCount", { n: due.length })}</p>
+        {due.length === 0 ? <Empty compact title={say("nothingDue")} />
+          : <p className={s.note} role="status">{say("dueCount",
+            { n: due.length })}</p>}
         {notes.map((n) => (<p key={n} className={s.alert} role="alert">
           {n}</p>))}
-        {states.length === 0 ? <p className={s.note}>{say("none")}</p> : (
+        {states.length === 0 ? <Empty compact title={say("none")} /> : (
           <ul className={s.list}>
             {states.map((x) => (
               <Card key={x.template.id} x={x} books={books} say={say}

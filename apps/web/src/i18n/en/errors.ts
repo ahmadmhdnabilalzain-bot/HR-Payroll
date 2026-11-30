@@ -1,5 +1,9 @@
 import type { EnNamespace } from "../types";
+import { gapErrors } from "./errors-gaps";
+import { task33Errors } from "./errors-task33";
 import { timeErrors } from "./errors-time";
+import { payCorrectionErrors } from "./errors-pay-correction";
+import { otherPayErrors } from "./errors-other-pay";
 
 /** One message per API error code, plus client-only codes. */
 export const errors = {
@@ -31,6 +35,9 @@ export const errors = {
   PAYMENT_FILE_MISMATCH: "The file's count or total differs from the run " +
     "it was made for.",
   PAYMENT_NOT_SENT: "This run's file has not been sent yet.",
+  FILE_ALREADY_ISSUED: "This run's file was issued already. A second " +
+    "file is not issued.",
+  FILE_LIFE_RULE: "This step is not due for the run's file now.",
   PASSWORD_REJECTED: "Choose a different password. It must be at least " +
     "12 characters, not a common password, and not based on your name " +
     "or email.",
@@ -162,6 +169,10 @@ export const errors = {
   EXCLUDED_CLAIM_INVALID: "Only signed-off claims waiting for payment can " +
     "be left out of a run.",
   ...timeErrors,
+  ...payCorrectionErrors,
+  ...otherPayErrors,
+  ...gapErrors,
+  ...task33Errors,
   // Plan 8 (hiring, onboarding, tasks, exits, goals).
   TASK_TRANSITION: "This task cannot move to that status.",
   REQUISITION_NOT_OPEN: "This position is not open.",
@@ -370,6 +381,26 @@ export const errors = {
     "rule.",
   MONITOR_RULES_CHANGED: "The alert rules changed since you opened " +
     "them. Reload and try again.",
+  WARNING_NOT_BOOKED: "This notice is no longer waiting for a decision.",
+  WARNING_NOT_ISSUED: "This step needs a letter that is held in the file.",
+  WARNING_STATEMENT_REQUIRED: "Record the person's statement before " +
+    "holding the letter.",
+  WARNING_EVIDENCE_USED: "One of these dates is already part of an " +
+    "earlier notice for this person.",
+  WARNING_GRIEVANCE_EXISTS: "A grievance was already filed against " +
+    "this letter.",
+  WARNING_GRIEVANCE_NOT_OPEN: "There is no grievance waiting for an " +
+    "answer.",
+  WARNING_SETTINGS_CHANGED: "The warning rules changed since you " +
+    "opened them. Reload and try again.",
+  WARNING_NO_SUGGESTION: "The rules do not suggest a letter for this " +
+    "person now.",
+  WARNING_SANCTION_OVER_LIMIT: "The number of days is over the limit " +
+    "it was checked against.",
+  WARNING_SETTINGS_INVALID: "These warning rules are not valid. Check " +
+    "each rule.",
+  JUSTIFICATION_EXISTS: "This day already has a reason on record.",
+  JUSTIFICATION_DECIDED: "This reason has been decided already.",
   MESSAGING_PHONE_INVALID: "That phone number is not valid.",
   MESSAGING_NO_EMPLOYEE: "You have no employee record to opt in with.",
   MESSAGING_NOT_OPTED_IN: "This person has not opted in on their phone.",

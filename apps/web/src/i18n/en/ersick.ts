@@ -19,6 +19,8 @@ export const ersick = {
     "later.",
   raiseGone: "This sick absence is not here, or a case is already open " +
     "on it.",
+  raiseOverlap: "A case is already open on one of these days, so no " +
+    "second case was opened. Open that case instead.",
   notYours: "This page is open to HR and the General manager only.",
   groundTitle: "Ground",
   ground_alcohol: "Illness from alcohol or drugs",
@@ -30,6 +32,8 @@ export const ersick = {
   evidenceTitle: "Evidence checklist",
   chk_authority: "The authority's report",
   chk_statement: "The worker's written statement or hearing",
+  chk_awareness: "The worker's confirmed awareness of the safety " +
+    "instruction",
   chk_medical: "The medical report",
   required: "Needed",
   optional: "Kept if held",
@@ -61,6 +65,8 @@ export const ersick = {
   needStatement: "Record the worker's statement first.",
   needAuthority: "An unpaid finding on this ground needs the " +
     "authority's report to be held.",
+  needAwareness: "An unpaid finding on this ground needs the worker's " +
+    "confirmed awareness of the safety instruction.",
   needFinding: "Record the finding first.",
   signOff: "Sign off the case",
   toastSigned: "Signed off. The case is held in the file.",

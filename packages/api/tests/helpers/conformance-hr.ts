@@ -146,6 +146,16 @@ async function hooks(hit: Hitter, f: HrFlowCtx, id: string) {
       lang: "en" });
   await hit("revokeExitAccess", f.owner, f.c, { id }, {});
   await hit("closeExit", f.owner, f.c, { id });
+  await hit("getExitPolicy", f.owner, f.c);
+  await hit("putExitPolicy", f.owner, f.c, {}, { noticeDays: 40 });
+  await hit("putExitNoticeOverride", f.owner, f.c,
+    { id: f.employeeId }, { days: 45 });
+  await hit("getExitSettlementSignature", f.owner, f.c, { id });
+  await hit("recordExitSettlementSignature", f.owner, f.c, { id },
+    { outcome: "signed", method: "paper" });
+  await hit("undoExitSettlementSignature", f.owner, f.c, { id });
+  await hit("recordExitSettlementSignature", f.owner, f.c, { id },
+    { outcome: "signed", method: "paper" });
   const t = await hit("listTasks", f.owner, f.c, {}, undefined,
     { query: `?flowType=exit&flowId=${id}` });
   if (!Array.isArray(t.body.items)) throw new Error(`tasks: ${t.text}`);

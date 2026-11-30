@@ -1,4 +1,5 @@
 import type { ApiMethod } from "./client";
+import { PAY_CORRECTION_ROUTES } from "./groups/pay-corrections";
 import { routeById, type RouteDef } from "./contract";
 
 /** ApiClient method to the contract route id it calls. */
@@ -38,6 +39,7 @@ const ROUTE_IDS: Record<ApiMethod, string> = {
   listUsers: "listUsers",
   inviteUser: "inviteUser",
   changeUserRole: "changeUserRole",
+  ...PAY_CORRECTION_ROUTES,
 };
 
 /** Resolved once; an unknown route id fails at load, not at call. */

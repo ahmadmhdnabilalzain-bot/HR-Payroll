@@ -1,0 +1,14 @@
+{
+ "hr": [
+  "#/labourrules/hire",
+  "#/labourrules/exit",
+  "#/labourrules/notice",
+  "#/labourrules/reference"
+ ],
+ "gm": [
+  "#/labourrules/hire",
+  "#/labourrules/exit",
+  "#/labourrules/notice",
+  "#/labourrules/reference"
+ ]
+}

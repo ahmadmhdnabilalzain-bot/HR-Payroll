@@ -1,0 +1,49 @@
+{
+ "hr": [
+  "#/docgaps"
+ ],
+ "gm": [
+  "#/docgaps"
+ ],
+ "manager": [
+  "#/docgaps",
+  "#/docgaps/mine"
+ ],
+ "employee": [
+  "#/docgaps/mine"
+ ],
+ "finance_officer": [
+  "#/docgaps/mine"
+ ],
+ "accountant": [
+  "#/docgaps/mine"
+ ],
+ "pro_coordinator": [
+  "#/docgaps/mine"
+ ],
+ "office_admin": [
+  "#/docgaps/mine"
+ ],
+ "compliance_officer": [
+  "#/docgaps/mine"
+ ],
+ "fleet_manager": [
+  "#/docgaps/mine"
+ ],
+ "recruiter": [
+  "#/docgaps/mine"
+ ],
+ "branch_manager": [
+  "#/docgaps",
+  "#/docgaps/mine"
+ ],
+ "auditor_readonly": [
+  "#/docgaps/mine"
+ ],
+ "sales_manager": [
+  "#/docgaps/mine"
+ ],
+ "sales_rep": [
+  "#/docgaps/mine"
+ ]
+}

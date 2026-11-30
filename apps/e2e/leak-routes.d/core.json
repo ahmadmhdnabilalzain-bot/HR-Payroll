@@ -1,0 +1,180 @@
+{
+ "hr": [
+  "#/",
+  "#/people/emp-001",
+  "#/people/emp-001/payslip",
+  "#/pay-run/settlements/emp-001",
+  "#/people/emp-002",
+  "#/people/emp-002/payslip",
+  "#/pay-run/settlements/emp-002",
+  "#/people/emp-003",
+  "#/people/emp-003/payslip",
+  "#/pay-run/settlements/emp-003",
+  "#/pay-run/fix",
+  "#/reports/inspection/room",
+  "#/people/growth/appraisals/cyc-2026-q4/overview",
+  "#/people/growth/appraisals/cyc-2026-q4/outcomes",
+  "#/people/growth/appraisals/cyc-2026-q4/reports",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
+ ],
+ "gm": [
+  "#/",
+  "#/people/emp-001",
+  "#/people/emp-001/payslip",
+  "#/pay-run/settlements/emp-001",
+  "#/people/emp-002",
+  "#/people/emp-002/payslip",
+  "#/pay-run/settlements/emp-002",
+  "#/people/emp-003",
+  "#/people/emp-003/payslip",
+  "#/pay-run/settlements/emp-003",
+  "#/pay-run/fix",
+  "#/reports/inspection/room",
+  "#/people/growth/appraisals/cyc-2026-q4/overview",
+  "#/people/growth/appraisals/cyc-2026-q4/outcomes",
+  "#/people/growth/appraisals/cyc-2026-q4/reports",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
+ ],
+ "manager": [
+  "#/",
+  "#/people/emp-001",
+  "#/people/emp-001/payslip",
+  "#/people/emp-002",
+  "#/people/emp-002/payslip",
+  "#/people/emp-003",
+  "#/people/emp-003/payslip",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
+ ],
+ "employee": [
+  "#/",
+  "#/people/emp-001",
+  "#/people/emp-001/payslip",
+  "#/people/emp-002",
+  "#/people/emp-002/payslip",
+  "#/people/emp-003",
+  "#/people/emp-003/payslip",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
+ ],
+ "it": [
+  "#/",
+  "#/people/emp-001",
+  "#/people/emp-001/payslip",
+  "#/people/emp-002",
+  "#/people/emp-002/payslip",
+  "#/people/emp-003",
+  "#/people/emp-003/payslip",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
+ ],
+ "finance_officer": [
+  "#/",
+  "#/people/emp-001",
+  "#/people/emp-001/payslip",
+  "#/people/emp-002",
+  "#/people/emp-002/payslip",
+  "#/people/emp-003",
+  "#/people/emp-003/payslip",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
+ ],
+ "accountant": [
+  "#/",
+  "#/people/emp-001",
+  "#/people/emp-001/payslip",
+  "#/people/emp-002",
+  "#/people/emp-002/payslip",
+  "#/people/emp-003",
+  "#/people/emp-003/payslip",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
+ ],
+ "pro_coordinator": [
+  "#/",
+  "#/people/emp-001",
+  "#/people/emp-001/payslip",
+  "#/people/emp-002",
+  "#/people/emp-002/payslip",
+  "#/people/emp-003",
+  "#/people/emp-003/payslip",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
+ ],
+ "office_admin": [
+  "#/",
+  "#/people/emp-001",
+  "#/people/emp-001/payslip",
+  "#/people/emp-002",
+  "#/people/emp-002/payslip",
+  "#/people/emp-003",
+  "#/people/emp-003/payslip",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
+ ],
+ "compliance_officer": [
+  "#/",
+  "#/people/emp-001",
+  "#/people/emp-001/payslip",
+  "#/people/emp-002",
+  "#/people/emp-002/payslip",
+  "#/people/emp-003",
+  "#/people/emp-003/payslip",
+  "#/reports/inspection/room",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
+ ],
+ "fleet_manager": [
+  "#/",
+  "#/people/emp-001",
+  "#/people/emp-001/payslip",
+  "#/people/emp-002",
+  "#/people/emp-002/payslip",
+  "#/people/emp-003",
+  "#/people/emp-003/payslip",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
+ ],
+ "recruiter": [
+  "#/",
+  "#/people/emp-001",
+  "#/people/emp-001/payslip",
+  "#/people/emp-002",
+  "#/people/emp-002/payslip",
+  "#/people/emp-003",
+  "#/people/emp-003/payslip",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
+ ],
+ "branch_manager": [
+  "#/",
+  "#/people/emp-001",
+  "#/people/emp-001/payslip",
+  "#/people/emp-002",
+  "#/people/emp-002/payslip",
+  "#/people/emp-003",
+  "#/people/emp-003/payslip",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
+ ],
+ "auditor_readonly": [
+  "#/",
+  "#/people/emp-001",
+  "#/people/emp-001/payslip",
+  "#/people/emp-002",
+  "#/people/emp-002/payslip",
+  "#/people/emp-003",
+  "#/people/emp-003/payslip",
+  "#/reports/inspection/room",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
+ ],
+ "sales_manager": [
+  "#/",
+  "#/people/emp-001",
+  "#/people/emp-001/payslip",
+  "#/people/emp-002",
+  "#/people/emp-002/payslip",
+  "#/people/emp-003",
+  "#/people/emp-003/payslip",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
+ ],
+ "sales_rep": [
+  "#/",
+  "#/people/emp-001",
+  "#/people/emp-001/payslip",
+  "#/people/emp-002",
+  "#/people/emp-002/payslip",
+  "#/people/emp-003",
+  "#/people/emp-003/payslip",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
+ ]
+}

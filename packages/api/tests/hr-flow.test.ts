@@ -93,6 +93,9 @@ describe("hr flow end to end", () => {
     const access = await go(s.hr, "POST", `/v1/exits/${x.id}/revoke-access`,
       {});
     expect(access.inApp).toBe("revoked");
+    // The visa step waits for the signed settlement document.
+    await go(s.hr, "POST", `/v1/exits/${x.id}/settlement-signature`,
+      { outcome: "signed", method: "paper" });
     const tasks = await go(s.hr, "GET",
       `/v1/tasks?flowType=exit&flowId=${x.id}`);
     for (const t of tasks.items) {

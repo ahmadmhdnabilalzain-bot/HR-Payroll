@@ -20,7 +20,7 @@ declare module "../demo/state" {
  */
 const AREAS: readonly Area[] = [
   { id: "people.hire-cost", section: "people", group: "hiring",
-    label: { en: "Cost of hire", ar: "تكلفة التوظيف" }, status: "live",
+    label: { en: "Hiring costs", ar: "تكاليف التوظيف" }, status: "live",
     archetype: "custom", roles: ["hr", "gm"], noIt: true,
     route: { section: "hirecost" },
     keywords: "cost of hire agency fee adverts interview time relocation " +

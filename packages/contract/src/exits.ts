@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ExitPolicyApplied } from "./exit-policy";
 import { Settlement } from "./payroll";
 import { Id, IsoDate, Lang, listOf, Timestamp } from "./primitives";
 import { Role } from "./roles";
@@ -50,20 +51,43 @@ export const ExitCreate = z.object({
 });
 export type ExitCreate = z.infer<typeof ExitCreate>;
 
-/** HR-entered at settlement time (Ruling 12). */
+/**
+ * HR-entered at settlement time (Ruling 12). Both are optional: the API
+ * derives the unused annual leave as an exact share of a day and the
+ * service unpaid leave from the stored records, as the pay run does
+ * (LEDGER 24bg). Entered whole days are used only where the records
+ * give nothing; they never replace a figure the records give (a
+ * different entry is refused, 422 VALIDATION_FAILED, field
+ * `unusedLeaveDays:differsFromRecords`). When neither is available the
+ * answer is 422 SETTLEMENT_INPUT_REQUIRED naming the field.
+ */
 /** Upper bounds (3650 days) are product bounds, not law. */
 export const SettlementInputs = z.object({
-  unusedLeaveDays: z.number().int().min(0).max(3650),
-  serviceUnpaidLeaveDays: z.number().int().min(0).max(3650),
+  unusedLeaveDays: z.number().int().min(0).max(3650).optional(),
+  serviceUnpaidLeaveDays: z.number().int().min(0).max(3650).optional(),
 });
 export type SettlementInputs = z.infer<typeof SettlementInputs>;
+
+/** The inputs a settlement was made on, as stored. */
+export const SettlementInputsUsed = z.object({
+  /** Days shown (two decimals when derived); the pay uses the share. */
+  unusedLeaveDays: z.number().min(0),
+  /** "records": derived from the stored annual leave; else entered. */
+  unusedLeaveSource: z.enum(["records", "entered"]).optional(),
+  serviceUnpaidLeaveDays: z.number().int().min(0),
+  serviceUnpaidSource: z.enum(["records", "entered"]).optional(),
+  salaryVersion: z.number().int(),
+});
+export type SettlementInputsUsed = z.infer<typeof SettlementInputsUsed>;
 
 export const ExitSettlement = z.object({
   /** Exactly as the engine's calculateSettlement returned it. */
   settlement: Settlement,
   flagOnly: z.array(z.string()),
   flagOnlyNote: z.string(),
-  inputs: SettlementInputs.extend({ salaryVersion: z.number().int() }),
+  inputs: SettlementInputsUsed,
+  /** The company's exit settings as they applied to this person. */
+  policy: ExitPolicyApplied.optional(),
   dueDate: IsoDate,
   dueTrace: TraceLine,
   version: z.number().int().min(1),

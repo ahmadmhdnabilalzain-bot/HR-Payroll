@@ -9,6 +9,7 @@ import {
   notComputedKey,
   notComputed,
   numOf,
+  packOrNotComputed,
   textOf,
   type NotComputed,
 } from "./common";
@@ -94,7 +95,14 @@ export function iloeNotes(onDate: string): Traced<IloeNotes> {
 export function iloeSubscribeBy(permitReceivedOn: string):
   Traced<{ computed: true; date: string } | NotComputed> {
   parseIsoDate(permitReceivedOn, "permitReceivedOn");
-  const pack = labourPack(permitReceivedOn);
+  const pack = packOrNotComputed(permitReceivedOn);
+  if ("reason" in pack) {
+    const n = new TraceBuilder();
+    n.add({ id: "labour.iloe.window", label: "ILOE window",
+      formula: "only permits received after the notice date",
+      inputs: { permitReceivedOn }, result: "not computed", rules: [] });
+    return { value: pack, trace: n.lines() };
+  }
   const after = textOf(pack, "iloeNewPermitsAfter");
   const months = numOf(pack, "iloeSubscribeWithinMonths");
   const t = new TraceBuilder();

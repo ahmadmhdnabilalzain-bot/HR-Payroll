@@ -158,7 +158,7 @@ mismatch throws with the file names.
   adds its own member to `EnCatalogParts` or `ArCatalogParts`, so the
   `t()` key union stays exact with no central list. A missing Arabic
   file fails typecheck (`ArOf<EnCatalog>`).
-- A file named with a hyphen (`errors-time.ts`, `labourrules-unwired.ts`)
+- A file named with a hyphen (`errors-time.ts`, `errors-gaps.ts`)
   is a helper, never a namespace; copy that block from a sibling file
   when a new namespace is wanted.
 - Name a module's own files after its namespace; a file mixing modules

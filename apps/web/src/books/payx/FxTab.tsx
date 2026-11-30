@@ -11,6 +11,7 @@ import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
+import { Empty } from "../../ui/templates";
 import { useBooks } from "../api";
 import { Alert, DecideBar, Fig, Foreign, Pill, useSend, Working }
   from "./Bits";
@@ -152,7 +153,7 @@ export function FxTab() {
       {api.canAct && api.s.role !== "it" && <FxForm />}
       <section className={s.card} aria-label={say("list.title")}>
         <h2 className={s.h2}>{say("list.title")}</h2>
-        {w.fx.length === 0 ? <p className={s.note}>{say("list.none")}</p> : (
+        {w.fx.length === 0 ? <Empty compact title={say("list.none")} /> : (
           <ul className={s.list}>
             {w.fx.map((x) => <Row key={x.id} bill={x} n={nPays} />)}
           </ul>)}
@@ -160,7 +161,7 @@ export function FxTab() {
       <section className={s.card} aria-label={say("diff.title")}>
         <h2 className={s.h2}>{say("diff.title")}</h2>
         <p className={s.note}>{say("diff.note")}</p>
-        {pays.length === 0 ? <p className={s.note}>{say("diff.none")}</p> : (
+        {pays.length === 0 ? <Empty compact title={say("diff.none")} /> : (
           <ul className={s.list}>
             {pays.map(({ x, p }) => (
               <li key={p.id} className={s.item}>

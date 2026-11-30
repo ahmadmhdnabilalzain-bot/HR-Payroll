@@ -3,7 +3,7 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { RowLink } from "../ui/RowLink";
-import { StatusPill } from "../ui/templates";
+import { Empty, StatusPill } from "../ui/templates";
 import { activeIds } from "./access";
 import {
   assignmentOn,
@@ -55,7 +55,7 @@ export function PeopleList() {
           </select>
         </div>
       </div>
-      {rows.length === 0 ? <p className={s.muted}>{w("noRows")}</p> : (
+      {rows.length === 0 ? <Empty compact title={w("noRows")} /> : (
         <ul className={s.list} data-testid="pt-people">
           {rows.map((r) => (
             <li key={r.p.id} data-testid={`pt-row-${r.p.id}`}>

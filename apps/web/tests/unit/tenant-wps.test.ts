@@ -37,7 +37,10 @@ afterEach(() => setTenantConfig(null));
 /** Catalogue keys that exist only for the `required` route. */
 const REQUIRED_ONLY = new Set(["payrun.paySubWps", "payrun.readyWps",
   "payrun.routeNote",
-  "errors.COMPANY_WPS_SETTINGS_MISSING"]);
+  "errors.COMPANY_WPS_SETTINGS_MISSING",
+  // The labour-rules WPS reference page: it names the system it tests.
+  "labourrules.wpsTitle", "labourrules.wpsOutside",
+  "labourrules.ncHireWpsSetupDays", "labourrules.whyHireWpsSetupDays"]);
 
 describe("the demo bank is the default tenant", () => {
   it("is the bank, with the salary file excluded", () => {

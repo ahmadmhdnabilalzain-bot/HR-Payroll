@@ -22,6 +22,7 @@ type Line = string | ((c: NavCtx) => AreaSummary | string);
 /** What each area holds, by area id (every Setup area has one). */
 export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.custom-fields": "Extra fields on a person's record",
+  "setup.wps-route": "How salary pay is routed for the pay run",
   "entities.profile": "Each entity's profile, letterhead and pay calendar",
   "setup.group-view": "Whether the group of entities is shown",
   "setup.jobs": "Job titles and grades",
@@ -46,6 +47,11 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
     ? { text: "Pension fund to confirm", tone: "warn" }
     : "Allowances, deductions and how each is paid",
   "setup.eos": "Gratuity and final settlement",
+  "setup.candidate-retention": (c) =>
+    c.state.hireCost.retentionMonths === null
+      ? { text: "No retention period set: choose one", tone: "warn" }
+      : `Candidate data kept ${c.state.hireCost.retentionMonths} ` +
+        "months after a requisition closes",
   "ip.settings": "Accrual method, hold-back and the pay intelligence choices",
   "setup.deductions": "Caps on what pay can be reduced by",
   "setup.pterms": "Company defaults for terms and pay terms",
@@ -110,6 +116,9 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.crm-templates": "The sales pipeline: stages, fields and rules",
   "setup.hire-rules": "Job templates and who signs a hiring request",
   "setup.workflows": "Custom sign-off routes, off until switched on",
+  "talentsw.setup": "Switch the talent extras on or off",
+  "payprop.table": "Rating bands and budget pool for pay proposals",
+  "verify.settings": "Background check types and how long cases are kept",
   "setup.teams": "Decision messages in Teams",
   "setup.parallel": "Old payroll against this one, line by line",
   "setup.company": "Name, licence and addresses",

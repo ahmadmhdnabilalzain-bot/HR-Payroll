@@ -1,0 +1,114 @@
+{
+ "hr": [
+  "#/people/requests/changes",
+  "#/people/requests/travel",
+  "#/people/requests/helpdesk",
+  "#/people/requests/access",
+  "#/people/requests/splits",
+  "#/me/help"
+ ],
+ "gm": [
+  "#/people/requests/changes",
+  "#/people/requests/travel",
+  "#/people/requests/helpdesk",
+  "#/people/requests/access",
+  "#/people/requests/splits",
+  "#/me/help"
+ ],
+ "manager": [
+  "#/me/change-details",
+  "#/me/calendar",
+  "#/me/help",
+  "#/me/hr-requests",
+  "#/me/access-request"
+ ],
+ "employee": [
+  "#/me/change-details",
+  "#/me/calendar",
+  "#/me/help",
+  "#/me/hr-requests",
+  "#/me/access-request"
+ ],
+ "it": [
+  "#/people/requests/access",
+  "#/people/requests/splits",
+  "#/me/help"
+ ],
+ "finance_officer": [
+  "#/me/change-details",
+  "#/me/calendar",
+  "#/me/help",
+  "#/me/hr-requests",
+  "#/me/access-request"
+ ],
+ "accountant": [
+  "#/me/change-details",
+  "#/me/calendar",
+  "#/me/help",
+  "#/me/hr-requests",
+  "#/me/access-request"
+ ],
+ "pro_coordinator": [
+  "#/me/change-details",
+  "#/me/calendar",
+  "#/me/help",
+  "#/me/hr-requests",
+  "#/me/access-request"
+ ],
+ "office_admin": [
+  "#/me/change-details",
+  "#/me/calendar",
+  "#/me/help",
+  "#/me/hr-requests",
+  "#/me/access-request"
+ ],
+ "compliance_officer": [
+  "#/me/change-details",
+  "#/me/calendar",
+  "#/me/help",
+  "#/me/hr-requests",
+  "#/me/access-request"
+ ],
+ "fleet_manager": [
+  "#/me/change-details",
+  "#/me/calendar",
+  "#/me/help",
+  "#/me/hr-requests",
+  "#/me/access-request"
+ ],
+ "recruiter": [
+  "#/me/change-details",
+  "#/me/calendar",
+  "#/me/help",
+  "#/me/hr-requests",
+  "#/me/access-request"
+ ],
+ "branch_manager": [
+  "#/me/change-details",
+  "#/me/calendar",
+  "#/me/help",
+  "#/me/hr-requests",
+  "#/me/access-request"
+ ],
+ "auditor_readonly": [
+  "#/me/change-details",
+  "#/me/calendar",
+  "#/me/help",
+  "#/me/hr-requests",
+  "#/me/access-request"
+ ],
+ "sales_manager": [
+  "#/me/change-details",
+  "#/me/calendar",
+  "#/me/help",
+  "#/me/hr-requests",
+  "#/me/access-request"
+ ],
+ "sales_rep": [
+  "#/me/change-details",
+  "#/me/calendar",
+  "#/me/help",
+  "#/me/hr-requests",
+  "#/me/access-request"
+ ]
+}

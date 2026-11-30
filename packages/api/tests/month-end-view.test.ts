@@ -54,4 +54,22 @@ describe("the dry-run view hides provision data", () => {
     expect(all.opening).toEqual({ gratuity: "9.00", leave: "0.00" });
     expect(all.items[0]!.total).toBe("5.00");
   });
+
+  it("flags and skipped hide the person and the reason without pay",
+    () => {
+      const flags = [{ ref: "EMP-7", code: "GRATUITY_NOT_APPLICABLE",
+        reason: "A national: no labour-law gratuity" }];
+      const skipped = [{ ref: "EMP-9", code: "PART_MONTH",
+        reason: "Joined or left inside 2026-03: accrue by hand" }];
+      const p = plan({ flags, skipped });
+      const hid = viewOf(p, who(["prepare"]));
+      expect(hid.flags).toEqual([{ ref: null,
+        code: "GRATUITY_NOT_APPLICABLE", reason: null }]);
+      expect(hid.skipped).toEqual([{ ref: null, code: "PART_MONTH",
+        reason: null }]);
+      expect(JSON.stringify(hid)).not.toMatch(/EMP-|national|Joined/);
+      const see = viewOf(p, who(["view-pay-cost"]));
+      expect(see.flags).toEqual(flags);
+      expect(see.skipped).toEqual(skipped);
+    });
 });

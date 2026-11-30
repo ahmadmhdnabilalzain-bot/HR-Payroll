@@ -5,6 +5,7 @@ import type {
 } from "@payroll/contract";
 import type { AuditData } from "../audit/audit";
 import type { ReqCtx } from "../http/context";
+import { guardCancellationTask } from "../exits/signature";
 import { ApiError } from "../http/errors";
 import type { TaskRow } from "./task-rows";
 import {
@@ -72,6 +73,7 @@ export async function updateTask(ctx: IdCtx<TaskUpdate>) {
   const r = await visibleTask(ctx);
   const changed = changedKeys(ctx.body);
   await checkRights(ctx, r, changed);
+  if (ctx.body.status === "done") await guardCancellationTask(ctx, r);
   await setFields(ctx, r.id);
   if (ctx.body.status !== undefined) {
     await setStatus(ctx, r, ctx.body.status);

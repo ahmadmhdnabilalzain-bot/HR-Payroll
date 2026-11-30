@@ -2,8 +2,8 @@
  {
   "key": "#/",
   "hash": "#/",
-  "seat": "hr",
-  "rank": 0,
+  "seat": "sales_manager",
+  "rank": -1,
   "module": "core",
   "area": "Home",
   "checks": {
@@ -34,6 +34,3061 @@
     "\"Nobody is off\""
    ]
   },
+  "threw": null
+ },
+ {
+  "key": "#/:id/requests",
+  "hash": "#/review360/requests",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "review360",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/:id/subject/:id/:id",
+  "hash": "#/review360/subject/r360-q4-2026/emp-017",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "review360",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": false
+  },
+  "detail": {
+   "sidetab": [
+    "p \"Always shares updates.\"",
+    "p \"Clear in a handover.\"",
+    "p \"Easy to ask for help.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/absence/person/:id",
+  "hash": "#/absence/person/emp-017",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "absence",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nothing recorded yet.\""
+   ],
+   "buttons": [
+    "one-word primary \"Save\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/airticket/my",
+  "hash": "#/airticket/my",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "airticket",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No air ticket entitlement is set for thi\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/assist/ask",
+  "hash": "#/assist/ask",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "assist",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "buttons": [
+    "one-word primary \"Ask\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/assist/rules",
+  "hash": "#/assist/rules",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "assist",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/assist/scan",
+  "hash": "#/assist/scan",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "assist",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/billing/mine",
+  "hash": "#/billing/mine",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "billing",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/calsync/mine",
+  "hash": "#/calsync/mine",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "calsync",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": false
+  },
+  "detail": {
+   "empty": [
+    "\"No booked leave in the calendar yet.\"",
+    "\"No busy time has come in yet.\""
+   ],
+   "sidetab": [
+    "p \"The leave type and the reason are never \""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/compoff",
+  "hash": "#/compoff",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "compoff",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nothing waits for your sign-off.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/crm",
+  "hash": "#/crm",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "crm",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/crm/activities",
+  "hash": "#/crm/activities",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "crm",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "empty": [
+    "\"No due date\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/crm/contacts",
+  "hash": "#/crm/contacts",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "crm",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/crm/leads",
+  "hash": "#/crm/leads",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "crm",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/crm/nudges",
+  "hash": "#/crm/nudges",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "crm",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "empty": [
+    "\"No message has been logged yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/crm/pipeline",
+  "hash": "#/crm/pipeline",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "crm",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/crm/quotes",
+  "hash": "#/crm/quotes",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "crm",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/crm/renewals",
+  "hash": "#/crm/renewals",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "crm",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/crm/reports",
+  "hash": "#/crm/reports",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "crm",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/crm/templates",
+  "hash": "#/crm/templates",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "crm",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "empty": [
+    "\"No record is waiting for a stage.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/desk/concierge",
+  "hash": "#/desk/concierge",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "desk-concierge",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/dates",
+  "hash": "#/desk/dates",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "desk-dates",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/focus",
+  "hash": "#/desk/focus",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "desk-focus",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/landing",
+  "hash": "#/desk/landing",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "desk-landing",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/paste",
+  "hash": "#/desk/paste",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "desk-paste",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/remit",
+  "hash": "#/desk/remit",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "desk-remit",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/residence",
+  "hash": "#/desk/residence",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "desk-residence",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/safety",
+  "hash": "#/desk/safety",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "desk-safety",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/trees",
+  "hash": "#/desk/trees",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "desk-trees",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": false,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "flat": [
+    "shadow on a \"Which leave fits?Answer two or three que\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/desk/week",
+  "hash": "#/desk/week",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "desk-week",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No minutes saved yet\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/doc",
+  "hash": "#/doc",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "docs",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/docgaps/mine",
+  "hash": "#/docgaps/mine",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "docgaps",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/docread",
+  "hash": "#/docread",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "docread",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/engage/give",
+  "hash": "#/engage/give",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "engage",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No cash value: leave out amounts, prices\""
+   ],
+   "buttons": [
+    "one-word primary \"Teamwork\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/engage/mine",
+  "hash": "#/engage/mine",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "engage",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/engage/wall",
+  "hash": "#/engage/wall",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "engage",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "buttons": [
+    "one-word primary \"All\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/exitdoc",
+  "hash": "#/exitdoc",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "exitdocs",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/exppolicy/mine",
+  "hash": "#/exppolicy/mine",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "exppolicy",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/fleet/mine",
+  "hash": "#/fleet/mine",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "fleet",
+  "area": "Assets and IT",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/home/notices",
+  "hash": "#/home/notices",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "ops",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel-pay/dependants",
+  "hash": "#/intel-pay/dependants",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "intel-pay",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel-pay/holdback",
+  "hash": "#/intel-pay/holdback",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "intel-pay",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel-pay/lattice",
+  "hash": "#/intel-pay/lattice",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "intel-pay",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel-pay/slider",
+  "hash": "#/intel-pay/slider",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "intel-pay",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": false,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No proposal yet.\""
+   ],
+   "numerals": [
+    "\"step of AED 200 a month\"",
+    "\"step of AED 500 a month\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/intel-pay/travel",
+  "hash": "#/intel-pay/travel",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "intel-pay",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/knowledge",
+  "hash": "#/intel/knowledge",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "intel-people",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/one-on-one",
+  "hash": "#/intel/one-on-one",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "intel-ops",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nothing on the agenda yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/intel/ppe",
+  "hash": "#/intel/ppe",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "intel-ops",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/pulse",
+  "hash": "#/intel/pulse",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "intel-people",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/report",
+  "hash": "#/intel/report",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "intel-people",
+  "area": "Reports",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/intel/roll-call",
+  "hash": "#/intel/roll-call",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "intel-ops",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/skills",
+  "hash": "#/intel/skills",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "intel-ops",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intranet",
+  "hash": "#/intranet",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "intranet",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No news is addressed to you now.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/intranet/directory",
+  "hash": "#/intranet/directory",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "intranet",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intranet/pages",
+  "hash": "#/intranet/pages",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "intranet",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No page is addressed to you yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/learning/catalogue",
+  "hash": "#/learning/catalogue",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "learning",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/learning/mine",
+  "hash": "#/learning/mine",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "learning",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nothing is waiting for your manager or H\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/learning/paths",
+  "hash": "#/learning/paths",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "learning",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/leaveadv",
+  "hash": "#/leaveadv",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "leaveadv",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No leave salary advance has been asked f\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/loanask",
+  "hash": "#/loanask",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "loanask",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No loan has been asked for from the port\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/access-request",
+  "hash": "#/me/access-request",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "people-requests",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/appraisal",
+  "hash": "#/me/appraisal",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "people-appraisal",
+  "area": "Performance",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/ask",
+  "hash": "#/me/ask",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "asks",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/attendance",
+  "hash": "#/me/attendance",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "clock",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/calendar",
+  "hash": "#/me/calendar",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "people-requests",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/change-details",
+  "hash": "#/me/change-details",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "people-requests",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/clock",
+  "hash": "#/me/clock",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "clock",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/documents",
+  "hash": "#/me/documents",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "me",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/expenses",
+  "hash": "#/me/expenses",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "nav",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/help",
+  "hash": "#/me/help",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "people-requests",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/hr-requests",
+  "hash": "#/me/hr-requests",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "people-requests",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/kpis",
+  "hash": "#/me/kpis",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "nav",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/leave",
+  "hash": "#/me/leave",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "me",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/payslips",
+  "hash": "#/me/payslips",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "me",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/policies",
+  "hash": "#/me/policies",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "me-policies",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/profile",
+  "hash": "#/me/profile",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "me",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/report-incident",
+  "hash": "#/me/report-incident",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "time-finish",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/requests",
+  "hash": "#/me/requests",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "me",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/schedule",
+  "hash": "#/me/schedule",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "ops",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/shifts",
+  "hash": "#/me/shifts",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "shifts",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": false,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "flat": [
+    "shadow on li \"Mon 2 NovemberDay08:00 to 17:00\"",
+    "shadow on li \"Tue 3 NovemberDay08:00 to 17:00\"",
+    "shadow on li \"Wed 4 NovemberDay08:00 to 17:00\""
+   ],
+   "empty": [
+    "\"None right now.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/sign",
+  "hash": "#/me/sign",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "people-esign",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/tasks",
+  "hash": "#/me/tasks",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "ops",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/timecard",
+  "hash": "#/me/timecard",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "nav",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No corrections asked.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/meetings",
+  "hash": "#/meetings",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "meetings",
+  "area": "Me",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": false,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "flat": [
+    "shadow on a \"Weekly team stand-up27 October 2026, 09:\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/messages",
+  "hash": "#/messages",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "messages",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/messaging",
+  "hash": "#/messaging",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "messaging-channel",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/notify-email/mailbox",
+  "hash": "#/notify-email/mailbox",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "notify-email",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No mail has arrived.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/notify-email/mine",
+  "hash": "#/notify-email/mine",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "notify-email",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/okr/checkins",
+  "hash": "#/okr/checkins",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "okr",
+  "area": "Performance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/okr/company",
+  "hash": "#/okr/company",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "okr",
+  "area": "Performance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/okr/departments",
+  "hash": "#/okr/departments",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "okr",
+  "area": "Performance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/okr/me",
+  "hash": "#/okr/me",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "okr",
+  "area": "Performance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/okr/tree",
+  "hash": "#/okr/tree",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "okr",
+  "area": "Performance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/partleave/mine",
+  "hash": "#/partleave/mine",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "partleave",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": false
+  },
+  "detail": {
+   "empty": [
+    "\"No part-day request yet.\""
+   ],
+   "sidetab": [
+    "div \"4h off this day (0.5 of a standard day o\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/people/:id",
+  "hash": "#/people/emp-001",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "core",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/:id/payslip",
+  "hash": "#/people/emp-001/payslip",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "core",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "hash": "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "core",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/esign/link",
+  "hash": "#/people/esign/link",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "people-esign",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/papers/expiring",
+  "hash": "#/people/papers/expiring",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "nav",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/recruiting/referrals",
+  "hash": "#/people/recruiting/referrals",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "recruiting",
+  "area": "Hiring",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/team/grades",
+  "hash": "#/people/team/grades",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "people-team",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "buttons": [
+    "raw button \"Archive clerk\" +21"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/people/team/org",
+  "hash": "#/people/team/org",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "people-team",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": false,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "flat": [
+    "shadow on div \"KNKhalid Al Nuaimi Grade 10B, ExecutiveG\"",
+    "shadow on li \"RFRashid Al Falasi Grade 9B, Head of div\"",
+    "shadow on li \"LKLina Khoury Grade 8B, Senior managerCr\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/people/team/org/:id",
+  "hash": "#/people/team/org/emp-017",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "people-team",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": false,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ],
+   "flat": [
+    "shadow on div \"KNKhalid Al Nuaimi Grade 10B, ExecutiveG\"",
+    "shadow on li \"RFRashid Al Falasi Grade 9B, Head of div\"",
+    "shadow on li \"LKLina Khoury Grade 8B, Senior managerCr\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/people/verify/check",
+  "hash": "#/people/verify/check",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "people-verify",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "buttons": [
+    "one-word primary \"Check\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/photo-privacy",
+  "hash": "#/photo-privacy",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "photo-privacy",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No picture tried yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/pterms/person/:id",
+  "hash": "#/pterms/person/emp-017",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "peopleterms",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No category yet\"",
+    "\"No category has been recorded.\"",
+    "\"No one matches.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/resign",
+  "hash": "#/resign",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "resign",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "buttons": [
+    "one-word primary \"Resign\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/suspension/person/:id",
+  "hash": "#/suspension/person/emp-017",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "suspension",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No suspension on this file.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/time-off",
+  "hash": "#/time-off",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "nav",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": false,
+   "empty": false,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "flat": [
+    "shadow on a \"Unpaid leave0 days this yearNot paid: th\"",
+    "shadow on ul \"Noora Al Shamsi Grade 3C, OfficerReports\""
+   ],
+   "empty": [
+    "\"No fixed balance. How each day is paid f\""
+   ],
+   "buttons": [
+    "raw button \"Previous month\" +1"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/time-off/more/encash",
+  "hash": "#/time-off/more/encash",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "people-exit",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/warnings/person/:id",
+  "hash": "#/warnings/person/emp-017",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "warnings",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No warnings on this file.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/wfh-agent/me",
+  "hash": "#/wfh-agent/me",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "wfhagent",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/:id",
+  "hash": "#/review360",
+  "seat": "hr",
+  "rank": 0,
+  "module": "review360",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
   "threw": null
  },
  {
@@ -93,6 +3148,286 @@
   "threw": null
  },
  {
+  "key": "#/absence/bradford",
+  "hash": "#/absence/bradford",
+  "seat": "hr",
+  "rank": 0,
+  "module": "absence",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/accountant",
+  "hash": "#/accountant",
+  "seat": "hr",
+  "rank": 0,
+  "module": "accountant",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nothing is shared yet. Share a closed pe\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/airticket/claims",
+  "hash": "#/airticket/claims",
+  "seat": "hr",
+  "rank": 0,
+  "module": "airticket",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nothing waits for you.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/airticket/register",
+  "hash": "#/airticket/register",
+  "seat": "hr",
+  "rank": 0,
+  "module": "airticket",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/airticket/setup",
+  "hash": "#/airticket/setup",
+  "seat": "hr",
+  "rank": 0,
+  "module": "airticket",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No version saved yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/assets/categories",
+  "hash": "#/assets/categories",
+  "seat": "hr",
+  "rank": 0,
+  "module": "assets",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "empty": [
+    "\"No change yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/assets/register",
+  "hash": "#/assets/register",
+  "seat": "hr",
+  "rank": 0,
+  "module": "assets",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "buttons": [
+    "one-word primary \"All\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/assets/report",
+  "hash": "#/assets/report",
+  "seat": "hr",
+  "rank": 0,
+  "module": "assets",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No asset has been disposed of.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/assets/run",
+  "hash": "#/assets/run",
+  "seat": "hr",
+  "rank": 0,
+  "module": "assets",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "empty": [
+    "\"No run yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
   "key": "#/attpay",
   "hash": "#/attpay",
   "seat": "hr",
@@ -116,6 +3451,406 @@
    "empty": [
     "\"No version saved yet: both are flags onl\"",
     "\"No day below or above the standard in th\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/bankchan",
+  "hash": "#/bankchan",
+  "seat": "hr",
+  "rank": 0,
+  "module": "bankchan",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/benchmarks",
+  "hash": "#/benchmarks",
+  "seat": "hr",
+  "rank": 0,
+  "module": "benchmarks",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/billing",
+  "hash": "#/billing",
+  "seat": "hr",
+  "rank": 0,
+  "module": "billing",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/billing/drafts",
+  "hash": "#/billing/drafts",
+  "seat": "hr",
+  "rank": 0,
+  "module": "billing",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No draft records yet.\"",
+    "\"No tax rate is set up for this company, \""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/books/close",
+  "hash": "#/books/close",
+  "seat": "hr",
+  "rank": 0,
+  "module": "books",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/books/import",
+  "hash": "#/books/import",
+  "seat": "hr",
+  "rank": 0,
+  "module": "books",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/books/integrity",
+  "hash": "#/books/integrity",
+  "seat": "hr",
+  "rank": 0,
+  "module": "books",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nothing to report: the books agree with \"",
+    "\"No run recorded yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/books/payables",
+  "hash": "#/books/payables",
+  "seat": "hr",
+  "rank": 0,
+  "module": "books",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No foreign-currency bill has been entere\"",
+    "\"No payment has been recorded on a foreig\""
+   ],
+   "buttons": [
+    "raw button \"Foreign-currency bills\" +2"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/books/recurring",
+  "hash": "#/books/recurring",
+  "seat": "hr",
+  "rank": 0,
+  "module": "books",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nothing is due.\"",
+    "\"No recurring journal yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/books/statements",
+  "hash": "#/books/statements",
+  "seat": "hr",
+  "rank": 0,
+  "module": "books",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/budgets/actual",
+  "hash": "#/budgets/actual",
+  "seat": "hr",
+  "rank": 0,
+  "module": "budgets",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": false,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "primary": [
+    "2 primary"
+   ],
+   "buttons": [
+    "one-word primary \"Expenses\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/budgets/approval",
+  "hash": "#/budgets/approval",
+  "seat": "hr",
+  "rank": 0,
+  "module": "budgets",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "empty": [
+    "\"No budget waits for your sign-off.\"",
+    "\"No reason waits for your sign-off.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/budgets/plan",
+  "hash": "#/budgets/plan",
+  "seat": "hr",
+  "rank": 0,
+  "module": "budgets",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "buttons": [
+    "one-word primary \"All\""
    ]
   },
   "threw": null
@@ -172,6 +3907,150 @@
     "\"Nobody has a balance due. A leaver appea\"",
     "\"No resettlement run has been made.\"",
     "\"No payment at exit has been recorded yet\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/calsync",
+  "hash": "#/calsync",
+  "seat": "hr",
+  "rank": 0,
+  "module": "calsync",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": false
+  },
+  "detail": {
+   "empty": [
+    "\"No version saved yet: calendar sync is o\"",
+    "\"No Out of office entry to change yet: sy\"",
+    "\"No sync has run yet.\""
+   ],
+   "sidetab": [
+    "p \"What is shared. Only Out of office busy \""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/config-versions",
+  "hash": "#/config-versions",
+  "seat": "hr",
+  "rank": 0,
+  "module": "config-versions",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/dayrules",
+  "hash": "#/dayrules",
+  "seat": "hr",
+  "rank": 0,
+  "module": "dayrules",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": false
+  },
+  "detail": {
+   "empty": [
+    "\"No version saved yet: the starting value\""
+   ],
+   "sidetab": [
+    "p \"These are the client's rules, set here. \""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/dayrules/days",
+  "hash": "#/dayrules/days",
+  "seat": "hr",
+  "rank": 0,
+  "module": "dayrules",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": false
+  },
+  "detail": {
+   "sidetab": [
+    "p \"These are the client's rules, set here. \""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/dedbasis",
+  "hash": "#/dedbasis",
+  "seat": "hr",
+  "rank": 0,
+  "module": "dedbasis",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": false
+  },
+  "detail": {
+   "empty": [
+    "\"No version saved yet: every deduction ke\"",
+    "\"No one has this kind of deduction in the\"",
+    "\"No one has this kind of deduction in the\""
+   ],
+   "sidetab": [
+    "p \"These figures show what the policy above\""
    ]
   },
   "threw": null
@@ -269,11 +4148,34 @@
   "threw": null
  },
  {
-  "key": "#/desk/concierge",
-  "hash": "#/desk/concierge",
+  "key": "#/desk/building",
+  "hash": "#/desk/building",
   "seat": "hr",
   "rank": 0,
-  "module": "desk-concierge",
+  "module": "desk-building",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/cashflow",
+  "hash": "#/desk/cashflow",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-cashflow",
   "area": "Operations",
   "checks": {
    "head": true,
@@ -338,11 +4240,34 @@
   "threw": null
  },
  {
-  "key": "#/desk/dates",
-  "hash": "#/desk/dates",
+  "key": "#/desk/ct-flags",
+  "hash": "#/desk/ct-flags",
   "seat": "hr",
   "rank": 0,
-  "module": "desk-dates",
+  "module": "desk-ctflags",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/dup-work",
+  "hash": "#/desk/dup-work",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-dupwork",
   "area": "Operations",
   "checks": {
    "head": true,
@@ -405,17 +4330,18 @@
   },
   "detail": {
    "empty": [
+    "\"No driver on record . Fill .\"",
     "\"No driver on record for the car that day\""
    ]
   },
   "threw": null
  },
  {
-  "key": "#/desk/landing",
-  "hash": "#/desk/landing",
+  "key": "#/desk/hiroi",
+  "hash": "#/desk/hiroi",
   "seat": "hr",
   "rank": 0,
-  "module": "desk-landing",
+  "module": "desk-hiroi",
   "area": "Operations",
   "checks": {
    "head": true,
@@ -434,11 +4360,11 @@
   "threw": null
  },
  {
-  "key": "#/desk/paste",
-  "hash": "#/desk/paste",
+  "key": "#/desk/ip-leak",
+  "hash": "#/desk/ip-leak",
   "seat": "hr",
   "rank": 0,
-  "module": "desk-paste",
+  "module": "desk-ipleak",
   "area": "Operations",
   "checks": {
    "head": true,
@@ -457,11 +4383,80 @@
   "threw": null
  },
  {
-  "key": "#/desk/safety",
-  "hash": "#/desk/safety",
+  "key": "#/desk/midday",
+  "hash": "#/desk/midday",
   "seat": "hr",
   "rank": 0,
-  "module": "desk-safety",
+  "module": "desk-midday",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/policy-gap",
+  "hash": "#/desk/policy-gap",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-policygap",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/quota",
+  "hash": "#/desk/quota",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-quota",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/space",
+  "hash": "#/desk/space",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-space",
   "area": "Operations",
   "checks": {
    "head": true,
@@ -503,29 +4498,6 @@
   "threw": null
  },
  {
-  "key": "#/desk/trees",
-  "hash": "#/desk/trees",
-  "seat": "hr",
-  "rank": 0,
-  "module": "desk-trees",
-  "area": "Operations",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
   "key": "#/desk/vendors",
   "hash": "#/desk/vendors",
   "seat": "hr",
@@ -549,12 +4521,68 @@
   "threw": null
  },
  {
-  "key": "#/desk/week",
-  "hash": "#/desk/week",
+  "key": "#/dimport",
+  "hash": "#/dimport",
   "seat": "hr",
   "rank": 0,
-  "module": "desk-week",
-  "area": "Operations",
+  "module": "dataimport",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No batch has been committed yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/docgaps",
+  "hash": "#/docgaps",
+  "seat": "hr",
+  "rank": 0,
+  "module": "docgaps",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No rules yet, so nothing is flagged. Def\"",
+    "\"Nothing is missing for this filter.\"",
+    "\"No requirement is waived.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/einvoice",
+  "hash": "#/einvoice",
+  "seat": "hr",
+  "rank": 0,
+  "module": "einvoice",
+  "area": "Other",
   "checks": {
    "head": true,
    "crumbs": true,
@@ -572,12 +4600,12 @@
   "threw": null
  },
  {
-  "key": "#/doc",
-  "hash": "#/doc",
+  "key": "#/einvoice/checks",
+  "hash": "#/einvoice/checks",
   "seat": "hr",
   "rank": 0,
-  "module": "docs",
-  "area": "Documents and PRO",
+  "module": "einvoice",
+  "area": "Other",
   "checks": {
    "head": true,
    "crumbs": true,
@@ -595,12 +4623,12 @@
   "threw": null
  },
  {
-  "key": "#/docread",
-  "hash": "#/docread",
+  "key": "#/einvoice/export",
+  "hash": "#/einvoice/export",
   "seat": "hr",
   "rank": 0,
-  "module": "docread",
-  "area": "Documents and PRO",
+  "module": "einvoice",
+  "area": "Other",
   "checks": {
    "head": true,
    "crumbs": true,
@@ -609,7 +4637,64 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": false,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nothing has been exported yet.\""
+   ],
+   "buttons": [
+    "one-word primary \"Verify\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/engage/builder",
+  "hash": "#/engage/builder",
+  "seat": "hr",
+  "rank": 0,
+  "module": "engage",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "buttons": [
+    "one-word primary \"Publish\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/engage/surveys",
+  "hash": "#/engage/surveys",
+  "seat": "hr",
+  "rank": 0,
+  "module": "engage",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -618,12 +4703,324 @@
   "threw": null
  },
  {
-  "key": "#/exitdoc",
-  "hash": "#/exitdoc",
+  "key": "#/entities",
+  "hash": "#/entities",
   "seat": "hr",
   "rank": 0,
-  "module": "exitdocs",
-  "area": "Documents and PRO",
+  "module": "entities",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/entities/ledger",
+  "hash": "#/entities/ledger",
+  "seat": "hr",
+  "rank": 0,
+  "module": "entities",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/entities/moves",
+  "hash": "#/entities/moves",
+  "seat": "hr",
+  "rank": 0,
+  "module": "entities",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/entities/pay",
+  "hash": "#/entities/pay",
+  "seat": "hr",
+  "rank": 0,
+  "module": "entities",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/entities/profile",
+  "hash": "#/entities/profile",
+  "seat": "hr",
+  "rank": 0,
+  "module": "entities",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/entities/rates",
+  "hash": "#/entities/rates",
+  "seat": "hr",
+  "rank": 0,
+  "module": "entities",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/entities/recharges",
+  "hash": "#/entities/recharges",
+  "seat": "hr",
+  "rank": 0,
+  "module": "entities",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/entities/setup",
+  "hash": "#/entities/setup",
+  "seat": "hr",
+  "rank": 0,
+  "module": "entities",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/exppolicy/breaches",
+  "hash": "#/exppolicy/breaches",
+  "seat": "hr",
+  "rank": 0,
+  "module": "exppolicy",
+  "area": "Other",
   "checks": {
    "head": true,
    "crumbs": true,
@@ -632,12 +5029,70 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": false,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {},
+  "detail": {
+   "empty": [
+    "\"No claim breaks the policy.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/exppolicy/reports",
+  "hash": "#/exppolicy/reports",
+  "seat": "hr",
+  "rank": 0,
+  "module": "exppolicy",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": false,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "primary": [
+    "2 primary"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/exppolicy/setup",
+  "hash": "#/exppolicy/setup",
+  "seat": "hr",
+  "rank": 0,
+  "module": "exppolicy",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No version saved yet. No limits are set.\""
+   ]
+  },
   "threw": null
  },
  {
@@ -655,12 +5110,16 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
+   "empty": false,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {},
+  "detail": {
+   "empty": [
+    "\"No driver on record\""
+   ]
+  },
   "threw": null
  },
  {
@@ -756,6 +5215,112 @@
   "threw": null
  },
  {
+  "key": "#/hirecost",
+  "hash": "#/hirecost",
+  "seat": "hr",
+  "rank": 0,
+  "module": "hirecost",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No hourly cost set: interview time canno\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/hirecost/emirati",
+  "hash": "#/hirecost/emirati",
+  "seat": "hr",
+  "rank": 0,
+  "module": "hirecost",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/hirecost/report",
+  "hash": "#/hirecost/report",
+  "seat": "hr",
+  "rank": 0,
+  "module": "hirecost",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nothing to show yet: no cost has been re\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/hirecost/retention",
+  "hash": "#/hirecost/retention",
+  "seat": "hr",
+  "rank": 0,
+  "module": "hirecost",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No retention period set: choose one\"",
+    "\"No retention period set: choose one . No\"",
+    "\"No decision recorded yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
   "key": "#/hirepol",
   "hash": "#/hirepol",
   "seat": "hr",
@@ -806,12 +5371,314 @@
   "threw": null
  },
  {
-  "key": "#/home/notices",
-  "hash": "#/home/notices",
+  "key": "#/insights/access",
+  "hash": "#/insights/access",
   "seat": "hr",
   "rank": 0,
-  "module": "ops",
-  "area": "Operations",
+  "module": "insights",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nobody has changed anything yet. Every s\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/insights/alerts",
+  "hash": "#/insights/alerts",
+  "seat": "hr",
+  "rank": 0,
+  "module": "insights",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No alert rules yet. Add one below, or ad\"",
+    "\"No rule is crossing in the last complete\"",
+    "\"No rule crossed in an earlier week.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/insights/analysis/acquisition",
+  "hash": "#/insights/analysis/acquisition",
+  "seat": "hr",
+  "rank": 0,
+  "module": "insights",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No data yet. Import a CSV file or use th\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/insights/analysis/campaigns",
+  "hash": "#/insights/analysis/campaigns",
+  "seat": "hr",
+  "rank": 0,
+  "module": "insights",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No data yet. Import a CSV file or use th\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/insights/analysis/compare",
+  "hash": "#/insights/analysis/compare",
+  "seat": "hr",
+  "rank": 0,
+  "module": "insights",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No data yet. Import a CSV file or use th\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/insights/analysis/content",
+  "hash": "#/insights/analysis/content",
+  "seat": "hr",
+  "rank": 0,
+  "module": "insights",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No data yet. Import a CSV file or use th\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/insights/analysis/funnel",
+  "hash": "#/insights/analysis/funnel",
+  "seat": "hr",
+  "rank": 0,
+  "module": "insights",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No data yet. Import a CSV file or use th\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/insights/import",
+  "hash": "#/insights/import",
+  "seat": "hr",
+  "rank": 0,
+  "module": "insights",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nothing has been imported or taken yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/insights/privacy",
+  "hash": "#/insights/privacy",
+  "seat": "hr",
+  "rank": 0,
+  "module": "insights",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No account is connected.\"",
+    "\"Nothing to clear.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/insights/saved",
+  "hash": "#/insights/saved",
+  "seat": "hr",
+  "rank": 0,
+  "module": "insights",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No views are saved yet. Use Save this vi\"",
+    "\"Nobody has shared a view yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/insights/schedules",
+  "hash": "#/insights/schedules",
+  "seat": "hr",
+  "rank": 0,
+  "module": "insights",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nothing is due.\"",
+    "\"No schedule has been changed and nothing\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/insights/social",
+  "hash": "#/insights/social",
+  "seat": "hr",
+  "rank": 0,
+  "module": "insights",
+  "area": "Other",
   "checks": {
    "head": true,
    "crumbs": true,
@@ -829,58 +5696,12 @@
   "threw": null
  },
  {
-  "key": "#/intel-pay/dependants",
-  "hash": "#/intel-pay/dependants",
+  "key": "#/insights/website",
+  "hash": "#/insights/website",
   "seat": "hr",
   "rank": 0,
-  "module": "intel-pay",
-  "area": "Reports",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/intel-pay/holdback",
-  "hash": "#/intel-pay/holdback",
-  "seat": "hr",
-  "rank": 0,
-  "module": "intel-pay",
-  "area": "Reports",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/intel-pay/lattice",
-  "hash": "#/intel-pay/lattice",
-  "seat": "hr",
-  "rank": 0,
-  "module": "intel-pay",
-  "area": "Reports",
+  "module": "insights",
+  "area": "Other",
   "checks": {
    "head": true,
    "crumbs": true,
@@ -964,65 +5785,15 @@
    "rows": true,
    "flat": true,
    "empty": true,
-   "buttons": true,
+   "buttons": false,
    "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/intel-pay/slider",
-  "hash": "#/intel-pay/slider",
-  "seat": "hr",
-  "rank": 0,
-  "module": "intel-pay",
-  "area": "Reports",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": false,
-   "buttons": true,
-   "numerals": false,
    "sidetab": true
   },
   "detail": {
-   "empty": [
-    "\"No proposal yet.\""
-   ],
-   "numerals": [
-    "\"step of AED 200 a month\"",
-    "\"step of AED 500 a month\""
+   "buttons": [
+    "one-word primary \"Save\""
    ]
   },
-  "threw": null
- },
- {
-  "key": "#/intel-pay/travel",
-  "hash": "#/intel-pay/travel",
-  "seat": "hr",
-  "rank": 0,
-  "module": "intel-pay",
-  "area": "Reports",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": true,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
   "threw": null
  },
  {
@@ -1419,29 +6190,6 @@
   "threw": null
  },
  {
-  "key": "#/intel/knowledge",
-  "hash": "#/intel/knowledge",
-  "seat": "hr",
-  "rank": 0,
-  "module": "intel-people",
-  "area": "Reports",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
   "key": "#/intel/latency",
   "hash": "#/intel/latency",
   "seat": "hr",
@@ -1515,84 +6263,11 @@
   "threw": null
  },
  {
-  "key": "#/intel/one-on-one",
-  "hash": "#/intel/one-on-one",
-  "seat": "hr",
-  "rank": 0,
-  "module": "intel-ops",
-  "area": "Reports",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": false,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {
-   "empty": [
-    "\"Nothing on the agenda yet.\""
-   ]
-  },
-  "threw": null
- },
- {
   "key": "#/intel/ops-settings",
   "hash": "#/intel/ops-settings",
   "seat": "hr",
   "rank": 0,
   "module": "intel-ops",
-  "area": "Reports",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/intel/ppe",
-  "hash": "#/intel/ppe",
-  "seat": "hr",
-  "rank": 0,
-  "module": "intel-ops",
-  "area": "Reports",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/intel/pulse",
-  "hash": "#/intel/pulse",
-  "seat": "hr",
-  "rank": 0,
-  "module": "intel-people",
   "area": "Reports",
   "checks": {
    "head": true,
@@ -1631,45 +6306,6 @@
    "sidetab": true
   },
   "detail": {},
-  "threw": null
- },
- {
-  "key": "#/intel/report",
-  "hash": "#/intel/report",
-  "seat": "hr",
-  "rank": 0,
-  "module": "intel-people",
-  "area": "Reports",
-  "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
   "threw": null
  },
  {
@@ -1717,29 +6353,6 @@
    "rows": true,
    "flat": true,
    "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/intel/roll-call",
-  "hash": "#/intel/roll-call",
-  "seat": "hr",
-  "rank": 0,
-  "module": "intel-ops",
-  "area": "Reports",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -1822,29 +6435,6 @@
   "threw": null
  },
  {
-  "key": "#/intel/skills",
-  "hash": "#/intel/skills",
-  "seat": "hr",
-  "rank": 0,
-  "module": "intel-ops",
-  "area": "Reports",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": true,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
   "key": "#/intel/step-up",
   "hash": "#/intel/step-up",
   "seat": "hr",
@@ -1911,6 +6501,33 @@
    "sidetab": true
   },
   "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intranet/manage",
+  "hash": "#/intranet/manage",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intranet",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No news written yet.\""
+   ]
+  },
   "threw": null
  },
  {
@@ -2006,12 +6623,81 @@
   "threw": null
  },
  {
-  "key": "#/leaveadv",
-  "hash": "#/leaveadv",
+  "key": "#/labourrules/exit",
+  "hash": "#/labourrules/exit",
   "seat": "hr",
   "rank": 0,
-  "module": "leaveadv",
-  "area": "Time and attendance",
+  "module": "labourrules",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/labourrules/hire",
+  "hash": "#/labourrules/hire",
+  "seat": "hr",
+  "rank": 0,
+  "module": "labourrules",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/labourrules/notice",
+  "hash": "#/labourrules/notice",
+  "seat": "hr",
+  "rank": 0,
+  "module": "labourrules",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/labourrules/reference",
+  "hash": "#/labourrules/reference",
+  "seat": "hr",
+  "rank": 0,
+  "module": "labourrules",
+  "area": "Other",
   "checks": {
    "head": true,
    "crumbs": true,
@@ -2027,9 +6713,78 @@
   },
   "detail": {
    "empty": [
-    "\"No leave salary advance has been asked f\""
+    "\"No number is shown for these, because th\""
    ]
   },
+  "threw": null
+ },
+ {
+  "key": "#/learning",
+  "hash": "#/learning",
+  "seat": "hr",
+  "rank": 0,
+  "module": "learning",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/learning/expiring",
+  "hash": "#/learning/expiring",
+  "seat": "hr",
+  "rank": 0,
+  "module": "learning",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/learning/reports",
+  "hash": "#/learning/reports",
+  "seat": "hr",
+  "rank": 0,
+  "module": "learning",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2099,6 +6854,36 @@
    "sidetab": true
   },
   "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/ledger/feed",
+  "hash": "#/ledger/feed",
+  "seat": "hr",
+  "rank": 0,
+  "module": "bankfeed",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nothing has been read yet.\""
+   ],
+   "buttons": [
+    "raw button \"Explain: Last read, Demo feed\" +9"
+   ]
+  },
   "threw": null
  },
  {
@@ -2194,11 +6979,11 @@
   "threw": null
  },
  {
-  "key": "#/loanask",
-  "hash": "#/loanask",
+  "key": "#/mailmerge",
+  "hash": "#/mailmerge",
   "seat": "hr",
   "rank": 0,
-  "module": "loanask",
+  "module": "mailmerge",
   "area": "Other",
   "checks": {
    "head": true,
@@ -2215,18 +7000,18 @@
   },
   "detail": {
    "empty": [
-    "\"No loan has been asked for from the port\""
+    "\"You have no templates yet. Use a sample \""
    ]
   },
   "threw": null
  },
  {
-  "key": "#/me/ask",
-  "hash": "#/me/ask",
+  "key": "#/mailmerge/batches",
+  "hash": "#/mailmerge/batches",
   "seat": "hr",
   "rank": 0,
-  "module": "asks",
-  "area": "Operations",
+  "module": "mailmerge",
+  "area": "Other",
   "checks": {
    "head": true,
    "crumbs": true,
@@ -2235,43 +7020,24 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
+   "empty": false,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/me/help",
-  "hash": "#/me/help",
-  "seat": "hr",
-  "rank": 0,
-  "module": "people-requests",
-  "area": "Operations",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
+  "detail": {
+   "empty": [
+    "\"No batch yet.\""
+   ]
   },
-  "detail": {},
   "threw": null
  },
  {
-  "key": "#/me/policies",
-  "hash": "#/me/policies",
+  "key": "#/messaging/log",
+  "hash": "#/messaging/log",
   "seat": "hr",
   "rank": 0,
-  "module": "me-policies",
+  "module": "messaging-channel",
   "area": "Me",
   "checks": {
    "head": true,
@@ -2281,21 +7047,26 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
+   "empty": false,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {},
+  "detail": {
+   "empty": [
+    "\"No message has been sent.\"",
+    "\"Nobody has started.\""
+   ]
+  },
   "threw": null
  },
  {
-  "key": "#/me/schedule",
-  "hash": "#/me/schedule",
+  "key": "#/messaging/setup",
+  "hash": "#/messaging/setup",
   "seat": "hr",
   "rank": 0,
-  "module": "ops",
-  "area": "Operations",
+  "module": "messaging-channel",
+  "area": "Me",
   "checks": {
    "head": true,
    "crumbs": true,
@@ -2304,76 +7075,28 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/me/shifts",
-  "hash": "#/me/shifts",
-  "seat": "hr",
-  "rank": 0,
-  "module": "shifts",
-  "area": "Time and attendance",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": false,
    "empty": false,
-   "buttons": true,
+   "buttons": false,
    "numerals": true,
    "sidetab": true
   },
   "detail": {
-   "flat": [
-    "shadow on li \"Mon 2 NovemberDay08:00 to 17:00\"",
-    "shadow on li \"Tue 3 NovemberDay08:00 to 17:00\"",
-    "shadow on li \"Wed 4 NovemberDay08:00 to 17:00\""
+   "empty": [
+    "\"Nobody has turned notices on yet. Each p\""
    ],
-   "empty": [
-    "\"None right now.\""
+   "buttons": [
+    "one-word primary \"Save\""
    ]
   },
   "threw": null
  },
  {
-  "key": "#/me/tasks",
-  "hash": "#/me/tasks",
+  "key": "#/midmonth",
+  "hash": "#/midmonth",
   "seat": "hr",
   "rank": 0,
-  "module": "ops",
-  "area": "Operations",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/me/timecard",
-  "hash": "#/me/timecard",
-  "seat": "hr",
-  "rank": 0,
-  "module": "nav",
-  "area": "Me",
+  "module": "midmonth",
+  "area": "Other",
   "checks": {
    "head": true,
    "crumbs": true,
@@ -2389,18 +7112,19 @@
   },
   "detail": {
    "empty": [
-    "\"No corrections asked.\""
+    "\"No version saved yet: a change is a flag\"",
+    "\"No salary change is dated inside this mo\""
    ]
   },
   "threw": null
  },
  {
-  "key": "#/messages",
-  "hash": "#/messages",
+  "key": "#/notify-cards",
+  "hash": "#/notify-cards",
   "seat": "hr",
   "rank": 0,
-  "module": "messages",
-  "area": "Operations",
+  "module": "notify-cards",
+  "area": "Other",
   "checks": {
    "head": true,
    "crumbs": true,
@@ -2409,21 +7133,25 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
+   "empty": false,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {},
+  "detail": {
+   "empty": [
+    "\"Nothing posted yet.\""
+   ]
+  },
   "threw": null
  },
  {
-  "key": "#/okr/checkins",
-  "hash": "#/okr/checkins",
+  "key": "#/notify-email/settings",
+  "hash": "#/notify-email/settings",
   "seat": "hr",
   "rank": 0,
-  "module": "okr",
-  "area": "Performance",
+  "module": "notify-email",
+  "area": "Other",
   "checks": {
    "head": true,
    "crumbs": true,
@@ -2432,86 +7160,21 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
+   "empty": false,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/okr/company",
-  "hash": "#/okr/company",
-  "seat": "hr",
-  "rank": 0,
-  "module": "okr",
-  "area": "Performance",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
+  "detail": {
+   "empty": [
+    "\"Nothing has been sent yet.\""
+   ]
   },
-  "detail": {},
   "threw": null
  },
  {
   "key": "#/okr/dashboard",
   "hash": "#/okr/dashboard",
-  "seat": "hr",
-  "rank": 0,
-  "module": "okr",
-  "area": "Performance",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/okr/departments",
-  "hash": "#/okr/departments",
-  "seat": "hr",
-  "rank": 0,
-  "module": "okr",
-  "area": "Performance",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/okr/me",
-  "hash": "#/okr/me",
   "seat": "hr",
   "rank": 0,
   "module": "okr",
@@ -2585,29 +7248,6 @@
   "threw": null
  },
  {
-  "key": "#/okr/tree",
-  "hash": "#/okr/tree",
-  "seat": "hr",
-  "rank": 0,
-  "module": "okr",
-  "area": "Performance",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
   "key": "#/otherpay",
   "hash": "#/otherpay",
   "seat": "hr",
@@ -2628,6 +7268,141 @@
    "sidetab": true
   },
   "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/partleave/book",
+  "hash": "#/partleave/book",
+  "seat": "hr",
+  "rank": 0,
+  "module": "partleave",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nothing waits to be booked.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/partleave/setup",
+  "hash": "#/partleave/setup",
+  "seat": "hr",
+  "rank": 0,
+  "module": "partleave",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No version saved yet. The company defaul\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/partleave/signoff",
+  "hash": "#/partleave/signoff",
+  "seat": "hr",
+  "rank": 0,
+  "module": "partleave",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nothing waits for your sign off.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/parttime",
+  "hash": "#/parttime",
+  "seat": "hr",
+  "rank": 0,
+  "module": "parttime",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No full-time week set: previews cannot b\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/parttime/probation",
+  "hash": "#/parttime/probation",
+  "seat": "hr",
+  "rank": 0,
+  "module": "parttime",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"None recorded here yet.\""
+   ]
+  },
   "threw": null
  },
  {
@@ -2978,7 +7753,7 @@
   },
   "detail": {
    "numerals": [
-    "\"AED 8,000.00\""
+    "\"As run: AED 8,000.00\""
    ]
   },
   "threw": null
@@ -3512,7 +8287,8 @@
   },
   "detail": {
    "empty": [
-    "\"No version saved yet. The defaults apply\""
+    "\"No version saved yet. The defaults apply\"",
+    "\"No version saved yet: both are off.\""
    ]
   },
   "threw": null
@@ -3526,12 +8302,12 @@
   "area": "People",
   "checks": {
    "head": false,
-   "crumbs": true,
+   "crumbs": false,
    "state": false,
    "primary": true,
    "title": false,
    "rows": true,
-   "flat": false,
+   "flat": true,
    "empty": null,
    "buttons": false,
    "numerals": true,
@@ -3541,111 +8317,19 @@
    "head": [
     "no shared head"
    ],
+   "crumbs": [
+    "no breadcrumb links"
+   ],
    "state": [
     "no state word"
    ],
    "title": [
-    "22px"
-   ],
-   "flat": [
-    "shadow on button \"AMAisha Al MarriCorporate bankingActive\""
+    "17px"
    ],
    "buttons": [
     "raw button \"Ask a question about your records?\""
    ]
   },
-  "threw": null
- },
- {
-  "key": "#/people/:id",
-  "hash": "#/people/emp-001",
-  "seat": "hr",
-  "rank": 0,
-  "module": "core",
-  "area": "People",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/people/:id/payslip",
-  "hash": "#/people/emp-001/payslip",
-  "seat": "hr",
-  "rank": 0,
-  "module": "core",
-  "area": "People",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/people/appraisal/apr-cyc-2026-q4-emp-007",
-  "hash": "#/people/appraisal/apr-cyc-2026-q4-emp-007",
-  "seat": "hr",
-  "rank": 0,
-  "module": "core",
-  "area": "People",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/people/esign/link",
-  "hash": "#/people/esign/link",
-  "seat": "hr",
-  "rank": 0,
-  "module": "people-esign",
-  "area": "Documents and PRO",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
   "threw": null
  },
  {
@@ -3816,6 +8500,33 @@
   "detail": {
    "buttons": [
     "one-word primary \"Everyone\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/people/growth/appraisals/:id/nine-box",
+  "hash": "#/people/growth/appraisals/cyc-2026-q4/nine-box",
+  "seat": "hr",
+  "rank": 0,
+  "module": "review360",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No placements yet.\""
    ]
   },
   "threw": null
@@ -4367,29 +9078,6 @@
   "threw": null
  },
  {
-  "key": "#/people/papers/expiring",
-  "hash": "#/people/papers/expiring",
-  "seat": "hr",
-  "rank": 0,
-  "module": "nav",
-  "area": "People",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
   "key": "#/people/papers/gov-letters",
   "hash": "#/people/papers/gov-letters",
   "seat": "hr",
@@ -4666,12 +9354,35 @@
   "threw": null
  },
  {
-  "key": "#/people/recruiting/referrals",
-  "hash": "#/people/recruiting/referrals",
+  "key": "#/people/recruiting/pool-match",
+  "hash": "#/people/recruiting/pool-match",
   "seat": "hr",
   "rank": 0,
-  "module": "recruiting",
-  "area": "Hiring",
+  "module": "postings",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/recruiting/postings",
+  "hash": "#/people/recruiting/postings",
+  "seat": "hr",
+  "rank": 0,
+  "module": "postings",
+  "area": "People",
   "checks": {
    "head": true,
    "crumbs": true,
@@ -5017,62 +9728,6 @@
   "threw": null
  },
  {
-  "key": "#/people/team/grades",
-  "hash": "#/people/team/grades",
-  "seat": "hr",
-  "rank": 0,
-  "module": "people-team",
-  "area": "People",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": false,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {
-   "buttons": [
-    "raw button \"Archive clerk\" +21"
-   ]
-  },
-  "threw": null
- },
- {
-  "key": "#/people/team/org",
-  "hash": "#/people/team/org",
-  "seat": "hr",
-  "rank": 0,
-  "module": "people-team",
-  "area": "People",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": false,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {
-   "flat": [
-    "shadow on div \"KNKhalid Al Nuaimi Grade 10B, ExecutiveG\"",
-    "shadow on li \"RFRashid Al Falasi Grade 9B, Head of div\"",
-    "shadow on li \"LKLina Khoury Grade 8B, Senior managerCr\""
-   ]
-  },
-  "threw": null
- },
- {
   "key": "#/people/team/overview",
   "hash": "#/people/team/overview",
   "seat": "hr",
@@ -5142,33 +9797,6 @@
   "threw": null
  },
  {
-  "key": "#/people/verify/check",
-  "hash": "#/people/verify/check",
-  "seat": "hr",
-  "rank": 0,
-  "module": "people-verify",
-  "area": "People",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": false,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {
-   "buttons": [
-    "one-word primary \"Check\""
-   ]
-  },
-  "threw": null
- },
- {
   "key": "#/people/verify/expiry",
   "hash": "#/people/verify/expiry",
   "seat": "hr",
@@ -5235,6 +9863,437 @@
    "sidetab": true
   },
   "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pterms",
+  "hash": "#/pterms",
+  "seat": "hr",
+  "rank": 0,
+  "module": "peopleterms",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No version saved yet: these are the star\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/pterms/categories",
+  "hash": "#/pterms/categories",
+  "seat": "hr",
+  "rank": 0,
+  "module": "peopleterms",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pterms/people",
+  "hash": "#/pterms/people",
+  "seat": "hr",
+  "rank": 0,
+  "module": "peopleterms",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No category yet\"",
+    "\"No category yet\"",
+    "\"No category yet\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/pterms/report",
+  "hash": "#/pterms/report",
+  "seat": "hr",
+  "rank": 0,
+  "module": "peopleterms",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/purchase/bills",
+  "hash": "#/purchase/bills",
+  "seat": "hr",
+  "rank": 0,
+  "module": "purchase",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "empty": [
+    "\"No order has goods waiting for a bill.\"",
+    "\"No supplier's bill has been entered yet.\""
+   ],
+   "buttons": [
+    "one-word primary \"All\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/purchase/commitments",
+  "hash": "#/purchase/commitments",
+  "seat": "hr",
+  "rank": 0,
+  "module": "purchase",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No totals to show for these filters.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/purchase/orders",
+  "hash": "#/purchase/orders",
+  "seat": "hr",
+  "rank": 0,
+  "module": "purchase",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "empty": [
+    "\"No purchase orders yet. Start one here, \""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/purchase/performance",
+  "hash": "#/purchase/performance",
+  "seat": "hr",
+  "rank": 0,
+  "module": "purchase",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "empty": [
+    "\"No supplier has an order yet. Suppliers \""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/purchase/receipts",
+  "hash": "#/purchase/receipts",
+  "seat": "hr",
+  "rank": 0,
+  "module": "purchase",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "empty": [
+    "\"No signed-off or sent order is waiting f\"",
+    "\"No goods have been received yet. Receipt\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/purchase/requisitions",
+  "hash": "#/purchase/requisitions",
+  "seat": "hr",
+  "rank": 0,
+  "module": "purchase",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "empty": [
+    "\"No requisition yet. Raise one to start a\""
+   ],
+   "buttons": [
+    "one-word primary \"All\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/purchase/rfq",
+  "hash": "#/purchase/rfq",
+  "seat": "hr",
+  "rank": 0,
+  "module": "purchase",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "empty": [
+    "\"No request for quotes yet.\""
+   ],
+   "buttons": [
+    "one-word primary \"All\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/purchase/settings",
+  "hash": "#/purchase/settings",
+  "seat": "hr",
+  "rank": 0,
+  "module": "purchase",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
   "threw": null
  },
  {
@@ -5370,6 +10429,37 @@
   "threw": null
  },
  {
+  "key": "#/reports/builder",
+  "hash": "#/reports/builder",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports-builder",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No filters: every row is used.\"",
+    "\"No saved views yet. Save the report you \""
+   ],
+   "buttons": [
+    "raw button \"Move Staff number up\" +11"
+   ]
+  },
+  "threw": null
+ },
+ {
   "key": "#/reports/comp-plan",
   "hash": "#/reports/comp-plan",
   "seat": "hr",
@@ -5386,14 +10476,10 @@
    "flat": true,
    "empty": null,
    "buttons": true,
-   "numerals": false,
+   "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "numerals": [
-    "\"AED 250.00\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5451,6 +10537,29 @@
  {
   "key": "#/reports/departments",
   "hash": "#/reports/departments",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/dews-statement",
+  "hash": "#/reports/dews-statement",
   "seat": "hr",
   "rank": 0,
   "module": "nav",
@@ -5571,6 +10680,34 @@
     "\"Nothing held back\"",
     "\"Nothing held back\"",
     "\"Nothing held back\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/reports/feed",
+  "hash": "#/reports/feed",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports-builder",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No vendor connector is claimed: any tool\"",
+    "\"No token yet. Add one for each client.\""
    ]
   },
   "threw": null
@@ -5914,6 +11051,29 @@
   "threw": null
  },
  {
+  "key": "#/reports/pension-contributions",
+  "hash": "#/reports/pension-contributions",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
   "key": "#/reports/safety-incidents",
   "hash": "#/reports/safety-incidents",
   "seat": "hr",
@@ -5960,6 +11120,48 @@
    "numerals": [
     "\"Rashid Al Falasi, AED 1,180.00\"",
     "\"Aisha Al Marri, AED 425.00\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/reports/statutory",
+  "hash": "#/reports/statutory",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports-builder",
+  "area": "Reports",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "buttons": [
+    "raw button \"Why these rows\""
    ]
   },
   "threw": null
@@ -6084,12 +11286,12 @@
   "threw": null
  },
  {
-  "key": "#/resign",
-  "hash": "#/resign",
+  "key": "#/residency",
+  "hash": "#/residency",
   "seat": "hr",
   "rank": 0,
-  "module": "resign",
-  "area": "Pay",
+  "module": "residency",
+  "area": "Other",
   "checks": {
    "head": true,
    "crumbs": true,
@@ -6098,14 +11300,15 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
-   "buttons": false,
+   "empty": false,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
   "detail": {
-   "buttons": [
-    "one-word primary \"Resign\""
+   "empty": [
+    "\"Nothing here claims any provider's locat\"",
+    "\"No changes yet.\""
    ]
   },
   "threw": null
@@ -6134,6 +11337,350 @@
    "empty": [
     "\"No version saved yet.\"",
     "\"No one is on long leave or back from it.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/runkey",
+  "hash": "#/runkey",
+  "seat": "hr",
+  "rank": 0,
+  "module": "runkey",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No run started from this page yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/sales/aging",
+  "hash": "#/sales/aging",
+  "seat": "hr",
+  "rank": 0,
+  "module": "sales",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/sales/customers",
+  "hash": "#/sales/customers",
+  "seat": "hr",
+  "rank": 0,
+  "module": "sales",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "empty": [
+    "\"No TRN given\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/sales/invoices",
+  "hash": "#/sales/invoices",
+  "seat": "hr",
+  "rank": 0,
+  "module": "sales",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "buttons": [
+    "one-word primary \"All\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/sales/quotes",
+  "hash": "#/sales/quotes",
+  "seat": "hr",
+  "rank": 0,
+  "module": "sales",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/sales/receipts",
+  "hash": "#/sales/receipts",
+  "seat": "hr",
+  "rank": 0,
+  "module": "sales",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/schedule/list",
+  "hash": "#/schedule/list",
+  "seat": "hr",
+  "rank": 0,
+  "module": "schedule",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/schedule/log",
+  "hash": "#/schedule/log",
+  "seat": "hr",
+  "rank": 0,
+  "module": "schedule",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/second-step",
+  "hash": "#/second-step",
+  "seat": "hr",
+  "rank": 0,
+  "module": "second-step",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No code has been asked for yet.\"",
+    "\"Nothing has been changed yet.\""
+   ],
+   "buttons": [
+    "one-word primary \"Save\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/security-review",
+  "hash": "#/security-review",
+  "seat": "hr",
+  "rank": 0,
+  "module": "security-review",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/selpay",
+  "hash": "#/selpay",
+  "seat": "hr",
+  "rank": 0,
+  "module": "selpay",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": false
+  },
+  "detail": {
+   "empty": [
+    "\"No version saved yet: one person sets a \"",
+    "\"No pay is split. Choose a person above t\"",
+    "\"Nothing is carried yet.\""
+   ],
+   "sidetab": [
+    "p \"The file pays only the part now for peop\""
    ]
   },
   "threw": null
@@ -6367,6 +11914,29 @@
   "rank": 0,
   "module": "setup-access",
   "area": "Security",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/connectors",
+  "hash": "#/setup/connectors",
+  "seat": "hr",
+  "rank": 0,
+  "module": "connectors",
+  "area": "Setup",
   "checks": {
    "head": true,
    "crumbs": true,
@@ -7283,12 +12853,12 @@
   "threw": null
  },
  {
-  "key": "#/time-off",
-  "hash": "#/time-off",
+  "key": "#/staffing",
+  "hash": "#/staffing",
   "seat": "hr",
   "rank": 0,
-  "module": "nav",
-  "area": "Time and attendance",
+  "module": "staffing",
+  "area": "Other",
   "checks": {
    "head": true,
    "crumbs": true,
@@ -7296,21 +12866,604 @@
    "primary": true,
    "title": true,
    "rows": true,
-   "flat": false,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No day in October 2026 is below a minimu\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/staffing/setup",
+  "hash": "#/staffing/setup",
+  "seat": "hr",
+  "rank": 0,
+  "module": "staffing",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No minimum yet.\"",
+    "\"Nothing saved yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/stock/by-place",
+  "hash": "#/stock/by-place",
+  "seat": "hr",
+  "rank": 0,
+  "module": "stock",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/stock/counts",
+  "hash": "#/stock/counts",
+  "seat": "hr",
+  "rank": 0,
+  "module": "stock",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "empty": [
+    "\"No counts yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/stock/items",
+  "hash": "#/stock/items",
+  "seat": "hr",
+  "rank": 0,
+  "module": "stock",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/stock/locations",
+  "hash": "#/stock/locations",
+  "seat": "hr",
+  "rank": 0,
+  "module": "stock",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/stock/low",
+  "hash": "#/stock/low",
+  "seat": "hr",
+  "rank": 0,
+  "module": "stock",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "empty": [
+    "\"Nothing is low.\"",
+    "\"No reorder requests.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/stock/movements",
+  "hash": "#/stock/movements",
+  "seat": "hr",
+  "rank": 0,
+  "module": "stock",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "buttons": [
+    "one-word primary \"All\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/stock/receipts",
+  "hash": "#/stock/receipts",
+  "seat": "hr",
+  "rank": 0,
+  "module": "stock",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/stock/reservations",
+  "hash": "#/stock/reservations",
+  "seat": "hr",
+  "rank": 0,
+  "module": "stock",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
    "empty": false,
    "buttons": false,
    "numerals": true,
    "sidetab": true
   },
   "detail": {
-   "flat": [
-    "shadow on ul \"Noora Al Shamsi Grade 3C, OfficerReports\""
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
    ],
    "empty": [
-    "\"No fixed balance. How each day is paid f\""
+    "\"Nothing is held at the moment.\"",
+    "\"No reservations to show here.\""
    ],
    "buttons": [
-    "raw button \"Previous month\" +1"
+    "one-word primary \"Held\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/stock/transfers",
+  "hash": "#/stock/transfers",
+  "seat": "hr",
+  "rank": 0,
+  "module": "stock",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "empty": [
+    "\"No transfers to show.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/stock/valuation",
+  "hash": "#/stock/valuation",
+  "seat": "hr",
+  "rank": 0,
+  "module": "stock",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/stock/variances",
+  "hash": "#/stock/variances",
+  "seat": "hr",
+  "rank": 0,
+  "module": "stock",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/suspension",
+  "hash": "#/suspension",
+  "seat": "hr",
+  "rank": 0,
+  "module": "suspension",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nothing here yet.\"",
+    "\"Nothing here yet.\"",
+    "\"Nothing here yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/suspension/settings",
+  "hash": "#/suspension/settings",
+  "seat": "hr",
+  "rank": 0,
+  "module": "suspension",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/taxreturns/ct",
+  "hash": "#/taxreturns/ct",
+  "seat": "hr",
+  "rank": 0,
+  "module": "taxreturns",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "empty": [
+    "\"No adjustment is entered.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/taxreturns/vat",
+  "hash": "#/taxreturns/vat",
+  "seat": "hr",
+  "rank": 0,
+  "module": "taxreturns",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/tempstaff",
+  "hash": "#/tempstaff",
+  "seat": "hr",
+  "rank": 0,
+  "module": "tempstaff",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No agency is registered yet.\""
    ]
   },
   "threw": null
@@ -7466,29 +13619,6 @@
  {
   "key": "#/time-off/more/cover",
   "hash": "#/time-off/more/cover",
-  "seat": "hr",
-  "rank": 0,
-  "module": "people-exit",
-  "area": "Documents and PRO",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/time-off/more/encash",
-  "hash": "#/time-off/more/encash",
   "seat": "hr",
   "rank": 0,
   "module": "people-exit",
@@ -7966,6 +14096,29 @@
   "threw": null
  },
  {
+  "key": "#/uxpeople",
+  "hash": "#/uxpeople",
+  "seat": "hr",
+  "rank": 0,
+  "module": "uxpeople",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
   "key": "#/warnings",
   "hash": "#/warnings",
   "seat": "hr",
@@ -7993,15 +14146,42 @@
   "threw": null
  },
  {
-  "key": "#/absence/person/:id",
-  "hash": "#/absence/person/emp-017",
-  "seat": "finance_officer",
-  "rank": 2,
-  "module": "absence",
-  "area": "Time and attendance",
+  "key": "#/wfh-agent/people",
+  "hash": "#/wfh-agent/people",
+  "seat": "hr",
+  "rank": 0,
+  "module": "wfhagent",
+  "area": "Other",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No one has decided yet. Each person agre\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/workflow",
+  "hash": "#/workflow",
+  "seat": "hr",
+  "rank": 0,
+  "module": "workflow",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -8012,20 +14192,97 @@
    "numerals": true,
    "sidetab": true
   },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/:id/ninebox/:id",
+  "hash": "#/review360/ninebox/cyc-2026-q4",
+  "seat": "branch_manager",
+  "rank": 9,
+  "module": "review360",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
   "detail": {
-   "crumbs": [
-    "no breadcrumb links"
+   "empty": [
+    "\"No placements yet.\""
    ]
   },
   "threw": null
  },
  {
-  "key": "#/fleet/mine",
-  "hash": "#/fleet/mine",
-  "seat": "finance_officer",
-  "rank": 2,
-  "module": "fleet",
-  "area": "Assets and IT",
+  "key": "#/me/cover",
+  "hash": "#/me/cover",
+  "seat": "branch_manager",
+  "rank": 9,
+  "module": "nav",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No cover set\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/team-reviews",
+  "hash": "#/me/team-reviews",
+  "seat": "branch_manager",
+  "rank": 9,
+  "module": "nav",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No one in your team is on probation.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/devices",
+  "hash": "#/devices",
+  "seat": "it",
+  "rank": 11,
+  "module": "devices",
+  "area": "Other",
   "checks": {
    "head": true,
    "crumbs": true,
@@ -8043,12 +14300,12 @@
   "threw": null
  },
  {
-  "key": "#/me/access-request",
-  "hash": "#/me/access-request",
-  "seat": "finance_officer",
-  "rank": 2,
-  "module": "people-requests",
-  "area": "Operations",
+  "key": "#/devices/match",
+  "hash": "#/devices/match",
+  "seat": "it",
+  "rank": 11,
+  "module": "devices",
+  "area": "Other",
   "checks": {
    "head": true,
    "crumbs": true,
@@ -8057,44 +14314,27 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
+   "empty": false,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/me/appraisal",
-  "hash": "#/me/appraisal",
-  "seat": "finance_officer",
-  "rank": 2,
-  "module": "people-appraisal",
-  "area": "Performance",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
+  "detail": {
+   "empty": [
+    "\"No punch is waiting. Import punches or r\"",
+    "\"No unmatched punch.\"",
+    "\"Nothing decided yet.\""
+   ]
   },
-  "detail": {},
   "threw": null
  },
  {
-  "key": "#/me/attendance",
-  "hash": "#/me/attendance",
-  "seat": "finance_officer",
-  "rank": 2,
-  "module": "clock",
-  "area": "Time and attendance",
+  "key": "#/monitor",
+  "hash": "#/monitor",
+  "seat": "it",
+  "rank": 11,
+  "module": "monitor",
+  "area": "Other",
   "checks": {
    "head": true,
    "crumbs": true,
@@ -8110,18 +14350,18 @@
   },
   "detail": {
    "buttons": [
-    "raw button \"1 October: Present\" +30"
+    "one-word primary \"Errors\""
    ]
   },
   "threw": null
  },
  {
-  "key": "#/me/calendar",
-  "hash": "#/me/calendar",
-  "seat": "finance_officer",
-  "rank": 2,
-  "module": "people-requests",
-  "area": "Operations",
+  "key": "#/monitor/rules",
+  "hash": "#/monitor/rules",
+  "seat": "it",
+  "rank": 11,
+  "module": "monitor",
+  "area": "Other",
   "checks": {
    "head": true,
    "crumbs": true,
@@ -8139,12 +14379,12 @@
   "threw": null
  },
  {
-  "key": "#/me/change-details",
-  "hash": "#/me/change-details",
-  "seat": "finance_officer",
-  "rank": 2,
-  "module": "people-requests",
-  "area": "Operations",
+  "key": "#/monitor/uptime",
+  "hash": "#/monitor/uptime",
+  "seat": "it",
+  "rank": 11,
+  "module": "monitor",
+  "area": "Other",
   "checks": {
    "head": true,
    "crumbs": true,
@@ -8154,333 +14394,13 @@
    "rows": true,
    "flat": true,
    "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/me/clock",
-  "hash": "#/me/clock",
-  "seat": "finance_officer",
-  "rank": 2,
-  "module": "clock",
-  "area": "Time and attendance",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": false,
-   "buttons": true,
+   "buttons": false,
    "numerals": true,
    "sidetab": true
   },
   "detail": {
-   "empty": [
-    "\"You have not logged attendance today.\""
-   ]
-  },
-  "threw": null
- },
- {
-  "key": "#/me/documents",
-  "hash": "#/me/documents",
-  "seat": "finance_officer",
-  "rank": 2,
-  "module": "me",
-  "area": "Me",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/me/expenses",
-  "hash": "#/me/expenses",
-  "seat": "finance_officer",
-  "rank": 2,
-  "module": "nav",
-  "area": "Me",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": true,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/me/hr-requests",
-  "hash": "#/me/hr-requests",
-  "seat": "finance_officer",
-  "rank": 2,
-  "module": "people-requests",
-  "area": "Operations",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/me/kpis",
-  "hash": "#/me/kpis",
-  "seat": "finance_officer",
-  "rank": 2,
-  "module": "nav",
-  "area": "Me",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/me/leave",
-  "hash": "#/me/leave",
-  "seat": "finance_officer",
-  "rank": 2,
-  "module": "me",
-  "area": "Me",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": false,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {
-   "empty": [
-    "\"No requests yet. Leave you ask for shows\""
-   ]
-  },
-  "threw": null
- },
- {
-  "key": "#/me/payslips",
-  "hash": "#/me/payslips",
-  "seat": "finance_officer",
-  "rank": 2,
-  "module": "me",
-  "area": "Me",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/me/profile",
-  "hash": "#/me/profile",
-  "seat": "finance_officer",
-  "rank": 2,
-  "module": "me",
-  "area": "Me",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/me/report-incident",
-  "hash": "#/me/report-incident",
-  "seat": "finance_officer",
-  "rank": 2,
-  "module": "time-finish",
-  "area": "Time and attendance",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": true,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/me/requests",
-  "hash": "#/me/requests",
-  "seat": "finance_officer",
-  "rank": 2,
-  "module": "me",
-  "area": "Me",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": false,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {
-   "flat": [
-    "shadow on li \"Annual leave22 Sep – 26 Sep · 5 working \""
-   ]
-  },
-  "threw": null
- },
- {
-  "key": "#/me/sign",
-  "hash": "#/me/sign",
-  "seat": "finance_officer",
-  "rank": 2,
-  "module": "people-esign",
-  "area": "Documents and PRO",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {},
-  "threw": null
- },
- {
-  "key": "#/people/team/org/:id",
-  "hash": "#/people/team/org/emp-017",
-  "seat": "finance_officer",
-  "rank": 2,
-  "module": "people-team",
-  "area": "People",
-  "checks": {
-   "head": true,
-   "crumbs": false,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": false,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ],
-   "flat": [
-    "shadow on div \"KNKhalid Al Nuaimi Grade 10B, ExecutiveG\"",
-    "shadow on li \"RFRashid Al Falasi Grade 9B, Head of div\"",
-    "shadow on li \"LKLina Khoury Grade 8B, Senior managerCr\""
-   ]
-  },
-  "threw": null
- },
- {
-  "key": "#/warnings/person/:id",
-  "hash": "#/warnings/person/emp-017",
-  "seat": "finance_officer",
-  "rank": 2,
-  "module": "warnings",
-  "area": "People",
-  "checks": {
-   "head": true,
-   "crumbs": false,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": null,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
+   "buttons": [
+    "one-word primary \"Uptime\""
    ]
   },
   "threw": null
@@ -8556,60 +14476,6 @@
    "sidetab": true
   },
   "detail": {},
-  "threw": null
- },
- {
-  "key": "#/me/cover",
-  "hash": "#/me/cover",
-  "seat": "branch_manager",
-  "rank": 9,
-  "module": "nav",
-  "area": "Me",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": false,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {
-   "empty": [
-    "\"No cover set\""
-   ]
-  },
-  "threw": null
- },
- {
-  "key": "#/me/team-reviews",
-  "hash": "#/me/team-reviews",
-  "seat": "branch_manager",
-  "rank": 9,
-  "module": "nav",
-  "area": "Me",
-  "checks": {
-   "head": true,
-   "crumbs": true,
-   "state": true,
-   "primary": true,
-   "title": true,
-   "rows": true,
-   "flat": true,
-   "empty": false,
-   "buttons": true,
-   "numerals": true,
-   "sidetab": true
-  },
-  "detail": {
-   "empty": [
-    "\"No one in your team is on probation.\""
-   ]
-  },
   "threw": null
  }
 ]

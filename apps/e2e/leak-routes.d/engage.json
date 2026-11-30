@@ -1,0 +1,85 @@
+{
+ "hr": [
+  "#/engage/surveys",
+  "#/engage/builder",
+  "#/engage/wall",
+  "#/engage/mine",
+  "#/engage/give"
+ ],
+ "gm": [
+  "#/engage/surveys",
+  "#/engage/wall",
+  "#/engage/mine",
+  "#/engage/give"
+ ],
+ "manager": [
+  "#/engage/wall",
+  "#/engage/mine",
+  "#/engage/give"
+ ],
+ "employee": [
+  "#/engage/wall",
+  "#/engage/mine",
+  "#/engage/give"
+ ],
+ "it": [
+  "#/engage/wall",
+  "#/engage/mine",
+  "#/engage/give"
+ ],
+ "finance_officer": [
+  "#/engage/wall",
+  "#/engage/mine",
+  "#/engage/give"
+ ],
+ "accountant": [
+  "#/engage/wall",
+  "#/engage/mine",
+  "#/engage/give"
+ ],
+ "pro_coordinator": [
+  "#/engage/wall",
+  "#/engage/mine",
+  "#/engage/give"
+ ],
+ "office_admin": [
+  "#/engage/wall",
+  "#/engage/mine",
+  "#/engage/give"
+ ],
+ "compliance_officer": [
+  "#/engage/wall",
+  "#/engage/mine",
+  "#/engage/give"
+ ],
+ "fleet_manager": [
+  "#/engage/wall",
+  "#/engage/mine",
+  "#/engage/give"
+ ],
+ "recruiter": [
+  "#/engage/wall",
+  "#/engage/mine",
+  "#/engage/give"
+ ],
+ "branch_manager": [
+  "#/engage/wall",
+  "#/engage/mine",
+  "#/engage/give"
+ ],
+ "auditor_readonly": [
+  "#/engage/wall",
+  "#/engage/mine",
+  "#/engage/give"
+ ],
+ "sales_manager": [
+  "#/engage/wall",
+  "#/engage/mine",
+  "#/engage/give"
+ ],
+ "sales_rep": [
+  "#/engage/wall",
+  "#/engage/mine",
+  "#/engage/give"
+ ]
+}

@@ -44,6 +44,43 @@ export const payfx = {
   bonusSignOff: "Sign off",
   bonusDecline: "Decline",
   bonusWaitingFor: "Waiting for {name}",
+  noticeHeld: "Held salary",
+  noticeFine: "Traffic fine",
+  noticeBonus: "Bonus run",
+  noticeCommission: "Commission",
+  noticeTask: "{what}: {name}",
+  noticeNote: "{what} for {name}: a note is waiting for you",
+  noticeSend: "Tell someone",
+  noticeTitle: "Tell someone about this",
+  noticeTo: "Send to",
+  noticeChoose: "Choose a person",
+  noticeNoteLabel: "Note",
+  noticeNoteHelp: "Say what you need from them. It goes in their bell " +
+    "and To-do with this pay line.",
+  noticeSubmit: "Send",
+  noticeNeedPerson: "Choose who to send this to.",
+  noticeNeedNote: "Write a note.",
+  noticeSent: "Sent to {name}. It is in their bell and To-do.",
+  noticeUndo: "Take back",
+  noticeListTitle: "Pay lines sent to people",
+  noticeListNone: "Nothing sent yet. Choose Tell someone on a held " +
+    "salary, a fine, a bonus run or a commission statement.",
+  noticeFrom: "From {name}, {date}",
+  noticeOpen: "Open",
+  gmTitle: "For the General manager",
+  gmLede: "Pay requests and pay lines that wait for the General manager: " +
+    "requests to sign off, bonus runs, and notes sent from the pay desk.",
+  gmRequests: "Waiting for a decision",
+  gmRequestsNone: "No pay request waits for a decision.",
+  gmNotices: "Notes sent to the General manager",
+  gmNoticesNone: "No note has been sent.",
+  gmNavTitle: "General manager list",
+  settleHold: "Pay on hold",
+  settleHoldNote: "{reason}. Held by {who}, {date}. Nothing is paid " +
+    "until the hold is released.",
+  settleFxHead: "Claims, loans and fines",
+  settleFxNet: "Settlement after claims, loans and fines",
+  settleFxOwed: "Still owed beyond the settlement, not recovered here:",
 } satisfies EnNamespace;
 
 declare module "../types" {

@@ -3,7 +3,8 @@
     "report-builder", "exppolicy", "airticket", "cost-wp12", "pdf",
     "checks-wp", "ux-pay-items", "pay-elements", "payroll-depth-b",
     "entities-fx", "mid-month-change", "deduction-basis", "repeat-safe-run",
-    "server-parity", "selective-payments"
+    "server-parity", "selective-payments", "setup-wps-route",
+    "leaver-pay-depth", "recon-payables", "pay-corrections"
   ],
   "intel": ["pension-dews", "pension-gcc", "pay-benchmarks"]
 }

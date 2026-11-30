@@ -1,0 +1,50 @@
+{
+ "hr": [
+  "#/meetings"
+ ],
+ "gm": [
+  "#/meetings"
+ ],
+ "manager": [
+  "#/meetings"
+ ],
+ "employee": [
+  "#/meetings"
+ ],
+ "it": [
+  "#/meetings"
+ ],
+ "finance_officer": [
+  "#/meetings"
+ ],
+ "accountant": [
+  "#/meetings"
+ ],
+ "pro_coordinator": [
+  "#/meetings"
+ ],
+ "office_admin": [
+  "#/meetings"
+ ],
+ "compliance_officer": [
+  "#/meetings"
+ ],
+ "fleet_manager": [
+  "#/meetings"
+ ],
+ "recruiter": [
+  "#/meetings"
+ ],
+ "branch_manager": [
+  "#/meetings"
+ ],
+ "auditor_readonly": [
+  "#/meetings"
+ ],
+ "sales_manager": [
+  "#/meetings"
+ ],
+ "sales_rep": [
+  "#/meetings"
+ ]
+}

@@ -37,7 +37,7 @@ const swap = { id: id(6), requesterEmployeeId: TIME_IDS.employee,
 const correction = { id: id(8), employeeId: TIME_IDS.employee,
   attendanceId: null, date: "2026-03-02",
   clockIn: "2026-03-02T05:00:00.000Z", clockOut: "2026-03-02T13:00:00.000Z",
-  reason: "Forgot to clock in", status: "pending",
+  reason: "Forgot to log arrival", status: "pending",
   requestedBy: id(9), decidedBy: null, decidedAt: null, decisionNote: null };
 
 const summary = { id: id(10), employeeId: TIME_IDS.employee, year: 2026,
@@ -80,7 +80,7 @@ const ROSTER_EXAMPLES = {
   DepartmentStaffing: { departmentId: id(14), minOnDuty: 2 },
   AttendanceFlagList: { items: [{ employeeId: TIME_IDS.employee,
     code: "LATE_ARRIVAL", dates: ["2026-03-02"],
-    explanation: "Clocked in after the shift start plus grace.",
+    explanation: "Arrival logged after the shift start plus grace.",
     inputs: { lateMinutes: "6", graceMinutes: "5" }, basis: "record",
     rule: null, consequence: "none" }] },
   WfhActivityResult: { accepted: 10, duplicates: 0 },

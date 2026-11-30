@@ -5,6 +5,10 @@
  */
 import {
   type EmployeeView,
+  type PayCorrection,
+  type PayCorrectionCreate,
+  type PayCorrectionEffect,
+  type PayCorrectionLine,
   type PayRun,
   type PayRunCreate,
   type PayRunEntry,
@@ -15,7 +19,7 @@ import {
   type Settlement,
   type SifFile,
 } from "@payroll/contract";
-import { parseAed, type Fils } from "@payroll/engine";
+import { fils, parseAed, type Fils } from "@payroll/engine";
 
 /** CRM and sales (LEDGER 24dk): the shapes and the four templates as
  * data, shared by the demo store, the engine and the API. */
@@ -44,6 +48,7 @@ export type {
 
 export {
   ApiErrorBody,
+  BLOCKED_REASON_CODES,
   ERROR_CODES,
   ERROR_STATUS,
   EXAMPLE_IDS,
@@ -94,6 +99,16 @@ export type {
   User,
   WorkerClass,
   WpsRouteUpdate,
+} from "@payroll/contract";
+export type {
+  ChainWho,
+  PayCorrection as WirePayCorrection,
+  PayCorrectionCreate as WirePayCorrectionCreate,
+  PayCorrectionDirection,
+  PayCorrectionEffect as WirePayCorrectionEffect,
+  PayCorrectionKind,
+  PayCorrectionLine as WirePayCorrectionLine,
+  PayCorrectionStatus,
 } from "@payroll/contract";
 /** Wire shapes, for adapters that hold validated bodies. */
 export type {
@@ -148,6 +163,9 @@ export function fromWireMoney(m: string): Fils {
   }
   return parseAed(m);
 }
+
+/** A bigint of fils to wire money (the mock handlers' helper). */
+export const bigToWire = (n: bigint): string => toWireMoney(fils(n));
 
 /** Fils to wire money, two decimals; negative throws. */
 export function toWireMoney(f: Fils): string {
@@ -267,3 +285,27 @@ function fromWireEntry(e: PayRunEntry): AppPayRunEntry {
 export function fromWirePayRunCreate(w: PayRunCreate): AppPayRunCreate {
   return { period: w.period, entries: w.entries.map(fromWireEntry) };
 }
+
+export type AppPayCorrectionLine = Money<PayCorrectionLine, "amount">;
+export type AppPayCorrectionEffect = Money<PayCorrectionEffect, "amount">;
+export type AppPayCorrection = Omit<Money<PayCorrection,
+  "totalOwedToPeople" | "totalOwedBack">, "lines" | "effects"> & {
+  lines: AppPayCorrectionLine[];
+  effects: AppPayCorrectionEffect[];
+};
+export type AppPayCorrectionCreate = {
+  reason: string;
+  lines: (Omit<NonNullable<PayCorrectionCreate["lines"]>[number],
+    "amount"> & { amount: Fils })[];
+};
+
+export const fromWirePayCorrection = (w: PayCorrection): AppPayCorrection =>
+  ({ ...w, totalOwedToPeople: from(w.totalOwedToPeople),
+    totalOwedBack: from(w.totalOwedBack),
+    lines: w.lines.map((l) => ({ ...l, amount: from(l.amount) })),
+    effects: w.effects.map((e) => ({ ...e, amount: from(e.amount) })) });
+
+export const toWirePayCorrectionCreate =
+  (a: AppPayCorrectionCreate): PayCorrectionCreate =>
+    ({ reason: a.reason,
+      lines: a.lines.map((l) => ({ ...l, amount: to(l.amount) })) });

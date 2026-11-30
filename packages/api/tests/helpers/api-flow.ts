@@ -8,10 +8,14 @@ import { channelFlow } from "./api-flow-channels";
 import { crmFlow } from "./conformance-crm";
 import { setCrmModule } from "./crm-world";
 import { documentFlow } from "./api-flow-documents";
+import { fileLifeFlow } from "./api-flow-file-life";
 import { expenseReports, expensesFlow } from "./conformance-expenses";
 import { hrFlow } from "./conformance-hr";
 import { messagingFlow } from "./conformance-messaging";
 import { monitorFlow } from "./conformance-monitor";
+import { biFlow } from "./conformance-bi";
+import { proFlow } from "./conformance-pro";
+import { warningsFlow } from "./conformance-warnings";
 import { recoveryFlow } from "./conformance-recovery";
 import { tenantFlow } from "./conformance-tenant";
 import { purchaseFlow } from "./conformance-purchase";
@@ -113,10 +117,14 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
   await channelFlow(ctx, hit, { owner, owner2, emp: e.body.token,
     empId: emp, company: c });
   await timeFlow({ hit, owner, emp: e.body.token, c, empId: emp });
+  await warningsFlow(ctx, hit, { owner, emp: e.body.token, c,
+    empId: emp });
   await hrFlow(hit, { owner, ownerId: su.body.user.id, owner2,
     emp: e.body.token, empUserId: e.body.user.id, employeeId: emp, c });
   await recoveryFlow(ctx, hit, owner, c);
   await monitorFlow(ctx, hit, { owner, c });
+  await proFlow(hit, { owner, c });
+  await biFlow(hit, { owner, c });
   await setCrmModule(ctx, c, su.body.user.id, true);
   await crmFlow(hit, owner, owner2, o2.body.user.id, c);
   await messagingFlow(ctx, hit, { owner, c });
@@ -133,6 +141,10 @@ async function chainFlow(hit: Hitter, owner: string, owner2: string,
   await hit("getPayRunChain", owner, c);
   await hit("putPayRunChain", owner, c, {}, { steps: [
     { who: "hr", mfaStepUp: false }, { who: "owner", mfaStepUp: true }] });
+  await hit("putPayGroupChain", owner, c, { group: "ops" }, { steps: [
+    { who: "hr", mfaStepUp: false }, { who: "owner", mfaStepUp: true }] });
+  await hit("getPayGroupChain", owner, c, { group: "ops" });
+  await hit("listPayGroupChains", owner, c);
   const run = await hit("createPayRun", owner, c, {},
     { period: { year: 2025, month: 10 }, entries: [],
       allowEarlierPeriod: true },
@@ -206,6 +218,41 @@ async function correctionFlow(ctx: Ctx, hit: Hitter, o: { owner: string;
   const again = await hit("requestAccountCorrection", o.owner, o.c, { id });
   await hit("signOffAccountCorrection", o.owner2, o.c,
     { id: again.body.id });
+  const pc = { reason: "Conformance", lines: [{ employeeId: o.emp,
+    kind: "other", direction: "owed-back", amount: "1.00" }] };
+  const c1 = await hit("createPayCorrection", o.owner, o.c, { id }, pc);
+  await hit("listPayCorrections", o.owner, o.c, { id });
+  await hit("getPayCorrection", o.owner, o.c, { id: c1.body.id });
+  await hit("putPayLeaverSettings", o.owner, o.c, {},
+    { settlementInFile: false });
+  await hit("putOtherPaymentChain", o.owner, o.c, {}, { steps: [
+    { who: "hr", mfaStepUp: false }, { who: "owner", mfaStepUp: true }] });
+  await hit("getOtherPaymentChain", o.owner, o.c);
+  const op = { type: "bonus", employeeId: o.emp, amount: "10.00",
+    reason: "Conformance bonus" };
+  const p1 = await hit("createOtherPayment", o.owner, o.c, {}, op);
+  await hit("listOtherPayments", o.owner, o.c);
+  await hit("getOtherPayment", o.owner, o.c, { id: p1.body.id });
+  await hit("signOffOtherPayment", o.owner2, o.c, { id: p1.body.id });
+  await hit("recordOtherPayment", o.owner, o.c, { id: p1.body.id },
+    { reference: "CONF-1" });
+  await hit("downloadOtherPaymentFile", o.owner, o.c, { id: p1.body.id });
+  await hit("attachOtherPaymentStatementLine", o.owner, o.c,
+    { id: p1.body.id }, { reference: "CONF-1", date: "2026-03-12",
+      amount: "10.00" });
+  const p2 = await hit("createOtherPayment", o.owner, o.c, {}, op);
+  await hit("declineOtherPayment", o.owner2, o.c, { id: p2.body.id },
+    { reason: "Conformance decline" });
+  const p3 = await hit("createOtherPayment", o.owner, o.c, {}, op);
+  await hit("voidOtherPayment", o.owner, o.c, { id: p3.body.id });
+  await hit("getPayLeaverSettings", o.owner, o.c);
+  await hit("listPayLoanBalances", o.owner, o.c);
+  await hit("getPayRunLeaverSettlements", o.owner, o.c, { id });
+  await hit("voidPayCorrection", o.owner, o.c, { id: c1.body.id });
+  const c2 = await hit("createPayCorrection", o.owner, o.c, { id }, pc);
+  await hit("declinePayCorrection", o.owner2, o.c, { id: c2.body.id });
+  const c3 = await hit("createPayCorrection", o.owner, o.c, { id }, pc);
+  await hit("signOffPayCorrection", o.owner2, o.c, { id: c3.body.id });
 }
 
 async function people(hit: Hitter, t: string, c: string) {
@@ -296,5 +343,6 @@ async function payroll(hit: Hitter, owner: string, owner2: string,
   await hit("putPaymentChannel", owner, c, {}, { id: "sandbox" });
   await hit("submitPayment", owner, c, { id }, {});
   await hit("getPayment", owner, c, { id });
+  await fileLifeFlow(hit, owner, owner2, c, id);
   return id;
 }

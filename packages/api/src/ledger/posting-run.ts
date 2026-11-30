@@ -11,6 +11,7 @@ import type { Db } from "../db/db";
 import { place, postSystemJournal, reverseSystemJournal }
   from "./entry";
 import { buildGlBatch } from "./gl-batch";
+import { postClaimVoid } from "./expense-void";
 import type { Stamp } from "./grants";
 import { lockHead } from "./journal-post";
 import { inputOf, openPayload, type EventPayload } from "./outbox";
@@ -96,6 +97,8 @@ async function raise(tx: Db, p: Principal, s: Stamp, e: EventRow,
 }
 
 const BILL_KINDS = ["bill", "bill-credit-note"];
+/** Claim events also keep off the pay-confidential accounts (24bn). */
+const CLAIM_KINDS = ["expense-claim", "expense-paid"];
 
 const MEMO: Partial<Record<PostingEventType, string>> = {
   "pay-run": "Pay run", "final-settlement": "Final settlement",
@@ -106,8 +109,13 @@ const MEMO: Partial<Record<PostingEventType, string>> = {
   "payroll-accrual": "Payroll accrual",
   "prepayment-release": "Prepaid release",
   "expense-accrual": "Expense accrual",
+  "expense-claim": "Expense claim", "expense-claim-void":
+    "Expense claim voided", "expense-paid": "Expense claims repaid",
   "salary-file-release": "Pay file released",
-  "statement-match": "Pay file matched to the statement" };
+  "statement-match": "Pay file matched to the statement",
+  "other-payment": "Other payment (not a payroll)",
+  "other-payment-release": "Other payment released (not a payroll)",
+  "staff-origination": "Staff loan, advance or charge" };
 
 const memoOf = (e: EventRow) => `${MEMO[e.event] ?? e.event} ${
   e.entry_date.slice(0, 7)}`;
@@ -150,7 +158,7 @@ async function check(tx: Db, p: Principal, s: Stamp, key: CompanyKey,
     r.lines.some((l) => l.taxCode === "UND")) {
     return { code: "TAX_NOT_DECIDED", detail: "UND" };
   }
-  if (BILL_KINDS.includes(e.event)) {
+  if (BILL_KINDS.includes(e.event) || CLAIM_KINDS.includes(e.event)) {
     const pay = r.lines.map((l) => l.accountCode).filter((c) =>
       accounts.get(c)?.class === "pay-confidential");
     if (pay.length > 0) {
@@ -261,6 +269,16 @@ export async function runPosting(tx: Db, key: CompanyKey, s: Stamp,
   const out: PostingRunResult = { posted: 0, reposted: 0, exceptions: [] };
   for (const e of await pending(tx, companyId, entityId)) {
     const prior = await previous(tx, companyId, e);
+    if (e.event === "expense-claim-void") {
+      const v = await postClaimVoid(tx, p, s, e, prior);
+      if (v !== null) {
+        await raise(tx, p, s, e, v.code, v.detail, out.exceptions);
+        continue;
+      }
+      out.posted += 1;
+      out.reposted += 1;
+      continue;
+    }
     const ok = await check(tx, p, s, key, e, prior);
     if ("code" in ok) {
       await raise(tx, p, s, e, ok.code, ok.detail, out.exceptions);

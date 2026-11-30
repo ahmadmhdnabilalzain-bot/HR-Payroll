@@ -92,6 +92,7 @@ export const parttime = {
   colMonths: "Months",
   colFlags: "Check",
   colCounts: "Counted in service",
+  flagNoPack: "Not checked: no rule pack for dates before 2022-02-02",
   flagSecond: "Second probation, same employer",
   flagOver: "Over six months",
   flagNone: "No flag",

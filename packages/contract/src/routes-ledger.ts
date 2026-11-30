@@ -23,6 +23,7 @@ import {
   RuleVersionParams,
 } from "./ledger-posting";
 import { IdParams, NoContent } from "./primitives";
+import { LEDGER_EXPENSE_ROUTES } from "./routes-ledger-expense";
 import { LEDGER_REPORT_ROUTES } from "./routes-ledger-reports";
 import { ALL_ROLES, ten, type RouteDef } from "./route-def";
 
@@ -84,4 +85,5 @@ export const LEDGER_ROUTES: readonly RouteDef[] = [
     params: RuleVersionParams, query: EntityQuery, response: NoContent,
     status: 204, mfa: true, recentMfa: true }),
   ...LEDGER_REPORT_ROUTES,
+  ...LEDGER_EXPENSE_ROUTES,
 ];

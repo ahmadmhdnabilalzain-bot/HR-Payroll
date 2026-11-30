@@ -8,7 +8,7 @@ is built yet (MASTER-FEATURES ATT-019: committed for handover).
 
 The owner's ruling (LEDGER 2026-11-25, 24h, 24r) is part of the
 protocol, not a setting: active time only (and, if the company turns it
-on, app categories), only while the person is clocked in for remote
+on, app categories), only while the person is logged as working for remote
 work, only after they agree, always with an indicator on screen.
 
 ## 1. Never captured (no switch anywhere)

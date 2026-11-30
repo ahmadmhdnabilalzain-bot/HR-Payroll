@@ -28,9 +28,18 @@ import {
   listPayDeductions,
   putPayTerms,
 } from "../payroll/pay-records";
+import { getPayRunLeaverSettlements } from "../payroll/leaver-run";
+import { getPayLeaverSettings, putPayLeaverSettings }
+  from "../payroll/leaver-settings";
+import { listPayLoanBalances } from "../payroll/loan-balances";
 import { getPayRunChain, putPayRunChain, signOffPayRun } from
   "../payroll/chain";
 import { withApprovalChain } from "../payroll/chain-store";
+import {
+  getPayGroupChain,
+  listPayGroupChains,
+  putPayGroupChain,
+} from "../payroll/chain-groups";
 import { getPayrollPolicy, putPayrollPolicy } from "../payroll/policy-store";
 import { myPayslips, payslipFor, payslipsOfRun } from "../payroll/payslips";
 import { wpsRouteOf } from "../tenant/wps-route";
@@ -62,6 +71,9 @@ export function registerPayRunRoutes(app: App, deps: AppDeps): void {
   register(app, deps, "getPayRunChain", getPayRunChain);
   register(app, deps, "putPayRunChain", putPayRunChain);
   register(app, deps, "signOffPayRun", signOffPayRun);
+  register(app, deps, "listPayGroupChains", listPayGroupChains);
+  register(app, deps, "getPayGroupChain", getPayGroupChain);
+  register(app, deps, "putPayGroupChain", putPayGroupChain);
   register(app, deps, "requestAccountCorrection", requestAccountCorrection);
   register(app, deps, "listAccountCorrections", listAccountCorrections);
   register(app, deps, "signOffAccountCorrection", signOffAccountCorrection);
@@ -75,6 +87,11 @@ export function registerPayRunRoutes(app: App, deps: AppDeps): void {
   register(app, deps, "listPayDeductions", listPayDeductions);
   register(app, deps, "createPayDeduction", createPayDeduction);
   register(app, deps, "cancelPayDeduction", cancelPayDeduction);
+  register(app, deps, "getPayLeaverSettings", getPayLeaverSettings);
+  register(app, deps, "putPayLeaverSettings", putPayLeaverSettings);
+  register(app, deps, "listPayLoanBalances", listPayLoanBalances);
+  register(app, deps, "getPayRunLeaverSettlements",
+    getPayRunLeaverSettlements);
   register(app, deps, "listMyPayslips", async (ctx) => ({
     items: await myPayslips(ctx.tx, ctx.deps, ctx.tenant!) }));
   register(app, deps, "getPayslip", (ctx: IdCtx) =>

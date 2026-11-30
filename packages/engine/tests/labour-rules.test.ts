@@ -393,8 +393,50 @@ describe("candidate data retention (item 10)", () => {
   });
   it("employee files: at least two years after service ends", () => {
     const r = employeeFileKeepUntil("2026-11-30").value;
+    if (r.computed === false) throw new Error("expected a date");
     expect(r.keepUntilAtLeast).toBe("2028-11-30");
     expect(r.minYears).toBe(2);
+  });
+});
+
+describe("notice with zero days", () => {
+  it("the last working date never precedes the start", () => {
+    const r = noticeStartWithLeave({ noticeGivenDate: "2026-12-01",
+      noticeDays: 0, scheduledReturnDate: "2026-12-10",
+      agreedStartDate: null }).value;
+    expect(r.noticeStartDate).toBe("2026-12-11");
+    expect(r.lastWorkingDate).toBe("2026-12-11");
+    const n = noticeStartWithLeave({ noticeGivenDate: "2026-12-01",
+      noticeDays: 30, scheduledReturnDate: null,
+      agreedStartDate: null }).value;
+    expect(n.lastWorkingDate).toBe("2026-12-31");
+  });
+});
+
+describe("dates before the first pack are not computed", () => {
+  const REASON = "no rule pack for dates before 2022-02-02";
+  it("probation once: no flag, a reason, no throw", () => {
+    const r = checkProbationOnce({ priorProbations: [],
+      proposedStartDate: "2021-06-01", proposedMonths: 7 }).value;
+    expect(r.computed).toBe(false);
+    expect(r.reason).toBe(REASON);
+    expect(r.flags).toEqual([]);
+    expect(checkProbationOnce({ priorProbations: [],
+      proposedStartDate: "2022-02-02", proposedMonths: 3 }).value.computed)
+      .toBe(true);
+  });
+  it("ILOE window, retention and the employee file", () => {
+    expect(iloeSubscribeBy("2021-06-01").value)
+      .toEqual({ computed: false, reason: REASON });
+    expect(retentionDue("2021-06-01", 6).value)
+      .toEqual({ computed: false, reason: REASON });
+    expect(retentionDue("2021-06-01", null).value)
+      .toEqual({ computed: false, reason: REASON });
+    expect(employeeFileKeepUntil("2021-06-01").value)
+      .toEqual({ computed: false, reason: REASON });
+  });
+  it("a bad date still throws its own error", () => {
+    expect(codeOf(() => retentionDue("2021-13-01", 6))).toBe("INVALID_DATE");
   });
 });
 

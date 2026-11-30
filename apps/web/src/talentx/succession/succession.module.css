@@ -1,0 +1,39 @@
+/* Succession: ink, paper and grey only. */
+.page { display: grid; gap: var(--space-5); }
+.section { display: grid; gap: var(--space-3); }
+.h2 { margin: 0; font-size: var(--text-lg); font-weight: 600; }
+.muted { margin: 0; color: var(--color-text-muted);
+  font-size: var(--text-sm); }
+.list { display: grid; gap: var(--space-3); margin: 0; padding: 0;
+  list-style: none; }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-3);
+  align-items: center; justify-content: space-between;
+  padding: var(--space-4); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); }
+.text { display: grid; gap: var(--space-1); min-inline-size: 0;
+  max-inline-size: 60ch; }
+.head { font-size: var(--text-md); font-weight: 600; }
+.link { min-block-size: 44px; display: inline-flex; align-items: center;
+  color: var(--color-text); font-size: var(--text-md); }
+.pill { display: inline-flex; align-items: center; min-block-size: 24px;
+  padding: 0 var(--space-3); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); font-size: var(--text-sm);
+  font-weight: 600; }
+.gap { border-style: dashed; border-width: 2px; }
+.thin { border-style: dashed; }
+.strong { background: var(--color-surface-2); }
+.form { display: grid; gap: var(--space-3); max-inline-size: 520px;
+  padding: var(--space-4); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); }
+.inline { display: flex; flex-wrap: wrap; gap: var(--space-3);
+  align-items: flex-end; }
+.field { display: grid; gap: var(--space-1); font-size: var(--text-sm); }
+.field input, .field select { min-block-size: 44px;
+  padding: 0 var(--space-3); font-size: var(--text-md);
+  color: var(--color-text); background: var(--color-surface);
+  border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3);
+  align-items: center; }
+.drawerList { margin: 0; padding-inline-start: var(--space-5);
+  display: grid; gap: var(--space-2); font-size: var(--text-md); }
+.hit { font-weight: 600; }

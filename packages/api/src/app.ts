@@ -16,6 +16,9 @@ import { registerDepartmentRoutes } from "./routes/departments";
 import { registerEmployeeRoutes } from "./routes/employees";
 import { registerLeaveRoutes } from "./routes/leave";
 import { registerAttendanceRoutes } from "./routes/attendance";
+import { registerOtherPaymentRoutes } from "./routes/other-payments";
+import { wireCorrectionPorts } from "./payroll/correction-wiring";
+import { registerPayCorrectionRoutes } from "./routes/pay-corrections";
 import { registerPayRunRoutes } from "./routes/pay-runs";
 import { registerSifRoutes } from "./routes/sif";
 import { registerPaymentRoutes } from "./routes/payments";
@@ -26,6 +29,8 @@ import { registerHrRoutes } from "./routes/hr";
 import { registerMessagingRoutes } from "./messaging-channel/register";
 import { registerPrivacyRoutes } from "./privacy-removal/register";
 import { registerMonitorRoutes } from "./routes/monitor";
+import { registerWarningRoutes } from "./routes/warnings";
+import { registerProRoutes } from "./routes/pro";
 import {
   DEFAULT_SUBJECTS,
   registerExpenseApp,
@@ -92,17 +97,22 @@ export function createApp(deps: AppDeps, opts: ExpenseAppOpts = {}): App {
   registerLeaveRoutes(app, deps);
   registerAttendanceRoutes(app, deps);
   registerPayRunRoutes(app, deps);
+  wireCorrectionPorts();
+  registerPayCorrectionRoutes(app, deps);
   registerSifRoutes(app, deps);
   registerPaymentRoutes(app, deps);
+  registerOtherPaymentRoutes(app, deps);
   registerAuditRoutes(app, deps);
   registerTimeRoutes(app, deps);
   registerHrRoutes(app, deps);
   registerMonitorRoutes(app, deps);
-  registerMessagingRoutes(app, deps);
-  registerPrivacyRoutes(app, deps);
+  registerProRoutes(app, deps);
   registerExpenseApp(app, deps, opts);
   registerDocumentApp(app, deps);
   registerBiRoutes(app, deps);
+  registerWarningRoutes(app, deps);
+  registerMessagingRoutes(app, deps);
+  registerPrivacyRoutes(app, deps);
   registerCrmRoutes(app, deps);
   registerChannelApp(app, deps,
     handlerMap(opts.subjects ?? DEFAULT_SUBJECTS));

@@ -3,7 +3,7 @@ import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import b from "../ui/button.module.css";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { HealthPill, lhref, LearnNav, Section, Strip, useExplainCtx }
   from "./bits";
 import { CompleteForm } from "./CompleteForm";
@@ -104,8 +104,8 @@ export function Mine() {
         <a href={lhref("catalogue")}>{t("learning.browse")}</a>
       </Section>
       <Section id="lm-wait" title={t("learning.waitTitle")}>
-        {wait.length === 0 ? <p className={s.muted}>
-          {t("learning.waitNone")}</p>
+        {wait.length === 0 ? <Empty compact
+          title={t("learning.waitNone")} />
           : <ul className={s.list} data-testid="mine-wait">
             {draw(wait, "w")}</ul>}
       </Section>

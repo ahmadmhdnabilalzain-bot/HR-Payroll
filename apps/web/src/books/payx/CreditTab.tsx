@@ -7,6 +7,7 @@ import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
+import { Empty } from "../../ui/templates";
 import { useBooks } from "../api";
 import { Alert, DecideBar, Fig, Foreign, Pill, useSend } from "./Bits";
 import { apOwedExplain, creditExplain } from "./explain";
@@ -159,7 +160,7 @@ export function CreditTab() {
       {api.canAct && api.s.role !== "it" && <Form />}
       <section className={s.card} aria-label={say("cn.list")}>
         <h2 className={s.h2}>{say("cn.list")}</h2>
-        {w.credits.length === 0 ? <p className={s.note}>{say("cn.none")}</p>
+        {w.credits.length === 0 ? <Empty compact title={say("cn.none")} />
           : <ul className={s.list}>
             {w.credits.map((c) => (
               <Note key={c.id} c={c} cur={w.fx.find((x) =>
@@ -168,7 +169,7 @@ export function CreditTab() {
       <section className={s.card} aria-label={say("owed.title")}>
         <h2 className={s.h2}>{say("owed.title")}</h2>
         <p className={s.note}>{say("owed.note")}</p>
-        {ap.length === 0 ? <p className={s.note}>{say("owed.none")}</p> : (
+        {ap.length === 0 ? <Empty compact title={say("owed.none")} /> : (
           <ul className={s.list}>
             {ap.map((x) => {
               const credits = apCredits(w, x.bill.id, "signed")

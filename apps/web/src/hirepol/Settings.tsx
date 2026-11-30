@@ -1,7 +1,6 @@
-import { CHAIN_IDS } from "../signoff/chain";
 import { useToast } from "../ui/Toast";
 import h from "../people/hiring/hiring.module.css";
-import { isChainId } from "./model";
+import { HIRE_CHAIN_IDS, isChainId } from "./model";
 import { useHirePol } from "./useHirePol";
 
 /**
@@ -28,7 +27,7 @@ export function HireSettings() {
             on: o.stamp() });
           toast.show(say("set.saved"));
         }}>
-          {CHAIN_IDS.map((c) => (
+          {HIRE_CHAIN_IDS.map((c) => (
             <option key={c} value={c}>{say(`chain.${c}`)}</option>))}
         </select>
       </label>

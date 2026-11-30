@@ -26,6 +26,7 @@ import {
   type FormValues,
 } from "../../ui/templates";
 import { NotFound, useMakerChecker } from "../parts";
+import { SendNotice } from "../notice/SendNotice";
 import { BONUS_WORD, BonusState } from "./bonus-parts";
 import { PayoutMeter } from "./Meters";
 import { NameLink, VarList, VarRow, varStyles as vs } from "./rows";
@@ -250,6 +251,8 @@ function Run(p: { run: BonusRun }) {
           onClick={() => dispatch({ type: "bonus-unsend", id: r.id })}>
           {t("swPay.shTakeBack")}</button>
       )}
+      <SendNotice kind="bonus" subject={r.label}
+        href={hrefOf("pay-run", "bonus", r.id)} />
       <DownloadDoc menu={false} doc={(): PdfDoc => ({ kind: "statement",
         title: t("swPay.bonPdfTitle", { label: r.label }),
         subtitle: t("swPay.bonPdfSub", { status: t(BONUS_WORD[st]),

@@ -165,6 +165,8 @@ const REGISTRATIONS_TO_REMOVE: Record<string, string> = {
   "packages/api/tests/helpers/api-flow.ts": "crm in the flow helper",
   "packages/api/tests/helpers/seed-rows.ts": "crm seed rows",
   "packages/api/tests/leak.test.ts": "crm tables in the leak test",
+  "packages/api/tests/wfh-settings.test.ts": "lists crm_contacts.title " +
+    "as a personal-data column",
   "packages/contract/src/errors.ts": "re-exports the crm error codes",
   "packages/contract/src/examples.ts": "re-exports the crm examples",
   "packages/contract/src/index.ts": "re-exports crm, crm-templates, " +

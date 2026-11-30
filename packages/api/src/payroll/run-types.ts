@@ -83,7 +83,9 @@ export interface SnapshotInputs {
    */
   unusedLeave?: { num: number; den: number; annualDays: number;
     fullMonths: number; workedInLastMonth: number;
-    daysInLastMonth: number; takenDays: number } | null;
+    daysInLastMonth: number; takenDays: number;
+    /** Art 29(1)(b): service of six to twelve months. */
+    firstYear?: boolean } | null;
   /** Scheduled work days with no record and no leave: never deducted,
    * said on the payslip. */
   unrecordedDays: number;
@@ -151,4 +153,10 @@ export interface RunSnapshot {
    * the next month, LEDGER 24bo); absent: all inputs read were counted.
    */
   inputsAsOf?: string;
+  /**
+   * The company setting (24av) read when the run was made: a leaver's
+   * settlement net joins the salary file as its own line. Present only
+   * when on, so a run without it hashes as it always did.
+   */
+  settlementInFile?: true;
 }

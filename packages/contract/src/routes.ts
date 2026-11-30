@@ -1,15 +1,20 @@
 import type { RouteDef } from "./route-def";
 import { BI_ROUTES } from "./routes-bi";
+import { WARNING_ROUTES } from "./routes-warnings";
 import { ACCOUNT_ROUTES } from "./routes-account";
 import { CHANNEL_ROUTES } from "./routes-channels";
 import { CRM_ROUTES } from "./routes-crm";
 import { DOCUMENT_ROUTES } from "./routes-documents";
 import { EXPENSE_ROUTES } from "./routes-expenses";
+import { FILE_LIFE_ROUTES } from "./routes-file-life";
 import { HR_ROUTES } from "./routes-hr";
 import { PAY_ROUTES } from "./routes-pay";
+import { OTHER_PAY_ROUTES } from "./routes-other-payments";
 import { PAY_CHAIN_ROUTES } from "./routes-pay-chain";
 import { PAY_FIX_ROUTES } from "./routes-pay-fix";
+import { PAY_CORRECTION_ROUTES } from "./routes-pay-corrections";
 import { PAYMENT_ROUTES } from "./routes-payment";
+import { PAY_LEAVER_ROUTES } from "./routes-pay-leaver";
 import { PAY_RECORD_ROUTES } from "./routes-pay-records";
 import { LEDGER_ROUTES } from "./routes-ledger";
 import { MESSAGING_ROUTES, PRIVACY_ROUTES } from "./routes-messaging";
@@ -17,6 +22,8 @@ import { MONITOR_ROUTES } from "./routes-monitor";
 import { MONTH_END_ROUTES } from "./routes-month-end";
 import { PAYABLES_ROUTES } from "./routes-payables";
 import { PEOPLE_ROUTES } from "./routes-people";
+import { EXIT_POLICY_ROUTES } from "./routes-exit-policy";
+import { PRO_ROUTES } from "./routes-pro";
 import { PURCHASE_ROUTES } from "./routes-purchase";
 import { TENANT_ROUTES } from "./routes-tenant";
 import { STAFFING_ROUTES } from "./routes-staffing";
@@ -25,14 +32,18 @@ import { TIME_DEVICE_ROUTES } from "./routes-time-devices";
 
 export type { Auth, Method, RouteDef } from "./route-def";
 export { CHANNEL_ROUTES } from "./routes-channels";
+export { WARNING_ROUTES };
 export { HEALTH_PROBES, MONITOR_ROUTES } from "./routes-monitor";
+export { BI_ROUTES, EXIT_POLICY_ROUTES, PRO_ROUTES };
 export { MESSAGING_ROUTES, PRIVACY_ROUTES };
-export { BI_ROUTES };
+export { OTHER_PAY_ROUTES };
+export { PAY_CORRECTION_ROUTES };
+export { FILE_LIFE_ROUTES };
 export { CRM_ROUTES };
 export { PURCHASE_ROUTES } from "./routes-purchase";
 export { DOCUMENT_ROUTES, HR_ROUTES, LEDGER_ROUTES, MONTH_END_ROUTES,
   PAYABLES_ROUTES, PAYMENT_ROUTES, PAY_CHAIN_ROUTES, PAY_FIX_ROUTES,
-  PAY_RECORD_ROUTES, TENANT_ROUTES };
+  PAY_LEAVER_ROUTES, PAY_RECORD_ROUTES, TENANT_ROUTES };
 export { LEAVE_ATTENDANCE_ROUTES, TIME_ROUTES } from "./routes-time";
 export { TIME_DEVICE_ROUTES } from "./routes-time-devices";
 
@@ -59,14 +70,21 @@ export const ROUTE_GROUPS: readonly (readonly RouteDef[])[] = [
   PAYABLES_ROUTES,
   MONTH_END_ROUTES,
   PAY_FIX_ROUTES,
+  PAY_CORRECTION_ROUTES,
   PAY_RECORD_ROUTES,
+  PAY_LEAVER_ROUTES,
   PAY_CHAIN_ROUTES,
+  OTHER_PAY_ROUTES,
   PAYMENT_ROUTES,
+  FILE_LIFE_ROUTES,
+  EXIT_POLICY_ROUTES,
   TENANT_ROUTES,
   MONITOR_ROUTES,
   MESSAGING_ROUTES,
   PRIVACY_ROUTES,
   BI_ROUTES,
+  WARNING_ROUTES,
+  PRO_ROUTES,
   CRM_ROUTES,
   STAFFING_ROUTES,
   PURCHASE_ROUTES,

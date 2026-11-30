@@ -2,7 +2,11 @@
 // native speaker.
 import type { errors as en } from "../en/errors";
 import type { ArOf } from "../types";
+import { gapErrors } from "./errors-gaps";
+import { task33Errors } from "./errors-task33";
 import { timeErrors } from "./errors-time";
+import { payCorrectionErrors } from "./errors-pay-correction";
+import { otherPayErrors } from "./errors-other-pay";
 
 export const errors: ArOf<typeof en> = {
   generic: "حدث خطأ. حاول مرة أخرى.",
@@ -31,6 +35,8 @@ export const errors: ArOf<typeof en> = {
   PAYMENT_FILE_MISMATCH: "عدد الملف أو مجموعه يختلف عن الدفعة التي أُعدّ " +
     "لها.",
   PAYMENT_NOT_SENT: "لم يُرسل ملف هذه الدفعة بعد.",
+  FILE_ALREADY_ISSUED: "صدر ملف هذه الدفعة من قبل ولا يصدر ملف ثانٍ.",
+  FILE_LIFE_RULE: "هذه الخطوة ليست مستحقة الآن لملف الدفعة.",
   PASSWORD_REJECTED: "اختر كلمة مرور أخرى. يجب ألا تقل عن 12 حرفًا، وألا " +
     "تكون شائعة، وألا تستند إلى اسمك أو بريدك الإلكتروني.",
   RESET_TOKEN_INVALID: "رابط إعادة الضبط غير صالح أو انتهت مدته. اطلب " +
@@ -150,6 +156,10 @@ export const errors: ArOf<typeof en> = {
   EXCLUDED_CLAIM_INVALID: "لا يمكن استبعاد إلا المطالبات المتفق عليها التي " +
     "تنتظر الدفع من المسير.",
   ...timeErrors,
+  ...payCorrectionErrors,
+  ...otherPayErrors,
+  ...gapErrors,
+  ...task33Errors,
   // Plan 8 (hiring, onboarding, tasks, exits, goals).
   TASK_TRANSITION: "لا يمكن نقل هذه المهمة إلى تلك الحالة.",
   REQUISITION_NOT_OPEN: "طلب التوظيف هذا غير مفتوح.",
@@ -338,6 +348,21 @@ export const errors: ArOf<typeof en> = {
   MONITOR_RULES_INVALID: "قواعد التنبيه هذه غير صالحة. راجع كل قاعدة.",
   MONITOR_RULES_CHANGED: "تغيّرت قواعد التنبيه منذ فتحتها. أعد التحميل " +
     "وحاول مرة أخرى.",
+  WARNING_NOT_BOOKED: "لم يعد هذا الإشعار بانتظار قرار.",
+  WARNING_NOT_ISSUED: "تحتاج هذه الخطوة إلى خطاب محفوظ في الملف.",
+  WARNING_STATEMENT_REQUIRED: "سجّل أقوال الشخص قبل حفظ الخطاب.",
+  WARNING_EVIDENCE_USED: "أحد هذه التواريخ جزء من إشعار سابق لهذا " +
+    "الشخص.",
+  WARNING_GRIEVANCE_EXISTS: "قُدّم تظلّم ضد هذا الخطاب من قبل.",
+  WARNING_GRIEVANCE_NOT_OPEN: "لا يوجد تظلّم بانتظار الرد.",
+  WARNING_SETTINGS_CHANGED: "تغيّرت قواعد الإنذار منذ فتحتها. أعد " +
+    "التحميل وحاول مرة أخرى.",
+  WARNING_NO_SUGGESTION: "لا تقترح القواعد خطابًا لهذا الشخص الآن.",
+  WARNING_SANCTION_OVER_LIMIT: "عدد الأيام أعلى من الحد الذي فُحص " +
+    "مقابله.",
+  WARNING_SETTINGS_INVALID: "قواعد الإنذار هذه غير صالحة. راجع كل قاعدة.",
+  JUSTIFICATION_EXISTS: "لهذا اليوم سبب مسجّل من قبل.",
+  JUSTIFICATION_DECIDED: "تم البتّ في هذا السبب من قبل.",
   MESSAGING_PHONE_INVALID: "رقم الهاتف هذا غير صالح.",
   MESSAGING_NO_EMPLOYEE: "ليس لديك سجل موظف للاشتراك به.",
   MESSAGING_NOT_OPTED_IN: "لم يشترك هذا الشخص من هاتفه.",
