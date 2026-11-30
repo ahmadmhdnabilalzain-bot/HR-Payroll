@@ -22,6 +22,9 @@ export interface DryRunLog {
 export interface ImportSettings {
   version: number;
   rollbackNeedsGm: boolean;
+  /** `dataimport.extraChecks`: the engine's extra check pass (default
+   * off; a state saved before it existed reads as off). */
+  extraChecks?: boolean;
   by: string;
   on: string;
 }
@@ -47,12 +50,12 @@ export type DataImportAction =
     on: string }
   | { type: "di-rollback-cancel"; no: number; by: string; role: Role;
     on: string }
-  | { type: "di-settings"; rollbackNeedsGm: boolean; by: string;
-    role: Role; on: string };
+  | { type: "di-settings"; rollbackNeedsGm: boolean;
+    extraChecks?: boolean; by: string; role: Role; on: string };
 
 export const DI_INITIAL: DataImportSlice = { diBatches: [], diSeq: 0,
   diRuns: [], diRunSeq: 0, diSettings: { version: 0,
-    rollbackNeedsGm: false, by: "", on: "" } };
+    rollbackNeedsGm: false, extraChecks: false, by: "", on: "" } };
 
 export const MAX_RUNS = 30;
 export const MIN_REASON = 3;
@@ -126,10 +129,13 @@ export function reduceImport<S extends DataImportSlice>(s: S,
     }
     case "di-settings": {
       if (!isHrOrGm(a.role)) return s;
+      const extra = a.extraChecks ?? s.diSettings.extraChecks === true;
       if (a.rollbackNeedsGm === s.diSettings.rollbackNeedsGm &&
+        extra === (s.diSettings.extraChecks === true) &&
         s.diSettings.version > 0) return s;
       return { ...s, diSettings: { version: s.diSettings.version + 1,
-        rollbackNeedsGm: a.rollbackNeedsGm, by: a.by, on: a.on } };
+        rollbackNeedsGm: a.rollbackNeedsGm, extraChecks: extra, by: a.by,
+        on: a.on } };
     }
   }
 }

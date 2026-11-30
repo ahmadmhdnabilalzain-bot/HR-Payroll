@@ -155,6 +155,18 @@ export const WORDS = {
   ar: "متوقف: تلغي الموارد البشرية الدفعة وحدها. مفعّل: تطلب " +
     "الموارد البشرية ثم يوقّع المدير العام. سياسة الشركة وليست قاعدة " +
     "في المنتج." },
+  extraId: { en: "dataimport.extraChecks",
+    ar: "dataimport.extraChecks" },
+  extraLabel: { en: "Run the extra import checks",
+    ar: "تشغيل فحوص الاستيراد الإضافية" },
+  extraNote: { en: "Off: a dry run shows only today's findings. On: it " +
+    "also checks that an IBAN has the length its country uses and that " +
+    "no account appears twice in a people file. The extra findings are " +
+    "notes; they do not reject a row. A company policy.",
+  ar: "متوقف: يعرض التشغيل التجريبي النتائج المعتادة فقط. مفعّل: يفحص " +
+    "أيضاً أن طول رقم الآيبان يوافق بلده وأن حساباً لا يتكرر في ملف " +
+    "الأشخاص. النتائج الإضافية ملاحظات ولا ترفض أي صف. سياسة الشركة." },
+  extraRow: { en: "Row {row}: {text}", ar: "الصف {row}: {text}" },
   save: { en: "Save setting", ar: "احفظ الإعداد" },
   saved: { en: "Setting saved as version {n}.",
     ar: "حُفظ الإعداد في النسخة {n}." },

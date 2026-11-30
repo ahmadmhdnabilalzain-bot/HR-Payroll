@@ -10,6 +10,8 @@ import { PageFoot, PageHead } from "../ui/templates";
 import { dryRunBalances, BALANCE_COLUMNS, BALANCE_FIELDS,
   type BalanceResult, type BalanceValues } from "./balances";
 import { STATUSES, type Counts, type RowStatus } from "./diff";
+import { extraPeopleFindings, sayExtra, type ExtraFinding }
+  from "./engine-bridge";
 import { countExplain, totalExplain } from "./explain";
 import { daysPlain, parseDate, toFils } from "./norm";
 import { balancesHeld, knownWith, type BalanceBatchRow,
@@ -74,7 +76,8 @@ function Figures(p: { v: BalanceValues | null | undefined }) {
 }
 
 /** The dry run, row by row, with counts that each explain themselves. */
-function ResultView(p: { r: Result; fileName: string }) {
+function ResultView(p: { r: Result; fileName: string;
+  extra: readonly ExtraFinding[] | null }) {
   const { lang } = useLocale();
   const say = useSay();
   const [show, setShow] = useState<RowStatus | "all">("all");
@@ -88,6 +91,13 @@ function ResultView(p: { r: Result; fileName: string }) {
   return (
     <div className={s.block} data-testid="di-result">
       <ProblemList r={p.r} />
+      {p.extra !== null && p.extra.length > 0 && (
+        <ul className={s.list} data-testid="di-extra">
+          {p.extra.map((x, i) => (
+            <li key={i} className={s.note}>{say("extraRow", { row: x.row,
+              text: sayExtra(lang, x, sayIn(lang, `f.${x.field}` as
+                WordKey)) })}</li>))}
+        </ul>)}
       <div className={s.cards}>
         <div className={s.card}>
           <span className={s.muted}>{say("rowsRead")}</span>
@@ -181,6 +191,8 @@ export function Flow(p: { kind: Kind }) {
   const [mapping, setMapping] = useState<Mapping>({});
   const [asAt, setAsAt] = useState(me.today);
   const [result, setResult] = useState<Result | null>(null);
+  // The extra check pass (policy dataimport.extraChecks, off by default).
+  const [extra, setExtra] = useState<ExtraFinding[] | null>(null);
   const [done, setDone] = useState<number | null>(null);
   const known = useMemo(() => knownWith(demo, state.diBatches),
     [demo, state.diBatches]);
@@ -204,6 +216,8 @@ export function Flow(p: { kind: Kind }) {
       : { kind: "balances", ...dryRunBalances({ table, mapping, known,
         held: balancesHeld(state.diBatches) }) };
     setResult(r);
+    setExtra(p.kind === "people" && state.diSettings.extraChecks === true
+      ? extraPeopleFindings(table, mapping, me.today) : null);
     setDone(null);
     dispatch({ type: "di-dryrun", kind: p.kind, by: me.by,
       role: state.role, on: me.today,
@@ -335,7 +349,8 @@ export function Flow(p: { kind: Kind }) {
               {say("onlyHr")}</span>}
           </div>
           {result !== null && (
-            <ResultView r={result} fileName={fileName} />)}
+            <ResultView r={result} fileName={fileName}
+              extra={extra} />)}
         </section>)}
       {result !== null && (
         <section className={s.block} aria-labelledby="di-s4">
