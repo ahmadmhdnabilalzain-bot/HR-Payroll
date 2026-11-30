@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type RefObject } from "react";
 import { reducedMotion } from "../demo/motion";
+import { ease, ms } from "./motionTokens";
 import { onSeen } from "./seen";
 import { settleAfter } from "./settle";
 import { safeAnimate } from "./safeAnimate";
@@ -30,29 +31,18 @@ import { safeAnimate } from "./safeAnimate";
  * Reduced motion: none of it; the end state is drawn at once.
  */
 
-const tok = (name: string, ms: number): number => {
-  if (typeof document === "undefined") return ms;
-  const v = getComputedStyle(document.documentElement)
-    .getPropertyValue(name).trim();
-  const n = parseFloat(v);
-  return Number.isFinite(n) && v.endsWith("ms") ? n : ms;
-};
+const tok = (name: string, fb: number): number => ms(name, fb);
 
 /** The brief's tokens, read live (m1's motion.css) with fallbacks. */
 export const motion = {
-  get base() { return tok("--dur-base", 200); },
-  get slow() { return tok("--dur-slow", 320); },
-  get hero() { return tok("--dur-hero", 480); },
-  get ease() {
-    if (typeof document === "undefined") return EASE;
-    const v = getComputedStyle(document.documentElement)
-      .getPropertyValue("--ease-out").trim();
-    return v === "" ? EASE : v;
-  },
+  get base() { return tok("--motion-move", 200); },
+  get slow() { return tok("--motion-panel", 240); },
+  get hero() { return tok("--motion-hero", 400); },
+  get ease() { return ease("--ease-out"); },
 };
 const EASE = "cubic-bezier(0.2, 0, 0, 1)";
 /** Delay between marks on entrance, ms. */
-export const STAGGER = 30;
+export const STAGGER = 20;
 
 interface Geo {
   x: number;

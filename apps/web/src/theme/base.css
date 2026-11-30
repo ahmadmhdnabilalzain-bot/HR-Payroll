@@ -153,6 +153,21 @@ textarea {
   animation-timing-function: var(--ease-out);
 }
 
+/*
+ * Fail-open (MOT-05). An entrance may start from opacity 0, but only
+ * once the page has proved that animations tick: index.html runs a
+ * 1 ms probe on <html> and sets data-motion="on" when its
+ * animationstart arrives. Until then (and for good where animations
+ * are frozen at frame 0, or switched off) nothing animates and every
+ * element rests in its final state. tests/unit/motion-failopen.test.ts
+ * checks this rule and the probe.
+ */
+html:not([data-motion="on"]) *,
+html:not([data-motion="on"]) *::before,
+html:not([data-motion="on"]) *::after {
+  animation-name: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

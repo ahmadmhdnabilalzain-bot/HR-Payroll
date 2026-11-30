@@ -35,7 +35,7 @@
   block-size: 100%;
   box-sizing: border-box;
   padding: var(--space-4);
-  transition: background-color var(--dur-fast) var(--ease);
+  transition: background-color var(--motion-hover) var(--ease-out);
 }
 
 .tile:first-child .box {

@@ -7,7 +7,7 @@
  */
 .depth {
   transform-origin: 50% 100%;
-  animation: depth-in var(--dur-hero, 480ms)
+  animation: depth-in var(--motion-hero, 480ms)
     var(--ease-out, cubic-bezier(0.2, 0, 0, 1)) both;
 }
 

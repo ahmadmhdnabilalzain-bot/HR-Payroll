@@ -19,10 +19,10 @@
   color: var(--color-text);
   overflow: hidden;
   transform: translateX(calc(var(--shift) * 100%));
-  transition: transform var(--dur-drawer, 240ms)
+  transition: transform var(--motion-panel, 240ms)
       var(--ease-out, cubic-bezier(0.2, 0, 0, 1)),
-    overlay var(--dur-drawer, 240ms) allow-discrete,
-    display var(--dur-drawer, 240ms) allow-discrete;
+    overlay var(--motion-panel, 240ms) allow-discrete,
+    display var(--motion-panel, 240ms) allow-discrete;
 }
 
 :global([dir="rtl"]) .drawer {
@@ -42,9 +42,9 @@
 .drawer::backdrop {
   background: color-mix(in srgb, var(--color-scrim) 28%, transparent);
   opacity: 0;
-  transition: opacity var(--dur-drawer, 240ms) var(--ease-out),
-    overlay var(--dur-drawer, 240ms) allow-discrete,
-    display var(--dur-drawer, 240ms) allow-discrete;
+  transition: opacity var(--motion-panel, 240ms) var(--ease-out),
+    overlay var(--motion-panel, 240ms) allow-discrete,
+    display var(--motion-panel, 240ms) allow-discrete;
 }
 
 .drawer[open]::backdrop {

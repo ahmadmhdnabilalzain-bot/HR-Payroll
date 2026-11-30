@@ -51,7 +51,7 @@ function leaveCopy(swap: HTMLElement, d: 1 | -1): (() => void) | null {
     insetInlineStart: `${start}px`, inlineSize: `${swap.offsetWidth}px` });
   return () => {
     page.appendChild(copy);
-    const fast = dur("--dur-fast");
+    const fast = dur("--motion-hover");
     // Opacity on the copy itself (a veil would paint paper over the
     // step coming in underneath); the copy is hidden from assistive
     // tech.

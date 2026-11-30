@@ -64,7 +64,7 @@
 }
 
 .item[data-reveal] {
-  animation: row-in var(--dur-slow) var(--ease-out) both;
+  animation: row-in var(--motion-panel) var(--ease-out) both;
 }
 
 @keyframes row-in {
@@ -163,7 +163,7 @@
   border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-control);
   background: var(--color-surface);
-  animation: row-in var(--dur-slow) var(--ease-out);
+  animation: row-in var(--motion-panel) var(--ease-out);
 }
 
 .formLabel {

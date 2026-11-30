@@ -12,7 +12,8 @@
   font: inherit;
   text-align: inherit;
   cursor: pointer;
-  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+  transition: border-color var(--motion-hover) var(--ease-out),
+    color var(--motion-hover) var(--ease-out);
 }
 
 .trigger[data-worked="true"] {
@@ -79,10 +80,10 @@
    * - closing: 200 ms, the drawer slides back 32 px as it fades.
    * Phone: a shorter stagger, no rule drawing. Reduced motion: a
    * 120 ms fade in and out only (JS); every line is simply there. */
-  --drawer-ms: 280ms;
-  --drawer-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --close-ms: 200ms;
-  --close-ease: cubic-bezier(0.4, 0, 1, 1);
+  --drawer-ms: var(--motion-panel, 240ms);
+  --drawer-ease: var(--ease-out, cubic-bezier(0.2, 0, 0, 1));
+  --close-ms: var(--motion-exit, 160ms);
+  --close-ease: var(--ease-in, cubic-bezier(0.4, 0, 1, 1));
   --steps-ms: 200ms;
   --after-steps: 260ms;
   position: fixed;
@@ -269,8 +270,8 @@
   border-radius: 1px;
   background: var(--color-text);
   transform-origin: 0 50%;
-  animation: rule-draw 320ms var(--ease-out, ease-out) both;
-  animation-delay: 420ms;
+  animation: rule-draw 200ms var(--ease-out, ease-out) both;
+  animation-delay: 120ms;
 }
 
 [dir="rtl"] .resultRule {
@@ -307,11 +308,15 @@
 }
 
 .step {
+  /* assembly.ts staggers 96 ms apart from 360 ms; the whole working
+   * must be there 400 ms after the slide (MOT-04), so the delay is
+   * its share, never above 200 ms. */
+  --step-at: min(calc(var(--d, 0ms) * 0.3), 200ms);
   position: relative;
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr) minmax(120px, auto);
   animation: step-in var(--steps-ms) var(--drawer-ease) both;
-  animation-delay: var(--d, 0ms);
+  animation-delay: var(--step-at);
   align-items: baseline;
   gap: var(--space-3);
   padding-block: var(--space-3);
@@ -327,8 +332,8 @@
   block-size: 1px;
   background: var(--color-divider);
   transform-origin: 0 50%;
-  animation: rule-draw 320ms var(--ease-out, ease-out) both;
-  animation-delay: var(--d, 0ms);
+  animation: rule-draw 200ms var(--ease-out, ease-out) both;
+  animation-delay: var(--step-at);
 }
 
 [dir="rtl"] .step::after {
@@ -387,13 +392,13 @@
 .roll {
   display: inline-block;
   animation: value-in var(--steps-ms) var(--ease-out, ease-out) both;
-  animation-delay: calc(var(--d, 0ms) + 40ms);
+  animation-delay: calc(var(--step-at) + 20ms);
 }
 
 /* The sum check lands: a touch further, a soft settle. */
 .step[data-check="true"] .roll {
   animation-name: check-in;
-  animation-duration: 420ms;
+  animation-duration: 240ms;
 }
 
 @keyframes value-in {
@@ -638,7 +643,7 @@
 /* What went in, the rules and the rest: after the working. */
 .after {
   animation: after-in var(--steps-ms) var(--drawer-ease) both;
-  animation-delay: var(--after-steps);
+  animation-delay: min(calc(var(--after-steps) * 0.3), 200ms);
 }
 
 @keyframes after-in {
@@ -694,8 +699,8 @@
   border-radius: inherit;
   background: var(--color-text);
   transform-origin: 0 50%;
-  animation: rule-draw 420ms var(--ease-out, ease-out) both;
-  animation-delay: calc(var(--d, 0ms) + 80ms);
+  animation: rule-draw 240ms var(--ease-out, ease-out) both;
+  animation-delay: calc(var(--step-at) + 40ms);
 }
 
 .limitText {

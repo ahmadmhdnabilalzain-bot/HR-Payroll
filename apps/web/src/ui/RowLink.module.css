@@ -10,7 +10,7 @@
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color var(--d-hover, 120ms) var(--ease);
+  transition: background-color var(--motion-hover, 120ms) var(--ease-out);
 }
 
 .row[aria-disabled="true"] {
@@ -53,7 +53,7 @@
 }
 
 .row:active:not([aria-disabled="true"]) {
-  transition-duration: var(--dur-press, 80ms);
+  transition-duration: var(--motion-press, 80ms);
   background-color: var(--color-button-secondary);
 }
 
@@ -66,8 +66,8 @@
 .chevron {
   flex: none;
   color: var(--color-text-faint);
-  transition: transform var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) ease;
+  transition: transform var(--motion-hover) var(--ease-out),
+    color var(--motion-hover) var(--ease-out);
 }
 
 /* The chevron points the reading way: mirrored in RTL. */

@@ -15,7 +15,7 @@ import { amountsHidden, MONEY_MASK, maskMoney, useMaskText }
 import { DownloadData } from "../DownloadData";
 import { Money } from "../Money";
 import { rowClick } from "../rowClick";
-import { dur, easeOut, reduced, useEntrance, useReveal, veil }
+import { dur, easeOut, reduced, useEntrance, veil }
   from "./listEnter";
 import { shareReport, sheetShare } from "./reportPdf";
 import b from "../button.module.css";
@@ -143,11 +143,10 @@ export function ReportPage(p: {
     p.explain !== undefined;
   const note = [p.note, hinted ? t("tpl.explainHint") : undefined]
     .filter((x) => x !== undefined).join(" ");
-  // Rows in view rise in once; sections below the fold rise in as
-  // they scroll into view (listEnter.ts).
+  // Rows in view rise in once. Nothing below the fold waits hidden
+  // (MOT-14): a report's numbers are always there.
   const page = useRef<HTMLElement>(null);
   useEntrance(page, ":scope > table > tbody > tr", { scope: "report" });
-  useReveal(page, ":scope > :not(header), [data-reveal-part]");
   const fig = useRef<HTMLDivElement>(null);
   const swap = p.figure?.swap;
   const swapWas = useRef(swap);
@@ -164,12 +163,12 @@ export function ReportPage(p: {
     const was = tops.current;
     tops.current = null;
     if (fig.current === null || page.current === null || reduced()) return;
-    veil(fig.current, { duration: dur("--dur-fast"), easing: easeOut() });
+    veil(fig.current, { duration: dur("--motion-hover"), easing: easeOut() });
     const root = getComputedStyle(document.documentElement);
     const z = Number(root.getPropertyValue("zoom")) || 1;
-    const inOut = root.getPropertyValue("--ease-in-out").trim() ||
+    const inOut = root.getPropertyValue("--ease-out").trim() ||
       "cubic-bezier(0.4, 0, 0.2, 1)";
-    const timing = { duration: dur("--dur-slow"), easing: inOut };
+    const timing = { duration: dur("--motion-panel"), easing: inOut };
     // A section that grew (the chart) opens on its height, so what is
     // under it is pushed down in step; what moved up (under a section
     // that shrank) glides up from where it was, never across it.

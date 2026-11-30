@@ -12,7 +12,7 @@
   background: transparent;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 160ms var(--ease, ease-out);
+  transition: opacity 160ms var(--ease-out, ease-out);
 }
 
 .line::before {
@@ -33,7 +33,7 @@
 }
 
 .line[data-on="true"]::before {
-  animation: progress-run 1400ms var(--ease, ease-out) infinite;
+  animation: progress-run 1400ms var(--ease-out, ease-out) infinite;
 }
 
 @keyframes progress-run {

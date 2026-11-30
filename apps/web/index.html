@@ -17,6 +17,16 @@
          (at once when the script reports a failure, data-show) a plain
          message and a Reload link appear beside the empty root. Ink,
          paper and grey. Gone as soon as the app has drawn. */
+      /* The motion probe (MOT-05): a 1 ms animation on <html> that
+         changes nothing you can see. Its animationstart sets
+         data-motion="on" (script below); until then theme/base.css
+         keeps every animation off, so a page whose animations are
+         frozen or disabled never rests half drawn. */
+      @keyframes motion-probe {
+        to {
+          outline-offset: 1px;
+        }
+      }
       #boot-fallback {
         visibility: hidden;
         animation: boot-reveal 0s linear 10s forwards;
@@ -58,6 +68,127 @@
           visibility: visible;
         }
       }
+      /* The first paint (MOT-01): a still outline of the app (top
+         bar, rail, a heading and three cards) in the app's own paper
+         and ink, drawn before any script. It carries no text and no
+         brand name. It is a sibling of #root and goes the moment the
+         root has content, or when the failure message shows. */
+      :root {
+        --boot-bg: #f6f6f4;
+        --boot-line: #e3e3df;
+        --boot-bar: #e4e6e9;
+        --boot-ink: #15171a;
+      }
+      :root[data-theme="dark"],
+      :root[data-theme="oled"] {
+        --boot-bg: #0b0b0c;
+        --boot-line: #25282d;
+        --boot-bar: #2a2d31;
+        --boot-ink: #ecedee;
+      }
+      :root[data-theme="oled"] {
+        --boot-bg: #000000;
+      }
+      :root[data-theme="sunlit"] {
+        --boot-bg: #ffffff;
+        --boot-line: #c4c4c4;
+      }
+      @media (max-width: 760px) and (prefers-color-scheme: dark) {
+        :root:not([data-theme]) {
+          --boot-bg: #0b0b0c;
+          --boot-line: #25282d;
+          --boot-bar: #2a2d31;
+          --boot-ink: #ecedee;
+        }
+      }
+      html {
+        background: var(--boot-bg);
+      }
+      #boot-skeleton {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        grid-template-columns: 216px 1fr;
+        grid-template-rows: 57px 1fr;
+        background: var(--boot-bg);
+        pointer-events: none;
+        animation: boot-gone 0s linear 10s forwards;
+      }
+      @keyframes boot-gone {
+        to {
+          visibility: hidden;
+        }
+      }
+      #root:not(:empty) ~ #boot-skeleton,
+      #boot-fallback[data-show] ~ #boot-skeleton {
+        display: none;
+      }
+      #boot-skeleton .top {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 0 24px;
+        border-block-end: 1px solid var(--boot-line);
+      }
+      #boot-skeleton .dot {
+        inline-size: 24px;
+        block-size: 24px;
+        border-radius: 4px;
+        background: var(--boot-ink);
+      }
+      #boot-skeleton .rail {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 24px 16px;
+        border-inline-end: 1px solid var(--boot-line);
+      }
+      #boot-skeleton .page {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        padding: 40px 24px;
+        max-inline-size: 1180px;
+        inline-size: 100%;
+        margin-inline: auto;
+      }
+      #boot-skeleton .bar {
+        block-size: 12px;
+        border-radius: 4px;
+        background: var(--boot-bar);
+      }
+      #boot-skeleton .top .bar {
+        inline-size: 96px;
+      }
+      #boot-skeleton .rail .bar {
+        block-size: 16px;
+      }
+      #boot-skeleton .page .title {
+        inline-size: 240px;
+        block-size: 28px;
+      }
+      #boot-skeleton .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      #boot-skeleton .card {
+        block-size: 112px;
+        border: 1px solid var(--boot-line);
+        border-radius: 8px;
+      }
+      @media (max-width: 760px) {
+        #boot-skeleton {
+          grid-template-columns: 1fr;
+        }
+        #boot-skeleton .rail {
+          display: none;
+        }
+        #boot-skeleton .cards {
+          grid-template-columns: 1fr;
+        }
+      }
     </style>
     <script>
       /* The saved language and theme, before the first paint (no
@@ -74,6 +205,17 @@
           document.documentElement.dataset.theme = p.theme;
         }
       } catch (e) {}
+      /* The motion probe: are animations proven to tick? */
+      (function () {
+        var d = document.documentElement;
+        d.addEventListener("animationstart", function on(e) {
+          if (e.animationName !== "motion-probe") return;
+          d.removeEventListener("animationstart", on);
+          d.dataset.motion = "on";
+          d.style.animation = "";
+        });
+        d.style.animation = "motion-probe 1ms";
+      })();
     </script>
   </head>
   <body>
@@ -82,6 +224,21 @@
       <h1>The demo could not start</h1>
       <p>Something went wrong while opening it. Reload to try again.</p>
       <a href="">Reload</a>
+    </div>
+    <div id="boot-skeleton" aria-hidden="true">
+      <div class="top"><span class="dot"></span><span class="bar"></span></div>
+      <div class="rail">
+        <span class="bar"></span><span class="bar"></span>
+        <span class="bar"></span><span class="bar"></span>
+        <span class="bar"></span><span class="bar"></span>
+      </div>
+      <div class="page">
+        <span class="bar title"></span>
+        <div class="cards">
+          <span class="card"></span><span class="card"></span>
+          <span class="card"></span>
+        </div>
+      </div>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -23,7 +23,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .dialog[open] {
-    animation: dialog-in var(--dur-base) var(--ease-out);
+    animation: dialog-in var(--motion-move) var(--ease-out);
   }
 }
 

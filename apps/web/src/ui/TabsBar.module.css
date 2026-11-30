@@ -33,14 +33,14 @@
 }
 
 .tab[data-enter] {
-  animation: grow var(--dur-tab, 200ms)
-    var(--ease-ledger, cubic-bezier(0.2, 0.7, 0.2, 1)) both;
+  animation: grow var(--motion-move, 200ms)
+    var(--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1)) both;
 }
 
 .tab[data-leaving] {
   overflow: hidden;
-  animation: shrink var(--dur-tab, 200ms)
-    var(--ease-ledger, cubic-bezier(0.2, 0.7, 0.2, 1)) both;
+  animation: shrink var(--motion-move, 200ms)
+    var(--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1)) both;
   pointer-events: none;
 }
 
@@ -113,7 +113,7 @@
   inline-size: 24px;
   block-size: 24px;
   margin-inline-end: var(--space-2);
-  transition: opacity var(--dur-hover, 120ms) var(--ease-out);
+  transition: opacity var(--motion-hover, 120ms) var(--ease-out);
 }
 
 /* Quiet until wanted, on pointer screens: shown on the current tab and

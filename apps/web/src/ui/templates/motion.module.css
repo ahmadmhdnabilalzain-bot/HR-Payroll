@@ -62,36 +62,16 @@
   content: "";
 }
 
-/* Reveal: a section below the fold waits, then rises in once. */
-:global([data-reveal="wait"]) {
-  opacity: 0;
-  transform: translateY(16px);
-}
-
-@media print {
-  :global([data-reveal]) {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :global([data-reveal="wait"]) {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /* ---- Loading: the shared Skeleton in the shape of a page --------- */
 
 .skeleton {
   display: grid;
   gap: var(--space-4);
   padding-block: var(--space-6);
-  /* A 60 ms grace so a cached chunk never flashes it; still inside
-   * the 100 ms the ruling allows. */
-  animation: skel-in var(--dur-fast, 120ms) var(--ease-out,
-    cubic-bezier(0.2, 0, 0, 1)) 60ms both;
+  /* Only after 400 ms of waiting, with no fade in (MOT-07): a chunk
+   * that comes in under that never shows it, so there is no flicker
+   * of blank, skeleton and page inside a third of a second. */
+  animation: skel-in 0s linear 400ms both;
 }
 
 @keyframes skel-in {

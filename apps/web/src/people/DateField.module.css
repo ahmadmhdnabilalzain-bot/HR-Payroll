@@ -18,7 +18,7 @@
   color: var(--color-text);
   font-size: var(--text-md);
   font-variant-numeric: tabular-nums;
-  transition: border-color var(--dur-fast) var(--ease-out);
+  transition: border-color var(--motion-hover) var(--ease-out);
 }
 
 @media (hover: hover) {
@@ -56,7 +56,7 @@
   background: var(--color-surface);
   box-shadow: var(--shadow-pop);
   transform-origin: top;
-  animation: pop var(--dur-fast) var(--ease-out);
+  animation: pop var(--motion-hover) var(--ease-out);
 }
 
 @keyframes pop {

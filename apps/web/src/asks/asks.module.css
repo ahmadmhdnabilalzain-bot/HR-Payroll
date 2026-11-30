@@ -55,8 +55,8 @@
   background: var(--color-surface);
   color: var(--color-text);
   text-decoration: none;
-  transition: border-color var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out);
+  transition: border-color var(--motion-hover) var(--ease-out),
+    background-color var(--motion-hover) var(--ease-out);
 }
 
 .card:hover {

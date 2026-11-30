@@ -48,7 +48,7 @@
   font-size: var(--text-md);
   text-align: start;
   cursor: pointer;
-  transition: background-color var(--dur-base, 200ms) var(--ease-out);
+  transition: background-color var(--motion-move, 200ms) var(--ease-out);
 }
 
 .q[aria-expanded="true"] {

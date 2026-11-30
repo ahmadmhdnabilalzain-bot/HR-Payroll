@@ -131,12 +131,7 @@
     0 8px 24px color-mix(in srgb, var(--color-shadow) 10%, transparent);
 
   /* --- Token contract (UI program, workstream 1) ---------------------
-   * Motion (24cr): 120 to 240 ms, ease-out, no bounce. The values live
-   * in theme/motion.css; these are the names a component reads. */
-  --d-hover: 120ms;
-  --d-press: 80ms;
-  --d-settle: 240ms;
-  --ease: var(--ease-out, cubic-bezier(0.2, 0, 0, 1));
+   * Motion: the one scale lives in theme/motion.css. */
   /* Controls: sizes L 52, M 44, S 32 (a phone never goes under 44).
    * --ctl-h follows <html data-density>; see prefs/density.css. */
   --btn-l: 52px;
@@ -341,14 +336,6 @@
   --color-avatar-c7: #47324a;
   --color-avatar-c8: #3a4130;
   color-scheme: dark;
-}
-
-/* Big screens (1080p projectors): the whole page scales up, so the
- * grid and the type steps stay the same, only larger. */
-@media (min-width: 1680px) {
-  html {
-    zoom: 1.2;
-  }
 }
 
 /* Phones: body 17, display 48. */

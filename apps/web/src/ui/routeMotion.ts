@@ -1,6 +1,5 @@
 import { reducedMotion } from "../demo/motion";
 import { SECTIONS } from "../demo/route";
-import { safeAnimate } from "./safeAnimate";
 import { hasViewTransitions, safeTransition } from "./viewTransition";
 
 /**
@@ -148,52 +147,6 @@ function until(ready: () => boolean, ms = 400): Promise<void> {
   });
 }
 
-/** A motion token in ms ("160ms" on <html>), or `fallback`. */
-function tokenMs(name: string, fallback: number): number {
-  const v = parseFloat(getComputedStyle(document.documentElement)
-    .getPropertyValue(name));
-  return Number.isFinite(v) ? v : fallback;
-}
-
-/**
- * The page under the shell's own rows: <main>'s children, stepping
- * into a single wrapper that holds the group tabs, which stay put.
- */
-function pageParts(): Element[] {
-  let at: Element | null = document.querySelector("main");
-  while (at !== null && at.children.length === 1 &&
-    at.firstElementChild?.querySelector("[data-vt]") != null) {
-    at = at.firstElementChild;
-  }
-  return at === null ? [] : [...at.children]
-    .filter((el) => !el.matches("[data-vt]"));
-}
-
-/**
- * The route cross-fade without snapshots (SNAPSHOT_MOTION is off): the
- * new page is already in place, live and pressable, and fades in over
- * --dur-route-in. Opacity only, through safeAnimate and with no fill,
- * so pointer events never stop, nothing stays part-faded if the
- * animation is dropped, and a browser without Web Animations simply
- * shows the page. The old page's 90 ms fade-out needs its picture
- * (a snapshot), so it is left out: no frame holds a page that is gone.
- * Reduced motion: nothing moves.
- */
-function crossFadeIn(): void {
-  if (reducedMotion() || typeof requestAnimationFrame !== "function") {
-    return;
-  }
-  // After React has drawn the new page (it renders on the next task).
-  requestAnimationFrame(() => {
-    const ms = tokenMs("--dur-route-in", 160);
-    if (ms < 1) return;
-    for (const el of pageParts()) {
-      safeAnimate(el, [{ opacity: 0 }, { opacity: 1 }], { duration: ms,
-        easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" });
-    }
-  });
-}
-
 /**
  * Renders the change from `from` to `to` with the section slide when
  * it is one; returns false (and renders nothing) when it is not, so
@@ -206,11 +159,11 @@ export function slideRoute(from: string, to: string, render: () => void,
   const dir = directionOf(from, to);
   if (dir === null) return false;
   if (!canMove()) {
-    // No snapshot: the page changes at once, live. Numbers, not
+    // No snapshot: the page changes at once, live, with no page fade
+    // (a work tool cuts; MOT-02). Numbers, not
     // { behavior: "instant" } (Safari before 16.4 throws on it).
     render();
     scrollTo(scrollX, 0);
-    crossFadeIn();
     return true;
   }
   run(dir, "page", () => {

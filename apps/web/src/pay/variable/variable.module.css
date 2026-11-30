@@ -179,7 +179,7 @@
   background: var(--color-text-faint);
   transform: scaleX(var(--f));
   transform-origin: 0 50%;
-  animation: fillIn var(--dur-base, 200ms) var(--ease-out, ease-out) both;
+  animation: fillIn var(--motion-move, 200ms) var(--ease-out, ease-out) both;
 }
 
 .fill:dir(rtl) {
@@ -205,7 +205,7 @@
   inset-inline-start: 2px;
   inline-size: calc(100% - 4px);
   transform: translateX(var(--at));
-  animation: markerIn var(--dur-base, 200ms) var(--ease-out, ease-out)
+  animation: markerIn var(--motion-move, 200ms) var(--ease-out, ease-out)
     both;
 }
 

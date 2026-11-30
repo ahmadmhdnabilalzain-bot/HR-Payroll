@@ -1,4 +1,3 @@
-import { gsap } from "gsap";
 import { useLayoutEffect, useRef, type RefObject } from "react";
 import { safeAnimate } from "../ui/safeAnimate";
 
