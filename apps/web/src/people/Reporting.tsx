@@ -6,6 +6,7 @@ import { useDemo } from "../demo/state";
 import { canSee, personFor, requestRows } from "../demo/time-off";
 import { RequestList } from "../home/RequestList";
 import { Avatar } from "../ui/Avatar";
+import { Button } from "../ui/Button";
 import { GradeChip, personHref } from "../ui/GradeChip";
 import { G } from "./team/org-words";
 import { RoleSheet } from "./team/RoleSheet";
@@ -96,8 +97,8 @@ export function Reporting(q: { person: Person }) {
         </div>
         <p className={s.links}>
           {role !== null && (
-            <button type="button" className={s.linkBtn}
-              onClick={() => setOpen(true)}>{G.role.open}</button>)}
+            <Button variant="quiet" size="s"
+              onClick={() => setOpen(true)}>{G.role.open}</Button>)}
           <a href={hrefOf("people", "team", "org", x.id)}>{w.inChart}</a>
           <a href={hrefOf("people", "team", "grades")}>{G.role.grades}</a>
           <a href={hrefOf("me", "policies")}>{G.role.guidelines}</a>
