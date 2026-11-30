@@ -15,6 +15,9 @@ const go = async (page: Page, hash: string): Promise<void> => {
 const h1 = (page: Page, name: string | RegExp) =>
   page.getByRole("heading", { level: 1, name });
 
+/** The register's count line (the app has its own live region too). */
+const status = (page: Page) => page.locator("main").getByRole("status");
+
 /** A section link of the contract page (the app has its own nav too). */
 const sec = (page: Page, name: string) => page.getByRole("navigation",
   { name: "Contract sections" }).getByRole("link", { name, exact: true });
@@ -119,12 +122,12 @@ test("register: filter and search", async ({ page }) => {
   await page.goto("/");
   await go(page, "#/contracts/register");
   await expect(h1(page, "Contract register")).toBeVisible();
-  await expect(page.locator("main").getByRole("status")).toContainText("10 contracts");
+  await expect(status(page)).toContainText("10 contracts");
   await page.getByLabel("Kind").selectOption("lease");
-  await expect(page.locator("main").getByRole("status")).toContainText("2 contracts");
+  await expect(status(page)).toContainText("2 contracts");
   await page.getByLabel("Kind").selectOption("");
   await page.getByLabel("Search").fill("courier");
-  await expect(page.locator("main").getByRole("status")).toContainText("1 contracts");
+  await expect(status(page)).toContainText("1 contracts");
   await page.locator("main ul a", { hasText: "CON-0005" }).first().click();
   await expect(page).toHaveURL(/contract\/con-s5/);
   await expect(page.locator("main")).toContainText("Expired");
@@ -230,7 +233,8 @@ test("a contract: add, send, sign off in order, obligation, renew",
 
     // The register shows both versions.
     await go(page, "#/contracts/register");
-    await expect(page.locator("main").getByRole("status")).toContainText("12 contracts");
+    await expect(page.locator("main").getByRole("status"))
+      .toContainText("12 contracts");
     expect(bad).toEqual([]);
   });
 
