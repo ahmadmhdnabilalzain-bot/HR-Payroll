@@ -31,6 +31,27 @@ export function notComputedKey(key: string): NotComputed {
   return notComputed(reason);
 }
 
+/** The reason shown when a date falls before the first labour pack. */
+export const NO_PACK_REASON =
+  "no rule pack for dates before 2022-02-02";
+
+/**
+ * The pack for a date, or the not-computed answer when no pack covers
+ * it (a date before 2022-02-02). Any other error still throws.
+ */
+export function packOrNotComputed(onDate: string,
+  packs: readonly RulePack[] = LABOUR_RULES_PACKS):
+  RulePack | NotComputed {
+  try {
+    return labourPack(onDate, packs);
+  } catch (e) {
+    if (e instanceof EngineError && e.code === "NO_PACK_FOR_DATE") {
+      return notComputed(NO_PACK_REASON);
+    }
+    throw e;
+  }
+}
+
 export const WORDING_READ = "as we read it";
 export const REMINDER_LABEL = "a reminder set by the company, not a filing";
 

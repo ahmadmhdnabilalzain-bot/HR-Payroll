@@ -125,6 +125,19 @@ describe("probation check", () => {
     expect(whyNotProbation({ ...f, months: 0 }, [])).toBe("bad-months");
     expect(whyNotProbation({ ...f, empId: "" }, [])).toBe("bad-person");
   });
+  it("a start before the first rule pack is not checked, not a crash",
+    () => {
+      const old = { startDate: "2021-06-01", months: 6, passed: true,
+        end: "2021-12-01", from: "workforce" };
+      const c = checkPeriods([old], AS_OF);
+      expect(c.notChecked).toBe(true);
+      expect(c.flags).toEqual([]);
+      expect(whyNotProbation({ empId: "e1", start: "2021-06-01",
+        months: 3, otherEntity: false, note: "" }, [old])).toBeNull();
+      expect(checkPeriods([old, { ...old, startDate: "2026-08-01",
+        months: 3 }], AS_OF).flags).toEqual(["second"]);
+      expect(sayIn("ar")("flagNoPack").length).toBeGreaterThan(5);
+    });
   const add = (o: Partial<Extract<PartTimeOp, { op: "prob-add" }>>):
   PartTimeOp => ({ op: "prob-add", empId: "e1", start: "2026-09-01",
     months: 3, otherEntity: false, note: "",

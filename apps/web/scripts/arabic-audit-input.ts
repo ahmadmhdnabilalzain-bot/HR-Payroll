@@ -5,12 +5,15 @@ import { flatten } from "../src/i18n/t";
 
 /**
  * Keys that exist only for the WPS route (the tenant-wps test lists
- * the same four). A tenant off that route never sees them, so the WPS
+ * the same ones). A tenant off that route never sees them, so the WPS
  * wording scan skips them.
  */
 export const WPS_ONLY_KEYS: ReadonlySet<string> = new Set([
   "payrun.paySubWps", "payrun.readyWps", "payrun.routeNote",
   "errors.COMPANY_WPS_SETTINGS_MISSING",
+  // The labour-rules WPS reference page names the system it tests.
+  "labourrules.wpsTitle", "labourrules.wpsOutside",
+  "labourrules.ncHireWpsSetupDays", "labourrules.whyHireWpsSetupDays",
 ]);
 
 /** The live catalogues, flattened, with the allowances. */
