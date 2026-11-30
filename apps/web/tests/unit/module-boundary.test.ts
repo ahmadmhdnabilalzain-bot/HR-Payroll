@@ -57,7 +57,10 @@ export interface Violation { file: string; from: string; to: string;
  * a module's public entry. The removal kit strips each in one line. */
 export function allowedCoreEdge(e: Edge, to: string): boolean {
   const hook = /^apps\/web\/src\/ledger\/(books|derive)\.ts$/;
-  if (hook.test(e.file) && e.spec.endsWith(`${to}/postings`)) return true;
+  if (hook.test(e.file) && (e.spec.endsWith(`${to}/postings`) ||
+    e.spec.endsWith(`${to}/ports`))) return true;
+  // The adapter folder is where two optional modules meet (wiring map).
+  if (e.file.startsWith("apps/web/src/wiring/")) return true;
   if (e.file === `packages/api/src/routes/${to}.ts`) return true;
   return /^packages\/[\w-]+\/src\/index\.ts$/.test(e.file);
 }
@@ -102,6 +105,10 @@ export const KNOWN_EXCEPTIONS: readonly
     reason: "nav area file lives in nav; move into okr/module.ts" },
   { from: "apps/web/src/shell/CompanyStatus.tsx", to: "okr",
     reason: "status strip shows OKR health; needs an okr port" },
+  { from: "apps/web/src/ux/people/Onion.tsx", to: "okr",
+    reason: "people onion view reads OKR records; needs an okr port" },
+  { from: "apps/web/src/ux/people/board.ts", to: "okr",
+    reason: "people board reads OKR records; needs an okr port" },
   { from: "apps/web/src/accountant/sample.ts", to: "okr",
     reason: "accountant sample data quotes OKR records" },
   { from: "apps/web/src/it/ItAskForm.tsx", to: "fleet",
@@ -179,14 +186,20 @@ describe("import boundary on the real source", () => {
     expect(stale.map((k) => `${k.from} -> ${k.to}`)).toEqual([]);
   });
 
-  it("books.ts and derive.ts import only <module>/postings", () => {
+  it("books.ts and derive.ts import only <module>/postings or ports", () => {
     for (const f of ["books.ts", "derive.ts"]) {
       const path = `apps/web/src/ledger/${f}`;
       if (!existsSync(join(REPO, path))) continue;
       const bad = edgesOf(path, readRepo(path))
-        .filter((e) => optionalOf(e.to) && !e.spec.endsWith("/postings"));
+        .filter((e) => optionalOf(e.to) && !/\/(postings|ports)$/.test(e.spec));
       expect(bad.map((e) => e.spec), path).toEqual([]);
     }
+  });
+
+  it("nothing outside wiring imports an adapter (wiring map)", () => {
+    const bad = edges.filter((e) => e.to === "wiring" &&
+      e.from !== "wiring").map((e) => `${e.file} -> ${e.spec}`);
+    expect(bad).toEqual([]);
   });
 
   it("every commercial folder that exists is scanned (rule 3)", () => {

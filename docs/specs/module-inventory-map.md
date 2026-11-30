@@ -38,6 +38,10 @@ owns a state slice.
 | `setup-access` | setup/access | - | all | - | - | yes |
 | `setup-auditor` | setup/auditor | - | all | - | - | yes |
 | `setup-erp` | setup/erp | - | all | - | - | - |
+| `uxflow` | ux/flow | - | all | - | - | yes |
+| `uxpeople` | ux/people | - | all | - | - | - |
+| `uxshell` | ux/shell | - | all | - | - | yes |
+| `wiring` | wiring | - | all | - | - | - |
 | `setup-more` | setup/more | - | all | - | - | yes |
 | `setup-privacy` | setup/privacy | - | all | - | - | yes |
 | `setup-rule-change` | setup/rule-change | - | all | - | - | yes |
@@ -464,6 +468,11 @@ Checklist:
    `scripts/removal/` so a client copy can delete it.
 8. Add its id to `COMMERCIAL_IDS` only if it is commercial.
 9. Add a row to section 1 of this page.
+
+The `wiring` module holds the adapters between the commercial modules
+(see docs/specs/module-wiring-map.md); the boundary test lets files in
+`apps/web/src/wiring/` import optional modules and fails if anything
+outside it imports an adapter.
 
 ## 5. Honest gaps
 - `assets` and `budgets` are in no `scripts/removal/` group yet, so a
