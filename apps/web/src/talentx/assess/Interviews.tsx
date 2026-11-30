@@ -47,7 +47,9 @@ function SlotCard(p: { slot: Slot }) {
   return (
     <li className={s.card} data-slot={slot.id}>
       <div className={s.head}>
-        <h2 className={s.h2}>{cand2}</h2>
+        <h2 className={s.h2}>
+          <a href={`#/talent-assess/candidate/${slot.candidateId}`}>
+            {cand2}</a></h2>
         <span className={s.text}>{whenText(slot.startsAt, lang, say)}</span>
       </div>
       <p className={s.muted}>{say("int.panel", { names:
