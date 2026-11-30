@@ -4,7 +4,10 @@ import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
 import { useRowLink } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
-import { Amt, crumb, Page, Status, Tabs } from "./Bits";
+import { Amt, crumb, headState, Page, Status, Tabs, trail } from
+  "./Bits";
+import { DocSheet, Facts } from "./doc";
+import { DataTable, type Column } from "../ui/DataTable";
 import { receivedBy } from "./derive";
 import type { Order, Receipt } from "./model";
 import { stockPort } from "./ports";
@@ -20,26 +23,6 @@ import g from "./purchase-gr.module.css";
 import s from "../payables/payables.module.css";
 
 /** Goods receipt (area 4): the list, the form and one receipt. */
-
-function ReceiptRow(p: { pur: Pur; r: Receipt }) {
-  const { pur, r } = p;
-  const o = pur.p.orders.find((x) => x.id === r.orderId);
-  const row = useRowLink({ href: hrefOf("purchase", "receipts", r.id) });
-  return (
-    <li {...row} className={`${row.className} ${s.row}`}>
-      <div className={s.rowMain}>
-        <a href={hrefOf("purchase", "receipts", r.id)}>
-          <strong>{r.number}</strong></a>
-        <span>{o?.number ?? ""} {o === undefined ? ""
-          : pur.supplier(o.supplierId)}</span>
-        <span className={s.muted}>{pur.say("gr.rowMeta", {
-          date: pur.day(r.date), who: pur.who(r.by) })}</span>
-        {r.deliveryNote !== "" && <span className={s.muted}>
-          {pur.say("gr.noteNo", { n: r.deliveryNote })}</span>}
-      </div>
-    </li>
-  );
-}
 
 function WaitingRow(p: { pur: Pur; o: Order }) {
   const { pur, o } = p;
@@ -88,6 +71,17 @@ export function ReceiptList(p: { pur: Pur }) {
       o === undefined ? "" : pur.supplier(o.supplierId)]
       .some((t) => t.toLowerCase().includes(needle));
   });
+  const cols: Column<Receipt>[] = [
+    { key: "n", head: say("col.number"), cell: (r) => r.number },
+    { key: "o", head: say("col.order"),
+      cell: (r) => orderOf(r.orderId)?.number ?? "" },
+    { key: "s", head: say("col.supplier"), cell: (r) => {
+      const o = orderOf(r.orderId);
+      return o === undefined ? "" : pur.supplier(o.supplierId);
+    } },
+    { key: "d", head: say("col.date"), cell: (r) => pur.day(r.date) },
+    { key: "b", head: say("col.by"), cell: (r) => pur.who(r.by) },
+    { key: "t", head: say("col.dnote"), cell: (r) => r.deliveryNote }];
   return (
     <Page title={say("gr.title")}>
       <Tabs at="receipts" say={say} />
@@ -119,9 +113,9 @@ export function ReceiptList(p: { pur: Pur }) {
       {pur.p.receipts.length === 0 && <Empty compact title={say("gr.none")} />}
       {pur.p.receipts.length > 0 && rows.length === 0 && (
         <Empty compact title={say("gr.noMatch")} />)}
-      <ul className={s.rows}>
-        {rows.map((r) => <ReceiptRow key={r.id} pur={pur} r={r} />)}
-      </ul>
+      {rows.length > 0 && <DataTable caption={say("gr.title")}
+        columns={cols} rows={rows} rowKey={(r) => r.id}
+        href={(r) => hrefOf("purchase", "receipts", r.id)} />}
     </Page>
   );
 }
@@ -244,8 +238,9 @@ export function ReceiptPage(p: { pur: Pur; id: string }) {
   const o = r === undefined ? undefined
     : pur.p.orders.find((x) => x.id === r.orderId);
   if (r === undefined || o === undefined) {
-    return <Page title={say("gr.title")}><Tabs at="receipts" say={say} />
-      {crumb(pur, "gr.back", ["receipts"])}
+    return <Page title={say("gr.title")}
+      crumbs={trail(pur, "gr.title", ["receipts"])}>
+      <Tabs at="receipts" say={say} />
       <p className={s.error}>{say("gr.gone")}</p></Page>;
   }
   const stock = stockPort();
@@ -262,65 +257,53 @@ export function ReceiptPage(p: { pur: Pur; id: string }) {
     toast.show(say("gr.undone"));
     navigate("purchase", "receipts");
   };
+  const cols: Column<(typeof ls)[number]>[] = [
+    { key: "l", head: say("gr.line"), cell: (l) => l.description },
+    { key: "o", head: say("gr.ordered"), end: true,
+      cell: (l) => qtyText(l.orderedMilli) },
+    { key: "b", head: say("gr.before"), end: true,
+      cell: (l) => qtyText(l.beforeMilli) },
+    { key: "t", head: say("gr.thisOne"), end: true,
+      cell: (l) => qtyText(l.nowMilli) },
+    { key: "v", head: say("gr.value"), end: true,
+      cell: (l) => <Amt n={l.value} /> }];
   return (
-    <Page title={say("gr.heading", { n: r.number })}>
+    <Page title={say("gr.heading", { n: r.number })}
+      crumbs={trail(pur, "gr.title", ["receipts"])}
+      state={headState("signed-off", say("gr.recorded"))}>
       <Tabs at="receipts" say={say} />
-      {crumb(pur, "gr.back", ["receipts"])}
-      <div className={s.actions}>
-        <Status state="signed-off" word={say("gr.recorded")} />
-      </div>
-      <ul className={s.where}>
-        <li><strong>{say("gr.order")}</strong> <a href={hrefOf("purchase",
-          "orders", o.id)}>{o.number}</a></li>
-        <li><strong>{say("gr.supplier")}</strong> {sup || "-"}</li>
-        <li><strong>{say("gr.date")}</strong> {pur.day(r.date)}</li>
-        <li><strong>{say("gr.dn")}</strong> {r.deliveryNote || "-"}</li>
-        <li><strong>{say("gr.by")}</strong> {pur.who(r.by)}, {pur.day(r.on)}
-        </li>
-        {r.note !== "" && <li><strong>{say("gr.noteLabel")}</strong> {r.note}
-        </li>}
-      </ul>
-      <div className={s.scroll}>
-        <table className={s.table}>
-          <thead><tr><th>{say("gr.line")}</th>
-            <th className={s.num}>{say("gr.ordered")}</th>
-            <th className={s.num}>{say("gr.before")}</th>
-            <th className={s.num}>{say("gr.thisOne")}</th>
-            <th className={s.num}>{say("gr.value")}</th></tr></thead>
-          <tbody>
-            {ls.map((l) => (
-              <tr key={l.orderLineId}><td>{l.description}</td>
-                <td className={s.num}>{qtyText(l.orderedMilli)}</td>
-                <td className={s.num}>{qtyText(l.beforeMilli)}</td>
-                <td className={s.num}>{qtyText(l.nowMilli)}</td>
-                <td className={s.num}><Amt n={l.value} /></td></tr>))}
-          </tbody>
-          <tfoot><tr><th colSpan={4}>{say("gr.valueTotal")}</th>
-            <td className={s.num}><Explainable explanation={why}>
-              <Amt n={receivedValue(ls)} /></Explainable></td></tr></tfoot>
-        </table>
-      </div>
-      {stock.on && <p className={s.note}>{say("gr.stockEffect", {
-        n: moves.length })}</p>}
+      <DocSheet pur={pur} label={say("doc.gr")} title={say("doc.gr")}
+        reference={r.number} date={pur.day(r.date)}>
+        <Facts items={[
+          [say("gr.order"), <a key="o" href={hrefOf("purchase", "orders",
+            o.id)}>{o.number}</a>],
+          [say("gr.supplier"), sup || "-"],
+          [say("gr.date"), pur.day(r.date)],
+          [say("gr.dn"), r.deliveryNote || "-"],
+          [say("gr.by"), `${pur.who(r.by)}, ${pur.day(r.on)}`],
+          ...(r.note === "" ? [] : [[say("gr.noteLabel"), r.note] as
+            [string, string]]),
+          [say("doc.related"), <span key="rel">
+            {journal === undefined ? say("gr.whereNoJournal")
+              : say("gr.whereJournal", { dr: journal.lines.filter((l) =>
+                l.debit > 0n).map((l) => acctLabel(l.account, pur.lang))
+                .join(", "), cr: acctLabel("2020", pur.lang) })}
+            {pur.pay !== null && <>{" "}{say("gr.whereBills")}{" "}<a
+              href={hrefOf("purchase", "bills")}>{say("tab.bills")}</a>
+            </>}</span>]]} />
+        <DataTable caption={say("gr.heading", { n: r.number })}
+          columns={cols} rows={ls} rowKey={(l) => l.orderLineId}
+          totals={{ l: say("gr.valueTotal"), v: <Explainable
+            explanation={why}><Amt n={receivedValue(ls)} /></Explainable> }} />
+        {stock.on && moves.length > 0 && <p className={s.note}>
+          {say("gr.stockEffect", { n: moves.length })}</p>}
+      </DocSheet>
       {stop === null && (
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={undo}>{say("gr.undo")}</button></div>)}
       {stop !== null && stop !== "not-yours" && r.by === pur.me && (
         <p className={s.muted}>{say(STOP_WORD[stop])}</p>)}
-      <h2 className={s.h2}>{say("gr.where")}</h2>
-      <ul className={s.where}>
-        <li>{say("gr.whereList")} <a href={hrefOf("purchase", "receipts")}>
-          {say("tab.receipts")}</a></li>
-        <li>{say("gr.whereOrder")} <a href={hrefOf("purchase", "orders",
-          o.id)}>{o.number}</a></li>
-        <li>{journal === undefined ? say("gr.whereNoJournal")
-          : say("gr.whereJournal", { dr: journal.lines.filter((l) =>
-            l.debit > 0n).map((l) => acctLabel(l.account, pur.lang))
-            .join(", "), cr: acctLabel("2020", pur.lang) })}</li>
-        {pur.pay !== null && <li>{say("gr.whereBills")} <a href={hrefOf(
-          "purchase", "bills")}>{say("tab.bills")}</a></li>}
-      </ul>
     </Page>
   );
 }

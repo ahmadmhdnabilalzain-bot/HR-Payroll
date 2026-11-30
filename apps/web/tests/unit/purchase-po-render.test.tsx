@@ -130,7 +130,8 @@ describe("order and settings pages", () => {
     fireEvent.change(screen.getByLabelText("Search"),
       { target: { value: "stationery" } });
     expect(r.container.textContent).toContain("2 of 5 orders shown");
-    expect(r.container.textContent).toContain("PO-0005 v1");
+    expect(r.container.textContent).toContain("PO-0005");
+    expect(r.container.textContent).not.toContain("PO-0005 v1");
   });
 
   it("starts an order from a requisition without a supplier", async () => {
