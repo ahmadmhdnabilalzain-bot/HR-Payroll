@@ -97,3 +97,7 @@ export const ersick: ArOf<typeof en> = {
   noteRevoked: "سُحبت القضية عن إجازتك المرضية",
   noteRevokedBody: "سحبت الموارد البشرية القضية. تبقى في السجل.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { ersick: typeof ersick }
+}

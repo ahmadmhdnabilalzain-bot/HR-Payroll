@@ -348,3 +348,7 @@ export const errors: ArOf<typeof en> = {
   PRIVACY_REMOVAL_OFF: "الحذف عند الطلب متوقف في سياسة الشركة.",
   PRIVACY_REMOVAL_DECIDED: "صدر قرار في هذا الطلب بالفعل.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { errors: typeof errors }
+}

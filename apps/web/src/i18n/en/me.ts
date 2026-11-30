@@ -44,3 +44,7 @@ export const me = {
   openPayslip: "Open October payslip",
   upcoming: "Booked and waiting",
 };
+
+declare module "../types" {
+  interface EnCatalogParts { me: typeof me }
+}

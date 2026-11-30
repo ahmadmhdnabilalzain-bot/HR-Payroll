@@ -82,3 +82,7 @@ export const nav: ArOf<typeof en> = {
   undoTitle: "ما يمكنك التراجع عنه",
   undoDo: "تراجع: {what}",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { nav: typeof nav }
+}

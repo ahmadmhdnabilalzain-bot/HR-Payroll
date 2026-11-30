@@ -302,3 +302,7 @@ export const learning = {
   errMandatory: "A required course is assigned, not chosen.",
   errAlreadyIn: "You are already on this course.",
 };
+
+declare module "../types" {
+  interface EnCatalogParts { learning: typeof learning }
+}

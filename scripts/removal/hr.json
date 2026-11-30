@@ -252,7 +252,8 @@
   "apps/web/tests/unit/time-finish.test.ts",
   "apps/web/tests/unit/verify-wp27.test.ts",
   "apps/web/tests/unit/warnings-render.test.tsx",
-  "apps/web/tests/unit/warnings.test.ts"
+  "apps/web/tests/unit/warnings.test.ts",
+  "apps/web/e2e/shards.d/hr.json"
  ],
  "edits": [
   {
@@ -4951,33 +4952,6 @@
    "replace": ""
   },
   {
-   "file": "apps/web/tests/unit/module-state.test.ts",
-   "find": "  \"src/absence/load.ts\": \"loader cache\",\n",
-   "replace": ""
-  },
-  {
-   "file": "apps/web/tests/unit/module-state.test.ts",
-   "find": "  \"src/people/referrals/load.ts\": \"loader cache\",\n",
-   "replace": ""
-  },
-  {
-   "file": "apps/web/tests/unit/module-state.test.ts",
-   "regex": true,
-   "find": "  \"src/pe[^]*?er, loaded once\",\n",
-   "replace": ""
-  },
-  {
-   "file": "apps/web/tests/unit/module-state.test.ts",
-   "regex": true,
-   "find": "  \"src/pe[^]*?gth\",\n",
-   "replace": ""
-  },
-  {
-   "file": "apps/web/tests/unit/module-state.test.ts",
-   "find": "  \"src/okr/store.ts\": \"memo keyed by what it reads\",\n",
-   "replace": ""
-  },
-  {
    "file": "apps/web/tests/unit/ops-bb4.test.ts",
    "find": "  exceptionsToday,\n",
    "replace": ""
@@ -5130,160 +5104,6 @@
    "file": "apps/web/tests/unit/tenant-inline.test.ts",
    "find": "    expect(Object.keys(now).length).toBeGreaterThan(20);\n",
    "replace": "    expect(Object.keys(now).length).toBeGreaterThan(10);\n"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "regex": true,
-   "find": " {4}\"s[^]*?leet\"\\)\\),\n",
-   "replace": "@@H1@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@H1@@",
-   "replace": "    \"seats\", \"home-me\", \"w1c-misc\", \"messages@@Z191@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@Z191@@",
-   "replace": "\", \"priv@@H2@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@H2@@",
-   "replace": "acy\", \"fix1-consistency\",\n    \"fix4\", \"action-@@Z192@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@Z192@@",
-   "replace": "first\", @@H3@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@H3@@",
-   "replace": "\"session-reminder\", \"arabic-rtl\")),\n  shard(\"pa@@Z193@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@Z193@@",
-   "replace": "y\", \"qu@@H4@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@H4@@",
-   "replace": "ick\", 20, spec(\n    \"cost-wp12\",\n    \"pdf\", \"@@Z194@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@Z194@@",
-   "replace": "checks-wp@@H5@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@H5@@",
-   "replace": "\", \n    )),\n  shard(\"people\", \"quick\", 25, spe@@Z195@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@Z195@@",
-   "replace": "c(\"team@@H6@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@H6@@",
-   "replace": "\", \"org-grades-bb3\", \"policies-h15\",\n    \"home@@Z196@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@Z196@@",
-   "replace": "-people-d@@H7@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@H7@@",
-   "replace": "\", \"open-document\", \"docread\")),\n  shard(\"requ@@Z197@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@Z197@@",
-   "replace": "ests\", @@H8@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@H8@@",
-   "replace": "\"quick\", 20, spec(\"ask-words\", \"asks-bb1\", \"op@@Z198@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@Z198@@",
-   "replace": "s-bb4\",@@H9@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@H9@@",
-   "replace": "\n    \"audit-room\", \"audit-grows\")),\n  shard(\"t@@Z199@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@Z199@@",
-   "replace": "ime\", \"@@H10@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@H10@@",
-   "replace": "quick\", 20, spec(\"planning-wp25\")),\n"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "regex": true,
-   "find": " {4}\"i[^]*?s\"\\)\\),\n",
-   "replace": "@@H11@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@H11@@",
-   "replace": "    \"intel-governance\", \"intel-ops\", \"intel-peop@@Z200@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@Z200@@",
-   "replace": "le\", \"i@@H12@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@H12@@",
-   "replace": "ntel-workforce\")),\n  shard(\"reports\", \"quick\", @@Z201@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@Z201@@",
-   "replace": "20, spec(@@H13@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@H13@@",
-   "replace": "\"reports-wp7\", \"data-display\",\n    \"explain-fig@@Z202@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@Z202@@",
-   "replace": "ures\", @@H14@@"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "@@H14@@",
-   "replace": "\"sweep-wp19-reports\")),\n"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "regex": true,
-   "find": "  shard\\(\"res[^]*?n\"\\)\\),\n",
-   "replace": ""
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "regex": true,
-   "find": "  shard\\(\"payabl[^]*?ings\"\\)\\),\n",
-   "replace": "  shard(\"payables\", \"quick\", 15, spec(\"payables\")),\n"
   },
   {
    "file": "apps/web/src/demo/approvals.ts",
@@ -6725,128 +6545,8 @@
   },
   {
    "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K1@@",
-   "replace": "import { HR_GONE } from \"../helpers/files\";\nimport@@K2@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K2@@",
-   "replace": " { filesUnder, readWeb } from \"../helpers/files\";"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
    "find": "\"tests/unit/fixtures/today-set.json\"));\n",
    "replace": "@@K3@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K3@@",
-   "replace": "\"tests/unit/fixtures/today-set.json\"));\nconst keep@@K4@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K4@@",
-   "replace": "Hr = (x: string): boolean => !HR_GONE.has(x);\nconst @@K5@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K5@@",
-   "replace": "onlyHr = (o: Record<string, string>) =>\n  Object.fro@@K6@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K6@@",
-   "replace": "mEntries(Object.entries(o).filter(([k]) => keepHr(k))@@K7@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K7@@",
-   "replace": ");\ntoday.areas = today.areas.filter((a) => keepHr(a[@@K8@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K8@@",
-   "replace": "0] ?? \"\"));\ntoday.sections = today.sections.filter@@K9@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K9@@",
-   "replace": "(keepHr);\ntoday.views = today.views.filter(keepHr);@@K10@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K10@@",
-   "replace": "\ntoday.itemTypes = today.itemTypes.filter(keepHr);\n@@K11@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K11@@",
-   "replace": "today.fixKinds = today.fixKinds.filter(keepHr);\ntoda@@K12@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K12@@",
-   "replace": "y.reducers = onlyHr(today.reducers);\ntoday.initialKe@@K13@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K13@@",
-   "replace": "ys = today.initialKeys.filter(keepHr);\ntoday.initial@@K14@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K14@@",
-   "replace": " = onlyHr(today.initial);\ntoday.auditCases = today.a@@K15@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K15@@",
-   "replace": "uditCases.filter(keepHr);\n// \"gov\" is still an ite@@K16@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K16@@",
-   "replace": "m kind, \"steps\" still a fix kind.\ntoday.fixKinds =@@K17@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K17@@",
-   "replace": " today.fixKinds.filter((x) => x !== \"gov\");\ntoday.@@K18@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K18@@",
-   "replace": "initialKeys = today.initialKeys.filter((x) => x !== @@K19@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K19@@",
-   "replace": "\"steps\");\ndelete today.initial[\"steps\"];\n"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "  slices: 16,\n};\n",
-   "replace": "@@K20@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K20@@",
-   "replace": "  slices: 16,\n};\nfor (const k of [\"areas\", \"sect@@K21@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K21@@",
-   "replace": "ions\", \"itemKinds\", \"fixKinds\",\n  \"reducers\",@@K22@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K22@@",
-   "replace": " \"stateKeys\", \"audits\"] as const) {\n  ADDED[k] =@@K23@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K23@@",
-   "replace": " ADDED[k].filter(keepHr);\n}\n"
   },
   {
    "file": "apps/web/tests/unit/kernel-registry.test.ts",
@@ -6867,31 +6567,6 @@
   },
   {
    "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K24@@",
-   "replace": "\"asks\", \"tasks-assigned\", \"tasks-swap\",\n      @@K25@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K25@@",
-   "replace": "  // Added with 24aq, 24aw, 24ax and 24bb, after the @@K26@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K26@@",
-   "replace": "legacy ones, by id.\n        \"gexport\", \"leaveadv@@K27@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K27@@",
-   "replace": "\", \"ledger\", \"otherpay\",\n        \"pay\", \"pay@@K28@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K28@@",
-   "replace": "ables\", \"payrun\"]);"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
    "find": ".toEqual([\"pro\"]);",
    "replace": ".toEqual([]);"
   },
@@ -6900,21 +6575,6 @@
    "regex": true,
    "find": "\"hiring\", \"asks\", \"recruiting\"[^]*?\"warnings\"\\]\\);",
    "replace": "@@K29@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K29@@",
-   "replace": "\"asks\", \"exitdocs\", \"gexport\", \"leaveadv\", \"@@K30@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K30@@",
-   "replace": "ledger\",\n        \"otherpay\", \"pay\", \"payables@@K31@@"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "@@K31@@",
-   "replace": "\", \"payrun\"]);"
   }
  ]
 }

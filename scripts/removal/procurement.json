@@ -14,21 +14,12 @@
     "packages/demo-data/src/purchase*",
     "apps/web/e2e/purchase*",
     "apps/web/tests/unit/purchase*",
-    "apps/web/e2e/leak-routes.d/purchase.json"
+    "apps/web/e2e/leak-routes.d/purchase.json",
+    "apps/web/e2e/shards.d/procurement.json"
   ],
   "strip": [
     {
-      "file": "apps/web/scripts/e2e-shards.mjs",
-      "pattern": "^.*\\bpurchase[\\w.-]*\\.spec\\.ts.*\\n",
-      "optional": true
-    },
-    {
       "file": "apps/web/tests/unit/kernel-registry.test.ts",
-      "pattern": "^.*[\"']purchase[\"'].*\\n",
-      "optional": true
-    },
-    {
-      "file": "apps/web/tests/unit/module-state.test.ts",
       "pattern": "^.*[\"']purchase[\"'].*\\n",
       "optional": true
     },

@@ -527,3 +527,7 @@ export const swProMeDocs = {
     other: "{name}, {count} pages",
   },
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swProMeDocs: typeof swProMeDocs }
+}

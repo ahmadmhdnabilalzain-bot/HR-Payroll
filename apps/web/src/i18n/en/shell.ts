@@ -128,3 +128,7 @@ export const shell = {
   toArabic: "Switch to Arabic (right to left)",
   toEnglish: "Switch to English (left to right)",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { shell: typeof shell }
+}

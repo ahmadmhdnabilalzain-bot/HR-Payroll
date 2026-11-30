@@ -45,3 +45,7 @@ export const payfx: ArOf<typeof en> = {
   bonusDecline: "رفض",
   bonusWaitingFor: "بانتظار {name}",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { payfx: typeof payfx }
+}

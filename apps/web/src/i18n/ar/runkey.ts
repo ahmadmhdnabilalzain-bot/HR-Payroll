@@ -27,3 +27,7 @@ export const runkey: ArOf<typeof en> = {
   none: "لم يبدأ أي مسيّر من هذه الصفحة بعد.",
   listHead: "المسيّرات التي بدأت هنا",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { runkey: typeof runkey }
+}

@@ -45,3 +45,7 @@ export const payfx = {
   bonusDecline: "Decline",
   bonusWaitingFor: "Waiting for {name}",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { payfx: typeof payfx }
+}

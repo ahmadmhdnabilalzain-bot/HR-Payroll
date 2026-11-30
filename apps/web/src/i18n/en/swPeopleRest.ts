@@ -345,3 +345,7 @@ export const swPeopleRest = {
   verWithin90: "Within 90 days",
   verTakenIn: "Taken in",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swPeopleRest: typeof swPeopleRest }
+}

@@ -142,3 +142,63 @@ kept beside its group file.
 - sales: status: see scripts/removal/*.md
 - inventory: status: see scripts/removal/*.md
 - procurement: status: see scripts/removal/*.md
+
+## Catalogues are found by glob
+
+`apps/web/src/i18n/en/index.ts` and `ar/index.ts` hold no import list.
+They `import.meta.glob` every `./<name>.ts` in their folder (not
+`index.ts`, not a name with a hyphen) and `collectCatalogue`
+(`i18n/catalogue.ts`) merges them in file-name order. The namespace is
+the file name and the file must export exactly that name; a clash or a
+mismatch throws with the file names.
+
+- Add a catalogue: add `en/<name>.ts` and `ar/<name>.ts`. No edit.
+- Delete a module: delete its catalogue files in both folders.
+- Types: each file ends with a `declare module "../types"` block that
+  adds its own member to `EnCatalogParts` or `ArCatalogParts`, so the
+  `t()` key union stays exact with no central list. A missing Arabic
+  file fails typecheck (`ArOf<EnCatalog>`).
+- A file named with a hyphen (`errors-time.ts`, `labourrules-unwired.ts`)
+  is a helper, never a namespace; copy that block from a sibling file
+  when a new namespace is wanted.
+- Name a module's own files after its namespace; a file mixing modules
+  (`errors`, `common`, `nav`, `shell`) stays where it is.
+
+## 9. Registries are per module
+
+Two central tests used to list every module's areas, sections, action
+types, state keys and reviewed module-level state. A list like that is
+a merge conflict between build branches and an `edit` entry in the
+removal kit. They are now per module:
+
+- `kernel.expect.ts` in a module folder exports its areas, sections,
+  itemKinds, fixKinds, reducers, audits, stateKeys and `slices` count.
+  `kernel-registry.test.ts` finds them with a glob and adds them up.
+- `state.reviewed.ts` in a module folder maps each of its files that
+  holds module-level state to the reason it is safe.
+  `module-state.test.ts` finds them with a glob.
+
+Adding a module edits neither test; deleting the folder removes its
+expectations. A module without a file adds nothing, so anything it
+registers that no file explains still fails loudly. The frozen `today`
+baseline and the core's own reviewed files stay in the two tests.
+
+## E2E shards are per module
+
+The shard names, groups and time limits live in
+`apps/web/scripts/e2e-shards.mjs`. Which specs sit in which quick shard
+is data in `apps/web/e2e/shards.d/<module>.json`, one file per module:
+`{"<shard name>": ["spec-name", ...]}`, found by a directory read.
+
+- A new spec goes in the shards.d file of its module. A spec in no file
+  fails `pnpm e2e:shard verify` and `scripts/e2e-shards.test.mjs`.
+- A file naming a spec that does not exist fails the same way, with
+  the file to delete in the message.
+- A client copy that removes a module deletes its specs and its
+  shards.d file (`hr`, `payroll`, `finance`, `finance-payroll`, `sales`,
+  `inventory`, `procurement`): the removal kit does this, with no edit
+  to `e2e-shards.mjs`. A quick shard left with no spec drops out.
+- `finance-payroll.json` holds the specs both groups delete (`recon`,
+  `sandbox-ledger`); either removal deletes it.
+- The walks and failopen shards are platform and list their specs in
+  `e2e-shards.mjs`.

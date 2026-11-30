@@ -153,3 +153,7 @@ export const devices = {
   noteTitle: "Device punches to match",
   noteText: "Punches from attendance devices are waiting: {n}.",
 };
+
+declare module "../types" {
+  interface EnCatalogParts { devices: typeof devices }
+}

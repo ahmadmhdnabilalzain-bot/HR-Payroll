@@ -221,3 +221,7 @@ export const hirecost: ArOf<typeof en> = {
   linksTitle: "تكلفة التوظيف والاحتفاظ بالبيانات",
   noAccess: "هذه الصفحة لقسم الموارد البشرية والمدير العام فقط.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { hirecost: typeof hirecost }
+}

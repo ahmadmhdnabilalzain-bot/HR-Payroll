@@ -142,3 +142,7 @@ export const parttime: ArOf<typeof en> = {
     "الخدمة: {n} محتسبة.",
   linksTitle: "الدوام الجزئي والتجربة",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { parttime: typeof parttime }
+}

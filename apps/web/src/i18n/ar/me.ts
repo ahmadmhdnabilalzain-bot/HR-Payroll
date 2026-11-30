@@ -50,3 +50,7 @@ export const me: ArOf<typeof en> = {
   openPayslip: "فتح قسيمة أكتوبر",
   upcoming: "المحجوزة والمنتظرة",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { me: typeof me }
+}

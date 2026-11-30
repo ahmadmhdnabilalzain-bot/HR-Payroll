@@ -145,3 +145,7 @@ export const parttime = {
     "service period: {n} counted.",
   linksTitle: "Part-time and probation",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { parttime: typeof parttime }
+}

@@ -25,36 +25,17 @@
     "packages/demo-data/src/sales*",
     "apps/web/e2e/sales*",
     "apps/web/tests/unit/sales*",
-    "apps/web/e2e/leak-routes.d/sales.json"
+    "apps/web/e2e/leak-routes.d/sales.json",
+    "apps/web/e2e/shards.d/sales.json"
   ],
   "strip": [
     {
-      "file": "apps/web/scripts/e2e-shards.mjs",
-      "pattern": "^.*\\bcrm[\\w.-]*\\.spec\\.ts.*\\n",
-      "optional": true
-    },
-    {
       "file": "apps/web/tests/unit/kernel-registry.test.ts",
       "pattern": "^.*[\"']crm[\"'].*\\n",
       "optional": true
     },
     {
-      "file": "apps/web/tests/unit/module-state.test.ts",
-      "pattern": "^.*[\"']crm[\"'].*\\n",
-      "optional": true
-    },
-    {
-      "file": "apps/web/scripts/e2e-shards.mjs",
-      "pattern": "^.*\\bsales[\\w.-]*\\.spec\\.ts.*\\n",
-      "optional": true
-    },
-    {
       "file": "apps/web/tests/unit/kernel-registry.test.ts",
-      "pattern": "^.*[\"']sales[\"'].*\\n",
-      "optional": true
-    },
-    {
-      "file": "apps/web/tests/unit/module-state.test.ts",
       "pattern": "^.*[\"']sales[\"'].*\\n",
       "optional": true
     },

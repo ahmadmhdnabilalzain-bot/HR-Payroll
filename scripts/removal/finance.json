@@ -121,7 +121,9 @@
   "packages/api/tests/posting-event-lists.test.ts",
   "packages/contract/tests/ledger-reports-examples.test.ts",
   "packages/demo-data/tests/accrual-fixture.test.ts",
-  "packages/api/tests/pay-run-chain.test.ts"
+  "packages/api/tests/pay-run-chain.test.ts",
+  "apps/web/e2e/shards.d/finance.json",
+  "apps/web/e2e/shards.d/finance-payroll.json"
  ],
  "strip": [
   {
@@ -223,10 +225,6 @@
   {
    "file": "apps/web/src/otherpay/OtherPage.tsx",
    "pattern": "\\s*\\{o\\.names && \\(st === \"signed-off\"[\\s\\S]*?</p>\\)\\}"
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "pattern": "^ *shard\\(\"ledger\", \"quick\"[^\\n]*\\n"
   },
   {
    "file": "apps/web/e2e/seats.spec.ts",
@@ -486,30 +484,6 @@
   },
   {
    "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "pattern": "^/\\*\\* The finance ledger[\\s\\S]*?\\];\\n(?=/\\*\\* Supplier)"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "pattern": "^/\\*\\* Supplier payables[^\\n]*\\n[\\s\\S]*?\\];\\n\\n"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "pattern": "^/\\*\\* The journal export page[^\\n]*\\n[^\\n]*\\n\\n"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "pattern": "\\.\\.\\.LEDGER_AREAS, "
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "pattern": "\\.\\.\\.PAYABLES_AREAS, "
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "pattern": "\\.\\.\\.GEX_AREAS, "
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
    "pattern": "\"ledger\",? ?"
   },
   {
@@ -518,40 +492,7 @@
   },
   {
    "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "pattern": "\"ledger-log\",? ?"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "pattern": "\"ledgerLog\",? ?"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "pattern": "\"nextLedger\",? ?"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "pattern": "\"gexLog\",? ?"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "pattern": "\"nextGex\",? ?"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
    "pattern": "\"gexport\",? ?"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "pattern": " +$",
-   "optional": true
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "pattern": "^ *// The payables module[\\s\\S]*?\"pay-stmt-add\",\\n"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "pattern": "^ *// The journal export log[^\\n]*\\n *\"gex-log\",\\n"
   },
   {
    "file": "apps/web/tests/unit/fixtures/today-set.json",
@@ -834,26 +775,6 @@
    "replace": "const plainAmt = (n: number) => (n / 100).toFixed(2);"
   },
   {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "\"money-roll\", \"recon\", \"variable-pay\"",
-   "replace": "\"money-roll\", \"variable-pay\""
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "\"pdf\", \"sandbox-ledger\", \"rule-change\"",
-   "replace": "\"pdf\", \"rule-change\""
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "\"setup-access\", \"setup-erp\",",
-   "replace": "\"setup-access\","
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "spec(\"payables\", \"red-flags\")",
-   "replace": "spec(\"red-flags\")"
-  },
-  {
    "file": "apps/web/e2e/seats.spec.ts",
    "find": "\"Finance officer\", /Bank reconciliation/]",
    "replace": "\"Finance officer\", /Expense claims/]"
@@ -951,16 +872,6 @@
    "file": "apps/web/src/payrun/flow/LifeCard.tsx",
    "find": "const { reconciled, others }",
    "replace": "const { others }"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "toHaveLength(51 + ADDED.slices)",
-   "replace": "toHaveLength(50 + ADDED.slices)"
-  },
-  {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "  slices: 16,",
-   "replace": "  slices: 13,"
   },
   {
    "file": "apps/web/e2e/pay-chain.spec.ts",
