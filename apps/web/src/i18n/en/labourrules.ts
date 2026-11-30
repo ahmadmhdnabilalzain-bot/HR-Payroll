@@ -183,7 +183,7 @@ export const labourrules = {
     "Protection System in Setup. The test below is for reference only.",
   wpsLoading: "Reading the pay run.",
   wpsDue: "Wages due (net pay of this run), AED",
-  wpsPaid: "Transferred (the salary file), AED",
+  wpsPaid: "Transferred (the {salaryFile}), AED",
   wpsHeld: "Held out of the file",
   wpsDate: "Wage due date",
   wpsHiddenInput: "Amounts are hidden.",
@@ -274,4 +274,4 @@ export const labourrules = {
     "subscription duty on the employer; the insured worker subscribes",
   whyGccGratuityAmount: "no formula: the date a person entered the " +
     "extension system and the earlier-service rules are not given",
-} as const;
+};

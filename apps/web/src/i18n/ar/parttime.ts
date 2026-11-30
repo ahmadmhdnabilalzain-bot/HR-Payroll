@@ -1,4 +1,5 @@
-// NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
+// NEEDS NATIVE REVIEW: authored by Claude, not yet confirmed by a
+// native speaker.
 import type { parttime as en } from "../en/parttime";
 import type { ArOf } from "../types";
 

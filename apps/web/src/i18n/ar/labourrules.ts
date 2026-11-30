@@ -1,10 +1,14 @@
-// NEEDS NATIVE REVIEW: the Arabic is authored by Claude.
+// NEEDS NATIVE REVIEW: authored by Claude, not yet confirmed by a
+// native speaker.
+import type { labourrules as en } from "../en/labourrules";
+import type { ArOf } from "../types";
+
 /**
  * قواعد العمل: تذكيرات التعيين والمغادرون والإشعار مع الإجازة والمرجع
  * النظامي. كل قاعدة مصاغة "كما نفهمها" مع مصدرها. التذكير من الشركة
  * نفسها وليس إجراءً مقدَّماً، وما لا تؤكده المصادر يظهر "غير محسوب".
  */
-export const labourrules = {
+export const labourrules: ArOf<typeof en> = {
   navHire: "تذكيرات التعيين",
   navExit: "المغادرون",
   navNotice: "الإشعار والإجازة",
@@ -153,8 +157,8 @@ export const labourrules = {
     "أكتوبر 2023 (إعلان الوزارة لعام 2023).",
   iloeDuty: "واجب صاحب العمل في الاشتراك أو الدفع: غير محسوب. " +
     "السبب: {why}",
-  iloeNoDeduction: "ليس خصماً على قسيمة الراتب هنا. ومن يجب أن يدفع " +
-    "غير مؤكد.",
+  iloeNoDeduction: "ليس خصماً على قسيمة الراتب هنا. ولم يتم " +
+    "تأكيد من يجب أن يدفع.",
   fldPermitOn: "تاريخ استلام تصريح العمل",
   iloeBy: "الاشتراك في موعد أقصاه {date}",
   iloeByNo: "موعد الاشتراك: غير محسوب. السبب: {why}",
@@ -173,7 +177,7 @@ export const labourrules = {
     "حماية الأجور في الإعدادات. الاختبار أدناه للاطلاع فقط.",
   wpsLoading: "جارٍ قراءة دورة الرواتب.",
   wpsDue: "الأجور المستحقة (صافي هذه الدورة)، درهم",
-  wpsPaid: "المحوَّل (ملف الرواتب)، درهم",
+  wpsPaid: "المحوَّل ({salaryFile})، درهم",
   wpsHeld: "المستبعد من الملف",
   wpsDate: "موعد استحقاق الأجور",
   wpsHiddenInput: "المبالغ مخفية.",
@@ -218,7 +222,7 @@ export const labourrules = {
     "هناك. أي مكافأة نهاية خدمة تسري فقط على الخدمة قبل التسجيل. لا " +
     "يُحسب مبلغ هنا.",
   gccAmount: "مبلغ المكافأة: غير محسوب. السبب: {why}",
-  emiTitle: "بنود التوطين غير المؤكدة",
+  emiTitle: "بنود التوطين التي لم يتم تأكيدها",
   otherTitle: "خطوات أخرى بلا رقم مؤكد",
   ncHirePermitAfterOfferDays: "تصريح العمل بعد العرض",
   ncHireMedicalTestDays: "الفحص الطبي لموظف جديد",
@@ -260,4 +264,4 @@ export const labourrules = {
     "ضد التعطل على صاحب العمل؛ والعامل المؤمَّن عليه هو من يشترك",
   whyGccGratuityAmount: "لا توجد صيغة: تاريخ دخول الشخص نظام " +
     "التمديد وقواعد الخدمة السابقة غير معطاة",
-} as const;
+};

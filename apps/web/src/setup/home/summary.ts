@@ -46,6 +46,11 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
     ? { text: "Pension fund to confirm", tone: "warn" }
     : "Allowances, deductions and how each is paid",
   "setup.eos": "Gratuity and final settlement",
+  "setup.candidate-retention": (c) =>
+    c.state.hireCost.retentionMonths === null
+      ? { text: "No retention period set: choose one", tone: "warn" }
+      : `Candidate data kept ${c.state.hireCost.retentionMonths} ` +
+        "months after a requisition closes",
   "ip.settings": "Accrual method, hold-back and the pay intelligence choices",
   "setup.deductions": "Caps on what pay can be reduced by",
   "setup.pay-policy": "Payment account policy and the cut-off day",
