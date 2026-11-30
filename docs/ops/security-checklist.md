@@ -146,8 +146,10 @@ only (LEDGER 24ae).
   rules or log shipping are configured.
 - [ ] **Supply chain.** GitHub Actions are pinned to commit SHAs and the
   base image to a digest (scripts/hygiene.test.mjs fails on a tag);
-  no image signing, SBOM, vulnerability scan, `pnpm audit` or secret
-  scanning in CI. The postgres image is still pinned by tag.
+  the postgres image is pinned by digest too. CI also runs `pnpm audit`,
+  CodeQL, a code gate and a scan of the built web bundle for secret-looking
+  strings (docs/ops/ci-hardening.md). Still no image signing, SBOM or
+  image vulnerability scan, and no history scan for committed secrets.
 - [ ] **Image size and contents.** The image runs TypeScript through
   tsx and includes dev dependencies (compilers, test tools), which
   widens what an attacker inside the container could use.

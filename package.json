@@ -33,7 +33,9 @@
     "i18n:ar-review-pack": "pnpm --filter @payroll/web exec tsx scripts/arabic-review-pack.ts",
     "i18n:find-english": "node scripts/find-hardcoded-english.mjs",
     "contrast": "node scripts/contrast-check.mjs",
-    "ui:conformance": "node scripts/ui-conformance.mjs"
+    "ui:conformance": "node scripts/ui-conformance.mjs",
+    "headers:check": "node scripts/headers-check.mjs",
+    "secrets:bundle": "node scripts/bundle-secret-scan.mjs"
   },
   "devDependencies": {
     "fast-check": "4.11.0",

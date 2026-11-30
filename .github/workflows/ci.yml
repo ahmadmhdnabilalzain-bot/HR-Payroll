@@ -51,7 +51,7 @@ jobs:
       fail-fast: false
       matrix:
         package: [contract, engine, wps, api, web, demo-data, tenant,
-          monitor, time-client, mobile]
+          monitor, time-client, mobile, ai, mcp]
     env:
       DATABASE_URL: ""
     steps:
@@ -121,6 +121,10 @@ jobs:
       - uses: ./.github/actions/setup
       - run: pnpm web:build
       - run: test -s apps/web/dist/index.html
+      # No secret-looking string in the built bundle (scripts/bundle-
+      # secret-scan.mjs) and the headers render.yaml sets.
+      - run: pnpm secrets:bundle
+      - run: pnpm headers:check
 
   # Builds the image and runs the compose stack with fresh random
   # secrets: migrate job, serve-only API, smoke test, audit verify.
