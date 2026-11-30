@@ -10,7 +10,7 @@
   margin-inline: auto;
   padding: var(--space-6) var(--space-6) var(--space-8);
   font-size: var(--text-md);
-  animation: enter var(--dur-slow) var(--ease-out);
+  animation: enter var(--motion-panel) var(--ease-out);
 }
 
 /* A page whose head is the shared PageHead: the templates' top, so
@@ -19,9 +19,9 @@
   padding-block-start: 40px;
 }
 
+/* A page root never starts from opacity 0 (MOT-05): a rise only. */
 @keyframes enter {
   from {
-    opacity: 0;
     transform: translateY(4px);
   }
 }

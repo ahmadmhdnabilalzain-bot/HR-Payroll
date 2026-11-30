@@ -19,7 +19,7 @@
  * left fades over it as a drawn copy (PayRun.tsx), so the two overlap
  * and the page is never blank. */
 .swap {
-  animation: swap-in var(--dur-base, 200ms) var(--ease-out,
+  animation: swap-in var(--motion-move, 200ms) var(--ease-out,
     cubic-bezier(0.2, 0, 0, 1)) both;
 }
 
@@ -52,14 +52,12 @@
 
 @keyframes swap-in {
   from {
-    opacity: 0;
     transform: translateX(24px);
   }
 }
 
 @keyframes swap-in-back {
   from {
-    opacity: 0;
     transform: translateX(-24px);
   }
 }
@@ -257,7 +255,7 @@
   gap: var(--space-1) var(--space-4);
   min-block-size: var(--row-h, 56px);
   padding: var(--row-pad-y, 14px) var(--space-4);
-  animation: row-in var(--dur-slow) var(--ease-out) both;
+  animation: row-in var(--motion-panel) var(--ease-out) both;
   animation-delay: calc(min(var(--i, 0), 8) * 28ms);
 }
 
@@ -356,7 +354,7 @@
 /* Opened: the field unfolds on the row's height (the closing fold in
  * reverse), so the rows under it ease down rather than jump. */
 .rowForm:not([data-closing="true"]) {
-  animation: form-open var(--dur-slow) var(--ease-out);
+  animation: form-open var(--motion-panel) var(--ease-out);
 }
 
 .rowForm:not([data-closing="true"]) > * {
@@ -383,9 +381,9 @@
   grid-template-rows: 0fr;
   margin-block-start: 0;
   opacity: 0;
-  transition: grid-template-rows var(--dur-slow) var(--ease-in-out),
-    margin-block-start var(--dur-slow) var(--ease-in-out),
-    opacity var(--dur-fast) var(--ease-out);
+  transition: grid-template-rows var(--motion-panel) var(--ease-out),
+    margin-block-start var(--motion-panel) var(--ease-out),
+    opacity var(--motion-hover) var(--ease-out);
 }
 
 .rowForm[data-closing="true"] > * {
@@ -399,9 +397,9 @@
 .rowForm[data-cancel="true"] {
   min-block-size: var(--form-from, 0px);
   margin-block-start: var(--form-from-gap, 0px);
-  transition: grid-template-rows var(--dur-slow) var(--ease-in-out),
-    min-block-size var(--dur-slow) var(--ease-in-out),
-    opacity var(--dur-fast) var(--ease-out);
+  transition: grid-template-rows var(--motion-panel) var(--ease-out),
+    min-block-size var(--motion-panel) var(--ease-out),
+    opacity var(--motion-hover) var(--ease-out);
 }
 
 /* Fix: the list's two section headers, keyed rows of their own (so
@@ -1088,8 +1086,8 @@
   border-radius: var(--radius-control);
   font-weight: 500;
   text-decoration: none;
-  transition: background-color var(--dur-fast) ease,
-    transform var(--dur-fast) var(--ease-out);
+  transition: background-color var(--motion-hover) var(--ease-out),
+    transform var(--motion-hover) var(--ease-out);
 }
 
 .navBack {
