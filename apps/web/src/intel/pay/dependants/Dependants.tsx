@@ -86,7 +86,7 @@ function Body() {
                 t("swIntelPay.depSchoolNamed", { name: x.name }),
                 { fils: x.left }]),
               [t("swIntelPay.depAirTickets"), t("swIntelPay.depOfLeft", {
-                left: bal.tickets.left, allowed: bal.tickets.allowed })]] } },
+                rest: bal.tickets.left, allowed: bal.tickets.allowed })]] } },
             { heading: t("swIntelPay.basis"),
               paragraphs: [FAMILY_RULES_NOTE] }] })} />} />
       {own ? null : (
@@ -206,7 +206,7 @@ function Allowances(p: { sponsor: string; claims: AllowanceClaim[];
           <div className={s.cardHead}>
             <h3 className={s.cardTitle}>{t("swIntelPay.depAirTickets")}</h3>
             <span className={s.row}><Chip>{t("swIntelPay.depOfLeftTail", {
-              left: b.tickets.left,
+              rest: b.tickets.left,
               allowed: b.tickets.allowed })}</Chip><Chip>
               {t("swIntelPay.depUpTo")} <Money value={b.tickets.ticketMax}
                 size="sm" /> {t("swIntelPay.depEach")}</Chip></span>

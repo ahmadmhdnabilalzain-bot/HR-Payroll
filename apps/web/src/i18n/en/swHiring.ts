@@ -143,7 +143,7 @@ export const swHiring = {
   budBtnAddSign: "Add and sign off",
   meterBudget: "Budget",
   meterOver: "over budget",
-  meterLeft: "left {left}",
+  meterLeft: "left {rest}",
   meterAria: "{label}: committed {c}, offered {o}, {tail}",
   // ---- RequestForm.tsx ----
   rfLedeHrGm:
@@ -402,7 +402,7 @@ export const swHiring = {
   rqOnHold: "On hold",
   rqFilled: "Filled",
   rqOpenings: "Openings",
-  rqOpeningsOf: "{left} of {total} open",
+  rqOpeningsOf: "{rest} of {total} open",
   rqEmpty: "No open positions match.",
   rqOpened: "Opened",
   rqAdvertised: "Advertised",

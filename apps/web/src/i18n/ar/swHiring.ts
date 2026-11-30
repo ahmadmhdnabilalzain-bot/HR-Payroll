@@ -149,7 +149,7 @@ export const swHiring: ArOf<typeof en> = {
   budBtnAddSign: "الإضافة والتوقيع",
   meterBudget: "الميزانية",
   meterOver: "تجاوز الميزانية",
-  meterLeft: "المتبقي {left}",
+  meterLeft: "المتبقي {rest}",
   meterAria: "{label}: الملتزم به {c}، المعروض {o}، {tail}",
   // ---- RequestForm.tsx ----
   rfLedeHrGm:
@@ -407,7 +407,7 @@ export const swHiring: ArOf<typeof en> = {
   rqOnHold: "معلّقة",
   rqFilled: "مشغولة",
   rqOpenings: "الشواغر",
-  rqOpeningsOf: "{left} من {total} مفتوحة",
+  rqOpeningsOf: "{rest} من {total} مفتوحة",
   rqEmpty: "لا توجد وظائف شاغرة مطابقة.",
   rqOpened: "تاريخ الفتح",
   rqAdvertised: "معلن عنها",

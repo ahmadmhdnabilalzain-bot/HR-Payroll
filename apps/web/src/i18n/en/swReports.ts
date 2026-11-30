@@ -469,7 +469,7 @@ export const swReports = {
   hcLeft: "Left",
   hcNow: "Now",
   hcTurnover: "Turnover",
-  hcNote: "Joined: {joined}. Left: {left}. Turnover is the people who " +
+  hcNote: "Joined: {joined}. Left: {rest}. Turnover is the people who " +
     "left divided by the average of the headcount on 1 January and " +
     "now, for the year so far.",
   // ---- screens/Leave ----

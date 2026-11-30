@@ -48,6 +48,6 @@ export function Headcount() {
       csvName="headcount-turnover-2026.csv"
       note={t("swReports.hcNote", {
         joined: list([...src.joiners, ...joinerNames], t),
-        left: list(src.leavers, t) })} />
+        rest: list(src.leavers, t) })} />
   );
 }

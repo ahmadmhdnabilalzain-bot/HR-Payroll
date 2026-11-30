@@ -23,7 +23,7 @@ export function BudgetMeter(p: { firstYear: Fils; committed: Fils;
   const over = spent > p.firstYear;
   const left = over ? 0 : Math.max(0, 100 - c - o);
   const tail = over ? t("swHiring.meterOver")
-    : t("swHiring.meterLeft", { left: word(left) });
+    : t("swHiring.meterLeft", { rest: word(left) });
   const text = t("swHiring.meterAria", {
     label: p.label ?? t("swHiring.meterBudget"),
     c: word(c), o: word(o), tail });

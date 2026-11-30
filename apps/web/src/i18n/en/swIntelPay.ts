@@ -108,8 +108,8 @@ export const swIntelPay = {
   depColLeft: "Left",
   depSchoolNamed: "School, {name}",
   depAirTickets: "Air tickets",
-  depOfLeft: "{left} of {allowed}",
-  depOfLeftTail: "{left} of {allowed} left",
+  depOfLeft: "{rest} of {allowed}",
+  depOfLeftTail: "{rest} of {allowed} left",
   depSponsor: "Sponsor",
   depBlocker: "Blocker",
   depNone: "No dependants are registered.",
@@ -477,7 +477,7 @@ export const swIntelPay = {
   wpsNothing: "Nothing to fix: the check finds no problem in this copy.",
   wpsCheckAgain: "Check again",
   wpsRechecked:
-    "Checked again: {cleared} of {total} problems cleared, {left} left.",
+    "Checked again: {cleared} of {total} problems cleared, {rest} left.",
   wpsNotesApply: {
     one: "{count} of your bank notes also apply.",
     other: "{count} of your bank notes also apply.",

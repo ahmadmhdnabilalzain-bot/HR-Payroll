@@ -69,7 +69,7 @@ export function Requisitions() {
           { key: "p", label: t("swHiring.gPlace"),
             render: (x) => x.locationText },
           { key: "o", label: t("swHiring.rqOpenings"), render: (x) =>
-            t("swHiring.rqOpeningsOf", { left: x.openingsLeft,
+            t("swHiring.rqOpeningsOf", { rest: x.openingsLeft,
               total: x.openings }) },
           { key: "s", label: t("swHiring.gStatus"), end: true,
             render: (x) => (

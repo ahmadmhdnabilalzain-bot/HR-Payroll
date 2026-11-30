@@ -501,7 +501,7 @@ export const swReports: ArOf<typeof en> = {
   hcLeft: "غادروا",
   hcNow: "الآن",
   hcTurnover: "الدوران",
-  hcNote: "المنضمون: {joined}. المغادرون: {left}. الدوران هو عدد " +
+  hcNote: "المنضمون: {joined}. المغادرون: {rest}. الدوران هو عدد " +
     "من غادروا مقسومًا على متوسط عدد الموظفين في 1 يناير والآن، " +
     "للسنة حتى تاريخه.",
   // ---- screens/Leave ----

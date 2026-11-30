@@ -81,7 +81,7 @@ function Body() {
         {rechecked === null ? null : (
           <p className={s.note} role="status">{t("swIntelPay.wpsRechecked", {
             cleared: v.before.findings.length - rechecked,
-            total: v.before.findings.length, left: rechecked })}
+            total: v.before.findings.length, rest: rechecked })}
             {" "}{v.after.notes.length === 0 ? "" : t(
               "swIntelPay.wpsNotesApply", { count: v.after.notes.length })}
           </p>)}
