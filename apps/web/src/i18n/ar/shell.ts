@@ -33,6 +33,7 @@ export const shell: ArOf<typeof en> = {
   toLight: "التبديل إلى المظهر الفاتح",
   toDark: "التبديل إلى المظهر الداكن",
   hideAmounts: "إخفاء المبالغ",
+  skipToMain: "تخطَّ إلى الصفحة",
   showAmounts: "إظهار المبالغ",
   amountsHidden: "المبلغ مخفي",
   paletteLabel: "ابحث عن الموظفين والإجراءات",

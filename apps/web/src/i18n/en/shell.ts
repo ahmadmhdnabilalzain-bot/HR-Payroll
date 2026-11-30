@@ -31,6 +31,7 @@ export const shell = {
   toLight: "Switch to light theme",
   toDark: "Switch to dark theme",
   hideAmounts: "Hide amounts",
+  skipToMain: "Skip to the page",
   showAmounts: "Show amounts",
   amountsHidden: "Amount hidden",
   paletteLabel: "Search people and actions",

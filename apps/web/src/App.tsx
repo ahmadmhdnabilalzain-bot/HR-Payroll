@@ -161,6 +161,9 @@ export function App() {
       {/* At first load the opening plays over the product, which waits
         * underneath (inert) and shows as the film fades. */}
       <div className={s.shell} inert={first}>
+        <button type="button" className={s.skipMain}
+          onClick={() => main.current?.focus()}>
+          {t("shell.skipToMain")}</button>
         <IndicatorBar />
         <TopBar route={route} onSearch={open} />
         <LongSessionNotice />
@@ -171,7 +174,7 @@ export function App() {
             <TabStrip route={route} on={allowed && route.unknown !== true}
               tunnel={tunnel} onNew={() => setPalette("tab")} />
             <main className={`${s.main} ${phoneClock ? clockCss.padded : ""}`}
-              ref={main}>
+              ref={main} tabIndex={-1}>
               <RouteBoundary resetKey={`${shown}/${route.rest.join("/")}`}>
                 {route.unknown === true ? <Outside key="missing" missing /> : <>
                   {allowed && <GroupTabs route={route} />}

@@ -1,3 +1,25 @@
+.skipMain {
+  position: fixed;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  z-index: 60;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font: inherit;
+  transform: translateY(-200%);
+}
+
+.skipMain:focus-visible {
+  transform: none;
+}
+
+.main:focus {
+  outline: none;
+}
+
 .main {
   min-block-size: calc(100vh - 82px);
   min-block-size: calc(100dvh - 82px);

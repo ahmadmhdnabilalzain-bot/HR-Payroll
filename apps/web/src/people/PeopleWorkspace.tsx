@@ -85,8 +85,10 @@ export function PeopleWorkspace() {
   });
   // The selected row stays in view as J and K move.
   useEffect(() => {
-    list.current?.querySelector("[aria-selected='true']")
-      ?.scrollIntoView({ block: "nearest" });
+    const row = list.current?.querySelector("[aria-selected='true']");
+    if (typeof row?.scrollIntoView === "function") {
+      row.scrollIntoView({ block: "nearest" });
+    }
   }, [cur?.id]);
   const label: Record<View, string> = { all: t("people.wsAll"),
     needs: t("people.wsNeeds"), joining: t("people.wsJoining"),
