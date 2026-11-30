@@ -7,6 +7,7 @@ import { AmountInput, Amt, crumb, Page, Tabs, WhyLine } from "./Bits";
 import { DEFAULT_LOC } from "./model";
 import { planMove, type MoveAction } from "./plan";
 import { purchasePort } from "./ports";
+import { dataText } from "./seedAr";
 import { incomingLines, type Remaining } from "./reorder";
 import type { Stock } from "./useStock";
 import { plainAmt, tryAmt, tryQty } from "./util";
@@ -29,6 +30,12 @@ export function ReceiptsPage(p: { st: Stock; rest: string[] }) {
         <p className={s.muted}>{say("rcv.gone")}</p></Page>
       : <ReceiveForm st={st} line={line} />;
   }
+  const taken = new Set(w.moves.filter((m) => m.voids !== null)
+    .map((m) => m.voids));
+  /** Goods that came in from a supplier, newest first (history). */
+  const recent = w.moves.filter((m) => m.kind === "in" &&
+    (m.reason === "supplier" || m.reason === "purchase") &&
+    !taken.has(m.id)).slice(-8).reverse();
   const itemOf = (l: Remaining) => w.items.find((i) =>
     i.code === l.itemCode);
   return (
@@ -74,6 +81,31 @@ export function ReceiptsPage(p: { st: Stock; rest: string[] }) {
             })}
           </tbody>
         </table>)}
+      {recent.length > 0 && <>
+        <h2 className={s.h2}>{say("rcv.recent")}</h2>
+        <table className={s.rcvTable}>
+          <thead><tr>
+            <th scope="col">{say("rcv.date")}</th>
+            <th scope="col">{say("rcv.item")}</th>
+            <th scope="col">{say("rcv.qty")}</th>
+            <th scope="col">{say("rcv.ref")}</th>
+          </tr></thead>
+          <tbody>
+            {recent.map((m) => {
+              const it = w.items.find((i) => i.id === m.itemId);
+              return (
+                <tr key={m.id}>
+                  <td>{st.day(m.date)}</td>
+                  <td>{it === undefined ? m.itemId : <a href={hrefOf(
+                    "stock", "items", it.id)}>{it.code}{" "}
+                    {st.nameOf(it)}</a>}</td>
+                  <td>{st.num(m.qty)}{it === undefined ? ""
+                    : ` ${st.unitOf(it.unit)}`}</td>
+                  <td>{dataText(st.lang, m.ref)}</td>
+                </tr>);
+            })}
+          </tbody>
+        </table></>}
     </Page>
   );
 }

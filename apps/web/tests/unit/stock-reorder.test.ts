@@ -35,7 +35,10 @@ function go(w: Walk, a: StockAction): Walk {
     entry.action], said: entry === null ? w.said : [...w.said,
     entry.summary] };
 }
-const start = (): Walk => ({ s: INITIAL, trail: [], said: [] });
+// The demo seeds two requests; these tests walk one raised from nothing.
+const NONE: DemoState = { ...INITIAL, stock: { ...INITIAL.stock,
+  reqs: [], next: { ...INITIAL.stock.next, req: 1 } } };
+const start = (): Walk => ({ s: NONE, trail: [], said: [] });
 const item = (code: string, reorder: number, max = 0): StockAction => ({
   type: "stk-item-add", fields: { code, name: `Walk ${code}`, nameAr: "",
     unit: "each", cat: "office", reorder, max, note: "" }, by: hr, on: DAY });

@@ -6,6 +6,7 @@ import { avgExplanation, qtyExplanation, totalExplanation,
   valueExplanation } from "./explain";
 import { MoveList } from "./Movements";
 import { avgCost } from "./rules";
+import { dataText } from "./seedAr";
 import type { Stock } from "./useStock";
 import { freeQty, inTransit, positionOf, valuationByPlace }
   from "./world";
@@ -70,7 +71,7 @@ export function ItemPage(p: { st: Stock; id: string }) {
           {low && <> <span className={s.flag}>{say("items.low")}</span></>}
         </li>
         {item.note !== "" && <li><strong>{say("items.note")}</strong>{" "}
-          {item.note}</li>}
+          {dataText(st.lang, item.note)}</li>}
       </ul>
       {st.canWork && <div className={s.actions}>
         <a className={`${b.btn} ${b.primary}`} href={go("in")}>

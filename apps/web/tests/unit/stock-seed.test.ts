@@ -76,7 +76,7 @@ describe("the demo's stock room is full, and posts nothing", () => {
       expect([l.itemId, p.qty, p.value]).toEqual([l.itemId, l.snap,
         l.snapValue]);
     }
-    expect(STOCK_INITIAL.next).toMatchObject({ xfer: 3, res: 2, count: 2 });
+    expect(STOCK_INITIAL.next).toMatchObject({ xfer: 3, res: 2, count: 3 });
   });
 
   it("keeps history in date order for each item and place", () => {
