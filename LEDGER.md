@@ -5928,6 +5928,147 @@ days, with several accounts).
   mcp-for-blender added. The setup script is .claude-setup/claude-setup.sh
   (packs: core, coding, security, design, motion, 3d, media, tools...).
 
+### 24dk. Built: payroll depth, items 1 to 8 (30 Nov 2026)
+- Built on claude/build-payroll-depth: gratuity accrual and liability
+  report, loan self-request, recurring/unit/formula pay elements,
+  pro-rated contribution lines (Not computed until sourced), attendance
+  in pay and cut-off day, return from leave, bulk final settlement and
+  resettlement run, salary history import and SWIFT on bank records.
+- Defaults unchanged (flag only, ledger posting off). No compliance
+  claim. See docs/verification/payroll-depth-2026-11-30.md.
+
+### 24dj. Controller decisions, 30 Nov 2026 evening (new controller session)
+- Owner lifted the pair rule for the new account (no usage limit): all
+  14 build sessions and the film session were started together at about
+  18:03 Dubai (14:03 UTC). Cut-line 22:30 Dubai: no merge after it;
+  release gate by 23:15; deploy 23:30 to 24:00; if the gate is not green
+  by 23:30 nothing new deploys (the live site stays on wave 1d, 7744898).
+- build-mobile-app (complete) merged into claude/affectionate-carson-0qoxdu.
+  Render's build command installs only `@payroll/web...`; a frozen install
+  with that filter and a full frozen install both pass, so the mobile
+  workspace does not affect the deploy.
+- Gate findings fixed on the release candidate (product, not tests):
+  (1) walls on the absence pages ("You cannot open this page.") were a bare
+  paragraph with no heading, so a screen reader or a blank-page walk saw an
+  empty page for the bank seats that may not open #/absence/person/<id>:
+  they now show the page title and the sentence; (2) employee Home listed
+  air-ticket requests as rows with no link: they now open "My HR requests";
+  (3) the Decisions heading on Home could not take focus when its group
+  was collapsed (a closed details element): it is opened first, and focus
+  retries for a few frames. The session-reminder spec passes on the idle
+  default of 10 minutes (6 of 6 on desktop).
+- Gate sessions A, B, C1 to C3 started early on the release candidate to
+  find real bugs hours before the cut-line; they run and report, and push
+  only stale-test fixes to claude/gate-run2-*. A full re-run is done after
+  the last merge.
+
+### 24dk. Owner direction: commercial modules, CRM, purchase, inventory (30 Nov 2026)
+- Owner: add CRM and sales, purchase and inventory, built like Zoho and Odoo:
+  modules a client can take or leave, a strong connected backend, finance
+  wired to every module so that removing CRM or inventory never breaks it,
+  and industry meaning set by configuration (a bank's sales is accounts and
+  cards; a trader's is goods; an insurer's is quotes, cold calls, renewals
+  with documents attached and a reminder a month before expiry).
+- Advisor plan, adopted: write ONE shared contract first
+  (docs/specs/2026-11-30-commercial-modules-contract.md), then three
+  sessions: build-crm-sales (task 16), build-purchase (17), build-modularity
+  (18). Inventory is already in build-finance-a (items, stock, valuation);
+  no second inventory build is started; inventory depth follows after
+  Finance A is merged.
+- Core rules: one-way dependency (finance never imports an optional
+  module); masters on the finance side; ports with a fallback; postings only
+  through the posting hook; industry as DATA (templates) with a test that a
+  fifth template needs no code; default OFF for Zarqan Demo Bank so goldens
+  and headline numbers do not move; module-off matrix test.
+- Scope note against 24cw: an insurance renewal pipeline is a CLIENT'S OWN
+  sales template (their quotes and renewals), not the excluded insurance
+  brokerage product (cover and cards for staff). No insurance-regulation or
+  KYC claim; contact attempts use the labelled Demo channel only.
+- Timing: these three do not bind tonight's cut-line. They keep a green
+  checkpoint pushed and merge tonight only if fully gated by 21:30 Dubai;
+  otherwise they ship in the next deploy.
+- Recommendation recorded for the owner: one codebase with a pack per
+  client (packages/tenant) instead of a repository copy per client, because
+  every later fix would otherwise be ported to each copy. Owner decides.
+
+### 24dl. Owner direction: editions, and the remaining ledger items (30 Nov 2026)
+- EDITIONS: the product is rented like Zoho and Odoo. 'MubinFlow One' is
+  everything; the others are product groups (HR, Finance, Sales, Inventory,
+  Procurement). A group is a set of modules that cannot run without each
+  other: CRM and sales invoicing are ONE group ('Sales'). Editions are data
+  in the client's pack; the registry derives module switches from the group
+  list; `requires` and ports make sure what remains works; finance stays
+  wired whatever is removed (24dk). Names are working names held as data;
+  the product name only via brand.ts; no prices anywhere in the product.
+  Written in docs/specs/2026-11-30-commercial-modules-contract.md section
+  5; built by build-modularity (task 18).
+- Everything still pending in the ledger was checked row by row (the
+  MASTER-FEATURES rows COMMITTED, AT HANDOVER, OPEN). Rows not covered by
+  tasks 1 to 18 became tasks 19 to 24 in docs/BUILD-BRIEFS.md: people core,
+  leave and expense policy, finance core (statements, close, integrity,
+  books of a small company), talent extras (assessments, background checks,
+  succession, performance-linked pay), report builder and BI link, and
+  security and platform backend. PAY-031, PAY-032, PAY-033, PAY-038 and
+  PAY-049 (mid-month change, deduction basis, repeat-safe run creation,
+  server pay run from stored records, selective payments) touch the same
+  files as build-payroll-depth, so they are task 25, started when that
+  branch is merged. UAE-015 (other UAE pension schemes and GCC social
+  security) is added to build-pension-dews as a primary-sources-only
+  follow-up. Not built, by earlier rulings: wellbeing challenges (PER-025),
+  giving campaigns (PAY-048), salary cards (WPS-014), MOHRE filing
+  (UAE-017), native store apps, push beyond the demo and the phone device
+  matrix (PLT-016 to 018), independent certification (PLT-019).
+- All of them: modules default OFF in the sample company; they merge
+  tonight only if gated by 21:30 Dubai, otherwise they ship in the next
+  deploy.
+
+### 24dm. Owner ruling: master repo, no packs; clients by duplicate and delete (30 Nov 2026)
+- The tenant, pack and edition idea does NOT apply. This repository is the
+  MASTER with every feature built and on. For each client the owner
+  DUPLICATES the repository and removes, adjusts and customises per request.
+  Supersedes: 24dk "one codebase with a pack per client" recommendation,
+  24dl editions as data and module switches, contract rule 8 and sections 3
+  to 5, "default OFF" for the commercial modules (tasks 16 to 24).
+- What stays: one-way dependency, masters on the finance side, ports with a
+  fallback, postings through the hook, industry as data templates (these are
+  what make deletion safe), the product groups as a table of what is sold
+  and deleted together (CRM with sales is one group), no prices.
+- New: a REMOVAL KIT (scripts/remove-module.mjs and docs/ops/
+  new-client-fork.md) proven by a test on a temporary copy for each group and
+  for all optional groups removed (task 18, redirected). Company policy
+  settings of earlier rulings stay. packages/tenant is left alone; stripping
+  it is a separate later job.
+- The new modules are visible in the master; goldens and headline figures
+  are protected by own pages, no seeded postings, and figure proof.
+
+### 24dn. Owner direction: the main film is a story for executives (30 Nov 2026)
+- After viewing the Gate 1 contact sheet the owner kept only the first five
+  and last five stills (line system, 3D reveal, brand finale). The 37 screen
+  stills between them are not wanted: the main film is NOT an app tour. It is
+  a STORYLINE, 3 to 4 minutes, in plain language for top executives and
+  management (not IT), the way a large vendor would trailer a new ERP; it
+  must hold corporate FOOTAGE here and there and its motion, design and
+  visuals must be extremely professional and corporate, never simple diagrams.
+  It is the owner's main sales pitch (every client, YouTube).
+- This REVERSES the strategy v2 line 'no live-action and no stock': footage
+  is now wanted. Rules kept: no AI for screens, numbers, logos or readable
+  text; the strategy file stays the spec (sections 1, 4.2 and 4.4 forbid a run
+  of flat screenshots); no compliance claims; Fable renders.
+- New gate order: GATE 0 treatment (story, beat sheet with footage / designed
+  motion / product proof tags, plain-language voiceover, look frames, sound),
+  then an optional motion proof, then stills, animatic, final. Footage files
+  stay on the film branch, out of the master repo that is duplicated per
+  client. Footage route needs the owner: stock licences, or credits on a
+  generation service (checked: OpenArt Free plan 20 credits; Higgsfield Ultra
+  plan 10 credits: neither covers video). The film is off the deploy path.
+
+### 24do. Reference digests of the owner's earlier ERP (30 Nov 2026)
+- The owner shared an ERP he built for a client (separate stack). Three
+  read-only digests, domain structure only (no client names, prices or data,
+  no code copied), are in docs/reference/: erp-digest-crm-sales.md,
+  erp-digest-purchase-inventory.md, erp-digest-finance-wiring.md. Build
+  sessions use them as reference, never as a spec: the contract (section 6)
+  and the owner rulings win where they differ.
 ### 24dj. Built: multi-entity, multi-currency, chat across entities (30 Nov 2026)
 - Built on claude/build-entities behind the Setup switch 'Group view', OFF
   by default, so the one-entity AED story, the headline figures and the

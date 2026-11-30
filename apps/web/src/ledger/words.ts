@@ -59,6 +59,8 @@ export const WORDS = {
   "source.other-payment": ["Other payment, not a payroll",
     "دفعة أخرى، ليست كشف رواتب"],
   "source.supplier": ["Supplier bill or payment", "فاتورة مورّد أو دفعة"],
+  "source.gratuity-accrual": ["Gratuity accrual of the signed-off run",
+    "استحقاق مكافأة نهاية الخدمة لكشف الرواتب الموقَّع"],
   // What posts next.
   "next.title": ["What posts next", "ما سيُرحَّل لاحقًا"],
   "next.sub": ["Each row is a line of the posting matrix and where it " +

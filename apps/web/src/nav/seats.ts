@@ -77,6 +77,7 @@ export const GRANTS: readonly Grant[] = [
       // Group view (24cx): rates, entity ledgers and recharges; never a
       // person's payslip, so not entities.pay.
       "entities.rates", "entities.ledger", "entities.recharges",
+      "loanask.list",
       "ledger.journals", "ledger.chart", "ledger.trial", "ledger.matrix",
       "ledger.periods", "ledger.export",
       "payables.suppliers", "payables.bills", "payables.payments",
