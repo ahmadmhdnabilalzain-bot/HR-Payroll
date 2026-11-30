@@ -41,8 +41,8 @@ export const swRecon = {
   listOpenReading: "Open the reading",
   listProposesDate: "Proposes a new end date: {date}.",
   listNoPaper: "No paper on file matches this name.",
-  listReadyBooking: "Ready for booking. Booking comes with the finance " +
-    "ledger, a later step.",
+  listReadyBooking: "Ready to start a bill from.",
+  listOpenBills: "Open Bills",
   listSignOff: "Sign off",
   listDecline: "Decline",
   listSendExpenses: "Send it from My expenses.",

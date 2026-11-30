@@ -8,6 +8,7 @@ import { clashRulesOf, addDaysIso } from "./source";
 import { candidatesFor, gigsOf, optedIn, requestsFor, sharedSkills,
   skillsOf, type Candidate, type Gig } from "./skills";
 import { Empty } from "../../ui/templates";
+import { SampleEmpty } from "../../ux/flow/SampleEmpty";
 import { Basis, ClashNotes, Page, Pill, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
 import { theEmployer } from "../../tenant/say";
@@ -246,8 +247,8 @@ function Gigs() {
         </div>)}
       <ul className={s.list} aria-label={t("swIntelOps.skGigsAria")}>
         {gigs.map((g) => <GigCard key={g.id} g={g} can={can} />)}
-        {gigs.length === 0 && (
-          <li><Empty compact title={t("swW2B.skNoGigsTitle")} /></li>)}
+        {gigs.length === 0 && <li><SampleEmpty kind="gigs" compact
+          title={t("swW2B.skNoGigsTitle")} /></li>}
       </ul>
     </section>
   );

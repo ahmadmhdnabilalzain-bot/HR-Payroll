@@ -1,0 +1,14 @@
+/*
+ * Focus tunnel (LEDGER 24n, U21). While a person is in it, <html> has
+ * data-focus="on": the side menu, the tabs, the phone bottom bar and
+ * all of the top bar but its demo ribbon fold away. The page header,
+ * Hide amounts and the language stay (they are in the focus bar,
+ * ux/shell/FocusMode.tsx). Nothing here moves: content is simply
+ * absent, so nothing can be left half hidden by a motion that failed.
+ */
+html[data-focus="on"] [data-vt="rail"],
+html[data-focus="on"] [data-vt="phone"],
+html[data-focus="on"] [data-vt="bar"] > :not(:first-child),
+html[data-focus="on"] :has(> main) > :not(main) {
+  display: none;
+}

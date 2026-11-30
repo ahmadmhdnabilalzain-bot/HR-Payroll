@@ -6690,3 +6690,13 @@ docs/verification/ai-mcp-2026-11-30.md. Headline figures untouched.
 - Process: a master catalogue (docs/catalogue/MASTER-CATALOGUE.md) groups
   the modules into product groups with priorities; sessions then build from
   it in waves.
+### 24dq-ux. Built: UX residuals (task 34, branch claude/build-ux-residuals)
+Finance-step seed, returned-line sample list, item pages for pay-run steps
+and Other payments, 'Not a payroll' on commissions, Arabic letters and
+settlement PDF, neutral regulator wording (`regulatorIn`), new-hire and
+resignation residuals, Art 30(4) companion leave, focus tunnel,
+undo-history drawer, context pill, drag-to-delegate (keyboard equivalent),
+onion profiles, empathetic mode (`#/uxpeople`), leave coverage overlay, live
+letter preview, sample-import empty states, Home sign-off sheet. 'Re-issue
+in the next file' is kept (owner call). Details:
+docs/verification/ux-residuals-2026-11-30.md.

@@ -11,13 +11,18 @@ import s from "./templates.module.css";
  *
  * - `filtered`: rows exist but the search or filter hides them; the one
  *   action is "Clear all" (`onClear`).
+ * - `sampleImport`: adds a second, quiet action that fills the screen
+ *   with labelled fictional sample rows (the caller removes them).
  * - `compact`: inside a section or a panel, so it takes its own height,
  *   not the five-row footprint of a full list.
  */
 export function Empty(p: { title: string; why?: string;
   /** The kicker over the title; left out, "Nothing here". */
   kicker?: string; filtered?: boolean; onClear?: () => void;
-  action?: ReactNode; compact?: boolean }) {
+  action?: ReactNode; compact?: boolean;
+  /** An optional "Load sample data" action (U24): the caller owns the
+   * words (EN and AR) and what loading does; demo store only. */
+  sampleImport?: { label: string; onLoad(): void } }) {
   const { t } = useLocale();
   const filtered = p.filtered === true;
   return (
@@ -27,9 +32,15 @@ export function Empty(p: { title: string; why?: string;
         ? t("tpl.noResults") : t("tpl.nothingHere"))}</span>
       <h2 className={s["emptyTitle"]}>{p.title}</h2>
       {p.why !== undefined && p.why !== "" && <p>{p.why}</p>}
-      {(p.action !== undefined || (filtered && p.onClear !== undefined)) && (
+      {(p.action !== undefined || p.sampleImport !== undefined ||
+        (filtered && p.onClear !== undefined)) && (
         <span className={s["emptyActs"]}>
           {p.action}
+          {p.sampleImport !== undefined && (
+            <button type="button" className={buttonClass("secondary")}
+              onClick={p.sampleImport.onLoad}>{p.sampleImport.label}
+            </button>
+          )}
           {filtered && p.onClear !== undefined && (
             <button type="button" className={buttonClass("secondary")}
               onClick={p.onClear}>{t("tpl.clearAll")}</button>

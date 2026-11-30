@@ -19,6 +19,7 @@ import {
   statusWord,
   useRecon,
 } from "./model";
+import { ReturnedLines } from "./ReturnedLines";
 import { Rules } from "./Rules";
 import { Summary } from "./Summary";
 import { TwoColumn } from "./TwoColumn";
@@ -59,6 +60,7 @@ function Overview(p: { period: ReconPeriod }) {
       {p.period === CURRENT && <ReconLedger />}
       <LoadStep period={p.period} />
       <Exceptions period={p.period} />
+      <ReturnedLines period={p.period} />
       <TwoColumn period={p.period} />
       <Rules period={p.period} />
       <PageFoot />

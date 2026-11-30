@@ -2,6 +2,7 @@ import { fils } from "@payroll/engine";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { ReportPage } from "../ui/templates";
+import { NotPayroll } from "./NotPayroll";
 import type { Cell } from "../ui/templates";
 import { AGENT_MONTH_TEXT, AGENT_NOT_MODELLED, statements, windowDays }
   from "./source";
@@ -40,6 +41,7 @@ export function Report() {
         { label: t("swMisc.comColPremium"), end: true },
         { label: t("swMisc.comColCommission"), end: true },
         { label: t("swMisc.comColGivenBack"), end: true }]}
+      meta={<NotPayroll />}
       rows={rows} total={[t("swMisc.comTotal"), sum(1), sum(2), sum(3)]}
       note={`Sample plan and sample figures. ${AGENT_NOT_MODELLED}`}
       csvName="agent-broker-commission-2026-10"

@@ -8,7 +8,8 @@ export type AllowanceKind =
   "housing" | "conveyance" | "medical" | "passage" | "other";
 export interface Allowance { code: string; kind: AllowanceKind;
   monthly: Fils }
-export type AbsenceKind = "unpaid" | "sick" | "maternity";
+/** "companion": Art 30(4), a sick or disabled child, after maternity. */
+export type AbsenceKind = "unpaid" | "sick" | "maternity" | "companion";
 /**
  * `extraDays` (unpaid absence only): further days of pay the absence
  * costs beyond its own date, set by a company policy for an unjustified
@@ -44,6 +45,8 @@ export interface PayEmployee { workerClass: WorkerClass;
 export interface PayslipInput { year: number; month: number;
   employee: PayEmployee; absences: Absence[];
   sickDaysUsedBefore: number; maternityDaysUsedBefore: number;
+  /** Art 30(4) days used before this month; absent means 0. */
+  companionDaysUsedBefore?: number;
   overtime: OvertimeEntry[]; restDayWork: RestDayWork[];
   encashLeaveDays: number; deductions: DeductionRequest[];
   loans: LoanInstalment[];

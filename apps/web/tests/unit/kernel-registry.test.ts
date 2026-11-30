@@ -222,7 +222,9 @@ const ADDED = {
     "people.net-manage", "people.docgaps", "me.docgaps",
     "people.terms", "setup.pterms", "setup.pterms-categories",
     "reports.pterms-category", "me.pterms", "setup.data-import",
-    "time.tempstaff"],
+    "time.tempstaff",
+    // People care (empathetic mode, delegation board).
+    "uxpeople.care"],
   sections: [
     "parttime", "hirecost", "commissions", "regulated-roles", "labour",
     "ledger", "resign",
@@ -238,10 +240,10 @@ const ADDED = {
     "notify-cards", "notify-email", "security-review", "crm", "books",
     "airticket", "calsync", "dayrules", "exppolicy", "partleave", "staffing",
     "purchase", "suspension", "intranet", "docgaps", "pterms", "dimport",
-    "tempstaff"],
+    "tempstaff", "uxpeople"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning", "learning", "suspension",
-    "tempsheet"],
+    "tempsheet", "run-step", "other-payment"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
     "warning", "learning", "suspension",
     "tempsheet"],
@@ -421,7 +423,11 @@ const ADDED = {
     "tmp-worker-active", "tmp-place", "tmp-unplace", "tmp-copy-week",
     "tmp-sheet-enter", "tmp-sheet-sign", "tmp-sheet-decline",
     "tmp-sheet-reopen", "tmp-invoice-total", "tmp-invoice-handoff",
-    "tmp-invoice-take-back"],
+    "tmp-invoice-take-back",
+    // UX residuals: shell modes, people ideas, flow samples, notice edits.
+    "ux-pill", "ux-delegate", "ux-undelegate", "ux-empathy-set",
+    "ux-care-add", "ux-care-undo", "flow-sample-load",
+    "flow-sample-remove", "resign-change", "resign-change-undo"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -473,8 +479,9 @@ const ADDED = {
     "dgWaivers", "dgSeq", "netNews", "netPages", "netHidePhone",
     "netSeq", "ptPolicy", "ptChanges", "ptCategories", "ptAssign",
     "diBatches", "diSeq", "diRuns", "diRunSeq", "diSettings",
-    "tmpAgencies", "tmpWorkers", "tmpPlaces", "tmpSheets", "tmpInvoices"],
-  slices: 84,
+    "tmpAgencies", "tmpWorkers", "tmpPlaces", "tmpSheets", "tmpInvoices",
+    "resignChanges", "uxPeople", "uxShell", "uxflow"],
+  slices: 87,
 };
 
 /**

@@ -29,6 +29,9 @@ export const PAYROLL_EN: Record<string, string> = deepFreeze({
   "leave.maternity": "Maternity leave this month: {in.fullPay} days " +
     "full pay, {in.halfPay} half pay, {in.unpaid} unpaid, {in.beyond} " +
     "unpaid beyond the legal limit" + R,
+  "leave.companion": "Leave for a sick or disabled child (Art 30(4)) " +
+    "this month: {in.fullPay} days full pay, {in.unpaid} unpaid, " +
+    "{in.beyond} unpaid beyond the legal limit" + R,
   "earn.basic": "Basic salary for the period: {result}" + R,
   "earn.allowance": "Allowance {in.code}: {result}" + R,
   "earn.overtime.normal": "Overtime pay, {in.minutes} minutes: " +
@@ -81,6 +84,10 @@ export const PAYROLL_AR: Record<string, string> = deepFreeze({
   "leave.maternity": "إجازة الوضع هذا الشهر: {in.fullPay} أيام بأجر " +
     "كامل، {in.halfPay} بنصف أجر، {in.unpaid} بدون أجر، {in.beyond} " +
     "بدون أجر بعد الحد القانوني" + R,
+  // NEEDS NATIVE REVIEW
+  "leave.companion": "إجازة مرافقة طفل مريض أو من ذوي الإعاقة (المادة " +
+    "30(4)) هذا الشهر: {in.fullPay} أيام بأجر كامل، {in.unpaid} بدون " +
+    "أجر، {in.beyond} بدون أجر بعد الحد القانوني" + R,
   "earn.basic": "الراتب الأساسي عن الفترة: {result}" + R,
   "earn.allowance": "البدل {in.code}: {result}" + R,
   "earn.overtime.normal": "أجر العمل الإضافي، {in.minutes} دقيقة: " +

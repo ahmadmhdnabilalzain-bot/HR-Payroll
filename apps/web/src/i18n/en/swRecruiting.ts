@@ -621,7 +621,7 @@ export const swRecruiting = {
   rqUaeInPipeline: "{n} of {total} in the pipeline",
   rqEmNote: "Where a hire is a UAE national {employer} keeps their " +
       "nationality, labour ministry and pension registration, and whether " +
-      "the post is a key position, for its report to the central bank.",
+      "the post is a key position, for its report to {regulator}.",
   rqTargetPct: "Target, percent of headcount",
   rqPostSaved: "Job post saved.",
   rqEditedByHr: "Edited by HR.",

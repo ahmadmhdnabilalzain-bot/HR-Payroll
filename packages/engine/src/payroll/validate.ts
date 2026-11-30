@@ -185,6 +185,7 @@ function checkDays(input: PayslipInput, w: PayWindow,
 function checkLeave(input: PayslipInput, w: PayWindow): void {
   const counters = [["sickDaysUsedBefore", input.sickDaysUsedBefore],
     ["maternityDaysUsedBefore", input.maternityDaysUsedBefore],
+    ["companionDaysUsedBefore", input.companionDaysUsedBefore ?? 0],
     ["encashLeaveDays", input.encashLeaveDays]] as const;
   for (const [field, n] of counters) {
     if (!isWhole(n) || n < 0) {
