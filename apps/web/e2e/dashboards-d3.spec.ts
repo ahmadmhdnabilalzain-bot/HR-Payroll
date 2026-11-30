@@ -37,7 +37,8 @@ test("executive-dashboard-tiles-chart-and-masking", async ({ page },
     .toBeVisible();
   await noAxe(page);
   if (info.project.name === "phone") return;
-  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  await page.getByRole("button", { name: "Display and language" }).click();
+  await page.getByRole("radio", { name: "Ink" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await noAxe(page);
   await page.getByRole("button", { name: /Hide amounts/i }).first().click();
