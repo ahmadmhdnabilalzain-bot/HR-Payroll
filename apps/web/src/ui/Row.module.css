@@ -13,8 +13,8 @@
   --row-rule-inset: var(--space-4);
   position: relative;
   min-block-size: var(--row-h, 56px);
-  transition: background-color var(--dur-hover, 120ms)
-    var(--ease-ledger, ease-out);
+  transition: background-color var(--motion-hover, 120ms)
+    var(--ease-out, ease-out);
 }
 
 /* The hairline: full width, clipped to an inset at rest, so widening
@@ -28,9 +28,9 @@
   background: var(--color-divider);
   clip-path: inset(0 var(--row-rule-inset));
   pointer-events: none;
-  transition: clip-path var(--dur-hover, 120ms)
-      var(--ease-ledger, ease-out),
-    background-color var(--dur-hover, 120ms) var(--ease-ledger, ease-out);
+  transition: clip-path var(--motion-hover, 120ms)
+      var(--ease-out, ease-out),
+    background-color var(--motion-hover, 120ms) var(--ease-out, ease-out);
 }
 
 .row:focus-within,
@@ -80,7 +80,7 @@
   color: var(--color-text-muted);
   font-size: var(--text-sm);
   white-space: nowrap;
-  transition: opacity var(--dur-hover, 120ms) var(--ease-ledger, ease-out);
+  transition: opacity var(--motion-hover, 120ms) var(--ease-out, ease-out);
 }
 
 .reveal {
@@ -94,9 +94,9 @@
   opacity: 0;
   visibility: hidden;
   transform: translateX(calc(var(--row-dir, 1) * 6px));
-  transition: opacity var(--dur-hover, 120ms) var(--ease-ledger, ease-out),
-    transform var(--dur-hover, 120ms) var(--ease-ledger, ease-out),
-    visibility 0s linear var(--dur-hover, 120ms);
+  transition: opacity var(--motion-hover, 120ms) var(--ease-out, ease-out),
+    transform var(--motion-hover, 120ms) var(--ease-out, ease-out),
+    visibility 0s linear var(--motion-hover, 120ms);
 }
 
 :global([dir="rtl"]) .reveal {

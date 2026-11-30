@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef, type RefObject } from "react";
-import { FAIL_OPEN_MS, onSeen } from "../seen";
+import { FAIL_OPEN_MS } from "../seen";
 import { settleAfter } from "../settle";
 import { safeAnimate, safeGetAnimations } from "../safeAnimate";
+import { ease, ms } from "../motionTokens";
 
 /**
  * List motion inside a page (listMotion.ts moves between pages):
@@ -25,32 +26,15 @@ import { safeAnimate, safeGetAnimations } from "../safeAnimate";
  * Reduced motion: nothing moves and nothing waits hidden.
  */
 
-export const STAGGER_MS = 40;
-export const STAGGER_CAP = 12;
+export const STAGGER_MS = 20;
+export const STAGGER_CAP = 6;
 
-const FALLBACK: Record<string, number> = {
-  "--dur-fast": 120, "--dur-base": 200, "--dur-slow": 320,
-  "--dur-hero": 480,
-};
-const EASE_FALLBACK = "cubic-bezier(0.2,0,0,1)";
+/** A duration token in ms (ui/motionTokens: unit-aware). */
+export const dur = ms;
 
-/** A duration token in ms (the theme's value, else the fallback). */
-export function dur(token: keyof typeof FALLBACK | string): number {
-  const fb = FALLBACK[token] ?? 200;
-  if (typeof getComputedStyle !== "function") return fb;
-  const v = getComputedStyle(document.documentElement)
-    .getPropertyValue(token).trim();
-  const n = parseFloat(v);
-  if (!Number.isFinite(n)) return fb;
-  return v.endsWith("ms") ? n : v.endsWith("s") ? n * 1000 : n;
-}
-
-/** The ease-out token (the theme's value, else the fallback). */
+/** The ease-out token (the theme's value, else the shipped curve). */
 export function easeOut(): string {
-  if (typeof getComputedStyle !== "function") return EASE_FALLBACK;
-  const v = getComputedStyle(document.documentElement)
-    .getPropertyValue("--ease-out").trim();
-  return v === "" ? EASE_FALLBACK : v;
+  return ease("--ease-out");
 }
 
 /** Read on each use: the person can change it while the page is open. */
@@ -157,8 +141,8 @@ const trip = (): boolean =>
 export function enter(items: HTMLElement[], fade = true): void {
   if (reduced() || !canAnimate()) return;
   const shown = items.filter((el) => inView(el.getBoundingClientRect()));
-  const slow = dur("--dur-slow");
-  const base = dur("--dur-base");
+  const slow = dur("--motion-panel");
+  const base = dur("--motion-move");
   const ease = easeOut();
   const rises: Animation[] = [];
   shown.forEach((el, i) => {
@@ -189,47 +173,6 @@ export function useEntrance(ref: RefObject<HTMLElement | null>,
       o.fade !== false);
     // Mount only: a re-render never replays it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-}
-
-/**
- * Reveal: each element `selector` finds under `ref` that starts below
- * the fold waits hidden (data-reveal="wait", set before the first
- * paint) and rises in once when it scrolls into view. Elements in view
- * at load are left alone. Print shows everything (motion.module.css).
- */
-export function useReveal(ref: RefObject<HTMLElement | null>,
-  selector: string): void {
-  useLayoutEffect(() => {
-    const root = ref.current;
-    if (root === null || reduced() || !canAnimate()) return undefined;
-    const below = [...root.querySelectorAll<HTMLElement>(selector)]
-      .filter((el) => el.getBoundingClientRect().top > innerHeight);
-    if (below.length === 0) return undefined;
-    const show = (el: HTMLElement, animate: boolean): void => {
-      if (el.dataset["reveal"] !== "wait") return;
-      el.dataset["reveal"] = "done";
-      if (!animate || reduced()) return;
-      const rise = safeAnimate(el, [{ transform: "translateY(16px)" },
-        { transform: "none" }],
-      { duration: dur("--dur-slow"), easing: easeOut() });
-      veil(el, { duration: dur("--dur-base") });
-      settleAfter([rise], dur("--dur-slow"));
-    };
-    below.forEach((el) => {
-      el.dataset["reveal"] = "wait";
-    });
-    // The observer where it reports; else a scroll and timer check
-    // (ui/seen.ts), so a section never waits hidden for good.
-    const stop = onSeen(below, (el) => show(el as HTMLElement, true),
-      { pad: 0.06 });
-    const all = (): void => below.forEach((el) => show(el, false));
-    addEventListener("beforeprint", all);
-    return () => {
-      stop();
-      removeEventListener("beforeprint", all);
-      all();
-    };
   }, []);
 }
 
@@ -343,9 +286,9 @@ export function useListFlip(host: RefObject<HTMLElement | null>,
     });
     if (reduced() || !canAnimate()) return;
     const z = zoom();
-    const fast = dur("--dur-fast");
-    const slow = dur("--dur-slow");
-    const base = dur("--dur-base");
+    const fast = dur("--motion-hover");
+    const slow = dur("--motion-panel");
+    const base = dur("--motion-move");
     const ease = easeOut();
     const h = root.getBoundingClientRect();
     // A shorter list: what follows it (the page foot) rises with the
@@ -449,7 +392,7 @@ export function useSwapIn(ref: RefObject<HTMLElement | null>,
     const el = ref.current;
     if (el === null || reduced() || !canAnimate()) return;
     safeAnimate(el, [{ transform: "translateY(4px)" }, { transform: "none" }],
-      { duration: dur("--dur-base"), easing: easeOut() });
-    veil(el, { duration: dur("--dur-base") });
+      { duration: dur("--motion-move"), easing: easeOut() });
+    veil(el, { duration: dur("--motion-move") });
   }, [state]);
 }

@@ -67,7 +67,7 @@
   color: var(--color-text);
   font-size: var(--text-sm);
   text-decoration: none;
-  transition: background-color var(--dur-fast) var(--ease-out);
+  transition: background-color var(--motion-hover) var(--ease-out);
 }
 
 .chip b {
@@ -109,9 +109,11 @@
 }
 
 .board[data-first="true"] .cell {
-  animation: tile-in var(--dur-slow, 320ms) var(--ease-out,
+  animation: tile-in var(--motion-panel, 240ms) var(--ease-out,
     cubic-bezier(0.2, 0, 0, 1)) both;
-  animation-delay: calc(var(--i, 0) * 40ms + 120ms);
+  /* 20 ms apart, at most 6 steps: the board is still within 100 ms
+   * of its first tile (MOT-09). */
+  animation-delay: calc(min(var(--i, 0), 5) * 20ms);
 }
 
 @keyframes tile-in {

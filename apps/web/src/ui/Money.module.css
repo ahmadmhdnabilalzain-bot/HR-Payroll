@@ -132,7 +132,7 @@
 }
 
 .settled {
-  transition: color var(--dur-base) var(--ease-out);
+  transition: color var(--motion-move) var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -32,7 +32,7 @@
   text-align: start;
   text-decoration: none;
   cursor: pointer;
-  transition: background var(--dur-fast, 120ms);
+  transition: background var(--motion-hover, 120ms);
 }
 
 .tile > svg {

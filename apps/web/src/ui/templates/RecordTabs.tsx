@@ -184,7 +184,7 @@ function Tabbed(p: { tabs: RecordTab[]; current: RecordTab | undefined;
     into.current = safeAnimate(el, [
       { opacity: 0, transform: `translateX(${8 * dir.current}px)` },
       { opacity: 1, transform: "none" }],
-    { duration: tokenMs("--dur-base", 200),
+    { duration: tokenMs("--motion-move", 200),
       easing: tokenEase("--ease-out", "cubic-bezier(0.2, 0, 0, 1)") });
   };
   const at = (id: string | undefined): number =>
@@ -203,8 +203,8 @@ function Tabbed(p: { tabs: RecordTab[]; current: RecordTab | undefined;
     dir.current = Math.sign(at(current?.id) - at(shownId)) * rtl;
     const a = safeAnimate(el, [{ opacity: 1, transform: "none" },
       { opacity: 0, transform: `translateX(${-8 * dir.current}px)` }],
-    { duration: tokenMs("--dur-fast", 120), fill: "forwards",
-      easing: tokenEase("--ease-in-out", "cubic-bezier(0.4, 0, 0.2, 1)") });
+    { duration: tokenMs("--motion-hover", 120), fill: "forwards",
+      easing: tokenEase("--ease-out", "cubic-bezier(0.4, 0, 0.2, 1)") });
     out.current = a;
     // Back on the tab already shown: it simply comes back in.
     a.onfinish = () => want.current === shownNow.current ? bringIn()

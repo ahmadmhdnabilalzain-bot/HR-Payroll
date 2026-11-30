@@ -1,6 +1,7 @@
 import { useLayoutEffect, type RefObject } from "react";
 import { reducedMotion } from "../demo/motion";
 import { safeAnimate, safeGetAnimations } from "./safeAnimate";
+import { ease, ms } from "./motionTokens";
 
 /**
  * The sliding indicator under tabs and segments. The row (its
@@ -28,26 +29,17 @@ const CHOSEN = ":is([aria-current='page'], [aria-selected='true'], " +
   "[aria-pressed='true'])";
 const WATCH = ["aria-current", "aria-selected", "aria-pressed"];
 const LINE = 2;
-/** The glide's length; reduced motion takes the token to 0.01ms. */
-const GLIDE_MS = 250;
+/** The glide's length (--motion-move); reduced motion cuts it. */
+const GLIDE_MS = 200;
 
 interface Box { x: number; y: number; w: number; h: number }
 
-/** A time token from theme/motion.css, in ms (its fallback if unset). */
-export function tokenMs(name: string, fallback: number): number {
-  if (typeof getComputedStyle !== "function") return fallback;
-  const v = getComputedStyle(document.documentElement)
-    .getPropertyValue(name).trim();
-  const n = parseFloat(v);
-  if (Number.isNaN(n)) return fallback;
-  return v.endsWith("ms") ? n : v.endsWith("s") ? n * 1000 : n;
-}
+/** A time token from theme/motion.css, in ms (ui/motionTokens). */
+export const tokenMs = ms;
 
 /** An easing token from theme/motion.css (its fallback if unset). */
 export function tokenEase(name: string, fallback: string): string {
-  if (typeof getComputedStyle !== "function") return fallback;
-  const v = getComputedStyle(document.documentElement)
-    .getPropertyValue(name).trim();
+  const v = ease(name);
   return v === "" ? fallback : v;
 }
 
@@ -128,9 +120,8 @@ export function useGlide(ref: RefObject<HTMLElement | null>,
           { transform: `translate(${from.x}px, ${from.y}px) ` +
             `scale(${sx}, ${sy})` },
           { transform: `translate(${next.x}px, ${next.y}px)` },
-        ], { duration: Math.min(GLIDE_MS, tokenMs("--dur-spring", 420)),
-          easing: tokenEase("--ease-spring",
-            "cubic-bezier(0.22,1.2,0.36,1)"),
+        ], { duration: Math.min(GLIDE_MS, ms("--motion-move")),
+          easing: ease("--ease-out"),
           pseudoElement: "::before" });
       } catch {
         // No pseudo-element animation here: the marker just moves.

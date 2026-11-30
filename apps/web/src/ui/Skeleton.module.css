@@ -20,7 +20,7 @@
   background: linear-gradient(90deg, transparent,
     color-mix(in srgb, var(--color-text) 7%, transparent), transparent);
   transform: translateX(-100%);
-  animation: sweep 1400ms var(--ease-in-out, cubic-bezier(0.4, 0, 0.2, 1))
+  animation: sweep 1400ms var(--ease-out, cubic-bezier(0.4, 0, 0.2, 1))
     infinite;
 }
 

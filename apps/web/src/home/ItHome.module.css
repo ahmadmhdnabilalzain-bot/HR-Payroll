@@ -30,7 +30,7 @@
 }
 
 a.tileHead {
-  transition: background var(--dur-fast) var(--ease-out);
+  transition: background var(--motion-hover) var(--ease-out);
 }
 
 @media (hover: hover) {

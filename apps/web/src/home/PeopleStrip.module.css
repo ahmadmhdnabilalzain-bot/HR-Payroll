@@ -24,7 +24,7 @@
   background: var(--color-surface);
   color: var(--color-text);
   text-decoration: none;
-  transition: background-color var(--dur-fast) ease;
+  transition: background-color var(--motion-hover) var(--ease-out);
 }
 
 .card {

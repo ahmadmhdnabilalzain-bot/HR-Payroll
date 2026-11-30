@@ -23,9 +23,9 @@
   opacity: 0;
   transform: translateY(-8px);
   visibility: hidden;
-  transition: opacity var(--dur-fast) var(--ease),
-    transform var(--dur-fast) var(--ease),
-    visibility 0s linear var(--dur-fast);
+  transition: opacity var(--motion-hover) var(--ease-out),
+    transform var(--motion-hover) var(--ease-out),
+    visibility 0s linear var(--motion-hover);
 }
 
 .bar[data-show="false"] {

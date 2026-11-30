@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { FixKind, Issue } from "../demo/data/types";
+import { reducedMotion } from "../demo/motion";
 import { useMaskText } from "../ui/mask";
 import { hrefOf } from "../demo/route";
 import { itemHref } from "../item/href";
@@ -59,7 +60,8 @@ export function IssueRow(p: { issue: Issue; delay: number | null;
   const name = who?.name[lang] ?? "";
   useEffect(() => {
     if (state.focusIssue !== i.id || row.current === null) return;
-    row.current.scrollIntoView({ block: "center", behavior: "smooth" });
+    row.current.scrollIntoView({ block: "center",
+      behavior: reducedMotion() ? "auto" : "smooth" });
     if (i.fixKind === "enter-iban") setEditing(true);
     else row.current.focus({ preventScroll: true });
     dispatch({ type: "focus-issue", id: null });

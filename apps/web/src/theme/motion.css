@@ -1,7 +1,8 @@
 /*
- * Motion tokens: one set for the whole demo. Every transition and
- * keyframe reads these, with the same values as fallbacks, e.g.
- * `transition: transform var(--dur-base, 200ms)
+ * Motion tokens: one scale for the whole app (MOT-10). Every
+ * transition and keyframe reads these, with the same values as
+ * fallbacks, e.g.
+ * `transition: transform var(--motion-move, 200ms)
  *   var(--ease-out, cubic-bezier(0.2, 0, 0, 1));`
  *
  * Rules that go with them:
@@ -9,62 +10,67 @@
  * - Nothing that moves may shift layout or leave a half-state when it
  *   is interrupted: a new state starts from where the old one is.
  * - Hover motion only under `@media (hover: hover)`.
+ * - An entrance never hides content: see the fail-open rule in
+ *   theme/base.css (html[data-motion="on"], set by a probe).
+ * - No spring, no overshoot, no keyword `ease`. Stagger: 20 ms per
+ *   item, at most 6 items.
  *
  * Scale:
- * - fast  120 ms: presses, toggles, hover, small state changes.
- * - base  200 ms: tabs, menus, toasts, cross-fades.
- * - slow  320 ms: sheets, drawers, route slides.
- * - hero  480 ms: one moment per screen (a total landing, a seal).
+ * - press   80 ms: press down and up on any control.
+ * - hover  120 ms: hover and focus colour, row highlight, toggles.
+ * - move   200 ms: tab indicator, menus, popovers, toasts, accordions.
+ * - panel  240 ms: drawers and sheets in, number roll, chart marks.
+ * - hero   400 ms: at most one per screen, once per session.
+ * - exit   160 ms: every exit (exits are faster than entrances).
+ * - loop  1400 ms: skeleton sweep and indeterminate progress only.
+ * Curves: --ease-out for everything that enters or changes state,
+ * --ease-in for everything that exits, --ease-linear for opacity-only
+ * fades and loops. JS reads the same names through ui/motionTokens.
  *
- * --spring is a whole timing (duration and curve) for things that
- * land: sheets, the tab indicator, the success check. It stands in
- * for the figure flight in ui/flight.ts, which samples a real spring
- * (stiffness 300, damping 30, mass 1; about 0.87 of critical, a hair
- * of settle and no bounce) over 420 ms into a CSS linear() easing.
- * The cubic-bezier here overshoots by about the same hair. Use it as
- * `transition: transform var(--spring, 420ms cubic-bezier(...))`.
- *
- * Reduced motion: every duration is 0.01ms, so things still arrive
+ * Reduced motion: every duration is 0.01 ms, so things still arrive
  * (transitionend fires) but nothing travels. base.css also clamps any
  * hard-coded duration to the same.
+ *
+ * The --dur-* names below are the old scale, kept as aliases of the
+ * new one only for files under shell/, nav/ and ux/ (another
+ * session's) and for JS that still reads them. New code never uses
+ * them; delete each alias when its last user moves.
  */
 :root {
-  --dur-fast: 120ms;
-  --dur-base: 200ms;
-  --dur-slow: 320ms;
-  --dur-hero: 480ms;
+  --motion-press: 80ms;
+  --motion-hover: 120ms;
+  --motion-move: 200ms;
+  --motion-panel: 240ms;
+  --motion-hero: 400ms;
+  --motion-exit: 160ms;
+  --motion-loop: 1400ms;
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
-  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
-  --dur-spring: 420ms;
-  --ease-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
-  --spring: 420ms cubic-bezier(0.22, 1.2, 0.36, 1);
-  /* Concept D (24cr): 80 to 240 ms, ease-out, no bounce. */
-  --dur-press: 80ms;
-  --dur-hover: 120ms;
-  --dur-route-out: 90ms;
-  --dur-route-in: 160ms;
-  --dur-tab: 200ms;
-  --dur-drawer: 240ms;
-  --dur-roll: 240ms;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-linear: linear;
+
+  /* Deprecated aliases (see above). */
+  --dur-fast: var(--motion-hover);
+  --dur-base: var(--motion-move);
+  --dur-slow: var(--motion-panel);
+  --dur-hero: var(--motion-hero);
+  --dur-press: var(--motion-press);
+  --dur-hover: var(--motion-hover);
+  --dur-tab: var(--motion-move);
+  --dur-drawer: var(--motion-panel);
   --dur-stagger: 20ms;
-  --ease-ledger: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: var(--ease-out);
+  --ease-ledger: var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --dur-fast: 0.01ms;
-    --dur-base: 0.01ms;
-    --dur-slow: 0.01ms;
-    --dur-hero: 0.01ms;
-    --dur-spring: 0.01ms;
-    --spring: 0.01ms cubic-bezier(0.22, 1.2, 0.36, 1);
-    --dur-press: 0.01ms;
-    --dur-hover: 0.01ms;
-    --dur-route-out: 0.01ms;
-    --dur-route-in: 0.01ms;
-    --dur-tab: 0.01ms;
-    --dur-drawer: 0.01ms;
-    --dur-roll: 0.01ms;
+    --motion-press: 0.01ms;
+    --motion-hover: 0.01ms;
+    --motion-move: 0.01ms;
+    --motion-panel: 0.01ms;
+    --motion-hero: 0.01ms;
+    --motion-exit: 0.01ms;
+    --motion-loop: 0.01ms;
     --dur-stagger: 0ms;
   }
 }

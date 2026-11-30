@@ -171,10 +171,8 @@ export function ExplainLink(p: { explanation: Explanation | undefined;
 /** The tapped figure flies into the drawer header on the demo's one
  * spring and clock (ui/flight: 420 ms), as the bank moment does. */
 export const FLIGHT_MS = SPRING_MS;
-/** Reduced motion: the drawer only fades, in and out. */
-export const FADE_MS = 120;
-/** Closing: the drawer slides back out. */
-const CLOSE_MS = 200;
+/** Closing: the drawer slides back out (the exit, 160 ms). */
+const CLOSE_MS = 160;
 /** The source figure, dimmed while its working is open. */
 const DIM = 0.35;
 
@@ -196,18 +194,12 @@ function shiftOf(el: Element | null, zoom: number): { x: number;
  * own top layer, so it never rides (or leads) the sliding drawer; the
  * header figure appears under it as it lands. The source dims to 0.35
  * while the copy is away and comes back as it lands (the page under
- * the scrim keeps its contrast). Reduced motion: a 120 ms fade only.
- * Web Animations, so a capture can seek it and the global
- * reduced-motion CSS rule cannot cut it. Phone: no copy; the figure
- * rises with the sheet.
+ * the scrim keeps its contrast). Reduced motion: no motion at all
+ * (MOT-18). Phone: no copy; the figure rises with the sheet.
  */
 function openFrom(src: HTMLElement | null, el: HTMLElement | null,
-  layer: HTMLElement | null, panel: HTMLElement | null): void {
-  if (reducedMotion()) {
-    safeAnimate(layer, [{ opacity: 0 }, { opacity: 1 }],
-      { duration: FADE_MS, easing: "linear" });
-    return;
-  }
+  panel: HTMLElement | null): void {
+  if (reducedMotion()) return;
   // Phone (lighter): the sheet rises with the figure already in its
   // header; a copy crossing the rising sheet would cut through its
   // title.
@@ -307,7 +299,6 @@ export function ExplainPanel(p: { explanation: Explanation;
   const panel = useRef<HTMLDivElement>(null);
   const result = useRef<HTMLSpanElement>(null);
   const [leaving, setLeaving] = useState(false);
-  const layer = useRef<HTMLDivElement>(null);
   const closing = useRef(false);
   const [top] = useState(bannerBottom);
   const plan = assembly(e.steps, phone());
@@ -316,9 +307,7 @@ export function ExplainPanel(p: { explanation: Explanation;
     closing.current = true;
     undim(p.origin ?? null);
     if (reducedMotion()) {
-      safeAnimate(layer.current, [{ opacity: 1 }, { opacity: 0 }],
-        { duration: FADE_MS, easing: "linear", fill: "forwards" });
-      setTimeout(done, FADE_MS);
+      done();
       return;
     }
     setLeaving(true);
@@ -334,8 +323,7 @@ export function ExplainPanel(p: { explanation: Explanation;
   useEffect(() => {
     panel.current?.querySelector<HTMLElement>("[data-close]")
       ?.focus({ preventScroll: true });
-    openFrom(p.origin ?? null, result.current, layer.current,
-      panel.current);
+    openFrom(p.origin ?? null, result.current, panel.current);
     const html = document.documentElement;
     const was = html.style.overflow;
     html.style.overflow = "hidden";
@@ -363,7 +351,7 @@ export function ExplainPanel(p: { explanation: Explanation;
     }
   };
   return createPortal(
-    <div ref={layer} className={s.layer} data-leaving={leaving} dir={dir}
+    <div className={s.layer} data-leaving={leaving} dir={dir}
       data-reduced={reducedMotion()} onKeyDown={onKey}
       style={{ "--banner": `${top}px` } as object}>
       <div className={s.scrim} onClick={close} aria-hidden="true" />

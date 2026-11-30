@@ -18,7 +18,7 @@
   font-weight: 500;
   letter-spacing: -0.2px;
   line-height: 30px;
-  animation: swap-in var(--dur-slow) var(--ease-out);
+  animation: swap-in var(--motion-panel) var(--ease-out);
 }
 
 /* After a sign-off on Home the stamp lands first; the sentence swaps

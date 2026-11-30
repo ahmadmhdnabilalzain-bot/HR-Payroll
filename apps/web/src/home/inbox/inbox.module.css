@@ -306,7 +306,7 @@ a.noteTitle:active {
 .stretch {
   position: relative;
   cursor: pointer;
-  transition: background-color var(--dur-fast) ease;
+  transition: background-color var(--motion-hover) var(--ease-out);
 }
 
 .stretched::after {
