@@ -62,7 +62,8 @@ export function useDifc(employeeId: string): DifcSettle {
         s.result.gratuity),
       total: (t: Fils) => totalOf(view, t),
       pdfKvs: () => pdfKvs(view, say),
-      gratuityWhy: gratuityExplanation(view, who, say),
+      gratuityWhy: gratuityExplanation(view, who, say,
+        (iso) => formatDate(iso, lang)),
       dewsWhy: dewsExplanation(view, who, say,
         (iso) => formatDate(iso, lang)) };
   }, [on, lang, employeeId]);

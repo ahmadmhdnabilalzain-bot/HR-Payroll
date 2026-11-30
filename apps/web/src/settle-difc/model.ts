@@ -1,3 +1,4 @@
+import { addDays } from "../okr/dates";
 import { DEWS_PACKS, fils, type Fils, type PayslipInput,
   type TraceLine, type TraceRule } from "@payroll/engine";
 import {
@@ -27,7 +28,9 @@ export type DifcView =
   | { kind: "national"; reason: string }
   | { kind: "difc"; mainland: Fils; exit: DifcExit; dews: DewsOutcome;
     /** The DEWS month: the month of the last working day. */
-    month: { year: number; month: number } };
+    month: { year: number; month: number };
+    /** Last working day: the final payment falls due 14 days later. */
+    lastDay: string };
 
 const NATIONAL = new Set(["uae-national", "gcc-national"]);
 
@@ -47,7 +50,12 @@ export function difcView(input: PayslipInput, lastDay: string,
   const exit = difcExit(at, lastDay, settings);
   if (exit === null) return { kind: "off" };
   return { kind: "difc", mainland, exit, dews: dewsOutcome(at, settings),
-    month };
+    month, lastDay };
+}
+
+/** Art 19(1)(d), as we read it: 14 days after the termination date. */
+export function finalDue(lastDay: string): string {
+  return addDays(lastDay, 14);
 }
 
 /** The gratuity the settlement shows: DIFC's, or the mainland one. */
@@ -154,8 +162,8 @@ export function rulesOf(trace: readonly TraceLine[], ids: readonly string[],
 type Who = { id: string; name: string };
 
 /** "DIFC gratuity (service before 1 February 2020)", with its working. */
-export function gratuityExplanation(v: DifcView, who: Who, say: Say):
-  Explanation | undefined {
+export function gratuityExplanation(v: DifcView, who: Who, say: Say,
+  date: (iso: string) => string = (s) => s): Explanation | undefined {
   if (v.kind !== "difc") return undefined;
   const g = v.exit.gratuity;
   const t = v.exit.trace.find((l) => l.id === "difc.gratuity");
@@ -173,7 +181,8 @@ export function gratuityExplanation(v: DifcView, who: Who, say: Say):
       value: money(fils(BigInt(annual))) }]),
     ...(cap === undefined ? [] : [{ text: say("stepCap"),
       value: money(fils(BigInt(cap))) }]),
-    { text: say("gratuity"), value: money(g.amount) }],
+    { text: say("gratuity"), value: money(g.amount) },
+    { text: say("finalDue"), value: text(date(finalDue(v.lastDay))) }],
     notComputed: g.amount === 0n ? [say("gratuityNone")] : [],
     scope: say("scope") };
 }

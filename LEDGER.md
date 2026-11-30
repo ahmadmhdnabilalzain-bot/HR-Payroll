@@ -5927,3 +5927,10 @@ days, with several accounts).
   shader-skills, 3dviz-pro-max, open-3d-skills (plugins); marketplace
   mcp-for-blender added. The setup script is .claude-setup/claude-setup.sh
   (packs: core, coding, security, design, motion, 3d, media, tools...).
+
+### 24dj. Built: pension and DEWS from primary sources (30 Nov 2026)
+Branch claude/build-pension-dews. GPSSA pension for UAE nationals and DIFC
+DEWS for expatriates, both behind company settings that are OFF by
+default; payslip lines, reports, settlement interplay. Every value is
+quoted in docs/research/2026-11-30-pension-dews-sources.md; unconfirmed
+items stay Not computed. See docs/verification/pension-dews-2026-11-30.md.

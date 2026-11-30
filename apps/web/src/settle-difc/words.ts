@@ -45,6 +45,7 @@ export const EN = {
   "stepCap": "Cap: twice the annual wage",
   "stepBase": "Monthly basic wage for DEWS",
   "stepDue": "Due by",
+  "finalDue": "Final payment due by (14 days after the last day)",
   "scope": "DIFC Employment Law, as we read it",
   "asRead": "as we read it",
   "r.gratuityFirstDays": "{v} days of pay for each of the first 5 years " +
@@ -102,6 +103,7 @@ export const AR: Record<WordKey, string> = {
   "stepCap": "الحد الأقصى: ضعف الأجر السنوي",
   "stepBase": "الأجر الأساسي الشهري لـ DEWS",
   "stepDue": "تستحق بحلول",
+  "finalDue": "الدفعة الأخيرة تستحق بحلول (بعد 14 يوماً من آخر يوم)",
   "scope": "قانون العمل في DIFC، كما نفهمه",
   "asRead": "كما نفهمه",
   "r.gratuityFirstDays": "{v} يوماً من الأجر عن كل سنة من أول 5 سنوات " +

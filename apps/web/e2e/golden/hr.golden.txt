@@ -5974,10 +5974,13 @@ All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Attendance and absence numbers
+Both settings are off until HR or the general manager turns one on. Each save is a new version; nothing earlier changes.
 Break
 Change these on the Absences page
+Compute pension
 Count an unjustified absence as unpaid
 Cut-off day for entries that affect pay
+DIFC employer
 Days of pay for each unjustified absent day
 Deductions
 End of service
@@ -5995,6 +5998,7 @@ Inbox
 Less than the half-day minimum is an absence. Time between a half day and the standard day is flagged for HR, never turned into a deduction by a guess. Ramadan hours come from the rule pack.
 MubinFlow demo: fictional data
 No version saved yet. The defaults apply: hold, no cut-off day, and no pay effect from flags.
+No version saved yet: both are off.
 None: after the pay is worked out
 Off by default. An unjustified absence is a red flag for HR and costs no pay until this company's policy says so. Extra hours, a half day and hours below the standard are flags only: no pay figure reads them. A person with no payment account is always held out of the salary file.
 Operations
@@ -6007,10 +6011,12 @@ Pay intelligence settings
 Pay manually
 Pay next month
 Pay settings
+Pension and DEWS
 People
 Reports
 Rule change preview
 Salary file settings
+Save pension settings
 Save settings
 Search people and actions
 Setup
@@ -6024,6 +6030,8 @@ The person is left out of the salary file this month and paid together with next
 Today an entry goes into November's payroll.
 Two choices for this company, kept as versions. Nothing already worked out in October changes.
 What changes pay
+Works out the DEWS employer contribution for expatriate staff, as we read the DIFC Employment Law, due by the 21st of the next month. UAE and GCC nationals stay Not computed.
+Works out the GPSSA pension of UAE nationals, as we read the law, from each person's first-insured date and the site's emirate. Pension for sites in Abu Dhabi stays Not computed: the Abu Dhabi Pension Fund covers them and its rates were not found on an official page.
 [aria-label] 29 waiting
 [aria-label] 3 waiting
 [aria-label] 7 waiting
@@ -14421,6 +14429,7 @@ Bank reconciliation statement
 Branch reports
 Copy link
 Cost by department
+DEWS statement
 Deductions
 Download
 Download PDF
@@ -14451,6 +14460,7 @@ Pay
 Pay elements report
 Payroll summary
 Payroll trend
+Pension contributions
 People
 People in the salary file 30 – –
 People paid
@@ -14554,6 +14564,7 @@ Corporate banking
 Cost by department
 Cost is monthly gross pay from this run. Figures with a dotted line open how they are worked out.
 Credit and risk
+DEWS statement
 Department People Gross cost Share
 Download
 Download PDF
@@ -14581,6 +14592,7 @@ Pay
 Pay elements report
 Payroll summary
 Payroll trend
+Pension contributions
 People
 Print
 Reports
@@ -14648,6 +14660,7 @@ Bank reconciliation statement
 Branch reports
 Copy link
 Cost by department
+DEWS statement
 Download
 Download PDF
 Employer cost
@@ -14670,6 +14683,7 @@ Pay
 Pay elements report
 Payroll summary
 Payroll trend
+Pension contributions
 People
 Print
 Ready to upload 0
@@ -15312,6 +15326,7 @@ Bank reconciliation statement
 Branch reports
 Copy link
 Cost by department
+DEWS statement
 Download
 Download PDF
 Employer cost
@@ -15336,6 +15351,7 @@ Pay
 Pay elements report
 Payroll summary
 Payroll trend
+Pension contributions
 People
 Person Type Status Borrowed Instalment Balance
 Print
@@ -15362,6 +15378,156 @@ Variance
 [aria-label] In this group
 [aria-label] Loading
 [aria-label] Loans report
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/reports/pension-contributions
+, HR manager
+29
+3
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Bank reconciliation statement
+Branch reports
+Compute pension is off, so no pension is worked out and no figure is shown. HR or the general manager can turn it on in Pay settings.
+Cost by department
+DEWS statement
+Employer cost
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+File register
+Fold the rail
+Hide amounts
+Home
+Inbox
+Loans report
+MubinFlow demo: fictional data
+Operations
+Overtime cost
+Pay
+Pay elements report
+Payroll summary
+Payroll trend
+Pension contributions
+People
+Reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Variance
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/reports/dews-statement
+, HR manager
+29
+3
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Bank reconciliation statement
+Branch reports
+Cost by department
+DEWS statement
+DIFC employer is off, so no DEWS contribution is worked out and no figure is shown. HR or the general manager can turn it on in Pay settings.
+Employer cost
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+File register
+Fold the rail
+Hide amounts
+Home
+Inbox
+Loans report
+MubinFlow demo: fictional data
+Operations
+Overtime cost
+Pay
+Pay elements report
+Payroll summary
+Payroll trend
+Pension contributions
+People
+Reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Variance
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
 [aria-label] Messages
 [aria-label] MubinFlow
 [aria-label] Notifications, 13 unread
@@ -20173,6 +20339,7 @@ Basic salary
 Branch reports
 Copy link
 Cost by department
+DEWS statement
 Deduction AED 4,950.00 AED 0.00 +AED 4,950.00 1 person
 Deduction Not computed Not computed Not computed Not computed
 Download
@@ -20209,6 +20376,7 @@ Pay
 Pay elements report
 Payroll summary
 Payroll trend
+Pension contributions
 People
 Phone allowance
 Print
@@ -30220,6 +30388,7 @@ Branch reports
 Chart of accounts
 Cost and budget
 Cost by department
+DEWS statement
 Data room
 Did the bank pay what the payroll said, and what is left to explain?
 Document expiry
@@ -30275,6 +30444,7 @@ Payroll forecast
 Payroll journal
 Payroll summary
 Payroll trend
+Pension contributions
 People
 People and dashboards
 Periods and close
@@ -30298,10 +30468,12 @@ Trial balance
 Variance
 What did each pay element come to, against last month?
 What do the company cars and their fines cost, and who is driving what?
+What do we owe GPSSA for UAE nationals, as we read it?
 What does HR need to look at today?
 What does October cost, gross plus the employer costs we can work out?
 What does each branch cost against its budget, and what does its cover cost?
 What does overtime cost each month, and who earned it?
+What does the DIFC employer owe the DEWS plan this month?
 What evidence can we hand an inspector for a month?
 What is this month's pay, and how does it compare with last month?
 What needs the owner this week, in one page?
@@ -30384,10 +30556,12 @@ Workforce ESG report
 [title] The accounts the books use, payroll accounts marked.
 [title] What did each pay element come to, against last month?
 [title] What do the company cars and their fines cost, and who is driving what?
+[title] What do we owe GPSSA for UAE nationals, as we read it?
 [title] What does HR need to look at today?
 [title] What does October cost, gross plus the employer costs we can work out?
 [title] What does each branch cost against its budget, and what does its cover cost?
 [title] What does overtime cost each month, and who earned it?
+[title] What does the DIFC employer owe the DEWS plan this month?
 [title] What evidence can we hand an inspector for a month?
 [title] What is this month's pay, and how does it compare with last month?
 [title] What needs the owner this week, in one page?
@@ -31012,6 +31186,7 @@ Bank reconciliation statement
 Branch reports
 Copy link
 Cost by department
+DEWS statement
 Download
 Download PDF
 Emily Carter Information technology AED 23,550.00 Nothing computed AED 23,550.00
@@ -31056,6 +31231,7 @@ Pay
 Pay elements report
 Payroll summary
 Payroll trend
+Pension contributions
 People
 Person Department Gross Employer cost Total
 Print
@@ -32178,6 +32354,7 @@ Branch reports
 Chart of accounts
 Cost and budget
 Cost by department
+DEWS statement
 Data room
 Did the bank pay what the payroll said, and what is left to explain?
 Document expiry
@@ -32234,6 +32411,7 @@ Payroll forecast
 Payroll journal
 Payroll summary
 Payroll trend
+Pension contributions
 People
 People and dashboards
 Periods and close
@@ -32256,10 +32434,12 @@ Trial balance
 Variance
 What did each pay element come to, against last month?
 What do the company cars and their fines cost, and who is driving what?
+What do we owe GPSSA for UAE nationals, as we read it?
 What does HR need to look at today?
 What does October cost, gross plus the employer costs we can work out?
 What does each branch cost against its budget, and what does its cover cost?
 What does overtime cost each month, and who earned it?
+What does the DIFC employer owe the DEWS plan this month?
 What evidence can we hand an inspector for a month?
 What is this month's pay, and how does it compare with last month?
 What needs the owner this week, in one page?
@@ -32342,10 +32522,12 @@ Workforce ESG report
 [title] The accounts the books use, payroll accounts marked.
 [title] What did each pay element come to, against last month?
 [title] What do the company cars and their fines cost, and who is driving what?
+[title] What do we owe GPSSA for UAE nationals, as we read it?
 [title] What does HR need to look at today?
 [title] What does October cost, gross plus the employer costs we can work out?
 [title] What does each branch cost against its budget, and what does its cover cost?
 [title] What does overtime cost each month, and who earned it?
+[title] What does the DIFC employer owe the DEWS plan this month?
 [title] What evidence can we hand an inspector for a month?
 [title] What is this month's pay, and how does it compare with last month?
 [title] What needs the owner this week, in one page?
@@ -32434,6 +32616,7 @@ Branch reports
 Copy as slide
 Copy link
 Cost by department
+DEWS statement
 Download
 Download PDF
 Employer cost
@@ -32500,6 +32683,7 @@ Pay
 Pay elements report
 Payroll summary
 Payroll trend
+Pension contributions
 People
 Print
 Reports
@@ -32591,6 +32775,7 @@ Change in gross, −1.5%
 Copy as slide
 Copy link
 Cost by department
+DEWS statement
 Download
 Download PDF
 Employer cost
@@ -32627,6 +32812,7 @@ Pay
 Pay elements report
 Payroll summary
 Payroll trend
+Pension contributions
 People
 Print
 Reports
@@ -32725,6 +32911,7 @@ Branch reports
 Copy as slide
 Copy link
 Cost by department
+DEWS statement
 Download
 Download PDF
 Employer cost
@@ -32775,6 +32962,7 @@ Pay
 Pay elements report
 Payroll summary
 Payroll trend
+Pension contributions
 People
 Print
 Reports
@@ -38626,6 +38814,7 @@ Branch reports
 Cost by department
 Coverage
 Coverage against cost
+DEWS statement
 Download
 Download PDF
 Employer cost
@@ -38658,6 +38847,7 @@ Pay
 Pay elements report
 Payroll summary
 Payroll trend
+Pension contributions
 People
 Reports
 Roster
