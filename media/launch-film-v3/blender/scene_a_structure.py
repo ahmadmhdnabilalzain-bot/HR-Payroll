@@ -41,12 +41,14 @@ RAIL_R = Vector((1.05, 0.0, -0.30))   # side-rail offsets from the line
 RAIL_L = Vector((-1.10, 0.0, -0.22))
 
 # gates: y, width, height, centre z, x offset, bar width
-GATES = [(1.2, 3.0, 1.60, 0.38, 0.08, 0.030),     # wide, low
-         (4.2, 2.3, 2.25, 0.52, -0.10, 0.026),    # taller, narrower portal
-         (7.6, 3.4, 1.90, 0.45, 0.10, 0.034),
-         (10.8, 3.3, 2.70, 0.62, -0.05, 0.030),   # passes overhead at the end
-         (17.0, 3.6, 2.20, 0.50, 0.15, 0.036),
-         (24.0, 3.0, 2.90, 0.60, -0.15, 0.034)]
+FLOOR_Z = -0.62  # gates stand on one implied floor: a colonnade rhythm, tops at varied heights
+GATES = [(y, w, h, FLOOR_Z + h / 2, x, bw) for (y, w, h, x, bw) in [
+    (1.2, 3.0, 1.90, 0.05, 0.030),
+    (4.2, 2.7, 2.40, -0.08, 0.026),
+    (7.6, 3.4, 2.10, 0.08, 0.034),
+    (10.8, 3.4, 2.80, 0.00, 0.030),
+    (17.0, 3.8, 2.30, 0.10, 0.036),
+    (24.0, 3.2, 2.90, -0.10, 0.034)]]
 
 # Final layout (plane local coords, x right, z up, centred), and ride parameters.
 # name: (final centre x, final centre z, rail, y at frame 0, y at ALIGN_START, yaw deg, tilt deg)
@@ -58,12 +60,12 @@ LAYOUT = {
     "case": (-PLANE_W / 2 + 0.507 + GAP + 0.2535, -PLANE_H / 2 + 0.20),
     "journal": (PLANE_W / 2 - 0.253, -PLANE_H / 2 + 0.20),
 }
-RIDES = {
-    "person": ("main", 2.4, 12.0, -14, 4),
-    "slot": ("right", 2.9, 12.2, -22, -3),
-    "case": ("left", 4.3, 13.0, 18, 3),
-    "payslip": ("main", 6.0, 15.0, 8, -2),
-    "journal": ("right", 7.2, 15.2, -12, 2),
+RIDES = {   # each card rides the rail on the side of its final panel, so the drift never crosses
+    "case": ("main", 2.4, 12.0, -10, 4),
+    "slot": ("left", 2.9, 12.2, 18, -3),
+    "person": ("right", 4.3, 13.0, -20, 3),
+    "payslip": ("left", 6.0, 14.6, 12, -2),
+    "journal": ("right", 7.2, 15.2, -14, 2),
 }
 CARD_SIZE = {c[0]: (c[3], c[4]) for c in CARDS.CARDS}
 
@@ -282,7 +284,7 @@ def build(scene):
             return max(0.2, (card_objs[obj_name].matrix_world.translation - p).dot(fwd))
         # evaluate card positions at this frame
         scene.frame_set(f)
-        a = d("person")
+        a = d("case")
         b = d("payslip")
         c = (plane_c - p).dot(fwd)
         w1 = C.smootherstep(36, 62, f)

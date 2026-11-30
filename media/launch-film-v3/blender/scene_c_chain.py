@@ -32,7 +32,7 @@ LIGHT_LEN = 6.0
 # plate dimensions (scene units)
 PW, PH, PD = 0.78, 0.50, 0.08
 PR = 0.085
-FW, FH, FR = 0.64, 0.36, 0.05           # inset face
+FW, FH, FR = 0.70, 0.42, 0.058          # inset face
 PIN_X = PW / 2 + 0.004                  # pin centre on the plate's side edge
 PIN_R = 0.034
 PIN_L = PD + 0.044
@@ -40,23 +40,33 @@ LINK_T = 0.012                          # link bar thickness
 LINK_Z = PD / 2 + 0.006 + LINK_T / 2    # bar offset from the plate mid-plane
 LINK_H = 2 * PIN_R + 0.016              # bar height (stadium)
 
-# arc layout: plates tangent to a circle of radius RC (centre behind the chain)
-RC = 4.2
+# layout: a "J". The first nodes run on a straight line that recedes from the camera
+# (plates yawed TAIL_YAW), then the chain curves so the last node ends square to the camera.
 SPACING = 0.98
-PHI_END = 6.0                           # degrees, node 7 (index 6)
+TAIL_YAW = -52.0
 
 
-def node_phi(i):
-    return PHI_END - (N - 1 - i) * (SPACING / RC) / D2R
+def node_yaw(i):
+    s = C.smoothstep((i - 3.5) / 2.5)
+    return TAIL_YAW * (1.0 - s)
+
+
+def _layout():
+    pos = [Vector((0.0, 0.0, 0.0))]
+    for i in range(N - 1):
+        a = 0.5 * (node_yaw(i) + node_yaw(i + 1)) * D2R
+        pos.append(pos[-1] + Vector((math.cos(a), math.sin(a), 0.0)) * SPACING)
+    off = pos[-1].copy()          # node 7 at the origin
+    return [p - off for p in pos]
+
+
+_POS = _layout()
 
 
 def node_matrix(i):
-    phi = node_phi(i) * D2R
-    pos = Vector((RC * math.sin(phi), RC - RC * math.cos(phi), 0.0))
-    # base: plate face (+Z local) toward -Y, local +Y up; then yaw so the face looks along the
-    # outward normal (sin phi, -cos phi): a rotation of +phi about Z.
+    # base: plate face (+Z local) toward -Y, local +Y up; yaw about Z turns the face left (>0)
     base = Euler((90 * D2R, 0, 0)).to_matrix().to_4x4()
-    return Matrix.Translation(pos) @ Matrix.Rotation(phi, 4, "Z") @ base
+    return Matrix.Translation(_POS[i]) @ Matrix.Rotation(node_yaw(i) * D2R, 4, "Z") @ base
 
 
 def lit_amount(i, f):
@@ -186,21 +196,22 @@ def node_pos(i):
     return node_matrix(i).translation.copy()
 
 
-CAM = dict(az0=-38.0, az1=2.0, d0=10.5, d1=7.6, el0=14.0, el1=9.0,
-           t1_off=(0.95, 0.0, -0.02))
+CAM = dict(az0=-34.0, az1=6.0, d0=7.6, d1=3.3, el0=12.0, el1=6.0, lens=40.0,
+           pivot_t=0.0, t1_off=(-0.42, 0.5, -0.03))
 
 
 def camera_at(f):
-    """Orbit (~40 deg) about the arc centre O, easing in and out; the look target eases from
-    the middle of the chain to just right of node 7."""
+    """Orbit of ~40 degrees about node 7 (the chain's end), easing in and out. The look
+    target eases from the chain's middle to just right of node 7, which ends right of centre
+    and square to the camera with room for the label on its right."""
     e = C.ease_in_out_sine(f / 71.0)
-    O = Vector((0.0, RC, 0.0))
+    P = node_pos(6)
     az = C.lerp(CAM["az0"], CAM["az1"], e) * D2R
     dist = C.lerp(CAM["d0"], CAM["d1"], e)
     el = C.lerp(CAM["el0"], CAM["el1"], e) * D2R
-    cam = O + Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el),
+    cam = P + Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el),
                       math.sin(el))) * dist
-    t0 = node_pos(3).lerp(node_pos(4), 0.5) + Vector((0, 0, -0.10))
+    t0 = node_pos(3).lerp(node_pos(4), 0.6) + Vector((0.0, 0, -0.10))
     t1 = node_pos(6) + Vector(CAM["t1_off"])
     tgt = t0.lerp(t1, C.ease_in_out_cubic(f / 71.0))
     return cam, tgt
@@ -229,7 +240,7 @@ def main():
     C.reflector_card("refl_back", (2.0, 8.0, 1.5), (0.5, 0.3, 0), w=8.0, h=3.0, strength=1.6,
                      hexcol="#dfe6f0")
 
-    cam = C.make_camera("cam", lens=50.0)
+    cam = C.make_camera("cam", lens=CAM["lens"])
     C.set_dof(cam, fstop=5.6, dist=6.0)
 
     if os.environ.get("BC_DRY"):
