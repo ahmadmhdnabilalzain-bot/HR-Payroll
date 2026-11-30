@@ -4,7 +4,8 @@ import { cleanup, configure, render, screen, waitFor }
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Suspense } from "react";
-import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it }
+  from "vitest";
 import type { AbsenceRecord } from "../../src/absence/state";
 import { buildDemoSource } from "../../src/demo/data/adapter";
 import { buildPayView } from "../../src/demo/data/pay";
@@ -26,6 +27,9 @@ import { loadPay } from "../../src/pay/load";
 import { ToastProvider } from "../../src/ui/Toast";
 
 configure({ asyncUtilTimeout: 8000 });
+beforeEach(() => {
+  try { sessionStorage.clear(); } catch { /* storage may be blocked */ }
+});
 afterEach(cleanup);
 beforeAll(async () => { await loadPay(); }, 60000);
 

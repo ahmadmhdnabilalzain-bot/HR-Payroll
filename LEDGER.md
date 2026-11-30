@@ -5547,3 +5547,16 @@ concepts A, B, C, built 30 Nov):
   next action), the phone everyday-jobs grid, one unmistakable next step.
 Mock-ups used "Approve" and "bank": the product keeps "sign off" and the
 client's own words (24ci, 24cc rules).
+
+### 24cr. Motion and feedback (owner, 30 Nov)
+
+The owner wants the interface to feel alive in a professional way, not
+static: every button and row gives feedback as the pointer arrives (hover),
+as it is pressed and when it is released; anything that loads or saves
+shows a sign of progress; changes arrive with a short, quiet motion.
+Rules: a short duration (about 120 to 240 ms), no bounce or glow, ink and
+grey only, GSAP or CSS with a `prefers-reduced-motion` path (the state still
+shows, without movement), no motion that hides a figure or delays an action,
+loading shown within 100 ms with a layout-true skeleton or a thin progress
+line, a button that is working shows its working word (Signing off...) and a
+quiet progress mark, success is a short settle, not confetti.
