@@ -87,6 +87,9 @@
   background: var(--color-surface);
 }
 .tile a {
+  display: flex;
+  align-items: center;
+  min-block-size: 56px;
   color: var(--color-text);
 }
 .tileNum {
