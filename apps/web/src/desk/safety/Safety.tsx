@@ -30,6 +30,9 @@ export function Safety(p: { rest: string[] }) {
   const mineDone = all.filter((x) => x.mine !== null).length;
   return (
     <Page id="safety" title="Short safety trainings"
+      state={mineDone >= all.length ? { word: "All confirmed",
+        tone: "success" } : { word: `${String(all.length - mineDone)} to read`,
+        tone: "warning" }}
       lede="Short texts from the company, a minute or two each. Read one
         and tap to say you have."
       {...(id === undefined ? {} : { back: { label: "Short trainings",

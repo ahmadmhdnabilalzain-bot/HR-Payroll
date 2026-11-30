@@ -44,6 +44,7 @@ function Sent(p: { keyed: string }) {
   return (
     <Page id="week-sent" title={`${c.name(k.employeeId)}: week of ` +
       formatDate(k.monday, "en")}
+    state={{ word: "Sent" }}
     lede={`A week sent on ${formatDate(sent.on, "en")}, read now from the
       records.`}
     back={{ label: "My week", href: hrefOf("desk", "week") }}>
@@ -74,6 +75,8 @@ function Mine() {
   const day = (iso: string): string => formatDayMonth(iso, "en");
   return (
     <Page id="week" title="My week"
+      state={w.open > 0 ? { word: `${String(w.open)} open`,
+        tone: "warning" } : { word: "Nothing open" }}
       lede="The time you clocked and the tasks due, day by day. Send it to
         the person who decides your requests instead of writing it out."
       actions={<DownloadDoc filename={`my-week-${monday}`}

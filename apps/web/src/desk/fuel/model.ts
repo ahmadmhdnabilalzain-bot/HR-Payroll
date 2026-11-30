@@ -23,7 +23,7 @@ export const fleetOn = (): boolean => deskOn("fleet");
 export type Reason = "no-driver" | "workshop" | "second-fill";
 
 export const REASON_WORD: Record<Reason, string> = {
-  "no-driver": "No driver on record for the car that day",
+  "no-driver": "The car had no driver on record that day",
   workshop: "The car was in the workshop",
   "second-fill": "A second fill within two days of the last" };
 
