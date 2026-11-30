@@ -226,6 +226,7 @@ export const grantOf = (id: GrantId): Grant =>
  */
 export const PERSON_PAY: readonly string[] = [
   "pay.run", "pay.approve", "pay.file", "pay.runs", "pay.offcycle",
+  "pay.runcorr",
   "pay.corrections", "pay.revisions", "pay.deductions", "pay.settlements",
   "pay.gate", "pay.what-if", "pay.advice", "pay.hold", "pay.bonus",
   "pay.commission", "pay.prior", "pay.exit", "pay.sandbox", "pay.myslip",

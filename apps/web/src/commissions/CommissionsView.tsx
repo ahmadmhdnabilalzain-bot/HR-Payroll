@@ -7,6 +7,7 @@ import { Money } from "../ui/Money";
 import { FilterList, StatusPill } from "../ui/templates";
 import type { ViewProps } from "../views";
 import { Clawbacks } from "./Clawbacks";
+import { NotPayroll } from "./NotPayroll";
 import { listDoc } from "./docs";
 import { STATUS_TONE, STATUS_WORD, useMonth } from "./Month";
 import { Report } from "./Report";
@@ -55,7 +56,7 @@ function Statements() {
         "company entered. HR prepares them, the General manager signs " +
         "them off and HR books them. Nothing is paid from here. " +
         AGENT_NOT_MODELLED}
-      meta={<span><StatusPill tone={STATUS_TONE[status]}>
+      meta={<span><NotPayroll /> <StatusPill tone={STATUS_TONE[status]}>
         {STATUS_WORD[status]}</StatusPill> {line}</span>}
       rows={rows} rowKey={(x) => x.payee.id} summary={[]}
       searchText={(x) => `${x.payee.name} ${KIND_WORD[x.payee.kind]}`}

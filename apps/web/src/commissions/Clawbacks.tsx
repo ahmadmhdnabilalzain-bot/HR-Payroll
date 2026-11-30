@@ -4,6 +4,7 @@ import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import { Money } from "../ui/Money";
+import { NotPayroll } from "./NotPayroll";
 import { FilterList } from "../ui/templates";
 import {
   LINE_WORD,
@@ -38,7 +39,7 @@ export function Clawbacks() {
       line: LINE_WORD(c.line), cancelledOn: c.cancelledOn,
       days: c.daysInForce, inWindow: c.inWindow, amount: c.amount })));
   return (
-    <FilterList title="Cancelled policies"
+    <FilterList title="Cancelled policies" meta={<NotPayroll />}
       lede={`A policy cancelled within ${days} days of its start ` +
         "gives its commission back. The amount is netted against the " +
         "payee's later commission and any balance is carried forward. " +
