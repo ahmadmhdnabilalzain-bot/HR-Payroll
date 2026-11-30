@@ -123,7 +123,7 @@ test("step-up: a request from a phone call is flagged", async ({ page }) => {
     "Haddad" });
   await form.getByLabel("Amount (whole dirhams)").fill("5000");
   await form.getByLabel("A phone call or voice note asked for it").check();
-  await expect(page.getByText(/not an approval, however urgent/).first())
+  await expect(page.getByText(/not a sign-off, however urgent/).first())
     .toBeVisible();
   await form.getByLabel("Reason").fill("The GM called and asked.");
   await form.getByRole("button", { name: "Raise the request" }).click();
@@ -199,7 +199,7 @@ test("latency hides small groups and the totals that would give them away",
   async ({ page }) => {
     await page.goto("/#/intel/latency");
     await expect(page.getByRole("heading", { level: 1,
-      name: "Approval speed" })).toBeVisible();
+      name: "Sign-off speed" })).toBeVisible();
     await expect(page.getByText(/Fewer than 5/).first()).toBeVisible();
     await expect(page.getByText("Not shown").first()).toBeVisible();
     await page.getByRole("button", { name: "By approver role" }).click();
@@ -224,7 +224,7 @@ test("routing: apply a reroute and undo it; a proposal is confirmed",
   async ({ page }) => {
     await page.goto("/#/intel/routing");
     await expect(page.getByRole("heading", { level: 1,
-      name: "Approval routing" })).toBeVisible();
+      name: "Sign-off routing" })).toBeVisible();
     const time = page.locator("li", { hasText: "Time off" }).first();
     await time.getByRole("button", { name: /Route to/ }).click();
     await expect(time.getByText(/Rerouted on/)).toBeVisible();
