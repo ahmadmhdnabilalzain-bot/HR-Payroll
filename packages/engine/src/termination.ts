@@ -16,7 +16,8 @@ export const EXIT_ROUTES = ["resignation", "notice", "duty-breach",
   "probation", "closure", "insolvency"] as const;
 export type ExitRoute = (typeof EXIT_ROUTES)[number];
 
-export type DueStatus = "computed" | "needs-hr" | "not-computed";
+/** "note" is information only: it states a reading, never a figure. */
+export type DueStatus = "computed" | "needs-hr" | "not-computed" | "note";
 
 /** Who the money goes to; "none" is a line that carries no amount. */
 export type DueDirection = "to-employee" | "from-employee" | "none";
@@ -36,7 +37,12 @@ export interface RouteDue {
 
 export interface RouteInput {
   route: ExitRoute;
-  /** The last wage received (basic plus cash allowances), a month. */
+  /**
+   * The last wage received, a month: the basic wage plus the cash
+   * allowances (DL Art 1 "Wage"; Art 43(2) and 43(4) take the last wage
+   * received). It is the FULL wage, not the basic wage that the
+   * gratuity uses (Art 51(2), 51(5)). Benefits in kind are not in it.
+   */
   lastWageMonthly: Fils;
   /** The notice period the contract holds, in days (Art 43(1)). */
   noticeDays: number;
@@ -48,6 +54,26 @@ export interface RouteInput {
    * result says so: it is an open owner decision, never a quiet default.
    */
   dailyDivisor?: number;
+  /**
+   * Resignation only. Take the allowance the employee owes from the
+   * settlement as an explicit line (owner ruling 24ck, on by default).
+   * No lawfulness claim: ER Art 29(1) lists what may be deducted and
+   * does not name this allowance, while DL Art 51(7) speaks of "any
+   * amounts that are due by law".
+   */
+  deductOwed?: boolean;
+  /**
+   * Resignation only. What the deduction may be taken from: the
+   * settlement's other lines. When given, the deduction stops there and
+   * the rest is shown as a line of its own, never silently dropped.
+   */
+  deductFrom?: Fils;
+  /**
+   * Closure and insolvency only. Days of the notice period that HR adds
+   * by hand as a payment, with a reason kept by the caller. The text is
+   * silent, so nothing is added unless HR asks.
+   */
+  hrNoticeDays?: number;
 }
 
 export interface RouteResult {
@@ -61,7 +87,17 @@ export interface RouteResult {
   steps: { id: string; basis: string }[];
 }
 
-const DEFAULT_DIVISOR = 30;
+/** The wage month in days when none is set: an assumption (24ck). */
+export const DEFAULT_DAILY_DIVISOR = 30;
+const DEFAULT_DIVISOR = DEFAULT_DAILY_DIVISOR;
+
+/** The warning period the contract may hold: DL Art 43(1). */
+export const NOTICE_MIN_DAYS = 30;
+export const NOTICE_MAX_DAYS = 90;
+
+/** Is this a notice period Art 43(1) allows (30 to 90 whole days)? */
+export const noticeDaysAllowed = (n: number): boolean =>
+  Number.isSafeInteger(n) && n >= NOTICE_MIN_DAYS && n <= NOTICE_MAX_DAYS;
 
 /** The notice period of probation (DL Art 9(1)): 14 days in writing. */
 export const PROBATION_NOTICE_DAYS = 14;
@@ -122,11 +158,41 @@ export function routeDues(input: RouteInput): Traced<RouteResult> {
     served: String(input.noticeServedDays), daysLeft: String(left),
     dailyDivisor: `${div}${assumed ? " (assumed, owner to confirm)" : ""}` },
     result: String(allowance), rules: [] });
-  const dues = linesFor(input.route, left, allowance);
+  if (input.hrNoticeDays !== undefined) {
+    whole(input.hrNoticeDays, "hrNoticeDays", 0);
+    if (input.hrNoticeDays > input.noticeDays) {
+      throw new EngineError("INVALID_ROUTE_INPUT",
+        "hrNoticeDays must not be more than the notice period",
+        { field: "hrNoticeDays", value: String(input.hrNoticeDays) });
+    }
+  }
+  const hrDays = input.route === "closure" || input.route === "insolvency"
+    ? input.hrNoticeDays ?? 0 : 0;
+  const hrPay = fils(mulDiv(input.lastWageMonthly, BigInt(hrDays),
+    BigInt(div), "HALF_UP"));
+  const dues = linesFor(input.route, left, allowance, {
+    deductOwed: input.deductOwed ?? true, deductFrom: input.deductFrom,
+    hrDays, hrPay });
+  if (dues.some((d) => d.id === "allowance-deduction")) {
+    t.add({ id: "route.deduction", label: "Allowance taken from the dues",
+      formula: "min(allowance owed, dues it is taken from)",
+      inputs: { deductFrom: input.deductFrom === undefined ? "no cap"
+        : String(input.deductFrom), allowance: String(allowance) },
+      result: String(dues.find((d) => d.id === "allowance-deduction")
+        ?.amount ?? 0n), rules: [] });
+  }
+  if (hrDays > 0) {
+    t.add({ id: "route.hrnotice", label: "Notice pay added by HR",
+      formula: "last wage / daily divisor x days HR adds",
+      inputs: { lastWageMonthly: String(input.lastWageMonthly),
+        days: String(hrDays), dailyDivisor: String(div) },
+      result: String(hrPay), rules: [] });
+  }
   const total = fils(dues.filter((d) => d.inTotal && d.amount !== null)
-    .reduce((n, d) => n + (d.amount ?? 0n), 0n));
+    .reduce((n, d) => n + (d.direction === "from-employee"
+      ? -(d.amount ?? 0n) : d.amount ?? 0n), 0n));
   t.add({ id: "route.total", label: "Route lines in the total",
-    formula: "sum of computed lines paid to the employee",
+    formula: "lines paid to the employee less lines taken from them",
     inputs: { lines: dues.filter((d) => d.inTotal).map((d) => d.id)
       .join(",") }, result: String(total), rules: [] });
   return { value: { route: input.route, dues, total,
@@ -137,8 +203,38 @@ export function routeDues(input: RouteInput): Traced<RouteResult> {
 const info = (id: string, status: DueStatus, basis: string): RouteDue =>
   ({ id, status, direction: "none", amount: null, inTotal: false, basis });
 
-function linesFor(route: ExitRoute, left: number, allowance: Fils)
-  : RouteDue[] {
+interface Choices {
+  deductOwed: boolean;
+  deductFrom: Fils | undefined;
+  hrDays: number;
+  hrPay: Fils;
+}
+
+/**
+ * The employee who leaves short owes the allowance (Art 43(3)). It is
+ * shown as owed and, when the client has it on, taken from the
+ * settlement as a line of its own, capped at what the settlement holds,
+ * with the rest shown as still owed.
+ */
+function owedLines(allowance: Fils, c: Choices): RouteDue[] {
+  const owed: RouteDue = { id: "allowance-owed", status: "computed",
+    direction: "from-employee", amount: allowance, inTotal: false,
+    basis: "DL Art 43(3)" };
+  if (!c.deductOwed) return [owed];
+  const room = c.deductFrom === undefined ? allowance
+    : c.deductFrom < 0n ? 0n : c.deductFrom;
+  const taken = fils(allowance < room ? allowance : room);
+  const rest = fils(allowance - taken);
+  return [owed, { id: "allowance-deduction", status: "computed",
+    direction: "from-employee", amount: taken, inTotal: true,
+    basis: "DL Art 51(7), ER Art 29(1)" },
+  ...(rest === 0n ? [] : [{ id: "allowance-remainder",
+    status: "computed" as const, direction: "from-employee" as const,
+    amount: rest, inTotal: false, basis: "DL Art 43(3)" }])];
+}
+
+function linesFor(route: ExitRoute, left: number, allowance: Fils,
+  c: Choices): RouteDue[] {
   const common = [
     info("savings-scheme", "not-computed", "u.ae end of service page"),
     info("deductions", "needs-hr", "ER Art 29(1)"),
@@ -146,13 +242,7 @@ function linesFor(route: ExitRoute, left: number, allowance: Fils)
   ];
   switch (route) {
     case "resignation":
-      // The employee who leaves short owes the allowance, but ER Art 29
-      // does not list it among the deductions: shown, not deducted.
-      return [...(left === 0 ? [] : [{ id: "allowance-owed",
-        status: "computed" as const, direction: "from-employee" as const,
-        amount: allowance, inTotal: false, basis: "DL Art 43(3)" },
-      info("allowance-deduction", "needs-hr", "ER Art 29(1)")]),
-      ...common];
+      return [...(left === 0 ? [] : owedLines(allowance, c)), ...common];
     case "notice":
     case "probation":
       return [...(left === 0 ? [] : [{ id: "allowance-due",
@@ -161,16 +251,21 @@ function linesFor(route: ExitRoute, left: number, allowance: Fils)
           ? "DL Art 9(5)" : "DL Art 43(3)" }]),
       info("ilo-insurance", "not-computed", "ILOE scheme"), ...common];
     case "duty-breach":
-      // Art 44 lists no notice and no allowance; whether the gratuity
-      // survives is not stated in the text: HR decides.
-      return [info("gratuity-effect", "needs-hr", "DL Art 39(1)(g), 44, 51"),
+      // Art 44 lists no notice and no allowance. Nothing in Art 44 or
+      // Art 51 takes the gratuity away, and Art 39(1)(g) keeps it for a
+      // dismissal that is a sanction: stated as unchanged (24cl).
+      return [info("gratuity-effect", "note", "DL Art 39(1)(g), 44, 51"),
         info("ilo-insurance", "not-computed", "ILOE scheme"), ...common];
     case "closure":
     case "insolvency":
       // Neither Art 42(7)-(8) nor ER Art 25 says whether Art 43's
-      // allowance applies: no figure is given, only the question.
+      // allowance applies: no figure unless HR adds the line by hand.
       return [info("allowance-closure", "needs-hr",
         "DL Art 42(7)-(8), 43(3)"),
+      ...(c.hrDays === 0 ? [] : [{ id: "allowance-closure-hr",
+        status: "computed" as const, direction: "to-employee" as const,
+        amount: c.hrPay, inTotal: true,
+        basis: "HR decision; DL Art 43(3) is silent here" }]),
       info("redundancy-pay", "not-computed", "not found in DL or ER"),
       info("ilo-insurance", "not-computed", "ILOE scheme"), ...common];
   }
