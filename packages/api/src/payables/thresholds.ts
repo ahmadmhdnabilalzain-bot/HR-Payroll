@@ -117,7 +117,7 @@ interface Sql {
  * The supplier threshold test. For each supplier: the sum of its booked
  * bills (stored gross totals, a credit note as minus) in the rolling
  * window ending at `asOf`, read against the company's figures. A total
- * above the bank-letter figure needs a verified bank letter on file;
+ * above its bank-letter figure needs a verified bank letter on file;
  * above the high figure it loses the small-invoice exception. With the
  * window or the bank-letter figure missing it says "not computed" and
  * names the reason; it never falls back to a number of its own.
@@ -129,7 +129,7 @@ export async function supplierThresholdTest(tx: Db, companyId: string,
     return { computed: false, settings, rows: [], note: THRESHOLD_NOTE,
       reason: settings.windowMonths === null
         ? "The window in months has not been entered."
-        : "The bank-letter figure has not been entered." };
+        : "Its bank-letter figure has not been entered." };
   }
   const rows = await tx.query<Sql>(
     `SELECT b.supplier_id, s.name,

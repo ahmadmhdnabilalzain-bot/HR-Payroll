@@ -116,7 +116,10 @@ describe("wfh settings and notice", () => {
       "library_documents.title", "library_documents.title_ar",
       // Finance slice B: the SHA-256 a bill's or a payment proposal's
       // sign-off binds to, not any page content.
-      "bills.content_hash", "payment_batches.content_hash"]);
+      "bills.content_hash", "payment_batches.content_hash",
+      // Task 33: a length of time (months, days), not a screen window.
+      "supplier_threshold_settings.window_months",
+      "warning_cases.window_days"]);
     const cols = await ctx.deps.db.query<{ table_name: string;
       column_name: string }>(`SELECT table_name, column_name
       FROM information_schema.columns
