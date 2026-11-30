@@ -5734,11 +5734,31 @@ already handles, or that make this a full ERP, are marked for the owner.
 | 31 | Pro-rated employer and employee social-security contributions by days worked | Zoho (Z03: 20 Mar 2025) | Not found | PENDING BUILD: COMMITTED FOR HANDOVER (24cv) |
 | 32 | Compensatory off; Bradford absence score | Zoho (Z12, Z13 (S)) | Not found | PENDING BUILD: COMMITTED FOR HANDOVER (24cv) |
 | 33 | Shift rotation, shift patterns, shift change requests | Zoho (Z12 (S)) | Rosters and shifts exist; rotation not found | PENDING BUILD: COMMITTED FOR HANDOVER (24cv) |
-| 34 | Benefits plan enrolment and eligibility, dependants management | Zoho (Z13 (S, US-style People Plus column)) | Benefits recorded beside pay | SCOPE TO CONFIRM (US-style benefits) |
+| 34 | Benefits plan enrolment and eligibility, dependants management | Zoho (Z13 (S, US-style People Plus column)) | Benefits recorded beside pay | EXCLUDED (owner 30 Nov: UAE focus; US-style benefits not wanted; 24db) |
 | 35 | Accountant collaboration workspace | Zoho (Z03: 22 Jan 2026) | Auditor seat and evidence room only | PENDING BUILD: COMMITTED FOR HANDOVER (24cv) |
 | 36 | Mail merge and e-signature template library for HR documents | Zoho (Z12 (S)) | Letters from templates and on-screen signing exist (3.04, 3.08); merge and template library not found | PENDING BUILD: COMMITTED FOR HANDOVER (24cv) |
 | 37 | Import of past salary revision history; SWIFT code on bank records | Zoho (Z03: 23 Mar 2026, 20 Mar 2025) | Pay before joining (4.11); the others not found | PENDING BUILD: COMMITTED FOR HANDOVER (24cv) |
-| 38 | Books-level finance breadth: bank feeds, VAT and corporate-tax filing, UAE eInvoicing readiness, sales invoicing, inventory, fixed assets, budgeting | Zoho (Z16, Z17, Z18) | Ledger, supplier payables, bank reconciliation exist; sales invoicing, inventory, assets not found | SCOPE TO CONFIRM (not a full ERP, owner point 23) |
-| 39 | Temp-worker staffing (schedule temps, timesheets, invoices) | Zoho (Z21 (S)) | Not in product | PROBABLY OUT OF SCOPE (owner to confirm) |
-| 40 | Compliance attestations listed (AICPA SOC, ISO 27001, 27017, 27018, 9001) | Zoho (Z02) | None documented by us | OWNER TO RULE (certification, not a feature) |
-| 41 | "Giving module" on the top Payroll plan | Zoho (Z02) | Meaning not explained in the pages read | NOT LOGGED until understood |
+| 38 | Books-level finance breadth: bank feeds, VAT and corporate-tax filing, UAE eInvoicing readiness, sales invoicing, inventory, fixed assets, budgeting | Zoho (Z16, Z17, Z18) | Ledger, supplier payables, bank reconciliation exist; sales invoicing, inventory, assets not found | PENDING BUILD: COMMITTED FOR HANDOVER (owner, 30 Nov; 24db) |
+| 39 | Temp-worker staffing (schedule temps, timesheets, invoices) | Zoho (Z21 (S)) | Not in product | PENDING BUILD: COMMITTED FOR HANDOVER (owner, 30 Nov; 24db) |
+| 40 | Compliance attestations listed (AICPA SOC, ISO 27001, 27017, 27018, 9001) | Zoho (Z02) | None documented by us | CERTIFICATION: THE OWNER WILL APPLY LATER (not a build; see 24db) |
+| 41 | "Giving module" on the top Payroll plan | Zoho (Z02) | Meaning not explained in the pages read | COMMITTED FOR HANDOVER once its meaning is confirmed (24db) |
+
+### 24db. Owner rulings on the five flagged Zoho rows (30 Nov 2026)
+- Books-level finance breadth (bank feeds, VAT and corporate-tax filing,
+  UAE e-invoicing readiness, sales invoicing, inventory, fixed assets,
+  budgeting): COMMITTED for handover. This widens the earlier scope note
+  (owner point 23, "not a full ERP"): MubinFlow becomes HR, payroll,
+  finance and Operations. Sales wording stays "Included at handover";
+  no claim that any filing or e-invoice is accepted by the authority.
+- Temp-worker staffing (schedule temps, timesheets, invoices): COMMITTED.
+- "Giving module" (Zoho top plan): COMMITTED once its meaning is
+  confirmed; research task: find out what it is before building.
+- US-style benefits plans (enrolment, eligibility): EXCLUDED, UAE focus.
+  The UAE benefits already recorded beside pay (allowances, insurance
+  cover recorded, housing, kit) stay.
+- Certification (SOC, ISO 27001 and similar): the owner will APPLY LATER.
+  It is a programme, not a feature. Sales wording: "Independent
+  certification is planned." No date, never "certified", never
+  "compliant"; the honest answer to "are you certified?" stays "not yet;
+  we offer the controls walk-through and the client's own security
+  review" until a certificate exists.
