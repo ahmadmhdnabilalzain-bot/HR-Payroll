@@ -73,7 +73,10 @@
     "apps/web/src/reports/screens/Files.tsx",
     "apps/web/src/reports/screens/Trend.tsx",
     "apps/web/src/reports/screens/Variance.tsx",
-    "apps/web/src/reports/screens/Overtime.tsx"
+    "apps/web/src/reports/screens/Overtime.tsx",
+    "apps/web/tests/unit/persist.test.ts",
+    "apps/web/tests/unit/persist-provider.test.tsx",
+    "apps/web/tests/unit/dashboards-d3.test.ts"
   ],
   "strip": [
     {
@@ -543,6 +546,175 @@
     {
       "file": "apps/web/src/demo/audit-gaps.ts",
       "pattern": "^  \"rule-change-step\"[^]*?(?=^  // Files)"
+    },
+    {
+      "file": "apps/web/tests/unit/audit-coverage.test.ts",
+      "pattern": "^  it[(]\"a pay correction or loan[^]*?^  [}][)];\\n"
+    },
+    {
+      "file": "apps/web/tests/unit/audit-coverage.test.ts",
+      "pattern": "^  it[(]\"a traffic fine decision[^]*?^  [}][)];\\n"
+    },
+    {
+      "file": "apps/web/tests/unit/audit-coverage.test.ts",
+      "pattern": "^  it[(]\"an undo of a gap action[^]*?^  [}][)];\\n"
+    },
+    {
+      "file": "apps/web/tests/unit/figures.test.ts",
+      "pattern": "^  it[(]\"adds to the total the brief[^]*?^  [}][)];\\n"
+    },
+    {
+      "file": "apps/web/tests/unit/reflect-where.test.ts",
+      "pattern": "^describe[(]\"pay requests announce[^]*?^[}][)];\\n"
+    },
+    {
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^ +\"src/pay/[^\"]*\"[^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^ +\"src/payrun/[^\"]*\"[^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^ +\"src/payfx/[^\"]*\"[^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^ +\"src/otherpay/[^\"]*\"[^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^ +\"src/commissions/[^\"]*\"[^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^ +\"src/regulated-roles/[^\"]*\"[^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^ +\"src/intel/pay/[^\"]*\"[^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^ +\"src/recon/[^\"]*\"[^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^ +\"src/exitdocs/[^\"]*\"[^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^ +\"src/leaveadv/[^\"]*\"[^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^ +\"src/netchange/[^\"]*\"[^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^ +\"src/demo/data/(pay|run-[a-z]+|sandbox)[.]ts\".*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^ +\"src/demo/data/(recon|rule-change)[a-z-]*[.]ts\".*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^ +\"src/demo/data/payroll-extras[a-z-]*[.]ts\".*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/boundaries.test.ts",
+      "pattern": "^ +\"src/pay/[^\"]*\"[^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/boundaries.test.ts",
+      "pattern": "^ +\"src/payrun/[^\"]*\"[^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/boundaries.test.ts",
+      "pattern": "^ +\"src/payfx/[^\"]*\"[^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/boundaries.test.ts",
+      "pattern": "^ +\"src/otherpay/[^\"]*\"[^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/boundaries.test.ts",
+      "pattern": "^ +\"src/commissions/[^\"]*\"[^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/boundaries.test.ts",
+      "pattern": "^ +\"src/regulated-roles/[^\"]*\"[^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/boundaries.test.ts",
+      "pattern": "^ +\"src/intel/pay/[^\"]*\"[^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/boundaries.test.ts",
+      "pattern": "^ +\"src/recon/[^\"]*\"[^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/boundaries.test.ts",
+      "pattern": "^ +\"src/exitdocs/[^\"]*\"[^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/boundaries.test.ts",
+      "pattern": "^ +\"src/leaveadv/[^\"]*\"[^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/boundaries.test.ts",
+      "pattern": "^ +\"src/netchange/[^\"]*\"[^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/boundaries.test.ts",
+      "pattern": "^ +\"src/demo/data/(pay|run-[a-z]+|sandbox)[.]ts\".*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/boundaries.test.ts",
+      "pattern": "^ +\"src/demo/data/(recon|rule-change)[a-z-]*[.]ts\".*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/boundaries.test.ts",
+      "pattern": "^ +\"src/demo/data/payroll-extras[a-z-]*[.]ts\".*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/esign-d5.test.ts",
+      "pattern": "^ +\\w+: \"src/pay/[^\"]*\",\\n"
+    },
+    {
+      "file": "apps/web/tests/unit/panel-waiting.test.ts",
+      "pattern": "^ +it[(]\"counts-decisions[^]*?^ +[}][)];\\n",
+      "optional": true
     }
   ],
   "edits": [
@@ -1110,6 +1282,39 @@
       "find": "role [?] [{] kind: .regrole.*\n +: ",
       "replace": "",
       "regex": true
+    },
+    {
+      "file": "apps/web/tests/unit/module-flags.test.ts",
+      "find": "section: \"pay\", group: \"month\"",
+      "replace": "section: \"people\", group: \"month\""
+    },
+    {
+      "file": "apps/web/tests/unit/module-flags.test.ts",
+      "find": "route: [{] section: \"pay-run\"",
+      "replace": "route: { section: \"people\"",
+      "regex": true
+    },
+    {
+      "file": "apps/web/tests/unit/module-boundary.test.ts",
+      "find": "\"recon\", \"reports\", \"otherpay\", \"payfx\",",
+      "replace": "\"reports\","
+    },
+    {
+      "file": "apps/web/tests/unit/module-boundary.test.ts",
+      "find": "\"pay\", \"payrun\", \"people\"",
+      "replace": "\"people\""
+    },
+    {
+      "file": "apps/web/tests/unit/module-boundary.test.ts",
+      "find": "\"commissions\", \"labour\", \"regulated-roles\",\n +\"fleet\"",
+      "replace": "\"labour\", \"fleet\"",
+      "regex": true
+    },
+    {
+      "file": "apps/web/tests/unit/ledger-words.test.ts",
+      "find": "\"PaidCard.tsx\", ",
+      "replace": "",
+      "optional": true
     }
   ]
 }

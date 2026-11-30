@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { runPhase } from "../demo/derive";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";

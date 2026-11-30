@@ -3,7 +3,7 @@ import type { AnomalyFinding } from "../../demo/data/checks-types";
 import { hrefOf } from "../../demo/route";
 import { useDemo, type DemoState } from "../../demo/state";
 import type { CheckNote } from "../../demo/checks-state";
-import { useMakerChecker } from "../../pay/parts";
+import { useMakerChecker } from "../../demo/makerChecker";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useMaskText } from "../../ui/mask";

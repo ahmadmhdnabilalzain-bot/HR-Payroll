@@ -1,4 +1,4 @@
-import { CHAIN_IDS } from "../payrun/flow/chain";
+import { CHAIN_IDS } from "../signoff/chain";
 import { useToast } from "../ui/Toast";
 import h from "../people/hiring/hiring.module.css";
 import { isChainId } from "./model";

@@ -4,8 +4,8 @@ import {
   isChainId,
   type ChainId,
   type Signed,
-} from "../payrun/flow/chain";
-import { isFils } from "../payrun/flow/model";
+} from "../signoff/chain";
+import { isFils } from "../signoff/helpers";
 import type { DemoData } from "../demo/data/types";
 
 /**

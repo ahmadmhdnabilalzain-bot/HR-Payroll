@@ -4,7 +4,7 @@ import type { DemoData } from "../demo/data/types";
 import type { ExtrasSource } from "../demo/data/payroll-extras-types";
 import { useExtras } from "../demo/data/payroll-extras-load";
 import { useDemo, type DemoState } from "../demo/state";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import { requestState, requestsOf } from "../pay/derive";
 import { usePay } from "../pay/load";
 import type { PayView } from "../pay/types";

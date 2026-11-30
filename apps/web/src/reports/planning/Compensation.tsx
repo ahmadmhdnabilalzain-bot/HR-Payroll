@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { fils, type Fils } from "@payroll/engine";
 import type { MeritRow } from "./source";
-import { useMakerChecker } from "../../pay/parts";
+import { useMakerChecker } from "../../demo/makerChecker";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import {

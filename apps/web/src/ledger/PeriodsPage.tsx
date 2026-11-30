@@ -4,7 +4,7 @@ import { hrefOf } from "../demo/route";
 import { exportedLine } from "../gexport/periodLine";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { Status } from "../pay/parts";
+import { Status } from "../ui/Status";
 import b from "../ui/button.module.css";
 import { PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";

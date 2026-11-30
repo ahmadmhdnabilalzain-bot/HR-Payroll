@@ -5,7 +5,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { parseCsv } from "../lib/csv";
 import { accountOf, accountsFor } from "../ledger/accounts";
 import { Page } from "../ledger/bits";
-import { Status } from "../pay/parts";
+import { Status } from "../ui/Status";
 import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";

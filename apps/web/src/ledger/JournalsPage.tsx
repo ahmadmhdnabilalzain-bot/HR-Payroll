@@ -2,7 +2,7 @@ import { fils } from "@payroll/engine";
 import { hrefOf } from "../demo/route";
 import { formatDate, formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { Status } from "../pay/parts";
+import { Status } from "../ui/Status";
 import b from "../ui/button.module.css";
 import { ReportPage, type Cell } from "../ui/templates";
 import { DraftActions } from "./Decide";
