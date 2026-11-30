@@ -45,7 +45,7 @@ describe("cover while away", () => {
     const boss = backupFor(alone, "emp-018", "2026-11-16", "2026-11-20",
       new Map());
     expect(boss.id).toBe("emp-016");
-    expect(boss.basis).toMatch(/own approver/);
+    expect(boss.basis).toMatch(/own signer/);
     const nobody = backupFor({ ...alone, leave: [{ employeeId: "emp-016",
       startDate: "2026-11-15", endDate: "2026-11-21" }] }, "emp-018",
     "2026-11-16", "2026-11-20", new Map());
