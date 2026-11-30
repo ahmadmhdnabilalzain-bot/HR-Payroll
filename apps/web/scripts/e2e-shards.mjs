@@ -37,6 +37,7 @@ const quick = [
     "requests-wp14", "it-requests", "pro-share", "ops-bb4", "audit-room",
     "audit-grows")),
   shard("time", "quick", 20, spec("time", "time-finish", "shifts", "clock",
+    "shift-rotation",
     "planning-wp25", "fleet")),
   shard("intel", "quick", 25, spec("intel-governance-seats",
     "intel-governance", "intel-ops", "intel-pay", "intel-people",

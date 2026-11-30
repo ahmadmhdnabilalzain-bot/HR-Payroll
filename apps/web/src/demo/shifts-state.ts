@@ -77,6 +77,53 @@ export interface SwapReq {
 
 export interface SwapVerdict extends Who { verdict: "sign-off" | "decline" }
 
+/** A rotation template the demo made or cloned: a named cycle. */
+export interface RotTpl {
+  id: string;
+  name: string;
+  note: string;
+  /** One entry per day of the cycle: a shift id, or null for off. */
+  days: (string | null)[];
+  /** The template it was cloned from, when it was. */
+  clonedFrom: string | null;
+  by: string;
+  on: string;
+}
+
+/** A rotation put on a team's roster as a draft (kept for the trail). */
+export interface RotRun {
+  id: string;
+  templateId: string;
+  branchId: string;
+  from: string;
+  weeks: number;
+  people: string[];
+  /** Roster days written. */
+  days: number;
+  by: string;
+  on: string;
+}
+
+/** A request to change one shift on one date to another shift. */
+export interface ChangeReq {
+  id: string;
+  employeeId: string;
+  date: string;
+  /** The shift on the roster when it was asked. */
+  fromShiftId: string;
+  toShiftId: string;
+  reason: string;
+  /** Who asked: the person, or a manager for them. */
+  by: string;
+  on: string;
+}
+
+export interface ChangeVerdict extends Who {
+  verdict: "sign-off" | "decline";
+  /** Why, in the decider's words (needed to decline). */
+  reason: string;
+}
+
 export interface LoanRec extends LoanSeed { by: string; on: string }
 
 export interface ShiftNote {
@@ -119,6 +166,12 @@ export interface ShiftsState {
   consolidated: Consolidation | null;
   notes: ShiftNote[];
   nextN: number;
+  /** Rotation templates and change requests are absent until used, so
+   * the start state (and its fixture hash) is unchanged. */
+  tpls?: RotTpl[];
+  rotRuns?: RotRun[];
+  changeReqs?: ChangeReq[];
+  changeDecided?: Record<string, ChangeVerdict>;
 }
 
 export interface ShiftsSlice { shifts: ShiftsState }
@@ -135,9 +188,9 @@ export const SHIFTS_INITIAL: ShiftsSlice = { shifts: {
 
 /** The record maps and lists an op may change. */
 export type MapField = "edits" | "awayAdd" | "published" | "openDecided" |
-  "swapDecided" | "paySigned";
+  "swapDecided" | "paySigned" | "changeDecided";
 export type ListField = "assignAdd" | "log" | "opens" | "claims" |
-  "swaps" | "loans" | "notes";
+  "swaps" | "loans" | "notes" | "tpls" | "rotRuns" | "changeReqs";
 export type StringList = "awayDrop" | "assignDrop" | "openGone" |
   "claimGone" | "swapGone" | "loanGone";
 export type ScalarField = "ramadan" | "settings" | "consolidated" |
@@ -167,8 +220,14 @@ export type ShiftsAction =
 type Bag = Record<string, unknown>;
 const bag = (s: ShiftsState): Bag => s as unknown as Bag;
 
+/** The optional fields read as empty until first used. */
+const MAPS: string[] = ["changeDecided"];
+const LISTS: string[] = ["tpls", "rotRuns", "changeReqs"];
+const orEmpty = (cur: unknown, f: string): unknown => cur ??
+  (MAPS.includes(f) ? {} : LISTS.includes(f) ? [] : undefined);
+
 function applyOne(s: ShiftsState, o: Op): ShiftsState {
-  const cur = bag(s)[o.f];
+  const cur = orEmpty(bag(s)[o.f], o.f);
   switch (o.k) {
     case "put": return { ...s, [o.f]: { ...(cur as Bag), [o.key]: o.v } };
     case "del": {
@@ -194,7 +253,7 @@ export function invertOps(s: ShiftsState, ops: readonly Op[]): Op[] {
   const out: Op[] = [];
   let at = s;
   for (const o of ops) {
-    const cur = bag(at)[o.f];
+    const cur = orEmpty(bag(at)[o.f], o.f);
     switch (o.k) {
       case "put":
       case "del": {

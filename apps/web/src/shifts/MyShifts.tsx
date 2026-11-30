@@ -2,13 +2,15 @@ import { useState } from "react";
 import { item } from "../demo/shifts-state";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
+import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
 import { PageHead, StatusPill } from "../ui/templates";
 import { useShiftsAct } from "./act";
-import { buildView, cellFor, claimCheck, isPublished, swapCheck }
+import { buildView, cellFor, claimCheck, isPublished, scopeOf, swapCheck }
   from "./model";
+import { ChangeAsk, ChangeCard } from "./ChangeUi";
 import { audit, Ids } from "./ops";
 import { CellFace, weekText } from "./parts";
 import tpl from "../ui/templates/templates.module.css";
@@ -23,6 +25,7 @@ export function MyShifts() {
   const { data: d, state } = useDemo();
   const v = buildView(d, state.shifts);
   const act = useShiftsAct();
+  const { t } = useLocale();
   const me = personFor(d, state.role);
   const person = d.shifts.people.find((x) => x.id === me);
   const [note, setNote] = useState("");
@@ -194,6 +197,14 @@ export function MyShifts() {
               {w.decided === null ? "Waiting" : w.decided.verdict ===
                 "sign-off" ? "Signed off" : "Declined"}</StatusPill>
           </li>))}</ul>
+      </section>
+      <section className={s.section} aria-labelledby="mys-c">
+        <h2 className={s.h2} id="mys-c">{t("rot.myTitle")}</h2>
+        <p className={s.muted}>{t("rot.myLede")}</p>
+        <ChangeAsk people={[person]} />
+        <ul className={s.list}>{v.changes.filter((c) => c.employeeId ===
+          me).map((c) => <ChangeCard key={c.id} c={c}
+          scope={scopeOf(d, state)} />)}</ul>
       </section>
     </section>
   );

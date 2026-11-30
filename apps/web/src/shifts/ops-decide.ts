@@ -11,7 +11,7 @@ import {
 import { editOps, NOTE_HREF, shiftWord, type Doer, type Ids } from "./ops";
 
 /** Open shifts and swaps: the manager's sign off and decline. */
-const tell = (ids: Ids, employeeId: string, title: string, body: string,
+export const tell = (ids: Ids, employeeId: string, title: string, body: string,
   on: string): Op => {
   const n: ShiftNote = { id: ids.take("shn"), employeeId, title, body, on,
     href: NOTE_HREF };

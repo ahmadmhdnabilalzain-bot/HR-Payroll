@@ -10,6 +10,8 @@ import { useShiftsAct } from "./act";
 import { buildView, type Scope } from "./model";
 import { audit, Ids } from "./ops";
 import { Frame } from "./parts";
+import { RotationPlan } from "./RotationPlan";
+import { RotationTemplates } from "./RotationTemplates";
 import type { Where } from "./route";
 import s from "./shifts.module.css";
 
@@ -214,6 +216,8 @@ export function Patterns(p: { where: Where; scope: Scope }) {
       lede={"Fixed, rotating, split and night patterns make the roster for " +
         "8 weeks. Ramadan dates and the company's own limits are set here."}>
       <Library />
+      <RotationTemplates may={mayEdit} />
+      <RotationPlan where={p.where} scope={p.scope} />
       {mayEdit ? <><Assign where={p.where} /><Ramadan /><Settings /></>
         : <p className={s.muted}>HR and branch managers change patterns,
           Ramadan dates and settings.</p>}
