@@ -67,6 +67,7 @@ export * from "./time-leave-policy";
 export * from "./time-wfh";
 export * from "./time-wfh-data";
 export * from "./time-calendar";
+export * from "./time-devices";
 export { HolidayList, SpecialPeriodList, WorkSiteList }
   from "./routes-time-settings";
 export * from "./tasks";

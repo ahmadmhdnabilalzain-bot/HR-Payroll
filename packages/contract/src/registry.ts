@@ -13,6 +13,7 @@ import { MONTH_END_SCHEMAS } from "./registry-month-end";
 import { PAYABLES_SCHEMAS } from "./registry-payables";
 import { PAYMENT_SCHEMAS } from "./registry-payment";
 import { TENANT_SCHEMAS } from "./registry-tenant";
+import { DEVICE_SCHEMAS } from "./registry-time-devices";
 import * as leave from "./leave";
 import * as lists from "./lists";
 import * as payroll from "./payroll";
@@ -75,6 +76,7 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...PAYMENT_SCHEMAS,
   ...MONTH_END_SCHEMAS,
   ...TENANT_SCHEMAS,
+  ...DEVICE_SCHEMAS,
 };
 
 function pick(
