@@ -33,9 +33,9 @@ const fields = (code: string, over: Partial<ItemFields> = {}): ItemFields =>
 const add = (code: string, over: Partial<ItemFields> = {}): StockAction =>
   ({ type: "stk-item-add", fields: fields(code, over), by: A, on: DAY });
 const inn = (itemId: string, qty: number, unitCost: number, date = DAY):
-  StockAction => ({ type: "stk-in", itemId, qty, unitCost, source:
+  MoveAction => ({ type: "stk-in", itemId, qty, unitCost, source:
     "supplier", ref: "Acme", date, by: A, on: DAY });
-const out = (itemId: string, qty: number, date = DAY): StockAction =>
+const out = (itemId: string, qty: number, date = DAY): MoveAction =>
   ({ type: "stk-out", itemId, qty, reason: "sale", ref: "INV-1", date,
     by: A, on: DAY });
 const why = (s: StockState, a: MoveAction, log: LedgerEvent[] = []):
@@ -122,7 +122,8 @@ describe("the rules table: what is refused, in words", () => {
     expect(ok(inn("item-1", 1, 0))).toBe("bad-cost");
     expect(ok(inn("item-1", 1_000_001, 5))).toBe("bad-qty");
     expect(ok(inn("nope", 1, 5))).toBe("bad-item");
-    expect(ok({ ...inn("item-1", 1, 5), ref: "  " })).toBe("need-ref");
+    expect(ok({ ...inn("item-1", 1, 5), ref: "  " } as MoveAction))
+      .toBe("need-ref");
   });
 
   it("refuses negative stock", () => {
@@ -157,7 +158,7 @@ describe("the rules table: what is refused, in words", () => {
     expect(ok({ ...inn("item-1", 1, 5), date: "2026-10-28" }))
       .toBe("future");
     expect(ok(inn("item-1", 1, 5, "2026-09-15"))).toBe("closed-month");
-    expect(ok(inn("item-1", 1, 5, "2026-10-01"))).toBeNull();
+    expect(why(base(), inn("item-1", 1, 5, "2026-10-01"))).toBeNull();
     const later = run(s, inn("item-1", 1, 5, "2026-10-20"));
     expect(why(later, inn("item-1", 1, 5, "2026-10-10")))
       .toBe("before-latest");
@@ -201,7 +202,7 @@ describe("the rules table: what is refused, in words", () => {
 
 describe("a movement is taken back by a counter-movement", () => {
   const s0 = run(base(), inn("item-1", 10, 1_000), out("item-1", 4));
-  const voidOf = (id: string, note = "Entered by mistake"): StockAction =>
+  const voidOf = (id: string, note = "Entered by mistake"): MoveAction =>
     ({ type: "stk-void", id, note, date: DAY, by: A, on: DAY });
 
   it("an out comes back at the value it left at, and nothing is deleted",

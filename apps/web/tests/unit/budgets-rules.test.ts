@@ -316,9 +316,11 @@ describe("reasons and the rules", () => {
     expect(p.reasons).toHaveLength(1);
     expect(p.reasons[0]).toMatchObject({ state: "given", by: A,
       period: "2026-10", on: DAY });
-    expect(run(BUDGETS_INITIAL, { ...add("Licence"), year: 2030 }))
+    expect(run(BUDGETS_INITIAL,
+      ({ ...add("Licence"), year: 2030 } as BudgetsAction)))
       .toBe(BUDGETS_INITIAL);
-    expect(run(BUDGETS_INITIAL, { ...add("Licence"), period: "2027-01" }))
+    expect(run(BUDGETS_INITIAL,
+      ({ ...add("Licence"), period: "2027-01" } as BudgetsAction)))
       .toBe(BUDGETS_INITIAL);
   });
 

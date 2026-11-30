@@ -194,9 +194,9 @@ describe("actuals come from the ledger and match its books", () => {
 
 describe("a budget travels from draft to the budget in force", () => {
   let w: Walk = { s: INITIAL, trail: [] };
-  const cell = { type: "bud-cc-save", id: "bud-1", cc: "Finance", by: hr,
-    rows: [{ account: "6120", months: Array(12).fill(500_000) }] } as
-    const;
+  const cell: BudgetsAction = { type: "bud-cc-save", id: "bud-1",
+    cc: "Finance", by: hr,
+    rows: [{ account: "6120", months: Array(12).fill(500_000) }] };
 
   it("HR starts a version; nothing is waiting for anyone yet", () => {
     w = go(w, "hr", { type: "bud-new", year: 2026, by: hr, on });
@@ -265,7 +265,7 @@ describe("a budget travels from draft to the budget in force", () => {
   it("a take-back before the decision returns it to a draft", () => {
     let u: Walk = { s: INITIAL, trail: [] };
     u = go(u, "hr", { type: "bud-new", year: 2027, by: hr, on });
-    u = go(u, "hr", { ...cell, id: "bud-1" });
+    u = go(u, "hr", cell);
     u = go(u, "hr", { type: "bud-submit", id: "bud-1", by: hr });
     u = go(u, "hr", { type: "bud-takeback", id: "bud-1", by: hr });
     expect(world(u.s.budgets)[0]!.state).toBe("draft");

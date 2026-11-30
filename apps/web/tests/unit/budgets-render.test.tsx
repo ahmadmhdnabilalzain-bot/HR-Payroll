@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import { useEffect, useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DemoProvider, useDemo, type Role } from "../../src/demo/state";
@@ -26,15 +26,17 @@ const PAGES: string[][] = [[], ["plan"], ["plan", "bud-s1"],
   ["actual", "Company"], ["actual", "reason", "Finance", "5010"],
   ["actual", "reason", "Finance", "6120"], ["approval"]];
 
-function show(rest: string[], role: Role, hide: boolean) {
-  return render(
+async function show(rest: string[], role: Role, hide: boolean) {
+  let r!: ReturnType<typeof render>;
+  await act(async () => { r = render(
     <LocaleProvider>
       <DemoProvider source={source}>
         <ToastProvider>
           <As role={role} hide={hide}><BudgetsView rest={rest} /></As>
         </ToastProvider>
       </DemoProvider>
-    </LocaleProvider>);
+    </LocaleProvider>); });
+  return r;
 }
 
 /** A finance seat: the employee base role with the grant. */
@@ -54,7 +56,7 @@ afterEach(cleanup);
 describe("Budgets pages", () => {
   for (const rest of PAGES) {
     it(`/${rest.join("/")} reads, and hides every amount`, async () => {
-      const { container } = show(rest, "hr", true);
+      const { container } = await show(rest, "hr", true);
       await screen.findByRole("heading", { level: 1 }, LONG);
       const text = container.textContent ?? "";
       expect(text.length).toBeGreaterThan(60);
@@ -64,7 +66,7 @@ describe("Budgets pages", () => {
 
   it("shows the seeded budget's amounts when they are not hidden",
     async () => {
-      const { container } = show(["plan", "bud-s1"], "hr", false);
+      const { container } = await show(["plan", "bud-s1"], "hr", false);
       await screen.findByRole("heading", { level: 1 }, LONG);
       expect(container.textContent).toContain("Budget 2026, version 1");
       expect(findMoney(container.textContent ?? "").length)
@@ -73,7 +75,7 @@ describe("Budgets pages", () => {
 
   it("the report lays the budget against the ledger, with no figure " +
     "hidden away", async () => {
-    const { container } = show(["actual"], "hr", false);
+    const { container } = await show(["actual"], "hr", false);
     await screen.findByRole("heading", { level: 1,
       name: "Budget against actual" }, LONG);
     expect(container.textContent).toContain("Company total");
@@ -84,7 +86,7 @@ describe("Budgets pages", () => {
 
   for (const role of ["it", "manager", "employee"] as const) {
     it(`gives ${role} the not-available page and no figure`, async () => {
-      const { container } = show(["plan", "bud-s1"], role, false);
+      const { container } = await show(["plan", "bud-s1"], role, false);
       await screen.findByRole("heading", { level: 1,
         name: "Not available" }, LONG);
       expect(findMoney(container.textContent ?? "")).toEqual([]);

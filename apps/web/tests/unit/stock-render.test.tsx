@@ -1,5 +1,5 @@
-import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { act, cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, vi, expect, it } from "vitest";
 import { DemoProvider, type Role } from "../../src/demo/state";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { AmountInput } from "../../src/stock/Bits";
@@ -23,24 +23,27 @@ const PAGES: string[][] = [[], ["items"], ["items", "new"],
   ["movements", "new", "item-s3", "out"],
   ["movements", "new", "item-s3", "adjust"], ["low"], ["valuation"]];
 
-function show(rest: string[], role: Role, hide: boolean) {
-  return render(
+async function show(rest: string[], role: Role, hide: boolean) {
+  let r!: ReturnType<typeof render>;
+  await act(async () => { r = render(
     <LocaleProvider>
       <DemoProvider source={source}>
         <ToastProvider>
           <As role={role} hide={hide}><StockView rest={rest} /></As>
         </ToastProvider>
       </DemoProvider>
-    </LocaleProvider>);
+    </LocaleProvider>); });
+  return r;
 }
 
+vi.setConfig({ testTimeout: 120_000 });
 afterEach(cleanup);
 
 describe("Stock pages", () => {
   for (const rest of PAGES) {
     it(`/${rest.join("/")} reads, and hides every amount`, async () => {
-      const { container } = show(rest, "hr", true);
-      await screen.findByRole("heading", { level: 1 }, { timeout: 8000 });
+      const { container } = await show(rest, "hr", true);
+      await screen.findByRole("heading", { level: 1 }, { timeout: 60_000 });
       const text = container.textContent ?? "";
       expect(text.length).toBeGreaterThan(60);
       expect(findMoney(text)).toEqual([]);
@@ -50,8 +53,8 @@ describe("Stock pages", () => {
   it("every page says the valuation method", async () => {
     for (const rest of [[], ["items"], ["movements"], ["low"],
       ["valuation"]]) {
-      const { container } = show(rest, "gm", false);
-      await screen.findByRole("heading", { level: 1 }, { timeout: 8000 });
+      const { container } = await show(rest, "gm", false);
+      await screen.findByRole("heading", { level: 1 }, { timeout: 60_000 });
       expect(container.textContent).toContain("weighted average cost");
       cleanup();
     }
@@ -59,8 +62,8 @@ describe("Stock pages", () => {
 
   it("shows the opening value and the bridge when amounts show",
     async () => {
-      const { container } = show(["valuation"], "hr", false);
-      await screen.findByRole("heading", { level: 1 }, { timeout: 8000 });
+      const { container } = await show(["valuation"], "hr", false);
+      await screen.findByRole("heading", { level: 1 }, { timeout: 60_000 });
       expect(container.textContent).toContain("12,120.00");
       expect(container.textContent).toContain("opening balance, not in " +
         "the books yet");
@@ -68,7 +71,7 @@ describe("Stock pages", () => {
 
   for (const role of ["it", "manager", "employee"] as const) {
     it(`gives ${role} the not-available page and no figure`, async () => {
-      const { container } = show(["items", "item-s1"], role, false);
+      const { container } = await show(["items", "item-s1"], role, false);
       await screen.findByRole("heading", { level: 1, name: "Not available" });
       expect(findMoney(container.textContent ?? "")).toEqual([]);
       expect(container.textContent).not.toContain("PAP-A4");

@@ -179,7 +179,8 @@ const ADDED = {
     "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
     "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign",
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
-    "absenceSettings", "absenceSeq", "payables", "assets", "stock", "budgets", "runFlow",
+    "absenceSettings", "absenceSeq", "payables", "assets", "stock",
+    "budgets", "runFlow",
     "otherPay", "sales",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
@@ -330,8 +331,8 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "assets", "budgets", "gexport", "hrflags", "leaveadv", "ledger",
-        "otherpay",
+        "absence", "assets", "budgets", "gexport", "hrflags", "leaveadv",
+        "ledger", "otherpay",
         "pay", "payables",
         "payrun", "people-expiry",
         "people-more", "people-requests", "resign", "sales", "stock",
@@ -341,7 +342,8 @@ describe("the registry equals today's lists", () => {
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
-      .toEqual(["hiring", "asks", "recruiting", "absence", "assets", "budgets", "emirati",
+      .toEqual(["hiring", "asks", "recruiting", "absence", "assets", "budgets",
+        "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
         "otherpay", "pay", "payables", "payrun", "people-expiry",
         "people-more", "resign", "sales", "stock", "warnings"]);
