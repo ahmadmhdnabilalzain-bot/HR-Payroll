@@ -2,7 +2,7 @@
  "voice": "am_fenrir",
  "lang": "en-us",
  "fps": 24,
- "total": 58.0,
+ "total": 57.0,
  "speed": 0.95,
  "scenes": [
   {
@@ -67,8 +67,8 @@
    "lines": [
     {
      "id": "l4",
-     "text": "With MubinFlow, when payroll is signed off, it goes into your books by itself.",
-     "say": "With Moo-been Flow, when payroll is signed off, it goes into your books by itself."
+     "text": "With MubinFlow, before the money moves, you see what needs a second look.",
+     "say": "With Moo-been Flow, before the money moves, you see what needs a second look."
     }
    ]
   },
@@ -89,21 +89,20 @@
    "id": "s6",
    "name": "card",
    "start": 30.0,
-   "end": 38.0,
+   "end": 37.0,
    "lead": 0.35,
    "lines": [
     {
      "id": "l6",
-     "text": "The workings for your VAT return are prepared, with what still needs settling.",
-     "say": "The workings for your V A T return are prepared, with what still needs settling."
+     "text": "And when payroll is signed off, it goes into your books by itself."
     }
    ]
   },
   {
    "id": "s7",
    "name": "footage",
-   "start": 38.0,
-   "end": 42.0,
+   "start": 37.0,
+   "end": 41.0,
    "lead": 0.35,
    "lines": [
     {
@@ -115,8 +114,8 @@
   {
    "id": "s8",
    "name": "footage",
-   "start": 42.0,
-   "end": 46.0,
+   "start": 41.0,
+   "end": 45.0,
    "lead": 0.35,
    "lines": [
     {
@@ -128,8 +127,8 @@
   {
    "id": "s9",
    "name": "end",
-   "start": 46.0,
-   "end": 58.0,
+   "start": 45.0,
+   "end": 57.0,
    "lead": 0.8,
    "lines": [
     {

@@ -144,13 +144,13 @@
     "type": "stations",
     "len": 8,
     "words": [
-     "Lead",
+     "New",
      "Contacted",
      "Meeting",
-     "Quoted",
-     "Won"
+     "Application",
+     "Under review"
     ],
-    "kicker": "ONE CUSTOMER \u00b7 ONE TRAIL",
+    "kicker": "ONE CLIENT \u00b7 ONE TRAIL",
     "seals": 99,
     "start": 17.0
    },
@@ -160,9 +160,9 @@
     "src": "w8-crm-pipeline",
     "region": [
      262,
-     440,
-     800,
-     420
+     470,
+     500,
+     390
     ],
     "kicker": "Pipeline",
     "lines": [
@@ -223,7 +223,7 @@
  {
   "id": "Reel4",
   "group": "Finance and Bookkeeping",
-  "total": 58.0,
+  "total": 57.0,
   "beats": [
    {
     "type": "footage",
@@ -269,6 +269,29 @@
    {
     "type": "card",
     "len": 7,
+    "src": "w8-intel-fraud",
+    "region": [
+     258,
+     566,
+     570,
+     304
+    ],
+    "kicker": "Payroll checks",
+    "lines": [
+     "Checked before",
+     "the money moves."
+    ],
+    "sub": "Each line says what to check, and why.",
+    "start": 16.0
+   },
+   {
+    "type": "books",
+    "len": 7,
+    "start": 23.0
+   },
+   {
+    "type": "card",
+    "len": 7,
     "src": "L10-journal-pr",
     "region": [
      240,
@@ -282,29 +305,6 @@
      "In your books."
     ],
     "sub": "By itself, the moment it is signed off.",
-    "start": 16.0
-   },
-   {
-    "type": "books",
-    "len": 7,
-    "start": 23.0
-   },
-   {
-    "type": "card",
-    "len": 8,
-    "src": "w8-tax-vat",
-    "region": [
-     255,
-     190,
-     760,
-     380
-    ],
-    "kicker": "VAT return",
-    "lines": [
-     "The workings,",
-     "prepared."
-    ],
-    "sub": "Prepared for filing. Nothing is sent to the authority.",
     "start": 30.0
    },
    {
@@ -319,7 +319,7 @@
       "tout": 5.0
      }
     ],
-    "start": 38.0
+    "start": 37.0
    },
    {
     "type": "footage",
@@ -333,12 +333,12 @@
       "tout": 6.0
      }
     ],
-    "start": 42.0
+    "start": 41.0
    },
    {
     "type": "end",
     "len": 12,
-    "start": 46.0
+    "start": 45.0
    }
   ]
  },
@@ -409,7 +409,7 @@
     "region": [
      255,
      300,
-     760,
+     560,
      420
     ],
     "kicker": "Pipeline",
@@ -427,7 +427,7 @@
     "region": [
      255,
      200,
-     760,
+     560,
      400
     ],
     "kicker": "Objectives",
@@ -522,19 +522,19 @@
    {
     "type": "card",
     "len": 7,
-    "src": "w8-reports",
+    "src": "w8-rep-builder",
     "region": [
-     255,
-     195,
-     760,
+     262,
+     300,
+     540,
      400
     ],
-    "kicker": "Reports",
+    "kicker": "Report builder",
     "lines": [
-     "Ask for a report",
-     "in plain words."
+     "Build the report",
+     "you were asked for."
     ],
-    "sub": "Each report comes straight from this month's data.",
+    "sub": "From the records themselves.",
     "start": 17.0
    },
    {
@@ -549,19 +549,19 @@
    {
     "type": "card",
     "len": 7,
-    "src": "w8-rep-summary",
+    "src": "w8-assist",
     "region": [
-     255,
-     200,
-     820,
-     420
+     205,
+     410,
+     740,
+     320
     ],
-    "kicker": "Payroll summary",
+    "kicker": "Assistant",
     "lines": [
-     "This month,",
-     "beside last month."
+     "Ask in your",
+     "own words."
     ],
-    "sub": null,
+    "sub": "Each answer names the rule it followed.",
     "start": 30.0
    },
    {

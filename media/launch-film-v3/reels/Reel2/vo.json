@@ -69,39 +69,44 @@
   {
    "id": "l0",
    "scene": "s0",
-   "text": "A sale starts as a conversation.",
+   "text": "A client relationship starts as a conversation.",
    "start": 0.35,
-   "end": 2.1,
+   "end": 3.086,
    "words": [
     {
      "w": "A",
      "s": 0.35,
-     "e": 0.47
+     "e": 0.49
     },
     {
-     "w": "sale",
-     "s": 0.47,
-     "e": 0.69
+     "w": "client",
+     "s": 0.49,
+     "e": 0.77
+    },
+    {
+     "w": "relationship",
+     "s": 0.77,
+     "e": 1.49
     },
     {
      "w": "starts",
-     "s": 0.69,
-     "e": 1.05
+     "s": 1.49,
+     "e": 1.87
     },
     {
      "w": "as",
-     "s": 1.05,
-     "e": 1.19
+     "s": 1.87,
+     "e": 2.13
     },
     {
      "w": "a",
-     "s": 1.19,
-     "e": 1.31
+     "s": 2.13,
+     "e": 2.27
     },
     {
      "w": "conversation.",
-     "s": 1.31,
-     "e": 1.71
+     "s": 2.27,
+     "e": 2.71
     }
    ]
   },
@@ -541,44 +546,49 @@
   {
    "id": "l8",
    "scene": "s8",
-   "text": "From the first conversation to the invoice.",
+   "text": "From the first conversation to the signed quotation.",
    "start": 45.35,
-   "end": 47.409,
+   "end": 48.038,
    "words": [
     {
      "w": "From",
      "s": 45.35,
-     "e": 45.47
+     "e": 45.49
     },
     {
      "w": "the",
-     "s": 45.47,
-     "e": 45.59
+     "s": 45.49,
+     "e": 45.61
     },
     {
      "w": "first",
-     "s": 45.59,
-     "e": 45.81
+     "s": 45.61,
+     "e": 45.85
     },
     {
      "w": "conversation",
-     "s": 45.81,
-     "e": 46.35
+     "s": 45.85,
+     "e": 46.41
     },
     {
      "w": "to",
-     "s": 46.35,
-     "e": 46.69
+     "s": 46.41,
+     "e": 46.83
     },
     {
      "w": "the",
-     "s": 46.69,
-     "e": 46.81
+     "s": 46.83,
+     "e": 46.95
     },
     {
-     "w": "invoice.",
-     "s": 46.81,
-     "e": 47.15
+     "w": "signed",
+     "s": 46.95,
+     "e": 47.23
+    },
+    {
+     "w": "quotation.",
+     "s": 47.23,
+     "e": 47.67
     }
    ]
   },

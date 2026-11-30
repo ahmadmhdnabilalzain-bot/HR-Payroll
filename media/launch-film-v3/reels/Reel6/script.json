@@ -67,8 +67,8 @@
    "lines": [
     {
      "id": "l4",
-     "text": "With MubinFlow, you ask for a report in plain words.",
-     "say": "With Moo-been Flow, you ask for a report in plain words."
+     "text": "With MubinFlow, you build the report you were asked for, from the records themselves.",
+     "say": "With Moo-been Flow, you build the report you were asked for, from the records themselves."
     }
    ]
   },
@@ -94,7 +94,7 @@
    "lines": [
     {
      "id": "l6",
-     "text": "This month sits beside last month, and every change is shown."
+     "text": "Ask in your own words. Each answer names the rule it followed, and the records it read."
     }
    ]
   },
