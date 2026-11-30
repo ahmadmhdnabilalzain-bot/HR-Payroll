@@ -496,7 +496,7 @@ const ADDED = {
     "diBatches", "diSeq", "diRuns", "diRunSeq", "diSettings",
     "tmpAgencies", "tmpWorkers", "tmpPlaces", "tmpSheets", "tmpInvoices",
     "resignChanges", "uxPeople", "uxShell", "uxflow"],
-  slices: 91,
+  slices: 90,
 };
 
 /**
