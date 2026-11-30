@@ -177,7 +177,6 @@ const REGISTRATIONS_TO_REMOVE: Record<string, string> = {
     "crm-api",
   "packages/contract/src/registry.ts": "adds the crm routes to the table",
   "packages/contract/src/routes.ts": "adds the crm route paths",
-  "packages/engine/tests/purity.test.ts": "lists the crm engine files",
   "packages/engine/package.json": "the ./crm export",
   "packages/engine/tests/purity.test.ts": "the ./crm entry point map",
 };
