@@ -1,4 +1,5 @@
 import {
+  MONEY_MAX_FILS,
   NOT_COMPUTED_PAY,
   REIMBURSEMENT_WPS_NOTE,
   type ChainStep,
@@ -171,7 +172,11 @@ async function insertRun(ctx: ReqCtx<PayRunCreate>, key: string,
   const mac = (await sealerFor(tx, deps, c)).mac;
   const inputHash = snapshotHash(snap, mac);
   const changes = diffSnapshots(await lastApproved(tx, deps, c), snap);
-  const reimbursed = snap.reimbursements.reduce((n, r) => n + r.amount, 0n);
+  // Only people who are in the run: a person left out for an amount the
+  // wire cannot carry is not part of the total shown.
+  const inRun = new Set(out.payslips.map((p) => p.employeeId));
+  const reimbursed = snap.reimbursements.filter((r) =>
+    inRun.has(r.employeeId)).reduce((n, r) => n + r.amount, 0n);
   const totals = runTotals(out.payslips);
   const pending = await pendingClaimCount(tx, c,
     snap.employees.map((e) => e.employeeId));
@@ -264,6 +269,13 @@ export async function createPayRun(ctx: ReqCtx<PayRunCreate>, key: string)
     throw problemsError(out.uncomputed);
   }
   if (out.payslips.length === 0) throw new ApiError("RUN_EMPTY");
+  const inRun = new Set(out.payslips.map((p) => p.employeeId));
+  const claimsTotal = snap.reimbursements.filter((r) =>
+    inRun.has(r.employeeId)).reduce((n, r) => n + r.amount, 0n);
+  if (claimsTotal > MONEY_MAX_FILS) {
+    throw problemsError([{ employeeId: out.payslips[0]!.employeeId,
+      code: "VALIDATION_FAILED", missing: ["runReimbursement"] }]);
+  }
   const run = await insertRun(ctx, key, requestHash, snap, out);
   if (run === null) {
     const winner = await byKey(tx, c, key);

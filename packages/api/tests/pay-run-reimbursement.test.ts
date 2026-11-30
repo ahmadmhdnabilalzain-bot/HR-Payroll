@@ -3,6 +3,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { claimAction } from "./helpers/expense-fixtures";
 import {
   APRIL,
+  startApril,
   as,
   claim,
   claimOf,
@@ -79,6 +80,7 @@ describe("reimbursement into payroll", () => {
   });
 
   it("the next month's run has no claim", async () => {
+    startApril(w.ctx); // April has begun (24bo)
     const r = await postRun(w.ctx, w.s.hr, w.s, "a-1", APRIL);
     expect(r.status, r.text).toBe(201);
     expect(r.body).toMatchObject({ claimCount: 0,

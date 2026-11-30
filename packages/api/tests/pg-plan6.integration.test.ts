@@ -13,6 +13,7 @@ import { guardCases } from "./helpers/freeze-cases";
 import { ADMIN_URL, closeAll, freshPgPair } from "./helpers/pg-env";
 import {
   APRIL,
+  startApril,
   as,
   claimOf,
   MARCH,
@@ -76,6 +77,7 @@ describe.skipIf(!ADMIN_URL)("Plan 6 on real PostgreSQL", () => {
       for (const a of ["10.00", "20.00", "30.00"]) {
         ids.push(await claimOf(w, a));
       }
+      startApril(w.ctx); // April has begun (24bo)
       const rs = await Promise.all([
         postRun(w.ctx, w.s.hr, w.s, "pg-m", MARCH),
         postRun(w.ctx, w.s.hr, w.s, "pg-a", APRIL)]);

@@ -62,18 +62,32 @@ describe("golden (pure): the API run against the demo, per person", () => {
       .toBe("6960/372 days");
   });
 
-  it("a whole-day entry overrides the stored share (no accrual line)",
+  it("an entry that differs from the records is refused by name (24bj 3)",
     () => {
       const snap = demoSnapshot();
       const l = demo.payRun.settlements[0]!.employeeId;
       snap.entries = snap.entries.map((x) => x.employeeId === l
         ? { ...x, unusedLeaveDays: 19 } : x);
-      const s = computePayRun(snap).payslips.find((p) =>
-        p.employeeId === l)!.settlement!;
-      if (s.status !== "computed") throw new Error("refused");
-      expect(s.leavePay).toBe(1805000n);
-      expect(s.trace.some((t) => t.id === "leave.accrued")).toBe(false);
+      const o = computePayRun(snap);
+      expect(o.payslips.find((p) => p.employeeId === l)).toBeUndefined();
+      expect(o.uncomputed).toContainEqual({ employeeId: l,
+        code: "VALIDATION_FAILED",
+        missing: ["unusedLeaveDays:differsFromRecords"] });
     });
+
+  it("an entry is used only where the records give nothing", () => {
+    const snap = demoSnapshot();
+    const l = demo.payRun.settlements[0]!.employeeId;
+    snap.entries = snap.entries.map((x) => x.employeeId === l
+      ? { ...x, unusedLeaveDays: 19 } : x);
+    snap.employees = snap.employees.map((e) => e.employeeId === l
+      ? { ...e, inputs: { ...e.inputs!, unusedLeave: null } } : e);
+    const s = computePayRun(snap).payslips.find((p) =>
+      p.employeeId === l)!.settlement!;
+    if (s.status !== "computed") throw new Error("refused");
+    expect(s.leavePay).toBe(1805000n);
+    expect(s.trace.some((t) => t.id === "leave.accrued")).toBe(false);
+  });
 
   it("the engine's accrual equals the demo's for every leaver case",
     () => {

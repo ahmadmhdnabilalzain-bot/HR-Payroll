@@ -10,6 +10,7 @@ import { expenseReports, expensesFlow } from "./conformance-expenses";
 import { hrFlow } from "./conformance-hr";
 import { tenantFlow } from "./conformance-tenant";
 import { ledgerFlow, ledgerSetup } from "./conformance-ledger";
+import { seedAttendance } from "./seed-attendance";
 import { salaryOf } from "./seed";
 import { call, makeApp, PASSWORD, type Res } from "./test-app";
 
@@ -87,6 +88,12 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
   await expensesFlow(hit, owner, e.body.token, c);
   const led = await ledgerSetup(ctx.deps.db, c, su.body.user.id,
     o2.body.user.id);
+  // Time comes from attendance records, and a month not yet begun is not
+  // paid (LEDGER 24bo): the flow pays March and the months before it.
+  for (const [year, month] of [[2025, 10], [2025, 11], [2025, 12],
+    [2026, 1], [2026, 3]] as const) {
+    await seedAttendance(ctx.deps, c, { year, month }, su.body.user.id);
+  }
   const runId = await payroll(hit, owner, owner2, e.body.token, c, emp);
   await salaryFileFlow(ctx, hit, owner, owner2, c);
   await correctionFlow(ctx, hit, { owner, owner2, c, emp });
@@ -114,7 +121,8 @@ async function chainFlow(hit: Hitter, owner: string, owner2: string,
   await hit("putPayRunChain", owner, c, {}, { steps: [
     { who: "hr", mfaStepUp: false }, { who: "owner", mfaStepUp: true }] });
   const run = await hit("createPayRun", owner, c, {},
-    { period: { year: 2026, month: 8 }, entries: [] },
+    { period: { year: 2025, month: 10 }, entries: [],
+      allowEarlierPeriod: true },
     { headers: { "idempotency-key": "aug" } });
   await hit("signOffPayRun", owner2, c, { id: run.body.id });
 }
@@ -133,7 +141,8 @@ async function salaryFileFlow(ctx: Ctx, hit: Hitter, owner: string,
   await hit("setWpsRoute", owner, c, {}, { route: "unconfirmed" });
   await hit("setWpsRoute", owner, c, {}, { route: "excluded" });
   const run = await hit("createPayRun", owner, c, {},
-    { period: { year: 2026, month: 5 }, entries: [] },
+    { period: { year: 2025, month: 12 }, entries: [],
+      allowEarlierPeriod: true },
     { headers: { "idempotency-key": "may" } });
   const id = run.body.id as string;
   await hit("approvePayRun", owner2, c, { id });
@@ -156,7 +165,8 @@ async function correctionFlow(ctx: Ctx, hit: Hitter, o: { owner: string;
     (tx) => saveBank(tx, ctx.deps, o.c, o.emp,
       { routingCode: "803320101", iban: BAD }));
   const run = await hit("createPayRun", o.owner, o.c, {},
-    { period: { year: 2026, month: 6 }, entries: [] },
+    { period: { year: 2025, month: 11 }, entries: [],
+      allowEarlierPeriod: true },
     { headers: { "idempotency-key": "june" } });
   const id = run.body.id as string;
   await withTenant(ctx.deps.db, { companyId: o.c, userId: null }, (tx) =>
@@ -175,6 +185,9 @@ async function correctionFlow(ctx: Ctx, hit: Hitter, o: { owner: string;
     });
   const asked = await hit("requestAccountCorrection", o.owner, o.c, { id });
   await hit("listAccountCorrections", o.owner, o.c, { id });
+  await hit("listUnexplainedAbsences", o.owner, o.c, { id });
+  await hit("decideAbsence", o.owner, o.c, {}, { employeeId: o.emp,
+    date: "2026-03-10", decision: "justified-leave" });
   await hit("declineAccountCorrection", o.owner2, o.c,
     { id: asked.body.id });
   const again = await hit("requestAccountCorrection", o.owner, o.c, { id });
@@ -238,7 +251,8 @@ async function attendance(hit: Hitter, owner: string, emp: string,
 async function payroll(hit: Hitter, owner: string, owner2: string,
   emp: string, c: string, empId: string) {
   const post = (key: string, month: number) => hit("createPayRun", owner, c,
-    {}, { period: { year: 2026, month }, entries: [] },
+    {}, { period: { year: 2026, month }, entries: [],
+      allowEarlierPeriod: true },
     { headers: { "idempotency-key": key } });
   await hit("getPayrollPolicy", owner, c);
   await hit("putPayrollPolicy", owner, c, {}, { overtimeMinMinutes: 0,
@@ -251,7 +265,7 @@ async function payroll(hit: Hitter, owner: string, owner2: string,
     consentOnFile: true });
   await hit("listPayDeductions", owner, c);
   await hit("cancelPayDeduction", owner, c, { id: ded.body.id });
-  const april = await post("apr", 4);
+  const april = await post("apr", 1);
   await hit("voidPayRun", owner, c, { id: april.body.id });
   const run = await post("mar", 3);
   const id = run.body.id as string;
