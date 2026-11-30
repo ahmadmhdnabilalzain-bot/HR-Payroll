@@ -124,6 +124,14 @@ test("schedules, alert rules and the inbox", async ({ page }) => {
   await page.goto("/");
   await go(page, "#/insights/schedules");
   await expect(h1(page)).toHaveText("Scheduled imports");
+  // The seeded Demo connection already holds the whole demo period, so
+  // a run is refused; clearing the website data lets a run load it.
+  await expect(page.getByRole("row", { name: /^Website/ }).first())
+    .toContainText("Up to date");
+  await go(page, "#/insights/import");
+  await page.getByRole("button", { name: /^Clear .*Website.* data$/i })
+    .click();
+  await go(page, "#/insights/schedules");
   await page.getByRole("button", { name: "Run now: Website" }).click();
   await expect(page.getByText(/Loaded the Website demo source through/)
     .first()).toBeVisible();
