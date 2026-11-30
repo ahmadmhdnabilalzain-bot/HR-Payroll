@@ -14,7 +14,8 @@ const WPS_TEST_LINE =
 /** Listed on every payslip: no sourced rule or no input yet. */
 export const NOT_COMPUTED: readonly string[] = deepFreeze([
   "personal income tax: n/a (no rule in the rule packs)",
-  "ILOE unemployment insurance: not computed (no primary source read)",
+  "ILOE unemployment insurance: not computed. The 2023 MOHRE notice " +
+    "gives AED 5 or 10 a month plus VAT; who pays is not confirmed",
   "end-of-service gratuity, notice pay and exit leave pay: see" +
     " calculateSettlement",
   "bonuses, commissions and benefits in kind: no input",

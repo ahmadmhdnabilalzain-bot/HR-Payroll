@@ -8,6 +8,7 @@ import { PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
 import { mayRecord } from "./actions";
 import { Balances } from "./Balances";
+import { Bradford } from "./Bradford";
 import { PersonAbsence, RecordList } from "./Person";
 import { proofStateOf } from "./rules";
 import { UnexplainedPanel } from "./Unexplained";
@@ -100,5 +101,6 @@ export function Absences(p: ViewProps) {
   if (screen === "person") return <PersonAbsence employeeId={id ?? me} />;
   if (state.role === "employee") return <PersonAbsence employeeId={me} />;
   if (screen === "balances") return <Balances />;
+  if (screen === "bradford") return <Bradford />;
   return <Overview />;
 }

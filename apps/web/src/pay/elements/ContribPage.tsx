@@ -1,3 +1,4 @@
+import { Skeleton, SkeletonGroup } from "../../ui/Skeleton";
 import { Suspense, useState } from "react";
 import {
   fils,
@@ -8,6 +9,7 @@ import {
 import { ExplainLink } from "../../components/explain/Explain";
 import { hrefOf } from "../../demo/route";
 import { Money } from "../../ui/Money";
+import { pensionSettingsOf } from "../../pension/state";
 import { Amt, Page } from "./bits";
 import {
   contribExplanation,
@@ -109,7 +111,8 @@ function TryIt(p: { o: El; scheme: ContribScheme; ids: string[] }) {
   const [which, setWhich] = useState<"joining" | "leaving">("joining");
   const person = people.person(id);
   const row = person === undefined ? null
-    : tryRow(person, p.scheme, date, which);
+    : tryRow(person, p.scheme, date, which,
+      pensionSettingsOf(o.state).computePension);
   return (
     <section className={s.card} aria-label={o.say("c.try")}>
       <h2 className={s.h2}>{o.say("c.try")}</h2>
@@ -144,11 +147,13 @@ function Body(p: { o: El }) {
   const [scheme, setScheme] = useState<ContribScheme>("gpssa-dl57");
   const on = settingOf(o.state).showContrib;
   const { year, month, key } = people.run;
-  const rows = contribRows(people.nationals(), scheme, year, month);
+  const pension = pensionSettingsOf(o.state).computePension;
+  const rows = contribRows(people.nationals(), scheme, year, month,
+    pension);
   const first = people.nationals()[0];
   const sample = first === undefined ? [] : [
-    tryRow(first, scheme, `${key}-15`, "joining"),
-    tryRow(first, scheme, `${key}-15`, "leaving")];
+    tryRow(first, scheme, `${key}-15`, "joining", pension),
+    tryRow(first, scheme, `${key}-15`, "leaving", pension)];
   return (
     <>
       <Switch o={o} which="showContrib" label="c.show"
@@ -185,7 +190,7 @@ export function ContribPage(p: { o: El }) {
     <Page title={o.say("c.title")}>
       <p><a href={hrefOf("payelements")}>{o.say("act.back")}</a></p>
       <p className={s.honest}>{o.say("c.lede")}</p>
-      <Suspense fallback={<p className={s.muted}>…</p>}>
+      <Suspense fallback={<SkeletonGroup><Skeleton /></SkeletonGroup>}>
         <Body o={o} />
       </Suspense>
     </Page>

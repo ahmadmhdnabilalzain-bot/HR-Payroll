@@ -1,3 +1,4 @@
+import { Empty } from "../ui/templates";
 import s from "./ReportFilter.module.css";
 
 export interface FilterOption<K extends string> {
@@ -35,5 +36,5 @@ export function ReportFilter<K extends string>(p: { label: string;
 
 /** What an empty filter says, above the (empty) table. */
 export function ReportEmpty(p: { text: string }) {
-  return <p className={s.empty}>{p.text}</p>;
+  return <Empty compact filtered title={p.text} />;
 }

@@ -1,3 +1,4 @@
+import { useLocale } from "../i18n/LocaleProvider";
 import { PageHead } from "../ui/templates";
 import { Strip } from "./bits";
 import { pctText, shortDay } from "./fmt";
@@ -6,7 +7,6 @@ import { atRisk } from "./select";
 import { useOkr } from "./store";
 import { weightedMean } from "./math";
 import s from "./okr.module.css";
-import { theEmployer } from "../tenant/say";
 
 /**
  * `#/okr/dashboard`: for the General manager, the chairman (read only)
@@ -15,6 +15,7 @@ import { theEmployer } from "../tenant/say";
  * the chairman's view by the visibility rule, not by this page.
  */
 export function Dashboard() {
+  const { t } = useLocale();
   const { view, d } = useOkr();
   const open = view.krs.filter((k) => view.cycle(k.cycleId)?.state ===
     "open");
@@ -35,25 +36,27 @@ export function Dashboard() {
   });
   return (
     <section className={s.page} aria-labelledby="dash-h">
-      <PageHead id="dash-h" title="OKR dashboard"
-        lede={`Where ${theEmployer()} stands against its objectives, as at ${
-          shortDay(view.asOf)}. Read from the check-ins and the live data; ` +
-          "nothing is typed here."} />
-      <Strip items={[["Company objectives", company.length],
-        ["Key results open", open.length],
-        ["At risk", risky.length],
-        ["Checked in within 14 days", open.length === 0 ? "none"
-          : pctText(fresh / open.length)]]} />
+      <PageHead id="dash-h"
+        state={{ word: t("swW2C.dashAsAt", { day: shortDay(view.asOf) }) }}
+        title={t("swOkrOps.okrDashTitle")}
+        lede={t("swOkrOps.okrDashLede", { day: shortDay(view.asOf) })} />
+      <Strip items={[[t("swOkrOps.okrCompanyObjectives"), company.length],
+        [t("swOkrOps.okrDashKrsOpen"), open.length],
+        [t("swOkrOps.okrAtRisk"), risky.length],
+        [t("swOkrOps.okrDashFresh"), open.length === 0
+          ? t("swOkrOps.okrDashNone") : pctText(fresh / open.length)]]} />
       <section className={s.section} aria-labelledby="dash-co">
-        <h2 id="dash-co" className={s.h2}>Company objectives</h2>
+        <h2 id="dash-co" className={s.h2}>
+          {t("swOkrOps.okrCompanyObjectives")}</h2>
         <div className={s.tableWrap}>
           <table className={s.table}>
-            <caption className="visually-hidden">Company objectives
-            </caption>
-            <thead><tr><th scope="col">Objective</th>
-              <th scope="col">Owner</th><th scope="col">Own key results
-              </th><th scope="col">Aligned work</th>
-              <th scope="col">State</th></tr></thead>
+            <caption className="visually-hidden">
+              {t("swOkrOps.okrCompanyObjectives")}</caption>
+            <thead><tr><th scope="col">{t("swOkrOps.okrObjective")}</th>
+              <th scope="col">{t("swOkrOps.okrOwner")}</th>
+              <th scope="col">{t("swOkrOps.okrDashOwnKrs")}</th>
+              <th scope="col">{t("swOkrOps.okrAlignedWork")}</th>
+              <th scope="col">{t("swOkrOps.okrState")}</th></tr></thead>
             <tbody>
               {company.map((o) => (
                 <tr key={o.id}>
@@ -61,7 +64,8 @@ export function Dashboard() {
                   <td>{name(o.ownerId)}</td>
                   <td><Bar progress={o.progress} expected={o.expected}
                     label={o.title} /></td>
-                  <td><Bar progress={o.rolled} label="Aligned work" /></td>
+                  <td><Bar progress={o.rolled}
+                    label={t("swOkrOps.okrAlignedWork")} /></td>
                   <td><StatusMark status={o.status} /></td>
                 </tr>))}
             </tbody>
@@ -69,13 +73,16 @@ export function Dashboard() {
         </div>
       </section>
       <section className={s.section} aria-labelledby="dash-dep">
-        <h2 id="dash-dep" className={s.h2}>Departments</h2>
+        <h2 id="dash-dep" className={s.h2}>{t("swOkrOps.okrDepartments")}</h2>
         <div className={s.tableWrap}>
           <table className={s.table}>
-            <caption className="visually-hidden">Departments</caption>
-            <thead><tr><th scope="col">Department</th>
-              <th scope="col">Head</th><th scope="col">Objectives</th>
-              <th scope="col">Progress</th><th scope="col">At risk</th>
+            <caption className="visually-hidden">
+              {t("swOkrOps.okrDepartments")}</caption>
+            <thead><tr><th scope="col">{t("swOkrOps.okrDepartment")}</th>
+              <th scope="col">{t("swOkrOps.okrDashHead")}</th>
+              <th scope="col">{t("swOkrOps.okrObjectives")}</th>
+              <th scope="col">{t("swOkrOps.okrProgress")}</th>
+              <th scope="col">{t("swOkrOps.okrAtRisk")}</th>
             </tr></thead>
             <tbody>
               {rows.map((r) => (
@@ -91,9 +98,9 @@ export function Dashboard() {
         </div>
       </section>
       <section className={s.section} aria-labelledby="dash-risk">
-        <h2 id="dash-risk" className={s.h2}>At risk now</h2>
-        {risky.length === 0 ? <p className={s.muted}>Nothing is at risk.
-        </p> : (
+        <h2 id="dash-risk" className={s.h2}>{t("swOkrOps.okrDashRiskNow")}</h2>
+        {risky.length === 0 ? <p className={s.muted}>
+          {t("swOkrOps.okrDashRiskNone")}</p> : (
           <ul className={s.krs}>
             {risky.map((k) => (
               <KrRow key={k.id} k={k} showObjective={view.obj(

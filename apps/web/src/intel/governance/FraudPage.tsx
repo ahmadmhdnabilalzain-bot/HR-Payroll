@@ -1,7 +1,8 @@
 import { FRAUD_NOTE, FRAUD_TIER_WORD } from "../../demo/data/governance";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { itemHref } from "../../item/href";
-import { StatusPill } from "../../ui/templates";
+import { Empty, StatusPill } from "../../ui/templates";
 import { gate, viewerOf } from "./access";
 import { Block, GovPage, NotOpen, SceneNote, Strip, govHref } from "./bits";
 import { findingRows, namedIn } from "./model";
@@ -14,6 +15,7 @@ import s from "./gov.module.css";
  * that names the viewer is not shown to them: someone else reviews it.
  */
 export function FraudPage() {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const v = viewerOf(data, state);
   const g = gate(v, "fraud");
@@ -23,16 +25,19 @@ export function FraudPage() {
   const open = rows.filter((r) => r.done === null);
   const name = (id: string): string => data.employee(id).name.en;
   return (
-    <GovPage id="fraud-h" title="Payroll checks"
-      lede="Records in this month's pay that need a person's look. Each
-        line says what to check and why. Nothing here changes pay."
-      back={{ label: "Governance", href: govHref() }}>
-      <Strip items={[["Needs checking", open.length],
-        ["Settled", rows.length - open.length]]} />
+    <GovPage id="fraud-h" title={t("swIntelGov.fraudTitle")}
+      state={open.length > 0 ? { word: t("swW2B.fraudToCheck",
+        { n: String(open.length) }), tone: "warning" }
+        : { word: t("swW2B.fraudAllSettled"), tone: "success" }}
+      lede={t("swIntelGov.fraudLede")}
+      back={{ label: t("swIntelGov.govName"), href: govHref() }}>
+      <Strip items={[[t("swIntelGov.fraudNeeds"), open.length],
+        [t("swIntelGov.fraudSettled"), rows.length - open.length]]} />
       <p className={s.note}>{FRAUD_NOTE}</p>
-      <Block id="fraud-list" title="Ranked by what to check first">
-        {rows.length === 0 ? <p className={s.muted}>Nothing needs
-          checking.</p> : (
+      <Block id="fraud-list" title={t("swIntelGov.fraudRanked")}>
+        {rows.length === 0 ? <Empty compact
+          title={t("swW2B.fraudNoneTitle")}
+          why={t("swW2B.fraudNoneWhy")} /> : (
           <ul className={s.list}>
             {rows.map(({ f, done }) => (
               <li key={f.id} className={s.card}>
@@ -45,7 +50,8 @@ export function FraudPage() {
                     <span className={`${s.tag} ${f.tier === "first"
                       ? s.tagStrong : ""}`}>{FRAUD_TIER_WORD[f.tier]}</span>
                     <StatusPill tone={done === null ? "warn" : "done"}>
-                      {done === null ? "Needs checking" : "Settled"}
+                      {done === null ? t("swIntelGov.fraudNeeds")
+                        : t("swIntelGov.fraudSettled")}
                     </StatusPill>
                   </span>
                 </div>

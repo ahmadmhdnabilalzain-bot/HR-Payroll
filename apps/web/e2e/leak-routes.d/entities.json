@@ -1,0 +1,32 @@
+{
+ "hr": [
+  "#/entities",
+  "#/entities/profile",
+  "#/entities/rates",
+  "#/entities/pay",
+  "#/entities/ledger",
+  "#/entities/moves",
+  "#/entities/recharges",
+  "#/entities/setup"
+ ],
+ "gm": [
+  "#/entities",
+  "#/entities/profile",
+  "#/entities/rates",
+  "#/entities/pay",
+  "#/entities/ledger",
+  "#/entities/moves",
+  "#/entities/recharges",
+  "#/entities/setup"
+ ],
+ "finance_officer": [
+  "#/entities/rates",
+  "#/entities/ledger",
+  "#/entities/recharges"
+ ],
+ "accountant": [
+  "#/entities/rates",
+  "#/entities/ledger",
+  "#/entities/recharges"
+ ]
+}

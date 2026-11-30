@@ -1,0 +1,41 @@
+{
+ "hr": [
+  "#/warnings"
+ ],
+ "gm": [
+  "#/warnings"
+ ],
+ "manager": [
+  "#/warnings/person/emp-016"
+ ],
+ "employee": [
+  "#/warnings/person/emp-017"
+ ],
+ "finance_officer": [
+  "#/warnings/person/emp-017"
+ ],
+ "accountant": [
+  "#/warnings/person/emp-017"
+ ],
+ "pro_coordinator": [
+  "#/warnings/person/emp-017"
+ ],
+ "office_admin": [
+  "#/warnings/person/emp-017"
+ ],
+ "compliance_officer": [
+  "#/warnings/person/emp-017"
+ ],
+ "fleet_manager": [
+  "#/warnings/person/emp-017"
+ ],
+ "recruiter": [
+  "#/warnings/person/emp-017"
+ ],
+ "branch_manager": [
+  "#/warnings/person/emp-016"
+ ],
+ "auditor_readonly": [
+  "#/warnings/person/emp-017"
+ ]
+}

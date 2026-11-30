@@ -14,7 +14,8 @@ export function ErpNote() {
   const say = useSay();
   return (
     <Page>
-      <PageHead title={say("e.title")} />
+      <PageHead title={say("e.title")}
+        state={{ word: say("e.state") }} />
       <section className={l.card}>
         <p role="status">{say("e.notice")}</p>
         <div className={l.acts}>

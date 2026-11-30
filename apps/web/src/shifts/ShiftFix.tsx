@@ -1,7 +1,9 @@
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { personFor } from "../demo/time-off";
 import b from "../ui/button.module.css";
 import { useShiftsAct } from "./act";
+import { ChangeCard } from "./ChangeUi";
 import { buildView, scopeOf } from "./model";
 import { OpenCard, SwapCard } from "./OpenShifts";
 import { doer, editOps, Ids, rosterAudit } from "./ops";
@@ -15,6 +17,7 @@ import { SuggestList } from "./Suggestions";
  */
 export function ShiftFix(p: { item: "shift-gap" | "shift-warning" |
   "shift-claim" | "shift-swap"; id: string }) {
+  const { t } = useLocale();
   const { data: d, state } = useDemo();
   const v = buildView(d, state.shifts);
   const scope = scopeOf(d, state);
@@ -23,7 +26,7 @@ export function ShiftFix(p: { item: "shift-gap" | "shift-warning" |
     const g = [...v.gaps, ...v.overs].find((x) => x.id === p.id);
     if (g === undefined) return null;
     if (p.id.startsWith("over:")) return <p className={s.muted}>
-      Move someone to a gap on the coverage page.</p>;
+      {t("swShifts.sfMoveGap")}</p>;
     return <SuggestList gap={g} mayAct={scope.canPlan(g.branchId)} />;
   }
   if (p.item === "shift-claim") {
@@ -32,6 +35,9 @@ export function ShiftFix(p: { item: "shift-gap" | "shift-warning" |
       : <ul className={s.list}><OpenCard o={o} scope={scope} /></ul>;
   }
   if (p.item === "shift-swap") {
+    const ch = v.changes.find((x) => x.id === p.id);
+    if (ch !== undefined) return <ul className={s.list}>
+      <ChangeCard c={ch} scope={scope} /></ul>;
     const w = v.swaps.find((x) => x.id === p.id);
     return w === undefined ? null
       : <ul className={s.list}><SwapCard w={w} scope={scope} /></ul>;
@@ -54,10 +60,9 @@ export function ShiftFix(p: { item: "shift-gap" | "shift-warning" |
     <div className={s.row}>
       {mayAct ? (
         <button type="button" className={`${b.btn} ${b.primary}`}
-          onClick={off}>Take {person.name} off {d.shifts.lib.dayWord(date)}
-        </button>
-      ) : <p className={s.muted}>The branch manager or HR changes the
-        roster.</p>}
+          onClick={off}>{t("swShifts.sfTake", { name: person.name,
+          day: d.shifts.lib.dayWord(date) })}</button>
+      ) : <p className={s.muted}>{t("swShifts.sfNoAccess")}</p>}
     </div>
   );
 }

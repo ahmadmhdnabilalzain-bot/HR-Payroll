@@ -5,7 +5,7 @@ import { DownloadPdf } from "../pdf";
 import p from "../pay/pay.module.css";
 import { Status, type Tone } from "../pay/parts";
 import { Outside } from "../shell/Outside";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import t from "../ui/templates/templates.module.css";
 import { ownDoc } from "./access";
 import { DocLines } from "./Lines";
@@ -38,7 +38,14 @@ export function MyDocView(q: ViewProps) {
   return (
     <div className={t.page}>
       <PageHead title={tr("exitdoc.myTitle")}
-        lede={doc === null ? tr("exitdoc.myNone") : tr("exitdoc.myLede")} />
+        lede={doc === null ? undefined : tr("exitdoc.myLede")}
+        state={{ word: st === "signed" ? tr("exitdoc.docSigned")
+          : st === "refused" ? tr("exitdoc.docRefused")
+            : st === "waiting" ? tr("exitdoc.docWaiting")
+              : tr("exitdoc.notIssued"),
+        tone: st === "signed" ? "success" : st === "refused" ? "danger"
+          : "neutral" }} />
+      {doc === null && <Empty title={tr("exitdoc.myNone")} />}
       {doc !== null && (
         <div className={p.stack}>
           <p><Status tone={TONE[st]}>{st === "signed"
@@ -52,7 +59,7 @@ export function MyDocView(q: ViewProps) {
           <p className={p.note}>{tr("exitdoc.myHonest")}</p>
           <SignBox doc={doc} name={name} own />
           <div>
-            <DownloadPdf label="Download PDF" menu={false}
+            <DownloadPdf label={tr("swMisc.exitDownloadPdf")} menu={false}
               doc={() => settlementDocPdf(data, doc)} />
           </div>
         </div>)}

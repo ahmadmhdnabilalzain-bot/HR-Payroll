@@ -1,5 +1,6 @@
 import type { ChatMessage } from "../demo/data/messages-types";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Icon } from "../ui/Icon";
 import { useToast } from "../ui/Toast";
@@ -14,6 +15,7 @@ import m from "./messages.module.css";
  */
 export function Announcement(p: { msg: ChatMessage;
   mask(t: string): string }) {
+  const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const me = meOf(data, state);
@@ -28,14 +30,18 @@ export function Announcement(p: { msg: ChatMessage;
   const poster = state.role === "hr" || state.role === "gm";
   return (
     <article className={m.announce} data-pinned={x.pinned}
-      aria-label={`Announcement from ${from.name.en}`}>
+      aria-label={t("swRecon.msgAnnouncementFrom",
+        { name: from.name.en })}>
       <header className={m.announceHead}>
         <span className={m.from}>{from.name.en}</span>
         <span className={m.muted}>{from.role.en}</span>
         {x.pinned && (
-          <span className={m.chip}><Icon name="pin" size={14} />Pinned</span>
+          <span className={m.chip}><Icon name="pin" size={14} />
+            {t("swRecon.msgPinned")}</span>
         )}
-        <span className={m.chip}>To: {x.audience?.label ?? "Everyone"}</span>
+        <span className={m.chip}>{t("swRecon.msgTo", {
+          audience: x.audience === null || x.audience.kind === "all"
+            ? t("swRecon.msgEveryone") : x.audience.label })}</span>
       </header>
       <p className={m.text}>{p.mask(x.text)}</p>
       {x.files.length > 0 && <Files files={x.files} mask={p.mask} />}
@@ -54,27 +60,27 @@ export function Announcement(p: { msg: ChatMessage;
               <span className={m.optionCount}>{o.votes}</span>
             </button>
           ))}
-          <p className={m.muted}>{votes === 1 ? "1 vote"
-            : `${String(votes)} votes`}. Votes show as counts only.</p>
+          <p className={m.muted}>
+            {t("swRecon.msgVotes", { count: votes })}</p>
         </fieldset>
       )}
       <footer className={m.announceFoot}>
         <time dateTime={x.at}>{`${data.messages.dayText(x.at)}, ` +
           timeOf(x.at)}</time>
         {(mine || poster) && (
-          <span>{`Seen by ${String(seen.seen)} of ${String(seen.of)}` +
-            ` · ${String(acks.length)} acknowledged`}</span>
+          <span>{t("swRecon.msgSeenAcked", { seen: seen.seen,
+            of: seen.of, acked: acks.length })}</span>
         )}
         {!mine && (acked ? (
           <span className={m.acked}><Icon name="check" size={14} />
-            Acknowledged</span>
+            {t("swRecon.msgAcknowledged")}</span>
         ) : (
           <button type="button" className={`${b.btn} ${b.secondary}
             ${m.ack}`} onClick={() => {
             dispatch({ type: "chat-ack", by: me, messageId: x.id,
               at: data.messages.now });
-            toast.show("Acknowledged. HR can see that you have read it.");
-          }}>Acknowledge</button>
+            toast.show(t("swRecon.msgAckToast"));
+          }}>{t("swRecon.msgAcknowledge")}</button>
         ))}
       </footer>
     </article>

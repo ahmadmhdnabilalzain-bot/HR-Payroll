@@ -191,4 +191,9 @@ export const people: ArOf<typeof en> = {
   wsNoHistory: "لا يظهر السجل بالقيم لهذا الدور.",
   wsNoChanges: "لم يتغير شيء في هذا الملف بعد.",
   wsNotRecorded: "لم يُسجَّل أحد",
+  wsOpenShort: "افتح",
+  wsCount: "عدد الموظفين: {count}",
+  wsHistoryHint: "يفتح سجل هذا الملف.",
+  slipHeld: "محجوزة",
+  slipIssued: "صادرة",
 };

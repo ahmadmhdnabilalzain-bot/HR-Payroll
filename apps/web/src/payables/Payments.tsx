@@ -2,6 +2,7 @@ import { useState } from "react";
 import { maskIbanTail } from "../demo/data/governance";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
+import { Empty } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { AmountInput, Amt, crumb, Page, Status, Tabs } from "./Bits";
 import { maySign, mayWork } from "./access";
@@ -29,6 +30,7 @@ export function BatchList(p: { pay: Pay; pre?: string }) {
   const { say, w, rec } = pay;
   const toast = useToast();
   const work = mayWork(pay.seat);
+  const asking = w.batches.filter((x) => x.state === "waiting").length;
   const booked = w.bills.filter((x) => x.state === "booked");
   const ready = booked.filter((x) => holdOf(w, x.id) === null);
   const held = booked.filter((x) => holdOf(w, x.id) !== null &&
@@ -44,14 +46,15 @@ export function BatchList(p: { pay: Pay; pre?: string }) {
     navigate("payables", "payments", id);
   };
   return (
-    <Page title={say("pay.title")}>
+    <Page title={say("pay.title")} lede={say("pay.intro")}
+      state={asking > 0
+        ? { word: say("ps.waiting", { n: asking }), tone: "warning" }
+        : { word: say("ps.upToDate"), tone: "success" }}>
       <Tabs at="payments" say={say} />
-      <p className={s.muted}>{say("pay.intro")}</p>
       {work && (
         <>
           <h2 className={s.h2}>{say("pay.ready")}</h2>
-          {ready.length === 0 && <p className={s.muted}>{say("pay.noneReady")}
-          </p>}
+          {ready.length === 0 && <Empty compact title={say("pay.noneReady")} />}
           <ul className={s.rows}>
             {ready.map((x) => (
               <li key={x.id} className={s.pick}>
@@ -138,7 +141,12 @@ export function BatchPage(p: { pay: Pay; id: string }) {
     toast.show(say("stm.added"));
   };
   return (
-    <Page title={say("pay.heading", { ref: batch.ref })}>
+    <Page title={say("pay.heading", { ref: batch.ref })}
+      state={{ word: say(WORD[batch.state]),
+        tone: batch.state === "waiting" || batch.state === "declined"
+          ? "warning" : batch.state === "paid" ? "success" : "neutral" }}
+      crumbs={[{ label: say("pay.title"),
+        href: hrefOf("payables", "payments") }]}>
       <Tabs at="payments" say={say} />
       {crumb(pay, "pay.back", ["payments"])}
       <div className={s.actions}>

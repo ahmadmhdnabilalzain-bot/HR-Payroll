@@ -1,6 +1,4 @@
 import { useDemo } from "../../demo/state";
-import { formatMoney } from "../../i18n/format";
-import { useLocale } from "../../i18n/LocaleProvider";
 import { Money } from "../../ui/Money";
 import { ReportPage } from "../../ui/templates";
 import { fils } from "@payroll/engine";
@@ -9,7 +7,6 @@ import { M } from "./words";
 /** T06: unused annual leave priced like an encashment. */
 export function Liability() {
   const { data } = useDemo();
-  const { lang } = useLocale();
   const W = M.liability;
   const rows = data.files.leave.liability();
   const total = fils(rows.reduce((n, r) => n + r.liability, 0n));
@@ -21,7 +18,7 @@ export function Liability() {
         { label: W.days, end: true }, { label: W.rate, end: true },
         { label: W.owed, end: true }]}
       rows={rows.map((r) => [r.name, r.title, String(r.days),
-        formatMoney(r.rate, lang), formatMoney(r.liability, lang)])}
+        { fils: r.rate }, { fils: r.liability }])}
       bars={rows.map((r) => most === 0n ? 0
         : Number(r.liability * 1000n / most))}
       note={data.files.leave.liabilityNote} csvName={W.csv} />

@@ -41,7 +41,7 @@ function Seed(p: { role: Role; hide: boolean; children(token: string,
       sharedOn: data.expiry.asOf, note: "", deadline: "2026-11-03",
       urgency: "high", requestType: "Residence visa renewal" } });
     dispatch({ type: "pro-quote", quote: { caseId: "pc-1",
-      kind: "quotation", fees: { government: fils(123456n),
+      kind: "quotation", days: 5, fees: { government: fils(123456n),
         service: fils(0n), typing: fils(0n) }, total: fils(123456n),
       description: "Fees of AED 450.00 for typing", validUntil: "2026-11-26",
       fileName: "q.pdf", fileSize: "1 kB", who: "PRO",

@@ -6,6 +6,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { seatOfState, mayView, type Seat } from "./access";
 import type { PayablesAction } from "./state";
 import { useWords, type Say } from "./words";
+import { chequeRefs } from "../pro/money";
 import { reconcile, world } from "./world";
 
 /** Everything a Payables screen reads, in one place. */
@@ -16,7 +17,8 @@ export function usePay() {
   const me = meOf(data, state);
   const seat: Seat = seatOfState(state);
   const w = useMemo(() => world(state.payables), [state.payables]);
-  const rec = useMemo(() => reconcile(w), [w]);
+  const rec = useMemo(() => reconcile(w, chequeRefs(state)),
+    [w, state.proPayments, state.proHandoffs]);
   const today = data.payCalendar().asOf;
   return {
     data, state, dispatch, lang, say, me, seat, w, rec, today,

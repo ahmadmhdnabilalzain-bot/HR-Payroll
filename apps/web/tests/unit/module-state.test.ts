@@ -14,11 +14,15 @@ const REVIEWED: Record<string, string> = {
   "src/absence/load.ts": "loader cache",
   "src/demo/live-explain-load.ts": "loader cache",
   "src/pay/load.ts": "loader cache",
+  "src/payrun/serverResult.ts": "memo of a pure computation on fixed " +
+    "sample records",
   "src/pay/more/load.ts": "loader cache",
   "src/pay/elements/load.ts": "loader cache",
   "src/pay/sandbox/load.ts": "loader cache",
   "src/pay/variable/load.ts": "loader cache",
   "src/payfx/load.ts": "loader cache",
+  "src/purchase/ports.ts": "the stock port the stock module hands over " +
+    "at load; a wiring seam, never the story's data",
   "src/people/referrals/load.ts": "loader cache",
   "src/reports/cost/load.ts": "loader cache",
   "src/reports/inspection/load.ts": "loader cache",
@@ -33,6 +37,9 @@ const REVIEWED: Record<string, string> = {
   "src/setup/rules/data.ts": "built once from the rule packs",
   "src/setup/structure/useStructure.ts": "loader cache",
   "src/desk/pages.ts": "list of pages, built once",
+  "src/budgets/missing.ts": "the report page's list of lines over the " +
+    "threshold, tied to the budgets and rule it came from; reasons are " +
+    "read fresh from the state",
   "src/desk/bonus/basic.ts": "basic pay from the demo company, read only",
   "src/kernel/registry.ts": "the module registry, built once",
   "src/kernel/ui.ts": "the module screens, built once",
@@ -50,7 +57,10 @@ const REVIEWED: Record<string, string> = {
   // Display only: motion, scroll, focus and one-shot hints.
   "src/ui/Rolling.tsx": "motion counter",
   "src/ui/routeMotion.ts": "motion counter",
+  "src/ui/maskWidth.ts": "a figure's last shown width, for its mask",
+  "src/shell/openedBy.ts": "whether the last press was a key",
   "src/ui/templates/listMotion.ts": "motion hand-over between pages",
+  "src/home/today/listExplainLoad.ts": "loader cache",
   "src/home/Approvals.tsx": "a flash timer",
   "src/nav/indexStore.ts": "which index sheet is open, one at a time",
   "src/shell/tabs/dirty.ts": "the unsaved-entry flag and its listeners",
@@ -71,8 +81,12 @@ const REVIEWED: Record<string, string> = {
   "src/pdf/engine/arabic/fonts.ts": "font cache, loaded once",
   "src/pdf/engine/arabic/registry.ts": "font cache, set once",
   "src/pdf/engine/layout.ts": "typesetter for one synchronous build",
+  // The purchase port wiring: set once when purchase loads (or never),
+  // never read from the story; the fallback stands in while unset.
+  "src/stock/ports.ts": "port wiring, set once at module load",
   // A memo keyed by the data and the log it read.
   "src/okr/store.ts": "memo keyed by what it reads",
+  "src/crm/ports.ts": "the sales and stock ports, set once at wiring",
 };
 
 describe("module-level state", () => {

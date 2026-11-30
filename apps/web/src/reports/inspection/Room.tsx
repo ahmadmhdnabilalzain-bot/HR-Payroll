@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
-import { FilterList, PageHead } from "../../ui/templates";
+import { Empty, FilterList, PageHead } from "../../ui/templates";
 import { DownloadPdf } from "../../pdf";
 import { PackBody, packPdf } from "./Pack";
 import { RemediesList } from "./Remedies";
@@ -16,10 +17,11 @@ type View = { page: string; month: string };
 /** The month's evidence as an official PDF (the auditor's copy). */
 function PackDownload(p: { pack: AuditData["packs"][string];
   month: string }) {
+  const { t } = useLocale();
   const live = useLivePack(p.pack, p.month);
   return (
     <div className={s.gate}>
-      <DownloadPdf menu={false} doc={() => packPdf(live)} />
+      <DownloadPdf menu={false} doc={() => packPdf(live, t)} />
     </div>
   );
 }
@@ -30,6 +32,7 @@ function PackDownload(p: { pack: AuditData["packs"][string];
  * is written to the view log under the auditor's name. Read only.
  */
 export function Room() {
+  const { t } = useLocale();
   const d = useAuditData();
   const { state, dispatch } = useDemo();
   const g = state.auditorGrant;
@@ -39,16 +42,22 @@ export function Room() {
   if (g === null || status !== "active") {
     return (
       <div className={s.page}>
-        <PageHead title="Auditor's view" back={{ label: "Inspection pack",
-          href: hrefOf("reports", "inspection") }} />
+        <PageHead title={t("swReports.ipAuditorView")}
+          back={{ label: t("swReports.ipTitle"),
+            href: hrefOf("reports", "inspection") }}
+          state={{ word: g === null ? t("swW2D.rmStNoAccess")
+            : status === "ended" ? t("swW2D.rmStEnded")
+              : status === "expired" ? t("swW2D.rmStExpired")
+                : t("swW2D.rmStNotStarted"), tone: "warning" }} />
         <div className={s.gate}>
-          <p role="status">{g === null ? "No auditor has access."
-            : status === "ended" ? "Access was ended by a person."
-              : status === "expired" ? "Access has expired."
-                : "Access has not started yet."} The auditor sees
-            nothing until access is active.</p>
+          <Empty compact title={g === null ? t("swW2D.rmTNoAuditor")
+            : status === "ended" ? t("swW2D.rmTEnded")
+              : status === "expired" ? t("swW2D.rmTExpired")
+                : t("swW2D.rmTNotStarted")}
+          why={t("swReports.rmSees")} />
           <a className={`${b.btn} ${b.primary} ${s.tap}`}
-            href={hrefOf("setup", "auditor")}>Open auditor access</a>
+            href={hrefOf("setup", "auditor")}>
+            {t("swReports.rmOpenAccess")}</a>
         </div>
       </div>
     );
@@ -63,29 +72,30 @@ export function Room() {
   const at = view ?? null;
   return (
     <div className={s.page}>
-      <PageHead title="Auditor's view"
-        back={{ label: "Inspection pack",
+      <PageHead title={t("swReports.ipAuditorView")}
+        state={{ word: t("swW2D.rmStActive"), tone: "success" }}
+        back={{ label: t("swReports.ipTitle"),
           href: hrefOf("reports", "inspection") }}
-        lede={`${g.name}, ${g.firm}. Read only. Access ends ${
-          d.dateText(g.toIso)}. Every page opened here is written to the ` +
-          "view log under this name."} />
+        lede={t("swReports.rmRoomLede", { name: g.name, firm: g.firm,
+          date: d.dateText(g.toIso) })} />
       {at === null ? (
         <div className={s.gate}>
-          <p>Choose a page to open. Each one is logged.</p>
+          <p>{t("swReports.rmChoose")}</p>
           <ul className={s.choices}>
             {d.pages.map((x, i) => (
               <li key={x.id}>
                 <button type="button" className={`${b.btn} ${
                   i === 0 ? b.primary : b.secondary} ${s.tap}`}
                 onClick={() => open(x.id, d.months.at(-1)!.key)}>
-                  Open {x.label.toLowerCase()}</button>
+                  {t("swReports.rmOpenPage",
+                    { page: x.label.toLowerCase() })}</button>
               </li>
             ))}
           </ul>
         </div>
       ) : (
         <>
-          <ul className={s.months} aria-label="Pages">
+          <ul className={s.months} aria-label={t("swReports.rmPages")}>
             {d.pages.map((x) => (
               <li key={x.id}>
                 <button type="button" className={`${s.month} ${s.tap}`}
@@ -96,7 +106,7 @@ export function Room() {
           </ul>
           {at.page === "pack" && (
             <>
-              <ul className={s.months} aria-label="Month">
+              <ul className={s.months} aria-label={t("swReports.shMonth")}>
                 {d.months.map((m) => (
                   <li key={m.key}>
                     <button type="button" className={`${s.month} ${s.tap}`}
@@ -111,20 +121,26 @@ export function Room() {
           )}
           {at.page === "errors" && <RemediesList d={d} />}
           {at.page === "trail" && (
-            <FilterList title="Audit trail"
-              lede="Every action, oldest first, with its fingerprint."
+            <FilterList title={t("swReports.shAuditTrail")}
+              lede={t("swReports.rmTrailLede")}
               rows={d.trail} rowKey={(r) => r.id}
-              pdf={(shown) => ({ kind: "list", title: "Audit trail",
-                subtitle: `Read only. Opened by ${g.name}, ${g.firm}.`,
+              pdf={(shown) => ({ kind: "list",
+                title: t("swReports.shAuditTrail"),
+                subtitle: t("swReports.rmTrailPdfSub",
+                  { name: g.name, firm: g.firm }),
                 landscape: true, sections: [{ table: {
-                  columns: ["What happened", "Who", "When"],
+                  columns: [t("swReports.shWhatHappened"),
+                    t("swReports.shWho"), t("swReports.shWhen")],
                   rows: shown.map((r) => [r.summary, r.who, r.when]),
                   align: ["start", "start", "end"] } }] })}
               searchText={(r) => `${r.who} ${r.action} ${r.summary}`}
-              columns={[{ key: "w", label: "What happened", render: (r) =>
-                r.summary }, { key: "u", label: "Who", render: (r) => r.who },
-              { key: "t", label: "When", end: true, render: (r) => r.when }]}
-              empty="No entries." />
+              columns={[{ key: "w", label: t("swReports.shWhatHappened"),
+                render: (r) => r.summary },
+              { key: "u", label: t("swReports.shWho"),
+                render: (r) => r.who },
+              { key: "t", label: t("swReports.shWhen"), end: true,
+                render: (r) => r.when }]}
+              empty={t("swReports.rmNoEntries")} />
           )}
         </>
       )}

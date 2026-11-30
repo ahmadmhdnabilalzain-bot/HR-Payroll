@@ -9,7 +9,7 @@ import type { WarnCase } from "./state";
 import s from "./warnings.module.css";
 
 /** A labelled text area with a button: the shape of every written step. */
-function Written(p: { id: string; label: string; button: string;
+export function Written(p: { id: string; label: string; button: string;
   primary?: boolean; onSend: (text: string) => void }) {
   const [text, setText] = useState("");
   return (

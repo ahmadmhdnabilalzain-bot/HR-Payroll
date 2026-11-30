@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { useState } from "react";
 import { hrefOf } from "../../demo/route";
 import b from "../../ui/button.module.css";
@@ -23,11 +24,13 @@ export function Trees(p: { rest: string[] }) {
 }
 
 function List() {
+  const { t } = useLocale();
   return (
-    <Page id="trees" title="Which one do I need?"
-      lede="Answer a few plain questions. The page names the leave or
-        letter that fits and shows the company's own rule for it.">
-      <ul className={s.list} aria-label="Questions">
+    <Page id="trees" title={t("swDesk.treesTitle")}
+      state={{ word: t("swW2F.treesQuestionsN",
+        { count: String(TREES.length) }) }}
+      lede={t("swDesk.treesLede")}>
+      <ul className={s.list} aria-label={t("swDesk.treesQuestions")}>
         {TREES.map((t) => (
           <li key={t.id}>
             <RowLink href={hrefOf("desk", "trees", t.id)}
@@ -38,14 +41,13 @@ function List() {
             </RowLink>
           </li>))}
       </ul>
-      <Basis>The questions are the company's. The answers are read from
-        its own leave rules and letter catalogue; nothing here is advice
-        on any law.</Basis>
+      <Basis>{t("swDesk.treesBasis")}</Basis>
     </Page>
   );
 }
 
 function Run(p: { id: string }) {
+  const { t } = useLocale();
   const c = useDeskLite();
   const tree = treeById(p.id)!;
   const [picks, setPicks] = useState<number[]>([]);
@@ -53,10 +55,12 @@ function Run(p: { id: string }) {
   const done = trail(tree, picks);
   return (
     <Page id="trees-run" title={tree.title} lede={tree.lede}
-      back={{ label: "Which one do I need?",
+      state={{ word: step.kind === "ask" ? t("swW2F.treesAsking")
+        : t("swW2F.treesAnswered") }}
+      back={{ label: t("swDesk.treesTitle"),
         href: hrefOf("desk", "trees") }}>
       {done.length > 0 && (
-        <ol className={s.choices} aria-label="Your answers">
+        <ol className={s.choices} aria-label={t("swDesk.treesAnswers")}>
           {done.map((x, i) => (
             <li key={`${x.ask}-${String(i)}`} className={s.meta}>
               {x.ask} {x.answer}</li>))}
@@ -78,9 +82,11 @@ function Run(p: { id: string }) {
       {picks.length > 0 && (
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={() => setPicks(picks.slice(0, -1))}>Back</button>
+            onClick={() => setPicks(picks.slice(0, -1))}>
+            {t("swDesk.treesBack")}</button>
           <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={() => setPicks([])}>Start again</button>
+            onClick={() => setPicks([])}>
+            {t("swDesk.treesAgain")}</button>
         </div>)}
     </Page>
   );
@@ -88,12 +94,14 @@ function Run(p: { id: string }) {
 
 function End(p: { c: ReturnType<typeof useDeskLite>;
   end: Parameters<typeof answerOf>[1] }) {
+  const { t } = useLocale();
   const a = answerOf(p.c, p.end);
   return (
-    <section className={s.card} aria-label="Answer">
+    <section className={s.card} aria-label={t("swDesk.treesAnswer")}>
       <h2 className={s.cardTitle}>{a.title}</h2>
       {a.lines.map((l) => <p key={l} className={s.meta}>{l}</p>)}
-      <p className={s.meta}>Source: {a.source}</p>
+      <p className={s.meta}>{t("swDesk.treesSource",
+        { source: a.source })}</p>
       {a.link !== null && (
         <div className={s.actions}>
           <a className={`${b.btn} ${b.primary}`} href={a.link.href}>

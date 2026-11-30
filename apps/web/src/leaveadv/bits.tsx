@@ -1,3 +1,4 @@
+import { PageHead } from "../ui/templates";
 import { fils } from "@payroll/engine";
 import type { ReactNode } from "react";
 import { useDemo } from "../demo/state";
@@ -41,7 +42,7 @@ export function AmountInput(p: { label: string; value: string;
 export function Page(p: { title: string; children: ReactNode }) {
   return (
     <div className={s.wrap}>
-      <h1 className={s.h1}>{p.title}</h1>
+      <PageHead title={p.title} />
       {p.children}
     </div>
   );

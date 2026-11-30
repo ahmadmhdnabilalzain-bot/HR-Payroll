@@ -17,7 +17,7 @@ const W = M.record;
 /** T03: HR records leave for someone, as a request to their manager. */
 export function LeaveFor() {
   const { data, state, dispatch } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const toast = useToast();
   const names = useNames();
   const [open, setOpen] = useState(false);
@@ -33,7 +33,8 @@ export function LeaveFor() {
     <>
       <FilterList title={W.title} lede={`${W.lede}`} rows={rows}
         rowKey={(r) => r.id} searchText={(r) => names.name(r.employeeId)}
-        segments={[{ id: "all", label: "All", match: () => true }]}
+        segments={[{ id: "all", label: t("swShifts.tmAll"),
+          match: () => true }]}
         columns={[
           { key: "p", label: W.person, render: (r) => (
             <span className={f.stack}><span>{names.name(r.employeeId)}</span>

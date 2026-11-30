@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { useLocale } from "../../i18n/LocaleProvider";
 import {
   ALUMNI_CONSENT,
   SURVEY_GROUP_OF_DEPT,
@@ -33,6 +34,7 @@ const newToken = (): string => {
  */
 export function SurveyPage() {
   const i = useIntel();
+  const { t } = useLocale();
   const may = canSurvey(i.viewer) || i.viewer.role === "gm";
   if (!i.is.settings.flags["exit.survey"] || !may) return <NotAvailable />;
   const min = i.is.settings.minGroup;
@@ -43,31 +45,36 @@ export function SurveyPage() {
   const leavers = i.d.moves.leavers();
   return (
     <section className={s.page} aria-labelledby="sv-h">
-      <PageHead id="sv-h" title="Exit follow-up survey"
-        lede={"Thirty days after the last day, with the leaver's consent " +
-          "given at exit. HR sees groups, never a single answer."}
-        back={{ label: "Joining and leaving",
+      <PageHead id="sv-h" title={t("swIntelPeople.surveyTitle")}
+        state={{ word: t("swW2A.surveyStateAnswers", { count: all }) }}
+        lede={t("swIntelPeople.surveyLede")}
+        back={{ label: t("swIntelPeople.knowBackMoves"),
           href: "#/people/moves/leavers" }} />
-      <Strip items={[["Answers so far", all],
-        ["Consents given", Object.values(i.is.surveyConsent)
-          .filter((c) => c.yes).length],
-        ["Surveys waiting", i.is.surveyLinks.filter((l) => !l.used).length]]}
+      <Strip items={[[t("swIntelPeople.surveyStatSoFar"), all],
+        [t("swIntelPeople.surveyStatConsents"),
+          Object.values(i.is.surveyConsent).filter((c) => c.yes).length],
+        [t("swIntelPeople.surveyStatWaiting"),
+          i.is.surveyLinks.filter((l) => !l.used).length]]}
       />
       <div className={s.section}>
-        <h2 className={s.h2}>Why people left</h2>
-        {all < min ? <p className={s.muted}>Fewer than {min} answers: not
-          shown.</p> : overall.map(({ r, n }) => (
-          <Bar key={r.id} label={r.label} value={n} of={all}
-            text={`${n} of ${all}`} />))}
+        <h2 className={s.h2}>{t("swIntelPeople.surveyWhyHead")}</h2>
+        {all < min ? <p className={s.muted}>
+          {t("swIntelPeople.pulseFewer", { min })}</p>
+          : overall.map(({ r, n }) => (
+            <Bar key={r.id} label={r.label} value={n} of={all}
+              text={t("swIntelPeople.surveyNOfAll", { n, all })} />))}
       </div>
       <div className={s.section}>
-        <h2 className={s.h2}>By group</h2>
+        <h2 className={s.h2}>{t("swIntelPeople.surveyByGroup")}</h2>
         <div className={s.tableWrap}>
           <table className={s.table}>
-            <caption className="visually-hidden">Answers by group</caption>
-            <thead><tr><th scope="col">Group</th>
-              <th scope="col">Answers</th>
-              <th scope="col">Most common reason</th></tr></thead>
+            <caption className="visually-hidden">
+              {t("swIntelPeople.surveyGroupCaption")}</caption>
+            <thead><tr>
+              <th scope="col">{t("swIntelPeople.surveyColGroup")}</th>
+              <th scope="col">{t("swIntelPeople.surveyStatAnswers")}</th>
+              <th scope="col">{t("swIntelPeople.surveyColReason")}</th>
+            </tr></thead>
             <tbody>
               {groups.map((g) => {
                 const top = g.counts === null ? undefined : Object.entries(
@@ -75,9 +82,10 @@ export function SurveyPage() {
                 return (
                   <tr key={g.group}>
                     <td>{g.group}</td>
-                    <td>{g.hidden ? "Not shown" : g.n}</td>
-                    <td>{g.hidden ? (g.why === "small" ? `Fewer than ${min}`
-                      : "Held back so a small group cannot be worked out")
+                    <td>{g.hidden ? t("swIntelPeople.esgNotShown") : g.n}</td>
+                    <td>{g.hidden ? (g.why === "small"
+                      ? t("swIntelPeople.surveyFewerShort", { min })
+                      : t("swIntelPeople.surveyHeldBack"))
                       : top === undefined ? "" : reasonWord(top[0])}</td>
                   </tr>);
               })}
@@ -86,13 +94,13 @@ export function SurveyPage() {
         </div>
       </div>
       <div className={s.section}>
-        <h2 className={s.h2}>Consent at exit</h2>
-        <p className={s.muted}>Asked of each leaver on or before the last
-          day. The wording is the leaver's to read.</p>
-        {leavers.length === 0 ? <p className={s.muted}>Nobody is leaving.
-        </p> : leavers.map((l) => <Consent key={l.employeeId} i={i}
+        <h2 className={s.h2}>{t("swIntelPeople.surveyConsentHead")}</h2>
+        <p className={s.muted}>{t("swIntelPeople.surveyConsentLede")}</p>
+        {leavers.length === 0 ? <p className={s.muted}>
+          {t("swIntelPeople.surveyNobody")}</p> : leavers.map((l) => (
+          <Consent key={l.employeeId} i={i}
           l={{ id: l.employeeId, name: l.personName,
-            lastDay: l.lastWorkingDay.iso }} />)}
+            lastDay: l.lastWorkingDay.iso }} />))}
       </div>
     </section>
   );
@@ -101,6 +109,7 @@ export function SurveyPage() {
 function Consent(p: { i: Intel;
   l: { id: string; name: string; lastDay: string } }) {
   const { i, l } = p;
+  const { t } = useLocale();
   const done = i.is.surveyConsent[l.id];
   const link = i.is.surveyLinks.find((x) => x.employeeId === l.id);
   const [survey, setSurvey] = useState(false);
@@ -113,18 +122,23 @@ function Consent(p: { i: Intel;
       <div className={s.card}>
         <div className={s.cardHead}>
           <h3 className={s.cardTitle}>{l.name}</h3>
-          <span className={s.muted}>Recorded {dayText(done.on)}</span>
+          <span className={s.muted}>{t("swIntelPeople.surveyRecorded",
+            { date: dayText(done.on) })}</span>
         </div>
-        <p className={s.body}>Survey: {done.yes ? "agreed" : "declined"}.
-          {" "}Alumni list: {al === undefined || al.consent === null
-            ? "declined or not asked" : "agreed"}.</p>
+        <p className={s.body}>{t("swIntelPeople.surveyConsentLine", {
+          survey: done.yes ? t("swIntelPeople.surveyAgreed")
+            : t("swIntelPeople.surveyDeclined"),
+          alumni: al === undefined || al.consent === null
+            ? t("swIntelPeople.surveyDeclinedOrNot")
+            : t("swIntelPeople.surveyAgreed") })}</p>
         {link !== undefined && !link.used && (
-          <p className={s.muted}>Survey link due {dayText(link.dueOn)}.
+          <p className={s.muted}>{t("swIntelPeople.surveyLinkDue",
+            { date: dayText(link.dueOn) })}
             {" "}<a className={s.link}
-              href={ihref("answer", link.token)}>Open the leaver's page
-              (demo)</a></p>)}
+              href={ihref("answer", link.token)}>
+              {t("swIntelPeople.surveyOpenPage")}</a></p>)}
         {link !== undefined && link.used && <p className={s.muted}>
-          Answered. The answer carries no name.</p>}
+          {t("swIntelPeople.surveyAnswered")}</p>}
       </div>);
   }
   return (
@@ -154,11 +168,12 @@ function Consent(p: { i: Intel;
           !st.flags.alumni}
           onChange={(e) => setAlumni(e.target.checked)} />
         <span>{st.alumniConsentLine}{st.flags.alumni ? "" :
-          " (the alumni list is off)"}</span></label>
+          ` ${t("swIntelPeople.surveyAlumniOff")}`}</span></label>
       <div className={s.row}>
         <button type="submit" className={`${b.btn} ${b.secondary}`}>
-          Record the leaver's answers</button>
-        <span className={s.muted}>Leave both unticked to record a no.</span>
+          {t("swIntelPeople.surveyRecordAnswers")}</button>
+        <span className={s.muted}>{t("swIntelPeople.surveyUntickedNo")}
+        </span>
       </div>
     </form>
   );
@@ -171,21 +186,23 @@ function Consent(p: { i: Intel;
  */
 export function AnswerPage(p: { token: string }) {
   const i = useIntel();
+  const { t } = useLocale();
   const link = i.is.surveyLinks.find((l) => l.token === p.token);
   const [value, setValue] = useState("");
   const [done, setDone] = useState(false);
   const frame = (children: ReactNode) => (
     <OutsideFrame company={i.d.companyName.en}
-      sub="A short survey for people who have left">{children}</OutsideFrame>);
+      sub={t("swIntelPeople.surveyShortSub")}>{children}</OutsideFrame>);
   if (done) {
-    return frame(<Notice strong title="Thank you">Your answer has been
-      counted with others. It is not shown with your name.</Notice>);
+    return frame(<Notice strong title={t("swIntelPeople.surveyThanksTitle")}>
+      {t("swIntelPeople.surveyThanksBody")}</Notice>);
   }
   if (link === undefined || link.used) {
-    return frame(<Notice strong title="This link is used or not valid">
-      There is nothing more to do here.</Notice>);
+    return frame(<Notice strong title={t("swIntelPeople.surveyUsedTitle")}>
+      {t("swIntelPeople.surveyUsedBody")}</Notice>);
   }
   const dept = i.d.people.person(link.employeeId)?.departmentId ?? "";
+  // i18n-ok: group key of the data
   const group = SURVEY_GROUP_OF_DEPT[dept] ?? "Support functions";
   return frame(
     <form className={s.form} onSubmit={(e) => {
@@ -195,19 +212,19 @@ export function AnswerPage(p: { token: string }) {
       setDone(true);
     }}>
       <fieldset className={s.card}>
-        <legend className={s.cardTitle}>What was the main reason you left?
-        </legend>
+        <legend className={s.cardTitle}>
+          {t("swIntelPeople.surveyMainReason")}</legend>
         {SURVEY_REASONS.map((r) => (
           <label key={r.id} className={s.check}>
             <input type="radio" name="reason" value={r.id}
               checked={value === r.id} onChange={() => setValue(r.id)} />
             <span>{r.label}</span></label>))}
       </fieldset>
-      <p className={s.muted}>Your answer is counted with others. You can
-        close this page at any time and nothing is sent.</p>
+      <p className={s.muted}>{t("swIntelPeople.surveyAnswerNote")}</p>
       <div className={s.row}>
         <button type="submit" className={`${b.btn} ${b.primary}`}
-          disabled={value === ""}>Send my answer</button>
+          disabled={value === ""}>
+          {t("swIntelPeople.surveySendAnswer")}</button>
       </div>
     </form>);
 }

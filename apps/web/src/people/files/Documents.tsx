@@ -1,3 +1,5 @@
+import { useLocale } from "../../i18n/LocaleProvider";
+import { stripPhoto } from "../../photo-privacy/strip";
 import { useState } from "react";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
@@ -107,8 +109,11 @@ function Upload(p: { open: boolean; employeeId: string | null;
         </select>
       </Field>
       <Field label={D.choose} help={data.files.files.note}>
-        <input type="file" onChange={(e) =>
-          setFile(e.target.files?.[0] ?? null)} />
+        <input type="file" onChange={(e) => {
+          const f = e.target.files?.[0];
+          if (f === undefined) setFile(null);
+          else void stripPhoto(f).then(setFile);
+        }} />
       </Field>
       <Field label={D.note} help={D.noteHelp}>
         <input value={note} onChange={(e) => setNote(e.target.value)} />
@@ -118,6 +123,7 @@ function Upload(p: { open: boolean; employeeId: string | null;
 }
 
 function PersonFiles(p: { employeeId: string; groups: DocGroup[] }) {
+  const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const names = useNames();
   const toast = useToast();
@@ -146,7 +152,8 @@ function PersonFiles(p: { employeeId: string; groups: DocGroup[] }) {
                 <h2 className={f.title}>{g.docType}</h2>
                 {kindOfType(g.docType) !== null && (
                   <OpenHeld employeeId={p.employeeId}
-                    kind={kindOfType(g.docType)!}>Open the paper</OpenHeld>)}
+                    kind={kindOfType(g.docType)!}>
+                    {t("swPeopleRest.expRecOpenPaper")}</OpenHeld>)}
                 {g.numberMasked !== null && (
                   <KeyValues items={[
                     { label: D.number, value: g.numberMasked },
@@ -158,8 +165,9 @@ function PersonFiles(p: { employeeId: string; groups: DocGroup[] }) {
                     return (
                       <li key={v.version}>
                         <span className={f.stack}>
-                          <span>Version {v.version}, {i === 0 ? D.current
-                            : D.older}</span>
+                          <span>{t("swPeopleRest.filesVersion",
+                            { version: v.version,
+                            which: i === 0 ? D.current : D.older })}</span>
                           <small>{v.fileName}{sizeText(v.bytes) === "" ? ""
                             : `, ${sizeText(v.bytes)}`}. {mine && v.by !== null
                             && v.on !== null ? `${D.by} ${names.by(v.by,

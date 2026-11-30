@@ -119,6 +119,44 @@ export function productionProblems(env: Env): string[] {
     problems.push("PAYROLL_MASTER_KEY is not random (too few distinct " +
       "bytes in production)");
   }
+  problems.push(...productionRoleProblems(env));
+  if (env.RECEIPTS_DIR !== undefined && env.RECEIPTS_DIR !== "" &&
+    !env.RECEIPTS_DIR.startsWith("/")) {
+    problems.push("RECEIPTS_DIR must be an absolute path in production");
+  }
+  return problems;
+}
+
+/** The user name inside a postgres URL, or null (never a value out). */
+function dbUser(url: string | undefined): string | null {
+  if (url === undefined || url === "") return null;
+  try {
+    return decodeURIComponent(new URL(url).username);
+  } catch {
+    return null;
+  }
+}
+
+/** Login names that are a superuser by habit, not the app's roles. */
+const SUPERUSER_STYLE = new Set(["postgres", "root", "admin", "rdsadmin"]);
+
+/**
+ * Production database roles (deploy/init-roles.sql): the runtime login
+ * is not a superuser-style name, and it is not the migration owner's
+ * login (the runtime role owns no table). Names only, never a value.
+ */
+function productionRoleProblems(env: Env): string[] {
+  const problems: string[] = [];
+  const runtime = dbUser(env.DATABASE_URL);
+  if (runtime !== null && SUPERUSER_STYLE.has(runtime)) {
+    problems.push("DATABASE_URL uses a superuser-style account name in " +
+      "production; use the runtime role from deploy/init-roles.sql");
+  }
+  const owner = dbUser(env.MIGRATE_DATABASE_URL);
+  if (runtime !== null && owner !== null && runtime === owner) {
+    problems.push("DATABASE_URL and MIGRATE_DATABASE_URL use the same " +
+      "user in production; the runtime role must not own the tables");
+  }
   return problems;
 }
 

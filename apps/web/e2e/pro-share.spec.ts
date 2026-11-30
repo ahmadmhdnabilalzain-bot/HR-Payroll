@@ -56,6 +56,7 @@ test("hr-shares-pro-quotes-hr-signs-off", async ({ page }) => {
   await page.getByLabel(/^Government fees/).fill("450.00");
   await page.getByLabel(/^Service fee/).fill("200");
   await page.getByLabel("What the fees cover").fill("Renewal and typing");
+  await page.getByLabel("Days the work will take").fill("10");
   await page.getByRole("button", { name: "Use a sample file" }).click();
   await page.getByRole("button", { name: "Send to the bank" }).click();
   await expect(page.getByText("Waiting for the bank")).toBeVisible();
@@ -79,14 +80,15 @@ test("hr-shares-pro-quotes-hr-signs-off", async ({ page }) => {
   await clean(page);
   await fits(page);
 
-  // The PRO carries on; the case closes on the bank's side.
+  // The PRO carries on. Closing waits for Finance, payment and the
+  // invoice (see pro-transaction.spec.ts).
   await page.getByRole("link", { name: "Open as the PRO (demo)" }).click();
   await page.getByRole("button", { name: "Mark In progress" }).click();
   await page.getByRole("button", { name: "Mark Documents returned" })
     .click();
   await page.getByRole("link", { name: "Back to the bank (demo)" }).click();
-  await page.getByRole("button", { name: "Close case" }).click();
-  await expect(page.getByText("Nothing more to do.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Close case" }))
+    .toBeDisabled();
 });
 
 test("the row says who has it, and the list opens the case",

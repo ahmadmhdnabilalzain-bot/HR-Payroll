@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { useState } from "react";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
@@ -22,6 +23,7 @@ export function useMaySeeBands(): boolean {
  * <Money> so Hide amounts masks them. `setup` is the Setup page title.
  */
 export function GradesView(p: { setup?: boolean }) {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const pay = useMaySeeBands();
   const [role, setRole] = useState<string | null>(null);
@@ -98,7 +100,8 @@ export function GradesView(p: { setup?: boolean }) {
         </ul>
       </section>
       <p className={s.links}>
-        <a href={hrefOf("people", "team", "org")}>Organisation chart</a>
+        <a href={hrefOf("people", "team",
+          "org")}>{t("swPeopleRest.gradesOrgChart")}</a>
         <a href={hrefOf("me", "policies")}>{G.role.guidelines}</a>
       </p>
       <RoleSheet jobKey={role} onClose={() => setRole(null)} />

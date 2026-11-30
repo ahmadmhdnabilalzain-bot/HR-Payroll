@@ -1,0 +1,57 @@
+/* Alert rules: what the ledger and insights styles leave out. */
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: start;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.seats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.seat {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-block-size: 44px;
+}
+
+.seat input {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.state {
+  font-weight: 600;
+}
+
+.off {
+  color: var(--color-text-muted);
+}
+
+.rowActs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.sure {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  font-size: var(--text-sm);
+}

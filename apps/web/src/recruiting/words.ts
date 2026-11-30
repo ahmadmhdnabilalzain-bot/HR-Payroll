@@ -1,4 +1,5 @@
 import type { MessageKind } from "../demo/recruiting-state";
+import type { MessageKey, T } from "../i18n/t";
 import { theEmployer } from "../tenant/say";
 
 /**
@@ -12,6 +13,15 @@ import { theEmployer } from "../tenant/say";
 export const notSent = (): string => "Prepared, not sent. The app " +
   `sends nothing outside itself: copy it into ${theEmployer()}'s own ` +
   "mail.";
+
+/** The same note, translated, for the screens. */
+export const notSentText = (t: T): string => t("swRecruiting.wordNotSent",
+  { employer: theEmployer() });
+
+export const MESSAGE_KEY: Record<MessageKind, MessageKey> = {
+  acknowledge: "swRecruiting.msgAcknowledge",
+  invite: "swRecruiting.msgInvite", decline: "swRecruiting.msgDecline",
+  offer: "swRecruiting.msgOffer", hold: "swRecruiting.msgHold" };
 
 export const MESSAGE_WORD: Record<MessageKind, string> = {
   acknowledge: "Application received", invite: "Interview invitation",

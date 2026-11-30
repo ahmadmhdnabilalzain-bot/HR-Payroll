@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { NotOn } from "../../tenant/NotOn";
 import type { TalentId } from "./mirror";
+import { FEATURE, pick } from "./words";
 
 /**
  * Wraps the screen of a talent extra: while its switch is off (the
@@ -9,8 +11,10 @@ import type { TalentId } from "./mirror";
  * your company" page with a heading, never a blank page. Data kept
  * while the switch was on stays in the store and is not shown.
  */
-export function TalentGate(p: { id: TalentId; title: string;
+export function TalentGate(p: { id: TalentId; title?: string;
   children: ReactNode }) {
   const { state } = useDemo();
-  return state.talentOn[p.id] ? <>{p.children}</> : <NotOn title={p.title} />;
+  const { lang } = useLocale();
+  const title = p.title ?? pick(FEATURE[p.id].title, lang);
+  return state.talentOn[p.id] ? <>{p.children}</> : <NotOn title={title} />;
 }

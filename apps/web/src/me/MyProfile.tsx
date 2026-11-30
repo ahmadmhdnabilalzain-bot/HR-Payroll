@@ -55,7 +55,7 @@ export function MyProfile() {
               {t("me.openPayslip")}
             </a>
           </>) },
-        { id: "equipment", label: "My equipment", render: () => (
+        { id: "equipment", label: t("swProMeDocs.meEquipment"), render: () => (
           <Equipment employeeId={me} />) },
         signTab(`bank:${me}`, `privacy:${me}`)]} />
   );

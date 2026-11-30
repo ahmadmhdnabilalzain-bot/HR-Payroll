@@ -1,0 +1,41 @@
+import type { ReactNode } from "react";
+import { useLocale } from "../../i18n/LocaleProvider";
+import { buttonClass } from "../Button";
+import s from "./templates.module.css";
+
+/**
+ * The designed empty state (24cq): a kicker, one sentence of title, one
+ * line of why, and at most one action, on the hairline rule. Every list,
+ * table and section that can have nothing to show uses this, never a
+ * bare "No ... yet" line.
+ *
+ * - `filtered`: rows exist but the search or filter hides them; the one
+ *   action is "Clear all" (`onClear`).
+ * - `compact`: inside a section or a panel, so it takes its own height,
+ *   not the five-row footprint of a full list.
+ */
+export function Empty(p: { title: string; why?: string;
+  /** The kicker over the title; left out, "Nothing here". */
+  kicker?: string; filtered?: boolean; onClear?: () => void;
+  action?: ReactNode; compact?: boolean }) {
+  const { t } = useLocale();
+  const filtered = p.filtered === true;
+  return (
+    <div className={s["emptyState"]} role="status"
+      data-compact={p.compact === true || undefined}>
+      <span className={s["emptyKicker"]}>{p.kicker ?? (filtered
+        ? t("tpl.noResults") : t("tpl.nothingHere"))}</span>
+      <h2 className={s["emptyTitle"]}>{p.title}</h2>
+      {p.why !== undefined && p.why !== "" && <p>{p.why}</p>}
+      {(p.action !== undefined || (filtered && p.onClear !== undefined)) && (
+        <span className={s["emptyActs"]}>
+          {p.action}
+          {filtered && p.onClear !== undefined && (
+            <button type="button" className={buttonClass("secondary")}
+              onClick={p.onClear}>{t("tpl.clearAll")}</button>
+          )}
+        </span>
+      )}
+    </div>
+  );
+}

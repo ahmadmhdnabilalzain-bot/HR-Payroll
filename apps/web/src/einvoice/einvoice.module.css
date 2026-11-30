@@ -1,0 +1,181 @@
+/* E-invoicing readiness: what the ledger css leaves out. */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: var(--text-md);
+}
+
+.tabs a[aria-current="page"] {
+  background: var(--color-surface-secondary);
+  font-weight: 600;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface-secondary);
+}
+
+.tileNum {
+  font-size: var(--text-xl, var(--text-lg));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.wide {
+  min-inline-size: 560px;
+}
+
+.rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) auto;
+  gap: var(--space-4);
+  align-items: start;
+  padding: var(--space-3);
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.rowMain {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.rowSide {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: end;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.chip {
+  display: inline-block;
+  padding-inline: var(--space-2);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  font-size: var(--text-xs);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filters button[aria-pressed="true"] {
+  font-weight: 600;
+  background: var(--color-surface-secondary);
+}
+
+.hash {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+
+.choice {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-block-size: 44px;
+  font-size: var(--text-md);
+}
+
+.choice input {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.fieldset {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.honest {
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-panel);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.result {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.fieldsList {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  font-size: var(--text-sm);
+}
+
+.link {
+  min-block-size: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rowSide {
+    justify-items: start;
+    text-align: start;
+  }
+}

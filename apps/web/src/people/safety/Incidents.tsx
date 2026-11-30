@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import type { IncidentView } from "../../demo/data/safety-types";
 import { useDemo } from "../../demo/state";
 import { logRows } from "../../time/finish/views";
@@ -20,6 +21,7 @@ const SEVERITY_TONE = { low: "quiet", medium: "warn", high: "danger" } as
 
 /** P48, Safety incidents: the log. */
 export function Incidents(p: { rest: string[] }) {
+  const { t } = useLocale();
   const sf = useSafety();
   const { state } = useDemo();
   const rows = logRows(sf.data, state);
@@ -42,7 +44,8 @@ export function Incidents(p: { rest: string[] }) {
           <Stack main={x.title} sub={x.display.when} />) },
         { key: "v", label: W.severity, render: (x) => (
           <Status word={x.severityWord} tone={SEVERITY_TONE[x.severity]} />) },
-        { key: "w", label: "Involved", render: (x) => x.involvedName },
+        { key: "w", label: t("swPeopleRest.safetyInvolved"),
+          render: (x) => x.involvedName },
         { key: "s", label: W.status, render: (x) => (
           <Status word={STATUS_WORD[st(x)]} tone={STATUS_TONE[st(x)]} />) },
       ]}

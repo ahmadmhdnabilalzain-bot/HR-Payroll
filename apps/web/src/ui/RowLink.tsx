@@ -105,7 +105,7 @@ type Base = RowLinkOptions
  * pressable inside) or button. Pass `nested` when the row holds its
  * own buttons: it then renders a `div` with link semantics instead.
  */
-export function RowLink(p: Base & { nested?: boolean }
+export function RowLink(p: Base & { nested?: boolean | undefined }
   & Omit<HTMLAttributes<HTMLElement>, "onClick" | "role">): ReactNode {
   const { href, onActivate, label, current, disabled, nested, children,
     className, ...rest } = p;

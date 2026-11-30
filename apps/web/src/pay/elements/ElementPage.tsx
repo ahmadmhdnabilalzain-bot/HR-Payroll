@@ -1,3 +1,4 @@
+import { Skeleton, SkeletonGroup } from "../../ui/Skeleton";
 import { Suspense, useState } from "react";
 import { dueMonths, fils } from "@payroll/engine";
 import { ExplainLink } from "../../components/explain/Explain";
@@ -88,7 +89,7 @@ export function ElementPage(p: { o: El; id: string }) {
         <dd>{r.ended === null ? o.say("st.active")
           : o.say("st.ended", { month: o.month(r.ended.month) })}</dd>
       </dl>
-      <Suspense fallback={<p className={s.muted}>…</p>}>
+      <Suspense fallback={<SkeletonGroup><Skeleton /></SkeletonGroup>}>
         <NextOf o={o} r={r} />
       </Suspense>
       {o.canEdit && r.ended === null && (

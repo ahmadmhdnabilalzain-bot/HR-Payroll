@@ -138,3 +138,43 @@ describe("auditCatalogs", () => {
     expect(r.unusedAllowances).toHaveLength(1);
   });
 });
+
+describe("hard-coded English in components", () => {
+  it("catches each kind of planted text, and lets controls through",
+    async () => {
+      const { findInSource } = await import(
+        "../../../../scripts/find-hardcoded-english.mjs");
+      const planted = [
+        "export const A = () => <p>Save the file</p>;",
+        "export const B = () => <input aria-label=\"Search people\" />;",
+        "export const C = () => <button title=\"Close it\">x</button>;",
+        "export const D = () => <b>{ok ? \"Done now\" : \"Not yet\"}</b>;",
+        "toast(\"Saved the change\");",
+        "const cols = [{ header: \"Net pay\" }];",
+      ];
+      for (const code of planted) {
+        expect((await findInSource(code)).length, code).toBeGreaterThan(0);
+      }
+      const clean = [
+        "export const A = () => <p>{t(\"x.y\")}</p>;",
+        "export const B = () => <p className=\"card wide\">{12}</p>;",
+        "export const C = () => <p data-testid=\"save-button\">AED</p>;",
+        "export const D = () => <i>MubinFlow</i>;",
+        "export const E = () => <a href=\"#/home\">{n}</a>;",
+        "// i18n-ok: a code\nexport const F = () => <p>Plain words</p>;",
+      ];
+      for (const code of clean) {
+        expect(await findInSource(code), code).toEqual([]);
+      }
+    });
+
+  it("finds none in apps/web/src: a new one cannot be added", async () => {
+    const { scan } = await import(
+      "../../../../scripts/find-hardcoded-english.mjs");
+    const hits = await scan();
+    const shown = hits.slice(0, 20).map((h: { file: string; line: number;
+      text: string }) => `${h.file}:${h.line} ${h.text}`);
+    expect(shown, "move the text into the i18n catalogues (en and ar)")
+      .toEqual([]);
+  }, 120_000);
+});

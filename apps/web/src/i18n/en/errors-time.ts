@@ -48,4 +48,6 @@ export const timeErrors = {
   LOCATION_TOO_FREQUENT: "Location is recorded once an hour only.",
   CATEGORY_NOT_COLLECTED: "The company does not collect categories.",
   LOCATION_NOT_COLLECTED: "The company does not collect location.",
+  DEVICE_PUNCH_NOT_AWAITING: "This punch is already matched or " +
+    "declined.",
 };

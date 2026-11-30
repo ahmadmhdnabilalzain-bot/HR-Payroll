@@ -3,6 +3,7 @@ import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey } from "../../i18n/t";
 import { dayCountText } from "../../people/words";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
@@ -15,14 +16,10 @@ const EXAMPLES = ["Annual leave 3 to 7 December",
   "Sick leave tomorrow, I have a fever", "Holiday next week, family trip",
   "Unpaid leave 15 Dec - 17 Dec"];
 
-const OWN_WORDS = {
-  noDates: "I could not find dates in that. Write them like \"3 to 7 " +
-    "December\" or \"2026-12-03 to 2026-12-07\".",
-  notForYou: "That leave type is not open to you.",
-  needsProof: "This leave needs a file with the request. Open the " +
-    "request form and attach it there.",
-  noApprover: "There is no one set to decide your requests. Ask HR.",
-} as const;
+const OWN_KEY: Record<string, MessageKey> = {
+  noDates: "swDesk.pasteNoDates", notForYou: "swDesk.pasteNotForYou",
+  needsProof: "swDesk.pasteNeedsProof",
+  noApprover: "swDesk.pasteNoApprover" };
 
 /**
  * `#/desk/paste`: write or paste a leave request in your own words. The
@@ -40,7 +37,8 @@ export function Paste(_p: { rest: string[] }) {
   const parsed = text.trim() === "" ? null : parseLeave(text, c.asOf);
   const v = parsed === null ? null
     : checkDraft(c.d, state, c.viewer.me, parsed);
-  const day = (iso: string | null): string => iso === null ? "Not found"
+  const day = (iso: string | null): string => iso === null
+    ? t("swDesk.pasteNotFound")
     : formatDate(iso, "en");
   const approver = v?.approverId == null ? null
     : c.d.people.person(v.approverId) ?? null;
@@ -59,42 +57,45 @@ export function Paste(_p: { rest: string[] }) {
     setText("");
   };
   return (
-    <Page id="paste" title="Write a leave request"
-      lede="Type or paste what you want, such as a message you were about
-        to send. The page shows what it understood. Nothing is sent until
-        you press Send.">
+    <Page id="paste" title={t("swDesk.pasteTitle")}
+      state={parsed === null || v === null
+        ? { word: t("swW2F.pasteWaiting") }
+        : v.why !== null || approver === null
+          ? { word: t("swW2F.pasteNotReady"), tone: "warning" }
+          : { word: t("swW2F.pasteReady") }}
+      lede={t("swDesk.pasteLede")}>
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();
         send();
       }}>
-        <label className={s.field}>Your words
+        <label className={s.field}>{t("swDesk.pasteYourWords")}
           <textarea className={s.input} rows={3} value={text}
             maxLength={400} onChange={(e) => setText(e.target.value)} />
         </label>
-        <div className={s.actions} aria-label="Examples">
+        <div className={s.actions} aria-label={t("swDesk.pasteExamples")}>
           {EXAMPLES.map((x) => (
             <button key={x} type="button" className={`${b.btn} ${b.quiet}`}
               onClick={() => setText(x)}>{x}</button>))}
         </div>
       </form>
       {parsed !== null && v !== null && (
-        <section className={s.section} aria-label="What I understood">
-          <h2 className={s.h2}>What I understood</h2>
+        <section className={s.section} aria-label={t("swDesk.pasteUnderstood")}>
+          <h2 className={s.h2}>{t("swDesk.pasteUnderstood")}</h2>
           <div className={s.tableWrap}>
             <table className={s.table}>
               <tbody>
-                <tr><th scope="row">Leave type</th>
+                <tr><th scope="row">{t("swDesk.pasteLeaveType")}</th>
                   <td>{v.typeName}{parsed.typeAssumed
-                    ? " (assumed: no leave word found)" : ""}</td></tr>
-                <tr><th scope="row">First day</th>
+                    ? ` ${t("swDesk.pasteAssumed")}` : ""}</td></tr>
+                <tr><th scope="row">{t("swDesk.pasteFirst")}</th>
                   <td>{day(parsed.start)}</td></tr>
-                <tr><th scope="row">Last day</th>
+                <tr><th scope="row">{t("swDesk.pasteLast")}</th>
                   <td>{day(parsed.end)}</td></tr>
-                <tr><th scope="row">Days counted</th>
-                  <td>{parsed.start === null ? "Not found"
+                <tr><th scope="row">{t("swDesk.pasteDays")}</th>
+                  <td>{parsed.start === null ? t("swDesk.pasteNotFound")
                     : dayCountText(v.halves / 2, t, lang)}</td></tr>
-                <tr><th scope="row">Goes to</th>
-                  <td>{approver?.name.en ?? "No one is set"}</td></tr>
+                <tr><th scope="row">{t("swDesk.pasteGoesTo")}</th>
+                  <td>{approver?.name.en ?? t("swDesk.pasteNoOne")}</td></tr>
               </tbody>
             </table>
           </div>
@@ -102,17 +103,12 @@ export function Paste(_p: { rest: string[] }) {
           <div className={s.actions}>
             <button type="button" className={`${b.btn} ${b.primary}`}
               disabled={v.why !== null || c.viewer.readOnly}
-              onClick={send}>Send the request</button>
+              onClick={send}>{t("swDesk.pasteSend")}</button>
             <a className={`${b.btn} ${b.secondary}`}
-              href={hrefOf("me", "leave")}>Open the request form</a>
+              href={hrefOf("me", "leave")}>{t("swDesk.pasteOpenForm")}</a>
           </div>
         </section>)}
-      <Basis>Read from: your words, the leave types open to you, your
-        balance, the requests you already have, the company's calendar and
-        who decides your requests. It reads dates and leave words only,
-        keeps nothing, and guesses nothing it can say it does not know.
-        Sending adds a waiting request exactly as the request form does.
-        Leave only; for letters, use "Leave or letter?".</Basis>
+      <Basis>{t("swDesk.pasteBasis")}</Basis>
     </Page>
   );
 }
@@ -121,11 +117,13 @@ function Result(p: { v: Verdict; lang: "en" | "ar";
   t: ReturnType<typeof useLocale>["t"] }) {
   const { v, t, lang } = p;
   if (v.why === null) {
-    return <p role="status"><Pill strong>Ready to send</Pill> It passes
-      the request form's checks.</p>;
+    return <p role="status"><Pill strong>{t("swDesk.pasteReady")}</Pill>
+      {" "}{t("swDesk.pastePasses")}</p>;
   }
-  const own = (OWN_WORDS as Record<string, string>)[v.why];
-  const text = own ?? t(`timeoff.${v.why as "errEnd"}`, {
+  const ownKey = OWN_KEY[v.why];
+  const text = ownKey !== undefined ? t(ownKey, {
+    a: "3 to 7 December", b: "2026-12-03 to 2026-12-07" })
+    : t(`timeoff.${v.why as "errEnd"}`, {
     days: v.why === "errMax" ? dayCountText(v.rule?.maxDays ?? 0, t, lang)
       : v.availableDays === null ? "" : dayCountText(v.availableDays, t,
         lang),

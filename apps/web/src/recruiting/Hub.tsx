@@ -6,9 +6,10 @@ import { itemHref } from "../item/href";
 import { PageHead } from "../ui/templates";
 import { rightsFor } from "./access";
 import { candViews, intViews, isClosed, nameOf, reminders } from "./log";
-import { offerViews, OFFER_WORD } from "./offers";
+import { offerViews, OFFER_KEY } from "./offers";
 import { screenHref } from "./nav";
 import { reqViews } from "./reqs";
+import { AtsLinks } from "./ats/HubLinks";
 import { hiringCount } from "./tasks";
 import s from "./recruiting.module.css";
 
@@ -20,7 +21,7 @@ import s from "./recruiting.module.css";
  */
 export function Hub() {
   const { data, state } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const me = personFor(data, state.role);
   const hr = state.role === "hr";
   const gm = state.role === "gm";
@@ -39,70 +40,83 @@ export function Hub() {
   const count = hiringCount(data, state);
   return (
     <section className={s.page} aria-labelledby="rec-h">
-      <PageHead id="rec-h" title="Recruiting"
-        lede="From an open position to the joiner checklist: job post,
-          pipeline, interviews, scorecards, offers and onboarding."
-        meta={<span>Hiring: {count} waiting for you</span>} />
+      <PageHead id="rec-h" title={t("swRecruiting.hubTitle")}
+        lede={t("swRecruiting.hubLede")}
+        meta={<span>{t("swRecruiting.hubHiringWaiting", { count })}
+        </span>} />
       <div className={s.kpis}>
         <div className={s.kpi}><span className={s.kpiNum}>{reqs.length}
-          </span><a href={screenHref("requisitions")}>Open positions</a>
+          </span><a href={screenHref("requisitions")}>{t(
+            "swRecruiting.hubOpenPositions")}</a>
         </div>
         <div className={s.kpi}><span className={s.kpiNum}>{mine.filter(
           (c) => !isClosed(c)).length}</span><a href={screenHref("board")}>
-          Candidates in the pipeline</a></div>
+          {t("swRecruiting.hubInPipeline")}</a></div>
         <div className={s.kpi}><span className={s.kpiNum}>{ivs.length}
-          </span><a href={screenHref("interviews")}>Interviews booked</a>
+          </span><a href={screenHref("interviews")}>{t(
+            "swRecruiting.hubInterviewsBooked")}</a>
         </div>
         {(hr || gm) && (
           <div className={s.kpi}><span className={s.kpiNum}>{offers.length}
-            </span><a href={screenHref("offers")}>Offers to sign</a></div>
+            </span><a href={screenHref("offers")}>{t(
+            "swRecruiting.hubOffersToSign")}</a></div>
         )}
       </div>
       <div className={s.group}>
-        <h2 className={s.h3}>Waiting for you</h2>
+        <h2 className={s.h3}>{t("swRecruiting.hubWaitingTitle")}</h2>
         {rems.length + offers.length + fresh.length === 0 ? (
-          <p className={s.quiet}>Nothing is waiting. Late scorecards, offers
-            to sign and new applicants show here.</p>
+          <p className={s.quiet}>{t("swRecruiting.hubNothingWaiting")}</p>
         ) : (
           <ul className={s.chain}>
             {rems.map((r) => (
               <li key={r.id}><a href={itemHref("rec-reminder", r.id)}>
-                Scorecard due from {nameOf(data, r.interviewerId)}</a>
-              <span className={r.overdue ? s.late : s.quiet}>due {
-                formatDate(r.dueIso, lang)}</span></li>))}
+                {t("swRecruiting.hubScorecardDue", {
+                  name: nameOf(data, r.interviewerId) })}</a>
+              <span className={r.overdue ? s.late : s.quiet}>{t(
+                "swRecruiting.hubDue", { date: formatDate(r.dueIso, lang) })}
+              </span></li>))}
             {offers.map((o) => (
-              <li key={o.id}><a href={itemHref("rec-offer", o.id)}>Offer
-                for {o.title}: {o.candidateName}</a><span className={
-                s.quiet}>{OFFER_WORD[o.state]}</span></li>))}
+              <li key={o.id}><a href={itemHref("rec-offer", o.id)}>{t(
+                "swRecruiting.hubOfferFor", { title: o.title,
+                  name: o.candidateName })}</a><span className={
+                s.quiet}>{t(OFFER_KEY[o.state])}</span></li>))}
             {fresh.map((c) => (
               <li key={c.id}><a href={itemHref("rec-candidate", c.id)}>
-                New applicant: {c.name}</a><span className={s.quiet}>
-                applied {formatDate(c.appliedIso, lang)}</span></li>))}
+                {t("swRecruiting.hubNewApplicant", { name: c.name })}</a>
+              <span className={s.quiet}>{t("swRecruiting.hubApplied", {
+                date: formatDate(c.appliedIso, lang) })}</span></li>))}
           </ul>
         )}
       </div>
       <div className={s.group}>
-        <h2 className={s.h3}>Open positions</h2>
-        {reqs.length === 0 ? <p className={s.quiet}>No open position.</p>
+        <h2 className={s.h3}>{t("swRecruiting.hubOpenPositions")}</h2>
+        {reqs.length === 0 ? <p className={s.quiet}>{t(
+          "swRecruiting.hubNoOpen")}</p>
           : (
           <ul className={s.chain}>
             {reqs.map((r) => (
               <li key={r.key}><a href={itemHref("rec-requisition", r.key)}>
                 {r.title}, {r.departmentText}</a><span className={s.quiet}>
-                {r.headcount} seat{r.headcount === 1 ? "" : "s"}, grade {
-                  r.grade}, {mine.filter((c) => c.requisitionId === r.key
-                  && !isClosed(c)).length} in the pipeline</span></li>))}
+                {t("swRecruiting.hubSeatLine", { count: r.headcount,
+                  grade: r.grade, n: mine.filter((c) => c.requisitionId
+                    === r.key && !isClosed(c)).length })}</span></li>))}
           </ul>
         )}
       </div>
-      <ul className={s.chain} aria-label="Recruiting screens">
-        <li><a href={screenHref("board")}>Pipeline board</a></li>
-        <li><a href={screenHref("interviews")}>Interviews</a></li>
-        {(hr || gm) && <li><a href={screenHref("offers")}>Offers</a></li>}
-        <li><a href={screenHref("referrals")}>Referrals</a></li>
-        {hr && <li><a href={screenHref("pool")}>Talent pool</a></li>}
-        {(hr || gm) && <li><a href={screenHref("reports")}>Reports and
-          analytics</a></li>}
+      <ul className={s.chain} aria-label={t("swRecruiting.hubScreens")}>
+        <li><a href={screenHref("board")}>{t(
+          "swRecruiting.hubScrBoard")}</a></li>
+        <li><a href={screenHref("interviews")}>{t(
+          "swRecruiting.hubScrInterviews")}</a></li>
+        {(hr || gm) && <li><a href={screenHref("offers")}>{t(
+          "swRecruiting.hubScrOffers")}</a></li>}
+        <li><a href={screenHref("referrals")}>{t(
+          "swRecruiting.hubScrReferrals")}</a></li>
+        {hr && <li><a href={screenHref("pool")}>{t(
+          "swRecruiting.hubScrPool")}</a></li>}
+        {(hr || gm) && <li><a href={screenHref("reports")}>{t(
+          "swRecruiting.hubScrReports")}</a></li>}
+        <AtsLinks office={hr || gm} />
       </ul>
     </section>
   );

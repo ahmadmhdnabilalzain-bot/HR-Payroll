@@ -19,6 +19,7 @@ export const TIME_ID_KIND: Record<string, "employee" | "timesheet" |
   listWfhLocations: "employeeQuery",
   getLeaveCalendar: null, getTeamAvailability: null,
   listAttendanceFlags: null,
+  listStaffingFlags: null,
 };
 
 /** Routes about the caller's own employee: owner and hr have none. */
@@ -46,6 +47,7 @@ export const TIME_QUERY: Record<string, string> = {
   getLeaveCalendar: "?from=2026-03-01&to=2026-03-07",
   getTeamAvailability: "?from=2026-03-01&to=2026-03-07",
   listAttendanceFlags: "?from=2026-03-01&to=2026-03-07",
+  listStaffingFlags: "?from=2026-03-01&to=2026-03-07",
 };
 
 type Target = keyof Seeded["emp"];

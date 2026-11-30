@@ -61,6 +61,10 @@ export const WORDS = {
   "source.supplier": ["Supplier bill or payment", "فاتورة مورّد أو دفعة"],
   "source.gratuity-accrual": ["Gratuity accrual of the signed-off run",
     "استحقاق مكافأة نهاية الخدمة لكشف الرواتب الموقَّع"],
+  "source.sales": ["Sales invoice or receipt", "فاتورة مبيعات أو إيصال"],
+  "source.stock": ["Stock movement", "حركة مخزون"],
+  "source.assets": ["Fixed asset, depreciation or disposal",
+    "أصل ثابت أو إهلاك أو استبعاد"],
   // What posts next.
   "next.title": ["What posts next", "ما سيُرحَّل لاحقًا"],
   "next.sub": ["Each row is a line of the posting matrix and where it " +
@@ -400,6 +404,9 @@ export const WORDS = {
   "exceptions.row": ["{id}: the month is locked or no month is open",
     "{id}: الشهر مقفل أو لا شهر مفتوح"],
   "none": ["None", "لا شيء"],
+  "state.waiting": ["{n} waiting for sign-off", "{n} بانتظار التوقيع"],
+  "state.upToDate": ["Up to date", "محدَّث"],
+  "m.state": ["{n} posting rules", "{n} من قواعد الترحيل"],
   ...MAP_WORDS,
 } as const satisfies Record<string, Pair>;
 

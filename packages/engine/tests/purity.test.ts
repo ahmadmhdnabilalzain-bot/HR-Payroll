@@ -27,6 +27,14 @@ function stripComments(text: string): string {
     .replace(/(^|[^:"'\\])\/\/.*$/gm, "$1");
 }
 
+/** Blanks "..." and '...' literals, so a column title such as "Posting
+ * Date" is not read as the Date global. Template text is kept: its
+ * `${...}` parts are code. */
+function blankStrings(code: string): string {
+  return code.replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'/g,
+    (m) => m.charAt(0).repeat(2));
+}
+
 const BANNED: [string, RegExp][] = [
   ["node: import", /["']node:/],
   ["process.", /\bprocess\./],
@@ -35,11 +43,22 @@ const BANNED: [string, RegExp][] = [
   ["Math.random", /\bMath\.random\b/],
   ["fetch(", /\bfetch\s*\(/],
   ["require(", /\brequire\s*\(/],
+  // Aliases and indirect reach: `const c = console; c.log(1)`,
+  // `const { now } = Date`, `globalThis.process`, `new Function(...)`.
+  // A bare mention (not followed by a dot) is how an alias starts.
+  ["console alias", /\bconsole\b(?!\s*\.)/],
+  ["process alias", /\bprocess\b(?!\s*\.)/],
+  ["Math alias", /\bMath\b(?!\s*\.)/],
+  ["globalThis", /\bglobalThis\b/],
+  ["eval(", /\beval\s*\(/],
+  ["Function", /\bFunction\b/],
 ];
 
 function breaches(text: string): string[] {
   const code = stripComments(text);
-  return BANNED.filter(([, re]) => re.test(code)).map(([name]) => name);
+  const bare = blankStrings(code);
+  return BANNED.filter(([name, re]) =>
+    re.test(name === "node: import" ? code : bare)).map(([name]) => name);
 }
 
 // Not inside a word or a string: `"import", "x"` is a list, not an import.
@@ -106,6 +125,31 @@ describe("pure core", () => {
       ["Math.random", "fetch(", "require("]);
     expect(breaches('// new Date()\nconst u = "https://x";')).toEqual([]);
     expect(breaches("const joiningDate = parseIsoDate(t);")).toEqual([]);
+  });
+  it("the scanner flags planted aliased breaches", () => {
+    expect(breaches("const c = console; c.log(1);")).toEqual(
+      ["console alias"]);
+    expect(breaches("const { log } = console; log(1);")).toEqual(
+      ["console alias"]);
+    expect(breaches("const p = process; p.exit(1);")).toEqual(
+      ["process alias"]);
+    expect(breaches("const { random } = Math; random();")).toEqual(
+      ["Math alias"]);
+    expect(breaches("const M = Math; M.random();")).toEqual(
+      ["Math alias"]);
+    expect(breaches("const D = Date; D.now();")).toEqual(["Date"]);
+    expect(breaches("const { now } = Date; now();")).toEqual(["Date"]);
+    expect(breaches("globalThis.x(u);")).toEqual(["globalThis"]);
+    expect(breaches('globalThis["console"].log(1);')).toEqual(
+      ["globalThis"]);
+    expect(breaches("const f = new Function('return 1'); f();")).toEqual(
+      ["Function"]);
+    expect(breaches("eval('1');")).toEqual(["eval("]);
+    // A word inside a string literal is text, not the global.
+    expect(breaches('const h = ["Posting Date", "console"];')).toEqual([]);
+    // Ordinary maths stays allowed.
+    expect(breaches("const n = Math.floor(x) + Math.max(1, 2);"))
+      .toEqual([]);
   });
   it("core files use no clock, I/O, randomness or globals", () => {
     for (const file of core) {

@@ -37,7 +37,8 @@ export function TrialPage() {
       rows={rows}
       {...(empty ? {} : { total: [say("col.total"), money(tb.totals.debit),
         money(tb.totals.credit), "", ""] })}
-      note={empty ? say("t.none") : say("t.note")}
+      {...(empty ? { empty: { title: say("t.none") } } : {})}
+      note={empty ? undefined : say("t.note")}
       csvName="trial-balance-2026-10.csv"
       rowHref={(r) => {
         const row = tb.rows[r];

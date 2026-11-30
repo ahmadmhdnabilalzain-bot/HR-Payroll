@@ -4,6 +4,8 @@ import { AR as OTHER_AR, EN as OTHER_EN } from "../../src/otherpay/words";
 import { AR as HIREPOL_AR, EN as HIREPOL_EN }
   from "../../src/hirepol/words";
 import { AR as ADV_AR, EN as ADV_EN } from "../../src/leaveadv/words";
+import { AR as CO_AR, EN as CO_EN } from "../../src/compoff/words";
+import { AR as BM_AR, EN as BM_EN } from "../../src/benchmarks/words";
 import { readWeb } from "../helpers/files";
 
 /**
@@ -19,6 +21,8 @@ const SETS: [string, Record<string, string>, Record<string, string>,
   ["otherpay", OTHER_EN, OTHER_AR, "src/otherpay/words.ts"],
   ["hirepol", HIREPOL_EN, HIREPOL_AR, "src/hirepol/words.ts"],
   ["leaveadv", ADV_EN, ADV_AR, "src/leaveadv/words.ts"],
+  ["compoff", CO_EN, CO_AR, "src/compoff/words.ts"],
+  ["benchmarks", BM_EN, BM_AR, "src/benchmarks/words.ts"],
 ];
 const holes = (s: string): string[] => [...s.matchAll(/\{(\w+)\}/g)]
   .map((m) => m[1] ?? "").sort();

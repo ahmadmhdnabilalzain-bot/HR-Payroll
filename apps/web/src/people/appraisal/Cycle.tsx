@@ -14,6 +14,7 @@ import { RecordTabs } from "../../ui/templates";
 import { Outside, growthHref, useMe } from "../team/common";
 import { fill } from "../team/words";
 import { mayRunCycles } from "./access";
+import { NineBoxTab } from "../../review360/NineBoxTab";
 import { CalibrationTab } from "./CalibrationTab";
 import { cycleViews, reviewViews, type CycleView } from "./model";
 import { OutcomesTab } from "./OutcomesTab";
@@ -26,8 +27,8 @@ import { lateOf, progressOf } from "./progress";
 import { W } from "./words";
 import s from "./appraisal.module.css";
 
-const TABS = ["overview", "reviews", "calibration", "outcomes", "reports",
-  "setup"] as const;
+const TABS = ["overview", "reviews", "calibration", "nine-box", "outcomes",
+  "reports", "setup"] as const;
 
 const stageWord = (c: CycleView): string => c.stage === "draft"
   ? "Draft" : c.closed ? "Results shared"
@@ -111,6 +112,8 @@ export function Cycle(p: { cycleId?: string | undefined;
       <ReviewsTab c={c} rows={rows} late={late} />) },
     { id: "calibration", label: W.calibration, render: () => wrap(
       <CalibrationTab c={c} rows={rows} />) },
+    { id: "nine-box", label: "Nine-box", render: () => wrap(
+      <NineBoxTab apprCycleId={c.spec.id} />) },
     { id: "outcomes", label: W.outcomes, render: () => wrap(
       <OutcomesTab c={c} rows={rows} />) },
     { id: "reports", label: W.reports, render: () => wrap(

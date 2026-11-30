@@ -57,6 +57,9 @@ export const WORDS = {
   "المبالغ مخفية، فلا يمكن إنشاء ملف يحمل مبالغ. أظهر المبالغ للتصدير."],
   "x.empty": ["No journal is posted in these dates.",
     "لا قيد مرحَّل في هذه التواريخ."],
+  "x.st.ready": ["Ready to export", "جاهز للتصدير"],
+  "x.st.stop": ["Cannot export", "تعذّر التصدير"],
+  "x.st.hidden": ["Amounts hidden", "المبالغ مخفية"],
   "x.badDates": ["The first date is after the last.",
     "التاريخ الأول بعد الأخير."],
   "x.unbalanced": ["Journal {id} does not balance, so nothing was " +
@@ -213,6 +216,10 @@ export const WORDS = {
     "system.",
   "لا موصّل مباشر مفعَّل. تصدير القيود متاح. تُضاف الموصّلات لكل عميل " +
     "عندما يسمّي نظامه."],
+  "e.state": ["Not connected", "غير متصل"],
+  "a.stWaiting": ["{n} waiting", "{n} بانتظار القرار"],
+  "a.stMissing": ["{n} not mapped", "{n} غير مربوط"],
+  "a.stOk": ["All mapped", "كلها مربوطة"],
   "e.openExport": ["Open Journal export", "افتح تصدير القيود"],
   "e.openAccounting": ["Open Accounting", "افتح المحاسبة"],
 } as const satisfies Record<string, Pair>;

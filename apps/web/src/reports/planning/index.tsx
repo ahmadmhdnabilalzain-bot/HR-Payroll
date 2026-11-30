@@ -1,5 +1,6 @@
 import { Suspense, type ComponentType } from "react";
 import type { ViewProps } from "../../views";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { CompensationScreen } from "./Compensation";
 import { CostBudgetScreen } from "./CostBudget";
 import { ForecastScreen } from "./Forecast";
@@ -9,8 +10,9 @@ import { Loading } from "../../ui/templates";
 /** Loads the planning chunk behind one quiet line, then the screen. */
 const wrap = (V: ComponentType<ViewProps>): ComponentType<ViewProps> => {
   function Planning(p: ViewProps) {
+    const { t } = useLocale();
     return (
-      <Suspense fallback={<Loading label="Working it out…" />}>
+      <Suspense fallback={<Loading label={t("swReports.workingOut")} />}>
         <V {...p} />
       </Suspense>
     );

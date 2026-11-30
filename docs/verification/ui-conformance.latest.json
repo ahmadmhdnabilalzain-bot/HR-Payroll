@@ -1,0 +1,8615 @@
+[
+ {
+  "key": "#/",
+  "hash": "#/",
+  "seat": "hr",
+  "rank": 0,
+  "module": "core",
+  "area": "Home",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": false,
+   "flat": false,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "rows": [
+    "li \"Residence visa and Emirates ID applicati\"",
+    "div \"Residence visa and Emirates ID applicati\"",
+    "span \"Was due 19 Oct 2026, 8 days ago\""
+   ],
+   "flat": [
+    "shadow on span \"\"",
+    "shadow on span \"\"",
+    "shadow on article \"Expiring documentsNeeds action18in the n\""
+   ],
+   "empty": [
+    "\"Nobody is off\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/absence",
+  "hash": "#/absence",
+  "seat": "hr",
+  "rank": 0,
+  "module": "absence",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nobody is unexplained today. The check r\"",
+    "\"No proof is awaited.\"",
+    "\"Nothing recorded yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/absence/balances",
+  "hash": "#/absence/balances",
+  "seat": "hr",
+  "rank": 0,
+  "module": "absence",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No company values yet: the law's apply.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/attpay",
+  "hash": "#/attpay",
+  "seat": "hr",
+  "rank": 0,
+  "module": "attpay",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No version saved yet: both are flags onl\"",
+    "\"No day below or above the standard in th\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/bulkexit",
+  "hash": "#/bulkexit",
+  "seat": "hr",
+  "rank": 0,
+  "module": "bulkexit",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No batch has been booked yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/bulkexit/resettle",
+  "hash": "#/bulkexit/resettle",
+  "seat": "hr",
+  "rank": 0,
+  "module": "bulkexit",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nobody has a balance due. A leaver appea\"",
+    "\"No resettlement run has been made.\"",
+    "\"No payment at exit has been recorded yet\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/desk/access",
+  "hash": "#/desk/access",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-access",
+  "area": "Security",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/agency",
+  "hash": "#/desk/agency",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-agency",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/asof",
+  "hash": "#/desk/asof",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-asof",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/bonus",
+  "hash": "#/desk/bonus",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-bonus",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/concierge",
+  "hash": "#/desk/concierge",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-concierge",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/courier",
+  "hash": "#/desk/courier",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-courier",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/cover",
+  "hash": "#/desk/cover",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-cover",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/dates",
+  "hash": "#/desk/dates",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-dates",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/equity",
+  "hash": "#/desk/equity",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-equity",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/fuel",
+  "hash": "#/desk/fuel",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-fuel",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No driver on record for the car that day\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/desk/landing",
+  "hash": "#/desk/landing",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-landing",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/paste",
+  "hash": "#/desk/paste",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-paste",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/safety",
+  "hash": "#/desk/safety",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-safety",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/table",
+  "hash": "#/desk/table",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-table",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/trees",
+  "hash": "#/desk/trees",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-trees",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/vendors",
+  "hash": "#/desk/vendors",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-vendors",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/week",
+  "hash": "#/desk/week",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-week",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/doc",
+  "hash": "#/doc",
+  "seat": "hr",
+  "rank": 0,
+  "module": "docs",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/docread",
+  "hash": "#/docread",
+  "seat": "hr",
+  "rank": 0,
+  "module": "docread",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/exitdoc",
+  "hash": "#/exitdoc",
+  "seat": "hr",
+  "rank": 0,
+  "module": "exitdocs",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/fleet/fines",
+  "hash": "#/fleet/fines",
+  "seat": "hr",
+  "rank": 0,
+  "module": "fleet",
+  "area": "Assets and IT",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/fleet/reminders",
+  "hash": "#/fleet/reminders",
+  "seat": "hr",
+  "rank": 0,
+  "module": "fleet",
+  "area": "Assets and IT",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/fleet/report",
+  "hash": "#/fleet/report",
+  "seat": "hr",
+  "rank": 0,
+  "module": "fleet",
+  "area": "Assets and IT",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/fleet/vehicles",
+  "hash": "#/fleet/vehicles",
+  "seat": "hr",
+  "rank": 0,
+  "module": "fleet",
+  "area": "Assets and IT",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/gratacc",
+  "hash": "#/gratacc",
+  "seat": "hr",
+  "rank": 0,
+  "module": "gratacc",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/hirepol",
+  "hash": "#/hirepol",
+  "seat": "hr",
+  "rank": 0,
+  "module": "hirepol",
+  "area": "Hiring",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/hirepol/check",
+  "hash": "#/hirepol/check",
+  "seat": "hr",
+  "rank": 0,
+  "module": "hirepol",
+  "area": "Hiring",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No hiring request waits for a check.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/home/notices",
+  "hash": "#/home/notices",
+  "seat": "hr",
+  "rank": 0,
+  "module": "ops",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel-pay/dependants",
+  "hash": "#/intel-pay/dependants",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-pay",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel-pay/holdback",
+  "hash": "#/intel-pay/holdback",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-pay",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel-pay/lattice",
+  "hash": "#/intel-pay/lattice",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-pay",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel-pay/liability",
+  "hash": "#/intel-pay/liability",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-pay",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel-pay/recurring",
+  "hash": "#/intel-pay/recurring",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-pay",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No one holds the car now. a month.\"",
+    "\"Nobody holds it\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/intel-pay/settings",
+  "hash": "#/intel-pay/settings",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-pay",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel-pay/slider",
+  "hash": "#/intel-pay/slider",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-pay",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": false,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No proposal yet.\""
+   ],
+   "numerals": [
+    "\"step of AED 200 a month\"",
+    "\"step of AED 500 a month\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/intel-pay/travel",
+  "hash": "#/intel-pay/travel",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-pay",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel-pay/wps",
+  "hash": "#/intel-pay/wps",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-pay",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nothing changes until you pick a fix. A \""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/intel/alumni",
+  "hash": "#/intel/alumni",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-people",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/binder",
+  "hash": "#/intel/binder",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-governance",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/bus-factor",
+  "hash": "#/intel/bus-factor",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-ops",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "buttons": [
+    "one-word primary \"All\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/intel/clash",
+  "hash": "#/intel/clash",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-ops",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/concerns",
+  "hash": "#/intel/concerns",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-people",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/contractors",
+  "hash": "#/intel/contractors",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-ops",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No signals found.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/intel/culture-settings",
+  "hash": "#/intel/culture-settings",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-people",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/decisions",
+  "hash": "#/intel/decisions",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-people",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/emiratisation",
+  "hash": "#/intel/emiratisation",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-workforce",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/equity",
+  "hash": "#/intel/equity",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-workforce",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No group under 5 people is shown: both s\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/intel/esg",
+  "hash": "#/intel/esg",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-people",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/exit",
+  "hash": "#/intel/exit",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-people",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/fraud",
+  "hash": "#/intel/fraud",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-governance",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No approved leave covers the gap.\"",
+    "\"No residence, labour card or ID papers a\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/intel/governance-settings",
+  "hash": "#/intel/governance-settings",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-governance",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No attendance, sign-in or approved leave\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/intel/housing",
+  "hash": "#/intel/housing",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-ops",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/knowledge",
+  "hash": "#/intel/knowledge",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-people",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/latency",
+  "hash": "#/intel/latency",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-governance",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/law",
+  "hash": "#/intel/law",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-governance",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/merge",
+  "hash": "#/intel/merge",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-workforce",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No drafts yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/intel/one-on-one",
+  "hash": "#/intel/one-on-one",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-ops",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nothing on the agenda yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/intel/ops-settings",
+  "hash": "#/intel/ops-settings",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-ops",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/ppe",
+  "hash": "#/intel/ppe",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-ops",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/pulse",
+  "hash": "#/intel/pulse",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-people",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/ramp",
+  "hash": "#/intel/ramp",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-ops",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/report",
+  "hash": "#/intel/report",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-people",
+  "area": "Reports",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/intel/retention",
+  "hash": "#/intel/retention",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-people",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No grade change or move for 8 years.\"",
+    "\"No grade change or move for 12 years.\"",
+    "\"No grade change or move for 10 years.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/intel/role-creep",
+  "hash": "#/intel/role-creep",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-ops",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/roll-call",
+  "hash": "#/intel/roll-call",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-ops",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/room",
+  "hash": "#/intel/room",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-people",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/routing",
+  "hash": "#/intel/routing",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-governance",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nobody holds the head of corporate banki\"",
+    "\"Nobody holds the systems engineer seat i\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/intel/settings",
+  "hash": "#/intel/settings",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-workforce",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/skills",
+  "hash": "#/intel/skills",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-ops",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/step-up",
+  "hash": "#/intel/step-up",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-governance",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/survey",
+  "hash": "#/intel/survey",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-people",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/whatif",
+  "hash": "#/intel/whatif",
+  "seat": "hr",
+  "rank": 0,
+  "module": "intel-workforce",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/it/assets",
+  "hash": "#/it/assets",
+  "seat": "hr",
+  "rank": 0,
+  "module": "it",
+  "area": "Assets and IT",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/it/report",
+  "hash": "#/it/report",
+  "seat": "hr",
+  "rank": 0,
+  "module": "it",
+  "area": "Assets and IT",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/it/requests",
+  "hash": "#/it/requests",
+  "seat": "hr",
+  "rank": 0,
+  "module": "it",
+  "area": "Assets and IT",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/it/stock",
+  "hash": "#/it/stock",
+  "seat": "hr",
+  "rank": 0,
+  "module": "it",
+  "area": "Assets and IT",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/leaveadv",
+  "hash": "#/leaveadv",
+  "seat": "hr",
+  "rank": 0,
+  "module": "leaveadv",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No leave salary advance has been asked f\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/ledger/accounts",
+  "hash": "#/ledger/accounts",
+  "seat": "hr",
+  "rank": 0,
+  "module": "ledger",
+  "area": "Finance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/ledger/expense-map",
+  "hash": "#/ledger/expense-map",
+  "seat": "hr",
+  "rank": 0,
+  "module": "ledger",
+  "area": "Finance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/ledger/export",
+  "hash": "#/ledger/export",
+  "seat": "hr",
+  "rank": 0,
+  "module": "gexport",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/ledger/journals",
+  "hash": "#/ledger/journals",
+  "seat": "hr",
+  "rank": 0,
+  "module": "ledger",
+  "area": "Finance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/ledger/matrix",
+  "hash": "#/ledger/matrix",
+  "seat": "hr",
+  "rank": 0,
+  "module": "ledger",
+  "area": "Finance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/ledger/periods",
+  "hash": "#/ledger/periods",
+  "seat": "hr",
+  "rank": 0,
+  "module": "ledger",
+  "area": "Finance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/ledger/trial",
+  "hash": "#/ledger/trial",
+  "seat": "hr",
+  "rank": 0,
+  "module": "ledger",
+  "area": "Finance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/loanask",
+  "hash": "#/loanask",
+  "seat": "hr",
+  "rank": 0,
+  "module": "loanask",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No loan has been asked for from the port\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/ask",
+  "hash": "#/me/ask",
+  "seat": "hr",
+  "rank": 0,
+  "module": "asks",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/help",
+  "hash": "#/me/help",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-requests",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/policies",
+  "hash": "#/me/policies",
+  "seat": "hr",
+  "rank": 0,
+  "module": "me-policies",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/schedule",
+  "hash": "#/me/schedule",
+  "seat": "hr",
+  "rank": 0,
+  "module": "ops",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/shifts",
+  "hash": "#/me/shifts",
+  "seat": "hr",
+  "rank": 0,
+  "module": "shifts",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": false,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "flat": [
+    "shadow on li \"Mon 2 NovemberDay08:00 to 17:00\"",
+    "shadow on li \"Tue 3 NovemberDay08:00 to 17:00\"",
+    "shadow on li \"Wed 4 NovemberDay08:00 to 17:00\""
+   ],
+   "empty": [
+    "\"None right now.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/tasks",
+  "hash": "#/me/tasks",
+  "seat": "hr",
+  "rank": 0,
+  "module": "ops",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/timecard",
+  "hash": "#/me/timecard",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No corrections asked.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/messages",
+  "hash": "#/messages",
+  "seat": "hr",
+  "rank": 0,
+  "module": "messages",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/okr/checkins",
+  "hash": "#/okr/checkins",
+  "seat": "hr",
+  "rank": 0,
+  "module": "okr",
+  "area": "Performance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/okr/company",
+  "hash": "#/okr/company",
+  "seat": "hr",
+  "rank": 0,
+  "module": "okr",
+  "area": "Performance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/okr/dashboard",
+  "hash": "#/okr/dashboard",
+  "seat": "hr",
+  "rank": 0,
+  "module": "okr",
+  "area": "Performance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/okr/departments",
+  "hash": "#/okr/departments",
+  "seat": "hr",
+  "rank": 0,
+  "module": "okr",
+  "area": "Performance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/okr/me",
+  "hash": "#/okr/me",
+  "seat": "hr",
+  "rank": 0,
+  "module": "okr",
+  "area": "Performance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/okr/report",
+  "hash": "#/okr/report",
+  "seat": "hr",
+  "rank": 0,
+  "module": "okr",
+  "area": "Performance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": false,
+   "sidetab": true
+  },
+  "detail": {
+   "numerals": [
+    "\"AED 215,000,000\"",
+    "\"AED 250,000,000\"",
+    "\"AED 960,000\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/okr/review/:id",
+  "hash": "#/okr/review/q4-2026",
+  "seat": "hr",
+  "rank": 0,
+  "module": "okr",
+  "area": "Performance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/okr/tree",
+  "hash": "#/okr/tree",
+  "seat": "hr",
+  "rank": 0,
+  "module": "okr",
+  "area": "Performance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/otherpay",
+  "hash": "#/otherpay",
+  "seat": "hr",
+  "rank": 0,
+  "module": "otherpay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/approve",
+  "hash": "#/pay-run/approve",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": false,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "flat": [
+    "shadow on span \"\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/bonus",
+  "hash": "#/pay-run/bonus",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay-variable",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No bonus run yet. Prepare the Q3 perform\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/check",
+  "hash": "#/pay-run/check",
+  "seat": "hr",
+  "rank": 0,
+  "module": "payrun",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/commission",
+  "hash": "#/pay-run/commission",
+  "seat": "hr",
+  "rank": 0,
+  "module": "sales-commission",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/corrections",
+  "hash": "#/pay-run/corrections",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/deductions",
+  "hash": "#/pay-run/deductions",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/elements",
+  "hash": "#/pay-run/elements",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/expenses",
+  "hash": "#/pay-run/expenses",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/fines",
+  "hash": "#/pay-run/fines",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/fix",
+  "hash": "#/pay-run/fix",
+  "seat": "hr",
+  "rank": 0,
+  "module": "core",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": false,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "flat": [
+    "shadow on span \"\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/gate",
+  "hash": "#/pay-run/gate",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"None waiting. 2 signed off earlier are p\"",
+    "\"No salary is held.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/gate/advice",
+  "hash": "#/pay-run/gate/advice",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": false,
+   "sidetab": true
+  },
+  "detail": {
+   "numerals": [
+    "\"AED 97,250.00\"",
+    "\"AED 14,650.00\"",
+    "\"AED 42,550.00\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/gate/holds",
+  "hash": "#/pay-run/gate/holds",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No IBAN yet\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/gate/what-if",
+  "hash": "#/pay-run/gate/what-if",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": false,
+   "sidetab": true
+  },
+  "detail": {
+   "numerals": [
+    "\"AED 8,000.00\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/groups",
+  "hash": "#/pay-run/groups",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/loans",
+  "hash": "#/pay-run/loans",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/more/exit",
+  "hash": "#/pay-run/more/exit",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/more/prior",
+  "hash": "#/pay-run/more/prior",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/more/sandbox",
+  "hash": "#/pay-run/more/sandbox",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay-sandbox",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"None saved yet. Try a change, then choos\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/off-cycle",
+  "hash": "#/pay-run/off-cycle",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/pay",
+  "hash": "#/pay-run/pay",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": false,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "flat": [
+    "shadow on span \"\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/recon",
+  "hash": "#/pay-run/recon",
+  "seat": "hr",
+  "rank": 0,
+  "module": "recon",
+  "area": "Finance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/review",
+  "hash": "#/pay-run/review",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": false,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "flat": [
+    "shadow on span \"\""
+   ],
+   "empty": [
+    "\"No payment account\"",
+    "\"Nothing yet. A signed-off expense claim,\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/revisions",
+  "hash": "#/pay-run/revisions",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/runs",
+  "hash": "#/pay-run/runs",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/settlements",
+  "hash": "#/pay-run/settlements",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/settlements/:id",
+  "hash": "#/pay-run/settlements/emp-001",
+  "seat": "hr",
+  "rank": 0,
+  "module": "core",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No such settlement\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/payables/bills",
+  "hash": "#/payables/bills",
+  "seat": "hr",
+  "rank": 0,
+  "module": "payables",
+  "area": "Finance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/payables/payments",
+  "hash": "#/payables/payments",
+  "seat": "hr",
+  "rank": 0,
+  "module": "payables",
+  "area": "Finance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/payables/statement",
+  "hash": "#/payables/statement",
+  "seat": "hr",
+  "rank": 0,
+  "module": "payables",
+  "area": "Finance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/payables/suppliers",
+  "hash": "#/payables/suppliers",
+  "seat": "hr",
+  "rank": 0,
+  "module": "payables",
+  "area": "Finance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/payelements",
+  "hash": "#/payelements",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay-elements",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/payelements/contributions",
+  "hash": "#/payelements/contributions",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay-elements",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/payhist",
+  "hash": "#/payhist",
+  "seat": "hr",
+  "rank": 0,
+  "module": "payhist",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No salary history has been imported yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/payhist/banks",
+  "hash": "#/payhist/banks",
+  "seat": "hr",
+  "rank": 0,
+  "module": "payhist",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/paypolicy",
+  "hash": "#/paypolicy",
+  "seat": "hr",
+  "rank": 0,
+  "module": "hrflags",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No version saved yet. The defaults apply\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/people",
+  "hash": "#/people",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "People",
+  "checks": {
+   "head": false,
+   "crumbs": true,
+   "state": false,
+   "primary": true,
+   "title": false,
+   "rows": true,
+   "flat": false,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "state": [
+    "no state word"
+   ],
+   "title": [
+    "22px"
+   ],
+   "flat": [
+    "shadow on button \"AMAisha Al MarriCorporate bankingActive\""
+   ],
+   "buttons": [
+    "raw button \"Ask a question about your records?\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/people/:id",
+  "hash": "#/people/emp-001",
+  "seat": "hr",
+  "rank": 0,
+  "module": "core",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/:id/payslip",
+  "hash": "#/people/emp-001/payslip",
+  "seat": "hr",
+  "rank": 0,
+  "module": "core",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "hash": "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "seat": "hr",
+  "rank": 0,
+  "module": "core",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/esign/link",
+  "hash": "#/people/esign/link",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-esign",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/esign/links",
+  "hash": "#/people/esign/links",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-esign",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/esign/profiles",
+  "hash": "#/people/esign/profiles",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-esign",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/exit",
+  "hash": "#/people/exit",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-exit",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/files/documents",
+  "hash": "#/people/files/documents",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-exit",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/files/signatures",
+  "hash": "#/people/files/signatures",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-exit",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/growth/appraisals",
+  "hash": "#/people/growth/appraisals",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-team",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": false,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "flat": [
+    "shadow on span \"\""
+   ],
+   "empty": [
+    "\"Nobody is late. Next: 10 self reviews du\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/people/growth/appraisals/:id/calibration",
+  "hash": "#/people/growth/appraisals/cyc-2026-q4/calibration",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-appraisal",
+  "area": "Performance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "buttons": [
+    "one-word primary \"Everyone\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/people/growth/appraisals/:id/outcomes",
+  "hash": "#/people/growth/appraisals/cyc-2026-q4/outcomes",
+  "seat": "hr",
+  "rank": 0,
+  "module": "core",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/people/growth/appraisals/:id/overview",
+  "hash": "#/people/growth/appraisals/cyc-2026-q4/overview",
+  "seat": "hr",
+  "rank": 0,
+  "module": "core",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": false,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ],
+   "flat": [
+    "shadow on span \"\""
+   ],
+   "empty": [
+    "\"Nobody is late.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/people/growth/appraisals/:id/reports",
+  "hash": "#/people/growth/appraisals/cyc-2026-q4/reports",
+  "seat": "hr",
+  "rank": 0,
+  "module": "core",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/people/growth/goals",
+  "hash": "#/people/growth/goals",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-team",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/growth/performance",
+  "hash": "#/people/growth/performance",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-team",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/growth/probation",
+  "hash": "#/people/growth/probation",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-team",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No evaluation yet\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/people/hiring/budget",
+  "hash": "#/people/hiring/budget",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-hiring",
+  "area": "Hiring",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/hiring/requests",
+  "hash": "#/people/hiring/requests",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-hiring",
+  "area": "Hiring",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/more/cover",
+  "hash": "#/people/more/cover",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No cover set\"",
+    "\"No cover set\"",
+    "\"No cover set\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/people/more/new",
+  "hash": "#/people/more/new",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/moves/board",
+  "hash": "#/people/moves/board",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-moves",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "buttons": [
+    "raw button \"Tess Alvarez\" +7"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/people/moves/end",
+  "hash": "#/people/moves/end",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-moves",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/moves/joiners",
+  "hash": "#/people/moves/joiners",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-moves",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/moves/leavers",
+  "hash": "#/people/moves/leavers",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-moves",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/moves/offers",
+  "hash": "#/people/moves/offers",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-moves",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/moves/referrals",
+  "hash": "#/people/moves/referrals",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay-sandbox",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/moves/requisitions",
+  "hash": "#/people/moves/requisitions",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-moves",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "buttons": [
+    "raw button \"Teller\" +3"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/people/moves/transfers",
+  "hash": "#/people/moves/transfers",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-moves",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "buttons": [
+    "raw button \"Noora Al Shamsi\" +3"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/people/moves/vacancies",
+  "hash": "#/people/moves/vacancies",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-moves",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/papers/calendar",
+  "hash": "#/people/papers/calendar",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-papers",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/papers/compliance",
+  "hash": "#/people/papers/compliance",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-papers",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/papers/emiratisation",
+  "hash": "#/people/papers/emiratisation",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-papers",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/papers/expiring",
+  "hash": "#/people/papers/expiring",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/papers/gov-letters",
+  "hash": "#/people/papers/gov-letters",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-expiry",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/papers/letters",
+  "hash": "#/people/papers/letters",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-papers",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/papers/pension",
+  "hash": "#/people/papers/pension",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-papers",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/papers/pro",
+  "hash": "#/people/papers/pro",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pro",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/papers/requests",
+  "hash": "#/people/papers/requests",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-papers",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/papers/visas",
+  "hash": "#/people/papers/visas",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-papers",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/papers/waiting",
+  "hash": "#/people/papers/waiting",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-expiry",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/papers/warnings",
+  "hash": "#/people/papers/warnings",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-papers",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/recruiting",
+  "hash": "#/people/recruiting",
+  "seat": "hr",
+  "rank": 0,
+  "module": "recruiting",
+  "area": "Hiring",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/recruiting/board",
+  "hash": "#/people/recruiting/board",
+  "seat": "hr",
+  "rank": 0,
+  "module": "recruiting",
+  "area": "Hiring",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/recruiting/interviews",
+  "hash": "#/people/recruiting/interviews",
+  "seat": "hr",
+  "rank": 0,
+  "module": "recruiting",
+  "area": "Hiring",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/recruiting/offers",
+  "hash": "#/people/recruiting/offers",
+  "seat": "hr",
+  "rank": 0,
+  "module": "recruiting",
+  "area": "Hiring",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/recruiting/referrals",
+  "hash": "#/people/recruiting/referrals",
+  "seat": "hr",
+  "rank": 0,
+  "module": "recruiting",
+  "area": "Hiring",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/recruiting/reports",
+  "hash": "#/people/recruiting/reports",
+  "seat": "hr",
+  "rank": 0,
+  "module": "recruiting",
+  "area": "Hiring",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/requests/access",
+  "hash": "#/people/requests/access",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-requests",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/requests/changes",
+  "hash": "#/people/requests/changes",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-requests",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/requests/helpdesk",
+  "hash": "#/people/requests/helpdesk",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-requests",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/requests/splits",
+  "hash": "#/people/requests/splits",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-requests",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/requests/travel",
+  "hash": "#/people/requests/travel",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-requests",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/safety/iloe",
+  "hash": "#/people/safety/iloe",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-safety",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/safety/incidents",
+  "hash": "#/people/safety/incidents",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-safety",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/safety/insurance",
+  "hash": "#/people/safety/insurance",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-safety",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/safety/policies",
+  "hash": "#/people/safety/policies",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-safety",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/talent/skills",
+  "hash": "#/people/talent/skills",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-talent",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": false,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "flat": [
+    "shadow on th \"Khalid Al NuaimiGeneral manager\"",
+    "shadow on th \"Sara HaddadExecutive assistant\"",
+    "shadow on th \"Mariam Al SuwaidiBranch manager\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/people/talent/surveys",
+  "hash": "#/people/talent/surveys",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-talent",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/talent/training",
+  "hash": "#/people/talent/training",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-talent",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/team/cost-centres",
+  "hash": "#/people/team/cost-centres",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-team",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/team/grades",
+  "hash": "#/people/team/grades",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-team",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "buttons": [
+    "raw button \"Archive clerk\" +21"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/people/team/org",
+  "hash": "#/people/team/org",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-team",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": false,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "flat": [
+    "shadow on div \"KNKhalid Al Nuaimi Grade 10B, ExecutiveG\"",
+    "shadow on li \"RFRashid Al Falasi Grade 9B, Head of div\"",
+    "shadow on li \"LKLina Khoury Grade 8B, Senior managerCr\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/people/team/overview",
+  "hash": "#/people/team/overview",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-team",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/team/positions",
+  "hash": "#/people/team/positions",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-team",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/team/sites",
+  "hash": "#/people/team/sites",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-team",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/verify/check",
+  "hash": "#/people/verify/check",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-verify",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "buttons": [
+    "one-word primary \"Check\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/people/verify/expiry",
+  "hash": "#/people/verify/expiry",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-verify",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/verify/intake",
+  "hash": "#/people/verify/intake",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-verify",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/verify/letters",
+  "hash": "#/people/verify/letters",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-verify",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports",
+  "hash": "#/reports",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "buttons": [
+    "raw button \"variance for september\" +3"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/reports/analysis",
+  "hash": "#/reports/analysis",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": false,
+   "empty": null,
+   "buttons": true,
+   "numerals": false,
+   "sidetab": true
+  },
+  "detail": {
+   "flat": [
+    "shadow on button \"Payroll history\""
+   ],
+   "numerals": [
+    "\"AED 9,509,429.79\"",
+    "\"AED 951,900.00\"",
+    "\"AED 951,192.86\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/reports/anomalies",
+  "hash": "#/reports/anomalies",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports-checks",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/ask",
+  "hash": "#/reports/ask",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports-ask",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "buttons": [
+    "raw button \"variance for september\" +3"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/reports/audit",
+  "hash": "#/reports/audit",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/comp-plan",
+  "hash": "#/reports/comp-plan",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports-planning",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": false,
+   "sidetab": true
+  },
+  "detail": {
+   "numerals": [
+    "\"AED 250.00\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/reports/cost-budget",
+  "hash": "#/reports/cost-budget",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports-planning",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": false,
+   "sidetab": true
+  },
+  "detail": {
+   "numerals": [
+    "\"AED 3,899.32 over\"",
+    "\"AED 17,699.32 over\"",
+    "\"AED 20,141.93 under\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/reports/dashboard-hr",
+  "hash": "#/reports/dashboard-hr",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/departments",
+  "hash": "#/reports/departments",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/documents",
+  "hash": "#/reports/documents",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/elements",
+  "hash": "#/reports/elements",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": false,
+   "sidetab": true
+  },
+  "detail": {
+   "numerals": [
+    "\"AED 626,290.32\"",
+    "\"AED 637,000.00\"",
+    "\"−AED 10,709.68\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/reports/employer-cost",
+  "hash": "#/reports/employer-cost",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports-cost",
+  "area": "Finance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/error-remedies",
+  "hash": "#/reports/error-remedies",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports-inspection",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nothing held back\"",
+    "\"Nothing held back\"",
+    "\"Nothing held back\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/reports/files",
+  "hash": "#/reports/files",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/forecast",
+  "hash": "#/reports/forecast",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports-planning",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": false,
+   "sidetab": true
+  },
+  "detail": {
+   "numerals": [
+    "\"AED 707.14 under\"",
+    "\"AED 62.50 over\"",
+    "\"AED 83.33 over\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/reports/gratuity-liability",
+  "hash": "#/reports/gratuity-liability",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports-cost",
+  "area": "Finance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/gratuity-provision",
+  "hash": "#/reports/gratuity-provision",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports-cost",
+  "area": "Finance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/headcount",
+  "hash": "#/reports/headcount",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/inspection",
+  "hash": "#/reports/inspection",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports-inspection",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/inspection/room",
+  "hash": "#/reports/inspection/room",
+  "seat": "hr",
+  "rank": 0,
+  "module": "core",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/it-dashboard",
+  "hash": "#/reports/it-dashboard",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/journal",
+  "hash": "#/reports/journal",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": false,
+   "sidetab": true
+  },
+  "detail": {
+   "numerals": [
+    "\"AED 76,000.00\"",
+    "\"AED 96,250.00\"",
+    "\"AED 135,540.32\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/reports/leave",
+  "hash": "#/reports/leave",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/loans",
+  "hash": "#/reports/loans",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/nationality",
+  "hash": "#/reports/nationality",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/overtime",
+  "hash": "#/reports/overtime",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/owner-brief",
+  "hash": "#/reports/owner-brief",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No valid bank account yet\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/reports/safety-incidents",
+  "hash": "#/reports/safety-incidents",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-safety",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/sign-offs",
+  "hash": "#/reports/sign-offs",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": false,
+   "sidetab": true
+  },
+  "detail": {
+   "numerals": [
+    "\"Rashid Al Falasi, AED 1,180.00\"",
+    "\"Aisha Al Marri, AED 425.00\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/reports/summary",
+  "hash": "#/reports/summary",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/templates",
+  "hash": "#/reports/templates",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports-checks",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No saved views yet. Pick a template and \""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/reports/trend",
+  "hash": "#/reports/trend",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/variance",
+  "hash": "#/reports/variance",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/workforce-plan",
+  "hash": "#/reports/workforce-plan",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports-planning",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/resign",
+  "hash": "#/resign",
+  "seat": "hr",
+  "rank": 0,
+  "module": "resign",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "buttons": [
+    "one-word primary \"Resign\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/resume",
+  "hash": "#/resume",
+  "seat": "hr",
+  "rank": 0,
+  "module": "resume",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No version saved yet.\"",
+    "\"No one is on long leave or back from it.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/setup/access/review",
+  "hash": "#/setup/access/review",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-access",
+  "area": "Security",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/access/roles",
+  "hash": "#/setup/access/roles",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-access",
+  "area": "Security",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/access/rules",
+  "hash": "#/setup/access/rules",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-access",
+  "area": "Security",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": false,
+   "sidetab": true
+  },
+  "detail": {
+   "numerals": [
+    "\"Expense claims up to AED 1,000.00\"",
+    "\"Expense claims over AED 1,000.00\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/setup/access/separation",
+  "hash": "#/setup/access/separation",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-access",
+  "area": "Security",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No one both prepares and signs off a pay\"",
+    "\"No one sees salaries and signs off the r\"",
+    "\"No one both manages access and signs off\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/setup/access/sign-in",
+  "hash": "#/setup/access/sign-in",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-access",
+  "area": "Security",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/access/users",
+  "hash": "#/setup/access/users",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-access",
+  "area": "Security",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/access/who",
+  "hash": "#/setup/access/who",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-access",
+  "area": "Security",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/auditor",
+  "hash": "#/setup/auditor",
+  "seat": "hr",
+  "rank": 0,
+  "module": "reports-inspection",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No auditor has access. Give access for a\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/setup/connections/hooks",
+  "hash": "#/setup/connections/hooks",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-access",
+  "area": "Security",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/connections/keys",
+  "hash": "#/setup/connections/keys",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-access",
+  "area": "Security",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/data/import",
+  "hash": "#/setup/data/import",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-access",
+  "area": "Security",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nothing is imported. Every name, number \""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/setup/data/location",
+  "hash": "#/setup/data/location",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-access",
+  "area": "Security",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/erp/erp",
+  "hash": "#/setup/erp/erp",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-erp",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/erp/gl",
+  "hash": "#/setup/erp/gl",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-erp",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/erp/teams",
+  "hash": "#/setup/erp/teams",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-erp",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/migration/fields",
+  "hash": "#/setup/migration/fields",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/migration/parallel",
+  "hash": "#/setup/migration/parallel",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": false,
+   "empty": null,
+   "buttons": true,
+   "numerals": false,
+   "sidetab": true
+  },
+  "detail": {
+   "flat": [
+    "shadow on button \"First export, before clean-up\""
+   ],
+   "numerals": [
+    "\"AED 97,250.00\"",
+    "\"AED 97,250.00\"",
+    "\"AED 14,650.00\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/setup/more/calendar",
+  "hash": "#/setup/more/calendar",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/more/email-in",
+  "hash": "#/setup/more/email-in",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/more/whatsapp",
+  "hash": "#/setup/more/whatsapp",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/privacy/register",
+  "hash": "#/setup/privacy/register",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-privacy",
+  "area": "Security",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/privacy/requests",
+  "hash": "#/setup/privacy/requests",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-privacy",
+  "area": "Security",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/privacy/run",
+  "hash": "#/setup/privacy/run",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-privacy",
+  "area": "Security",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No leaver record is past its period toda\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/setup/privacy/settings",
+  "hash": "#/setup/privacy/settings",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-privacy",
+  "area": "Security",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/pro",
+  "hash": "#/setup/pro",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pro",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/request-templates",
+  "hash": "#/setup/request-templates",
+  "seat": "hr",
+  "rank": 0,
+  "module": "asks",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/rule-change",
+  "hash": "#/setup/rule-change",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-rule-change",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": false,
+   "sidetab": true
+  },
+  "detail": {
+   "numerals": [
+    "\"AED 54,816.41\"",
+    "\"AED 54,854.17\"",
+    "\"+AED 37.76\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/setup/rules/calendar",
+  "hash": "#/setup/rules/calendar",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-rules",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/rules/company",
+  "hash": "#/setup/rules/company",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-rules",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/rules/deductions",
+  "hash": "#/setup/rules/deductions",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-rules",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/rules/end-of-service",
+  "hash": "#/setup/rules/end-of-service",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-rules",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/rules/holidays",
+  "hash": "#/setup/rules/holidays",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-rules",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/rules/hours",
+  "hash": "#/setup/rules/hours",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-rules",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/rules/leave",
+  "hash": "#/setup/rules/leave",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-rules",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/rules/packs",
+  "hash": "#/setup/rules/packs",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-rules",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No more than five hours in a row without\"",
+    "\"No one may be asked to work more than tw\"",
+    "\"No source yet\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/setup/rules/wps",
+  "hash": "#/setup/rules/wps",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-rules",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/structure/checklists",
+  "hash": "#/setup/structure/checklists",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-structure",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/structure/devices",
+  "hash": "#/setup/structure/devices",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-structure",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/structure/documents",
+  "hash": "#/setup/structure/documents",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-structure",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No end date to track\"",
+    "\"No end date to track\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/setup/structure/exemptions",
+  "hash": "#/setup/structure/exemptions",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-structure",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No IBAN on file: this salary cannot go i\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/setup/structure/grades",
+  "hash": "#/setup/structure/grades",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-team",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "buttons": [
+    "raw button \"Archive clerk\" +21"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/setup/structure/holidays",
+  "hash": "#/setup/structure/holidays",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-structure",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/structure/jobs",
+  "hash": "#/setup/structure/jobs",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-structure",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/structure/kpis",
+  "hash": "#/setup/structure/kpis",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-structure",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/structure/letters",
+  "hash": "#/setup/structure/letters",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-structure",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/setup/structure/sign-off",
+  "hash": "#/setup/structure/sign-off",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-structure",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No amount limit\"",
+    "\"No amount limit\"",
+    "\"No amount limit\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/setup/who-signs",
+  "hash": "#/setup/who-signs",
+  "seat": "hr",
+  "rank": 0,
+  "module": "asks",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/time-off",
+  "hash": "#/time-off",
+  "seat": "hr",
+  "rank": 0,
+  "module": "nav",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": false,
+   "empty": false,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "flat": [
+    "shadow on ul \"Noora Al Shamsi Grade 3C, OfficerReports\""
+   ],
+   "empty": [
+    "\"No fixed balance. How each day is paid f\""
+   ],
+   "buttons": [
+    "raw button \"Previous month\" +1"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/time-off/against",
+  "hash": "#/time-off/against",
+  "seat": "hr",
+  "rank": 0,
+  "module": "time",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/time-off/attendance",
+  "hash": "#/time-off/attendance",
+  "seat": "hr",
+  "rank": 0,
+  "module": "time",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/time-off/balances",
+  "hash": "#/time-off/balances",
+  "seat": "hr",
+  "rank": 0,
+  "module": "time",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/time-off/clock-log",
+  "hash": "#/time-off/clock-log",
+  "seat": "hr",
+  "rank": 0,
+  "module": "clock",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No clock events yet today.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/time-off/more/comp-off",
+  "hash": "#/time-off/more/comp-off",
+  "seat": "hr",
+  "rank": 0,
+  "module": "time-finish",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"None to take\"",
+    "\"None to take\"",
+    "\"None to take\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/time-off/more/corrections",
+  "hash": "#/time-off/more/corrections",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-exit",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/time-off/more/cover",
+  "hash": "#/time-off/more/cover",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-exit",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/time-off/more/encash",
+  "hash": "#/time-off/more/encash",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-exit",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/time-off/more/grants",
+  "hash": "#/time-off/more/grants",
+  "seat": "hr",
+  "rank": 0,
+  "module": "time-finish",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/time-off/more/kiosk",
+  "hash": "#/time-off/more/kiosk",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-exit",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/time-off/more/leave-for",
+  "hash": "#/time-off/more/leave-for",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-exit",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/time-off/more/liability",
+  "hash": "#/time-off/more/liability",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-exit",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/time-off/more/phone",
+  "hash": "#/time-off/more/phone",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-exit",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/time-off/more/wfh",
+  "hash": "#/time-off/more/wfh",
+  "seat": "hr",
+  "rank": 0,
+  "module": "people-exit",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/time-off/overtime",
+  "hash": "#/time-off/overtime",
+  "seat": "hr",
+  "rank": 0,
+  "module": "time",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/time-off/overtime/crew",
+  "hash": "#/time-off/overtime/crew",
+  "seat": "hr",
+  "rank": 0,
+  "module": "time",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/time-off/plan",
+  "hash": "#/time-off/plan",
+  "seat": "hr",
+  "rank": 0,
+  "module": "time",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/time-off/punches",
+  "hash": "#/time-off/punches",
+  "seat": "hr",
+  "rank": 0,
+  "module": "time",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/time-off/register",
+  "hash": "#/time-off/register",
+  "seat": "hr",
+  "rank": 0,
+  "module": "time",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/time-off/roster",
+  "hash": "#/time-off/roster",
+  "seat": "hr",
+  "rank": 0,
+  "module": "time",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": false,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "flat": [
+    "gradient on span",
+    "gradient on span",
+    "gradient on td"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/time-off/schedules",
+  "hash": "#/time-off/schedules",
+  "seat": "hr",
+  "rank": 0,
+  "module": "ops",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/time-off/shifts",
+  "hash": "#/time-off/shifts",
+  "seat": "hr",
+  "rank": 0,
+  "module": "shifts",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "buttons": [
+    "raw button \"Change Khalid Al Nuaimi, Mon 2 November\" +153"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/time-off/shifts/pay",
+  "hash": "#/time-off/shifts/pay",
+  "seat": "hr",
+  "rank": 0,
+  "module": "shifts",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "buttons": [
+    "one-word primary \"Consolidate\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/time-off/shifts/reports",
+  "hash": "#/time-off/shifts/reports",
+  "seat": "hr",
+  "rank": 0,
+  "module": "shifts",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/time-off/tasks",
+  "hash": "#/time-off/tasks",
+  "seat": "hr",
+  "rank": 0,
+  "module": "ops",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/time-off/team-today",
+  "hash": "#/time-off/team-today",
+  "seat": "hr",
+  "rank": 0,
+  "module": "ops",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/time-off/today",
+  "hash": "#/time-off/today",
+  "seat": "hr",
+  "rank": 0,
+  "module": "ops",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nobody is unexplained today. The check r\"",
+    "\"No attendance logged and no leave booked\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/warnings",
+  "hash": "#/warnings",
+  "seat": "hr",
+  "rank": 0,
+  "module": "warnings",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No case yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/absence/person/:id",
+  "hash": "#/absence/person/emp-017",
+  "seat": "finance_officer",
+  "rank": 2,
+  "module": "absence",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/fleet/mine",
+  "hash": "#/fleet/mine",
+  "seat": "finance_officer",
+  "rank": 2,
+  "module": "fleet",
+  "area": "Assets and IT",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/access-request",
+  "hash": "#/me/access-request",
+  "seat": "finance_officer",
+  "rank": 2,
+  "module": "people-requests",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/appraisal",
+  "hash": "#/me/appraisal",
+  "seat": "finance_officer",
+  "rank": 2,
+  "module": "people-appraisal",
+  "area": "Performance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/attendance",
+  "hash": "#/me/attendance",
+  "seat": "finance_officer",
+  "rank": 2,
+  "module": "clock",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "buttons": [
+    "raw button \"1 October: Present\" +30"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/calendar",
+  "hash": "#/me/calendar",
+  "seat": "finance_officer",
+  "rank": 2,
+  "module": "people-requests",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/change-details",
+  "hash": "#/me/change-details",
+  "seat": "finance_officer",
+  "rank": 2,
+  "module": "people-requests",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/clock",
+  "hash": "#/me/clock",
+  "seat": "finance_officer",
+  "rank": 2,
+  "module": "clock",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"You have not logged attendance today.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/documents",
+  "hash": "#/me/documents",
+  "seat": "finance_officer",
+  "rank": 2,
+  "module": "me",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/expenses",
+  "hash": "#/me/expenses",
+  "seat": "finance_officer",
+  "rank": 2,
+  "module": "nav",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/hr-requests",
+  "hash": "#/me/hr-requests",
+  "seat": "finance_officer",
+  "rank": 2,
+  "module": "people-requests",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/kpis",
+  "hash": "#/me/kpis",
+  "seat": "finance_officer",
+  "rank": 2,
+  "module": "nav",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/leave",
+  "hash": "#/me/leave",
+  "seat": "finance_officer",
+  "rank": 2,
+  "module": "me",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No requests yet. Leave you ask for shows\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/payslips",
+  "hash": "#/me/payslips",
+  "seat": "finance_officer",
+  "rank": 2,
+  "module": "me",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/profile",
+  "hash": "#/me/profile",
+  "seat": "finance_officer",
+  "rank": 2,
+  "module": "me",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/report-incident",
+  "hash": "#/me/report-incident",
+  "seat": "finance_officer",
+  "rank": 2,
+  "module": "time-finish",
+  "area": "Time and attendance",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/requests",
+  "hash": "#/me/requests",
+  "seat": "finance_officer",
+  "rank": 2,
+  "module": "me",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": false,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "flat": [
+    "shadow on li \"Annual leave22 Sep – 26 Sep · 5 working \""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/sign",
+  "hash": "#/me/sign",
+  "seat": "finance_officer",
+  "rank": 2,
+  "module": "people-esign",
+  "area": "Documents and PRO",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/people/team/org/:id",
+  "hash": "#/people/team/org/emp-017",
+  "seat": "finance_officer",
+  "rank": 2,
+  "module": "people-team",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": false,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ],
+   "flat": [
+    "shadow on div \"KNKhalid Al Nuaimi Grade 10B, ExecutiveG\"",
+    "shadow on li \"RFRashid Al Falasi Grade 9B, Head of div\"",
+    "shadow on li \"LKLina Khoury Grade 8B, Senior managerCr\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/warnings/person/:id",
+  "hash": "#/warnings/person/emp-017",
+  "seat": "finance_officer",
+  "rank": 2,
+  "module": "warnings",
+  "area": "People",
+  "checks": {
+   "head": true,
+   "crumbs": false,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "crumbs": [
+    "no breadcrumb links"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/intel/merge-shared",
+  "hash": "#/intel/merge-shared",
+  "seat": "gm",
+  "rank": 1,
+  "module": "intel-workforce",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nothing has been shared with you.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/reports/board-pack",
+  "hash": "#/reports/board-pack",
+  "seat": "gm",
+  "rank": 1,
+  "module": "nav",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/reports/dashboard-exec",
+  "hash": "#/reports/dashboard-exec",
+  "seat": "gm",
+  "rank": 1,
+  "module": "reports",
+  "area": "Reports",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/me/cover",
+  "hash": "#/me/cover",
+  "seat": "branch_manager",
+  "rank": 9,
+  "module": "nav",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No cover set\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/me/team-reviews",
+  "hash": "#/me/team-reviews",
+  "seat": "branch_manager",
+  "rank": 9,
+  "module": "nav",
+  "area": "Me",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No one in your team is on probation.\""
+   ]
+  },
+  "threw": null
+ }
+]

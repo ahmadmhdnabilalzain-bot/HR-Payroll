@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
+import { Empty } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { AmountInput, Amt, Page, Status, Tabs } from "./Bits";
 import { mayWork } from "./access";
 import type { Pay } from "./usePay";
+import { proRefOfBatch } from "../pro/money";
+import { sayIn as sayPro } from "../pro/words";
 import { tryAmt } from "./util";
 import { batchOf, batchTotal } from "./world";
 import s from "./payables.module.css";
@@ -14,6 +17,12 @@ export function BankCheck(p: { pay: Pay }) {
   const { pay } = p;
   const { say, w, rec } = pay;
   const toast = useToast();
+  const proSay = sayPro(pay.lang);
+  const proTag = (batchId: string) => {
+    const ref = proRefOfBatch(pay.state, batchId);
+    return ref === null ? null : <span className={s.muted}>
+      {proSay("stm.pro", { ref })}</span>;
+  };
   const [date, setDate] = useState(pay.today);
   const [text, setText] = useState("");
   const [amt, setAmt] = useState("");
@@ -30,13 +39,16 @@ export function BankCheck(p: { pay: Pay }) {
     toast.show(say("stm.added"));
   };
   return (
-    <Page title={say("stm.title")}>
+    <Page title={say("stm.title")} lede={say("stm.intro")}
+      state={rec.unexplained.length > 0
+        ? { word: say("ps.unexplained", { n: rec.unexplained.length }),
+          tone: "warning" }
+        : { word: say("ps.allMatched"), tone: "success" }}>
       <Tabs at="statement" say={say} />
-      <p className={s.muted}>{say("stm.intro")}</p>
       <p className={s.honest}>{say("stm.honest")}</p>
       <h2 className={s.h2}>{say("stm.matched")}</h2>
-      {rec.matched.length === 0 && <p className={s.muted}>
-        {say("stm.noneMatched")}</p>}
+      {rec.matched.length === 0 && <Empty compact
+        title={say("stm.noneMatched")} />}
       <ul className={s.rows}>
         {rec.matched.map((m) => {
           const bt = batchOf(w, m.batchId);
@@ -57,8 +69,8 @@ export function BankCheck(p: { pay: Pay }) {
         })}
       </ul>
       <h2 className={s.h2}>{say("stm.notOn")}</h2>
-      {rec.notOnStatement.length === 0 && <p className={s.muted}>
-        {say("stm.noneMissing")}</p>}
+      {rec.notOnStatement.length === 0 && <Empty compact
+        title={say("stm.noneMissing")} />}
       <ul className={s.rows}>
         {rec.notOnStatement.map((id) => {
           const bt = batchOf(w, id);
@@ -69,6 +81,7 @@ export function BankCheck(p: { pay: Pay }) {
                   <strong>{bt.ref}</strong></a>
                 <span className={s.muted}>{say("stm.paidOn", {
                   day: pay.day(bt.paidOn) })}</span>
+                {proTag(bt.id)}
               </div>
               <div className={s.rowSide}><Status state="waiting"
                 word={say("stm.notYet")} /><Amt n={batchTotal(w, bt)} />
@@ -78,8 +91,8 @@ export function BankCheck(p: { pay: Pay }) {
       </ul>
       <h2 className={s.h2}>{say("stm.unexplained")}</h2>
       <p className={s.muted}>{say("stm.unexplainedNote")}</p>
-      {rec.unexplained.length === 0 && <p className={s.muted}>
-        {say("stm.noneUnexplained")}</p>}
+      {rec.unexplained.length === 0 && <Empty compact
+        title={say("stm.noneUnexplained")} />}
       <ul className={s.rows}>
         {rec.unexplained.map((l) => (
           <li key={l.id} className={s.row}>

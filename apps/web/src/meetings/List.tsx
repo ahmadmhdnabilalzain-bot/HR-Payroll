@@ -1,0 +1,85 @@
+import { hrefOf } from "../demo/route";
+import b from "../ui/button.module.css";
+import { RowLink } from "../ui/RowLink";
+import { mayRead } from "./access";
+import { endTime, meetsOn, type Meeting } from "./model";
+import { useMeetings, type Mt } from "./useMeetings";
+import s from "./meetings.module.css";
+
+const key = (m: Meeting): string => `${m.date}${m.time}`;
+
+/** "3 of 4 accepted": invitees who accepted, of those invited. */
+export const accepted = (m: Meeting): number =>
+  m.invitees.filter((i) => i.reply === "accepted").length;
+
+function Row(p: { o: Mt; m: Meeting }) {
+  const { o, m } = p;
+  const { say } = o;
+  const mine = m.invitees.find((i) => i.personId === o.me);
+  const when = say("core.when", { date: o.day(m.date), from: m.time,
+    to: endTime(m.time, m.durationMin) });
+  return (
+    <li><RowLink className={s.row} href={hrefOf("meetings", m.id)}
+      data-meeting={m.id}>
+      <span className={s.rowMain}>
+        <span className={s.rowTitle}>{m.title}</span>
+        <span>{when}</span>
+        <span className={s.muted}>{say("list.by",
+          { name: o.person(m.organiserId) })}{m.organiserId === o.me
+          ? ` ${say("core.you")}` : ""}</span>
+      </span>
+      <span className={s.rowSide}>
+        {m.cancelled !== null && <span className={s.badge}
+          data-dashed="true">{say("core.cancelled")}</span>}
+        {m.oneOne && <span className={s.badge}>{say("core.oneOne")}</span>}
+        <span>{say("list.replies", { n: accepted(m),
+          total: m.invitees.length })}</span>
+        <span className={s.muted}>{mine !== undefined
+          ? say("list.mine", { reply: say(`core.reply.${mine.reply}`) })
+          : m.organiserId === o.me ? say("list.yours") : ""}</span>
+      </span>
+    </RowLink></li>
+  );
+}
+
+function Group(p: { o: Mt; id: string; title: string; items: Meeting[] }) {
+  if (p.items.length === 0) return null;
+  return (
+    <section aria-labelledby={p.id}>
+      <h2 className={s.h2} id={p.id}>{p.title}</h2>
+      <ul className={s.rows}>{p.items.map((m) =>
+        <Row key={m.id} o={p.o} m={m} />)}</ul>
+    </section>
+  );
+}
+
+/** Meetings the viewer may read: today, upcoming, then past and
+ * cancelled. HR and the General Manager see all of them. */
+export function MeetingsList() {
+  const o = useMeetings();
+  const { say, today } = o;
+  const seen = o.state.meetings.items.filter((m) =>
+    mayRead(o.state, o.me, m)).sort((a, c) => key(a).localeCompare(key(c)));
+  const live = seen.filter((m) => m.cancelled === null);
+  const todays = live.filter((m) => meetsOn(m, today));
+  const upcoming = live.filter((m) => m.date > today ||
+    (m.repeat !== "none" && !meetsOn(m, today)));
+  const past = seen.filter((m) => !live.includes(m) ||
+    (m.date < today && m.repeat === "none"));
+  const rest = upcoming.filter((m) => !todays.includes(m) &&
+    !past.includes(m));
+  return (
+    <div className={s.wrap}>
+      <h1 className={s.h1}>{say("core.title")}</h1>
+      <p className={s.honest}>{say("list.lede")}</p>
+      {o.may ? <p><a className={`${b.btn} ${b.primary}`} data-new-meeting
+        href={hrefOf("meetings", "new")}>{say("list.new")}</a></p>
+        : <p className={s.muted}>{say("list.readOnly")}</p>}
+      {seen.length === 0 && <p className={s.muted}>{say("list.none")}</p>}
+      <Group o={o} id="mt-today" title={say("list.today")} items={todays} />
+      <Group o={o} id="mt-up" title={say("list.upcoming")} items={rest} />
+      <Group o={o} id="mt-past" title={say("list.past")}
+        items={[...past].reverse()} />
+    </div>
+  );
+}

@@ -15,6 +15,7 @@ import type { SandboxDraftSpec } from "../../demo/sandbox-state";
 import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey } from "../../i18n/t";
 import { actorOf } from "../../setup/rules/actor";
 import b from "../../ui/button.module.css";
 import { useMaskText } from "../../ui/mask";
@@ -28,21 +29,19 @@ import { employerExplain, personExplain, totalEmployerExplain,
 import { useSandbox } from "./load";
 import s from "./sandbox.module.css";
 
-const KINDS: { kind: SandboxKind; label: string }[] = [
-  { kind: "housing-raise", label: "Raise housing allowance" },
-  { kind: "new-allowance", label: "Add transport top-up" },
-  { kind: "overtime-rates", label: "Change overtime rates" },
+const KINDS: { kind: SandboxKind; label: MessageKey }[] = [
+  { kind: "housing-raise", label: "swPay.sbxHousing" },
+  { kind: "new-allowance", label: "swPay.sbxTransport" },
+  { kind: "overtime-rates", label: "swPay.sbxOvertime" },
 ];
-
-const pageLede = (): string => "Try a change to how people are paid " +
-  "and see October worked out again for the people it reaches. " +
-  SANDBOX_NOT_SAVED();
 
 /** The pay-structure sandbox (R41): a what-if, never the real run. */
 export function Sandbox() {
   const { options, run } = useSandbox();
   const { data, state, dispatch } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
+  const pageLede = (): string =>
+    t("swPay.sbxLede", { notSaved: SANDBOX_NOT_SAVED() });
   const toast = useToast();
   const mask = useMaskText();
   const actor = actorOf(data, state);
@@ -64,15 +63,16 @@ export function Sandbox() {
       net: result.totals.net, gross: result.totals.gross,
       employerCost: result.totals.employerCost, by: actor.who,
       role: state.role, on: actor.on } });
-    toast.show("Saved as a draft plan. The October run is unchanged.",
+    toast.show(t("swPay.sbxToastSaved"),
       () => dispatch({ type: "sandbox-unsave",
         id: `sandbox-plan-${state.nextSandbox}` }));
   };
   const discard = (): void => {
     if (draft === null) return;
     dispatch({ type: "sandbox-discard", draft: draft as SandboxDraftSpec });
-    toast.show("Draft discarded.", () => dispatch({ type: "sandbox-restore",
-      draft: draft as SandboxDraftSpec }));
+    toast.show(t("swPay.sbxToastDiscard"),
+      () => dispatch({ type: "sandbox-restore",
+        draft: draft as SandboxDraftSpec }));
   };
 
   // A saved plan slides in, a taken-back one fades (listEnter.ts).
@@ -80,11 +80,10 @@ export function Sandbox() {
   useListFlip(plansHost, state.sandboxPlans.map((p) => p.id));
   const plans = (
     <section className={s.plans} aria-labelledby="sb-plans">
-      <h2 id="sb-plans">Draft plans</h2>
+      <h2 id="sb-plans">{t("swPay.sbxPlans")}</h2>
       <div className={m.host} ref={plansHost}>
       {state.sandboxPlans.length === 0 ? (
-        <p className={s.muted}>None saved yet. Try a change, then choose
-          Save as draft plan.</p>
+        <p className={s.muted}>{t("swPay.sbxNoneSaved")}</p>
       ) : (
         <ul className={s.planList}>
           {state.sandboxPlans.map((p) => (
@@ -92,17 +91,17 @@ export function Sandbox() {
               <div>
                 <strong>{mask(p.title)}</strong>
                 <span className={s.muted}>
-                  {p.people} {p.people === 1 ? "person" : "people"}; net
-                  pay{" "}
-                  <Money value={p.net} size="sm" tween={false} signed />.
-                  Saved by {p.by}, {formatDate(p.on, lang)}. Draft only.
+                  {t("swPay.sbxPlanLead", { count: p.people })}{" "}
+                  <Money value={p.net} size="sm" tween={false} signed />
+                  {t("swPay.sbxPlanTail", { by: p.by,
+                    date: formatDate(p.on, lang) })}
                 </span>
               </div>
               <button type="button" className={`${b.btn} ${b.quiet}`}
                 onClick={() => {
                   dispatch({ type: "sandbox-unsave", id: p.id });
-                  toast.show("Draft plan taken back.");
-                }}>Take back</button>
+                  toast.show(t("swPay.sbxToastBack"));
+                }}>{t("swPay.shTakeBack")}</button>
             </li>
           ))}
         </ul>
@@ -112,10 +111,11 @@ export function Sandbox() {
   );
 
   const picker = (
-    <form className={s.picker} aria-label="Draft change"
+    <form className={s.picker} aria-label={t("swPay.sbxDraftChange")}
       onSubmit={(e) => e.preventDefault()}>
       {draft === null ? (
-        <div className={s.presets} role="group" aria-label="Start from">
+        <div className={s.presets} role="group"
+          aria-label={t("swPay.sbxStartFrom")}>
           {options.presets.map((p) => (
             <button key={p.id} type="button" className={s.preset}
               onClick={() => pick(p.draft)}>{p.title}</button>
@@ -123,28 +123,28 @@ export function Sandbox() {
         </div>
       ) : (
         <div className={s.fields}>
-          <label className={s.field}><span>Change</span>
+          <label className={s.field}><span>{t("swPay.sbxChange")}</span>
             <select value={draft.kind}
               onChange={(e) => pick(preset(e.target.value as SandboxKind))}>
               {KINDS.map((k) => (
-                <option key={k.kind} value={k.kind}>{k.label}</option>
+                <option key={k.kind} value={k.kind}>{t(k.label)}</option>
               ))}
             </select></label>
           {draft.kind !== "overtime-rates" && (
-            <label className={s.field}><span>Grade</span>
+            <label className={s.field}><span>{t("swPay.sbxGrade")}</span>
               <select value={draft.grade ?? ""}
                 onChange={(e) => pick({ ...draft, grade:
                   e.target.value === "" ? null : Number(e.target.value) })}>
-                <option value="">Everyone</option>
+                <option value="">{t("swPay.holdEveryone")}</option>
                 {options.grades.map((g) => (
                   <option key={g.grade} value={g.grade}>
-                    {g.text}, {g.people} {g.people === 1 ? "person"
-                      : "people"}</option>
+                    {t("swPay.sbxGradeOpt", { text: g.text,
+                      count: g.people })}</option>
                 ))}
               </select></label>
           )}
           {draft.kind === "housing-raise" && (
-            <label className={s.field}><span>Rise</span>
+            <label className={s.field}><span>{t("swPay.sbxRise")}</span>
               <select value={draft.percentBps} onChange={(e) =>
                 pick({ ...draft, percentBps: Number(e.target.value) })}>
                 {options.percents.map((x) => (
@@ -153,7 +153,8 @@ export function Sandbox() {
               </select></label>
           )}
           {draft.kind === "new-allowance" && (
-            <label className={s.field}><span>Amount a month</span>
+            <label className={s.field}>
+              <span>{t("swPay.sbxAmountMonth")}</span>
               <select value={String(draft.monthly)} onChange={(e) =>
                 pick({ ...draft, monthly: fils(BigInt(e.target.value)) })}>
                 {options.allowances.map((x) => (
@@ -164,14 +165,14 @@ export function Sandbox() {
           )}
           {draft.kind === "overtime-rates" && (
             <>
-              <label className={s.field}><span>Day uplift</span>
+              <label className={s.field}><span>{t("swPay.sbxDay")}</span>
                 <select value={draft.dayBps} onChange={(e) =>
                   pick({ ...draft, dayBps: Number(e.target.value) })}>
                   {options.dayUplifts.map((x) => (
                     <option key={x.bps} value={x.bps}>{x.text}</option>
                   ))}
                 </select></label>
-              <label className={s.field}><span>Night uplift</span>
+              <label className={s.field}><span>{t("swPay.sbxNight")}</span>
                 <select value={draft.nightBps} onChange={(e) =>
                   pick({ ...draft, nightBps: Number(e.target.value) })}>
                   {options.nightUplifts.map((x) => (
@@ -189,32 +190,31 @@ export function Sandbox() {
   if (draft === null || result === null) {
     return (
       <div className={s.page}>
-        <PageHead title="Pay-structure sandbox" lede={pageLede()}
-          crumbs={[{ label: "Pay run", href: hrefOf("pay-run") }]}
+        <PageHead title={t("swPay.sbxTitle")} lede={pageLede()}
+          crumbs={[{ label: t("swPay.sbxCrumb"), href: hrefOf("pay-run") }]}
           actions={draft === null ? undefined : (
             <button type="button" className={`${b.btn} ${b.quiet}`}
-              onClick={discard}>Discard</button>)} />
+              onClick={discard}>{t("swPay.sbxDiscard")}</button>)} />
         {picker}
         {draft === null && (
-          <p className={s.muted}>Pick a change to start. October is worked
-            out again in the sandbox; the real run never moves.</p>
+          <p className={s.muted}>{t("swPay.sbxPick")}</p>
         )}
         {plans}
       </div>
     );
   }
 
-  const t = result.totals;
+  const tot = result.totals;
   const rows: Cell[][] = result.rows.map((r) => [r.name, r.gradeText,
     { fils: r.difference.net, signed: true },
     { fils: r.difference.gross, signed: true },
     r.pensionNotComputed
-      ? `${r.display.employerCost}; pension: Not computed`
+      ? t("swPay.sbxPension", { cost: r.display.employerCost })
       : { fils: r.difference.employerCost, signed: true }]);
-  const total: Cell[] = [`Whole run, ${result.rows.length} of ${
-    result.rows.length + result.unchanged}`, "",
-  { fils: t.net, signed: true }, { fils: t.gross, signed: true },
-  { fils: t.employerCost, signed: true }];
+  const total: Cell[] = [t("swPay.sbxWhole", { n: result.rows.length,
+    total: result.rows.length + result.unchanged }), "",
+  { fils: tot.net, signed: true }, { fils: tot.gross, signed: true },
+  { fils: tot.employerCost, signed: true }];
   const explain = (row: number, col: number) => {
     if (col !== 2 && col !== 4) return undefined;
     if (row === result.rows.length) {
@@ -229,35 +229,37 @@ export function Sandbox() {
 
   return (
     <>
-      <ReportPage id="sb-title" title="Pay-structure sandbox"
-        crumbs={[{ label: "Pay run", href: hrefOf("pay-run") }]}
+      <ReportPage id="sb-title" title={t("swPay.sbxTitle")}
+        crumbs={[{ label: t("swPay.sbxCrumb"), href: hrefOf("pay-run") }]}
         period={`${detail}. ${SANDBOX_NOT_SAVED()} ${result.scopeText}. ` +
           result.summaryText}
         meta={picker}
-        figure={{ label: "Change to net pay", value: (
-          <Money value={t.net} size="lg" tween={false} signed />),
+        figure={{ label: t("swPay.sbxChangeNet"), value: (
+          <Money value={tot.net} size="lg" tween={false} signed />),
         explanation: totalExplain(result, detail) }}
-        columns={[{ label: "Person" }, { label: "Grade" },
-          { label: "Net pay", end: true }, { label: "Gross pay", end: true },
-          { label: "Employer cost", end: true }]}
+        columns={[{ label: t("swPay.shPerson") },
+          { label: t("swPay.sbxGrade") },
+          { label: t("swPay.shNetPay"), end: true },
+          { label: t("swPay.shGrossPay"), end: true },
+          { label: t("swPay.sbxEmployerCost"), end: true }]}
         rows={rows} total={total} explain={explain}
         csvName="pay-sandbox-draft-2026-10.csv"
         actions={(
           <>
             <button type="button" className={`${b.btn} ${b.quiet}`}
-              onClick={discard}>Discard</button>
+              onClick={discard}>{t("swPay.sbxDiscard")}</button>
             <button type="button" className={`${b.btn} ${b.primary}`}
               disabled={saved || result.rows.length === 0}
-              onClick={save}>{saved ? "Saved as draft plan"
-                : "Save as draft plan"}</button>
+              onClick={save}>{t(saved ? "swPay.sbxSavedBtn"
+                : "swPay.sbxSaveBtn")}</button>
           </>
         )}
-        note={`Changes are against October as run: net pay ` +
-          `${mask(result.display.runNet)} in the sandbox. ${EMPLOYER_NOTE}`} />
+        note={t("swPay.sbxNote", { net: mask(result.display.runNet),
+          note: EMPLOYER_NOTE })} />
       <div className={s.below}>
         {plans}
         <span className="visually-hidden" aria-live="polite">
-          {saved ? "Saved as a draft plan" : ""}</span>
+          {saved ? t("swPay.sbxSavedLive") : ""}</span>
       </div>
     </>
   );

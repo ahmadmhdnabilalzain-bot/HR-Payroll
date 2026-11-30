@@ -36,36 +36,57 @@ export interface ContribRow { person: ElPerson; days: Days;
 const onDate = (year: number, month: number): string =>
   `${year}-${String(month).padStart(2, "0")}-01`;
 
+const BASE_KEY = "gpssaContributionSalaryBase";
+
+/** With 'Compute pension' OFF a line is Not computed, as the owner
+ * ruled: the salary base is shown as not read, whatever the packs say. */
+function gated(l: ContribLine): ContribLine {
+  if (!l.computed) return l;
+  const label = l.values.find((v) => v.key === BASE_KEY)?.label ??
+    "Contribution salary base";
+  const values = l.values.map((v) => v.key === BASE_KEY
+    ? { ...v, value: null, status: "unsourced" as const, source: null }
+    : v);
+  return { ...l, computed: false, amount: null, fullMonth: null,
+    salary: null, factor: null, steps: [], values,
+    reasons: [`${label}: no source in the rule packs while the ` +
+      "setting Compute pension is off"] };
+}
+
 /** The lines for one person and their days in the month. */
 export function linesFor(p: ElPerson, days: Days, scheme: ContribScheme,
-  year: number, month: number): ContribLine[] {
+  year: number, month: number, computePension = false): ContribLine[] {
   const allowances = fils(p.allowances.reduce((s, a) => s + a.monthly,
     0n));
-  return proratedContributions({ scheme, onDate: onDate(year, month),
-    basic: p.basic, allowances, daysWorked: days.daysWorked,
-    daysInMonth: days.daysInMonth, partial: days.partial });
+  const lines = proratedContributions({ scheme,
+    onDate: onDate(year, month), basic: p.basic, allowances,
+    daysWorked: days.daysWorked, daysInMonth: days.daysInMonth,
+    partial: days.partial });
+  return computePension ? lines : lines.map(gated);
 }
 
 /** Every national employed in the month, with their lines. */
 export function contribRows(people: readonly ElPerson[],
-  scheme: ContribScheme, year: number, month: number): ContribRow[] {
+  scheme: ContribScheme, year: number, month: number,
+  computePension = false): ContribRow[] {
   return people.flatMap((p) => {
     const days = daysEmployedIn(p.joiningDate, p.leavingDate, year, month);
     if (days.daysWorked === 0) return [];
     return [{ person: p, days, lines: linesFor(p, days, scheme, year,
-      month) }];
+      month, computePension) }];
   });
 }
 
 /** A what-if: the person joining on, or leaving on, `date`. */
 export function tryRow(p: ElPerson, scheme: ContribScheme, date: string,
-  which: "joining" | "leaving"): ContribRow | null {
+  which: "joining" | "leaving", computePension = false): ContribRow | null {
   const [y, m] = [Number(date.slice(0, 4)), Number(date.slice(5, 7))];
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
   try {
     const days = which === "joining" ? daysEmployedIn(date, null, y, m)
       : daysEmployedIn("1900-01-01", date, y, m);
-    return { person: p, days, lines: linesFor(p, days, scheme, y, m) };
+    return { person: p, days, lines: linesFor(p, days, scheme, y, m,
+        computePension) };
   } catch (e) {
     // A date that is not real, or before the rule packs begin.
     if (e instanceof EngineError) return null;

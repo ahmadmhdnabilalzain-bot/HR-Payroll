@@ -6,6 +6,7 @@ import {
 import { openApprovals } from "../../demo/approvals";
 import { useDemo } from "../../demo/state";
 import { hrefOf } from "../../demo/route";
+import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { StatusPill } from "../../ui/templates";
 import { awayToday } from "../../okr/store";
@@ -22,6 +23,7 @@ import s from "./gov.module.css";
  * checked, never moved. Each reroute can be taken back.
  */
 export function RoutingPage() {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const v = viewerOf(data, state);
   const g = gate(v, "routing");
@@ -35,22 +37,23 @@ export function RoutingPage() {
   const todo = rows.filter((r) => r.verdict.kind !== "ok" &&
     r.applied === null && r.confirmed === null).length;
   return (
-    <GovPage id="route-h" title="Approval routing"
-      lede="When someone who must sign is away, has left or is late, the
-        step goes to the stand-in the signing table names. A person still
-        signs every step."
-      back={{ label: "Governance", href: govHref() }}>
-      <Strip items={[["Sample steps", rows.length], ["Rerouted", moved],
-        ["Need a person's decision", todo]]} />
-      <p className={s.note}>The rule: {ROUTE_RULE} A step is late after{" "}
-        {sla} hours (set in the governance settings).</p>
-      <Block id="route-live" title="The live approvals">
-        <p className={s.muted}>{live.length} approvals wait in the
-          product; {needing === 0 ? "none needs a stand-in today"
-            : `${needing} wait for someone on leave`}. The demo checks
-          them and never moves them.</p>
+    <GovPage id="route-h" title={t("swIntelGov.routeTitle")}
+      state={todo > 0 ? { word: t("swW2B.routeNeedPerson",
+        { n: String(todo) }), tone: "warning" }
+        : { word: t("swW2B.routeAllRouted"), tone: "success" }}
+      lede={t("swIntelGov.routeLede")}
+      back={{ label: t("swIntelGov.govName"), href: govHref() }}>
+      <Strip items={[[t("swIntelGov.routeSamples"), rows.length],
+        [t("swIntelGov.routeRerouted"), moved],
+        [t("swIntelGov.routeNeedDecision"), todo]]} />
+      <p className={s.note}>{t("swIntelGov.routeRule", { rule: ROUTE_RULE,
+        sla })}</p>
+      <Block id="route-live" title={t("swIntelGov.routeLiveTitle")}>
+        <p className={s.muted}>{t("swIntelGov.routeLive", { n: live.length,
+          state: needing === 0 ? t("swIntelGov.routeLiveNone")
+            : t("swIntelGov.routeLiveSome", { n: needing }) })}</p>
       </Block>
-      <Block id="route-queue" title="Sample queue">
+      <Block id="route-queue" title={t("swIntelGov.routeQueue")}>
         <ul className={s.list}>
           {rows.map((r) => <Step key={r.sample.id} r={r}
             may={canAct(v, "routing")} />)}
@@ -62,77 +65,89 @@ export function RoutingPage() {
 }
 
 function Step(p: { r: RouteRow; may: boolean }) {
+  const { t } = useLocale();
   const { data, dispatch } = useDemo();
   const run = useGovDo();
   const { sample, verdict, applied, confirmed } = p.r;
-  const name = (id: string | null): string => id === null ? "nobody"
+  const name = (id: string | null): string => id === null
+    ? t("swIntelGov.routeNobody")
     : data.employee(id).name.en;
   const role = sample.chain[sample.index]!;
-  const chain = sample.chain.map((x) => SIGN_ROLE_TEXT[x]).join(" then ");
+  const chain = sample.chain.map((x) => SIGN_ROLE_TEXT[x])
+    .join(` ${t("swIntelGov.routeThen")} `);
   return (
     <li className={s.card}>
       <div className={s.cardHead}>
         <h3 className={s.cardTitle}>{sample.title}</h3>
         <StatusPill tone={verdict.kind === "ok" ? "ok" : applied !== null
           || confirmed !== null ? "done" : "warn"}>
-          {verdict.kind === "ok" ? "On track" : applied !== null
-            ? "Rerouted" : confirmed !== null ? "Proposal confirmed"
-              : verdict.kind === "reroute" ? "Needs a stand-in"
-                : "Needs the owner"}</StatusPill>
+          {verdict.kind === "ok" ? t("swIntelGov.routeOnTrack")
+            : applied !== null ? t("swIntelGov.routeRerouted")
+              : confirmed !== null ? t("swIntelGov.routeConfirmed")
+                : verdict.kind === "reroute"
+                  ? t("swIntelGov.routeNeedsStandIn")
+                  : t("swIntelGov.routeNeedsOwner")}</StatusPill>
       </div>
-      <p className={s.muted}>Signs: {chain}. Waiting on{" "}
-        {SIGN_ROLE_TEXT[role]} for {sample.waitingHours} hours.</p>
+      <p className={s.muted}>{t("swIntelGov.routeSigns", { chain,
+        role: SIGN_ROLE_TEXT[role], hours: sample.waitingHours })}</p>
       {verdict.kind === "ok" && (
         <>
-          <p>{name(verdict.holder)} can act. Nothing to do.</p>
+          <p>{t("swIntelGov.routeCanAct", { name: name(verdict.holder) })}</p>
           <div className={s.row}>
             <a className={`${b.btn} ${b.secondary}`}
-              href={hrefOf("setup", "who-signs")}>Open who signs what</a>
+              href={hrefOf("setup", "who-signs")}>
+              {t("swIntelGov.routeOpenWho")}</a>
           </div>
         </>)}
       {verdict.kind === "reroute" && (
         <>
-          <p>{name(verdict.from)} {TRIGGER_WORD[verdict.because]}. Route
-            to {name(verdict.to)} ({SIGN_ROLE_TEXT[verdict.toRole]}).</p>
+          <p>{t("swIntelGov.routeReroute", { from: name(verdict.from),
+            why: TRIGGER_WORD[verdict.because], to: name(verdict.to),
+            role: SIGN_ROLE_TEXT[verdict.toRole] })}</p>
           <p className={s.muted}>{verdict.rule}</p>
           {applied !== null ? (
             <div className={s.row}>
-              <span>Rerouted on {applied.on}.</span>
+              <span>{t("swIntelGov.routeReroutedOn", { on: applied.on })}</span>
               {p.may && <button type="button"
                 className={`${b.btn} ${b.quiet}`} onClick={() => dispatch({
-                  type: "gov-unlog", seq: applied.seq })}>Undo</button>}
+                  type: "gov-unlog", seq: applied.seq })}>
+                  {t("swIntelGov.undo")}</button>}
             </div>
           ) : p.may && (
             <div className={s.row}>
               <button type="button" className={`${b.btn} ${b.primary}`}
                 onClick={() => run({ kind: "route-apply",
                   stepId: sample.id, to: verdict.to,
-                  rule: verdict.rule }, "Rerouted.")}>
-                Route to {name(verdict.to)}</button>
+                  rule: verdict.rule }, t("swIntelGov.routeToast"))}>
+                {t("swIntelGov.routeRouteTo", { name: name(verdict.to) })}
+              </button>
             </div>)}
         </>
       )}
       {verdict.kind === "proposal" && (
         <>
-          <p>{name(verdict.from)} {TRIGGER_WORD[verdict.because]}. No one
-            can stand in yet.</p>
+          <p>{t("swIntelGov.routeNoStandIn", { from: name(verdict.from),
+            why: TRIGGER_WORD[verdict.because] })}</p>
           <p className={s.muted}>{verdict.need}</p>
           {confirmed !== null ? (
             <div className={s.row}>
-              <span>The owner has been asked to name a stand-in (
-                {confirmed.on}).</span>
+              <span>{t("swIntelGov.routeOwnerAsked", {
+                on: confirmed.on })}</span>
               {p.may && <button type="button"
                 className={`${b.btn} ${b.quiet}`} onClick={() => dispatch({
-                  type: "gov-unlog", seq: confirmed.seq })}>Undo</button>}
+                  type: "gov-unlog", seq: confirmed.seq })}>
+                  {t("swIntelGov.undo")}</button>}
             </div>
           ) : (
             <div className={s.row}>
               {p.may && <button type="button"
                 className={`${b.btn} ${b.primary}`} onClick={() => run({
                   kind: "route-confirm", stepId: sample.id },
-                "Proposal confirmed.")}>Confirm the proposal</button>}
+                t("swIntelGov.routeConfirmToast"))}>
+                  {t("swIntelGov.routeConfirmBtn")}</button>}
               <a className={`${b.btn} ${b.secondary}`}
-                href={hrefOf("setup", "who-signs")}>Open who signs what</a>
+                href={hrefOf("setup", "who-signs")}>
+                {t("swIntelGov.routeOpenWho")}</a>
             </div>)}
         </>
       )}

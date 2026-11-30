@@ -161,3 +161,14 @@
     overflow-x: auto;
   }
 }
+
+.scroll {
+  overflow-x: auto;
+}
+
+@media (max-width: 640px) {
+  .scroll .table {
+    display: table;
+    min-inline-size: 520px;
+  }
+}

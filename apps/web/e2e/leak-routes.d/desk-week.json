@@ -40,5 +40,11 @@
  ],
  "auditor_readonly": [
   "#/desk/week"
+ ],
+ "sales_manager": [
+  "#/desk/week"
+ ],
+ "sales_rep": [
+  "#/desk/week"
  ]
 }

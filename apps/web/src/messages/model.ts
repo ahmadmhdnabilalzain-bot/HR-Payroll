@@ -13,6 +13,8 @@ import type { DemoState } from "../demo/state";
 import { canSeePay, personFor } from "../demo/time-off";
 import { mayOpen } from "../nav/registry";
 import { seatOf } from "../nav/seats";
+import { crossConvs, crossMessages, nameOf } from "./cross";
+import { isGroupId } from "../entities/directory";
 
 /**
  * Messages (in-app chat) as the screens read them: the seeded chats
@@ -28,7 +30,12 @@ export const meOf = (d: DemoData, s: S): string => personFor(d, s.role);
 
 /** Every conversation, seeded and started in the demo. */
 const everyConv = (d: DemoData, s: S): Conversation[] =>
-  [...d.messages.seed().conversations, ...s.chatConvs];
+  [...d.messages.seed().conversations, ...crossConvs(d, s),
+    ...s.chatConvs];
+
+/** Every message, seeded (and across entities) then sent. */
+const allMsgs = (d: DemoData, s: S): ChatMessage[] =>
+  [...d.messages.seed().messages, ...crossMessages(d, s), ...s.chatSent];
 
 /** The conversation, only when the viewer is in it. */
 export function convFor(d: DemoData, s: S, id: string)
@@ -45,7 +52,7 @@ export function messagesIn(d: DemoData, s: S, convId: string,
   if (conv === undefined || !conv.memberIds.includes(viewer)) return [];
   // The writer and the channel's posters (HR, the GM) see every
   // announcement; anyone else only those for their audience.
-  return [...d.messages.seed().messages, ...s.chatSent].filter((m) =>
+  return allMsgs(d, s).filter((m) =>
     m.conversationId === convId && (m.fromId === viewer ||
       conv.posterIds.includes(viewer) ||
       d.messages.inAudience(m.audience, viewer)));
@@ -62,14 +69,13 @@ function lastRead(d: DemoData, s: S, convId: string, person: string)
  * read; -1 when nothing. */
 function readUpTo(d: DemoData, s: S, convId: string, person: string)
   : number {
-  const all = [...d.messages.seed().messages, ...s.chatSent]
-    .filter((m) => m.conversationId === convId);
+  const all = allMsgs(d, s).filter((m) => m.conversationId === convId);
   const id = lastRead(d, s, convId, person);
   return id === null ? -1 : all.findIndex((m) => m.id === id);
 }
 
 const position = (d: DemoData, s: S, m: ChatMessage): number =>
-  [...d.messages.seed().messages, ...s.chatSent].filter((x) =>
+  allMsgs(d, s).filter((x) =>
     x.conversationId === m.conversationId).findIndex((x) => x.id === m.id);
 
 export const hasRead = (d: DemoData, s: S, m: ChatMessage,
@@ -96,13 +102,13 @@ export function titleOf(d: DemoData, s: S, c: Conversation): string {
   if (c.title !== null) return c.title;
   const me = meOf(d, s);
   return c.memberIds.filter((x) => x !== me).map((x) =>
-    d.employee(x).name.en).join(", ");
+    nameOf(d, x)).join(", ");
 }
 
 /** The viewer's conversations: pinned first, then the latest. */
 export function conversationRows(d: DemoData, s: S): ConvRow[] {
   const me = meOf(d, s);
-  const order = [...d.messages.seed().messages, ...s.chatSent];
+  const order = allMsgs(d, s);
   const rank = (m: ChatMessage | null): string => m === null ? "" :
     `${m.at}|${String(order.indexOf(m)).padStart(5, "0")}`;
   return everyConv(d, s).filter((c) => c.memberIds.includes(me))
@@ -135,7 +141,7 @@ export function matchesRow(d: DemoData, s: S, r: ConvRow, q: string)
   const words = q.trim().toLowerCase();
   if (words === "") return true;
   const hay = [r.title, ...r.conv.memberIds.map((x) =>
-    d.employee(x).name.en), ...messagesIn(d, s, r.conv.id).map((m) =>
+    nameOf(d, x)), ...messagesIn(d, s, r.conv.id).map((m) =>
     m.text)].join(" ").toLowerCase();
   return words.split(/\s+/).every((w) => hay.includes(w));
 }
@@ -153,7 +159,9 @@ export function receiptOf(d: DemoData, s: S, m: ChatMessage): Receipt {
   if (others.length > 0 && others.every((x) => hasRead(d, s, m, x))) {
     return "Seen";
   }
-  return others.some((x) => d.messages.presence(x) === "in" ||
+  // Across entities there is no presence word: it reached them.
+  return others.some((x) => isGroupId(x) ||
+    d.messages.presence(x) === "in" ||
     readUpTo(d, s, m.conversationId, x) >= 0) ? "Delivered" : "Sent";
 }
 
@@ -236,7 +244,7 @@ export function messageNotes(d: DemoData, s: S)
   return conversationRows(d, s).filter((r) => r.unread > 0 &&
     r.last !== null).map((r) => {
     const last = unreadIn(d, s, r.conv.id).at(-1) ?? r.last!;
-    const from = d.employee(last.fromId).name.en;
+    const from = nameOf(d, last.fromId);
     const iso = last.at.slice(0, 10);
     const day = d.messages.dayText(last.at);
     return { id: `chat:${r.conv.id}:${last.id}`, assigneeId: me,

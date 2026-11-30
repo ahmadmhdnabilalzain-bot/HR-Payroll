@@ -1,39 +1,45 @@
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey } from "../../i18n/t";
 import { FilterList } from "../../ui/templates";
 import type { StructureData } from "./data";
 import { Status, type Tone } from "./ui";
 
-const WORD: Record<string, [string, Tone]> = {
-  "not-computed": ["Not computed", "warn"],
-  "not-applicable": ["Not applicable", "none"],
-  "held-out": ["Held back", "danger"],
-  "outside-run": ["Outside the run", "none"],
-  probation: ["Unpaid", "none"],
+const WORD: Record<string, [MessageKey, Tone]> = {
+  "not-computed": ["swSetup.exNotComputed", "warn"],
+  "not-applicable": ["swSetup.exNotApplicable", "none"],
+  "held-out": ["swSetup.exHeldOut", "danger"],
+  "outside-run": ["swSetup.exOutsideRun", "none"],
+  probation: ["swSetup.exUnpaid", "none"],
 };
 
 /** S17: what the October run leaves out or holds back, and why. */
 export function Exclusions(p: { d: StructureData }) {
   const { d } = p;
+  const { t } = useLocale();
   return (
-    <FilterList title="Pay exclusions"
-      lede="What this month's pay run leaves out or holds back, and the
-        reason. Each line is read from the person's record."
+    <FilterList title={t("swSetup.exTitle")}
+      lede={t("swSetup.exLede")}
       rows={d.exclusions} rowKey={(r) => r.id}
       searchText={(r) => `${r.name} ${r.element} ${r.reason}`}
-      segments={[{ id: "all", label: "All", match: () => true },
-        { id: "pension", label: "Pension",
+      segments={[{ id: "all", label: t("swSetup.shAll"), match: () => true },
+        { id: "pension", label: t("swSetup.exPension"),
           match: (r) => r.element === "Pension" },
-        { id: "gratuity", label: "Gratuity",
+        { id: "gratuity", label: t("swSetup.exGratuity"),
           match: (r) => r.element.startsWith("End-of") },
-        { id: "other", label: "Other",
+        { id: "other", label: t("swSetup.exOther"),
           match: (r) => r.element !== "Pension" &&
             !r.element.startsWith("End-of") }]}
       columns={[
-        { key: "n", label: "Person", render: (r) => r.display.who },
-        { key: "e", label: "Item", render: (r) => r.element },
-        { key: "k", label: "Status", render: (r) => {
-          const [w, tone] = WORD[r.kind] ?? [r.kind, "none"];
-          return <Status tone={tone}>{w}</Status>; } },
-        { key: "r", label: "Why", render: (r) => r.reason }]}
-      empty="Nothing is left out of this month's run." />
+        { key: "n", label: t("swSetup.shPerson"),
+          render: (r) => r.display.who },
+        { key: "e", label: t("swSetup.exColItem"),
+          render: (r) => r.element },
+        { key: "k", label: t("swSetup.shStatus"), render: (r) => {
+          const hit = WORD[r.kind];
+          return <Status tone={hit?.[1] ?? "none"}>
+            {hit === undefined ? r.kind : t(hit[0])}</Status>; } },
+        { key: "r", label: t("swSetup.exColWhy"),
+          render: (r) => r.reason }]}
+      empty={t("swSetup.exEmpty")} />
   );
 }

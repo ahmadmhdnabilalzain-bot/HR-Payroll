@@ -1,0 +1,23 @@
+{
+ "hr": [
+  "#/intel/fraud",
+  "#/intel/binder",
+  "#/intel/step-up",
+  "#/intel/latency",
+  "#/intel/routing",
+  "#/intel/law",
+  "#/intel/governance-settings"
+ ],
+ "gm": [
+  "#/intel/fraud",
+  "#/intel/binder",
+  "#/intel/step-up",
+  "#/intel/latency",
+  "#/intel/routing",
+  "#/intel/law",
+  "#/intel/governance-settings"
+ ],
+ "finance_officer": [
+  "#/intel/fraud"
+ ]
+}

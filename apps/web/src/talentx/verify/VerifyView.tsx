@@ -27,7 +27,7 @@ function Body({ rest }: { rest: string[] }) {
  */
 export function VerifyView(p: ViewProps) {
   return (
-    <TalentGate id="verify" title="Background checks">
+    <TalentGate id="verify">
       <Body rest={p.rest} />
     </TalentGate>
   );

@@ -60,10 +60,17 @@ export const absenceAudit = (): AuditDef => audit<AbsenceAction>(TYPES,
         "setup", { kind: "setting", id: "leave-policy",
           label: "Leave policy" }, `${c.who} saved version ` +
         `${c.s.absencePolicy.length + 1} of the company's leave policy.`);
-      case "absence-settings": return c.make("time.absence-settings",
-        "setup", { kind: "setting", id: "absence", label: "Absence " +
-          "and calls" }, `${c.who} changed the absence cut-off or the ` +
-        "calls setting.");
+      case "absence-settings":
+        if ("bradfordOn" in a.settings || "bradfordBands" in a.settings) {
+          return c.make("time.bradford-settings", "setup", { kind:
+            "setting", id: "bradford", label: "Bradford score" },
+          `${c.who} changed the Bradford score setting or its trigger ` +
+          "bands. It is a flag only and changes no pay.");
+        }
+        return c.make("time.absence-settings",
+          "setup", { kind: "setting", id: "absence", label: "Absence " +
+            "and calls" }, `${c.who} changed the absence cut-off or the ` +
+          "calls setting.");
       case "absence-call": return c.make("time.call-started", "people",
         emp(a.call.withId), `${c.who} started a call with ` +
         `${name(a.call.withId)}.`);

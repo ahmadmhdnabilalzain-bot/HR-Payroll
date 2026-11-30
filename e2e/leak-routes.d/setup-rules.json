@@ -1,0 +1,35 @@
+{
+ "hr": [
+  "#/setup/rules/packs",
+  "#/setup/rules/leave",
+  "#/setup/rules/hours",
+  "#/setup/rules/holidays",
+  "#/setup/rules/end-of-service",
+  "#/setup/rules/deductions",
+  "#/setup/rules/calendar",
+  "#/setup/rules/wps",
+  "#/setup/rules/company"
+ ],
+ "gm": [
+  "#/setup/rules/packs",
+  "#/setup/rules/leave",
+  "#/setup/rules/hours",
+  "#/setup/rules/holidays",
+  "#/setup/rules/end-of-service",
+  "#/setup/rules/deductions",
+  "#/setup/rules/calendar",
+  "#/setup/rules/wps",
+  "#/setup/rules/company"
+ ],
+ "it": [
+  "#/setup/rules/packs",
+  "#/setup/rules/leave",
+  "#/setup/rules/hours",
+  "#/setup/rules/holidays",
+  "#/setup/rules/end-of-service",
+  "#/setup/rules/deductions",
+  "#/setup/rules/calendar",
+  "#/setup/rules/wps",
+  "#/setup/rules/company"
+ ]
+}

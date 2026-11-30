@@ -28,7 +28,9 @@ const EN: Record<string, string> = {
   "gratuity.total": "End-of-service gratuity: {result} ({rules}).",
   "gratuity.total.not-eligible": "End-of-service gratuity: {result}, " +
     "not eligible: {in.completedYears} completed years is below the " +
-    "minimum of {in.minServiceYears} ({rules}).",
+    "minimum of {in.minServiceYears}; the boundary also depends on " +
+    "the end-date rule ({in.endDateRule}) and the 29 February rule " +
+    "({in.leapDayRule}) ({rules}).",
   "gratuity.total.not-applicable": "End-of-service gratuity: {result}, " +
     "not applicable: UAE nationals' end-of-service benefits fall under " +
     "the pension legislation, not the Labour Law gratuity ({rules}).",
@@ -50,7 +52,9 @@ const AR: Record<string, string> = {
   "gratuity.total": "مكافأة نهاية الخدمة: {result} ({rules}).",
   "gratuity.total.not-eligible": "مكافأة نهاية الخدمة: {result}، " +
     "غير مستحقة: {in.completedYears} سنوات خدمة مكتملة أقل من الحد " +
-    "الأدنى البالغ {in.minServiceYears} ({rules}).",
+    "الأدنى البالغ {in.minServiceYears}؛ ويتوقف الحد أيضًا على قاعدة " +
+    "يوم الانتهاء ({in.endDateRule}) وقاعدة 29 فبراير ({in.leapDayRule}) " +
+    "({rules}).",
   "gratuity.total.not-applicable": "مكافأة نهاية الخدمة: {result}، " +
     "لا تنطبق: تخضع مستحقات نهاية الخدمة للمواطنين الإماراتيين " +
     "لتشريعات المعاشات، لا لمكافأة قانون العمل ({rules}).",
@@ -83,6 +87,21 @@ const STATUS_AR: Record<string, string> = {
 
 export const STATUS_WORDS: Record<Lang, Record<string, string>> =
   deepFreeze({ en: STATUS_EN, ar: STATUS_AR });
+
+/** Words for coded trace inputs shown in messages; others show as is. */
+export const INPUT_WORDS: Record<Lang, Record<string, string>> = deepFreeze({
+  en: {
+    "last-day-counted": "last day counted",
+    "last-day-not-counted": "last day not counted",
+    "clamp-to-last-day-of-month": "moves to the last day of February",
+  },
+  // NEEDS NATIVE REVIEW: Arabic wording of coded trace inputs.
+  ar: {
+    "last-day-counted": "يحتسب يوم الانتهاء",
+    "last-day-not-counted": "لا يحتسب يوم الانتهاء",
+    "clamp-to-last-day-of-month": "ينتقل إلى آخر يوم من فبراير",
+  },
+});
 
 // NEEDS NATIVE REVIEW: Arabic wording of the engine's service length text.
 export const YEARS_TEXT: Record<Lang, string> = deepFreeze({

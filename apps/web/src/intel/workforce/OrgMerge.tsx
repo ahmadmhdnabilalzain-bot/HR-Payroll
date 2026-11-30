@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { PageHead } from "../../ui/templates";
 import { isHr, readsShared, readsSharedTotals } from "./access";
@@ -11,13 +12,9 @@ import { Closed, href } from "./parts";
 import { useIntel } from "./useIntel";
 import s from "./intel.module.css";
 
-const PRIVATE_NOTE = "A private draft. It never touches live data: the " +
-  "live organisation chart, contracts and pay do not change. Only HR, " +
-  "and the General manager once you share it, can see it; the chairman " +
-  "sees totals only.";
-
 /** `#/intel/merge[/<draft>]`: HR's private structure drafts. */
 export function OrgMerge(p: { draftId?: string | undefined }) {
+  const { t } = useLocale();
   const { state } = useDemo();
   const { seed, intel, who, run, asOf } = useIntel();
   const [name, setName] = useState("");
@@ -31,17 +28,15 @@ export function OrgMerge(p: { draftId?: string | undefined }) {
     return (
       <section className={s.page} aria-labelledby="om-h">
         <PageHead id="om-h" title={draft.name}
-          lede={"Drag a person to another unit, or use the Move to menu. " +
-            "Mark posts redundant to see the cost, the Emiratisation " +
-            "effect and the conflicts."}
-          back={{ label: "Structure sandbox", href: href("merge") }}
+          lede={t("swIntelGov.omDraftLede")}
+          back={{ label: t("swIntelGov.navSandbox"), href: href("merge") }}
           actions={<button type="button"
             className={`${b.btn} ${b.secondary}`}
             onClick={() => { run({ op: "delete", draftId: draft.id },
-              "Draft deleted."); location.hash = href("merge"); }}>
-            Delete this draft</button>} />
+              t("swIntelGov.omDeleted")); location.hash = href("merge"); }}>
+            {t("swIntelGov.omDelete")}</button>} />
         <Nav current="merge" />
-        <p className={s.note}>{PRIVATE_NOTE}</p>
+        <p className={s.note}>{t("swIntelGov.omPrivate")}</p>
         <DraftBoard draft={draft} mode="edit" />
       </section>
     );
@@ -49,42 +44,41 @@ export function OrgMerge(p: { draftId?: string | undefined }) {
   const start = (): void => {
     const id = `draft-${String(intel.nextDraft)}`;
     run({ op: "draft-new", name, on: asOf, ...startDraft(seed) },
-      "Draft started from the live structure.");
+      t("swIntelGov.omStarted"));
     setName("");
     location.hash = href("merge", id);
   };
   return (
     <section className={s.page} aria-labelledby="om-h">
-      <PageHead id="om-h" title="Structure sandbox"
-        lede={"Try a new structure on a copy: move departments and roles, " +
-          "see duplicate roles, the cost of each redundancy, the " +
-          "Emiratisation effect and the conflicts, before anything real " +
-          "changes."} />
+      <PageHead id="om-h" title={t("swIntelGov.navSandbox")}
+        lede={t("swIntelGov.omLede")} />
       <Nav current="merge" />
-      <p className={s.note}>{PRIVATE_NOTE}</p>
-      <form className={`${s.card} ${s.form}`} aria-label="Start a draft"
+      <p className={s.note}>{t("swIntelGov.omPrivate")}</p>
+      <form className={`${s.card} ${s.form}`}
+        aria-label={t("swIntelGov.omStart")}
         onSubmit={(e) => { e.preventDefault(); start(); }}>
-        <h2 className={s.cardTitle}>Start a draft</h2>
-        <label className={s.field}><span>Name of the draft</span>
+        <h2 className={s.cardTitle}>{t("swIntelGov.omStart")}</h2>
+        <label className={s.field}><span>{t("swIntelGov.omName")}</span>
           <input className={s.input} value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="For example: Retail and operations together" />
+            placeholder={t("swIntelGov.omExample")} />
         </label>
         <div className={s.row}>
           <button type="submit" className={`${b.btn} ${b.primary}`}>
-            Start from the live structure</button>
+            {t("swIntelGov.omFromLive")}</button>
         </div>
       </form>
       <div className={s.section}>
-        <h2 className={s.h2}>Your drafts</h2>
+        <h2 className={s.h2}>{t("swIntelGov.omYours")}</h2>
         {intel.drafts.length === 0 ? (
-          <p className={s.muted}>No drafts yet.</p>) : (
+          <p className={s.muted}>{t("swIntelGov.lawNoDrafts")}</p>) : (
           <ul className={s.list}>
             {intel.drafts.map((d) => (
               <li key={d.id} className={s.item}>
                 <a href={href("merge", d.id)}>{d.name}</a>
                 <span className={s.mark}>{d.shared
-                  ? "Shared read-only" : "Private"}</span>
+                  ? t("swIntelGov.omSharedRo") : t("swIntelGov.omPrivateTag")}
+                </span>
               </li>))}
           </ul>)}
       </div>
@@ -98,6 +92,7 @@ export function OrgMerge(p: { draftId?: string | undefined }) {
  * reads totals only.
  */
 export function SharedDrafts(p: { draftId?: string | undefined }) {
+  const { t } = useLocale();
   const { state } = useDemo();
   const { intel, who } = useIntel();
   if (!state.intel.flags["intel.org-merge"]) return <Closed off />;
@@ -110,24 +105,23 @@ export function SharedDrafts(p: { draftId?: string | undefined }) {
   }
   return (
     <section className={s.page} aria-labelledby="sd-h">
-      <PageHead id="sd-h" title={draft?.name ?? "Shared structure drafts"}
-        lede={totals ? "Totals only: units, headcount and cost. No person " +
-          "is named here." : "Read-only. HR owns the draft and can change " +
-          "or take it back."}
-        back={draft === undefined ? undefined : { label: "Shared drafts",
-          href: href("merge-shared") }} />
+      <PageHead id="sd-h" title={draft?.name ?? t("swIntelGov.omSharedTitle")}
+        lede={totals ? t("swIntelGov.omTotalsLede")
+          : t("swIntelGov.omReadLede")}
+        back={draft === undefined ? undefined
+          : { label: t("swIntelGov.navShared"),
+            href: href("merge-shared") }} />
       <Nav current="merge-shared" />
-      <p className={s.note}>A draft, not a decision: the live organisation
-        is unchanged.</p>
+      <p className={s.note}>{t("swIntelGov.omDraftNote")}</p>
       {draft !== undefined ? (
         <DraftBoard draft={draft} mode={totals ? "totals" : "read"} />
       ) : shared.length === 0 ? (
-        <p className={s.muted}>Nothing has been shared with you.</p>) : (
+        <p className={s.muted}>{t("swIntelGov.omNothing")}</p>) : (
         <ul className={s.list}>
           {shared.map((d) => (
             <li key={d.id} className={s.item}>
               <a href={hrefOf("intel", "merge-shared", d.id)}>{d.name}</a>
-              <span className={s.mark}>Read-only</span>
+              <span className={s.mark}>{t("swIntelGov.omReadOnly")}</span>
             </li>))}
         </ul>)}
     </section>

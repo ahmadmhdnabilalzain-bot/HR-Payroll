@@ -1,5 +1,7 @@
 import { fils, formatAed } from "@payroll/engine";
 import { useState } from "react";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey } from "../../i18n/t";
 import b from "../../ui/button.module.css";
 import { PageHead } from "../../ui/templates";
 import { isHr } from "./access";
@@ -17,8 +19,9 @@ import { useIntel } from "./useIntel";
 import { fromAed } from "./WhatIf";
 import s from "./intel.module.css";
 
-const PROFILES: [Profile, string][] = [["bank", "Bank"],
-  ["insurer", "Insurer"], ["sme", "Other employer"]];
+const PROFILES: [Profile, MessageKey][] = [
+  ["bank", "swIntelGov.wsUseBank"], ["insurer", "swIntelGov.wsUseInsurer"],
+  ["sme", "swIntelGov.wsUseOther"]];
 
 /**
  * `#/intel/settings` (HR): the tenant switches and the settings the
@@ -27,6 +30,7 @@ const PROFILES: [Profile, string][] = [["bank", "Bank"],
  * responsible for them; nothing here says a setting is lawful.
  */
 export function Settings() {
+  const { t } = useLocale();
   const { intel, who, run } = useIntel();
   const st = intel.settings;
   const [draft, setDraft] = useState<IntelSettings>(st);
@@ -51,82 +55,86 @@ export function Settings() {
   };
   const save = (): void => run({ op: "settings", patch: { ...draft,
     targetBps: bps, permitFeeFils: feeFils === null ? null
-      : fils(feeFils) } }, "Settings saved.", { op: "settings",
+      : fils(feeFils) } }, t("swIntelGov.wsSaved"), { op: "settings",
     patch: st });
   return (
     <section className={s.page} aria-labelledby="st-h">
-      <PageHead id="st-h" title="Workforce intelligence settings"
-        lede={"Switch the modules on or off for your company and enter the " +
-          "figures they need, each with its source. A module that is off " +
-          "disappears from the menus and search; its data stays."}
-        back={{ label: "Setup", href: "#/setup" }} />
+      <PageHead id="st-h" title={t("swIntelGov.wsTitle")}
+        state={{ word: t("swW2B.setModulesOn", {
+          n: String(WORKFORCE_MODULES.filter((m) =>
+            intel.flags[m.id]).length),
+          total: String(WORKFORCE_MODULES.length) }) }}
+        lede={t("swIntelGov.wsLede")}
+        back={{ label: t("swIntelGov.wsSetup"), href: "#/setup" }} />
       <Nav current="settings" />
-      <p className={s.note}>Your company decides its own settings and stays
-        responsible for them. The product states no setting is lawful.</p>
+      <p className={s.note}>{t("swIntelGov.wsNote")}</p>
       <div className={s.section}>
-        <h2 className={s.h2}>Modules</h2>
+        <h2 className={s.h2}>{t("swIntelGov.setModules")}</h2>
         <ul className={s.list}>
           {WORKFORCE_MODULES.map((m) => (
             <li key={m.id} className={s.item}>
               <span><strong>{m.title}</strong>
-                <span className={s.muted}> Default for a real company:{" "}
-                  {m.defaults.real ? "on" : "off"}. {m.gate}</span><br />
-                <span className={s.muted}>Risk: {m.risk}</span></span>
+                <span className={s.muted}> {t("swIntelGov.wsDefault", {
+                  state: m.defaults.real ? t("swIntelGov.wsOn")
+                    : t("swIntelGov.wsOff") })} {m.gate}</span><br />
+                <span className={s.muted}>
+                  {t("swIntelGov.wsRisk", { risk: m.risk })}</span></span>
               <label className={s.check}>
                 <input type="checkbox" checked={intel.flags[m.id]}
                   onChange={(e) => run({ op: "flag", id: m.id,
                     on: e.target.checked }, e.target.checked
-                    ? `${m.title} is on.` : `${m.title} is off.`,
+                    ? t("swIntelGov.wsIsOn", { title: m.title })
+                    : t("swIntelGov.wsIsOff", { title: m.title }),
                   { op: "flag", id: m.id, on: !e.target.checked })} />
-                {intel.flags[m.id] ? "On" : "Off"}</label>
+                {intel.flags[m.id] ? t("swIntelGov.setSelOn")
+                  : t("swIntelGov.setSelOff")}</label>
             </li>))}
         </ul>
       </div>
-      <form className={`${s.card} ${s.form}`} aria-label="Settings"
+      <form className={`${s.card} ${s.form}`}
+        aria-label={t("swIntelGov.navSettings")}
         onSubmit={(e) => { e.preventDefault(); if (!blocked) save(); }}>
-        <h2 className={s.cardTitle}>Emiratisation and regulated roles</h2>
+        <h2 className={s.cardTitle}>{t("swIntelGov.wsEmHead")}</h2>
         <div className={s.row}>
           {PROFILES.map(([pr, label]) => (
             <button key={pr} type="button" className={`${b.btn} ${
               b.secondary}`} aria-pressed={draft.sectorProfile === pr}
-            onClick={() => preset(pr)}>Use the {label.toLowerCase()}{" "}
-              defaults</button>))}
+            onClick={() => preset(pr)}>{t(label)}</button>))}
         </div>
-        <label className={s.field}><span>Which rules apply</span>
+        <label className={s.field}><span>{t("swIntelGov.wsWhich")}</span>
           <select className={s.input} value={draft.regime}
             onChange={(e) => setDraft({ ...draft,
               regime: e.target.value as Regime })}>
-            <option value="CBUAE_SECTOR">CBUAE sector target (banks and
-              insurers)</option>
-            <option value="MOHRE_50">MOHRE (50 or more staff): shows the
-              contribution as read</option>
+            <option value="CBUAE_SECTOR">{t("swIntelGov.wsCbuae")}</option>
+            <option value="MOHRE_50">{t("swIntelGov.wsMohre")}</option>
           </select></label>
-        <label className={s.field}><span>Target Emirati share, per cent
-          (blank: not entered)</span>
+        <label className={s.field}><span>
+          {t("swIntelGov.wsTarget")}</span>
           <input className={s.input} inputMode="decimal" value={pct}
             aria-invalid={bad} onChange={(e) => setPct(e.target.value)} />
         </label>
-        <label className={s.field}><span>Where the target comes from
-          (required with a target)</span>
+        <label className={s.field}><span>
+          {t("swIntelGov.wsTargetSrc")}</span>
           <textarea className={s.input} rows={2}
             value={draft.targetSource} aria-invalid={needsSource}
             onChange={(e) => setDraft({ ...draft,
               targetSource: e.target.value })} /></label>
-        <label className={s.field}><span>Who is counted</span>
+        <label className={s.field}><span>{t("swIntelGov.wsCounted")}</span>
           <select className={s.input} value={draft.countingRule}
             onChange={(e) => setDraft({ ...draft,
               countingRule: e.target.value as CountingRule })}>
-            <option value="all-staff">All staff</option>
-            <option value="skilled-only">Skilled posts only</option>
+            <option value="all-staff">{t("swIntelGov.emAllStaff")}</option>
+            <option value="skilled-only">
+              {t("swIntelGov.emSkilledOnly")}</option>
           </select></label>
-        <label className={s.field}><span>Work-permit fee per post, AED
-          (not found in the text read; blank: none)</span>
+        <label className={s.field}><span>
+          {t("swIntelGov.wsFee")}</span>
           <input className={s.input} inputMode="decimal" value={fee}
             aria-invalid={badFee} onChange={(e) => setFee(e.target.value)} />
         </label>
         {fee.trim() !== "" && (
-          <label className={s.field}><span>Where that fee comes from
-            (required)</span>
+          <label className={s.field}><span>
+            {t("swIntelGov.wsFeeSrc")}</span>
             <input className={s.input} value={draft.permitFeeSource}
               aria-invalid={needsFeeSource} onChange={(e) => setDraft({
                 ...draft, permitFeeSource: e.target.value })} /></label>)}
@@ -134,17 +142,15 @@ export function Settings() {
           <input type="checkbox" checked={draft.regulatedRolesOn}
             onChange={(e) => setDraft({ ...draft,
               regulatedRolesOn: e.target.checked })} />
-          Show the regulator's steps for authorised individuals (CBUAE
-          Fitness and Propriety). Residual risk: which roles count is the
-          company's to confirm.</label>
+          {t("swIntelGov.wsRegulated")}</label>
         {blocked && (
           <p className={s.warn} role="alert">{bad
-            ? "The share must be between 0 and 100."
-            : badFee ? "The fee is not an amount."
-              : "A figure needs its source before it can be saved."}</p>)}
+            ? t("swIntelGov.wsErrShare")
+            : badFee ? t("swIntelGov.wsErrFee")
+              : t("swIntelGov.wsErrSource")}</p>)}
         <div className={s.row}>
           <button type="submit" className={`${b.btn} ${b.primary}`}
-            disabled={blocked}>Save settings</button>
+            disabled={blocked}>{t("swIntelGov.wsSave")}</button>
         </div>
       </form>
     </section>

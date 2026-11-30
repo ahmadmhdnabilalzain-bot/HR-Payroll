@@ -1,5 +1,6 @@
 import { ResignCard } from "../resign/Status";
 import { useState } from "react";
+import { useLocale } from "../i18n/LocaleProvider";
 import type { RequestGroup } from "../demo/data/signing-types";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
@@ -28,6 +29,7 @@ const ORDER: RequestGroup[] = ["letters", "access", "it", "money",
  */
 export function Catalogue() {
   const { data, state } = useDemo();
+  const { t: tr } = useLocale();
   const [q, setQ] = useState("");
   const me = personFor(data, state.role);
   const want = q.trim().toLowerCase();
@@ -36,14 +38,19 @@ export function Catalogue() {
       `${t.name} ${t.summary}`.toLowerCase().includes(want)));
   const mine = askRows(state).filter((a) => a.employeeId === me);
   const it = new Map(itRows(data, state).map((r) => [r.id, r]));
+  const open = mine.filter((a) => a.progress.state === "waiting" ||
+    a.progress.state === "returned").length;
   return (
     <div className={`${s.page} ${s.frame}`}>
-      <PageHead title="Request something"
-        lede={"Letters and requests. Your details are already filled in; " +
-          "you choose what it is for. Each one goes to the people who " +
-          "sign it, in order."} />
+      <PageHead title={tr("swMisc.asksRequestSomething")}
+        state={open > 0 ? { word: tr("swW2F.asksOpenN",
+          { count: String(open) }), tone: "warning" }
+          : { word: mine.length === 0 ? tr("swW2F.asksNoneSent")
+            : tr("swW2F.asksAllSettled") }}
+        lede={tr("swMisc.asksLede")} />
       <input type="search" className={s.search} value={q}
-        aria-label="Search requests" placeholder="Search requests"
+        aria-label={tr("swMisc.asksSearch")}
+        placeholder={tr("swMisc.asksSearch")}
         onChange={(e) => setQ(e.target.value)} />
       {ORDER.map((g) => {
         const list = shown.filter((t) => t.group === g);
@@ -75,13 +82,14 @@ export function Catalogue() {
         );
       })}
       {shown.length === 0 && (
-        <p className={s.muted}>No request matches those words.</p>)}
+        <p className={s.muted}>{tr("swMisc.asksNoMatch")}</p>)}
       {(want === "" || "resignation notice leaving".includes(want)) &&
         <ResignCard />}
       <section className={s.group} aria-labelledby="ask-mine">
-        <h2 id="ask-mine" className={s.groupTitle}>Your requests</h2>
+        <h2 id="ask-mine"
+          className={s.groupTitle}>{tr("swMisc.asksYourRequests")}</h2>
         {mine.length === 0 ? (
-          <p className={s.muted}>Nothing sent yet. Pick a card above.</p>
+          <p className={s.muted}>{tr("swMisc.asksNothingSent")}</p>
         ) : (
           <ul className={s.mine}>
             {mine.map((a) => (
@@ -89,8 +97,8 @@ export function Catalogue() {
                 <a className={s.mineRow} href={askHref(data, state, a)}>
                   <span>
                     <span className={s.cardName}>{a.name}</span>
-                    <span className={s.muted}>{" "}· sent{" "}
-                      {longDate(a.sentOn)}</span>
+                    <span className={s.muted}>{" "}{tr("swMisc.asksSentOn",
+                      { date: longDate(a.sentOn) })}</span>
                   </span>
                   <StatusPill tone={it.has(a.id) ? TONE[it.get(a.id)!.view]
                     : STATE_TONE[a.progress.state]}>

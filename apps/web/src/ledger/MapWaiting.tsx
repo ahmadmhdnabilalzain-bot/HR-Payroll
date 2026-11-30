@@ -2,6 +2,7 @@ import { useState } from "react";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Empty } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { WhyLine, useAcct } from "./bits";
 import { categoryName, claimsOf } from "./claims";
@@ -134,7 +135,7 @@ export function MapWaiting(p: { env: MapEnv; labelOf: (code: string)
       <section className={s.card} aria-label={say("em.history.title")}>
         <h2 className={s.h2}>{say("em.history.title")}</h2>
         {decided.length === 0 ? (
-          <p className={s.note}>{say("em.history.none")}</p>
+          <Empty compact title={say("em.history.none")} />
         ) : (
           <ul className={s.list}>
             {decided.map((e) => {

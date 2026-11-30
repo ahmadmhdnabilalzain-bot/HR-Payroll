@@ -48,7 +48,7 @@ export type TileId = "today" | "documents" | "insurance" | "government" |
   "moments" | "compliance" | "decisions" | "team" | "payrun" | "budget" |
   "my-team" | "my-requests" | "my-reviews" | "recon" | "claims" |
   "close" | "pro-cases" | "regulated" | "branch" | "commissions" |
-  "resignations";
+  "resignations" | "recognition";
 
 export interface Tile {
   id: TileId;
@@ -613,7 +613,9 @@ export function hrBoard(d: DemoData, s: DemoState): Tile[] {
  * checks): the GM sees one quiet line, not actions.
  */
 export interface HrHandling { count: number; text: string;
-  href: string | null }
+  href: string | null;
+  /** The three counts it adds up, for its working. */
+  parts: { docs: number; gov: number; found: number } }
 
 export function hrHandling(d: DemoData, s: DemoState): HrHandling {
   const c = { d, s };
@@ -622,7 +624,8 @@ export function hrHandling(d: DemoData, s: DemoState): HrHandling {
   const found = figures(d, s).anomalies;
   const count = docs.count + gov.count + found;
   return { count, text: fill(B.hrHandling, { n: count, docs: docs.count,
-    gov: gov.count, found }), href: link(c, "people.compliance") };
+    gov: gov.count, found }), href: link(c, "people.compliance"),
+    parts: { docs: docs.count, gov: gov.count, found } };
 }
 
 /** The company today, for the GM and a read-only status view. */

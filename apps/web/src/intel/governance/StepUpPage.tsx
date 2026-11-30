@@ -18,10 +18,11 @@ import type { StepChannel, StepKind }
 import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey } from "../../i18n/t";
 import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { useMaskText } from "../../ui/mask";
-import { StatusPill } from "../../ui/templates";
+import { Empty, StatusPill } from "../../ui/templates";
 import { canAct, gate, viewerOf } from "./access";
 import { useGovDo } from "./actions";
 import { Block, GovPage, NotOpen, SceneNote, Strip, govHref } from "./bits";
@@ -29,9 +30,9 @@ import { stepItemId } from "./ids";
 import { stepRequests, type StepReq } from "./model";
 import s from "./gov.module.css";
 
-const STAGE_WORD: Record<StepReq["stage"], string> = {
-  waiting: "Waiting for sign-off", confirm: "Waiting for the second device",
-  done: "Confirmed", declined: "Declined" };
+const STAGE_WORD: Record<StepReq["stage"], MessageKey> = {
+  waiting: "swIntelGov.stepStWaiting", confirm: "swIntelGov.stepStConfirm",
+  done: "swIntelGov.stepStDone", declined: "swIntelGov.stepStDeclined" };
 
 /**
  * `#/intel/step-up[/<request>]`: money that moves to a new place or
@@ -40,6 +41,7 @@ const STAGE_WORD: Record<StepReq["stage"], string> = {
  * The out-of-band code is simulated in the demo and says so.
  */
 export function StepUpPage(p: { id?: string | undefined }) {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const v = viewerOf(data, state);
   const g = gate(v, "stepup");
@@ -52,17 +54,20 @@ export function StepUpPage(p: { id?: string | undefined }) {
   const open = all.filter((r) => r.stage === "waiting" ||
     r.stage === "confirm").length;
   return (
-    <GovPage id="step-h" title="Step-up approval"
-      lede="A new salary account or an urgent payment needs a second
-        person and a code on that person's own phone. Asking for it by
-        phone, message or video is never enough."
-      back={{ label: "Governance", href: govHref() }}>
-      <Strip items={[["Open", open], ["Closed", all.length - open]]} />
+    <GovPage id="step-h" title={t("swIntelGov.stepTitle")}
+      state={open > 0 ? { word: t("swW2B.stepOpenN", { n: String(open) }),
+        tone: "warning" }
+        : { word: t("swW2B.stepNoneOpen"), tone: "success" }}
+      lede={t("swIntelGov.stepLede")}
+      back={{ label: t("swIntelGov.govName"), href: govHref() }}>
+      <Strip items={[[t("swIntelGov.stepOpen"), open],
+        [t("swIntelGov.stepClosed"), all.length - open]]} />
       <p className={s.note}>{OUTSIDE_NOTE}</p>
       {p.id === undefined && canAct(v, "stepup") && <NewRequest />}
-      <Block id="step-list" title={p.id === undefined ? "Requests"
-        : "This request"}>
-        {shown.length === 0 ? <p className={s.muted}>No requests yet.</p>
+      <Block id="step-list" title={p.id === undefined
+        ? t("swIntelGov.stepRequests") : t("swIntelGov.stepThis")}>
+        {shown.length === 0 ? <Empty compact
+          title={t("swW2B.stepNoReqTitle")} />
           : (
             <ul className={s.list}>
               {shown.map((r) => <Row key={r.id} r={r} />)}
@@ -75,33 +80,34 @@ export function StepUpPage(p: { id?: string | undefined }) {
 
 function Row(p: { r: StepReq }) {
   const { data } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const mask = useMaskText();
   const r = p.r;
   const name = (id: string): string => data.employee(id).name.en;
   const what = r.draft.kind === "iban-change"
-    ? `A new salary account ending ${r.draft.newIban.slice(-4)}.`
-    : `A payment of AED ${r.draft.amount.toLocaleString("en-US")}.00 ` +
-      "outside the run.";
+    ? t("swIntelGov.stepWhatIban", { tail: r.draft.newIban.slice(-4) })
+    : t("swIntelGov.stepWhatPay",
+      { amount: r.draft.amount.toLocaleString("en-US") });
   return (
     <li className={s.card}>
       <div className={s.cardHead}>
         <h3 className={s.cardTitle}>
           <a href={itemHref("gov", stepItemId(r.id))}>
-            {STEP_KIND_WORD[r.draft.kind]} for {name(r.draft.personId)}</a>
+            {t("swIntelGov.stepKindFor", { kind: STEP_KIND_WORD[r.draft.kind],
+              who: name(r.draft.personId) })}</a>
         </h3>
         <StatusPill tone={r.stage === "done" ? "done" : r.stage ===
-          "declined" ? "stop" : "warn"}>{STAGE_WORD[r.stage]}</StatusPill>
+          "declined" ? "stop" : "warn"}>{t(STAGE_WORD[r.stage])}</StatusPill>
       </div>
-      <p className={s.muted}>{mask(what)} Asked by {name(r.makerId)} on{" "}
-        {formatDate(r.raisedOn, lang)}. {outsideApp(r.draft.channel)
-          ? "The instruction came from outside the app." : ""}</p>
+      <p className={s.muted}>{mask(what)} {t("swIntelGov.stepAsked", {
+        who: name(r.makerId), date: formatDate(r.raisedOn, lang) })}{" "}
+        {outsideApp(r.draft.channel) ? t("swIntelGov.stepOutside") : ""}</p>
       {r.effective !== null && (
-        <p>Applies from {formatDate(r.effective.date, lang)}.{" "}
+        <p>{t("swIntelGov.stepApplies", {
+          date: formatDate(r.effective.date, lang) })}{" "}
           {r.effective.why}</p>)}
       {r.stage === "done" && r.draft.kind === "off-cycle" && (
-        <p>Signed off. Pay it by the normal route: nothing was paid from
-          here.</p>)}
+        <p>{t("swIntelGov.stepPayNormal")}</p>)}
       <RequestActions requestId={r.id} />
     </li>
   );
@@ -109,6 +115,7 @@ function Row(p: { r: StepReq }) {
 
 /** Sign off, decline and the second-device sheet for one request. */
 export function RequestActions(p: { requestId: string }) {
+  const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const run = useGovDo();
   const id = useId();
@@ -126,30 +133,30 @@ export function RequestActions(p: { requestId: string }) {
         <div className={s.row}>
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => run({ kind: "step-decide", requestId: r.id,
-              verdict: "approve" }, "Signed off. The second device is " +
-              "next.")}>Sign off</button>
+              verdict: "approve" }, t("swIntelGov.stepSignToast"))}>
+            {t("swIntelGov.signOff")}</button>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => run({ kind: "step-decide", requestId: r.id,
-              verdict: "decline" }, "Declined.")}>Decline</button>
+              verdict: "decline" }, t("swIntelGov.lawDeclineToast"))}>
+            {t("swIntelGov.decline")}</button>
         </div>
       );
     }
     return (
       <div className={s.row}>
         <span className={s.muted}>{r.blockedWhy ?? (r.checkerId === null
-          ? "Nobody can decide this." : `Waiting for ${name(r.checkerId)
-          }. Nobody signs their own request.`)}</span>
+          ? t("swIntelGov.stepNobody") : t("swIntelGov.stepWaitingFor",
+            { who: name(r.checkerId) }))}</span>
         {canAct(v, "stepup") && r.makerId === v.me && (
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => dispatch({ type: "gov-unlog", seq: r.seq })}>
-            Take it back</button>)}
+            {t("swIntelGov.fixTakeBack")}</button>)}
       </div>
     );
   }
   if (r.stage === "confirm") {
     if (!mineToDecide) {
-      return <p className={s.muted}>Signed off. The approver confirms on
-        their own device next.</p>;
+      return <p className={s.muted}>{t("swIntelGov.stepApproverNext")}</p>;
     }
     const shown = demoCode(r.id, v.me);
     const handle = demoStepUpPort.challenge(r.id, v.me).handle;
@@ -157,33 +164,33 @@ export function RequestActions(p: { requestId: string }) {
       if (!demoStepUpPort.verify(handle, code)) { setBad(true); return; }
       setBad(false);
       run({ kind: "step-confirm", requestId: r.id },
-        "Confirmed on the second device (demo code).");
+        t("swIntelGov.stepConfirmToast"));
     };
     return (
-      <form className={s.sheet} aria-label="Second device confirmation"
+      <form className={s.sheet} aria-label={t("swIntelGov.stepSecondLabel")}
         onSubmit={(e) => { e.preventDefault(); check(); }}>
-        <strong>Confirm on your own phone</strong>
+        <strong>{t("swIntelGov.stepOwnPhone")}</strong>
         <p className={s.muted}>{STEP_DEMO_NOTE}</p>
-        <div className={s.device} aria-label="Your phone (simulated)">
-          <span className={s.muted}>Your phone shows</span>
+        <div className={s.device} aria-label={t("swIntelGov.stepPhoneSim")}>
+          <span className={s.muted}>{t("swIntelGov.stepPhoneShows")}</span>
           <span className={s.code} data-testid="device-code">
             {shown.slice(0, 3)} {shown.slice(3)}</span>
         </div>
         <label className={s.field} htmlFor={`${id}-c`}>
-          <span>Type the code from your phone</span>
+          <span>{t("swIntelGov.stepTypeCode")}</span>
           <input id={`${id}-c`} className={s.input} inputMode="numeric"
             autoComplete="one-time-code" value={code} aria-invalid={bad}
             onChange={(e) => setCode(e.target.value)} />
         </label>
-        {bad && <p className={s.error} role="alert">That code does not
-          match. Nothing was confirmed.</p>}
+        {bad && <p className={s.error} role="alert">
+          {t("swIntelGov.stepBadCode")}</p>}
         <div className={s.row}>
           <button type="submit" className={`${b.btn} ${b.primary}`}>
-            Confirm</button>
+            {t("swIntelGov.stepConfirm")}</button>
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => r.decideSeq !== null && dispatch({
               type: "gov-unlog", seq: r.decideSeq })}>
-            Take my sign-off back</button>
+            {t("swIntelGov.stepTakeSignoff")}</button>
         </div>
       </form>
     );
@@ -193,11 +200,12 @@ export function RequestActions(p: { requestId: string }) {
     <div className={s.row}>
       <button type="button" className={`${b.btn} ${b.quiet}`}
         onClick={() => dispatch({ type: "gov-unlog", seq: r.decideSeq! })}>
-        Take the decision back</button>
+        {t("swIntelGov.stepTakeDecision")}</button>
     </div>) : null;
 }
 
 function NewRequest() {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const run = useGovDo();
   const id = useId();
@@ -212,24 +220,18 @@ function NewRequest() {
   const [err, setErr] = useState<string | null>(null);
   const submit = (): void => {
     const why = ((): string | null => {
-      if (person === "") return "Pick the person it is for.";
-      if (reason.trim().length < 10) return "Give the reason in a line " +
-        "(10 characters or more).";
+      if (person === "") return t("swIntelGov.stepErrPerson");
+      if (reason.trim().length < 10) return t("swIntelGov.stepErrReason");
       if (kind === "off-cycle") {
         const n = Number(amount);
         return Number.isInteger(n) && n > 0 ? null
-          : "Give the amount in whole dirhams.";
+          : t("swIntelGov.stepErrAmount");
       }
-      if (!ibanValid(iban)) return "That is not a valid account number. " +
-        "It starts with AE and has 23 characters.";
+      if (!ibanValid(iban)) return t("swIntelGov.stepErrIban");
       const cur = data.governance.currentIban(person);
-      if (cur === null) return "This person has no account on file. " +
-        "First entry stays in the pay run's bank details fix.";
-      if (!ibanValid(cur)) return "The account on file already fails its " +
-        "check, so it cannot receive money. Correct it in the pay run's " +
-        "bank details fix.";
-      return needsStepUp(cur, iban) ? null : "That is the account already " +
-        "on file.";
+      if (cur === null) return t("swIntelGov.stepErrNoAccount");
+      if (!ibanValid(cur)) return t("swIntelGov.stepErrBadOnFile");
+      return needsStepUp(cur, iban) ? null : t("swIntelGov.stepErrSame");
     })();
     setErr(why);
     if (why !== null) return;
@@ -237,18 +239,17 @@ function NewRequest() {
       makerRole: v.role === "gm" ? "gm" : "hr", channel,
       reason: reason.trim(), newIban: kind === "iban-change"
         ? cleanIban(iban) : "", amount: kind === "off-cycle"
-        ? Number(amount) : 0 } }, "Request raised. The other approver is " +
-      "next.");
+        ? Number(amount) : 0 } }, t("swIntelGov.stepRaiseToast"));
     setReason("");
     setIban("");
     setAmount("");
   };
   return (
-    <Block id="step-new" title="Ask for a step-up approval">
-      <form className={s.form} aria-label="New step-up request"
+    <Block id="step-new" title={t("swIntelGov.stepAsk")}>
+      <form className={s.form} aria-label={t("swIntelGov.stepNewLabel")}
         onSubmit={(e) => { e.preventDefault(); submit(); }}>
         <label className={s.field} htmlFor={`${id}-k`}>
-          <span>What is it</span>
+          <span>{t("swIntelGov.stepWhatIs")}</span>
           <select id={`${id}-k`} className={s.input} value={kind}
             onChange={(e) => setKind(e.target.value as StepKind)}>
             <option value="iban-change">{STEP_KIND_WORD["iban-change"]}
@@ -258,36 +259,37 @@ function NewRequest() {
           </select>
         </label>
         <label className={s.field} htmlFor={`${id}-p`}>
-          <span>Who is it for</span>
+          <span>{t("swIntelGov.stepWhoFor")}</span>
           <select id={`${id}-p`} className={s.input} value={person}
             onChange={(e) => setPerson(e.target.value)}>
-            <option value="">Choose a person</option>
+            <option value="">{t("swIntelGov.choosePerson")}</option>
             {people.map((e) => <option key={e.id} value={e.id}>
               {e.name.en}</option>)}
           </select>
         </label>
         {kind === "iban-change" ? (
           <div className={s.field}>
-            <label htmlFor={`${id}-i`}>New account number (IBAN)</label>
+            <label htmlFor={`${id}-i`}>
+              {t("swIntelGov.stepNewIban")}</label>
             <input id={`${id}-i`} className={s.input} value={iban}
               autoComplete="off" onChange={(e) => setIban(e.target.value)} />
             <span className={s.row}>
               <button type="button" className={`${b.btn} ${b.quiet}`}
                 onClick={() => setIban(sampleIban(7))}>
-                Fill a sample account</button>
+                {t("swIntelGov.stepFillSample")}</button>
               <span className={s.muted}>{iban === "" ? ""
                 : maskIbanTail(iban)}</span>
             </span>
           </div>
         ) : (
           <label className={s.field} htmlFor={`${id}-a`}>
-            <span>Amount (whole dirhams)</span>
+            <span>{t("swIntelGov.stepAmount")}</span>
             <input id={`${id}-a`} className={s.input} inputMode="numeric"
               value={amount} onChange={(e) => setAmount(e.target.value)} />
           </label>
         )}
         <fieldset className={s.field}>
-          <legend>How did this reach you</legend>
+          <legend>{t("swIntelGov.stepHow")}</legend>
           {STEP_CHANNELS.map((c) => (
             <label key={c.id} className={s.row}>
               <input type="radio" name={`${id}-ch`} checked={channel === c.id}
@@ -297,14 +299,14 @@ function NewRequest() {
         </fieldset>
         {outsideApp(channel) && <p className={s.note}>{OUTSIDE_NOTE}</p>}
         <label className={s.field} htmlFor={`${id}-r`}>
-          <span>Reason</span>
+          <span>{t("swIntelGov.reason")}</span>
           <textarea id={`${id}-r`} className={`${s.input} ${s.area}`}
             value={reason} onChange={(e) => setReason(e.target.value)} />
         </label>
         {err !== null && <p className={s.error} role="alert">{err}</p>}
         <div className={s.row}>
           <button type="submit" className={`${b.btn} ${b.primary}`}>
-            Raise the request</button>
+            {t("swIntelGov.stepRaise")}</button>
         </div>
       </form>
     </Block>

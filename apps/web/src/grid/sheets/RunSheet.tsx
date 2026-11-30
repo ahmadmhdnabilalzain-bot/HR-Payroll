@@ -19,7 +19,7 @@ import { salaryFile } from "../../tenant/say";
  * as the Fix step. Headline totals are not touched here.
  */
 export function RunSheet() {
-  const { lang } = useLocale();
+  const { lang, t: tr } = useLocale();
   const { data, state, dispatch, source } = useDemo();
   const d = useRunDetail();
   const typos = new Set(data.badIbanIds());
@@ -29,18 +29,20 @@ export function RunSheet() {
   const hr = state.role === "hr" && !issued;
   const fixable = (x: PersonRow): boolean => !x.inFile || typos.has(x.id);
   const cols: GridCol<PersonRow>[] = [
-    { key: "name", label: "Person", min: 170, grow: 1.4,
+    { key: "name", label: tr("swMisc.runColPerson"), min: 170, grow: 1.4,
       text: (x) => x.name },
-    { key: "dept", label: "Department", text: (x) => x.department },
-    { key: "prev", label: "Last month net", end: true, sensitive: true,
+    { key: "dept", label: tr("swMisc.runColDepartment"), text: (x) =>
+      x.department },
+    { key: "prev", label: tr("swMisc.runColLast"), end: true, sensitive: true,
       text: (x) => x.prevNet === null ? "New" : plainMoney(x.prevNet, lang) },
-    { key: "net", label: "Net this month", end: true, sensitive: true,
+    { key: "net", label: tr("swMisc.runColNet"), end: true, sensitive: true,
       text: (x) => plainMoney(x.net, lang) },
-    { key: "change", label: "Change", end: true, sensitive: true,
+    { key: "change", label: tr("swMisc.runColChange"), end: true, sensitive:
+      true,
       text: (x) => x.prevNet === null ? "New" : plainMoney(x.change, lang) },
     { key: "file", label: `In the ${salaryFile()}`,
       text: (x) => x.inFile ? "Yes" : "Held, no bank account" },
-    { key: IBAN_KEY, label: "Bank account (IBAN)",
+    { key: IBAN_KEY, label: tr("swMisc.runColIban"),
       min: 220, grow: 1.4, sensitive: true,
       text: () => "", editable: (x) => hr && fixable(x),
       show: (x, t) => t !== "" ? t : fixable(x)
@@ -57,9 +59,9 @@ export function RunSheet() {
   return (
     <>
       <p className="visually-hidden">
-        {d.people.length} people on this run.</p>
+        {tr("swMisc.runPeopleCount", { count: d.people.length })}</p>
       {issued && state.role === "hr" && <IssuedNote />}
-      <EditableGrid label="Pay run review" rows={d.people}
+      <EditableGrid label={tr("swMisc.runReview")} rows={d.people}
         rowId={(x) => x.id} rowName={(x) => x.name} cols={cols}
         masked={amountsHidden(state)} readOnly={state.readOnly}
         onSave={onSave} toolbar={<DensityButton />} />

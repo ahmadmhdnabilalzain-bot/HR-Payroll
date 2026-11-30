@@ -19,7 +19,7 @@
 .segment {
   min-block-size: 44px;
   padding-inline: var(--space-4);
-  border: 0;
+  border: 1px solid transparent;
   border-radius: var(--radius-control);
   background: transparent;
   color: var(--color-text-muted);
@@ -32,7 +32,7 @@
   background: var(--color-surface);
   color: var(--color-text);
   font-weight: 600;
-  box-shadow: 0 0 0 1px var(--color-border);
+  border-color: var(--color-border);
 }
 
 .segment:focus-visible {

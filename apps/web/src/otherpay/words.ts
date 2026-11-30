@@ -23,6 +23,7 @@ export const EN = {
     "its own entries in the books, and it never changes the month's " +
     "payroll or its totals.",
   "list.none": "No Other payment has been made yet.",
+  "list.state": "{n} waiting for you", "list.clear": "Nothing waiting",
   "list.waits": "Waiting for {who}",
   "list.you": "(you)",
   "els.title": "Handled in their own screens",
@@ -127,6 +128,7 @@ export const AR: Record<WordKey, string> = {
     "عمولة أو تعويض أو تصحيح. لها توقيعها وسجل دفعها وقيودها في " +
     "الدفاتر، ولا تغيّر كشف الشهر ولا مجاميعه.",
   "list.none": "لم تُنشأ أي دفعة أخرى بعد.",
+  "list.state": "{n} بانتظارك", "list.clear": "لا شيء بانتظارك",
   "list.waits": "بانتظار {who}",
   "list.you": "(أنت)",
   "els.title": "تُعالج في شاشاتها",

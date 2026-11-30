@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useDemo } from "../demo/state";
-import b from "../ui/button.module.css";
+import { useLocale } from "../i18n/LocaleProvider";
+import { Button } from "../ui/Button";
+import { useUi } from "../time/uiWords";
 import { PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { Outside } from "../shell/Outside";
@@ -18,6 +20,8 @@ import s from "./pro.module.css";
 export function SetupPro() {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
+  const { t } = useLocale();
+  const ui = useUi();
   const now = assignedPro(data, state);
   const [pick, setPick] = useState(now?.id ?? "none");
   const [contact, setContact] = useState<string | null>(null);
@@ -32,7 +36,8 @@ export function SetupPro() {
   const set = (next: typeof state.proAssigned): void => {
     const was = state.proAssigned;
     dispatch({ type: "pro-set", pro: next });
-    toast.show("Saved.", () => dispatch({ type: "pro-set", pro: was }));
+    toast.show(t("swProMeDocs.proSetupSaved"),
+      () => dispatch({ type: "pro-set", pro: was }));
   };
   const save = (): void => {
     if (chosen === undefined) return set("none");
@@ -44,36 +49,41 @@ export function SetupPro() {
   };
   return (
     <div className={tpl.page}>
-      <PageHead title="PRO"
-        lede={"The outside firm that handles visas, cards, licences " +
-          "and cover with the authorities. HR shares a paper with it " +
-          "from Documents expiring."} />
+      <PageHead title={t("swProMeDocs.proSetupTitle")}
+        lede={t("swProMeDocs.proSetupLede")}
+        state={now === null ? { word: ui("st.notSet"), tone: "warning" }
+          : { word: ui("st.set"), tone: "success" }} />
       <div className={s.stack}>
-        <Facts items={now === null ? [["Assigned PRO", "None"]]
-          : [["Assigned PRO", now.name], ["Contact", now.contactName],
-            ["Email", now.email], ["Phone", now.phone],
-            ["Handles", now.handles.map((k) => data.expiry.kindWord[k])
-              .join(", ")]]} />
+        <Facts items={now === null
+          ? [[t("swProMeDocs.proSetupAssigned"), t("swProMeDocs.proFactNone")]]
+          : [[t("swProMeDocs.proSetupAssigned"), now.name],
+            [t("swProMeDocs.proFactContact"), now.contactName],
+            [t("swProMeDocs.proSetupEmail"), now.email],
+            [t("swProMeDocs.proSetupPhone"), now.phone],
+            [t("swProMeDocs.proSetupHandles"),
+              now.handles.map((k) => data.expiry.kindWord[k]).join(", ")]]} />
         <div className={s.field}>
-          <label htmlFor="pro-pick">Firm</label>
+          <label htmlFor="pro-pick">{t("swProMeDocs.proSetupFirm")}</label>
           <select id="pro-pick" value={pick} disabled={!edit}
             onChange={(e) => { setPick(e.target.value); setContact(null);
               setEmail(null); }}>
             {data.pro.directory.map((x) => (
               <option key={x.id} value={x.id}>{x.name}</option>
             ))}
-            <option value="none">No PRO</option>
+            <option value="none">{t("swProMeDocs.proSetupNoPro")}</option>
           </select>
         </div>
         {chosen !== undefined && (
           <>
             <div className={s.field}>
-              <label htmlFor="pro-contact">Contact name</label>
+              <label htmlFor="pro-contact">
+                {t("swProMeDocs.proSetupContactName")}</label>
               <input id="pro-contact" value={name} disabled={!edit}
                 onChange={(e) => setContact(e.target.value)} />
             </div>
             <div className={s.field}>
-              <label htmlFor="pro-email">Email</label>
+              <label htmlFor="pro-email">
+                {t("swProMeDocs.proSetupEmail")}</label>
               <input id="pro-email" value={mail} disabled={!edit}
                 onChange={(e) => setEmail(e.target.value)} />
             </div>
@@ -81,15 +91,15 @@ export function SetupPro() {
         )}
         {edit ? (
           <span className={s.row}>
-            <button type="button" className={`${b.btn} ${b.primary}`}
-              onClick={save}>Save</button>
-            <button type="button" className={`${b.btn} ${b.quiet}`}
+            <Button variant="primary" onClick={save}>
+              {ui("pro.save")}</Button>
+            <Button variant="quiet"
               onClick={() => { set(null); setPick(data.pro.defaultId);
                 setContact(null); setEmail(null); }}>
-              Reset to the default</button>
+              {t("swProMeDocs.proSetupReset")}</Button>
           </span>
         ) : (
-          <p className={s.meta}>HR sets the PRO. You can read it here.</p>
+          <p className={s.meta}>{t("swProMeDocs.proSetupReadOnly")}</p>
         )}
         <p className={s.note}>{data.pro.note}</p>
       </div>

@@ -1,6 +1,8 @@
 import { useState } from "react";
 import type { Approval } from "../../demo/data/types";
 import { hrefOf } from "../../demo/route";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey, T } from "../../i18n/t";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
 import {
@@ -19,9 +21,10 @@ import { ROLE_WORD, type Tone } from "./words";
 const LIST = hrefOf("people", "requests", "splits");
 
 type Word = "waiting" | "signed" | "declined";
-const WORDS: Record<Word, [string, Tone]> = {
-  waiting: ["Waiting for sign-off", "warn"],
-  signed: ["Signed off", "ok"], declined: ["Declined", "quiet"],
+const WORDS: Record<Word, [MessageKey, Tone]> = {
+  waiting: ["swRequests.spWordWaiting", "warn"],
+  signed: ["swRequests.spWordSigned", "ok"],
+  declined: ["swRequests.spWordDeclined", "quiet"],
 };
 
 const wordOf = (p: Requests, a: Approval): Word => {
@@ -41,69 +44,74 @@ function candidates(p: Requests, a: Approval) {
 /** H11: send a decided approval back to waiting, or add a second checker. */
 export function Splits() {
   const p = useRequests();
+  const { t } = useLocale();
   const rows = p.data.approvalsInbox();
   return (
-    <FilterList title="Sign-off splits and resets"
-      lede={"Send a signed-off item back to waiting, or name a second " +
-        "checker for one that is still waiting. Each change names who, " +
-        "their role and the date, and can be undone."}
+    <FilterList title={t("swRequests.spTitle")}
+      lede={t("swRequests.spLede")}
       rows={rows} rowKey={(a) => a.id}
       searchText={(a) => a.title[p.lang]}
       rowHref={(a) => hrefOf("people", "requests", "splits", a.id)}
       segments={[
-        { id: "all", label: "All", match: () => true },
-        { id: "waiting", label: "Waiting",
+        { id: "all", label: t("swRequests.segAll"), match: () => true },
+        { id: "waiting", label: t("swRequests.segWaiting"),
           match: (a) => wordOf(p, a) === "waiting" },
-        { id: "changed", label: "Reset or split", match: (a) =>
+        { id: "changed", label: t("swRequests.spSegChanged"), match: (a) =>
           p.state.apprResets[a.id] !== undefined ||
           p.state.apprSplits[a.id] !== undefined },
       ]}
       columns={[
-        { key: "t", label: "Item", render: (a) => (
+        { key: "t", label: t("swRequests.spColItem"), render: (a) => (
           <Stack main={a.title[p.lang]} sub={a.employeeId === null
-            ? "Company" : p.nameOf(a.employeeId)} />) },
-        { key: "a", label: "Amount", end: true, render: (a) =>
+            ? t("swRequests.wordCompany") : p.nameOf(a.employeeId)} />) },
+        { key: "a", label: t("swRequests.colAmount"), end: true, render: (a) =>
           a.amountFils === null ? "" : (
             <Money value={a.amountFils} size="sm" />) },
-        { key: "c", label: "Checker", render: (a) => {
+        { key: "c", label: t("swRequests.wordChecker"), render: (a) => {
           const sp = p.state.apprSplits[a.id];
           return sp?.secondId == null ? p.nameOf(a.checkerId)
-            : `${p.nameOf(a.checkerId)} and ${p.nameOf(sp.secondId)}`;
+            : t("swRequests.spAnd", { first: p.nameOf(a.checkerId),
+              second: p.nameOf(sp.secondId) });
         } },
-        { key: "s", label: "Status", render: (a) => {
+        { key: "s", label: t("swRequests.colStatus"), render: (a) => {
           const [word, tone] = WORDS[wordOf(p, a)];
-          return <Status word={word} tone={tone} />;
+          return <Status word={t(word)} tone={tone} />;
         } },
       ]}
-      empty="No items to split or reset." />
+      empty={t("swRequests.spEmpty")} />
   );
 }
 
-function historyOf(p: Requests, a: Approval): HistoryItem[] {
-  const out: HistoryItem[] = [{ text: `Sent by ${p.nameOf(a.makerId)}`,
+function historyOf(p: Requests, a: Approval, t: T): HistoryItem[] {
+  const out: HistoryItem[] = [{ text: t("swRequests.spHistSent",
+    { name: p.nameOf(a.makerId) }),
     when: p.when(a.requestedOn), tone: "info" }];
   const sp = p.state.apprSplits[a.id];
   if (sp?.secondId != null) {
-    out.push({ text: `Second checker named: ${p.nameOf(sp.secondId)}. ` +
-      `By ${p.nameOf(sp.by)}, ${ROLE_WORD[sp.role]}` +
-      (sp.reason === "" ? "" : `. Why: ${sp.reason}`),
+    out.push({ text: t(sp.reason === "" ? "swRequests.spHistSecond"
+      : "swRequests.spHistSecondWhy", { name: p.nameOf(sp.secondId),
+      by: p.nameOf(sp.by), role: ROLE_WORD[sp.role],
+      reason: sp.reason }),
     when: p.when(sp.on), tone: "info" });
   }
   const rs = p.state.apprResets[a.id];
   if (rs !== undefined) {
-    out.push({ text: `Sent back to waiting by ${p.nameOf(rs.by)}, ` +
-      `${ROLE_WORD[rs.role]}` + (rs.reason === "" ? ""
-        : `. Why: ${rs.reason}`), when: p.when(rs.on), tone: "warn" });
+    out.push({ text: t(rs.reason === "" ? "swRequests.spHistReset"
+      : "swRequests.spHistResetWhy", { by: p.nameOf(rs.by),
+      role: ROLE_WORD[rs.role], reason: rs.reason }),
+      when: p.when(rs.on), tone: "warn" });
   }
   return out;
 }
 
 export function SplitRecord(props: { id: string }) {
   const p = useRequests();
+  const { t } = useLocale();
   const [asking, setAsking] = useState<"split" | "reset" | null>(null);
   const a = p.data.approvalsInbox().find((x) => x.id === props.id);
   if (a === undefined) {
-    return <NotFound what="item" back="Change sign-off" href={LIST} />;
+    return <NotFound what="item" back={t("swRequests.spBack")}
+      href={LIST} />;
   }
   const word = wordOf(p, a);
   const verdict = p.state.decided[a.id];
@@ -116,56 +124,61 @@ export function SplitRecord(props: { id: string }) {
     <>
       <RecordTabs person={a.employeeId}
         title={a.title[p.lang]} lede={a.employeeId === null
-        ? "Company" : p.nameOf(a.employeeId)}
-      back={{ label: "Change sign-off", href: LIST }}
-      stats={[{ label: "Status", value: WORDS[word][0] },
-        { label: "Sent", value: p.when(a.requestedOn) },
-        { label: "Checker", value: split?.secondId == null
+        ? t("swRequests.wordCompany") : p.nameOf(a.employeeId)}
+      back={{ label: t("swRequests.spBack"), href: LIST }}
+      stats={[{ label: t("swRequests.colStatus"),
+        value: t(WORDS[word][0]) },
+        { label: t("swRequests.spColSent"), value: p.when(a.requestedOn) },
+        { label: t("swRequests.wordChecker"), value: split?.secondId == null
           ? p.nameOf(a.checkerId) : `${p.nameOf(a.checkerId)} and ` +
             p.nameOf(split.secondId) }]}
       actions={word !== "waiting" ? (
         <button type="button" className={`${b.btn} ${b.primary}`}
-          onClick={() => setAsking("reset")}>Send back to waiting</button>
+          onClick={() => setAsking("reset")}>
+          {t("swRequests.spSendBack")}</button>
       ) : split === undefined ? (
         <button type="button" className={`${b.btn} ${b.primary}`}
-          onClick={() => setAsking("split")}>Add a second checker</button>
+          onClick={() => setAsking("split")}>
+          {t("swRequests.spAddSecond")}</button>
       ) : (
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={() => {
             p.dispatch({ type: "appr-split-undo", id: a.id });
-            p.toast.show("Second checker removed.");
-          }}>Remove the second checker</button>
+            p.toast.show(t("swRequests.spRemovedMsg"));
+          }}>{t("swRequests.spRemoveSecond")}</button>
       )}
       tabs={[
-        { id: "item", label: "Item", render: () => (
+        { id: "item", label: t("swRequests.spColItem"), render: () => (
           <div className={s.block}>
             <KeyValues items={[
-              { label: "Prepared by", value: p.nameOf(a.makerId) },
-              { label: "Checker", value: p.nameOf(a.checkerId) },
-              ...(a.amountFils === null ? [] : [{ label: "Amount",
+              { label: t("swRequests.wordPrepBy"),
+                value: p.nameOf(a.makerId) },
+              { label: t("swRequests.wordChecker"),
+                value: p.nameOf(a.checkerId) },
+              ...(a.amountFils === null ? [] : [{
+                label: t("swRequests.colAmount"),
                 value: <Money value={a.amountFils} /> }]),
             ]} />
-            <p className={s.small}>
-              A reset clears the sign-off so the item waits again, here
-              and on Home. A second checker is named on the record; the
-              checker and the maker stay different people.</p>
+            <p className={s.small}>{t("swRequests.spNote")}</p>
           </div>) },
-        { id: "history", label: "History",
-          render: () => <History items={historyOf(p, a)} /> },
+        { id: "history", label: t("swRequests.tabHistory"),
+          render: () => <History items={historyOf(p, a, t)} /> },
       ]} />
       <ApprovalForm key={`${asking ?? "none"}-${String(p.state.nextReq)}`}
         open={asking === "reset"}
-        title="Send back to waiting" maker={p.nameOf(p.me)}
-        checker={p.nameOf(a.checkerId)} submitLabel="Send back"
+        title={t("swRequests.spSendBack")} maker={p.nameOf(p.me)}
+        checker={p.nameOf(a.checkerId)}
+        submitLabel={t("swRequests.spSubmitBack")}
         onClose={() => setAsking(null)}
-        fields={[{ key: "reason", label: "Why", kind: "textarea",
-          required: true, help: "Shown on the record." }]}
+        fields={[{ key: "reason", label: t("swRequests.colWhy"),
+          kind: "textarea", required: true,
+          help: t("swRequests.spWhyHelp") }]}
         onSubmit={(v) => {
           const old = verdict;
           p.dispatch({ type: "undecide", id: a.id });
           p.dispatch({ type: "appr-reset", id: a.id,
             stamp: stamp(v["reason"] ?? "", null) });
-          p.toast.show("Sent back to waiting.", () => {
+          p.toast.show(t("swRequests.spSentBackMsg"), () => {
             p.dispatch({ type: "appr-reset-undo", id: a.id });
             if (old !== undefined) {
               p.dispatch({ type: "decide", id: a.id, verdict: old });
@@ -174,20 +187,23 @@ export function SplitRecord(props: { id: string }) {
           return null;
         }} />
       <ApprovalForm key={`s-${asking ?? "none"}`} open={asking === "split"}
-        title="Add a second checker" maker={p.nameOf(p.me)}
-        checker={p.nameOf(a.checkerId)} submitLabel="Add the checker"
+        title={t("swRequests.spAddSecond")} maker={p.nameOf(p.me)}
+        checker={p.nameOf(a.checkerId)}
+        submitLabel={t("swRequests.spSubmitAdd")}
         onClose={() => setAsking(null)}
         fields={[
-          { key: "second", label: "Second checker", kind: "select",
+          { key: "second", label: t("swRequests.spFieldSecond"),
+            kind: "select",
             required: true, options: people.map((x) => ({ value: x.id,
               label: `${x.name[p.lang]}, ${x.role[p.lang]}` })),
             initial: people[0]?.id ?? "" },
-          { key: "reason", label: "Why", kind: "textarea" },
+          { key: "reason", label: t("swRequests.colWhy"),
+            kind: "textarea" },
         ]}
         onSubmit={(v) => {
           p.dispatch({ type: "appr-split", id: a.id,
             stamp: stamp(v["reason"] ?? "", v["second"] ?? null) });
-          p.toast.show("Second checker added.", () =>
+          p.toast.show(t("swRequests.spAddedMsg"), () =>
             p.dispatch({ type: "appr-split-undo", id: a.id }));
           return null;
         }} />

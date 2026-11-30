@@ -4,6 +4,7 @@ import { Explainable } from "../../components/explain";
 import { SETTLEMENT_NOTE, settlementLabel, settlementTotal }
   from "../../demo/figures";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { useRunDetail } from "../../demo/useRunDetail";
 import { Money } from "../../ui/Money";
 import s from "./moves.module.css";
@@ -16,6 +17,7 @@ import s from "./moves.module.css";
 export function Settlement(p: { leaver: LeaverChecklistView }) {
   const l = p.leaver;
   const { state } = useDemo();
+  const { t } = useLocale();
   return (
     <div className={s.settle}>
       <div className={s.settleTotal}>
@@ -24,11 +26,11 @@ export function Settlement(p: { leaver: LeaverChecklistView }) {
           l.employeeId)} size="hero" />
         <span className={s.quiet}>
           {state.otherDues[l.employeeId] === undefined
-            ? SETTLEMENT_NOTE : "Other dues added by HR are in the total."}
+            ? SETTLEMENT_NOTE : t("swHiring.stOther")}
         </span>
         <span className={s.quiet}>{l.settlement.statusText}</span>
       </div>
-      <Suspense fallback={<p className={s.quiet}>Loading the working</p>}>
+      <Suspense fallback={<p className={s.quiet}>{t("swHiring.stLoading")}</p>}>
         <Working leaver={l} />
       </Suspense>
     </div>
@@ -37,18 +39,19 @@ export function Settlement(p: { leaver: LeaverChecklistView }) {
 
 function Working(p: { leaver: LeaverChecklistView }) {
   const detail = useRunDetail();
+  const { t } = useLocale();
   const e = detail.explain[`gratuity:${p.leaver.employeeId}`];
   if (e === undefined) return null;
   const gratuity = e.result.value;
   return (
     <div className={s.stack}>
-      <ul className={s.group} aria-label="Parts of the settlement">
+      <ul className={s.group} aria-label={t("swHiring.stParts")}>
         <li>
           <div className={s.item}>
             <div className={s.itemMain}>
-              <span className={s.itemTitle}>End-of-service gratuity</span>
+              <span className={s.itemTitle}>{t("swHiring.stGratuity")}</span>
               <span className={s.itemMeta}>
-                Select the amount to see how it is worked out
+                {t("swHiring.stSelect")}
               </span>
             </div>
             <Explainable explanation={e}>
@@ -60,7 +63,7 @@ function Working(p: { leaver: LeaverChecklistView }) {
       </ul>
       {e.notComputed.length > 0 && (
         <div className={s.notice}>
-          <strong>Not worked out here</strong>
+          <strong>{t("swHiring.stNotWorked")}</strong>
           <ul className={s.lines}>
             {e.notComputed.map((x) => <li key={x}>{x}</li>)}
           </ul>

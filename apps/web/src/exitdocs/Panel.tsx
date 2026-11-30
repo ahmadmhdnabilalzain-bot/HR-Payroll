@@ -26,6 +26,8 @@ import {
 import { settlementDocPdf } from "./pdf";
 import { RouteBox } from "./RouteBox";
 import { servedFor } from "./served";
+import { docLines } from "../settle-difc/model";
+import { useDifc } from "../settle-difc/use";
 import { SignBox } from "./SignBox";
 import { liveDoc } from "./state";
 import { basisWord, routeWord } from "./words";
@@ -78,10 +80,11 @@ export function SettleDocPanel(q: { settlement: SettlementView }) {
   const served = servedFor(data, state, time, x.employeeId,
     owedDays({ route: route0, period: noticeDays }));
   const served0 = served.derivable ? served.served : null;
+  const difc = docLines(useDifc(x.employeeId).view);
   const built = buildDoc(live === null ? { route: r.route, wage, dues,
-    settlement, noticeDays, noticeServedDays: served0, choices: r.choices }
-    : { route: live.route, wage, dues, settlement, noticeDays,
-      noticeServedDays: served0, choices: live.choices });
+    settlement, noticeDays, noticeServedDays: served0, choices: r.choices,
+    difc } : { route: live.route, wage, dues, settlement, noticeDays,
+    noticeServedDays: served0, choices: live.choices, difc });
   const lines = live === null ? built.lines : live.lines;
   const total = live === null ? built.total : live.total;
   const stale = live !== null && isStale(live, built);
@@ -138,7 +141,7 @@ export function SettleDocPanel(q: { settlement: SettlementView }) {
         <>
           <SignBox doc={live} name={x.name} />
           <div>
-            <DownloadPdf label="Download PDF" menu={false}
+            <DownloadPdf label={t("swMisc.exitDownloadPdf")} menu={false}
               doc={() => settlementDocPdf(data, live)} />
           </div>
         </>)}

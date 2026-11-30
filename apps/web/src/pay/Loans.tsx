@@ -6,6 +6,7 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useRunDetail } from "../demo/useRunDetail";
 import { useLocale } from "../i18n/LocaleProvider";
+import type { MessageKey, T } from "../i18n/t";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
@@ -33,21 +34,23 @@ import type { LoanStatus, LoanView } from "./types";
 import { signTab } from "../people/esign/Sign";
 
 const LIST = hrefOf("pay-run", "loans");
-const KIND = { loan: "Loan", advance: "Salary advance" } as const;
+const KIND: Record<"loan" | "advance", MessageKey> = {
+  loan: "swPay.loanKindLoan", advance: "swPay.loanKindAdvance",
+};
 const TONE: Record<LoanStatus, Tone> = { active: "neutral",
   closed: "done", starts: "neutral" };
-const statusWord = (l: LoanView): string => l.status === "active"
-  ? "Repaying" : l.status === "closed" ? "Repaid"
-    : `Starts in ${l.firstDeduction}`;
+const statusWord = (t: T, l: LoanView): string => l.status === "active"
+  ? t("swPay.loanRepaying") : l.status === "closed" ? t("swPay.loanRepaid")
+    : t("swPay.loanStartsIn", { month: l.firstDeduction });
 
 type Row = { key: string; loan: LoanView | null; req: PayRequest | null;
   name: string; kind: "loan" | "advance"; ref: string; balance: Fils;
   instalment: Fils | null };
 
-function rowsOf(loans: LoanView[], reqs: PayRequest[]): Row[] {
+function rowsOf(t: T, loans: LoanView[], reqs: PayRequest[]): Row[] {
   return [...reqs.map((r): Row => ({ key: r.id, loan: null, req: r,
     name: "", kind: r.kind === "advance" ? "advance" : "loan",
-    ref: "New request", balance: r.amount, instalment: null })),
+    ref: t("swPay.loanNewRequest"), balance: r.amount, instalment: null })),
   ...loans.map((l): Row => ({ key: l.ref, loan: l, req: null,
     name: l.name, kind: l.kind, ref: l.ref, balance: l.balance,
     instalment: l.instalment }))];
@@ -60,28 +63,28 @@ export function Loans() {
   const toast = useToast();
   const mc = useMakerChecker();
   const goes = useGoesIntoText();
+  const { t } = useLocale();
   const [open, setOpen] = useState(false);
   const reqs = requestsOf(state, ["loan", "advance"]).filter((r) =>
     requestState(state, r) !== "withdrawn");
-  const rows = rowsOf(pay.loans, reqs).map((r) => r.req === null ? r
+  const rows = rowsOf(t, pay.loans, reqs).map((r) => r.req === null ? r
     : { ...r, name: data.employee(r.req.employeeId).name.en });
   const submit = (v: FormValues): string | null => {
     const kind = v["kind"] === "advance" ? "advance" : "loan";
     const amount = filsOfInput(v["amount"] ?? "");
     const months = Number(v["months"]);
     const who = pay.people.find((p) => p.id === v["person"]);
-    if (who === undefined) return "Choose the person.";
+    if (who === undefined) return t("swPay.corrChoosePerson");
     if (amount === null || amount <= 0n) {
-      return "Enter the amount in dirhams, for example 5000 or 5000.50.";
+      return t("swPay.loanEnterAmount");
     }
     if (!Number.isInteger(months) || months < 1) {
-      return "Enter the months to repay as a whole number, 1 or more.";
+      return t("swPay.loanEnterMonths");
     }
     const busy = pay.loans.find((l) => l.employeeId === who.id &&
       l.status !== "closed");
     if (busy !== undefined) {
-      return `${who.name} is already repaying ${busy.ref}. A new one ` +
-        "can be given once it is repaid.";
+      return t("swPay.loanBusy", { name: who.name, ref: busy.ref });
     }
     dispatch({ type: "pay-request", draft: { kind, employeeId: who.id,
       amount, months, month: v["first"] ?? pay.firstMonths[0] ?? "",
@@ -89,76 +92,80 @@ export function Loans() {
       requestedOn: mc.today, makerId: mc.makerId,
       checkerId: mc.checkerId } });
     const id = `pay-new-${state.nextPay}`;
-    toast.show(`Sent to ${data.employee(mc.checkerId).name.en} to decide. ` +
-      goes,
+    toast.show(t("swPay.corrSent",
+      { name: data.employee(mc.checkerId).name.en, goes }),
       () => dispatch({ type: "pay-withdraw", id }));
     return null;
   };
   return (
     <>
-      <FilterList title="Loans and advances"
-        lede={"Balances come from the payslips: each instalment is taken " +
-          "in the pay run, within the deduction limits."}
+      <FilterList title={t("swPay.loanTitle")}
+        lede={t("swPay.loanLede")}
         rows={rows} rowKey={(r) => r.key}
-        searchText={(r) => `${r.name} ${r.ref} ${KIND[r.kind]}`}
+        searchText={(r) => `${r.name} ${r.ref} ${t(KIND[r.kind])}`}
         rowHref={(r) => hrefOf("pay-run", "loans", r.key)}
         avatar={(r) => ({ id: r.loan?.employeeId ?? r.req?.employeeId ?? "",
           name: r.name })}
         rowActions={(r) => <RequestRow r={r.req}
-          what={r.kind === "advance" ? "Salary advance" : "Loan"} />}
+          what={t(KIND[r.kind])} />}
         segments={[
-          { id: "all", label: "All", match: () => true },
-          { id: "now", label: "Repaying", match: (r) =>
+          { id: "all", label: t("swPay.shAll"), match: () => true },
+          { id: "now", label: t("swPay.loanRepaying"), match: (r) =>
             r.loan?.status === "active" },
-          { id: "next", label: "Starting", match: (r) =>
+          { id: "next", label: t("swPay.loanStarting"), match: (r) =>
             r.req !== null || r.loan?.status === "starts" },
-          { id: "done", label: "Repaid", match: (r) =>
+          { id: "done", label: t("swPay.loanRepaid"), match: (r) =>
             r.loan?.status === "closed" },
         ]}
         columns={[
-          { key: "who", label: "Person", render: (r) => r.name },
-          { key: "kind", label: "Kind", render: (r) => (
-            <span>{KIND[r.kind]} <span className={s.muted}>{r.ref}</span>
+          { key: "who", label: t("swPay.shPerson"), render: (r) => r.name },
+          { key: "kind", label: t("swPay.loanColKind"), render: (r) => (
+            <span>{t(KIND[r.kind])} <span className={s.muted}>{r.ref}</span>
             </span>) },
-          { key: "inst", label: "Instalment", end: true, render: (r) =>
+          { key: "inst", label: t("swPay.loanColInstalment"), end: true,
+            render: (r) =>
             r.instalment === null ? <span className={s.muted}>
-              {`${r.req?.months ?? 0} months`}</span>
+              {t("swPay.loanMonths", { count: r.req?.months ?? 0 })}</span>
               : <Money value={r.instalment} size="sm" /> },
-          { key: "bal", label: "Balance", end: true, render: (r) =>
+          { key: "bal", label: t("swPay.shBalance"), end: true, render: (r) =>
             <Money value={r.balance} size="sm" /> },
-          { key: "st", label: "Status", render: (r) => r.req !== null
+          { key: "st", label: t("swPay.shStatus"), render: (r) => r.req !== null
             ? <RequestStatus r={r.req} />
             : <Status tone={TONE[r.loan!.status]}>
-              {statusWord(r.loan!)}</Status> },
+              {statusWord(t, r.loan!)}</Status> },
         ]}
-        empty="No loans or advances match. Clear the search to see all."
+        empty={t("swPay.loanEmpty")}
         actions={(
           <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={() => setOpen(true)}>New loan</button>
+            onClick={() => setOpen(true)}>
+            {t("swPay.loanNew")}</button>
         )} />
       {open && (
-        <ApprovalForm open title="Give a loan or advance"
+        <ApprovalForm open title={t("swPay.loanGive")}
           maker={mc.maker} checker={mc.checker}
-          submitLabel="Send for a decision" onClose={() => setOpen(false)}
+          submitLabel={t("swPay.shSendDecision")} onClose={() => setOpen(false)}
           onSubmit={submit}
           fields={[
-            { key: "person", label: "Person", kind: "select",
+            { key: "person", label: t("swPay.shPerson"), kind: "select",
               required: true, initial: pay.people[0]?.id ?? "",
               options: pay.people.map((p) => ({ value: p.id,
                 label: p.name })) },
-            { key: "kind", label: "Kind", kind: "select", initial: "loan",
-              options: [{ value: "loan", label: "Loan" },
-                { value: "advance", label: "Salary advance" }] },
-            { key: "amount", label: "Amount (AED)", kind: "text",
-              required: true, help: "For example 5000 or 5000.50" },
-            { key: "months", label: "Months to repay", kind: "number",
+            { key: "kind", label: t("swPay.loanColKind"), kind: "select",
+              initial: "loan",
+              options: [{ value: "loan", label: t(KIND.loan) },
+                { value: "advance", label: t(KIND.advance) }] },
+            { key: "amount", label: t("swPay.loanAmountAed"), kind: "text",
+              required: true, help: t("swPay.loanAmountHelp") },
+            { key: "months", label: t("swPay.loanMonthsToRepay"),
+              kind: "number",
               required: true, initial: "3",
-              help: "Whole months; the company's own limits apply" },
-            { key: "first", label: "First deduction", kind: "select",
+              help: t("swPay.loanMonthsHelp") },
+            { key: "first", label: t("swPay.loanFirstDeduction"),
+              kind: "select",
               initial: pay.firstMonths[0] ?? "",
               options: pay.firstMonths.map((m) => ({ value: m, label: m })) },
-            { key: "reason", label: "Reason", kind: "textarea",
-              help: "Optional. The person sees it on the request." },
+            { key: "reason", label: t("swPay.shReason"), kind: "textarea",
+              help: t("swPay.loanReasonHelp") },
           ]} />
       )}
     </>
@@ -168,49 +175,54 @@ export function Loans() {
 /** One loan, advance or new request. */
 export function LoanRecord(p: { id: string }) {
   const { state } = useDemo();
+  const { t } = useLocale();
   const pay = usePay();
   const loan = pay.loans.find((l) => l.ref === p.id);
   if (loan !== undefined) return <LoanPage loan={loan} />;
   const req = requestsOf(state, ["loan", "advance"]).find((r) =>
     r.id === p.id);
   if (req !== undefined) return <RequestPage r={req} />;
-  return <NotFound what="loan" back={{ label: "Loans and advances",
-    href: LIST }} />;
+  return <NotFound what={t("swPay.loanNoun")}
+    back={{ label: t("swPay.loanTitle"), href: LIST }} />;
 }
 
 function LoanPage(p: { loan: LoanView }) {
   const l = p.loan;
+  const { t } = useLocale();
   const detail = useRunDetail();
   const pay = usePay();
   const ex = l.explainId === null ? undefined : detail.explain[l.explainId];
-  const label = statusWord(l);
+  const label = statusWord(t, l);
   const tone = TONE[l.status];
   return (
-    <RecordTabs title={l.name} lede={`${KIND[l.kind]} ${l.ref}`}
-      back={{ label: "Loans and advances", href: LIST }}
+    <RecordTabs title={l.name} lede={`${t(KIND[l.kind])} ${l.ref}`}
+      back={{ label: t("swPay.loanTitle"), href: LIST }}
       actions={(
         <a className={`${b.btn} ${b.quiet}`}
-          href={hrefOf("people", l.employeeId)}>Open profile</a>
+          href={hrefOf("people", l.employeeId)}>
+          {t("swPay.shOpenProfile")}</a>
       )}
       stats={[
-        { label: "Balance", value: <Money value={l.balance} size="lg" /> },
-        { label: "Monthly instalment",
+        { label: t("swPay.shBalance"),
+          value: <Money value={l.balance} size="lg" /> },
+        { label: t("swPay.loanMonthlyInstalment"),
           value: <Money value={l.instalment} size="lg" /> },
-        { label: l.kind === "loan" ? "Borrowed" : "Advanced",
+        { label: t(l.kind === "loan" ? "swPay.loanBorrowed"
+          : "swPay.loanAdvanced"),
           value: <Money value={l.principal} size="lg" /> },
       ]}
       tabs={[
-        { id: "deductions", label: "Deductions", render: () =>
+        { id: "deductions", label: t("swPay.shDeductions"), render: () =>
           l.ledger.length === 0 ? (
-            <p className={s.muted}>{`No deductions yet. The first is in ` +
-              `${l.firstDeduction} 2026, in that month's pay run.`}</p>
+            <p className={s.muted}>
+              {t("swPay.loanNoDeductions", { month: l.firstDeduction })}</p>
           ) : (
-            <ul className={s.list} aria-label="Deductions">
+            <ul className={s.list} aria-label={t("swPay.shDeductions")}>
               {l.ledger.map((r) => (
                 <li key={r.month} className={s.row}>
                   <span className={s.rowText}>
                     <span>{r.month}</span>
-                    <small>Balance after: {" "}
+                    <small>{t("swPay.loanBalanceAfter")} {" "}
                       <Money value={r.balance} size="sm" /></small>
                   </span>
                   <span className={s.rowEnd}>
@@ -224,13 +236,14 @@ function LoanPage(p: { loan: LoanView }) {
               ))}
             </ul>
           ) },
-        { id: "terms", label: "Terms", render: () => (
+        { id: "terms", label: t("swPay.loanTerms"), render: () => (
           <div className={s.stack}>
             <KeyValues items={[
-              { label: "Status", value: <Status tone={tone}>{label}
+              { label: t("swPay.shStatus"), value: <Status tone={tone}>{label}
               </Status> },
-              { label: "Reference", value: l.ref },
-              { label: "First deduction", value: `${l.firstDeduction} 2026` },
+              { label: t("swPay.loanReference"), value: l.ref },
+              { label: t("swPay.loanFirstDeduction"),
+                value: `${l.firstDeduction} 2026` },
             ]} />
             <p className={s.note}>{l.note}</p>
           </div>
@@ -241,33 +254,33 @@ function LoanPage(p: { loan: LoanView }) {
 }
 
 function RequestPage(p: { r: PayRequest }) {
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const { data } = useDemo();
   const r = p.r;
-  const what = r.kind === "advance" ? "Salary advance" : "Loan";
+  const what = t(r.kind === "advance" ? KIND.advance : KIND.loan);
   return (
     <RecordTabs title={data.employee(r.employeeId).name.en}
-      lede={`${what} request, sent ` +
-        dayMonth(r.requestedOn, lang)}
-      back={{ label: "Loans and advances", href: LIST }}
+      lede={t("swPay.loanReqSent", { what,
+        date: dayMonth(r.requestedOn, lang) })}
+      back={{ label: t("swPay.loanTitle"), href: LIST }}
       stats={[
-        { label: "Amount", value: <Money value={r.amount} size="lg" /> },
-        { label: "Months to repay", value: String(r.months ?? 0) },
+        { label: t("swPay.shAmount"),
+          value: <Money value={r.amount} size="lg" /> },
+        { label: t("swPay.loanMonthsToRepay"), value: String(r.months ?? 0) },
       ]}
       tabs={[
-        { id: "decision", label: "Decision", render: () => (
-          <RequestPanel r={r} what={`${what} request`} />) },
-        { id: "details", label: "Details", render: () => (
+        { id: "decision", label: t("swPay.shDecision"), render: () => (
+          <RequestPanel r={r}
+            what={t("swPay.loanReqWhat", { what })} />) },
+        { id: "details", label: t("swPay.shDetails"), render: () => (
           <div className={s.stack}>
             <KeyValues items={[
-              { label: "Status", value: <RequestStatus r={r} /> },
-              { label: "First deduction", value: r.month ?? "" },
-              { label: "Reason", value: r.reason === "" ? "None given"
-                : r.reason },
+              { label: t("swPay.shStatus"), value: <RequestStatus r={r} /> },
+              { label: t("swPay.loanFirstDeduction"), value: r.month ?? "" },
+              { label: t("swPay.shReason"), value: r.reason === ""
+                ? t("swPay.loanNoneGiven") : r.reason },
             ]} />
-            <p className={s.note}>Each instalment is checked against the
-              deduction limits in the pay run of its month, so the first
-              one may be smaller.</p>
+            <p className={s.note}>{t("swPay.loanNote")}</p>
           </div>
         ) },
       ]} />

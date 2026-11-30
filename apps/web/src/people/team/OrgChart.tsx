@@ -78,7 +78,7 @@ export function OrgChart(q0: { focus?: string | undefined }) {
     const raf = requestAnimationFrame(() => {
       const el = box.current?.querySelector<HTMLElement>(
         `[data-person="${focus}"]`);
-      el?.scrollIntoView({ block: "center", behavior: "auto" });
+      el?.scrollIntoView?.({ block: "center", behavior: "auto" });
       el?.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(raf);

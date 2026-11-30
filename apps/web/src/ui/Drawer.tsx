@@ -1,5 +1,7 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode }
-  from "react";
+import {
+  useCallback, useEffect, useLayoutEffect, useRef, useState,
+  type ReactNode,
+} from "react";
 import { useLocale } from "../i18n/LocaleProvider";
 import { useModal } from "./presence";
 import s from "./Drawer.module.css";
@@ -10,6 +12,13 @@ import s from "./Drawer.module.css";
  * dialog underneath, so focus is trapped, Esc closes it and focus goes
  * back to what opened it. It slides in over 240 ms (from the inline end,
  * so it mirrors in Arabic) and just appears under reduced motion.
+ *
+ * `docked`: the drawer sits under the top bar with no dimming, as a
+ * column of the page rather than a sheet over it; the page makes room
+ * for it (its own layout reads `--drawer-w`), so nothing is hidden
+ * under it. It is still modal (focus stays in it, Esc closes it, and a
+ * press on the page beside it closes it). Without `docked` it is the
+ * full-height sheet over a dimmed page, as before.
  * Open state can live in the URL (`useDrawerParam`), so a link or a
  * reload keeps it.
  */
@@ -21,12 +30,17 @@ export function Drawer(p: {
   /** A line under the title, e.g. what the drawer is about. */
   lede?: string;
   className?: string;
+  /** Docked under the bar beside the page, not over it (see above). */
+  docked?: boolean;
 }) {
   const { t } = useLocale();
   const ref = useRef<HTMLDialogElement>(null);
   const shown = useModal(ref, p.open);
+  useUnderBar(ref, p.docked === true && shown);
+  const cls = [s.drawer, p.docked === true ? s.docked : "", p.className]
+    .filter(Boolean).join(" ");
   return (
-    <dialog ref={ref} className={`${s.drawer} ${p.className ?? ""}`}
+    <dialog ref={ref} className={cls}
       aria-label={p.title} onClose={p.onClose}
       onClick={(e) => {
         // A click on the backdrop lands on the dialog element itself.
@@ -49,6 +63,31 @@ export function Drawer(p: {
       )}
     </dialog>
   );
+}
+
+/**
+ * Keeps a docked drawer's top at the top bar's lower edge (the bar is
+ * sticky; the demo line above it scrolls away), as `--drawer-top`.
+ */
+function useUnderBar(ref: { current: HTMLElement | null }, on: boolean)
+  : void {
+  useLayoutEffect(() => {
+    const d = ref.current;
+    if (!on || d === null) return undefined;
+    const place = (): void => {
+      const bar = document.querySelector("[data-vt='bar']");
+      const top = bar === null ? 0
+        : Math.max(0, bar.getBoundingClientRect().bottom);
+      d.style.setProperty("--drawer-top", `${Math.round(top)}px`);
+    };
+    place();
+    addEventListener("scroll", place, { passive: true });
+    addEventListener("resize", place);
+    return () => {
+      removeEventListener("scroll", place);
+      removeEventListener("resize", place);
+    };
+  }, [ref, on]);
 }
 
 const CHANGED = "mubinflow:drawer";

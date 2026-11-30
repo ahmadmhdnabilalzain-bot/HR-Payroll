@@ -15,6 +15,7 @@ import { useRecent } from "./shell/useRecent";
 import { Outside } from "./shell/Outside";
 import { RouteBoundary } from "./shell/RouteBoundary";
 import { IndicatorBar, PhoneClock } from "./clock/Bars";
+import { AgentBar } from "./wfhagent/AgentBar";
 import { ProgressLine } from "./ui/ProgressLine";
 import clockCss from "./clock/clock.module.css";
 import { LongSessionNotice } from "./session/LongSessionNotice";
@@ -134,6 +135,11 @@ export function App() {
     const Portal = VIEWS.pro;
     return Portal === undefined ? null : <Portal rest={route.rest} />;
   }
+  // The career page opens to anyone, signed in or not (src/postings).
+  if (route.section === "careers" && route.unknown !== true) {
+    const Careers = VIEWS.careers;
+    return Careers === undefined ? null : <Careers rest={route.rest} />;
+  }
   // The concerns page, the leaver's survey and a data room link open
   // outside the shell (src/intel/people/parts.tsx): no sign-in, no bar.
   if (route.section === "intel" && isOutside(route.rest)) {
@@ -167,6 +173,7 @@ export function App() {
           {t("shell.skipToMain")}</button>
         <ProgressLine />
         <IndicatorBar />
+        <AgentBar />
         <TopBar route={route} onSearch={open} />
         <LongSessionNotice />
         <div className={s.frame}>

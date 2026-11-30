@@ -8,6 +8,7 @@ import type { MessageKey } from "../i18n/t";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { PageHead } from "../ui/templates";
+import { PensionSettingsBlock } from "../pension/SettingsBlock";
 import type { ViewProps } from "../views";
 import { goesInto, monthName } from "./cutoff";
 import { NO_ACCOUNT_POLICIES, payPolicyOf, type NoAccountPolicy }
@@ -100,6 +101,7 @@ export function PaySettings(_p: ViewProps) {
       </form>
       <p className={s.hist}>{last === undefined ? t("flags.noVersion")
         : t("flags.version", { n: last.version, on: last.on })}</p>
+      <PensionSettingsBlock />
       <section aria-labelledby="att-title">
         <h2 id="att-title" className={s.panelTitle}>
           {t("flags.attTitle")}</h2>

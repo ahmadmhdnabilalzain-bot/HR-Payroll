@@ -3,6 +3,7 @@ import { useDemo } from "../../demo/state";
 import { useMaskText } from "../../ui/mask";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey, T } from "../../i18n/t";
 import { FilterList } from "../../ui/templates";
 import type { PdfDoc } from "../../pdf";
 import b from "../../ui/button.module.css";
@@ -11,30 +12,26 @@ import { useReportsSource } from "../load";
 import type { AuditCheck, AuditView } from "../types";
 import s from "../Audit.module.css";
 
-const GROUPS: [string, string[]][] = [["Pay", ["Pay"]],
-  ["People", ["People", "Time off"]], ["Setup", ["Access", "Setup"]]];
+const GROUPS: [string, string[], MessageKey][] = [
+  ["Pay", ["Pay"], "swReports.auGrpPay"],
+  ["People", ["People", "Time off"], "swReports.auGrpPeople"],
+  ["Setup", ["Access", "Setup"], "swReports.auGrpSetup"]];
 
-const LEDE = "Each action is written down as an entry linked to the " +
-  "one before it by a fingerprint (SHA-256), so an edited or removed " +
-  "entry shows up when the chain is checked: the check detects a " +
-  "change, it does not prevent one. The check runs in " +
-  "your browser; it is not a legal proof.";
-
-function statusText(c: AuditCheck | null, tampered: boolean): string {
+function statusText(c: AuditCheck | null, tampered: boolean, t: T): string {
   if (c === null) {
-    return tampered ? `Entry ${TAMPER_AT} edited in this copy. Not checked`
-      : "Not checked yet";
+    return tampered ? t("swReports.auEdited", { n: TAMPER_AT })
+      : t("swReports.auNotChecked");
   }
-  return c.ok ? `Chain checked: all ${c.checked} entries fit`
-    : `Chain broken at entry ${c.brokenAt}: its fingerprint no longer ` +
-      "matches";
+  return c.ok ? t("swReports.auOk", { n: c.checked })
+    : t("swReports.auBroken", { n: c.brokenAt ?? "" });
 }
 
 /** Audit trail (LF): every entry, the chain check, and a tamper demo. */
 export function Audit() {
   const src = useReportsSource();
   const { data, state, dispatch } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
+  const LEDE = t("swReports.auLede");
   const mask = useMaskText();
   const trail = src.auditWith(state.auditAdded);
   const check = state.auditCheck;
@@ -48,55 +45,63 @@ export function Audit() {
   const shown: AuditView[] = state.eidLog.map((e, i) => ({
     id: `eid-${i}`, seq: 10000 + i, when: formatDate(e.on, lang),
     who: whoOf(e.by), area: "People",
-    action: "Emirates ID shown", summary: "Shown in full on the profile",
+    action: t("swReports.auEidAction"),
+    summary: t("swReports.auEidSummary"),
     subject: data.people.person(e.employeeId)?.name[lang] ?? e.employeeId,
-    shortHash: "not chained", shortPrev: "" })).reverse();
+    shortHash: t("swReports.auNotChained"), shortPrev: "" })).reverse();
   // Amounts in entry text are masked for display only; the chain is
   // checked on the entries as written.
   const rows: AuditView[] = [...shown, ...trail.rows.map((r) => ({ ...r,
     summary: mask(tampered && r.seq === TAMPER_AT
-      ? `${r.summary} (edited)` : r.summary), subject: mask(r.subject) }))];
+      ? t("swReports.auEditedSuffix", { summary: r.summary })
+      : r.summary), subject: mask(r.subject) }))];
   const tone = check === null ? "" : check.ok ? s.ok : s.broken;
   return (
     <>
-    <FilterList<AuditView> title="Audit trail" lede={LEDE} rows={rows}
+    <FilterList<AuditView> title={t("swReports.shAuditTrail")}
+      lede={LEDE} rows={rows}
       rowKey={(r) => r.id}
       searchText={(r) => `${r.who} ${r.action} ${r.summary} ${r.subject}`}
-      segments={[{ id: "all", label: "All", match: () => true },
-        ...GROUPS.map(([id, areas]) => ({ id, label: id,
+      segments={[{ id: "all", label: t("swReports.shAll"),
+        match: () => true },
+        ...GROUPS.map(([id, areas, key]) => ({ id, label: t(key),
           match: (r: AuditView) => areas.includes(r.area) }))]}
       columns={[
-        { key: "what", label: "What happened", render: (r) => (
+        { key: "what", label: t("swReports.shWhatHappened"), render: (r) => (
           <span className={s.what}><span>{r.action}</span>
             <span className={s.sub}>{r.summary}</span></span>) },
-        { key: "who", label: "Who", render: (r) => r.who },
-        { key: "when", label: "When", render: (r) => r.when },
-        { key: "area", label: "Area", render: (r) => r.area },
-        { key: "hash", label: "Fingerprint", end: true, render: (r) => (
+        { key: "who", label: t("swReports.shWho"), render: (r) => r.who },
+        { key: "when", label: t("swReports.shWhen"), render: (r) => r.when },
+        { key: "area", label: t("swReports.auColArea"), render: (r) => r.area },
+        { key: "hash", label: t("swReports.auColFingerprint"), end: true,
+          render: (r) => (
           <span className={s.hash}>{r.shortHash}</span>) }]}
-      pdf={(shown): PdfDoc => ({ kind: "list", title: "Audit trail",
+      pdf={(shown): PdfDoc => ({ kind: "list",
+        title: t("swReports.shAuditTrail"),
         subtitle: LEDE, landscape: true,
-        meta: [["Chain", statusText(check, tampered)],
-          ["Entries", shown.length]],
-        sections: [{ table: { columns: ["What happened", "Detail", "Who",
-          "When", "Area", "Fingerprint"], rows: shown.map((r) => [r.action,
+        meta: [[t("swReports.auChain"), statusText(check, tampered, t)],
+          [t("swReports.auEntries"), shown.length]],
+        sections: [{ table: { columns: [t("swReports.shWhatHappened"),
+          t("swReports.auDetail"), t("swReports.shWho"),
+          t("swReports.shWhen"), t("swReports.auColArea"),
+          t("swReports.auColFingerprint")], rows: shown.map((r) => [r.action,
           r.summary, r.who, r.when, r.area, r.shortHash]) } }] })}
-      empty="No entries match. Clear the search or pick All."
+      empty={t("swReports.auEmpty")}
       meta={(
         <div className={s.chain}>
           <span className={`${s.status} ${tone}`} role="status">
             <span className={s.dot} aria-hidden="true" />
-            {statusText(check, tampered)}
+            {statusText(check, tampered, t)}
           </span>
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => dispatch({ type: "audit-tamper",
               on: !tampered })}>
-            {tampered ? "Restore the entry" : "Edit one entry"}
+            {tampered ? t("swReports.auRestore") : t("swReports.auEdit")}
           </button>
-          <button type="button" className={`${b.btn} ${b.primary}`}
+          <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => dispatch({ type: "audit-check",
               result: trail.verify(tampered ? TAMPER_AT : null) })}>
-            Check the chain</button>
+            {t("swReports.shCheckChain")}</button>
         </div>
       )} />
     <AuditChanges />

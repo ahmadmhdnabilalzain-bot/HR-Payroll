@@ -72,5 +72,6 @@ export function profileCount(d: DemoData, s: DemoState,
     return null;
   }
   return visibleCases(d, s).filter((c) => c.employeeId === employeeId &&
-    (c.status === "booked" || c.status === "issued")).length;
+    c.sick === undefined && (c.status === "booked" ||
+      c.status === "issued")).length;
 }

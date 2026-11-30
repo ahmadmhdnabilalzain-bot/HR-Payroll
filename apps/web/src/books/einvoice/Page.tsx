@@ -1,0 +1,155 @@
+import { useState } from "react";
+import { XML_LIMITS } from "@payroll/engine";
+import { hrefOf } from "../../demo/route";
+import { amountsHidden } from "../../ui/mask";
+import b from "../../ui/button.module.css";
+import { useToast } from "../../ui/Toast";
+import { usePay } from "../../payables/usePay";
+import s from "../../payables/payables.module.css";
+import { useBooks } from "../api";
+import type { BooksDraftEvent } from "../types";
+import { ReadView, CheckView } from "./Result";
+import { planImport, readFile, type ReadResult } from "./read";
+import { whyNotEinvoice } from "./rules";
+import { DEMO_FILE, DEMO_FILE_NEW, DEMO_NAME, DEMO_NAME_NEW }
+  from "./samples";
+import { hasWord, useSay, type WordKey } from "./words";
+
+/** `#/books/import`: a structured invoice file read into a draft bill. */
+export function EinvoicePage(_p: { rest: string[] }) {
+  const say = useSay();
+  const pay = usePay();
+  const { api, log, add } = useBooks();
+  const toast = useToast();
+  const [text, setText] = useState("");
+  const [name, setName] = useState("");
+  const [res, setRes] = useState<ReadResult | null>(null);
+  const [apply, setApply] = useState(false);
+  const [newSup, setNewSup] = useState(true);
+  const [msg, setMsg] = useState("");
+  const [done, setDone] = useState<string | null>(null);
+  const hidden = amountsHidden(pay.state);
+  const load = (t: string, n: string): void => {
+    const file = n.trim() === "" ? say("pasted.name") : n.trim();
+    setText(t);
+    setName(file);
+    setMsg("");
+    setDone(null);
+    setRes(readFile(t, file, pay.w.suppliers));
+  };
+  const pick = async (f: File | undefined): Promise<void> => {
+    if (f === undefined) return;
+    if (f.size > XML_LIMITS.bytes) {
+      setName(f.name);
+      setText("");
+      setRes({ ok: false, code: "TOO_LARGE", detail: "" });
+      return;
+    }
+    load(await f.text(), f.name);
+  };
+  const reset = (): void => {
+    setText("");
+    setName("");
+    setRes(null);
+    setMsg("");
+    setDone(null);
+  };
+  const r = res !== null && res.ok ? res.value : null;
+  const plan = r === null ? null : planImport(r, { apply,
+    newSupplier: newSup }, pay.state, pay.me, pay.today);
+  const addDraft = (): void => {
+    if (r === null || plan === null || !plan.ok) return;
+    const step = { kind: "einvoice-import" as const, fileName: r.fileName,
+      supplierId: plan.supplierId, billId: plan.billId,
+      findings: plan.count, digest: r.digest };
+    const why = whyNotEinvoice(log, { ...step, by: api.me,
+      on: api.today } as BooksDraftEvent);
+    const k = `why.${why}`;
+    if (why !== null) {
+      setMsg(hasWord(k) ? say(k as WordKey) : why);
+      return;
+    }
+    plan.actions.forEach((a) => pay.act(a));
+    add(step);
+    setDone(plan.billId);
+    toast.show(say("added"));
+  };
+  const refusal = res !== null && !res.ok ? res : null;
+  return (
+    <div className={s.wrap}>
+      <h1 className={s.h1}>{say("title")}</h1>
+      <p className={s.muted}>{say("lede")}</p>
+      <p className={s.muted}>{say("limits")}</p>
+      <div className={s.form}>
+        <label className={s.field}>{say("file.label")}
+          <input type="file" accept=".xml,text/xml,application/xml"
+            onChange={(e) => { void pick(e.target.files?.[0]);
+              e.target.value = ""; }} /></label>
+        {hidden ? <p className={s.honest}>{say("hidden.note")}</p> : (
+          <label className={s.field}>{say("paste.label")}
+            <textarea value={text} dir="ltr" rows={6}
+              onChange={(e) => setText(e.target.value)} /></label>)}
+        {text !== "" && <p className={s.muted}>{say("loaded",
+          { name, size: text.length })}</p>}
+        <label className={s.field}>{say("name.label")}
+          <input value={name} dir="ltr"
+            onChange={(e) => setName(e.target.value)} /></label>
+        <div className={s.actions}>
+          <button type="button" className={`${b.btn} ${b.primary}`}
+            onClick={() => load(text, name)}>{say("read")}</button>
+          {res !== null && <button type="button"
+            className={`${b.btn} ${b.quiet}`} onClick={reset}>
+            {say("clear")}</button>}
+        </div>
+      </div>
+      <h2 className={s.h2}>{say("demo.title")}</h2>
+      <p className={s.muted}>{say("demo.note")}</p>
+      <div className={s.actions}>
+        <button type="button" className={`${b.btn} ${b.secondary}`}
+          onClick={() => load(DEMO_FILE, DEMO_NAME)}>
+          {say("demo.known")}</button>
+        <button type="button" className={`${b.btn} ${b.secondary}`}
+          onClick={() => load(DEMO_FILE_NEW, DEMO_NAME_NEW)}>
+          {say("demo.new")}</button>
+      </div>
+      {refusal !== null && (
+        <section role="alert" className={s.note}>
+          <h2 className={s.h2}>{say("refuse.title")}</h2>
+          <p>{say(`refuse.${refusal.code}` as WordKey, {
+            cur: refusal.detail,
+            field: hasWord(`field.${refusal.detail}`)
+              ? say(`field.${refusal.detail}` as WordKey) : "" })}</p>
+          {refusal.code === "FOREIGN_CURRENCY" && (
+            <p><a href={hrefOf("books", "payables")}>
+              {say("refuse.link")}</a></p>)}
+        </section>)}
+      {r !== null && plan !== null && (
+        <>
+          {done === null && <ReadView r={r} pay={pay} say={say}
+            newSup={newSup} setNewSup={setNewSup} />}
+          {done === null && <CheckView r={r} plan={plan} pay={pay}
+            say={say} apply={apply} setApply={setApply} />}
+          {done === null ? (
+            <>
+              {!pay.allowed && <p className={s.error} role="alert">
+                {say("add.noaccess")}</p>}
+              {pay.allowed && !plan.ok && <p className={s.error}
+                role="alert">{say("add.failed")}</p>}
+              {msg !== "" && <p className={s.error} role="alert">{msg}</p>}
+              <p className={s.muted}>{say("add.note")}</p>
+              <div className={s.actions}>
+                <button type="button" className={`${b.btn} ${b.primary}`}
+                  disabled={!pay.allowed || !plan.ok}
+                  onClick={addDraft}>{say("add")}</button>
+              </div>
+            </>
+          ) : (
+            <section role="status" className={s.note}>
+              <p>{say("added")}</p>
+              <p><a href={hrefOf("payables", "bills", done)}>
+                {say("added.open")}</a></p>
+            </section>)}
+        </>)}
+    </div>
+  );
+}

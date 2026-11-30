@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { Money } from "../../ui/Money";
 import { RecordTabs } from "../../ui/templates";
 import type { StructureData } from "./data";
@@ -7,40 +8,42 @@ import { Rows, useMaySeePay } from "./ui";
 export function Jobs(p: { d: StructureData }) {
   const { d } = p;
   const pay = useMaySeePay();
+  const { t } = useLocale();
   const grade = (n: number) => d.grades.find((g) => g.grade === n)!;
   const people = d.jobs.reduce((n, j) => n + j.holderIds.length, 0);
   return (
-    <RecordTabs title="Jobs and grades"
-      lede="The job titles in use and the pay grades behind them. A
-        grade sets the range a person's basic pay sits in."
-      stats={[{ label: "Jobs", value: String(d.jobs.length) },
-        { label: "Grades", value: String(d.grades.length) },
-        { label: "People in a job", value: String(people) }]}
+    <RecordTabs title={t("swSetup.jbTitle")}
+      lede={t("swSetup.jbLede")}
+      stats={[{ label: t("swSetup.jbJobs"), value: String(d.jobs.length) },
+        { label: t("swSetup.jbGrades"), value: String(d.grades.length) },
+        { label: t("swSetup.jbPeopleInJob"), value: String(people) }]}
       tabs={[
-        { id: "jobs", label: "Jobs", render: () => (
-          <Rows label="Jobs" rows={d.jobs.map((j) => ({ key: j.jobKey,
+        { id: "jobs", label: t("swSetup.jbJobs"), render: () => (
+          <Rows label={t("swSetup.jbJobs")} rows={d.jobs.map((j) => ({ key:
+            j.jobKey,
             title: j.title,
-            help: `${j.departmentText}. ${j.display.grades}, ${
-              j.display.headcount}`,
+            help: t("swSetup.jbHelp", { dept: j.departmentText,
+              grades: j.display.grades, headcount: j.display.headcount }),
             value: pay ? (
               <span>
                 <Money value={grade(j.gradeMin).basicMin} size="sm" />
-                {" to "}
+                {` ${t("swSetup.jbTo")} `}
                 <Money value={grade(j.gradeMax).basicMax} size="sm" />
-              </span>) : "Pay not shown" }))} />) },
-        { id: "grades", label: "Grades", render: () => (
-          <Rows label="Grades" rows={d.grades.map((g) => ({
-            key: String(g.grade), title: `Grade ${g.grade}`,
+              </span>) : t("swSetup.jbNoPay") }))} />) },
+        { id: "grades", label: t("swSetup.jbGrades"), render: () => (
+          <Rows label={t("swSetup.jbGrades")} rows={d.grades.map((g) => ({
+            key: String(g.grade), title: t("swSetup.jbGrade", { n: g.grade }),
             help: pay ? (
-              <span>{g.display.headcount}. Transport{" "}
-                <Money value={g.transport} size="sm" /> a month</span>)
+              <span>{g.display.headcount}. {t("swSetup.jbTransport")}{" "}
+                <Money value={g.transport} size="sm" />{" "}
+                {t("swSetup.jbAMonth")}</span>)
               : g.display.headcount,
             value: pay ? (
               <span>
                 <Money value={g.basicMin} size="sm" />
-                {" to "}
+                {` ${t("swSetup.jbTo")} `}
                 <Money value={g.basicMax} size="sm" />
-              </span>) : "Pay not shown" }))} />) },
+              </span>) : t("swSetup.jbNoPay") }))} />) },
       ]} />
   );
 }

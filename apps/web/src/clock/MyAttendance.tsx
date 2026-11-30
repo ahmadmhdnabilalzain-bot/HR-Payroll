@@ -1,5 +1,6 @@
 import { Suspense, useState } from "react";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { hrefOf } from "../demo/route";
 import { fill, X } from "../home/extra/words";
 import { Status } from "../people/team/common";
@@ -20,7 +21,8 @@ const LETTER = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 /** My attendance: the month in words and marks, hours, overtime, fixes. */
 export function MyAttendance() {
   return (
-    <Suspense fallback={<Loading label="Loading" />}><Month /></Suspense>
+    <Suspense fallback={<Loading label={useLocale().t("swMisc.clockLoading")}
+      />}><Month /></Suspense>
   );
 }
 
@@ -28,6 +30,7 @@ function Month() {
   const t = useTimeData();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
+  const { t: tr } = useLocale();
   const me = meOf(data, state);
   const month = todayOf(data).slice(0, 7);
   const days = monthOf(data, state, t, me, month);
@@ -57,27 +60,31 @@ function Month() {
   const C = X.card;
   return (
     <div className={s.page}>
-      <PageHead title="My attendance"
-        lede={`${new Date(`${month}-01T00:00:00Z`).toLocaleString("en-GB",
-          { month: "long", year: "numeric", timeZone: "UTC" })}. Each day ` +
-          "shows a word and a mark. Open a day for the times and a fix." }
+      <PageHead title={tr("swMisc.clockMyAttendance")}
+        lede={tr("swMisc.clockMonthLede", { month: new Date(
+          `${month}-01T00:00:00Z`).toLocaleString("en-GB",
+          { month: "long", year: "numeric", timeZone: "UTC" }) })}
       />
       <div className={s.sums}>
-        <div className={s.sum}><span className={s.muted}>Worked</span>
+        <div className={s.sum}><span
+          className={s.muted}>{tr("swMisc.clockWorked")}</span>
           <strong>{hm(worked)}</strong></div>
-        <div className={s.sum}><span className={s.muted}>Scheduled so far
+        <div className={s.sum}><span
+          className={s.muted}>{tr("swMisc.clockScheduledSoFar")}
         </span><strong>{hm(sched)}</strong></div>
-        <div className={s.sum}><span className={s.muted}>Overtime accrued
+        <div className={s.sum}><span
+          className={s.muted}>{tr("swMisc.clockOvertimeAccrued")}
         </span><strong>{hm(ot)}</strong>
         <button type="button" className={`${b.btn} ${b.quiet}`}
-          onClick={() => setExplain(true)}>How is this worked out?</button>
+          onClick={() => setExplain(true)}>
+          {tr("swMisc.clockHowWorkedOut")}</button>
         </div>
       </div>
-      <ul className={s.legend} aria-label="Key">
+      <ul className={s.legend} aria-label={tr("swMisc.clockKey")}>
         {(["present", "late", "leave", "holiday", "rest", "absent"] as
           const).map((k) => <li key={k}>{MARK[k][0]} {MARK[k][1]}</li>)}
       </ul>
-      <ol className={s.cal} aria-label="Days of the month">
+      <ol className={s.cal} aria-label={tr("swMisc.clockDaysOfMonth")}>
         {LETTER.map((l) => <li key={l} className={s.calHead}>{l}</li>)}
         {Array.from({ length: pad }, (_, i) => (
           <li key={`p${String(i)}`} className={s.empty} />))}
@@ -95,8 +102,10 @@ function Month() {
           </li>))}
       </ol>
       <section aria-labelledby="fixes-h" className={s.stack}>
-        <h2 id="fixes-h" className={s.title}>Corrections I asked for</h2>
-        {fixes.length === 0 ? <p className={s.muted}>None yet.</p> : (
+        <h2 id="fixes-h"
+          className={s.title}>{tr("swMisc.clockCorrections")}</h2>
+        {fixes.length === 0 ? <p
+          className={s.muted}>{tr("swMisc.clockNoneYet")}</p> : (
           <ul className={s.events}>
             {fixes.map((f) => (
               <li key={f.id}><span>{dayText(f.date, "en")}: {f.reason}
@@ -108,7 +117,7 @@ function Month() {
                   : state_(f.approvalId)}</Status></li>))}
           </ul>)}
         <a className={`${b.btn} ${b.quiet}`} href={hrefOf("me", "clock")}>
-          Back to the clock</a>
+          {tr("swMisc.clockBackToClock")}</a>
       </section>
       <Sheet open={open !== null} title={open === null ? "" :
         dayText(open.date, "en")} onClose={() => setOpen(null)}>
@@ -118,29 +127,28 @@ function Month() {
             </p>
             {open.times !== "" && <p className={s.muted}>{open.times}</p>}
             {open.detail !== "" && <p className={s.muted}>{open.detail}</p>}
-            <p className={s.muted}>Worked {hm(open.worked)} of {hm(
-              open.scheduled)} scheduled.
-              {open.lateMinutes > 0 ? ` Late by ${String(open.lateMinutes)
-              } minutes.` : ""}</p>
+            <p className={s.muted}>{tr("swMisc.clockWorkedOf",
+              { worked: hm(open.worked), scheduled: hm(open.scheduled) })}
+              {open.lateMinutes > 0 ? ` ${tr("swMisc.clockLateBy",
+                { minutes: String(open.lateMinutes) })}` : ""}</p>
             {open.overtimeMinutes > 0 && <p className={s.muted}>
-              Overtime {hm(open.overtimeMinutes)}.</p>}
+              {tr("swMisc.clockOvertimeOf",
+                { time: hm(open.overtimeMinutes) })}</p>}
             {open.mark !== "rest" && open.mark !== "holiday" &&
               open.mark !== "leave" && open.mark !== "upcoming" && (
               <button type="button" disabled={pending(open.date)}
                 className={`${b.btn} ${b.primary} ${s.tall}`}
                 onClick={() => { setFix(open); setOpen(null); }}>
-                {pending(open.date) ? "A fix is waiting"
-                  : "Fix this day"}</button>)}
+                {pending(open.date) ? tr("swMisc.clockFixWaiting")
+                  : tr("swMisc.clockFixThisDay")}</button>)}
           </div>)}
       </Sheet>
-      <Sheet open={explain} title="How overtime is worked out"
+      <Sheet open={explain} title={tr("swMisc.clockHowOvertime")}
         onClose={() => setExplain(false)}>
         <div className={s.stack}>
-          <p className={s.muted}>From the engine's day sheet for each day,
-            against your shift. Overtime waits for a decision. It changes
-            pay only if the company's policy says so.</p>
+          <p className={s.muted}>{tr("swMisc.clockOvertimeSheetNote")}</p>
           {overtimeDays.length === 0 && <p className={s.muted}>
-            No overtime this month.</p>}
+            {tr("swMisc.clockNoOvertime")}</p>}
           {overtimeDays.map((x) => {
             const sheet = sheetFor(data, me, x);
             return (

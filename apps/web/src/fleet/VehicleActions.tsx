@@ -5,6 +5,7 @@ import type { Checklist, CostKind, PermittedUse }
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { parseAmountInput } from "../i18n/amount-input";
+import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { StatusPill } from "../ui/templates";
@@ -13,6 +14,7 @@ import { useFleetActions, useWorld } from "./actions";
 import { blankSheet, ChecklistForm, ChecklistView } from "./Checklist";
 import { carCosts } from "./costs";
 import { historyOfCar, vehicleById } from "./model";
+import { Slot, SLOT } from "./Slot";
 import { dayWord, kmText, momentWord } from "./words";
 import s from "../asks/asks.module.css";
 
@@ -23,6 +25,7 @@ const amountOf = (text: string): Fils | null => {
 /** The car's facts, who held it, and the steps the viewer may take. */
 export function VehicleActions(p: { id: string }) {
   const { data, state } = useDemo();
+  const { t: tr } = useLocale();
   const w = useWorld();
   const v = vehicleById(w, p.id);
   if (v === null) return null;
@@ -37,63 +40,81 @@ export function VehicleActions(p: { id: string }) {
   return (
     <div className={s.form}>
       <dl className={s.facts}>
-        <div className={s.factRow}><dt>Car</dt><dd>{v.year} {v.colour}{" "}
-          {data.fleet.vehicleName(v)}, VIN {v.vin}</dd></div>
-        <div className={s.factRow}><dt>Plate</dt>
+        <div className={s.factRow}><dt>{tr("swFleetIt.vaCar")}</dt>
+          <dd>{tr("swFleetIt.vaCarLine", {
+          year: v.year, colour: v.colour, name: data.fleet.vehicleName(v),
+          vin: v.vin })}</dd></div>
+        <div className={s.factRow}><dt>{tr("swFleetIt.vaPlate")}</dt>
           <dd>{data.fleet.plateText(v.plate)}</dd></div>
-        <div className={s.factRow}><dt>Status</dt><dd><StatusPill tone={
+        <div className={s.factRow}><dt>{tr("swFleetIt.vaStatus")}</dt>
+          <dd><StatusPill tone={
           v.status === "in-service" ? "ok" : v.status === "workshop"
             ? "warn" : "done"}>{data.fleet.statusText[v.status]}</StatusPill>
-          {" "}since {dayWord(v.statusSince)}</dd></div>
-        <div className={s.factRow}><dt>Held by</dt><dd>{h === null
-          ? "Nobody" : `${name(h.employeeId)} since ${momentWord(h.from)}, ${
-            data.fleet.useText[h.use].toLowerCase()}`}</dd></div>
-        <div className={s.factRow}><dt>Ownership</dt><dd>{v.ownership.kind
-          === "company" ? "Owned by the company" : `Leased from ${
-          v.ownership.lessor} until ${dayWord(v.ownership.termEndsOn)}`}
+          {" "}{tr("swFleetIt.vaSince", {
+            date: dayWord(v.statusSince) })}</dd></div>
+        <div className={s.factRow}><dt>{tr("swFleetIt.vaHeldBy")}</dt>
+          <dd>{h === null
+          ? tr("swFleetIt.flNobody") : tr("swFleetIt.vaHeldLine", {
+            name: name(h.employeeId), when: momentWord(h.from),
+            use: data.fleet.useText[h.use].toLowerCase() })}</dd></div>
+        <div className={s.factRow}><dt>{tr("swFleetIt.vaOwnership")}</dt>
+          <dd>{v.ownership.kind
+          === "company" ? tr("swFleetIt.vaOwned") : tr(
+            "swFleetIt.vaLeased", { lessor: v.ownership.lessor,
+              date: dayWord(v.ownership.termEndsOn) })}
           {office && v.ownership.kind === "leased" && (
-            <> · rent <Money value={v.ownership.monthly} size="sm" /> a
-              month</>)}</dd></div>
-        <div className={s.factRow}><dt>Registration (Mulkiya)</dt>
-          <dd>Ends {dayWord(v.registrationEndsOn)}</dd></div>
-        <div className={s.factRow}><dt>Insurance</dt>
-          <dd>{v.insurer}, ends {dayWord(v.insuranceEndsOn)}</dd></div>
-        <div className={s.factRow}><dt>Service</dt><dd>Last {dayWord(
-          v.lastServiceOn)} at {kmText(v.lastServiceKm)}; next by {dayWord(
-          sv.dueOn)} or {kmText(sv.dueKm)}</dd></div>
-        <div className={s.factRow}><dt>Odometer</dt><dd>{kmText(
-          v.odometerKm)} on {dayWord(v.odometerOn)}</dd></div>
-        <div className={s.factRow}><dt>Fuel card</dt><dd>{v.fuelCard}</dd>
+            <Slot text={tr("swFleetIt.vaRent", { amount: SLOT })}
+              el={<Money value={v.ownership.monthly} size="sm" />} />)}
+        </dd></div>
+        <div className={s.factRow}><dt>{tr("swFleetIt.vaRegistration")}</dt>
+          <dd>{tr("swFleetIt.vaEnds", {
+            date: dayWord(v.registrationEndsOn) })}</dd></div>
+        <div className={s.factRow}><dt>{tr("swFleetIt.vaInsurance")}</dt>
+          <dd>{tr("swFleetIt.vaInsEnds", { insurer: v.insurer,
+            date: dayWord(v.insuranceEndsOn) })}</dd></div>
+        <div className={s.factRow}><dt>{tr("swFleetIt.vaService")}</dt><dd>{tr(
+          "swFleetIt.vaServiceLine", { last: dayWord(v.lastServiceOn),
+            lastKm: kmText(v.lastServiceKm), next: dayWord(sv.dueOn),
+            nextKm: kmText(sv.dueKm) })}</dd></div>
+        <div className={s.factRow}><dt>{tr("swFleetIt.vaOdometer")}</dt><dd>{tr(
+          "swFleetIt.vaOdoLine", { km: kmText(v.odometerKm),
+            date: dayWord(v.odometerOn) })}</dd></div>
+        <div className={s.factRow}><dt>{tr("swFleetIt.vaFuelCard")}</dt>
+          <dd>{v.fuelCard}</dd>
         </div>
-        <div className={s.factRow}><dt>Cost centre</dt><dd>{dept}</dd></div>
+        <div className={s.factRow}><dt>{tr("swFleetIt.vaCostCentre")}</dt>
+          <dd>{dept}</dd></div>
         {office && cost !== undefined && (
-          <div className={s.factRow}><dt>Cost so far</dt>
-            <dd><Money value={cost.total} size="sm" /> (fuel, service,
-              tolls, parking and fines the company pays; lease rent is
-              not in it)</dd></div>)}
+          <div className={s.factRow}><dt>{tr("swFleetIt.vaCostSoFar")}</dt>
+            <dd><Slot text={tr("swFleetIt.vaCostLine", { amount: SLOT })}
+              el={<Money value={cost.total} size="sm" />} /></dd></div>)}
       </dl>
       {state.role === "hr" && <Steps id={v.id} />}
       {h !== null && !office && h.employeeId === personFor(data,
         state.role) && <HandIn id={v.id} />}
-      <h2 className={s.sectionTitle}>Who held it</h2>
+      <h2 className={s.sectionTitle}>{tr("swFleetIt.vaWhoHeldH")}</h2>
       <table className={s.table}>
-        <thead><tr><th>Person</th><th>From</th><th>To</th><th>Use</th></tr>
-        </thead>
+        <thead><tr><th>{tr("swFleetIt.vaColPerson")}</th>
+          <th>{tr("swFleetIt.vaColFrom")}</th>
+          <th>{tr("swFleetIt.vaColTo")}</th>
+          <th>{tr("swFleetIt.vaColUse")}</th></tr></thead>
         <tbody>
           {hist.filter((a) => office || h?.id === a.id).map((a) => (
             <tr key={a.id}><td>{name(a.employeeId)}</td>
               <td>{momentWord(a.from)}</td>
-              <td>{a.to === null ? "Now" : momentWord(a.to)}</td>
+              <td>{a.to === null ? tr("swFleetIt.vaNow")
+                : momentWord(a.to)}</td>
               <td>{data.fleet.useText[a.use]}</td></tr>))}
         </tbody>
       </table>
       {(office ? hist : hist.filter((a) => h?.id === a.id)).slice(0, 2)
         .map((a) => (
           <div key={a.id} className={s.split}>
-            <ChecklistView c={a.handover} title={`Handover to ${name(
-              a.employeeId)}`} />
+            <ChecklistView c={a.handover} title={tr(
+              "swFleetIt.vaHandoverTo", { name: name(a.employeeId) })} />
             {a.returned !== null && (
-              <ChecklistView c={a.returned} title="Return" />)}
+              <ChecklistView c={a.returned}
+                title={tr("swFleetIt.vaReturn")} />)}
           </div>))}
     </div>
   );
@@ -101,19 +122,21 @@ export function VehicleActions(p: { id: string }) {
 
 /** The employee hands the car in with the return checklist. */
 function HandIn(p: { id: string }) {
+  const { t: tr } = useLocale();
   const act = useFleetActions();
   const [sheet, setSheet] = useState<Checklist>(blankSheet());
   const bad = sheet.condition === "damage" && sheet.note.trim() === "";
   return (
     <div className={s.form}>
-      <ChecklistForm title="Hand the car in" value={sheet}
+      <ChecklistForm title={tr("swFleetIt.vaHandIn")} value={sheet}
         onChange={setSheet} />
-      {bad && <p className={s.warn}>Say what the damage is.</p>}
+      {bad && <p className={s.warn}>{tr("swFleetIt.vaSayDamage")}</p>}
       <div className={s.actions}>
         <button type="button" className={`${b.btn} ${b.secondary}`}
           disabled={bad} onClick={() => act.log({ kind: "return",
             vehicleId: p.id, at: act.clock(), sheet },
-          "Car handed in. HR has the checklist.")}>Hand the car in</button>
+          tr("swFleetIt.vaHandedToast"))}>
+          {tr("swFleetIt.vaHandIn")}</button>
       </div>
     </div>
   );
@@ -122,6 +145,7 @@ function HandIn(p: { id: string }) {
 /** HR's steps on a car: give, take back, status, readings, costs. */
 function Steps(p: { id: string }) {
   const { data } = useDemo();
+  const { t: tr } = useLocale();
   const act = useFleetActions();
   const w = useWorld();
   const v = vehicleById(w, p.id)!;
@@ -149,10 +173,10 @@ function Steps(p: { id: string }) {
     <div className={s.form}>
       {v.status === "in-service" && free && (
         <div className={s.form}>
-          <h2 className={s.sectionTitle}>Give the car to someone</h2>
-          <label className={t.field}>Person
+          <h2 className={s.sectionTitle}>{tr("swFleetIt.vaGiveH")}</h2>
+          <label className={t.field}>{tr("swFleetIt.vaColPerson")}
             <select value={who} onChange={(e) => setWho(e.target.value)}>
-              <option value="">Pick a person</option>
+              <option value="">{tr("swFleetIt.vaPickPerson")}</option>
               {staff.map((x) => {
                 const r = data.fleet.assignRefusal({ status: v.status,
                   holder: null, licence: data.fleet.licenceOf(x.id),
@@ -164,18 +188,18 @@ function Steps(p: { id: string }) {
               })}
             </select></label>
           {refusal !== null && (
-            <p className={s.warn}>{data.fleet.refusalText[refusal]} The car
-              cannot be given to them.</p>)}
+            <p className={s.warn}>{data.fleet.refusalText[refusal]}{" "}
+              {tr("swFleetIt.vaCannotGive")}</p>)}
           {who !== "" && refusal === null && (
-            <p className={s.muted}>Driving licence checked: valid until {
-              dayWord(data.fleet.licenceOf(who)!.expiresOn)}.</p>)}
-          <label className={t.field}>Permitted use
+            <p className={s.muted}>{tr("swFleetIt.vaLicenceOk", { date:
+              dayWord(data.fleet.licenceOf(who)!.expiresOn) })}</p>)}
+          <label className={t.field}>{tr("swFleetIt.vaPermittedUse")}
             <select value={use} onChange={(e) => setUse(
               e.target.value as PermittedUse)}>
               {(Object.keys(data.fleet.useText) as PermittedUse[]).map((k) =>
                 <option key={k} value={k}>{data.fleet.useText[k]}</option>)}
             </select></label>
-          <ChecklistForm title="Handover checklist" value={hand}
+          <ChecklistForm title={tr("swFleetIt.vaHandoverList")} value={hand}
             onChange={setHand} />
           <div className={s.actions}>
             <button type="button" className={`${b.btn} ${b.primary}`}
@@ -183,65 +207,65 @@ function Steps(p: { id: string }) {
               onClick={() => {
                 act.log({ kind: "assign", vehicleId: v.id,
                   employeeId: who, at: act.clock(), use, sheet: hand },
-                "Car given. The handover checklist is saved.");
+                tr("swFleetIt.vaGivenToast"));
                 setWho("");
                 setHand(blankSheet());
-              }}>Give the car</button>
+              }}>{tr("swFleetIt.vaGive")}</button>
           </div>
         </div>)}
       {!free && (
         <div className={s.form}>
-          <h2 className={s.sectionTitle}>Take the car back</h2>
-          <ChecklistForm title="Return checklist" value={back}
+          <h2 className={s.sectionTitle}>{tr("swFleetIt.vaTakeBack")}</h2>
+          <ChecklistForm title={tr("swFleetIt.vaReturnList")} value={back}
             onChange={setBack} />
-          {bad && <p className={s.warn}>Say what the damage is.</p>}
+          {bad && <p className={s.warn}>{tr("swFleetIt.vaSayDamage")}</p>}
           <div className={s.actions}>
             <button type="button" className={`${b.btn} ${b.primary}`}
               disabled={bad} onClick={() => {
                 act.log({ kind: "return", vehicleId: v.id,
                   at: act.clock(), sheet: back },
-                "Car taken back. The return checklist is saved.");
+                tr("swFleetIt.vaBackToast"));
                 setBack(blankSheet());
-              }}>Take the car back</button>
+              }}>{tr("swFleetIt.vaTakeBack")}</button>
           </div>
         </div>)}
-      <h2 className={s.sectionTitle}>Status and readings</h2>
+      <h2 className={s.sectionTitle}>{tr("swFleetIt.vaStatusH")}</h2>
       <div className={s.actions}>
         {free && v.status === "in-service" && (
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => act.log({ kind: "status", vehicleId: v.id,
-              status: "workshop" }, "Sent to the workshop.")}>
-            Send to the workshop</button>)}
+              status: "workshop" }, tr("swFleetIt.vaShopToast"))}>
+            {tr("swFleetIt.vaToShop")}</button>)}
         {v.status === "workshop" && (
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => act.log({ kind: "status", vehicleId: v.id,
-              status: "in-service" }, "Back in service.")}>
-            Back in service</button>)}
+              status: "in-service" }, tr("swFleetIt.vaServiceToast"))}>
+            {tr("swFleetIt.vaBackInService")}</button>)}
         {free && v.status !== "disposed" && (
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => act.log({ kind: "status", vehicleId: v.id,
-              status: "disposed" }, "Car marked as disposed.")}>
-            Mark as disposed</button>)}
+              status: "disposed" }, tr("swFleetIt.vaDisposedToast"))}>
+            {tr("swFleetIt.vaDispose")}</button>)}
       </div>
       {v.status !== "disposed" && (
         <>
           <div className={s.actions}>
-            <label className={t.field}>Odometer (km)
+            <label className={t.field}>{tr("swFleetIt.vaOdometerKm")}
               <input type="number" inputMode="numeric" value={km}
                 onChange={(e) => setKm(e.target.value)} /></label>
             <button type="button" className={`${b.btn} ${b.secondary}`}
               disabled={!(odo >= v.odometerKm)} onClick={() => {
                 act.log({ kind: "odometer", vehicleId: v.id, km: odo },
-                  "Reading saved.");
+                  tr("swFleetIt.vaReadingToast"));
                 setKm("");
-              }}>Save the reading</button>
+              }}>{tr("swFleetIt.vaSaveReading")}</button>
           </div>
           <div className={s.actions}>
-            <label className={t.field}>Service at (km)
+            <label className={t.field}>{tr("swFleetIt.vaServiceAt")}
               <input type="number" inputMode="numeric" value={svcKm}
                 placeholder={String(v.odometerKm)} onChange={(e) =>
                   setSvcKm(e.target.value)} /></label>
-            <label className={t.field}>Cost (AED)
+            <label className={t.field}>{tr("swFleetIt.vaCostAed")}
               <input type="text" inputMode="decimal" value={svcAmt}
                 onChange={(e) => setSvcAmt(e.target.value)} /></label>
             <button type="button" className={`${b.btn} ${b.secondary}`}
@@ -249,32 +273,33 @@ function Steps(p: { id: string }) {
               onClick={() => {
                 act.log({ kind: "service", vehicleId: v.id, km: sk,
                   amount: sa!, note: "Service recorded" },
-                "Service recorded. The next one is worked out.");
+                tr("swFleetIt.vaServiceRecToast"));
                 setSvcKm("");
                 setSvcAmt("");
-              }}>Record the service</button>
+              }}>{tr("swFleetIt.vaRecordService")}</button>
           </div>
           <div className={s.actions}>
-            <label className={t.field}>Cost line
+            <label className={t.field}>{tr("swFleetIt.vaCostLineLabel")}
               <select value={costKind} onChange={(e) => setCostKind(
                 e.target.value as CostKind)}>
                 {(Object.keys(data.fleet.costKindText) as CostKind[]).map(
                   (k) => <option key={k} value={k}>
                     {data.fleet.costKindText[k]}</option>)}
               </select></label>
-            <label className={t.field}>Amount (AED)
+            <label className={t.field}>{tr("swFleetIt.vaAmountAed")}
               <input type="text" inputMode="decimal" value={costAmt}
                 onChange={(e) => setCostAmt(e.target.value)} /></label>
-            <label className={t.field}>Note
+            <label className={t.field}>{tr("swFleetIt.vaNote")}
               <input type="text" value={note} onChange={(e) =>
                 setNote(e.target.value)} /></label>
             <button type="button" className={`${b.btn} ${b.secondary}`}
               disabled={ca === null || ca === fils(0n)} onClick={() => {
                 act.log({ kind: "cost", vehicleId: v.id, cost: costKind,
-                  amount: ca!, note: note.trim() }, "Cost line added.");
+                  amount: ca!, note: note.trim() },
+                tr("swFleetIt.vaCostToast"));
                 setCostAmt("");
                 setNote("");
-              }}>Add the cost</button>
+              }}>{tr("swFleetIt.vaAddCost")}</button>
           </div>
         </>)}
     </div>

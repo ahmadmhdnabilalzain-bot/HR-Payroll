@@ -34,6 +34,13 @@ export interface DemoSend {
   fundsShort: boolean;
   /** The demo's funds answer at the send. */
   funds: "confirmed" | "insufficient";
+  /** The demo file layout the file went in (bankchan); absent on a
+   * send made before layouts, which reads as before. */
+  layout?: string;
+  /** File line numbers the demo leaves out of its result. */
+  dropLines?: number[];
+  /** The demo adds one result line that was never sent. */
+  extra?: boolean;
 }
 
 export interface FlowFile extends Signed {

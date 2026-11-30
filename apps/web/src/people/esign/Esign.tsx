@@ -1,10 +1,12 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { useRef } from "react";
 import { useFlip } from "../../demo/motion";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
-import { FilterList, PageHead } from "../../ui/templates";
+import { Empty, FilterList, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { Outside } from "../team/common";
+import { useUi } from "../../time/uiWords";
 import { packCount, waitingFor, type EsignRow } from "./model";
 import { PaperRow, type PaperKind } from "./PaperRow";
 import { useEsign, useSigner, type Signer } from "./Sign";
@@ -37,6 +39,7 @@ export const linkHref = (key: string): string =>
 
 function Profiles() {
   const { world } = useEsign();
+  const { t: tr } = useLocale();
   const { data } = useDemo();
   return (
     <FilterList title={E.profiles} lede={E.profilesLede}
@@ -46,7 +49,7 @@ function Profiles() {
         ? hrefOf("people", r.key) : linkHref(r.key)}
       segments={[
         { id: "all", label: E.all, match: () => true },
-        { id: "new", label: "New people", match: (r) =>
+        { id: "new", label: tr("swPeopleRest.esNewPeople"), match: (r) =>
           r.source !== "staff" },
       ]}
       columns={[
@@ -71,6 +74,7 @@ function Profiles() {
 interface LinkRow { key: string; name: string; text: string }
 
 function Links() {
+  const { t: tr } = useLocale();
   const { world, rows } = useEsign();
   const packs: LinkRow[] = world.packs.map((p) => {
     const n = packCount(rows, p);
@@ -84,9 +88,8 @@ function Links() {
       text: `${r.doc.title}: ${r.progress.word}` }] : [];
   });
   return (
-    <FilterList title="Signing links" lede={"One link for each new " +
-      "person or candidate, passed on by HR. Whoever holds it reads and " +
-      "signs their papers on their own phone."}
+    <FilterList title={tr("swPeopleRest.esLinksTitle")}
+      lede={tr("swPeopleRest.esLinksLede")}
       rows={[...packs, ...candidates]} rowKey={(r) => r.key}
       searchText={(r) => r.name} rowHref={(r) => linkHref(r.key)}
       columns={[
@@ -98,10 +101,13 @@ function Links() {
 }
 
 function LinkHelp() {
+  const { t: tr } = useLocale();
+  const ui = useUi();
   return (
     <div className={`${t.page} ${s.page}`}>
-      <PageHead title="A signing link" lede={"Open the link HR passed on " +
-        "to you. It shows the papers waiting for your signature."} />
+      <PageHead title={tr("swPeopleRest.esLinkTitle")}
+        lede={tr("swPeopleRest.esLinkLede")}
+        state={{ word: ui("st.link"), tone: "warning" }} />
     </div>
   );
 }
@@ -124,6 +130,7 @@ function LinkPage(p: { k: string }) {
  */
 export function ToSign(p: { signer: Signer; title: string; lede: string }) {
   const { rows } = useEsign();
+  const ui = useUi();
   const mine = rows.filter((r) => r.doc.signers.some((x) =>
     x.personId === p.signer.by));
   const waiting = waitingFor(mine, p.signer.by);
@@ -150,12 +157,15 @@ export function ToSign(p: { signer: Signer; title: string; lede: string }) {
       </section>);
   return (
     <div className={`${t.page} ${s.signPage}`} ref={page}>
-      <PageHead title={p.title} lede={p.lede} />
+      <PageHead title={p.title} lede={p.lede}
+        state={waiting.length > 0
+          ? { word: ui("st.toSign", { n: waiting.length }), tone: "warning" }
+          : { word: ui("st.upToDate"), tone: "success" }} />
       {waiting.length === 0 ? (
         <section className={s.section} aria-labelledby="ts-wait">
           <h2 id="ts-wait" className={s.sectionTitle} data-flip="h-wait">
             {E.waitingYou(0)}</h2>
-          <p className={s.note}>{E.nothing}</p>
+          <Empty compact title={E.nothing} />
         </section>
       ) : list("ts-wait", E.waitingYou(waiting.length), "h-wait", waiting,
         "mine")}

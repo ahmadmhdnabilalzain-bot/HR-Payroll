@@ -38,6 +38,7 @@ export function MatrixPage() {
   return (
     <Page>
       <PageHead title={say("m.title")} lede={say("m.lede")}
+        state={{ word: say("m.state", { n: rows.length }) }}
         crumbs={[{ label: say("journals.title"),
           href: hrefOf("ledger", "journals") }]} />
       <section className={s.card} aria-label={say("m.title")}>

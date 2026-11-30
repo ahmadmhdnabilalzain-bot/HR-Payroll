@@ -6,6 +6,7 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { formatDayMonth } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
+import type { MessageKey } from "../i18n/t";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { PageHead } from "../ui/templates";
@@ -15,28 +16,29 @@ import { MIN_DAYS_RANGE, minDaysOf } from "./state";
 import s from "./resume.module.css";
 
 /** Why a person is expected back on that day (the explain drawer). */
-function backExplain(x: LongLeave, name: string, min: number)
-  : Explanation {
-  return { id: `resume:${x.key}`, title: "Expected back",
+function backExplain(x: LongLeave, name: string, min: number,
+  t: (k: MessageKey) => string): Explanation {
+  return { id: `resume:${x.key}`, title: t("swW2G.rsExpectedBack"),
     subject: name, summary: "The first working day after the last day " +
-      "of leave.", result: { label: "Expected back",
+      "of leave.", result: { label: t("swW2G.rsExpectedBack"),
       value: text(x.expectedOn) },
     inputs: [
-      { label: "Leave", value: text(`${x.startDate} to ${x.endDate}`),
+      { label: t("swW2G.rsLeave"),
+        value: text(`${x.startDate} to ${x.endDate}`),
         from: x.source === "leave" ? "Leave request, booked"
           : "Absence record" },
-      { label: "Calendar days", value: { kind: "count", n: x.days,
+      { label: t("swW2G.rsCalDays"), value: { kind: "count", n: x.days,
         text: `${x.days} days` }, from: "Leave dates" },
-      { label: "Long leave from", value: { kind: "count", n: min,
+      { label: t("swW2G.rsLongFrom"), value: { kind: "count", n: min,
         text: `${min} days` }, from: "Company setting" },
-      { label: "First attendance after it", value: text(x.seenOn ??
+      { label: t("swW2G.rsFirstAtt"), value: text(x.seenOn ??
         "None yet"), from: "Attendance log" },
     ],
     rules: [{ text: "Long leave starts at the company's number of " +
       "calendar days; it is a company setting, not a legal rule.",
     status: "convention", statusLabel: null, citation: null }],
     steps: [{ text: `Last day of leave: ${x.endDate}` },
-      { text: "Weekend days are skipped" },
+      { text: t("swW2G.rsWeekend") },
       { text: `Expected back: ${x.expectedOn}` }],
     notComputed: ["Public holidays are not read when the date is set."],
     scope: "Company setting" };
@@ -122,7 +124,7 @@ function Row(p: { x: LongLeave; may: boolean; min: number;
       <span>{t("resume.leaveDates", { from: p.day(x.startDate),
         to: p.day(x.endDate), days: x.days })}</span>
       <span>{t("resume.colBack")}:{" "}
-        <Explainable explanation={backExplain(x, name.en, p.min)}>
+        <Explainable explanation={backExplain(x, name.en, p.min, t)}>
           {p.day(x.expectedOn)}</Explainable></span>
       <span className={x.status === "not-back" ? s.flag : s.state}>
         {status}</span>

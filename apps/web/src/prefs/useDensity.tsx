@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useOptionalDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { Icon } from "../ui/Icon";
 import {
   densityKey,
@@ -58,7 +59,8 @@ function Glyph(p: { compact: boolean }) {
 /** Icon button for the bar: names the density it switches to. */
 export function DensityToggle(p: { className?: string | undefined }) {
   const { density, toggle } = useDensity();
-  const label = "Compact rows";
+  const { t } = useLocale();
+  const label = t("swMisc.gridCompactRows");
   return (
     <button type="button" className={p.className} aria-label={label}
       title={label} aria-pressed={density === "compact"}
@@ -71,11 +73,13 @@ export function DensityToggle(p: { className?: string | undefined }) {
 /** The same switch as a row of the phone menu. */
 export function DensityMenuItem(p: { className?: string | undefined }) {
   const { density, toggle } = useDensity();
+  const { t } = useLocale();
   return (
     <button type="button" role="menuitemcheckbox" className={p.className}
       aria-checked={density === "compact"} onClick={toggle}>
       <Glyph compact={density === "compact"} />
-      <span style={{ flex: 1, textAlign: "start" }}>Compact density</span>
+      <span style={{ flex: 1, textAlign: "start" }}>
+        {t("swMisc.prefsCompactDensity")}</span>
       {density === "compact" && <Icon name="check" size={16} />}
     </button>
   );

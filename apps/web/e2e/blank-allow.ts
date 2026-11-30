@@ -64,6 +64,13 @@ export const ALLOW: readonly Allow[] = [
     why: "Leaver notes are private to the leaver's chain and HR; a seat " +
       "outside them is shown none, by design." },
   // Pages that start empty and are filled by an action on screen.
+  { key: "#/books/recurring",
+    seats: ["hr", "gm", "finance_officer", "accountant"],
+    why: "No recurring journal template is saved before the first one " +
+      "is made on screen (24dm); the page says so and offers New." },
+  { key: "#/books/payables", seats: ["accountant"],
+    why: "No foreign-currency bill is entered before the first one is " +
+      "made on screen (24dm); an accountant prepares, a second signs." },
   { key: "#/intel/merge", seats: ["hr"],
     why: "Structure sandbox drafts are made by the user; none is saved " +
       "before the first what-if." },
@@ -125,6 +132,25 @@ export const ALLOW: readonly Allow[] = [
   { key: "#/payables/bills [Waiting]", seats: ["hr", "gm"],
     why: "Supplier bills waiting for sign-off: every seeded bill is " +
       "settled, so none waits until someone sends one on screen." },
+  { key: "#/assets/register [Fully depreciated]", seats: ["hr", "gm",
+    "finance_officer", "accountant"],
+    why: "No seeded asset is fully depreciated yet, so the filter is " +
+      "clear until the end of an asset's life." },
+  { key: "#/assets/register [Disposed]", seats: ["hr", "gm",
+    "finance_officer", "accountant"],
+    why: "No asset is disposed of until someone records a disposal." },
+  { key: "#/stock/low", seats: ["hr", "gm", "finance_officer",
+    "accountant"],
+    why: "Low stock: every seeded item is above its reorder level, so " +
+      "the list is clear until a stock out takes one down." },
+  { key: "#/sales/invoices [Draft]", seats: ["hr", "gm",
+    "finance_officer", "accountant"],
+    why: "Sales invoices in draft: every seeded invoice is issued or " +
+      "voided, so none is a draft until someone writes one on screen." },
+  { key: "#/sales/invoices [Waiting]", seats: ["hr", "gm",
+    "finance_officer", "accountant"],
+    why: "Sales invoices waiting for sign-off: none waits until someone " +
+      "sends one on screen." },
 ];
 
 /** BLANK_NOALLOW=1 ignores the list: the ratchet must then fail (the

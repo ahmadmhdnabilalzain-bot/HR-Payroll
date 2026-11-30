@@ -1,4 +1,4 @@
-# Talent extras (task 22, LEDGER 24dp), 30 Nov 2026
+# Talent extras (task 22, LEDGER 24ea), 30 Nov 2026
 
 Branch claude/build-talent-extras. All four are ON in the master (24dm).
 Everything lives in apps/web/src/talentx/{switch,assess,verify,succession,

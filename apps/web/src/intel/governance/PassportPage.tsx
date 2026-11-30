@@ -47,12 +47,11 @@ export function PassportPage(p: { site?: string | undefined }) {
 }
 
 function Sites() {
+  const { t } = useLocale();
   return (
-    <GovPage id="pass-h" title="Site passport"
-      lede="Each client site asks for its own papers. A worker is cleared
-        while every one is in date, today and to the end of the
-        assignment."
-      back={{ label: "Governance", href: govHref() }}>
+    <GovPage id="pass-h" title={t("swIntelGov.passTitle")}
+      lede={t("swIntelGov.passLede")}
+      back={{ label: t("swIntelGov.govName"), href: govHref() }}>
       <ul className={s.list}>
         {SITES.map((x) => <SiteCard key={x.id} site={x} />)}
       </ul>
@@ -62,6 +61,7 @@ function Sites() {
 }
 
 function SiteCard(p: { site: Site }) {
+  const { t } = useLocale();
   const board = useBoard(p.site);
   const n = (c: SiteClearance): number => board.filter((w) => w.state === c)
     .length;
@@ -72,33 +72,34 @@ function SiteCard(p: { site: Site }) {
           <a href={govHref("passport", p.site.id)}>{p.site.name}</a></h3>
         <span className={s.muted}>{p.site.client}</span>
       </div>
-      <p className={s.muted}>{board.length} workers · {n("cleared")}{" "}
-        cleared · {n("warn")} with a warning · {n("blocked")} not
-        cleared</p>
+      <p className={s.muted}>{t("swIntelGov.passCounts", {
+        total: board.length, cleared: n("cleared"), warn: n("warn"),
+        blocked: n("blocked") })}</p>
     </li>
   );
 }
 
 function SitePage(p: { site: Site }) {
   const { data, state } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const v = viewerOf(data, state);
   const board = useBoard(p.site);
   const n = (c: SiteClearance): number => board.filter((w) => w.state === c)
     .length;
   return (
     <GovPage id="site-h" title={p.site.name}
-      lede={`${p.site.client}. The assignment runs to ${formatDate(
-        p.site.assignmentEnds, lang)}. The people come from the roster
-        (read only).`}
-      back={{ label: "Site passport", href: govHref("passport") }}>
-      <Strip items={[["Cleared", n("cleared")], ["With a warning",
-        n("warn")], ["Not cleared", n("blocked")]]} />
-      <Block id="site-need" title="This site asks for">
+      lede={t("swIntelGov.passSiteLede", { client: p.site.client,
+        date: formatDate(p.site.assignmentEnds, lang) })}
+      back={{ label: t("swIntelGov.passTitle"),
+        href: govHref("passport") }}>
+      <Strip items={[[t("swIntelGov.passCleared"), n("cleared")],
+        [t("swIntelGov.passWarned"), n("warn")],
+        [t("swIntelGov.passBlocked"), n("blocked")]]} />
+      <Block id="site-need" title={t("swIntelGov.passAsks")}>
         <p className={s.muted}>{p.site.requires.map(kindWord)
           .join(", ")}.</p>
       </Block>
-      <Block id="site-list" title="Who may go">
+      <Block id="site-list" title={t("swIntelGov.passWho")}>
         <ul className={s.list}>
           {board.map((w) => (
             <Worker key={w.employeeId} w={w} site={p.site}
@@ -112,6 +113,7 @@ function SitePage(p: { site: Site }) {
 }
 
 function Worker(p: { w: WorkerClearance; site: Site; may: boolean }) {
+  const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const run = useGovDo();
   const [ack, setAck] = useState(false);
@@ -131,31 +133,32 @@ function Worker(p: { w: WorkerClearance; site: Site; may: boolean }) {
         <ul className={s.basis}>
           {w.reasons.map((r) => <li key={r}>{r}</li>)}
         </ul>)}
-      {w.reasons.length === 0 && <p className={s.muted}>Every paper is in
-        date for this assignment.</p>}
+      {w.reasons.length === 0 && <p className={s.muted}>
+        {t("swIntelGov.passAllInDate")}</p>}
       {sent !== undefined ? (
         <div className={s.row}>
-          <span>Dispatched on {sent.on}.</span>
+          <span>{t("swIntelGov.passDispatchedOn", { on: sent.on })}</span>
           {p.may && (
             <button type="button" className={`${b.btn} ${b.quiet}`}
               onClick={() => dispatch({ type: "gov-unlog",
-                seq: sent.seq })}>Take it back</button>)}
+                seq: sent.seq })}>
+                {t("swIntelGov.fixTakeBack")}</button>)}
         </div>
       ) : w.state === "blocked" ? (
-        <p className={s.muted}>Cannot be sent until the papers are fixed.
-          There is no override.</p>
+        <p className={s.muted}>{t("swIntelGov.passCannotSend")}</p>
       ) : p.may && (
         <div className={s.row}>
           {w.state === "warn" && (
             <label className={s.row}>
               <input type="checkbox" checked={ack}
                 onChange={(e) => setAck(e.target.checked)} />
-              I have read the warning</label>)}
+              {t("swIntelGov.passReadWarning")}</label>)}
           <button type="button" className={`${b.btn} ${b.primary}`}
             disabled={!mayDispatch(w.state, ack)}
             onClick={() => run({ kind: "dispatch", siteId: p.site.id,
               employeeId: w.employeeId, acknowledged: ack },
-            "Dispatched.")}>Dispatch to this site</button>
+            t("swIntelGov.passDispatchToast"))}>
+            {t("swIntelGov.passDispatchBtn")}</button>
         </div>
       )}
     </li>

@@ -20,7 +20,10 @@ import {
   type RequestLimits,
 } from "./http/request-limits";
 import { DEFAULT_MFA_RECENT_MINUTES } from "./config-ops";
+import type { UploadScanner } from "./files/scan";
 import type { BlobStore } from "./storage/blob";
+import type { MonitorStores } from "./monitor/store";
+import type { UptimeLog } from "./monitor/uptime-log";
 
 /** One structured log line. Never a request or response body. */
 export type Logger = (line: Record<string, unknown>) => void;
@@ -67,6 +70,20 @@ export interface AppDeps {
    * (MFA_RECENT_MINUTES). Default 15.
    */
   mfaRecentMinutes?: number;
+  /** Error monitoring records (default: PostgreSQL, migration 2093). */
+  monitorStores?: MonitorStores;
+  /** This process's uptime record (the probes write it). */
+  uptime?: UptimeLog;
+  /**
+   * Whether removal on request is on for a company (default: the
+   * tenant setting `retention.removalOnRequest`, OFF unless set).
+   */
+  removalPolicy?: (tx: Db, companyId: string) => Promise<boolean>;
+  /**
+   * Upload scanner (default: none, so uploads are not scanned). When
+   * one is configured, an error or timeout refuses the upload.
+   */
+  uploadScanner?: UploadScanner;
 }
 
 /** What handlers get: everything but the raw database. */
@@ -84,6 +101,8 @@ export interface SystemExtras {
   mfaRecentMinutes?: number;
   /** Older master keys, newest first: they open, never seal. */
   previousMasterKeys?: Uint8Array[];
+  /** The uptime record the probes write and the IT seat reads. */
+  uptime?: UptimeLog;
 }
 
 /** The real clock, ids, randomness and stdout JSON log. */
@@ -112,6 +131,7 @@ export function systemDeps(db: Db, kek: Uint8Array, blobs: BlobStore,
     trustProxyHops: extra.trustProxyHops ?? 0,
     signupEnabled: extra.signupEnabled ?? false,
     mfaRecentMinutes: extra.mfaRecentMinutes ?? DEFAULT_MFA_RECENT_MINUTES,
+    ...(extra.uptime === undefined ? {} : { uptime: extra.uptime }),
 
     // A finance grant is held on an entity; the subject names it.
     grantHolders: financeGrantHolders(() => new Date().toISOString()),

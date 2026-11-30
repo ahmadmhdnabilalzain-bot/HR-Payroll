@@ -53,5 +53,11 @@
  ],
  "auditor_readonly": [
   "#/people/verify/check"
+ ],
+ "sales_manager": [
+  "#/people/verify/check"
+ ],
+ "sales_rep": [
+  "#/people/verify/check"
  ]
 }

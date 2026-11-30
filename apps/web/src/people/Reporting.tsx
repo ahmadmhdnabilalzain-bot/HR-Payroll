@@ -1,3 +1,4 @@
+import { useLocale } from "../i18n/LocaleProvider";
 import { useState } from "react";
 import { trailArrow } from "../i18n/arrow";
 import type { Person } from "../demo/data/people-types";
@@ -6,6 +7,7 @@ import { useDemo } from "../demo/state";
 import { canSee, personFor, requestRows } from "../demo/time-off";
 import { RequestList } from "../home/RequestList";
 import { Avatar } from "../ui/Avatar";
+import { Button } from "../ui/Button";
 import { GradeChip, personHref } from "../ui/GradeChip";
 import { G } from "./team/org-words";
 import { RoleSheet } from "./team/RoleSheet";
@@ -96,8 +98,8 @@ export function Reporting(q: { person: Person }) {
         </div>
         <p className={s.links}>
           {role !== null && (
-            <button type="button" className={s.linkBtn}
-              onClick={() => setOpen(true)}>{G.role.open}</button>)}
+            <Button variant="quiet" size="s"
+              onClick={() => setOpen(true)}>{G.role.open}</Button>)}
           <a href={hrefOf("people", "team", "org", x.id)}>{w.inChart}</a>
           <a href={hrefOf("people", "team", "grades")}>{G.role.grades}</a>
           <a href={hrefOf("me", "policies")}>{G.role.guidelines}</a>
@@ -155,11 +157,13 @@ export function Kpis(q: { person: Person }) {
 /** The Requests view of the profile: the person's leave requests as
  * the viewer may see them, with the usual decide and withdraw. */
 export function PersonRequests(q: { person: Person }) {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const rows = requestRows(data, state).filter((r) =>
     r.employeeId === q.person.id);
   return (
-    <RequestList title="Leave requests" rows={rows}
-      empty={`No leave requests from ${q.person.name.en} yet.`} />
+    <RequestList title={t("swPeopleRest.reportingLeaveRequests")} rows={rows}
+      empty={t("swPeopleRest.reportingNoLeaveRequests",
+        { name: q.person.name.en })} />
   );
 }

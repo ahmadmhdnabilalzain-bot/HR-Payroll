@@ -3,6 +3,7 @@ import { useDemo } from "../demo/state";
 import { grantsOpen, type GrantId } from "../nav/seats";
 import { Outside } from "../shell/Outside";
 import { Loading } from "../ui/templates";
+import { FeedPage } from "../bankfeed/FeedPage";
 import { ExportPage } from "../gexport/ExportPage";
 import type { ViewProps } from "../kernel/ui";
 import { AccountPage, ChartPage } from "./ChartPage";
@@ -33,6 +34,7 @@ function Routed(p: { rest: string[] }) {
     case "matrix": return <MatrixPage />;
     case "periods": return <PeriodsPage />;
     case "export": return <ExportPage />;
+    case "feed": return <FeedPage />;
     case "expense-map": return <ExpenseMapPage />;
     default:
       return id === "new" ? <NewJournal />

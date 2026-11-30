@@ -4,6 +4,7 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
+import type { T } from "../i18n/t";
 import { hrHandling } from "../people/expiry/model";
 import { useTimeData } from "../time/shared";
 import b from "../ui/button.module.css";
@@ -27,8 +28,9 @@ import s from "./item.module.css";
  * the next steps, and its history at the side (below on a phone).
  */
 export function ItemPage({ rest }: { rest: string[] }) {
+  const { t } = useLocale();
   const item = parseItem(rest);
-  if (item === null) return <Gone why="This link does not open an item." />;
+  if (item === null) return <Gone why={t("swMisc.itemBadLink")} />;
   return item.type === "task" ? <WithTime type={item.type} id={item.id} />
     : <Body type={item.type} id={item.id} time={null} />;
 }
@@ -39,12 +41,13 @@ function WithTime(p: { type: ItemKind; id: string }) {
 }
 
 function Gone(p: { why: string }) {
+  const { t } = useLocale();
   return (
     <section aria-labelledby="item-h" className={s.page}>
-      <PageHead id="item-h" title="Item not available" lede={p.why}
-        back={{ label: "Home", href: hrefOf("home") }} />
+      <PageHead id="item-h" title={t("swMisc.itemGone")} lede={p.why}
+        back={{ label: t("swMisc.itemHome"), href: hrefOf("home") }} />
       <a className={`${b.btn} ${b.secondary}`} href={hrefOf("home")}>
-        Go to Home</a>
+        {t("swMisc.itemGoHome")}</a>
     </section>
   );
 }
@@ -52,6 +55,7 @@ function Gone(p: { why: string }) {
 function Body(p: { type: ItemKind; id: string;
   time: ReturnType<typeof useTimeData> | null }) {
   const { data, state, dispatch } = useDemo();
+  const { t } = useLocale();
   const found = resolveItem({ d: data, s: state, time: p.time }, p.type,
     p.id);
   const noteId = found.status === "ok" ? found.model.noteId : undefined;
@@ -62,10 +66,10 @@ function Body(p: { type: ItemKind; id: string;
     }
   }, [noteId, unread, dispatch]);
   if (found.status === "missing") {
-    return <Gone why="It may have been closed, or the link is old." />;
+    return <Gone why={t("swMisc.itemMissing")} />;
   }
   if (found.status === "denied") {
-    return <Gone why="This one is not yours to open. Ask whoever owns it." />;
+    return <Gone why={t("swMisc.itemDenied")} />;
   }
   return <View m={found.model} />;
 }
@@ -74,28 +78,30 @@ const TONE = { open: "warn", done: "done" } as const;
 
 function View({ m }: { m: ItemModel }) {
   const { data, state } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const mask = useMaskText();
   return (
     <section aria-labelledby="item-h" className={s.page}>
       <PageHead id="item-h" title={mask(m.title)} lede={m.label}
-        back={{ label: "Home", href: hrefOf("home") }}
+        back={{ label: t("swMisc.itemHome"), href: hrefOf("home") }}
         badge={<StatusPill tone={TONE[m.state]}>{m.stateWord}</StatusPill>} />
       {m.via !== undefined && (
-        <p className={s.via}>Opened from the notification: {mask(m.via)}</p>
+        <p className={s.via}>{t("swMisc.itemOpenedFrom",
+          { via: mask(m.via) })}</p>
       )}
       <div className={s.layout}>
         <div className={s.main}>
-          <Block id="what" title="What it is"><p>{mask(m.what)}</p></Block>
-          <Block id="why" title="Why it matters"><p>{mask(m.why)}</p>
+          <Block id="what"
+            title={t("swMisc.itemWhat")}><p>{mask(m.what)}</p></Block>
+          <Block id="why" title={t("swMisc.itemWhy")}><p>{mask(m.why)}</p>
           </Block>
           {m.since !== null && (
-            <Block id="since" title="Since when">
+            <Block id="since" title={t("swMisc.itemSince")}>
               <p>{m.since.word} {formatDate(m.since.iso, lang)}
-                {sinceWords(m.since.iso, data.people.asOf)}.</p>
+                {sinceWords(m.since.iso, data.people.asOf, t)}.</p>
             </Block>
           )}
-          <Block id="fix" title={m.fixTitle ?? "How to fix it"}>
+          <Block id="fix" title={m.fixTitle ?? t("swMisc.itemHow")}>
             {m.how.length > 0 && (
               <ol className={s.how}>
                 {m.how.map((x) => <li key={x}>{mask(x)}</li>)}
@@ -111,7 +117,8 @@ function View({ m }: { m: ItemModel }) {
           <Owner m={m} />
           <NextSteps m={m} />
         </div>
-        <Suspense fallback={<p className={s.quiet}>Loading the history.</p>}>
+        <Suspense fallback={<p
+          className={s.quiet}>{t("swMisc.itemLoadingHistory")}</p>}>
           <History m={m} />
         </Suspense>
       </div>
@@ -120,11 +127,11 @@ function View({ m }: { m: ItemModel }) {
   );
 }
 
-function sinceWords(iso: string, asOf: string): string {
+function sinceWords(iso: string, asOf: string, t: T): string {
   const n = daysBetween(iso, asOf);
-  if (n === 0) return ", today";
-  return n > 0 ? `, ${n} day${n === 1 ? "" : "s"} ago`
-    : `, in ${-n} day${n === -1 ? "" : "s"}`;
+  if (n === 0) return t("swMisc.itemSinceToday");
+  return n > 0 ? t("swMisc.itemSinceAgo", { count: n })
+    : t("swMisc.itemSinceIn", { count: -n });
 }
 
 function Block(p: { id: string; title: string; children: React.ReactNode }) {
@@ -139,6 +146,7 @@ function Block(p: { id: string; title: string; children: React.ReactNode }) {
 /** The responsibility table: who acts, who is told, how long it takes. */
 function Owner({ m }: { m: ItemModel }) {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const spec = ownerSpec(data, m.ownerKey);
   const roles = data.signing.roleText;
   const owner = ownerOfItem(data, m);
@@ -148,35 +156,40 @@ function Owner({ m }: { m: ItemModel }) {
   const handling = state.role === "gm" && spec.owner === "hr"
     ? hrHandling(data, state) : null;
   return (
-    <Block id="owner" title="Who owns it">
-      <p>{stake === "acts" ? "This one is yours."
-        : stake === "informed" ? `${roles[spec.owner]} is handling this. ` +
-          "You are kept informed; nothing is waiting on you."
-          : `${roles[spec.owner]} owns this.`}
-      {handling !== null && ` HR is handling: ${handling}.`}</p>
+    <Block id="owner" title={t("swMisc.itemOwner")}>
+      <p>{stake === "acts" ? t("swMisc.itemYours")
+        : stake === "informed" ? t("swMisc.itemHandling",
+          { role: roles[spec.owner] })
+          : t("swMisc.itemOwns", { role: roles[spec.owner] })}
+      {handling !== null && ` ${t("swMisc.itemHrHandling",
+        { what: handling })}`}</p>
       <table className={s.table}>
-        <caption className="visually-hidden">Responsibility for this item
-        </caption>
-        <thead><tr><th scope="col">Role</th><th scope="col">Part</th>
-          <th scope="col">Person</th></tr></thead>
+        <caption className="visually-hidden">
+          {t("swMisc.itemResponsibility")}</caption>
+        <thead><tr><th scope="col">{t("swMisc.itemColRole")}</th>
+          <th scope="col">{t("swMisc.itemColPart")}</th>
+          <th scope="col">{t("swMisc.itemColPerson")}</th></tr></thead>
         <tbody>
-          <tr><th scope="row">{roles[spec.owner]}</th><td>Acts on it</td>
+          <tr><th scope="row">{roles[spec.owner]}</th>
+            <td>{t("swMisc.itemActs")}</td>
             <td>{owner === null ? "" : `${nameOf(data, owner)}, ` +
               jobOf(data, owner)}</td></tr>
           {spec.informed.map((r) => (
             <tr key={r}><th scope="row">{roles[r]}</th>
-              <td>Kept informed</td><td /></tr>
+              <td>{t("swMisc.itemInformed")}</td><td /></tr>
           ))}
           {m.personId !== null && (
-            <tr><th scope="row">Concerns</th><td>The person</td>
+            <tr><th scope="row">{t("swMisc.itemConcerns")}</th>
+              <td>{t("swMisc.itemThePerson")}</td>
               <td>{nameOf(data, m.personId)}</td></tr>
           )}
         </tbody>
       </table>
       {spec.slaDays !== null && (
-        <p className={s.quiet}>Expected within {spec.slaDays} working
-          day{spec.slaDays === 1 ? "" : "s"}.
-          {informed === "" ? "" : ` Told: ${informed}.`}</p>
+        <p className={s.quiet}>{t("swMisc.itemExpected",
+          { count: spec.slaDays })}
+          {informed === "" ? "" : ` ${t("swMisc.itemTold",
+            { who: informed })}`}</p>
       )}
     </Block>
   );

@@ -24,7 +24,7 @@ export function PayPropView(p: ViewProps) {
     }
   }, [page, allowed, state.talentOn.payprop]);
   return (
-    <TalentGate id="payprop" title="Pay proposals">
+    <TalentGate id="payprop">
       {!allowed ? <Outside /> : page === "proposals" ? <Proposals />
         : page === "table" ? <PayTable />
           : page === "report" ? <PayPropReport />
