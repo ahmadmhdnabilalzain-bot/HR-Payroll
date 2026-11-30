@@ -17,7 +17,11 @@ import { codeInitials } from "../tenant/workforce";
  */
 export interface Who { by: string; role: Role; on: string }
 
-export interface Loaded extends Who { file: string }
+export interface Loaded extends Who {
+  file: string;
+  /** Read from the Demo feed (LEDGER 24dj), not a picked file. */
+  via?: "demo-feed";
+}
 
 export interface Signoff extends Who {
   /** A closed month from before the demo: its sign-off stays. */

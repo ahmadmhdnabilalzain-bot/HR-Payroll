@@ -61,6 +61,13 @@ const ASSETS_AREAS = ["assets.register", "assets.categories",
 const SALES_AREAS = ["sales.customers", "sales.quotes", "sales.invoices",
   "sales.receipts", "sales.aging"];
 
+/** The bank feed status page (24dj), in Reports under Finance links. */
+const FEED_AREAS = ["ledger.feed"];
+
+/** E-invoicing readiness: checks, dates, report, structured export. */
+const EINV_AREAS = ["einvoice.readiness", "einvoice.checks",
+  "einvoice.export"];
+
 /** The pay run's Finance check and Other payments (24bf). */
 const FLOW_AREAS = ["pay.check", "otherpay.list"];
 
@@ -100,7 +107,8 @@ const ADDED = {
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
     ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, ...STOCK_AREAS,
-    ...BUDGETS_AREAS, ...ASSETS_AREAS, ...SALES_AREAS,
+    ...BUDGETS_AREAS, ...ASSETS_AREAS, ...SALES_AREAS, ...EINV_AREAS,
+    ...FEED_AREAS,
     "me.resign",
     ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS, "time.warnings",
     "me.warnings",
@@ -125,13 +133,16 @@ const ADDED = {
     "time.devices", "time.device-punches",
     // Project billing (build-time-extras, slice e).
     "time.billing", "time.billing-drafts", "me.project-hours",
-    "ops.meetings"],
+    "ops.meetings",
+    // The bank channel page and the tax returns (finance-b).
+    "bankchan.page", "taxreturns.vat", "taxreturns.ct"],
   sections: [
     "commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
     "warnings", "exitdoc", "payelements", "gratacc", "loanask", "bulkexit",
     "payhist", "attpay", "resume", "compoff", "wfh-agent", "devices",
-    "billing", "meetings", "assets", "stock", "budgets", "sales"],
+    "billing", "meetings", "assets", "stock", "budgets", "sales",
+    "bankchan", "taxreturns", "einvoice"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -145,6 +156,8 @@ const ADDED = {
     // The absence module (24bb).
     "absence-record", "absence-void", "absence-proof", "absence-keep-open",
     "absence-policy", "absence-settings", "absence-call",
+    // The e-invoicing readiness module (finance B).
+    "einv-log",
     // The payables module (24ax).
     "pay-supplier-add", "pay-supplier-edit", "pay-acct-request",
     "pay-acct-decide", "pay-acct-undo", "pay-bill-save",
@@ -225,7 +238,11 @@ const ADDED = {
     "meeting-create", "meeting-reply", "meeting-reply-undo",
     "meeting-take-time", "meeting-cancel", "meeting-minutes",
     "meeting-task-edit", "meeting-task-accept", "meeting-task-skip",
-    "meeting-task-undo"],
+    "meeting-task-undo",
+    // Bank feed, bank channel and tax returns (finance-b).
+    "feed-pull", "bc-send", "bc-read",
+    "tax-claim", "tax-portal", "tax-adj-add", "tax-adj-remove", "tax-sbr",
+    "tax-step", "tax-undo", "tax-decline", "tax-pdf"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -247,8 +264,9 @@ const ADDED = {
     "punchDevices", "devicePunches", "deviceSeq",
     "billLogs", "billSigned", "billDrafts", "billSeq",
     "proFinance", "proHandoffs", "proPayments", "proRenewed",
-    "meetings"],
-  slices: 31,
+    "meetings",
+    "bankFeed", "bankChan", "taxReturns", "einvoice"],
+  slices: 35,
 };
 
 /**

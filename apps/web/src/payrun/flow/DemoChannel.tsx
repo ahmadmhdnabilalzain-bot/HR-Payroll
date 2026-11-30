@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { fils } from "@payroll/engine";
+import { DEFAULT_LAYOUT, fils, LAYOUTS } from "@payroll/engine";
+import { StatusTable } from "../../bankchan/StatusTable";
+import { salarySent } from "../../bankchan/match";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
@@ -7,7 +9,9 @@ import {
   demoRefOf,
   demoResultLines,
   demoSendFor,
+  matchedResultLines,
   parseRejectLines,
+  salaryChannel,
 } from "./demo";
 import type { FileLine, ResultLine } from "./model";
 import { useRunFlow } from "./useRunFlow";
@@ -46,10 +50,15 @@ export function DemoSendForm(p: { known: FileLine[] }) {
   const toast = useToast();
   const [lines, setLines] = useState("");
   const [short, setShort] = useState(false);
+  const [layout, setLayout] = useState(DEFAULT_LAYOUT);
   const name = v.flow.file?.name ?? "";
   return (
     <div className={s.lifeForm}>
       <DemoBadge />
+      <label className={s.field}>{say("demo.layoutLabel")}
+        <select value={layout} onChange={(e) => setLayout(e.target.value)}>
+          {LAYOUTS.map((l) => <option key={l.id} value={l.id}>{l.name}
+          </option>)}</select></label>
       <label className={s.field}>{say("demo.rejectLabel")}
         <input value={lines} dir="ltr" inputMode="numeric" maxLength={80}
           onChange={(e) => setLines(e.target.value)} /></label>
@@ -63,7 +72,7 @@ export function DemoSendForm(p: { known: FileLine[] }) {
             ref: demoRefOf(name), demo: demoSendFor(p.known, {
               rejectLines: parseRejectLines(lines,
                 Math.max(0, ...p.known.map((k) => k.line))),
-              fundsShort: short }) });
+              fundsShort: short, layout }) });
           toast.show(say("toast.demoSent"));
         }}>{say("demo.send")}</button>
     </div>
@@ -94,13 +103,19 @@ export function DemoLines(p: { lines: readonly ResultLine[] | null;
   );
 }
 
-/** After the demo send: read what the demo says of each payment. */
-export function DemoRead(p: { known: FileLine[] }) {
+/** The salary file's records, for the line-by-line match. */
+export interface Rec { line: number; name: string; account: string;
+  total: bigint }
+
+/** After the demo send: read what the demo says of each payment. A
+ * send in a file layout is read through the line-by-line match. */
+export function DemoRead(p: { known: FileLine[]; records: Rec[] }) {
   const api = useRunFlow();
   const { v, say, act } = api;
   const toast = useToast();
   const d = v.flow.submit?.demo;
   if (d === undefined) return null;
+  const report = salaryChannel(p.records, d, api.data.payCalendar().asOf);
   return (
     <div className={s.lifeForm}>
       <DemoBadge />
@@ -109,9 +124,20 @@ export function DemoRead(p: { known: FileLine[] }) {
       <button type="button" className={`${b.btn} ${b.primary}`}
         onClick={() => {
           act({ type: "rf-result", by: v.me, on: api.stamp(),
-            lines: demoResultLines(p.known, d), source: "demo" });
+            lines: report === null ? demoResultLines(p.known, d)
+              : matchedResultLines(p.known, report), source: "demo" });
           toast.show(say("toast.demoRead"));
         }}>{say("demo.read")}</button>
     </div>
   );
+}
+
+/** Each employee's status from the matched result (a layout send). */
+export function DemoMatched(p: { records: Rec[] }) {
+  const { v, data } = useRunFlow();
+  const d = v.flow.submit?.demo;
+  const report = salaryChannel(p.records, d, data.payCalendar().asOf);
+  if (report === null || v.flow.result === null) return null;
+  return <StatusTable report={report} sent={salarySent(p.records)}
+    title="res.titleSal" />;
 }

@@ -1,10 +1,18 @@
 import {
+  DEMO_CODES,
   demoFunds,
   demoLines,
   demoReference,
   fils,
   type LineStatus,
 } from "@payroll/engine";
+import {
+  cleanRule,
+  runChannel,
+  salarySent,
+  sentBatch,
+  type ChanReport,
+} from "../../bankchan/match";
 import type { DemoSend, FileLine, ResultLine } from "./model";
 
 /**
@@ -64,12 +72,58 @@ const positions = (known: readonly FileLine[], rule: DemoSend |
   rejectLines: known.flatMap((k, i) => rule.rejectLines.includes(k.line)
     ? [i + 1] : []) });
 
-/** What the demo says at the send: funds, by the stored rule. */
+/** What the demo says at the send: funds, by the stored rule. A layout,
+ * lines left out and an extra line are kept with it when given. */
 export function demoSendFor(known: readonly FileLine[], rule:
-  { rejectLines: number[]; fundsShort: boolean }): DemoSend {
+  { rejectLines: number[]; fundsShort: boolean } & Partial<Pick<DemoSend,
+    "layout" | "dropLines" | "extra">>): DemoSend {
   const f = demoFunds(sums(known), positions(known, rule));
   return { rejectLines: rule.rejectLines, fundsShort: rule.fundsShort,
-    funds: f.state === "insufficient" ? "insufficient" : "confirmed" };
+    funds: f.state === "insufficient" ? "insufficient" : "confirmed",
+    ...(rule.layout === undefined ? {} : { layout: rule.layout,
+      dropLines: rule.dropLines ?? [], extra: rule.extra === true }) };
+}
+
+/** The salary file's id in a sent batch (the extra line's prefix). */
+export const SALARY_BATCH = "SAL";
+
+/**
+ * A demo send with a layout, run through the bank channel loop: the
+ * file and the result written in the layout, read back and matched by
+ * reference, account and amount (bankchan/match.ts). Null for a send
+ * without a layout (read as before) or a layout that cannot hold it.
+ */
+export function salaryChannel(records: Parameters<typeof salarySent>[0],
+  d: DemoSend | undefined, date: string): ChanReport | null {
+  if (d?.layout === undefined) return null;
+  const sent = salarySent(records);
+  return runChannel(sent, sentBatch("salary", SALARY_BATCH, d.layout, sent),
+    date, cleanRule(d, sent));
+}
+
+/** The words a line the result left out is stored with. */
+export const MISSING_WHY = "Not in the Demo channel's result lines: " +
+  "ask before paying it again";
+
+/**
+ * The result the pay run keeps, from a matched report: a matched line is
+ * paid; a rejected line comes back with its code; a line missing from
+ * the result is not assumed paid, so it is kept as returned and goes
+ * through the same rectification path. An unexpected line was never in
+ * the file, so it has no line here (the Bank channel page lists it).
+ */
+export function matchedResultLines(known: readonly FileLine[],
+  r: ChanReport): ResultLine[] {
+  return known.map((k): ResultLine => {
+    const m = r.report.lines.find((x) => x.sent?.line === k.line);
+    const base = { line: k.line, name: k.name, fils: k.fils };
+    if (m?.state === "matched") return { ...base, status: "paid", why: "" };
+    if (m?.state === "rejected") {
+      return { ...base, status: "rejected", why: `${m.code}: ${DEMO_WHY[
+        m.code === DEMO_CODES.funds ? "no-funds" : "demo-rule"]}` };
+    }
+    return { ...base, status: "rejected", why: MISSING_WHY };
+  });
 }
 
 /** The per-line answer of a demo send, as the result's lines. */

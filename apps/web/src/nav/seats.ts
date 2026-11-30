@@ -83,7 +83,9 @@ export const GRANTS: readonly Grant[] = [
       "assets.report",
       "budgets.plan", "budgets.actual", "budgets.approval",
       "sales.customers", "sales.quotes", "sales.invoices", "sales.receipts",
-      "sales.aging"],
+      "sales.aging",
+      // The tax returns: prepares or reviews (finance-b tax).
+      "taxreturns.vat", "taxreturns.ct"],
     data: ["expense claims", "bank statement and its matches",
       "ledger journal and export", "cost against budget and forecast",
       "loans, fines and charges owed by staff", "provision totals",
