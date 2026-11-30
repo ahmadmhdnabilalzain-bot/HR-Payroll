@@ -89,7 +89,7 @@ describe("the ticket list", () => {
       const { container } = show("hr", "en", (d) => <TicketList desk={d} />);
       await screen.findByRole("heading", { level: 1, name: "Tickets" });
       const got = refs(container);
-      expect(got.length).toBe(14);
+      expect(got.length).toBe(17);
       expect(got).toEqual(sortTickets(last!, last!.w.tickets)
         .map((t) => t.ref));
       expect(last!.clocks(sortTickets(last!, last!.w.tickets)[0]!).badge)
@@ -107,7 +107,7 @@ describe("the ticket list", () => {
       await screen.findByRole("heading", { level: 1 });
       fireEvent.click(btn("IT help"));
       expect(refs(container).sort()).toEqual(["HD-0009", "HD-0010",
-        "HD-0013"]);
+        "HD-0013", "HD-0017"]);
       fireEvent.click(btn("All"));
       fireEvent.change(screen.getByLabelText(/^Status/),
         { target: { value: "closed" } });
@@ -116,7 +116,7 @@ describe("the ticket list", () => {
         { target: { value: "" } });
       fireEvent.change(screen.getByLabelText(/^Priority/),
         { target: { value: "urgent" } });
-      expect(refs(container)).toEqual(["HD-0002"]);
+      expect(refs(container).sort()).toEqual(["HD-0002", "HD-0015"]);
       fireEvent.change(screen.getByLabelText(/^Priority/),
         { target: { value: "" } });
       fireEvent.change(screen.getByLabelText(/^Given to/),
@@ -147,7 +147,7 @@ describe("the ticket list", () => {
     const { container } = show("it", "en", (d) => <TicketList desk={d} />);
     await screen.findByRole("heading", { level: 1 });
     const got = refs(container);
-    expect(got.length).toBe(5);
+    expect(got.length).toBe(6);
     expect(got.includes("HD-0001")).toBe(false);
     expect(screen.queryByRole("button", { name: "Customer service" }))
       .toBeNull();

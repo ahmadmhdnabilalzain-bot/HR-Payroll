@@ -176,6 +176,30 @@ export const SEED_TICKETS: readonly Ticket[] = [
     queueId: "q-s2", at: at(D0, 8, 45), status: "new", priority: "normal",
     requesterName: "Dana Demo", requesterEmail: "dana@dune-logistics.example",
     channel: "web", category: "Limits", routedBy: "word:transfer|default" }),
+  ticket({ n: 15, subject: "Complaint: fee charged twice on our account",
+    body: "A monthly fee was charged twice and nobody has answered " +
+      "our first message. This is urgent for our finance team.",
+    queueId: "q-s1", at: at(D2, 10, 0), status: "open", priority: "urgent",
+    assignee: "emp-012", requesterName: "Mariam Demo",
+    requesterEmail: "mariam@marsa-fresh.example", customerRef: "cont-s1",
+    category: "Complaint", firstResponseAt: at(D2, 15, 30), autoLevel: 3,
+    escalatedTo: "emp-011", escalationReason: "Second contact from the " +
+      "same customer; the fee reversal needs a lead.",
+    routedBy: "word:fee|word:urgent" }),
+  ticket({ n: 16, subject: "Request: letter confirming our account",
+    body: "Please send a letter confirming that our company holds an " +
+      "account with the bank, for a tender.", queueId: "q-s1",
+    at: at(D0, 8, 30), status: "open", priority: "normal",
+    assignee: "emp-013", channel: "web", requesterName: "Yousef Demo",
+    requesterEmail: "yousef@falcon-crest.example", customerRef: "cont-s4",
+    category: "Service request", firstResponseAt: at(D0, 8, 55),
+    routedBy: "word:account|default" }),
+  ticket({ n: 17, subject: "Access to the complaints register", kind: "staff",
+    channel: "staff", body: "I need read access to the complaints " +
+      "register for my new role.", queueId: "q-s3", at: at(D1, 11, 0),
+    status: "open", priority: "normal", assignee: "emp-017",
+    employeeId: "emp-014", category: "Access", requesterName: "Khalid Demo",
+    firstResponseAt: at(D1, 12, 0), routedBy: "word:access|default" }),
 ];
 
 const message = (t: number, kind: MessageKind, by: string, when: number,
@@ -211,6 +235,20 @@ const RAW: readonly Message[] = [
     "Thanks. Please bring the laptop to the IT desk on the 2nd floor."),
   message(11, "reply", "emp-018", at(D1, 11, 0),
     "Which bank is the letter addressed to? We will wait for your answer."),
+  message(15, "reply", "emp-012", at(D2, 15, 30),
+    "We are sorry. We are checking the statement for the second charge."),
+  message(15, "customer", "", at(D1, 9, 0),
+    "Still no answer. Please call us today."),
+  message(15, "note", "emp-012", at(D1, 9, 20),
+    "Fee reversal above my limit: asked the queue lead to decide."),
+  message(15, "system", "", at(D2, 17, 0), "", "auto2"),
+  message(15, "system", "", at(D1, 17, 0), "", "auto3"),
+  message(15, "system", "emp-012", at(D1, 9, 30), "", "escalated",
+    "emp-011"),
+  message(16, "reply", "emp-013", at(D0, 8, 55),
+    "Thank you. The letter is prepared for sign-off by the branch."),
+  message(17, "reply", "emp-017", at(D1, 12, 0),
+    "Your manager's sign off is needed before access is given."),
 ];
 
 /** Stable ids by position: msg-s1, msg-s2, ... */
