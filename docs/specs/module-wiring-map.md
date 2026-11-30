@@ -17,6 +17,7 @@ imports an adapter.
 | purchase to stock | `purchase/ports.ts` StockPort (`provideStock`) | `purchase-stock.adapter.ts` (+ -items, -moves, -reorder, -effects) | `pur-gr-receive`/`pur-gr-undo`: `stk-in` / `stk-void` by receipt ref; stock out/adjust/void: one draft requisition per low item | receipt only, accrual to the line's own account, no requisition |
 | purchase to payables | `purchase/ports.ts` PayablesPort | `purchase-payables.adapter.ts` | `pur-inv-handoff`: refused whole when the supplier is not in Payables | order closes at receipt, no bill |
 | stock to sales (and CRM stock advice) | `crm/ports.ts` StockPort | `stock-sales.adapter.ts` (+ -read); advice port in `crm-stock.adapter.ts` | `sal-inv-decide` sign off: `stk-out` (reason sale); `sal-inv-undo`/`void`: void; `sal-void-undo`: re-issue | no advice, no movement |
+| marketing to CRM | `marketing/ports.ts` CrmPort (`setCrmPort`) | `marketing-crm.adapter.ts` | `mkt-form-submit`, `mkt-register`: a capture marked pending becomes one real CRM lead (source campaign or website) in the same dispatch and the lead id is written back | audiences from Marketing's own list only; a capture stays in Marketing as "own" |
 
 Postings: only through the hook (`ledger/books.ts`): sales, stock, assets
 and purchase (`source: "purchase"`, series GR). With stock on, the
