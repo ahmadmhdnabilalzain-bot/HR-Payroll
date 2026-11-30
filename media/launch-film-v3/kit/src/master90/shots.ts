@@ -109,10 +109,10 @@ export const SHOTS: Shot[] = [
   {
     k: "multi", scene: 8, slug: "people-grow", at: 72.0,
     panels: [
-      { src: "v-grow-learning-s2", cam: [1190, 330, 430], box: [110, 200, 835, 330], label: "Learning", delay: 0 },
+      { src: "v-grow-learning-s2", cam: [1212, 372, 360], box: [110, 200, 835, 330], label: "Learning", delay: 0 },
       { src: "v-grow-engagement-s1", cam: [520, 470, 520], box: [975, 200, 835, 330], label: "Engagement", delay: 3 },
-      { src: "v-grow-360-s1", cam: [800, 400, 520], box: [110, 610, 835, 330], label: "360 and nine-box", delay: 6 },
-      { src: "v-chat-entities-s2", cam: [810, 425, 560], box: [975, 610, 835, 330], label: "Chat across entities", delay: 9 },
+      { src: "v-grow-360-s1", cam: [760, 440, 560], box: [110, 610, 835, 330], label: "360 and nine-box", delay: 6 },
+      { src: "v-chat-entities-s2", cam: [862, 442, 560], box: [975, 610, 835, 330], label: "Chat across entities", delay: 9 },
     ],
   },
   ui(8, "reports-on-schedule", ["h2", 0, -0.2], "v-report-scheduled-s1", [660, 400, 840], { b: [640, 400, 800], swaps: [{ src: "v-report-scheduled-s2", t: 0.5 }] }),

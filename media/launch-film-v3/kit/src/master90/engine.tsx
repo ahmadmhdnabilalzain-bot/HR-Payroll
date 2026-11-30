@@ -6,6 +6,7 @@ import { At, fr } from "./time";
 import panelCorners from "./data/b_panel_corners.json";
 import phoneCorners from "./data/b_phone_corners.json";
 import chainNodes from "./data/c_nodes.json";
+import have from "./data/have.json";
 
 /* =============================================================== shot model
  * One idea per shot. Every product shot is a crop of a capture (real app or video-only screen, both 2x),
@@ -336,17 +337,11 @@ const Ruler: React.FC = () => {
 
 /* =============================================================== Blender layers */
 
-/** Frames of each sequence that exist on disk. Gate 1 has key stills only; "all" once the sequences are rendered. */
-export const HAVE: Record<string, number[] | "all"> = {
-  a: [20, 72, 120, 143],
-  c: [12, 40, 71],
-  d: [24, 56, 95],
-  b_panel: [0, 36, 71],
-  b_phone: [24, 47, 71],
-};
+/** Frames of each sequence that exist on disk (written by scripts/sync3d.mjs). Gate 1 has key stills only. */
+export const HAVE = have as unknown as Record<string, number[]>;
 const nearest = (key: string, n: number) => {
-  const h = HAVE[key];
-  if (h === "all") return n;
+  const h = HAVE[key] ?? [];
+  if (!h.length) return n;
   return h.reduce((best, x) => (Math.abs(x - n) < Math.abs(best - n) ? x : best), h[0]);
 };
 const pad = (n: number) => String(n).padStart(4, "0");
