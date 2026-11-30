@@ -52,7 +52,7 @@ export const exitdoc = {
   servedBasis: "Derived from the attendance record: {served} of {period} " +
     "notice days",
   servedDetail: "{elapsed} days from the notice start to the last working " +
-    "date: {worked} worked, {leave} on approved leave, {off} rest days or " +
+    "date: {worked} worked, {leave} on leave, {off} rest days or " +
     "holidays, {absent} absent.",
   servedNoRecord: "{days} working days come before the attendance record " +
     "begins ({from}); no absence is on record for them, so they count as " +

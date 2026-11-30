@@ -300,7 +300,7 @@ const isoIn = (base: string, days: number) => addDays(base, days);
  * LEDGER 24ck), so the settlement shows no unserved days (24cn; it was
  * 31 before, which the attendance record then showed as 9 days short).
  */
-export const LEAVER_NOTICE_DAYS = 40;
+const LEAVER_NOTICE_DAYS = 40;
 
 /** The pay package at the foot of a grade: the band floor. */
 function entryPackage(grade: number): { basic: bigint;
