@@ -91,6 +91,17 @@ const OWN_NAME = /(^|[-_.])crm([-_.]|$)/i;
 const ownedPath = (rel: string): boolean =>
   rel.split("/").some((seg) => OWN_NAME.test(seg));
 
+/** What a real registration looks like: a path, an id, an identifier or
+ * a quoted module name. The bare word "CRM" in a CV or a sentence, or
+ * letters that happen to spell it, are not registrations. */
+const REGISTRATION = new RegExp("(/crm\\b|\\bcrm[-._]|[-._\"']crm\\b|" +
+  "\\bCrm[A-Z]|\\bCRM_|\\bcrm[A-Z]|registerCrm|\"crm\"|sales_(manager|rep))");
+
+/** Files the test suite writes itself (leak-route lists, golden text):
+ * the removal kit regenerates them (LEAK_ROUTES_WRITE=1, the golden
+ * spec), so they are one registration, not one per file. */
+const GENERATED = /^apps\/web\/e2e\/(leak-routes\.[dt]\/|golden\/)/;
+
 function mentions(): string[] {
   const roots = ["apps/web/src", "apps/web/tests", "apps/web/e2e",
     "apps/web/scripts", "apps/web/package.json"];
@@ -109,10 +120,11 @@ function mentions(): string[] {
       for (const n of readdirSync(abs)) walk(join(abs, n));
       return;
     }
-    if (ownedPath(rel) || !/\.(ts|tsx|json|mjs|sql|css|md)$/.test(rel)) {
+    if (ownedPath(rel) || GENERATED.test(rel) ||
+      !/\.(ts|tsx|json|mjs|sql|css|md)$/.test(rel)) {
       return;
     }
-    if (/crm/i.test(readFileSync(abs, "utf8"))) out.push(rel);
+    if (REGISTRATION.test(readFileSync(abs, "utf8"))) out.push(rel);
   };
   roots.forEach((r) => walk(join(REPO, r)));
   return out.sort();
@@ -135,9 +147,8 @@ const REGISTRATIONS_TO_REMOVE: Record<string, string> = {
   "apps/web/src/i18n/en/errors.ts": "CRM_* error texts (English)",
   "apps/web/src/i18n/ar/errors.ts": "CRM_* error texts (Arabic)",
   "apps/web/scripts/e2e-shards.mjs": "the crm e2e spec in a shard",
-  "apps/web/e2e/leak-routes.t/elnilein.json": "crm routes in a leak list",
-  "apps/web/e2e/leak-routes.t/mirsal.json": "crm routes in a leak list",
-  "apps/web/e2e/leak-routes.t/najma.json": "crm routes in a leak list",
+  // Generated lists (e2e/leak-routes.d and .t, e2e/golden) are not listed
+  // here: the kit regenerates them (LEAK_ROUTES_WRITE=1, golden spec).
   // Web tests that list every module, area, action or state slice.
   "apps/web/tests/unit/boundaries.test.ts": "allows @payroll/engine/crm",
   "apps/web/tests/unit/kernel-registry.test.ts": "areas, sections, " +
@@ -155,8 +166,6 @@ const REGISTRATIONS_TO_REMOVE: Record<string, string> = {
     "crm-api",
   "packages/contract/src/registry.ts": "adds the crm routes to the table",
   "packages/contract/src/routes.ts": "adds the crm route paths",
-  "packages/demo-data/src/intel-pay-holdback.ts": "prose only: a comment " +
-    "naming a CRM as a source of invoice status",
   "packages/engine/package.json": "the ./crm export",
 };
 /* Also removed with the module, but with no "crm" in the text:
