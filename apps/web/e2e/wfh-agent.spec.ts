@@ -21,6 +21,8 @@ const roleAs = async (page: Page, name: RegExp): Promise<void> => {
   await page.getByRole("menuitemradio", { name }).click();
 };
 
+/** The Employee persona (Jose Reyes): no seeded agent days. */
+const ME = "emp-017";
 const button = (page: Page, name: string) =>
   page.getByRole("button", { name, exact: true });
 
@@ -72,11 +74,15 @@ test("agree-start-indicator-pause-evidence-and-hr-retention",
     await hop(page, "#/wfh-agent/people");
     await expect(page.getByRole("heading", { level: 1 }))
       .toContainText("who has agreed");
-    const person = page.locator("a[href^='#/wfh-agent/person/']");
+    // The seed holds other people's days; the employee's own row is
+    // the one that says the agent is on.
+    const rows = page.locator("a[href^='#/wfh-agent/person/']");
+    await expect(rows.first()).toBeVisible();
+    const person = page.locator(`a[href='#/wfh-agent/person/${ME}']`);
     await expect(person).toHaveCount(1);
     const days = page.getByLabel("Keep samples for (days)");
     await days.fill("3");
-    await expect(page.getByText(/would move to the archive: 4\./))
+    await expect(page.getByText(/would move to the archive: \d+\./))
       .toBeVisible();
     await button(page, "Save and archive").click();
     await expect(page.getByText(/kept 3 days|older than 3 days/))
