@@ -352,7 +352,8 @@ describe("the one-way dependency", () => {
     const bad: string[] = [];
     for (const f of filesIn(join(root, "manufacturing"))) {
       const t = readFileSync(f, "utf8");
-      for (const m of t.matchAll(/from "\.\.\/(stock|purchase|sales|crm|payables)\//g)) {
+      const re = /from "\.\.\/(stock|purchase|sales|crm|payables)\//g;
+      for (const m of t.matchAll(re)) {
         bad.push(`${f.slice(root.length + 1)} -> ${m[1]}`);
       }
     }

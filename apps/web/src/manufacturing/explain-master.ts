@@ -1,5 +1,6 @@
+import { fils } from "@payroll/engine";
 import type { Explanation, ExplainValue } from "../components/explain/types";
-import { count, money, text } from "../components/explain/types";
+import { count, money as moneyOf, text } from "../components/explain/types";
 import { liveLines } from "./math/bom";
 import type { BomDef } from "./math/bom";
 import { routingCost } from "./math/routing";
@@ -7,6 +8,8 @@ import { oeeOf } from "./math/oee";
 import type { MfgState, OeeLog, Part, Routing } from "./model";
 import type { Say } from "./words";
 import { activeBom, centreOf, partOf, standards, total4 } from "./world";
+
+const money = (n: number): ExplainValue => moneyOf(fils(BigInt(n)));
 
 type Name = (p: Pick<Part, "name" | "nameAr">) => string;
 
