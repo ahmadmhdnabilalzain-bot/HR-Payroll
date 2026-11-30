@@ -23,8 +23,10 @@ export interface DesktopActivityAgent {
   drain(): Promise<ActivityMinute[]>;
 }
 
-const FORBIDDEN = ["screenshots", "keystrokes", "pageContents",
-  "windowTitles", "webAddresses"] as const;
+/** The five capabilities that are always the literal false. */
+export const FORBIDDEN_CAPABILITIES = ["screenshots", "keystrokes",
+  "pageContents", "windowTitles", "webAddresses"] as const;
+const FORBIDDEN = FORBIDDEN_CAPABILITIES;
 const ALLOWED = new Set<string>(["activeTime", "categories", ...FORBIDDEN]);
 
 function refuse(key: string): never {

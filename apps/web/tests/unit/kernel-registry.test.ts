@@ -89,11 +89,13 @@ const ADDED = {
     // The leaver's own settlement page (24cl).
     "me.settlement-doc",
     // Comp-off ledger and the Bradford score (time extras, slice a).
-    "time.bradford", "time.comp-off-ledger", "me.comp-off"],
+    "time.bradford", "time.comp-off-ledger", "me.comp-off",
+    // The work-from-home desktop agent (slice c, 30 Nov).
+    "me.wfh-agent", "time.wfh-agent"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
     "warnings", "exitdoc",
-    "compoff"],
+    "compoff", "wfh-agent"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -141,7 +143,10 @@ const ADDED = {
     "exit-policy-set", "exit-notice-set",
     // Comp-off (time extras, slice a).
     "co-work", "co-ask", "co-sign", "co-decline", "co-undo", "co-withdraw",
-    "co-rule"],
+    "co-rule",
+    "wfha-consent", "wfha-withdraw", "wfha-start", "wfha-send",
+    "wfha-pause", "wfha-resume", "wfha-stop", "wfha-history",
+    "wfha-retention"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -152,8 +157,9 @@ const ADDED = {
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
-    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides", "compOff"],
-  slices: 17,
+    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides", "compOff",
+    "wfhAgent"],
+  slices: 18,
 };
 
 /**

@@ -15,6 +15,7 @@ import { useRecent } from "./shell/useRecent";
 import { Outside } from "./shell/Outside";
 import { RouteBoundary } from "./shell/RouteBoundary";
 import { IndicatorBar, PhoneClock } from "./clock/Bars";
+import { AgentBar } from "./wfhagent/AgentBar";
 import { ProgressLine } from "./ui/ProgressLine";
 import clockCss from "./clock/clock.module.css";
 import { LongSessionNotice } from "./session/LongSessionNotice";
@@ -167,6 +168,7 @@ export function App() {
           {t("shell.skipToMain")}</button>
         <ProgressLine />
         <IndicatorBar />
+        <AgentBar />
         <TopBar route={route} onSearch={open} />
         <LongSessionNotice />
         <div className={s.frame}>

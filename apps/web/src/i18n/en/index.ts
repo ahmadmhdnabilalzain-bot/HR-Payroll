@@ -20,10 +20,12 @@ import { timeoff } from "./timeoff";
 import { tpl } from "./tpl";
 import { warnings } from "./warnings";
 import { welcome } from "./welcome";
+import { wfh } from "./wfh";
 
 /** The English catalog; the Arabic one is typed from it. */
 export const en = { absence, common, errors, shell, home, people,
   timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome,
-  resign, flags, exitdoc, warnings, kit, nav, rot };
+  resign, flags, exitdoc, warnings, kit, nav, rot,
+  wfh };
 
 export type EnCatalog = typeof en;
