@@ -1,0 +1,137 @@
+.list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  min-block-size: 56px;
+  padding-block: var(--space-2);
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.check {
+  flex: none;
+  inline-size: 44px;
+  block-size: 44px;
+  margin: 0;
+  accent-color: var(--color-text);
+}
+
+.check:focus-visible {
+  outline: var(--focus-w, 2px) solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.text {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+  padding-block: var(--space-2);
+}
+
+.sentence {
+  font-size: var(--text-md);
+  color: var(--color-text);
+}
+
+.when,
+.why {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.none,
+.rule,
+.result {
+  margin: 0;
+  padding-block: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.result {
+  color: var(--color-text);
+}
+
+.foot {
+  position: sticky;
+  inset-block-end: 0;
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-3);
+  background: var(--color-bg);
+  border-block-start: 1px solid var(--color-divider-strong);
+}
+
+.confirm {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.confirmTitle {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.confirmBody {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding-inline: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn[data-primary="true"] {
+  background: var(--color-text);
+  color: var(--color-bg);
+  border-color: var(--color-text);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible {
+  outline: var(--focus-w, 2px) solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .btn:not(:disabled):hover {
+    background: var(--color-surface-2);
+  }
+
+  .btn[data-primary="true"]:not(:disabled):hover {
+    background: var(--color-text);
+    opacity: 0.88;
+  }
+}

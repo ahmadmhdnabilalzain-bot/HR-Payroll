@@ -1,5 +1,7 @@
 import { daysBetween } from "../dates";
-import type { TraceBuilder } from "../trace";
+import { LEAVE_PACKS } from "../rules/leave-pack";
+import { requireParam, selectPack } from "../rules/select";
+import { traceRule, type TraceBuilder } from "../trace";
 import type { TraceRule } from "../trace-types";
 import type { PayrollParams } from "./params";
 import type {
@@ -15,7 +17,8 @@ export interface LeaveSteps { fullPay: number; halfPay: number;
 export interface DayAccount { employedDays: number;
   unpaidDays: number; halfPayDays: number; paidHalfDays: bigint;
   totalHalfDays: bigint; sick: LeaveSteps | null;
-  maternity: LeaveSteps | null; flags: PayslipFlag[] }
+  maternity: LeaveSteps | null; companion: LeaveSteps | null;
+  flags: PayslipFlag[] }
 
 /** Last ordinal (days used this year) of each pay step. */
 export interface StepEnds { fullEnd: number; halfEnd: number;
@@ -76,6 +79,26 @@ export function maternitySteps(input: PayslipInput, p: PayrollParams):
   const s = { fullEnd: full, halfEnd: half,
     unpaidEnd: half + Number(p.maternityUnpaidExtraDays.v) };
   return stepDays(days, input.maternityDaysUsedBefore, s, null);
+}
+
+/**
+ * Art 30(4): after maternity leave, 30 days with full pay for a sick or
+ * disabled child needing a companion, then 30 days without pay. The two
+ * numbers are read from the leave pack (DL33_ART30_4), nothing else.
+ * Days past the 60 are unpaid and flagged.
+ */
+export function companionSteps(input: PayslipInput, payStart: string):
+  { steps: LeaveSteps; rules: TraceRule[]; max: number } | null {
+  const days = datesOf(input, "companion");
+  if (days.length === 0) return null;
+  const pack = selectPack(LEAVE_PACKS, payStart);
+  const full = requireParam(pack, "leaveCompanionFullPayDays");
+  const unpaid = requireParam(pack, "leaveCompanionUnpaidDays");
+  const f = Number(full.value);
+  const max = f + Number(unpaid.value);
+  const steps = stepDays(days, input.companionDaysUsedBefore ?? 0,
+    { fullEnd: f, halfEnd: f, unpaidEnd: max }, null);
+  return { steps, rules: [traceRule(full), traceRule(unpaid)], max };
 }
 
 function traceLeave(t: TraceBuilder, id: string, label: string,
@@ -147,10 +170,17 @@ export function accountDays(input: PayslipInput, w: PayWindow,
   const sick = sickSteps(input, p);
   const maternity = maternitySteps(input, p);
   traceSteps(t, input, p, sick, maternity);
+  const comp = companionSteps(input, w.payStart);
+  if (comp !== null) {
+    traceLeave(t, "leave.companion", "Sick-child leave this month",
+      comp.steps, input.companionDaysUsedBefore ?? 0, comp.rules);
+  }
+  const companion = comp === null ? null : comp.steps;
   const unpaidAbsences = datesOf(input, "unpaid").length +
     input.absences.filter((a) => a.kind === "unpaid")
       .reduce((n, a) => n + (a.extraDays ?? 0), 0);
-  const unpaidDays = unpaidAbsences + unpaidOf(sick) + unpaidOf(maternity);
+  const unpaidDays = unpaidAbsences + unpaidOf(sick) +
+    unpaidOf(maternity) + unpaidOf(companion);
   const halfPayDays = (sick?.halfPay ?? 0) + (maternity?.halfPay ?? 0);
   const halves = halfDays(t, p, { employedDays, unpaidDays, halfPayDays,
     daysInMonth: w.daysInMonth });
@@ -158,7 +188,9 @@ export function accountDays(input: PayslipInput, w: PayWindow,
     ...overMax("SICK_LEAVE_OVER_MAX", "sick leave", sick, p.sickMaxDays.v),
     ...overMax("MATERNITY_LEAVE_OVER_MAX", "maternity leave", maternity,
       p.maternityFullPayDays.v + p.maternityHalfPayDays.v +
-      p.maternityUnpaidExtraDays.v)];
+      p.maternityUnpaidExtraDays.v),
+    ...overMax("COMPANION_LEAVE_OVER_MAX", "sick-child leave", companion,
+      BigInt(comp === null ? 0 : comp.max))];
   return { employedDays, unpaidDays, halfPayDays, ...halves, sick,
-    maternity, flags };
+    maternity, companion, flags };
 }

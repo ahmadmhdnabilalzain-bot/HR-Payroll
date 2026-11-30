@@ -3,6 +3,7 @@ import { navigate } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { itemHref } from "../item/href";
 import { Outside } from "../pay/parts";
+import { NotPayroll } from "./NotPayroll";
 import { Money } from "../ui/Money";
 import { FilterList, StatusPill } from "../ui/templates";
 import type { ViewProps } from "../views";
@@ -56,7 +57,7 @@ function Statements() {
         "them off and HR books them. Nothing is paid from here. " +
         AGENT_NOT_MODELLED}
       meta={<span><StatusPill tone={STATUS_TONE[status]}>
-        {STATUS_WORD[status]}</StatusPill> {line}</span>}
+        {STATUS_WORD[status]}</StatusPill> <NotPayroll /> {line}</span>}
       rows={rows} rowKey={(x) => x.payee.id} summary={[]}
       searchText={(x) => `${x.payee.name} ${KIND_WORD[x.payee.kind]}`}
       rowHref={(x) => itemHref("agent-statement", x.payee.id)}

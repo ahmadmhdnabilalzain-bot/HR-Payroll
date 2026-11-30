@@ -209,12 +209,15 @@ export function DemoProvider(p: { source: DemoSource;
     (s0) => signedInAtLoad(loadStory(seedHistory({ ...s0 },
       p.source.at({}), reduce)), p.source));
   usePersistStory(state);
-  const { newHires, decided, reqSteps, reqMade, salaryHolds } = state;
+  const { newHires, decided, reqSteps, reqMade, salaryHolds,
+    resignations, resignMarks, resignChanges, newEndings } = state;
   const data = useMemo(() => withHolds(withMe(withSessionPeople(
-    p.source.at(state.ibans), { newHires, decided, reqSteps, reqMade }),
+    p.source.at(state.ibans), { newHires, decided, reqSteps, reqMade,
+      resignations, resignMarks, resignChanges, newEndings }),
   state.meId, state.role === "manager"), { salaryHolds }),
   [p.source, state.ibans, state.meId, state.role, newHires, decided,
-    reqSteps, reqMade, salaryHolds]);
+    reqSteps, reqMade, salaryHolds, resignations, resignMarks,
+    resignChanges, newEndings]);
   const latest = useRef({ state, data });
   latest.current = { state, data };
   /** Every action that matters also adds one entry to the audit trail

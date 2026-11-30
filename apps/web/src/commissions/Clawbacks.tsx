@@ -5,6 +5,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import { Money } from "../ui/Money";
 import { FilterList } from "../ui/templates";
+import { NotPayroll } from "./NotPayroll";
 import {
   LINE_WORD,
   statements,
@@ -43,6 +44,7 @@ export function Clawbacks() {
         "gives its commission back. The amount is netted against the " +
         "payee's later commission and any balance is carried forward. " +
         "It is never taken from a salary."}
+      meta={<NotPayroll />}
       back={{ label: "Agent and broker commission",
         href: "#/commissions/statements" }}
       rows={rows} rowKey={(x) => x.key} summary={[]}

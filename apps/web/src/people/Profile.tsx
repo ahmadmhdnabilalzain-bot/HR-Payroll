@@ -45,6 +45,7 @@ import {
 } from "./words";
 import p from "./page.module.css";
 import s from "./Profile.module.css";
+import { Onion } from "../ux/people/Onion";
 import { Avatar } from "../ui/Avatar";
 import { GradeChip, ReportsToLine } from "../ui/GradeChip";
 import { Kpis, PersonRequests, Reporting } from "./Reporting";
@@ -159,6 +160,7 @@ export function Profile(q: { id: string; view?: string | undefined }) {
       </nav>
       <div className={s.grid}>
         <div className={s.main}>
+          {all && <Onion person={x} />}
           {on() && <Notes person={x} />}
           {pay && on("pay") && <Pay person={x} />}
           {on("leave") && <Leave person={x} />}

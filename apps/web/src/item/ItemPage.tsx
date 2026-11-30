@@ -52,8 +52,8 @@ function Gone(p: { why: string }) {
 function Body(p: { type: ItemKind; id: string;
   time: ReturnType<typeof useTimeData> | null }) {
   const { data, state, dispatch } = useDemo();
-  const found = resolveItem({ d: data, s: state, time: p.time }, p.type,
-    p.id);
+  const c = { d: data, s: state, time: p.time, lang: useLocale().lang };
+  const found = resolveItem(c, p.type, p.id);
   const noteId = found.status === "ok" ? found.model.noteId : undefined;
   const unread = noteId !== undefined && !state.notesRead.includes(noteId);
   useEffect(() => {
@@ -143,16 +143,19 @@ function Owner({ m }: { m: ItemModel }) {
   const roles = data.signing.roleText;
   const owner = ownerOfItem(data, m);
   const me = personFor(data, state.role);
-  const stake = stakeOf(spec, state.role, owner, me);
+  const stake = m.ownerLabel === undefined
+    ? stakeOf(spec, state.role, owner, me)
+    : owner !== null && owner === me ? "acts" : "other";
+  const actor = m.ownerLabel ?? roles[spec.owner];
   const informed = spec.informed.map((r) => roles[r]).join(", ");
   const handling = state.role === "gm" && spec.owner === "hr"
     ? hrHandling(data, state) : null;
   return (
     <Block id="owner" title="Who owns it">
       <p>{stake === "acts" ? "This one is yours."
-        : stake === "informed" ? `${roles[spec.owner]} is handling this. ` +
+        : stake === "informed" ? `${actor} is handling this. ` +
           "You are kept informed; nothing is waiting on you."
-          : `${roles[spec.owner]} owns this.`}
+          : `${actor} owns this.`}
       {handling !== null && ` HR is handling: ${handling}.`}</p>
       <table className={s.table}>
         <caption className="visually-hidden">Responsibility for this item
@@ -160,7 +163,7 @@ function Owner({ m }: { m: ItemModel }) {
         <thead><tr><th scope="col">Role</th><th scope="col">Part</th>
           <th scope="col">Person</th></tr></thead>
         <tbody>
-          <tr><th scope="row">{roles[spec.owner]}</th><td>Acts on it</td>
+          <tr><th scope="row">{actor}</th><td>Acts on it</td>
             <td>{owner === null ? "" : `${nameOf(data, owner)}, ` +
               jobOf(data, owner)}</td></tr>
           {spec.informed.map((r) => (

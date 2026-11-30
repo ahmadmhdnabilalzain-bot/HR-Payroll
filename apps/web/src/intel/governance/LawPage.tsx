@@ -19,6 +19,7 @@ import { useGovDo } from "./actions";
 import { Block, GovPage, NotOpen, SceneNote, Strip, govHref } from "./bits";
 import { lastChecked, lawDrafts, type LawDraft } from "./model";
 import s from "./gov.module.css";
+import { SampleEmpty } from "../../ux/flow/SampleEmpty";
 
 /**
  * `#/intel/law`: the handbook law-change watch (spec 7). Official
@@ -49,7 +50,8 @@ export function LawPage() {
       <Sources may={canAct(v, "lawwatch")} />
       {canAct(v, "lawwatch") && <NewNote />}
       <Block id="law-drafts" title="Suggested changes">
-        {drafts.length === 0 ? <Empty compact title="No drafts yet"
+        {drafts.length === 0 ? <SampleEmpty kind="drafts" compact
+          title="No drafts yet"
           why="A suggested change shows here once a note is saved." /> : (
           <ul className={s.list}>
             {drafts.map((d) => <Draft key={d.seq} d={d} />)}

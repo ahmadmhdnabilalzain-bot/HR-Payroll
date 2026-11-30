@@ -22,6 +22,7 @@ import {
   useWho,
 } from "./model";
 import s from "./recon.module.css";
+import { useReconWords } from "./words";
 import { payrollBank } from "../tenant/say";
 
 const OTHER: ResolutionKind[] = ["bank-charge", "not-payroll"];
@@ -35,6 +36,7 @@ function Actions(p: { e: ReconException; period: ReconPeriod }) {
   const [fixing, setFixing] = useState(false);
   const issued = useFileIssued();
   const r = useRecon(period);
+  const words = useReconWords();
   const item = data.recon.expected(period).find((x) => x.id === e.itemId);
   const emp = item?.employeeId ?? null;
   const settle = (kind: ResolutionKind, extra?: () => void): void => {
@@ -88,10 +90,17 @@ function Actions(p: { e: ReconException; period: ReconPeriod }) {
             onClick={() => setFixing(true)}>{e.proposal.label}</button>
         )
       )}
+      {/* KEEP (owner call, LEDGER 24bf): "Re-issue in the next file"
+        * stays for a returned line, unless that line is handled
+        * elsewhere (a paid rectification, above). The note says so. */}
       {reissue && entered && (
         <button type="button" className={`${b.btn} ${b.primary}`}
           onClick={() => settle("reissue")}>Re-issue in the next file
         </button>
+      )}
+      {reissue && (
+        <p className={s.note} data-note="reissue-keep">
+          {words("reissue.keep")}</p>
       )}
       {!reissue && (
         <button type="button" className={`${b.btn} ${b.primary}`}

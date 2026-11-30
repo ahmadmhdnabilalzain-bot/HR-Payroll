@@ -9,6 +9,7 @@ import {
 } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { configuredWindow, windowDays } from "./source";
+import { useSay } from "./words";
 
 const KEY = "clawbackWindowDays";
 
@@ -24,6 +25,7 @@ export function CommissionSettings() {
   const { data, state, dispatch } = useDemo();
   const { lang } = useLocale();
   const toast = useToast();
+  const say = useSay();
   const days = windowDays(state);
   const mayEdit = !state.readOnly;
   const groups: SettingsGroup[] = [{ title: "Cancelled policies", items: [{
@@ -55,7 +57,7 @@ export function CommissionSettings() {
   return (
     <SettingsPage title="Commission settings"
       lede={"How agent and broker commission is worked out. HR and the " +
-        "General manager change it."}
+        "General manager change it. " + say("not.line")}
       groups={groups} log={log}
       {...(mayEdit ? { onSave } : {})} />
   );

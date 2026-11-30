@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
@@ -5,8 +6,11 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { DownloadPdf } from "../pdf";
 import { KeyValues, RecordTabs, type StatusTone } from "../ui/templates";
 import { Decide } from "./Decide";
+import { LeaverTab, NoticeTab, SettleTab, settlementHref } from "./Leaving";
+import { useLife } from "./life-words";
 import { resignationPdf } from "./pdf";
 import { statusText, stepText, visibleRows, type Row } from "./model";
+import b from "../ui/button.module.css";
 import s from "./resign.module.css";
 
 const TONE: Record<Row["progress"]["phase"], StatusTone> = {
@@ -19,8 +23,10 @@ const TONE: Record<Row["progress"]["phase"], StatusTone> = {
  * record serves a resignation an employee sent and an ending HR
  * recorded (which has no letter).
  */
-export function ResignRecord(p: { id: string }) {
+export function ResignRecord(p: { id: string; tab?: string }) {
   const { lang, t } = useLocale();
+  const W = useLife();
+  const [own, setOwn] = useState(p.tab ?? "");
   const { data, state } = useDemo();
   const r = visibleRows(data, state).find((x) => x.id === p.id);
   const back = { label: t("resign.listTitle"), href: hrefOf("resign") };
@@ -45,6 +51,7 @@ export function ResignRecord(p: { id: string }) {
     { word: verdictWord(m.verdict), name: nm(m.by) }) }))];
   return (
     <RecordTabs title={t("resign.recordTitle", { name: r.name })}
+      {...(own === "" ? {} : { tab: own })} onTab={setOwn}
       lede={`${r.jobText} · ${r.reference}`} back={back}
       status={{ word: statusText(data, r, t), tone: TONE[pr.phase] }}
       stats={[
@@ -59,6 +66,10 @@ export function ResignRecord(p: { id: string }) {
       actions={(
         <>
           <Decide row={r} />
+          {pr.phase === "accepted" && (
+            <a className={`${b.btn} ${b.secondary}`}
+              href={settlementHref(r)} onClick={() => setOwn("settlement")}>
+              {W.openSettlement}</a>)}
           {r.letter !== null && (
             <DownloadPdf doc={() => resignationPdf(data, r)}
               filename={`resignation-${r.reference}.pdf`} />
@@ -108,6 +119,13 @@ export function ResignRecord(p: { id: string }) {
               );
             })}
           </ol>
-        ) }]} />
+        ) },
+        { id: "notice", label: W.changeTitle, render: () =>
+          <NoticeTab row={r} /> },
+        ...(pr.phase !== "accepted" ? [] : [
+          { id: "leaving", label: W.tabLeaving, render: () =>
+            <LeaverTab row={r} /> },
+          { id: "settlement", label: W.tabSettlement, render: () =>
+            <SettleTab row={r} /> }])]} />
   );
 }

@@ -1,6 +1,7 @@
 import { hrefOf } from "../demo/route";
 import { formatDate } from "../i18n/format";
 import { useEngage } from "./useEngage";
+import { quietKudos } from "../ux/people/model";
 import { receivedBy, visibleKudos } from "./wall";
 import s from "./engage.module.css";
 
@@ -13,7 +14,8 @@ const SHOWN = 5;
  */
 export function RecognitionSection(p: { personId: string }) {
   const { view, s: state, say, lang, nameOf } = useEngage();
-  const mine = receivedBy(visibleKudos(view.kudos, state, false), p.personId);
+  const mine = receivedBy(quietKudos(state.uxPeople, view.today,
+    visibleKudos(view.kudos, state, false)), p.personId);
   return (
     <section className={s.section} aria-labelledby="eg-prof"
       data-profile-recognition="">

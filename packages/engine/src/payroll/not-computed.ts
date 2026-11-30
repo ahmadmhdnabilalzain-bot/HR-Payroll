@@ -29,8 +29,9 @@ export const NOT_COMPUTED: readonly string[] = deepFreeze([
   "3-month limit on sanction deductions (Executive Regulation Art" +
     " 29(2)): not checked",
   WPS_TEST_LINE,
-  "other paid leave (parental, mourning, companion Art 30(4)):" +
-    " treated as paid days",
+  "other paid leave (parental, mourning): treated as paid days;" +
+    " sick-child leave (Art 30(4)) is stepped 30 full, 30 unpaid, not" +
+    " checked to follow maternity leave",
   "GPSSA for government employers (Decree-Law 57/2023 Art 5(1)): the" +
     " private sector is assumed",
   "a mid-month salary change: one basic and one set of allowances per" +

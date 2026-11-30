@@ -6,6 +6,7 @@ import { personFor, visibleIds } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import type { T } from "../i18n/t";
 import { dueFor } from "./notice";
+import type { NoticeChange } from "./state";
 import {
   chainOf,
   endingChain,
@@ -38,6 +39,12 @@ export interface Row {
   /** Who sent or recorded it. */
   by: string;
   chain: Step[];
+  /** ISO, the day notice starts from (the day sent unless changed). */
+  noticeFrom: string;
+  /** The contract's notice days, before any agreed change. */
+  baseDays: number;
+  /** The latest agreed change to the notice, or null. */
+  change: NoticeChange | null;
   progress: Progress;
   /** The letter as sent; null for an ending HR recorded. */
   letter: string | null;
@@ -51,6 +58,18 @@ export function chainFor(d: DemoData, employeeId: string): Step[] {
     managerId: d.people.person(employeeId)?.approverId ?? p.managerId });
 }
 
+/** The latest agreed change on a target, or null. */
+export const changeOf = (s: Pick<DemoState, "resignChanges">,
+  target: string): NoticeChange | null =>
+  [...s.resignChanges].reverse().find((c) => c.target === target) ?? null;
+
+/** A row with the agreed change laid over its dates. */
+function withChange(r: Row, c: NoticeChange | null): Row {
+  return c === null ? r : { ...r, change: c, noticeFrom: c.noticeFrom,
+    lastDay: c.lastDay, noticeDays: daysBetween(c.noticeFrom, c.lastDay),
+    payBy: dueFor(c.lastDay) };
+}
+
 /** The rows, resignations first (newest first), then endings HR made. */
 export function rowsOf(d: DemoData, s: DemoState): Row[] {
   const who = (id: string) => d.people.person(id);
@@ -59,9 +78,10 @@ export function rowsOf(d: DemoData, s: DemoState): Row[] {
     name: who(r.employeeId)?.name.en ?? r.employeeId,
     jobText: who(r.employeeId)?.role.en ?? "", sentOn: r.sentOn,
     lastDay: r.lastDay, noticeDays: r.noticeDays, payBy: r.payBy,
-    reason: r.reason, by: r.by, chain: r.chain,
-    progress: progressOf(r.chain, s.resignMarks, r.id), letter: r.letter,
-    edited: r.edited }));
+    reason: r.reason, by: r.by, chain: r.chain, noticeFrom: r.sentOn,
+    baseDays: r.noticeDays,
+    change: null, progress: progressOf(r.chain, s.resignMarks, r.id),
+    letter: r.letter, edited: r.edited }));
   const gm = d.people.personas().gmId;
   const recorded: Row[] = s.newEndings.map((e) => {
     const chain = endingChain(e.checkerId || gm);
@@ -71,10 +91,13 @@ export function rowsOf(d: DemoData, s: DemoState): Row[] {
       jobText: who(e.employeeId)?.role.en ?? "", sentOn: e.submittedOn,
       lastDay: e.lastDay, noticeDays: daysBetween(e.submittedOn, e.lastDay),
       payBy: dueFor(e.lastDay), reason: e.reason, by: e.by, chain,
+      noticeFrom: e.submittedOn,
+      baseDays: daysBetween(e.submittedOn, e.lastDay), change: null,
       progress: progressOf(chain, s.resignMarks, e.id), letter: null,
       edited: false };
   });
-  return [...mine, ...recorded];
+  return [...mine, ...recorded].map((r) => withChange(r,
+    changeOf(s, r.id)));
 }
 
 export const rowHref = (r: Pick<Row, "id">): string =>

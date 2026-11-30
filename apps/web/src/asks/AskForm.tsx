@@ -16,9 +16,8 @@ import {
   maySeePay,
   templateById,
 } from "./model";
-import { DownloadPdf } from "../pdf";
-import { letterDocPdf } from "../pdf/letter";
-import { ChainSteps, LetterView, type LetterDoc } from "./parts";
+import { LetterPreview } from "../ux/flow/LetterPreview";
+import { ChainSteps, type LetterDoc } from "./parts";
 import s from "./asks.module.css";
 
 const LIST = hrefOf("me", "ask");
@@ -105,20 +104,17 @@ export function AskForm(p: { templateId: string }) {
               <p key={w} className={s.warn}>{w}</p>))}
           </section>
           <div className={s.actions}>
-            <button type="button" className={`${b.btn} ${b.primary}`}
-              disabled={chain.steps.length === 0} onClick={send}>
-              Send to {chain.steps[0]?.name ?? "HR"}</button>
+            {tpl.signing === "access" && (
+              <button type="button" className={`${b.btn} ${b.primary}`}
+                disabled={chain.steps.length === 0} onClick={send}>
+                Send to {chain.steps[0]?.name ?? "HR"}</button>)}
             <a className={`${b.btn} ${b.quiet}`} href={LIST}>Cancel</a>
           </div>
         </div>
         {tpl.signing !== "access" ? (
-          <section aria-label="Preview">
-            <LetterView doc={preview} />
-            <div className={s.actions}>
-              <DownloadPdf menu={false} label="Download preview PDF"
-                doc={() => letterDocPdf(data, state.role, preview)} />
-            </div>
-          </section>
+          <LetterPreview doc={preview} onSend={send}
+            canSend={chain.steps.length > 0}
+            sendLabel={`Send to ${chain.steps[0]?.name ?? "HR"}`} />
         ) : (
           <section aria-label="Summary" className={s.form}>
             <h2 className={s.sectionTitle}>What IT will set up</h2>

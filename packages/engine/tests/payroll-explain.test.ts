@@ -29,7 +29,8 @@ const TRACES: TraceLine[][] = [
     { date: "2026-06-11", minutes: 60, nightMinutes: 60 }] })),
   trace(fx({ sickDaysUsedBefore: 10, absences: [
     ...absent("sick", dates("2026-06", 1, 10)),
-    ...absent("maternity", dates("2026-06", 11, 15))] })),
+    ...absent("maternity", dates("2026-06", 11, 15)),
+    ...absent("companion", dates("2026-06", 16, 18))] })),
   trace(fx({ restDayWork: [
     { date: "2026-06-06", kind: "rest-day", compensation: "pay" },
     { date: "2026-06-07", kind: "holiday", compensation: "day-off" }],

@@ -1,6 +1,7 @@
 import { fils } from "@payroll/engine";
 import { useDemo } from "../demo/state";
 import { ReportPage } from "../ui/templates";
+import { NotPayroll } from "./NotPayroll";
 import type { Cell } from "../ui/templates";
 import { AGENT_MONTH_TEXT, AGENT_NOT_MODELLED, statements, windowDays }
   from "./source";
@@ -36,6 +37,7 @@ export function Report() {
         { label: "Premium collected", end: true },
         { label: "Commission", end: true },
         { label: "Given back", end: true }]}
+      meta={<NotPayroll />}
       rows={rows} total={["Total", sum(1), sum(2), sum(3)]}
       note={`Sample plan and sample figures. ${AGENT_NOT_MODELLED}`}
       csvName="agent-broker-commission-2026-10"
