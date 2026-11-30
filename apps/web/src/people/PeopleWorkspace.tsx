@@ -184,7 +184,7 @@ function Record(p: { id: string; tab: Tab; onTab(t: Tab): void;
     <>
       <PageHeader crumbs={[{ label: t("people.title"),
         href: hrefOf("people") }]} title={x.name[lang]}
-      state={needsWord(x.id, state, data, t)}
+      {...needsWord(x.id, state, data, t)}
       actions={<>
         <button type="button" className={`${b.btn} ${b.icon}`}
           aria-label={t("people.wsHistory")} onClick={p.onHistory}>
@@ -200,7 +200,7 @@ function Record(p: { id: string; tab: Tab; onTab(t: Tab): void;
         </div>
         <div><dt>{t("people.wsLeave")}</dt>
           <dd>{balance === null ? t("timeoff.notJoined")
-            : dayCountText(balance.availableDays, lang)}</dd></div>
+            : dayCountText(balance.availableDays, t, lang)}</dd></div>
         {slip !== null && slip !== undefined && (
           <div><dt>{t("people.wsNextPay")}</dt>
             <dd><Money value={slip.netFils} size="md" /></dd></div>
@@ -261,7 +261,8 @@ function Record(p: { id: string; tab: Tab; onTab(t: Tab): void;
 function needsWord(id: string, state: Parameters<typeof attentionIds>[1],
   data: Parameters<typeof attentionIds>[0],
   t: (k: "people.segAttentionShort") => string):
-  { word: string; tone: "warning" } | undefined {
+  { state?: { word: string; tone: "warning" } } {
   return attentionIds(data, state).has(id)
-    ? { word: t("people.segAttentionShort"), tone: "warning" } : undefined;
+    ? { state: { word: t("people.segAttentionShort"), tone: "warning" } }
+    : {};
 }

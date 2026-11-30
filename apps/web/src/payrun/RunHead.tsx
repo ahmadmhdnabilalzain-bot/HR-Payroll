@@ -2,7 +2,6 @@ import { useRunApproval } from "../demo/actions";
 import { runApprovalId } from "../demo/derive";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
-import { useRunDetail } from "../demo/useRunDetail";
 import { formatDayMonth, formatMonthName } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
@@ -29,7 +28,6 @@ export function RunHead(p: { step: StepId; go: Go }) {
   const { lang, t } = useLocale();
   const { data, state } = useDemo();
   const a = useRunApproval();
-  const d = useRunDetail();
   const steps = usePaySpine();
   const h = data.headline();
   const cal = data.payCalendar();
@@ -44,11 +42,10 @@ export function RunHead(p: { step: StepId; go: Go }) {
           : t("payrun.waitName", { name: data.employee(
             data.runPeople().checkerId).name[lang] }))
       : t("payrun.sub", { date: formatDayMonth(cal.payday, lang) });
-  void d;
   return (
     <div className={s.head}>
-      <PageHeader crumbs={[{ label: t("payrun.crumbPay"),
-        href: hrefOf("pay") }, { label: t("payrun.crumbRun"),
+      <PageHeader crumbs={[{ label: t("payrun.crumbPay") },
+        { label: t("payrun.crumbRun"),
         href: hrefOf("pay-run", "review") }]}
       title={t(TITLE[p.step], { month })}
       state={{ word, tone: a.blockedBy.length > 0 ? "warning" : "neutral" }}

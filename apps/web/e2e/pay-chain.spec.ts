@@ -61,6 +61,7 @@ test("prepare, check, sign off, issue, submit, result, close, then a bonus",
     await page.goto("/#/pay-run/approve");
     await page.getByRole("button", { name:
       /Demo: switch to Khalid Al Nuaimi/ }).click();
+    await page.getByLabel(/I reviewed the changes/).check();
     await page.getByRole("button", { name: "Sign off pay run" }).click();
     await page.getByRole("button", { name: "Sign off anyway" }).click();
     await expect(page.getByText("Sign-off recorded")).toBeVisible();
