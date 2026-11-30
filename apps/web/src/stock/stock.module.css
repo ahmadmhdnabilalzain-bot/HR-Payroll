@@ -298,6 +298,15 @@
   gap: var(--space-3);
 }
 
+.metaBox summary {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-size: var(--text-md);
+  font-weight: 600;
+  cursor: pointer;
+}
+
 /* ---- reservations (slice C): reuses .rows, .row, .seg, .status ------ */
 .status[data-state="held"] {
   border-style: solid;

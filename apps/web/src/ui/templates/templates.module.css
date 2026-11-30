@@ -1359,6 +1359,10 @@ a.row:focus-visible {
   letter-spacing: 0.2px;
 }
 
+.table td[data-nowrap] {
+  white-space: nowrap;
+}
+
 .table [data-end="true"] {
   text-align: end;
   white-space: nowrap;

@@ -18,9 +18,8 @@ export const EN_REO = {
   "reo.raisedNote": "{n} {unit} are already in an open request.",
   "reo.toast.purchase": "Purchase requisition raised",
   "reo.toast.stock": "Reorder request kept in Stock",
-  "reo.noPurchase": "The purchase module is not part of this copy, so a " +
-    "reorder request is kept in Stock. Goods are received with Stock in " +
-    "on Movements.",
+  "reo.noPurchase": "A reorder request is kept in Stock. Goods are " +
+    "received with Stock in on Movements.",
   "reo.viaPurchase": "A purchase requisition is raised in Purchase, and " +
     "the request is kept here too so this list shows it.",
   "reo.reqs": "Reorder requests", "reo.reqNone": "No reorder requests.",
@@ -54,9 +53,8 @@ export const EN_REO = {
     "line, and the units still to come drop. Nothing is stored for " +
     "that: it is worked out from the receipts.",
   "rcv.none": "No open purchase order lines.",
-  "rcv.absent": "Purchase orders are not part of this copy, so there is " +
-    "nothing to receive against here. Goods are received with Stock in " +
-    "on Movements.",
+  "rcv.absent": "Goods bought on a purchase order are received in " +
+    "Purchase. Other goods are received with Stock in on Movements.",
   "rcv.absentLink": "Go to Movements",
   "rcv.po": "Order", "rcv.supplier": "Supplier", "rcv.item": "Item",
   "rcv.remaining": "Still to come", "rcv.expected": "Expected",
@@ -101,9 +99,8 @@ export const AR_REO: Record<keyof typeof EN_REO, string> = {
   "reo.raisedNote": "{n} {unit} موجودة أصلاً في طلب مفتوح.",
   "reo.toast.purchase": "رُفع طلب الشراء",
   "reo.toast.stock": "حُفظ طلب إعادة الطلب في المخزون",
-  "reo.noPurchase": "وحدة المشتريات ليست جزءاً من هذه النسخة، لذلك يُحفظ " +
-    "طلب إعادة الطلب في المخزون. تُستلم البضاعة بإدخال المخزون في " +
-    "الحركات.",
+  "reo.noPurchase": "يُحفظ طلب إعادة الطلب في المخزون. تُستلم البضاعة " +
+    "بإدخال المخزون في الحركات.",
   "reo.viaPurchase": "يُرفع طلب الشراء في المشتريات، ويُحفظ الطلب هنا " +
     "أيضاً لتظهره هذه القائمة.",
   "reo.reqs": "طلبات إعادة الطلب", "reo.reqNone": "لا طلبات إعادة طلب.",
@@ -136,8 +133,8 @@ export const AR_REO: Record<keyof typeof EN_REO, string> = {
   "rcv.intro": "بنود أوامر الشراء المفتوحة. استلم البضاعة على بند " +
     "فتنقص الوحدات المتبقية. لا يُخزَّن شيء لذلك: تُحسب من الاستلامات.",
   "rcv.none": "لا بنود أوامر شراء مفتوحة.",
-  "rcv.absent": "أوامر الشراء ليست جزءاً من هذه النسخة، فلا شيء هنا " +
-    "للاستلام عليه. تُستلم البضاعة بإدخال المخزون في الحركات.",
+  "rcv.absent": "البضاعة المشتراة بأمر شراء تُستلم في المشتريات. أما " +
+    "غيرها فتُستلم بإدخال المخزون في الحركات.",
   "rcv.absentLink": "اذهب إلى الحركات",
   "rcv.po": "الأمر", "rcv.supplier": "المورّد", "rcv.item": "الصنف",
   "rcv.remaining": "المتبقي", "rcv.expected": "المتوقع",

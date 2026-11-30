@@ -183,7 +183,7 @@ export const EN_GR = {
   "inv.delete": "Delete",
   "inv.deleted": "Bill deleted.",
   "inv.handNote": "Handing over makes a draft bill in Payables, which " +
-    "signs it off, books it and pays it. Take it back there, not here.",
+    "signs it off, books it and pays it.",
   "inv.handAgain": "Payables declined the bill. Correct it here if " +
     "needed and hand it over again.",
   "inv.exAsk": "Why hand it over although it does not match?",
@@ -391,7 +391,7 @@ export const AR_GR: Record<keyof typeof EN_GR, string> = {
   "inv.delete": "احذف",
   "inv.deleted": "حُذفت الفاتورة.",
   "inv.handNote": "التسليم ينشئ مسودة فاتورة في الذمم الدائنة، التي " +
-    "توقّعها وتقيّدها وتدفعها. استرجعها هناك، لا هنا.",
+    "توقّعها وتقيّدها وتدفعها.",
   "inv.handAgain": "رفضت الذمم الدائنة الفاتورة. صحّحها هنا إن لزم " +
     "وسلّمها مرة أخرى.",
   "inv.exAsk": "لماذا تُسلّم رغم أنها غير مطابقة؟",

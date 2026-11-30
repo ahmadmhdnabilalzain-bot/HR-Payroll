@@ -5,7 +5,7 @@ import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { accountLabel } from "../payables/chart";
-import { Amt, crumb, headState, Page, Status, Tabs, trail } from
+import { Amt, headState, Page, Status, Tabs, trail } from
   "./Bits";
 import { DocSheet, Facts, SheetHead } from "./doc";
 import { LinesEditor, readLines, textOf, useListFilter, type LineText }
@@ -95,9 +95,9 @@ export function ReqForm(p: { pur: Pur; id: string }) {
   const editable = p.id === "" ? pur.can.raise : base !== undefined &&
     base.state === "draft" && base.by === pur.me;
   if (!editable) {
-    return <Page title={say("req.title")}>
+    return <Page title={say("req.title")}
+      crumbs={trail(pur, "req.title", ["requisitions"])}>
       <Tabs at="requisitions" say={say} />
-      {crumb(pur, "req.back", ["requisitions"])}
       <p className={s.note}>{say("req.gone")}</p></Page>;
   }
   const read = readLines(lines, say);
@@ -120,9 +120,9 @@ export function ReqForm(p: { pur: Pur; id: string }) {
       l.estUnitFils), 0) : null;
   return (
     <Page title={base === undefined ? say("req.newTitle")
-      : say("req.editTitle", { n: base.number })}>
+      : say("req.editTitle", { n: base.number })}
+      crumbs={trail(pur, "req.title", ["requisitions"])}>
       <Tabs at="requisitions" say={say} />
-      {crumb(pur, "req.back", ["requisitions"])}
       <p className={s.muted}>{say("req.formIntro")}</p>
       <form className={s.form} noValidate onSubmit={(e) => {
         e.preventDefault(); save(); }}>

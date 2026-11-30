@@ -161,14 +161,11 @@ export const EN_REP = {
   "ov.s3": "Quotes are asked for and compared; one is chosen with a " +
     "reason.",
   "ov.s4": "The order is signed off and sent to the supplier.",
-  "ov.s5": "Goods are received, in parts if need be. With the ledger's " +
-    "posting hook on, goods received and not yet billed are accrued; " +
-    "the demo's seeded receipts post nothing.",
+  "ov.s5": "Goods are received, in parts if need be.",
   "ov.s6": "The supplier's bill is matched against the order and the " +
     "receipts, then handed to Payables to book and pay.",
-  "ov.honest": "Purchase records and checks. It moves no money: " +
-    "Payables books and pays the bill, and every journal goes through " +
-    "the ledger's posting hook.",
+  "ov.honest": "Purchase records and checks. Payables books and pays " +
+    "the bill.",
   "work.reqTask": "Sign off a requisition: {number}",
   "work.reqTaskText": "{title}",
   "work.poTask": "Sign off a purchase order: {number}",
@@ -342,13 +339,11 @@ export const AR_REP: Record<keyof typeof EN_REP, string> = {
   "ov.s2": "يُوقَّع خطوة بخطوة حسب المبلغ؛ لا أحد يوقّع طلبه.",
   "ov.s3": "تُطلب العروض وتُقارن؛ ويُختار أحدها مع سبب.",
   "ov.s4": "يُوقَّع الأمر ويُرسل إلى المورّد.",
-  "ov.s5": "تُستلم البضائع، على دفعات إن لزم. حين يعمل خطاف الترحيل في " +
-    "الدفتر، تُستحق البضائع المستلمة التي لم تُفوتر بعد؛ أما إيصالات " +
-    "العرض المزروعة فلا تقيّد شيئًا.",
+  "ov.s5": "تُستلم البضائع، على دفعات إن لزم.",
   "ov.s6": "تُطابق فاتورة المورّد مع الأمر والإيصالات، ثم تُسلّم إلى " +
     "الدائنين لتسجيلها ودفعها.",
-  "ov.honest": "المشتريات تسجّل وتتحقق. لا تنقل أي مال: الدائنون " +
-    "يسجّلون الفاتورة ويدفعونها، وكل قيد يمرّ عبر خطاف الترحيل في الدفتر.",
+  "ov.honest": "المشتريات تسجّل وتتحقق. الدائنون يسجّلون الفاتورة " +
+    "ويدفعونها.",
   "work.reqTask": "وقّع على طلب شراء: {number}",
   "work.reqTaskText": "{title}",
   "work.poTask": "وقّع على أمر شراء: {number}",

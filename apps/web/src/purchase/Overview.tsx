@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import { Amt, Page, Tabs } from "./Bits";
+import { Tile, Tiles } from "../ui/Card";
 import { ctxOf } from "./report-ctx";
 import { overviewFigures, type OverviewFigures } from "./report-overview";
 import type { Pur } from "./usePur";
@@ -42,14 +43,11 @@ export function Overview(p: { pur: Pur }) {
       <Tabs at="" say={say} />
       <p className={s.muted}>{say("ov.intro")}</p>
       {empty && <p className={s.note}>{say("ov.empty")}</p>}
-      <ul className={s.tiles}>
+      <Tiles cols={3}>
         {tiles.map(([label, n, rest, note]) => (
-          <li key={label} className={s.tile}>
-            <a href={hrefOf("purchase", ...rest)}>{say(label)}</a>
-            <span className={s.tileNum}>{n}</span>
-            <span className={s.muted}>{say(note)}</span>
-          </li>))}
-      </ul>
+          <Tile key={label} label={say(label)} figure={n}
+            fact={say(note)} href={hrefOf("purchase", ...rest)} />))}
+      </Tiles>
       <h2 className={s.h2}>{say("ov.steps")}</h2>
       <ol className={s.checks}>
         {STEPS.map((k) => <li key={k}>{say(k)}</li>)}

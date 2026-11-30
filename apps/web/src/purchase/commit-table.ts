@@ -11,7 +11,8 @@ import type { WordKey } from "./words";
  * The commitments table as cells: the screen (ReportPage), the PDF and
  * the data download are all made from these, so they always agree.
  */
-export interface Column { label: string; end?: boolean; money?: boolean }
+export interface Column { label: string; end?: boolean; money?: boolean;
+  nowrap?: boolean }
 
 const m = (n: number): Cell => ({ fils: money(n) });
 
@@ -26,11 +27,13 @@ export const FIG_AT = 3;
 
 export function commitColumns(c: RepCtx): Column[] {
   return [
-    { label: c.say("rep.col.order") }, { label: c.say("rep.col.supplier") },
+    { label: c.say("rep.col.order"), nowrap: true },
+    { label: c.say("rep.col.supplier") },
     { label: c.say("rep.col.centre") },
     ...FIGURES.map((f) => ({ label: c.say(FIG_COL[f]), end: true,
       money: true })),
-    { label: c.say("rep.col.due") }, { label: c.say("rep.col.late") },
+    { label: c.say("rep.col.due"), nowrap: true },
+    { label: c.say("rep.col.late"), nowrap: true },
   ];
 }
 

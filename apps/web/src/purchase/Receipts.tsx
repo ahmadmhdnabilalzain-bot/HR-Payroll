@@ -4,7 +4,7 @@ import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
 import { useRowLink } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
-import { Amt, crumb, headState, Page, Status, Tabs, trail } from
+import { Amt, headState, Page, Status, Tabs, trail } from
   "./Bits";
 import { DocSheet, Facts } from "./doc";
 import { DataTable, type Column } from "../ui/DataTable";
@@ -140,8 +140,8 @@ export function ReceiptForm(p: { pur: Pur; orderId: string }) {
   }
   const head = say("gr.formHeading", { n: o.number });
   if (!pur.can.buy || !mayReceiveOn(pur.p, o, pur.pay)) {
-    return <Page title={head}><Tabs at="receipts" say={say} />
-      {crumb(pur, "gr.back", ["receipts"])}
+    return <Page title={head}
+      crumbs={trail(pur, "gr.title", ["receipts"])}><Tabs at="receipts" say={say} />
       <p className={s.note}>{say(pur.can.buy ? "gr.orderNotOpen"
         : "gr.cannotBuy")}</p>
       <p><a href={hrefOf("purchase", "orders", o.id)}>{say("gr.openOrder")}
@@ -173,9 +173,9 @@ export function ReceiptForm(p: { pur: Pur; orderId: string }) {
     navigate("purchase", "receipts", id);
   };
   return (
-    <Page title={head}>
+    <Page title={head}
+      crumbs={trail(pur, "gr.title", ["receipts"])}>
       <Tabs at="receipts" say={say} />
-      {crumb(pur, "gr.back", ["receipts"])}
       <p className={s.muted}>{say("gr.formIntro", { sup:
         pur.supplier(o.supplierId) })}</p>
       <div className={s.form}>
