@@ -86,6 +86,13 @@
   border-radius: var(--radius-control);
   background: var(--color-surface);
 }
+.tile a,
+.rows a,
+.muted a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
 .tile a {
   color: var(--color-text);
 }
@@ -245,10 +252,6 @@
   border: 1px solid var(--color-divider);
   border-radius: var(--radius-control);
   background: var(--color-surface);
-}
-.pick input {
-  inline-size: 20px;
-  block-size: 20px;
 }
 .where {
   display: grid;

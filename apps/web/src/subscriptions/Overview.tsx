@@ -17,11 +17,8 @@ export const churnText = (bp: number | null): string => bp === null ? "-"
 export function Overview(p: { subs: Subs }) {
   const { subs } = p;
   const { say, tiles, today, p: st } = subs;
-  const month = today.slice(0, 7);
-  const due = st.contracts.filter((c) => {
-    const n = c.state === "active" ? nextPeriod(c) : null;
-    return n !== null && n.from.slice(0, 7) <= month;
-  });
+  const due = st.contracts.filter((c) => c.state === "active" &&
+    pendingOf(c, today).length > 0);
   const renewing = st.contracts.filter((c) =>
     reminderOpen(c, today, remindDays(c)));
   const byTemplate = TEMPLATES.map((t) => {
@@ -69,8 +66,7 @@ export function Overview(p: { subs: Subs }) {
                 day: subs.day(nextPeriod(c)?.from ?? "") })}</span>
             </div>
             <div className={s.rowSide}><Amt n={pendingOf(c, today)
-              .reduce((a, x) => a + x.total, 0) || (nextPeriod(c)?.net
-              ?? 0)} /></div>
+              .reduce((a, x) => a + x.total, 0)} /></div>
           </li>))}
       </ul>
       {due.length > 0 && <p><a href={hrefOf("subscriptions", "billing")}>

@@ -4,7 +4,7 @@ import { docNo } from "./model";
 import { TEMPLATE_PLANS } from "./templates";
 
 /**
- * Opening history for the demo: eleven fictional contracts, with the
+ * Opening history for the demo: seventeen fictional contracts, with the
  * cycles already billed before the demo's window. Nothing here has a
  * Sales invoice behind it, so nothing posts to the books and no headline
  * figure of the default story moves. The two contracts with a cycle due
