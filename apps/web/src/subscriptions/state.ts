@@ -143,7 +143,12 @@ function resume(c: Contract, date: string): Contract {
   // served and not billed are still billed.
   const shift = Math.max(0, daysBetween(open.from, date));
   const orig = periodStart(c.anchor, c.cycle, c.k);
-  return { ...c, state: "active", cur: null, k: 0,
+  // Paid days still ahead at the pause stay a billed remnant, so a plan
+  // change right after resuming is still pro rated on them.
+  const left = daysBetween(open.from, orig);
+  const cur = left > 0 && c.cur !== null ? { from: date,
+    to: addDays(date, left), price: c.cur.price } : null;
+  return { ...c, state: "active", cur, k: 0,
     anchor: addDays(orig, shift), endDate: addDays(c.endDate, shift),
     pauses: [...c.pauses.slice(0, -1), { ...open, to: date }] };
 }
@@ -182,7 +187,8 @@ function change(p: SubsState, a: Extract<SubsAction,
   const moved = patch(p, c.id, (x) => ({ ...x, planId: to.id,
     planName: to.name, planNameAr: to.nameAr, taxCode: to.taxCode,
     templateId: to.templateId, cycle: to.cycle, price: to.price,
-    anchor: reanchor ? nextStart : x.anchor, k: reanchor ? 0 : x.k,
+    anchor: reanchor ? (daysBetween(nextStart, a.date) > 0 ? a.date
+      : nextStart) : x.anchor, k: reanchor ? 0 : x.k,
     credit: x.credit + ch.carried,
     cur: x.cur === null ? null : { ...x.cur, price: scaled },
     changes: [...x.changes, ch] }));

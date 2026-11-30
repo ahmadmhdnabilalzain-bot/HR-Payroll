@@ -4,7 +4,7 @@ import { docNo } from "./model";
 import { TEMPLATE_PLANS } from "./templates";
 
 /**
- * Opening history for the demo: six fictional contracts, with the
+ * Opening history for the demo: eleven fictional contracts, with the
  * cycles already billed before the demo's window. Nothing here has a
  * Sales invoice behind it, so nothing posts to the books and no headline
  * figure of the default story moves. The two contracts with a cycle due
@@ -37,6 +37,18 @@ const ROWS: readonly Row[] = [
   { planKey: "tpl-software-team-m", name: "Oasis Pharmacy",
     start: "2026-06-01", term: 12, billed: 4, state: "paused",
     from: "2026-10-10" },
+  { planKey: "tpl-insurance-renewal-medical-q",
+    name: "Marina Bay Dental Clinic", start: "2026-02-01", term: 12,
+    billed: 3 },
+  { planKey: "tpl-facilities-maint-m", name: "Al Wasl Properties",
+    start: "2026-04-01", term: 12, billed: 7 },
+  { planKey: "tpl-gym-gold-a", name: "Jumeirah Fit Studio",
+    start: "2025-11-25", term: 12, billed: 1 },
+  { planKey: "tpl-software-enterprise-a", name: "Nakheel Courier Co",
+    start: "2025-09-01", term: 36, billed: 2 },
+  { planKey: "tpl-software-team-m", name: "Sahara Print House",
+    start: "2025-08-01", term: 12, billed: 11, state: "cancelled",
+    from: "2026-06-20", note: "Switched provider" },
 ];
 
 const BY = "system";
