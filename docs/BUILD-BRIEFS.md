@@ -576,3 +576,14 @@ webhook); PLT-015 container deploy kit with backups and a restore test
 build-platform (task 10) by using the messaging-channel interface it
 defines: if it is not merged yet, define your channel against the same
 interface name and note it.
+
+
+## RULING 24dm OVERRIDES (read before tasks 16 to 24)
+This repo is the MASTER: every module is built and ON; no packs, editions or
+module switches; no 'default OFF' for tasks 16 to 24 (company policy
+settings of earlier tasks stay). New pages and nav areas; seeds post nothing
+to the default story; headline figures and goldens stay (wording-only golden
+changes with figure proof). Task 18 is now the REMOVAL KIT: scripts/
+remove-module.mjs, the proof on a temporary copy per group, the import
+boundary test, the wiring map and docs/ops/new-client-fork.md. See LEDGER
+24dm and docs/specs/2026-11-30-commercial-modules-contract.md section 6.
