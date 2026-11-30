@@ -14,8 +14,9 @@ import { currentOf, pageProblem, type PageDraft, type PageVersion }
 import { useSay, type WordKey } from "./words";
 import s from "./intranet.module.css";
 
-const PROBLEM: Record<string, WordKey> = { title: "problemTitle",
-  body: "problemBody", menu: "problemMenu", audience: "problemAudience" };
+const PROBLEM: Record<string, WordKey> = Object.fromEntries([
+  ["title", "problemTitle"], ["body", "problemBody"],
+  ["menu", "problemMenu"], ["audience", "problemAudience"]]);
 
 const KIND: Record<PageVersion["kind"], WordKey> = { created: "vCreated",
   edited: "vEdited", restored: "vRestored" };
