@@ -396,7 +396,7 @@ export function ExplainPanel(p: { explanation: Explanation;
           </div>
         </div>
         <div className={s.body} tabIndex={0} role="region"
-          aria-labelledby={`${id}-t`}
+          aria-labelledby={`${id}-t ${id}-w`}
           style={{ "--after-steps": `${plan.after}ms` } as object}>
           <p className={s.summary}>{e.summary}</p>
           <section aria-labelledby={`${id}-w`} className={s.section}>
