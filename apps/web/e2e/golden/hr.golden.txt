@@ -2134,6 +2134,7 @@ Read from the official English text of the Decree-Law. Verify with a lawyer befo
 Record leave
 Reports
 Requests
+Return from leave
 Saeed Al Mazrouei
 Sara Haddad
 Save a new version
@@ -2559,6 +2560,256 @@ Workforce intelligence
 [aria-label] Sections
 [aria-label] العربية - Switch to Arabic (right to left)
 [placeholder] Search
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/attpay
+, HR manager
+29
+3
+7
+A short day: early leaving, hours below the standard
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Attendance in pay
+Deduct the minutes short
+Deductions
+End of service
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expense accounts
+Extra hours: time above the standard day
+FK
+Fatima Al Ketbi
+Flag only
+Fold the rail
+Grace a day, in minutes
+HR sees the day flagged and the person can explain it. No pay figure reads it. This is the default.
+Hide amounts
+Home
+Inbox
+Minutes short a day that cost nothing. A company setting.
+MubinFlow demo: fictional data
+No day below or above the standard in the counted days.
+No version saved yet: both are flags only.
+Operations
+Pay
+Pay as overtime
+Pay calendar
+Pay elements
+Pay exclusions
+Pay groups
+Pay intelligence settings
+Pay settings
+People
+Priced at the basic hourly rate and taken in the run. The payroll engine applies the Article 25 deduction limits; what is above them waits for a later month.
+Reports
+Rule change preview
+Salary file settings
+Save policy
+Search people and actions
+Setup
+Short and long days in the October 2026 run
+Shown on the attendance pages. No pay figure reads it. This is the default.
+Signed in as
+Skip to the page
+This run counts attendance from 1 Oct to 31 Oct. No cut-off day: the run month's calendar days. Pay settings
+Time not already paid as signed-off overtime is priced by the payroll engine's overtime rule.
+What a short day and extra hours do to pay. Both are flags only until this company's policy says otherwise.
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/bulkexit
+, HR manager
+29
+3
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Batches booked
+Bulk final settlements
+Check the file
+Columns, in a header row: employee_id, last_day (year-month-day), reason (resignation, notice, duty-breach, probation, closure, insolvency), unpaid_leave_days (whole days) and unused_leave_days (up to two decimals).
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fill a sample file
+Fold the rail
+Hide amounts
+Home
+Inbox
+MubinFlow demo: fictional data
+No batch has been booked yet.
+Operations
+Or choose a CSV file
+Paste or choose a file of people leaving. Each row is worked out by the same rules as one person's settlement: gratuity and unused leave pay. Unpaid leave days come off the service before the gratuity, as the rule pack says. Notice pay, the route's own lines, deductions and other dues are not worked out here; HR adds them on each person's settlement document. Booking records the settlements as a batch. It pays nothing and it is not a payroll.
+Pay
+People
+Reports
+Resettlement runs
+SWIFT bank records
+Salary history import
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+The file, pasted
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/bulkexit/resettle
+, HR manager
+15 October 2026
+191,702.27
+29
+3
+7
+AED
+AED 191,702.27
+All pages
+Amount paid, AED
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Bulk final settlements
+Choose a leaver
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fold the rail
+For people who left without full pay. The balance due is the settlement less what was recorded as paid. A resettlement run pays those balances on its own: it is not a payroll, it never changes the month's pay run or its totals, and the General Manager signs it off. Nothing here moves money.
+Hide amounts
+Home
+Inbox
+James Whitfield
+Leaver
+Left without full pay
+MubinFlow demo: fictional data
+No payment at exit has been recorded yet.
+No resettlement run has been made.
+Nobody has a balance due. A leaver appears here once a payment at exit is recorded that is less than the settlement.
+Not a payroll
+Nothing recorded as paid yet
+Operations
+Pay
+Payments recorded at exit
+People
+Record a payment made at exit
+Record the payment
+Reference
+Reports
+Resettlement runs
+Runs
+SWIFT bank records
+Salary history import
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+These leavers have a settlement and no payment on record. Record what was paid at exit first; a settlement not paid at all is paid from its own page or batch.
+What a leaver was actually paid when they left, with the payment reference your bank gave.
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
 [title] All pages
 [title] All pages in Operations
 [title] All pages in Pay
@@ -3033,6 +3284,7 @@ How to share it
 In proportion to basic pay
 Inbox
 Leave advances
+Loan requests
 MubinFlow demo: fictional data
 Name of the draft
 No drafts yet. Save one above.
@@ -3117,6 +3369,7 @@ I need a salary certificate
 Inbox
 Leave advance
 Leave or letter?
+Loan request
 MubinFlow demo: fictional data
 Operations
 Paste a request
@@ -3319,6 +3572,7 @@ Record leave
 Release outgoing payments before cut-off 27 October 2026 Before they go Jose Reyes Same role and department, in all through the span, 3 open tasks. ProposedDecline
 Reports
 Requests
+Return from leave
 Search people and actions
 Setup
 Signed in as
@@ -3417,6 +3671,7 @@ Read from: booked leave and leave waiting for a decision, who reports to whom, a
 Record leave
 Reports
 Requests
+Return from leave
 Search people and actions
 Setup
 Signed in as
@@ -3834,6 +4089,7 @@ Home
 Inbox
 Leave advance
 Leave or letter?
+Loan request
 MubinFlow demo: fictional data
 Operations
 Paste a request
@@ -4106,6 +4362,7 @@ Home
 Inbox
 Leave advance
 Leave or letter?
+Loan request
 MubinFlow demo: fictional data
 Operations
 Paste a request
@@ -4948,6 +5205,7 @@ Home
 Inbox
 Leave advance
 Leave or letter?
+Loan request
 MubinFlow demo: fictional data
 No settlement document has been issued for you.
 Operations
@@ -5731,6 +5989,244 @@ Who exported what, when, with the file's hash, record count and totals. It is on
 [title] Search people and actions
 العربية
 ⌘K
+## #/gratacc
++
++AED 1,501.64
++AED 1,915.89
++AED 2,145.21
++AED 2,681.51
++AED 2,792.47
++AED 297.74
++AED 4,799.32
++AED 591.78
++AED 721.24
++AED 789.66
++AED 815.55
++AED 880.27
++AED 906.16
+, HR manager
+0.00
+1 October 2026
+1 October 2026 to 27 October 2026
+1,501.64
+1,793,441.10
+1,915.89
+1,944,767.73
+10,762.74
+107,583.90
+108,305.14
+11,060.48
+151,326.63
+172,756.85
+2,145.21
+2,681.51
+2,792.47
+26,641.23
+27 October 2026
+27,456.78
+29
+297.74
+3
+30,679.66
+31 people
+31,469.32
+357,256.16
+359,401.37
+4,799.32
+401,083.90
+403,765.41
+43,752.88
+44,633.15
+443,950.34
+446,742.81
+58,334.25
+58,926.03
+591.78
+65,849.86
+65,873.97
+66,465.75
+67,765.75
+7
+721.24
+74,926.37
+75,832.53
+789.66
+815.55
+85,315.62
+86,817.26
+880.27
+906.16
+AED
+AED 0.00
+AED 1,793,441.10
+AED 1,944,767.73
+AED 10,762.74
+AED 107,583.90
+AED 108,305.14
+AED 11,060.48
+AED 172,756.85
+AED 26,641.23
+AED 27,456.78
+AED 30,679.66
+AED 31,469.32
+AED 357,256.16
+AED 359,401.37
+AED 4,799.32
+AED 401,083.90
+AED 403,765.41
+AED 43,752.88
+AED 44,633.15
+AED 443,950.34
+AED 446,742.81
+AED 58,334.25
+AED 58,926.03
+AED 65,849.86
+AED 65,873.97
+AED 66,465.75
+AED 67,765.75
+AED 74,926.37
+AED 75,832.53
+AED 85,315.62
+AED 86,817.26
+Accrual method
+Accrue from joining
+Aisha Al Marri Corporate banking
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Arjun Menon Operations
+Ask, search or run a command
+At the end (27 October 2026)
+At the start (30 September 2026):
+Ayesha Siddiqui Retail and branches
+Bank reconciliation statement
+Branch reports
+Computed entitlement: the labour-law formula run on the last basic wage, as if the person left on the day. Not a statement of what the law requires of the company.
+Copy link
+Cost by department
+Download
+Download PDF
+Emily Carter Information technology
+Employer cost
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fatima Al Ketbi Human resources
+Fictional demo data. Rules as we read them.
+Figures with a dotted line open how they are worked out.
+File register
+Fold the rail
+From
+Grace Wanjiru Human resources
+Gratuity by date
+Gratuity liability by date or range
+Hamdan Al Dhaheri Retail and branches
+Hessa Al Mheiri Compliance
+Hide amounts
+Home
+How this is worked out: Gratuity at the end of the range
+How this is worked out: Gratuity liability, all people
+Inbox
+James Whitfield Corporate banking
+Jose Reyes Operations
+Juma Al Zaabi Finance
+Karim Saade Finance
+Kavya Iyer Retail and branches
+Khalid Al Nuaimi Executive office
+Latifa Al Hammadi Corporate banking
+Left
+Lina Khoury Credit and risk
+Loans report
+Majid Al Ketbi Credit and risk
+Maria Santos Retail and branches
+Mariam Al Suwaidi Retail and branches
+Moza Al Kaabi Retail and branches
+MubinFlow demo: fictional data
+Nimal Perera Operations
+Noora Al Shamsi Retail and branches
+Not applicable: UAE national
+Off. The signed-off pay run posts no gratuity accrual: the ledger and its totals stay as they are.
+Omar Farouk Corporate banking
+One date: set both to the same day.
+Operations
+Overtime cost
+Pay
+Pay elements report
+Payroll summary
+Payroll trend
+People
+Person Department At the start (30 September 2026) At the end (27 October 2026) Change Note
+Post the gratuity accrual after each signed-off run
+Posting to the ledger
+Print
+Priya Nair Credit and risk
+Rafiq Hossain Operations
+Rashid Al Falasi Corporate banking
+Reports
+Saeed Al Mazrouei Retail and branches
+Sara Haddad Executive office
+Search people and actions
+Setup
+Shamma Al Zaabi Operations
+Signed in as
+Skip to the page
+Statutory entitlement
+The General manager changes this setting.
+The engine's figure as if each person left on the day. Under one year it is nothing.
+The pay run is not signed off yet: nothing to post.
+This month's accrual (October 2026)
+To
+Total –
+Under one year: nothing yet
+Variance
+Vikram Rao Information technology
+Youssef Adel Compliance
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Date or range
+[aria-label] Display and language
+[aria-label] Download as
+[aria-label] From: 1 October 2026
+[aria-label] Gratuity liability by date or range
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] To: 27 October 2026
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+· Change over the range:
+العربية
+–
+−
+−AED 151,326.63
+−AED 172,756.85
+⌘K
 ## #/hirepol
 , HR manager
 29
@@ -5974,6 +6470,7 @@ All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Attendance and absence numbers
+Attendance in pay
 Break
 Change these on the Absences page
 Count an unjustified absence as unpaid
@@ -8670,6 +9167,7 @@ Khaleej Packaging INV-2026-4120
 Khaleej Packaging INV-2026-4142
 Latifa Al Hammadi
 Leave advances
+Loan requests
 Marina Foods INV-2026-4102
 Marina Foods INV-2026-4131
 MubinFlow demo: fictional data
@@ -8807,6 +9305,7 @@ Khalid Al Nuaimi
 Latifa Al Hammadi
 Leave advances
 Lina Khoury
+Loan requests
 Locked: not offered
 Majid Al Ketbi
 Maria Santos
@@ -8935,6 +9434,7 @@ Hide amounts
 Home
 Inbox
 Leave advances
+Loan requests
 London:
 London: Hessa Al Mheiri
 MubinFlow demo: fictional data
@@ -9288,6 +9788,7 @@ Allow earmark proposals on the liability ticker
 Applies
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Attendance in pay
 Banks are excluded under Ministerial Resolution 340 of 2026, Art 4(10) (read in the English and the Arabic text). Whether an insurer is covered was not found, so an insurer starts at "not confirmed" and is treated as in scope until a person records the evidence.
 Changes
 Commission hold-back
@@ -12227,6 +12728,7 @@ Leave advance
 Leave or letter?
 Leave salary advance: this company's limits
 Leave salary in advance
+Loan request
 Most months to recover it over
 Most to ask for, AED (0 for no limit)
 Most to ask for, percent of one month's basic
@@ -12842,6 +13344,7 @@ A claim whose category has no entry posts to the account below with VAT Not deci
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Attendance in pay
 Categories claims use that have no entry
 Category Account VAT code Receipt Route Source State Change
 Change
@@ -12942,6 +13445,96 @@ Which ledger account each kind of expense claim posts to. These are starting cho
 [aria-label] Changes so far
 [aria-label] Display and language
 [aria-label] Expense accounts
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/loanask
+, HR manager
+0.00
+29
+3
+7
+A person repaying a loan or an advance waits until it is repaid
+AED
+AED 0.00
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask for a loan
+Ask for a staff loan. The most you may ask for comes from this company's policy: a share of the end-of-service gratuity you have accrued, a fixed most, or both. The chain this company sets signs it off; the pay run takes it back in instalments.
+Ask, search or run a command
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Every request
+FK
+Fatima Al Ketbi
+Find a screen
+Fixed most, AED (0 is off)
+Fold the rail
+HR, then Finance, then the General Manager
+HR, then the General Manager
+Hide amounts
+Home
+Inbox
+Leave advance
+Leave or letter?
+Loan request
+Loan requests
+Loans and advances
+Most months to repay
+MubinFlow demo: fictional data
+No loan has been asked for from the portal yet.
+Operations
+Paste a request
+Pay
+People
+Policy answers
+Raise a concern
+Reports
+Request something
+Resignation
+Search people and actions
+Set by the General Manager. Status: company policy, not a legal figure. A request already sent keeps what it was sent under.
+Setup
+Share of the accrued gratuity, percent (0 is off)
+Signed in as
+Skip to the page
+The General Manager changes these limits.
+This company's loan limits
+Who signs it off
+Your settlement document
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
 [aria-label] Hide amounts
 [aria-label] In this group
 [aria-label] Loading
@@ -13707,6 +14300,7 @@ Reports to
 Request time off
 Requests
 Rest
+Return from leave
 Saeed Al Mazrouei
 Sara Haddad
 Search people and actions
@@ -14431,6 +15025,7 @@ Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 File register
 Fold the rail
+Gratuity by date
 Gross pay
 Hide amounts
 Home
@@ -14566,6 +15161,7 @@ Fictional demo data. Rules as we read them.
 File register
 Finance
 Fold the rail
+Gratuity by date
 Hide amounts
 Home
 How this is worked out: Department cost
@@ -14659,6 +15255,7 @@ Fictional demo data. Rules as we read them.
 File Month People Total Held out Dated Status
 File register
 Fold the rail
+Gratuity by date
 Hide amounts
 Home
 Inbox
@@ -15059,6 +15656,7 @@ Hide amounts
 Joined in the last year
 Kavya Iyer, joined 5 Oct 2026
 Leave advances
+Loan requests
 MubinFlow demo: fictional data
 No record
 None entered
@@ -15321,6 +15919,7 @@ Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 File register
 Fold the rail
+Gratuity by date
 Hide amounts
 Home
 How this is worked out: Balance still owed
@@ -18555,6 +19154,198 @@ What-if
 [title] Search people and actions
 العربية
 ⌘K
+## #/payelements
+, HR manager
+1,500.00
+2,400.00
+23,550.00
+29
+3
+7
+75.00
+AED
+AED 1,500.00
+AED 2,400.00
+AED 23,550.00
+AED 75.00
+Active
+Air-ticket allowance. Ticket value every two years, spread over the months
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Basic from gross. Split Basic salary 60.00%, Housing 25.00%, Transport 15.00%
+Contributions by days worked
+Days-worked contributions
+Default setting, never changed.
+Earnings that are not the same every month: paid every quarter, half year, year or two years; paid per unit; basic worked out from an agreed gross; and an air-ticket allowance. Each amount and split is the company's own setting, not a rule of law.
+Emily Carter
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fold the rail
+Hide amounts
+Home
+Inbox
+MubinFlow demo: fictional data
+New pay element
+Nimal Perera
+Off: the next run does not read them, and no figure changes.
+Omar Farouk
+Operations
+PE-0001: Quarterly performance pay
+PE-0002: Site visits
+PE-0003: Air ticket allowance
+PE-0004: Basic from agreed gross
+Paid per unit. 6 visit in the next run, at a rate per unit
+Pay
+People
+Priya Nair
+Recurring and unit pay
+Recurring earning. Paid every quarter from August 2026
+Recurring pay
+Reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+The next pay run
+The switch is off, so nothing here reaches the next run.
+Turn on
+Use these elements in the next pay run
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Use these elements in the next pay run
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/payelements/contributions
+, HR manager
+20,000.00
+29
+3
+3,000.00
+7
+70,000.00
+A GCC national
+AED
+AED 20,000.00
+AED 3,000.00
+AED 70,000.00
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Back to recurring and unit pay
+Contribution salary base: Not computed unsourced No source in the rule packs
+Contributions by days worked
+Days-worked contributions
+Decree-Law 57 of 2023
+Default setting, never changed.
+Employee and employer pension contribution lines for a month worked only in part. Each value is read from the rule packs with its source and status. A value with no source leaves its line Not computed, with the reason; no figure is guessed, and nothing here says an authority accepts a figure.
+Employee rate: 11.00% official Federal Decree-Law 57 of 2023, Article 4(1)
+Employer rate: 15.00% official Federal Decree-Law 57 of 2023, Article 4(1)
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fold the rail
+Government support below this salary:
+Government support rate: 2.50% official Federal Decree-Law 57 of 2023, Article 4(1)
+Hide amounts
+Highest contribution salary:
+Home
+Inbox
+Law 7 of 1999
+Lowest contribution salary:
+MubinFlow demo: fictional data
+Off: the lines are not shown. The rules below are.
+Operations
+Partial month method: full-month official Federal Decree-Law 57 of 2023, Article 11(3)-(4)
+Pay
+People
+Read under
+Recurring pay
+Reports
+Rounding: HALF_UP convention engine convention, not law
+Search people and actions
+Setup
+Show the contribution lines
+Signed in as
+Skip to the page
+The person's pension law is not on the demo record, so you choose which law the lines are read under.
+The values the lines read
+Turn on
+Value Status Source
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Show the contribution lines
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+official Federal Decree-Law 57 of 2023, Article 4(1)
+official Federal Decree-Law 57 of 2023, Article 5(2)
+العربية
+⌘K
 ## #/pay-run/more/sandbox
 , HR manager
 Add transport top-up for everyone
@@ -18575,6 +19366,7 @@ Fatima Al Ketbi
 Fines
 Hide amounts
 Leave advances
+Loan requests
 MubinFlow demo: fictional data
 None saved yet. Try a change, then choose Save as draft plan.
 Overtime uplift: day 30%, night 60%
@@ -19030,6 +19822,7 @@ Fines
 Hide amounts
 July 2026
 Leave advances
+Loan requests
 Mistakes in months already paid. Each month is worked out again with the record put right; the difference is paid in the November 2026 run.
 Month
 MubinFlow demo: fictional data
@@ -19114,6 +19907,7 @@ Hide amounts
 In pay
 In the October 2026 run
 Leave advances
+Loan requests
 MubinFlow demo: fictional data
 New basic
 None
@@ -19196,6 +19990,7 @@ Grade
 Hide amounts
 In this list
 Leave advances
+Loan requests
 MubinFlow demo: fictional data
 Pay before joining
 Pay-structure sandbox
@@ -19279,6 +20074,7 @@ Hide amounts
 JR
 Jose Reyes
 Leave advances
+Loan requests
 MubinFlow demo: fictional data
 Offence
 Parking, company car
@@ -19360,6 +20156,7 @@ June 2026
 Leave advances
 Loan repayment LN-1880
 Loan repayment LN-2041
+Loan requests
 Month
 MubinFlow demo: fictional data
 October 2026
@@ -19565,6 +20362,7 @@ And 2 more
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Arjun Menon
 Ask, search or run a command
+Attendance in pay
 Ayesha Siddiqui
 Back to Home
 Branches, monthly
@@ -19631,6 +20429,7 @@ Who is paid together. Both groups are paid in the same monthly run; the payday i
 , HR manager
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Attendance in pay
 Back pay on basic salary
 Back to Home
 Basic salary
@@ -20102,6 +20901,7 @@ Khalid Al Nuaimi
 Latifa Al Hammadi
 Leave advances
 Lina Khoury
+Loan requests
 Majid Al Ketbi
 Maria Santos
 Mariam Al Suwaidi
@@ -20192,6 +20992,7 @@ Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 File register
 Fold the rail
+Gratuity by date
 Gross pay, October
 Hide amounts
 Home
@@ -21267,6 +22068,181 @@ What-if
 [title] Search people and actions
 العربية
 ⌘K
+## #/payhist
+, HR manager
+29
+3
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Bank records and SWIFT codes
+Bring in past salary revisions from a file: from a date, a person's monthly basic was an amount. This is history only. It never changes today's pay or the pay run. A revision that has not happened yet goes through Pay > Revisions and its sign-off. Pay from before a person joined belongs under Pay before joining.
+Bulk final settlements
+Check the file
+Columns, in a header row: employee_id, effective_date (year-month-day), basic_monthly (dirhams, a point for fils) and, if you have it, reason.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Files stored
+Fill a sample file
+Fold the rail
+Hide amounts
+Home
+Inbox
+MubinFlow demo: fictional data
+No salary history has been imported yet.
+Operations
+Or choose a CSV file
+Pay
+Pay before joining
+People
+Reports
+Resettlement runs
+SWIFT bank records
+Salary history import
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+The file, pasted
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/payhist/banks
+, HR manager
+29
+3
+31 people: 0 with a SWIFT code, 31 without, 0 to look at.
+7
+Aisha Al Marri •••• 0013 Not set Not set
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Arjun Menon •••• 0016 Not set Not set
+Ask, search or run a command
+Ayesha Siddiqui •••• 0007 Not set Not set
+Bank records and SWIFT codes
+Bulk final settlements
+Each person's account, shown by its last four digits, and the SWIFT code of their bank. A SWIFT code is checked for its form: 8 or 11 letters and digits, the country matching the account's. The form being right does not mean the code exists; only your bank can say that. The code is not used in any pay file.
+Emily Carter •••• 0031 Not set Not set
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fatima Al Ketbi •••• 0028 Not set Not set
+Fold the rail
+Grace Wanjiru •••• 0029 Not set Not set
+Hamdan Al Dhaheri •••• 0004 Not set Not set
+Hessa Al Mheiri •••• 0024 Not set Not set
+Hide amounts
+Home
+Inbox
+James Whitfield •••• 0014 Not set Not set
+Jose Reyes •••• 0017 Not set Not set
+Juma Al Zaabi •••• 0072 Not set Not set
+Karim Saade •••• 0026 Not set Not set
+Kavya Iyer •••• 0009 Not set Not set
+Khalid Al Nuaimi •••• 0001 Not set Not set
+Latifa Al Hammadi •••• 0015 Not set Not set
+Lina Khoury •••• 0021 Not set Not set
+Majid Al Ketbi •••• 0022 Not set Not set
+Maria Santos •••• 0005 Not set Not set
+Mariam Al Suwaidi •••• 0003 Not set Not set
+Moza Al Kaabi •••• 0010 Not set Not set
+MubinFlow demo: fictional data
+Nimal Perera •••• 0020 Not set Not set
+Noora Al Shamsi •••• 0006 Not set Not set
+Omar Farouk •••• 0012 Not set Not set
+Operations
+Pay
+People
+Person Account SWIFT code Check
+Priya Nair No account on record Not set Not set
+Rafiq Hossain •••• 0018 Not set Not set
+Rashid Al Falasi •••• 0011 Not set Not set
+Reports
+Resettlement runs
+SWIFT bank records
+Saeed Al Mazrouei •••• 0008 Not set Not set
+Salary history import
+Sara Haddad •••• 0002 Not set Not set
+Search people and actions
+Setup
+Shamma Al Zaabi •••• 0019 Not set Not set
+Signed in as
+Skip to the page
+Vikram Rao •••• 0030 Not set Not set
+Youssef Adel •••• 0025 Not set Not set
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
 ## #/pay-run/check
 , HR manager
 27 October 2026 at 09:30
@@ -22215,6 +23191,7 @@ Record leave
 Record leave for someone
 Reports
 Requests
+Return from leave
 Search people and actions
 Setup
 Signed in as
@@ -22305,6 +23282,7 @@ Person
 Record leave
 Reports
 Requests
+Return from leave
 Search people and actions
 Setup
 Signed in as
@@ -22443,6 +23421,7 @@ Relationship manager 22.5 AED 966.67 AED 21,750.00
 Relationship officer 22.5 AED 558.33 AED 12,562.50
 Reports
 Requests
+Return from leave
 Saeed Al Mazrouei
 Sara Haddad
 Search people and actions
@@ -30235,6 +31214,7 @@ Finance links
 Fleet report
 Fold the rail
 Governance settings
+Gratuity by date
 Gratuity liability
 Group payroll, headcount, leave or overtime your own way.
 HR dashboard
@@ -30302,6 +31282,7 @@ What does HR need to look at today?
 What does October cost, gross plus the employer costs we can work out?
 What does each branch cost against its budget, and what does its cover cost?
 What does overtime cost each month, and who earned it?
+What end-of-service gratuity comes to on a date, or how it moved over a range.
 What evidence can we hand an inspector for a month?
 What is this month's pay, and how does it compare with last month?
 What needs the owner this week, in one page?
@@ -30388,6 +31369,7 @@ Workforce ESG report
 [title] What does October cost, gross plus the employer costs we can work out?
 [title] What does each branch cost against its budget, and what does its cover cost?
 [title] What does overtime cost each month, and who earned it?
+[title] What end-of-service gratuity comes to on a date, or how it moved over a range.
 [title] What evidence can we hand an inspector for a month?
 [title] What is this month's pay, and how does it compare with last month?
 [title] What needs the owner this week, in one page?
@@ -31025,6 +32007,7 @@ Fictional demo data. Rules as we read them.
 File register
 Fold the rail
 Grace Wanjiru Human resources AED 18,350.00 Nothing computed AED 18,350.00
+Gratuity by date
 Gross plus employer cost
 Hamdan Al Dhaheri Retail and branches AED 41,500.00 Not computed Gross only
 Hessa Al Mheiri Compliance AED 30,700.00 Not computed Gross only
@@ -32194,6 +33177,7 @@ Finance links
 Fleet report
 Fold the rail
 Governance settings
+Gratuity by date
 Gratuity liability
 Group payroll, headcount, leave or overtime your own way.
 HR dashboard
@@ -32260,6 +33244,7 @@ What does HR need to look at today?
 What does October cost, gross plus the employer costs we can work out?
 What does each branch cost against its budget, and what does its cover cost?
 What does overtime cost each month, and who earned it?
+What end-of-service gratuity comes to on a date, or how it moved over a range.
 What evidence can we hand an inspector for a month?
 What is this month's pay, and how does it compare with last month?
 What needs the owner this week, in one page?
@@ -32346,6 +33331,7 @@ Workforce ESG report
 [title] What does October cost, gross plus the employer costs we can work out?
 [title] What does each branch cost against its budget, and what does its cover cost?
 [title] What does overtime cost each month, and who earned it?
+[title] What end-of-service gratuity comes to on a date, or how it moved over a range.
 [title] What evidence can we hand an inspector for a month?
 [title] What is this month's pay, and how does it compare with last month?
 [title] What needs the owner this week, in one page?
@@ -32446,6 +33432,7 @@ Fictional demo data. Rules as we read them.
 File register
 First month shown
 Fold the rail
+Gratuity by date
 Gross pay by month
 Gross pay, Oct 2026
 Hide amounts
@@ -32600,6 +33587,7 @@ Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 File register
 Fold the rail
+Gratuity by date
 Gross pay, Sep 2026 to Oct 2026, by cause
 Hide amounts
 Home
@@ -32736,6 +33724,7 @@ Feb 2026 None –
 Fictional demo data. Rules as we read them.
 File register
 Fold the rail
+Gratuity by date
 Hide amounts
 Home
 How this is worked out: Overtime cost, Apr 2026
@@ -33531,6 +34520,7 @@ Inbox
 Khalid Al Nuaimi decides.
 Leave advance
 Leave or letter?
+Loan request
 MubinFlow demo: fictional data
 No resignations to show. Anyone on the staff list can send one.
 Nothing here yet
@@ -33553,6 +34543,85 @@ Skip to the page
 You can withdraw it until someone has decided on it.
 Your last working day follows your notice period: 90 days, ending 25 January 2027.
 Your settlement document
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/resume
+, HR manager
+29
+3
+7
+A company setting, chosen by this company. Until it is saved: 14.
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Back from long leave
+Balances
+Check dates
+Comp-off days
+Cover while away
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fold the rail
+Hide amounts
+Home
+Inbox
+Leave encashment
+Leave entitlements
+Leave grants
+Leave liability
+Long leave starts at, in calendar days
+MubinFlow demo: fictional data
+No one is on long leave or back from it.
+No version saved yet.
+Operations
+Pay
+People
+People on leave of 14 calendar days or more, when they are expected back, and HR's record of the return.
+Record leave
+Reports
+Requests
+Return from leave
+Save
+Search people and actions
+Setup
+Signed in as
+Skip to the page
 [aria-label] 29 waiting
 [aria-label] 3 waiting
 [aria-label] 7 waiting
@@ -33658,6 +34727,7 @@ Jose Reyes
 LH
 Latifa Al Hammadi
 Leave advances
+Loan requests
 MubinFlow demo: fictional data
 None
 Not prepared HR has not prepared them yet.
@@ -35643,6 +36713,7 @@ AED
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Attendance in pay
 Change to the run's net pay
 Copy link
 Dear Vikram,
@@ -36364,6 +37435,7 @@ After the fifth year
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Attendance in pay
 Basic wage
 Changes
 Counted from
@@ -36502,6 +37574,7 @@ All deductions together may not be more than half of the wage. From the law
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Attendance in pay
 Changes
 Court-ordered debt
 Damage
@@ -36629,6 +37702,7 @@ Yes
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Attendance in pay
 Cut-off for changes, 22 Oct
 Deductions
 End of service
@@ -36727,6 +37801,7 @@ All pages
 An IBAN that fails its check digits stops the pay run.
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Attendance in pay
 Bank routing code
 Changes
 Check digits
@@ -37595,6 +38670,7 @@ All
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Attendance in pay
 Deductions
 End of service
 End-of-service gratuity
@@ -38634,6 +39710,7 @@ FK
 Fatima Al Ketbi
 File register
 Fold the rail
+Gratuity by date
 Head office
 Head office 684 h 42 h 0 h 94%
 Hide amounts
@@ -38767,6 +39844,7 @@ Ran out
 Record leave
 Reports
 Requests
+Return from leave
 Sample company rule: working a public holiday earns one day off, to be taken within 90 days. As we read the rules, work on an official holiday earns a rest day or pay, so this is a rest day. The holiday dates are samples. Comp-off is kept apart from the annual leave balance.
 Search people and actions
 Setup
@@ -38865,6 +39943,7 @@ Record leave
 Relationship manager
 Reports
 Requests
+Return from leave
 Search people and actions
 Setup
 Signed in as
@@ -38984,6 +40063,7 @@ Rashid Al Falasi
 Record leave
 Reports
 Requests
+Return from leave
 Saeed Al Mazrouei
 Sara Haddad
 Search

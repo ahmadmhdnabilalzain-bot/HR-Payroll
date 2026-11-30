@@ -53,6 +53,7 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.partleave": "Part-day leave: shortest request and hours",
   "airticket.setup": "Air ticket entitlement and allowance",
   "exppolicy.setup": "Expense limits per category and grade",
+  "setup.attendance-pay": "Whether short and extra hours change pay",
   "setup.calendar": (c) => `Payday ${formatDayMonth(
     c.data.payCalendar().payday, "en")}`,
   "setup.wps": "Salary file format and bank",
