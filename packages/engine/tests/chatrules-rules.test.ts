@@ -144,7 +144,7 @@ describe("retention", () => {
 
 describe("activity", () => {
   const now = Date.parse("2026-11-30T12:00:00Z");
-  const ago = (min: number) => new Date(now - min * 60_000);
+  const ago = (min: number) => now - min * 60_000;
   it("reads as now, minutes, hours or days", () => {
     expect(activityLabel(null, now, P).code).toBe("CHAT_ACTIVE_NEVER");
     expect(activityLabel(ago(5), now, P).code).toBe("CHAT_ACTIVE_NOW");
