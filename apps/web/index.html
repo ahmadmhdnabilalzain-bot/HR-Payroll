@@ -58,13 +58,18 @@
       }
     </style>
     <script>
-      /* The saved language, before the first paint (no flash). Storage
-       * can be blocked: then the page stays English. */
+      /* The saved language and theme, before the first paint (no
+       * flash). Storage can be blocked: then English and the default
+       * theme (ThemeProvider decides it once the app starts). */
       try {
         var p = JSON.parse(localStorage.getItem("prefs") || "{}");
         if (p && p.lang === "ar") {
           document.documentElement.lang = "ar";
           document.documentElement.dir = "rtl";
+        }
+        var T = ["light", "dark", "sunlit", "oled"];
+        if (p && T.indexOf(p.theme) >= 0) {
+          document.documentElement.dataset.theme = p.theme;
         }
       } catch (e) {}
     </script>

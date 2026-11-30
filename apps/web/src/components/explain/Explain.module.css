@@ -112,7 +112,7 @@
   animation: slide var(--drawer-ms) var(--drawer-ease);
 }
 
-:global([data-theme="dark"]) .panel {
+:global(:is([data-theme="dark"], [data-theme="oled"])) .panel {
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-text) 6%,
       transparent), var(--shadow-pop);
 }

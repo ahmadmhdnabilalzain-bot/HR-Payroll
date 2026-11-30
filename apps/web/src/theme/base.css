@@ -25,6 +25,9 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  /* Figures are clean lining numerals everywhere: never a slashed
+   * or dotted zero. Tabular width is set where figures line up. */
+  font-feature-settings: "lnum" 1, "zero" 0;
   transition: background-color var(--dur-base) var(--ease-out);
 }
 
@@ -99,8 +102,8 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+  outline: var(--focus-w, 2px) solid var(--color-focus);
+  outline-offset: var(--focus-gap, 2px);
   border-radius: var(--radius-control);
 }
 
@@ -109,8 +112,17 @@ textarea {
   scrollbar-width: thin;
 }
 
-.tabular {
-  font-variant-numeric: tabular-nums;
+/* Figures that line up: tabular width, lining numerals. Table cells
+ * and anything marked .tabular or data-num; a number column is .num
+ * (end-aligned, so the decimals stack). */
+:is(td, th, time, .tabular, [data-num], input[type="number"]) {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: var(--nums);
+}
+
+.num,
+[data-num="end"] {
+  text-align: end;
 }
 
 /* Latin runs inside Arabic text (ids, codes, times, figures) keep their

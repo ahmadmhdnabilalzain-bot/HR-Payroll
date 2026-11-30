@@ -3,8 +3,10 @@
 .money {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.28em;
-  font-variant-numeric: tabular-nums;
+  /* A thin space between AED and the figure (U+2009 is about 0.2em). */
+  gap: var(--nums-gap, 0.2em);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: var(--nums);
   white-space: nowrap;
   unicode-bidi: isolate;
 }
@@ -147,6 +149,8 @@
   color: var(--color-text-muted);
 }
 
+/* The mask is the same six dots for every amount, so it says nothing
+ * of the figure's size and its width never changes. */
 .masked > span:last-child {
   letter-spacing: 0.12em;
 }
@@ -172,6 +176,7 @@
 /* <Count/>: a number that rolls like an amount. */
 .count {
   position: relative;
+  font-feature-settings: var(--nums);
   display: inline-flex;
   align-items: baseline;
   white-space: nowrap;

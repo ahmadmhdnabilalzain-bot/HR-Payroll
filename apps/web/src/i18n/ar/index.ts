@@ -10,6 +10,7 @@ import { explain } from "./explain";
 import { flags } from "./flags";
 import { home } from "./home";
 import { inbox } from "./inbox";
+import { kit } from "./kit";
 import { me } from "./me";
 import { payfx } from "./payfx";
 import { payrun } from "./payrun";
@@ -24,4 +25,4 @@ import { welcome } from "./welcome";
 
 export const ar: ArOf<EnCatalog> = { absence, common, errors, shell, home,
   people, timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome,
-  resign, flags, exitdoc, warnings };
+  resign, flags, exitdoc, warnings, kit };

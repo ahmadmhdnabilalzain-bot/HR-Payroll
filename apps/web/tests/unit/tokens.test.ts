@@ -81,11 +81,14 @@ describe("tokens", () => {
     const css = readWeb("src/theme/tokens.css");
     expect(hueless(block(css, ":root"))).toEqual([]);
     expect(hueless(block(css, ':root[data-theme="dark"]'))).toEqual([]);
+    expect(hueless(block(css, ':root[data-theme="oled"]'))).toEqual([]);
+    expect(hueless(block(css, ':root[data-theme="sunlit"]'))).toEqual([]);
   });
 
   it("contrast-pairs-pass", () => {
     const css = readWeb("src/theme/tokens.css");
     expect(check(block(css, ":root"))).toEqual([]);
     expect(check(block(css, ':root[data-theme="dark"]'))).toEqual([]);
+    expect(check(block(css, ':root[data-theme="oled"]'))).toEqual([]);
   });
 });
