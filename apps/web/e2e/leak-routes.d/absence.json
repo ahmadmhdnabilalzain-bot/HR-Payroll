@@ -43,5 +43,11 @@
  ],
  "auditor_readonly": [
   "#/absence/person/emp-017"
+ ],
+ "sales_manager": [
+  "#/absence/person/emp-017"
+ ],
+ "sales_rep": [
+  "#/absence/person/emp-017"
  ]
 }

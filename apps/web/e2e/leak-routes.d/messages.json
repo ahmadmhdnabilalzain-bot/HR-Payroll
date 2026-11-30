@@ -40,5 +40,11 @@
  ],
  "auditor_readonly": [
   "#/messages"
+ ],
+ "sales_manager": [
+  "#/messages"
+ ],
+ "sales_rep": [
+  "#/messages"
  ]
 }

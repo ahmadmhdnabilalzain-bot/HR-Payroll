@@ -5,6 +5,8 @@ import { saveBank } from "../../src/people/employee-writes";
 import { timeFlow } from "./conformance-time";
 import { base32Decode, totpCode } from "../../src/auth/totp";
 import { channelFlow } from "./api-flow-channels";
+import { crmFlow } from "./conformance-crm";
+import { setCrmModule } from "./crm-world";
 import { documentFlow } from "./api-flow-documents";
 import { expenseReports, expensesFlow } from "./conformance-expenses";
 import { hrFlow } from "./conformance-hr";
@@ -109,6 +111,8 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
   await hrFlow(hit, { owner, ownerId: su.body.user.id, owner2,
     emp: e.body.token, empUserId: e.body.user.id, employeeId: emp, c });
   await recoveryFlow(ctx, hit, owner, c);
+  await setCrmModule(ctx, c, su.body.user.id, true);
+  await crmFlow(hit, owner, owner2, o2.body.user.id, c);
   await hit("listAuditEvents", owner, c, {}, undefined,
     { query: "?limit=10" });
   await hit("verifyAuditChain", owner, c);

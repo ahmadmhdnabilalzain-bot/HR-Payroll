@@ -40,5 +40,11 @@
  ],
  "auditor_readonly": [
   "#/desk/safety"
+ ],
+ "sales_manager": [
+  "#/desk/safety"
+ ],
+ "sales_rep": [
+  "#/desk/safety"
  ]
 }

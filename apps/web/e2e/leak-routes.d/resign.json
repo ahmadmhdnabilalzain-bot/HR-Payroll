@@ -40,5 +40,11 @@
  ],
  "auditor_readonly": [
   "#/resign"
+ ],
+ "sales_manager": [
+  "#/resign"
+ ],
+ "sales_rep": [
+  "#/resign"
  ]
 }

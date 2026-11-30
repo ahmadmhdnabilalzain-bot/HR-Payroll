@@ -5,7 +5,7 @@ import type {
   CrmTemplate,
   CrmTemplateEdits,
   CrmValues,
-} from "@payroll/contract";
+} from "../api/contract";
 
 /**
  * Every action of the CRM module (the reducer is state.ts). Each carries

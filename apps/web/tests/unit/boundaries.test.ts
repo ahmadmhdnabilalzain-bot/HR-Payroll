@@ -22,7 +22,7 @@ describe("boundaries", () => {
   });
 
   it("no-other-workspace-imports", () => {
-    const ok = new RegExp("^@payroll/(engine|wps|contract|" +
+    const ok = new RegExp("^@payroll/(engine(/crm)?|wps|contract|" +
       "demo-data(/[a-z0-9-]+)?|tenant|time-client/clock)$");
     // The error monitor (packages/monitor) is read by one web file only.
     const monitor = /^@payroll\/monitor(\/browser)?$/;

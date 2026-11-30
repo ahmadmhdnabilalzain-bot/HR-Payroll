@@ -10,7 +10,7 @@ import type {
   CrmRenewal,
   CrmSettings,
   CrmTemplate,
-} from "@payroll/contract";
+} from "../api/contract";
 
 /**
  * CRM in the demo: plain data and pure functions, so the rules are

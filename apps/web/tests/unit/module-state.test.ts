@@ -70,6 +70,7 @@ const REVIEWED: Record<string, string> = {
   "src/pdf/engine/layout.ts": "typesetter for one synchronous build",
   // A memo keyed by the data and the log it read.
   "src/okr/store.ts": "memo keyed by what it reads",
+  "src/crm/ports.ts": "the sales and stock ports, set once at wiring",
 };
 
 describe("module-level state", () => {

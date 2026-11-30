@@ -87,10 +87,14 @@ const ADDED = {
     ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS, "time.warnings",
     "me.warnings",
     // The leaver's own settlement page (24cl).
-    "me.settlement-doc"],
+    "me.settlement-doc",
+    // CRM and sales (24dk).
+    "crm.overview", "crm.leads", "crm.contacts", "crm.pipeline",
+    "crm.activities", "crm.quotes", "crm.renewals", "crm.nudges",
+    "crm.reports", "setup.crm-templates",],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc"],
+    "warnings", "exitdoc", "crm"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -135,7 +139,17 @@ const ADDED = {
     "warn-issue", "warn-grieve", "warn-answer", "warn-revoke",
     "warn-settings",
     // The settlement settings and a person's contract notice (24cl).
-    "exit-policy-set", "exit-notice-set"],
+    "exit-policy-set", "exit-notice-set",
+    // The CRM module (24dk).
+    "crm-template-set", "crm-template-edit", "crm-template-add",
+    "crm-company-save", "crm-contact-save", "crm-lead-save",
+    "crm-lead-state", "crm-lead-convert", "crm-opp-save", "crm-opp-move",
+    "crm-activity-add", "crm-activity-done", "crm-activity-reopen",
+    "crm-attach", "crm-detach", "crm-note", "crm-quote-save",
+    "crm-quote-submit", "crm-quote-decide", "crm-quote-takeback",
+    "crm-quote-send", "crm-quote-answer", "crm-quote-revise",
+    "crm-quote-convert", "crm-nudge-send", "crm-renewal-start",
+    "crm-renewal-close",],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -146,8 +160,8 @@ const ADDED = {
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
-    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides"],
-  slices: 16,
+    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides", "crm"],
+  slices: 17,
 };
 
 /**
@@ -293,7 +307,8 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "gexport", "hrflags", "leaveadv", "ledger", "otherpay",
+        "absence", "crm", "gexport", "hrflags", "leaveadv", "ledger",
+        "otherpay",
         "pay", "payables",
         "payrun", "people-expiry",
         "people-more", "people-requests", "resign", "timeoff", "warnings"]);
@@ -301,7 +316,7 @@ describe("the registry equals today's lists", () => {
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
-      .toEqual(["hiring", "asks", "recruiting", "absence", "emirati",
+      .toEqual(["hiring", "asks", "recruiting", "absence", "crm", "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
         "otherpay", "pay", "payables", "payrun", "people-expiry",
         "people-more", "resign", "warnings"]);

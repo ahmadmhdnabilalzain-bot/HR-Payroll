@@ -40,5 +40,11 @@
  ],
  "auditor_readonly": [
   "#/desk/dates"
+ ],
+ "sales_manager": [
+  "#/desk/dates"
+ ],
+ "sales_rep": [
+  "#/desk/dates"
  ]
 }

@@ -28,7 +28,8 @@ export type GrantId =
   | "finance_officer" | "accountant" | "pro_coordinator" | "office_admin"
   | "compliance_officer" | "fleet_manager" | "recruiter"
   | "branch_manager" | "auditor_readonly" | "chairman_readonly"
-  | "agency_admin" | "claims_underwriting_staff";
+  | "agency_admin" | "claims_underwriting_staff"
+  | "sales_manager" | "sales_rep";
 
 export type GrantPay = "none" | "totals";
 
@@ -76,7 +77,11 @@ export const GRANTS: readonly Grant[] = [
       "ledger.journals", "ledger.chart", "ledger.trial", "ledger.matrix",
       "ledger.periods", "ledger.export",
       "payables.suppliers", "payables.bills", "payables.payments",
-      "payables.statement"],
+      "payables.statement",
+      // CRM and sales, read only (24dk; shown only while crm is on).
+      "crm.overview", "crm.leads", "crm.contacts", "crm.pipeline",
+      "crm.activities", "crm.quotes", "crm.renewals", "crm.nudges",
+      "crm.reports"],
     data: ["expense claims", "bank statement and its matches",
       "ledger journal and export", "cost against budget and forecast",
       "loans, fines and charges owed by staff", "provision totals",
@@ -91,7 +96,11 @@ export const GRANTS: readonly Grant[] = [
       "pay.loans", "reports.loans", "reports.journal", "ledger.journals",
       "ledger.chart", "ledger.trial", "ledger.matrix", "ledger.periods",
       "payables.suppliers", "payables.bills", "payables.payments",
-      "payables.statement"],
+      "payables.statement",
+      // CRM and sales, read only (24dk; shown only while crm is on).
+      "crm.overview", "crm.leads", "crm.contacts", "crm.pipeline",
+      "crm.activities", "crm.quotes", "crm.renewals", "crm.nudges",
+      "crm.reports"],
     data: ["expense claims", "bank statement and its matches",
       "loans, fines and charges owed by staff", "ledger journal"],
     pay: "totals", assignedBy: ["gm", "hr"], hrNeedsGmSignOff: true,
@@ -166,7 +175,8 @@ export const GRANTS: readonly Grant[] = [
     data: ["audit trail", "inspection pack (payroll totals)"],
     pay: "totals", assignedBy: ["gm"], hrNeedsGmSignOff: true,
     excludes: ["finance_officer", "accountant", "pro_coordinator",
-      "office_admin", "fleet_manager", "branch_manager"],
+      "office_admin", "fleet_manager", "branch_manager", "sales_manager",
+      "sales_rep"],
     readOnly: true, status: "demo", baseRole: "employee" },
   { id: "chairman_readonly", label: label("Chairman", "رئيس مجلس الإدارة"),
     job: "Reads the company status area by area; decides nothing here.",
@@ -177,6 +187,29 @@ export const GRANTS: readonly Grant[] = [
       "payroll totals", "bus-factor list (roles, not people's pay)"],
     pay: "totals", assignedBy: ["gm"], hrNeedsGmSignOff: false,
     excludes: [], readOnly: true, status: "demo", baseRole: "gm" },
+  { id: "sales_manager", label: label("Sales manager", "مدير المبيعات"),
+    job: "Runs the sales pipeline: leads, quotations, sign-off of quotes " +
+      "by amount, renewals and the CRM templates.",
+    areas: ["crm.overview", "crm.leads", "crm.contacts", "crm.pipeline",
+      "crm.activities", "crm.quotes", "crm.renewals", "crm.nudges",
+      "crm.reports", "setup.crm-templates"],
+    data: ["leads, contacts and companies", "opportunities and forecast",
+      "quotations and their sign-off", "renewals and follow-ups"],
+    pay: "none", assignedBy: ["gm", "hr"], hrNeedsGmSignOff: true,
+    excludes: ["auditor_readonly"], readOnly: false, status: "demo",
+    baseRole: "employee" },
+  { id: "sales_rep", label: label("Sales representative",
+    "مندوب مبيعات"),
+    job: "Works leads and opportunities, writes quotations and sends " +
+      "them for sign-off; does not sign off.",
+    areas: ["crm.overview", "crm.leads", "crm.contacts", "crm.pipeline",
+      "crm.activities", "crm.quotes", "crm.renewals", "crm.nudges",
+      "crm.reports"],
+    data: ["leads, contacts and companies", "opportunities",
+      "quotations (own, for sign-off)", "renewals and follow-ups"],
+    pay: "none", assignedBy: ["gm", "hr"], hrNeedsGmSignOff: true,
+    excludes: ["auditor_readonly"], readOnly: false, status: "demo",
+    baseRole: "employee" },
   { id: "agency_admin", label: label("Agency administrator",
     "مسؤول الوكالات"),
     job: "Insurer only: agents, licences and commission statements.",

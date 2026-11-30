@@ -85,5 +85,15 @@
   "#/me/tasks",
   "#/home/notices",
   "#/me/schedule"
+ ],
+ "sales_manager": [
+  "#/me/tasks",
+  "#/home/notices",
+  "#/me/schedule"
+ ],
+ "sales_rep": [
+  "#/me/tasks",
+  "#/home/notices",
+  "#/me/schedule"
  ]
 }
