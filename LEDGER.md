@@ -6228,3 +6228,16 @@ ON in the master (ruling 24dm): `#/reports/builder`, `#/reports/feed`,
 masks screens, CSV, Excel, PDF and feeds). Goldens: lines added only,
 headline figures unchanged. Details and the list of registrations to remove:
 docs/verification/reports-builder-2026-11-30.md.
+
+### 24dp. Owner rule: no deployment until the owner says so (30 Nov 2026)
+- The controller does NOT deploy, update the Blueprint or touch Render until
+  the owner says so in plain words. More will be added first; there will be
+  ONE deployment to Render at the end. The live site stays on wave 1d
+  (commit 7744898) until then. Supersedes the 22:30 cut-line, the 23:15 gate
+  and the 23:30 deploy window of the controller prompt (the cut-line only
+  ever applied to that planned deploy).
+- Quality rules stay: nothing red is merged into the integration branch;
+  every session keeps a green checkpoint pushed; the full release gate (leak
+  scans, no-dead and blank walks, fail-open walks, the Render-like CSP check,
+  golden text with figure proof, headline figures) runs once on the final tree
+  before the deploy is even proposed to the owner.
