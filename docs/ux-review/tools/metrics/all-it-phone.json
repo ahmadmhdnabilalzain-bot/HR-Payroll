@@ -1,0 +1,8433 @@
+[
+ {
+  "route": "#/me/ask",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Request something",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "999px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "More"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 49,
+   "17": 28,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 694,
+    "client": 306
+   }
+  ],
+  "taps": 35,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 2398,
+  "pageH": 3088,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/assist/ask",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Assistant",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 141,
+  "h1left": 0,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Ask"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 24,
+   "15": 1,
+   "17": 7,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 655,
+    "client": 382
+   }
+  ],
+  "taps": 25,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 684,
+  "pageH": 945,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/assist/rules",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Assistant rules",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 141,
+  "h1left": 0,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "textTransform": "none",
+   "color": "rgb(21, 23, 26)",
+   "paddingTop": "8px",
+   "paddingLeft": "8px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "8px",
+   "height": "55.5px"
+  },
+  "btn": null,
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 154,
+   "17": 50,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 655,
+    "client": 382
+   }
+  ],
+  "taps": 25,
+  "smallTaps": 6,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 153,
+    "h": 17,
+    "text": "What is my leave balance?"
+   },
+   {
+    "el": "a",
+    "w": 226,
+    "h": 17,
+    "text": "How many days of leave do I ha"
+   },
+   {
+    "el": "a",
+    "w": 193,
+    "h": 17,
+    "text": "Which of my papers are expirin"
+   },
+   {
+    "el": "a",
+    "w": 157,
+    "h": 17,
+    "text": "When does my visa expire?"
+   },
+   {
+    "el": "a",
+    "w": 216,
+    "h": 17,
+    "text": "What requests of mine are stil"
+   },
+   {
+    "el": "a",
+    "w": 199,
+    "h": 17,
+    "text": "Which of my requests are waiti"
+   }
+  ],
+  "radii": {
+   "8px": 15
+  },
+  "pads": {
+   "16px 16px": 15
+  },
+  "chars": 5457,
+  "pageH": 5162,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/config-versions",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Configuration versions",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 45,
+   "17": 11,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1425,
+    "client": 382
+   }
+  ],
+  "taps": 31,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 935,
+  "pageH": 1236,
+  "anims": 4,
+  "empty": "Nothing is overwritten or deleted"
+ },
+ {
+  "route": "#/",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "One connection is failing.",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "500",
+   "lineHeight": "30px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.2px"
+  },
+  "h1top": 129,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "52px",
+   "paddingLeft": "24px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Check the chain"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 38,
+   "15": 8,
+   "17": 13,
+   "22": 1,
+   "28": 5
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 33,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1168,
+  "pageH": 1951,
+  "anims": 1,
+  "empty": ""
+ },
+ {
+  "route": "#/people/emp-001",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Khalid Al Nuaimi",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 163,
+  "h1left": 92,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "6px",
+   "backgroundColor": "rgb(228, 230, 233)",
+   "text": ""
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 55,
+   "13": 80,
+   "15": 3,
+   "17": 61,
+   "22": 6
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "nav._views_5ieyc_465",
+    "scroll": 774,
+    "client": 358
+   }
+  ],
+  "taps": 41,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 272,
+    "h": 22,
+    "text": "khalid.al.nuaimi@zarqan-demo.t"
+   }
+  ],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "16px 16px": 3,
+   "24px 24px": 2
+  },
+  "chars": 2570,
+  "pageH": 4461,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/people/emp-001/payslip",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "October 2026 payslip",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 145,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 16,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 15,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 155,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/emp-002",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Sara Haddad",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 163,
+  "h1left": 92,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "6px",
+   "backgroundColor": "rgb(228, 230, 233)",
+   "text": ""
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 14,
+   "13": 77,
+   "15": 3,
+   "17": 51,
+   "22": 6
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "nav._views_5ieyc_465",
+    "scroll": 774,
+    "client": 358
+   }
+  ],
+  "taps": 34,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 245,
+    "h": 22,
+    "text": "sara.haddad@zarqan-demo.test"
+   }
+  ],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "16px 16px": 3,
+   "24px 24px": 2
+  },
+  "chars": 1991,
+  "pageH": 4112,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/people/emp-002/payslip",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "October 2026 payslip",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 145,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 16,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 15,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 150,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/emp-003",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Mariam Al Suwaidi",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 163,
+  "h1left": 92,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "6px",
+   "backgroundColor": "rgb(228, 230, 233)",
+   "text": ""
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 29,
+   "13": 73,
+   "15": 3,
+   "17": 53,
+   "22": 6
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "nav._views_5ieyc_465",
+    "scroll": 774,
+    "client": 358
+   }
+  ],
+  "taps": 37,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 290,
+    "h": 22,
+    "text": "mariam.al.suwaidi@zarqan-demo."
+   }
+  ],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "16px 16px": 3,
+   "24px 24px": 2
+  },
+  "chars": 2122,
+  "pageH": 4124,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/people/emp-003/payslip",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "October 2026 payslip",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 145,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 16,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 15,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 156,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "This page is for HR",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 145,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 13,
+   "15": 1,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 15,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 163,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/desk/access",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Access review for leavers",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 28,
+   "15": 10,
+   "17": 15,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 556,
+    "client": 382
+   }
+  ],
+  "taps": 30,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 4
+  },
+  "pads": {
+   "16px 16px": 4
+  },
+  "chars": 1240,
+  "pageH": 1637,
+  "anims": 2,
+  "empty": null
+ },
+ {
+  "route": "#/desk/concierge",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Where do I go?",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "8px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "How many leave days do I"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 28,
+   "15": 5,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1852,
+    "client": 382
+   }
+  ],
+  "taps": 35,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 713,
+  "pageH": 874,
+  "anims": 2,
+  "empty": null
+ },
+ {
+  "route": "#/desk/dates",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Check dates before you ask",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 27,
+   "15": 2,
+   "17": 7,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 21,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 775,
+  "pageH": 1407,
+  "anims": 2,
+  "empty": null
+ },
+ {
+  "route": "#/desk/ip-leak",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Leaver checklist for company information",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 66,
+   "15": 18,
+   "17": 12,
+   "22": 1,
+   "28": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 556,
+    "client": 382
+   }
+  ],
+  "taps": 34,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "16px 16px": 5
+  },
+  "chars": 3068,
+  "pageH": 3252,
+  "anims": 2,
+  "empty": "Nothing here reads a personal account, personal email, messages, files or browsing, and th"
+ },
+ {
+  "route": "#/desk/paste",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Write a leave request",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "8px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Annual leave 3 to 7 Dece"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 28,
+   "15": 4,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1852,
+    "client": 382
+   }
+  ],
+  "taps": 34,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 925,
+  "pageH": 1064,
+  "anims": 2,
+  "empty": "Nothing is sent until you press Send"
+ },
+ {
+  "route": "#/desk/safety",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Short safety trainings",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 169,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "I have read this"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 24,
+   "15": 4,
+   "17": 22,
+   "22": 1,
+   "28": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 18,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 6
+  },
+  "pads": {
+   "16px 16px": 6
+  },
+  "chars": 1506,
+  "pageH": 2168,
+  "anims": 2,
+  "empty": ""
+ },
+ {
+  "route": "#/desk/trees",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Which one do I need?",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 29,
+   "17": 8,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1852,
+    "client": 382
+   }
+  ],
+  "taps": 31,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 766,
+  "pageH": 921,
+  "anims": 2,
+  "empty": "The answers are read from its own leave rules and letter catalogue; nothing here is advice"
+ },
+ {
+  "route": "#/desk/week",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "My week",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "75.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 61,
+   "15": 4,
+   "17": 8,
+   "22": 2,
+   "28": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 810,
+    "client": 382
+   }
+  ],
+  "taps": 27,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "16px 16px": 4,
+   "24px 24px": 1
+  },
+  "chars": 1120,
+  "pageH": 1887,
+  "anims": 2,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/devices",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Attendance devices",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 20,
+   "15": 4,
+   "17": 6,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 797,
+    "client": 382
+   }
+  ],
+  "taps": 23,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "32px 24px": 1
+  },
+  "chars": 619,
+  "pageH": 1107,
+  "anims": 1,
+  "empty": "Nothing here yet"
+ },
+ {
+  "route": "#/devices/match",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Device punches to match",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "44px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "0\nHow this is worked out"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 25,
+   "15": 1,
+   "17": 9,
+   "22": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 797,
+    "client": 382
+   }
+  ],
+  "taps": 22,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 3
+  },
+  "pads": {
+   "24px 24px": 3
+  },
+  "chars": 680,
+  "pageH": 1289,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/docread",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Documents read",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Choose a file"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 18,
+   "15": 3,
+   "17": 8,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 20,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 2
+  },
+  "pads": {
+   "16px 16px": 1,
+   "24px 24px": 1
+  },
+  "chars": 844,
+  "pageH": 1276,
+  "anims": 1,
+  "empty": "Nothing here changes pay"
+ },
+ {
+  "route": "#/doc",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Documents",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 173,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "All\n16"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 74,
+   "15": 16,
+   "17": 23,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 70,
+  "smallTaps": 17,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 308,
+    "h": 42,
+    "text": ""
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 116,
+    "h": 22,
+    "text": "Residence visa"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 93,
+    "h": 22,
+    "text": "Labour card"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 92,
+    "h": 22,
+    "text": "Emirates ID"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 69,
+    "h": 22,
+    "text": "Passport"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 167,
+    "h": 22,
+    "text": "Employment contract"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 46,
+    "h": 22,
+    "text": "Photo"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 172,
+    "h": 22,
+    "text": "Payslip, October 2026"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 322,
+    "h": 22,
+    "text": "Policy acknowledgement: Staff "
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 96,
+    "h": 22,
+    "text": "Leave policy"
+   }
+  ],
+  "radii": {
+   "8px": 1
+  },
+  "pads": {
+   "2px 2px": 1
+  },
+  "chars": 1197,
+  "pageH": 2815,
+  "anims": 3,
+  "empty": null
+ },
+ {
+  "route": "#/engage/wall",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Recognition wall",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 169,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "All"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 40,
+   "15": 1,
+   "17": 46,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 41,
+  "smallTaps": 6,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 97,
+    "h": 22,
+    "text": "Arjun Menon"
+   },
+   {
+    "el": "a",
+    "w": 86,
+    "h": 22,
+    "text": "Jose Reyes"
+   },
+   {
+    "el": "a",
+    "w": 126,
+    "h": 22,
+    "text": "Khalid Al Nuaimi"
+   },
+   {
+    "el": "a",
+    "w": 90,
+    "h": 22,
+    "text": "Lina Khoury"
+   },
+   {
+    "el": "a",
+    "w": 74,
+    "h": 22,
+    "text": "Priya Nair"
+   },
+   {
+    "el": "a",
+    "w": 99,
+    "h": 22,
+    "text": "Nimal Perera"
+   }
+  ],
+  "radii": {
+   "8px": 1,
+   "12px": 10
+  },
+  "pads": {
+   "2px 2px": 1,
+   "16px 16px": 10
+  },
+  "chars": 1607,
+  "pageH": 2677,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/engage/mine",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "My surveys",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 34,
+   "15": 1,
+   "17": 8,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1852,
+    "client": 382
+   }
+  ],
+  "taps": 30,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 2
+  },
+  "pads": {
+   "16px 16px": 2
+  },
+  "chars": 458,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/engage/give",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Give recognition",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Teamwork"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 33,
+   "15": 2,
+   "17": 7,
+   "22": 1,
+   "10.8": 1
+  },
+  "badFonts": [
+   {
+    "px": 10.8,
+    "el": "small",
+    "text": "No cash value: leave out amounts, prices"
+   }
+  ],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1852,
+    "client": 382
+   }
+  ],
+  "taps": 38,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "8px": 1
+  },
+  "pads": {
+   "2px 2px": 1
+  },
+  "chars": 963,
+  "pageH": 977,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/intel/roll-call",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Roll-call",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 169,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 15,
+   "15": 1,
+   "17": 6,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 14,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 529,
+  "pageH": 851,
+  "anims": 1,
+  "empty": "Nothing here tracks where anyone is"
+ },
+ {
+  "route": "#/intel/report",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Raise a concern",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 32,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 358,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Send concern"
+  },
+  "tables": 0,
+  "fonts": {
+   "13": 7,
+   "15": 2,
+   "17": 4,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 5,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 455,
+  "pageH": 1000,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/intranet",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Company news",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 28,
+   "17": 10,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1852,
+    "client": 382
+   }
+  ],
+  "taps": 33,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 424,
+  "pageH": 851,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/intranet/pages",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Intranet pages",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 28,
+   "17": 10,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1852,
+    "client": 382
+   }
+  ],
+  "taps": 33,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 416,
+  "pageH": 851,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/intranet/directory",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "People directory",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "44px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "30 people\nHow this is wo"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 61,
+   "17": 160,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1852,
+    "client": 382
+   }
+  ],
+  "taps": 43,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "8px": 30
+  },
+  "pads": {
+   "12px 12px": 30
+  },
+  "chars": 5512,
+  "pageH": 7407,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/it/requests",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "IT requests",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 38,
+   "15": 1,
+   "17": 11,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 810,
+    "client": 382
+   }
+  ],
+  "taps": 30,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 308,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 594,
+  "pageH": 998,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/it/stock",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "IT stock",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Receive 5"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 118,
+   "15": 14,
+   "17": 21,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 810,
+    "client": 382
+   }
+  ],
+  "taps": 36,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 247,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 1228,
+  "pageH": 2425,
+  "anims": 2,
+  "empty": null
+ },
+ {
+  "route": "#/it/assets",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Equipment records",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Held\n53"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 291,
+   "15": 53,
+   "17": 60,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 810,
+    "client": 382
+   }
+  ],
+  "taps": 55,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 308,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 5851,
+  "pageH": 8276,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/it/report",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "IT requests report",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "textTransform": "none",
+   "color": "rgb(21, 23, 26)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "75.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 2,
+  "fonts": {
+   "12": 1,
+   "13": 142,
+   "15": 2,
+   "17": 51,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 655,
+    "client": 382
+   }
+  ],
+  "taps": 22,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 2505,
+  "pageH": 3327,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/me/policies",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Policy answers",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "999px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "More"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 35,
+   "15": 1,
+   "17": 15,
+   "22": 1,
+   "25.5": 1
+  },
+  "badFonts": [
+   {
+    "px": 25.5,
+    "el": "h2",
+    "text": "All policies"
+   }
+  ],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 694,
+    "client": 306
+   }
+  ],
+  "taps": 30,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 8
+  },
+  "pads": {
+   "16px 16px": 8
+  },
+  "chars": 1405,
+  "pageH": 2203,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/meetings",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Meetings",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 19,
+   "15": 1,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 810,
+    "client": 382
+   }
+  ],
+  "taps": 22,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 289,
+  "pageH": 851,
+  "anims": 1,
+  "empty": "No meetings to show yet"
+ },
+ {
+  "route": "#/messages",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Messages",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 145,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 4,
+   "13": 21,
+   "15": 1,
+   "17": 11,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 20,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 278,
+    "h": 28,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 367,
+  "pageH": 1036,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/messaging",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Message notices",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Turn on"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 39,
+   "15": 2,
+   "17": 13,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1852,
+    "client": 382
+   }
+  ],
+  "taps": 33,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "12px": 4
+  },
+  "pads": {
+   "24px 24px": 3,
+   "16px 16px": 1
+  },
+  "chars": 1577,
+  "pageH": 2032,
+  "anims": 1,
+  "empty": "Demo channel: nothing is sent to anyone"
+ },
+ {
+  "route": "#/monitor",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Error monitoring",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "height": "122.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "How this is counted"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 54,
+   "15": 4,
+   "17": 10,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 655,
+    "client": 382
+   },
+   {
+    "el": "table._table_6wzb7_162",
+    "scroll": 719,
+    "client": 310
+   }
+  ],
+  "taps": 26,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 2
+  },
+  "pads": {
+   "24px 24px": 2
+  },
+  "chars": 1092,
+  "pageH": 1563,
+  "anims": 1,
+  "empty": "Hide amounts changes nothing here"
+ },
+ {
+  "route": "#/monitor/uptime",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Uptime status",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "How this is worked out"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 24,
+   "15": 1,
+   "17": 10,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 655,
+    "client": 382
+   }
+  ],
+  "taps": 23,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 2
+  },
+  "pads": {
+   "24px 24px": 2
+  },
+  "chars": 745,
+  "pageH": 1210,
+  "anims": 1,
+  "empty": "Hide amounts changes nothing here"
+ },
+ {
+  "route": "#/monitor/rules",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Alert rules",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Off"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 28,
+   "15": 2,
+   "17": 10,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1086,
+    "client": 382
+   }
+  ],
+  "taps": 28,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 487,
+  "pageH": 940,
+  "anims": 1,
+  "empty": "Hide amounts changes nothing here"
+ },
+ {
+  "route": "#/people",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "People",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "17px",
+   "fontWeight": "600",
+   "lineHeight": "22.1px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "normal"
+  },
+  "h1top": 159,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "0px",
+   "height": "44px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "All\n31"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 187,
+   "13": 115,
+   "17": 69
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 86,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 2573,
+  "pageH": 2255,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/time-off",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Time off",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "12px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "4px",
+   "paddingLeft": "1px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "17px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "auto"
+  },
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Request time off"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 15,
+   "17": 22,
+   "22": 3,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 19,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 16px": 1
+  },
+  "chars": 605,
+  "pageH": 1473,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/reports/it-dashboard",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "IT dashboard",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 145,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "22.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Check the chain"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 16,
+   "15": 25,
+   "17": 7,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 19,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1176,
+  "pageH": 1777,
+  "anims": 2,
+  "empty": "Nothing here says a security standard is met"
+ },
+ {
+  "route": "#/setup/more/whatsapp",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Decisions by message",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "8px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Edit"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 29,
+   "15": 3,
+   "17": 24,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1086,
+    "client": 382
+   }
+  ],
+  "taps": 26,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 1268,
+  "pageH": 1884,
+  "anims": 2,
+  "empty": "Nothing is connected yet"
+ },
+ {
+  "route": "#/setup/more/calendar",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Calendar feeds",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "8px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Edit"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 29,
+   "15": 4,
+   "17": 23,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1086,
+    "client": 382
+   }
+  ],
+  "taps": 27,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 1363,
+  "pageH": 2002,
+  "anims": 1,
+  "empty": "Nothing is connected yet"
+ },
+ {
+  "route": "#/setup/more/email-in",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Email in to records",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "8px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Edit"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 31,
+   "15": 2,
+   "17": 28,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1086,
+    "client": 382
+   }
+  ],
+  "taps": 25,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 1435,
+  "pageH": 2086,
+  "anims": 1,
+  "empty": "Nothing is connected yet"
+ },
+ {
+  "route": "#/notify-cards",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Chat cards",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Show the JSON"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 2,
+   "13": 50,
+   "15": 3,
+   "17": 11,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1425,
+    "client": 382
+   }
+  ],
+  "taps": 38,
+  "smallTaps": 8,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 1469,
+  "pageH": 1954,
+  "anims": 1,
+  "empty": "Nothing is posted to a real Teams or Slack workspace, and no link or key is ever stored: o"
+ },
+ {
+  "route": "#/notify-email/settings",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "E-mail notifications",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 141,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Send a test to the Demo "
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 30,
+   "15": 3,
+   "17": 32,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1086,
+    "client": 382
+   }
+  ],
+  "taps": 34,
+  "smallTaps": 7,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 24,
+    "h": 24,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 24,
+    "h": 24,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 24,
+    "h": 24,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 24,
+    "h": 24,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 24,
+    "h": 24,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 24,
+    "h": 24,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 24,
+    "h": 24,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "8px": 6
+  },
+  "pads": {
+   "16px 16px": 6
+  },
+  "chars": 2198,
+  "pageH": 3225,
+  "anims": 1,
+  "empty": "Demo mailbox: nothing is sent to a real address"
+ },
+ {
+  "route": "#/notify-email/mine",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "My notifications",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 141,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Save"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 34,
+   "15": 3,
+   "17": 16,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1852,
+    "client": 382
+   }
+  ],
+  "taps": 42,
+  "smallTaps": 6,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 24,
+    "h": 24,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 24,
+    "h": 24,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 24,
+    "h": 24,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 24,
+    "h": 24,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 24,
+    "h": 24,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 24,
+    "h": 24,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 823,
+  "pageH": 1502,
+  "anims": 1,
+  "empty": "Nothing is sent to a real address"
+ },
+ {
+  "route": "#/notify-email/mailbox",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Demo mailbox",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 141,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 28,
+   "17": 6,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1852,
+    "client": 382
+   }
+  ],
+  "taps": 29,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 382,
+  "pageH": 851,
+  "anims": 1,
+  "empty": "Demo mailbox: nothing is sent to a real address"
+ },
+ {
+  "route": "#/okr/company",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Objectives and key results",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 174,
+   "15": 2,
+   "17": 32,
+   "22": 1,
+   "28": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 33,
+  "smallTaps": 2,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 307,
+    "h": 22,
+    "text": "Serve every customer faster an"
+   },
+   {
+    "el": "a",
+    "w": 314,
+    "h": 22,
+    "text": "Move more customers to digital"
+   }
+  ],
+  "radii": {
+   "12px": 10
+  },
+  "pads": {
+   "16px 16px": 10
+  },
+  "chars": 3739,
+  "pageH": 5697,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/okr/me",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "My OKRs",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 32,
+   "15": 1,
+   "17": 8,
+   "22": 1,
+   "28": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 20,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "16px 16px": 5
+  },
+  "chars": 479,
+  "pageH": 1173,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/okr/checkins",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Check-ins",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 17,
+   "17": 7,
+   "22": 1,
+   "28": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 17,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 2
+  },
+  "pads": {
+   "16px 16px": 2
+  },
+  "chars": 285,
+  "pageH": 851,
+  "anims": 1,
+  "empty": "Nothing is due"
+ },
+ {
+  "route": "#/okr/tree",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Alignment tree",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 49,
+   "17": 11,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 22,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 707,
+  "pageH": 1085,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/time-off/today",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Attendance today",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "borderRadius": "0px",
+   "height": "44px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "27"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 68,
+   "17": 85,
+   "22": 1,
+   "28": 6
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 810,
+    "client": 382
+   }
+  ],
+  "taps": 47,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 15
+  },
+  "pads": {
+   "16px 16px": 15
+  },
+  "chars": 1718,
+  "pageH": 3631,
+  "anims": 1,
+  "empty": ""
+ },
+ {
+  "route": "#/me/tasks",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "My tasks",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "999px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "More"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 40,
+   "15": 4,
+   "17": 10,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 647,
+    "client": 306
+   }
+  ],
+  "taps": 34,
+  "smallTaps": 4,
+  "smallSample": [
+   {
+    "el": "a._link_1al83_118",
+    "w": 270,
+    "h": 22,
+    "text": "Approve the core upgrade cut-o"
+   },
+   {
+    "el": "a._link_1al83_118",
+    "w": 228,
+    "h": 22,
+    "text": "Review open access requests"
+   },
+   {
+    "el": "a._link_1al83_118",
+    "w": 241,
+    "h": 22,
+    "text": "Sign off the security patch pl"
+   },
+   {
+    "el": "a._link_1al83_118",
+    "w": 191,
+    "h": 22,
+    "text": "Check the backup report"
+   }
+  ],
+  "radii": {
+   "12px": 3
+  },
+  "pads": {
+   "16px 16px": 3
+  },
+  "chars": 622,
+  "pageH": 1366,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/home/notices",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Notices",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 37,
+   "17": 12,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 810,
+    "client": 382
+   }
+  ],
+  "taps": 27,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1130,
+  "pageH": 1241,
+  "anims": 4,
+  "empty": null
+ },
+ {
+  "route": "#/me/schedule",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "My schedule",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "107px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "28 October\nDay, 08:00 to"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 11,
+   "13": 41,
+   "17": 27,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 23,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 845,
+  "pageH": 2259,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/pay-run/groups",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Pay groups",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 205,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 35,
+   "15": 2,
+   "17": 17,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 914,
+    "client": 382
+   }
+  ],
+  "taps": 24,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 631,
+  "pageH": 1502,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/pay-run/elements",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Pay elements",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 205,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 29,
+   "17": 25,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 914,
+    "client": 382
+   }
+  ],
+  "taps": 22,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 748,
+  "pageH": 1766,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/setup/migration/fields",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Custom fields",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 26,
+   "17": 23,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 854,
+    "client": 382
+   }
+  ],
+  "taps": 20,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 1108,
+  "pageH": 1705,
+  "anims": 1,
+  "empty": "No values are held yet (as of 27 Oct 2026)"
+ },
+ {
+  "route": "#/people/esign/profiles",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Signing profiles",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "All\n31"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 207,
+   "17": 38,
+   "22": 32
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 556,
+    "client": 382
+   }
+  ],
+  "taps": 33,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 308,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 4723,
+  "pageH": 6397,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/esign/links",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Signing links",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 20,
+   "17": 9,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 556,
+    "client": 382
+   }
+  ],
+  "taps": 21,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 419,
+  "pageH": 909,
+  "anims": 2,
+  "empty": null
+ },
+ {
+  "route": "#/people/esign/link",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "A signing link",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 15,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 556,
+    "client": 382
+   }
+  ],
+  "taps": 18,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 185,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/files/signatures",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "E-signatures",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "To sign\n1"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 28,
+   "17": 8,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 23,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 308,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "8px": 1
+  },
+  "pads": {
+   "2px 2px": 1
+  },
+  "chars": 328,
+  "pageH": 918,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/files/documents",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Documents",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Add a file"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 27,
+   "15": 1,
+   "17": 10,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 21,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 503,
+  "pageH": 1110,
+  "anims": 2,
+  "empty": "Nothing is sent anywhere, and a reload clears them"
+ },
+ {
+  "route": "#/time-off/more/phone",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Phone attendance",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Try logging attendance"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 37,
+   "15": 1,
+   "17": 21,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 797,
+    "client": 382
+   }
+  ],
+  "taps": 21,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 644,
+  "pageH": 1180,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/time-off/more/wfh",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Work from home",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "22.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 19,
+   "15": 103,
+   "17": 7,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 797,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 24,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1395,
+  "pageH": 2242,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/time-off/more/kiosk",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Kiosk attendance",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Scan the code"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 22,
+   "15": 2,
+   "17": 9,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 797,
+    "client": 382
+   }
+  ],
+  "taps": 21,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "32px 24px": 1
+  },
+  "chars": 453,
+  "pageH": 1406,
+  "anims": 1,
+  "empty": "Nothing here yet"
+ },
+ {
+  "route": "#/people/papers/expiring",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "My papers",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "All\n4"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 17,
+   "13": 62,
+   "15": 8,
+   "17": 10,
+   "22": 1,
+   "28": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1852,
+    "client": 382
+   }
+  ],
+  "taps": 54,
+  "smallTaps": 4,
+  "smallSample": [
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 116,
+    "h": 22,
+    "text": "Residence visa"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 93,
+    "h": 22,
+    "text": "Labour card"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 92,
+    "h": 22,
+    "text": "Emirates ID"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 69,
+    "h": 22,
+    "text": "Passport"
+   }
+  ],
+  "radii": {
+   "12px": 4,
+   "8px": 1
+  },
+  "pads": {
+   "16px 16px": 4,
+   "2px 2px": 1
+  },
+  "chars": 881,
+  "pageH": 1507,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/requests/access",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Access requests",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "To do\n2"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 9,
+   "13": 42,
+   "15": 4,
+   "17": 9,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1152,
+    "client": 382
+   }
+  ],
+  "taps": 35,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 308,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 674,
+  "pageH": 1079,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/requests/splits",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Sign-off splits and resets",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "All\n4"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 45,
+   "17": 10,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1152,
+    "client": 382
+   }
+  ],
+  "taps": 32,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 792,
+  "pageH": 1186,
+  "anims": 2,
+  "empty": null
+ },
+ {
+  "route": "#/me/help",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Help",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "999px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "More"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 19,
+   "15": 8,
+   "17": 43,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 606,
+    "client": 306
+   }
+  ],
+  "taps": 33,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 8
+  },
+  "pads": {
+   "24px 24px": 8
+  },
+  "chars": 1760,
+  "pageH": 3565,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/team/org",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Organisation chart",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 46,
+   "13": 38,
+   "15": 5,
+   "17": 22,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 58,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 306,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "8px 12px": 1
+  },
+  "chars": 979,
+  "pageH": 1613,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/team/grades",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Company grades",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "44px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Archive clerk"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 58,
+   "17": 73,
+   "22": 12
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 16,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 10
+  },
+  "pads": {
+   "16px 16px": 10
+  },
+  "chars": 3938,
+  "pageH": 5402,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/setup/structure/grades",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Grades and levels",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "44px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Archive clerk"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 62,
+   "17": 73,
+   "22": 12
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 854,
+    "client": 382
+   }
+  ],
+  "taps": 20,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 10
+  },
+  "pads": {
+   "16px 16px": 10
+  },
+  "chars": 3918,
+  "pageH": 5354,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/verify/check",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Check a letter",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "52px",
+   "paddingLeft": "24px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Check"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 15,
+   "15": 1,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 17,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 365,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/photo-privacy",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Photo privacy",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 141,
+  "h1left": 0,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 28,
+   "17": 7,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1425,
+    "client": 382
+   }
+  ],
+  "taps": 26,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 3
+  },
+  "pads": {
+   "24px 24px": 3
+  },
+  "chars": 676,
+  "pageH": 910,
+  "anims": 1,
+  "empty": "Try it below: nothing is stored or sent"
+ },
+ {
+  "route": "#/setup/auditor",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Auditor access",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Give access"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 28,
+   "15": 1,
+   "17": 16,
+   "22": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1152,
+    "client": 382
+   }
+  ],
+  "taps": 28,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 651,
+  "pageH": 1376,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/reports/audit",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Audit trail",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 341,
+   "15": 3,
+   "17": 72,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 655,
+    "client": 382
+   }
+  ],
+  "taps": 29,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 308,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 10529,
+  "pageH": 8494,
+  "anims": 1,
+  "empty": ""
+ },
+ {
+  "route": "#/residency",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Data residency",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 37,
+   "17": 14,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1425,
+    "client": 382
+   }
+  ],
+  "taps": 28,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "16px 16px": 5
+  },
+  "chars": 1466,
+  "pageH": 1903,
+  "anims": 1,
+  "empty": "Nothing here claims any provider's location or certification"
+ },
+ {
+  "route": "#/resign",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Resignations",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 28,
+   "15": 2,
+   "17": 9,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1852,
+    "client": 382
+   }
+  ],
+  "taps": 30,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "32px 24px": 1
+  },
+  "chars": 659,
+  "pageH": 948,
+  "anims": 1,
+  "empty": "Nothing here yet"
+ },
+ {
+  "route": "#/second-step",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Second step",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 0,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "8px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Explain"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 40,
+   "15": 5,
+   "17": 23,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1152,
+    "client": 382
+   }
+  ],
+  "taps": 36,
+  "smallTaps": 3,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 1736,
+  "pageH": 2165,
+  "anims": 1,
+  "empty": "No demo screen uses the step yet"
+ },
+ {
+  "route": "#/security-review",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Security review",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 141,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 29,
+   "15": 1,
+   "17": 8,
+   "22": 6
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1425,
+    "client": 382
+   }
+  ],
+  "taps": 27,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "12px 16px": 5
+  },
+  "chars": 653,
+  "pageH": 1009,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/setup/access/users",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Users and roles",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Everyone\n12"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 66,
+   "17": 19,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1152,
+    "client": 382
+   }
+  ],
+  "taps": 41,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 308,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 1022,
+  "pageH": 1577,
+  "anims": 4,
+  "empty": null
+ },
+ {
+  "route": "#/setup/access/roles",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Roles",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 57,
+   "17": 18,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1152,
+    "client": 382
+   }
+  ],
+  "taps": 37,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 247,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 1119,
+  "pageH": 1593,
+  "anims": 4,
+  "empty": null
+ },
+ {
+  "route": "#/setup/access/who",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Who can do what",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "All\n18"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 86,
+   "17": 25,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1152,
+    "client": 382
+   }
+  ],
+  "taps": 48,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 308,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 1013,
+  "pageH": 1901,
+  "anims": 6,
+  "empty": null
+ },
+ {
+  "route": "#/setup/access/rules",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Sign-off rules and limits",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 29,
+   "17": 18,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1152,
+    "client": 382
+   }
+  ],
+  "taps": 25,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 784,
+  "pageH": 1368,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/setup/access/separation",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Duties kept apart",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 28,
+   "17": 16,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1152,
+    "client": 382
+   }
+  ],
+  "taps": 25,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 855,
+  "pageH": 1390,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/setup/access/sign-in",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Sign-in and second step",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 27,
+   "17": 15,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1152,
+    "client": 382
+   }
+  ],
+  "taps": 25,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 582,
+  "pageH": 1181,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/setup/access/review",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Access review",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Keep everyone's access"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 48,
+   "15": 14,
+   "17": 19,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1152,
+    "client": 382
+   }
+  ],
+  "taps": 40,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 247,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 1186,
+  "pageH": 2095,
+  "anims": 2,
+  "empty": null
+ },
+ {
+  "route": "#/setup/connections/keys",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "API keys",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "All\n2"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 37,
+   "15": 2,
+   "17": 8,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1086,
+    "client": 382
+   }
+  ],
+  "taps": 28,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 569,
+  "pageH": 1022,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/setup/connections/hooks",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Webhooks",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 28,
+   "17": 8,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1086,
+    "client": 382
+   }
+  ],
+  "taps": 25,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 443,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/setup/data/import",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Data import",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Download the sample file"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 95,
+   "15": 1,
+   "17": 36,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1425,
+    "client": 382
+   }
+  ],
+  "taps": 33,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 308,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 2438,
+  "pageH": 2946,
+  "anims": 4,
+  "empty": "Nothing is imported"
+ },
+ {
+  "route": "#/setup/data/location",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Data location and export",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(228, 230, 233)",
+   "text": "Download"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 32,
+   "17": 16,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1425,
+    "client": 382
+   }
+  ],
+  "taps": 28,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1252,
+  "pageH": 1350,
+  "anims": 4,
+  "empty": "Nothing here says the product holds a certification, has passed an audit, or meets a data-"
+ },
+ {
+  "route": "#/setup/erp/erp",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "ERP connection",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 20,
+   "15": 2,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1086,
+    "client": 382
+   }
+  ],
+  "taps": 25,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 326,
+  "pageH": 851,
+  "anims": 2,
+  "empty": null
+ },
+ {
+  "route": "#/setup/erp/gl",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Accounting",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "height": "44.5px"
+  },
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "53px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(228, 230, 233)",
+   "text": "Download payroll-posting"
+  },
+  "tables": 2,
+  "fonts": {
+   "12": 44,
+   "13": 278,
+   "15": 1,
+   "17": 11,
+   "22": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1086,
+    "client": 382
+   },
+   {
+    "el": "div._scroll_a9osd_40",
+    "scroll": 640,
+    "client": 310
+   },
+   {
+    "el": "div._scroll_1yur9_25",
+    "scroll": 654,
+    "client": 358
+   }
+  ],
+  "taps": 24,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 7
+  },
+  "pads": {
+   "24px 24px": 6,
+   "0px 0px": 1
+  },
+  "chars": 4388,
+  "pageH": 3915,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/setup/erp/teams",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Chat messages",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "8px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Edit"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 38,
+   "15": 3,
+   "17": 25,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1086,
+    "client": 382
+   }
+  ],
+  "taps": 26,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 4
+  },
+  "pads": {
+   "24px 24px": 1,
+   "16px 16px": 3
+  },
+  "chars": 1453,
+  "pageH": 2246,
+  "anims": 1,
+  "empty": "Nothing is connected"
+ },
+ {
+  "route": "#/setup/privacy/settings",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Privacy and retention",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 31,
+   "17": 21,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1425,
+    "client": 382
+   }
+  ],
+  "taps": 26,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 1497,
+  "pageH": 1817,
+  "anims": 2,
+  "empty": "Nothing is deleted"
+ },
+ {
+  "route": "#/setup/privacy/register",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Personal data kept",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 56,
+   "17": 11,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1425,
+    "client": 382
+   }
+  ],
+  "taps": 26,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 1893,
+  "pageH": 1643,
+  "anims": 1,
+  "empty": "Nothing is deleted"
+ },
+ {
+  "route": "#/setup/privacy/requests",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Data requests",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 34,
+   "17": 9,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1425,
+    "client": 382
+   }
+  ],
+  "taps": 30,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 582,
+  "pageH": 933,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/setup/privacy/run",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Retention run",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "All\n5"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 50,
+   "17": 11,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1425,
+    "client": 382
+   }
+  ],
+  "taps": 29,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 693,
+  "pageH": 1134,
+  "anims": 3,
+  "empty": null
+ },
+ {
+  "route": "#/setup/rule-change",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Rule change preview",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "22.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 35,
+   "15": 23,
+   "17": 20,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 914,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 30,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 3,
+   "8px": 1
+  },
+  "pads": {
+   "24px 24px": 3,
+   "16px 16px": 1
+  },
+  "chars": 2375,
+  "pageH": 3070,
+  "anims": 4,
+  "empty": null
+ },
+ {
+  "route": "#/setup/rules/packs",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Rules and sources",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Change log"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 298,
+   "15": 2,
+   "17": 97,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 536,
+    "client": 382
+   }
+  ],
+  "taps": 50,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 308,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "8px": 1
+  },
+  "pads": {
+   "2px 2px": 1
+  },
+  "chars": 9783,
+  "pageH": 9444,
+  "anims": 10,
+  "empty": "A rule with no source yet is held back until the company enters a value"
+ },
+ {
+  "route": "#/setup/rules/leave",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Leave policies",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 39,
+   "17": 56,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 536,
+    "client": 382
+   }
+  ],
+  "taps": 19,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 3079,
+  "pageH": 4008,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/setup/rules/hours",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Working hours and overtime",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 33,
+   "17": 42,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 536,
+    "client": 382
+   }
+  ],
+  "taps": 19,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1720,
+  "pageH": 2840,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/setup/rules/holidays",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Holidays and Ramadan hours",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 24,
+   "17": 24,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 536,
+    "client": 382
+   }
+  ],
+  "taps": 19,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1264,
+  "pageH": 1865,
+  "anims": 1,
+  "empty": ""
+ },
+ {
+  "route": "#/setup/rules/end-of-service",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "End-of-service rules",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 37,
+   "17": 47,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 914,
+    "client": 382
+   }
+  ],
+  "taps": 21,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 2102,
+  "pageH": 3244,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/setup/rules/deductions",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Deductions rules",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 31,
+   "17": 34,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 914,
+    "client": 382
+   }
+  ],
+  "taps": 21,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1596,
+  "pageH": 2398,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/setup/rules/calendar",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Pay calendar",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "0px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "52px"
+  },
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Previous"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 23,
+   "17": 18,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 914,
+    "client": 382
+   }
+  ],
+  "taps": 23,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 497,
+  "pageH": 988,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/setup/rules/wps",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Salary file settings",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 24,
+   "17": 21,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 914,
+    "client": 382
+   }
+  ],
+  "taps": 21,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 827,
+  "pageH": 1526,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/setup/rules/company",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Company details",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 26,
+   "17": 21,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1425,
+    "client": 382
+   }
+  ],
+  "taps": 26,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 826,
+  "pageH": 1529,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/setup/structure/jobs",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Jobs and grades",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "500",
+   "borderRadius": "0px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Jobs"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 43,
+   "17": 52,
+   "22": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 854,
+    "client": 382
+   }
+  ],
+  "taps": 22,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1774,
+  "pageH": 3000,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/setup/structure/documents",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Document types and reminders",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 26,
+   "17": 23,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 854,
+    "client": 382
+   }
+  ],
+  "taps": 20,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 1016,
+  "pageH": 1751,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/setup/structure/letters",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Letter templates",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 25,
+   "17": 9,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 854,
+    "client": 382
+   }
+  ],
+  "taps": 23,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 489,
+  "pageH": 885,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/setup/structure/checklists",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Checklist templates",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 25,
+   "17": 9,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 854,
+    "client": 382
+   }
+  ],
+  "taps": 23,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 391,
+  "pageH": 885,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/setup/structure/kpis",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "KPI library and periods",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "500",
+   "borderRadius": "0px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Library"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 48,
+   "17": 62,
+   "22": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 854,
+    "client": 382
+   }
+  ],
+  "taps": 22,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 2475,
+  "pageH": 3469,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/setup/structure/sign-off",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Sign-off levels",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 38,
+   "17": 11,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1152,
+    "client": 382
+   }
+  ],
+  "taps": 25,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 625,
+  "pageH": 1038,
+  "anims": 3,
+  "empty": null
+ },
+ {
+  "route": "#/setup/structure/exemptions",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Pay exclusions",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "All\n31"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 121,
+   "17": 38,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 914,
+    "client": 382
+   }
+  ],
+  "taps": 26,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 308,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 7278,
+  "pageH": 4799,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/setup/structure/devices",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Attendance devices and feeds",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "All\n3"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 38,
+   "17": 9,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 536,
+    "client": 382
+   }
+  ],
+  "taps": 26,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 3
+  },
+  "pads": {
+   "16px 16px": 3
+  },
+  "chars": 823,
+  "pageH": 1287,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/setup/structure/holidays",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Public holidays",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "0px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "52px"
+  },
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Previous"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 30,
+   "17": 27,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 536,
+    "client": 382
+   }
+  ],
+  "taps": 21,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 865,
+  "pageH": 1702,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/tempstaff",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Temp staffing",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 15,
+   "17": 8,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 17,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 543,
+  "pageH": 851,
+  "anims": 1,
+  "empty": "No agency is registered yet"
+ },
+ {
+  "route": "#/time-off/attendance",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Attendance today",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Everyone\n30"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 145,
+   "17": 37,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 797,
+    "client": 382
+   }
+  ],
+  "taps": 54,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 308,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 1697,
+  "pageH": 2706,
+  "anims": 6,
+  "empty": null
+ },
+ {
+  "route": "#/time-off/register",
+  "role": "it",
+  "vp": "phone",
+  "shot": null,
+  "title": "Attendance register",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Everyone\n31"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 182,
+   "17": 38,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 797,
+    "client": 382
+   }
+  ],
+  "taps": 56,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 308,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 1618,
+  "pageH": 2797,
+  "anims": 8,
+  "empty": null
+ }
+]

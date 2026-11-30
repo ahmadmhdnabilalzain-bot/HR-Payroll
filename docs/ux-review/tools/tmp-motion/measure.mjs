@@ -4,6 +4,7 @@ const REC = readFileSync(new URL("./rec.js", import.meta.url), "utf8");
 const reduced = process.argv.includes("--reduced");
 const { browser, page, errors } = await open({ init: REC, reduced });
 const out = [];
+if (process.argv.includes("--cpu4")) { const c = await page.context().newCDPSession(page); await c.send("Emulation.setCPUThrottlingRate", { rate: 4 }); }
 function summarize(label, res, before) {
   const f = res.frames.filter((x) => x.t <= 600);
   const d = f.slice(1).map((x) => x.d);
@@ -48,6 +49,8 @@ await run("drawer close (Esc)", () => page.keyboard.press("Escape"), "main h1", 
 await run("palette open (Ctrl+K)", () => page.keyboard.press("Control+k"), "[role=dialog] input, dialog[open] input, [role=combobox]", 700);
 await page.waitForTimeout(300);
 await run("palette close (Esc)", () => page.keyboard.press("Escape"), "main h1", 700);
+await run("palette open 2nd (Ctrl+K)", () => page.keyboard.press("Control+k"), "[role=dialog] input, dialog[open] input, [role=combobox]", 700);
+await page.waitForTimeout(300); await page.keyboard.press("Escape"); await page.waitForTimeout(500);
 // tabs
 await page.evaluate(() => { location.hash = "#/people"; }); await page.waitForTimeout(1200);
 await run("tab switch (People: Needs action)", () => page.getByRole("tab", { name: /Needs action/ }).first().click(), "main [role=tab][aria-selected=true]", 700);
@@ -63,6 +66,6 @@ await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(700);
 await page.getByRole("button", { name: /^Signed in as/ }).click(); await page.waitForTimeout(400);
 const items = await page.getByRole("menuitemradio").allInnerTexts(); console.log("roles:", items.map((x) => x.replace(/\s+/g, " ").slice(0, 40)));
 await run("role switch (HR > General manager)", () => page.getByRole("menuitemradio", { name: /General manager|Khalid/ }).first().click(), "main h1", 900);
-writeFileSync(new URL(`./measure${reduced ? "-reduced" : ""}.json`, import.meta.url), JSON.stringify(out, null, 1));
+writeFileSync(new URL(`./measure${reduced ? "-reduced" : ""}${process.argv.includes("--cpu4") ? "-cpu4" : ""}.json`, import.meta.url), JSON.stringify(out, null, 1));
 console.log("errors", errors);
 await browser.close();
