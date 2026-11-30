@@ -1,0 +1,1374 @@
+{
+ "oracle": [
+  {
+   "t": 1.63,
+   "frame": 49,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "robot hall -> chip close-up, text \"of AI transformation.\" already running",
+   "conf": "high"
+  },
+  {
+   "t": 2.97,
+   "frame": 89,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "chip -> robot arms, rack-focus in-shot at 2.30 (not a boundary)",
+   "conf": "high"
+  },
+  {
+   "t": 4.53,
+   "frame": 136,
+   "type": "occluder-wipe",
+   "active_frames": 10,
+   "scene_boundary": true,
+   "note": "tan coat sweeps L->R across frame; cut hidden at full-coat frame; brand green field revealed under it",
+   "conf": "high"
+  },
+  {
+   "t": 7.13,
+   "frame": 214,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "brand field -> split-screen footage (robot line | analyst)",
+   "conf": "high"
+  },
+  {
+   "t": 7.9,
+   "frame": 237,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "footage -> light paper UI window floating on dark grey",
+   "conf": "high"
+  },
+  {
+   "t": 10.77,
+   "frame": 323,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "UI -> teal particle field, text types in",
+   "conf": "high"
+  },
+  {
+   "t": 13.33,
+   "frame": 400,
+   "type": "curved-mask-wipe",
+   "active_frames": 11,
+   "scene_boundary": true,
+   "note": "white panel with convex leading edge sweeps L->R carrying new text; green sliver trails edge",
+   "conf": "high"
+  },
+  {
+   "t": 14.73,
+   "frame": 442,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "white panel -> datacentre aisle",
+   "conf": "high"
+  },
+  {
+   "t": 16.77,
+   "frame": 503,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "datacentre -> brand green field; logo fades in",
+   "conf": "high"
+  },
+  {
+   "t": 19.33,
+   "frame": 580,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "logo lock-up -> new brand-field scene (hills change), text restarts",
+   "conf": "medium"
+  },
+  {
+   "t": 23.93,
+   "frame": 718,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "brand field -> chip footage",
+   "conf": "high"
+  },
+  {
+   "t": 25.23,
+   "frame": 757,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "footage -> footage",
+   "conf": "high"
+  },
+  {
+   "t": 26.0,
+   "frame": 780,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "footage -> footage",
+   "conf": "high"
+  },
+  {
+   "t": 27.43,
+   "frame": 823,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "footage -> flat db+magnifier illustration on grey",
+   "conf": "high"
+  },
+  {
+   "t": 29.43,
+   "frame": 883,
+   "type": "scale-through",
+   "active_frames": 9,
+   "scene_boundary": true,
+   "note": "magnifier lens grows to fill frame (lens width 17->319 px of 320 in ~9f); code-editor UI sits inside the lens",
+   "conf": "high"
+  },
+  {
+   "t": 33.97,
+   "frame": 1019,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "UI -> earth-at-night footage",
+   "conf": "high"
+  },
+  {
+   "t": 35.53,
+   "frame": 1066,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "footage -> brand field",
+   "conf": "high"
+  },
+  {
+   "t": 41.27,
+   "frame": 1238,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "brand field -> drone footage (start of 10-cut montage, ~0.5 s shots)",
+   "conf": "high"
+  },
+  {
+   "t": 41.8,
+   "frame": 1254,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "montage",
+   "conf": "high"
+  },
+  {
+   "t": 42.3,
+   "frame": 1269,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "montage",
+   "conf": "high"
+  },
+  {
+   "t": 42.8,
+   "frame": 1284,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "montage",
+   "conf": "high"
+  },
+  {
+   "t": 43.33,
+   "frame": 1300,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "montage",
+   "conf": "high"
+  },
+  {
+   "t": 44.37,
+   "frame": 1331,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "montage",
+   "conf": "high"
+  },
+  {
+   "t": 45.4,
+   "frame": 1362,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "montage",
+   "conf": "high"
+  },
+  {
+   "t": 46.47,
+   "frame": 1394,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "montage",
+   "conf": "high"
+  },
+  {
+   "t": 47.5,
+   "frame": 1425,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "montage",
+   "conf": "high"
+  },
+  {
+   "t": 48.53,
+   "frame": 1456,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "montage",
+   "conf": "high"
+  },
+  {
+   "t": 50.23,
+   "frame": 1507,
+   "type": "dip",
+   "active_frames": 8,
+   "scene_boundary": true,
+   "note": "footage darkens (luma 114->32 over ~17f, linear) into charcoal end card; logo fades in; holds ~4.8 s",
+   "conf": "high"
+  }
+ ],
+ "oracle_inshot": [
+  {
+   "t": 2.3,
+   "frame": 69,
+   "type": "focus-pull",
+   "active_frames": 8,
+   "note": "rack focus blur->sharp inside one shot"
+  },
+  {
+   "t": 9.93,
+   "frame": 298,
+   "type": "ui-handover",
+   "active_frames": 12,
+   "note": "spinner -> table rows populate inside floating UI"
+  },
+  {
+   "t": 31.5,
+   "frame": 945,
+   "type": "ui-handover",
+   "active_frames": 4,
+   "note": "editor scrolls up, dark chat panel replaces"
+  },
+  {
+   "t": 32.2,
+   "frame": 966,
+   "type": "ui-handover",
+   "active_frames": 6,
+   "note": "chat bubble enters, typing dots"
+  },
+  {
+   "t": 32.93,
+   "frame": 988,
+   "type": "ui-handover",
+   "active_frames": 8,
+   "note": "chat scrolls; rounded code card appears"
+  }
+ ],
+ "sap": [
+  {
+   "t": 1.92,
+   "frame": 46,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "wordmark \"hire\" crop -> small logo on navy (hard)",
+   "conf": "high"
+  },
+  {
+   "t": 2.25,
+   "frame": 54,
+   "type": "shape-wipe",
+   "active_frames": 3,
+   "scene_boundary": true,
+   "note": "new shot revealed through a skewed-parallelogram mask opening from the logo position (f54-56)",
+   "conf": "high"
+  },
+  {
+   "t": 2.84,
+   "frame": 68,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "burst of 4-6 frame shots",
+   "conf": "high"
+  },
+  {
+   "t": 3.0,
+   "frame": 72,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 3.17,
+   "frame": 76,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 3.34,
+   "frame": 80,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 3.5,
+   "frame": 84,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "cut; warm flash overlay starts 1f later (f85-89)",
+   "conf": "high"
+  },
+  {
+   "t": 3.75,
+   "frame": 90,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 4.21,
+   "frame": 101,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 5.09,
+   "frame": 122,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 5.8,
+   "frame": 139,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 6.55,
+   "frame": 157,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 7.34,
+   "frame": 176,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "cut to LED-sign shot; warm flash overlay f178-182 on the same shot (camera tilts through it)",
+   "conf": "high"
+  },
+  {
+   "t": 8.22,
+   "frame": 197,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 9.18,
+   "frame": 220,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "B-roll (rack focus) -> interview; lower-third bar wipes in f222-231",
+   "conf": "high"
+  },
+  {
+   "t": 11.22,
+   "frame": 269,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 12.51,
+   "frame": 300,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 13.68,
+   "frame": 328,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 14.51,
+   "frame": 348,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 15.72,
+   "frame": 377,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 16.52,
+   "frame": 396,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 17.64,
+   "frame": 423,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 19.31,
+   "frame": 463,
+   "type": "jump-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "jump cut: same take, wide -> tight punch-in",
+   "conf": "high"
+  },
+  {
+   "t": 21.9,
+   "frame": 525,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 22.61,
+   "frame": 542,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 24.48,
+   "frame": 587,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 27.65,
+   "frame": 663,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "cut; warm flash overlay f665-669 on new shot",
+   "conf": "high"
+  },
+  {
+   "t": 29.78,
+   "frame": 714,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 30.99,
+   "frame": 743,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 32.41,
+   "frame": 777,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 33.28,
+   "frame": 798,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 33.91,
+   "frame": 813,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 34.7,
+   "frame": 832,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 35.54,
+   "frame": 852,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 36.37,
+   "frame": 872,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 37.16,
+   "frame": 891,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 38.04,
+   "frame": 912,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 39.08,
+   "frame": 937,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "cut to dutch-angle sign shot; flash overlay f938-943; second cut at f958",
+   "conf": "high"
+  },
+  {
+   "t": 39.96,
+   "frame": 958,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "cut under end of flash",
+   "conf": "high"
+  },
+  {
+   "t": 41.62,
+   "frame": 998,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "cut after slow pan",
+   "conf": "high"
+  },
+  {
+   "t": 42.67,
+   "frame": 1023,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 43.92,
+   "frame": 1053,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 45.04,
+   "frame": 1080,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 46.84,
+   "frame": 1123,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 47.51,
+   "frame": 1139,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 48.47,
+   "frame": 1162,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 49.67,
+   "frame": 1191,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 53.51,
+   "frame": 1283,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 54.85,
+   "frame": 1315,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 56.39,
+   "frame": 1352,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 57.02,
+   "frame": 1367,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 58.14,
+   "frame": 1394,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 59.1,
+   "frame": 1417,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 60.77,
+   "frame": 1457,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 61.27,
+   "frame": 1469,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 61.94,
+   "frame": 1485,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "",
+   "conf": "high"
+  },
+  {
+   "t": 62.6,
+   "frame": 1501,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "hard cut onto a full-white warm flash frame; flash overlay f1501-1505 over the new hall shot; wordmark letters enter from right at f1506",
+   "conf": "high"
+  },
+  {
+   "t": 65.11,
+   "frame": 1561,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "wordmark -> navy end card",
+   "conf": "high"
+  }
+ ],
+ "sap_inshot": [
+  {
+   "t": 3.55,
+   "frame": 85,
+   "type": "flash-leak",
+   "active_frames": 5,
+   "note": "after cut f84; double peak (luma 107->235->91)"
+  },
+  {
+   "t": 7.42,
+   "frame": 178,
+   "type": "flash-leak",
+   "active_frames": 5,
+   "note": "on LED sign shot"
+  },
+  {
+   "t": 27.74,
+   "frame": 665,
+   "type": "flash-leak",
+   "active_frames": 5,
+   "note": "on diamond-balloon shot"
+  },
+  {
+   "t": 39.12,
+   "frame": 938,
+   "type": "flash-leak",
+   "active_frames": 6,
+   "note": "on dutch-angle sign shot"
+  },
+  {
+   "t": 62.6,
+   "frame": 1501,
+   "type": "flash-leak",
+   "active_frames": 5,
+   "note": "full-white frame at the cut, orange band, clears by f1505"
+  },
+  {
+   "t": 9.38,
+   "frame": 225,
+   "type": "lower-third-in",
+   "active_frames": 9,
+   "note": "navy bar from 1px line to full width"
+  },
+  {
+   "t": 24.48,
+   "frame": 587,
+   "type": "lower-third-in",
+   "active_frames": 9,
+   "note": ""
+  },
+  {
+   "t": 49.67,
+   "frame": 1191,
+   "type": "lower-third-in",
+   "active_frames": 9,
+   "note": ""
+  },
+  {
+   "t": 34.7,
+   "frame": 832,
+   "type": "lower-third-in",
+   "active_frames": 5,
+   "note": ""
+  },
+  {
+   "t": 0.5,
+   "frame": 12,
+   "type": "brand-shape-reveal",
+   "active_frames": 25,
+   "note": "parallelogram slides in; wordmark Sapphire enters from right, cropped; sparkle glints"
+  },
+  {
+   "t": 68.61,
+   "frame": 1645,
+   "type": "fade-out",
+   "active_frames": 10,
+   "note": "end card fades to black"
+  },
+  {
+   "t": 63.52,
+   "frame": 1523,
+   "type": "slice-reveal",
+   "active_frames": 7,
+   "note": "diagonal navy slice sweeps bottom-right over the Sapphire wordmark, cropping it to phire"
+  }
+ ],
+ "odoo": [
+  {
+   "t": 0.8,
+   "frame": 20,
+   "type": "shared-element-morph",
+   "active_frames": 12,
+   "scene_boundary": true,
+   "note": "grey \"oo\" letters slide left behind the purple \"o\" ring (letter collapse with blur); ring becomes ring of tiny app icons",
+   "conf": "high"
+  },
+  {
+   "t": 1.4,
+   "frame": 35,
+   "type": "scale-through",
+   "active_frames": 5,
+   "scene_boundary": true,
+   "note": "icon ring bursts outward with radial motion blur (4-5f) and lands in the app grid",
+   "conf": "medium"
+  },
+  {
+   "t": 5.92,
+   "frame": 148,
+   "type": "camera-zoom",
+   "active_frames": 12,
+   "scene_boundary": true,
+   "note": "push into app grid ~x2.2 (log-space) then cursor enters",
+   "conf": "high"
+  },
+  {
+   "t": 6.92,
+   "frame": 173,
+   "type": "dissolve",
+   "active_frames": 7,
+   "scene_boundary": true,
+   "note": "click ripple (8 spokes), icons fade through white, kanban UI fades in (cross-dissolve ~6f)",
+   "conf": "high"
+  },
+  {
+   "t": 8.2,
+   "frame": 205,
+   "type": "camera-zoom",
+   "active_frames": 10,
+   "scene_boundary": true,
+   "note": "board scales ~x2 into a card, layout reflows",
+   "conf": "medium"
+  },
+  {
+   "t": 10.8,
+   "frame": 270,
+   "type": "camera-zoom",
+   "active_frames": 7,
+   "scene_boundary": true,
+   "note": "click ripple then zoom into the lead form (x~2.3)",
+   "conf": "medium"
+  },
+  {
+   "t": 12.6,
+   "frame": 315,
+   "type": "dissolve",
+   "active_frames": 8,
+   "scene_boundary": true,
+   "note": "lead form -> product catalogue: new screen rises with blur, crossfade",
+   "conf": "medium"
+  },
+  {
+   "t": 14.2,
+   "frame": 355,
+   "type": "whip-pan",
+   "active_frames": 11,
+   "scene_boundary": true,
+   "note": "catalogue -> quotation form, horizontal streak blur, ~440 ms",
+   "conf": "high"
+  },
+  {
+   "t": 17.64,
+   "frame": 441,
+   "type": "illustration-handover",
+   "active_frames": 10,
+   "scene_boundary": true,
+   "note": "envelope line-art on white; grey curved wave rises from bottom as next scene",
+   "conf": "medium"
+  },
+  {
+   "t": 18.92,
+   "frame": 473,
+   "type": "push-slide",
+   "active_frames": 22,
+   "scene_boundary": true,
+   "note": "quotation document slides UP from below, 22f, near-linear with soft ends",
+   "conf": "high"
+  },
+  {
+   "t": 23.04,
+   "frame": 576,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "document -> phone portal with customer avatar sticker",
+   "conf": "high"
+  },
+  {
+   "t": 27.76,
+   "frame": 694,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "phone -> desktop quotation form (after ripple on button)",
+   "conf": "high"
+  },
+  {
+   "t": 32.04,
+   "frame": 801,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "quotation -> planning gantt (cursor clicks tab just before)",
+   "conf": "high"
+  },
+  {
+   "t": 40.64,
+   "frame": 1016,
+   "type": "whip-pan",
+   "active_frames": 6,
+   "scene_boundary": true,
+   "note": "chat+gantt -> blank with horizontal streaks -> Documents UI, dark panel slides in from right",
+   "conf": "medium"
+  },
+  {
+   "t": 45.32,
+   "frame": 1133,
+   "type": "scale-through",
+   "active_frames": 4,
+   "scene_boundary": true,
+   "note": "document list -> full-screen invoice, document zooms up",
+   "conf": "medium"
+  },
+  {
+   "t": 48.0,
+   "frame": 1200,
+   "type": "dissolve",
+   "active_frames": 10,
+   "scene_boundary": true,
+   "note": "invoice -> vendor bill, crossfade with zoom blur",
+   "conf": "medium"
+  },
+  {
+   "t": 51.64,
+   "frame": 1291,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "bill UI -> pale circle chat scene",
+   "conf": "high"
+  },
+  {
+   "t": 55.68,
+   "frame": 1392,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "chat -> rounded inventory window pops in",
+   "conf": "high"
+  },
+  {
+   "t": 62.04,
+   "frame": 1551,
+   "type": "dissolve",
+   "active_frames": 7,
+   "scene_boundary": true,
+   "note": "window fades to pale grey, chat scene",
+   "conf": "high"
+  },
+  {
+   "t": 65.64,
+   "frame": 1641,
+   "type": "illustration-handover",
+   "active_frames": 6,
+   "scene_boundary": true,
+   "note": "chat bubble slides up and out, line-art box + phone appear",
+   "conf": "medium"
+  },
+  {
+   "t": 66.8,
+   "frame": 1670,
+   "type": "ui-handover",
+   "active_frames": 5,
+   "scene_boundary": false,
+   "note": "coffee-bag illustration drops in from right; phone UI swaps",
+   "conf": "high"
+  },
+  {
+   "t": 68.56,
+   "frame": 1714,
+   "type": "ui-handover",
+   "active_frames": 3,
+   "scene_boundary": false,
+   "note": "second bag falls in from top (duplicate stack)",
+   "conf": "high"
+  },
+  {
+   "t": 71.0,
+   "frame": 1775,
+   "type": "ui-handover",
+   "active_frames": 8,
+   "scene_boundary": false,
+   "note": "bag drops into box, flaps close",
+   "conf": "high"
+  },
+  {
+   "t": 72.16,
+   "frame": 1804,
+   "type": "push-slide",
+   "active_frames": 5,
+   "scene_boundary": true,
+   "note": "phone swipes left with blur, map UI slides in; box exits",
+   "conf": "medium"
+  },
+  {
+   "t": 77.04,
+   "frame": 1926,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "phone -> chat scene",
+   "conf": "high"
+  },
+  {
+   "t": 81.04,
+   "frame": 2026,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "chat -> POS UI",
+   "conf": "high"
+  },
+  {
+   "t": 85.04,
+   "frame": 2126,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "POS -> website builder",
+   "conf": "high"
+  },
+  {
+   "t": 87.8,
+   "frame": 2195,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": false,
+   "note": "website hero swaps (same page)",
+   "conf": "medium"
+  },
+  {
+   "t": 93.2,
+   "frame": 2330,
+   "type": "ui-handover",
+   "active_frames": 2,
+   "scene_boundary": false,
+   "note": "AI popover opens; modal at 94.04",
+   "conf": "high"
+  },
+  {
+   "t": 99.32,
+   "frame": 2483,
+   "type": "ui-handover",
+   "active_frames": 3,
+   "scene_boundary": false,
+   "note": "modal closes, generated text lands, toast",
+   "conf": "high"
+  },
+  {
+   "t": 101.48,
+   "frame": 2537,
+   "type": "push-slide",
+   "active_frames": 8,
+   "scene_boundary": false,
+   "note": "vertical scroll: tiles rise from bottom",
+   "conf": "medium"
+  },
+  {
+   "t": 103.0,
+   "frame": 2575,
+   "type": "scale-through",
+   "active_frames": 4,
+   "scene_boundary": true,
+   "note": "click ripple, product tile expands into product page",
+   "conf": "medium"
+  },
+  {
+   "t": 104.4,
+   "frame": 2610,
+   "type": "ui-handover",
+   "active_frames": 6,
+   "scene_boundary": false,
+   "note": "click ripple on ADD TO CART, toast, page scroll",
+   "conf": "high"
+  },
+  {
+   "t": 107.0,
+   "frame": 2675,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "product page -> chat scene",
+   "conf": "high"
+  },
+  {
+   "t": 110.44,
+   "frame": 2761,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "chat -> email builder UI",
+   "conf": "high"
+  },
+  {
+   "t": 117.08,
+   "frame": 2927,
+   "type": "whip-pan",
+   "active_frames": 6,
+   "scene_boundary": true,
+   "note": "builder -> chat panel, strong horizontal blur",
+   "conf": "high"
+  },
+  {
+   "t": 120.24,
+   "frame": 3006,
+   "type": "hold-dim",
+   "active_frames": 1,
+   "scene_boundary": false,
+   "note": "frame drops to ~24% brightness in one frame; key-chip callout \"cmd+K / ctrl+K\" appears",
+   "conf": "high"
+  },
+  {
+   "t": 120.88,
+   "frame": 3022,
+   "type": "ui-handover",
+   "active_frames": 1,
+   "scene_boundary": false,
+   "note": "command palette pops in over the dim, typed query",
+   "conf": "high"
+  },
+  {
+   "t": 122.88,
+   "frame": 3072,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "palette -> dashboard; counters count up over ~12f",
+   "conf": "high"
+  },
+  {
+   "t": 124.48,
+   "frame": 3112,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "click ripple, sales dashboard -> expenses dashboard, count-up + bars grow",
+   "conf": "high"
+  },
+  {
+   "t": 126.4,
+   "frame": 3160,
+   "type": "scale-through",
+   "active_frames": 6,
+   "scene_boundary": true,
+   "note": "click ripple, a panel expands to full chart, bars animate up",
+   "conf": "medium"
+  },
+  {
+   "t": 128.36,
+   "frame": 3209,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "chart -> chat scene",
+   "conf": "high"
+  },
+  {
+   "t": 131.04,
+   "frame": 3276,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "chat -> perspective wall of tilted screens",
+   "conf": "high"
+  },
+  {
+   "t": 134.12,
+   "frame": 3353,
+   "type": "whip-pan",
+   "active_frames": 4,
+   "scene_boundary": true,
+   "note": "wall -> single calendar, zoom-streak blur 4f",
+   "conf": "medium"
+  },
+  {
+   "t": 135.12,
+   "frame": 3378,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "calendar -> dark video-learning UI",
+   "conf": "high"
+  },
+  {
+   "t": 136.12,
+   "frame": 3403,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "-> org chart",
+   "conf": "high"
+  },
+  {
+   "t": 137.24,
+   "frame": 3431,
+   "type": "push-slide",
+   "active_frames": 10,
+   "scene_boundary": true,
+   "note": "org chart -> form builder slides in from right, strong ease-out",
+   "conf": "high"
+  },
+  {
+   "t": 138.08,
+   "frame": 3452,
+   "type": "hard-cut",
+   "active_frames": 1,
+   "scene_boundary": true,
+   "note": "form builder -> knowledge doc (cut at f3452, after the cursor move at 137.84)",
+   "conf": "high"
+  },
+  {
+   "t": 139.16,
+   "frame": 3479,
+   "type": "shared-element-morph",
+   "active_frames": 8,
+   "scene_boundary": true,
+   "note": "doc -> module circle (\"Sales\") with orbiting app icons",
+   "conf": "medium"
+  },
+  {
+   "t": 139.88,
+   "frame": 3497,
+   "type": "ui-handover",
+   "active_frames": 1,
+   "scene_boundary": false,
+   "note": "word in the circle swaps: Sales -> Supply chain (hard word swap)",
+   "conf": "high"
+  },
+  {
+   "t": 141.84,
+   "frame": 3546,
+   "type": "shared-element-morph",
+   "active_frames": 12,
+   "scene_boundary": true,
+   "note": "icon ring contracts to a point, becomes the \"o\" ring of the logo",
+   "conf": "high"
+  },
+  {
+   "t": 142.88,
+   "frame": 3572,
+   "type": "slice-reveal",
+   "active_frames": 8,
+   "scene_boundary": true,
+   "note": "\"doo\" letters slide out from behind the ring, end card holds ~2.3 s",
+   "conf": "high"
+  }
+ ],
+ "odoo_inshot": []
+}

@@ -1,0 +1,15 @@
+oracle scene>0.1: 37
+oracle scene>0.2: 24
+oracle scene>0.3: 21
+oracle scene>0.4: 21
+oracle scene>0.5: 16
+sap scene>0.1: 108
+sap scene>0.2: 86
+sap scene>0.3: 68
+sap scene>0.4: 58
+sap scene>0.5: 48
+odoo scene>0.1: 39
+odoo scene>0.2: 19
+odoo scene>0.3: 16
+odoo scene>0.4: 12
+odoo scene>0.5: 12

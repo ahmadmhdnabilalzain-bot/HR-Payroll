@@ -1,0 +1,20 @@
+import React from "react";
+import { Composition, continueRender, delayRender, staticFile } from "remotion";
+import { loadFont } from "@remotion/fonts";
+import { KitReel, REEL_FRAMES } from "./KitReel";
+import { FPS, HEIGHT, WIDTH } from "./kit";
+
+// Fonts: IBM Plex Sans, three weights, loaded once; the render waits for them (no fallback-font flicker).
+const handle = delayRender("IBM Plex Sans");
+Promise.all(
+  [400, 500, 600].map((w) => loadFont({ family: "IBM Plex Sans", url: staticFile(`IBMPlexSans-${w}.ttf`), weight: String(w) })),
+)
+  .then(() => continueRender(handle))
+  .catch((e) => {
+    console.error("font load failed", e);
+    continueRender(handle);
+  });
+
+export const Root: React.FC = () => (
+  <Composition id="KitReel" component={KitReel} durationInFrames={REEL_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
+);
