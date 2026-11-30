@@ -210,7 +210,7 @@ Why this number
 down
 in 3 days
 net against September
-pays on 30 Oct
+planned pay date 30 Oct
 up
 العربية
 −
@@ -539,9 +539,9 @@ Not computed
 October 2026
 October 2026 payslip
 Operations
-Paid on
 Paid to
 Pay
+Pay date
 Pension
 Pension for UAE nationals employed in Abu Dhabi may fall under the Abu Dhabi pension fund rather than the federal fund; the rate must be confirmed with the fund before payroll. Not included in this figure.
 People
@@ -915,9 +915,9 @@ No deductions this month.
 October 2026
 October 2026 payslip
 Operations
-Paid on
 Paid to
 Pay
+Pay date
 People
 Print
 Reports
@@ -1304,9 +1304,9 @@ Not computed
 October 2026
 October 2026 payslip
 Operations
-Paid on
 Paid to
 Pay
+Pay date
 Pension
 Pension for UAE nationals employed in Abu Dhabi may fall under the Abu Dhabi pension fund rather than the federal fund; the rate must be confirmed with the fund before payroll. Not included in this figure.
 People
@@ -4780,7 +4780,7 @@ Search people and actions
 Setup
 Signed in as
 Skip to the page
-Step-up approval
+Step-up sign-off
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
@@ -7341,6 +7341,10 @@ c704a41432
 API keys
 Account mapping
 Accounting
+Accounting package A
+Accounting package B
+Accounting package C
+Accounting package D
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
@@ -7349,17 +7353,21 @@ Chat messages
 Client mapping or starter
 Connector
 Decisions by message
+Demo adapter
+Demo adapter: the file layout is a generic stand-in, not any vendor's own format. Nothing is sent to any system.
 Direction
-Dynamics
 E-mail notifications
 ERP connection
+ERP system A
+ERP system B
+ERP system C
+ERP system D
 Email in
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 Fold the rail
 Hide amounts
 Home
-Import layout modelled on the product's published import format; not certified or endorsed by the vendor. Product names are plain labels.
 Inbox
 Journals out; suppliers and customers in
 KN
@@ -7371,25 +7379,18 @@ MubinFlow demo: fictional data
 Named connectors
 No run
 Not run yet
-Odoo
 Open
 Operations
-Oracle
 Pay
 People
-QuickBooks
 Reports
-SAP
 Search people and actions
 Setup
 Signed in as
 Skip to the page
 Status
-Tally
 Webhooks
 Write the journals in the file layout of an accounting or business system, and check a supplier or customer file in that layout. Each connector makes and reads files; nothing is sent to any system and the books are not changed.
-Xero
-Zoho Books
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
@@ -7409,14 +7410,14 @@ Zoho Books
 [aria-label] MubinFlow
 [aria-label] Named connectors
 [aria-label] Notifications, 14 unread
-[aria-label] Open Dynamics
-[aria-label] Open Odoo
-[aria-label] Open Oracle
-[aria-label] Open QuickBooks
-[aria-label] Open SAP
-[aria-label] Open Tally
-[aria-label] Open Xero
-[aria-label] Open Zoho Books
+[aria-label] Open Accounting package A
+[aria-label] Open Accounting package B
+[aria-label] Open Accounting package C
+[aria-label] Open Accounting package D
+[aria-label] Open ERP system A
+[aria-label] Open ERP system B
+[aria-label] Open ERP system C
+[aria-label] Open ERP system D
 [aria-label] Open another page
 [aria-label] Open pages
 [aria-label] Sections
@@ -13955,7 +13956,7 @@ Tasks due
 Tasks due across the team
 Team today
 The time you clocked and the tasks due, day by day. Send it to the person who decides your requests instead of writing it out.
-Thu 29 Oct None Approve the core upgrade go-live plan (open)
+Thu 29 Oct None Sign off the core upgrade go-live plan (open)
 Traffic fines
 Tue 27 Oct 07:56 to 16:56, 8 h 00 min Review the branch performance pack (open)
 Wed 28 Oct None None
@@ -15846,7 +15847,7 @@ Search people and actions
 Setup
 Signed in as
 Skip to the page
-Step-up approval
+Step-up sign-off
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
@@ -19274,7 +19275,7 @@ MubinFlow demo: fictional data
 Needs checking
 Nimal Perera and Youssef Adel · PC-0623
 Nimal Perera joined 28 January 2024.
-No approved leave covers the gap.
+No booked leave covers the gap.
 No residence, labour card or ID papers are on file.
 Omar Farouk and Majid Al Ketbi · PC-6a31
 Operations
@@ -19483,12 +19484,12 @@ A message or email asked for it
 A new salary account or an urgent payment needs a second person and a code on that person's own phone. Asking for it by phone, message or video is never enough.
 A phone call or voice note asked for it
 A video call asked for it
-A voice, video or message request is not an approval, however urgent or familiar it sounds. The person named must approve it here, on their own seat and their own device.
+A voice, video or message request is not a sign-off, however urgent or familiar it sounds. The person named must sign it off here, on their own seat and their own device.
 Aisha Al Marri
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Arjun Menon
-Ask for a step-up approval
+Ask for a step-up sign-off
 Ask, search or run a command
 Ayesha Siddiqui
 Bonus or off-cycle payment
@@ -19550,7 +19551,7 @@ Setup
 Shamma Al Zaabi
 Signed in as
 Skip to the page
-Step-up approval
+Step-up sign-off
 Vikram Rao
 What is it
 Who is it for
@@ -19609,12 +19610,10 @@ Youssef Adel
 7
 All Not shown Not shown Not shown Not shown 17.1 h (174)
 All pages
-Approval routing
-Approval speed
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
-By approver role
 By department
+By signer role
 Compliance 9.9 h (6) Fewer than 5 Fewer than 5 Fewer than 5 Not shown
 Corporate banking 12.5 h (12) 24.7 h (11) Fewer than 5 Fewer than 5 Not shown
 Credit and risk 8.8 h (7) 27 h (7) Fewer than 5 Fewer than 5 Not shown
@@ -19648,11 +19647,13 @@ Requests counted
 Retail and branches 6 h (13) 32 h (12) 72.5 h (6) Fewer than 5 Not shown
 Search people and actions
 Setup
+Sign-off routing
+Sign-off speed
 Signed in as
 Skip to the page
 Smallest group shown
 The records beyond the trail are a sample history for this demo, marked as such. Change the smallest group in the governance settings.
-Where approvals wait, by department and by kind of request. This is about the process, not about people.
+Where sign-offs wait, by department and by kind of request. This is about the process, not about people.
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
@@ -19706,15 +19707,13 @@ Where approvals wait, by department and by kind of request. This is about the pr
 31
 4
 5
-5 approvals wait in the product; none needs a stand-in today. The demo checks them and never moves them.
 5 need a person
+5 sign-offs wait in the product; none needs a stand-in today. The demo checks them and never moves them.
 6
 7
 Access or a role change
 Aisha Al Marri
 All pages
-Approval routing
-Approval speed
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Arjun Menon
 Arjun Menon has not acted within the service time. No one can stand in yet.
@@ -19771,6 +19770,8 @@ Sample steps
 Search people and actions
 Setup
 Shamma Al Zaabi
+Sign-off routing
+Sign-off speed
 Signed in as
 Signs now: Arjun Menon
 Signs now: Fatima Al Ketbi
@@ -19789,7 +19790,7 @@ Step 1: Line manager
 Step 2: General manager
 Step 2: HR manager
 Step 3: IT manager
-The live approvals
+The live sign-offs
 The only stand-in is the person who asked, and nobody signs their own request.
 The rule: A step goes to the stand-in the signing table names for that role. Never the person who asked. Never a role that already signs another step of the same request. Never someone on leave or gone. If nobody qualifies, the owner is asked to name one in the table. A step is late after 24 hours (set in the governance settings).
 The table names Fatima Al Ketbi as the stand-in. Rules used
@@ -19866,8 +19867,6 @@ When someone who must sign is away, has left or is late, the step goes to the st
 A suggested change shows here once a note is saved.
 Add a change note
 All pages
-Approval routing
-Approval speed
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 CBUAE rulebook (regulations and standards)
@@ -19915,6 +19914,8 @@ Probation policy
 Reports
 Search people and actions
 Setup
+Sign-off routing
+Sign-off speed
 Signed in as
 Skip to the page
 Sources
@@ -19995,8 +19996,6 @@ Account change counts as close to the pay date within
 All pages
 An account change takes effect after this wait. Unit: hours. Allowed 0 to 168. Now 24; starts at 24.
 Apply a reroute without a person
-Approval routing
-Approval speed
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Case binder
@@ -20020,7 +20019,7 @@ Law watch
 Modules
 MubinFlow demo: fictional data
 New joiners with no papers on file are listed. Unit: days. Allowed 14 to 120. Now 60; starts at 60.
-No attendance, sign-in or approved leave for this long. Unit: days. Allowed 14 to 180. Now 45; starts at 45.
+No attendance, sign-in or booked leave for this long. Unit: days. Allowed 14 to 180. Now 45; starts at 45.
 Numbers
 Off
 Off: each reroute is a proposal a person confirms. Allowed 0 to 1. Now 0; starts at 0.
@@ -20050,12 +20049,14 @@ Routes a stalled step to the next delegate in the table.
 Save
 Search people and actions
 Setup
-Shows where approvals wait, by department and kind.
+Shows where sign-offs wait, by department and kind.
+Sign-off routing
+Sign-off speed
 Signed in as
 Site passport
 Skip to the page
 Smallest group shown
-Step-up approval
+Step-up sign-off
 Switched off
 Switched on
 The modules this company has, what each one adds, and the numbers behind them.
@@ -20117,7 +20118,6 @@ Warn when a paper ends within (module off)
 7
 All
 All pages
-Approvals
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Book the plan
@@ -20177,6 +20177,7 @@ Roles
 Roll-call
 Search people and actions
 Setup
+Sign-offs
 Signed in as
 Signs as General manager
 Signs as HR manager
@@ -20197,7 +20198,7 @@ System role: IT administrator
 Two people
 Waiting for a plan
 Weekly pulse
-Who alone holds a skill, an approval or a system right, so you can train a second person before it matters. The list is about the capability, not about anyone's worth.
+Who alone holds a skill, a sign-off or a system right, so you can train a second person before it matters. The list is about the capability, not about anyone's worth.
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
@@ -20616,7 +20617,6 @@ Your team
 7
 Aisha Al Marri, Relationship manager
 All pages
-Approve the salary file release, due 2026-10-24
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Arjun Menon
 Ask, search or run a command
@@ -20680,6 +20680,7 @@ Search people and actions
 Setup
 Shamma Al Zaabi, Operations officer
 Shown so the numbers can be checked. None of these is a prompt.
+Sign off the salary file release, due 2026-10-24
 Signed in as
 Skills and gigs
 Skip to the page
@@ -21408,7 +21409,7 @@ Entered by HR. The forecast takes each person off the ticker after their last da
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fatima Al Ketbi Not applicable (UAE national) 22.5
 Fold the rail
-Forecast assumptions: Basic pay stays as it is today: no review, no promotion. Nobody leaves except the planned leavers entered by HR. Leave already approved counts as taken; no further leave is assumed. Leave left at a year end carries to the next year in full: the company's carry-over limit is not set here. Unpaid leave is counted as 0 days, as in the gratuity provision report.
+Forecast assumptions: Basic pay stays as it is today: no review, no promotion. Nobody leaves except the planned leavers entered by HR. Leave already booked counts as taken; no further leave is assumed. Leave left at a year end carries to the next year in full: the company's carry-over limit is not set here. Unpaid leave is counted as 0 days, as in the gratuity provision report.
 Grace Wanjiru
 Grace Wanjiru: 8 years of service
 Gratuity provision
@@ -23902,7 +23903,7 @@ Small or medium company
 Smallest group any result may show (never under 5)
 Steps the Central Bank text asks for when an authorised individual leaves, shown beside the settlement date.
 The company decides its own legal settings and stays the controller of its data. Nothing here says the product, or your use of it, is lawful.
-This is profiling (PDPL Art 1). Off for real tenants. Needs an impact assessment reference. Never automated action.
+This profiles individuals, so it is off for real tenants. Needs an impact assessment reference. Never automated action.
 Your decision
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -28271,7 +28272,7 @@ No change has been asked for. Every category is on its starting choice.
 Nothing here
 Office supplies 6670 Office supplies Not decided Required Claim Design choice, confirm with the accountant
 Operations
-Other approved expense 6690 Other claims, for review Not decided Required Claim Design choice, confirm with the accountant
+Other signed-off expense 6690 Other claims, for review Not decided Required Claim Design choice, confirm with the accountant
 Parking
 Part-day leave settings
 Pay
@@ -28330,7 +28331,7 @@ Which ledger account each kind of expense claim posts to. These are starting cho
 [aria-label] Change: Mileage, own vehicle
 [aria-label] Change: Mobile, data and internet
 [aria-label] Change: Office supplies
-[aria-label] Change: Other approved expense
+[aria-label] Change: Other signed-off expense
 [aria-label] Change: Parking
 [aria-label] Change: Per diem
 [aria-label] Change: Postage and courier
@@ -35010,8 +35011,6 @@ All pages
 Analyse the new credit file
 Announcements
 Apply the security patches
-Approve the core upgrade cut-over
-Approve the core upgrade go-live plan
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Arjun Menon
 Ask, search or run a command
@@ -35139,6 +35138,8 @@ Setup
 Shamma Al Zaabi
 Shift
 Sign off the October pay run
+Sign off the core upgrade cut-over
+Sign off the core upgrade go-live plan
 Sign off the month-end journals
 Sign off the onboarding review
 Sign off the watch-list review
@@ -35255,11 +35256,6 @@ Analyse the new credit file
 Announcements
 Answer the probation reviews
 Apply the security patches
-Approve supplier payments
-Approve the core upgrade cut-over
-Approve the core upgrade go-live plan
-Approve the model data check
-Approve the weekly roster
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Arjun Menon
 Ask, search or run a command
@@ -35394,11 +35390,16 @@ Send the visa renewal reminders
 Setup
 Shamma Al Zaabi
 Sign off payment exceptions
+Sign off supplier payments
 Sign off the October pay run
+Sign off the core upgrade cut-over
+Sign off the core upgrade go-live plan
+Sign off the model data check
 Sign off the month-end journals
 Sign off the onboarding review
 Sign off the security patch plan
 Sign off the watch-list review
+Sign off the weekly roster
 Signed in as
 Skip to the page
 Status
@@ -35484,7 +35485,6 @@ Youssef Adel
 7
 All pages
 Announcements
-Approve the core upgrade go-live plan
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Attendance today
@@ -35515,6 +35515,7 @@ Review the branch performance pack
 Search people and actions
 Setup
 Sign off the October pay run
+Sign off the core upgrade go-live plan
 Signed in as
 Skip to the page
 Status
@@ -52806,8 +52807,6 @@ All reports
 Analysis and trail
 Analysis builder
 Anomaly checks
-Approval routing
-Approval speed
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask for a report
 Ask for reports
@@ -52971,6 +52970,8 @@ Seat permissions
 Setup
 Show report
 Sign-off report
+Sign-off routing
+Sign-off speed
 Signed in as
 Skip to the page
 Social media insights
@@ -53031,9 +53032,8 @@ What was budgeted, what the ledger holds, and why they differ.
 What was posted to the books, and what waits to be.
 What will November and December cost, against the plan?
 When did each scheduled report run, and how did it go?
-Where do approvals wait, by department and kind?
+Where do sign-offs wait, by department and kind?
 Where does pay differ for people of the same grade, tenure and rating?
-Which approval steps are stalled, and who stands in?
 Which bank feeds are on, what each last read, and what it added to bank reconciliation.
 Which critical roles have no ready successor, and how strong is the bench for each?
 Which data a BI tool or spreadsheet can read, and how to connect, with a demo feed.
@@ -53048,6 +53048,7 @@ Which payroll errors were found, and how were they put right?
 Which reports are made on a rhythm, for whom, and when is the next run?
 Which salary files have been made, and for how much?
 Which seats may open website and social media insights, import data, take reports and set alerts. The General manager changes it.
+Which sign-off steps are stalled, and who stands in?
 Who did what, and has the record been changed since?
 Who has a loan or advance, and what is still owed?
 Who has completed which course, by department, what is overdue and what lapses soon.
@@ -53190,9 +53191,8 @@ Workforce ESG report
 [title] What was posted to the books, and what waits to be.
 [title] What will November and December cost, against the plan?
 [title] When did each scheduled report run, and how did it go?
-[title] Where do approvals wait, by department and kind?
+[title] Where do sign-offs wait, by department and kind?
 [title] Where does pay differ for people of the same grade, tenure and rating?
-[title] Which approval steps are stalled, and who stands in?
 [title] Which bank feeds are on, what each last read, and what it added to bank reconciliation.
 [title] Which critical roles have no ready successor, and how strong is the bench for each?
 [title] Which data a BI tool or spreadsheet can read, and how to connect, with a demo feed.
@@ -53207,6 +53207,7 @@ Workforce ESG report
 [title] Which reports are made on a rhythm, for whom, and when is the next run?
 [title] Which salary files have been made, and for how much?
 [title] Which seats may open website and social media insights, import data, take reports and set alerts. The General manager changes it.
+[title] Which sign-off steps are stalled, and who stands in?
 [title] Who did what, and has the record been changed since?
 [title] Who has a loan or advance, and what is still owed?
 [title] Who has completed which course, by department, what is overdue and what lapses soon.
@@ -55937,8 +55938,6 @@ All reports
 Analysis and trail
 Analysis builder
 Anomaly checks
-Approval routing
-Approval speed
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask for a report
 Ask for reports
@@ -56102,6 +56101,8 @@ Seat permissions
 Setup
 Show report
 Sign-off report
+Sign-off routing
+Sign-off speed
 Signed in as
 Skip to the page
 Social media insights
@@ -56162,9 +56163,8 @@ What was budgeted, what the ledger holds, and why they differ.
 What was posted to the books, and what waits to be.
 What will November and December cost, against the plan?
 When did each scheduled report run, and how did it go?
-Where do approvals wait, by department and kind?
+Where do sign-offs wait, by department and kind?
 Where does pay differ for people of the same grade, tenure and rating?
-Which approval steps are stalled, and who stands in?
 Which bank feeds are on, what each last read, and what it added to bank reconciliation.
 Which critical roles have no ready successor, and how strong is the bench for each?
 Which data a BI tool or spreadsheet can read, and how to connect, with a demo feed.
@@ -56179,6 +56179,7 @@ Which payroll errors were found, and how were they put right?
 Which reports are made on a rhythm, for whom, and when is the next run?
 Which salary files have been made, and for how much?
 Which seats may open website and social media insights, import data, take reports and set alerts. The General manager changes it.
+Which sign-off steps are stalled, and who stands in?
 Who did what, and has the record been changed since?
 Who has a loan or advance, and what is still owed?
 Who has completed which course, by department, what is overdue and what lapses soon.
@@ -56321,9 +56322,8 @@ Workforce ESG report
 [title] What was posted to the books, and what waits to be.
 [title] What will November and December cost, against the plan?
 [title] When did each scheduled report run, and how did it go?
-[title] Where do approvals wait, by department and kind?
+[title] Where do sign-offs wait, by department and kind?
 [title] Where does pay differ for people of the same grade, tenure and rating?
-[title] Which approval steps are stalled, and who stands in?
 [title] Which bank feeds are on, what each last read, and what it added to bank reconciliation.
 [title] Which critical roles have no ready successor, and how strong is the bench for each?
 [title] Which data a BI tool or spreadsheet can read, and how to connect, with a demo feed.
@@ -56338,6 +56338,7 @@ Workforce ESG report
 [title] Which reports are made on a rhythm, for whom, and when is the next run?
 [title] Which salary files have been made, and for how much?
 [title] Which seats may open website and social media insights, import data, take reports and set alerts. The General manager changes it.
+[title] Which sign-off steps are stalled, and who stands in?
 [title] Who did what, and has the record been changed since?
 [title] Who has a loan or advance, and what is still owed?
 [title] Who has completed which course, by department, what is overdue and what lapses soon.
