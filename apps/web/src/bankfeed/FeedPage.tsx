@@ -1,0 +1,176 @@
+import { useState } from "react";
+import { useDemo } from "../demo/state";
+import { formatDate } from "../i18n/format";
+import { useLocale } from "../i18n/LocaleProvider";
+import { Page } from "../ledger/bits";
+import { periodHref } from "../recon/model";
+import b from "../ui/button.module.css";
+import { Drawer } from "../ui/Drawer";
+import { PageFoot, PageHead } from "../ui/templates";
+import { useToast } from "../ui/Toast";
+import { FEED_PERIOD, type FeedFigures, type FeedKey, type FeedPull }
+  from "./model";
+import { useFeed } from "./useFeed";
+import { useSay, type Say, type WordKey } from "./words";
+import l from "../ledger/ledger.module.css";
+import s from "./bankfeed.module.css";
+
+type Fig = "last" | "received" | "matched" | "dups" | "errors";
+const FIGS: readonly Fig[] = ["last", "received", "matched", "dups",
+  "errors"];
+const figWord = (f: Fig): WordKey => `f.${f}` as WordKey;
+
+/** A feed read written as one line, for the explain drawer. */
+function readLine(say: Say, lang: "en" | "ar", p: FeedPull): string {
+  const date = formatDate(p.on, lang);
+  return p.error !== "" ? say("x.readFailed", { n: p.seq, date })
+    : say("x.read", { n: p.seq, date, received: p.received,
+      added: p.added, dups: p.duplicates });
+}
+
+/** The pulls that make a figure up, newest last. */
+function behind(f: FeedFigures, fig: Fig): FeedPull[] {
+  switch (fig) {
+    case "last": return f.lastGood === null ? [] : [f.lastGood];
+    case "errors": return f.pulls.filter((p) => p.error !== "");
+    case "matched": return f.pulls.filter((p) => p.error === "");
+    default: return f.pulls.filter((p) => p.error === "");
+  }
+}
+
+function value(say: Say, lang: "en" | "ar", f: FeedFigures, fig: Fig,
+  matched: number): string {
+  switch (fig) {
+    case "last": return f.lastGood === null ? say("state.never")
+      : formatDate(f.lastGood.on, lang);
+    case "received": return String(f.received);
+    case "matched": return String(f.feed === "demo" ? matched : 0);
+    case "dups": return String(f.duplicates);
+    case "errors": return String(f.errors);
+  }
+}
+
+function FeedCard(p: { f: FeedFigures; account: string;
+  matched: number; canRead: boolean;
+  onRead(): void; onExplain(fig: Fig): void }) {
+  const say = useSay();
+  const { lang } = useLocale();
+  const demo = p.f.feed === "demo";
+  const name = say(demo ? "demo.name" : "live.name");
+  return (
+    <section className={l.card} aria-label={name}>
+      <div className={l.cardHead}>
+        <h2 className={l.h2}>{name}</h2>
+        <strong>{say(demo ? "state.demo" : "state.none")}</strong>
+      </div>
+      <p className={s.badge} role="note">{demo
+        ? say("demo.note", { account: p.account }) : say("live.note")}</p>
+      <dl className={s.figs}>
+        {FIGS.map((fig) => (
+          <div key={fig} className={s.fig}>
+            <dt>{say(figWord(fig))}</dt>
+            <dd>{value(say, lang, p.f, fig, p.matched)}</dd>
+            <button type="button" className={s.why}
+              aria-label={`${say("f.explain")}: ${say(figWord(fig))}, ${name}`}
+              onClick={() => p.onExplain(fig)}>{say("f.explain")}</button>
+          </div>))}
+      </dl>
+      {p.canRead && (
+        <div className={l.acts}>
+          <button type="button" className={`${b.btn} ${b.primary}`}
+            onClick={p.onRead}>{say(demo ? "read" : "readLive")}</button>
+        </div>)}
+    </section>
+  );
+}
+
+function Log() {
+  const { state, data } = useDemo();
+  const say = useSay();
+  const { lang } = useLocale();
+  const rows = [...state.bankFeed.pulls].reverse();
+  return (
+    <section className={l.card} aria-label={say("log")}>
+      <h2 className={l.h2}>{say("log")}</h2>
+      {rows.length === 0 ? <p className={l.note}>{say("log.none")}</p> : (
+        <div className={s.scroll} role="region" tabIndex={0}
+          aria-label={say("log")}>
+          <table className={l.table}>
+            <thead><tr>
+              {(["n", "when", "by", "feed", "received", "new", "skipped",
+                "result"] as const).map((k) => (
+                <th key={k} scope="col">{say(`col.${k}` as WordKey)}</th>))}
+            </tr></thead>
+            <tbody>{rows.map((r) => (
+              <tr key={r.seq}>
+                <td>{r.seq}</td>
+                <td>{formatDate(r.on, lang)}</td>
+                <td>{data.employee(r.by).name[lang]}</td>
+                <td>{say(r.feed === "demo" ? "demo.name" : "live.name")}</td>
+                <td>{r.received}</td><td>{r.added}</td>
+                <td>{r.duplicates}</td>
+                <td>{say(r.error === "" ? "res.ok" : "res.fail")}</td>
+              </tr>))}
+            </tbody>
+          </table>
+        </div>)}
+    </section>
+  );
+}
+
+/** `#/ledger/feed`: which feeds are on, what they read, what they added. */
+export function FeedPage() {
+  const api = useFeed();
+  const say = useSay();
+  const { lang } = useLocale();
+  const toast = useToast();
+  const [open, setOpen] = useState<{ feed: FeedKey; fig: Fig } | null>(null);
+  const of = (k: FeedKey): FeedFigures => k === "demo" ? api.demo : api.live;
+  const read = (k: FeedKey): void => {
+    if (k === "live") {
+      void api.tryLive().then(() => toast.show(say("toast.fail")));
+      return;
+    }
+    void api.readDemo().then((r) => toast.show(say("toast.read",
+      { added: r.added, dups: r.duplicates })));
+  };
+  const shown = open === null ? null : of(open.feed);
+  const name = open === null ? "" : say(open.feed === "demo"
+    ? "demo.name" : "live.name");
+  return (
+    <Page>
+      <PageHead title={say("title")} lede={say("lede")} />
+      {!api.canRead && <p className={l.note}>
+        {say(api.locked ? "locked" : "only.hr")}</p>}
+      <FeedCard f={api.demo} account={api.account}
+        matched={api.matched} canRead={api.canRead}
+        onRead={() => read("demo")}
+        onExplain={(fig) => setOpen({ feed: "demo", fig })} />
+      <FeedCard f={api.live} account={api.account} matched={0}
+        canRead={api.canRead}
+        onRead={() => read("live")}
+        onExplain={(fig) => setOpen({ feed: "live", fig })} />
+      <Log />
+      <p className={l.note}>{say("recon.note")}</p>
+      <a className={s.link} href={periodHref(FEED_PERIOD)}>
+        {say("open.recon")}</a>
+      <Drawer open={open !== null} onClose={() => setOpen(null)}
+        title={open === null ? "" : say("x.title",
+          { feed: name, figure: say(figWord(open.fig)) })}>
+        {open !== null && shown !== null && (
+          <>
+            <p>{say(`x.${open.fig}` as WordKey)}</p>
+            <p><strong>{say(figWord(open.fig))}:</strong>{" "}
+              {value(say, lang, shown, open.fig,
+                open.feed === "demo" ? api.matched : 0)}</p>
+            <h3 className={l.h2}>{say("x.reads")}</h3>
+            {behind(shown, open.fig).length === 0
+              ? <p className={l.note}>{say("x.noReads")}</p>
+              : <ul className={s.reads}>{behind(shown, open.fig).map((p) => (
+                <li key={p.seq}>{readLine(say, lang, p)}</li>))}</ul>}
+          </>)}
+      </Drawer>
+      <PageFoot />
+    </Page>
+  );
+}

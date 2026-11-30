@@ -45,6 +45,9 @@ const LEDGER_AREAS = ["ledger.journals", "ledger.chart", "ledger.trial",
 const PAYABLES_AREAS = ["payables.suppliers", "payables.bills",
   "payables.payments", "payables.statement"];
 
+/** The bank feed status page (24dj), in Reports under Finance links. */
+const FEED_AREAS = ["ledger.feed"];
+
 /** The pay run's Finance check and Other payments (24bf). */
 const FLOW_AREAS = ["pay.check", "otherpay.list"];
 
@@ -84,7 +87,7 @@ const ADDED = {
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
     ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, "me.resign",
-    ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS, "time.warnings",
+    ...FLOW_AREAS, ...GEX_AREAS, ...FEED_AREAS, ...REQ_AREAS, "time.warnings",
     "me.warnings",
     // The leaver's own settlement page (24cl).
     "me.settlement-doc"],
@@ -135,7 +138,9 @@ const ADDED = {
     "warn-issue", "warn-grieve", "warn-answer", "warn-revoke",
     "warn-settings",
     // The settlement settings and a person's contract notice (24cl).
-    "exit-policy-set", "exit-notice-set"],
+    "exit-policy-set", "exit-notice-set",
+    // The bank feed log (24dj).
+    "feed-pull"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -146,8 +151,9 @@ const ADDED = {
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
-    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides"],
-  slices: 16,
+    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
+    "bankFeed"],
+  slices: 17,
 };
 
 /**

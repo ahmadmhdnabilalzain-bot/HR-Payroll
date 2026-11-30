@@ -68,6 +68,7 @@ export * from "./tax/einvoicing";
 export * from "./ledger";
 export * from "./vat";
 export * from "./payments";
+export * from "./bankfeed";
 export * from "./sources-emiratisation";
 export * from "./rules/emiratisation-rules";
 export * from "./emiratisation/rules-calc";
