@@ -57,7 +57,7 @@ test("docgaps: rules, list, reminder, waiver, seats",
     await expect(page.getByRole("dialog")).toBeVisible();
     await page.keyboard.press("Escape");
 
-    await asRole(page, /IT/i);
+    await asRole(page, /IT manager/i);
     await go(page, "#/docgaps");
     await expect(page.getByText("This page is not open to your role."))
       .toBeVisible();

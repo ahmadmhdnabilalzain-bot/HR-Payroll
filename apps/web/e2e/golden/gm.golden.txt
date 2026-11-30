@@ -2486,6 +2486,7 @@ Bank letter
 Checklist templates
 Custom fields
 Document types
+Employee categories
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Experience letter
 Fictional demo data. Rules as we read them.
@@ -2533,6 +2534,7 @@ Signed in as
 Skip to the page
 Software or licence
 Status
+Suspension pay policy
 Template
 The letters and requests staff can ask for, with the text and who signs. Staff fill nothing in: their record does.
 Visa or embassy letter
@@ -2617,6 +2619,96 @@ Today
 Today's clock events. Photos are records a person reviews; they prove nothing about who someone is.
 Warnings
 Work from home
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/dimport
+, General manager
+0
+14
+2
+31
+4
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Batches
+Batches rolled back
+Batches standing
+Bring people and opening balances in from a file. Read here in your browser: nothing is uploaded. Try it as a dry run first; nothing is written until you commit a batch.
+Company
+Compare old payroll
+Culture modules
+Data import
+Data location
+Data requests
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fictional demo data. Rules as we read them.
+Fold the rail
+Help
+Hide amounts
+Home
+Import
+Import settings
+Inbox
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+No batch has been committed yet.
+Opening balances file
+Operations
+Pay
+People
+People file
+People held by imports
+People import
+People with opening balances
+Personal data kept
+Privacy and retention
+Reports
+Retention run
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Why this number
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
@@ -3111,6 +3203,7 @@ Waiting for sign-off
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Company news
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Find a screen
 Fold the rail
@@ -3119,6 +3212,7 @@ Home
 How many leave days do I have
 I need a salary certificate
 Inbox
+Intranet pages
 KN
 Khalid Al Nuaimi
 Leave advance
@@ -3128,6 +3222,7 @@ Operations
 Paste a request
 Pay
 People
+People directory
 Policy answers
 Raise a concern
 Read from: the names and keywords of the screens your seat can open, and the company's own questions. It matches words and sends you on; it does not read your records or answer questions about them, and it keeps nothing you type.
@@ -3696,6 +3791,7 @@ Search people and actions
 Setup
 Signed in as
 Skip to the page
+Suspension
 The car was in the workshop
 The month's fills, and the few worth a question.
 To look at
@@ -3854,6 +3950,7 @@ All pages
 Annual leave 3 to 7 December
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Company news
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Find a screen
 Fold the rail
@@ -3861,6 +3958,7 @@ Hide amounts
 Holiday next week, family trip
 Home
 Inbox
+Intranet pages
 KN
 Khalid Al Nuaimi
 Leave advance
@@ -3870,6 +3968,7 @@ Operations
 Paste a request
 Pay
 People
+People directory
 Policy answers
 Raise a concern
 Read from: your words, the leave types open to you, your balance, the requests you already have, the company's calendar and who decides your requests. It reads dates and leave words only, keeps nothing, and guesses nothing it can say it does not know. Sending adds a waiting request exactly as the request form does. Leave only; for letters, use "Leave or letter?".
@@ -4137,12 +4236,14 @@ Answer a few plain questions. The page names the leave or letter that fits and s
 Answer two or three questions; the page names the leave type and shows the company's own rule for it.
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Company news
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Find a screen
 Fold the rail
 Hide amounts
 Home
 Inbox
+Intranet pages
 KN
 Khalid Al Nuaimi
 Leave advance
@@ -4152,6 +4253,7 @@ Operations
 Paste a request
 Pay
 People
+People directory
 Pick what the letter is for; the page names the company's letter and takes you to the request.
 Policy answers
 Raise a concern
@@ -4272,6 +4374,7 @@ Sentinel Security (fictional)
 Setup
 Signed in as
 Skip to the page
+Suspension
 The hours each vendor's agreement says against the people counted at the door this month, and what is short.
 Vendors
 [aria-label] 14 waiting
@@ -4431,6 +4534,114 @@ Wed 28 Oct None None
 [title] Search people and actions
 العربية
 ⌘K
+## #/docgaps
+, General manager
+0
+0 documents missing
+1
+10
+14
+2
+3
+31
+4
+5
+6
+7
+8
+9
+All pages
+Any
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+By rule
+Compliance
+Corporate banking
+Credit and risk
+Department
+Dependants
+Document intake
+Document library
+Documents
+Documents read
+Documents the company's own rules ask each person to hold, and who lacks them. The rules are the company's: nothing is flagged until HR defines them.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Executive office
+Expiring
+Expiry list
+Fictional demo data. Rules as we read them.
+Finance
+Fold the rail
+Government letters
+Grade
+Hide amounts
+Home
+How this is worked out: Missing now
+Human resources
+Inbox
+Information technology
+KN
+Khalid Al Nuaimi
+Missing documents
+Missing now
+MubinFlow demo: fictional data
+No reminder sent yet.
+No requirement is waived.
+No rules yet, so nothing is flagged. Define the rules, or start from the suggested list and edit it.
+Nothing is missing for this filter.
+Operations
+PRO cases
+Pay
+People
+Reminder log
+Reports
+Retail and branches
+Rules
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Visas
+Waived requirements
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
 ## #/docread
 , General manager
 14
@@ -4469,6 +4680,7 @@ Inbox
 Invoice with a wrong total
 KN
 Khalid Al Nuaimi
+Missing documents
 MubinFlow demo: fictional data
 No drafts yet. A draft appears here once you prepare one from a reading.
 Operations
@@ -4828,6 +5040,7 @@ Majid Al Ketbi
 Maria Santos
 Mariam Al Suwaidi
 Medical insurance card
+Missing documents
 Mona Elsayed
 Moza Al Kaabi
 MubinFlow demo: fictional data
@@ -4981,12 +5194,14 @@ v3.1
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Company news
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Find a screen
 Fold the rail
 Hide amounts
 Home
 Inbox
+Intranet pages
 KN
 Khalid Al Nuaimi
 Leave advance
@@ -4997,6 +5212,7 @@ Operations
 Paste a request
 Pay
 People
+People directory
 Policy answers
 Raise a concern
 Reports
@@ -5748,6 +5964,7 @@ Custom fields
 Customer service officer
 Document types
 Driver
+Employee categories
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive assistant
 Finance manager
@@ -5790,6 +6007,7 @@ Search people and actions
 Setup
 Signed in as
 Skip to the page
+Suspension pay policy
 Systems engineer
 Teller
 The chain
@@ -6000,6 +6218,7 @@ Pay intelligence settings
 Pay manually
 Pay next month
 Pay settings
+Payroll policy defaults
 People
 Reports
 Rule change preview
@@ -6114,6 +6333,7 @@ Settled
 Setup
 Signed in as
 Skip to the page
+Suspension
 Two people are paid to one account
 Two people list the same phone
 Worth a look
@@ -6228,6 +6448,7 @@ Setup
 Shamma Al Zaabi
 Signed in as
 Skip to the page
+Suspension
 The person's records stay closed until a reason is recorded. The reason and who opened the case are written to the access log.
 Vikram Rao
 Who is the case about
@@ -8990,6 +9211,7 @@ Khalid Al Nuaimi
 Left
 Lina Khoury
 Meera daughter 6 March 2027 10 March 2028
+Missing documents
 MubinFlow demo: fictional data
 Omar Farouk
 Operations
@@ -9241,6 +9463,7 @@ Pay exclusions
 Pay groups
 Pay intelligence settings
 Pay settings
+Payroll policy defaults
 People
 Per-diem days count
 Plan clause (reference and wording)
@@ -10187,6 +10410,7 @@ Download
 Download PDF
 Emiratisation and diversity
 Emission factor (kg CO2e per km, Car)
+Employees by category
 Entries and their sources
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive
@@ -10375,6 +10599,7 @@ Pay
 Pay parity, Emiratisation and diversity counts, and a commuting estimate with its method.
 People
 People and culture modules
+People import
 People who agreed at exit to hear about openings, matched to open roles.
 Personal data kept
 Privacy and retention
@@ -10695,6 +10920,7 @@ KN
 Khalid Al Nuaimi
 MubinFlow demo: fictional data
 Nafis
+News and pages
 Nothing has been shared with you.
 Operations
 Org chart
@@ -10711,6 +10937,7 @@ Shared drafts
 Shared structure drafts
 Signed in as
 Skip to the page
+Terms and categories
 What-if
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -11072,6 +11299,474 @@ over 6 years against all other tenure
 under 3 years against all other tenure
 العربية
 −4.3 points −4.6 pointsWorth a look +0.3 points
+⌘K
+## #/intranet
+, General manager
+14
+2
+31
+4
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Company news
+Directory
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fictional demo data. Rules as we read them.
+Find a screen
+Fold the rail
+Hide amounts
+Home
+Inbox
+Intranet pages
+KN
+Khalid Al Nuaimi
+Leave advance
+Leave or letter?
+Manage
+MubinFlow demo: fictional data
+My entry
+News
+News addressed to you, newest and pinned first.
+No news is addressed to you now.
+Operations
+Pages
+Paste a request
+Pay
+People
+People directory
+Policy answers
+Raise a concern
+Reports
+Request something
+Resignation
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Your settlement document
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Intranet
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/intranet/pages
+, General manager
+14
+2
+31
+4
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Company news
+Directory
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fictional demo data. Rules as we read them.
+Find a screen
+Fold the rail
+Hide amounts
+Home
+Inbox
+Intranet pages
+KN
+Khalid Al Nuaimi
+Leave advance
+Leave or letter?
+Manage
+MubinFlow demo: fictional data
+My entry
+News
+No page is addressed to you yet.
+Operations
+Pages
+Pages written by HR, grouped by menu.
+Paste a request
+Pay
+People
+People directory
+Policy answers
+Raise a concern
+Reports
+Request something
+Resignation
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Your settlement document
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Intranet
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/intranet/directory
+, General manager
+14
+2
+30 people
+31
+4
+7
+AML analyst
+Accountant
+Aisha Al Marri
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Archive clerk
+Arjun Menon
+Ask, search or run a command
+Ayesha Siddiqui
+Branch manager
+Company news
+Compliance officer
+Credit analyst
+Credit and risk manager
+Customer service officer
+Department: Compliance · Location: Head office, Abu Dhabi
+Department: Corporate banking · Location: Head office, Abu Dhabi
+Department: Credit and risk · Location: Head office, Abu Dhabi
+Department: Executive office · Location: Head office, Abu Dhabi
+Department: Finance · Location: Head office, Abu Dhabi
+Department: Human resources · Location: Head office, Abu Dhabi
+Department: Information technology · Location: Head office, Abu Dhabi
+Department: Operations · Location: Head office, Abu Dhabi
+Department: Retail and branches · Location: Al Ain branch
+Department: Retail and branches · Location: Khalidiya branch, Abu Dhabi
+Directory
+Emily Carter
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Executive assistant
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Finance manager
+Find a screen
+Fold the rail
+General manager
+Grace Wanjiru
+HR manager
+HR officer
+Hamdan Al Dhaheri
+Head of corporate banking
+Hessa Al Mheiri
+Hide amounts
+Home
+How this is worked out: People in the directory
+IT manager
+Inbox
+Intranet pages
+Jose Reyes
+Juma Al Zaabi
+KN
+Karim Saade
+Kavya Iyer
+Khalid Al Nuaimi
+Latifa Al Hammadi
+Leave advance
+Leave or letter?
+Lina Khoury
+Majid Al Ketbi
+Manage
+Maria Santos
+Mariam Al Suwaidi
+Moza Al Kaabi
+MubinFlow demo: fictional data
+My entry
+Name, job title, department or location
+Names, job titles, departments, locations and work contact details. No pay and no personal details.
+News
+Nimal Perera
+Noora Al Shamsi
+Omar Farouk
+Operations
+Operations manager
+Operations officer
+Pages
+Paste a request
+Pay
+Payments officer
+People
+People directory
+Policy answers
+Priya Nair
+Rafiq Hossain
+Raise a concern
+Rashid Al Falasi
+Relationship manager
+Relationship officer
+Reports
+Request something
+Resignation
+Saeed Al Mazrouei
+Sara Haddad
+Search people and actions
+Search the directory
+Setup
+Shamma Al Zaabi
+Signed in as
+Skip to the page
+Systems engineer
+Teller
+Vikram Rao
+Work e-mail: aisha.al.marri@zarqan-demo.test
+Work e-mail: arjun.menon@zarqan-demo.test
+Work e-mail: ayesha.siddiqui@zarqan-demo.test
+Work e-mail: emily.carter@zarqan-demo.test
+Work e-mail: fatima.al.ketbi@zarqan-demo.test
+Work e-mail: grace.wanjiru@zarqan-demo.test
+Work e-mail: hamdan.al.dhaheri@zarqan-demo.test
+Work e-mail: hessa.al.mheiri@zarqan-demo.test
+Work e-mail: jose.reyes@zarqan-demo.test
+Work e-mail: juma.al.zaabi@zarqan-demo.test
+Work e-mail: karim.saade@zarqan-demo.test
+Work e-mail: kavya.iyer@zarqan-demo.test
+Work e-mail: khalid.al.nuaimi@zarqan-demo.test
+Work e-mail: latifa.al.hammadi@zarqan-demo.test
+Work e-mail: lina.khoury@zarqan-demo.test
+Work e-mail: majid.al.ketbi@zarqan-demo.test
+Work e-mail: maria.santos@zarqan-demo.test
+Work e-mail: mariam.al.suwaidi@zarqan-demo.test
+Work e-mail: moza.al.kaabi@zarqan-demo.test
+Work e-mail: nimal.perera@zarqan-demo.test
+Work e-mail: noora.al.shamsi@zarqan-demo.test
+Work e-mail: omar.farouk@zarqan-demo.test
+Work e-mail: priya.nair@zarqan-demo.test
+Work e-mail: rafiq.hossain@zarqan-demo.test
+Work e-mail: rashid.al.falasi@zarqan-demo.test
+Work e-mail: saeed.al.mazrouei@zarqan-demo.test
+Work e-mail: sara.haddad@zarqan-demo.test
+Work e-mail: shamma.al.zaabi@zarqan-demo.test
+Work e-mail: vikram.rao@zarqan-demo.test
+Work e-mail: youssef.adel@zarqan-demo.test
+Work phone: +971 4 000 0001
+Work phone: +971 4 000 0002
+Work phone: +971 4 000 0003
+Work phone: +971 4 000 0004
+Work phone: +971 4 000 0005
+Work phone: +971 4 000 0006
+Work phone: +971 4 000 0007
+Work phone: +971 4 000 0008
+Work phone: +971 4 000 0009
+Work phone: +971 4 000 0010
+Work phone: +971 4 000 0011
+Work phone: +971 4 000 0012
+Work phone: +971 4 000 0013
+Work phone: +971 4 000 0015
+Work phone: +971 4 000 0016
+Work phone: +971 4 000 0017
+Work phone: +971 4 000 0018
+Work phone: +971 4 000 0019
+Work phone: +971 4 000 0020
+Work phone: +971 4 000 0021
+Work phone: +971 4 000 0022
+Work phone: +971 4 000 0023
+Work phone: +971 4 000 0024
+Work phone: +971 4 000 0025
+Work phone: +971 4 000 0026
+Work phone: +971 4 000 0027
+Work phone: +971 4 000 0028
+Work phone: +971 4 000 0029
+Work phone: +971 4 000 0030
+Work phone: +971 4 000 0031
+Your settlement document
+Youssef Adel
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Intranet
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/intranet/manage
+, General manager
+14
+2
+31
+4
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Company grades
+Cost centres
+Directory
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Everyone
+Fictional demo data. Rules as we read them.
+Fold the rail
+Group staff
+Hide amounts
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+Manage
+Manage news
+MubinFlow demo: fictional data
+My entry
+News
+News and pages
+No news written yet.
+Operations
+Org chart
+Overview
+Pages
+Pay
+People
+Positions
+Reports
+Search people and actions
+Setup
+Shared structure drafts
+Signed in as
+Skip to the page
+Terms and categories
+Write news, choose who it is for, then publish. A draft is seen by nobody else.
+You can read this page. HR writes and publishes.
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Intranet
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
 ⌘K
 ## #/it/requests
 , General manager
@@ -11756,6 +12451,7 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask for an advance
 Ask for part of your salary before a planned vacation. The chain this company sets signs it off, within its limits. Once signed off, the pay run takes it back in instalments.
 Ask, search or run a command
+Company news
 Days of notice before the first day away
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Every request
@@ -11768,6 +12464,7 @@ Home
 In the next pay run
 In the pay month of the person's return
 Inbox
+Intranet pages
 KN
 Khalid Al Nuaimi
 Leave advance
@@ -11783,6 +12480,7 @@ Operations
 Paste a request
 Pay
 People
+People directory
 Policy answers
 Raise a concern
 Recovery starts
@@ -12454,6 +13152,7 @@ Pay exclusions
 Pay groups
 Pay intelligence settings
 Pay settings
+Payroll policy defaults
 People
 Per diem 6650 Per diem allowances No VAT line Not needed Claim Design choice, confirm with the accountant
 Postage and courier 6550 Postage and courier Not decided Required Claim Design choice, confirm with the accountant
@@ -12807,6 +13506,7 @@ NP
 NS
 Needs action 7
 Needs attention
+News and pages
 Next pay
 Nimal Perera
 Noora Al Shamsi
@@ -12842,6 +13542,7 @@ Signed in as
 Skip to the page
 Staff number
 Table and sheet view
+Terms and categories
 Time
 VR
 Vikram Rao
@@ -12924,6 +13625,7 @@ Home
 Inbox
 KN
 Khalid Al Nuaimi
+Missing documents
 MubinFlow demo: fictional data
 Operations
 PRO cases
@@ -14204,6 +14906,7 @@ Documents
 Download
 Download PDF
 Egypt
+Employees by category
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive
 Fictional demo data. Rules as we read them.
@@ -14340,6 +15043,7 @@ Emily Carter Medical insurance 16 November 2026 20 Within 30 days
 Emily Carter Passport 14 January 2029 810 Later
 Emily Carter Residence visa 17 March 2028 507 Later
 Employee Document Expires Days left Status
+Employees by category
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive
 Fatima Al Ketbi Emirates ID 16 June 2028 598 Later
@@ -14652,6 +15356,7 @@ Documents: Documents ending in 30 days Visas, Emirates IDs and passports. Start 
 Documents: Documents past expiry Already out of date. Nothing to do. 0
 Download
 Download PDF
+Employees by category
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive
 Fictional demo data. Rules as we read them.
@@ -14794,6 +15499,7 @@ Cost: Gross plus employer cost we can work out Partial: 14 UAE nationals have no
 Documents
 Download
 Download PDF
+Employees by category
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Every row repeats a figure from its own report. The gratuity figure is an estimate, not a booked amount. Figures with a dotted line open how they are worked out.
 Executive
@@ -15029,6 +15735,7 @@ Data: Import sample 12 rows read: 4 ready, 3 to review, 5 to fix. Checked 27 Oct
 Documents
 Download
 Download PDF
+Employees by category
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive
 Fictional demo data. Rules as we read them.
@@ -16988,6 +17695,7 @@ Cut payment errors before the year end Payments returned because of my errors Jo
 Documents
 Download
 Download PDF
+Employees by category
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive
 Finish the year's appraisal round Self-assessments received Fatima Al Ketbi 85% 100% 85%
@@ -18088,6 +18796,7 @@ Shifts and branches
 Signed in as
 Skip to the page
 Swap and cover requests
+Temp staffing
 Vikram Rao
 Waiting
 Who
@@ -19391,6 +20100,7 @@ Pay groups
 Pay intelligence settings
 Pay settings
 Payday
+Payroll policy defaults
 People
 Rule change preview
 Salary file settings
@@ -19461,6 +20171,7 @@ Pay exclusions
 Pay groups
 Pay intelligence settings
 Pay settings
+Payroll policy defaults
 Phone allowance
 Rule change preview
 Salary file settings
@@ -20468,6 +21179,7 @@ Our run against your current system. 12 people in the file: 6 match exactly, 6 d
 Parallel run: October
 Pay
 People
+People import
 Person Ours Old system Difference Result Likely cause
 Personal data kept
 Print
@@ -20544,6 +21256,7 @@ Cost centre code
 Custom fields
 Document types
 Emergency contact
+Employee categories
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Extra employee fields
 Extra fields never go in the salary file and never change a payslip figure. They are kept with the employee record and can be added to reports. No values are held yet (as of 27 Oct 2026).
@@ -20586,6 +21299,7 @@ Several choices. Optional. Helps plan branch cover.
 Signed in as
 Skip to the page
 Staff badge number
+Suspension pay policy
 Text. Optional. Head office only.
 Text. Optional. Matches the door badge.
 Text. Optional. Shown masked on screen.
@@ -21973,6 +22687,7 @@ Jose Reyes
 KN
 Khalid Al Nuaimi
 Majid Al Ketbi
+Missing documents
 MubinFlow demo: fictional data
 Operations
 PRO cases
@@ -22699,6 +23414,7 @@ Shifts and branches
 Signed in as
 Skip to the page
 T
+Temp staffing
 Try a leave
 Vikram Rao
 W
@@ -22775,6 +23491,7 @@ Home
 Inbox
 KN
 Khalid Al Nuaimi
+Missing documents
 MubinFlow demo: fictional data
 Notices and queries from authorities, answered by HR.
 Operations
@@ -24347,6 +25064,7 @@ Jose Reyes
 KN
 Khalid Al Nuaimi
 Majid Al Ketbi
+Missing documents
 MubinFlow demo: fictional data
 Next step
 Open
@@ -26262,6 +26980,7 @@ Copy link
 Documents
 Download
 Download PDF
+Employees by category
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive
 Fictional demo data. Rules as we read them.
@@ -26732,6 +27451,7 @@ Kavya Iyer is in probation
 Kavya Iyer joined
 Khalid Al Nuaimi
 MubinFlow demo: fictional data
+News and pages
 On 15 Oct 2026
 On 5 Oct 2026
 Open seats
@@ -26751,6 +27471,7 @@ Setup
 Shared structure drafts
 Signed in as
 Skip to the page
+Terms and categories
 This month
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -26904,6 +27625,7 @@ Maria Santos
 Mariam Al Suwaidi
 Moza Al Kaabi
 MubinFlow demo: fictional data
+News and pages
 Nimal Perera
 Noora Al Shamsi
 Omar Farouk
@@ -26941,6 +27663,7 @@ Skip to the page
 Status
 Systems engineer
 Teller
+Terms and categories
 Vacant
 Vacant since 16 Oct 2026
 Vikram Rao
@@ -27029,6 +27752,7 @@ KN
 Khalid Al Nuaimi
 Khalidiya branch, Abu Dhabi
 MubinFlow demo: fictional data
+News and pages
 Operations
 Org chart
 Overview
@@ -27044,6 +27768,7 @@ Signed in as
 Sites
 Skip to the page
 Staff across sites
+Terms and categories
 Where people work today, by department. As of 27 Oct 2026.
 [aria-label] 14 waiting
 [aria-label] 2
@@ -27157,6 +27882,7 @@ Information technology
 KN
 Khalid Al Nuaimi
 MubinFlow demo: fictional data
+News and pages
 One cost centre for each department. Gross is this month's pay run.
 Operations
 Org chart
@@ -27173,6 +27899,7 @@ Setup
 Shared structure drafts
 Signed in as
 Skip to the page
+Terms and categories
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
@@ -27811,6 +28538,7 @@ Lina Khoury
 MS
 Mariam Al Suwaidi
 MubinFlow demo: fictional data
+News and pages
 No team
 Operations
 Operations manager
@@ -27831,6 +28559,7 @@ Setup
 Shared structure drafts
 Signed in as
 Skip to the page
+Terms and categories
 VR
 Vikram Rao
 Who reports to whom, from the General manager down.
@@ -28147,6 +28876,7 @@ New joiners start here as Credit and risk manager, Finance manager, HR manager, 
 New joiners start here as Customer service officer, Executive assistant, Operations officer, Payments officer
 New joiners start here as General manager
 New joiners start here as Head of corporate banking
+News and pages
 Operations
 Operations manager · Operations
 Operations officer · Operations
@@ -28180,6 +28910,7 @@ Starts at 8A, Senior manager
 Starts at 9A, Head of division
 Systems engineer · Information technology
 Teller · Retail and branches
+Terms and categories
 Your grade
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -28401,6 +29132,7 @@ Credit and risk manager · Credit and risk
 Custom fields
 Customer service officer · Retail and branches
 Document types
+Employee categories
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive
 Executive assistant · Executive office
@@ -28487,6 +29219,7 @@ Starts at 6A, Senior specialist
 Starts at 7A, Manager
 Starts at 8A, Senior manager
 Starts at 9A, Head of division
+Suspension pay policy
 Systems engineer · Information technology
 Teller · Retail and branches
 The grade ladder, the pay band of each grade and sub-grade, and where each position starts.
@@ -28779,6 +29512,7 @@ Medical fitness report.pdf
 Medical report, Priya Nair
 Medical report, Rafiq Hossain
 Medical report, Youssef Adel
+Missing documents
 MubinFlow demo: fictional data
 Not filed yet
 Operations
@@ -29000,6 +29734,7 @@ Maria Santos
 Mariam Al Suwaidi
 Medical insurance
 Medical report
+Missing documents
 Moza Al Kaabi
 MubinFlow demo: fictional data
 Nimal Perera
@@ -29076,6 +29811,455 @@ Youssef Adel
 [title] Search people and actions
 العربية
 ⌘K
+## #/pterms/people
+, General manager
+14
+2
+31
+4
+7
+Aisha Al Marri
+All categories
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Arjun Menon
+Ask, search or run a command
+Ayesha Siddiqui
+Categories
+Category
+Category report
+Company grades
+Contingent: agency or contractor
+Cost centres
+Emily Carter
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Everyone
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Find a person
+Fixed-term
+Fold the rail
+Grace Wanjiru
+Group staff
+Hamdan Al Dhaheri
+Hessa Al Mheiri
+Hide amounts
+Home
+Inbox
+Intern
+Jose Reyes
+Juma Al Zaabi
+KN
+Karim Saade
+Kavya Iyer
+Khalid Al Nuaimi
+Latifa Al Hammadi
+Lina Khoury
+Majid Al Ketbi
+Maria Santos
+Mariam Al Suwaidi
+Moza Al Kaabi
+MubinFlow demo: fictional data
+News and pages
+Nimal Perera
+No category yet
+No probation · 8 h a day · Not a shift worker
+Noora Al Shamsi
+Omar Farouk
+Operations
+Org chart
+Overview
+Part-time
+Pay
+Payroll policy
+People
+People and terms
+People and their terms
+Permanent
+Positions
+Priya Nair
+Probation to 1 November 2024 · 8 h a day · Not a shift worker
+Probation to 13 October 2023 · 8 h a day · Not a shift worker
+Probation to 15 May 2024 · 8 h a day · Not a shift worker
+Probation to 16 September 2024 · 8 h a day · Not a shift worker
+Probation to 17 March 2026 · 8 h a day · Not a shift worker
+Probation to 18 January 2023 · 8 h a day · Not a shift worker
+Probation to 26 July 2023 · 8 h a day · Not a shift worker
+Probation to 27 July 2024 · 8 h a day · Not a shift worker
+Probation to 4 April 2027 · 8 h a day · Not a shift worker
+Probation to 4 June 2026 · 8 h a day · Not a shift worker
+Probation to 7 April 2026 · 8 h a day · Not a shift worker
+Rafiq Hossain
+Rashid Al Falasi
+Reports
+Saeed Al Mazrouei
+Sara Haddad
+Search people and actions
+Setup
+Shamma Al Zaabi
+Shared structure drafts
+Signed in as
+Skip to the page
+Terms and categories
+The terms and pay terms in force today, the category, and any change waiting for the General manager.
+Vikram Rao
+Youssef Adel
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/pterms
+, General manager
+0
+1
+14
+2
+31
+4
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Categories
+Category report
+Cut-off day
+Days of pay one unjustified absence day costs
+Deductions
+End of service
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expense accounts
+Explain
+Fictional demo data. Rules as we read them.
+Fold the rail
+Hide amounts
+Home
+In force on 27 October 2026
+Inbox
+KN
+Khalid Al Nuaimi
+Most one typed one-off may be
+MubinFlow demo: fictional data
+Nearest
+No cap set
+No day set
+No version saved yet: these are the starting values.
+Operations
+Overtime below this many minutes is not paid
+Overtime is rounded to a multiple of (minutes)
+Pay
+Pay calendar
+Pay elements
+Pay exclusions
+Pay groups
+Pay intelligence settings
+Pay settings
+Payment account policy
+Payment accounts must be
+Payroll policy
+Payroll policy defaults
+People
+People and terms
+Reports
+Rounding
+Rule change preview
+Salary file settings
+Search people and actions
+Set in Pay settings: Open Pay settings
+Setup
+Signed in as
+Skip to the page
+The company's payroll policy defaults, each person's terms in force, and the employee categories. A change is a new version with its own date; none is edited in place.
+UAE accounts
+Versions of the policy
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Where these values come from
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+hold
+العربية
+⌘K
+## #/pterms/categories
+, General manager
+14
+2
+31
+4
+7
+A category is never removed: people may be placed in it.
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Categories
+Category report
+Checklist templates
+Contingent: agency or contractor
+Counts in the headcount reports shown here
+Custom fields
+Document types
+Employee categories
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fictional demo data. Rules as we read them.
+Fold the rail
+Grades and levels
+Hide amounts
+Hiring setup
+Home
+Inbox
+Jobs and grades
+KN
+KPI library
+Khalid Al Nuaimi
+Letter templates
+MubinFlow demo: fictional data
+Name in Arabic
+Name in English
+Operations
+PRO
+Paid through this payroll
+Pay
+Payroll policy
+People
+People and terms
+Receives gratuity accrual, per client policy
+Receives leave
+Reports
+Request templates
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Suspension pay policy
+The company's list. Each flag is the client's own policy; the starting values are only a place to begin.
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Contingent: agency or contractor: Contingent: agency or contractor
+[aria-label] Contingent: agency or contractor: Counts in the headcount reports shown here
+[aria-label] Contingent: agency or contractor: Paid through this payroll
+[aria-label] Contingent: agency or contractor: Receives gratuity accrual, per client policy
+[aria-label] Contingent: agency or contractor: Receives leave
+[aria-label] Display and language
+[aria-label] Employee categories
+[aria-label] Fixed-term: Contingent: agency or contractor
+[aria-label] Fixed-term: Counts in the headcount reports shown here
+[aria-label] Fixed-term: Paid through this payroll
+[aria-label] Fixed-term: Receives gratuity accrual, per client policy
+[aria-label] Fixed-term: Receives leave
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Intern: Contingent: agency or contractor
+[aria-label] Intern: Counts in the headcount reports shown here
+[aria-label] Intern: Paid through this payroll
+[aria-label] Intern: Receives gratuity accrual, per client policy
+[aria-label] Intern: Receives leave
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Part-time: Contingent: agency or contractor
+[aria-label] Part-time: Counts in the headcount reports shown here
+[aria-label] Part-time: Paid through this payroll
+[aria-label] Part-time: Receives gratuity accrual, per client policy
+[aria-label] Part-time: Receives leave
+[aria-label] Permanent: Contingent: agency or contractor
+[aria-label] Permanent: Counts in the headcount reports shown here
+[aria-label] Permanent: Paid through this payroll
+[aria-label] Permanent: Receives gratuity accrual, per client policy
+[aria-label] Permanent: Receives leave
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/pterms/report
+, General manager
+0 people
+14
+2
+30 people
+31
+4
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Board report
+Categories
+Category report
+Contingent
+Contingent: agency or contractor
+Counted in the headcount reports shown here: 0 of 30
+Counts of people on the roster today. The figures are of these pages only; no other headcount moves.
+Documents
+Employees by category
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Executive
+Explain
+Fictional demo data. Rules as we read them.
+Fixed-term
+Fold the rail
+HR dashboard
+Headcount
+Hide amounts
+Home
+IT dashboard
+Inbox
+Intern
+KN
+Khalid Al Nuaimi
+Leave
+MubinFlow demo: fictional data
+Nationality
+No category yet
+OKR report
+Operations
+Owner brief
+Part-time
+Pay
+Payroll policy
+People
+People and terms
+Permanent
+Reports
+Safety incidents report
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Workforce ESG report
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] How the counts are made
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
 ## #/people/papers/pro
 , General manager
 14
@@ -29103,6 +30287,7 @@ Home
 Inbox
 KN
 Khalid Al Nuaimi
+Missing documents
 MubinFlow demo: fictional data
 Nothing here yet
 Nothing is with the PRO. Open Documents expiring and choose Share with PRO.
@@ -29176,6 +30361,7 @@ Custom fields
 Demo: no email leaves this browser
 Document types
 Email
+Employee categories
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 Firm
@@ -29209,6 +30395,7 @@ Search people and actions
 Setup
 Signed in as
 Skip to the page
+Suspension pay policy
 The outside firm that handles visas, cards, licences and cover with the authorities. HR shares a paper with it from Documents expiring.
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -30015,6 +31202,7 @@ Data room
 Did the bank pay what the payroll said, and what is left to explain?
 Document expiry
 Emiratisation optimiser
+Employees by category
 Employer cost
 Error-remedy record
 Every account with its debits and credits, which balance.
@@ -30038,6 +31226,7 @@ How does the workforce look for the company's own sustainability reporting?
 How has pay moved from January to October?
 How is this pay run, in a few numbers?
 How long do IT requests take, and is the stock enough?
+How many people are in each employee category today.
 How many people of each nationality work here?
 How many safety incidents were logged each month, and how serious were they?
 How much gratuity is the company carrying, by department?
@@ -30168,6 +31357,7 @@ Workforce ESG report
 [title] How has pay moved from January to October?
 [title] How is this pay run, in a few numbers?
 [title] How long do IT requests take, and is the stock enough?
+[title] How many people are in each employee category today.
 [title] How many people of each nationality work here?
 [title] How many safety incidents were logged each month, and how serious were they?
 [title] How much gratuity is the company carrying, by department?
@@ -32031,6 +33221,7 @@ Did the bank pay what the payroll said, and what is left to explain?
 Document expiry
 Each report comes straight from this month's data. Download it as a spreadsheet or print it.
 Emiratisation optimiser
+Employees by category
 Employer cost
 Error-remedy record
 Every account with its debits and credits, which balance.
@@ -32054,6 +33245,7 @@ How does the workforce look for the company's own sustainability reporting?
 How has pay moved from January to October?
 How is this pay run, in a few numbers?
 How long do IT requests take, and is the stock enough?
+How many people are in each employee category today.
 How many people of each nationality work here?
 How many safety incidents were logged each month, and how serious were they?
 How much gratuity is the company carrying, by department?
@@ -32183,6 +33375,7 @@ Workforce ESG report
 [title] How has pay moved from January to October?
 [title] How is this pay run, in a few numbers?
 [title] How long do IT requests take, and is the stock enough?
+[title] How many people are in each employee category today.
 [title] How many people of each nationality work here?
 [title] How many safety incidents were logged each month, and how serious were they?
 [title] How much gratuity is the company carrying, by department?
@@ -32715,6 +33908,7 @@ Department 1 January Joined Left Now Turnover
 Documents
 Download
 Download PDF
+Employees by category
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Everyone 30 1 1
 Executive
@@ -32816,6 +34010,7 @@ Copy link
 Documents
 Download
 Download PDF
+Employees by category
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive
 Fictional demo data. Rules as we read them.
@@ -32937,6 +34132,7 @@ Each figure comes from the same data as the pay run, the headcount, leave and do
 Egypt
 Employed on the report date
 Employed on the report date; 30 on 1 January
+Employees by category
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive
 Executive office
@@ -33158,6 +34354,7 @@ Credit and risk
 Documents
 Download
 Download PDF
+Employees by category
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive
 Executive dashboard
@@ -33641,6 +34838,7 @@ f6d7eca9...24d8
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Company news
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fatima Al Ketbi decides.
 Fictional demo data. Rules as we read them.
@@ -33650,6 +34848,7 @@ Fold the rail
 Hide amounts
 Home
 Inbox
+Intranet pages
 KN
 Khalid Al Nuaimi
 Leave advance
@@ -33661,6 +34860,7 @@ Operations
 Paste a request
 Pay
 People
+People directory
 Policy answers
 Raise a concern
 Reports
@@ -34885,6 +36085,7 @@ Omar Farouk, line 4
 Operations
 Pay
 People
+People import
 Person
 Personal data kept
 Privacy and retention
@@ -34992,6 +36193,7 @@ Nothing here says the product holds a certification, has passed an audit, or mee
 Operations
 Pay
 People
+People import
 People with access
 Personal data kept
 Privacy and retention
@@ -35436,6 +36638,7 @@ Operations
 Pay
 Pay and bank
 People
+People import
 Personal data kept
 Privacy and retention
 Reports
@@ -35538,6 +36741,7 @@ Operations
 Pay
 Pay and bank
 People
+People import
 Personal data kept
 Privacy and retention
 Reports
@@ -35646,6 +36850,7 @@ Open
 Operations
 Pay
 People
+People import
 Person
 Personal data kept
 Privacy and retention
@@ -35746,6 +36951,7 @@ Operations
 Pay
 Pay and bank
 People
+People import
 Personal data kept
 Privacy and retention
 Reports
@@ -35863,6 +37069,7 @@ Pay exclusions
 Pay groups
 Pay intelligence settings
 Pay settings
+Payroll policy defaults
 People
 Person Department Overtime in October Before After Difference
 Planned change to overtime pay from the November 2026 run (hypothetical, for demonstration)
@@ -36607,6 +37814,7 @@ Pay exclusions
 Pay groups
 Pay intelligence settings
 Pay settings
+Payroll policy defaults
 People
 Probation is at most six months. From the law
 Probation, at most
@@ -36729,6 +37937,7 @@ Pay exclusions
 Pay groups
 Pay intelligence settings
 Pay settings
+Payroll policy defaults
 Pension, court debt, overpayment, violation, damage, scheme, loan
 People
 Recovering an overpayment
@@ -36853,6 +38062,7 @@ Pay intelligence settings
 Pay run date
 Pay settings
 Payday, 30 Oct
+Payroll policy defaults
 People
 Previous
 Reports
@@ -36960,6 +38170,7 @@ Pay for someone with no bank account stays out of the file until an IBAN is ente
 Pay groups
 Pay intelligence settings
 Pay settings
+Payroll policy defaults
 People
 People in this month's file
 Reports
@@ -37058,6 +38269,7 @@ Pay
 Pension for UAE nationals
 Pension for UAE nationals employed in Abu Dhabi may fall under the Abu Dhabi pension fund rather than the federal fund; the rate must be confirmed with the fund before payroll. Not included in this figure.
 People
+People import
 People on file
 Personal data kept
 Privacy and retention
@@ -37179,6 +38391,7 @@ Credit and risk. Grade 8, 1 person
 Custom fields
 Customer service officer
 Document types
+Employee categories
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive assistant
 Executive office. Grade 10, 1 person
@@ -37233,6 +38446,7 @@ Search people and actions
 Setup
 Signed in as
 Skip to the page
+Suspension pay policy
 Systems engineer
 Teller
 The job titles in use and the pay grades behind them. A grade sets the range a person's basic pay sits in.
@@ -37296,6 +38510,7 @@ Custom fields
 Document types
 Document types and reminders
 Emirates ID
+Employee categories
 Employment contract
 Ends 21 November 2026
 Ends 8 November 2026
@@ -37335,6 +38550,7 @@ Search people and actions
 Setup
 Signed in as
 Skip to the page
+Suspension pay policy
 The papers kept for each person, and how early a reminder is raised before one ends.
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -37394,6 +38610,7 @@ Ask, search or run a command
 Checklist templates
 Custom fields
 Document types
+Employee categories
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Experience letter
 Fatima Al Ketbi, HR manager
@@ -37425,6 +38642,7 @@ Setup
 Signed by
 Signed in as
 Skip to the page
+Suspension pay policy
 The wording behind each letter HR issues. Open one to see it filled in for a person.
 Used
 [aria-label] 14 waiting
@@ -37488,6 +38706,7 @@ Checklist
 Checklist templates
 Custom fields
 Document types
+Employee categories
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 Fold the rail
@@ -37517,6 +38736,7 @@ Setup
 Signed in as
 Skip to the page
 Steps
+Suspension pay policy
 The steps made for each new joiner and each leaver, who owns them and when they fall due.
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -37594,6 +38814,7 @@ Credit files reviewed within 5 days
 Custom fields
 Customer queries solved the same day
 Document types
+Employee categories
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive office. Target 100 %
 Executive office. Target 75 %
@@ -37660,6 +38881,7 @@ Skip to the page
 Staff engagement score
 Staff trained on AML rules
 Supplier invoices paid on time
+Suspension pay policy
 The goals departments pick from, and the review periods they are scored in.
 Watch-list accounts reviewed each month
 [aria-label] 14 waiting
@@ -37860,6 +39082,7 @@ Pay exclusions
 Pay groups
 Pay intelligence settings
 Pay settings
+Payroll policy defaults
 Pension
 Pension for UAE nationals employed in Abu Dhabi may fall under the Abu Dhabi pension fund rather than the federal fund; the rate must be confirmed with the fund before payroll. Not included in this figure.
 People
@@ -38249,6 +39472,7 @@ Shifts
 Shifts and branches
 Signed in as
 Skip to the page
+Temp staffing
 The rule pack and the company settings find nothing to say about this week.
 Vikram Rao
 Who works where, week by week. Patterns fill the weeks; people's own days off and leave are respected; each change says what it would do before you put it on.
@@ -38764,6 +39988,263 @@ Variance
 −
 −AED 19,325.52
 −AED 6,130.64
+⌘K
+## #/suspension
+, General manager
+14
+2
+31
+4
+7
+A suspension is a recorded state in a person's file. HR opens it, the General manager signs off or declines, and HR lifts it. Any effect on pay follows the client's own policy and is shown as a figure only.
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Case binder
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fictional demo data. Rules as we read them.
+Fold the rail
+Fuel card fills
+Hide amounts
+History
+Home
+In force
+Inbox
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+Nothing here yet.
+Operations
+Outsourced vendors
+Pay
+Pay policy
+Payroll checks
+People
+Reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Suspension
+Waiting for the General manager
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/suspension/settings
+, General manager
+14
+2
+31
+4
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Checklist templates
+Custom fields
+Days in a month for a day's rate
+Document types
+Employee categories
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fictional demo data. Rules as we read them.
+Fold the rail
+Full pay
+Grades and levels
+Half pay
+Hide amounts
+Hiring setup
+Hold pay for review
+Home
+Inbox
+Jobs and grades
+KN
+KPI library
+Khalid Al Nuaimi
+Letter templates
+MubinFlow demo: fictional data
+No change to pay (the client has not chosen)
+Operations
+PRO
+Pay
+Pay during a suspension
+People
+Reports
+Request templates
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Suspension pay policy
+The figure is shown and exported only. It is not applied to the pay run.
+Unpaid
+Version 0
+What happens to pay during a suspension is the client's own policy. Until the client chooses, pay does not change.
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/tempstaff
+, General manager
+14
+2
+31
+4
+7
+A temp can be scheduled only against an agency whose licence check is recorded here and has not passed its review date. The check itself is yours: this page keeps the licence number you wrote down and the day you checked it. It checks nothing and says nothing about any authority.
+Agencies
+Agency name
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Check again by
+Checked by
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fictional demo data. Rules as we read them.
+Fold the rail
+Hide amounts
+Home
+Inbox
+Invoice check
+KN
+Khalid Al Nuaimi
+Late and absent
+Leave the check date empty to register now and record the check later. Nobody can be scheduled until it is recorded.
+Licence checked on
+Licence number (as you wrote it)
+Minimum on shift
+MubinFlow demo: fictional data
+My schedule
+My shifts
+No agency is registered yet.
+Operations
+Pay
+People
+Planning
+Register an agency
+Reports
+Rosters
+Schedule
+Schedules
+Search people and actions
+Setup
+Shifts and branches
+Signed in as
+Skip to the page
+Temp staffing
+Temps
+Temps from licensed agencies: who is scheduled, the hours, and a check of each agency's invoice. Temps are not employees.
+Timesheets
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Register an agency
+[aria-label] Sections
+[aria-label] Temp staffing
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
 ⌘K
 ## #/time-off/more/comp-off
 , General manager
@@ -39604,6 +41085,7 @@ Shifts and rosters
 Signed in as
 Skip to the page
 T
+Temp staffing
 Vikram Rao H
 W
 Waiting
@@ -39709,6 +41191,7 @@ Shifts and branches
 Signed in as
 Skip to the page
 Status
+Temp staffing
 Week
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -39825,6 +41308,7 @@ Shamma Al Zaabi 19 – – None None
 Shifts and branches
 Signed in as
 Skip to the page
+Temp staffing
 Vikram Rao 19 2 h 30 min 2 h 30 min None None
 Youssef Adel 19 – – 27 October (21 min) None
 [aria-label] 14 waiting
