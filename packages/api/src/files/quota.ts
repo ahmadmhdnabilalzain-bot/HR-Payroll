@@ -25,7 +25,9 @@ export async function checkFileQuota(ctx: FileCtx): Promise<void> {
     `SELECT count(*) FILTER (WHERE uploaded_by = $2)::int AS mine,
        count(*)::int AS all FROM files
      WHERE company_id = $1 AND uploaded_at >= $3::timestamptz
-       AND coalesce(attached_to, '') NOT LIKE 'letter:%'`,
+       AND coalesce(attached_to, '') NOT LIKE 'letter:%'
+       AND NOT EXISTS (SELECT 1 FROM files_quarantine q
+         WHERE q.company_id = files.company_id AND q.file_id = files.id)`,
     [c, ctx.user!.id, since]);
   const scope = (r?.mine ?? 0) >= FILE_QUOTA.perUserPerDay ? "user"
     : (r?.all ?? 0) >= FILE_QUOTA.perCompanyPerDay ? "company" : null;

@@ -149,12 +149,28 @@ export function loadConfig(env: Env): Config {
 }
 
 /**
+ * A login that bypasses row-level security (JOBS_LIST_DATABASE_URL) is
+ * for the one-off key rotation only. The serving API, the migration and
+ * the other jobs refuse to start with it in their environment, so a
+ * leaked environment of those processes never holds it.
+ */
+export function jobsListProblems(env: Env): string[] {
+  const v = env.JOBS_LIST_DATABASE_URL;
+  return v === undefined || v === "" ? [] : [
+    "JOBS_LIST_DATABASE_URL must not be set here: only " +
+    "`main.ts rotate-master-key` may be given a login that bypasses " +
+    "row-level security"];
+}
+
+/**
  * The entry points' loader (main.ts, deploy/serve.ts): loadConfig,
  * with the production rules added and every problem listed at once.
  */
-export function loadStartConfig(env: Env): Config {
+export function loadStartConfig(env: Env,
+  opts: { allowJobsList?: boolean } = {}): Config {
   const problems = [...problemsOf(env),
-    ...(isProduction(env) ? productionProblems(env) : [])];
+    ...(isProduction(env) ? productionProblems(env) : []),
+    ...(opts.allowJobsList === true ? [] : jobsListProblems(env))];
   if (problems.length > 0) refuse(problems);
   return loadConfig(env);
 }

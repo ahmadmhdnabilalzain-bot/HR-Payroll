@@ -125,17 +125,23 @@ export function pgTimeConcurrencyCases(
 
   it("purge-wfh as the deployed roles purges every company (N3)",
     async () => {
-      const { db, admin, owner } = await open();
+      const { db, admin } = await open();
       await seedTwoCompanies(admin);
       for (const c of [COMPANY_A, COMPANY_B]) {
         await admin.query(`UPDATE wfh_settings SET retention_days = 30
           WHERE company_id = $1`, [c]);
       }
-      const n = await purgeAllCompanies(owner, db,
+      const n = await purgeAllCompanies(db,
         { now: () => new Date("2026-06-01T00:00:00Z") });
       expect(n).toBeGreaterThanOrEqual(2);
       const left = await admin.query("SELECT 1 FROM wfh_activity_minutes");
       expect(left).toEqual([]);
+      // Moved, not deleted: both companies' rows are in the archive.
+      const kept = await admin.query<{ company_id: string }>(
+        "SELECT DISTINCT company_id FROM wfh_activity_minutes_archive");
+      expect(kept.map((r) => r.company_id).sort())
+        .toEqual([COMPANY_A, COMPANY_B]);
+      // No ALTER TABLE: row-level security stays forced on companies.
       const forced = await admin.query<{ f: boolean }>(`SELECT
         relforcerowsecurity AS f FROM pg_class WHERE relname = 'companies'
         AND relnamespace = (SELECT oid FROM pg_namespace

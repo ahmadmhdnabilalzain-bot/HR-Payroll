@@ -26,23 +26,14 @@ export async function recordConsent(tx: Db, companyId: string,
 }
 
 /**
- * Erasure at withdrawal (PDPL Art 15): the employee's pauses
- * and every tracking sample. Returns the number of sample rows.
+ * Erasure at withdrawal (PDPL Art 15): the employee's pauses and every
+ * tracking sample leave use. They move to the archive and are never
+ * deleted (LEDGER 24ak). Returns the number of sample rows.
  */
-export async function eraseOnWithdraw(tx: Db, companyId: string,
+export async function eraseOnWithdraw(tx: Db, _companyId: string,
   employeeId: string): Promise<number> {
   // Open pauses too: they are tracking data as well (review N6).
-  await tx.query("DELETE FROM wfh_pauses WHERE company_id = $1 AND " +
-    "employee_id = $2", [companyId, employeeId]);
-  return eraseSamples(tx, companyId, employeeId);
-}
-
-async function eraseSamples(tx: Db, companyId: string,
-  employeeId: string): Promise<number> {
-  let n = 0;
-  for (const t of ["wfh_activity_minutes", "wfh_location_samples"]) {
-    n += (await tx.query(`DELETE FROM ${t} WHERE company_id = $1 AND ` +
-      "employee_id = $2 RETURNING 1", [companyId, employeeId])).length;
-  }
-  return n;
+  const [r] = await tx.query<{ activity: number; locations: number }>(
+    "SELECT * FROM archive_wfh_data($1, NULL, 'withdrawal')", [employeeId]);
+  return (r?.activity ?? 0) + (r?.locations ?? 0);
 }

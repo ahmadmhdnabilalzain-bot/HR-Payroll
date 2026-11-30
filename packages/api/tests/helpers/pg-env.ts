@@ -43,23 +43,37 @@ async function dbName(admin: Db): Promise<string> {
   return r!.d;
 }
 
-/** A fresh schema, migrated by the owner, with both handles. */
-export async function freshPgPair(runtimeMax = 10,
-  runtimeOpts: PgOptions = {}): Promise<DbPair & { owner: Db }> {
+/** A new empty schema: the owner handle (not migrated) and an admin. */
+export async function emptySchema(ownerMax = 1)
+  : Promise<{ owner: Db; admin: Db; schema: string }> {
   const schema = `t_${process.pid}_${n++}`;
   const root = await openPg(ADMIN_URL!, { max: 1 });
   await ensureRoles(root);
   await root.exec(`CREATE SCHEMA ${schema} AUTHORIZATION ${OWNER}`);
   await root.close();
-  const owner = await openPg(urlFor(OWNER, schema), { max: 1 });
-  await migrate(owner, MIGRATIONS_DIR);
+  const owner = await openPg(urlFor(OWNER, schema), { max: ownerMax });
   const admin = await openPg(urlFor(null, schema), { max: 2 });
+  opened.push(admin, owner);
+  return { owner, admin, schema };
+}
+
+/** The runtime login's handle on a schema, as payroll_runtime. */
+export async function runtimeOn(schema: string, admin: Db,
+  runtimeMax = 10, runtimeOpts: PgOptions = {}): Promise<Db> {
   await admin.exec(
     `GRANT payroll_app TO ${RUNTIME} WITH INHERIT FALSE, SET TRUE`);
   const db = await openPg(urlFor(RUNTIME, schema), { ...runtimeOpts,
     max: runtimeMax });
-  // The owner handle stays open for jobs that run as the owner role.
-  opened.push(admin, db, owner);
+  opened.push(db);
+  return db;
+}
+
+/** A fresh schema, migrated by the owner, with both handles. */
+export async function freshPgPair(runtimeMax = 10,
+  runtimeOpts: PgOptions = {}): Promise<DbPair & { owner: Db }> {
+  const { owner, admin, schema } = await emptySchema();
+  await migrate(owner, MIGRATIONS_DIR);
+  const db = await runtimeOn(schema, admin, runtimeMax, runtimeOpts);
   return { db, admin, owner };
 }
 

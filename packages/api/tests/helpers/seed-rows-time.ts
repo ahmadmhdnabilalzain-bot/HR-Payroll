@@ -122,4 +122,20 @@ async function seedWfhRows(admin: Db, c: string, emp: string) {
        attendance_id, at, lat_e3, lng_e3, source) VALUES ($1, $2, $3, $4,
        $5, 1500, 1500, 'phone')`, [rowId(c, "9b"), c, emp, rowId(c, "a4"),
       AT]);
+  // The archive tables (2034): one moved row of each kind.
+  await admin.query(
+    `INSERT INTO wfh_activity_minutes_archive (company_id, employee_id,
+       attendance_id, at, active, reason)
+     VALUES ($1, $2, $3, $4, true, 'retention')`,
+    [c, emp, rowId(c, "a4"), AT]);
+  await admin.query(
+    `INSERT INTO wfh_location_samples_archive (id, company_id, employee_id,
+       attendance_id, at, lat_e3, lng_e3, source, reason) VALUES ($1, $2,
+       $3, $4, $5, 1500, 1500, 'phone', 'retention')`,
+    [rowId(c, "9c"), c, emp, rowId(c, "a4"), AT]);
+  await admin.query(
+    `INSERT INTO wfh_pauses_archive (id, company_id, employee_id,
+       attendance_id, started_at, ended_at, reason)
+     VALUES ($1, $2, $3, $4, $5, $5, 'withdrawal')`,
+    [rowId(c, "9d"), c, emp, rowId(c, "a4"), AT]);
 }

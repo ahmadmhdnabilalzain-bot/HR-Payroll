@@ -72,4 +72,60 @@ describe("migrate", () => {
     expect(names.map((r) => r.name)).not.toContain("900_broken.sql");
     await db.close();
   });
+
+  it("records a checksum per file and refuses an edited applied file",
+    async () => {
+      const dir = mkdtempSync(join(tmpdir(), "mig-"));
+      writeFileSync(join(dir, "100_a.sql"), "CREATE TABLE a1 (id int);");
+      const db = await openPglite();
+      await migrate(db, dir);
+      const [row] = await db.query<{ checksum: string }>(
+        "SELECT checksum FROM schema_migrations");
+      expect(row?.checksum).toMatch(/^[0-9a-f]{64}$/);
+      expect(await migrate(db, dir)).toEqual([]);
+      writeFileSync(join(dir, "100_a.sql"), "CREATE TABLE a1 (id bigint);");
+      await expect(migrate(db, dir)).rejects.toMatchObject(
+        { code: "MIGRATION_CHANGED" });
+      await db.close();
+    });
+
+  it("backfills a missing checksum once, then holds the file to it",
+    async () => {
+      const dir = mkdtempSync(join(tmpdir(), "mig-"));
+      writeFileSync(join(dir, "100_a.sql"), "CREATE TABLE a1 (id int);");
+      const db = await openPglite();
+      await migrate(db, dir);
+      await db.exec("UPDATE schema_migrations SET checksum = NULL");
+      expect(await migrate(db, dir)).toEqual([]);
+      const [row] = await db.query<{ checksum: string | null }>(
+        "SELECT checksum FROM schema_migrations");
+      expect(row?.checksum).not.toBeNull();
+      await db.close();
+    });
+
+  it("refuses a new file numbered at or below an applied one",
+    async () => {
+      const dir = mkdtempSync(join(tmpdir(), "mig-"));
+      writeFileSync(join(dir, "100_a.sql"), "SELECT 1;");
+      writeFileSync(join(dir, "300_c.sql"), "SELECT 1;");
+      const db = await openPglite();
+      await migrate(db, dir);
+      writeFileSync(join(dir, "200_b.sql"), "SELECT 1;");
+      await expect(migrate(db, dir)).rejects.toMatchObject(
+        { code: "MIGRATION_ORDER" });
+      const names = await db.query<{ name: string }>(
+        "SELECT name FROM schema_migrations ORDER BY name");
+      expect(names.map((r) => r.name)).toEqual(["100_a.sql", "300_c.sql"]);
+      await db.close();
+    });
+
+  it("refuses two files that share a number", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "mig-"));
+    writeFileSync(join(dir, "100_a.sql"), "SELECT 1;");
+    writeFileSync(join(dir, "100_b.sql"), "SELECT 1;");
+    const db = await openPglite();
+    await expect(migrate(db, dir)).rejects.toMatchObject(
+      { code: "MIGRATION_NUMBER" });
+    await db.close();
+  });
 });
