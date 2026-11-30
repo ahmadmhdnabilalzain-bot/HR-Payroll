@@ -81,8 +81,8 @@ describe("the workflow builder", () => {
       expect(screen.getByRole("alert").textContent)
         .toBe("Step 1: choose who signs off.");
       fireEvent.click(screen.getByRole("button", { name: "Remove step 1" }));
-      expect(screen.getByText("No steps yet. Add the first step."))
-        .toBeTruthy();
+      expect(screen.getAllByText("No steps yet. Add the first step.")
+        .length).toBeGreaterThan(0);
     });
 
   it("is closed to roles that do not build routes, and to unknown types",

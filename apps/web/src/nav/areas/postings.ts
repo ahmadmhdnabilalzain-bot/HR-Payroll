@@ -17,7 +17,7 @@ export const AREAS: readonly Area[] = [
     keywords: "job postings board post close repost demo board career " +
       "page vacancy advert publish requisition" },
   { id: "people.rec-pool-match", section: "people", group: "hiring",
-    label: { en: "Pool and alumni match", ar: "مطابقة المخزون والخريجين" },
+    label: { en: "Pool and alumni", ar: "المخزون والخريجين" },
     status: "live", archetype: "custom", roles: OFFICE,
     route: go("pool-match"),
     keywords: "talent pool alumni match skills department invite to " +
