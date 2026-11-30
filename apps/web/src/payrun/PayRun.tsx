@@ -16,7 +16,7 @@ import { FixStep } from "./FixStep";
 import { stepOf, STEPS, type StepId } from "./model";
 import { PayStep } from "./PayStep";
 import { ReviewStep } from "./ReviewStep";
-import { RunBar } from "./RunBar";
+import { RunHead } from "./RunHead";
 import s from "./PayRun.module.css";
 import { FAIL_OPEN_MS } from "../ui/seen";
 import { safeAnimate } from "../ui/safeAnimate";
@@ -112,7 +112,7 @@ function RunSteps(p: ViewProps) {
   const prev = STEPS[at - 1];
   return (
     <>
-    <RunBar step={step} go={go} />
+    <RunHead step={step} go={go} />
     <div className={s.page}>
       <div key={step} className={s.swap} data-dir={dir} ref={swap}>
         <Suspense fallback={<p className={s.loading}>

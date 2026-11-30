@@ -61,6 +61,8 @@ test("Home states the month: net, file, held, against September",
 test("HR Waiting for a decision is 4, and four people wait",
   async ({ page }) => {
     await page.goto("/");
+    await page.getByText("All priorities and the rest of Home",
+      { exact: true }).click();
     const tile = page.locator("li", { has: page.getByText(
       "Waiting for a decision", { exact: true }) }).last();
     await expect(tile).toBeVisible();
@@ -127,6 +129,7 @@ test("a month: add a person, fix both IBANs, sign off, file, payslip",
     await go(page, "#/pay-run/approve");
     await page.getByRole("button", { name:
       /Demo: switch to Khalid Al Nuaimi/ }).click();
+    await page.getByLabel(/I reviewed the changes/).check();
     await page.getByRole("button", { name: "Sign off pay run" }).click();
     await page.getByRole("button", { name: "Sign off anyway" }).click();
     await expect(page.getByText("Sign-off recorded")).toBeVisible();

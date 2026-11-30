@@ -129,6 +129,8 @@ test("leave-left-reads-one-way-on-me-and-home", async ({ page }) => {
 
 test("hr-home-is-a-priority-board-in-urgency-order", async ({ page }) => {
   await page.goto("/");
+  await page.getByText("All priorities and the rest of Home",
+      { exact: true }).click();
   const board = page.getByRole("region", { name: "Priorities" });
   const tiles = board.getByRole("list", { name: "Priorities" })
     .getByRole("article");
@@ -149,6 +151,8 @@ test("gm-board-leads-with-decisions-and-hr-handles-the-rest",
   async ({ page }) => {
     await page.goto("/");
     await asRole(page, "General manager");
+    await page.getByText("All priorities and the rest of Home",
+      { exact: true }).click();
     const board = page.getByRole("region", { name: "Priorities" });
     await expect(board.getByRole("article").first().getByRole("heading"))
       .toHaveText("Decisions");

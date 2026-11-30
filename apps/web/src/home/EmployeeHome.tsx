@@ -11,6 +11,8 @@ import {
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
+import { AskField } from "../shell/AskField";
+import { EverydayTiles } from "../ui/EverydayTiles";
 import { ClockCard } from "../clock/ClockCard";
 import { HoursBelow } from "../hrflags/Short";
 import { Inbox } from "./inbox/Inbox";
@@ -72,6 +74,11 @@ export function EmployeeHome(p: { above?: ReactNode } = {}) {
             onClick={() => setAsking(true)}>{t("home.requestLeave")}</button>
         </section>
       </div>
+      <section className={s.tiles} aria-labelledby="self-jobs">
+        <h2 id="self-jobs" className={s.label}>{t("home.jobsTitle")}</h2>
+        <EverydayTiles />
+        <AskField />
+      </section>
       <ClockCard />
       <nav className={s.card} aria-label={t("inbox.todayAtWork")}>
         <h2 className={s.label}>{t("inbox.todayAtWork")}</h2>

@@ -1,0 +1,292 @@
+/* List and record side by side (design D). The panes scroll on their
+ * own; the page itself does not. */
+.page {
+  display: grid;
+  grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+.listPane {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  padding: var(--space-4) var(--space-4) var(--space-5) 0;
+  border-inline-end: 1px solid var(--color-divider-strong);
+}
+
+[dir="rtl"] .listPane {
+  padding: var(--space-4) 0 var(--space-5) var(--space-4);
+}
+
+.listHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 400;
+}
+
+.count,
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.title .count {
+  font-size: var(--text-md);
+}
+
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+}
+
+.view {
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.view[aria-selected="true"] {
+  border-block-end-color: var(--color-text);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.view:focus-visible,
+.tab:focus-visible,
+.row:focus-visible {
+  outline: var(--focus-w, 2px) solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.search {
+  min-block-size: 44px;
+  box-sizing: border-box;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 16px;
+}
+
+.rows {
+  max-block-size: 70vh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.rows li {
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  inline-size: 100%;
+  min-block-size: 52px;
+  padding: var(--space-2) var(--space-2);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--d-hover, 120ms) var(--ease);
+}
+
+.row:hover {
+  background: var(--color-surface-2);
+}
+
+/* The selected row: a tone tint and a full hairline, never a bar on
+ * one side. */
+[aria-selected="true"] > .row {
+  background: var(--color-surface-2);
+  box-shadow: inset 0 0 0 1px var(--color-text);
+}
+
+.who {
+  display: grid;
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.name {
+  margin: 0;
+  font-size: var(--text-md);
+}
+
+.status {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.empty {
+  padding-block: var(--space-5);
+  border-block-start: var(--rule-w, 2px) solid var(--color-text);
+}
+
+.emptyTitle {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xl);
+  font-weight: 400;
+}
+
+.tableLink {
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.record {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  min-inline-size: 0;
+  padding: var(--space-4) 0 var(--space-6) var(--space-6);
+}
+
+[dir="rtl"] .record {
+  padding: var(--space-4) var(--space-6) var(--space-6) 0;
+}
+
+.lede {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.facts,
+.rowsList {
+  margin: 0;
+}
+
+.facts > div,
+.rowsList > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 200px) minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.facts dt,
+.rowsList dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.facts dd,
+.rowsList dd {
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.rowsList .sum {
+  border-block-start: var(--rule-w, 2px) solid var(--color-text);
+  font-weight: 600;
+}
+
+.tabs {
+  display: flex;
+  gap: var(--space-5);
+  border-block-end: 1px solid var(--color-divider-strong);
+}
+
+.tab {
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+  border-block-end-color: var(--color-text);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.plain {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history li {
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.change {
+  margin: 0;
+  font-size: var(--text-md);
+}
+
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--space-4);
+  }
+
+  .listPane,
+  [dir="rtl"] .listPane {
+    padding: var(--space-4) 0;
+    border-inline-end: 0;
+  }
+
+  .record,
+  [dir="rtl"] .record {
+    padding-inline: 0;
+    border-block-start: 1px solid var(--color-divider-strong);
+  }
+
+  .rows {
+    max-block-size: 50vh;
+  }
+
+  .facts > div,
+  .rowsList > div {
+    grid-template-columns: minmax(88px, 120px) minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+}

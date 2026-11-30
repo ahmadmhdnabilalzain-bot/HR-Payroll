@@ -43,7 +43,7 @@ export function PageHeader(p: { crumbs: HeaderCrumb[]; title: string;
           <ol>
             {p.crumbs.map((c) => (
               <li key={`${c.label}${c.href ?? ""}`}>
-                {c.href === undefined ? <span>{c.label}</span>
+                {c.href === undefined ? <span data-static="">{c.label}</span>
                   : <a href={c.href}>{c.label}</a>}
                 <span className={s["sep"]} aria-hidden="true">/</span>
               </li>
@@ -51,7 +51,7 @@ export function PageHeader(p: { crumbs: HeaderCrumb[]; title: string;
           </ol>
         </nav>
       )}
-      <div className={s["row"]}>
+      <div className={s["row"]} data-static="">
         <h1 className={s["title"]}>{p.title}</h1>
         {p.state !== undefined && (
           <span className={s["state"]} data-tone={tone}>

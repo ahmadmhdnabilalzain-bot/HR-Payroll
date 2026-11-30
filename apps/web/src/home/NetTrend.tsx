@@ -2,7 +2,9 @@ import { fils, type Fils } from "@payroll/engine";
 import { useRef } from "react";
 import { hrefOf } from "../demo/route";
 import { useLocale } from "../i18n/LocaleProvider";
+import { useDemo } from "../demo/state";
 import { usePay } from "../pay/load";
+import { amountsHidden } from "../ui/mask";
 import type { PastRunView } from "../pay/types";
 import { Money } from "../ui/Money";
 import { Avatar } from "../ui/Avatar";
@@ -30,8 +32,9 @@ interface Pt {
  * headroom (net pay moves about 2% a month), so the line shows the
  * shape; the real figures sit on the first and last points.
  */
-function pointsOf(runs: PastRunView[]): Pt[] {
-  const nets = runs.map((r) => Number(r.net));
+function pointsOf(runs: PastRunView[], hidden: boolean): Pt[] {
+  // Hide amounts: the line's shape is a figure too, so it goes flat.
+  const nets = runs.map((r) => hidden ? 0 : Number(r.net));
   const lo = Math.min(...nets);
   const hi = Math.max(...nets);
   const span = Math.max(hi - lo, 1);
@@ -60,7 +63,7 @@ export function NetTrend() {
   const fig = useRef<HTMLElement>(null);
   // Each point opens its own month's variance; a point pointed at or
   // focused shows its figure; the last two months always show theirs.
-  const pts = pointsOf(runs);
+  const pts = pointsOf(runs, amountsHidden(useDemo().state));
   const paid = runs.filter((r) => r.paid).length;
   const last = runs.at(-1);
   const first = runs[0];

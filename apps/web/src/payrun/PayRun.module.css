@@ -1481,3 +1481,20 @@
   font-size: var(--text-sm);
   font-weight: 600;
 }
+
+/* Design D: sections are ruled, not carded (no surface, no shadow). */
+.group,
+.fileNow,
+.fileCard {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  border-block-start: var(--rule-w, 2px) solid var(--color-text);
+}
+
+.stepTitle {
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: -0.2px;
+}

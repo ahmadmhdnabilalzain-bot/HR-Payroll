@@ -71,6 +71,7 @@ test("owner-brief-and-dashboards-follow-the-story", async ({ page },
   await page.getByRole("button", { name:
     /Demo: switch to Khalid Al Nuaimi/ })
     .click();
+  await page.getByLabel(/I reviewed the changes/).check();
   await page.getByRole("button", { name: "Sign off pay run" }).click();
   // Six checks are open: the GM signs over them knowingly.
   await page.getByRole("button", { name: "Sign off anyway" }).click();

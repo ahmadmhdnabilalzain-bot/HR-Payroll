@@ -24,6 +24,13 @@ async function asRole(page: Page, name: string): Promise<void> {
 async function home(page: Page): Promise<void> {
   await page.evaluate(() => { location.hash = "#/home"; });
   await expect(page.locator("#run-title")).toBeVisible();
+  // The rest of Home (the old board, lists and charts) is one
+  // disclosure under the decision lists.
+  const rest = page.locator("details#all-priorities");
+  if (await rest.getAttribute("open") === null) {
+    await rest.locator("summary").click();
+    await page.evaluate(() => scrollTo(0, 0));
+  }
   await expect(page.locator("#dept-title")).toBeVisible();
 }
 
@@ -172,11 +179,19 @@ for (const [role, name] of [["hr", null],
     // The hero links the pay run's Pay and Review steps (the sign-off
     // step is reached from there and from Decisions).
     expect(hrefs).toEqual(expect.arrayContaining([
-      "#/pay-run/fix", "#/pay-run/pay", "#/pay-run/review",
-      "#/reports/summary",
+      "#/pay-run/fix", "#/pay-run/pay", "#/reports/summary",
       "#/people/papers/pension", "#/reports/departments",
       "#/home/tasks/soon",
-      ...(role === "hr" ? ["#/time-off", "#approvals-title"] : [])]));
+      ...(role === "hr" ? ["#/time-off"] : [])]));
+    // The decisions card in the rest of Home still scrolls to the list.
+    if (role === "hr") {
+      expect(await page.locator("a[href='#approvals-title']").count())
+        .toBeGreaterThan(0);
+    }
+    // The spine links Review, Sign off and File by name.
+    const spine = page.getByRole("list", { name: "Pay run progress" });
+    await expect(spine.getByRole("link", { name: /Review/ }))
+      .toHaveAttribute("href", "#/pay-run/review");
     // Every department, the Executive office too, opens the same report.
     const depts = page.locator("section[aria-labelledby='dept-title'] " +
       "[data-rowlink]");

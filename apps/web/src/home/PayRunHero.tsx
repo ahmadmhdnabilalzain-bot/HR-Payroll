@@ -20,7 +20,7 @@ import { useFirstReveal } from "../ui/firstReveal";
 import { RollDigits } from "../ui/RollDigits";
 import { CardIban } from "./CardIban";
 import { StatusAction, StatusSentence } from "./StatusLead";
-import { currentStepHref, StepTracker } from "./StepTracker";
+import { currentStepHref } from "./StepTracker";
 import tl from "./TextLink.module.css";
 import { usePhone } from "./usePhone";
 import nt from "./NetTrend.module.css";
@@ -63,16 +63,12 @@ export function PayRunHero() {
   const card = useRef<HTMLElement>(null);
   useHeightTween(card, phase);
   return (
-    <>
-    <StatusSentence />
     <section ref={card} className={s.hero} aria-labelledby="run-title"
       data-card=""
       data-hero-first={first}>
-      {first && !phone && (
-        <span className={s.sheen} aria-hidden="true" />
-      )}
       <div className={s.top}>
         <div className={s.lead}>
+          <StatusSentence />
           <div className={s.netCard}>
             <div className={s.figureRow}>
               <p className={s.figure} data-hero-figure="">
@@ -98,6 +94,8 @@ export function PayRunHero() {
           </div>
           <ReadyBar total={h.headcount} file={h.sifTotalFils}
             held={h.heldNetFils} />
+          <p className={s.caveat}>{t("home.netNote", {
+            count: run.people.filter((x) => x.national).length })}</p>
           <div className={s.slot} data-reserve={reserve}>
             {editing !== null ? (
               <CardIban issue={editing} onDone={() => setEditing(null)} />
@@ -105,9 +103,7 @@ export function PayRunHero() {
               <>
                 <div className={s.act}>
                   <StatusAction onIban={edit} />
-                  <StepTracker />
                 </div>
-                <p className={s.caveat}>{h.netNote[lang]}</p>
               </>
             )}
           </div>
@@ -119,7 +115,6 @@ export function PayRunHero() {
         )}
       </div>
     </section>
-    </>
   );
 }
 

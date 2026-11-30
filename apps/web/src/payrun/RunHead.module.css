@@ -1,0 +1,13 @@
+.head {
+  display: grid;
+  gap: var(--space-5);
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: var(--space-4) var(--space-6) 0;
+}
+
+@media (max-width: 760px) {
+  .head {
+    padding-inline: var(--space-4);
+  }
+}

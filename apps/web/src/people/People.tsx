@@ -16,6 +16,7 @@ import { More } from "./more/More";
 import { PastPayslip } from "./PastPayslip";
 import { Payslip } from "./Payslip";
 import { PeopleList } from "./PeopleList";
+import { PeopleWorkspace } from "./PeopleWorkspace";
 import { Profile } from "./Profile";
 import { Safety } from "./safety/Safety";
 import { Talent } from "./talent/Talent";
@@ -50,11 +51,12 @@ export function People(p: ViewProps) {
   if (id === "recruiting") return <Recruiting rest={p.rest.slice(1)} />;
   if (id === "requests") return <Requests rest={p.rest} />;
   if (id === "more") return <More rest={p.rest.slice(1)} />;
+  if (id === "table" && state.role !== "employee") return <PeopleList />;
   if (id === "department" && state.role !== "employee") {
     return <PeopleList key={sub ?? ""} dept={sub} />;
   }
   const who = id ?? (state.role === "employee" ? me : undefined);
-  if (who === undefined) return <PeopleList />;
+  if (who === undefined) return <PeopleWorkspace />;
   if (data.people.person(who) === null) {
     return <Outside text="notFound" />;
   }

@@ -54,10 +54,10 @@ export function StatusSentence() {
   return (
     <header className={s.lead}>
       <div className={s.slot}>
-        <h1 key={sentence} id="run-title" className={s.sentence}
+        <h2 key={sentence} id="run-title" className={s.sentence}
           data-late={late}>
           {sentence}
-        </h1>
+        </h2>
         {ghost !== null && (
           <p className={`${s.sentence} ${s.ghost}`} aria-hidden="true"
             onAnimationEnd={() => setGhost(null)}>{ghost}</p>
