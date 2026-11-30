@@ -4,11 +4,12 @@ import { cleanIban, ibanValid, maskIbanTail, sampleIban }
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
 import { buttonClass } from "../ui/Button";
+import { DataTable } from "../ui/DataTable";
 import { useToast } from "../ui/Toast";
 import { Amt, crumb, Page, Status, Tabs } from "./Bits";
 import { mayWork } from "./access";
 import { billTotal } from "./bills";
-import type { SupplierFields } from "./model";
+import type { Supplier, SupplierFields } from "./model";
 import { fmtTrn } from "./util";
 import { usePay, type Pay } from "./usePay";
 import { bankOf, pendingChange, supplierOf } from "./world";
@@ -38,28 +39,29 @@ export function SupplierList(p: { pay: Pay }) {
         href={hrefOf("payables", "suppliers", "new")}>{say("sup.add")}</a>
         : undefined}>
       <Tabs at="suppliers" say={say} />
-      <ul className={s.rows}>
-        {w.suppliers.map((x) => {
-          const bills = w.bills.filter((y) => y.supplierId === x.id);
-          const wait = pendingChange(w, x.id) !== undefined;
-          return (
-            <li key={x.id} className={s.row}>
-              <div className={s.rowMain}>
-                <a href={hrefOf("payables", "suppliers", x.id)}>
-                  <strong>{pay.lang === "ar" && x.nameAr !== "" ? x.nameAr
-                    : x.name}</strong></a>
-                <span className={s.muted}>{x.trn === "" ? say("sup.noTrn")
-                  : `${say("sup.trn")} ${fmtTrn(x.trn)}`}</span>
-                <span className={s.muted}>{hintOf(pay, x.id)}</span>
-                <span className={s.muted}>
-                  {bills.length === 1 ? say("sup.billCount1")
-                  : say("sup.billCount", { n: bills.length })}</span>
-              </div>
-              <Status state={wait ? "waiting" : "booked"}
-                word={wait ? say("st.waiting") : say("sup.active")} />
-            </li>);
-        })}
-      </ul>
+      <DataTable caption={say("sup.title")} rows={w.suppliers}
+        rowKey={(x) => x.id}
+        href={(x) => hrefOf("payables", "suppliers", x.id)}
+        columns={[
+          { key: "name", head: say("sup.name"), cell: (x) =>
+            pay.lang === "ar" && x.nameAr !== "" ? x.nameAr : x.name },
+          { key: "trn", head: say("sup.trn"), cell: (x) =>
+            x.trn === "" ? say("sup.noTrn") : fmtTrn(x.trn) },
+          { key: "acct", head: say("sup.acctTitle"), cell: (x) =>
+            hintOf(pay, x.id) },
+          { key: "bills", head: say("tab.bills"), cell: (x) => {
+            const n = w.bills.filter((y) => y.supplierId === x.id).length;
+            return n === 1 ? say("sup.billCount1")
+              : say("sup.billCount", { n });
+          } },
+          // "Active" on every row says nothing: the column is there
+          // only while some supplier is waiting for a sign-off.
+          ...(changes === 0 ? [] : [{ key: "status",
+            head: say("col.status"), cell: (x: Supplier) =>
+              pendingChange(w, x.id) !== undefined
+                ? <Status state="waiting" word={say("st.waiting")} />
+                : <Status state="booked" word={say("sup.active")} /> }]),
+        ]} />
     </Page>
   );
 }

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { maskIbanTail } from "../demo/data/governance";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
+import { DataTable } from "../ui/DataTable";
 import { Empty } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { AmountInput, Amt, crumb, Page, Status, Tabs } from "./Bits";
@@ -80,27 +81,28 @@ export function BatchList(p: { pay: Pay; pre?: string }) {
               {say("pay.propose")}</button></div>
         </>)}
       <h2 className={s.h2}>{say("pay.batches")}</h2>
-      <ul className={s.rows}>
-        {w.batches.map((x) => (
-          <li key={x.id} className={s.row}>
-            <div className={s.rowMain}>
-              <a href={hrefOf("payables", "payments", x.id)}>
-                <strong>{x.ref}</strong></a>
-              <span className={s.muted}>
-                {x.billIds.length === 1 ? say("pay.count1")
-                  : say("pay.count", { n: x.billIds.length })},
-                {" "}{pay.who(x.by)}, {pay.day(x.on)}
-              </span>
-              {x.state === "paid" && <span className={s.muted}>
+      <DataTable caption={say("pay.batches")} rows={w.batches}
+        rowKey={(x) => x.id}
+        href={(x) => hrefOf("payables", "payments", x.id)}
+        columns={[
+          { key: "ref", head: say("col.batch"), cell: (x) => x.ref },
+          { key: "bills", head: say("tab.bills"), cell: (x) =>
+            x.billIds.length === 1 ? say("pay.count1")
+              : say("pay.count", { n: x.billIds.length }) },
+          { key: "by", head: say("col.prepared"), cell: (x) =>
+            `${pay.who(x.by)}, ${pay.day(x.on)}` },
+          { key: "amount", head: say("bill.total"), end: true,
+            cell: (x) => <Amt n={batchTotal(w, x)} /> },
+          { key: "status", head: say("col.status"), cell: (x) => (
+            <>
+              <Status state={x.state} word={say(WORD[x.state])} />
+              {x.state === "paid" && <span className={s.cellNote}>
                 {confirmedBatch(rec, x.id) ? say("pay.confirmed")
                   : say("pay.notOnStatement")}</span>}
-            </div>
-            <div className={s.rowSide}>
-              <Status state={x.state} word={say(WORD[x.state])} />
-              <Amt n={batchTotal(w, x)} />
-            </div>
-          </li>))}
-      </ul>
+            </>) },
+        ]}
+        totals={{ ref: say("bill.total"), amount: <Amt n={w.batches
+          .reduce((n, x) => n + batchTotal(w, x), 0)} /> }} />
     </Page>
   );
 }

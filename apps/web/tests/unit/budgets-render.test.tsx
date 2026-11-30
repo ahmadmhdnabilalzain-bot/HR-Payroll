@@ -64,6 +64,16 @@ describe("Budgets pages", () => {
     });
   }
 
+  it("lists the budgets as a table with the total at the end", async () => {
+    const { container } = await show(["plan"], "hr", false);
+    await screen.findByRole("heading", { level: 1 }, LONG);
+    const table = container.querySelector("table")!;
+    expect(table.querySelectorAll("tbody tr").length).toBeGreaterThan(0);
+    expect([...table.querySelectorAll("th[data-end]")]
+      .map((h) => h.textContent)).toEqual(["Total"]);
+    expect(container.querySelector("[data-state]")).toBeNull();
+  });
+
   it("shows the seeded budget's amounts when they are not hidden",
     async () => {
       const { container } = await show(["plan", "bud-s1"], "hr", false);

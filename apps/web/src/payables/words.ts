@@ -136,6 +136,8 @@ export const EN = {
   "bill.fromReading": "Started from a document that was read.",
   "bill.line": "Line", "bill.net": "Net", "bill.vat": "VAT",
   "bill.total": "Total", "bill.owed": "Owed to the supplier",
+  "col.status": "Status", "col.batch": "Batch",
+  "col.prepared": "Prepared",
   "bill.number": "Bill number",
   "bill.dupNote": "This looks like a bill already on file ({n}). A " +
     "reason is needed to send it.",
@@ -405,6 +407,8 @@ export const AR: Record<WordKey, string> = {
   "bill.fromReading": "بدأت من مستند تمت قراءته.",
   "bill.line": "البند", "bill.net": "الصافي", "bill.vat": "الضريبة",
   "bill.total": "الإجمالي", "bill.owed": "المستحق للمورّد",
+  "col.status": "الحالة", "col.batch": "الدفعة",
+  "col.prepared": "أُعدّت",
   "bill.number": "رقم الفاتورة",
   "bill.dupNote": "تبدو مثل فاتورة مسجّلة ({n}). يلزم سبب لإرسالها.",
   "bill.dupAsk": "لماذا ليست مكررة؟",

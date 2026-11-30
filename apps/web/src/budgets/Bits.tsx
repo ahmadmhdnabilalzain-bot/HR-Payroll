@@ -2,6 +2,7 @@ import { fils } from "@payroll/engine";
 import type { ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { Status as MarkStatus, type Tone } from "../ui/Status";
 import { Money } from "../ui/Money";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import type { Fils } from "./model";
@@ -70,8 +71,12 @@ export function Tabs(p: { at: string; say: Say }) {
   );
 }
 
+/** One status mark: a dot and the word, never a filled pill. */
 export function Status(p: { state: string; word: string }) {
-  return <span className={s.status} data-state={p.state}>{p.word}</span>;
+  const tone: Tone = ["booked", "signed-off", "paid"].includes(p.state)
+    ? "done" : p.state === "waiting" ? "check"
+      : p.state === "declined" ? "bad" : "neutral";
+  return <MarkStatus tone={tone}>{p.word}</MarkStatus>;
 }
 
 export const crumb = (bud: Bud, key: WordKey, rest: string[]): ReactNode => (

@@ -37,7 +37,7 @@ export const EN = {
   "rs.withdrawn": "Taken back",
   "cs.waiting": "Waiting for sign-off", "cs.signed-off": "Signed off",
   "cs.declined": "Declined", "cs.withdrawn": "Taken back",
-  "reg.title": "Fixed assets",
+  "reg.title": "Fixed assets", "col.status": "Status",
   "reg.intro": "What the company owns: laptops, vehicles, furniture. " +
     "Adding an asset posts its cost; each month's run posts depreciation; " +
     "a disposal posts the gain or loss. Nothing is ever deleted.",

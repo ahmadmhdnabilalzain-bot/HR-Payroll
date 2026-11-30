@@ -4,6 +4,7 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { parseAmountInput } from "../i18n/amount-input";
 import { Money } from "../ui/Money";
+import { Status as MarkStatus, type Tone } from "../ui/Status";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import { PageHead, type Crumb } from "../ui/templates";
 import { isFils, type Fils } from "./model";
@@ -83,8 +84,12 @@ export function Tabs(p: { at: string; say: Say }) {
   );
 }
 
+/** One status mark: a dot and the word, never a filled pill. */
 export function Status(p: { state: string; word: string }) {
-  return <span className={s.status} data-state={p.state}>{p.word}</span>;
+  const tone: Tone = ["posted", "booked", "signed-off", "paid"]
+    .includes(p.state) ? "done" : p.state === "waiting" ? "check"
+    : p.state === "declined" ? "bad" : "neutral";
+  return <MarkStatus tone={tone}>{p.word}</MarkStatus>;
 }
 
 /** The method line every page carries, so it is never in doubt. */

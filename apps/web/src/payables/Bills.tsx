@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
-import { buttonClass } from "../ui/Button";
+import { buttonClass, Segmented } from "../ui/Button";
+import { DataTable } from "../ui/DataTable";
 import { Empty } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { Amt, Page, Status, Tabs } from "./Bits";
@@ -88,35 +89,36 @@ export function BillList(p: { pay: Pay }) {
           </ul>
         </>)}
       <h2 className={s.h2}>{say("bill.all")}</h2>
-      <div className={s.actions} role="group" aria-label={say("bill.filter")}>
-        {FILTERS.map((f) => (
-          <button key={f} type="button" aria-pressed={filter === f}
-            className={`${b.btn} ${filter === f ? b.secondary : b.quiet}`}
-            onClick={() => setFilter(f)}>{say(`bf.${f}`)}</button>))}
-      </div>
-      {rows.length === 0 && <Empty compact title={say("bill.none")}
-        filtered={filter !== "all"} onClear={() => setFilter("all")} />}
-      <ul className={s.rows}>
-        {rows.map((x) => (
-          <li key={x.id} className={s.row}>
-            <div className={s.rowMain}>
-              <a href={hrefOf("payables", "bills", x.id)}>
-                <strong>{x.number === "" ? say("bill.noNumber")
-                  : x.number}</strong></a>
-              <span>{supplierOf(w, x.supplierId)?.name ?? ""}</span>
-              <span className={s.muted}>{say("bill.dates", {
-                issued: pay.day(x.issueDate), due: pay.day(x.dueDate) })}
-              </span>
-              {x.state === "paid" && <span className={s.muted}>
-                {billConfirmed(w, pay.rec, x.id) ? say("bill.confirmed")
-                  : say("bill.notOnStatement")}</span>}
-            </div>
-            <div className={s.rowSide}>
-              <Status state={x.state} word={say(`bs.${x.state}`)} />
-              <Amt n={billTotal(x)} />
-            </div>
-          </li>))}
-      </ul>
+      <Segmented<"all" | BillState> label={say("bill.filter")} value={filter}
+        options={FILTERS.map((f) => ({ value: f, label: say(`bf.${f}`) }))}
+        onChange={setFilter} className={s["filter"] ?? ""} />
+      {rows.length === 0 ? <Empty compact title={say("bill.none")}
+        filtered={filter !== "all"} onClear={() => setFilter("all")} />
+        : <DataTable caption={say("bill.all")} rows={rows}
+          rowKey={(x) => x.id}
+          href={(x) => hrefOf("payables", "bills", x.id)}
+          columns={[
+            { key: "number", head: say("bill.number"), cell: (x) =>
+              x.number === "" ? say("bill.noNumber") : x.number },
+            { key: "supplier", head: say("form.supplier"), cell: (x) =>
+              supplierOf(w, x.supplierId)?.name ?? "" },
+            { key: "issued", head: say("form.issued"), cell: (x) =>
+              pay.day(x.issueDate) },
+            { key: "due", head: say("form.due"), cell: (x) =>
+              pay.day(x.dueDate) },
+            { key: "amount", head: say("bill.total"), end: true,
+              cell: (x) => <Amt n={billTotal(x)} /> },
+            { key: "status", head: say("col.status"), cell: (x) => (
+              <>
+                <Status state={x.state} word={say(`bs.${x.state}`)} />
+                {x.state === "paid" && <span className={s.cellNote}>
+                  {billConfirmed(w, pay.rec, x.id) ? say("bill.confirmed")
+                    : say("bill.notOnStatement")}</span>}
+              </>) },
+          ]}
+          totals={{ number: say("bill.total"),
+            amount: <Amt n={rows.reduce((n, x) => n + billTotal(x), 0)} /> }}
+        />}
     </Page>
   );
 }

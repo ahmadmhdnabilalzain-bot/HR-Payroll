@@ -47,6 +47,33 @@ describe("Payables pages", () => {
     });
   }
 
+  for (const rest of [["bills"], ["payments"], ["suppliers"],
+    ["bills", "bill-s1"]]) {
+    it(`/${rest.join("/")} is a real table, money at the end`, async () => {
+      const { container } = show(rest, "hr", false);
+      await screen.findByRole("heading", { level: 1 });
+      const table = container.querySelector("table")!;
+      expect(table).not.toBeNull();
+      expect(table.querySelectorAll("tbody tr").length).toBeGreaterThan(0);
+      if (rest[0] !== "suppliers") {
+        expect(table.querySelectorAll("th[data-end]").length)
+          .toBeGreaterThan(0);
+        expect(table.querySelectorAll("td[data-end]").length)
+          .toBeGreaterThan(0);
+      }
+      // The old filled pill is gone: a status is a dot and a word.
+      expect(container.querySelector("[data-state]")).toBeNull();
+    });
+  }
+
+  it("the bill page head carries its state, once", async () => {
+    show(["bills", "bill-s1"], "hr", false);
+    await screen.findByRole("heading", { level: 1 });
+    // The header's state word reads the bill's state, not "Open".
+    expect(screen.queryByText("Open", { exact: true })).toBeNull();
+    expect(screen.getAllByText("Paid", { exact: true }).length).toBe(1);
+  });
+
   it("shows amounts when they are not hidden", async () => {
     const { container } = show(["bills", "bill-s1"], "hr", false);
     await screen.findByRole("heading", { level: 1 });

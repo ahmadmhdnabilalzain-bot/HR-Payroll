@@ -255,3 +255,13 @@
   font-size: var(--text-md);
   font-variant-numeric: tabular-nums;
 }
+.filter {
+  justify-self: start;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+.cellNote {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
