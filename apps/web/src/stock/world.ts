@@ -143,3 +143,17 @@ export const lowRows = (w: World, asOf: string,
 export const reorderQty = (r: ValueRow, free: number = r.qty,
   incoming: number = 0): number => Math.max(1,
   (r.item.max > 0 ? r.item.max : 2 * r.item.reorder) - free - incoming);
+
+/** The place with the most free units of an item that can fill `qty` in
+ * one go on a day (ties: the first place); null when no one place can.
+ * A sale issued from stock takes its units from this place. */
+export function bestPlace(w: World, itemId: string, qty: number,
+  asOf: string): string | null {
+  let best: string | null = null;
+  let most = 0;
+  for (const p of w.places) {
+    const free = freeQty(w, itemId, asOf, p.id);
+    if (free >= qty && free > most) { best = p.id; most = free; }
+  }
+  return best;
+}

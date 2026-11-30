@@ -1,9 +1,11 @@
 import type { EffectDef } from "../kernel/define";
 import { provideStock, stockPort } from
   "../purchase/ports";
+import { NO_PURCHASE, setPurchasePort } from "../stock/ports";
 import type { Adapter } from "./adapter";
 import { forgetItems, noteItems, realStockPort } from
   "./purchase-stock-items";
+import { realPurchasePort } from "./purchase-stock-port";
 import { receiptsEffect, replenishEffect } from "./purchase-stock-effects";
 
 /**
@@ -34,9 +36,13 @@ const itemsEffect: EffectDef = {
 
 export const adapter: Adapter = {
   id: "purchase-stock",
-  install: () => provideStock(realStockPort),
+  install() {
+    provideStock(realStockPort);
+    setPurchasePort(realPurchasePort);
+  },
   uninstall() {
     provideStock(null);
+    setPurchasePort(NO_PURCHASE);
     forgetItems();
   },
   // Order matters: on a receipt take-back the stock is voided first,

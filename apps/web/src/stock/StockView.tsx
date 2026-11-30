@@ -17,7 +17,8 @@ import { MoveForm } from "./MoveForm";
 import { MovementsPage } from "./Movements";
 import { useStock, type Stock } from "./useStock";
 import { ValuationPage } from "./Valuation";
-import { lowRows, totalValue, valuation } from "./world";
+import { inTransit, isLive, lowRows, totalValue, transitValue, valuation }
+  from "./world";
 import s from "./stock.module.css";
 
 function Overview(p: { st: Stock }) {
@@ -32,8 +33,19 @@ function Overview(p: { st: Stock }) {
       say("ov.lowNote")],
     [say("ov.moves"), st.num(w.moves.length), ["movements"],
       say("ov.movesNote")],
-    [say("ov.value"), <Amt n={total} />, ["valuation"],
+    [say("ov.value"), <Amt n={total + transitValue(w)} />, ["valuation"],
       say("ov.valueNote")],
+    [say("ov.places"), st.num(w.places.length), ["locations"],
+      say("ov.placesNote")],
+    [say("ov.transit"), <>{say("ov.transitUnits", { n: st.num(
+      inTransit(w).reduce((n, x) => n + x.qty, 0)) })}
+      {" "}<Amt n={transitValue(w)} /></>, ["transfers"],
+      say("ov.transitNote")],
+    [say("ov.held"), st.num(w.res.filter((r) => isLive(r, st.today))
+      .reduce((n, r) => n + r.qty, 0)), ["reservations"],
+      say("ov.heldNote")],
+    [say("ov.counts"), st.num(w.counts.filter((c) => c.status === "open")
+      .length), ["counts"], say("ov.countsNote")],
   ];
   return (
     <Page title={say("ov.title")}>

@@ -5,7 +5,8 @@ import { SALES_TYPES } from "../sales/state";
 import { world as salesWorld } from "../sales/world";
 import { STOCK_TYPES, reduceStock, type StockAction }
   from "../stock/state";
-import { latestDate, world as stockWorld } from "../stock/world";
+import { bestPlace, latestDate, world as stockWorld }
+  from "../stock/world";
 import type { Adapter } from "./adapter";
 import { EMPTY_HOST, liveOuts, needsOf, stockForLine, type Host }
   from "./stock-sales-read";
@@ -68,8 +69,10 @@ function react(prev: DemoState, next: DemoState, a: Action): DemoState {
     if (liveOuts(s, number).some((m) => m.itemId === itemId)) continue;
     const day = later(act.on ?? inv.signedOn ?? inv.date,
       latestDate(stockWorld(s.stock), itemId));
+    const at = bestPlace(stockWorld(s.stock), itemId, qty, day);
     s = doStock(s, { type: "stk-out", itemId, qty, reason: "sale",
-      ref: number, date: day, by: act.by, on: day });
+      ref: number, date: day, by: act.by, on: day,
+      ...(at === null ? {} : { locId: at }) });
   }
   return s;
 }

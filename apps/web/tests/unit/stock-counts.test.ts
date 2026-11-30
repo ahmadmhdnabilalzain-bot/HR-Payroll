@@ -4,7 +4,7 @@ import { INITIAL, type DemoState } from "../../src/demo/state";
 import { stockAudit } from "../../src/stock/audit";
 import { countLines, countVarianceValue, openCountFor, planClose }
   from "../../src/stock/counts";
-import { STOCK_INITIAL, type Count, type StockState }
+import { STOCK_BLANK, type Count, type StockState }
   from "../../src/stock/model";
 import { stockPostings } from "../../src/stock/postings";
 import { reduceStock, type StockAction } from "../../src/stock/state";
@@ -13,7 +13,7 @@ import { positionOf, world } from "../../src/stock/world";
 
 const A = "emp-028";
 const DAY = "2026-10-27";
-const ITEM = "item-s1";
+const ITEM = "item-1";
 const LOC = "loc-s1";
 const seat = (s: StockState): DemoState => ({ ...INITIAL, role: "hr",
   stock: s, ledgerLog: [] });
@@ -25,6 +25,9 @@ const inn = (qty: number, unitCost = 8_500): StockAction => ({
 const sell = (qty: number): StockAction => ({ type: "stk-out",
   itemId: ITEM, qty, reason: "sale", ref: "INV-1", date: DAY, by: A,
   on: DAY });
+const add = (code: string): StockAction => ({ type: "stk-item-add",
+  fields: { code, name: `Count ${code}`, nameAr: "", unit: "each",
+    reorder: 0, cat: "office", max: 0, note: "" }, by: A, on: DAY });
 const start = (ids = [ITEM], locId = LOC): StockAction => ({
   type: "stk-count-start", locId, itemIds: ids, date: DAY, note: "",
   by: A, on: DAY });
@@ -34,8 +37,8 @@ const close = (id: string): StockAction => ({ type: "stk-count-close", id,
   date: DAY, by: A, on: DAY });
 const qty = (s: StockState): number => positionOf(world(s), ITEM, "9999-12-31",
   LOC).qty;
-// 60 seeded plus 40 bought = 100 at the main store.
-const hundred = (): StockState => run(STOCK_INITIAL, inn(40));
+// Own item, 100 bought into the main store.
+const hundred = (): StockState => run(STOCK_BLANK, add("CNT-A4"), inn(100));
 const sheet = (s: StockState): Count => s.counts[0]!;
 
 describe("a count reconciles against the freeze", () => {
@@ -114,7 +117,8 @@ describe("a count reconciles against the freeze", () => {
     for (const bad of [-1, 1.5, 1_000_001, Number.NaN]) {
       expect(run(s, line("count-1", bad))).toBe(s);
     }
-    expect(run(s, line("count-1", 0, "item-s2"))).toBe(s);
+    const two = run(s, add("CNT-B5"));
+    expect(run(two, line("count-1", 0, "item-2"))).toBe(two);
     expect(run(s, line("count-9", 5))).toBe(s);
     const closed = run(s, line("count-1", 100), close("count-1"));
     expect(run(closed, line("count-1", 5))).toBe(closed);
@@ -174,7 +178,7 @@ describe("count audit lines and words", () => {
     expect(a(start([ITEM], "loc-s2")).action).toBe("pay.stock-count-started");
     const l = a(line("count-1", 95));
     expect(l.action).toBe("pay.stock-count-line");
-    expect(l.summary).toContain("PAP-A4");
+    expect(l.summary).toContain("CNT-A4");
     expect(l.summary).toContain("95");
     const c = a(close("count-1"));
     expect(c.action).toBe("pay.stock-count-closed");

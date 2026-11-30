@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { INITIAL, type DemoState } from "../../src/demo/state";
 import { auditRes } from "../../src/stock/auditRes";
 import { freeExplanation, heldExplanation } from "../../src/stock/explainRes";
-import { STOCK_INITIAL, type StockState } from "../../src/stock/model";
+import { STOCK_BLANK, type StockState } from "../../src/stock/model";
 import { planMove, takeOut, type MoveAction, type Why }
   from "../../src/stock/plan";
 import { planRes, type ResAction } from "../../src/stock/reserve";
@@ -24,7 +24,7 @@ const run = (s: StockState, ...as: StockAction[]): StockState =>
 
 const add: StockAction = { type: "stk-item-add", by: A, on: DAY,
   fields: { code: "RES-1", name: "Res item", nameAr: "", unit: "each",
-    reorder: 0, max: 0, note: "" } };
+    reorder: 0, cat: "office", max: 0, note: "" } };
 const inn = (qty: number, locId = P1): MoveAction => ({ type: "stk-in",
   itemId: "item-1", qty, unitCost: 1_000, source: "supplier", ref: "Acme",
   date: DAY, by: A, on: DAY, locId });
@@ -46,7 +46,7 @@ const why = (s: StockState, a: MoveAction): Why | null => {
   return r.ok ? null : r.why;
 };
 /** 10 on hand, 6 held (res-1). */
-const ten = (): StockState => run(STOCK_INITIAL, add, inn(10), hold(6));
+const ten = (): StockState => run(STOCK_BLANK, add, inn(10), hold(6));
 
 describe("a hold is enforced, not advisory", () => {
   it("refuses an out that cuts into the held units", () => {
@@ -90,7 +90,7 @@ describe("a hold is enforced, not advisory", () => {
   });
 
   it("refuses taking back a stock in that dips below the holds", () => {
-    const s = run(STOCK_INITIAL, add, inn(4), inn(6), hold(6));
+    const s = run(STOCK_BLANK, add, inn(4), inn(6), hold(6));
     const r = planMove(s, [], { type: "stk-void", id: "mov-2",
       note: "Wrong", date: DAY, by: A, on: DAY });
     expect(r).toEqual({ ok: false, why: "reserved" });
@@ -152,7 +152,7 @@ describe("creating and releasing holds", () => {
   });
 
   it("an expired hold stops blocking and is not live", () => {
-    const s = run(STOCK_INITIAL, add, inn(10), hold(6, "2026-10-28"));
+    const s = run(STOCK_BLANK, add, inn(10), hold(6, "2026-10-28"));
     const r = world(s).res[0]!;
     const later = "2026-10-29";
     expect(isLive(r, DAY)).toBe(true);
@@ -180,7 +180,7 @@ describe("the invariant, over random runs", () => {
 
   it("on hand never falls below live holds, nor below 0", () => {
     fc.assert(fc.property(fc.array(step, { maxLength: 40 }), (steps) => {
-      let s = run(STOCK_INITIAL, add);
+      let s = run(STOCK_BLANK, add);
       for (const x of steps) {
         const loc = x.p ? P1 : P2;
         const id = `res-${x.n}`;

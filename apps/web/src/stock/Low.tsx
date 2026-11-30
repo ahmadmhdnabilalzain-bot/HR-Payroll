@@ -90,7 +90,9 @@ export function LowPage(p: { st: Stock }) {
       <p className={s.muted}>{say("low.intro")}</p>
       <p className={s.muted}>{say("reo.intro")}</p>
       <p className={s.honest}>{say(port.present ? "reo.viaPurchase"
-        : "reo.noPurchase")}</p>
+        : "reo.noPurchase")}{port.present && <>{" "}
+        <a href="#/purchase/requisitions">{say("reo.purchaseLink")}</a>
+      </>}</p>
       {rows.length === 0 && <Empty compact title={say("low.none")} />}
       {rows.length > 0 && <div className={s.actions}>
         <DownloadPdf doc={doc} menu={false} label={say("reo.pdf")}

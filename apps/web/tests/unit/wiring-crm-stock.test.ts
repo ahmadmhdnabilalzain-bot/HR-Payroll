@@ -18,7 +18,7 @@ const d = buildDemoData();
 const hr = personFor(d, "hr");
 const gm = personFor(d, "gm");
 const DAY = d.payCalendar().asOf;
-const PAP = "item-s1";
+const PAP = "item-s12";
 
 const as = (role: Role, s: DemoState): DemoState => ({ ...s, role });
 const run = (s: DemoState, role: Role, a: SalesAction | Action):
@@ -49,24 +49,24 @@ afterEach(() => { crmStock.uninstall(); adapter.uninstall(); });
 describe("ON: CRM advice", () => {
   it("shows free stock for a stocked line, null for others", () => {
     const [a, b] = stockAdvice([
-      { offerType: "goods", description: "PAP-A4 paper", qtyMilli: 5000 },
+      { offerType: "goods", description: "MRK-WB markers", qtyMilli: 5000 },
       { offerType: "service", description: "Consulting", qtyMilli: 1000 },
     ], stockPort());
-    expect(a).toEqual({ available: 60, short: false });
+    expect(a).toEqual({ available: 14, short: false });
     expect(b).toBeNull();
   });
   it("flags a short line and follows later actions", () => {
-    const s = invoice(INITIAL, 1, "PAP-A4 paper", 10);
-    const [a] = stockAdvice([{ offerType: "goods", description: "PAP-A4",
+    const s = invoice(INITIAL, 1, "MRK-WB markers", 10);
+    const [a] = stockAdvice([{ offerType: "goods", description: "MRK-WB",
       qtyMilli: 55_000 }], stockPort());
-    expect(a).toEqual({ available: 50, short: true });
-    expect(freeStock(s, PAP)).toBe(50);
+    expect(a).toEqual({ available: 4, short: true });
+    expect(freeStock(s, PAP)).toBe(4);
   });
   it("counts units waiting for sign-off as committed", () => {
-    const s = invoice(INITIAL, 1, "PAP-A4", 7, false);
-    expect(freeStock(s, PAP)).toBe(53);
-    expect(onHand(s)).toBe(60);
-    expect(stockForLine(s, { description: "PAP-A4", qty: 55 })?.short)
+    const s = invoice(INITIAL, 1, "MRK-WB", 7, false);
+    expect(freeStock(s, PAP)).toBe(7);
+    expect(onHand(s)).toBe(14);
+    expect(stockForLine(s, { description: "MRK-WB", qty: 8 })?.short)
       .toBe(true);
     expect(stockForLine(s, { description: "Work", qty: 1 })).toBeNull();
   });
@@ -76,7 +76,7 @@ describe("OFF: after uninstall", () => {
   it("gives no advice", () => {
     crmStock.uninstall();
     expect(stockPort()).toBeNull();
-    expect(stockAdvice([{ offerType: "goods", description: "PAP-A4",
+    expect(stockAdvice([{ offerType: "goods", description: "MRK-WB",
       qtyMilli: 1000 }], stockPort())).toEqual([null]);
   });
 });

@@ -17,6 +17,7 @@ export function ReceiptsPage(p: { st: Stock; rest: string[] }) {
   const { st } = p;
   const { say, w } = st;
   const present = purchasePort().present;
+  const via = purchasePort().receiveHref;
   const lines = incomingLines(st.state, w);
   const [po, ln] = p.rest;
   const line = lines.find((l) => l.poId === po && l.lineId === ln);
@@ -36,6 +37,8 @@ export function ReceiptsPage(p: { st: Stock; rest: string[] }) {
       {!present && <p className={s.honest}>{say("rcv.absent")}{" "}
         <a href={hrefOf("stock", "movements")}>{say("rcv.absentLink")}</a>
       </p>}
+      {via !== undefined && <p className={s.honest}>
+        {say("rcv.viaPurchase")}</p>}
       {present && lines.length === 0 && <p className={s.muted}>
         {say("rcv.none")}</p>}
       {lines.length > 0 && (
@@ -61,7 +64,9 @@ export function ReceiptsPage(p: { st: Stock; rest: string[] }) {
                     : ` ${st.unitOf(it.unit)}`}</td>
                   <td>{l.expected === "" ? say("rcv.noDay")
                     : st.day(l.expected)}</td>
-                  <td>{st.canWork && <a className={`${b.btn} ${b.primary}`}
+                  <td>{via !== undefined ? <a className={`${b.btn} ${b.quiet}`}
+                    href={via}>{say("rcv.viaLink")}</a>
+                    : st.canWork && <a className={`${b.btn} ${b.primary}`}
                     href={hrefOf("stock", "receipts", l.poId, l.lineId)}>
                     {say("rcv.receive")}</a>}</td>
                 </tr>);

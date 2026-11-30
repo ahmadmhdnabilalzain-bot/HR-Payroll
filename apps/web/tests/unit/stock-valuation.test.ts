@@ -6,6 +6,7 @@ import { INITIAL, type DemoState, type Role } from "../../src/demo/state";
 import { accountLines, buildLedger } from "../../src/ledger/derive";
 import type { LedgerEvent } from "../../src/ledger/state";
 import {
+  STOCK_BLANK,
   STOCK_INITIAL,
   type Movement,
   type StockState,
@@ -31,7 +32,7 @@ const run = (s: StockState, ...as: StockAction[]): StockState =>
   as.reduce((x, a) => reduceStock(seat("hr", x), a).stock, s);
 const add = (code: string): StockAction => ({ type: "stk-item-add",
   fields: { code, name: `Item ${code}`, nameAr: "", unit: "each",
-    reorder: 0, max: 0, note: "" }, by: A, on: DAY });
+    reorder: 0, cat: "office", max: 0, note: "" }, by: A, on: DAY });
 const inn = (itemId: string, qty: number, unitCost: number,
   locId = "loc-s1"): MoveAction => ({ type: "stk-in", itemId, qty,
   unitCost, source: "supplier", ref: "Acme", date: DAY, by: A, on: DAY,
@@ -92,19 +93,32 @@ function receiveXfer(s: StockState, id: string, qty: number): StockState {
   next: { ...s.next, move: n + 1 } };
 }
 
-const base = (): StockState => run(STOCK_INITIAL, add("VAL-1"));
+const base = (): StockState => run(STOCK_BLANK, add("VAL-1"));
 
 describe("the seeds", () => {
   it("per-place rows, per-item rows and stored values all agree", () => {
     const w = world(STOCK_INITIAL);
-    const places = valuationByPlace(w, DAY).reduce((n, r) => n + r.value, 0);
-    expect(places).toBe(OPENING_VALUE);
-    expect(totalValue(valuation(w, DAY))).toBe(OPENING_VALUE);
-    expect(SEED_MOVES.reduce((n, m) => n + m.dir * m.value, 0))
-      .toBe(OPENING_VALUE);
+    expect(w.items).toHaveLength(31);
+    const rows = valuationByPlace(w, DAY);
+    const places = rows.reduce((n, r) => n + r.value, 0);
+    const items = valuation(w, DAY);
+    // The signed sum of the stored seed movement values (the stock at
+    // the places); the transfer still on its way is held apart.
+    const signed = SEED_MOVES.reduce((n, m) => n + m.dir * m.value, 0);
+    expect(places).toBe(signed);
+    expect(items.reduce((n, r) => n + r.value, 0)).toBe(signed);
+    expect(totalValue(items)).toBe(signed);
+    for (const it of w.items) {
+      expect(rows.filter((r) => r.item.id === it.id)
+        .reduce((n, r) => n + r.value, 0), it.id)
+        .toBe(stored(STOCK_INITIAL, it.id));
+    }
     const t = bookTie(w, DAY, 0);
-    expect(t).toMatchObject({ total: OPENING_VALUE, transit: 0,
-      inBooks: 0, agrees: true });
+    expect(t.transit).toBe(OPENING_VALUE - signed);
+    expect(t).toMatchObject({ total: OPENING_VALUE, inBooks: 0,
+      agrees: true });
+    expect(places + t.transit).toBe(1_212_000);
+    expect(OPENING_VALUE).toBe(1_212_000);
   });
 });
 
@@ -115,7 +129,7 @@ describe("rows sum the stored values", () => {
     qty: fc.integer({ min: 1, max: 40 }), cost: fc.integer({ min: 1,
       max: 5_000 }), loc: fc.constantFrom("loc-s1", "loc-s2", "loc-s3") });
     fc.assert(fc.property(fc.array(step, { maxLength: 30 }), (steps) => {
-      let s = run(STOCK_INITIAL, add("VAL-1"), add("VAL-2"));
+      let s = run(STOCK_BLANK, add("VAL-1"), add("VAL-2"));
       for (const x of steps) {
         const a = x.kind === "in" ? inn(x.item, x.qty, x.cost, x.loc)
           : x.kind === "out" ? out(x.item, x.qty, x.loc)
@@ -235,11 +249,13 @@ describe("stock in transit", () => {
 
 describe("the bridge agrees with account 1320", () => {
   it("in, out, a short transfer and a count", () => {
-    let s = run(base(), inn("item-1", 10, 1_000), inn("item-1", 10, 2_000));
-    s = sendXfer(s, "xfer-1", "item-1", 10, "loc-s1", "loc-s2");
+    // From the seed: its transfer on the way is part of the opening.
+    let s = run(STOCK_INITIAL, add("VAL-1"), inn("item-1", 10, 1_000),
+      inn("item-1", 10, 2_000));
+    s = sendXfer(s, "xfer-3", "item-1", 10, "loc-s1", "loc-s2");
     // Sent but not received: the transfer posts nothing.
     expect(bookTie(world(s), DAY, ledgerBooks(s)).agrees).toBe(true);
-    s = receiveXfer(s, "xfer-1", 8);
+    s = receiveXfer(s, "xfer-3", 8);
     s = run(s, out("item-1", 2), adj("item-1", 1, "count-down"),
       adj("item-1", 1, "count-up", "loc-s2"));
     const books = ledgerBooks(s);
