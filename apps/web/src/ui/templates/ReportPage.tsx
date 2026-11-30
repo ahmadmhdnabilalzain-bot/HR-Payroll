@@ -115,8 +115,6 @@ export function ReportPage(p: {
   empty?: { title: string; why?: string };
   /** Under the table, before the sources line (a count, a scope). */
   foot?: string;
-  /** A block after the table (a reconciliation), before the note. */
-  after?: ReactNode;
   id?: string;
   /** One more action before the menu (e.g. run a check). */
   actions?: ReactNode;
