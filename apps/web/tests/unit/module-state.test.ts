@@ -89,6 +89,8 @@ const REVIEWED: Record<string, string> = {
   "src/wiring/stock-sales.adapter.ts": "the last state seen, read by the " +
     "CRM stock advice port only",
   "src/crm/ports.ts": "the sales and stock ports, set once at wiring",
+  "src/pos/ports.ts": "the stock port and the demo card terminal, set " +
+    "once at wiring; a seam, never the story's data",
 };
 
 describe("module-level state", () => {

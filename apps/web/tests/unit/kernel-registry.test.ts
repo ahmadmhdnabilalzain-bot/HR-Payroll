@@ -7,6 +7,7 @@ import * as legacy from "../../src/kernel/legacy-order";
 import { buildUi, ui } from "../../src/kernel/ui";
 import { INITIAL } from "../../src/demo/state";
 import { SECTIONS } from "../../src/demo/route";
+import { POS_TYPES } from "../../src/pos/state";
 import { PURCHASE_TYPES } from "../../src/purchase/state";
 import { ITEM_TYPES } from "../../src/item/href";
 import { ALL_AREAS } from "../../src/nav/areas";
@@ -79,6 +80,10 @@ const ENTITY_AREAS = ["entities.overview", "entities.profile",
 /** The books of a small company (24dm). */
 const BOOKS_AREAS = ["books.statements", "books.close", "books.recurring",
   "books.import", "books.payables", "books.integrity"];
+
+/** Point of sale (catalogue gap CRM-07). */
+const POS_AREAS = ["pos.till", "pos.overview", "pos.sales", "pos.shifts",
+  "pos.returns", "pos.products", "pos.setup"];
 
 /** Purchase (task 17, LEDGER 24dl): off for the sample company. */
 const PURCHASE_AREAS = ["purchase.requisitions", "purchase.rfq",
@@ -160,7 +165,7 @@ const ADDED = {
     ...BUDGETS_AREAS, ...ASSETS_AREAS, ...SALES_AREAS, ...EINV_AREAS,
     ...FEED_AREAS,
     "me.resign",
-    ...PURCHASE_AREAS,
+    ...PURCHASE_AREAS, ...POS_AREAS,
     ...FLOW_AREAS, ...GEX_AREAS, ...BOOKS_AREAS, ...CONN_AREAS,
     ...INSIGHTS_AREAS,
     ...REQ_AREAS, ...MSG_AREAS, ...MON_AREAS, "time.warnings",
@@ -250,7 +255,7 @@ const ADDED = {
     "notify-cards", "notify-email", "security-review", "crm", "books",
     "airticket", "calsync", "dayrules", "exppolicy", "partleave", "staffing",
     "purchase", "suspension", "intranet", "docgaps", "pterms", "dimport",
-    "tempstaff", "uxpeople"],
+    "tempstaff", "uxpeople", "pos"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning", "learning", "suspension",
     "tempsheet", "run-step", "other-payment"],
@@ -417,7 +422,7 @@ const ADDED = {
     "pl-raise", "pl-signoff", "pl-book", "pl-decline", "pl-withdraw",
     "stf-save",
     // The purchase module (task 17).
-    ...PURCHASE_TYPES,
+    ...PURCHASE_TYPES, ...POS_TYPES,
     // People core (24dl task 19).
     "susp-open", "susp-signoff", "susp-decline", "susp-takeback",
     "susp-lift", "susp-review", "susp-policy", "net-news-save",
@@ -490,8 +495,8 @@ const ADDED = {
     "netSeq", "ptPolicy", "ptChanges", "ptCategories", "ptAssign",
     "diBatches", "diSeq", "diRuns", "diRunSeq", "diSettings",
     "tmpAgencies", "tmpWorkers", "tmpPlaces", "tmpSheets", "tmpInvoices",
-    "resignChanges", "uxPeople", "uxShell", "uxflow"],
-  slices: 88,
+    "resignChanges", "uxPeople", "uxShell", "uxflow", "pos"],
+  slices: 89,
 };
 
 /**
