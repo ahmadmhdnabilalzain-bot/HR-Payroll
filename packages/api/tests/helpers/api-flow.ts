@@ -8,6 +8,7 @@ import { channelFlow } from "./api-flow-channels";
 import { documentFlow } from "./api-flow-documents";
 import { expenseReports, expensesFlow } from "./conformance-expenses";
 import { hrFlow } from "./conformance-hr";
+import { monitorFlow } from "./conformance-monitor";
 import { recoveryFlow } from "./conformance-recovery";
 import { tenantFlow } from "./conformance-tenant";
 import { ledgerFlow, ledgerSetup } from "./conformance-ledger";
@@ -37,7 +38,7 @@ export function recorder(ctx: Ctx, hits: Hit[]) {
 
 export type Hitter = ReturnType<typeof recorder>;
 
-async function mfaToken(ctx: Ctx, hit: Hitter, token: string,
+export async function mfaToken(ctx: Ctx, hit: Hitter, token: string,
   email: string): Promise<string> {
   const e = await hit("enrolMfa", token, null, {}, { password: PASSWORD });
   const secret = base32Decode(e.body.secret);
@@ -54,7 +55,8 @@ async function mfaToken(ctx: Ctx, hit: Hitter, token: string,
   return l.body.token;
 }
 
-async function join(hit: Hitter, owner: string, c: string, email: string,
+export async function join(hit: Hitter, owner: string, c: string,
+  email: string,
   role: string, employeeId?: string) {
   const body: Record<string, string> = { email, role };
   if (employeeId !== undefined) body.employeeId = employeeId;
@@ -109,6 +111,7 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
   await hrFlow(hit, { owner, ownerId: su.body.user.id, owner2,
     emp: e.body.token, empUserId: e.body.user.id, employeeId: emp, c });
   await recoveryFlow(ctx, hit, owner, c);
+  await monitorFlow(ctx, hit, { owner, c });
   await hit("listAuditEvents", owner, c, {}, undefined,
     { query: "?limit=10" });
   await hit("verifyAuditChain", owner, c);

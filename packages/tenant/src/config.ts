@@ -156,6 +156,9 @@ export const TenantConfigSchema = z.strictObject({
       action: z.enum(["review", "anonymise"]),
       legalHold: z.boolean(),
     }),
+    /** A person's data removed on request (anonymised, LEDGER 24dc):
+     * the client's policy. Absent means off. */
+    removalOnRequest: z.boolean().optional(),
   }),
   security: z.strictObject({
     mfaRoles: z.array(Text),

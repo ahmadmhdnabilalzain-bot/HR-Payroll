@@ -6153,3 +6153,24 @@ einvoice-readiness}-2026-11-30.md`.
 - Golden text regenerated for wording only, figures proven unchanged
   (`golden-regeneration-2026-11-30.md`).
 - Not done: Arabic for the Intel module strings; the 360 and 768 walk.
+
+### 24dn. Platform: named connectors, monitoring, privacy removal, insights,
+messaging channel (built, 30 Nov 2026)
+- **24cv supersedes 24ci and 24cj for named connectors.** 24cj removed the
+  Xero and QuickBooks layouts under 24ci ("keep clients inside the
+  product"). The owner's 24cv commits named connectors, so 24ci and 24cj no
+  longer bar one. What 24ci kept stays: accounting is built in, the
+  client's own ledger and chart (24bx, 24bz) are the book of record, and
+  the generic journal export (24bx) still works as before.
+- Connectors are MAPPERS (eight: Xero, QuickBooks, Zoho Books, Tally, SAP,
+  Oracle, Odoo, Dynamics). No live call, no key. Never "certified",
+  "endorsed", "partner" or "integration" about a vendor.
+- Error monitoring and uptime (24al): reports are scrubbed in the browser
+  and checked again by the server; the server computes the group key,
+  takes the seat from the caller's role and the time from its own clock,
+  and limits reports per user and company. Only a real database check is
+  written to the uptime record; /healthz never counts as "up".
+- Privacy removal is a client policy setting, OFF by default (24dc).
+- Insights read company-owned accounts only (CSV or Demo source).
+- The messaging channel is a port with a labelled Demo channel; nothing
+  is sent to anyone; each person opts in for their own phone.

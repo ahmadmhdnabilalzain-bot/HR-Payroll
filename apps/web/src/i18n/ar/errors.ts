@@ -313,4 +313,9 @@ export const errors: ArOf<typeof en> = {
   CORRECTION_NOT_OPEN: "تم البتّ في هذا التصحيح من قبل.",
   FILE_SUPERSEDED: "حلّ ملف أحدث محلّ هذا الملف. افتح الملف الحالي " +
     "للمسير.",
+  MONITOR_REPORT_HAS_DATA: "ما زال تقرير الخطأ يحمل بيانات شخصية، لذلك " +
+    "لم يُحفظ.",
+  MONITOR_RULES_INVALID: "قواعد التنبيه هذه غير صالحة. راجع كل قاعدة.",
+  MONITOR_RULES_CHANGED: "تغيّرت قواعد التنبيه منذ فتحتها. أعد التحميل " +
+    "وحاول مرة أخرى.",
 };

@@ -40,6 +40,12 @@
   color: var(--color-text-muted);
 }
 
+.stack {
+  display: grid;
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
 .stamp {
   display: flex;
   flex-wrap: wrap;

@@ -71,8 +71,21 @@ const EINV_AREAS = ["einvoice.readiness", "einvoice.checks",
 /** The pay run's Finance check and Other payments (24bf). */
 const FLOW_AREAS = ["pay.check", "otherpay.list"];
 
+/** Website and social media insights (24dc). */
+const INSIGHTS_AREAS = ["insights.website", "insights.social",
+  "insights.import"];
+
 /** The journal export page (24bx). */
 const GEX_AREAS = ["ledger.export"];
+
+/** The named connectors page (24cv). */
+const CONN_AREAS = ["setup.connectors"];
+/** The messaging channel's pages (24cw): setup, delivery log, mine. */
+/** Error monitoring (24al, 24cy): errors, uptime, alert rules. */
+const MON_AREAS = ["monitor.errors", "monitor.uptime",
+  "setup.monitor-rules"];
+const MSG_AREAS = ["setup.messaging", "setup.messaging-log",
+  "me.messaging"];
 
 /** The hiring requisition's settings and Finance check, and leave
  * salary in advance (24cf). */
@@ -110,7 +123,8 @@ const ADDED = {
     ...BUDGETS_AREAS, ...ASSETS_AREAS, ...SALES_AREAS, ...EINV_AREAS,
     ...FEED_AREAS,
     "me.resign",
-    ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS, "time.warnings",
+    ...FLOW_AREAS, ...GEX_AREAS, ...CONN_AREAS, ...INSIGHTS_AREAS,
+    ...REQ_AREAS, ...MSG_AREAS, ...MON_AREAS, "time.warnings",
     "me.warnings",
     // The leaver's own settlement page (24cl).
     "me.settlement-doc",
@@ -142,7 +156,8 @@ const ADDED = {
     "warnings", "exitdoc", "payelements", "gratacc", "loanask", "bulkexit",
     "payhist", "attpay", "resume", "compoff", "wfh-agent", "devices",
     "billing", "meetings", "assets", "stock", "budgets", "sales",
-    "bankchan", "taxreturns", "einvoice"],
+    "bankchan", "taxreturns", "einvoice",
+    "insights", "messaging", "monitor"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -191,6 +206,10 @@ const ADDED = {
     "emirati",
     // The journal export log (24bx).
     "gex-log",
+    // The named connectors' log (24cv).
+    "conn-log",
+    // The insights log (24dc).
+    "insights-log",
     // The settlement document of the exit flow (24cd).
     "settle-doc-issue", "settle-doc-sign", "settle-doc-refuse",
     "settle-doc-withdraw", "settle-doc-undo",
@@ -242,7 +261,9 @@ const ADDED = {
     // Bank feed, bank channel and tax returns (finance-b).
     "feed-pull", "bc-send", "bc-read",
     "tax-claim", "tax-portal", "tax-adj-add", "tax-adj-remove", "tax-sbr",
-    "tax-step", "tax-undo", "tax-decline", "tax-pdf"],
+    "tax-step", "tax-undo", "tax-decline", "tax-pdf",
+    // Messaging, monitoring and removal on request (platform).
+    "msg-log", "mon-log", "removal"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -254,6 +275,7 @@ const ADDED = {
     "budgets", "runFlow",
     "otherPay", "sales",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
+    "connLog", "nextConn",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
     "payElements", "gratAcc", "loanAsk", "bulkExit", "payHist",
@@ -265,8 +287,10 @@ const ADDED = {
     "billLogs", "billSigned", "billDrafts", "billSeq",
     "proFinance", "proHandoffs", "proPayments", "proRenewed",
     "meetings",
-    "bankFeed", "bankChan", "taxReturns", "einvoice"],
-  slices: 35,
+    "bankFeed", "bankChan", "taxReturns", "einvoice",
+    "insLog", "insNext", "msgLog", "nextMsg", "removalLog",
+    "nextRemoval", "monLog", "nextMon"],
+  slices: 40,
 };
 
 /**
@@ -413,8 +437,8 @@ describe("the registry equals today's lists", () => {
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
         "absence", "assets", "budgets", "devices", "gexport", "hrflags",
-        "leaveadv", "ledger", "loanask", "meetings", "otherpay", "pay",
-        "payables",
+        "leaveadv", "ledger", "loanask", "meetings", "monitor", "otherpay",
+        "pay", "payables",
         "payrun", "people-expiry",
         "people-more", "people-requests", "resign", "sales", "stock",
         "timeoff",

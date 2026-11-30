@@ -83,6 +83,10 @@ const ID_KIND: Record<string, Kind> = {
   expenseUnpaid: null, expensePayouts: null,
   ...TIME_ID_KIND,
   ...HR_ID_KIND,
+  // Error monitoring: the IT seat only, so every product role is
+  // refused (403) before the fingerprint is read.
+  listErrorGroups: null, getErrorGroup: null, getAlertRules: null,
+  getUptime: null,
   getChannelSettings: null, listNotifications: null,
   getNotificationPrefs: null, listNotificationDeliveries: null,
   listNotificationTemplates: null, getMyChannels: null,

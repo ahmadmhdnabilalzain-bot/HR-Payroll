@@ -1,0 +1,294 @@
+// NEEDS NATIVE REVIEW: every Arabic text below is authored by Claude, not
+// yet confirmed by a native speaker (the advisor method convention).
+import { useCallback } from "react";
+import { useLocale } from "../i18n/LocaleProvider";
+
+/**
+ * The insights words, English and Arabic together. A test holds that
+ * every key has both, that the placeholders agree, and that no English
+ * text makes a compliance claim or names a vendor of ours.
+ */
+type Pair = readonly [en: string, ar: string];
+
+export const WORDS = {
+  "t.hub": ["Insights", "الرؤى"],
+  "t.website": ["Website insights", "رؤى الموقع الإلكتروني"],
+  "t.social": ["Social media insights", "رؤى وسائل التواصل"],
+  "t.import": ["Import insights data", "استيراد بيانات الرؤى"],
+  "l.website": ["How many people visited the company's website, where " +
+    "they came from and which pages they read. Totals only, never a " +
+    "person.", "كم زار موقع الشركة، ومن أين جاؤوا، وأي صفحات قرأوا. " +
+    "إجماليات فقط، ولا أفراد."],
+  "l.social": ["Followers, posts, reach and engagement on the company's " +
+    "own accounts, each platform and the best posts.",
+  "المتابعون والمنشورات والوصول والتفاعل على حسابات الشركة، لكل منصة " +
+    "وأفضل المنشورات."],
+  "l.import": ["Bring in figures from the company's own accounts with a " +
+    "CSV file, or look around with the demo source. Nothing is fetched " +
+    "from any network.", "أدخل أرقام حسابات الشركة بملف CSV، أو تصفّح " +
+    "المصدر التجريبي. لا يُجلب شيء من أي شبكة."],
+  // The rule, on every page that holds data.
+  "r.rule": ["Company-owned accounts only. These figures come from " +
+    "accounts the company owns. We never read a person's private " +
+    "profile, never follow a person, and add no cookie or tracking " +
+    "code to any site.", "حسابات مملوكة للشركة فقط. تأتي هذه الأرقام من " +
+    "حسابات تملكها الشركة. لا نقرأ ملفًا شخصيًا خاصًا، ولا نتتبع أي " +
+    "شخص، ولا نضيف ملف تعريف ارتباط أو شيفرة تتبع إلى أي موقع."],
+  "r.demo": ["Demo data: fictional figures, not from any real account.",
+    "بيانات تجريبية: أرقام وهمية، ليست من أي حساب حقيقي."],
+  "r.source": ["Source: {source}. Owner account: {owner}. {rows} rows, " +
+    "{from} to {to}.", "المصدر: {source}. حساب المالك: {owner}. " +
+    "{rows} صفًا، من {from} إلى {to}."],
+  "r.src.demo": ["Demo source", "المصدر التجريبي"],
+  "r.src.csv": ["CSV import ({label})", "استيراد CSV ({label})"],
+  "r.none": ["No data yet. Import a CSV file or use the demo source.",
+    "لا بيانات بعد. استورد ملف CSV أو استخدم المصدر التجريبي."],
+  "r.goImport": ["Go to Import", "اذهب إلى الاستيراد"],
+  "r.outside": ["Insights are for HR and the General manager.",
+    "الرؤى للموارد البشرية والمدير العام."],
+  "r.readOnly": ["You can read this. HR and the General manager import " +
+    "and take reports.", "يمكنك القراءة فقط. تستورد الموارد البشرية " +
+    "والمدير العام وتُصدر التقارير."],
+  // Figures.
+  "f.visits": ["Visits", "الزيارات"],
+  "f.unique": ["Unique visitors", "الزوار الفريدون"],
+  "f.uniqueNote": ["Daily unique visitors added up; a person who came " +
+    "on two days counts twice.", "الزوار الفريدون يوميًا مجموعين؛ من زار " +
+    "في يومين يُحسب مرتين."],
+  "f.lastWeek": ["Change on the week before", "التغير عن الأسبوع السابق"],
+  "f.sources": ["Where visits came from", "مصادر الزيارات"],
+  "f.pages": ["Top pages", "أكثر الصفحات زيارة"],
+  "f.devices": ["Devices", "الأجهزة"],
+  "f.countries": ["Countries", "الدول"],
+  "f.trend": ["Visits by week", "الزيارات حسب الأسبوع"],
+  "f.share": ["Share", "الحصة"],
+  "f.source": ["Source", "المصدر"],
+  "f.page": ["Page", "الصفحة"],
+  "f.device": ["Device", "الجهاز"],
+  "f.country": ["Country", "الدولة"],
+  "f.week": ["Week of {date}", "أسبوع {date}"],
+  "f.followers": ["Followers", "المتابعون"],
+  "f.followerChange": ["Change in followers", "التغير في المتابعين"],
+  "f.posts": ["Posts", "المنشورات"],
+  "f.reach": ["Reach", "الوصول"],
+  "f.engagements": ["Engagements", "التفاعلات"],
+  "f.rate": ["Engagement rate", "معدل التفاعل"],
+  "f.spend": ["Boosted spend", "الإنفاق على الترويج"],
+  "f.platforms": ["Each platform", "كل منصة"],
+  "f.platform": ["Platform", "المنصة"],
+  "f.topPosts": ["Top posts", "أفضل المنشورات"],
+  "f.post": ["Post", "المنشور"],
+  "f.date": ["Date", "التاريخ"],
+  "f.reachTrend": ["Reach by week", "الوصول حسب الأسبوع"],
+  "f.noRate": ["None", "لا يوجد"],
+  "f.noPosts": ["No post has a title in this data.",
+    "لا منشور بعنوان في هذه البيانات."],
+  "f.table": ["Show as table", "اعرض كجدول"],
+  "f.chart": ["Show as chart", "اعرض كرسم"],
+  "f.chartLabel": ["{what}: {n} weeks", "{what}: {n} أسابيع"],
+  "f.why": ["Why this number", "لماذا هذا الرقم"],
+  "p.linkedin": ["LinkedIn", "LinkedIn"],
+  "p.instagram": ["Instagram", "Instagram"],
+  "p.tiktok": ["TikTok", "TikTok"],
+  "p.snapchat": ["Snapchat", "Snapchat"],
+  "p.x": ["X", "X"],
+  "p.other": ["Other", "أخرى"],
+  "s.direct": ["Direct", "مباشر"],
+  "s.search": ["Search", "البحث"],
+  "s.social": ["Social", "التواصل"],
+  "s.email": ["Email", "البريد"],
+  "s.referral": ["Other sites", "مواقع أخرى"],
+  "s.other": ["Other", "أخرى"],
+  // The explain drawer.
+  "x.scope": ["Company-owned accounts, figures as imported",
+    "حسابات مملوكة للشركة، الأرقام كما استُوردت"],
+  "x.cite": ["{product} definition", "تعريف {product}"],
+  "x.fromRows": ["{n} rows of {source}", "{n} صفًا من {source}"],
+  "x.fromRowsOf": ["{n} rows of {source} for {what}",
+    "{n} صفًا من {source} لـ {what}"],
+  "x.rule.sum": ["A total is the sum of the rows. Nothing is estimated.",
+    "الإجمالي هو مجموع الصفوف. لا شيء مُقدَّر."],
+  "x.rule.rate": ["Engagement rate is engagements divided by reach, " +
+    "between 0% and 100%. A line with more engagements than reach is " +
+    "refused on import.", "معدل التفاعل هو التفاعلات مقسومة على الوصول، " +
+    "بين 0% و100%. يُرفض عند الاستيراد أي سطر تفوق تفاعلاته وصوله."],
+  "x.rule.unique": ["Unique visitors are added up day by day. A person " +
+    "who came on two days is counted twice, because no one is followed.",
+  "يُجمع الزوار الفريدون يومًا بيوم. من زار في يومين يُحسب مرتين، لأن " +
+    "أحدًا لا يُتتبع."],
+  "x.rule.followers": ["Followers are the latest figure each platform " +
+    "gave, added across platforms.", "المتابعون هم آخر رقم أعطته كل منصة، " +
+    "مجموعًا عبر المنصات."],
+  "x.rule.top": ["Top posts are the lines with a post title, most " +
+    "engagements first.", "أفضل المنشورات هي السطور ذات عنوان منشور، " +
+    "الأكثر تفاعلًا أولًا."],
+  "x.rule.share": ["A share is the part's visits divided by all visits.",
+    "الحصة هي زيارات الجزء مقسومة على كل الزيارات."],
+  "x.step.week": ["Week of {date}", "أسبوع {date}"],
+  "x.step.total": ["Total", "الإجمالي"],
+  "x.step.divide": ["{a} ÷ {b} = {r}", "{a} ÷ {b} = {r}"],
+  "x.step.latest": ["Latest figure, {platform}", "آخر رقم، {platform}"],
+  "x.step.part": ["{what}", "{what}"],
+  "x.not.people": ["Nothing about any person: the figures are totals " +
+    "from the company's own accounts.", "لا شيء عن أي شخص: الأرقام " +
+    "إجماليات من حسابات الشركة نفسها."],
+  "x.not.platform": ["A platform's own count may differ; this is what " +
+    "was imported.", "قد يختلف رقم المنصة نفسها؛ هذا ما استُورد."],
+  "x.sum.visits": ["Visits", "الزيارات"],
+  // Import page.
+  "i.demoH": ["Demo source", "المصدر التجريبي"],
+  "i.demoText": ["Fictional figures for eight weeks, so you can see the " +
+    "dashboards. They are labelled as demo data everywhere.",
+  "أرقام وهمية لثمانية أسابيع لتشاهد اللوحات. تُوسم كبيانات تجريبية في كل " +
+    "مكان."],
+  "i.useDemo": ["Use demo data for {kind}", "استخدم بيانات تجريبية لـ {kind}"],
+  "i.csvH": ["Import a CSV file", "استيراد ملف CSV"],
+  "i.kind": ["What the file holds", "ما يحويه الملف"],
+  "i.owner": ["Company account that owns these figures",
+    "حساب الشركة المالك لهذه الأرقام"],
+  "i.ownerHelp": ["The id or name the company gives its own page or " +
+    "site, for example company-careers-site.",
+  "المعرّف أو الاسم الذي تطلقه الشركة على صفحتها أو موقعها، مثل " +
+    "company-careers-site."],
+  "i.accountType": ["Whose account is it", "حساب من هو"],
+  "i.acct.company": ["A company-owned account (a company page or site)",
+    "حساب مملوك للشركة (صفحة أو موقع الشركة)"],
+  "i.acct.personal": ["A person's private account or personal profile",
+    "حساب خاص أو ملف شخصي لشخص"],
+  "i.file": ["Choose a CSV file", "اختر ملف CSV"],
+  "i.paste": ["Or paste the CSV text", "أو الصق نص CSV"],
+  "i.check": ["Check the file (dry run)", "افحص الملف (تجربة)"],
+  "i.import": ["Import {n} rows", "استورد {n} صفًا"],
+  "i.dryOk": ["Dry run: {n} rows are fine. Nothing is imported yet.",
+    "تجربة: {n} صفًا سليمًا. لم يُستورد شيء بعد."],
+  "i.dryBad": ["Dry run: {n} problems. Nothing would be imported.",
+    "تجربة: {n} مشكلة. لن يُستورد شيء."],
+  "i.row": ["Row {row}", "الصف {row}"],
+  "i.imported": ["Imported {n} rows from {owner}.",
+    "تم استيراد {n} صفًا من {owner}."],
+  "i.demoUsed": ["Demo data is on for {kind}.",
+    "البيانات التجريبية مفعّلة لـ {kind}."],
+  "i.cleared": ["Cleared the {kind} figures.", "تم مسح أرقام {kind}."],
+  "i.clear": ["Clear {kind} data", "امسح بيانات {kind}"],
+  "i.layouts": ["The two layouts", "الصيغتان"],
+  "i.layoutText": ["The first row names the columns, in any order. One " +
+    "line is one day. Dates are 2026-11-02. Numbers are whole. A file " +
+    "with any problem imports nothing.", "يسمّي الصف الأول الأعمدة بأي " +
+    "ترتيب. السطر الواحد يوم واحد. التواريخ بصيغة 2026-11-02. الأرقام " +
+    "صحيحة. أي ملف فيه مشكلة لا يُستورد منه شيء."],
+  "i.required": ["Needed columns", "الأعمدة المطلوبة"],
+  "i.optional": ["Optional columns", "الأعمدة الاختيارية"],
+  "i.sample": ["Download a sample {kind} CSV",
+    "نزّل نموذج CSV لـ {kind}"],
+  "i.colNote.website": ["source is one of direct, search, social, " +
+    "email, referral, other. unique_visitors may not be above visits.",
+  "المصدر أحد: direct أو search أو social أو email أو referral أو " +
+    "other. لا يزيد unique_visitors على visits."],
+  "i.colNote.social": ["platform is one of linkedin, instagram, tiktok, " +
+    "snapchat, x, other. engagements may not be above reach. spend_aed " +
+    "is an amount in dirhams.", "المنصة إحدى: linkedin وinstagram " +
+    "وtiktok وsnapchat وx وother. لا تزيد engagements على reach. " +
+    "spend_aed مبلغ بالدرهم."],
+  "i.logH": ["Saved imports and reports", "الاستيرادات والتقارير المحفوظة"],
+  "i.logNone": ["Nothing has been imported or taken yet.",
+    "لم يُستورد أو يُصدر شيء بعد."],
+  "i.col.when": ["Date", "التاريخ"],
+  "i.col.by": ["By", "بواسطة"],
+  "i.col.what": ["What", "ماذا"],
+  "i.col.detail": ["Detail", "التفاصيل"],
+  "i.ev.import": ["Import", "استيراد"],
+  "i.ev.clear": ["Cleared", "مسح"],
+  "i.ev.report": ["Report", "تقرير"],
+  "i.ev.detail.import": ["{kind}, {source}, owner {owner}, {n} rows",
+    "{kind}، {source}، المالك {owner}، {n} صفًا"],
+  "i.ev.detail.report": ["{kind} as {format}", "{kind} بصيغة {format}"],
+  "i.ev.detail.clear": ["{kind}", "{kind}"],
+  "i.kind.website": ["Website", "الموقع"],
+  "i.kind.social": ["Social media", "وسائل التواصل"],
+  // Reports.
+  "d.pdf": ["Download report", "تنزيل التقرير"],
+  "d.csv": ["Download CSV", "تنزيل CSV"],
+  "d.titleWeb": ["Website insights report", "تقرير رؤى الموقع"],
+  "d.titleSoc": ["Social media insights report", "تقرير رؤى وسائل التواصل"],
+  "d.rule": ["Company-owned accounts only. No person is followed.",
+    "حسابات مملوكة للشركة فقط. لا يُتتبع أي شخص."],
+  "d.source": ["Source", "المصدر"],
+  "d.owner": ["Owner account", "حساب المالك"],
+  "d.period": ["Period", "الفترة"],
+  "d.rows": ["Rows", "الصفوف"],
+  "d.demo": ["Demo data, fictional", "بيانات تجريبية وهمية"],
+  // Problems found in a file (stable codes).
+  "e.INS_EMPTY_FILE": ["The file is empty", "الملف فارغ"],
+  "e.INS_NO_ROWS": ["The file has no data lines", "لا سطور بيانات في الملف"],
+  "e.INS_TOO_MANY_ROWS": ["The file has more than 5,000 lines",
+    "في الملف أكثر من 5000 سطر"],
+  "e.INS_MISSING_COLUMN": ["The column {column} is missing",
+    "العمود {column} غير موجود"],
+  "e.INS_UNKNOWN_COLUMN": ["The column {column} is not in the layout",
+    "العمود {column} ليس في الصيغة"],
+  "e.INS_PERSON_COLUMN": ["The column {column} would identify a person. " +
+    "The file is refused.", "العمود {column} يحدد هوية شخص. الملف مرفوض."],
+  "e.INS_PERSONAL_ACCOUNT": ["The file is marked as a person's private " +
+    "account. Only company-owned accounts are accepted.",
+  "الملف موسوم كحساب خاص بشخص. تُقبل حسابات الشركة فقط."],
+  "e.INS_BAD_DATE": ["The date is not a real day (use 2026-11-02)",
+    "التاريخ ليس يومًا حقيقيًا (استخدم 2026-11-02)"],
+  "e.INS_BAD_NUMBER": ["{column} is not a whole number or amount",
+    "{column} ليس عددًا صحيحًا أو مبلغًا"],
+  "e.INS_BAD_SOURCE": ["The source is not one we know",
+    "المصدر غير معروف"],
+  "e.INS_BAD_PLATFORM": ["The platform is not one we know",
+    "المنصة غير معروفة"],
+  "e.INS_UNIQUE_ABOVE_VISITS": ["Unique visitors are above visits",
+    "الزوار الفريدون أكثر من الزيارات"],
+  "e.INS_ENGAGEMENT_ABOVE_REACH": ["Engagements are above reach",
+    "التفاعلات أكثر من الوصول"],
+  "e.INS_UNSAFE_TEXT": ["{column} starts with = + - or @, or a control " +
+    "character", "{column} يبدأ بـ = أو + أو - أو @ أو رمز تحكم"],
+  "e.INS_TEXT_TOO_LONG": ["{column} is too long", "{column} طويل جدًا"],
+  // Why a step was refused.
+  "why.INS_OWNER_MISSING": ["Name the company account that owns the " +
+    "figures.", "اكتب اسم حساب الشركة المالك للأرقام."],
+  "why.INS_OWNER_LONG": ["The account name is longer than 60 characters.",
+    "اسم الحساب أطول من 60 حرفًا."],
+  "why.INS_PERSONAL_ACCOUNT": ["Only company-owned accounts are " +
+    "accepted. A person's private account or profile is refused.",
+  "تُقبل حسابات الشركة فقط. يُرفض الحساب الخاص أو الملف الشخصي لشخص."],
+  "why.INS_NO_ROWS": ["There is nothing to import.", "لا شيء للاستيراد."],
+  "why.INS_TOO_MANY_ROWS": ["There are more than 5,000 lines.",
+    "هناك أكثر من 5000 سطر."],
+  "why.INS_NOTHING_TO_CLEAR": ["There is nothing to clear.",
+    "لا شيء لمسحه."],
+  "why.INS_NO_DATA": ["There is no data for this report.",
+    "لا بيانات لهذا التقرير."],
+} as const satisfies Record<string, Pair>;
+
+export type WordKey = keyof typeof WORDS;
+export type Vars = Record<string, string | number>;
+
+const fill = (text: string, vars: Vars): string =>
+  text.replace(/\{(\w+)\}/g, (all, k: string) => {
+    const v = vars[k];
+    return v === undefined ? all : String(v);
+  });
+
+/** One word in one language. */
+export function say(lang: "en" | "ar", key: WordKey, vars: Vars = {})
+  : string {
+  const pair: Pair = WORDS[key];
+  return fill(pair[lang === "ar" ? 1 : 0], vars);
+}
+
+export type Say = (key: WordKey, vars?: Vars) => string;
+
+/** The words in the language the person reads. */
+export function useSay(): Say {
+  const { lang } = useLocale();
+  return useCallback((key, vars) => say(lang, key, vars), [lang]);
+}
+
+/** A key by dynamic code, or null when there is none. */
+export function wordOf(prefix: string, code: string): WordKey | null {
+  const k = `${prefix}${code}`;
+  return k in WORDS ? k as WordKey : null;
+}
