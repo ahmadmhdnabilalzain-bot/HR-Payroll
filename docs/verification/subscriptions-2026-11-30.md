@@ -50,6 +50,21 @@ Unchanged: seeded contracts have no Sales invoice, so they post nothing
 and touch no pay run. The chart page gains one line (2420); the two golden
 text files change by that wording only (see Decisions).
 
+## Goldens
+Not overwritten. A fresh walk of the demo differs from the committed
+golden text files in thousands of lines that have nothing to do with this
+module (the files were already behind this base), so regenerating would
+hide other branches' changes. Headline figures appear with identical
+counts in old and new. This module adds the three Subscriptions nav
+labels and its words on its own pages. The controller should regenerate
+once, after the merge (GOLDEN_WRITE=1).
+
+## Test counts (this branch)
+Full web unit run: 6324 passed, 5 failed, 1 skipped (group-tabs failed
+only on a 5 s timeout under load and passes alone). The other four are
+crm-removal (a file in packages/api/tests) and ui-conformance (payrun
+RunBar and a generated report), none in this module.
+
 ## Decisions taken
 1. One new account (2420) rather than reusing an unrelated liability.
 2. Journals use source "sales" (the ledger's source union is untouched).
