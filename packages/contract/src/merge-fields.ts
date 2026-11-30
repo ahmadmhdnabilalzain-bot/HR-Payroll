@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { listOf } from "./primitives";
+import { AMOUNT_WORDS_FIELDS } from "./merge-fields-words";
 
 export const MergeFieldDef = z.object({
   key: z.string(),
@@ -35,6 +36,7 @@ export const MERGE_FIELDS: readonly MergeFieldDef[] = Object.freeze([
   f("input.incidentDate", "date"), f("input.replyTo"),
   f("input.candidateName"), f("input.position"),
   f("input.startDate", "date"), f("input.offerMonthlyTotal", "money", true),
+  ...AMOUNT_WORDS_FIELDS,
 ]);
 
 /** Keys a caller types in (`LetterRequest.inputs`). */

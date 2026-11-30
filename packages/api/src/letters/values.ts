@@ -5,6 +5,7 @@ import {
 } from "@payroll/contract";
 import { fils, parseAed, type Fils } from "@payroll/engine";
 import { ApiError } from "../http/errors";
+import { applyAmountWords } from "./amount-words";
 import type { EmployeeRow } from "../people/employees";
 
 type Lang = "en" | "ar";
@@ -91,6 +92,7 @@ export function buildMergeValues(s: MergeSource): Record<string, string> {
   for (const [k, v] of Object.entries(s.inputs)) {
     all[k] = inputValue(k, v, s.lang);
   }
+  applyAmountWords(all, s.inputs, s.lang, s.letterDate);
   const out: Record<string, string> = {};
   for (const [k, raw] of Object.entries(all)) {
     // Bidi controls could reorder the printed sentence around a value.
