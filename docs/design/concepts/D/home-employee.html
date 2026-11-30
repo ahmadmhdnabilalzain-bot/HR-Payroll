@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home, employee · MubinFlow concept D</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="ui.css">
+<script src="motion.js"></script>
+</head>
+<body data-role="employee" data-section="home" data-tab=""  >
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+<main id="main" class="">
+<div class="pagehead"><div class="titlerow"><h1>Hello, Priya</h1><span class="grow"></span></div></div>
+<section aria-labelledby="e-l"><div class="hstack" style="gap:8px"><span class="label" id="e-l">October pay arrives Friday 30 October</span></div>
+<div class="fig" style="margin-block:8px 4px"><span class="cur">AED</span><span class="amt roll" data-v="19,500.00">19,500<span class="dec">.00</span></span></div>
+<span class="mark">On schedule</span>
+<div class="actions" style="margin-top:16px"><a class="btn btn-primary lg" href="#" style="width:100%"><span class="lab">Open payslip</span><svg class="i arr flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>
+<section style="margin-top:32px"><div class="sec"><h2>Everyday jobs</h2></div>
+<nav class="jobs" aria-label="Everyday jobs">
+<a href="#"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4"/></svg><span>Payslips<span class="sub">Latest: September</span></span></a>
+<a href="#"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg><span>Request leave<span class="sub">18.5 days left</span></span></a>
+<a href="#"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2"/></svg><span>Clock in<span class="sub">Not started today</span></span></a>
+<a href="#"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><span>Letters<span class="sub">1 ready</span></span></a>
+<a href="#"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4"/></svg><span>Documents<span class="sub">Visa valid to Aug 2027</span></span></a>
+<a href="#"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H9l-4 4zM9 9h6"/></svg><span>Ask HR<span class="sub">Usually answered today</span></span></a></nav></section>
+<section style="margin-top:32px"><div class="sec"><h2>Today</h2></div>
+<ul class="rows"><li><div class="main"><div class="ttl">Leave, 3 to 7 November</div><div class="sub">Waiting for Finance</div></div><span class="mark wait">Waiting</span></li>
+<li><div class="main"><div class="ttl">Salary certificate</div><div class="sub">Ready to download</div></div><a class="btn btn-quiet sm" href="#"><span class="lab">Open</span></a></li></ul></section>
+</main>
+<script src="shell.js"></script>
+<script>
+document.querySelectorAll('.chart .ln').forEach(function (p) { var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.setProperty('--len', L); p.classList.add('draw'); });
+
+</script>
+</body>
+</html>
