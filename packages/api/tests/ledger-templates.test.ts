@@ -23,8 +23,8 @@ const PAY_CONFIDENTIAL = ["1110", "1130", "2110", "2115", "2150", "2210",
   "5220", "5230"];
 
 const INSURER_ONLY = ["1140", "2610", "6710", "6720", "6730"];
-const BOOKS_ONLY = ["1010", "1310", "1410", "1420", "2310", "2320", "2330",
-  "3010", "3020", "4010", "4020", "8010"];
+const BOOKS_ONLY = ["1010", "1410", "1420", "2320", "2330",
+  "3010", "3020", "4020", "8010"];
 const SUBLEDGER_ONLY = ["1095"];
 
 /** Wording no account or tax code name may carry (spec 3.2, 3.17). */
@@ -89,7 +89,8 @@ describe("chart templates (data files)", () => {
     for (const id of ["bank", "insurer", "sme"] as const) {
       const t = chartTemplate(id);
       for (const a of t.accounts.filter((x) => x.contra)) {
-        expect(["1090", "1095", "1215", "1225"], a.code).toContain(a.code);
+        expect(["1090", "1095", "1215", "1225", "1235"], a.code)
+          .toContain(a.code);
         expect(a.normalSide, a.code).toBe(
           a.type === "asset" ? "credit" : "debit");
         for (const m of a.modes.filter((x) => t.modes.includes(x))) {

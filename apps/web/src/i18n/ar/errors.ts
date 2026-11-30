@@ -3,6 +3,7 @@
 import type { errors as en } from "../en/errors";
 import type { ArOf } from "../types";
 import { gapErrors } from "./errors-gaps";
+import { task33Errors } from "./errors-task33";
 import { timeErrors } from "./errors-time";
 
 export const errors: ArOf<typeof en> = {
@@ -152,6 +153,7 @@ export const errors: ArOf<typeof en> = {
     "تنتظر الدفع من المسير.",
   ...timeErrors,
   ...gapErrors,
+  ...task33Errors,
   // Plan 8 (hiring, onboarding, tasks, exits, goals).
   TASK_TRANSITION: "لا يمكن نقل هذه المهمة إلى تلك الحالة.",
   REQUISITION_NOT_OPEN: "طلب التوظيف هذا غير مفتوح.",

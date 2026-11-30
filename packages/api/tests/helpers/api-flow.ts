@@ -9,6 +9,7 @@ import { documentFlow } from "./api-flow-documents";
 import { expenseReports, expensesFlow } from "./conformance-expenses";
 import { hrFlow } from "./conformance-hr";
 import { monitorFlow } from "./conformance-monitor";
+import { biFlow } from "./conformance-bi";
 import { proFlow } from "./conformance-pro";
 import { warningsFlow } from "./conformance-warnings";
 import { recoveryFlow } from "./conformance-recovery";
@@ -117,6 +118,7 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
   await recoveryFlow(ctx, hit, owner, c);
   await monitorFlow(ctx, hit, { owner, c });
   await proFlow(hit, { owner, c });
+  await biFlow(hit, { owner, c });
   await hit("listAuditEvents", owner, c, {}, undefined,
     { query: "?limit=10" });
   await hit("verifyAuditChain", owner, c);
