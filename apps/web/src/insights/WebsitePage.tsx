@@ -13,7 +13,7 @@ import { useInsights } from "./useInsights";
 import { inPeriod, periodOf } from "./views";
 import type { WordKey } from "./words";
 import s from "./insights.module.css";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 /** `#/insights/website`: visits, visitors, sources, pages, devices,
  * countries and the weekly trend, from the data in force. */

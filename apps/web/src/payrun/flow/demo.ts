@@ -12,7 +12,7 @@ import {
   salarySent,
   sentBatch,
   type ChanReport,
-} from "../../bankchan/match";
+} from "./channel";
 import type { DemoSend, FileLine, ResultLine } from "./model";
 
 /**
@@ -90,7 +90,7 @@ export const SALARY_BATCH = "SAL";
 /**
  * A demo send with a layout, run through the bank channel loop: the
  * file and the result written in the layout, read back and matched by
- * reference, account and amount (bankchan/match.ts). Null for a send
+ * reference, account and amount (payrun/flow/channel.ts). Null for a send
  * without a layout (read as before) or a layout that cannot hold it.
  */
 export function salaryChannel(records: Parameters<typeof salarySent>[0],

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { fils, type ReportLine } from "@payroll/engine";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { formatDate } from "../../i18n/format";
-import l from "../../ledger/ledger.module.css";
+import l from "../../ui/panel.module.css";
 import b from "../../ui/button.module.css";
 import { Drawer } from "../../ui/Drawer";
 import { useMaskText } from "../../ui/mask";

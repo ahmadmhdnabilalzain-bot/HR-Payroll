@@ -18,7 +18,7 @@ import { useInsights } from "./useInsights";
 import type { WordKey } from "./words";
 import a from "./alerts.module.css";
 import s from "./insights.module.css";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 const DATAS: readonly DataKind[] = ["website", "social"];
 const BLANK: RuleFields = { name: "", data: "website", metric: "visits",

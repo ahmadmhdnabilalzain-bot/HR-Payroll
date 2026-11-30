@@ -21,7 +21,7 @@ import { FxForm } from "./FxForm";
 import { parseMinor, plainMinor } from "./fmt";
 import { fxRoom, payxWorld, type FxBillView } from "./model";
 import { useSay } from "./words";
-import s from "../../ledger/ledger.module.css";
+import s from "../../ui/panel.module.css";
 
 function Pay(p: { bill: FxBillView; n: number }) {
   const { api } = useBooks();

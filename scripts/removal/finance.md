@@ -22,15 +22,26 @@ Checked on a copy of edd6964d. `finance,payroll` together runs strict.
 - Migrations (one ordered chain): finance tables stay, unused.
 - contract ledger-grants and ledger-payables; demo-data recon.
 
-## BLOCKERS (web does not compile without Finance)
-1. pro/money.ts, handoff.ts, MoneyPanel.tsx and demo/pro-state.ts read
-   the payables slice (PRO quotations are handed to supplier payables).
-   Refactor: move that money half into a `pro-finance` module.
-2. payrun/flow DemoChannel.tsx and demo.ts import bankchan/match.ts and
-   StatusTable.tsx, which read payables bills and the engine bill code.
-   Refactor: move the salary-file half of bankchan/match into payrun.
-Also: monitor, messaging-channel and setup/privacy used ledger/bits
-Page; the kit inlines a plain Page (move it to ui/ in master).
+## Web couplings (fixed in master, no kit edit needed)
+- PRO desk: the money half (hand-off, bill, payment, bank statement)
+  is apps/web/src/pro/payables/ and reaches the desk through
+  pro/payport.ts. Deleted with Finance, the port says "no payables":
+  no hand-off or payment step or close gap, HR and the General manager
+  accept as Finance.
+- Pay run Demo channel: the salary-file loop, match and status table
+  are payrun/flow/channel.ts, StatusTable.tsx and channel-words.ts; the
+  supplier half (batchSent) stays in bankchan/match.ts.
+- Page is ui/Page.tsx (ledger/bits re-exports it), the shared page css
+  is ui/panel.module.css, the run month is demo/run.ts.
+
+## Checked on a copy (finance closes over inventory, procurement, sales)
+Strict run, `pnpm lines`, `pnpm -r typecheck`, shard verify and the web
+unit suite: only the master failures (i18n ar-files-flagged,
+ui-conformance x3) plus `leak-routes.test.ts` x4, which belong to the
+commercial kits: 60 files of e2e/leak-routes.d keep the sales_manager
+and sales_rep seat keys, and e2e/leak-routes.t keep crm, sales, stock
+and purchase routes. The catalogue's stock entries are cut here too, so
+the JSON tail stays valid whichever group cuts last.
 
 ## Not run
 Playwright; *.integration tests. Failing at HEAD, not from this group:

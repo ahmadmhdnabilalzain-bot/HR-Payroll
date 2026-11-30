@@ -1,4 +1,5 @@
 import { useLocale } from "../i18n/LocaleProvider";
+import { CHAN_AR, CHAN_EN, fillWords } from "../payrun/flow/channel-words";
 
 /**
  * Every word on the Bank channel page and its per-line status view, in
@@ -9,6 +10,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 // NEEDS NATIVE REVIEW: the Arabic below is authored by Claude and
 // checked by the advisor method, not native reviewed.
 export const EN = {
+  ...CHAN_EN,
   title: "Bank channel",
   intro: "Send the salary file or a supplier payment batch over a " +
     "connected channel, read the result lines that come back, and see " +
@@ -59,30 +61,6 @@ export const EN = {
     "payment account changed since the sign-off.",
   "sup.markPaid": "Open the batch in Supplier payments to mark it paid",
   "sup.back": "All supplier batches",
-  "res.title": "Status of each line",
-  "res.titleSal": "Status of each employee (Demo channel)",
-  "res.line": "Line", "res.name": "Paid to", "res.account": "Account",
-  "res.amount": "Amount", "res.state": "Status", "res.detail": "Detail",
-  "res.notSent": "Not in the file",
-  "st.matched": "Matched (demo)",
-  "st.rejected": "Rejected (demo)",
-  "st.missing": "Missing from the result",
-  "st.unexpected": "Unexpected line in the result",
-  "st.waiting": "Sent, waiting for the result",
-  "note.code": "Code {code}",
-  "note.duplicate": "Same line came back twice",
-  "note.amount-differs": "The amount differs from the file",
-  "note.account-differs": "The account differs from the file",
-  "sum.title": "Result in short",
-  "sum.counts": "{matched} matched, {rejected} rejected, {missing} " +
-    "missing, {unexpected} unexpected.",
-  "sum.files": "Payment file: {file} rows; result file: {result} rows " +
-    "(header and footer included), in {layout}.",
-  "sum.complete": "Every line is matched or rejected and nothing " +
-    "unexpected came back.",
-  "sum.open": "Not every line is settled: a missing or unexpected line " +
-    "needs a person to ask before anything is paid again.",
-  "sum.explain": "How the result is matched",
   "sum.failed": "This layout cannot hold one of the lines; nothing was " +
     "written.",
   "rect.open": "{n} employee lines need a rectification.",
@@ -99,18 +77,6 @@ export const EN = {
   "lay.field": "Field", "lay.width": "Width",
   "toast.sent": "Sent over the Demo channel. Nothing left the system.",
   "toast.read": "Result lines read and matched.",
-  "ex.title": "Matched result of the file",
-  "ex.summary": "Each line of the file is looked for in the result lines " +
-    "by its reference, account and amount; all three must agree.",
-  "ex.sent": "Lines in the file", "ex.got": "Lines in the result",
-  "ex.from": "The issued file and the Demo channel's result",
-  "ex.rule": "A line matches only when reference, account and amount " +
-    "in fils are all equal; a missing line is never assumed paid.",
-  "ex.matched": "Matched", "ex.rejected": "Rejected",
-  "ex.missing": "Missing from the result", "ex.total": "File total",
-  "ex.unexpected": "Unexpected lines are listed and not added to the " +
-    "file total.",
-  "ex.scope": "Demo channel, demo rule",
 };
 
 export type WordKey = keyof typeof EN;
@@ -118,6 +84,7 @@ export type Vars = Record<string, string | number>;
 export type Say = (k: WordKey, v?: Vars) => string;
 
 export const AR: Record<WordKey, string> = {
+  ...CHAN_AR,
   title: "قناة الدفع البنكية",
   intro: "أرسل ملف الرواتب أو دفعة مدفوعات الموردين عبر قناة متصلة، " +
     "واقرأ أسطر النتيجة العائدة، وشاهد مطابقة كل سطر مع الملف بالمرجع " +
@@ -168,29 +135,6 @@ export const AR: Record<WordKey, string> = {
     "دفع بعد التوقيع.",
   "sup.markPaid": "افتح الدفعة في مدفوعات الموردين لتسجيلها كمدفوعة",
   "sup.back": "كل دفعات الموردين",
-  "res.title": "حالة كل سطر",
-  "res.titleSal": "حالة كل موظف (القناة التجريبية)",
-  "res.line": "السطر", "res.name": "المستفيد", "res.account": "الحساب",
-  "res.amount": "المبلغ", "res.state": "الحالة", "res.detail": "التفصيل",
-  "res.notSent": "ليس في الملف",
-  "st.matched": "مطابق (تجريبي)",
-  "st.rejected": "مرفوض (تجريبي)",
-  "st.missing": "مفقود من النتيجة",
-  "st.unexpected": "سطر غير متوقع في النتيجة",
-  "st.waiting": "أُرسل، بانتظار النتيجة",
-  "note.code": "الرمز {code}",
-  "note.duplicate": "عاد السطر نفسه مرتين",
-  "note.amount-differs": "المبلغ يختلف عن الملف",
-  "note.account-differs": "الحساب يختلف عن الملف",
-  "sum.title": "النتيجة باختصار",
-  "sum.counts": "{matched} مطابق، {rejected} مرفوض، {missing} مفقود، " +
-    "{unexpected} غير متوقع.",
-  "sum.files": "ملف الدفع: {file} صفاً؛ ملف النتيجة: {result} صفاً " +
-    "(مع الرأس والتذييل)، بتنسيق {layout}.",
-  "sum.complete": "كل سطر مطابق أو مرفوض ولم يعد شيء غير متوقع.",
-  "sum.open": "ليست كل الأسطر محسومة: السطر المفقود أو غير المتوقع " +
-    "يحتاج شخصاً يسأل قبل أي دفع جديد.",
-  "sum.explain": "كيف تُطابق النتيجة",
   "sum.failed": "هذا التنسيق لا يتسع لأحد الأسطر؛ لم يُكتب شيء.",
   "rect.open": "{n} من أسطر الموظفين تحتاج إلى تصحيح.",
   "rect.go": "ابدأ تصحيحاً",
@@ -206,26 +150,10 @@ export const AR: Record<WordKey, string> = {
   "lay.field": "الحقل", "lay.width": "العرض",
   "toast.sent": "أُرسل عبر القناة التجريبية. لم يخرج شيء من النظام.",
   "toast.read": "قُرئت أسطر النتيجة وطوبقت.",
-  "ex.title": "النتيجة المطابقة للملف",
-  "ex.summary": "يُبحث عن كل سطر من الملف في أسطر النتيجة بمرجعه وحسابه " +
-    "ومبلغه؛ ويجب أن تتفق الثلاثة.",
-  "ex.sent": "أسطر الملف", "ex.got": "أسطر النتيجة",
-  "ex.from": "الملف الصادر ونتيجة القناة التجريبية",
-  "ex.rule": "يطابق السطر فقط عندما يتساوى المرجع والحساب والمبلغ " +
-    "بالفلس؛ ولا يُفترض أبداً أن السطر المفقود مدفوع.",
-  "ex.matched": "مطابق", "ex.rejected": "مرفوض",
-  "ex.missing": "مفقود من النتيجة", "ex.total": "إجمالي الملف",
-  "ex.unexpected": "تُعرض الأسطر غير المتوقعة ولا تُضاف إلى إجمالي الملف.",
-  "ex.scope": "القناة التجريبية، قاعدة العرض",
 };
 
-function fill(text: string, v: Vars): string {
-  return text.replace(/\{(\w+)\}/g, (all, name: string) =>
-    v[name] === undefined ? all : String(v[name]));
-}
-
 export const sayIn = (lang: "en" | "ar"): Say => (k, v = {}) =>
-  fill((lang === "ar" ? AR : EN)[k] ?? k, v);
+  fillWords((lang === "ar" ? AR : EN)[k] ?? k, v);
 
 /** The module's words in the page's language. */
 export function useWords(): Say {

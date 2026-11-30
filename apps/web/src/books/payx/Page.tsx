@@ -9,7 +9,7 @@ import { CreditTab } from "./CreditTab";
 import { FilesTab } from "./FilesTab";
 import { FxTab } from "./FxTab";
 import { useSay } from "./words";
-import s from "../../ledger/ledger.module.css";
+import s from "../../ui/panel.module.css";
 
 export const TABS = ["fx", "credit", "files"] as const;
 export type Tab = (typeof TABS)[number];

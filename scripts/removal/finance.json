@@ -138,6 +138,7 @@
   "apps/web/e2e/leak-routes.d/einvoice.json",
   "apps/web/e2e/shards.d/einvoice.json",
   "apps/web/tests/unit/einvoice*",
+  "apps/web/src/pro/payables",
   "apps/web/src/bankchan",
   "apps/web/e2e/leak-routes.d/bankchan.json",
   "apps/web/e2e/shards.d/bankchan.json",
@@ -154,9 +155,9 @@
   "apps/web/e2e/leak-routes.d/accountant.json",
   "apps/web/e2e/shards.d/accountant.json",
   "apps/web/tests/unit/accountant*",
-  "apps/web/e2e/books*.spec.ts",
-  "apps/web/e2e/einvoice*.spec.ts",
-  "apps/web/e2e/accountant*.spec.ts",
+  "apps/web/e2e/books*",
+  "apps/web/e2e/einvoice*",
+  "apps/web/e2e/accountant*",
   "packages/engine/src/books",
   "packages/engine/src/bankfeed",
   "packages/engine/tests/books-*",
@@ -239,7 +240,6 @@
   "apps/web/src/ledger/books.ts",
   "apps/web/src/ledger/derive.ts",
   "apps/web/src/ledger/kernel.expect.ts",
-  "apps/web/src/ledger/ledger.module.css",
   "apps/web/src/ledger/mapEnv.ts",
   "apps/web/src/ledger/mapForm.ts",
   "apps/web/src/ledger/mapLog.ts",
@@ -266,7 +266,12 @@
   "apps/web/e2e/shards.d/desk-ctflags.json",
   "apps/web/tests/unit/desk-ctflags.test.ts",
   "apps/web/tests/unit/desk-render-ctflags.test.tsx",
-  "packages/api/tests/pay-chain-groups.test.ts"
+  "packages/api/tests/pay-chain-groups.test.ts",
+  "apps/web/tests/unit/blocked-reason-text.test.ts",
+  "apps/web/e2e/leak-routes.d/desk-ctflags.json",
+  "apps/web/e2e/bank-channel.spec.ts",
+  "apps/web/e2e/bank-feed.spec.ts",
+  "apps/web/e2e/tax-returns.spec.ts"
  ],
  "strip": [
   {
@@ -375,7 +380,7 @@
   },
   {
    "file": "apps/web/e2e/blank-allow.ts",
-   "pattern": "^ *\\{ key: \"#/payables/bills[\\s\\S]*?\\},\\n"
+   "pattern": "^ *\\{ key: \"#/(?:payables|books)/[\\s\\S]*?\\},\\n"
   },
   {
    "file": "apps/web/e2e/leak-routes.t/mirsal.json",
@@ -398,6 +403,26 @@
    "optional": true
   },
   {
+   "file": "apps/web/e2e/leak-routes.t/mirsal.json",
+   "pattern": "^\\s*\"#/(?:assets|books|budgets)[^\"]*\",?\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/mirsal.json",
+   "pattern": "^\\s*\"#/(?:accountant|taxreturns)[^\"]*\",?\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/mirsal.json",
+   "pattern": "^\\s*\"#/(?:bankchan|einvoice)[^\"]*\",?\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/mirsal.json",
+   "pattern": "^\\s*\"#/(?:setup/connectors|desk/ct-flags)[^\"]*\",?\\n",
+   "optional": true
+  },
+  {
    "file": "apps/web/e2e/leak-routes.t/najma.json",
    "pattern": "^\\s*\"#/ledger[^\"]*\",\\n",
    "optional": true
@@ -418,6 +443,26 @@
    "optional": true
   },
   {
+   "file": "apps/web/e2e/leak-routes.t/najma.json",
+   "pattern": "^\\s*\"#/(?:assets|books|budgets)[^\"]*\",?\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/najma.json",
+   "pattern": "^\\s*\"#/(?:accountant|taxreturns)[^\"]*\",?\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/najma.json",
+   "pattern": "^\\s*\"#/(?:bankchan|einvoice)[^\"]*\",?\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/najma.json",
+   "pattern": "^\\s*\"#/(?:setup/connectors|desk/ct-flags)[^\"]*\",?\\n",
+   "optional": true
+  },
+  {
    "file": "apps/web/e2e/leak-routes.t/elnilein.json",
    "pattern": "^\\s*\"#/ledger[^\"]*\",\\n",
    "optional": true
@@ -435,6 +480,26 @@
   {
    "file": "apps/web/e2e/leak-routes.t/elnilein.json",
    "pattern": "^\\s*\"#/pay-run/recon[^\"]*\",\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/elnilein.json",
+   "pattern": "^\\s*\"#/(?:assets|books|budgets)[^\"]*\",?\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/elnilein.json",
+   "pattern": "^\\s*\"#/(?:accountant|taxreturns)[^\"]*\",?\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/elnilein.json",
+   "pattern": "^\\s*\"#/(?:bankchan|einvoice)[^\"]*\",?\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/elnilein.json",
+   "pattern": "^\\s*\"#/(?:setup/connectors|desk/ct-flags)[^\"]*\",?\\n",
    "optional": true
   },
   {
@@ -569,6 +634,11 @@
   },
   {
    "file": "apps/web/src/nav/seats.ts",
+   "pattern": "\"(?:accountant|books|taxreturns)\\.[a-z-]+\",? ?",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
    "pattern": "^ +\\n",
    "optional": true
   },
@@ -683,7 +753,11 @@
   },
   {
    "file": "apps/web/tests/unit/module-boundary.test.ts",
-   "pattern": "\"ledger\", \"payables\", \"recon\", "
+   "pattern": "(?<=^  )\"ledger\", \"payables\", \"recon\", "
+  },
+  {
+   "file": "apps/web/tests/unit/module-boundary.test.ts",
+   "pattern": "^  \\{ from: \"[a-z/]*accountant/sample.ts\"[\\s\\S]*?\\},\\n"
   },
   {
    "file": "packages/contract/src/index.ts",
@@ -870,6 +944,27 @@
   {
    "file": "packages/mcp/src/report-catalogue.json",
    "pattern": "^ \\{\\n  \"id\": \"budgets\\.[\\s\\S]*?^ \\},?\\n"
+  },
+  {
+   "file": "packages/mcp/src/report-catalogue.json",
+   "pattern": "^ \\{\\n  \"id\": \"reports\\.recon[\\s\\S]*?^ \\},?\\n"
+  },
+  {
+   "file": "packages/mcp/src/report-catalogue.json",
+   "pattern": "^ \\{\\n  \"id\": \"(?:accountant|ledger)\\.[\\s\\S]*?^ \\},?\\n"
+  },
+  {
+   "file": "packages/mcp/src/report-catalogue.json",
+   "pattern": "^ \\{\\n  \"id\": \"einvoice\\.[\\s\\S]*?^ \\},?\\n"
+  },
+  {
+   "file": "packages/mcp/src/report-catalogue.json",
+   "pattern": "^ \\{\\n  \"id\": \"taxreturns\\.[\\s\\S]*?^ \\},?\\n"
+  },
+  {
+   "file": "packages/mcp/src/report-catalogue.json",
+   "pattern": "^ \\{\\n  \"id\": \"stock\\.[\\s\\S]*?^ \\},?\\n",
+   "optional": true
   },
   {
    "file": "apps/web/src/nav/seats.ts",
@@ -1209,6 +1304,38 @@
    "file": "packages/api/tests/second-step-routes.test.ts",
    "pattern": "^  (submitBill|updateBill): .*\\n( {4}.*\\n)*",
    "optional": true
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "pattern": "^## #/assets[^\\n]*\\n(?:(?!## #/)[^\\n]*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "pattern": "^## #/assets[^\\n]*\\n(?:(?!## #/)[^\\n]*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "pattern": "^## #/budgets[^\\n]*\\n(?:(?!## #/)[^\\n]*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "pattern": "^## #/budgets[^\\n]*\\n(?:(?!## #/)[^\\n]*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/intel.json",
+   "pattern": "\"desk-ctflags\", "
+  },
+  {
+   "file": "apps/web/e2e/shards.d/setup.json",
+   "pattern": ", \"connectors\""
+  },
+  {
+   "file": "apps/web/e2e/shards.d/requests.json",
+   "pattern": "\"accountant-workspace\", "
   }
  ],
  "edits": [
@@ -1453,39 +1580,19 @@
    "replace": "\"./ledger/rules\";\nexport * from \"./payments\";"
   },
   {
-   "file": "apps/web/src/gratacc/ledger.ts",
-   "find": "import { CURRENT } from \"../recon/model\";",
-   "replace": "const CURRENT = \"2026-10\";"
-  },
-  {
    "file": "apps/web/src/gratacc/Posting.tsx",
    "find": "hrefOf(\"ledger\", \"journals\", `auto:${a.key}`)",
    "replace": "hrefOf(\"home\")"
   },
   {
    "file": "apps/web/src/messaging-channel/LogPage.tsx",
-   "find": "import { Page } from \"../ledger/bits\";",
-   "replace": "const Page = (p: Pp) => <div>{p.children}</div>;"
-  },
-  {
-   "file": "apps/web/src/messaging-channel/LogPage.tsx",
    "find": "<div>{p.children}</div>;",
    "replace": "<div>{p.children}</div>;\ntype Pp = React.PropsWithChildren;"
   },
   {
    "file": "apps/web/src/messaging-channel/MyPage.tsx",
-   "find": "import { Page } from \"../ledger/bits\";",
-   "replace": "const Page = (p: Pp) => <div>{p.children}</div>;"
-  },
-  {
-   "file": "apps/web/src/messaging-channel/MyPage.tsx",
    "find": "<div>{p.children}</div>;",
    "replace": "<div>{p.children}</div>;\ntype Pp = React.PropsWithChildren;"
-  },
-  {
-   "file": "apps/web/src/messaging-channel/SetupPage.tsx",
-   "find": "import { Page } from \"../ledger/bits\";",
-   "replace": "const Page = (p: Pp) => <div>{p.children}</div>;"
   },
   {
    "file": "apps/web/src/messaging-channel/SetupPage.tsx",
@@ -1494,18 +1601,8 @@
   },
   {
    "file": "apps/web/src/monitor/ErrorsPage.tsx",
-   "find": "import { Page } from \"../ledger/bits\";",
-   "replace": "const Page = (p: Pp) => <div>{p.children}</div>;"
-  },
-  {
-   "file": "apps/web/src/monitor/ErrorsPage.tsx",
    "find": "<div>{p.children}</div>;",
    "replace": "<div>{p.children}</div>;\ntype Pp = React.PropsWithChildren;"
-  },
-  {
-   "file": "apps/web/src/monitor/RulesPage.tsx",
-   "find": "import { Page } from \"../ledger/bits\";",
-   "replace": "const Page = (p: Pp) => <div>{p.children}</div>;"
   },
   {
    "file": "apps/web/src/monitor/RulesPage.tsx",
@@ -1514,18 +1611,8 @@
   },
   {
    "file": "apps/web/src/monitor/UptimePage.tsx",
-   "find": "import { Page } from \"../ledger/bits\";",
-   "replace": "const Page = (p: Pp) => <div>{p.children}</div>;"
-  },
-  {
-   "file": "apps/web/src/monitor/UptimePage.tsx",
    "find": "<div>{p.children}</div>;",
    "replace": "<div>{p.children}</div>;\ntype Pp = React.PropsWithChildren;"
-  },
-  {
-   "file": "apps/web/src/setup/privacy/Removal.tsx",
-   "find": "import { Page } from \"../../ledger/bits\";",
-   "replace": "const Page = (p: Pp) => <div>{p.children}</div>;"
   },
   {
    "file": "apps/web/src/setup/privacy/Removal.tsx",
@@ -1533,14 +1620,37 @@
    "replace": "<div>{p.children}</div>;\ntype Pp = React.PropsWithChildren;"
   },
   {
-   "file": "apps/web/src/messaging-channel/useMsg.ts",
-   "find": "import { RUN } from \"../ledger/sources\";",
-   "replace": "const RUN = \"2026-10\";"
+   "file": "packages/mcp/src/report-catalogue.json",
+   "regex": true,
+   "find": ",\\n\\]",
+   "replace": "\n]",
+   "optional": true
   },
   {
-   "file": "apps/web/src/messaging-channel/SetupPage.tsx",
-   "find": "import { RUN } from \"../ledger/sources\";",
-   "replace": "const RUN = \"2026-10\";"
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "const ADDED = assemble(EXPECT_FILES);",
+   "replace": "const ADDED = assemble(EXPECT_FILES);\nADDED.slices -= 1;"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/mirsal.json",
+   "regex": true,
+   "optional": true,
+   "find": ",(?=\\n\\s*\\])",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/najma.json",
+   "regex": true,
+   "optional": true,
+   "find": ",(?=\\n\\s*\\])",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/elnilein.json",
+   "regex": true,
+   "optional": true,
+   "find": ",(?=\\n\\s*\\])",
+   "replace": ""
   }
  ]
 }

@@ -12,7 +12,7 @@ import { useLedger } from "./sources";
 import { whyNotPrepare, type DraftLine } from "./state";
 import type { Why } from "./periods";
 import { useSay } from "./words";
-import s from "./ledger.module.css";
+import s from "../ui/panel.module.css";
 
 interface Row { account: string; debit: string; credit: string;
   note: string }

@@ -11,7 +11,7 @@ import { bytesOf, checksumOf, makeFile, SCHEMA_FIELDS, selectDocs,
 import type { EinvApi } from "./useEinv";
 import type { WordKey } from "./words";
 import x from "./einvoice.module.css";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 const SCOPES: readonly ExportScope[] = ["all", "sales", "supplier"];
 

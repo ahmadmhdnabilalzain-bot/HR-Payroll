@@ -10,7 +10,7 @@ import { FALLBACK, formChanges, formOf, MAP_ACCOUNTS, type MapForm }
 import { whyNot } from "./state";
 import { useSay } from "./words";
 import type { WordKey } from "./words";
-import s from "./ledger.module.css";
+import s from "../ui/panel.module.css";
 
 /** The entry as it stands: the fallback has the code of no category. */
 export function entryNow(env: MapEnv, code: string): ExpenseMapEntry {

@@ -19,9 +19,9 @@ import { expiryFeed, type ExpiryView } from "../people/expiry/model";
 import type { InboxNote } from "../home/inbox/model";
 import { amountsHidden, maskMoney } from "../ui/mask";
 import type { Lang } from "../i18n/types";
-import { mayView, seatOfState } from "../payables/access";
 import { meOf } from "../signoff/helpers";
 import { moneyOf, type MoneyView } from "./money";
+import { payPort } from "./payport";
 import { sayIn } from "./words";
 
 /**
@@ -424,7 +424,7 @@ export function draftReply(d: DemoData, c: CaseView, r: ProRequest)
  */
 export function proNotes(d: DemoData, s: DemoState): InboxNote[] {
   const hr = s.role === "hr";
-  const fin = !hr && mayView(seatOfState(s));
+  const fin = !hr && payPort().mayFinance(s);
   if (!hr && !fin) return [];
   const out: InboxNote[] = [];
   const me = hr ? personFor(d, "hr") : meOf(d, s);
@@ -437,10 +437,8 @@ export function proNotes(d: DemoData, s: DemoState): InboxNote[] {
       level: "info", title, body, read: false,
       source: { kind: "pro", id: c.id }, target: `people/papers/pro/${c.id}` };
     out.push({ ...base, unread: !s.notesRead.includes(base.id),
-      href: !hr && s.role !== "gm" ? hrefOf("payables", "bills",
-        ...(s.proHandoffs[c.id] === undefined ? []
-          : [s.proHandoffs[c.id]?.billId ?? ""]))
-        : caseHref(c.id), via: null, ar });
+      href: (!hr && s.role !== "gm" ? payPort().billsHref(s, c.id)
+        : null) ?? caseHref(c.id), via: null, ar });
   };
   const of = (id: string): ProCase | undefined =>
     s.proCases.find((c) => c.id === id);

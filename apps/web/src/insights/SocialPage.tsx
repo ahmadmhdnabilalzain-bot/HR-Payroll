@@ -15,7 +15,7 @@ import { useInsights } from "./useInsights";
 import { inPeriod, periodOf } from "./views";
 import type { WordKey } from "./words";
 import s from "./insights.module.css";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 /** `#/insights/social`: followers, posts, reach and engagement of the
  * company's own accounts, each platform and the top posts. */

@@ -21,7 +21,7 @@ import { useToast } from "../../ui/Toast";
 import { useBooks } from "../api";
 import { recurStates, whyNotRecurring } from "./rules";
 import { useSay, whyKey } from "./words";
-import s from "../../ledger/ledger.module.css";
+import s from "../../ui/panel.module.css";
 
 interface Row { account: string; debit: string; credit: string;
   note: string }

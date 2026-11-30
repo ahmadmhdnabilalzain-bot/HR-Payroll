@@ -6,7 +6,7 @@ import { useToast } from "../ui/Toast";
 import { AmountInput, Amt, Page, Status, Tabs } from "./Bits";
 import { mayWork } from "./access";
 import type { Pay } from "./usePay";
-import { proRefOfBatch } from "../pro/money";
+import { proRefOfBatch } from "../pro/payables/links";
 import { PayLinkNote } from "../recon/PayLinkNote";
 import { sayIn as sayPro } from "../pro/words";
 import { tryAmt } from "./util";

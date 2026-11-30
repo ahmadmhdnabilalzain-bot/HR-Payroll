@@ -16,7 +16,7 @@ import { sourceFor } from "./sources";
 import { useInsights } from "./useInsights";
 import type { WordKey } from "./words";
 import c from "./sched.module.css";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 const KINDS: readonly DataKind[] = ["website", "social"];
 

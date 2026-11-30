@@ -13,7 +13,7 @@ import { providerFor } from "./providers";
 import { useInsights } from "./useInsights";
 import type { WordKey } from "./words";
 import x from "./seats.module.css";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 /** What is stored for one kind of data, from the active import. */
 export interface StoredLine {

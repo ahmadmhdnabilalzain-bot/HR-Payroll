@@ -5,7 +5,7 @@ import type { ConnectorInfo, LoggedProblem } from "./model";
 import { checkParties, sampleFile } from "./run";
 import { useConn } from "./useConn";
 import { useSay, type WordKey } from "./words";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 import s from "./connectors.module.css";
 
 const KINDS: readonly PartyKind[] = ["supplier", "customer"];

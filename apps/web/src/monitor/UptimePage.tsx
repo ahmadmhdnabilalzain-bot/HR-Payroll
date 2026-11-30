@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { Page } from "../ledger/bits";
+import { Page } from "../ui/Page";
 import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
 import { Drawer } from "../ui/Drawer";
 import { PageFoot, PageHead } from "../ui/templates";
 import { Tabs } from "./Tabs";
 import { useMon } from "./useMon";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 /** `#/monitor/uptime`: status, share up, down periods, and the rule. */
 export function UptimePage() {

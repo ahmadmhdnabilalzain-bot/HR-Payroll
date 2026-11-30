@@ -10,7 +10,7 @@ import type { MapEnv } from "./mapEnv";
 import { mapItems, waitingMapAsks, type MapChange } from "./mapLog";
 import { whyNot } from "./state";
 import { useSay, type Say, type WordKey } from "./words";
-import s from "./ledger.module.css";
+import s from "../ui/panel.module.css";
 
 /** One change in words: "Meals: account 6640 Meals and subsistence". */
 export function useDescribe(): (c: MapChange, labelOf: (code: string)

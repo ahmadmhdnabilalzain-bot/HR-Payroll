@@ -1,4 +1,4 @@
-/* The ledger: the few pieces the templates leave to us. */
+/* Shared page pieces (page, card, list, item, acts, alert). */
 
 .page {
   display: grid;

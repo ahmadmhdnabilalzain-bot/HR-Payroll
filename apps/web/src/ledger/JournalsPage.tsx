@@ -11,7 +11,7 @@ import type { Journal } from "./derive";
 import { useLedger, type LedgerApi } from "./sources";
 import { waitingJournals } from "./state";
 import { useSay, type Say, type WordKey } from "./words";
-import s from "./ledger.module.css";
+import s from "../ui/panel.module.css";
 
 const NEXT: readonly { key: WordKey; event: string }[] = [
   { key: "ev.pay-run", event: "pay-run" },

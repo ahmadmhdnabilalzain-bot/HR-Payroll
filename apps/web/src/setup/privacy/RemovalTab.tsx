@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { SubjectRequest } from "./source";
 import { hrefOf } from "../../demo/route";
 import { formatDate } from "../../i18n/format";
-import l from "../../ledger/ledger.module.css";
+import l from "../../ui/panel.module.css";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { Status, type PrivacyView } from "./common";

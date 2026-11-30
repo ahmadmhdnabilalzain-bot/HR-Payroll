@@ -15,7 +15,7 @@ import { useLedger, type LedgerApi } from "./sources";
 import { whyNot } from "./state";
 import { useSay, type Say, type WordKey } from "./words";
 import type { Journal } from "./derive";
-import s from "./ledger.module.css";
+import s from "../ui/panel.module.css";
 
 const LIST = hrefOf("ledger", "journals");
 

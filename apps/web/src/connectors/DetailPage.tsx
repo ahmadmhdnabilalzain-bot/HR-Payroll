@@ -7,7 +7,7 @@ import { MappingPanel } from "./MappingPanel";
 import type { ConnectorInfo } from "./model";
 import { RunPanel } from "./RunPanel";
 import { useSay } from "./words";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 /** `#/setup/connectors/<id>`: the mapping, the demo run, the import
  * check and the two logs of one connector. */

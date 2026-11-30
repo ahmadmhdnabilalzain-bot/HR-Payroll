@@ -7,7 +7,7 @@ import { Page, useAcct } from "./bits";
 import { matrixOf, type MatrixRow } from "./matrix";
 import { useLedger } from "./sources";
 import { useSay, type Say, type WordKey } from "./words";
-import s from "./ledger.module.css";
+import s from "../ui/panel.module.css";
 
 /** The word for where a row's event stands now. */
 function Standing(p: { row: MatrixRow; say: Say; standing:

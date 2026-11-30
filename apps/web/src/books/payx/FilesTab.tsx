@@ -12,7 +12,7 @@ import { Alert, useSend } from "./Bits";
 import { fileBatchOf, layoutsAvailable, previewBatch } from "./files";
 import { payxWorld } from "./model";
 import { useSay } from "./words";
-import s from "../../ledger/ledger.module.css";
+import s from "../../ui/panel.module.css";
 
 /**
  * Payment files: a signed-off batch in a bank layout. The file is a

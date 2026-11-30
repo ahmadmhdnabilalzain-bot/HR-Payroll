@@ -11,7 +11,7 @@ import type { Loaded } from "./data";
 import type { DataKind } from "./model";
 import type { InsightsApi } from "./useInsights";
 import s from "./insights.module.css";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 /** A headline figure: the figure is the button that opens its working. */
 export function Kpi(p: { label: string; value: ReactNode;

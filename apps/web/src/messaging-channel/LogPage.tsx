@@ -4,11 +4,11 @@ import b from "../ui/button.module.css";
 import { Drawer } from "../ui/Drawer";
 import { useToast } from "../ui/Toast";
 import { PageFoot, PageHead } from "../ui/templates";
-import { Page } from "../ledger/bits";
+import { Page } from "../ui/Page";
 import { consents, deliveries, queuedOf, type Delivery } from "./model";
 import { useMsg } from "./useMsg";
 import type { WordKey } from "./words";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 import x from "./messaging.module.css";
 
 /**

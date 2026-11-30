@@ -17,7 +17,7 @@ import { useInsights, type InsightsApi } from "./useInsights";
 import type { WordKey } from "./words";
 import c from "./social-hub.module.css";
 import s from "./insights.module.css";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 /** The seven platforms a card is made for, in the owner's order. */
 export const CARD_PLATFORMS: Platform[] = ["instagram", "facebook", "x",

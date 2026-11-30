@@ -16,7 +16,7 @@ import { FALLBACK } from "./mapForm";
 import { currentOverrides, waitingMapAsks } from "./mapLog";
 import { MapWaiting } from "./MapWaiting";
 import { useSay, type Say, type WordKey } from "./words";
-import s from "./ledger.module.css";
+import s from "../ui/panel.module.css";
 
 /** The words of one entry's VAT code: ours, or the table's. */
 const vatWord = (say: Say, e: ExpenseMapEntry): string =>

@@ -6,7 +6,7 @@ import { resolveAccount, whyNotMap, type ConnectorInfo, type Source,
   type Why } from "./model";
 import { useConn } from "./useConn";
 import { useSay, whyWord, type WordKey } from "./words";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 import s from "./connectors.module.css";
 
 type Draft = { code: string; name: string };

@@ -4,13 +4,13 @@ import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { PageFoot, PageHead } from "../ui/templates";
-import { Page } from "../ledger/bits";
+import { Page } from "../ui/Page";
 import { Bot } from "./Bot";
 import { CONSENT_VERSION, deliveries, type MsgStep } from "./model";
 import { lastFourMatches, whyNot, type Why } from "./rules";
 import { paramsOf, useMsg } from "./useMsg";
 import type { WordKey } from "./words";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 import x from "./messaging.module.css";
 
 /** A demo number to show the bot with before anyone turns it on. */

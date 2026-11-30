@@ -1,6 +1,6 @@
 import { scrubReport } from "@payroll/monitor";
 import { useState } from "react";
-import { Page } from "../ledger/bits";
+import { Page } from "../ui/Page";
 import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
 import { Drawer } from "../ui/Drawer";
@@ -9,7 +9,7 @@ import { useToast } from "../ui/Toast";
 import type { ErrorGroup } from "@payroll/monitor";
 import { Tabs } from "./Tabs";
 import { useMon } from "./useMon";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 /**
  * `#/monitor`: errors grouped by fingerprint (first seen, last seen,

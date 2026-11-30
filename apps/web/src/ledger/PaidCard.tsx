@@ -12,7 +12,7 @@ import { claimsOf } from "./claims";
 import { payLinesOf, RUN, useLedger } from "./sources";
 import { whyNot } from "./state";
 import { useSay } from "./words";
-import s from "./ledger.module.css";
+import s from "../ui/panel.module.css";
 
 const FILE = hrefOf("ledger", "journals", `auto:file:${RUN}`);
 

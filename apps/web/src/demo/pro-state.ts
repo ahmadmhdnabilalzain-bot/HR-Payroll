@@ -6,8 +6,7 @@ import type {
   ProUrgency,
 } from "./data/pro-types";
 import { isValidIsoDate } from "@payroll/engine";
-import { billOf, world } from "../payables/world";
-import type { PayablesSlice } from "../payables/model";
+import { payPort } from "../pro/payport";
 import type { Role } from "./state";
 
 /**
@@ -248,8 +247,10 @@ export function closeGaps(s: ProSlice, caseId: string): string[] {
   if (q === undefined) return [];
   const out: string[] = [];
   if (!financeAccepted(s, q.id)) out.push("finance");
-  if (s.proHandoffs[caseId] === undefined) out.push("handoff");
-  if (s.proPayments[caseId] === undefined) out.push("payment");
+  if (payPort().on) {
+    if (s.proHandoffs[caseId] === undefined) out.push("handoff");
+    if (s.proPayments[caseId] === undefined) out.push("payment");
+  }
   if (!s.proQuotes.some((x) => x.caseId === caseId && x.kind === "invoice"
     && s.proDecisions[x.id]?.outcome === "signed-off")) out.push("invoice");
   return out;
@@ -267,7 +268,7 @@ export function invoiceReady(s: ProSlice, caseId: string): boolean {
 export const daysOk = (n: number | null): n is number =>
   n !== null && Number.isInteger(n) && n >= 1 && n <= 365;
 
-export function reducePro<S extends ProSlice & PayablesSlice>(s: S,
+export function reducePro<S extends ProSlice>(s: S,
   a: ProAction): S {
   const next = s.nextPro + 1;
   switch (a.type) {
@@ -412,7 +413,7 @@ export function reducePro<S extends ProSlice & PayablesSlice>(s: S,
       const h = a.handoff;
       const q = s.proQuotes.find((x) => x.id === h.quoteId);
       return q === undefined || q.caseId !== h.caseId ||
-        billOf(world(s.payables), h.billId) === undefined ||
+        payPort().billState(s, h.billId) === undefined ||
         !open(s, h.caseId) || !financeAccepted(s, q.id) ||
         s.proHandoffs[h.caseId] !== undefined ||
         h.billId === "" || h.supplierId === "" ? s
@@ -424,20 +425,20 @@ export function reducePro<S extends ProSlice & PayablesSlice>(s: S,
       // again; a paid or still live bill stays.
       const h = s.proHandoffs[a.caseId];
       const bill = h === undefined ? undefined
-        : billOf(world(s.payables), h.billId);
+        : payPort().billState(s, h.billId);
       return h === undefined || !open(s, a.caseId) ||
         s.proPayments[a.caseId] !== undefined ||
-        (bill !== undefined && bill.state !== "declined") ? s
+        (bill !== undefined && bill !== "declined") ? s
         : { ...s, proHandoffs: without(s.proHandoffs, a.caseId) };
     }
     case "pro-pay": {
       const p = a.payment;
       const h = s.proHandoffs[p.caseId];
       const bill = h === undefined ? undefined
-        : billOf(world(s.payables), h.billId);
+        : payPort().billState(s, h.billId);
       const cheque = p.method === "cheque";
       return h === undefined || !open(s, p.caseId) ||
-        s.proPayments[p.caseId] !== undefined || bill?.state !== "paid" ||
+        s.proPayments[p.caseId] !== undefined || bill !== "paid" ||
         !isValidIsoDate(p.on) ||
         (cheque ? p.chequeNo.trim().length < 4 || p.chequeFile === null
           : p.chequeNo !== "" || p.chequeFile !== null) ? s

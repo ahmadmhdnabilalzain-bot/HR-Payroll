@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { personOf } from "../demo/derive";
+import { RUN } from "../demo/run";
 import type {
   LearnedRule,
   ReconException,
@@ -13,7 +14,7 @@ import { asSeat, worksRecon, type Viewer } from "../nav/seats";
 import { payrollBank } from "../tenant/say";
 
 /** The period the pay run is on; the closed month is September. */
-export const CURRENT: ReconPeriod = "2026-10";
+export const CURRENT: ReconPeriod = RUN;
 
 export const parsePeriod = (x: string | undefined): ReconPeriod | null =>
   x === "2026-09" || x === "2026-10" ? x : null;

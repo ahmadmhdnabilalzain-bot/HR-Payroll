@@ -19,7 +19,7 @@ import {
 import { RUN, useLedger, type LedgerApi } from "./sources";
 import { whyNot } from "./state";
 import { useSay, type Say, type WordKey } from "./words";
-import s from "./ledger.module.css";
+import s from "../ui/panel.module.css";
 
 const NEXT: Record<PeriodStatus, readonly PeriodStatus[]> = {
   open: ["soft-closed"], "soft-closed": ["closed", "open"], closed: [] };

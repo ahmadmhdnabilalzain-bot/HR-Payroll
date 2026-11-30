@@ -6,7 +6,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { seatOfState, mayView, type Seat } from "./access";
 import type { PayablesAction } from "./state";
 import { useWords, type Say } from "./words";
-import { chequeRefs } from "../pro/money";
+import { chequeRefs } from "../pro/payables/links";
 import { reconcile, world } from "./world";
 
 /** Everything a Payables screen reads, in one place. */

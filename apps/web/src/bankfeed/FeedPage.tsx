@@ -12,7 +12,7 @@ import { FEED_PERIOD, type FeedFigures, type FeedKey, type FeedPull }
   from "./model";
 import { useFeed } from "./useFeed";
 import { useSay, type Say, type WordKey } from "./words";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 import s from "./bankfeed.module.css";
 
 type Fig = "last" | "received" | "matched" | "dups" | "errors";

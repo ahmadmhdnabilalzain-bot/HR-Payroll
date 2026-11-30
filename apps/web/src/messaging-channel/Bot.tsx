@@ -1,7 +1,7 @@
 import type { Prepared } from "@payroll/engine";
 import { PASSWORD_RULE_WORDS } from "@payroll/engine";
 import type { Msg } from "./useMsg";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 import x from "./messaging.module.css";
 
 /**

@@ -12,7 +12,7 @@ import type { BooksStep } from "../types";
 import { foreignText } from "./fmt";
 import { whyNotPayx } from "./rules";
 import { useSay, whyWord, type Say } from "./words";
-import s from "../../ledger/ledger.module.css";
+import s from "../../ui/panel.module.css";
 
 /** A foreign amount on screen: masked like <Money/> while amounts are
  * hidden (and for the IT manager). */

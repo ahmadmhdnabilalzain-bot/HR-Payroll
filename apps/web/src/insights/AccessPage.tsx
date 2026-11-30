@@ -10,7 +10,7 @@ import { CAPS, FIXED, SEATS, explainSeat, matrixFor, seatWhyNot,
 import { useInsights } from "./useInsights";
 import type { WordKey } from "./words";
 import x from "./seats.module.css";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 const ROLES = ["gm", "hr", "manager", "it", "employee"] as const;
 const isSeat = (r: string): r is (typeof SEATS)[number] =>

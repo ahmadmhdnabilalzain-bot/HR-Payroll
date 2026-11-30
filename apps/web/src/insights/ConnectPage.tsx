@@ -11,7 +11,7 @@ import { providerFor, type InsightsProvider } from "./providers";
 import { useInsights } from "./useInsights";
 import { say as sayIn, type WordKey } from "./words";
 import c from "./connect.module.css";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 /** The explain drawer's working for what Connect does. Pure. */
 export function explainConnect(lang: Lang, kind: DataKind,

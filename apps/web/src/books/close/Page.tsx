@@ -38,7 +38,7 @@ import {
 } from "./model";
 import { historyOf, whyNotClose } from "./rules";
 import { useSay, whyWord, type Say, type WordKey } from "./words";
-import s from "../../ledger/ledger.module.css";
+import s from "../../ui/panel.module.css";
 
 const monthName = (p: string, lang: "en" | "ar"): string =>
   formatDate(`${p}-01`, lang).replace(/^\d+\s/, "");

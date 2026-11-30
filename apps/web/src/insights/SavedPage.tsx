@@ -12,7 +12,7 @@ import { listDoc, pageTitle, restOf, settingsText, viewDoc,
 import type { WordKey } from "./words";
 import s from "./insights.module.css";
 import v from "./saved-views.module.css";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 /** The report of a view as a PDF, or the words when it cannot be made. */
 function ViewPdf(p: { views: ViewsApi; view: SavedView }) {

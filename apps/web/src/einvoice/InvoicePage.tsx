@@ -10,7 +10,7 @@ import { fixText } from "./fix";
 import type { EinvApi } from "./useEinv";
 import type { WordKey } from "./words";
 import x from "./einvoice.module.css";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 /** `#/einvoice/invoice/<id>`: one invoice and what is wrong with it. */
 export function InvoicePage(p: { api: EinvApi; id: string }) {

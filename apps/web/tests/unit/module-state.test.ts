@@ -22,6 +22,7 @@ const CENTRAL: Record<string, string> = {
   "src/setup/structure/useStructure.ts": "loader cache",
   "src/kernel/registry.ts": "the module registry, built once",
   "src/kernel/ui.ts": "the module screens, built once",
+  "src/pro/payport.ts": "the PRO payables port, found once, never the story",
   "src/demo/prefetch.ts": "a started flag for chunk prefetch",
   // The tenant is read from the address when the page loads; changing
   // `?tenant=` is a new page load, so these start again.

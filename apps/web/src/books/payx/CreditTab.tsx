@@ -15,7 +15,7 @@ import { parseMinor } from "./fmt";
 import { apCredits, apOwed, apRoom, fxRoom, payxWorld, type CreditView }
   from "./model";
 import { useSay } from "./words";
-import s from "../../ledger/ledger.module.css";
+import s from "../../ui/panel.module.css";
 
 /** A payables bill the notes may name: booked or paid, with a total. */
 function apBills(p: ReturnType<typeof world>) {

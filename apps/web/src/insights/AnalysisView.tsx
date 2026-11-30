@@ -20,7 +20,7 @@ import { useInsights, type InsightsApi } from "./useInsights";
 import type { WordKey } from "./words";
 import a from "./analysis.module.css";
 import s from "./insights.module.css";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 const TABS = ["acquisition", "campaigns", "funnel", "content",
   "compare"] as const;

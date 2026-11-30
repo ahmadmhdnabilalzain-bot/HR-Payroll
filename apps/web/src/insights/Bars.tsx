@@ -5,7 +5,7 @@ import { CopySlide } from "../ui/templates/ChartKit";
 import t from "../ui/templates/templates.module.css";
 import { useInsightsSay } from "./useSayLang";
 import s from "./insights.module.css";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 export interface BarPoint {
   key: string;

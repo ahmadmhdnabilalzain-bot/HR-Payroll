@@ -6,7 +6,7 @@ import { PageFoot, PageHead } from "../ui/templates";
 import { CONNECTORS, lastRun, ownCount, statusOf } from "./model";
 import { useConn } from "./useConn";
 import { useSay, type WordKey } from "./words";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 import s from "./connectors.module.css";
 
 /** The notice every connector page carries, word for word. */

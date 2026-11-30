@@ -7,9 +7,10 @@ import { INITIAL, reduce, type Action, type DemoState }
   from "../../src/demo/state";
 import { expiryFeed } from "../../src/people/expiry/model";
 import { reconcile, world } from "../../src/payables/world";
-import { handoffOf } from "../../src/pro/handoff";
+import { handoffOf } from "../../src/pro/payables/handoff";
 import { assignedPro, caseViews, proNotes } from "../../src/pro/model";
-import { chequeRefs, moneyOf } from "../../src/pro/money";
+import { chequeRefs } from "../../src/pro/payables/links";
+import { moneyOf } from "../../src/pro/money";
 
 /**
  * The PRO transaction from A to Z (LEDGER 24df) on the reducers alone:

@@ -2,7 +2,7 @@ import { channelOf, type MessageKind, type Prepared } from "@payroll/engine";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { RUN } from "../ledger/sources";
+import { RUN } from "../demo/run";
 import { meOf, stampNow } from "../signoff/helpers";
 import { mayOptIn, mayWork } from "./access";
 import { consentOf, settingOf, type MsgStep } from "./model";

@@ -15,7 +15,7 @@ import { useInsights } from "./useInsights";
 import type { WordKey } from "./words";
 import c from "./social-hub.module.css";
 import s from "./insights.module.css";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 /** The posts of one platform with a title, the best ten first. */
 export function topPostsOf(rows: readonly { platform: string; post: string;

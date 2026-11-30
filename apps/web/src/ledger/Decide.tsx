@@ -6,7 +6,7 @@ import { WhyLine } from "./bits";
 import { whyNot } from "./state";
 import { useSay } from "./words";
 import type { LedgerApi } from "./sources";
-import s from "./ledger.module.css";
+import s from "../ui/panel.module.css";
 
 /**
  * Sign off or decline a manual journal that waits. Only the General

@@ -8,6 +8,7 @@ import { meOf } from "../signoff/helpers";
 import { requestState, requestsOf } from "../pay/derive";
 import { usePay } from "../pay/load";
 import type { PayView } from "../pay/types";
+import { RUN } from "../demo/run";
 import { CURRENT, resolutionsOf } from "../recon/model";
 import { otherPostings } from "../otherpay/events";
 import { bulkExitPostings } from "../bulkexit/events";
@@ -20,7 +21,7 @@ import { claimsOf } from "./claims";
 import { booksPostings } from "./books";
 import { supplierPostings } from "./supplier";
 import { gratuityPostingsOf } from "../gratacc/ledger";
-import { chequeRefs } from "../pro/money";
+import { chequeRefs } from "../pro/payables/links";
 import {
   buildLedger,
   postedSystemIds,
@@ -35,7 +36,7 @@ import type {
 } from "./state";
 
 /** The pay month the demo is running. */
-export const RUN = CURRENT;
+export { RUN };
 
 /** Financial institutions keep their own ledger (spec 1.2). */
 export const modeOf = (): Mode =>

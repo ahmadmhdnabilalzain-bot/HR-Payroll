@@ -15,7 +15,7 @@ import { bandFor, dateRows } from "./readiness";
 import type { EinvApi } from "./useEinv";
 import type { WordKey } from "./words";
 import x from "./einvoice.module.css";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 /** An amount of dirhams typed by a person, or null when it is not one. */
 function tryRevenue(text: string): Fils | null {

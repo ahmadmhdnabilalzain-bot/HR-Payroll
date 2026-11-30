@@ -17,7 +17,7 @@ import { useInsights } from "./useInsights";
 import type { WordKey } from "./words";
 import h from "./site-hub.module.css";
 import s from "./insights.module.css";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 /** `#/insights/website`: connect the company website (a Demo
  * connection), then the plain dashboard: visits, visitors, applications,

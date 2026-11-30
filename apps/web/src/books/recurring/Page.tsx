@@ -26,7 +26,7 @@ import { recurExplain, recurTotal } from "./explain";
 import { recurDue, recurStates, whyNotRecurring, type RecurState }
   from "./rules";
 import { useSay, whyKey, type Say } from "./words";
-import s from "../../ledger/ledger.module.css";
+import s from "../../ui/panel.module.css";
 
 const TONE = { active: "done", paused: "check", ended: "neutral" } as const;
 

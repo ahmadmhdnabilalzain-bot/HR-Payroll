@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { hrefOf } from "../../demo/route";
 import { formatDate } from "../../i18n/format";
-import { Page } from "../../ledger/bits";
-import l from "../../ledger/ledger.module.css";
+import { Page } from "../../ui/Page";
+import l from "../../ui/panel.module.css";
 import b from "../../ui/button.module.css";
 import { PageHead } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";

@@ -29,7 +29,7 @@ import {
   type NamedLine,
 } from "./match";
 import { mayUse, sendOf } from "./state";
-import { ResultSummary, StatusTable } from "./StatusTable";
+import { ResultSummary, StatusTable } from "../payrun/flow/StatusTable";
 import { useWords, type Say, type WordKey } from "./words";
 import s from "../payables/payables.module.css";
 

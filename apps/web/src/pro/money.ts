@@ -1,5 +1,4 @@
 import { addDays } from "@payroll/engine";
-import { hrefOf } from "../demo/route";
 import {
   acceptedQuote,
   closeGaps,
@@ -13,16 +12,7 @@ import {
   type ProSlice,
 } from "../demo/pro-state";
 import type { DemoState } from "../demo/state";
-import { billTotal } from "../payables/bills";
-import type { BillState } from "../payables/model";
-import {
-  billOf,
-  bankOf,
-  holdingBatch,
-  reconcile,
-  supplierOf,
-  world,
-} from "../payables/world";
+import { payPort } from "./payport";
 
 /**
  * The money side of a PRO case (LEDGER 24df): who accepted the quotation,
@@ -41,7 +31,8 @@ export interface PayableView {
   billId: string;
   /** The bill's number is the case reference. */
   number: string;
-  state: BillState;
+  /** The bill's state as payables keeps it ("paid", "declined", ...). */
+  state: string;
   /** What payables will pay, in fils (a number, as payables keeps it). */
   total: number;
   billHref: string;
@@ -66,6 +57,12 @@ export interface InvoiceMatch {
   diffPaid: bigint | null;
 }
 
+/** The account statement: not paid, waiting, or matched on a date. */
+export interface BankView {
+  state: "none" | "waiting" | "matched";
+  on: string | null;
+}
+
 export interface MoneyView {
   accepted: ProQuote | null;
   hr: { by: string; on: string } | null;
@@ -80,7 +77,7 @@ export interface MoneyView {
   payable: PayableView | null;
   payment: ProPayment | null;
   /** The account statement: not paid, waiting, or matched on a date. */
-  bank: "none" | "waiting" | "matched";
+  bank: BankView["state"];
   bankOn: string | null;
   invoice: ProQuote | null;
   invoiceReady: boolean;
@@ -89,57 +86,6 @@ export interface MoneyView {
   /** Codes of what stops the case closing (closeGaps). */
   gaps: string[];
   stage: MoneyStage;
-}
-
-/** Cheque numbers by batch id, so the statement can match a cheque. */
-export function chequeRefs(s: DemoState): Record<string, string> {
-  const out: Record<string, string> = {};
-  const w = world(s.payables);
-  for (const p of Object.values(s.proPayments)) {
-    if (p.method !== "cheque") continue;
-    const h = s.proHandoffs[p.caseId];
-    const b = h === undefined ? undefined : holdingBatch(w, h.billId);
-    if (b !== undefined) out[b.id] = p.chequeNo;
-  }
-  return out;
-}
-
-/** The reference of the PRO case whose bill is in this batch, if any. */
-export function proRefOfBatch(s: DemoState, batchId: string)
-  : string | null {
-  const batch = world(s.payables).batches.find((b) => b.id === batchId);
-  if (batch === undefined) return null;
-  const hit = Object.values(s.proHandoffs).find((h) =>
-    batch.billIds.includes(h.billId));
-  return hit === undefined ? null
-    : s.proCases.find((c) => c.id === hit.caseId)?.ref ?? null;
-}
-
-/** The firm as a supplier already in payables, matched by name. */
-export const supplierFor = (s: DemoState, firm: string): string | null =>
-  world(s.payables).suppliers.find((x) =>
-    x.name.trim().toLowerCase() === firm.trim().toLowerCase())?.id ?? null;
-
-/** The bill, its batch and the firm's account, read from payables. */
-export function payableOf(s: DemoState, h: ProHandoff): PayableView | null {
-  const w = world(s.payables);
-  const bill = billOf(w, h.billId);
-  if (bill === undefined) return null;
-  const sup = supplierOf(w, bill.supplierId);
-  const batch = w.batches.find((b) => b.state !== "declined" &&
-    b.billIds.includes(bill.id));
-  const waiting = w.changes.some((c) => c.supplierId === bill.supplierId &&
-    c.state === "waiting");
-  return { billId: bill.id, number: bill.number, state: bill.state,
-    total: billTotal(bill),
-    billHref: hrefOf("payables", "bills", bill.id),
-    supplierId: bill.supplierId, supplierName: sup?.name ?? "",
-    supplierHref: hrefOf("payables", "suppliers", bill.supplierId),
-    account: bankOf(w, bill.supplierId) !== null ? "ready"
-      : waiting ? "waiting" : "none",
-    batch: batch === undefined ? null : { id: batch.id, ref: batch.ref,
-      state: batch.state, paidOn: batch.paidOn,
-      href: hrefOf("payables", "payments", batch.id) } };
 }
 
 /** Invoice against quotation and payment; a duplicate is another
@@ -170,17 +116,10 @@ export function moneyOf(s: DemoState, caseId: string): MoneyView {
   const fin = accepted === null ? undefined : s.proFinance[accepted.id];
   const finance = fin?.outcome === "signed-off" ? fin : null;
   const handoff = s.proHandoffs[caseId] ?? null;
-  const payable = handoff === null ? null : payableOf(s, handoff);
+  const port = payPort();
+  const payable = handoff === null ? null : port.payable(s, handoff);
   const payment = s.proPayments[caseId] ?? null;
-  const w = world(s.payables);
-  const rec = reconcile(w, chequeRefs(s));
-  const batch = payable?.batch ?? null;
-  const hit = batch === null ? undefined
-    : rec.matched.find((m) => m.batchId === batch.id);
-  const line = hit === undefined ? undefined
-    : w.statement.find((l) => l.id === hit.lineIds[0]);
-  const bank = payable?.state !== "paid" ? "none"
-    : line === undefined ? "waiting" : "matched";
+  const { state: bank, on: bankOn } = port.bank(s, payable);
   const invoice = [...s.proQuotes].reverse().find((q) =>
     q.caseId === caseId && q.kind === "invoice") ?? null;
   const paidAmt = payable?.state === "paid" ? payable.total : null;
@@ -199,9 +138,9 @@ export function moneyOf(s: DemoState, caseId: string): MoneyView {
   const stage: MoneyStage = has("closed") ? "closed"
     : accepted === null ? "quote"
       : !financeAccepted(s, accepted.id) ? "finance"
-        : handoff === null ? "handoff"
-          : payment === null ? (payable?.state === "paid" ? "record"
-            : "payable")
+        : port.on && handoff === null ? "handoff"
+          : port.on && payment === null ? (payable?.state === "paid"
+            ? "record" : "payable")
             : !has("returned") ? "work"
               : invoice === null ? "invoice"
                 : !invoiceDecided ? "check-invoice" : "close";
@@ -210,6 +149,6 @@ export function moneyOf(s: DemoState, caseId: string): MoneyView {
   declinedByFinance: fin?.outcome === "declined",
   financeReason: fin?.outcome === "declined" ? fin.reason : "", days,
   promisedBy, handoff,
-  payable, payment, bank, bankOn: line?.date ?? null, invoice,
+  payable, payment, bank, bankOn, invoice,
   invoiceReady: invoiceReady(s, caseId), match, renewed, gaps, stage };
 }

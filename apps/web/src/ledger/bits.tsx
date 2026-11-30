@@ -1,11 +1,11 @@
 import { fils } from "@payroll/engine";
-import { useCallback, type ReactNode } from "react";
+import { useCallback } from "react";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { Why } from "./periods";
 import { accountOf } from "./accounts";
 import type { Journal, SourceKey } from "./derive";
 import { whyWord, type Say, type WordKey } from "./words";
-import s from "./ledger.module.css";
+import s from "../ui/panel.module.css";
 
 /** "2110 Salaries payable": the code always with its words, so a bare
  * four-digit code is never read as an amount (ui/moneyScan.ts). */
@@ -18,10 +18,8 @@ export function useAcct(): (code: string) => string {
   }, [lang]);
 }
 
-/** A page's column. */
-export function Page(p: { children: ReactNode }) {
-  return <div className={s.page}>{p.children}</div>;
-}
+/** A page's column (lives in ui/ so other groups need not import ledger). */
+export { Page } from "../ui/Page";
 
 /** The one line that says why a step was refused. */
 export function WhyLine(p: { why: Why | null; say: Say }) {

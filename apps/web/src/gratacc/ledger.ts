@@ -4,7 +4,7 @@ import type { DemoState } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { tenantCompany } from "../tenant/company";
 import type { AccrualPosting } from "../ledger/derive";
-import { CURRENT } from "../recon/model";
+import { RUN as CURRENT } from "../demo/run";
 import { accrualOf, accrualPeople, gaPostings, liabilityOf }
   from "./model";
 

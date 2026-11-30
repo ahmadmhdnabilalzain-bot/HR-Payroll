@@ -4,7 +4,6 @@ import { isHr } from "../people/expiry/model";
 import { useState } from "react";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
-import { mayView, seatOfState } from "../payables/access";
 import { personFor } from "../demo/time-off";
 import { dayText } from "../people/words";
 import { NotFound } from "../people/papers/Outside";
@@ -15,8 +14,8 @@ import { Money } from "../ui/Money";
 import { RecordTabs, type StatusTone } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { CloseCase } from "./CloseCase";
-import { FinancePanel, InvoicePanel, MoneyTrack, PayablePanel }
-  from "./MoneyPanel";
+import { FinancePanel, InvoicePanel, MoneyTrack } from "./MoneyPanel";
+import { payPort } from "./payport";
 import { DocList, Facts, Reminders, Steps, Thread } from "./Bits";
 import { caseDoc } from "./casePdf";
 import {
@@ -194,7 +193,8 @@ export function CaseRecord(p: { id: string }) {
   const say = sayIn(lang);
   const c = caseById(data, state, p.id, lang);
   const hr = isHr(seatOf(state));
-  const fin = mayView(seatOfState(state));
+  const fin = payPort().mayFinance(state);
+  const PayablePanel = payPort().Panel;
   if (c === undefined || c.row === undefined) {
     return <NotFound what="case" back={say("cr.cases")} href={caseHref()} />;
   }
@@ -273,7 +273,7 @@ export function CaseRecord(p: { id: string }) {
       { id: "finance", label: say("fin.title"), render: () => (
         <div className={s.stack}>
           <FinancePanel c={c} />
-          <PayablePanel c={c} />
+          {PayablePanel !== undefined && <PayablePanel c={c} />}
           <InvoicePanel c={c} hr={hr} />
           <ul className={s.list}>{c.quotes.filter((q) =>
             q.kind === "invoice").map((q) =>

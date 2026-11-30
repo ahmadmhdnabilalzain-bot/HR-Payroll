@@ -1,12 +1,12 @@
 import type { AlertRule } from "@payroll/monitor";
-import { Page } from "../ledger/bits";
+import { Page } from "../ui/Page";
 import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
 import { PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { Tabs } from "./Tabs";
 import { useMon } from "./useMon";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 const REPEAT: AlertRule = { id: "repeat-3-in-10", name: "Three in ten " +
   "minutes", kind: "threshold", count: 3, minutes: 10,

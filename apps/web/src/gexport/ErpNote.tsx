@@ -2,7 +2,7 @@ import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
 import { Page } from "../ledger/bits";
 import { useSay } from "./words";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 /**
  * Setup, ERP connection (`#/setup/erp/erp`): plainly, that no live

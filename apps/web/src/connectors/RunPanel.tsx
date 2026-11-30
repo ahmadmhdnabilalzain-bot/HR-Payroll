@@ -11,7 +11,7 @@ import type { ConnectorInfo } from "./model";
 import { lastDayOf, runJournals, type JournalRun } from "./run";
 import { useConn } from "./useConn";
 import { useSay, type Say, type WordKey } from "./words";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 import s from "./connectors.module.css";
 
 type Failure = { code: string; journal?: string; accounts?: string[] };

@@ -10,7 +10,7 @@ import { periodOf, PERIODS, viewsOf, visibleTo, whyNot, type Period,
   type SavedView, type ViewDraft, type ViewWhy } from "./views";
 import type { WordKey } from "./words";
 import s from "./saved-views.module.css";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 export interface ViewsApi {
   api: InsightsApi;

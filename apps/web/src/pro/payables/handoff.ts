@@ -1,13 +1,13 @@
 import { addDays } from "@payroll/engine";
-import { sampleIban } from "../demo/data/governance";
-import type { DemoData } from "../demo/data/types";
-import type { ProQuote } from "../demo/pro-state";
-import type { Action, DemoState } from "../demo/state";
-import { mayWork, seatOfState } from "../payables/access";
-import type { BillInput, LineInput } from "../payables/state";
-import { meOf } from "../signoff/helpers";
-import { supplierFor } from "./money";
-import type { CaseView } from "./model";
+import { sampleIban } from "../../demo/data/governance";
+import type { DemoData } from "../../demo/data/types";
+import type { ProQuote } from "../../demo/pro-state";
+import type { Action, DemoState } from "../../demo/state";
+import { mayWork, seatOfState } from "../../payables/access";
+import type { BillInput, LineInput } from "../../payables/state";
+import { meOf } from "../../signoff/helpers";
+import { supplierFor } from "./links";
+import type { CaseView } from "../model";
 
 /**
  * The hand-off (LEDGER 24df): the quotation Finance accepted becomes a

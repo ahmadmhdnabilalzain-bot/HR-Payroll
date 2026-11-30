@@ -15,7 +15,7 @@ import { parseMinor } from "./fmt";
 import { payxWorld } from "./model";
 import { whyNotPayx } from "./rules";
 import { useSay } from "./words";
-import s from "../../ledger/ledger.module.css";
+import s from "../../ui/panel.module.css";
 
 /** The currencies offered (the client's own table; rates are typed). */
 export const CURRENCIES = ["USD", "EUR", "GBP", "SAR", "INR", "PKR",

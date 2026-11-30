@@ -8,7 +8,7 @@ import { CHECK_IDS, type CheckId, type Doc, type Finding } from "./model";
 import type { EinvApi } from "./useEinv";
 import type { WordKey } from "./words";
 import x from "./einvoice.module.css";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 export const numberOf = (d: Doc, api: EinvApi): string =>
   d.number === "" ? api.say("i.missing") : d.number;

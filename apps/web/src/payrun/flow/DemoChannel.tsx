@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { DEFAULT_LAYOUT, fils, LAYOUTS } from "@payroll/engine";
-import { StatusTable } from "../../bankchan/StatusTable";
-import { salarySent } from "../../bankchan/match";
+import { StatusTable } from "./StatusTable";
+import { salarySent } from "./channel";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";

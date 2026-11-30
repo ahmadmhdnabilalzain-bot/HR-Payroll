@@ -8,7 +8,7 @@ import { useAcct } from "./bits";
 import { categoryName, categoryOfLabel } from "./claims";
 import { overridesFor } from "./mapLog";
 import { useSay, type WordKey } from "./words";
-import s from "./ledger.module.css";
+import s from "../ui/panel.module.css";
 
 /**
  * On an expense claim's page: the ledger account its category names,

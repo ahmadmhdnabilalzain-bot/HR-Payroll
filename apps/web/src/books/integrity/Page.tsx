@@ -15,7 +15,7 @@ import { checkExplain, figureExplain } from "./explain";
 import { countsOf, dueOf, runIntegrity, runsOf } from "./model";
 import { whyNotIntegrity } from "./rules";
 import { checkWord, useSay, whyWord, type Say } from "./words";
-import s from "../../ledger/ledger.module.css";
+import s from "../../ui/panel.module.css";
 
 const FREQ: readonly IntegrityFrequency[] = ["off", "daily", "weekly",
   "monthly"];

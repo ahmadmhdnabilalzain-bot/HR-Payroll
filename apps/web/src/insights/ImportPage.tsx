@@ -13,7 +13,7 @@ import { DEMO_OWNER, hasData, type AccountType, type DataKind,
 import { useInsights } from "./useInsights";
 import { wordOf, type WordKey } from "./words";
 import s from "./insights.module.css";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 
 const KINDS: readonly DataKind[] = ["website", "social"];
 

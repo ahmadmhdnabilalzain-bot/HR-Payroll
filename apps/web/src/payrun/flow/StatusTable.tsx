@@ -1,11 +1,11 @@
 import { fils, layoutOf, MATCH_STATES } from "@payroll/engine";
-import { maskIbanTail } from "../demo/data/governance";
-import { ExplainLink } from "../components/explain";
-import type { Explanation } from "../components/explain";
-import { Money } from "../ui/Money";
-import { nameOf, type ChanReport, type NamedLine } from "./match";
-import { useWords, type Say, type WordKey } from "./words";
-import s from "../payables/payables.module.css";
+import { maskIbanTail } from "../../demo/data/governance";
+import { ExplainLink } from "../../components/explain";
+import type { Explanation } from "../../components/explain";
+import { Money } from "../../ui/Money";
+import { nameOf, type ChanReport, type NamedLine } from "./channel";
+import { useChanWords, type ChanKey, type ChanSay } from "./channel-words";
+import s from "./channel.module.css";
 
 /**
  * Each line of a sent file with its status from the matched result:
@@ -17,8 +17,8 @@ import s from "../payables/payables.module.css";
 const acct = (a: string): string => a === "" ? "" : maskIbanTail(a);
 
 export function StatusTable(p: { report: ChanReport | null;
-  sent: readonly NamedLine[]; title: WordKey }) {
-  const say = useWords();
+  sent: readonly NamedLine[]; title: ChanKey }) {
+  const say = useChanWords();
   const rows = p.report === null
     ? p.sent.map((l) => ({ key: `s${l.line}`, line: String(l.line),
       name: l.name, account: l.account, fils: l.fils, state: "waiting",
@@ -51,7 +51,7 @@ export function StatusTable(p: { report: ChanReport | null;
 
 /** The matched result as a working: what was matched, rejected and
  * missing adds up to the file total; unexpected lines stand apart. */
-export function explainMatch(r: ChanReport, say: Say, subject: string)
+export function explainMatch(r: ChanReport, say: ChanSay, subject: string)
   : Explanation {
   const money = (f: bigint) => ({ kind: "money" as const, fils: fils(f) });
   const total = r.report.sums.matched + r.report.sums.rejected +
@@ -82,7 +82,7 @@ export function explainMatch(r: ChanReport, say: Say, subject: string)
 /** The counts, the files' rows, and whether anything is left open. */
 export function ResultSummary(p: { report: ChanReport; layout: string;
   subject: string }) {
-  const say = useWords();
+  const say = useChanWords();
   const r = p.report.report;
   const counts = Object.fromEntries(MATCH_STATES.map((k) =>
     [k, r.counts[k]]));

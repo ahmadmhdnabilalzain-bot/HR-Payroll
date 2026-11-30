@@ -20,7 +20,7 @@ import type { ExportFormat } from "./model";
 import { exportsOf } from "./model";
 import { useGex } from "./useGex";
 import { useSay, type Say, type WordKey } from "./words";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 import x from "./gexport.module.css";
 
 const lastDay = (period: string): string => {

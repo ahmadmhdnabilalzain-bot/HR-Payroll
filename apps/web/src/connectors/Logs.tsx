@@ -6,7 +6,7 @@ import { Problems } from "./ImportPanel";
 import { errorLog, runsOf, type ConnectorInfo } from "./model";
 import { useConn } from "./useConn";
 import { useSay, type WordKey } from "./words";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 import s from "./connectors.module.css";
 
 /** The run log and the error log of one connector, newest first. */

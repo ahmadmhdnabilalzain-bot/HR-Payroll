@@ -21,7 +21,7 @@ import {
 } from "./model";
 import { useGex, type GexApi } from "./useGex";
 import { useSay, whyWord, type Say, type WordKey } from "./words";
-import l from "../ledger/ledger.module.css";
+import l from "../ui/panel.module.css";
 import x from "./gexport.module.css";
 
 /** The accounts journals have touched, by our code. */
