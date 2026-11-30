@@ -2912,6 +2912,1379 @@ Work from home
 [title] Search people and actions
 العربية
 ⌘K
+## #/crm
+, General manager
+1
+14
+2
+2 new or being worked.
+31
+380,550.00
+4
+579,000.00
+6 open opportunities. Open the board.
+7
+A lead is someone who may buy. Qualify it, then convert it into a company, a contact and an opportunity.
+A sent quotation with no answer gets a follow-up task. Contact is logged over the labelled Demo channel only.
+A won opportunity with a term makes a renewal date and a reminder task before it.
+AED
+AED 380,550.00
+AED 579,000.00
+Activities
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+CRM and sales
+CRM overview
+Companies
+Contacts
+Contacts and companies
+Due for renewal
+Each open opportunity counts at its stage's chance of winning. Open the figure to see the working.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+Follow-ups
+Follow-ups due
+Hide amounts
+Home
+How it works
+How this is worked out: Weighted forecast
+Inbox
+KN
+Khalid Al Nuaimi
+Leads
+Leads, the pipeline, quotations and renewals for your desk. Template in force: Bank products desk.
+Move the opportunity along the stages. A stage can ask for the client's own checklist files before it opens.
+MubinFlow demo: fictional data
+Never your own: another person signs those.
+Open pipeline
+Operations
+Overview
+Pay
+People
+Pipeline
+Quotation follow-ups
+Quotations
+Quotations waiting for your sign-off
+Reminders that have started or passed.
+Renewals
+Renewals due
+Reports
+Sales activities
+Sales pipeline
+Sales reports
+Search people and actions
+Sent quotations with no answer yet.
+Setup
+Signed in as
+Skip to the page
+This records and checks. It sends nothing to anyone, moves no money and posts no journal entry.
+Weighted forecast
+Write a quotation with lines and versions. Above the limit in the template it waits for a second person to sign off.
+Your access: Sales manager.
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] CRM sections
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/crm/leads
+, General manager
+14
+2
+31
+4
+7
+Activities
+Aisha Al Marri
+Al Reem Bakery
+All
+All 8
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Branch visit
+CRM overview
+Campaign
+Campaign · Aisha Al Marri · 20 October 2026
+Campaign · Latifa Al Hammadi · 22 September 2026
+Companies
+Contacts
+Contacts and companies
+Converted
+Converted 4
+Disqualified
+Disqualified 1
+Dr Salma Al Neyadi
+Due for renewal
+Dune Logistics FZ-LLC
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Everyone who might become a customer, before there is a deal.
+Falcon Crest Contracting LLC
+Fold the rail
+Follow-ups
+Hamdan Al Ali
+Hamdan Auto Spares
+Hassan Al Rumaithi
+Hide amounts
+Home
+Inbox
+James Whitfield
+KN
+Khalid Al Nuaimi
+Khalid Siddiqui
+Latifa Al Hammadi
+Leads
+Marsa Fresh Foods LLC
+Mina Joseph
+MubinFlow demo: fictional data
+New
+New 1
+New Lead
+Noor Dental Clinic LLC
+Omar Farouk
+Operations
+Overview
+Owner
+Palm Court Salon
+Pay
+People
+Pipeline
+Qualified
+Qualified 1
+Quotation follow-ups
+Quotations
+Rashid Al Falasi
+Reem Al Blooshi
+Referral
+Referral · James Whitfield · 5 August 2026
+Referral · Omar Farouk · 14 October 2026
+Renewals
+Reports
+Sales activities
+Sales pipeline
+Sales reports
+Sandstone Interiors
+Search
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Source
+Tariq Mansoor
+Walk-in
+Walk-in · Omar Farouk · 21 July 2026
+Walk-in · Rashid Al Falasi · 15 September 2026
+Website
+Website · Aisha Al Marri · 10 September 2026
+Website · Latifa Al Hammadi · 26 October 2026
+Working
+Working 1
+Yousef Karimi
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] CRM sections
+[aria-label] Counts by state
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/crm/contacts
+, General manager
+14
+2
+31
+4
+7
+Accounts · Noor Dental Clinic LLC
+Activities
+Aisha Al Marri
+All
+All pages
+Amna Al Suwaidi
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+CRM overview
+Companies
+Company
+Contacts
+Contacts and companies
+Dr Salma Al Neyadi
+Due for renewal
+Dune Logistics FZ-LLC
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Falcon Crest Contracting LLC
+Finance director · Marsa Fresh Foods LLC
+Fold the rail
+Follow-ups
+Hassan Al Rumaithi
+Hide amounts
+Home
+Inbox
+James Whitfield
+KN
+Khalid Al Nuaimi
+Latifa Al Hammadi
+Leads
+Managing partner · Saffron Bay Restaurants LLC
+Marsa Fresh Foods LLC
+MubinFlow demo: fictional data
+New contact
+Noor Dental Clinic LLC
+Office manager · Falcon Crest Contracting LLC
+Omar Farouk
+Omar Haddad
+Operations
+Operations manager · Dune Logistics FZ-LLC
+Overview
+Owner · Noor Dental Clinic LLC
+Pay
+People
+Pipeline
+Quotation follow-ups
+Quotations
+Rashid Al Falasi
+Reem Al Blooshi
+Renewals
+Reports
+Saffron Bay Restaurants LLC
+Sales activities
+Sales pipeline
+Sales reports
+Search
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Tariq Mansoor
+The people you deal with, and the company each belongs to.
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] CRM sections
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+amna@noor-dental.example · +971 50 000 0106
+hassan@marsa-fresh.example · +971 50 000 0101
+omar@saffron-bay.example · +971 50 000 0105
+reem@falcon-crest.example · +971 50 000 0104
+salma@noor-dental.example · +971 50 000 0102
+tariq@dune-logistics.example · +971 50 000 0103
+العربية
+⌘K
+## #/crm/pipeline
+, General manager
+0% chance
+1 in this stage
+1,500.00
+10% chance
+100% chance
+120,000.00
+14
+15,000.00
+180,000.00
+195,000.00
+2
+2 in this stage
+212,500.00
+25% chance
+250,000.00
+31
+380,550.00
+4
+4,500.00
+45% chance
+579,000.00
+6,000.00
+60,000.00
+64,500.00
+65% chance
+7
+78,000.00
+8,000.00
+800.00
+85% chance
+87,750.00
+95,000.00
+AED
+AED 1,500.00
+AED 120,000.00
+AED 15,000.00
+AED 180,000.00
+AED 195,000.00
+AED 212,500.00
+AED 250,000.00
+AED 380,550.00
+AED 4,500.00
+AED 579,000.00
+AED 6,000.00
+AED 60,000.00
+AED 64,500.00
+AED 78,000.00
+AED 8,000.00
+AED 800.00
+AED 87,750.00
+AED 95,000.00
+Activities
+Add Opportunity
+All pages
+Application
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Board
+CRM overview
+Choose a stage
+Close by 10 December 2026
+Close by 10 November 2025
+Close by 12 December 2025
+Close by 15 January 2027
+Close by 15 November 2026
+Close by 20 December 2026
+Close by 30 November 2026
+Close by 30 September 2026
+Close by 31 December 2026
+Companies
+Company: Dune Logistics FZ-LLC
+Company: Falcon Crest Contracting LLC
+Company: Marsa Fresh Foods LLC
+Company: Noor Dental Clinic LLC
+Company: Saffron Bay Restaurants LLC
+Contacted
+Contacts
+Contacts and companies
+Due for renewal
+Dune Logistics: business account
+Dune Logistics: fleet finance
+Every Opportunities by stage. Move one with its Move to control; a stage may ask for the client's own checklist first.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Falcon Crest: company cards
+Falcon Crest: equipment finance
+Falcon Crest: staff savings plan
+Fold the rail
+Follow-ups
+Hide amounts
+Home
+How this is worked out: Weighted forecast
+Inbox
+KN
+Khalid Al Nuaimi
+Leads
+List
+Lost
+Marsa Fresh Foods: working-capital facility
+Meeting
+Move to
+MubinFlow demo: fictional data
+New
+Noor Dental: practice card
+Noor Dental: savings deposit
+Open value
+Operations
+Overview
+Owner: Aisha Al Marri
+Owner: James Whitfield
+Owner: Latifa Al Hammadi
+Owner: Omar Farouk
+Owner: Rashid Al Falasi
+Pay
+People
+Pipeline
+Quotation follow-ups
+Quotations
+Renewals
+Reports
+Saffron Bay: business account
+Sales activities
+Sales pipeline
+Sales reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Under review
+Value
+Weighted
+Weighted forecast
+Won
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Application, 1
+[aria-label] CRM sections
+[aria-label] Contacted, 1
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Lost, 1
+[aria-label] Meeting, 2
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] New, 1
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Open value and weighted forecast
+[aria-label] Pipeline views
+[aria-label] Sections
+[aria-label] Under review, 1
+[aria-label] Won, 2
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/crm/activities
+, Branch meeting with Dune Logistics
+, Call about the company cards
+, Call the client about the card renewal
+, Client prefers morning calls
+, Collect the updated salary letter
+, General manager
+, Introductory call to Palm Court Salon
+14
+2
+31
+4
+6 shown
+7
+Activities
+Add an activity
+All
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Branch meeting with Dune Logistics
+CRM overview
+Call
+Call Owner: Latifa Al Hammadi
+Call about the company cards
+Call the client about the card renewal
+Calls, meetings, tasks and notes on every record, with who owns them and when they are due.
+Client prefers morning calls
+Collect the updated salary letter
+Contacts and companies
+Done
+Done 20 October 2026
+Due 22 October 2026 Overdue
+Due 27 October 2026 Due today
+Due 28 October 2026
+Due 29 October 2026
+Due for renewal
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+Hide amounts
+Home
+Inbox
+Introductory call to Palm Court Salon
+KN
+Khalid Al Nuaimi
+Kind
+Leads
+Mark done
+Meeting
+Meeting Owner: Aisha Al Marri
+Mine only
+MubinFlow demo: fictional data
+No due date
+Note
+Note Owner: Latifa Al Hammadi
+On Dune Logistics: business account
+On Falcon Crest: company cards
+On Falcon Crest: equipment finance
+On Marsa Fresh Foods: working-capital facility
+On Noor Dental: practice card
+On Palm Court Salon
+Open
+Operations
+Overdue only
+Pay
+People
+Quotation follow-ups
+Quotations
+Reopen
+Reports
+Sales activities
+Sales pipeline
+Sales reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Status
+Task
+Task Owner: James Whitfield
+Task Owner: Omar Farouk
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Filters
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/crm/quotes
+, General manager
+14
+2
+31
+4
+4,725.00
+63,000.00
+7
+78,750.00
+AED
+AED 4,725.00
+AED 63,000.00
+AED 78,750.00
+Accepted
+Activities
+All pages
+All states
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+CRM overview
+Companies
+Contacts
+Contacts and companies
+Converted
+Declined
+Draft
+Due for renewal
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Every quotation, the version in force.
+Expired
+Fold the rail
+Follow-ups
+Hide amounts
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+Leads
+Marsa Fresh Foods LLC · Valid until 11 November 2026
+Marsa Fresh Foods: working-capital facility
+MubinFlow demo: fictional data
+Noor Dental Clinic LLC · Valid until 25 November 2026
+Noor Dental Clinic LLC · Valid until 30 November 2025
+Noor Dental: practice card
+Noor Dental: savings deposit
+Operations
+Overview
+Pay
+People
+Pipeline
+Q-S01
+Q-S02
+Q-S03
+Quotation follow-ups
+Quotations
+Rejected
+Renewals
+Reports
+Sales activities
+Sales pipeline
+Sales reports
+Search people and actions
+Sent
+Setup
+Signed in as
+Signed off
+Skip to the page
+Waiting for my sign-off
+Waiting for sign-off
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] CRM sections
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] State
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/crm/renewals
+, General manager
+0
+1
+10 November 2026
+11 October 2026
+12 December 2026
+12 November 2026
+14
+14 days to go
+2
+31
+4
+46 days to go
+7
+All pages
+Already on the opportunity: Signed offer Open the attachments
+Any state
+Any time
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Attach with the reminder: Signed offer
+CRM overview
+Change the rule in Setup, CRM templates
+Company
+Contacts and companies
+Days
+Due
+Due for renewal
+Due in 30 days
+Due in 60 days
+Due in 90 days
+Due on
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Everyone
+Falcon Crest Contracting LLC
+Falcon Crest: staff savings plan
+Fold the rail
+Hide amounts
+Home
+In the next 30 days
+In the next 60 days
+In the next 90 days
+Inbox
+James Whitfield
+KN
+Khalid Al Nuaimi
+Leads
+Lost
+Mark lost
+Mark renewed
+MubinFlow demo: fictional data
+Noor Dental Clinic LLC
+Noor Dental: practice card
+Not due yet
+Omar Farouk
+Open
+Operations
+Overdue
+Owner
+Pay
+People
+Quotation follow-ups
+Quotations
+Reminder 30 days before the end; owner: account owner
+Reminder on
+Reminder time
+Renewal
+Renewed
+Reports
+Rule in force
+Sales activities
+Sales pipeline
+Sales reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Start renewal
+State
+Won deals that end soon, with the reminder date.
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open Falcon Crest: staff savings plan
+[aria-label] Open Noor Dental: practice card
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Rule in force
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/crm/nudges
+, General manager
+0
+14
+14 October 2026
+17 October 2026
+2
+31
+4
+7
+A quote with no answer gets a nudge after 3 days, then every 3 days, at most 3
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+CRM overview
+Change the rule in Setup, CRM templates
+Company
+Contacts and companies
+Demo channel messages
+Demo channel: nothing is really sent
+Due for renewal
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+Follow-up nudges
+Follow-up tasks made by the rule
+Hide amounts
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+Leads
+Marsa Fresh Foods LLC
+MubinFlow demo: fictional data
+Next nudge
+No message has been logged yet.
+Nudge due
+Nudges so far
+Operations
+Pay
+People
+Q-S01
+Quotation follow-ups
+Quotations
+Quotes that were sent and have no answer yet.
+Quotes waiting for an answer
+Reports
+Rule in force
+Sales activities
+Sales pipeline
+Sales reports
+Search people and actions
+Send nudge over the Demo channel
+Sent on
+Setup
+Signed in as
+Skip to the page
+The rule has made no task yet.
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Rule in force
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/crm/reports
+, General manager
+14
+2
+31
+4
+7
+Activity
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+CRM overview
+Contacts and companies
+Due for renewal
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Five questions your pipeline records can answer.
+Fold the rail
+Forecast
+Hide amounts
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+Leads
+MubinFlow demo: fictional data
+Of what we closed, how much did we win?
+Operations
+Pay
+People
+Pipeline
+Quotation follow-ups
+Quotations
+Renewals due
+Reports
+Sales activities
+Sales pipeline
+Sales reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+What is open, and what is it worth?
+What should we expect to close, and when?
+Which renewals fall due, and are we late?
+Who is doing the work, and what is overdue?
+Win rate
+Your own pipeline figures from the records here; not accounting figures.
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/crm/templates
+, General manager
+14
+2
+31
+4
+50,000.00
+500,000.00
+6 stages
+7
+7 stages
+: General manager
+: Sales manager
+A bank's sales desk for accounts, cards, loans and savings.
+A simple pipeline for any product or service.
+A template holds your sales stages, fields and rules as data. A new kind of client is a new template, not new code.
+AED
+AED 50,000.00
+AED 500,000.00
+Add a choice
+Add a field
+Add a stage
+Add a template from data
+Add a tier
+Add template
+All pages
+Amounts must rise from one tier to the next. A quote below the first tier needs any manager.
+An insurer's own quotes, binding and yearly renewals.
+Application
+Application form
+Application, 65%
+Applies to (1)
+Applies to (2)
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+As used in: lead is Lead, opportunity is Opportunity, quote is Quotation, renewal is Renewal.
+Ask, search or run a command
+At most (nudges)
+Bank products desk
+Below the first tier: any manager signs off.
+Both
+CRM templates
+Check
+Choice
+Choices
+Choose your template
+Company
+Compare old payroll
+Contacted
+Contacted, 25%
+Culture modules
+Custom fields
+Data location
+Data requests
+Date
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Existing customer
+Extra facts to ask for on a lead or an opportunity.
+Field 1
+Field 2
+First nudge after (days)
+Fold the rail
+Follow-up nudge rule
+From
+From this amount (AED) (1)
+From this amount (AED) (2)
+General manager
+General sales
+Goods and construction materials, quoted by the unit.
+Help
+Hide amounts
+Home
+Identity papers seen
+Import
+In force
+Inbox
+Insurer sales and renewals
+KN
+Key (lower case, no spaces) (1)
+Key (lower case, no spaces) (2)
+Khalid Al Nuaimi
+Kind (1)
+Kind (2)
+Kind (3)
+Kind (4)
+Kind (5)
+Kind (6)
+Kind (7)
+Label (Arabic) (1)
+Label (Arabic) (1.1)
+Label (Arabic) (1.2)
+Label (Arabic) (1.3)
+Label (Arabic) (2)
+Label (Arabic) (2.1)
+Label (Arabic) (2.2)
+Label (Arabic) (3)
+Label (Arabic) (4)
+Label (Arabic) (5)
+Label (Arabic) (6)
+Label (Arabic) (7)
+Label (English) (1)
+Label (English) (1.1)
+Label (English) (1.2)
+Label (English) (1.3)
+Label (English) (2)
+Label (English) (2.1)
+Label (English) (2.2)
+Label (English) (3)
+Label (English) (4)
+Label (English) (5)
+Label (English) (6)
+Label (English) (7)
+Lead
+Lost
+Lost, 0%
+Make a renewal when an opportunity is won
+Meeting
+Meeting, 45%
+Money
+Monthly salary band
+Move down
+Move up
+MubinFlow demo: fictional data
+New
+New, 10%
+No record is waiting for a stage.
+No stage
+Nudge quotes that have no answer
+Number
+Offer types: Account, Card, Loan, Savings
+Offer types: Cement, Steel bars, Blocks and tiles, Sand and aggregate, Delivery service, Supply agreement
+Offer types: Motor, Property, Marine, Group life
+Offer types: Product, Service
+Open
+Operations
+Opportunity
+Paste a template as JSON. It passes the same check as the shipped four, and no code changes.
+Pay
+People
+Personal data kept
+Pipeline columns
+Preview
+Privacy and retention
+Probability (0 to 100) (1)
+Probability (0 to 100) (2)
+Probability (0 to 100) (3)
+Probability (0 to 100) (4)
+Probability (0 to 100) (5)
+Probability (0 to 100) (6)
+Probability (0 to 100) (7)
+Quote rule
+Quote sign-off route
+Records waiting for a stage
+Remind this many days before
+Reminder goes to
+Remove
+Renewal rule
+Renewal stage
+Reports
+Required (1)
+Required (2)
+Required attachments
+Required fields
+Retention run
+Rules
+Salary letter
+Sales manager
+Save
+Search people and actions
+Setup
+Sign-off tiers
+Signed in as
+Signed off by (1)
+Signed off by (2)
+Signed offer
+Skip to the page
+Stage 1
+Stage 2
+Stage 3
+Stage 4
+Stage 5
+Stage 6
+Stage 7
+Stages
+Start from the template in force
+Template JSON
+Templates are the client's own sales vocabulary and checklists. They make no claim about any regulation.
+Term in months (empty: use the offer type)
+Text
+The account owner
+The first stage is open. There is one won stage at 100 and one lost stage at 0. At least three stages.
+The reminder carries
+The sales manager
+Then every (days)
+Trading and materials
+Type (1)
+Type (2)
+Under review
+Under review, 85%
+Use this template
+VAT percent
+Valid for (days)
+Value (1.1)
+Value (1.2)
+Value (1.3)
+Value (2.1)
+Value (2.2)
+Won
+Won, 100%
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] Add a choice (1)
+[aria-label] Add a choice (2)
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Field 1
+[aria-label] Field 2
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] Move down (1)
+[aria-label] Move down (2)
+[aria-label] Move down (3)
+[aria-label] Move down (4)
+[aria-label] Move down (5)
+[aria-label] Move down (6)
+[aria-label] Move down (7)
+[aria-label] Move up (1)
+[aria-label] Move up (2)
+[aria-label] Move up (3)
+[aria-label] Move up (4)
+[aria-label] Move up (5)
+[aria-label] Move up (6)
+[aria-label] Move up (7)
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Remove (1)
+[aria-label] Remove (2)
+[aria-label] Remove (3)
+[aria-label] Remove (4)
+[aria-label] Remove (5)
+[aria-label] Remove (6)
+[aria-label] Remove (7)
+[aria-label] Remove Choice 1 (1)
+[aria-label] Remove Choice 1 (2)
+[aria-label] Remove Choice 2 (1)
+[aria-label] Remove Choice 2 (2)
+[aria-label] Remove Choice 3 (1)
+[aria-label] Remove Field 1
+[aria-label] Remove Field 2
+[aria-label] Remove Tier 1
+[aria-label] Remove Tier 2
+[aria-label] Sections
+[aria-label] Stage 1
+[aria-label] Stage 2
+[aria-label] Stage 3
+[aria-label] Stage 4
+[aria-label] Stage 5
+[aria-label] Stage 6
+[aria-label] Stage 7
+[aria-label] Tier 1
+[aria-label] Tier 2
+[aria-label] Use the template General sales
+[aria-label] Use the template Insurer sales and renewals
+[aria-label] Use the template Trading and materials
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
 ## #/desk/access
 , General manager
 1
@@ -10839,6 +12212,7 @@ As we read Fit and Proper Regulation C 4/2024 Art 4.11, 10.4 and 10.5. HR enters
 Ask, search or run a command
 Auditor
 Bank
+CRM templates
 Company
 Company decisions only. No ranking of people.
 Compare old payroll
@@ -21252,6 +22626,7 @@ All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Ayesha Siddiqui AED 4,950.00 AED 3,900.00 +AED 1,050.00 Differs The old system takes the whole loan instalment. We take only what the deduction limit allows and carry the rest to next month.
+CRM templates
 Company
 Compare old payroll
 Copy link
@@ -35921,6 +37296,7 @@ All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Basic salary
+CRM templates
 Check: James Whitfield is shown as having left on 15 Oct 2026, but the file has no leaving date. Add the leaving date so pay stops after the last working day.
 Check: No IBAN in the file, so this person's salary will be held out of the salary file. Add the IBAN from the employee's bank letter.
 Check: The basic salary in the file is AED 1,000.00 lower than in the October pay run, which has the raise from 1 Sep 2026. Keep the pay run's figure unless the file is newer.
@@ -36063,6 +37439,7 @@ All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Backup
+CRM templates
 Company
 Compare old payroll
 Culture modules
@@ -36501,6 +37878,7 @@ All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Attendance times, leave taken, overtime. Sample, to confirm with counsel. Type a number of months.
+CRM templates
 Changes
 Company
 Compare old payroll
@@ -36606,6 +37984,7 @@ Article 4(8), employment obligations, as we read it
 Article 4(9), the employment contract, as we read it
 Ask, search or run a command
 Attendance times, leave taken, overtime.
+CRM templates
 Company
 Compare old payroll
 Contracts, visa and permit papers, letters.
@@ -36712,6 +38091,7 @@ Access
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+CRM templates
 Company
 Compare old payroll
 Correction
@@ -36812,6 +38192,7 @@ All
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+CRM templates
 Company
 Compare old payroll
 Culture modules
@@ -38129,6 +39510,7 @@ All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Based on UAE mainland rules, as we read them
+CRM templates
 Changes
 Company
 Company details

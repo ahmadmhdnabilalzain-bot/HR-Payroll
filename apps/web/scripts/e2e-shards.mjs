@@ -22,7 +22,7 @@ const shard = (name, group, timeoutMin, files, more = {}) =>
 const quick = [
   shard("core", "quick", 20, spec("smoke", "opening", "sign-in-access",
     "seats", "home-me", "w1c-misc", "messages", "safety", "privacy",
-    "fix1-consistency", "fix4", "action-first", "session-reminder",
+    "fix1-consistency", "fix4", "action-first", "waiting-count",
     "arabic-rtl")),
   shard("pay", "quick", 20, spec("payrun", "pay", "payroll-extras",
     "money-roll", "recon", "variable-pay", "expense-chain", "cost-wp12",
@@ -56,6 +56,7 @@ const quick = [
   shard("bulk", "quick", 15, spec("bulk-settle")),
   shard("ledger", "quick", 15, spec("ledger", "ledger-export")),
   shard("payables", "quick", 15, spec("payables", "red-flags")),
+  shard("crm", "quick", 15, spec("crm")),
   shard("warnings", "quick", 15, spec("warnings")),
   shard("golden", "quick", 25, spec("golden-text"),
     { project: "desktop" }),
