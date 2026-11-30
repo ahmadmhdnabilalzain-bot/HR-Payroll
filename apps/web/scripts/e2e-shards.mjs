@@ -72,7 +72,7 @@ const quick = [
   shard("ledger", "quick", 20, spec("ledger", "ledger-export", "bank-feed",
     "tax-returns", "books")),
   shard("payables", "quick", 20, spec("payables", "red-flags", "stock",
-    "assets", "budgets", "sales", "bank-channel",
+    "stock-depth", "assets", "budgets", "sales", "bank-channel",
     // Purchase hands its matched bill to Payables (task 17).
     "purchase")),
   shard("einvoice", "quick", 15, spec("einvoice-readiness")),
