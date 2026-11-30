@@ -25,12 +25,16 @@ export function SetupSwitch() {
   const { data, state, dispatch } = useDemo();
   const say = useWords();
   if (state.role === "it") {
-    return <section><PageHead title={say("denied")} /></section>;
+    return (
+      <section className={s.frame}>
+        <PageHead title={say("denied")} />
+      </section>
+    );
   }
   const on = state.entities.groupView;
   const may = accessOf(state).office;
   return (
-    <section className={s.page}>
+    <section className={`${s.page} ${s.frame}`}>
       <PageHead title={say("a.sw.title")} />
       <p>{say("a.sw.what")}</p>
       <p className={s.note}>{say("a.sw.default")}</p>

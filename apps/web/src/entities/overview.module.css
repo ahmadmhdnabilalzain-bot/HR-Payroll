@@ -2,6 +2,17 @@
  * switcher): ink, paper and grey; tokens only; 44 px targets. */
 .page { display: grid; gap: var(--space-4); }
 
+/* The frame of a whole screen: the same width and padding as the other
+ * group screens (fx.module.css .wrap), so the heading clears the tabs. */
+.frame {
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: var(--space-5) var(--page-pad) var(--space-8);
+}
+@media (max-width: 600px) {
+  .frame { padding-inline: var(--space-4); }
+}
+
 .note { color: var(--color-text-muted); font-size: var(--text-sm); }
 
 .row { display: flex; flex-wrap: wrap; gap: var(--space-3);

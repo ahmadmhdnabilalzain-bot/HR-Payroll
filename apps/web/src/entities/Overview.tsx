@@ -34,7 +34,7 @@ export function Overview() {
   const g = groupRows(state.entities, mainFigures(data));
   if (!g.ok) {
     return (
-      <section className={s.page}>
+      <section className={`${s.page} ${s.frame}`}>
         <PageHead title={say("a.ov.title")} />
         <p role="alert">{say("a.ov.noRate", { ccy: g.ccy, date: g.date })}</p>
         <a href={hrefOf("entities", "rates")}>{say("a.sw.rates")}</a>
@@ -43,7 +43,7 @@ export function Overview() {
   }
   const name = (id: string): string => entityOf(id)?.name.en ?? id;
   return (
-    <section className={s.page}>
+    <section className={`${s.page} ${s.frame}`}>
       <PageHead title={say("a.ov.title")} />
       <p className={s.note}>{say("a.ov.month",
         { month: formatMonth(GROUP_MONTH, lang) })}</p>

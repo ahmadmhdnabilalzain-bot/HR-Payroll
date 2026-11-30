@@ -29,7 +29,7 @@ export function Profile(p: { id?: string | undefined }) {
   const e = entityNow(state.entities, id);
   if (e === undefined) return <Outside missing />;
   return (
-    <section className={s.page}>
+    <section className={`${s.page} ${s.frame}`}>
       <PageHead title={say("a.pf.title")} />
       <nav aria-label={say("a.pf.pick")}>
         <ul className={s.picker}>
