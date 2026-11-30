@@ -100,7 +100,8 @@ const ADDED = {
     "people.letter-library", "people.letter-batches"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc", "benchmarks", "careers", "workflow", "accountant", "mailmerge"],
+    "warnings", "exitdoc", "benchmarks", "careers", "workflow",
+    "accountant", "mailmerge"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -176,7 +177,7 @@ const ADDED = {
     "acctGrant", "acctRevoked", "acctChanges", "acctShares",
     "acctComments", "acctResolved", "acctViews", "nextAcct",
     "mmTemplates", "mmBatches", "mmSeq"],
-  slices: 17,
+  slices: 21,
 };
 
 /**
