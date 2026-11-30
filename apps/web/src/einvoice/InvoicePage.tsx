@@ -3,6 +3,7 @@ import { Page } from "../ledger/bits";
 import { Money } from "../ui/Money";
 import { PageFoot, PageHead } from "../ui/templates";
 import { hrefOf } from "../demo/route";
+import { fmtTrn } from "../payables/util";
 import { Pair } from "./Checks";
 import { Tabs } from "./Common";
 import { fixText } from "./fix";
@@ -29,7 +30,8 @@ export function InvoicePage(p: { api: EinvApi; id: string }) {
   const fs = checked.findings.filter((f) => f.docId === d.id);
   const net = d.lines.reduce((a, ln) => a + ln.net, 0);
   const vat = d.lines.reduce((a, ln) => a + (ln.vat ?? 0), 0);
-  const trn = (t: string): string => t === "" ? say("i.noValue") : t;
+  const trn = (t: string): string => t === "" ? say("i.noValue")
+    : fmtTrn(t);
   const number = d.number === "" ? say("i.missing") : d.number;
   return (
     <Page>

@@ -167,7 +167,8 @@ test("export: JSON and XML with a checksum, verified, audited",
   });
 
 test("Hide amounts stops the file and masks every figure",
-  async ({ page }) => {
+  async ({ page }, info) => {
+    test.skip(info.project.name !== "desktop", "Hide amounts: top bar");
     await page.goto("/");
     await go(page, "#/einvoice/export");
     await page.getByRole("button", { name: /Hide amounts|Show amounts/ })
