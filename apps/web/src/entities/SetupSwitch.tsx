@@ -6,6 +6,7 @@ import b from "../ui/button.module.css";
 import { accessOf } from "./access";
 import { useWords } from "./words";
 import s from "./overview.module.css";
+import t from "../ui/templates/templates.module.css";
 
 /** What turning Group view on adds: label key, then route. */
 export const GROUP_PAGES: readonly (readonly [string, string[]])[] = [
@@ -25,12 +26,15 @@ export function SetupSwitch() {
   const { data, state, dispatch } = useDemo();
   const say = useWords();
   if (state.role === "it") {
-    return <section><PageHead title={say("denied")} /></section>;
+    return (
+      <section className={t.page}>
+        <PageHead title={say("denied")} />
+      </section>);
   }
   const on = state.entities.groupView;
   const may = accessOf(state).office;
   return (
-    <section className={s.page}>
+    <section className={t.page}>
       <PageHead title={say("a.sw.title")} />
       <p>{say("a.sw.what")}</p>
       <p className={s.note}>{say("a.sw.default")}</p>

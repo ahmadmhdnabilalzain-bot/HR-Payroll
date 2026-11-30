@@ -12,6 +12,7 @@ import { cutOffDate, entityNow, members } from "./pay";
 import { ALL, MAIN_ENTITY, type Entity } from "./types";
 import { useWords } from "./words";
 import s from "./overview.module.css";
+import t from "../ui/templates/templates.module.css";
 
 /**
  * `#/entities/profile[/<id>]`: one company's profile: licence,
@@ -29,7 +30,7 @@ export function Profile(p: { id?: string | undefined }) {
   const e = entityNow(state.entities, id);
   if (e === undefined) return <Outside missing />;
   return (
-    <section className={s.page}>
+    <section className={t.page}>
       <PageHead title={say("a.pf.title")} />
       <nav aria-label={say("a.pf.pick")}>
         <ul className={s.picker}>

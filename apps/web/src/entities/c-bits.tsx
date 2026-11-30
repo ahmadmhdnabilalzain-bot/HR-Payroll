@@ -5,11 +5,12 @@ import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import { PageHead } from "../ui/templates";
 import type { C } from "./c-use";
 import s from "./moves.module.css";
+import t from "../ui/templates/templates.module.css";
 
 /** The page frame of both screens. */
 export function Page(p: { title: string; children: ReactNode }) {
   return (
-    <div className={s.wrap}>
+    <div className={t.page}>
       <PageHead title={p.title} />
       {p.children}
     </div>
