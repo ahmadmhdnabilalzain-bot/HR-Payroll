@@ -97,6 +97,8 @@ test("why-this-number-executive-dashboard", async ({ page }) => {
 
 test("why-this-number-home-strip-and-departments", async ({ page }) => {
   await page.goto("/");
+  // The strip and the departments sit under "All priorities".
+  await page.getByText("All priorities and the rest of Home").click();
   await expect(page.getByRole("link", { name: /Off in the next/ }).first())
     .toBeVisible();
   await clean(page);

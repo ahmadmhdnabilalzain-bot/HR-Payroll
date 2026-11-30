@@ -32,12 +32,15 @@ test("check-page-shows-a-qr-for-the-code", async ({ page }) => {
 });
 
 test("filtered-empty-list-offers-clear-all-filters", async ({ page }) => {
-  await page.goto("/#/people");
+  // The People list has its own empty state; Holds sits on the
+  // shared filter-list template, which offers Clear all filters.
+  await page.goto("/#/pay-run/gate/holds");
   const box = page.getByRole("searchbox").first();
   await box.fill("zzzzqq");
   await expect(page.getByText("Nothing matches")).toBeVisible();
   await page.getByRole("button", { name: "Clear all filters" }).click();
-  await expect(page.locator("a[data-row]").first()).toBeVisible();
+  await expect(page.getByText("Nothing matches")).toHaveCount(0);
+  await expect(page.getByText("Rafiq Hossain").first()).toBeVisible();
 });
 
 test("j-and-k-move-between-rows", async ({ page }) => {
