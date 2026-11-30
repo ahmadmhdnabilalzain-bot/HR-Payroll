@@ -22,6 +22,13 @@ export function insightsAudit(a: InsAction, c: AuditCtx)
         `${e.owner.trim()}: ${e.origin === "demo" ? "the demo source"
           : `a CSV file, ${e.rows.length} rows accepted and ` +
             `${e.rejected ?? 0} rejected`}.`);
+    case "connect": return make("setup.insights-connected", "setup",
+      subject("Insights connection"),
+      `${who} made a demo connection for ${e.platform} (${kind}): ` +
+        `sample data, no live call.`);
+    case "disconnect": return make("setup.insights-disconnected", "setup",
+      subject("Insights connection"),
+      `${who} disconnected ${e.platform} (${kind}).`);
     case "clear": return make("setup.insights-cleared", "setup",
       subject("Insights import"),
       `${who} cleared the ${kind} insights data.`);

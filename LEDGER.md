@@ -6700,3 +6700,10 @@ onion profiles, empathetic mode (`#/uxpeople`), leave coverage overlay, live
 letter preview, sample-import empty states, Home sign-off sheet. 'Re-issue
 in the next file' is kept (owner call). Details:
 docs/verification/ux-residuals-2026-11-30.md.
+- Entry rework (owner spec): Social media insights and Website insights are
+  press-a-module hubs: platform cards with one 'Connect your account'
+  button, a consent screen, a labelled Demo connection (sample data, no live
+  call) behind a provider interface for real OAuth later, a main dashboard
+  with plain readings and explain drawers, a page per platform; the CSV import
+  is the small 'Add data by file' alternative. The future Marketing module is
+  not part of this.

@@ -1,5 +1,6 @@
 import { fils } from "@payroll/engine";
 import { useEffect, useMemo, useState } from "react";
+import { hrefOf } from "../demo/route";
 import { formatDayMonth, formatNumber } from "../i18n/format";
 import { Money } from "../ui/Money";
 import { PageFoot, PageHead } from "../ui/templates";
@@ -42,6 +43,8 @@ export function SocialPage(p: { params?: Params }) {
             source: sourceText, owner: soc.owner,
             demo: soc.origin === "demo",
             spend: api.can("spend") })} />} />
+      <a className={s["explainBtn"]} href={hrefOf("insights", "social")}>
+        {say("sh.back")}</a>
       <PeriodSelect value={pd} say={say} onChange={setPd} />
       <SaveViewBar page="social" params={pd === "all" ? {} : { pd }} />
       <SourceLine api={api} data={soc === null ? null : { ...soc, rows }}
