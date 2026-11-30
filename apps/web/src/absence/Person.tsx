@@ -108,8 +108,11 @@ export function PersonAbsence(p: { employeeId: string }) {
   const me = personFor(data, state.role);
   const may = leaveIds(data, state).includes(p.employeeId) &&
     state.role !== "it";
-  if (person === null || !may) return <p className={s.quiet}>
-    {t("absence.outside")}</p>;
+  if (person === null || !may) return (
+    <div className={s.page}>
+      <PageHead title={t("absence.title")}
+        lede={t("absence.outside")} />
+    </div>);
   const records = state.absences.filter((r) =>
     r.employeeId === p.employeeId);
   return (
