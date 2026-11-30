@@ -1,16 +1,24 @@
 #!/usr/bin/env bash
-# Concatenate the muted video chunks, normalise the mixed audio to -16 LUFS (two-pass), mux to MP4.
+# Concatenate the muted chunks, set the mix to -16 LUFS integrated with a fixed gain plus a true-peak limiter
+# (no dynamic loudnorm, so nothing pumps), mux to MP4 (H.264 + AAC), then measure the MP4 itself.
+# Never touches v1. Output: $FILM_OUT/$NAME.mp4
 set -euo pipefail
-M=/tmp/claude-0/media
+M=${FILM_OUT:-/tmp/claude-0/media/v2}
+NAME=${NAME:-MubinFlow-launch-film-v2}
 cd "$M"
 rm -f chunks/list.txt
-for f in chunks/c0.mp4 chunks/c1.mp4 chunks/c2.mp4 chunks/c3.mp4; do echo "file '$M/$f'" >> chunks/list.txt; done
+for i in 0 1 2 3 4; do echo "file '$M/chunks/c$i.mp4'" >> chunks/list.txt; done
 ffmpeg -v error -y -f concat -safe 0 -i chunks/list.txt -c copy video_all.mp4
-# pass 1
-STATS=$(ffmpeg -hide_banner -nostats -i audio/mix.wav -af loudnorm=I=-16:TP=-1.5:LRA=9:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
-echo "$STATS"
-g() { echo "$STATS" | grep "\"$1\"" | sed 's/.*: "\(.*\)".*/\1/'; }
-ffmpeg -v error -y -i audio/mix.wav -af "loudnorm=I=-16:TP=-1.5:LRA=9:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset):linear=true,afade=t=out:st=202.2:d=2.6" -ar 48000 audio/final.wav
 VD=$(ffprobe -v error -show_entries format=duration -of csv=p=0 video_all.mp4)
-ffmpeg -v error -y -i video_all.mp4 -i audio/final.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -t "$VD" -movflags +faststart MubinFlow-launch-film.mp4
-ls -la MubinFlow-launch-film.mp4
+FADE=$(python3 -c "print(round($VD-3.0,2))")
+meas() { ffmpeg -hide_banner -nostats -i "$1" -af ebur128=peak=true -f null - 2>&1 | awk '/Integrated loudness/{f=1} f&&/I:/{i=$2} /True peak/{g=1} g&&/Peak:/{p=$2} END{print i, p}'; }
+read -r I0 _ < <(meas audio/mix.wav)
+GAIN=$(python3 -c "print(round(-16-($I0),2))")
+for pass in 1 2; do
+  ffmpeg -v error -y -i audio/mix.wav -af "volume=${GAIN}dB,alimiter=limit=0.80:attack=3:release=120:level=disabled,afade=t=out:st=$FADE:d=2.8" -ar 48000 audio/final.wav
+  ffmpeg -v error -y -i video_all.mp4 -i audio/final.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -t "$VD" -movflags +faststart "$NAME.mp4"
+  read -r I1 P1 < <(meas "$NAME.mp4")
+  echo "pass $pass: integrated $I1 LUFS, true peak $P1 dBFS (gain ${GAIN} dB)"
+  GAIN=$(python3 -c "print(round($GAIN+(-16-($I1)),2))")
+done
+ls -la "$NAME.mp4"

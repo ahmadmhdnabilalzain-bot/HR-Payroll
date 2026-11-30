@@ -1,20 +1,21 @@
 #!/usr/bin/env bash
-# Full render: video in 4 muted chunks (low priority, one at a time under the media lock),
-# audio mixed separately in ffmpeg, then muxed. Output: /tmp/claude-0/media/MubinFlow-launch-film.mp4
+# Render the video in muted chunks aligned to scene groups (low priority, under the media lock).
+# Output dir: $FILM_OUT (default /tmp/claude-0/media/v2)/chunks/c<N>.mp4
 # Usage: bash scripts/render.sh            (all chunks)
-#        CHUNKS="1 2" bash scripts/render.sh   (only some)
+#        CHUNKS="1 2" bash scripts/render.sh   (only some; render only what changed)
+# Chunks: 0 = S01-S05, 1 = S06-S08, 2 = S09-S10, 3 = S11-S14, 4 = S15-S17
 set -euo pipefail
 cd "$(dirname "$0")/.."
-OUT=/tmp/claude-0/media
+OUT=${FILM_OUT:-/tmp/claude-0/media/v2}
 mkdir -p "$OUT/chunks"
-TOTAL=$(node -e 'console.log(require("./src/timeline.json").totalFrames)')
-N=4
-PER=$(( (TOTAL + N - 1) / N ))
-for i in $(seq 0 $((N-1))); do
-  case " ${CHUNKS:-0 1 2 3} " in *" $i "*) ;; *) continue;; esac
-  A=$(( i * PER )); B=$(( (i+1) * PER - 1 )); [ $B -ge $TOTAL ] && B=$((TOTAL-1))
-  echo "chunk $i frames $A-$B"
+read -r -a R < <(node -e '
+const t=require("./src/timeline.json"); const S=Object.fromEntries(t.scenes.map(s=>[s.id,s.startFrame]));
+const b=["S01","S06","S09","S11","S15"].map(k=>S[k]); const T=t.totalFrames;
+console.log(b.map((s,i)=>`${s}-${(i<4?b[i+1]:T)-1}`).join(" "))')
+for i in 0 1 2 3 4; do
+  case " ${CHUNKS:-0 1 2 3 4} " in *" $i "*) ;; *) continue;; esac
+  echo "chunk $i frames ${R[$i]}"
   flock /tmp/claude-0/media.lock nice -n 19 npx remotion render src/index.ts Film "$OUT/chunks/c$i.mp4" \
-    --frames="$A-$B" --concurrency=2 --muted --codec=h264 --crf=16 --pixel-format=yuv420p \
+    --frames="${R[$i]}" --concurrency=${CONC:-2} --muted --codec=h264 --crf=16 --pixel-format=yuv420p \
     --browser-executable=/usr/bin/google-chrome --log=error
 done

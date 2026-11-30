@@ -97,8 +97,8 @@ const Row: React.FC<{ a: string; b: string; r?: React.ReactNode; start: number }
 
 /** Home (HR): hero, chart, pay-run spine, KPI strip, lists. Design size 1440 x ~1240. */
 export const HomeScreen: React.FC<{
-  start?: number; rollStart: number; rollDur: number; press?: number; hideProg?: number; why?: number; staticFigure?: boolean; height?: number; showBelow?: boolean;
-}> = ({ start = 0, rollStart, rollDur, press = 0, staticFigure, height = 1240, showBelow = true }) => {
+  start?: number; rollStart: number; rollDur: number; press?: number; hideProg?: number; why?: number; staticFigure?: boolean; height?: number; showBelow?: boolean; hideFigure?: boolean;
+}> = ({ start = 0, rollStart, rollDur, press = 0, staticFigure, height = 1240, showBelow = true, hideFigure }) => {
   const tone = useTone();
   const frame = useCurrentFrame();
   const s = start;
@@ -115,7 +115,7 @@ export const HomeScreen: React.FC<{
         <div style={{ position: "absolute", left: 0, top: 78, width: 470 }}>
           <Rise start={s + 8} style={{ fontSize: 13, color: tone.ink2 }}>October 2026 net pay · 148 people <span style={{ marginLeft: 10, color: tone.warning }}><Mark kind="warn" tone={tone} />Waiting for sign off</span></Rise>
           <div style={{ marginTop: 14, height: 68 }} data-hero="figure">
-            {staticFigure ? <Amt v={933730.94} size={56} weight={300} curSize={22} /> : <div style={{ opacity: prog(frame, rollStart - 2, 6) }}><Roll to={933730.94} start={rollStart} dur={rollDur} size={56} weight={300} /></div>}
+            {hideFigure ? null : staticFigure ? <Amt v={933730.94} size={56} weight={300} curSize={22} /> : <div style={{ opacity: prog(frame, rollStart - 2, 6) }}><Roll to={933730.94} start={rollStart} dur={rollDur} size={56} weight={300} /></div>}
           </div>
           <Rise start={s + 14} style={{ fontSize: 13, color: tone.ink2, marginTop: 6, display: "flex", gap: 20 }}>
             <span>Gross <b style={{ color: tone.ink, fontWeight: 500 }}><Amt v={938680.94} size={13} cur={false} decColor={tone.ink} /></b></span>
