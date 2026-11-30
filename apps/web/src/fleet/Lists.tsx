@@ -75,7 +75,7 @@ export function Fines() {
   const rows = visibleFines(data, state, w);
   const office = isOffice(state.role);
   const name = (id: string | null): string => id === null
-    ? "No driver on record" : data.people.person(id)?.name.en ?? id;
+    ? "Driver not on record" : data.people.person(id)?.name.en ?? id;
   const doc = (xs: FineView[]): PdfDoc => ({ kind: "list",
     title: "Traffic fines", subtitle: `${xs.length} fines`, landscape: true,
     sections: [{ table: { columns: ["Notice", "Date and time", "Car",

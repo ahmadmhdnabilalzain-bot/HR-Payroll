@@ -26,6 +26,8 @@ export function FleetReport() {
   return (
     <div className={`${s.page} ${s.frame}`}>
       <PageHead title="Fleet report"
+        state={{ word: `${cars.length} ${cars.length === 1 ? "car"
+          : "cars"}` }}
         back={{ label: "Company cars", href: hrefOf("fleet", "vehicles") }}
         lede={"The cars, the fines and what each car and each driver " +
           "costs. A fine counts as a cost once the General manager has " +
