@@ -131,8 +131,9 @@ function MapTable(p: { api: GexApi; say: Say }) {
                   <td>{ours}</td>
                   <td>{m === undefined ? "" : `${m.code} ${m.name}`}</td>
                   <td>{wait ? <Status tone="check">{say("a.waiting")}
-                  </Status> : m === undefined
-                    ? say("a.notMapped") : say("a.mapped")}</td>
+                  </Status> : m !== undefined ? say("a.mapped")
+                    : used.has(a.code) ? say("a.notMapped")
+                      : say("a.notUsed")}</td>
                   <td>
                     {api.canAsk && !wait && open !== a.code && (
                       <span className={l.acts}>

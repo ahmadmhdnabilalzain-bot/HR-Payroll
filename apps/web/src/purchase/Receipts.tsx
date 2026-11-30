@@ -141,7 +141,8 @@ export function ReceiptForm(p: { pur: Pur; orderId: string }) {
   const head = say("gr.formHeading", { n: o.number });
   if (!pur.can.buy || !mayReceiveOn(pur.p, o, pur.pay)) {
     return <Page title={head}
-      crumbs={trail(pur, "gr.title", ["receipts"])}><Tabs at="receipts" say={say} />
+      crumbs={trail(pur, "gr.title", ["receipts"])}>
+      <Tabs at="receipts" say={say} />
       <p className={s.note}>{say(pur.can.buy ? "gr.orderNotOpen"
         : "gr.cannotBuy")}</p>
       <p><a href={hrefOf("purchase", "orders", o.id)}>{say("gr.openOrder")}
