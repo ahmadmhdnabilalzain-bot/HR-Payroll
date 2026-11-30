@@ -29,7 +29,7 @@ The buyer in mind is the General Manager and the HR manager of a UAE company: th
 Combine:
 
 - Sophisticated 2D and 2.5D motion graphics, with depth built in Remotion (perspective cards, parallax, controlled lighting).
-- Short Blender 3D segments (about 20 seconds in all) for the structure fly-through, panel and device reveals, the audit chain and the wordmark finale (section 7A).
+- Short Blender 3D segments (about 19 seconds in all) for the structure fly-through, panel and device reveals, the audit chain and the wordmark finale (section 7A).
 - Authentic MubinFlow interface footage captured from the final build.
 - Refined kinetic typography and data visualisation.
 - Carefully designed sound effects and an original music score.
@@ -99,7 +99,7 @@ v1 had eight scenes. v2 has nine: the live-action opening is shorter, People and
 | 08 | One company, many views | 01:12–01:22 | 10 s |
 | 09 | Brand finale | 01:22–01:30 | 8 s |
 
-Voiceover budget: about 190 words in total at a calm 2.3 to 2.6 words per second, with at least four clear pauses. Shots change every 2 to 4 seconds; nothing static for longer than 2 seconds.
+Voiceover budget: about 165 words in total at a calm 2.3 to 2.6 words per second, with at least four clear pauses. Shots change every 2 to 4 seconds; nothing static for longer than 2 seconds.
 
 ### Scene 01 — The world of business
 
@@ -117,7 +117,7 @@ Four shots in six seconds.
 
 No live-action footage and no stock (section 7).
 
-**Voiceover** (13 words, starts at 0:01)
+**Voiceover** (13 words)
 
 > Every month, a company pays its people. And the same question comes back.
 
@@ -137,7 +137,7 @@ No live-action footage and no stock (section 7).
 3. The camera moves through the structure; the cards align and resolve into the MubinFlow Home screen.
 4. The wordmark appears with a confident, minimal animation and the audio signature.
 
-**Voiceover**
+**Voiceover** (9 words)
 
 > MubinFlow. HR, payroll and finance, on one connected system.
 
@@ -158,7 +158,7 @@ No live-action footage and no stock (section 7).
 3. The meeting ends. The AI meeting assistant shows its minutes. Three action lines lift out of the minutes and land as tasks in My week, each with an owner and a due day.
 4. Hold for one beat on the tasks list, an owner named on each line.
 
-**Voiceover**
+**Voiceover** (21 words)
 
 > It starts with people. One record for each person. Book a meeting, and the minutes become tasks, each with an owner.
 
@@ -180,7 +180,7 @@ No live-action footage and no stock (section 7).
 4. (8.5–10.5 s) A payable appears against PRO-0001; a bank transfer matches a line in the bank reconciliation.
 5. (10.5–13 s) The PRO's second link shares the invoice; it matches the quotation and the payment and the reference ticks to *Closed*.
 
-**Voiceover** (24 words)
+**Voiceover** (22 words)
 
 > A visa is about to expire. One press sends it to your PRO. Quotation, acceptance, payment and invoice, all on one reference.
 
@@ -205,7 +205,7 @@ MubinFlow records and traces the case. The film must not suggest MubinFlow files
 4. (9–13 s) The General Manager's view: a sign-off, the signature animation, the seal. A different person releases.
 5. (13–16 s) The salary file is prepared and checked. The status line reads *Sent over the bank's channel* with the on-screen sub-line *Where the bank's channel is connected* and the label *Sample data · Zarqan Demo Bank*.
 
-**Voiceover** (37 words)
+**Voiceover** (30 words)
 
 > Payroll across entities and currencies. Find what is missing before sign-off. One person signs, another releases. And where your bank's channel is connected, the salary file goes out over it.
 
@@ -230,7 +230,7 @@ MubinFlow prepares and checks the salary file and, where the bank's channel is c
 2. Cut to the real explanation panel with the rule and its source visible.
 3. The line moves to a UAE-national's payslip: the pension line is a worked figure with the rule source beside it, then to a DIFC employee's DEWS line, each with its source. Thin animated lines connect each component to its source.
 
-**Voiceover**
+**Voiceover** (20 words)
 
 > And every figure explains itself. The rule, the inputs, the source. Gratuity, pension, DEWS: worked from the rules, and shown.
 
@@ -256,9 +256,9 @@ Four frames in ten seconds: three real shots and one composite.
 3. (5–8 s) A sales invoice is raised; an e-invoicing readiness checklist and a VAT return pack are shown as lists of items to check, with nothing marked as accepted.
 4. (8–10 s) One composite frame of three tiles side by side: inventory, fixed assets, a budget against actuals.
 
-**Voiceover** (26 words)
+**Voiceover** (20 words)
 
-> Payroll posts to your books. The bank matches itself, VAT and tax packs are prepared, and the whole month lives beside your people.
+> Payroll posts to your books. Bank lines are matched for you, VAT and tax packs are prepared, beside your people.
 
 **On-screen copy**
 
@@ -282,9 +282,9 @@ Four beats in ten seconds.
 3. (4–7 s) The audit trail, held for three seconds: each action a link in a chain, with *Chain checked* shown; a role-limited view hides amounts. This is the General Manager's trust beat and is not shortened.
 4. (7–10 s) Phone: the home screen shows the **MubinFlow** app icon; the app opens on the employee's leave balance; the store listing appears for one second.
 
-**Voiceover** (31 words)
+**Voiceover** (24 words)
 
-> Your people grow in the same system that pays them. Reports arrive on schedule. Every change leaves a trail you can check. And all of it is in your pocket.
+> Your people grow in the system that pays them. Reports arrive on schedule. Every change leaves a trail. And the app goes with you.
 
 **On-screen copy**
 
@@ -306,7 +306,7 @@ The store listing is the live listing once the apps are published; it is never a
 2. They form the MubinFlow wordmark.
 3. Hold the logo on deep ink. The soundtrack resolves and ends with the short sonic brand signature.
 
-**Voiceover**
+**Voiceover** (6 words)
 
 > MubinFlow. Bringing your business into flow.
 
@@ -323,9 +323,9 @@ Discover MubinFlow · Website / QR code
 
 The existing v3 film becomes the full-tour cut. Its files live on the branch `origin/claude/wip-film-v3` only (`media/launch-film-v3/vo/script.json`, `vo/vo.json`, `script.md`); they are not in the strategy branch, so merge or read them from there. As timed in `vo.json`, v3 runs 3:24 (203.7 s) with speech from 0:10 to 3:16 across 31 lines and 399 words.
 
-**The arithmetic.** v3's scenes run about 204 s (speech 10.0 to 195.7 s, plus the tail). The tour target is 195 s and must also carry about 36 s of wholly new beats (T05, T07, T14), so the v3 material has to fall from about 204 s to about 144 s plus the added lines inside T06, T08, T09, T10, T12, T13 and T17. The savings: the ten silent seconds become four; the v3 documents, leave, attendance and hiring beats (about 24 s of speech) merge into one 14 s montage (T04); the v3 operations beat folds into T05; hide-amounts and UAE shrink to 6 s each and the pension line moves into T09; sign-off, ledger, Arabic and close tighten. The table below is the budget: its beats total 180 s, to which the gaps and the music tail bring it to 3:15. Speech is capped at about 360 words (v3 has 399), with new beats written to about 2.3 words per second; the per-beat word counts are taken from `vo.json` when the scripts are written.
+**The arithmetic.** v3's scenes run about 204 s (speech 10.0 to 195.7 s, plus the tail). The tour target is 195 s and must also carry about 36 s of wholly new beats (T05, T07, T14), so the v3 material has to fall from about 204 s to about 144 s plus the added lines inside T06, T08, T09, T10, T12, T13 and T17. The savings: the ten silent seconds become four; the v3 documents, leave, attendance and hiring beats (about 24 s of speech) merge into one 14 s montage (T04); the v3 operations beat folds into T05; hide-amounts and UAE shrink to 6 s each (T10 gets 12 s because v3's lines alone measured 8.9 s before the bank-channel sentence; T11 gets 15 s against 15.3 s measured; T18 gets 10 s against 10.6 s measured) and the pension line moves into T09; sign-off, ledger, Arabic and close tighten. The table below is the budget: its beats total 184 s, to which the gaps and the music tail bring it to 3:15. Speech is capped at about 360 words (v3 has 399), with new beats written to about 2.3 words per second; the per-beat word counts are taken from `vo.json` when the scripts are written.
 
-The tour keeps v3's idea, one moving line from the first attendance log to the last ledger line, with payday as the launch and the countdown to the 28th as the film's clock. Rules carried from the v3 plan: 70 to 90 shots, type cards of at most five words, product UI from real captures in device frames and never redrawn, dark stage and paper screens, voice as a separate stem, music first with a beat grid.
+The tour keeps v3's idea, one moving line from the first attendance log to the last ledger line, with payday as the launch and the countdown to the 28th as the film's clock. Timing note: v3's `vo.json` is at 30 fps (6112 frames) while the master and the Blender sequences are 24 fps, so the tour is re-timed to 24 fps and the beat grid is rebuilt from the music. Rules carried from the v3 plan: 70 to 90 shots, type cards of at most five words, product UI from real captures in device frames and never redrawn, dark stage and paper screens, voice as a separate stem, music first with a beat grid.
 
 | Tour beat | v3 scene | Source | What it shows | Length | Running time |
 |---|---|---|---|---|---|
@@ -338,19 +338,19 @@ The tour keeps v3's idea, one moving line from the first attendance log to the l
 | **T07** | new | final | **The PRO round trip on one reference (PRO-0001), including the cheque route and the closed case** | 16 s | 1:15 |
 | T08 | payroll | v3 + final | Net pay (sample figure 933,730.94); **entities and currencies** | 10 s | 1:25 |
 | T09 | explain | v3 + final | Why this number; payslip; **gratuity, pension and DEWS worked with sources** (the v3 "Not computed" line is dropped) | 11 s | 1:36 |
-| T10 | wps | v3 + final | Two people held back; **file sent over the bank's channel where connected (Zarqan Demo Bank, Sample data)** | 10 s | 1:46 |
-| T11 | signoff | v3 | One signs off, another releases; chained audit trail; chain checked (3D-C) | 14 s | 2:00 |
-| T12 | ledger | v3 + final | Posts to the ledger; **bank feeds, VAT and corporate-tax support, e-invoicing readiness, sales invoicing, inventory, fixed assets, budgeting** | 16 s | 2:16 |
-| T13 | reports | v3 + final | Reports with a sources line, as PDFs; **scheduled delivery; website and social insights** | 7 s | 2:23 |
-| **T14** | new | final | **Learning, engagement, 360 and nine-box; chat across entities** | 8 s | 2:31 |
-| T15 | hide | v3, shortened | One switch hides every amount; the IT role never sees pay (about 12 words) | 6 s | 2:37 |
-| T16 | uae | v3, shortened | Emiratisation optimiser only | 6 s | 2:43 |
-| T17 | arabic | v3 + final | Arabic and English; desktop and phone; **app icon and store listing** | 8 s | 2:51 |
-| T18 | close | v3 | Wordmark (3D-D), one line, silence | 9 s | 3:00 |
-| | | | Gaps between beats (about 0.5 s each, 17 gaps) | 8.5 s | about 3:09 |
-| | | | Spare for the music tail and the ending | 6 s | 3:15 |
+| T10 | wps | v3 + final | Two people held back; **file sent over the bank's channel where connected (Zarqan Demo Bank, Sample data)** | 12 s | 1:48 |
+| T11 | signoff | v3 | One signs off, another releases; chained audit trail; chain checked (3D-C) | 15 s | 2:03 |
+| T12 | ledger | v3 + final | Posts to the ledger; **bank feeds, VAT and corporate-tax support, e-invoicing readiness, sales invoicing, inventory, fixed assets, budgeting** | 16 s | 2:19 |
+| T13 | reports | v3 + final | Reports with a sources line, as PDFs; **scheduled delivery; website and social insights** | 7 s | 2:26 |
+| **T14** | new | final | **Learning, engagement, 360 and nine-box; chat across entities** | 8 s | 2:34 |
+| T15 | hide | v3, shortened | One switch hides every amount; the IT role never sees pay (about 12 words) | 6 s | 2:40 |
+| T16 | uae | v3, shortened | Emiratisation optimiser only | 6 s | 2:46 |
+| T17 | arabic | v3 + final | Arabic and English; desktop and phone; **app icon and store listing** | 8 s | 2:54 |
+| T18 | close | v3 | Wordmark (3D-D), one line, silence | 10 s | 3:04 |
+| | | | Gaps between beats (about 0.5 s each, 17 gaps) | 8.5 s | about 3:12.5 |
+| | | | Spare for the music tail and the ending | 2.5 s | 3:15 |
 
-The sum of beats is 180 s, plus the gaps and the tail, giving the 3:15 target. Each beat must still pass the shot rule of a cut every 2 to 4 seconds; T04 and T12 are the densest and are checked first in the storyboard contact sheet.
+The sum of beats is 184 s, plus the gaps and the tail, giving the 3:15 target. Each beat must still pass the shot rule of a cut every 2 to 4 seconds; T04 and T12 are the densest and are checked first in the storyboard contact sheet.
 
 Three v3 statements must be reworded because they describe the product before the final build: the claim-check row that says nothing is sent to a bank, the pension "Not computed" line, and the exclusion of "held-until-built items" such as scheduled reports. Re-run v3's claim check against the final build when the new captures exist. v3's "sign off, never approve" rule stands.
 
@@ -367,7 +367,7 @@ A single, elegant line travels through the composition and connects different el
 - An employee record.
 - A payroll calculation.
 - A leave-request and meeting-invite path.
-- A salary-file data connection and its journey over the bank's channel.
+- A salary-file data connection and, where the bank's channel is connected, its journey over that channel.
 - A PRO case reference moving from request to invoice.
 - A bank-feed match in the reconciliation.
 - An audit-trail chain.
@@ -448,7 +448,7 @@ The 90-second master is the centrepiece. Supporting films carry one benefit each
 ### 6.1 Payroll, before payday
 
 **Duration:** 30 seconds  
-**Focus:** Missing bank details, payroll validation across entities and currencies, maker-checker sign-off, salary-file preparation and sending over the bank's channel.  
+**Focus:** Missing bank details, payroll validation across entities and currencies, maker-checker sign-off, salary-file preparation and, where the bank's channel is connected, sending over that channel.  
 **Core message:** Resolve payroll issues before the salary file goes out.
 
 ### 6.2 Every number has a reason
@@ -518,7 +518,7 @@ A 10–12-second silent loop for the website homepage. The continuous-flow graph
 | Interface capture | Playwright capture of the real application at high resolution, from the completed build |
 | Short 3D segments (about 15 to 25 s in total) | Blender 5.2.5 LTS driven by Python (bpy), headless on the production machine; PNG sequences with alpha at 1080p, 24 fps (section 7A) |
 | Motion graphics, kinetic type, flow-line system | Remotion, with the project's own motion kit |
-| Compositing and 4K master | Remotion composes the Blender alpha sequences with the UI captures, type and flow line; ffmpeg upscales and encodes the 4K delivery master |
+| Compositing and 4K master | Remotion composes the Blender alpha sequences (3D layer upscaled from 1080p with ffmpeg) with the UI captures, type and flow line at 3840 × 2160; ffmpeg encodes the delivery master |
 | Optional finishing (glow, lens, colour) | Adobe After Effects on an editor's own computer, from the AE handoff package (section 7B); the master does not depend on it |
 | Editing and mix | Remotion composition plus the project's audio scripts (ffmpeg for loudness and mux) |
 | Voiceover | Local neural text-to-speech, voice **am_fenrir**, as a separate stem |
@@ -547,7 +547,7 @@ Machine facts, verified: Blender 5.2.5 LTS is installed headless as a Python mod
 | Not available in the pipeline | Recommended substitute |
 |---|---|
 | Live-action workplace footage (people at work, a morning light beam) | A motion-graphics-only opening built from the continuous-flow line system: threads, word cards, month ruler (scene 01) |
-| Long or heavy 3D (no GPU, 4 shared CPUs): full-length 3D film, volumetrics, many-sample global illumination | Blender for the short 3D segments only (section 7A); everything else is 2.5D in Remotion: perspective cards, parallax and controlled light |
+| Long or heavy 3D (no GPU, 4 shared CPUs): full-length 3D film, volumetrics, many-sample global illumination | Blender for the short 3D segments only (section 7A); everything else is 2.5D motion graphics in Remotion: perspective cards, parallax and controlled light |
 | After Effects (a Windows and Mac application; cannot run on this Linux machine) | Optional finishing on an editor's computer from the AE handoff package (section 7B); the master is finished without it |
 | A professionally recorded human voiceover | The am_fenrir voice as the master VO, kept as a separate stem so a human recording can replace it later without re-rendering the picture |
 
@@ -555,18 +555,18 @@ Do not use AI-generated video for readable software interfaces, precise numbers,
 
 ### 7A. Blender 3D: the short segments
 
-**Method.** Every 3D scene is a Python (bpy) script kept in the repository, run headless, so each shot is reproducible, reviewable and re-renderable from text. Output is a PNG sequence with alpha at 1920 × 1080, 24 fps, named per scene. Remotion composes the sequences over the real UI footage, kinetic type and the flow line. The 4K delivery master is made by composing at 1080p-referenced layout and upscaling the 3D layer with ffmpeg, while UI captures (2x) and type render natively at 4K, so the sharp elements stay sharp.
+**Method.** Every 3D scene is a Python (bpy) script kept in the repository, run headless, so each shot is reproducible, reviewable and re-renderable from text. Output is a PNG sequence with alpha at 1920 × 1080, 24 fps, named per scene. Remotion composes the sequences over the real UI footage, kinetic type and the flow line. The 4K delivery master is composed in Remotion at 3840 × 2160: only the 3D layer is upscaled (with ffmpeg) from 1080p, while UI captures (2x), type and the flow line render natively at 4K, so the sharp elements stay sharp.
 
-**Scenes to build** (about 20 s of 3D in all):
+**Scenes to build** (about 19 s of 3D in all):
 
 | 3D scene | Used in | Length | Camera move |
 |---|---|---|---|
 | 3D-A Connecting-line structure and fly-through | Scene 02 (and the tour reveal) | 6 s (144 frames) | Slow dolly forward along the line, a gentle 12-degree roll and a rack of focus as the cards align into the Home screen |
 | 3D-B Panel and device depth reveals | Scenes 03, 06 and 08 (one reusable rig) | 6 s (144 frames) | Short push-ins: a flat UI plane gains depth, rotates 8 to 15 degrees, the background recedes; phone rises into frame in scene 08 |
-| 3D-C The audit chain | Scene 08 (and the tour audit beat) | 4 s (96 frames) | Orbit of about 40 degrees around a chain of linked nodes, one node lighting per recorded action; *Chain checked* lands on the last node |
+| 3D-C The audit chain | Scene 08 (and the tour audit beat) | 3 s (72 frames) | Orbit of about 40 degrees around a chain of linked nodes, one node lighting per recorded action; *Chain checked* lands on the last node |
 | 3D-D Wordmark finale | Scene 09 | 4 s (96 frames) | Lines converge from the sides, form the wordmark, a 6-degree arc and settle; a single soft light sweep across the letters |
 
-Total 480 frames. The wordmark is the real vector wordmark from `docs/brand/logo/final`, extruded only slightly; it is never redrawn.
+Total 456 frames (about 19 s). The wordmark is the real vector wordmark from `docs/brand/logo/final`, extruded only slightly; it is never redrawn.
 
 **Materials (restraint).** Ink `#10151c` and paper `#f4f6f8` as the base colours. Brushed metal only on thin edges and the seal, with low anisotropy and roughness around 0.35. Frosted glass only for one or two panels per scene, with roughness 0.4 and no coloured tint. No emissive neon; the one warm accent used elsewhere in the film is the only coloured light. UI planes carry the real captures as textures, so screens are the product's own pixels, never repainted.
 
@@ -574,14 +574,14 @@ Total 480 frames. The wordmark is the real vector wordmark from `docs/brand/logo
 
 **Render settings.**
 
-- Primary: EEVEE with soft shadows, ambient occlusion and screen-space reflections, film transparent on, 1920 × 1080, 24 fps, 32 to 64 samples.
+- Primary: EEVEE (the Blender 5 engine; `use_shadows` on, `use_raytracing` on for reflections, checked by introspection on the installed 5.2.5 build), `render.film_transparent` on, 1920 × 1080, 24 fps, `taa_render_samples` 32 to 64.
 - Fallback for shots that look wrong in EEVEE (glass, metal): Cycles on CPU, 48 to 96 samples, OpenImageDenoise, light-path bounces limited to 4, 1920 × 1080, 24 fps.
-- Colour management Standard (not Filmic or AgX) so the ink and paper values survive; output PNG 16-bit with alpha.
+- Colour management view transform Standard (the 5.2.5 default is AgX, so it is set explicitly) so the ink and paper values survive; output PNG 16-bit with alpha.
 - Every scene is test-rendered at 10 frames and 640 × 360 before the full sequence.
 
 **Estimate (to be confirmed on a ten-frame timing test).**
 
-| Route | Time per 1080p frame | 480 frames, wall clock | CPU-hours (4 cores busy) |
+| Route | Time per 1080p frame | 456 frames, wall clock | CPU-hours (4 cores busy) |
 |---|---|---|---|
 | EEVEE on software GL | about 20 to 40 s | about 3 to 5 hours | about 12 to 20 |
 | Cycles CPU, low samples plus denoise | about 60 to 120 s | about 8 to 16 hours | about 32 to 64 |
@@ -682,7 +682,7 @@ The feature list is `docs/marketing/inventory/MASTER-FEATURES.md` (row IDs below
 | 04 | Finance acceptance, payable against the case reference, bank-transfer match, cheque copy, second link and invoice, case reference and dated history | no inventory row for the whole transaction; LEDGER 24df commits it; FIN-003 supplier payables (built), WPS-008 bank reconciliation (built) | `apps/web/src/payables`, `pay.recon` (`apps/web/src/recon`); the hand-off from a case to payables is not yet wired (24df) |
 | 05 | Pay run, issues, Needs attention to Ready for sign-off, two-person controls | PAY-001, PAY-025, PAY-029 (built) | `pay.runs`, `pay.run`, `pay.approve` |
 | 05 | Several currencies; several entities | PAY-043 (committed); entities have no inventory row (LEDGER gap 11, committed) | no route yet |
-| 05 | Salary file checked; sent over the bank's channel | WPS-001, WPS-003, WPS-007 (built); WPS-013 pay the bank directly (committed) | `pay.file`; channel interface in `packages` (WPS-007) |
+| 05 | Salary file checked; sent over the bank's channel | WPS-001, WPS-003, WPS-007 (built); WPS-013 pay the bank directly (committed) | `pay.file`; channel interface in `apps/web/src/payrun/flow` and `packages/engine/src/payments` (WPS-007; only the labelled Demo channel is connected today, direct bank payment is WPS-013) |
 | 06 | Why this number; gratuity breakdown | PAY-027, PAY-013 (built) | `pay.myslip`, explain drawers |
 | 06 | UAE-national pension; DEWS, with sources | UAE-011, UAE-014 (committed), PEO-014 (built, shows Not computed today) | `apps/web/src/emirati` (`PensionPage`, `RuleView`); the worked figure waits for the rule source in the pack (LEDGER 24cx) |
 | 07 | Ledger posting | FIN-001, FIN-002 (built) | `apps/web/src/ledger` |
@@ -692,11 +692,11 @@ The feature list is `docs/marketing/inventory/MASTER-FEATURES.md` (row IDs below
 | 08 | Chat across entities | COM-011 (committed) | `me.messages` extended; no cross-entity route yet |
 | 08 | Scheduled reports; website and social insights | no inventory row for scheduling (LEDGER gap 21, committed); PLT-020, PLT-021 listed OPEN QUESTION but COMMITTED by LEDGER 24dc and 24de (update the rows) | no route yet; reports live at `reports.all` |
 | 08 | Audit trail, chain check | SEC-006, REP-013 (built) | `reports.audit` |
-| 08 | Hide amounts; role-limited views | REP-017 (built) | the global switch in the top bar; no area id |
+| 08 | Hide amounts; role-limited views | REP-017 (built) | `apps/web/src/ui/Money.tsx`, `apps/web/src/docread/mask.ts`, `apps/web/src/ui/DownloadData.tsx`; no area id |
 | 08 | Native apps, app icon, store listing | PLT-016 listed COMING LATER; per LEDGER 24dg the film shows them as delivered; the listing exists only once published | none in the web code; icon from `docs/brand/logo/final/app-icon-512.png` |
 | 09 | Wordmark; end card | none | Kit and brand assets |
 
-Two inventory rows whose status disagrees with the later owner rulings (COM-014, PLT-020, PLT-021) and the missing rows (meeting scheduler, PRO transaction, multi-entity, scheduled reports) are corrected in the inventory before Phase 1 is signed off.
+Three inventory rows whose status disagrees with the later owner rulings (COM-014, PLT-020, PLT-021) and the missing rows (meeting scheduler, PRO transaction, multi-entity, scheduled reports) are corrected in the inventory before Phase 1 is signed off.
 
 ### Phase 2 — Creative pre-production
 
@@ -709,7 +709,8 @@ Two inventory rows whose status disagrees with the later owner rulings (COM-014,
 ### Phase 3 — Asset production
 
 - Capture the final build in Playwright at high resolution, scene by scene.
-- Build the continuous-flow opening, the 2.5D structure and the line system in Remotion.
+- Script the four Blender scenes (3D-A to 3D-D) in bpy, time-test ten frames each, then render the alpha sequences (section 7A).
+- Build the continuous-flow opening, the 2.5D panel work and the line system in Remotion, and composite the 3D layer.
 - Animate financial figures, the payroll sequence, the signature and the calculation breakdowns.
 - Build the wordmark reveal and end card.
 
@@ -727,6 +728,7 @@ Two inventory rows whose status disagrees with the later owner rulings (COM-014,
 - Verify all numbers, calculations and rule sources.
 - Review every line against section 8: no approval, certification, compliance or acceptance claims; no prices, dates or named customers.
 - Test readability on desktop, mobile and event screens.
+- Optional: hand the AE handoff package to an After Effects artist (section 7B) and re-check any finished version against section 8.
 - Render the finals on Fable (section 7). Approve the master, the full tour and all cutdowns before publishing.
 
 ---
