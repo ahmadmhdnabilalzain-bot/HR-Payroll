@@ -19,7 +19,8 @@ test("home: spine in five words, four facts, All priorities opens the rest",
     for (const w of ["Check", "Review", "Sign off", "File", "Paid"]) {
       await expect(spine.getByText(w, { exact: true })).toBeVisible();
     }
-    await expect(spine.getByText("You are here")).toBeVisible();
+    // Two held payments: Review is the current step, and says so.
+    await expect(spine.getByText("Fix 2")).toBeVisible();
     const facts = page.getByRole("list", { name: "Key facts" });
     await expect(facts.getByRole("link")).toHaveCount(4);
     await expect(page.locator("details#all-priorities"))

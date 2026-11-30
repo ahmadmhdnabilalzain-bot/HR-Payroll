@@ -26,11 +26,11 @@ export function PageHeader(p: {
                 : <a href={c.href}>{c.label}</a>}
             </li>
           ))}
-          <li aria-current="page">{p.title}</li>
+          <li aria-current="page" data-static="">{p.title}</li>
         </ol>
       </nav>
       <div className={s.row}>
-        <div className={s.titleBox}>
+        <div className={s.titleBox} data-static="">
           <h1 className={s.title}>{p.title}</h1>
           {p.state !== undefined && (
             <span className={s.state} data-tone={p.state.tone ?? "neutral"}>

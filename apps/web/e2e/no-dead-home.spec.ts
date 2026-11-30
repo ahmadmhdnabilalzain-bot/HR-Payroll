@@ -29,6 +29,7 @@ async function home(page: Page): Promise<void> {
   const rest = page.locator("details#all-priorities");
   if (await rest.getAttribute("open") === null) {
     await rest.locator("summary").click();
+    await page.evaluate(() => scrollTo(0, 0));
   }
   await expect(page.locator("#dept-title")).toBeVisible();
 }

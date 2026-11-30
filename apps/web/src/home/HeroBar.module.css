@@ -26,6 +26,10 @@
     visibility 0s linear var(--d-hover, 120ms);
 }
 
+.bar[data-show="false"] {
+  pointer-events: none;
+}
+
 .bar[data-show="true"] {
   opacity: 1;
   transform: none;
