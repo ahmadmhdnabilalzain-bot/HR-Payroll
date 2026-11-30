@@ -222,6 +222,8 @@ export const EN = {
   "f.thePaper": "The paper",
   "f.none": "None",
   "pp.desk": "Case desk for external PROs",
+  "pp.st.open": "Open", "pp.st.closed": "Closed",
+  "pp.st.notOpen": "Not open",
   "pp.back": "Back to {who} (demo)",
   "pp.notOpen": "This link is not open here",
   "pp.notOpenBody": "This demo keeps cases in memory, so a link opened " +
@@ -505,6 +507,8 @@ export const AR: Record<WordKey, string> = {
   "f.sharedBy": "شاركه",
   "f.thePaper": "الوثيقة",
   "f.none": "لا شيء",
+  "pp.st.open": "مفتوحة", "pp.st.closed": "مغلقة",
+  "pp.st.notOpen": "غير مفتوحة",
   "pp.desk": "مكتب القضايا لمندوبي المعاملات الخارجيين",
   "pp.back": "العودة إلى {who} (تجريبي)",
   "pp.notOpen": "هذا الرابط غير مفتوح هنا",

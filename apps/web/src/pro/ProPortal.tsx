@@ -22,6 +22,7 @@ import {
 import { useProWords } from "./words";
 import { QuoteForm, RequestForm } from "./PortalForms";
 import s from "./pro.module.css";
+import { PageHeader } from "../ui/templates/PageHeader";
 import { TheEmployer, theEmployer } from "../tenant/say";
 
 /**
@@ -71,7 +72,9 @@ function NotOpen() {
   const say = useProWords();
   return (
     <section className={s.section}>
-      <h1>{say("pp.notOpen")}</h1>
+      <PageHeader crumbs={[{ label: say("pp.desk") }]}
+        title={say("pp.notOpen")}
+        state={{ word: say("pp.st.notOpen"), tone: "warning" }} />
       <p className={s.line}>{say("pp.notOpenBody",
         { who: theEmployer() })}</p>
       <p className={s.meta}>{say("pp.onlyOne")}</p>
@@ -104,7 +107,10 @@ function Case(p: { c: CaseView; token: string }) {
     <>
       <div className={s.block}>
         <span className={s.meta}>{c.case.ref} · {c.case.pro.name}</span>
-        <h1>{pkg.requestType}: {pkg.holder}</h1>
+        <PageHeader crumbs={[{ label: say("pp.desk") }]}
+          title={`${pkg.requestType}: ${pkg.holder}`}
+          state={{ word: say(c.closed ? "pp.st.closed" : "pp.st.open"),
+            tone: c.closed ? "success" : "neutral" }} />
         <p className={s.line}>{say("p.onlyCase")}</p>
         <Steps c={c} />
       </div>
