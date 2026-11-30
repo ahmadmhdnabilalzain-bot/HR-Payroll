@@ -4815,7 +4815,8 @@ letter or an amount is lawful; the steps stay "sign off / book / decline".
   the ADDED lists of `kernel-registry.test.ts`. E2E: `exit-settlement`,
   in the `resign` shard. Arabic: namespace `exitdoc`, parity with
   English, marked as authored by Claude, not natively reviewed.
-- OPEN OWNER DECISIONS: (0) where the leaver signs (a link, an
+- OPEN OWNER DECISIONS (0, 1, 2, 3 and 4 answered in 24ck and built in
+  24cl; 4 settled from the law text): (0) where the leaver signs (a link, an
   employee page, or on paper recorded by HR as now); (1) the daily rate for the notice allowance:
   the law gives no divisor; 30 is assumed (as for the gratuity day) and
   the screen says so; (2) whether the allowance may be deducted from an
@@ -5028,3 +5029,97 @@ this session (no browser could be started on the shared machine).
   line with a reason. To be re-asked in plain words.
 - Gratuity after dismissal for failing duties: owner does not know; the
   advisor was asked to check. Settle from the sourced text.
+
+### 24cl. The leaver signs in the app; notice, deduction, closure line (30 Nov)
+
+Built from the 24ck answers. Research re-read first, from the official
+English PDFs of DL 33/2021 and the Executive Regulation, fetched on
+30 Nov 2026 (`docs/research/2026-11-29-uae-exit-and-termination.md`
+section 6, with exact quotes). Not pushed.
+
+**Found in the law text**
+- Art 43(1): "not less than thirty (30) days, and not more than ninety
+  (90) days". 40 is inside it; defaults and contract notice are
+  validated to 30 to 90 whole days (engine `noticeDaysAllowed`).
+- Which wage: Art 43(3) "the Worker's wage for the entire warning period
+  or the remaining part of it", and Art 43(4) (not quoted in the first
+  pass) "calculated according to the last wage received". Art 1 defines
+  Wage as basic plus cash allowances and benefits in kind. The gratuity
+  is the basic wage (Art 51(2), 51(5)). So the allowance uses the full
+  last wage (`contractSalary`: basic plus cash allowances; in-kind
+  benefits are not in the figure). The law has no divisor; 30 is a
+  stated, configurable assumption.
+- Art 51 has its own deduction clause: 51(7) "any amounts that are due by
+  law or by a judgment, in accordance with ... the Executive Regulation".
+  ER Art 29(1) opens with the same words and then lists (a) to (e),
+  which do not name a warning allowance. Unresolved; no lawfulness claim.
+- Gratuity after an Art 44 dismissal: no forfeiture clause in Art 44 or
+  Art 51 (whole Decree-Law text searched); Art 39(1)(g) preserves it
+  for a dismissal that is a sanction. Settled as "gratuity unchanged".
+  The earlier report contradicted itself (a table said kept, the text
+  said not found); both are corrected. Caveat: a Ministry circular
+  outside the texts read could differ; none was found.
+
+**Built**
+1. The leaver's page, `#/exitdoc` (area "Your settlement document",
+   `me.settlement-doc`; module `exitdocs`). No id in the address; the
+   document is looked up from the signed-in person (`access.ts`
+   `ownDoc`), so another employee, the manager, the GM and HR see
+   "none" of someone else's; IT, the chairman's board and any extra
+   path segment are turned away. Typed name (English or Arabic record
+   name) plus a tick; the person may take their own signature back.
+   A To-do row waits for the leaver. The reducer now also refuses a
+   typed signature unless the session is that person, refuses a
+   recorded copy unless HR, and guards issue, refuse, withdraw and the
+   settings by role. The leaver can sign in from a new "People who are
+   leaving" group on the sign-in screen (demo). The cancellation lock
+   is unchanged.
+2. Notice: company default 40 days (`exitPolicy.noticeDays`), per-contract
+   override (`noticeOverrides`), both HR-only, validated, audited with
+   the days and no amount. The panel starts from the contract notice,
+   fully served, so the default document has no unserved days. The 1/30
+   divisor is `exitPolicy.dailyDivisor` (28 to 31, our design), stated
+   on the document ("a company setting, HR confirms it").
+3. Owed allowance: its own signed line ("taken from the settlement"),
+   subtracts in the total (a minus in the file), on by default, a
+   per-client switch, removable per case by HR with a required reason
+   (kept on the document; the audit line says it was removed, not why).
+   It stops at what the settlement holds and shows the rest as "still
+   owed". HR notes on the panel (not in the leaver's page) carry the ER
+   Art 29 conflict.
+4. Closure and insolvency: "Needs HR decision" stays with no figure. HR
+   may add days of notice pay with a required reason; it is worked out
+   by the same formula, is a separate line, and the issue is audited as
+   "HR added a notice line".
+5. Duty-breach: a note "Gratuity unchanged by the dismissal".
+
+**Tests and gates.** Engine `termination.test.ts` (deduction, cap,
+switch, closure line, wage, range). Web `exitdocs-24ck.test.ts` (headline
+191,702.27 and net 933,730.94 through the default-choice path; settings;
+deduction; closure; page access by viewer; reducer role guards; audit
+lines with no amount or reason), `exitdocs-page.test.tsx` (the page:
+leaver, another employee, manager/GM/HR, IT, chairman, extra path, Hide
+amounts, signing). E2E `exit-sign` joins the `resign` shard (written, see
+the report for whether it ran). ADDED lists appended in
+`kernel-registry.test.ts` (area, section `exitdoc`, reducers
+`exit-policy-set`, `exit-notice-set`, state keys `exitPolicy`,
+`noticeOverrides`). Arabic strings added with parity, marked as
+authored by Claude, not natively reviewed. No new "the bank" word.
+
+**Open questions for the owner**
+1. The seeded leaver's ending on record shows 31 days of notice. The
+   default document assumes the whole period (40) served, so it adds no
+   line and stays 191,702.27. If HR enters 31 served, 9 days are unserved:
+   the person owes 9/30 of the wage and, by default, it is taken from the
+   settlement. Confirm what the seeded story should show.
+2. Lawfulness of taking the allowance (ER Art 29(1) list versus its
+   opening words and Art 51(7)): for the company's adviser; the switch
+   exists for that reason.
+3. The company settings live in the demo state; the API
+   (`tenant_module_settings`) is not extended.
+4. Closure or insolvency notice pay: the question still needs asking in
+   plain words.
+5. The cancellation lock is still a screen rule (24cd point 7).
+6. Benefits in kind are not in the notice allowance wage; say if they
+   should be (Art 1 includes them in "Wage").
+7. Divisor range 28 to 31 is our choice, not the law's.

@@ -183,10 +183,10 @@ Dues by route (performance):
 | Art 44(4) without notice | none stated | not removed by the text (Art 39(1)(g) preserves it for a sanction dismissal; Art 44 states no loss) | yes | DL 44, 39(1)(g), 51 |
 | Probation (Art 9) | 14 days' written notice, else compensation of the notice wage | none (under 1 year) | yes (Art 29(3), 29(9)) | DL 9, 29, 51 |
 
-Whether the gratuity is kept after an Art 44 dismissal: DL 44 does not say it
-is forfeited, and Art 51 has no exception. **Not found as an explicit rule;
-the engine keeps the gratuity and flags the case as "Needs HR decision"
-rather than asserting an answer.**
+Whether the gratuity is kept after an Art 44 dismissal: **settled on 30 Nov
+2026 (24cl) as "gratuity unchanged"**, see section 6. The first draft of this
+section said "not found" and the engine flagged "Needs HR decision"; that
+contradicted the table row above and is withdrawn.
 
 ### 3b. Reasons not related to the employee (closure, bankruptcy, economic)
 
@@ -302,8 +302,8 @@ Added 2026-11-29 after a second pass.
 - Notice pay, warning allowance or any compensation on closure or insolvency.
 - A statutory "redundancy" formula; a performance-termination article; a
   lateness-to-warning ladder.
-- Whether gratuity is lost after an Art 44 dismissal (text silent; not lost
-  by Art 51).
+- A clause that takes the gratuity away after an Art 44 dismissal: searched
+  for in the whole Decree-Law text on 30 Nov 2026 and not found (section 6).
 - Cabinet or MOHRE circulars issued under ER Art 24(2) (the approved list of
   penalties).
 - The wage-deduction penalty conflict (5 days vs 5 percent) is unresolved.
@@ -317,6 +317,80 @@ Added 2026-11-29 after a second pass.
 | Notice wage, warning allowance | last wage x notice days / month basis, DL 43 | computed, only where the route states it |
 | Probation compensation | DL 9(5) | computed as notice-period wage |
 | Closure or insolvency notice compensation | not found | "Needs HR decision" |
-| Art 44 gratuity effect | text silent | "Needs HR decision" |
+| Art 44 gratuity effect | no forfeiture clause in Art 44 or 51; Art 39(1)(g) | gratuity unchanged (a note, 24cl) |
+| Notice allowance deducted from the employee's dues | own line, switchable; ER Art 29 conflict | computed, on by default, no lawfulness claim (24cl) |
+| Closure or insolvency notice line | text silent | "Needs HR decision", no figure; HR may add a line with a reason (24cl) |
 | Art 47 compensation | court-set | "Not computed" |
 | UAE-national gratuity | pension law | "Not computed" |
+
+## 6. Re-read of Arts 43, 44, 51 and ER Art 29 (30 Nov 2026, for 24cl)
+
+Source: the official English texts, https://uaelegislation.gov.ae/en/legislations/1541/download
+(Decree-Law 33/2021) and .../1547/download (Cabinet Resolution 1/2022),
+fetched as PDF text on 30 Nov 2026 (tier 1). Quotes below are exact. The
+whole Decree-Law text was also searched for "forfeit", "deprived" and
+"gratuity"; it names the gratuity only in the places listed here.
+
+**Notice range (Art 43(1)).** "...the warning period agreed upon in the
+contract, provided that the period is not less than thirty (30) days, and
+not more than ninety (90) days." So a company default of 40 days is
+inside the range, and the product validates a default or a contract
+notice to 30 to 90 whole days (engine `noticeDaysAllowed`).
+
+**Which wage the notice allowance uses.** Art 43(3): "Such compensation
+shall be equal to the Worker's wage for the entire warning period or the
+remaining part of it." Art 43(4), which the first pass did not quote:
+"The warning allowance shall be calculated according to the last wage
+received by the Worker for those who receive their wages by month, week,
+day or hour". Art 43(2) likewise: "his full wage for that period according
+to the last wage received". Art 1 defines "Wage" as "The basic wage, plus
+the cash allowances and benefits in kind that are decided for the Worker
+under the employment contract or this Decree by law", and "Basic Wage" as
+excluding "any other allowances or benefits in kind". The gratuity is the
+other way: Art 51(2) "calculated according to the basic wage" and Art
+51(5) "the last basic wage received". So the allowance uses the FULL last
+wage (basic plus cash allowances), not the gratuity's basic. The code
+passes `contractSalary` (basic plus recurring allowances); benefits in
+kind are not in that figure and are not added. The law gives no divisor
+(no "/30" in Art 43 or Art 1); 30 stays a stated, configurable assumption
+(company setting, 28 to 31).
+
+**Gratuity after dismissal under Art 44.** Art 44 (read in full, its ten
+cases and its lead-in): "The Employer may dismiss the Worker without
+warning, after conducting a written investigation with him, and the
+decision to dismiss shall be in writing and reasoned..." and Art 44(4) "If
+the Worker fails to perform his basic duties ... and continues to breach
+them despite conducting a written investigation ... and warning him twice
+of dismissal in case of repetition." Art 44 has no sentence about the
+gratuity. Art 51 (read in full, clauses 1 to 8) has no exception by reason
+for leaving. Art 39(1)(g): "Dismissal from service while preserving the
+Worker's right to end-of-service gratuity." Result: **no forfeiture clause
+appears; the gratuity is unchanged on every route**, and the demo states it
+as a note, not as a question. (A forfeiture rule may exist outside the
+texts read, for example in a Ministry circular; none was found.)
+
+**Does Art 51 have its own clause on deductions? Yes.** Art 51(7): "The
+Employer may deduct from the end-of-service gratuity any amounts that are
+due by law or by a judgment, in accordance with the conditions and
+procedures specified by the Executive Regulation of this Decree by law."
+ER Art 29 opens "Subject to the provisions of clause (7) of Article (51)
+of the Decree-Law:" and 29(1) "The employer may deduct from the worker's
+end of service pay any amount, due by virtue of the law or a court
+judgment, in accordance with the following conditions and procedures:"
+then lists (a) "amounts owed by the worker that are necessary for the
+repayment of loans or amounts paid in excess", (b) pension and insurance
+contribution repayments, (c) violation amounts "subject to the list of
+penalties ... approved by the Ministry", (d) court-judgment debts, (e)
+repair of damage. A warning allowance owed under Art 43(3) is an amount
+due by law, but it is not in the list (a) to (e). **The research does not
+settle** whether the opening words ("any amount, due by virtue of the law")
+or the list governs. The product therefore shows the allowance as its own
+line on the signed document, on by default and switchable by the company
+or removable by HR for one case with a reason, and says in the HR notes
+that it makes no claim that the deduction is lawful. ER Art 29(2): the
+violation and damage items lapse after three months "unless otherwise is
+agreed"; it does not mention the allowance.
+
+**Closure or insolvency.** Unchanged: no article found on notice pay;
+the document keeps "Needs HR decision" with no figure, and HR may add a
+notice line by hand, with days and a reason, audited.
