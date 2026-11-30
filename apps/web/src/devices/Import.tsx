@@ -1,6 +1,4 @@
 import {
-  ADAPTERS,
-  adapterById,
   dedupe,
   demoCsv,
   demoPunches,
@@ -18,6 +16,7 @@ import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { PageFoot, PageHead } from "../ui/templates";
 import { holders, keptKeys, mayAct } from "./model";
+import { feedAdapterById, feedAdapters } from "./push-feed";
 import { formatName, problemWord } from "./words";
 import s from "./devices.module.css";
 
@@ -48,7 +47,8 @@ export function ImportPunches() {
     setNote(null);
   };
   const check = (): void => {
-    const a = fmt === "auto" ? detectAdapter(text) : adapterById(fmt);
+    const a = fmt === "auto" ? detectAdapter(text)
+      : feedAdapterById(fmt, asOf);
     if (a === null) {
       setChecked(null);
       return setNote(t("devices.detectNone"));
@@ -74,7 +74,7 @@ export function ImportPunches() {
     toast.show(t("devices.imported", { n, dup }));
     navigate("devices", "match");
   };
-  const chosen = fmt === "auto" ? null : adapterById(fmt);
+  const chosen = fmt === "auto" ? null : feedAdapterById(fmt, asOf);
   return (
     <section className={`${s.page} ${s.frame}`} aria-labelledby="di-h">
       <PageHead id="di-h" title={t("devices.importTitle")}
@@ -88,7 +88,7 @@ export function ImportPunches() {
             <select className={s.input} value={fmt}
               onChange={(e) => { setFmt(e.target.value); setChecked(null); }}>
               <option value="auto">{t("devices.detect")}</option>
-              {ADAPTERS.map((a) => (
+              {feedAdapters(asOf).map((a) => (
                 <option key={a.id} value={a.id}>{a.name}</option>))}
             </select>
           </label>
