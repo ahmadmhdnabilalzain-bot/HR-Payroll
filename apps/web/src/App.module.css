@@ -3,6 +3,24 @@
   min-block-size: calc(100dvh - 82px);
 }
 
+/* The rail beside the page (concept D); under 760 px the rail is
+ * hidden and the page takes the whole width above the bottom bar. */
+.frame {
+  display: flex;
+  align-items: flex-start;
+}
+
+.content {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
+  .frame {
+    display: block;
+  }
+}
+
 /* A plain wrapper: it adds no box, so the bar and the page lay out as
  * before; it only carries `inert` while the opening plays over it. */
 .shell {

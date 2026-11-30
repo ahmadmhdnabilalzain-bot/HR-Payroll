@@ -78,6 +78,9 @@
 }
 
 .demo summary {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
   cursor: pointer;
   color: var(--color-text-muted);
 }
@@ -158,27 +161,31 @@
 }
 
 /* The persistent phone action: only on narrow screens. */
+/* Docked: a full-width strip on top of the bottom bar (one block with
+ * it), not a floating button, so it never sits over page content at
+ * rest; the page keeps room for it (.padded). */
 .phone {
   position: fixed;
-  inset-inline-end: var(--space-4);
-  inset-block-end: calc(76px + env(safe-area-inset-bottom));
-  z-index: 30;
+  inset-inline: 0;
+  inset-block-end: calc(65px + env(safe-area-inset-bottom));
+  z-index: 19;
   display: none;
+  background: var(--color-surface);
+  border-block-start: 1px solid var(--color-hairline);
 }
 
 .phoneBtn {
-  min-block-size: 52px;
-  padding-inline: var(--space-5, 20px);
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-inline: var(--space-4);
   background: var(--color-text);
   color: var(--color-bg);
   border: 0;
-  border-radius: 26px;
   font: inherit;
   font-weight: 600;
-  box-shadow: 0 2px 8px var(--color-divider-strong);
 }
 
-@media (max-width: 767px) {
+@media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
   .phone {
     display: block;
   }
@@ -302,8 +309,8 @@
 }
 
 /* Room under the page for the phone clock button. */
-@media (max-width: 767px) {
+@media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
   .padded {
-    padding-block-end: 80px;
+    padding-block-end: 132px;
   }
 }

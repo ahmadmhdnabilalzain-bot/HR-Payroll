@@ -1,0 +1,99 @@
+/* It scrolls away with the page: the templates' own sticky rows sit at
+ * the bar's edge (--bar-h) and must not collide with it. */
+.strip {
+  background: var(--color-bg);
+}
+
+.tunnel {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: var(--space-5);
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.tunnel a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--text-md);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tunnel a svg {
+  transform: scaleX(-1);
+}
+
+:global([dir="rtl"]) .tunnel a svg {
+  transform: none;
+}
+
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
+  .strip {
+    display: none;
+  }
+}
+
+.leave {
+  inline-size: min(420px, calc(100vw - 32px));
+  padding: var(--space-5);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-pop);
+}
+
+.leave::backdrop {
+  background: color-mix(in srgb, var(--color-scrim) 40%, transparent);
+}
+
+.leaveTitle {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+
+.leaveBody {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+}
+
+.leaveActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}
+
+.keep,
+.go {
+  min-block-size: 44px;
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-control);
+  font: inherit;
+  font-size: var(--text-md);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.keep {
+  border: 0;
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.go {
+  border: 1px solid var(--color-divider-strong);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.keep:focus-visible,
+.go:focus-visible {
+  outline: var(--focus-w, 2px) solid var(--color-focus);
+  outline-offset: var(--focus-gap, 2px);
+}

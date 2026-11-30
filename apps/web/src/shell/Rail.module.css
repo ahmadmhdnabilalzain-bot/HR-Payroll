@@ -1,0 +1,240 @@
+/*
+ * The left rail (concept D). Ink on paper: the current entry is an ink
+ * fill, counts are plain numerals, nothing is a card. Open 216 px,
+ * folded 64 px (icons only). Logical properties throughout, so the rail
+ * sits at the inline start and mirrors in Arabic. Hidden under 760 px
+ * (the bottom bar takes over).
+ */
+.rail {
+  position: sticky;
+  inset-block-start: var(--bar-h, 57px);
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  inline-size: 216px;
+  block-size: calc(100dvh - 89px);
+  max-block-size: calc(100dvh - var(--bar-h, 57px));
+  padding: var(--space-3) var(--space-2) var(--space-2);
+  border-inline-end: 1px solid var(--color-divider);
+  background: var(--color-bg);
+  overflow-x: hidden;
+  overflow-y: auto;
+  transition: inline-size var(--dur-base, 200ms)
+    var(--ease-out, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.rail[data-folded="true"] {
+  inline-size: 64px;
+}
+
+.nav {
+  flex: 1;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  block-size: 44px;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--dur-fast, 120ms), color var(--dur-fast, 120ms);
+}
+
+.link > svg {
+  flex: none;
+}
+
+.text {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  transition: opacity var(--dur-fast, 120ms);
+}
+
+.rail[data-folded="true"] .text,
+.rail[data-folded="true"] .count,
+.rail[data-folded="true"] .index {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+}
+
+.rail[data-folded="true"] .link {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    background: var(--color-surface-2);
+    color: var(--color-text);
+  }
+}
+
+.link[aria-current="page"] {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.link:focus-visible,
+.footBtn:focus-visible,
+.index:focus-visible {
+  outline: var(--focus-w, 2px) solid var(--color-focus);
+  outline-offset: var(--focus-gap, 2px);
+}
+
+.link[aria-current="page"]:focus-visible {
+  outline-color: var(--color-text);
+  outline-offset: 3px;
+}
+
+.count {
+  min-inline-size: 1.4em;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: var(--nums, "tnum" 1);
+  text-align: end;
+}
+
+.link[aria-current="page"] .count {
+  color: inherit;
+}
+
+/* The index button: shown on hover and focus, never takes a tab stop
+ * of its own (arrows reach it). */
+.index {
+  position: absolute;
+  inset-inline-end: 4px;
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast, 120ms);
+}
+
+.row:focus-within .index,
+.index:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  .row:hover .index {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .row:hover .count,
+  .row:focus-within .count {
+    opacity: 0;
+  }
+}
+
+@media (hover: none) {
+  .index {
+    display: none;
+  }
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-block-start: var(--space-2);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.footBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  block-size: 40px;
+  padding-inline: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-md);
+  cursor: pointer;
+}
+
+.rail[data-folded="true"] .footBtn {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+@media (hover: hover) {
+  .footBtn:hover {
+    background: var(--color-surface-2);
+    color: var(--color-text);
+  }
+}
+
+.fold {
+  display: inline-flex;
+  transition: transform var(--dur-base, 200ms)
+    var(--ease-out, cubic-bezier(0.2, 0, 0, 1));
+}
+
+/* Pointing away from the content; flips to point at it when folded,
+ * and mirrors in Arabic. */
+.fold[data-folded="true"] {
+  transform: scaleX(-1);
+}
+
+:global([dir="rtl"]) .fold {
+  transform: scaleX(-1);
+}
+
+:global([dir="rtl"]) .fold[data-folded="true"] {
+  transform: none;
+}
+
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
+  .rail {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .footBtn {
+    block-size: 44px;
+  }
+}

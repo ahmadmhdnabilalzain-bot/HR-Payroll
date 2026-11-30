@@ -1,0 +1,159 @@
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { hrefOf, type Route } from "../demo/route";
+import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
+import { openIndex } from "../nav/indexStore";
+import { useNavPrefs } from "../nav/navPrefs";
+import { railCount, railFor, railOf, railRoute, type RailEntry,
+  type RailId } from "../nav/rail";
+import { areasFor, wordOfRoute } from "../nav/registry";
+import { seatOf } from "../nav/seats";
+import type { SectionId } from "../nav/types";
+import { Icon } from "../ui/Icon";
+import { Glyph } from "./glyphs";
+import s from "./Rail.module.css";
+
+/**
+ * The short left rail (concept D, LEDGER 24cq): at most seven entries,
+ * live counts, icons only when folded (the fold is remembered per
+ * person), and an "All pages" index behind every entry. One tab stop:
+ * arrows move between entries (Home and End jump), the arrow toward the
+ * content reaches an entry's index button and back. Hidden under 760 px,
+ * where the bottom bar takes over (PhoneTabs).
+ */
+export function Rail(p: { route: Route }) {
+  const { t } = useLocale();
+  const { data, state } = useDemo();
+  const nav = useNavPrefs();
+  const seat = seatOf(state);
+  const c = { data, state };
+  const entries = railFor(seat);
+  const word = wordOfRoute(seat, p.route, c);
+  const here = railOf(entries, word, p.route);
+  const list = useRef<HTMLUListElement>(null);
+  const [stop, setStop] = useState<RailId | null>(null);
+  const tabStop = stop ?? here ?? entries[0]?.id ?? null;
+  const dir = typeof document === "undefined" ? "ltr"
+    : document.documentElement.dir;
+  const toward = dir === "rtl" ? "ArrowLeft" : "ArrowRight";
+  const away = dir === "rtl" ? "ArrowRight" : "ArrowLeft";
+
+  useEffect(() => {
+    const on = (e: globalThis.KeyboardEvent): void => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "\\") {
+        e.preventDefault();
+        nav.setFolded(!nav.folded);
+      }
+    };
+    addEventListener("keydown", on);
+    return () => removeEventListener("keydown", on);
+  }, [nav]);
+
+  const focusLink = (id: RailId): void => {
+    setStop(id);
+    list.current?.querySelector<HTMLElement>(`[data-rail="${id}"]`)?.focus();
+  };
+  const onKey = (e: KeyboardEvent<HTMLUListElement>): void => {
+    const el = e.target as HTMLElement;
+    const id = el.closest<HTMLElement>("[data-row]")?.dataset["row"] as
+      RailId | undefined;
+    if (id === undefined) return;
+    const at = entries.findIndex((x) => x.id === id);
+    const go = (i: number): void => {
+      e.preventDefault();
+      const next = entries[(i + entries.length) % entries.length];
+      if (next !== undefined) focusLink(next.id);
+    };
+    if (e.key === "ArrowDown") go(at + 1);
+    else if (e.key === "ArrowUp") go(at - 1);
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(entries.length - 1);
+    else if (e.key === toward && el.dataset["rail"] !== undefined &&
+      nav.folded === false) {
+      const b = el.closest("[data-row]")
+        ?.querySelector<HTMLElement>("[data-index]");
+      if (b !== null && b !== undefined) {
+        e.preventDefault();
+        b.focus();
+      }
+    } else if (e.key === away && el.dataset["index"] !== undefined) {
+      e.preventDefault();
+      focusLink(id);
+    }
+  };
+  const first = (w: SectionId | null): SectionId => w !== null &&
+    w !== "home" ? w : (entries.find((x) => x.id !== "home" &&
+      x.id !== "inbox" && areasFor(seat, x.section).length > 0)?.section ??
+      "people");
+  return (
+    <aside className={s.rail} data-folded={nav.folded} data-vt="rail">
+      <nav aria-label={t("shell.sections")} className={s.nav}>
+        <ul ref={list} className={s.list} onKeyDown={onKey}>
+          {entries.map((e) => (
+            <Row key={e.id} e={e} current={here === e.id}
+              tabbable={tabStop === e.id} folded={nav.folded}
+              count={railCount(e, seat, c)}
+              href={href(e, seat, c)} onStop={() => setStop(e.id)} />
+          ))}
+        </ul>
+      </nav>
+      <div className={s.foot}>
+        <button type="button" className={s.footBtn}
+          title={t("nav.allPages")} aria-haspopup="dialog"
+          onClick={() => openIndex(first(word))}>
+          <Glyph name="grid" />
+          <span className={s.text}>{t("nav.allPages")}</span>
+        </button>
+        <button type="button" className={s.footBtn} aria-expanded={!nav.folded}
+          title={nav.folded ? t("nav.unfoldRail") : t("nav.foldRail")}
+          onClick={() => nav.setFolded(!nav.folded)}>
+          <span className={s.fold} data-folded={nav.folded}>
+            <Glyph name="fold" />
+          </span>
+          <span className={s.text}>
+            {nav.folded ? t("nav.unfoldRail") : t("nav.foldRail")}
+          </span>
+        </button>
+      </div>
+    </aside>
+  );
+}
+
+function href(e: RailEntry, seat: ReturnType<typeof seatOf>,
+  c: Parameters<typeof railRoute>[2]): string {
+  const r = railRoute(e, seat, c);
+  return hrefOf(r.section, ...(r.rest ?? []));
+}
+
+function Row(p: { e: RailEntry; current: boolean; tabbable: boolean;
+  folded: boolean; count: number | null; href: string;
+  onStop(): void }) {
+  const { t } = useLocale();
+  const label = t(p.e.label);
+  return (
+    <li className={s.row} data-row={p.e.id}>
+      <a className={s.link} href={p.href} data-rail={p.e.id}
+        tabIndex={p.tabbable ? 0 : -1} title={p.folded ? label : undefined}
+        aria-current={p.current ? "page" : undefined}
+        onFocus={p.onStop}>
+        <Icon name={p.e.icon} size={20} />
+        <span className={s.text}>{label}</span>
+        {p.count !== null && (
+          <span className={s.count} aria-label={t("shell.countWaiting",
+            { count: p.count })}>
+            <span aria-hidden="true">{p.count}</span>
+          </span>
+        )}
+      </a>
+      {p.e.id !== "home" && p.e.id !== "inbox" && (
+        <button type="button" className={s.index} data-index=""
+          tabIndex={-1} aria-haspopup="dialog"
+          aria-label={t("nav.indexOf", { section: label })}
+          title={t("nav.indexOf", { section: label })}
+          onClick={() => openIndex(p.e.section)}>
+          <Glyph name="list" size={16} />
+        </button>
+      )}
+    </li>
+  );
+}

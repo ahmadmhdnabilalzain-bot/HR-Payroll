@@ -1,0 +1,33 @@
+.wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.panel {
+  position: absolute;
+  inset-block-start: calc(100% + 6px);
+  inset-inline-end: 0;
+  z-index: 30;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-pop);
+  transition: opacity var(--dur-fast, 120ms) var(--ease-out),
+    transform var(--dur-fast, 120ms) var(--ease-out);
+}
+
+@starting-style {
+  .panel {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.panel[data-leaving="true"] {
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+}
