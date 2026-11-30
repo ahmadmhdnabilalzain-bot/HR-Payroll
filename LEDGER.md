@@ -5927,3 +5927,23 @@ days, with several accounts).
   shader-skills, 3dviz-pro-max, open-3d-skills (plugins); marketplace
   mcp-for-blender added. The setup script is .claude-setup/claude-setup.sh
   (packs: core, coding, security, design, motion, 3d, media, tools...).
+
+### 24dj. Meeting scheduler and Meeting assistant: built (30 Nov 2026)
+Branch claude/build-meetings. Owner rulings 24dd and 24dc. BUILT (demo):
+- Module `meetings` (apps/web/src/meetings), in Operations. Routes
+  `#/meetings`, `#/meetings/new`, `#/meetings/new/with/<person>`,
+  `#/meetings/<id>`. Schedule with people search, availability from leave,
+  shifts, weekends, holidays and other meetings, a "find a time" helper,
+  duration, agenda, reminder, repeat, the client's own meeting link, and a
+  link to the one-to-one brief. Invites reach the bell and To-do and the
+  calendar feed; accept, decline or propose another time; the organiser
+  moves the meeting to a proposed time; .ics download.
+- Meeting assistant: rules, not AI, no outside call. Notes become a
+  summary, decisions, open points and proposed tasks (owner, due date) by
+  the written rules in rules.ts, shown in the "Rules used" drawer. The
+  organiser edits, accepts or skips each task; accepted ones become Tasks.
+  Minutes stay on the meeting and show on My week.
+- Today's meetings on employee and manager Home; meetings on the team
+  calendar; palette action; absence "Schedule a meeting" entry point.
+- Audit line for every action (`time.meeting-*`). Seeded meetings send no
+  bell and no To-do, so the headline counts do not move.
