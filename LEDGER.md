@@ -6241,3 +6241,19 @@ docs/verification/reports-builder-2026-11-30.md.
   scans, no-dead and blank walks, fail-open walks, the Render-like CSP check,
   golden text with figure proof, headline figures) runs once on the final tree
   before the deploy is even proposed to the owner.
+
+## 24dq. Built: intelligence ideas 24g to 24k (task 35, 30 Nov 2026)
+Branch claude/build-intel-ideas. Thirteen desk modules, each with an explain
+drawer, English and Arabic words, audit lines, seat rules and Hide amounts
+masking: midday-break evidence, residence tracker (declared travel),
+payroll cash-flow forecast, remittance split (port, demo adapter, moves no
+money), calendar focus and meeting cost (grade-band rates), office-space
+optimiser (declared attendance), sales quota balancer, hiring ROI and revenue
+per head, duplicate-work radar and building-systems ports (labelled demo
+adapters), corporate-tax disallowed-expense flags (rules read from the
+official Decree-Law text, unverified ones not built), policy against
+practice, IP-leak offboarding checklist. Skipped: market salary radar (the
+Pay benchmarks module already covers it from the client's own survey) and
+card auto-freeze (no card feature exists). Everything else excluded by the
+24j to 24l rulings stays excluded. No deployment (24dp). Details:
+docs/verification/intel-ideas-2026-11-30.md.

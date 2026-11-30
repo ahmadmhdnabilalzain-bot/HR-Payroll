@@ -25,7 +25,8 @@ test("hiroi: cost per head, a revenue figure, an estimate and its sums",
     const hires = page.getByRole("table",
       { name: "Payback estimate by open requisition" });
     await expect(hires).toContainText("Not computed: no revenue given");
-    await page.getByLabel("Department").selectOption("dept-corp");
+    await page.getByRole("combobox", { name: "Department" })
+      .selectOption("dept-corp");
     await page.getByLabel("Revenue over the last twelve months, in dirhams")
       .fill("6000000");
     await page.getByRole("button", { name: "Save the revenue figure" })

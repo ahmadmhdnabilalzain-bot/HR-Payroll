@@ -161,6 +161,7 @@ function Card(p: { x: Priced; ref0: string;
           { label: sp.label, cur: sp.currency })}</h3>
         <Pill>{how}</Pill>
       </div>
+      <div className={s.tableWrap}>
       <table className={s.table} aria-label={sp.label}>
         <tbody>
           {row(say("amount"), x.amount === null ? "-"
@@ -175,6 +176,7 @@ function Card(p: { x: Priced; ref0: string;
             </>)}
         </tbody>
       </table>
+      </div>
       {x.quote !== null && (
         <p className={s.meta}>{say("rate", { rate: rateText(
           x.quote.rateMicro), cur: sp.currency })}</p>)}

@@ -166,7 +166,8 @@ function StepRow(p: { y: Step; say: Say; day(iso: string): string;
         </span>
       </span>
       {done ? <Pill strong>{say("state.pill.done")}</Pill> : p.can && (
-        <button type="button" className={`${b.btn} ${b.quiet}`}
+        <button type="button"
+          className={`${b.btn} ${b.quiet} ${css.markBtn}`}
           onClick={p.onMark}>{y.kind === "logcheck" && y.system !== null
           ? say("btn.checked", { system: say(`sys.${y.system.id}`) })
           : say("btn.mark", { step: label })}</button>)}

@@ -121,7 +121,7 @@ describe("office space", () => {
     }
   });
   it("the file has team counts, never a person", () => {
-    const csv = csvOfSheets(sheetsFor(spaceDoc(pic(), "en")));
+    const csv = csvOfSheets(sheetsFor(spaceDoc(pic(), "en"), undefined));
     expect(csv).toContain("Desks needed by weekday");
     expect(csv).not.toMatch(/emp-0|Arjun|Jose/);
   });

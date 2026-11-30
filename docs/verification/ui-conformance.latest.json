@@ -5310,7 +5310,7 @@
    "numerals": [
     "\"AED 626,290.32\"",
     "\"AED 637,000.00\"",
-    "\"−AED 10,709.68\""
+    "\"\u2212AED 10,709.68\""
    ]
   },
   "threw": null
@@ -8178,7 +8178,7 @@
   },
   "detail": {
    "flat": [
-    "shadow on li \"Annual leave22 Sep – 26 Sep · 5 working \""
+    "shadow on li \"Annual leave22 Sep \u2013 26 Sep \u00b7 5 working \""
    ]
   },
   "threw": null
@@ -8390,6 +8390,305 @@
     "\"No one in your team is on probation.\""
    ]
   },
+  "threw": null
+ },
+ {
+  "key": "#/desk/building",
+  "hash": "#/desk/building",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-building",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/cashflow",
+  "hash": "#/desk/cashflow",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-cashflow",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/ct-flags",
+  "hash": "#/desk/ct-flags",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-ctflags",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/dup-work",
+  "hash": "#/desk/dup-work",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-dupwork",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/focus",
+  "hash": "#/desk/focus",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-focus",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/hiroi",
+  "hash": "#/desk/hiroi",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-hiroi",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/ip-leak",
+  "hash": "#/desk/ip-leak",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-ipleak",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/midday",
+  "hash": "#/desk/midday",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-midday",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/policy-gap",
+  "hash": "#/desk/policy-gap",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-policygap",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/quota",
+  "hash": "#/desk/quota",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-quota",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/remit",
+  "hash": "#/desk/remit",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-remit",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/residence",
+  "hash": "#/desk/residence",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-residence",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/desk/space",
+  "hash": "#/desk/space",
+  "seat": "hr",
+  "rank": 0,
+  "module": "desk-space",
+  "area": "Operations",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
   "threw": null
  }
 ]

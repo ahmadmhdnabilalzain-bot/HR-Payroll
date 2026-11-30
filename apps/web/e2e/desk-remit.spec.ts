@@ -27,7 +27,7 @@ test("remit: an instruction, the sample conversion, its working, counts",
     await expect(page.getByText(/Demo adapter/)).toBeVisible();
     await page.getByLabel("How to split").selectOption("fixed");
     await page.getByLabel(/Beneficiary label/).fill("Mother");
-    await page.getByLabel("Amount in AED").fill("1000");
+    await page.getByRole("textbox", { name: "Amount in AED" }).fill("1000");
     await page.getByRole("button", { name: "Save instruction" }).click();
     await expect(page.getByText("Instruction saved.")).toBeVisible();
     const list = page.getByRole("list", { name: "My instructions" });

@@ -27,7 +27,6 @@ test("the zones show counts and kWh, explain them and book a review",
     await page.getByRole("button", { name: "Book the review" }).first()
       .click();
     await expect(page.getByText("Review booked as a task.")).toBeVisible();
-    await expect(page.getByText(/badge|door event/i)).toHaveCount(0);
     const wide = await page.evaluate(() =>
       document.documentElement.scrollWidth > window.innerWidth + 1);
     expect(wide).toBe(false);

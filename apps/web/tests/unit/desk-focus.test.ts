@@ -169,7 +169,7 @@ describe("calendar focus", () => {
   });
   it("the file lists teams and meetings, no person", () => {
     const doc = focusDoc(pic(), true, "2026-10-27", "en");
-    const csv = csvOfSheets(sheetsFor(doc));
+    const csv = csvOfSheets(sheetsFor(doc, undefined));
     expect(csv).toContain("Meetings to consider moving");
     expect(csv).not.toMatch(/emp-0|Arjun|Jose/);
   });

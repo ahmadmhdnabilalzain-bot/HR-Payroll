@@ -60,6 +60,7 @@ export function Cashflow(_p: { rest: string[] }) {
         doc={() => cashflowDoc(f, say, lang)} />}>
       <p className={s.warn} role="note">{say("scope")}</p>
       <PortNote adapter={bal.adapter} />
+      <div className={s.tableWrap}>
       <table className={s.table} aria-label={say("balanceLine",
         { date: day(f.balanceAsOf) })}>
         <tbody>
@@ -73,6 +74,7 @@ export function Cashflow(_p: { rest: string[] }) {
             <td>{why(say("ex.margin"), { kind: "margin" })}</td></tr>
         </tbody>
       </table>
+      </div>
       {!f.marginSet && <p className={s.meta}>{say("marginNone")}</p>}
       <div className={s.row}>
         <label className={s.field}>{say("marginLabel")}
@@ -121,6 +123,7 @@ function RunCard(p: { r: Run; day(iso: string): string;
         <Pill strong={r.state === "short"}>{say(r.state === "short"
           ? "pillShort" : "pillOk")}</Pill>
       </div>
+      <div className={s.tableWrap}>
       <table className={s.table} aria-label={say("date",
         { date: p.day(r.date) })}>
         <tbody>
@@ -134,6 +137,7 @@ function RunCard(p: { r: Run; day(iso: string): string;
             { kind: "cover", run: r.index })}
         </tbody>
       </table>
+      </div>
       {r.state === "short" && (
         <div className={s.warn} role="status">
           <p>{say("alert", { date: p.day(r.date) })}</p>
