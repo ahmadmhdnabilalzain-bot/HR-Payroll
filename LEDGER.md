@@ -5424,3 +5424,79 @@ authored by Claude, not natively reviewed. No new "the bank" word.
   notice shortfall (days short of the notice period, 40 by default) is
   computed from records. HR can still remove the owed-allowance
   deduction for a case with a reason (24ck), but cannot type a day count.
+
+### 24cn. Notice days served are derived from the records (30 Nov)
+
+Built from the 24cm ruling. Not pushed, not deployed.
+
+**Built**
+- Engine `noticeServed` (`packages/engine/src/termination.ts`): counts
+  every calendar day after the notice start up to and including the last
+  working date (the same count as the ending on record) and returns days
+  served (capped at the period), shortfall (period less served) and a
+  count by kind of day. Pure; the day kinds come from the caller.
+- Web `exitdocs/served.ts` reads the notice start and last working date
+  from the ending on record (seeded, or accepted in this session) and
+  each day from the same sources the attendance flags read: the Time
+  `days` record, unpaid or unauthorised absence records (a day not
+  served), other absence records and booked leave requests (served),
+  clock events (worked), rest days and public holidays (served), and a
+  working day inside the attendance record with nothing logged (not
+  served). Days before the attendance record begins carry no absence, so
+  they count as served and the basis line says how many.
+- The issue form has no "days served" input and `RouteChoice`/`Resolved`
+  have no such field. The form shows, read-only: "Derived from the
+  attendance record: N of 40 notice days", the counts, and the days
+  short. No reducer action takes a count of days served (the issued
+  draft carries the derived figure, as a record of it). The panel
+  rebuilds an issued document from the records as they stand, so it shows
+  "out of date" if the records change.
+- No notice start on record: nothing is derived, no allowance is
+  worked out, and the document carries a "Needs HR decision" line
+  (`allowance-no-notice`) instead of assuming 40 served.
+- The company default (40), the per-contract override, the owed
+  allowance line, the deduction switch, per-case removal with a reason and
+  the closure/insolvency line HR adds (24ck) are unchanged.
+
+**The seeded leaver (emp-014, James Whitfield)**
+- On record: notice given 14 Sep 2026, last working date 15 Oct 2026,
+  31 days. Attendance rows exist only for 1 to 15 Oct (11 working days,
+  all present); September has no attendance rows, and no leave falls in
+  the window. Derived honestly that is 31 served of the 40 the company
+  default asks: 9 days short. The owed allowance is 9/30 of the last
+  wage, AED 12,870.00, and with the deduction on (the default) it is
+  taken from the settlement: 191,702.27 would have read 178,832.27.
+- The headline could only stay at 191,702.27 by changing the seed. Minimal
+  seed change, owner to confirm: the seeded resignation is dated 40 days
+  before the last day (5 Sep 2026, a Saturday) instead of 31 (14 Sep), in
+  `packages/demo-data/src/wp3.ts` (the ending and the leaver checklist's
+  first dates). The ending now shows 40 days of notice; derived, 40 of 40,
+  no allowance line. Settlement 191,702.27, run net 933,730.94, gross
+  938,680.94 are unchanged (tests). The 31-day case is kept as a test.
+- Not changed: the attendance seed (September stays empty; the pay-run
+  figures depend on its random draws).
+
+**Tests.** Engine `termination.test.ts` (derivation). Web
+`exitdocs-24cn.test.tsx`: no field or input to type the days; derived
+40 of 40 with its counts; absences and leave; shortfall and the
+allowance following the switch and a per-case removal; no ending on
+record; headline and the old 31-day figures. `exitdocs-24ck.test.ts`
+headline now goes through the derivation. `wp3.test.ts` ending 40 days.
+E2E `exit-sign` (resign shard) checks the read-only basis. Arabic
+strings added with parity, marked as authored by Claude, not natively
+reviewed.
+
+**Open questions for the owner**
+1. Is the 5 Sep notice start right for the seeded story, or should the
+   leaver have given 31 days and the document show the 9-day allowance?
+2. Does approved leave inside the notice count as served (it does
+   here)? Does a day count as served on a rest day (it does)?
+3. Calendar days or working days? The period (30 to 90) and the ending on
+   record count calendar days, so this does too.
+4. Days before the attendance record begins count as served because
+   nothing records an absence there. Should they instead wait for
+   attendance data?
+5. The per-document notice period field on the issue form stays (a
+   period is not days served); say if it should go.
+6. The issued draft still carries the derived count, and the reducer
+   cannot re-derive it (it cannot read the records).
