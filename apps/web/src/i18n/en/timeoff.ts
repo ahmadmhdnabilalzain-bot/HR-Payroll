@@ -103,4 +103,8 @@ export const timeoff = {
   errProof: "Add the file first: {proof}.",
   shortNotice: "Less than {days} days' notice: your manager may still " +
     "book it.",
+  acceptedClaim: "Claim accepted.",
+  declinedClaim: "Claim declined.",
+  acceptedRequest: "Request accepted.",
+  declinedRequest: "Request declined.",
 } satisfies EnNamespace;

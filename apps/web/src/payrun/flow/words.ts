@@ -29,6 +29,11 @@ export const EN = {
   "act.undoCheck": "Take back my check",
   "act.resend": "Send to Finance again",
   "act.issue": "Issue the {salaryFile}",
+  "issue.title": "Issue the {salaryFile}?",
+  "issue.text": "{people} people. Once issued, the file is not taken back. " +
+    "A change after that is a rectification. Total:",
+  "issue.go": "Issue now",
+  "issue.cancel": "Not yet",
   "act.issueAgain": "Try to issue a second file",
   "act.submit": "Record where it went",
   "act.result": "Record the result",
@@ -171,6 +176,11 @@ export const AR: Record<WordKey, string> = {
   "act.undoCheck": "تراجع عن مراجعتي",
   "act.resend": "أرسله إلى المالية مرة أخرى",
   "act.issue": "أصدر {salaryFile}",
+  "issue.title": "إصدار {salaryFile}؟",
+  "issue.text": "{people} أشخاص. بعد الإصدار لا يُسترجع الملف، وأي " +
+    "تغيير بعده يكون تصحيحًا. الإجمالي:",
+  "issue.go": "أصدر الآن",
+  "issue.cancel": "ليس بعد",
   "act.issueAgain": "حاول إصدار ملف ثانٍ",
   "act.submit": "سجّل وجهته",
   "act.result": "سجّل النتيجة",

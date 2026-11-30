@@ -4,6 +4,7 @@ import { useRunDetail } from "../../demo/useRunDetail";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
+import { Sheet } from "../../ui/templates";
 import {
   lifeOf,
   parseResultList,
@@ -50,6 +51,7 @@ export function LifeCard() {
   const issueWhy = whyNotIssue(f, { signedOff: v.signedOff, by: v.me,
     blockers: v.signs.slice(1).flatMap((x) => x === null ? [] : [x.by]),
     people: file.people, total: Number(file.total) });
+  const [ask, setAsk] = useState(false);
   const [via, setVia] = useState<Route>("portal");
   const [ref, setRef] = useState("");
   const [marks, setMarks] = useState<Marks>({});
@@ -101,14 +103,27 @@ export function LifeCard() {
         <div className={s.lifeForm}>
           <p>{say("life.noRecall")}</p>
           <button type="button" className={`${b.btn} ${b.primary}`}
-            disabled={issueWhy !== null} onClick={() => {
-              act({ type: "rf-issue", run: v.run, by: v.me,
-                on: api.stamp(), name: file.fileName, people: file.people,
-                total: Number(file.total), blockers:
-                  v.signs.slice(1).flatMap((x) => x === null ? []
-                    : [x.by]) });
-              toast.show(say("toast.issued"));
-            }}>{say("act.issue")}</button>
+            disabled={issueWhy !== null}
+            onClick={() => setAsk(true)}>{say("act.issue")}</button>
+          <Sheet open={ask} title={say("issue.title")}
+            onClose={() => setAsk(false)}>
+            <p>{say("issue.text", { people: file.people })}{" "}
+              <Money value={fils(BigInt(file.total))} /></p>
+            <div className={s.anywayActions}>
+              <button type="button" className={`${b.btn} ${b.primary}`}
+                onClick={() => {
+                  setAsk(false);
+                  act({ type: "rf-issue", run: v.run, by: v.me,
+                    on: api.stamp(), name: file.fileName,
+                    people: file.people, total: Number(file.total),
+                    blockers: v.signs.slice(1).flatMap((x) =>
+                      x === null ? [] : [x.by]) });
+                  toast.show(say("toast.issued"));
+                }}>{say("issue.go")}</button>
+              <button type="button" className={`${b.btn} ${b.secondary}`}
+                onClick={() => setAsk(false)}>{say("issue.cancel")}</button>
+            </div>
+          </Sheet>
           {issueWhy !== null && WHY[issueWhy] !== undefined && (
             <p role="status">{say(WHY[issueWhy]!)}</p>)}
         </div>

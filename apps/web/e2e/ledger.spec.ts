@@ -51,6 +51,7 @@ test("sign off, mark the file paid, see the journals and the match",
     await page.goto("/#/pay-run/pay");
     // The file's life comes first: issued, submitted, the result typed.
     await page.getByRole("button", { name: /^Issue the .*file$/ }).click();
+    await page.getByRole("button", { name: "Issue now" }).click();
     await page.getByLabel("Reference you were given").fill("PORTAL-1");
     await page.getByRole("button", { name: "Record where it went" })
       .click();

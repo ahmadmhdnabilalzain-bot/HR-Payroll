@@ -3,6 +3,7 @@ import { hrefOf } from "../demo/route";
 import { canSeePay } from "../demo/time-off";
 import type { ClaimRow, CrewRequest } from "../demo/data/time-types";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { dayText, type Tone } from "../people/words";
 import { Money } from "../ui/Money";
 import b from "../ui/button.module.css";
@@ -26,14 +27,17 @@ const NOTE = "The amount is what the payroll adds to gross pay for " +
 
 /** Accept, Decline and Undo for one item, with who and a plain result. */
 function useDecide(id: string, text: string) {
+  const { t } = useLocale();
   const { state, dispatch } = useDemo();
   const who = useWho();
   const toast = useToast();
   const made = state.timeDecided[id];
   const put = (verdict: "accept" | "decline") => (): void => {
     dispatch({ type: "time-decide", id, verdict, by: who.me });
-    toast.show(verdict === "accept" ? `${text} signed off.`
-      : `${text} declined.`, () => dispatch({ type: "time-undo", id }));
+    const claim = text === "The claim";
+    toast.show(t(`timeoff.${verdict === "accept" ? "accepted" : "declined"}`
+      + (claim ? "Claim" : "Request") as "timeoff.acceptedClaim"),
+    () => dispatch({ type: "time-undo", id }));
   };
   const undo = (): void => dispatch({ type: "time-undo", id });
   return { made, put, undo, who };

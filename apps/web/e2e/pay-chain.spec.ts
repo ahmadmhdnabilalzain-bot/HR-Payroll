@@ -70,6 +70,7 @@ test("prepare, check, sign off, issue, submit, result, close, then a bonus",
     await pickRole(page, /^HR/);
     await page.goto("/#/pay-run/pay");
     await page.getByRole("button", { name: /^Issue the .*file$/ }).click();
+    await page.getByRole("button", { name: "Issue now" }).click();
     await expect(page.getByText(/is issued and is not taken back/))
       .toBeVisible();
     // A second file is refused, naming the first.

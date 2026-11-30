@@ -23,6 +23,14 @@ import { LifeCard } from "../../src/payrun/flow/LifeCard";
 import { ApproveStep } from "../../src/payrun/ApproveStep";
 import { financeHolder } from "../../src/payrun/flow/view";
 import { ToastProvider } from "../../src/ui/Toast";
+
+const proto = HTMLDialogElement.prototype;
+proto.showModal ??= function (this: HTMLDialogElement) {
+  this.setAttribute("open", "");
+};
+proto.close ??= function (this: HTMLDialogElement) {
+  this.removeAttribute("open");
+};
 import { findMoney } from "../../src/ui/moneyScan";
 
 /**
@@ -223,6 +231,8 @@ describe("the chain setting and the file's life", () => {
     show(<LifeCard />, { ...HR, approve: true });
     fireEvent.click(await screen.findByRole("button",
       { name: "Issue the salary file" }, { timeout: 4000 }));
+    fireEvent.click(await screen.findByRole("button",
+      { name: "Issue now" }));
     expect(await screen.findByText(/is issued and is not taken back/))
       .toBeTruthy();
     fireEvent.change(screen.getByLabelText("Reference you were given"),
@@ -243,6 +253,8 @@ describe("the chain setting and the file's life", () => {
       const { container } = show(<LifeCard />, { ...HR, approve: true });
       fireEvent.click(await screen.findByRole("button",
         { name: "Issue the salary file" }, { timeout: 4000 }));
+      fireEvent.click(await screen.findByRole("button",
+        { name: "Issue now" }));
       await screen.findByText(/is issued and is not taken back/);
       expect(container.textContent).toContain("Not asked yet.");
       fireEvent.change(screen.getByLabelText("Where it went"),
@@ -270,6 +282,8 @@ describe("the chain setting and the file's life", () => {
     const { container } = show(<LifeCard />, { ...HR, approve: true });
     fireEvent.click(await screen.findByRole("button",
       { name: "Issue the salary file" }, { timeout: 4000 }));
+    fireEvent.click(await screen.findByRole("button",
+      { name: "Issue now" }));
     await screen.findByText(/is issued and is not taken back/);
     fireEvent.change(screen.getByLabelText("Reference you were given"),
       { target: { value: "REF-9" } });
