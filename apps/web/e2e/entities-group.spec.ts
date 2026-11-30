@@ -20,7 +20,7 @@ async function go(page: Page, hash: string): Promise<void> {
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 const switcher = (page: Page) => page.getByTestId("entity-switcher");
 
-async function pick(page: Page, name: string): Promise<void> {
+async function pick(page: Page, name: string | RegExp): Promise<void> {
   await switcher(page).getByRole("button", { name: /Change entity/ })
     .click();
   await page.getByRole("menuitemradio", { name }).click();

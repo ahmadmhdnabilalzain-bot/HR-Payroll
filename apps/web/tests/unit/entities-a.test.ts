@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { activeOf, choicesFor, switcherShown } from "../../src/entities/a-active";
+import { activeOf, choicesFor, switcherShown }
+  from "../../src/entities/a-active";
 import { groupRows, rowOf } from "../../src/entities/a-consol";
 import { draftOf, readDraft } from "../../src/entities/a-profile";
 import { groupViewAction } from "../../src/entities/a-palette";

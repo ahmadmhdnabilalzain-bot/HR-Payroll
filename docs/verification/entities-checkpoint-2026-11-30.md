@@ -57,3 +57,11 @@ Only agent A's two typecheck errors and one long line (item 1).
   marked as sample; no live feed. No statutory deductions modelled for group
   entities.
 - Moves out of the bank do not change the bank's closed October figures.
+
+## Update after the checkpoint
+Agent A finished after the commit above: Overview, Profile, SetupSwitch,
+EntitySwitcher (TopBar row), palette action (shell/actions/core.ts), its
+unit tests and e2e (6 of 6 pass). Item 1 of REMAINING is done. Its report
+says the full unit run still fails on leak-routes, reports-wp7, setup-home
+and tenant-inline: the leak-route lists need regenerating for the
+`#/entities` routes, and the Setup-home and reports tests need checking.

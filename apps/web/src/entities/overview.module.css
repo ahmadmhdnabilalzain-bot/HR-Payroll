@@ -64,12 +64,14 @@
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .paper {
   display: grid; gap: var(--space-1); padding: var(--space-4);
-  background: #fff; color: #15171a; border: 1px solid #cfd0cc;
+  background: var(--color-surface); color: var(--color-text);
+  border: 1px solid var(--color-divider-strong);
   font-size: var(--text-sm);
 }
-.paper hr { border: 0; border-block-start: 1px solid #cfd0cc;
+.paper hr {
+  border: 0; border-block-start: 1px solid var(--color-divider-strong);
   inline-size: 100%; margin: var(--space-2) 0; }
-.paper .note { color: #5b6068; }
+
 
 /* The top bar's switcher: a slim row under the bar. */
 .switcher { position: relative; display: flex; justify-content: flex-end;
@@ -88,7 +90,8 @@
 .switchName { font-weight: 600; overflow: hidden; text-overflow: ellipsis;
   white-space: nowrap; }
 .menu {
-  position: absolute; inset-block-start: 100%; inset-inline-end: var(--space-4);
+  position: absolute; inset-block-start: 100%;
+  inset-inline-end: var(--space-4);
   z-index: 30; display: grid; min-inline-size: 260px; max-inline-size: 92vw;
   padding: var(--space-1); background: var(--color-surface);
   border: 1px solid var(--color-divider-strong);

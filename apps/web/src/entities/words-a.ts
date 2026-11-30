@@ -49,8 +49,8 @@ export const EN_A: Record<string, string> = {
   // Explain drawer
   "a.x.lede": "How this is worked out",
   "a.x.dates": "Counted on {cut}; paid on {pay}, at that day's rate.",
-  "a.x.bank": "The bank's own figures come from its pay run, not worked " +
-    "out here: {n} people, gross pay below.",
+  "a.x.bank": "The main company's own figures come from its pay run, not " +
+    "worked out here: {n} people, gross pay below.",
   "a.x.people": "People and their pay", "a.x.person": "Person",
   "a.x.gross": "Monthly pay", "a.x.inBase": "In {ccy}",
   "a.x.paidIn": "Month cost in {ccy}",
@@ -67,7 +67,7 @@ export const EN_A: Record<string, string> = {
   "a.pf.baseFixed": "Fixed once a journal is posted.",
   "a.pf.wps": "WPS establishment number", "a.pf.bank": "Bank",
   "a.pf.centres": "Cost centres", "a.pf.centre": "Cost centre",
-  "a.pf.bankCentres": "The bank's people are counted in its own pay " +
+  "a.pf.bankCentres": "The main company's people are counted in its own pay " +
     "run, not by cost centre here.",
   "a.pf.calendar": "Pay calendar",
   "a.pf.calendarNote": "Days of the month, 1 to 28.",
@@ -84,8 +84,8 @@ export const EN_A: Record<string, string> = {
   "a.pf.readOnly": "Only HR and the General manager can change this " +
     "profile.",
   // Salary file card
-  "a.sf.title": "Salary file",
-  "a.sf.built": "The salary file is built for this entity's own " +
+  "a.sf.title": "Pay file",
+  "a.sf.built": "This entity's pay file is built for its own " +
     "establishment, number {est}.",
   "a.sf.month": "Month", "a.sf.people": "People in the file",
   "a.sf.total": "Total in the entity's currency",
