@@ -82,3 +82,19 @@ read-only reference clones; the film resumes on the message 'film go'.
 Contact details for the PDFs; native-app timing and design pass; real
 generative AI or rule-based assistants; MOHRE/PRO filing and salary
 cards stay out of scope; whether the Arabic is released after native review.
+
+
+## TOTAL HOLD (owner, 30 Nov about 17:50 Dubai)
+Everything is paused: all build sessions, the three release gate sessions
+(A leak scans, B no-dead and no-blank walks, C fail-open walks; their
+status notes are on branches claude/gate-fixes-a, -b, -c under
+docs/verification/gate-*-status-2026-11-30.md), the film, and the local e2e
+run (status in docs/verification/e2e-baseline-status-2026-11-30.md).
+Release candidate = claude/affectionate-carson-0qoxdu (app code frozen at
+the 576073a state; Blueprint CSP hash added in f86d543). Do not merge any
+build branch into it before the deploy.
+Resume at 19:18 Dubai: gates and my e2e first (deploy by 11 pm to 12 am),
+plus build pair 1; then pairs, two at a time. Gate B findings to fix
+first: employee bell dead list items; Decisions heading focus after
+#/home/decisions; session-reminder spec timing after the 10 minute idle
+change.
