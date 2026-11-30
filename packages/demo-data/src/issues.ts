@@ -76,6 +76,8 @@ function flagIssue(c: DemoCompany, s: DemoPayslip, f: PayslipFlag)
   : DemoIssue[] {
   // Deferrals are listed by deferred() with their amounts.
   if (f.code === "DEDUCTION_DEFERRED") return [];
+  // Sick days in probation are listed once, by probationSick().
+  if (f.code === "SICK_LEAVE_IN_PROBATION") return [];
   if (f.code !== "OVERTIME_DAILY_CAP_EXCEEDED") {
     return [issue({ code: f.code, source: "engine",
       employeeId: s.employeeId, subjectId: s.id, title: "Payroll check",
