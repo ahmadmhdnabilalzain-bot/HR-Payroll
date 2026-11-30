@@ -53,7 +53,14 @@ test("gratuity liability: report, working, posting after sign-off",
 
     // Sign the run off; the accrual journal posts once, in series GA.
     await asRole(page, /^HR manager/);
-    await go(page, "#/pay-run/approve");
+    await page.goto("/#/pay-run/fix");
+    for (let i = 0; i < 2; i++) {
+      await page.getByRole("button", { name: "Enter IBAN" }).first().click();
+      await page.getByRole("button", { name: "Fill from bank letter" })
+        .click();
+      await page.getByRole("button", { name: "Save and check" }).click();
+    }
+    await page.goto("/#/pay-run/approve");
     await page.getByRole("button", { name:
       /Demo: switch to Khalid Al Nuaimi/ }).click();
     await page.getByLabel(/I reviewed the changes/).check();
