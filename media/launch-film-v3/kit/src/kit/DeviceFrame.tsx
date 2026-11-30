@@ -10,6 +10,8 @@ export type DeviceFrameProps = {
   kind?: "browser" | "phone";
   /** image in /public (a real product capture). If omitted, children fill the screen. */
   src?: string;
+  /** height / width of the image file. Default per kind: browser 0.625 (the 2880x1800 capture), phone 4.1667 (the 1080x4500 capture). Pass it for any other capture or it will be stretched. */
+  srcAspect?: number;
   /** width of the whole device in px (height follows the aspect ratio) */
   width?: number;
   /** centre position in px of the parent */
@@ -33,6 +35,7 @@ const ASPECT = { browser: 1.6, phone: 9 / 19.5 };
 export const DeviceFrame: React.FC<DeviceFrameProps> = ({
   kind = "browser",
   src,
+  srcAspect,
   width = 1200,
   x = 960,
   y = 540,
@@ -52,7 +55,7 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({
   const radius = kind === "phone" ? 52 : 16;
 
   // image fit: cover width; image height from file aspect is unknown at build time, so fit-width + scroll range by `imgAspect`
-  const imgAspect = src?.includes("phone") ? 4500 / 1080 : 1800 / 2880; // h / w of the shipped captures
+  const imgAspect = srcAspect ?? (kind === "phone" ? 4500 / 1080 : 1800 / 2880); // h / w of the image file
   const imgH = screenW * imgAspect;
   const range = Math.max(0, imgH - screenH);
   const s = scroll ? lerp(scroll.from, scroll.to, prog(f, scroll.start, scroll.dur, scroll.ease ?? "inOut")) : 0;

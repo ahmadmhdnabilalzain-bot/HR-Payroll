@@ -10,7 +10,7 @@ Owner brief: understand the transitions, effects, motion graphics, quality and a
 | `CAMERA-AND-UI.md` | camera pushes (tracked), cursor and click animation, device frames, depth, colour, shot-length histograms |
 | `SOUND.md` | loudness, voice or no voice, cut-to-beat alignment against a null, silence and drop-outs, ducking proxy |
 | `COPY.md` | full on-screen text per film with timestamps, how each film writes, and the MubinFlow copy playbook |
-| `evidence/` | key native-fps strips and crops (small JPEGs) |
+| `evidence/` | key native-fps strips and crops (small JPEGs). They contain frames of the reference films, including faces and name plates; COPY.md redacts the names, the images do not. Study use only. |
 | `tools/` | the scripts and small result files behind every number (`cuts_final.py` is the reviewed boundary list) |
 
 ## Method in one paragraph

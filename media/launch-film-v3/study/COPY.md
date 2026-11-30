@@ -142,7 +142,7 @@ Rules that apply to every line, from the loaded writing skills (anti-ai-writing,
 | 45 to 55 s | **payoff** | 12 to 20 | the two audiences and what each gets; then the bold close in 1-second cards |
 | 55 to 60 s | **end** | 0 to 3 | wordmark, silence or fade, no button |
 
-## 2. Sentence patterns (descriptions in original phrasing; the examples were written for MubinFlow, not taken from any film)
+## 2. Sentence patterns (descriptions in original phrasing; the examples were written for MubinFlow, not taken from any film, and the product behaviour they mention (for example "in one tap", "the day a request is signed off") is an UNVERIFIED PLACEHOLDER: check each against the build before it goes on screen)
 
 Each pattern says what the line must do. Fill it from a MubinFlow fact; if there is no fact, drop the line.
 

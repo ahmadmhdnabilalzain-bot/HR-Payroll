@@ -36,10 +36,10 @@ Reading: Oracle and SAP are cut films (86 % and 95 % hard cuts) whose craft is c
 
 ### A3. Curved-edge mask wipe  `[H]`
 - **Where:** Oracle 13.33 s, `oracle_03` (B09): a white panel with a convex leading edge sweeps left to right carrying new text; particles of the old scene remain visible on the far side of the edge.
-- **Frames:** 11 (366 ms). Tracked edge x (fraction of width) for frames 396..: 0, 0, 0.01, 0.20, 0.38, 0.53, 0.64, 0.73, 0.80, 0.86, 0.91, 0.95, 0.99. First visible step is 0.19 W, then steps of 0.18, 0.15, 0.11, 0.09, 0.07, 0.06, 0.05, 0.04, 0.04 : each step is about **0.78 x the previous**.
+- **Frames:** the edge crosses 50 % of the width after 4 frames, 90 % after 9 and 99 % after 11 at 30 fps; the fitted ease length is 14 frames (466 ms). Tracked edge x (fraction of width) for frames 396..: 0, 0, 0.01, 0.20, 0.38, 0.53, 0.64, 0.73, 0.80, 0.86, 0.91, 0.95, 0.99. First visible step is 0.19 W, then steps of 0.18, 0.15, 0.11, 0.09, 0.07, 0.06, 0.05, 0.04, 0.04 : each step is about **0.78 x the previous**.
 - **Easing:** ease-out without overshoot. Best fit among the 12 candidates is `cubic-bezier(0.33, 1, 0.68, 1)` (outCubic), **RMSE 0.009**; `(0,0,0.2,1)` 0.020, outQuad 0.019, linear 0.052, expo-out `(0.16,1,0.3,1)` 0.097. So it is a cubic ease-out, not an expo-out. `[H]` on the family, `[M]` on the exact curve (15 samples).
 - **Shape:** the edge is a circular arc whose mid point leads its ends by about 12 to 14 % of frame width (read off strip). A trailing accent sliver stays on the far left of the new panel (brand colour).
-- **Kit:** `MaskWipe` (`dur` 11, `ease` outCubic, `bulgePct` 12, `direction` right / left / down / up, `rimColor`, `rimPx`). The vertical directions are the "wave rises from below" hand-over of A13; rendered and checked in the `MaskUpTest` composition.
+- **Kit:** `MaskWipe` (`dur` 17, `ease` outCubic, `bulgePct` 12, `direction` right / left / down / up, `rimColor`, `rimPx`). The vertical directions are the "wave rises from below" hand-over of A13; rendered and checked in the `MaskUpTest` composition.
 
 ### A4. Scale-through (lens or tile grows until it is the next scene)  `[H look, M numbers]`
 - **Where:** Oracle 29.43 s (magnifier lens, strip `oracle_06` B19); Odoo 45.32 (list to full-screen invoice), 103.0 (product tile to product page), 126.4 (dashboard cell to full chart).
@@ -66,9 +66,9 @@ Reading: Oracle and SAP are cut films (86 % and 95 % hard cuts) whose craft is c
 - **Kit:** `DropFlash` (`curve`, `stepMs` 41.7, `swapIdx`, `color`; defaults reproduce the measured curve, swap at the first frame, flash two frames later).
 
 ### A8. Dip to a held card  `[H]`
-- **Where:** Oracle 50.23 s, strip `oracle_12` (B36): footage darkens to the end card; logo arrives on the held card and holds 4.8 s.
+- **Where:** Oracle 50.23 s, strip `oracle_12` (B36): footage darkens to the end card; logo arrives on the held card and holds about 4.2 s after the ramp ends (4.8 s counted from the start of the dip).
 - **Frames:** mean luma 114 to 32 over 17 frames (567 ms). Steps per frame: -2, -1, -3, -2, -4, -3, -5, -3, -4, -4, -5, -5, -6, -5, -8, -9, -13, then a flat 32 for the hold. **Best fit is linear (RMSE 0.039; ease-in 0.083)**: a steady ramp whose last three steps are larger. A logo glyph forms over the last footage frames (49.9 s) before the full wordmark.
-- **Kit:** `Dip` (`dur` 18, `ease` linear, `color`, `hold`, `outFraction`; pass `ease="in"` for the stylised accelerating version).
+- **Kit:** `Dip` (`dur` 18, `ease` linear, `color`, `hold`, `outFraction`; pass `ease="in"` for the stylised accelerating version). Note: the defaults reach the dark card in about 10 frames; for the measured 17-frame ramp use `dur={24} outFraction={0.7}`.
 - Also seen: SAP end card fade to black over 10 f (68.6 s) and Odoo's fade to white-grey (62.04 s, 7 f).
 
 ### A9. Dissolve through a bright frame  `[M]`
@@ -79,7 +79,7 @@ Reading: Oracle and SAP are cut films (86 % and 95 % hard cuts) whose craft is c
 - **Where:** Odoo 14.20 (11 f, 440 ms), 40.64 (6 f), 117.08 (6 f), 134.12 (zoom-streak, 4 f). Strips `odoo_02`, `odoo_13`, `odoo_14`.
 - **Motion:** pure horizontal translation of the whole picture, both scenes in frame at once (A leaves as B arrives), strong streak blur on the peak frames, the incoming picture is sharp 2 to 3 frames before it stops.
 - **Easing family:** for B40 (8 f) the outgoing picture ramps up over about 2 frames and then moves at near-constant speed: best fit linear, RMSE 0.036, soft in-out 0.045, ease-out 0.19. **An earlier version of this file said "fast start, long tail"; the series does not support that.** B07's series is unusable (phase correlation across a changing picture; the optimiser returned corner points at its bounds). `[M]` for one whip, `[L]` for the others.
-- **Blur:** shutter about 0.7 to 1 frame; at peak the travel is 0.2 to 0.35 W per frame, i.e. streaks of 250 to 600 px.
+- **Blur:** the shutter length is not measured `[L]` (eyeballed from the streak length, about 0.7 to 1 frame). The tracked B40 series moves about 0.065 W per frame at its steady speed (about 125 px of 1920), so streaks of that order; the larger figures in an earlier draft were not supported.
 - **Kit:** `WhipPan` (`dur` 8, `ease` soft, `shutter` 0.8, `samples` 16, `direction`, `parallax` 1, `zoom` 0.02) built on `PushSlide` and `ShutterBlur`. The kit adds a per-sample blur (`smoothPx`) sized from the on-screen speed so 16 copies read as smear instead of stair-step ghosts.
 
 ### A11. Push-slide (B pushes A)  `[H]`
@@ -127,7 +127,7 @@ Reading: Oracle and SAP are cut films (86 % and 95 % hard cuts) whose craft is c
 |---|---|---|---|
 | A1 hard cut | `Sequence` pair | none | 1 f |
 | A2 occluder wipe | `OccluderWipe` | `dur`, `ease`, `direction`, `occluder`, `widthX`, `blurPx` | 12 f, inOut, 1.5 W, 12 px (Oracle 4.53 s) |
-| A3 curved-edge mask wipe (and A13 vertical) | `MaskWipe` | `dur`, `ease`, `direction` (4 ways), `bulgePct`, `rimColor` | 11 f, outCubic, 12 % (Oracle 13.33 s) |
+| A3 curved-edge mask wipe (and A13 vertical) | `MaskWipe` | `dur`, `ease`, `direction` (4 ways), `bulgePct`, `rimColor` | 17 f, outCubic, 12 % (Oracle 13.33 s; 17 f reproduces the measured mid-edge curve with RMSE 0.025, 11 f was twice as fast) |
 | A4 scale-through | `ScaleThrough` | `origin`, `r0`, `dur`, `ease`, `rimColor` | 10 f, linear (Oracle 29.43 s) |
 | A5 shared-element morph | `ShareElementMorph` | `rect`, `radiusPx`, `dur`, `ease` | 14 f, out (Odoo 103.0 s) |
 | A6 shape wipe | `ShapeWipe` | `origin`, `skewDeg`, `aspect`, `dur`, `ease` | 10 f, inOut, 45 degrees (SAP 2.25 s, slowed to read at 30 fps) |
@@ -166,4 +166,4 @@ Reading: Oracle and SAP are cut films (86 % and 95 % hard cuts) whose craft is c
 | Oracle underline head | 11 | **linear 0.028** | 0.028 | 0.173 | 0.109 | 0.143 |
 | Odoo B52 slide-in | 17 | (unreliable: 21 px jump in frame 2) | 0.150 | 0.119 | 0.151 | 0.180 |
 
-Reading: six of seven series are best described by **linear** or by a cubic ease-out; none by expo-out or ease-in. Premium feel here comes from short durations, hard ends and blur, not from exotic curves. The kit's `out` (expo-out) and `inOut` presets are kept as design choices for new entrances and are labelled as such.
+Caveats on what "linear" means here: the lens width clips at the frame edge (it describes only the visible part of the growth), the whip series is only the outgoing half of one whip, and the document slide-up may be a window of a longer scroll. Reading: six of seven series are best described by **linear** or by a cubic ease-out within the part that is visible; none by expo-out or ease-in. Premium feel here comes from short durations, hard ends and blur, not from exotic curves. The kit's `out` (expo-out) and `inOut` presets are kept as design choices for new entrances and are labelled as such.

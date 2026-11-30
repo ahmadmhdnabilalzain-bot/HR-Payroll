@@ -39,7 +39,7 @@ import {
  *  S0       0    TypeLine rise + bold word + underline draw         ShapeWipe     (56, 9 f)
  *  S1      56    DeviceFrame browser, cursor, click, CameraPush     WhipPan       (140, 8 f)
  *  S2     140    DeviceFrame phone scroll, TypeAppend               DropFlash     (215, 7 f)
- *  S3     215    PaperScreen, CountUp, DepthShadow, LowerThird      MaskWipe      (290, 11 f)
+ *  S3     215    PaperScreen, CountUp, DepthShadow, LowerThird      MaskWipe      (290, 17 f)
  *  S4     290    TypeSwap                                           OccluderWipe  (350, 12 f)
  *  S5     350    tile on paper screen                               ShareElementMorph (410, 14 f)
  *  S6     410    browser + CameraPush + DimCallout                  ScaleThrough  (480, 10 f)
@@ -165,7 +165,7 @@ const JOINS: Join[] = [
   { at: 56, dur: 10, render: (a, b) => <ShapeWipe a={a} b={b} dur={10} origin={[30, 70]} /> },
   { at: 140, dur: 8, render: (a, b) => <WhipPan a={a} b={b} dur={8} direction="left" /> },
   { at: 215, dur: 12, render: (a, b) => <DropFlash a={a} b={b} dur={12} /> },
-  { at: 290, dur: 11, render: (a, b) => <MaskWipe a={a} b={b} dur={11} direction="right" /> },
+  { at: 290, dur: 17, render: (a, b) => <MaskWipe a={a} b={b} dur={17} direction="right" /> },
   { at: 350, dur: 12, render: (a, b) => <OccluderWipe a={a} b={b} dur={12} /> },
   { at: 410, dur: 14, render: (a, b) => <ShareElementMorph a={a} b={b} dur={14} rect={TILE} /> },
   { at: 480, dur: 10, render: (a, b) => <ScaleThrough a={a} b={b} dur={10} origin={[58, 42]} /> },

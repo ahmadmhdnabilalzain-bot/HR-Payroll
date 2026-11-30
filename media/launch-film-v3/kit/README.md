@@ -5,7 +5,7 @@ Original components that reproduce the transitions and text motion catalogued in
 ```
 npm install                      # pinned versions
 npm run studio                   # preview
-npm run reel                     # 20 s reel -> out/kit-reel.mp4 (system Chrome, concurrency 1, muted)
+scripts/reel.sh [out.mp4]         # 20 s reel, chunked with retries (system Chrome, concurrency 1, muted); `npm run reel` is the plain single-pass render and can die when Chrome's GPU process restarts
 scripts/stills.sh 100 250        # full-resolution stills
 ```
 
@@ -14,7 +14,7 @@ scripts/stills.sh 100 250        # full-resolution stills
 - Every component is a pure function of a **kit frame**: `useKitFrame()` = Remotion frame + offsets from `<FrameShift>` and `<ShutterBlur>`. No CSS transitions, no clocks, no randomness. Zoom is in log space (`logLerp`).
 - **Transitions** mount inside `<Sequence from={cut} durationInFrames={dur}>`; local frame 0 is the first transition frame. Pass scene A wrapped in `<FrameShift by={n}>` so its clock continues; B starts at 0. B must be at rest at p = 1. See `src/KitReel.tsx`.
 - Durations are frames at 30 fps; `ms(milliseconds, fps)` converts.
-- Easing is an `EaseSpec`: `"linear" | "out" | "outSoft" | "in" | "inOut" | "whip"`, a `[x1,y1,x2,y2]` cubic-bezier, or a function.
+- Easing is an `EaseSpec`: `"linear" | "out" | "outCubic" | "outSoft" | "soft" | "in" | "inOut" | "whip"`, a `[x1,y1,x2,y2]` cubic-bezier, or a function.
 
 ## Components and props
 
@@ -27,13 +27,13 @@ scripts/stills.sh 100 250        # full-resolution stills
 | `TypeLine` | `text` (markup `*bold*`, `_underline_`, `\n`), `start`, `mode` rise / fade / append / mask / scale / type, `staggerMs` 80, `durMs`, `ease`, `sizePct` 10, `weight` 400, `boldWeight` 600, `tracking` [0,0], `color`, `accent`, `align`, `maxWidthPct` 72, `lineHeight` 1.28, `underline` {drawMs 330, delayMs 120, travel, color, thicknessEm}, `exit` {at, mode cut / fade / rise, durMs} |
 | `TypeAppend` | `TypeLine` with `mode="append"`, `align="left"` (Oracle sentence building) |
 | `TypeSwap` | `prefix`, `words[]`, `start`, `everyFrames` 18, `sizePct`, `punchFrames` 4 |
-| `DeviceFrame` | `kind` browser / phone, `src` (capture in /public), `width`, `x`, `y`, `scroll` {from,to,start,dur,ease}, `cursor` [{f,x,y}] (0..1 of screen), `clicks[]`, `arc` 0.1, `elevation` |
+| `DeviceFrame` | `kind` browser / phone, `src` (capture in /public), `srcAspect` (image height / width; defaults 0.625 browser, 4.1667 phone), `width`, `x`, `y`, `scroll` {from,to,start,dur,ease}, `cursor` [{f,x,y}] (0..1 of screen), `clicks[]`, `arc` 0.1, `elevation` |
 | `ClickRipple`, `Cursor` | `at`, `x`, `y`, `frames` 9, `spokes` 8 |
 | `PaperScreen`, `CountUp` | `variant` run / people / ledger; `to`, `start`, `dur` 14, `decimals` |
 | `ShutterBlur` | `samples` 8 (rounded up to a power of two; averaged as a binary tree of 50 % overlays to avoid 8-bit rounding darkening), `shutter` 0.5 (frames of exposure), `smoothPx`, `enabled` |
 | `PushSlide` | `a`, `b`, `dur` 12, `ease` out, `direction`, `parallax` 0.35, `shutter` 0.35, `samples` 8, `zoom` |
 | `WhipPan` | `PushSlide` with `dur` 8, `ease` soft, `shutter` 0.8, `samples` 16, `parallax` 1, `zoom` 0.02 |
-| `MaskWipe` | `a`, `b`, `dur` 11, `ease` outCubic, `direction` right / left / down / up, `bulgePct` 12, `rimColor`, `rimPx` |
+| `MaskWipe` | `a`, `b`, `dur` 17, `ease` outCubic, `direction` right / left / down / up, `bulgePct` 12, `rimColor`, `rimPx` |
 | `ShapeWipe` | `dur` 10, `ease` inOut, `origin` %, `skewDeg` 45, `aspect` 1.4, `rimColor` |
 | `OccluderWipe` | `dur` 12, `ease` inOut, `direction`, `occluder` (node), `widthX` 1.5, `blurPx` 12 |
 | `ScaleThrough` | `dur` 10, `ease` linear, `origin` %, `r0` px, `rimColor` |
@@ -52,7 +52,7 @@ scripts/stills.sh 100 250        # full-resolution stills
 - `ShutterBlur` renders the child tree `samples` times: use it on the one element that snaps, keep `samples * scene cost` in mind. The `smoothPx` blur sized from on-screen speed removes stair-step ghosting on fast whips; it switches itself off below 1.2 px.
 - Easing presets are labelled with the measured series they come from (`src/kit/time.tsx`, `../study/TRANSITIONS.md` section E). `out`, `inOut`, `outSoft`, `in` are design choices, not measurements.
 - **Not built:** a dedicated zoom-to-target (Odoo's fast zoom into a card); use `ShareElementMorph` or `ScaleThrough`.
-- Test compositions for code paths the reel does not show: `TypeModes` (all six `TypeLine` modes) and `MaskUpTest` (vertical `MaskWipe`); render with `scripts/still.sh TypeModes 70`.
+- Test compositions for code paths the reel does not show: `TypeModes` (all six `TypeLine` modes), `MaskUpTest` (vertical `MaskWipe`) and `GroundTest` (probes of the dark ground in plain, transformed, shadowed, `PushSlide` and `ShutterBlur` contexts, used to find the compositing darkening); render with `scripts/still.sh TypeModes 70`.
 - Fonts: `public/IBMPlexSans-{400,500,600}.ttf` (loaded with `@remotion/fonts` behind `delayRender`). Captures: `public/capture-home.png`, `public/capture-phone.png` (real product screens from the launch-film build).
 
 ## Reel QA (`/tmp/claude-0/media/v3/kit-reel.mp4`, 600 frames, 1920x1080, 30 fps, no audio stream)

@@ -88,8 +88,8 @@ export type MaskWipeProps = TransitionBase & {
   rimPx?: number;
 };
 
-/** Oracle curved-edge wipe: B appears behind a convex moving edge. Measured: 10-11 f at 30 fps; edge position fits outCubic (RMSE 0.009). Vertical directions give the Odoo "wave rises from below" hand-over. */
-export const MaskWipe: React.FC<MaskWipeProps> = ({ a, b, dur = 11, ease = "outCubic", direction = "right", bulgePct = 12, rimColor = C.accent, rimPx = 6 }) => {
+/** Oracle curved-edge wipe: B appears behind a convex moving edge. Measured: the edge crosses 50 % of the width after 4 frames, 90 % after 9 and 99 % after 11 (30 fps); fitted ease length 14 f (outCubic, RMSE 0.009). With the arc geometry the kit's mid-edge position matches that series best at dur 17 (RMSE 0.025; dur 11 was about twice as fast). Vertical directions give the Odoo "wave rises from below" hand-over. */
+export const MaskWipe: React.FC<MaskWipeProps> = ({ a, b, dur = 17, ease = "outCubic", direction = "right", bulgePct = 12, rimColor = C.accent, rimPx = 6 }) => {
   const f = useKitFrame();
   const { width: W, height: H } = useKitSize();
   const p = prog(f, 0, dur - 1, ease);
