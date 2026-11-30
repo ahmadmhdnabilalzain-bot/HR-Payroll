@@ -12,6 +12,19 @@ const EXIT = "#/pay-run/more/exit/emp-014";
 const LEAVER = "emp-014";
 const NAME = "James Whitfield";
 
+/** The story starts with the leaver's document signed (exitdocs/
+ * seed.ts). HR takes the signature back and withdraws it, so the walk
+ * below starts from nothing issued. Call on the Settlement document tab.
+ */
+async function clearSeeded(page: Page): Promise<void> {
+  const main = page.locator("main");
+  await expect(main).toContainText("SD-2026-0001");
+  await main.getByRole("button", { name: "Undo", exact: true }).click();
+  await expect(main).toContainText("Waiting for the signature");
+  await main.getByRole("button", { name: "Withdraw", exact: true }).click();
+  await expect(main).toContainText("Not issued yet");
+}
+
 async function asRole(page: Page, name: RegExp): Promise<void> {
   await page.locator("button[aria-haspopup=menu]").first().click();
   await page.getByRole("menuitemradio", { name }).click();
@@ -39,6 +52,7 @@ test("the leaver signs in the app; the cancellation step then opens",
     await asRole(page, /^HR/);
     await go(page, EXIT);
     await page.getByRole("tab", { name: "Settlement document" }).click();
+    await clearSeeded(page);
     // The default document is the settlement, unchanged by the settings.
     await expect(page.locator("main")).toContainText("191,702.27");
     // The days served are derived from the records (24cm, 24cn): shown
@@ -92,9 +106,9 @@ info) => {
   await page.goto("/");
   await asRole(page, /^HR/);
   await go(page, EXIT);
+  // The story's seeded document is already issued and signed.
   await page.getByRole("tab", { name: "Settlement document" }).click();
-  await page.getByRole("button", { name: "Issue the settlement document" })
-    .click();
+  await expect(page.locator("main")).toContainText("SD-2026-0001");
 
   await signInAs(page, "employee");
   await go(page, "#/exitdoc");

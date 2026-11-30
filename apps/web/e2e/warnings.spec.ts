@@ -9,6 +9,7 @@ import { readFileSync } from "node:fs";
  * records an unauthorised absence for the employee, books that case,
  * the employee writes a statement, HR signs off, the employee files a
  * grievance and HR answers it. The IT manager reads nothing about it.
+ * The seeded history (two cases) comes first, so these are WRN-2026-0003.
  * Run one worker, one browser:
  *   pnpm e2e:shard warnings
  */
@@ -61,7 +62,7 @@ test("warnings: rules, a suggestion, a case, the letter, the file",
     await expect(page.getByTestId("warn-letter-preview")).toContainText(
       "the next step is a written warning");
     await page.getByRole("button", { name: "Book the case" }).click();
-    await expect(page).toHaveURL(/#\/warnings\/warn-1$/);
+    await expect(page).toHaveURL(/#\/warnings\/warn-3$/);
     await expect(page.getByText("Booked").first()).toBeVisible();
 
     // Signing off waits for the statement; HR writes it down for them.
@@ -82,7 +83,7 @@ test("warnings: rules, a suggestion, a case, the letter, the file",
     const wait = page.waitForEvent("download");
     await page.getByRole("button", { name: "Download PDF" }).first().click();
     const file = await wait;
-    expect(file.suggestedFilename()).toBe("warning-WRN-2026-0001.pdf");
+    expect(file.suggestedFilename()).toBe("warning-WRN-2026-0003.pdf");
     const bytes = readFileSync(await file.path());
     expect(bytes.subarray(0, 5).toString("latin1")).toBe("%PDF-");
     expect(bytes.toString("latin1")).toContain("Disciplinary notice");
@@ -97,23 +98,23 @@ test("warnings: rules, a suggestion, a case, the letter, the file",
     await expect(page.getByText("1 on file").first()).toBeVisible();
     await page.getByText("1 on file").first().click();
     await expect(page.getByTestId("warn-person-list")).toContainText(
-      "WRN-2026-0001");
+      "WRN-2026-0003");
 
     // The audit trail holds the lines, with no name and no breach.
     await asRole(page, /^IT manager/);
     await go(page, "#/reports/audit");
-    await expect(page.getByText(/signed off WRN-2026-0001/).first())
+    await expect(page.getByText(/signed off WRN-2026-0003/).first())
       .toBeVisible();
     await expect(page.getByText("late arrival")).toHaveCount(0);
     await go(page, "#/warnings");
     await expect(page.getByText("This page is not open to your role."))
       .toBeVisible();
-    await go(page, "#/warnings/warn-1");
+    await go(page, "#/warnings/warn-3");
     await expect(page.getByText("This page is not open to your role."))
       .toBeVisible();
-    await expect(page.getByText("WRN-2026-0001")).toHaveCount(0);
-    await go(page, "#/item/warning/warn-1");
-    await expect(page.getByText("WRN-2026-0001")).toHaveCount(0);
+    await expect(page.getByText("WRN-2026-0003")).toHaveCount(0);
+    await go(page, "#/item/warning/warn-3");
+    await expect(page.getByText("WRN-2026-0003")).toHaveCount(0);
   });
 
 test("warnings: the employee's own case, statement, grievance, answer",
@@ -141,7 +142,7 @@ test("warnings: the employee's own case, statement, grievance, answer",
     await page.getByTestId("warn-suggestions").getByRole("link",
       { name: "Jose Reyes" }).click();
     await page.getByRole("button", { name: "Book the case" }).click();
-    await expect(page).toHaveURL(/#\/warnings\/warn-1$/);
+    await expect(page).toHaveURL(/#\/warnings\/warn-3$/);
 
     // The employee is told, reads the notice, writes a statement.
     await asRole(page, /^Employee/);
@@ -151,7 +152,7 @@ test("warnings: the employee's own case, statement, grievance, answer",
     await expect(page.getByRole("dialog", { name: "Notifications" }))
       .toContainText("A disciplinary notice was booked for you");
     await page.keyboard.press("Escape");
-    await go(page, "#/warnings/warn-1");
+    await go(page, "#/warnings/warn-3");
     await page.getByLabel("Your statement: what happened, in your words")
       .fill("My phone broke and I could not call.");
     await page.getByRole("button", { name: "Record the statement" })
@@ -163,14 +164,14 @@ test("warnings: the employee's own case, statement, grievance, answer",
 
     // HR signs it off. The employee files a grievance, HR answers.
     await asRole(page, /^HR manager/);
-    await go(page, "#/warnings/warn-1");
+    await go(page, "#/warnings/warn-3");
     await page.getByRole("button", { name: "Sign off and hold the letter" })
       .click();
     await asRole(page, /^Employee/);
     await go(page, "#/warnings/person/emp-017");
     await expect(page.getByTestId("warn-person-list")).toContainText(
       "Held in the file");
-    await go(page, "#/warnings/warn-1");
+    await go(page, "#/warnings/warn-3");
     await page.getByLabel("Your grievance against this letter")
       .fill("I rang the next morning.");
     await page.getByRole("button", { name: "File the grievance" }).click();
@@ -179,8 +180,8 @@ test("warnings: the employee's own case, statement, grievance, answer",
     await asRole(page, /^HR manager/);
     await go(page, "#/home/tasks");
     await expect(page.getByRole("link", { name:
-      /Answer the grievance on WRN-2026-0001/ }).first()).toBeVisible();
-    await go(page, "#/warnings/warn-1");
+      /Answer the grievance on WRN-2026-0003/ }).first()).toBeVisible();
+    await go(page, "#/warnings/warn-3");
     await page.getByLabel("Written answer to the grievance")
       .fill("Your call is on record; the letter stands.");
     await page.getByRole("button", { name: "Send the answer" }).click();
@@ -189,7 +190,7 @@ test("warnings: the employee's own case, statement, grievance, answer",
 
     // A line manager reads nothing about their team's letters.
     await asRole(page, /^Team manager/);
-    await go(page, "#/warnings/warn-1");
+    await go(page, "#/warnings/warn-3");
     await expect(page.getByText("This case is not here, or you may not " +
       "open it.")).toBeVisible();
   });

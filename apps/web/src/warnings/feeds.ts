@@ -8,6 +8,7 @@ import { itemHref } from "../item/href";
 import type { NoteRow, TaskRow } from "../kernel/define";
 import { createT } from "../i18n/t";
 import { mayAct, waitsForHr, waitsForPerson } from "./model";
+import { SEEDED_STATUS } from "./seed";
 import { sickT } from "./sickWords";
 import { allSuggestions } from "./suggest";
 import type { WarnCase } from "./state";
@@ -72,7 +73,10 @@ export function warnNotes(d: DemoData, s: DemoState): NoteRow[] {
   const me = personFor(d, s.role);
   const out: NoteRow[] = [];
   for (const k of s.warnCases) {
-    if (k.employeeId === me && k.status !== "declined") {
+    // A seeded case was told to the person before the demo began: it
+    // rings only once it changes in the session.
+    if (k.employeeId === me && k.status !== "declined" &&
+      SEEDED_STATUS[k.id] !== k.status) {
       const href = `#/warnings/${k.id}`;
       const seen = k.status === "booked" ? "booked"
         : k.status === "issued" ? "issued" : "revoked";

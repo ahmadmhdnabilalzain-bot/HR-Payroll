@@ -103,7 +103,9 @@ test("post a USD recharge as a pair, each half in its own currency",
     await groupOn(page);
     await go(page, "#/entities/recharges");
     await expect(h1(page)).toHaveText("Intercompany recharges");
-    await expect(page.getByText("No recharges posted yet.")).toBeVisible();
+    // The seeded history (entities/seed.ts) is listed before any post.
+    await expect(page.getByRole("list", { name: "Posted recharges" })
+      .getByRole("listitem")).toHaveCount(2);
     const form = page.getByRole("region", { name: "Post a recharge" });
     await form.getByLabel("Charging entity (owed the money)")
       .selectOption("e-digital");

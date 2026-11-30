@@ -3,7 +3,8 @@ import { expect, test, type Page } from "@playwright/test";
 /**
  * ER case for sick leave and misconduct (DL 33/2021 Art 31(4); ER
  * 1/2022 Art 20, as we read it), walked once in one browser. A fresh
- * demo has no case. HR raises one from the seeded sick absence of
+ * demo has no sick-leave case (only the seeded warnings). HR raises
+ * one from the seeded sick absence of
  * emp-009, records the checklist and the worker's statement, then
  * HR's own finding and the sign-off. Only then does the case show an
  * effect on pay. The IT manager reads nothing about it.
@@ -28,9 +29,10 @@ test("sick leave misconduct: raise, evidence, statement, finding, " +
   test.setTimeout(240000);
   await page.goto("/");
 
-  // The list offers the seeded sick absence; no case exists yet.
+  // The list offers the seeded sick absence; no sick case exists yet.
   await go(page, "#/warnings");
-  await expect(page.getByTestId("warn-cases")).toHaveCount(0);
+  await expect(page.getByTestId("warn-cases")).not.toContainText(
+    "Sick leave");
   await page.getByRole("link", { name: "Sick leave cases" }).click();
   const list = page.getByTestId("sick-list");
   await expect(list).toBeVisible();

@@ -56,6 +56,9 @@ describe("purchase port on", () => {
     purchase.install();
     expect(purchasePort().present).toBe(true);
     expect(purchasePort().search(noOrders, "")).toEqual([]);
+    // The demo story starts with three seeded orders (PO-0001 to 3).
+    expect(purchasePort().search(host, "").map((x) => x.label))
+      .toEqual(["PO-0001", "PO-0002", "PO-0003"]);
     expect(purchasePort().search(withOrder, "0002"))
       .toEqual([{ id: "po-2", label: "PO-0002" }]);
     expect(purchasePort().label(withOrder, "po-1")).toBe("PO-0001");

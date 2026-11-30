@@ -10,7 +10,8 @@ import { As, source } from "../helpers/show";
 /**
  * The pages, rendered: HR turns a rule on in the settings and the
  * version is kept; the IT role and a line manager are shut out; the
- * person reads an empty file. The longer walk is e2e/warnings.spec.ts.
+ * person reads their own file (the seeded caution). The longer walk
+ * is e2e/warnings.spec.ts.
  */
 afterEach(cleanup);
 
@@ -87,9 +88,12 @@ describe("who is shut out", () => {
       expect(await screen.findByText("This case is not here, or you may " +
         "not open it.")).toBeTruthy();
     });
-  it("the person reads their own empty file", async () => {
+  it("the person reads their own file: the seeded caution", async () => {
     page("employee", []);
-    expect(await screen.findByTestId("warn-person-none")).toBeTruthy();
+    const list = await screen.findByTestId("warn-person-list");
+    expect(list.textContent).toContain("WRN-2026-0002");
+    expect(list.textContent).not.toContain("WRN-2026-0001");
+    expect(screen.queryByTestId("warn-person-none")).toBeNull();
   });
   it("HR sees the rules-off line on a fresh list", async () => {
     page("hr", []);

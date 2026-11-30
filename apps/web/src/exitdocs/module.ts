@@ -5,8 +5,8 @@ import { meOf } from "../payrun/flow/view";
 import { exitDocAudit } from "./audit";
 import { ownDoc, waitingForMe } from "./access";
 import { exitDocTasks } from "./work";
+import { exitDocStart } from "./seed";
 import {
-  EXITDOC_INITIAL,
   type ExitDocAction,
   type ExitDocSlice,
   reduceExitDoc,
@@ -47,7 +47,7 @@ export default defineModule({
   id: "exitdocs",
   sections: ["exitdoc"],
   slices: () => [
-    slice<ExitDocAction>({ id: "exitdocs", initial: EXITDOC_INITIAL,
+    slice<ExitDocAction>({ id: "exitdocs", initial: exitDocStart(),
       types: TYPES, reduce: reduceExitDoc }),
   ],
   areas: () => [{ group: "exitdocs", areas: AREAS }],

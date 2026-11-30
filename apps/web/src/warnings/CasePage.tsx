@@ -9,7 +9,7 @@ import b from "../ui/button.module.css";
 import { PageFoot, PageHead, StatusPill, type StatusTone }
   from "../ui/templates";
 import { CaseActions } from "./CaseActions";
-import { ruleWord, rungWord } from "./letter";
+import { heldLetter, ruleWord, rungWord } from "./letter";
 import { imposeLeft, mayAct, STATUS_KEY, visibleCases } from "./model";
 import { warningPdf } from "./pdf";
 import { eventWord } from "./sickWords";
@@ -26,8 +26,9 @@ function LetterBlock(p: { k: WarnCase }) {
   const { lang, t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const [editing, setEditing] = useState(false);
-  const [en, setEn] = useState(p.k.letter.en);
-  const [ar, setAr] = useState(p.k.letter.ar);
+  const held = (l: "en" | "ar"): string => heldLetter(data, p.k, l);
+  const [en, setEn] = useState(() => held("en"));
+  const [ar, setAr] = useState(() => held("ar"));
   const may = p.k.status === "booked" && mayAct(data, state,
     p.k.employeeId);
   return (
@@ -64,15 +65,15 @@ function LetterBlock(p: { k: WarnCase }) {
       ) : (
         <>
           <pre className={s.letter} data-testid="warn-letter"
-            dir={lang === "ar" ? "rtl" : "ltr"}>{p.k.letter[lang]}</pre>
+            dir={lang === "ar" ? "rtl" : "ltr"}>{held(lang)}</pre>
           <p className={s.muted}>{p.k.edited ? t("warnings.letterEdited")
             : t("warnings.letterPrepared")}</p>
           <div className={s.row}>
             {may && <button type="button"
               className={`${b.btn} ${b.secondary}`}
               onClick={() => {
-                setEn(p.k.letter.en);
-                setAr(p.k.letter.ar);
+                setEn(held("en"));
+                setAr(held("ar"));
                 setEditing(true);
               }}>{t("warnings.editLetter")}</button>}
             {p.k.status !== "declined" && (

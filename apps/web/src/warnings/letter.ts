@@ -100,6 +100,20 @@ export function composeLetter(d: DemoData, i: LetterInput,
   return { en: en ?? "", ar: ar ?? "" };
 }
 
+/**
+ * The letter as held, in one language. A letter booked in the session
+ * is filled already; the demo's seeded history keeps the person's and
+ * the company's tokens (`{name}`, `{role}`, `{number}`, `{company}`) so
+ * the tenant's own words fill them, never a name written in the code.
+ */
+export function heldLetter(d: DemoData, k: { employeeId: string;
+  letter: Template }, lang: Lang): string {
+  const p = d.people.person(k.employeeId);
+  return fillTemplate(k.letter[lang], { name: p?.name[lang] ??
+    k.employeeId, role: p?.role[lang] ?? "", number: p?.number ?? "",
+  company: d.companyName[lang] });
+}
+
 /** The letter's lines for a document: blank lines are dropped. */
 export const letterLines = (text: string): string[] =>
   text.split("\n").map((x) => x.trimEnd()).filter((x) => x.trim() !== "");
