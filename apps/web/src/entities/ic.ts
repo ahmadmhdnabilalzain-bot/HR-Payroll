@@ -1,4 +1,4 @@
-import { GROUP_CHART } from "./data";
+import { GROUP_CHART, entityOf } from "./data";
 import { allRates, convertWithWorking, sum } from "./money";
 import { entityNow, rateDateOf } from "./pay";
 import type {
@@ -43,9 +43,13 @@ export function rechargeJournals(c: Ctx, r: RechargeInput, id: string)
         foreign }, { account: credit, debit: 0n, credit: w.base,
         note: r.memo, foreign }] };
   };
+  const named = (entityId: string): string =>
+    entityOf(entityId)?.name.en ?? entityId;
   return [
-    side(r.from, "1600", "4900", `charged to ${r.to}`, `${id}-${r.to}`),
-    side(r.to, "6900", "2600", `charged by ${r.from}`, `${id}-${r.from}`),
+    side(r.from, "1600", "4900", `charged to ${named(r.to)}`,
+      `${id}-${r.to}`),
+    side(r.to, "6900", "2600", `charged by ${named(r.from)}`,
+      `${id}-${r.from}`),
   ];
 }
 

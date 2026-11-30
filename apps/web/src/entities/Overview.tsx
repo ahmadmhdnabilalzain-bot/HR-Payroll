@@ -18,6 +18,7 @@ import { entityNow, payDate } from "./pay";
 import { ALL, type Ccy } from "./types";
 import { useWords, type Say } from "./words";
 import s from "./overview.module.css";
+import t from "../ui/templates/templates.module.css";
 
 /**
  * `#/entities`: the active entity's card, or, for "All entities" (GM,
@@ -33,7 +34,7 @@ export function Overview() {
   const g = groupRows(state.entities, mainFigures(data));
   if (!g.ok) {
     return (
-      <section className={s.page}>
+      <section className={t.page}>
         <PageHead title={say("a.ov.title")} />
         <p role="alert">{say("a.ov.noRate", { ccy: g.ccy, date: g.date })}</p>
         <a href={hrefOf("entities", "rates")}>{say("a.sw.rates")}</a>
@@ -42,7 +43,7 @@ export function Overview() {
   }
   const name = (id: string): string => entityOf(id)?.name.en ?? id;
   return (
-    <section className={s.page}>
+    <section className={t.page}>
       <PageHead title={say("a.ov.title")} />
       <p className={s.note}>{say("a.ov.month", { month: GROUP_MONTH })}</p>
       {active === ALL ? <AllTable c={g.c} open={setWhich} />

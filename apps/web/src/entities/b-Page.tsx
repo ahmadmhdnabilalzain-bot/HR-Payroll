@@ -3,11 +3,12 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { PageHead } from "../ui/templates";
 import { ENTITIES } from "./data";
 import s from "./fx.module.css";
+import t from "../ui/templates/templates.module.css";
 
 /** The page frame of the rates, pay and ledger screens. */
 export function Page(p: { title: string; children: ReactNode }) {
   return (
-    <div className={s.wrap}>
+    <div className={t.page}>
       <PageHead title={p.title} />
       {p.children}
     </div>
