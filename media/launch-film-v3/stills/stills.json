@@ -1,0 +1,253 @@
+[
+ {
+  "name": "01-open.png",
+  "frame": 95,
+  "scene": "open",
+  "from": 0,
+  "dur": 744,
+  "nn": "01"
+ },
+ {
+  "name": "02-reveal.png",
+  "frame": 898,
+  "scene": "reveal",
+  "from": 744,
+  "dur": 256,
+  "nn": "02"
+ },
+ {
+  "name": "02-reveal-transition.png",
+  "frame": 740,
+  "scene": "reveal",
+  "from": 744,
+  "dur": 256,
+  "nn": "02",
+  "tr": true
+ },
+ {
+  "name": "03-people.png",
+  "frame": 1179,
+  "scene": "people",
+  "from": 1000,
+  "dur": 299,
+  "nn": "03"
+ },
+ {
+  "name": "03-people-transition.png",
+  "frame": 996,
+  "scene": "people",
+  "from": 1000,
+  "dur": 299,
+  "nn": "03",
+  "tr": true
+ },
+ {
+  "name": "04-documents.png",
+  "frame": 1428,
+  "scene": "documents",
+  "from": 1299,
+  "dur": 215,
+  "nn": "04"
+ },
+ {
+  "name": "04-documents-transition.png",
+  "frame": 1295,
+  "scene": "documents",
+  "from": 1299,
+  "dur": 215,
+  "nn": "04",
+  "tr": true
+ },
+ {
+  "name": "05-leave.png",
+  "frame": 1599,
+  "scene": "leave",
+  "from": 1514,
+  "dur": 142,
+  "nn": "05"
+ },
+ {
+  "name": "05-leave-transition.png",
+  "frame": 1510,
+  "scene": "leave",
+  "from": 1514,
+  "dur": 142,
+  "nn": "05",
+  "tr": true
+ },
+ {
+  "name": "06-attendance.png",
+  "frame": 1797,
+  "scene": "attendance",
+  "from": 1656,
+  "dur": 235,
+  "nn": "06"
+ },
+ {
+  "name": "06-attendance-transition.png",
+  "frame": 1652,
+  "scene": "attendance",
+  "from": 1656,
+  "dur": 235,
+  "nn": "06",
+  "tr": true
+ },
+ {
+  "name": "07-payroll.png",
+  "frame": 2052,
+  "scene": "payroll",
+  "from": 1891,
+  "dur": 269,
+  "nn": "07"
+ },
+ {
+  "name": "07-payroll-transition.png",
+  "frame": 1887,
+  "scene": "payroll",
+  "from": 1891,
+  "dur": 269,
+  "nn": "07",
+  "tr": true
+ },
+ {
+  "name": "08-explain.png",
+  "frame": 2366,
+  "scene": "explain",
+  "from": 2160,
+  "dur": 343,
+  "nn": "08"
+ },
+ {
+  "name": "09-wps.png",
+  "frame": 2688,
+  "scene": "wps",
+  "from": 2503,
+  "dur": 309,
+  "nn": "09"
+ },
+ {
+  "name": "09-wps-transition.png",
+  "frame": 2499,
+  "scene": "wps",
+  "from": 2503,
+  "dur": 309,
+  "nn": "09",
+  "tr": true
+ },
+ {
+  "name": "10-signoff.png",
+  "frame": 2999,
+  "scene": "signoff",
+  "from": 2812,
+  "dur": 311,
+  "nn": "10"
+ },
+ {
+  "name": "10-signoff-transition.png",
+  "frame": 2808,
+  "scene": "signoff",
+  "from": 2812,
+  "dur": 311,
+  "nn": "10",
+  "tr": true
+ },
+ {
+  "name": "11-ledger.png",
+  "frame": 3257,
+  "scene": "ledger",
+  "from": 3123,
+  "dur": 223,
+  "nn": "11"
+ },
+ {
+  "name": "12-expenses.png",
+  "frame": 3490,
+  "scene": "expenses",
+  "from": 3346,
+  "dur": 240,
+  "nn": "12"
+ },
+ {
+  "name": "13-hiring.png",
+  "frame": 3698,
+  "scene": "hiring",
+  "from": 3586,
+  "dur": 186,
+  "nn": "13"
+ },
+ {
+  "name": "14-ops.png",
+  "frame": 3914,
+  "scene": "ops",
+  "from": 3772,
+  "dur": 237,
+  "nn": "14"
+ },
+ {
+  "name": "14-ops-transition.png",
+  "frame": 3768,
+  "scene": "ops",
+  "from": 3772,
+  "dur": 237,
+  "nn": "14",
+  "tr": true
+ },
+ {
+  "name": "15-reports.png",
+  "frame": 4103,
+  "scene": "reports",
+  "from": 4009,
+  "dur": 156,
+  "nn": "15"
+ },
+ {
+  "name": "16-hide.png",
+  "frame": 4272,
+  "scene": "hide",
+  "from": 4165,
+  "dur": 179,
+  "nn": "16"
+ },
+ {
+  "name": "17-uae.png",
+  "frame": 4575,
+  "scene": "uae",
+  "from": 4344,
+  "dur": 385,
+  "nn": "17"
+ },
+ {
+  "name": "17-uae-transition.png",
+  "frame": 4340,
+  "scene": "uae",
+  "from": 4344,
+  "dur": 385,
+  "nn": "17",
+  "tr": true
+ },
+ {
+  "name": "18-arabic.png",
+  "frame": 4983,
+  "scene": "arabic",
+  "from": 4729,
+  "dur": 424,
+  "nn": "18"
+ },
+ {
+  "name": "19-close.png",
+  "frame": 5401,
+  "scene": "close",
+  "from": 5153,
+  "dur": 413,
+  "nn": "19"
+ },
+ {
+  "name": "19-close-transition.png",
+  "frame": 5149,
+  "scene": "close",
+  "from": 5153,
+  "dur": 413,
+  "nn": "19",
+  "tr": true
+ }
+]

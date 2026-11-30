@@ -1,0 +1,6 @@
+out/
+*.mp4
+*.wav
+*.mov
+kit/public/cap/
+kit/node_modules/

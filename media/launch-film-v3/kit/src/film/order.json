@@ -1,0 +1,21 @@
+[
+  { "id": "open", "rep": 95 },
+  { "id": "reveal", "big": true },
+  { "id": "people", "big": true },
+  { "id": "documents", "big": true },
+  { "id": "leave", "big": true },
+  { "id": "attendance", "big": true },
+  { "id": "payroll", "big": true },
+  { "id": "explain" },
+  { "id": "wps", "big": true },
+  { "id": "signoff", "big": true },
+  { "id": "ledger" },
+  { "id": "expenses" },
+  { "id": "hiring" },
+  { "id": "ops", "big": true },
+  { "id": "reports" },
+  { "id": "hide" },
+  { "id": "uae", "big": true },
+  { "id": "arabic" },
+  { "id": "close", "big": true }
+]
