@@ -206,6 +206,10 @@ export function PayablePanel(p: { c: CaseView }) {
     for (const a of hand.actions) dispatch(a);
     toast.show(say("pay.sent"));
   };
+  const again = (): void => {
+    dispatch({ type: "pro-unhandoff", caseId: c.case.id });
+    toast.show(say("pay.again"));
+  };
   const word = sayPay(lang);
   const day = (iso: string): string => dayText(iso, lang);
   const paid = mo.payment;
@@ -241,8 +245,18 @@ export function PayablePanel(p: { c: CaseView }) {
                 {say("pay.batch", { ref: pay.batch.ref })}</a>)]]} />
           <p className={s.meta}>{say(`pay.acct.${pay.account}` as WordKey)}
           </p>
-          {pay.state !== "paid" && <p className={s.line}>
-            {say("pay.notPaid")}</p>}
+          {pay.state === "declined" && (
+            <>
+              <p className={s.line}>{say("pay.billNo")}</p>
+              <span className={s.row}>
+                <button type="button" className={`${b.btn} ${b.secondary}`}
+                  onClick={again}>{say("pay.resend")}</button>
+              </span>
+            </>
+          )}
+          {pay.state !== "paid" && pay.state !== "declined" && (
+            <p className={s.line}>{say("pay.notPaid")}</p>
+          )}
           {pay.state === "paid" && (
             <p className={s.line}>
               <Explainable explanation={paidExplanation(

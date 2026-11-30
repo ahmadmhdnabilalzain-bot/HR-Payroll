@@ -322,3 +322,35 @@ describe("the bell for HR and Finance", () => {
       .ar!.title).toMatch(/[؀-ۿ]/);
   });
 });
+
+describe("a declined bill and a declined acceptance", () => {
+  it("lets the declined bill be taken off and sent again", () => {
+    let s = accepted();
+    for (const a of handoffOf(d, s, view(s))!.actions) s = run(s, a);
+    const id = s.proHandoffs["pc-1"]!.billId;
+    expect(run(s, { type: "pro-unhandoff", caseId: "pc-1" })).toBe(s);
+    s = run(s, { type: "pay-bill-decide", id, verdict: "decline",
+      by: gm, reason: "Wrong account" } as Action);
+    expect(s.payables.bills.find((b) => b.id === id)!.state)
+      .toBe("declined");
+    s = run(s, { type: "pro-unhandoff", caseId: "pc-1" });
+    expect(s.proHandoffs["pc-1"]).toBeUndefined();
+    expect(handoffOf(d, s, view(s))).not.toBeNull();
+  });
+
+  it("lets the PRO quote again after Finance declines", () => {
+    let s = run(start, { type: "pro-share", draft: draft(start) });
+    s = run(s, quoteOf("quotation", 15000n, 10, "pc-1"));
+    s = run(s, hrSign(s.proQuotes[0]!.id));
+    s = run(s, { type: "pro-fin-decide", decision: { quoteId: "pq-2",
+      outcome: "declined", by: gm, role: "gm", on: asOf,
+      reason: "Too high" } });
+    const m = moneyOf(s, "pc-1");
+    expect(m.declinedByFinance).toBe(true);
+    expect(m.financeReason).toBe("Too high");
+    expect(closeGaps(s, "pc-1")).toContain("finance");
+    const before = s.proQuotes.length;
+    s = run(s, quoteOf("quotation", 12000n, 8, "pc-1", "q2.pdf"));
+    expect(s.proQuotes).toHaveLength(before + 1);
+  });
+});

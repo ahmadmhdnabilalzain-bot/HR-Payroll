@@ -106,6 +106,9 @@ export function proAudit(a: ProAction, s: DemoState, d: DemoData,
       "cheque" ? "paid-cheque" : "paid-transfer", (c) =>
       `${who} recorded ${c.ref} as paid by ${a.payment.method === "cheque"
         ? "cheque, with a copy attached" : "bank transfer"}.`, "pay");
+    case "pro-unhandoff": return on(a.caseId, "handoff-reset",
+      (c) => `${who} took the declined bill off ${c.ref} to send it ` +
+        "again.", "pay");
     case "pro-unpay": return on(a.caseId, "payment-undone",
       (c) => `${who} took back the payment record on ${c.ref}.`,
       "pay");

@@ -50,9 +50,9 @@ export function InvoicePortal(p: { c: CaseView; token: string }) {
   const part = (k: ProFeeKind): Fils =>
     parsed[data.pro.feeKinds.indexOf(k)] ?? fils(0n);
   const send = (): void => {
-    if (bad) return setError("Enter each fee in AED, for example 450.00.");
+    if (bad) return setError(say("p.err.fee"));
     if (total <= 0n || what.trim() === "") return setError(say("p.inv.err"));
-    if (file === null) return setError("Attach a file or use the sample.");
+    if (file === null) return setError(say("p.err.file"));
     setError("");
     dispatch({ type: "pro-quote", quote: { caseId: c.case.id,
       kind: "invoice", days: null, total, description: what.trim(),
@@ -73,7 +73,7 @@ export function InvoicePortal(p: { c: CaseView; token: string }) {
       <div className={s.block}>
         <span className={s.meta}>{c.case.ref} · {c.case.pro.name}</span>
         <h1>{say("p.inv.title")}</h1>
-        <p className={s.line}>This link opens only this case.</p>
+        <p className={s.line}>{say("p.onlyCase")}</p>
         <a className={`${b.btn} ${b.secondary}`}
           href={portalHash(p.token)}>{say("p.inv.back")}</a>
       </div>
@@ -133,7 +133,9 @@ export function InvoicePortal(p: { c: CaseView; token: string }) {
         <section className={s.section} aria-label={say("p.inv.title")}>
           <h2>{say("p.inv.title")}</h2>
           {!m.invoiceReady ? <p className={s.meta}>{say("p.inv.locked")}
-          </p> : (
+          </p> : invoices.some((q) => q.decision === null) ? (
+            <p className={s.meta} role="status">{say("p.inv.waiting")}</p>
+          ) : (
             <div className={s.stack}>
               <p className={s.meta}>{say("p.inv.intro")}</p>
               <div className={s.fees}>
@@ -148,7 +150,7 @@ export function InvoicePortal(p: { c: CaseView; token: string }) {
                 ))}
               </div>
               <p className={s.line}>{say("p.inv.total")}{" "}
-                {bad ? "not valid yet" : <Money value={total} />}</p>
+                {bad ? say("p.notValid") : <Money value={total} />}</p>
               <div className={s.field}>
                 <label htmlFor="i-what">{say("p.inv.cover")}</label>
                 <textarea id="i-what" value={what}

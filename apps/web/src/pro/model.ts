@@ -437,7 +437,10 @@ export function proNotes(d: DemoData, s: DemoState): InboxNote[] {
       level: "info", title, body, read: false,
       source: { kind: "pro", id: c.id }, target: `people/papers/pro/${c.id}` };
     out.push({ ...base, unread: !s.notesRead.includes(base.id),
-      href: caseHref(c.id), via: null, ar });
+      href: !hr && s.role !== "gm" ? hrefOf("payables", "bills",
+        ...(s.proHandoffs[c.id] === undefined ? []
+          : [s.proHandoffs[c.id]?.billId ?? ""]))
+        : caseHref(c.id), via: null, ar });
   };
   const of = (id: string): ProCase | undefined =>
     s.proCases.find((c) => c.id === id);

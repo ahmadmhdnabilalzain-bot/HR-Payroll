@@ -194,6 +194,7 @@ export type ProAction =
   | { type: "pro-fin-decide"; decision: ProDecision }
   | { type: "pro-fin-undecide"; quoteId: string }
   | { type: "pro-handoff"; handoff: Omit<ProHandoff, "n"> }
+  | { type: "pro-unhandoff"; caseId: string }
   | { type: "pro-pay"; payment: Omit<ProPayment, "n"> }
   | { type: "pro-unpay"; caseId: string }
   | { type: "pro-set"; pro: ProCompany | "none" | null };
@@ -334,7 +335,8 @@ export function reducePro<S extends ProSlice & PayablesSlice>(s: S,
       // A quotation carries its promised days; the invoice comes on the
       // second link, once the work is done, after both acceptances.
       const kindOk = q.kind === "quotation"
-        ? paid === undefined && (q.days === null || daysOk(q.days))
+        ? (paid === undefined || s.proFinance[paid.id]?.outcome ===
+          "declined") && (q.days === null || daysOk(q.days))
         : q.days === null && invoiceReady(s, q.caseId);
       return !open(s, q.caseId) || pending || q.total <= 0n || !kindOk ||
         q.fileName.trim() === "" ? s
@@ -400,6 +402,9 @@ export function reducePro<S extends ProSlice & PayablesSlice>(s: S,
       const caseId = caseOfQuote(s, a.quoteId);
       return caseId === undefined || !open(s, caseId) ||
         s.proFinance[a.quoteId] === undefined ||
+        acceptedQuote(s, caseId)?.id !== a.quoteId ||
+        s.proQuotes.some((x) => x.caseId === caseId && x.kind ===
+          "quotation" && s.proDecisions[x.id] === undefined) ||
         s.proHandoffs[caseId] !== undefined ? s
         : { ...s, proFinance: without(s.proFinance, a.quoteId) };
     }
@@ -413,6 +418,17 @@ export function reducePro<S extends ProSlice & PayablesSlice>(s: S,
         h.billId === "" || h.supplierId === "" ? s
         : { ...s, nextPro: next, proHandoffs: { ...s.proHandoffs,
           [h.caseId]: { ...h, n: s.nextPro } } };
+    }
+    case "pro-unhandoff": {
+      // A bill payables declined is taken off the case so it can be sent
+      // again; a paid or still live bill stays.
+      const h = s.proHandoffs[a.caseId];
+      const bill = h === undefined ? undefined
+        : billOf(world(s.payables), h.billId);
+      return h === undefined || !open(s, a.caseId) ||
+        s.proPayments[a.caseId] !== undefined ||
+        (bill !== undefined && bill.state !== "declined") ? s
+        : { ...s, proHandoffs: without(s.proHandoffs, a.caseId) };
     }
     case "pro-pay": {
       const p = a.payment;

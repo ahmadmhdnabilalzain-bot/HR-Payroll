@@ -106,7 +106,7 @@ function Case(p: { c: CaseView; token: string }) {
       <div className={s.block}>
         <span className={s.meta}>{c.case.ref} · {c.case.pro.name}</span>
         <h1>{pkg.requestType}: {pkg.holder}</h1>
-        <p className={s.line}>This link opens only this case.</p>
+        <p className={s.line}>{say("p.onlyCase")}</p>
         <Steps c={c} />
       </div>
       <section className={s.section} aria-label="Case package">
@@ -222,7 +222,13 @@ function Case(p: { c: CaseView; token: string }) {
             href={portalHash(invoiceToken(p.token))}>
             {say("p.invoiceLink")}</a>
           : <p className={s.meta}>{say("p.inv.locked")}</p>)}
-        {open && !asking && m.accepted === null && <QuoteForm c={c} />}
+        {m.declinedByFinance && (
+          <p className={s.line} role="status">{say("p.finNo", {
+            why: m.financeReason === "" ? say("p.finNoWhy")
+              : m.financeReason })}</p>
+        )}
+        {open && !asking && (m.accepted === null || m.declinedByFinance) &&
+          <QuoteForm c={c} />}
         {open && asking && <p className={s.meta}>{TheEmployer()} is looking at
           your last document. You can attach another once it answers.
         </p>}

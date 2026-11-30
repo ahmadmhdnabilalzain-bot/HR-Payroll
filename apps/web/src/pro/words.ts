@@ -64,7 +64,22 @@ export const EN = {
   "pay.send": "Send to supplier payables",
   "pay.sendNote": "Makes the PRO firm a supplier, if it is not one, and " +
     "enters the quotation as a bill on {ref}. Nothing is paid from here.",
-  "pay.sent": "Sent to supplier payables.",
+  "pay.sent": "Bill made in supplier payables. Its state shows below.",
+  "p.err.fee": "Enter each fee as an amount, for example 450.00.",
+  "p.err.file": "Attach a file or use the sample.",
+  "p.err.addFee": "Add at least one fee.",
+  "p.err.describe": "Describe the fees.",
+  "p.onlyCase": "This link opens only this case.",
+  "p.notValid": "check the amounts",
+  "pay.again": "The declined bill was taken off. Send it again.",
+  "pay.billNo": "Payables declined this bill. Send it again or ask " +
+    "Finance why.",
+  "pay.resend": "Take off and send again",
+  "p.finNo": "Finance could not accept this quotation: {why}. You can " +
+    "send a new one.",
+  "p.finNoWhy": "no reason was given",
+  "p.inv.waiting": "Your last invoice is with HR to check. You can send " +
+    "another once it has an answer.",
   "pay.cantSend": "Your seat cannot work in supplier payables.",
   "pay.bill": "Bill {ref}", "pay.openBill": "Open the bill",
   "pay.supplier": "Supplier", "pay.openSupplier": "Open the supplier",
@@ -225,7 +240,22 @@ export const AR: Record<WordKey, string> = {
   "pay.send": "أرسل إلى مدفوعات الموردين",
   "pay.sendNote": "يُنشئ شركة مندوب المعاملات موردًا إن لم تكن، ويُدخل " +
     "عرض السعر فاتورة على {ref}. لا يُدفع شيء من هنا.",
-  "pay.sent": "أُرسل إلى مدفوعات الموردين.",
+  "pay.sent": "أُنشئت الفاتورة في مدفوعات الموردين. تظهر حالتها أدناه.",
+  "p.err.fee": "أدخل كل رسم كمبلغ، مثل 450.00.",
+  "p.err.file": "أرفق ملفاً أو استخدم النموذج.",
+  "p.err.addFee": "أضف رسماً واحداً على الأقل.",
+  "p.err.describe": "صف الرسوم.",
+  "p.onlyCase": "يفتح هذا الرابط هذه القضية فقط.",
+  "p.notValid": "راجع المبالغ",
+  "pay.again": "أُزيلت الفاتورة المرفوضة. أرسلها من جديد.",
+  "pay.billNo": "رفضت مدفوعات الموردين هذه الفاتورة. أرسلها من جديد أو " +
+    "اسأل المالية عن السبب.",
+  "pay.resend": "إزالة وإعادة الإرسال",
+  "p.finNo": "لم تستطع المالية قبول عرض السعر هذا: {why}. يمكنك إرسال " +
+    "عرض جديد.",
+  "p.finNoWhy": "لم يُذكر سبب",
+  "p.inv.waiting": "فاتورتك الأخيرة لدى الموارد البشرية للمراجعة. يمكنك " +
+    "إرسال أخرى بعد الرد عليها.",
   "pay.cantSend": "مقعدك لا يعمل في مدفوعات الموردين.",
   "pay.bill": "الفاتورة {ref}", "pay.openBill": "افتح الفاتورة",
   "pay.supplier": "المورّد", "pay.openSupplier": "افتح المورّد",

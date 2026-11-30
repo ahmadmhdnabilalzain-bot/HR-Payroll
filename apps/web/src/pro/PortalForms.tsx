@@ -100,10 +100,10 @@ export function QuoteForm(p: { c: CaseView }) {
   const dayN = /^\d+$/.test(days.trim()) ? Number(days.trim()) : 0;
   const send = (): void => {
     if (bad) return setError("Enter each fee in AED, for example 450.00.");
-    if (total <= 0n) return setError("Add at least one fee.");
-    if (what.trim() === "") return setError("Describe the fees.");
+    if (total <= 0n) return setError(say("p.err.addFee"));
+    if (what.trim() === "") return setError(say("p.err.describe"));
     if (dayN < 1 || dayN > 365) return setError(say("p.daysErr"));
-    if (file === null) return setError("Attach a file or use the sample.");
+    if (file === null) return setError(say("p.err.file"));
     setError("");
     const part = (k: ProFeeKind): Fils => {
       const i = data.pro.feeKinds.indexOf(k);

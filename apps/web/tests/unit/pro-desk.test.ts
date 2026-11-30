@@ -177,8 +177,9 @@ describe("the case state machine", () => {
     expect(run(s, { type: "pro-say", msg: { caseId: id, from: "pro",
       who: "x", text: "   ", on: asOf } })).toBe(s);
     expect(run(s, { type: "pro-quote", quote: { caseId: id,
-      kind: "invoice", fees: { government: fils(0n), service: fils(0n),
-        typing: fils(0n) }, total: fils(0n), description: "x",
+      kind: "invoice", days: null, fees: { government: fils(0n),
+        service: fils(0n), typing: fils(0n) }, total: fils(0n),
+      description: "x",
       validUntil: asOf, fileName: "a.pdf", fileSize: "1 kB", who: "x",
       on: asOf } })).toBe(s);
   });

@@ -27,7 +27,7 @@ export default defineModule({
         "pro-unanswer": true, "pro-undecide": true,
         "pro-unmove": true, "pro-unshare": true, "pro-fin-decide": true,
         "pro-fin-undecide": true, "pro-handoff": true, "pro-pay": true,
-        "pro-unpay": true,
+        "pro-unpay": true, "pro-unhandoff": true,
       },
       reduce: reducePro }),
   ],
@@ -40,6 +40,7 @@ export default defineModule({
       "pro-undecide": true, "pro-unmove": true, "pro-unshare": true,
       "pro-fin-decide": true, "pro-fin-undecide": true,
       "pro-handoff": true, "pro-pay": true, "pro-unpay": true,
+      "pro-unhandoff": true,
     }, (a, c) =>
       proAudit(a, c.s, c.d, c.make, c.who)),
   ],

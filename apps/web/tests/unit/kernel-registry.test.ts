@@ -136,7 +136,8 @@ const ADDED = {
     "warn-settings",
     // The settlement settings and a person's contract notice (24cl).
     "exit-policy-set", "exit-notice-set", "pro-fin-decide",
-    "pro-fin-undecide", "pro-handoff", "pro-pay", "pro-unpay"],
+    "pro-fin-undecide", "pro-handoff", "pro-pay", "pro-unpay",
+    "pro-unhandoff"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],

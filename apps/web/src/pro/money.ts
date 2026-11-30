@@ -71,6 +71,8 @@ export interface MoneyView {
   hr: { by: string; on: string } | null;
   finance: ProFinance | null;
   declinedByFinance: boolean;
+  /** Why Finance declined (said to the PRO), or "". */
+  financeReason: string;
   days: number | null;
   /** The date the PRO promised the work for, once Finance accepted. */
   promisedBy: string | null;
@@ -205,7 +207,9 @@ export function moneyOf(s: DemoState, caseId: string): MoneyView {
                 : !invoiceDecided ? "check-invoice" : "close";
   return { accepted, hr: hrD === undefined || hrD.outcome !== "signed-off"
     ? null : { by: hrD.by, on: hrD.on }, finance,
-  declinedByFinance: fin?.outcome === "declined", days, promisedBy, handoff,
+  declinedByFinance: fin?.outcome === "declined",
+  financeReason: fin?.outcome === "declined" ? fin.reason : "", days,
+  promisedBy, handoff,
   payable, payment, bank, bankOn: line?.date ?? null, invoice,
   invoiceReady: invoiceReady(s, caseId), match, renewed, gaps, stage };
 }
