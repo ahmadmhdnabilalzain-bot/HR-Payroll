@@ -39,6 +39,7 @@ export * from "./payroll/preview";
 export * from "./payroll/elements";
 export * from "./payroll/contrib-proration";
 export * from "./rules/contrib-proration-pack";
+export * from "./payroll/attendance-pay";
 export * from "./employment/calendar";
 export * from "./employment/types";
 export * from "./employment/probation";

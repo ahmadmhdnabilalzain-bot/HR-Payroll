@@ -96,11 +96,13 @@ const ADDED = {
     "me.loan-ask", "loanask.list",
     // Bulk settlements, resettlement, salary history, SWIFT (24da).
     "pay.bulk-settle", "pay.resettle", "pay.salary-history",
-    "pay.bank-records"],
+    "pay.bank-records",
+    // Attendance in pay and back from long leave (payroll depth D).
+    "setup.attendance-pay", "time.duty-resumption"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
     "warnings", "exitdoc", "payelements", "gratacc", "loanask", "bulkexit",
-    "payhist"],
+    "payhist", "attpay", "resume"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -157,7 +159,9 @@ const ADDED = {
     // codes (24da rows 26, 27 and 37).
     "bx-book", "bx-unbook", "bx-pay", "bx-pay-undo", "bx-run",
     "bx-run-sign", "bx-run-decline", "bx-run-paid", "bx-run-undo",
-    "ph-store", "ph-unstore", "ph-swift"],
+    "ph-store", "ph-unstore", "ph-swift",
+    // Attendance in pay and back from long leave (payroll depth D).
+    "attpay-policy", "resume-confirm", "resume-undo", "resume-policy"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -169,8 +173,10 @@ const ADDED = {
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
-    "payElements", "gratAcc", "loanAsk", "bulkExit", "payHist"],
-  slices: 20,
+    "payElements", "gratAcc", "loanAsk", "bulkExit", "payHist",
+    // Payroll depth D.
+    "attPay", "resumes", "resumePolicy"],
+  slices: 23,
 };
 
 /**

@@ -22,6 +22,9 @@ export const payfx: ArOf<typeof en> = {
   nextNotPaid: "غير مدفوع في دورة {month}: غادر قبلها. يُسوّى مع " +
     "التسوية النهائية.",
   nextSlipTitle: "الدورة القادمة حتى الآن",
+  thisTitle: "يبقى في رواتب {month} بحسب يوم الإقفال",
+  thisLede: "أُدخل في يوم الإقفال أو قبله ورواتب {month} لم تُغلق " +
+    "بعد. تُحسب رواتب {month} من جديد مع هذه البنود قبل إغلاقها.",
   nextSlipNet: "صافي الراتب في {month}",
   nextSlipOpen: "افتح دورة الرواتب",
   journalTitle: "المقرّر لدورة {month}",
