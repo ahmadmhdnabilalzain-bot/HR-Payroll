@@ -16,6 +16,12 @@
   padding: var(--space-6) var(--space-4) var(--space-8);
 }
 
+.outsideName {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 600;
+}
+
 .outsideMain {
   display: grid;
   gap: var(--space-4);

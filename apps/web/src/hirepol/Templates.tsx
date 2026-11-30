@@ -30,7 +30,7 @@ function Row(p: { o: HirePolApi; e: LibEntry }) {
   return (
     <li>
       <details>
-        <summary>{e.title}{e.edited ? ` (${say("tpl.edited")})` : ""}
+        <summary className={h.tplHead}>{e.title}{e.edited ? ` (${say("tpl.edited")})` : ""}
           {e.kind === "custom" ? ` (${say("tpl.yours")})` : ""}</summary>
         <div className={h.stack}>
           <label className={h.field}><span>{say("tpl.text")}</span>

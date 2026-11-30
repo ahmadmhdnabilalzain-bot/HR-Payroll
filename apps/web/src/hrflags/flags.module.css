@@ -83,6 +83,13 @@
   max-inline-size: 460px;
 }
 
+/* The page frame (the shell does not pad this page). */
+.frame {
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: 40px var(--page-pad) var(--space-8);
+}
+
 .choice {
   display: grid;
   gap: 2px;

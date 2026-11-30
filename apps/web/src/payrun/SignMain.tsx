@@ -34,22 +34,18 @@ export function SignFigures() {
       <p className={s.figure}><Money value={h.sifTotalFils} size="hero" /></p>
       <dl className={s.lines}>
         <div className={s.line}>
-          <div>
-            <dt>{t("payrun.signNet", { count: h.headcount })}</dt>
-            <dd className={s.note}>
-              <ChangeNote now={d.totals.net} prev={d.prev.net}
-                month={d.prevMonth} />
-            </dd>
-          </div>
+          <dt>{t("payrun.signNet", { count: h.headcount })}</dt>
+          <dd className={s.note}>
+            <ChangeNote now={d.totals.net} prev={d.prev.net}
+              month={d.prevMonth} />
+          </dd>
           <dd className={s.amount}><Money value={h.netTotalFils} /></dd>
         </div>
         <div className={s.line}>
-          <div>
-            <dt>{t("payrun.signHeld")}</dt>
-            <dd className={s.note}>
-              {t("payrun.signHeldNote", { count: held })}
-            </dd>
-          </div>
+          <dt>{t("payrun.signHeld")}</dt>
+          <dd className={s.note}>
+            {t("payrun.signHeldNote", { count: held })}
+          </dd>
           <dd className={s.amount}>
             <Money value={fils(-h.heldNetFils)} signed />
           </dd>

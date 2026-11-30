@@ -13,7 +13,7 @@ export function AskField(p: { className?: string }) {
   const { t } = useLocale();
   return (
     <button type="button" className={`${s.field} ${p.className ?? ""}`}
-      data-ask="" aria-label={t("nav.cmdAsk")}
+      data-ask=""
       onClick={() => openCommand("ask")}>
       <Glyph name="ask" size={18} />
       <span className={s.text}>{t("nav.cmdAskHint")}</span>

@@ -3,6 +3,7 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { DownloadPdf } from "../pdf";
 import b from "../ui/button.module.css";
+import { amountsHidden } from "../ui/mask";
 import { Money } from "../ui/Money";
 import { PageFoot, PageHead } from "../ui/templates";
 import { exportTable } from "./exportSeam";
@@ -34,7 +35,7 @@ export function ItReport() {
   const avg = (n: number | null): string => n === null ? "none yet"
     : `${n.toFixed(1)} days`;
   return (
-    <div className={s.page}>
+    <div className={`${s.page} ${s.frame}`}>
       <PageHead title="IT requests report"
         back={{ label: "IT requests", href: hrefOf("it") }}
         lede={"By type and status, how long delivery takes against its " +
@@ -44,7 +45,8 @@ export function ItReport() {
       <div className={s.actions}>
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={() => exportTable("it-requests-report", reportRows(
-            data, state, office))}>Download CSV</button>
+            data, state, office && !amountsHidden(state)))}>
+          Download CSV</button>
       </div>
       <section className={s.form} aria-labelledby="itr-type">
         <h2 id="itr-type" className={s.sectionTitle}>By type</h2>

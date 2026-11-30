@@ -46,7 +46,7 @@ export function Assets() {
               ? "Old, replace" : "Held"}</StatusPill>) }]}
       rowActions={(a) => state.role !== "it" || a.returned ? null : (
         <button type="button" className={`${b.btn} ${b.secondary}`}
-          aria-label={`Mark ${a.tag} returned`}
+          aria-label={`Mark returned, ${a.tag}`}
           onClick={() => act.returnAsset(a.tag)}>Mark returned</button>
       )}
       empty="No equipment records." />

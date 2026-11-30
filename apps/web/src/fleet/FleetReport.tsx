@@ -24,7 +24,7 @@ export function FleetReport() {
   const after = STEPS.reduce((n, x) => n + x.after, 0);
   const nm = (id: string): string => data.people.person(id)?.name.en ?? id;
   return (
-    <div className={s.page}>
+    <div className={`${s.page} ${s.frame}`}>
       <PageHead title="Fleet report"
         back={{ label: "Company cars", href: hrefOf("fleet", "vehicles") }}
         lede={"The cars, the fines and what each car and each driver " +

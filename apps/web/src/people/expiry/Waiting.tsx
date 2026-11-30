@@ -35,13 +35,13 @@ export function Waiting() {
   const { lang } = useLocale();
   if (state.role === "gm") {
     return (
-      <>
+      <div className={s.frame}>
         <PageHead title="Waiting on HR"
           lede="Requests from staff that HR is answering." />
         <p className={s.line}>HR is handling:{" "}
           <strong>{hrHandling(data, state)}</strong></p>
         <PageFoot />
-      </>
+      </div>
     );
   }
   const rows = waitingOnHr(data, state);

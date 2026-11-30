@@ -55,7 +55,7 @@ export function PaySettings(_p: ViewProps) {
   const into = goesInto(data, state);
   const last = state.payPolicy.at(-1);
   return (
-    <div className={s.form}>
+    <div className={`${s.form} ${s.frame}`}>
       <PageHead title={t("flags.setTitle")} lede={t("flags.setLede")} />
       <p className={s.goes}>{t("flags.noEdits")}</p>
       <form className={s.form} onSubmit={(e) => {

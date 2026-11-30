@@ -85,8 +85,10 @@ export function PeopleWorkspace() {
   });
   // The selected row stays in view as J and K move.
   useEffect(() => {
-    list.current?.querySelector("[aria-selected='true']")
-      ?.scrollIntoView({ block: "nearest" });
+    const row = list.current?.querySelector("[aria-selected='true']");
+    if (typeof row?.scrollIntoView === "function") {
+      row.scrollIntoView({ block: "nearest" });
+    }
   }, [cur?.id]);
   const label: Record<View, string> = { all: t("people.wsAll"),
     needs: t("people.wsNeeds"), joining: t("people.wsJoining"),
@@ -133,9 +135,9 @@ export function PeopleWorkspace() {
           <ul ref={list} className={s.rows} role="listbox"
             aria-label={t("people.title")}>
             {rows.map((x) => (
-              <li key={x.id} role="option"
-                aria-selected={cur?.id === x.id}>
-                <button type="button" className={s.row}
+              <li key={x.id} role="presentation">
+                <button type="button" className={s.row} role="option"
+                  aria-selected={cur?.id === x.id}
                   onClick={() => {
                     setPicked(x.id);
                     // One column on a phone: bring the record up.

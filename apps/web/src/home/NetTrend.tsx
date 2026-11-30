@@ -1,7 +1,9 @@
 import { fils, type Fils } from "@payroll/engine";
 import { useRef } from "react";
 import { hrefOf } from "../demo/route";
+import { formatMonthName } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
+import type { Lang } from "../i18n/types";
 import { useDemo } from "../demo/state";
 import { payStage } from "./payStage";
 import { usePay } from "../pay/load";
@@ -20,6 +22,17 @@ const PAD_X = 10;
 const PAD_Y = 22;
 /** People named beside the change: the biggest movers by net. */
 const DRIVERS = 3;
+
+const MONTHS = ["january", "february", "march", "april", "may", "june",
+  "july", "august", "september", "october", "november", "december"];
+
+/** A run's month name in the viewer's language ("June 2026" -> "يونيو"). */
+function monthIn(label: string, lang: Lang): string {
+  const word = label.split(" ")[0] ?? "";
+  const n = MONTHS.indexOf(word.toLowerCase());
+  return lang === "en" || n < 0 ? word
+    : formatMonthName(`2026-${String(n + 1).padStart(2, "0")}`, lang);
+}
 
 const abs = (v: bigint): bigint => (v < 0n ? -v : v);
 
@@ -58,7 +71,7 @@ const line = (pts: Pt[]): string =>
  * October is drawn dashed and hollow: prepared, not paid yet.
  */
 export function NetTrend() {
-  const { t } = useLocale();
+  const { t, lang } = useLocale();
   const pay = usePay();
   const runs = pay.runs;
   const fig = useRef<HTMLElement>(null);
@@ -86,8 +99,8 @@ export function NetTrend() {
     <section className={s.trend} aria-labelledby="trend-title">
       <div className={s.head}>
         <h2 id="trend-title" className={s.title}>
-          {t("home.trendTitle", { from: first.label.split(" ")[0] ?? "",
-            to: last.label.split(" ")[0] ?? "" })}
+          {t("home.trendTitle", { from: monthIn(first.label, lang),
+            to: monthIn(last.label, lang) })}
         </h2>
         <a className={`${s.note} ${tl.link}`}
           href={hrefOf("pay-run", "review")}>{t(payStage(state) === "paid"
@@ -126,7 +139,8 @@ export function NetTrend() {
         <div className={s.months} aria-hidden="true">
           {runs.map((r) => (
             <a key={r.id} href={hrefOf("reports", "variance", r.id)}
-              tabIndex={-1}>{r.label.slice(0, 3)}</a>
+              tabIndex={-1}>{lang === "en" ? r.label.slice(0, 3)
+                : monthIn(r.label, lang)}</a>
           ))}
         </div>
       </figure>
@@ -140,7 +154,7 @@ export function NetTrend() {
         </span>
         <span className={s.against}>
           {t("home.trendAgainst", { month:
-            before?.label.split(" ")[0] ?? "" })}
+            before === undefined ? "" : monthIn(before.label, lang) })}
         </span>
       </a>
       <ul className={s.drivers} aria-label={t("home.trendDrivers")}>
