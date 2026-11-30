@@ -39,14 +39,14 @@ test("stock depth: a hold, a short transfer, counts and reports",
 
     // A hold of six: a stock out of five is refused in words.
     await go(page, "#/stock/reservations/new");
-    await page.getByLabel("Item").selectOption({ label: /DEP-1/ });
+    await page.getByLabel("Item").selectOption("item-1");
     await page.getByLabel("Units to hold").fill("6");
     await page.getByLabel(/^What it is for/).fill("Order E2E");
     await page.getByRole("button", { name: "Hold these units" }).click();
     await go(page, "#/stock/movements/new");
     await page.getByRole("button", { name: "Stock out", exact: true })
       .click();
-    await page.getByLabel("Item").selectOption({ label: /DEP-1/ });
+    await page.getByLabel("Item").selectOption("item-1");
     await page.getByLabel("Units", { exact: true }).fill("5");
     await page.getByLabel(/^Reference/).fill("INV-DEP");
     await expect(page.getByRole("alert")).toContainText("held");
@@ -55,13 +55,12 @@ test("stock depth: a hold, a short transfer, counts and reports",
 
     // The four free units go to the site store; one is lost on the way.
     await go(page, "#/stock/transfers/new");
-    await page.getByLabel("Item").selectOption({ label: /DEP-1/ });
-    await page.getByLabel("To").selectOption({ label: /WH-SITE/ });
+    await page.getByLabel("Item").selectOption("item-1");
+    await page.locator("select").nth(2).selectOption("loc-s2");
     await page.getByLabel("Units to send").fill("4");
     await page.getByRole("button", { name: "Send the stock" }).click();
     await go(page, "#/stock/transfers");
-    await page.locator("li", { hasText: "DEP-1" }).first()
-      .getByRole("link").first().click();
+    await page.locator("li", { hasText: "DEP-1" }).first().click();
     await page.getByLabel("Units received").fill("3");
     await page.getByRole("button", { name: "Book the receipt" }).click();
     await expect(page.getByText(/Received 3 of 4/)).toBeVisible();

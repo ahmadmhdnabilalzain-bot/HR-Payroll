@@ -44,7 +44,7 @@ const src = (s: DemoState, mode: Mode) => ({ today: DAY, mode,
 
 const item = (code: string, reorder = 5): StockAction => ({ type:
   "stk-item-add", fields: { code, name: `Walk ${code}`, nameAr: "",
-  unit: "each", reorder, note: "" }, by: hr, on: DAY });
+  unit: "each", reorder, max: 0, note: "" }, by: hr, on: DAY });
 const inn = (id: string, qty: number, c: number, date = DAY): StockAction =>
   ({ type: "stk-in", itemId: id, qty, unitCost: c, source: "supplier",
     ref: "Acme Supplies", date, by: hr, on: DAY });
@@ -183,7 +183,8 @@ describe("the period lock is honoured", () => {
     () => {
       const base = go({ s: INITIAL, trail: [] }, "hr", item("LCK-2")).s;
       const forced: StockState = { ...base.stock, moves: [{ id: "mov-1",
-        itemId: "item-1", kind: "in", date: "2026-09-15", qty: 1, dir: 1,
+        itemId: "item-1", locId: "loc-s1", xfer: null, po: null,
+        res: null, kind: "in", date: "2026-09-15", qty: 1, dir: 1,
         value: 500, unitCost: 500, reason: "supplier", ref: "X", note: "",
         voids: null, by: hr, on: DAY }] };
       const s = { ...base, stock: forced };

@@ -118,9 +118,9 @@ describe("creating and releasing holds", () => {
 
   it("checks every field", () => {
     const s = ten();
-    const w = (a: ResAction) => { const r = planRes(s, a);
+    const w = (a: Parameters<typeof planRes>[1]) => { const r = planRes(s, a);
       return r.ok ? null : r.why; };
-    expect(w({ ...hold(1), itemId: "x" })).toBe("bad-item");
+    expect(w({ ...hold(1), itemId: "x" } as ResAction)).toBe("bad-item");
     expect(w(hold(1, "", "nowhere"))).toBe("bad-place");
     expect(w(hold(0))).toBe("bad-qty");
     expect(w(hold(1.5))).toBe("bad-qty");

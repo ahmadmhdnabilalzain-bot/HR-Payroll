@@ -166,7 +166,7 @@ describe("count audit lines and words", () => {
   const ctx = (s: StockState) => ({ s: seat(s), d: {} as never,
     who: "Sam", make: (action: string, area: "pay", subject: {
       kind: string; id: string; label: string }, summary: string) =>
-      ({ action, area, actorId: A, on: DAY, subject, summary }) });
+      ({ action, area, actorId: A, on: DAY, subject, summary }) } as never);
 
   it("writes codes and counts, never a value", () => {
     const s = run(hundred(), start(), line("count-1", 95));

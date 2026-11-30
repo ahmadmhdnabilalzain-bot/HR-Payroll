@@ -67,7 +67,7 @@ test("stock: an item in, out, low, journalled, valued and taken back",
 
     // The low list: how many to order to reach twice the level.
     await go(page, "#/stock/low");
-    await expect(row(page, "E2E-1")).toContainText("Order 8 Box");
+    await expect(row(page, "E2E-1")).toContainText("Suggested order: 8 Box");
     await expect(row(page, "E2E-1").getByRole("link", { name: "Stock in" }))
       .toBeVisible();
     await go(page, "#/stock/items");
