@@ -5927,3 +5927,21 @@ days, with several accounts).
   shader-skills, 3dviz-pro-max, open-3d-skills (plugins); marketplace
   mcp-for-blender added. The setup script is .claude-setup/claude-setup.sh
   (packs: core, coding, security, design, motion, 3d, media, tools...).
+
+### 24dj. Built: multi-entity, multi-currency, chat across entities (30 Nov 2026)
+- Built on claude/build-entities behind the Setup switch 'Group view', OFF
+  by default, so the one-entity AED story, the headline figures and the
+  golden text are untouched (the golden walk leaves `#/entities` out).
+- Code: apps/web/src/entities (core, screens, words en/ar). Routes:
+  #/entities (All entities), /profile, /rates, /pay, /ledger, /moves,
+  /recharges, /setup. Group data lives in demo/data/entities-group.ts.
+- Rates are typed with source and date (no live feed); group pay is
+  converted at the pay-date rate and frozen when posted; a realised
+  difference line is kept; recharges post as a pair of journals; moves
+  are recorded, never edited. Finance officer and Accountant open rates,
+  ledger and recharges. Chats reaching another entity are audited.
+- Decision: the Setup switch line is hidden from the nav while the group
+  is off (reach it by the command palette or #/entities/setup). Making it
+  visible would change the golden files: owner's call.
+- Group entities model no statutory deductions. Arabic is authored by
+  Claude and marked NEEDS NATIVE REVIEW.

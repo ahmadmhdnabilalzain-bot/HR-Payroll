@@ -3,7 +3,10 @@ import { dirname, join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { leakRoutes } from "./leak-routes";
 
-const routes = leakRoutes();
+/** The group screens exist only while Group view is on (off by
+ * default), so the default story's walk leaves them out. */
+const routes = Object.fromEntries(Object.entries(leakRoutes()).map(
+  ([role, list]) => [role, list.filter((r) => !r.startsWith("#/entities"))]));
 
 /**
  * The Zarqan golden text (tenant-configuration spec, test T6): the text
