@@ -1,0 +1,118 @@
+// QA walker. usage: tsx walk.ts <role> <desktop|phone> <hide:0|1> <clicks:0|1> <out.json> <prefix,prefix|@file>
+import { chromium, type Page } from "@playwright/test";
+import { writeFileSync, readFileSync } from "node:fs";
+import { findMoney } from "/home/user/HR-Payroll/apps/web/src/ui/moneyScan";
+const [role, vp, hide, clicks, out, pref] = process.argv.slice(2) as string[];
+const BASE = process.env["BASE"] ?? "http://localhost:4411";
+const all = JSON.parse(readFileSync("/tmp/claude-0/routes.json", "utf8"));
+const prefixes = pref!.split(",");
+const routes: string[] = (all[role!] as string[]).filter((r) =>
+  prefixes.some((p) => r === "#/" + p || r.startsWith("#/" + p + "/")
+    || (p === "*"))); 
+const NAME: Record<string, RegExp> = { hr: /^HR manager/, gm: /^General manager/,
+  manager: /^Team manager/, employee: /^Employee/, it: /^IT manager/ };
+const BAN = [/\bapproved\b/i, /\bapprove[sd]?\b/i, /certified|compliant with|accepted by|regulator[- ]approved|guarantee/i,
+  /\bis paid on\b/i, /\bkeka\b/i, /\b(AED|USD|\$)\s?\d[\d,]*\s?(\/|per)\s?(month|user|year|seat)/i,
+  /\b(workday|bamboohr|sap successfactors|oracle hcm|zenefits|gusto|deel|rippling|darwinbox|zoho people|oracle)\b/i];
+const PHONE = vp === "phone";
+const TOK = new Set([12, 13, 15, 17, 22, 28, 56]);
+const res: any[] = [];
+const b = await chromium.launch({ args: ["--disable-dev-shm-usage"] });
+const ctx = await b.newContext({ viewport: vp === "phone" ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+  storageState: { cookies: [], origins: [{ origin: BASE, localStorage: [{ name: "opening", value: "seen" }, { name: "signedIn", value: role! }] }] } });
+const page = await ctx.newPage();
+let errs: string[] = [];
+page.on("console", (m) => { if (m.type() === "error") errs.push("console: " + m.text().slice(0, 200)); });
+page.on("pageerror", (e) => errs.push("pageerror: " + e.message.slice(0, 200)));
+page.on("requestfailed", (r) => { const u = r.url(); if (!u.includes("fonts")) errs.push("reqfail: " + u.slice(0, 120)); });
+await page.goto(BASE + "/");
+await page.getByRole("heading", { level: 1 }).first().waitFor({ timeout: 10000 }).catch(() => {});
+if (hide === "1") {
+  const h = page.getByRole("button", { name: /Hide amounts|Show amounts/ }).first();
+  if ((await h.count()) > 0) { if ((await h.getAttribute("aria-pressed")) !== "true") await h.click(); }
+}
+async function measure(p: Page) {
+  return p.evaluate((tok) => {
+    const T = new Set(tok as number[]);
+    const main = (document.querySelector("main") ?? document.body) as HTMLElement;
+    const text = main.innerText;
+    const fs = new Map<string, number>(); let small = 0; const smallEx: string[] = [];
+    for (const el of main.querySelectorAll("*")) {
+      const r = (el as HTMLElement).getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) continue;
+      const cs = getComputedStyle(el);
+      if (cs.visibility === "hidden" || cs.display === "none") continue;
+      const own = [...el.childNodes].some((n) => n.nodeType === 3 && (n.textContent ?? "").trim());
+      if (own) { const f = Math.round(parseFloat(cs.fontSize)); if (!T.has(f)) fs.set(String(f), (fs.get(String(f)) ?? 0) + 1); }
+      if (el.matches("button, a[href], [role=button], input:not([type=hidden]), select, [role=tab]")) {
+        const hh = r.height, ww = r.width;
+        if (PHONE && (hh < 43.5 || ww < 43.5) && r.width > 0 && !el.closest("[aria-hidden=true]")) {
+          small++; if (smallEx.length < 3) smallEx.push((el.textContent ?? el.getAttribute("aria-label") ?? "").trim().slice(0, 30) + ` ${Math.round(ww)}x${Math.round(hh)}`);
+        }
+      }
+    }
+    return { len: text.length, text, h1: document.querySelector("h1")?.textContent ?? "",
+      hscroll: document.documentElement.scrollWidth - window.innerWidth, badFont: Object.fromEntries(fs), small, smallEx };
+  }, [...TOK]);
+}
+async function snapshot(p: Page) { return p.evaluate(() => location.hash + "|" + (document.querySelector("main")?.innerHTML.length ?? 0) + "|" + document.querySelectorAll("[role=dialog],dialog[open]").length + "|" + (document.querySelector("main")?.innerText.length ?? 0)); }
+for (const r of routes) {
+  errs = [];
+  const rec: any = { route: r, role, vp, hide, issues: [] };
+  try {
+    await page.goto(BASE + "/" + r);
+    await page.waitForTimeout(350);
+    const m = await measure(page);
+    rec.h1 = m.h1; rec.len = m.len;
+    if (m.len < 120) rec.issues.push(`blank/short page (${m.len} chars)`);
+    if (/something went wrong|unexpected error|cannot read|undefined|\[object|NaN\b/i.test(m.text)) rec.issues.push("error/NaN/undefined text: " + (m.text.match(/something went wrong|unexpected error|cannot read|undefined|\[object Object\]|NaN\b/i) ?? [])[0]);
+    for (const re of BAN) { const x = m.text.match(re); if (x) rec.issues.push("banned wording: " + x[0]); }
+    if (m.hscroll > 2) rec.issues.push(`horizontal overflow ${m.hscroll}px`);
+    if (Object.keys(m.badFont).length) rec.issues.push("font sizes off-token: " + JSON.stringify(m.badFont));
+    if (m.small > 0) rec.issues.push(`tap targets <44px: ${m.small} e.g. ${m.smallEx.join("; ")}`);
+    if (hide === "1" && role !== "it") {
+      const texts = await page.evaluate(() => { const o = [document.title, document.body.innerText];
+        for (const el of document.querySelectorAll("*")) for (const a of ["aria-label", "title", "alt", "placeholder"]) { const v = el.getAttribute(a); if (v) o.push(v); }
+        return o; });
+      const found = new Set<string>();
+      for (const t of texts) for (const [rule, hit] of findMoney(t)) found.add(`${rule}:${hit}`);
+      if (found.size) rec.issues.push("money shown while hidden: " + [...found].slice(0, 4).join(" | "));
+    }
+    if (clicks === "1") {
+      const btns = page.locator("main button:visible, main a[href]:visible, main [role=tab]:visible");
+      const n = Math.min(await btns.count(), 14);
+      let dead: string[] = [];
+      for (let i = 0; i < n; i++) {
+        const el = btns.nth(i);
+        const label = ((await el.textContent({ timeout: 500 }).catch(() => "")) ?? (await el.getAttribute("aria-label")) ?? "").trim().replace(/\s+/g, " ").slice(0, 40);
+        if (/delete|remove|reset the demo|sign out/i.test(label)) continue;
+        if ((await el.getAttribute("aria-current")) !== null || (await el.getAttribute("aria-selected")) === "true") continue;
+        if (await el.getAttribute("aria-disabled") === "true" || await el.isDisabled().catch(() => false)) continue;
+        const before = await snapshot(page);
+        const ne = errs.length;
+        const ok = await el.click({ timeout: 1000, noWaitAfter: true }).then(() => true).catch(() => false);
+        if (!ok) { dead.push(`unclickable: "${label}"`); continue; }
+        await page.waitForTimeout(250);
+        const after = await snapshot(page);
+        if (after === before && errs.length === ne) {
+          const toast = await page.locator("[role=status]:visible, [role=alert]:visible, [aria-live]:visible").count();
+          const pressed = await el.getAttribute("aria-pressed").catch(() => null);
+          const expanded = await el.getAttribute("aria-expanded").catch(() => null);
+          if (!toast && pressed === null && expanded === null) dead.push(`dead click: "${label}"`);
+        }
+        if (errs.length > ne) rec.issues.push(`error after click "${label}": ${errs.slice(ne).join(" / ")}`);
+        if (after.split("|")[0] !== before.split("|")[0] || after.split("|")[2] !== "0") {
+          await page.keyboard.press("Escape");
+          if ((await page.evaluate(() => location.hash)) !== r.slice(0)) { await page.goto(BASE + "/" + r); await page.waitForTimeout(300); }
+        }
+      }
+      if (dead.length) rec.issues.push(...dead);
+    }
+  } catch (e: any) { rec.issues.push("walk exception: " + String(e.message).slice(0, 150)); }
+  if (errs.length) rec.issues.push(...[...new Set(errs)].slice(0, 4).map((x) => "ERR " + x));
+  res.push(rec);
+}
+await b.close();
+writeFileSync(out!, JSON.stringify(res, null, 1));
+const bad = res.filter((x) => x.issues.length);
+console.log(`${role} ${vp} hide=${hide}: ${res.length} routes, ${bad.length} with issues`);
