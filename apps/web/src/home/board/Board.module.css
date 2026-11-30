@@ -277,6 +277,15 @@
   text-underline-offset: 3px;
 }
 
+/* A finger needs 44 px: pad the link, keep the line where it was. */
+@media (pointer: coarse) {
+  .worst a {
+    display: inline-block;
+    padding-block: 14px;
+    margin-block: -14px;
+  }
+}
+
 .facts {
   display: grid;
   gap: var(--space-1);

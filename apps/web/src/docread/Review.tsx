@@ -219,7 +219,7 @@ function Body(p: { r: Reading; focus: FieldKey | null;
         ) : (
           <div className={s.pane}>
             <p className={s.muted}>There is no page to show. Enter the
-              details on the right.</p></div>
+              details.</p></div>
         )}
         <div className={s.side}>
           <h2 className={s.h2}>Details</h2>

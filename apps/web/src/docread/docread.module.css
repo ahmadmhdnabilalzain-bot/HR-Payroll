@@ -93,6 +93,12 @@
   font: inherit;
   inline-size: 100%;
 }
+/* iOS zooms into a field under 16 px when it takes focus. */
+@media (pointer: coarse) {
+  .sample select, .fieldRow select, .fieldRow input, .field input {
+    font-size: var(--text-lg);
+  }
+}
 .fieldRow {
   display: grid;
   gap: var(--space-1);
