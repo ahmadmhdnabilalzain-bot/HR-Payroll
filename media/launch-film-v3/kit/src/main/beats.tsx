@@ -1,4 +1,5 @@
 import React from "react";
+import { Sting } from "../logo/Sting";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { C, Card3D, Clip, FONT, Footage, Head, Line, NUMS, Ruler, SampleTag, Seal, Seq3D, Stage, cropStyle, mix, pr, useL } from "./parts";
 
@@ -70,28 +71,9 @@ export const Question: React.FC<{ w: number; len: number; text?: string; mark?: 
   );
 };
 
-export const Wordmark: React.FC<{ end?: boolean; len: number; group?: string }> = ({ end = false, len, group }) => {
-  const { W, H, tall, t } = useL();
-  const w = tall ? 760 : 800, cy = end ? H * 0.42 : H * 0.5, p = pr(t, 0.1, 0.7, "soft");
-  const ly = cy + w * 0.09;
-  const d = `M -40 ${ly - 66} C ${W * 0.13} ${ly - 36}, ${W * 0.2} ${ly}, ${W / 2 - w / 2} ${ly} L ${W / 2 + w / 2} ${ly} C ${W * 0.8} ${ly}, ${W * 0.87} ${ly - 36}, ${W + 40} ${ly - 66}`;
-  return (
-    <Stage>
-      <Line d={d} draw={pr(t, 0, 1.1, "io")} o={0.6} w={2} />
-      <div style={{ position: "absolute", left: W / 2 - 80, top: ly - 1.5, width: 160 * pr(t, 0.7, 0.6, "io"), height: 3, background: C.warm }} />
-      <Img src={staticFile("brand/mubinflow-wordmark-paper.svg")} style={{ position: "absolute", left: W / 2 - w / 2, top: cy - w * 0.085 + (1 - p) * 16, width: w, opacity: p, filter: `blur(${(1 - p) * 8}px)` }} />
-      {end ? (
-        <>
-          <div style={{ position: "absolute", left: 60, right: 60, top: ly + 54, textAlign: "center", fontFamily: FONT, fontSize: tall ? 44 : 46, color: C.paper, letterSpacing: -0.5, lineHeight: 1.25, opacity: pr(t, 0.9, 0.7) }}>Everything in its place.{tall ? <br /> : " "}Everything in flow.</div>
-          <div style={{ position: "absolute", left: 60, right: 60, top: ly + (tall ? 190 : 134), textAlign: "center", fontFamily: FONT, fontSize: tall ? 30 : 28, color: C.g5, opacity: pr(t, 1.6, 0.7) }}>HR, payroll and finance, designed for UAE businesses.</div>
-          <div style={{ position: "absolute", left: 60, right: 60, top: ly + (tall ? 300 : 230), textAlign: "center", fontFamily: FONT, fontSize: tall ? 40 : 36, fontWeight: 500, color: C.paper, opacity: pr(t, 2.4, 0.7), transform: `translateY(${(1 - pr(t, 2.4, 0.7, "soft")) * 14}px)` }}>Book a meeting with us.</div>
-          {group ? <div style={{ position: "absolute", left: 60, right: 60, top: cy - w * 0.085 - (tall ? 150 : 120), textAlign: "center", fontFamily: FONT, fontSize: tall ? 40 : 36, letterSpacing: 4, textTransform: "uppercase", color: C.warm, fontWeight: 500, opacity: pr(t, 0.5, 0.6) }}>{group}</div> : null}
-        </>
-      ) : null}
-      <AbsoluteFill style={{ backgroundColor: "#06080b", opacity: end ? pr(t, len - 1.2, 1.1, "io") : 0 }} />
-    </Stage>
-  );
-};
+/* The old wordmark fade was removed on the owner's instruction (30 Nov 2026). Every film ends on, and every
+ * mid-film wordmark is, the logo reveal in src/logo/Sting.tsx. This wrapper only maps the old call sites to it. */
+export const Wordmark: React.FC<{ end?: boolean; len: number; group?: string }> = ({ end = false }) => <Sting bug={!end} cta={end} audio={false} />;
 
 /** 13: one travelling move through five lit moments. */
 export const Stations: React.FC<{ len: number; words?: string[]; kicker?: string; seals?: number }> = ({ len, words, kicker = "ONE VISA · ONE TRAIL", seals = 2 }) => {
