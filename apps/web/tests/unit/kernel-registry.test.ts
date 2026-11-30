@@ -90,10 +90,13 @@ const ADDED = {
     ...FLOW_AREAS, ...GEX_AREAS, ...FEED_AREAS, ...REQ_AREAS, "time.warnings",
     "me.warnings",
     // The leaver's own settlement page (24cl).
-    "me.settlement-doc"],
+    "me.settlement-doc",
+    // The bank channel page under Pay (24cb follow-on).
+    "bankchan.page"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc"],
+    "warnings", "exitdoc",
+    "bankchan"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -140,7 +143,9 @@ const ADDED = {
     // The settlement settings and a person's contract notice (24cl).
     "exit-policy-set", "exit-notice-set",
     // The bank feed log (24dj).
-    "feed-pull"],
+    "feed-pull",
+    // The bank channel: supplier batches sent and read (24cb follow-on).
+    "bc-send", "bc-read"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -152,7 +157,7 @@ const ADDED = {
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
-    "bankFeed"],
+    "bankFeed", "bankChan"],
   slices: 17,
 };
 

@@ -1,7 +1,13 @@
-import { demoFunds, demoReference, demoStatus } from "./demo";
+import {
+  demoBankResult,
+  demoFunds,
+  demoReference,
+  demoStatus,
+} from "./demo";
 import { checkManifest, preparePackage } from "./package";
 import {
   PaymentError,
+  type BankResultLine,
   type ChannelDescription,
   type ChannelId,
   type ChannelSetting,
@@ -10,6 +16,7 @@ import {
   type PackageManifest,
   type PaymentChannel,
   type PaymentPackage,
+  type SentBatch,
   type StatusReport,
   type SubmissionRecord,
 } from "./types";
@@ -147,6 +154,7 @@ export function sandboxChannel(s: ChannelSetting): PaymentChannel {
     },
     status: async (reference, m) => demoStatus(reference, m, rule),
     funds: async (m) => demoFunds(m, rule),
+    results: async (_ref, sent) => demoBankResult(sent, rule),
   };
 }
 
@@ -162,6 +170,9 @@ export interface HostToHostTransport {
     Promise<readonly LineStatus[]>;
   /** Optional: without it funds stay `unknown`, never assumed. */
   funds?(m: PackageManifest): Promise<FundsReport>;
+  /** Optional: the result lines, read with `matchResult`. */
+  results?(reference: string, sent: SentBatch):
+    Promise<readonly BankResultLine[]>;
 }
 
 /** Without a transport the channel exists on paper and refuses. */
@@ -196,6 +207,14 @@ export function hostToHostChannel(s: ChannelSetting,
       checkManifest(m);
       return transport?.funds === undefined ? unknownFunds(m)
         : transport.funds(m);
+    },
+    async results(reference, sent): Promise<readonly BankResultLine[]> {
+      const t = need();
+      if (t.results === undefined) {
+        throw new PaymentError("NOT_CONNECTED",
+          "This link does not send result lines");
+      }
+      return t.results(reference, sent);
     },
   };
 }
