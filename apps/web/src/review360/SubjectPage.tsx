@@ -47,7 +47,7 @@ export function SubjectPage(p: { cycleId: string; personId: string }) {
       {mayRun(viewer) && v.released && <p className={s.muted}>
         {w.releasedNote}</p>}
       {raters && <Raters c={c} v={v}
-        choose={mayChoose(viewer, v.subjectId)} />}
+        choose={!mine && mayChoose(viewer, v.subjectId)} />}
       {result ? <ResultView c={c} v={v} />
         : <p className={s.muted}>{w.notReleased2}</p>}
     </section>

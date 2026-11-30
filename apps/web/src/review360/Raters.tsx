@@ -1,6 +1,6 @@
 import { useState } from "react";
 import b from "../ui/button.module.css";
-import { maySuggest } from "./access";
+import { mayRun, maySuggest } from "./access";
 import type { CycleView360, RaterGroup, SubjectView } from "./model";
 import { GROUPS } from "./model";
 import { groupWord, use360, useDo360 } from "./store";
@@ -48,6 +48,8 @@ export function Raters(p: { c: CycleView360; v: SubjectView;
     f(p.choose ? "added" : "suggestedToast", { name: name(who) }));
     setWho("");
   };
+  const frozen = v.answers.length > 0;
+  const seeStatus = mayRun(viewer);
   const done = (id: string): boolean => v.answers.some((a) =>
     a.raterId === id);
   return (
@@ -60,7 +62,8 @@ export function Raters(p: { c: CycleView360; v: SubjectView;
           <li className={s.row}>
             <span className={s.rowMain}>{name(v.managerId)}
               <small>{w.managerRow}</small></span>
-            <span>{done(v.managerId) ? w.answered : w.waiting}</span>
+            {seeStatus && <span>{done(v.managerId) ? w.answered
+              : w.waiting}</span>}
           </li>)}
         {shown.map((r) => (
           <li key={r.raterId} className={s.row}>
@@ -70,7 +73,7 @@ export function Raters(p: { c: CycleView360; v: SubjectView;
                 r.suggestedBy === viewer.me && !p.choose
                 ? `. ${w.youSuggested}` : ""}</small></span>
             <span className={s.actions}>
-              {p.choose && r.confirmed && <span>{done(r.raterId)
+              {p.choose && seeStatus && r.confirmed && <span>{done(r.raterId)
                 ? w.answered : w.waiting}</span>}
               {p.choose && !r.confirmed && (
                 <button type="button" className={`${b.btn} ${b.secondary}`}
@@ -79,7 +82,7 @@ export function Raters(p: { c: CycleView360; v: SubjectView;
                     subjectId: v.subjectId, raterId: r.raterId },
                   f("confirmedToast", { name: name(r.raterId) }))}>
                   {w.confirmBtn}</button>)}
-              {p.choose && open && (
+              {p.choose && open && !frozen && (
                 <button type="button" className={`${b.btn} ${b.quiet}`}
                   aria-label={`${w.removeBtn}: ${name(r.raterId)}`}
                   onClick={() => run({ kind: "drop", cycleId: c.id,

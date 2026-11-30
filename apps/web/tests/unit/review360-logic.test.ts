@@ -3,6 +3,7 @@ import { buildDemoSource } from "../../src/demo/data/adapter";
 import { INITIAL, reduce, type DemoState } from "../../src/demo/state";
 import { auditFor } from "../../src/demo/audit-actions";
 import {
+  mayChoose,
   mayNineBox,
   mayPlace,
   maySeeRaters,
@@ -95,7 +96,7 @@ describe("answering moves a group across the minimum", () => {
 });
 
 describe("raters: suggest, confirm, drop", () => {
-  it("a suggestion is not asked until confirmed; a drop removes answers",
+  it("a suggestion is not asked until confirmed; no drop once answered",
     () => {
       let s = log(start("employee"), { kind: "suggest", cycleId: C,
         subjectId: "emp-017", raterId: "emp-025", group: "other",
@@ -108,8 +109,20 @@ describe("raters: suggest, confirm, drop", () => {
       s = log(s, { kind: "drop", cycleId: C, subjectId: "emp-017",
         raterId: "emp-025", by: "emp-016", on });
       const v = subjectOf(cycles(s), C, "emp-017")!;
-      expect(v.answers.some((a) => a.raterId === "emp-025")).toBe(false);
+      expect(v.answers.some((a) => a.raterId === "emp-025")).toBe(true);
+      expect(v.raters.some((r) => r.raterId === "emp-025")).toBe(true);
     });
+  it("a rater can be dropped while nobody has answered", () => {
+    let s = log(start(), { kind: "open", cycleId: "r360-n", name: "New",
+      appraisalCycleId: "cyc-2026-q4", minRaters: 3,
+      subjectIds: ["emp-019"], by: "emp-028", on });
+    s = log(s, { kind: "pick", cycleId: "r360-n", subjectId: "emp-019",
+      raterId: "emp-025", group: "peer", by: "emp-028", on });
+    s = log(s, { kind: "drop", cycleId: "r360-n", subjectId: "emp-019",
+      raterId: "emp-025", by: "emp-028", on });
+    const v = subjectOf(cycles(s), "r360-n", "emp-019")!;
+    expect(v.raters.some((r) => r.raterId === "emp-025")).toBe(false);
+  });
   it("cannot rate oneself or the manager twice", () => {
     const s = log(log(start(), { kind: "pick", cycleId: C,
       subjectId: "emp-017", raterId: "emp-017", group: "peer", by: "x",
@@ -145,6 +158,9 @@ describe("who sees what", () => {
     expect(maySeeResult(me, "emp-017", false)).toBe(false);
     expect(maySeeResult(me, "emp-017", true)).toBe(true);
     expect(maySeeRaters(me, "emp-017")).toBe(false);
+    expect(mayChoose(me, "emp-017")).toBe(false);
+    expect(mayChoose(v("hr", "emp-028"), "emp-028")).toBe(false);
+    expect(mayChoose(v("hr", "emp-028"), "emp-017")).toBe(true);
     expect(maySeeResult(me, "emp-018", true)).toBe(false);
   });
   it("a manager sees their team, HR and GM see all, IT none", () => {

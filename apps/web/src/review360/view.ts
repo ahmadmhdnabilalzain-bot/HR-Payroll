@@ -77,9 +77,8 @@ function apply(cs: CycleView360[], e: R360Event, src: Source)
       (v) => ({ ...v, raters: v.raters.map((x) => x.raterId === e.raterId
         ? { ...x, confirmed: true } : x) }));
     case "drop": return editSubject(cs, e.cycleId, e.subjectId,
-      (v) => ({ ...v, raters: v.raters.filter((x) =>
-        x.raterId !== e.raterId), answers: v.answers.filter((a) =>
-        a.raterId !== e.raterId) }));
+      (v) => v.answers.length > 0 ? v : { ...v, raters: v.raters.filter(
+        (x) => x.raterId !== e.raterId) });
     case "answer": return editSubject(cs, e.cycleId, e.subjectId,
       (v) => ({ ...v, answers: [...v.answers.filter((a) =>
         a.raterId !== e.raterId), { raterId: e.raterId, scores: e.scores,

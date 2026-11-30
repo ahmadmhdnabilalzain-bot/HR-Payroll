@@ -32,7 +32,7 @@ export const maySeeCycles = (v: Viewer): boolean => office(v) ||
   v.role === "manager" && !v.readOnly;
 
 export const mayChoose = (v: Viewer, subjectId: string): boolean =>
-  office(v) || leads(v, subjectId);
+  v.me !== subjectId && (office(v) || leads(v, subjectId));
 
 export const maySuggest = (v: Viewer, subjectId: string): boolean =>
   !v.readOnly && v.role !== "it" && v.me === subjectId;
