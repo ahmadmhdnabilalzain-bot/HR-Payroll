@@ -44,7 +44,7 @@ async function buildRoute(page: Page): Promise<void> {
   await fillStep(page, 3, "gm", "5000");
   // Reorder with buttons: move step 3 up and back down again.
   await page.getByRole("button", { name: "Move step 3 up" }).click();
-  await page.getByRole("button", { name: "Move step 3 down" }).click();
+  await page.getByRole("button", { name: "Move step 2 down" }).click();
   await page.getByRole("button", { name: "Save the route" }).click();
   await expect(page.getByText("Saved as version 1.")).toBeVisible();
   // The preview for the sample (AED 2,000.00): GM skipped, with why.
@@ -91,7 +91,7 @@ test("a custom route gates an expense claim end to end",
     await expect(main(page)).toContainText(/Waiting for/);
     // Step 2: HR signs off; the record shows the skipped GM step.
     await roleAs(page, /^HR manager/);
-    await go(page, "#/home");
+    await go(page, "#/home/tasks");
     await page.getByRole("link", { name:
       /Sign off: Expense claim for Jose Reyes/ }).first().click();
     await page.getByRole("tab", { name: "Who signs" }).click();

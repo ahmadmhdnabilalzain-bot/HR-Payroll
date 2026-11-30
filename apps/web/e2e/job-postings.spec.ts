@@ -64,7 +64,7 @@ test.describe("the career page, signed out", () => {
 
       // HR signs in and finds the applicant on the requisition.
       await go(page, "#/people/recruiting/board/req-002");
-      await page.getByRole("button", { name: /Sign in as Arjun Menon/ })
+      await page.getByRole("button", { name: /Sign in as Fatima Al Ketbi/ })
         .click();
       await expect(h1(page)).toHaveText("Pipeline: Relationship manager");
       await expect(page.getByRole("link", { name: "E2E Applicant" }))
