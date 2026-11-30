@@ -1,0 +1,62 @@
+import type { ReactNode } from "react";
+import { Explainable } from "../../components/explain";
+import type { Explanation } from "../../components/explain/types";
+import s from "./Facts.module.css";
+
+/** One fact of the strip: a figure, what it counts, where it is made. */
+export interface Fact {
+  id: string;
+  label: string;
+  value: ReactNode;
+  sub: string;
+  /** Where the fact is made; the whole tile opens it. */
+  href: string | null;
+  /** Its working; the figure opens it in the explain drawer. */
+  why?: Explanation | undefined;
+  /** A hairline of a real series, or null (never an invented one). */
+  line?: ReactNode;
+}
+
+/**
+ * The strip of facts under the hero (design D): ruled, not carded; a
+ * 2 px ink rule above, hairlines between. The label is the tile's link
+ * (stretched over the tile, so the whole tile opens it); the figure
+ * sits above that link as its own button and opens how it is worked
+ * out. Without a working yet (its chunk still loading) the figure is
+ * plain and a press on it lands on the link: nothing is dead.
+ */
+export function Facts(p: { label: string; facts: readonly Fact[];
+  foot?: ReactNode }) {
+  return (
+    <div className={s.wrap}>
+      <ul className={s.strip} aria-label={p.label}
+        data-n={p.facts.length}>
+        {p.facts.map((f) => <Tile key={f.id} f={f} />)}
+      </ul>
+      {p.foot}
+    </div>
+  );
+}
+
+function Tile(p: { f: Fact }) {
+  const { f } = p;
+  return (
+    <li className={s.tile}>
+      <div className={s.box}>
+        {f.href === null
+          ? <span className={s.label}>{f.label}</span>
+          : <a className={`${s.label} ${s.link}`} href={f.href}>
+            {f.label}</a>}
+        <span className={s.row}>
+          <span className={s.value}>
+            <Explainable explanation={f.why} className={s.why}>
+              {f.value}
+            </Explainable>
+          </span>
+          <span className={s.line} aria-hidden="true">{f.line}</span>
+        </span>
+        <span className={s.sub}>{f.sub}</span>
+      </div>
+    </li>
+  );
+}

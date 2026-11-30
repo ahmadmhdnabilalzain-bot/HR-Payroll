@@ -5937,6 +5937,9 @@ days, with several accounts).
 - Defaults unchanged (flag only, ledger posting off). No compliance
   claim. See docs/verification/payroll-depth-2026-11-30.md.
 
+## 24dj. UI home built (30 Nov 2026)
+Today board for every role, People on the ledger list, row motion, four
+themes with a contrast check. See docs/verification/ui-home-2026-11-30.md.
 ### 24dj. Controller decisions, 30 Nov 2026 evening (new controller session)
 - Owner lifted the pair rule for the new account (no usage limit): all
   14 build sessions and the film session were started together at about

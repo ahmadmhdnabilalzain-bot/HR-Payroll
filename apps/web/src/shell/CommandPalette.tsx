@@ -27,6 +27,7 @@ import { useModal } from "../ui/presence";
 import { commands, ranked, type Command, type Group } from "./commands";
 import { OPEN_COMMAND, type CommandMode } from "./commandBus";
 import { groupsFor, scopeOf, type Scope } from "./scope";
+import { lastInputWasKey } from "./openedBy";
 import { openInNewTab } from "./tabs/TabStrip";
 import { DensityApply } from "../prefs/useDensity";
 import { ActionHost } from "./actions/ActionHost";
@@ -70,13 +71,21 @@ export function CommandPalette(p: { open: boolean; onClose(): void;
   mode?: CommandMode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const shown = useModal(ref, p.open);
+  // How it was opened, fixed at the opening: a key press opens it in
+  // place (no rise, no stagger); a pointer press lets it rise.
+  const keyed = useRef(false);
+  const was = useRef(false);
+  if (p.open && !was.current) keyed.current = lastInputWasKey();
+  was.current = p.open;
   return (
     <>
       <dialog ref={ref} className={s.dialog} onClose={p.onClose}
+        data-instant={keyed.current || undefined}
         onClick={(e) => {
           if (e.target === ref.current) p.onClose();
         }}>
-        {shown && <Palette onClose={p.onClose} mode={p.mode ?? "go"} />}
+        {shown && <Palette onClose={p.onClose} mode={p.mode ?? "go"}
+          instant={keyed.current} />}
       </dialog>
       <ActionHost />
       <DensityApply />
@@ -92,7 +101,8 @@ const SCOPE_KEY: Record<Exclude<Scope, "all">, MessageKey> = {
   actions: "nav.cmdScopeActions", people: "nav.cmdScopePeople",
   pages: "nav.cmdScopePages", ask: "nav.cmdScopeAsk" };
 
-function Palette(p: { onClose(): void; mode: CommandMode }) {
+function Palette(p: { onClose(): void; mode: CommandMode;
+  instant: boolean }) {
   const { lang, t, setLang } = useLocale();
   const { data, state, dispatch } = useDemo();
   const { resolved, setPref } = useTheme();
@@ -104,9 +114,9 @@ function Palette(p: { onClose(): void; mode: CommandMode }) {
   const [query, setQuery] = useState(p.mode === "ask" ? "?" : "");
   const [at, setAt] = useState(0);
   // Keyboard opens skip the rise (no animation on a keyboard action,
-  // concept D); rows stagger in 20 ms apart only when a pointer or a
-  // page opened it, and not on every keystroke.
-  const [entering, setEntering] = useState(p.mode !== "go");
+  // concept D); rows stagger in 20 ms apart only when a pointer opened
+  // it, and not on every keystroke.
+  const [entering, setEntering] = useState(!p.instant);
   useEffect(() => {
     const el = input.current;
     el?.setSelectionRange(el.value.length, el.value.length);
