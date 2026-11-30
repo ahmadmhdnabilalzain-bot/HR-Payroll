@@ -192,7 +192,7 @@
   list-style: none;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 1100px) {
   /* A wide table scrolls inside its card, not the whole page. */
   .card {
     min-inline-size: 0;
@@ -202,6 +202,9 @@
     display: block;
     overflow-x: auto;
   }
+}
+
+@media (max-width: 720px) {
 
   .lineRow {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -209,5 +212,11 @@
 
   .item {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* A long status wraps instead of widening the page. */
+  .item > span:last-child {
+    white-space: normal;
+    min-inline-size: 0;
   }
 }
