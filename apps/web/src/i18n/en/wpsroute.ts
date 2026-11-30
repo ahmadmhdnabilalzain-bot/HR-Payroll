@@ -3,21 +3,20 @@ import type { EnNamespace } from "../types";
 /** Setup: the company's salary file route (`#/setup/wps-route`). */
 export const wpsroute = {
   title: "Salary file route",
-  lede: "Paying salaries by bank transfer includes its salary file: it " +
-    "is one flow. This setting records how the file reaches the bank. " +
-    "Your company decides which route applies and keeps the evidence " +
-    "for it with the company records.",
+  lede: "Whether a monthly salary file is made for each pay run. Your " +
+    "company decides which route applies and keeps the evidence for it " +
+    "with the company records.",
   current: "Current route",
   required: "Salary file required",
-  excluded: "Reaches the bank outside the product",
+  excluded: "No salary file",
   unconfirmed: "Not confirmed yet",
   requiredHelp: "A salary file is made for each pay run, with its due " +
     "date and late alert shown.",
-  excludedHelp: "The file reaches the bank by a route kept outside the " +
-    "product, so its dates are not shown here. Choose this only with " +
-    "written evidence kept with the company records.",
-  unconfirmedHelp: "The transfer and its salary file are still made, " +
-    "with a note that the route is not confirmed.",
+  excludedHelp: "No salary file is made and its dates are not shown. " +
+    "Choose this only with written evidence kept with the company " +
+    "records.",
+  unconfirmedHelp: "The salary file is still made, with a note that the " +
+    "route is not confirmed.",
   choose: "Choose the route",
   save: "Save route",
   same: "That is already the route.",

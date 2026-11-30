@@ -1,3 +1,4 @@
+import { amountOpener } from "../payroll/deduction-seal";
 import {
   ledgerFils,
   originationEvent,
@@ -70,8 +71,11 @@ export async function queueOrigination(tx: Db, deps: HandlerDeps,
 export async function backfillOriginationPosting(tx: Db, deps: HandlerDeps,
   companyId: string, at: string): Promise<string[]> {
   const rows = await tx.query<{ id: string; kind: string;
-    amount_fils: bigint; created_by: string; created_at: string }>(
-    `SELECT d.id, d.kind, d.amount_fils, d.created_by, d.created_at
+    amount_fils: bigint | null; instalment_fils: bigint | null;
+    amount_enc: string | null; instalment_enc: string | null;
+    created_by: string; created_at: string }>(
+    `SELECT d.id, d.kind, d.amount_fils, d.instalment_fils, d.amount_enc,
+       d.instalment_enc, d.created_by, d.created_at
      FROM pay_deductions d
      WHERE d.company_id = $1 AND d.kind IN ('loan', 'violation', 'damage')
        AND NOT EXISTS (SELECT 1 FROM posting_events e
@@ -79,13 +83,14 @@ export async function backfillOriginationPosting(tx: Db, deps: HandlerDeps,
            AND e.source_type = 'pay-deduction'
            AND e.source_id = d.id::text)
      ORDER BY d.created_at, d.id`, [companyId]);
+  const open = await amountOpener(tx, deps, companyId);
   const done: string[] = [];
   for (const r of rows) {
     const kind = originationKindOf(r.kind);
     if (kind === null) continue;
     const queued = await queueOrigination(tx, deps, companyId, { kind,
       sourceType: "pay-deduction", sourceId: r.id,
-      amount: BigInt(r.amount_fils),
+      amount: open(r).amount,
       date: dubaiDate(new Date(r.created_at)),
       by: r.created_by }, at);
     if (queued) done.push(r.id);
