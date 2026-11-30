@@ -137,6 +137,9 @@ function markdown(j, statics, rows, top) {
   L.push(`- :hover reveals with no focus or touch fallback: ` +
     `${statics.hover.reveals.length}; mouse-only handlers: ` +
     `${statics.hover.handlers.length}`);
+  L.push(`- :hover rules in the source CSS: ${statics.hover.stats.hoverRules}` +
+    `, of them inside @media (hover: hover): ` +
+    `${statics.hover.stats.guarded}`);
   L.push(`- command palette opened by: ${JSON.stringify(j.palette)}`);
   L.push(`- (hover: none) per device: ${j.hoverNone.join(", ")}`, "");
   L.push("## Failures per check per device", "");

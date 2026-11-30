@@ -13,6 +13,7 @@
     "e2e:shard": "node scripts/e2e-shard.mjs",
     "e2e:serve": "node scripts/e2e-shard.mjs serve",
     "e2e:stop": "node scripts/e2e-shard.mjs stop",
+    "e2e:devices": "node e2e/devices/run.mjs",
     "build:offline": "node scripts/build-offline.mjs"
   },
   "dependencies": {

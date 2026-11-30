@@ -66,7 +66,7 @@ async function open(page, how) {
   return "touch";
 }
 
-async function walkRole(ctx, ctxInfo, role, base, shots, log) {
+async function walkRole(ctx, ctxInfo, role, base, shots, log, only) {
   const { device, orientation, lang } = ctxInfo;
   const page = await ctx.newPage();
   const errors = [];
@@ -76,7 +76,8 @@ async function walkRole(ctx, ctxInfo, role, base, shots, log) {
   page.on("pageerror", (e) => errors.push(`page: ${e.message}`.slice(0, 200)));
   const out = [];
   let first = true;
-  for (const route of ROUTES) {
+  for (const route of ROUTES.filter((r) => only === undefined
+    || only.includes(r.id))) {
     const hash = route.hash(role);
     errors.length = 0;
     if (first) {
@@ -91,7 +92,8 @@ async function walkRole(ctx, ctxInfo, role, base, shots, log) {
     let opened = "";
     if (route.how !== undefined) opened = await open(page, route.how);
     if (route.how !== undefined) await settle(page);
-    const m = await page.evaluate(probe, LIMITS);
+    const m = await page.evaluate(probe, { ...LIMITS,
+      covered: route.how === undefined });
     const skip = notMeasured(hash, m.state);
     const rec = { device: device.name, orientation, lang, role,
       route: route.id, hash, opened, errors: [...errors],
@@ -100,7 +102,9 @@ async function walkRole(ctx, ctxInfo, role, base, shots, log) {
     mkdirSync(dir, { recursive: true });
     rec.shot = join(dir, `${role}-${route.id}.png`);
     await page.screenshot({ path: rec.shot, scale: "css",
-      animations: "disabled" }).catch((e) => { rec.shot = `FAILED ${e.message}`; });
+      animations: "disabled" }).catch((e) => {
+      rec.shot = `FAILED ${e.message}`;
+    });
     out.push(rec);
     if (route.how !== undefined) {
       await page.keyboard.press("Escape");
@@ -124,7 +128,7 @@ export async function runConfig(cfg, o) {
   }
   o.log(configName(device, orientation, lang));
   const browser = await ENGINES[device.engine].launch(
-    device.engine === "chromium" ? { args: ["--disable-dev-shm-usage"] } : {});
+    { args: device.engine === "chromium" ? ["--disable-dev-shm-usage"] : [] });
   const records = [];
   try {
     for (const role of o.roles) {
@@ -139,7 +143,8 @@ export async function runConfig(cfg, o) {
             JSON.stringify({ lang: "ar" }));
         } catch (e) { /* storage blocked */ }
       }, [role, lang]);
-      records.push(...await walkRole(ctx, cfg, role, o.base, o.shots, o.log));
+      records.push(...await walkRole(ctx, cfg, role, o.base, o.shots, o.log,
+        o.routes));
       await ctx.close();
     }
   } finally {

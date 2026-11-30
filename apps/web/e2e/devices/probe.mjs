@@ -23,7 +23,11 @@ export function probe(limits) {
       s += "." + cls.slice(0, 2).map((c) => c.replace(/_[A-Za-z0-9-]{5,}$/,
         "")).join(".");
     }
+    if (el.tagName === "INPUT") {
+      s += `[${el.type}${el.name ? `:${el.name}` : ""}]`;
+    }
     const label = el.getAttribute("aria-label")
+      || el.getAttribute("placeholder")
       || (el.textContent || "").replace(/\s+/g, " ").trim();
     if (label) s += ` "${label.slice(0, 28)}"`;
     return s;
@@ -137,7 +141,8 @@ export function probe(limits) {
     if (!shown(el) || inertTree(el)) continue;
     const px = parseFloat(getComputedStyle(el).fontSize);
     if (px < limits.inputFont) {
-      inputFont.push({ sel: sel(el), px, box: box(el.getBoundingClientRect()) });
+      inputFont.push({ sel: sel(el), px,
+        box: box(el.getBoundingClientRect()) });
     }
   }
 
@@ -218,8 +223,16 @@ export function probe(limits) {
       && !el.closest("[style*='overflow'],[class*='scroll']")) {
       why = "off-screen";
     }
+    if (why === null && limits.covered && rr.width > 0
+      && rr.top >= 0 && rr.bottom <= ih && rr.left >= 0 && rr.right <= iw) {
+      const hit = document.elementFromPoint(rr.left + rr.width / 2,
+        rr.top + rr.height / 2);
+      if (hit !== null && !el.contains(hit) && !hit.contains(el)) {
+        why = `covered by ${sel(hit)}`;
+      }
+    }
     if (why === null) {
-      const re = /\d[\d,]*(?:\.\d+)?/g;
+      const re =/\d[\d,]*(?:\.\d+)?/g;
       for (let m = re.exec(n.textContent); m !== null;
         m = re.exec(n.textContent)) {
         if (m[0].length < 4) continue;

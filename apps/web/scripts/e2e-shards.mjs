@@ -55,6 +55,9 @@ const quick = [
   shard("warnings", "quick", 15, spec("warnings")),
   shard("golden", "quick", 25, spec("golden-text"),
     { project: "desktop" }),
+  // The phone matrix's known-answer checks and a smoke walk; the whole
+  // matrix is `pnpm e2e:devices` (e2e/devices/run.mjs), not a shard.
+  shard("devices", "quick", 10, spec("devices"), { project: "desktop" }),
   shard("scenarios", "quick", 20, spec("scenario-month", "scenario-flows",
     "scenario-journeys")),
 ];

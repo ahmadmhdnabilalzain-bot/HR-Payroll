@@ -97,7 +97,7 @@ export function hoverOnly(css, file) {
     if (r.guards.some((g) => /hover\s*:\s*hover/.test(g))) continue;
     if (!reveals(r.body)) continue;
     for (const sel of r.selector.split(",")) {
-      if (!/:hover/.test(sel)) continue;
+      if (!/:hover/.test(sel) || /:focus/.test(sel)) continue;
       const base = sel.replace(/:hover/g, "").trim();
       const twin = (pseudo) => rules.some((q) => q.selector.split(",")
         .some((s) => s.includes(pseudo) && s.replace(pseudo, "").trim()
@@ -131,12 +131,21 @@ export function mouseHandlers(src, file) {
 /** Runs the whole static hover scan over a source folder. */
 export function scanHover(srcDir) {
   const reveals = [];
+  const stats = { hoverRules: 0, guarded: 0 };
   for (const f of filesUnder(srcDir, [".css"])) {
-    reveals.push(...hoverOnly(readFileSync(f, "utf8"), f));
+    const css = readFileSync(f, "utf8");
+    reveals.push(...hoverOnly(css, f));
+    for (const r of parseRules(css)) {
+      if (!/:hover/.test(r.selector)) continue;
+      stats.hoverRules++;
+      if (r.guards.some((g) => /hover\s*:\s*hover/.test(g))) {
+        stats.guarded++;
+      }
+    }
   }
   const handlers = [];
   for (const f of filesUnder(srcDir, [".tsx", ".ts"])) {
     handlers.push(...mouseHandlers(readFileSync(f, "utf8"), f));
   }
-  return { reveals, handlers };
+  return { reveals, handlers, stats };
 }
