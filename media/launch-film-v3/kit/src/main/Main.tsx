@@ -4,6 +4,7 @@ import { Books, Breakdown, Chain, FileTravels, Figure, GapCloses, LineBorn, Phon
 import { C, Card3D, Clip, FPS, Footage, Seal, Seq3D, cropStyle, pr, useL } from "./parts";
 import cut from "./data/cutlist.json";
 import cutReels from "./data/cut_reels.json";
+import reelsData from "./data/reels.json";
 import voReels from "./data/vo_reels.json";
 import vo from "./data/vo.json";
 import selects from "./data/selects.json";
@@ -95,3 +96,33 @@ export const Reels: React.FC<{ audio?: boolean }> = ({ audio = true }) => (
     {audio ? (<><Audio src={staticFile("main/vo_reels.wav")} volume={1} /><Audio src={staticFile("main/music.wav")} startFrom={Math.round(129.5 * FPS)} volume={(f) => 0.9 * Math.min(1, f / 24)} /></>) : null}
   </AbsoluteFill>
 );
+
+/* ---- the six module reels: data-driven (src/main/data/reels.json, written by ../../reels/build.py) */
+type RBeat = { type: string; start: number; len: number; clips?: Beat["clips"]; text?: string; mark?: string; w?: number; src?: string; region?: [number, number, number, number]; kicker?: string; lines?: string[]; sub?: string; n?: number };
+type Reel = { id: string; group: string; total: number; beats: RBeat[] };
+export const REELS = reelsData as unknown as Reel[];
+const rEl = (b: RBeat, group: string): React.ReactNode => {
+  switch (b.type) {
+    case "footage": return <Footage clips={(b.clips ?? []).map((c) => ({ file: c.file, tin: c.tin, tout: c.tout, fx: fx(c.shot, c.take) }))} />;
+    case "question": return <Question w={b.w ?? 0.4} len={b.len} text={b.text} mark={b.mark} />;
+    case "wordmark": return <Wordmark len={b.len} />;
+    case "card": return <Card3D src={b.src!} region={b.region!} kicker={b.kicker} lines={b.lines ?? []} sub={b.sub} />;
+    case "chain": return <Chain len={b.len * FPS} frames={F3.c} />;
+    case "figure": return <Figure len={b.len} />;
+    case "missing": return beatEl({ n: 17, start: 0, len: b.len, tag: "", clips: [], voice: [] }, { lines: [] });
+    case "answer": return <Answer />;
+    case "sig": return <Sig />;
+    case "file": return <FileTravels len={b.len} w={b.w ?? 1} />;
+    case "end": return <Wordmark end len={b.len} group={group} />;
+    default: return null;
+  }
+};
+export const ReelFilm: React.FC<{ id: string; audio?: boolean }> = ({ id, audio = true }) => {
+  const r = REELS.find((x) => x.id === id)!;
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#06080b" }}>
+      {r.beats.map((b) => <Sequence key={b.start} from={Math.round(b.start * FPS)} durationInFrames={Math.round(b.len * FPS)}>{rEl(b, r.group)}</Sequence>)}
+      {audio ? (<><Audio src={staticFile(`main/vo_${id}.wav`)} /><Audio src={staticFile("main/music.wav")} startFrom={Math.round((179.5 - (r.total - 8)) * FPS)} volume={(f) => 0.9 * Math.min(1, f / 24)} /></>) : null}
+    </AbsoluteFill>
+  );
+};

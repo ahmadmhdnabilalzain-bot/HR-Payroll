@@ -46,20 +46,20 @@ export const Threads: React.FC<{ words: string[]; w: number[]; len: number }> = 
 };
 
 /** 06: the question. `w` = start of "why". Cuts to black half a second before the end. */
-export const Question: React.FC<{ w: number; len: number }> = ({ w, len }) => {
+export const Question: React.FC<{ w: number; len: number; text?: string; mark?: string }> = ({ w, len, text = "Why is it this number?", mark = "this" }) => {
   const { W, H, tall, t } = useL();
-  const words = ["Why", "is", "it", "this", "number?"];
-  const size = tall ? 118 : 124;
+  const words = text.split(" ");
+  const size = (tall ? 118 : 124) * (text.length > 26 ? 0.82 : 1);
   const black = t > len - 0.5;
   return (
     <Stage light={0.6}>
       <div style={{ position: "absolute", left: tall ? 70 : 0, right: tall ? 70 : 0, top: tall ? H * 0.4 : 440, textAlign: "center", fontFamily: FONT, fontSize: size, fontWeight: 500, letterSpacing: -3.4, lineHeight: 1.12, color: C.paper }}>
         {words.map((x, i) => {
-          const p = pr(t, w + i * 0.2, 0.5, "soft");
+          const p = pr(t, w + i * (words.length > 5 ? 0.14 : 0.2), 0.5, "soft");
           return (
             <span key={i} style={{ display: "inline-block", whiteSpace: "pre", position: "relative", opacity: p, transform: `translateY(${(1 - p) * 30}px)`, filter: `blur(${(1 - p) * 8}px)` }}>
-              {x + (i < 4 ? " " : "")}
-              {x === "this" ? <span style={{ position: "absolute", left: 0, bottom: -6, height: 5, width: `${pr(t, w + 1.3, 0.6, "io") * 82}%`, background: C.warm, borderRadius: 3 }} /> : null}
+              {x + (i < words.length - 1 ? " " : "")}
+              {x.replace(/[?.,]/g, "") === mark ? <span style={{ position: "absolute", left: 0, bottom: -6, height: 5, width: `${pr(t, w + 1.3, 0.6, "io") * 82}%`, background: C.warm, borderRadius: 3 }} /> : null}
             </span>
           );
         })}
@@ -70,7 +70,7 @@ export const Question: React.FC<{ w: number; len: number }> = ({ w, len }) => {
   );
 };
 
-export const Wordmark: React.FC<{ end?: boolean; len: number }> = ({ end = false, len }) => {
+export const Wordmark: React.FC<{ end?: boolean; len: number; group?: string }> = ({ end = false, len, group }) => {
   const { W, H, tall, t } = useL();
   const w = tall ? 760 : 800, cy = end ? H * 0.42 : H * 0.5, p = pr(t, 0.1, 0.7, "soft");
   const ly = cy + w * 0.09;
@@ -84,6 +84,7 @@ export const Wordmark: React.FC<{ end?: boolean; len: number }> = ({ end = false
         <>
           <div style={{ position: "absolute", left: 60, right: 60, top: ly + 54, textAlign: "center", fontFamily: FONT, fontSize: tall ? 44 : 46, color: C.paper, letterSpacing: -0.5, lineHeight: 1.25, opacity: pr(t, 0.9, 0.7) }}>Everything in its place.{tall ? <br /> : " "}Everything in flow.</div>
           <div style={{ position: "absolute", left: 60, right: 60, top: ly + (tall ? 190 : 134), textAlign: "center", fontFamily: FONT, fontSize: tall ? 30 : 28, color: C.g5, opacity: pr(t, 1.6, 0.7) }}>HR, payroll and finance, designed for UAE businesses.</div>
+          {group ? <div style={{ position: "absolute", left: 60, right: 60, top: cy - w * 0.085 - (tall ? 150 : 120), textAlign: "center", fontFamily: FONT, fontSize: tall ? 40 : 36, letterSpacing: 4, textTransform: "uppercase", color: C.warm, fontWeight: 500, opacity: pr(t, 0.5, 0.6) }}>{group}</div> : null}
         </>
       ) : null}
       <AbsoluteFill style={{ backgroundColor: "#06080b", opacity: end ? pr(t, len - 1.2, 1.1, "io") : 0 }} />

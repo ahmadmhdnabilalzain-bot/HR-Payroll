@@ -1,0 +1,128 @@
+{
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "fps": 24,
+ "total": 58.0,
+ "speed": 0.95,
+ "scenes": [
+  {
+   "id": "s0",
+   "name": "footage",
+   "start": 0.0,
+   "end": 4.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l0",
+     "text": "A good hire is easy to lose in a spreadsheet."
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "name": "question",
+   "start": 4.0,
+   "end": 10.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l1",
+     "text": "Who is waiting on whom? Nobody is quite sure."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "name": "wordmark",
+   "start": 10.0,
+   "end": 13.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l2",
+     "text": "This is MubinFlow.",
+     "say": "This is Moo-been Flow."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "name": "card",
+   "start": 13.0,
+   "end": 20.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l3",
+     "text": "Every open position shows who it is waiting on."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "name": "card",
+   "start": 20.0,
+   "end": 28.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l4",
+     "text": "Candidates move stage by stage, and each stage has an owner."
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "name": "card",
+   "start": 28.0,
+   "end": 35.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l5",
+     "text": "From the first day, everyone can see what they are working towards."
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "name": "card",
+   "start": 35.0,
+   "end": 42.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l6",
+     "text": "And learning sits in the same place: courses, and who has taken them."
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "name": "footage",
+   "start": 42.0,
+   "end": 46.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l7",
+     "text": "People grow in the system that pays them."
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "name": "end",
+   "start": 46.0,
+   "end": 58.0,
+   "lead": 0.8,
+   "lines": [
+    {
+     "id": "l8",
+     "text": "MubinFlow. Everything in its place. Everything in flow.",
+     "say": "Moo-been Flow. Everything in its place. Everything in flow."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "fps": 24,
+ "total": 55.0,
+ "speed": 0.95,
+ "scenes": [
+  {
+   "id": "s0",
+   "name": "footage",
+   "start": 0.0,
+   "end": 3.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l0",
+     "text": "Monday morning. The board wants numbers."
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "name": "question",
+   "start": 3.0,
+   "end": 9.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l1",
+     "text": "And the first question is always: where did this figure come from?"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "name": "wordmark",
+   "start": 9.0,
+   "end": 12.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l2",
+     "text": "This is MubinFlow.",
+     "say": "This is Moo-been Flow."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "name": "card",
+   "start": 12.0,
+   "end": 20.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l3",
+     "text": "Ask for a report in plain words. Each one comes straight from this month's data."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "name": "card",
+   "start": 20.0,
+   "end": 28.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l4",
+     "text": "This month sits beside last month, and every change is shown."
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "name": "card",
+   "start": 28.0,
+   "end": 34.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l5",
+     "text": "Who joined, who left, department by department."
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "name": "chain",
+   "start": 34.0,
+   "end": 40.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l6",
+     "text": "And every change leaves a trail."
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "name": "footage",
+   "start": 40.0,
+   "end": 43.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l7",
+     "text": "So the numbers can be trusted."
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "name": "end",
+   "start": 43.0,
+   "end": 55.0,
+   "lead": 0.8,
+   "lines": [
+    {
+     "id": "l8",
+     "text": "MubinFlow. Everything in its place. Everything in flow.",
+     "say": "Moo-been Flow. Everything in its place. Everything in flow."
+    }
+   ]
+  }
+ ]
+}

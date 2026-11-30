@@ -1,0 +1,128 @@
+{
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "fps": 24,
+ "total": 56.0,
+ "speed": 0.95,
+ "scenes": [
+  {
+   "id": "s0",
+   "name": "footage",
+   "start": 0.0,
+   "end": 3.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l0",
+     "text": "A sale starts as a conversation."
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "name": "question",
+   "start": 3.0,
+   "end": 9.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l1",
+     "text": "Then someone asks: who is following this up? And what is it worth?"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "name": "wordmark",
+   "start": 9.0,
+   "end": 12.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l2",
+     "text": "This is MubinFlow.",
+     "say": "This is Moo-been Flow."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "name": "card",
+   "start": 12.0,
+   "end": 20.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l3",
+     "text": "Every opportunity sits at its stage, with its value and its chance beside it."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "name": "card",
+   "start": 20.0,
+   "end": 27.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l4",
+     "text": "So the forecast is a figure you can explain, not a guess."
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "name": "card",
+   "start": 27.0,
+   "end": 34.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l5",
+     "text": "A quotation above the limit waits for a second person to sign off."
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "name": "card",
+   "start": 34.0,
+   "end": 41.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l6",
+     "text": "And the questions you ask every week are already answered."
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "name": "footage",
+   "start": 41.0,
+   "end": 44.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l7",
+     "text": "From the first conversation to the invoice."
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "name": "end",
+   "start": 44.0,
+   "end": 56.0,
+   "lead": 0.8,
+   "lines": [
+    {
+     "id": "l8",
+     "text": "MubinFlow. Everything in its place. Everything in flow.",
+     "say": "Moo-been Flow. Everything in its place. Everything in flow."
+    }
+   ]
+  }
+ ]
+}

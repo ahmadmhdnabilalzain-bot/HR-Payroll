@@ -12,7 +12,7 @@ node -e "const c=require('./$CUT');c.beats.forEach((b,i)=>console.log(i,b.n,Math
   [ -s "$out" ] && continue
   for try in 1 2 3; do
     npx remotion render src/index.ts $COMP "$out" --frames=$s-$e --browser-executable=/usr/bin/google-chrome --concurrency=${CONC:-2} --muted \
-      --pixel-format=yuv420p --image-format=jpeg --jpeg-quality=95 --crf=14 --props='{"audio":false}' --log=error >/dev/null 2>&1 && break
+      --pixel-format=yuv420p --image-format=jpeg --jpeg-quality=95 --crf=14 --props='{"audio":false}' --timeout=240000 --log=error >/dev/null 2>&1 && break
     rm -f "$out"; sleep 2
   done
   [ -s "$out" ] && echo "ok $COMP beat $n ($s-$e)" || echo "FAILED $COMP beat $n"

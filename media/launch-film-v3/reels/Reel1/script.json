@@ -1,0 +1,141 @@
+{
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "fps": 24,
+ "total": 59.0,
+ "speed": 0.95,
+ "scenes": [
+  {
+   "id": "s0",
+   "name": "footage",
+   "start": 0.0,
+   "end": 4.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l0",
+     "text": "Every month, it all comes down to one figure."
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "name": "question",
+   "start": 4.0,
+   "end": 9.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l1",
+     "text": "And someone has to ask: why is it this number?"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "name": "wordmark",
+   "start": 9.0,
+   "end": 12.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l2",
+     "text": "This is MubinFlow.",
+     "say": "This is Moo-been Flow."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "name": "figure",
+   "start": 12.0,
+   "end": 17.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l3",
+     "text": "Payday. One figure, for thirty-one people."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "name": "missing",
+   "start": 17.0,
+   "end": 23.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l4",
+     "text": "Before anyone signs, it checks for what is missing."
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "name": "answer",
+   "start": 23.0,
+   "end": 30.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l5",
+     "text": "And the answer is on the page: who left, who joined, and what changed."
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "name": "sig",
+   "start": 30.0,
+   "end": 36.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l6",
+     "text": "So the one who asked can sign. One signs off, another releases."
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "name": "file",
+   "start": 36.0,
+   "end": 42.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l7",
+     "text": "And where your bank's channel is connected, the salary file is sent over it."
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "name": "footage",
+   "start": 42.0,
+   "end": 47.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l8",
+     "text": "Ready for the day you promised."
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "name": "end",
+   "start": 47.0,
+   "end": 59.0,
+   "lead": 0.8,
+   "lines": [
+    {
+     "id": "l9",
+     "text": "MubinFlow. Everything in its place. Everything in flow.",
+     "say": "Moo-been Flow. Everything in its place. Everything in flow."
+    }
+   ]
+  }
+ ]
+}

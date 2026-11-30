@@ -7,7 +7,7 @@ import { HEIGHT, WIDTH } from "./kit";
 import { Film, FPS, TOTAL_FRAMES } from "./film/Film";
 import { Master90 } from "./master90/Master90";
 import { FPS as M_FPS, TOTAL_FRAMES as M_TOTAL } from "./master90/theme";
-import { Main, MAIN_FRAMES, Reels, REELS_FRAMES } from "./main/Main";
+import { Main, MAIN_FRAMES, Reels, REELS_FRAMES, ReelFilm, REELS } from "./main/Main";
 
 // Fonts: IBM Plex Sans, three weights, loaded once; the render waits for them (no fallback-font flicker).
 const handle = delayRender("IBM Plex Sans");
@@ -24,6 +24,7 @@ export const Root: React.FC = () => (
   <>
     <Composition id="MainWide" component={Main} durationInFrames={MAIN_FRAMES} fps={24} width={1920} height={1080} defaultProps={{ audio: true }} />
     <Composition id="MainTall" component={Main} durationInFrames={MAIN_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ audio: true }} />
+    {REELS.map((r) => <Composition key={r.id} id={r.id} component={ReelFilm} durationInFrames={Math.round(r.total * 24)} fps={24} width={1080} height={1920} defaultProps={{ id: r.id, audio: true }} />)}
     <Composition id="Reels60" component={Reels} durationInFrames={REELS_FRAMES} fps={24} width={1080} height={1920} defaultProps={{ audio: true }} />
     <Composition id="Master90" component={Master90} durationInFrames={M_TOTAL} fps={M_FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="Film" component={Film} durationInFrames={TOTAL_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
