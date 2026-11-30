@@ -5,6 +5,7 @@ import { ReportPage, type Cell } from "../ui/templates";
 import { abs, useAcct } from "./bits";
 import { trialOf } from "./derive";
 import { useLedger } from "./sources";
+import { trialRowExplain, trialTotalExplain } from "./trialExplain";
 import { useSay } from "./words";
 
 const money = (v: bigint | null): Cell =>
@@ -24,9 +25,13 @@ export function TrialPage() {
     ? "side.debit" : "side.credit")]);
   const ok = tb.balanced && tb.totals.debit === tb.totals.credit;
   const empty = tb.rows.length === 0;
+  // The dotted working only exists once something is posted.
+  const why = empty ? undefined
+    : trialTotalExplain(say, tb, "debit", acct);
   return (
     <ReportPage title={say("t.title")} period={say("t.period")}
       figure={{ label: ok ? say("t.ok") : say("t.bad"),
+        explanation: why,
         value: <Money value={fils(tb.totals.debit ?? 0n)} size="lg"
           tween={false} /> }}
       columns={[{ label: say("col.account") },
@@ -35,6 +40,16 @@ export function TrialPage() {
         { label: say("col.balance"), end: true, money: true },
         { label: say("col.side") }]}
       rows={rows}
+      {...(empty ? {} : { explain: (r: number, c: number) => {
+        if (c !== 1 && c !== 2) return undefined;
+        const side = c === 1 ? "debit" : "credit";
+        if (r === tb.rows.length) {
+          return trialTotalExplain(say, tb, side, acct);
+        }
+        const code = tb.rows[r]?.accountCode;
+        return code == null ? undefined
+          : trialRowExplain(say, api.ledger.journals, code, side, acct);
+      } })}
       {...(empty ? {} : { total: [say("col.total"), money(tb.totals.debit),
         money(tb.totals.credit), "", ""] })}
       {...(empty ? { empty: { title: say("t.none") } } : {})}

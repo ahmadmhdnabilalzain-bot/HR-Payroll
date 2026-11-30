@@ -32,6 +32,17 @@ describe("DataTable", () => {
     expect(screen.getByText("30.00")).toBeTruthy();
   });
 
+  it("can name a row with a row header and carry a data hook", () => {
+    wrap(<DataTable caption="Bills" columns={[
+      { ...cols[0]!, rowHead: true }, cols[1]!]} rows={rows}
+    rowKey={(r) => r.id}
+    rowData={(r) => ({ "data-box": r.id })} />);
+    expect(screen.getAllByRole("rowheader").length).toBe(2);
+    expect(document.querySelector("tr[data-box=a]")).not.toBeNull();
+    // The amount stays a cell at the end.
+    expect(screen.getByText("10.00").tagName).toBe("TD");
+  });
+
   it("shows the empty state instead of a bare table", () => {
     wrap(<DataTable caption="Bills" columns={cols} rows={[]}
       rowKey={(r: Row) => r.id} empty={<p>Nothing yet</p>} />);

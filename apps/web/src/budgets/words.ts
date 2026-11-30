@@ -50,6 +50,8 @@ export const EN = {
     "the reason. Older reasons stay as a history.",
   "ov.honest": "A budget is a plan. It posts no journal and changes no " +
     "figure in the books: the ledger is only read.",
+  "lst.budget": "Budget", "lst.prepared": "Prepared",
+  "lst.total": "Total", "lst.status": "Status",
   "plan.title": "Budgets", "plan.back": "Back to budgets",
   "plan.intro": "A budget for a financial year is a grid of cost centre, " +
     "account and twelve months. A signed-off budget is read only; a change " +

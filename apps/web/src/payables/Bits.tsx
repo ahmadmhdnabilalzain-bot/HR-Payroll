@@ -6,7 +6,9 @@ import { Money } from "../ui/Money";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import type { Fils } from "./model";
 import type { Pay } from "./usePay";
-import { PageHead, type Crumb, type HeaderState } from "../ui/templates";
+import { Status as MarkStatus, type Tone } from "../ui/Status";
+import { PageHead, type Crumb, type HeaderState, type HeaderTone }
+  from "../ui/templates";
 import { useWords, type Say, type WordKey } from "./words";
 import s from "./payables.module.css";
 
@@ -75,8 +77,21 @@ export function Tabs(p: { at: string; say: Say }) {
   );
 }
 
+/** The tone a bill, batch or supplier state reads in. */
+export const toneOf = (state: string): Tone =>
+  state === "booked" || state === "signed-off" || state === "paid"
+    ? "done" : state === "waiting" ? "check"
+      : state === "declined" ? "bad" : "neutral";
+
+/** The header's state word for the same state (shape and ink). */
+export const headerToneOf = (state: string): HeaderTone =>
+  state === "booked" || state === "signed-off" || state === "paid"
+    ? "success" : state === "waiting" ? "warning"
+      : state === "declined" ? "danger" : "neutral";
+
+/** One status mark: a dot and the word, never a filled pill. */
 export function Status(p: { state: string; word: string }) {
-  return <span className={s.status} data-state={p.state}>{p.word}</span>;
+  return <MarkStatus tone={toneOf(p.state)}>{p.word}</MarkStatus>;
 }
 
 export const crumb = (pay: Pay, key: WordKey, rest: string[]): ReactNode => (

@@ -49,6 +49,21 @@ describe("Fixed assets pages", () => {
     });
   }
 
+  it("lists the register as a table with cost and book value at the end",
+    async () => {
+      const { container } = show([], "hr", false);
+      await screen.findByRole("heading", { level: 1 });
+      const table = container.querySelector("table")!;
+      expect(table.querySelectorAll("tbody tr").length).toBeGreaterThan(0);
+      const heads = [...table.querySelectorAll("th[data-end]")]
+        .map((h) => h.textContent);
+      expect(heads).toEqual(["Cost", "Net book value"]);
+      // The tag and the description are two cells, not one string.
+      expect(table.querySelector("tbody td")?.textContent)
+        .toMatch(/^FA-\d+$/);
+      expect(container.querySelector("[data-state]")).toBeNull();
+    });
+
   it("shows amounts when they are not hidden", async () => {
     const { container } = show(["fa-s3"], "hr", false);
     await screen.findByRole("heading", { level: 1 });

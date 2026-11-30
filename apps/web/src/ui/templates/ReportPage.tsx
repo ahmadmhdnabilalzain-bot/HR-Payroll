@@ -91,6 +91,8 @@ export function ReportPage(p: {
      * a short veil (pass the figure's Money with tween false). */
     swap?: string };
   chart?: ReactNode;
+  /** Sections under the table (they never push the table down). */
+  after?: ReactNode;
   columns: ReportColumn[];
   rows: Cell[][];
   /** The working behind a cell, by row and column, if it has one; the
@@ -283,6 +285,7 @@ export function ReportPage(p: {
       </table>
       </div>
       )}
+      {p.after}
       {note !== "" && (
         <p className={s.note}>{masked ? maskMoney(note) : note}</p>)}
       <PageFoot extra={p.foot} />

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import type { ReconPeriod } from "../demo/data/recon-types";
 import { formatDate, formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
@@ -38,10 +39,26 @@ export function Summary(p: { period: ReconPeriod }) {
   const c = r.result.counts;
   const loaded = r.loaded !== null;
   const open = c.open;
+  // The result is the pay-off of the page: after "Load and match" and
+  // after "Accept all" it comes into view, where the figures changed.
+  const card = useRef<HTMLElement>(null);
+  const seen = useRef({ loaded, open });
+  useEffect(() => {
+    const was = seen.current;
+    seen.current = { loaded, open };
+    if (was.loaded === loaded && was.open === open) return;
+    const el = card.current;
+    if (el === null) return;
+    const top = el.getBoundingClientRect().top;
+    if (top < 0 || top > window.innerHeight / 2) {
+      el.scrollIntoView?.({ block: "start" });
+    }
+  }, [loaded, open]);
   const signedBy = r.signed === null ? "" : `${whoIs(data, r.signed.by)}, ` +
     formatDate(r.signed.on, lang);
   return (
-    <section className={s.card} aria-label={tr("swRecon.sumLabel")}>
+    <section ref={card} className={`${s.card} ${s["summary"] ?? ""}`}
+      aria-label={tr("swRecon.sumLabel")}>
       <div className={s.cardHead}>
         <h2 className={s.h2}>{r.label}</h2>
         <Status tone={TONE[r.status]}>{statusWord(r.status, open)}</Status>

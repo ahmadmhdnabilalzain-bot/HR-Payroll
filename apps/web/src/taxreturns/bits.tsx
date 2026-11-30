@@ -4,6 +4,7 @@ import { Explainable, type Explanation } from "../components/explain";
 import { hrefOf } from "../demo/route";
 import { DownloadPdf, type PdfDoc } from "../pdf";
 import { Money } from "../ui/Money";
+import { Status, type Tone } from "../ui/Status";
 import { PageHead } from "../ui/templates";
 import s from "../otherpay/otherpay.module.css";
 import type { RetKind } from "./model";
@@ -16,6 +17,8 @@ export function Page(p: { say: Say; on: RetKind; title: string;
   state?: string; children: ReactNode }) {
   return (
     <div className={s.wrap}>
+      <PageHead title={p.title}
+        state={p.state === undefined ? undefined : { word: p.state }} />
       <nav aria-label={p.say("tabs.label")}>
         <ul className={s.tabs}>
           {(["vat", "ct"] as const).map((k) => (
@@ -26,8 +29,6 @@ export function Page(p: { say: Say; on: RetKind; title: string;
             </li>))}
         </ul>
       </nav>
-      <PageHead title={p.title}
-        state={p.state === undefined ? undefined : { word: p.state }} />
       {p.children}
     </div>
   );
@@ -45,10 +46,16 @@ export function Fig(p: { value: Fils | null; ex: Explanation;
   );
 }
 
-/** A plain-word pill: a stage or a line's status. */
+const DONE = new Set(["signed-off", "computed", "entered", "total",
+  "complete", "full", "none"]);
+const CHECK = new Set(["not-entered", "blocked", "waiting", "undecided",
+  "prepared", "reviewed", "incomplete"]);
+
+/** A status: a dot and the plain word, never a filled pill. */
 export function Pill(p: { state: string; children: ReactNode }) {
-  return <span className={s.status} data-state={p.state}>{p.children}
-  </span>;
+  const tone: Tone = DONE.has(p.state) ? "done"
+    : CHECK.has(p.state) ? "check" : "neutral";
+  return <Status tone={tone}>{p.children}</Status>;
 }
 
 /** The return as a PDF on the letterhead, in the page's language. The

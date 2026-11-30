@@ -1,5 +1,7 @@
 import { useMemo } from "react";
 import { Explainable } from "../components/explain";
+import { Tile, Tiles } from "../ui/Card";
+import { DataTable } from "../ui/DataTable";
 import s from "../otherpay/otherpay.module.css";
 import { Fig, Page, Pill, TaxPdf } from "./bits";
 import { docLabel, dueExplain, lineExplain, ncWords } from "./explain-vat";
@@ -41,45 +43,33 @@ function Problems(p: { t: Tax; v: VatView }) {
   );
 }
 
-function BoxRow(p: { t: Tax; v: VatView; l: VatLine; period: string }) {
-  const { t, v, l } = p;
-  const { say } = t;
-  const ex = lineExplain(v, l, t.ctx(p.period));
-  const cell = (x: typeof l.vat, col: "amount" | "vat" | "adjustment") =>
-    !l.cols.includes(col) ? null
-      : <Fig value={x} ex={ex} none={say(`st.${l.status}`)} />;
-  return (
-    <tr data-box={l.id}>
-      <th scope="row">{ex.title}</th>
-      <td className={s.num}>{cell(l.amount, "amount")}</td>
-      <td className={s.num}>{l.box === "15" ? <Explainable explanation={ex}>
-        {say(l.flag === null ? "box15.na" : l.flag ? "box15.yes"
-          : "box15.no")}</Explainable> : cell(l.vat, "vat")}</td>
-      <td className={s.num}>{cell(l.adj, "adjustment")}</td>
-      <td><Pill state={l.status}>{say(`st.${l.status}`)}</Pill></td>
-    </tr>
-  );
-}
-
 function Boxes(p: { t: Tax; v: VatView; period: string }) {
-  const { say } = p.t;
+  const { t, v } = p;
+  const { say } = t;
+  const exOf = (l: VatLine) => lineExplain(v, l, t.ctx(p.period));
+  const cell = (l: VatLine, x: VatLine["vat"],
+    col: "amount" | "vat" | "adjustment") => !l.cols.includes(col) ? null
+    : <Fig value={x} ex={exOf(l)} none={say(`st.${l.status}`)} />;
   return (
     <section aria-labelledby="vat-boxes" className={s.form}>
       <h2 id="vat-boxes" className={s.h2}>{say("boxes.title")}</h2>
       <p className={s.muted}>{say("boxes.lede")}</p>
-      <div className={s.scroll}>
-        <table className={s.table}>
-          <thead><tr>
-            <th scope="col">{say("col.box")}</th>
-            <th scope="col" className={s.num}>{say("col.amount")}</th>
-            <th scope="col" className={s.num}>{say("col.vat")}</th>
-            <th scope="col" className={s.num}>{say("col.adj")}</th>
-            <th scope="col">{say("col.status")}</th>
-          </tr></thead>
-          <tbody>{vatLines(p.v).map((l) => <BoxRow key={l.id} t={p.t}
-            v={p.v} l={l} period={p.period} />)}</tbody>
-        </table>
-      </div>
+      <DataTable caption={say("boxes.title")} rows={vatLines(v)}
+        rowKey={(l) => l.id} rowData={(l) => ({ "data-box": l.id })}
+        columns={[
+          { key: "box", head: say("col.box"), rowHead: true,
+            cell: (l) => exOf(l).title },
+          { key: "amount", head: say("col.amount"), end: true,
+            cell: (l) => cell(l, l.amount, "amount") },
+          { key: "vat", head: say("col.vat"), end: true, cell: (l) =>
+            l.box === "15" ? <Explainable explanation={exOf(l)}>
+              {say(l.flag === null ? "box15.na" : l.flag ? "box15.yes"
+                : "box15.no")}</Explainable> : cell(l, l.vat, "vat") },
+          { key: "adj", head: say("col.adj"), end: true,
+            cell: (l) => cell(l, l.adj, "adjustment") },
+          { key: "status", head: say("col.status"), cell: (l) =>
+            <Pill state={l.status}>{say(`st.${l.status}`)}</Pill> },
+        ]} />
     </section>
   );
 }
@@ -124,18 +114,19 @@ export function VatPage(p: { t: Tax }) {
     <Page say={say} on="vat" title={say("vat.title", { period })}
       state={say(`stage.${stage}`)}>
       <p className={s.honest}>{say("vat.lede")}</p>
-      <dl className={s.where}>
-        <dt>{say("f.period")}</dt><dd>{period}</dd>
-        <dt>{say("f.due")}</dt>
-        <dd><Explainable explanation={dueExplain(v, t.ctx(period))}>
-          {t.day(v.due.dueDate)}</Explainable></dd>
-        <dt>{say("f.stage")}</dt>
-        <dd><Pill state={stage}>{say(`stage.${stage}`)}</Pill>{" "}
-          <Pill state={r.status}>{say(`vst.${r.status}`)}</Pill></dd>
-        <dt>{say("f.payable")}</dt>
-        <dd><Fig value={r.box14} size="md" none={say("vst.incomplete")}
-          ex={lineExplain(v, b14, t.ctx(period))} /></dd>
-      </dl>
+      <Tiles cols={4}>
+        <Tile label={say("f.payable")} figure={<Fig value={r.box14}
+          size="lg" none={say("vst.incomplete")}
+          ex={lineExplain(v, b14, t.ctx(period))} />} />
+        <Tile label={say("f.period")} figure={<span className={s.small}>
+          {period}</span>} />
+        <Tile label={say("f.due")} figure={<span className={s.small}>
+          <Explainable explanation={dueExplain(v, t.ctx(period))}>
+            {t.day(v.due.dueDate)}</Explainable></span>} />
+        <Tile label={say("f.stage")} figure={<span className={s.small}>
+          <Pill state={stage}>{say(`stage.${stage}`)}</Pill>{" "}
+          <Pill state={r.status}>{say(`vst.${r.status}`)}</Pill></span>} />
+      </Tiles>
       <Problems t={t} v={v} />
       <Claims t={t} v={v} edit={edit} />
       <Portal t={t} v={v} edit={edit} />
