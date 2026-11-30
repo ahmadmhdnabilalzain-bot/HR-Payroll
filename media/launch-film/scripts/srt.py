@@ -4,7 +4,7 @@ import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 tl = json.load(open(os.path.join(ROOT, "src", "timeline.json")))
-out = sys.argv[1] if len(sys.argv) > 1 else "/tmp/claude-0/media/MubinFlow-launch-film.srt"
+out = sys.argv[1] if len(sys.argv) > 1 else "/tmp/claude-0/media/v2/MubinFlow-launch-film-v2.srt"
 
 def ts(x):
     h = int(x // 3600); m = int(x % 3600 // 60); s = x % 60
@@ -36,8 +36,18 @@ def wrap(t, w=42):
     return t
 
 n = 1; lines = []
+def merged(lines):
+    """Spoken list items that share a group (the module names) become one cue."""
+    out = []
+    for l in lines:
+        if out and l.get("grp") is not None and out[-1].get("grp") == l["grp"]:
+            out[-1] = {**out[-1], "text": out[-1]["text"] + " " + l["text"], "end": l["end"]}
+        else:
+            out.append(dict(l))
+    return out
+
 for sc in tl["scenes"]:
-    for l in sc["lines"]:
+    for l in merged(sc["lines"]):
         ps = pieces(l["text"]); tot = sum(len(p) for p in ps); t = l["start"]; d = l["end"] - l["start"]
         for p in ps:
             dd = d * len(p) / tot

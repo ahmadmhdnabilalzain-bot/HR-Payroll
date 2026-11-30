@@ -1,5 +1,6 @@
-node_modules/
+node_modules
 out/
 *.mp4
 *.wav
 *.png
+!public/shots/*.png

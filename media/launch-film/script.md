@@ -1,30 +1,30 @@
 # MubinFlow launch film: script (as recorded)
 
-Voice: Kokoro 82M, bm_george (British male), speed 0.94, local, no cloud. Length 205.2 s. 1920x1080, 30 fps.
+Voice: Kokoro 82M, bm_george (British male), speed 0.94, local, no cloud. Length 214.9 s. 1920x1080, 30 fps.
 
 All people and figures are the product's fictional demo data. Rules held: ink, paper and grey only; Sign off / Decide / Fix; no compliance or approval claims; no vendor names; nothing that is not built (no direct bank payment, no native app, no model calls: the command surface is described as answering from your own records).
 
-### S01 (0.0 s, 4.2 s)
+### S01 (0.0 s, 6.0 s)
 
-Screen: Ink. A paper hairline draws; 'Month end.' and '28 October' set in small type. No voice.
+Screen: Ink. A hairline draws as a month ruler (31 ticks, the 28th marked); 'Month end.' and '28 October' set small. Behind, out of focus, the figure begins to draw itself from hairline strokes. No voice.
 
 Voice: none.
 
 
 ## Act I. The problem everyone lives with
 
-### S02 (4.2 s, 7.6 s)
+### S02 (6.0 s, 8.1 s)
 
-Screen: Kinetic type: the first sentence in grey, then 'It pays its people.' large, with a short rule.
+Screen: Kinetic type built word by word on the voice: the first sentence in grey, then 'It pays its people.' large, with a short rule. The figure stays soft in the background.
 
 Voice:
 
 > Every month, a company does the same quiet, difficult thing.
 > It pays its people.
 
-### S03 (11.8 s, 13.9 s)
+### S03 (14.1 s, 14.2 s)
 
-Screen: Four sheets (Hours, Leave, Salaries, Books) arrive with their own headcounts (illustrative), then drift apart under a large not-equal sign.
+Screen: Four sheets (Hours, Leave, Salaries, Books) arrive on two depth planes with their own headcounts (illustrative), then drift apart under a large not-equal sign.
 
 Voice:
 
@@ -34,9 +34,9 @@ Voice:
 > The books belong to someone else.
 > And nothing agrees with anything.
 
-### S04 (25.6 s, 9.2 s)
+### S04 (28.2 s, 11.5 s)
 
-Screen: One figure, AED 933,730.94, with no context. 'Why is it this?' A silent beat.
+Screen: Rack focus: the figure, AED 933,730.94, resolves, locks digit by digit with the decimals last, with no context. 'Why is it this?' A silent beat.
 
 Voice:
 
@@ -46,9 +46,9 @@ Voice:
 
 ## Act II. One system that does the job properly
 
-### S05 (34.8 s, 9.7 s)
+### S05 (39.7 s, 10.1 s)
 
-Screen: A paper plane rises over the ink. Wordmark, a hairline, the descriptor, 'One platform.'
+Screen: Paper rises over the ink (the figure rides across the boundary and shrinks to a footnote). Wordmark builds letter by letter, a hairline, the descriptor, 'One platform.'
 
 Voice:
 
@@ -56,19 +56,19 @@ Voice:
 > HR, payroll and finance for companies in the UAE.
 > One platform.
 
-### S06 (44.5 s, 16.5 s)
+### S06 (49.8 s, 17.1 s)
 
-Screen: Home: the figure rolls up under a close camera that pulls back to the pay-run spine and KPI strip, then pushes to 'Review and sign off'.
+Screen: Chain 1, one camera over one world. The footnote figure flies to its place as the Home hero, the camera pulls back to the pay-run spine and KPI strip, then pushes to 'Review and sign off' under 'A decision.'
 
 Voice:
 
 > This is October.
-> Net pay for a hundred and forty-eight people: nine hundred and thirty-three thousand, seven hundred and thirty durr-hams, ninety-four fils.
+> Net pay for a hundred and forty-eight people: nine hundred and thirty-three thousand, seven hundred and thirty dirhams, ninety-four fils.
 > It is waiting for one thing. A decision.
 
-### S07 (61.1 s, 13.5 s)
+### S07 (66.9 s, 13.2 s)
 
-Screen: People workspace: list, record, tabs Time then Documents.
+Screen: The camera whips (directional motion blur) to the People workspace: list, record, tabs Time then Documents.
 
 Voice:
 
@@ -77,9 +77,9 @@ Voice:
 > Their hours. Their leave. Their documents and letters.
 > All kept in one place.
 
-### S08 (74.5 s, 25.4 s)
+### S08 (80.1 s, 25.8 s)
 
-Screen: Pay-run sign-off: the in-the-file figure rolls to 908,430.94; the held row is highlighted and the two Fix rows (14,500.00 and 10,800.00) appear.
+Screen: The camera whips to the Pay-run sign-off: the in-the-file figure rolls to 908,430.94; the held row is highlighted and the two Fix rows (14,500.00 and 10,800.00) appear; 'Held, and shown.' The camera then dives into the spine.
 
 Voice:
 
@@ -89,9 +89,9 @@ Voice:
 > Twenty-five thousand, three hundred held back, for two people with no valid payment account.
 > Held, and shown.
 
-### S09 (100.0 s, 19.7 s)
+### S09 (105.9 s, 19.6 s)
 
-Screen: A six-node chain, Attendance to Ledger, lights as spoken; a sample payroll posting (938,680.94 = 933,730.94 + 4,950.00).
+Screen: The spine becomes a six-node chain, Attendance to Ledger, lighting as spoken, with big type for each sentence; a sample payroll posting (938,680.94 = 933,730.94 + 4,950.00). An ink iris opens from the Ledger node.
 
 Voice:
 
@@ -100,9 +100,9 @@ Voice:
 > And when a run is signed off, it posts to the company's own ledger.
 > From attendance to ledger, one system.
 
-### S10 (119.7 s, 14.8 s)
+### S10 (125.5 s, 18.4 s)
 
-Screen: Ink. Eleven module names light in turn; 'One record underneath all of it.'
+Screen: Ink. The chain's hairline becomes the ribbon: eleven module names, each large word on its spoken beat, the ribbon lighting node by node; 'One record underneath all of it.'
 
 Voice:
 
@@ -114,9 +114,9 @@ Voice:
 
 ## Act III. The proof
 
-### S11 (134.5 s, 11.1 s)
+### S11 (143.9 s, 11.1 s)
 
-Screen: Home dims; the Why this number drawer lists the six changes from September's 926,410.18 to 933,730.94 and the file; then the four source statuses.
+Screen: The Home figure travels to the corner and the derivation unfolds from it: the six changes from September's 926,410.18 to 933,730.94 and the file; the four source statuses; 'Why this number.'
 
 Voice:
 
@@ -124,18 +124,18 @@ Voice:
 > Open it, and it shows the rule, the inputs, and how well each rule is sourced.
 > Why this number.
 
-### S12 (145.6 s, 10.7 s)
+### S12 (155.0 s, 10.6 s)
 
-Screen: Payslip sheet; the camera travels to 'Not computed on this payslip' and each line highlights.
+Screen: A payslip slides under a slow camera to 'Not computed on this payslip'; each line highlights.
 
 Voice:
 
 > Every payslip also says, plainly, what was not calculated.
 > A system that lists its limits is one you can plan around.
 
-### S13 (156.2 s, 15.7 s)
+### S13 (165.6 s, 15.4 s)
 
-Screen: Two named people (signs off, releases); a chained audit table; one entry edited; the check line reads 'Chain broken at entry 11: its fingerprint no longer matches'.
+Screen: Two named people (signs off, releases); a chained audit rail; one entry edited; the check line reads 'Chain broken at entry 11: its fingerprint no longer matches'.
 
 Voice:
 
@@ -143,18 +143,18 @@ Voice:
 > One person signs. A different person releases.
 > Every step lands in an audit trail that is chained, so if a line is changed, the check says so.
 
-### S14 (171.9 s, 7.8 s)
+### S14 (181.0 s, 7.9 s)
 
-Screen: The Hide amounts switch flips; the screen, an export grid and the payslip PDF all mask their figures.
+Screen: The Hide amounts switch flips and a sweep passes: the screen, an export grid and the payslip PDF all mask their figures.
 
 Voice:
 
 > One switch hides every amount.
 > On screen. In exports. On the PDF.
 
-### S15 (179.7 s, 12.3 s)
+### S15 (188.9 s, 12.3 s)
 
-Screen: Arabic Home (strings from the product's right-to-left page), the phone Home, then the command surface answering 'overtime in october' from records.
+Screen: Split screen. The real Arabic, right-to-left Home beside the real phone Home in a phone frame (phone Home scrolls); then the command surface answering 'overtime in october' from records.
 
 Voice:
 
@@ -165,18 +165,18 @@ Voice:
 
 ## Close
 
-### S16 (192.0 s, 8.2 s)
+### S16 (201.2 s, 8.7 s)
 
-Screen: Ink. 'Figures you can question, and a trail you can check.'
+Screen: Ink. The wordmark moves to the corner; 'Figures you can question, and a trail you can check.' builds on the voice; the month ruler returns and the 28th lights.
 
 Voice:
 
 > MubinFlow.
 > Figures you can question, and a trail you can check.
 
-### S17 (200.2 s, 5.0 s)
+### S17 (209.9 s, 5.0 s)
 
-Screen: Paper. MubinFlow wordmark only. No voice.
+Screen: Paper opens from the centre. MubinFlow wordmark only. No voice.
 
 Voice: none.
 

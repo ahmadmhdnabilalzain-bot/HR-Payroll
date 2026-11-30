@@ -6,26 +6,36 @@ vo = json.load(open(os.path.join(ROOT, "vo", "vo.json")))
 tl = json.load(open(os.path.join(ROOT, "src", "timeline.json")))
 dur = {s["id"]: s for s in tl["scenes"]}
 vis = {
-    "S01": "Ink. A paper hairline draws; 'Month end.' and '28 October' set in small type. No voice.",
-    "S02": "Kinetic type: the first sentence in grey, then 'It pays its people.' large, with a short rule.",
-    "S03": "Four sheets (Hours, Leave, Salaries, Books) arrive with their own headcounts (illustrative), then drift apart under a large not-equal sign.",
-    "S04": "One figure, AED 933,730.94, with no context. 'Why is it this?' A silent beat.",
-    "S05": "A paper plane rises over the ink. Wordmark, a hairline, the descriptor, 'One platform.'",
-    "S06": "Home: the figure rolls up under a close camera that pulls back to the pay-run spine and KPI strip, then pushes to 'Review and sign off'.",
-    "S07": "People workspace: list, record, tabs Time then Documents.",
-    "S08": "Pay-run sign-off: the in-the-file figure rolls to 908,430.94; the held row is highlighted and the two Fix rows (14,500.00 and 10,800.00) appear.",
-    "S09": "A six-node chain, Attendance to Ledger, lights as spoken; a sample payroll posting (938,680.94 = 933,730.94 + 4,950.00).",
-    "S10": "Ink. Eleven module names light in turn; 'One record underneath all of it.'",
-    "S11": "Home dims; the Why this number drawer lists the six changes from September's 926,410.18 to 933,730.94 and the file; then the four source statuses.",
-    "S12": "Payslip sheet; the camera travels to 'Not computed on this payslip' and each line highlights.",
-    "S13": "Two named people (signs off, releases); a chained audit table; one entry edited; the check line reads 'Chain broken at entry 11: its fingerprint no longer matches'.",
-    "S14": "The Hide amounts switch flips; the screen, an export grid and the payslip PDF all mask their figures.",
-    "S15": "Arabic Home (strings from the product's right-to-left page), the phone Home, then the command surface answering 'overtime in october' from records.",
-    "S16": "Ink. 'Figures you can question, and a trail you can check.'",
-    "S17": "Paper. MubinFlow wordmark only. No voice.",
+    "S01": "Ink. A hairline draws as a month ruler (31 ticks, the 28th marked); 'Month end.' and '28 October' set small. Behind, out of focus, the figure begins to draw itself from hairline strokes. No voice.",
+    "S02": "Kinetic type built word by word on the voice: the first sentence in grey, then 'It pays its people.' large, with a short rule. The figure stays soft in the background.",
+    "S03": "Four sheets (Hours, Leave, Salaries, Books) arrive on two depth planes with their own headcounts (illustrative), then drift apart under a large not-equal sign.",
+    "S04": "Rack focus: the figure, AED 933,730.94, resolves, locks digit by digit with the decimals last, with no context. 'Why is it this?' A silent beat.",
+    "S05": "Paper rises over the ink (the figure rides across the boundary and shrinks to a footnote). Wordmark builds letter by letter, a hairline, the descriptor, 'One platform.'",
+    "S06": "Chain 1, one camera over one world. The footnote figure flies to its place as the Home hero, the camera pulls back to the pay-run spine and KPI strip, then pushes to 'Review and sign off' under 'A decision.'",
+    "S07": "The camera whips (directional motion blur) to the People workspace: list, record, tabs Time then Documents.",
+    "S08": "The camera whips to the Pay-run sign-off: the in-the-file figure rolls to 908,430.94; the held row is highlighted and the two Fix rows (14,500.00 and 10,800.00) appear; 'Held, and shown.' The camera then dives into the spine.",
+    "S09": "The spine becomes a six-node chain, Attendance to Ledger, lighting as spoken, with big type for each sentence; a sample payroll posting (938,680.94 = 933,730.94 + 4,950.00). An ink iris opens from the Ledger node.",
+    "S10": "Ink. The chain's hairline becomes the ribbon: eleven module names, each large word on its spoken beat, the ribbon lighting node by node; 'One record underneath all of it.'",
+    "S11": "The Home figure travels to the corner and the derivation unfolds from it: the six changes from September's 926,410.18 to 933,730.94 and the file; the four source statuses; 'Why this number.'",
+    "S12": "A payslip slides under a slow camera to 'Not computed on this payslip'; each line highlights.",
+    "S13": "Two named people (signs off, releases); a chained audit rail; one entry edited; the check line reads 'Chain broken at entry 11: its fingerprint no longer matches'.",
+    "S14": "The Hide amounts switch flips and a sweep passes: the screen, an export grid and the payslip PDF all mask their figures.",
+    "S15": "Split screen. The real Arabic, right-to-left Home beside the real phone Home in a phone frame (phone Home scrolls); then the command surface answering 'overtime in october' from records.",
+    "S16": "Ink. The wordmark moves to the corner; 'Figures you can question, and a trail you can check.' builds on the voice; the month ruler returns and the 28th lights.",
+    "S17": "Paper opens from the centre. MubinFlow wordmark only. No voice.",
 }
 act = {"S02": "Act I. The problem everyone lives with", "S05": "Act II. One system that does the job properly",
        "S11": "Act III. The proof", "S16": "Close"}
+def merged_text(lines):
+    out = []
+    for l in lines:
+        if out and l.get("grp") is not None and out[-1][1] == l["grp"]:
+            out[-1] = (out[-1][0] + " " + l["text"], l["grp"])
+        else:
+            out.append((l["text"], l.get("grp")))
+    return [t for t, _ in out]
+
+
 o = ["# MubinFlow launch film: script (as recorded)\n",
      f"Voice: Kokoro 82M, {vo['voice']} (British male), speed {vo['speed']}, local, no cloud. Length {tl['total']:.1f} s. 1920x1080, 30 fps.\n",
      "All people and figures are the product's fictional demo data. Rules held: ink, paper and grey only; Sign off / Decide / Fix; no compliance or approval claims; no vendor names; nothing that is not built (no direct bank payment, no native app, no model calls: the command surface is described as answering from your own records).\n"]
@@ -38,7 +48,7 @@ for sc in vo["scenes"]:
     o.append(f"Screen: {vis[i]}\n")
     if sc["lines"]:
         o.append("Voice:\n")
-        o += [f"> {l['text']}" for l in sc["lines"]]
+        o += [f"> {t}" for t in merged_text(sc["lines"])]
         o.append("")
     else:
         o.append("Voice: none.\n")

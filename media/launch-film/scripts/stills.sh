@@ -1,12 +1,9 @@
 #!/usr/bin/env bash
-# Usage: scripts/stills.sh 120 300 ...   -> /tmp/claude-0/media/stills/f<frame>.png (half size)
-# Renders each frame as a still. Heavy: runs under the media lock.
+# Render stills for frame QA: bash scripts/stills.sh <label> <frame> [<frame> ...]  -> /tmp/claude-0/media/v2/qa/<label>_<frame>.png
 set -euo pipefail
 cd "$(dirname "$0")/.."
-OUT=/tmp/claude-0/media/stills
-mkdir -p "$OUT"
-for f in "$@"; do
-  flock /tmp/claude-0/media.lock nice -n 19 npx remotion still src/index.ts Film "$OUT/f$f.png" \
-    --frame="$f" --scale=0.5 --browser-executable=/usr/bin/google-chrome >/dev/null 2>"$OUT/err.log" || { echo "fail $f"; tail -5 "$OUT/err.log"; }
+L=$1; shift
+for fr in "$@"; do
+  flock /tmp/claude-0/media.lock nice -n 10 npx remotion still src/index.ts Film "/tmp/claude-0/media/v2/qa/${L}_${fr}.png" --frame="$fr" \
+    --browser-executable=/usr/bin/google-chrome --log=error --scale=${SCALE:-0.5}
 done
-echo done
