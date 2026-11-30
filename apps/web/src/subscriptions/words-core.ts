@@ -189,6 +189,9 @@ export const EN_CORE = {
   "ex.churnStep": "{lost} lost of {start}",
   "ex.churnNot": "New contracts won during the year are not counted.",
   "ex.ownRule": "This product's own rule",
+  "ov.renewLine": "{n} days left, ends {end}",
+  "ov.byTemplate": "By industry template",
+  "ov.tplLine": "{n} contract(s), monthly recurring revenue",
 } as const;
 
 export const AR_CORE: Record<keyof typeof EN_CORE, string> = {
@@ -378,4 +381,7 @@ export const AR_CORE: Record<keyof typeof EN_CORE, string> = {
   "ex.churnStep": "فُقد {lost} من {start}",
   "ex.churnNot": "العقود الجديدة خلال السنة غير محسوبة.",
   "ex.ownRule": "قاعدة هذا المنتج نفسها",
+  "ov.renewLine": "بقي {n} يوماً، تنتهي في {end}",
+  "ov.byTemplate": "حسب قالب القطاع",
+  "ov.tplLine": "{n} من العقود، الإيراد الشهري المتكرر",
 };

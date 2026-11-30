@@ -34,7 +34,7 @@ describe("contracts and billing runs", () => {
   it("adds a contract on a plan with the term's end date", () => {
     const s = add(start());
     const c = last(s);
-    expect(c.ref).toBe("SUB-0007");
+    expect(c.ref).toBe("SUB-0012");
     expect(c.endDate).toBe("2027-10-01");
     expect(c.price).toBe(180_000);
     expect(c.opening).toBe(false);
@@ -112,7 +112,9 @@ describe("pause, resume and cancel", () => {
       to: "2026-11-10" });
     expect(nextPeriod(c)!.from).toBe("2026-12-02");
     expect(c.endDate).toBe("2027-11-01");
-    expect(c.cur).toBeNull();
+    // 22 paid days were ahead at the pause: a billed remnant stays.
+    expect(c.cur).toEqual({ from: "2026-11-10", to: "2026-12-02",
+      price: 180_000 });
   });
 
   it("a pause that began just before the next cycle", () => {
@@ -159,11 +161,11 @@ describe("pause, resume and cancel", () => {
   });
 
   it("renew extends the end; cancelled cannot renew", () => {
-    const s = go(add(start()), { type: "subs-renew", id: "sub-7",
+    const s = go(add(start()), { type: "subs-renew", id: "sub-12",
       termMonths: 6, ...base });
     expect(last(s).endDate).toBe("2028-04-01");
     expect(last(s).renewals).toBe(1);
-    expect(go(s, { type: "subs-renew", id: "sub-7", termMonths: 0,
+    expect(go(s, { type: "subs-renew", id: "sub-12", termMonths: 0,
       ...base })).toBe(s);
     expect(go(start(), { type: "subs-renew", id: "sub-5", termMonths: 6,
       ...base })).toEqual(start());
@@ -281,7 +283,36 @@ describe("the controller's review rules", () => {
     const c = last(r);
     expect(c.k).toBe(0);
     expect(c.anchor).toBe("2026-12-02");
-    expect(c.cur).toBeNull();
+    expect(c.cur).toEqual({ from: "2026-11-10", to: "2026-12-02",
+      price: 180_000 });
+  });
+
+  it("a plan change right after resume is pro rated on the remnant", () => {
+    const s0 = bill(add(start()));
+    const id = last(s0).id;
+    let s = go(s0, { type: "subs-pause", id, date: "2026-10-10", ...base });
+    s = go(s, { type: "subs-resume", id, date: "2026-11-10", ...base });
+    s = go(s, { type: "subs-change", id, toPlanId: "tpl-gym-gold-a",
+      date: "2026-11-21", ...base });
+    const ch = last(s).changes[0]!;
+    expect(ch.totalDays).toBe(22);
+    expect(ch.unusedDays).toBe(11);
+    expect(ch.credit).toBe(90_000);
+    expect(ch.charge).toBe(75_000);
+    expect(ch.carried).toBe(15_000);
+  });
+
+  it("a cycle change after the old period ended anchors no earlier than "
+    + "the change day", () => {
+    let s = bill(add(start()));
+    const id = last(s).id;
+    s = go(s, { type: "subs-change", id, toPlanId: "tpl-gym-gold-a",
+      date: "2026-12-15", ...base });
+    const c = last(s);
+    expect(c.cycle).toBe("annual");
+    expect(c.k).toBe(0);
+    expect(c.anchor).toBe("2026-12-15");
+    expect(nextPeriod(c)!.from).toBe("2026-12-15");
   });
 
   it("a change of cycle prices the new plan on the old cycle", () => {

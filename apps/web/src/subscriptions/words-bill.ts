@@ -187,6 +187,30 @@ export const EN_BILL = {
   "exb.fromTemplate": "The industry template",
   "exb.remRule": "A reminder shows {days} days before the term ends.",
   "exb.remNot": "Renewing is a person's choice. Nothing renews itself.",
+  "bl.def.title": "Deferred revenue schedule",
+  "bl.def.intro": "Each net amount is earned day by day over its service " +
+    "days. What is not yet earned is deferred.",
+  "bl.def.tie": "Tie-out to account 2420, Deferred revenue",
+  "bl.def.booked": "Booked in account 2420",
+  "bl.def.opening": "Opening history, not in the books",
+  "bl.def.total": "Total deferred",
+  "bl.def.none": "Nothing is deferred.",
+  "bl.def.kind": "Where it is held",
+  "bl.def.kindBooks": "In the books (account 2420)",
+  "bl.def.kindOpening": "Opening history, held outside the books",
+  "bl.def.earned": "Earned",
+  "bl.def.next": "Still to earn, by month",
+  "bl.def.later": "Later",
+  "bl.def.exTitle": "Deferred revenue",
+  "bl.def.exBooks": "Signed off in Sales: the unearned part sits in " +
+    "account 2420.",
+  "bl.def.exOpening": "Opening history: no invoice here, so nothing is " +
+    "booked; shown so the schedule is whole.",
+  "bl.def.exRule": "Net less revenue earned so far; earned is spread " +
+    "over the service days.",
+  "rn.dueTitle": "Reminders due",
+  "rn.dueNone": "No term ends inside its reminder window.",
+  "rn.dueLine": "{n} days left, ends {end}",
 } as const;
 
 export const AR_BILL: Record<keyof typeof EN_BILL, string> = {
@@ -371,4 +395,28 @@ export const AR_BILL: Record<keyof typeof EN_BILL, string> = {
   "exb.fromTemplate": "قالب القطاع",
   "exb.remRule": "يظهر التذكير قبل {days} يوماً من انتهاء المدة.",
   "exb.remNot": "التجديد قرار شخص. لا شيء يتجدد من تلقاء نفسه.",
+  "bl.def.title": "جدول الإيرادات المؤجلة",
+  "bl.def.intro": "يُكتسب كل مبلغ صافٍ يوماً بيوم على مدى أيام الخدمة. " +
+    "وما لم يُكتسب بعد يبقى مؤجلاً.",
+  "bl.def.tie": "التسوية مع حساب 2420، الإيرادات المؤجلة",
+  "bl.def.booked": "المسجل في حساب 2420",
+  "bl.def.opening": "السجل الافتتاحي، خارج الدفاتر",
+  "bl.def.total": "إجمالي المؤجل",
+  "bl.def.none": "لا يوجد شيء مؤجل.",
+  "bl.def.kind": "أين يُحتفظ به",
+  "bl.def.kindBooks": "في الدفاتر (حساب 2420)",
+  "bl.def.kindOpening": "السجل الافتتاحي، خارج الدفاتر",
+  "bl.def.earned": "المكتسب",
+  "bl.def.next": "ما يُكتسب لاحقاً، حسب الشهر",
+  "bl.def.later": "لاحقاً",
+  "bl.def.exTitle": "الإيراد المؤجل",
+  "bl.def.exBooks": "تم التوقيع عليها في المبيعات: الجزء غير المكتسب في " +
+    "حساب 2420.",
+  "bl.def.exOpening": "سجل افتتاحي: لا فاتورة هنا، فلا شيء مسجل في " +
+    "الدفاتر؛ يُعرض ليكتمل الجدول.",
+  "bl.def.exRule": "الصافي مطروحاً منه الإيراد المكتسب حتى الآن؛ ويوزَّع " +
+    "المكتسب على أيام الخدمة.",
+  "rn.dueTitle": "تذكيرات مستحقة",
+  "rn.dueNone": "لا تنتهي مدة ضمن فترة التذكير.",
+  "rn.dueLine": "بقي {n} يوماً، تنتهي في {end}",
 };

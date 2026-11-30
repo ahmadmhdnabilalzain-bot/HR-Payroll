@@ -3,6 +3,7 @@ import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
 import { Amt, Page, Tabs } from "./Bits";
 import { BillTable } from "./Billing-bills";
+import { Deferred } from "./Billing-deferred";
 import { Revenue } from "./Billing-revenue";
 import { pendingOf } from "./statement";
 import type { Subs } from "./useSubs";
@@ -67,6 +68,7 @@ export function Billing(p: { subs: Subs }) {
       <h2 className={s.h2}>{say("bl.billsTitle")}</h2>
       <BillTable subs={subs} />
       <Revenue subs={subs} />
+      <Deferred subs={subs} />
       <p className={s.honest}>{say("bl.honest")}</p>
     </Page>
   );

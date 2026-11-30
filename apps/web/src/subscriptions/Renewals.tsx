@@ -31,8 +31,28 @@ export function Renewals(p: { subs: Subs; id?: string }) {
       left, say(`rn.s.${shownState(c, today)}`),
       open ? say("rn.reminder") : ""];
   };
+  const soon = rows.filter((c) => reminderOpen(c, today, remindDays(c)));
+  const cards = (
+    <section aria-label={say("rn.dueTitle")}>
+      <h2 className={s.h2}>{say("rn.dueTitle")}</h2>
+      {soon.length === 0 && <p className={s.muted}>{say("rn.dueNone")}</p>}
+      <ul className={s.rows}>
+        {soon.map((c) => (
+          <li key={c.id} className={s.row}>
+            <div className={s.rowMain}>
+              <a href={hrefOf("subscriptions", "renewals", c.id)}>
+                <strong>{c.ref}</strong></a>
+              <span>{c.party.name}</span>
+              <span className={s.muted}>{say("rn.dueLine", {
+                n: daysLeft(c, today), end: subs.day(c.endDate) })}</span>
+            </div>
+            <div className={s.rowSide}>
+              <Status state="paused" word={say("rn.reminder")} /></div>
+          </li>))}
+      </ul>
+    </section>);
   return (
-    <ReportPage id="subs-renewals-title" title={say("rn.title")}
+    <ReportPage id="subs-renewals-title" chart={cards} title={say("rn.title")}
       period={say("rn.asOf", { day: subs.day(today) })}
       columns={[{ label: say("rn.contract") }, { label: say("rn.plan") },
         { label: say("rn.end") }, { label: say("rn.left"), end: true },

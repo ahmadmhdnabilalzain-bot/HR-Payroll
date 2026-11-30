@@ -71,7 +71,7 @@ describe("the default story does not move", () => {
     expect(dueReminders(start(), DAY)).toEqual([]);
     const s = add(start(), "tpl-gym-gold-m", "2025-11-16");
     const rows = dueReminders(s, DAY);
-    expect(rows.map((c) => c.id)).toEqual(["sub-7"]);
+    expect(rows.map((c) => c.id)).toEqual(["sub-12"]);
     expect(dueReminders({ ...s, role: "employee" }, DAY)).toEqual([]);
   });
 });
@@ -120,10 +120,10 @@ describe("sales invoicing ON: draft invoices", () => {
     s = go(s, { type: "subs-plan-add", ...base, f: { name: "Tiny",
       nameAr: "x", cycle: "monthly", price: 10_000, termMonths: 12,
       taxCode: "SR" } });
-    s = go(s, { type: "subs-change", id: "sub-7", toPlanId: "plan-1",
+    s = go(s, { type: "subs-change", id: "sub-12", toPlanId: "plan-1",
       date: "2026-10-05", ...base });
     s = go(s, { type: "subs-bill-run", through: "2026-11-01", ...base });
-    const mineBills = s.subs.bills.filter((x) => x.contractId === "sub-7");
+    const mineBills = s.subs.bills.filter((x) => x.contractId === "sub-12");
     for (const x of mineBills) {
       expect(x.invoiceId === null).toBe(x.net <= 0);
     }
@@ -267,5 +267,37 @@ describe("a fifth template, as pure data, needs no code", () => {
       on: DAY, reason: "" }, "gm");
     expect(mine(s)).toHaveLength(1);
     expect(mine(s)[0]!.lines[0]!.debit).toBe(600_000n);
+  });
+});
+
+describe("period locks in a revenue run", () => {
+  const lockNov = [{ kind: "period-ask", seq: 1, by: "a", on: DAY,
+    period: "2026-11", to: "soft-closed", reason: "close", posted: [] },
+  { kind: "period-decide", seq: 2, by: "b", on: DAY, of: 1,
+    verdict: "sign", note: "" },
+  { kind: "period-ask", seq: 3, by: "a", on: DAY, period: "2026-11",
+    to: "closed", reason: "close", posted: [] },
+  { kind: "period-decide", seq: 4, by: "b", on: DAY, of: 3,
+    verdict: "sign", note: "" }] as never;
+
+  it("skips a locked month's row and books the others", () => {
+    const s0 = { ...issued(), ledgerLog: lockNov } as DemoState;
+    const s = go(s0, { type: "subs-recognise", through: "2027-01-31",
+      ...base });
+    expect(s.subs.recs.map((r) => r.month)).toEqual(["2026-10",
+      "2026-12", "2027-01"]);
+    expect(s.subs.runs).toHaveLength(1);
+    expect(s.subs.runs[0]!.count).toBe(3);
+  });
+
+  it("a run with only locked rows left changes nothing", () => {
+    const s0 = { ...issued(), ledgerLog: lockNov } as DemoState;
+    // Through 30 Nov: October books, November is locked.
+    const s1 = go(s0, { type: "subs-recognise", through: "2026-11-30",
+      ...base });
+    expect(s1.subs.recs.map((r) => r.month)).toEqual(["2026-10"]);
+    // Nothing else is due that is open: the same state comes back.
+    expect(go(s1, { type: "subs-recognise", through: "2026-11-30",
+      ...base }).subs).toBe(s1.subs);
   });
 });
