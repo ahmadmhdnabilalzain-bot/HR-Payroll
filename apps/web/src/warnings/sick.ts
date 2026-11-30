@@ -88,7 +88,7 @@ export function unpaidSickByMisconduct(s: Pick<DemoState, "warnCases">,
 /** The checklist of a case: what the regulation asks to be held, and
  * whether it is. The statement is held once recorded on the case. */
 export interface CheckRow {
-  id: "authority" | "statement" | "medical";
+  id: "authority" | "awareness" | "statement" | "medical";
   held: boolean;
   /** Needed before HR may find the days unpaid. */
   required: boolean;
@@ -100,6 +100,10 @@ export function checklistOf(c: WarnCase): CheckRow[] {
   return [
     { id: "authority", held: x.authorityReport,
       required: x.ground === "alcohol-drugs" },
+    // ER Art 20: the worker's confirmed awareness of the instruction.
+    // It belongs to the safety ground only.
+    { id: "awareness", held: x.awareness === true,
+      required: x.ground === "safety-breach" },
     { id: "statement", held: c.statement !== null, required: true },
     { id: "medical", held: x.medicalReport, required: false },
   ];

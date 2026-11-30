@@ -177,8 +177,11 @@ export function ProbationPage() {
                       <td>{o.day(e.joiningDate)}</td>
                       <td>{last === undefined ? "" : o.day(last.end)}</td>
                       <td className={s.num}>{last?.months}</td>
-                      <td>{chk.flags.length === 0 ? say("flagNone")
-                        : chk.flags.map((f) => (
+                      <td>{chk.notChecked ? <span className={s.flag}
+                        data-not-checked="">{say("flagNoPack")}</span>
+                        : null}
+                        {chk.flags.length === 0 && !chk.notChecked
+                          ? say("flagNone") : chk.flags.map((f) => (
                           <span key={f} className={s.flag}>
                             {f === "second" ? say("flagSecond")
                               : say("flagOver")}</span>))}

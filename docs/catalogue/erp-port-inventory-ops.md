@@ -26,16 +26,14 @@ named. The generated appendix at the end lists every such file.
 
 ## 1. The short answer
 
-1. The earlier ERP is a demo-stage product, not a production-proven one. It
-   is untagged at 0.1.0, ran only on a demo host, never carried real
-   customer data, and its own final audit register says no category of its
+1. The earlier ERP is a demo-stage product, not a production-proven one. It is untagged at 0.1.0, has only a demo deployment (no production use is recorded in the repo), and its own final audit register says no category of its
    twelve passes outright and it "cannot say READY FOR PRODUCTION"
    (`docs/audit/J2-FINAL-RISK-REGISTER-AND-ROADMAP.md`: 375 findings, 53
    fixed, 68 partly, 230 open). Its requirement matrix rates 172 of 236
    requirements "Built" and 30 "Built (basic)", and the re-check "ran
    nothing": it is a reading of code and tests.
-2. What is strong: the pure calculation files. About 190 files in the
-   scoped domains (about 19,500 lines, about 1,600 test cases) import no
+2. What is strong: the pure calculation files. 191 files in the
+   scoped domains (about 20,000 lines, about 1,600 test cases) import no
    database and have a sibling test file that imports only vitest and the
    file under test. That is the reusable asset.
 3. What is not portable as code: everything that touches Prisma, the
@@ -48,9 +46,14 @@ named. The generated appendix at the end lists every such file.
    statutory constants, and line length.
 5. MubinFlow already holds engine or demo-scene code for part of this scope
    (ledger kernel, VAT, corporate tax, e-invoice ports, three-way match,
-   books close, bank feed, plus `apps/web/src/stock`, `purchase`, `fleet`,
-   `assets`, `budgets`, `recon`, `payables`, `books`). Where it overlaps, the
-   earlier ERP is a second opinion and a test-case donor, not a port.
+   books close, bank feed, payment-file layout registry and result matcher,
+   plus `apps/web/src/stock` with whole-fils average costing,
+   `purchase`, `fleet`, `assets` with straight-line depreciation, `budgets`,
+   `recon` with learned rules, `payables`, `books`). Those web scenes keep
+   their rules in the demo state, with no engine-side maths or tests. Where
+   the two overlap, the earlier ERP is a second opinion and a test-case donor;
+   where the engine has nothing, it is the source for the port. Each domain
+   below states which case applies.
 6. Missing in MubinFlow and present in the earlier ERP: manufacturing and
    MRP, landed cost, FIFO/LIFO layers, consolidation and intercompany,
    treasury and leases, projects and contracting certificates, ECL and NRV
@@ -111,7 +114,7 @@ named. The generated appendix at the end lists every such file.
 | # | Question | Why it matters | Suggested answer |
 |---|---|---|---|
 | D1 | Money type. MubinFlow engine: integer fils (`bigint` branded `Fils`), quantities in milli-units, rates in basis points, zod only, no floats. Earlier ERP: three styles (see classes below). | Every A2 and A3 file needs a mechanical swap or a rewrite. | Port to `bigint` fils with half-up rounding named per call. Do not add a decimal library to the engine. Keep a thin `money-shim` only inside a porting branch to prove parity against the original tests, then delete it. |
-| D2 | The word "yard". It is the earlier ERP's name for a warehouse, site or branch (about 30 portable files mention it). | Names leak into types and tests. | Rename to `site` or `warehouse` during the copy; keep test numbers. |
+| D2 | The word "yard". It is the earlier ERP's name for a warehouse, site or branch (19 of the portable files mention it). | Names leak into types and tests. | Rename to `site` or `warehouse` during the copy; keep test numbers. |
 | D3 | Statutory constants in code: VAT 5%, customs duty 5%, a fixed USD rate, working-day rules, retention and penalty percentages. | MubinFlow's rule: every statutory value is a rule-pack parameter with a source URL and a `sourced` or `unsourced` status. | Lift the constant into a param file, never copy the default. |
 | D4 | Line length and file size. Earlier ERP lines run to 200 columns and files to 600 lines; MubinFlow fails the build over 80 columns and wants files near 300 lines. | A "copy as is" file will not pass lint. | Run the formatter and split on copy; budget this in the effort estimate (it is most of the "low" effort). |
 
@@ -164,10 +167,13 @@ money class is in the appendix.
   reports, clearing, accrual) and migration `1801_ledger_kernel.sql`.
   Treat as comparison, not port.
 - A: `finance/open-items.ts` (needs companion `finance/statements.ts`, which
-  is class A2 with the ageing buckets), `finance/trial-balance-compare.ts`,
-  `finance/voucher-dates.ts`, `finance/accounting-policy-rules.ts`,
-  `finance/cost-centre-rule-core.ts`, `finance/closing/closing-lines.ts`,
-  `finance/closing/opening-rules.ts`.
+  is class A2 with the ageing buckets and one Prisma enum type),
+  `finance/voucher-dates.ts`, `finance/cost-centre-rule-core.ts`,
+  `finance/closing/opening-rules.ts`. Not clean after the closure check:
+  `finance/trial-balance-compare.ts` and `finance/closing/closing-lines.ts`
+  (their import chain reaches the database layer) and
+  `finance/accounting-policy-rules.ts` (needs the permission catalogue;
+  replaceable by one function argument).
 - B: `finance/posting.ts`, `journals.ts`, `journal-reversals.ts`,
   `periods.ts`, `control-account-guard.ts`, `posting-limit.ts`,
   `account-roles/roles.ts` (630 lines: the role catalogue, useful as a list
@@ -205,9 +211,12 @@ money class is in the appendix.
   (17 tests), `finance/party-ledger/dni-math.ts` (17 tests),
   `finance/custody/ageing.ts`, `finance/notes/adjusted-value.ts`,
   `finance/notes/vat.ts`, `finance/open-items.ts` (9 tests).
-- B: the dunning and interest rule files (`collections/dunning-math.ts`,
-  `interest-math.ts`, `worklist-math.ts`, `performance-math.ts`: logic with
-  light database edges; read before port), models in the files named above.
+- Pure but untested beside the file: `collections/dunning-math.ts`,
+  `worklist-math.ts`, `performance-math.ts` (plain numbers) and
+  `interest-math.ts` (Decimal, needs `lib/dates.ts`); their cases sit in
+  `collections/collections-math.test.ts` and `escalation.test.ts`, so port
+  that test file with them.
+- B: models in the files named above and the runs that call the maths.
 - C: collection worklist, customer card, notes screens.
 - Do not copy: any default dunning wording tied to a client's trade
   (letters), default ECL rates (tax and accounting advice needed).
@@ -230,21 +239,33 @@ money class is in the appendix.
   fixed (verified), with `cash-flow-methods-agree.test.ts`). Bank
   connectivity (EBICS) was built against test material only; the repo shows
   no real bank connection.
-- Overlap and ruling: MubinFlow has `packages/engine/src/bankfeed`
-  (228 lines, one test file), `payments/*` (1,115 lines),
-  `ledger/match.ts` (three-way bill match only) and
-  `apps/web/src/recon`. Owner ruling (LEDGER 2026-11-26, plan 6): no cards,
-  no payments, no bank payment files for now. So pain.001, MT101, EBICS,
-  positive-pay and cash pooling are parked: list them, do not port them.
+- Overlap: MubinFlow has `packages/engine/src/bankfeed` (a feed port that
+  delivers statement lines; 228 lines, one test file), `payments/*` (channel
+  and layout registry with demo layouts, and `match.ts`, which matches a
+  bank's result file back to the file that was sent), `ledger/match.ts`
+  (three-way bill match only) and `apps/web/src/recon` (a demo scene with
+  learned rules and an exception queue). What the engine does not have: a
+  statement-line to ledger-line matcher with confidence, a reconciliation
+  computation, or camt, BAI2 or detect-by-format statement parsers. That is
+  the gap this port fills.
+- Payment files: plan 6 ruling 27 (no bank payment files) concerned the
+  payouts report; later owner ruling 24bc ("build the function, do not
+  assume the bank") produced the layout registry. The earlier ERP's
+  `bank-formats/pain001`, `mt101` and `csv` are therefore candidates for real
+  layouts when a bank's template is known, not part of the first slice.
+  EBICS, positive-pay and cash pooling are out of scope for now.
 - A (integer fils, zero companions, safe first): `finance/cash/matching.ts`
   (13 tests), `recon-math.ts` (8), `cash-apply-rules.ts` (8; companion
   `matching.ts`), `cash-flow-math.ts` (7), `statement-parse.ts` (431 lines;
   11), `statement-camt.ts` (4; companions `statement-parse.ts`,
   `xml-read.ts`), `statement-bai2.ts` (4), `duplicate-ref.ts`, `weeks.ts`, `pdc-date-rule.ts`,
   `cheque-words.ts`, `bank-detail-rules.ts`, `vat-evidence-rules.ts`,
-  `transfer-file.ts`. Parked by ruling: `positive-pay-file.ts`,
+  `transfer-file.ts`. Later or never: `positive-pay-file.ts`,
   `cash-pool-math.ts`, `cash-pool-instruction-math.ts`,
-  `bank-link/ebics.ts`, `bank-link/xmldsig.ts`, `bank-link/cert-chain.ts`.
+  `bank-link/ebics.ts`, `bank-link/xmldsig.ts`, `bank-link/cert-chain.ts`
+  (they pass the closure check only in part and need signing keys and a
+  real bank). `vat-evidence-rules.ts` needs the permission catalogue.
+  `statement-bai2.ts` also needs `statement-detect.ts`.
 - B: payment-run and bank-format registry (`bank-formats/*`), statement
   follow-ups, recon sign-off and cheque lifecycle (rule files), the PDC
   holding rule (cheque held in a PDC account until the bank presents it).
@@ -301,27 +322,31 @@ money class is in the appendix.
 - Maturity: the UAE compliance review calls the tax engine "better than most"
   and also lists open items needing a tax agent (supplier due diligence,
   2026 executive regulation changes, rounding policy, 90-day export
-  evidence). Penalty module "partly out of date". Corporate tax computed and
-  posted per company, no tax group.
+  evidence). Penalty module "partly out of date". Corporate tax is computed and
+  posted per company, with carry-forward, deferred tax, temporary items and a
+  group working (`finance/ct/`).
 - Overlap: high. MubinFlow has `packages/engine/src/vat/*` (1,726 lines, 13
   test files), `tax/vat201*.ts`, `tax/corporate-tax.ts`. Do not port the
   VAT 201 logic; instead run the earlier ERP's `vat201.test.ts`,
   `boxes.test.ts`, `determine.test.ts` and `expense-vat-rules.test.ts`
   cases (about 67 tests) against MubinFlow's engine as a cross-check, and
   review every disagreement with a tax adviser.
-- Gap worth porting: the FTA audit file. `grep` finds no FAF code in
-  MubinFlow. `finance/fta/faf.ts` (318 lines) with `faf-rows.ts`,
-  `faf-data.ts`: A2, companions `fta/vat-lines.ts`, `fta/vat-reversal.ts`.
+- Gap worth porting: the FTA audit file. A search finds no FAF code in
+  MubinFlow. `finance/fta/faf.ts` (318 lines, 6 tests) is A2 and needs only
+  `money.ts`. `fta/vat-lines.ts` needs `tax/boxes.ts`; `fta/vat-reversal.ts`
+  needs `fta/vat201.ts`. `faf-rows.ts` needs the e-invoice code table and
+  `faf-data.ts` reads the database (class B).
 - A: `finance/fta/faf.ts`, `fta/vat-lines.ts`, `fta/vat-reversal.ts`,
   `fta/vat201.ts`, `tax/boxes.ts`, `tax/determine.ts`,
-  `tax/expense-vat-rules.ts`, `tax/filing-lines.ts`, `tax/journal-lines.ts`,
-  `tax/penalty.ts`, `tax/verification-rules.ts`, `finance/ct/compute.ts`,
+  `tax/expense-vat-rules.ts`, `tax/penalty.ts`, `tax/verification-rules.ts`, `finance/ct/compute.ts`,
   `ct/carry-calc.ts`, `ct/deferred-calc.ts`, `finance/corporate-tax.ts`.
 - B: the entry builders (`fta/vat-*-entries.ts`), filing lock and post-filing
   voids, `tax/` tables.
 - C: return and audit-file screens.
+- Not clean: `tax/filing-lines.ts` and `tax/journal-lines.ts` (their import
+  chain reaches the database layer).
 - Do not copy: the 5% constants and the penalty percentages as defaults
-  (rule-pack), the group TRN handling (P28 says it was wrong).
+  (rule-pack).
 
 ### 4.6 E-invoicing (UAE PINT AE)
 
@@ -343,7 +368,9 @@ money class is in the appendix.
   (`worker-outcomes.ts`, A1, tested), and `mandate.ts` date logic after
   checking against current official texts. Do not port `build-xml.ts`
   (411 lines, A2) without re-validating against the published rule set.
-- Do not copy: the sandbox-by-default setting, group identity handling.
+- Do not copy: the sandbox-by-default setting, and the handling of VAT group
+  members' e-invoice participant identity (the P28 audit found the group's
+  number used for all members, which the official guidelines do not allow).
 
 ### 4.7 Period close and year end
 
@@ -381,8 +408,10 @@ money class is in the appendix.
   lines, 15 tests. Models: 13 in `assets`, `asset-tax-book` and `leases`, plus a share of the 23 in `assets-treasury-extras`.
 - Maturity: depreciation and disposal audited; open finding ACC-06: a loss
   on asset disposal posted to depreciation expense (waits for a specialist).
-- Overlap: `apps/web/src/assets` (32 files, 3,155 lines) and
-  `ledger` depreciation. No lease accounting or tax book in MubinFlow.
+- Overlap: `apps/web/src/assets` (32 files, 3,155 lines) depreciates
+  straight line, monthly (`model.ts`), and posts through `postings.ts`. Not in
+  MubinFlow: declining balance and the other methods in `methods-calc.ts`,
+  lease accounting, tax book.
 - A: `assets/methods-calc.ts` (192 lines, 18 tests), `depreciation-calc.ts`
   (8), `available-for-use-rules.ts`, `leases/schedule-calc.ts` (200 lines, 10 tests), `leases/vat-rules.ts`.
 - B: depreciation run and reversal posting, disposal, tax book.
@@ -425,9 +454,13 @@ money class is in the appendix.
   reservations advisory (INV-005, fixed). Core fact to carry over: the books
   are moving average even where a FIFO setting exists.
 - Overlap: `apps/web/src/stock` is a 54-file, 6,369-line demo scene with
-  its own rules (`rules.ts`, `reserve.ts`, `counts.ts`, `reorder.ts`) and a
-  port contract to purchase (`docs/specs/2026-11-30-stock-purchase-port.md`).
-  No engine-side stock maths and no FIFO.
+  its own rules in whole fils (`rules.ts` already does weighted average cost
+  with half-up rounding; `reserve.ts`, `counts.ts`, `reorder.ts`) and a port
+  contract to purchase (`docs/specs/2026-11-30-stock-purchase-port.md`).
+  So `stock-math.ts` is a cross-check and test donor, not a first port. Not
+  in MubinFlow: FIFO or LIFO layers, batch and serial allocation, unit of
+  measure conversion, count buckets, MRP netting, bins and put-away, and any
+  of this as engine code with tests.
 - A: `inventory/stock-math.ts` (111 lines, 13 tests: receipt, issue,
   catch-weight; the heart of average costing), `cost-layers.ts` (6),
   `costing-method.ts`, `count-math.ts` (82), `count-buckets.ts`,
@@ -470,7 +503,7 @@ money class is in the appendix.
   `order-currency-math.ts` (184), `revision-diff.ts`,
   `statements/match.ts` (150), `statements/statement-file.ts`,
   `agreements/rules.ts`, `early-discount/rules.ts`, `expediting/rules.ts`,
-  `intake/ubl.ts` (153), `intake/line-match.ts`, `intake/rules.ts`,
+  `intake/ubl.ts` (153; needs an XML parser, the earlier ERP uses `@xmldom/xmldom`), `intake/line-match.ts`, `intake/rules.ts`,
   `intake/ubl-checks.ts`, `calculations.ts`, `matching.ts`,
   `prior-approval-rules.ts`, `void-rules.ts`, `weighed-bill-math.ts`.
   Companions: `lib/landed-cost-kinds.ts` and `manufacturing/costing2/cycle-math.ts`
@@ -517,7 +550,7 @@ money class is in the appendix.
   `inventory/stock-accounts-math.ts` and the account-role catalogue, so
   cut the account types out), `overhead/variance-split.ts` (162),
   `overhead/math.ts` (123), `outsourcing/math.ts` (231; 29 tests),
-  `costing2/cycle-math.ts`, `costing2/variance-math.ts`.
+  `costing2/cycle-math.ts` (3 tests); `costing2/variance-math.ts` has no test of its own.
 - B: production order and BOM tables, work-centre and routing tables,
   overhead pools, three-stage cost ledger (`costing3/*`), completion
   reversal, shop-floor capture rules, models in `manufacturing*.prisma`,
@@ -598,7 +631,7 @@ money class is in the appendix.
 - Overlap: none in MubinFlow (delivery text in `purchase` is receipt
   scheduling).
 - A: `yard/loading-math.ts` (68; 12 tests), `yard/release-rules.ts` (165),
-  `yard/doc-qr.ts` (82). Low value outside a trading or manufacturing
+  `yard/doc-qr.ts` (82; needs a QR library). Low value outside a trading or manufacturing
   customer.
 - B: delivery, proof and gate tables.
 - C: all mobile and yard pages.
@@ -654,27 +687,31 @@ money class is in the appendix.
 
 ### 5.1 By value to MubinFlow
 
-Value weighs: absent from MubinFlow today, sold as part of an HR, finance and
-ERP bundle, and quality of the evidence behind the earlier ERP's version.
+Value weighs three things: how much MubinFlow already has (checked in
+`packages/engine` and `apps/web/src`), whether the module is sold in a
+HR-led finance and ERP bundle, and how good the evidence behind the earlier
+ERP's version is. "Fills a gap" means the engine has nothing; "compare"
+means MubinFlow has it and the earlier code is a second opinion.
 
-| Rank | Domain | Why |
-|---|---|---|
-| 1 | Cash, bank, reconciliation (matching, parsers) | Reconciliation is a stated MubinFlow feature; engine has no matcher or camt/BAI2 parser; code is integer fils. Payment files are parked by ruling. |
-| 2 | Inventory maths | Stock is a sold module; engine has no stock maths; average costing, layers, counts, batch allocation, UoM. |
-| 3 | Purchase: landed cost, import costing, returns, RFQ, statement match | Fills the gap beside the existing purchase scene. |
-| 4 | Receivables: ECL, ageing, collections scoring, dunning, bad-debt relief | Absent from engine; high finance value. |
-| 5 | Budgets, cost centres, FX revaluation | `apps/web` has a budget scene; no engine maths or FX revaluation. |
-| 6 | Fixed assets and leases | Methods and IFRS 16 schedule fill a gap. |
-| 7 | Fleet (custody, fines, trip charge) | Direct match to the fleet spec. |
-| 8 | Manufacturing and MRP | Whole module missing; large, but pure files are very clean. Worth it only if manufacturing is a product module. |
-| 9 | VAT 201, corporate tax, FAF | Overlap; value is the FTA audit file and cross-check tests. |
-| 10 | Consolidation and intercompany | Valuable for groups; needs the database and structure first. |
-| 11 | Projects and contracting | Self-contained; only for a contracting vertical. |
-| 12 | Close and year end | Overlap with `books/close`; port flux and task rules only. |
-| 13 | Quality | Mostly database-bound; lessons rather than code. |
-| 14 | Treasury | Low for an HR-led bundle. |
-| 15 | Delivery and yard | Most client-shaped. |
-| 16 | E-invoicing | Reference only; the earlier ERP's own audit says it is not ready. |
+| Rank | Domain | Verdict | Why |
+|---|---|---|---|
+| 1 | Cash: statement parsers, matching, reconciliation maths (4.3) | Fills a gap behind a demo scene | Engine has a feed port and a result-file matcher but no statement-to-ledger matcher or reconciliation maths; code is integer fils with no companions. |
+| 2 | Inventory beyond average cost: layers, counts, batch allocation, UoM, MRP netting (4.10) | Fills a gap; average cost is compare | `apps/web/src/stock/rules.ts` already has whole-fils average cost. |
+| 3 | Purchase: landed cost, import costing, returns, RFQ, statement match (4.11) | Fills a gap | Order, bill and three-way match exist; landed cost does not. |
+| 4 | Receivables: ECL, NRV, scoring, dunning, bad-debt relief, ageing (4.2) | Fills a gap | Absent from engine; ageing only in a web scene. |
+| 5 | Budgets, cost-centre tree, FX revaluation (4.4) | Fills a gap behind a demo scene | `apps/web/src/budgets` has the screens, no engine maths. |
+| 6 | Fixed assets methods and leases (4.8) | Fills a gap | MubinFlow depreciates straight line only; no lease schedule. |
+| 7 | Fleet custody and fines (4.14) | Fills a gap behind a demo scene and spec | Same problem as `docs/specs/2026-11-29-fleet.md`. |
+| 8 | Ledger core and payables rules (4.1) | Compare | Ledger kernel exists; use the earlier ERP's posting matrix idea, immutability SQL and tests as a review checklist. |
+| 9 | Manufacturing and MRP (4.12) | Fills a gap (whole module) | Large; pure files very clean; value only if manufacturing is a product module. |
+| 10 | VAT 201, corporate tax, FAF (4.5) | Compare, plus one gap | Port FAF; run the earlier tests against MubinFlow's VAT. |
+| 11 | Consolidation and intercompany (4.17) | Fills a gap, needs database first | Group value. |
+| 12 | Projects and contracting (4.16) | Fills a gap, niche | Only for a contracting vertical. |
+| 13 | Close and year end (4.7) | Compare | Port flux and task rules only. |
+| 14 | Quality and consignment (4.13) | Lessons, little code | Mostly database-bound; the consignment flow is client-specific. |
+| 15 | Treasury (4.9) | Low | Low fit for an HR-led bundle. |
+| 16 | Delivery and yard (4.15) | Low | Most client-shaped block. |
+| 17 | E-invoicing (4.6) | Reference only | The earlier ERP's own audit says it is not ready; MubinFlow has ports. |
 
 ### 5.2 By porting effort (lowest first)
 
@@ -686,42 +723,48 @@ ERP bundle, and quality of the evidence behind the earlier ERP's version.
 | Low to medium | Inventory maths, purchase landed cost and returns | A2: Decimal to fils and milli; rescale test values. |
 | Medium | Receivables ECL and scoring, budgets, assets, leases, treasury | A2 and A3 mix; rule-pack parameters to extract. |
 | Medium | Manufacturing costing and completion | A3 floats plus account-role coupling to cut out. |
-| Medium to high | VAT/FAF, consolidation, projects | Companions and tax-adviser review. |
-| High | Anything in class B at scale: stock ledger, posting, close | New SQL, RLS, contract, routes, and an accountant's sign-off. |
-| Not worth it | E-invoice builder, EBICS and payment files, scaffolding, hire, delivery yard flows | Reference only or out of scope. |
+| Medium to high | FAF, consolidation, projects | Companions and tax-adviser review. |
+| High | Anything in class B at scale: stock ledger, posting, close, payables | New SQL, RLS, contract, routes, and an accountant's sign-off. |
+| Not worth it | E-invoice builder, EBICS, positive pay, scaffolding, hire, delivery yard flows | Reference only or out of scope. |
 
 ---
 
 ## 6. Top 10 ready-to-port items
 
 Ordered by value and effort together. Every path is under `src/server/` in
-the earlier ERP and has a sibling `.test.ts` that imports only vitest and
-the file itself (the tests of `stock-math`, `landed-cost`, `depreciation-calc`,
-`schedule-calc` and `urp-math` also import `money.ts`, which the swap
-handles).
+the earlier ERP. Each has a sibling `.test.ts` that imports the file itself,
+vitest and, for Decimal files, `money.ts` (swapped during the port). The
+exceptions are named: `finance/cash/xml-read.ts` and `finance/provisions/bands.ts`
+have no test of their own (covered by the camt and ECL tests);
+`statement-bai2.test.ts` also imports `statement-camt.ts` and
+`statement-detect.ts`; `ecl-math.test.ts` also imports `ecl-history.ts`;
+`allocate.test.ts` also imports `serial-states.ts`. None of the files in the
+table reaches the database layer (closure check in section 9).
 
 | # | Item | Exact files | Class | Tests |
 |---|---|---|---|---|
 | 1 | Bank statement matching and reconciliation | `finance/cash/matching.ts`, `recon-math.ts`, `cash-apply-rules.ts` | A1, integer fils | 13 + 8 + 8 |
-| 2 | Bank statement parsers | `finance/cash/statement-parse.ts`, `statement-camt.ts`, `statement-bai2.ts`, `xml-read.ts` | A1, integer fils | 11 + 4 + 4 |
-| 3 | Average-cost stock ledger maths | `inventory/stock-math.ts`, `cost-layers.ts`, `costing-method.ts`, `stock-accounts-math.ts` | A2 | 13 + 6 + 5 + 7 |
-| 4 | Counts, reservations, batch allocation, UoM | `inventory/count-math.ts`, `count-buckets.ts`, `reservation-math.ts`, `tracking/allocate.ts`, `uom/convert.ts` | A2 | 8 + 6 + 9 + 17 + 13 |
-| 5 | Landed cost and import costing | `purchase/landed-cost.ts`, `landed-cost-basis.ts`, `import-costing.ts`, `containers-math.ts` (+ `lib/landed-cost-kinds.ts`, `manufacturing/costing2/cycle-math.ts`) | A2 | 12 + 12 + 3 + 6 |
-| 6 | Time-phased MRP and capacity | `manufacturing/planning/engine.ts`, `capacity-load.ts`, `finite-schedule.ts`, `oee.ts` | A1 | 8 + 14 + 5 + 11 |
-| 7 | Expected credit loss, NRV, collections scoring, bad-debt relief | `finance/provisions/ecl-math.ts` (+ `bands.ts`), `nrv-math.ts`, `finance/collections/scoring-math.ts`, `finance/bad-debt/relief-math.ts` | A2/A3 | 20 + 9 + 17 |
-| 8 | Budgets, cost-centre tree, FX revaluation | `finance/planning/budget-math.ts`, `hierarchy.ts`, `budget-control-rules.ts`, `fx-math.ts` | A1/A3 | 15 + 4 + 6 + 24 |
-| 9 | Depreciation and lease schedule | `assets/methods-calc.ts`, `depreciation-calc.ts`, `leases/schedule-calc.ts` | A2 | 18 + 8 + 10 |
-| 10 | Vehicle custody and fine attribution | `fleet/custody-rules.ts`, `fine-status.ts`, `transport-calc.ts`, `renewals.ts` | A1/A2 | 12 + 11 + 7 + renewals |
+| 2 | Bank statement parsers | `finance/cash/statement-parse.ts`, `statement-camt.ts`, `statement-bai2.ts`, `statement-detect.ts`, `xml-read.ts` | A1, integer fils | 11 + 4 + 4 |
+| 3 | Stock layers, counts, reservations, batch allocation, UoM (average cost as cross-check) | `inventory/cost-layers.ts`, `count-math.ts`, `count-buckets.ts`, `reservation-math.ts`, `tracking/allocate.ts` (+ `serial-states.ts`), `uom/convert.ts`, `stock-math.ts` | A2 | 6 + 8 + 6 + 9 + 17 + 13 + 13 |
+| 4 | Landed cost and import costing | `purchase/landed-cost.ts`, `landed-cost-basis.ts`, `import-costing.ts`, `containers-math.ts` (+ `lib/landed-cost-kinds.ts`, `manufacturing/costing2/cycle-math.ts`) | A2 | 12 + 12 + 3 + 6 |
+| 5 | Expected credit loss, NRV, collections scoring, bad-debt relief | `finance/provisions/ecl-math.ts` (+ `bands.ts`, `ecl-history.ts`), `nrv-math.ts`, `finance/collections/scoring-math.ts` (+ the pure `dunning-math.ts`, `worklist-math.ts`), `finance/bad-debt/relief-math.ts` | A2/A3 | 20 + 10 + 9 + 17 |
+| 6 | Budgets, cost-centre tree, FX revaluation | `finance/planning/budget-math.ts`, `hierarchy.ts`, `budget-control-rules.ts`, `fx-math.ts` | A1/A3 | 15 + 4 + 6 + 24 |
+| 7 | Depreciation methods and lease schedule | `assets/methods-calc.ts`, `depreciation-calc.ts`, `leases/schedule-calc.ts` | A2 | 18 + 8 + 10 |
+| 8 | Vehicle custody and fine attribution | `fleet/custody-rules.ts`, `fine-status.ts`, `transport-calc.ts`, `renewals.ts` | A1/A2 | 12 + 11 + 7 + 5 |
+| 9 | Time-phased MRP and capacity | `manufacturing/planning/engine.ts`, `capacity-load.ts` (+ companion `manufacturing/costing.ts`), `finite-schedule.ts`, `oee.ts` | A1 | 8 + 14 + 5 + 11 |
+| 10 | FTA audit file | `finance/fta/faf.ts`, `vat-lines.ts` (+ `tax/boxes.ts`), `vat-reversal.ts` (+ `fta/vat201.ts`) | A2 | 6 + 20 (`boxes`) + vat201 cases |
 
-Next in line: `projects/certificate-math.ts` (21 tests),
-`finance/consolidation/translation-math.ts` and `urp-math.ts`,
-`finance/fta/faf.ts` (the FTA audit file, with `vat-lines.ts` and
-`vat-reversal.ts`), `manufacturing/costing.ts` (22 tests, rewrite to fils).
+The order differs from the value ranking on purpose: items 1 to 4 have no
+overlap with engine code, 5 to 8 need rule-pack parameters, 9 is a whole
+module, 10 needs a tax adviser. Next in line: `projects/certificate-math.ts`
+(21 tests), `finance/consolidation/translation-math.ts` and `urp-math.ts`,
+`manufacturing/costing.ts` (22 tests, rewrite to fils).
 
-Suggested first slice: items 1 to 3. They share no companions, two are
-already in integer fils, and they exercise the whole procedure once (rename,
-reformat to 80 columns, swap money, port tests, wire into
-`packages/engine/src/index.ts`).
+Suggested first slice: items 1 and 2. They share no companions, the
+arithmetic is already integer fils, and they exercise the whole procedure
+once (rename, reformat to 80 columns, port tests, wire into
+`packages/engine/src/index.ts`), after which the inventory and purchase
+slices follow.
 
 ---
 
@@ -778,17 +821,27 @@ reformat to 80 columns, swap money, port tests, wire into
 ## 9. Appendix: portable files, generated from the source tree
 
 Method: a file qualifies if it has a sibling `.test.ts` with at least one
-case, imports no database client, no `server-only`, no framework, and no
-action or audit helper. Money class: Int = integer fils or cents; Dec =
-`Prisma.Decimal` via `money.ts`; Flt = money in JS numbers (heuristic, check
-by hand); None = no money. "Out" = number of companion files outside the
-file's own folder (the names are in the domain sections above where it
-matters). ">80" = lines longer than 80 columns. "enum" = imports a Prisma
-enum type that needs a local replacement. Files in `hr/`, `sales/`,
-`scaffolding/`, `migration-intake/`, `assets/hire*` and platform folders are
-excluded.
+case and is in a scoped folder, and its whole import chain (not only its own
+imports) reaches no database client, no `server-only` file, no framework, no
+auth, approval, audit, sequence or action helper, and no outside package other
+than `zod`, `@prisma/client` types and `node:` modules. The check ran on the
+import closure: 14 candidates failed it (among them `finance/closing/closing-lines.ts`,
+`finance/trial-balance-compare.ts`, `tax/filing-lines.ts`, `tax/journal-lines.ts`,
+`imports/choice.ts`, `finance/accounting-policy-rules.ts`, `finance/cash/vat-evidence-rules.ts`,
+`purchase/intake/mailbox-rules.ts`) or need an outside library
+(`purchase/intake/ubl.ts` needs an XML parser, `yard/doc-qr.ts` a QR
+library) and are not listed. The check is a text scan, so a few false
+positives and misses are possible; confirm each file when its slice starts.
+Money class: Int = integer fils or cents; Dec = `Prisma.Decimal` via
+`money.ts`; Flt = money in JS numbers (heuristic, check by hand); None = no
+money. "Out" = number of companion files outside the file's own folder (the
+names matter in the domain sections above). ">80" = lines longer than 80
+columns. "enum" = imports a Prisma enum type that needs a local replacement.
+Files in `hr/`, `sales/`, `scaffolding/`, `migration-intake/`, `assets/hire*`
+and platform folders are excluded. Pure files without a sibling test are not
+listed (for example `finance/collections/dunning-math.ts`).
 
-Total: 193 files, 19,482 lines, 1,596 test cases.
+Total: 191 files, 20,006 lines, 1,623 test cases (after the closure check).
 
 ### Budgets, cost centres, currencies, planning
 
@@ -816,6 +869,8 @@ Total: 193 files, 19,482 lines, 1,596 test cases.
 | File (under `src/server/`) | Lines | Tests | Money | Out | >80 | enum |
 |---|---|---|---|---|---|---|
 | `finance/cash/bank-detail-rules.ts` | 47 | 7 | None | 0 | 13 |  |
+| `finance/cash/bank-link/cert-chain.ts` | 252 | 8 | None | 0 | 52 |  |
+| `finance/cash/bank-link/payment-status-rules.ts` | 42 | 3 | None | 1 | 15 |  |
 | `finance/cash/cash-apply-rules.ts` | 269 | 8 | Int | 0 | 54 |  |
 | `finance/cash/cash-flow-math.ts` | 279 | 7 | Int | 0 | 68 |  |
 | `finance/cash/cash-pool-instruction-math.ts` | 129 | 5 | None | 0 | 20 |  |
@@ -831,7 +886,6 @@ Total: 193 files, 19,482 lines, 1,596 test cases.
 | `finance/cash/statement-camt.ts` | 188 | 4 | Int | 0 | 44 |  |
 | `finance/cash/statement-parse.ts` | 432 | 11 | Int | 0 | 57 |  |
 | `finance/cash/transfer-file.ts` | 82 | 4 | Int | 1 | 7 |  |
-| `finance/cash/vat-evidence-rules.ts` | 47 | 5 | Flt | 3 | 17 |  |
 | `finance/cash/vat.ts` | 7 | 1 | Dec | 0 | 1 |  |
 | `finance/cash/weeks.ts` | 42 | 2 | None | 0 | 4 |  |
 
@@ -844,6 +898,8 @@ Total: 193 files, 19,482 lines, 1,596 test cases.
 | `finance/close/flux-rules.ts` | 91 | 8 | Flt | 0 | 18 |  |
 | `finance/close/subledgers.ts` | 170 | 7 | None | 0 | 22 | enum |
 | `finance/close/task-rules.ts` | 84 | 8 | None | 0 | 23 |  |
+| `finance/close/upload/parse.ts` | 256 | 6 | Dec | 2 | 43 | enum |
+| `finance/close/upload/workbook.ts` | 93 | 11 | None | 2 | 22 |  |
 | `finance/close/working-days.ts` | 35 | 4 | None | 0 | 5 |  |
 
 ### Consolidation
@@ -889,6 +945,16 @@ Total: 193 files, 19,482 lines, 1,596 test cases.
 | `fleet/renewals.ts` | 27 | 5 | None | 0 | 7 |  |
 | `fleet/statement-parse.ts` | 152 | 7 | Flt | 2 | 24 | enum |
 | `fleet/transport-calc.ts` | 71 | 7 | Dec | 0 | 24 |  |
+
+### Import helpers
+
+| File (under `src/server/`) | Lines | Tests | Money | Out | >80 | enum |
+|---|---|---|---|---|---|---|
+| `imports/busy-hours.ts` | 16 | 2 | None | 2 | 6 |  |
+| `imports/checks.ts` | 86 | 10 | Int | 0 | 15 |  |
+| `imports/csv.ts` | 229 | 24 | Flt | 0 | 53 |  |
+| `imports/fields.ts` | 364 | 24 | Flt | 0 | 92 |  |
+| `imports/references-plan.ts` | 59 | 3 | None | 0 | 12 |  |
 
 ### Intercompany
 
@@ -942,16 +1008,12 @@ Total: 193 files, 19,482 lines, 1,596 test cases.
 
 | File (under `src/server/`) | Lines | Tests | Money | Out | >80 | enum |
 |---|---|---|---|---|---|---|
-| `finance/accounting-policy-rules.ts` | 122 | 8 | Flt | 1 | 36 |  |
 | `finance/advice/status.ts` | 35 | 4 | None | 0 | 6 |  |
-| `finance/company-setup/switch-readiness.ts` | 61 | 5 | None | 7 | 17 |  |
 | `finance/corporate-tax.ts` | 71 | 7 | Dec | 0 | 19 |  |
 | `finance/cost-centre-rule-core.ts` | 43 | 4 | Flt | 0 | 12 |  |
 | `finance/custody/ageing.ts` | 35 | 4 | Flt | 0 | 6 |  |
-| `finance/legal-receivables/receipt-move-math.ts` | 14 | 4 | Dec | 0 | 6 |  |
 | `finance/open-items.ts` | 162 | 9 | Dec | 1 | 21 |  |
 | `finance/statements.ts` | 264 | 17 | Dec | 0 | 50 | enum |
-| `finance/trial-balance-compare.ts` | 50 | 7 | Int | 66 | 15 |  |
 | `finance/voucher-dates.ts` | 26 | 6 | None | 1 | 7 |  |
 
 ### Manufacturing
@@ -987,7 +1049,7 @@ Total: 193 files, 19,482 lines, 1,596 test cases.
 | File (under `src/server/`) | Lines | Tests | Money | Out | >80 | enum |
 |---|---|---|---|---|---|---|
 | `finance/notes/adjusted-value.ts` | 48 | 4 | Int | 0 | 5 |  |
-| `finance/notes/einvoice-document.ts` | 199 | 8 | Dec | 3 | 30 |  |
+| `finance/notes/einvoice-document.ts` | 199 | 8 | Dec | 3 | 30 | enum |
 | `finance/notes/printed-title.ts` | 22 | 2 | Flt | 0 | 12 |  |
 | `finance/notes/vat.ts` | 70 | 13 | Dec | 0 | 23 |  |
 
@@ -1021,11 +1083,9 @@ Total: 193 files, 19,482 lines, 1,596 test cases.
 | `purchase/expense-account-rules.ts` | 72 | 7 | Flt | 0 | 17 | enum |
 | `purchase/import-costing.ts` | 84 | 3 | Dec | 2 | 19 |  |
 | `purchase/intake/line-match.ts` | 104 | 8 | Flt | 4 | 15 |  |
-| `purchase/intake/mailbox-rules.ts` | 24 | 2 | None | 5 | 5 |  |
 | `purchase/intake/plan.ts` | 36 | 4 | Int | 0 | 11 |  |
 | `purchase/intake/rules.ts` | 134 | 14 | Flt | 4 | 29 |  |
 | `purchase/intake/ubl-checks.ts` | 32 | 4 | Flt | 4 | 10 |  |
-| `purchase/intake/ubl.ts` | 154 | 8 | Flt | 1 | 37 |  |
 | `purchase/item-lists/import-rules.ts` | 25 | 1 | None | 0 | 2 |  |
 | `purchase/item-lists/rules.ts` | 74 | 9 | None | 0 | 19 |  |
 | `purchase/landed-cost-basis.ts` | 89 | 12 | Dec | 2 | 28 |  |
@@ -1067,7 +1127,7 @@ Total: 193 files, 19,482 lines, 1,596 test cases.
 | `treasury/cheque-reference.ts` | 38 | 3 | None | 0 | 10 |  |
 | `treasury/treasury-calc.ts` | 122 | 14 | Dec | 0 | 16 |  |
 
-### VAT 201
+### VAT 201 and FTA audit file
 
 | File (under `src/server/`) | Lines | Tests | Money | Out | >80 | enum |
 |---|---|---|---|---|---|---|
@@ -1078,8 +1138,6 @@ Total: 193 files, 19,482 lines, 1,596 test cases.
 | `tax/boxes.ts` | 98 | 20 | Dec | 0 | 23 | enum |
 | `tax/determine.ts` | 206 | 15 | Flt | 0 | 49 | enum |
 | `tax/expense-vat-rules.ts` | 110 | 24 | Dec | 0 | 34 | enum |
-| `tax/filing-lines.ts` | 154 | 7 | Dec | 34 | 26 |  |
-| `tax/journal-lines.ts` | 126 | 5 | Dec | 34 | 26 |  |
 | `tax/penalty.ts` | 69 | 7 | Dec | 0 | 19 |  |
 | `tax/verification-rules.ts` | 74 | 8 | Flt | 0 | 15 |  |
 
@@ -1087,7 +1145,6 @@ Total: 193 files, 19,482 lines, 1,596 test cases.
 
 | File (under `src/server/`) | Lines | Tests | Money | Out | >80 | enum |
 |---|---|---|---|---|---|---|
-| `yard/doc-qr.ts` | 83 | 9 | None | 0 | 12 |  |
 | `yard/loading-math.ts` | 69 | 12 | None | 0 | 14 |  |
 | `yard/release-rules.ts` | 166 | 24 | None | 0 | 26 |  |
 
@@ -1095,5 +1152,4 @@ Total: 193 files, 19,482 lines, 1,596 test cases.
 
 | File (under `src/server/`) | Lines | Tests | Money | Out | >80 | enum |
 |---|---|---|---|---|---|---|
-| `finance/closing/closing-lines.ts` | 38 | 4 | Dec | 619 | 10 |  |
 | `finance/closing/opening-rules.ts` | 60 | 5 | None | 0 | 18 |  |

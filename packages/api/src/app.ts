@@ -29,6 +29,8 @@ import { registerHrRoutes } from "./routes/hr";
 import { registerMessagingRoutes } from "./messaging-channel/register";
 import { registerPrivacyRoutes } from "./privacy-removal/register";
 import { registerMonitorRoutes } from "./routes/monitor";
+import { registerWarningRoutes } from "./routes/warnings";
+import { registerProRoutes } from "./routes/pro";
 import {
   DEFAULT_SUBJECTS,
   registerExpenseApp,
@@ -104,11 +106,13 @@ export function createApp(deps: AppDeps, opts: ExpenseAppOpts = {}): App {
   registerTimeRoutes(app, deps);
   registerHrRoutes(app, deps);
   registerMonitorRoutes(app, deps);
-  registerMessagingRoutes(app, deps);
-  registerPrivacyRoutes(app, deps);
+  registerProRoutes(app, deps);
   registerExpenseApp(app, deps, opts);
   registerDocumentApp(app, deps);
   registerBiRoutes(app, deps);
+  registerWarningRoutes(app, deps);
+  registerMessagingRoutes(app, deps);
+  registerPrivacyRoutes(app, deps);
   registerCrmRoutes(app, deps);
   registerChannelApp(app, deps,
     handlerMap(opts.subjects ?? DEFAULT_SUBJECTS));

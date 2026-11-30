@@ -4,9 +4,9 @@ import { addMonthsClamped } from "../employment/calendar";
 import { TraceBuilder } from "../trace";
 import type { Traced } from "../trace-types";
 import {
-  labourPack,
   notComputedKey,
   numOf,
+  packOrNotComputed,
   textOf,
   type NotComputed,
 } from "./common";
@@ -25,9 +25,15 @@ export function retentionDue(
   clientMonths: number | null,
 ): Traced<RetentionDue> {
   parseIsoDate(lastActivityDate, "lastActivityDate");
-  const pack = labourPack(lastActivityDate);
-  const rule = textOf(pack, "retentionApplicantRule");
+  const pack = packOrNotComputed(lastActivityDate);
   const t = new TraceBuilder();
+  if ("reason" in pack) {
+    t.add({ id: "labour.retention.due", label: "Candidate data retention",
+      formula: "client period in months; none is set by law",
+      inputs: { lastActivityDate }, result: "not computed", rules: [] });
+    return { value: pack, trace: t.lines() };
+  }
+  const rule = textOf(pack, "retentionApplicantRule");
   if (clientMonths === null) {
     t.add({ id: "labour.retention.due", label: "Candidate data retention",
       formula: "client period in months; none is set by law",
@@ -54,6 +60,7 @@ export interface EmployeeFileKeep {
   keepUntilAtLeast: string;
   minYears: number;
   wording: string;
+  computed?: true;
 }
 
 const KEEP_WORDING = "As we read it, DL 33 Art 13(1): the worker's file " +
@@ -62,10 +69,17 @@ const KEEP_WORDING = "As we read it, DL 33 Art 13(1): the worker's file " +
 
 /** The earliest date an employee file may go, as information only. */
 export function employeeFileKeepUntil(endOfServiceDate: string):
-  Traced<EmployeeFileKeep> {
+  Traced<EmployeeFileKeep | NotComputed> {
   parseIsoDate(endOfServiceDate, "endOfServiceDate");
-  const years = numOf(labourPack(endOfServiceDate),
-    "retentionEmployeeFileMinYears");
+  const pack = packOrNotComputed(endOfServiceDate);
+  if ("reason" in pack) {
+    const n = new TraceBuilder();
+    n.add({ id: "labour.retention.employee-file", label: "Employee file",
+      formula: "end of service + minimum years (information)",
+      inputs: { endOfServiceDate }, result: "not computed", rules: [] });
+    return { value: pack, trace: n.lines() };
+  }
+  const years = numOf(pack, "retentionEmployeeFileMinYears");
   const date = addMonthsClamped(endOfServiceDate, years.v * 12);
   const t = new TraceBuilder();
   t.add({ id: "labour.retention.employee-file", label: "Employee file",

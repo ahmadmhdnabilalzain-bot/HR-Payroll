@@ -7,6 +7,7 @@ import { SickActions } from "./SickCase";
 import { parseSuggestionId, suggestionsFor } from "./suggest";
 import { SuggestActions } from "./Suggest";
 import { WarningsView } from "./WarningsView";
+import { Skeleton } from "../ui/Skeleton";
 
 /** The actions, in place, on the item page: a suggestion's book and
  * decline, or a case's statement, sign-off, grievance and take-back. */
@@ -22,7 +23,8 @@ function SuggestFix(p: { id: string }) {
 function WarningFix(p: { id: string }) {
   const { state } = useDemo();
   if (p.id.includes(":")) {
-    return <Suspense fallback={null}><SuggestFix id={p.id} /></Suspense>;
+    return <Suspense fallback={<Skeleton height="4rem" />}>
+      <SuggestFix id={p.id} /></Suspense>;
   }
   const k = state.warnCases.find((x) => x.id === p.id);
   if (k === undefined) return null;

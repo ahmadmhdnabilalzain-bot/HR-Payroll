@@ -119,6 +119,17 @@ describe("cost of hire pages", () => {
     expect(document.body.textContent).not.toMatch(/18,000\.00/);
   });
 
+  it("masks the hourly-rate input while amounts are hidden", async () => {
+    page("hr", [], true);
+    const box = await screen.findByLabelText(/hourly/i) as
+      HTMLInputElement;
+    expect(box.disabled).toBe(true);
+    expect(box.value).toBe("");
+    expect(screen.getByText(/Amounts are hidden/)).toBeTruthy();
+    expect((screen.getByRole("button", { name: /Save/ }) as
+      HTMLButtonElement).disabled).toBe(true);
+  });
+
   it("shows nothing of pay or candidates to the IT seat or a manager",
     async () => {
       for (const role of ["it", "manager"] as const) {

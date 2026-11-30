@@ -40,4 +40,12 @@ export const LEDGER_AUDIT_CHECKS: Record<string, Check> = {
   fileSha256: word(/^[0-9a-f]{64}$/),
   findingCount: isInt,
   itemCount: isInt,
+  // Expense claims in the ledger: a group code and the account codes.
+  expenseGroup: word(/^[a-z][a-z0-9-]{0,31}$/),
+  fromAccountCode: word(/^([0-9]{4}|none)$/),
+  toAccountCode: word(/^([0-9]{4}|none)$/),
+  // Payables gaps: a field mark, and the e-invoicing scope word.
+  reviewField: word(/^[a-zA-Z]{2,12}$/),
+  reviewOutcome: word(/^(confirmed|needs-fix)$/),
+  einvoiceScope: word(/^(unset|in|out)$/),
 };

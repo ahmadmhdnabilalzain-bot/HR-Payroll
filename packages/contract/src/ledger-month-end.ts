@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BLOCKED_REASON_CODES } from "./errors-month-end";
 import { PERIOD_SHAPE } from "./ledger-journal";
 import { LedgerMoney } from "./ledger-money";
 import { Id, Money, Timestamp, listOf, text } from "./primitives";
@@ -70,8 +71,15 @@ export const MonthEndSignOff = z.object({
 
 const Pair = z.object({ gratuity: LedgerMoney, leave: LedgerMoney });
 
+/**
+ * A person the month end flagged or left out. A reader without
+ * view-pay-cost gets `ref` and `reason` as null: the code and the
+ * count stay, the person does not (the flag can say a person is a
+ * national, or joined or left in the month).
+ */
 const PlanFlag = z.object({
-  ref: z.string(), code: z.string(), reason: z.string() });
+  ref: z.string().nullable(), code: z.string(),
+  reason: z.string().nullable() });
 
 export const MonthEndPlanItem = z.object({
   kind: z.enum(["provision", "actuarial", "payroll", "prepaid",
@@ -85,13 +93,22 @@ export const MonthEndPlanItem = z.object({
     debit: LedgerMoney.nullable(), credit: LedgerMoney.nullable() })),
 });
 
+/** One reason, a stable code (see BLOCKED_REASON_CODES). */
+export const MonthEndBlocked = z.object({
+  code: z.enum(BLOCKED_REASON_CODES),
+  item: z.enum(["provision", "actuarial", "payroll", "prepaid",
+    "accrued"]).nullable(),
+  detail: z.string().nullable(),
+});
+export type MonthEndBlocked = z.infer<typeof MonthEndBlocked>;
+
 export const MonthEndPlanView = z.object({
   period: MonthShape,
   method: AccrualMethodName.nullable(),
   hash: Hash,
   masked: z.boolean(),
-  /** Why the month end cannot go on; empty when it can. */
-  blocked: z.array(z.string()),
+  /** Why the month end cannot go on, as codes; empty when it can. */
+  blocked: z.array(MonthEndBlocked),
   flags: z.array(PlanFlag),
   skipped: z.array(PlanFlag),
   reversals: z.number().int().min(0),

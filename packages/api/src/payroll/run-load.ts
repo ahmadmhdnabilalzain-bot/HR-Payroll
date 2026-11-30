@@ -183,7 +183,10 @@ export async function unusedLeaveOf(tx: Db, companyId: string, p: Person,
     [companyId, typeId, p.id, year]);
   if (t === undefined || t.annual_days === null || t.accrual !== "monthly" ||
     Number(t.carried) > 0 || Number(t.adj) > 0) return null;
-  const rows = await leaveRows(tx, companyId, `${year}-01-01`,
+  // Under a year of service the first-year rule counts leave taken
+  // since joining (Art 29(1)(b)), not only the year of leaving.
+  const from = underAYear(p) ? p.joiningDate : `${year}-01-01`;
+  const rows = await leaveRows(tx, companyId, from,
     p.lastWorkingDate!, [p.id]);
   const takenHalves = rows.filter((r) => r.leave_type_id === typeId)
     .reduce((n, r) => n + r.halves, 0);
@@ -192,7 +195,8 @@ export async function unusedLeaveOf(tx: Db, companyId: string, p: Person,
       lastWorkingDate: p.lastWorkingDate!, annualDays: t.annual_days,
       takenHalves });
     return { num: Number(u.num), den: Number(u.den),
-      annualDays: t.annual_days, fullMonths: u.fullMonths,
+      annualDays: u.annualDays, fullMonths: u.fullMonths,
+      ...(u.firstYear ? { firstYear: true } : {}),
       workedInLastMonth: u.workedInLastMonth,
       daysInLastMonth: u.daysInLastMonth, takenDays: u.takenDays };
   } catch (e) {
@@ -202,6 +206,13 @@ export async function unusedLeaveOf(tx: Db, companyId: string, p: Person,
     throw e;
   }
 }
+
+/** Last working day before the first anniversary of joining. */
+const underAYear = (p: Person): boolean => {
+  const j = p.joiningDate.split("-").map(Number) as [number, number, number];
+  return p.lastWorkingDate! <
+    `${j[0] + 1}-${p.joiningDate.slice(5)}`;
+};
 
 export const leaverOfMonth = (p: Person, first: string, last: string)
   : boolean => p.lastWorkingDate !== null && p.lastWorkingDate >= first &&

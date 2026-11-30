@@ -130,6 +130,14 @@ const DESK_BATCH_2 = [
   "desk.bonus",
 ];
 
+/** The intelligence ideas (task 35, 30 Nov): append-only. */
+const DESK_BATCH_3 = [
+  "desk.midday", "desk.residence", "desk.my-residence",
+  "desk.cashflow", "desk.remit", "desk.focus", "desk.space",
+  "desk.quota", "desk.hiroi", "desk.dup-work", "desk.building",
+  "desk.ct-flags", "desk.policy-gap", "desk.ip-leak",
+];
+
 /**
  * What modules added after the registry landed (the insurer's two).
  * Append-only: the checks below strip exactly these and compare what is
@@ -137,8 +145,10 @@ const DESK_BATCH_2 = [
  * last" below: frozen legacy order first, everything else after it by id.
  */
 const ADDED = {
-  areas: ["pay.gm", "setup.wps-route", "people.part-time",
-    "people.probation-check",
+  areas: ["pay.gm", "setup.wps-route", "people.labour-hire",
+    "people.labour-exit",
+    "people.labour-notice", "reports.labour-reference",
+    "people.part-time", "people.probation-check",
     "people.hire-cost", "people.hire-emirati",
     "reports.hire-cost", "setup.candidate-retention",
     "time.absences", "time.leave-balances", "me.absence",
@@ -146,7 +156,7 @@ const ADDED = {
     "reports.dews-statement",
     "commissions.statements", "commissions.clawbacks",
     "commissions.report", "regroles.register", "regroles.report",
-    "commissions.settings", "regroles.list", ...DESK_BATCH_2,
+    "commissions.settings", "regroles.list", ...DESK_BATCH_2, ...DESK_BATCH_3,
     ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, ...STOCK_AREAS,
     ...BUDGETS_AREAS, ...ASSETS_AREAS, ...SALES_AREAS, ...EINV_AREAS,
     ...FEED_AREAS,
@@ -227,8 +237,8 @@ const ADDED = {
     // People care (empathetic mode, delegation board).
     "uxpeople.care"],
   sections: [
-    "parttime", "hirecost", "commissions", "regulated-roles", "labour",
-    "ledger", "resign",
+    "labourrules", "parttime", "hirecost", "commissions",
+    "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
     "warnings", "exitdoc", "payelements", "gratacc", "loanask", "bulkexit",
     "payhist", "attpay", "resume", "compoff", "wfh-agent", "devices",
@@ -248,7 +258,7 @@ const ADDED = {
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
     "warning", "learning", "suspension",
     "tempsheet"],
-  reducers: ["pt", "hc",
+  reducers: ["lr", "pt", "hc",
     "agentcom-prepare", "agentcom-unprepare", "agentcom-decide",
     "agentcom-undecide", "agentcom-book", "agentcom-unbook",
     "regrole-signoff", "regrole-unsign", "agentcom-setting",
@@ -435,9 +445,9 @@ const ADDED = {
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo", "pay-notice-send", "pay-notice-undo",
     "pay-notice-read"],
-  stateKeys: ["payNotices", "wpsRoute", "payCorr", "partTime", "hireCost",
-    "agentMonths", "regRoleSignoffs",
-    "agentSettings",
+  stateKeys: ["payNotices", "wpsRoute", "payCorr", "labourRules",
+    "partTime", "hireCost", "agentMonths",
+    "regRoleSignoffs", "agentSettings",
     "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
     "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign",
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
@@ -486,7 +496,7 @@ const ADDED = {
     "diBatches", "diSeq", "diRuns", "diRunSeq", "diSettings",
     "tmpAgencies", "tmpWorkers", "tmpPlaces", "tmpSheets", "tmpInvoices",
     "resignChanges", "uxPeople", "uxShell", "uxflow"],
-  slices: 89,
+  slices: 91,
 };
 
 /**

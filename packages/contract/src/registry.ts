@@ -14,12 +14,15 @@ import { FILE_LIFE_SCHEMAS } from "./registry-file-life";
 import { LEDGER_SCHEMAS } from "./registry-ledger";
 import { MESSAGING_PRIVACY_SCHEMAS } from "./registry-messaging";
 import { MONITOR_SCHEMAS } from "./registry-monitor";
+import { WARNING_SCHEMAS } from "./registry-warnings";
 import { MONTH_END_SCHEMAS } from "./registry-month-end";
 import { PAYABLES_SCHEMAS } from "./registry-payables";
 import { OTHER_PAY_SCHEMAS } from "./registry-other-payments";
 import { PAY_CORRECTION_SCHEMAS } from "./registry-pay-corrections";
 import { PAYMENT_SCHEMAS } from "./registry-payment";
 import { PAY_LEAVER_SCHEMAS } from "./registry-pay-leaver";
+import { EXIT_POLICY_SCHEMAS } from "./registry-exit-policy";
+import { PRO_SCHEMAS } from "./registry-pro";
 import { PURCHASE_SCHEMAS } from "./registry-purchase";
 import { TENANT_SCHEMAS } from "./registry-tenant";
 import { DEVICE_SCHEMAS } from "./registry-time-devices";
@@ -93,8 +96,11 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...TENANT_SCHEMAS,
   ...DEVICE_SCHEMAS,
   ...MONITOR_SCHEMAS,
-  ...MESSAGING_PRIVACY_SCHEMAS,
+  ...WARNING_SCHEMAS,
   ...BI_SCHEMAS,
+  ...EXIT_POLICY_SCHEMAS,
+  ...PRO_SCHEMAS,
+  ...MESSAGING_PRIVACY_SCHEMAS,
   ...CRM_SCHEMAS,
   ...PURCHASE_SCHEMAS,
 };

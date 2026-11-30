@@ -22,6 +22,7 @@ import {
   type RuleLineOut,
   type Schedule,
 } from "@payroll/engine";
+import type { BlockedReasonCode, MonthEndBlocked } from "@payroll/contract";
 import { canonicalJson, sha256Hex } from "../audit/canonical";
 import type { CompanyKey } from "../crypto/keyring";
 import type { Db } from "../db/db";
@@ -73,8 +74,8 @@ export interface Plan {
   method: string | null;
   suppliedGratuity: bigint | null;
   items: PlanItem[];
-  /** Why the month end cannot go on; empty when it can. */
-  blocked: string[];
+  /** Why the month end cannot go on, as codes; empty when it can. */
+  blocked: MonthEndBlocked[];
   flags: AccrualFlag[];
   skipped: AccrualFlag[];
   reversals: string[];
@@ -100,8 +101,16 @@ interface Draft {
   schedules: { id: string; amount: bigint }[];
 }
 
+const blocker = (code: BlockedReasonCode, item: ItemKind | null,
+  detail: string | null = null): MonthEndBlocked =>
+  ({ code, item, detail });
+
+const PLACE_CODES: readonly string[] = ["PERIOD_CLOSED",
+  "PERIOD_SOFT_CLOSED", "NO_OPEN_PERIOD"];
+
 async function judge(tx: Db, p: Principal, s: Stamp, d: Draft,
-  entryDate: string, blocked: string[]): Promise<PlanItem> {
+  entryDate: string, blocked: MonthEndBlocked[]): Promise<PlanItem> {
+  const before = blocked.length;
   const item: PlanItem = { kind: d.kind, event: d.event, rule: null,
     issues: [], groups: d.groups, lines: [], total: 0n, pay: false,
     schedules: d.schedules, ...(d.detail === undefined ? {}
@@ -109,12 +118,12 @@ async function judge(tx: Db, p: Principal, s: Stamp, d: Draft,
   const rule = ruleInForce(await activeRules(tx, p.companyId, p.entityId,
     d.event), entryDate);
   if (rule === null) {
-    item.issues.push(`NO_RULE: ${d.event}`);
+    blocked.push(blocker("NO_RULE", d.kind, d.event));
   } else {
     item.rule = { id: rule.id, version: rule.version };
     const r = evaluateRule(rule, { event: d.event, groups: d.groups });
     if (!r.ok) {
-      item.issues.push(`RULE_${r.code}`);
+      blocked.push(blocker("RULE_REFUSED", d.kind, r.code));
     } else {
       item.lines = r.lines;
       item.total = r.total;
@@ -122,7 +131,8 @@ async function judge(tx: Db, p: Principal, s: Stamp, d: Draft,
       for (const l of r.lines) {
         const a = accounts.get(l.accountCode);
         if (a?.active !== true) {
-          item.issues.push(`ACCOUNT_NOT_OPEN: ${l.accountCode}`);
+          blocked.push(blocker("ACCOUNT_NOT_OPEN", d.kind,
+            l.accountCode));
         } else if (a.class === "pay-confidential") item.pay = true;
       }
     }
@@ -131,9 +141,11 @@ async function judge(tx: Db, p: Principal, s: Stamp, d: Draft,
     await place(tx, p, s, "system", entryDate, "-");
   } catch (x) {
     if (!(x instanceof EngineError)) throw x;
-    item.issues.push(x.code);
+    blocked.push(PLACE_CODES.includes(x.code)
+      ? blocker(x.code as BlockedReasonCode, d.kind)
+      : blocker("POSTING_REFUSED", d.kind, x.code));
   }
-  for (const i of item.issues) blocked.push(`${d.kind}: ${i}`);
+  item.issues = blocked.slice(before).map((b) => b.code);
   return item;
 }
 
@@ -223,7 +235,7 @@ export async function planMonthEnd(tx: Db, key: CompanyKey, p: Principal,
   const last = await latestBooked(tx, p.companyId, p.entityId);
   if (last !== null && `${last.year}-${String(last.month).padStart(2,
     "0")}` >= input.period) {
-    plan.blocked.push("MONTH_END_OUT_OF_ORDER: a later month is booked");
+    plan.blocked.push(blocker("MONTH_END_OUT_OF_ORDER", null));
   }
   const held = await heldBalances(tx, key, p.companyId, p.entityId,
     input.period);
@@ -231,10 +243,11 @@ export async function planMonthEnd(tx: Db, key: CompanyKey, p: Principal,
   const drafts: Draft[] = [];
   if (input.people.length > 0 || held.people.size > 0) {
     if (method === null) {
-      plan.blocked.push("provision: ACCRUAL_METHOD_NOT_SET");
+      plan.blocked.push(blocker("ACCRUAL_METHOD_NOT_SET", "provision"));
     } else if (method === "actuarial-supplied" &&
       input.suppliedGratuity == null) {
-      plan.blocked.push("provision: ACTUARIAL_FIGURE_MISSING");
+      plan.blocked.push(blocker("ACTUARIAL_FIGURE_MISSING",
+        "provision"));
     } else {
       drafts.push(...provisionDrafts(input, method, held, entryDate,
         plan));
@@ -276,15 +289,22 @@ export async function planMonthEnd(tx: Db, key: CompanyKey, p: Principal,
   return plan;
 }
 
+/** A flag as a reader sees it: no person and no reason without pay. */
+export interface ViewFlag {
+  ref: string | null;
+  code: string;
+  reason: string | null;
+}
+
 export interface PlanView {
   period: string;
   method: string | null;
   hash: string;
   /** True when pay amounts are hidden from this reader. */
   masked: boolean;
-  blocked: string[];
-  flags: AccrualFlag[];
-  skipped: AccrualFlag[];
+  blocked: MonthEndBlocked[];
+  flags: ViewFlag[];
+  skipped: ViewFlag[];
   reversals: number;
   sources: Plan["sources"];
   items: { kind: ItemKind; ruleId: string | null;
@@ -307,6 +327,12 @@ const fmt = (f: bigint) => `${f < 0n ? "-" : ""}${(f < 0n ? -f : f) /
  */
 export function viewOf(plan: Plan, p: Principal): PlanView {
   const see = p.grants.has("view-pay-cost");
+  // Decision (docs/decisions/2026-11-30-month-end-flags.md): a flag
+  // names a person and why (a national with no gratuity, a part
+  // month). Without view-pay-cost the code and the count stay; the
+  // person and the reason go.
+  const shown = (f: AccrualFlag): ViewFlag => see ? f
+    : { ref: null, code: f.code, reason: null };
   // Provision, actuarial and payroll items are pay by kind, whatever
   // their lines say; balances are provision data on their own.
   const payKind = (i: PlanItem) => i.pay || i.kind === "provision" ||
@@ -316,8 +342,8 @@ export function viewOf(plan: Plan, p: Principal): PlanView {
     plan.closingTotal.gratuity !== 0n || plan.closingTotal.leave !== 0n ||
     plan.adjustmentClosing !== 0n);
   return { period: plan.period, method: plan.method, hash: plan.hash,
-    masked, blocked: plan.blocked, flags: plan.flags,
-    skipped: plan.skipped, reversals: plan.reversals.length,
+    masked, blocked: plan.blocked, flags: plan.flags.map(shown),
+    skipped: plan.skipped.map(shown), reversals: plan.reversals.length,
     sources: plan.sources,
     items: plan.items.map((i) => {
       const hidden = !see && payKind(i);
@@ -333,6 +359,11 @@ export function viewOf(plan: Plan, p: Principal): PlanView {
     closing: !see ? null : { gratuity: fmt(plan.closingTotal.gratuity),
       leave: fmt(plan.closingTotal.leave) } };
 }
+
+/** The reasons as one line of codes, for the refusal's detail. */
+export const reasonLine = (b: readonly MonthEndBlocked[]): string =>
+  b.map((r) => `${r.item === null ? "" : `${r.item}: `}${r.code}${
+    r.detail === null ? "" : ` (${r.detail})`}`).join("; ");
 
 export const payloadOfItem = (i: PlanItem): EventPayload =>
   payloadOf(i.groups, i.detail);

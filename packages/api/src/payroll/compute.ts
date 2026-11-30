@@ -206,7 +206,7 @@ function shareOf(i: SnapshotInputs): LeaveShare | null {
 }
 
 /** How a derived share was reached, shown before the leave pay line. */
-function accruedTrace(i: SnapshotInputs): TraceLine {
+export function accruedTrace(i: SnapshotInputs): TraceLine {
   const u = i.unusedLeave!;
   return { id: "leave.accrued", label: "Unused annual leave at exit",
     formula: "annualDays x (fullMonths + workedInLastMonth / " +
@@ -216,9 +216,13 @@ function accruedTrace(i: SnapshotInputs): TraceLine {
       workedInLastMonth: String(u.workedInLastMonth),
       daysInLastMonth: String(u.daysInLastMonth),
       takenDays: String(u.takenDays),
-      basis: "Decree-Law 33 of 2021 Article 29(1)(c) gives leave for " +
-        "parts of the last year and names no method; this is our " +
-        "reading, from the stored annual leave" },
+      basis: u.firstYear === true
+        ? "Decree-Law 33 of 2021 Article 29(1)(b): two days for each " +
+          "month of service of more than six months and less than a " +
+          "year; the month of leaving by days worked is our reading"
+        : "Decree-Law 33 of 2021 Article 29(1)(c) gives leave for " +
+          "parts of the last year and names no method; this is our " +
+          "reading, from the stored annual leave" },
     result: `${u.num}/${u.den} days`, rules: [] };
 }
 

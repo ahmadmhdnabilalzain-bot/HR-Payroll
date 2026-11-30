@@ -206,7 +206,14 @@ export function accrualCases(open: () => Promise<DbPair>,
       async () => {
         const i = input("2026-03");
         const { id, view } = await prepare(i);
-        expect(view.flags.map((f) => f.ref)).toEqual(["n1"]);
+        // The maker has no view-pay-cost: the person and the reason are
+        // hidden, the flag and its code stay. The pay-cost reader sees all.
+        expect(view.flags.map((f) => f.ref)).toEqual([null]);
+        expect(view.flags.map((f) => f.reason)).toEqual([null]);
+        const seen = await cost.as((tx, p, s) => dryRunMonthEnd(tx, key,
+          p, s, i));
+        expect(seen.flags.map((f) => f.ref)).toEqual(["n1"]);
+        expect(seen.flags[0]!.code).toBe(view.flags[0]!.code);
         await signOff(id, view.hash);
         const booked = await book(id, i);
         expect(booked).toMatchObject({ posted: 1, reversed: 0 });
@@ -390,7 +397,13 @@ export function accrualCases(open: () => Promise<DbPair>,
         input("2026-03", { people: [], payroll: [...PAY, { ref: "late",
           department: D1, joiningDate: "2026-03-20", lastWorkingDate: null,
           components: [{ term: "earnings.basic", amount: 5000n }] }] })));
-      expect(v.skipped.map((x) => x.ref)).toEqual(["late"]);
+      expect(v.skipped.map((x) => x.ref)).toEqual([null]);
+      expect(v.skipped.map((x) => x.code)).toEqual(["PART_MONTH"]);
+      const all = await cost.as((tx, p, s) => dryRunMonthEnd(tx, key, p,
+        s, input("2026-03", { people: [], payroll: [...PAY, { ref: "late",
+          department: D1, joiningDate: "2026-03-20", lastWorkingDate: null,
+          components: [{ term: "earnings.basic", amount: 5000n }] }] })));
+      expect(all.skipped.map((x) => x.ref)).toEqual(["late"]);
     });
   });
 

@@ -9,6 +9,9 @@ import { OTHER_PAY_AUDIT_CHECKS } from "./allowlist-other-pay";
 import { PAY_AUDIT_CHECKS } from "./allowlist-pay";
 import { FILE_LIFE_AUDIT_CHECKS } from "./allowlist-file-life";
 import { PAYMENT_AUDIT_CHECKS } from "./allowlist-payment";
+import { WARNING_AUDIT_CHECKS } from "./allowlist-warnings";
+import { EXIT_POLICY_AUDIT_CHECKS } from "./allowlist-exit-policy";
+import { PRO_AUDIT_CHECKS } from "./allowlist-pro";
 import { PRIVACY_AUDIT_CHECKS } from "./allowlist-privacy";
 
 /**
@@ -87,6 +90,9 @@ const CHECKS: Record<string, Check> = {
   ...PAYMENT_AUDIT_CHECKS,
   ...OTHER_PAY_AUDIT_CHECKS,
   ...FILE_LIFE_AUDIT_CHECKS,
+  ...WARNING_AUDIT_CHECKS,
+  ...EXIT_POLICY_AUDIT_CHECKS,
+  ...PRO_AUDIT_CHECKS,
   ...PRIVACY_AUDIT_CHECKS,
 };
 

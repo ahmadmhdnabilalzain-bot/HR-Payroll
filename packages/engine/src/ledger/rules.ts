@@ -52,11 +52,15 @@ export const BILL_EVENTS = ["bill", "bill-credit-note"] as const;
 export const POSTING_EVENTS = [...PAY_EVENTS, ...BILL_EVENTS,
   "salary-file-release", "statement-match", "accrual-run",
   "accrual-adjustment", "payroll-accrual", "prepayment-release",
-  "expense-accrual", "staff-origination"] as const;
+  "expense-accrual", "staff-origination",
+  // The API ledger's expense claim events (LEDGER 24bn, expense-events.ts).
+  "expense-claim", "expense-claim-void", "expense-paid"] as const;
 export type PostingEventType = (typeof POSTING_EVENTS)[number];
 
+/** Bill-shaped events read bill terms: supplier bills and expense claims. */
 export const isBillEvent = (e: PostingEventType): boolean =>
-  (BILL_EVENTS as readonly string[]).includes(e);
+  (BILL_EVENTS as readonly string[]).includes(e) ||
+  e === "expense-claim" || e === "expense-paid";
 
 /**
  * Pay terms that may reach an account outside the pay-confidential

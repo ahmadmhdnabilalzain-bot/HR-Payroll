@@ -1,10 +1,15 @@
-import type { Settlement, WorkerClass } from "@payroll/contract";
+import type {
+  Settlement,
+  TraceLine,
+  WorkerClass,
+} from "@payroll/contract";
 import {
   calculateSettlement,
   EngineError,
   explainTrace,
   GRATUITY_PACKS,
   type Fils,
+  type LeaveShare,
 } from "@payroll/engine";
 import { CodedError } from "../coded-error";
 import { toMoney } from "../db/money";
@@ -18,7 +23,10 @@ export interface ExitSettlementInput {
   workerClass: WorkerClass;
   /** The stored recurring monthly basic, never a one-off or override. */
   lastBasicMonthly: Fils;
-  unusedLeaveDays: number;
+  /** Whole days entered, or the exact share derived from records. */
+  unusedLeaveDays: number | LeaveShare;
+  /** The derivation of a share, put before the leave pay line. */
+  accrued?: TraceLine;
   serviceUnpaidLeaveDays: number;
 }
 
@@ -38,11 +46,14 @@ export function computeExitSettlement(i: ExitSettlementInput): Settlement {
       lastBasicMonthly: i.lastBasicMonthly, workerClass: i.workerClass },
     unusedLeaveDays: i.unusedLeaveDays }, GRATUITY_PACKS);
     const v = r.value;
+    // The derivation of an accrued share goes before the pay line.
+    const trace = i.accrued === undefined ? r.trace
+      : r.trace.flatMap((l) => l.id === "leave.pay" ? [i.accrued!, l] : [l]);
     return { status: "computed", gratuity: toMoney(v.gratuity),
       leavePay: toMoney(v.leavePay), total: toMoney(v.total),
       outcome: v.outcome, reason: v.reason, notComputed: v.notComputed,
-      trace: r.trace, explanation: { en: explainTrace(r.trace, "en"),
-        ar: explainTrace(r.trace, "ar"), arReviewed: false },
+      trace, explanation: { en: explainTrace(trace, "en"),
+        ar: explainTrace(trace, "ar"), arReviewed: false },
       includedInSif: false };
   } catch (e) {
     if (e instanceof EngineError) {

@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import * as posting from "./ledger-posting";
+import { LEDGER_EXPENSE_SCHEMAS } from "./registry-ledger-expense";
 import { LEDGER_REPORT_SCHEMAS } from "./registry-ledger-reports";
 
 /** Slice A1b's named schemas (OpenAPI components, EXAMPLES keys). */
@@ -16,3 +17,4 @@ export const LEDGER_SCHEMAS: Readonly<Record<string, z.ZodType>> =
     return [n, s as z.ZodType];
   }));
 Object.assign(LEDGER_SCHEMAS, LEDGER_REPORT_SCHEMAS);
+Object.assign(LEDGER_SCHEMAS, LEDGER_EXPENSE_SCHEMAS);

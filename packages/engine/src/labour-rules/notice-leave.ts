@@ -81,7 +81,8 @@ function startOf(input: NoticeWithLeaveInput): {
  * Art 35: notice given during leave starts the day after the scheduled
  * return, unless both sides agree otherwise. With no leave it starts
  * the day after the notice, as `calculateNotice` counts it. The last
- * working date is the start plus the notice days, minus the first day.
+ * working date is the start plus the notice days, minus the first day
+ * (the start itself when there are no notice days).
  */
 export function noticeStartWithLeave(
   input: NoticeWithLeaveInput,
@@ -90,7 +91,10 @@ export function noticeStartWithLeave(
   const pack = labourPack(input.noticeGivenDate);
   const rule = textOf(pack, "noticeStartAfterLeaveRule");
   const { basis, start } = startOf(input);
-  const last = addDays(start, input.noticeDays - 1);
+  // With no notice days there is no period: the last working date is
+  // the start itself, never the day before it.
+  const last = input.noticeDays === 0 ? start
+    : addDays(start, input.noticeDays - 1);
   const due = settlementDueDate(last, EMPLOYMENT_PACKS);
   const t = new TraceBuilder();
   t.add({ id: "labour.notice.leave-start", label: "Notice start with leave",

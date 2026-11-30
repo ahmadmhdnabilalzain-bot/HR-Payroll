@@ -1,5 +1,6 @@
 import type { RouteDef } from "./route-def";
 import { BI_ROUTES } from "./routes-bi";
+import { WARNING_ROUTES } from "./routes-warnings";
 import { ACCOUNT_ROUTES } from "./routes-account";
 import { CHANNEL_ROUTES } from "./routes-channels";
 import { CRM_ROUTES } from "./routes-crm";
@@ -21,6 +22,8 @@ import { MONITOR_ROUTES } from "./routes-monitor";
 import { MONTH_END_ROUTES } from "./routes-month-end";
 import { PAYABLES_ROUTES } from "./routes-payables";
 import { PEOPLE_ROUTES } from "./routes-people";
+import { EXIT_POLICY_ROUTES } from "./routes-exit-policy";
+import { PRO_ROUTES } from "./routes-pro";
 import { PURCHASE_ROUTES } from "./routes-purchase";
 import { TENANT_ROUTES } from "./routes-tenant";
 import { STAFFING_ROUTES } from "./routes-staffing";
@@ -29,9 +32,10 @@ import { TIME_DEVICE_ROUTES } from "./routes-time-devices";
 
 export type { Auth, Method, RouteDef } from "./route-def";
 export { CHANNEL_ROUTES } from "./routes-channels";
+export { WARNING_ROUTES };
 export { HEALTH_PROBES, MONITOR_ROUTES } from "./routes-monitor";
+export { BI_ROUTES, EXIT_POLICY_ROUTES, PRO_ROUTES };
 export { MESSAGING_ROUTES, PRIVACY_ROUTES };
-export { BI_ROUTES };
 export { OTHER_PAY_ROUTES };
 export { PAY_CORRECTION_ROUTES };
 export { FILE_LIFE_ROUTES };
@@ -73,11 +77,14 @@ export const ROUTE_GROUPS: readonly (readonly RouteDef[])[] = [
   OTHER_PAY_ROUTES,
   PAYMENT_ROUTES,
   FILE_LIFE_ROUTES,
+  EXIT_POLICY_ROUTES,
   TENANT_ROUTES,
   MONITOR_ROUTES,
   MESSAGING_ROUTES,
   PRIVACY_ROUTES,
   BI_ROUTES,
+  WARNING_ROUTES,
+  PRO_ROUTES,
   CRM_ROUTES,
   STAFFING_ROUTES,
   PURCHASE_ROUTES,

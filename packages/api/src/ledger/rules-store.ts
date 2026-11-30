@@ -3,6 +3,8 @@ import {
   clearingEvent,
   clearingRules,
   dryRun,
+  EXPENSE_BUILTIN_RULES,
+  SAMPLE_EXPENSE_EVENTS,
   ledgerFils,
   otherPayRules,
   originationEvent,
@@ -86,6 +88,7 @@ export const SAMPLE_EVENTS: Record<PostingEventType, PostingEventInput> = {
       "other.reimbursement": 20_000n, "release.owed": 20_000n,
       "release.cleared": 100_000n } }] },
   "staff-origination": originationEvent("loan", ledgerFils(100_000n)),
+  ...SAMPLE_EXPENSE_EVENTS,
   bill: SAMPLE_BILLS.bill,
   "bill-credit-note": SAMPLE_BILLS["bill-credit-note"],
 };
@@ -138,7 +141,8 @@ export async function ensureBuiltinRules(tx: Db, companyId: string,
   // The clearing rules name the mode's own cash account (1010 or 1095).
   const rules = ent === undefined ? BUILTIN_RULES
     : [...BUILTIN_RULES, ...clearingRules(ent.mode),
-      ...originationRules(ent.mode), ...otherPayRules];
+      ...originationRules(ent.mode), ...otherPayRules,
+      ...EXPENSE_BUILTIN_RULES];
   for (const r of rules) {
     await tx.query(
       `INSERT INTO posting_rule_versions (company_id, entity_id, rule_id,

@@ -17,6 +17,10 @@ import { loadEmployee, type EmployeeRow } from "../people/employees";
 import { createTasks, type NewTaskInput } from "../tasks/tasks";
 import { exitSealer, type ExitRow } from "./exit-rows";
 import { exitView, visibleExit } from "./exits";
+import { accruedTrace } from "../payroll/compute";
+import { EMPTY_INPUTS } from "../payroll/run-types";
+import { leaveInputsFor } from "./leave-inputs";
+import { appliedFor, readPolicy } from "./policy";
 import { computeExitSettlement } from "./settlement";
 import { assertNotSubject } from "./subject";
 
@@ -91,19 +95,27 @@ function recurringBasic(e: EmployeeRow) {
   return basic.amount;
 }
 
-function settlementOf(ctx: ReqCtx<SettlementInputs>, x: ExitRow,
-  e: EmployeeRow): ExitSettlement {
-  const i = ctx.body;
+async function settlementOf(ctx: ReqCtx<SettlementInputs>, x: ExitRow,
+  e: EmployeeRow): Promise<ExitSettlement> {
+  const li = await leaveInputsFor(ctx.tx, co(ctx), { id: e.id,
+    joiningDate: e.joiningDate, lastWorkingDate: x.lastWorkingDate },
+  ctx.body);
+  const policy = appliedFor(await readPolicy(ctx.tx, co(ctx)), e.id);
   return {
     settlement: computeExitSettlement({ joiningDate: e.joiningDate,
       lastWorkingDate: x.lastWorkingDate, workerClass: e.workerClass,
       lastBasicMonthly: recurringBasic(e),
-      unusedLeaveDays: i.unusedLeaveDays,
-      serviceUnpaidLeaveDays: i.serviceUnpaidLeaveDays }),
+      unusedLeaveDays: li.unused,
+      ...(li.derived === null ? {} : { accrued: accruedTrace(
+        { ...EMPTY_INPUTS, unusedLeave: li.derived }) }),
+      serviceUnpaidLeaveDays: li.unpaid }),
     flagOnly: [...EXIT_FLAG_ONLY], flagOnlyNote: EXIT_FLAG_ONLY_NOTE,
-    inputs: { unusedLeaveDays: i.unusedLeaveDays,
-      serviceUnpaidLeaveDays: i.serviceUnpaidLeaveDays,
+    inputs: { unusedLeaveDays: li.unusedShown,
+      unusedLeaveSource: li.unusedSource,
+      serviceUnpaidLeaveDays: li.unpaid,
+      serviceUnpaidSource: li.unpaidSource,
       salaryVersion: e.salaryVersion },
+    policy,
     dueDate: x.settlementDueDate, dueTrace: dueLine(x),
     version: x.settlementVersion + 1,
     computedAt: ctx.deps.now().toISOString() };
@@ -119,7 +131,7 @@ export async function computeSettlement(ctx: IdCtx<SettlementInputs>) {
   await assertNotSubject(ctx, x);
   if (x.status !== "in-notice") throw new ApiError("EXIT_NOT_APPROVED");
   const e = await loadEmployee(ctx.tx, ctx.deps, co(ctx), x.employeeId);
-  const st = settlementOf(ctx, x, e);
+  const st = await settlementOf(ctx, x, e);
   const s = await exitSealer(ctx.tx, ctx.deps, co(ctx));
   await ctx.tx.query(
     `UPDATE exits SET settlement_enc = $3, settlement_version = $4

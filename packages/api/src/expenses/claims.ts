@@ -10,6 +10,7 @@ import { cancelRequest, loadRequest } from "../approvals/requests";
 import { appendAudit } from "../audit/audit";
 import type { ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
+import { queueExpenseClaimVoid } from "../ledger/expense-claim-posting";
 import { loadEmployee } from "../people/employees";
 import {
   CLAIM_SELECT,
@@ -156,6 +157,11 @@ export async function cancelClaim(ctx: ReqCtx<ClaimCancel, unknown,
     `UPDATE expense_claims SET status = 'cancelled', cancel_note = $3
      WHERE company_id = $1 AND id = $2`, [c, r.id, ctx.body.note ?? null]);
   await claimAudit(ctx, "cancelled", r.id, { from: r.status });
+  // An approved claim voided reverses its ledger entry (24bn).
+  if (r.status === "approved") {
+    await queueExpenseClaimVoid(ctx.tx, ctx.deps, c, r.id, ctx.user!.id,
+      ctx.deps.now().toISOString());
+  }
   return claimView(ctx, await visibleClaim(ctx, r.id));
 }
 

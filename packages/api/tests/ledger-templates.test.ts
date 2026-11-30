@@ -89,8 +89,8 @@ describe("chart templates (data files)", () => {
     for (const id of ["bank", "insurer", "sme"] as const) {
       const t = chartTemplate(id);
       for (const a of t.accounts.filter((x) => x.contra)) {
-        expect(["1090", "1095", "1215", "1225",
-          "1235"], a.code).toContain(a.code);
+        expect(["1090", "1095", "1215", "1225", "1235"], a.code)
+          .toContain(a.code);
         expect(a.normalSide, a.code).toBe(
           a.type === "asset" ? "credit" : "debit");
         for (const m of a.modes.filter((x) => t.modes.includes(x))) {
