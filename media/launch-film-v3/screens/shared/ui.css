@@ -1,0 +1,5 @@
+/* Video-only screens: small helpers on top of the product's own stylesheet (app.css). Every colour, size and radius
+   here is a product token; nothing new is invented. Type scale 12/13/15/17/22/28/56. */
+html, body { margin: 0; }
+html { overflow: hidden; }
+body.mf-bare { background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); font-size: 15px; line-height: 22.5px; font-feature-settings: "lnum", "zero" 0; }
