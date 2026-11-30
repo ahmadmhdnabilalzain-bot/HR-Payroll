@@ -304,7 +304,7 @@ div.page {
   white-space: nowrap;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .grid {
     grid-template-columns: 1fr;
   }
@@ -428,7 +428,7 @@ div.page {
   font-size: var(--text-sm);
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .side {
     position: static;
   }
