@@ -20,7 +20,7 @@ const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 
 test("demo source, dry run, personal account refused, import, IT out",
   async ({ page }) => {
-    test.setTimeout(240_000);
+    test.setTimeout(45_000);
     await page.goto("/");
 
     await go(page, "#/insights/website");
@@ -34,7 +34,7 @@ test("demo source, dry run, personal account refused, import, IT out",
     await go(page, "#/insights/website");
     await expect(page.getByText(/Demo data: fictional figures/).first())
       .toBeVisible();
-    await page.getByRole("button", { name: /Why this number/ }).first()
+    await page.getByRole("button", { name: /How this is worked out: Visits/ }).first()
       .click();
     await expect(page.getByRole("dialog")).toBeVisible();
     await page.keyboard.press("Escape");
@@ -47,7 +47,7 @@ test("demo source, dry run, personal account refused, import, IT out",
       "date,source,page,visits,unique_visitors\n" +
       "2026-11-02,search,/careers,5,9\n");
     await page.getByRole("button", { name: /Check the file/ }).click();
-    await expect(page.getByRole("status")).toContainText("1 problems");
+    await expect(page.getByText(/Dry run: 1 problems/)).toBeVisible();
     await expect(page.getByRole("button", { name: /^Import \d+ rows/ }))
       .toBeDisabled();
 
@@ -64,7 +64,7 @@ test("demo source, dry run, personal account refused, import, IT out",
       "date,source,page,visits,unique_visitors\n" +
       "2026-11-02,search,/careers,5,3\n");
     await page.getByRole("button", { name: /Check the file/ }).click();
-    await expect(page.getByRole("status")).toContainText("1 rows are fine");
+    await expect(page.getByText(/Dry run: 1 rows are fine/)).toBeVisible();
     await page.getByRole("button", { name: "Import 1 rows" }).click();
     await expect(page.getByText(/Imported 1 rows from careers-site/)
       .first()).toBeVisible();
